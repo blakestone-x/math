@@ -12,3 +12,6 @@ The enumeration, fair generating function, Raney distribution, classical operato
 
 
 **Sharp converse:** [Root-only positivity for all target arrival sequences](AllTargetsRootOnlyMoments/README.md); every nonroot target has arbitrarily many negative Hankel directions even after shifting.
+
+
+**Genuine returns from the first-triangle children:** [Exact positivity threshold for walks started at (1,2) or (2,1)](GenuineFirstChildReturns/README.md). Unlike root-to-target arrivals, these are Stieltjes/Hamburger exactly when p(1-p)≤1/9; fair leading 7×7 Hankel determinant of labelled counts is −246751836. No assertion about farther starts.
