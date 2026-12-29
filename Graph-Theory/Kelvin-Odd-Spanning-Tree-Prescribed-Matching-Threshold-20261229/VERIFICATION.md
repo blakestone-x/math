@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic reviews passed the prescribed matching construction, transversal representative degree estimate, parity tree theorem, bounded real matrix discrepancy, even/odd lower constructions and maximal-size path bijection. Both passed. Actual Prüfer checker replay December 29, 2026: 263,440 codes, 5,984 odd trees, 56 containing fixed near-perfect matching (8 and 48 for n=6 and 8), and 2,000 graph subfixtures, zero discrepancy. Finite checks support the path characterization, not the asymptotic theorem.
+
+Source Chen–Zhang–Li 2612.42630v1 Dec26 Problem6.2; Wang–Wu 2612.41223 Dec24 Thm1.1 prescribed parity, Loevseth Hexagon Dec26, Spencer and Reis–Song prior credited. September 30–December 29, 2026 current primary and proof-registry screening, earlier sources and actual latest main checked for exact overlap. No matching general envelope found in bounded search, no priority guarantee, no external review or formal proof. Four-page PDF compiled and inspected.
