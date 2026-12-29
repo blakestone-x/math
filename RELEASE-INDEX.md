@@ -660,6 +660,12 @@
 
 
 
+**[Two-point concentration of common induced random hypergraphs with arbitrary fixed biases](Probability/Diamantidis-Konstantopoulos-CommonInducedHypergraphs-ArbitraryFixedParents-UnequalSizes-20261229/README.md)** · Extends Diamantidis–Konstantopoulos (2026, arXiv:2612.08970v1 Theorem 4.1) beyond restricted p,q: all fixed h≥3, fixed K independent parent hypergraphs, arbitrary fixed biases and comparable-log unequal sizes. Explicit subset entropy variational rate and o(1) real window yielding two adjacent integers. Dual audits of two-parent, K-parent and weighted extension. Surya–Warnke–Zhu graph variational antecedent and Lenoir unequal unbiased prior credited. No h=2, growing K, sparse varying biases or unbounded log aspect claim; original narrower central window distinguished. Priority provisional. [PDF](Probability/Diamantidis-Konstantopoulos-CommonInducedHypergraphs-ArbitraryFixedParents-UnequalSizes-20261229/manuscript.pdf).
+
+**[Sharp Wolff bounds on measured real trees and equality for general incidence Hardy operators](Analysis/Kanjilal-Hardy-ArbitraryMeasuredRealTrees-SharpWolffConstants-20261229/README.md)** · Extends Kanjilal's discrete and half-line Wolff inequalities to arbitrary separable rooted real trees with measurable input/output, σ-finite measures and finite input arcs. Sharp constants, strict lower for q≠1, compactness, unique nonnegative positive extremizer on accessible inputs, and exact upper equality classification in general measurable incidence Hardy operators. No general incidence lower claim. Dual hard audits; Evans–Harris–Pick, Morneau-Guérin, Sinnamon Schur and Kanjilal antecedents credited. Priority provisional. [PDF](Analysis/Kanjilal-Hardy-ArbitraryMeasuredRealTrees-SharpWolffConstants-20261229/manuscript.pdf).
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees
