@@ -1,6 +1,12 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[Sharp optimizer transition for the three-path fractional conformal risk example](Probability/Stone-ConformalRisk-IIDBernoulliStarts-N3-SharpOptimizerTransition-20261229/README.md)** · For 0<p,d<1 and N=3, the two-layer i.i.d. law is optimal exactly when p≤d; strict perturbation improves when p>d. No elementary maximum above transition claim. [Three-page proof](Probability/Stone-ConformalRisk-IIDBernoulliStarts-N3-SharpOptimizerTransition-20261229/manuscript.pdf), dual hard audits plus exact finite checker replay of 326,340 cases. Earlier exact computational upper and low-d closed form linked.
+
+**[Farrugia all-corank walk matrix: actual Lean fiber bound and signed checkerboard equality](Graph-Theory/Farrugia-WalkMatrix-AllCoranks-SharpLabelledFiber-20261229/Lean/README.md)** · 12 modules/81 declarations/162 standard-only reports, independent fresh replay. Literal walk preservation and finite sharp fiber/equality under normalized spanning kernel and first-r span; actual connected matching family with common walks and exact quotient no-orthogonal-eigenvector parity. Basis/finite cyclic-rank bridge and machine complexity remain prose in this core.
+
+
+
 **[Sharp upper conformal-risk extremum for i.i.d. Bernoulli starts: fractional closed-form regime and certified general computation](Probability/Stone-ConformalRisk-IIDBernoulliStarts-Fractional-ExactRegime-And-ComputableUpper-20261229/README.md)** · Answers question 2 of the Dec 28 audit computationally for every fractional threshold, with exact algebraic finite optima and explicit error N(1/K+1/q). A broad low-fractional regime has an exact closed formula; user's N=3,p=1/2,d=.9 example exact E H=21/16. Smooth/no-fixed-jump/RC suprema equal; dual hard audits including corrected initial hold preserving Bernoulli starts. [Six-page proof](Probability/Stone-ConformalRisk-IIDBernoulliStarts-Fractional-ExactRegime-And-ComputableUpper-20261229/manuscript.pdf); no general closed-form or efficiency claim.
 
 

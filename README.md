@@ -429,6 +429,12 @@
 
 
 
+**[Sharp optimizer transition for the three-path fractional conformal risk example](Probability/Stone-ConformalRisk-IIDBernoulliStarts-N3-SharpOptimizerTransition-20261229/README.md)** · For 0<p,d<1 and N=3, the two-layer i.i.d. law is optimal exactly when p≤d; strict perturbation improves when p>d. No elementary maximum above transition claim. [Three-page proof](Probability/Stone-ConformalRisk-IIDBernoulliStarts-N3-SharpOptimizerTransition-20261229/manuscript.pdf), dual hard audits plus exact finite checker replay of 326,340 cases. Earlier exact computational upper and low-d closed form linked.
+
+**[Farrugia all-corank walk matrix: actual Lean fiber bound and signed checkerboard equality](Graph-Theory/Farrugia-WalkMatrix-AllCoranks-SharpLabelledFiber-20261229/Lean/README.md)** · 12 modules/81 declarations/162 standard-only reports, independent fresh replay. Literal walk preservation and finite sharp fiber/equality under normalized spanning kernel and first-r span; actual connected matching family with common walks and exact quotient no-orthogonal-eigenvector parity. Basis/finite cyclic-rank bridge and machine complexity remain prose in this core.
+
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.

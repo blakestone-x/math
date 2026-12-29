@@ -7,3 +7,6 @@
 **Attribution:** builds on Blake Stone's [December 28 audit question 2](https://github.com/blakestone-x/math/blob/918127263159f2ff0aa3c0668f2f4617820120cb/Mathematical-Audits/2026-12-28/conformal/extrema.md), original [Angelopoulos et al., Conformal Risk Control](https://arxiv.org/abs/2208.02814v4) and [independent-block computational theorem](../Stone-ConformalRisk-IndependentBlocks-ExactEndpoint-And-ComputableMinimax-20261229/README.md). Two separate hard internal audits of both substantive results and initial hold correction. Indexed priority provisional; no external peer review or Lean claim. Existing audit files unchanged.
 
 [Six-page proof](manuscript.pdf) · [TeX source](manuscript.tex).
+
+
+**Sharp N=3 optimizer transition:** [Two-layer optimizer is optimal iff p≤d](../Stone-ConformalRisk-IIDBernoulliStarts-N3-SharpOptimizerTransition-20261229/README.md), with strict explicit perturbation above. General actual maximum there remains computationally characterized.

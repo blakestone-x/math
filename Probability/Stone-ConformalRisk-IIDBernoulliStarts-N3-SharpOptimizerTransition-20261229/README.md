@@ -1,0 +1,7 @@
+# A sharp optimizer transition for three Bernoulli-start conformal loss paths
+
+For N=3, 0<p,d<1, the baseline two-layer active path law (independent continuous random first drop from 1 to d, second from d to zero, disjoint windows) is globally optimal for the expected total holdout loss if and only if p≤d. The earlier low-threshold upper inequality proves optimality at p≤d; an explicit rare late type perturbation strictly improves the baseline for p>d. Thus the boundary is sharp for this optimizer; the actual analytic maximum above the boundary is still open (the all-fractional certified computational result applies).
+
+The example N=3,p=.5,d=.9 in Blake Stone's mathematical audit has exact maximum 21/16. Source user audit [fractional question](https://github.com/blakestone-x/math/blob/918127263159f2ff0aa3c0668f2f4617820120cb/Mathematical-Audits/2026-12-28/conformal/extrema.md), earlier closed-form companion and original CRC credited. Two independent hard cold audits verified the exact conditional cases and derivative. Exact checker for a finite family of deterministic subset inequalities (326,340 cases) and rational example/derivative supplied; not substitute for general proof. Root replay passes. No claim of external peer review.
+
+[Three-page proof](manuscript.pdf) · [TeX](manuscript.tex) · [Checker](check_low_fractional.py) · [Earlier companion](../Stone-ConformalRisk-IIDBernoulliStarts-Fractional-ExactRegime-And-ComputableUpper-20261229/README.md).

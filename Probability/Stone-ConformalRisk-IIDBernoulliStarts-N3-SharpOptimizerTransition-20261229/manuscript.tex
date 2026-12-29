@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A sharp optimizer transition for three Bernoulli-start conformal loss paths}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{December 29, 2026}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+For three independent identically distributed monotone loss paths, Bernoulli initial probability $p$ and fractional threshold $0<d<1$, our earlier sharp calculation proves a two-layer independent drop law optimal for $p\le d$. We show that this law is strictly suboptimal whenever $p>d$. The transition is exact for optimality of that law; the actual upper extremum above the transition is not evaluated in elementary form.
+\end{abstract}
+\section{Statement}
+In the holdout setup of the audit \cite{Audit}, for three independent identically distributed right-continuous nonincreasing loss paths $L_i:[0,1]\to[0,1]$, with Bernoulli$(p)$ initial losses and zero terminal losses, set
+\[
+t_i=\inf\{t:\sum_{k\ne i}L_k(t)\le d\},\qquad
+H=\sum_{i=1}^3L_i(t_i),\qquad 0<d<1.
+\]
+Inactive paths (initial loss zero) vanish identically. Let $w_k=\Pr(\operatorname{Bin}(3,p)=k)$. The two-layer law has each active path dropping independently from one to $d$ at a continuous random first-window time, then from $d$ to zero at a continuous random second-window time, with disjoint early and late windows. Its expectation is
+\[
+R_0=w_1+(1+d)w_2+2dw_3.
+\]
+Our earlier companion \cite{Fractional} established that this is the exact maximum over iid paths when $p\le d$, by a deterministic pair/triple deficit inequality. Here we prove the converse for this optimizer.
+
+\begin{theorem}
+For $0<p<1$, $0<d<1$, the two-layer law is optimal for expected $H$ if and only if $p\le d$. If $p>d$, there is an iid right-continuous monotone path law with no fixed-time jumps and strictly higher expected $H$ than $R_0$. Smooth monotone paths also achieve a strict improvement. No elementary formula for the actual optimum when $p>d$ is asserted.
+\end{theorem}
+
+\section{Perturbation above the transition}
+The positive direction $p\le d$ is the closed-form three-path case of \cite{Fractional}. For the converse, modify the conditional active law by giving each active path a late type with probability $r$ and an early type with probability $1-r$, independently. Choose five pairwise disjoint time windows $A<B<C<D<E$ inside $(0,1)$. Every clock below is chosen continuously and independently in its specified window.
+
+An early path drops from one to $d$ in window $A$. Its second drop from $d$ to zero is in window $B$ with probability $b$ and in window $D$ otherwise, independently. A late path stays at one until its drop to $d$ in window $C$, and reaches zero in window $E$. Inactive paths vanish. All active flags, early/late types, second-window choices and clocks are drawn independently. Therefore the path law is iid, right-continuous, monotone, and has no jumps at deterministic locations.
+
+At $r=0$ all active paths use the original two-layer mechanism: their first drops precede all their second drops. For two active paths the holdout total is $1+d$; for three it is $2d$.
+
+Conditional on exactly one late path in an active pair, the late path pays one when the early path drops to $d$ in $A$. The early path is evaluated when the late path drops to $d$ in $C$. Its loss is zero if its second drop was in $B$ and $d$ if in $D$. Thus the conditional pair expectation is $1+d-bd$.
+
+Conditional on exactly one late path in an active triple, let $J$ count the early paths with second drops before $C$. Then $J\sim\operatorname{Bin}(2,b)$.
+\begin{enumerate}
+\item If $J=0$, all three arrive at the plateau $d$ before any second drop. Exactly two plateau paths pay $d$ at the first second drop. Thus $H=2d$.
+\item If $J=1$, the first early departure leaves one early path with loss $d$ and the late path at one. The late path pays one (its two other losses now sum to $d$). The surviving early path later pays $d$ at the late path's drop in $C$, before its own second drop in $D$; the departed path pays zero. Thus $H=1+d$.
+\item If $J=2$, the late path pays one at the first early departure. Both early paths are evaluated after their own departures, since their exclusions include the late path's loss one before $C$. Thus $H=1$.
+\end{enumerate}
+The conditional excess above $2d$ is consequently
+\[
+2b(1-b)(1-d)+b^2(1-2d)=2b(1-d)-b^2.
+\]
+The expectation of $H$ is a polynomial in $r$, decomposing by the finitely many early/late type patterns. Configurations with at least two late paths contribute only $O(r^2)$ because $H$ is bounded by three. Counts zero and one active do not change their holdout expectation. Hence
+\[
+\left.\frac{d}{dr}\mathbb E H\right|_{r=0}
+=-2w_2bd+3w_3[2b(1-d)-b^2].
+\]
+When $p>d$, we have $w_2d<3w_3(1-d)$, since $w_2=3p^2(1-p)$ and $w_3=p^3$. Thus for sufficiently small $b>0$ the derivative is positive, and then for sufficiently small positive $r$ the perturbed expectation strictly exceeds $R_0$. This proves suboptimality above the transition.
+
+The strict improvement persists under smoothing by replacing each jump with an arbitrarily short smooth decreasing ramp within its original window. Independent continuous clocks imply that the probability of overlap of the finitely many ramps tends to zero. Off overlap the loss plateaus and threshold comparisons used above are unchanged, and boundedness controls the exceptional events. Thus smooth monotone paths can approximate the strictly improved expectation, proving the theorem.
+
+\paragraph{Verification and scope.}
+The accompanying exact-arithmetic script checks the deterministic pair/subset inequality underlying the earlier optimum in 326,340 finite configurations of three or four active paths on a rational palette, four fractional thresholds, the audit's example, and the sign of one rational perturbation derivative. These are finite checks, not proofs of universal statements; the preceding argument and \cite{Fractional} supply the proofs. The actual optimum when $p>d$ can be computed to arbitrary certified accuracy by the general finite-algebraic result in \cite{Fractional}, but no analytic expression is established here.
+This manuscript was developed with substantial AI assistance and independent internal mathematical checks; it has not been externally peer reviewed. Priority remains subject to additional literature review.
+
+\begin{thebibliography}{9}
+\bibitem{Audit} B. Stone, \emph{Mathematical audits: Exact limits from the initial losses}, 28 December 2026, \url{https://github.com/blakestone-x/math/blob/main/Mathematical-Audits/2026-12-28/conformal/extrema.md}; reviewed blob \texttt{991d2ca1215ee39a1a49421112dfb9d5af4294d1}.
+\bibitem{Fractional} B. Stone, \emph{The sharp upper conformal risk extremum for Bernoulli starts: a fractional closed-form regime and certified computation in general}, research manuscript, 29 December 2026, repository commit \texttt{c68fb7d5}.
+\bibitem{CRC} A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei and T. Schuster, \emph{Conformal Risk Control}, ICLR 2024, arXiv:2208.02814v4.
+\end{thebibliography}
+\end{document}
+
