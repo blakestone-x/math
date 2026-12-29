@@ -2,6 +2,16 @@
 
 *Editorial ranking of selected current results, 29 December 2026. Ranked by breadth, direct relevance to an identified open question, and verification evidence; not a claim of absolute impact or priority. Every manuscript here is AI-assisted. Internal mathematical audits and Lean verification are not external peer review; novelty claims remain provisional.*
 
+### 08:28 CST additions — latest candidates worth outside review
+
+- **[Planar actual Brownian loop-soup hitting](Probability/Gao-Liu-Zhuang-Planar-Actual-Brownian-Loop-Soup-Hybrid-Log-Capacity-20261229/README.md).** Two-sided hybrid logarithmic capacity in the actual union for compact K and α∈(0,1/2], answering the source Remark 1.11 planar analogue; disjoint-duration multiscale averaging and winding connection. No Q3.8 equality claim. Prose, independently audited.
+- **[Exact eventual two-star extremizers against every fixed forbidden path](Combinatorics/Kittipassorn-Tulabadee-Two-Disjoint-Stars-All-Forbidden-Path-Orders-Eventual-Extremizers-20261229/README.md).** All fixed k≥6,a≥3; explicit counts and all eventual equality types, not arbitrary finite n. [Lean degree moment and finite leaf counts](Combinatorics/Kittipassorn-Tulabadee-Two-Disjoint-Stars-All-Forbidden-Path-Orders-Eventual-Extremizers-20261229/Lean/StarDegree/README.md); graph theorem mathematical prose.
+- **[Parabolic Toeplitz exact finite tests](Analysis/Ferreira-Parabolic-Toeplitz-All-Finite-Fourier-Exact-Block-Unitary-Tests-20261229/README.md).** All real finite Fourier generators: finite unitary/commutant/UET/complex-symmetry tests, top-adjacent rotation orbit and reflection characterization. UET and complex symmetry not claimed equivalent in general. Source two-frequency cases credited.
+- **[Sharp joint treewidth piercing bounds](Combinatorics/Keller-Zerbib-Treewidth-Piercing-Sharp-Joint-Parameter-Bounds-20261229/README.md).** Uniform linear p upper with absolute constant and matching joint p,d,width dependence for fixed r; earlier interval/fixed-p tree results credited. [Lean exact fiber amplification](Combinatorics/Keller-Zerbib-Treewidth-Piercing-Sharp-Joint-Parameter-Bounds-20261229/Lean/FiberPiercing/README.md).
+
+All before external peer review; priority remains provisional. See full ranked review table immediately below.
+
+
 ## Current review priority (08:11 CST)
 
 Selected by breadth, direct source-question coverage and evidence, not an absolute ranking or a priority guarantee. All entries are AI-assisted and independently internally audited; additional formal components are labeled. No external expert acceptance is inferred.
