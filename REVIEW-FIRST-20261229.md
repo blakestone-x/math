@@ -6,6 +6,8 @@
 
 **Further extension:** [infinitely flat contractive neural activations realize a continuum of critical exponents](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Infinitely-Flat-Continuum/README.md) with exact logarithmic correction and shell profile. Explicit family only.
 
+**New exact source question:** [parking-sequence trailer-independence](Combinatorics/Ehrenborg-Wagner-Yin-Continuous-Parking-Sequences-Exact-Joint-Law-20261229/README.md), both the continuous almost-everywhere and exact integer parts of Remark 5.2, plus the continuous joint law. Independent internal audits and [finite probability/Jacobian Lean proof](Combinatorics/Ehrenborg-Wagner-Yin-Continuous-Parking-Sequences-Exact-Joint-Law-20261229/Lean/ParkingLaw/README.md).
+
 | Rank | Research result | Why it merits review | Verification scope |
 |---:|---|---|---|
 | 1 | [Closest-side rigidity and inverse stability](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/README.md) | One-sided comparison of triangles determines arbitrary length metrics up to scale; [quantitative inverse](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Quantitative-Inverse-Stability/README.md) gives a universal Hölder control for diameter-normalized geodesic metrics without prior topological or bilipschitz assumptions. | Independent internal audits; [finite metric core in Lean](Geometry/Lassas-Laurikainen-Pankka-Closest-Triangle-All-Length-Metrics-Rigidity-20261229/Lean/FiniteMetricCore/README.md), not full theorem. |

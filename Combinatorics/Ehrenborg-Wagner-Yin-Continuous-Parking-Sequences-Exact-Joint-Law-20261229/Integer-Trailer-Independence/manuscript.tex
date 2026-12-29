@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=20mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PS}{\operatorname{PS}}
+\title{\textbf{A bijection for trailer independence in integer parking sequences}\\[3pt]\large Record blocks and root colors}
+\author{Blake Stone\\ \small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ehrenborg, Wagner and Yin ask for a bijective explanation of the trailer independence of their continuous and integer parking counts. We address the integer half: for every admissible integer trailer length, ordered list of positive integer car lengths, and street length, we construct an explicit bijection to one common family of ordered fully packed trailer-free configurations. The map splits the final order into left-to-right record blocks, assigns each block the root color of its preference ancestry, and then gathers blocks by color. Splitting at all permanently empty slots handles arbitrary surplus. The inverse merges the record blocks in increasing record order. The count itself is prior work.
+\end{abstract}
+
+\section{The source question and model}
+For integers \(t\ge1\), \(r\ge0\), and positive car lengths \(a_1,\ldots,a_n\), the street is the set of unit slots \(0,\ldots,t-1\). A fixed trailer occupies \(0,\ldots,r-1\). Cars arrive in increasing order of label. Car \(i\) starts at its preferred slot \(x_i\), moves to the first unoccupied slot \(y_i\ge x_i\), and attempts to park on \(a_i\) consecutive slots starting at \(y_i\). It fails if this interval is not wholly unoccupied and on the street; it does not search for another gap after a collision. Write \(\PS(t;r,a_1,\ldots,a_n)\) for the successful preference sequences.
+
+We use the ordinary endpoint convention in which the last occupied slot \(t-1\) may be used, equivalently \(y_i+a_i\le t\) in half-open interval notation. This is the integer parking convention used in the count of Ehrenborg--Happ \cite{ehtrailer} and Ehrenborg--Wagner--Yin \cite[Theorem 5.1]{ewy}. The latter paper's Definition 1.1 text instead rejects \(y_i+a_i\ge t\), which is inconsistent with its full-packing case. If that strict text is taken literally in the integer problem, successful configurations coincide with the ordinary weak-fit convention on street length \(t-1\) (whenever feasible), so the argument below still applies after reducing the street length. We do not assert a point-set bijection on all boundary strata of the continuous model.
+
+Theorem 5.1 of \cite{ewy} gives the integer count, for \(t\ge r+\sum_i a_i\),
+\[
+|\PS(t;r,a_1,\ldots,a_n)|
+=\left(t+1-\sum_{i=1}^n a_i\right)
+\prod_{j=2}^n\left(t+1-\sum_{i=j}^n(a_i-1)\right).
+\]
+Their proof uses Strehl's convolution identity and the earlier full-packing formula \cite{ehtrailer}. In particular, the count is independent of the trailer length \(r\) within the feasibility range. The final sentence of their Remark 5.2 asks for a bijective explanation of this fact, for both the continuous and integer models. Here we solve the integer question by giving a common explicit codomain for all feasible \(r\).
+
+\section{A common codomain}
+For a set of labels \(C\subseteq[n]\), let \(F(C)\) denote the set of full successful parking sequences of those cars, with their original lengths and increasing arrival order, on a street of length \(\sum_{i\in C}a_i\), with no trailer. Coordinates in \(F(C)\) start at zero. We take \(F(\varnothing)\) to be the singleton empty configuration on the zero-length street.
+
+\begin{theorem}\label{main}
+Assume \(t\ge\sum_{i=1}^n a_i\) and put \(z=t-\sum_{i=1}^n a_i+1\). For every \(r\in\{0,\ldots,z-1\}\) there is an explicit bijection
+\[
+\boxed{\displaystyle
+\PS(t;r,a_1,\ldots,a_n)
+\ \longleftrightarrow\
+\bigsqcup_{\substack{C_0\mathbin{\dot\cup}\cdots\mathbin{\dot\cup}C_{z-1}=[n]}}
+\ \prod_{j=0}^{z-1} F(C_j).}
+\]
+The partition on the right is ordered and its parts may be empty. In particular the codomain is independent of \(r\), giving bijections between all feasible trailer sizes at fixed \(t,a_1,\ldots,a_n\).
+\end{theorem}
+
+\section{Encoding preferences in a fully packed street}
+The preference-fibre characterization by final order is the basis of the counting formulas of Franks, Harris, Harry, Kretschmann and Vance \cite[Theorems 1--2 and Remark 1]{franks}. We restate the elementary interval characterization to make the encoding and its inverse explicit, including the trailer case.
+
+First consider a street of length \(r+\sum_{i\in C}a_i\), so that it is completely occupied in any successful outcome. Let \(\pi\) be the final left-to-right order of its car labels, with the trailer excluded. For a prescribed order \(\pi\), the stipulated parked start of car \(i\) is
+\[
+b_i=r+\sum_{j\text{ preceding }i\text{ in }\pi} a_j.
+\]
+At the arrival of \(i\), the slots assigned in \(\pi\) to labels \(<i\) and to the trailer are occupied; the other slots are empty. The preferences which make \(i\) park at \(b_i\) are precisely \(b_i\) itself together with the occupied contiguous run immediately to its left. A preference farther left meets a free slot before \(b_i\); one farther right cannot lead to \(b_i\). The reserved interval of car \(i\) itself is free. Because the final street is fully packed, the preceding run consists of consecutive car labels smaller than \(i\), stopping at the first preceding larger label, and includes the trailer if all preceding labels are smaller than \(i\). This proves necessity and sufficiency of the following description, and induction on arrivals proves that independent choices satisfying it for every \(i\) give exactly the prescribed final order.
+
+Call a label in \(\pi\) a record if it is larger than every label preceding it, including the first label as a record. Split \(\pi\) into consecutive \emph{record blocks}: each begins at a record and continues until just before the next record, or the end. Their initial labels are strictly increasing, and each remaining label of a block is smaller than its initial label.
+
+\begin{lemma}\label{encoding}
+For a nonrecord label \(i\), its contiguous run of preceding smaller labels is wholly within its own record block. It may prefer a slot of that run or its own start. For a record label \(i\), its allowed preferences are any trailer slot, any slot of any earlier record block, or its own start.
+\end{lemma}
+\begin{proof}
+For a nonrecord \(i\), the initial record of its block is larger than \(i\), so the first preceding larger label is within the block. For a record \(i\) all previous labels are smaller, and preceding blocks exhaust that prefix of the street. Apply the preceding-run characterization.
+\end{proof}
+
+We can consequently encode any allowed preference which lies on a preceding car as the label of that car and an offset in \(\{0,\ldots,a_j-1\}\). Trailer-slot preferences and own-start preferences are separate cases. This encoding preserves their meaning as the cars are moved to new local street positions.
+
+\section{Fully packed trailer configurations as colored groups}
+We establish the key bijection for full packing before handling surplus:
+\begin{equation}\label{full}
+\PS\left(r+\sum_{i\in C}a_i;r,(a_i)_{i\in C}\right)
+\ \longleftrightarrow\
+\bigsqcup_{C_0\dot\cup\cdots\dot\cup C_r=C}
+\prod_{j=0}^r F(C_j).
+\end{equation}
+
+\paragraph{Forward map.}
+Start with a full trailer configuration and its record blocks. Color these blocks in their increasing record order, using colors \(0,\ldots,r\). For a block whose initial record is \(i\):
+\begin{enumerate}
+\item If \(i\) prefers trailer slot \(j<r\), the block has color \(j\).
+\item If \(i\) prefers its own parked start, the block has color \(r\).
+\item Otherwise it prefers a slot in an earlier record block, and inherits that block's color.
+\end{enumerate}
+By Lemma \ref{encoding}, these cases are exhaustive and the color is uniquely determined; tracing dependencies back always reaches a block of the first or second type.
+
+For each color \(j\), gather all its blocks in their original increasing record order. Concatenate them on a new full street containing just their cars, with no trailer. Keep each block's internal order. Transfer the preferences as follows:
+\begin{enumerate}
+\item Nonrecords retain the same own-start or preceding-car-and-offset preference, now in local coordinates.
+\item A record whose preference was in an earlier block retains that same preceding-car-and-offset preference. The earlier block has the same color and still precedes it.
+\item A record whose preference was a trailer slot or own start now prefers its own start.
+\end{enumerate}
+The gathered blocks are exactly the record blocks of the new order: each initial label is larger than all labels of previous retained blocks, whereas the other labels of its block are smaller than it. Nonrecord allowed runs, which lie entirely within a block, are unchanged. Each record has an allowed preference by Lemma \ref{encoding}. Thus every color group gives an element of \(F(C_j)\); empty groups are allowed.
+
+\paragraph{Inverse map.}
+Take \(r+1\) ordered full trailer-free configurations on disjoint label sets. Find their final orders and record blocks. Merge all these blocks into a single list sorted by their initial record labels, which are distinct, keeping their internal orders. Prepend the trailer of length \(r\). These merged blocks are precisely the record blocks of the resulting order.
+
+Transfer nonrecord preferences in the same way. For each record preferring a slot in an earlier block of its group, retain that reference to the preceding car and offset; it still lies in an earlier global block. For each record preferring its own start in its group of color \(j\), set its preference to trailer slot \(j\) if \(j<r\), or to its own start if \(j=r\). All preferences are admissible by Lemma \ref{encoding}, hence the resulting configuration succeeds in this merged order.
+
+The forward and inverse maps recover one another: the record block structure and the increasing record order are preserved; nonroot records retain their earlier-block references and therefore inherit the same colors; root records become exactly the own-start records of their color groups and recover their original root choices on merging. This proves \eqref{full}.
+
+\paragraph{Example.}
+Take \(r=2\), lengths \((a_1,\ldots,a_5)=(2,1,2,1,1)\), and full final order
+\[
+(2,1\mid4,3\mid5).
+\]
+The record labels are \(2,4,5\). Their respective preferences are trailer slot \(0\), a slot of car \(1\) at offset \(1\), and trailer slot \(1\); cars \(1,3\) prefer their own starts. The successful original preference vector, in arrival order, is \((3,0,6,4,1)\). The colors are \(0,0,1\), so the three groups are
+\[
+\begin{array}{c|c|c}
+\text{color}&\text{final order}&\text{preferences in increasing label order}\\\hline
+0&(2,1,4,3)&(1,0,4,2)\\
+1&(5)&(0)\\
+2&\varnothing&()
+\end{array}
+\]
+Each root record now prefers its own start and the inherited slot reference of record \(4\) stays in the same color group. Sorting the three groups' record blocks by their initial records and restoring root colors to trailer preferences recovers the original vector.
+
+\section{Surplus and the trailer-independent bijection}
+Now let the surplus be \(s=t-r-\sum_i a_i\ge0\). After a successful parking process, exactly \(s\) unit slots are empty. Cut the street at each such slot, removing it as a separator. This yields an ordered list of \(s+1\) completely occupied chunks, possibly empty, the first containing the trailer and all subsequent ones trailer-free.
+
+Each car belongs to a single chunk, and its preference is a slot of that same chunk. If a preference lay in an earlier chunk or in a separator, the car would encounter a permanently empty separator before reaching its actual parked start; if it lay to the right of its own chunk, it could not move left. Thus restricting the preferences to a chunk and subtracting its initial position gives a full successful sequence on that chunk's label subset. Conversely, take any ordered list of full configurations on disjoint label sets, only the first with trailer \(r\), and concatenate them, with one empty slot between each consecutive pair. Each car's first-free attempt and its parked interval remain within its assigned chunk, so the resulting configuration succeeds. Empty chunks account for consecutive, initial (when \(r=0\)), and terminal gaps; the construction is reversible because every actual empty slot is used as a separator.
+
+Apply \eqref{full} to the first chunk alone, producing \(r+1\) ordered fully packed no-trailer groups. Keep the \(s\) other chunks as further groups. There are exactly
+\[
+r+1+s=t-\sum_i a_i+1=z
+\]
+groups, independent of \(r\). The inverse at a specified trailer length \(r\) takes the first \(r+1\) groups, applies the record-block merging inverse, and concatenates the resulting full trailer chunk with the other \(s\) groups separated by one empty slot each. The street length is \(r+\sum_i a_i+s=t\). This proves Theorem \ref{main}, including full occupancy, zero trailer, and empty chunks.
+
+\section*{Scope and attribution}
+The count formula is prior work, not a new enumeration. The earlier circular proof of Ehrenborg--Happ \cite{ehcars} concerns parking without a trailer; their trailer theorem \cite{ehtrailer} uses Strehl's convolution. Ehrenborg--Wagner--Yin \cite{ewy} extend the count to arbitrary surplus and explicitly ask for a bijective explanation of its trailer independence. The prescribed-order preference-fibre formulas of Franks et al. \cite{franks} are also prior; Lemma \ref{encoding} organizes those intervals by record blocks. Our contribution is the reversible record-block coloring for full trailer configurations and its application to all final empty slots. This solves the integer half of their bijective question in the ordinary weak-endpoint model used by their integer enumeration. The continuous half is addressed by a separate almost-everywhere measure-preserving construction; no literal bijection on continuous null boundary strata is claimed. Independent internal mathematical audits are not external peer review, and priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{ewy} R. Ehrenborg, S. Wagner and M. Yin,
+\emph{Continuous parking sequences}, \href{https://arxiv.org/abs/2612.41502v1}{arXiv:2612.41502v1}, 24 December 2026, especially Definition 1.1, Theorem 5.1, and Remark 5.2.
+\bibitem{ehtrailer} R. Ehrenborg and A. Happ,
+\emph{Parking cars after a trailer}, Australas. J. Combin. \textbf{70} (2018), 402--406.
+\href{https://arxiv.org/abs/1709.01466}{arXiv:1709.01466}.
+\bibitem{ehcars} R. Ehrenborg and A. Happ,
+\emph{Parking cars of different sizes}, Amer. Math. Monthly \textbf{123} (2016), 1045--1048.
+\href{https://arxiv.org/abs/1708.09077}{arXiv:1708.09077}.
+\bibitem{franks} S. J. Franks, P. E. Harris, K. Harry, J. Kretschmann and M. Vance,
+\emph{Counting parking sequences and parking assortments through permutations},
+\href{https://arxiv.org/abs/2301.10830v1}{arXiv:2301.10830v1}, 2023.
+\end{thebibliography}
+\end{document}

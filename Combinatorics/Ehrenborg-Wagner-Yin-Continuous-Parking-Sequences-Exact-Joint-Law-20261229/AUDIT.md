@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard mathematical audits of the 15,775-byte final frozen proof checked first-merger affine-null strata, exact generic component chambers, unit affine Jacobian, deterministic interval-offset inverse, independent anchor/gap/displacement/lucky laws, and the common rectangular parameterization for varying trailer length. Both confirmed the continuous positive-surplus scope; no uniform probability on a null successful set. Live recent/historical equivalent term gates and source direct 90-day search found no matching result beyond credited prior. Internal audit is not external peer review.

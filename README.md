@@ -2,6 +2,12 @@
 
 **[Start here: ranked recent research highlights](REVIEW-FIRST-20261229.md)** · [Complete ranked index](TOP-RESULTS.md) · [Chronological releases](RELEASE-INDEX.md)
 
+### New proof candidates for outside review (29 December, 06:01 CST)
+
+- **[Exact parking-sequence bijective trailer-independence and joint law](Combinatorics/Ehrenborg-Wagner-Yin-Continuous-Parking-Sequences-Exact-Joint-Law-20261229/README.md):** answers source Remark 5.2 in continuous a.e. and [exact integer](Combinatorics/Ehrenborg-Wagner-Yin-Continuous-Parking-Sequences-Exact-Joint-Law-20261229/Integer-Trailer-Independence/README.md) senses, with independent lucky probabilities and weighted component structure, [finite law in Lean](Combinatorics/Ehrenborg-Wagner-Yin-Continuous-Parking-Sequences-Exact-Joint-Law-20261229/Lean/ParkingLaw/README.md). Count formula prior.
+- **[Global exponential lp-section stability](Geometry/Tang-Tkocz-Lp-Section-Global-Exponential-Stability-20261229/README.md):** removes saturation in source stability via MSS paving, correct global growth order. Source local constant and frame theorem prior.
+
+
 ### New proof candidates for outside review (29 December, 05:56 CST)
 
 - **[Continuum of neural-network critical complexity exponents](Mathematical-Physics/Touboul-Random-Neural-Network-Degenerate-Sigmoids-Cubic-Complexity-20261229/Infinitely-Flat-Continuum/README.md):** infinitely flat contractive activations realize every power between 2 and 3 with exact log correction, constant and shell. Source model and machinery prior; no empirical claim.
