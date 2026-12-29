@@ -1,0 +1,5 @@
+# Verification — December 29, 2026
+
+Two independent mathematical audits PASS both local instability and first global structural transition: prior-inventory and cold reviewers independently verified spectral blocks and second-order expansion, cut-to-operator norm isolation, triangle-free support overlap, compactness/coexistence and uniform positive cut gap. Four exact rational inequalities at time 5 independently checked and rerun using attached Python Fraction script. No numeric simulation or formal/Lean/external expert claim. PDF built twice and visually reviewed.
+
+Song arXiv:2608.27235v2 source Eq75 pentagon comparator and Lemma 7.1 / 7.3 methods credited; earlier Ideosphere indexed finite n5–7 postcritical comparison had unavailable full text and is disclosed. Recent Sep30–Dec29 source/title/alias searches, older work and exact canonical main changed paths through 12136abe11cb3458cb895b9d58c2c85126b1fc53 screened, no exact local/coexistence result located. Priority provisional. The companion does not modify or duplicate the endpoint proof.
