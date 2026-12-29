@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{A complete recurrence phase diagram for closed classes of finite linear reaction networks}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine positive recurrence, null recurrence and transience of every closed communicating class of a finite linear reaction network. A reachable supercritical mortal block gives exponentially small return probabilities, and a chain of critical blocks gives stretched-exponential return probabilities. Otherwise the return probability from a canonical state has an exact power law $d t^{-\beta}$, with exponent computed from Perron quadratic forms, stable-block resolvents and stationary emission rates of conserved immortal tokens. Thus $\beta=0$ gives positive recurrence, $0<\beta\leq1$ null recurrence, and $\beta>1$ transience. An integrable remainder proves the borderline case $\beta=1$. This completes the recurrence-type classification of the closed classes described in our companion, addressing the boundary dynamics question of Wu--Kang--Jia. Classical branching with immigration, including the scalar threshold, is explicitly credited.
+\end{abstract}
+
+\section{Model, class data and phase diagram}
+Use exactly the finite linear reaction model of Wu--Kang--Jia \cite{WKJ}: independent type-$i$ particle replacements by finite offspring vectors $\nu^{ij}$ at rates $k_{ij}$, and independent Poisson batches $\nu^{0j}$ at rates $k_{0j}$. Ignore rate-zero reactions. The source Theorem 1 gives nonexplosion; its Theorem 10 and Example 8 discuss divergent regimes including null recurrence and transience, and Section 7 requests finer boundary and class information.
+
+The accompanying closed-class theorem \cite{closed} identifies all possible closed communicating classes. Briefly, a species is immortal if its single-particle family without immigration has zero extinction probability. Let $I$ consist of these species, and $D$ consist of species unable to reach $I$ by the directed graph of possible offspring. Then $D$ is descendant-closed and every $D$ family can die with positive probability. An admissible immortal block $H_r$ is a strongly connected component (SCC) of the induced immortal graph in which each positive-rate parent replacement produces exactly one internal immortal child and all remaining offspring are in $D$. It includes singleton no-clock types. When immigration reaches $I$ there are no closed classes. Otherwise every closed class $C_N$ has fixed counts $N_r\in\mathbb Z_+$ in admissible blocks, and arbitrary counts in $D_N$, the subset of $D$ reachable from immigration or occupied admissible blocks; all other counts are zero. We classify recurrence within each such class, not on nonclosed communication classes.
+
+Fix $C_N$. Label each immortal token, tracking the unique internal child. Token type dynamics are autonomous and their joint count-vector process $Y$ is a finite irreducible CTMC (dummy one state if no tokens). A block's individual token row generator $J_r$ has off-diagonal rates equal to the sums of replacement rates producing the specified internal child type; its unique stationary probability $\rho_r$ is positive. Tokens evolve independently, hence the stationary distribution $\rho$ of $Y$ is a product of multinomial block counts, with $\E_\rho Y_i=N_r\rho_{r,i}$ for $i\in H_r$. Token events, including self-type events, may emit mortal offspring into $D_N$, whose descendant families then evolve independently.
+
+Let $A$ be the mean Metzler matrix for the descendant-closed $D_N$ subnetwork and $b=\sum_j k_{0j}\nu^{0j}$ the mean immigration vector. A mortal SCC $C$ is stable, critical or supercritical according to negative, zero or positive spectral abscissa of $A_C$.
+
+\begin{theorem}\label{main}
+If $D_N$ contains a supercritical SCC, the class $C_N$ is transient, with canonical-state return probability at most $C e^{-ct}$ for large $t$. If no such SCC exists but a critical SCC reaches a distinct critical SCC, $C_N$ is transient, with return probability at most $C e^{-c\sqrt t}$.
+
+Otherwise construct a vector $c$ on $D_N$ in reverse topological SCC order. For a critical SCC $C$ put $L=A_C^{\mathsf T}$, $Lv=0$, $w^{\mathsf T}L=0$ with $v,w>0$ and $w^{\mathsf T}v=1$. Set
+\[
+ B_C(v)_i=\frac12\sum_j k_{ij}
+ \left[\left(\sum_{a\in C}\nu_a^{ij}v_a\right)^2-
+ \sum_{a\in C}\nu_a^{ij}v_a^2\right],\qquad
+ \gamma=w^{\mathsf T}B_C(v)>0,
+ \qquad c_C=v/\gamma .
+\]
+For a stable SCC $C$, let $f_i=\sum_{a\notin C} A_{ai}c_a$ on $C$, and set $c_C=-(A_C^{\mathsf T})^{-1}f$. The sum uses only outgoing descendant species. Define
+\begin{equation}\label{beta}
+ \beta=\sum_{i\in D_N} b_i c_i+
+ \sum_{r:N_r>0}N_r\sum_{i\in H_r}\rho_{r,i}
+       \sum_j k_{ij}\sum_{a\in D_N}\nu_a^{ij}c_a .
+\end{equation}
+For every canonical state $x=(y,0)$ of admissible token configuration $y$ and zero mortal population, there exists $d_y>0$ such that
+\[
+ \Pp_x(X_t=x)\sim d_y t^{-\beta}.
+\]
+Then $C_N$ is positive recurrent if $\beta=0$ (equivalently no active critical SCC), null recurrent if $0<\beta\leq1$, and transient if $\beta>1$. Empty sums have value zero.
+\end{theorem}
+
+\section{Mortal-family survival estimates}
+Let $u_i(t)=\Pp_i(Z(t)\ne0)$ be the no-input one-particle family survival probability of mortal type $i$. It is nonincreasing, with differentiable first-event equation
+\[
+ u_i'=\sum_j k_{ij}\left[1-u_i-\prod_a(1-u_a)^{\nu_a^{ij}}\right],
+ \qquad u_i(0)=1 .
+\]
+Equivalently $u'=A^{\mathsf T}u-R(u)$, where $R_i\geq0$ comprises the sum of individual offspring survival probabilities minus their union probability, weighted by rates. For child survival probabilities $p_l$, this deficit is $\E[(Z-1)_+]$ for the corresponding independent Bernoulli success count $Z$. It is bounded above by $\sum_{l<m}p_lp_m$, and below by $p_l p_m$ for any chosen distinct pair. Hence $R=O(\|u\|^2)$ on the cube; its quadratic part is the expression $B_C$ in Theorem \ref{main}, with all offspring included, and error $O(\|u\|^3)$. The survival ODE is cooperative through nonnegative off-diagonal partial derivatives of its field, so cube-valued subsolutions obey the usual ODE comparison.
+
+\subsection{Internal critical and supercritical blocks}
+Restrict to a critical SCC $C$ and ignore all outside offspring. At least one rule produces two or more internal children. Otherwise each rule produces at most one, so $L\mathbf1\leq0$. If any produces zero, a strict inequality in some row contradicts $w^{\mathsf T}L=0$ with $w>0$. If all produce exactly one, internal families are immortal, contrary to all the types belonging to $D_N\subseteq D$. Thus the quadratic pair bound above and positivity of $w,v$ give $\gamma>0$.
+
+Let $\widetilde u(t)$ be internal survival. Its coordinates are uniformly comparable for large $t$: each type can be steered to a descendant of any other type by prescribing a finite internal path in a common bounded duration $H$, with probability bounded below by some $p>0$ over finitely many ordered pairs. This path can retain the final descendant by suppressing its additional clock until $H$. By monotonicity $\widetilde u_i(t)\geq p\widetilde u_a(t-H)\geq p\widetilde u_a(t)$ for $t\geq H$. Write $a(t)=w^{\mathsf T}\widetilde u(t)>0$. Then $a'=-w^{\mathsf T}R_C(\widetilde u)$ and the quadratic pair estimates and comparability yield
+$-C a^2\leq a'\leq-c a^2$ for large $t$, with $c>0$. Integrating the reciprocal gives $\widetilde u_i(t)\asymp(1+t)^{-1}$. Bounded-time positivity follows by no-reaction events. These elementary bounds are consistent with classical irreducible critical branching \cite{AN}.
+
+For a supercritical SCC, take positive PF vector $v$ of $L=A_C^{\mathsf T}$ with $Lv=\lambda v$, $\lambda>0$. With $W=v\cdot Z_C$, the internal mean is $\E W(t)=e^{\lambda t}W(0)$. The generator gives
+\[
+ \frac{d}{dt}\E W^2=2\lambda\E W^2+
+ \E\sum_i Z_i\sum_jk_{ij}(v\cdot\nu_C^{ij}-v_i)^2
+ \leq2\lambda\E W^2+C\E W.
+\]
+These moment identities follow by localization and fixed-time finite moment domination by a bounded-jump linear pure-birth chain. Thus $\E W^2\leq C'e^{2\lambda t}$, and Cauchy--Schwarz gives survival bounded below by a positive constant. Any type reaching such a block inherits the same positive lower bound by the finite prescribed path argument. More generally a lower bound $c(1+t)^{-\alpha}$ transfers along any finite reachability path.
+
+\subsection{Critical chains}
+Suppose a critical block $C$ reaches another distinct critical block. Choose an outgoing edge to a type $h$ reaching that second block. The preceding bounds and path transfer show $u_h(t)\geq b/(1+t)$. In the $C$ survival field, replace outside coordinates by just the lower value $y_h=b_0/(t+T)$ with $b_0>0$ small, all other outside values zero. This gives linear forcing $f/(t+T)$ with $f\geq0$, $f\ne0$. The actual field is no smaller by cooperativity. For normalized positive nullvectors $v,w$ of $L$ define $\gamma_0=w^{\mathsf T}f>0$. Choose $\eta$ solving $L\eta+f=\gamma_0v$, possible since the right-side difference is $w$-orthogonal and zero is simple. The vector
+\[
+ x(t)=\frac{a v}{\sqrt{t+T}}+\frac{\eta}{t+T}
+\]
+for $a>0$ sufficiently small followed by $T$ sufficiently large lies in the cube, is positive, satisfies $x(0)\leq\mathbf1$ and has componentwise negative derivative. Its lower field value is
+\[
+ Lx+\frac{f}{t+T}-R_C(x,y)\geq
+ \frac{\gamma_0 v-C'(a^2+o_{T\to\infty}(1))\mathbf1}{t+T}>0 .
+\]
+Indeed the finite quadratic remainder bound gives the displayed estimate uniformly for $t\geq0$ after $a$ is fixed. Thus $x$ is a subsolution, and comparison proves $u_i(t)\geq x_i(t)\geq c(1+t)^{-1/2}$ for all types in $C$. The lower bound also transfers to every ancestor of $C$. The time shift ensures initial comparison without assuming the desired survival scale.
+
+\subsection{No supercritical block and no critical chain}
+Every outside descendant of a critical block is then stable. The mean generator on all downstream species has negative spectral abscissa, so their survival decays exponentially by expected count. The expected internal $C$ population stays bounded by its PF projection and spectral gap. Survival from $C$ at time $t$ is at most the probability of internal survival at $t/2$, plus probability some outside emission before $t/2$ survives to $t$. Bound the latter by the expected number of such surviving descendant families, at most
+$C\int_0^{t/2}e^{-c(t-s)}\,ds=O(e^{-ct/2})$. Indeed if internal $C$ is extinct at $t/2$ all emissions occur before then; unconditional union bound suffices. Therefore $u_C(t)\asymp t^{-1}$ componentwise by the internal lower bound.
+
+Project $u_C=va+z$, $a=w^{\mathsf T}u_C$, $w^{\mathsf T}z=0$. The ODE now is
+$u_C'=Lu_C-B_C(u_C)+O(t^{-3})+O(e^{-ct})$.
+On the complementary stable subspace, variation of constants gives $z=O(t^{-2})$: its exponentially decaying semigroup convolves an $O(t^{-2})$ forcing (split the integral at $t/2$). Projecting onto $w$ gives
+\[
+ a'=-\gamma a^2+O(t^{-3}),\qquad a\asymp t^{-1}.
+\]
+Hence $(1/a)'=\gamma+O(t^{-1})$, so $1/a=\gamma t+O(\log t)$. Substituting establishes
+\begin{equation}\label{surv}
+ u_C(t)=\frac{v}{\gamma t}+O(\log t/t^2).
+\end{equation}
+
+For a stable SCC assume by reverse topological induction that downstream survival has expansion \eqref{surv} with already identified coefficient $c$. Its field satisfies $u_C'\leq L u_C+O(1/t)$ by nonnegative survival deficit. Exponentially stable Metzler comparison yields $u_C=O(1/t)$. The exact field becomes
+$u_C'=L u_C+f/t+O(\log t/t^2)$
+with $f$ as defined in Theorem \ref{main}. Variation of constants yields
+\[
+ u_C(t)=-L^{-1}f/t+O(\log t/t^2).
+\]
+To see the precise remainder, write $a=t-s$ in the exponential convolution. For $a\leq t/2$ replacing $(t-a)^{-1}$ by $t^{-1}$ has error bounded by $2a/t^2$, integrable against the exponential; $a>t/2$ contributes exponentially small times $O(\log t)$. The error forcing similarly convolves to $O(\log t/t^2)$; extending the leading integral to infinity gives $-L^{-1}$. No critical descendant gives exponential survival directly. Since $-L^{-1}=\int_0^\infty e^{Ls}ds$ is nonnegative and strictly positive within an irreducible stable block, coefficients are positive exactly on types reaching a critical block. The reverse induction proves the uniform (finite type) expansion
+\[
+ u_i(t)=c_i/t+O(\log t/t^2)
+\]
+on all active mortal species, with $c$ exactly as stated.
+
+\section{Exact return kernel}
+For a finite mortal batch $\nu$ let $g_\nu(s)=\prod_{i\in D_N}(1-u_i(s))^{\nu_i}$, the probability every family in that batch is extinct by age $s$. Mortal families cannot affect the token or immigration clocks, so their future evolutions are independent conditional on those input events. From zero mortal population, independent Poisson immigration yields the void factor
+\[
+ G(t)=\exp\left\{-\int_0^t\sum_jk_{0j}(1-g_{\nu^{0j}}(s))ds\right\}.
+\]
+This follows from the Poisson functional, or by conditioning on immigration counts and uniform arrival times; the formula has classical branching-with-immigration antecedents \cite{MYH}.
+
+For token count configurations $a,b$, let $r_{ab,\nu}$ be event rates of the specified mortal batch $\nu$ and next token count $b$, with self events included. Let $J$ be the row generator of the finite token process. Set $K(s)=J-L(s)$ where
+\[
+ L_{ab}(s)=\sum_\nu r_{ab,\nu}(1-g_\nu(s))\geq0
+ \quad\text{for all }a,b.
+\]
+In particular for the diagonal, $K_{aa}=-\sum_{b,\nu}r_{ab,\nu}+\sum_\nu r_{aa,\nu}g_\nu$; self-type emissions are not lost. $K$ is Metzler with nonpositive row sums.
+
+Let $U_{ab}(t)$ be expectation from token state $a$ of the terminal-state indicator $\mathbf1_{Y_t=b}$ multiplied by $\prod_j g_{\nu_j}(t-s_j)$ over token events of time $s_j$ and batch $\nu_j$ during $[0,t]$. This product is the conditional probability none of their mortal families survive. Splitting off the first time interval of length $dt$ for the horizon $t+dt$ gives
+\[
+ U'(t)=K(t)U(t),\qquad U(0)=\mathrm{Id}.
+\]
+The events in this first interval have remaining age tending to $t$ and the remaining horizon is exactly $t$. The finite bounded token rates make probability of multiple events $O(dt^2)$, and $g$ is continuous. Thus the multiplication is on the left; no commutativity assumption is used. The expectation also shows $U(t)$ nonnegative and row-substochastic. For a canonical class state $x=(y,0)$ the exact return kernel is
+\begin{equation}\label{return}
+ \Pp_x(X_t=x)=G(t)U_{yy}(t).
+\end{equation}
+
+\section{Recurrence classification}
+\subsection{Supercritical or critical-chain cases}
+Every active mortal type is reachable from an immigrant or occupied token emission. If the active subnetwork contains a supercritical block or critical chain, some such input batch emits a species reaching the supercritical block or start of the chain, respectively. Section 2 gives a loss $1-g_\nu(s)\geq c(1+s)^{-\alpha}$, with $\alpha=0$ or $1/2$. For immigration this directly bounds $G(t)\leq C\exp(-c't^{1-\alpha})$.
+
+If the input is a token event, finite irreducibility ensures from every token configuration a prescribed path to that emission within a common duration $H$, with probability bounded below by a uniform $p>0$. The target may be a self-type emission: explicitly prescribe it after reaching the enabling state. Within any chronological interval of duration $H$ inside horizon $t$, the remaining ages are at most $t$. On the prescribed path the marked product therefore has loss at least $c(1+t)^{-\alpha}$; all other weights are at most one. Its expectation over the interval, summed over the terminal state, is at most $1-pc(1+t)^{-\alpha}$. Successive conditioning over $\lfloor t/H\rfloor$ disjoint intervals gives this factor raised to that power, at most $C\exp(-c't^{1-\alpha})$ for large $t$. Hence so is each row sum of $U$, and \eqref{return} gives the asserted transient bounds. In a nonexplosive irreducible countable-state CTMC recurrence is equivalent to divergence of the expected total occupation integral $\int_0^\infty\Pp_x(X_t=x)dt$ \cite{Norris}; these return bounds are integrable.
+
+\subsection{Exact power and borderline recurrence}
+In the remaining case the expansion of Section 2 and bounded batch sizes imply $1-g_\nu(t)=c\cdot\nu/t+O(\log t/t^2)$ uniformly over all finite batch types. Thus
+\[
+ G(t)\sim C_0 t^{-\beta_0},\quad
+ \beta_0=\sum_i b_i c_i,\quad C_0>0,\qquad
+ L(t)=L_1/t+O(\log t/t^2),
+\]
+where $(L_1)_{ab}=\sum_\nu r_{ab,\nu}(c\cdot\nu)$. Write $\beta_1=\rho L_1\mathbf1$. Stationary token count expectations give the second sum in \eqref{beta}, including self-type emission rates.
+
+For a column $b$ of $U$, put $u=Ue_b$, $a=\rho u$, $z=u-a\mathbf1$. Positivity of $a$ holds because $U_{bb}(t)>0$ by the event of no token events up to $t$, and $\rho_b>0$. All entries $u\geq0$ and $\|u\|_\infty\leq a/\rho_{\min}$. Since $a'=-\rho L(t)u$, nonnegative loss and the $O(1/t)$ expansion give, for $t\geq1$,
+\[
+ -Ca/t\leq a'\leq0,\qquad
+ a(t)\geq a(1)t^{-C},\qquad a(s)/a(t)\leq(t/s)^C\quad(1\leq s\leq t).
+\]
+Let $\Pi=\mathbf1\rho$. The stable semigroup on the centered complement obeys
+$\|e^{Jt}(I-\Pi)\|\leq C e^{-\delta t}$, since irreducible finite $J$ has simple zero and other eigenvalues of negative real part (dummy one-state system has zero complement). The ODE of the centered column is $z'=Jz-(I-\Pi)L(t)u$, yielding
+\[
+ \frac{\|z(t)\|}{a(t)}
+ \leq C e^{-\delta(t-1)}t^C+
+ C\int_1^t e^{-\delta(t-s)}(t/s)^C\frac{ds}{s}
+ =O(1/t).
+\]
+For the integral split at $t/2$: the first interval is exponentially small times at most polynomial and logarithmic factors; on the second $(t/s)^C\leq2^C$, $1/s\leq2/t$ and exponential integrates to a constant. Consequently
+\[
+ (\log a)'=-\rho L(t)(\mathbf1+z/a)
+ =-\beta_1/t+O(\log t/t^2).
+\]
+The remainder is absolutely integrable. Hence $a(t)\sim C_b t^{-\beta_1}$ with $C_b>0$, and $z/a\to0$ shows every entry of this column has the same asymptotic. In particular \eqref{return} equals $d_y t^{-\beta}$ asymptotically, with $d_y=C_0C_y>0$ and $\beta=\beta_0+\beta_1$.
+
+If the active subnetwork has no critical SCC, $c=0$ and the return kernel tends to $d_y>0$, implying positive recurrence by the countable irreducible CTMC limiting return theorem (also the source stable/regular result). Otherwise some input route reaches a critical SCC; the emitted type has positive $c$, and its positive immigration rate or strictly positive stationary token type probability ensures $\beta>0$. Return probability then tends to zero, excluding positive recurrence. The exact return integral diverges precisely for $\beta\leq1$; when $0<\beta\leq1$ the class is null recurrent, and for $\beta>1$ it is transient. Absolute integrability of the logarithmic-derivative error is crucial at $\beta=1$. This completes Theorem \ref{main}.
+
+\section{Examples and antecedents}
+For the source Example 8, $V\to2V$ and $V\to0$ at rate $k$, with $V$ immigration at rate $k_0$, one has $v=w=1$, $\gamma=k$, $c=1/k$, $\beta=k_0/k$. The classical source threshold $k_0\leq k$ is recovered, not newly claimed. For a conserved token type $H\to H+V$ at rate $a$ and $N$ tokens (no exogenous immigration), the exact threshold is $\beta=Na/k$; token switching generalizes this through stationary average emission. A reducible chain of two critical mortal blocks is transient regardless of positive input intensity, by the stretched-exponential return bound.
+
+Classical multitype branching with immigration recurrence criteria are established by Kawazu \cite{Kawazu} and in the multidimensional discrete setting by Adam \cite{Adam}. Mitov--Yanev--Hyrien \cite{MYH} develops exact Poisson-clan nonextinction formulas and critical multitype branching with inhomogeneous Poisson immigration. General class identification and structural methods are already known \cite{GK,XHW}; first-order endotactic systems are treated in \cite{Xu}. Our additional result is the exact phase diagram of every closed class in the arbitrary finite reducible source model, including conserved type-switching token emissions and the no-commutativity kernel, stable feeders and critical chains. It does not claim first multitype critical survival or branching-immigration thresholds, or almost-sure radial escape in all transient classes.
+
+Two independent internal audits reconstructed the proof, including the critical chain subsolution, stable expansion, kernel orientation and integrable borderline error. No external peer review or full Lean formalization is claimed.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{WKJ} B. Wu, H. Kang and C. Jia, Long-time behavior of reducible stochastic linear reaction networks: a spectral and structural classification, arXiv:2610.11443v1 (October 8, 2026). \href{https://arxiv.org/abs/2610.11443}{Preprint.}
+\bibitem{AN} K. B. Athreya and P. E. Ney, \emph{Branching Processes}, Springer, 1972, Chapter V.
+\bibitem{Kawazu} K. Kawazu, On multitype branching processes with immigration, in \emph{Proceedings of the Third Japan--USSR Symposium on Probability Theory}, Lecture Notes in Mathematics 550, Springer (1976), 270--275.
+\bibitem{Adam} E. Adam, Criterion for unlimited growth of critical multidimensional stochastic models, \emph{Adv. Appl. Probab.} 48 (2016), 972--988, DOI 10.1017/apr.2016.61.
+\bibitem{MYH} K. V. Mitov, N. M. Yanev and O. Hyrien, Multitype branching processes with inhomogeneous Poisson immigration, \emph{Adv. Appl. Probab.} (2019), DOI 10.1017/apr.2018.81.
+\bibitem{Norris} J. R. Norris, \emph{Markov Chains}, Cambridge University Press, 1997.
+\bibitem{GK} A. Gupta and M. Khammash, Computational identification of irreducible state-spaces for stochastic reaction networks, \emph{SIAM J. Appl. Dyn. Syst.} 17 (2018), 1213--1266, DOI 10.1137/17M1134299.
+\bibitem{XHW} C. Xu, M. C. Hansen and C. Wiuf, Structural classification of continuous time Markov chains with applications, arXiv:2006.09802v3, DOI 10.1080/17442508.2021.2017937.
+\bibitem{Xu} C. Xu, Exponential ergodicity of first order endotactic stochastic reaction systems, arXiv:2601.00176v1 (2026).
+\bibitem{closed} B. Stone, All closed communication classes and their exact absorption probabilities in finite linear reaction networks, December 29, 2026. \href{https://github.com/blakestone-x/math/blob/797e8b43008ff4e52c62ebe6c204311b9d37c22b/Probability/WuKangJia-LinearReactionNetworks-AllSpectralRegimes-ExactTightnessAndBoundaryStationaryConvergence-20261229/AllClosedCommunicatingClasses/manuscript.pdf}{Immutable companion manuscript (PDF).}
+\end{thebibliography}
+\end{document}

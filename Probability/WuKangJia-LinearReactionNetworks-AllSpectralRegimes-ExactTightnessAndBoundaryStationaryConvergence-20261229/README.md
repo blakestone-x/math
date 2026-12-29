@@ -18,3 +18,5 @@ Developed with AI assistance; independent internal audits are not external peer 
 
 - [All positive recurrent classes and marked absorption PGF](PositiveRecurrentClasses/README.md): separately dual-audited exact class/mass formulas, classical Petri net/reaction-network class theory credited.
 - [All closed communicating classes and exact entry probabilities](AllClosedCommunicatingClasses/README.md): complete Boolean immortal-token characterization, including nonpositive-recurrent classes, exact marked absorption with support filtering. Does not classify recurrence subtype.
+
+- [Every closed class recurrence trichotomy and exact return exponent](AllClosedClassRecurrence/README.md): dual-audited complete positive recurrent/null recurrent/transient classification, arbitrary token-modulated emission and critical β=1 endpoint. Classical branching-immigration thresholds/Poisson formula credited.

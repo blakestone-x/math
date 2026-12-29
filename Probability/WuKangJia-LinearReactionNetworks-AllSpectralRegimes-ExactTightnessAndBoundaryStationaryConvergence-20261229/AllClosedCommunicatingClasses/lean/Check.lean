@@ -1,0 +1,19 @@
+import Full
+#print axioms ExtinctionBooleanFormal.mem_step
+#print axioms ExtinctionBooleanFormal.step_inflation
+#print axioms ExtinctionBooleanFormal.step_mono
+#print axioms ExtinctionBooleanFormal.stage_monotone
+#print axioms ExtinctionBooleanFormal.stage_fixed_forever
+#print axioms ExtinctionBooleanFormal.stage_fixed_at_card
+#print axioms ExtinctionBooleanFormal.stage_extinct
+#print axioms ExtinctionBooleanFormal.extinct_iff_final
+#print axioms ExtinctionBooleanFormal.immortal_rule
+#print axioms ExtinctionBooleanFormal.immortalCount_append
+#print axioms ExtinctionBooleanFormal.immortalCount_cons
+#print axioms ExtinctionBooleanFormal.immortal_offspring_count
+#print axioms ExtinctionBooleanFormal.immortal_monotone
+#print axioms ExtinctionBooleanFormal.reachable_monotone
+#print axioms ExtinctionBooleanFormal.mutual_constant
+#print axioms ExtinctionBooleanFormal.communicating_replacement_count
+#print axioms ExtinctionBooleanFormal.communicating_immortal_rule
+#print axioms ExtinctionBooleanFormal.communicating_immigration
