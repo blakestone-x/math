@@ -1,0 +1,24 @@
+import Full
+#print axioms CoordinateSubsetFormal.subset_count
+#print axioms CoordinateSubsetFormal.containing_count
+#print axioms CoordinateSubsetFormal.projected_dot_sum
+#print axioms CoordinateSubsetFormal.choose_ratio
+#print axioms CoordinateSubsetFormal.exact_subset_isotropy
+#print axioms ReplicaMomentFormal.avg_dot
+#print axioms ReplicaMomentFormal.expected_avg_dot
+#print axioms ReplicaMomentFormal.replica_second_moment
+#print axioms ReplicaProjectionFormal.projection_fixes
+#print axioms ReplicaProjectionFormal.projection_idempotent
+#print axioms ReplicaProjectionFormal.projection_trace
+#print axioms ReplicaProjectionFormal.transformed_covariance
+#print axioms ReplicaProjectionFormal.transformed_trace
+#print axioms ReplicaProjectionFormal.residual_covariance
+#print axioms ReplicaProjectionFormal.residual_trace
+#print axioms ReplicaProjectionFormal.trace_gram
+#print axioms ReplicaProjectionFormal.finite_covariance_push
+#print axioms ReplicaProjectionFormal.finite_expected_norm_push
+#print axioms ReplicaProjectionFormal.projection_symmetric
+#print axioms ReplicaProjectionFormal.expected_residual_exact
+#print axioms ReplicaProjectionFormal.expected_projected_exact
+#print axioms ReplicaFullFormal.actual_matrix_covariance
+#print axioms ReplicaFullFormal.all_replica_norm_moments

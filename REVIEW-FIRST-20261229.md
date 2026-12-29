@@ -2,6 +2,24 @@
 
 *Editorial ranking of selected current results, 29 December 2026. Ranked by breadth, direct relevance to an identified open question, and verification evidence; not a claim of absolute impact or priority. Every manuscript here is AI-assisted. Internal mathematical audits and Lean verification are not external peer review; novelty claims remain provisional.*
 
+## Current review priority (08:11 CST)
+
+Selected by breadth, direct source-question coverage and evidence, not an absolute ranking or a priority guarantee. All entries are AI-assisted and independently internally audited; additional formal components are labeled. No external expert acceptance is inferred.
+
+| Priority | Result | Exact scope / verification |
+|---:|---|---|
+| 1 | [All-surface spanning quadrangulation classification](Topology/Endo-Noguchi-Sano-Spanning-Quadrangulations-All-Closed-Surfaces-QEven-Classification-20261229/README.md) | Complete q-even structural criterion, polynomial recognition; homology rank on allowable-prime class only. Prose. |
+| 2 | [Osgood heat-equation open lifespan](Analysis/Joseph-Ovhal-General-Convex-Osgood-Exact-Open-Lifespan-20261229/README.md) | Exact deterministic open lifespan and worst-case tempered threshold, every weight. No endpoint or noise claim. Prose. |
+| 3 | [Mixed fractional half-cylinder spectral count](Analysis/Ignatev-Nazarov-Nichitenko-Tursunbaev-Fractional-Half-Cylinder-Infinite-Discrete-Spectrum-20261229/Sharp-Threshold-Counting/README.md) | Universal negative uniqueness answer and sharp counting order; no leading coefficient. Prose. |
+| 4 | [All finite-rank graphical quadratic comparison](Mathematical-Physics/Nechita-Laurent-All-Finite-Rank-Graphical-Quadratic-Comparison-20261229/README.md) | Exact asymptotic q/r and global loopless supremum. [Actual Lean finite replica algebra](Mathematical-Physics/Nechita-Laurent-All-Finite-Rank-Graphical-Quadratic-Comparison-20261229/Lean/FiniteRankReplicas/README.md); asymptotic proof prose. |
+| 5 | [All-order finite P4-free disjoint stars](Combinatorics/Kittipassorn-Tulabadee-P4-Free-Disjoint-Stars-Exact-Finite-Extremizers-20261229/README.md), [three-vertex case](Combinatorics/Kittipassorn-Tulabadee-P4-Free-Disjoint-Stars-Exact-Finite-Extremizers-20261229/Three-Vertex-Stars/README.md) | All a≥3 exact finite optimum and eventual source threshold. [Lean pair product](Combinatorics/Kittipassorn-Tulabadee-P4-Free-Disjoint-Stars-Exact-Finite-Extremizers-20261229/Lean/StarPairConvex/README.md) and [quadratic balancing](Combinatorics/Kittipassorn-Tulabadee-P4-Free-Disjoint-Stars-Exact-Finite-Extremizers-20261229/Three-Vertex-Stars/Lean/TriangleStar/README.md), exhaustive integer checks; global graph prose. |
+| 6 | [Uniform positive LLY curvature reduction](Discrete-Mathematics/He-Huang-Yang-Yuan-Constant-Positive-Lin-Lu-Yau-Large-Complement-Degree-20261229/README.md) | Every integer offset, all diameters: high complement degree iff coedge-regular; finite exceptions not enumerated. Prose. |
+| 7 | [Permutation reservoirs Ewens(2) correspondence](Combinatorics/Hiveley-Schneider-Zeilberger-Permutation-Reservoirs-Ewens-Width-Profile-20261229/README.md) | Exact width profile and full normality candidate, joint capacity/count limit separately. [Lean record-block core](Combinatorics/Hiveley-Schneider-Zeilberger-Permutation-Reservoirs-Ewens-Width-Profile-20261229/Lean/ReservoirRecords/README.md). |
+| 8 | [Canonical transported spin-chain interaction summability](Mathematical-Physics/Szczepanek-Canonical-Transported-Interactions-One-Dimensional-All-Time-20261229/README.md) | All-time 1D superexponential spatial generator, all source F and polynomial diameter norms. [Lean integer hull](Mathematical-Physics/Szczepanek-Canonical-Transported-Interactions-One-Dimensional-All-Time-20261229/Lean/IntegerHull/README.md); operator theorem prose. |
+
+The detailed earlier editorial highlights below are retained as a historical review record. For the full repository see the root README, TOP-RESULTS and RELEASE-INDEX.
+
+
 ### 07:50 CST additions — structural and joint-limit theorems
 
 - **[All-time canonical spin-chain interaction transport](Mathematical-Physics/Szczepanek-Canonical-Transported-Interactions-One-Dimensional-All-Time-20261229/README.md).** Arbitrary-range, arbitrary-body one-dimensional generators with all exponential spatial moments and all-exponential-cardinality seeds, source (F) and polynomial diameter norms. This is canonical interaction summability, not a new local observable locality theorem; Araki and Pérez-García–Pérez-Hernández credited. [Lean variable integer hull component](Mathematical-Physics/Szczepanek-Canonical-Transported-Interactions-One-Dimensional-All-Time-20261229/Lean/IntegerHull/README.md); operator theorem audited prose.
