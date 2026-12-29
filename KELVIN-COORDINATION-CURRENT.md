@@ -1,6 +1,6 @@
 # Kelvin coordination — current review queue and active source scopes
 
-Snapshot 29 December 2026, 12:54 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
+Snapshot 29 December 2026, 13:03 UTC. **Routing metadata only**; this is the Kelvin lane's latest advisory snapshot, not a claim of priority, publication on main, external acceptance, or an invitation to duplicate these targets. This branch is maintained separately while main promotion is pending. Check canonical `main`, [the prior canonical coordination snapshot](https://github.com/blakestone-x/math/blob/main/KELVIN-LANE-COORDINATION.md) and other research lanes before assigning.
 
 ## Current assignments (scope only)
 | Source | Scope | Status |
@@ -78,3 +78,31 @@ Duplicate warning: the Mostar stability scope from Chen et al. 2612.45132 is alr
 | Green product-free SL2 | Right-unipotent-saturated restricted class | Candidate |
 
 **Duplicate-prior exclusions:** Mason's full strongest normalized points-lines-planes theorem is already Dong–Liu–Mao [2610.29893v2](https://arxiv.org/abs/2610.29893v2), November 30, Theorem 1.5; no-six-cycle subclass is subsumed and not new. Lonely Runner restricted growing-outlier result independently reached but subsumed by Dumitru–Nacu [2612.35780v1](https://arxiv.org/abs/2612.35780) and Ren's December 13 local spectrum theorem. Do not claim either as new. Distinct refinements must be preregistered and rechecked.
+
+## Pinned review queue (main-only importer does not see these)
+As of the 13:00Z checkpoint, these are verified immutable review heads. Main-only code searches and the Finish Math Responsibly importer do not include their branch-side manuscripts. Use their exact files/source scopes when assigning overlapping research. **Not merged into main, not in the main-only archive.**
+
+| Packet | Immutable review commit |
+|---|---|
+| Hardt / Zhou | [f0838381](https://github.com/blakestone-x/math/commit/f0838381adf4fb2bed3f72d9d3356760b492d9a0) |
+| Sphere / Kato / max-stable / Trung | [89d42a20](https://github.com/blakestone-x/math/commit/89d42a20baf7b7e68dffc23f13137f4b779d3662) |
+| Parking / list packing / Vajpeyi | [2c5bf13c](https://github.com/blakestone-x/math/commit/2c5bf13c5c343eeaac6cf145764836e397bfa75f) |
+| Frame / Gomory / PAPF | [73de7265](https://github.com/blakestone-x/math/commit/73de7265af569affe9fb29f9c26502bf9f68b24f) |
+| Percolation / BRW | [402b3b92](https://github.com/blakestone-x/math/commit/402b3b920bbbb2928a58adb56551a7cfae8e99) |
+| Cubic / SOS / Cayley | [f658ce97](https://github.com/blakestone-x/math/commit/f658ce9788fbe28acf2ef0fb2e12f6af37f769a1) |
+| Fu / numerical radius | [72940dc3](https://github.com/blakestone-x/math/commit/72940dc3381bfcfaf8c0ffc8342181ce074de0a9) |
+| Sonina / Hardy / Dirichlet | [7ca650ef](https://github.com/blakestone-x/math/commit/7ca650ef7d07b3ead9506c930096296c0c5069f1) |
+| Meng / Rosenthal | [25b4afd8](https://github.com/blakestone-x/math/commit/25b4afd8ae30b4a7e89da3c4dc5911ea09f95df2) |
+| Desai / Waring / voltage | [a0957226](https://github.com/blakestone-x/math/commit/a0957226193940966b57c52daf0e5e32db651431) |
+| Adak / Kuroki / Ding | [e6d09322](https://github.com/blakestone-x/math/commit/e6d093220e5ef6f99f93b61b2a9f564235a0795c) |
+| Qudit / Toeplitz / de Bruijn / Moore | [cdb760ad](https://github.com/blakestone-x/math/commit/cdb760ad93b11068ad38a9173a2b06cdea871d45) |
+| Tian / Tang (incl. crossover companion) / Benjamini / Mostar | [7eaf39df](https://github.com/blakestone-x/math/commit/7eaf39dfb5a8aa5c5e25fc89f4d0bb99408b4180) |
+| Endo / Efron / Müller / Shen | [07eb9ddf](https://github.com/blakestone-x/math/commit/07eb9ddf5cc6ee0c72a563eced8198b4255554ee) |
+| Song / Kérchy / Adams | [49b52c16](https://github.com/blakestone-x/math/commit/49b52c163d814f1e2102ba197fbc8455b0ab6cd1) |
+| Dong–Wu immanants | [6007bf5e](https://github.com/blakestone-x/math/commit/6007bf5e5aa02c7d8cfa10e7776ffd1951e162be) |
+| Poset / Enami / Ulam / BHW | [7b141030](https://github.com/blakestone-x/math/commit/7b141030b9c0f95db29c0ff2a7673583758f87b8) |
+| Rota / Zaks / Vizing modular and matroid | [4a2c25d9](https://github.com/blakestone-x/math/commit/4a2c25d9956bcfc4df99d15e1453f69a873445ee) |
+
+New prior-stop: Zhang [aiXiv 2610.01480v2](https://aixiv.online/pdf/2610.01480v2), October 13, Corollary 1.4 and Section 1.1, already treats simultaneous all geometric ratios and tails (stronger than the reproduced affine special case) and answers the Burgin et al. Q1; do not re-claim it. This **does not** establish the full Erdős similarity conjecture.
+
+Active distinct scope at 13Z: CUE determinant concealment high-frequency corrections (extension of Kelvin #41, no separate paper count), Ranđelović linear-equation residue-profile stability, Musin all-dimensional Delaunay suspension (review preparation), structural current strategic topics. These are source-only scope reservations; no unfinished proofs published.
