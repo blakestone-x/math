@@ -74,6 +74,9 @@
 
 **[Exact Henderson L² essential spectrum via pair correlations and structure factor](Mathematical-Physics/Frommer-Hanke-Henderson-Exact-Essential-Spectrum-20261229/README.md)** · Complete essential-spectrum union for source Jacobian, even/radial subspaces and exact conditional continuous interval, essential resolvent/Fredholm classification. Compact cumulants leave essential spectrum unchanged; embedded structure may vary. Classical Calkin mechanism/source decomposition credited. Two cold audits.
 
+
+**[Balanced triangle-free partition explicit large-p extremum](Graph-Theory/Li-Li-Wang-Wang-Balanced-Triangle-Free-Explicit-Large-P-Quota-20261229/README.md)** · Sharp exact bipartite quota structure p≥3, explicit leading coefficient and optimal shore size in source's sufficiently-large-p triangle-free graph regime, exact integer crossing. Source structural extremizers prior; all-p graph problem open. Two cold audits.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

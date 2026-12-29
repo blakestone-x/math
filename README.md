@@ -112,6 +112,9 @@
 **[Exact Henderson L² essential spectrum via pair correlations and structure factor](Mathematical-Physics/Frommer-Hanke-Henderson-Exact-Essential-Spectrum-20261229/README.md)** · Complete essential-spectrum union for source Jacobian, even/radial subspaces and exact conditional continuous interval, essential resolvent/Fredholm classification. Compact cumulants leave essential spectrum unchanged; embedded structure may vary. Classical Calkin mechanism/source decomposition credited. Two cold audits.
 
 
+**[Balanced triangle-free partition explicit large-p extremum](Graph-Theory/Li-Li-Wang-Wang-Balanced-Triangle-Free-Explicit-Large-P-Quota-20261229/README.md)** · Sharp exact bipartite quota structure p≥3, explicit leading coefficient and optimal shore size in source's sufficiently-large-p triangle-free graph regime, exact integer crossing. Source structural extremizers prior; all-p graph problem open. Two cold audits.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 **Geometric entropy priority correction (28 December):** [He WRS-P004712-v1](https://worldresearchstate.com/research/papers/WRS-P004712/v/1/) already covers all labelled Euclidean varying-radius regimes, including near-diameter cube and torus. [Exact packet comparison](Probability/Vippathalla-Coon-Badiu-Random-Geometric-Graph-Entropy-All-Fixed-Radii-Exact-Universal-Region-20261226/Priority-Editorial-20261228.md) distinguishes remaining general-norm, dense structural and explicit one-dimensional refinements. All priority provisional.
