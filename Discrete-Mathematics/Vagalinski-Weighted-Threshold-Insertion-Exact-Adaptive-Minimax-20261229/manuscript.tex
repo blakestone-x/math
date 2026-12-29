@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[textwidth=6.5in,top=0.82in,bottom=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\capc}{C}
+\newcommand{\q}{q}
+\title{Weighted threshold insertion for arbitrary positive weights:\\exact adaptive minimax and the necessity of three rounds}
+\author{Fathom research collaboration\\ \small Prepared for Blake Stone with AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Vagalinski's geometric-weight threshold insertion game admits an exact two-round optimal strategy. We give an exact polynomial-time dynamic program for every positive rational weight sequence, for both deterministic and privately randomized insertion slots when the queries themselves are deterministic. Our recurrence follows from an additive worst-case query-count principle for independent unread intervals. A second capacity formula yields explicit instances in which two rounds are strictly suboptimal. For six equal weights and three queries, the optimal adaptive regret is \(1/3\), rather than \(1/2\) in two rounds, for deterministic insertion; the corresponding values for randomized insertion are \(3/16\) and \(1/4\). Both strict gaps persist for arbitrarily slowly decreasing geometric weights. This gives a negative answer to a general extension of two-round sufficiency, not a classification of the decays for which two rounds suffice.
+\end{abstract}
+
+\section{Game and local costs}
+Vagalinski \cite{V} considers an unknown nondecreasing list \(0\le a_1\le\cdots\le a_n\le1\), with a reader making \(K\) distinct rank queries before learning a threshold \(t\in[0,1]\). Inserting at slot \(j\) costs
+\[
+ c_a(j,t)=\sum_{i\le j}\lambda_i(a_i-t)_+
+       +\sum_{i>j}\lambda_i(t-a_i)_+ .
+\]
+The source takes \(\lambda_i=2^{-i-1}\), determines both deterministic-query minimax values, and proves that two rounds suffice. Its Section 6 asks how far this two-round strategy extends to more slowly decreasing weights. We use arbitrary positive weights \(\lambda_1,\ldots,\lambda_n\). We retain the precise source information model: queries are deterministic and are made without knowing \(t\); only the final slot may be privately randomized. The input is fixed independently of that random draw. Querying fewer ranks is equivalent to querying exactly \(K\) and ignoring some extra answers. A round is a batch whose ranks are chosen before any answers from that batch are observed.
+
+There are two known artificial endpoints \(a_0=0,\ a_{n+1}=1\). A \emph{run} \(I\) is a maximal contiguous interval of unread ranks, with known neighboring values \(\ell\le h\) and width \(w=h-\ell\). Write its weights in order as \(u_1,\ldots,u_m\), and put \(W=\sum_i u_i\), \(L_j=\sum_{i\le j}u_i\), \(R_j=W-L_j\). Define
+\begin{equation}
+ V_{\rm det}(I)=\max_{0\le j<m}\frac{R_j L_{j+1}}{R_j+L_{j+1}},
+ \qquad V_{\rm mix}(I)=\frac{W}{4}.
+ \label{eq:local}
+\end{equation}
+Both are zero for the empty run.
+
+\begin{lemma}[Local loss]
+For either slot convention, the exact optimal worst-case regret after any transcript is \(\max_I w_I V(I)\) over its runs.
+\end{lemma}
+\begin{proof}
+This is the two-endpoint argument of \cite[Lemma 2.1]{V}, for general weights. If the threshold lies outside every open run value interval, a zero-loss slot is known. Otherwise it lies in exactly one open interval; moving a slot to that interval's boundaries does not increase loss. Normalize the run's value interval to \([0,1]\). At normalized threshold \(\theta\), the all-zero and all-one completions yield respective costs \(R_j\theta\) and \(L_j(1-\theta)\). Every sorted completion incurs at most their maximum, because charges occur only to one side of the true threshold rank.
+
+For a deterministic slot and \(L_j/W\le\theta\le L_{j+1}/W\), the smallest possible maximum is
+\[\min(R_j\theta,L_{j+1}(1-\theta)).\] These two lines cross inside this interval; maximizing over \(\theta\) and all \(j\) proves the first formula in \eqref{eq:local}. For a random slot \(J\), write \(X=\mathbb E L_J\). The two completions force the maximum of \((1-\theta)X\) and \(\theta(W-X)\), which is at least \(W\theta(1-\theta)\). Mix the two adjacent slots whose prefix weights bracket \(W\theta\) to realize \(X=W\theta\). For any sorted completion both slots can be charged only on the same side of the actual threshold rank (or not charged at all), so the same bound is an upper bound. Its maximum is \(W/4\). Rescaling by width completes the proof. Every consistent completion on which we test the reader gives the same deterministic query transcript, so the lower bound uses a single admissible fixed input, not an adaptive choice based on the private slot draw.
+\end{proof}
+
+\section{Exact additive query count}
+Fix tolerated regret \(D>0\). For a single run \(I\) of width \(w\ge0\), let \(q(I,w)\) be the smallest worst-case number of remaining deterministic queries sufficient to ensure terminal regret at most \(D\). It is an integer between \(0\) and \(|I|\). It vanishes precisely when \(wV(I)\le D\). If \(q(I,w)>0\), it satisfies
+\begin{equation}
+ q(I,w)=1+\min_{p\in I}\ \max_{0\le x\le w}
+      \{q(I_L,x)+q(I_R,w-x)\},
+ \label{eq:count}
+\end{equation}
+where \(I_L,I_R\) are the ranks before and after pivot \(p\).
+
+\begin{lemma}[Additivity]
+For an arbitrary collection of unread runs in a transcript, the exact optimal worst-case number of additional queries is the sum of the respective \(q(I,w)\). This includes strategies that adaptively interleave queries across runs.
+\end{lemma}
+\begin{proof}
+Induct on the total number of unread ranks, simultaneously proving \eqref{eq:count}. The zero-query test follows from the local lemma. Otherwise the first query lies in some run \(I\). Its answer can be any value splitting the width into \(x,w-x\), independently of the other runs: their consistent completions form a Cartesian product, because the observed boundary values impose all their joint ordering restrictions. The child transcript has one fewer unread rank, so by induction the optimal remaining query count is the sum of the two child values and the unchanged values in the other runs. Taking the worst answer and minimizing over pivots in \(I\) proves the displayed recurrence if \(q(I,w)>0\). The maxima are attained because the query count has finite integer range. Querying a run already requiring zero queries cannot reduce the requirements of other runs and costs at least one. Minimizing over first queries in all runs therefore yields exactly the sum. Absolute positions of numerical intervals are irrelevant by translation and scaling of the local cost. The induction gives a matching strategy and adversary even when the allocation of remaining queries is not committed in advance.
+\end{proof}
+
+\section{Width capacities}
+Take \(D=1\). Write \(C(I,k)\) for the largest feasible width with \(k\) additional queries. The feasible set is in fact the closed interval \([0,C(I,k)]\), proved below, with infinity interpreted as all nonnegative widths. For nonempty \(I\), \(C(I,0)=1/V(I)\); for \(k\ge |I|\), including the empty run, \(C(I,k)=\infty\).
+
+\begin{theorem}[Exact minimax algorithm]
+For \(1\le k<|I|\),
+\begin{align}
+ C(I,k)&=\max_{p\in I}D_p(I,k),\\
+ D_p(I,k)&=\min\left\{C(L,k-1), C(R,k-1),
+       \min_{0\le a\le k-2}\big(C(L,a)+C(R,k-2-a)\big)\right\},
+ \label{eq:cap}
+\end{align}
+where \(L,R\) are the intervals left and right of \(p\), and the inner minimum is omitted for \(k=1\). The exact minimax regret with \(K\) queries is \(1/C([n],K)\) (zero when \(K=n\)). This yields a polynomial-time algorithm for binary-encoded positive rational weights.
+\end{theorem}
+\begin{proof}
+After a pivot answer \(x\in[0,w]\), Lemma 2 implies feasibility if and only if the remaining \(k-1\) queries can be allocated between the children: some \(a=0,\ldots,k-1\) satisfies
+\[
+ x\le C(L,a),\qquad w-x\le C(R,k-1-a).
+\]
+Budgets beyond a child's size may be ignored. Thus the intervals
+\[
+ [\,w-C(R,k-1-a),\,C(L,a)\,],\quad 0\le a\le k-1,
+\]
+must cover \([0,w]\). By induction their endpoints are nondecreasing in \(a\), since capacity is nondecreasing in budget. The first must begin at or below zero, the last end at or above \(w\), and consecutive intervals must overlap. These are exactly the upper bounds on \(w\) in \eqref{eq:cap}. For necessity, a gap between consecutive intervals lies within \([0,w]\), since all \(C\) are nonnegative, and no earlier or later interval can cover it. For sufficiency, starting at zero and joining successive intervals covers the full target; truncation to \([0,w]\) cannot create a gap. Infinite endpoints have the same interpretation. This proves the recurrence and the inclusive interval of feasible widths by induction. For \(k<|I|\) the capacity is finite: for each pivot either one child has size at least \(k\), giving a finite endpoint bound, or both child sizes are at most \(k-1\) and positive, and one can allocate \(a<|L|\), \(k-2-a<|R|\), since \(|L|+|R|\ge k\). This gives a finite inner bound. Capacities are positive.
+
+Local losses scale linearly in widths, so the capacities for target \(D>0\) are \(D\) times the displayed capacities. Since the initial width is one, minimax is their reciprocal. A maximizing pivot and any feasible budget split after its answer yield an optimal adaptive policy recursively. The local lemma supplies its final slot rule. If \(D\) is below the reciprocal, some transcript and consistent completion defeat every deterministic reader; this follows from the exact additive count lemma.
+
+Compute the capacities in increasing interval length, for \(k\le K\), giving \(O(n^2K)\) cells. Each scans at most \(n\) pivots and \(O(K)\) allocations, for \(O(n^3K^2+n^3)\) arithmetic operations and \(O(n^2(K+1))\) space. Each base rational \(1/V(I)\) has polynomial encoding length by \eqref{eq:local}. Every finite recurrence entry is selected from a child entry or a sum of entries on disjoint child intervals. Consequently it is a sum of at most \(n\) base entries on disjoint nonempty intervals, by induction, and its rational encoding length is polynomial. Comparisons, addition and reciprocals therefore remain bit-polynomial. Infinity is represented separately.
+\end{proof}
+
+\section{A two-round formula}
+For a run \(I\), write \(C^1(I,k)\) for the capacity using a fixed nonadaptive batch of at most \(k\) queries. It is infinity if \(k\ge|I|\). Otherwise it is the maximum, over placements of \(k\) pivots, of the minimum \(1/V(J)\) over surviving nonempty subruns \(J\). Indeed the adversary can place the entire width in any one chosen surviving subrun by giving equal answers below and above that run, while each resulting width is at most the original width.
+
+Fix the first batch \(F\) of size \(r\le K\), leaving \(r+1\) runs \(I_j\) including empty gaps. Its answers can realize every nonnegative vector of widths \(w_j\) summing to the initial width \(w\). The best last batch can allocate its \(b=K-r\) queries after observing these widths.
+
+\begin{lemma}[Exact capacity of a fixed first batch]
+For \(K<n\) the capacity is
+\begin{equation}
+ C_F^2=\min_{\substack{0\le z_j\le|I_j|,\ z_j\in\mathbb Z\\
+                     \sum_j z_j=b+1}}
+       \sum_{j:z_j>0} C^1(I_j,z_j-1).
+ \label{eq:two}
+\end{equation}
+The two-round capacity is the maximum of this expression over all first batches of size at most \(K\).
+\end{lemma}
+\begin{proof}
+Let the local required query count in the final round be the least \(k_j\) for which \(w_j\le C^1(I_j,k_j)\). The last batch can succeed exactly when \(\sum_j k_j\le b\), since the runs are independent and the local terminal loss test is the conjunction of their tests. If the sum exceeds \(b\), some integers \(z_j\le k_j\) total \(b+1\). For positive \(z_j\), requiring at least that many queries means \(w_j>C^1(I_j,z_j-1)\). Summing proves \(w>C_F^2\). Conversely for \(w\) greater than the minimum, take a minimizing vector and distribute the positive excess above its sum among the positive-\(z_j\) runs, assigning zero to the others. This forces all the strict inequalities and hence too many queries. Those widths can be realized by the first answers, independent of the private slot draw. The last batch cannot satisfy all the local requirements, and a completion in a failing run supplies the fixed input. This proves equality, with the endpoint feasible. All summands in the minimum are finite, and the minimum is nonempty since \(K<n\).
+\end{proof}
+For fixed \(n,K<n\), both the fully adaptive and two-round capacities, and hence their reciprocal regrets, are continuous in the positive weights. Indeed the base reciprocal local costs are positive continuous functions; the recurrences use finitely many sums, minima and maxima with infinite values only at fixed combinatorially prescribed budget limits. The resulting capacities are finite and positive.
+
+\section{Six ranks, three queries}
+\begin{theorem}[Strict three-round advantage]
+For \(n=6,K=3\) and \(\lambda_i=1\), the optimal fully adaptive regrets are \(1/3\) (deterministic slot) and \(3/16\) (randomized slot). The best two-round regrets are respectively \(1/2\) and \(1/4\). The strict separation persists for \(\lambda_i=\rho^{i-1}\) with \(\rho<1\) sufficiently close to one.
+\end{theorem}
+\begin{proof}
+For equal weights \(V_{\rm det}(m)=\lfloor(m+1)^2/4\rfloor/(m+1)\) by \eqref{eq:local}, and \(V_{\rm mix}(m)=m/4\). Both increase in length. Balancing the gaps of \(k<m\) fixed queries minimizes the longest surviving run, of length \(\lceil(m-k)/(k+1)\rceil\). Hence \(C^1(m,k)=1/V(\lceil(m-k)/(k+1)\rceil)\).
+
+The complete needed adaptive capacity table is below, obtained by \eqref{eq:cap}, scanning every pivot \(l=0,\ldots,m-1\). In each row the entries are for \(k=0,\ldots,\min(3,m-1)\); larger budgets give infinity when \(k\ge m\). The mixed column divides capacity by four.
+\[
+\begin{array}{c|l|l}
+m&C_{\rm det}(m,k)&C_{\rm mix}(m,k)/4\\ \hline
+1&2&1\\
+2&3/2,\ 2&1/2,\ 1\\
+3&1,\ 2,\ 4&1/3,\ 1,\ 2\\
+4&5/6,\ 3/2,\ 2,\ 4&1/4,\ 1/2,\ 1,\ 2\\
+5&2/3,\ 3/2,\ 2,\ 4&1/5,\ 1/2,\ 1,\ 2\\
+6&7/12,\ 1,\ 2,\ 3&1/6,\ 1/3,\ 5/6,\ 4/3
+\end{array}
+\]
+For two rounds all patterns of first observations are represented by unordered nonnegative length partitions of \(6-r\) into \(r+1\) parts. Formula \eqref{eq:two} is symmetric here. Enumerating the integer allocations with \(\sum z_j=4-r\) yields:
+\[
+\begin{array}{c|c|cc}
+ r&\text{sorted run lengths}& C_{F,\rm det}^2 & C_{F,\rm mix}^2/4\\ \hline
+0 &(6)&2&1\\
+1 &(0,5)&2&1\\
+1 &(1,4)&2&1\\
+1 &(2,3)&2&1\\
+2 &(0,0,4)&3/2&1/2\\
+2 &(0,1,3)&2&1\\
+2 &(0,2,2)&2&1\\
+2 &(1,1,2)&2&1\\
+3 &(0,0,0,3)&1&1/3\\
+3 &(0,0,1,2)&3/2&1/2\\
+3 &(0,1,1,1)&2&1
+\end{array}
+\]
+The tables are reproduced by the accompanying exact rational script, which checks the proven recurrences rather than sampling lists. Their maxima give the announced regrets. With three queries full adaptation requires at most three rounds, so both gaps force three rounds. Continuity of the four values proves both inequalities survive for geometric weights \(\rho^{i-1}\) as \(\rho\) tends to one from below. They also survive along \(1-(i-1)\epsilon\) for sufficiently small positive \(\epsilon\).
+\end{proof}
+
+\section*{Scope and provenance}
+The source already gives a sharper closed form for the geometric weights halving at each rank, including the two-round strategy, and its local endpoint argument is fundamental to this work. Our general result is an exact polynomial-time method for deterministic queries with arbitrary positive rational weights and a demonstrated failure of two-round sufficiency for more slowly decreasing weights. It does not settle the optimal distribution of randomized \emph{queries}, classify the good decay rates, or claim a polynomial algorithm for choosing the optimal first batch in the general two-round problem. General adversarial dynamic programming and interval covering are standard techniques. The manuscript was developed using generative AI and independently mathematically checked within the research collaboration; it is not externally peer reviewed. The accompanying arithmetic check is supplemental, not a replacement for the proof.
+
+\begin{thebibliography}{9}
+\bibitem{V} D.~Vagalinski, \emph{Optimal adaptive queries for weighted threshold insertion}, arXiv:2612.43717v1, 27 December 2026, especially Eq.~(1), Theorem~1.1, Lemma~2.1 and Section~6. \url{https://arxiv.org/abs/2612.43717v1}.
+\end{thebibliography}
+\end{document}
+
