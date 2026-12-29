@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Counting Disjoint Shortest Lattice Paths Is \(\#\mathrm P\)-Complete in Five Layers}
+\author{Blake Stone \and AI-assisted research collaboration}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In his 2024 survey on combinatorial interpretations, Igor Pak asks whether counting collections of nonintersecting shortest lattice paths between prescribed pairs of points in \(\mathbb N^3\), with unary coordinates, is \(\#\mathrm P\)-complete. We prove this claim, under polynomial-time Turing reductions, even for instances contained in five consecutive coordinate layers, with distinct terminals and nonzero distances. The reduction from counting independent sets of planar bipartite graphs is parsimonious. It combines an orthogonal segment representation of a planar bipartite graph with a two-route shortest path for every segment and forced unit paths that exclude intermediate routes. This is a proposed answer to the stated counting-complexity question, not to the distinct existence or edge-disjoint-only problems.
+\end{abstract}
+
+\section{Problem and result}
+The lattice graph on \(\mathbb N^d\) has an undirected edge between two points if their difference is a signed coordinate unit vector. Given ordered pairs of terminals \((A_i,B_i)\), \(1\le i\le m\), count the ordered collections of shortest lattice paths from \(A_i\) to \(B_i\) that are pairwise vertex-disjoint. Write this number as \(f(A,B)\). Coordinates and the lists of pairs are part of the input; coordinates are represented in unary. This is the problem in Pak's survey~\cite[Section 13.5, item (3), p.~48 of author PDF]{pak}.
+
+\begin{theorem}
+For \(d=3\), \(f\) is \(\#\mathrm P\)-complete under polynomial-time Turing reductions. Hardness holds with all terminals distinct and positive pair distances, and even when the terminals belong to
+\[
+ \{(x,y,z)\in\mathbb N^3:1\le z\le5\}.
+\]
+Every pair in the reduction can moreover be oriented so that its displacement has nonnegative coordinates.
+\end{theorem}
+
+Our proof uses Vadhan's exact \(\#\mathrm P\)-completeness of counting independent sets in planar bipartite graphs~\cite{vadhan} and the constructive orthogonal segment contact representation theorem of de Fraysseix, Ossona de Mendez and Pach~\cite{segments}. The latter builds on planar bipartite grid intersection representations~\cite{hartman}. The new reduction between the two counting problems is exact: no correction factor is needed when converting the independent-set count to the path count.
+
+\section{Strict segment representation}
+\begin{lemma}
+Given a planar bipartite graph on \(n\) vertices, one can construct in polynomial time a horizontal/vertical segment representation with integer coordinates \(O(n)\), in which distinct horizontal segments lie on horizontal lines separated by at least four units and distinct vertical segments lie on vertical lines separated by at least four units. Each segment has length at least four. A horizontal segment and a vertical segment meet exactly when the corresponding graph vertices are adjacent, and every such meeting is in the relative interior of both segments.
+\end{lemma}
+\begin{proof}
+Find a planar embedding and use the algorithm of~\cite{segments} to represent vertices by horizontal or vertical segments with contacts exactly the graph's edges. Disconnected components can be handled separately and translated apart, with isolated vertices represented by separated positive-length segments. Swap the orientations within a component, if needed, to match the bipartition.
+
+Compress the ordered distinct endpoint coordinates on each axis to consecutive integer ranks, preserving equality and every strict inequality. This preserves all intersections and nonintersections. Multiply the ranks by 100 and extend both longitudinal endpoints of each segment by one unit. All horizontal--vertical contacts become strict interior intersections. For any original nonintersection of opposite directions at least one of the required weak coordinate inequalities fails by at least 100 before extension, so no nonedge is created. If a degenerate segment were present, the extension also makes it nondegenerate.
+
+Move each horizontal supporting line and each vertical supporting line by distinct rational offsets in \((0,1/4)\), keeping its longitudinal endpoints unchanged. Strict interior crossings remain strict; the margins ensure that all nonedges remain nonintersections. The offsets separate any previously coincident supporting lines of the same orientation. Compress the resulting distinct endpoint coordinates to integer ranks again and multiply by four. Every segment now has length at least four and the required line separation. Translate to positive integer coordinates. There are \(O(n)\) coordinate values and every step takes polynomial time.
+\end{proof}
+
+\section{Two-track paths}
+Let \(H\) be the graph being counted, and use the lemma's representation. Initially use levels \(-2,-1,0,1,2\) for convenience. Translate these by three at the end.
+
+For every horizontal segment \([a,b]\times\{y\}\) introduce the main terminal pair
+\[
+ ((a,y,0),(b,y,2)).
+\]
+For every integer \(x\) with \(a<x<b\) introduce the blocker pair
+\[
+ ((x,y,1),(x,y+1,1)).
+\]
+Each blocker is a unit edge and its shortest path is unique. A shortest main path is monotonically increasing in \(x,z\), has constant \(y\), and uses precisely two positive \(z\)-steps. To remain disjoint from the blockers it cannot visit level 1 at any interior \(x\). Thus both \(z\)-steps must be at \(a\), or both at \(b\). Splitting the two between the endpoints would traverse level 1 through interior \(x\) and meet a blocker. These are exactly two alternatives:
+\begin{align*}
+ \text{off: } &(a,y,0)\longrightarrow(a,y,2)\longrightarrow(b,y,2),\\
+ \text{on: } &(a,y,0)\longrightarrow(b,y,0)\longrightarrow(b,y,2).
+\end{align*}
+Each displayed arrow denotes the straight run of unit lattice edges. At level 0 the on route occupies the whole represented segment, while the off route occupies only its left endpoint.
+
+For every vertical segment \(\{x\}\times[c,d]\) introduce the main pair
+\[
+ ((x,c,-2),(x,d,0)),
+\]
+and for each integer \(c<y<d\) introduce the blocker pair
+\[
+ ((x,y,-1),(x+1,y,-1)).
+\]
+By the same argument there are exactly two alternatives for a disjoint shortest vertical main path:
+\begin{align*}
+ \text{off: } &(x,c,-2)\longrightarrow(x,d,-2)\longrightarrow(x,d,0),\\
+ \text{on: } &(x,c,-2)\longrightarrow(x,c,0)\longrightarrow(x,d,0).
+\end{align*}
+At level 0 the on route occupies the whole represented vertical segment, whereas the off route occupies only its upper endpoint.
+
+No path here is permitted to detour: a shortest lattice path has Manhattan length and is coordinate-monotone, since one step opposite the endpoint displacement or along a coordinate of zero displacement would require compensating steps and increase the length.
+
+\section{Exact count and all disjointness checks}
+Blockers for opposite orientations are on distinct layers, 1 and \(-1\). Blockers for the same orientation on different supporting lines are disjoint because the lines are separated by at least four units and each blocker extends just one unit transversely. Blockers for a single segment at different longitudinal coordinates are also disjoint. The transverse endpoint of any blocker cannot meet a main path belonging to a different segment of the same orientation, and it cannot meet a main path of the opposite orientation because the latter's level range is disjoint from the blocker layer. The two allowed main routes avoid their own blockers. Main paths of the same orientation lie in distinct parallel coordinate planes, so are disjoint.
+
+A horizontal and vertical main path have only layer 0 in common. Their projections can meet there only when the represented segments intersect. Such an intersection lies strictly inside both segments; hence both paths occupy its lattice vertex precisely when both are on. It follows that main paths intersect if and only if their corresponding graph vertices are adjacent and both are on.
+
+All terminals are distinct. Within an orientation this follows from line separation and the different main/blocker layers. Across orientations the blocker layers are different, and main endpoints in layer 0 cannot coincide because segment intersections are strict interior points. Every pair has positive length; in particular blockers are genuine unit paths rather than degenerate terminal pairs.
+
+Consequently the sets of on segments in feasible collections are exactly the independent vertex subsets of \(H\). Given any independent subset, choose the on route for each of its vertices and the off route for all other vertices, and take all forced blocker paths. This determines precisely one disjoint collection. Conversely every disjoint collection determines that subset and these unique routes. Therefore, writing \(N_{\mathrm{IS}}(H)\) for the number of independent sets,
+\[
+ f(A(H),B(H))=N_{\mathrm{IS}}(H).
+\]
+This is a parsimonious reduction from planar bipartite independent-set counting.
+
+With \(n\) graph vertices, the representation uses coordinates \(O(n)\), and each segment requires \(O(n)\) blockers, so there are \(O(n^2)\) terminal pairs. Coordinates remain \(O(n)\) after all shifts, ensuring polynomial unary input size. Translating the levels by three puts the construction in the five stated layers. All pairs' displacements are nonnegative coordinatewise. The reduction is polynomial-time.
+
+\section{Membership and completeness}
+For unary input, the sum of the prescribed Manhattan distances is polynomially bounded by the input length. A nondeterministic polynomial-time verifier chooses a canonical sequence of unit directions of precisely that length for each ordered pair. It checks the endpoints, the domain and that no two paths visit a common vertex. Invalid direction codes are rejected. Accepted computations are in bijection with feasible ordered collections, showing \(f\in \#\mathrm P\). The hardness result of~\cite{vadhan}, applied to the parsimonious reduction, supplies \(\#\mathrm P\)-hardness under polynomial-time Turing reductions. This proves the theorem.
+
+\section*{Prior work and scope}
+The two classical antecedents~\cite{vadhan,segments} are essential: neither independent-set hardness nor orthogonal segment representation is attributed to this work. Prior counting results for disjoint shortest paths in general graphs and optimization results in grids are not taken to imply this empty-lattice, specified-pair counting problem. Our exact reduction does not establish parsimonious \(\#\mathrm{SAT}\)-hardness, membership for binary coordinate input, hardness of the existence problem, or a corresponding theorem for two-dimensional grids. Nor does it require obstacles as separate input: each blocker is part of the stipulated terminal-pair list and is a uniquely determined shortest path. The proof and priority search are internally reviewed; external verification remains pending.
+
+\begin{thebibliography}{9}
+\bibitem{pak} I. Pak, \emph{What is a combinatorial interpretation?}, in Open Problems in Algebraic Combinatorics, AMS, 2024, pp.~191--260; \href{https://math.ucla.edu/~pak/papers/Polemic6-OPAC.pdf}{author PDF}, Section 13.5(3).
+\bibitem{vadhan} S. P. Vadhan, \emph{The complexity of counting in sparse, regular, and planar graphs}, SIAM J. Comput. 31(2) (2001), 398--427. \href{https://doi.org/10.1137/S0097539797321602}{DOI}.
+\bibitem{segments} H. de Fraysseix, P. Ossona de Mendez and J. Pach, \emph{A left-first search algorithm for planar graphs}, Discrete Comput. Geom. 13 (1995), 459--468. \href{https://cims.nyu.edu/~pach/publications/fraysseix.pdf}{Author PDF}.
+\bibitem{hartman} I. Ben-Arroyo Hartman, I. Newman and R. Ziv, \emph{On grid intersection graphs}, Discrete Math. 87 (1991), 17--28. \href{https://doi.org/10.1016/0012-365X(91)90069-E}{DOI}.
+\end{thebibliography}
+\end{document}

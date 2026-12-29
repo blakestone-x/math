@@ -466,6 +466,9 @@
 **[Lim opposite-pivot commutator obstruction in Lean 4](Algebra/Lim-Unitriangular-Supercharacters-All-Characteristic-Two-Conjectures-20261229/Lean-Actual-Opposite-Pivot-Obstruction/README.md)** · 12 actual theorems, 24 standard-only axiom reports in two fresh pinned builds. Arbitrary field and actual finite-dimensional algebra submodules, common opposite echelon pivots, triangular affine dual family, nontrivial commutator in I. Halasi group induction, source submatrix and representation-degree inference remain audited prose.
 
 
+**[Pak OPAC §13.5(3): counting disjoint shortest lattice paths is #P-complete](Graph-Algorithms/Pak-OPAC-13-5-3-Disjoint-Shortest-Lattice-Paths-SharpP-Complete-20261229/README.md)** · Full unary-coordinate empty 3D lattice prescribed-pair counting question. Five z-levels suffice, all endpoints distinct and distances nonzero. Parsimonious planar bipartite independent-set reduction through strict segment intersections, binary shortest tracks and forced unit blocker paths; #P-complete under Turing reductions. Vadhan and constructive grid contact antecedents credited. Two hard cold audits. No binary membership, minimal layers, existence hardness or parsimonious #SAT claim.
+
+
 **Levinger curvature priority correction (28 December):** [He WRS-P004679-v1](https://worldresearchstate.com/research/papers/WRS-P004679/v/1/) already establishes the exact 3×3 endpoint/one-switch classification and general algebraic sign/interval criteria. [Detailed correction](Linear-Algebra/Altenberg-Cohen-Levinger-Curvature-Classification-20261227/Priority-Editorial-20261228.md) separates distinct prescribed smooth switch and many-neighborhood constructions.
 
 ## December 28 — Monotone-circuit equivalence, heterogeneous random geometry and temporal trees

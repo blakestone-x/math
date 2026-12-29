@@ -1,6 +1,9 @@
 # One hundred and seventy-six research programs worth reading first
 
 
+**[2024 OPAC counting-complexity question: #P-complete disjoint shortest paths in five layers](Graph-Algorithms/Pak-OPAC-13-5-3-Disjoint-Shortest-Lattice-Paths-SharpP-Complete-20261229/README.md)** · Full specified-pair unary 3D lattice question §13.5(3), by exact independent-set counting reduction, [four-page paper](Graph-Algorithms/Pak-OPAC-13-5-3-Disjoint-Shortest-Lattice-Paths-SharpP-Complete-20261229/manuscript.pdf); dual hard audits and source prior credited. Turing completeness, not minimal five layers or binary-coordinate membership.
+
+
 ## Flagship · Holevo's Gaussian Maximizer Hypothesis for measurement channels
 
 **[Threshold-free exact classical capacity and pure Gaussian displacement ensembles](Mathematical-Physics/Holevo-General-Gaussian-Measurement-HGM-Threshold-Free-Capacity-20261229/README.md)** · Candidate complete solution to the arbitrary finite-mode Gaussian **measurement** channel HGM of Holevo (2021), with exact convex roof at Gaussian covariance, Gaussian mixed-measurement entropy minimization and energy constraints. [Eleven-page manuscript](Mathematical-Physics/Holevo-General-Gaussian-Measurement-HGM-Threshold-Free-Capacity-20261229/manuscript.pdf), independent hard cold audits for each of four theorems. Prior threshold, gauge and one-mode cases and existing coding theorem credited. This does not solve capacity for Gaussian channels with quantum outputs. Priority and external peer review provisional.
