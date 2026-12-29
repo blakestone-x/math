@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Two independent cold mathematical proofs, 900 rational frames/1,800 PSD comparisons/1,953 mirror checks from one, 1,875 exact complex-modulus identities and Gram witness from second. Root reran exact SymPy prior-equation/Gram checker and author 3,000 rational complex fixture script, 1,123 singular and 189 equal-S, zero failures. Five-page clean PDF all pages inspected.
+
+[Eriksson Dec20 AIRR v1](https://airr.science/papers/ARR-2026-0JEZEW1E9Q914RDM/versions/v1/): Theorem 1 already exact global coefficient, Theorem 2(b) already computes same mirror lower and optimized value, Theorem 3 already +1/27 witness. New scope is matching complex upper within stated tight rank-one class. Zhao arXiv:2612.13728 source, Zhang and Ercan related prior credited. Current primary and rolling 90-day exact IDs/names/alternative formulations, older literature and recent research registries/GitHub/gist and canonical repository scopes screened. Relevant prior credited; the bounded search does not certify historical priority. No external peer review or formal theorem-prover certification claimed.

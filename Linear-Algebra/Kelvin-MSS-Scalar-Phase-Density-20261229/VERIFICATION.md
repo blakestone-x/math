@@ -1,0 +1,5 @@
+# Independent verification
+
+2026-12-29 UTC. Two independent cold analytic reviews, including alternative self-contained Jacobi edge estimate and negative integer parameter factor. Referee A exact 2,440 each differential, derivative and shift, 820 negative-parameter checks. Referee B 1,785 parameter pairs/33,915 coefficients, 630 negative cases, 1,785 derivative and parameter each, 35,700 fractional factor checks. Root reran B exactly. Six-page clean PDF inspected.
+
+[Xu–Xu arXiv:2612.40299v1](https://arxiv.org/abs/2612.40299), earlier refutation specific ε; [Schubr Dec25 LO-2026-0749](https://research.luminaryoddities.org/LO-2026-0749) rational ε>1 admissible class, Jung v1.0.2 Dec25 retracts older general asymptotic claim. Earlier counterexamples credited, not first disproof. Current primary and rolling 90-day exact IDs/names/alternative formulations, older literature and recent research registries/GitHub/gist and canonical repository scopes screened. Relevant prior credited; the bounded search does not certify historical priority. No external peer review or formal theorem-prover certification claimed.
