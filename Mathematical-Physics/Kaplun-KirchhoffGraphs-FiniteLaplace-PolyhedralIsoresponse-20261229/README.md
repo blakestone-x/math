@@ -13,3 +13,6 @@ For finite connected zero-potential Kirchhoff metric multigraphs with positive a
 This partially answers the general-length and isoresponse structure questions in [Kaplun, arXiv:2612.40971v1 §9.2](https://arxiv.org/abs/2612.40971), with **bounded topology** and exact coefficients. Classical quantum graph scattering, inverse tree and identifiability results credited. The measurements are exact Laplace transforms of complete dynamic response, not ordinary finite-time samples. No physical device, noise, unbounded graph topology, unknown potentials, or uniqueness of all response classes claimed. Developed with substantial AI assistance.
 
 PDF SHA-256: 524ec3aa35134ec7b4c8c817bbca22d02fd6183b38a9fb1fe665810096f5ddca.
+
+
+**Subsequent adaptive result:** [E+1 exact selected Laplace observations](../Kaplun-KirchhoffGraphs-Adaptive-EPlusOne-Laplace-20261229/README.md), conditional on exact ordered-real access for effective algorithm. The 2E+1 nonadaptive result is unchanged.

@@ -163,6 +163,9 @@
 
 **[Pairwise-independent uniform subset sums: exact real-order moments and almost-sure collapse](Probability/Molkaraie-PairwiseIndependent-SubsetSums-ExactRealMomentPhase-20261229/README.md)** · Exact prefactor b_p ζ(p) M_p^n/π^p for all real p>1, sharp first absolute order Θ(n M_1^n), standardized sums converge almost surely to zero despite exact variance one and exponential high-moment divergence. Two cold audits; source p=4 exact result credited.
 
+
+**[Metric Kirchhoff graphs: adaptive E+1 exact Laplace observations](Mathematical-Physics/Kaplun-KirchhoffGraphs-Adaptive-EPlusOne-Laplace-20261229/README.md)** · Adaptive identification of full response class with at most E+1 chosen positive integer frequencies, bounded-edge arbitrary lengths. Response-constant strata and semialgebraic dimension descent; effective under exact ordered-real oracle. Two cold audits. No nonadaptive E+1, optimality or noisy sensing claim.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

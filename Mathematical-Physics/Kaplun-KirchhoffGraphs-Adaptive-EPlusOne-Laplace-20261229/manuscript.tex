@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Adaptive exact Laplace identification of metric Kirchhoff graph response classes}
+\author{Blake Stone\\AI-assisted research manuscript}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finite connected metric graphs with standard Kirchhoff interiors, labeled leaf boundary, zero edge potential, positive arbitrary real lengths, and an a priori bound $E$ on edge count, we show that at most $E+1$ adaptively selected exact Laplace-frequency matrices suffice to determine the full boundary-response class within that model. The frequencies may depend on earlier observed matrices but can all be positive integer multiples of a fixed reference frequency. The selection procedure uses semialgebraic feasibility, connected real-analytic stratifications and dimension descent. An exact real coefficient oracle is required for the data-dependent algorithm. The statement is about exact response equivalence, not numerical stability, unique topology in all cases, finite-time point sampling or physical-device performance.
+\end{abstract}
+\section{Setup and theorem}
+We use the Kirchhoff metric graph setting of Kaplun \cite{kaplun} and the finite Laplace classification in the companion manuscript \cite{companion}. All graphs are finite, connected, with labeled nonempty boundary consisting of all degree-one vertices; loops and parallel edges are permitted. All edge lengths are strictly positive reals. The standard Kirchhoff condition at an interior vertex means continuity and zero sum of inward edge derivatives, counting both incidences of each loop. There is no edge potential. Degree-two vertices may be suppressed without altering the metric graph response; the known edge bound $E$ is imposed on reduced topologies.
+
+For real $s>0$, write the transformed inward wave Dirichlet-to-Neumann matrix as $-sS(s)$. At positive Laplace parameter $s$ the edge equation is $U''=s^2U$. Its unique solution for prescribed boundary values and Kirchhoff interiors defines this normalized matrix. Equality for all $s>0$ is equivalent to equality of the causal response operators by Laplace uniqueness \cite{kaplun}. A measurement in this paper means the entire exact matrix $S(s)$ at a selected positive Laplace parameter.
+
+\begin{theorem}\label{th:main}
+Fix the labeled leaf boundary and an edge bound $E\ge1$. Fix any $s_0>0$. For an unknown graph within this class, its full response equivalence class among the permitted graphs is determined by at most $E+1$ adaptively chosen measurements at frequencies $s=s_0 k$ with distinct positive integers $k$.
+
+The next integer can be chosen using only the topology bound and previous measured matrices, through a finite exact semialgebraic algorithm with ordered-real coefficient access to those data. No running-time or bound on the magnitudes of the chosen integers is asserted.
+\end{theorem}
+
+In particular, this applies with a known cycle-rank bound $g$ and $b$ leaves, taking $E=2b+3g-3$ for a nonempty reduced class; the bound follows by the degree sum identity \cite{companion}. The result is adaptive rather than the universal nonadaptive $2E+1$ integer frequency selection of the companion. Sontag \cite{sontag} provides the classical generic $2r+1$ separation theorem for analytic response maps, which is essential context. Our result uses exact algebraic structure and previous observations to choose the next experiment; no new general analytic generic identification theorem is claimed. For comparison, Camlibel--van Waarde--Rapisarda \cite{camlibel} study online experiment selection for linear dynamical system identification, a distinct model.
+
+\section{Two algebraic facts}
+For completeness we state the facts needed from the companion; both follow directly from directed-incidence scattering. Let $m$ denote the number of edges and $z_e=e^{-s\ell_e}$. The normalized matrix has rational polynomial form
+\begin{equation}\label{eq:rational}
+ S(s)=\frac{N(z)}{d(z)},\qquad d(z)>0\quad(z\in(0,1)^m),
+\end{equation}
+where the denominator $d$ and every numerator entry have degree at most two in each variable separately. Here is a brief derivation. For each edge use its two incidence amplitudes $o_h$ departing the vertices, and incoming amplitudes $i_h=z_eo_{\bar h}$. Endpoint value is $o_h+i_h$ and derivative inward is $s(i_h-o_h)$. Let $W$ be that incidence flip with weights $z_e$, and let $Q$ be block diagonal, with block $2J_q/q-I$ at an interior vertex of valence $q$, and $-1$ at boundary vertices. Let $B_0$ inject the boundary controls into their unique incidences. Then
+\[
+ o=QWo+B_0f,\qquad S=I-2B_0^TW(I-QW)^{-1}B_0.
+\]
+Since $\|QW\|<1$, the determinant $d=\det(I-QW)$ is positive by continuity from zero variables. For a matrix entry, use $M=I-QW$, row $r_b=e_b^TB_0^TW$ and column $b_c=B_0e_c$. The numerator is
+\[
+ N_{bc}=\delta_{bc}\det M+2\det\begin{pmatrix}M&b_c\\r_b&0\end{pmatrix}.
+\]
+Each original column of both determinants is affine in one edge variable, and each edge appears in two columns. Multilinearity gives the degree bound and all coefficients are rational. This is classical bond-scattering machinery \cite{kottos}.
+
+For two graphs each with at most $E$ edges, cross multiplying \eqref{eq:rational} gives at most $R=9^E$ formal exponential terms in each entry after substituting the positive Laplace parameter; indeed there are at most $2E$ variables and each exponent is 0, 1 or 2. If the full responses differ, at least one resulting exponential sum is not identically zero. A nonzero sum of $r$ distinct real exponential terms has at most $r-1$ real zeros on any interval: factor the first exponential and apply Rolle's theorem inductively to the derivative, which has $r-1$ terms. Therefore two unequal full responses agree at at most $R-1$ distinct positive frequencies. In particular the first $R$ positive integer multiples of $s_0$ provide an exact algebraic equivalence test, independently of any adaptively selected indices. In dimensionless coordinates $z_e=e^{-s_0\ell_e}$, evaluation at $ks_0$ means substituting $z^{[k]}=(z_e^k)_e$ into \eqref{eq:rational}.
+
+\section{Dimension descent with earlier data}
+Enumerate the finite list of reduced candidate topologies with the given boundary and at most $E$ edges. Graphs are compared by their responses; a candidate topology can have more than one compatible length vector. For each topology $G$ with $m\le E$ edges, maintain the feasible set $\mathcal C_G$ in coordinates $z\in(0,1)^m$. Initially it is the full open cube. After observing matrices $S_j$ at integer indices $k_j$, it is given by the polynomial equalities
+\begin{equation}\label{eq:feas}
+ N_{G,bc}(z^{[k_j]})-(S_j)_{bc}d_G(z^{[k_j]})=0
+\end{equation}
+for all measured indices and boundary entries, together with $0<z_e<1$. Positivity of the denominator makes these constraints exact. The actual graph's parameters remain feasible.
+
+At each stage take a finite connected real-analytic semialgebraic stratification of the current feasible sets, compatible with strata used at the preceding stage. Such finite Nash stratifications and analytic cell decompositions are standard in semialgebraic geometry \cite{bcr}. Call a stratum response-constant if all its points have the same \emph{full} response. Otherwise call it nonconstant. Constancy is an exact quantified semialgebraic test: check whether two points in the stratum disagree at any of the first $R$ integer frequency indices, using the equivalence test in Section~2. This definition is not merely comparison at the observations already performed.
+
+If any nonconstant strata remain, for the purpose of proving existence choose two points with different full responses on each such stratum. There are finitely many chosen pairs. Each agrees at at most $R-1$ positive frequencies, so there is a positive integer $k$ not already used such that $s_0k$ avoids the union of all these finite forbidden frequency sets. At that integer, the full sampled matrix is nonconstant on every nonconstant stratum.
+
+Observe the actual matrix at $s_0 k$ and impose the additional equations \eqref{eq:feas}. On every old nonconstant stratum some entry of the sample matrix is a nonconstant real-analytic function. The level set of that entry at any fixed observed value has empty relative interior by the analytic identity theorem on connected manifolds. As it is semialgebraic, its dimension is strictly smaller than that of the old stratum. Thus the new feasible intersection with each old nonconstant stratum has dimension at least one less. On an old response-constant stratum, the entire stratum is either retained or removed, and any subset remains response-constant.
+
+Refine the new stratification compatibly with all old strata. Every new nonconstant stratum is contained in some former nonconstant stratum and has dimension strictly smaller. The maximum dimension among nonconstant strata therefore falls by at least one. It starts at most $E$, and a connected zero-dimensional stratum is a singleton, thus response-constant. After at most $E$ such observations, no nonconstant strata remain. If that condition holds earlier, stop this phase immediately.
+
+There are then finitely many feasible full-response classes, since every remaining stratum is response-constant. If there is exactly one, identification is complete. Otherwise choose one representative of each distinct class for the existence proof. Every distinct pair agrees at only finitely many positive frequencies. Choose a new positive integer frequency outside the union of those finite sets. Its measurement separates all remaining distinct classes. The surviving feasible parameters are precisely the unknown's full response class: those with equal full response have never been discarded and all others have now been distinguished. This proves the bound $E+1$.
+
+\section{Effective selection and limitations}
+The existence proof did not require knowledge of the unknown graph, but it selected points in known feasible strata. One can implement frequency selection without extracting those points explicitly. Given a current stratum and candidate integer $k$, use quantifier elimination to test whether there are two points in that stratum with different observed-entry values at $ks_0$. Testing this across every nonconstant stratum determines whether the index is acceptable. Enumerate fresh positive integers until one passes; the existence proof ensures termination. The strata themselves can be described by semialgebraic formulas via compatible finite analytic stratifications over the observed coefficient field and its real closure.
+
+In the final phase, test for any pair of feasible points (including across distinct topologies) that have different full responses but equal sampled matrix at the candidate index. Full inequality is a finite rational polynomial condition via the first $R$ samples. If no such pair exists the index suffices. Enumerating indices terminates by the finite-class argument above. All choices use only past observations and the topology bound, never the true unknown realization.
+
+The data-dependent coefficients in these quantified formulas are arbitrary real observed values. The effective algorithm is conditional on exact ordered-field operations and comparisons with access to their real closure. Without such computability assumptions, the polynomial formulas and finite mathematical protocol still describe exact feasibility and choices but no unconditional algorithm over arbitrary real numbers is promised. No sampling lower bound is proved. The integer indices may be large, and the method is neither a noise-stable procedure nor a finite physical-time sampling claim. Unknown edge potentials and unbounded topology are not covered. Fully compatible length assignments need not be unique.
+
+\begin{thebibliography}{9}
+\bibitem{kaplun} A. Kaplun, Reconstruction of Kirchhoff graphs with commensurable edge lengths from the boundary response and the eikonal algebra, arXiv:2612.40971v1, December 24, 2026, especially Sec.~9.2.
+\bibitem{companion} B. Stone, Finite exact Laplace identification and polyhedral isoresponse classes of metric Kirchhoff graphs, AI-assisted research manuscript, December 29, 2026.
+\bibitem{kottos} T. Kottos and U. Smilansky, Periodic orbit theory and spectral statistics for quantum graphs, \emph{Ann. Physics} 274 (1999), 76--124. DOI: \href{https://doi.org/10.1006/aphy.1999.5904}{10.1006/aphy.1999.5904}.
+\bibitem{sontag} E.~D. Sontag, For differential equations with $r$ parameters, $2r+1$ experiments are enough for identification, \emph{J. Nonlinear Sci.} 12 (2002), 553--583. DOI: \href{https://doi.org/10.1007/s00332-002-0506-0}{10.1007/s00332-002-0506-0}.
+\bibitem{camlibel} M.~K. Camlibel, H.~J. van Waarde, and P. Rapisarda, The shortest experiment for linear system identification, \emph{Systems \& Control Letters} 197 (2025), 106045. DOI: \href{https://doi.org/10.1016/j.sysconle.2025.106045}{10.1016/j.sysconle.2025.106045}.
+\bibitem{bcr} J. Bochnak, M. Coste, and M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998.
+\end{thebibliography}
+\end{document}
+
