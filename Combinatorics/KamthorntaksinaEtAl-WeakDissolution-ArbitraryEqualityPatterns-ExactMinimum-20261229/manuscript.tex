@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Weak dissolution with an arbitrary pattern of equalities and strict inequalities}
+\author{Blake Stone\\\small AI-assisted independent research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kamthorntaksina, Kittipassorn, Srikirinth, Tulabadee and Witchayapongkul ask how small the largest classroom size can be if any prescribed set of classrooms may be dissolved and the initial pattern of equalities and strict inequalities is fixed. We answer their minimum-value question for all parameters: for positive allowed disparity the answer is a direct closed formula computable in linear time, and for exact equality we give a finite modular formula and a cubic-time algorithm constructing an optimizer. The proofs use their characterization of weak dissolution. 
+\end{abstract}
+
+\section{Definitions and statement}
+
+Let $n\ge2$, $1\le k\le n-1$, and $d\ge0$ be integers. A nondecreasing positive integer sequence $a=(a_1,\ldots,a_n)$ is $(k,d)$-dissolvable if, for every choice of $k$ classrooms, their students can be moved into the others so that any two remaining classroom sizes differ by at most $d$. No students are removed from undissolved classrooms. Fix a set $J\subseteq\{1,\ldots,n-1\}$ of positions at which $a_j<a_{j+1}$; other adjacent pairs must have equal sizes. Write $t_*(n,k,d,J)$ for the minimum feasible $a_n$. This is the prescribed-pattern question in Section 4 of \cite{source}, whose Theorem 2 already determines the unrestricted and strictly increasing extrema. Thamrongthanyalak \cite{thesis} previously addressed $k=1,2$ and $d=0$ with prescribed patterns, as discussed in \cite{source}.
+
+Put
+\[
+ s=|J|,\qquad D_i=|J\cap\{i,\ldots,n-1\}|,\qquad
+ S=\sum_{i=1}^n D_i=\sum_{j\in J}j,\qquad m=n-k .
+\]
+
+\begin{theorem}
+For every $d\ge1$ let $W_d=\sum_i(D_i-d)_+$, where $x_+=\max(x,0)$. Then
+\[
+ t_*(n,k,d,J)=
+ \begin{cases}
+ s+1,& W_d=0,\\
+ \max\{s+1,d+\lceil W_d/k\rceil\},&W_d>0.
+ \end{cases}
+\]
+The sequence $a_i=t_*-D_i$ attains the minimum. The formula needs $O(n)$ arithmetic operations.
+\end{theorem}
+
+For exact equality define $U_{c,r}$ as the least sum of at most $c$ elements of $J$, allowing repetition, with residue $r$ modulo $m$. If no such list exists, set $U_{c,r}=\infty$. It suffices to take $0\le c\le m-1$ and $0\le r<m$. Thus
+\[
+ U_{0,0}=0,\quad U_{0,r}=\infty\ (r\ne0),\qquad
+ U_{c+1,r}=\min\Bigl(U_{c,r},\min_{j\in J}(j+U_{c,r-j\bmod m})\Bigr).
+\]
+Write $g=\gcd(k,m)$ and $q=m/g$.
+
+\begin{theorem}
+For every finite cell $U_{c,r}$ with $g\mid(S+r)$, let $h_r$ be the residue modulo $q$ solving
+\[
+ (k/g)h_r\equiv(S+r)/g\pmod q .
+\]
+For $q=1$ use $h_r=0$. Set
+\[
+ L_{c,r}=\max\{s+1+c,\lceil(S+U_{c,r})/k\rceil\}.
+\]
+Then
+\[
+ t_*(n,k,0,J)=\min_{c,r}
+ \bigl[L_{c,r}+(h_r-L_{c,r}\bmod q)\bigr],
+\]
+where the minimum is over the indicated finite retained cells, and residues in the last bracket lie between $0$ and $q-1$. The minimum is finite. The recurrence and formula give an exact $O(n^3)$ arithmetic algorithm, using $O(n^2)$ words, that also constructs an optimizing sequence. All finite numbers in the calculation are polynomially bounded in $n$.
+\end{theorem}
+
+\section{Dissolution criterion}
+
+We first record the source characterization \cite[Theorem 1 and observation preceding it]{source}, with a direct verification to keep the argument self-contained. Suppose a particular set of $m$ rooms survives with original sizes $(b_1,\ldots,b_m)$ and largest size $A$, and let $B=\sum_i a_i$ be total enrollment. For $d\ge1$ the minimum total final enrollment consistent with these lower bounds and disparity at most $d$ is
+\[
+ \sum_{i=1}^{m}\max(b_i,A-d).
+\]
+Indeed every room of any feasible final arrangement has size at least $A-d$. These lower bounds themselves meet the disparity requirement. Any further students can be added one at a time to a smallest room, preserving disparity at most $d$ because $d\ge1$. Hence feasibility is exactly that this sum be at most $B$.
+
+The last $m$ rooms form the worst surviving set for this inequality: their sorted entries are coordinatewise at least the sorted entries of any other surviving set, and the displayed sum is increasing in these entries. In particular their maximum is $t=a_n$. Rearrangement now gives, for $t>d$,
+\begin{equation}\label{eq:dpos}
+ \sum_{i=1}^n(t-d-a_i)_+\le k(t-d).
+\end{equation}
+For clarity, set $b=t-d$ and let $z$ count indices with $a_i<b$. If $z\ge k$, the condition for the last $m$ rooms reads $\sum_{i=1}^k a_i\ge\sum_{i=k+1}^{z}(b-a_i)$, equivalent to \eqref{eq:dpos}. If $z<k$, that condition is automatic and the left side of \eqref{eq:dpos} is at most $zb\le kb$. For $t\le d$ all sequences are feasible by the same greedy balancing argument, since their original spread is at most $t-1$.
+
+For $d=0$, all final rooms must have enrollment exactly $B/m$. This is possible for every surviving set if and only if that quantity is an integer and is at least the worst surviving maximum $t$. Thus
+\begin{equation}\label{eq:zero}
+ B\ge mt,\qquad m\mid B .
+\end{equation}
+
+\section{Proof of Theorem 1}
+
+At fixed $t$, every sequence of the prescribed pattern satisfies $a_i\le t-D_i$, since each subsequent strict gap is at least one, and positivity requires $t\ge s+1$. Conversely setting every strict gap to one realizes the simultaneous coordinate upper bounds with positive entries whenever this last inequality holds.
+
+For $t>d$ the left side of \eqref{eq:dpos} is therefore minimized by $a_i=t-D_i$, and its value is $W_d$. If $W_d=0$, necessarily $s=D_1\le d$ and the spread of this sequence at $t=s+1$ is at most $d$. Successive redistribution to a smallest room preserves the required spread, for every surviving set. If $W_d>0$, then $s>d$ and already $t\ge s+1>d$. Consequently the characterization applies and feasibility is equivalent to $W_d\le k(t-d)$ for the simultaneous maximal sequence, with that inequality necessary for every sequence. Solving yields the stated optimum. A reverse scan of the pattern computes the $D_i$ and $W_d$.
+
+\section{Proof of Theorem 2}
+
+Write the strict gap at position $j\in J$ as $1+e_j$, for an integer $e_j\ge0$. Other gaps are zero. Put $c'=\sum_j e_j$ and $u=\sum_j je_j$. In terms of $t=a_n$,
+\[
+ a_i=t-D_i-\sum_{j\in J:j\ge i}e_j,\qquad
+ \sum_i a_i=nt-S-u.
+\]
+Positivity is equivalent to $t\ge s+1+c'$. By \eqref{eq:zero}, the remaining conditions are exactly
+\begin{equation}\label{eq:cong}
+ kt\ge S+u,\qquad kt\equiv S+u\pmod m.
+\end{equation}
+Regard increments as a list of elements of $J$, with $j$ repeated $e_j$ times. If its length is at least $m$, two of the first $m+1$ partial sums (including zero) coincide modulo $m$. Delete the nonempty intervening sublist. This leaves the residue unchanged and strictly reduces both the length and the sum. Repeating gives a list of length at most $m-1$; any feasible $t$ remains feasible because positivity and the inequality in \eqref{eq:cong} only improve. This establishes the bounded number of layers in the modular recurrence.
+
+For any feasible sequence of maximum $t$, shorten its increment list as above and let its new length be $c\le m-1$ and residue be $r$. Its total sum is at least $U_{c,r}$. Thus $t\ge L_{c,r}$ and $kt\equiv S+r\pmod m$. Solvability implies $g\mid(S+r)$, after which the congruence is equivalent to $t\equiv h_r\pmod q$. The least such integer above the lower bound is precisely $L_{c,r}+(h_r-L_{c,r}\bmod q)$.
+
+Conversely take any retained cell, choose a list attaining $U_{c,r}$ of length at most $c$, and set $t$ to the value in its bracket. Each condition in \eqref{eq:cong} holds, and positivity holds because the list uses at most $c$ increments. Rebuilding the gaps gives a feasible sequence at that value. Both directions prove exactness.
+
+To see that a retained cell exists, take a list containing each element of $J$ exactly $m-1$ times. Its sum is $(m-1)S\equiv -S\pmod m$. Shortening gives a list of length at most $m-1$ with the same residue. Hence some finite cell has $m\mid S+r$ and is retained. This also works for empty $J$ and for $m=1$.
+
+There are at most $m^2$ cells, each computed with $1+|J|$ options; storing minimizing predecessor choices reconstructs a witness. For every finite cell $U_{c,r}\le(m-1)(n-1)$, and $S\le n(n-1)/2$. Each finite bracket value is $O(n^2)$, since its residue correction is less than $q\le n$. All arithmetic is on $O(\log n)$-bit numbers, apart from the separate input $d$ in Theorem 1. One extended-gcd calculation suffices for the modular inverse.
+
+\section{Illustration and scope}
+For example, take $n=7$, $k=2$, and $J=\{1,4,6\}$. Then $s=3$, $S=11$, and
+$(D_1,\ldots,D_7)=(3,2,2,2,1,1,0)$.
+For $d=1$ we have $W_1=5$ and $t_*=4$, attained by $(1,2,2,2,3,3,4)$. For $d=0$, at $t=6$ the bound $kt\ge11+u$ requires $u\le1$, and $u=1$ meets the congruence modulo $5$. Thus $t_*=6$, with witness $(2,4,4,4,5,5,6)$. The general algorithm determines the exact minimum even when longer modular corrections are needed.
+
+The result supplies a direct formula for positive disparity and a finite, polynomial-time minimization formula for exact equality, over all possible equality patterns. It does not claim runtime optimality, a simpler closed-form expression without the modular recurrence for $d=0$, or a solution of the additional arithmetic-progression variants mentioned in \cite{source}.
+
+This work was developed with substantial AI assistance and independently checked by research agents. Supplemental exhaustive checks are described in the accompanying verification record; they are not the basis of the proof. Historical priority remains provisional; no external peer review or full formal verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{source} P. Kamthorntaksina, T. Kittipassorn, P. Srikirinth, P. Tulabadee and N. Witchayapongkul, \emph{Weak dissolution of groups for rearrangement}, arXiv:2611.11203v1 (2026), \url{https://arxiv.org/abs/2611.11203}.
+\bibitem{thesis} A. Thamrongthanyalak, \emph{Dissolution of 2 groups for rearrangement}, bachelor's thesis, Chulalongkorn University, 2006; earlier exact-dissolution work by Siriseriwan (2004) and Sripatak (2005) is cited in \cite{source}.
+\end{thebibliography}
+\end{document}

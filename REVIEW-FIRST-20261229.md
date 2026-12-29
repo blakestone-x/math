@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 17:32 CST — weak dissolution, exact optimum for arbitrary equality patterns
+
+**[Kamthorntaksina et al. §4 general prescribed patterns](Combinatorics/KamthorntaksinaEtAl-WeakDissolution-ArbitraryEqualityPatterns-ExactMinimum-20261229/README.md).** Full literal unknown minimum maximum-room size for any strict/equal pattern, all n,k,d. Closed O(n) formula d≥1, exact bounded residue DP O(n³) d=0 and witness; source characterization and earlier k=1,2 d=0 theses credited. Dual hard audits, 2,568 exhaustive surviving-subset comparisons, independent 1,032 checks. No simple d=0 closed expression or arithmetic-progression extension.
+
 ### 17:30 CST — all supercritical duplication-divergence empirical Gaussian law
 
 **[Supercritical empirical companion](Probability/DeyMaitraManthripragadaTerlov-DuplicationDivergence-CriticalWindow-EmpiricalBrownianMaximum-20261229/AllSupercriticalEmpiricalGaussian/README.md).** For every fixed p_c<p<1, centered log-degree /√log T has Gaussian empirical limit with variance (log p)²; bounded test statistics converge in L². Exact pure-birth random clock and colored-lineage erase coupling yield reciprocal-degree weighted summable noise. Barbour–Lo ALEA2022 CT and annealed Gaussian and random-time prior explicitly credited; scope source-specific empirical law, not first generic Gaussian. Dual independent hard audits.
