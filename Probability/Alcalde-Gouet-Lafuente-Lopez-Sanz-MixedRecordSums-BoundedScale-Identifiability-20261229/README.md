@@ -5,3 +5,5 @@ For mixed/atomic parent laws with finite nonattained upper endpoint, a weighted 
 [PDF manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex)
 
 **Status:** internally audited mathematical proof, not external peer review or absolute priority determination.
+
+[Companion infinite-endpoint finite-defect classification](../Alcalde-Gouet-Lafuente-Lopez-Sanz-ThinMixedRecordSums-ExactAffineLimit-20261229/README.md).
