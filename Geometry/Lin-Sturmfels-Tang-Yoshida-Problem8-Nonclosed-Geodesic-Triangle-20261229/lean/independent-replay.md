@@ -1,0 +1,7 @@
+Independent exact source replay of geometry worker's full finite-expression obstruction plus recurrence.
+Fresh build [fresh temporary directory], Lean4.30.0-rc1 commit714601baf118066cbf3f282361339c6d06665b2a, pinned Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2 and all eight package pins checked in build.sh. Separate source copy [working copy]; source and standalone importer exit0.
+SHA256 f0fb3dc0398a008167426323e1586af0cab4c131944521683c8325ff239eba10 TripodHull.lean
+SHA256 8f47176a83742198b78472993d7de2f44f96ee5577600fe359321b94e792a064 Check.lean
+SHA256 9c71f0f369867e218272f5314b61076a5f9254fb31a60ac586048c06efd92eed build.sh
+21 theorem names checked, 25 reports (4 in module+21 standalone importer), every report standard propext/Classical.choice/Quot.sound. No warnings, errors, sorryAx, or admissions. 
+Actual theorem covers finite legal binary expressions (arbitrary real t, 0<t<1 everywhere) with leaves P_a,P_b,P_c and literal coordinate-wise tripod interpolation including arbitrary zero-branch representatives: no evaluated point has all three radii zero. For all n:Nat, there exists legal expression with a coordinate branch a radius 2/[3(n+1)], other two radii zero. Read source and matched mathematical counterexample. Metric/geodesic identification with tripod product, endpoint t=0,1 pruning, convergence in metric and BHV7 clade subcomplex embedding remain ordinary proof, not Lean formalized. No priority claim.
