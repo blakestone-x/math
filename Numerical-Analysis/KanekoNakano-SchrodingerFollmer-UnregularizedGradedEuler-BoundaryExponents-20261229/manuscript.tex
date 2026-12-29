@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.88in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\title{Unregularized graded Schrödinger--Föllmer sampling for polynomial boundary singularities}
+\author{Blake Stone\\Independent researcher}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For target densities that vanish at the boundary of a bounded smooth domain, the terminal Fisher information of the Schrödinger--Föllmer drift may diverge even after Gaussian mixture regularization. We show that a deterministic quadratic time grid gives total variation error \(O(n^{-1/2})\) for the exact-drift Euler sampler without any density regularization, for every positive boundary vanishing order. More generally, a suitable power-graded grid gives the same rate for discontinuous targets and integrable polynomial boundary blowup. The proof uses a finite-time martingale identity for the tilted drift, an exact path entropy formula extended to the terminal time, and a boundary-layer heat Fisher estimate. We prove an upper rate, not a matching lower bound or a Monte Carlo drift-estimation guarantee.
+\end{abstract}
+
+\section{Main theorem}
+Kaneko and Nakano \cite{KN} establish total variation bounds for Schrödinger--Föllmer sampling of boundary-vanishing densities. Their Gaussian mixture method achieves square-root rate for boundary order \(\beta>1\), a logarithmic loss for \(\beta=1\), a smaller exponent for \(1/2<\beta<1\), and has infinite regularized Fisher energy for \(\beta\le1/2\). Their Section 5 calls for alternative schemes. Here we change only the time grid, using no regularization of the target.
+
+Fix \(d\ge1\), \(T>0\). Let \(D\subset\RR^d\) be a nonempty bounded open set with compact \(C^2\) boundary and a uniform tubular collar. Let \(\rho\) be a probability density, positive and locally Lipschitz within \(D\), zero outside up to null sets. With \(r(x)=\operatorname{dist}(x,\partial D)\), assume for some \(\beta>-1\) and all sufficiently small interior \(r(x)>0\) that
+\begin{equation}\label{eq:boundary}
+ c_-r(x)^\beta\le \rho(x)\le c_+r(x)^\beta,\qquad
+ |\nabla\rho(x)|\le C r(x)^{\beta-1}\quad\text{a.e.},
+\end{equation}
+where \(c_->0\). For \(\beta>0\), the source Assumption 1.3 implies these bounds. For \(\beta\le0\), we do not require continuity across the boundary. Thus \(\beta=0\) includes a uniform density on \(D\), and negative \(\beta\) permits integrable blowup.
+Let \(G_T\) be the Gaussian density of \(N(0,T I_d)\). Put \(f=\rho/G_T\), \(h(t,x)=P_{T-t}f(x)\) for the Gaussian heat semigroup \(P\), and \(b=\nabla\log h\) for \(t<T\). Fix \(m>1\), requiring \(m>2/(1+\beta)\) if \(\beta<1\). Define
+\[
+ t_i=T[1-(1-i/n)^m],\quad
+ Y_0=0,\qquad
+ Y_{i+1}=Y_i+\Delta_i b(t_i,Y_i)+\sqrt{\Delta_i}\,\xi_{i+1},
+\]
+where \(\Delta_i=t_{i+1}-t_i\) and the \(\xi_i\) are independent standard \(d\)-dimensional Gaussians.
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:boundary}, the displayed exact-drift sampler satisfies
+\[
+ H(\rho\,dx\mid\mathcal L(Y_n))\le C/n,\qquad
+ \TV(\mathcal L(Y_n),\rho\,dx)\le C'/\sqrt n .
+\]
+In particular \(m=2\) works for every \(\beta>0\) of the source. The modified assumptions for \(-1<\beta\le0\) give the same rate using the prescribed finer grading. Constants depend on the fixed target and mesh power. No target mixture or smoothing is used in the sampler.
+\end{theorem}
+
+\section{Drift martingale without terminal score}
+On continuous path space \(X\) is the coordinate process and \(P\) Wiener measure from zero, with the usual augmented filtration. Let \(dP^f/dP=f(X_T)\). Since \(f\ge0\) is compactly supported and integrable, \(h(t,x)\) is strictly positive and smooth for \(t<T\), including all spatial points at \(t=0\), by Gaussian convolution; \(h(0,0)=1\). It satisfies the backward heat equation. Under \(P^f\), \(X_T\) has density \(\rho\), and \(X_t\) for \(0<t<T\) has density \(\rho_t(x)=G_t(x)h(t,x)\). Conditional on \(X_T=Y\), the exact law is the Brownian bridge, so
+\begin{equation}\label{eq:bridge}
+ X_t\overset d= (t/T)Y+\sqrt{t(T-t)/T}\,Z,\qquad
+ Y\sim\rho,\quad Z\sim N(0,I_d)\text{ independent}.
+\end{equation}
+Put \(v_t=b(t,X_t)\), \(q(t)=\E^f|v_t|^2\). For each \(t<T\), the Gaussian derivative representation gives \(v_t=\E^f[(Y-X_t)/(T-t)\mid X_t]\); thus \(q(t)<\infty\) by Jensen and \eqref{eq:bridge}. At zero \(v_0=\E^f Y/T\) is finite.
+
+For \(0\le s<t<T\), Bayes' formula and the heat semigroup give
+\begin{align*}
+ \E^f[v_t\mid\mathcal F_s]
+ &=\frac{\E_P[f(X_T)v_t\mid\mathcal F_s]}{h(s,X_s)}\\
+ &=\frac{P_{t-s}(\nabla h(t,\cdot))(X_s)}{h(s,X_s)}
+ =\frac{\nabla h(s,X_s)}{h(s,X_s)}=v_s.
+\end{align*}
+The derivative commutes with convolution by Fubini for Gaussian kernels and compact integrable \(f\); for fixed \(t<T\) the smoothed derivative is bounded and integrable. Thus \(v\) is a square-integrable martingale on each compact subinterval of \([0,T)\), even if no terminal score is square integrable or exists. In particular \(q\) is nondecreasing, locally continuous and
+\begin{equation}\label{eq:orth}
+ \E^f|v_t-v_s|^2=q(t)-q(s).
+\end{equation}
+Local continuity follows either from smooth paths away terminal and uniform integrability of squares by Jensen with a later \(v_{t'}\in L^2\), or the continuous Wiener-filtration martingale property under the locally equivalent tilted law. At every \(u<T\), the restriction of \(P^f\) to \(\mathcal F_u\) is equivalent to \(P\), with density \(h(u,X_u)>0\). Itô's formula for that density and Girsanov on this finite interval yield the Brownian motion \(W^f_t=X_t-\int_0^t v_s ds\) for \(t\le u\). This step does not assert equivalence at \(T\), which would be false for compactly supported targets.
+
+\section{Exact entropy formula at the terminal time}
+For any deterministic mesh with left nodes strictly below \(T\), put \(\tau(t)=t_i\) on \([t_i,t_{i+1})\), and \(\widetilde v_t=b(\tau(t),X_{\tau(t)})\). The stochastic exponential
+\[
+ Z_t^E=\exp\left(\int_0^t\widetilde v_s\cdot dX_s
+                 -\tfrac12\int_0^t|\widetilde v_s|^2ds\right)
+\]
+under \(P\) is a true martingale: each constant adapted integrand on one interval has conditional Gaussian exponential expectation one, and iteration gives \(\E_P Z_T^E=1\). It is strictly positive, so \(P_E=Z_T^E P\) is equivalent to \(P\), and its mesh skeleton has exactly the Euler law by Girsanov. No Novikov assumption is needed for the finitely many adapted constant steps.
+
+For \(u<T\), both exact and Euler restrictions are equivalent to \(P\) on \(\mathcal F_u\). Subtracting their stochastic log densities, substituting \(dX=dW^f+v\,dt\), and localizing gives
+\[
+ \log\frac{dP^f|_{\mathcal F_u}}{dP_E|_{\mathcal F_u}}
+ =\int_0^u(v_t-\widetilde v_t)\cdot dW^f_t
+  +\tfrac12\int_0^u|v_t-\widetilde v_t|^2dt.
+\]
+The stochastic integral is square-integrable and mean zero since \(q(u)\) and left-node energies are finite. By \eqref{eq:orth}, the restriction entropy equals
+\(\frac12\int_0^u[q(t)-q(\tau(t))]\,dt\).
+Suppose \(q\) is integrable up to \(T\). Restriction entropy increases to the full terminal path entropy: \(P^f\ll P_E\), and with \(L=dP^f/dP_E\), the conditional densities \(\E_{P_E}[L\mid\mathcal F_u]\) converge to \(L\) almost surely and in \(L^1\) along \(u\uparrow T\), since continuity of paths generates \(\mathcal F_T\) up to null sets. Apply conditional Jensen and Fatou to the nonnegative convex function \(x\log x-x+1\). This proves
+\begin{equation}\label{eq:entropy}
+ H(P^f\mid P_E)=\tfrac12\sum_{i=0}^{n-1}
+     \int_{t_i}^{t_{i+1}}[q(t)-q(t_i)]\,dt .
+\end{equation}
+This extends the source entropy identity \cite[Eq.~(15)]{KN} without terminal Fisher or positivity. Endpoint pushforward contracts entropy, and Pinsker bounds total variation by the square root of half the relative entropy.
+
+\section{A graded mesh estimate}
+Assume more generally that \(q\) is nondecreasing finite on \([0,T)\), with \(q(t)\le C(T-t)^{-\alpha}\) for \(0\le\alpha<1\); a bound near \(T\) suffices by monotonicity. Select \(m>1/(1-\alpha)\) and \(m>1\), and put \(b_0=1-1/m>\alpha\). On the power-graded mesh above, for \(i\le n-2\), writing \(k=n-i\ge2\), 
+\[
+ \Delta_i=Tn^{-m}(k^m-(k-1)^m)
+ \le \frac{m2^{m-1}T^{1/m}}{n}(T-t_{i+1})^{b_0}.
+\]
+Since \(q\) increases and the weight \((T-t)^{b_0}\) decreases,
+\begin{align*}
+ \int_{t_i}^{t_{i+1}}[q(t)-q(t_i)]dt
+ &\le \Delta_i(q(t_{i+1})-q(t_i))\\
+ &\le \frac Cn\int_{(t_i,t_{i+1}]}(T-t)^{b_0}\,dq(t).
+\end{align*}
+The sum of these Stieltjes integrals is finite uniformly in \(n\). Indeed for \(R<T\),
+\[
+ \int_{(0,R]}(T-t)^{b_0}dq(t)
+ =(T-R)^{b_0}q(R)-T^{b_0}q(0)
+ +b_0\int_0^R (T-t)^{b_0-1}q(t)dt .
+\]
+The first term vanishes and the last integral remains finite as \(R\uparrow T\) because \(b_0>\alpha\). The final mesh interval contributes at most
+\(\int_{t_{n-1}}^T q(t)dt\le C(T/n^m)^{1-\alpha}=O(n^{-1})\).
+Consequently \eqref{eq:entropy} gives \(H(P^f\mid P_E)\le C/n\), and hence the target endpoint total variation is \(O(n^{-1/2})\). A logarithmic envelope for \(q\) is covered by any small positive \(\alpha\) compatible with the stated power; bounded \(q\) also permits the source uniform-mesh bound.
+
+\section{Heat Fisher bound by a collar split}
+Write ordinary Fisher energy \(I(g)=\int |\nabla g|^2/g\,dx\) for a nonnegative integrable density of possibly non-unit mass. The integrand is zero on the zero set of a nonnegative weakly differentiable function. Tubular coordinates in the uniform collar of \(D\) have bounded Jacobian. Hence \eqref{eq:boundary} gives
+\[
+ \int_{\{r<a\}\cap D}\rho\,dx\le C a^{1+\beta},\qquad
+ \frac{|\nabla\rho|^2}{\rho}\le C r^{\beta-2}
+ \quad\text{near the boundary}.
+\]
+The relevant integrals away from a fixed inner collar are finite by positivity and local Lipschitz regularity on compact interior sets. For small \(a>0\), put \(g_a(x)=\min(1,r(x)/a)\) within \(D\), \(\rho_1=\rho g_a^2\) extended by zero, and \(\rho_2=\rho-\rho_1\ge0\). Then \(\rho_2\) is supported in the collar and has mass at most \(C a^{1+\beta}\).
+
+The extension \(\rho_1\) is globally \(W^{1,1}\). In the interior it is locally Lipschitz; near the boundary it has size \(O(a^{-2}r^{\beta+2})\) and derivative \(O(a^{-2}r^{\beta+1})\), both integrable, and its boundary trace vanishes. More explicitly integration by parts on the inner collar truncation \(r>\eta\) has boundary term \(O(a^{-2}\eta^{\beta+2})\to0\) as \(\eta\downarrow0\), using bounded surface measure of inner parallel boundaries. Thus the zero extension has precisely its interior weak derivative. Product and Cauchy bounds give
+\[
+ I(\rho_1)\le2\int g_a^2\frac{|\nabla\rho|^2}{\rho}\,dx
+                  +8\int\rho|\nabla g_a|^2\,dx .
+\]
+For \(r<a\), each integral is bounded by \(Ca^{-2}\int_0^a r^\beta dr=O(a^{\beta-1})\); for \(a\le r\le r_0\), the remaining integrand is bounded by \(Cr^{\beta-2}\). Thus
+\[
+ I(\rho_1)\le C\Psi_\beta(a),\qquad
+ \Psi_\beta(a)=
+ \begin{cases}
+ a^{\beta-1},&-1<\beta<1,\\
+ 1+|\log a|,&\beta=1,\\
+ 1,&\beta>1 .
+ \end{cases}
+\]
+Let \(G_\sigma^{\rm sm}\) denote a centered Gaussian density with covariance \(\sigma^2 I_d\) (spatial standard deviation \(\sigma\), not the variance parameter \(T\)). Elementary Fisher inequalities give
+\[
+ I(g+k)\le I(g)+I(k),\quad
+ I(g*G_\sigma^{\rm sm})\le I(g),\quad
+ I(k*G_\sigma^{\rm sm})\le (\text{mass }k)\,d/\sigma^2 .
+\]
+The first is pointwise weighted Cauchy--Schwarz; the second follows from differentiating the finite-Fisher weakly differentiable density \(g\) in the convolution and weighted Jensen; the last follows by differentiating the Gaussian instead, and requires no derivative of \(k\). With \(a=\sigma\) small, the decomposition above therefore yields
+\begin{equation}\label{eq:fisher}
+ I(\rho*G_\sigma^{\rm sm})\le C\Psi_\beta(\sigma)
+          +C d\,\sigma^{\beta-1}\le C'\Psi_\beta(\sigma).
+\end{equation}
+This is only an estimate of the exact bridge's intermediate densities; the sampler itself does not taper, convolve or otherwise modify the target.
+
+\section{Completion of the theorem}
+By \eqref{eq:bridge}, \(\rho_t\) is a scaling of Gaussian convolution:
+\[
+ \rho_t(x)=(T/t)^d(\rho*G_{\sigma_t}^{\rm sm})(Tx/t),\qquad
+ \sigma_t^2=T(T-t)/t .
+\]
+Also \(b(t,x)=\nabla\log\rho_t(x)+x/t\). For \(t\) near \(T\), the scaling factor \(T/t\) and \(\E|X_t|^2/t^2\) are bounded, and \(\sigma_t\) is comparable to \(\sqrt{T-t}\). Consequently \eqref{eq:fisher} implies
+\[
+ q(t)\le2I(\rho_t)+2\E^f|X_t|^2/t^2
+ \le
+ \begin{cases}
+ C(T-t)^{-(1-\beta)/2},&-1<\beta<1,\\
+ C(1+|\log(T-t)|),&\beta=1,\\
+ C,&\beta>1 ,
+ \end{cases}
+\]
+near terminal time. Elsewhere \(q(t)\) is bounded by monotonicity and its finite interior-time value. The exponent \((1-\beta)/2<1\) for all \(\beta>-1\), so Section 4 applies and gives the claimed KL and TV. In particular \(m=2\) suffices when \(0<\beta<1\), since \(1-1/m=1/2>(1-\beta)/2\); it also suffices for \(\beta\ge1\). For \(\beta=0\), any \(m>2\) works, and the negative boundary orders require \(m>2/(1+\beta)\).
+
+\section*{Scope and related work}
+This compares upper bounds of two different algorithms. It does not prove a matching lower bound for the mixture sampler or for the graded sampler, or assert a faster rate than all possible methods. Wang--Zhang \cite{WZ} obtain stronger regular-target TV estimates under smooth uniformly positive density-ratio hypotheses, and Lin--Wang--Zhang \cite{LWZ} study higher-order Wasserstein methods under related positivity and smoothness. Ren--He--Ouyang \cite[Section V, Eq. (V.35)]{RHO} use a graded grid in likelihood-free sampling with cutoff time and proposal reuse; their regular uniform-grid guarantee does not establish the present terminal singular-drift estimate. We do not claim the first graded time grid or first Föllmer entropy formula. The contribution is the unregularized exact-drift square-root TV upper bound across the stated boundary regimes. It does not bound Monte Carlo estimates of the oracle drift or their computational cost. Two independent internal mathematical audits passed. Priority is provisional; no external peer review or Lean check asserted. Developed with substantial AI assistance.
+\begin{thebibliography}{9}\raggedright
+\bibitem{KN} T. Kaneko and Y. Nakano, \emph{Total variation bounds for Schrödinger--Föllmer sampling of boundary-vanishing densities}, arXiv:2611.02542v1, November 2026.
+\bibitem{WZ} X. Wang and X. Zhang, \emph{Total variation error bounds for Schrödinger-Föllmer samplers}, arXiv:2611.12447v1, 2026.
+\bibitem{LWZ} H. Lin, X. Wang and X. Zhang, \emph{Accelerated Schrödinger-Föllmer samplers}, arXiv:2605.26800v1, 2026.
+\bibitem{RHO} X. Ren, Z. He and D. Ouyang, \emph{Likelihood-Free Schrödinger--Föllmer Sampling for Bayesian Inference with Fixed-Proposal Reuse}, arXiv:2611.01271v1, 2026.
+\end{thebibliography}
+\end{document}
+

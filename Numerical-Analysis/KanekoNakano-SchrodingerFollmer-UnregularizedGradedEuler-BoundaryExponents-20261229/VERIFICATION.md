@@ -1,0 +1,6 @@
+# Verification
+
+Exact frozen 14167-byte theorem proof independent dual HARD root/prior. Checked compact heat semigroup derivative commutation Doob martingale without terminal score; finite-time exact KL and restriction entropy monotone to terminal via conditional density, convex Jensen/Fatou; Euler piecewise exponential positive mean1 each step; q monotone Stieltjes integration b>α and final interval; collar taper W¹¹ despite negative β via trace and integration by parts; Fisher split subadditivity, Gaussian preparation and bridge scaling; all β>0 source quadratic mesh, β>−1 explicit modified assumptions. No optimality or matching lower nor Monte Carlo guarantee. No Lean.
+
+Priority 2026-12-29: source actual §5 alternative schemes/β≤1/2; Lin–Wang–Zhang 2605.26800 and Wang–Zhang 2611.12447 require uniformly positive smooth target density ratios; Ren–He–Ouyang 2611.01271 §V Eq(V.35) graded cutoff grid, no terminal singular-drift guarantee and expressly not covered by their uniform theorem. Source-specific graded exact-drift boundary upper rate no exact match direct/current/historical provisional. Source Eq15 entropy credited. Clean TeX passes and visual inspection, no external peer review.
+

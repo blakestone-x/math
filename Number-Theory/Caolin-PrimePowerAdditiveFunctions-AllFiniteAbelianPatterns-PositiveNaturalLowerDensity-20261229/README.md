@@ -5,3 +5,6 @@ For any finite abelian group A, let F(n)=Σ_p h_p(v_p(n)), h_p(0)=0. If the prim
 [Manuscript](manuscript.pdf) | [TeX](manuscript.tex)
 
 Two independent internal mathematical audits of the full proof passed; external priority remains provisional. No claim about Ω alone, completely multiplicative sequences, actual limiting frequencies or equidistribution. Substantial AI assistance disclosed. No external peer review or formal Lean proof.
+
+
+[All arithmetic progressions companion](AllArithmeticProgressions/README.md): every modulus M and residue a, all ω mod q words even along that progression; prime-square generation on p≡1 mod M.
