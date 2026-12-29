@@ -7,3 +7,13 @@ Two independent mathematical audits reconstructed the block PSD, correct spectra
 Final 90-day (September 30–December 29) and older source/registry searches, exact title and alternate formulations, WRS/Hexagon/aiXiv and full canonical file searches. The latest primary Aouichaoui–Lee version and its explicit prior scope were checked directly. Related December work on Schatten upper inequalities is not the lower-eigenvalue problem. No matching all-index formula was located in the bounded screen; no priority claim.
 
 Five-page manuscript built twice using pdfLaTeX, all pages visually inspected, final log no overfull or warnings. PDF Git blob `c2554f6597d39f03bc5f96f68556604a1ff34ce0`. No external referee or fully formalized Lean claim.
+
+## Ordinary-modulus companion — December 29, 2026
+
+Two fully independent nonauthor mathematical reviews passed the entire ordinary-modulus proof, including common-kernel compression, strict general lower bound, m=2 angular-chain bound and Gram ladder, controlled Schur limit, Fourier zero construction, arbitrary-m first-positive band, rational approximation and all median cases. A third reviewer independently verified the genuinely new extensions while explicitly disclosing an earlier d=3 construction contribution; not counted as a fully independent whole-theorem review.
+
+The independent exact-computation reviewer also ran 63 m2 ladder cases, 22 general first-band cases, and 57 Fourier-zero cases with stable Schur/inverse diagnostics, all passing. These are floating numerical diagnostics, not exact proof certificates. The analytic proof establishes the constants and strictness. Author diagnostics included 2,030 Gram comparisons and 210 normalized map checks.
+
+Root final rolling 90-day and older source searches, full canonical code searches and direct primary [BL Q6.3](https://arxiv.org/abs/2602.19607v1), [AL latest v2 Section 2–3](https://arxiv.org/html/2609.20094v2) verified prior ordinary three-summand zero example (Prop2.6) and two-summand fixed-sum example (Remark2.7), and prior symmetric dimension-free bound (Thm3.1). All are credited. Present theorem concerns expansive |ΣXᵢ|≥I, not necessarily fixed sum identity; independent full median formula and arbitrary-index ranges are distinct. No exact higher-band m≥3 formula, no historical priority or external proof acceptance claim.
+
+Ordinary-Modulus.tex compiled twice, six pages rendered and inspected, final log no overfull or warnings. PDF Git blob `708293a7a4c37c372e3d5a748619f412e8812c15`. Initial symmetric paper unchanged; this is a meaningful companion, not a second counted release.
