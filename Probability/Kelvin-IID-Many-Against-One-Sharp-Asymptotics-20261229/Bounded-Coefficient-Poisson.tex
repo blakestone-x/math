@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\title{Poisson Variational Limits for Bounded-Coefficient IID Extremal Inequalities}
+\author{Stone Mathematics Research \and Kelvin Research Lane}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the largest possible strict probability \(S_m(c)\) that the sum of \(m\) iid nonnegative variables is smaller than \(c\) times an independent variable of the same law, we give an exact Poisson-point-process variational formula for the fixed-\(c\) limit of \((m+1)S_m(c)\). A top-intensity truncation argument yields explicit two-sided finite-sample errors of order \(\log^2m/m\), uniformly for bounded \(c\), without moment or regularity restrictions. We determine the exact first plateau for all finite sample sizes \(m+1\ge3\) and for the Poisson limit, throughout \(1<c\le\sqrt2\), with infinite geometric law attainment in the finite case and explicit strictly positive jumps immediately beyond \(\sqrt2\). Two independent ordered-proximity-graph compression arguments establish the upper bound, generalizing the previously known three- and four-observation cases. We also prove a conditional renewal identity and strict separation from the deterministic winner cap for every \(c>1\). Geometric discretization, finite-memory truncation and empirical measures lead to finite-dimensional variational envelopes; for rational or algebraic thresholds the limit is effectively computable with certified error bounds even at discontinuities. Finally the fixed-threshold limit connects to the previously established sharp growing-threshold regime. We claim no closed form beyond the first plateau.
+\end{abstract}
+
+\section{Setup and results}
+For \(m\ge1\) and \(c>0\), let
+\[
+ S_m(c)=\sup_\mu\Prb_\mu(X_1+\cdots+X_m<c X_{m+1}),
+\]
+where the \(X_i\) are iid with any Borel probability law \(\mu\) on \([0,\infty)\). All successes use strict inequalities. For a finite multiset of nonnegative numbers, let \(R\) count those points \(x\) for which the sum of all other points is less than \(cx\). Set \(r=1+c\), \(K=\lceil c\rceil\). If the total \(V>0\), every winner exceeds \(V/r\), so the number \(R<r\), i.e. \(R\le K\). If \(V=0\), no point wins. Thus
+\[
+ 0\le R\le K
+\]
+deterministically. Exchangeability gives \(F_N(c):=N S_{N-1}(c)=\sup_\mu\E R\) for \(N\ge2\).
+
+For a finite measure \(\nu\) on \((0,\infty)\), let \(\Pi_\nu\) be the Poisson point process of intensity \(\nu\), \(T_\nu=\sum_{x\in\Pi_\nu}x\), and \(R_\nu\) its winner count including multiplicities. Empty sums and counts are zero. Since \(\nu\) has finite mass, the process has finitely many points almost surely, with no moment assumption on their sizes.
+
+\begin{theorem}[Poisson limit]\label{thm:limit}
+For every \(c>0\),
+\[
+ L(c):=\lim_{m\to\infty}(m+1)S_m(c)
+ =\sup_{\nu\ {\rm finite}}\E R_\nu
+ =\sup_{\nu\ {\rm finite}}\int_{(0,\infty)}
+                 \Prb(T_\nu<cx)\,\nu(dx).
+\]
+Moreover for every \(N\ge2\), \(0<T\le N\),
+\[
+ |F_N(c)-L(c)|\le
+ K\left[\Prb(\Poi(T)<c)+\frac{2T^2}{N}\right].
+\]
+In particular the error is \(O_C(\log^2N/N)\), uniformly for \(0<c\le C\) with fixed \(C\).
+\end{theorem}
+
+\begin{theorem}[Renewal and cap gap]\label{thm:cap}
+For \(0<c\le1\) one has \(S_m(c)=1/(m+1)\) for every \(m\ge1\). For each \(c>1\), \(1<L(c)<K\). More explicitly, with \(M_c=\lceil r(r-1)\rceil\),
+\[
+ \sup_{\lambda>0}
+ \frac{\sum_{j=1}^{K}j\lambda^j/j!}{e^\lambda-1}
+ \ \le L(c)\le\
+ \sup_{\lambda\ge0}e^{-\lambda}\sum_{j=0}^{M_c-1}
+                 \min(K,j+1)\frac{\lambda^j}{j!}.
+\]
+Furthermore
+\[
+ L(c)=\sup_{\substack{\nu\ {\rm finite}\\ \nu((0,\infty))>0}}
+          \frac{\E R_\nu}{1-e^{-\nu((0,\infty))}} .
+\]
+\end{theorem}
+
+\begin{theorem}[Endpoint and growth]\label{thm:endpoint}
+The function \(L(c)\) is nondecreasing and left-continuous on \((0,\infty)\). Put
+\[
+ G_2=\max_{\lambda>0}\frac{\lambda(1+\lambda)}{e^\lambda-1}.
+\]
+Then \(L(1)=1\) and
+\[
+ \lim_{c\downarrow1,\ c>1}L(c)=G_2,\qquad
+ 0\le L(c)-G_2=O(c-1)
+\]
+for \(c>1\) sufficiently close to one. Also \(c-L(c)\sim\sqrt{c\log c}\) as \(c\to\infty\).
+\end{theorem}
+
+The finite-game work of Bellec--Fritz \cite{BF} and Zaytsev--Bellec \cite{ZB} concerns related fixed numbers of summands, including the now-solved four-roll numerical conjecture. The present asymptotic holds for increasing numbers of summands and fixed \(c\), complementing our companion growing-\(c\) and near-one hierarchy results.
+
+\section{Poissonization and quantitative convergence}
+Temporarily put \(\mathcal L(c)=\sup_\nu\E R_\nu\), and let \(\mathcal L_T(c)\) restrict to intensities of total mass at most \(T\).
+
+\subsection{Top-intensity truncation}
+If \(\nu\) has mass exceeding \(T\), split it as \(\nu_{\rm top}+\nu_{\rm bottom}\), with top mass exactly \(T\), supported on or above a cutoff \(a>0\), and bottom supported on or below \(a\). This is possible by taking a tail quantile of the finite measure and, if necessary, splitting its boundary atom. Couple the two independent Poisson processes. Every top winner remains a winner upon removing the bottom process. Any bottom winner \(x\le a\) requires that the number \(N_{\rm top}\) of top points be smaller than \(c\), since otherwise the sum of other points, which includes all top points, is at least \(a N_{\rm top}\ge c a\ge cx\). Thus
+\[
+ R_\nu\le R_{\nu_{\rm top}}+K\mathbf 1_{\{N_{\rm top}<c\}},
+ \qquad N_{\rm top}\sim\Poi(T).
+\]
+If total mass is already at most \(T\), no truncation is needed. Taking suprema gives
+\begin{equation}\label{eq:trunc}
+ 0\le\mathcal L(c)-\mathcal L_T(c)\le K\Prb(\Poi(T)<c).
+\end{equation}
+This argument does not bound values of the points or assume finite mean.
+
+\subsection{Two-sided finite-sample comparison}
+For \(N\) iid observations, choose an upper subprobability of the original law of mass \(T/N\), supported on or above cutoff \(a\ge0\). Mark a boundary atom by independent randomization if necessary. The top count \(B\sim\Bin(N,T/N)\), and conditional on its count the top values are iid with the normalized upper subprobability. Again removing bottom values helps top winners; if \(a>0\), bottom winners require \(B<c\), and if \(a=0\) bottom values cannot win at all. Hence
+\[
+ \E R_{\rm full}\le\E R_{\rm top}+K\Prb(B<c).
+\]
+
+For completeness, the total variation distance between \(\Bin(N,T/N)\) and \(\Poi(T)\) is at most \(T^2/N\). For \(p=T/N\), the distance between a Bernoulli\((p)\) variable and a Poisson\((p)\) variable is at most \(p^2\), by comparing their masses at zero, one, and at least two. Couple \(N\) independent such pairs and apply the union bound. This establishes the claimed count comparison; the same iid point values can be used conditional on matching counts. Since the winner count has range \([0,K]\),
+\[
+ F_N(c)\le \mathcal L(c)+K\left[\Prb(\Poi(T)<c)+2T^2/N\right].
+\]
+Conversely, choose an intensity of mass \(\lambda\le T\) approaching \(\mathcal L_T(c)\). Make each of \(N\) iid draws active with probability \(\lambda/N\), with normalized intensity law upon activation, and zero otherwise. Conditional on the active count the nonzero process is the corresponding iid sample. Comparing \(\Bin(N,\lambda/N)\) with \(\Poi(\lambda)\) gives
+\[
+ F_N(c)\ge\mathcal L_T(c)-KT^2/N
+ \ge\mathcal L(c)-K\left[\Prb(\Poi(T)<c)+T^2/N\right].
+\]
+This proves the quantitative assertion and, taking \(T=4\log N\) for large \(N\), the existence of the limit with value \(\mathcal L(c)\). Indeed for bounded \(c\le C\) the Poisson lower tail is at most
+\(e^{-T}\sum_{j<\lceil C\rceil}T^j/j!\). No continuity of \(c\) is required for this error estimate.
+
+\subsection{The variational identity}
+For \(\nu\) of mass \(\lambda>0\) and normalized law \(\mu=\nu/\lambda\), condition on the Poisson count. Writing \(p_n(\mu)\) for the success probability of a specified target among \(n\) iid \(\mu\)-draws,
+\[
+ \E R_\nu
+ =\sum_{n\ge1}e^{-\lambda}\frac{\lambda^n}{n!}n p_n(\mu)
+ =\lambda\sum_{j\ge0}e^{-\lambda}\frac{\lambda^j}{j!}p_{j+1}(\mu)
+ =\int \Prb(T_\nu<cx)\,\nu(dx).
+\]
+This is the Mecke equation in the present elementary finite-intensity case \cite{LastPenrose}. The zero measure gives zero throughout. The proof of Theorem~\ref{thm:limit} is complete.
+
+\section{Renewal identity, separated tiers, and upper cap}
+\subsection{Exact small coefficients}
+When \(0<c\le1\), the deterministic cap is one. Take iid uniform \(U_i\) on \([0,1]\) and \(X_i=A^{U_i}\). As \(A\to\infty\), the ratio of the total of all nonmaximal observations to the maximum tends to zero almost surely, because each finite sample has a unique largest exponent. The maximum eventually wins for every fixed \(c>0\). Thus the expected count approaches one, proving the exact finite-\(m\) supremum \(1/(m+1)\) in this range.
+
+\subsection{Conditional renewal}
+Fix finite intensity \(\nu\) of mass \(\lambda>0\), and take \(h\) independent copies on scales \(1,A^{-1},\ldots,A^{-(h-1)}\). Their union is a finite-intensity Poisson process. For each realization, as \(A\to\infty\), the first nonempty block dominates every point in subsequent blocks. Its originally strict winners persist, its nonwinners cannot become winners by addition of positive points, and subsequent points cannot win. Dominated convergence using the cap \(K\) gives a limiting expectation
+\[
+ \E R_\nu\sum_{j=0}^{h-1}e^{-j\lambda}
+ =\E R_\nu\frac{1-e^{-h\lambda}}{1-e^{-\lambda}}.
+\]
+Letting \(h\) increase shows \(L(c)\ge\E R_\nu/(1-e^{-\lambda})\). The reverse supremum inequality is immediate since each ratio is at least its own unconditional expectation. This is the conditional-on-nonempty renewal formula.
+
+If the single block is one atom of intensity \(\lambda\), its Poisson count \(j\) contributes \(j\) winners for \(1\le j\le K\), and zero otherwise, as \(j-1<c\) precisely for those counts. Consequently separated tiers provide
+\[
+ L(c)\ge \frac{\sum_{j=1}^K j\lambda^j/j!}{e^\lambda-1}.
+\]
+For \(K\ge2\), the lower bound includes \(\lambda(1+\lambda)/(e^\lambda-1)=1+\lambda/2+O(\lambda^2)>1\) at small positive \(\lambda\).
+
+\subsection{Strict upper gap below the deterministic cap}
+It is enough to bound atomless intensities. Perturb each point independently by adding \(\varepsilon U\), where \(U\) is uniform on \([0,1]\). The resulting process has atomless intensity of the same mass, and every originally strict winner in a finite realization survives for sufficiently small \(\varepsilon\). Fatou therefore gives the original expectation at most the lower limit of the perturbed expectations.
+
+For an atomless intensity, the nonempty process has a unique maximum \(x\). Conditional on that maximum, the remaining points below \(x\) have Poisson law with the restricted intensity. Let \(J\) be their count in \((x/r,x)\); its conditional law is Poisson with mean \(\nu((x/r,x))\). Every nonmaximal winner must be in that interval, because total size is at least \(x\). If \(J\ge M_c=\lceil r(r-1)\rceil\), total size is at least \(x+Jx/r\ge rx\), so not even the maximum wins. Thus the conditional expectation is bounded by
+\[
+ f(\lambda)=e^{-\lambda}\sum_{j=0}^{M_c-1}\min(K,j+1)\frac{\lambda^j}{j!}.
+\]
+Equivalently one can avoid conditioning on a zero-measure maximum by integrating \(f(\nu((x/r,x)))\) against the maximum's subprobability law \(e^{-\nu((x,\infty))}\nu(dx)\), obtained by the Mecke identity and absence of higher points. This proves the upper envelope in Theorem~\ref{thm:cap}. For \(K>1\), \(f(\lambda)<K\) for every finite \(\lambda\), since its \(j=0\) contribution is one with positive probability, and it tends to zero at infinity. The continuous function attains its supremum on a compact interval, so that supremum is strictly less than \(K\). This finishes Theorem~\ref{thm:cap}.
+
+\section{Endpoint behavior and the sparse bridge}
+Monotonicity of \(L\) in \(c\) is immediate. For each finite intensity, strict success at \(c\) is the increasing union of strict successes at smaller coefficients tending to \(c\). Bounded convergence and exchange of two suprema show left-continuity:
+\[
+ L(c)=\sup_{b<c}L(b).
+\]
+
+We now establish the exact right-hand limit at one. Fix \(w>0\) small enough that \(3e^{-w}>2\), and take \(c>1\) sufficiently close to one that \(3e^{-w}>c+1\) and \(\log c<w\). Independently choose a shift uniformly in \([0,w)\), and partition log-values of positive points into bins of width \(w\) with that shift. For a nonempty finite sample let \(H\) be the count in its highest occupied bin. If \(H\ge3\), total size is at least three times \(e^{-w}\) times the maximum, greater than \(r\) times the maximum. No point wins. If \(H=2\), the general cap gives at most two winners. If \(H=1\) but two points win, the two largest points \(x\ge y\) must be in different bins, and from the winning condition of \(y\) we have \(x+y\le V<ry\), hence \(x<cy\). Thus
+\[
+ R\le H\mathbf1_{\{1\le H\le2\}}
+    +\mathbf1_{\{R=2,\ \text{largest two split by a bin boundary}\}}.
+\]
+Use \(H=0\) for the empty sample. Conditional on the sample with two winners, the probability over the bin shift of splitting them is at most \(\log c/w\), since their log separation is smaller than \(\log c\).
+
+For each fixed partition, bin counts of a Poisson process are independent Poisson variables. Conditional on a specified bin being the highest occupied, its count is zero-truncated Poisson with the bin intensity, so its expected payoff \(H\mathbf1_{\{H\le2\}}\) is at most \(G_2\). Summing over all highest-bin events and averaging the random shift yields
+\[
+ G_2\le L(c)\le G_2+\frac{\log c}{w}.
+\]
+The lower bound is the separated-tier construction with \(K=2\). This proves the exact right-hand limit and rate in Theorem~\ref{thm:endpoint}. In particular there is a strict jump to the right of \(c=1\). For \(g(\lambda)=\lambda(1+\lambda)/(e^\lambda-1)\), the derivative sign equals \(f(\lambda)=1+\lambda-\lambda^2-(1+2\lambda)e^{-\lambda}\). Since \(f(0)=0\) and \(f'(\lambda)=(1-2\lambda)(1-e^{-\lambda})\), \(f\) increases strictly to \(1/2\) in its argument and then decreases strictly to \(-\infty\). Thus there is a unique positive root \(\lambda_*\), the unique maximizing parameter; numerically \(\lambda_*\approx0.7735807011887259\) and \(G_2\approx1.1751535999370848\). A different argument below establishes the entire first plateau and its sharp right endpoint.
+
+Finally take any sequence \(c_j\to\infty\). For each \(c_j\), choose \(m_j\) arbitrarily large so that \(c_j/m_j\to0\) and \(|(m_j+1)S_{m_j}(c_j)-L(c_j)|\le1\), by the fixed-\(c\) theorem. The companion growing-threshold theorem, uniform when \(c_j/m_j\le1-\epsilon_0\), gives
+\[
+ c_j-m_jS_{m_j}(c_j)
+ \sim\sqrt{c_j(1-c_j/m_j)\log c_j}
+ \sim\sqrt{c_j\log c_j}.
+\]
+Replacing \(m_jS_{m_j}\) by \((m_j+1)S_{m_j}\) changes the expression by at most \(\lceil c_j\rceil/(m_j+1)\), and the approximation error one is also negligible. Therefore \(c-L(c)\sim\sqrt{c\log c}\). This completes Theorem~\ref{thm:endpoint}.
+
+\section{The exact first plateau for all sample sizes}
+The preceding random-bin argument gives the exact right limit at one. A separate proximity-graph argument establishes the entire first plateau, including its sharp right endpoint.
+
+\begin{theorem}[Exact finite and Poisson first plateau]\label{thm:plateau}
+For each integer \(N=m+1\ge3\), put
+\[
+ g_N(q)=
+ \frac{Nq(1-q)^{N-1}+N(N-1)q^2(1-q)^{N-2}}
+ {1-(1-q)^N},\qquad G_N=\max_{0<q<1}g_N(q).
+\]
+Then for \(1<c\le\sqrt2\),
+\[
+ F_N(c)=G_N,\qquad L(c)=G_2^*,
+ \qquad G_2^*=\max_{\lambda>0}\frac{\lambda(1+\lambda)}{e^\lambda-1}.
+\]
+Here \(G_2^*\) is the constant denoted \(G_2\) in Theorem~\ref{thm:endpoint}, not the finite-\(N\) expression at \(N=2\). The finite supremum is attained by a countably supported geometric law.
+
+If \(q_N\in(0,1)\) is any maximizer of \(g_N\) and \(\lambda_*>0\) maximizes the Poisson expression, then for every \(c>\sqrt2\),
+\begin{align*}
+ F_N(c)&\ge G_N+\frac38
+   \frac{\binom N3 q_N^3(1-q_N)^{N-3}}{1-(1-q_N)^N}>G_N,\\
+ L(c)&\ge G_2^*+\frac{\lambda_*^3}{16(e^{\lambda_*}-1)}>G_2^*.
+\end{align*}
+Thus \(\sqrt2\) is the exact right endpoint of this plateau, and the right-hand jump has strictly positive explicit lower bounds. No claim of the exact jump sizes or subsequent plateaus is made.
+\end{theorem}
+
+The finite \(N=3\) and \(N=4\) cases on this same interval are prior results of Zaytsev--Bellec~\cite{ZB}, respectively Theorem 4.1 and Section 6.2.1, equation (16), with geometric lower constructions and colored certificates. Their two-atom construction beyond \(\sqrt2\) (Corollary 6.2) also supplies the motivating ratios. The present general result extends those first plateaus to arbitrary \(N\ge5\), and determines the corresponding Poisson interval by elementary deletion. The \(N=2\) case instead has \(S_1(c)=1\) for \(c>1\) by taking both draws equal positive.
+
+\subsection{Proximity surrogate and affine mass deletion}
+Ignore zero observations, which add no mass and cannot win. For any positive sample, connect two occurrences if the ratio of the larger to the smaller is strictly less than \(c\); in particular copies of a value are adjacent. Values ordered descending form connected segments separated by a consecutive ratio at least \(c\). Let \(H\) be the cardinality of the component of a largest point \(x\), and let \(A\) be the cardinality of the closed neighborhood of \(x\). If the sample is empty set its surrogate to zero. Otherwise define \(f(A,H)\) by
+\[
+ f=
+ \begin{cases}
+ 0,&A\ge3,\\
+ 1,&A=1,\\
+ 2,&A=2,\ H=2,\\
+ 1,&A=2,\ H\ge3 .
+ \end{cases}
+\]
+For \(1<c\le\sqrt2\) this bounds the actual winner count \(R\). If \(A\ge3\), two other points each exceed \(x/c\); their sum exceeds \(2x/c\ge cx\), so the maximum fails and all smaller points fail. If \(A=1\), each smaller point has the maximum alone at least \(c\) times its own value, so only the maximum might win. The case \(A=H=2\) follows from the cap \(K=2\). If \(A=2\), \(H\ge3\), write \(y\) for the second highest occurrence. A further component point \(z\) must neighbor \(y\), so \(z>y/c\). Then the other sum for \(y\) exceeds \(y(1+1/c)\ge cy\), since \(c\le\sqrt2<(1+\sqrt5)/2\). Hence only \(x\) may win. Strict ratio tests make the argument valid at \(c=\sqrt2\), including ties. If the two largest occurrences are equal, the last case \(A=2,H\ge3\) cannot occur.
+
+Suppose the law or intensity has finitely many distinct positive support levels. Choose the first two levels \(x>y\) of a nonsingleton support component. They are adjacent, with no earlier level connected to that component. Vary their masses (for iid sampling) or rates (for Poisson sampling) with fixed sum. Let \(p\) be the fraction assigned to \(x\). Conditional on all outside counts and total pair count \(t\), the number assigned to \(x\) is \(\mathrm{Bin}(t,p)\); the conditioning distribution itself does not depend on \(p\).
+
+If any earlier positive level is occupied, the top component cannot reach the varied pair, and the surrogate is constant. With none earlier occupied, it is constant when \(t=0\); when \(t=1\) its expectation is affine in \(p\); when \(t\ge3\) the top closed neighborhood has at least three members and \(f=0\). For \(t=2\), both at \(x\) give zero if a lower occupied point connects to \(x\), and two otherwise; call this \(f_x\). Both at \(y\) give \(f_y\) by the analogous test. The mixed allocation gives zero if a lower connects to \(x\), one if no lower connects to \(x\) but some connects to \(y\), and two if neither occurs. Every lower point connecting to \(x\) connects to \(y\); hence the mixed payoff is \((f_x+f_y)/2\). It follows that
+\[
+ p^2f_x+2p(1-p)(f_x+f_y)/2+(1-p)^2f_y
+       =p f_x+(1-p)f_y .
+\]
+The conditional and averaged expectations are affine. Move all mass to a better endpoint and delete the zero-mass level. Repetition eliminates every support edge without decreasing expected surrogate, preserving total positive mass. This is a compression of the upper surrogate; we do not claim the actual winning probability is monotone under these moves.
+
+On the resulting separated support, the highest occupied level has a single isolated component, and the surrogate is its count if that count is one or two, zero otherwise. In the finite iid model, conditional on no higher draw, the count at that level is binomial with some parameter \(q\); conditional on highest occupied means the count is positive. Its surrogate expectation is \(g_N(q)\le G_N\). Sum over the highest occupied level, obtaining the stronger bound
+\[
+ \E R\le G_N\bigl[1-(1-P)^N\bigr]
+\]
+when \(P\) is the positive probability mass. For arbitrary Borel laws, the empirical-deck collision argument in Section~7 applies without any continuity assumption, since \(R\in[0,2]\). The empirical positive mass converges almost surely to \(P\), and bounded convergence yields the same stronger bound. In particular an attaining law has no atom at zero. For independent Poisson counts, the corresponding highest count is zero-truncated Poisson of its rate, giving
+\(\E R_\nu\le G_2^*(1-e^{-\Lambda})\), where \(\Lambda\) is total intensity. The finite-empirical-intensity approximation in Section~6 extends it to arbitrary finite \(\nu\). Separated tiers establish the matching supremum for the Poisson case, as in Theorem~\ref{thm:cap}; no finite positive \(\nu\) attains \(G_2^*\).
+
+\subsection{Independent coefficient-curvature proof}
+Here is a separate proof of the finite and Poisson upper bounds. It uses a simpler top-component surrogate with a correction for three-point paths. If the top component has at least four occurrences, choose three other occurrences at graph distances at most one, two, and three from its maximum. Their sum strictly exceeds
+\(x(c^{-1}+c^{-2}+c^{-3})>cx\) for \(c\le\sqrt2\). Hence all points fail. For three occurrences with maximum of degree at least two, all fail as before. With three forming a path rooted at the maximum, at most the maximum wins. The upper payoff is therefore one or two for top components of those sizes, plus one for a three-occurrence top path rooted at its endpoint, and zero otherwise.
+
+For a finite ordered support \(x_1>\cdots>x_n>0\), let \(p_i\) be their probabilities (any zero atom is omitted), and set
+\[
+ s_i=\max\{j\ge i:x_i<c x_j\},\quad
+ T_j=\sum_{\ell\le j}p_\ell,\quad
+ B_i=\sum_{j<i:\,s_j\ge i}p_j.
+\]
+Forward neighbors are consecutive and \(s_i\) is nondecreasing. The expected one- and two-component payoff is exactly
+\[
+ \Psi_2=\sum_i\left[
+ Np_i(1-T_{s_i})^{N-1}
+ +N(N-1)(p_i^2+2p_i B_i)(1-T_{s_i})^{N-2}\right].
+\]
+Indeed singleton or double occupancy at \(i\) requires all other draws through \(s_i\) absent; a distinct adjacent pair ending at \(i\) requires exactly one each and all others through \(s_i\) absent. The three-point path contribution is exactly
+\[
+ \Psi_3-\Psi_2=
+ N(N-1)(N-2)
+ \sum_{i<j\le s_i<\ell\le s_j}
+       p_i p_j p_\ell(1-T_{s_\ell})^{N-3},
+\]
+because such a path has precisely one point at each of its three levels and no other occupied level through \(s_\ell\). When \(N=3\) the zero exponent is interpreted as one.
+
+Take the first adjacent pair \(i,i+1\) of a support component, keeping \(b=p_i+p_{i+1}\) fixed, and put \(z=p_i\). All terms involving just one of these masses are affine or constant, except the quadratic terms of \(\Psi_2\), whose curvature coefficient is
+\[
+ N(N-1)(C_i-C_{i+1}),\qquad C_j=(1-T_{s_j})^{N-2}.
+\]
+The path terms involving both varied masses have them as the first two vertices. Their coefficient multiplying \(z(b-z)\) is
+\[
+ N(N-1)(N-2)\sum_{\ell=s_i+1}^{s_{i+1}}
+                          p_\ell(1-T_{s_\ell})^{N-3}.
+\]
+Since \(s_\ell\ge\ell\) and \(N-3\ge0\),
+\begin{align*}
+ (N-2)\sum_{\ell=s_i+1}^{s_{i+1}}p_\ell(1-T_{s_\ell})^{N-3}
+ &\le\sum_{\ell=s_i+1}^{s_{i+1}}
+       [(1-T_{\ell-1})^{N-2}-(1-T_\ell)^{N-2}]\\
+ &=C_i-C_{i+1}.
+\end{align*}
+The termwise inequality is integration of the decreasing function \((N-2)(1-t)^{N-3}\) on \([T_{\ell-1},T_\ell]\), and is exact for \(N=3\). Thus the opposing concave path term cannot outweigh the convex quadratic; \(\Psi_3\) is convex in \(z\). Endpoint deletion once again reduces to independent support. For Poisson rates the analogous expressions replace the powers by \(e^{-T_{s_i}}\), omit the factorial prefactors \(N,N(N-1),N(N-1)(N-2)\), and the curvature bound becomes
+\[
+ \sum_{\ell=s_i+1}^{s_{i+1}}\lambda_\ell e^{-T_{s_\ell}}
+ \le e^{-T_{s_i}}-e^{-T_{s_{i+1}}},
+\]
+by the same telescoping inequality. This proves the same upper bounds via coefficient curvature independently of the affine conditional-allocation argument.
+
+\subsection{Actual geometric attainment and the post-plateau jump}
+For fixed \(N\ge3\), \(g_N\) extends continuously at zero with value one, and at one with value zero. Near zero the numerator is \(Nq[1+O(q^2)]\) and denominator \(Nq[1-(N-1)q/2+O(q^2)]\), yielding
+\[
+ g_N(q)=1+(N-1)q/2+O(q^2).
+\]
+Hence a maximizer \(q_N\) exists in the open interval. It is unique and algebraic. To see this set \(t=1-q\), \(A=N-1\), \(B=N-2\), and \(S(t)=\sum_{j=0}^{N-1}t^j\). Then \(g_N(1-t)=Nt^B(A-Bt)/S(t)\). After positive factors its derivative has sign
+\[
+ AB(1-t)S(t)-t(A-Bt)S'(t)
+ =AB-\sum_{j=1}^{N-1}(j+B)t^j .
+\]
+Indeed \((1-t)S(t)=1-t^N\), and the coefficient of \(t^N\) cancels. This polynomial decreases strictly on \((0,1)\), is positive at zero and equals \(-S'(1)<0\) at one. Its unique root yields the unique maximum and exact algebraic parameter.
+
+Take masses \(q_N(1-q_N)^j\) at values \(\rho^j\), \(j\ge0\), where
+\(0<\rho<\min\{1/c,(c-1)/(N-2),c/(N-1)\}\).
+In every finite sample, if the highest-level count is one or two, all points at that level strictly win, since the sum of other samples is at most the one same-level value (if present) plus \((N-1)\rho\) times that level's value, with the more precise \((N-2)\rho\) term when there are two. If the highest-level count is at least three, none can win because \(c<2\). Every lower-level target fails because the highest value alone is greater than \(c\) times it. The highest occupied level has a zero-truncated binomial count of parameter \(q_N\), by memorylessness of the geometric masses. Thus the supremum \(G_N/N\) is attained exactly by this countably infinite law, without a limiting finite-support approximation.
+
+For \(c>\sqrt2\), choose \(z\) strictly between \(1/c\) and \(\min(c/2,1)\); this interval is nonempty. Use separated blocks with values \(\rho^j\) and \(z\rho^j\), each receiving half the \(j\)-th geometric block mass \(q(1-q)^j\). Choose \(\rho>0\) sufficiently small that blocks are ordered, and the maximum possible total of lower-block values is below each of the strictly positive margins in the following tests: singleton win, both types winning in any pair, and a high value winning against two low values. Such a choice exists for fixed \(N,c,z\), since the pair margin for the mixed low target is \(cz-1>0\) and the extra triple margin is \(c-2z>0\). Every highest-block sample of count one or two then wins at all its block positions; a highest block of count three with one high and two low gives an additional high winner. Given that block's count the types are fair iid. Thus
+\[
+ F_N(c)\ge g_N(q)+\frac38
+   \frac{\binom N3 q^3(1-q)^{N-3}}{1-(1-q)^N}.
+\]
+Take \(q=q_N\), proving the stated uniform positive right jump.
+
+For Poisson intensities, use separated two-atom blocks of rates \(\lambda/2,\lambda/2\). On each finite realization, as separation grows, the same favorable patterns survive. Conditional on the highest occupied block the count is zero-truncated Poisson, and the extra pattern contributes
+\((3/8)\lambda^3/[6(e^\lambda-1)]=\lambda^3/[16(e^\lambda-1)]\).
+Repeat arbitrarily many blocks using the renewal identity, and take \(\lambda=\lambda_*\). This proves the Poisson strict jump. For the limit of finite plateau constants, \(g_N(\lambda/N)\to\lambda(1+\lambda)/(e^\lambda-1)\) for every fixed \(\lambda>0\), and the compact limit includes \(\lambda=0\) with value one. Indeed at \(\lambda_N=Nq_N\to0\) a zero-truncated binomial count tends to one, whereas if \(\lambda_N\to\infty\) the numerator of \(g_N\) is bounded by \((\lambda_N+\lambda_N^2)e^{-\lambda_N(1-2/N)}\to0\) and the denominator tends to one. An intermediate fixed \(\lambda\) gives value greater than one. The maximizing \(\lambda_N\) thus remain in a compact subset of \((0,\infty)\); every subsequential limit maximizes the limiting formula. By its unique maximizer, proved above, \(Nq_N\to\lambda_*\) and \(G_N\to G_2^*\). This completes Theorem~\ref{thm:plateau}.
+
+\section{Geometric-grid and finite-memory reductions}
+For \(a>1\), let \(L_a(c)\) denote the supremum of the Poisson objective for finite-support intensities on the grid \(a^\mathbb Z\). Round each positive value \(x\) downward to \(\widehat x=a^{\lfloor\log_a x\rfloor}\), so \(x/a<\widehat x\le x\). If a target won at \(c/a\), the rounded target wins at \(c\). If it won at \(c\), the rounded target wins at \(ac\). A finite intensity mapped to the grid may have countably many atoms; removing atoms outside an increasing finite range changes expected winner count by at most \(K\) times the probability of any removed point, which tends to zero for fixed \(c\). Consequently
+\begin{equation}\label{eq:grid}
+ L(c/a)\le L_a(c)\le L(c)\le L_a(ac).
+\end{equation}
+Left-continuity implies \(L_a(c)\to L(c)\) as \(a\downarrow1\), including right-jump thresholds. The upper perturbed-coefficient envelope need not converge there.
+
+\subsection{Local window truncation}
+Fix an intensity cap \(T\), finite-support grid rates \(\lambda_i\) at values \(a^{-i}\), with \(\sum_i\lambda_i\le T\). For \(c>1\), define
+\(h=\max\{j\in\mathbb Z_{\ge0}:a^j<c\}\).
+Write \(N_j\sim\Poi(\lambda_j)\) independently. A point at index \(i\) cannot win if any point with index \(j<i-h\) occurs. The exact Mecke objective is therefore
+\[
+ V(\lambda;c)=\sum_i\lambda_i e^{-\sum_{j<i-h}\lambda_j}
+     \Prb\left(\sum_{j\ge i-h}a^{i-j}N_j<c\right).
+\]
+For integer \(b\ge0\), let \(U_b(\lambda;c)\) be the truncated objective replacing the inner sum by \(i-h\le j\le i+b\). This discards only low values. Then \(V\le U_b\). For \(0<\epsilon<c-1\), the mean of the discarded normalized tail is at most \(T a^{-b-1}\); Markov and summation over weights \(\lambda_i\) give
+\begin{equation}\label{eq:mem}
+ U_b(\lambda;c-\epsilon)-T^2a^{-b-1}/\epsilon
+ \ \le V(\lambda;c)\le U_b(\lambda;c).
+\end{equation}
+A strict local win at \(c-\epsilon\) with tail at most \(\epsilon\) implies a strict full win at \(c\), which justifies the lower inequality. The prefix exclusion uses the corresponding coefficient's \(h\); any additional excluded high point for \(c-\epsilon\) would itself prevent success at that coefficient.
+
+Crucially, \(U_b\) is itself the expectation of a truncated local winner count bounded deterministically by \(K\). Indeed, if there are local winners, choose the smallest one, say \(x=a^{-i}\). Every other local winner has value at least \(x\). It cannot have value \(\ge cx\), since that would have blocked \(x\) via its prefix exclusion. Thus it lies within the local window of \(x\), between indices \(i-h\) and \(i\). Its truncated other-point sum is therefore at least \((R_{\rm loc}-1)x\), and strict success gives \(R_{\rm loc}\le\lceil c\rceil=K\). This is valid also with repeated points. We may use the same bounded-test estimates for both \(U_b\) and \(V\).
+
+\subsection{Finite support and gap compression}
+For any intensity of mass \(\lambda\le T\), take a random uniform empirical law of \(D\) iid points from its normalized law, and use intensity \(\lambda\) times this empirical law. Conditional on Poisson count \(n\), generate the sample by independent uniform empirical indices. If they are distinct, the underlying points averaged over random decks are iid original. Collision probability is at most \(n(n-1)/(2D)\). Since both original and truncated objectives have range at most \(K\), some empirical intensity achieves value at least the original minus
+\[
+ \frac{K\E[n(n-1)]}{2D}=\frac{K\lambda^2}{2D}\le\frac{KT^2}{2D}.
+\]
+If the original measure was grid-supported, the empirical measure is too. Its support size is at most \(D\).
+
+For the truncated objective, compress any gap between consecutive occupied indices larger than \(h+b+1\) to exactly \(h+b+1\) by translating all later indices. This leaves all prefix exclusions and all local windows unchanged, and preserves the relative exponents inside each side. The local objective is therefore unchanged. Translate the first occupied index to zero; scale invariance gives a support within \([0,(D-1)(h+b+1)]\). Enumerating supports and integer empirical multiplicities with the compact total-intensity parameter \(\lambda\in[0,T]\) gives a finite-list variational problem. Each local probability is a finite count sum, since the smallest retained normalized weight is \(a^{-b}\) and success bounds the total retained count by \(ca^b\). Evaluating exact strict threshold membership is effective for rational or algebraic \(a,c\), or with an exact comparison oracle; no such assertion is made for arbitrary uncomputable real parameters. The inequalities~\eqref{eq:trunc}, \eqref{eq:grid}, and \eqref{eq:mem} give finite envelopes, with the possible right-jump gap of perturbed coefficients explicitly retained.
+
+\section{Certified computation at rational or algebraic thresholds}
+The finite-sample error from Theorem~\ref{thm:limit} also gives a jump-safe computational characterization, independent of any continuity assumption.
+
+For fixed \(N\), repeat the empirical-deck argument directly for iid samples of size \(N\) under any common law, taking a deck of \(D\) iid points from it. Averaging over distinct empirical indices gives the original expected count, with collision probability at most \(N(N-1)/(2D)\). Hence the supremum over uniform \(D\)-point decks differs from \(F_N(c)\) by at most \(KN(N-1)/(2D)\).
+
+For rational \(c\), the optimum over such decks is exactly computable by finite strict linear feasibility. Every ordered \(N\)-tuple of deck indices and every designated target gives one homogeneous strict linear inequality in the \(D\) nonnegative deck coordinates; include repeated labels and multiplicities. The expected winner count is the number of satisfied inequalities divided by \(D^N\). Normalize the sum of coordinates to one (the all-zero deck wins nothing). Enumerate finite subsets of labeled inequalities and test their strict feasibility by maximizing a common margin \(\delta\) in the simplex; a nonempty subset is feasible strictly if and only if this optimum is positive. The largest feasible cardinality is precisely the deck optimum. For algebraic \(c\) one may use exact real-algebraic linear feasibility. This is the finite-deck idea of Bellec--Fritz \cite{BF}, applied with an explicit Poisson comparison to the growing-size limit.
+
+Given an error tolerance, choose \(N,T\) so that the explicit error in Theorem~\ref{thm:limit} is smaller than half the tolerance, and then \(D\) so that the empirical collision error is smaller than the other half. The computed finite-deck optimum and these bounds certify \(L(c)\) to the desired precision. This is a finite, potentially very expensive procedure; no efficiency claim or general arbitrary-real comparison oracle is implicit. It applies at right-jump points because the strict inequalities are tested exactly.
+
+\section{Prior work and limitations}
+Bellec--Fritz \cite{BF} developed iid extremal probability and the finite-deck linear-feasibility framework, together with finite-game multiscale constructions. Zaytsev--Bellec \cite{ZB} solved the original four-roll conjecture and established fixed small-\(m\) staircase phenomena. Wu--Peng \cite{WP} studied the fixed two-summand endpoint as its coefficient tends to two. Our limiting operation instead grows the number of summands at fixed coefficient, and the Poisson renewal approximation is an asymptotic structural reduction for that regime. Standard Poisson approximation, independent increments and the Mecke equation are classical \cite{LastPenrose}. No novelty is claimed for the elementary coupling or finite-deck method themselves.
+
+\paragraph{Internal checks.} Two independent cold audits covered the bounded-coefficient Poisson variational, truncation and grid/effective-computation results. The strengthened finite-\(N\) and Poisson plateau was checked by independent conditional-allocation and coefficient-curvature arguments. Exact independent tests of the strengthened theorem included 201,548 multinomial sample multisets, 407,505 conditional split identities and fifteen rational beyond-\(\sqrt2\) gain fixtures, all passing. Additional author-side symbolic checks covered 76,058 first-pair convexity identities, and the strengthened affine surrogate was tested over 624 ordered interval endpoint arrays, 768,980 conditional cases and 1,537,960 exact equalities. Independent exact checks of the earlier component surrogate covered 2,120,368 conditional cases and 5,300,920 convexity inequalities. The finite scalar derivative and objective identities additionally passed 10,952 exact rational checks for \(N=3,\ldots,150\). These are finite corroborations, not substitutes for the proofs. No external peer review or Lean formalization is claimed.
+The current rolling interval 30 September--29 December 2026 was screened for fixed-coefficient growing-sample extremal iid probability, Poisson variational limits, and equivalent terminology, together with older primary sources and proof registries. The exact general bounded-coefficient closed form beyond the stated first plateau remains open here; no optimizer for the Poisson variational problem or finite-\(m\) extremizer outside the proved interval is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BF} P. C. Bellec and T. Fritz, Optimizing over iid distributions and the Beat the Average game, \href{https://arxiv.org/abs/2412.15179}{arXiv:2412.15179}; published as On maximizing the probability of a linear inequality between iid random variables, \emph{American Mathematical Monthly} (2026), \href{https://doi.org/10.1080/00029890.2026.2702871}{doi:10.1080/00029890.2026.2702871}.
+\bibitem{ZB} A. Zaytsev and P. C. Bellec, Flag algebras and the exact largest probability of a linear inequality between iid random variables, \href{https://arxiv.org/abs/2611.29223v1}{arXiv:2611.29223v1}, 22 November 2026.
+\bibitem{WP} P. Wu and Q. Peng, The endpoint constant for an extremal iid sum inequality, \href{https://hexagonmath.org/pdf/2611.01339v1}{Hexagon Mathematics manuscript}, 29 November 2026.
+\bibitem{LastPenrose} G. Last and M. Penrose, \emph{Lectures on the Poisson Process}, Cambridge University Press, 2017, Chapter 4 (Mecke equation). \href{https://doi.org/10.1017/9781316104477}{doi:10.1017/9781316104477}.
+\end{thebibliography}
+\end{document}

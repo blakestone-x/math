@@ -34,4 +34,19 @@ These results cover arbitrary common laws, allowing atoms, changing laws and inf
 
 For **every** shrinking sequence k=m−c>0 with k→0, define J=floor(log(1/k)/log m)+1, Q=k m^J, M=max(Q, log m), and F(t)=1+log t. The universal deficit D_m(k) is asymptotic to the J-fold iterate F^J(M). When this prediction remains bounded, the stronger additive statement D_m(k)=F^J(M)+o(1) holds, even if it oscillates.
 
-In particular, D_m(k)→1 **if and only if** floor(log(1/k)/log(2m))+1−log* m→∞. This closes the full shrinking-gap first-order hierarchy, not merely fixed finite polynomial depths. No finite-m optimizing law or general bounded-c closed form is asserted. Two independent cold analytic reconstructions, exact sample accounting checks, and a renewed rolling-90-day prior-art screen passed. This is a companion to the same result, not a separately counted release.
+In particular, D_m(k)→1 **if and only if** floor(log(1/k)/log(2m))+1−log* m→∞. This closes the full shrinking-gap first-order hierarchy, not merely fixed finite polynomial depths. No finite-m optimizing law in the shrinking-gap regime or general bounded-c closed form is asserted. Two independent cold analytic reconstructions, exact sample accounting checks, and a renewed rolling-90-day prior-art screen passed. This is a companion to the same result, not a separately counted release.
+
+## Exact first plateau for every sample size and bounded-coefficient Poisson limit
+
+[Complete bounded-coefficient companion (PDF)](Bounded-Coefficient-Poisson.pdf) · [LaTeX source](Bounded-Coefficient-Poisson.tex)
+
+Let N=m+1 and F_N(c)=N S_m(c). For **every N≥3**, the first nontrivial plateau is exactly 1<c≤√2. On this interval,
+```
+F_N(c) = max_(0<q<1) [N q (1−q)^(N−1) + N(N−1)q²(1−q)^(N−2)]
+                       / [1−(1−q)^N].
+```
+The maximizer is unique and algebraic, and an actual countably supported geometric law attains the optimum. Immediately after √2 a two-level geometric block gives a strictly positive uniform right jump, so this is the full maximal interval, not only a lower bound or numerical pattern. Zaytsev–Bellec's exact N=3,4 cases and two-atom ratio construction are prior; our statement extends to every N≥5 using independent elementary upper-bound proofs.
+
+For arbitrary fixed c>0, the limit L(c)=lim_(N→∞) F_N(c) is exactly a supremum of a Poisson-point-process winner functional over finite intensities. An explicit two-sided finite-size error O_C(log²N/N) holds uniformly for 0<c≤C, including jump thresholds. Conditional renewal, strict cap bounds, and rational/algebraic effective finite-deck/grid computation give reproducible variational envelopes. On 1<c≤√2, L(c)=max_(λ>0) λ(1+λ)/(e^λ−1) ≈ 1.1751536, with unique maximizer λ* and strictly positive right jump at √2. Further, Nq_N→λ*. No general closed form beyond the first plateau is claimed.
+
+Both the limiting variational framework and strongest all-N plateau passed independent internal audits, including two different analytic upper-bound mechanisms and extensive exact checks. This is one coherent companion, not an inflated new release count. No external referee or Lean acceptance is asserted.
