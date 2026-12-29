@@ -1,0 +1,148 @@
+\documentclass[10pt]{article}
+\usepackage[top=0.75in,bottom=0.7in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\soft}{\mathsf{soft}}
+\newcommand{\hard}{\mathsf{hard}}
+\title{One-gain parsimony orientation with exactly two positive leaves\\Hardness of all three softwired variants}
+\author{Blake Stone \and AI-assisted research}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lafond, Landry, Schestag and Tahiri ask which of their four one-gain parsimony orientation problems remain NP-hard when exactly two leaves have state one. We prove NP-completeness for each variant involving softwired gains or softwired losses, already with zero permitted losses and even when the root edge is prescribed. The proof modifies their original satisfiability reduction by reversing the roles of the states and inserting a left-hand square that forces a state-one path between the two positive leaves. We give explicit orientations for all three variants. The fully hardwired problem with a variable loss budget and exactly two positive leaves is not resolved here.
+\end{abstract}
+
+\section{Model and result}
+An undirected binary phylogenetic network is a connected simple graph with all degrees one or three, whose degree-one vertices are labelled by distinct taxa. An orientation is obtained by subdividing one edge with a new root $\rho$ and directing the resulting graph into an acyclic digraph in which $\rho$ is the unique source and the original leaves are exactly the sinks. Each original internal vertex has positive indegree and outdegree. A prescribed root edge is subdivided at a specified position in the input.
+
+A binary character assigns a state in $\{0,1\}$ to each leaf. An extension assigns states to all vertices, agreeing with the character and assigning zero to the root. Following Lafond et al.\ \cite{LLST}, a hardwired gain is an arc from state zero to state one and a hardwired loss is an arc in the opposite direction. A softwired gain is a state-one vertex all of whose parents have state zero; a softwired loss is a nonroot state-zero vertex all of whose parents have state one. A planted state-zero root may also be added without changing these counts.
+
+The problem of One-Gain $W_1$--$W_2$-Parsimony Orientation asks for an orientation and extension realizing exactly one gain counted by $W_1\in\{\soft,\hard\}$ and at most $\ell$ losses counted by $W_2\in\{\soft,\hard\}$. Both states are assumed to occur among leaves.
+
+Lafond et al.\ prove that the three variants involving at least one softwired event type are NP-hard even with a single state-zero leaf and $\ell=0$ \cite[Theorem 5 and Corollary 9]{LLST}. In their Section 6 they explicitly ask which variants remain NP-hard with exactly two state-one leaves. We establish the following.
+
+\begin{theorem}
+For each of
+\[
+ (W_1,W_2)\in\{(\soft,\soft),(\soft,\hard),(\hard,\soft)\},
+\]
+One-Gain $W_1$--$W_2$-Parsimony Orientation is NP-complete on connected simple binary networks having exactly two state-one leaves, even with $\ell=0$ and a prescribed root edge. The same reduction works for all three variants.
+\end{theorem}
+
+For background, see fixed-network parsimony \cite{Fischer}, undirected-network orientability \cite{BWZ}, and generator-based orientation \cite{SZ}. The fully hardwired problem with zero permitted losses is already polynomial-time solvable by \cite[Theorem 18]{LLST}. Our result does not resolve that variant for a variable loss budget under the two-positive-leaf restriction.
+
+\section{Reduction from satisfiability}
+We adapt the variable chain and clause paths of \cite[Theorem 5]{LLST}. The new ingredient is a left square providing a positive leaf whilst retaining flexibility to enter either literal path. Both endpoints of a positive connecting path are then forced.
+
+Start with a 3-SAT instance on $n\ge2$ variables, with $m\ge1$ clauses of three distinct literal symbols. We may ensure every literal appears: for each variable $x_i$, append $(x_i\lor\neg x_i\lor x_j)$ for an index $j\ne i$ if necessary. These tautologies preserve satisfiability. All parts of the construction are polynomial in the input length.
+
+\paragraph{Literal chains.}
+For each literal $L$, let $c(L)\ge1$ be its number of occurrences and form a path $\Pi(L)$ of $c(L)$ distinct occurrence vertices. Connect consecutive variable layers as follows. For $i=1,\ldots,n-1$ introduce four vertices
+\[
+ A_i^+,A_i^-, B_i^+, B_i^-.
+\]
+Join every $A$-vertex of this layer to every $B$-vertex of this layer, forming a $K_{2,2}$. Join the last vertex of $\Pi(x_i)$ to $A_i^+$ and the last vertex of $\Pi(\neg x_i)$ to $A_i^-$. Join $B_i^+$ to the first vertex of $\Pi(x_{i+1})$ and $B_i^-$ to the first vertex of $\Pi(\neg x_{i+1})$.
+
+\paragraph{Left and right endpoints.}
+At the left introduce $\beta,l^+,l^-,q'_L,q_L$. Form a square
+\[
+ \beta-l^+-q'_L-l^--\beta
+\]
+and add the pendant edge $q'_Lq_L$. Connect $l^+$ to the first vertex of $\Pi(x_1)$ and $l^-$ to the first vertex of $\Pi(\neg x_1)$. At the right introduce $q'_R$ adjacent to the last vertices of both $\Pi(x_n)$ and $\Pi(\neg x_n)$, and a leaf $q_R$ adjacent to $q'_R$. Label $q_L,q_R$ with state one.
+
+\paragraph{Root-forcing component.}
+Take a disjoint $K_4$ on $u_1,u_2,u_3,u_4$. Subdivide its edge $u_1u_2$ with a vertex $\alpha$, and join $\alpha$ to $\beta$. Denote this leafless attached component by $R$. Prescribe the root edge $u_3u_4$ if a root edge is required in the input. This is the same root-forcing construction as in \cite{LLST}. In any feasible orientation, even without a prescribed root edge, the root must occur inside $R$: otherwise reachability from the unique root forces the sole bridge into $R$ to enter $R$, and the finite acyclic subgraph on $R$ has a sink that is not a leaf of the network. The same obstruction applies to rooting on the bridge itself.
+
+\paragraph{Clause paths.}
+For each clause $C_j=(L_1\lor L_2\lor L_3)$ introduce a disjoint path
+\[
+ c_{j,0}-c_{j,1}-c_{j,2}-c_{j,3}-c_{j,4}.
+\]
+Join $c_{j,r}$ to the occurrence vertex of $L_r$ in this clause, for $r=1,2,3$. Label the two endpoint leaves $c_{j,0},c_{j,4}$ with state zero.
+
+All vertices other than the stated leaves have degree three. Each literal occurrence has its two chain neighbors, counting the appropriate connectors at endpoints, and its one clause attachment. The $A,B$ vertices have two biclique edges and one literal-path edge. The endpoint square, right fork, clause interiors and root-forcing component all have degree three by construction. The graph is simple and connected and has exactly $2m+2$ leaves, precisely two of state one. This proves that the reduction uses the source's literal binary-network model.
+
+\section{Soundness}
+Suppose the constructed network admits a feasible solution for any one of the three variants. Because there is at least one state-one leaf and the root has state zero, there is at least one soft gain. Since
+\[
+ g^\soft\le g^\hard,\qquad \ell^\soft\le\ell^\hard,
+\]
+all three variants imply exactly one soft gain and zero soft losses. This uses the elementary implication underlying \cite[Lemma 3]{LLST}; that lemma in fact proves equivalence of the three zero-loss variants on binary networks.
+
+Let $S$ and $Z$ denote the sets of vertices assigned states one and zero, respectively. The directed subgraph on $S$ has exactly one source, the unique soft gain; every vertex of $S$ is reachable from that source since the digraph is acyclic. Every nonroot vertex of $Z$ has a parent in $Z$ since there are no soft losses. Following such parents backwards terminates at the root. In particular $S$ is connected and each state-zero leaf has a path from the root entirely in $Z$.
+
+Choose a simple undirected path $P$ in the induced state-one subgraph between $q_L$ and $q_R$. It avoids all clause gadgets. Indeed the leaves $c_{j,0}$ and $c_{j,4}$ have state zero and their sole parents $c_{j,1}$ and $c_{j,3}$ have state zero, as there are no soft losses. The middle vertex $c_{j,2}$ cannot occur on $P$, since its only neighbor outside these zero vertices is the single literal occurrence attached to it, and the endpoints of $P$ lie outside the gadget. The path $P$ also cannot go into the leafless $R$ across its unique incident bridge and back out, because $P$ is simple.
+
+For each variable, deleting both of its literal paths from the remaining chain separates $q_L$ from $q_R$. Consequently $P$ meets at least one literal path of each variable. Whenever $P$ meets a literal occurrence, it must include the entire path of that literal: the only neighbors available on $P$ are the two chain neighbors, since the occurrence's third neighbor belongs to an excluded clause gadget. This also applies to a literal with a single occurrence.
+
+Choose for each variable one of its literal paths that lies entirely on $P$, and assign that literal false. If both paths lie on $P$, choose arbitrarily. We show that every clause is satisfied.
+
+For a clause $C_j$, choose a directed state-zero path from the root to the leaf $c_{j,0}$. The root lies in $R$, so the first entry of this path into the clause gadget is via one of its three literal attachment edges. The tail of that entering arc is a state-zero occurrence vertex, hence not on $P$. Its literal path is not one of the paths chosen from $P$, which means the opposite literal path of the same variable must be the chosen false path. Thus the entering literal is true. This holds for every clause and gives a satisfying assignment.
+
+\section{Completeness}
+Fix a satisfying assignment. Label the false-literal occurrence paths one and the true-literal occurrence paths zero. Label each $A_i$-vertex according to its adjacent preceding literal path and each $B_i$-vertex according to its adjacent succeeding literal path. Each connector biclique therefore consists of two same-state edges, continuing the zero and one chains, and two cross-state edges. Label $l^+,l^-$ according to their adjacent literal paths and write $l_1,l_0$ for the resulting state-one and state-zero vertices. Label $\beta$ and every vertex of $R$ with zero; label $q'_L,q_L,q'_R,q_R$ with one. Label every clause vertex zero.
+
+The same-state edges admit the following partial orientation, used unchanged in all three variants.
+\begin{enumerate}
+\item Subdivide $u_3u_4$ by the root $\rho$ of state zero. Direct $\rho$ to $u_3,u_4$, direct each of $u_3,u_4$ to both $u_1,u_2$, direct $u_1,u_2$ to $\alpha$, and direct $\alpha$ to $\beta$.
+\item Direct the state-zero chain forward from $\beta$ through $l_0$ and each true-literal path to the final true occurrence. Direct every true occurrence's clause attachment from that occurrence into its clause.
+\item For each clause choose a true literal, and orient the clause path away from the corresponding interior clause vertex towards both of its endpoint leaves. Its source thus receives an incoming arc from a true occurrence in the zero chain.
+\item Direct the state-one chain forward from $l_1$ through the false-literal paths, ending with the arc into $q'_R$ and then $q'_R\to q_R$. Direct $l_1\to q'_L\to q_L$.
+\end{enumerate}
+
+We give two completions of this partial orientation.
+
+\paragraph{Soft gain, hard or soft losses.}
+Direct every cross-state edge from zero to one. In particular, direct $\beta\to l_1$, $l_0\to q'_L$, the final true occurrence into $q'_R$, and each state-zero clause vertex toward its false-literal occurrence if its attachment crosses states.
+
+The result is acyclic: first place the entire zero region in its topological order (root gadget, $\beta$, zero chain, clauses), and then the state-one region in its topological order. There are no arcs from one back to zero. The sole soft gain is $l_1$, which has its incoming edge from $\beta$; every other state-one vertex has a state-one parent. There are zero hardwired losses, and hence zero softwired losses as well.
+
+The required indegrees and outdegrees hold throughout. Internal chain vertices have predecessors and successors along their chains, and the final true occurrence has an outgoing clause edge since every literal has at least one occurrence. The vertex $\beta$ receives from $\alpha$ and has outgoing chain edges. The vertex $l_1$ has children along its literal chain and towards $q'_L$. Each $q'$-vertex has a leaf child. All clause interiors have an outgoing arc along the oriented clause path and a zero parent either on that path or through the chosen true occurrence. The root gadget has the required degrees by its specified orientation. The original leaves are exactly the sinks, each of indegree one. Thus the result is a valid binary phylogenetic orientation.
+
+\paragraph{Hard gain, soft losses.}
+Keep $\beta\to l_1$ as the only zero-to-one arc and orient every other cross-state edge from one to zero. In particular, $q'_L$ now points to $l_0$, $q'_R$ points to the last true occurrence, and false occurrences point to their clause vertices. Preserve the same-state orientation.
+
+This is acyclic: a topological ordering can list the root gadget and $\beta$, followed by the entire one region, and then the remaining zero chain and clause paths. The unique hard gain is $\beta\to l_1$. Every nonroot state-zero vertex has a zero parent, including $l_0$ whose parent $\beta$ remains, and the source of each clause path, whose chosen true occurrence is a zero parent. Thus there is no soft loss.
+
+The internal degree conditions are preserved. Each vertex of either chain still has its same-state incoming and outgoing edges, including the final true occurrence with its outgoing clause attachment; the incoming edge of $l_1$ remains $\beta\to l_1$. The two positive branch vertices $q'_L,q'_R$ still have their state-one parents and leaf children, and all clause vertices retain their same-state parent and outgoing paths as appropriate. The root gadget and $\beta$ retain their necessary degrees. Hence this is again a binary phylogenetic orientation.
+
+Both constructions use root edge $u_3u_4$. They establish completeness for each of the three claimed variants. Finally these problems belong to NP: a certificate consists of the root edge, all arc directions and all assigned states. Acyclicity, the degree constraints, leaf labels and the gain and loss counts are checked in polynomial time. This finishes the proof of the theorem.
+
+\section{Scope}
+The hardness result also implies, via \cite[Lemma 10]{LLST}, that orienting an undirected binary network to realize a prescribed softwired or hardwired cluster is NP-complete even when the cluster consists of exactly two taxa and the root edge is prescribed. The forward and reverse correspondence in that lemma holds for a fixed orientation, so the root prescription is preserved.
+
+The variable chain and clause gadgets are adapted directly from the source's one-state-zero-leaf construction, rather than asserted as a novel general reduction principle. The new positive-endpoint configuration resolves the three soft-containing branches of the source's two-state-one-leaf question, and the direct orientations above explicitly verify the prescribed-root assertion. We do not claim an answer to the hard-hard variable-loss branch, which is closely related to the undirected connectivity-preserving minimum-edge-cut problem \cite{DuanXu}.
+
+\section*{Verification status}
+This manuscript was developed with AI assistance. The mathematical argument was independently checked internally against the source's definitions and has not undergone external peer review.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}
+\bibitem{LLST}
+M. Lafond, K. Landry, J. Schestag, and N. Tahiri,
+From Undirected Phylogenetic Networks to Parsimonious Evolutionary Histories,
+\href{https://arxiv.org/abs/2612.44898v1}{arXiv:2612.44898v1} (2026).
+
+\bibitem{BWZ}
+L. Bulteau, M. Weller, and L. Zhang,
+On Turning A Graph Into A Phylogenetic Network (2023).
+Orientation precedent cited as Theorem 1 of \cite{LLST}.
+
+\bibitem{Fischer}
+M. Fischer, L. van Iersel, S. Kelk, and C. Scornavacca,
+On Computing the Maximum Parsimony Score of a Phylogenetic Network,
+\emph{SIAM Journal on Discrete Mathematics} 29 (2015), 559--585.
+
+\bibitem{SZ}
+J. Schestag and N. Zeh,
+Orienting Unrooted Binary Networks Faster: Focus on the Generator,
+SOFSEM 2027, \href{https://arxiv.org/abs/2606.31597}{arXiv:2606.31597}.
+\bibitem{DuanXu}
+Q. Duan and J. Xu,
+On the connectivity preserving minimum cut problem,
+\emph{Journal of Computer and System Sciences} 80 (2014), 837--848.
+\href{https://doi.org/10.1016/j.jcss.2014.01.003}{doi:10.1016/j.jcss.2014.01.003}.
+\end{thebibliography}
+\end{document}
