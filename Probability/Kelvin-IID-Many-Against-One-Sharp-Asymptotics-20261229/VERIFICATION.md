@@ -30,3 +30,11 @@ The elementary exponential tilting, Chernoff/Hoeffding and binomial Stirling too
 ## Build
 
 `pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex` twice. Final 10-page PDF compiled, all pages visually inspected, no unresolved references. Git blob `2bd25a444b2379bc43bc960c5094f5c6b23b2953`. 
+
+## Endpoint supplement verification — December 29, 2026
+
+Critical positive gap, shrinking gap, and every fixed finite hierarchy depth passed two independent analytic audits. The direct all-Borel lower-quantile-of-sum converse is independently reconstructed; the atomless quantile-gap/conditioning proof is also checked, including the positive additive penalty after each shift, strict winner inequalities, recursive conditional deficits, and tier rescue. Exact independent tests: 23,306 thresholds, 1,338 rational Chernoff inequalities, 1,338 binomial factorizations and 19,957 sample identities (critical); 2,480,679 strict comparisons across 711 shrinking-gap parameter pairs; 157,248 tier rescue comparisons, 1,728 deepest thresholds, 216 full multinomial failure bounds, 10,000 shifted identities, 97,008 shrinking-law checks. Two independent proof checks, no extrapolation from tests.
+
+Final root repeated the September 30–December 29, 2026 primary and registry search with growing-m endpoint, iterated-log, multiscale, hierarchical and near-average variants and older sources. Direct [Wu–Peng Prop. 2.1](https://hexagonmath.org/pdf/2611.01339v1) conditions and translates/rescales fixed-two-summand events to amplify coefficients; this important antecedent is credited. Bellec–Fritz and Zaytsev–Bellec finite-game multiscale work is not claimed as new. No exact matching growing-summand hierarchy was located; priority/proof acceptance remain provisional.
+
+Endpoint-Hierarchy.tex built twice with pdflatex, 10 pages visually verified, no unresolved refs/overfull warnings. PDF Git blob `00e2c90f92cf1b61fe4f523a15477c06389225b4`. Initial manuscript and checker unchanged.

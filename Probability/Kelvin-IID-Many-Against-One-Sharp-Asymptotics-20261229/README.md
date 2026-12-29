@@ -12,6 +12,18 @@ Let S_m(c) be the largest possible probability, over every common nonnegative di
 
 The core proof converts an exact sample-wise deficit identity to a bounded random-sum moderate deviation. A second independent two-quantile proof establishes the fixed-proportion constant.
 
-This extends the growing-number-of-observations setting associated with Bellec–Fritz, whose *fixed four-observation* benchmark also appeared in Tao et al.'s AlphaEvolve study and was already solved by Zaytsev–Bellec in November 2026. We do not claim to solve that earlier fixed-size problem. The remaining critical near-one and bounded-c regimes are not covered in this version.
+This extends the growing-number-of-observations setting associated with Bellec–Fritz, whose *fixed four-observation* benchmark also appeared in Tao et al.'s AlphaEvolve study and was already solved by Zaytsev–Bellec in November 2026. We do not claim to solve that earlier fixed-size problem. The initial manuscript does not cover the critical near-one or bounded-c regimes. The audited endpoint supplement below resolves multiple additional critical regimes.
 
 **Verification:** multiple independent analytic audits, two proof mechanisms, exact checker replay, dated prior-art review. Not externally peer reviewed, not Lean-formalized, and no definitive priority claim.
+
+## Audited endpoint extension: critical and iterated-logarithmic phases
+
+[Endpoint supplement (PDF)](Endpoint-Hierarchy.pdf) · [LaTeX source](Endpoint-Hierarchy.tex)
+
+Let b=m−c and D_m(b)=c−mS_m(c). Subsequent independently reviewed theorems determine further sharp scales:
+
+- If b stays bounded away from zero and b/log m→θ∈[0,∞), then D_m(b)~a_θ log m, where a₀=1 and a_θ−θ log(1+a_θ/θ)=1 for θ>0. Bernoulli laws attain the first-order constant.
+- If b→0 and mb/log m→∞, then D_m(b)~log(mb). A three-atom law achieves this, and beats the optimal two-atom Bernoulli loss log m+1+o(1) by factor 1−γ when b=m^−γ, 0<γ<1.
+- For every fixed integer J≥2, if b m^(J−1)≤C log m and b m^J≥m^ε for fixed positive C, ε, then D_m(b)~log^(J)m (J-fold iterated natural logarithm). A finite hierarchical (J+1)-atom distribution attains it. Thus for every fixed polynomial exponent γ≥1 with b=m^−γ, the sharp phase is J=floor(γ)+1.
+
+These results cover arbitrary common laws, allowing atoms, changing laws and infinite means. The two independent lower-bound mechanisms use a reusable quantile-gap inequality and conditional translation/amplification, respectively. The latter direction explicitly acknowledges Wu–Peng's related fixed-two-summand conditioning/rescaling method. The elementary exact endpoint b=0 is included for comparison, not a new result. Transition bands outside the hypotheses, unbounded hierarchy depth, and bounded c are still open in this package. The initial paper remains unchanged; this is a substantive strengthening of the same research result.
