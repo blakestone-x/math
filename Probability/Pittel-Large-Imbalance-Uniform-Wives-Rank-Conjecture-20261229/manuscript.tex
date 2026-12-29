@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Pittel's large-imbalance rank conjecture via first-two-choice collisions}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Pittel conjectured that in a random stable matching market with $n$ men and $m$ women, the women's total ranks of their husbands, divided by $n^2$, converge uniformly over all stable matchings to $1/2$ whenever $m/n\to\infty$, without his upper growth restriction on $m$. We prove this conjecture by an elementary deterministic bound: the number of men not matched to their first choice is at most the collision excess among their first two choices. This avoids proposal dynamics, uniqueness and rotation arguments. Coupling the women's ranks to independent uniform ranks gives a full uniform empirical-rank law with quantitative rates. When $m/n^{3/2}\to\infty$, it also yields a normal rank-sum limit and Brownian-bridge empirical-process limit simultaneously for every stable matching selection.
+\end{abstract}
+
+\section{Statement}
+
+Consider independent uniform complete strict rankings in a market of $n$ men and $m\ge n$ women, where every possible partner is preferred to being unmatched. We take $m\ge2$ when using second choices. In every stable matching all men are matched: otherwise some man and woman are both unmatched and form a blocking pair. Existence follows from Gale--Shapley \cite{GS}.
+
+For a stable matching $M$, let $M(i)$ denote man $i$'s wife, and let $r_j(i)\in\{1,\ldots,n\}$ be the rank of man $i$ in woman $j$'s preference list (rank one is best). Define
+\[
+ R(M)=\sum_{i=1}^n r_{M(i)}(i),\qquad
+ F_M(t)=\frac1n\sum_{i=1}^n
+          \mathbf1_{\{r_{M(i)}(i)/n\le t\}},\quad 0\le t\le1.
+\]
+Write $A(M)$ for the number of men not matched to their first choice.
+
+Pittel's 2017 preprint \cite{Pittel}, in the note following Theorem 1.5, explicitly conjectures
+\begin{equation}\label{eq:conj}
+ \max_{M\text{ stable}}\left|\frac{R(M)}{n^2}-\frac12\right|
+ \longrightarrow0\quad\text{in probability}
+ \qquad\text{if }m/n\to\infty,
+\end{equation}
+without the upper restriction $m\le n^{3/2-d}$ imposed in that theorem. Here $R$ means the total ranks of husbands in their wives' preference lists; it is the quantity of size $n^2$, not the total ranks of wives in their husbands' lists. We prove \eqref{eq:conj} and substantially strengthen it.
+
+\begin{theorem}\label{thm:main}
+For $n\to\infty$ and $m/n\to\infty$, uniformly over all stable matchings:
+\begin{enumerate}
+\item
+\[
+ \E\max_M A(M)\le\frac{2n(n-1)}m.
+\]
+\item
+\[
+ \max_M\sup_{0\le t\le1}|F_M(t)-t|
+ =O_{\Pp}(n/m+n^{-1/2}),
+\]
+and
+\[
+ \max_M\left|\frac{R(M)}{n^2}-\frac{n+1}{2n}\right|
+ =O_{\Pp}(n/m+n^{-1/2}).
+\]
+In particular \eqref{eq:conj} holds.
+\item For each $u,h>0$,
+\begin{align}
+ \Pp\left(\max_M\sup_t|F_M(t)-t|>1/n+h+u\right)
+ &\le\frac{4(n-1)}{mh}+2e^{-2nu^2},\label{eq:tail1}\\
+ \Pp\left(\max_M\left|\frac{R(M)}{n^2}-\frac{n+1}{2n}\right|>h+u\right)
+ &\le\frac{4(n-1)}{mh}+2e^{-2nu^2}.\label{eq:tail2}
+\end{align}
+\item The empirical joint law of a man's raw rank of his assigned wife and the wife's normalized rank of her husband converges in probability, uniformly over stable matchings in bounded-Lipschitz distance, to $\delta_1\otimes\mathrm{Unif}[0,1]$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:clt}
+If $m/n^{3/2}\to\infty$, then for every measurable choice of stable matching $M$,
+\[
+ \frac{R(M)-n(n+1)/2}{n^{3/2}}
+ \ \Longrightarrow\ N(0,1/12),
+ \qquad
+ \sqrt n(F_M(t)-t)\ \Longrightarrow\ \mathbb B(t)
+\]
+where $\mathbb B$ is standard Brownian bridge on $[0,1]$ and the process convergence holds in $D([0,1])$. More strongly, the normalized quantities and processes for all stable matchings can be coupled to within $o_{\Pp}(1)$ uniformly of the same iid-uniform fluctuations.
+\end{theorem}
+
+\section{A deterministic collision bound}
+
+Let $a_i,b_i$ be the first and second women in man $i$'s strict preference list. Define the first- and second-choice sets
+\[
+ F=\{a_i:1\le i\le n\},\quad B=\{b_i:1\le i\le n\},
+ \quad C_1=n-|F|,\quad C_2=n-|B|.
+\]
+Let $O=|F\cap B|$ and let
+\[
+ C=2n-|F\cup B|=C_1+C_2+O.
+\]
+This is just the collision excess among the $2n$ first and second choices.
+
+\begin{lemma}\label{lem:coll}
+For arbitrary complete strict preferences and every stable matching, $A(M)\le C$.
+\end{lemma}
+\begin{proof}
+Let $W$ be the set of $n$ matched women in $M$. Necessarily $F\subseteq W$: if a first-choice woman $a_i$ is unmatched, she and man $i$ block the matching.
+
+Any man $i$ not matched to his first choice must have $b_i\in W$. Indeed, either $b_i$ is his assigned wife, or he prefers her to his actual wife and she cannot be unmatched. Hence
+\[
+ A(M)\le \#\{i:b_i\in W\}
+ \le |B\cap W|+C_2
+ \le O+|W\setminus F|+C_2=C.
+\]
+The middle inequality charges all duplicate second-choice labels to $C_2$, and the last uses $|W\setminus F|=C_1$. This is simultaneous for every stable matching; neither a choice of a particular optimum nor uniqueness is needed.
+\end{proof}
+
+A label appearing $k$ times creates $k-1$ units of collision excess and $\binom{k}{2}$ colliding pairs, so $C$ is bounded by the number of pairs of equal labels among the $2n$ choices. Within one man's list the two labels are distinct. Between any two different men, each of the four pairs of choice labels consists of independent uniform women. Thus
+\begin{equation}\label{eq:EC}
+ \E C\le\frac{4\binom n2}{m}=\frac{2n(n-1)}m.
+\end{equation}
+In particular $\E C_1,\E C_2\le\binom n2/m$. Together with Lemma~\ref{lem:coll}, this proves the first claim of Theorem~\ref{thm:main}.
+
+\section{A common independent-uniform reference sample}
+
+Let $U_i=r_{a_i}(i)$, the rank of man $i$ in his first-choice woman's list whether or not the pair is matched. Conditional on all men's preference lists, women's independent rankings imply that the $U_i$ associated with distinct first-choice women are independent uniform ranks in $\{1,\ldots,n\}$. Among men sharing the same first-choice woman, the ranks are sampled without replacement. In particular, for $n>1$ the conditional covariance of two such ranks is $-\sigma_n^2/(n-1)$, where $\sigma_n^2=(n^2-1)/12$, and it is zero across distinct women. Consequently
+\[
+ \E\left[\sum_iU_i\,\middle|\,\text{men's preferences}\right]
+ =\frac{n(n+1)}2,\qquad
+ \operatorname{Var}\left(\sum_iU_i\,\middle|\,\text{men's preferences}\right)
+ \le n\sigma_n^2.
+\]
+Since at most $C$ assigned women differ from first-choice women for any stable matching,
+\[
+ |R(M)-\sum_i U_i|\le(n-1)C.
+\]
+This already proves \eqref{eq:conj}. For the sharper process-level results it is useful to construct a common iid reference.
+
+Choose one representative man for each distinct first-choice woman, using only the men's preferences (for example the smallest index). Let $V_i=U_i$ for these representatives, and take fresh independent uniform integers in $\{1,\ldots,n\}$ for the other $C_1$ indices. These auxiliary ranks are independent of the original preferences. By construction the entire vector $(V_i)_{i=1}^n$ is iid uniform, both conditionally on men's preferences and unconditionally. This coupling is a proof device.
+
+Put $F_V(t)=n^{-1}\sum_i\mathbf1_{\{V_i/n\le t\}}$.
+For every stable matching simultaneously, at most $C+C_1\le2C$ entries of the rank vector differ from the reference. Thus, pathwise,
+\begin{align}
+ \left|\frac{R(M)}{n^2}-\frac1n\sum_i\frac{V_i}{n}\right|
+ &\le \frac{2C}{n},\label{eq:meancomp}\\
+ \sup_t|F_M(t)-F_V(t)|&\le\frac{2C}{n}.\label{eq:cdfcomp}
+\end{align}
+There is no assumption of rank independence in the actual stable matching.
+
+\section{Uniform laws and finite probability bounds}
+
+Independently jitter each discrete $V_i$ inside its unit interval by setting $W_i=(V_i-1+Z_i)/n$ with independent $Z_i\sim\mathrm{Unif}[0,1]$. Then the $W_i$ are iid $\mathrm{Unif}[0,1]$ and $V_i=\lceil n W_i\rceil$ almost surely. For their empirical CDF $G_n$ we have
+\[
+ F_V(t)=G_n(\lfloor nt\rfloor/n).
+\]
+It follows from the Dvoretzky--Kiefer--Wolfowitz inequality, with Massart's constant \cite{DKW}, that
+\[
+ \Pp\left(\sup_t|F_V(t)-t|>1/n+u\right)
+ \le \Pp\left(\sup_s|G_n(s)-s|>u\right)
+ \le2e^{-2nu^2}.
+\]
+Similarly, Hoeffding's inequality \cite{Hoeffding} for iid $V_i/n\in[0,1]$ gives
+\[
+ \Pp\left(\left|\frac1n\sum_i\frac{V_i}{n}-\frac{n+1}{2n}\right|>u\right)
+ \le2e^{-2nu^2}.
+\]
+The collision estimate \eqref{eq:EC} implies
+\[
+ \Pp(2C/n>h)\le\frac{4(n-1)}{mh}.
+\]
+Combining these bounds with \eqref{eq:meancomp}--\eqref{eq:cdfcomp} proves \eqref{eq:tail1}--\eqref{eq:tail2} and the claimed uniform rates. Independence of the collision term and the rank fluctuations is unnecessary.
+
+For the joint empirical law, let $q_i(M)$ denote man $i$'s raw rank of his wife. All but at most $C$ of the $q_i(M)$ equal one. Replacing them by one changes the empirical average of any bounded test function of $(q_i(M),r_{M(i)}(i)/n)$ by at most twice its sup norm times $C/n$. For tests of the second coordinate that are one-Lipschitz, the uniform CDF bound controls the discrepancy of the integral by the one-dimensional Wasserstein bound $\int_0^1|F_M(t)-t|\,dt$. Both errors vanish in probability uniformly over stable matchings. This completes Theorem~\ref{thm:main}.
+
+\section{Uniform fluctuation transfer}
+
+Assume $m/n^{3/2}\to\infty$. Then \eqref{eq:EC} yields $\E C/\sqrt n\to0$. Multiplying \eqref{eq:meancomp}--\eqref{eq:cdfcomp} by $\sqrt n$ shows that the centered normalized actual rank sums and processes differ from those of the same iid reference by $o_{\Pp}(1)$, uniformly in $M$.
+
+Since the independent variables $V_i/n$ have mean $(n+1)/(2n)$, variance $(n^2-1)/(12n^2)$ and are bounded, the triangular-array Lindeberg central limit theorem gives
+\[
+ \frac{\sum_i V_i-n(n+1)/2}{n^{3/2}}
+ \Longrightarrow N(0,1/12).
+\]
+For the process, put $\alpha_n(t)=\sqrt n(G_n(t)-t)$. Classical Donsker convergence of the iid uniform empirical process gives $\alpha_n\Longrightarrow\mathbb B$ in $D([0,1])$ with continuous limiting paths (see \cite{vdVW}). Moreover
+\[
+ \sqrt n(F_V(t)-t)
+ =\alpha_n(\lfloor nt\rfloor/n)
+   +\sqrt n(\lfloor nt\rfloor/n-t).
+\]
+The second term is uniformly at most $n^{-1/2}$ in absolute value, and the first differs uniformly from $\alpha_n(t)$ by $o_{\Pp}(1)$ by asymptotic equicontinuity at the continuous Donsker limit. The coupled uniform comparisons establish Theorem~\ref{thm:clt}. In particular, the spread of stable rank sums is $o_{\Pp}(n^{3/2})$ and the spread of their empirical CDFs is $o_{\Pp}(n^{-1/2})$ in this regime.
+
+\section{Scope and attribution}
+
+Ashlagi--Kanoria--Leshno \cite{AKL} established strong preference asymmetry and concentration of stable partners in unbalanced random markets. Pittel \cite{Pittel} obtained precise total-rank and first moment asymptotics, including uniqueness in probability as $m/n\to\infty$. The present argument uses neither uniqueness nor the asymptotic number of stable matchings. Its new candidate mechanism is the deterministic bound based on the first two choices and consequent simultaneous empirical-rank approximation. It answers the explicit rank question in the latest available arXiv version of Pittel's paper; the published journal metadata are consistent with the model, but we have not checked the paywalled final full text for identical wording of that note.
+
+The CLT here requires $m/n^{3/2}\to\infty$; we make no claim of a centered CLT in the remaining regime or of a general result on the second moment of the number of stable matchings, which is a distinct problem. The paper was developed with substantial AI assistance. Its proofs and literature comparison underwent internal independent checks, not external peer review or formal kernel verification. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Pittel}
+B.~Pittel, On likely solutions of the stable matching problem with unequal numbers of men and women, \emph{Math. Oper. Res.} \textbf{44}(1) (2019), 122--146, \href{https://doi.org/10.1287/moor.2017.0917}{doi:10.1287/moor.2017.0917}; arXiv:1701.08900v2, \url{https://arxiv.org/abs/1701.08900v2}.
+\bibitem{AKL}
+I.~Ashlagi, Y.~Kanoria and J.~D. Leshno, Unbalanced random matching markets: The stark effect of competition, \emph{J. Polit. Econ.} \textbf{125}(1) (2017), 69--98.
+\bibitem{GS}
+D.~Gale and L.~S. Shapley, College admissions and the stability of marriage, \emph{Amer. Math. Monthly} \textbf{69} (1962), 9--15.
+\bibitem{DKW}
+P.~Massart, The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality, \emph{Ann. Probab.} \textbf{18} (1990), 1269--1283.
+\bibitem{Hoeffding}
+W.~Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+\bibitem{vdVW}
+A.~W. van der Vaart and J.~A. Wellner, \emph{Weak Convergence and Empirical Processes}, Springer (1996).
+\end{thebibliography}
+\end{document}
+
