@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\mdim}{{\operatorname{dim}_{\rm mat}}}
+\title{Computability of Matricial Dimension over Number Fields\\via Finite Adeles}
+\author{Blake Stone\\\small Independent research, with AI-assisted derivation and verification}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a numerical semigroup $S$ and number field $K$, define its matricial dimension to be the least $d\geq1$ for which $S=\{n\geq0:A^n\in\Mat_d(\Ocal_K)\}$ for a matrix $A\in\Mat_d(K)$. We give a terminating decision procedure for realizability in any prescribed dimension, uniformly in $K$ and the generators of $S$. It follows that the minimum dimension is computable and a minimum-size matrix can be obtained effectively. The method uses established decidability and definability results for adele rings and an elementary local-to-global argument for open polynomial integrality constraints. It also proves a sufficient adelic invariance criterion for matricial dimension. No complexity bound or closed-form structural classification is asserted.
+\end{abstract}
+
+\section{Introduction}
+A numerical semigroup is an additive submonoid $S\subseteq\N$ with finite complement. Its multiplicity is $m(S)=\min(S\setminus\{0\})$. For $A\in\Mat_d(K)$ set
+\[
+ S_K(A)=\{n\geq0:A^n\in\Mat_d(\Ocal_K)\},
+ \qquad
+ \mdim_K S=\min\{d\geq1:S_K(A)=S
+ \text{ for some }A\in\Mat_d(K)\}.
+\]
+Chinn, Feng, Garcia and Jiang \cite{cfgj}, in the introduction of their 2026 paper on computing matricial dimensions for small Frobenius number or genus, identify the determination of matricial dimension of an arbitrary semigroup as an open problem. The known bound $\mdim_{\Q}S\leq m(S)$ is due to Chhabra, Garcia and O'Neill \cite{cgo}. The same bound holds over $K$ since $\Ocal_K\cap\Q=\Z$. The recent number-field work of Chinn, Garcia, Tanaci and Zhu \cite{cgtz} obtains a complete dimension-two classification and demonstrates that field independence fails in general.
+
+Our result addresses the algorithmic question for the full class of numerical semigroups, rather than proposing a structural formula. The decision method rests on classical tools of adelic model theory; it is the matricial-dimension reduction and open local-to-global argument that are presented here.
+
+\begin{theorem}\label{thm:main}
+There is one algorithm which takes a finite generating set of a numerical semigroup $S$, an effective description of a number field $K$, and a positive integer $d$, and decides whether $\mdim_K S\leq d$. In particular, it computes $\mdim_K S$ and can produce a representing matrix of minimum size.
+\end{theorem}
+
+\section{Model-theoretic inputs and effective interpretation}
+We use two established results. First, the first-order pure ring theory of the rational adele ring $\A_\Q$ is decidable, as shown by Weispfenning and subsequently by Derakhshan and Macintyre \cite{dm1,dm2}. Decidability of individual adele rings and related uniformity questions are studied explicitly in \cite[Section 3.8]{dm3}. Second, there is a single parameter-free first-order formula $V(z)$ in the ring language defining the valuation ring of every finite extension of $\Q_p$, uniformly for every prime $p$ \cite[Theorem 2]{cdlm}; see also \cite[Theorem 2.1]{dm2}. Arbitrary first-order formulas, not uniformly existential formulas, suffice for our argument.
+
+For any ring $R$, the atom predicate for idempotents is
+\[
+ \operatorname{Atom}(e):\quad e^2=e,\ e\ne0,\
+ \forall f\big((f^2=f\ \wedge\ ef=f)\ \Rightarrow\
+ (f=0\ \vee\ f=e)\big).
+\]
+In an adele ring, idempotents are characteristic functions of subsets of places. Every such function is an adele, since its coordinates are all integral at finite places. The atoms are thus exactly the single-place idempotents, and their corners $eR=\{z:ez=z\}$ are the individual local fields with unit $e$. Evaluating any ring formula in the corner is an effective syntactic operation: replace the unit by $e$, project free arguments to the corner, and relativize every quantifier to $ez=z$.
+
+\begin{lemma}\label{lem:decidable}
+For an input number field $K$, the first-order ring theory of its finite adele ring $\A_K^{\rm fin}$ is decidable uniformly in $K$. The same holds with any effectively specified finite list of diagonal $K$-constants.
+\end{lemma}
+\begin{proof}
+We give an explicit interpretation in the known decidable ring $\A_\Q$. In that ring the real place is the unique atom $e_\infty$ whose corner satisfies
+\[
+ \forall x\ \exists y\ (y^2=x\ \vee\ y^2=-x).
+\]
+The assertion holds in $\mathbb R$; in $\Q_p$, neither $p$ nor $-p$ is a square, because both have odd valuation. The unique corner
+$R=(1-e_\infty)\A_\Q$ is consequently the finite rational adele ring and is parameter-free definable by a fixed formula. Sentences in $R$ translate effectively into sentences in $\A_\Q$.
+
+Choose effectively an integral primitive generator $\alpha$ of $K/\Q$, with monic irreducible polynomial $f\in\Z[T]$ of degree $k$. The algebra
+\[
+ B=R[T]/(f)
+\]
+is interpretable on $R^k$, using the unique polynomial representative of degree less than $k$. Addition is componentwise and multiplication is polynomial multiplication followed by reduction modulo the monic polynomial $f$. All coordinate operations involve only explicitly known integer coefficients. Thus every ring sentence in $B$ translates effectively into a ring sentence in $R$.
+
+For each rational prime $p$ there is the standard decomposition
+\[
+ \Q_p[T]/(f)\simeq K\otimes_\Q\Q_p
+                 \simeq \prod_{v\mid p}K_v.
+\]
+The lattice $\Z_p^k$ in the power basis corresponds to
+$\prod_{v\mid p}\Ocal_v$ at all but finitely many $p$, since $\Z[\alpha]$
+has finite index in $\Ocal_K$. The almost-everywhere integrality condition of a restricted product is unchanged by these finitely many exceptions. Consequently the local decompositions assemble to
+$B\simeq\A_K^{\rm fin}$.
+A coefficient in $K$ is represented by its rational coordinates in the power basis. These coordinates are definable constants: every nonzero integer is a unit of the finite adele ring, so a rational $a/b$ is the unique solution of $bz=a$.
+This proves both assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:integral}
+The everywhere-integral subring
+$\prod_{v\ {\rm finite}}\Ocal_v\subseteq\A_K^{\rm fin}$ has a parameter-free first-order definition uniform in $K$.
+\end{lemma}
+\begin{proof}
+Use the formula
+\[
+ I(z):\quad\forall e\bigl(\operatorname{Atom}(e)
+                 \Rightarrow V^{eR}(ez)\bigr),
+ \qquad R=\A_K^{\rm fin},
+\]
+where the superscript denotes the corner interpretation described above. Every corner is a finite extension of some $\Q_p$, including at the ramified places. The uniform valuation-ring theorem therefore gives the assertion.
+\end{proof}
+
+\section{A local-to-global decision for open integrality constraints}
+\begin{theorem}\label{thm:poly}
+Given a number field $K$ and finitely many polynomials in finitely many variables with coefficients in $K$, the existence of a tuple in $K$ satisfying any finite Boolean combination of assertions that these polynomial values are in $\Ocal_K$ is decidable.
+\end{theorem}
+\begin{proof}
+Put a Boolean formula into disjunctive normal form. It suffices to handle one conjunction, written as
+\[
+ P_i(x)\in\Ocal_K\quad(1\leq i\leq a),
+ \qquad Q_j(x)\notin\Ocal_K\quad(1\leq j\leq b).
+\]
+Translate this to the finite adeles by replacing the conditions with $I(P_i(x))$ and $\neg I(Q_j(x))$. This is an effectively specified first-order sentence, including the diagonal coefficients. By Lemmas~\ref{lem:decidable} and \ref{lem:integral} it is decidable.
+
+We show that its affirmative answers are precisely the affirmative answers over $K$. The forward direction from $K$ to finite adeles follows from
+\[
+ \Ocal_K=K\cap\prod_{v\ {\rm finite}}\Ocal_v
+\]
+under the diagonal embedding. For the converse, let $x$ be an adelic witness. Choose a finite set $P$ of finite places containing all nonintegral coordinates of $x$, all coefficient denominator places, and for each $j$ one place where $Q_j(x)$ is nonintegral. Each $\Ocal_v$ is clopen in $K_v$, and polynomial evaluation is continuous. At every $v\in P$ there is therefore an open neighborhood of $x_v$ preserving all required integral values and every designated nonintegrality at that place. Outside $P$ impose integral coordinates; the coefficients of all $P_i$ are integral there, so the positive conditions hold automatically.
+
+The resulting nonempty basic open subset of the finite adele space meets diagonal $K$ in each coordinate. For clarity, this density can be proved directly. Enlarge $P$ to all places over its finite set of rational primes. Choose an integer $D>0$ supported on those primes, with valuations sufficiently large to clear local denominators. Inside the desired scaled neighborhoods of $Dx_v$ choose integral balls modulo $\mathfrak p_v^{N_v}\Ocal_v$, with $N_v\geq1$. Each residue class has an $\Ocal_K$ representative, and the ideal Chinese remainder theorem gives one numerator realizing simultaneously all these residues. Dividing the numerator by $D$ gives an element of $K$ in the chosen local balls and integral at all places away from $P$. This works independently for each coordinate.
+
+Every specified integral condition now holds at every finite place, and every specified nonintegral condition has its selected witness place. Hence the diagonal tuple obtained in this way satisfies the original conjunction. This proves the claimed equivalence and decidability.
+\end{proof}
+Notice that this theorem does not replace polynomial equalities by approximation: its atoms are the clopen integrality and nonintegrality conditions, not arbitrary polynomial equations.
+
+\section{Computing the minimum dimension}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $G$ be the input generators of $S$, excluding zero if present, and let $F=\N\setminus S$. The finite gap list $F$ is effectively computable: enumerate membership until finding $m=m(S)$ consecutive members, after which adding $m$ shows every larger integer belongs. Each tested membership is decidable using the finite generators.
+
+For a prescribed size $d$, impose the finite polynomial conditions on the $d^2$ entries of a variable matrix $X$:
+\[
+ \bigwedge_{g\in G}\ \bigwedge_{i,j=1}^d
+    (X^g)_{ij}\in\Ocal_K,
+ \qquad
+ \bigwedge_{h\in F}\ \bigvee_{i,j=1}^d
+    (X^h)_{ij}\notin\Ocal_K .
+\]
+These are literal instances of Theorem~\ref{thm:poly}. If they hold, every member of $S$ has integral matrix power, by multiplication of integral matrices and the integrality of $X^0=I_d$. Every nonmember is excluded by the gap list. Conversely any exact representative satisfies the conditions.
+
+Padding by a zero block preserves the exponent semigroup, even at exponent zero. Thus the decision answers exactly whether $\mdim_KS\leq d$. The multiplicity bound \cite{cgo} supplies an affirmative answer at $d=m(S)$, including the trivial dimension-one case $S=\N$. The first affirmative answer among $1,\ldots,m(S)$ is the minimum.
+
+To obtain an actual matrix, enumerate matrices of this size using rational coordinates in a fixed basis of $K$. For each candidate, test the finite generator and gap conditions exactly. Algebraic integer membership is effective, for instance by checking the rational coefficients of the characteristic polynomial of multiplication by the entry in $K$. Once an affirmative decision has been established, this enumeration must terminate at a realizing matrix. Unlike witness enumeration alone, the decision step also certifies that smaller sizes have no representative.
+\end{proof}
+
+\begin{corollary}[Adelic invariance]
+If $\A_K^{\rm fin}$ and $\A_L^{\rm fin}$ are isomorphic as unital rings, then
+$\mdim_KS=\mdim_LS$ for every numerical semigroup $S$.
+\end{corollary}
+\begin{proof}
+The matrix sentence used above, expressed with $I$ in Lemma~\ref{lem:integral}, is parameter-free and independent of the number field. An abstract unital ring isomorphism therefore preserves its truth. Theorem~\ref{thm:poly} gives descent over each field, proving the result for every size $d$ and hence their minima.
+\end{proof}
+
+This is a sufficient invariance condition, not a converse or a general field-independence assertion. The algorithm may be highly impractical; no running-time estimate is given. In particular, the finite gap argument of this paper alone does not treat additive semigroups with infinite complement.
+
+\begin{thebibliography}{9}
+\bibitem{cfgj}
+T. Chinn, J. Feng, S. R. Garcia and P. Jiang,
+\emph{Numerical semigroups from rational matrices IV: computation of the matricial dimensions of numerical semigroups with small Frobenius number or genus},
+Bull. Austral. Math. Soc. \textbf{114} (2026), 333--348.
+\href{https://arxiv.org/abs/2510.15209}{arXiv:2510.15209}.
+
+\bibitem{cgo}
+A. Chhabra, S. R. Garcia, C. O'Neill,
+\emph{Numerical semigroups from rational matrices II: matricial dimension does not exceed multiplicity},
+Bull. Austral. Math. Soc. \textbf{112} (2025).
+\href{https://arxiv.org/abs/2407.15571}{arXiv:2407.15571}.
+
+\bibitem{cgtz}
+T. Chinn, S. R. Garcia, D. Tanaci and C. Zhu,
+\emph{Power-integral matrices over number fields II: divisibility of fundamental Lucas sequences, the characterization of matricial-dimension two semigroups, and a negative answer to the field-independence problem},
+preprint (2026).
+\href{https://arxiv.org/abs/2612.41322}{arXiv:2612.41322}.
+
+\bibitem{cdlm}
+R. Cluckers, J. Derakhshan, E. Leenknegt, A. Macintyre,
+\emph{Uniformly defining valuation rings in Henselian valued fields with finite or pseudo-finite residue fields},
+Ann. Pure Appl. Logic \textbf{164} (2013), 1236--1246.
+\href{https://arxiv.org/abs/1306.1802}{arXiv:1306.1802}.
+
+\bibitem{dm1}
+J. Derakhshan, A. Macintyre,
+\emph{Model theory of adeles I},
+Ann. Pure Appl. Logic \textbf{173} (2022).
+\href{https://arxiv.org/abs/1603.09698}{arXiv:1603.09698}.
+
+\bibitem{dm2}
+J. Derakhshan, A. Macintyre,
+\emph{Decidability of the class of all the rings $\Z/m\Z$: A problem of Ax},
+Forum Math. Sigma \textbf{11} (2023), e64.
+\href{https://doi.org/10.1017/fms.2023.62}{doi:10.1017/fms.2023.62}.
+
+\bibitem{dm3}
+J. Derakhshan, A. Macintyre,
+\emph{Decidability problems for adele rings and related restricted products},
+preprint (2019).
+\href{https://arxiv.org/abs/1910.14471}{arXiv:1910.14471}.
+\end{thebibliography}
+\end{document}
+

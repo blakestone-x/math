@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\Mat}{\mathrm M}
+\newcommand{\mdim}{{\operatorname{dim}_{\rm mat}}}
+\title{Matricial Dimension of Arbitrary Additive Submonoids Is Computable\\
+\large An Adelic Fitting-Projection Argument}
+\author{Blake Stone\\\small Independent research, with AI-assisted derivation and verification}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the finite-adele decision method for numerical semigroups to every additive submonoid of the nonnegative integers over any input number field. The obstacle is that nonnumerical semigroups can have infinitely many gaps. We eliminate these infinite conditions using the canonical stable-unit projection of an integral matrix over a local field. The projection is continuous and admits a fixed first-order specification. It detects whether any exponent in a given residue class is eventually admitted. Adelic decidability and additive approximation then give a terminating decision procedure and construction of a minimum-size representing matrix. No complexity bound or structural closed-form classification is asserted.
+\end{abstract}
+
+\section{Introduction}
+For a number field $K$ and $A\in\Mat_d(K)$ write
+\[
+ S_K(A)=\{n\in\N:A^n\in\Mat_d(\Ocal_K)\},\qquad
+ \mdim_K S=\min\{d\geq1:S_K(A)=S\text{ for some }A\in\Mat_d(K)\}.
+\]
+Here $\Ocal_K$ is the ring of integers and $\N=\{0,1,\ldots\}$. We take an additive submonoid to contain zero. For a nonzero submonoid $S$, let $m(S)$ be its least positive member.
+
+The determination of matricial dimension for arbitrary semigroups is posed in the introduction of Chinn, Feng, Garcia and Jiang \cite{cfgj}. The recent paper of Chinn, Garcia, Tanaci and Zhu \cite{cgtz} solves the dimension-two classification over number fields and demonstrates that higher-dimensional field independence fails. Chhabra, Garcia and O'Neill \cite[Corollary 3.6]{cgo} already prove the general rational representation bound $\mdim_\Q S\leq m(S)$ for nonzero additive submonoids, numerical or otherwise. This also bounds $\mdim_K S$ since $\Q\cap\Ocal_K=\Z$.
+
+A numerical semigroup is one with finite complement. The companion finite-gap decision theorem \cite{companion} handles all numerical semigroups by adelic logic and open integrality constraints. For an arbitrary additive submonoid, however, there may be whole residue classes of forbidden powers, and the finite-gap reduction is not sufficient. The present paper resolves this remaining algorithmic obstacle.
+
+\begin{theorem}\label{thm:main}
+For every input number field $K$, additive submonoid $S\subseteq\N$ specified by finitely many generators, and positive integer $d$, there is a uniform terminating algorithm deciding whether $\mdim_K S\leq d$. Consequently $\mdim_K S$ is computable and a minimum-size representing matrix can be produced effectively.
+\end{theorem}
+
+The essential new ingredient is the following exact characterization of eventual integrality. If $A^m$ is integral, one obtains a canonical stable-unit projection $E(A^m)$ at each finite place. Admission of any power in the residue class $r\bmod m$ is equivalent to integrality of $A^rE(A^m)$ at every finite place. The proof will include continuity and finite first-order definability of this projection, so its use in local-to-global descent involves no approximation of a fixed polynomial equality.
+
+\section{Finite residue data}
+When $S=\{0\}$, the scalar matrix $[1/2]$ realizes $S$ over every number field. Thus assume $S\ne\{0\}$ and set $m=m(S)$. For $0\leq r<m$ define
+\[
+ a_r=\min\{n\in S:n\equiv r\bmod m\},
+\]
+taking $a_r=\infty$ when the set is empty. Then $a_0=0$, and the portion of $S$ in class $r$ is empty if $a_r=\infty$ and is otherwise exactly
+$\{a_r+km:k\geq0\}$. In particular, every additive submonoid has a finite generating set, for example $m$ together with the finite nonzero $a_r$.
+
+The thresholds are effectively computable from an input generating set $G$. On the $m$ residues form a directed graph with an arc of weight $g>0$ from $u$ to $u+g\bmod m$ for each positive generator $g$. The shortest-path distance from $0$ to $r$ is $a_r$, with infinity exactly for unreachable residues. Path weights are precisely sums of generators. This supplies all finite required exponents and finite gaps below the threshold of each present class. The absent classes require a separate test.
+
+\section{The local Fitting projection}
+Let $F$ be a finite extension of some $\Q_p$, with complete discrete valuation ring $O$, uniformizer $\pi$, and finite residue field. Write $\mathfrak p=\pi O$.
+
+\begin{lemma}\label{lem:projection}
+For each $B\in\Mat_d(O)$ there is a unique $E\in\Mat_d(O)$ satisfying
+\begin{align}
+ E^2&=E,\qquad BE=EB,\label{eq:idem}\\
+ \det(BE+I_d-E)&\in O^\times,\label{eq:unit}\\
+ (B(I_d-E))^d&\in\Mat_d(\mathfrak p).\label{eq:nil}
+\end{align}
+The map $B\mapsto E(B)$ is continuous on $\Mat_d(O)$. It commutes with every matrix over $F$ that commutes with $B$.
+\end{lemma}
+\begin{proof}
+For a positive integer $N$, let $M_N$ be the cardinality of the finite multiplicative monoid $\Mat_d(O/\pi^N O)$. The powers $b^j$ of any element of this monoid become periodic, with preperiod less than $M_N$ and period at most $M_N$. Thus a factorial power $b^{j!}$ is eventually constant as $j\to\infty$, uniformly over the monoid: for $j\geq M_N$, the exponent is beyond the preperiod and divisible by every possible period. The constant is idempotent.
+
+Consequently the matrices $B^{j!}$ converge in the complete matrix ring to an idempotent $E(B)$. Its residue modulo $\pi^N$ depends only on $B$ modulo $\pi^N$, proving continuity. Any matrix over $F$ commuting with $B$ commutes with its powers and hence with the limit.
+
+Reduce now modulo $\pi$. The usual finite-dimensional Fitting decomposition splits the residue vector space into the eventual image and kernel of $\overline B$, stabilized by the $d$th power. On the stable image $\overline B$ is an automorphism and on the stable kernel it is nilpotent of index at most $d$. Sufficiently large factorial powers of $\overline B$ act as identity on the former (the automorphism group is finite) and zero on the latter. Thus $\overline E$ is the projection onto the stable image along the stable kernel. It follows that $\overline{BE+I_d-E}$ is invertible and $(\overline B(I_d-\overline E))^d=0$, proving \eqref{eq:unit} and \eqref{eq:nil}.
+
+For uniqueness let $E$ satisfy \eqref{eq:idem}--\eqref{eq:nil}. The corresponding integral lattice decomposition
+\[
+ O^d=L_1\oplus L_0,\qquad L_1=EO^d,\quad L_0=(I_d-E)O^d
+\]
+has free summands and is $B$-invariant. Condition \eqref{eq:unit} says that $B$ acts as an $O$-automorphism on $L_1$. Condition \eqref{eq:nil} implies $B^dL_0\subseteq\pi L_0$, since $L_0$ is a direct summand. Hence the restriction of $B^k$ to $L_0$ converges to zero. On $L_1$, the reduction modulo $\pi^N$ of $B$ is an automorphism of a finite module, so its factorial powers eventually act as identity for every $N$. Thus $B^{j!}\to E$ in the integral matrix ring, proving uniqueness.
+\end{proof}
+
+This is an elementary form of the usual Fitting splitting. The uniform finite-monoid argument above supplies the continuity that will be needed below. It avoids any assumption of distinct eigenvalues or a split characteristic polynomial.
+
+\begin{lemma}\label{lem:admit}
+Let $A\in\Mat_d(F)$, $m\geq1$, and suppose $B=A^m\in\Mat_d(O)$. For any $r\geq0$,
+\[
+ \exists k\geq0:\ A^{r+km}\in\Mat_d(O)
+ \quad\Longleftrightarrow\quad A^rE(B)\in\Mat_d(O).
+ \tag{4}
+\]
+In the affirmative case all sufficiently large $k$ work.
+\end{lemma}
+\begin{proof}
+Set $C=A^r$ and $E=E(B)$. The integral matrix
+$D=(BE+I_d-E)^{-1}$ exists by \eqref{eq:unit}. On $L_1$ it equals the inverse of $B$ and on $L_0$ it is identity. Consequently $B^kED^k=E$. If $CB^k$ is integral, then $CB^kED^k=CE$ is integral. Conversely if $CE$ is integral, $CEB^k$ is integral for all $k$. Since $(I_d-E)B^k\to0$, the term $C(I_d-E)B^k$ is integral for all sufficiently large $k$. Summing the two pieces gives $CB^k\in\Mat_d(O)$, as required.
+\end{proof}
+
+Let now $X\in\Mat_d(\A_K^{\rm fin})$ be a finite adele matrix, with $B=X^m$ everywhere integral. Apply Lemma~\ref{lem:projection} at each finite place $v$ to obtain $E_v=E(B_v)$. All these projections are integral, so their tuple $E$ is itself a finite adele matrix. Lemma~\ref{lem:admit} gives
+\[
+ \exists k\geq0:\ X^{r+km}\ \text{everywhere integral}
+ \quad\Longleftrightarrow\quad
+ X^rE\ \text{everywhere integral}.
+ \tag{5}
+\]
+Indeed necessity holds at each place. For sufficiency, $X$ is integral outside a finite set of places, where every power is integral automatically. At the remaining finitely many places take the maximum of the local eventual thresholds. This yields a single $k$ that works at every place. Formula (5) is the crucial finite test for an infinite absent residue class.
+
+\section{Adelic decidability}
+We recall explicitly the established model-theoretic inputs, rather than treating a simultaneous test over primes as an unexplained oracle. The first-order ring theory of the rational adele ring $\A_\Q$ is decidable (Weispfenning; Derakhshan--Macintyre \cite{dm1,dm2}, see also \cite[Section 3.8]{dm3}). There is a fixed parameter-free ring formula $V(z)$ defining the valuation ring in every finite extension of any $\Q_p$ \cite[Theorem 2]{cdlm}; see also \cite[Theorem 2.1]{dm2}. In these local fields the maximal ideal has the formula
+\[
+ W(z)= V(z)\ \wedge\ \neg\exists w\,(V(w)\ \wedge\ zw=1),
+\]
+and the integral unit condition has the analogous positive inverse formula.
+
+Here is a brief description of the effective interpretation for uniformity in the input number field, as in \cite{companion}. An atom is a nonzero minimal idempotent, defined by a fixed pure ring formula. In an adele ring atoms are singleton-place idempotents and their corners are the local fields. Corner formulas are translated by replacing $1$ with the atom and relativizing quantifiers to the corner. In $\A_\Q$ the unique real-place atom is distinguished by the formula that every corner element is a square or the negative of a square. This fails in every $\Q_p$ because $p$ has odd valuation. The complementary corner is therefore the definable finite adele ring $R=\A_\Q^{\rm fin}$.
+
+Given an input number field $K=\Q(\alpha)$, choose effectively an integral primitive generator, with monic minimal polynomial $f\in\Z[T]$ of degree $h$. Then
+\[
+ \A_K^{\rm fin}\simeq R[T]/f .
+\]
+Indeed at each $p$ there is the usual decomposition
+$\Q_p[T]/f\simeq\prod_{v\mid p}K_v$. The integral power-basis lattice agrees with the product integer lattice for all but finitely many $p$, because $\Z[\alpha]$ has finite index in $\Ocal_K$. The restricted products therefore agree. The quotient algebra is represented by $h$-tuples with coordinate polynomial operations, giving an effective interpretation in $R$ and ultimately in $\A_\Q$. Thus the first-order theory of $\A_K^{\rm fin}$ is decidable uniformly in $K$.
+
+Finally everywhere integrality in $\A_K^{\rm fin}$ is intrinsically defined by
+\[
+ I(z):\quad\forall e\,(\operatorname{Atom}(e)\Rightarrow V^{eR_K}(ez)),
+ \qquad R_K=\A_K^{\rm fin},
+\]
+where $V^{eR_K}$ is the corner version of the uniform valuation formula. This captures every finite place, including the ramified ones.
+
+\section{A finite sentence for the full exponent semigroup}
+Fix $S,m,a_r,d$ as in Section 2. In the decidable ring $R_K=\A_K^{\rm fin}$ consider the following single sentence, with matrix variables $X,E\in\Mat_d(R_K)$:
+\begin{enumerate}
+ \item $B=X^m$ is everywhere integral.
+ \item At every corner corresponding to an atom, the entries of $E$ are integral and the projected matrices $B_v,E_v$ satisfy \eqref{eq:idem}--\eqref{eq:nil}.
+ \item For each finite $a_r$, the power $X^{a_r}$ is everywhere integral.
+ \item For every nonnegative integer $n<a_r<\infty$ with $n\equiv r\bmod m$, the power $X^n$ is not everywhere integral.
+ \item For each absent residue $a_r=\infty$, the matrix $X^rE$ is not everywhere integral.
+\end{enumerate}
+All of these conditions are finite first-order ring formulas: matrix integrality is the conjunction of $I$ over entries, its negation is a finite disjunction, determinants and fixed powers are polynomials, and (2) uses the corner-local valuation and maximal-ideal formulas. No unbounded exponent or integer variable is quantified. By uniqueness in Lemma~\ref{lem:projection}, the auxiliary $E$ is precisely the canonical local projection tuple.
+
+Conditions (1), (3) and (4) give exact membership in every present residue class: after the first admitted exponent, multiplying by powers of the integral $B$ admits every subsequent exponent. Condition (5), by (5) in Section 3, forbids every exponent in an absent class. Consequently this sentence is equivalent to exact representation of $S$ by a finite adele matrix.
+
+\section{Descending an adelic witness}
+We prove that an affirmative finite-adele answer is equivalent to an actual representing matrix over $K$. The implication from $K$ follows from the usual characterization of $\Ocal_K$ by integrality at all finite places. For the opposite implication, let $X$ be an adelic witness to the preceding sentence.
+
+Choose a finite set $P$ of places containing all places at which $X$ has a nonintegral entry, one witness place for every finite forbidden exponent, and one witness place for each absent residue at which some entry of $X_v^rE(B_v)$ is not integral. At these finitely many places all finitely prescribed power integrality and nonintegrality conditions are clopen, by continuity of polynomial evaluation and the fact that the local integer ring is clopen.
+
+For an absent-residue witness, work on the open local set of matrices $A_v$ with $A_v^m$ integral. On this set the function
+\[
+ A_v\longmapsto A_v^rE(A_v^m)
+\]
+is continuous by Lemma~\ref{lem:projection}. Nonintegrality of its designated entry is open, so it too persists on a sufficiently small neighborhood. Crucially, we preserve this open predicate, not an equality of the projection of a perturbed matrix with the projection of the original matrix.
+
+Take sufficiently small neighborhoods of $X_v$ at the places in $P$, and require integral entries at every other place. Those other places then satisfy every positive condition automatically, and every negative condition has its preserved witness. This gives a nonempty basic open set in the finite adele matrix space.
+
+For completeness, additive simultaneous approximation gives a diagonal $K$ matrix in this set. Enlarge $P$ to include all finite places above its rational primes and choose integral neighborhoods at the added places. Choose an integer $D>0$ supported on these primes with valuations large enough to clear all target denominators. In the scaled local neighborhoods choose residue balls modulo powers of the corresponding prime ideals. The natural map from $\Ocal_K$ onto each such local residue ring is surjective; ideal Chinese remainder gives an integral numerator meeting all the residues simultaneously. Dividing by $D$ meets the original neighborhoods and is integral at every other place. Repeat independently for every matrix entry.
+
+The resulting matrix $A$ over $K$ satisfies every local predicate, using its own canonical projections. Equation (5) and the finite residue data imply $S_K(A)=S$. This establishes the desired equivalence and proves that realizability in each dimension is decidable using the finite first-order sentence.
+
+\section{Minimum size and explicit witness}
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Adding zero blocks to any representing matrix preserves its exponent semigroup, including exponent zero. The preceding decision thus answers precisely whether $\mdim_K S\leq d$. The case $S=\{0\}$ was already handled directly. For nonzero $S$, test dimensions $1,\ldots,m(S)$: an affirmative answer must occur because of the existing general rational representation bound \cite[Corollary 3.6]{cgo}. The first affirmative dimension is the minimum.
+
+It remains to give an effective method for producing an actual matrix, since a first-order deciding algorithm need not return a witness. Enumerate matrices over $K$ using rational coordinate tuples of a fixed field basis. Test each candidate $A$ exactly on the finite residue-threshold data, including integrality of $B=A^m$ and the finite required and forbidden powers. Testing algebraic integer membership is effective. For each absent residue $r$ choose an ordinary positive integer $D$ clearing denominators of $A^r$, so that $C=DA^r$ is integral. Then
+\[
+ A^{r+km}\in\Mat_d(\Ocal_K)
+ \quad\Longleftrightarrow\quad CB^k=0
+             \text{ in }\Mat_d(\Ocal_K/D\Ocal_K).
+\]
+The residue ring is finite and effective. Iterate $C,CB,CB^2,\ldots$ in it until zero is reached or a state repeats without reaching zero. This terminates and decides whether any exponent in that absent residue is admitted. The case $D=1$ is automatically admitted and also poses no problem.
+
+Thus each candidate matrix can be tested completely, even for infinitely many prescribed gaps. Enumeration in the confirmed minimum dimension terminates with a realizing matrix.
+\end{proof}
+
+\begin{corollary}
+If $\A_K^{\rm fin}$ and $\A_L^{\rm fin}$ are isomorphic as unital rings, then $\mdim_K S=\mdim_L S$ for every additive submonoid $S\subseteq\N$.
+\end{corollary}
+\begin{proof}
+The finite decision sentence is intrinsic to the pure ring of finite adeles and uses only ordinary integers formed from its unit. An isomorphism preserves the sentence for every dimension. The exact local-to-global result over each field then proves the assertion. The zero submonoid also has dimension one over either field.
+\end{proof}
+
+This is only a sufficient condition and does not claim general field independence. The main result is a decision and witness-extraction theorem for all input finite generating sets and number fields. Its reliance on a general first-order decision procedure means it provides no practical complexity guarantee.
+
+\begin{thebibliography}{9}
+\bibitem{cfgj}
+T. Chinn, J. Feng, S. R. Garcia, P. Jiang,
+\emph{Numerical semigroups from rational matrices IV: computation of the matricial dimensions of numerical semigroups with small Frobenius number or genus},
+Bull. Austral. Math. Soc. \textbf{114} (2026), 333--348.
+\href{https://arxiv.org/abs/2510.15209}{arXiv:2510.15209}.
+\bibitem{cgo}
+A. Chhabra, S. R. Garcia, C. O'Neill,
+\emph{Numerical semigroups from rational matrices II: matricial dimension does not exceed multiplicity},
+Bull. Austral. Math. Soc. \textbf{112} (2025).
+\href{https://arxiv.org/abs/2407.15571}{arXiv:2407.15571}.
+\bibitem{cgtz}
+T. Chinn, S. R. Garcia, D. Tanaci, C. Zhu,
+\emph{Power-integral matrices over number fields II: divisibility of fundamental Lucas sequences, the characterization of matricial-dimension two semigroups, and a negative answer to the field-independence problem},
+preprint (2026).
+\href{https://arxiv.org/abs/2612.41322}{arXiv:2612.41322}.
+\bibitem{cdlm}
+R. Cluckers, J. Derakhshan, E. Leenknegt, A. Macintyre,
+\emph{Uniformly defining valuation rings in Henselian valued fields with finite or pseudo-finite residue fields},
+Ann. Pure Appl. Logic \textbf{164} (2013), 1236--1246.
+\href{https://arxiv.org/abs/1306.1802}{arXiv:1306.1802}.
+\bibitem{dm1}
+J. Derakhshan, A. Macintyre,
+\emph{Model theory of adeles I},
+Ann. Pure Appl. Logic \textbf{173} (2022).
+\href{https://arxiv.org/abs/1603.09698}{arXiv:1603.09698}.
+\bibitem{dm2}
+J. Derakhshan, A. Macintyre,
+\emph{Decidability of the class of all the rings $\Z/m\Z$: A problem of Ax},
+Forum Math. Sigma \textbf{11} (2023), e64.
+\href{https://doi.org/10.1017/fms.2023.62}{doi:10.1017/fms.2023.62}.
+\bibitem{dm3}
+J. Derakhshan, A. Macintyre,
+\emph{Decidability problems for adele rings and related restricted products},
+preprint (2019).
+\href{https://arxiv.org/abs/1910.14471}{arXiv:1910.14471}.
+\bibitem{companion}
+B. Stone,
+\emph{Computability of matricial dimension over number fields via finite adeles},
+companion manuscript, December 29, 2026.
+\href{https://github.com/blakestone-x/math}{Research repository}.
+\end{thebibliography}
+\end{document}
+
