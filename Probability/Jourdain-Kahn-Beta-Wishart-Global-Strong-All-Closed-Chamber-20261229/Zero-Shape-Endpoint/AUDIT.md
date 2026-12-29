@@ -1,0 +1,3 @@
+# Internal audit
+
+Two independent hard audits of 14,816-byte frozen proof checked source parameter lower necessity, exact absorbed-face δ'=2β algebra, bounded Girsanov cutoff, comparison/uniqueness, compatibility of increasing stopping times, CIR total and top-cut singular absolute integrability, endpoint continuous limit and rank-reduced restart, scalar hitting and stationary face law. Both required explicit constrained/admissible YW preserving strict-a.e. and absolute drift integrals; final manuscript revised accordingly. Direct source, current 90d/24m/historical and WRS/own gates provisionally clear for low β deterministic endpoints, source earlier β≥1 prior and δ<0 necessity credited. Internal audit is not external peer review.

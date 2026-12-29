@@ -10,6 +10,12 @@
 - **[Generalized Pólya queues exact rare-service phase](Probability/Pena-Barraza-Gambini-Generalized-Polya-Queues-Exact-Rare-Service-Phase-20261229/README.md):** queue vanishes in probability but rare service rates can cause mean or higher moment divergence; exact all-moment/tail thresholds including source golden-ratio transition. [Actual Lean reflection and Beta integral core](Probability/Pena-Barraza-Gambini-Generalized-Polya-Queues-Exact-Rare-Service-Phase-20261229/Lean/RareQueue/README.md). Prior ordinary Pólya and Cox clock results credited.
 
 
+### New proof candidates for outside review (29 December, 06:28 CST)
+
+- **[Global strong β-Wishart continuation and sharp zero-shape endpoint](Probability/Jourdain-Kahn-Beta-Wishart-Global-Strong-All-Closed-Chamber-20261229/README.md):** every deterministic closed-chamber initial state (including simultaneous zeros), β>0, arbitrary γ, exact sharp δ≥0 criterion in source α>0 class. [Zero endpoint](Probability/Jourdain-Kahn-Beta-Wishart-Global-Strong-All-Closed-Chamber-20261229/Zero-Shape-Endpoint/README.md), [drift algebra Lean](Probability/Jourdain-Kahn-Beta-Wishart-Global-Strong-All-Closed-Chamber-20261229/Lean/WishartDrift/README.md) and [absorbing-face Lean](Probability/Jourdain-Kahn-Beta-Wishart-Global-Strong-All-Closed-Chamber-20261229/Zero-Shape-Endpoint/Lean/WishartZero/README.md). This addresses source 2020 Remarks 2.6 and 2.9; stationary, uniqueness, and spectral machinery credited. Stochastic proof prose, external review pending.
+- **[Strictly improved singular Euler–Maruyama rates](Probability/Wei-Hu-Lv-Yuan-Polygonal-Euler-Maruyama-Improved-Rates-20261229/README.md):** all source subcritical q<2 upper, sharp temporal spike wedge q≤1+α, source smoothing/stability prior; not complementary sharpness.
+
+
 ### New proof candidates for outside review (29 December, 06:18 CST)
 
 - **[Generalized-gamma Bayesian ruin clock phase diagram](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Generalized-Gamma-Clock-Phase/README.md):** sharp critical r=m/(m−1), deterministic log transition and AC random coefficient below critical; all r>0, [Lean scalar coefficient core](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Generalized-Gamma-Clock-Phase/Lean/GammaClock/README.md). Gamma and classical ruin theory prior.

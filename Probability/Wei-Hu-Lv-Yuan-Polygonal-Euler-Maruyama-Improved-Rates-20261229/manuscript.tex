@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Improved polygonal Euler--Maruyama rates for time-integrable H\"older drifts\\
+\large A sharp temporal-spike regime}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For additive-noise stochastic equations with drift in $L^q_t C^\alpha_b$, $2/(1+\alpha)<q<2$, we improve the strong rate for spatially frozen Euler--Maruyama with exact time integration from $(3+\alpha)/2-2/q$ to
+$\min\{(1+\alpha)(1-1/q),(\alpha+q-1)/2\}$. The corresponding weighted H\"older bound holds with the same loss as in the source theorem. When $q\le1+\alpha$, we prove sharpness, both uniformly on drift norm balls and at a single fixed drift along a subsequence. The upper estimate combines the two conditional estimates already present in Wei--Hu--Lv--Yuan with a scale-sensitive summation. The complementary region is not claimed to be sharp.
+\end{abstract}
+\section{Setting and result}
+Let $0<\alpha<1$, $2/(1+\alpha)<q<2$, $b\in L^q([0,T];C_b^\alpha(\R^d;\R^d))$, and let $B$ be standard Brownian motion. Write $X$ for the solution and $X^n$ for the time-integrated, spatially frozen scheme
+\[
+ X_t=x+B_t+\int_0^t b(r,X_r)\,dr,\qquad
+ X^n_t=x+B_t+\int_0^t b(r,X^n_{\kappa(r)})\,dr,
+ \quad \kappa(r)=h\lfloor r/h\rfloor,\quad h=T/n.
+\]
+This is precisely the polygonal scheme of \cite[Eq.~(1.3)]{source}; time is \emph{not} sampled in the drift. Put
+\[
+ A_r=\norm{b(r)}_{C_b^\alpha},\quad
+ w(s,t)=\int_s^t A_r^q\,dr,\quad M=w(0,T)^{1/q},
+ \quad \beta=\frac{1+\alpha}{2}-\frac1q>0.
+\]
+Use the source weighted norm
+\[
+ \norm{f}_{\gamma,w}=\sup_t|f_t|+
+ \sup_{s<t}\frac{|f_t-f_s|}{(t-s)^\gamma w(s,t)^{1/q}},
+\]
+with the source convention at zero weight (the error is constant on any interval of zero weight). The source theorem \cite[Theorem~1.1]{source} obtains the exponent $R=(3+\alpha)/2-2/q$, with loss $\gamma$ in this norm.
+\begin{theorem}
+For all $p\ge2$ and $0\le\gamma<\beta$,
+\[
+ \norm{\norm{X-X^n}_{\gamma,w}}_{L^p}
+ \le C h^{R_*-\gamma},\qquad
+ R_*=\min\left\{(1+\alpha)(1-1/q),\frac{\alpha+q-1}{2}\right\}.
+\]
+In particular, the $L^p$ norm of the uniform error is $O(h^{R_*})$. Constants depend only on the source parameters and the drift norm bound. The first branch holds iff $q\le1+\alpha$, and $R_*>R$ throughout the stated range.
+
+If $q\le1+\alpha$, both exponents are optimal on drift norm balls. Even one fixed deterministic drift, in dimension one, defeats every strictly higher power of $h$ (for the respective norms) along a sequence of meshes. When $q>1+\alpha$ we make no matching lower-bound claim.
+\end{theorem}
+The sharp region is nonempty iff $\alpha>\sqrt2-1$. The explicit improvement $R_*-R$ is $(1-\alpha)(1/q-1/2)$ on the first branch and $(2-q)^2/(2q)$ on the second.
+
+\section{The improved local summation}
+We retain the decomposition $e=X-X^n=I+J+K$ in \cite[Eq.~(3.1)]{source}, with $\phi^n=X^n-B$ and
+\[
+ J_t=\int_0^t F_r\,dr,\qquad
+ F_r=b(r,B_r+\phi^n_r)-b(r,B_r+\phi^n_{\kappa(r)}).
+\]
+The source estimates for $I,K$ are used below without alteration. Denote mesh times by $t_k=kh$, and set $W_k=w(t_k,t_{k+1})$. Fix $s<t$, $I_k=[s,t]\cap[t_k,t_{k+1}]$, $V_k=\int_{I_k}A_r^q\,dr$, $L=h\wedge(t-s)$, and $Y_k=\int_{I_k}F_r\,dr$. We sum only nonempty intersections. Let $G_r=\E(F_r\mid\mathcal F_{t_k})$ for $t_k\le r<t_{k+1}$.
+The source \cite[Eqs.~(2.4)--(2.6)]{source} provides
+\begin{align*}
+ |\phi^n_r-\phi^n_{t_k}|&\le W_k^{1/q}(r-t_k)^{1-1/q},\\
+ |G_r|&\le C A_r W_k^{1/q}(r-t_k)^\beta,\\
+ |F_r|&\le C A_r W_k^{\alpha/q}(r-t_k)^{\alpha(1-1/q)}.
+\end{align*}
+For clarity, $\phi^n_r-\phi^n_{t_k}$ is $\mathcal F_{t_k}$-measurable, and the second estimate uses the heat semigroup gradient on $C^\alpha$; the third is the direct H\"older estimate. The latter also bounds $G_r$. All right sides are deterministic, integrable bounds. Conditional Fubini and H\"older thus give
+\begin{align}
+ |\E(Y_k\mid\mathcal F_{t_k})|
+ &\le C L^{1-1/q} V_k^{1/q}
+ \min\{h^\beta W_k^{1/q},h^{\alpha(1-1/q)}W_k^{\alpha/q}\},\label{mean}\\
+ |Y_k|&\le C L^{1-1/q}V_k^{1/q}
+ h^{\alpha(1-1/q)}W_k^{\alpha/q}.\label{direct}
+\end{align}
+Here and below partial first and last mesh cells are allowed, with conditioning at the actual left mesh time.
+
+Put $a_2=(1+\alpha)(1-1/q)$ and $q'=q/(q-1)$. If $q\le1+\alpha$, then $\alpha/(q-1)\ge1$, and direct sequence H\"older in \eqref{direct} gives
+\[
+ \sum_k|Y_k|
+ \le C h^{a_2}(L/h)^{1-1/q}
+ w(s,t)^{1/q}\left(\sum_k W_k^{\alpha/(q-1)}\right)^{1/q'}
+ \le C h^{a_2}(L/h)^{1-1/q}w(s,t)^{1/q}.
+\]
+The last constant uses $\sum W_k=M^q$. This bound controls $J$ pathwise and even its weighted norm.
+
+Suppose $q>1+\alpha$. Set
+\[
+ f_h(W)=\min\{h^R W^{1/q},h^{a_2}W^{\alpha/q}\}.
+\]
+By \eqref{mean} and sequence H\"older,
+\[
+ \sum_k|\E(Y_k\mid\mathcal F_{t_k})|
+ \le C(L/h)^{1-1/q}w(s,t)^{1/q}
+ \Big(\sum_k f_h(W_k)^{q'}\Big)^{1/q'}.
+\]
+The ratio $f_h(W)/W^{1/q'}$ increases below, and decreases above, the intersection of its two terms, since $(2-q)/q>0$ and $(\alpha+1-q)/q<0$. The intersection is $W_*=h^{1-q/2}$ and the maximum of the ratio is exactly $h^{(\alpha+q-1)/2}$. Thus the sum is at most
+\begin{equation}
+ C h^{R_*}(L/h)^{1-1/q}w(s,t)^{1/q}.\label{mainsum}
+\end{equation}
+We are summing conditional means rather than absolute integrands here. The increment of the centered part is a sum of martingale differences $Y_k-\E(Y_k\mid\mathcal F_{t_k})$, each measurable at $t_{k+1}$. For $p\ge2$, the same discrete Burkholder bound as in \cite[Eq.~(2.8)]{source}, with \eqref{direct}, gives
+\begin{align*}
+ \norm{\sum_k(Y_k-\E(Y_k\mid\mathcal F_{t_k}))}_{L^p}
+ &\le C h^{a_2}(L/h)^{1-1/q}
+ \left(\sum_k V_k^{2/q}W_k^{2\alpha/q}\right)^{1/2}\\
+ &\le C h^{a_2}(L/h)^{1-1/q}w(s,t)^{1/q}.
+\end{align*}
+Indeed, $2/q>1$ and $\sup_k W_k\le M^q$. Both powers are at least $R_*$, since
+\[
+ a_2-R_*=\frac{(2-q)(q-1-\alpha)}{2q}>0
+ \quad(q>1+\alpha).
+\]
+Consequently in either branch $\norm{J_t-J_s}_{L^p}\le C h^{R_*}w(s,t)^{1/q}$.
+
+We now strengthen the estimate to the weighted path norm. For all $\eta\le1-1/q$ nonnegative,
+\[
+ (L/h)^{1-1/q}\le h^{-\eta}(t-s)^\eta .
+\]
+In the first branch the direct estimate is pathwise, so take $\eta=\gamma$. In the second branch the full conditional-mean process, defined cell by cell by integrating $G_r$, satisfies \eqref{mainsum} pathwise, and again take $\eta=\gamma$. For its centered counterpart choose
+\[
+ \gamma<\eta<\min\{\beta,\gamma+a_2-R_*\}.
+\]
+For every sufficiently large moment index $m$, the centered increments have $L^m$ bound
+$C h^{R_*-\gamma}(t-s)^\eta w(s,t)^{1/q}$.
+The weighted Kolmogorov--Chentsov lemma used in the source, \cite[Lemma~2.6]{previous}, with $m$ large enough that $\eta-\gamma>1/m$, gives the claimed weighted bound for this part. Thus the entire $J$ term is bounded in $L^p(\norm{\cdot}_{\gamma,w})$ by $C h^{R_*-\gamma}$.
+
+\section{Transfer to the full error}
+We state the two unchanged source sewing estimates to make the transfer explicit. For a deterministic interval $U=[S_0,T_0]$, put
+\[
+ [e]_{w;U,p}=\sup_{s<t,\ s,t\in U}
+ \frac{\norm{e_t-e_s}_{L^p}}{w(s,t)^{1/q}}.
+\]
+The estimates \cite[Eqs.~(3.3)--(3.4)]{source} are
+\begin{align*}
+ \norm{I_t-I_s}_{L^p}
+ &\le C w(s,t)^{1/q}(t-s)^\beta
+ \left(\norm{e_{S_0}}_{L^p}+[e]_{w;U,p}\right),\\
+ \norm{K_t-K_s}_{L^p}
+ &\le C w(s,t)^{1/q}(t-s)^\eta h^{R_K-\eta},
+ \qquad 0<\eta\le\beta,\quad R_K=1+\alpha/2-1/q.
+\end{align*}
+These estimates do not use the bound on $J$. The slack $R_K-R_*$ is $\alpha(1/q-1/2)$ on the first branch, and $(q-1)(2-q)/(2q)$ on the second. Both are positive. Choose $0<\eta<\min(\beta,R_K-R_*)$; then the $K$ increment is at most $C h^{R_*}w(s,t)^{1/q}$, absorbing fixed powers of $T$ in $C$. Combining these bounds with the previous section yields
+\[
+ [e]_{w;U,p}\le C|U|^\beta
+ (\norm{e_{S_0}}_{L^p}+[e]_{w;U,p})+C h^{R_*}.
+\]
+The seminorm is finite by the direct integral bound for $e$. Partition $[0,T]$ into finitely many deterministic intervals with $C|U|^\beta\le1/2$. Absorb the seminorm term, iterate starting at $e_0=0$, and stitch increments over partition points, using additivity of $w$ and sequence H\"older over this fixed finite partition. This gives
+\[
+ \sup_t\norm{e_t}_{L^p}+[e]_{w;[0,T],p}\le C h^{R_*}.
+\]
+The same bound holds at every higher moment index $m$. Substitution into the source estimate for $I$ gives
+$\norm{I_t-I_s}_{L^m}\le C h^{R_*}(t-s)^\beta w(s,t)^{1/q}$.
+For $K$, choose $\gamma<\eta<\min(\beta,\gamma+R_K-R_*)$. Its source increment bound is then at most $C h^{R_*-\gamma}(t-s)^\eta w(s,t)^{1/q}$. The bound for $I$ also has this form with the same $\eta$, up to fixed constants. Apply the cited weighted Kolmogorov--Chentsov lemma at sufficiently large $m$ to each. Together with the weighted estimate for $J$, this proves the upper bound, including $\gamma=0$. No modification of the source's sewing arguments or well-posedness theorem is needed.
+
+\section{Sharpness by temporal spikes}
+We take $T=1,x=0,d=1$; the example embeds in any higher dimension by using only the first coordinate. Fix bounded smooth nonnegative $f$ with $f(0)=0$ and $\int_0^1 f(s)\,ds>0$. For $h=1/n$ put $\ell_h=h^{1-1/q}$ and choose the deterministic drift
+\[
+ b_h(t,x)=h^{-1/q}\big[1+\ell_h^\alpha f(x/\ell_h)\big]
+ {\bf1}_{[0,h)}(t).
+\]
+Its $L^q C^\alpha_b$ norm is bounded uniformly in $h$, and bounded below by one. The scaling of the H\"older seminorm is exact: $[\ell_h^\alpha f(\cdot/\ell_h)]_\alpha=[f]_\alpha$. On the first mesh cell the scheme is $X^n_t=h^{-1/q}t+B_t$. Set $Y_s=X_{hs}/\ell_h$ for $0\le s\le1$. Then
+\[
+ Y_s=s+\ell_h^\alpha\int_0^s f(Y_v)\,dv+B_{hs}/\ell_h.
+\]
+Since $q<2$, $\sqrt h/\ell_h\to0$ and $Y_s\to s$ uniformly in $L^p$ by boundedness of $f$ and Brownian maximal moments. The exact error increment consequently satisfies
+\[
+ \frac{e_h}{\ell_h^{1+\alpha}}
+ =\int_0^1 f(Y_s)\,ds\ \longrightarrow\ \int_0^1 f(s)\,ds>0
+ \quad\text{in }L^p .
+\]
+The uniform-error lower bound is $c h^{a_2}$; the weighted one is $c h^{a_2-\gamma}$ because $w(0,h)^{1/q}\le C$. Arbitrarily small fixed positive drift norm balls can be treated by inserting a fixed positive amplitude factor and defining $\ell_h$ with that factor. These bounds match the upper theorem when $q\le1+\alpha$.
+
+\subsection{A single drift defeating every higher power}
+Set $h_j=2^{-j^3}$, $a_j=2^{-j}$ and $\ell_j=a_j h_j^{1-1/q}$. On the disjoint intervals $[h_j,2h_j)$ define
+\[
+ b(t,x)=a_j h_j^{-1/q}[1+\ell_j^\alpha f(x/\ell_j)],
+\]
+and put $b=0$ elsewhere. Then $\norm{b}_{L^q C^\alpha_b}^q\le C\sum_j a_j^q<\infty$. For the mesh $n_j=1/h_j$ the interval $[h_j,2h_j)$ is exactly the second cell. Prior to $h_j$ both true and approximate drift displacements are bounded by $C\sum_{k>j}\ell_k=o(\ell_j)$. Brownian suprema on $[0,2h_j]$ are also $o(\ell_j)$ in $L^p$, since $a_j$ is subpolynomial in $h_j$ and $q<2$. Thus $X_{h_j}/\ell_j$ and $X^{n_j}_{h_j}/\ell_j$ converge to zero in $L^p$. The same rescaling on the second cell as above shows $X_{h_j+h_js}/\ell_j\to s$ in the uniform $L^p$ norm on $[0,1]$. The exact increment is
+\[
+ \frac{e_{2h_j}-e_{h_j}}{\ell_j^{1+\alpha}}
+ =\int_0^1\left[f(X_{h_j+h_js}/\ell_j)
+ -f(X^{n_j}_{h_j}/\ell_j)\right]\,ds
+ \longrightarrow\int_0^1 f(s)\,ds>0
+\]
+in $L^p$. The uniform error is at least half the absolute increment, and $w(h_j,2h_j)^{1/q}\le C a_j$. Hence the respective lower bounds for the two norms are
+\[
+ c a_j^{1+\alpha}h_j^{a_2},\qquad
+ c a_j^\alpha h_j^{a_2-\gamma}.
+\]
+Because $a_j$ decays more slowly than any positive power of $h_j$, division by the corresponding rate with exponent increased by any $\varepsilon>0$ diverges along $n_j$. This proves fixed-drift sharpness on the first branch. The lower example is valid also in the second branch, but then $a_2>R_*$ and it is not a matching lower bound.
+
+\section{Scope, prior work and disclosure}
+The time-integrated Euler scheme, source conditional heat-gradient and direct H\"older estimates, discrete martingale bound, weighted Kolmogorov--Chentsov lemma, and stability sewing estimates are prior work \cite{source,previous}. The new step is the scale-sensitive minimum summation for conditional means and the matching temporal-spike examples in the stated wedge. Our result does not address the complementary sharp rate, temporal sampling, multiplicative noise, or the distinct regularity range $q\ge2$. The previous paper \cite{previous} already establishes rates $1-1/q$ for $2/(1+\alpha)<q<2$ and $(1+\alpha)/2$ for $q\ge2$ for polygonal Euler--Maruyama.
+
+This manuscript was developed with substantial AI assistance in mathematical discovery, drafting, and independent internal checking. It is a research manuscript, not a claim of external peer review. Priority search was conducted against the current primary source, recent and historical literature and available research registries, without claiming an exhaustive search.
+
+\begin{thebibliography}{9}
+\bibitem{source} Wei, Hu, Lv and Yuan, \emph{A note on the Euler--Maruyama scheme for SDEs with low-regularity drift}, arXiv:2612.41853v1, December 25, 2026. \url{https://arxiv.org/abs/2612.41853v1}.
+\bibitem{previous} Wei, Hu, Lv and Yuan, \emph{The Euler--Maruyama method for SDEs with low-regularity drift}, \emph{IMA Journal of Numerical Analysis} (2026), DOI \href{https://doi.org/10.1093/imanum/drag172}{10.1093/imanum/drag172}; arXiv:2508.10512v1. In particular Lemma 2.6, as cited in the source.
+\end{thebibliography}
+\end{document}

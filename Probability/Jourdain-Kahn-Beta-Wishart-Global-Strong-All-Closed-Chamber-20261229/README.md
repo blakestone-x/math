@@ -1,0 +1,9 @@
+# Global strong β-Wishart solutions from every deterministic closed-chamber initial configuration
+
+**Status:** complete positive-shape theorem closing the deterministic continuation and Markov gaps in Jourdain–Kahn arXiv:2003.08699v1 Remarks 2.6 and 2.9, two independent hard mathematical audits. [Zero-shape endpoint companion](Zero-Shape-Endpoint/README.md) completes the sharp threshold δ≥0 in the source parameter class. [Actual drift and comparison core verified in Lean](Lean/WishartDrift/README.md). Analytic/stochastic existence proof remains prose; no external peer review. Priority provisional.
+
+[PDF](manuscript.pdf) · [Source](manuscript.tex) · [Audit](AUDIT.md)
+
+For the source ordered β-Wishart SDE with n≥2, β>0, δ=α−(n−1)β>0 and any real linear drift γ, a unique global admissible strong solution now starts from every ordered nonnegative deterministic configuration, including arbitrary coincident or zero coordinates. Positive-time laws are absolutely continuous; solutions form a strong Markov family. A corrected stationary invariant-density normalization is checked, then classical generalized Laguerre polynomial spectral machinery gives a continuous L² entrance kernel on the whole closed chamber. A synchronous contraction limit, positive-time restart and top-cut drift integrability give global continuation through the singular boundary. The original stationary existence (Prop 2.8), pathwise uniqueness (Lemma 3.1), Trevisan superposition, and classical Baker–Forrester/Lawi spectral machinery are essential prior. Earlier β≥1/nonnegative multiplicity results are credited. No claim of pathwise noncollision or positivity at every time; all conclusions use source admissible class.
+
+Six pages visually checked. SHA-256 source b6520daa2a2afe1e50f706310b4f322b93f01fb4bd337c296954f97d81d9712b; PDF fb0c9c9dddf3221f14973d651bdde9c19e8abfb0e4cbe8ef5d1e33634c7be52d.
