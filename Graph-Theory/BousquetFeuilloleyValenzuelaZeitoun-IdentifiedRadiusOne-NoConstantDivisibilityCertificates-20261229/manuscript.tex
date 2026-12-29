@@ -1,0 +1,303 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Identifiers alone do not make parity local:\\
+an ordered Ramsey obstruction at verification radius one}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that certifying even graph order with unique identifiers and
+verification radius one requires unbounded certificate size, even for
+connected bipartite graphs. This answers the identified radius-one
+constant-size branch of Bousquet--Feuilloley--Valenzuela--Zeitoun's
+DISC 2026 Open Problem 1 and Montealegre--Valenzuela's Open Problem
+2(i). The proof works for divisibility by every fixed integer
+$k\geq2$. It allows arbitrary numerical processing of identifiers,
+not just order-invariant verification, and uses the identifier
+range $[n]$ exactly. A finite Ramsey reduction makes the verifier
+order-invariant on a selected set of identifiers. An interval
+splitting operation changes the order by one; a reserved leaf
+identifier allows the new graph to use precisely $[n+1]$ without
+changing any accepted ordered local view. The optimal growing
+certificate complexity and the anonymous radius-two branch
+remain open.
+\end{abstract}
+
+\section{Model and result}
+All graphs are simple, finite, connected and undirected. In the
+identified radius-one model of \cite[Section~2]{bfvz}, an
+$n$-vertex graph has an injective assignment of identifiers in
+$[n^c]:=\{1,\ldots,\lfloor n^c\rfloor\}$ for a fixed exponent
+$c\geq1$. A verifier is a single function, the same at each
+vertex and for all graph orders. Its input is the star consisting
+of the vertex, its neighbors and its incident edges, with the
+identifiers and certificates on these vertices; the verifier is
+not given $n$, nor the edges among neighbors or their other
+incident edges. There is no computational restriction on this
+function. Completeness requires an accepting certificate
+assignment for every legal identifier assignment on every
+yes-instance. Soundness requires at least one rejection for every
+certificate assignment on every no-instance, irrespective of
+certificate length.
+
+Fix $k\geq2$. A yes-instance is a graph whose order is divisible
+by $k$. In particular $k=2$ is the parity property.
+
+\begin{theorem}\label{thm:main}
+For every fixed $k\geq2$ and exponent $c\geq1$, certifying that
+$k$ divides graph order in the identified radius-one model
+requires unbounded worst-case certificate size, even on the
+class of connected bipartite graphs. The conclusion holds when
+the legal identifier assignment is required to be a bijection
+onto $[n]$.
+\end{theorem}
+
+Bousquet et al.~\cite{bfvz} give constant-size certificates with
+identifiers and verification radius two. Their Open Problem~1
+asks whether either the identified radius-one model or the
+anonymous radius-two model also admits constant-size certificates
+for parity. Subsequently Montealegre and Valenzuela~\cite{mv}
+established the sharp $\Theta(\log\log n)$ anonymous radius-one
+complexity for parity, and restated the two intermediate-model
+questions in their Open Problem~2. Theorem~\ref{thm:main} gives
+a negative answer to the constant-size question in the identified
+radius-one model. The anonymous radius-one upper bound of
+\cite{mv} applies unchanged when identifiers are available, so
+for parity our result leaves a gap between unbounded complexity
+and $O(\log\log n)$ bits.
+
+Our proof builds on the interval-incidence construction from
+\cite[Section~4]{mv}, but its local modifications must preserve
+actual identifier-dependent verification rather than just
+anonymous multisets. The key extra ingredient is an ordered
+Ramsey homogenization with padding at a legal graph order and
+a spare-identifier exchange.
+
+\section{Ordered local views on a homogeneous identifier set}
+
+Suppose toward a contradiction that there is a sound, complete
+scheme with a constant-size palette $\mathcal A$ of certificates,
+with $C:=|\mathcal A|\geq1$. A uniformly bounded bit complexity
+gives such a palette by taking all binary strings of the allowed
+lengths. If the bound holds only beyond a fixed order, we choose
+our identifier set sufficiently high so that the construction
+lies beyond that order.
+
+\begin{lemma}\label{lem:ramsey}
+For every positive integers $H,R$, there is a set
+$S$ of $R$ identifiers, all congruent to $1\bmod k$, such that
+for any two stars with at most $H$ vertices and all identifiers in
+$S$, their verifier outputs agree whenever
+\begin{enumerate}
+\item their centers have the same rank in the increasing list of
+the identifiers of their vertices, and
+\item their certificate lists, in that increasing order, are
+identical.
+\end{enumerate}
+The set $S$ may be chosen above any fixed integer.
+\end{lemma}
+\begin{proof}
+For each arity $h\in\{1,\ldots,H\}$, color each $h$-element
+subset $\{z_1<\cdots<z_h\}$ of candidate identifiers by the
+complete truth table of the verifier on stars with these
+identifiers, for each choice of center $z_j$ and each of the
+$C^h$ assignments of certificates from $\mathcal A$. There are
+at most $2^{hC^h}$ such colors, independent of the values of the
+identifiers.
+
+By the finite Ramsey theorem, repeated for these finitely many
+arities, there is a subset of size $R$ homogeneous for each of
+the respective colorings. For example, choose the required
+subset sizes in reverse order and then apply the finite Ramsey
+theorem successively. The candidate pool can be as large as
+necessary within the integers congruent to $1\bmod k$ above any
+specified bound. Equality of the truth tables is precisely the
+asserted conclusion. If local views are viewed as restricted to
+legal graph instances, every star of distinct identifiers
+occurs in a legal connected graph after padding to sufficiently
+large order, so the truth tables are well defined.
+\end{proof}
+
+The lemma does not make any assumption on the verifier's
+behavior on identifiers outside $S$.
+
+\section{An interval core with a reserved identifier for each interval}
+Choose $m\geq3$ so large that every $C$-coloring of the edges of
+$K_{m+1}$ has a monochromatic triangle, using the finite
+multicolor Ramsey theorem. Put
+\[
+ I=\binom{m+1}{2},\qquad
+ R=m+3I+2,\qquad H=m+I+3.
+\]
+Choose $S$ by Lemma~\ref{lem:ramsey} with these $R,H$, let
+$q=\max S$ and put $n=q-1$. Because every element of $S$
+is congruent to $1\bmod k$, we have $k\mid n$.
+We will build a connected bipartite graph on exactly $n$
+vertices using every identifier in $[n]$ once.
+
+The interval core consists of point vertices $x_1,\ldots,x_m$
+and one interval vertex $y_{ab}$ for every $0\leq a<b\leq m$,
+adjacent exactly to
+\[
+ x_{a+1},x_{a+2},\ldots,x_b.
+\]
+Every interval is nonempty, and $y_{0m}$ is adjacent to all
+points. This is the interval construction of \cite{mv}. Introduce
+a hub $h_0$ adjacent to $x_1$ and, for each interval type $ab$,
+a two-edge arm
+\[
+ h_0-p_{ab}-\ell_{ab}.
+\]
+The vertices $p_{ab}$ are called stems and the $\ell_{ab}$ are
+spare leaves. These added edges form a tree attached to the core.
+
+Assign identifiers as follows, in the increasing order of
+$S\setminus\{q\}$:
+\begin{itemize}
+\item the first $m$ identifiers to the points;
+\item the next identifier to the hub $h_0$;
+\item the next $I$ identifiers to the stems;
+\item the remaining $2I$ identifiers in consecutive pairs, one
+pair for each interval type in any fixed enumeration. The first
+identifier in a pair goes to $y_{ab}$ and the second to
+$\ell_{ab}$.
+\end{itemize}
+There are exactly $m+1+3I=R-1$ assigned identifiers in $S$ below
+$q$, as required. Thus all point, hub and stem identifiers are
+smaller than every interval or spare-leaf identifier. For each
+interval, its associated spare-leaf identifier is the immediately
+next element of $S$.
+
+Assign all unused identifiers of $[n]$ to the vertices of a
+single extra path attached at one end to $h_0$, in any order.
+If no identifiers remain, omit this path. The resulting graph
+$G$ is connected, simple and bipartite. It has order $n$ and an
+identifier bijection onto $[n]$, hence a legal assignment for
+every $c\geq1$. Completeness supplies an accepting assignment of
+certificates from $\mathcal A$ at every vertex.
+
+Each core point and interval star has all identifiers in $S$
+and at most $H$ vertices. The same holds for each stem star
+(three vertices) and spare-leaf star (two vertices).
+The hub may have other neighbors from the extra path; its
+star need not be homogeneous and will remain unchanged.
+
+\section{Splitting a monochromatic interval}
+Color the edge $ab$ of an auxiliary complete graph on
+$\{0,1,\ldots,m\}$ by the certificate on $y_{ab}$. By the choice
+of $m$, there are $i<j<t$ such that $y_{ij},y_{jt},y_{it}$
+have the same certificate $b_0\in\mathcal A$.
+
+Let $u$ be the identifier of the long interval $y_{it}$ and
+$v$ the next element of $S$, namely the identifier of its
+spare leaf $\ell_{it}$. Modify $G$ as follows:
+\begin{enumerate}
+\item Delete $y_{it}$ and introduce two interval vertices
+$z_L,z_R$, both with certificate $b_0$, adjacent respectively to
+$x_{i+1},\ldots,x_j$ and $x_{j+1},\ldots,x_t$.
+\item Assign identifiers $u,v$ to $z_L,z_R$, respectively.
+\item Reassign the identifier of the spare leaf $\ell_{it}$
+from $v$ to $q=n+1$, preserving its certificate and its edge
+to $p_{it}$.
+\end{enumerate}
+Everything else is unchanged. In particular the modified graph
+$G'$ has order $n+1$ and uses exactly the identifiers
+$[n+1]$ without repetition. It is simple, bipartite and
+connected: if $y_{it}\ne y_{0m}$, the original whole interval
+still joins all points; if $y_{it}=y_{0m}$, the length-two
+intervals are all retained ($m\geq3$) and join consecutive
+points. Every remaining or new interval is adjacent to a point,
+and the padding is connected to $x_1$ through the hub.
+As $k\mid n$, the graph $G'$ is a no-instance.
+
+We check every category of local views in $G'$:
+\begin{itemize}
+\item A point outside $y_{it}$ has exactly its old star.
+A point in $y_{it}$ loses precisely one neighbor of certificate
+$b_0$ and gains one of certificate $b_0$ with identifier
+$u$ or $v$. Since $v$ immediately follows $u$ within $S$
+and all other identifiers in this star belong to $S$,
+the sorted certificate list and rank of the center are
+unchanged. This includes $x_1$, whose hub neighbor also
+has an identifier in $S$. Lemma~\ref{lem:ramsey} preserves
+its accepting decision.
+\item The new star at $z_L$ has the same ordered point
+neighbors, certificates and center certificate as the
+old star at $y_{ij}$. Both center identifiers are above
+every point identifier; all are in $S$. Thus the two stars
+agree in the sense of Lemma~\ref{lem:ramsey}, and $z_L$
+accepts. Similarly $z_R$ accepts by comparison with
+$y_{jt}$.
+\item Every retained interval star is literally unchanged:
+its point neighbors retain all their identifiers and
+certificates, and a radius-one verifier does not see their
+other incident edges.
+\item The spare leaf $\ell_{it}$ still sees the same stem
+with smaller identifier and the same certificates, but
+its own identifier changes from $v$ to $q$. Its ordered
+two-vertex star is unchanged in the sense of
+Lemma~\ref{lem:ramsey}. At its stem $p_{it}$ the two
+neighbors are still the hub and this leaf, and the leaf
+identifier was larger than both other identifiers and
+remains so. The ordered three-vertex star has unchanged
+certificates and center rank. Both vertices accept.
+\item At the hub the entire radius-one view is literally
+unchanged, since the spare leaf is two edges away. Every
+other stem, spare leaf and extra padding-path vertex also
+has exactly its previous radius-one view.
+\end{itemize}
+Thus every vertex accepts a connected bipartite no-instance.
+This contradicts soundness and proves Theorem~\ref{thm:main}.
+
+\section{Scope and limitations}
+The proof treats arbitrary numerical identifier processing and
+uses only the legal identifiers $[n]$ and $[n+1]$ in the two
+instances. Padding compensates for the potentially enormous
+Ramsey numbers without relying on a superpolynomial identifier
+range. The leaf exchange is needed in the exact $[n]$ model,
+where an unused internal identifier would not otherwise be
+available. It also preserves connectivity, avoiding any issue
+with identifier bounds after taking a connected component.
+
+The argument establishes unbounded worst-case complexity for
+every fixed modulus, not a sharp asymptotic rate. It does not
+resolve the anonymous radius-two case, and it would not apply
+to a verifier that is provided the graph order as extra input.
+All novelty claims concern the identified-model lower bound;
+the finite Ramsey theorem, the interval-incidence construction,
+and the prior anonymous bounds are credited above. The reasoning
+was developed with substantial AI assistance and independently
+checked within the research workflow; this manuscript has not
+undergone external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{bfvz}
+N. Bousquet, L. Feuilloley, J. Valenzuela, S. Zeitoun,
+\emph{The Local Complexity of Certifying Parity},
+40th International Symposium on Distributed Computing
+(DISC 2026), LIPIcs 397, Art.\ 22,
+\href{https://doi.org/10.4230/LIPIcs.DISC.2026.22}
+{doi:10.4230/LIPIcs.DISC.2026.22}.
+Open Problem 1, Section 2 model; see also
+\href{https://arxiv.org/abs/2606.04934}{arXiv:2606.04934}.
+\bibitem{mv}
+P. Montealegre, J. Valenzuela,
+\emph{Tight Bounds for Anonymous Parity Certification},
+\href{https://arxiv.org/abs/2610.38829}{arXiv:2610.38829v1}
+(2026). Section 1.4, Open Problem 2; Section 4 interval
+construction.
+\bibitem{ramsey}
+F. P. Ramsey, \emph{On a problem of formal logic},
+Proceedings of the London Mathematical Society, Series 2,
+30 (1930), 264--286.
+\end{thebibliography}
+\end{document}
+
