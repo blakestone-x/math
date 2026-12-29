@@ -112,6 +112,9 @@
 
 **[Pinwheel Covering: actual Lean near-unit-density completeness](Graph-Algorithms/Fotakis-Et-Al-Pinwheel-Covering-PSPACE-Complete-20261229/Lean-Actual-Dyadic-Completeness/README.md)** · Seven new modules, 60 names and 120 standard-or-fewer axiom reports per clean author and director replay. Literal infinite word, min-gap constraints, periodicity and strict rational density 1<ρ<1+ε from reflected saturated Daily assumptions. Exact clock/frequency inequalities. Reverse assembly and PSPACE inference remain prose.
 
+
+**[Clearance-constrained matching: higher-dimensional approximation classification](Geometry/Hasic-Alihodzic-Hasanspahic-ClearanceMatching-AllHigherDimensionalClasses-20261229/README.md)** · APX-hard in every fixed d≥3 for all five unbounded-length classes in source Table 1, including complete and balanced complete bipartite graphs; no PTAS unless P=NP and no QPTAS unless NP⊆QP. Exact constant-size angular blockers and maximum-cardinality accounting, plus disjoint axis-parallel arbitrary-graph subclass. Two cold audits; classical line representation credited.
+
 ## Complete planar equality classification for the three-body reflected Godbersen inequality · 28 December
 
 **[All full-dimensional planar equality cases are positive homothetic copies of a triangle](Geometry/Artstein-Avidan-Chor-Ostrover-Planar-ThreeBody-Godbersen-Equality-20261228/README.md)** · Exact n=2 rigidity beyond source inequality, with two intermediate sharp inequalities from odd support-function Cauchy and mixed-area Lorentzian form; Rogers–Shephard and Minkowski equality credited. Two cold audits and director, higher dimension open.

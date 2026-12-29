@@ -1,0 +1,191 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Approximation Hardness of Clearance-Constrained Geometric Matching in Three Dimensions}
+\author{Blake Stone}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hasi\'c, Alihod\v zi\'c and Hasanspahi\'c asked whether maximum clearance-constrained geometric matching admits a polynomial- or quasipolynomial-time approximation scheme in dimensions at least three. We show that the general problem in every fixed dimension $d\geq 3$ is APX-hard, even if the input graph consists of disjoint edges whose drawings are pairwise disjoint axis-parallel segments with rational coordinates. Thus a PTAS would imply $\mathsf{P}=\mathsf{NP}$, and a QPTAS would imply that $\mathsf{NP}$ is contained in deterministic quasipolynomial time. The proof adapts the classical spatial line-intersection construction of Chleb\'ik and Chleb\'ikov\'a to finite segments with strictly positive clearance, retaining the exact independence number of a twice-subdivided cubic graph. A second construction extends hardness to complete and balanced complete bipartite geometric graphs using five blocker pairs per port, resolving the higher-dimensional approximation question for all graph classes listed in the source. The planar PTAS question is not settled here.
+\end{abstract}
+
+\section{Problem and prior results}
+Fix a positive rational clearance $\epsilon$ and an integer $d\geq2$. A geometric graph $J$ has vertices at specified points of $\R^d$ and edges drawn as straight closed segments. A clearance-feasible matching is a set of edges $I$ such that
+\[
+ \dist(f,g):=\min_{x\in f,\,y\in g}\|x-y\|_2>\epsilon
+ \qquad(f,g\in I,\ f\ne g).
+\]
+The clearance condition already implies that the selected edges form a matching, since edges sharing an endpoint have distance zero. The optimization problem is to maximize $|I|$.
+
+Hasi\'c, Alihod\v zi\'c and Hasanspahi\'c \cite{HAA} established a QPTAS in the plane and a PTAS for edges of length at most a fixed multiple of the clearance. The general higher-dimensional PTAS and QPTAS question is stated explicitly in their Section 5 and Table 1. Here we give a negative answer in the usual complexity-theoretic sense, even for a geometrically disjoint matching as the entire input graph, and also for complete and balanced complete bipartite instances.
+
+The relevant antecedent is the work of Chleb\'ik and Chleb\'ikov\'a \cite{CC}, who proved that twice-subdivided graphs admit representations by axis-parallel lines in three dimensions (Theorem 2.2), and established approximation hardness of maximum independent set in such line-intersection graphs (Remark 4.1). We do not claim a new hardness theorem for spatial line-intersection graphs. Rather, our construction explicitly transfers that mechanism to bounded segments at fixed positive clearance, and removes all actual intersections. The resulting instance is a matching, so no issue concerning other edges or endpoint-sharing can affect the reduction.
+
+\begin{theorem}\label{thm:main}
+For every fixed rational $\epsilon>0$ and fixed integer $d\geq3$, maximum clearance-constrained geometric matching in $\R^d$ is APX-hard. This is true even when the input graph is a disjoint union of edges, all drawn as pairwise disjoint nondegenerate axis-parallel segments with rational endpoints.
+\end{theorem}
+
+\section{A robust finite geometric realization}
+Let $G=(V,E)$ be a simple cubic graph, with $V=[n]$ and $E=\{e_1,\ldots,e_m\}$. Write $H$ for its twice-subdivision: replace every edge $e_j=\{i,k\}$, $i<k$, with a path
+\[
+ i-a_j-b_j-k,
+\]
+where all new vertices are distinct. Thus $H$ has $n+2m$ vertices.
+
+\begin{lemma}\label{lem:geo}
+There is a polynomial-time construction of a geometric graph $J$ satisfying the restrictions of Theorem~\ref{thm:main}, whose conflict graph (two edges adjacent when their distance is at most $\epsilon$) is isomorphic to $H$.
+\end{lemma}
+\begin{proof}
+First work with integer coordinates in $\R^3$. For each original vertex $i$, use the vertical segment
+\[
+ V_i=[(i,i,0),(i,i,m+1)].
+\]
+For each edge $e_j=\{i,k\}$, $i<k$, use the two horizontal segments
+\[
+ X_j=[(i,i,j),(k,i,j)],\qquad
+ Y_j=[(k,k,j),(k,i,j)].
+\]
+Here $X_j$ is parallel to the first coordinate axis and $Y_j$ is parallel to the second. Both have length $k-i\geq1$, and they meet at $(k,i,j)$. The segment $X_j$ meets exactly the vertical segment $V_i$ among the originals, because any intersection with $V_\ell$ must have second coordinate both $i$ and $\ell$. Likewise, $Y_j$ meets only $V_k$ among the originals. Connectors for different $j$ have different third coordinates and are disjoint. Originals are pairwise disjoint. Hence the intersection graph of these segments is precisely $H$.
+
+Every two segments in this construction that do not intersect have distance at least one. Indeed, each segment is a Cartesian product of three closed intervals with integer endpoints, two of which are singletons. Disjoint products must have disjoint intervals in some coordinate; the positive gap between two such integer-endpoint intervals is at least one.
+
+Multiply every coordinate by $4\epsilon$. All previously disjoint segments now have distance at least $4\epsilon$. Next shorten both ends of each of the scaled connector segments $X_j,Y_j$ by $\epsilon/4$ along its own axis, leaving the originals $V_i$ intact. The connectors remain nondegenerate, since their original scaled lengths were at least $4\epsilon$. The shortened connectors are disjoint from the original verticals, since their only contacts with them were their attachment endpoints. The two connectors at any given height no longer meet, since both of their shared bend endpoints were removed. Shortening cannot introduce new intersections. Thus all resulting segments are geometrically disjoint.
+
+Their positive-clearance conflicts nevertheless coincide exactly with $H$. The new endpoint of $X_j$ nearest $V_i$ is $\epsilon/4$ from its original attachment, and similarly for $Y_j$ and $V_k$. The two new endpoints nearest the old bend lie at distance $\sqrt2\,\epsilon/4<\epsilon$. Consequently the three intended pairwise conflicts for every subdivided path remain. Every other pair already had distance at least $4\epsilon$, and shortening subsets cannot diminish that distance.
+
+Let $J$ consist only of these $n+2m$ segments as edges and their $2(n+2m)$ distinct endpoints as vertices. Its abstract graph is a matching, and its conflict graph is exactly $H$. All coordinates are rational multiples of $\epsilon/4$ of magnitude $O(\epsilon(n+m))$, so for fixed $\epsilon$ the binary coordinate lengths are $O(\log(n+m))$. The construction is polynomial time. For $d>3$ append zero coordinates, which preserves every segment distance and the axis-parallel property.
+\end{proof}
+
+\section{Approximation-preserving reduction}
+Write $\alpha(G)$ for the independence number. The combinatorial identity
+\begin{equation}\label{eq:alpha}
+ \alpha(H)=m+\alpha(G)
+\end{equation}
+is classical for twice-subdivisions; we include its proof and the solution extractor.
+
+If $S$ is independent in $G$, retain $S$ and select one compatible internal vertex from each path $i-a_j-b_j-k$. If exactly one original endpoint is selected, choose the new vertex not adjacent to it; if neither is selected, choose either. This produces an independent set of size $m+|S|$.
+
+Conversely, let $I$ be independent in $H$ and put $S=I\cap V(G)$. At most one new vertex is selected from each substituted path, and if both original endpoints are selected, neither new vertex can be selected. Therefore
+\[
+ |I|\leq |S|+m-|E(G[S])|.
+\]
+Repeatedly delete one endpoint of a remaining induced edge from $S$ until it becomes an independent set $S'$. Each deletion removes at least one such edge, so
+\[
+ |S'|\geq |S|-|E(G[S])|\geq |I|-m.
+\]
+This proves \eqref{eq:alpha} and gives a polynomial-time extractor.
+
+Now independent sets of $H$ are exactly clearance-feasible edge subsets of $J$ by Lemma~\ref{lem:geo}. Hence
+\[
+ \operatorname{OPT}(J)=m+\alpha(G).
+\]
+As $G$ is cubic, $m=3n/2$, and a greedy independent set has size at least $n/4$. Thus $m\leq6\alpha(G)$ and
+\[
+ \operatorname{OPT}(J)\leq7\alpha(G),\qquad
+ \alpha(G)-|S'|\leq\operatorname{OPT}(J)-|I|.
+\]
+The map and extractor form an L-reduction with constants $7$ and $1$. Maximum independent set on cubic graphs is APX-hard \cite{AK}. This proves Theorem~\ref{thm:main}.
+
+\begin{theorem}
+Under $\mathsf P\ne\mathsf{NP}$, the problem in Theorem~\ref{thm:main} has no PTAS. Under
+\[
+ \mathsf{NP}\not\subseteq
+ \mathsf{DTIME}(2^{\operatorname{polylog} N}),
+\]
+it has no QPTAS.
+\end{theorem}
+\begin{proof}
+A result of value at least $(1-\eta)\operatorname{OPT}(J)$ gives, by the extractor, an independent set of value at least $(1-7\eta)\alpha(G)$. Consequently a PTAS for $J$ gives a PTAS for cubic maximum independent set, contradicting its approximation hardness unless $\mathsf P=\mathsf{NP}$. Likewise a QPTAS with any sufficiently small fixed $\eta$ solves the NP-hard constant-gap approximation problem for cubic independent set in deterministic quasipolynomial time. Since the reduction has polynomial size, this implies the stated containment of $\mathsf{NP}$ in quasipolynomial time.
+\end{proof}
+
+\section{Complete graphs: five blocker pairs per endpoint}
+\begin{theorem}\label{thm:complete}
+For fixed rational $\epsilon>0$ and fixed $d\ge3$, maximum clearance-constrained geometric matching is APX-hard on complete graphs and on balanced complete bipartite graphs. The construction uses $O(n+m)$ vertices with polynomial-bit rational coordinates. In three dimensions it can have no three collinear and no four coplanar vertices.
+\end{theorem}
+By restriction this also treats unbalanced-or-balanced complete bipartite input as a general class. The source's perfect-matching hardness construction already uses close blocker pairs; in our maximum-cardinality problem the pairs need not themselves be selected. We use a different accounting argument that treats every extra edge in a complete graph.
+
+\subsection{Designated segments and angular separation}
+Return to the integer realization in Lemma~\ref{lem:geo}, before shortening or scaling. Extend each connector $X_j,Y_j$ by $1/4$ at both ends along its axis; leave originals unchanged. Explicit endpoints of the extended $X_j$ are $(i-1/4,i,j),(k+1/4,i,j)$, and of $Y_j$ are $(k,k+1/4,j),(k,i-1/4,j)$. Each former intended contact persists, and previously nonintersecting pairs remain at distance at least $1/2$ by the Hausdorff distance bound $1/4$ for each extension. For every endpoint of a designated segment, the distance to every other designated segment is at least $1/4$: formerly disjoint pairs have gap at least $1/2$; at a vertical--connector contact the connector endpoint moves perpendicularly $1/4$ from the vertical, while the vertical endpoints have height $0$ or $m+1$ and thus lie at least $1$ from the connector; at the connector bend both extended endpoints lie at least $1/4$ from the other's supporting line. Other endpoints of these intersecting pairs lie no closer.
+
+Moreover every designated supporting line contains exactly its own two designated endpoints. Vertical lines have $x=y=i$ and connector endpoints have one noninteger horizontal coordinate. Connectors at distinct heights lie in disjoint horizontal planes. At the same height the $X$ line has $y=i$, neither $Y$ endpoint has this coordinate, and the $Y$ line has $x=k$, neither $X$ endpoint has this coordinate. Vertical endpoints have different heights from connector lines.
+
+Scale the whole construction by $100\epsilon$. All undesired designated pairs now have distance at least $50\epsilon$ and intended conflicts still meet. Designated endpoints, called ports, are at least $25\epsilon$ from every other designated segment and from every other port. Each own segment has length at least $100\epsilon$. Relative to a port and its desired direction, any wrong ray toward another designated port has transverse unit-direction magnitude at least
+\[
+ \lambda=\frac1{8(n+m+2)}.
+\]
+Indeed before scaling, endpoint differences have coordinates in $(1/4)\mathbb Z$, each absolute coordinate less than $n+m+2$, so the difference vector has length less than $2(n+m+2)$ and a nonzero transverse component of magnitude at least $1/4$.
+
+\subsection{Blocker construction}
+Use local signed-coordinate axes at each port with the desired edge along the positive $z$ axis. Divide local distances by $\epsilon$ in this description. Set $\delta=\lambda/100$, $\eta=\lambda/1000$, $r=1+\delta$ and $h=1/4$. Place centers
+\[
+ (r,0,h),\quad(-r,0,h),\quad(0,r,h),\quad(0,-r,h),\quad(0,0,-r).
+\]
+For each center $p$ add two blocker vertices $p\pm\eta e_z$, whose connecting edge is its blocker-pair edge. Each center is at distance at least $r$ from the intended positive ray. Thus each entire local blocker edge is at distance at least $r-\eta>1$ from the desired segment. Center separations are at least $\sqrt2\,r$; blocker edges are pairwise separated by at least $\sqrt2-2\eta>1$. Every blocker point is within distance $2$ from the port. Restoring units, blockers at different ports are at least $21\epsilon$ apart and every blocker edge lies more than $\epsilon$ from every designated segment not its own, since other segments have port distance at least $25\epsilon$. All $B=10(n+2m)$ blocker-pair edges are therefore mutually clearance-feasible, and simultaneously feasible with every feasible designated-edge subset.
+
+\begin{lemma}\label{lem:block}
+Every wrong segment between two ports (not a designated edge) passes at distance less than $\epsilon$ from both vertices of some blocker pair at each of its endpoints.
+\end{lemma}
+\begin{proof}
+Work at one endpoint in normalized coordinates. The wrong segment has length at least $25$ and unit direction $u$ with $t=u_z$ and transverse magnitude $w=\sqrt{1-t^2}\ge\lambda$. If $t\le-1/2$, the backside center has projection $-rt\ge r/2>0$ along the ray, at most $r<2$ and thus within the finite segment. Its distance to that ray is at most $r\sqrt3/2<0.89$. Perturbing by $\eta$ leaves both blocker endpoints at distance less than one.
+
+For $-1/2<t<1$, choose the ring center $p$ whose horizontal dot product with $u$ is maximal. It satisfies $p\cdot u\ge rw/\sqrt2+ht$. Now $(1-t)/w=\sqrt{(1-t)/(1+t)}\le\sqrt3$ and $1/\sqrt2-\sqrt3/4>1/4$, so $p\cdot u\ge h+w/4>0$. The projection is at most $\|p\|<2$, hence lies on the finite segment. Its squared distance from the segment is at most
+\[
+ r^2+h^2-(h+w/4)^2
+ \le 1+3\delta-w/8
+ \le 1-\lambda/16.
+\]
+The last inequality uses $w\ge\lambda$ and $1/8-3/100>1/16$. Thus its distance is at most $1-\lambda/32$, and each blocker endpoint remains at distance at most $1-\lambda/32+\eta<1$. Restoring clearance units proves the assertion. The other endpoint is symmetric.
+\end{proof}
+
+\subsection{Exact objective accounting and reduction}
+Use all ports and blocker vertices as the vertex set, taking the complete graph or the complete bipartite graph formed by assigning opposite colors to the endpoints of every designated edge and opposite colors to the two vertices of each blocker pair. Both parts have equal cardinality and all designated and blocker-pair edges are available. All other edges permitted by the graph class are present.
+
+The lower bound $\operatorname{OPT}(J)\ge B+\alpha(H)$ follows by taking all blocker-pair edges and an independent set of designated segments. For the upper bound, partition an arbitrary clearance-feasible solution into $K$ correct designated-only edges, $W$ wrong port-to-port edges, and $Z$ edges incident with at least one blocker vertex. At most one selected edge can touch either vertex of a given blocker pair: the pair's vertices have distance $2\eta\epsilon<\epsilon$, regardless of which edges are selected. For each wrong edge choose one endpoint by a deterministic label rule, and at that port choose the blocked pair from Lemma~\ref{lem:block}. Selected wrong edges have disjoint endpoints, so the chosen ports and hence blocked pairs are distinct. Neither vertex of any such pair can be incident to any selected edge, since its distance from the wrong segment is strictly less than clearance. The $Z$ blocker-touching edges each use at least one of the other $B-W$ pairs, and no pair can serve two such edges. Consequently $Z\le B-W$, whereas the correct designated edges form an independent set of $H$. Therefore
+\[
+ |I|=K+W+Z\le B+K\le B+\alpha(H),
+ \qquad \operatorname{OPT}(J)=B+m+\alpha(G).
+\]
+This requires no blocker-pair edge to be selected in the upper bound. Moreover the extracted correct edges have $K\ge|I|-B$. The extractor in Section 3 gives an independent set $S'$ in $G$ with $|S'|\ge K-m\ge|I|-B-m$. Thus
+\[
+ \alpha(G)-|S'|\le\operatorname{OPT}(J)-|I|.
+\]
+For cubic $G$, $m=3n/2$, $\alpha(G)\ge n/4$ and $B=40n$. Hence $\operatorname{OPT}(J)\le167\alpha(G)$, giving an L-reduction with constants 167 and 1. The preceding PTAS and QPTAS consequences apply with 167 in place of 7.
+
+\subsection{Optional removal of all accidental incidences}
+All needed inequalities have strict margin. Move each vertex by Euclidean distance less than $a=\epsilon\lambda/100000$. Its incident segments have Hausdorff displacement less than $a$, and each segment--segment, endpoint--segment or endpoint--endpoint distance changes by less than $2a$. Before perturbation the undesired designated pairs were at least $50\epsilon$ apart; desired pairs met. The smallest possible distance of a blocker edge from its own designated segment was at least $\epsilon(r-\eta)=\epsilon(1+9\lambda/1000)$; different blocker pairs had gap greater than $\epsilon/5$ above clearance. Within-pair endpoint distances are $2\eta\epsilon$, larger than $2a$ and less than $\epsilon/2$. The wrong-edge blocking distances are at most $\epsilon(1-\lambda/32+\eta)$, including the backside case. Every relevant implication is therefore preserved after movement. The old choices of blocked pairs continue to work. All vertices stay distinct.
+
+A polynomial-time rational perturbation in general position exists constructively. Process vertices one by one. In a small rational cube of side $a/2$ centered at the old vertex, use a Cartesian grid with $Q$ levels per dimension, where $Q$ is one more than the number of forbidden planes. For each pair of already chosen vertices forbid one rational plane containing their line, and for each triple forbid their spanned plane (noncollinear inductively). At most $O((n+m)^3)$ planes occur. Each proper affine plane contains at most $Q^2$ grid points, since fixing two appropriate coordinates determines the third. Thus the grid has a point outside all forbidden planes, found by polynomial enumeration. All chosen vertices remain distinct by separation, and satisfy no three collinear, no four coplanar. This forbids any unrelated vertex on an edge and any crossing of edges with disjoint endpoints. The perturbation has polynomial bit complexity. For $d>3$, append zeros. The original disjoint axis-parallel graph in Theorem~\ref{thm:main} does not need perturbation, and its stronger geometric restriction remains distinct.
+
+\section{Scope and implications}
+All five unbounded-length higher-dimensional graph classes in the source Table 1 thus receive negative PTAS/QPTAS answers under the corresponding standard complexity assumptions: general, bipartite, complete, complete bipartite and balanced complete bipartite. The general version is NP-hard even on a geometrically disjoint axis-parallel matching. Complete-graph hardness instead uses constant-size positive-clearance angular blockers with an exact objective-accounting lemma. Neither result contradicts the short-edge PTAS: the maximum length relative to clearance is unbounded. No planar PTAS claim is made. The classical line-intersection mechanism is attributed to \cite{CC}; the new transfers are to disjoint finite segments with positive clearance and to maximum-cardinality complete-graph problems.
+
+\paragraph{Verification and disclosure.} This manuscript was developed with substantial AI assistance and internally audited by independent mathematical checking. It has not undergone external peer review. An exact rational implementation checks finite representative realizations; the analytical inequalities establish the general result, independently of tests.
+
+\begin{thebibliography}{9}
+\bibitem{HAA}
+D.~Hasi\'c, A.~Alihod\v zi\'c and D.~Hasanspahi\'c,
+\emph{Complexity of Clearance-Constrained Geometric Matching},
+arXiv:2612.40661v1 (2026).
+\href{https://arxiv.org/abs/2612.40661}{arXiv:2612.40661}.
+
+\bibitem{CC}
+M.~Chleb\'ik and J.~Chleb\'ikov\'a,
+\emph{The Complexity of Combinatorial Optimization Problems on $d$-Dimensional Boxes},
+SIAM Journal on Discrete Mathematics 21(1) (2007), 158--169.
+\href{https://doi.org/10.1137/050629276}{doi:10.1137/050629276}.
+
+\bibitem{AK}
+P.~Alimonti and V.~Kann,
+\emph{Some APX-completeness results for cubic graphs},
+Theoretical Computer Science 237 (2000), 123--134.
+\href{https://doi.org/10.1016/S0304-3975(98)00158-3}{doi:10.1016/S0304-3975(98)00158-3}.
+\end{thebibliography}
+\end{document}
+
+
