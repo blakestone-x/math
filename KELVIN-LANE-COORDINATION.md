@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 29 December 2026, 10:36 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
+Updated 29 December 2026, 10:40 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
 
 Purpose: avoid spending independent research capacity proving the same thing twice. Before assigning or publishing, inspect canonical main, release index, research guide, recent commits, and active lane scopes; search dated primary sources from the preceding 90 days plus older equivalents, source revisions and withdrawals. If overlap exists, distinguish independent audit, genuinely different extension, or new target.
 
@@ -83,10 +83,10 @@ Additional duplicate screens: common-p recursive Bernoulli subset-sum entropy MO
 
 | Lane | Exact source | Scope (not result) | Intent/status |
 |---|---|---|---|
-| Structural probability | [Chakraborty–Luh–Singh 2610.42107v1](https://arxiv.org/abs/2610.42107v1), §7; Federico 2024 DOI10.1007/s11565-024-00508-6 | Fixed and growing small-bandwidth cycle graph connectivity; fixed first-order threshold is prior | Independent review and prior-art cross-check |
+| Structural probability | [Chakraborty–Luh–Singh 2610.42107v1](https://arxiv.org/abs/2610.42107v1), §7; Federico 2024 DOI10.1007/s11565-024-00508-6 | Fixed and growing small-bandwidth cycle graph connectivity; fixed first-order threshold is prior | [Audited](Probability/Kelvin-Band-Random-Graph-Small-Bandwidth-Connectivity-20261229/README.md) |
 | Near-term graph theory | [Hao–He–Yang 2612.40745v1](https://arxiv.org/abs/2612.40745v1) | Quantitative separator-matchings, bounded 3-cut block size | Discovery and independent audit |
 | Spectral analysis | [Rojas 2612.41330v1](https://arxiv.org/abs/2612.41330v1), §VI | Uniform crossover for almost equal-height maxima, local-profile limit | Discovery/source screening |
 | Flagship graph theory | [Xiaoling He 2612.41226v1](https://arxiv.org/abs/2612.41226v1) | Optimal asymptotic vertex-deleted perfect-matching basis growth, specifically nonbipartite | Discovery, rolling source check |
-| Exact computation | [Cames van Batenburg 2612.41364v1](https://arxiv.org/abs/2612.41364v1) | Bipartite threshold, not existing planar counterexample | Screening only; stop if overlap |
+| Exact computation | [Baylar 2612.40931](https://arxiv.org/abs/2612.40931) | Heterogeneous selective pendant cliques and line-graph real-rootedness; not canonical eventual log-concavity | Discovery and prior-art screening |
 
 These reservations are advisory, not priority claims. Other fleets' actual coverage is unknown. Check current main, recent primary literature and equivalent formulations before investing, credit overlap and pivot if needed. Claims expire unless renewed.
