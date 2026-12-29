@@ -1,0 +1,8 @@
+# Verification and scope
+
+Two independent mathematical reviews (prior-art and science lanes) passed the complete frozen 12,638-byte proof, including the sparse moment law, signed perturbation, positivity and exact support size, OR policy canonicalization, first-hit/completion identity, anchor exchange, threshold and polynomial certification. The science lane also performed an independent exact Fraction replay. The separate author-owned BigInt program here is a finite regression check, not the proof: all nonempty simple graphs on four vertices at r=2 and r=4, and the single nonempty graph on two vertices at r=6, test all permutations and all low-order joint-positive moments. Run `node verify.js`. Actual totals: 127 graphs, 330,120 orders, 7,372 moments. The proof is not formally verified in Lean.
+
+Source checked directly: arXiv:2612.41590v1, Dec 24, 2026, Sections 2, 3 and 5, Theorem 5 and Proposition 6. Prior arbitrary correlated OR evaluation: Kaplan–Kushilevitz–Mansour STOC 2005; Ghuge–Moondra–Singh arXiv:2604.02611. Exact MLVC NP-hardness is Farhadi–Gupta–Sun–Tetali–Wigal, Mathematical Programming 208 (2024), Theorem 9 and Corollary 4 (DOI 10.1007/s10107-023-02038-z). Source general one-block ECD hardness is credited, not claimed new.
+
+Focused priority search Dec 29: source exact ID absent from both own repositories and WRS (13,749 records), topical ancestor identification three unrelated WRS hits, historical / prior 24 months / 90 day indexed searches no equivalent fixed-k independence hardness. Source states code on request, no linked public supplemental repository observed. This is provisional, not exhaustive; no first general correlated testing claim.
+

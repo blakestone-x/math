@@ -1,0 +1,277 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\I}{\mathcal I}
+\title{Hardness of sequential ancestor identification\\under every fixed degree of independence}
+\author{Blake Stone research program\\ \small AI-assisted mathematical research}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $k\ge2$, exact expected-cost minimization in sequential
+ancestor identification is NP-hard even on depth-two directed acyclic graphs
+with a single uncertain ancestor, unit test costs, and identically distributed
+$k$-wise independent Bernoulli edge outcomes. The threshold problem is
+NP-complete on this explicitly represented subclass. Our reduction constructs
+a polynomial-size rational prior with all one-edge and zero-edge scenarios
+present. A signed Boolean-lattice perturbation preserves all joint moments
+through order $k$, while turning first-positive testing costs into a minimum
+latency vertex-cover objective. This separates fixed finite-order independence
+from the independent-edge policy construction of Lee, Jang and Runger.
+\end{abstract}
+
+\section{Setting and statement}
+Lee, Jang and Runger \cite{LJR} study unit-cost perfect tests of uncertain
+arcs in a known directed acyclic graph. A policy must identify the ancestor
+set of a designated target on every realization in the positive-probability
+support of the prior. Their Theorem 5 gives an optimal backward policy under
+mutually independent uncertain edges; Proposition 6 concerns the hardness
+of calculating expected cost even there. Their Section 5 motivates efficient
+policy construction with dependent blocks. General one-block equivalence
+class determination is already known to be hard in their Section 3.1.
+Correlated Boolean testing and its connection to minimum-sum covering also
+have substantial antecedents \cite{KKM, GMS, FLT}. We address the distinct
+question of what happens if all marginals of any prescribed fixed order
+remain independent.
+
+\begin{theorem}\label{thm:main}
+Fix an integer $k\ge2$. The following expected-cost decision problem is
+NP-complete. The DAG is simple, with a single source $s$, intermediate
+vertices $u_1,\dots,u_m$, and a target $d$. Its uncertain arcs are
+$s\to u_i$ and its known arcs are $u_i\to d$. The tests have unit cost.
+The joint prior is an explicit list of rational-probability realizations,
+including the empty realization and every singleton with positive mass.
+All uncertain-arc indicators are $k$-wise independent Bernoulli variables
+with common parameter $p=1/(2m)$. Given a rational threshold, decide
+whether a feasible policy has expected cost at most that threshold.
+The reduction uses $O_k(m^{r}+m^2)$ positive-probability scenarios, where
+$r=2\lceil k/2\rceil$. In particular, constructing an optimal policy
+with efficiently evaluable next actions is NP-hard.
+\end{theorem}
+The exponent is fixed when $k$ is fixed. We do not claim hardness for
+an arbitrary growing independence order, nor an approximation gap or a
+general succinct-prior certification theorem.
+
+\section{Sparse priors matching the low-order moments}
+Let $G=(V,E)$ be a simple graph, $n=|V|\ge2$, $M=|E|\ge1$.
+The minimum latency vertex-cover problem (MLVC) minimizes
+\[
+ L(G)=\min_{\sigma:V\overset{\sim}{\longrightarrow}[n]}
+            \sum_{\{u,v\}\in E}\max\{\sigma(u),\sigma(v)\}.
+\]
+Its threshold problem is NP-complete by Farhadi et al.\ \cite{FGSTW},
+Theorem 9 and Corollary 4, together with the immediate permutation
+certificate. Cases with $n<2$ or $M=0$ have no effect on hardness
+because their objective is zero.
+
+Fix the even integer $r=2\lceil k/2\rceil$ and set $h=r+1$.
+Introduce a disjoint anchor set $A$ of $r-1$ labels and define
+$\I=V\cup A$, $m=n+r-1\ge h$. Each edge $e=\{u,v\}$ defines a distinct
+$h$-element set $H_e=A\cup\{u,v\}$.
+A possible realization is identified with the subset $S\subseteq\I$ of
+present uncertain arcs. Put $p=1/(2m)$.
+
+\begin{lemma}\label{lem:baseline}
+There is an exchangeable probability law $w_0$ on subsets of $\I$,
+supported on all subsets of size at most $r$, with
+\[
+ \sum_{S\supseteq U}w_0(S)=p^{|U|}\qquad(|U|\le r).
+\]
+Furthermore $w_0(S)\ge p^r/2$ whenever $|S|\le r$.
+\end{lemma}
+\begin{proof}
+Define $w_0(S)=0$ if $|S|>r$ and otherwise
+\begin{align*}
+w_0(S)&=\sum_{\substack{T\supseteq S\\|T|\le r}}
+               (-1)^{|T|-|S|}p^{|T|}\\
+ &=p^{|S|}\sum_{j=0}^{r-|S|}(-1)^j
+                 {m-|S|\choose j}p^j.
+\end{align*}
+The positive magnitudes in the last alternating sum decrease with
+successive-term ratio at most $mp=1/2$. Pairing successive terms gives
+an inner sum between $1-(m-|S|)p\ge1/2$ and $1$, including the case of
+a single term. Hence the required positivity holds.
+Interchanging the finite sums gives, for $|U|\le r$,
+\[
+ \sum_{S\supseteq U}w_0(S)
+ =\sum_{\substack{T\supseteq U\\|T|\le r}}p^{|T|}
+   \underbrace{\sum_{U\subseteq S\subseteq T}(-1)^{|T|-|S|}}
+              _{\mathbf 1_{\{T=U\}}}
+ =p^{|U|}.
+\]
+Taking $U=\varnothing$ proves normalization, and the formula depends
+only on cardinality.
+\end{proof}
+
+For each $h$-element $H\subseteq\I$ define a signed function
+\[
+ D_H(S)=\begin{cases}(-1)^{h-|S|},&S\subseteq H,\\0,&\text{otherwise}.\end{cases}
+\]
+The desired prior is
+\begin{equation}\label{eq:prior}
+ \theta=\frac{p^r}{4(M+1)},\qquad
+ w(S)=w_0(S)+\theta\sum_{e\in E}D_{H_e}(S).
+\end{equation}
+
+\begin{lemma}\label{lem:prior}
+The law $w$ in \eqref{eq:prior} is a probability law with $r$-wise
+independent $\mathrm{Bernoulli}(p)$ indicators. Its positive support
+consists precisely of all sets of size at most $r$ and the $M$ sets
+$H_e$. It has an exact rational representation constructible in
+polynomial time for fixed $r$.
+\end{lemma}
+\begin{proof}
+For $|S|\le r$, the total negative contribution has magnitude
+at most $M\theta<p^r/4$, giving $w(S)>p^r/4$. At size $h$ exactly
+the sets $H_e$ have positive mass $\theta$; all other larger sets
+have mass zero. If $|U|\le r$, the sum $\sum_{S\supseteq U}D_H(S)$
+vanishes: when $U\not\subseteq H$ it is empty, and otherwise it is
+$(1-1)^{h-|U|}=0$. Consequently
+$\sum_{S\supseteq U}w(S)=p^{|U|}$. Taking $U=\varnothing$ proves
+normalization. For disjoint $P,Z$ with $|P|+|Z|\le r$, inclusion-exclusion
+now yields
+\[
+ \Pr(P\subseteq S,\ S\cap Z=\varnothing)
+ =\sum_{W\subseteq Z}(-1)^{|W|}p^{|P|+|W|}
+ =p^{|P|}(1-p)^{|Z|}.
+\]
+This is exactly $r$-wise independence, including assignments with zeros.
+The number of positive scenarios is $\sum_{j=0}^{r}{m\choose j}+M$.
+All weights have a common denominator dividing
+$4(M+1)(2m)^r$. The displayed sums can therefore be computed and
+the support explicitly listed in polynomial time and bit complexity
+for fixed $r$.
+\end{proof}
+
+\section{Exact testing costs and reduction}
+Use the graph from Theorem~\ref{thm:main}, with uncertain indices in $\I$,
+and prior $w$. The intermediates are always ancestors of $d$ while $s$
+is an ancestor if and only if at least one uncertain arc is present.
+Whether $d$ itself is included in the convention for ancestor sets is
+irrelevant.
+
+Every all-negative transcript on a proper subset $J\subsetneq\I$ remains
+consistent with the empty scenario and the singleton $\{i\}$ for any
+$i\notin J$. Both have positive prior mass and different ancestor sets.
+Thus testing cannot stop on this transcript. After the first positive
+outcome there is no further information required. Removing redundant
+tests and stopping immediately after a positive yields an optimal policy
+which follows a permutation until first positive or exhaustion.
+Conversely every such permutation defines a feasible policy. Randomization
+cannot improve the optimum: condition on the internal seed to obtain
+deterministic policies; finiteness of the support allows a common
+measure-one set of feasible seeds even if correctness was specified
+almost surely on each scenario.
+
+For $\pi:\I\overset{\sim}{\to}[m]$, write
+\[
+ c_\pi(S)=
+ \begin{cases}\min_{i\in S}\pi(i),&S\ne\varnothing,\\
+ m,&S=\varnothing.
+ \end{cases}
+\]
+The baseline expectation $B=\sum_S w_0(S)c_\pi(S)$ is independent of
+$\pi$ by exchangeability. It is computed in polynomial time using
+any fixed permutation and denominator dividing $(2m)^r$.
+
+\begin{lemma}\label{lem:cost}
+Under the prior $w$, the expected cost of $\pi$ equals
+\[
+ C(\pi)=B+\theta\left[\sum_{e\in E}\max_{i\in H_e}\pi(i)-Mm\right].
+\]
+\end{lemma}
+\begin{proof}
+For a nonempty set $H$ of odd cardinality $h$, we have
+$D_H(S)=(-1)^{|S|+1}$ for $S\subseteq H$.
+For $t\in[m]$, let $J_t=\{i\in H:\pi(i)\ge t\}$. Use
+$\min_{i\in S}\pi(i)=\sum_{t=1}^m\mathbf1_{\{S\subseteq J_t\}}$ for
+nonempty $S\subseteq H$ and interchange sums:
+\[
+ \sum_{\varnothing\ne S\subseteq H}
+    (-1)^{|S|+1}\min_{i\in S}\pi(i)
+ =\sum_{t=1}^m\mathbf1_{\{J_t\ne\varnothing\}}
+ =\max_{i\in H}\pi(i).
+\]
+The empty scenario contributes $D_H(\varnothing)c_\pi(\varnothing)=-m$.
+Substitute this identity into \eqref{eq:prior}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+All $H_e$ contain the anchor set $A$. Whenever an anchor follows
+a nonanchor immediately, interchange their positions. For a particular
+$H_e$ containing that nonanchor, both interchanged positions belong to
+$H_e$ and its maximum rank is unchanged. For every other $H_e$,
+only its anchor moves earlier, so the maximum cannot increase.
+Repeated adjacent interchanges put all anchors first without ever
+increasing the objective. With anchors first, the relative order
+$\sigma$ on $V$ has ranks shifted by $r-1$, so
+$\max_{i\in H_e}\pi(i)=r-1+\max\{\sigma(u),\sigma(v)\}$ for
+$e=\{u,v\}$. Every $\sigma$ is obtainable in this way.
+Using $m=n+r-1$, Lemma~\ref{lem:cost} gives the exact optimal cost
+\begin{equation}\label{eq:opt}
+ \min_\pi C(\pi)=B+\theta[L(G)-Mn].
+\end{equation}
+An MLVC threshold $K$ is thus transformed to the rational threshold
+$B+\theta(K-Mn)$. Since $\theta>0$, the answer is preserved in both
+directions. Lemmas~\ref{lem:baseline}--\ref{lem:prior} prove the
+promises and polynomial bit complexity. For the restricted decision
+problem, a permutation certificate is verified by exactly summing
+costs over the stated support and comparing to the rational threshold.
+If the promises are made part of the language rather than supplied
+with the instance, the graph, support, probability positivity,
+normalization and all moments of order at most fixed $k$ can be checked
+in polynomial time. The moment criterion above verifies independence.
+This proves NP-completeness.
+
+An optimal policy with efficiently evaluable next actions gives an
+optimal permutation by following its all-negative transcript, dropping
+redundant queries. Moving the anchors before the other labels as above
+preserves optimality and produces an optimal MLVC order. This verifies
+policy-construction hardness rather than only hardness of numerical
+evaluation.
+\end{proof}
+
+\section{Scope and reproducibility}
+The proof distinguishes full independence from any prescribed fixed
+order of independence, even for a single uncertain ancestor and
+a sparse prior. The signed perturbation is small: the theorem gives
+no constant-factor approximation barrier. The marginal $p$ varies with
+$m$, and explicit support is essential to the stated input model.
+Earlier arbitrary-correlated Boolean evaluation and minimum-sum
+covering results \cite{KKM,GMS,FLT} are not novelty claims of this note.
+The present hardness is exact, and does not purport to contradict
+the mutually independent optimal construction in \cite{LJR}.
+A supplementary integer-arithmetic checker exhausts 127 nonempty
+simple-graph instances, spanning $r=2,4,6$, and compares every testing
+permutation to the cost formula and the anchor-minimum identity.
+The analytic argument above does not depend on the checker.
+
+\paragraph{Research disclosure.}
+This manuscript was generated and independently checked using AI
+in Blake Stone's open mathematical research program. The proof is
+presented for scrutiny; neither external peer review nor a complete
+formal proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{LJR} J. Lee, K. Jang, G. Runger,
+Optimal Sequential Edge Testing for Ancestor Identification in
+Uncertain Directed Acyclic Graphs, arXiv:2612.41590v1 (2026).
+\url{https://arxiv.org/abs/2612.41590v1}.
+\bibitem{FGSTW} M. Farhadi, S. Gupta, S. Sun, P. Tetali, M. C. Wigal,
+Hardness and approximation of submodular minimum linear ordering
+problems, \emph{Mathematical Programming} 208 (2024).
+\href{https://doi.org/10.1007/s10107-023-02038-z}{doi:10.1007/s10107-023-02038-z}.
+\bibitem{KKM} H. Kaplan, E. Kushilevitz, Y. Mansour,
+Learning with attribute costs, STOC (2005).
+\bibitem{GMS} R. Ghuge, J. Moondra, M. Singh,
+Stochastic Function Certification with Correlations, arXiv:2604.02611
+(2026). \url{https://arxiv.org/abs/2604.02611}.
+\bibitem{FLT} U. Feige, L. Lov\'asz, P. Tetali,
+Approximating min sum set cover, \emph{Algorithmica} 40 (2004), 219--234.
+\end{thebibliography}
+\end{document}
+

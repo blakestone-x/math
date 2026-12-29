@@ -10,3 +10,5 @@ The proof addresses the fixed mode-size gap of Truong–Skau–Chinomona arXiv:2
 
 
 - [Lean core](lean/README.md): 12 actual declarations for arbitrary interleaving, rank loss, and binary weight obstruction; separately imported and checked. The full complexity reduction remains audited prose.
+
+- [Lean exact tensor rank scaling supplement](lean-tensor-scaling/README.md): ten additional checked declarations, full-block rank and per-group deficit; trace/code and cost complexity remain prose.
