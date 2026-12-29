@@ -1,0 +1,7 @@
+# Audit and priority — 2026-12-29
+
+Two independent hard mathematical audits verified projector derivatives, uniform complex polydisc Cauchy Hessian margin, real analytic strong convexity, finite rational relation obstructions for unit and distinct distances, separating linear-functional interpolation and Vandermonde full rank on projective points, Sard projection and genuinely analytic density, compact exact real quantified avoidance tests and robust margins, nesting, deterministic rational enumeration and computability, and consequences of source sparsity including prior bounds and colorings. No efficient computation or computable coloring claim.
+
+Primary ABS arXiv:2302.09058v2 Lemmas4.2/5.2 and §8 prior generic bounds and efficient explicit question. Greilhuber–Schildkraut–Tidor arXiv:2410.07557v2 prior universal lower; Alon–Bucić–Davies arXiv:2609.36220v1 §2 Prop5 and Thm1 stronger unit χ≤2d for sparsity, and their Thm2 open-set lower distinct (not every typical exact); Chilakamarri planar lower. Source-linked current papers and supplemental repository search revealed no mathematical issues repository for ABS/MacArthur; direct WRS/90-day/historical queries no equivalent constructive all-d analytic simultaneous selection. Priority provisional. Six pages, two clean TeX passes and all visual pages checked. Source hashes:
+aa6d9458c2ce40b38a69e25a984ef5c49c4c7b3d7cee574ffbb8a7cb4b1123e1  manuscript.tex
+8fc6ee42dd8710d30e1d960370e0ec2739e1c1a3298cc4f04a14b4c4cdfa302a  manuscript.pdf

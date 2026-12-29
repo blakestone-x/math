@@ -1,0 +1,7 @@
+# Computable real-analytic norms simultaneously achieving typical distance properties in every dimension
+
+[Six-page manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md).
+
+For each fixed dimension d≥2 a deterministic terminating construction specifies a real-analytic strongly convex norm simultaneously satisfying the Alon–Bucić–Sauermann typical distinct-distance and unit-distance bounds: at least n−O_d(n^(3/4)) distinct distances in every n-point set, and at most (d/2)n log₂n unit distances. The latter leading coefficient is asymptotically sharp by the universal Greilhuber–Schildkraut–Tidor lower bound. The same selected norm has unit-distance chromatic number at most 2d (Alon–Bucić–Davies prior implication), odd-distance chromatic number at most 2^d, and in the plane both numbers equal four. In the plane the norm also inherits at most 4n−4 unit pairs in strictly convex position. No algorithmic coloring is asserted.
+
+Generic norm properties and lower bounds are prior; the distinct contribution is simultaneous **computable selection** within a stronger analytic neighborhood, through a projector-based transversality argument and exact nested quantifier-elimination procedure. This generalizes the [planar computable analytic norm](../MacArthur-Sheffer-Computable-Analytic-Norm-Near-Linear-Distinct-Distances-20261229/README.md). It does not solve the earlier efficient-explicit question or give a finite familiar formula. Two independent internal mathematical audits; priority provisional.

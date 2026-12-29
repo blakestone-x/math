@@ -1,0 +1,164 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\title{Computable analytic norms attaining simultaneous\\unit-distance, distinct-distance and odd-coloring bounds}
+\author{Blake Stone\\\small Independent research, with substantial OpenAI AI assistance}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Alon, Buci\'c and Sauermann established sharp generic bounds for unit distances and near-linear distinct distances in normed spaces, together with chromatic bounds, and asked for explicit norms with these properties. We construct one specific computable, strongly convex norm in each dimension $d\ge2$, real analytic away from the origin, simultaneously attaining their unit-distance upper bound, near-linear distinct-distance bound and odd-distance chromatic upper bound. The construction is uniform in dimension and uses polynomial perturbations on the variety of rank-one projectors, finite-dimensional transversality, and a terminating real-algebraic nested-ball selection algorithm. It is explicit in the sense of computable approximation, not efficient evaluation or a finite elementary expression.
+\end{abstract}
+
+\section{Statement and prior scope}
+Let $U_N(n)$ and $D_N(n)$ denote the maximum number of unordered unit-distance pairs and the minimum number of positive distinct distances, respectively, among $n$ distinct points in a normed space $(\mathbb R^d,N)$. The odd-distance graph joins points at positive odd-integer distances. Alon, Buci\'c and Sauermann (ABS)~\cite[Theorems 1.1, 1.3, 1.4 and 6.1]{abs} established these bounds for Baire-typical norms. Their Section 8 explicitly asks for norms of these types with efficient evaluation as a natural meaning of explicitness, and states the generic distinct-distance estimate $n-O(dn^{3/4})$. Our result establishes a weaker, computable form of simultaneous explicitness, not the efficient-evaluation question. It extends the planar analytic distinct-distance construction~\cite{planar}, motivated by MacArthur and Sheffer~\cite{ms}, to all dimensions and several simultaneous properties.
+
+\begin{theorem}
+For every integer $d\ge2$ there is a specific norm $N_d$, uniformly computable in $d$ and approximation precision, real analytic off the origin, with squared norm Hessian uniformly positive definite there, such that:
+\begin{enumerate}
+\item $U_{N_d}(n)\le(d/2)n\log_2n$ for every $n\ge1$. In consequence, $U_{N_d}(n)=(d/2+o(1))n\log_2n$.
+\item $D_{N_d}(n)\ge n-2(100000d^5)^{1/4}n^{3/4}$ for all sufficiently large $n$, while $D_{N_d}(n)\le n-1$.
+\item The odd-distance graph has chromatic number at most $2^d$; the unit-distance graph has chromatic number at most $2d$ by the subsequent theorem of Alon, Buci\'c and Davies~\cite{abd}. For $d=2$ both have chromatic number exactly four, and any $n$ planar points in strictly convex position determine at most $4n-4$ unit distances.
+\item More precisely, the $\Q$-linear span of any $\ell$ unit vectors in pairwise distinct real line directions contains at most $d\ell$ distinct projective unit directions.
+\end{enumerate}
+The construction may start arbitrarily close to the Euclidean norm in the analytic polydisc topology defined below, in which these simultaneous properties are also residual within the open neighborhood.
+\end{theorem}
+
+The sharp unit-distance asymptotic combines the upper bound with the universal lower bound of Greilhuber, Schildkraut and Tidor~\cite{gst}. All combinatorial and chromatic bounds follow from the cited ABS rational-span theory and the later unit-coloring theorem of Alon, Buci\'c and Davies~\cite{abd}; the new scope is a specified computable analytic norm simultaneously realizing them. No algorithmic coloring, efficient approximation, or precise chromatic value in dimensions above two is asserted.
+
+\section{Analytic neighborhood via projectors}
+Put $s=d^2$ and identify a $d\times d$ matrix with a vector of $s$ coordinates. For $v\ne0$ let
+\[
+ P(v)=\frac{vv^\top}{|v|_2^2}.
+\]
+Its entries are in $[-1,1]$, and two such projectors agree precisely when the vectors lie on the same real line. Let $\mathcal A$ be the closed complex polydisc $|z_{ab}|\le2$. We work in the real Banach space of functions continuous on $\mathcal A$, holomorphic in its interior and real on the real cube $[-2,2]^s$, with the uniform norm. Start in the closed ball $\|h-1\|_{\mathcal A}\le\varepsilon_d$, where $\varepsilon_d=1/(1000d^4)$. Define
+\[
+ F_h(v)=|v|_2^2h(P(v)),\quad N_h(v)=\sqrt{F_h(v)}\quad(v\ne0),
+ \qquad F_h(0)=N_h(0)=0.
+\]
+Positivity, symmetry, homogeneity and analyticity off zero are immediate. We verify strong convexity throughout this closed ball.
+
+At $|x|_2=1$ along $x+tu$, write $a=x\cdot u$, $b=|u|_2^2$. Differentiation gives
+\begin{align*}
+ P'&=xu^\top+ux^\top-2a xx^\top,\\
+ P''&=2uu^\top-4a(xu^\top+ux^\top)+(8a^2-2b)xx^\top .
+\end{align*}
+Every coordinate has derivative bounded by $4|u|_2$ and second derivative by $20b$. Complex polydiscs of radius $1/2$ at real projectors are inside the interior of $\mathcal A$. The multivariate Cauchy inequalities for $h-1$ give first and second partial derivatives bounded by $2\varepsilon_d$ and $8\varepsilon_d$, respectively. Thus for $H(t)=h(P(x+tu))$,
+\[
+ |H'(0)|\le8d^2\varepsilon_d |u|_2,\qquad
+ |H''(0)|\le168d^4\varepsilon_d b .
+\]
+Since $F_h(x+tu)=(1+2at+bt^2)H(t)$, it follows that
+\[
+ \left|\frac{d^2}{dt^2}F_h(x+tu)\bigg|_{t=0}-2b\right|
+ \le202d^4\varepsilon_d b=0.202b.
+\]
+Degree-two homogeneity transfers the Hessian estimate to every nonzero point. Convexity on segments avoiding the origin follows, while on a line through the origin the restriction is a positive multiple of the coordinate squared. Hence $F_h$ is convex and the gauge of its symmetric convex unit sublevel is exactly $N_h$. Its Hessian satisfies $D^2 F_h\succeq 1.798I$ off zero. This proves the claimed strong convexity, including strict convexity and positive curvature of the regular planar unit curve. A smaller rational initial radius may be used.
+
+\section{The two ABS relation obstructions}
+We use two finite obstructions already central to ABS.
+
+\paragraph{Unit type.}
+The failure of rational-span sparsity means that for some $\ell\ge1$, $r=d\ell+1$ projectively distinct unit vectors lie in the rational span of $\ell$ unit vectors $w_i$, which can be chosen as the first $\ell$ among those $r$ vectors. Thus for a rational $r\times\ell$ matrix $B$ with first $\ell$ rows the identity,
+\[
+ u_a=\sum_i B_{ai}w_i,\qquad N(u_a)=1\quad(1\le a\le r).
+\]
+Excluding all such relations is exactly item 4.
+
+\paragraph{Distinct-distance type.}
+For $j\ge2$ put $\mu=1/j$, $n_j=100000d^5j^4$. Fix $n\ge n_j$ and put $b=\lfloor(1-\mu)n\rfloor$, $m=\lceil(1-\mu)n\rceil$. If $n$ distinct points yield at most $b$ distances, they are not collinear since $n>j$. Choose unit vectors in all pairwise real line directions, at most $\binom n2$ vectors. Their difference vectors are multiples over the field generated by the distance values. By ABS~\cite[Lemmas 4.2 and 5.2]{abs}, for some $\ell$ and $r=d\ell+m+1\le\binom n2$ there are $r$ projectively distinct unit vectors of the form
+\begin{equation}
+ u_a=\sum_i B_{ai}(\xi)w_i,\qquad N(u_a)=1,
+ \label{distrel}
+\end{equation}
+where the $\ell$ generators can be included among the chosen $r$ vectors, $\xi$ is a list of $m$ distance values padded if necessary, and $B$ is a matrix of rational functions with rational coefficients, all denominators nonzero at $\xi$. Algebraic dependence of the values causes no difficulty because every coefficient in the generated field can be represented by such a rational expression at the actual values.
+
+For completeness the uniform threshold $n_j$ follows from the inequalities in ABS's proof of Lemma 4.2. Their Claim 2 uses $n-1\ge (2\mu/3)n+\lceil(1-\mu)n\rceil+1$, for which $n\ge9/\mu$ suffices. Then the representative count $h=|H_r|>\mu n/(3d)$ satisfies $h\ge432d^3/\mu^3$, which absorbs the term $n(3d/\mu)\le(3d/\mu)^2h\le(\mu/(48d))h^2$. The final inequality in their proof is $\mu h^2/(48d^2)\le e(G)\le(h/2)\log_2h$, impossible because our threshold gives $h\ge16$ and $\sqrt h>24d^2/\mu$, so $\log_2h\le\sqrt h$. In particular $n_j>j$. We have simply extracted an explicit, deliberately loose bound from their argument.
+
+\section{Analytic perturbations avoid every finite obstruction}
+Fix $h_0$ in the open initial ball. For a relation of unit type choose $L=r-1$; for the distinct-distance type with fixed $n,j$, choose $L=\binom n2-1$, which works for every possible $r$. Perturb by
+\[
+ h_p(z)=h_0(z)+\sum_{|\alpha|\le L}p_\alpha z^\alpha ,
+\]
+with real coefficients, a real parameter vector of dimension $M$ equal to the number of monomials. Arbitrarily small $p$ keep $h_p$ in any given open neighborhood of $h_0$.
+
+Fix a relation matrix $B$ for either type, with the convention $m=0$ for unit type. Let $(w,\xi)$ range over $\mathbb R^{d\ell+m}$, on the open locus of nonzero denominators and computed $u_a=\sum_i B_{ai}(\xi)w_i$ which are nonzero and pairwise projectively distinct. Their unit equations are
+\[
+ \Phi_a(p,w,\xi)=|u_a|_2^2h_p(P(u_a))-1=0,\quad 1\le a\le r .
+\]
+The derivative in the $M$ coefficient variables has full row rank $r$. Indeed it is, up to nonzero row factors, evaluation of the monomials of degree at most $L$ at pairwise distinct real matrices $P(u_a)$. Choose a linear functional on matrix space taking distinct values at these finitely many points, by avoiding finitely many proper hyperplanes. Its powers of order $0,\ldots,r-1$ lie in the polynomial span and their evaluation matrix is an invertible Vandermonde.
+
+The solution locus is therefore either empty or a smooth submanifold of dimension $M+d\ell+m-r=M-1$. Its projection to coefficient space has measure zero by Sard's theorem (or by countably many locally Lipschitz manifold charts). No boundedness assumption on the free parameters or uniform separation of the projective directions is needed for this measure-zero conclusion. For one unit matrix, almost every sufficiently small perturbation avoids the relation. For the distinct-distance case there are only countably many rational-function matrices and finitely many $\ell$ for fixed $n$, so their exceptional sets still have null union. By~\eqref{distrel} such perturbations avoid all bad $n$-point configurations. This analytic perturbation proof replaces ABS's support-plane perturbation in the weaker Hausdorff topology.
+
+\section{Compact bad tests and effective selection}
+We now describe two countable families of compact-witness tests. All sets are considered relative to the initial closed analytic ball.
+
+\paragraph{Distance tests.}
+For every $j\ge2,n\ge n_j,k\ge1$, let $\mathcal D_{j,n,k}$ be the bad set admitting $n$ points in the Euclidean closed unit ball, first point zero, separations at least $1/k$, and at most $b=\lfloor(1-1/j)n\rfloor$ distance values. The witness domain is compact, and having at most $b$ distance values is a finite union of closed equality patterns. Uniform convergence of $h$ gives uniform convergence of $N_h$ on bounded vectors. Thus this bad set is relatively closed, and the preceding transversality proof shows that its complement is relatively open dense in the open initial ball.
+
+\paragraph{Rational-span tests.}
+For each $\ell$, rational unit matrix $B$ as above and $k\ge1$, let $\mathcal R_{\ell,B,k}$ be the bad set admitting $w_i$ of Euclidean lengths at most two with computed $u_a=\sum_iB_{ai}w_i$ satisfying
+\[
+ 1/2\le|u_a|_2\le2,\qquad
+ \|P(u_a)-P(u_c)\|_F\ge1/k\quad(a\ne c),\qquad N_h(u_a)=1.
+\]
+Here $\|\cdot\|_F$ is Frobenius norm. The domain in the $w_i$ variables given by the magnitude and separation constraints is compact, and unit equations closed. The complement is relatively open dense by the unit-type perturbation proof. Every forbidden unit relation is captured by a test, since unit vectors in the initial ball have Euclidean lengths in $[1/2,2]$ and finitely many distinct projectors have positive minimum separation. Avoiding all such tests is therefore equivalent to the required rational-span property.
+
+The Baire theorem gives a residual simultaneous complement in the open initial ball. More importantly, every rational polynomial center in the open ball admits arbitrarily small perturbations by rational polynomials avoiding any one prescribed test: use the analytic perturbation proof with real coefficients and then approximate them rationally, preserving open avoidance and nearness.
+
+\paragraph{Effective decisions.}
+Candidate centers are multivariate polynomials in the $s$ complex variables with real rational coefficients. Enumerate them together with positive radii $2^{-a}$, $a\ge1$, as follows: at level $H=1,2,\ldots$ take degrees $L\le H$, exponents $a\le H$, and all reduced rational coefficients $u/v$ with $|u|\le H$, $1\le v\le H$. Order each finite level lexicographically by degree, radius exponent and numerator/denominator sequence, using monomials sorted by total degree and lexicographic multi-index. Repetitions are allowed. Every pair occurs at a finite level. Enumerate the two test families by increasing finite binary encoding length and lexicographic order of the valid integer and rational data, so that every test occurs after finitely many stages.
+
+Real closed field quantifier elimination~\cite{tarski} decides the following finite sentences. First, strict ball nesting
+$\|h-h_{\rm old}\|_{\mathcal A}+\rho<\rho_{\rm old}$
+is checked by testing $\rho<\rho_{\rm old}$ and
+\[
+ |h(z)-h_{\rm old}(z)|^2<(\rho_{\rm old}-\rho)^2
+ \quad\text{for all }z\in\mathcal A.
+\]
+This is a real polynomial condition in real and imaginary coordinates; compactness converts strict pointwise into strict sup inequality. All subsequent balls lie in the initial ball.
+
+The graph of $N_h$ for a rational polynomial center is semialgebraic over $\Q$: use the rational projector formula for $v\ne0$, take the nonnegative square root of $|v|_2^2h(P(v))$, and set zero at $v=0$. Any $\widetilde h$ in a nested candidate ball satisfies
+\begin{equation}
+ |N_{\widetilde h}(v)-N_h(v)|\le\rho |v|_2,                  \label{margin}
+\end{equation}
+by the square-root difference formula: both squared angular values are at least $1-\varepsilon_d$, so their square-root sum exceeds one.
+
+For the current distance test, require that for every normalized separated configuration, and every assignment of its unordered pairs into $b$ classes, some two pair distances in the same class differ by more than $4\rho$ under $N_h$. There are finitely many assignments, so this is a finite first-order real sentence. By~\eqref{margin}, the entire ball avoids the test: each pair difference has Euclidean length at most two. Conversely if the center avoids the compact test, the minimum of the maximum within-class mismatch, over configurations and assignments, is strictly positive. Thus all sufficiently small radii pass. Empty witness domains cause no difficulty.
+
+For the current rational-span test require that for every $w$ in its compact domain, at least one $a$ has $|N_h(u_a)-1|>2\rho$. This is again a real-algebraic sentence, including the projector separation constraints whose denominators are positive on the magnitude-bounded domain. By~\eqref{margin} it suffices for whole-ball avoidance; if the center avoids the compact test, its minimum maximum mismatch is positive, so all sufficiently small radii pass.
+
+Thus no quantifier ranges over arbitrary analytic functions. Only rational polynomial center evaluations and compact finite-dimensional witness variables appear.
+
+\paragraph{Algorithm and termination.}
+Start at $h_0=1,\rho_0=\varepsilon_d$. At stage $i$ choose the first enumerated pair $(h_i,\rho_i)$ with $\rho_i\le2^{-i}$ passing strict nesting and the robust avoidance test for the $i$th bad set. Every stage terminates: the previous center has an arbitrarily small polynomial perturbation avoiding the test, still in the previous open ball; rational rounding preserves avoidance and nearness. A sufficiently small radius passes both exact decisions because of the positive nesting slack and compact witness margin. The enumeration eventually encounters such a pair.
+
+The nested centers converge uniformly on $\mathcal A$ to $h_*$ and $\|h_*-h_i\|_{\mathcal A}\le2^{-i}$. Completeness follows from the uniform-limit theorem for holomorphic functions and the closed circle-real symmetry condition (here real-cube symmetry). The limit is in every selected closed ball and hence avoids every test. It is real analytic and strongly convex by Section 2. The bound $|N_{h_*}(v)-N_{h_i}(v)|\le2^{-i}|v|_2$ and rational polynomial arithmetic with square roots prove computability, including uniformly on the unit sphere. Near zero use the uniform norm bound. The algorithm is uniform in integer $d\ge2$, with no practical time bound asserted.
+
+\section{Consequences}
+Distance-test avoidance gives $D_{N_d}(n)>\lfloor(1-1/j)n\rfloor$ for every $n\ge n_j$. Indeed translate and positively rescale any distinct finite configuration into the normalized disk with first point zero and with some separation at least $1/k$; this does not alter its count. Taking $j=\lfloor(n/(100000d^5))^{1/4}\rfloor$ for large $n$ gives the stated quantitative deficit. The upper $n-1$ comes from equally spaced collinear points.
+
+Rational-span avoidance implies item 4. If a configuration had more than $(d/2)n\log_2 n$ unit pairs, ABS's Lemma 4.1 applied to the distinct signed unit direction vectors and the difference graph would give a subset of $\ell$ generators spanning at least $d\ell+1$ unit directions. This contradicts item 4. Thus the exact all-$n$ upper bound holds. GST~\cite{gst} give the asymptotically matching lower bound in \emph{every} norm, establishing the asserted leading coefficient for the constructed norm.
+
+We recall the exact odd-coloring implication in ABS Section 6. In any finite subgraph of the odd-distance graph, choose signed unit vectors for its edge line directions. Each edge displacement is an odd integer multiple of such a vector. For every subset of these vectors, choose a rational basis: the rational-span property bounds its cardinality by $d$ times its rational rank. Edmonds' matroid partition theorem~\cite{edmonds} therefore partitions the direction vectors into $d$ rationally independent classes. Each corresponding edge subgraph is bipartite: an odd cycle would sum displacements to a rational relation, with an odd nonzero coefficient on at least one direction (some direction occurs an odd number of times). Combining $d$ binary colorings gives $2^d$ colors, and the de Bruijn--Erd\H{o}s compactness theorem extends this bound to the full odd graph. For the unit graph alone, Alon, Buci\'c and Davies~\cite[Section 2, Proposition 5]{abd} proved the stronger bound $2d$ using precisely the rational-span property in item 4. Thus their theorem applies to our selected norm; this is a consequence of prior work, not a new chromatic theorem. In dimension two, the classical universal lower bound of four for the unit-distance chromatic number (Chilakamarri~\cite[Thm.\ 3]{chila}; ABS Section 6) yields equality for both graphs. No computable coloring is asserted.
+
+For $n$ planar points in strictly convex position, take a maximal spanning forest of their unit-distance graph. The at most $n-1$ forest edge directions span over $\Q$ all other unit-edge displacements by telescoping forest paths. By item 4 there are at most $2(n-1)$ projectively distinct unit directions. A fixed unit direction occurs as displacement up to sign for at most two unordered pairs in strictly convex position, as used in the ABS Section 8 argument. Thus there are at most $4n-4$ unit pairs. This last bound is planar only and is precisely their rational-span consequence.
+
+\section{Scope}
+The theorem constructs a specific computable analytic norm simultaneously satisfying the generic properties proved by ABS, and the matching unit-distance lower bound of GST. The ABS Section 8 question about efficient explicit evaluation remains unresolved. The present contribution is analytic local avoidance and an effective approximation algorithm, not a new generic asymptotic bound, a closed elementary norm, or an algorithmic coloring theorem. It extends the earlier planar analytic construction~\cite{planar} by using projectors and simultaneous compact tests; all generic combinatorial bounds and universal lower bounds are prior.
+
+\begin{thebibliography}{9}
+\bibitem{abs} N. Alon, M. Buci\'c and L. Sauermann, \emph{Unit and distinct distances in typical norms}, arXiv:2302.09058v2.
+\bibitem{abd} N. Alon, M. Buci\'c and J. Davies, \emph{Hadwiger--Nelson Problem for Typical Norms}, arXiv:2609.36220v1.
+\bibitem{gst} J. Greilhuber, C. Schildkraut and J. Tidor, \emph{More unit distances in arbitrary norms}, Bull. Lond. Math. Soc. 57 (2025), 2885--2901; arXiv:2410.07557v2.
+\bibitem{ms} L. MacArthur and A. Sheffer, \emph{Distinct Distances under Well-behaved Norms}, arXiv:2611.29686v1.
+\bibitem{planar} B. Stone, \emph{An effective construction of an analytic norm with near-linear distinct distances}, independent research manuscript, 29 December 2026.
+\bibitem{tarski} A. Tarski, \emph{A Decision Method for Elementary Algebra and Geometry}, 2nd ed., University of California Press, 1951.
+\bibitem{edmonds} J. Edmonds, Minimum partition of a matroid into independent subsets, J. Res. Nat. Bur. Standards Sect. B 69B (1965), 67--72.
+\bibitem{chila} K. B. Chilakamarri, Unit-distance graphs in Minkowski metric spaces, Geom. Dedicata 37 (1991), 345--352.
+\end{thebibliography}
+\end{document}
