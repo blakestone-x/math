@@ -5,3 +5,5 @@ Corrêa, Farias and de Souza (2014, arXiv:1210.5955v2 §6 p.11) ask whether the 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 **Status:** three hard independent internal audits, no external peer review; priority provisional.
+
+**Lean:** [Exact rational stock-size transfer](Lean/README.md) independently compiled, 38 theorems. Complexity and black-box stock solver remain prose.
