@@ -154,4 +154,7 @@
 
 | Analytic number theory | [Local nonvanishing for every nonzero bounded Legendre filter](Number-Theory/Nosal-DivisorFilteredLegendreSums-LocalNonvanishing-AllFilters-BothParities-FabryTheta-20261230/README.md): unconditional square-root lower bound in every fixed proportional long window and separately both prime residue parities; Fabry-gap natural boundary of reciprocal theta functional. |
 
+| Discrete geometry | [Antipodal polytope graph diameter](Geometry/Hubard-AntipodalDiameter-CentrallySymmetricPolytopeGraphs-ExactDimensionThreshold-UnboundedRatio-20261230/README.md): exact equality in d≤3 and unbounded ordinary/antipodal ratios in every d≥4; explicit integer polytopes with exact diameters. |
+| Group theory | [Ordered Davenport and Loewy length](Algebra/Dimitrov-OrderedDavenport-AllOddClassTwoGroupsWithElementaryDerivedSubgroup-20261230/README.md): proves Dimitrov’s conjecture for all odd-prime groups of class at most two with elementary derived subgroup, arbitrary group exponent; constructive exact extremal sequences. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
