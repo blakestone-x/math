@@ -16,3 +16,5 @@ The proof generalizes source constructions and uses the prior Glebov–Luria–S
 [Full Klein four companion, all admissible large orders (even)](../Kelvin-Chee-Gao-Nguyen-Klein-Four-All-Even-Hamiltonian-Entropy-20261230/README.md). This settles the smallest explicit open group in the source separately.
 
 [Full symmetric group S3 companion, all asymptotically admissible orders](../Kelvin-Chee-Gao-Nguyen-Symmetric-Three-All-Admissible-Hamiltonian-Entropy-20261230/README.md). This resolves the nonabelian group of order six in the source, including all allowable even congruences.
+
+[Full cyclic-six companion, all asymptotically admissible orders](../Kelvin-Chee-Gao-Nguyen-Cyclic-Six-All-Admissible-Hamiltonian-Entropy-20261230/README.md). Adds both no-fixed regular-fibre parities to the fixed-vertex result above. Together with Klein four and S3, all three smallest group-specific questions in the source are resolved asymptotically.
