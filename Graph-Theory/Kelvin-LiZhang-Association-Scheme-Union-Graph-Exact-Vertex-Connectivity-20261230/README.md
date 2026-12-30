@@ -1,0 +1,9 @@
+# Exact vertex connectivity of association-scheme union graphs
+
+**Result.** In any finite homogeneous association scheme (not necessarily commutative, symmetric, or Schurian), a connected noncomplete graph given by an arbitrary transpose-closed union of nondiagonal basis relations has a scheme-equivalence atom partition. For every atom its boundary consists of whole atom classes. Vertex connectivity is exactly the minimum of the boundary valency sums over closed relation sets with nonempty exterior. Thus all connected union graphs in primitive schemes have vertex connectivity equal to degree, and connectivity is an intersection-number invariant for homogeneous schemes. The classical vertex-transitive lower bound extends to this setting, including the sharper Mader rounding; unrounded equality holds exactly for clique blowups of cycles of length at least four.
+
+**Source dependency.** Li–Zhang, arXiv:2612.46606v1, Section 2 fixes a constituent or its transpose pair. Their Section 3 proves the critical averaging/positive-block-projection mechanism. This manuscript uses that mechanism and extracts the atom equivalence instead of requiring one adjacency constituent. The Brouwer constituent theorem is prior, not a new claim. Classical Mader–Watkins atom theory and degree bounds for vertex-transitive graphs are prior. No assertion about directed strong connectivity, multiple-fiber configurations, or all minimum cuts.
+
+The proof is analytic. The accompanying exact finite checkers corroborate explicit examples; they do not substitute for the theorem. See [verification](VERIFICATION.md). [Manuscript](manuscript.pdf) · [Editable source](manuscript.tex). The independent mathematical internal reviews passed; no journal or external expert acceptance is asserted.
+
+Build manuscript with pdflatex twice. Run both `node thin-checker.js` and `node nonschurian-checker.js` (no dependencies).
