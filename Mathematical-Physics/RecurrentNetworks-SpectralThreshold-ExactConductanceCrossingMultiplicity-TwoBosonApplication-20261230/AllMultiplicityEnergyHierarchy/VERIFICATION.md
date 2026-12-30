@@ -1,0 +1,7 @@
+# Verification record
+
+* Frozen full proof exact12844 bytes on 2026-12-30. Root and independent priority worker passed cold reconstruction, including rank-one/zero-sum uniform estimates, H-complement inertia congruence, exponential generalized eigenvalue normalization, dipole constant-block elimination with error delta² log, linear constant/dipole elimination with errors delta² log³ and delta/log, correct reciprocal eigenvalues and ordered integer-count brackets with repeated limits.
+* Earlier recurrent trace main (immutable linked PDF) and simple threshold energy companion provide the independently audited massive Green block, multipole coefficients and exact newborn count. Original Lakaev–Akhmadova arXiv:2612.33005v1 Theorem 6.1 comparison credited; no larger-sector classification assumed.
+* Direct own-repository and live WRS (14,045 entries) exact source gate clear. Expanded focused historical/current full multiset anisotropic threshold search located no matching theorem. Classical Simon 1976 weak coupling, Lakaev–Bach–de Siqueira Pedra arXiv:2004.08813 threshold birth, Kholmatov–Lakaev–Almuratov arXiv:2201.02800 special lattice threshold cases and Nomura–Taira arXiv:1909.10014 multipole expansion explicitly credited. Provisional priority evidence, not external review.
+* Two clean final pdfLaTeX passes; no warnings, overfull/underfull boxes or errors. Six rendered pages visually inspected.
+* No Lean formalization or external peer review asserted.
