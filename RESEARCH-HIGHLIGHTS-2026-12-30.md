@@ -2,6 +2,7 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Number theory | [Quadratic rotation walks](Number-Theory/Fokkink-RotationWalks-RationalOffsetObstruction-AllFieldRecords-20261230/README.md): negative rational-offset answer, exact finite-branching one-sided phase and affirmative all-field strict record automaticity. |
 | Geometric analysis | [Optimal irrigation exponential tails and uniform planar detour bounds](Geometry/Prouff-OptimalSingleSourceIrrigation-ExponentialTails-AlphaUniformPlanarDetour-20261230/README.md): all moments and exponential control for general compact single-source targets above the threshold; α-independent local detour on convex boundaries. |
 | Formal mathematics | [Binary modular holes, complete coding-theoretic reduction](Number-Theory/HongZhaoQi-BinaryElementaryGroups-ExactModularHoleInvariants-DivisibleCodes-20261230/Lean/FullBinaryModularHoles/README.md): 185 Lean declarations for all nonzero residues, the exact zero-residue threshold, explicit low-power formulas and higher-power coding equivalence. |
 | Number theory | [Absolutely normal Egyptian targets at optimal irrationality exponent two](Number-Theory/KovacTang-EgyptianUnderapproximations-AbsolutelyNormalOptimalExponentTwo-20261230/README.md): compact, full-dimensional sets of absolutely normal transcendentals with uniquely optimal greedy Egyptian underapproximations at every order. |
