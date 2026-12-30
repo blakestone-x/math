@@ -16,7 +16,9 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Measure theory | [Upper box-counting inner regularity](Geometry/HrusakZindulka-UpperBoxCountingSubmeasure-ExactInnerRegularityPhase-20261230/README.md) | Negative answer to Question 3.5 for every $0<s<n$, extended to an exact phase for all continuous gauges. |
 | Geometric analysis | [Tangential Minty surjectivity](Geometry/ChaipunyaPischke-TangentialMinty-Negative-ProperCAT0-AndExplicitHadamardManifold-20261230/README.md) | Explicit three-pair counterexamples on the smooth Hadamard manifold $\mathbb H^2\times\mathbb R$ answer two domain and surjectivity questions negatively. |
+| Algebra | [Central simple algebra centralizers](Algebra/MishraSingh-CentralSimpleAlgebra-CentralizerTypes-ExactClassification-20261230/README.md) | Exact all-field classification, including inseparable primary factors; degree and index recovered with two exceptional ambiguities. |
 | Algebra | [Negative-rational element-order moments](Algebra/PorrasBarreraGomezRamirezRua-ElementOrderMoments-AllNegativeRationalPhase-20261230/README.md) | Complete fixed-prime recognition classification for all negative rational exponents, with sharp same-order and unknown-order exceptions. |
 | Group theory | [Yankovskiy power-probability gaps](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/README.md) | Exact minimum derived length three for every nonsquarefree exponent, via a truncated-polynomial semidirect product. |
 | Functional geometry | [Schoenberg radii](Geometry/CarandoGalicerPinasco-SchoenbergRadius-AllLqBalls-SharpMissingOrders-20261230/README.md) | Sharp asymptotic orders for Hilbert sphere embeddings of all $\ell_q$ balls, including the missing $q=1$ and $q>2$ regimes. |
