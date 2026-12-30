@@ -2,6 +2,7 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Probability | [Branching-process sampling thresholds](Probability/BrunoHermangeTrevezas-BranchingSampling-ArbitraryFiniteMean-UniformDurationAndLogTailThreshold-20261230/README.md): exact worst-duration risk for arbitrary finite mean, universal uniform error O(1/K), and a stretched-exponential logarithmic-tail threshold. |
 | Number theory | [Full Hausdorff dimension of greedy Egyptian underapproximations](Number-Theory/KovacTang-EgyptianUnderapproximations-FullHausdorffDimension-20261230/README.md): full dimension for unique greedy optimality at every order, and local full dimension of eventual greediness in every interval, even on non-Liouville transcendental targets. |
 | Algebra | [Complete long-index nilpotent algebra classification](Algebra/Shchastnyi-MaximalCommutativeNilpotentMatrixAlgebras-IndexNMinusTwo-AllFields-20261230/README.md): arbitrary-field conjugacy classification for maximal commutative nilpotent matrix algebras of index n−2, n≥7. |
 | Graph algorithms | [General graph vertex-cover interdiction](Graph-Algorithms/ItoEtAl-VertexCoverInterdiction-GeneralGraph-TreewidthFPT-20261230/README.md): fixed-parameter tractability by treewidth alone, with a normalized response-profile algorithm. |
