@@ -6,6 +6,16 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 18:36 CST — all odd-order prime-subset spectra, topology and distance spectra
+
+**[All odd-order spectra](Number-Theory/Krishnamoorthy-Chowla-LargePrimeSubsets-Counterexample-ExactBinaryCorrelationSpectrum-AllShifts-20261230/OddOrderSpectrum/README.md).** For every finite odd set of shifts the complete possible range of existing ordinary and logarithmic prime-subset correlations is the same explicit finite-extremum interval, with every value attained ordinarily. Exact KMT odd-order and prior singleton/zero results credited, no universal existence or even-order claim. Independently hard-audited and prior priority provisional.
+
+**[Seifert-fibration multifold replacement](Topology/NozakiHallSmalyukhKoda-SeifertFibrations-ExactSimpleMultifoldReplacement-ExceptionalFibers-AllTorusLinks-20261230/README.md).** Exact smoothing of every exceptional circle into a simple indefinite multifold while preserving chosen ordinary fibers; all positive torus links at natural Hopf charge pq. The negative graph-link obstruction was already established by Zixuan He (WRS-P000794); ordinary simple maps by Saeki. No arbitrary charge theorem.
+
+**[Cubelike distance-spectrum classification](Graph-Theory/HayatKhan-CubelikeDistanceSpectrum-ExactClassification-EvenHammingRigidity-20261230/README.md).** Exact classification when the distance matrix has one positive eigenvalue and constant negative eigenvalue; even Hamming rigidity in elementary abelian Cayley graphs only. Divisible-code classification and existing distance-matrix theorems credited; prior-derived structural result, no general graph claim.
+
+**Attribution update:** [Fibonacci genuine first-child return law](Combinatorics/ElveyPrice-FibonacciReturns-A305573-AllBiases-StrictStieltjes-ExactTwoThresholdSpectralLaw-20261229/GenuineFirstChildReturns/README.md) now explicitly credits Kalmár-Nagy’s directed cactus and root generating geometry (2006/2010) and Gessel–Xin; the exact first-child spectral threshold theorem is unchanged.
+
 ### 18:33 CST — exact pointwise structure of vector-valued step-isometries
 
 **[Step-isometry structure](Analysis/WangTangLuo-StepIsometries-VectorValuedContinuousFunctions-AllBanachFibers-ExactPointwiseRepresentation-20261230/README.md).** For all locally compact Hausdorff bases and real or complex Banach fibers, a bijective step-isometry of the corresponding whole C₀ spaces decomposes after affine normalization into a pointwise family over the induced homeomorphism, with necessary and sufficient conditions. The source near-isometry/continuity results are credited; this is a structural theorem, not a claimed solution of a named conjecture. Dual hard internal audits and direct priority gate; external priority provisional.

@@ -15,3 +15,6 @@ The enumeration, fair generating function, Raney distribution, classical operato
 
 
 **Genuine returns from the first-triangle children:** [Exact positivity threshold for walks started at (1,2) or (2,1)](GenuineFirstChildReturns/README.md). Unlike root-to-target arrivals, these are Stieltjes/Hamburger exactly when p(1-p)≤1/9; fair leading 7×7 Hankel determinant of labelled counts is −246751836. No assertion about farther starts.
+
+
+**Prior-art clarification:** Kalmár-Nagy’s 2006 paper (DOI 10.1088/0305-4470/39/20/L05) and 2010 MTNS proceedings paper ([PDF](https://www.conferences.hu/mtns2010/proceedings/Papers/359_404.pdf)) establish directed Husimi-cactus and rooted generating-function geometry. See the corrected genuine-first-child manuscript and its explicit attribution; these underlying structures are not new.

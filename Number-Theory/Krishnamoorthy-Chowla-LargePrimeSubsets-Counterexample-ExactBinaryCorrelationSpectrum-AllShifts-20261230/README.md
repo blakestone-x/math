@@ -8,3 +8,6 @@
 The classical paperfolding correlation is explicitly credited to Bates–Bunder–Tognetti (2011), the general pretentious local-product method to Klurman, and thin-prime products to the source's Lemma 6. The ordinary-limit spectrum does not rely on recent claimed ordinary Chowla resolutions. The proof uses classical unconditional logarithmic two-point Elliott and an elementary independent random-sign argument to attain zero. Klurman–Mangerel–Teräväinen (arXiv:2304.05344v2, Theorem 2.1) already give the stronger deterministic all-order zero-attainment theorem for relative prime-density-zero sets with divergent reciprocal sum; this is explicitly credited.
 
 Two independent internal mathematical audits passed. Primary-source and recent/historical priority screening found no exact matching spectrum; external expert review and absolute priority remain unconfirmed. Substantially AI-assisted research. No Lean verification claimed.
+
+
+[All odd-order correlation spectra](OddOrderSpectrum/README.md): exact attainable range of existing ordinary/logarithmic limits for every odd shift count; every value attained ordinarily, no general convergence claim.
