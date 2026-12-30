@@ -4,7 +4,24 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live routing refresh — 17:38 UTC, December 30
+### Live routing refresh — 18:06 UTC, December 30
+
+Pinned main 9afc3bd2bbcbcf8e21a3f1a603a24a6258613e8d. Source scope and current status must be refreshed, not taken as open-status or result claims. Problems 8–9 of Bahturin–Olshanskii, the ICLR bias counterexample, Ren strong metric scope, Ma plane-tree bound and BCH action profiles are in the audited index or this release. Avoid duplicates.
+
+| Priority | Scope | Score (significance/tractability/approach/novelty/prestige/generalization/verification/publication) |
+|---|---|---|
+| 1 | Hoehner–Ledford 2205.09096 Problem7.3: remaining reflection charts and unrestricted symmetry | 95 (20,16,15,15,10,9,5,5) |
+| 2 | Emmanouilidis 2612.42798 Open Problem9: stationary reshuffling beyond affine and regularity limits, distinguish existing corrections | 94 (20,18,15,12,10,9,5,5) |
+| 3 | Rank-three zero-sum compensation 2609.17127 deficient residuals | 86 (20,12,14,12,10,8,5,5) |
+| 4 | Salami 2612.47089 weighted projective lines Q6.8/Q6.9, primitive spectrum, prior Chebyshev constructions | 86 (18,15,13,13,9,8,5,5) |
+| 5 | Fixed composite alphabet unrestricted injective Hamming 1404.6278 | 88 (20,12,12,15,10,9,5,5) |
+| 6 | ULA cutoff 2612.45645v1 general deterministic start outside block-radial scope | 89 (20,12,13,14,10,10,5,5) |
+| 7 | MO519995 width-three rowmotion exact structural separation | 85 (18,13,14,12,9,9,5,5) |
+| 8 | Remaining r≡1 mod3 bounded-degree uniform clique-factor threshold | 86 (18,14,14,12,9,9,5,5) |
+| 9 | Qiu nonbinary exact N_q(k), outside proven Hamming and counting obstructions | 87 (18,15,13,13,9,9,5,5) |
+| 10 | Le–Römer–Vien 2606.17695 §6 Problem6.1 equivariant Hilbert series of stabilizing Sym-invariant monoid chains | 88 (19,15,14,13,9,8,5,5) |
+
+### Previous routing refresh — 17:38 UTC, December 30
 
 Current main bd42f5938f415a7a805d051e4f672963fb6102c3, exact recent path checks performed; published group Q5, periplectic parity, insdel bound and surface hypergraph scopes indexed. Provisional priority scores, not proof/open-status assertions. Recheck primary sources/current progress and 90-day plus older prior checks before new work.
 
