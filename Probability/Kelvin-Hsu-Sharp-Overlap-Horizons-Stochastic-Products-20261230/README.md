@@ -1,0 +1,7 @@
+# Sharp horizons for overlap of independently selected stochastic products
+
+An exact single-subset automaton criterion determines whether all rows from independently selected stochastic matrix products eventually share a positive column. For n≥2, the sharp largest finite pairwise horizon is (2^floor(n/2)−1)(2^ceil(n/2)−1). For q≥2 independent products the exact worst horizon is 2^n−1−(b−r)(2^a−1)−r(2^(a+1)−1), where b=min(q,n), n=ab+r and 0≤r<b. Extremal families may be compact connected or continuous images of a simplex.
+
+[Hsu, arXiv:2612.09423v1](https://arxiv.org/abs/2612.09423v1), already proves the sharp n−1 bound under the stronger cross-Sarymsakov hypothesis. Classical same-word avoiding-set automata are credited. Our theorem concerns independently chosen **unrestricted** words; it does not assert necessity for actual nonlinear Markov trajectories, nor does support overlap imply ergodicity without further sensitivity control.
+
+Two independent AI-assisted analytic checks of each pair and multiway theorem passed. Exact finite diagnostics: 60,735 pair-family comparisons (26,902 finite), 52 multiway cases with 9,108 states and 256,943 transitions and 244 source heights, and 27 independent multiway cases with 1,344 length checks. No discrepancies. These tests supplement the universal proof. Priority is provisional; no external peer review or formal verification is claimed.

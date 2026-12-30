@@ -1,0 +1,7 @@
+# Three Brauer classes attain the maximal even-period simultaneous splitting degree in odd rank
+
+For a characteristic-zero iterated Laurent series field over an algebraically closed residue field, and every prime p, positive even exponent e=2m, and odd parameter rank r≥3, exactly three Brauer classes suffice and are necessary to attain the full-group minimum splitting degree p^(rm). More generally the maximal minimum degree for families of at most two classes is p^(e floor(r/2)) for every rank r≥2 and exponent e≥1.
+
+This answers the precise cardinality question in [Palaisti, arXiv:2612.41098v1, Section 7](https://arxiv.org/abs/2612.41098v1). The r=3 coordinate example and the full-group minimum are already in the source; the arbitrary odd-rank conclusion, including r≥5, is the distinct extension. We do not claim equality of all splitting fields, a stronger property whose exact cardinality was already established in the source. Classical alternating-form tools and Chapman–McKinnie are credited.
+
+Two independent AI-assisted analytic reviews passed for both the three-class construction and two-class bound. No numerical or formal verification is claimed. Priority remains provisional; no external peer review or acceptance is claimed.

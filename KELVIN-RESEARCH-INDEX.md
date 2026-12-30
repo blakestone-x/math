@@ -399,3 +399,21 @@ All seven new packets above include complete editable sources, PDFs, scoped inde
 191. [Log-free minimax estimation of spherical spectra](Statistics/Kelvin-Marceca-Romero-Speckbacher-Log-Free-Spherical-Spectral-Minimax-20261230/README.md). Resolves source minimax logarithmic-loss question using a fixed smooth window, not a specific Slepian-estimator claim.
 
 These seven releases include editable proofs, PDFs, scoped independent review and bounded recent/older overlap screens; external review and priority remain provisional.
+
+192. [Complete all-r clique-factor degree threshold and computational dichotomy](Combinatorics/Kelvin-Exact-All-R-Clique-Factor-Degree-Threshold-Dichotomy-20261230/README.md). Closes the earlier one-degree gap, proves all three critical spectra and the connected balanced fixed-r complexity threshold. Same-source companion to previous spectrum work, TrueTuring counterexample and prior constructions credited.
+
+193. [Complete cactus graphical symplectic matroid field classification](Combinatorics/Kelvin-Ganguly-Graphical-Symplectic-Matroid-Cactus-Field-Classification-20261230/README.md). Characteristic-two active-port criterion, negative answer to source Q9.1 obstruction clause even for simple cacti, loopless strengthening of Q9.2; Omega prior literal Q9.2 credited. 603,051 exact signed-selection checks.
+
+194. [Weighted network Hilbert transport and periodicity](Graph-Theory/Kelvin-Gournay-Weighted-Network-Hilbert-Transport-Periodicity-20261230/README.md). Exact free/wired transport spectral formula and rank-one finite-conductance nonlazy bipartite residue, strong limits and scalar spectral recovery, source simple Cayley and classical prior credited.
+
+195. [Central cyclic extensions of direct products](Group-Theory/Kelvin-BaikJang-Central-Cyclic-Extensions-Direct-Products-20261230/README.md). Full circular orderability criteria under stated abelianization hypotheses, surface products, plus companion exact virtual and normal indices for torsion-free abelian quotient. Single-surface and general bi-circular source criteria prior.
+
+196. [Extendability of decomposable permutation patterns](Permutation-Patterns/Kelvin-Elizalde-Extendability-Decomposable-Patterns-Inflation-20261230/README.md). All-length decomposable theorem, 704/720 length-six positive certificates and infinite nonextendable inflation family, source 654 and original obstruction credited; no complete arbitrary classification.
+
+197. [Sharp overlap horizons for independent stochastic products](Probability/Kelvin-Hsu-Sharp-Overlap-Horizons-Stochastic-Products-20261230/README.md). Exact pair and multiway worst finite horizon for independently chosen unrestricted words, not actual nonlinear trajectories. Source cross-Sarymsakov bound prior; no unsupported sensitivity claim.
+
+198. [Three Brauer classes attain maximal simultaneous splitting](Algebra/Kelvin-Palaisti-Three-Brauer-Classes-Maximal-Splitting-20261230/README.md). Precise source Section 7 cardinality in odd rank/even period; r3 prior and arbitrary odd rank extension, sharp two-class bound, no stronger equality of splitting fields.
+
+199. [Kendall renewal degenerate Blackwell threshold](Probability/Kelvin-Cadena-Kendall-Renewal-Sharp-Degenerate-Blackwell-Threshold-20261230/README.md). Resolves source Section 7 relative threshold with atoms, singular laws, tiny windows and h→0; source absolute error, prior derivative and finite-moment case credited.
+
+Eight source packets plus one same-source companion include complete editable proofs, PDFs, independently audited scope and bounded current priority screens; external review and first priority remain provisional.

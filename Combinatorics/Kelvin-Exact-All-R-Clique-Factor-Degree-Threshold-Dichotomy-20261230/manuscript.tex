@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\NN}{\mathbb N_0}
+\title{The exact universal maximum-degree threshold for clique-factor blow-up spectra}
+\author{Stone Mathematical Research --- Kelvin lane\\Independently audited research manuscript}
+\date{December 2026}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each \(r\ge3\), let \(D(r)\) be the least maximum-degree bound under which connected, balanced \(r\)-partite graphs realize every additive submonoid of \(\mathbb N_0\) as a clique-factor blow-up spectrum. Previous work determined \(D(r)\) except for a one-degree gap at \(r=3k+1\), \(k\ge2\). We close that gap, proving \(D(3k+1)=5k+2\). More strongly, if \(G\) is \(r\)-partite with maximum degree at most \(5k+1\) and \(r=3k+1\), every feasible normalized fractional clique factor supports a two-fold integral factor. Consequently the normalized multiplicity polytope has half-integral extreme points. We also prove that an odd clone-size factor forces an ordinary factor, so the only spectra at this degree bound are the zero monoid, all nonnegative integers, and the even nonnegative integers. An explicit family shows sharpness of the two-fold guarantee. The same structure gives a polynomial-time algorithm at fixed \(r\), reducing the decision between the two nonzero spectra to 2-SAT. Combining these results with bounded-degree reductions from balanced tripartite partition into triangles, we establish that the same universal degree threshold is the exact polynomial-time/NP-complete dichotomy for ordinary clique-factor decision for every fixed clique size, even on connected balanced multipartite inputs. The key is a global incidence and marginal-weight identity on the positive-support quotient, rather than any assumption of a fixed three-color substitution.
+\end{abstract}
+
+\section{Setting and prior bounds}
+For a finite simple graph \(G\), write \(\mathcal C_r(G)\) for its family of \(r\)-cliques. For \(t\ge0\), the uniform multiplicity polytope is
+\[
+ P_G(t)=\left\{z\in\mathbb R_{\ge0}^{\mathcal C_r(G)}:
+   \sum_{C\ni v}z_C=t\quad(v\in V(G))\right\}.
+\]
+For integer \(t\in\NN\), the uniform blow-up \(G(t)\) replaces each vertex by \(t\) independent clones, and each edge by all edges between the corresponding clone classes. Its \(r\)-clique factors project to integer points of \(P_G(t)\). Conversely, each such integer point lifts to a factor by independently bijecting the \(t\) incidence slots at each vertex to its \(t\) clones. Thus the spectrum
+\[
+ \mathcal S_r(G)=\{t\in\NN:P_G(t)\cap\mathbb Z^{\mathcal C_r(G)}
+                 \ne\varnothing\}
+\]
+is an additive submonoid of \(\NN\). The convention at \(t=0\) is vacuous feasibility.
+
+The spectrum construction is rooted in Magyar and Martin \cite[Section 5]{MM}. Their consecutive-blow-up descent conjecture was refuted previously by the TrueTuring formalization \cite{TT}; we make no claim to that original refutation. The all-monoid realization and the exact prior degree reductions are recorded in \cite{prior,prior2}. In particular \cite[Theorem 3]{prior2} proves
+\[
+\begin{split}
+ D(r)&\ge 2r-1-\lfloor r/3\rfloor,\\
+ D(3k)&=5k-1\quad(k\ge1),\\
+ D(3k+2)&=5k+3\quad(k\ge1),\\
+ D(4)&=6,\\
+ 5k+1&\le D(3k+1)\le5k+2\quad(k\ge2).
+\end{split}
+\]
+The upper bound in the last line comes from replacing the three colors of a connected balanced degree-four tripartite realization by disjoint color palettes of respective sizes \(k,k,k+1\), using complete vertex blocks. The lower bound uses positive-support equivalence classes. These are both prior; our contribution is to close the remaining one-degree gap for arbitrary multipartite graphs, not merely graphs obtained by weighted color substitution.
+
+\begin{theorem}\label{rounding}
+Let \(k\ge2\), \(r=3k+1\), and let \(G\) be a finite simple \(r\)-partite graph with \(\Delta(G)\le5k+1\). For every \(z\in P_G(1)\) there is \(y\in P_G(2)\cap\mathbb Z^{\mathcal C_r(G)}\) such that
+\(\operatorname{supp}(y)\subseteq\operatorname{supp}(z)\).
+\end{theorem}
+
+\begin{corollary}\label{threshold}
+The exact universal degree threshold for connected balanced \(r\)-partite clique-factor blow-up spectra is
+\[
+ D(r)=
+ \begin{cases}
+ 5k-1,&r=3k,\ k\ge1,\\
+ 6,&r=4,\\
+ 5k+2,&r=3k+1,\ k\ge2,\\
+ 5k+3,&r=3k+2,\ k\ge1.
+ \end{cases}
+\]
+\end{corollary}
+
+\section{The positive-support quotient}
+Fix \(z\in P_G(1)\), and keep only the cliques with \(z_C>0\). We call these supported cliques. Every vertex lies in one, hence has a neighbor of every other color. If \(s\) of the \(r-1\) other colors have exactly one neighbor of a vertex \(v\), then
+\[
+ 5k+1\ge d(v)\ge s+2(r-1-s)=6k-s,
+\]
+so \(s\ge k-1\).
+If \(u\) is a unique neighbor of \(v\) in some color, every supported clique through \(v\) contains \(u\). Since the positive weights at \(u\) and at \(v\) each sum to \(1\), no supported clique through \(u\) can omit \(v\).
+
+Partition vertices by equality of their sets of incident supported cliques. This is the support equivalence relation from \cite[Section 7]{prior2}. Every resulting class has size at least \(k\), with no repeated color, and every supported clique is a union of entire classes. Distinct classes cannot have one incident supported-clique set contained in the other: equality of their unit weight marginals and positivity would force equality of those sets. We call this the no-containment property.
+
+For any class of size \(c\), the total sizes of classes that co-occur with it in supported cliques is at most
+\[
+ 5k+2-c. \tag{1}\label{budget}
+\]
+Indeed every vertex in the given class has the other \(c-1\) vertices of its own class and every vertex in each co-occurring class as neighbors. Unsupported edges can only tighten this inequality.
+
+Every supported clique contains at most three classes because \(4k>3k+1\). A class of size \(r\) is itself its sole supported clique, and can immediately be assigned multiplicity \(2\). Any other class belongs to at least two supported cliques: otherwise its sole clique would have weight \(1\) and the whole clique would be a single class. From now on remove the full classes. We call supported cliques comprising two classes \emph{pairs}, and those comprising three \emph{triples}. A pair joins classes with complementary nonempty proper color masks (sets of colors in the classes).
+
+\section{Local classification}
+Every triple has class sizes exactly \((k,k,k+1)\). Call classes of size \(k\) light, and classes of size \(k+1\) heavy. A class belonging to a triple is active; an active class also belonging to a pair is mixed, and otherwise pure. The pair partner of a light class has size \(2k+1\), and that of a heavy class has size \(2k\). All four sizes are distinct for \(k\ge2\), and neither of the two larger sizes can belong to a triple.
+
+\begin{lemma}\label{local}
+In the supported clique system:
+\begin{enumerate}
+\item A mixed light or heavy class belongs to exactly one pair and one triple.
+\item A pure active light class has exactly two distinct light neighbors and exactly two distinct heavy neighbors.
+\item A pure active heavy class has exactly four distinct light neighbors, and its triples include two that partition these neighbors into pairs.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A mixed light class has budget \(4k+2\) in \eqref{budget}. One pair partner costs \(2k+1\), and one triple costs \(k+(k+1)=2k+1\) in distinct partner sizes. This exhausts the budget, so only that one pair and one triple can occur. For a mixed heavy the budget is \(4k+1\); a pair partner of size \(2k\) and two light triple partners of size \(k\) consume \(4k\), leaving \(1<k\), so the same uniqueness holds.
+
+For a pure active light, if there were a unique neighboring heavy or a unique neighboring light, that class would occur in every supported clique through the given light. This violates no-containment. Thus there are at least two of each type, costing \(2k+2(k+1)=4k+2\), exactly the budget. This proves the second assertion.
+
+For a pure active heavy, the budget \(4k+1\) permits at most four light neighbors. Form a graph \(J\) on these light classes, joining two when they form a supported triple with this heavy. It is bipartite: the masks of adjacent light classes are complementary \(k\)-subsets of the \(2k\)-color complement of the heavy mask. Complementary mask pairs are disjoint types and give bipartitions for their corresponding components. Every light neighbor in \(J\) belongs to an edge by definition. If \(J\) had only two or three vertices, it would have a vertex incident to every edge, again violating no-containment. Thus it has four vertices.
+
+There exist two disjoint edges in \(J\). Otherwise all edges intersect pairwise, which in a triangle-free graph forces a common endpoint: given two edges sharing an endpoint, an edge that omits that endpoint and meets both must close a triangle. A common endpoint is prohibited here. Hence the two disjoint edges cover exactly the four light neighbors. Each corresponds to an actual supported triple, proving the last assertion.
+\end{proof}
+
+\section{A global counting rigidity}
+The crucial observation is that the local degree bounds, taken alone, permit a large pair-only class to have three partners. The fractional marginals and triple adjacencies together rule this out.
+
+Let \(n_L,n_H\) denote the numbers of active light and active heavy classes, and \(M_L,M_H\) the numbers of mixed classes of these types. Write \(S_L,S_H\) for the counts of light and heavy classes that occur only in pairs. Let \(B_L\) count classes of size \(2k+1\) and \(B_H\) count classes of size \(2k\).
+
+Every pair-only small class has at least two pair partners, by no-containment. Its budget permits at most two: for a light the bound is \(4k+2=2(2k+1)\), and for a heavy it is \(4k+1<3(2k)\). Likewise a class counted by \(B_H\) has budget \(3k+2\), and each partner has size \(k+1\). Since \(3k+2<3(k+1)\), it has exactly two partners. Thus counting pair adjacencies incident to these classes gives
+\[
+  2B_H=M_H+2S_H. \tag{2}\label{heavy-count}
+\]
+By contrast a class counted by \(B_L\) has budget \(3k+1\), and partners of size \(k\), so the possibility of three partners cannot yet be excluded.
+
+Let \(T\) be the total original fractional weight of all supported triples. Every class has total marginal \(1\). All pair weight involving classes counted by \(B_H\) is \(B_H\); precisely \(S_H\) of that weight goes to pair-only heavy classes. Thus the total pair weight into active heavies is \(B_H-S_H\). Counting marginals in the active heavy classes, in which each triple is counted once, yields
+\[
+ T=n_H-(B_H-S_H)=n_H-\frac{M_H}{2}. \tag{3}\label{triple-height}
+\]
+Similarly active light marginals count each triple twice, so
+\[
+ 2T=n_L-(B_L-S_L). \tag{4}\label{triple-light}
+\]
+Count now the distinct adjacency pairs between active lights and active heavies in the support-class graph. By Lemma~\ref{local} a pure light has two heavy neighbors and a mixed light one; a pure heavy has four light neighbors and a mixed heavy two. Hence
+\[
+ 2n_L-M_L=4n_H-2M_H. \tag{5}\label{cross-count}
+\]
+Combining \eqref{triple-height}, \eqref{triple-light} and \eqref{cross-count} gives
+\[
+ B_L-S_L=n_L-2T=n_L-2n_H+M_H
+           =\frac{M_L}{2}.
+\]
+Consequently the total number of pair adjacencies at classes counted by \(B_L\) is
+\[
+ M_L+2S_L=2B_L.
+\]
+Each such class has at least two pair partners. Equality in the total count forces each to have exactly two. All counts and identities remain valid when any of the types is empty or when different support components occur.
+
+\section{Integral rounding}
+For each pure active heavy select the two disjoint-neighbor triples provided by Lemma~\ref{local}, assigning weight \(1\) to each. For each mixed heavy select its unique triple with weight \(1\). Assign weight \(0\) to other triples. There is no conflicting selection because each triple contains exactly one heavy.
+
+Every pure heavy receives total triple weight \(2\), and every mixed heavy \(1\). Each active light receives exactly one unit of triple weight from each of its adjacent heavy classes: the matching at a pure heavy covers every light neighbor exactly once, and a mixed heavy selects its unique triple. Thus pure lights receive \(2\), and mixed lights \(1\).
+
+Assign multiplicity \(1\) to all supported pairs between sizes \(k\) and \(2k+1\), and between sizes \(k+1\) and \(2k\). By the local classification each mixed class gets its missing unit. By the global counting rigidity every pair-only class in these four sizes receives precisely \(2\). These classes are now fully covered.
+
+All remaining classes have sizes outside these four sizes, and can occur only in pairs; their complementary sizes are also outside this set. Their pair adjacency graph splits into bipartite components indexed by complementary color masks. On every component the original weights give unit marginals at each vertex, so form a fractional perfect matching. The part sizes agree by summing the marginals; for every subset of one part its weight must enter its neighbor set, which has total capacity equal to its cardinality. Thus Hall's condition holds. Choose a perfect matching in each component, assigning multiplicity \(2\) to its pairs and \(0\) to other pairs.
+
+Restore the full classes with multiplicity \(2\) on their respective unique cliques. All class marginals now equal \(2\); since every original vertex of a class is contained in exactly its incident supported cliques, all original marginals equal \(2\). This proves Theorem~\ref{rounding} (the empty graph is vacuous).
+
+\begin{corollary}\label{half}
+Under the hypotheses of Theorem~\ref{rounding}, every extreme point of \(P_G(1)\) is half-integral; equivalently \(P_G(2)\), when nonempty, is an integral polytope.
+\end{corollary}
+\begin{proof}
+For an extreme point \(z\), let \(y\) be the supported integral solution of Theorem~\ref{rounding} and set \(u=y/2\). Choose \(0<\varepsilon<1\) sufficiently small that \(z-\varepsilon u\ge0\), possible since \(u\) is supported by \(z\). The vector \(w=(z-\varepsilon u)/(1-\varepsilon)\) lies in \(P_G(1)\). The convex decomposition \(z=\varepsilon u+(1-\varepsilon)w\) forces \(z=u\).
+\end{proof}
+
+\section{Universal threshold and the spectra below it}
+Suppose an \(r\)-partite graph with \(r=3k+1\), \(k\ge2\), and \(\Delta\le5k+1\) realized the monoid \(3\NN\). Its factor at clone size \(3\) would give \(z\in P_G(1)\) after division by \(3\). Theorem~\ref{rounding} would then imply \(2\in\mathcal S_r(G)\), a contradiction. Thus \(D(3k+1)\ge5k+2\).
+
+For clarity, the matching upper bound is the prior weighted substitution \cite[Section 8]{prior2}. Start with a covered connected balanced tripartite degree-four realization of a nonzero additive monoid, replace each vertex by a complete block with the color palette for its old color, of sizes \((k,k,k+1)\), and fully join blocks when there was an old edge. Each \(r\)-clique consists of the three full blocks of an old triangle, so the multiplicity systems coincide. Balance and connectivity are preserved. A heavy block vertex has degree at most \(k+4k=5k\). A light block vertex has at least one light neighbor block, since the old vertex is covered by a triangle; its degree is at most \(k-1+k+3(k+1)=5k+2\). The zero monoid is realized by a balanced \(2r\)-cycle. Applying the earlier bounds at the other values of \(r\) proves Corollary~\ref{threshold}.
+
+\section{Odd factors force ordinary factors}
+\begin{theorem}\label{odd}
+Under the hypotheses of Theorem~\ref{rounding}, if \(P_G(t)\) has an integer point for some positive odd integer \(t\), then \(P_G(1)\) has an integer point supported on the same cliques.
+Consequently the only possible spectra are \(\{0\}\), \(\NN\), and \(2\NN\).
+\end{theorem}
+\begin{proof}
+Let \(w\in P_G(t)\) be integral with \(t\) odd. Apply all the preceding quotient and degree classifications to its normalized solution \(w/t\). They are statements about the positive-support family and therefore hold for these integer weights. We use strict majority rather than parity of individual weights.
+
+At a pure active heavy \(h\), the bipartite graph on its four light neighbors has a matching of two edges covering every vertex. Thus each side of any bipartition oriented by complementary masks has two vertices. For a light neighbor \(l\) set
+\[
+ a(h,l)=\sum_{C\ni h,l}w_C,
+\]
+summing the supported triples through both classes. Every triple through \(h\) has one light endpoint on each shore. Hence the two integer marginals \(a(h,l)\) on each shore sum to \(t\), and exactly one exceeds \(t/2\). Let \(l_1,l_2\) be the two chosen endpoints. They must be adjacent: otherwise their incident triple sets are disjoint, and their combined weight is at most the total \(t\) at \(h\), contrary to \(a(h,l_1)+a(h,l_2)>t\). Select their common triple with multiplicity \(1\), and all other triples through \(h\) with multiplicity zero. Thus a light neighbor occurs in this selected triple exactly when its incidence marginal exceeds \(t/2\).
+
+At each mixed heavy select its unique triple if and only if its weight exceeds \(t/2\). Select every supported pair between sizes \(k,2k+1\) or \(k+1,2k\) if and only if its weight exceeds \(t/2\). Each mixed heavy has exactly two incident cliques whose weights sum to \(t\), and hence receives exactly one selected clique. So does every pair-only class in these four sizes, since each has exactly two incident pairs.
+
+A mixed light has just one triple and one pair. The selection of its triple by its heavy neighbor, whether pure or mixed, is equivalent to that triple's own weight exceeding \(t/2\), since the incidence marginal at the mixed light equals the sole triple's weight. Thus precisely one of its two incident cliques is selected. A pure light has exactly two heavy neighbors and all its incident cliques are triples; its two heavy-neighbor marginal weights therefore sum to \(t\). Exactly one exceeds \(t/2\), so exactly one neighboring heavy selects a triple containing it. This covers all active and associated pair-only classes exactly once.
+
+For the remaining pair-only components, use the same Hall perfect matching argument as before, now assigning multiplicity \(1\) to each selected pair. Give each full class its sole clique with multiplicity \(1\). This yields the claimed supported ordinary factor.
+
+If no positive factor exists the spectrum is \(\{0\}\). Otherwise Theorem~\ref{rounding} gives size \(2\), hence all even sizes by addition. If there is any odd size, the first assertion gives size \(1\) and hence all sizes. Otherwise the spectrum is exactly \(2\NN\).
+\end{proof}
+All three possibilities are attained by connected balanced graphs at the stated cap: the \(2r\)-cycle with cyclic \(r\)-coloring for \(\{0\}\), \(K_r\) for \(\NN\), and the following explicit example for \(2\NN\).
+
+\section{Sharp half-integrality and two-fold rounding}
+\begin{theorem}\label{example}
+For every \(k\ge2\), there exists a connected balanced \((3k+1)\)-partite graph of maximum degree \(5k+1\) whose spectrum is exactly \(2\NN\), and whose normalized multiplicity polytope is a singleton with all coordinates \(1/2\).
+\end{theorem}
+\begin{proof}
+Consider the tripartite hypergraph \(H\) with two vertices \(0,1\) in each part, and four hyperedges
+\[
+ (0,0,0),\quad(0,1,1),\quad(1,0,1),\quad(1,1,0).
+\]
+The unit marginal system at uniform \(t\) has unique solution with each edge weight \(t/2\): if their weights in order are \(a,b,c,d\), the three zero-coordinate marginals give \(a+b=a+c=a+d=t\), hence \(b=c=d\); a one-coordinate equation gives \(c+d=t\), so all four equal \(t/2\).
+
+Use disjoint color masks \(A,B,C\) of sizes \(k,k,k+1\). For each hyperedge \(e\), make three private complete blocks using these masks, and fully join them to each other. For each of the six vertices \(v\) of \(H\), make a complete hub block with the mask complementary to the mask of its part, and fully join this hub to the two private incidence blocks corresponding to \(v\) in the hyperedges through \(v\). There are no other edges.
+
+Every \(r\)-clique either lies in one private triple or contains a hub. In the first case it uses all three private blocks. In the second case there is at most one hub, and all remaining vertices must lie in one attached private block, since the two attached blocks belong to different private triples and are not adjacent. The sizes of that block and hub sum to \(r\), so both must be taken in full. These are exactly four private cliques and twelve hub-pair cliques.
+
+Let \(x_e\) be the multiplicity of the private clique for \(e\). Its three private incidence blocks each force the corresponding hub-pair multiplicity to be \(y_e=t-x_e\). The six hub equations are exactly the uniform marginal equations on \(H\) for \(y_e\). Hence \(x_e=y_e=t/2\) throughout, giving the claimed unique point and spectrum.
+
+The degrees of private light vertices, private heavy vertices, light-complement hub vertices, and heavy-complement hub vertices, respectively, are
+\[
+ 5k+1,\quad 5k,\quad 4k,\quad4k+1.
+\]
+The construction is connected because the incidence graph of \(H\) is connected. Each color occurs four times in the private triples and four times among the hubs, for eight vertices per color and total \(8r\) vertices. Thus all stated hypotheses hold, and the singleton at \(t=1\) is genuinely nonintegral.
+\end{proof}
+
+\section{A 2-SAT algorithm at the critical degree}
+\begin{theorem}\label{alg}
+For fixed \(r=3k+1\), \(k\ge2\), the exact spectrum in Theorem~\ref{odd} can be determined in polynomial time. With the \(r\)-clique incidence representation given explicitly, the algorithm is polynomial in its size, and with the graph as input it is fixed-parameter tractable in \(r\) under the degree cap.
+\end{theorem}
+\begin{proof}
+Enumerate all \(r\)-cliques, for example by listing all subsets of each vertex's neighborhood of maximum size \(\Delta(G)\le5k+1\), retaining cliques and deleting duplicates. The number of candidates is at most \(|V(G)|2^{5k+1}\). Solve the rational linear program \(P_G(1)\). If infeasible the spectrum is \(\{0\}\), since any positive uniform factor would normalize to a feasible point.
+
+Otherwise obtain a rational feasible point with support equal to the union of all feasible supports. For each clique \(C\), maximize \(z_C\) on \(P_G(1)\); it lies between zero and one, so a maximum is attained. For every strictly positive maximum retain a rational optimizer and take the average of the retained optimizers. This average has exactly the desired support. (For the empty graph the spectrum is \(\NN\) directly.) All these LPs have \(0,1\) data and bounded variables. Standard exact rational linear programming gives optimizers of polynomial bit length; alternatively the bit length bound follows from Cramer's rule and Hadamard's determinant inequality at a basic feasible optimum. Taking an average preserves a polynomial bit length since the bit length of a common denominator is bounded by the sum of the individual bit lengths. There is no positivity-tolerance assumption. Every ordinary clique factor must be supported in this union of supports.
+
+Form the support quotient and its pure/mixed classification using the resulting point. We now test whether an ordinary factor can be chosen from this support. For each supported pair involving the four sizes \(k,k+1,2k,2k+1\), introduce a Boolean variable \(y_e\) indicating selection of the pair. For every active light-heavy adjacency introduce a Boolean variable \(x_{lh}\) indicating that the selected triple at the heavy \(h\) contains the light \(l\).
+
+The local conditions are:
+\begin{itemize}
+ \item At a pure heavy, require exactly one true variable among the two lights on each shore of its bipartite neighbor graph. Forbid any jointly true pair of variables whose corresponding cross-shore edge is absent.
+ \item At a mixed heavy, require its two light variables to be equal, and exactly one of either of these variables and its pair variable true.
+ \item At a pure light, require exactly one of its two heavy-incidence variables true. At a mixed light, require exactly one of its sole light-heavy-incidence variable and its pair variable true.
+ \item At every pair-only class of the four indicated sizes, require exactly one of its two incident pair variables true.
+\end{itemize}
+Each condition is a conjunction of clauses of size at most two. Indeed the exactly-one condition for \(a,b\) is \((a\lor b)\land(\neg a\lor\neg b)\), equality is two implications, and forbidding a simultaneous choice gives \(\neg a\lor\neg b\). The number of clauses is linear in the supported class adjacency count, since the local cases involve at most four neighbors.
+
+Every satisfying assignment selects actual supported triples at the pure heavies (one adjacent pair of light endpoints), and selects the unique triple at a mixed heavy when its light variables are true. Select the pairs with true variables. The clauses ensure every class of the four sizes is covered once. The other pair-only components admit Hall perfect matchings and the full classes are covered by their own cliques. Thus satisfiability implies an ordinary factor. Conversely any ordinary factor uses supported cliques by construction of the union-support point, and gives a Boolean assignment satisfying all the clauses. The test is exact. If satisfiable, the spectrum is \(\NN\); otherwise feasibility and Theorem~\ref{odd} give spectrum \(2\NN\).
+
+Rational LP, 2-SAT and bipartite matching run in polynomial time in their explicit inputs. For graph input the exponential clique enumeration bound depends only on \(r\) under the degree cap; all remaining stages are polynomial in the produced incidence size. This proves the stated bounds. No strongly polynomial claim for the LP stage is made.
+\end{proof}
+
+\section{The exact computational degree dichotomy}
+\begin{theorem}\label{complexity}
+Fix \(r\ge3\) and a degree cap \(\Delta\). For a finite simple balanced \(r\)-partite graph, given with its \(r\)-partition, deciding the existence of an ordinary \(r\)-clique factor is polynomial-time solvable if \(\Delta<D(r)\) and NP-complete if \(\Delta\ge D(r)\). The same dichotomy holds when the input graph is also required to be connected. Below \(D(r)\) the exact spectrum can be determined in polynomial time.
+\end{theorem}
+\begin{proof}
+For \(r=3k\), \(r=3k+2\), and \(r=4\), the earlier support lower bound \cite[Section 7]{prior2} is sharp. If \(\Delta<D(r)=2r-1-\lfloor r/3\rfloor\), every positive-support equivalence class in a feasible normalized point has size at least \(2r-1-\Delta>r/3\). Thus supported cliques contain at most two classes. Choose full classes directly; the others are pairs joining complementary color masks. The normalized positive weights give a fractional perfect matching on the bipartite graph of each complementary-mask type, so Hall's theorem gives an ordinary matching. Thus \(P_G(1)\ne\varnothing\) is equivalent to an ordinary factor, and the spectrum is either \(\{0\}\) or \(\NN\). Enumerating \(r\)-cliques and solving the rational LP takes polynomial time for fixed \(r\). For \(r=3k+1\), \(k\ge2\), the below-threshold assertion follows from Theorem~\ref{alg}.
+
+For the hardness direction we use the precise starting problem of \'Custi\'c--Klinz--Woeginger \cite[Proposition 5.1]{CKW}: partition into triangles is NP-complete for balanced tripartite 6-regular graphs with the tripartition given. This is distinct from NP-hardness on degree-four graphs without a tripartition requirement. We use the earlier tree-splitter construction \cite[Theorem 1]{prior2}, which for clique size \(s\) preserves the whole uniform multiplicity polytope by an affine bijection that preserves integer points, produces an \(s\)-partite balanced output from an \(s\)-partite balanced input, and has maximum degree at most \(2s-2\). It preserves connectivity when all original vertices are covered by cliques and the vertex-clique incidence graph is connected.
+
+Let \(G\) be a balanced tripartite instance of the starting problem. An empty instance is mapped to \(K_r\); if any vertex is in no triangle, the instance is a no-instance and is mapped to the balanced \(2r\)-cycle. Otherwise \(G\) is nonempty and triangle-covered.
+
+For \(r\ne4\), apply the earlier splitter with \(s=3\). Its occurrence tree for each old vertex has leaves indexed by incident triangles, and internal degrees at most three. Each node is replaced by a group of two adjacent ports, with distinct colors; each tree edge is subdivided into a link vertex adjacent to both groups; the external triangle edges join corresponding leaf ports at each of the two layers. The link and port equations recover the old triangle multiplicities at every \(t\), by the cut-sum argument of the prior theorem. Degree-two internal nodes are allowed in this argument: the cut-sum identities use only the tree structure and leaf loads.
+
+We may ensure the resulting splitter graph is connected without raising its degree above four. In every vertex-clique incidence component having an occurrence tree edge, subdivide one such edge twice before constructing the port and link graph. Each new internal occurrence-tree node is a group of two distinct-color ports, each of degree three (its group partner and two links). The subdivisions add one vertex of each color per added group and its additional link, preserving balance. If a component has no occurrence tree edge, it consists of a single original triangle (all original incidence degrees are one). Its splitter graph is a triangular prism: the two external triangles are joined by the three port-group edges. Each vertex has degree three, and two distinct port groups can be chosen there as well. In either case the component has two distinct spare groups, each with two different colors and each port with room for one extra edge.
+
+The splitter subgraph of each component is connected. Order the components in a chain and add one edge between a spare group of each successive pair, using separate groups for the two edges at an internal component. After the left endpoint is selected, choose a right endpoint of a different color, possible because its spare group has two distinct colors. Each selected endpoint receives at most one extra edge. All added edges are graph bridges, so none lies in a triangle. The resulting graph \(X\) is connected, balanced, tripartite, triangle-covered, of maximum degree at most four, with exactly the same triangle-factor decision as \(G\). All construction steps take polynomial time: at most polynomially many triangles need be enumerated, the total size of the occurrence trees is linear in incidence size, and only two additional groups per component are needed for bridging.
+
+If \(r=3\), this is the desired hardness instance at degree \(D(3)=4\). Otherwise use the prior weighted complete-block substitution \cite[Section 8]{prior2} on \(X\), with weights \((k,k,k)\) for \(r=3k\), \((k,k+1,k+1)\) for \(r=3k+2\), and \((k,k,k+1)\) for \(r=3k+1\), \(k\ge2\). The color palettes are disjoint and every new \(r\)-clique is precisely the union of the three full blocks of an old triangle. Hence ordinary factor feasibility is preserved. Balance, connectivity and proper coloring are preserved as well. Each old vertex is covered by a triangle, so it has at least one neighbor in each other old color. Its sum of neighbor counts is at most four; the weighted degree formula \(w_i-1+\sum_{j\ne i}w_jd_j\) therefore gives precisely the prior bounds \(5k-1\), \(5k+3\), and \(5k+2\), respectively. Each is \(D(r)\). Since \(r\) is fixed, the block replacement has polynomial output size.
+
+For \(r=4\), instead append to the original graph a fourth independent part of size equal to the size of each old part, fully joined to all old vertices. A \(K_4\)-factor exists if and only if the original graph has a triangle factor, since the fourth-color vertices can be bijected to the triangles. The new graph is balanced and \(4\)-partite. Because the old graph is nonempty and triangle-covered and every old triangle extends with any new vertex, the vertex-\(K_4\) incidence graph is connected and covered. Apply the prior splitter with \(s=4\); the output is connected and balanced with maximum degree at most \(6=D(4)\) and unchanged factor feasibility. For fixed \(r=4\) the initial join and enumeration of all \(K_4\)'s have polynomial size.
+
+This gives a polynomial reduction to the connected balanced \(r\)-partite problem at the exact degree cap \(D(r)\). It also gives NP-hardness at each larger cap. Membership in NP follows from the certificate listing the disjoint cliques covering every vertex. Hence the claimed dichotomy holds, without any requirement of regularity of the output.
+\end{proof}
+
+\section{Concluding scope}
+The new argument completes the missing one-degree threshold and proves a supported half-integral rounding statement at the lower bound. It works for arbitrary finite \(r\)-partite graphs, without requiring prescribed block classes or a common base tripartition beyond the given \(r\) colors. The proof classifies every spectrum at this degree bound. It does not imply the integer decomposition property, classify spectra above the degree bound, or extend to nonpartite graphs. Prior spectrum constructions, quotient bounds, and weighted upper bounds are credited to their original sources.
+
+\begin{thebibliography}{9}
+\bibitem{MM} C. Magyar and R. Martin, Tripartite version of the Corr\'adi--Hajnal theorem, Section 5, arXiv:1605.06647. \url{https://arxiv.org/abs/1605.06647}
+\bibitem{TT} TrueTuring, Magyar--Martin Conjecture 5.1 on triangle factors in blow-ups, formalized counterexample. \href{https://www.trureturing.org/research/magyar-martin-consecutive-blow-up-triangle-factors/}{formalized source result}
+\bibitem{prior} Kelvin mathematical research lane, Exact spectra of uniform blow-ups admitting clique factors, December 26, 2026. \href{https://github.com/blakestone-x/math/tree/1ead670973cdf4a949d0901cd5889461877dd15d/Combinatorics/Magyar-Martin-Embedding-Clique-Factor-Blowup-Spectra-All-Clique-Sizes-20261226}{canonical manuscript}
+\bibitem{prior2} Kelvin mathematical research lane, Sharp degree thresholds for clique-factor blow-up spectra, December 29, 2026, Sections 7--8 and Theorem 3. \href{https://github.com/blakestone-x/math/blob/e4b459c6383477d4fafbabf5a9e78d439aa88959/Combinatorics/Kelvin-Optimal-Degree-Four-Clique-Factor-Spectra-20261229/manuscript.md}{canonical manuscript}
+\bibitem{CKW} A. \'Custi\'c, B. Klinz and G. J. Woeginger, Geometric versions of the three-dimensional assignment problem under general norms, \emph{Discrete Optimization} \textbf{18} (2015), 38--55, Proposition 5.1. \url{https://pure.tue.nl/ws/portalfiles/portal/3926344/727891783477349.pdf}
+\end{thebibliography}
+\end{document}

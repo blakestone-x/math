@@ -1,0 +1,7 @@
+# Extendability of decomposable permutation patterns and infinite inflation families
+
+Every nontrivially sum- or skew-decomposable pattern has extendable avoiders. The finite length-six classification now certifies at least 704 of 720 patterns, with four known negative patterns and twelve remaining unresolved. Inflating the minimum entry of Elizalde's 325614 witness by any permutation of length t gives a nonextendable pattern, and an avoidance complex nonpure on every alphabet of size ≥4t+11.
+
+The [Elizalde source, arXiv:2612.40442v1](https://arxiv.org/abs/2612.40442v1) already gives the original nonpure counterexample and several positive cases; the original existence question was therefore already settled. The paper explicitly credits the 654 source-known positive cases, the older Elizalde–Hanlon–Hersh arguments, and the original negative witness. It does not claim a complete length-six or arbitrary-length classification.
+
+Four independent AI-assisted analytic/computational reviews (two for the short-pattern reduction and two for the inflation theorem) passed. Exact finite verification counts and their limitations are recorded in the manuscript, separate from the all-length analytic proof. Priority remains provisional; no external peer review or formal verification is claimed.
