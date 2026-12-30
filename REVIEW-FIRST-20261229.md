@@ -12,6 +12,11 @@
 
 - **[Matching threshold for generalized probe P5-free graphs](Graph-Theory/PaulusmaRauchVanLeeuwen-GeneralizedProbeP5FreeColoring-MatchingThreshold-AllFixedK-20261230/README.md).** For k=3 independent non-probes are polynomial by prior work, but allowing a perfect matching yields NP-completeness even with an explicit 2P2-free completion. Hard for every fixed k≥3 in this matching model; unrestricted hardness already known. Dual internal mathematical audit plus root checker replay. [Paper](Graph-Theory/PaulusmaRauchVanLeeuwen-GeneralizedProbeP5FreeColoring-MatchingThreshold-AllFixedK-20261230/manuscript.pdf).
 
+### 19:44 CST — Exact prime-factor covariance correction; stochastic arithmetic comparison
+
+- **[Uniform affine prime-factor covariance correction and full shift interval](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/README.md).** Unconditional difference between multiplicity and distinct-count covariance, uniformly in linear-size shifts and on fixed arithmetic progressions. Exact p-adic formula, full interval closure and fixed two-adic strata, not limits of each raw covariance. Historical same-site constants credited; dual cold audits and exact tail rational checks.
+- **[Balanced versus chain multiplication at every positive input mean](Mathematical-Physics/AndersonMoon-StochasticArithmetic-BalancedVsChain-AllInputMeans-ExactExponentialVarianceSeparation-20261230/README.md).** Strict exponential separation of stationary variance, covariance and fixed nonnegative sampling/long-run coefficients on complete balanced powers of two; extends known small-mean comparison. Independently replayed rational certificate, not a finite-size universal or hardware result.
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.
