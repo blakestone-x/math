@@ -8,7 +8,9 @@ The package accompanies the [manuscript](../../manuscript.pdf).
 
 - `BFSCopies.mc_free_root_reduction`: the actual amplified hub graph on 4k+1 copies, exact arbitrary-root target threshold 1+(4k+1)k, and a constructive FIFO witness. The no direction covers every start satisfying the necessary BFS and last-in order axioms; the yes direction constructs a root FIFO order.
 
-The algorithmic W[1]/FPT metatheory and complementary leaf dynamic program remain in the manuscript.
+- `BFSLeaf.fifo_exact` and `BFSLeaf.dp_exact`: exact discovery-batch order characterization, last-parent leaf count and finite layered dynamic program; exact factorial state and transition bounds.
+
+The general BFS queue implementation and W[1]/FPT metatheory remain in the manuscript.
 
 ## Reproduce
 
@@ -18,4 +20,4 @@ Lean 4.30.0-rc1 (commit 714601b), Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219
 LEAN_BIN=/path/to/lean MATHLIB_ROOT=/path/to/mathlib bash build.sh
 ```
 
-The script compiles the four sources and their separately importing axiom check files in a fresh temporary directory.
+The script compiles the five sources and their separately importing axiom check files in a fresh temporary directory.

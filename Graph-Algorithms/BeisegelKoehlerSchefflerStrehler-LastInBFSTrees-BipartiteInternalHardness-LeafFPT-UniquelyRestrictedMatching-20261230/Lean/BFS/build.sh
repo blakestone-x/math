@@ -8,8 +8,8 @@ test "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = a090f46da78e9af11fee348cd7ee47
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
-for module in BFSMatch BFSUR BFSLast BFSCopies; do
-  case "$module" in BFSMatch) expected=23;; BFSUR) expected=9;; BFSLast) expected=15;; BFSCopies) expected=28;; esac
+for module in BFSMatch BFSUR BFSLast BFSCopies BFSLeaf; do
+  case "$module" in BFSMatch) expected=23;; BFSUR) expected=9;; BFSLast) expected=15;; BFSCopies) expected=28;; BFSLeaf) expected=18;; esac
   "$LEAN_BIN" -j1 -o "$tmp/$module.olean" "$module.lean" | tee "$tmp/$module-source.log"
   "$LEAN_BIN" -j1 "Check$module.lean" | tee "$tmp/$module-check.log"
   for type in source check; do
@@ -20,4 +20,4 @@ for module in BFSMatch BFSUR BFSLast BFSCopies; do
   done
   diff -u "$tmp/$module-source.log" "$tmp/$module-check.log"
 done
-echo 'PASS: 75 declarations, matching source/import axiom reports'
+echo 'PASS: 93 declarations, matching source/import axiom reports'

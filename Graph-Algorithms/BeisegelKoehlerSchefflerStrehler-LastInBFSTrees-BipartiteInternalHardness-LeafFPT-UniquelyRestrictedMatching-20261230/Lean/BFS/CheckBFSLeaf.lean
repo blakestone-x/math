@@ -1,0 +1,19 @@
+import BFSLeaf
+#print axioms BFSLeaf.first_spec
+#print axioms BFSLeaf.last_spec
+#print axioms BFSLeaf.fifo_exact
+#print axioms BFSLeaf.batch_order_exists
+#print axioms BFSLeaf.compatible_exists
+#print axioms BFSLeaf.leaf_count_exact
+#print axioms BFSLeaf.layer_leaf_bound
+#print axioms BFSLeaf.score_ge_layer
+#print axioms BFSLeaf.choices_nonempty
+#print axioms BFSLeaf.score_le_best
+#print axioms BFSLeaf.best_attained
+#print axioms BFSLeaf.dp_exact
+#print axioms BFSLeaf.state_count
+#print axioms BFSLeaf.score_ge_any_layer
+#print axioms BFSLeaf.root_no_leaf
+#print axioms BFSLeaf.width_shortcut
+#print axioms BFSLeaf.small_layer_state_bound
+#print axioms BFSLeaf.pair_state_bound
