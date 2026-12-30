@@ -1,5 +1,24 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 19:07 UTC. Source/scope reservations only, not unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Verify actual main, primary latest versions and rolling 90-day/older work. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Invariant theory | Ha–Hai 2612.45713v1 Remark 6.5 | Determinant-character basis and monomial eigenvectors | Manuscript and independent review |
+| Extremal combinatorics | Wu–Li–Zhang–Ren 2612.46824v1 Conj. 5.1 | Higher uniformities, forbidden linear paths and cycles | Independent review |
+| Centroaffine geometry | Lindemann thesis Open 3.37/3.38 | Polynomial symmetry, completely split curvature | 3.37 on main; restricted 3.38 review |
+| Metric geometry | Gelman–Maor 2609.17719v1 | Radial boundary fibers with missing quadratic penalty but positive cubic penalty | Separate scope from existing zero quadratic/cubic theorem; review |
+| Algebra | Leuschke 2612.45527v1 | Arbitrary-field CM extensions and quantitative families | Manuscript review |
+| Directed graph genus | Chen/Babenko | Direct degree-two partition formula, balanced separation | Manuscript review |
+| Combinatorics | Wood 2611.19659v1 | Local recursive labels, Ramsey reduction, finite magma scope | Independent review |
+| Analysis | Bagnara–Grotto 2612.46983v1; Veronelli 2004.10682v2 | Logarithmic endpoint and Sobolev density | Audited papers |
+
+Pinned main before this update de8ac37716b709c9adacfabae08b71c4393703af. Recent duplicate stops: Su–Liu, van Delft, Freedman–Headrick, Gelman–Maor missing both quadratic and cubic terms. Consult actual canonical main and exact recent changed paths.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 18:04 UTC. Source/scope reservations only, not unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Verify actual main, primary latest versions and rolling 90-day/older work. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
