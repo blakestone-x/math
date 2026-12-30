@@ -9,3 +9,5 @@ For arbitrary binary-encoded integer weights on a complete directed graph, the a
 Sources: [Gutin–Patel, Problem 7.1](https://pure.royalholloway.ac.uk/files/25786892/ParaTSPJourRev1a.pdf) · [Gutin–Mnich, Open Problem 8](https://arxiv.org/html/2207.12278v2)
 
 [Lean dense completion](Lean/DenseZeroCycle/README.md)
+
+[Lean path forest and dense completion (71 declarations)](Lean/DenseZeroCycle/README.md) · [Lean normalization (38 declarations)](Lean/ATSPNormalize/README.md)

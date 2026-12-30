@@ -131,4 +131,6 @@
 
 | Geometric analysis | [Smooth unit-ball aura-sum counterexample](Geometry/PokornyRataj-WDC-AuraSum-Problem102-ExactDimensionThreshold-20261230/SmoothUnitBallCounterexample/README.md): negative examples in every d≥3 even with Euclidean ball zero set, globally Lipschitz semialgebraic auras and uniform exterior nondegeneracy. |
 
+| Formal algorithms | [ATSP integral off-diagonal normalization](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/Lean/ATSPNormalize/README.md): 38 further Lean declarations, exact reflection matching, integer potentials and stronger 80kn residual bound under small pairing score; 109 total. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
