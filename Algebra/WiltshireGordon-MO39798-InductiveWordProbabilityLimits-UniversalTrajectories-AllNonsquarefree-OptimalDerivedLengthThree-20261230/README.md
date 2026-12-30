@@ -1,0 +1,7 @@
+# Arbitrary word-probability trajectories along injective finite-group chains
+
+Full negative answer to [Wiltshire-Gordon's 2010 MathOverflow 39798](https://mathoverflow.net/questions/39798). For any nonsquarefree exponent N and prime p with k=v_p(N)≥2, any prescribed sequence in [0,1] can be approximated to arbitrary tolerances by the ordinary power-word probabilities of a strict chain of finite p-groups, all of fixed exponent p^(k+1) and derived length exactly three. All these chains can exhaust the same fixed countable locally finite group, independent of targets. Every nonempty compact subset of [0,1] can be the cluster set. Length three is optimal for maximal oscillations with liminf 0 and limsup 1.
+
+The no-gap construction is prior: [Yankovskiy arXiv:2612.39889v1](https://arxiv.org/abs/2612.39889v1) and [our optimal derived-length-three refinement](https://github.com/blakestone-x/math/tree/84dfa4b2d0b3c82cf0437b69d34d7b265005fe77/Algebra/Yankovskiy-PowerProbabilityGaps-OptimalDerivedLength-LogarithmicOrderScale-AllPrimePowers-20261230). The new proof identifies nested support embeddings and upgrades stages by integer direct powers to realize arbitrary trajectories. The [metabelian uniform gap](https://github.com/blakestone-x/math/tree/dc93ab67099a098c2cbf819eed3df778ac497fc5/Algebra/Yankovskiy-MetabelianGroups-UniformWordGap-AndSyndeticFailure-20261230) supplies the optimality restriction.
+
+[Paper](manuscript.pdf) · [Source](manuscript.tex) · [Verification](VERIFICATION.md)

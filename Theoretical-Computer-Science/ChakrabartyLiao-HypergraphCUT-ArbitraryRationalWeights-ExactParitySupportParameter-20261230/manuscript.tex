@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Weight-Independent CUT Queries for Structurally Small Weighted Hypergraph Cuts}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The positive parity expansion of a hypergraph cut function gives a canonical cardinality measure: the number of its positive Fourier parity penalties violated by a cut. We show that the earlier deterministic near-linear CUT-query certificate and fixed-parameter recovery method can use this cardinality in place of a numerical weight threshold. For arbitrary nonnegative rational edge weights, minimizing cut weight subject to at most $q$ violated parity terms takes $O(2^r r(q+1)n\log(2n))$ CUT queries and fixed-parameter computation time in rank $r$ plus $q$. In particular, if a weighted global or terminal minimum cut crosses at most $k$ distinct positive-weight original hyperedges, exact recovery is fixed-parameter in $r+k$, independent of the ratios or magnitudes of the weights.
+\end{abstract}
+\section{Statement}
+Let $H$ have known vertex set $V=[n]$, rank at most $r\ge2$, and arbitrary nonnegative rational edge weights. Its CUT oracle $f$ returns the exact total weight of crossing hyperedges. The positive parity expansion is
+\[
+ f(x)=\sum_T p_T\,\mathbf1[|T\cap x|\text{ odd}],
+ \qquad p_T=\sum_{e\supseteq T}2^{2-|e|}w_e,
+\]
+where $T$ ranges over nonempty even subsets of size at most $r$. Denote by $\mathcal P$ the set of those $T$ with $p_T>0$. This support is canonical, by uniqueness of the Fourier coefficients of the CUT function. Define its violation count
+\[
+ c(x)=|\{T\in\mathcal P:|T\cap x|\text{ odd}\}|.
+\]
+The count does not involve weight magnitudes.
+
+Our earlier deterministic extraction and parity-basis peeling theorem~\cite{base} constructs low-weight-cut certificates; the subsequent recovery theorem~\cite{recover} uses a clique support graph and separator treewidth reduction to optimize on a bounded-width quotient. We strengthen those results by replacing the numeric threshold with the above cardinality constraint.
+\begin{theorem}\label{main}
+For every $q\ge0$, there is a deterministic algorithm that minimizes $f(x)$ over nontrivial global cuts, or cuts separating specified terminals, subject to $c(x)\le q$, or reports that no such cut exists. It uses
+\[
+ O(2^r r(q+1)n\log(2n))
+\]
+CUT queries and $F(r+q)\operatorname{poly}(n,B)$ computation time for a computable function $F$, with $B$ a bound on oracle response bit lengths.
+
+If some unrestricted minimum-weight global or terminal cut crosses at most $k$ distinct positive-weight original hyperedges, using $q=2^{r-2}k$ returns an unrestricted minimum cut. This is fixed-parameter in $r+k$, independent of any lower bound on positive weights.
+\end{theorem}
+The classical oracle model and bounded-rank even- and linear-hypergraph certificate results are due to Chakrabarty and Liao~\cite{cl}. Our construction continues to use parity certificates, not actual hyperedge reconstruction. The unrestricted weighted statement above has a structural promise; it is not an arbitrary weighted minimum-cut algorithm with a query bound independent of optimal cut structure.
+\section{A count-threshold certificate}
+The deterministic parity extractor of~\cite{base} applies unchanged to arbitrary positive coefficients. Its mixed difference tests have exactly one sign, so neither integrality nor any positive lower bound is needed. Each layer extracts a basis over $\mathbb F_2$ spanning the initial residual support, then subtracts the full coefficients of the extracted vectors. We now run $L=q+1$ layers instead of using a weight-derived number of layers.
+
+Let $\mathcal P'\subseteq\mathcal P$ be the learned support and set
+\[
+ g(x)=\sum_{T\in\mathcal P'}p_T\mathbf1[|T\cap x|\text{ odd}],
+ \qquad c'(x)=|\{T\in\mathcal P':|T\cap x|\text{ odd}\}|.
+\]
+Suppose any parity term still in the residual is violated by $x$. It was present at the start of every layer. Because every layer's extracted basis spans its initial residual support, at least one basis vector in every layer is violated by $x$. These vectors are distinct: each extraction removes its entire coefficient. Hence $c'(x)\ge L>q$. It follows that
+\[
+ \begin{aligned}
+ c'(x)&\le q\iff c(x)\le q,\\
+ c'(x)&\le q\Longrightarrow c(x)=c'(x),\quad f(x)=g(x).
+ \end{aligned}
+\]
+This holds simultaneously for all cuts. There are at most $(q+1)n$ learned terms. The $O(2^r r n\log(2n))$ query cost per layer from~\cite{base} gives the claimed query bound.
+
+Rational arithmetic is exact. Each extraction is a sum or difference of oracle responses and already known coefficients, divided by a power of two of exponent at most $r+1$. The product of denominators of observed responses times $2^{O(rM)}$, with $M\le(q+1)n$ the number of extractions, bounds a common denominator for all quantities. Its bit length is polynomial in the number and response lengths of queries and in $rM$. In addition, the true positive coefficients cannot exceed a CUT response at any cut violating the corresponding term, by positivity. Thus these arithmetic operations have fixed-parameter polynomial bit complexity.
+\section{Small support-graph cuts and exact recovery}
+Form the simple support graph $G$ by making each learned parity set a clique, as in~\cite{recover}. We have a stronger edge-cut size bound than one obtained by summing sizes of crossing original hyperedges.
+\begin{lemma}
+For every $x$ with $c'(x)\le q$, the ordinary graph cut $\delta_G(x)$ has at most $q$ edges.
+\end{lemma}
+\begin{proof}
+If $ij$ is a support-graph edge, some learned term lies in a positive-weight original hyperedge containing $i,j$. Hence the pair $\{i,j\}$ belongs to $\mathcal P$. If $ij$ crosses $x$, that pair is violated. For a cut with $c'(x)\le q$, every violated support term belongs to $\mathcal P'$ by the count-certificate property. Therefore every crossing graph edge gives a distinct violated learned pair term, and the total number is at most $c'(x)\le q$.
+\end{proof}
+
+For global cuts, if $G$ is disconnected, a component gives cost and count zero; for terminals in different components likewise. If the terminals are in one component, other components may be assigned uniformly at no cost or count. In the connected case, a cut separating $s,t$ with count at most $q$ can be normalized to have both sides connected: move any same-side component not containing the designated terminal to the other side. Each clique term touching the moved component becomes monochromatic, so both parity weight and parity violation count cannot increase. Each move reduces the combined number of connected components of the two sides; hence the procedure terminates. The count remains at most $q$, so true and learned cost and count agree at every step. An optimum constrained cut thus has a minimal ordinary terminal edge separator of size at most $q$.
+
+We may now apply exactly the treewidth reduction construction of~\cite{recover} with bound $q$. Subdivide each support graph edge, apply the small-separator torso theorem of Marx, O'Sullivan and Razgon~\cite[Lemma 2.11]{mor}, and keep as candidates the graph edges whose subdivision vertices lie in the resulting candidate set. Contract all noncandidate graph edges. The quotient has treewidth bounded by a function of $q$; this follows from the explicit minor construction in~\cite{recover}. Since the normalized optimum is a minimal separator of size at most $q$, it survives this contraction.
+
+Each learned parity term maps to the subset of quotient classes in which it has odd multiplicity. This subset is contained in a quotient clique; its parity penalty is exactly the original term's penalty on a lift. Optimize the sum of weighted penalties in the usual binary-label tree decomposition dynamic program, now also storing a counter from zero to $q$ for number of violated terms. Each parity term is assigned to one containing bag and charged there once, both in the weight objective and, if violated, by one in the count. When projected supports coincide, retain separate terms or aggregate their weights and their multiplicities separately. Child and join costs and counters are added over disjoint assignments of terms; discard counts above $q$. Fix opposite terminal labels. Every resulting feasible cut lifts with $c'(x)\le q$ and therefore with exact true count and weight. Conversely the normalized constrained optimum descends, so the DP attains the exact constrained optimum. For global cuts, try every $t\ne s$ for one fixed $s$, since some such pair is separated by each nontrivial cut. No more CUT queries are used.
+
+\section{Structurally small weighted optima}
+If a cut crosses an original edge $e$, write its two nonempty shores in that edge as $A,B$. A nonempty even subset $T\subseteq e$ has odd intersection with the cut exactly when it has odd intersection both with $A$ and with $B$. There are precisely
+\[
+ 2^{|A|-1}2^{|B|-1}=2^{|e|-2}
+\]
+such subsets. Every violated positive parity term is contained in some crossing positive-weight original edge. Thus a cut crossing at most $k$ distinct positive-weight hyperedges violates at most $2^{r-2}k$ positive parity terms, independent of their coefficients. Under the promise in Theorem~\ref{main}, this count bound includes at least one unrestricted optimum. Minimizing over that restricted family therefore gives an unrestricted optimum as well.
+
+For ordinary weighted graphs ($r=2$), the positive parity terms are exactly the distinct positive-weight edges, after aggregating any parallel weights. The theorem then gives exact arbitrary-rational weighted minimum cuts under a bound on the number of distinct edges crossed by some optimum. Without that promise, the algorithm still optimizes exactly over cuts crossing at most the given number of positive edges. More generally for hypergraphs, the canonical count constraint is meaningful even when the original edge representation is not identifiable from the CUT function.
+
+Finally for nonnegative integer weights, every positive coefficient is at least $2^{2-r}$, so $f(x)\le k$ implies $c(x)\le2^{r-2}k$. The count-threshold formulation also recovers the earlier exact numeric threshold algorithm, with an ordinary support-cut bound of just $2^{r-2}k$. The new weight-independent formulation does not require this integrality.
+\begin{thebibliography}{9}
+\bibitem{base} B. Stone, Deterministic Near-Linear Small-Cut Queries for Bounded-Rank Hypergraphs, December 30, 2026. \href{https://github.com/blakestone-x/math/tree/9c2b7c6b8f46437869f0faf803a02c3f88e63f4b/Theoretical-Computer-Science/ChakrabartyLiao-HypergraphCUT-AllBoundedRanks-DeterministicNearLinearSmallCutQueries-20261230}{Manuscript}.
+\bibitem{recover} B. Stone, Fixed-Parameter Recovery of Small Hypergraph Cuts from Parity Certificates, December 30, 2026. \href{https://github.com/blakestone-x/math/tree/9d7eb5d52919038c9ccd5f8ac9fac6886ea6591e/Theoretical-Computer-Science/ChakrabartyLiao-HypergraphCUT-FPTRecovery-PositiveParityCertificates-TreewidthReduction-20261230}{Manuscript}.
+\bibitem{cl} D. Chakrabarty and H. Liao, Query Complexity of Hypergraph Connectivity and Learnability Using CUT Oracles, ESA 2026, Article 150. \href{https://doi.org/10.4230/LIPIcs.ESA.2026.150}{doi:10.4230/LIPIcs.ESA.2026.150}.
+\bibitem{mor} D. Marx, B. O'Sullivan and I. Razgon, Finding small separators in linear time via treewidth reduction, ACM Trans. Algorithms 9(4), 2013. \href{https://doi.org/10.1145/2500119}{doi:10.1145/2500119}.
+\end{thebibliography}
+\end{document}

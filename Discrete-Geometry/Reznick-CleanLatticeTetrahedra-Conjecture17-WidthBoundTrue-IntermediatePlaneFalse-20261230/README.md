@@ -10,3 +10,4 @@ The tetrahedron $\operatorname{conv}(0,e_1,e_2,(3,5,23))$ has width three and pr
 
 Source: [Bruce Reznick, Clean Lattice Tetrahedra, Conjecture 17](https://arxiv.org/abs/math/0606227). Scope is the source's **clean tetrahedra**, not arbitrary non-clean lattice tetrahedra.
 
+[Lean proof of both explicit negative witnesses (40 declarations)](Lean/Reznick/README.md), including actual real convex hull, topological frontier, interior integer lattice points, and minimum over integer linear functionals.

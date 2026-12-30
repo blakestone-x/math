@@ -1,0 +1,9 @@
+# Verification and scope
+
+Primary source: [Chakrabarty–Liao, ESA 2026 Article 150](https://doi.org/10.4230/LIPIcs.ESA.2026.150). The source CUT oracle model and its even-parity/linear special cases are credited. This is a distinct structural parameterization of exact weighted recovery, not an unrestricted weighted minimum-cut bound independent of cut structure or an algorithm for recovering odd hyperedges.
+
+The deterministic extraction proof is in the [immutable certificate manuscript](https://github.com/blakestone-x/math/tree/9c2b7c6b8f46437869f0faf803a02c3f88e63f4b/Theoretical-Computer-Science/ChakrabartyLiao-HypergraphCUT-AllBoundedRanks-DeterministicNearLinearSmallCutQueries-20261230), and bounded-width quotient proof in the [immutable FPT recovery companion](https://github.com/blakestone-x/math/tree/9d7eb5d52919038c9ccd5f8ac9fac6886ea6591e/Theoretical-Computer-Science/ChakrabartyLiao-HypergraphCUT-FPTRecovery-PositiveParityCertificates-TreewidthReduction-20261230). The latter uses the prior small-separator torso theorem of [Marx–O'Sullivan–Razgon, Lemma 2.11](https://arxiv.org/abs/1110.4765).
+
+Independent mathematical audits reconstructed the count-threshold basis argument, exact full parity-count/cost, crossing pair charge, connected-side normalization and count-preserving quotient DP, exact rational bit complexity, and structural optimal-cut promise.
+
+Run node verify.js for the exact finite diagnostic. It tests all labeled simple hypergraphs on 2–4 vertices for parity thresholds 0–2, plus a fixed seed of weighted mixed-rank instances on 5–8 vertices. It checks every cut's learned and full parity counts and exact costs in the low-count regime, graph crossing pair bound, the upper bound in terms of original crossing hyperedge count, and previously used extraction and basis invariants. See verification.log. Integer-scaled weights provide exact representative instances; general rational domain follows from the proof.
