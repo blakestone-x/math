@@ -34,6 +34,10 @@
 
 - **[Matching-threshold mathematical construction Lean-verified](Graph-Theory/PaulusmaRauchVanLeeuwen-GeneralizedProbeP5FreeColoring-MatchingThreshold-AllFixedK-20261230/lean/README.md).** Actual arbitrary finite input graph and ordinary fixed K≥3 coloring equivalence, exact degrees and matching structure, explicit 2P2/P5-free completion; 36 theorems, 72 matching source/importer standard-or-fewer axiom reports, including fresh local portable build. Complexity-theory conclusion and polynomial encoding remain prose. No hosted CI claim.
 
+### 19:58 CST — Prime-factor covariance correction: Fourier vanishing without smoothing
+
+- **[Uniform Rajchman law, every convolution power singular](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/RajchmanAndAllConvolutionPowers/README.md).** Every nonproportional fixed affine/AP joint correction law has Fourier transform vanishing in all directions at infinity, while every finite convolution power remains carried by a Hausdorff-dimension-zero set with open-box support. Vaughan and Heath-Brown prime oscillatory estimate, classical sparse singularity and Garcia scalar convolution prior credited. No polynomial decay or raw count correlation claim; dual hard independent audits.
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.

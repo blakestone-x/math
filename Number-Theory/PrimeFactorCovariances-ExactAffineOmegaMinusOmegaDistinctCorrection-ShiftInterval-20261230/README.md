@@ -14,3 +14,6 @@ Scope: no assertion about convergence of either individual raw covariance, raw i
 
 
 **[Joint affine singular laws and full-dimensional support](SingularJointLawsAndFullDimensionalSupport/README.md).** Further exact theorem: the joint covariance-correction law is carried by a set of Hausdorff dimension zero while its support contains an open box under nonproportional forms, on every fixed progression; every nonzero projection atomless under these assumptions. Scalar sign frequencies exist. No raw covariance convergence claim.
+
+
+**[Rajchman and every finite convolution power](RajchmanAndAllConvolutionPowers/README.md).** Ambient Fourier transform vanishes uniformly at infinity under nonproportional forms, yet every finite convolution power is still carried by a set of Hausdorff dimension zero. No positive Fourier L^s integrability or polynomial decay; scalar prior for distinct ratio process credited. New concrete rational phase estimate uses classical Vaughan/Heath-Brown methods.
