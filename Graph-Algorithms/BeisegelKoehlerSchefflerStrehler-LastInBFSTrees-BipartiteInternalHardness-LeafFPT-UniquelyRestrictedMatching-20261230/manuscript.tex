@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\UR}{\operatorname{urm}}
+\title{Last-in Breadth-First Search Trees on Bipartite Graphs:\\Hardness for Internal Vertices and Tractability for Leaves}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Beisegel, Köhler, Scheffler and Strehler (IPEC 2026) leave the parameterized complexity of maximizing internal vertices of last-in breadth-first search trees open. We prove W[1]-hardness even on connected bipartite graphs of radius at most two. The reduction establishes W[1]-hardness of Uniquely Restricted Matching on bipartite graphs by an ordered group construction, relates that matching number exactly to a fixed-root search objective, and removes the root restriction by a bounded-copy amplification. For the complementary problem of maximizing leaves on bipartite graphs, we prove fixed-parameter tractability by the leaf target using a permutation dynamic program over breadth-first layers.
+\end{abstract}
+
+\section{Problems and results}
+For a connected simple graph, a breadth-first search (BFS) order is obtained by ordinary FIFO search with an arbitrary start and arbitrary adjacency-list orders. Its \emph{last-in tree} attaches every nonfirst vertex to the latest of its earlier neighbors. A rooted vertex is internal when it has a child; leaves are nonroot vertices without children.
+
+Beisegel et al.~\cite{source} leave the Max-Internal and Max-Leaf last-in BFS tree entries open in Table~1. We address the first on general graphs by a hardness result on a restricted subclass and the second algorithmically on bipartite graphs.
+\begin{theorem}
+Given a connected bipartite graph of radius at most two and an integer \(t\), deciding whether some BFS order has a last-in tree with at least \(t\) internal vertices is W[1]-hard parameterized by \(t\).
+\end{theorem}
+\begin{theorem}
+Given a connected bipartite graph and a leaf target \(k\), one can decide whether some BFS order has a last-in tree with at least \(k\) leaves, and construct such an order if it exists, in deterministic time \((k!)^2 n^{O(1)}\).
+\end{theorem}
+A matching is \emph{uniquely restricted} if its saturated vertices induce a graph with that matching as their only perfect matching. We also prove:
+\begin{theorem}
+Uniquely Restricted Matching is W[1]-hard parameterized by the requested matching size, on bipartite graphs without isolated vertices.
+\end{theorem}
+General-graph hardness for the matching problem is due to Chaudhary and Zehavi~\cite{chaudhary}; see also the subsequent parameterized study~\cite{urz}. The proof below gives the bipartite restriction directly. The classical alternating-cycle characterization of Golumbic, Hirst and Lewenstein~\cite{golumbic} underlies our construction.
+
+\section{A bipartite matching reduction}
+\begin{lemma}
+A matching of size \(s\) in a bipartite graph with sides \(A,B\) is uniquely restricted if and only if its pairs can be numbered \((a_i,b_i)\), \(i=1,\ldots,s\), with \(a_i\in A\), \(b_i\in B\), such that
+\[
+ a_jb_i\notin E\qquad(j>i).
+\]
+\end{lemma}
+\begin{proof}
+Make a digraph on the matched pairs and put an arc \(i\to j\) for every edge \(a_ib_j\) with \(i\ne j\). A directed cycle permits cyclic reassignment of the partners, giving a second perfect matching. Conversely a second perfect matching gives a nonidentity permutation of partners, and a nontrivial cycle of that permutation is a directed cycle. The required numbering is exactly a topological order. Submatchings inherit the property by restricting the numbering.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 3]
+Reduce from Multicolored Clique~\cite{cygan} with \(q\ge2\) vertex groups \(V_1,\dots,V_q\); one must choose one vertex from each group, with every two chosen vertices adjacent. Remove within-group edges. Empty groups or empty pairwise edge sets give immediate negative instances and can be mapped to a fixed negative instance (one edge, target two).
+
+Make \(g=q+\binom q2\) ordered base groups: the \(q\) vertex groups first, then one group for each pair of distinct vertex groups, in any fixed order. Each base group has \(R=2g^2+1\) sublevels, numbered \(1,\ldots,R\). In a vertex group, each sublevel has an \(A\)-vertex for every possible vertex label in that group and one dummy \(B\)-vertex. In a pair group, each sublevel has one dummy \(A\)-vertex and a \(B\)-vertex for every edge label between the two corresponding original vertex groups. All of these are distinct vertices.
+
+All graph edges join \(A\) to \(B\). Within a base group, an \(A\)-vertex at level \(u\) is adjacent to every \(B\)-vertex at level \(v\) if and only if \(u\ge v\). Between different base groups \(i,j\), the block \(A_i\)--\(B_j\) is complete if \(i>j\). If \(i<j\) it is empty, except when \(i\) is a vertex group involved in the pair group \(j\). In that case join the two vertices exactly when the label on \(A_i\) differs from the endpoint of the edge label on \(B_j\) in that vertex group. This rule is independent of the sublevels. Diagonal sublevel blocks ensure there are no isolated vertices.
+
+Set the matching target to \(K=Rg\). A multicolored clique determines a label in each vertex group and the corresponding edge label in each pair group. At each sublevel select the diagonal pair with that label and the dummy on the opposite side. Order the \(Rg\) pairs by decreasing group and then decreasing sublevel. The backward edges of Lemma~4 are absent: within a group the later row has lower sublevel, across groups the relevant upper block is empty or tests two agreeing labels. The matching is uniquely restricted.
+
+Conversely, let a uniquely restricted matching have at least \(Rg\) pairs, in the triangular numbering of Lemma~4. The subsequence of matches within any one base group contains at most \(R\) pairs. Indeed a pair uses sublevels \(u\ge v\), and a later such pair must have its \(A\)-sublevel strictly below \(v\), since otherwise it is adjacent to the earlier \(B\)-vertex.
+
+A complete cross-group block contributes at most one pair: two would have a backward edge. A block testing disagreement contributes at most two. For if three pairs in this block occur in the triangular numbering, let \(x_l\) be their vertex labels and \(y_l\) the corresponding endpoint labels. Backward absence yields \(x_2=y_1\) and \(x_3=y_1=y_2\); consequently \(x_2=y_2\), contradicting the existence of its matched edge. Empty blocks contribute none. Thus the total number of cross-group pairs is at most \(2g(g-1)<R\).
+
+Every base group must have an internal pair; otherwise the total is strictly less than \(R(g-1)+R=Rg\). Choose one internal pair from each base group. If \(i<j\), the pair from \(j\) must precede that from \(i\), as the complete reverse block \(A_j\)--\(B_i\) would otherwise be a backward edge. For each vertex group and incident pair group, the corresponding upper-block edge between their chosen labels is therefore absent. These absent edges require that every chosen edge label agrees with its two selected endpoints. Hence the selected vertices form a multicolored clique.
+
+The graph size is \(f(q)n^{O(1)}\) and \(K=Rg\) depends only on \(q\). This is a parameterized many-one reduction.
+\end{proof}
+
+\section{Maximizing internal vertices}
+For a bipartite graph \(H\) with no isolated vertices and at least one edge, write its bipartition as \(A,B\). Form \(Q\) by adding a vertex \(r\) on the \(B\)-side adjacent to every vertex of \(A\). The graph has radius at most two and diameter at most four.
+
+\begin{lemma}
+Among BFS orders of \(Q\) starting at \(r\), the maximum internal number of the last-in tree equals \(1+\UR(H)\).
+\end{lemma}
+\begin{proof}
+The first layer is \(A\), in an arbitrary order, and the second is \(B\). Every \(A\)-vertex has parent \(r\); every \(B\)-vertex has as parent its latest neighbor of \(A\). The internal vertices are \(r\) and the distinct latest-neighbor vertices of \(A\).
+
+Pick one child per such \(A\)-vertex. These distinct parent-child pairs, numbered by the visit order of their parents, satisfy the backward absence condition in Lemma~4. Hence there are at most \(\UR(H)\) of them. Conversely, put the unmatched \(A\)-vertices first in arbitrary order, then the matched \(A\)-vertices in a triangular numbering of any uniquely restricted matching. Each matched \(B\)-vertex then has exactly its designated mate as its latest \(A\)-neighbor. Every such first-layer permutation is realized by choosing the order of the adjacency list of \(r\); any ensuing FIFO order of \(B\) works.
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+The start vertex in the question is not prescribed. Given a bipartite matching instance \((H,k)\), where \(k\ge1\), take \(h=4k+1\) disjoint copies of \(H\) and a single vertex \(r\) adjacent to all their \(A\)-vertices. Call the resulting graph \(Q_h\), and set target \(t=1+hk\). Again it is connected bipartite, with radius at most two and diameter at most four. If \(\UR(H)\ge k\), BFS from \(r\), using the permutations of Lemma~5 within each copy, achieves at least \(t\) internal vertices; there are no edges between different copies.
+
+Suppose \(\UR(H)\le k-1\). If BFS starts at \(r\), each copy contributes at most \(k-1\). Otherwise let the copy containing the start be exceptional. Every path from the start to another copy must pass through \(r\). Each normal copy consequently has all its \(A\)-vertices in layer \(d(\mathrm{start},r)+1\) and \(B\)-vertices in the following layer. Its \(B\)-vertices cannot have children, and its \(A\)-vertices cannot have a child outside the copy. Restricting the first of these layers to the copy and applying the latest-neighbor argument bounds its contribution by \(k-1\), regardless of interleaving with other copies.
+
+In the exceptional copy together with \(r\), distances from the start equal distances computed in that subgraph: leaving it requires passing through \(r\) and returning through \(r\). This subgraph has diameter at most four and is bipartite. Choose one child for each internal vertex of the exceptional copy (excluding \(r\)). The chosen edge lies in that copy together with \(r\), because no other copy has an edge to such a vertex. Group these edges by the consecutive BFS layers containing their endpoints. There are at most four layer pairs, since all distances in that subgraph are at most four.
+
+Within one layer pair the chosen edges form a matching. Number its parents in their visit order; every such parent is before every child in the next layer. A backward edge would contradict the definition of the earlier parent's chosen child's last-in parent. By Lemma~4 the chosen edges in the layer pair form a uniquely restricted matching in that subgraph (the bipartition is interchanged when appropriate). Removing its pair involving \(r\), if any, leaves a uniquely restricted matching of \(H\). It thus has at most \(\UR(H)+1\le k\) pairs. Summing over the layers, the exceptional copy contributes at most \(4k\) internal vertices. Including \(r\) separately, the total is at most
+\[
+ 1+(h-1)(k-1)+4k=1+4k^2 <1+hk .
+\]
+This proves the soundness for all roots. The output target is quadratic in the matching target, and Theorem~3 gives the required hardness. Instances with no edges or trivial thresholds may be decided and mapped to fixed instances.
+\end{proof}
+
+\section{Maximizing leaves}
+\begin{proof}[Proof of Theorem 2]
+Handle a one-vertex graph directly (the root is not a leaf); for \(n\ge2\), thresholds \(k\le1\) and \(k>n-1\) are immediate. For every possible root \(r\), let \(L_0=\{r\},L_1,\dots,L_d\) be its BFS distance layers. Since the graph is bipartite, every edge connects consecutive layers. Thus last-in parents respect layers: the parent of a vertex in \(L_{i+1}\) is its latest neighbor of \(L_i\). Distinct vertices in one layer have disjoint descendant sets in the tree, and hence each layer has at most as many vertices as the tree has leaves. If any layer has size at least \(k\), an arbitrary BFS from this root gives a positive witness.
+
+Otherwise every layer has fewer than \(k\) vertices. Enumerate their permutations. Given a permutation \(\pi\) of \(L_i\), let
+\[
+ e_\pi(v)=\min\{j:\pi_jv\in E\},\qquad
+ p_\pi(v)=\pi_{\max\{j:\pi_jv\in E\}}
+ \quad(v\in L_{i+1}).
+\]
+A permutation \(\sigma\) of \(L_{i+1}\) can follow \(\pi\) in FIFO BFS exactly when the sequence of \(e_\pi(v)\) along \(\sigma\) is nondecreasing. Indeed newly discovered vertices are appended when their first earlier-layer neighbor is processed; the order within each such discovery batch is arbitrary. Conversely choose each processed vertex's adjacency order to realize the corresponding batch order. Induction over the layers realizes all sequences of compatible permutations.
+
+The number of leaves in \(L_i\) is then
+\[
+ |L_i|-|\{p_\pi(v):v\in L_{i+1}\}|.
+\]
+It depends only on \(\pi\), not \(\sigma\). In the last layer every vertex is a leaf, and the root makes no contribution in a nontrivial graph. Construct a layered acyclic digraph of the permutations, with arcs exactly for the compatible transitions and weights given by this leaf contribution. A maximum-weight path from the unique permutation of \(L_0\) to the final layer, plus \(|L_d|\), finds the optimum for the chosen root. Predecessor pointers reconstruct the BFS order and the last-in tree. There are at most \((k-1)!\) states per layer, and testing all consecutive-layer pairs and all roots takes \((k!)^2n^{O(1)}\) time.
+\end{proof}
+
+The leaf algorithm uses the absence of same-layer edges. It does not settle Max-Leaf last-in BFS trees on arbitrary graphs. Neither result concerns first-in BFS trees or the open XP question for maximizing leaves in (lexicographic) DFS trees.
+
+\begin{thebibliography}{9}
+\bibitem{source} J. Beisegel, E. Köhler, R. Scheffler and M. Strehler. On kernels and leaves: Searching for bare and lush trees. IPEC 2026, 18:1--18:18. doi:10.4230/LIPIcs.IPEC.2026.18; arXiv:2609.29451v1.
+\bibitem{chaudhary} J. Chaudhary and M. Zehavi. Parameterized results on acyclic matchings with implications for related problems. J. Comput. Syst. Sci., 2025. arXiv:2307.05446v1.
+\bibitem{urz} J. Chaudhary, I. Sau and M. Zehavi. A parameterized perspective on uniquely restricted matchings. Procedia Comput. Sci. 273 (2025), 509--516. doi:10.1016/j.procs.2025.10.339.
+\bibitem{golumbic} M. C. Golumbic, T. Hirst and M. Lewenstein. Uniquely restricted matchings. Algorithmica 31 (2001), 139--154.
+\bibitem{cygan} M. Cygan et al. Parameterized Algorithms. Springer, 2015.
+\end{thebibliography}
+\end{document}
