@@ -179,4 +179,7 @@
 | Number theory | [Frobenius–Mirimanoff finite polylogarithm orbit barrier](Number-Theory/FrobeniusMirimanoff-FinitePolylogarithms-ExactS3OrbitBarrier-AllHigherWeights-20261230/README.md): for each fixed weight n≥4 and bounded ordinary coefficient degree, no new S3 orbit identity modulo lower-weight products for sufficiently large primes; multivariate divisor-direction criterion. |
 | Geometry of numbers | [Random Construction A short-coset Poisson law](Geometry/WangZhang-AdmissibleLpBall-RandomConstructionA-Poisson-RootNLogPolynomialFactor-20261230/README.md): relative rare-zero asymptotic for growing mean and polynomial improvement c√(n/log n) over the Wang–Zhang stated admissible index scale. |
 
+| Probability | [Strong super-Gaussian mixed convolution](Probability/Palmer-StrongSuperGaussianity-GaussianScaleMixtureConvolution-AllDimensions-ExactClosureAndStrictness-20261230/README.md): every radial squared-logconvex density remains squared-logconvex after convolution with any isotropic Gaussian scale mixture in every dimension, with exact strictness. |
+| Formal convex analysis | [Symmetric matrix logarithm Hessian](Analysis/Solberg-MatrixLogarithmConvexity-MO478522-ExactFinitePSDClassification-SupportGraphTrichotomy-20261230/Lean/MatrixHessian/README.md): 52 Lean declarations for finite column PSD criterion, singular kernel classes, strict Hessian and literal rational 3×3 counterexample. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
