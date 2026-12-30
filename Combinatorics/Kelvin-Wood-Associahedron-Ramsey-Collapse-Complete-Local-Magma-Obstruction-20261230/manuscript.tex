@@ -1,0 +1,84 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Ramsey collapse and sharp local-state obstructions for recursive associahedron colorings}
+\author{Stone Research -- Kelvin research lane}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Wood's eight-color associahedron construction pairs a four-state recursive label with a parity bit. We show four local states remain necessary even when the binary operation is arbitrary, depends on interval and split positions, and leaf labels are arbitrary. A finite Ramsey reduction collapses every bounded-state position-dependent scheme to a fixed magma with constant leaf labels. Exact independent enumerations prove every three-state magma has a monochromatic odd cycle by nine leaves, and every four-state magma has a monochromatic edge by seven leaves. Consequently every valid uniform four-state magma-plus-bit scheme realizes all eight output pairs over all orders. This is a sharp obstruction for a specific class of local schemes, not an ordinary chromatic-number lower bound.
+\end{abstract}
+
+\section{Framework and Ramsey reduction}
+Let $\mathcal T_n$ be ordered full binary trees on $n$ leaves, with adjacency by one associativity rotation at any interior node (the associahedron rotation graph). Fix a finite state alphabet $S$ and an auxiliary output alphabet $B$. Leaf labels may be arbitrary, and a node spanning leaves $(i,k]$ with split $j$ applies an arbitrary binary table $M_{ijk}:S^2\to S$ to its child labels. Tables may depend on all three boundaries and on $n$. Let $\lambda(T)$ be the resulting root label, and $\beta(T)\in B$ any function, including one arbitrary bit. A proper coloring of the specified form is $T\mapsto(\lambda(T),\beta(T))$.
+
+Wood \cite[Theorem 1]{W} gives a four-state plus bit construction of an eight-coloring of every associahedron, and \cite[Section 3, Theorem 4]{W} rules out at most three realized labels in the fixed-quasigroup, constant-leaf setting. Our lower bound permits arbitrary noncanceling magmas and changing positional tables.
+
+\begin{theorem}[Ramsey collapse]
+For fixed $S,B$, a positional recursive scheme of the specified form exists for arbitrarily large leaf counts if and only if there is a single binary operation $Q:S^2\to S$ and a single constant leaf label $t\in S$ giving proper root-label/auxiliary colorings for every leaf count.
+\end{theorem}
+\begin{proof}
+The reverse implication is immediate. Fix a desired block count $k$ and consider a sufficiently large properly colored $n$-leaf graph. Color each pair of ordered leaf boundaries $i<j$ by the label of a fixed canonical subtree on $(i,j]$ (say the left comb). There are at most $|S|$ colors. Color each triple of boundaries $i<j<l$ by its entire table $M_{ijl}$, with at most $|S|^{|S|^2}$ colors. Successive finite hypergraph Ramsey arguments, first for triples then pairs, yield $k+1$ boundaries $b_0<\cdots<b_k$ homogeneous for both colorings. Each consecutive block has a chosen fixed subtree root label $t$, and every internal composition of these consecutive blocks uses one table $Q$.
+
+Substitute the fixed block trees into any $k$-leaf tree; attach the fixed outside leaves in a deterministic surrounding binary context. Adjacent block trees embed into actual adjacent trees at size $n$. Their local block root labels are computed entirely by $Q$ with constant $t$. If adjacent local labels are equal, their large-tree root labels are also equal by deterministic computation in the fixed context; then their auxiliary colors differ. Hence the restricted auxiliary function together with local labels properly colors every $k$-leaf tree.
+
+For every $k$ some pair $(Q,t)$ works, and there are finitely many such pairs. One pair works for arbitrarily large $k$. Any smaller order embeds into a larger one by a fixed context; equal local labels still give equal global labels. Restricting the auxiliary function proves that this single pair works at every order. No cancellation assumption is necessary.
+\end{proof}
+
+\section{Three states: exact odd-cycle obstruction}
+\begin{theorem}
+For every binary operation on at most three states and any constant leaf label, some $n\le9$ has an odd cycle all of whose rotation edges preserve the root label. Thus no such magma plus one bit properly colors every order. In the more general positional setting with at most three states and one bit, proper colorings are impossible for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Pad the alphabet to three states if necessary, preserving the original operation on its closed subset. Relabel the constant leaf to 0. There are $3^9=19,683$ tables. Enumerate all ordered full binary trees up to nine leaves by Catalan recursion, and their rotation graph. For each table evaluate the root labels bottom-up and retain only graph edges whose endpoints have equal labels. A one-bit auxiliary function exists exactly when this retained graph is bipartite. The accompanying exact checker tests bipartiteness by breadth-first parity propagation for each connected component, rejecting precisely upon a contradictory parity. The successive counts of surviving tables, after each specified order, are
+\[
+\begin{array}{c|rrrrrr}
+ n&4&5&6&7&8&9\\\hline
+ \text{surviving tables}&11880&5496&662&92&8&0 .
+\end{array}
+\]
+The eight survivors at order eight (base-three row-major table indices) are 2665, 4057, 9226, 10618, 11459, 11621, 12155, 12317. All are rejected by nine leaves. Two independently implemented exact checkers use recursive rotation adjacency and interval-set adjacency, respectively. They reproduce the same counts. To see completeness of the latter adjacency, a full binary tree corresponds to a maximal compatible family of proper internal leaf intervals, equivalently the diagonals of its triangulation. Two such maximal families differing by just one interval are related by a flip, i.e. one rotation. Thus both adjacency constructions are exact. Bipartite testing contains no approximation; any rejected table has an actual odd cycle in the equal-root subgraph. An odd cycle at a smaller order persists through a fixed context embedding.
+
+The positional result now follows from Theorem 1. Explicitly write $R_j(m;c)$ for a Ramsey number for $j$-subsets into $c$ colors. If the boundary count $n+1$ is at least $R_3(R_2(10;3);19683)$, the above construction embeds nine constant-labeled blocks using one table; the odd cycle (possibly padded from a smaller number of blocks) contradicts any auxiliary bit. This finite bound is not optimized.
+\end{proof}
+Together with Wood's known construction, this shows the exact minimum local-state alphabet for proper recursive root-label-plus-bit colorings at arbitrarily large orders is four. It does not give a lower bound of seven or eight on the ordinary chromatic number.
+
+\section{Four states: root-label obstruction and all eight realized pairs}
+\begin{lemma}
+For every binary operation on four states and any constant leaf label, a rotation preserves the root label in some order $n\le7$.
+\end{lemma}
+\begin{proof}
+Relabel the initial leaf to 0. If $Q(0,0)=0$, the two three-leaf trees have label 0. Otherwise a permutation fixing 0 sends $Q(0,0)$ to 1, so fix this entry without loss of generality.
+
+The remaining entries are enumerated by a partial-table search. For each order and each tree, recursively evaluate assignments so long as all accessed entries are known. On encountering an unknown entry, return its index. If two fully evaluated adjacent trees agree, the current partial table and every completion fail, so prune that branch. Otherwise choose an unknown entry reported by an unresolved tree and recurse assigning each of the four values. If all evaluations through the chosen orders are known with no conflict, the branch would be a survivor. This is exhaustive: a pruned equality depends only on fixed entries; a branch into all four possible values covers all completions; and if all trees are evaluated, any still-unassigned entries cannot change those evaluations.
+
+The original checker visits 10,829 nodes, with cuts at orders $3,4,5,6,7$ of $4,628,5004,2320,166$, respectively. It has zero survivors and never needs orders above seven. The independent checker uses a different interval-based adjacency and unknown-cell selection and explicitly stops at order seven: 10,425 nodes, cuts $4,628,4740,2281,166$, zero survivors. The two searches are exact finite certificates with source code included. This proves the lemma without any assumption about the ordinary chromatic number.
+\end{proof}
+
+\begin{theorem}
+Suppose a fixed magma on at most four states, a constant leaf label, and one auxiliary bit properly color every rotation graph. Then all eight label-bit output pairs occur over the collection of all orders.
+\end{theorem}
+\begin{proof}
+By the three-state obstruction the realized submagma $S'$ has exactly four elements. Let $D\subseteq S'$ consist of labels which occur on both endpoints of some rotation edge at some order. It is a two-sided ideal: for a witnessed equal-label pair and any realizing tree for a second label, append the same tree on either side to both endpoints. The resulting pair remains adjacent and its equal label is the corresponding product. The previous lemma implies $D\ne\emptyset$.
+
+If $D$ were proper, it would be a closed magma with at most three elements. Choose $d\in D$ and a fixed realizing tree for $d$. By Theorem 2 this smaller magma, with constant leaf $d$, has a monochromatic odd cycle at some order. Substitute that same realizing tree for each leaf across the cycle. Substitution embeds the rotations as genuine rotations, and all local labels are those computed in $D$. The images of the cycle are distinct and its edges preserve the root label. This contradicts the auxiliary bit. Hence $D=S'$. Each label occurs at both ends of a rotation edge, so the two bit values must both occur with that label. The witnesses may occur at different leaf counts; no simultaneous realization at every fixed order is implied.
+\end{proof}
+
+\section{Simultaneous saturation for Wood's affine operation}
+For completeness consider the source's explicit operation on $\mathbb F_2^2$,
+\[
+ Q(a,b)=(a_0+a_1+b_0,\ a_1+b_0+b_1+1).
+\]
+An exact interval dynamic program computes all attainable root labels for each leaf-label word, by taking the union of $Q$ of the left and right attainable label sets over every possible split. For word lengths one through six, the numbers of unsaturated words (words not attaining all four labels) are $4,16,64,256,64,0$ out of $4^n$. The included exact checker enumerates all 4,096 length-six words, so every six-leaf block is label-saturated regardless of leaf choices. The equations for a label-preserving local rotation of three blocks are $b_0=a_1+1,b_1=c_0$ (source Lemma 3), with resulting common label $(a_0+1,c_1+1)$. The labels of each of three consecutive six-leaf blocks can be chosen independently, so every one of the four labels occurs as the common root label of some adjacent block trees. The source operation is separately bijective, thus a fixed context with outside leaves sends these four common labels bijectively to the global labels. At every order $n\ge18$ and with any fixed leaf labels, every global label therefore occurs on an equal-label edge and any proper label-plus-bit coloring must realize all eight pairs simultaneously. This last assertion is for this particular operation; it is not asserted for all position-dependent magmas.
+
+\section{Sources and verification}
+Wood's affine operation and eight-color upper bound and fixed-quasigroup lower argument are prior. The new contributions are the general positional Ramsey reduction, exact finite obstructions without cancellation/Latin assumptions, and realized-output corollaries. All analytic steps were independently checked. The three-state and four-state enumerations were independently implemented and replayed. No ordinary chromatic-number dependency is used. No external priority or formal Lean claim.
+
+\begin{thebibliography}{9}
+\bibitem{W} D. R. Wood, \emph{Associahedra are 8-colourable}, arXiv:2611.19659v1, November 2026. \url{https://arxiv.org/abs/2611.19659v1}.
+\end{thebibliography}
+\end{document}
