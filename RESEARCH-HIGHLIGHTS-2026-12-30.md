@@ -329,4 +329,7 @@
 
 | Formal mathematics | [Complete finite temporal reachability reduction and exact optimum](Graph-Algorithms/EnrightMeeksSkerman-SingletonTemporalReachability-DirectedFeedbackArcVertexOne-ParaNPHard-20261230/Lean/Complete/README.md): actual literal graph, consecutive timing order, both reduction directions, all-walk reachability, and exact K/K+1 optimum; combined 67 checked Lean declarations. |
 
+| Additive number theory | [Power-saving S-integer Furstenberg–Sárközy density](Number-Theory/Pandey-SIntegerFurstenbergSarkozy-PolynomialDensitySaving-LocalMultiplicityModuli-TriangularFourierWeights-20261230/README.md): improves the source inverse log-log rate all the way to O(N^−c_d) in its physical range N, via additive local multiplicity moduli and triangular Fourier weights. |
+| Convex geometry | [Smooth shadows do not control ambient Hölder normals](Geometry/SmoothConvexShadows-MO114540-AllProperProjections-C1Sharp-NoHolderNormal-20261230/README.md): every proper shadow C∞ positively curved with a common lower curvature bound while the ambient C¹ normal map fails every Hölder exponent; exact uniform Hölder criterion. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

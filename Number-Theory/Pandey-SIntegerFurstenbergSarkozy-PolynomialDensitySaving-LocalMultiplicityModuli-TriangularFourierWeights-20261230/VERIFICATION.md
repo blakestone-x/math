@@ -1,0 +1,9 @@
+# Verification and source notes
+
+- Primary source: D. R. Pandey, [Furstenberg–Sárközy theorem over the S-integers](https://arxiv.org/html/2612.44849v1), Theorems 1.1 and 1.2, with bound O((log log N)^(-epsilon_d)). The new theorem covers the same S-integer coefficient and local divisibility hypotheses for every nonempty finite S.
+- Primary inverse estimate: B. Green and T. Tao, [The quantitative behaviour of polynomial orbits on nilmanifolds](https://annals.math.princeton.edu/wp-content/uploads/annals-v175-n2-p02-p.pdf), Annals 175 (2012), Proposition 4.3 and Definition 2.7. The latter explicitly bounds the binomial coefficients in the C-infinity norm. Clearing d! transfers simultaneous bounds to monomial coefficients.
+- Two independent mathematical reconstructions checked the local multiplicity valuations, finite exceptional prime set, weighted Abel prefix estimate, simultaneous coefficient approximation, exact rational denominator absorption, additive precision growth and varying inverted-prime denominator, triangular cosine formula, uniform mesh comparison, and Parseval.
+- Current-source and prior-art checks included the repository source-ID search, live World Research State catalog, current literature, historical quantitative van der Corput and S-integer recurrence. Prior positive trigonometric polynomial methods (Ruzsa; Slijepčević; Ninčević–Slijepčević; Fan–Lott), integer recurrence bounds, and the earlier reciprocal-log kernel are credited. No claim of first positive kernel method.
+- The TeX source compiled twice with no overfull boxes, undefined references, or LaTeX warnings; the six-page PDF was rendered and inspected.
+
+Scope: a power saving in the physical parameter N, not the grid size Nq^N. No claim for the classical integer case S empty or arbitrary Følner scales.

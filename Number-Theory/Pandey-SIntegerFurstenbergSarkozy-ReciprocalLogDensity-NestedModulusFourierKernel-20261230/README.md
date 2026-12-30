@@ -7,3 +7,6 @@ The proof constructs a symmetric positive probability kernel on actual nonzero p
 - [Paper (PDF)](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
 - [Verification and source notes](VERIFICATION.md)
+
+
+**Stronger result:** [Polynomial density saving via local multiplicity moduli and triangular Fourier weights](../Pandey-SIntegerFurstenbergSarkozy-PolynomialDensitySaving-LocalMultiplicityModuli-TriangularFourierWeights-20261230/README.md).
