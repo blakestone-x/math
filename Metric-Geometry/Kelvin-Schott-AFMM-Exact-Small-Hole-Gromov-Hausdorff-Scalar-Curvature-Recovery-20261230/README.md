@@ -18,3 +18,6 @@ Prior work includes [Schott 2609.12625v1](https://arxiv.org/abs/2609.12625), who
 
 Compile with `pdflatex manuscript.tex` twice.
 
+### Companion: quartic curvature detector
+
+[Proof and verification](Quartic-Harmonic-Ricci-Derivative-Detector/README.md) · [Four-page PDF](Quartic-Harmonic-Ricci-Derivative-Detector/manuscript.pdf). One order beyond scalar curvature, the quartic term equals −A(H)/(48 cₙ n²), where H is the harmonic cubic component of the symmetrized covariant Ricci derivative and A(H) is a norm defined by maximizing its sum on a rotated regular simplex. It vanishes exactly when H=0. Analytic conformal tori realize arbitrary harmonic cubics at zero-curvature points in n≥3; an explicit example has coefficient −1/(54√2) and an even normalized squared profile not C³ at zero. Two independent analytical audits and a separate realization check passed. This is a distinct extension of the same parent result, not full tensor recovery.
