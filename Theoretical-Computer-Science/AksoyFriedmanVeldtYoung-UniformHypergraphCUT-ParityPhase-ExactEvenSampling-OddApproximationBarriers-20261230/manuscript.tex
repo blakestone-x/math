@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\CUT}{\operatorname{CUT}}
+\newcommand{\E}{\mathbb E}
+\title{The parity distinction in uniform hypergraph cut queries:\\
+Exact edge sampling and approximation barriers}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an unknown even-uniform weighted hypergraph, an exact weight-proportional edge sampler uses only cut queries, with logarithmic expected query complexity per sample after singleton preprocessing. This gives near-linear cut-only approximation of densest subhypergraphs and transfers to other heavy subgraph problems. For odd uniformity, even simple hypergraphs exhibit information-theoretic obstructions: the minimax probability of finding an edge on orders admitting a Steiner design is exactly $1/(n-r+1)$. Linear triple systems give growing-cardinality approximation lower bounds, and simple uniform parity-trade constructions give polynomial lower bounds for unconstrained densest subhypergraph finding.
+\end{abstract}
+
+\section{Cut data and parity}
+Let $H=(V,E,w)$ be an unknown $r$-uniform hypergraph on $n$ labeled vertices, $r\ge2$, with nonnegative weights. Parallel edges of identical support are aggregated. Its cut function is
+\[
+ f(S)=\sum_{e:\,0<|e\cap S|<r}w_e.
+\]
+Write $W=\sum_e w_e$ and $d(T)=\sum_{e\supseteq T}w_e$. Identifying subsets with vectors in $\mathbb F_2^V$, put $p_T(x)=\mathbf1_{x\cdot T=1}$. The elementary parity expansion is
+\begin{equation}\label{parity}
+ f(x)=2^{2-r}\sum_{\substack{T\ne\varnothing\\ |T|\text{ even},\ |T|\le r}}d(T)p_T(x).
+\end{equation}
+Indeed, for a nontrivial cut of a single edge, exactly $2^{r-2}$ even subsets of that edge have odd intersection with the cut; for a trivial cut there are none.
+
+Aksoy, Friedman, Veldt and Young~\cite{aksoy} obtain an approximation transfer from weighted edge sampling, using cut and edge queries for general hypergraphs (Theorem 3.1 and Section 3.2). Their Section 4.1 establishes approximation barriers in mixed rank. The present results address fixed uniformity, using the parity expansion and the odd-rank trade mechanism of Chakrabarty and Liao~\cite{cl}. The rank-two weighted graph sampler and general heavy-subgraph transfer are prior results.
+
+\section{Even uniformity: exact sampling}
+\begin{theorem}\label{sample}
+For even $r\ge2$, if $W>0$, there is an exact sampler with output law $\Pr(E=e)=w_e/W$. After $n$ cut queries of shared preprocessing, its expected query cost per sample is
+\[
+ O\left(2^r\left(\frac{r^r}{r!}+r\log(2n)\right)\right).
+\]
+For $N$ samples and $0<\eta<1$, a capped algorithm couples to the first $N$ independent ideal samples, except for explicit abort of probability at most $\eta$, and uses
+\[
+ O\left(n+2^r\left[\frac{r^r}{r!}(N+\log(1/\eta))+Nr\log(2n)\right]\right)
+\]
+queries.
+\end{theorem}
+\begin{proof}
+Since $W=r^{-1}\sum_v f(\{v\})$, singleton queries determine $W$. For a direction $a$, define $\Delta_a f(x)=f(x+a)-f(x)$. Formula~\eqref{parity} and $p_T(x)=(1-(-1)^{x\cdot T})/2$ imply that the $r$-fold difference at zero of $p_T$ is $-2^{r-1}$ when $a_i\cdot T=1$ for all $i$, and zero otherwise.
+
+Take any disjoint cells $A_1,\ldots,A_r\subseteq V$, not necessarily covering $V$. There are at most $r$ vertices in a parity support, so odd intersection with all $r$ cells forces exactly one vertex in each. The top coefficient in~\eqref{parity} is $2^{2-r}w_T$ because of uniformity. Thus
+\begin{equation}\label{rainbow}
+ M(A_1,\ldots,A_r):=-\tfrac12\Delta_{A_1}\cdots\Delta_{A_r} f(0)
+ =\sum_{e:\,|e\cap A_i|=1\ (1\le i\le r)}w_e.
+\end{equation}
+Each evaluation costs at most $2^r$ cut queries.
+
+Independently color each vertex uniformly from $[r]$. Each edge is rainbow with probability $\pi=r!/r^r$. Accept the coloring with probability $M/W$, where $M$ is its rainbow mass. Since $\E M=\pi W$, each trial succeeds with probability $\pi$.
+
+Given an accepted coloring, halve any nonsingleton cell. The two half-cell choices partition the current eligible edges; evaluate the weight of one half using~\eqref{rainbow}, choose proportionally to the two weights, and repeat. In at most $r\lceil\log_2 n\rceil$ evaluations the cells are singleton. Branch probabilities telescope: an eligible edge $e$ is selected with probability $w_e/M$ conditional on the initial accepted cells. Averaging over colorings, the one-trial probability of output $e$ is
+\[
+ \E\left[\mathbf1_{e\text{ rainbow}}\frac{M}{W}\frac{w_e}{M}\right]
+ =\pi\frac{w_e}{W},
+\]
+with zero contribution when $M=0$. Repetition until success gives the asserted exact law. Independent repetitions give independent samples. All probabilistic choices can be made exactly by random-bit rejection for rational weights; the abstract query model permits exact probabilities.
+
+For the capped version, take $L=\lceil (2N+8\log(2/\eta))/\pi\rceil$ coloring trials, stopping when $N$ have been accepted. The number of successes in $L$ independent trials has mean $\mu\ge2N+8\log(2/\eta)$. A Chernoff bound gives failure probability at most $\exp(-\mu/8)\le\eta/2$. The output sequence agrees with the first $N$ samples of the infinite run whenever the cap succeeds. Counting evaluations proves the bound.
+\end{proof}
+
+\begin{theorem}\label{approx}
+For fixed even $r$, $0<\varepsilon\le1$ and $0<\eta<1$, a $(1+\varepsilon)$-approximation to weighted densest subhypergraph is obtainable with probability at least $1-\eta$ using
+\[
+ O_r\left(n\varepsilon^{-2}(\log(2n)+\log(1/\eta))\log(2n)\right)
+\]
+cut queries only. More generally, the weighted sampling transfer of~\cite[Theorem 3.1]{aksoy} applies with the query overhead of Theorem~\ref{sample}.
+\end{theorem}
+\begin{proof}
+For nonempty $S$, let $\rho(S)=w(E[S])/|S|$ and $\rho^*=\max_S\rho(S)$. Zero total weight is trivial, so assume $\rho^*\ge W/n>0$. In $N$ independent ideal samples, let $X_S$ count edges contained in $S$ and define $\widehat\rho(S)=WX_S/(N|S|)$. For $|S|=k$, each indicator has mean $p=w(E[S])/W\le\rho^* k/W$. Bernstein's inequality with $a=\zeta\rho^*k/W$, $0<\zeta\le1/4$, gives
+\[
+ \Pr(|X_S/N-p|>a)\le
+ 2\exp[-Na^2/(2p+2a/3)]
+ \le2\exp[-3N\zeta^2k/(8n)].
+\]
+For $N=\lceil16n\zeta^{-2}(\log(2n)+\log(4/\eta))\rceil$, summing over at most $n^k$ sets of each size bounds total failure by $\eta/2$. Consequently all empirical densities differ from their true values by at most $\zeta\rho^*$. An empirical maximizer achieves at least $(1-2\zeta)\rho^*$; taking $\zeta=\varepsilon/4$ proves the approximation. The explicit sampled instance can be optimized by the usual maximum-closure reduction. Combine the sample concentration event with the cap event from Theorem~\ref{sample}. The more general assertion follows directly by using the independent ideal samples in the cited transfer theorem and applying the same cap.
+\end{proof}
+The identity~\eqref{rainbow} is specific to even uniformity. For the simple unweighted problem with exactly $r$ selected vertices, a single sample is already an optimal solution.
+
+\section{Odd uniformity: exact edge-finding success}
+From here $r\ge3$ is odd and all hypergraphs are simple and unweighted. The cut function is determined by the $(r-1)$-codegrees: for $|T|=j\le r-1$,
+\[
+ d(T)=\frac1{r-j}\sum_{U\supseteq T,\,|U|=r-1}d(U).
+\]
+Equation~\eqref{parity} now has no support larger than $r-1$.
+A Steiner system $S(r-1,r,n)$ has every $(r-1)$-set in exactly one edge; consequently all its relabelings have identical cut functions.
+
+\begin{theorem}\label{odd}
+For each $n$ admitting an $S(r-1,r,n)$, the maximum worst-case success probability for outputting an edge of an unknown nonempty simple $r$-uniform hypergraph using cuts alone is exactly $1/(n-r+1)$, even with unlimited queries. For every sufficiently large $n$, this minimax probability is $(1+O_r(1/n))/n$. The same success bounds apply to any finite multiplicative approximation of densest exactly-$r$-vertex subhypergraph.
+\end{theorem}
+\begin{proof}
+Uniformly relabel a fixed Steiner system. It has $\binom n{r-1}/r$ edges, so every fixed $r$-set is an edge with probability $1/(n-r+1)$. The transcript is independent of the relabeling, also conditional on any randomized algorithm's internal random bits. Averaging proves the upper bound.
+
+For the lower bound on every nonempty input, singleton queries find a vertex $v$ of positive degree. Use the maximal positive parity support extractor of~\cite{paritycert}, starting with direction $\{v\}$; it obtains an inclusion-maximal positive-coefficient support $T$ containing $v$ with $O(2^r r\log(2n))$ additional cut queries. Every positive support lies inside an original edge. Since $r$ is odd, if its size is below $r-1$ it extends to an even support of size $r-1$ inside this edge. Thus the extracted $T$ has size $r-1$. Extend it by one uniformly chosen vertex outside $T$. At least one extension is an edge, giving success probability at least $1/(n-r+1)$.
+
+For clarity, the extractor uses the noncancelling differences of the parity expansion: after each eligible support constraint, query a family of $O(r\log n)$ additional masks detecting every nonempty support extension, using the Vandermonde construction over a binary extension field; binary subdivision of a detecting mask finds another support vertex. The cited certificate proof supplies the full deterministic extraction argument.
+
+Keevash's design existence theorem~\cite{keevash} yields such systems on every sufficiently large admissible order. The progression $n\equiv r\pmod{r!}$ is admissible, since $(r-i)$ divides $\binom{n-i}{r-1-i}$ for $0\le i\le r-2$: the numerator is congruent to that for $n=r$ modulo $(r-i)!$. Pad a design on the largest such order $n'\le n$ by isolated vertices. The upper bound becomes $1/(n'-r+1)$, giving the asymptotic statement. Finally, a selected $r$-set induces either one edge or none; any finite multiplicative approximation must output an edge.
+\end{proof}
+For any $k\ge r$ the same design family bounds the probability that an output $k$-set contains even one edge by $\binom kr/(n-r+1)$.
+
+\section{Growing cardinalities and unrestricted density}
+\begin{theorem}\label{triple}
+There are simple linear $3$-uniform cut-indistinguishable instances on $n=2^m-1$ vertices. For every $3\le k\le n$, an algorithm returning a factor-$\alpha$ approximation to densest $k$-vertex subhypergraph with probability at least $p$ on all instances must satisfy
+\[
+ \alpha\ge\frac{p(n-2)}{4(k-1)}.
+\]
+For $k=2^\ell-1$ with $2\le\ell\le m$, the bound improves to $p(n-2)/(k-2)$.
+\end{theorem}
+\begin{proof}
+Take the Steiner triple system on nonzero vectors of $\mathbb F_2^m$ with triples $\{a,b,a+b\}$. Every pair is in one edge. The nonzero vectors of an $\ell$-dimensional subspace induce a Steiner subsystem of size $k_0=2^\ell-1$ with $k_0(k_0-1)/6$ edges, the largest possible count by linearity. All relabelings have the same cut function, and every fixed $k$-set in a random relabeling has expected edge count $\binom k3/(n-2)$. For $k=k_0$, comparing this expectation to $p\,k(k-1)/(6\alpha)$ proves the sharper bound. For arbitrary $k$, the largest $k_0\le k$ satisfies $k_0\ge k/2$ and $k_0-1\ge(k-2)/2$. A $k$-set containing the subsystem therefore induces at least $k(k-2)/24$ edges. Comparing expectations gives the general bound.
+\end{proof}
+
+\begin{theorem}\label{dshlower}
+For fixed odd $r\ge3$ and arbitrarily large $n$, there are simple $r$-uniform instances with identical cuts for which any algorithm finding a factor-$\alpha$ approximation to unrestricted densest subhypergraph with probability at least $p$ must have
+\[
+ \alpha=\Omega_r\bigl(p n^{(r-1)/(2r-1)}\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Use the octahedral parity trade of~\cite{cl,aksoy}: on $r$ disjoint pairs $(a_i,b_i)$, take all transversals with even, respectively odd, numbers of $b$-vertices. The two hypergraphs have the same $(r-1)$-codegrees, hence identical cuts.
+
+For one gadget take disjoint core parts $A_1,\ldots,A_r$ of size $m$. For every core tuple $a\in\prod_i A_i$, add $r$ private vertices $b_{a,i}$ and place the trade on its pairs $(a_i,b_{a,i})$. Choose the even trade for all tuples (type zero) or the odd trade for all tuples (type one). The two gadget types remain cut-indistinguishable and simple: any edge with a private vertex identifies its tuple, while a core edge determines its tuple uniquely. Each private vertex has degree $2^{r-2}$. Only type zero contains all-core edges, namely all $m^r$ core tuples, of density $m^{r-1}/r$.
+
+Take $t$ disjoint gadgets and put type zero at a uniformly hidden index $s$, type one elsewhere. Every instance has optimum density at least $m^{r-1}/r$. For an arbitrary nonempty set $S$, edges using private vertices number at most $2^{r-2}|S\cap B|$, by summing private degrees. In the hidden type-zero gadget, all-core edges are at most $(m^{r-1}/r)|S\cap A_s|$, by summing core-edge degrees. Hence
+\[
+ \E_s\rho_{H_s}(S)\le 2^{r-2}+\frac{m^{r-1}}{rt}\frac{\sum_i|S\cap A_i|}{|S|}
+ \le 2^{r-2}+\frac{m^{r-1}}{rt}.
+\]
+This bound holds also for randomized output because the cut transcript does not depend on $s$. Set $t=m^{r-1}$. If every input allows probability at least $p$ of achieving density at least $m^{r-1}/(r\alpha)$, comparison with the preceding expectation gives
+\[
+ \alpha\ge\frac{p m^{r-1}}{r2^{r-2}+1}.
+\]
+There are $n=tr(m+m^r)=\Theta_r(m^{2r-1})$ vertices, yielding the result. Isolated-vertex padding gives the same asymptotic lower bound on intervening orders.
+\end{proof}
+
+The mixed-rank barrier in~\cite[Section 4.1]{aksoy} has a stronger general exponent; Theorem~\ref{dshlower} establishes a lower bound within the narrower simple uniform class. It concerns actually returning a subhypergraph, not estimating the optimum value. The exact minimax result of Theorem~\ref{odd} concerns $k=r$; no matching factor for arbitrary $k$ or arbitrary mixed-rank sampling is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{aksoy} S. G. Aksoy, E. Friedman, N. Veldt and S. J. Young, \emph{Query Complexity of Densest Sub(hyper)graph Problems}, arXiv:2610.17581v1, 2026. \url{https://arxiv.org/abs/2610.17581}.
+\bibitem{cl} D. Chakrabarty and H. Liao, \emph{Query Complexity of Hypergraph Connectivity and Learnability using CUT Oracles}, arXiv:2607.01216, 2026, Theorem 8. \url{https://arxiv.org/abs/2607.01216}.
+\bibitem{keevash} P. Keevash, \emph{The existence of designs}, arXiv:1401.3665v4, Theorem 1.4. \url{https://arxiv.org/abs/1401.3665}.
+\bibitem{paritycert} \emph{Deterministic near-linear bounded-rank hypergraph cut queries via positive parity certificates}, December 30, 2026. \href{https://github.com/blakestone-x/math/tree/9c2b7c6b8f46437869f0faf803a02c3f88e63f4b/Theoretical-Computer-Science/ChakrabartyLiao-HypergraphCUT-AllBoundedRanks-DeterministicNearLinearSmallCutQueries-20261230}{Immutable proof and extraction algorithm}.
+\end{thebibliography}
+\end{document}
