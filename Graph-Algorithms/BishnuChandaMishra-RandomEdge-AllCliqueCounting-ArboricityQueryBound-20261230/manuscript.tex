@@ -1,0 +1,134 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cl}{\mathcal C}
+\title{\vspace{-1.4em}Counting cliques with random edges in bounded-arboricity graphs}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the query bound suggested by Bishnu, Chanda and Mishra for estimating the number of $k$-cliques with uniform random-edge and local queries. For every fixed $k\ge3$, given the edge count $m$ and an arboricity bound $a$, we estimate the number $T$ of $k$-cliques with relative error $\epsilon$ and failure probability $\delta$ using $\widetilde O_{k,\epsilon}(\min\{m,ma^{k-2}/\max\{1,T\}\})$ queries, in expectation and with high probability (suppressing logarithms in $n$ and $1/\delta$). The new ingredient is a uniform oriented-edge initialization and a resampling martingale for the active-prefix assignment of Eden, Ron and Seshadhri. We also show why knowledge of $m$ cannot simply be omitted: without it, even disjoint unions of cliques require a birthday-scale number of queries.
+\end{abstract}
+\section{Model and result}
+We consider a simple undirected graph on $n$ labelled vertices with $m$ edges. A degree query returns the degree, a neighbour query returns the specified indexed neighbour, a pair query tests adjacency, and a random-edge query returns an independent uniform edge. As in Algorithm~1 of Bishnu, Chanda and Mishra \cite{BCM}, we use the edge count as an input; we also use an upper bound $a$ on arboricity. Their Section~6 asks whether the $k$-clique dependence can be reduced to $ma^{k-2}/T$ (up to precision and logarithmic factors). The preceding low-arboricity algorithm of Eden, Ron and Seshadhri \cite{ERS} uses local queries, and Assadi, Kapralov and Khanna \cite{AKK} establish the random-edge bound without using arboricity. We combine the two ideas, retaining the earlier active-prefix classifier.
+\begin{theorem}
+For fixed $k\ge3$, known $m$, and a supplied arboricity upper bound $a$, there is a randomized $(1\pm\epsilon)$ approximation of the number $T$ of $k$-cliques with failure probability at most $\delta$. The number of queries is
+\[
+ O_k\!\left(\min\left\{m,\frac{ma^{k-2}}{\max\{1,T\}}\right\}
+ \operatorname{poly}(1/\epsilon,\log((n+2)/\delta))\right)
+\]
+in expectation and with probability at least $1-\delta$, with an additive constant for trivial instances.
+\end{theorem}
+\section{The existing active-prefix oracle}
+Assume $m>0$, $3\le k\le n$ and $1\le a\le n$ (a larger supplied bound can be clipped). Write $b=2a$; the graph has a degeneracy ordering with at most $b$ later neighbours per vertex. Let $\mathcal O_t$ denote the ordered $t$-cliques. Fix a positive guess $h$ for $T$ and accuracy $\eta<1/8$.
+
+We use Definition~6.1, Claims~6.3--6.5 and Lemma~6.6 of the full version of \cite{ERS}. Their \textsc{Is-Active} classifier supplies an active set of proper ordered prefixes, with the following guarantees. Use the supplied bound $b$ in the thresholds and exact $m$ in the classifier. For $2\le t<k$, its upper sociability threshold $\tau_t$ is $O_{k,\eta}(b^{k-t})$, and $\tau_k=1$. Assign each unordered $k$-clique to its first ordering with every proper prefix active, if one exists. Let $w_t(U)$ count assigned orderings extending $U\in\mathcal O_t$. Then
+\[
+ w_t(U)=\sum_{\substack{U'\in\mathcal O_{t+1}\\ U'\text{ extends }U}} w_{t+1}(U'),\qquad
+ A=\sum_{U\in\mathcal O_t}w_t(U)\le T .
+\]
+Generate the oracle randomness independently of the subsequent sampling, lazily evaluating and memoizing a classifier output per distinct ordered clique. With probability at least $1-\zeta$, every sociable clique is rejected and every non-sociable non-costly clique accepted. Thus $w_t(U)\le\tau_t$ for $2\le t\le k$. By Claim~6.3, when $h\ge T/4$, on that same event,
+\[
+                  A\ge (1-\eta/4)T-\eta h/4.                     \tag{1}
+\]
+For clarity, the hypotheses of Claims~6.4 and 6.5 on classification do not impose $h\le T$; Claim~6.3's mass bound explicitly uses $h\ge T/4$. The proof of Lemma~6.6 bounds the worst-case cost by its explicit stage caps. A single classification costs at most
+\[
+ O_{k,\eta}\!\left[
+ (1+mb^{k-2}/h)\operatorname{poly}(\log((n+2)/\zeta))
+ \right],
+\]
+using its bound $(m/h)\sum_{t=2}^k b^{t-2}\tau_t$ and the additive ceiling costs. Testing whether a given complete ordering is assigned requires at most $k!k$ such calls (the existing \textsc{Is-Assigned} routine). We do not evaluate the weights of intermediate ordered cliques.
+\section{Edge initialization and weighted sampling}
+For $U\in\mathcal O_t$, let $d(U)$ be the minimum degree of a vertex of $U$, with a fixed tie rule selecting a vertex. Its neighbour set is denoted $\Gamma(U)$. Put $B=mb^{k-2}$. Assigning unordered cliques to their first vertex in a degeneracy ordering gives
+\[
+ D_t=\sum_{U\in\mathcal O_t}d(U)\le 2m\,t!\,b^{t-1}.
+ \tag{2}
+\]
+Assigning a $k$-clique to its first two vertices, which form an edge, also gives $T\le B$.
+
+Here is the new outer estimator for a guess $h>0$. Take $L=10^4 k/\eta^2$.
+\begin{enumerate}
+\item Sample $s_2=\lceil 2m\tau_2 L/h\rceil$ uniform edges, each independently given a fair random direction. Let $R_2$ be the resulting multiset of ordered edges and $p_2=2m/s_2$.
+\item For $t=2,\ldots,k-1$, if $R_t$ is empty, return zero. Otherwise set $D=\sum_{U\in R_t}d(U)$,
+\[
+            s_{t+1}=\lceil Lp_tD\tau_{t+1}/h\rceil,\quad
+            p_{t+1}=p_tD/s_{t+1}.
+\]
+Independently repeat $s_{t+1}$ times: select a copy $U$ with probability $d(U)/D$, sample uniform $v\in\Gamma(U)$, and retain $(U,v)$ in $R_{t+1}$ exactly when it is an ordered clique.
+\item Output $X=p_k\sum_{U\in R_k}w_k(U)$, using the above classifier.
+\end{enumerate}
+In every trial each pair consisting of a prefix copy and its prospective neighbour has probability $1/D$. Thus, for every nonnegative function $f$ on ordered $t$-cliques,
+\[
+ \E\left[p_t\sum_{U\in R_t} f(U)\right]=\sum_{U\in\mathcal O_t}f(U). \tag{3}
+\]
+Indeed the seed is uniform over $2m$ oriented edges, and at each extension the conditional expectation sums $f$ over all valid extensions of each prefix copy and multiplies by the preceding scale. Every ordered clique has a unique ordered prefix. An empty stage contributes zero thereafter.
+
+Condition on a classifier table on the good event, independently of the sampling, and put $W_t=p_t\sum_{U\in R_t}w_t(U)$. These variables form a martingale, with expectation $A$. Each next draw contributes weight in $[0,\tau_{t+1}]$. Consequently
+\[
+ \Var(W_{t+1}\mid R_2,\ldots,R_t)
+ \le \frac{p_tD}{s_{t+1}}\tau_{t+1}W_t
+ \le hW_t/L.
+\]
+At initialization the same calculation yields $\Var(W_2)\le hA/L$. With the martingale variance identity, $\Var(X)\le khA/L\le khT/L$. Chebyshev's inequality now gives
+\[
+  \Prb\bigl(|X-A|>\eta\max\{h,T\}\bigr)\le 10^{-4}.       \tag{4}
+\]
+The use of ceiling sample sizes preserves these inequalities exactly.
+
+For complexity, $s_2=O_{k,\eta}(1+B/h)$, and (2)--(3) show that
+\[
+ \E s_{t+1}\le 1+(L\tau_{t+1}/h)D_t
+                   =O_{k,\eta}(1+B/h).
+\]
+Each draw or retained prefix costs $O(k)$ local queries. In the final extension, write $N$ for the total number of valid complete extensions of the prefix copies. Since $N\le D$ and $\tau_k=1$,
+\[
+ \E(|R_k|\mid R_{k-1},p_{k-1})=s_kN/D
+                 \le 1+(L/h)p_{k-1}N .
+\]
+By (3), $\E[p_{k-1}N]=k! T$, so $\E |R_k|\le1+L k!T/h$. In particular when $h\ge T/4$, the expected number of complete-clique classification tests is bounded by a constant depending on $k,\eta$. This is crucial: multiplying the query bound for one classifier call by the number of initial sampled edges would give the wrong complexity.
+
+Take $\zeta=10^{-3}$, and truncate each run at a sufficiently large $O_{k,\eta}((1+B/h)\operatorname{poly}(\log(n+2)))$ query cap, returning zero on truncation. By Markov's inequality the chance of such truncation is at most $1/100$ for $h\ge T/4$; no bound on $T$ is needed to set this cap. Combining (1) and (4), for such a guess a single run, with probability at least $0.98$, returns a value in the deterministic interval
+\[
+ \left[T-\frac{\eta}{4}(T+h)-\eta\max\{h,T\},\
+                    T+\eta\max\{h,T\}\right].             \tag{5}
+\]
+\section{Removing the clique-count guess}
+Use $\eta=\min\{\epsilon/16,1/100\}$ and descend through powers of two from the least power of two at least $B$ down to $1$. There are $J=O(k\log(n+2))$ guesses. At each guess take a median of independent capped trials, with independent classifier tables; $O(\log(J/\delta)+k\log(n+2))$ trials ensure failure probability at most $\delta/[10J(n+2)^{2k+4}]$ in (5) whenever $h\ge T/4$. Accept and return the first median at least $h/2$. If no acceptance, return zero.
+
+On the simultaneous good event, a guess $h>4T$ cannot be accepted, by the upper endpoint in (5). If $T>0$, the first power of two not exceeding $T$ is in $(T/2,T]$ and is accepted by the lower endpoint. Hence an accepted guess lies between $T/2$ and $4T$, and its median lies in $[(1-6\eta)T,(1+4\eta)T]$, as required. For $T=0$ the output is zero because no complete clique can be sampled.
+
+The sum of caps through acceptance is $O_{k,\epsilon}((B/\max\{1,T\})\operatorname{poly}(\log((n+2)/\delta)))$, by the geometric progression. To enforce the minimum with $m$, before any guess whose full planned cap exceeds $O(m\log(m(n+2)^{2k+4}J/\delta))$, collect the whole edge set by uniform random-edge sampling and count offline. A union bound on the coupon collector shows the whole set is obtained with the indicated cap and the same failure budget. On the good event, if this fallback occurs and $T>0$, it happens no later than the first guess $h\le T$, so its budget does not exceed the planned cap at $h\ge T/2$. The earlier caps are geometrically bounded; the total is therefore also bounded by the stated minimum, up to logarithms. The total failure probability is smaller than $\delta$. On the complement of the good event all query counts remain capped, by a polynomial in $n$ of degree at most $k$ times precision and logarithmic factors. The chosen failure budget makes its contribution to expected queries negligible. This establishes both bounds of the theorem.
+\section{Why the edge count is an input}
+The qualified known-$m$ result is materially different from a model with unknown $m$. In particular, the sentence preceding Algorithm~1 in \cite{BCM} about obtaining a constant-factor edge-count estimate at polylogarithmic cost does not hold in general in this four-query model. The following adapts the classical birthday-collision lower bound for uniform support testing (see, e.g., \cite{Canonne}, Section~3.2.1) to graph queries.
+
+\begin{theorem}
+Without the edge count as input, a relative-error estimate of $T$ for fixed $k\ge3$ and $\epsilon<1/3$ requires $\Omega(\sqrt m)$ queries on some graphs, also in worst-case expected query complexity, even with known $n$ and exact constant arboricity, and the promise $T=\Theta(m)$. Estimating $m$ itself within any fixed multiplicative factor has the same obstruction.
+\end{theorem}
+\begin{proof}
+Fix an integer $R=2$ for estimating $T$, or $R>c^2$ when estimating $m$ within factor $c$. For large $r$, set $n=\lceil100kRr^2\rceil$. Compare two graph distributions: $r$ or $Rr$ disjoint copies of $K_k$, with isolated vertices padding to $n$, all labels uniformly permuted. Neighbour orders can be independently uniformly permuted. Arboricity is identical in the two models; $m=\binom{k}{2}r$ or $R\binom{k}{2}r$, respectively, and $T=r$ or $Rr$.
+
+For an algorithm making at most $q\le r$ queries, couple each true model with a common ideal oracle. The ideal allocates a fresh uniformly chosen $k$-set of unused labels for each random-edge query and returns a uniform edge in that component. It remembers the entire set, including latent labels not yet exposed to the algorithm. It answers local queries inside allocated components correctly and declares other newly named labels isolated. All allocations exclude previously declared isolates.
+
+To couple the true graph with $s\in\{r,Rr\}$ components, expose labels only as needed. Each random-edge query chooses an independent uniform component index. If this is already allocated, declare failure of the coupling; otherwise allocate the same fresh label set as the ideal. Conditional on the allocated sets and prior isolated labels, all unallocated component labels are uniformly distributed over the remaining labels. A local query to any new name can therefore be coupled to the ideal except when the name belongs to an unallocated component. Queries to latent labels of an allocated component use its already fixed adjacency and neighbour order, so create no additional failure. A pair query introduces at most two new names. Hence in either true model the failure probability of this coupling is at most
+\[
+             \frac{q^2}{r}+\frac{2qkRr}{n-(k+2)q}.
+\]
+The first term counts possible component collisions; the second counts guesses of undiscovered nonisolated labels. This also bounds transcript total variation from the common ideal, including for adaptive randomized query algorithms by sharing their internal coins.
+
+For $q=c_0\sqrt r$ and sufficiently small fixed $c_0>0$, the total variation between the two true transcripts is at most $1/10$ for large $r$. But accuracy intervals are disjoint, and success probability $2/3$ on both models would permit distinguishing their equal mixture with probability at least $2/3$, requiring total variation at least $1/3$. This is impossible. The expected-query assertion follows by truncation: if expected queries were at most $u\sqrt r$ on every graph in both supports, then truncating at $20u\sqrt r$ loses at most $1/20$ success probability by Markov, still contradicting the bounded-query result for sufficiently small $u$. Since $r=\Theta(m)$ and $n=\Theta(m^2)$, polylogarithmic query complexity is excluded.
+\end{proof}
+The theorem does not contradict Algorithm~1 with its stated edge-count input. It explains why the input assumption is essential to the upper bound established here.
+
+\begin{thebibliography}{9}
+\bibitem{BCM} A. Bishnu, D. Chanda, G. Mishra, \emph{Arboricity Matters in Triangle Counting with Random Edges}, APPROX/RANDOM 2026, LIPIcs 392, 55:1--55:25. DOI: 10.4230/LIPIcs.APPROX/RANDOM.2026.55; arXiv:2502.15379v2, Section 6.
+\bibitem{ERS} T. Eden, D. Ron, C. Seshadhri, \emph{Faster sublinear approximations of $k$-cliques for low arboricity graphs}, SODA 2020; full version arXiv:1811.04425v1, Definitions 3.1, 4.3, 6.1, Claims 6.3--6.5 and Lemma 6.6.
+\bibitem{AKK} S. Assadi, M. Kapralov, S. Khanna, \emph{A Simple Sublinear-Time Algorithm for Counting Arbitrary Subgraphs via Edge Sampling}, ITCS 2019, LIPIcs 124, 6:1--6:20. DOI: 10.4230/LIPIcs.ITCS.2019.6.
+\bibitem{Canonne} C. L. Canonne, \emph{A Survey on Distribution Testing: Your Data is Big. But is it Blue?}, Theory of Computing Graduate Surveys 9 (2020), 1--100, Section 3.2.1.
+\end{thebibliography}
+\end{document}
