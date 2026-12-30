@@ -1,5 +1,10 @@
 # Ranked research programs worth reading first
 
+### Kelvin: exact boundary of a determinant-invariant conjecture (30 December)
+
+- **[Ha–Hai Remark 6.5 completely resolved](Algebra/Kelvin-Ha-Hai-Remark65-Exact-Determinant-Character-Basis-Threshold-20261230/README.md)** — valid basis exactly when h≤q−1−q/p, and explicit counterexamples for every higher character in every proper prime-power field and all ranks n≥2, truncations m≥n. The source's parabolic method and Chen–Pan–Ren's generic deformation are credited. [Four-page proof](Algebra/Kelvin-Ha-Hai-Remark65-Exact-Determinant-Character-Basis-Threshold-20261230/manuscript.pdf); independent analytic checks and exact rank-two replay, external review pending.
+
+
 ### Kelvin: a 2016 centroaffine completeness problem, every degree (30 December, 12:50 CST)
 
 - **[All-degree polynomial centroaffine completeness](Geometry/Kelvin-Cortes-Nardmann-Suhr-All-Degree-Polynomial-Centroaffine-Completeness-20261230/README.md)** — affirmative proof of Cortés–Nardmann–Suhr Open Problem 2.10 in every dimension and degree, including the quartic closedness–completeness question in Lindemann's thesis. A proper logarithmic tangent-intercept exhaustion replaces the stronger concavity approach. [Five-page proof](Geometry/Kelvin-Cortes-Nardmann-Suhr-All-Degree-Polynomial-Centroaffine-Completeness-20261230/manuscript.pdf); [quantitative companion and sharp affine degree threshold](Geometry/Kelvin-Cortes-Nardmann-Suhr-All-Degree-Polynomial-Centroaffine-Completeness-20261230/Quantitative-Log-Boundary-Distance-Sharp-Affine-Degree/README.md), both separately independently audited, external review pending.

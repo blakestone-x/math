@@ -1,0 +1,9 @@
+# Verification and provenance
+
+December 30, 2026. Three nonauthor analytical checks independently verified the explicit high interval, monomial classification and exact degree obstruction. Two separate nonauthor analytical reconstructions verified the low-character basis, including all Lucas digit tests, injective Frobenius, the genuine Dickson lift, parabolic transfer, Dickson quotient reduction, generic fibre orbit/stabilizer argument and specialization of stacked kernel equations. Source Remark 6.5 literal statement and action convention, Lemma 6.4 and Proposition 2.6 directly inspected. No modular semisimplicity or invariant-versus-invariant duality assumption.
+
+Primary [Ha–Hai 2612.45713v1](https://arxiv.org/abs/2612.45713v1) 29 December, and exact prior [Chen–Pan–Ren 2612.32811v1](https://arxiv.org/abs/2612.32811v1) 20 December, Section 2's generic deformation and ordinary orbit classification credited. The earlier Borel and low-rank literature was searched. Rolling 90 days (October 1–December 30), older and exact equivalent searches plus live repository index and changed paths found no identical determinant-character threshold. Priority remains provisional.
+
+Exact rank-two checker run by author and independently replayed by coordinating reviewer; output in exact-results.txt for q=3,4,8,9,16 and every nontrivial h, with n=m=2. Uses standard monomial grading and exact sparse equations, Gaussian elimination modulo p; diagonal conjugation supplies transvection parameters. Checker SHA256 e327d3832ca59fd813d08be494afc8e4ac41903c12d3bc492676bf72777327b7; results bb768b056c1b64d099deb64e95dc8261fded3036248f7cd0619ab4f66717292d. Numerical diagnostics do not substitute for general proof.
+
+PDF compiled twice, all four pages visually inspected. TeX SHA256 9eca40a95b537654c7b74adca609cea65219e3357ba04416bea55caf0b019b56; PDF 5f8aa036d48a43822a622c6b87256f16703a65d05cb1067d21e1d1d50b5c29a9. External expert review pending. No Lean claim.
