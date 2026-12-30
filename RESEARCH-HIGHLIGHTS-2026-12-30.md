@@ -374,4 +374,7 @@
 | Analytic number theory | [Joint Dedekind-sum extreme point measures](Number-Theory/ElBazStrombergssonWu-DedekindSums-AllModuli-JointMobiusExtremePointMeasures-QuantitativeMatching-20261230/README.md): arbitrary composite moduli and finite Möbius families, exact profinite multiplicities and quantitative moving-modulus moment matching. |
 | Algorithms | [Subquadratic minimum-sum-coloring vertex kernel](Theoretical-Computer-Science/MishraPawarPurohitRoySaurabh-MinSumColoring-AboveN-SubquadraticVertexKernel-20261230/README.md): O(k^{3/2}) vertices above n via missing-color expansions, improving quadratic prior; linear kernel open. |
 
+| Number theory | [Intrinsic bad-prime threshold for all weighted matrix-square tuples](Number-Theory/LiZhang-WeightedMatrixSquares-AllTuples-IntrinsicBadPrimeThreshold-SquarefreeOrthogonalReduction-20261230/README.md): squarefree orthogonal ternary reduction eliminates artificial bad primes; arbitrary split valuations impose no threshold. |
+| Formal mathematics | [Poisson–Dirichlet finite coefficient obstruction](Probability/AlbuquerqueMacedoOspina-XiCoalescent-GibbsRigidity-UniversalDiversity-PositivePDObstruction-20261230/Lean/XiPD/README.md): actual convolution recurrence forces a negative coefficient at the exact threshold, 26 Lean declarations. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

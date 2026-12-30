@@ -7,3 +7,5 @@ These results establish full index-zero Gibbs rigidity for simultaneous mergers,
 [Manuscript (PDF)](manuscript.pdf) · [TeX](manuscript.tex)
 
 The source is [Albuquerque–Macêdo–Ospina, arXiv:2611.30994v1, §7.1](https://arxiv.org/abs/2611.30994). Their full Λ classification, the classical Gibbs mixture classes, the exact Ξ EPPF inverse of Dong, and established dusty diversity asymptotics are credited.
+
+- [Lean finite convolution and coefficient-sign obstruction](Lean/XiPD/README.md)
