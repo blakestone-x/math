@@ -1,0 +1,23 @@
+import CombConeAlg
+#print axioms Comb.cdist_sq_arg_nonneg
+#print axioms Comb.cdist_nonneg
+#print axioms Comb.cdist_sq
+#print axioms Comb.cdist_angle_mono
+#print axioms Comb.cdist_angle_strict
+#print axioms Comb.cdist_zero_angle
+#print axioms Comb.cdist_pi
+#print axioms Comb.cdist_radius_zero
+#print axioms Comb.cdist_symm
+#print axioms Comb.cdist_radius_bound
+#print axioms Comb.norm2_sq
+#print axioms Comb.norm2_nonneg
+#print axioms Comb.cauchy2
+#print axioms Comb.norm2_triangle
+#print axioms Comb.edist2_triangle
+#print axioms Comb.polar_dist
+#print axioms Comb.cdist_triangle_sum
+#print axioms Comb.cdist_triangle_clip
+#print axioms Comb.cdist_sum_ge_pi
+#print axioms Comb.cdist_horizontal_gt
+#print axioms Comb.cdist_sum_gt_pi
+#print axioms Comb.cdist_eq_angle

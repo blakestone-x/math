@@ -1,0 +1,7 @@
+# Verification and scope
+
+- Mathematical proof freezes: exact PD curvature phase with remote curvature windows (9762 bytes); degenerate-noise Schur complement and mixed-direction sharpness (4838 bytes). Independently reconstructed by root and prior-art workers, all checks passed.
+- Exact predecessor: Zixuan He, WRS-P006381-v1, Dec 10, 2026, https://worldresearchstate.com/research/papers/WRS-P006381/v/1/. The proof worker directly inspected the actual research abstract: arbitrary symmetric L, positive definite Σ only, complete finite/critical/supercritical directional phase, fixed arbitrary LSI cap, remote plateau/Lipschitz transport and negative-cone rotation. Explicit final scope nondegenerate Gaussian densities. We credit that entire theorem and mechanism; novelty scope solely singular covariance, Schur directional mixed-direction characterizations, including unnoised directions.
+- Current targeted historical/own/LTS search no other exact singular-covariance result identified, subject to available sources. Classical subcritical Brascamp–Lieb/Prékopa and Saumard–Wellner positive strong-log-concavity all credited.
+- Scope: finite classical output Hessians where partial convolution finite and C² on a neighborhood; no automatic C² regularity asserted for general degenerate Gaussian noise. Sharp examples are smooth and bounded-Hessian with Gaussian tails. Prose proof, no Lean verification claimed.
+

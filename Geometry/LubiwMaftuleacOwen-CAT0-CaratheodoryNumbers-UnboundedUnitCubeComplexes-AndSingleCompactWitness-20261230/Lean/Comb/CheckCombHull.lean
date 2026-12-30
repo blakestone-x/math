@@ -1,0 +1,22 @@
+import CombHull
+#print axioms Comb.norm2_scale
+#print axioms Comb.lerp2_between
+#print axioms Comb.cdist_neg
+#print axioms Comb.cdist_crossing
+#print axioms Comb.rad_pos
+#print axioms Comb.rad_le_one
+#print axioms Comb.rad_zero
+#print axioms Comb.rad_succ
+#print axioms Comb.genPoint_zero
+#print axioms Comb.adist_spine_next
+#print axioms Comb.adist_spine_tooth
+#print axioms Comb.adist_spine_tooth_next
+#print axioms Comb.genPoint_next_between
+#print axioms Comb.cdist_quarter_lower
+#print axioms Comb.genPoint_distance_barrier
+#print axioms Comb.markPoint_anchor
+#print axioms Comb.markPoint_inj
+#print axioms Comb.final_in_hull
+#print axioms Comb.mark_in_sect_except
+#print axioms Comb.missing_mark_closed_hull
+#print axioms Comb.comb_essential_all

@@ -1,0 +1,21 @@
+import CombCompact
+#print axioms Comb.squareParams_compact
+#print axioms Comb.pr_nonneg
+#print axioms Comb.pr_le
+#print axioms Comb.pt_nonneg
+#print axioms Comb.pt_le
+#print axioms Comb.chartDir_dist
+#print axioms Comb.conePoint_dist
+#print axioms Comb.chart_distance
+#print axioms Comb.chart_continuous
+#print axioms Comb.Y_compact
+#print axioms Comb.trunk_cover
+#print axioms Comb.unit_radius_mem_Y
+#print axioms Comb.sectY_closed
+#print axioms Comb.sectY_convex
+#print axioms Comb.ymark_inj
+#print axioms Comb.yfinal_in_hull
+#print axioms Comb.compact_comb_essential
+#print axioms Comb.squareCoord_mem
+#print axioms Comb.square_chart_distance
+#print axioms Comb.squareCoord_onto

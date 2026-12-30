@@ -1,0 +1,27 @@
+import CombMetric
+#print axioms Comb.angle_nonneg
+#print axioms Comb.angle_le_pi
+#print axioms Comb.angle_comm
+#print axioms Comb.angle_self
+#print axioms Comb.angle_zero
+#print axioms Comb.angle_unclip
+#print axioms Comb.angle_triangle
+#print axioms Comb.angle_short_iff
+#print axioms Comb.radius_nonneg
+#print axioms Comb.coneDist_self
+#print axioms Comb.coneDist_comm
+#print axioms Comb.coneDist_triangle
+#print axioms Comb.coneDist_radius_bound
+#print axioms Comb.coneDist_eq_zero
+#print axioms Comb.dist_def
+#print axioms Comb.dist_apex
+#print axioms Comb.ray_dist
+#print axioms Comb.ray_between_dir
+#print axioms Comb.apex_between_dir
+#print axioms Comb.sect_convex
+#print axioms Comb.anchor_lipschitz
+#print axioms Comb.height_lipschitz
+#print axioms Comb.isoMargin_pos
+#print axioms Comb.barrier_separation
+#print axioms Comb.cdist_positive_angle_separation
+#print axioms Comb.sect_isClosed
