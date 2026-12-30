@@ -1,0 +1,11 @@
+# Exact polynomial asymptotic for fixed missing-edge graphs
+
+In [Romero's adjacent-pair-shock model](https://arxiv.org/abs/2612.20479v1), each pair of incident edges independently survives with probability p; a failed shock deletes both edges. Edge survival is therefore not independent.
+
+Let H be an arbitrary fixed finite graph of missing edges, padded by isolated vertices to obtain (G_n=K_n-H). After normalizing reliability by (p^{C_n}), where (C_n=2m-n+\binom{n-2}{2}), we prove that the remaining factor is an explicit polynomial in n with Laurent polynomial coefficients in p, up to exponentially small error uniformly on compact subintervals of (0<p<1). A finite forest-and-destination construction calculates all coefficients.
+
+If H is empty, leading normalized factor is n. If H is a matching of f≥1 missing edges, it is (2f+1)n. If maximum missing degree r≥2 occurs at a vertices, it is (a n^r p^{r(r-1)/2}). For every fixed number f≥2 of missing edges, the missing-star complement is therefore eventually the unique maximizing isomorphism type at a fixed interior survival probability, uniformly on compact p intervals.
+
+This is distinct from uniform optimality at all p for fixed n. The [prior all-band almost-regularity theorem](https://github.com/blakestone-x/math/tree/7d513f5b231e17bdc015a9befd4cab44ebd1fb2d/Graph-Theory/Kelvin-Romero-Adjacent-Pair-Shock-Reliability-Finite-Kernel-Corank-Three-Sparse-Regularity-20261230/Final-Cubic-Floor-Complete-Conjecture) implies that the matching-complement is the only possible uniform optimum in this fixed-f regime at large orders, while the fixed-p theorem favors the star. Hence there is no uniform optimum for sufficiently large n for each fixed f≥2. No finite threshold for general f, growing f, or endpoint-uniform asymptotic is asserted. The earlier two-missing-edge fixed-p reversal is a special case; no duplicate result count.
+
+The proof is self-contained in manuscript.tex. Build with pdflatex twice. The independent exact checker provides small-fixture validation of the saturated-tree polynomial construction, not a substitute for the analytic theorem.

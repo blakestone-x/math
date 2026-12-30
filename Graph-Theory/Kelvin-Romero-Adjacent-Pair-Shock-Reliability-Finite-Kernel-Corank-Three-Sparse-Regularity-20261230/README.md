@@ -31,3 +31,9 @@ See manuscript.tex, VERIFICATION.md, and the two exact diagnostic scripts.
 [Sparse corank at least five uniform nonexistence](Sparse-Corank-Five-Uniform-Nonexistence/README.md) proves no uniform optimum at mean degree≤3 and corank≥5. Both independently audited; existence in the remaining ranges is not inferred.
 
 [Corank-four complete pointwise optimal envelope](Corank-Four-Complete-Pointwise-Envelope/README.md): exact optimal reliability for every order and every p. Unique uniform optima at n=5 (K5 minus a two-edge matching) and n=6 (K3,3); n≥7 two explicit curves switch once, so no uniform optimum exists. Independent marked-kernel integer certificate and separate analytic nonexistence proof.
+
+[Two missing edges: exact fixed-survival reversal](Dense-Two-Missing-Edges-Fixed-Survival-Reversal/README.md) shows no uniform optimum for n≥9 and matching complement exact all-p for n≤7; exact n8 is addressed separately.
+
+[Fifteen small gaps and two six-vertex uniform optima](Fifteen-Small-Parameter-Gaps-And-N6-Optima/README.md) closes all remaining moderate orders by spanning-tree witnesses and exact finite polynomial certificates.
+
+[Fixed missing-edge graph exact polynomial asymptotics](Fixed-Complement-Exact-Polynomial-Asymptotic/README.md) gives a structural asymptotic law for arbitrary fixed missing-edge pattern and fixed-p eventual optimizer. Does not assert a universal finite-order uniform optimizer.

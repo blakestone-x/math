@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor reviews (independent referee and near-term reviewer) PASS all fifteen moderate gap comparisons, and both n=6,m=10/11 uniform classifications. The near-term reviewer also independently verified the conditional parameter routing.
+
+The author exact Möbius checker and a separate direct submask inclusion-exclusion implementation agree: 4,368 labeled graphs, 4,362 connected, 150 equality labels, no coefficient failures or equality-orbit mismatches. These are overlapping enumerations, not additive. The independent direct implementation additionally processed 2,709,320 successful masks and 61,617,844 submask contributions, including target evaluations. The independent moderate checker gives the 14 strict cost comparisons via exact dynamic programming on the almost-regular degree multiset, and independently reproduces all 15 remaining parameter pairs. The (8,19) tie comparison is independently analytically verified, not claimed as an additional finite graph enumeration.
+
+The primary model is Romero arXiv:2612.20479v1 §4. Earlier source results and separately reviewed same-source near-one almost-regularity, sparse/broad/dense theorem ranges are explicit dependencies. The mathematical claims here have independent internal review and exact certificates but no claim of external peer-review acceptance or formal proof assistant compilation.

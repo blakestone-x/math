@@ -1,0 +1,11 @@
+console.log(JSON.stringify((()=>{const edges=[];for(let i=0;i<6;i++)for(let j=i+1;j<6;j++)edges.push([i,j]);const binom=(n,k)=>{let v=1;for(let i=1;i<=k;i++)v=v*(n-i+1)/i;return v};let masks=Array.from({length:1<<15},(_,i)=>i),bc=[0];for(let i=1;i<masks.length;i++)bc[i]=bc[i>>1]+(i&1);
+const edgesToMask=E=>E.reduce((M,e)=>M|(1<<edges.findIndex(([i,j])=>i===Math.min(...e)&&j===Math.max(...e))),0);
+const target=m=>edgesToMask([...edges.filter(([i,j])=>i<3&&j>=3),[0,1],...(m===11?[[3,4]]:[])]);
+function conn(E,U){let b=1;for(let pass=0;pass<5;pass++){for(let i=0;i<E.length;i++)if(!(U>>i&1)){let mask=(1<<E[i][0])|(1<<E[i][1]);if(b&mask)b|=mask;}if(b===63)return true}return false}
+let successful=0,subsets=0;
+function poly(M){const E=edges.filter((_,i)=>M>>i&1),m=E.length,N=E.reduce((s,[a,b],i)=>s+E.slice(0,i).filter(([c,d])=>a===c||a===d||b===c||b===d).length,0);if(!conn(E,0))return null;let a=new Int16Array(1<<m), w=new Int32Array(1<<m);for(let U=1;U<a.length;U++){let i=31-Math.clz32(U&-U),V=U&(U-1),e=E[i];a[U]=a[V];for(let j=0;j<m;j++)if(V>>j&1&&(E[j].includes(e[0])||E[j].includes(e[1])))a[U]++;}
+for(let U=0;U<a.length;U++)if(bc[U]<=m-5&&conn(E,U)){successful++;for(let V=U;;V=(V-1)&U){subsets++;w[V]+=((bc[U]-bc[V])&1)?-1:1;if(!V)break;}}
+let q=Array(16).fill(0);for(let U=0;U<a.length;U++)if(w[U])for(let j=0;j<=a[U];j++)q[j]+=w[U]*binom(a[U],j);
+while(q.length>1&&!q.at(-1))q.pop();return {N,q};}
+function perms(A){if(!A.length)return [[]];return A.flatMap((v,i)=>perms(A.filter((_,j)=>i!==j)).map(t=>[v,...t]));}
+const stats=[];for(let m of [10,11]){let targetM=target(m),ref=poly(targetM),targetEdges=edges.filter((_,i)=>targetM>>i&1),orbit=new Set(perms([0,1,2,3,4,5]).map(p=>edgesToMask(targetEdges.map(([i,j])=>[p[i],p[j]]))));let lab=0,con=0,eq=0,types=new Set();for(let M of masks)if(bc[M]===m){lab++;let P=poly(M);if(!P)continue;con++;types.add(JSON.stringify(P));if(P.N<ref.N)throw Error("N");let b=Array(P.N-ref.N+ref.q.length).fill(0);for(let i=0;i<ref.q.length;i++)for(let j=0;j<=P.N-ref.N;j++)b[i+j]+=ref.q[i]*binom(P.N-ref.N,j);let equal=true;for(let i=0;i<Math.max(b.length,P.q.length);i++){let d=(b[i]||0)-(P.q[i]||0);if(d<0)throw Error("negative");if(d>0)equal=false;}if(equal!==orbit.has(M))throw Error("equality");if(equal)eq++;}stats.push({m,ref,lab,con,eq,types:types.size})}return {stats,successful,subsets};})(),null,2));
