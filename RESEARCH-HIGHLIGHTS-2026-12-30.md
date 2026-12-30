@@ -2,6 +2,9 @@
 
 | Area | Finding |
 | :--- | :--- |
+| PDE | [Direct all-orders Kmit–Recke v1 theorem counterexample](PDE/Kelvin-KmitRecke-Wave-Nonresonance-All-Orders-Counterexample-20261230/README.md): smooth periodic linear wave problem with zero boundaries and strictly satisfied stated nonresonance, yet claimed regularity fails; three internal analytical reviews. |
+| Probability | [Critical Pareto marked degree process](Probability/Kelvin-IlienkoJin-Second-Pareto-Threshold-Joint-Marked-Poisson-Process-20261230/README.md): joint independent Poisson marked centers degree≥2, Beta projections, star forest and matching limit, both models. |
+| Optimization | [Inexact BFGS convergence spectrum](Optimization/Kelvin-KumadaMarumoTakeda-BFGS-Fixed-Tolerance-Adaptive-Doubly-Exponential-20261230/README.md): fixed-tolerance lower example, gradient adaptive restoration, exact predetermined rate classification. |
 | Probability | [Sharp torus covering-density capacity law](Probability/Kelvin-CollinPopov-No-Covered-Balls-Sharp-Capacity-Covering-Density-20261230/README.md): sharp arbitrary-net gap for each fixed d≥2, exact high-time log probability, finite supercritical coefficient bounds. |
 | Mathematical physics | [Full nonnegative subcritical thermal density inverse](Mathematical-Physics/Kelvin-SuLiu-Thermal-Kohn-Sham-Full-Nonnegative-Sobolev-Range-20261230/README.md): gap-free real analytic two-derivative inversion at all references including unbounded potentials, fixed expected mass, sharp weak-norm failure; older thermal analyticity prior credited. |
 | Potential theory | [Energy-norm analytic equilibrium and multiconductor curvature](Analysis/Kelvin-Pouliasis-Holomorphic-Motion-Energy-Analyticity-Multiconductor-Curvature-20261230/README.md): exact curvature, actual signed measures, SPD analytic matrix response, dual analytical audits. |

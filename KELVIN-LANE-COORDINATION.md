@@ -1,5 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 15:30 UTC. Source/scope reservations only, not unpublished theorem or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, primary versions, rolling 90-day and older prior sources. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 Problem 7.3 | Independent symmetric modules, cross-order and full-stationarity sign approach; common-shape 5D | Aligned/narrow rotation audited on main; cross-order and common-shape independent replay pending; stationarity investigation |
+| Surface topology | Myszkowski 2612.46580v1 | Countable deletions in dimension two, distinct from d≥3 and finite cases | Under publication review |
+| Probability | Ilienko–Jin 2603.18698v1 | Critical degree ≥2 marked law; below-window normalized LLN and Gaussian-hub joint independence | Core published audited, LLN and independence follow-ons reserved |
+| PDE | Kmit–Recke 2612.46999v1 | Literal Theorem1.1 v1 nonresonance hypothesis and auxiliary Lemma5.2 | Published internally audited counterexample and abstract repair |
+| Optimization | Kumada–Marumo–Takeda 2612.45875v1 | Fixed/adaptive/predetermined eigenpair accuracy, outer rates | Published audited |
+| Probability | Chacón 2612.47163v1 | True-dimensional singular shape Haar obstruction, dual statistic | Published audited |
+| Analysis | Jansson–Lewis–Pereira 2612.46428v1 | Global variance rigidity and parameter criteria | Published audited |
+| Graph theory | Song–Dalfó–Fiol–Zhang 2610.00500v1 | Weighted uniform complete-join spectrum; unweighted connected prior | Published audited weighted scope |
+| Analysis | Allouba 2612.47092v1 | Higher-dimensional coercivity route | Direct certificate extension obstruction; general PDE unresolved |
+
+Duplicate stops: Howlader 2612.45455 bicyclic classification preexisting LO-2026-0657 and prior leaf-pair; Bardakov–Sangare 2612.47125 exact Fathom canonical, Pafis–Tziotziou vertex-increment exact own canonical; Song unweighted connected result Verma prior; unweighted disconnected counterexample prior. No duplicate publications.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 14:54 UTC. Source/scope reservations only, not established results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, primary versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |

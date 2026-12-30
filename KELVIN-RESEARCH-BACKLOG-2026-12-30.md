@@ -4,7 +4,26 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live routing refresh — 14:54 UTC, December 30
+### Live routing refresh — 15:30 UTC, December 30
+
+Current actual main 11ce6796e4434d15d725764c00f36bd019f02bae checked; no overlap with the active topology, degree-hub, and eight-vertex lanes. Kmit–Recke v1 counterexample, BFGS convergence classification, true-shape sphericity obstruction, global Matérn rigidity, weighted token spectra and critical Pareto marked degree law are audited in the index. The following ten priorities are provisional scope reservations, not claims of open status or solutions.
+
+| Priority | Scope | Score and components (significance/tractability/approach/novelty/prestige/generalization/verification/publication) |
+|---|---|---|
+| 1 | Hoehner–Ledford 2205.09096 Problem7.3, independent symmetric modules & general stationarity | 93 (20,16,15,13,10,9,5,5) |
+| 2 | Myszkowski 2612.46580v1 countable deletions dimension two beyond finite case | 92 (20,16,15,13,10,8,5,5) |
+| 3 | Ilienko–Jin 2603.18698v1 below-window law and joint Gaussian/rare-degree behavior | 89 (19,17,14,12,9,8,5,5) |
+| 4 | General deterministic-start ULA cutoff, 2612.45645v1 | 89 (20,12,13,14,10,10,5,5) |
+| 5 | Fixed composite alphabet unrestricted injective Hamming, 1404.6278 | 88 (20,12,12,15,10,9,5,5) |
+| 6 | Rank-three zero-sum compensation, 2609.17127 | 86 (20,12,14,12,10,8,5,5) |
+| 7 | Homogeneous polynomial Lq/Lp, 2612.45837 | 85 (19,13,13,12,9,9,5,5) |
+| 8 | Crossing sums/realizable great-circle thrackles, 2612.45921 | 85 (20,10,13,13,10,9,5,5) |
+| 9 | Shchastnyi high-nilindex boundary n=2L−2, 2612.46292v1 | 89 (18,16,14,12,9,10,5,5) |
+| 10 | El-Fallah–Mahzouli–Marrhich 2612.45677v1 singular radial Hankel asymptotics, prior clearance HOLD | 83 (18,15,14,9,8,9,5,5) |
+
+Avoid duplicate Bardakov–Sangare and Howlader targets; exact canonical/prior stops documented. All historical entries and reserves below retained.
+
+### Previous routing refresh — 14:54 UTC, December 30
 
 Current main inspected at 231260dc601fa60fdea84f55cd863fcad18e46d9; the previous active block includes independently audited genus, thermal inversion, probability and configuration results in the index. The Pafis–Tziotziou vertex-increment problem is an exact previously published Kelvin scope and must not be reassigned as discovery. Direct current paths override a negative search result. The following ten priorities are provisional scores, not claims of open status or breakthroughs:
 
