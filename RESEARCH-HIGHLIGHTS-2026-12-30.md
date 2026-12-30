@@ -309,4 +309,6 @@
 
 | Formal mathematics | [Cyclic reflection bound for Abel jump counting](Number-Theory/Abel-ForgottenQuestionsII-Q3-SharpMinimumPellDegree27-FiveJumps-UniqueCurveAndAllThreeWords-20261230/Lean/Orbit/README.md): general finite-set difference bound in ZMod n under its explicit symmetry and collision hypotheses, seven checked Lean declarations. |
 
+| Analysis | [Full convex-order and sharp gauge stability](Analysis/Steve-ConvexFunctionL1-ExactConvexOrder-AllMinimizers-SharpGaugeStability-20261230/README.md): cone-gauge law minimizes every convex loss, all minimizing functions classified, explicit sharp-order square-root stability (even across all possible apices). Prior scalar L1 constant credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
