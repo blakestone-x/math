@@ -32,8 +32,12 @@ See manuscript.tex, VERIFICATION.md, and the two exact diagnostic scripts.
 
 [Corank-four complete pointwise optimal envelope](Corank-Four-Complete-Pointwise-Envelope/README.md): exact optimal reliability for every order and every p. Unique uniform optima at n=5 (K5 minus a two-edge matching) and n=6 (K3,3); n≥7 two explicit curves switch once, so no uniform optimum exists. Independent marked-kernel integer certificate and separate analytic nonexistence proof.
 
-[Two missing edges: exact fixed-survival reversal](Dense-Two-Missing-Edges-Fixed-Survival-Reversal/README.md) shows no uniform optimum for n≥9 and matching complement exact all-p for n≤7; exact n8 is addressed separately.
+[Two missing edges: exact fixed-survival reversal](Dense-Two-Missing-Edges-Fixed-Survival-Reversal/README.md) shows no uniform optimum for n≥9 and matching complement exact all-p for n≤7; exact n8 is resolved in the complete classification below.
 
 [Fifteen small gaps and two six-vertex uniform optima](Fifteen-Small-Parameter-Gaps-And-N6-Optima/README.md) closes all remaining moderate orders by spanning-tree witnesses and exact finite polynomial certificates.
 
 [Fixed missing-edge graph exact polynomial asymptotics](Fixed-Complement-Exact-Polynomial-Asymptotic/README.md) gives a structural asymptotic law for arbitrary fixed missing-edge pattern and fixed-p eventual optimizer. Does not assert a universal finite-order uniform optimizer.
+
+## Complete uniform-optimum existence classification
+
+**[Every feasible (n,m): complete classification and final exact n=8 certificate](Complete-Uniform-Optimum-Existence-Classification/README.md).** The final order-eight two-missing-edge comparison has two independent exact full Boolean Möbius evaluations, each covering 134,217,728 masks across both graph types, with identical integer coefficients. Combined with the separate audited regimes, the theorem determines every parameter class in which a uniform optimum exists and all such graph types. For every other feasible class, none exists. This concerns Romero's dependent-shock model, not classical independent-edge reliability.
