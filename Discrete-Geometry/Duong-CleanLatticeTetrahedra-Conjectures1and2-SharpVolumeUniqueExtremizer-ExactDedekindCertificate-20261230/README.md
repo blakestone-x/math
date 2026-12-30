@@ -18,3 +18,5 @@ g++ -O3 -std=c++17 effective.cpp -o effective
 
 The 2005, 2008 and 2017 proposed extremizers are shown explicitly to be the same unimodular class.
 
+
+[Lean extremal construction and residue-family arithmetic (40 declarations)](Lean/DuongFamilies/README.md). The global bound and exhaustive classification are the separate exact certificate above.
