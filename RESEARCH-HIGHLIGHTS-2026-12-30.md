@@ -173,4 +173,7 @@
 | Formal algebra | [Rank-one perturbation and full matrix generation](Algebra/Fox-UniversalLocalizations-FiniteFields-AllSufficientlyLargeSimpleMatrixQuotients-RankOnePerturbation-20261230/Lean/RankOne/README.md): 22 Lean declarations for simultaneous affine pencil invertibility and endomorphism generation. |
 | Formal discrete geometry | [Exact layered graph distances](Geometry/Hubard-AntipodalDiameter-CentrallySymmetricPolytopeGraphs-ExactDimensionThreshold-UnboundedRatio-20261230/Lean/LayeredGraph/README.md): 58 Lean declarations for diameter N+2 and antipodal distance 4, with attainments and antipodal isometry. |
 
+| Convex analysis | [Nonsymmetric matrix logarithm convexity](Analysis/Solberg-MatrixLogarithmConvexity-NonsymmetricAllMatrices-ProportionalRowCriterion-DirectedSupportTrichotomy-20261230/README.md): exact criterion for all nonnegative positive-diagonal matrices, proportional-row reduction, boundary strictness and directed support trichotomy. |
+| Graph algorithms | [Minimum temporal spanners, Question 1](Graph-Algorithms/CasteigtsDoringMolterZehavi-TemporalSpanners-Q1-AllNonhappy-VertexCoverXP-LexicographicDepartureRepresentatives-20261230/README.md): exact XP algorithm by vertex cover for arbitrary strict and nonstrict multilabel graphs, with a faster quadratic exponent for nonstrict or proper inputs. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

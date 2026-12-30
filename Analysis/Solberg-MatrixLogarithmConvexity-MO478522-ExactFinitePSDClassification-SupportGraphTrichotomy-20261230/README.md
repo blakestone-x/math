@@ -16,3 +16,5 @@ The same criterion determines strict convexity and gives an exact polynomial-tim
 - [LaTeX source](manuscript.tex)
 - [Exact rational counterexample check](check_certificate.py)
 - [Original question, MathOverflow 478522](https://mathoverflow.net/questions/478522/proving-this-function-is-convex)
+
+[Companion: arbitrary nonsymmetric matrices and directed support patterns](../Solberg-MatrixLogarithmConvexity-NonsymmetricAllMatrices-ProportionalRowCriterion-DirectedSupportTrichotomy-20261230/README.md)
