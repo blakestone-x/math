@@ -11,3 +11,5 @@ A graph-preserving compression of arbitrary binary signed edge costs, relative t
 [Read the manuscript (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Verification](VERIFICATION.md)
 
 Sources: [Schlotter–Sebő, Odd Paths, Cycles, and T-Joins](https://arxiv.org/abs/2211.12862), [El Maalouly–Steiner–Wulf, ISAAC 2023](https://doi.org/10.4230/LIPIcs.ISAAC.2023.28), [El Maalouly et al., ESA 2025](https://doi.org/10.4230/LIPIcs.ESA.2025.19), and [Letchford–Pearson, ORL 2005](https://doi.org/10.1016/j.orl.2004.12.001). The bounded-cost polynomial sieve, matching polytope, parity gadget and planar Pfaffian orientation are classical. The contribution is the dual-deficit gap compression and approximation and its consequences, not an exact polynomial algorithm for arbitrary binary-weight conservative odd cycles.
+
+[Lean formalization](Lean/GapCompression/README.md): exact dual-deficit clipping, approximation arithmetic, finite cost identities, and Fisher-chain parity uniqueness.
