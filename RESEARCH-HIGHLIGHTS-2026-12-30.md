@@ -311,4 +311,6 @@
 
 | Analysis | [Full convex-order and sharp gauge stability](Analysis/Steve-ConvexFunctionL1-ExactConvexOrder-AllMinimizers-SharpGaugeStability-20261230/README.md): cone-gauge law minimizes every convex loss, all minimizing functions classified, explicit sharp-order square-root stability (even across all possible apices). Prior scalar L1 constant credited. |
 
+| Probability | [Sharp strict cubic correction to facet Bessel laws](Probability/Pemmasani-OccupationFacetBesselRemainder-UniversalStrictCubic-SharpConstant-20261230/README.md): unequal entry/exit laws always have a strictly negative cubic coefficient, with optimal dimension-uniform constant and exact T^(1/3) crossover; He’s earlier whole-germ converse credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
