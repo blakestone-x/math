@@ -118,7 +118,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - **[Bedford–McMullen spectra: full Banaji–Kolossváry Q2.8](Fractal-Geometry/BanajiKolossvary-BedfordMcMullen-Q28-IdenticalUniformSpectra-AllRationalAnisotropies-LaurentCriterion-20261230/README.md).** One common all-real uniform Lq spectrum for every rational anisotropy ≥2, despite incompatible grids and support Hausdorff dimensions dense in a nondegenerate interval. Exact algebraic criterion for cross-grid equality and all-real packing proof. No general bi-Lipschitz characterization. Both manuscripts independently internally audited.
 
 
+### Full formal verification of Maubach Problem 9 (30 December 2026)
+
+- **[Maubach nested-chain negative universality theorem in Lean](Number-Theory/Maubach-MonomialSquareForms-Problem9-NoFiniteUniversalTestSet-20261230/lean/README.md).** Actual integer squarefree monomial family, arbitrary finite test obstruction, least missing positive integer lower and upper bounds, and explicit sharp harmonic counting/density-zero theorems. Exact pinned source plus independent importer: 56 declarations, 112 matching standard-or-fewer reports, fresh root local replay. This is the full unrestricted negative question via the actual witness, not just a formalized supporting lemma. Does not address fixed-degree forms or the separate general tuple-count theorem.
+
+
 ## Recent dated release ledger
+- **30 December, 03:57 UTC:** [Full Maubach Problem 9 Lean theorem](Number-Theory/Maubach-MonomialSquareForms-Problem9-NoFiniteUniversalTestSet-20261230/lean/README.md), 56 declarations and 112 matching local reports.
 - **30 December, 03:53 UTC:** [Verreault–Xu classical-group extension](Probability/VerreaultXu-HarperBeyondSquareRoot-ClassicalGroups-BoundedRowCharacters-20261230/README.md) and [Banaji–Kolossváry Q2.8 equal spectra](Fractal-Geometry/BanajiKolossvary-BedfordMcMullen-Q28-IdenticalUniformSpectra-AllRationalAnisotropies-LaurentCriterion-20261230/README.md).
 - **30 December, 03:50 UTC:** [Full Miller finite abelian group-matrix asymptotics](Probability/Miller-BernoulliGroupMatrices-AllFiniteAbelianGroups-CompleteAsymptotics-20261230/README.md) and [Ishiki proper maximum product companion](Geometry/Ishiki-ProperMaximumProducts-PointedRoots-CompactHomogeneousCancellation-20261230/README.md).
 - **30 December, 03:47 UTC:** [Ishiki compact-chain-component products](Geometry/Ishiki-ProperMetricSpaces-CompactChainComponents-LpCancellationRoots-20261230/README.md) and [Maubach tuple density theorem](Number-Theory/Maubach-MonomialSquareForms-ExactTupleDensityExponents-20261230/README.md).
