@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Gap algorithms for weighted linear matroid parity: cancellation-preserving Pfaffian buckets and multiobjective lifting}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For weighted linear matroid parity with arbitrary signed binary integer weights, we give randomized exact algorithms polynomial in input length and the target gap above the unconstrained optimum, including fixed bounded additive label conditions. Iwata--Kobayashi's optimal auxiliary matrix supplies a tight support matching optimum. Compressing its edge weights and summing the Pfaffian coefficients in each decoded gap bucket preserves every cancellation, including those for line subsets that are not parity bases. A general rounding of the original weights lifts an above-gap oracle to a fully polynomial approximation scheme for the gap. A scalar sum objective and bounded residue labels reduce fixed-dimensional simultaneous gap constraints to one gap oracle, and yield approximate Pareto sets relative to the separate unconstrained optima with exact preservation of all zero coordinates. These results apply to independent parity sets as well as parity bases, over effective finite fields and the rationals.
+\end{abstract}
+
+\section{Setting and statements}
+Let $A$ be a full-row-rank matrix over an explicitly represented finite field or over $\mathbb Q$. Its columns are partitioned into two-element lines $\ell\in\mathcal L$. A parity base is a basis consisting of lines, and an independent parity set is an independent union of lines. We first consider parity bases, of fixed cardinality $r/2$ lines for row rank $r$ even. Every line has a signed binary integer cost $w_\ell$. For a parity base $B$ let $d(B)=w(B)-\mu$, where $\mu$ is the ordinary minimum parity-base cost.
+
+Additional labels prescribe a fixed number of additive totals, intervals, or residue classes. Exact label magnitudes are polynomially bounded or unary; for a residue condition the original integer labels can first be reduced modulo the modulus, itself polynomially bounded. These conditions do not constrain the ordinary minimum $\mu$.
+
+\begin{theorem}[Exact above-gap linear parity]\label{thm:exact}
+For any nonnegative integer $K$, whether a label-feasible parity base has gap exactly $K$, or at most $K$, can be decided randomly in time polynomial in the binary input size, $K+1$, and bounded label sizes, with a verified witness on success. The failure probability can be made arbitrarily small with polynomial dependence on the logarithm of its reciprocal. The same result holds for independent parity sets relative to the ordinary minimum cost or maximum weight, with the corresponding nonnegative regret.
+\end{theorem}
+
+\begin{theorem}[Gap approximation and Pareto sets]\label{thm:fptas}
+For any $\epsilon>0$, the minimum feasible gap under the same label conditions has a randomized FPTAS, with exact zero-gap handling. More generally for any fixed number $k$ of signed rational objectives, write $d_j(S)=w_j(S)-\min_R w_j(R)$, or reverse the sign for maximization. There is a randomized polynomial-size approximate Pareto set of actual label-feasible parity bases or independent parity sets: for every feasible $S$ some listed $S'$ satisfies $d_j(S')\le(1+\epsilon)d_j(S)$ for every $j$. The time is polynomial in the input bit size, bounded label sizes, $1/\epsilon$ and log inverse failure probability.
+\end{theorem}
+
+Camerini--Galbiati--Maffioli~\cite{cgm} and subsequent work~\cite{exact99} gave randomized pseudo-polynomial exact matroid parity algorithms; Cheung--Lau--Leung~\cite{cll} give an ordinary weighted parity FPTAS; Iwata--Kobayashi~\cite{ik} give the ordinary deterministic polynomial-time weighted algorithm. We use their optimality certificate. Our numerical dependence is on the gap above the ordinary optimum, not on the magnitude of the original costs. The gap-Pareto guarantee is likewise relative to the separate individual optima rather than the unrecentered costs. The approximation methodology is related to classical multiobjective approximation~\cite{py,cvz}. We do not obtain a deterministic exact binary-weight solver for general parity bases with labels.
+
+\section{A tight auxiliary support graph, with polynomial identity}
+We use the actual matrix construction in Iwata--Kobayashi~\cite[Section 6, Claims 6.2--6.3 and equation (3)]{ik}. We explain the precise property needed, which is stronger than equality of leading degrees but follows directly from their congruence operations.
+
+First add a common constant to line costs if needed to make them nonnegative; all parity bases have the same size, so gaps and labels are unchanged. In the source notation the original skew matrix is
+\[
+ \Phi_A(X)=\begin{pmatrix}0&A\\-A^T&D(X)\end{pmatrix},
+\]
+where $D$ has one skew $2\times2$ block for each line with upper entry $-X_\ell$. The variables $X_\ell$ are independent. The Pfaffian expansion is a polynomial in them. Each nonzero coefficient is indexed by the complement $T$ of a parity base $B$, with monomial $\prod_{\ell\subseteq T}X_\ell$ and coefficient $\pm\det A_B$. Indeed, the row vertices must match to $r$ distinct column vertices via $A$ entries, the remaining columns must pair in entire lines, and summing the cross-matchings gives the determinant. This is the polynomial underlying the source's Lemma 2.1 (where each $X_\ell$ is specialized to $\tau_\ell\theta^{w_\ell}$ with independent $\tau_\ell$).
+
+Run the ordinary weighted linear parity algorithm, retaining the terminal parity base, its dual variables and extended fundamental matrix $C^*$ with auxiliary blossom elements. The expanded skew matrix $\Phi_A^*(X)$ of the source has constant blocks linking the auxiliary row set to the original and dummy columns, and its only variable blocks are the original line edges in $D(X)$. The proof of their Claim 6.2 applies elementary row transformations to the constant row blocks and corresponding column transformations to the skew matrix. Their condition (BT1) yields an identity pairing for the extra columns after these operations; expand along those forced pairs to remove them. Since the operations never depend on $D$ or its variables, the Pfaffian congruence identity gives
+\begin{equation}\label{eq:identity}
+ \operatorname{Pf}\Phi_A^*(X)=\kappa\operatorname{Pf}\Phi_A(X)
+ \qquad (\kappa\ne0\text{ in the field}).
+\end{equation}
+The source states equality of degrees in $\theta$; the same proof establishes the polynomial identity above because the row/column congruence determinants are fixed nonzero field elements and the forced pairs are constant. This observation allows independent substitutions on each line.
+
+Let $\Gamma^*$ be the support graph of $\Phi_A^*(X)$, of polynomial size, with edge weight $W_e=w_\ell$ on the original line edge and zero on every constant edge. Set $W^*=\sum_{\ell\in\mathcal L}w_\ell-\mu$, the maximum complementary weight of a true parity base. The source's Claim 6.3 and equation (3) give a feasible maximum-perfect-matching dual on $\Gamma^*$ of objective precisely $W^*$: their sum of line weights in the complement of the terminal optimal base. Conversely the nonzero monomial of that complement in \eqref{eq:identity} guarantees a support perfect matching of weight $W^*$. Thus
+\begin{equation}\label{eq:opt}
+ \max_{M\text{ perfect in }\Gamma^*} W(M)=W^*.
+\end{equation}
+This is the crucial tight support optimum. The support graph itself need not represent valid parity bases term by term; cancellation is essential.
+
+All these structures come from the ordinary polynomial algorithm of~\cite{ik}, Theorem 11.1, with polynomially many field operations and weighted arithmetic. For explicit finite fields these operations and the stored final certificate have polynomial bit complexity. A representation over the rationals will be dealt with separately below, avoiding any bound on rational intermediate coefficients of the extended matrix.
+
+\section{Gap buckets preserve cancellations}
+Apply the uniform exact rational gap compression for perfect matching~\cite{mgap} to $\Gamma^*$ and its costs $-W_e$, using $K$. We recall the property and its short explanation. An optimal rational odd-cut dual of polynomial support gives nonnegative slacks $s_e$ and cut coefficients $z_A$ such that
+\[
+ W^*-W(M)=\sum_{e\in M}s_e+
+         \sum_A z_A(|M\cap\delta(A)|-1).
+\]
+Every coefficient and multiplicity is nonnegative. If $b$ bounds the total multiplicity, let $L=b+1$, clip every atom at $K+1$, then floor its product with $L$. The new edge costs $c_e$ sum the rounded edge slack and rounded coefficients of cuts crossed by $e$, with baseline $C_0$ the sum of rounded cut coefficients. Thus for every support perfect matching, writing $D(M)=c(M)-C_0$,
+\begin{equation}\label{eq:window}
+ W^*-W(M)\le K\iff D(M)\le LK,qquad
+ W^*-W(M)=\lceil D(M)/L\rceil\quad\text{in this window}.
+\end{equation}
+Nonnegative dual deficits give the equivalence: if no clipped term occurs the floor loss is at most $b<L$ and the old gap is integral, while any clipped positive term directly pushes the new gap beyond $LK$. All new costs are polynomial in input size and $K+1$. Rational dual extraction uses exact odd-cut separation, as detailed in~\cite{mgap}; no integral-dual assumption is needed.
+
+Keep the constant field entries of $\Phi_A^*(X)$ and multiply each upper entry on edge $e$ by $t^{c_e}$ (and its symmetric negative entry likewise). Let the resulting Pfaffian be $P(t,X)$. For original integer gap $d$ in $0,\ldots,K$ define
+\begin{equation}\label{eq:bucket}
+ Q_d(X)=\sum_{\substack{0\le D\le LK\\\lceil D/L\rceil=d}}
+              [t^{C_0+D}]P(t,X).
+\end{equation}
+The degree in $t$ is polynomial in the graph size and $K+1$. Importantly, the sum in \eqref{eq:bucket} is performed before testing nonvanishing of its coefficients.
+
+Every support matching term of original gap $d$ occurs in exactly this bucket, by \eqref{eq:window}; every other term is excluded. For any fixed selected original line subset, the original gap is the same for all support matching terms with that subset, even if their new costs differ. Consequently \eqref{eq:bucket} exactly reconstructs the part of $\operatorname{Pf}\Phi_A^*(X)$ with complementary weight $W^*-d$. By \eqref{eq:identity},
+\[
+ Q_d(X)=\kappa\sum_{B:\,d(B)=d} (\pm\det A_B)\prod_{\ell\not\subseteq B}X_\ell .
+\]
+In particular every invalid complement subset still cancels exactly. Testing single rounded coefficients could create spurious nonzero terms for invalid bases; the decoded bucket is essential.
+
+Add label variables on the original line edges only, replacing $X_\ell$ there by $X_\ell\prod_j u_j^{l_{j,\ell}}$. The resulting totals are on complementary lines, so subtract from all-lines totals to obtain base totals. The polynomial identities and cancellation proof hold unchanged; all terms for a line subset share its labels. For residue conditions reduce each label modulo the modulus first, and scan the decoded residues. We can thus test whether any prescribed exact/interval/residue tuple occurs in a bucket.
+
+\paragraph{Small example of the cancellation issue.}
+Use two rows and three lines with columns $e_1,e_2$; $(1,1)^T,(1,1)^T$; $e_1,e_2$, respectively, having costs $0,1,2$. The middle line is not a basis. The original support graph has maximum perfect matching weight $3$, with vertex dual potentials for maximizing $W$ given by $\pi_U=(1/25,-1/25)$ and
+\[
+ \pi_V=(-1/25,1/25,\;1/2+3/50,1/2-3/50,\;1,1).
+\]
+Each edge sum bounds its weight, and potentials sum to $3$. For costs $-W$ choose the negated potentials and no cut terms. There are eight vertices, so $L=5$. The two opposite-sign terms proposing the dependent middle line as a basis have gap one, but their compressed gaps are respectively $5$ and $4$ (the two sets of row-column slacks are $0.6,0.4$ and $0.48,0.52$). Each raw coefficient is nonzero. Equation~\eqref{eq:bucket} reunites them because both decoded gaps are one, giving exactly zero. Thus rounding without summation would fail even in this small example.
+
+\section{Bounded oracle and witness}
+Choose independent random values for the ORIGINAL line indeterminates only. Do not introduce unrelated variables on auxiliary constant edges. Interpolate the Pfaffian over the variables $t$ and the fixed number of label-total variables, using the original field or a sufficiently large extension. The grid size is polynomial because all degrees are bounded in the numerical $K$ and label parameters. The Pfaffian can be evaluated by skew-matrix elimination using nonzero $2\times2$ pivots, which works in characteristic two for alternating matrices as well. If the field is too small, take the smallest extension of sufficient order, at most the square of the polynomial required order, constructing it by monic polynomial enumeration and irreducibility tests in polynomial time in that bound. Random evaluation of each nonzero bucket/label coefficient polynomial in line variables misses it with probability at most $|\mathcal L|$/sample size, by Schwartz--Zippel. Bucket sums and label tests are performed in the field. Distinct true complementary subsets have distinct line monomials, so never cancel symbolically. A large enough polynomial sample size and independent repetitions give simultaneous high probability over all planned tests. Empty families never give false positive.
+
+For witness extraction, use fresh amplified bucket-oracle evaluations while restricting line variables. Fix a successful gap and label condition; test setting $X_\ell=0$ for each line in turn (forbidding that line in the complement), retaining the restriction whenever the oracle still finds a feasible complement. With all calls correct, a line retained because its absence was infeasible remains required after more restrictions. Hence the final support equals an actual feasible complement: any surviving true complement cannot omit a retained line. Verify the original base, costs and labels. The random oracle can miss nonempty families, so a failed witness check is treated as a failed run, not as a feasible result. The number of calls is polynomial and the success probability amplified as desired. This fresh-evaluation argument does not assume nonvanishing under all restrictions of a single arbitrary fixed evaluation.
+
+For rational representations, clear denominators to obtain an integer matrix of polynomial encoding size. A polynomial bit bound $H$ for every nonzero maximal determinant follows from Hadamard's inequality. Any such determinant is divisible by at most $H$ distinct primes. Enumerate the first $2H+1$ primes (standard polynomial bound on the index of a prime suffices). Reduce the matrix modulo each, skipping rank-deficient or parity-base-infeasible reductions; every resulting parity base is valid over $\mathbb Q$. For any two fixed rational parity bases, some prime simultaneously preserves their determinant nonzero. The minimum of the modular ordinary optima therefore equals the true rational optimum. Run the above-gap oracle on all primes attaining that optimum. If a desired rational base exists, some prime preserves both it and a fixed true ordinary optimum and thus can recover it. No modular base can falsely satisfy rational independence. Repeat with the prescribed error bound and verify rational data. This is polynomial work and extends Theorem~\ref{thm:exact} to rational representations.
+
+\section{A general exact-gap-to-approximation lift}
+Realizing a coarse rounding directly on auxiliary support matching terms could split cancellations at a threshold. Instead round the ORIGINAL costs first, then run the exact-above-gap algorithm on that new binary-weight instance. We give the argument in a general form because it uses only an exact-above-gap oracle and an ordinary optimum.
+
+Let the feasible subsets have cardinality at most $q$, and let $d_*$ be minimum gap satisfying extra labels. Solve zero-gap feasibility exactly. For positive $d_*$, try powers $H=1,2,4,\ldots$ up to an elementary bound on every possible gap, e.g. $2q\max(1,\max |w_e|)$. For $0<\epsilon\le1$, put
+\[
+ a=\frac{\epsilon H}{4(q+1)},\qquad \widetilde w_e=\lfloor w_e/a\rfloor.
+\]
+The rounded costs may still be huge in binary; this is precisely why the above-gap algorithm is needed. Let $\widetilde\mu$ be their ordinary optimum and $\widetilde d(S)$ the resulting gap. For every feasible subset,
+\[
+ 0\le w(S)-a\widetilde w(S)\le qa,\qquad
+ 0\le\mu-a\widetilde\mu\le qa.
+\]
+The second inequality follows by comparing the original and rounded optimizers. Therefore $|d(S)-a\widetilde d(S)|\le qa$ uniformly, also for signed costs.
+
+Use the exact gap oracle on the rounded ORIGINAL costs to find a minimum rounded gap satisfying the labels in the window $\widetilde d\le K'=\lceil H/a\rceil+q$. This is polynomial in input and $1/\epsilon$ because $K'$ is polynomially bounded. If $d_*\le H$ such a choice exists. Accept the first successful $H$. On the simultaneous success event it is at most $2d_*$. Any accepted witness satisfies
+\[
+ d\le aK'+qa\le H+(2q+1)a\le(1+\epsilon/2)H.
+\]
+If $H\le d_*$ this proves the ratio. If $H>d_*$ the true optimum is within the rounded threshold and hence rounded minimization gives $d\le d_*+2qa\le(1+\epsilon)d_*$. The number of guesses is polynomial in input bit length. Each rounded instance uses its own ordinary optimum and newly constructed exact auxiliary certificate, with the same cancellation-preserving bucket theorem. Clearing rational denominators preserves gap ratios and is polynomial in input bit length. This proves the single-gap FPTAS.
+
+\section{One sum objective for simultaneous bounded gaps}
+A second reduction uses the original nonnegativity of each objective gap. Let there be a fixed number $k$ of integer objectives, ordinary minima $\mu_j$, gaps $d_j(S)=w_j(S)-\mu_j$, and thresholds $K_j$. Put
+\[
+ T=\sum_jK_j,\quad w_+=\sum_j w_j,\quad
+ \Delta=\min_S w_+(S)-\sum_j\mu_j\ge0.
+\]
+If $\Delta>T$ no member can satisfy the individual thresholds. Otherwise impose a single gap window of $T-\Delta$ above the ordinary optimum of $w_+$. Any member in this window has $\sum_j d_j(S)\le T$, hence every individual gap lies in $[0,T]$. Attach the additional bounded residue label $w_{j,e}\bmod(T+1)$ on each element for objective $j$. In the sum-gap window the residue of its total minus $\mu_j$ uniquely decodes $d_j$ in $[0,T]$. Scan the permitted decoded individual gaps. Modulus one when $T=0$ is harmless; the sum window already forces all individual gaps zero. This is an exact simultaneous bounded-gap oracle with one auxiliary structure for the sum objective, not one graph required to be tight for all objectives. The number of additional labels is fixed and their magnitudes are polynomial in $T+1$.
+
+\section{Gap-Pareto approximation}
+Apply the preceding combination to originally rounded objectives. Clear rational denominators individually. At each of the fixed number $k$ of objectives enumerate zero and powers $(1+\epsilon/4)^h$ starting at one up to a binary-length upper bound on possible gaps. For a guess tuple $H_j$, if $H_j=0$, keep objective $w_j$ unrounded and set $K_j=0$. Otherwise put $a_j=\epsilon H_j/[8(q+1)]$, round original coefficients down in units $a_j$, compute its ordinary rounded optimum, and set $K_j=\lceil H_j/a_j\rceil+q$. Apply the simultaneous bounded-gap oracle to these integer objectives with the original extra labels; output one verified witness for each feasible tuple.
+
+For any true feasible $S$, choose zero guesses for its zero gaps and the least positive power at least $d_j(S)$ for other gaps. It meets the required rounded thresholds. On simultaneous oracle success a witness $S'$ is produced for this tuple. Zero gaps are exact; otherwise
+\[
+ d_j(S')\le a_jK_j+qa_j
+ \le(1+\epsilon/4)H_j
+ \le(1+\epsilon/4)^2d_j(S)\le(1+\epsilon)d_j(S)
+\]
+for $0<\epsilon\le1$. All positive rounded thresholds, and therefore the sum threshold and added residue labels, are polynomial in $q$, $1/\epsilon$ and fixed $k$. The tuple grid is polynomial size in input bit length and $1/\epsilon$, with rational guesses of polynomial bit length. A union bound over its polynomially many exact oracle calls gives simultaneous covering of all true feasible subsets; there is no union over exponentially many subsets. This proves the Pareto statement and is also a generic lifting of any exact-above-gap oracle with fixed bounded residue labels.
+
+\section{Independent parity sets}
+For completeness extend the base setting to arbitrary independent unions of lines. If ambient rank is odd, add one dimension with zero on all original columns. In the resulting even-dimensional ambient vector space add a dummy line consisting of copies of each unordered pair of distinct coordinate-basis vectors. All dummy costs and labels are zero; there are quadratically many dummy lines. Any independent original union of lines consists of an even number of columns and extends to a basis using some subset of the coordinate basis. The number of additional vectors is even; pair them arbitrarily to choose dummy lines. Conversely the original lines of any augmented parity base form an independent original union, with unchanged cost and labels. Thus ordinary and constrained optima and gaps are preserved. For a maximizing objective take negative costs; its gap is precisely optimum minus achieved weight. This is the standard independent-set-to-base principle already noted in~\cite{ik}. It proves the full claimed parity scope.
+
+We stress that the new algorithms are randomized for general represented parity, exact binary-weight optimization with arbitrarily large gap is not polynomial here, and exact labels of unbounded binary magnitude are not admitted unless reduced to bounded residues or formulated as the simultaneous above-gap constraints. The essential new mechanism is exact decoded bucket summation, and the subsequent rounding applies to original costs, not to individual auxiliary terms.
+
+\begin{thebibliography}{99}
+\bibitem{ik} S. Iwata and Y. Kobayashi, A weighted linear matroid parity algorithm, \emph{SIAM J. Comput.}, DOI \href{https://doi.org/10.1137/17M1141709}{10.1137/17M1141709}, \href{https://arxiv.org/abs/1905.13371}{arXiv:1905.13371}, especially Section 6 and Theorem 11.1.
+\bibitem{cgm} P. M. Camerini, G. Galbiati and F. Maffioli, Random pseudo-polynomial algorithms for exact matroid problems, \emph{J. Algorithms} 13 (1992), 258--273.
+\bibitem{exact99} G. Galbiati, F. Maffioli and C. Viola, Randomized algorithms over finite fields for the exact parity base problem, \emph{J. Complexity} 15 (1999), 537--556, DOI \href{https://doi.org/10.1006/jcom.1999.0522}{10.1006/jcom.1999.0522}.
+\bibitem{cll} H. Y. Cheung, L. C. Lau and K. M. Leung, Algebraic algorithms for linear matroid parity problems, \emph{ACM Trans. Algorithms} 10(3) (2014), article 10, Section 7.
+\bibitem{mgap} B. Stone, Above-optimum weight compression and gap approximation for parity matching and conservative odd cycles, manuscript, 2026.
+\bibitem{py} C. H. Papadimitriou and M. Yannakakis, On the approximability of trade-offs and optimal access of web sources, FOCS 2000, 86--92.
+\bibitem{cvz} C. Chekuri, J. Vondrak and R. Zenklusen, Dependent randomized rounding via exchange properties of combinatorial structures, FOCS 2010, 575--584.
+\end{thebibliography}
+\end{document}

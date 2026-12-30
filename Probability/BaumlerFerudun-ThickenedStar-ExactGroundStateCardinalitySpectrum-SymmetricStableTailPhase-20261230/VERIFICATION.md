@@ -1,0 +1,6 @@
+# Verification
+
+- Root and independent prior research lane both passed full mathematical cold audits of the exact star-count and hybrid stable-tail notes. Checked path contraction with finite modifications and signs, no finite-flip ties, end-sign minimum attainment, independent-tail zero-one flags, deterministic power-of-two necessity, binary-weight attachment concentration and recurrence, Stone stable local limits and Borel–Cantelli, uniform long-path moment and Berry–Esseen estimates, critical tail and resistance criteria.
+- Primary Bäumler EJP 2019 (arXiv1812.02469v2) and OWR 2020 exact questions checked. Actual full Ferudun paper (Sept 29, 2026; DOI10.5281/zenodo.23041936) explicitly solves original questions, provides exact path reduction and finite-variance symmetric uniform phase; credited. Focused historical and current searches found no matching finite-star cardinality spectrum or all-variable-length symmetric stable-tail criterion. Own exact source only unrelated earlier depth-only recurrence work. Live raw WRS register (14,045 records) searched exact Bäumler/Ferudun identifiers and new scope, zero matches.
+- Six-page LaTeX manuscript compiled twice, no overfull boxes or unresolved references, visually inspected.
+- Mathematical proof, not a Lean formalization or external peer review. No claim of priority over Ferudun's original results.
