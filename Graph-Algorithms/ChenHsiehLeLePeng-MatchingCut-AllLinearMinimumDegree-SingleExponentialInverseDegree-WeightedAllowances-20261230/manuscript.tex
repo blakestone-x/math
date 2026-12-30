@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\OO}{\mathcal O^*}
+\title{Matching Cuts at Every Linear Minimum Degree:\\Single-Exponential Inverse-Degree Algorithms\\and Weighted Allowances}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chen, Hsieh, Le, Le and Peng asked whether Matching Cut is polynomial-time solvable on graphs of minimum degree at least $n/4-c'$ for a fixed constant $c'$. We show, more generally, that degree-constrained cuts with integer vertex allowances $b_v$ can be decided, counted, and optimized in deterministic time
+\[
+ \OO\left(2^{\sum_{v\in V}\min\{1,(2b_v+1)/(\deg(v)+1)\}}\right).
+\]
+For uniform allowance $d$ this is $\OO(2^{(2d+1)n/(\delta+1)})$, where $\delta$ is minimum degree. Thus every fixed positive linear minimum-degree fraction is polynomial for fixed $d$, and the inverse-degree parameter has single-exponential dependence for Matching Cut. The method applies the classical random-order activation bound to obtain a small seed set, from which a feasible coloring is uniquely forced by earlier-neighbor majorities. The source's private-clique construction transfers its ETH lower bound to the same inverse-degree scale, even at arbitrarily high polynomial minimum degree. A multilinear product surrogate also extends the algorithm to local rational edge-weight allowances without pseudo-polynomial dependence.
+\end{abstract}
+
+\section{The source question and model}
+A matching cut is a partition of the vertices into two nonempty sides whose crossing edges form a matching. Chen et al.~\cite{Chen} gave a polynomial-time algorithm for minimum degree $\delta\ge n/c-c'$ for fixed $1<c<4$ and $c'\ge0$. Their conclusion leaves the boundary $c=4$ and larger fixed $c$ open. We answer this question with a uniform exact algorithm.
+
+Let $G=(V,E)$ be a finite simple graph with $n$ vertices. For each $v\in V$ let $b_v$ be a nonnegative integer, encoded in binary. A coloring $x:V\to\{0,1\}$ is feasible if
+\[
+ \big|\{u\in N(v):x_u\ne x_v\}\big|\le b_v\qquad(v\in V).
+\]
+It is nontrivial if both colors occur. Such colorings give $d$-cuts~\cite{GS} for uniform $b_v=d$ and matching cuts for $d=1$. We count unordered partitions, identifying a coloring with its global complement. We write $\OO$ for a running time suppressing polynomial factors in the explicit input length.
+
+\begin{theorem}\label{main}
+Define
+\[
+ B(G,b)=\sum_{v\in V}\min\{1,(2b_v+1)/(\deg(v)+1)\}.
+\]
+All feasible nontrivial cuts can be listed without repetition in deterministic $\OO(2^{\lfloor B(G,b)\rfloor})$ time and polynomial working space. In particular one can decide existence, return a cut, count the cuts, or optimize a polynomial-time evaluable exchange-invariant objective over them, within this bound.
+\end{theorem}
+
+\section{A small seed order}
+For a vertex ordering $\pi$ put
+\[
+ S(\pi)=\{v:|\{u\in N(v):\pi(u)<\pi(v)\}|<2b_v+1\}.
+\]
+The classical random-order bound for target set selection of Ackerman, Ben-Zwi and Wolfovitz~\cite{ABW}, Section 3, equation (1), applies with thresholds $2b_v+1$ (clipping the seed probability at one). We include the exact conditional-expectation construction. For a uniformly random order, the rank of $v$ among its closed neighborhood is uniform, so $\mathbb E|S(\pi)|=B(G,b)$.
+
+Fix an ordered prefix $P$. For a remaining vertex $v$, put $a_v=|N(v)\cap P|$ and $h_v=|N(v)\setminus P|$. Its conditional probability of belonging to $S$ is
+\[
+ \min\left\{1,\frac{\max\{0,2b_v+1-a_v\}}{h_v+1}\right\}.
+\]
+Indeed, the remaining position of $v$ among its $h_v$ remaining neighbors is uniform. For vertices already in the prefix, membership is known exactly. Summing these terms gives the conditional expectation of $|S|$. Evaluate it for each possible next vertex and choose a minimizer; by averaging, the conditional expectation cannot increase. Repeating yields an order with $|S|\le\lfloor B(G,b)\rfloor$.
+
+All denominators are at most $n$, so one may use $n!$ as a common denominator, of $O(n\log n)$ bits. Numerators are clipped to their denominators. Recomputing all candidate expectations at every step takes polynomial time and space even with binary-encoded allowances.
+
+\section{Unique decoding and consequences}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take the seed order just constructed. Enumerate every assignment of labels to its seeds and process the vertices in order. At a seed use its assigned label. At a nonseed $v$, more than $2b_v$ neighbors have already been labeled. A feasible label of $v$ must agree with all but at most $b_v$ of them. Hence it must be the unique strict majority of these neighbors; reject if neither label meets the allowance. After the sweep, verify every vertex's bound against all neighbors.
+
+Any feasible coloring is reconstructed from its own seed labels by induction on the order. Different seed assignments give different colorings, and the final verification ensures soundness. The first vertex is a seed. Fix its label to zero to retain exactly one representative of each global-complement pair, and discard the monochromatic coloring. All nontrivial unordered cuts are thus enumerated exactly once. For $n<2$, there are no such cuts.
+
+The sweep uses polynomial time per seed assignment and polynomial working memory. Counting requires at most $n+1$ bits; optimization retains only the current best feasible candidate. Any additional polynomial-time verifiable or exchange-invariant objective constraint can be imposed in the final filter.
+\end{proof}
+
+\begin{corollary}
+For uniform allowance $d$, the running time is
+\[
+ \OO\left(2^{\min\{n,(2d+1)n/(\delta+1)\}}\right).
+\]
+In particular, Matching Cut and fixed-$d$ Cut are polynomial-time solvable for minimum degree $\delta\ge n/c-c'$ for every fixed $c\ge1$ and $c'\ge0$.
+\end{corollary}
+\begin{proof}
+Bound each seed contribution by $\min(1,(2d+1)/(\delta+1))$. For $n\ge2cc'$, the displayed degree assumption gives $\delta+1\ge n/(2c)$ and the exponent is at most $2c(2d+1)$. The smaller orders are bounded by a constant.
+\end{proof}
+
+For fixed $d$, this is single-exponential in $\lceil n/(\delta+1)\rceil$, and it is fixed-parameter tractable in $d+\lceil n/(\delta+1)\rceil$ for variable $d$. If $\delta\to\infty$ for fixed $d$, it is subexponential in $n$. The stronger degree-sequence bound may be useful even with a few low-degree vertices.
+
+The same enumeration decides or optimizes maximum and minimum matching cuts and balanced cuts subject to the allowance, with arbitrary polynomial-time evaluable cut costs. Perfect Matching Cut requires exactly one cross-neighbor at each vertex and is handled by the final filter. To decide whether an enumerated matching cut is contained in a perfect matching, remove its endpoints and test for a perfect matching on the remaining induced graph. This gives the corresponding algorithm for Disconnected Perfect Matching.
+
+\paragraph{Multiple labels.}
+Let the label set be an explicitly given alphabet of size $q$. On every edge $uv$ prescribe a bijection $\rho_{uv}$ of this alphabet, with $\rho_{vu}=\rho_{uv}^{-1}$. Agreement means $x_v=\rho_{uv}(x_u)$; at most $b_v$ incident edges may disagree. Each earlier neighbor proposes exactly one label at $v$, and more than $2b_v$ such proposals determine at most one label agreeing with all but $b_v$. The identical seed construction and sweep enumerate every feasible labeled assignment in $\OO(q^{\lfloor B(G,b)\rfloor})$ time and polynomial space. Arbitrary vertex lists may be checked during decoding. For identity correspondences, requiring all $q$ labels to occur gives multiway cuts with bounded crossing degree. Unordered partitions are counted by dividing the labeled count by $q!$, since each partition into $q$ nonempty blocks has precisely $q!$ labelings. No complement symmetry is needed for general correspondences.
+
+\section{Rational edge-weight allowances}
+The unweighted seed bound has a weighted analogue. Suppose each edge has a positive rational weight $w_e$ and each vertex a nonnegative rational allowance $b_v$. Feasibility now means the total weight of incident crossing edges is at most $b_v$. This is a local weighted constraint, not simply a weighted objective over unweighted cuts.
+
+\begin{theorem}\label{weighted}
+For each nonisolated vertex put $W_v=\sum_{e\ni v}w_e$, $M_v=\max_{e\ni v}w_e$, $D_v=\max\{M_v,4b_v\}$, and $C_v=D_v/(D_v-2b_v)$. Set
+\[
+ A_v=\min\left\{1,\ C_v\int_0^1
+                   \prod_{e\ni v}(1-tw_e/D_v)\,dt\right\},
+\]
+and set $A_v=1$ at isolated vertices. Then all feasible unordered nontrivial weighted cuts can be enumerated in deterministic $\OO(2^{\lfloor\sum_v A_v\rfloor})$ time and polynomial working space, with exact rational arithmetic of polynomial bit length. Moreover, for $W_v>0$,
+\[
+ A_v\le \min\left\{1,\frac{D_v^2}{(D_v-2b_v)W_v}\right\}
+     \le \min\left\{1,\frac{2\max\{M_v,4b_v\}}{W_v}\right\}.
+\]
+The bound also holds for the labeled edge-correspondence variant with base $q$ instead of two.
+\end{theorem}
+
+\begin{proof}
+For an ordering let $v$ be a seed if the total incident weight to earlier neighbors is at most $2b_v$. At a nonisolated vertex write $a_e=w_e/D_v$ and let $Q_v$ be the product of $1-a_e$ over edges to earlier neighbors. Here $0<a_e\le1$, $1\le C_v\le2$, and
+\[
+ \prod_i(1-a_i)\ge1-\sum_i a_i.
+\]
+This inequality follows inductively by multiplication, and is automatic when its right-hand side is nonpositive. On a seed it gives $Q_v\ge1-2b_v/D_v$, so the seed indicator is bounded above by $C_vQ_v$. It is also bounded by the constant one.
+
+Use independent uniform $[0,1]$ keys to generate a random order. Conditional on $v$'s key being $t$, the other endpoints independently precede it with probability $t$. Thus
+\[
+ \mathbb E Q_v=\int_0^1\prod_{e\ni v}(1-ta_e)\,dt
+ \le \int_0^1 e^{-tW_v/D_v}\,dt \le D_v/W_v.
+\]
+For each nonisolated vertex, fix the choice of surrogate $Z_v$ to be either $C_vQ_v$ or one, whichever has smaller unconditional expectation. For an isolate use one. The number of seeds is everywhere at most $\sum_v Z_v$, whose expectation is $\sum_v A_v$. The displayed bound on $A_v$ follows from $C_v\le2$. If $b_v=0$, then $D_v=M_v>0$ and $C_v=1$, and the argument remains valid even when a factor is zero.
+
+We deterministically minimize the conditional expectation of this surrogate sum. For a fixed ordered prefix $P$, each already processed vertex has known surrogate value. A remaining vertex using the product surrogate has conditional expectation
+\[
+ C_v\prod_{\substack{uv\in E\\u\in P}}(1-a_{uv})
+       \int_0^1\prod_{\substack{uv\in E\\u\notin P}}
+                       (1-ta_{uv})\,dt .
+\]
+The remaining order is uniform, so the integral argument applies afresh to the unprocessed neighbors. Evaluate the integrals by polynomial multiplication of the linear factors followed by replacing $t^j$ by $1/(j+1)$. Coefficient denominators divide the product of the factor denominators; with this common denominator, numerators have bit length bounded by its bit length plus $O(n)$, since the absolute coefficients are bounded by binomial coefficients. Integration adds a denominator dividing $(n+1)!$. All sums and products involve only polynomially many such bits. The numerical magnitudes of the weights cause no pseudo-polynomial dependence. Choose the next vertex minimizing this exact conditional expectation as before. The resulting seed set has cardinality at most $\lfloor\sum_v A_v\rfloor$.
+
+Guess seed labels and sweep. At a nonseed total earlier incident weight exceeds $2b_v$. Each earlier neighbor suggests one label, through its correspondence if present. A feasible label must obtain agreement weight at least the total earlier weight minus $b_v$, strictly more than half the total. Thus at most one label qualifies. Reject if none qualifies, and after the sweep verify all weighted allowances and any list or objective constraints. Completeness and uniqueness follow by the same induction as in Theorem~\ref{main}; fix the first seed label to zero for unordered binary equality-correspondence cuts. This proves the claims.
+\end{proof}
+\section{The inverse-degree exponent is sharp in order}
+Theorem 1 of Chen et al.~\cite{Chen} employs a private-clique construction. For a graph $G_0$ on $n_0$ vertices, attach $c\ge2$ new private vertices to each original vertex, all forming a clique with it. The resulting graph has $N=(c+1)n_0$ vertices and minimum degree $c$. Every clique of size at least three must be monochromatic in a matching cut, since splitting it would require a side of size at least two and a vertex on the other side would have at least two opposite neighbors. Hence matching cuts of the enlarged graph correspond exactly to those of $G_0$. In particular
+\[
+ \frac N{\delta+1}=n_0.
+\]
+The source cites the absence of subexponential-time algorithms for ordinary Matching Cut under the Exponential Time Hypothesis (ETH). An algorithm taking $\OO(2^{o(n/(\delta+1))})$ uniformly would contradict that lower bound. The same argument works even on high-degree graph families: choose $c=n_0^a$ for a fixed positive integer $a$. The construction has polynomial size, and $\delta=\Theta(N^{a/(a+1)})$. Given any fixed $0<\varepsilon<1$, choose $a$ with $a/(a+1)>1-\varepsilon$. For sufficiently large instances, $\delta>N^{1-\varepsilon}$. Thus the inverse-degree exponent is sharp in order, even on such families, conditional on ETH. This is a direct consequence of the source construction, not a new hardness gadget.
+
+There is a parallel unconditional enumeration lower bound. For any $\delta\ge2$, take $K\ge2$ disjoint cliques of size $\delta+1$, joined in a path by single edges, using different endpoints for the two bridges at every internal clique. The minimum degree is $\delta$, and the bridge set is a matching. Each clique must be monochromatic, and every assignment of the cliques to sides is valid. The number of unordered nontrivial matching cuts is exactly $2^{K-1}-1$, with $K=n/(\delta+1)$.
+
+\begin{thebibliography}{9}
+\bibitem{Chen}
+C.-Y. Chen, S.-Y. Hsieh, H.-O. Le, V.B. Le, S.-L. Peng.
+Matching Cut in Graphs with Large Minimum Degree.
+\emph{Algorithmica} 83 (2021), 1238--1255.
+\href{https://doi.org/10.1007/s00453-020-00782-8}{doi:10.1007/s00453-020-00782-8}.
+\bibitem{ABW}
+E. Ackerman, O. Ben-Zwi, G. Wolfovitz.
+Combinatorial model and bounds for target set selection.
+\emph{Theoretical Computer Science} 411 (2010), 4017--4022.
+\href{https://doi.org/10.1016/j.tcs.2010.08.021}{doi:10.1016/j.tcs.2010.08.021}.
+\bibitem{GS}
+G. C. M. Gomes, I. Sau.
+Finding cuts of bounded degree: complexity, FPT and exact algorithms, and kernelization.
+\emph{Algorithmica} 83 (2021), 1677--1706.
+\end{thebibliography}
+\end{document}

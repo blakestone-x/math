@@ -133,4 +133,8 @@
 
 | Formal algorithms | [ATSP integral off-diagonal normalization](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/Lean/ATSPNormalize/README.md): 38 further Lean declarations, exact reflection matching, integer potentials and stronger 80kn residual bound under small pairing score; 109 total. |
 
+| Graph algorithms | [Dense matching cuts and weighted allowances](Graph-Algorithms/ChenHsiehLeLePeng-MatchingCut-AllLinearMinimumDegree-SingleExponentialInverseDegree-WeightedAllowances-20261230/README.md): exact inverse-degree exponential bound for all linear minimum degrees, deterministic majority seed decoding, counts and arbitrary rational weighted local caps. |
+| Probability/statistics | [Star-chain hitting-CDF bootstrap](Probability/AthreyaFuh-StarChain-HittingCDFBootstrap-ExactNormalShiftCriterion-UnbiasedCorrection-20261230/README.md): exact normal-shift criterion for arbitrary heterogeneous fixed complete-cycle star chains and all finite threshold vectors, universal observable unbiased correction. |
+| Metric geometry | [Arbitrary inverse Lipschitz current systems](Geometry/PeralesSormani-ArbitraryInverseLipschitzCurrentSystems-VolumePreservingIntrinsicFlatConvergence-20261230/README.md): full volume-preserving intrinsic-flat convergence under compatible 1-Lipschitz exact current pushforwards, canonical supremum-metric inverse-limit current. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

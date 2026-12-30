@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\title{Normal bias translations and exact bootstrap validity\protect\\ for hitting distributions on countable star chains}
+\author{}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For countable star chains with arbitrary branch probabilities and heterogeneous geometric exit times, we characterize the validity of the fitted-transition hitting-time bootstrap based on complete return cycles. Every finite vector of fitted hitting probabilities, and its conditional bootstrap counterpart, is asymptotically normal after subtraction of explicit deterministic bias shifts, whether the shifts vanish, remain finite, or diverge. Their difference gives a necessary and sufficient validity criterion and, for each nondegenerate marginal, an exact asymptotic Kolmogorov distance. A per-branch unbiased estimator removes these shifts using only the observations. The corrected bootstrap is valid without a second-moment assumption on the return time. For power-law branch frequencies our result identifies the success regime and the critical shifted-normal limit, complementing the previously established supercritical obstruction.
+\end{abstract}
+
+\section{Model and main result}
+The fitted-trajectory bootstrap simulates from an empirical transition matrix and refits the statistic on the simulated trajectory. Its use for hitting-time distributions on countable state spaces goes back to Fuh and Athreya--Fuh \cite{fuh,af,afchapter}; see the discussion in Bouzebda and Trevezas \cite[Sections 1 and 10]{bt}. A previous work \cite{previous} proves maximal failure for a uniformly ergodic countable star with power-law branch weights in the supercritical occupancy regime, including arbitrary diverging simulation lengths and deterministic transition horizons. Here we consider a fixed number of complete return cycles in both samples. We obtain a full bias-shift criterion for this model, including arbitrary branch frequencies and heterogeneous exit probabilities, and a data-based correction. We do not claim an extension to arbitrary countable chains or adaptive or fixed-transition horizons.
+
+On $\{0,1,2,\ldots\}$, set
+\[
+P(0,j)=p_j,\qquad P(j,0)=q_j,\qquad P(j,j)=1-q_j
+\quad(j\ge1),
+\]
+where $p_j>0$, $\sum_j p_j=1$, and $0<q_j\le1$. The chain is positive recurrent if $\sum_j p_j/q_j<\infty$; the complete-cycle results below only require the displayed probabilities. Started from $0$, successive cycles have independent identical pairs $(I_i,G_i)$, where $\Pp(I_i=j)=p_j$ and conditionally on $I_i=j$, $G_i$ is geometric$(q_j)$ on $\{1,2,\ldots\}$. The positive return length is $L_i=1+G_i$.
+
+For $h\ge1$ an integer write
+\[
+g_h(u)=1-(1-u)^h,\qquad
+\tau_h=\Pp_0(L\le h+1)=\sum_j p_jg_h(q_j).
+\]
+Let $m$ be the number of observed complete cycles. For each branch $j$, let $K_j$ denote its observed count and $S_j$ its total holding length. The empirical transition probabilities on the observed branches are $\widehat p_j=K_j/m$ and $\widehat q_j=K_j/S_j$ for $K_j>0$. The empirical-transition plug-in CDF is
+\[
+T_{m,h}=\frac1m\sum_{K_j>0}K_jg_h(\widehat q_j).
+\]
+Under the fitted matrix, simulate $m$ independent complete cycles and refit to obtain $T_{m,h}^*$. Denote conditional expectation and probability given the data by $\E^*,\Pp^*$.
+
+For $0<u\le1$, let $S_k(u)$ denote a sum of $k$ independent geometric$(u)$ variables, and $\eta_k(u)=k/S_k(u)$ for $k>0$. Define
+\begin{align}
+ \phi_{k,h}(u)&=k\big(\E g_h(\eta_k(u))-g_h(u)\big),\\
+ B_{m,k,h}(u)&=\E_{J\sim\Bin(m,k/m)}\phi_{J,h}(u).
+\end{align}
+For an empty bin set $\phi_{0,h}=B_{m,0,h}=0$.
+The two deterministic shifts are
+\begin{align}
+ d_{m,h}&=m^{-1/2}\sum_j\E\phi_{K_j,h}(q_j),\
+ d^*_{m,h}&=m^{-1/2}\sum_j\E B_{m,K_j,h}(\eta_{K_j}(q_j)),\label{defbias}
+\end{align}
+where each $K_j$ in the expectation has binomial law $\Bin(m,p_j)$ and the holding sum is sampled conditionally on $K_j$; an empty bin contributes zero. For a fixed finite set $\mathcal H$ of positive integer thresholds, all vectors below are indexed by $h\in\mathcal H$.
+
+\begin{theorem}[Normal translations and validity]\label{thm:main}
+For any fixed finite $\mathcal H$,
+\[
+ \sqrt m(T_m-\tau)-d_m\Rightarrow N(0,\Sigma),
+\]
+and, conditionally on the data in probability,
+\[
+ \sqrt m(T_m^*-T_m)-d_m^*\Rightarrow N(0,\Sigma),
+\]
+where
+\begin{equation}\label{cov}
+ \Sigma_{h\ell}=\Cov_p(g_h(q_j),g_\ell(q_j))+
+ \sum_j p_j q_j^2(1-q_j)g'_h(q_j)g'_\ell(q_j).
+\end{equation}
+The uncorrected conditional bootstrap is valid in bounded-Lipschitz metric for this vector if and only if $\|d_m-d_m^*\|\to0$. For each marginal with $\sigma_h^2=\Sigma_{hh}>0$, its Kolmogorov distance $D_{m,h}$ from the corresponding sampling law satisfies
+\begin{equation}\label{exactdist}
+ D_{m,h}=2\Phi\left(\frac{|d_{m,h}-d^*_{m,h}|}{2\sigma_h}\right)-1+o_{\Pp}(1),
+\end{equation}
+where $\Phi$ is the standard normal distribution function. If all $q_j=1$, the fitted CDF vector and its bootstrap are identically one, so validity is trivial.
+\end{theorem}
+
+The Gaussian vector in Theorem~\ref{thm:main} may have singular covariance; the joint comparison uses the bounded-Lipschitz metric. No second moment of the raw return length is required, and all shifts are allowed to diverge.
+
+There is also a model-specific correction for every vector of this kind. Conditional on the sum $s$ of $k$ independent positive geometric holds, the holds are uniformly distributed among the positive integer compositions of $s$ into $k$ parts. Define the Rao--Blackwell estimator
+\begin{equation}\label{unbiased}
+ U_{k,h}(s)=1-\frac{\binom{s-h-1}{k-1}}{\binom{s-1}{k-1}}
+ \quad(k\ge2),
+ \qquad U_{1,h}(s)=\ind_{\{s\le h\}},
+\end{equation}
+where the numerator is zero when $s-k<h$. It is an unbiased estimator of $g_h(u)$ under geometric$(u)$ holds. Set
+\[
+ A_{k,h}(s)=k\big(g_h(k/s)-U_{k,h}(s)\big),
+ \qquad A_{0,h}=0,
+\]
+and define the observable shifts
+\[
+ \widehat d_{m,h}=m^{-1/2}\sum_j A_{K_j,h}(S_j),
+ \qquad
+ \widehat d^*_{m,h}=m^{-1/2}\sum_{K_j>0}B_{m,K_j,h}(\widehat q_j).
+\]
+
+\begin{theorem}[Observable correction]\label{thm:correction}
+For arbitrary branch frequencies and arbitrary exit parameters as above,
+\[
+ \widehat d_m-d_m\to0,qquad
+ \widehat d_m^*-d_m^*\to0
+ \quad\text{in probability}.
+\]
+Thus the translated bootstrap pivot
+\[
+ \sqrt m(T_m^*-T_m)+\widehat d_m-\widehat d_m^*
+\]
+is valid in bounded-Lipschitz metric for the sampling law of $\sqrt m(T_m-\tau)$. For each nondegenerate marginal it is valid also in Kolmogorov distance.
+
+Equivalently, define the corrected estimator
+\[
+ T_{m,h}^{u}=\frac1m\sum_j K_j U_{K_j,h}(S_j).
+\]
+It is exactly unbiased for $\tau_h$, and $\sqrt m(T_m^u-\tau)\Rightarrow N(0,\Sigma)$. The same correction applied to the simulated refit gives $T_m^{u,*}$, and the conditional law of $\sqrt m(T_m^{u,*}-T_m)$ converges almost surely to $N(0,\Sigma)$. The center here is the fitted target $T_m$, not $T_m^u$.
+\end{theorem}
+
+The correction is based on the classical sufficient-statistic unbiased estimation in a geometric sample. The content here is its aggregation across sparse, heterogeneous branches and the resulting bootstrap criterion and correction.
+
+\section{Uniform branch estimates}
+For a geometric$(u)$ variable $G$, one has $\Pp(uG>t)\le e^{1-t}$ for $t\ge0$, uniformly in $0<u\le1$. The normalized variable $Y=uG-1$ is centered, has variance $1-u$, and has uniformly bounded moments of every fixed order. Thus, for $k$ independent such variables,
+\[
+ \E\left(\sum_{i=1}^k Y_i\right)^4\le Ck^2.
+\]
+We use this normalization throughout; no bound on the unconditional moments of $G$ itself is necessary.
+
+\begin{lemma}\label{lem:uniform}
+For each fixed $h\ge1$ the exact algebraic decomposition
+\begin{equation}\label{linearbin}
+ k(g_h(k/S_k)-g_h(u))=
+ -u g'_h(u)(uS_k-k)+R_{k,h}(u)
+\end{equation}
+has $\sup_{k,u}\E R_{k,h}^2<\infty$, $\E R_{k,h}=\phi_{k,h}(u)$, and
+\begin{equation}\label{biaslimit}
+ \phi_{k,h}(u)=\beta_h(u)+O_h(k^{-1/2}),\qquad
+ \beta_h(u)=(1-u)\left(u g'_h(u)+\frac{u^2}2 g''_h(u)\right)
+\end{equation}
+uniformly over $0<u\le1$. Also $B_{m,k,h}(u)=\beta_h(u)+O_h(k^{-1/2})$ uniformly over $m\ge k\ge1$, $u\in(0,1]$.
+\end{lemma}
+\begin{proof}
+Write $S=S_k$, $v=uS/k\ge u$, and $\eta=k/S=u/v$. For $h=1$ the exact identity from \cite{previous} is
+\[
+ k(\eta-u)=-u(uS-k)+R_k,\qquad R_k=\frac{(uS-k)^2}{S}.
+\]
+Since $S\ge k$, one has
+\[
+ 0\le\E R_k=\phi_{k,1}(u)\le1-u,\qquad \E R_k^2\le C.
+\]
+Furthermore,
+$\phi_{k,1}(u)=u\E[((uS-k)^2/k)/v]$.
+As $u|1/v-1|\le|v-1|$, Cauchy--Schwarz and the uniform fourth moment yield
+\[
+ |\phi_{k,1}(u)-u(1-u)|\le C k^{-1/2}.
+\]
+For general $h$, the polynomial $g_h$ and its first three derivatives are bounded on $[0,1]$ for fixed $h$. Taylor's formula gives \eqref{linearbin} with
+\[
+ R_{k,h}=g'_h(u)R_k+
+ k\bigl(g_h(\eta)-g_h(u)-g'_h(u)(\eta-u)\bigr).
+\]
+The last term in absolute value is bounded by a constant times
+$k(\eta-u)^2\le (uS-k)^2/k$. Its second moment is uniformly bounded. Expanding one order further gives
+\[
+ \E R_{k,h}=g'_h(u)\E R_k+
+ \tfrac12 g''_h(u) k\E(\eta-u)^2+O_h(k\E|\eta-u|^3).
+\]
+The last term is $O_h(k^{-1/2})$. Since
+\[
+ k\E(\eta-u)^2=\E\left[\frac{u^2}{v^2}\frac{(uS-k)^2}{k}\right],
+ \qquad |u^2/v^2-u^2|\le2|v-1|,
+\]
+the same Cauchy--Schwarz estimate gives $k\E(\eta-u)^2=u^2(1-u)+O(k^{-1/2})$. This proves \eqref{biaslimit}. In particular $\phi_{k,h}$ is uniformly bounded, and its successive increments in $k$ tend uniformly to zero. For $J\sim\Bin(m,k/m)$ split at $J=k/2$ and use $\Pp(J<k/2)\le4/k$ to obtain the stated bound for $B_{m,k,h}$.
+\end{proof}
+
+\begin{lemma}\label{lem:unbiased}
+For each fixed $h$, the estimator \eqref{unbiased} is unbiased for $g_h(u)$, and $A_{k,h}(s)$ is bounded in absolute value by a constant depending only on $h$, uniformly in $s\ge k\ge1$. In particular $\E A_{k,h}(S_k)=\phi_{k,h}(u)$.
+\end{lemma}
+\begin{proof}
+Every positive composition of $s$ into $k$ parts has equal probability conditional on $S_k=s$, since the joint probability is $u^k(1-u)^{s-k}$. Counting the compositions with first part above $h$ gives the ratio in \eqref{unbiased} by subtracting $h$ from that part. Thus the estimator is the conditional expectation of $\ind_{\{G_1\le h\}}$ and is unbiased. This also holds for $u=1$.
+
+The bound on $A$ is immediate when $k=1$ or $s<2h$. Otherwise the ratio in \eqref{unbiased} is the product of the $h$ factors
+\[
+ \frac{(s-k-i)_+}{s-1-i},\qquad i=0,\ldots,h-1.
+\]
+All are between zero and one. Put $a=(s-k)/s$. When the numerator is nonnegative, its difference from $a$ is
+$(s-k-ik)/(s(s-1-i))$, bounded in absolute value by $2(1+h)/s$. When the numerator is negative, $a<i/s\le h/s$. Product telescoping then gives a difference from $a^h$ of at most $2h(1+h)/s$. Multiplying by $k\le s$ proves the assertion. The expectation identity follows from unbiasedness.
+\end{proof}
+
+For $h=1$, the usual unbiased geometric estimator in a bin has the explicit form $(k-1)/(S_k-1)$ for $k\ge2$ and $\ind_{\{S_1=1\}}$ for $k=1$. In this case the correction for $k\ge2$ is $k(S_k-k)/(S_k(S_k-1))$, lying in $[0,1]$. The same bound holds for $k=1$. The conditional-composition estimator above is the corresponding CDF version.
+
+\section{Proof of the normal translations}
+The number $O_m$ of occupied branches satisfies $O_m/m\to0$ almost surely and in mean. Indeed, for any fixed finite set $H$ of branch labels,
+\[
+ O_m\le |H|+\sum_{i=1}^m\ind_{\{I_i\notin H\}}.
+\]
+The strong law and then exhaustion by finite sets prove the assertion.
+
+Summing \eqref{linearbin} over the bins gives the exact decomposition
+\begin{equation}\label{orig}
+ \sqrt m(T_{m,h}-\tau_h)=m^{-1/2}\sum_{i=1}^m Z_{i,h}
+ +m^{-1/2}R_{m,h},
+\end{equation}
+where $R_{m,h}$ is the sum of the actual branch remainders and
+\[
+ Z_{i,h}=g_h(q_{I_i})-\tau_h
+ -q_{I_i}g'_h(q_{I_i})(q_{I_i}G_i-1).
+\]
+The vectors $Z_i$ are centered iid, with covariance \eqref{cov} and uniformly finite fourth moments for fixed $\mathcal H$. Hence the first term in \eqref{orig} satisfies the multivariate central limit theorem.
+
+Condition on all original labels. The branch remainders are conditionally independent, with variance bounded by Lemma~\ref{lem:uniform}, so
+\[
+ \Var(R_{m,h}\mid I_1,\ldots,I_m)\le C_h O_m.
+\]
+The conditional mean is $U_{m,h}=\sum_j\phi_{K_j,h}(q_j)$. We claim that
+\begin{equation}\label{ES1}
+\Var(U_{m,h})=o(m).
+\end{equation}
+Indeed, apply the Efron--Stein inequality by replacing one of the $m$ iid labels by an independent copy. Each replacement changes at most two bins. The squared change is bounded uniformly. On a fixed finite head of labels, the counts excluding the replaced draw tend to infinity in probability because every fixed $p_j>0$. The uniformly vanishing successive increments of $\phi_{k,h}$ show that the squared change tends to zero in mean on this head. The probability that either replaced label is outside the head is bounded by twice its tail probability, which can be arbitrarily small. Thus each expected squared change is $o(1)$, and Efron--Stein proves \eqref{ES1}.
+
+As $\E R_{m,h}=\sqrt m d_{m,h}$, conditional variance decomposition gives
+$m^{-1/2}R_{m,h}-d_{m,h}\to0$ in probability. Joint negligibility holds for a finite set of thresholds. This proves the original normal translation.
+
+For bootstrap cycles, the same decomposition holds conditionally, but with fitted parameters, fitted target $T_m$, and starred counts and holds. For each fixed branch $j$, almost surely
+\[
+\widehat p_j\longrightarrow p_j,\qquad \widehat q_j\longrightarrow q_j.
+\]
+The latter is the strong law on the subsequence of visits to the branch, with finite geometric mean for each fixed $j$. The bootstrap linear terms are conditionally iid within a row, and their conditional covariance tends to $\Sigma$ almost surely: all relevant functions of $q$ in \eqref{cov} are bounded and continuous on $[0,1]$, and the empirical branch frequencies converge on every finite head and its complement. Uniform normalized fourth moments give the conditional multivariate central limit theorem by Cram\'er--Wold and Lyapunov, with zero limiting directions handled by their vanishing variances.
+
+Conditional also on the bootstrap labels, starred remainders have variance bounded by $C_h O_m$ because the bootstrap uses only seen branches. Their conditional mean is $U^*_{m,h}=\sum_j\phi_{K_j^*,h}(\widehat q_j)$. The same Efron--Stein argument proves $\Var^*(U^*_{m,h})=o(m)$ almost surely: on each fixed finite head the fitted probabilities converge to positive $p_j$, while the increment bound is uniform over the fitted $q$'s. The fitted tail mass can be made arbitrarily small. Hence conditional variance decomposition controls the starred remainder about its actual conditional expectation
+\[
+ V_{m,h}=\sum_{K_j>0} B_{m,K_j,h}(\widehat q_j).
+\]
+A final Efron--Stein estimate gives $\Var(V_{m,h})=o(m)$. This time replace one entire original pair $(I_i,G_i)$. Each affected summand is bounded. For each fixed affected head branch the pre- and post-replacement counts tend to infinity in probability, and the corresponding fitted exit probabilities both tend to its true $q_j$. By the uniform large-count estimate for $B$ in Lemma~\ref{lem:uniform}, both summands converge in probability to the same continuous value $\beta_h(q_j)$. Tail replacements again have arbitrarily small probability. Thus the expected squared single-cycle sensitivity tends to zero. Since $\E V_{m,h}=\sqrt m d^*_{m,h}$, we have
+\[
+ m^{-1/2}V_{m,h}-d^*_{m,h}=o_{\Pp}(1).
+\]
+The conditional starred remainder minus $m^{-1/2}V_{m,h}$ is negligible almost surely in conditional probability by its conditional variance bound. Combining with the conditional linear central limit theorem proves the bootstrap translation in probability.
+
+\subsection*{Distances between the translated laws}
+The bounded-Lipschitz metric is invariant under common translations. The two root-sample laws are therefore approximated in this metric by their respective deterministic translates of $N(0,\Sigma)$. Translates of a fixed Gaussian become arbitrarily close if and only if the difference of their translation vectors tends to zero: for bounded nonvanishing differences pass to a nonzero limiting translate; for unbounded differences a fixed ball test centered at one translate separates the two distributions. This gives the joint validity criterion even if $\Sigma$ is singular. For a nondegenerate marginal, convergence to a continuous normal CDF gives uniform CDF approximation, also conditionally in probability, after translation. The Kolmogorov distance of two equal-variance univariate normals is their CDF difference at the midpoint of the means, namely the expression in \eqref{exactdist}. Both directions of the triangle inequality prove \eqref{exactdist}. If any $q_j<1$, then each $\Sigma_{hh}>0$ because $g'_h(q_j)>0$ for such $q_j$. This completes Theorem~\ref{thm:main}.
+
+\section{Proof of the correction theorem}
+By Lemma~\ref{lem:unbiased}, conditional on the original labels the sum of the corrections has mean $U_{m,h}$ and variance at most $C_h O_m$. Combined with \eqref{ES1}, this gives $\widehat d_{m,h}-d_{m,h}\to0$ in probability. The previous conditional-mean calculation gives $\widehat d^*_{m,h}-d^*_{m,h}\to0$ in probability. Jointly for a finite set of thresholds the two observable shifts therefore approximate the deterministic ones. The translated bootstrap in Theorem~\ref{thm:correction} is valid by the same metric comparison; the marginal Kolmogorov assertion follows from uniform continuity of the translated Gaussian CDF.
+
+The corrected estimator is $T_{m,h}^{u}=T_{m,h}-\widehat d_{m,h}/\sqrt m$. Given labels its conditional mean is $m^{-1}\sum_j K_jg_h(q_j)$, so it is exactly unbiased unconditionally. Subtracting the observable shift gives its centered normal limit. As a function of $h$ it is a CDF, being an average of conditional CDFs.
+
+For the unbiased refit in the bootstrap sample, its correction sum is conditionally independent across bins given the bootstrap labels and the original data; its conditional count mean is $U^*_{m,h}$, and conditional variance is bounded by $C_h O_m$. The previous conditional Efron--Stein argument for $U^*_{m,h}$ proves that this correction sum has conditional variance $o(m)$ almost surely and conditional expectation $V_{m,h}$. Thus
+\[
+ \sqrt m(T_{m,h}^{u,*}-T_{m,h})
+ =\sqrt m(T_{m,h}^*-T_{m,h})-
+ m^{-1/2}\sum_j A_{K_j^*,h}(S_j^*)
+\]
+has conditional centered normal limit, jointly, almost surely by the linear conditional central limit theorem and remainder bounds. In particular $\E^*T_{m,h}^{u,*}=T_{m,h}$ exactly. This identifies the fitted target as the correct center, not the original unbiased estimate. Theorem~\ref{thm:correction} follows.
+
+\section{Power-law frequencies: the critical regime}
+Specialize to $h=1$, common $q\in(0,1)$, and $p_j=cj^{-1/\theta}$ for $0<\theta<1$, $c=1/\zeta(1/\theta)$. Then $\sigma^2=q^2(1-q)$. The previous supercritical obstruction \cite{previous} used the elementary occupancy summation (see Karlin \cite{karlin}): if the functions $f_m(k)$ are uniformly bounded, vanish at zero, and converge at each fixed $k$ to $f(k)$, then
+\begin{equation}\label{occ}
+ m^{-\theta}\sum_j\E f_m(K_j)
+ \longrightarrow \theta c^\theta\sum_{k\ge1}\frac{\Gamma(k-\theta)}{k!} f(k).
+\end{equation}
+This argument also holds for $0<\theta\le1/2$. Indeed the measures $m^{-\theta}\sum_j\delta_{mp_j}$ converge vaguely on $(0,\infty)$ to $\theta c^\theta x^{-\theta-1}dx$ by counting indices. On compact subintervals the binomial expectation converges uniformly to $\E f(\Poi(x))$ by fixed-count convergence and the bounded mean of the count. The integrand is bounded by a constant times $1\wedge x$; the integral test at small $x$ and the explicit counting bound at large $x$ give uniformly negligible tails of orders $\epsilon^{1-\theta}$ and $R^{-\theta}$. Integrating the Poisson probabilities gives \eqref{occ}.
+
+Write $\phi_k=\phi_{k,1}$, $B_k(u)=\E_{J\sim\Poi(k)}\phi_J(u)$. Applied to the two shifts, \eqref{occ} gives
+\begin{equation}\label{power}
+ d_m\sim C(q)m^{\theta-1/2},\qquad
+ d_m^*\sim C^*(q)m^{\theta-1/2},
+\end{equation}
+where, exactly as in \cite{previous},
+\begin{align*}
+ C(q)&=\theta c^\theta\sum_{k\ge1}\frac{\Gamma(k-\theta)}{k!}\phi_k(q),\\
+ C^*(q)&=\theta c^\theta\sum_{k\ge1}\frac{\Gamma(k-\theta)}{k!}
+ \E B_k(\eta_k(q)).
+\end{align*}
+The binomial-to-Poisson limit in the second expression is uniform in the geometric parameter by boundedness of $\phi$. Both constants are positive for $q<1$.
+
+For completeness the previous strict-separation argument extends unchanged to the whole range $0<\theta<1$. With $r=1-q$, for each fixed $k$, $S_k-k$ equals zero with probability $1-kr+O(r^2)$, one with probability $kr+O(r^2)$, and at least two with probability $O(r^2)$. Consequently
+\[
+ \frac{\phi_k(q)}r\to\frac{k}{k+1},\qquad
+ \frac{\E B_k(\eta_k(q))}r\to k B_k(k/(k+1))
+ \le\frac{k}{k+1}(1-e^{-k}).
+\]
+Here $\phi_j(u)\le1-u$ and $\phi_0=0$. Uniform bounds
+$\phi_k(q)\le r$ and $\E B_k(\eta_k(q))\le\E(1-\eta_k(q))\le r$ give dominated convergence in the two series. Thus $C(q)>C^*(q)$ for $q<1$ sufficiently close to one.
+
+Equations \eqref{power} and \eqref{exactdist} now yield the phase:
+\paragraph{Subcritical.} If $0<\theta<1/2$, both shifts vanish. The uncorrected bootstrap is valid for every fixed $q\in(0,1)$.
+\paragraph{Critical.} If $\theta=1/2$, the limiting normals have respective means $C(q)$ and $C^*(q)$ and common variance $\sigma^2$. The exact limiting Kolmogorov distance is
+\[
+ 2\Phi(|C(q)-C^*(q)|/(2\sigma))-1.
+\]
+It is strictly positive for $q$ close enough to one.
+\paragraph{Supercritical.} If $1/2<\theta<1$, the strict constant separation gives maximal failure for $q$ close enough to one. This is the established complete-cycle obstruction of \cite{previous}, which also proves much stronger statements for other simulation lengths.
+At every $\theta$ the observable correction of Theorem~\ref{thm:correction} yields a valid complete-cycle bootstrap. We do not assert strict separation of the two power-law constants for every $q$, or conclude validity above the threshold from equality of their leading constants alone; the exact criterion in Theorem~\ref{thm:main} uses the finite-sample shifts.
+
+\begin{thebibliography}{9}
+\bibitem{fuh} C.-D. Fuh, \emph{The bootstrap method for Markov chains}, PhD dissertation, Iowa State University, 1989.
+\bibitem{af} K. B. Athreya and C.-D. Fuh, Bootstrapping Markov chains: countable case, \emph{J. Statist. Plann. Inference} 33 (1992), 311--331.
+\bibitem{afchapter} K. B. Athreya and C.-D. Fuh, Bootstrapping Markov chains, in R. LePage and L. Billard (eds.), \emph{Exploring the Limits of Bootstrap}, Wiley, 1992.
+\bibitem{bt} S. Bouzebda and S. Trevezas, \emph{Transition counts, stationary responses and the bootstrap for countable Markov chains}, arXiv:2612.42987v1, 2026.
+\bibitem{previous} B. Stone, \emph{A uniformly ergodic counterexample to the fitted Markov hitting-time bootstrap: Exact occupancy bias and failure at every simulation horizon}, 29 December 2026, GitHub blakestone-x/math, immutable commit \texttt{c8a91ffdf8ebb166a75e40655977ccae7d4a5436}.
+\bibitem{karlin} S. Karlin, Central limit theorems for certain infinite urn schemes, \emph{J. Math. Mech.} 17 (1967), 373--401.
+\end{thebibliography}
+\end{document}

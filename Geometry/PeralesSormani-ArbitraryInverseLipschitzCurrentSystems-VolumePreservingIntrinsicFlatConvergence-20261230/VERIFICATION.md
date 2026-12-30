@@ -1,0 +1,6 @@
+# Verification record
+
+- Independent cold mathematical reconstructions passed the frozen proof: finite mass-test extensions and aggregate normalization, weak convergence of stage masses, simultaneous countable distance-coordinate limits and joint distributions, Borel inverse and compatible actual maps, exact current pushforward, compact catalogue/Dini isometry, and finite-coordinate current uniqueness.
+- Reviewer identified an ambient-support caveat: projection of a later support may meet cancelled regions outside the earlier support. The corrected theorem reduces carriers to the closure of all projected later supports, not to each earlier support separately; intrinsic-flat embeddings only involve actual mass supports. The corrected proof preserves the arbitrary-carrier statement.
+- Primary source Perales–Sormani §5 and He WRS-P005248-v1 Theorems 1 and 2 checked. He treats the same settled carrier with monotone metrics and maps extending the identity; the arbitrary different-carrier theorem is distinct. Targeted historical searches returned related metric inverse-limit, Lipschitz-rigidity and compactness results but no matching arbitrary inverse-system current theorem. This is a focused screen, not exhaustive priority determination.
+- The manuscript is a prose mathematical proof, not a Lean formalization.
