@@ -14,3 +14,6 @@ Two independent internal mathematical audits passed. Primary-source and recent/h
 
 
 [Joint profile compactification and inverse law](JointProfilesAndInverseLaw/README.md): common Bernoulli-noise factor, nonclosed simultaneous binary profiles, exact finite binary ambiguity and full pretentious-law identification.
+
+
+[Finite-abelian compactification and canonical inverse](FiniteAbelianCompactificationAndCanonicalLaw/README.md): all character-pretentious finite-group weak limits, compound-Poisson quotient noise and uniform subgroup lifts, unique quotient base and noise distribution (not unique rates).
