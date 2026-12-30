@@ -1,0 +1,7 @@
+# Verification record (2026-12-30)
+
+Two independent internal cold mathematical audits (coordinating research agent and separate prior/verification agent) passed the frozen 11,410-byte proof before manuscript preparation. The audits reconstructed the augmented cochain contraction and minimal-support count, reduced Mayer–Vietoris dimension ranges, apex incidence count, recursive marked-link bounds and robust-cone construction, including d=1. The deletion-resilience corollary applies the same construction to the union of deleted faces and a proposed piercing set.
+
+Source and priority checks included the actual current arXiv v1 §6 Question 6.1, the author's earlier updated seven-page manuscript, the linked formalization repository (its scope concerns the main overlap theorems), direct exact source/title searches in the existing repositories and the public WRS catalog of 13,749 records, and focused recent and historical searches. Earlier d=1,2 bramble results, acknowledged d=3 work, Norin's overlap inequality, Bukh–Matoušek–Nivasch affine upper configurations, and classical simplex contraction and Mayer–Vietoris are credited. No exact all-dimensional positive-fraction construction was located in this screen; external priority remains provisional.
+
+The final prose proof is not Lean-formalized. Both final LaTeX passes succeeded; the final pass had no warnings, overfull or underfull diagnostics. All four PDF pages were rendered and visually reviewed. Internal AI-assisted verification is not external human peer review.

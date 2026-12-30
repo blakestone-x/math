@@ -21,6 +21,10 @@
 
 - **[Gervacio repeated-degree Seidel switching, full theorem](Graph-Theory/Gervacio-Antiregular-SeidelSwitching-RepeatedDegreeQ-AllOrders-ExactDynamics-20261230/README.md).** Exact labelled and arbitrary graph-isomorphism preperiod/period for every order of the connected antiregular initial graph, Q selector only. 406 actual formal theorem declarations, 812 matching source/importer standard-or-fewer axiom reports, independently replayed. [Formal theorem statements, formulas and replay](Graph-Theory/Gervacio-Antiregular-SeidelSwitching-RepeatedDegreeQ-AllOrders-ExactDynamics-20261230/lean/README.md). Source's distinct R selector not claimed; human peer review remains separate.
 
+### 19:50 CST — Matching asymptotic growth order for pure high-dimensional brambles
+
+- **[Norin Question 6.1: positive density in every fixed dimension](Topology/Norin-HighDimensionalBramble-Q61-AllFixedDimensions-SharpOrder-DenseConeCleaning-20261230/README.md).** Pure brambles have order Θ_d(N^(d+1)), explicit positive fraction of all top faces by dense-link cleaning and cochain contraction, plus deletion resilience. New higher-dimensional scope d≥4; earlier dimensions credited. Exact leading coefficient and normalized limit remain open. [Paper](Topology/Norin-HighDimensionalBramble-Q61-AllFixedDimensions-SharpOrder-DenseConeCleaning-20261230/manuscript.pdf), dual mathematical audits.
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.

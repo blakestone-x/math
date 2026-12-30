@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\hH}{\widetilde H}
+\title{Pure High-Dimensional Brambles Have Positive Density\\in Every Fixed Dimension}
+\author{Blake Stone\\Independent research, with AI assistance}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish the matching polynomial order of the maximum piercing number of a pure $d$-dimensional bramble on the $N$-vertex simplex: it is $\Theta_d(N^{d+1})$ for every fixed $d\geq1$. This answers the order-of-growth aspect of Question 6.1 of Norin's \emph{Sharp topological overlap in every dimension}, extending the previous low-dimensional bramble constructions to arbitrary dimensions, in particular $d\geq4$. A dense-link cleaning procedure produces a cone avoiding any sufficiently small prescribed collection of top faces. A mod-two cochain contraction shows that intersections of such cones have the reduced homology vanishing necessary for arbitrary unions to form a bramble. We give explicit positive constants and a deletion-resilience corollary. The exact normalized leading constant is not determined.
+\end{abstract}
+
+\section{Problem and result}
+Let $W$ be a set of $N=n+1$ vertices and let $\Delta(W)$ denote its full simplex. We work over $\F$. A pure $d$-complex has every face contained in a $d$-face. In the terminology of Norin \cite[Section 6]{N}, a pure $d$-bramble is a nonempty union-closed family of pure $d$-dimensional subcomplexes of $\Delta(W)$, each with vanishing reduced cohomology in degrees $0,\ldots,d-1$. Its order is the minimum size of a collection of $d$-faces that contains a face of each member. In particular, piercing means sharing a top-dimensional face, not merely sharing a vertex.
+
+Norin's earlier manuscript \cite[p.~4]{B} seeks brambles of order at least a positive fraction of all $d$-faces and gives low-dimensional cone constructions for $d=1,2$. The recent paper \cite{N} also acknowledges a $d=3$ bramble bound with Dvo\v r\'ak. Question 6.1 asks for the asymptotics of the maximum order in general. The following theorem establishes its polynomial growth rate for every dimension. In particular, the new scope over the cited low-dimensional constructions is $d\geq4$. It does not settle the exact asymptotic coefficient or even assert existence of a normalized limit.
+
+\begin{theorem}\label{main}
+Fix $d\geq1$ and set
+\[
+ \varepsilon=\frac1{4d(d+1)},\qquad
+ \eta=\frac{\varepsilon}{2^{d+2}},\qquad
+ c_d=\frac{\eta^d}{2(d+1)!}.
+\]
+For every integer $N\geq 2(d+1)/\varepsilon$, there exists a pure $d$-bramble on $\Delta(W)$ of order greater than $\lfloor c_dN^{d+1}\rfloor$.
+Consequently, if $b_d(N)$ is the maximum of these orders, then
+\[
+ b_d(N)=\Theta_d(N^{d+1}),\qquad
+ \liminf_{N\to\infty}\frac{b_d(N)}{\binom N{d+1}}\geq\frac{\eta^d}{2}>0.
+\]
+\end{theorem}
+
+The elementary upper bound is $b_d(N)\leq\binom N{d+1}$. The previously known bramble-overlap inequality \cite[Eq.~(13)]{N}, combined with the affine upper configurations of Bukh, Matou\v sek and Nivasch \cite[Theorem 1.3]{BMN}, gives the stronger asymptotic upper bound $(d+1)!/(d+1)^{d+1}$ on the normalized limsup. Our explicit lower fraction is of size $\exp(-O(d^2))$ as $d$ grows; we make no claim to optimal dimension dependence. Norin \cite[Theorem 1.1]{N} proves the sharp topological overlap constant by a different method. We do not improve that theorem.
+
+\section{Cochain contraction and unions}
+\begin{lemma}\label{co}
+Let $K$ be a nonempty subcomplex of $\Delta(W)$, where $|W|=N$. Fix $j\geq0$. Suppose that each present $j$-face $\sigma$ has at most $\delta N$ failed extensions: vertices $v\in W$ for which $v\in\sigma$ or $\sigma\cup\{v\}$ is not a $(j+1)$-face of $K$. If $(j+2)\delta<1$, then $\hH^j(K;\F)=0$.
+\end{lemma}
+\begin{proof}
+Use augmented cochains, so that $\delta$ on degree $-1$ sends $1$ to the all-ones vertex cochain; below, write $\partial^*$ for the coboundary to distinguish it from the numerical parameter $\delta$. Suppose there is a nonzero cohomology class. Choose a representative cocycle $c$ of that class with minimum support, and extend it by zero to a cochain $\widetilde c$ on the full simplex.
+
+For $v\in W$, define the standard cone contraction on cochains by
+\[
+ (\iota_vf)(\tau)=
+ \begin{cases}
+ f(\tau\cup\{v\})&v\notin\tau,\\
+ 0&v\in\tau.
+ \end{cases}
+\]
+For a vertex cochain, its contraction at the empty face is its value at $v$. The usual identity
+$\partial^*\iota_v+\iota_v\partial^*=\operatorname{id}$ follows by expanding the sums over deleted vertices. If $v$ is absent from a face, the paired summands cancel mod two and leave its original value. If $v$ is present, only the term deleting $v$ in $\partial^*\iota_v$ survives.
+
+Restricting the identity to $K$, and noting that restriction commutes with coboundary, gives
+\[
+ c=\partial^*((\iota_v\widetilde c)|_K)
+   +(\iota_v\partial^*\widetilde c)|_K .
+\]
+The last term represents the same class as $c$, so its support has size at least $|\operatorname{supp}c|$ for every \(v\). Summing these lower bounds over $W$, we count at least $N|\operatorname{supp}c|$ pairs $(\sigma,v)$ such that $\sigma$ is a present $j$-face, $v\notin\sigma$, and $(\partial^*\widetilde c)(\sigma\cup\{v\})=1$.
+
+Every $(j+1)$-face $\tau$ with $(\partial^*\widetilde c)(\tau)=1$ is absent from $K$ because $c$ is a cocycle. It contains a $j$-face in $\operatorname{supp}c$. Each such support face is in at most $\delta N$ absent $(j+1)$-faces. The number of eligible $\tau$ is thus at most $\delta N|\operatorname{supp}c|$, and each contributes at most $j+2$ pairs. Consequently
+\[
+ N|\operatorname{supp}c|\leq(j+2)\delta N|\operatorname{supp}c|,
+\]
+a contradiction.
+\end{proof}
+
+All complexes are finite, so over $\F$ this cohomology vanishing is equivalent to reduced homology vanishing in the same degree. The proof just uses the classical simplex contraction; its useful feature is that no completeness of the lower skeleton is required.
+
+\begin{lemma}\label{mv}
+Let $A_1,\ldots,A_m$ be nonempty finite subcomplexes and let $k\geq0$. Suppose each intersection of $r$ distinct members, for $1\leq r\leq k+2$, is nonempty, and its reduced homology vanishes through degree $k+1-r$ whenever this is nonnegative. Then their union has vanishing reduced homology through degree $k$.
+\end{lemma}
+\begin{proof}
+For $k=0$, the sets are connected and intersect pairwise, so the union is connected. Induct on $k$ and, for fixed $k$, on $m$. For $m=1$ the conclusion is assumed. Set $K=\bigcup_{i<m}A_i$ and $L=A_m$. The induction on $m$ gives the required vanishing for $K$, and the hypothesis gives it for $L$. Their intersection is the union of $A_i\cap A_m$, $i<m$. Each intersection of $r$ of these meets the hypothesis for $r+1$ of the original family, giving nonemptiness and vanishing through $k-r$. Thus the induction on $k$ gives vanishing through degree $k-1$ for $K\cap L$. Reduced Mayer--Vietoris proves the conclusion for $K\cup L$.
+\end{proof}
+
+\section{A union-closed family of robust cones}
+Use $\varepsilon$ from Theorem~\ref{main}. Call a pure $d$-dimensional simplicial cone in $\Delta(W)$ \emph{robust} if it contains at least $(1-\varepsilon)N$ vertices and every nonempty face of size at most $d-1$ has at least $(1-\varepsilon)N$ extension vertices into faces of the cone. The extension condition is vacuous for $d=1$. Let $\mathcal B$ be the family of all nonempty finite unions of robust cones on $W$. This family is union-closed, is nonempty for the stated $N$ (take a cone over the full $(d-1)$-skeleton on $N-1$ vertices), and every member is pure $d$-dimensional.
+
+To see the required cohomology vanishing, consider any $r\leq d+1$ robust cones. Their intersection has at least $(1-r\varepsilon)N>0$ vertices. Every present face of size at most $d-1$ has at least $(1-r\varepsilon)N$ common extension vertices, by the union bound. Lemma~\ref{co} gives vanishing through degree $d-2$ in each intersection, since
+\[
+ (j+2)r\varepsilon\leq d(d+1)\varepsilon=\tfrac14<1
+ \qquad(0\leq j\leq d-2).
+\]
+Individual cones are contractible, giving vanishing also in degree $d-1$ for $r=1$. Apply Lemma~\ref{mv} with $k=d-1$. For $2\leq r\leq d+1$ the required degrees are at most $d-r\leq d-2$, already covered; for $r=d+1$ only nonemptiness is needed. Hence every member of $\mathcal B$ has vanishing reduced homology and cohomology through degree $d-1$. This proves that $\mathcal B$ is a pure $d$-bramble.
+
+\section{Dense-link cleaning defeats every small piercing set}
+Let $S\subseteq\binom W{d+1}$ be any set of top faces with $|S|\leq c_dN^{d+1}$. Counting incidences gives an apex $a\in W$ with at most $(d+1)c_dN^d$ members of $S$ incident to it.
+
+Write $Y=W\setminus\{a\}$, and mark the $d$-subsets
+\[
+ H_d=\{T\in\textstyle\binom Yd:\{a\}\cup T\in S\}.
+\]
+For $i=d-1,\ldots,1$, recursively mark
+\[
+ H_i=\left\{A\in\textstyle\binom Yi:
+   |\{x\in Y\setminus A:A\cup\{x\}\in H_{i+1}\}|\geq\eta N\right\}.
+\]
+Counting incidences of marked $(i+1)$-subsets with their $i$-subsets yields
+\[
+ |H_i|\eta N\leq(i+1)|H_{i+1}|.
+\]
+In particular,
+\[
+ |H_1|\leq\frac{d!|H_d|}{(\eta N)^{d-1}}
+ \leq(d+1)!c_d\eta^{-(d-1)}N=\frac{\eta N}2.
+\]
+For $d=1$, this is simply the initial bound on $H_d=H_1$.
+
+Let $L$ consist of all subsets of $Y$ of size at most $d$ containing no member of any $H_i$. Include the empty face. Then $L$ is a simplicial complex and has at least $N-1-\eta N/2$ vertices. For an allowed subset $A$ of size at most $d-1$, count vertices whose addition fails to give an allowed extension by one vertex.
+
+Exclude the apex and vertices already in $A$ (at most $d+1$), and marked vertices (at most $\eta N/2$). Every other failure creates a newly contained marked subset, necessarily of the form $B\cup\{x\}$ with nonempty $B\subseteq A$. Because $A$ is allowed, $B$ is unmarked, and therefore fewer than $\eta N$ vertices $x\in Y\setminus B$ have $B\cup\{x\}\in H_{|B|+1}$. Summing over $B$ bounds the total failures by
+\[
+ \begin{split}
+ d+1+\eta N/2+(2^{|A|}-1)\eta N
+ &\leq d+1+2^d\eta N\\
+ &\leq \tfrac34\varepsilon N<\varepsilon N.
+ \end{split}
+\]
+The final inequality uses $N\geq2(d+1)/\varepsilon$ and our choice of $\eta$. The argument includes $A=\emptyset$ (there are then no nonempty subsets $B$).
+
+Thus every allowed face of size at most $d-1$ has at least $(1-\varepsilon)N$ extensions in $L$. Repeated extension shows that every face is contained in one of size $d$, so $L$ is pure $(d-1)$-dimensional. No marked $d$-set belongs to $L$.
+
+Take $C=\{a\}*L$, the simplicial cone over $L$. It is pure $d$-dimensional and contains at least $(1-\varepsilon)N$ vertices. For a nonempty face $\sigma$ of size at most $d-1$, use the extension estimate for $A=\sigma$ if $a\notin\sigma$, and for $A=\sigma\setminus\{a\}$ otherwise. This proves that $C$ is robust. But every top face of $C$ is $\{a\}\cup T$ with $T\in L$, $|T|=d$, and so $T\notin H_d$. Hence $C$ contains no member of $S$.
+
+Since $C\in\mathcal B$, the set $S$ fails to pierce $\mathcal B$. The argument applies to every $S$ of size at most $c_dN^{d+1}$, proving the asserted lower bound on its order. Dividing by $\binom N{d+1}\leq N^{d+1}/(d+1)!$ proves Theorem~\ref{main}.
+
+\begin{corollary}[Deletion resilience]
+Under the conditions of Theorem~\ref{main}, remove any collection $F$ of top-dimensional faces, retaining the lower skeleton. If $|F|\leq\lfloor c_dN^{d+1}\rfloor$, the remaining complex contains a pure $d$-bramble of order greater than $\lfloor c_dN^{d+1}\rfloor-|F|$.
+\end{corollary}
+\begin{proof}
+Take the family of all nonempty finite unions of robust cones that contain no face in $F$. It is nonempty by the preceding construction with $S=F$. Every member is in the original bramble and lies in the remaining complex. If $T$ is a collection of at most $\lfloor c_dN^{d+1}\rfloor-|F|$ remaining top faces, apply the construction with $S=F\cup T$ to obtain a robust cone missing both. Therefore $T$ cannot pierce the smaller bramble.
+\end{proof}
+
+\section{Outlook}
+The dense-link argument is dimension-uniform in its structure, and unlike the older graph-cone construction needs no special low-dimensional topology. Its constants were chosen for a simple simultaneous union bound, not optimized. The exact asymptotic coefficient of $b_d(N)$, and whether pure brambles can attain the sharp topological-overlap coefficient in all dimensions, remain open in this work. In particular, no normalized limit is inferred by a blow-up argument.
+
+\begin{thebibliography}{9}
+\bibitem{N} S. Norin, \emph{Sharp topological overlap in every dimension}, arXiv:2611.26229v1 (2026), \url{https://arxiv.org/abs/2611.26229}.
+\bibitem{B} S. Norin, \emph{A high dimensional bramble lemma}, manuscript, author's current seven-page version, \url{https://sergey-norin.github.io/papers/High%20Dimensional%20Brambles/main.pdf}.
+\bibitem{BMN} B. Bukh, J. Matou\v sek and G. Nivasch, Stabbing simplices by points and flats, \emph{Discrete Comput. Geom.} \textbf{43} (2010), 321--338.
+\end{thebibliography}
+\end{document}
