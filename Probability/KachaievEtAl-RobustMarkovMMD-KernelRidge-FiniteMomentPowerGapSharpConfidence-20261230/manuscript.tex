@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Robust kernel-geometric estimation and ridge prediction from a single Markov trajectory under finite moment conditions}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend robust block estimation in Hilbert geometry to stationary, possibly nonreversible Markov chains with an absolute spectral gap for a power of the transition operator. For every central moment of order $1<p\le2$, a single empirical block measure selected by a medoid rule attains the optimal confidence radius $\sigma_p(\tau\log(1/\delta)/N)^{1-1/p}$; no bounded kernel or uniform relaxation in MMD is required. A scalar lazy-refresh example gives the matching lower bound. The same confidence amplification gives robust kernel ridge prediction with unbounded features and finite-variance innovations. Under an integrated fourth leverage moment, a data-only covariance metric allows ridge fits to be selected without a population covariance or independent metric sample. The martingale innovation term has no relaxation-time penalty in the oracle bound. A source-rate corollary retains the usual capacity exponent without a uniform bound on the innovation or a Hilbert-scale contraction hypothesis.
+\end{abstract}
+
+\section{Setting and prior scope}
+Kachaiev, Brogat-Motte, Villa and Rosasco \cite{kbvr} bound the MMD error of the empirical occupation measure under a spectral gap and uniform MMD relaxation, and study kernel ridge prediction from a single realization. Their conclusion asks for moment-based extensions of bounded-feature and innovation hypotheses. We change the estimator: only one block empirical measure or one block ridge fit is returned. The whole-data estimators are not asserted to have these finite-moment guarantees. Robust i.i.d.\ kernel means (MONK \cite{monk}), generalized median-of-means regression and same-sample empirical covariance metric selection (Hsu--Sabato \cite{hsu}), distributed kernel ridge regression \cite{zhang} and spectral-gap concentration (Paulin \cite{paulin}) provide the prior ingredients. The specific result here is their power-gap trajectory extension and sharp moment/confidence and prediction bounds. A recent ordinary covariance-stability bound \cite{chat} uses additional bounded-density and bounded-feature conditions; our estimator and hypotheses are different.
+
+Let $X_t$ be a stationary homogeneous Markov chain with invariant law $\pi$ on a measurable state space, and let $P$ act on $L^2(\pi)$. Let $\Pi f=\int f\,d\pi$. Suppose some integer $r\ge1$ and $0\le\rho<1$ satisfy $\|P^r-\Pi\|_{2\to2}\le\rho$. Write $\tau=r/(1-\rho)$, and suppose an upper bound $T\ge\tau$ is supplied. Positive powers may be optimized in this definition. Neither reversibility nor uniqueness of the invariant law on the entire state space is needed.
+
+\section{Moment-robust kernel mean estimation}
+Let $\phi$ be a strongly measurable feature map into a separable real Hilbert space $\Hh$. For probability laws with existing Bochner means define
+\[
+ d_\phi(\nu,\pi)=\left\|\int\phi\,d\nu-\int\phi\,d\pi\right\|.
+\]
+This is MMD for the associated positive-definite kernel; no characteristic-kernel assumption is made.
+
+\begin{theorem}
+Suppose $\mu=\E_\pi\phi$ exists and $\sigma_p^p=\E_\pi\|\phi-\mu\|^p<\infty$ for some $1<p\le2$. There are universal positive constants $C$ such that, for $0<\delta\le1/4$ and $N\ge CT\log(2/\delta)$, a probability measure $\widehat\pi$ supported on a single empirical contiguous block of $N$ observations satisfies
+\[
+ \Pr\left(d_\phi(\widehat\pi,\pi)>
+ C\sigma_p\left(\frac{T\log(2/\delta)}N\right)^{1-1/p}\right)\le\delta.
+\]
+The same deterministic estimator works for all $p$ and requires neither $p$ nor $\mu,\sigma_p$; it uses $T,\delta,N$ and the feature distances. The estimator is confidence-specific.
+\end{theorem}
+\begin{proof}
+For every integer $j\ge0$, contractivity of $P$ and the power gap give $\|P^j-\Pi\|_{2\to2}\le\rho^{\lfloor j/r\rfloor}$. Here $0^0=1$. Summing this bound gives $\tau$. The same contraction holds in Hilbert-valued $L^2$ by Parseval on orthonormal coordinates. For centered $F$, stationarity gives $\E\ip{F(X_i)}{F(X_j)}=\ip{F}{P^{j-i}F}_{L^2}$ for $j\ge i$, hence
+\begin{equation}\label{variance}
+ \E\left\|b^{-1}\sum_{i=1}^b F(X_i)\right\|^2
+ \le (2T/b)\E\|F\|^2 .
+\end{equation}
+For $Y=\phi-\mu$ put $A_0=\sigma_p(b/T)^{1/p}$, assuming $\sigma_p>0$ (the zero case is immediate). Split $Y=U+V$ at $\|Y\|\le A_0$. Then $\E\|U-\E U\|^2\le \sigma_p^p A_0^{2-p}$ and $\E\|V\|\le \sigma_p^p A_0^{1-p}$. Applying \eqref{variance} to $U-\E U$ and the triangle inequality to $V-\E V$ bounds the expected norm of the block mean error by
+\[
+ \sqrt{2T\sigma_p^p A_0^{2-p}/b}
+       +2\sigma_p^p A_0^{1-p}
+ =(\sqrt2+2)\sigma_p (T/b)^{1-1/p}.
+\]
+Thus the block is bad, meaning error exceeds $R=1024\sigma_p(T/b)^{1-1/p}$, with probability at most $1/256$. This truncation is only analytical.
+
+We give the needed confidence amplification explicitly. Use $k=\lceil4\log_2(2/\delta)\rceil$ blocks each of size $b=\lfloor N/(2k)\rfloor$, separated by $g=\lceil4T\rceil$ unused observations. The stated sample size with sufficiently large universal $C$ guarantees $kb+(k-1)g\le N$ and $b\ge N/(4k)$. For any $d\ge g$,
+\[
+ \|P^d-\Pi\|\le e^{-(d-r)/\tau}\le e^{-3}<1/16
+\]
+by the gap bound (or directly when $\rho=0$). For the bad event of a block starting at time zero, define $Bf(x)=\E_x[1_{\rm bad}f(X_{b-1})]$. Jensen and $\pi$-stationarity give $\|B\|\le1$, and Cauchy--Schwarz gives $\|\Pi B\|\le\sqrt{\Pr_\pi({\rm bad})}\le1/16$. For any fixed selected subset of $\ell$ blocks the joint bad probability is
+\[
+ \ip{1}{BP^{d_1}B\cdots P^{d_{\ell-1}}B1}_{L^2(\pi)},
+ \qquad d_j\ge g.
+\]
+Each $\|P^{d_j}B\|\le1/8$ and the initial projected norm is at most $1/16$. The joint probability is at most $8^{-\ell}$. A union bound over subsets of size $\lceil k/2\rceil$ yields probability at most $2^k8^{-k/2}\le\delta$ that at least half the blocks are bad.
+
+For each block mean $M_i$, take the $\lceil(k+1)/2\rceil$-th smallest distance $\|M_i-M_j\|$, including itself. Select an index minimizing this radius, with fixed tie-breaking. When strictly more than half of means are within $R$ of $\mu$, each good mean has radius at most $2R$; the selected ball intersects the good means. Its error is at most $3R$. Returning the empirical measure of that block proves the assertion. Selection is measurable by the finite comparisons.
+\end{proof}
+
+\begin{theorem}[Sharpness]
+For $T\ge1$, $0<\delta\le1/8$ and $N/T\ge\log(1/\delta)$, the preceding confidence radius is optimal up to universal constants, already for the scalar identity feature over stationary chains with absolute gap at least $1/T$ and central $p$-moment bounded by $\sigma_p^p$. Moreover the ordinary empirical mean under i.i.d.\ sampling does not in general attain the logarithmic confidence dependence under these moment assumptions.
+\end{theorem}
+\begin{proof}
+Set $q=1/T$, $\varepsilon=\log(1/\delta)/(8(1+qN))\le1/8$, and let $\pi_0=\delta_0$, $\pi_1=(1-\varepsilon)\delta_0+\varepsilon\delta_L$, where $L=\sigma_p(2\varepsilon)^{-1/p}$ and $\sigma_p>0$. Both use transitions $(1-q)\delta_x+q\pi_j$. They have gap at least $q$ and central moment at most $2\varepsilon L^p=\sigma_p^p$. The mean separation is $\Delta=\varepsilon L$. The all-zero trajectory occurs with probability one in model zero and probability $(1-\varepsilon)(1-q\varepsilon)^{N-1}\ge \delta^{1/4}$ in model one. Any possibly randomized estimate with probability $1-\delta$ of being within $\Delta/3$ of mean zero under model zero must make an error exceeding $\Delta/3$ with probability at least $(1-\delta)\delta^{1/4}>\delta$ in model one. This proves the lower bound, as $qN\ge1$. The kernel is unknown and may vary over the class.
+
+For the empirical-mean failure set $\varepsilon=4\delta/N$ for $\delta\le1/16$, with the same $L$ as above. In the i.i.d.\ model exactly one nonzero observation has probability $N\varepsilon(1-\varepsilon)^{N-1}\ge4\delta(1-4\delta)>\delta$. The corresponding centered empirical error is at least $(3/4)L/N$, of order $\sigma_p N^{-(1-1/p)}\delta^{-1/p}$ rather than the logarithmic rate. This is the standard outlier mechanism (see \cite{hsu} for the classical variance case).
+\end{proof}
+
+\paragraph{Warm starts.}
+For $\nu\ll\pi$ with density $f\in L^s(\pi)$, $s>1$, the total variation distance between the post-burn-in trajectory and a stationary trajectory is at most $\frac12\|(P^*)^t(f-1)\|_1$. For $s\ge2$ this is at most $\frac12\rho^{\lfloor t/r\rfloor}\|f-1\|_2$. For $1<s<2$ write $h=f-1$ and split it at $|h|\le M$, centering both parts. With $a=\rho^{\lfloor t/r\rfloor}$, the $L^2$ gap and the $L^1$ contraction bound the norm by
+\[
+ a\|h\|_s^{s/2}M^{1-s/2}+2\|h\|_s^s M^{1-s}.
+\]
+For $a>0$ take $M=\|h\|_s a^{-2/s}$ to get $3\|h\|_s a^{2(s-1)/s}$; the zero cases follow by limits. Taking the burn-in at least $r+C\tau(s'/(s'-1))\log_+(C\|f-1\|_{s'}/\delta)$, where $s'=\min(s,2)$, makes the trajectory discrepancy at most $\delta/2$. The stationary conclusions then apply to the post-burn-in sample with confidence parameter $\delta/2$. This does not cover arbitrary singular initial laws.
+
+\section{Robust ridge prediction at finite integrated leverage moments}
+Now use $N$ successive transitions. Let $y_t=y(X_t,X_{t+1})$ be a measurable real response and assume $\E y_t^2<\infty$, $\E\|\phi\|^2<\infty$. For $\lambda>0$ define
+\[
+ \Sigma=\E(\phi\otimes\phi),\quad h=\E(y_t\phi(X_t)),\quad
+ A=\Sigma+\lambda I,\quad \psi=A^{-1/2}\phi,\quad w_\lambda=A^{-1}h .
+\]
+We use the effective dimension $D_\lambda=\E\|\psi\|^2=\mathrm{tr}(\Sigma A^{-1})$ and the integrated fourth leverage moment $V_\lambda=\E\|\psi\|^4$. All norms in the following population estimate are analytical; none are needed by the estimator.
+
+\begin{theorem}\label{ridge}
+Assume $V_\lambda<\infty$ and $N\ge CT\log(2/\delta)\max(1,V_\lambda)$, $0<\delta\le1/4$. A data-only choice $\widehat w_\lambda$ among ordinary block ridge fits has the following guarantees, with probability at least $1-\delta$ in each case.
+
+(a) If $\E[y_t\mid X_t]=\ip{w_*}{\phi(X_t)}$ for $w_*\in\Hh$, put $\eta_t=y_t-\ip{w_*}{\phi(X_t)}$ and assume $J_\lambda=\E(\eta_t^2\|\psi(X_t)\|^2)<\infty$. Then
+\begin{equation}\label{oracle}
+ \|A^{1/2}(\widehat w_\lambda-w_*)\|\le
+ C\left[\lambda\|A^{-1/2}w_*\|+
+     \sqrt{J_\lambda\log(2/\delta)/N}\right].
+\end{equation}
+In particular $w_*=\Sigma^{s-1/2}g_*$, $1/2\le s\le1$, and $\E[\eta_t^2\mid X_t]\le\sigma^2$ give the bound
+$C[\lambda^s\|g_*\|+\sigma\sqrt{D_\lambda\log(2/\delta)/N}]$.
+
+(b) Without well specification, let $U_t=\psi(X_t)(y_t-\ip{w_\lambda}{\phi(X_t)})$, and suppose $W_{\lambda,p}^p=\E\|U_t-\E U_t\|^p<\infty$, $1<p\le2$. Then
+\[
+ \|A^{1/2}(\widehat w_\lambda-w_\lambda)\|\le
+ C W_{\lambda,p}\left(\frac{T\log(2/\delta)}N\right)^{1-1/p}.
+\]
+The estimator is the same in (a) and (b), works for all such $p$, and does not need the unknown moment constants. The population prediction norm is bounded by the displayed $A$-norms.
+\end{theorem}
+\begin{proof}
+Use the previous $k,b,g$ scheme with blocks of $b$ transitions and gaps of $g$ unused transitions. Let $\Sigma_i=b^{-1}\sum_{t\in i}\phi(X_t)\otimes\phi(X_t)$ and $h_i=b^{-1}\sum_{t\in i}y_t\phi(X_t)$. The block ridge fit is $w_i=(\Sigma_i+\lambda I)^{-1}h_i$. Apply \eqref{variance} in Hilbert--Schmidt space to $\psi\otimes\psi-\E(\psi\otimes\psi)$, with its second central moment at most $V_\lambda$:
+\[
+ \Pr(\|A^{-1/2}(\Sigma_i-\Sigma)A^{-1/2}\|_{\rm op}>1/2)
+ \le 8TV_\lambda/b.
+\]
+The sample condition, increasing $C$ if necessary, makes this at most $1/512$. Each covariance-good block satisfies the quadratic form bounds
+\begin{equation}\label{covgood}
+ (1/2)A\le\Sigma_i+\lambda I\le(3/2)A.
+\end{equation}
+Its scaled inverse has norm at most two.
+
+For (a), $D_t=\psi(X_t)\eta_t$ are Hilbert-valued martingale differences with respect to the successive-state filtration, and $\E\|b^{-1}\sum_{t\in i}D_t\|^2=J_\lambda/b$. Markov's inequality at threshold $\sqrt{512J_\lambda/b}$ gives bad probability at most $1/512$, including the zero case handled directly. The normal equation
+\[
+ (\Sigma_i+\lambda I)(w_i-w_*)=b^{-1}\sum_{t\in i}\eta_t\phi(X_t)-\lambda w_*
+\]
+gives, on a block jointly good for covariance and noise,
+\[
+ \|A^{1/2}(w_i-w_*)\|
+ \le 2[\sqrt{512J_\lambda/b}+\lambda\|A^{-1/2}w_*\|]=R .
+\]
+This uses only $J_\lambda$, and in particular incurs no $\tau$ in that term. The source condition bounds the bias using the spectral inequality $\lambda^2 u^{2s-1}/(u+\lambda)\le\lambda^{2s}$ for $u\ge0$, and the conditional variance implies $J_\lambda\le\sigma^2D_\lambda$.
+
+For (b), use the stationary pair chain $Z_t=(X_t,X_{t+1})$ with invariant law $\pi(dx)P(x,dy)$. Its operator $Q$ on centered pair functions satisfies $Q^jF(x,y)=P^{j-1}G(y)$ for $j\ge1$, where $G(y)=\int F(y,z)P(y,dz)$ is centered and $\|G\|_2\le\|F\|_2$. Thus the sum of pair-chain centered contraction bounds is at most $1+\tau\le2T$. The first block truncation proof applies with $2T$ instead of $T$, giving a radius $C W_{\lambda,p}(T/b)^{1-1/p}$ for the average of $U_t-\E U_t$, with bad probability at most $1/512$. Since $\E U_t=\lambda A^{-1/2}w_\lambda$, the block normal equation for $w_i-w_\lambda$ has precisely this centered average on its whitened right-hand side. The covariance-good inverse again gives a true $A$-norm radius $R$ of this order.
+
+In either case the individual joint bad probability is at most $1/256$. For a path block of $b$ transitions the bad-event operator is now $Bf(x)=\E_x[1_{\rm bad}f(X_b)]$, with the same bounds. The confidence amplification from the preceding proof applies without change, so strictly more than half the blocks are jointly good with probability at least $1-\delta$.
+
+For each vector $v$, define the empirical distances $D_\ell(v)=\sqrt{\ip{v}{(\Sigma_\ell+\lambda I)v}}$. Use the median over the $k$ blocks of $D_\ell(w_i-w_j)$ as a data-only distance $d_{ij}$. By \eqref{covgood}, on the strict majority covariance-good event the simultaneous bounds
+\[
+ (1/\sqrt2)\|A^{1/2}(w_i-w_j)\|\le d_{ij}\le
+ \sqrt{3/2}\|A^{1/2}(w_i-w_j)\|
+\]
+hold for every pair, even though the vectors and metrics use the same data. This is the covariance metric selection idea of \cite{hsu}, here using a dependent trajectory. Choose the medoid using the same majority-rank radius rule with distances $d_{ij}$. Each good index has radius at most $2\sqrt{3/2}R$. The selected ball intersects the good set, and applying the lower comparison to that pair and the triangle inequality in the true norm bounds selected error by $(1+2\sqrt3)R$. This proves both claims. The metric matrix need not satisfy its own triangle inequality. Invertibility of the regularized covariance and its continuous resolvent ensures measurable finite block fits. Kernel Gram matrices suffice to compute all fits and metric comparisons.
+\end{proof}
+
+\paragraph{Capacity rates.}
+Suppose $D_\lambda\le C_0\lambda^{-\zeta}$ for $0<\lambda\le1$, $\zeta\in(0,1)$ (e.g.\ eigenvalues bounded by $B j^{-1/\zeta}$ by splitting the eigenvalue sum), and assume $V_\lambda\le C_1\lambda^{-a}D_\lambda$ for some $0\le a\le2s$. Take $\lambda=(C_2 T\log(2/\delta)/N)^{1/(2s+\zeta)}$, $N\ge C_2 T\log(2/\delta)$, with sufficiently large $C_2$. Since $\lambda^{-a-\zeta}\le\lambda^{-2s-\zeta}$, the sample condition in Theorem \ref{ridge} holds. With $f_*=\E[y_t\mid X_t=\cdot]$ and $S w=\ip{w}{\phi(\cdot)}$, the squared prediction error in the well-specified case obeys
+\[
+ \|S\widehat w_\lambda-f_*\|_{L^2(\pi)}^2
+ \le C(\|g_*\|^2+\sigma^2)
+        (T\log(2/\delta)/N)^{2s/(2s+\zeta)}.
+\]
+For fixed relaxation scale this retains the source exponent. A bounded feature map implies the required leverage condition with $a=1$; genuinely unbounded features can satisfy it as well. For instance take a product state containing an independent fresh scalar $R$ with $\E R^2=1$, finite fourth moment and unbounded support, and a bounded base feature $V$. Then $\phi=RV$ has unchanged covariance, and
+\[
+ V_\lambda=\E R^4\,\E\|A^{-1/2}V\|^4
+ \le \E R^4\,\|V\|_\infty^2\lambda^{-1}D_\lambda .
+\]
+This example preserves a power gap of the base chain. In a general supervised transition model finite conditional variance can be obtained with independent fresh unbounded response noise (one may include it as another state coordinate). No claim of the source rate follows from a bare fourth moment without the leverage scale. Nor do we claim minimax prediction constants, adaptation to unknown $\lambda$ or unknown relaxation, or extension of the ordinary full-sample ridge fit. The warm-start argument applies here as well.
+
+\begin{thebibliography}{9}
+\bibitem{kbvr} O. Kachaiev, L. Brogat-Motte, S. Villa, L. Rosasco, \emph{Markov chain convergence in kernel-induced geometry}, arXiv:2610.13916v1 (2026), Theorems 3.3, 3.6, 4.4 and Proposition 4.5, conclusion. \url{https://arxiv.org/abs/2610.13916}.
+\bibitem{monk} M. Lerasle, Z. Szab\'o, T. Mathieu, G. Lecue, \emph{MONK---Outlier-robust mean embedding estimation by median-of-means}, ICML 2019, PMLR 97.
+\bibitem{hsu} D. Hsu and S. Sabato, \emph{Loss minimization and parameter estimation with heavy tails}, JMLR 17 (2016), 1--40, Theorem 17 and Sec. 5. \url{https://jmlr.csail.mit.edu/papers/v17/14-273.html}.
+\bibitem{zhang} Y. Zhang, J. Duchi, M. Wainwright, \emph{Divide and conquer kernel ridge regression}, COLT 2013, PMLR 30, 592--617.
+\bibitem{paulin} D. Paulin, \emph{Concentration inequalities for Markov chains by Marton couplings and spectral methods}, Electron. J. Probab. 20 (2015), no. 79.
+\bibitem{chat} R. Chatterjea, \emph{Operator-norm stability of the empirical covariance along a Markov chain: A Poisson-martingale approach}, preprint (10 October 2026), SSRN 7608678.
+\end{thebibliography}
+\end{document}
