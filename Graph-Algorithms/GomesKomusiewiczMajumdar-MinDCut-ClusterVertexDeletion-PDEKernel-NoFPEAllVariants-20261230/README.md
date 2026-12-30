@@ -8,3 +8,5 @@ For every fixed d≥1, Enum Min-d-Cut parameterized by cluster vertex deletion h
 - [Verification and prior-art record](VERIFICATION.md)
 
 This is a companion to the [all-d-cut PDE kernel](https://github.com/blakestone-x/math/tree/49cabd42f5919cec98aabc7a503cedc858983603/Graph-Algorithms/GomesKomusiewiczMajumdar-EnumDCut-ClusterVertexDeletion-PolynomialDelayKernels-20261230). The earlier d=1 all-cut case is credited. No maximal-cut PDE result is asserted.
+
+[Lean: explicit d-cut growth witnesses and capacity-free marking (60 declarations)](Lean/DCut/README.md). Includes actual connected graph families and the small obstruction bound; the enumeration algorithm and complexity-model implications remain in the manuscript.
