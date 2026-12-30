@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Threshold Two Already Makes Hexasort NP-Complete\\
+\large Paired-child growth on planar subcubic bipartite graphs}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Klocker and Fink (FUN 2026) ask whether Fitting Hexasort becomes tractable when its elimination threshold is bounded by a constant. We show that both Fitting and Empty Hexasort are NP-complete at threshold two, even with all stack heights equal to one, on connected planar bipartite graphs of maximum degree three and arbitrarily large fixed girth. The key is an exact correspondence between a restricted paired-prefix instance of Empty Hexasort and a spanning tree with precisely one even-degree vertex. We use Munaro's existing hardness theorem for degree-restricted spanning trees and the original authors' Empty-to-Fitting transfer. Threshold one is trivial, so the threshold is sharp.
+\end{abstract}
+
+\section{Problem and result}
+We use the definitions of Klocker and Fink \cite{kf}, Section~1. A board is an initially empty finite simple graph $G=(V,E)$. The input is a sequence of stacks, each specified by a color and positive integer height, and an elimination threshold $t$. Each move places the next stack at an empty vertex $x$. All occupied neighbors of $x$ bearing its color move their entire stacks onto $x$, leaving their former vertices empty. If the resulting height at $x$ is at least $t$, the stack disappears, also leaving $x$ empty. Otherwise it remains on $x$. No other vertices change. Empty Hexasort asks whether all input stacks can be placed, leaving the board completely empty. Fitting Hexasort drops the final emptiness requirement.
+
+The original paper gives hardness results with unbounded $t$, including strong NP-hardness on certain trees. Its concluding section explicitly leaves the complexity of Fitting Hexasort at constant $t$ open. The threshold-two case is also the subject of a public reduction challenge \cite{rr}. Here we resolve the decision complexity question, using a different source problem from the SAT reduction suggested in that challenge.
+
+\begin{theorem}\label{main}
+For every fixed integer $g\ge3$, both Empty Hexasort and Fitting Hexasort are NP-complete on connected planar bipartite graphs of maximum degree at most three with no cycle of length less than $g$, even when the threshold is two and every input stack has height one.
+
+For Empty Hexasort, hardness holds with $|V|=2m+1$ and exactly $m$ colors, each appearing three times. The first $2m$ stacks consist of two consecutive occurrences of each color; the last $m$ stacks consist of one occurrence of each color, in the same order. For Fitting Hexasort, the same sequence is followed by $|V|$ stacks of fresh, mutually distinct colors.
+\end{theorem}
+
+All numeric heights in this theorem are unit and the threshold is exactly two. In particular there is no reliance on large encoded numbers. The restriction on color count is not constant; the independent source question on a constant number of colors is not answered by this theorem.
+
+\section{An exact spanning-tree characterization}
+For a triangle-free graph $G$ of odd order $n=2m+1$, introduce distinct colors $c_1,\dots,c_m$. Every stack has height one and $t=2$. Define the sequence
+\[
+\underbrace{c_1,c_1,c_2,c_2,\dots,c_m,c_m}_{2m\ \mathrm{items}},
+\qquad \underbrace{c_1,c_2,\dots,c_m}_{m\ \mathrm{items}}.
+\tag{1}
+\]
+Call (1) the paired-prefix instance. We identify a structural condition for a winning Empty game.
+
+\begin{lemma}\label{paired}
+If $G$ is triangle-free and has odd order, its paired-prefix instance is solvable in Empty Hexasort if and only if $G$ has a spanning tree with precisely one even-degree vertex $r$. Equivalently, the tree rooted at $r$ has an even number of children at every vertex.
+\end{lemma}
+\begin{proof}
+In the one-vertex case the sequence is empty and the unique tree has a degree-zero root. Hence assume $n\ge3$.
+
+\emph{Necessity.}
+The first two occurrences of each color must not clear upon the second occurrence: if they do, the final occurrence is a single height-one stack of a color never seen again and it cannot clear. This is the forced three-merge observation already used in \cite[Lemma~2]{kf}. Stacks cannot be moved by placements of other colors. Consequently, after the prefix, the $2m$ stacks occupy distinct vertices, with the two of each color nonadjacent. Exactly one vertex $r$ is empty.
+
+At the placement of the third occurrence of $c_i$, neither of its earlier stacks can be left behind: they cannot be removed by any future move. Thus the chosen empty vertex $x_i$ must be adjacent to both earlier occupied locations $u_i,v_i$ of $c_i$. The move clears $u_i,v_i$ and leaves $x_i$ empty. Both $u_i,v_i$ were occupied continuously from the end of the prefix to this move. Add edges $x_iu_i,x_iv_i$ oriented away from $x_i$.
+
+Start with the tree consisting of $r$. At suffix step $i$, $x_i$ is already in the tree because it was empty before that step; $u_i,v_i$ are two new vertices because they were still occupied. The addition is precisely two leaves with common parent. By induction, these additions give a connected acyclic graph on the currently empty vertices. They eventually include every vertex. Each vertex has an even number of children because each addition at that vertex adds two. Hence the root has even degree, and every nonroot has odd degree (one parent plus an even number of children).
+
+\emph{Sufficiency.}
+Given such a rooted spanning tree, partition the children of each vertex into pairs. There are $m$ pairs in all; every nonroot vertex belongs to exactly one pair. Schedule the pairs in an order such that each parent precedes its children's own pairs, for instance by nondecreasing depth of the parent in the tree. Assign $c_i$ to the $i$th scheduled pair. Placement positions are choices of the player, so this assignment does not alter the input sequence.
+
+Initially place the two occurrences of $c_i$ on the two vertices of its assigned pair. They are both neighbors of their common parent in $G$ and are nonadjacent since $G$ is triangle-free. The prefix therefore stays on the board, and the root alone is empty. At suffix step $i$, place $c_i$ on its common parent. This vertex is empty: either it is the root or it belonged to a pair processed earlier. Both children clear, as does their parent since the merged height is three. All other colors are unaffected. Induction gives an empty board after the last step. Additional nontree edges do not affect the construction because the only other live stacks of the current color are the prescribed pair.
+\end{proof}
+
+In particular, for a subcubic graph with $n>1$, the characterization asks for a spanning tree of degree two at one vertex and degrees in $\{1,3\}$ elsewhere. The single empty vertex is a root of the tree, not part of the furnished input. We next force its location with a pendant edge.
+
+\section{Hardness on the restricted graph class}
+We use Munaro's \cite[Lemma~40]{munaro} NP-completeness of $\{1,3\}$-Spanning Tree on subcubic planar bipartite graphs excluding cycles $C_4,C_6,\dots,C_{2\ell}$, for any fixed $\ell\ge2$. Importantly, the construction in his proof (printed p.~23 in the author version) starts from Hamiltonian Path with two degree-one vertices (Lemma~39), replaces only degree-two or degree-three vertices, and explicitly retains the two original degree-one vertices. Hence the hard family has a distinguished leaf. This is an antecedent hardness theorem, not a new proof of spanning-tree hardness here.
+
+Fix $g$ and take $\ell$ large enough that the bipartite cycle exclusion implies no cycle of length less than $g$. Consider an instance $G_0$ from Munaro's family, with a specified leaf $v$. If $G_0$ has odd order or is disconnected, it is a known negative instance of $\{1,3\}$-Spanning Tree: odd order is impossible by the handshaking lemma, and a disconnected graph has no spanning tree. In such a branch output the paired-prefix instance on the five-vertex path, which is negative by Lemma~\ref{paired} (its unique spanning tree has three even-degree vertices), and obeys every graph restriction.
+
+Otherwise append a new vertex $z$ adjacent only to $v$ to form $G_*$. Connectivity, planarity, bipartiteness, subcubic maximum degree and the girth restriction are retained; the new edge is pendant and $v$ now has graph degree two. The order of $G_*$ is odd.
+
+Both edges incident to $v$ are bridges of $G_*$, hence must lie in every spanning tree. Its tree degree is therefore exactly two. It follows that
+\[
+\begin{split}
+&G_0\text{ has a }\{1,3\}\text{-spanning tree}\\
+&\quad\Longleftrightarrow
+G_*\text{ has a spanning tree with exactly one even-degree vertex}.
+\end{split}
+\tag{2}
+\]
+For the forward implication attach the new pendant edge to the original tree; $v$ alone changes parity. Conversely the unique even-degree vertex must be $v$, by the two forced edges. Delete $z$ and its edge to obtain a spanning tree in $G_0$ with $v$ again of degree one and all other vertices odd, hence of degree one or three.
+
+Construct the paired-prefix instance on $G_*$. By (2) and Lemma~\ref{paired} this is a yes-instance exactly when $G_0$ is. Every part of the reduction is polynomial-time; the sequence has $3(|V(G_*)|-1)/2$ items and color labels need only logarithmically many bits. The board stays in the promised class. Thus the Empty portion of Theorem~\ref{main} is NP-hard. Membership in NP follows by supplying the placement vertex for each item, and simulating the prescribed moves and empty final condition in polynomial time.
+
+\section{Fitting and the exact threshold}
+The original authors already give a general Empty-to-Fitting transfer \cite[Section~1]{kf}: append $n=|V|$ fresh, pairwise distinct colors of height below threshold. In our setting append $n$ height-one items of new colors. They cannot merge, clear, or alter old stacks, so the appended block can be placed precisely when all $n$ vertices were empty at its beginning. This is an exact decision equivalence on the same graph, and preserves $t=2$ and all heights one. The Fitting portion of Theorem~\ref{main} follows, with membership in NP by the same simulation.
+
+At threshold one, any placement immediately clears, and a nonempty board allows every stack to be placed at a fixed vertex. For an empty board only an empty sequence is feasible. Thus the boundary at threshold two is sharp. The theorem does not assert a result for fixed color count, initially occupied boards, mixed-color stacks, or induced grid boards. In particular it is a decision solution to the source's constant-threshold question, not a claim to have implemented the SAT search-recovery map in the separate public reduction challenge.
+
+\paragraph{Verification and provenance.}
+The paired-prefix characterization, leaf extension and source-model transfer have been independently reconstructed and audited in prose. The accompanying exact Python checker compares exhaustive game-state exploration with independent spanning-tree enumeration on small triangle-free graphs, and checks the Fitting transfer. These computations are diagnostics, not a substitute for the general proof. The primary sources and focused public priority searches were checked; priority remains provisional and this manuscript has not undergone external peer review. Substantial AI assistance was used in discovery, proof preparation and internal review.
+\begin{thebibliography}{9}
+\bibitem{kf}
+L. Klocker and S. D. Fink.
+Hexasort --- the Complexity of Stacking Colors on Graphs.
+\emph{FUN 2026}, LIPIcs 366, 26:1--26:12.
+\href{https://doi.org/10.4230/LIPIcs.FUN.2026.26}{doi:10.4230/LIPIcs.FUN.2026.26};
+\href{https://arxiv.org/abs/2603.01244}{arXiv:2603.01244}.
+\bibitem{munaro}
+A. Munaro.
+Boundary classes for graph problems involving non-local properties.
+\emph{Theoretical Computer Science} 692 (2017), 46--71.
+\href{https://doi.org/10.1016/j.tcs.2017.06.012}{doi:10.1016/j.tcs.2017.06.012}.
+\href{https://pureadmin.qub.ac.uk/ws/portalfiles/portal/186487201/boundary.pdf}{Author version}, Lemmas 39--40.
+\bibitem{douglas}
+R. J. Douglas.
+NP-completeness and degree restricted spanning trees.
+\emph{Discrete Mathematics} 105 (1992), 41--47.
+\bibitem{rr}
+Reduction Research. Threshold-two Fitting Hexasort.
+\href{https://codingthrust.github.io/problem-reductions/open-questions/threshold-two-fitting-hexasort.html}{Public open-question entry}, accessed December 30, 2026.
+\end{thebibliography}
+\end{document}
