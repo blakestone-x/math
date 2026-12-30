@@ -1,5 +1,22 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 21:53 UTC. Advisory source/scope reservations only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check exact main, primary latest versions, rolling 90 days and older proof registries. Do not duplicate publications.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Graph/network reliability | Romero 2612.20479v1 §5 | Adjacent-pair-shock almost regularity remaining odd floor average-degree bands | Independent review; corank3, sparse, near-complete and even floor on main |
+| Finite-field geometry | Pham–Shen–Xue 2607.17324v1 / Pham–Shen–Tran–Xue 2610.01795v3 | Two-colour mixed Witt extraction and prime-field mixed cross-distance logarithmic estimates | Independent review; credit latest v3 one-colour stronger theorem and critical threshold counterexample |
+| Algebraic combinatorics | Li–Wang 2612.43465v1 §7.6 | Parallel hyperplanes, absolute trace irreducibility for prime and fixed-index large-prime families, squarefree coprime-six extension | Manuscript / independent review |
+| Coding theory | Yu–Ge–Schwartz 2612.45649v1 | Single-deletion extremal deficit at q≤D≤2q−2 only | Published; no duplicate |
+| Probability | Zaporozhets 2612.41390v1 | Distinct diverging scales and nongap shrinking-radius endpoint only | Prior-dependent companion review |
+| Functional analysis | Chen–Lian–Wu–Xue | Quantitative near-Euclidean covering | Manuscript review |
+ 
+Exact prior stops: Yang–Lei–Dai rational sphere all-pair metric exact canonical; Loukaki–Spyridakis mixed exponent unresolved, top homocyclic block corollary prior; Ham–Tran 2607.05926v3 two-set m+1/3 already prior. Actual main pinned d8997a65a42d30926869efd611d904b5a0dc71a0. Other lanes' work preserved.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 21:23 UTC. Advisory source/scope reservations only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual main, exact source version, rolling 90 days plus older work, and current proof registries. No duplicated published result.
 
 | Area | Source | Scope | Status |
