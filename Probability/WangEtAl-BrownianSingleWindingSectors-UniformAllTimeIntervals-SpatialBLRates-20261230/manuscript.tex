@@ -1,0 +1,484 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hypertexnames=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\BL}{\mathrm{BL}}
+\title{Time-uniform and spatial convergence of single Brownian winding sectors}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove time-uniform convergence of single high winding sectors,
+answering Question 3 of Wang et al.\ (2026).
+The convergence holds uniformly over all subintervals of a planar
+Brownian motion on a compact time domain, and over all subintervals
+of a Brownian loop, for both the chord-closed and angular-increment
+conventions. The normalized sector measures converge to the
+corresponding occupation measures in bounded-Lipschitz distance,
+almost surely and in every positive moment, at the same
+\(O((\log |n|)^{13}/|n|)\) rate as the source fixed-time theorem.
+The proof uses its conditional bridge concentration estimate,
+deterministic endpoint interpolation, and uniform control of
+occupation in thin strips.
+\end{abstract}
+
+\section{Statement}
+Let \(W\) be standard planar Brownian motion on \([0,T]\), for
+fixed \(T>0\), or a standard planar Brownian bridge from zero to zero
+on \([0,1]\), in which case \(T=1\).
+For \(0\leq s\leq t\leq T\), let \(S_n^{s,t}\) be the sector of
+integer winding number \(n\) of the closed curve formed by the
+path on \([s,t]\) followed by the straight closing chord.
+Let \(S_n^{\theta;s,t}\) be the set of points at which the total
+continuous angular increment of the open path lies in
+\([2\pi n,2\pi(n+1))\). Exclude the path trace and closing
+chord, which have zero area. These are the two conventions
+in Wang et al.\ \cite{W}, Section 1.2.
+For \(|n|\geq3\), set
+\[
+ \mu_n^{s,t}(dy)=2\pi n^2\mathbf1_{S_n^{s,t}}(y)\,dy,\qquad
+ \mu_n^{\theta;s,t}(dy)=2\pi n^2\mathbf1_{S_n^{\theta;s,t}}(y)\,dy,
+ \qquad
+ \nu^{s,t}=\int_s^t\delta_{W_u}\,du.
+\]
+A degenerate interval has zero measures. Put
+\[
+ b_n=\frac{(\log |n|)^{13}}{|n|},\qquad
+ \|f\|_{\BL}=\max(\|f\|_\infty,\operatorname{Lip}(f)).
+\]
+For finite measures use the bounded-Lipschitz distance
+\(d_{\BL}(\mu,\nu)=\sup_{\|f\|_{\BL}\leq1}|(\mu-\nu)(f)|\).
+Let \(\mathcal H\) denote all affine halfplanes, together with
+the empty set and the whole plane. Define \(Z_n\) as the maximum
+of the following three suprema:
+\begin{align*}
+ &\sup_{s,t}d_{\BL}(\mu_n^{s,t},\nu^{s,t}),\\
+ &\sup_{s,t}d_{\BL}(\mu_n^{\theta;s,t},\nu^{s,t}),\\
+ &\sup_{\substack{s,t,\ H\in\mathcal H\\\|f\|_{\BL}\leq1}}
+                   |(\mu_n^{s,t}-\nu^{s,t})(f\mathbf1_H)| ,
+\end{align*}
+where interval suprema range over \(0\leq s\leq t\leq T\).
+
+\begin{theorem}\label{thm:main}
+For every \(\beta>0\) there is a constant \(C_{T,\beta}\) such that
+\[
+     \Pr(Z_n>C_{T,\beta}b_n)\leq C_{T,\beta}|n|^{-\beta}.
+\]
+Consequently \(Z_n=O_\omega(b_n)\) almost surely, and
+\(\|Z_n\|_{L^p}=O_{T,p}(b_n)\) for every \(0<p<\infty\).
+\end{theorem}
+
+In particular, for both choices of sector, uniformly over subintervals,
+\[
+ \left|2\pi n^2\Leb(S_n^{s,t})-(t-s)\right|=O_\omega(b_n),
+\]
+with the same conclusion for \(S_n^{\theta;s,t}\), and the same
+order in every positive moment of the supremum.
+For \(s=0\) this answers explicitly the time-uniform question
+in \cite[Section 9, Question 3]{W}.
+The fixed-time single-level results and their rate are due to
+Wang et al., building on Werner \cite{Werner} and the cumulative
+winding results of Sauzedde \cite{S1,S2}.
+We use their quantitative proof, rather than obtain a new
+fixed-time winding estimate.
+
+\section{A shared concentration bound for test families}
+Write \(r_n=|n|^{-5}\sqrt{\log |n|}\).
+We will need a consequence of the conditional concentration proof
+of \cite[Sections 7--8]{W}, slightly stronger than a union bound
+on the single-test statement of its Theorem 1.6.
+
+\begin{lemma}\label{lem:source}
+For a deterministic finite family \(\mathcal F_n\) of bounded
+Lipschitz tests satisfying
+\[
+ \sup_{g\in\mathcal F_n}\|g\|_\infty\leq C_0,\qquad
+ \sup_{g\in\mathcal F_n}\operatorname{Lip}(g)\leq C_1 |n|^3 ,
+\]
+the unit-duration motion or loop satisfies
+\begin{equation}\label{eq:shared}
+ \Pr\left(\max_{g\in\mathcal F_n}
+             |(\mu_n^{0,1}-\nu^{0,1})(g)|>C_\beta b_n\right)
+ \leq C_\beta |n|^{-\beta}
+       +2|\mathcal F_n|\exp(-c_\beta |n|^4(\log |n|)^{24}).
+\end{equation}
+Here constants may depend on \(\beta,C_0,C_1\), not the number of tests.
+\end{lemma}
+\begin{proof}
+We track the constants in the actual source proof.
+Its auxiliary good mesh event \(G_n\), confinement radius
+\(\rho=O_\beta(r_n)\), bridge exit probability \(\eta\),
+and conditional total variation comparison with independent
+confined bridges are chosen independently of the test function.
+The good mesh failure probability and the total variation cost
+are \(O_\beta(|n|^{-\beta})\); see \cite[Sections 5--7]{W}.
+
+In the conditional mean computation for Theorem 1.6 of that
+paper, multiplying (6.4) by \(g\) and integrating introduces
+the factor \(\|g\|_\infty\) in the errors of (6.5)--(6.7).
+The comparison with the occupation grid sum \(Q_g\) adds
+at most \(\operatorname{Lip}(g)\rho+2\|g\|_\infty\eta\).
+On confined paths the actual occupation integral differs
+from \(Q_g\) by at most \(\operatorname{Lip}(g)\rho\).
+Thus the conditional mean error and this last comparison
+are jointly bounded for all the stated tests by
+\[
+ C_\beta\|g\|_\infty b_n+
+      2\operatorname{Lip}(g)\rho+2\|g\|_\infty\eta
+       \leq C'_\beta b_n.
+\]
+The weight-dependent bounded-difference estimate in
+\cite[proof of Theorem 1.6, Section 8]{W} scales the oscillation
+in (7.1) by \(\|g\|_\infty\).
+At deviation \(C_0 b_n\) its conditional exponential bound
+is thus the same as the one used in (7.2), namely
+\(2\exp(-c_\beta |n|^4(\log |n|)^{24})\).
+(The zero test is trivial.)
+
+Take the union over tests \emph{inside the conditional
+confined-bridge law}. Transfer the resulting joint path event
+to the original law once, and add the probability of \(G_n^c\)
+once. Both of these costs are shared across the tests.
+This gives \eqref{eq:shared}, rather than multiplying the
+polynomial failure probability by the number of tests.
+\end{proof}
+
+For a deterministic motion interval \([a,b]\), condition on
+\(W_a\) and rescale its independent increments by the factor
+\((b-a)^{-1/2}\). Both measures in the test integral scale in
+mass by \(b-a\), and the transformed test
+\(g(z)=f(W_a+\sqrt{b-a}\,z)\) has the same supremum norm and
+Lipschitz constant at most \(\sqrt{T}\operatorname{Lip}(f)\).
+The constants in Lemma \ref{lem:source} are uniform in the
+translation and the interval. It therefore gives the analogous
+bound for every deterministic subinterval, including the
+degenerate interval trivially.
+
+\section{Uniform interval interpolation}
+Let \(R\geq1\) bound the path range and write
+\[
+ \omega_W(\delta)=\sup_{\substack{u,v\in[0,T]\\|u-v|\leq\delta}}
+                                  |W_u-W_v|.
+\]
+For any continuous path whose trace has zero area, the chord
+sector measures have a simple interpolation estimate.
+Suppose \([s,t]\subseteq[s',t']\) with both endpoint differences
+at most \(\delta\). The winding index of the larger chord-closed
+path is the sum of the index of \([s,t]\), the indices of the
+two short chord-closed paths, and the index of the polygon
+\((W_{s'},W_s,W_t,W_{t'},W_{s'})\).
+This follows by cancellation of oriented line segments or by
+additivity of winding number. The short paths lie within two
+disks of radius \(\omega_W(\delta)\).
+The polygon splits into the two oriented triangles
+\((W_{s'},W_s,W_t)\) and \((W_{s'},W_t,W_{t'})\).
+Each has one edge of length at most \(\omega_W(\delta)\) and
+another of length at most \(2R\), hence area at most
+\(R\omega_W(\delta)\). Degenerate or crossing cases cause no
+problem for the additive indices.
+Outside these disks and triangles the two indices agree.
+Therefore, for all bounded measurable \(f\),
+\begin{align}
+ |\mu_n^{s',t'}(f)-\mu_n^{s,t}(f)|
+ &\leq 2\pi n^2\|f\|_\infty
+       \big(2\pi\omega_W(\delta)^2+2R\omega_W(\delta)\big),
+       \label{eq:interpolate}\\
+ |\nu^{s',t'}(f)-\nu^{s,t}(f)|
+ &\leq2\delta\|f\|_\infty.                 \notag
+\end{align}
+This deterministic estimate is simultaneous over all interval
+endpoints, including those selected after observing the path.
+No monotonicity of the winding sectors is involved.
+
+Choose a deterministic mesh of \(N_n=\lceil |n|^{12}\rceil\)
+equal subintervals on \([0,T]\), of width
+\(\delta=T/N_n\). There are \(O(|n|^{24})\) pairs of grid
+endpoints. In the loop case, for a grid interval \([s,t]\) with
+\(t<1\), the law of the loop prefix on \([0,t]\) has density
+\[
+       \frac{p_{1-t}(W_t,0)}{p_1(0,0)}\leq (1-t)^{-1}
+                                                   \leq N_n
+\]
+relative to Brownian motion. Thus the same interval bound
+from Lemma \ref{lem:source} applies with this polynomial factor.
+For \(t=1,s>0\), use the reversed loop prefix on \([0,1-s]\):
+the chord winding index changes sign, while occupation is unchanged.
+The density bound is then \(s^{-1}\leq N_n\).
+The full loop interval uses Lemma \ref{lem:source} directly.
+This accounts for every grid pair. No angular-floor reversal
+formula is used.
+
+We work on the event
+\[
+ W^*:=\sup_{u\leq T}|W_u|\leq R_n=|n|^{1/4},\qquad
+ \omega_W(\delta)\leq |n|^{-4}.
+\]
+Its complement is superpolynomially small.
+For motion, the range bound follows from the Gaussian reflection
+estimate, and
+\[
+ \Pr(\omega_W(\delta)>v)\leq C_T(1+\delta^{-1})
+                              \exp(-c v^2/\delta)
+\]
+by covering the time interval with overlapping blocks of length
+at most \(3\delta\) and applying reflection to increments.
+For a loop the two half paths are dominated by twice the
+corresponding Brownian motion law (reverse the second half);
+an interval crossing the midpoint can be split into its
+two half-intervals. This gives the same superpolynomial bounds.
+The full trace has zero area almost surely, for motion and
+for a loop by the same half-path comparison.
+
+On this event \eqref{eq:interpolate} costs
+\(O(|n|^{-7/4})=o(b_n)\) uniformly for bounded tests.
+Every sector of the two conventions with \(|n|\geq3\), and
+the occupation measure, is supported in the disk of radius
+\(R_n\): outside the convex disk enclosing the path, the
+closed index is zero and angular increment has absolute value
+less than \(\pi\).
+
+Combining the grid union bound and Lemma \ref{lem:source} now
+gives the following reusable assertion. For any deterministic
+test families \(\mathcal F_n\) with common bounded supremum norms,
+Lipschitz constants \(O(|n|^3)\), and
+\[
+              \log|\mathcal F_n|=O(|n|^{5/2}\log |n|),
+\]
+there is an event of probability \(1-O_{T,\beta}(|n|^{-\beta})\)
+on which
+\begin{equation}\label{eq:family}
+ \sup_{\substack{0\leq s\leq t\leq T\\f\in\mathcal F_n}}
+        |(\mu_k^{s,t}-\nu^{s,t})(f)|\leq C_{T,\beta} b_n,
+                     \qquad k=n,n+1 .
+\end{equation}
+Use \eqref{eq:shared} with its exponent \(\beta\) increased
+by more than 38, account for the grid and possible loop
+density factor, and include the levels \(n,n+1\) and their
+signs if necessary. The exponential term remains summable
+and smaller than every polynomial bound. For each arbitrary
+interval, expand its endpoints to surrounding grid endpoints
+and use \eqref{eq:interpolate}. This explains why the size of
+the deterministic family in \eqref{eq:family} can be exponential.
+
+\section{Uniform halfplane restrictions}
+The occupation time in a deterministic thin strip has uniform
+moment bounds. For a unit vector \(u\), offset \(c\), and
+\(J=\{y:|u\cdot y-c|\leq a\}\), the projection of motion
+onto \(u\) is standard one-dimensional Brownian motion.
+The heat-kernel bound and the ordered-time expansion of
+its \(p\)-th occupation moment give, for integer \(p\geq1\),
+\begin{align}
+ \mathbb E[\nu^{0,T}(J)^p]
+ &\leq p!(Ca)^p
+   \int_{0<t_1<\cdots<t_p<T}
+       \prod_{j=1}^p(t_j-t_{j-1})^{-1/2}\,dt_1\cdots dt_p
+ \leq C_{T,p}a^p,                         \label{eq:strip}
+\end{align}
+where \(t_0=0\). At each successive time the transition density
+is bounded by a constant times the inverse square root of the
+time difference, and the allowed interval has length \(2a\).
+The simplex integral is finite. For a loop split the time
+into its two half paths, each dominated by twice a Brownian
+motion law after reversal if needed. Inequality
+\((x+y)^p\leq2^{p-1}(x^p+y^p)\) yields the same bound.
+All constants are uniform in \(u,c\); all interval occupation
+times are dominated by the full-time one.
+
+Put \(\varepsilon=|n|^{-3}\). Choose deterministic nets of
+unit directions (angular spacing at most \(\varepsilon\))
+and offsets in \([-R_n-2,R_n+2]\) (spacing at most \(\varepsilon\)).
+There are \(O(R_n\varepsilon^{-2})=O(|n|^{25/4})\)
+net pairs. Halfplanes with boundary outside this range
+are constant on the disk. For nearest net pair \((u',c')\)
+to \((u,c)\), on \(|y|\leq R_n\) the signed distances
+differ by at most \((R_n+1)\varepsilon\).
+Write \(\varphi(x)=\max(0,\min(1,x))\), and define
+\[
+ g^+(y)=\varphi((u'\cdot y-c')/\varepsilon+R_n+2),
+ \qquad
+ g^-(y)=\varphi((u'\cdot y-c')/\varepsilon-R_n-2).
+\]
+They bracket the indicator of the halfplane \(H=\{u\cdot y\geq c\}\)
+on the disk:
+\(g^-\leq\mathbf1_H\leq g^+\).
+Their difference is supported in a deterministic net strip
+of width at most \(a=(R_n+3)\varepsilon=O(|n|^{-11/4})\).
+The Lipschitz constants are at most \(\varepsilon^{-1}\).
+
+By \eqref{eq:strip}, a union bound and Markov's inequality, all
+these strips have full occupation time at most \(b_n\) with
+failure probability \(O_{T,\beta}(|n|^{-\beta})\), choosing
+\(p\) sufficiently large. Indeed \(a/b_n\leq C|n|^{-7/4}\).
+The same estimates at dyadic widths with a fixed integer range
+bound, using threshold \(a^{1/2}\) and arbitrarily high \(p\),
+show almost surely that occupation of every affine line is
+zero, simultaneously even for a line chosen after the path.
+Specifically, a strip around any line is contained on the
+range disk in a slightly enlarged net strip; there are
+\(O_R(a^{-2})\) net strips, so Borel--Cantelli gives
+a uniform \(O_\omega(a^{1/2})\) occupation bound. Hence
+open or closed halfplanes give the same weighted occupation
+and sector integrals.
+
+Given a deterministic family of tests \(f\), include its
+products \(fg^-\) with every net ramp and all \(g^\pm\)
+in the family used in \eqref{eq:family}.
+Their Lipschitz constants are \(O(|n|^3)\) if those of \(f\)
+are \(O(|n|^3)\), with uniform bounded supremum norms.
+For finite positive measures and signed \(f\),
+\begin{align*}
+ |(\mu_k-\nu)(f\mathbf1_H)|
+ &\leq |(\mu_k-\nu)(fg^-)|\\
+ &\quad+\|f\|_\infty\big(\mu_k(g^+-g^-)+\nu(g^+-g^-)\big).
+\end{align*}
+All measures here correspond to any interval.
+The last two terms are bounded using
+\(\mu_k(g^+-g^-)\leq|(\mu_k-\nu)(g^+)|
+ +|(\mu_k-\nu)(g^-)|+\nu(g^+-g^-)\)
+and the strip bound. It follows that on the joint good event
+all the weighted halfplane errors for the original family are
+bounded by \(C_{T,\beta}b_n\), uniformly all intervals and
+halfplanes, including random ones.
+The extra number of tests is only a polynomial factor, so
+the exponential cardinality bound in \eqref{eq:family} is preserved.
+
+\section{Angular-increment sectors}
+It is essential to handle the two conventions separately.
+In particular a chord can degenerate when endpoints coincide;
+directly estimating its angular change by division by chord
+length would not give a uniform argument.
+
+For \(a=W_s,b=W_t\) and points away from the trace and chord,
+the exact decomposition of angular increment is
+\[
+        \theta^{s,t}(y)=2\pi N^{s,t}(y)
+                           +\operatorname{Arg}\frac{b-y}{a-y},
+\]
+where \(N^{s,t}\) is the chord index and the last argument is
+chosen in \((-\pi,\pi)\); see \cite[Section 2]{W}.
+When \(a\ne b\) its sign is the sign of the oriented cross
+product of \(a-y,b-y\), an affine function of \(y\).
+Thus the set \(H\) of nonnegative principal angle is a
+halfplane up to an irrelevant line. When \(a=b\) the angle
+is zero and take \(H=\R^2\).
+The floor of \(\theta^{s,t}(y)/(2\pi)\) is \(N^{s,t}(y)\)
+on \(H\), and \(N^{s,t}(y)-1\) on the complementary halfplane.
+Consequently for either sign of \(|n|\geq3\) the exact measure
+identity is
+\begin{equation}\label{eq:floor}
+ \mu_n^{\theta;s,t}(f)=
+       \mu_n^{s,t}(f\mathbf1_H)
+       +\frac{n^2}{(n+1)^2}\mu_{n+1}^{s,t}(f\mathbf1_{H^c}).
+\end{equation}
+The complement's boundary line is null for both
+occupation and sector measures, even for random endpoints,
+as established above. Uniform halfplane estimates at both
+levels now give the desired error for angular-increment
+sectors. The ratio in \eqref{eq:floor} differs from one by
+\(O(1/|n|)\), and the masses of the chord sectors are uniformly
+bounded by \(T+O(b_n)\) on the good event, by including the
+constant test one. Thus the ratio error is \(O(b_n)\) as well.
+This argument handles all intervals, including coincident
+endpoints and arbitrarily small chords.
+
+\section{Uniform bounded-Lipschitz distance and moments}
+We now choose the deterministic test family used throughout.
+Put \(\epsilon_n=b_n\). On the square \([-R_n,R_n]^2\) take
+an equal mesh of width \(h_n\in[\epsilon_n/2,\epsilon_n]\).
+At its grid nodes choose values from an \(\epsilon_n\)-net of
+\([-1,1]\) and take all possible bilinear interpolants,
+extended to the plane by clamping coordinates to the square.
+Call this finite set \(\mathcal F_n^0\).
+Each member has supremum norm at most one and
+Lipschitz constant \(O(1/\epsilon_n)\leq O(|n|)\):
+neighboring arbitrary nodal values differ by at most two.
+Every function with \(\|f\|_{\BL}\leq1\) is approximated on
+the square by a member to uniform error \(C\epsilon_n\),
+by rounding its nodal values and using its Lipschitz bound
+in a grid cell.
+There are \(O(R_n^2\epsilon_n^{-2})\) nodes and
+\(O(\epsilon_n^{-1})\) choices per node, so
+\[
+      \log|\mathcal F_n^0|
+        \leq C R_n^2\epsilon_n^{-2}\log(1/\epsilon_n)
+        =O(|n|^{5/2}\log |n|).
+\]
+Adjoin the constant one, all halfplane ramp functions and their
+products specified in Section 4. The family still satisfies
+the hypotheses of \eqref{eq:family}, both in cardinality
+and Lipschitz constants. This is why the shared conditional
+union bound, rather than an unconditional union over tests,
+is useful.
+
+On the resulting joint good event all chord and angular
+test errors and the chord halfplane errors for
+\(\mathcal F_n^0\) are bounded by \(C_{T,\beta}b_n\).
+The measures are supported in the square and their masses
+uniformly bounded. Approximation by a member of
+\(\mathcal F_n^0\) now proves the same bound simultaneously
+for all unit bounded-Lipschitz tests, also when multiplied by
+any halfplane indicator. This proves the probability assertion
+of Theorem \ref{thm:main}.
+
+For completeness, the suprema are measurable in the completed
+path law, even though the angular sector map can fail to be
+continuous at coincident endpoints.
+On the continuous path space, avoidance of \(y\) by the
+interval is a Borel condition; winding and angular increment
+on that domain are Borel functions jointly of path, interval
+endpoints and \(y\). For instance use the sums of principal
+increments over increasingly fine dyadic subdivisions of
+the interval; continuity of the path away from \(y\) gives
+the angular lift as their limit. The chord exclusion is
+Borel as well. Extending by empty sectors on excluded points,
+integrating against bounded tests gives Borel functions of
+path, endpoints and halfplane parameters.
+The unit bounded-Lipschitz class has a countable subset
+uniformly dense on each compact set (use separability in
+the compact-open topology), which suffices for the test
+supremum since the measures have bounded support pathwise.
+Suprema of these Borel functions over the remaining Polish
+parameter spaces are universally measurable: their strict
+superlevel sets are projections of Borel sets, hence analytic.
+Thus the asserted probabilities and moments are well-defined.
+
+For every path and \(|n|\geq3\), the crude bound
+\[
+                Z_n\leq 2\pi^2 n^2(W^*)^2+T
+\]
+holds for each supremum and their maximum. Gaussian range moments
+give \(\|Z_n\|_{2p}=O_{T,p}(n^2)\) as an auxiliary bound.
+On the good event \(Z_n\leq C_{T,\beta}b_n\); on its complement
+Cauchy--Schwarz gives
+\[
+ \mathbb E[Z_n^p\mathbf1_{\rm bad}]
+       \leq(\mathbb E Z_n^{2p})^{1/2}\Pr({\rm bad})^{1/2}
+       =O_{T,p,\beta}(|n|^{2p-\beta/2}).
+\]
+Taking \(\beta>6p+2\) proves the stated \(L^p\) bound.
+Borel--Cantelli with \(\beta>1\) proves the almost sure assertion
+for both signs. Motion on every compact horizon follows by a
+countable intersection over integer \(T\).
+
+\begin{thebibliography}{9}
+\bibitem{W} Q. Wang, Z. Li, B. Qiu, Q. Guo, S. Wang, Y. Zhong and
+R. Xia, Points around which planar Brownian motion winds \(n\) times:
+almost sure asymptotics at a single level,
+\href{https://arxiv.org/abs/2612.18084}{arXiv:2612.18084v1}, 2026.
+\bibitem{Werner} W. Werner, Sur les points autour desquels le mouvement
+brownien plan tourne beaucoup, \emph{Probab. Theory Related Fields}
+99 (1994), 111--144.
+\bibitem{S1} I. Sauzedde, L\'evy area without approximation,
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} 58 (2022),
+2165--2200.
+\bibitem{S2} I. Sauzedde, Planar Brownian motion winds evenly along
+its trajectory, \emph{ALEA Lat. Am. J. Probab. Math. Stat.}
+20 (2023), 1359--1366.
+\end{thebibliography}
+\end{document}
