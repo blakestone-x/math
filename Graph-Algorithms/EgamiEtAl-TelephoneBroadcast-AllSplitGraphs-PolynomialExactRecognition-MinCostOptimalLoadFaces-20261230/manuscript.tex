@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.74in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Telephone Broadcast on Split Graphs is Polynomial-Time Solvable}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish deterministic polynomial-time solvability of Telephone Broadcast on all split graphs with a specified single originator, resolving a question attributed to Jansen and M\"uller (1995) and reiterated by Egami et al.\ (MFCS 2025). An optimum can be restricted to broadcasts in which each non-originator outside a clique is a leaf. We show that balancing the resulting leaf loads preserves feasibility, hence it suffices to search assignments minimizing the sum of squared loads. When the originator belongs to the clique, we obtain an exact logarithmic minimum-cost star-matching formula. For an originator in the independent set, different optimal assignments may have different timing feasibility. We resolve this by decomposing the optimum face of a minimum-cost flow into potential groups and dynamically scheduling the resulting degree of freedom in the deadline histograms. The algorithms construct optimal protocols.
+\end{abstract}
+
+\section{Introduction}
+In Telephone Broadcast, a connected finite simple graph \(G=(V,E)\) and one specified originator \(s\) are given. Only \(s\) is informed initially. In each discrete round, each vertex informed before that round may inform at most one uninformed neighbor; a newly informed vertex may call only in later rounds. The goal is to minimize the time \(b(G,s)\) by which all vertices are informed.
+
+A split graph admits a partition \(V=C\sqcup I\) into a clique \(C\) and an independent set \(I\). Jansen and M\"uller \cite{jansen} established hardness for the multiple-originator variant on split graphs at deadline two; this is distinct from the single-originator problem, as explicitly discussed by Ivanova, Haugland and Tvedt \cite{ivanova} and Hovhannisyan \cite{thesis}. The latter and Harutyunyan and Hovhannisyan \cite{ciac} developed approximation and heuristic algorithms using star matchings. Egami et al.\ \cite[Section 7]{egami} reiterate that the complexity of single-originator Telephone Broadcast on split graphs remains open. Bringolf et al.\ \cite[Section 6]{bringolf} use minimum-overload covers and minimum-cost flow to improve the approximation factor to \(1.76\); their concluding section asks whether a PTAS exists. We obtain an exact polynomial-time algorithm.
+
+\begin{theorem}\label{main}
+For every connected split graph \(G\) and specified vertex \(s\), Telephone Broadcast is solvable in deterministic polynomial time, including construction of a minimum-round protocol.
+\end{theorem}
+
+When the originator belongs to a clique of a split partition, we give the exact formula
+\begin{equation}\label{formula}
+ b(G,s)=\left\lceil \log_2
+ \min_{\phi:I\to C,\ w\phi(w)\in E}
+ \sum_{v\in C}2^{|\phi^{-1}(v)|}\right\rceil .
+\end{equation}
+The exponential-cost star-matching objective is due to Hovhannisyan \cite[Definition 3.3.4 and Problem 3.3.5]{thesis}, who gives a lower bound and an exact-algorithm strategy conditional on solving the matching optimization. We supply a direct polynomial-time min-cost-flow solution and a proof of sufficiency. The independent-originator case requires additional structure beyond this formula.
+
+We may find a split partition in polynomial time by standard recognition \cite{hammer}. The case \(|V|=1\) is trivial; disconnected inputs cannot broadcast from a single source to all vertices. For the decision version it suffices to consider an integer deadline \(0\le T\le |V|-1\), since sequential use of a spanning tree always suffices in \(|V|-1\) rounds.
+
+\section{From protocols to clique deadlines}
+A protocol can be represented by one informing call per non-originator. Redundant calls may be deleted. All informing times increase strictly along the resulting rooted tree, and each sender uses distinct rounds.
+
+\begin{lemma}\label{leaf}
+If a broadcast by time \(T\) is possible, it is possible with every vertex in \(I\setminus\{s\}\) having no outgoing calls.
+\end{lemma}
+\begin{proof}
+Take \(v\in I\setminus\{s\}\) with an outgoing call. Its parent \(u\) is in \(C\), and let \(w\in C\) be its first child. Suppose \(u\) informs \(v\) at round \(a\) and \(v\) informs \(w\) at round \(b>a\). Replace these calls by \(u\) informing \(w\) at round \(a\) and \(w\) informing \(v\) at round \(b\). The first call is possible in the clique and the second uses the original edge in reverse. Vertex \(w\) is informed earlier, has no original outgoing call before or at \(b\), and retains all its original later calls. Vertex \(v\) had no outgoing call before \(b\), and retains all its original later calls. All other informing times and calls are unchanged. This removes one outgoing call from a non-originator in \(I\) and creates no such call. Repetition proves the assertion.
+\end{proof}
+
+For a clique originator the preceding transformation is closely related to \cite[Lemma 3.3.1]{thesis}. We have stated it so that it also applies to an originator outside the clique.
+
+Let \(L=I\setminus\{s\}\). An \emph{assignment} maps every \(w\in L\) to an adjacent clique vertex. Its load \(l_v\) is the number assigned to \(v\). The assignments are exactly star matchings covering \(L\), with arbitrary degrees on the clique side. Given \(T\), define the clique deadline
+\[
+ D_v=T-l_v.
+\]
+The assignment admits a protocol by \(T\) if and only if the clique can be informed with each \(v\) activated by \(D_v\) and all outgoing clique calls of \(v\) made no later than \(D_v\). Indeed, apply Lemma \ref{leaf}; at a clique vertex, a call to a leaf may be exchanged with any later call to a clique child. The clique child is informed earlier, and the leaf has no descendants. Moving leaf calls to the final \(l_v\) rounds then leaves all clique calls before them. Conversely, given such a clique schedule, append all assigned leaf calls of \(v\) in rounds \(D_v+1,\ldots,T\), in arbitrary order. This is the deadline structure found for a clique originator in \cite[Lemma 3.3.2 and Corollary 3.3.3]{thesis}; see also \cite[Lemma 6.1]{bringolf}.
+
+If \(s\in C\), one clique vertex is initially informed. Otherwise \(s\) is a permanently informed external originator, which can inform at most one new vertex from \(R=N_G(s)\cap C\) per round. Only these external calls and the clique-to-clique calls matter for the clique schedule.
+
+\section{Balancing load assignments}
+\begin{lemma}\label{balance}
+Suppose that a load vector \(l\) admits a clique schedule by \(T\). If \(l_u\ge l_v+2\) for distinct \(u,v\in C\), the new vector obtained by reducing \(l_u\) by one and increasing \(l_v\) by one also admits a clique schedule, for either placement of the originator.
+\end{lemma}
+\begin{proof}
+In terms of deadlines \(D_u+2\le D_v\); after the change, \(u\) gains an allowed clique-send round \(h=D_u+1<D_v\), and \(v\) loses round \(D_v\). Vertex \(u\) is already informed before \(h\), and had no original clique call in that round.
+
+If \(v\) was originally informed by round \(h\), move its call at \(D_v\), if present, to a call from \(u\) at \(h\) to the same recipient. The recipient originally was informed only at \(D_v\), so the earlier call causes no conflict. Vertex \(v\) was informed by its new deadline. If it originally had no call at \(D_v\), no call need be moved.
+
+If \(v\) was originally informed at \(\tau_v>h\), use the spare call from \(u\) at round \(h\) to inform \(v\), canceling its original informing call at \(\tau_v\). If \(v\) originally made a clique call in round \(D_v\), then \(\tau_v<D_v\). Move that call to round \(\tau_v\), in which \(v\) now is already informed and originally could not have made an outgoing call. If \(\tau_v=D_v\), there was no outgoing call to move.
+
+In all cases \(v\) is informed by \(D_v-1\), and has no clique call after it. Other informing times do not increase, all calls use allowed distinct rounds, and the only new sender-recipient pairs are within the clique. In particular, the original source-neighbor restriction presents no problem, even if an original call from the external originator is canceled. Append leaves according to the new loads whenever these are realized by an assignment.
+\end{proof}
+
+Let \(M=|L|\). Consider the convex cost
+\[
+ Q(l)=\sum_{v\in C}l_v^2.
+\]
+This is minimized over leaf assignments by integral min-cost flow: each leaf supplies one unit to an adjacent clique vertex on cost-zero arcs; each clique vertex has parallel unit-capacity arcs to the sink with costs \(2j-1\), \(1\le j\le M\). The first \(l_v\) arcs have total cost \(l_v^2\), and any optimal flow uses the cheapest outgoing arcs for its load. The network is polynomial in size and its costs have polynomial bit length. Bringolf et al.\ \cite[Section 6]{bringolf} previously used the same assignment-network framework with a different, minimum-overload cost. The balancing lemma and the optimum-face analysis below are what let us use it for exact broadcasting.
+
+\begin{lemma}\label{minsq}
+If a feasible protocol by \(T\) exists, there is one whose load vector globally minimizes \(Q\) over all assignments. Moreover, all \(Q\)-minimizing load vectors have the same sorted multiset.
+\end{lemma}
+\begin{proof}
+For the current assignment with load vector \(x\), form an exchange digraph on \(C\): \(u\to v\) if a leaf assigned to \(u\) is adjacent to \(v\). Following any simple directed path from \(u\) to \(v\) permits reassigning one such leaf along each arc. The selected leaves are distinct because their old parents are distinct, so intermediate loads remain unchanged, and the net change transfers one unit from \(u\) to \(v\).
+
+If \(x\) is not minimum-cost, take a lower-cost assignment \(y\). Each differently assigned leaf contributes an exchange arc from its old to its new parent. Decompose these arcs into directed cycles and unit paths from surplus vertices \(u\) with \(x_u>y_u\) to deficit vertices \(v\) with \(x_v<y_v\). If none of the path-endpoint pairs permits a balancing transfer, all satisfy \(x_u\le x_v+1\).
+
+A removal of \(a=x_u-y_u\) units decreases square cost by
+\(a(2x_u-1)-a(a-1)\), whereas adding \(b=y_v-x_v\) units increases it by \(b(2x_v+1)+b(b-1)\). Summing and grouping the first terms by the unit paths gives
+\[
+ Q(y)-Q(x)\ \ge\ \sum_{\text{paths }u\to v}2(x_v-x_u+1)\ \ge\ 0,
+\]
+a contradiction. Thus there is an exchange path permitting a balancing transfer. Each such transfer reduces the integer square cost by at least two. At a feasible assignment Lemma \ref{balance} preserves the clique schedule. Repeating reaches a minimum, since \(Q\le M^2\).
+
+For two minimum-cost assignments \(x,y\), no exchange path allows a strict improvement from \(x\). In their path decomposition all terms in the above lower bound are nonnegative; equality of costs forces all nonzero removals and additions to have size one (otherwise the additional quadratic terms are positive) and every unit path to satisfy \(x_u=x_v+1\). Hence the multisets agree, as these load changes are just swaps of two adjacent values.
+\end{proof}
+
+\section{Clique originator: the exact formula}
+First consider fixed loads \(l\) and \(s\in C\). Put \(q=|C|\) and \(E(t)=|\{v:D_v\le t\}|\). If a deadline is negative, feasibility fails. At a round \(t\ge1\), if all deadlines through \(t-1\) have been met, the number of active clique senders is the informed count minus \(E(t-1)\). Greedily informing as many new clique vertices as possible, choosing the earliest deadlines among non-originators not yet informed, therefore gives the count recurrence
+\[
+ X_0=1,\qquad X_t=\min\{q,\,2X_{t-1}-E(t-1)\}.
+\]
+Before completion we require \(X_t>E(t)\). Indeed, this ensures that all expired vertices are informed even if the fixed originator has a later deadline: \(X_t-1\ge E(t)\), so the earliest-deadline choices cover them. Conversely, any schedule that has informed exactly \(E(t)<q\) vertices by time \(t\) and met their deadlines cannot make further progress, since all informed vertices have exhausted their permitted clique calls. A schedule with fewer than \(E(t)\) misses a deadline. The greedy count dominates that of any feasible schedule by induction on rounds, so the strict inequality until completion is exact.
+
+For the untruncated recurrence \(Y_0=1\), \(Y_t=2Y_{t-1}-E(t-1)\), the greedy completes by \(T\) if and only if \(Y_T\ge q\). If \(Y_t\le E(t)\) while \(Y_t<q\), the untruncated sequence can never increase thereafter, since \(E\) is nondecreasing. Conversely, once \(Y_t\ge q\), it stays at least \(q\). For nonnegative deadlines, unrolling gives
+\begin{align*}
+ Y_T
+ &=2^T-\sum_{t=0}^{T-1}2^{T-1-t}E(t)\\
+ &=2^T-\sum_{v\in C}(2^{T-D_v}-1)
+ =q+2^T-\sum_{v\in C}2^{l_v}.
+\end{align*}
+Consequently the clique schedule exists exactly when \(\sum_v2^{l_v}\le2^T\), which itself rules out negative deadlines. This also covers \(q=1\). Thus \eqref{formula} follows.
+
+To compute the minimum cost in \eqref{formula}, use the same assignment network as above but with marginal costs \(2^{j-1}\), \(1\le j\le |I|\). The cheapest \(l_v\) arcs cost \(2^{l_v}-1\), so the total cost differs from the desired \(\sum_v2^{l_v}\) by the constant \(q\). Each cost uses \(O(|V|)\) bits; integral min-cost flow is polynomial in the input bit length. We thus solve the exponential-cost star-matching problem of \cite[Problem 3.3.5]{thesis} and obtain an exact clique-originator algorithm without relying on an approximation.
+
+\section{Independent originator: the minimum-cost-flow face}
+Now take \(s\in I\), let \(R=N_G(s)\cap C\) and let \(Q_0=C\setminus R\). The originator can inform vertices in \(R\) but not \(Q_0\), and the two eligibility classes cannot be exchanged freely. In this case the sorted multiset of loads alone is insufficient. By Lemma \ref{minsq}, however, we need only examine the optimal flows of the square-cost assignment problem. We give an exact finite description of their relevant possibilities.
+
+Choose any optimal integral flow \(f\) of the square-cost network. Take an optimal residual-network potential \(\pi\), so the reduced cost
+\[
+ \widehat c(e)=c(e)+\pi(\mathrm{tail}(e))-\pi(\mathrm{head}(e))
+\]
+of every residual arc is nonnegative. This exists by the absence of negative residual cycles, for example by shortest-path distances from a super-source with zero arcs to all network vertices. On an original unit-capacity arc, negative reduced cost forces \(f_e=1\), and positive reduced cost forces \(f_e=0\). For any feasible flow \(g\) of the same value, the potential terms cancel, giving
+\[
+ \operatorname{cost}(g)-\operatorname{cost}(f)
+ =\sum_e \widehat c(e)(g_e-f_e)\ \ge\ 0
+\]
+term by term. Thus a feasible flow is optimal exactly when it agrees with \(f\) on every arc with nonzero reduced cost.
+
+For each leaf, its unit supply must reach a clique vertex. If an outgoing assignment arc has negative reduced cost, it is fixed in all optimum flows. Otherwise the leaf may route its unit only along zero-reduced-cost arcs. Since assignment arcs have cost zero, all destinations of such a free leaf have the same potential as the leaf.
+
+Group the clique vertices by their potential values. A vertex \(v\)'s sink arcs have strictly increasing costs \(2j-1\), so its negative-reduced-cost arcs form an initial segment of length \(b_v\), and there is at most one zero-reduced-cost arc. Hence its optimal load is \(b_v\) if there is no such arc, and is either \(b_v\) or \(b_v+1\) otherwise. In a potential group the base load \(b\) and presence of an optional unit are the same for every vertex. Furthermore two different optional groups cannot have the same \(b\), since the zero reduced cost of the \((b+1)\)-st sink arc fixes the potential to
+\[
+ \pi(v)=\pi(\mathrm{sink})-(2b+1).
+\]
+
+Each group receives a fixed total number of leaves: the leaves fixed to its vertices, and the free leaves whose assignment arcs terminate in that group. Different groups have no competing free leaves. For a group with an optional unit, let \(H\) be the total group load minus \(b\) times its size. Exactly \(H\) vertices have load \(b+1\) and the rest have load \(b\). But the distribution of these high loads between \(R\) and \(Q_0\) may vary.
+
+\begin{lemma}\label{flowgroup}
+For each optional group, the set of possible integers \(h_R\) counting its high-load vertices in \(R\) can be computed in polynomial time. Every combination of such choices for the different groups is realizable by one global minimum-square assignment.
+\end{lemma}
+\begin{proof}
+Fix a group. Let \(f_v\) be the number of leaves mandatorily assigned to \(v\) by negative-reduced-cost arcs. Free leaves supply one unit each and have cost-free allowable assignment edges to group vertices. For \(f_v\le b\), give \(v\) a mandatory outgoing free-flow edge of lower and upper capacity \(b-f_v\), and an optional unit edge to an aggregator according to whether \(v\in R\) or \(Q_0\). If \(f_v=b+1\), it is forced high and no additional free units may be assigned to it. Larger \(f_v\) cannot occur because the original optimum was feasible.
+
+For a proposed \(h_R\), set the exact flow through the two aggregator-to-sink edges to \(h_R\) and \(H-h_R\), minus the corresponding numbers of forced-high vertices. Reject negative capacities. Ordinary integral flow feasibility with lower bounds tests exactly the desired assignment possibilities. Enumerate at most one more than the group size candidate integers and retain one realizing flow for each feasible choice. Groups with no optional unit have fixed loads and may use their original optimal assignments. The independence of free-leaf populations between groups permits any combination of the feasible group flows; all mandatory and disallowed arcs are respected, hence the combined flow is optimal by the reduced-cost criterion.
+\end{proof}
+
+\section{Chronological dynamic programming}
+For a fixed load assignment, let \(E_R(t),E_{Q_0}(t)\) be the cumulative deadline counts in the two eligibility classes, counting deadlines at most \(t\). No clique deadline may be nonpositive since no clique vertex is initially informed. For each class schedule activations by increasing deadline. If \(x_R,x_{Q_0}\) clique vertices in the two classes are informed at the end of round \(t-1\) and all previous deadlines are met, there are
+\begin{equation}\label{active}
+ A_t=x_R+x_{Q_0}-E_R(t-1)-E_{Q_0}(t-1)
+\end{equation}
+active clique senders at round \(t\). To activate \(\delta_R,\delta_{Q_0}\) new clique vertices is possible precisely when
+\begin{equation}\label{capacity}
+ \delta_R+\delta_{Q_0}\le A_t+\mathbf 1_{\{\delta_R>0\}} ,
+\end{equation}
+subject to remaining class sizes. The extra call can only be made by the external originator to \(R\). Sufficiency is immediate by selecting one such receiver for the originator if needed and assigning the remaining receivers injectively to active clique senders. With earliest-deadline activations inside each class, requiring \(x_R\ge E_R(t)\) and \(x_{Q_0}\ge E_{Q_0}(t)\) after round \(t\) is necessary and sufficient for deadlines. Necessity of the count conditions does not depend on an earliest-deadline transformation of a given schedule; sufficiency constructs a new one.
+
+We must now choose the deadline histograms among all optimum assignments. Groups with no optional unit, or with \(H=0\) or \(H\) equal to group size, have fixed loads. Compute their cumulative expired counts \(F_R(t),F_{Q_0}(t)\). A remaining flexible group \(g\) of base load \(b_g\) has just two possible deadlines,
+\[
+ t_g=T-b_g-1 \quad\text{and}\quad t_g+1,
+\]
+for its high-load and low-load vertices respectively. By uniqueness of \(b_g\) across optional groups, at most one flexible group has its high-load deadline at an integer \(t\). Nonpositive deadlines with positive population rule out feasibility.
+
+Let \(\mathcal H_t\) be the possible high-load counts in \(R\) for the flexible group with high deadline \(t\), as determined by Lemma \ref{flowgroup}; let \(H_t\) be its total high count. If there is no such group set \(\mathcal H_t=\{0\}\), \(H_t=0\). For a choice \(z\in\mathcal H_t\), the cumulative expired counts at time \(t\) are exactly
+\begin{align}
+ E_R(t;z)&=F_R(t)+\sum_{g:t_g<t}|g\cap R|+z,\label{expireR}\\
+ E_{Q_0}(t;z)&=F_{Q_0}(t)+\sum_{g:t_g<t}|g\cap Q_0|+H_t-z.\label{expireQ}
+\end{align}
+Indeed, both deadlines of every earlier group have passed by this time, independently of its original choice. Only the group whose high-load deadline is exactly \(t\) contributes a variable number in either class.
+
+Use states at the end of round \(t\) of the form \((x_R,x_{Q_0},z)\), informed counts and a high-count choice \(z\in\mathcal H_t\). Initialize \((0,0,0)\) at time zero. From a state at time \(t-1\), choose \(z'\in\mathcal H_t\) and new counts \(x'_R,x'_{Q_0}\) which are nondecreasing, at most the class sizes, and satisfy
+\begin{align}
+ x'_R&\ge E_R(t;z'),\qquad x'_{Q_0}\ge E_{Q_0}(t;z'),\\
+ (x'_R-x_R)+(x'_{Q_0}-x_{Q_0})
+ &\le x_R+x_{Q_0}-E_R(t-1;z)-E_{Q_0}(t-1;z)
+ +\mathbf 1_{\{x'_R>x_R\}}.
+\end{align}
+These conditions are exactly \eqref{active}--\eqref{capacity}. At \(T\), accept if the clique is fully informed. There are at most \(O(n^3)\) states per round and \(O(n^3)\) candidate transitions per state, with \(T<n\); all earlier min-cost-flow and group feasibility computations are polynomial.
+
+\begin{proof}[Completion of the proof of Theorem \ref{main}]
+For an independent originator, any feasible broadcast can be replaced by one using a minimum-square assignment by Lemma \ref{minsq}. This assignment specifies one feasible high-count choice for every optional group. Its actual informed counts satisfy the dynamic programming inequalities, yielding acceptance.
+
+Conversely, reconstruct an accepting state path and the high-count choices for all groups. By Lemma \ref{flowgroup}, take the corresponding optimal group assignment flows and combine them, obtaining actual leaf assignments on labeled vertices. Their deadline histograms agree with \eqref{expireR}--\eqref{expireQ} at all rounds. After the choices are known, order the vertices within each of \(R,Q_0\) by deadlines, and realize the counts of the accepting state path by \eqref{active}--\eqref{capacity}. This does not require assigning labels to the earlier abstract counts before the entire histogram is known. Finally append each assigned leaf call in its parent's reserved final rounds. This constructs a protocol by \(T\).
+
+The clique-originator case was settled by \eqref{formula}. Testing successive deadlines or binary searching the monotone decision predicate gives an optimum. Thus both possible placements of the specified originator in a split partition are covered.
+\end{proof}
+
+\section*{Scope}
+This theorem resolves the single-originator split-graph question. It neither asserts polynomial-time algorithms for unrestricted multiple-originator broadcast, where split-graph hardness is known, nor settles the broader cluster-deletion and clique-cover parameterizations of \cite{egami}.
+
+\begin{thebibliography}{9}
+\bibitem{egami}
+Y. Egami, T. Gima, T. Hanaka, Y. Kobayashi, M. Lampis, V. Mitsou, E. Nemery, Y. Otachi, M. Vasilakis and D. Vaz,
+Broadcasting Under Structural Restrictions,
+\emph{MFCS 2025}, LIPIcs 345, 42:1--42:17.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2025.42}{doi:10.4230/LIPIcs.MFCS.2025.42}.
+\bibitem{jansen}
+K. Jansen and H. M\"uller,
+The minimum broadcast time problem for several processor networks,
+\emph{Theoretical Computer Science} 147 (1995), 69--85.
+\href{https://doi.org/10.1016/0304-3975(94)00230-G}{doi:10.1016/0304-3975(94)00230-G}.
+\bibitem{ivanova}
+M. Ivanova, D. Haugland and B. H. Tvedt,
+Strong bounds and exact solutions to the minimum broadcast time problem,
+\emph{International Transactions in Operational Research} 32 (2025), 314--352 (online 2023).
+\href{https://doi.org/10.1111/itor.13304}{doi:10.1111/itor.13304}.
+\bibitem{ciac}
+H. A. Harutyunyan and N. A. Hovhannisyan,
+Broadcasting in Split Graphs,
+\emph{CIAC 2023}, LNCS 13898, 278--292.
+\href{https://doi.org/10.1007/978-3-031-29056-5_30}{doi:10.1007/978-3-031-29056-5\_30}.
+\bibitem{thesis}
+N. A. Hovhannisyan,
+\emph{Exact and Factor Two Algorithms for Broadcast Time},
+Ph.D. thesis, Concordia University, 2024, Chapter 3.
+\href{https://spectrum.library.concordia.ca/id/eprint/993845/}{Repository record}.
+\bibitem{bringolf}
+J. Bringolf, H. A. Harutyunyan, S. Kamali and S.-M. Seyed-Javadi,
+\emph{On Hardness and Approximation of Broadcasting in Structured Graphs},
+\href{https://arxiv.org/abs/2510.20026v2}{arXiv:2510.20026v2}, 2026.
+\bibitem{hammer}
+P. L. Hammer and B. Simeone,
+The splittance of a graph,
+\emph{Combinatorica} 1 (1981), 275--284.
+\end{thebibliography}
+\end{document}
