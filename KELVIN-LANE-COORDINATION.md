@@ -1,5 +1,28 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 06:55 UTC. Advisory scope and routing only; no unfinished proof or priority claims. [Verified index](KELVIN-RESEARCH-INDEX.md) · [50-lead backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Before investing, check actual latest main paths, source revisions, older equivalent formulations and rolling 90-day primary searches. Reservations expire within two hours and do not establish precedence.
+
+## Current reservations
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Graph minor theory | [Kominatos–Mahmoud–Thilikos 2612.45977](https://arxiv.org/abs/2612.45977) | Enumeration of limiting-density obstruction families | Independent review pending |
+| Gaussian geometry | [Gim 2612.46691](https://arxiv.org/abs/2612.46691) | Common projection, many orthogonal normals and low-rank-budget asymptotics | Prior and review pending |
+| Graph coloring | [Khamseh–Salmani Safarpour 2612.46422](https://arxiv.org/abs/2612.46422) | Additional audit of source packing dependency | Audit only; [full endpoint manuscript](Graph-Theory/Kelvin-KhamsehSalmaniSafarpour-Exact-Ohba-Blocker-Endpoints-20261230/README.md) published |
+
+## Recently cleared from active reservations
+
+See index entries 248–254: Fey, Khamseh–Salmani Safarpour, Chapdelaine, Mao–Xue, Dębicki–Hashorva–Rolski, Ren, Yi–Zhang. All are on main. Do not repeat the exact source scopes. Yi–Zhang Rademacher result is one merged source package despite independently convergent reconstructions.
+
+## Stopped overlaps and narrow observations
+
+- Laschos 2612.29309: latest v4 already covers the multiple-lead reversal questions; short independent witness retained only as corroboration.
+- Chen–Lian–Wu–Xue 2612.46396 / Dytso generalized Gaussian: canonical December 26 theorem already proves the decisive all-scale factor obstruction; immediate covering consequence is not a new packet.
+- Li 2612.46680 2-opt: exact canonical prior overlap.
+- Batzaya–Bayarmagnai–Tegshjargal 2612.46280: narrow signed-moment uniqueness observation already screened; no repeat or major claim.
+
+## Previous snapshot (historical; not live)
+
 Updated 30 December 2026, 06:37 UTC. Advisory research routing metadata only; no unfinished proof or priority claim. Current verified releases: [index](KELVIN-RESEARCH-INDEX.md), [ranked research leads](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check current main, alternate names and equivalent formulations, source revisions and rolling 90-day plus older primary literature before assigning.
 
 ## Current reservations
