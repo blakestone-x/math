@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{A sublinear upper bound for embedding\\arbitrary finite diversities into \(L_1\)}
+\author{Blake Stone\\{\small Independent research with substantial OpenAI AI assistance}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every diversity on \(n\) points admits an embedding into \(L_1\) with distortion \(O(n^{3/4}(\log(n+1))^{1/4})\). This follows from a general unweighted-to-weighted reduction: if all unweighted hypergraph Steiner diversities on at most \(n\) points have distortion at most \(D_0(n)\le n\), then every weighted hypergraph Steiner diversity on \(n\) points has distortion \(O(\sqrt{nD_0(n)})\). The reduction uses cheap-edge contraction at dyadic scales, an elementary constant-distortion truncation of \(L_1\) diversities by random cut partitions, and nonnegative aggregation over scales. In conjunction with the near-square-root unweighted upper bound, it improves the linear general upper bound recorded in Bryant and Tupper's open problem. The exact worst-case order is not determined.
+\end{abstract}
+
+\section{Setting}
+A finite diversity \(\delta\) on a finite set \(X\) is a nonnegative function on subsets, vanishing exactly on empty sets and singletons, which is monotone and satisfies intersecting subadditivity:
+\[
+ \delta(A\cup B)\le\delta(A)+\delta(B)\qquad(A\cap B\ne\varnothing).
+\]
+For every \(U\subseteq X\) the cut diversity \(\chi_U(A)\) equals one if \(A\) meets both \(U\) and \(X\setminus U\), and zero otherwise. A finite \(L_1\) diversity is precisely a nonnegative combination of cut diversities \cite{BT14}. An embedding with distortion \(D\) can be normalized to have pulled-back diversity \(\tau\) satisfying \(\delta\le\tau\le D\delta\).
+
+For a connected weighted hypergraph \(H=(X,\mathcal E,w)\) with positive weights, its Steiner diversity \(\delta_H(A)\) for \(|A|\ge2\) is the minimum total edge weight of a connected family of hyperedges whose union contains \(A\), and is zero for smaller sets. A connected family is one whose hyperedge intersection graph is connected. Every finite diversity has this representation: use all subsets of cardinality at least two as hyperedges, with weights \(\delta(e)\). Subadditivity gives \(\delta(A)\le\delta_H(A)\), and the edge \(A\) gives the other inequality.
+
+Bryant--Tupper \cite{BT17} asked for the worst possible distortion of finite diversities, recording a universal \(O(n)\) upper bound. Kaminski \cite{K} again records this bound without a tight order. The separate metric-only conjecture and query-model computational lower bounds \cite{JS} do not constrain the present construction, which uses the full hypergraph. Our companion \cite{S} establishes an explicit \(\Omega(\sqrt n)\) general lower bound, a universal \(O(\sqrt{n\log(n+1)})\) upper bound for unweighted hypergraphs, and a sharp-order linear information obstruction for metric-only embeddings. We now extend the upper-bound mechanism to arbitrary edge weights.
+
+\section{Truncation of cut diversities}
+\begin{lemma}
+For every finite \(L_1\) (pseudo-)diversity \(\sigma\) and positive \(K\), there is an \(L_1\) (pseudo-)diversity \(T_K(\sigma)\) satisfying
+\[
+ \min(K,\sigma(A))\le T_K(\sigma)(A)
+ \le c\min(K,\sigma(A)),\qquad
+ c=\frac{2}{1-e^{-1}}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(\sigma=\sum_U a_U\chi_U\) with all \(a_U\ge0\). Select each split independently with probability \(1-\exp(-a_U/K)\), and partition \(X\) by the resulting side-signatures. For every nonempty \(A\), the probability that \(A\) meets more than one partition block is \(1-\exp(-\sigma(A)/K)\): it meets just one block exactly when no selected split crosses it.
+
+Now independently label the partition blocks by fair binary labels. The resulting binary split crosses \(A\), conditional on \(A\) meeting at least two blocks, with probability between \(1/2\) and one (if \(j\ge2\) blocks are met, the probability is \(1-2^{1-j}\)). Consequently the expected cut diversity, multiplied by \(2K/(1-e^{-1})\), is an \(L_1\) diversity between
+\[
+ \frac{K}{1-e^{-1}}\big(1-e^{-\sigma(A)/K}\big)
+ \quad\text{and}\quad
+ \frac{2K}{1-e^{-1}}\big(1-e^{-\sigma(A)/K}\big).
+\]
+The stated result follows from
+\((1-e^{-1})\min(1,x)\le1-e^{-x}\le\min(1,x)\) for \(x\ge0\). Empty sets and singletons have value zero. All expected cut combinations are finite because the input ground set is finite.
+\end{proof}
+
+\section{Unweighted-to-weighted reduction}
+\begin{theorem}
+Suppose every unweighted connected hypergraph Steiner diversity on at most \(n\) vertices has an \(L_1\) embedding of distortion at most \(D_0\), where \(1\le D_0\le n\). Then every weighted connected hypergraph Steiner diversity on \(n\) vertices has an \(L_1\) embedding of distortion at most
+\[
+ \frac{64}{1-e^{-1}}\sqrt{n D_0}.
+\]
+\end{theorem}
+\begin{proof}
+Fix parameters \(K,B\ge1\) with \(KB=n\). For each dyadic scale \(t=2^j\), \(j\in\mathbb Z\), contract all connected components of the cheap hyperedges of weight at most \(t/B\), including isolated singleton components, and write \(\pi_t\) for the resulting quotient map. Project the middle edges, those with \(t/B<w(e)\le t\), onto the quotient, giving them unit cost and discarding singleton images. This middle hypergraph may have several connected components.
+
+For \(A\subset X\), define \(d_t(A)\) to be its quotient terminal set's middle-hypergraph Steiner cost; if the set meets more than one middle connected component the cost is infinity. A quotient terminal singleton (or empty set) has cost zero. Put
+\[
+ \Delta_t(A)=\min(K,d_t(A)).
+\]
+We construct an \(L_1\) pseudodiversity \(\tau_t\) with
+\[
+ \Delta_t(A)\le\tau_t(A)\le cK
+\]
+and with better upper bounds on cheap and middle edges.
+
+In each connected component \(C\) of the middle hypergraph let \(\sigma_C\) be an \(L_1\) embedding of its Steiner diversity \(\delta_C\), normalized by \(\delta_C\le\sigma_C\le D_0\delta_C\). On singleton components use zero. Extend the coordinate map for \(C\) to the whole quotient by sending every point outside \(C\) to the image of any fixed point of \(C\). Sum these extended diversities. On a set contained in one component this sum is exactly the local embedding's value, since every other coordinate is constant. To this sum add \(K\) times a discrete \(L_1\) diversity on the component indices, pulled back to quotient vertices, chosen to dominate the indicator that at least two distinct indices occur. For instance, twice the expected cut under independent fair binary labels does this. This extra term is zero on sets within one component and at least \(K\) on sets crossing between components. Denote the resulting \(L_1\) pseudodiversity by \(\sigma_t\). Then \(\min(K,\sigma_t)\), pulled back by \(\pi_t\), dominates \(\Delta_t\). Apply the truncation lemma and pull back:
+\[
+ \tau_t(A)=T_K(\sigma_t)(\pi_t A).
+\]
+It is at most \(cK\) everywhere. For an original hyperedge \(e\), it is zero if \(w(e)\le t/B\), since its image is a singleton, and at most \(cD_0\) if \(t/B<w(e)\le t\), since its image is a middle edge of cost at most one. These assertions also include projected singleton images.
+
+Define the global \(L_1\) pseudodiversity by the nonnegative series
+\[
+ \tau(A)=\sum_{t=2^j,\ j\in\mathbb Z} t\,\tau_t(A).
+\]
+The terms vanish for \(t\ge B\max_e w(e)\), when all edges have been contracted into one component. The geometric sum at small scales converges since every \(\tau_t\le cK\). Thus \(\tau(X)\) is finite, and summing the nonnegative coefficients for the finitely many distinct splits of \(X\) realizes \(\tau\) as an \(L_1\) pseudodiversity.
+
+For an original hyperedge of weight \(w>0\), the contribution from \(t<w\) is at most \(2cKw\), from \(w\le t<Bw\) at most \(2cBD_0w\), and from larger \(t\) is zero. Therefore
+\[
+ \tau(e)\le2c(K+BD_0)w(e).
+\]
+For arbitrary \(A\), use a minimum connected covering family of original hyperedges and the intersecting subadditivity of the cut combination \(\tau\) to obtain
+\[
+ \tau(A)\le2c(K+BD_0)\delta_H(A).
+\]
+
+For the reverse bound take a nontrivial \(A\) and put \(d=\delta_H(A)>0\). Choose a dyadic \(t\) with
+\[
+ \frac{d}{8K}\le t\le\frac{d}{4K}.
+\]
+We claim \(d_t(A)\ge K\), allowing infinity. Otherwise a connected family of fewer than \(K\) middle edges covers the quotient terminals (or the terminals have a single quotient image, and no middle edges are needed). Choose one original middle edge for each member of the covering family, costing at most \(Kt\). For each cheap component visited by these edges or by the terminals, add a spanning connected family of cheap hyperedges. A cheap component on \(m\) original vertices has such a family with at most \(m-1\) edges: start from one vertex and repeatedly take an edge intersecting the reached vertices and adding at least one new vertex. Since visited components are disjoint, the total number of cheap edges added is at most \(n\); their weight is at most \(nt/B\). Their addition makes the original middle-edge family connected and covers all original terminals. In the single-quotient-terminal case, its cheap component alone supplies the cover. Thus
+\[
+ \delta_H(A)\le Kt+nt/B=2Kt\le d/2,
+\]
+a contradiction. It follows that \(\Delta_t(A)=K\), and
+\[
+ \tau(A)\ge t\,\tau_t(A)\ge tK\ge d/8.
+\]
+Thus \(8\tau\) is an \(L_1\) diversity dominating \(\delta_H\), of distortion at most \(16c(K+BD_0)\). Taking \(K=\sqrt{nD_0}\) and \(B=\sqrt{n/D_0}\) gives the asserted constant. These parameters are real; there is no need to round the cap \(K\).
+\end{proof}
+
+\section{Universal consequence}
+\begin{corollary}
+Every finite diversity on \(n\ge2\) points admits an \(L_1\) embedding with distortion
+\[
+ \boxed{O\!\left(n^{3/4}\big(\log(n+1)\big)^{1/4}\right).}
+\]
+\end{corollary}
+\begin{proof}
+Use the unweighted upper bound from \cite{S}, taking \(D_0=\min\{n,C\sqrt{n\log(n+1)}\}\) uniformly over ground sets of size at most \(n\); the linear alternative is the known metric-only embedding of Wu recorded in \cite{BT17}. Apply the reduction to the complete weighted hypergraph representing the given diversity. The upper bound follows.
+\end{proof}
+
+In particular the worst-case unrestricted distortion \(F(n)\) obeys
+\[
+ \Omega(\sqrt n)\le F(n)\le O(n^{3/4}(\log(n+1))^{1/4}),
+\]
+using the explicit affine-plane lower bound in \cite{S}. The method gives a transfer principle from unweighted to weighted hypergraphs, so improved unweighted upper bounds would improve the general result. The construction is existential, uses the full weighted hypergraph (or full diversity values), and does not assert a polynomial-time algorithm or a logarithmic-dimensional embedding. The exact asymptotic order of \(F(n)\) remains open.
+
+\begin{thebibliography}{9}
+\bibitem{BT14} D. Bryant and P. Tupper, Diversities and the geometry of hypergraphs, \emph{Discrete Math. Theor. Comput. Sci.} 16 (2014), 1--20. \url{https://arxiv.org/abs/1312.5408}.
+\bibitem{BT17} D. Bryant and P. Tupper, Open problem statement: Minimal distortion embeddings of diversities in \(\ell_1\), arXiv:1712.01960 (2017). \url{https://arxiv.org/abs/1712.01960}.
+\bibitem{JS} A. D. Jozefiak and F. B. Shepherd, Diversity embeddings and the hypergraph sparsest cut, arXiv:2303.04199. \url{https://arxiv.org/abs/2303.04199}.
+\bibitem{K} C. Kaminski, Diversity embeddings of hypergraphs, minors, and blocks, arXiv:2612.43115v1. \url{https://arxiv.org/abs/2612.43115}.
+\bibitem{S} B. Stone, Square-root lower bounds for diversity embeddings and a linear obstruction to metric-only embeddings, December 30, 2026. \href{https://github.com/blakestone-x/math/tree/b38e7689741d51be577381b3803edd7510a15dd5/Geometry/BryantTupper-Kaminski-DiversityEmbedding-SquareRootLower-UnweightedNearMatchingUpper-MetricOnlyLinearObstruction-20261230}{Immutable manuscript and proofs}.
+\end{thebibliography}
+\end{document}
+

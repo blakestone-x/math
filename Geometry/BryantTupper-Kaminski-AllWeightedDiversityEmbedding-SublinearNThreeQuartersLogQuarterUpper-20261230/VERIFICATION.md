@@ -1,0 +1,10 @@
+# Verification record
+
+## Claim and exact scope
+Every finite diversity on n points has an L1 embedding with distortion O(n^{3/4}(log(n+1))^{1/4}). More generally a uniform unweighted hypergraph Steiner distortion bound D0≤n implies a weighted bound 64 sqrt(nD0)/(1−e^{-1}). This is an existential upper bound; exact worst-case order is not determined. No claim of a metric-only or small-set oracle embedding is made.
+
+Frozen proof version: December 30, 2026 (7818 bytes at audit). Root independent mathematical reconstruction: HARD, cap random partition probabilities, component extension, all dyadic trichotomy and finite cut coefficients, cheap-component connected lift and reverse lower bound. Independent prior specialist reconstruction: HARD, same proof including singleton quotient case, finite weighted complete-hypergraph representation, geometric summation and constants. Both reviewed the frozen proof, not a superficial abstract. Underlying unweighted theorem independently dual audited and published in companion `b38e7689741d51be577381b3803edd7510a15dd5`.
+
+Primary source Bryant–Tupper arXiv1712.01960v1, §1 states general O(n) bound and asks distortion order. Kaminski arXiv2612.43115v1 §1 again records O(n) and unknown sharpness. Jozefiak–Shepherd arXiv2303.04199 query-model lower and rank-specific embeddings are distinct. Prior Bryant–Tupper cut representation and graph FRT/Steiner methods credited. Focused recent and historical searches by author lane found no matching sublinear general upper; independent final registry and own-repository search found no matching general upper on December 30, 2026.
+
+Files: manuscript.tex SHA256 a8f057dd36559ac7791964dce3383e4ac37b8cf810821fd8c740f2e057be62a8; manuscript.pdf SHA256 f4c4eb8e8dc4672f5e3eceaf81e498aaacc6a996d008bc9827531f47124ceda4; README.md SHA256 f08860aa2a5a1777e9234d8d52699efeb176f0ddb4ed17881e2903302d7394a1. Compiled twice, four pages, no TeX warning or overfull box, visual montage reviewed. No Lean formalization claimed.
