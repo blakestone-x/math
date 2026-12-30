@@ -1,0 +1,9 @@
+# Verification
+
+Two independent nonauthor analytic reviewers passed the complete generator-comparison proof, its finite source application, exact strictness and boundary equalities, and the explicit ordinary stochastic-order failure.
+
+The reviews checked the reference process's time-relative exponential representation (shared removal-duration correlations retained), submodularity for fixed removed set, backward equation, conditional marginal intensity bound and compensator argument for adapted processes, finite sampling normalization, endpoint passage to absorption, strict holding-time argument, and exact three-vertex witness. The source's explicit finite mean-final-size question and classical reachability/submodular coverage antecedents are credited.
+
+The retained author checker is a separate exact-rational absorbing-state recursion. It computes final count laws for n=3,...,8, deterministic gathering sizes 3,...,n, p=1/4,1/2,3/4, beta=1/2,1,3, gamma=1, three conditional dependence rules, and every initial count state. The actual run completed 567 mechanism instances, 17,955 state comparisons, 123,039 capped utility comparisons, 9,639 strict mean cases and 8,316 equality cases; all passed. The checker also found a distinct independent-outcome example against ordinary stochastic order (199/1495 versus 3/25). These finite checks corroborate the proof and are not a substitute for it. The root independently executed the retained author checker and reproduced all five counts and the separate independent-outcome witness exactly; this is a replay of the same checker, not a distinct implementation.
+
+No external peer review or peak comparison is asserted.

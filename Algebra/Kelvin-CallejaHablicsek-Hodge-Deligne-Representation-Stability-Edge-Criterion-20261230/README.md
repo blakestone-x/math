@@ -1,0 +1,9 @@
+# Exact top-edge criterion for Hodge–Deligne representation stability
+
+For every nonempty complex quasi-projective variety X of dimension d, the manuscript characterizes the representation stability of E-polynomials of its Cartesian powers in the dimension-filtration sense of Calleja–Hablicsek Definition 6.3. The exact criterion is that both top edges of E(X)/(uv)^d equal one. The same equivalence holds for configurations of fibers of any morphism whose fibers have dimension strictly smaller than d. The proof gives quantitative bounds on the normalized Specht coefficient with tail r: dimension filtration deficit at least r for powers and at least ceil(r/2) for configurations of fibers.
+
+For smooth connected projective X this criterion is equivalent to vanishing all positive-degree holomorphic forms. In particular positive-genus curves and K3 surfaces fail this specific dimension-filtration E-polynomial property. This does not contradict ordinary cohomological-degree representation stability, which employs different bounds. The theorem also gives a necessary condition for actual strong motivic representation stability, not a sufficient condition in the Grothendieck ring.
+
+Source: [Calleja–Hablicsek, arXiv:2612.46531v1](https://arxiv.org/html/2612.46531v1), Theorem A and §5 for motivic fiber transfer/chain expansion, Def6.3 and Theorem6.4 for the E-polynomial realization. Classical symmetric-product Schur formulas are prior, particularly [Maxim–Schürmann 2020](https://doi.org/10.1016/j.aim.2020.107373). The contribution is the exact realized iff, the explicit tail filtration estimates, and the failure obstruction. No first-priority or peer-review claim.
+
+Two independent analytic reconstructions checked the proof; see VERIFICATION.md. No numerical tests or formal certification claimed.

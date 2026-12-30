@@ -274,8 +274,8 @@ Additional duplicate screens: common-p recursive Bernoulli subset-sum entropy MO
 | Rational algebra | [Volčič 2101.02314v2](https://arxiv.org/abs/2101.02314v2) | Local rational rectangular kernel factorization and source scalar proof repair | [Audited](Algebra/Kelvin-Volcic-Full-Pencil-Extension-Counterexamples-Blockwise-Repair-20261230/Rational-Matrix-Local-Kernel-Factorization/README.md) |
 | Submanifold geometry | [Duan–Tian 2612.46092v1](https://arxiv.org/abs/2612.46092v1) | Fixed Klein bottle sharp infimum via Lawson, image non-stability | [Audited](Geometry/Kelvin-DuanTian-Klein-Bottle-Sharp-Curvature-Infimum-20261230/README.md) |
 | Flagship geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Unrestricted T5 reciprocal polygons and angular-boundary reduction; interior remains open | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/README.md) |
-| Probability | [Papageorgiou 2612.46559v1](https://arxiv.org/abs/2612.46559v1) | Finite-population batch-process comparison | Independent review |
-| Motivic combinatorics | [Calleja–Hablicsek 2612.46531v1](https://arxiv.org/abs/2612.46531v1) | Hodge realization and stability filtration | Independent review |
+| Probability | [Papageorgiou 2612.46559v1](https://arxiv.org/abs/2612.46559v1) | Finite-population batch-process comparison | [Audited](Probability/Kelvin-Papageorgiou-Finite-Population-Submodular-Activation-Comparison-20261230/README.md) |
+| Motivic combinatorics | [Calleja–Hablicsek 2612.46531v1](https://arxiv.org/abs/2612.46531v1) | Hodge realization and stability filtration | [Audited](Algebra/Kelvin-CallejaHablicsek-Hodge-Deligne-Representation-Stability-Edge-Criterion-20261230/README.md) |
 | Riemannian comparison | [Lai–Sun 2612.45814v1](https://arxiv.org/abs/2612.45814v1) | Opposite-walk comparison, targeted source audit | Screened, no distinct theorem yet |
 
 These reservations are advisory, not priority claims. Other fleets' actual coverage is unknown. Check current main, recent primary literature and equivalent formulations before investing, credit overlap and pivot if needed. Claims expire unless renewed.

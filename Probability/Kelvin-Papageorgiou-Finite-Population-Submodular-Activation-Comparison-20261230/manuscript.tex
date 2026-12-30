@@ -1,0 +1,103 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,geometry,hyperref}
+\geometry{margin=1in}
+\title{Finite-population comparison of cumulative activation under batch and singleton dynamics}
+\author{Kelvin Research}
+\date{December 30, 2026}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite stochastic activation--removal model on an arbitrary directed network, we show that singleton activation dominates arbitrary adapted batch activation in expected monotone submodular utilities of the cumulative activated set, whenever each vertex's conditional marginal activation intensity is bounded by the singleton reference intensity. The proof combines classical directed reachability representations with a generator comparison. In the finite uniformly sampled gathering model of Papageorgiou, this establishes the proposed all-population expected final-size comparison, including exact strictness and equality cases, and strengthens it to increasing-concave order at every deterministic deadline. Ordinary stochastic dominance of the final size does not hold.
+\end{abstract}
+\section{Finite-state comparison}
+The stochastic model in \cite{P}, Section 7.4 and Appendix E.1, has singleton removals and possibly simultaneous activations. The paper establishes a qualitative expected final-size comparison for its diffusion and an asymptotic comparison for large finite populations, and explicitly leaves open in Section 9 the corresponding comparison in every finite population. Here we resolve that expected-size question for the finite model; our more general result concerns cumulative sets and does not assert a comparison of the maximum number of currently active vertices.
+
+Let \(V\) be a finite vertex set. States \((S,A,R)\) partition \(V\) into susceptible, active and removed vertices, respectively. The reference process is the continuous-time Markov chain in which each \(x\in S\) becomes active at rate
+\[
+ \ell_x(A)=\sum_{y\in A}b_{yx},
+\]
+for fixed finite \(b_{yx}\ge0\), while each \(y\in A\) is removed at rate \(\gamma_y>0\). The competing process has the same removal intensity for each active vertex, but allows nonempty batches \(B\subseteq S\) to activate simultaneously at predictable rates \(k_B(t)\ge0\). These rates may depend on the entire past. Its jump counting processes have absolutely continuous compensators with these rates, and removals and activations do not coincide. Both processes start from the same deterministic state. Let \(E_t=A_t\cup R_t\) be the cumulative set, including initially removed vertices.
+
+A set function \(g:2^V\to\mathbb R\) is monotone submodular when \(g(U)\le g(W)\) for \(U\subseteq W\), and
+\(g(U\cup\{x\})-g(U)\ge g(W\cup\{x\})-g(W)\)
+for \(x\notin W\) and \(U\subseteq W\).
+
+\begin{theorem}
+Suppose that almost surely for almost every time, each susceptible vertex obeys the marginal intensity bound
+\[
+ \sum_{B\ni x} k_B(t)\le \ell_x(A_t)\qquad(x\in S_t).
+\]
+Then for every deterministic \(T\in[0,\infty]\) and every monotone submodular \(g\),
+\[
+ \mathbb E[g(E_T^{\rm batch})]\le \mathbb E[g(E_T^{\rm ref})].
+\]
+In particular the cumulative cardinalities are ordered in increasing-concave order at every deterministic deadline and at absorption. One may subtract the common initially removed count or divide by \(|V|\) in this assertion.
+\end{theorem}
+\begin{proof}
+For the reference chain define \(W_h(R,A)\) to be the expectation of \(g(E_h)\) from the state with removed set \(R\) and active set \(A\), for \(h\ge0\). To see its structural property, fix \(R\) and construct a random directed graph on \(V\setminus R\). For each vertex \(y\) independently sample its exponential duration \(L_y\) of rate \(\gamma_y\); for each ordered distinct pair \(y,x\) independently sample a first-contact delay \(D_{yx}\) of rate \(b_{yx}\), with infinite delay for zero rate. Retain the arc \(y\to x\) of length \(D_{yx}\) exactly when \(D_{yx}<L_y\). Durations and delays are relative to each vertex's activation. The initial active vertices have fresh residual durations and delays, as required by exponential memorylessness.
+
+This is the classical epidemic-percolation / relative-delay representation \cite{KR,KM}; the retained arcs need not be independent, because outgoing arcs share a duration. The exact time of activation is the shortest directed weighted distance from \(A\): tracing the predecessors of an actual activation gives a retained path, while along every retained path each next vertex is activated by its predecessor's contact time or was already activated sooner. Applying these implications inductively proves the assertion for all vertices. In particular, writing \(D_h(y)\) for vertices reachable from \(y\) by a retained path of length at most \(h\), including \(y\),
+\[
+ E_h=R\cup\bigcup_{y\in A} D_h(y).
+\]
+The graph realization is independent of the seed set \(A\). The corresponding live-edge coverage argument for submodularity is classical \cite{KKT}, and shortest-path finite-time reachability also appears in continuous-time influence models \cite{Du}. For any fixed realization, composition of this union with monotone submodular \(g\) remains monotone submodular in the seeds: for \(U\subseteq W\) and any fixed set \(H\), the inequality \(g(U\cup H)-g(U)\ge g(W\cup H)-g(W)\) follows by telescoping diminishing returns over newly added elements, using nonnegative increments. Taking expectations proves that \(W_h(R,A)\) is monotone submodular in \(A\) for fixed \(R\). In particular, for \(B\subseteq S\),
+\[
+ W_h(R,A\cup B)-W_h(R,A)
+ \le\sum_{x\in B}[W_h(R,A\cup\{x\})-W_h(R,A)],
+\]
+and every singleton increment is nonnegative.
+
+Write \(\mathcal L\) for the reference finite matrix generator. Its semigroup yields \(\partial_hW_h=\mathcal L W_h\) and \(W_0(R,A)=g(R\cup A)\). At a state of the batch process, applying its conditional instantaneous generator \(\mathcal L_t^{\rm batch}\) to \(W_h\) gives identical removal terms. The batch activation contribution is at most the sum of singleton increments weighted by the conditional marginal rates, hence at most the reference activation contribution by the hypothesis. Thus
+\[
+ (\partial_t+\mathcal L_t^{\rm batch})W_{T-t}\le0.
+\]
+All state-changing intensities are bounded since the population is finite and the marginal bound controls their sum; moreover at most \(2|V|\) state-changing jumps are possible. The compensator formula therefore makes \(W_{T-t}(R_t,A_t)\) a bounded supermartingale for every finite \(T\). Its expectations at times \(T\) and zero give the claimed inequality. For \(T=\infty\) pass to the limit by bounded convergence, since cumulative sets are increasing and eventually constant. All active vertices are eventually removed almost surely: each active vertex has strictly positive constant removal intensity and never leaves the active state except by removal. The increasing-concave assertion follows because a nondecreasing concave function of cardinality has decreasing successive increments, and is thus monotone submodular.
+\end{proof}
+
+\section{Exact comparison in the finite gathering model}
+Use the exact sampling rule of \cite{P}, Section 7.4 and Appendix E.1, with \(n\ge K\ge2\) vertices, a gathering size \(C\in\{2,\ldots,K\}\), and uniformly selected \(C\)-subsets sampled at total rate \(n\lambda\). At a gathering with \(j\) active vertices, each susceptible attendee activates with conditional probability \(q_j=1-(1-p)^j\), \(0<p<1\), with the source's arbitrary exchangeable dependence rule. Every active vertex is removed at rate \(\gamma>0\). The reference parameter is \(\beta=\lambda p\,\mathbb E[C(C-1)]>0\), as in equation (2) of \cite{P}. Integer state counts below are denoted \(s,i\).
+
+\begin{corollary}
+The matched singleton pair model dominates the finite gathering model in increasing-concave order of cumulative count for every \(n\ge K\) and every deterministic deadline, including infinity. This remains true for predictably adapted gathering mechanisms with the same removal rates and each current \(\lambda p\,\mathbb E[C(C-1)]\le\beta\).
+For a fixed mechanism with \(\mathbb P(C\ge3)>0\), the expected terminal count inequality is strict exactly when \(s,i>0\) and \(s+i\ge3\).
+\end{corollary}
+\begin{proof}
+A given susceptible \(x\) and given active \(y\) occur together in a uniformly selected size-\(c\) subset with probability \(c(c-1)/[n(n-1)]\). Since \(q_j\le pj\), the activation intensity of \(x\), regardless of within-batch dependence, is at most
+\[
+ n\lambda p\,\frac{i\,\mathbb E[C(C-1)]}{n(n-1)}
+ =\frac{\beta i}{n-1}.
+\]
+For \(C=2\), with intensity parameter \(\beta/(2p)\), this is equality, so the theorem applies with \(b_{yx}=\beta/(n-1)\). The same bound holds pointwise for adapted parameters under the stated assumption. The terminal count minus the initially removed count is precisely the number ultimately removed after the common initial state; division by \(n\) yields the source normalization.
+
+For strictness, use terminal reference potential \(W_\infty(R,A)=\mathbb E_{\rm ref}|E_\infty|\). It is harmonic for the reference chain and monotone submodular by the same argument. Every singleton increment is strictly positive, since all directed arcs are absent with positive probability. Every batch of size at least two has strictly smaller continuation increment than the sum of its singleton increments: in the random graph there is positive probability that exactly one directed arc is retained, between two vertices of that batch. On that event the sum exceeds the batch increment by one, and on all other events the difference is nonnegative. Both positive-probability assertions follow from conditional independence of the exponential contact delays given strictly positive durations and all pair rates being positive.
+
+If \(s\ge1,\ i\ge2\), a size \(c\ge3\) of positive probability can include a given susceptible and two active vertices. On this composition \(q_j<pj\), so its marginal activation bound is strict and the generator deficit for \(W_\infty\) is positive. If \(i=1,\ s\ge2\), either a positive-rate multiple activation already gives a strict generator deficit, or all activations are singletons at positive total rate. In the latter case there is positive probability of a first state-changing activation, leaving \(i=2,\ s\ge1\), where the deficit is strict. Positive holding times at each such reached state imply a strictly positive expected integrated deficit. Dynkin's formula, followed by bounded convergence for the terminal potential, proves the strict expectation inequality. If either count is zero the terminal count is deterministic; if \(s=i=1\), the sole possible activation has exactly the matched pair rate and the same removal rate, so the terminal laws coincide. These exhaust the equality cases.
+\end{proof}
+
+\section{Why increasing-concave order is the appropriate conclusion}
+Ordinary stochastic order of the terminal count is false. Take \(n=C=3,\ s=2,\ i=1,\ \beta=1/2,\ \gamma=1\), with the source's shared outcome rule (all susceptible attendees activate together or none do) and any \(p\in(0,1)\). The gathering model activates both susceptibles together at rate \(\beta/2\). Hence its probability of final count three is
+\[
+ \frac{\beta/2}{\gamma+\beta/2}=\frac15.
+\]
+In the pair model the first activation precedes removal with probability \(\beta/(\beta+\gamma)=1/3\). In the resultant state with one susceptible and two active vertices, the probability of eventually activating the last susceptible is
+\[
+ \frac{\beta}{\beta+2\gamma}+
+ \frac{2\gamma}{\beta+2\gamma}\frac{\beta/2}{\beta/2+\gamma}
+ =\frac9{25}.
+\]
+Thus its probability of final count three is \(3/25<1/5\), despite its larger expected final count. The strict upper-tail comparison in this example is compatible with the proven increasing-concave order.
+
+\section{Attribution and limitations}
+The finite-population model, parameter matching, diffusion mean comparison and large-population expected-size comparison are from \cite{P}, building on the mixing-group results of \cite{BN}. Directed reachability and submodularity of random coverage are not new: see \cite{KR,KM,KKT,Du}. Concave coverage utilities also have an established literature \cite{CU}. The contribution is the continuation-value generator comparison for adapted batch jumps with marginal intensity bounds and its exact implication for the finite gathering model. No maximum-current-active-count theorem, real-world calibration, practical intervention recommendation, or external peer-review claim is made.
+\begin{thebibliography}{9}
+\bibitem{P} V. E. Papageorgiou, Stochastic ordering and joint limit theorems for epidemic diffusion models with gatherings, arXiv:2612.46559v1 (2026), \url{https://arxiv.org/abs/2612.46559}.
+\bibitem{BN} F. Ball and P. Neal, An epidemic model with short-lived mixing groups, J. Math. Biol. 85 (2022), 63, \url{https://doi.org/10.1007/s00285-022-01822-3}.
+\bibitem{KR} E. Kenah and J. M. Robins, Network-based analysis of stochastic SIR epidemic models with random and proportionate mixing, J. Theor. Biol. 249 (2007), 706--722, \url{https://doi.org/10.1016/j.jtbi.2007.09.011}.
+\bibitem{KM} E. Kenah and J. C. Miller, Epidemic percolation networks, epidemic outcomes, and interventions, Interdiscip. Perspect. Infect. Dis. (2011), 543520, \url{https://doi.org/10.1155/2011/543520}.
+\bibitem{KKT} D. Kempe, J. Kleinberg and E. Tardos, Maximizing the spread of influence through a social network, Proc. KDD (2003), 137--146.
+\bibitem{Du} N. Du et al., Scalable influence estimation in continuous-time diffusion networks, Advances in Neural Information Processing Systems 26 (2013).
+\bibitem{CU} Submodular maximization of concave utility functions composed with a set-union operator with applications to maximal covering location problems, Math. Program., \url{https://doi.org/10.1007/s10107-022-01884-7}.
+\end{thebibliography}
+\end{document}
