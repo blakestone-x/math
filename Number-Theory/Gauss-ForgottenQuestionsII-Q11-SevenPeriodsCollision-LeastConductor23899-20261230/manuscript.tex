@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\title{Coinciding Gauss periods of degree seven: the least prime conductor}
+\author{Blake Stone}
+\date{December 30, 2026}
+\maketitle
+\begin{abstract}
+We answer the degree-seven case of Question 11 in \emph{Forgotten open questions II} affirmatively. Two periods coincide at prime conductor $23899$ and split prime $95597$. A short exact modular calculation verifies the collision; a finite exact norm scan proves this is the least prime conductor and the only collision prime at that conductor. Further certified scans exclude all degree-five and degree-six collisions at prime conductors up to $500000$. Their general existence and the infinitude question remain unresolved.
+\end{abstract}
+
+\section{The explicit collision}
+The modern question in \cite[Question 11, p.~24]{forgotten}, prompted by Gauss's period calculations, asks for collisions of $e$ distinct periods modulo a prime $p\equiv1\pmod n$, where $n,p$ are odd primes and $3\le e<(n-1)/2$ divides $n-1$. In particular it asks whether this occurs for $e=5,6,7$; its search for degree seven reached $n\le4000$ without a collision.
+
+\begin{theorem}
+For $e=7$, the least prime conductor admitting a collision of Gauss periods at a split prime is $n=23899$. The only such collision prime at this conductor is $p=95597$.
+\end{theorem}
+
+Take
+\[
+n=23899,\quad p=95597=4n+1,\quad e=7,\quad g=2,\quad r=16.
+\]
+Both $n$ and $p$ are prime, verified by trial division through their integer square roots. As $n-1=2\cdot3\cdot7\cdot569$, the four primitive-root tests for $g$ give
+\[
+g^{(n-1)/q}\pmod n =
+\begin{cases}
+23898,&q=2,\\
+5872,&q=3,\\
+21313,&q=7,\\
+7686,&q=569.
+\end{cases}
+\]
+These are all different from $1$. Also $r^n=1\bmod p$ and $r\ne1$, hence $r$ has exact order $n$. The $e$ periods are
+\[
+\eta_k=\sum_{j=0}^{3413} r^{\,g^{7j+k}\bmod n}\pmod p,\qquad 0\le k<7.
+\]
+Direct modular integer arithmetic gives
+\[
+(\eta_0,\ldots,\eta_6)=
+(75296,45060,75296,22746,53452,87065,23472).
+\]
+Thus $\eta_0=\eta_2=75296$, and all other entries are distinct. This explicit witness is checked by the supplied \verb|verify.py|, which requires only integer arithmetic and is independent of the search procedure.
+
+\section{An exact norm test}
+Let $n$ be any prime and $e\mid n-1$. Put $m=(n-1)/e$, choose a primitive root $g$ modulo $n$, and write
+\[
+C_i=\{g^{ej+i}\bmod n:0\le j<m\},\qquad
+\alpha_i=\sum_{x\in C_i}\zeta_n^x.
+\]
+The $\alpha_i$ lie in the fixed subfield $K$ of degree $e$ of $\mathbb Q(\zeta_n)$ and form a $\mathbb Q$-basis of it: a linear relation would give a polynomial of degree at most $n-1$ with zero constant term vanishing at $\zeta_n$. Such a polynomial, if nonzero, must be a constant multiple of $\Phi_n(T)=1+T+\cdots+T^{n-1}$, impossible. Moreover $1=-\sum_i\alpha_i$.
+
+For each $i$ choose $z_i\in C_i$ and let
+\[
+c_{is}=\#\{x\in C_0:z_i-x\in C_s\},\qquad
+M_{is}=c_{is}-m\,\mathbf 1_{\{-1\in C_s\}}.
+\]
+The coefficient of $\zeta_n^{z_i}$ in $\alpha_0\alpha_s$ is $c_{is}$; every exponent in $C_i$ has the same coefficient by scaling with $C_0$. The constant coefficient is $m$ when $-1\in C_s$ and zero otherwise. Substituting $1=-\sum_i\alpha_i$ shows that $M$ is the matrix of multiplication by $\alpha_0$ in the given basis. Every row can be filled by a single pass over $C_0$, since each nonzero $z_i-x$ belongs to precisely one class $C_s$. Thus the full matrix is obtained in $em=n-1$ such operations after tabulating classes.
+
+The automorphism $\zeta_n\mapsto\zeta_n^{g^j}$ shifts all indices by $j$. The norm of $\alpha_0-\alpha_j$ is therefore
+\begin{equation}
+D_j=\det\bigl(M_{is}-M_{i-j,s-j}\bigr)_{0\le i,s<e},
+\end{equation}
+with cyclic indices. These are nonzero integers. Reduction $\zeta_n\mapsto1$ in characteristic $n$ sends every $\alpha_i$ to $m$, and hence $n\mid D_j$.
+
+For a prime $p\equiv1\pmod n$, choose any order-$n$ root $r$ in $\mathbb F_p^\times$ and reduce $\zeta_n\mapsto r$. The integer $D_j=\prod_i(\alpha_i-\alpha_{i+j})$ reduces to $\prod_i(\eta_i-\eta_{i+j})$. Thus $p\mid D_j$ if and only if two of these periods, at gap $j$, coincide. Every unordered pair has one of the gaps $1,\ldots,\lfloor e/2\rfloor$, up to reversal. Since $p>n$, this criterion is unchanged when we replace $|D_j|$ by $|D_j|/n$.
+
+The norm criterion and cyclotomic multiplication belong to classical Gauss-period arithmetic; see in particular Evans \cite[Sec.~3]{evans} for the orbit-norm discriminant factorization and Lehmer--Lehmer \cite[eq.~(2)]{lehmer} for the period multiplication relation. The source itself discusses the equivalent period-index criterion. The present computation uses the smaller orbit norms separately, avoiding the need to factor an entire large period index.
+
+\section{Least conductor and finite exclusion bounds}
+The program \verb|exact_seven.py| implements this norm test for every admissible prime $n\le23899$ at $e=7$. It uses integer arithmetic, exact Bareiss determinants, and trial division for conductor primes and every norm factor. There are $438$ admissible prime conductors, giving $1314$ norms. The maximum value of $|D_j|/n$ encountered is $397279409$. There is exactly one factor congruent to $1$ modulo its conductor:
+\[
+(n,e,p,j,|D_j|/n)=(23899,7,95597,2,229528397).
+\]
+Indeed $229528397=7^4\cdot95597$. Thus the explicit witness has least possible conductor, and its split prime is unique at that conductor. The other two orbit norms divided by the conductor are $140912123$ and $26594047$. Their product with $229528397$ is the ordinary period index $860140136821935736285057$, using the known field discriminant $n^{e-1}$ for this odd-degree subfield.
+
+For the unresolved orders five and six, the same method gives the following finite exclusion theorem.
+\begin{theorem}
+There is no degree-five or degree-six collision at any admissible prime conductor $n\le500000$, for any prime $p\equiv1\pmod n$.
+\end{theorem}
+The companion C++17 program \verb|scan_exact.cpp| uses the same matrix and norm formulas; an ordinary sieve supplies the conductors. Primitive-root tests use every prime divisor of $n-1$. The determinant operations use signed 128-bit arithmetic with checks for multiplication or subtraction overflow and exact division; the positive norm quotients must fit in unsigned 64 bits. Modular multiplication uses unsigned 128-bit arithmetic. Factorization uses Pollard's method and a fast probable-prime test as a filter, but every terminal factor is checked by trial division and their product with multiplicities must reproduce the input. Thus the computations are exact, with no residual probabilistic assumption. All assertions pass:
+\[
+\begin{array}{c|r|r|r}
+e & \text{prime conductors}&\text{norms}&\text{collisions}\\ \hline
+5&10385&20770&0\\
+6&20731&62193&0
+\end{array}
+\]
+The source's earlier finite searches for degrees five and six reached $50000$ and $12000$, respectively. These new finite exclusion bounds do not establish nonexistence without a bound on the conductor. We also do not resolve the infinitude question for either fixed or varying degree.
+
+\section*{Reproduction}
+With assertions enabled, run the direct and exhaustive degree-seven certificates:
+\begin{verbatim}
+python3 verify.py
+python3 exact_seven.py
+\end{verbatim}
+For the larger finite searches:
+\begin{verbatim}
+g++ -O3 -std=c++17 scan_exact.cpp -o scan_exact
+./scan_exact 2 500000 5
+./scan_exact 2 500000 6
+\end{verbatim}
+The exact outputs are supplied.
+
+\begin{thebibliography}{9}
+\bibitem{forgotten} F. Alderliefste (coord.), \emph{Forgotten open questions II: twenty more problems from classical works, al-Battani to Ernst Steinitz}, December 2026, Question 11, pp.~23--24. \url{https://hexagonmath.org/pdf/2612.08091v1}.
+\bibitem{gauss} C. F. Gauss, \emph{Werke}, vol.~II, G\"ottingen, 1876, Analysis residuorum, sections 250--252.
+\bibitem{evans} R. J. Evans, Octic period polynomials, \emph{Proc. Amer. Math. Soc.} 87 (1983), 389--395. \url{https://doi.org/10.1090/S0002-9939-1983-0684624-2}.
+\bibitem{lehmer} D. H. Lehmer and E. Lehmer, The sextic period polynomial, \emph{Pacific J. Math.} 111 (1984), 341--359. \url{https://doi.org/10.2140/pjm.1984.111.341}.
+\end{thebibliography}
+\end{document}
+
