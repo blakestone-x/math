@@ -1,0 +1,6 @@
+# Sharp feedback connection threshold for Restless Temporal Path
+[Paper](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md) · [Upper checker](verify_upper.py) · [Lower checker](verify_lower.py)
+
+Full answer to the first question in Section 6 of [Komusiewicz–Majumdar–Morawietz–Sommer, arXiv:2612.39701v1](https://arxiv.org/abs/2612.39701): polynomial-time solvable for feedback connection number at most one, and NP-complete already at two, for both strict and nonstrict temporal paths. Hardness even with connected simple footprint, maximum degree five, one label per edge, waiting bound one, degree-one terminals, and a supplied pair of feedback connection edges. Upper algorithm uses arbitrary explicit multiple labels and arbitrary waiting bound, with no supplied feedback connection set.
+
+Two-token reverse-route scheduling proves the positive side; an explicit SAT-to-grid binary CSP and three diagonal temporal phases prove the negative side. The previous source acyclic graph algorithm, general hardness and original temporal path definitions are credited. No first general restless-path hardness or claims about static feedback edge, bounded feedback vertex number, or temporal exploration. Both proofs independently internally audited; not full Lean-formalized or external peer-reviewed.

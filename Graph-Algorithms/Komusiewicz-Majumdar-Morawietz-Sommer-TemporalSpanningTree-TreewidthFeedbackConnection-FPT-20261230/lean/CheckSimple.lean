@@ -1,0 +1,10 @@
+import Simple
+
+#print axioms TemporalFeedback.vertices_suffix_sublist
+#print axioms TemporalFeedback.vertices_prefix_sublist
+#print axioms TemporalFeedback.simpleBiAdmissible_subwalk_closed
+#print axioms TemporalFeedback.simpleBiAdmissible_simple_at_endpoints
+#print axioms TemporalFeedback.simple_temporal_bipath_domain_bound
+#print axioms TemporalFeedback.edge_endpoints_in_vertices
+#print axioms TemporalFeedback.simple_marked_tokens_nodup
+#print axioms TemporalFeedback.simple_bipath_bound_auto_tokens
