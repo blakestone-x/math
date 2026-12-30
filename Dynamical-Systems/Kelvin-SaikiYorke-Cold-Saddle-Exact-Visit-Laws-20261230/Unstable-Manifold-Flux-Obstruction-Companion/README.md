@@ -1,0 +1,7 @@
+# Local-flux obstruction to unstable-manifold dimension constancy
+
+Saiki–Yorke Conjecture 3.22 asks for equality of pointwise dimensions along the unstable manifold of a cold saddle in two or more unstable directions. We prove the equality under an additional local transverse-density condition, with an exact occupation coefficient. We also exhibit a full-support, finite locally invariant measure for a linear saddle satisfying the exact anisotropic flux asymptotic G at the equilibrium, whose pointwise dimension is larger by an arbitrary prescribed amount on an open subset of the unstable manifold.
+
+**Important scope:** the local example is not demonstrated to be a globally realized chaotic physical measure. It is an obstruction to a proof based on local flux G alone, not a disproof of the full source conjecture. The source itself recognizes the mismatch of entry scales; this companion quantifies the mismatch with an exact construction.
+
+Source [Saiki–Yorke, arXiv:2612.47162v1](https://arxiv.org/abs/2612.47162v1), Theorem 3.21 and Conjecture 3.22. Two independent analytic audits passed; external review pending. This is a companion to the separate exact residence-law result on the same source, not an additional source discovery.

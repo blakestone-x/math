@@ -1,0 +1,10 @@
+# Verification
+Status: independently audited prose theorem; no formal Lean claim, no external acceptance.
+
+Root independent audit: PASS, including exact source G, weak active-face support, singular flux weak convergence, independent exponential competing exits, uniform moment bound, exact coordinate-ball passive-coordinate squeeze, null radial levels and beta coefficient.
+
+Independent referee: FULL PASS; clarified retention of baseline Assumption P (non-atomic invariant physical measure), C² linearization, source's null unstable/stable manifold and flux identities. Reconstructed all exact cube and ball formulas and weak-measure arguments, including tail bound for all small radii, null tie and zero-coordinate sets, radial boundary and duration-level continuity, and no spurious post-exit linear continuation. Neither audit asserts an arbitrary-coordinate ball law, generic prevalence, multiple active rates or the unresolved unstable-manifold conjecture.
+
+Source arXiv:2612.47162v1, Assumptions 2.1 P, 2.2 L, 3.9 A, 3.10 G, Eqs. 26–29 and 33, Lemmas 3.6–3.7, Theorem 5.3, Prop. 5.7 and §10.1. K=1 exact cube result credited. Source's companion Letter is cited as in preparation in ref. [60]; exact-title web search found no publicly available copy. Older escape-rate/chaotic saddle literature including Tél–Lai (2008) is adjacent, not identical. Exact source-ID and author overlap check on canonical repository main 49207b8bf457fe4eaef0260cbe6725b5c58eda47 returned no matches; inspected actual changed paths since latest prior revision. Rolling 90-day and older semantic searches found no equivalent exact K>=2 result or coordinate-ball beta law. Priority remains provisional.
+
+All arguments are analytic. No numerical diagnostics are claimed or needed. The separate local-flux obstruction to a possible proof of Conjecture 3.22 is not included in this package. Build the standalone manuscript using standard pdflatex and amsmath/amsthm/amssymb/hyperref/geometry; actual compilation record to be provided by publication coordinator.

@@ -1,0 +1,37 @@
+const weights=[[[0,1,17],1],[[0,3,16,17],1],[[0,3,22,23],1],[[0,10,23],1],[[0,17],-1],[[0,23],-1],[[1,2,19,20],1],[[1,12,19,20],1],[[1,17],-1],[[1,19,20],-1],[[2],1],[[2,6,16,17],1],[[2,6,22,23],1],[[2,16],-1],[[2,16,18],1],[[2,18],-1],[[2,19],-1],[[2,19,21],1],[[2,21],-1],[[2,22],-1],[[2,22,24],1],[[2,24],-1],[[3],1],[[3,7,19,20],1],[[3,16],-1],[[3,16,18],1],[[3,18],-1],[[3,19],-1],[[3,19,21],1],[[3,21],-1],[[3,22],-1],[[3,22,24],1],[[3,24],-1],[[6,9,17],1],[[6,12,23],1],[[6,17],-1],[[6,23],-1],[[7,10,19,20],1],[[7,19,20],-1],[[9,17],-1],[[10,19,20],-1],[[10,23],-1],[[12,19,20],-1],[[12,23],-1],[[17],1],[[19,20],1],[[23],1]], expected=[[1,7,10,19],[2,6,22,23],[6,9,16,17],[6,12,22,23],[1,12,19,20],[2,6,10,12],[3,7,19,20],[1,2,3,7],[3,16,17,18],[0,3,22,23],[2,22,23,24],[3,19,20,21],[2,16,17,18],[7,10,19,20],[3,7,10,20],[1,2,6,9],[0,6,16,18],[1,7,19,21],[2,3,7,10],[0,2,3,10],[1,2,7,10],[0,3,16,18],[1,6,9,16],[1,2,10,12],[1,2,19,21],[2,6,16,18],[3,22,23,24],[1,10,12,19],[2,19,20,21],[2,6,12,23],[0,6,22,24],[0,1,16,17],[0,1,6,16],[0,1,2,3],[0,3,10,23],[0,1,2,6],[0,1,3,17],[2,6,22,24],[0,6,10,22],[0,10,22,23],[2,6,16,17],[0,3,16,17],[3,7,19,21],[1,2,19,20],[0,3,22,24],[1,2,12,20],[0,2,6,10],[6,10,12,22],[2,6,9,17]];
+const assert=(x,m)=>{if(!x)throw Error(m)};
+const Q=["1249","1269","1569","1589","1489","1458","1457","4578","1256","0125","0256","0123","1234","1347"].map(s=>[...s].map(Number));
+const maps=[[0,1,2,3,4,5,6,7,8,9],[0,10,2,3,4,11,6,7,8,12],[9,13,8,5,7,14,4,1,3,15],[9,16,6,5,0,17,2,1,3,18],[12,19,8,11,7,20,4,10,3,21],[12,22,6,11,0,23,2,10,3,24]];
+const bit=i=>1<<i, mask=a=>a.reduce((p,x)=>p|bit(x),0);
+const pc=m=>{let n=0;for(;m;m&=m-1)n++;return n};
+const subsets=m=>{let a=[];for(let d=m;;d=(d-1)&m){a.push(d);if(!d)return a}};
+const close=F=>new Set([...F].flatMap(subsets));
+const equal=(A,B)=>A.size===B.size&&[...A].every(x=>B.has(x));
+const boundary=F=>{let h=new Map();for(let f of F)for(let z of subsets(f))if(pc(z)===3)h.set(z,(h.get(z)||0)+1);assert([...h.values()].every(x=>x===1||x===2),"triangle incidence");return new Set([...h].filter(([_,x])=>x===1).map(([x,_])=>x))};
+const link=(F,z)=>new Set([...F].filter(x=>(x&z)===z).map(x=>x^z));
+const checkLink=(F,u,v)=>equal(new Set([...link(F,u)].filter(x=>link(F,v).has(x))),link(F,u|v));
+const contract=(F,u,v)=>new Set([...F].map(x=>x&v?(x^v)|u:x));
+const cap=(T,B)=>new Set([...T,...[...B].map(x=>x|bit(25))]);
+let T=new Set(maps.flatMap(p=>Q.map(q=>mask(q.map(x=>p[x])))));
+const history=[[1,5],[10,11],[2,4],[13,14],[8,15],[8,13],[1,8]];
+let results=[];
+for(let [a,b] of history){let u=bit(a),v=bit(b),F=close(T),B=boundary(T),L=close(B),S=close(cap(T,B));
+ assert(L.has(u|v),"boundary edge");
+ assert(checkLink(F,u,v)&&checkLink(L,u,v)&&checkLink(S,u,v),"link condition");
+ let Tf=contract(T,u,v),Tprime=new Set([...Tf].filter(x=>pc(x)===4)),Fp=close(Tprime),Bp=boundary(Tprime),Sp=close(cap(Tprime,Bp));
+ assert(equal(Fp,contract(F,u,v)),"all faces");
+ assert(equal(close(Bp),contract(L,u,v)),"boundary image");
+ assert(equal(Sp,contract(S,u,v)),"capped sphere image");
+ assert(equal(Fp,new Set([...Sp].filter(x=>!(x&bit(25))))),"antistar");
+ T=Tprime;results.push([a,b,T.size,Bp.size]);
+}
+assert(equal(T,new Set(expected.map(mask))),"expected facets");
+let F=close(T),f=Array(5).fill(0);for(let x of F)f[pc(x)]++;
+assert(f.join()==="1,18,82,114,49","f-vector");
+let w=new Map(weights.map(([a,c])=>[mask(a),c]));
+assert(w.size===47&&[...w].every(([k,c])=>F.has(k)&&Math.abs(c)===1),"weights valid");
+let total=[...w.values()].reduce((a,b)=>a+b,0);assert(total===-1,"negative total");
+let hist={},tests=0;
+for(let t of T)for(let r of subsets(t)){let s=0;for(let [x,c] of w){if((x&t)===x&&(r&x)===r)s+=c;tests++}assert(s>=0,"negative interval");hist[s]=(hist[s]||0)+1}
+assert(hist[0]===616&&hist[1]===164&&hist[2]===4,"histogram");
+console.log(JSON.stringify({results,f,weights:w.size,total,intervals:784,hist,tests}));
