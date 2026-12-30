@@ -1,0 +1,37 @@
+import Full
+
+#print axioms BinaryStrength.patternOnes_double
+#print axioms BinaryStrength.allPatterns
+#print axioms BinaryStrength.balancedCanonical
+#print axioms BinaryStrength.mixed_uniqueOutside
+#print axioms BinaryStrength.mixedExists
+#print axioms BinaryStrength.arbitraryGroundConstruction
+#print axioms BinaryStrength.pairOK_cells
+#print axioms BinaryStrength.swapSizes
+#print axioms BinaryStrength.separatingSwap
+#print axioms BinaryStrength.cell_mem
+#print axioms BinaryStrength.cells_card_iff
+#print axioms BinaryStrength.pairExtension_iff
+#print axioms BinaryStrength.jointFullSupport
+#print axioms BinaryStrength.prepend_col_zero
+#print axioms BinaryStrength.bit_col
+#print axioms BinaryStrength.fullSupport_compl
+#print axioms BinaryStrength.pairOK_compl
+#print axioms BinaryStrength.preserves_pair
+#print axioms BinaryStrength.noBalancedRetraction
+#print axioms BinaryStrength.bit_compl
+#print axioms BinaryStrength.col_orientation_invariance
+#print axioms BinaryStrength.part_eq_iff
+#print axioms BinaryStrength.edge_any_orientation
+#print axioms BinaryStrength.col_bitset
+#print axioms BinaryStrength.noQuotientRetraction
+#print axioms BinaryStrength.fixedBit_double
+#print axioms BinaryStrength.supportValid
+#print axioms BinaryStrength.supportDistinctAnchor
+#print axioms BinaryStrength.supportDistinctCols
+#print axioms BinaryStrength.edgeActualVertices
+#print axioms BinaryStrength.boundaryEquality
+#print axioms BinaryStrength.noActualRetraction
+#print axioms BinaryStrength.actualRetractionBoundary
+#print axioms BinaryStrength.balancedLiteral
+#print axioms BinaryStrength.exactStrengthBoundary
