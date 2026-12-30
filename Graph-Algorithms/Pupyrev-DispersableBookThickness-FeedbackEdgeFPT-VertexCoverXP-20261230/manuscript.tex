@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dbt}{\operatorname{dbt}}
+\newcommand{\fen}{\operatorname{fen}}
+\title{Dispersable book thickness parameterized by feedback-edge number}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A dispersable book layout partitions the edges into noncrossing matchings on a common vertex order. We establish fixed-parameter tractability of computing the minimum number of pages, parameterized by the feedback-edge number alone. The reduction uses a matching-preserving subdivision operation and a three-color routing construction that simultaneously shortens degree-two paths inside each gap of a fixed base order. The resulting reduced instance has size \((f+2)^{O(f+1)}\), where \(f\) is the feedback-edge number. We also establish XP membership for the vertex-cover parameterization.
+\end{abstract}
+
+\section{Introduction}
+Let \(G\) be a finite simple graph. A dispersable book layout on \(k\) pages consists of a total order of \(V(G)\) and a partition of \(E(G)\) into \(k\) matchings, with no two edges of the same matching alternating in the order. Empty pages are allowed. The least such \(k\), denoted \(\dbt(G)\), is at least \(\Delta(G)\), the maximum degree. Pupyrev's list of open problems in linear graph layouts \cite{pupyrev} asks, among other questions, whether deciding \(\dbt(G)\le k\) or \(\dbt(G)=\Delta(G)\) is fixed-parameter tractable by the feedback-edge number, vertex-cover number, or the sum of the page bound and treewidth. The first parameterization is settled here.
+
+An antecedent is the feedback-edge algorithm for ordinary book thickness of Ganian, Mueller, Ordyniak, Paesani and Rychlicki \cite{ganian}, Section 6. We adapt its bounded skeleton, gap shortening, and threshold reduction. Ordinary same-page subdivision does not preserve matchings, and ordinary gap routing does not constrain the colors on consecutive path edges. We replace these two operations and give a quadratic simultaneous routing bound per gap. Earlier work on dispersable layouts includes \cite{alam}, while \cite{bhore} concerns ordinary book embedding.
+
+\begin{theorem}\label{main}
+Dispersable Book Thickness is fixed-parameter tractable with respect to the feedback-edge number \(f=\fen(G)\), for arbitrary input page bound \(k\). An equivalent reduced instance per nontrivial connected component has at most \((f+2)^{O(f+1)}\) vertices and edges. A witnessing layout can be recovered within fixed-parameter time. Consequently computing \(\dbt(G)\) and deciding whether \(\dbt(G)=\Delta(G)\) are fixed-parameter tractable by \(f\).
+\end{theorem}
+
+\section{The bounded skeleton}
+Reject if \(k<\Delta(G)\). Graph components are independent: restricting a layout gives one for each component, and concatenating component layouts using common page labels produces a valid layout. For \(k=0\) and \(k=1\) the remaining cases are trivial. If \(k=2\), each remaining component is a path, an even cycle, an odd cycle, or an isolate. In their natural order, paths and even cycles can be assigned two alternating pages; odd cycles cannot be assigned two matching pages. The wrap-around edge in an even cycle crosses no independent edge. We henceforth take \(k\ge3\).
+
+Repeatedly delete vertices of current degree at most one. For the reverse operation, a deleted isolated vertex can be inserted anywhere. Insert a deleted leaf immediately next to its remaining neighbor on the spine, using a page not currently occupied by an edge at the neighbor. There is such a page because the original maximum degree is at most \(k\) and an edge is being restored. A consecutive edge crosses no independent edge and respects the matching condition. Thus leaf removal preserves the decision answer.
+
+Consider a nonempty component of the core, with minimum degree two and feedback-edge number \(f_0\ge1\). Let \(T\) be a spanning tree and \(F\) its complement, so \(|F|=f_0\). Let \(B\) consist of the endpoints of \(F\) and the branching vertices of \(T\), namely those of tree degree at least three. Every tree leaf is an endpoint of \(F\); in a tree the number of branching vertices is at most the number of leaves. Consequently
+\[
+|B|\le 4f_0.
+\]
+All vertices outside \(B\) have degree two in both the tree and the core. The tree obtained by suppressing these vertices has vertex set \(B\); its edges comprise at most \(4f_0-1\) internally disjoint paths in \(T\) between vertices of \(B\).
+
+Let the \emph{base} \(H\) have vertex set \(B\) and edges \(F\) and all length-one paths of this decomposition. The other paths form a collection \(\mathcal P\) of paths of length at least two, with pairwise disjoint interiors disjoint from the base and endpoints in the base. All internal vertices have degree two in the entire graph. We will continue to use these properties when some paths have been absorbed into the base. The base need not be connected.
+
+\section{Matching-preserving subdivision}
+\begin{lemma}\label{expand}
+Suppose \(k\ge3\) and a base and a collection of paths as above admit a dispersable layout on \(k\) pages. Increasing the length of any path by one preserves this property.
+\end{lemma}
+\begin{proof}
+Choose an edge \(uv\) of the path with \(u\) an internal vertex. Let its page be \(a\) and the other edge at \(u\) have page \(b\ne a\). Insert a fresh vertex \(w\) immediately beside \(u\) in the spine, and replace \(uv\) by \(uw,wv\). Put \(wv\) on page \(a\) and put the consecutive edge \(uw\) on a page distinct from \(a,b\). The latter edge crosses no independent edge and has free endpoints on its page. On page \(a\), the old endpoint \(u\) is replaced by \(w\) without altering the relative order of the other endpoints; matching and nonalternation are preserved. Subdividing any edge gives the same abstract longer path. 
+\end{proof}
+
+\section{Simultaneous shortening}
+Fix the order induced on a base \(H\). A \emph{region} is one of the \(|V(H)|+1\) gaps before, between or after its vertices.
+
+\begin{lemma}\label{shorten}
+Suppose a base and \(r\ge1\) paths as above admit a dispersable layout with \(k\ge3\) pages. They also admit such a layout after replacing the paths by internally disjoint paths with the same endpoints, each of length between two and
+\[
+L(H,r)=1+10r^2(|V(H)|+1).
+\]
+\end{lemma}
+
+\begin{proof}
+We first modify one region \(J\). In each path visiting \(J\), retain the first and last vertex in \(J\) in traversal order along the path. If distinct, delete the subpath between them, retaining its two endpoints but deleting all its edges and internal vertices (possibly outside \(J\)). Do this simultaneously. At most \(2r\) old vertices remain inside \(J\), each of retained degree at most two, and every retained edge incident to such a vertex has its other endpoint outside \(J\). In particular, each distinct pair of retained endpoints can be joined by a new path wholly inside \(J\); single visits require no new path. All these pairs are disjoint and their members have one retained incident edge.
+
+We construct the new segments by a sweep of the old vertices in increasing spine order. Orient each pair from its earlier to its later spine endpoint; the paths are undirected, so the orientation is just for routing. An active strand is one whose earlier endpoint has been processed and whose later endpoint has not. Each active strand ends at a fresh tip in a block within the current gap between old vertices. The tips in a block have a common incoming page \(A\); there are at most \(r\) active strands. Initially there are none.
+
+A \emph{clean transition} inside an empty gap creates a new block of fresh tips in the reverse strand order, joining corresponding vertices on a common page distinct from \(A\). The edges form a noncrossing matching, and the common incoming page changes to the chosen page.
+
+A \emph{distinguished reorder} moves a designated strand to the last position of a block. If necessary, create a fresh block in reversed order except move that strand to the first position. Join corresponding tips, placing the single designated edge on page \(B\ne A\) and all others on a page \(C\notin\{A,B\}\). All non-designated edges are nested, and no other edge uses page \(B\). Then reverse the entire new block in a further fresh block, using page \(A\) for all continuation edges. This gives a noncrossing matching, leaves the common incoming page equal to \(A\), and makes the designated strand last.
+
+At the next old vertex \(x\), choose a page \(p\) not used on any retained edge at \(x\). One exists because \(k\ge3\) and the retained degree is at most two. If the current common incoming page is \(p\), make one clean transition before \(x\) to another page. If \(x\) is the later endpoint of a pair, move its active strand to last by the distinguished reorder, if needed. These operations ensure the incoming page at the current tips differs from \(p\).
+
+Now make a fresh block after \(x\), with the continuing strands in reversed old order (omitting any strand ending at \(x\)). If a strand starts at \(x\), put its new tip first in this block. Join corresponding tips of continuing strands, join the last old tip to \(x\) if a strand ends, or join \(x\) to the first new tip if a strand starts. Use page \(p\) for all these edges. No two pairs share \(x\), so at most one endpoint action occurs. Continuing edges are nested. The edge of an ending strand is nested inside every continuing edge because its old tip was last; the same holds for a starting strand because its new tip is first. Thus the event edges form a noncrossing matching. The page is available at \(x\), and differs from the incoming page at old tips. New tips have incoming page \(p\).
+
+When no strand is active, clean transitions and reorderings are skipped; a start creates one tip and its edge, a neutral event does nothing. An end may leave the successor block empty. After the last old vertex, all strands have ended.
+
+The construction preserves every retained page constraint. Edges made by clean transitions or reorderings have no old vertex in their spine interval. The only old vertex in an event interval is \(x\), whose retained edges avoid page \(p\). A retained edge with both ends outside the region cannot alternate with a new edge wholly inside the region. New edges from nonconsecutive steps have disjoint position ranges, while consecutive steps may overlap at their shared tip block but use disjoint palettes: clean transitions change the common page; reorderings use two distinct pages excluding the incoming and restored page; events avoid the incoming page. This prevents both crossings and shared endpoints on the same page. The two retained endpoints of each pair are joined once by a simple path of distinct fresh vertices.
+
+There are at most \(2r\) old vertices and at most four new blocks per event: one clean transition, two reorder blocks, and one event block. Each contains at most \(r\) tips. Thus the new region contains at most
+\[
+2r+8r^2\le10r^2
+\]
+internal path vertices in total. Outside this region there were only deletions and no insertions. Each replacement path still has an internal vertex: every modified path retains its two internal subpath endpoints, and the other paths are unchanged.
+
+Run this operation on each of the \(|V(H)|+1\) regions. Later operations may delete earlier vertices but do not insert vertices outside their own region. The paths always remain internally disjoint with their prescribed base endpoints. Hence at completion every region has at most \(10r^2\) internal vertices in all, which gives the claimed bound on every path length.
+\end{proof}
+
+\section{Reduction and algorithm}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let \(H\) and \(\mathcal P\) be a bounded skeleton from Section 2 and put \(r=|\mathcal P|\). If \(r=0\), stop. If a residual path has length at most \(L(H,r)\), absorb one such path into the base, reduce \(r\) by one and repeat. If every residual path has length greater than \(L(H,r)\), replace each by one of exactly that length and stop.
+
+In the last case, a layout of the original graph gives, by Lemma~\ref{shorten}, a layout with all residual paths of length at most \(L(H,r)\); by Lemma~\ref{expand} they can then be extended to that length. Conversely a layout of the reduced graph extends to the original lengths by the expansion lemma. Thus capping is equivalent. Absorption only changes the designated base and never the graph.
+
+Initially \(|V(H)|\le4f_0\), \(r\le4f_0-1\). Each absorption increases \(|V(H)|+1\) by a factor at most \(1+10r^2\). There are at most \(4f_0\) absorptions, giving a bound
+\[
+|V(H)|+1\le (4f_0+1)(1+160f_0^2)^{4f_0}.
+\]
+The final capped paths add at most a further factor \(1+10r^3\) to this bound. The number of edges is at most the square of the vertex count. Hence both counts are \((f_0+2)^{O(f_0+1)}\). All reductions are polynomial time to compute; thresholds can be saturated above \(n+1\), and capping never increases the size of the graph. The resulting graph is simple because every replaced path has fresh internal vertices and length at least two.
+
+Enumerate all spine orders and page assignments of the reduced graph, with the page bound capped at its edge count. This is fixed-parameter time in \(f\), including ordinary input overhead. Recover a layout for the original graph by path expansion and reversing leaf deletions; concatenate layouts across components. The minimum page count is obtained by binary search between zero and \(|E(G)|\), since unused pages are allowed. Testing at \(k=\Delta(G)\) decides equality with the degree bound. This establishes all claims.
+\end{proof}
+
+
+\section{An XP algorithm by vertex-cover number}
+A separate, weaker result concerns the vertex-cover parameterization in Pupyrev's list. It gives a polynomial-time algorithm for each fixed cover size but does not resolve fixed-parameter tractability.
+
+\begin{theorem}\label{vc}
+Dispersable Book Thickness, with arbitrary page bound, admits an exact algorithm in time \((n+2)^{2^{O(t\log(t+2))}}\), up to polynomial input encoding overhead, where \(t\) is the vertex-cover number of the input graph. A layout can be recovered. The same bound applies with a prescribed spine order.
+\end{theorem}
+\begin{proof}
+Obtain a cover \(C\) of size \(t\), for example by enumerating subsets of increasing size; the time is absorbed in the claimed bound. Outside \(C\) the vertices are independent, classified by their neighborhoods \(U\subseteq C\). Isolated vertices may be omitted. If \(k\ge |E|\) the instance is positive, so assume \(k\le tn\). Guess the spine order of \(C\). The outside vertices will be emitted in sequence across its \(t+1\) gaps.
+
+A page has at most \(t\) edges since it is a matching and every edge meets \(C\). Its \emph{state} records its edges within \(C\), together with the ordered list of previously emitted outside endpoints of page edges, each represented by its gap and its unique incident cover vertex on that page. All recorded cover endpoints must be distinct. There are at most \(D=2^{O(t\log(t+2))}\) such states: an internal matching can be described by a partner or no partner for each cover vertex, and the list has at most \(t\) entries with \(t(t+1)\) possibilities per entry.
+
+For a new outside vertex in gap \(j\), testing whether its edge to \(c\in C\) fits a page uses only this state. Check that \(c\) is unused, and test alternation against every stored edge. The new outside endpoint is later than every emitted one; the gap labels determine the relative order of all outside endpoints with all cover vertices. Thus the test is exact, and a valid insertion appends \((j,c)\) to the list.
+
+The global state consists of the current gap index, the number of vertices of each neighborhood type remaining, and the number \(X_s\) of pages in each page state \(s\). Initialize by enumerating page multiplicities containing no emitted endpoints and whose internal matchings partition the edges within \(C\), exactly once each, with no same-page crossings. Counts sum to \(k\); empty pages are permitted. The cover order is already known, so internal matching legality is direct.
+
+Either advance to the next gap, or choose a type \(U\) with positive remaining count and emit one vertex of that type. For every \(c\in U\), choose a page state admitting the edge to \(c\). These choices must refer to different page tokens: for each state \(s\), at most \(X_s\) edges can choose it. Consume the chosen page tokens simultaneously and create their individually updated states; decrease the remaining count of type \(U\). No single page gains two edges at the new vertex. Accept once all outside vertices have been emitted. Every valid layout gives precisely such a sequence. Conversely, maintain actual page labels distributed among the state classes, and for each transition choose distinct labels from the indicated classes. Their stored histories suffice for the exact local tests. Use any remaining actual vertex of the emitted type and put it next in the current gap. This constructs a layout, with every edge assigned once and all matching and crossing constraints enforced.
+
+There are at most
+\[
+(t+1)(n+1)^{2^t}(k+1)^D
+\]
+global states, each with at most \(1+2^tD^t\) candidate transitions, plus polynomial work to check a transition. The reachability search terminates because each action advances a gap or emits a vertex. Initial state enumeration and \(t!\) cover-order guesses fit the bound. Predecessors allow witness recovery. A prescribed spine order simply fixes the cover order, the emitted types and gap advances. Edgeless graphs are trivial, and minimum page count or equality to maximum degree is obtained as in Theorem~\ref{main}.
+\end{proof}
+
+\section{Conclusion}
+The feedback-edge parameterization for dispersable book thickness therefore admits the same qualitative tractability as ordinary book thickness, through a different matching-preserving local routing argument. The vertex-cover parameterization admits an XP algorithm; fixed-parameter tractability by vertex cover or by treewidth plus the page bound remains open here.
+
+\paragraph{Acknowledgment.} OpenAI AI assistance was used for mathematical exploration, proof development and independent checking.\begin{thebibliography}{9}\raggedright
+\bibitem{pupyrev} S. Pupyrev. Open Problems in Linear Graph Layouts. Updated July 21, 2026, section Complexity and Recognition. \url{https://spupyrev.github.io/layoutproblems.html}.
+\bibitem{ganian} R. Ganian, H. Mueller, S. Ordyniak, G. Paesani, M. Rychlicki. A Tight Subexponential-time Algorithm for Two-Page Book Embedding. ICALP 2024, LIPIcs, article 68; extended version arXiv:2404.14087v1, Section 6. DOI:10.4230/LIPIcs.ICALP.2024.68.
+\bibitem{alam} J. M. Alam, M. A. Bekos, V. Dujmovi\'c, M. Gronemann, M. Kaufmann, S. Pupyrev. On Dispersable Book Embeddings. Theoretical Computer Science 861 (2021), 1--22. DOI:10.1016/j.tcs.2021.01.035.
+\bibitem{bhore} S. Bhore, R. Ganian, F. Montecchiani, M. N\"ollenburg. Parameterized Algorithms for Book Embedding Problems. Journal of Graph Algorithms and Applications 24(4) (2020), 603--620. arXiv:1908.08911.
+\end{thebibliography}
+\end{document}

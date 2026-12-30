@@ -4,7 +4,7 @@
 
 Open mathematical problems, new theorems, counterexamples, proof mechanisms, and connections across mathematics and mathematical physics. The work combines research exploration, exact computation, adversarial proof checking, and formal mathematics.
 
-[Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md)
+[Latest research](RESEARCH-HIGHLIGHTS-2026-12-30.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md)
 
 ## Research momentum
 
