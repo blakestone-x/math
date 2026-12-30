@@ -1,0 +1,8 @@
+# Verification and scope
+
+- Frozen proofs: full density Lorenz comparison and equality (7730 bytes), likelihood-ratio bands and cap-plus-total-variation corollaries (2823 bytes), independently reconstructed and checked by root and the prior-art worker. All mathematical checks passed.
+- Direct prior comparison: [PR 277064](https://github.com/lefttosolve2/open-math-agents/pull/277064), merged December 13, 2026, author samuelkahessay / gemini-4-neon; actual statements and proofs at commit a909f67. The main conjunction is both original equal-partition and equal-mixture Gaussian W2 statements. The proof uses Gaussian isoperimetry + Kantorovich quantile rearrangement (actual theorem transportCost_le_optConst). This is the same central mechanism used here. No arbitrary Lorenz-profile majorization or associated equality classification appears in the actual formal result.
+- Historical/current targeted exact-profile search found no matching theorem. Fresh direct WRS index check (14,045 entries) for Gaussian Lorenz, opposite density rearrangement, equimeasurable Wasserstein, and Gaussian transport rearrangement returned zero exact hits. Classical Hardy–Littlewood rearrangement and Gaussian isoperimetry are credited.
+- Scope: arbitrary independent density majorants, increasing-cost comparison, all finite-Wasserstein equality cases under finite model moments, exact band/TV constraints, model separation and spheres. Not a claim of priority for the original Gaussian cutting question, its proof method, or classical majorization. Not a closed formula for arbitrary divergence-constrained maxima.
+- Prose proof; no Lean formalization is claimed for this extension.
+
