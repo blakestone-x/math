@@ -23,3 +23,5 @@ See manuscript.tex, VERIFICATION.md, and the two exact diagnostic scripts.
 ## Complete resolution of Romero's almost-regularity conjecture
 
 [Final cubic-floor band and full conjecture corollary](Final-Cubic-Floor-Complete-Conjecture/README.md). Together with the sparse, even-floor and higher odd-floor companions, this proves every sufficiently-near-one pointwise optimum in every feasible connected simple class is almost regular and consequently every uniform optimum is almost regular. Three independent nonauthor analytical reviews passed the last band. This does not assert uniform-optimum existence, identify every optimum, or imply external peer review.
+
+[Near Zero Nonexistence Floor Three Capacity](Near-Zero-Nonexistence-Floor-Three-Capacity/README.md): Uniform-optimum nonexistence via spanning-tree high-failure exponent and leaf capacity; floor-three n≥7 and much broader stated moderate density ranges. This complements the full near-one necessity theorem.

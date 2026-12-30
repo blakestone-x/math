@@ -10,3 +10,5 @@ This is partial progress on the explicit unresolved parallel-component case in Â
 - VERIFICATION.md: verification and priority scope.
 
 The unrestricted composite-index question is not claimed resolved. No external peer review or formal proof-assistant verification is asserted.
+
+[Squarefree Indices Coprime Six](Squarefree-Indices-Coprime-Six/README.md): Every squarefree index coprime to six, with full absolute irreducibility; dual analytic and exact modular checks.

@@ -1,0 +1,9 @@
+# Two-colour quadratic distances over prime fields with a single logarithmic loss
+
+For any odd prime, any nondegenerate binary form, and two independent sets of at least W≥p points each, the number of nonzero mixed quadratic distances is bounded below by an absolute constant times min(p,W/log(2W)). The only excluded case at W=p is both sets on the same affine isotropic line.
+
+Combining this with the [simultaneous two-colour Witt extraction theorem](https://github.com/blakestone-x/math/tree/d90a39bc3007133f253090ccf9b20b3026d2ee50/Finite-Geometry/Kelvin-Pham-Shen-Xue-Simultaneous-Two-Colour-Witt-Extraction-20261230) yields the dimension-independent lower bound min(p,(n/p^(m−1))/log(2+n/p^(m−1))) for the smaller colour size n≥Cp^m, both Witt types. Thus a logarithmic multiplier over p^m suffices for a positive proportion of p.
+
+The new mechanism is a union of crossed reflected isometry-line families, with only crossed isotropic fibre products required. [Pham–Shen–Tran–Xue, arXiv:2610.01795v3 (December 21, 2026)](https://arxiv.org/html/2610.01795v3) already proves the corresponding **one-colour** estimate and the heavy-fibre mixed energy lemma, and supplies the incidence and isometry tools. The source grid construction already rules out a uniform positive proportion at fixed multiples of p^m. [Ham–Tran v3](https://arxiv.org/abs/2607.05926v3) provides the earlier standard-form two-set p^(m+1/3) threshold. No claim for arbitrary fields, odd dimensions, unrestricted imbalanced product sizes, or optimal logarithmic loss.
+
+See manuscript.tex (compile twice with pdflatex) and VERIFICATION.md. The exact JavaScript checker tests the crossed-line mechanics on small fields, not the asymptotic theorem.

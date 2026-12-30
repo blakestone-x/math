@@ -10,3 +10,4 @@ One dense Gδ class of compact metric spaces has **trivial Wasserstein isometry 
 
 Compile with pdflatex manuscript.tex twice.
 
+[Unrestricted Competing Order Endpoint Relative Order](Unrestricted-Competing-Order-Endpoint-Relative-Order/README.md): The competing order is automatically bounded; exact infinite-order GH endpoint and two-point relative-order law. No universal unbounded-source stability.

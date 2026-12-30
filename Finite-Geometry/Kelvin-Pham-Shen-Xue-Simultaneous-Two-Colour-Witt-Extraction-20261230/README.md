@@ -6,3 +6,4 @@ This extends the one-colour extraction of [Pham–Shen–Xue](https://arxiv.org/
 
 No unconditional new logarithmic-distance bound is asserted in this packet, no unrestricted product-size conjecture, and no disjoint-colour injection. The standalone analytic proof is in manuscript.tex. Build with pdflatex twice.
 
+[Prime Field Two Colour Single Logarithm](Prime-Field-Two-Colour-Single-Logarithm/README.md): Mixed two-colour single logarithm over prime fields, both planar forms and dimension-free even-dimensional lift; exact latest one-colour prior credited.
