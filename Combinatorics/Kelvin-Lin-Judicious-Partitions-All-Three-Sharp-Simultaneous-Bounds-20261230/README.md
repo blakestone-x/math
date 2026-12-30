@@ -13,3 +13,5 @@ The key refinement selects one of two positive low-degree vertices of a largest 
 - **Review:** `VERIFICATION.md` records three independent analytic audits and exact diagnostic counts.
 
 The individual constants are already sharp in the source; no new individual constant, partition uniqueness, formalization, or external peer-review claim is made.
+
+**Algorithmic follow-on:** [Deterministic polynomial-time construction of all three sharp guarantees](Deterministic-Polynomial-Algorithm/README.md), without globally optimizing Max-Cut. Independent analytic audits; no empirical runtime claim.

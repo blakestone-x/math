@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A deterministic polynomial-time construction for all three sharp judicious partition bounds}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The simultaneous three-bound existence theorem for judicious partitions can be made constructive without a maximum-cut oracle. We replace global optimization with a balanced-color conditional-expectation initializer and descent in an integer potential over changes involving at most three vertices. The resulting local optimality supplies the tight-boundary lemma used in the existence proof. We also make its biased bipartition, independent-set and recursive repair dependencies deterministic. This yields a polynomial-time construction attaining all three exact bounds, not an algorithm for globally optimal cuts.
+\end{abstract}
+\section{Statement}
+For a finite simple graph \(G\) with \(n\) vertices and \(m\) edges, and a partition into \(k\ge2\) labeled parts (possibly empty), put \(M=\max_i e(V_i)\), \(S=\sum_i e(V_i)\), and \(\Phi_k=kM+S\). Write
+\[
+ T_x=x(x+1)/2,\quad h(m)=\sqrt{2m+1/4}-1/2,\quad
+ f_k(m)=T_{h(m)/k},\qquad
+ g_k(m)=m/k-(k-1)h(m)/(2k).
+\]
+Set \(\gamma_k=((k-2)^2-\mathbf1_{\{k\text{ odd}\}})/(8k)\), and \(b_k(m)=0\) when \(h(m)\le\lfloor(k-1)/2\rfloor\), and \(b_k(m)=g_k(m)+\gamma_k\) otherwise.
+\begin{theorem}
+There is a deterministic algorithm, polynomial in \(n,m,k\), producing one partition with
+\[
+ M\le f_k(m),\qquad S\le b_k(m),\qquad \Phi_k\le2m/k.
+\]
+For \(k\le n\) the algorithm is polynomial in the usual binary input size, and if desired all parts are nonempty. For \(k>n\) independent singleton parts and implicit empty labels give a succinct output in polynomial time.
+\end{theorem}
+The existence statement was proved in the preceding manuscript \cite{exist}, answering Lin's final question \cite{lin}, Section 5.2. This companion uses that proof and Lin's source lemmas as established inputs, and proves that all their required choices can be implemented without exponential search. Bollob\'as--Scott's sharp bipartition and biased bottleneck inequalities \cite{bs} are prior; their polynomial bipartition approach is not a new contribution here.
+
+\section{Initialization and bounded local descent}
+The edgeless case is immediate. Compute a degeneracy ordering. A subgraph of minimum degree \(d\) has at least \(d+1\) vertices and \(T_d\) edges, hence \(d\le\lfloor h(m)\rfloor\). Greedy reverse coloring gives a proper coloring with at most \(N=\lfloor h(m)\rfloor+1\) labels. Pad with empty labels. If \(N\le k\), return independent parts. Otherwise group the labels into \(k\) prescribed balanced slots. Let \(J_{N,k}\) be the sum of \(\binom{s}{2}\) over their sizes \(s\) and \(Q=\binom N2\). Uniform random assignment has expected internal-edge count \(mJ_{N,k}/Q\).
+
+Assign the labels one at a time by conditional expectation. If the remaining slot counts are \(r_1,\ldots,r_k\) with total \(R\), the same-group probability of two distinct unassigned labels is \(\sum_i r_i(r_i-1)/(R(R-1))\); for one assigned label in slot \(i\) it is \(r_i/R\); for two assigned labels it is \(0\) or \(1\). These cases never require a zero denominator. Multiply probabilities by the corresponding interlabel edge counts. The law of total expectation guarantees a choice with no increased conditional expectation; break ties deterministically.
+
+Lin's Lemma 2.1 gives \(mJ_{N,k}/Q\le b_k(m)\), using its ratio proof with \(N-1\le h(m)\). Padding to exactly \(N\) labels does not change that argument. Also \(J_{N,k}/Q\le1/k\): writing \(N=k\ell+r\) with \(0\le r<k\), this reduces to \(r(k-r)\le N(k-1)\). We retain the more precise bound \(S\le mJ_{N,k}/Q\), needed for the triangular case of Lin's Lemma 4.3.
+
+Repeatedly examine every reassignment of at most three distinct vertices to arbitrary parts. Accept the first one decreasing the integer potential
+\[
+ {\cal P}=(m^2+1)S+\sum_i e(V_i)^2.
+\]
+As \(0\le\sum_i e(V_i)^2\le m^2\), an accepted move cannot increase \(S\); every strict decrease in \(S\) decreases the potential. The initial potential is at most \((m^2+1)m+m^2\), so the descent terminates after \(O((m+1)^3)\) acceptances. The terminal partition retains both initialization bounds. For each vertex \(v\in V_i\), \(d_{V_j}(v)\ge d_{V_i}(v)\) for every \(j\ne i\): otherwise a one-vertex move decreases \(S\). The aggregate inequality \(d_{V\setminus A}(v)\ge(k-1)d_A(v)\) is retained when a part \(A\) is shrunk.
+
+\begin{lemma}[Local tight-boundary lemma]
+Let \(A\) be a largest internal-edge part of the terminal partition and \(B\) another part. If \(e(A,B)=2e(A)\), then the nonisolated support of \(G[A]\) is a clique.
+\end{lemma}
+\begin{proof}
+Put \(a=e(A)-e(B)\ge0\). Tightness and vertexwise inequalities imply \(d_A(v)=d_B(v)\) for \(v\in A\). A vertex of positive internal degree \(d<a\) could move into \(B\) without changing \(S\), decreasing the square sum by \(2d(a-d)\), a contradiction. Thus all positive internal degrees are at least \(a\).
+
+Suppose positive-degree vertices \(x,y\in A\) are nonadjacent. For \(w\in B\), define \(\beta(w)=d_A(w)-d_B(w)\ge0\), with sum \(2a\). Swapping \(x\) with \(w\in N_B(x)\) changes \(S\) by \(\beta(w)-2\), and likewise for \(y\). Hence \(\beta(w)\ge2\) on \(N_B(x)\cup N_B(y)\). Each of these two neighborhoods has size at least \(a\) and positive size. Their union has size at most \(a\), forcing identical neighborhoods of size \(a>0\) and slack \(2\) at every common neighbor. Move \(x\) to \(B\) (neutral in \(S\)), then swap \(y\) with a common neighbor \(w\). Since \(x,y\) are nonadjacent, the relevant degrees of \(y\) are unchanged, while the reverse slack of \(w\) drops by \(2\). The swap decreases \(S\) by \(2\). This composition is one reassignment of three distinct vertices, so contradicts terminality. The intermediate move need not itself be accepted.
+\end{proof}
+This replaces precisely the global lexicographic-max-cut hypothesis of Lin's Lemma 2.5. Two-vertex stability alone is not our premise.
+
+\section{Constructive source dependencies}
+\paragraph{Weighted independent sets.}
+In Lin's Lemma 2.2 write \(u=h(w)\) for the internal edge count \(w\) of the graph in question. When no positive degree exceeds \(u\), the source chooses vertices occurring first in their closed neighborhoods in a uniform random ordering. This selection is independent and the expected sum of positive degrees is the source's prescribed bound, with its strict inequality outside clique support. Construct the ordering by conditional expectations: if a closed-neighborhood vertex has already appeared, the indicator is determined by the first such vertex; otherwise its probability is the reciprocal of the remaining closed-neighborhood size. Choose the next vertex maximizing the rational expected degree sum. When high-degree vertices exist, use the source's low-degree induced graph, greedily color it by the above degeneracy bound, and choose its heaviest color class weighted by original degrees. Remove isolated vertices. The source's numerical inequalities depend only on the coloring bound and remain unchanged. Prefixes and inclusion-minimal subsets reaching an integer degree-sum threshold can now be obtained by scanning and deleting dispensable vertices.
+
+\paragraph{Biased bottleneck theorem.}
+Here is a constructive version of Bollob\'as--Scott's Theorems 2--3 for the required \(p=1/k\), \(q=1-p\). Their capacities are \(p^2m+C\) and \(q^2m+C\), where \(C=pq h(m)/2\). Start with any bipartition and descend by individual moves in the integer potential \(k(q e(A)+p e(B))\) until no improvement. There are at most \(km\) accepted moves. At terminality \(d_B(v)\ge(q/p)d_A(v)\) on \(A\), and the reverse inequality with exchanged \(p,q\) on \(B\). At most one side exceeds its capacity: if \(w=e(A)=p^2m+\alpha\) with \(\alpha>C\), summing the inequality gives \(e(A,B)\ge2qw/p\), hence \(e(B)-q^2m\le-(2-p)\alpha/p<0\).
+
+If a donor side exceeds capacity, keep that donor, exchanging names and \(p,q\) initially if necessary. Move a vertex of minimum positive internal degree \(\delta\le h(w)\) to the receiving side. The local degree inequality on every retained donor vertex persists. The old cross-edge count is at least
+\[
+ (q/p)(2w-\delta)+d_B(v),
+\]
+so the new receiver count \(e(B')=e(B)+d_B(v)\) satisfies
+\[
+ e(B')-q^2m\le (q/p)\delta-((2-p)/p)\alpha
+ \le F(\alpha),
+ \quad F(\alpha)=(q/p)h(p^2m+\alpha)-((2-p)/p)\alpha .
+\]
+Since \(h'\le2\), \(F'(\alpha)\le-1\). At \(C\), \(p^2m+C=T_{p h(m)}\), so \(F(C)=C\). Thus every over-capacity donor move puts the receiver under capacity, and the donor's count decreases. Repeat if still over. At most \(n\) moves suffice. This proves the biased capacities without a global optimization oracle.
+
+Recursively split the residual side with \(k-1\) parts. For \(t=h(m)/k\), the two capacities equal \(T_t,T_{(k-1)t}\). Monotonicity of \(h\) shows that the final bottleneck remains at most \(T_t=f_k(m)\). The recursion uses one residual graph, stopping at one part.
+
+For the exact joint base \(k=2\), start instead from the balanced initializer with \(S\le b_2(m)=m/2-h(m)/4\), then use individual \(S\)-descent. The same biased argument with \(p=q=1/2\) yields \(M\le f_2(m)\) while retaining the total bound: every move from the retained donor has external degree at least internal degree, so \(S\) does not increase. This constructs Bollob\'as--Scott's Theorem 1 partition.
+
+\paragraph{One-edge range.}
+Use the bottleneck routine when \(f_k(m)<2\); if it gives \(M=0\) all three bounds follow. Otherwise repeatedly repair the forbidden configurations in Lin's Lemma 2.3. Two one-edge parts with at most three crossing edges have a union with at most five edges; enumerate the bipartitions of its at most ten nonisolated vertices. The joint bipartition bound just proved ensures one with total at most one, hence maximum at most one. One one-edge part and one zero-edge part with at most one crossing edge have a bipartite union (at most two edges), so split into independent parts. Two zero-edge parts with no crossing edges can be merged while splitting a one-edge part into two independent sets. All operations preserve \(k\) parts and \(M\le1\), and each decreases \(S\) by at least one. If no one-edge part remains, finish; otherwise terminal boundary counts are precisely those of Lin's Lemma 2.3, which proves the other two bounds. At most \(m\) repairs are needed.
+
+\section{Closing the two inductive constructions}
+Lin's two-bound induction (Section 3) can now use the balanced initializer followed by bounded local descent instead of a lexicographically minimal maximum cut. The capacity-met case is immediate. In its deletion case, the required minimum positive degree removals, predecessor of the threshold, independent prefix or single clique vertex, and exceptional two-clique-vertex removal are determined by finite scans. In the one-edge excess case, compute the source's inclusion-minimal independent set reaching the degree-sum threshold by deleting dispensable vertices. Test that set and each one-vertex omission against the stated repair inequalities. If none passes, Lin's Section 3.3, equation (3.5), forces a tight boundary and contradicts the clique conclusion; the local tight-boundary lemma above is exactly the required substitute. No recursive branches are tried in these tests. Once a valid retained part is chosen, recurse on its complement with \(k-1\) parts. All numerical estimates in the source use the same retained aggregate boundary and sharp total bound, so yield its Theorem 1.1 constructively.
+
+Now apply the pinned three-bound induction \cite{exist}. The \(k\le6\) and rounding regimes call the constructive two-bound routine, followed by Lin's Lemma 4.2; the one-edge range uses the preceding repairs. In the remaining regime initialize and descend as above. In Case I of \cite{exist}, the largest count meets capacity but the weighted bound fails. Lin's Lemma 4.3 excludes triangular largest count using precisely \(S\le m/k\) and the retained \(S\le mJ_{N,k}/Q\); these bounds do not need global maximality. The local tight-boundary lemma gives strict integer slack across every other part. Scan for two distinct positive-degree vertices of degree at most \(t=h(m)/k\), guaranteed by the two-vertex lemma in \cite{exist}, and choose the one with smaller slack. Its deletion retains at least half of the aggregate integer slack. In Case II, the largest count exceeds capacity. Shrink the part to the source predecessor by minimum positive-degree removals, then select the independent prefix or clique exception as above. The estimates of Sections 3--5 of \cite{exist} depend only on the boundary and slack conditions we have proved, not on any globally optimal cut. They show that the chosen retained part plus any recursively valid partition of its complement satisfies all three bounds. In particular the inductive child is chosen once. This completes the constructive proof.
+
+\section{Runtime and scope}
+For \(k\le n\), there are \(O(n^3 k^3)\) bounded reassignments to test in each scan and \(O((m+1)^3)\) accepted descent moves. A scan candidate's potential is computed directly in \(O(n+m+k)\) arithmetic operations. All other per-level work is polynomial: greedy ordering and label assignment, rational conditional expectations for independent sets, degree scans and polynomially many explicit repair tests, or constant-size enumeration. Each recursive routine follows at most one residual graph; each chain has at most \(k\) levels, with at most a final call from the three-bound routine to the two-bound routine, or from either to the bottleneck routine. Thus, for example, the dominant local-descent part uses
+\[
+ O\!\left(k(m+1)^3 n^3 k^3(n+m+k)\right)
+\]
+elementary integer operations, with the remaining per-level routines polynomial. Conditional expectations have polynomial bit complexity: common denominators in the permutation construction have at most \(O(n\log n)\) bits even using products of all neighborhood sizes, and label assignments use denominators at most \(N(N-1)\). Numerical thresholds require rational comparisons or comparisons with a single quadratic irrational \(h(w)\) for integer \(w\); these are exact by sign checks and squaring. Integer degrees and potentials have polynomial bit length. No floating-point tolerance or oracle is needed. If \(k\le n\) and nonempty parts are required, fill empty ones by splitting other parts; no bound increases.
+
+This is a constructive companion to an existing existence theorem and does not give a globally optimal maximum cut, a new sharp constant, or a new solution count for Lin's question. We do not claim an implementation benchmark or a formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{exist} Stone Mathematical Research, All three sharp judicious partition bounds can be attained simultaneously, December 30, 2026. \href{https://github.com/blakestone-x/math/blob/7152455c7a53a49b0c5e8c447be221e3279682d8/Combinatorics/Kelvin-Lin-Judicious-Partitions-All-Three-Sharp-Simultaneous-Bounds-20261230/manuscript.tex}{Pinned proof, commit 7152455c7a53}.
+\bibitem{lin} Y. Lin, Sharp simultaneous and weighted bounds for judicious partitions of graphs, \href{https://arxiv.org/abs/2612.46745}{arXiv:2612.46745v1}, 2026.
+\bibitem{bs} B. Bollob\'as and A. D. Scott, Exact bounds for judicious partitions of graphs, Combinatorica 19 (1999), 473--486, \href{https://doi.org/10.1007/s004939970002}{doi:10.1007/s004939970002}.
+\bibitem{bs02} B. Bollob\'as and A. D. Scott, Problems and results on judicious partitions, Random Structures Algorithms 21 (2002), 414--430, \href{https://doi.org/10.1002/rsa.10062}{doi:10.1002/rsa.10062}.
+\end{thebibliography}
+\end{document}
