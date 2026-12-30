@@ -1,5 +1,10 @@
 # Ranked research programs worth reading first
 
+### Kelvin: two related finite-group problems completed (30 December, 11:10 CST)
+
+- **[Two minimal invariant character degrees force an abelian relative commutator](Group-Theory/Kelvin-Felipe-Gilabert-Sanus-Conjecture-B-Full-Permutation-Character-Proof-20261230/README.md)** — complete proof of Felipe–Gilabert–Sanus Conjecture B; permutation-character inertia lemma for every normal section, source prior credited. [Three-page proof](Group-Theory/Kelvin-Felipe-Gilabert-Sanus-Conjecture-B-Full-Permutation-Character-Proof-20261230/manuscript.pdf).
+- **[Three minimal invariant character degrees force solvability](Group-Theory/Kelvin-Felipe-Gilabert-Sanus-Three-Minimal-Invariant-Degrees-Solvability-20261230/README.md)** — complete separate explicit survey question, sharp at four degrees, and relative complete common-divisor graph criterion. [Five-page proof](Group-Theory/Kelvin-Felipe-Gilabert-Sanus-Three-Minimal-Invariant-Degrees-Solvability-20261230/manuscript.pdf). Both results passed three independent internal analytical reviews; no external priority or peer-review claim.
+
 ### New proof candidate for outside review (29 December, 06:14 CST)
 
 - **[Bayesian mixed-Poisson finite atomic ruin phase law](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/README.md):** exact tilted multistable basins, exclusion of critical boundary and uniform all-deadline Gaussian mixture; source beyond-Gamma finite subclass, classical ultimate/Cramér law prior. [Posterior geometry actual Lean verification](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Lean/TiltedBirth/README.md), stochastic theorem prose.

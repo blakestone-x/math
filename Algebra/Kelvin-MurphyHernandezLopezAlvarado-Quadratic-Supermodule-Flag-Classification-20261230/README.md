@@ -11,3 +11,5 @@ An explicit application is R=C[x1,x2,x3,x4], f=Σx_i²−1. Both spectra R and R
 **Verification.** Analytic review of the classification, categorical strengthening and Hopf obstruction was completed independently twice. The infinite-family argument was separately independently checked. No numerical experiment is required. See VERIFICATION.md.
 
 Build the manuscript with `pdflatex manuscript.tex` (twice for references) in a standard LaTeX distribution.
+
+**Higher cyclic semilocal companion:** [all-cardinal common-support classification, rank-one differing-support labels and rank-two obstruction](Multicyclic-Semilocal-Common-Support-Rank-Classification/README.md).
