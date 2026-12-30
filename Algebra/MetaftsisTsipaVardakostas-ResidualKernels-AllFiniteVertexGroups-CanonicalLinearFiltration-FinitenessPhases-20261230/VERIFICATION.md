@@ -1,0 +1,3 @@
+# Proof and source audit
+
+Independent root and geometry cold proof checks agree on the compatible finite p-central filtration, Wilkes chief-series criterion, exact primary quotient and finite-core test, and finite-index free-group homology and finiteness phases. Metaftsis–Tsipa–Vardakostas arXiv:2612.03949v1 abelian-source kernel, Wilkes, Aschenbrenner–Friedl, Baumslag–Roseblade, and Bridson–Howie–Miller–Short precedents explicitly credited. Root standalone LaTeX compiled twice, all seven pages inspected. Algorithmic scope is explicit finite multiplication tables, not arbitrary succinct presentations.

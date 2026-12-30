@@ -1,0 +1,29 @@
+import IsotropicEntropy
+
+#print axioms MaclaurinEntropy.Weighted.tilt_prob
+#print axioms MaclaurinEntropy.Weighted.tilt_support
+#print axioms MaclaurinEntropy.Weighted.mean_positive
+#print axioms MaclaurinEntropy.Weighted.Gibbs_identity
+#print axioms MaclaurinEntropy.Weighted.Gibbs_upper
+#print axioms MaclaurinEntropy.Weighted.Gibbs_eq_iff
+#print axioms MaclaurinEntropy.Weighted.Gibbs_attained
+#print axioms MaclaurinEntropy.Weighted.density_mul
+#print axioms MaclaurinEntropy.Weighted.density_mean
+#print axioms MaclaurinEntropy.Weighted.density_tilt
+#print axioms MaclaurinEntropy.Weighted.density_elog
+#print axioms MaclaurinEntropy.Weighted.product_elog
+#print axioms MaclaurinEntropy.Weighted.pair_entropy_contraction
+#print axioms MaclaurinEntropy.Weighted.trace_identity
+#print axioms MaclaurinEntropy.Weighted.energy_identity
+#print axioms MaclaurinEntropy.Weighted.energy_lower
+#print axioms MaclaurinEntropy.Weighted.dot_square_le_one
+#print axioms MaclaurinEntropy.Weighted.isotropic_dot_square
+#print axioms MaclaurinEntropy.Weighted.pairRef_nonneg
+#print axioms MaclaurinEntropy.Weighted.pairRef_marginal
+#print axioms MaclaurinEntropy.Weighted.pairRef_prob
+#print axioms MaclaurinEntropy.Weighted.pairRef_support
+#print axioms MaclaurinEntropy.Weighted.pairRef_moment
+#print axioms MaclaurinEntropy.Weighted.pairRef_negative_association
+#print axioms MaclaurinEntropy.Weighted.isotropic_pair_entropy
+#print axioms MaclaurinEntropy.Weighted.weighted_Finner_log
+#print axioms MaclaurinEntropy.Weighted.weighted_Finner_log_eq

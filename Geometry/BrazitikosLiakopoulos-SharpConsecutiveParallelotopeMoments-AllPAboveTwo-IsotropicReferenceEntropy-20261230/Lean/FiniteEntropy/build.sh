@@ -16,7 +16,7 @@ done
 BUILD="$(mktemp -d)"
 trap 'rm -rf "$BUILD"' EXIT
 export LEAN_PATH="$BUILD:$MATHLIB_LIB$DEPS"
-for spec in 'MaclaurinEntropy CheckMaclaurinEntropy 35'; do
+for spec in 'MaclaurinEntropy CheckMaclaurinEntropy 35' 'IsotropicEntropy CheckIsotropicEntropy 27'; do
   read -r module check count <<< "$spec"
   "$LEAN_BIN" -j1 -o "$BUILD/$module.olean" "$module.lean" > "$BUILD/$module.log" 2>&1
   "$LEAN_BIN" -j1 "$check.lean" > "$BUILD/$check.log" 2>&1
@@ -34,4 +34,4 @@ for block in re.findall(r'depends on axioms: \[(.*?)\]',s,re.S):
 PY
   printf '%s: %s checked source/import declarations\n' "$module" "$count"
 done
-printf 'PASS: 35 declarations, 70 matching source/import reports\n'
+printf 'PASS: 62 declarations, 124 matching source/import reports\n'

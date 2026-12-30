@@ -382,4 +382,7 @@
 | Algorithms | [Coupled-task scheduling structural parameter boundary](Graph-Algorithms/BanerjeePatraSahu-CoupledTaskScheduling-TreewidthGapFPT-UnaryStructuralHardness-20261230/README.md): treewidth + maximum idle gap FPT even binary durations; unary W[1]-hard for treewidth, vertex cover and feedback vertex set alone. |
 | Formal mathematics | [Finite entropy foundations](Geometry/BrazitikosLiakopoulos-SharpConsecutiveParallelotopeMoments-AllPAboveTwo-IsotropicReferenceEntropy-20261230/Lean/FiniteEntropy/README.md): 35 checked KL and Gibbs variational declarations, including zero-mass cases. |
 
+| Group theory | [Canonical residual kernels and finiteness phases](Algebra/MetaftsisTsipaVardakostas-ResidualKernels-AllFiniteVertexGroups-CanonicalLinearFiltration-FinitenessPhases-20261230/README.md): arbitrary finite graphs of finite groups, polynomial table-input recognition, exact primary fibre product and finite-presentation/virtual-cohomological-dimension classification. |
+| Formal mathematics | [Isotropic-reference entropy in Lean](Geometry/BrazitikosLiakopoulos-SharpConsecutiveParallelotopeMoments-AllPAboveTwo-IsotropicReferenceEntropy-20261230/Lean/FiniteEntropy/README.md): 62 total declarations, actual finite real squared-volume pair law and local KL contraction. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
