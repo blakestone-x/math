@@ -29,6 +29,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 ## Recent dated release ledger
 
+### 20:24 CST — Three independent Lean portable replays
+
+- **[Executable nearest-pivot search](Theoretical-Computer-Science/GanianHoangKomusiewiczMorawietz-Naser-LocalPivoting-FactorialFree-BoundedInteraction-ShortestImprovingSequences-20261230/lean/README.md).** 83 mathematical declarations, 166 reports. Exact support enumeration, reachability and actual full shortest improving move sequence without depth given; machine-time complexity remains prose.
+- **[Finite PAU rank compression component](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/lean/README.md).** 28 declarations, 56 reports. All-q clipped multiplicity, binary-cut connectivity, literal finite join/edge-introduction; full graph compiler and complexity theorem not formalized.
+- **[Full partial-transformation right self-injectivity theorem](Algebra/AlBarAssiriUmarZubairu-PartialTransformations-Q10-RightSelfInjectivityFailure-ShojiPriority-20261230/lean/README.md).** 23 declarations, 46 reports. Actual all-cardinal iff subsingleton right-act extension theorem, no left claim. All three packages independently built with exact portable scripts from fresh local build directories against pinned prepared dependencies; no hosted CI claim.
+
+
 ### 20:22 CST — Exact minimal transient measurement theorem for the Prony inverse problem
 
 - **[Rheometer inverse problem: minimum finite samples and sharp stability](Analysis/JiangKurokawaLinNakamura-Rheometer-MinimalFiniteTransientMeasurements-SharpPronyInverseStability-20261230/README.md).** Pure math source model with fixed compact Prony order/rates/gains: exact minimum 2N+1 readings known inertia, 2N+2 unknown inertia, curve recovered globally Lipschitz without rate separation, spectral BL exponent and joint small-grid/noise minimax sharp. Prior generic moment stability and continuous transfer explicitly credited; four dual hard mathematical audits. No hardware, commercial implementation, arbitrary-grid optimum or individual colliding pole recovery claim.

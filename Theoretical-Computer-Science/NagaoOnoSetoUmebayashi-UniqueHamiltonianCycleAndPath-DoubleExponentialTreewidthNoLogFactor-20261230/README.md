@@ -9,3 +9,6 @@ See `manuscript.pdf` or `manuscript.tex`. Run `python verify.py` for an exact fi
 
 
 **[Line-graph source question](LineGraphsExactClueTransfer/README.md).** Classical triangle expansion preserves all-model exact clue optima for positive survivor counts. Sigma2P-complete even planar cubic line graphs of bipartite subdivisions; ETH-tight bound transfers to cubic line graphs (not planar ETH). Classical cycle bijection and graph construction credited.
+
+
+**[PAU finite rank-compression and compatibility component in Lean](lean/README.md).** Arbitrary-level clipped distinct-token row bases, exact F2 cut parity connectivity, literal disjoint edge-set join and filter. 28 declarations, 56 matching source/importer reports, root portable local build EXIT0. Hamiltonian contraction premise, full structural compiler and complexity remain prose; not full PAU theorem formalization.

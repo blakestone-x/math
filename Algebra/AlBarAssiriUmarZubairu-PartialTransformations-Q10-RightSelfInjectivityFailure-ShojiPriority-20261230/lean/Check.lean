@@ -1,0 +1,24 @@
+import Full
+#print axioms PartialSelfInjective.mul_assoc
+#print axioms PartialSelfInjective.one_mul
+#print axioms PartialSelfInjective.mul_one
+#print axioms PartialSelfInjective.zero_mul
+#print axioms PartialSelfInjective.mul_zero
+#print axioms PartialSelfInjective.mul_some_iff
+#print axioms PartialSelfInjective.option_eq_of_some_iff
+#print axioms PartialSelfInjective.rankOne_mul
+#print axioms PartialSelfInjective.pairOutput_iff
+#print axioms PartialSelfInjective.obstruction_iff
+#print axioms PartialSelfInjective.pair_mul_iff
+#print axioms PartialSelfInjective.obstruction_right
+#print axioms PartialSelfInjective.single_iff
+#print axioms PartialSelfInjective.single_rankOne
+#print axioms PartialSelfInjective.single_obstruction
+#print axioms PartialSelfInjective.constant_rankOne
+#print axioms PartialSelfInjective.constant_obstruction_some
+#print axioms PartialSelfInjective.nonextension
+#print axioms PartialSelfInjective.small_map_classification
+#print axioms PartialSelfInjective.small_extension
+#print axioms PartialSelfInjective.not_injective_of_pair
+#print axioms PartialSelfInjective.right_self_injective_iff
+#print axioms PartialSelfInjective.small_embedding_extension

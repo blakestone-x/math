@@ -1,0 +1,20 @@
+import Support
+#print axioms PivotSupport.support_nil
+#print axioms PivotSupport.support_cons
+#print axioms PivotSupport.support_append
+#print axioms PivotSupport.support_card
+#print axioms PivotSupport.support_single
+#print axioms PivotSupport.endState_append
+#print axioms PivotSupport.endState_cons
+#print axioms PivotSupport.endState_unchanged
+#print axioms PivotSupport.legalPath_append
+#print axioms PivotSupport.closed_symmetric
+#print axioms PivotSupport.mem_roots
+#print axioms PivotSupport.roots_covered
+#print axioms PivotSupport.roots_card_bound
+#print axioms PivotSupport.rootReach_mem
+#print axioms PivotSupport.rootReach_mono
+#print axioms PivotSupport.rooted_empty
+#print axioms PivotSupport.rooted_insert
+#print axioms PivotSupport.next_move_root_or_neighbor
+#print axioms PivotSupport.legal_support_rooted
