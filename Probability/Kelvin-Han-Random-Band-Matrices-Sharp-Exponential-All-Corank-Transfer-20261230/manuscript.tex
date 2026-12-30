@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\corank}{\operatorname{corank}}
+\newcommand{\PP}{\mathbb P}
+\title{Exponential corank bounds for random band matrices by dense-block elimination}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We transfer uniform dense-matrix corank estimates to random matrices admitting a cover by disjoint complete principal randomness blocks. For real independent-entry and real symmetric band matrices of bandwidth $d\ge C\log n$, this gives $\PP(\corank A\ge k)\le e^{-cdk}$ for every $k$, with constants depending only on a uniform atom bound. The exponent is optimal up to constants over the class. This supplies the stronger linear-bandwidth exponential rate sought in Han's Remark 1.7 and strengthens the associated symmetric-band estimate. The essential probabilistic inputs are the dense corank theorems of Polavarapu and Liang--Yu--Yu; the transfer uses Schur elimination with rank-size pivots, including singular blocks.
+\end{abstract}
+
+\section{Dense inputs and block transfer}
+For a real random variable $X$ let $q(X)=\sup_{x\in\mathbb R}\PP(X=x)$. Fix $0<\beta<1$. We use two existing results:
+\begin{enumerate}
+\item Polavarapu \cite[Theorem 1.1]{pol}: for an $s\times s$ matrix with independent real entries satisfying $q(X_{ij})\le\beta$, there is $c=c_\beta>0$ such that $\PP(\corank X\ge h)\le e^{-csh}$ for $1\le h\le s$.
+\item Liang--Yu--Yu \cite[Theorem 1.1]{lyy}: the bound $2e^{-csh}$ holds for real symmetric $X$ with independent strict-upper-triangular entries satisfying the same atom bound, and arbitrary jointly distributed diagonal entries independent of the strict-upper-triangular family.
+\end{enumerate}
+Neither input requires identical distributions, centering, moments, or bounded shifts. We invoke these dense results rather than reprove them.
+
+\begin{theorem}[Complete principal randomness blocks]\label{thm}
+Let $I_1,\ldots,I_m$ partition $[n]$ into nonempty sets of sizes $b_j$, and put $b=\min_j b_j$. Let $A$ be a real $n\times n$ random matrix. In the independent-entry case suppose the entries in the principal blocks $I_j\times I_j$, taken together, are mutually independent, have largest atoms at most $\beta$, and are independent of the entire family of entries outside these blocks. Outside entries may have arbitrary joint distribution.
+
+In the symmetric case suppose $A=A^T$ and that its distinct strict-upper-triangular entries within the principal blocks, taken together, are mutually independent, have largest atoms at most $\beta$, and are independent of the joint family of all diagonal and all outside-block entries. That latter family may have arbitrary joint law subject to symmetry.
+
+Then for $1\le k\le n$,
+\[
+\PP(\corank A\ge k)
+\le \min\left\{1,\ a^{\min(m,k)}
+\binom{m+k-1}{k}e^{-cbk}\right\},
+\qquad a=\begin{cases}1&\text{independent-entry case},\\2&\text{symmetric case},\end{cases}
+\]
+where $c>0$ depends only on $\beta$.
+In particular the right side is at most $\min\{1,(am e^{-cb})^k\}$.
+\end{theorem}
+\begin{proof}
+Condition on all outside-block entries and, in the symmetric case, all diagonal entries. The within-block random variables retain their independent laws. Process blocks in order, maintaining a square matrix $A^{(j)}$ on the full unprocessed blocks $I_j,\ldots,I_m$. Initially $A^{(1)}=A$.
+
+Conditional on the past, the current principal block $D_j=A^{(j)}[I_j,I_j]$ is the original principal block minus a known shift. The shift is symmetric in the symmetric case, and every entry coupling distinct unprocessed blocks is already known. This is immediate initially and will be preserved under the update below. Expose $D_j$, write $r_j=\rank D_j$ and $K_j=b_j-r_j$.
+
+Choose a nonsingular $r_j\times r_j$ minor of $D_j$ (with possibly different row and column sets), using a fixed deterministic tie-breaking rule. If $D_j$ is real symmetric we can choose a principal minor: when $r_j>0$, the coefficient of $t^{b_j-r_j}$ in $\det(tI+D_j)$ is the product of the nonzero eigenvalues and also the sum of the principal minors of order $r_j$, hence at least one is nonzero. For $r_j=0$ use an empty pivot.
+
+Restrict $A^{(j)}$ to the chosen pivot rows and columns and the full unprocessed blocks $I_{j+1},\ldots,I_m$. Writing this submatrix as $\begin{pmatrix}P&U\\V&W\end{pmatrix}$, elementary elimination gives its rank as
+\[
+r_j+\rank(W-VP^{-1}U).
+\]
+Define $A^{(j+1)}$ to be this Schur complement, interpreting the correction as zero for an empty pivot. The discarded rows and columns do not affect the inequality
+\[
+\rank A^{(j)}\ge r_j+\rank A^{(j+1)}.
+\]
+Moreover $P,U,V$ are known once $D_j$ is exposed. All future diagonal randomness is thus unchanged except for known additive shifts, and all future cross-block entries remain known. Symmetry is preserved when the original matrix is symmetric. The invariants are proved by induction.
+
+Summing the rank inequalities yields $\corank A\le \sum_j K_j$. By the dense input, for $h\ge1$ the conditional probability of $K_j\ge h$, given the past, is at most $a e^{-cb_jh}$ (and zero if $h>b_j$). For $h=0$ use probability one. For any nonnegative integers $k_1+\cdots+k_m=k$, the tower property therefore gives
+\[
+\PP(K_j\ge k_j\text{ for every }j)\le
+a^{\lvert\{j:k_j>0\}\rvert}e^{-c\sum_j b_jk_j}
+\le a^{\min(m,k)}e^{-cbk}.
+\]
+If $\sum K_j\ge k$, there is such an allocation with $k_j\le K_j$ for every $j$. There are $\binom{m+k-1}{k}$ allocations. The union bound proves the stated estimate. The number of allocations is at most $m^k$, since assignments of $k$ labeled objects to $m$ boxes map onto the allocations. Finally remove the initial conditioning.
+\end{proof}
+
+\begin{remark}
+For $k=1$ one may also use ordinary full-size Schur pivots, stopping at the first singular pivot. Conditional dense singularity estimates then give
+$\PP(A\text{ invertible})\ge\prod_j (1-\min(1,ae^{-cb_j}))$.
+The older discrete-entry theorem of Bourgain--Vu--Wood \cite[Theorem 1.4]{bvw} supplies the independent-entry singularity input without the recent full-corank theorem. The rank-size pivot argument is needed for the all-$k$ extension.
+\end{remark}
+
+\section{Bands and sharpness}
+\begin{corollary}\label{band}
+Let $1\le d\le n-1$ be an integer. In the independent-entry model assume all entries with $|i-j|\le d$ are independent with atom bound $\beta$ and independent of the jointly arbitrary remaining entries. In the symmetric model impose the same atom and independence condition on the distinct strictly-upper-triangular band variables, allowing arbitrary jointly distributed diagonal and outside-band entries independent of the band variables. The conclusions also hold with cyclic distance $\min(|i-j|,n-|i-j|)$ in place of $|i-j|$.
+
+For $m=\lceil n/(d+1)\rceil$ and $1\le k\le n$,
+\[
+\PP(\corank A\ge k)
+\le \min\left\{1,\ a^{\min(m,k)}
+\binom{m+k-1}{k}e^{-cdk/2}\right\}.
+\]
+In particular there exist $C_\beta,c'_\beta>0$ such that if $d\ge C_\beta\log n$ then
+\[
+\PP(\corank A\ge k)\le e^{-c'_\beta dk}
+\quad(1\le k\le n).
+\]
+\end{corollary}
+\begin{proof}
+Partition $[n]$ consecutively into $m$ blocks with sizes differing by at most one. The largest block has size at most $d+1$. If $m\ge2$, then $n\ge(m-1)(d+1)+1$, so the smallest block has size at least $\lfloor(d+1)/2\rfloor\ge d/2$. For $m=1$ the claim is immediate. All within-block entries lie in the ordinary band and hence in the cyclic band as well. Apply Theorem~\ref{thm}. If $d\ge C_\beta\log n$ with sufficiently large $C_\beta$, then $\log(am)\le cd/4$, yielding the exponential bound. Full bandwidth $d\ge n-1$ is already a dense model.
+\end{proof}
+For a block-band model with independent complete principal blocks, Theorem~\ref{thm} applies directly, irrespective of nonprincipal block geometry.
+
+\begin{corollary}[Worst-case order and logarithmic obstruction]
+In both ordinary and cyclic bands, and both independent-entry and real symmetric models with atom bound $1/2$, the worst-case probability of corank at least $k$ is bounded below by $2^{-k(2d+1)}$. In the regime $d\ge C\log n$ its exponential order is therefore $\exp(-\Theta(dk))$. For every fixed $\varepsilon>0$, when $d\le(1/2-\varepsilon)\log_2 n$ there exist allowed models whose singularity probability tends to one.
+\end{corollary}
+\begin{proof}
+Sample the active entries independently uniformly from $\{0,2\}$ (one per unordered pair including diagonal in the symmetric model), and set inactive entries to zero. Forcing the first $k$ rows to be zero requires at most $k(2d+1)$ independent entries to vanish. This gives the lower bound, which matches Corollary~\ref{band} in exponential order when $d\ge C\log n$.
+
+For the logarithmic obstruction, in the independent-entry case all zero-row events are independent. For the symmetric model, greedily choose at least $n/(2d+1)$ indices with pairwise cyclic distance greater than $d$; in the ordinary case the same choice works. Their zero-row events use disjoint independent entries, since a shared entry is possible only for a pair within the band. Each event has probability at least $2^{-(2d+1)}$. The probability that none occurs is bounded above by $\exp\{-n2^{-(2d+1)}/(2d+1)\}$, tending to zero under the stated condition.
+\end{proof}
+
+\section{Relation to the stated question}
+Han's revised preprint \cite[Theorem 1.1, Remark 1.7]{han} treats mutually independent shifted Bernoulli integer entries in the ordinary band, with arbitrary independent integer entries outside. Each shifted entry has atom at most $1/2$, by conditioning on its independent shift. Theorem 1.1 gives an exponential bound with exponent $n^{\alpha/2}$ for $\alpha>2/3$, and Remark 1.7 asks for an exponential estimate in smaller power-width regimes, including $\alpha>0$, and a rate with exponent $n^\alpha$. Corollary~\ref{band} gives an upper bound $e^{-c d}$ whenever $d\ge n^\alpha$, for every fixed $\alpha>0$ and sufficiently large $n$. The same corollary strengthens Han's Theorem 1.8 for the cyclic real symmetric model. Its integer, shifted Bernoulli and sublinear-width restrictions are unnecessary for this transfer.
+The recent dense symmetric theorem is essential to obtaining this unrestricted real symmetric atom-bound formulation. An important direct antecedent is the December 10, 2026 formal proof credited to \texttt{deetilya} on Left to Solve \cite{lts}. Its stated theorem concerns deterministic integer background and independent Bernoulli band randomness with $\alpha>1/2$; its \verb|schur_bound|, \verb|band_split| and \verb|band_iter| arguments already use dense-block Schur elimination. The underlying estimates in \verb|band_iter|/\verb|uniform_dense|, reparameterized with their block scale of order $\sqrt d$, further imply the stretched-exponential bound $e^{-\Omega(\sqrt d)}$ throughout the positive-power range for that deterministic-background model. We do not claim priority for either the Schur transfer method or the all-positive-power nonsingularity conclusion in that sense. The additional content here is the linear-bandwidth exponent, logarithmic-scale sufficient bandwidth, arbitrary atom-bounded real laws, symmetric case, and all-corank transfer via rank-size pivots. The registry reports a Lean-checked result; we did not rerun the external Lean proof. Earlier block-band least-singular-value and circular-law results \cite{jjlo} address different questions, and the present argument provides no quantitative least-singular-value bound, sharp universal logarithmic threshold constant, or uniform statement over perturbations chosen after observing the within-block randomness. The source's estimates remain valid; the argument strengthens them.
+
+\begin{thebibliography}{9}
+\bibitem{han} Y. Han, \emph{Invertibility for non-Hermitian and symmetric random band matrices with sublinear bandwidth and discrete entries}, \href{https://arxiv.org/abs/2507.05417v3}{arXiv:2507.05417v3}, Theorems 1.1, 1.8 and Remark 1.7.
+\bibitem{pol} A. R. Polavarapu, \emph{Exponential rank bounds for random matrices}, \href{https://arxiv.org/abs/2606.25204v3}{arXiv:2606.25204v3}, Theorem 1.1.
+\bibitem{lyy} H. Liang, K. Yu and T. Yu, \emph{Exponential singularity and rank bounds for random symmetric matrices}, \href{https://arxiv.org/abs/2610.39424v1}{arXiv:2610.39424v1}, Theorem 1.1.
+\bibitem{bvw} J. Bourgain, V. H. Vu and P. M. Wood, \emph{On the singularity probability of discrete random matrices}, J. Funct. Anal. 258 (2010), 559--603, \href{https://doi.org/10.1016/j.jfa.2009.04.016}{doi:10.1016/j.jfa.2009.04.016}, Theorem 1.4.
+\bibitem{jjlo} V. Jain, I. Jana, K. Luh and S. O'Rourke, \emph{Circular law for random block band matrices with genuinely sublinear bandwidth}, \href{https://arxiv.org/abs/2008.03850v2}{arXiv:2008.03850v2}.
+\bibitem{lts} \texttt{deetilya}, December 10, 2026, \href{https://lefttosolve.com/p/arxiv-2507.05417}{Left to Solve, arXiv:2507.05417 problem record}; \href{https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2507.05417.lean}{associated Lean proof}.
+\end{thebibliography}
+\end{document}

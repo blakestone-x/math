@@ -229,4 +229,6 @@
 
 | Probability | [Pareto sticks: sharp probability of no triangle](Probability/BarczyLovas-ParetoNoTriangle-SharpAsymptoticConstant-ConditionalGapProcess-20261230/README.md): exact ratio asymptotic with a positive convergent constant and stationary alternating conditional gap fluctuations for every Pareto exponent. |
 
+| Random matrix theory | [Sharp exponential all-corank bounds for random band matrices](Probability/Kelvin-Han-Random-Band-Matrices-Sharp-Exponential-All-Corank-Transfer-20261230/README.md): exact rank-safe block transfer extends Han’s conjectured linear-bandwidth exponent to all coranks, real independent/symmetric entry models and logarithmic bandwidth; known dense theorems and December 10 Schur-method prior credited. Dual internal reviews; external priority provisional. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
