@@ -12,3 +12,5 @@ For arbitrary lower digit bounds k₁,k₂≥2 and positive weights P,Q, the man
 The exact connected component containing the sum's maximum is also determined in every case. For equal k it is obtained by scaling the larger summand through isolated top cylinders to the full-hull strip, or else collapses to a singleton. This provides an exact interval endpoint, not just an existence result.
 
 The proof uses Lee's recent normalized greedy regions as constructive input and a new arithmetic gap obstruction for unequal top contraction scales. It concerns ordinary full positive hulls, not modulo-one coverage or all interior components.
+
+[Lean formalization of the weighted equal-bound criterion and gap geometry](Lean/WeightedSumsets/README.md).
