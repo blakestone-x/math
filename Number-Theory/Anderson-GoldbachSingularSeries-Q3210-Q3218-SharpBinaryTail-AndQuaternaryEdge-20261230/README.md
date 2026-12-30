@@ -24,3 +24,6 @@ AI-assisted proofs and independent mathematical review, not external peer review
 
 
 [All fixed moduli: joint mixtures and exact atom obstruction (Q32.16 modulus clause)](AllFixedModuliAtomObstruction/README.md) extends the normalized count limit law and determines the precise Kolmogorov-distance limit.
+
+
+[Unweighted richness (Q32.17)](UnweightedRichness/README.md): deterministic deweighting transfers the known weighted law and moments, plus a density-one relative asymptotic; not all-primes Hardy–Littlewood.
