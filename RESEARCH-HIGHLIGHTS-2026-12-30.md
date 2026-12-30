@@ -233,4 +233,6 @@
 
 | Metric geometry | [All one-way polyhedral geodesic-equality metrics](Geometry/AlvarezPaiva-PolyhedralGeodesicEquality-PolynomialRidgeClassification-Dodecahedron-20261230/README.md): exact canonical polynomial-ridge classification without continuity, with an explicit nonlinear metric sharing every triangle equality of the regular dodecahedral norm. |
 
+| Number theory | [Discriminator sequences: exact divisibility-chain classification](Number-Theory/BasicSanna-DiscriminatorSequences-DivisibleChains-ExactFiniteAndInfinitePhase-UniversalPrimeReservoir-20261230/README.md): all finite divisible chains, exact infinite static-prime-power phase, recurrent-prime realization, and a universal nonsummable prime reservoir with upper relative density one. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
