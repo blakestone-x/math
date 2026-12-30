@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OPT}{\operatorname{OPT}}
+\title{A polynomial-time approximation scheme for Emergency Vertex Cover\protect\\\large Uniform convergence of finite-support optima}
+\author{Independent research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Emergency Vertex Cover assigns budgets to graph vertices so that each edge can be reached and traversed by a station. The objective is total budget. For the discrete problem, Niu and Jia obtained approximation bounds for solutions with a fixed number of stations, whose limiting factor is \(\sqrt5-1\). We prove that allowing a sufficiently large fixed number of stations achieves a factor arbitrarily close to one. Specifically, for \(0<\varepsilon\le 1\), a solution of cost at most \((1+\varepsilon)\) times optimal exists with at most \(\lceil K(1+4/\varepsilon)\rceil\) stations, where the \(K\)-th harmonic number is at least \(4/\varepsilon^2\). Combining this with the previously established exact fixed-support enumeration gives a PTAS. The main step extends the exclusive-edge decomposition simultaneously to several high-budget stations, then uses a harmonic budget-gap estimate.
+\end{abstract}
+
+\section{Problem and result}
+
+Let \(G=(V,E)\) be a finite connected undirected graph with positive edge lengths \(w(e)\). Assume \(E\ne\varnothing\); the empty-edge case has optimum zero. Station budgets \(p_v\ge0\) are assigned at original vertices only. For \(e=rs\), the response cost from \(v\) is
+\[
+ c_v(e)=\min\{d_G(v,r),d_G(v,s)\}+w(e).
+\]
+Thus \(v\) covers \(e\) if \(p_v\ge c_v(e)\). Each edge must be covered, and the objective is \(S(p)=\sum_v p_v\). Denote the unrestricted optimum by \(\OPT\), and the optimum with at most \(\ell\) positive budgets by \(A_\ell\).
+
+Angel et al.~\cite{Angel} introduced this problem, proved NP-hardness, and gave a \(4/3\)-approximation using one station. Niu and Jia~\cite{NJ} proved that
+\[
+ A_\ell\le \alpha_\ell\OPT,\qquad
+ \alpha_1=\frac43,\quad
+ \alpha_\ell=1+\frac{\alpha_{\ell-1}}{4+\alpha_{\ell-1}},
+\]
+and that \(\alpha_\ell\to\sqrt5-1\). Their Section~8 asks whether these finite-station bounds are tight. The theorem below proves that the limiting factor of the actual worst-case ratios is instead one.
+
+\begin{theorem}[Compression]
+\label{thm:compression}
+Given any feasible vector of total budget \(S>0\), order its budgets \(p_1\ge\cdots\ge p_n\ge0\) and put \(p_{n+1}=0\). Let \(1\le k\) be at most the number of positive budgets. For every \(\tau>0\), there is a feasible vector of cost at most
+\[
+ S+2k\tau+\frac{p_{k+1}S}{2\tau}
+\]
+using at most \(k+\lfloor S/\tau\rfloor\) stations. The vector can be constructed from the given feasible vector by shortest-path and component computations.
+\end{theorem}
+
+\begin{theorem}[PTAS and uniform support bound]
+\label{thm:ptas}
+For every \(0<\varepsilon\le1\), choose an integer \(K\) with
+\[
+ H_K=\sum_{j=1}^K\frac1j\ge\frac4{\varepsilon^2},
+ \qquad L=\left\lceil K(1+4/\varepsilon)\right\rceil.
+\]
+Then \(A_L\le(1+\varepsilon)\OPT\) for every graph in the model. Consequently the discrete Emergency Vertex Cover problem admits a PTAS on rational edge lengths encoded in binary, and
+\[
+ \lim_{\ell\to\infty}\sup_G\frac{A_\ell(G)}{\OPT(G)}=1.
+\]
+The supremum ranges over connected positive-edge-length graphs with at least one edge.
+\end{theorem}
+
+The result concerns ordinary single coverage, not the separate fault-tolerant problem in \cite{NJ}. Nor do we determine the exact worst-case ratio at a particular finite \(\ell\).
+
+\section{Two local bounds from prior work}
+
+We recall geometric estimates from \cite[Lemmas 1, 3--5 and Corollary 1]{NJ}, themselves building on \cite{Angel}. For a connected weighted graph \(H\), its expanded metric graph \(X_H\) replaces every edge \(e=rs\) by the three segments \(r-h_e\), \(h_e-s\), and \(h_e-t_e\), all of length \(w(e)/2\). Equip the continuous segments with the path metric. The point \(t_e\) is a pendant leaf, and for an original vertex \(v\),
+\[
+ d_{X_H}(v,t_e)=c_v^H(e),
+\]
+where the superscript denotes response costs using distances in \(H\). If a station covers \(e\), its closed ball covers the entire three-segment gadget, since every point of the gadget is within \(w(e)\) of the nearer endpoint. Thus any feasible vector covers the whole connected compact metric graph by station balls.
+
+\begin{lemma}[Local diameter and one-station bound]
+\label{lem:local}
+If a feasible vector for \(H\) has sum \(R\) and largest budget \(Q\), then \(\operatorname{diam}(X_H)\le2R\). A single station at an original vertex covers all edges of \(H\) with budget at most \(R+Q/2\).
+\end{lemma}
+\begin{proof}
+On any shortest path, a ball of radius \(p\) covers a subset of arc-length parameter diameter at most \(2p\), by the triangle inequality and the shortest-subpath property. Summing over a cover proves the diameter bound.
+
+Two intersecting balls of radii \(r,s\) can be contained in one ball of radius at most \(r+s\): use a containing ball if one exists, and otherwise balance the two extremal distance bounds at a point on a shortest path between their centers. The intersection graph of the finite closed-ball cover of connected \(X_H\) is connected; iterative merging yields a continuous covering center of radius at most \(R\). A minimum-radius continuous center cannot be in the interior or far endpoint of a pendant segment: moving toward the attachment point strictly decreases the maximum distance, since even the original endpoints are already at distance at least the pendant length from the attachment point. Hence a center is either an original vertex or on a core edge of length \(w(e)\). Rounding to the nearer original endpoint increases radius by at most \(w(e)/2\le Q/2\), because some station covered that edge. This is precisely the additive one-station estimate of \cite[Lemma 5]{NJ}.
+\end{proof}
+
+For a singleton component without edges we take \(X_H\) to be a single point; its diameter is zero and it requires no station.
+
+\section{Simultaneous exclusive-edge decomposition}
+
+Fix the feasible vector \(p\) from Theorem~\ref{thm:compression}. Let \(U\) contain its \(k\) highest-budget stations (ties resolved arbitrarily). Call these heavy and all other vertices light, and write \(q=p_{k+1}\). Delete the edge set
+\[
+ D=\{e\in E:\text{no light station covers } e\}.
+\]
+Every deleted edge is covered by some heavy station. This generalizes the exclusive-edge set of one station in \cite[Section 5.2, Lemma 6]{NJ}. We emphasize that \(D\) is not the set of all edges covered by heavy stations; an edge covered by a light station is retained.
+
+Let \(H_1,\ldots,H_t\) be the connected components of the residual graph \(G-D\), including singleton vertices. Set
+\[
+ R_j=\sum_{v\in V(H_j)\setminus U}p_v.
+\]
+Then \(\sum_j R_j=S-\sum_{u\in U}p_u\).
+
+\begin{lemma}[Local cover]
+\label{lem:light}
+The light budgets in each \(H_j\) cover all its edges, with distances computed internally in \(H_j\).
+\end{lemma}
+\begin{proof}
+A residual edge has a light station \(v\) covering it in the original graph. Choose a shortest path from \(v\) to the nearer endpoint, followed by traversal of the edge in full. The service walk has length at most \(p_v\). If it traversed an edge of \(D\), its prefix ending after that traversal would certify coverage of the deleted edge by \(v\), contrary to the definition of \(D\). Hence the walk is residual. Its endpoints and the station are in the same component, and its full length certifies local coverage.
+\end{proof}
+
+By Lemmas~\ref{lem:local} and \ref{lem:light}, each nontrivial component has expanded diameter at most \(2R_j\) and can be covered internally by a single station of budget at most \(R_j+q/2\).
+
+\begin{lemma}[Absorption]
+\label{lem:absorb}
+For each residual component \(H_j\), some heavy station \(u_j\) can cover all edges of \(H_j\) by increasing its original budget by at most \(2R_j\).
+\end{lemma}
+\begin{proof}
+If \(H_j\) contains a heavy station, select it as \(u_j\) and use itself as access vertex \(z\). Otherwise, because the original graph is connected and has a heavy vertex, some deleted edge has an endpoint \(z\) in \(H_j\). Select a heavy station \(u_j\) covering that deleted edge. Both endpoints are reachable within its budget, so \(d_G(u_j,z)\le p_{u_j}\). The same bound trivially holds in the first case. For every local edge \(e\), by the expanded-graph metric and Lemma~\ref{lem:local},
+\[
+ c_{u_j}(e)\le d_G(u_j,z)+d_{X_{H_j}}(z,t_e)
+ \le p_{u_j}+2R_j.
+\]
+An internal path is also available in the original graph, justifying the metric inequality. The singleton case is vacuous.
+\end{proof}
+
+\section{Budget-gap argument and the approximation scheme}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compression}]
+Call a residual component small if \(R_j\le\tau\), and large otherwise. Keep all heavy stations, and for each small component use the heavy station from Lemma~\ref{lem:absorb}. Increasing each heavy budget by at most \(2\tau\) suffices for \emph{every} small component assigned to it: the increments are combined by taking their maximum, not by summing. The deleted edges remain covered.
+
+For each large nontrivial component, use its one-station solution given by Lemmas~\ref{lem:local} and \ref{lem:light}, of cost at most \(R_j+q/2\). If such a station coincides with a heavy station, take the maximum of its two assigned budgets. Local coverage remains valid globally since internal distances cannot be shorter than the original distances. Components without edges need no extra station. All other light stations are discarded.
+
+The number \(J\) of large components is at most \(\lfloor S/\tau\rfloor\) because their budgets are disjoint summands of \(S\). The cost is therefore at most
+\[
+ \sum_{u\in U}p_u+2k\tau+\sum_{j:\,R_j>\tau}R_j+\frac{Jq}{2}
+ \le S+2k\tau+\frac{qS}{2\tau}.
+\]
+The support has size at most \(k+J\). The described construction uses only distances, connected components, access choices, and the best original vertex for a one-station local solution, which can be found by checking all vertices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ptas}]
+Take an optimal feasible vector of budget \(S=\OPT\). Such a vector exists because each budget can be reduced to a response threshold or zero without changing coverage, as in \cite[Section 3.1]{NJ}. If it has at most \(K\) positive budgets, the support bound is immediate.
+
+Otherwise,
+\[
+ \min_{1\le k\le K} k p_{k+1}\le \frac{S}{H_K}.
+\]
+Indeed, if the minimum is \(a\), then \(p_{k+1}\ge a/k\) for every \(k\le K\), and summing gives \(aH_K\le S\). Choose a minimizing \(k\), so \(kp_{k+1}\le\varepsilon^2 S/4\), and put
+\[
+ \tau=\frac{\varepsilon S}{4k}.
+\]
+The two excess terms in Theorem~\ref{thm:compression} satisfy
+\[
+ 2k\tau=\frac{\varepsilon S}{2},
+ \qquad \frac{p_{k+1}S}{2\tau}=\frac{2kp_{k+1}}{\varepsilon}
+ \le\frac{\varepsilon S}{2}.
+\]
+The compressed support is at most \(k+4k/\varepsilon\le L\). This proves \(A_L\le(1+\varepsilon)\OPT\).
+
+Now apply the exact restricted-support enumeration in \cite[Section 5.4]{NJ}. For fixed \(\varepsilon\), \(L\) is a constant independent of input size. Precompute all shortest distances and response costs. Enumerate all supports of size at most \(L\); at each selected vertex enumerate its at most \(|E|+1\) threshold budgets \(\{0\}\cup\{c_v(e):e\in E\}\), retaining the least-cost feasible vector. This computes \(A_L\) exactly. For rational edge lengths, shortest path distances, threshold values and total costs have polynomial bit-length (a common denominator is the product of the input denominators), so enumeration runs in polynomial bit complexity for each fixed \(\varepsilon\). The approximation guarantee just proved gives the PTAS. The algorithm does not require an optimal vector as input; the compression theorem guarantees one of the enumerated supports.
+
+Finally the supremum of \(A_\ell/\OPT\) is nonincreasing in \(\ell\), at least one, and at most \(1+\varepsilon\) whenever \(\ell\ge L(\varepsilon)\). Its limit is one.
+\end{proof}
+
+\begin{corollary}
+For all sufficiently large \(\ell\),
+\[
+ \sup_G\frac{A_\ell(G)}{\OPT(G)}\le1+\frac4{\sqrt{\log\ell}}.
+\]
+\end{corollary}
+\begin{proof}
+Take \(\varepsilon=4/\sqrt{\log\ell}\le1\) and \(K=\lceil\exp(4/\varepsilon^2)\rceil=\lceil\ell^{1/4}\rceil\). The harmonic bound holds since \(H_K\ge\log K\). Then \(L\le\lceil(\ell^{1/4}+1)(1+\sqrt{\log\ell})\rceil\le\ell\) for all sufficiently large \(\ell\).
+\end{proof}
+
+\section{Scope and provenance}
+
+The support-limited convergence and PTAS improve the ordinary-coverage bound of \cite{NJ}, whose limiting recurrence factor is strictly larger than one. This does not contradict their upper bounds; it shows they are not asymptotically tight as worst-case ratios. The expanded metric graph, center rounding, single-station additive estimate, exclusive-edge service-walk argument for a single station, and the restricted-support enumeration are existing ingredients from \cite{Angel,NJ}. Our new argument is the joint heavy-set decomposition and its harmonic budget-gap selection. The exact finite-support factors, possible EPTAS, and the separate fault-tolerant approximation problems are not established here. This is AI-assisted independent research, internally checked, not external peer review; priority is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Angel}
+E.~Angel, E.~Bampas, E.~Bampis, V.~Chau, J.~Cohen, A.~Kononov, Y.~Zhang.
+\emph{Emergency Vertex Cover}. arXiv:2609.20061v1, 2026; ISAAC 2026, LIPIcs 399, 7:1--7:14.
+\url{https://arxiv.org/abs/2609.20061}.
+\bibitem{NJ}
+Q.~Niu and R.~Jia.
+\emph{Approximation Algorithms for Emergency Vertex Cover with Few Stations and Fault-Tolerant Coverage}.
+arXiv:2610.19537v1, 14 October 2026.
+Lemmas 1, 3--6, Theorem 1, Sections 5.4 and 8.
+\url{https://arxiv.org/abs/2610.19537}.
+\end{thebibliography}
+\end{document}

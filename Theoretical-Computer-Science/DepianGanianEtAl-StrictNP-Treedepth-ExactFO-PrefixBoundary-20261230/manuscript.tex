@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\SNP}{\mathsf{SNP}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\MSO}{\mathsf{MSO}_1}
+\title{A sharp first-order prefix boundary for strict NP on graphs of bounded treedepth}
+\author{Independent research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Depian, Ganian, Greilhuber, Gr\"undel and Wietheger recently established uniform fixed-parameter tractability for strict NP on relational structures of bounded Gaifman treedepth, while showing hardness for general existential second-order logic already on star forests. We identify the precise boundary between the two possible first-order block orders. Arbitrarily many leading existential first-order variables before the universal block remain tractable; even one final existential first-order variable after the universal block can make the problem NP-complete. Our lower bound uses a fixed formula with only one binary existential second-order relation and no input colors, on disjoint unions of stars and isolated vertices. The upper bound is a consequence of their effective obstruction theorem and extends to arbitrary monadic second-order combinations of pointed strict NP tests with independently scoped witnesses.
+\end{abstract}
+
+\section{Scope and notation}
+
+A strict NP sentence is of the form
+\[
+\exists R_1\cdots\exists R_s\ \forall x_1\cdots\forall x_b\ \theta,
+\]
+where the relations \(R_i\) may have arbitrary finite arity and \(\theta\) is quantifier-free. It is hereditary under induced substructures. Write \(\td(\mathcal A)\) for the treedepth of the Gaifman graph of a finite relational structure \(\mathcal A\). A graph is regarded as a structure over the single symmetric irreflexive binary edge relation \(E\).
+
+The main result of \cite{DGGGW} gives an effective uniform algorithm for strict NP on bounded-treedepth structures. Its Theorem~9 computes, given a depth bound \(d\) and a strict NP sentence \(\chi\), the finite list \(\mathcal J_{d,\chi}\) of minimal induced-substructure obstructions to \(\chi\) among structures of treedepth at most \(d\). Their Theorem~53 proves that some fixed general existential second-order (ESO) sentence is NP-complete even on graphs of treedepth two, via 3-Partition and Fagin's theorem. We use the effective obstruction theorem for our positive result, and refine the latter hardness result to a much smaller syntactic fragment.
+
+\begin{theorem}[Prefix boundary]
+\label{thm:prefix}
+Uniform model checking of sentences
+\[
+\exists R_1\cdots\exists R_s\ \exists y_1\cdots\exists y_a\ \forall x_1\cdots\forall x_b\ \theta
+\]
+with quantifier-free \(\theta\) is FPT in the formula length plus Gaifman treedepth. By contrast, there is a fixed sentence of the form
+\[
+\exists A\ \forall u_1\cdots\forall u_q\ \exists w\ \psi
+\]
+over ordinary unlabeled simple graphs, with \(A\) binary and \(\psi\) quantifier-free, whose model checking is NP-complete on disjoint unions of stars and isolated vertices of treedepth two.
+\end{theorem}
+
+Thus reversing these two first-order blocks already admits fixed-formula hardness; it is not necessary to allow an arbitrary alternation of first-order quantifiers. We make no classification of every individual formula or of the minimum number of universal variables needed for hardness.
+
+\section{Pointed tests and monadic closure}
+
+Consider a pointed strict NP test
+\[
+S(\bar y,\bar X)=\exists R_1\cdots\exists R_s\ \forall\bar x\ \theta(R,\bar x,\bar y,\bar X),
+\]
+where \(\bar y\) are free element variables, \(\bar X\) are free unary set variables, and \(\theta\) is quantifier-free. Allow such tests as atomic formulas inside ordinary monadic second-order logic \(\MSO\) over the input signature. Each test is evaluated with its own existential relation witnesses, potentially different for different parameter assignments. No witness of arity at least two quantified elsewhere is a parameter to such a test.
+
+\begin{theorem}[Effective elimination and closure]
+\label{thm:closure}
+On structures of treedepth at most \(d\), each pointed strict NP test is uniformly equivalent to a computable first-order formula with the same free parameters. Consequently, model checking the enriched monadic language above is uniformly FPT in \(d\) and the formula length.
+\end{theorem}
+
+\begin{proof}
+Add fresh unary input predicates \(P_i\), one for each free individual variable \(y_i\), and unary input predicates for the free set parameters if needed. Apply Theorem~9 of \cite{DGGGW} to
+\[
+\chi=\exists R_1\cdots\exists R_s\ \forall\bar y\,\forall\bar x\,
+ \left[(\bigwedge_i P_i(y_i))\ \Longrightarrow\ \theta(R,\bar x,\bar y,\bar X)\right].
+\]
+For specified elements \(v_i\) and subsets interpreting \(\bar X\), make \(P_i=\{v_i\}\). The guard allows precisely the specified tuple, including coinciding elements. Thus the expanded structure satisfies \(\chi\) exactly when the test holds. Adding unary input predicates does not change the Gaifman graph. Notice that \(\chi\) is a genuine SNP sentence on \emph{all} expanded structures, with no singleton-label promise. Obstructions can have missing or multiple labels and must not be filtered out.
+
+For each \(H\in\mathcal J_{d,\chi}\), let \(\delta_H(\bar z)\) be the finite induced diagram of \(H\): require its vertices to be distinct and require the truth value of every input relation on every tuple of those vertices, including repeated tuple entries. Replace each atom \(P_i(z_j)\) in this diagram by \(z_j=y_i\), and its negation by inequality. Denote the resulting diagram by \(\delta_H^*(\bar z,\bar y,\bar X)\). Any absent label in an obstruction is correctly represented by all the relevant inequalities.
+
+By the effective obstruction theorem, on every structure of depth at most \(d\), and for every parameter assignment, the desired equivalent first-order formula is
+\[
+\widehat S_d(\bar y,\bar X)=
+\bigwedge_{H\in\mathcal J_{d,\chi}}\neg\exists\bar z\,
+\delta_H^*(\bar z,\bar y,\bar X).
+\]
+The obstruction list and this formula are computable from the depth bound and the test. The equivalence is uniform over assignments; therefore replacing each test by its respective formula commutes with arbitrary outer Boolean connectives and individual or monadic quantification. With hygienic renaming of bound variables, the resulting formula is ordinary \(\MSO\).
+
+Apply standard bounded-treewidth monadic model checking \cite{Courcelle}: Gaifman treewidth is at most treedepth minus one on nonempty structures. For a relational signature, one can also encode input tuples as typed incidence nodes attached to a tree-decomposition bag containing their distinct entries, since those entries form a Gaifman clique. This preserves bounded treewidth and gives the usual effective parameter-dependent running time with input-polynomial overhead. An upper depth bound may be obtained from a depth-first search forest of the Gaifman graph: its height is at most \(2^{\td(\mathcal A)}-1\), since each root-to-leaf traversal is a simple path and a graph of treedepth \(d\) has no simple path on \(2^d\) vertices. Empty structures may be handled directly. This proves uniform FPT.
+\end{proof}
+
+The upper half of Theorem~\ref{thm:prefix} follows, since the existential second-order and leading existential first-order quantifications commute, and the resulting test can be placed under outer existential individual quantification. This is a direct consequence of the source's effective obstruction theorem. It does not independently establish their SNP meta-theorem.
+
+\begin{corollary}[Two prior-derived optimization consequences]
+\label{cor:opt}
+Let the input have Gaifman treedepth at most \(d\).
+\par
+(i) A MaxSNP instance asking whether at most \(r\) universal tuples can fail its quantifier-free matrix is FPT in \(d\), formula length and \(r\).
+\par
+(ii) For an arbitrary SNP sentence, minimum weighted vertex deletion to a satisfying induced substructure is FPT in \(d\) and formula length (with ordinary polynomial overhead for integer or rational weight encodings).
+\end{corollary}
+
+\begin{proof}
+For (i), let the universal tuple \(\bar x\) have length \(b\). Existentially name \(r\) tuples \(\bar c_1,\ldots,\bar c_r\) of length \(b\), before the universal quantifier, and replace the matrix \(\theta( R,\bar x)\) by
+\[
+ \theta(R,\bar x)\ \vee\ \bigvee_{j=1}^r\bigwedge_{i=1}^b (x_i=c_{j,i}).
+\]
+The resulting formula has the tractable prefix. If at most \(r\) tuples fail, list them and pad with repetitions or arbitrary tuples on a nonempty domain; conversely only the listed tuples may fail. The empty-domain case is immediate. This does not address the source's hardness for unrestricted MaxSNP with an arbitrary deficit.
+
+For (ii), introduce a free unary retained set \(X\) and replace \(\theta\) by the implication from all universal variables lying in \(X\) to \(\theta\). The resulting pointed SNP test holds precisely when the induced substructure on \(X\) satisfies the original sentence: witnesses restrict to \(X\) in one direction and extend arbitrarily outside \(X\) in the other. Eliminate this test by Theorem~\ref{thm:closure}. Standard weighted monadic optimization on bounded treewidth \cite{ALS} now maximizes the total weight of the retained vertices, equivalently minimizes deletion weight, without parameterizing the number of deleted vertices. Nonnegative weights are usual; scaling rational weights by the product of their denominators has polynomial encoding length. For the empty retained set, use the original sentence's empty-structure convention or test separately. Both conclusions are consequences of the effective obstruction theorem of \cite{DGGGW}, not separate general optimization meta-theorems.
+\end{proof}
+
+\section{A single binary witness and a single final individual}
+
+We now prove the hard half of Theorem~\ref{thm:prefix}. Use strongly NP-complete 3-Partition \cite{GJ}: positive integers \(a_1,\ldots,a_{3m}\), target \(T\), with
+\[
+\sum_i a_i=mT,\qquad T/4<a_i<T/2.
+\]
+We may take \(m\ge 2\), and multiply all integers by four to ensure all sizes are at least two. Make the unlabeled graph \(G\) consisting of the following disjoint components:
+\[
+\text{one star on }a_i\text{ vertices for each }i,\quad
+\text{one star on }T\text{ vertices},\quad
+\text{and }m\text{ isolated vertices}.
+\]
+A star on \(s\) vertices means \(K_{1,s-1}\). There are \((m+1)T+m\) vertices, polynomial on the strongly NP-hard unary instances, and the graph has treedepth exactly two.
+
+We describe a fixed formula with a single existential binary relation \(A\). The relation has a unique loop \((c,c)\) marking the reference-star center. Its other outgoing pairs from \(c\) mark bins. Define quantifier-free abbreviations, relative to \(c\),
+\[
+ B_c(x):=(x\ne c\wedge A(c,x)),\qquad R_c(x):=(x=c\vee E(c,x)),\qquad
+ I_c(x):=\neg B_c(x)\wedge\neg R_c(x).
+\]
+These are abbreviations only, not additional relation symbols. The intended sets are bins, reference vertices, and item vertices. For readability write \(B,R,I\) with the implicit subscript \(c\) in the clauses below.
+
+\subsection{Clauses defining the roles}
+
+Every free variable in a displayed clause is universally quantified, except where an existential quantifier is displayed. We require
+\[
+ A(c,c)\wedge A(c',c')\ \Longrightarrow\ c=c',
+ \qquad\forall x\,\exists w\, A(w,w).
+\]
+In the following role and assignment clauses, each pure universal clause is guarded by \(A(c,c)\); existential clauses display this guard explicitly. The role clauses are
+\begin{align}
+&\forall c\,\exists w\,[A(c,c)\Rightarrow E(c,w)],\
+&B(x)\Rightarrow\neg E(x,y),\\
+&\forall c,x\,\exists w\,[(A(c,c)\wedge\neg B(x))\Rightarrow E(x,w)],\
+&R(x)\wedge E(x,y)\Rightarrow R(y),\qquad \neg(B(x)\wedge R(x)).
+\end{align}
+The loop is unique and its vertex nonisolated. The marker bins cannot have neighbors; every non-bin must have a neighbor. Hence \(B\) is exactly the set of isolated vertices. By definition \(R\) is the closed neighborhood of \(c\), and edge-closure forces it to be the entire nontrivial component of \(c\). Since this is a star forest, it is exactly one nontrivial star. This explains why we do not need input colors to designate the intended reference star.
+
+\subsection{Assignments and bijections}
+
+Outside the reserved marker row \(c\), the same relation \(A\) encodes both the bin assignment and a reference image for each item vertex. Require
+\begin{align}
+&A(x,y)\wedge x\ne c \Rightarrow I(x)\wedge(B(y)\vee R(y)),\\
+&\forall c,x\,\exists w\,[(A(c,c)\wedge I(x))\Rightarrow (B(w)\wedge A(x,w))],\\
+&I(x)\wedge B(b)\wedge B(b')\wedge A(x,b)\wedge A(x,b')\Rightarrow b=b',\\
+&I(x)\wedge E(x,y)\wedge B(b)\wedge A(x,b)\Rightarrow A(y,b),\\
+&\forall c,x\,\exists w\,[(A(c,c)\wedge I(x))\Rightarrow (R(w)\wedge A(x,w))],\\
+&I(x)\wedge R(r)\wedge R(r')\wedge A(x,r)\wedge A(x,r')\Rightarrow r=r',\\
+&\forall c,b,r\,\exists w\,[(A(c,c)\wedge B(b)\wedge R(r))\Rightarrow
+ (I(w)\wedge A(w,b)\wedge A(w,r))],\\
+&I(x)\wedge I(x')\wedge B(b)\wedge R(r)\wedge
+ A(x,b)\wedge A(x',b)\wedge A(x,r)\wedge A(x',r)\Rightarrow x=x'.
+\end{align}
+In particular, the uniqueness and injection clauses are restricted to item vertices; the center's marker row need not have a unique bin.
+
+Each item vertex has exactly one bin, and edges propagate it through each item star. Each item vertex has exactly one reference image, and for every bin this image map is a bijection from its assigned item vertices to \(R\). The last two clauses give surjectivity and injectivity within that bin, respectively.
+
+If the 3-Partition instance is YES, choose the actual \(T\)-vertex reference star and its center \(c\). Add the loop, add marker pairs from \(c\) to all bins, and for each triple of item stars use one bin and any bijection of its \(T\) vertices to the reference vertices. These pairs form \(A\) satisfying all clauses.
+
+Conversely suppose the clauses hold. Every bin then receives exactly \(|R|\) item vertices. The \(m\) bins and the whole reference star account for every nonisolated vertex, and so
+\[
+ (m+1)|R|=(m+1)T.
+\]
+Thus \(|R|=T\). Since all item stars have fewer than \(T/2\) vertices, the chosen reference must be the designated \(T\)-vertex star. The assignment partitions the remaining item stars into \(m\) bins of size \(T\). Their sizes are strictly between \(T/4\) and \(T/2\), so every bin contains exactly three stars. This recovers a 3-Partition.
+
+\subsection{Exactly one final existential variable}
+
+There are six universal-existential clauses: loop existence, nonisolated loop vertex, non-bin neighbor, item bin, item reference image, and bin-reference preimage. Each uses just one existential individual \(w\). Introduce any common finite list \(\bar u\) of universal variables sufficient for all clauses, using hygienic renaming. Let \(\theta_1(\bar u,w),\ldots,\theta_6(\bar u,w)\) be these matrices and \(\eta(\bar u)\) the conjunction of all purely universal guarded clauses.
+
+Introduce four additional universal selector variables \(s,t_1,t_2,t_3\). The eight distinct equality patterns \(t_i=s\) or \(t_i\ne s\) give eight mutually exclusive tags. Assign six to the existential clauses, calling them \(D_1,\ldots,D_6\). Use the fixed sentence
+\[
+\exists A\,\forall\bar u\,\forall s,t_1,t_2,t_3\,\exists w\,
+\left[\eta(\bar u)\wedge\bigwedge_{j=1}^6
+ (D_j(s,t_1,t_2,t_3)\Rightarrow\theta_j(\bar u,w))\right].
+\]
+Every input in our reduction has at least two vertices. On any such finite universe all eight tags are realizable: choose \(s\) and a different element and use the two values to realize any equality pattern. Therefore this single-witness sentence implies each original existential clause by selecting its tag. Conversely each selector assignment activates at most one matrix, and its witness can be used; on either unused tag choose an arbitrary element. The universal clauses are independent of the selectors. This proves exact equivalence for all nontrivial input universes. Empty and singleton behavior is immaterial to the restricted hardness.
+
+The formula is fixed, and NP membership follows by guessing the \(n^2\) bits of \(A\) and checking the fixed first-order sentence in polynomial time. This completes the lower half of Theorem~\ref{thm:prefix}.
+
+\section{Discussion and provenance}
+
+The positive result deliberately scopes independently existential witnesses of pointed tests: it does not permit a fixed high-arity witness to depend on, or be globally shared across, arbitrary outer first-order or monadic quantifiers. That distinction is central to the hardness result. No extension of the source theorem to general ESO, arbitrary MaxSNP, or unbounded treewidth is claimed.
+
+The effective obstruction theorem and the general ESO star-forest hardness are due to \cite{DGGGW}. Our upper result is a formal application of their obstruction computation to unary-marked inputs and monadic closure. The explicit role-and-bijection construction refines their broad ESO lower bound to a single binary relation and a single final existential individual. Our work does not claim to resolve the older queue-layout or Pattern Avoidance questions independently, because they already follow from the October 2026 Strict NP theorem. Priority of the scoped refinements remains provisional; this paper is AI-assisted independent research, not external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{DGGGW}
+T.~Depian, R.~Ganian, J.~Greilhuber, M.~Gr\"undel, S.~Wietheger.
+\emph{A Uniform Algorithm for Strict NP on Bounded-Treedepth Graphs}.
+arXiv:2610.06561v1, 5 October 2026. Theorems 1, 9, 53 and Section 6.2.
+\url{https://arxiv.org/abs/2610.06561}.
+\bibitem{Courcelle}
+B.~Courcelle. The monadic second-order logic of graphs. I. Recognizable sets of finite graphs.
+\emph{Information and Computation} 85(1):12--75, 1990.
+\bibitem{ALS}
+S.~Arnborg, J.~Lagergren, D.~Seese.
+Easy problems for tree-decomposable graphs.
+\emph{Journal of Algorithms} 12(2):308--340, 1991.
+\bibitem{GJ}
+M.~R.~Garey and D.~S.~Johnson.
+\emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}.
+W.~H.~Freeman, 1979. Problem SP15, 3-Partition.
+\end{thebibliography}
+\end{document}
