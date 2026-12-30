@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Order-optimal joint permutation routing for the directed-genus reduction}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+The joint parity-routing gadget in our directed-genus reduction can be shortened from quadratic to order-optimal \(\Theta(d\log d)\) switches on \(d\) wires, without changing any local pairwise agreement optimum. The construction compiles a classical one-permutation rearrangeable network using a parity correction and constant-size two-traversal blocks. Consequently the expanded degree-two digraph has \(O(m\log m)\) vertices for an original Eulerian digraph with \(m\) arcs. This is a size improvement of the reduction, not a new end-to-end complexity bound.
+\end{abstract}
+\section{The routing theorem}
+A chronological \(d\)-wire network is a fixed sequence of transpositions of wire positions. A traversal chooses at each switch either that transposition (crossed) or the identity (straight). Later switches multiply on the left. Two traversals agree at a switch if their choices coincide. If the network has \(L\) switches and \(a\) agreements, its induced permutations satisfy
+\[
+\operatorname{sgn}(P)\operatorname{sgn}(Q)=(-1)^{L-a}.
+\tag{1}
+\]
+This follows by counting transpositions across the two traversals.
+
+\begin{theorem}
+For every \(d\ge2\), a fixed network of at most \(48d\lceil\log_2 d\rceil+4\) switches, constructed deterministically, realizes every pair \(P,Q\in S_d\) at minimum agreement cost
+\[
+\mathbf1_{\{\operatorname{sgn}(P^{-1}Q)\ne(-1)^{d-1}\}}.
+\]
+Every fixed binary switch network realizing this minimum for all pairs has at least \(2\log_2(d!)-1\) switches.
+\end{theorem}
+
+\begin{proof}
+First recall the classical rearrangeable one-permutation network idea \cite{waksman}. Here is a direct construction for every number \(d\) of wires, including odd \(d\). Pair the input and output positions into the same fixed pairs, leaving one singleton if \(d\) is odd. Place one switch on each pair in the first and last layers. Designate the first position in each pair as upper and the second as lower, with the singleton upper. Recurse independently on the two fixed subsets of positions. Given a target permutation, form the bipartite multigraph of input groups and output groups, with an edge for each item. Every pair-group has degree two. Its components are even cycles (allowing two parallel edges) and, when \(d\) is odd, a single path between the two degree-one singleton groups. Color edges alternately upper and lower. The singleton path has odd length, so both its terminal edges can be upper. Each pair now contains one item of each color, both on input and on output. The first switches send each item to its prescribed color, the recursive networks route it to the intended output group, and the last switches place it in its intended output position. The one-wire network has no switches. Its length satisfies
+\[
+L(d)=2\lfloor d/2\rfloor+L(\lceil d/2\rceil)+L(\lfloor d/2\rfloor)
+\le d\lceil\log_2 d\rceil .
+\]
+The inequality also follows by counting at most \(d\) switches at each of at most \(\lceil\log_2 d\rceil\) recursive levels. All switches are transpositions of fixed wire labels; there are no hidden fixed permutations.
+
+Fix \(t=(1\ 2)\). For an ordinary network setting, let \(R\) be its current prefix permutation and \(p\in\{0,1\}\) its parity. We transport \(t^pR\) in the first traversal and the identity in the second, always using complementary switch choices. An ordinary skipped switch leaves this invariant unchanged. If the current transposition \(s\) is selected, left multiplication by \(t^{1-p}s t^p\), equal to \(ts\) or \(st\), makes the transported permutation \(t^{1-p}sR\), as required. In particular every even target is obtained in the first traversal with the second remaining the identity.
+
+There is a fixed constant-size implementation of each of these two optional operations. If \(s=t\), the product is the identity. If two transpositions \(a,b\) share one letter, the six chronological switches
+\[
+a,b,a,b,a,b
+\]
+offer \((ba,1)\) with complementary choices: assign switches one and three crossed to the second traversal, all others crossed to the first. The identity pair is obtained by crossing all six in one traversal. Interchanging \(a,b\) reverses the three-cycle. If \(s,t\) are disjoint, use the identity
+\[
+(a\ b)(c\ e)=(a\ b\ c)(b\ c\ e)
+\]
+and two three-cycle blocks in right-to-left chronological order. Thus provide fixed subblocks for \(ts\) and \(st\), each requiring at most two six-switch blocks, and activate at most the appropriate one. The other blocks are jointly idle. One complete compiler has at most \(24L(d)\) switches, all complementary. Exchange the traversal colors to construct a second compiler independently.
+
+Begin with two switches on \(t\), offering \((1,1)\) or \((t,t)\) at zero cost. Follow with the two compilers. This even-length prefix routes every even-even pair directly and every odd-odd pair by first routing \((t,t)\) and then the even pair \(Pt,Qt\). Append a suffix of one switch on \(t\) when \(d\) is even, two when \(d\) is odd. Its length has parity \(d-1\). For target \(P,Q\), choose suffix settings all complementary if the sign product is \((-1)^{d-1}\), or exactly one agreement otherwise (make one switch straight in both). If the suffix induces \(U,V\), the required prefix targets \(U^{-1}P,V^{-1}Q\) have equal signs and can be routed at zero cost. Equation (1) proves the matching lower bound on agreement cost.
+
+Finally there are at most \(2^L\) pairs of all-complementary settings in any fixed length-\(L\) binary network. Exactly \((d!)^2/2\) ordered target pairs have the required sign product and must be realized at zero cost. This gives the asserted counting lower bound, hence order optimality.
+\end{proof}
+
+\section{Consequence for the directed-genus algorithm}
+In the earlier general-degree directed-genus reduction \cite{parent}, a vertex of indegree and outdegree \(d\ge2\) is replaced by a chronological joint routing network with agreement cost equal to its local parity defect. The new network has exactly that interface. Every wire meets a switch and the switch graph on wire positions is connected, because otherwise some target permutation could not route between separate components. Internal arcs follow strictly increasing chronological order; every transition setting partitions all internal segments into input--output paths, with no internal circuit. Original arcs, including loops, connect output and input ports externally.
+
+Accordingly the projection of an expanded Eulerian circuit deletes only internal segments, and any original Eulerian circuit lifts by its chosen local settings to an expanded Eulerian circuit using every arc once. The two circuits lift independently. The sign lower bound and the routing construction preserve the minimum total agreement exactly, and every optimal expanded pair projects optimally. Degree-one chains may be suppressed as in the earlier reduction, and a directed cycle handled directly. If the original digraph has \(m\) arcs, the new expanded graph has
+\[
+O\!\left(\sum_{v:d_v\ge2}d_v\log d_v\right)\subset O(m\log m)
+\]
+vertices and twice as many arcs. Apply Babenko's degree-two optimization \cite{bab} and Chen's formula \cite{chen} exactly as in the earlier proof. In particular the optimal directed embedding is still recovered constructively. No claim is made that the end-to-end optimization runtime is near linear, nor that the counting lower bound applies to other graph reductions or genus algorithms.
+
+\section{Verification and prior}
+The ordinary single-permutation switching idea is classical \cite{waksman}; the earlier reduction credits Anari's use of single-tour routing \cite{anari}. The new contribution is the parity-state compiler preserving the exact two-tour agreement optimum with an order-optimal fixed network. Two independent analytic reviews verified the stage invariant, all constant blocks, arbitrary-degree recursion, suffix and graph interface. A finite diagnostic independently constructed fixed networks and checked every ordinary target through \(d=7\) and every ordered joint target pair through \(d=5\), totaling 5,912 ordinary and 15,016 joint cases. The accompanying checker tests chronological products, exact costs and independence of the switch list from targets; it is supplementary, not the proof.
+
+\begin{thebibliography}{9}
+\bibitem{parent} Stone Mathematical Research, \emph{Maximum orientable directed genus can be computed in polynomial time}, December 30, 2026, joint routing and degree reduction.
+\bibitem{waksman} A. Waksman, A permutation network, J. ACM 15 (1968), 159--163. \href{https://doi.org/10.1145/321439.321449}{doi:10.1145/321439.321449}.
+\bibitem{chen} Y. Chen, The Maximum Orientable Genus of an Eulerian Digraph, \href{https://arxiv.org/abs/2612.27829}{arXiv:2612.27829}, Theorem 3.
+\bibitem{bab} M. Babenko, Orthogonal Euler Tours in 4-Regular Digraphs: A Min--Max Theorem and a Combinatorial Algorithm, \href{https://arxiv.org/abs/2612.46880}{arXiv:2612.46880}, Theorem 1.1.
+\bibitem{anari} N. Anari, Sampling Directed Eulerian Tours in \(\widetilde O(m^{3/2})\) Time, \href{https://arxiv.org/abs/2605.29566}{arXiv:2605.29566}, Section 7.
+\end{thebibliography}
+\end{document}

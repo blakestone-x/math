@@ -14,3 +14,5 @@ The algorithm computes the exact maximum orientable directed genus, produces an 
 The two diagnostics check the routing algebra separately from the proof; they are not an implementation of Babenko's graph optimization routine. The proof explicitly credits Chen, Babenko, Anari's earlier single-tour switching network, and Chen–Gross–Hu's earlier splitting theorem. External priority and peer review remain provisional.
 
 [Proof PDF](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md). Two independent analytic reviews passed.
+
+**Size-optimal routing refinement:** the independently audited [compact joint routing companion](Order-Optimal-Compact-Joint-Routing/README.md) replaces the quadratic switch gadget with Θ(d log d) switches at each degree d, preserving the exact 0/1 local optimum and reducing the expanded graph size to O(m log m). The matching lower bound is only for the universal binary-switch model, not all genus algorithms. No new end-to-end runtime claim.
