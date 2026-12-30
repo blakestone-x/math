@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\title{Polynomial-time sublinear distortion for weighted hypergraph diversities and sparsest cut}
+\author{Blake Stone\\{\small Independent research with substantial OpenAI AI assistance}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an explicitly given weighted hypergraph on \(n\) vertices, we construct in randomized polynomial time a polynomial-dimensional \(L_1\) embedding of its Steiner pseudodiversity with distortion \(O(n^{3/4}\log^{1/4}(2n))\). Its guarantee is simultaneous on every terminal set, without a diversity-value oracle. Combined with the Jozefiak--Shepherd approximate diversity linear program, this gives an \(O(n^{3/4}\log^{1/4}(2n)\log(2r_H))\)-approximation to hypergraph sparsest cut with arbitrary supply and demand hypergraphs of demand rank \(r_H\). The corresponding exact diversity-relaxation gap has the smaller bound \(O(n^{3/4}\log^{1/4}(2n))\).
+\end{abstract}
+
+\section{Statements}
+For a finite weighted hypergraph \(G=(V,E,w)\), its Steiner pseudodiversity \(\delta_G(A)\) is the minimum weight of a connected hyperedge family covering \(A\), zero on empty sets and singletons. Families are connected in their edge-intersection graph. We assume \(G\) is connected. A cut \(U\subset V\) has value \(\chi_U(A)=1\) if \(A\) meets both sides, zero otherwise. A nonnegative weighted list of such cuts is an \(L_1\) pseudodiversity. An embedding is noncontracting with distortion \(D\) if its cut sum \(\tau\) obeys \(\delta_G\le\tau\le D\delta_G\).
+
+\begin{theorem}\label{main}
+Given an explicitly listed connected hypergraph \(G\) on \(n\) vertices with nonnegative rational weights, a randomized polynomial-time algorithm produces a polynomial-size list of rationally weighted cuts such that, with probability at least \(9/10\), 
+\[
+\delta_G(A)\le \tau(A)\le C n^{3/4}\log^{1/4}(2n)\,\delta_G(A)
+\]
+simultaneously for all \(A\subseteq V\), with an absolute \(C\). The algorithm does not evaluate \(\delta_G(A)\).
+\end{theorem}
+Here running time is polynomial in the binary input size, hence may depend on the bit length of weights. In the zero-weight case contract every connected zero-cost component, run on the resulting positive-weight quotient and pull back. A covering family can be projected without increasing cost, and conversely lifted by adding connected zero-weight covers in visited components, so this contraction preserves the Steiner pseudodiversity; if there is only one component return zero.
+
+The construction makes algorithmic the unweighted contraction estimate \cite{First} and the weighted dyadic reduction \cite{Second}. The oracle-only lower bounds in \cite{JS} do not apply to an explicitly supplied weighted hypergraph.
+
+\section{Three polynomial cut constructions}
+\begin{lemma}\label{discrete}
+There is an explicit polynomial-size cut list whose sum \(u(A)\) on an \(m\)-element set is zero for \(|A|\le1\) and lies in \([1,2]\) otherwise.
+\end{lemma}
+\begin{proof}
+For \(m\ge2\) inject the elements into \(\mathbb F_2^k\), \(k=\lceil\log_2m\rceil\), and use all \(2^k\) linear binary functionals as cuts, each with weight \(2/2^k\). Any distinct pair is separated by exactly half the functionals. At most all of them cross a set. The case \(m\le1\) is zero.
+\end{proof}
+
+\begin{lemma}\label{graph}
+For a connected unweighted graph on at most \(n\) vertices, a randomized polynomial-time algorithm gives a noncontracting rational cut embedding of its Steiner diversity with distortion \(O(\log(2n))\), with failure probability at most \(\eta>0\), in time polynomial also in \(\log(1/\eta)\).
+\end{lemma}
+\begin{proof}
+Use the random dominating tree metric of Fakcharoenphol--Rao--Talwar \cite{FRT}, as in the graph Steiner-diversity embedding of \cite{JS}. The graph is connected, its distances are integers between \(1\) and \(n-1\) off the diagonal. Write \(\tau_T(A)\) for twice the minimal subtree length connecting the terminals of \(A\) in one sampled tree. It dominates graph Steiner cost: traverse the minimal subtree in a doubled tour, shortcut to terminals, then replace each terminal-to-terminal jump by a shortest graph path. Conversely, for a graph Steiner tree of \(A\), the union of the random tree paths corresponding to its edges connects \(A\); the expected sum of these edge lengths is \(O(\log(2n))\) times the graph tree length. Thus
+\[
+\delta_{\rm graph}(A)\le \tau_T(A),\qquad
+{\mathbb E}\tau_T(A)\le C_1\log(2n)\delta_{\rm graph}(A).
+\]
+Each tree diversity is an explicit sum of its edge cuts. A standard dyadic-scale FRT construction on the integer metric has at most \(O(n\log(2n))\) tree edges of lengths \(O(n)\); discard vacuous outer levels. Thus \(0\le\tau_T(A)\le M\) for \(M=O(n^2\log(2n))\). The random permutation and scale parameter can be sampled in polynomial-bit computation: the scale parameter on its bounded interval changes cluster memberships only at polynomially many ratios of integer distances to powers of two. The intervals and their probabilities are rational, and a rational midpoint represents each outcome when using fixed dyadic tree edge lengths. One can sample rational probabilities by rejection or approximate them dyadically to a total error smaller than \(\eta\) divided by the total number of samples, with polynomial bit length. The usual dominating tree guarantee and expected logarithmic stretch are unchanged in the exact distribution, and the approximate samples can be coupled to it.
+
+Take \(L=O(M^2(n+\log(1/\eta)))\) independent trees. Hoeffding's inequality and the union bound over at most \(2^n\) sets make their mean differ from its expectation by at most one on all sets, with failure probability at most \(\eta\) after adjusting the absolute constant. Every sample dominates; the additive one in the upper bound is absorbed since every nontrivial connected-terminal graph Steiner cost is at least one. Empty sets and singletons are identically zero. Concatenating the tree cuts with weights divided by \(L\) proves the lemma.
+\end{proof}
+
+The unweighted rank-independent construction in \cite{First} is now algorithmic. For a unit-cost hypergraph on at most \(n\) vertices, greedily form disjoint clusters of more than \(k\) uncovered vertices of a hyperedge; at most \(n/(k+1)\) such clusters are formed, and every hyperedge has at most \(k\) residual singleton vertices. The block graph and its contraction over the large clusters are explicitly computable. The additive range terms in that construction are finite lists of cuts, obtained by sorting graph-distance coordinates and taking consecutive threshold gaps. Lemma~\ref{graph} supplies the contracted graph embedding and Lemma~\ref{discrete} supplies its discrete term. The proof in \cite{First} therefore gives, with simultaneous success on all sets, a polynomial cut list of distortion
+\[
+D_0=\min\{n,C_2\sqrt{n\log(2n)}\}
+\]
+using \(k\) of order \(\sqrt{n/\log(2n)}\), or the singleton-cut elementary bound \(n\) when smaller. The constants may be rounded upward, and the proof only requires an integer \(k\) within a constant factor of this choice. We may use \(D_0\) as a known bound for the entire ground set, even if the component is smaller. The failure probability can be chosen as in Lemma~\ref{graph}.
+
+\begin{lemma}\label{cap}
+Let \(\sigma=\sum_{j=1}^M a_j\chi_{U_j}\) be a rational nonnegative cut list on at most \(n\) vertices, with \(\sigma(A)\ge1\) for every \(|A|\ge2\), and let \(K\ge1\) be an integer at most \(n\). In randomized polynomial time in the list length, bit length, \(n\) and \(\log(1/\eta)\), one obtains a rational cut sum \(T\) satisfying, simultaneously with failure probability at most \(\eta\),
+\[
+\min(K,\sigma(A))\le T(A)\le25\min(K,\sigma(A)).
+\]
+\end{lemma}
+\begin{proof}
+Select the \(j\)-th split independently with probability \(1-e^{-a_j/K}\), partition the vertices by their selected split signatures, and give each nonempty partition block an independent fair binary label. The output is the split defined by these labels. Its crossing probability \(p(A)\) lies between \(\frac12(1-e^{-\sigma(A)/K})\) and \(1-e^{-\sigma(A)/K}\). In particular \(p(A)\ge1/(4K)\) for \(|A|\ge2\), and
+\[
+\frac{1-e^{-1}}2\min(1,\sigma(A)/K)\le p(A)\le\min(1,\sigma(A)/K).
+\]
+Use dyadic probabilities approximating each selection probability to absolute error \(1/(100KM)\), discarding zero cuts. The exponential is computable to this accuracy in polynomial bit complexity: for large positive arguments its exponentially small value can be set to zero, otherwise a Taylor approximation on an interval of length polynomial in the requested precision suffices. By coupling the selection bits the crossing probability \(\widetilde p(A)\) changes by at most \(1/(100K)\), so it is between \(0.96p(A)\) and \(1.04p(A)\) for every nontrivial set. For \(M=0\) or at most one vertex the assertion is trivial under the hypotheses.
+
+Sample \(L=O(K(n+\log(1/\eta)))\) independent splits in this way. Multiplicative Chernoff bounds and a union bound over all sets imply that their empirical crossing frequency lies in \([\widetilde p(A)/2,3\widetilde p(A)/2]\) simultaneously, except with probability at most \(\eta\). Give each sampled split weight \(16K/L\). Then \(16(0.48)(1-e^{-1})/2>1\) and \(16(1.56)<25\), giving the stated inequalities. Singleton and empty values remain zero. No enumeration of subsets is needed for the algorithm.
+\end{proof}
+
+\section{Finite dyadic computation}
+Choose an integer \(K\in[1,n]\) within a factor two of \(\sqrt{nD_0}\) and put \(B=n/K\). All parameters can be obtained by constant-factor dyadic rounding. At each dyadic scale \(t=2^j\), contract components of edges with \(w\le t/B\) and call edges with \(t/B<w\le t\) middle edges, of unit weight in the quotient. Let \(d_t(A)\) be the middle Steiner cost of the image of \(A\), with infinity if it crosses middle components. Use the unweighted embedding just described in every middle component, projecting outsiders to an arbitrary basepoint in that component; add \(K u\) on the component indices, using Lemma~\ref{discrete}. The resulting explicit cut list \(\sigma_t\) satisfies
+\[
+\min(K,d_t(A))\le\min(K,\sigma_t(A)),\qquad \sigma_t(A)\ge1
+\]
+for every nontrivial quotient-terminal set. The second inequality holds because a set in one component has positive integral Steiner cost at least one, and otherwise the component-label coordinate sum contributes at least \(K\). For quotient images of original middle edges \(\sigma_t\le D_0\); cheap edges are singletons. Apply Lemma~\ref{cap} and pull back to get \(\tau_t\).
+
+There are only finitely many necessary sampled levels. For \(t\ge B w_{\max}\) all edges are cheap and the contribution is zero. For \(t<w_{\min}\), the quotient and all component-index cut lists are identical (no cheap or middle edges); sample once at the largest dyadic scale \(t_0<w_{\min}\), and give this sample total weight \(2t_0=\sum_{t\le t_0}t\). The other levels number \(O(1+\log_2(Bw_{\max}/w_{\min}))\), polynomial in the binary input size. All quotient and trial computations and their cut list sizes are polynomial. Set the failure probabilities of each unweighted and cap call small enough that the union bound gives overall failure at most \(1/10\); the number of calls is explicitly polynomial.
+
+On the simultaneous good event define \(\tau=8\sum_t t\tau_t\), with the tail combined as above. For an original edge of weight \(w>0\), the ranges \(t<w\), \(w\le t<Bw\) and \(t\ge Bw\) give respectively \(\tau_t(e)\le25K\), \(\tau_t(e)\le25D_0\), and zero. Geometric summation yields
+\[
+\tau(e)\le400(K+BD_0)w.
+\]
+Intersecting subadditivity extends this to every Steiner cover. Conversely if \(d=\delta_G(A)>0\), choose \(d/(8K)\le t\le d/(4K)\) dyadic. If \(d_t(A)<K\), a covering family of fewer than \(K\) middle edges lifts to original edges costing at most \(Kt\); every visited cheap connected component of \(m\) vertices has a spanning connected family of at most \(m-1\) cheap edges, obtained by successively adding an edge meeting the reached set and bringing a new vertex. The total over components is at most \(n\), costing at most \(nt/B\). Hence the lifted connected cover would cost at most \(2Kt\le d/2\), impossible. The same argument covers the case of a singleton quotient image. Therefore \(\tau_t(A)\ge K\) and \(\tau(A)\ge8tK\ge d\). Finally \(K+BD_0=O(\sqrt{nD_0})\). All cuts have nonnegative rational weights of polynomial binary length; multiplying each indicator coordinate by its weight realizes the asserted \(L_1\) embedding. This proves Theorem~\ref{main}.
+
+\section{Application to arbitrary hypergraph sparsest cut}
+\begin{corollary}
+For explicitly supplied finite hypergraphs \(G,H\) on \(n\) vertices, with nonnegative rational supply capacities and demand weights and demand rank \(r_H\), there is a randomized polynomial-time \(O(n^{3/4}\log^{1/4}(2n)\log(2r_H))\)-approximation to sparsest cut in the model of Jozefiak--Shepherd \cite{JS}. In particular this is \(O(n^{3/4}\log^{5/4}(2n))\) without a rank bound.
+\end{corollary}
+\begin{proof}
+Discard zero-capacity supply edges; if the remaining supply hypergraph has multiple components and a positive demand crosses one, there is a zero-ratio cut. Otherwise all positive demands lie within supply components, and the best component cut is globally optimal among cuts after independent component splitting, since ratios are weighted averages. Work on each nontrivial connected component separately. Ignore singleton demands and components with no positive nonsingleton demand.
+
+Use LP (8) and Corollary B.2 of \cite{JS}: its polynomial-time approximate separation gives an \(O(\log(2r_H))\)-approximate solution with polynomial encoding length. In the authors' rounding framework (Theorem 4.1), the LP variables \(d_U\) on supply edges specify the weighted supply hypergraph (9), and its Steiner pseudodiversity supplies the relaxed objective. In particular this representation requires no additional diversity evaluation. Equivalently, the demand variables \(y_S\) have weighted sum at least one, with \(\sum_{U\in t}d_U\ge y_S\) for each connected covering family \(t\) of \(S\). Under approximate separation, scaling the \(d_U\) by its approximation factor repairs the missed constraints, as in Corollary B.2. Thus the relaxed objective ratio is at most \(O(\log(2r_H))\) times the optimum cut ratio.
+
+Run Theorem~\ref{main} on these explicit supply lengths. Its noncontracting cut list has numerator at most the distortion times the relaxed numerator and denominator at least the relaxed denominator. A sum of nonnegative cut weights therefore has at least one positive-demand cut whose ratio is no greater than the ratio of the sums: this is exactly the rounding argument of \cite[Section 4.2]{JS}. Scan the polynomial list and select the smallest positive-demand ratio. Amplification or smaller per-call failure probabilities gives constant overall success including multiple components. The LP factor appears only once. The product of the factors is the claimed bound.
+\end{proof}
+
+For the exact diversity LP, the existential weighted theorem \cite{Second} requires no approximation loss from separation, hence gives a gap of \(O(n^{3/4}\log^{1/4}(2n))\). These conclusions concern explicitly represented hypergraphs and the existing diversity LP. We may take the better of our guarantee and the rank-sensitive bound from \cite{JS}, namely
+\[
+O(\min(r_G,r_H)\log(2n)\log(2r_H)).
+\] No assertion is made that either bound is optimal.
+
+\begin{thebibliography}{9}
+\bibitem{FRT} J. Fakcharoenphol, S. Rao and K. Talwar, \emph{A tight bound on approximating arbitrary metrics by tree metrics}, J. Comput. System Sci. 69 (2004), 485--497.
+\bibitem{JS} S. Jozefiak and F. B. Shepherd, \emph{Diversity embeddings and the hypergraph sparsest cut}, \href{https://arxiv.org/abs/2303.04199}{arXiv:2303.04199}, especially Theorems 3.17 and 4.1, LP (8), and Corollary B.2.
+\bibitem{First} B. Stone, \emph{Square-root lower bounds and unweighted upper bounds for diversity embeddings}, 2026, \href{https://github.com/blakestone-x/math/tree/b38e7689741d51be577381b3803edd7510a15dd5/Geometry/BryantTupper-Kaminski-DiversityEmbedding-SquareRootLower-UnweightedNearMatchingUpper-MetricOnlyLinearObstruction-20261230}{companion proof}.
+\bibitem{Second} B. Stone, \emph{A sublinear upper bound for embedding arbitrary finite diversities into \(L_1\)}, 2026, \href{https://github.com/blakestone-x/math/tree/6d09ec569ab7db6bd2a5e50e395410d83d2eef87/Geometry/BryantTupper-Kaminski-AllWeightedDiversityEmbedding-SublinearNThreeQuartersLogQuarterUpper-20261230}{companion proof}.
+\end{thebibliography}
+\end{document}
