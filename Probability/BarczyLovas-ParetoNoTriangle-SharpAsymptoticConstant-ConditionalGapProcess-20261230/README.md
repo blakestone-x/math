@@ -9,3 +9,7 @@ The positive finite constant is represented by two absolutely convergent series 
 The finite-sample Pareto formulas of Barczy–Lovas, arXiv:2611.04436v1, Section 3, and the classical uniform and exponential Fibonacci formulas are the antecedents. The theorem here concerns large n at fixed Pareto exponent.
 
 [Paper (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex)
+
+## Generalization
+
+[All fixed polygon orders: sharp probability and conditional gap processes](../BarczyLovas-ParetoNoFixedPolygon-AllOrders-SharpConstant-ConditionalGapProcesses-20261230/README.md).

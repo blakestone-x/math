@@ -12,3 +12,7 @@ Zhou's prior marginal Frobenius formula, rate, mean and Apéry construction are 
 - [TeX](manuscript.tex)
 - [Exact finite diagnostic](checker.py) and [output](checker.out)
 - [Verification](VERIFICATION.md)
+
+## Formal finite genus formula
+
+[Lean 4 actual numerical semigroup and Farey genus identities](Lean/FareyGenus/README.md).

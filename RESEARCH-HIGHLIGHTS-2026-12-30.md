@@ -235,4 +235,9 @@
 
 | Number theory | [Discriminator sequences: exact divisibility-chain classification](Number-Theory/BasicSanna-DiscriminatorSequences-DivisibleChains-ExactFiniteAndInfinitePhase-UniversalPrimeReservoir-20261230/README.md): all finite divisible chains, exact infinite static-prime-power phase, recurrent-prime realization, and a universal nonsummable prime reservoir with upper relative density one. |
 
+| Convex geometry | [Maximal affine hyperplane sections near the ball](Geometry/DOrnano-MaximalHyperplaneSection-MO358940-LocalBallCounterexamples-AllDimensionsFivePlus-ExactSecondOrderPhase-20261230/README.md): explicit smooth counterexamples in every dimension at least five and the exact second-order dimension phase. |
+| Graph algorithms | [Generalized queue-layout extension](Graph-Algorithms/DepianFinkGanianNollenburg-GeneralizedQueueLayoutExtension-SevenQueues-FeedbackVertexTwo-NPComplete-20261230/README.md): NP-complete for seven fixed queues, all edge assignments prescribed and feedback vertex number at most two. |
+| Probability | [Pareto polygon avoidance in every fixed order](Probability/BarczyLovas-ParetoNoFixedPolygon-AllOrders-SharpConstant-ConditionalGapProcesses-20261230/README.md): sharp equivalent including positive constant and conditional gap processes, with an exact renewal-variance identity. |
+| Formal mathematics | [Zhou's finite Farey genus formula](Number-Theory/Zhou-FrobeniusGenus-AdjoiningGap-JointFareyLaw-ExactDensitySupportAndAllMixedMoments-20261230/Lean/FareyGenus/README.md): actual numerical semigroup and Apéry gap counts, 33 Lean declarations. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
