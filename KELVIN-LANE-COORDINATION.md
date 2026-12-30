@@ -284,3 +284,6 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Remaining double-quadrilateral T5 exact boundary certificate | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Double-Quad-Hyperbolic-Cycle-Certificate/README.md) |
 
 | Probability | [Yahata 2612.46689v1](https://arxiv.org/abs/2612.46689v1) / [Letac 2022](https://arxiv.org/abs/2104.05510v2) | Dual spectra of dilogarithm and equally spaced three-point laws | [Audited](Probability/Kelvin-Yahata-Letac-Dilogarithm-Dual-Three-Point-Phase-20261230/README.md) |
+
+| Combinatorics | [Sanyal 2612.45590v1](https://arxiv.org/abs/2612.45590v1) | Exact Q7.2 negative answer all d≥4; Q7.1 remains open | [Audited](Combinatorics/Kelvin-Sanyal-Unconditional-Lattice-Full-Support-Top-Homology-20261230/Question72-Counterexample/README.md) |
+| Probability | [Chen–Sun–Xie–Zhang 2612.46692v1](https://arxiv.org/abs/2612.46692v1) | Sharp Sobolev arithmetic centering and fixed-sampling CLT | [Audited](Probability/Kelvin-ChenSunXieZhang-Sharp-Sobolev-Arithmetic-Centering-20261230/README.md) |
