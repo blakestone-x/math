@@ -1,0 +1,7 @@
+# Complete graphical configurations on products: exact dimensions and rigidity
+
+This companion to the [single-factor graphical dimension theorem](https://github.com/blakestone-x/math/tree/main/Algebraic-Geometry/Kelvin-ChenGounelasOttem-Graphical-Configuration-Complete-Subvariety-Exact-Dimension-20261230) determines the exact global and general-point maximum complete-subvariety dimension for products of projective spaces (any algebraically closed field) and products of complex smooth projective varieties with projective-space rational Betti numbers. Each graph edge must have a separating factor; equivalently one optimizes over edge partitions. For products of projective lines and connected graphs it classifies all maximizers, with an exact through-point criterion and a concrete point where the global maximum cannot be reached.
+
+Primary source: [Chen–Gounelas–Ottem, arXiv:2612.46231v1, Section 5](https://arxiv.org/abs/2612.46231v1). Its Lemmas 5.1–5.2 supply earlier lower bounds; no novelty is asserted for the general-point lower bound on products of curves alone. [Castillo et al., arXiv:2005.07808](https://arxiv.org/abs/2005.07808), Theorem A, is the multidegree-positivity theorem used in the rigidity proof. We do not assert that the sufficient pointwise condition for general products is necessary, nor extend the separate K3 result.
+
+Two independent nonauthor analytical reviews passed this companion. See [verification](VERIFICATION.md). [Manuscript](manuscript.pdf) · [Editable source](manuscript.tex). No external expert acceptance asserted.
