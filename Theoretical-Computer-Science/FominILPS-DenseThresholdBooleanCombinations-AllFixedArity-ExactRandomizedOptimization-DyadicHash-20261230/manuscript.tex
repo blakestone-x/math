@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Exact randomized optimization of dense threshold constraints\\by one-sided dyadic hashing}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a linear number of constraints, each an arbitrary Boolean function of a fixed bounded number of dense linear threshold or interval predicates, we give a randomized exact maximum-satisfiability algorithm with a strict constant saving in the exponential base. The result permits arbitrary binary-encoded coefficients in the linear forms, fixed bounded violation penalties, and fixed finite variable alphabets. We extend a moderate-dimensional interval-query recursion using a one-sided hash of dyadic prefix boxes. Every compressed pair cost upper-bounds its true cost, and a fixed optimum is represented exactly with sufficient probability to give a strict exponent saving after repetition.
+\end{abstract}
+
+\section{Problem and statement}
+Fix a label alphabet $[q]$, with $q\ge2$. There are $n$ variables, and at most $Cn$ constraints for constant $C$. Each constraint is an arbitrary Boolean function of at most $r$ atomic predicates, for fixed $r$. An atomic predicate tests whether an additive sum of binary-encoded rational variable contributions belongs to a union of at most $R$ intervals, for fixed $R$. Endpoints, contributions, and predicates may vary with the instance; the linear forms may depend on every variable.
+
+A violated constraint has a nonnegative integer penalty bounded by a fixed constant. The goal is an assignment minimizing total penalty, with maximizing satisfied (or violated) weight equivalent by complementing the predicate objective. One may also prescribe label lists and lower, upper, or exact cardinalities of each label.
+
+\begin{theorem}
+For fixed $q,C,r,R$ and penalty bound, the above optimization problem admits a randomized exact algorithm returning a witnessing assignment in time $O^*((q-\varepsilon)^n)$ for some $\varepsilon>0$, with bounded error. Here $O^*$ suppresses polynomial factors in the instance's encoding size.
+\end{theorem}
+
+This extends the bounded-arity exact-counting and single-atomic optimization results of the interval-union companion~\cite{interval}. The important change is that optimization can now evaluate any bounded-arity Boolean function, not merely one shifted interval union. In particular, sparse CNF in the number of clauses, with fixed width and arbitrary dense linear-threshold literals, admits an exact randomized maximization algorithm with a constant base below two. Previous threshold-circuit algorithms with a linear number of \emph{wires}~\cite{ips} and dense 0--1 ILP feasibility with a linear number of inequalities~\cite{ilps} are important separate antecedents. The top penalty weights in the present theorem are bounded; arbitrary binary weights on the outputs of the lower threshold gates are not included.
+
+\section{Rank blocks and conservative predicates}
+Split the variable set into two nearly equal sides. Each data item is an assignment on the first side; each query is an assignment on the second. Each atomic coordinate is a first-side partial sum, with a query-specific union of translated intervals obtained by subtracting the second-side partial sum. There are at most $N=q^{\lceil n/2\rceil}$ items on each side and $O(\log N)$ atomic coordinates and constraints.
+
+We use the rank-block recursion of~\cite{interval}, itself an extension of Chan's range-counting recursion~\cite[Section 3]{chan}. In a subproblem, choose an unrounded coordinate and order its data values and every query's interval boundary cuts together, with inclusivity/exclusivity respected on ties. Divide them into $s$ consecutive blocks of almost equal size, for a large fixed integer $s$. A pair is a boundary pair if the data item's block contains one of that query's cuts. For each block make an exact branch on its data items and the queries with a cut there, retaining the unrounded coordinate. Also make one rounded branch retaining all items and replacing that coordinate by its block index.
+
+In the rounded branch a query gives a block status true, false, or unknown. The unknown status is used precisely for blocks containing one of its boundary cuts; all other statuses are exact. For minimization, if any atom of a constraint has status unknown, define the constraint's rounded penalty to be its full violation penalty; otherwise evaluate its actual Boolean function. This conservative assignment never decreases a pair's cost. Nonboundary pairs preserve cost at the chosen coordinate, and every boundary pair is present in its unique exact branch. Hence the minimum over branches equals the parent's exact minimum, also when previously rounded coordinates already give unknown statuses. To maximize a weighted count, minimize its complement instead.
+
+The number of exact branches is at most $s$. If $m$ denotes the total number of items in the two lists, each exact branch has size at most
+\[
+C_Rm/s,\qquad C_R=2R+2,
+\]
+for $m\ge s$: every retained query is charged to an endpoint occurrence in that block. Stop with direct computation if $m\le\max(s,\sqrt N)$ or a list is empty.
+
+Each rounded atom's three status classes in the block alphabet are unions of $O(R)$ intervals. There are at most $2R$ unknown blocks, and the membership status of all other blocks changes only at cuts. A block without data can receive its consistent status from the order of its rank-list entries. This bounded interval structure of the block categories is used below.
+
+\section{One-sided compressed violation vectors}
+Put $L=1+\lceil\log_2 s\rceil$, and view every block index as an $(L-1)$-bit string, with unused indices padded if needed. Any interval of block indices is the disjoint union of $O(L)$ dyadic intervals, each specified by a prefix of its binary strings.
+
+Consider a terminal constraint of arity $k\le r$. For each of its atoms and each query, partition each status class into disjoint dyadic intervals. For each status tuple on which the conservative penalty indicator equals one, take the Cartesian products of the corresponding dyadic intervals. These boxes are mutually disjoint, both within one status tuple and across different status tuples. Their number is at most
+\[
+M=(C_1 L)^r
+\]
+for a constant $C_1$ depending on $r,R$. A particular data tuple belongs to exactly one forbidden box if the constraint is violated under the conservative rule, and to no forbidden box otherwise. Each box is specified by a tuple of prefix lengths $\lambda\in\{0,\ldots,L-1\}^k$ and the tuple of corresponding prefixes.
+
+For every constraint and every prefix-length tuple $\lambda$, independently choose a hash from possible prefix tuples of those lengths to $[B]$, with collision probability at most $1/B$ on distinct tuples. Fully independent random tables suffice, since $s,r$ are fixed.
+
+Make $B$ Boolean coordinates for each such constraint and length tuple. A data item marks the bucket corresponding to the hash of its prefix tuple. A query marks the bucket of every forbidden box having those prefix lengths, using a Boolean OR when buckets coincide. The ordinary dot product of these vectors, summed over the length tuples, is a nonnegative integer at least the true conservative indicator for that constraint: actual membership of a forbidden box always contributes one. A false extra contribution requires a collision with a different forbidden box's prefix tuple. For any fixed pair, by a union bound the probability of any false contribution to this constraint is at most $M/B$.
+
+Over all constraints the hashed dot product is therefore an upper bound on the desired pair cost. Bounded integer penalties are implemented by coordinate copies. For a fixed data--query pair the probability that its whole hashed cost is exact is at least
+\[
+(1-M/B)^{c_0\log_2m}\ge m^{-\kappa},
+\qquad
+\kappa=\frac{2c_0 M}{B\ln 2},
+\]
+if $B\ge2M$. Here $c_0$ is a fixed constant, because a terminal subproblem with $m>\sqrt N$ has at most $O(\log N)=O(\log m)$ constraints. The product bound uses independence of hashes belonging to distinct constraints. The Boolean vector dimension is $O(BL^r\log m)$.
+
+\section{Recovering an optimum}
+For Boolean vectors $U,W$ in dimension $D$, augment them to
+\[
+(U,1-U,0^D),\qquad(W,0^D,1-W).
+\]
+They have equal weight $D$, unchanged cross inner product, and Hamming distance $2D-2\langle U,W\rangle$. Thus exact maximum bichromatic Hamming distance minimizes hashed cost.
+
+Alman, Chan and Williams~\cite[Theorem 1.4]{acw} provide randomized exact Hamming nearest and farthest neighbor search. For dimension $c\log m$ their running time is
+\[m^{2-1/O(\sqrt c\log^{3/2}c)},\qquad c\log m\ll\log^3m/\log^5\log m.\] For us $c=O(BL^r)$ is fixed at each choice of the recursion parameter. Duplicate padding items to balance the lists, with complementary-pair side-specific IDs if distinct points are needed; every cross distance gains the same additive constant. The terminal search has a positive exponent saving
+\[
+\delta\ge\frac{a}{\sqrt{BL^r}\log^{3/2}(2BL^r)}
+\]
+for a fixed $a>0$.
+
+Fix one optimum pair for the \emph{true} terminal cost. With probability at least $m^{-\kappa}$ its hashed cost is exact. In that event the optimum hashed cost equals the optimum true cost, since no pair's hashed cost is below its true cost. Therefore a hashed-optimal witness, evaluated directly, is a true optimum. In every event, returned candidates can be directly evaluated and cannot beat the true optimum.
+
+Repeat independently $O(m^\kappa\log N)$ times, keeping the candidate of smallest true cost. Amplify the Hamming search's correctness, if needed, by a logarithmic factor. The optimal-pair event together with a successful Hamming call has probability at least a constant times $m^{-\kappa}$ per trial. Consequently the terminal's failure probability can be made $N^{-K}$ for any prescribed constant $K$.
+
+Take $B$ to be a sufficiently large fixed constant times $\lceil (L+1)^{4r+6}\rceil$. As $s$ grows,
+\[
+\kappa=O(L^{-3r-6}),\qquad
+\delta=\Omega\left(\frac{L^{-(5r+6)/2}}{\log^{3/2} L}\right).
+\]
+Hence $\kappa\le\delta/2$ for sufficiently large fixed $s$. After repetitions the terminal search still saves
+\[
+f_s\ge\delta/2=\Omega((\log s)^{-C_2})
+\]
+for a fixed $C_2$. The dyadic hash is important here: using a coordinate for every complete tuple of block indices would instead give a dimension of order $s^r\log m$.
+
+\section{Full running time}
+For completeness we give the recursion estimate. Let $j$ be the number of unrounded coordinates, with initially $j\le c_3\log_2N$. Put $\alpha=3/2$, and reduce $f_s$ if necessary to be at most $(2-\alpha)/2$. For a sufficiently large polynomial factor $K_0$ in the maximum coordinate bit length and $\log N$, set $K=K_0N^{2-\alpha-f_s}$. Each terminal cost, including direct small subproblems, is at most $Km^\alpha$. The sum of $m_i^\alpha$ over exact children is at most
+\[
+\mu m^\alpha,\qquad \mu=C_R^\alpha s^{1-\alpha}=O_R(s^{-1/2}).
+\]
+Let $\gamma=4\mu$ and take $s$ so large that $\mu\le1/4$. Induction on $(j,m)$ bounds the total work by $(1+\gamma)^jKm^\alpha$. Indeed the child costs are at most $\mu+1/(1+\gamma)\le1-\mu$ times this expression, with the remaining fraction covering polynomial-per-item direct work.
+
+The full time bound is consequently
+\[
+N^{2-f_s+c_3\log_2(1+\gamma)}\operatorname{poly}(b,\log N),
+\]
+where $b$ is the maximum coordinate bit length. Since $f_s$ decreases only as an inverse fixed power of $\log s$ while $\mu$ decreases as $s^{-1/2}$, a sufficiently large fixed $s$ achieves $c_3\log_2(1+\gamma)\le f_s/2$. The resulting saving in the $N$-exponent is strictly positive. The recursion tree is independent of hash and oracle randomness; it has polynomially many nodes. Amplify the terminal errors sufficiently and use a union bound. Within a successful run, exact terminal minima and conservative branch minima reconstruct an actual optimum; direct evaluation at the root verifies the returned assignment's score.
+
+Finally $N=q^{\lceil n/2\rceil}$ gives $O^*((q-\varepsilon)^n)$ time. Grouping side assignments by their $q$ label counts and filtering individual forbidden labels accommodates all stated cardinality and list restrictions with polynomial overhead.
+
+\begin{corollary}
+For each fixed clause width and linear clause-density bound, maximum satisfiability of CNF clauses over arbitrary dense linear-threshold literals has a randomized exact algorithm with a strict constant saving in the base two. The same applies to bounded-arity combinations of shifted interval-union neighborhood predicates, including variable weighted local conditions.
+\end{corollary}
+The corollary is unconditional as an algorithmic statement. In the neighborhood setting, if the vertex's own label is on the data side, include that label in the coordinate's lexicographic order; if it is on the query side, the query selects the appropriate interval union. For arithmetic intervals of a common input modulus, order the data by residue and partial sum as in the interval companion. All of the interval-count bounds are preserved. The deterministic counting result of that companion remains unchanged.
+
+\begin{thebibliography}{9}
+\bibitem{interval} B. Stone. Subexhaustive generalized domination, unions of interval queries, and dense threshold constraints. Companion manuscript, 2026.
+\bibitem{chan} T. M. Chan. Orthogonal range searching in moderate dimensions: k-d trees and range trees strike back. \href{https://tmc.web.engr.illinois.edu/high_ors3_17.pdf}{Author manuscript}, 2017, Section 3.
+\bibitem{acw} J. Alman, T. M. Chan, R. Williams. Polynomial representations of threshold functions and algorithmic applications. \href{https://arxiv.org/abs/1608.04355}{arXiv:1608.04355}, 2016, Theorem 1.4.
+\bibitem{ilps} R. Impagliazzo, S. Lovett, R. Paturi, S. Schneider. 0--1 integer linear programming with a linear number of constraints. \href{https://arxiv.org/abs/1401.5512}{arXiv:1401.5512}, 2014.
+\bibitem{ips} R. Impagliazzo, R. Paturi, S. Schneider. A satisfiability algorithm for sparse depth-two threshold circuits. \emph{FOCS 2013}. \href{https://arxiv.org/abs/1212.4548}{arXiv:1212.4548}.
+\end{thebibliography}
+\end{document}

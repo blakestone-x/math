@@ -1,0 +1,6 @@
+# Verification and provenance
+
+Two independent mathematical reconstructions (root and prior lanes) passed the exact 13,017-byte proof note. The audits covered finite endpoints and the isolated-support formula, singular-target and W-infinity recovery, all infinite-endpoint constructions, weighted l1 characterization and tail criterion, lower semicontinuity, bounded-band formula and cluster intervals. The exact lattice examples follow by substitution. This is a prose proof, not a Lean formalization.
+
+Prior formal result: @pankajarm, Dec 24, 2026, [Left to Solve MO322809](https://lefttosolve.com/p/mo-322809), [PR 348286](https://github.com/lefttosolve2/open-math-agents/pull/348286), [actual proof](https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/proofs/mo-322809.lean) lines 69–124. It uses countable small-diameter cells and atomless exact concentration, to test continuity/smoothness at Q. This prior and classical Csiszár divergence/Young measure relaxation are credited. Direct current own-repository and WRS 14,045-record searches and focused historical searches found no exact isolated-support upper envelope or weighted tail criterion. This is not a first claim for the original geodesic smoothness question; nor do we claim the searches exhaustive.
+
