@@ -1,0 +1,3 @@
+Pinned local stdin compilation EXIT 0, no warnings or errors. 15 theorem axiom reports; only propext, Classical.choice, Quot.sound. Exact separate importer supplied for independent fresh replay. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Scope: actual finite obligation covering, compression and harmonic selection; not full metric graph PTAS or algorithmic complexity.
+
+Independent root fresh pinned build EXIT0: 15 declarations and 15 independent importer reports (30 matching standard-or-fewer reports). Explicit uniform compression feasibility and support under local access bounds inspected. Metric graph derivation and runtime remain prose.

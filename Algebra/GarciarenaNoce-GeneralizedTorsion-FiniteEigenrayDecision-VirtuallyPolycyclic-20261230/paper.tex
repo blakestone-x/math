@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=0.85in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathcal C}
+\title{Deciding generalized torsion in virtually polycyclic groups by a finite eigenray certificate}
+\author{Independent research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Combining Garciarena--Noce's generalized-torsion reduction with the cone Lie--Kolchin theorem of Keum, Oguiso and Zhang, we give a finite algebraic certificate and uniform decision procedure for the existence of a nonempty zero-sum list of vectors in a rational orbit of a virtually solvable matrix group. This decides generalized torsion for finitely presented groups promised to be virtually polycyclic. We also obtain an exact relative-centralization criterion when the action on the rational abelianization of the normal closure has unit-modulus spectrum; the spectral hypothesis follows from absence of a free positive semigroup. All group-theoretic conclusions assume that the normal closure is finitely generated and amenable wherever Garciarena--Noce's theorem is invoked.
+\end{abstract}
+\section{A finite rational orbit test}
+\begin{theorem}\label{orbit}
+Given rational invertible matrices generating a virtually solvable group $\Gamma$ and a rational vector $v$, one can decide whether
+\[
+ A_1v+\cdots+A_sv=0,\qquad s\ge1,\quad A_i\in\Gamma.
+\]
+Repetitions are permitted. If no sum exists, a finite real-algebraic certificate exists.
+\end{theorem}
+\begin{proof}
+Restrict to the rational orbit span, computed by adjoining images under the generators and inverses until the span stabilizes. If $v=0$, the answer is affirmative. Otherwise the orbit spans the resulting real space $M$. A finite rational orbit subset whose convex hull contains zero would yield a rational convex relation (by rational linear feasibility); clearing denominators gives a nonempty integer sum. If no sum exists, every finite orbit subset is strictly separated from zero. Normalize a separating functional on the dual unit sphere. Compactness and the finite intersection property imply that
+\[
+ \C=\{f\in M^*: f(Av)\ge0\text{ for all } A\in\Gamma\}
+\]
+contains a nonzero element. This closed convex cone is pointed because the orbit spans, and is invariant under the dual group action. Conversely, if $0\ne f\in\C$ and $\sum A_i v=0$, applying $fB$ for every $B\in\Gamma$ forces every nonnegative term $fBA_iv$ to vanish. As $BA_i$ ranges over the group, $f$ is zero on the orbit, a contradiction.
+
+The cone theorem of Keum, Oguiso and Zhang \cite[Thm.~2.3]{KOZ} gives a common eigenray of a finite-index subgroup of the virtually solvable dual group. Pass to its normal core $H\le\Gamma$. Let $h_1,\ldots,h_u$ generate $H$ and choose a finite transversal $r_i$ so every $A\in\Gamma$ is $hr_i$. A finite certificate of nonexistence is
+\begin{equation}\label{cert}
+ f\ne0,\qquad f h_j=t_j f,\quad t_j>0,\qquad f(r_i v)\ge0.
+\end{equation}
+The action is written with row functionals; preserving a ray under inverses is equivalent to preserving it under the matrices themselves. A positive scalar action on generators also holds on every $h\in H$. Thus any such certificate gives $f\in\C$, and the preceding argument proves soundness.
+
+The algorithm dovetails two searches. The affirmative search enumerates finite nonempty lists of words in the rational matrices and their inverses and tests sums exactly. For the negative search, enumerate all maps of the free group on the supplied generators to finite symmetric groups by enumerating generator permutations. For each finite image, compute Schreier generators of the kernel and transversal words. Their matrix images generate a normal finite-index subgroup of $\Gamma$ and provide a possibly redundant transversal. Solve (\ref{cert}) by real closed field quantifier elimination, encoding $f\ne0$ by $\sum f_i^2>0$. Every feasible instance is sound. The finite-index normal subgroup from the cone theorem has a finite-index normal preimage in the free group, realized by a finite regular permutation quotient, so some enumerated instance succeeds when the answer is negative. The promise guarantees termination. Quantifier elimination also gives an algebraic certificate whenever it is feasible. No complexity or general orbit-hit claim is made.
+\end{proof}
+\section{Generalized torsion and finite presentations}
+An element $g$ is generalized torsion if a nonempty product of conjugates of $g$ equals the identity. Write $N=\langle g^G\rangle$, and suppose $N$ is finitely generated and amenable. Garciarena--Noce \cite[Theorem A]{GN} prove that generalized torsion of $g$ is equivalent to generalized torsion of its image in $G/N'$. Set $M_\Q=(N/N')\otimes\Q$, $v=g\otimes1$, with conjugation image $\Gamma$. The orbit spans $M_\Q$. A positive orbit relation in $M_\Q$ is equivalent to a positive relation in $N/N'$: in one direction tensoring is immediate; in the other, the corresponding sum in the finitely generated abelian group is torsion, so repeat the list enough times. Theorem A then gives the criterion in $G$.
+\begin{corollary}\label{pc}
+If the matrices and vector above are effectively given and $\Gamma$ is finitely generated virtually solvable, generalized torsion of $g$ is decidable. In particular generalized torsion is uniformly decidable given an arbitrary finite presentation promised to define a virtually polycyclic group and a word in its generators.
+\end{corollary}
+\begin{proof}
+The first statement follows from Theorem~\ref{orbit}. If $G$ is finitely generated virtually polycyclic, it is amenable and every subgroup is finitely generated (polycyclic groups satisfy the ascending chain condition, which passes to finite extensions). The conjugation image is finitely generated amenable and linear in characteristic zero, hence virtually solvable by the Tits alternative. With effective polycyclic-by-finite normal forms, construct the normal closure by beginning at $\langle g\rangle$ and adjoining conjugates of current generators by the given group generators and inverses until membership tests show no enlargement. This terminates by the ascending chain condition. The resulting subgroup is normal and generated by conjugates, so is $N$. Standard effective polycyclic subgroup and presentation algorithms \cite{HEO,SH} give a finite presentation and each conjugation in its generators. Abelianize via the integral relation matrix and Smith normal form; quotient torsion to obtain the rational action and vector.
+
+For completeness the effective representation can be recovered under the finite-presentation promise. Enumerate finite permutation representations of the given generators satisfying all relators, and compute finite Reidemeister--Schreier presentations of their kernels $K$. Some kernel is polycyclic: take the normal core of a finite-index polycyclic subgroup and its finite quotient. Dovetail these kernels with all consistent finite polycyclic presentations (consistency is decidable by collection tests \cite{HEO}), and with pairs of word maps and finite formal consequences proving they respect relations and are mutually inverse on generators. This search eventually certifies an isomorphism with a polycyclic kernel. No word-problem oracle for the unknown kernels is required. With the certified presentation and quotient transversal, a word in $G$ is reduced by its finite quotient and rewritten in kernel generators, then collected. For any finitely generated subgroup $S$, enumerate its finite quotient image and transversal words in its generators; Schreier rewriting gives a finite generating list of $S\cap K$. Exact subgroup computations in $K$ then decide membership in $S$ after quotient reduction and give a polycyclic presentation of $S\cap K$. Combining this presentation with the finite quotient multiplication cocycles and conjugation relations gives a finite presentation of $S$: the relations reduce every word to a kernel normal form and quotient representative, which are unique in $G$. These are precisely the operations needed above. No termination claim is made outside the promise.
+\end{proof}
+\section{Unit-circle action and relative centralization}
+\begin{theorem}\label{unit}
+Let $g\in G$, with $N=\langle g^G\rangle$ finitely generated amenable. Suppose every eigenvalue of every conjugation action on $(N/N')\otimes\Q$ has modulus one. Then
+\[
+ g\text{ is generalized torsion}\quad\Longleftrightarrow\quad
+ g\text{ has finite order in }G/[N,G].
+\]
+This is also equivalent to $N/[N,G]$ being finite. Neither $G$ nor its conjugation image need be finitely generated.
+\end{theorem}
+\begin{proof}
+The forward implication holds because all conjugates have the same image after centralization, and $N/[N,G]$ is generated by the image of $g$. For the reverse, suppose $g$ is not generalized torsion. By Theorem A and the rational orbit equivalence, the cone $\C$ in the proof of Theorem~\ref{orbit} is nonzero and pointed (finite generation of the matrix group was not used in the separation). Its orbit span has dimension $d\ge1$. The action preserves the integral lattice $N/N'$ modulo torsion. Choose a prime $p>2d$. The kernel $\Gamma_0$ of reduction modulo $p$ is normal finite-index. For $A\in\Gamma_0$, the integral trace is congruent to $d$ modulo $p$ and belongs to $[-d,d]$, hence equals $d$. Every eigenvalue has real part at most one; their real parts sum to $d$, so all eigenvalues equal one. The whole subgroup is therefore unipotent. Kolchin's simultaneous triangularization theorem gives a common flag for the dual action with identity successive quotients (over $\R$, induct on the dimension using real or imaginary parts of a complex common fixed vector).
+
+Choose the smallest flag subspace $W$ meeting $\C$ nontrivially, and $0\ne f\in W\cap\C$. If any $h\in\Gamma_0$ fails to fix $f$, let $a\ge1$ be maximal with $(h-I)^a f\ne0$ in dual action notation. Then $n^{-a}h^nf\longrightarrow (h-I)^af/a!$, a nonzero earlier flag vector in the closed cone, a contradiction. Thus $f$ is fixed by $\Gamma_0$. Sum its translates over the finite quotient $\Gamma/\Gamma_0$; the sum is invariant and nonzero, because each summand is a nonzero cone element and the cone is pointed. This invariant functional is positive on $v$: it is nonnegative there and if zero, it vanishes on the orbit span. It pulls back to a $G$-invariant homomorphism $N\to\R$ nonzero at $g$. This factors through $N/[N,G]$, so the image of $g$ there has infinite order. The contrapositive proves the reverse implication.
+\end{proof}
+\begin{corollary}
+The hypothesis on eigenvalues in Theorem~\ref{unit} holds if $G$ contains no free positive semigroup on two generators. Consequently the conclusion applies to locally subexponential-growth groups for every element with finitely generated normal closure.
+\end{corollary}
+\begin{proof}
+If the conjugation action of $x\in G$ has an eigenvalue $|\lambda|>1$, choose a nonzero complex left eigenfunctional $f$ and $n\in N$ with $f(v_n)\ne0$ on the image of $n$ in $M_\Q$. Such $n$ exists because the lattice spans. Choose $k$ with $|\lambda|^k>2$. Each positive word in $x^k,nx^k$ has the form
+\[
+ \left(\prod_{j=0}^{L-1}x^{kj}n^{\epsilon_j}x^{-kj}\right)x^{kL},\qquad \epsilon_j\in\{0,1\}.
+\]
+For two words of the same length, cancel the final factor and apply $f$ in $M_\Q$. A nonzero binary difference has largest power of $\lambda^k$ strictly dominating the sum of all lower powers, so the words differ. Different lengths have action matrices $A^{kL}$ with different eigenvalue moduli, since conjugation by $n$ is trivial on $N/N'$. Thus the two elements freely generate a positive semigroup, a contradiction. An eigenvalue of modulus below one is handled by $x^{-1}$. If every finitely generated subgroup has subexponential growth, no such semigroup exists and a finitely generated normal closure is amenable by the standard growth criterion. No claim is made that the no-free-semigroup property alone implies amenability, or that all normal closures in intermediate-growth groups are finitely generated.
+\end{proof}
+\section{Scope and prior work}
+The cone theorem is a classical result, not a claim of new cone theory. The finite-eigenray application combines it with the specific Garciarena--Noce reduction. Bastos--Mendon\c ca \cite{BM} treat virtually abelian groups; Bastos--Schneider--Silveira \cite{BSS} treat nilpotent and FC groups. The relative centralization criterion here is not asserted for arbitrary exponential-growth groups: for instance in $BS(1,2)$ the base generator is not generalized torsion, yet becomes trivial after centralization. The group embeds in the affine group of the real line, where all conjugates of the base translation are positive translations, verifying that contrast. No general matrix orbit membership, arbitrary linear groups, infinite normal-closure or branch-group question is claimed.
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{GN} M. E. Garciarena and M. Noce, \emph{Generalized torsion in amenable groups}, arXiv:2612.45372v1, 2026.
+\bibitem{KOZ} J. Keum, K. Oguiso and D.-Q. Zhang, \emph{Conjecture of Tits type for complex varieties and theorem of Lie--Kolchin type for a cone}, Math. Res. Lett. 16 (2009), 133--148, Theorem 2.3; arXiv:math/0703103.
+\bibitem{HEO} D. F. Holt, B. Eick and E. A. O'Brien, \emph{Handbook of Computational Group Theory}, Chapman \& Hall/CRC, 2005, Section 12.4.
+\bibitem{SH} S. K. Sinanan and D. F. Holt, \emph{Algorithms for polycyclic-by-finite groups}, J. Symbolic Computation 79 (2017), 269--284.
+\bibitem{BM} R. Bastos and J. Mendon\c ca, \emph{Generalized torsion elements in infinite groups}, DOI:10.1090/proc/17454.
+\bibitem{BSS} R. Bastos, Cs. Schneider and D. Silveira, \emph{Generalized torsion elements in groups}, arXiv:2302.09589.
+\end{thebibliography}
+\end{document}

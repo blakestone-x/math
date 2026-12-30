@@ -1,0 +1,17 @@
+import Full
+
+#print axioms EmergencyCompression.compressed_nonnegative
+#print axioms EmergencyCompression.heavy_retained
+#print axioms EmergencyCompression.local_retained
+#print axioms EmergencyCompression.compressed_feasible
+#print axioms EmergencyCompression.compressed_support
+#print axioms EmergencyCompression.compressed_sum
+#print axioms EmergencyCompression.large_count
+#print axioms EmergencyCompression.compression_bound
+#print axioms EmergencyCompression.harmonic_choice
+#print axioms EmergencyCompression.tuned_budget
+#print axioms EmergencyCompression.uniform_compression
+#print axioms EmergencyCompression.harmonic_double
+#print axioms EmergencyCompression.harmonic_pow_two
+#print axioms EmergencyCompression.harmonic_threshold
+#print axioms EmergencyCompression.service_walk_avoids_deleted
