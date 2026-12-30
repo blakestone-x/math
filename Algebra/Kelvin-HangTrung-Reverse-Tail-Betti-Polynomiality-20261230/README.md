@@ -1,0 +1,11 @@
+# Reverse-tail Betti polynomiality for symmetric ideal chains in characteristic zero
+
+For every homogeneous symmetric invariant chain of nonzero proper ideals in polynomial rings over an arbitrary characteristic-zero field, each fixed graded Betti position counted backwards from the last possible homological degree is eventually polynomial in the number of variables. Precisely, for fixed integers k ≥ 0 and j, β_{n−k,n−k+j}(R_n/I_n) eventually agrees with a polynomial in Q[n]. This does not require bounded regularity.
+
+If regularity is bounded, both regularity and depth eventually stabilize and projective dimension is eventually n−c. The proof allows nonmonomial, nongeneric and positive-dimensional quotients, without a contraction assumption.
+
+The key mechanism is an orbit-matrix rank lemma: bounded-length ordered-injection permutation representations have polynomial composition coefficients; equivariant generalized inverses force ranks to be evaluations of rational functions, which are eventually rational polynomials. Complementary exterior powers turn reverse Koszul tails into bounded-degree tensor maps to which the lemma applies. Graded local duality shows the regularity row is attained in a fixed tail when quotient dimension is bounded.
+
+**Source and prior:** Hang–Trung, [arXiv:2612.41008v1](https://arxiv.org/abs/2612.41008v1), proves affine postulation and leading regularity growth, gives characteristic-two periodic counterexamples, and supplies the uniform dimension bound and leading projective-dimension estimate. Seceleanu–Şega, [arXiv:2506.15459v1](https://arxiv.org/abs/2506.15459v1), Theorems 9.2–9.3, gives explicit formulas for general symmetric Artinian chains. Nagel–Römer and Nagel cover fixed ordinary-index FI/OI stabilization and polynomiality; Murai and Murai–Raicu cover symmetric monomial ideals. These are explicitly credited. No claim to resolve positive regularity slope, arbitrary increasing-map invariant chains, positive characteristic, or to establish priority over all literature.
+
+The proof is self-contained apart from cited standard algebraic results. See manuscript.tex and VERIFICATION.md. No numerical estimate or computational proof is relied on. No external peer-review claim.
