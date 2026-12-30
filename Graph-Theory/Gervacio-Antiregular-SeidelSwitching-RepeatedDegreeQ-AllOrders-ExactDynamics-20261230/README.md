@@ -10,7 +10,7 @@ Exact formulas for every order, answering the repeated-degree selector Q questio
 Two independent internal mathematical reviews reconstructed the proof, and a separate JavaScript replay tested orders through 800. These checks are not a formal Lean proof or independent human peer review. Source examples and the earlier general equivariance observation are credited. AI assistance disclosed.
 
 
-[Actual Lean signed switching-walk core](lean/README.md): 102 declarations, root 204 reports; all residual lengths have exact least preperiod, least period and half-period last-step flip in Lean. Graph-specific full reduction remains prose.
+[Actual Lean signed switching-walk core](lean/README.md): 102 declarations, root 204 reports; all residual lengths have exact least preperiod, least period and half-period last-step flip in Lean. The Graph supplement below now proves the complete even labelled graph reduction; odd and isomorphism-period statements remain prose.
 
 
 [Lean actual even labelled graph theorem](lean/README.md): complete canonical even graph orbit, exact least preperiod and period, 205 declarations and 410 clean pinned module/importer reports. Odd and isomorphism dynamics remain prose.

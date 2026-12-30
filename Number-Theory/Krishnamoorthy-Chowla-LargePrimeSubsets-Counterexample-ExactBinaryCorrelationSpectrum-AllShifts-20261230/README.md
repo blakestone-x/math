@@ -20,3 +20,6 @@ Two independent internal mathematical audits passed. Primary-source and recent/h
 
 
 [Arbitrary prime-power and strong multiplicativity closure](OrdinaryAndStrongMultiplicativity/README.md): extend the same exact noise/subgroup compactification beyond complete multiplicativity (character-pretentious prime discrepancy still required).
+
+
+[Prime-centered nonzero-shift extension](PrimeCenteredNonzeroShifts/README.md): exact local unit products, weak closure and intrinsic subgroup under prime sampling, with sharp distinction at shift zero.
