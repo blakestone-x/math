@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A randomized polynomial kernel for precedence-constrained scheduling above the LP bound}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a randomized polynomial kernel for the single-machine precedence-constrained weighted completion-time problem, parameterized by the excess over its natural linear-programming lower bound. This answers Open Problem 2 of Mnich and van Bevern in the randomized sense explicitly discussed in their survey. The key is a deterministic reduction from binary-weighted Vertex Cover above LP to its unweighted counterpart: clip the half-integral dual prices and residual vertex costs, keeping the same primal optimizer and every integral-cover gap in the requested window, then expand the resulting small vertex weights. The known randomized unweighted kernel and the established exact scheduling--vertex-cover correspondence complete the result.
+\end{abstract}
+\section{Statements}
+For a loopless simple graph $G=(V,E)$ with nonnegative integer vertex weights $w$, write
+\[
+ L=\min\{w^Tx:x\ge0,\;x_u+x_v\ge1\ (uv\in E)\}.
+\]
+Given an integer budget $M$, the decision problem asks for a vertex cover of weight at most $M$. Its parameter is $B=2(M-L)$; negative values are immediate no-instances, and half integrality makes $B$ an integer. Doubling only fixes the units of the parameter.
+
+\begin{theorem}
+Weighted Vertex Cover with binary nonnegative integer weights, parameterized by $B$, admits a deterministic polynomial parameter transformation to ordinary Vertex Cover Above LP and a randomized polynomial kernel.
+\end{theorem}
+\begin{theorem}
+For scheduling $1|\mathrm{prec}|\sum_j w_jC_j$ with nonnegative integer data and integer objective budget, there is a randomized polynomial kernel in the excess of the budget over the natural linear-ordering LP bound. The output is an instance of the same scheduling problem.
+\end{theorem}
+The second theorem answers the randomized version of Mnich--van Bevern, Open Problem 2 \cite{survey}, without a deterministic-kernel claim.
+
+\section{Preserving the weighted LP gap}
+\begin{lemma}
+For a budget excess $B\ge0$ one can construct nonnegative integer weights $w'$ on the same graph, with
+\[
+ \sum_v w'_v\le (|V|+2|E|)(B+1),
+\]
+whose fractional optimum is $L'$, such that for every cover $C$,
+\[
+ 2(w(C)-L)\le B\iff w'(C)-L'\le B,
+\]
+and in that window $w'(C)-L'=2(w(C)-L)$.
+\end{lemma}
+\begin{proof}
+The ordinary dual assigns numbers $y_e\ge0$ to edges, constrained by $\sum_{e\ni v}y_e\le w_v$. We may find an optimum with $2y_e$ integral by a bipartite double cover: make left and right copies of each vertex with weight $w_v$, and put opposite cross edges for each original edge. Its LP optimum is $2L$: duplicate an original solution to get one direction and average the two copies of any double-cover solution for the other. The weighted bipartite cover LP is integral. Equivalently, use source-left and right-sink capacities $w_v$, and cross capacities $2\sum_v w_v+1$. Integral maximum flow gives cross-edge loads $f$, whose total is $2L$. Set
+\[
+ y_{uv}=(f_{u_Lv_R}+f_{v_Lu_R})/2,\qquad
+ r_v=w_v-\sum_{e\ni v}y_e.
+\]
+These are nonnegative half-integers, and $\sum_e y_e=L$. An optimal primal solution $x^*$ is obtained by averaging a minimum bipartite cover. In particular,
+\[
+ 0=w^Tx^*-L=\sum_v r_vx_v^*+\sum_{uv\in E}y_{uv}(x_u^*+x_v^*-1).
+\]
+Each summand is nonnegative, hence vanishes.
+
+Clip the doubled dual and residual atoms separately:
+\[
+ a_e=\min(2y_e,B+1),\qquad b_v=\min(2r_v,B+1),\qquad
+ w'_v=b_v+\sum_{e\ni v}a_e.
+\]
+The new dual $a$ is feasible, and $x^*$ is still optimal: the displayed vanishing summands remain zero after the clipping. Consequently $L'=\sum_e a_e$ exactly. For the characteristic vector $x$ of any cover,
+\begin{align*}
+ D&=2(w^Tx-L)=\sum_v2r_v x_v+\sum_{uv}2y_{uv}(x_u+x_v-1),\\
+ D'&=w'^Tx-L'=\sum_v b_vx_v+\sum_{uv}a_{uv}(x_u+x_v-1).
+\end{align*}
+Each multiplier $x_v$ and $x_u+x_v-1$ is zero or one. If $D\le B$, no selected atom was clipped and $D'=D$. If $D>B$, either no selected atom was clipped, or at least one now contributes $B+1$; in both cases $D'>B$. The weight bound follows by summing the defining equation for $w'_v$.
+\end{proof}
+
+\section{Unweighted realization and kernel}
+For every positive $w'_v$, make an independent class of $w'_v$ vertices, joining two classes by all cross edges whenever their original endpoints are adjacent. Zero-weight vertices may be removed and freely inserted in any recovered cover (all their incident new dual prices are zero).
+
+For every unweighted cover of this blown-up graph, at least one whole class of every original positive-weight edge is selected: otherwise two omitted vertices form an uncovered edge. Thus the fully selected classes give a weighted cover of no larger cost, while selecting all vertices of a weighted cover's classes gives an unweighted cover of exactly the same cost. The fractional optima are also equal. Constant lifting is one direction; averaging the LP variables over each class is the other, because averaging all complete-bipartite edge constraints gives the original edge inequality. The unweighted optimum lower bound is therefore $L'$.
+
+Use the ordinary integer budget $L'+B$. This transformation yields the same decision answer, with the unweighted above-LP parameter exactly $B$. The graph has at most $(|V|+2|E|)(B+1)$ vertices and at most the square of this many edges. For inputs with $B$ at most their encoding length this is ordinary polynomial time, including for binary original weights. In the other branch a kernel can simply return its input, already of size at most $B$. If a polynomial parameter transformation specifically to unweighted Vertex Cover Above LP is required even in that branch, use any ordinary NP reduction to unweighted Vertex Cover. Its output size and unweighted threshold (capped by its number of vertices) are polynomial in the original encoding length and hence in $B$. An impossible threshold may be replaced by a fixed no-instance.
+
+Kratsch--Wahlstr\"om \cite{KW}, Lemma~8 and Corollary~4 of the cited preprint, provide the randomized polynomial kernel for ordinary Vertex Cover Above LP. Apply it with parameter $B$, then view its output as a weighted instance with all weights one. This proves Theorem~1, and also transfers the known deterministic fixed-parameter algorithms. The only randomized step is the previously established unweighted kernel.
+
+\section{Application to precedence-constrained scheduling}
+For an instance of nonpreemptive scheduling, take the transitive closure of the precedence relation $\prec$. The minimum sum of weighted completion times equals the minimum over its linear extensions since idle time never helps. The objective of an extension is
+\[
+ \sum_j p_jw_j+\sum_{i\text{ before }j,\;i\ne j}p_iw_j.
+\]
+The fixed part is $A=\sum_i p_iw_i+\sum_{i\prec j}p_iw_j$. Amb\"uhl--Mastrolilli \cite{AM}, Theorems 2 and 4 of their preprint, prove that both the integral optimum and the natural linear-ordering LP optimum equal this fixed part plus the corresponding weighted vertex-cover optimum on the graph of ordered incomparable pairs. The vertices $(i,j)$ have weight $p_iw_j$; two distinct such vertices are adjacent when adding both reversed precedence arcs to the poset creates a cycle. This identifies not just a polynomial reduction of optimal integer values but the same LP gap. It also covers the full Potts ordering relaxation: their theorem repairs feasible half-integral solutions of the weakened ordering LP into feasible solutions of the full one without increasing the objective.
+
+Subtracting $A$ from the budget therefore gives the weighted Vertex Cover Above LP instance of Theorem~1 with identical excess units. We obtain a randomized polynomial-size ordinary vertex-cover-above-LP instance in the decision parameter.
+
+For completeness, this is a genuine kernel for scheduling rather than only a compression to a different language. Interpret the small output as an ordinary NP vertex-cover decision instance by computing its LP value and its integer budget. Use a fixed polynomial many-one reduction into the strongly NP-complete numerical-bounded version of scheduling $1|\mathrm{prec}|\sum_j w_jC_j$ \cite{Lawler,LK}. By strong NP-completeness, this reduction may be taken to have all numerical values polynomial in its input size. If positive processing times and weights are demanded, multiply original processing times and weights by a polynomial integer $R$ and replace zero values by one. Every schedule's new objective is $R^2$ times its original objective plus a nonnegative correction bounded by $O(Rn^2\max(p_j,w_j,1)+n^2)$; choose $R$ large enough that the correction is strictly below $R^2$. Replace integer budget $M$ by $R^2M+R^2-1$. Thus the same decision answer is preserved with polynomial numerical bounds. The new natural lower bound is nonnegative; its excess parameter is at most twice the polynomially bounded budget, unless the instance is already recognized as impossible and replaced by a fixed no-instance. The kernel size and parameter are consequently polynomial in $B+1$, as asserted in Theorem~2.
+
+The source survey \cite{survey}, Section~3.2, asks for a polynomial kernel above this LP guarantee and explicitly discusses the known randomized unweighted vertex-cover kernel. The present contribution is the weighted-to-unweighted excess-preserving transfer and its application, not the previous unweighted kernel or the scheduling correspondence. For arbitrary rational weights with no integral scale restriction, the argument does not give a kernel in the unscaled numerical excess.
+
+\begin{thebibliography}{9}
+\bibitem{survey} M.~Mnich and R.~van Bevern, Parameterized complexity of machine scheduling: 15 open problems, \emph{Computers \& Operations Research} 100 (2018), 254--261. DOI 10.1016/j.cor.2018.07.020; arXiv:1709.01670, Sec.~3.2, Open Problem 2.
+\bibitem{AM} C.~Amb\"uhl and M.~Mastrolilli, Single machine precedence constrained scheduling is a vertex cover problem, \emph{Algorithmica} 53 (2009), 488--503. DOI 10.1007/s00453-008-9251-6.
+\bibitem{KW} S.~Kratsch and M.~Wahlstr\"om, Representative sets and irrelevant vertices: New tools for kernelization, arXiv:1111.2195, Lemma 8 and Corollary 4.
+\bibitem{Lawler} E.~L.~Lawler, Sequencing jobs to minimize total weighted completion time subject to precedence constraints, \emph{Annals of Discrete Mathematics} 2 (1978), 75--90.
+\bibitem{LK} J.~K.~Lenstra and A.~H.~G.~Rinnooy Kan, The complexity of scheduling under precedence constraints, \emph{Operations Research} 26 (1978), 22--35.
+\end{thebibliography}
+\end{document}
