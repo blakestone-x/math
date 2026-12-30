@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Ostar}{O^*}
+\title{Subexhaustive generalized domination, unions of interval queries, and dense threshold constraints}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic exact counting algorithm for generalized domination with arbitrary, even vertex-specific, degree lists in time $2^{n-\Omega(n/\log n)}\operatorname{poly}(n)$, and a randomized partial-optimization algorithm with an exponent saving of order $\sqrt n/\log^{3/2}n$. A stronger constant-base saving holds for variable input lists consisting of a bounded number of intervals or arithmetic intervals of common modulus, including binary-weighted adjacency sums. The main tool is an extension of Chan's moderate-dimensional range-counting reduction to products of unions of intervals. It also yields deterministic subexhaustive exact counting for a linear number of bounded-arity Boolean combinations of arbitrary dense linear threshold predicates, and randomized exact maximum satisfiability of a linear number of arbitrary dense linear inequalities.
+\end{abstract}
+
+\section{Introduction}
+For generalized domination, a subset $S\subseteq V(G)$ satisfies the condition at $v$ when $|N(v)\cap S|$ belongs to $\sigma$ if $v\in S$ and to $\rho$ otherwise. Fomin et al.~\cite{fomin} ask whether every choice of $\sigma,\rho$ allows an exact algorithm with a strict constant saving in the base $2$. Their singleton, arithmetic-progression and small-cardinality cases, together with further restricted cases in~\cite{branch}, precede this work. We give a subexhaustive, though not constant-base, algorithm for arbitrary degree lists, and a constant-base result for a broad class of variable weighted neighborhood conditions. The finite-state result of the companion paper~\cite{companion} gives a deterministic constant-base saving for all fixed ultimately periodic $\sigma,\rho$ including partial optimization.
+
+The other antecedent is the algorithm of Impagliazzo, Lovett, Paturi and Schneider~\cite{ilps} for 0--1 integer programming with a linear number of inequalities. They ask at the end of their paper whether general depth-two threshold circuits with a linear number of gates, rather than a linear number of wires as in~\cite{ips}, can be solved with a constant exponent saving. Our randomized optimization result covers the unweighted top-threshold case, not arbitrary binary weights at the top gate. Our counting result permits bounded-arity Boolean combinations of threshold or interval predicates. Both results follow from a range-search reduction rather than a restriction argument.
+
+\section{Arbitrary degree lists}
+Write $n=|V(G)|$. Allow arbitrary input sets $\sigma_v,\rho_v\subseteq\{0,\ldots,n\}$, represented by their membership tables. Values outside this range are irrelevant. A vertex is violated if its associated condition is not satisfied. We allow selected-set cardinality constraints and require an actual witnessing set.
+
+\begin{theorem}
+Arbitrary degree-list domination admits deterministic exact feasibility, counting, and minimum or maximum feasible size in time
+\[
+2^{n-\Omega(n/\log(n+2))}\operatorname{poly}(n).
+\]
+The minimum or maximum number of violated vertices can be determined, with a witness, by a bounded-error randomized algorithm in time
+\[
+2^{n-\Omega(\sqrt n/\log^{3/2}(n+2))}\operatorname{poly}(n).
+\]
+Both statements allow an exact, lower, or upper bound on selected-set cardinality.
+\end{theorem}
+
+\begin{proof}
+Split $V=A\dot\cup B$ with sizes differing by at most one. For each half-selection compute partial neighbor counts $x_v$ on $A$ and $y_v$ on $B$. At $v$, the data-side category consists of $x_v$ together with the vertex's selection bit if $v\in A$. There are at most $2(n+1)$ categories. The data vector has one $1$ in the actual category of each vertex. The query vector has a $1$ in any category which, combined with its own partial count $y_v$ and the corresponding actual selection bit, violates the condition at $v$. Thus their ordinary inner product counts exactly the violated vertices. The vector dimension is $d=O(n^2)$. This is the one-hot data-state version of the finite-state reduction.
+
+Let $N=2^{\lceil n/2\rceil}$. The pairs with inner product zero are exactly dominance pairs after complementing one vector. Chan's deterministic offline dominance counting theorem~\cite[Theorem 3.1]{chan} handles dimension $d=c\log N$ for $1<c\le 2^{O(\sqrt{\log N})}$ in time $N^{2-1/O(\log c)}$. Here $c=O(n)$ is in range. Distinct data IDs in one extra coordinate preserve multiplicity, and dummy padding points use IDs above all query bounds. A separate query-ID coordinate with all data values zero can distinguish repeated queries. This gives the first running time and an exact count. A positive query yields a witness by scanning the data list.
+
+For optimization, replace the original Boolean vectors $U,W$ by
+\[
+U'=(U,1-U,0^d),\qquad W'=(W,0^d,1-W).
+\]
+They have equal Hamming weight $d$, unchanged cross inner product, and distance $2d-2\langle U,W\rangle$. Exact bichromatic farthest-neighbor search minimizes violations and nearest-neighbor search maximizes them. Alman, Chan and Williams~\cite[Theorem 1.4]{acw} give randomized time $N^{2-1/O(\sqrt c\log^{3/2}c)}$ in dimension $c\log N\ll\log^3N/\log^5\log N$. Our dimension $O((\log N)^2)$ is in range; substituting $c=O(n)$ gives the stated bound.
+
+For either algorithm group both side lists by their selected sizes and process all compatible group pairs. There are polynomially many groups. For distance optimization, pad each nonempty side list using duplicates, with distinct complementary-pair binary IDs in side-specific blocks if needed. All cross distances gain the same constant $2\lceil\log_2 N\rceil$, and no pair value changes relative to another. Standard error amplification over group pairs gives bounded error, and each returned witness is evaluated directly.
+\end{proof}
+
+\section{Products of unions of intervals}
+Consider $N$ data items and $N$ query items. A data item has one scalar in each of $d\le c\log_2N$ ordered domains; a query specifies in each coordinate a union of at most $R$ intervals. The pair violates a coordinate if its data scalar is outside the associated union. Here $c,R$ are fixed. The maximum bit length of an individual coordinate or endpoint is $b$; arithmetic/comparison costs are polynomial in $b$.
+
+\begin{theorem}\label{thm:range}
+There is a deterministic algorithm counting, for each query, all data items violating no coordinate in time $N^{2-\varepsilon}\operatorname{poly}(b,\log N)$. There is a bounded-error randomized algorithm minimizing or maximizing the number of violated coordinates, with witness, in time $N^{2-\varepsilon'}\operatorname{poly}(b,\log N)$. Both constants are positive and depend only on $c,R$. Fixed bounded nonnegative integer violation penalties are allowed for optimization.
+\end{theorem}
+
+\subsection{One coordinate of the recursion}
+We adapt Chan's rank-block recursion~\cite[Section 3]{chan} for dominance counting. A subproblem consists of data and query lists, with some coordinates rounded to alphabets of at most $s$ categories; $j$ coordinates remain unrounded. The parameter $s$ will be a large fixed integer. For one unrounded coordinate form the sorted multiset of all data values and all at most $2R$ boundary cuts from each query. Use inclusive or exclusive cuts on the appropriate side of data values equal to an endpoint. Ties between repeated data values are ordered arbitrarily, and each occurrence is distinct for partitioning. Unbounded endpoints are represented by sentinel cuts. Divide this sorted list into $s$ consecutive blocks of sizes differing by at most one.
+
+A pair is \emph{boundary} if the data item's block contains at least one boundary cut of that query. Otherwise all data values in that block have the same membership status in the query's interval union.
+
+Make a rounded branch, keeping all data and query items and reducing $j$ by one. Replace the chosen data coordinate by its block index and each query's interval union by its acceptance table on the block indices. On nonboundary blocks this table is exact. Also, for each block, make an exact branch keeping only data items in that block and queries having a boundary cut there. This branch keeps the coordinate unrounded. Other coordinates are unchanged.
+
+For counting, reject all boundary blocks in the rounded branch. Every zero-violation pair then occurs exactly once: as an accepted nonboundary pair in the rounded branch, or in its unique exact branch. Therefore per-query counts are added. Queries may occur in several exact branches, but no data item occurs in two blocks of the same partition. At a terminal subproblem where all coordinates are rounded, use one-hot data categories and forbidden query categories per coordinate. Their dot product counts violations of the rounded predicates, in dimension at most $sd$. Use deterministic offline dominance counting exactly as in Theorem 1.
+
+For minimum violations, round each boundary block as rejected. The rounded branch never decreases any pair's cost and is exact on nonboundary pairs. All boundary pairs retain their original status in their unique exact branch. Thus the minimum over branches equals the original minimum. For maximum violations use the opposite rounding, with all boundary blocks accepted; the analogous equality holds. These arguments apply recursively with the other predicates unchanged. In a terminal subproblem use the constant-weight Hamming embedding from Theorem 1 and exact randomized nearest/farthest search. Choosing a witnessing pair from an optimal branch gives a true optimal pair after evaluating its original coordinates. Fixed bounded violation penalties can be implemented by coordinate copies.
+
+\subsection{Running time}
+Let $m$ be the total size of the two lists at the current node, hence initially $m\le2N$. Its combined sorted list has size at most $(2R+1)m$. A query in an exact child is charged to one of its boundary occurrences in that block. Consequently both lists together in any exact child have size at most
+\[
+\left\lceil\frac{(2R+1)m}{s}\right\rceil\le C_Rm/s,
+\qquad C_R=2R+2,
+\]
+when $m\ge s$. This bound is independent of coincidences of endpoint values. Choose $s>2C_R$. Stop with a direct quadratic check when $m\le\max(s,\sqrt N)$ or a list is empty. Recursion depth is $O(d+\log N)$ since every step decreases $j$ or shrinks $m$ by a constant factor.
+
+For $m>\sqrt N$ and $j=0$, the Boolean dimension including ID padding is at most $(2cs+O(1))\log m$. The terminal exponent saving $f_s>0$ can be chosen to have order at least
+\[
+f_s=\begin{cases}
+\Omega(1/\log s), & \text{counting},\\
+\Omega(1/(\sqrt s\log^{3/2}s)), & \text{randomized optimization},
+\end{cases}
+\]
+with constants depending on $c$ and the respective theorem. Take $\alpha=3/2$ for counting and $\alpha=7/4$ for optimization, reducing $f_s$ if necessary to be at most $(2-\alpha)/2$. For a sufficiently large polynomial factor $K_0$ in $b,\log N$, put $K=K_0 N^{2-\alpha-f_s}$. The terminal work, including brute-force small-list leaves, is at most $Km^\alpha$: for $m\le\sqrt N$, use $m^2\le m^\alpha N^{(2-\alpha)/2}$, while otherwise the terminal search bound gives the stated inequality. The factor of two in the maximum possible $m$ is absorbed in $K_0$.
+
+The sum of $m_i^\alpha$ over the exact children is at most $\mu m^\alpha$, where
+\[
+\mu=C_R^\alpha s^{1-\alpha}.
+\]
+Set $\gamma=4\mu$ with $s$ large enough that $\mu\le1/4$. We prove by induction in the lexicographic pair $(j,m)$ that the total work is at most
+\[
+(1+\gamma)^j Km^\alpha .
+\]
+The children cost at most $\mu+1/(1+\gamma)$ times this expression, which is at most $1-\mu$ because $1/(1+4\mu)\le1-2\mu$ for $0<\mu\le1/4$. The remaining fraction covers direct work at the node, which is polynomial in $b,\log N$ times $m$. Thus the full bound follows by enlarging $K_0$. The case of the finitely many $N\le s^2$ is direct.
+
+Initially $j\le d\le c\log_2N$. The time bound is therefore
+\[
+N^{2-f_s+c\log_2(1+\gamma)}\operatorname{poly}(b,\log N).
+\]
+In the count case $\mu=O_R(s^{-1/2})$, and in the optimization case $\mu=O_R(s^{-3/4})$. In both cases choose a sufficiently large fixed $s$ so that $c\log_2(1+\gamma)\le f_s/2$, proving a strict saving. The same recurrence bounds the number of nodes independently of random oracle answers; amplifying leaf searches by $O(\log N)$ repetitions suffices for a union bound. Each reported candidate pair can be evaluated directly. This proves Theorem~\ref{thm:range}.
+
+\section{Bounded-arity Boolean combinations}
+For counting, the preceding recursion permits a further generalization. Instead of requiring acceptance of every atomic coordinate, require every one of $O(\log N)$ Boolean constraints to be true, each a function of at most $r$ atomic coordinate predicates, for fixed $r$.
+
+In the rounded branch, mark all boundary blocks as \emph{separate hard exclusions}. A boundary atom must not merely be assigned false, since an arbitrary Boolean constraint might accept that outcome. In nonboundary blocks record the actual rounded atom status, and in exact branches retain original predicates. Valid pairs are again partitioned disjointly among branches with all earlier exclusions retained.
+
+At a terminal subproblem include a block-category one-hot encoding for each hard exclusion. For each of the Boolean constraints of arity at most $r$, the data category is the tuple of its atomic block indices, with at most $s^r$ possibilities. The query forbids precisely those tuples on which the Boolean constraint evaluates false. The resulting vector inner product is zero exactly when every Boolean constraint and exclusion holds. Its dimension is $O(s^r\log N)$, so Chan's deterministic terminal saving is still $\Omega(1/\log s)$ for fixed $r$. The same $\alpha=3/2$ recursion bound proves deterministic truly subquadratic exact counting. We do not extend the partial-optimization theorem to arbitrary arity $r$ using this argument.
+
+\section{Applications}
+\begin{corollary}
+For fixed $q\ge2$, suppose each of $n$ variables receives a label in $[q]$ and a linear number of constraints each tests an arbitrary additive sum of binary-encoded rational variable contributions against a union of a fixed bounded number of intervals. Then feasibility, exact counting, and witnessing take deterministic $O^*((q-\varepsilon)^n)$ time. Exact optimization of the number of satisfied constraints takes randomized $O^*((q-\varepsilon')^n)$ time with bounded error. The counting result also allows bounded-arity Boolean combinations of such atomic constraints.
+\end{corollary}
+\begin{proof}
+Split variables into two nearly equal groups. The first group's partial sum is a data coordinate; a query shifts each interval by the negative of the second group's partial sum. Each constraint gives one coordinate per atomic occurrence. With $N=q^{\lceil n/2\rceil}$ there are $O(\log N)$ coordinates, and every sum has polynomial bit length in the original input encoding. Apply Theorem~\ref{thm:range} or its Boolean-combination extension. The list and cardinality filtering procedures of Theorem 1 apply to any fixed number of labels.
+\end{proof}
+
+For weighted neighborhood domination, the interval union at a vertex may additionally depend on its own label. If this label lies on the data side, order data coordinates lexicographically by (label, partial sum); for a query, take the union of the shifted intervals for each possible label. If the label lies on the query side, the query knows it, so an ordinary shifted union suffices. With fixed $q$, the interval count stays bounded. For integer sums the condition may instead be a union of a bounded number of arithmetic intervals
+\[
+\{z:L\le z\le U,\ z\equiv r_0\pmod{p_v}\},
+\]
+with a common modulus $p_v$ at each vertex, supplied in binary and not necessarily fixed across instances. Order data coordinates by (label if needed, residue modulo $p_v$, partial sum). For each arithmetic interval the query admits one shifted residue/sum interval in this lexicographic order. Complements of bounded unions can likewise be represented by a bounded union of intervals in this ordered domain, using sentinels. Ordinary intervals have modulus one. This proves the constant-base claim for variable interval/arithmetical lists and arbitrary binary-weighted sums.
+
+In particular, for Boolean variables, a linear number of clauses of fixed width over arbitrary dense linear-threshold literals is covered by the deterministic counting theorem. A top unweighted threshold on a linear number of arbitrary dense lower threshold gates is covered by randomized exact maximization. Arbitrary binary top weights, unrestricted Boolean arity, and deterministic exact partial optimization with variable endpoints are not asserted here. The earlier dense 0--1 ILP conjunction result~\cite{ilps}, linear-wire threshold-circuit results~\cite{ips}, and other subexhaustive threshold/formula algorithms~\cite{tamaki,carboni,williams} are antecedents rather than consequences claimed as new.
+
+Finally, arbitrary nonperiodic degree lists are covered by the first theorem with a saving of order $n/\log n$ in the exponent; constant-base savings for every such list remain outside this work. The partial criterion studied by Greilhuber and Marx~\cite{partial} is exactly the violated-vertex measure, though their tight treewidth dependence is a separate issue.
+
+\begin{thebibliography}{10}
+\bibitem{fomin} F. V. Fomin, P. A. Golovach, J. Kratochv\'{i}l, D. Kratsch, and M. Liedloff. Sort and search: Exact algorithms for generalized domination. \emph{IPL} 109, 795--798, 2009. \href{https://doi.org/10.1016/j.ipl.2009.03.023}{doi:10.1016/j.ipl.2009.03.023}.
+\bibitem{branch} F. V. Fomin et al. Branch and recharge: Exact algorithms for generalized domination. \emph{Algorithmica} 61, 252--273, 2011.
+\bibitem{companion} B. Stone. Subexhaustive exact algorithms for finite-monoid neighborhood constraints and generalized domination. Companion manuscript, 2026.
+\bibitem{chan} T. M. Chan. Orthogonal range searching in moderate dimensions: k-d trees and range trees strike back. \href{https://tmc.web.engr.illinois.edu/high_ors3_17.pdf}{Author manuscript}, 2017, Section 3.
+\bibitem{acw} J. Alman, T. M. Chan, R. Williams. Polynomial representations of threshold functions and algorithmic applications. \href{https://arxiv.org/abs/1608.04355}{arXiv:1608.04355}, 2016, Theorem 1.4.
+\bibitem{ilps} R. Impagliazzo, S. Lovett, R. Paturi, S. Schneider. 0--1 integer linear programming with a linear number of constraints. \href{https://arxiv.org/abs/1401.5512}{arXiv:1401.5512v2}, 2014.
+\bibitem{ips} R. Impagliazzo, R. Paturi, S. Schneider. A satisfiability algorithm for sparse depth-two threshold circuits. \emph{FOCS 2013}. \href{https://arxiv.org/abs/1212.4548}{arXiv:1212.4548}.
+\bibitem{tamaki} S. Tamaki. A satisfiability algorithm for depth two circuits with a sub-quadratic number of symmetric and threshold gates. \emph{Algorithmic Foundations for Social Advancement}, Springer, 2025. \href{https://doi.org/10.1007/978-981-96-0668-9_20}{doi:10.1007/978-981-96-0668-9\_20}.
+\bibitem{carboni} V. Kabanets, S. Koroth, Z. Lu, D. Myrisiotis, and I. C. Oliveira. Algorithms and lower bounds for De Morgan formulas of low-communication leaf gates. \emph{CCC 2020}, Article 15. \href{https://doi.org/10.4230/LIPIcs.CCC.2020.15}{doi:10.4230/LIPIcs.CCC.2020.15}.
+\bibitem{williams} R. R. Williams. New algorithms and lower bounds for circuits with linear threshold gates. \emph{Theory of Computing} 14(17), 1--25, 2018. \href{https://doi.org/10.4086/toc.2018.v014a017}{doi:10.4086/toc.2018.v014a017}.
+\bibitem{partial} J. Greilhuber, D. Marx. The price of being partial: Complexity of partial generalized dominating set on bounded-treewidth graphs. \emph{ESA 2026}, Article 97. \href{https://doi.org/10.4230/LIPIcs.ESA.2026.97}{doi:10.4230/LIPIcs.ESA.2026.97}.
+\end{thebibliography}
+\end{document}
