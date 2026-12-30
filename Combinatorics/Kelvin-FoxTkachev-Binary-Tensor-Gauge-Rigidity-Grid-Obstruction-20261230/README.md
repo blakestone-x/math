@@ -16,3 +16,6 @@ For every regular Hsiang base and binary fibre dimension at least two, the tenso
 - VERIFICATION.md: proof-audit scope and diagnostic counts.
 
 The source's homogeneous quotient, local Latin gauge theorem, base quadrangle uniqueness, ordinary-double Hsiang existence, incidence characterization, and Latin classification are prior results explicitly credited. The new proofs use global cycle-space gluing for tensor gauge rigidity and the universal seven-configuration dependence. This package has undergone two independent analytic checks for each main argument. It is not a claim of external peer review.
+
+
+**Subsequent independently audited companion:** [complete grid-free base and arbitrary-base binary tensor classification](Grid-Free-Classification/README.md) extends the regular-base existence result to arbitrary finite PSTS for fibre dimension at least two. This does not claim nonregular gauge uniqueness.

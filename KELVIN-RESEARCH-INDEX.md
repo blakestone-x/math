@@ -485,3 +485,6 @@ Four internally independently audited research packets, with editable and compil
 229. [Exact Gagliardo-closure defect with both Schur endpoints](Functional-Analysis/Kelvin-EgertKosmalaLauterbach-Both-Schur-Gagliardo-Defect-20261230/README.md). Regular isometric separable dual Schur/RNP endpoints, explicit product and isometric ℓ∞/c₀ quotient every θ; source original negative answer prior.
 
 Ten internally independently audited source packets, compiled editable proofs and retained diagnostics where available. External review and original priority remain provisional.
+
+
+Same-source companion to entry 221: [Grid-free Hsiang systems and all ordinary binary tensors of dimension ≥2](Combinatorics/Kelvin-FoxTkachev-Binary-Tensor-Gauge-Rigidity-Grid-Obstruction-20261230/Grid-Free-Classification/README.md). Full arbitrary-base classification; no extra source count, no repeated checker counts.
