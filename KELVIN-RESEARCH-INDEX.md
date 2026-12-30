@@ -544,3 +544,13 @@ Four independently audited source packets plus one same-source companion. Extern
 249. [Exact Ohba blocker endpoint of every clique join of K(3,b)](Graph-Theory/Kelvin-KhamsehSalmaniSafarpour-Exact-Ohba-Blocker-Endpoints-20261230/README.md). κ_{k−2}=1+k ceil(k/2) for all k≥2; exact integral choosability and Ohba threshold. Even fractional equality; odd k≥5 strict lower bound only; k3 exact exhaustive certificate. Source dense packing and upper construction credited.
 
 Two independently audited source packets; general conjecture outside Fey model remains open, full Khamseh integral endpoint established subject to cited priors. External novelty and peer review remain provisional.
+
+250. [Complete elementary-two-group single Fourier row classification](Mathematical-Physics/Kelvin-Chapdelaine-Elementary-Two-Group-Single-Row-Classification-20261230/README.md). Actual ratio variety empty except nondegenerate nonalternating ranks1,2 where exactly two ratios; arbitrary degenerate bicharacter order-two shift obstruction. Full-pentagon nonexistence and prior examples credited, no arbitrary group result.
+
+251. [Fixed-area spherical occupancy joint two-scale fluctuation law](Probability/Kelvin-MaoXue-Fixed-Area-Spherical-Occupancy-Two-Scale-Fluctuations-20261230/README.md). Fixed T,p, Gaussian covariance rank r+s−1, quadratic nullspace law and complete homogeneous threshold Gaussian/second chaos/deterministic phase. No growing T or rare-cap claim.
+
+252. [Small-Hurst Pickands crossover and Gaussian maximum large deviations](Probability/Kelvin-DebickiHashorvaRolski-Small-Hurst-Maximum-Large-Deviations-20261230/README.md). Exact fixed-c finite-horizon rate, stationary full LDP and anchored fBm right-tail law. Foundational source Pickands and mean limits credited; no anchored full or left-tail LDP.
+
+253. [Polynomial stability with r+1 adaptive entropy observations of Thoma spectra](Representation-Theory/Kelvin-Ren-Thoma-Polynomial-Adaptive-Entropy-Recovery-20261230/README.md). Uniform positive-power Wasserstein bound at fixed r, one Borel adaptive scheme independent of adversarial noise. Qualitative source consistency prior, optimum exponent unresolved.
+
+Four independently audited source packets, compiled proofs and retained diagnostics as applicable. Literature priority and external review remain provisional.

@@ -1,0 +1,7 @@
+# Verification
+
+Two independent analytical reviews passed the complete classification, including the degenerate case, eighth-root reduction and field arithmetic, exact low-rank Fourier identities, and reconstruction of actual row solutions. These are internal mathematical reviews, not external peer review.
+
+The original exact JavaScript checker exhausts five nondegenerate symmetric matrices in ranks 1 and 2, thirteen shift/matrix combinations, both normalizations, 104 eighth-root branches, 392 ratio tuples, and 1,552 Fourier-coordinate checks, all exact over Z[√2,i]. Forty tuples survive as predicted. In rank 1 the special entries both have a common factor a, which is cancelled before checking. These tests supplement the arbitrary-rank and degenerate-case analytic proof.
+
+Primary source: Chapdelaine arXiv:2612.46650v1 (only version at screening), equations (1.5), (2.5), Proposition 2.1, Remark 2.2, Examples 4.1 and 4.2, and the Section 2 residual question. Radchenko–Wheeler arXiv:2609.21892v2 is the latest screened version; its Remark 6 gives earlier full-pentagon nonexistence. The current publicly accessible Long manuscript contains a full-pentagon proof dependent on full reflection identities and credits prior categorical nonexistence. Neither states the single-row obstruction. Targeted rolling 90-day and older-source searches found no exact previous complete elementary-2 single-row classification. Priority remains provisional; the arbitrary finite-group question remains open.
