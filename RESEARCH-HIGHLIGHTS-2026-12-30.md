@@ -213,4 +213,6 @@
 | Harmonic analysis | [Landau and Révész cosine-series sparsity](Analysis/LandauRevesz-ExtremalCosineSeries-AllFeasibleSignedParameters-ExactSparsityPhase-20261230/README.md): all feasible prescribed coefficients \(|a|>4/3\) have at least two-thirds zero-index lower density, exact rational-lattice envelope phase and lower-range optimizer classification. |
 | Formal convex geometry | [Milo finite geometric core](Geometry/Milo-InscribedPolytopeFacetBudget-MO484890-ExactVolumeRadiusThreshold-20261230/Lean/FiniteGeometry/README.md): 21 Lean declarations prove actual halfspace vertex bound, active basis uniqueness, block unit containment and annular cap inclusion. |
 
+| Probability | [Bayesian best choice with unknown uniform endpoint](Probability/Ano-UnknownUniformEndpoint-BayesianBestChoice-SingularPrior-CompleteClusterIntervals-20261230/README.md): complete possible asymptotic cluster intervals, explicit fixed singular priors giving rank/full or oscillation for all fixed budgets, and exact AC/atomic convergence phases. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
