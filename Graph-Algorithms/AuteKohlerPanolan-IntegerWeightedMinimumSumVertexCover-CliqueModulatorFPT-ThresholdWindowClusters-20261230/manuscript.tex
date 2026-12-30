@@ -1,0 +1,126 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Integer-weighted minimum sum vertex cover:\\fixed-parameter tractability by clique modulator}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aute, K\"ohler and Panolan recently gave an XP algorithm for vertex-weighted minimum sum vertex cover parameterized by clique modulator size. We show that for arbitrary nonnegative binary integer weights the problem is fixed-parameter tractable. An optimal clique ordering has no weight inversion exceeding the modulator size. This confines each modulator boundary to a bounded numerical window; nearby windows combine into a cluster with bounded weight diversity. Enlarging clusters by deterministic spill vertices gives contiguous segments with independently optimizable costs. A dynamic program combines these segments, and each local optimization is a bounded-coefficient integer quadratic program. The result includes the motivating pendant-count weights and does not depend on their magnitude.
+\end{abstract}
+
+\section{Problem and result}
+Let $G$ be a simple graph and $w(v)$ nonnegative integer vertex weights encoded in binary. For a vertex ordering $\pi$, write
+\[
+ F(\pi)=\sum_{v\in V(G)}\pi(v)\bigl(w(v)+\operatorname{rd}_\pi(v)\bigr),
+\]
+where $\operatorname{rd}_\pi(v)$ is the number of neighbors of $v$ after it. Thus each edge contributes the position of its earlier endpoint. This is the vertex-weighted formulation introduced in Aute, K\"ohler and Panolan~\cite{akp}, Appendix 0.A, to absorb pendant vertices and weights arising from subproblem boundaries. Their algorithm is XP by clique modulator size.
+
+\begin{theorem}
+For nonnegative binary integer vertex weights, an optimal ordering for weighted minimum sum vertex cover can be found in $f(k)\operatorname{poly}(|I|)$ time, where $k$ is the minimum clique modulator size and $|I|$ denotes the input encoding length.
+\end{theorem}
+
+We do not claim an algorithm for arbitrary rational weights or for the other split- or cluster-modulator questions in \cite{akp}.
+
+\section{Weight windows and contiguous regions}
+Fix a clique modulator $M$ of size $k$, and let $Q=V(G)\setminus M$ be the clique. Such a modulator can be found using a vertex-cover algorithm on the complement. Handle an empty clique or empty modulator directly by enumeration or sorting. Enumerate the $k!$ permutations $m_1,\ldots,m_k$ of $M$. Block $j$ ($0\le j\le k$) lies after the first $j$ modulators and before the others. If clique vertex $u$ lies in block $j$, let
+\[
+ s_j(u)=w(u)+|N(u)\cap\{m_{j+1},\ldots,m_k\}|.
+\]
+For a fixed block assignment, sorting each block by nonincreasing score is optimal, as in \cite[Lemma 19]{akp}. Indeed the clique-internal contribution is unchanged by permuting clique identities in fixed positions, and the remaining varying terms within a block equal score times position.
+
+\begin{lemma}
+In an optimal ordering, if $u,v\in Q$ and $u$ precedes $v$, then $w(v)-w(u)\le k$.
+\end{lemma}
+\begin{proof}
+Swap positions $p<q$ of $u,v$. Clique edge contributions are unchanged. The vertex-weight gain is $(q-p)(w(v)-w(u))$. Moving $v$ earlier cannot increase any contribution of its incident modulator edges, and moving $u$ later increases its contributions by at most $k(q-p)$. A weight difference exceeding $k$ gives a strict improvement, a contradiction.
+\end{proof}
+
+For an optimal ordering, let $b_j$ be the maximum weight of a clique vertex after $m_j$, or the sentinel $b_*=\min_{u\in Q}w(u)-2k-1$ if there is none. Then $b_1\ge\cdots\ge b_k$ and each $b_j$ is an input weight or the sentinel. The lemma implies the following forced sides for every boundary:
+\begin{equation}
+ w(u)>b_j\ \Rightarrow\ u\text{ before }m_j,\qquad
+ w(u)<b_j-k\ \Rightarrow\ u\text{ after }m_j. \label{forced}
+\end{equation}
+These are only necessary conditions; our candidate search may admit more block assignments, which are nevertheless valid orderings.
+
+Group consecutive thresholds into a cluster whenever $b_j-b_{j+1}\le3k$. A cluster with modulator indices $a,\ldots,b$ has upper endpoint $U=b_a$, lower endpoint $L=b_b-k$, and $U-L\le3k^2$. Distinct consecutive clusters satisfy $L-U'>2k$. Enumerate candidate clusters by choosing $a,b$, an input weight or sentinel $U$, and a nonincreasing sequence of thresholds within the integer interval $[U-3k^2,U]$ with each consecutive difference at most $3k$. There are at most $k^2(|Q|+1)(3k^2+1)^k$ candidates. Binary weight magnitudes do not affect this bound.
+
+For candidate $C$, include in its region $R(C)$ the modulators $m_a,\ldots,m_b$ and all clique vertices of weight in $[L,U]$. Also include the two deterministic spill sets
+\begin{align*}
+ H(C)&=\{u\in Q:w(u)>U,\ s_{a-1}(u)\le U+k\},\\
+ D(C)&=\{u\in Q:w(u)<L,\ s_b(u)\ge L\}.
+\end{align*}
+By (\ref{forced}), the high spill is assigned before the first cluster modulator and the low spill after the last. The prefix and suffix outside the region are
+\begin{align*}
+ P(C)&=\{m_1,\ldots,m_{a-1}\}\cup\{u\in Q:w(u)>U,\ u\notin H(C)\},\\
+ S(C)&=\{m_{b+1},\ldots,m_k\}\cup\{u\in Q:w(u)<L,\ u\notin D(C)\}.
+\end{align*}
+They partition the vertex set with $R(C)$. Every region clique weight lies in $[L-k,U+k]$, a numerical range bounded solely by $k$.
+
+\begin{lemma}
+There is an optimum in which the regions from its true thresholds are contiguous, in descending weight-cluster order; each region has precisely $P(C)$ before and $S(C)$ after it. Between consecutive clusters the intervening vertices are clique vertices in a common block.
+\end{lemma}
+\begin{proof}
+Use the optimum's thresholds and sort all blocks by their scores. In the block before $m_a$, every external prefix vertex has weight above $U$ and score above $U+k$ (otherwise it is in the high spill). Every region vertex in that block has score at most $U+k$. Thus any external prefix vertices in this block precede the region. In the block after $m_b$, external suffix vertices have weight below $L$ and score below $L$, while every region vertex there has score at least $L$. Other blocks outside these extremes are already on the forced sides; no external vertex can occur between two cluster modulators. This proves contiguity.
+
+Consecutive clusters satisfy $L-U'>2k$, so the earlier region has all clique weights at least $L-k>U'+k$, strictly above those in the later region. If the next cluster starts at index $b+1$, its prefix contains the entire preceding prefix and region. The remaining intervening set
+\[
+ P(C')\setminus(P(C)\cup R(C))
+\]
+contains only clique vertices, assigned to global block $b$. Its scores lie strictly below $L$ and above $U'+k$, because the two adjacent spills were excluded. These vertices thus appear between the regions under the block sorting. The same argument works at the initial and terminal gaps. Ties at spill boundaries are included in their region.
+\end{proof}
+
+\section{Local optimization with bounded coefficients}
+Any contiguous segment $R$ preceded by $P$ and followed by $S$ has global cost contribution
+\begin{equation}
+ \sum_{v\in R}(|P|+\operatorname{pos}_R(v))
+ \bigl(w(v)+\operatorname{rd}_{G[R]}(v)+|N(v)\cap S|\bigr).
+ \label{segment}
+\end{equation}
+Its prefix-offset term is fixed, since the sum of the right degrees inside $R$ is $|E(G[R])|$. Hence the local optimization is weighted min-sum vertex cover with effective weights $w'(v)=w(v)+|N(v)\cap S|$. Gaps are cliques and can be optimized by sorting their effective weights.
+
+Consider a cluster region with $h=b-a+1\le k$ local modulators and $m$ clique vertices. Put $A=|Q\cap S(C)|$ and $\beta=L-k+A$. For clique vertices, $w'(v)-\beta$ is a nonnegative integer at most $U-L+3k$. Group region clique vertices by their raw weight and neighborhood in $M$. There are at most $(3k^2+2k+1)2^k$ types. For each type $t$ and local block $j\in[0,h]$, an integer variable $x_{tj}$ counts vertices assigned there. The variables for a type sum to its multiplicity and are nonnegative; impose zero on forbidden blocks from (\ref{forced}). These are totally unimodular constraints on a bounded number of variables.
+
+For any type in local block $j$ let $r_{tj}$ denote its normalized effective weight plus number of later local modulator neighbors. This is a nonnegative integer bounded by a function of $k$. Sort each block nonincreasingly by score, as above. Define linear quantities
+\[
+ h_{jr}=\sum_{t:r_{tj}=r}x_{tj},\quad
+ h_j=\sum_r h_{jr},\quad q_j=\sum_{\ell<j}h_\ell.
+\]
+The normalized-weight and clique-to-later-modulator contribution is
+\[
+ \sum_{j,r}r\left[h_{jr}\left(j+q_j+\sum_{r'>r}h_{jr'}\right)
+ +\frac{h_{jr}(h_{jr}+1)}2\right].
+\]
+All quadratic coefficients are bounded by a function of $k$. The common baseline contribution is
+\[
+ \beta\left[\frac{(m+h)(m+h+1)}2-
+ \sum_{\ell=1}^h\operatorname{pos}(m_{a+\ell-1})\right],
+\]
+an affine expression, even if $\beta$ is large. For clique-clique edges, a clique vertex of rank $i$ is at position $i+j$ in block $j$ and has $m-i$ later clique neighbors. Thus after dropping a constant the clique-internal contribution is
+\[
+ \sum_j j\left[mh_j-q_jh_j-\frac{h_j(h_j+1)}2\right].
+\]
+Again the quadratic coefficients are bounded solely by $k$. Finally, the local modulator at ordinal $\ell$ has position
+\[
+ p_\ell=\ell+\sum_{j<\ell}h_j.
+\]
+Its contribution is $p_\ell$ times the sum of its effective weight, a constant number of later modulator neighbors, and a linear count of adjacent clique vertices in blocks $j\ge\ell$. This adds only bounded quadratic coefficients, since the potentially large effective weight multiplies an affine position.
+
+The local objective is therefore an integer quadratic program after doubling to clear halves and symmetrizing. Its quadratic-matrix entries and number of variables are bounded in terms of $k$ alone, while its linear coefficients and constraint right-hand sides are allowed arbitrary binary size. The curvature-batching method of Ari and Hildebrand~\cite[Corollary 1.2]{ah} gives fixed-parameter tractability for exactly this setting. Its hypothesis of totally unimodular constraints holds here, and it permits arbitrary linear coefficients with polynomial bit dependence. Reconstruct the optimal block sizes and assignments from the solution, using arbitrary identities within a type and score-sorting its blocks. Add the offset from (\ref{segment}) to get the region's global contribution.
+
+\section{Global dynamic program}
+Make a directed acyclic graph whose nodes are feasible cluster candidates and whose node costs are their computed region optima. A transition from $C$ to $C'$ is permitted when the next modulator range starts immediately after the current one and $L-U'>2k$. The intervening gap is $P(C')\setminus(P(C)\cup R(C))$; its prefix, suffix and optimal contribution are computable from the pair of candidates by (\ref{segment}). The gap induces a clique. Add a source to candidates starting at $a=1$ with their initial gap costs and a sink from candidates ending at $b=k$ with terminal gap costs.
+
+The minimum-cost directed path, including node and gap costs, gives a valid full ordering by concatenation. Every transition partitions the next prefix into the preceding prefix, preceding region, and gap. Thus no vertex is repeated or omitted. The contiguity lemma ensures that the true optimum defines one enumerated path. Its segments have precisely the prescribed prefix and suffix sets, so replacing them by independently optimized segments cannot increase its cost. Conversely every reconstructed ordering is valid. Taking the minimum over all modulator permutations proves Theorem 1.
+
+There are $f(k)|V(G)|$ candidates and at most quadratically many transitions in that number; each region optimization is FPT and each gap calculation polynomial. All costs and arithmetic have polynomial encoding length. The use of an integer weight interval is essential to the stated type bound: no claim is made here for general rational weights with arbitrarily many distinct values in a bounded interval.
+
+\begin{thebibliography}{9}
+\bibitem{akp} S. Aute, N. K\"ohler, F. Panolan. Parameterized Algorithms for Minimum Sum Vertex Cover on Dense Graphs. SOFSEM 2027; preprint arXiv:2611.34312v1, November 25, 2026. \url{https://arxiv.org/html/2611.34312v1}.
+\bibitem{ah} C. Ari, R. Hildebrand. Curvature batching for integer and mixed-integer quadratic programming. arXiv:2604.04851v2, September 15, 2026. \url{https://arxiv.org/html/2604.04851v2}.
+\end{thebibliography}
+\end{document}
