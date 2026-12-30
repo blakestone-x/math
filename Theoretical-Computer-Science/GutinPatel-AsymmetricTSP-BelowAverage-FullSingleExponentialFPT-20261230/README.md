@@ -11,3 +11,5 @@ Sources: [Gutin–Patel, Problem 7.1](https://pure.royalholloway.ac.uk/files/257
 [Lean dense completion](Lean/DenseZeroCycle/README.md)
 
 [Lean path forest and dense completion (71 declarations)](Lean/DenseZeroCycle/README.md) · [Lean normalization (38 declarations)](Lean/ATSPNormalize/README.md)
+
+[Lean simultaneous directed swap gain (16 declarations)](Lean/ATSPSwap/README.md)
