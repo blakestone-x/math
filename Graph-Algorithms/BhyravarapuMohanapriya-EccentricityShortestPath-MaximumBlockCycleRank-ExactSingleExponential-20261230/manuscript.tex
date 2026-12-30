@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ecc}{\operatorname{ecc}}
+\title{Exact Eccentricity Shortest Path via Maximum Block Cycle Rank}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Minimum eccentricity shortest path and its exact threshold-counting version admit deterministic $2^b\operatorname{poly}(N)$-time, polynomial-space algorithms, where $b$ is the maximum cyclomatic rank of a single block of the input graph and $N$ is its binary encoding length. The rank of the entire graph may be much larger. This improves the known dependence on total feedback edge number and applies to arbitrary positive rational lengths. The proof combines the classical binary cycle space with an independent weighted eccentricity objective on each block of the block-cut chain.
+\end{abstract}
+\section{Result}
+Let $G=(V,E)$ be a finite connected simple undirected graph with positive rational edge lengths, and let $d_G$ denote shortest-path distance. A geodesic is a shortest path between its own endpoints, allowing a singleton. Its eccentricity is $\ecc(P)=\max_{v\in V}d_G(v,P)$. The optimization problem asks for a geodesic minimizing this quantity. The decision version is Eccentricity Shortest Path (ESP).
+
+Let
+\[
+b=\max_{B\text{ block of }G} (|E(B)|-|V(B)|+1),
+\]
+where each bridge is taken as a two-vertex block and the singleton graph has $b=0$. The total feedback edge number $t=|E|-|V|+1$ equals the sum of the block ranks, so $b\le t$, with an arbitrarily large difference possible.
+
+\begin{theorem}
+The ESP optimization problem, its prescribed-endpoint version, and exact counting of geodesics of eccentricity at most any specified rational threshold can all be solved deterministically in $2^b\operatorname{poly}(N)$ time and polynomial space. In the unspecified-endpoint version, count each undirected path once.
+\end{theorem}
+
+Bhyravarapu and Mohanapriya~\cite{bm} give a $2^{O(t\log t)}n^{O(1)}$ algorithm for unweighted ESP.
+
+Chakraborty et al.~\cite{chak} previously obtained polynomial-time algorithms on cactus and $K_{2,3}$-minor-free graphs; see also Babu et al.~\cite{babu}. Our result is a stronger parameter bound for arbitrary blocks and positive rational lengths, not a claim to improve the polynomial exponent of those special algorithms. We use standard elementary facts about cycle spaces and block-cut trees.
+\section{Enumerating paths within one block}
+Let $H$ be a connected graph with spanning tree $T$, feedback edge number $r$, and two distinct endpoints $u,v$. For each nontree edge $e$ let $C_e$ be its fundamental cycle. Let $P_0$ be the unique $u$--$v$ tree path. For each subset $S$ of the $r$ nontree edges compute
+\[
+Q_S=E(P_0)\mathbin{\triangle}\bigtriangleup_{e\in S} E(C_e),
+\]
+using symmetric difference of edge sets. The odd-degree vertices in $Q_S$ are precisely $u,v$. Every edge set $Q$ with this boundary is obtained uniquely: take $S=Q\cap(E(H)\setminus E(T))$. The difference between $Q$ and $Q_S$ has even degrees and is supported in the spanning tree, and hence must be empty. Distinct $S$ give distinct nontree edge subsets.
+
+We retain exactly those $Q_S$ whose nonisolated support is connected, has degree one at $u,v$, and degree two at all its other vertices. These are exactly the simple $u$--$v$ paths. Comparing each retained path's weighted length with $d_H(u,v)$ keeps precisely the geodesics. Thus all such geodesics can be enumerated without repetition in $2^r\operatorname{poly}(N)$ time using polynomial space. We may evaluate any polynomial-time local path predicate or objective during this enumeration, in particular
+\[
+\max_{x\in V(H)}\{h(x)+d_H(x,P)\}
+\]
+for given nonnegative rational offsets $h(x)$. When $u=v$ the only geodesic is its singleton, as lengths are positive.
+\section{Block factorization of geodesics and eccentricity}
+Compute the block-cut tree of $G$. Fix distinct endpoints $s,t$. Associate an articulation endpoint with its articulation node and any other endpoint with its unique block. The unique block-cut chain between these two nodes lists blocks $B_1,\ldots,B_j$ in order. In each block let $a_i,b_i$ be its entry and exit vertices: these are adjacent chain articulations or the relevant original endpoints at the ends of the chain.
+
+Every simple $s$--$t$ path is the concatenation of simple $a_i$--$b_i$ paths in these blocks. Any excursion away from the chain must return at the same articulation, which cannot occur in a simple path. Conversely the local paths intersect only at consecutive joining articulations, so their concatenation is simple. The same reasoning shows that a shortest path between any two vertices in a block stays inside that block; a detour would have to repeat an articulation. Thus $d_{B_i}$ agrees with $d_G$ on pairs of vertices within $B_i$. The global $s$--$t$ distance is the sum of the local entry-to-exit distances. Therefore global geodesics correspond bijectively to independent choices of the local geodesics $P_i$.
+
+Write $U$ for the union of the vertex sets of the chain blocks. Every $y\notin U$ is attached to $U$ at a unique vertex $v(y)$: follow its branch of the block-cut tree towards the chain, and take the first chain-union articulation. All routes from $y$ to $U$ pass this vertex. For $y\in U$ put $v(y)=y$. Assign each $y$ to one chain block containing $v(y)$, choosing either when $v(y)$ belongs to adjacent chain blocks. For a global geodesic $P$ and $v\in B_i$,
+\[
+d_G(v,P)=d_{B_i}(v,P_i).
+\]
+Indeed leaving $B_i$ toward any other chain block first hits a chain entry or exit vertex, which belongs to $P_i$. Routes entering an off-chain branch cannot improve a distance to $P$, as they would return through the same articulation. Distances to $P_i$ are the within-block distances.
+
+For each chain block define an offset for its vertices by
+\[
+h_i(v)=\max\Big(\{d_G(y,v):y\text{ assigned to }B_i,\ v(y)=v\}\cup\{0\}\Big).
+\]
+Every contribution from an assigned vertex is $d_G(y,v(y))+d_{B_i}(v(y),P_i)$. The default zero term, even when no vertex was assigned to a given attachment, only contributes $d_G(v,P)$ for that original vertex, which cannot exceed the global maximum. Consequently the exact formula is
+\begin{equation}
+\ecc(P)=\max_{1\le i\le j}\max_{v\in V(B_i)}\bigl(h_i(v)+d_{B_i}(v,P_i)\bigr).
+\label{eq:factor}
+\end{equation}
+All offsets can be computed in polynomial time from the block-cut tree and shortest-path distances.
+\section{Optimization and counting}
+The independent Cartesian product of local geodesic choices and formula~\eqref{eq:factor} show that the global optimum for fixed endpoints is the maximum of the local optimum values. Enumerate all local geodesics by the binary cycle-space method, minimize each local offset objective, and concatenate its minimizing paths.
+
+For exact threshold counting, the number of global geodesics with eccentricity at most $q$ is the product, over the chain blocks, of the number of local geodesics whose offset objective is at most $q$. Count each by the same enumerator. The edge sets of the blocks are disjoint, so each local tuple gives a different global path with the prescribed endpoints. Counts have polynomial bit length: there are at most $2^{|E|}$ possible edge sets for these endpoints.
+
+For arbitrary endpoints, try every unordered pair of distinct vertices, along with each singleton; take the minimum of the computed optimal eccentricities, or sum the threshold counts. Every undirected geodesic occurs exactly once. The singleton case is evaluated directly. The per-pair time is a sum of $2^{|E(B_i)|-|V(B_i)|+1}\operatorname{poly}(N)$ terms and hence is at most $2^b\operatorname{poly}(N)$; endpoint enumeration contributes only a polynomial factor. All length, offset, and distance arithmetic has polynomial bit complexity, and the local enumerations are streamed. Keeping one best local path or an integer count for each chain block requires polynomial space. This proves Theorem 1.
+\begin{thebibliography}{9}
+\bibitem{bm} S. Bhyravarapu and A. Mohanapriya. Eccentricity Shortest Path Is W[1]-Hard Parameterized by Distance to Spider Graphs. IPEC 2026, 16:1--16:16. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.16}{doi:10.4230/LIPIcs.IPEC.2026.16}.
+\bibitem{chak} D. Chakraborty, S. Das, S. S. Islam, R. M. Mitra, and S. Sen. Minimum eccentricity shortest paths of $K_{2,3}$-minor-free graphs. \href{https://arxiv.org/abs/2608.13158}{arXiv:2608.13158}, 2026.
+\bibitem{babu} A. Babu, A. Jacob, H. Kumar, and R. B. Sandeep. Eccentricity Shortest Path: the structural parameter landscape. \href{https://arxiv.org/abs/2610.20769v1}{arXiv:2610.20769v1}, 2026.
+\end{thebibliography}
+\end{document}

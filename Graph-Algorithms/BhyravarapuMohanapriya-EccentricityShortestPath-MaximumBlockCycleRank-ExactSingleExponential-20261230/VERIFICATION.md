@@ -1,0 +1,5 @@
+# Verification
+
+A spanning-tree fundamental cycle basis gives a bijection from subsets of nontree edges to edge sets with the prescribed odd-degree boundary. The simple-path and shortest-length tests retain exactly local geodesics. The unique block-cut chain contains all vertices of each possible geodesic between its prescribed endpoints. Every outside vertex has one attachment to this union, and distances within every chain block suffice because entry and exit are on the chosen path. Hence weighted local eccentricity objectives factor exactly as a maximum, while counts multiply.
+
+The Python diagnostic independently enumerates all simple paths in 300 weighted graph instances formed from attached cycles, complete blocks and bridges. It compares local cycle-space enumerations to brute paths, and local optimization/count products against global path enumeration. All calculations use exact rational lengths. No claim of a first cactus algorithm or generic cycle-space method; cited earlier work is distinct from the maximum-block parameter bound.
