@@ -1,0 +1,11 @@
+# One Hoffman coclique forces a unique full coloring at the next GQ parameter boundary
+
+For every integer s≥3, let t=s²−s−1, m=st+1=(s−1)²(s+1). Consider **any** strongly regular graph with parameters ((s+1)m, s(t+1), s−1, t+1), not necessarily a generalized quadrangle. Every independent set of size m (the Hoffman bound) belongs to exactly one partition into s+1 independent sets. Existence of a Hoffman coclique is therefore equivalent to Hoffman colorability. Distinct color partitions are pairwise orthogonal: intersections across colorings have size (s−1)². There are at most s(s−1) colorings, and at most s(s²−1) Hoffman cocliques. If there are at least two colorings, their labels form an orthogonal array; in the equality case they recover the entire graph.
+
+For example, for the unresolved strongly regular parameter set (225,48,3,12), a 45-coclique would force an exactly specified unique 5-coloring through it. These parameters are those of GQ(4,11). This is a conditional structural theorem and **does not establish existence or nonexistence** of the graph.
+
+The motivation is Eric Swartz's [arXiv:2612.45508v1](https://arxiv.org/abs/2612.45508), Theorem 1.1 and Corollary 1.2. At the prior boundary t=s²−s, Makhnev–Makhnev (2003) already found the intersection value (s−1)² between two distinct ovoids and bounded their number. At the next parameter our proof derives all classes from one coclique by the residual Gram spectrum and eigenvector relation. Haemers–Tonchev (1996), Theorem 5.1, already characterizes the linked symmetric designs from an existing coloring; Fiala–Haemers (2003), Theorem 4.9 and §9, explicitly discuss the s=4 case. The resulting linked design parameters and the classical GQ(3,5) ovoid classification are credited as prior, not claimed as new constructions. No geometricity claim for arbitrary strongly regular graphs.
+
+See manuscript.tex and manuscript.pdf for the complete analytic proof and references. See VERIFICATION.md for scope, checks and priority limitations.
+
+Additional explicit prior: Fiala–Haemers (2003), Theorem 8.9, proves the s=3 equivalence for **all** SRG(64,18,2,6) via enumeration: chromatic number 4 iff a 16-coclique exists. We do not claim this case as new. The all-s structural proof and classification of colorings through specified cocliques is the intended scope.
