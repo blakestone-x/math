@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Recognition and obstruction theory for color-line graphs}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We address the four numbered questions posed by Le and Pfender (2020) concerning color-line graphs. Ordinary and proper color-line graph recognition, with no restriction on the number of colors, are NP-complete even on graphs of maximum degree 93. Proper $k$-color-line recognition is fixed-parameter tractable, in time $2^{O(k^2\log(k+2))}(n+m+1)$, but NP-complete with variable $k$, even on line graphs. The latter follows from an exact identity: for every triangle-free subcubic graph $H$ with an edge, the minimum number of colors in a proper color-line root of $L(H)$ is $\tau(H)$, its vertex cover number. Finally we prove that for every fixed $k$ the minimal forbidden induced subgraphs for proper $k$-color-line graphs have $O(k^{10})$ vertices, with an explicit bound and effective finite characterization. The hardness constructions, degree-based forced color-class recovery, and induced-obstruction compression are independent.
+\end{abstract}
+
+\section{Introduction}
+In a color-line graph $CL(H)$, vertices correspond to edges of an edge-colored simple loopless graph $H$, and two vertices are adjacent exactly when the corresponding edges of $H$ share an endpoint or have the same color. If the coloring of $H$ is proper, the resulting graph is called a proper color-line graph. A proper $k$-color-line graph admits such a root with at most $k$ colors.
+
+Le and Pfender~\cite{lp}, Section 6, ask four numbered questions: the complexity of ordinary and proper color-line recognition; the complexity of proper $k$-color-line recognition when $k$ is an input, including fixed-parameter tractability by $k$; forbidden induced-subgraph characterizations for proper $k$-color-line graphs; and the minimum number of colors for a line graph input. Their fixed-$k$ ordinary recognition hardness, fixed-$k$ proper polynomial algorithm, and proper two-color characterization are established prior results. We distinguish these questions from recognition with an unbounded number of colors and from the related problem on bridgeless cubic graphs.
+
+We use the characterization in their Theorems 5 and 7:
+\begin{equation}
+\label{eq:partition}
+G\text{ is proper }k\text{-color-line}
+\quad\Longleftrightarrow\quad
+\begin{gathered}
+V(G)\text{ has a partition }\mathcal C\text{ into at most }k\text{ cliques},\\
+G-\bigcup_{C\in\mathcal C}E(G[C])\text{ is a line graph}.
+\end{gathered}
+\end{equation}
+Indeed, monochromatic root edge sets are matchings, and deleting their clique edges leaves precisely the ordinary line graph. Conversely, a simple root of the remaining line graph can be colored according to the clique partition, which is proper because every class is independent in that remaining graph. Line graph recognition and root reconstruction are linear-time algorithms~\cite{lp,lehot}.
+
+\section{Unrestricted recognition (Question 1)}
+A triple system is \emph{linear} if any pair of distinct variables occurs together in at most one triple. Its clause intersection graph has one vertex for each triple and adjacency when two triples intersect.
+
+\begin{theorem}
+\label{thm:rigid}
+Let $\mathcal A$ be a linear system of triples of distinct variables, each variable occurring at least eight times. The following are equivalent:
+\begin{enumerate}
+\item Its clause intersection graph is a color-line graph.
+\item Its clause intersection graph is a proper color-line graph.
+\item There is a Boolean assignment having exactly one true variable in each triple.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For each variable $x$, let $Q_x$ be its clause clique. Distinct such cliques intersect in at most one vertex. Any clause vertex outside $Q_x$ is adjacent to at most three vertices of $Q_x$, because it has three variables, each of which occurs with $x$ in at most one clause.
+
+Suppose the graph admits a color-line representation, not assumed proper. Each vertex $v$ has three distinct typed labels, namely the two endpoint names of its root edge and its color name (endpoint and color labels have distinct types). Two vertices are adjacent if and only if they share a label. The set of all vertices carrying any one label is a clique.
+
+Fix a clause vertex $v$ and its three intended cliques $Q_x,Q_y,Q_z$. In each clique $Q$ there are at least seven other vertices, each sharing a label with $v$. Some label of $v$ is shared with at least three such vertices, hence its label clique contains at least four vertices of $Q$, including $v$. It cannot contain any vertex outside $Q$, by the outside-neighbor bound of three. Thus for each of the three intended cliques there is a label of $v$ whose class lies within that clique and contains at least four vertices. These three labels are distinct, since the intended cliques intersect pairwise only at $v$, and therefore exhaust $v$'s labels.
+
+Every other member of $Q_x$ shares a label with $v$, and cannot share either of the two labels confined to $Q_y,Q_z$. It therefore shares the label confined to $Q_x$. Consequently each intended clique is exactly the complete class of its assigned label. This label is unique, since the labels at each of its clause vertices are exhausted by the three distinct intended cliques. Set a variable true exactly when its clique has a color-type label. Every clause contains exactly one true variable.
+
+Conversely, from such an assignment create one root vertex for every false variable. For each triple, join its two false variables by an edge, colored with its unique true variable. The root has no loops or parallel edges, by distinct entries and linearity. Two edges of the same color cannot share a false endpoint, since their triples would share two variables. The coloring is proper. Two triples intersect exactly when their root edges share a false endpoint or a true color. This constructs the required proper color-line representation.
+\end{proof}
+
+This rigidity addresses the additional typed color constraint, not recognition of arbitrary intersection graphs of linear 3-uniform hypergraphs. The latter has its own recognition theory; see Skums, Suzdal and Tyshkevich~\cite{skums}.
+
+\begin{theorem}
+Both ordinary and proper color-line recognition are NP-complete even on graphs of maximum degree at most 93.
+\end{theorem}
+\begin{proof}
+We reduce from positive one-in-three satisfiability~\cite{schaefer}. It suffices to produce an equivalent linear triple system in which every variable occurs between 8 and 32 times. Split each original variable into private occurrence copies, so the copied original clauses are disjoint. Force equality of consecutive copies $x_i,x_{i+1}$ using two equations
+\[
+ x_i+u+z_1=1,\qquad x_{i+1}+u+z_2=1,
+\]
+with a fresh $u$ and separately forced-zero private variables $z_1,z_2$. When the two zeros are enforced these equations give precisely equality of the copies, with $u$ their complement.
+
+For the zero gadget take the Fano plane, represented by the seven nonzero vectors of $\mathbb F_2^3$ and its seven unordered triples $\{a,b,a+b\}$. Omit one line $L_0$ and impose exact-one equations on all six remaining lines. Every pair of points occurs in exactly one line, every point lies on three lines, and every distinct line intersects $L_0$ once. If $A$ is the number of true points on $L_0$ and $B$ the number off it, summing the equations gives $2A+3B=6$. The possibilities are $(3,0)$ and $(0,2)$; the second is impossible because the two true off-line points share a retained line. The first is a satisfying assignment. Thus an off-line point is forced zero, and we use one such point as a port in one equality clause, with a fresh Fano gadget for every port.
+
+The resulting system is linear: copied original clauses are disjoint, each equality clause contains only one copied occurrence and has private other variables, the two equality clauses share only $u$, and each private Fano gadget has only one external port. No variable pair repeats. Its satisfiability is equivalent to the original system. Every variable used occurs between one and four times: an occurrence copy occurs once originally and at most twice in equality clauses; an auxiliary $u$ occurs twice; Fano ports occur at most four times, other points at most three.
+
+Now replace every variable $x$ by eight indexed copies $(x,i)$, $i\in\mathbb Z/8\mathbb Z$. Replace each base triple $(x,y,z)$ by the 64 triples
+\[
+ ((x,i),(y,j),(z,i+j)),\qquad i,j\in\mathbb Z/8\mathbb Z,
+\]
+where addition is modulo 8. Fixing any two coordinates determines the third, so linearity is preserved. Each copy occurs eight times for each occurrence of its original variable; hence its occurrence count is in $[8,32]$. Satisfiability is preserved both ways: replicate any assignment across indices, or restrict a satisfying assignment to all zero indices. The construction has polynomial size.
+
+Apply Theorem~\ref{thm:rigid}. In the clause intersection graph each degree is the sum of the three variable occurrence counts minus three, because the three cliques have disjoint neighbors away from the clause itself. This is at most 93. Thus the same reduction proves hardness for ordinary and proper recognition. Both are in NP: a root representing a graph with $n$ vertices need have at most $2n$ nonisolated vertices and at most $n$ used colors. The edge endpoint names and color names certify the required pairwise adjacencies, simple-root condition and, for proper recognition, properness.
+\end{proof}
+
+\section{Fixed-parameter recognition (Question 2)}
+\begin{theorem}
+Proper $k$-color-line recognition and root construction are deterministic in time\[2^{O(k^2\log(k+2))}(n+m+1).\]
+\end{theorem}
+\begin{proof}
+Consider a graph $R$ admitting a proper $q$-color-line representation, and let $C_v$ be the color class of a vertex $v$. Properness at the two root endpoints gives
+\[
+ |N_R[v]\setminus C_v|\le 2(q-1).
+\]
+Every vertex $w\notin C_v$ has at most two neighbors in $C_v$, again because its two root endpoints can each meet at most one edge of that color. If $\deg_R(v)\ge 4q-2$, then $|C_v|\ge2q+1$. For $w\in C_v$ we have $|N_R[v]\cap N_R[w]|\ge |C_v|$, while for $w\notin C_v$ that intersection is at most $2+2(q-1)=2q$. Thus in \emph{every} feasible representation the class is recovered by
+\begin{equation}
+\label{eq:extract}
+ C_v=\{w: |N_R[v]\cap N_R[w]|>2q\}.
+\end{equation}
+It can be found in linear time by marking $N_R[v]$ and counting marked closed neighbors.
+
+Maintain a residual graph $R$, initially $G$, a remaining color budget $q=k$, and a list of extracted cliques. If $k>n$, cap it at $n$; no representation uses more than $n$ nonempty color classes. While $R$ is nonempty, $q>0$, and $\Delta(R)\ge4q-2$, choose such a vertex, compute the set in \eqref{eq:extract}, reject if it is not a clique, otherwise extract it, remove it from $R$, and decrease $q$ by one. The set is nonempty under the degree condition. In any feasible representation of the original graph each extraction is a full color class: inductively deleting earlier extracted classes leaves a proper representation of the residual with at most the remaining number of colors, so the next extraction is forced as well.
+
+If $q=0$, a nonempty residual is impossible. An empty residual needs only the final test below. Otherwise $\Delta(R)<4q-2$, so every clique has at most $4q-2$ vertices. A feasible residual must satisfy $|V(R)|\le q(4q-2)$; reject if not. Enumerate all assignments of its vertices to $q$ classes, allowing empty classes, and discard assignments with a nonclique class. Combine each candidate partition with the extracted classes. Check \eqref{eq:partition} on the original graph, not merely the residual, and output its colored root if one succeeds.
+
+The final characterization ensures soundness. If the original graph is feasible, the forced extractions never reject it and the enumeration includes the residual portion of a valid partition; hence completeness. There are at most $k$ extraction steps and $q^{q(4q-2)}$ final candidates. Each candidate can be checked in $O(n+m+1)$ time by counting clique edges and reconstructing a line graph root. This proves the bound, also including the trivial empty input.
+\end{proof}
+This replaces the large-clique search in the source's XP Algorithm 1. In the next section we prove NP-completeness for variable $k$.
+
+\section{The minimum number on line graphs (Question 4)}
+For a proper color-line graph $G$, write $c_{\mathrm{PL}}(G)$ for its minimum number of used colors among all proper color-line roots.
+
+\begin{theorem}
+\label{thm:vc}
+For every triangle-free subcubic graph $H$ with at least one edge,
+\[
+ c_{\mathrm{PL}}(L(H))=\tau(H).
+\]
+Consequently proper $k$-color-line recognition with variable $k$ is NP-complete, and minimizing the number of colors is NP-hard, even on line graphs of triangle-free subcubic graphs.
+\end{theorem}
+\begin{proof}
+Every nonempty clique of $L(H)$ is a set of edges incident to a common vertex of $H$: if $uv,uw$ are two of them, a third edge meeting both but avoiding $u$ would form a triangle. A singleton edge may choose either endpoint. Hence from any color-clique partition of $L(H)$ one can choose a root vertex for every class, giving a vertex cover of $H$. This proves $\tau(H)\le c_{\mathrm{PL}}(L(H))$ even when the proper color-line root differs from $H$.
+
+For the reverse inequality, let $S$ be a minimum vertex cover of $H$. Every member of $S$ has a neighbor outside $S$, by inclusion minimality, so $H[S]$ has maximum degree two. Orient its edges such that every vertex of outdegree one points to a sink. For paths and even cycles orient from one bipartition class to the other; for an odd cycle $v_0,\ldots,v_{2r}$ make all odd-indexed vertices sinks, orient even-to-odd edges towards the odds, and orient the remaining edge $v_0v_{2r}$ towards $v_{2r}$. Then $v_{2r}$ has one outgoing edge, to the sink $v_{2r-1}$, and all other nonsinks in the cycle have outdegree two.
+
+Assign each original edge to an endpoint in $S$: for crossing edges assign the $S$ endpoint, and for edges inside $S$ assign the head of the chosen orientation. The nonempty groups $Q_v$, $v\in S$, partition $E(H)$ into cliques of $L(H)$. They are nonempty because every $v\in S$ has an outside neighbor. Delete their intra-class edges from $L(H)$, giving $G'$. We verify Krausz's line-graph criterion using local clique families at each vertex $x\in V(H)$. The local graph on its incident edges is $K_{d_x}$ minus the edges among the $t_x$ assigned to $x$.
+\begin{enumerate}
+\item If $t_x\le1$, use the full incident-edge clique (if it has at least two members).
+\item If $t_x=d_x$, no local clique is needed.
+\item The only remaining case is $d_x=3,t_x=2$. If $e=xy$ is the unassigned edge and $f,g$ are the two assigned edges, the local graph is the path $f,e,g$. Use the two cliques $\{f,e\}$ and $\{e,g\}$.
+\end{enumerate}
+In the third case, $x$ has one outgoing edge $e$ inside $S$, so $y$ is a sink. All incident edges of $y$ are assigned to $y$, and its local family is empty. Hence $e$ belongs to two cliques at $x$ and none at $y$. Every other edge belongs to at most one local clique per endpoint unless it is exceptional in the same fashion. Distinct incident original edges have a unique common endpoint, so all edges of $G'$ are covered exactly once by the local cliques. Every vertex of $G'$ belongs to at most two cliques in total. By Krausz's criterion, $G'$ is a line graph. Now \eqref{eq:partition} gives a proper $|S|$-color-line representation, proving the identity.
+
+Vertex Cover is NP-hard on cubic graphs~\cite{ak}. To make the root triangle-free, replace each original edge by a three-edge path $u,a,b,v$ with private internal vertices. For a chosen original vertex subset $T$, the minimum number of internal vertices needed on each path is one if at least one original endpoint is chosen, and two otherwise. Thus the new optimum is the old number of edges plus $\min_T (|T|+\text{number of uncovered original edges})$. The latter minimum equals the old vertex cover number, since adding one endpoint per uncovered edge gives a cover, and every cover attains zero uncovered edges. The resulting graph is still subcubic and triangle-free. Applying $L(H)$ and the identity transfers hardness to proper color-line recognition with variable $k$, even when the triangle-free subcubic root of the line graph is supplied. Membership in NP follows from \eqref{eq:partition}.
+\end{proof}
+
+\section{Finite forbidden induced obstructions (Question 3)}
+Let $B_r$ denote the $r$th Bell number (the number of partitions of an $r$-element set), with $B_0=1$.
+
+\begin{theorem}
+\label{thm:obstruction}
+For every fixed $k\ge1$, all minimal forbidden induced subgraphs for proper $k$-color-line graphs have at most
+\[
+ K+\sum_{r=0}^{5}(6-r)\binom Kr B_r,\qquad K=k(k+4)+1,
+\]
+vertices. In particular the obstruction family is finite, effectively enumerable, and has maximum order $O(k^{10})$.
+\end{theorem}
+\begin{proof}
+Use the following two classical facts, both recalled in~\cite{lp}. Its Lemma 1 shows that every maximal clique of size at least $k+4$ in a proper $k$-color-line graph is an entire color class in every valid partition of type \eqref{eq:partition}. Beineke's line-graph characterization consists of nine forbidden induced graphs, each with at most six vertices. Also, as above, any vertex outside a color class has at most two neighbors in it.
+
+Let $G$ be a minimal induced-subgraph nonmember, choose $x\in V(G)$ and fix a valid color partition of $H=G-x$. Call a class large if its size is at least $k+5$. We claim that for every large class $C$, vertex $x$ is either complete to $C$ or has at most two neighbors in $C$. Otherwise delete a vertex $y\in C$ so $x$ still has at least three neighbors and at least one nonneighbor in $C-y$; this is possible since $|C|\ge6$. The clique $C-y$ has size at least $k+4$ and is maximal in $G-y$: vertices of $H$ outside $C$ have at most two neighbors in it, and $x$ is not complete. Minimality makes $G-y$ proper $k$-color-line, so this clique is a forced color class, but $x$ has at least three neighbors in it, a contradiction.
+
+Moreover $x$ is complete to at most one large class. If it is complete to two, delete a vertex of one of these classes. Both large cliques enlarged by $x$ (and reduced by the deleted vertex if necessary) are distinct maximal cliques of size at least $k+4$ in the remaining graph, with common vertex $x$. Both are forced, contradicting the partition property. Enlarge the unique complete large class by $x$ if one exists, and leave all others unchanged. Denote the disjoint resulting large cliques by $L_1,\ldots,L_h$ and let $R$ be their complement in $V(G)$. All original small classes have size at most $k+4$, hence $|R|\le K$. If $x$ was adjoined to a large clique, $|R|\le K-1$.
+
+For any $y$ in a large clique with $y\ne x$, all $L_i-\{y\}$ are maximal cliques of $G-y$ of size at least $k+4$. Indeed an original outside vertex has at most two neighbors in the original class-remnant, and an unadjoined $x$ likewise. Thus every representation of $G-y$ has these forced classes. Its other classes partition the unchanged residual $R$.
+
+Now consider all partitions $P$ of $R$ into at most $k-h$ cliques. Together with the fixed large classes each gives a clique partition of $G$, but its remaining graph $G_P$ after deleting intra-class edges is not a line graph. A forbidden induced Beineke witness has order at most six. Whether a specified witness vertex set $U$ induces such an obstruction in $G_P$ depends only on the restriction of $P$ to $U\cap R$: large classes are fixed and large and residual vertices are never in the same class.
+
+For every $S\subseteq R$ of size $r\le5$, and each partition pattern of $S$, choose one witness vertex set $U$ if there exists one having residual intersection exactly $S$, containing at least one large vertex, and inducing a forbidden line graph obstruction of order at most six after the prescribed intra-class deletions. This selection is independent of the global partition; any global partition with that same restricted pattern gives the identical deleted graph on $U$. Let $W$ be the union of the large vertices of all chosen witnesses. Then
+\[
+ |W|\le\sum_{r=0}^{5}(6-r)\binom{|R|}{r}B_r.
+\]
+
+Suppose there is a vertex $y\ne x$ in a large clique outside $W$. Minimality implies that $G-y$ is proper $k$-color-line with the forced large classes reduced by $y$, and a partition $P$ of $R$. Extend this partition to $G$ using the full large classes. Its graph $G_P$ has a forbidden line-graph witness. If that witness lies entirely in $R$, it survives the deletion of $y$. Otherwise its residual subset and restricted partition pattern select one of our witnesses, which survives deletion because all its large vertices belong to $W$. Either case contradicts the residual line graph property of the purported partition of $G-y$.
+
+Thus all large vertices apart from possible adjoined $x$ lie in $W$. If $x$ was adjoined, $|R|+1\le K$; otherwise $|R|\le K$. The asserted bound follows. If there were no large classes the order bound already follows directly from $|R|\le K$.
+\end{proof}
+An explicit effective forbidden family is now defined as follows, for any fixed $k$: enumerate all simple graphs of order at most the bound of Theorem~\ref{thm:obstruction}; retain those that fail proper $k$-color-line recognition but pass it after every single-vertex deletion. The class is hereditary, since deleting vertices corresponds to deleting root edges. Every nonmember contains a minimal induced nonmember, so this finite enumerated family characterizes the class exactly. The bound and enumeration supply an effective finite characterization, rather than a short hand-written list.
+
+\begin{thebibliography}{9}
+\bibitem{lp} V. B. Le and F. Pfender, Color-line and proper color-line graphs, \emph{Discrete Applied Mathematics} 278 (2020), 73--82. \href{https://doi.org/10.1016/j.dam.2019.06.002}{DOI:10.1016/j.dam.2019.06.002}; \href{https://arxiv.org/abs/1511.01025}{arXiv:1511.01025v2}.
+\bibitem{lehot} P. G. H. Lehot, An optimal algorithm to detect a line graph and output its root graph, \emph{J. ACM} 21 (1974), 569--575.
+\bibitem{schaefer} T. J. Schaefer, The complexity of satisfiability problems, Proc. STOC (1978), 216--226. \href{https://doi.org/10.1145/800133.804350}{DOI:10.1145/800133.804350}.
+\bibitem{skums} P. V. Skums, S. V. Suzdal and R. I. Tyshkevich, Edge intersection graphs of linear 3-uniform hypergraphs, \emph{Discrete Mathematics} 309 (2009), 3500--3517. \href{https://doi.org/10.1016/j.disc.2007.12.082}{DOI:10.1016/j.disc.2007.12.082}.
+\bibitem{ak} P. Alimonti and V. Kann, Some APX-completeness results for cubic graphs, \emph{Theoretical Computer Science} 237 (2000), 123--134. \href{https://doi.org/10.1016/S0304-3975(98)00158-3}{DOI:10.1016/S0304-3975(98)00158-3}, Theorem 3.1.
+\end{thebibliography}
+\end{document}

@@ -10,3 +10,7 @@ For signed permutations of a positive base with distinct coordinates, the result
 - [Verification and prior-art scope](VERIFICATION.md)
 
 Source: Nick Vorobtsov, [arXiv:2612.46546v1](https://arxiv.org/html/2612.46546v1), 29 December 2026, sections 2.1 and 5.4. Classical plane-section geometry, Ramanujan and de Casteljau/Ménard are credited. The construction is not a proof of existence for every fixed w over unbounded signed bases.
+
+## Formal conic algebra
+
+[Lean 4 general rational endpoint criterion and the w=172 identity](Lean/ConicEndpoint/README.md).
