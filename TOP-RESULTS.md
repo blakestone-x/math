@@ -1,5 +1,9 @@
 # Ranked research programs worth reading first
 
+### Kelvin: all standard rank-one horospherical equilateral dimensions (30 December)
+
+- **[Quaternionic and octonionic Heisenberg exact equilateral dimensions](Metric-Geometry/Kelvin-Jiang-Cai-Yu-Quaternionic-Octonionic-Heisenberg-Exact-Equilateral-Dimensions-20261230/README.md)** — quaternionic 4n+4 for every n≥1, exceptional octonionic 16, completing the topological-dimension-plus-one pattern alongside prior real and complex results for standard Cygan metrics. [Four-page proof](Metric-Geometry/Kelvin-Jiang-Cai-Yu-Quaternionic-Octonionic-Heisenberg-Exact-Equilateral-Dimensions-20261230/manuscript.pdf), two independent checks per case. Jordan kernel and complex method prior; no claim for arbitrary H-type/CC metrics, external review pending.
+
 ### Kelvin: scalar curvature from Gromov–Hausdorff small holes (30 December)
 
 - **[Exact small-hole metric and scalar-curvature recovery](Metric-Geometry/Kelvin-Schott-AFMM-Exact-Small-Hole-Gromov-Hausdorff-Scalar-Curvature-Recovery-20261230/README.md)** — for every smooth closed connected manifold of dimension n≥2, exact half-diameter of an optimal local balanced simplex, and every optimizer is geodesically equilateral. Cubic correction −c_n Scal(a)/(12n²) gives pointwise scalar curvature from GH distances to punctured complements. Sharp nonlinear curved Jung lower and exact space-form formulas; earlier AFMM/Schott methods credited. [Six-page proof](Metric-Geometry/Kelvin-Schott-AFMM-Exact-Small-Hole-Gromov-Hausdorff-Scalar-Curvature-Recovery-20261230/manuscript.pdf), two independent analytic checks per component, external review pending.
