@@ -9,3 +9,7 @@ Compile manuscript.tex twice with pdflatex. The independent proofs and scope are
 
 ## Targeted repair in the main proof
 [Theorem 5.2 local domain-extension repair](Theorem52-Local-Extension-Repair/README.md): the exact free-skew-field data satisfy the corrected blockwise condition. This verifies only the extension step and small monic-positivity perturbation, not the complete positivity theorem or other downstream uses.
+
+
+## Rational kernel factorization
+[Local rational-matrix factorization and repair of the scalar cancellation proof](Rational-Matrix-Local-Kernel-Factorization/README.md). The scalar proposition is prior; this proof avoids the false unrestricted completion assertion and extends to rectangular rational matrices pointwise.
