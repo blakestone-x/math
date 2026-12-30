@@ -8,3 +8,4 @@
 
 The weighted tail entropy has an exact nonpositive log-affinity gradient term. A backward-limit argument handles the infinite tail dynamics. This strengthens the restricted Model 2 convergence regime in Ben-Hamou–Broutin–Cazaux (arXiv:2611.06904v1), but does not claim full unbalanced γ>2/5. The hard-choice model and the earlier He solution of one-community Eq. (22) are credited separately.
 
+[Lean: entropy dissipation and exponent threshold](Lean/AttachmentEntropy/README.md).
