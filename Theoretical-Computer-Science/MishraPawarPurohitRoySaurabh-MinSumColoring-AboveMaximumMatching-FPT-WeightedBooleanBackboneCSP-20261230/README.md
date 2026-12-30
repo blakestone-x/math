@@ -11,3 +11,5 @@ The main idea is to group the endpoints of a maximum matching into variables wit
 Source: FSTTCS 2026.42, LIPIcs 400, 42:1–42:21, [Section 6](https://drops.dagstuhl.de/storage/00lipics/lipics-vol400-fsttcs2026/LIPIcs.FSTTCS.2026.42/LIPIcs.FSTTCS.2026.42.pdf). The constrained-separation machinery is credited to Marx, O'Sullivan and Razgon, [arXiv:1110.4765](https://arxiv.org/pdf/1110.4765), especially Lemmas 2.8, 2.9, 3.9 and 5.4.
 
 No single-exponential parameter dependence is claimed.
+
+- [Subquadratic kernel companion](../MishraPawarPurohitRoySaurabh-MinSumColoring-AboveN-SubquadraticVertexKernel-20261230/README.md)

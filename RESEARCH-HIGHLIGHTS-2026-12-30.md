@@ -371,4 +371,7 @@
 
 | Algorithms | [Minimum Sum Coloring above maximum matching](Theoretical-Computer-Science/MishraPawarPurohitRoySaurabh-MinSumColoring-AboveMaximumMatching-FPT-WeightedBooleanBackboneCSP-20261230/README.md): affirmative resolution of FSTTCS 2026 §6 fixed-parameter question via weighted Boolean-backbone CSP and treewidth reduction. |
 
+| Analytic number theory | [Joint Dedekind-sum extreme point measures](Number-Theory/ElBazStrombergssonWu-DedekindSums-AllModuli-JointMobiusExtremePointMeasures-QuantitativeMatching-20261230/README.md): arbitrary composite moduli and finite Möbius families, exact profinite multiplicities and quantitative moving-modulus moment matching. |
+| Algorithms | [Subquadratic minimum-sum-coloring vertex kernel](Theoretical-Computer-Science/MishraPawarPurohitRoySaurabh-MinSumColoring-AboveN-SubquadraticVertexKernel-20261230/README.md): O(k^{3/2}) vertices above n via missing-color expansions, improving quadratic prior; linear kernel open. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

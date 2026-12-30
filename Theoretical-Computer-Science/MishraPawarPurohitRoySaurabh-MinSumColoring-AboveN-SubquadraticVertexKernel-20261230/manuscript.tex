@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Subquadratic Vertex Kernel for\\Minimum Sum Coloring Above $n$}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mishra et al. (FSTTCS 2026) give a quadratic vertex kernel for Minimum Sum Coloring Above $n$ and ask whether a linear kernel is possible. We improve the vertex bound to $O(k^{3/2})$, where $k$ is the allowed excess of the color sum over the vertex count. The proof combines the classical expansion lemma with a missing-color argument: a feasible coloring of excess $k$ necessarily leaves a color of excess cost $O(\sqrt{k})$ unused. A single shared forcing gadget removes the intermediate annotations, so the output is an ordinary instance. The linear-kernel question remains open.
+\end{abstract}
+Let $G$ be a finite simple graph on $n$ vertices. The problem Minimum Sum Coloring Above $n$ asks whether there is a proper coloring $c:V(G)\to\{1,2,\ldots\}$ with $\sum_v c(v)\le n+k$. We call $\sum_v(c(v)-1)$ its excess, so the problem asks whether the excess is at most $k$. Mishra, Pawar, Purohit, Roy and Saurabh \cite{MPPRS} prove fixed-parameter tractability and an $O(k^2)$-vertex kernel (Theorems 1 and 2), and ask in their conclusion for a linear vertex kernel. We obtain a strict subquadratic improvement.
+
+\begin{theorem}
+For $k\ge1$, Minimum Sum Coloring Above $n$ has a polynomial-time kernel with at most
+\[
+ 2k(t+1)+k+1\text{ vertices},\qquad
+ t=\min\{j\in\mathbb{Z}_{>0}:j(j+1)/2>k\}.
+\]
+In particular it has an $O(k^{3/2})$-vertex kernel, or $O(k^3)$ bits with adjacency-matrix encoding. Apart from fixed trivial yes/no outputs, the excess parameter $k$ is unchanged.
+\end{theorem}
+\begin{proof}
+In any budget-$k$ coloring, some color $j\in\{2,\ldots,t+1\}$ is globally absent. Otherwise the vertices with these distinct colors would have excess at least $1+2+\cdots+t>k$. Therefore any independent subset of the vertices currently colored 1 can be recolored to a common absent color, at an excess increase of at most $t$ per recolored vertex and without creating conflicts among them.
+
+If $k\ge n(n-1)/2$, a coloring with distinct colors always suffices. For $k=0$, the instance is feasible precisely when $G$ is edgeless. These and obvious no-instances may use fixed trivial outputs (an isolated vertex for yes and two disjoint edges for no, both with budget one). Thus the subsequent computations can assume $1\le k<n(n-1)/2$, so $k,t$ are polynomially bounded in the input graph size.
+
+Find a maximal matching $M$. If $|M|>k$ the instance is no, since each disjoint matching edge forces excess at least one. Otherwise let $S$ consist of its endpoints, so $|S|\le2k$ and $S$ is a vertex cover. Its complement $I$ is independent. Keep $S$ fixed throughout and maintain a temporary annotation $F\subseteq S$, initially empty, requiring every vertex of $F$ to have color at least 2. Remove isolated vertices of $I$, which can always be colored 1 and contribute zero excess. Thereafter each vertex of $I$ has a neighbor in $S$.
+
+Suppose that $|I|>t|S|$. Apply the standard expansion lemma \cite{Thomasse,Expansion} to the bipartite graph of edges between $S$ and $I$. It gives nonempty sets $X\subseteq S$, $Y\subseteq I$ such that $N_G(Y)\subseteq X$, and each $x\in X$ has $t$ designated neighbors in $Y$, all $t|X|$ designated vertices distinct. For clarity, these sets can be found as follows. Replace each $S$ vertex by $t$ clones with identical neighborhoods and compute a maximum matching into $I$. Since there are more vertices of $I$ than clones, start an alternating search at every unmatched vertex of $I$. Follow unmatched edges to clones and matched edges back to $I$. No unmatched clone is reached. Every neighbor clone of a reached $I$ vertex is reached (a matched neighbor is already its predecessor, if it has one); all clones of a reached original $S$ vertex are therefore reached. Take $X$ to be their originals and $Y$ the reached $I$ vertices. All reached clones have distinct reached matched partners; moreover every neighbor of $Y$ lies in $X$. The sets are nonempty because unmatched $I$ vertices have neighbors.
+
+Take any feasible coloring of the current annotated instance, and let $A=\{x\in X:c(x)=1\}$. Each of the $t|A|$ designated distinct neighbors in $Y$ has color at least 2, and hence the excess on $Y$ is at least $t|A|$. Recolor all vertices of $A$ to the previously absent color $j\in\{2,\ldots,t+1\}$ and recolor every vertex of $Y$ to 1. This is proper: $A$ was an independent part of color class 1, and $j$ was absent throughout the graph; $Y$ is independent, its neighborhood lies in $X$, and every vertex of $X$ now has color at least 2. The increase on $A$ is at most $t|A|$, paid for by the decrease on $Y$. Thus the new coloring has no larger excess. Every previously forced vertex of $F$ is in $S$ and remains colored at least 2.
+
+Consequently we may delete $Y$ and update the forced set to $F\cup X$. For the forward direction, normalize a feasible coloring as above and restrict it. For the reverse direction, every feasible coloring of the reduced annotated instance extends by giving all removed vertices $Y$ color 1, since their neighbors $X$ are now forced non-1. Their excess contribution is zero. The equivalence is with respect to the excess relative to the current graph order, so no budget adjustment is needed.
+
+Each step deletes at least one vertex, and only vertices of $I$ are deleted; $S$ and its forced subset remain available for later steps. The process takes polynomial time and ends when $|I|\le t|S|$, leaving at most $2k(t+1)$ vertices and the annotation $F\subseteq S$.
+
+Finally, if $F\ne\varnothing$, introduce $k+1$ new independent vertices, each adjacent to every vertex of $F$ and to no other vertex. Any coloring of excess at most $k$ must give every vertex of $F$ color at least 2: a vertex of color 1 in $F$ would force all $k+1$ new neighbors to contribute positive excess. Conversely, when $F$ is non-1, all new vertices can receive color 1 at zero excess. This single common gadget removes the annotation exactly. If $F=\varnothing$ no new vertices are needed.
+
+The output is thus an ordinary instance with at most $2k(t+1)+k+1$ vertices and unchanged excess budget. Since $t\le\sqrt{2k}+1$, this proves the claimed bound. All steps are polynomial, including matching in the cloned graph and the final gadget, since the nontrivial initial case has polynomially bounded $k$.
+\end{proof}
+This narrows the gap in the source's kernel question; it does not establish a linear vertex bound.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{MPPRS} S. Mishra, R. Pawar, N. Purohit, S. K. Roy and S. Saurabh, Minimum sum coloring revisited, \emph{FSTTCS 2026}, LIPIcs 400, 42:1--42:21. \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2026.42}{doi:10.4230/LIPIcs.FSTTCS.2026.42}, Sections 4 and 6.
+\bibitem{Thomasse} S. Thomass\'e, A $4k^2$ kernel for feedback vertex set, \emph{ACM Trans. Algorithms} 6(2) (2010), article 32.
+\bibitem{Expansion} A. Jacob, D. Majumdar and V. Raman, Expansion lemma -- variations and applications to polynomial-time preprocessing, \href{https://arxiv.org/abs/2303.02687}{arXiv:2303.02687}, 2023 (survey of expansion lemmas).
+\end{thebibliography}
+\end{document}

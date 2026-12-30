@@ -1,0 +1,7 @@
+# Verification
+
+- Independent coordinator and prior-art worker cold mathematical HARD passes on exact 7,084-byte proof. Reconstructed globally missing color bound; t-clone matching and alternating expansion; cost offset with distinct Y neighbors; preservation of the forced set; ordinary shared forcing gadget and vertex count.
+- Actual primary FSTTCS 2026.42 §4 quadratic kernel and §6 question asking linear vertex kernel confirmed. Focused direct historical/current exact searches for above-n subquadratic kernels found no matching later result; own source hit only distinct prior work on weighted bundles, live WRS14,045 exact source/title zero. Classical expansion/crown lemma credited. This is an improvement, not a complete resolution of the linear kernel target.
+- [verify.py](verify.py) tests 420 random small-cover instances by exact enumeration of vertex cover colorings, with provably minimum per-vertex extension to the independent complement. It independently constructs and checks 259 expansion reductions removing 5,012 vertices and compiles all 259 nonempty annotations into a forced-leaf gadget, verifying exact before/after feasibility. There were 323 original yes-instances. These finite diagnostics support but do not replace the unrestricted proof.
+- Reproduce with `python3 verify.py`; [verification.log](verification.log).
+- Final two-page PDF compiled cleanly twice and visually inspected.
