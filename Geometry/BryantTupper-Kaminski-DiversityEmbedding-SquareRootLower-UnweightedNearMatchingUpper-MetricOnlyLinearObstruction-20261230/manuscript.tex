@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\dl}{\delta}
+\title{Square-root lower bounds for diversity embeddings\\and a linear obstruction to metric-only embeddings}
+\author{Blake Stone\\{\small Independent research with substantial OpenAI AI assistance}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\emergencystretch=1em
+We give explicit finite diversities of cardinality \(n\) requiring \(\Omega(\sqrt n)\) distortion in \(L_1\), independent of the dimension of the embedding. They are the unit-weight affine-plane Steiner diversities, with equilateral induced metrics; affine images of a parabola give the lower bound. For arbitrary unweighted hypergraph Steiner diversities we obtain a universal upper bound \(O(\sqrt{n\log(n+1)})\) by partitioning large hyperedges and combining graph Steiner embeddings with an additive contraction lemma. Separately, we refute the Bryant--Tupper metric-only \(\sqrt n\) conjecture unconditionally: two diversities with identical complete data on sets of size at most \(r\) force distortion \(\Omega(n/r)\) on any common output, even without computational or dimension restrictions. Randomized embeddings have the same information obstruction.
+\end{abstract}
+
+\section{Introduction}
+A finite diversity on \(X\) assigns a nonnegative number \(\delta(A)\) to each \(A\subset X\), with \(\delta(A)=0\) precisely for \(|A|\le1\), and with
+\[
+\delta(A\cup B)\le\delta(A\cup C)+\delta(B\cup C)
+\quad(C\ne\varnothing).
+\]
+Equivalently it is monotone and subadditive on intersecting sets, with the stated normalization. Its induced metric is \(d(x,y)=\delta(\{x,y\})\). On \(\R^m\) the \(L_1\) diversity is
+\[
+\delta_1(A)=\sum_{i=1}^m\big(\max_{x\in A}x_i-\min_{x\in A}x_i\big),
+\]
+with the empty-set value zero. For a map into this space, distortion \(D\) means that after a common positive rescaling its pulled-back diversity \(\tau\) satisfies \(\delta\le\tau\le D\delta\).
+
+Bryant and Tupper \cite{BT17} ask for the worst-case least distortion of a diversity on \(n\) points. They record the bounds \(\Omega(\log n)\) and \(O(n)\), and conjecture separately that a map depending only on the induced metric can achieve \(O(\sqrt n)\). Kaminski's recent work \cite{K} again records the \(O(n)\) general upper bound without a tight order. Jozefiak and Shepherd \cite{JS} give a conditional computational obstruction to a query-limited algorithm (Theorem 1.4) and explicitly distinguish the nonalgorithmic metric-only conjecture (Conjecture 5.4) from its algorithmic refinement (Conjecture 5.5). The results below concern actual unrestricted-dimension distortion and the information limitation itself, respectively, rather than computational hardness.
+
+For a connected finite hypergraph \(H=(X,\mathcal E)\) with positive edge weights, its Steiner diversity \(\delta_H(A)\) is the minimum summed weight of a connected family of hyperedges covering \(A\), for \(|A|\ge2\). The value is zero on empty sets and singletons. Monotonicity and connected unions through a common vertex give the diversity axioms. Every finite diversity has such a representation \cite{BT14}.
+
+For \(U\subset X\) let \(\chi_U(A)\) be one if \(A\) meets both sides of the split \(U|X\setminus U\), and zero otherwise. A finite \(L_1\) diversity is exactly a nonnegative combination of these split functions \cite{BT14}. Indeed sorting the values of one coordinate and summing their consecutive differences over the separating levels gives its range. Conversely each split is one binary coordinate. This description does not involve the embedding dimension; it also applies to \(L_1\) over a measure space by the layer-cake representation.
+
+\section{An explicit square-root lower bound}
+\begin{theorem}
+For every prime power \(q\ge2\) there is an unweighted hypergraph Steiner diversity on \(q^2\) points, inducing the equilateral metric, whose least \(L_1\) distortion \(D_q\) satisfies
+\[
+ \frac{\lceil q/2\rceil}{2}\le D_q\le q.
+\]
+Consequently, on every cardinality \(n\ge4\) there is a diversity requiring distortion greater than \(\sqrt n/8\), regardless of embedding dimension.
+\end{theorem}
+\begin{proof}
+Take \(X=\mathbb F_q^2\) and let all affine lines be hyperedges of unit cost. Every pair of points lies on a line, so the induced metric is equilateral and every affine line \(L\) has \(\delta_H(L)=1\).
+
+Let \(P=\{(t,t^2):t\in\mathbb F_q\}\). Each line contains at most two elements of \(P\), including in characteristic two: a vertical line contains at most one and all others give a nonzero quadratic equation. Let \(A\) be a uniformly random affine-group image of \(P\). Every line still contains at most two of its \(q\) points, so
+\[
+ \delta_H(A)\ge\lceil q/2\rceil.
+\]
+We compare crossing probabilities for the random set \(A\) and a uniformly random line \(L\).
+
+Fix a split with smaller side \(U\) of size \(s\le q^2/2\). A random line has count \(Z=|L\cap U|\). There are \(q(q+1)\) lines, with one line through each distinct pair and \(q+1\) through each point. Thus
+\[
+ \E Z=s/q,\qquad
+ \E Z(Z-1)=\frac{s(s-1)}{q(q+1)}.
+\]
+For \(s>0\), Cauchy--Schwarz and the second factorial moment imply
+\[
+\begin{split}
+ \Prb(0<Z<q)
+ &\ge\frac{(\E Z)^2}{\E Z^2}
+      -\frac{\E Z(Z-1)}{q(q-1)}\\
+ &=\frac{(q+1)s}{q(q+s)}
+       -\frac{s(s-1)}{q^2(q^2-1)}=:f(s).
+\end{split}
+\]
+For \(0<s\le q\), dividing by \(s/q\) gives a quantity at least
+\[
+ \frac{q+1}{2q}-\frac{1}{q(q+1)}\ge\frac12.
+\]
+On \([q,q^2/2]\) the function \(f\) is concave. At \(q\) it is at least \(1/2\), and at the other endpoint it equals
+\[
+ \frac{q+1}{q+2}-\frac{q^2-2}{4(q^2-1)}\ge\frac12.
+\]
+Thus the line crosses with probability at least \(\tfrac12\min(1,s/q)\); the empty smaller side is trivial.
+
+The affine group acts transitively on points, so \(\E|A\cap U|=s/q\). The arc crosses with probability at most \(\min(1,s/q)\). For every split, therefore,
+\[
+ \E\chi_U(A)\le2\E\chi_U(L).
+\]
+Integrating against the nonnegative split coefficients of any normalized embedding \(\delta_H\le\tau\le D\delta_H\) gives
+\[
+ \lceil q/2\rceil\le\E\tau(A)\le2\E\tau(L)\le2D.
+\]
+
+For the upper bound, the singleton cut sum equals \(|S|\) for every \(|S|\ge2\). Every set \(S\) can be connected by at most \(|S|-1\) lines through one of its points; every covering family uses at least \(|S|/q\) lines. The singleton cut sum is therefore between \(\delta_H(S)\) and \(q\delta_H(S)\).
+
+For arbitrary \(n\), take the largest power of two \(q\) with \(q^2\le n\); then \(q>\sqrt n/2\). Attach the remaining points as pendant unit pair edges at one old point. The old diversity is unchanged because pendant edges can be omitted in connecting old terminals, so any embedding restricts to one on the \(q^2\) old points. The lower bound follows.
+\end{proof}
+In particular, polylogarithmic distortion cannot hold for general diversities even with equilateral induced metric. The same construction gives a lower bound for the hypergraph sparsest-cut diversity relaxation of \cite{BT14,JS}: take uniform probability weight on the supply lines and on the demand affine images of \(P\). Every cut with positive demand crossing has supply-to-demand crossing ratio at least \(1/2\). The feasible diversity \(\delta_H\), scaled to have average demand value one, has average supply value at most \(1/\lceil q/2\rceil\). Thus the relaxation gap is at least \(\lceil q/2\rceil/2\).
+
+\section{An upper bound for all unweighted hypergraphs}
+For a weighted graph \(G\), write \(d_G\) for the path metric and \(\delta_G\) for the graph Steiner diversity. We use the classical consequence of random tree metric embeddings: every graph Steiner diversity admits an \(L_1\) diversity \(\sigma\) with
+\[
+ \delta_G\le\sigma\le C\log(|V(G)|+1)\,\delta_G.
+\]
+This is Theorem 2 in \cite{BT17} from the tree embedding of Fakcharoenphol--Rao--Talwar \cite{FRT}. For completeness, connect the terminals in a dominating random tree metric by replacing the edges of a graph-minimum Steiner tree with tree paths; expected stretch gives the upper bound. Conversely, an Euler tour of the random tree's terminal-spanning subtree followed by shortcutting yields terminal spanning paths with original metric cost at most twice the subtree length. Thus twice the expected tree diversity dominates graph Steiner diversity and has the displayed logarithmic expansion, absorbing the factor two into \(C\). The expectation is an \(L_1\) diversity by its nonnegative cut coefficients, even with additional Steiner vertices in the tree.
+
+\begin{lemma}[Additive graph contraction]
+Let \(G\) be a finite connected graph with positive edge weights, and \(Y\) a set of vertices. Let \(Q=G/Y\) collapse all of \(Y\) to a single vertex \(*\), with quotient map \(\pi\). If \(Y\) is empty, take \(Q=G\) and \(\pi\) the identity. Put
+\[
+ R_Y(S)=\sum_{y\in Y}\big(\max_{v\in S}d_G(y,v)-\min_{v\in S}d_G(y,v)\big).
+\]
+Then
+\[
+ \delta_G(S)\le2\delta_Q(\pi S)+R_Y(S).
+\]
+\end{lemma}
+\begin{proof}
+Assume \(Y\ne\varnothing\) and \(|S|\ge2\). Take a minimum Steiner tree \(T\) in the quotient, pruning all nonterminal leaves. If \(*\) is absent it lifts directly into \(G\). Otherwise remove \(*\) to obtain branches, each together with its incident edge to \(*\). Each branch lifts into \(G\) to a tree with a selected endpoint \(y_i\in Y\); let its weight be \(t_i\). It contains some terminal \(a_i\in S\setminus Y\), since otherwise it could be pruned. The sum of these weights is \(t=\delta_Q(\pi S)\). If the tree is just \(*\) there are no branches.
+
+Fix \(a_0\in S\). For each distinct branch endpoint \(y_i\notin S\), select one of its branches and connect \(y_i\) to \(a_0\) in \(G\), using a shortest path of length at most
+\[
+ d_G(y_i,a_i)+\big(\max_{v\in S}d_G(y_i,v)-\min_{v\in S}d_G(y_i,v)\big).
+\]
+The first term is at most the selected branch weight \(t_i\). For each \(y\in Y\cap S\), connect it to \(a_0\) using at most its range contribution, since its minimum distance to \(S\) is zero. Each endpoint range is charged at most once and the selected branches have total weight at most \(t\). The lifted branches and these paths together connect all of \(S\), with weight at most \(2t+R_Y(S)\).
+\end{proof}
+
+\begin{theorem}
+Every unweighted connected hypergraph on \(n\ge2\) vertices has Steiner diversity with \(L_1\) distortion \(O(\sqrt{n\log(n+1)})\).
+\end{theorem}
+\begin{proof}
+Fix \(1\le k\le n\). Repeatedly select an original hyperedge containing more than \(k\) unassigned points. Declare all its unassigned points to be one cluster and mark them assigned, recording the original hyperedge for each cluster. When this process ends there are \(s\le n/(k+1)\) large clusters, each contained in one original hyperedge; all other points are singleton blocks. Each original hyperedge meets at most \(k\) of the singleton blocks. Let \(b\) map original points to their blocks, and let \(Y\) consist of the large cluster blocks.
+
+Make a connected unit-weight graph \(G\) on the blocks by adding a star spanning the distinct blocks met by each original hyperedge \(e\). Retain a label on each graph edge recording the supply hyperedge that generated it. The set \(b(e)\) has graph diameter at most two. A graph Steiner tree on \(b(A)\) with \(t\ge1\) edges lifts to the hypergraph using one labeled original hyperedge for each graph edge and one recorded cluster hyperedge for every large cluster visited. The latter ensure connectivity when two labeled edges meet at a cluster rather than a common point, and contain the original terminals of that cluster. The resulting connected family uses at most \(t+(t+1)\le3t\) hyperedges. If \(t=0\) and \(|A|\ge2\), the terminal set lies inside one large cluster and has diversity one. With \(\delta_{\rm disc}\) denoting the discrete diversity (one on sets of size at least two), this proves
+\[
+ \delta_H(A)\le3\delta_G(b(A))+\delta_{\rm disc}(A).
+\]
+Collapse \(Y\) as in the lemma and use the graph Steiner \(L_1\) embedding \(\sigma\) on \(Q\). For the discrete diversity take \(D_0\) to be twice the expectation of a split under independent fair binary labels on \(X\). Then \(\delta_{\rm disc}\le D_0\le2\delta_{\rm disc}\). Define the sum of \(L_1\) diversities
+\[
+ \tau(A)=6\sigma(\pi b(A))+3R_Y(b(A))+D_0(A).
+\]
+The last inequality and the lemma give \(\tau\ge\delta_H\).
+
+It remains to control each original hyperedge \(e\). Its image \(b(e)\) has diameter at most two in \(G\), whence \(R_Y(b(e))\le2s\). Its quotient image has at most \(k+1\) vertices, since all large cluster blocks have been identified. It still has diameter at most two, so its graph Steiner cost is at most \(2k\), by joining its vertices to one of them with shortest paths. Accordingly
+\[
+ \tau(e)\le12C k\log(n+1)+6s+2.
+\]
+For arbitrary terminal sets, take a minimum connected family of original hyperedges and sum this bound over the family, using the subadditivity of \(\tau\) along intersecting sets. We obtain
+\[
+ \tau(A)\le\left(12C k\log(n+1)+\frac{6n}{k+1}+2\right)\delta_H(A).
+\]
+Taking \(k=\lceil\sqrt{n/\log(n+1)}\rceil\) proves the result.
+\end{proof}
+Together with the affine-plane example, the worst-case unweighted distortion lies between constant multiples of \(\sqrt n\) and \(\sqrt{n\log(n+1)}\). The upper bound also holds when all hyperedge weights are the same positive number, by rescaling. It is not an upper bound for arbitrary weighted hypergraphs or for the whole class of diversities.
+
+\section{A sharp-order information obstruction}
+\begin{theorem}
+Let \(n\ge4\), \(m=\lfloor n/2\rfloor\), and \(2\le r\le m\). Any method choosing an embedding based only on the complete labeled values of a diversity on sets of cardinality at most \(r\) has worst-case distortion at least
+\[
+ M=\frac{m-1}{r-1}.
+\]
+This holds without a computational restriction, and even if the output is allowed to be an arbitrary diversity rather than an \(L_1\) diversity. For a randomized method, some fixed input incurs distortion at least \(M\) with probability at least \(1/2\), and some fixed input has expected distortion at least \(M\).
+\end{theorem}
+\begin{proof}
+Choose disjoint \(m\)-point subsets \(A,B\) of \(X\). Construct \(\delta_A\) as the Steiner diversity of the complete unit-weight graph augmented by the single hyperedge \(A\) of weight \(r-1\). Define \(\delta_B\) by augmenting instead with \(B\).
+
+Every set \(S\) with \(2\le |S|\le r\) has the same value \(|S|-1\) for both diversities: a connected graph-only family needs at least \(|S|-1\) pair edges, and a family using the extra hyperedge already costs at least \(r-1\). Both vanish for smaller sets. Thus even the full labeled \(r\)-wise data agree, including the induced equilateral metric. On the larger sets,
+\[
+ \delta_A(A)=r-1,\quad \delta_A(B)=m-1,\qquad
+ \delta_B(A)=m-1,\quad \delta_B(B)=r-1.
+\]
+The high values follow because the extra edge, disjoint from the terminal block, cannot improve its ordinary tree cost: if it is used, collapse its vertices into one; the ordinary pair edges must still connect \(m+1\) distinct vertices.
+
+Any method using the common data has the same output functional \(\tau\) for both inputs. Assume its values on \(A,B\) are positive and finite, as otherwise the distortion on positive finite input sets cannot be finite. Since distortion is the maximum ratio \(\tau(S)/\delta(S)\) divided by its minimum over \(|S|\ge2\), the two distortions obey
+\[
+ D_A\ge M\frac{\tau(A)}{\tau(B)},\qquad
+ D_B\ge M\frac{\tau(B)}{\tau(A)}.
+\]
+Their product is at least \(M^2\), and their sum at least \(2M\). Hence their maximum is at least \(M\), with no condition on the dimension or computational effort.
+
+For random output, couple the two executions using the same random seed, which gives the same output by data indistinguishability. Almost surely at least one distortion is at least \(M\), so the sum of the probabilities of this event on the two inputs is at least one. Also the sum of their expected distortions is at least \(2M\). These imply the stated fixed-input conclusions.
+\end{proof}
+Taking \(r=2\) refutes the nonalgorithmic metric-only conjecture of \cite{BT17} and \cite[Conjecture 5.4]{JS}: worst-case metric-only distortion has order \(n\), using the classical \(O(n)\) metric-only upper construction of Wu recorded in \cite{BT17}. For \(r=O((\log n)^p)\) the theorem gives the unconditional information bound \(\Omega(n/(\log n)^p)\), even with access to all such values, rather than only polynomially many oracle queries. The previous conditional computational result of \cite{JS} uses a different hardness reduction.
+
+For clarity, if the output need not be \(L_1\), the information bound is sharp in order. Given any valid \(r\)-wise data, assign every hyperedge of size at most \(r\) its observed diversity value, and let \(\delta_r\) be this rank-\(r\) hypergraph's Steiner diversity. Every true extension \(\delta\) satisfies \(\delta\le\delta_r\) by subadditivity. Conversely a terminal set \(S\) can be covered by groups of at most \(r\) elements sharing a fixed anchor in \(S\). Using at most \(\lceil(|S|-1)/(r-1)\rceil\) groups yields
+\[
+ \delta_r(S)\le\left\lceil\frac{|S|-1}{r-1}\right\rceil\delta(S).
+\]
+The observed values themselves are preserved. This is a distortion upper bound for arbitrary-diversity output and is not an \(L_1\) embedding theorem. The general unrestricted per-diversity lower proved here is of square-root order; the linear lower applies specifically to the information-restricted task.
+
+\begin{thebibliography}{9}
+\bibitem{BT14} D. Bryant and P. Tupper, Diversities and the geometry of hypergraphs, \emph{Discrete Math. Theor. Comput. Sci.} 16 (2014), 1--20. \url{https://arxiv.org/abs/1312.5408}
+\bibitem{BT17} D. Bryant and P. Tupper, Open problem statement: Minimal distortion embeddings of diversities in \(\ell_1\), arXiv:1712.01960, 2017. \url{https://arxiv.org/abs/1712.01960}
+\bibitem{JS} A. D. Jozefiak and F. B. Shepherd, Diversity embeddings and the hypergraph sparsest cut, arXiv:2303.04199. \url{https://arxiv.org/abs/2303.04199}
+\bibitem{K} C. Kaminski, Diversity embeddings of hypergraphs, minors, and blocks, arXiv:2612.43115v1. \url{https://arxiv.org/abs/2612.43115}
+\bibitem{FRT} J. Fakcharoenphol, S. Rao and K. Talwar, A tight bound on approximating arbitrary metrics by tree metrics, \emph{J. Comput. System Sci.} 69 (2004), 485--497.
+\end{thebibliography}
+\end{document}
+
