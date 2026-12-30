@@ -280,7 +280,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - **[Projection diffusion: sharp scaled mixing and exact reflected TV profile](Probability/Darapaneni-ConvexProjectionDiffusions-SharpMixingReflectedTVProfile-20261230/README.md).** Removes source logarithmic mixing overhead, exact scaled mixing thresholds and no cutoff for fixed compact convex nonpoint shape. Quantitative TV reflection upgrade transfers existing W2 rate (T log(1/T))^(1/4), not an improvement of strong rate. Affine tangential/normal distinction explicit.
 - **[Pinwheel tensor and amplification construction in Lean](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean/README.md).** 70 declarations and 140 matching standard-or-fewer reports; actual legal integer schedules, tensor and amplification, recursive family and superexponential witness conditional on concrete seed U/Exact properties. [Separate finite λ34 proof](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/lean/README.md), full seed bridge not yet formalized.
 
+
+- **[Rota–Baxter operators: complete class-two extension and classification](Algebra/BardakovSangare-RotaBaxter-ClassTwo-CompleteClassification-20261230/README.md).** Answers source Q8.2/Q8.3, all prescribed quotient-basis images in finitely generated torsion-free class≤2, integer linear Smith normal form existence criterion, explicit all noncentral parameters and rank-three spectral criterion. Literal printed Thm5.9 sign error gives a counterexample, verified independently. Class-two graded lifting only; no higher nilpotence or automorphism-orbit claim.
+
 ## Recent dated release ledger
+
+- **30 December, 06:30 UTC:** [Rota–Baxter complete classification and extension decision](Algebra/BardakovSangare-RotaBaxter-ClassTwo-CompleteClassification-20261230/README.md).
 
 - **30 December, 06:27 UTC:** [Circular treewidth improvement](Discrete-Mathematics/OdakRollinScheele-CircularMatchingPlanar-TreewidthSingleLogImprovement-20261230/README.md), [projection diffusion mixing](Probability/Darapaneni-ConvexProjectionDiffusions-SharpMixingReflectedTVProfile-20261230/README.md), [pinwheel construction Lean](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean/README.md).
 
