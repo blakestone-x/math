@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\title{From singleton to block polynomial conditional moments\\and the structure of positive binary laws}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite-order singleton conditional polynomial property implies the corresponding all-block property whenever the support admits coordinate erasure to fixed coordinate values. The proof is finite-dimensional and does not require a density or convergence of a Gibbs sampler. On the positive binary cube this yields an exact compatibility test, a graph classification, and explicit distributional descriptions: each dependency component is a path, a cycle, or a clique; cliques of size at least five are exchangeable after sign changes. The graph and distributional results hold without assuming a pairwise interaction model.
+\end{abstract}
+
+\section{Polynomial conditional moments on erasure supports}
+Szabłowski's survey \cite[Section 6]{sz} identifies support-specific classification and higher-dimensional conditional identities as directions for study. We work with total-degree upper bounds, not exact degrees.
+
+For an integer $m\ge1$, say that a random vector $X\in\mathbb R^n$ has $\mathrm{PCM}_m$ if, for every partition of its coordinates into a nonempty free set $F$ and its complement $O$, the conditional expectation of every monomial in $X_F$ of total degree $k\le m$ given $X_O$ is represented almost surely by a polynomial in $X_O$ of degree at most $k$. The singleton property restricts this requirement to $|F|=1$.
+
+\begin{theorem}
+Suppose $\E\|X\|^{2m}<\infty$, and let $S$ be the closed support of the law. Suppose there exist constants $c_i$ such that replacing coordinate $i$ of any point of $S$ by $c_i$ gives another point of $S$. Then singleton $\mathrm{PCM}_m$ is equivalent to $\mathrm{PCM}_m$. For each degree bound, every block polynomial conditional expectation is obtainable by finite linear algebra from the singleton projection matrices on the polynomial quotient of $S$.
+\end{theorem}
+This assumption includes every Cartesian product support, balls centered at the erasure point, axis-aligned ellipsoids, and the closed simplex with a residual coordinate omitted.
+
+\begin{proof}
+For $k\le m$, let $V_k$ be the finite-dimensional subspace of $L^2$ represented by polynomials of degree at most $k$. Denote by $P_i$ the conditional expectation onto the coordinates other than $i$. Factoring a monomial into a power of $X_i$ and a monomial in the other coordinates shows that the singleton property makes $V_k$ invariant under $P_i$, with image represented by polynomials excluding $i$ of degree at most $k$. Its restriction is an orthogonal projection.
+
+Fix $F$ and put $A=|F|^{-1}\sum_{i\in F}P_i$ on $V_k$. This is a positive self-adjoint contraction. Its fixed space is the intersection of the fixed spaces of the $P_i$, since
+\[
+\langle g,(I-A)g\rangle=|F|^{-1}\sum_{i\in F}\|g-P_i g\|^2.
+\]
+Hence $A^t f$ converges to the projection $g$ of $f\in V_k$ onto that intersection. Let $q$ represent $g$, and let $q_i$ represent it without coordinate $i$. Equality of continuous representatives almost surely implies equality everywhere on $S$. Consequently replacing $x_i$ by $c_i$ preserves $q(x)$ on $S$. Erase every $i\in F$ in succession to obtain $q(x)=q(c_F,x_O)$ on $S$. Thus $g$ is represented by a polynomial in $X_O$ of degree at most $k$.
+
+For every $H\in L^2(X_O)$, $P_iH=H$ in the entire Hilbert space, so $\langle A^t f,H\rangle=\langle f,H\rangle$. Passing to the limit gives $g=\E[f\mid X_O]$. The converse is immediate. The finite-dimensional projection can be computed by solving $(I-A)g=0$ and $f-g\in\operatorname{im}(I-A)$. No assertion about intersections of completed sigma-algebras is required.
+\end{proof}
+
+\begin{example}
+Erasure cannot simply be dropped. On the equality simplex $X+Y+Z=1$, take density proportional to $1+x$ with respect to $(x,z)$ coordinates on $x,z\ge0$, $x+z\le1$. Each singleton is determined affinely by the others, so singleton polynomial moments hold in every degree. Yet, for $L=1-z$,
+\[
+\E[X\mid Z=z]=\frac{L^2/2+L^3/3}{L+L^2/2},
+\]
+which is not affine. Separately, the positive cube law proportional to $1+\epsilon xyz$ for $0<|\epsilon|<1$ has pairwise independent spins but $\E[X\mid Y,Z]=\epsilon YZ$. Thus bivariate checks alone do not imply $\mathrm{PCM}_1$.
+\end{example}
+
+\section{Exact binary compatibility}
+Let $X\in\{-1,1\}^n$ have strictly positive probability at each vertex. Since powers of a spin are constant or the spin itself, Theorem 1 shows that PCM in every order is equivalent to affine singleton conditional means
+\begin{equation}
+m_i(x_{-i})=a_i+\sum_{j\ne i}b_{ij}x_j. \label{mean}
+\end{equation}
+The coefficients are unique.
+
+\begin{theorem}
+Given real coefficients in \eqref{mean}, with $b_{ii}=0$, they specify a unique positive joint law if and only if
+\[
+|a_i|+\sum_{j\ne i}|b_{ij}|<1
+\]
+and, for all distinct $i,j$ and configurations outside this pair,
+\begin{equation}
+b_{ij}\big((1-b_{ji})^2-A_j^2\big)
+=b_{ji}\big((1-b_{ij})^2-A_i^2\big), \quad
+A_i=a_i+\sum_{k\notin\{i,j\}} b_{ik}x_k. \label{compat}
+\end{equation}
+It suffices to check each equation at outside configurations of Hamming distance at most two from all minus. The resulting scalar equation count is $O(n^4)$.
+\end{theorem}
+\begin{proof}
+The positivity bound is exactly $|m_i|<1$ everywhere. The odds of the plus spin at $i$ are $(1+m_i)/(1-m_i)$; flipping $j$ from minus to plus multiplies these odds by
+\[
+\frac{(1+b_{ij})^2-A_i^2}{(1-b_{ij})^2-A_i^2}
+=1+\frac{4b_{ij}}{(1-b_{ij})^2-A_i^2}.
+\]
+All denominators are positive. Equality of the analogous odds multiplier for $j$ under flipping $i$ is precisely \eqref{compat}. Necessity follows from consistency around a cube square. For sufficiency, start with mass $1$ at the all-minus vertex and multiply by the odds along any increasing cube path to a vertex. Adjacent transpositions of the flipped coordinates preserve the product by square consistency, so the resulting mass is well-defined. Taking a particular coordinate last shows that every upwards edge has its specified odds. Normalize the masses; cube connectivity gives uniqueness. The difference in \eqref{compat} has degree at most two after reducing $x_k^2=1$. Its coefficients in the variables $(1+x_k)/2$ are determined by the stated finite differences.
+\end{proof}
+
+\section{Complete dependency-graph structure}
+Put an undirected edge between $i$ and $j$ if $b_{ij}\ne0$. Equation \eqref{compat} and positivity show that $b_{ij}=0$ exactly when $b_{ji}=0$, and that nonzero pairs have the same sign.
+
+\begin{theorem}
+The dependency graphs of positive binary PCM laws are precisely disjoint unions of paths, cycles, and cliques, including isolated vertices. Different connected components are independent.
+\end{theorem}
+\begin{proof}
+For distinct $k,l$ outside an edge $ij$, compare the coefficient of $x_kx_l$ in \eqref{compat}:
+\begin{equation}
+ b_{ij}b_{jk}b_{jl}=b_{ji}b_{ik}b_{il}. \label{quadratic}
+\end{equation}
+If $i$ has degree at least three and $j$ is its neighbor, every other neighbor $k$ of $i$ must neighbor $j$: choose a third neighbor $l$ and use \eqref{quadratic}. Thus the closed neighborhood of $i$ is contained in that of $j$; $j$ also has degree at least three. Interchanging them yields equality. All vertices in this connected component have identical closed neighborhoods, making it a clique. Other components have maximum degree two, and are paths or cycles. The odds-path construction factors over components, proving independence. Realizations of each allowed graph follow from the next two propositions.
+\end{proof}
+
+\begin{proposition}
+On paths and cycles of length at least four, the positive binary PCM laws are exactly
+\[
+p(x)\propto\exp\!\left(\sum_i h_i x_i+\sum_{ij\text{ edge}}J_{ij}x_ix_j\right)
+\]
+with all indicated $J_{ij}\ne0$, all degree-two fields $h_i=0$, and arbitrary fields at vertices of degree at most one.
+\end{proposition}
+\begin{proof}
+Expand $\log p$ in the cube Walsh basis. Half the log conditional odds at $i$ is the sum of the terms containing $i$, with $x_i$ removed. Independence of this expression from nonneighbors forces every coefficient whose support contains a nonedge to vanish. Triangle-free graphs therefore give exactly the displayed pairwise form. Nonzero edges require nonzero couplings. At a degree-two vertex, the conditional mean is $\tanh(h+Js+J't)$, and is affine in $s,t\in\{-1,1\}$ if and only if
+\[
+\tanh(h+J+J')+\tanh(h-J-J')
+=\tanh(h+J-J')+\tanh(h-J+J').
+\]
+Since $\tanh(h+z)+\tanh(h-z)=2\sinh(2h)/(\cosh(2h)+\cosh(2z))$, and the two denominators differ by $2\sinh(2J)\sinh(2J')\ne0$, this is equivalent to $h=0$. Conversely the zero-field conditional mean is odd under simultaneous sign reversal, hence affine on two spins. At degree at most one it is automatically affine.
+\end{proof}
+The zero-field Ising criterion with at most two neighbors is classical, in particular Wermuth--Marchetti \cite[Proposition 3 and Appendix B]{wm17}. Here it is part of a classification of arbitrary positive binary distributions, with allowable nonzero fields at endpoints.
+
+\begin{proposition}
+Every clique component of size $r\ge5$ is exchangeable after coordinate sign changes. In switched coordinates the conditional means have common intercept $a$ and common nonzero slope $c$:
+\[
+m_i(x_{-i})=a+c\sum_{j\ne i}x_j,\qquad |a|+(r-1)|c|<1.
+\]
+Conversely every such pair defines a positive PCM law. The mass per configuration with $k$ plus spins is proportional to
+\[
+w_k=\prod_{j=0}^{k-1}\frac{A+cj}{1-A-cj},
+\qquad A=\frac{1+a-c(r-1)}2,\qquad w_0=1.
+\]
+\end{proposition}
+\begin{proof}
+For fixed distinct rows $i,j$, equation \eqref{quadratic} says the products of distinct ratios $b_{jk}/b_{ik}$ over outside columns are constant. At least three such nonzero ratios exist, hence all coincide, say with $t_{ji}$. Taking a column outside three fixed rows gives $t_{\ell j}t_{ji}=t_{\ell i}$. Thus $t_{ji}=u_j/u_i$ for nonzero $u_i$, and each column has constant $b_{ij}/u_i$ for $i\ne j$. Write $b_{ij}=u_i v_j$. Substitution in \eqref{quadratic} gives $u_j v_j=u_i v_i=c\ne0$ for all $i,j$, or $b_{ij}=c u_i/u_j$.
+
+The linear coefficients of \eqref{compat} give $b_{ij}a_j b_{jk}=b_{ji}a_i b_{ik}$, hence $a_i/u_i$ is constant. Consequently $A_i/u_i=A_j/u_j$, and $b_{ij}A_j^2=b_{ji}A_i^2$. Cancel these in \eqref{compat}; the remaining equation is
+\[
+(b_{ij}-b_{ji})(1-b_{ij}b_{ji})=0.
+\]
+The second factor is strictly positive, so $|u_i|=|u_j|$. Switching spin $i$ by $\operatorname{sign}(u_i)$ makes the intercepts common and the slopes all $c$. Permutation invariance follows from uniqueness of the joint law. For the converse the displayed weights are positive by the strict bound, and their successive quotient gives exactly the required odds; normalization is by $\sum_{k=0}^r\binom rk w_k$.
+\end{proof}
+For $c>0$ these are the usual beta-Bernoulli weights, with beta parameters $A/c$ and $(1-A)/c-(r-1)$, both positive. For $c=-d<0$ the weights have generalized hypergeometric form with parameters $S=A/d$, $T=(1-A)/d+r-1$; both exceed $r-1$, but they need not be integers. These classical distributions themselves are not new.
+
+Cliques of size three and four are classified by the finite compatibility equations \eqref{compat}; no further minimal parametrization is necessary for this exact test. The threshold five for signed exchangeability is sharp: on $K_4$, set $a_i=0$ with symmetric slopes
+\[
+b_{12}=b_{34}=1/10,\quad
+b_{13}=b_{24}=1/5,\quad
+b_{14}=b_{23}=-1/6.
+\]
+The positivity bound holds and the two outside coefficients of any two rows exchange, so their squared affine expressions agree. Thus \eqref{compat} holds, yet the unequal magnitudes cannot become a common slope by signs. Independent products of these component families give all positive binary PCM laws.
+
+\section{Scope and verification}
+Classical projection theory, conditional-odds compatibility \cite{chen}, Walsh log-linear expansions, and the beta-Bernoulli family are antecedents. The zero-field Ising graph criterion is prior in \cite{wm17}; ordered linear triangular specifications with symmetric marginals were studied in \cite{mw16}. The recent count-variable linear conditional specification of Lu--Sun \cite{ls} uses different support and addresses compatibility and bivariate versus higher-dimensional linear regressions. The claims here concern the erasure-support transfer, the exact finite affine compatibility test, the dependency-graph rigidity for arbitrary positive cube laws, and the signed-exchangeability necessity for large cliques. They do not classify all nonpositive binary laws or all real-valued PCM laws.
+
+Two analytical reviews and exact rational finite checks were completed; the supplied scripts are corroboration, not premises of the proofs. The author script checked seven compatible models, 400 states, 7,558 forbidden Walsh coefficients, and 600 compressed-versus-full comparisons. An independent script tested 15,625 symmetric four-spin and 1,024 complete five-spin signed slope matrices using direct cube edge consistency; all 489 compatible cases satisfy graph and relevant signed-clique requirements and all block degree tests.
+
+\begin{thebibliography}{9}
+\bibitem{sz} P. J. Szabłowski, \emph{Multivariate distributions with polynomial conditional moments: a selected survey}, \href{https://arxiv.org/abs/2612.46802v1}{arXiv:2612.46802v1} (2026).
+\bibitem{chen} H. Y. Chen, \emph{Compatibility of conditionally specified models}, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC2861368/}{Statistics and Probability Letters (2010)}.
+\bibitem{wm17} N. Wermuth and G. M. Marchetti, \emph{Generating large Ising models with Markov structure via simple linear relations}, \href{https://arxiv.org/abs/1704.01649}{arXiv:1704.01649} (2017).
+\bibitem{mw16} G. M. Marchetti and N. Wermuth, \emph{Palindromic Bernoulli distributions}, Electron. J. Statist. 10 (2016), 2435--2460, \href{https://arxiv.org/abs/1510.09072}{arXiv:1510.09072}.
+\bibitem{ls} Y. Lu and W. Sun, \emph{Linear type conditional specifications for multivariate count variables}, \href{https://arxiv.org/abs/2502.20227v1}{arXiv:2502.20227v1} (2025).
+\end{thebibliography}
+\end{document}
