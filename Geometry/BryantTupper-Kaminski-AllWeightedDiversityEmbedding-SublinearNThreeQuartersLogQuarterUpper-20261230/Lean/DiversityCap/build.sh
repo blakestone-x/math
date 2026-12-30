@@ -16,15 +16,20 @@ export LEAN_PATH="$tmp:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/
 "$LEAN_BIN" -j1 CheckDiversityHypergraph.lean | tee "$tmp/hypergraph-check.log"
 "$LEAN_BIN" -j1 -o "$tmp/DiversityRepresentation.olean" DiversityRepresentation.lean | tee "$tmp/representation-source.log"
 "$LEAN_BIN" -j1 CheckDiversityRepresentation.lean | tee "$tmp/representation-check.log"
-for log in "$tmp/source.log" "$tmp/check.log" "$tmp/hypergraph-source.log" "$tmp/hypergraph-check.log" "$tmp/representation-source.log" "$tmp/representation-check.log"; do
-  case "$log" in *hypergraph-*) expected=56;; *representation-*) expected=7;; *) expected=27;; esac
-  test "$(grep -Ec '^.Diversity(Cap|Hypergraph)\..*(depends on axioms:|does not depend on any axioms)' "$log")" = "$expected"
-  if grep -E 'warning:|error:|sorryAx|native_decide' "$log"; then exit 1; fi
-  sed -n 's/.*depends on axioms: \[\(.*\)\]/\1/p' "$log" |
-    tr ',' '\n' | sed 's/^ *//;s/ *$//' |
-    grep -vE '^(propext|Classical.choice|choice|Quot.sound)$' && exit 1 || true
+for module in DiversityClusters DiversityContraction DiversityUnweighted; do
+  "$LEAN_BIN" -j1 -o "$tmp/$module.olean" "$module.lean" | tee "$tmp/$module-source.log"
+  "$LEAN_BIN" -j1 "Check$module.lean" | tee "$tmp/$module-check.log"
 done
-diff -u "$tmp/source.log" "$tmp/check.log"
-diff -u "$tmp/hypergraph-source.log" "$tmp/hypergraph-check.log"
-diff -u "$tmp/representation-source.log" "$tmp/representation-check.log"
-echo 'PASS: 90 declarations, matching source/import axiom reports'
+for stem in "" hypergraph- representation- DiversityClusters- DiversityContraction- DiversityUnweighted-; do
+  case "$stem" in "") expected=27;; hypergraph-) expected=56;; representation-) expected=7;; DiversityClusters-) expected=23;; DiversityContraction-) expected=24;; DiversityUnweighted-) expected=10;; esac
+  for type in source check; do
+    log="$tmp/$stem$type.log"
+    test "$(grep -Ec '^.Diversity(Cap|Hypergraph)\..*(depends on axioms:|does not depend on any axioms)' "$log")" = "$expected"
+    if grep -E 'warning:|error:|sorryAx|native_decide' "$log"; then exit 1; fi
+    sed -n 's/.*depends on axioms: \[\(.*\)\]/\1/p' "$log" |
+      tr ',' '\n' | sed 's/^ *//;s/ *$//' |
+      grep -vE '^(propext|Classical.choice|choice|Quot.sound)$' && exit 1 || true
+  done
+  diff -u "$tmp/${stem}source.log" "$tmp/${stem}check.log"
+done
+echo 'PASS: 147 declarations, matching source/import axiom reports'

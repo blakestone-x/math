@@ -1,0 +1,13 @@
+import DiversityUnweighted
+open Classical
+
+#print axioms DiversityHypergraph.discreteWeights_nonneg
+#print axioms DiversityHypergraph.discreteWeights_eq
+#print axioms DiversityHypergraph.discreteWeights_bounds
+#print axioms DiversityHypergraph.diameter_cover_card
+#print axioms DiversityHypergraph.unit_cost
+#print axioms DiversityHypergraph.cutSum_add_scaled
+#print axioms DiversityHypergraph.unweighted_from_graph
+#print axioms DiversityHypergraph.finite_diversity_from_graph
+#print axioms DiversityHypergraph.threshold_choice
+#print axioms DiversityHypergraph.finite_diversity_optimized_from_graph

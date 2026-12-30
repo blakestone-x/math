@@ -1,0 +1,27 @@
+import DiversityContraction
+open Classical
+
+#print axioms DiversityHypergraph.pairDistance_exists
+#print axioms DiversityHypergraph.distRange_nonneg
+#print axioms DiversityHypergraph.distRange_shift
+#print axioms DiversityHypergraph.distRange_diameter_le
+#print axioms DiversityHypergraph.contract_card_le
+#print axioms DiversityHypergraph.contract_edge_card
+#print axioms DiversityHypergraph.contract_Y
+#print axioms DiversityHypergraph.contract_image_card
+#print axioms DiversityHypergraph.reach_contract
+#print axioms DiversityHypergraph.contract_connected
+#print axioms DiversityHypergraph.contract_reach_aug
+#print axioms DiversityHypergraph.contract_reach_lift
+#print axioms DiversityHypergraph.aug_reach_hit
+#print axioms DiversityHypergraph.reach_in_component
+#print axioms DiversityHypergraph.componentEdges_disjoint
+#print axioms DiversityHypergraph.componentEdges_sum_le
+#print axioms DiversityHypergraph.cost_biUnion_le
+#print axioms DiversityHypergraph.additive_contraction
+#print axioms DiversityHypergraph.scalarRange_eq
+#print axioms DiversityHypergraph.scalarRange_agree
+#print axioms DiversityHypergraph.scalarRange_const
+#print axioms DiversityHypergraph.scalarRange_top_step
+#print axioms DiversityHypergraph.scalarRange_cut_representation
+#print axioms DiversityHypergraph.ranges_cut_representation

@@ -1,13 +1,16 @@
-# Lean proof of the weighted finite-diversity transfer theorem
+# Finite-diversity embedding: integrated Lean proof
 
-The three modules formalize the transfer from the connected unweighted hypergraph theorem with distortion bound D to arbitrary finite diversities with bound 32c√(nD), where c=2/(1−e⁻¹).
+The six modules establish the explicit bound for every nonempty finite diversity, using the classical graph-Steiner cut embedding theorem as the sole external mathematical input.
 
-- DiversityCap.lean: 27 declarations; finite explicit cut-mixture capping, independent selection, fair labels, exact universal factor.
-- DiversityHypergraph.lean: 56 declarations; actual finite hypergraph cover and sparse spanning, cheap contraction, quotient path lifting, finite dyadic threshold sum, cut aggregation and optimal scale choice.
-- DiversityRepresentation.lean: 7 declarations; actual finite diversity axioms, complete weighted hypergraph representation and direct theorem.
+- DiversityCap.lean (27 declarations): finite cut-mixture capping, independent selection, fair labels and the universal factor.
+- DiversityHypergraph.lean (56): hypergraph cover, sparse spanning, cheap contraction, quotient path lifting, dyadic thresholds and cut aggregation.
+- DiversityRepresentation.lean (7): actual finite diversity axioms and complete weighted hypergraph representation.
+- DiversityClusters.lean (23): large-edge clustering and graph-Steiner reduction.
+- DiversityContraction.lean (24): certified contraction and lift, with additive cut control.
+- DiversityUnweighted.lean (10): actual unweighted embedding and optimized scale choice.
 
-The final theorem `DiversityHypergraph.finite_diversity_transfer` explicitly assumes only `UnweightedInput n D`: a noncontracting unit-cost connected-hypergraph embedding with edge expansion D and actual connecting cover bounded by cut sum, for all vertex counts ≤ n. It constructs nonnegative finite cut weights with δ(A) ≤ σ(A) ≤ 32c√(nD) δ(A) simultaneously for every finite A.
+The endpoint theorem `DiversityHypergraph.finite_diversity_optimized_from_graph` gives nonnegative cut weights for every finite diversity, with distortion bounded by 32 c sqrt(n (18 sqrt(n(L+1)) + 2)), where c = 2/(1-exp(-1)) and L is the ordinary graph-Steiner distortion. The input `GraphSteinerInput n L` is the classical graph-Steiner theorem (Bryant–Tupper 2017, Theorem 2); taking L=O(log n) yields O(n^(3/4)(log n)^(1/4)). The classical graph-Steiner theorem itself is not formalized here.
 
-This formalizes the entire weighted reduction in the [weighted embedding theorem](https://github.com/blakestone-x/math/tree/6d09ec569ab7db6bd2a5e50e395410d83d2eef87/Geometry/BryantTupper-Kaminski-AllWeightedDiversityEmbedding-SublinearNThreeQuartersLogQuarterUpper-20261230). The independently audited unweighted theorem D=O(√(n log n)) remains the substantive mathematical input not formalized in this package.
+[Weighted embedding paper](https://github.com/blakestone-x/math/tree/6d09ec569ab7db6bd2a5e50e395410d83d2eef87/Geometry/BryantTupper-Kaminski-AllWeightedDiversityEmbedding-SublinearNThreeQuartersLogQuarterUpper-20261230).
 
 Build with `MATHLIB_ROOT=/path/to/pinned/mathlib LEAN_BIN=/path/to/lean bash build.sh`.

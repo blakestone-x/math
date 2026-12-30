@@ -1,0 +1,26 @@
+import DiversityClusters
+open Classical
+
+#print axioms DiversityHypergraph.cluster_find
+#print axioms DiversityHypergraph.clusters_card_bound
+#print axioms DiversityHypergraph.block_mem_self
+#print axioms DiversityHypergraph.block_is_cluster_or_single
+#print axioms DiversityHypergraph.block_eq_cluster
+#print axioms DiversityHypergraph.block_not_cluster_iff
+#print axioms DiversityHypergraph.block_surjective
+#print axioms DiversityHypergraph.bigBlocks_card
+#print axioms DiversityHypergraph.block_card_le
+#print axioms DiversityHypergraph.blockImage_small_count
+#print axioms DiversityHypergraph.hub_mem
+#print axioms DiversityHypergraph.star_card
+#print axioms DiversityHypergraph.star_mem_image
+#print axioms DiversityHypergraph.star_edge_to_hub
+#print axioms DiversityHypergraph.star_path_two
+#print axioms DiversityHypergraph.star_connectivity
+#print axioms DiversityHypergraph.visited_card_bound
+#print axioms DiversityHypergraph.clusterWitness_mem
+#print axioms DiversityHypergraph.lifted_card_bound
+#print axioms DiversityHypergraph.same_block_reach
+#print axioms DiversityHypergraph.lifted_star_reach
+#print axioms DiversityHypergraph.star_distinct_visited
+#print axioms DiversityHypergraph.star_cover_lift
