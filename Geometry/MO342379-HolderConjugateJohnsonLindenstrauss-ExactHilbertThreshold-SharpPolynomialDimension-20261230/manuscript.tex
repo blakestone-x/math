@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{H\"older-conjugate Johnson--Lindenstrauss transforms: the polynomial dimension obstruction outside Hilbert space}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finite lists of vectors, we study bilinear inner-product approximation by two linear maps when the allowable error is measured in conjugate $\ell_p$ and $\ell_q$ norms. Unlike the Hilbert case, every fixed non-Hilbert exponent requires polynomial target dimension in the worst case, even with only linearly many data vectors. We give a deterministic Hadamard obstruction, a stronger random-polytope obstruction for larger data sets, and an upper bound by classical Lewis position and Gaussian dimension reduction. The bounds have matching order for polynomially superlinear data sets. At the endpoint $\{p,q\}=\{1,\infty\}$ the necessary dimension is linear.
+\end{abstract}
+\section{Problem and results}
+MathOverflow 342379 [1] asks for the dimension needed to find linear maps $A,B:\R^n\to\R^k$ for finite lists $y_1,\ldots,y_m,x_1,\ldots,x_m$ such that
+\begin{equation}
+ |\langle Ay_i,Bx_j\rangle-\langle y_i,x_j\rangle|
+ \le\varepsilon\|y_i\|_p\|x_j\|_q,\qquad
+ 1/p+1/q=1.
+ \tag{1}
+\end{equation}
+Denote the worst-case minimum $k$ (with positive target dimension) by $K_p(n,m,\varepsilon)$. Exchanging the two lists and maps makes this invariant under swapping $p,q$; assume henceforth $1\le p\le2\le q\le\infty$. Put $D=\min(n,m)$.
+
+For $p=q=2$ the ordinary Johnson--Lindenstrauss inner-product lemma gives $O(\varepsilon^{-2}\log(2m))$; the classical Lewis theorem [2] gives the Euclidean distortion of an $\ell_p$ subspace. The Left to Solve repository [3] contains a formal scalar obstruction to rank one for a two-by-two identity approximation at error below $1/2$. Our new focus is the growing-dimensional obstruction in the conjugate-norm formulation (1), for which linearity matters. The auxiliary ingredients of the upper bound and our random-polytope lower bound are classical.
+
+\begin{theorem}
+Let $0<\varepsilon\le1/2$. For $2\le q<\infty$ there are constants $c_q>0$ depending only on $q$ and an absolute $C>0$ such that
+\[
+\begin{split}
+ c_q\min\{D,\ \varepsilon^{-2}D^{1-2/q}(1+\log(m/D))\}
+ &\le K_p(n,m,\varepsilon)\\
+ &\le\min\{D,\ C\varepsilon^{-2}D^{1-2/q}\log(2m)\}.
+\end{split}
+\]
+For $q=\infty$, $cD\le K_1(n,m,\varepsilon)\le D$ with an absolute $c>0$.
+\end{theorem}
+In particular, for fixed non-Hilbert conjugate exponents and tolerance at most $1/2$, if $m$ is comparable to $n$, the necessary dimension is at least a constant times $D^{1-2/q}$. This is a polynomial obstruction, in contrast to the Hilbert logarithmic upper bound. For any fixed $\eta>0$, when $m\ge n^{1+\eta}$ the finite-$q$ upper and lower bounds match up to constants depending on $q,\eta$. We do not claim the optimal logarithmic factor for $m$ comparable to $n$, or a new optimal bound in the ordinary Hilbert problem.
+
+\section{Upper bound: Lewis coordinates}
+Let $Y=\operatorname{span}\{y_i\}$, $r=\dim Y\le D$. The zero-dimensional case is trivial. Write $y=M u$ with a full-column-rank real $n\times r$ matrix $M$, whose nonzero rows are $v_l^T$. A positive definite matrix $G$ maximizing $\det G$ subject to
+\[
+ \sum_l(v_l^T G v_l)^{p/2}\le r,\qquad G\succeq0
+\]
+exists: the feasible set is closed, and bounded since the $v_l$ span $\R^r$ and each quadratic form is bounded there. A sufficiently small positive scalar matrix is feasible, so the maximizer is positive definite. By dilation the constraint is active. Applying Lagrange multipliers to the log-determinant objective gives, for a scalar $c$,
+\[
+ G^{-1}=c\sum_l(v_l^TGv_l)^{p/2-1}v_lv_l^T.
+\]
+Multiplying by $G$ and tracing yields $c=1$. Set $z_l=G^{1/2}v_l$, $a_l=|z_l|^p$, $e_l=z_l/|z_l|$. Then
+\[
+ \sum_l a_l e_l e_l^T=I_r,\qquad \sum_l a_l=r.
+\]
+In the coordinates $y=MG^{1/2}w$, we have
+\[
+ \|y\|_p^p=\sum_l a_l|\langle e_l,w\rangle|^p.
+\]
+For $|w|=1$ each scalar product has absolute value at most one. Since $p\le2$, this sum is at least the sum of the squared scalar products, which equals one. Weighted concavity of $s^{p/2}$ bounds it above by $r^{1-p/2}$. Homogeneity gives the classical Lewis norm comparison
+\begin{equation}
+ |w|\le\|MG^{1/2}w\|_p\le r^{1/p-1/2}|w|.
+ \tag{2}
+\end{equation}
+Let $h_j=G^{1/2}M^Tx_j$, so $\langle y_i,x_j\rangle=\langle w_i,h_j\rangle$. H\"older duality and (2) give $|w_i|\le\|y_i\|_p$ and $|h_j|\le r^{1/p-1/2}\|x_j\|_q$. The map $y\mapsto w$ defined on $Y$ extends linearly to the ambient space, and $x\mapsto h$ is already linear.
+
+Apply the usual Gaussian Johnson--Lindenstrauss inner-product approximation [4] to these $2m$ vectors with tolerance $\delta=\varepsilon r^{-(1/p-1/2)}$. Composing its linear map with the two coordinate maps yields (1) in dimension at most $C\delta^{-2}\log(2m)$. Using the coordinate maps themselves gives the exact pairing in dimension $r$. Since $2/p-1=1-2/q$, these prove the asserted upper bound. The argument also gives randomized maps from the usual JL construction.
+
+\section{An explicit Hadamard obstruction}
+For $m\ge2$ choose $d$ to be the largest power of two at most $\min(n,\lfloor m/2\rfloor)$; then $d\ge D/4$. Work in the first $d$ ambient coordinates. Take the $y$ list to contain the basis vectors, and the $x$ list to contain those vectors together with the columns of $d^{-1/q}H$, where $H$ is a Sylvester Hadamard matrix of order $d$. Thus $HH^T=dI_d$ and the entries are $\pm1$. For $q=\infty$ use $d^{-1/q}=1$. Pad lists by repetitions when needed. Every tested vector has its prescribed norm one.
+
+Write $T=A_d^TB_d$ for the rank-at-most-$k$ matrix obtained by restricting the maps to this coordinate space. By (1) on the basis vectors,
+\[
+ \operatorname{tr} T\ge d(1-\varepsilon).
+\]
+By (1) on the Hadamard columns, $|(TH-H)_{ij}|\le\varepsilon d^{1/q}$ and therefore
+\[
+ \|T\|_F=d^{-1/2}\|TH\|_F
+ \le\sqrt d(1+\varepsilon d^{1/q}).
+\]
+The absolute trace is bounded by the nuclear norm and hence by $\sqrt k\|T\|_F$. Consequently
+\begin{equation}
+ k\ge\frac{d(1-\varepsilon)^2}{(1+\varepsilon d^{1/q})^2}.
+ \tag{3}
+\end{equation}
+In particular for $q=\infty$ this gives the linear lower bound, with an absolute constant for $\varepsilon\le1/2$. For finite $q$ it already proves a lower bound of order $\min(d,\varepsilon^{-2}d^{1-2/q})$. The case $m=1$ is trivial. Notice that testing both bases and Hadamard columns is essential to this argument: the constraints are imposed on one common linear pairing.
+
+\section{A stronger random obstruction}
+We use a standard inradius phenomenon for Gaussian polytopes (Gluskin [5, Remark following Theorem 2, (14)]). We include a short proof in the form needed here.
+\begin{lemma}
+For finite $q\ge2$, there are absolute $c>0,C_0>1$ and $C_q>0$ such that whenever $M\ge C_0d$ there exist nonzero vectors $g_1,\ldots,g_M\in\R^d$ satisfying
+\[
+ \max_l|\langle u,g_l\rangle|\ge c\sqrt{\log(M/d)}\,|u|
+ \quad\text{for all }u,
+ \qquad
+ \max_l\|g_l\|_q\le C_q d^{1/q}+\sqrt{2\log(8M)}.
+\]
+\end{lemma}
+\begin{proof}
+Choose independent standard Gaussian $g_l$. Let $t=\frac12\sqrt{\log(M/d)}$. Almost surely the symmetric polytope $\operatorname{conv}\{\pm g_l\}$ has full dimension, and each facet hyperplane contains $d$ affinely independent signed points from distinct indices (it cannot contain antipodes since the origin is interior). If a facet has distance less than $t$ from zero, all remaining points must have absolute projection at most $t$ along its unit normal. For each candidate signed $d$-tuple condition on those selected points, so the normal and hyperplane distance are fixed. The unselected independent Gaussian projections are standard normal. Union bounding the choices gives failure probability at most
+\[
+ \frac{M!}{d!(M-d)!}2^d\left(1-\mathbb P\{|Z|>t\}\right)^{M-d}
+ \le (2eM/d)^d \exp\big(-(M-d)\mathbb P\{|Z|>t\}\big)
+\]
+for a standard scalar Gaussian $Z$. Integration over $[t,t+(1+t)^{-1}]$ gives $\mathbb P\{|Z|>t\}\ge c'(M/d)^{-1/8}/(1+\sqrt{\log(M/d)})$. For sufficiently large absolute $C_0$, the preceding probability is at most $1/4$ for all $M/d\ge C_0$. The inradius is the least origin-to-facet distance; hence the first assertion holds except on this failure event.
+
+For the norm bound, the map $g\mapsto\|g\|_q$ is one-Lipschitz in Euclidean distance and its mean is at most $(d\E|Z|^q)^{1/q}$. Gaussian concentration and a union bound show that the stated norm bound fails with probability at most $1/8$. The two events thus hold simultaneously with positive probability.
+\end{proof}
+
+Given these vectors, include $e_1,\ldots,e_d$ in the $y$ list, and $e_1,\ldots,e_d$ and $g_l/\|g_l\|_q$, $1\le l\le M$, in the $x$ list. This is possible when $d+M\le m$ and $d\le n$. Write $T=A_d^TB_d$ again. Each row $a_i$ of $T-I_d$ satisfies
+\[
+ |\langle a_i,g_l\rangle|\le\varepsilon\|g_l\|_q.
+\]
+The lemma gives
+\[
+ |a_i|\le C_q\varepsilon
+ \frac{d^{1/q}+\sqrt{\log(8M)}}{\sqrt{\log(M/d)}}
+ \le C'_q\varepsilon\left(1+\frac{d^{1/q}}{\sqrt{\log(M/d)}}\right),
+\]
+where $\log(8d)\le C''_q d^{2/q}$ was used in the second inequality. The Frobenius norm is therefore bounded by
+\[
+ \|T\|_F\le\sqrt d\left[1+C'_q\varepsilon
+ \left(1+\frac{d^{1/q}}{\sqrt{\log(M/d)}}\right)\right].
+\]
+As in (3), trace and rank give, for $\varepsilon\le1/2$,
+\begin{equation}
+ k\ge c_q \frac{d}{1+\varepsilon^2 d^{2/q}/\log(M/d)}
+ \ge c'_q\min\{d,\ \varepsilon^{-2}d^{1-2/q}\log(M/d)\}.
+ \tag{4}
+\end{equation}
+
+For $m\ge2(C_0+2)$ choose $d=\min(n,\lfloor m/(C_0+2)\rfloor)$ and $M=m-d$, increasing $C_0$ to an integer if necessary. Then $d\ge D/[2(C_0+2)]$ and $M/d\ge C_0$. Moreover $\log(M/d)$ is bounded below by an absolute positive constant times $1+\log(m/D)$. Indeed when $d=n$, $D=n$ and $M/d=m/n-1$; otherwise $m/D$ is bounded by $2(C_0+2)$ and $M/d\ge C_0$. Substitution in (4) proves the theorem for such $m$; for the remaining bounded $m$ lower the constant, using $K_p\ge1$. All lower bounds are for the stated linear maps, not for nonlinear features assigned freely to each listed point.
+
+\section*{References}
+\begin{enumerate}
+\item user134977, H\"older conjugate version of the Johnson--Lindenstrauss transform, MathOverflow 342379 (2019).
+\item D. Lewis, Finite dimensional subspaces of $L_p$, Studia Math. 63 (1978), 207--212.
+\item Left to Solve, \texttt{statements/mo-342379.lean} and \texttt{proofs/mo-342379.lean}, formal two-by-two scalar rank-one obstruction, read December 30, 2026.
+\item W. B. Johnson and J. Lindenstrauss, Extensions of Lipschitz mappings into a Hilbert space, Contemp. Math. 26 (1984), 189--206.
+\item E. D. Gluskin, Extremal properties of orthogonal parallelepipeds and their applications to the geometry of Banach spaces, Math. USSR-Sb. 64 (1989), 85--96 Remark following Theorem 2, (14).
+\end{enumerate}
+\end{document}

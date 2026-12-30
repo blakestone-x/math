@@ -9,3 +9,5 @@ Three results resolve the Max-Internal complexity question of Beisegel–Köhler
 A fixed-root radius-two graph connects the search problem exactly to the uniquely restricted matching number. A bounded-copy argument handles unrestricted start choice; the leaf algorithm separates FIFO discovery from last-in parent choice.
 
 [Manuscript PDF](manuscript.pdf) · [Verification and sources](VERIFICATION.md)
+
+[Lean formalization](Lean/BFS/README.md): the graph construction, matching characterization, and fixed-root FIFO correspondence.

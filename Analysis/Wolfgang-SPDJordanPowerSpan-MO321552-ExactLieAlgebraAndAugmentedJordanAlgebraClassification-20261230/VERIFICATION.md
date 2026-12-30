@@ -1,0 +1,8 @@
+# Verification
+
+- Frozen mathematical proofs: Wolfgang-SPDJordanPowerSpan-MO321552-ExactLieAlgebraAndAugmentedJordanAlgebraClassification-20261230.md (11,223 bytes); Wolfgang-SPDJordanPowerSpan-MO321552-ExactMatchingLabelAugmentedJordanClassification-20261230.md (4,945 bytes).
+- Independent root and prior-lane mathematical audits: both HARD on both proofs. Checked generated analytic subgroup, right-log derivative and real-spectrum inversion, palindrome generation, exact affine log slices, exp Jacobian, zero-degree Bernoulli cumulants and finite spectral interpolation, Jordan closure, two explicit mixture conventions, center decomposition via Frobenius trace, determinant/volume classifications.
+- Primary prior: actual original MO321552, Left to Solve PR 33625 @connoranderson Nov 28, 2026 and actual raw Lean statement/proof, Tumpach–Larotonda Information Geometry 7(2024)913–942 Thm3.3 and Lem3.4, Ohara–Ishi–Tsuchiya Information Geometry 7(2024)555–586 Cor2, classical Lie and Jordan theory. Prior LTS precisely includes compact iff commute, interpolation, escape fixed rational-positive second degree, and a distinct diagonal five-dimensional enlargement witness. No first claim for compactness or existence of augmentation enlargement. Exact new scope is labelled finite-expression classification, both mixture conventions and affine dimension/volume consequences.
+- Own exact source query zero; focused historical unlabelled Lie/Jordan antecedents credited. Direct current raw WRS index (14,045 entries) exact source/topic query zero, December 30, 2026.
+- Six-page PDF built without warnings and visually inspected. Proofs in prose.
+
