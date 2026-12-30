@@ -12,3 +12,5 @@ The proof also gives a necessary spherical Hessian trace condition for maximal-a
 - [Verification and prior art](VERIFICATION.md)
 
 The result concerns the manifold of distinct spherical vertex configurations with full-dimensional hulls. It does not assert ambient second differentiability for arbitrary nonspherical configurations, nor solve the maximal-area problem for general vertex counts. Internal independent mathematical checks have passed; external expert review and priority remain provisional.
+
+**Converse companion:** [Cyclic-facet pointwise criterion and five-point characterization of balls](Cyclic-Facet-Five-Point-Ball-Converse/README.md). Ambient and strictly convex boundary pointwise second differentiability occurs exactly for cyclic polygonal facets; the five-point test characterizes round balls. No nearby nonspherical C² claim.

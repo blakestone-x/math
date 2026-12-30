@@ -4,7 +4,26 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live routing refresh — 15:30 UTC, December 30
+### Live routing refresh — 16:12 UTC, December 30
+
+Actual main 4a8add6fceffce9a72f7a4226bd394848d876e99 inspected before the following release. Completed scope appears in the audited index; these are ranked working leads or scope reservations, NOT claims of open status or proof. Every new assignment requires primary-source, exact-main and rolling 90-day plus older checks. Listed scores are judgment estimates and sum the eight rubric components.
+
+| Priority | Scope | Score (significance/tractability/approach/novelty/prestige/generalization/verification/publication) |
+|---|---|---|
+| 1 | Hoehner–Ledford 2205.09096 Problem7.3: force one module's equal cross lengths in unrestricted area maximizer | 94 (20,16,15,14,10,9,5,5) |
+| 2 | Lapointe 2612.46956v1: other Weyl types charge/cocharge acyclicity; exact source compatibility under review | 92 (20,17,14,13,9,9,5,5) |
+| 3 | Szabłowski 2612.46802v1: finite-order polynomial conditional moments and binary structural compatibility | 89 (18,17,14,12,9,9,5,5) |
+| 4 | Bao 2612.46230v1: rough subgroup closure and intersection structural classification | 87 (17,18,14,12,8,8,5,5) |
+| 5 | Rank-three zero-sum compensation 2609.17127: remaining matching-deficient and no-flag residuals | 86 (20,12,14,12,10,8,5,5) |
+| 6 | Fixed composite alphabet unrestricted injective Hamming 1404.6278: nonadditive inner-code obstruction | 88 (20,12,12,15,10,9,5,5) |
+| 7 | General deterministic-start ULA cutoff 2612.45645v1: variance/rotation mismatch, no general proof | 89 (20,12,13,14,10,10,5,5) |
+| 8 | MO519995 width-three rowmotion: structural separation after finite-candidate reduction | 85 (18,13,14,12,9,9,5,5) |
+| 9 | Remaining r≡1 mod3 universal bounded-degree clique factor threshold: one degree gap, avoid restricted cloning repetition | 86 (18,14,14,12,9,9,5,5) |
+| 10 | Polynomial Lq/Lp 2612.45837 and realizable great-circle crossing sums 2612.45921: primary-screen reserve | 83 (19,11,12,12,9,10,5,5) |
+
+STOP exact duplicate Chen–Gounelas–Ottem, Sun, Rozman–Šparl and Jalan Pinwheel; prior near-term surveys also found recent external announced/full solutions to Kwela–Swaczyna and CSC scopes, so no fresh open-status claim. Older ranked inventory and >50 reserves preserved below. High-area Voronoi regularity has a separate follow-on reservation, not a resolution of unrestricted C.
+
+### Previous routing refresh — 15:30 UTC, December 30
 
 Current actual main 11ce6796e4434d15d725764c00f36bd019f02bae checked; no overlap with the active topology, degree-hub, and eight-vertex lanes. Kmit–Recke v1 counterexample, BFGS convergence classification, true-shape sphericity obstruction, global Matérn rigidity, weighted token spectra and critical Pareto marked degree law are audited in the index. The following ten priorities are provisional scope reservations, not claims of open status or solutions.
 
