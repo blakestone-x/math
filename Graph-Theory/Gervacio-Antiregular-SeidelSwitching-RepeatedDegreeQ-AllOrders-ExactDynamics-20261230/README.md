@@ -14,3 +14,6 @@ Two independent internal mathematical reviews reconstructed the proof, and a sep
 
 
 [Lean actual even labelled graph theorem](lean/README.md): complete canonical even graph orbit, exact least preperiod and period, 205 declarations and 410 clean pinned module/importer reports. Odd and isomorphism dynamics remain prose.
+
+
+[Full even-order labelled and isomorphism classification Lean](lean/README.md): 238 actual theorems, pinned module/importer replay476 reports, exact preperiod and period in both senses. Odd-order graph theorem remains prose.

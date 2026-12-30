@@ -1,0 +1,19 @@
+import IsoLower
+#print axioms EvenSwitchGraph.histEq_shift
+#print axioms EvenSwitchGraph.histEq_cancel
+#print axioms EvenSwitchGraph.period_twice
+#print axioms EvenSwitchGraph.base_hist_separation
+#print axioms EvenSwitchGraph.base_cycle_min
+#print axioms EvenSwitchGraph.base_hist_phase
+#print axioms EvenSwitchGraph.cycle_prefix
+#print axioms EvenSwitchGraph.cycle_hist_phase
+#print axioms EvenSwitchGraph.cycle_min
+#print axioms EvenSwitchGraph.degree_iso
+#print axioms EvenSwitchGraph.degree_hist_actual
+#print axioms EvenSwitchGraph.iso_hist
+#print axioms EvenSwitchGraph.abs_starts_neg
+#print axioms EvenSwitchGraph.map_abs_eq_self
+#print axioms EvenSwitchGraph.cycle_min_small
+#print axioms EvenSwitchGraph.shifted_cycle_nonnegative
+#print axioms EvenSwitchGraph.even_iso_phase
+#print axioms EvenSwitchGraph.even_iso_least_period

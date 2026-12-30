@@ -15,3 +15,6 @@ AI-assisted proofs and independent mathematical review, not external peer review
 
 
 [Joint dimension-zero and singular continuous limit laws (Q32.11 type)](JointHausdorffDimensionZero/README.md): exact finite-dimensional categorical entropy method, prior scalar results credited.
+
+
+[Unconditional scalar/joint Kolmogorov rates](QuantitativeKolmogorovRates/README.md): near-optimal singular-series bounds, quantitative count transfer for source moduli, and literal Fourier hypothesis obstruction. Exact O(1/log X) scalar upper remains open.
