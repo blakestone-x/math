@@ -1,0 +1,5 @@
+# Critical block-decomposable branching with immigration: joint functional limits and exact slow and fast fluctuation scales
+
+For arbitrary finite DAGs of primitive critical diagonal blocks and finite second moments, we prove joint depth-scaled functional convergence of Perron populations and every parent-family innovation martingale. An exact spectral polynomial expansion gives the full slow fluctuation hierarchy, including sharp highest nonvanishing powers under deterministic row masks and singular covariance. Stable spectral modes have a different finite-time scale: conditionally independent Gaussian marks at separated macroscopic times, and an immigration moving-average term. In a scalar successive chain, the second-order descendant law after removing root-row innovations is an explicit integrated Gaussian fluctuation conditional on the root path.
+
+The source's scalar triangular FCLT and Foster–Ney's primitive-block finite-dimensional antecedents are credited. The theorem covers primitive critical blocks, not arbitrary periodic blocks; stable fast convergence is finite-dimensional rather than a càdlàg process limit.
