@@ -11,3 +11,5 @@ Independent internal proof reviews passed. Work developed with substantial AI as
 **Question 5 for finite groups now resolved negatively:** [sharp effective-action product and square bound, with unbounded splitting loss](Group-Split-Extension-Unbounded-Potential-Gap/README.md). This is a new scope beyond the earlier nonassociative-ring counterexample.
 
 **Further Q5 results:** [sharp cube/square and effective-action bounds for splitting abelian ideals in finite rings](Ring-Splitting-Sharp-Cube-Square-Effective-Action/README.md) (including associative and Lie negative answers); [exact leading spectrum for self-centralizing abelian minimal normal subgroups](Faithful-Abelian-Minimal-Normal-Exact-Leading-Free-Spectrum/README.md) (a substantial positive group subclass).
+
+[Every BCH nilpotence class below p: exact semisimple-action potential and coprime logarithmic profile](BCH-Nilpotent-All-Class-Semisimple-Action-Potential-Profile/README.md). Maximum joint action quotient across nonzero simple-module bracket interactions, with abelian-ideal splitting comparison. Includes class two; no separate duplicate class-two packet.
