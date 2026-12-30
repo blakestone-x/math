@@ -9,3 +9,5 @@ The hardness holds even when the unique minimum ordinary vertex cover is supplie
 The proof uses star-of-stars gadgets with exactly two sufficient extreme endpoint-assignment choices. Their integer threshold-histogram shifts encode Exact Cover by 3-Sets through orthogonal vectors. No edge weights are used.
 
 Source: Biniaz–De Carufel–Maheshwari–Odak–Smid, ISAAC 2026, [arXiv:2609.27117](https://arxiv.org/abs/2609.27117), Section 1.
+
+[Lean proof of the reduction core (73 declarations)](Lean/MSVC/README.md), including the exact endpoint-assignment objective, gadget extremes, histogram tuning, and exact-cover budget equivalence. The full graph-complexity reduction remains the separate paper above.
