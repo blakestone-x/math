@@ -4,7 +4,26 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live research routing — 08:27 UTC
+### Live routing update — 11:36 UTC, December 30
+
+The original seven-vertex flagship is now a **completed internally audited computer-assisted proof** ([package](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem/README.md), main fc8afb1). Do not assign the solved seven-vertex scope again. The earlier 08:27 routing table below is retained as historical, not a current open-status assertion. In particular, Maniches first-order causal seed entropy, arbitrary-knot squarefree Alexander neighbor decision, Blohmann–Taho elasticity, Meng mixed Frobenius idempotence and Dzhenzher connected Lie perfectness have since been covered by internally audited public work. Exact source/section and scope checks remain required before each assignment, since Fathom and external researchers may also advance these targets.
+
+**Current candidate shortlist (provisional, not open-status certification).** Scores retain the eight-component 20/20/15/15/10/10/5/5 rubric.
+
+1. Eight-vertex inscribed surface area, [Hoehner–Ledford Problem 7.3](https://arxiv.org/abs/2205.09096), 88 (20,12,14,12,10,10,5,5): pursue certified graph-type reduction, check historical numerical maximizers before novelty; no global optimum claim.
+2. Rank-three zero-sum residuals, [2609.17127](https://arxiv.org/abs/2609.17127), 86 (20,12,14,12,10,8,5,5): matching-deficient branches beyond known flag assumptions.
+3. Homogeneous-polynomial Lq/Lp conjecture, [2612.45837](https://arxiv.org/abs/2612.45837), 85 (19,13,13,12,9,9,5,5): non-even exponents and arbitrary dimension; refresh all equivalent versions.
+4. Crossing sums and great-circle thrackles, [2612.45921](https://arxiv.org/abs/2612.45921), 85 (20,10,13,13,10,9,5,5): genuine realization, not just formal signed words.
+5. Unrestricted Borel compatibility bases, [2612.46543](https://arxiv.org/abs/2612.46543), 84 (20,11,13,12,9,9,5,5): beyond existing ZFC and finite-width classification.
+6. Square-triangle fixed tile complexity, [2612.45863](https://arxiv.org/abs/2612.45863), 83 (20,10,12,12,10,9,5,5): exact source regions and hole-free propagation.
+7. Rowmotion width-three reconstruction, [MO 519995](https://mathoverflow.net/questions/519995), 82 (18,13,13,11,8,9,5,5): structural separation of finite candidate list, not larger grids.
+8. Clique-factor universal degree threshold, 82 (19,13,13,11,8,8,5,5): r≡1 mod3, r≥7, exclude or construct remaining one-degree gap with genuinely nonuniform components.
+9. Full operator-monotone commutator conjecture, [2612.47149](https://arxiv.org/abs/2612.47149), 82 (19,11,13,11,9,9,5,5): existing fractional-power and semifinite cases prior; general operator monotone class only if exact source still open.
+10. Random-walk finishing-matrix collisions, [MO 519774](https://mathoverflow.net/questions/519774), 80 (18,13,13,12,7,7,5,5): full structural classification beyond known cut-row reconstructibility.
+
+Current independently assigned work additionally includes Trappmann pointwise Abel classification, Wang code-quotient local geometry, and Maniches distinct second-order refinement. Consult the live lane snapshot and actual main delta before opening another assignment.
+
+### Historical research routing — 08:27 UTC
 
 The original ten priorities and forty reserves below are preserved as the historical initial agenda. The following **replacement top ten** prioritizes substantial unresolved scope, not already completed proofs. Scores use the same eight categories (maximum 20,20,15,15,10,10,5,5). These are estimates of promise, not probabilities or certifications of open status. The latest-source and independent rolling 90-day + older-equivalence search must be repeated before each assignment. Canonical changes through the 08:25 publication were inspected for overlapping source IDs, titles and branches.
 
