@@ -1,0 +1,7 @@
+# Verification record
+
+* Frozen exact proof 10292 bytes, December 30, 2026. Root and independent priority worker passed mathematical cold reconstructions. Checked characteristic function scaling, log-Gamma signs and drift, nonnegative Lévy densities including factorization at alpha=2, strict positivity of the absolutely continuous component, Mellin contour residues (including a double pole), normalization and derivative of the inverse coordinate, and endpoint atom obstruction.
+* Source arXiv:2612.09740v1 directly checked: Theorem 1 exact class requires continuity at zero, C1 only for x>0, positive finite f(0), and strict positive derivative of the coordinate. Equation (65) is the exact prescribed target; Theorem 2 assumes global positivity in addition to alpha>q−1, and final discussion explicitly asks its global validity. Alpha=2 is outside the strict range of that theorem, and the result is carefully class-specific.
+* Direct own-repository and live WRS (14,045 entries) exact source/topic gate clear; targeted historical/current queries found prior generalized stable laws, Hilhorst and source conditional inverse, but no matching global admissibility theorem. Provisional priority screen, not external referee review.
+* Two clean pdfLaTeX passes; no warnings, overfull/underfull boxes or errors in final pass. All five rendered pages visually inspected.
+* No Lean formalization or external peer review asserted.

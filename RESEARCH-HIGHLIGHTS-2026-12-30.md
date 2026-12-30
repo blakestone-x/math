@@ -2,6 +2,10 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Geometry | [Exact Lp-sum volume deficit](Geometry/FradeliziEtAl-LpSumConvexification-ExactWorstVolumeDeficit-SharpLogRate-20261230/README.md): sharp finite-k extremum and explicit log(k)/k² leading coefficient. |
+| Algorithms | [Linear bicluster-deletion kernel](Theoretical-Computer-Science/FengXiaoTian-BiclusterEdgeDeletion-AllGraphs-LinearVertexKernel-20261230/README.md): 6k-vertex kernel on arbitrary graphs with biclique target; answers source 2-club question on the triangle/five-cycle-free class. |
+| Number theory | [Arithmetic quadratic visibility](Number-Theory/Shamir-RealQuadraticVisibility-AllJordanWindows-ExactDensityRange-20261230/README.md): exact all-window density range, monotone ball translations, effective truncation. |
+| Analysis | [Global q-Fourier inverse admissibility](Analysis/SandorLimaHontiTsallis-qFourier-GlobalMonotoneStableAdmissibility-20261230/README.md): complete q−1 < α < 2 strict-coordinate existence phase. |
 | Group theory | [Prime-power branch groups](Algebra/Sukkumnoed-BranchGroups-AllPrimePowerDegrees-ExactFixedPointProportions-20261230/README.md): extends the ternary theorem to every prime-power arity above two with exact fixed-point proportions. |
 | Probability | [Inverse Lévy equilibrium distributions](Probability/Zhao-Levy-ThreePointEquilibrium-CompleteInverseClockClassification-20261230/README.md): complete three-point inverse classification modulo clock, two endpoint-degenerate classes and one-Robin-constant refinement. |
 | Formal mathematics | [Three-partition true-hull fairness obstruction](Combinatorics/BalasubramanianKalyanasundaramVelauthapillai-FairRounding-GeneralBMatching-ThreeMatroidSharpBoundary-20261230/Lean/ThreeMatchings/README.md): actual Mathlib matroids and true convex hull, rigorous exact permutation counting for every positive multiple of 100. |

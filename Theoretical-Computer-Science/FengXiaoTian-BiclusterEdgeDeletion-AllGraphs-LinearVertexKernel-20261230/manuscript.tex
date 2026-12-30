@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Linear Vertex Kernel for Bicluster Edge Deletion\\and Two-Club Deletion without Triangles and Five-Cycles}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Feng, Xiao and Tian obtain a quadratic vertex kernel for two-club cluster edge deletion on graphs with no triangles or five-cycles, and ask whether the vertex bound can be made linear. We give a kernel on at most \(6k\) vertices, where \(k\) is the deletion budget. The underlying result applies to deletion to disjoint complete bipartite components on arbitrary simple graphs. The main ingredient is an adaptive false-twin cap, determined by the minimum local cost of isolating a prescribed biclique side. This cost is computable by a minimum cut in general and by a direct formula on triangle-free graphs.
+\end{abstract}
+
+\section{Statement}
+All graphs are finite, simple and undirected. A biclique cluster graph is a disjoint union of complete bipartite graphs and singletons. Write \(\operatorname{opt}(G)\) for the minimum number of edge deletions required to obtain such a graph. The input to \emph{Bicluster Edge Deletion} is commonly bipartite; here we permit arbitrary simple input graphs, retaining the same biclique-cluster target.
+
+\begin{theorem}\label{thm:main}
+There is a polynomial-time kernel for deciding whether \(\operatorname{opt}(G)\le k\) with at most \(6k\) vertices for every \(k\ge1\). Apart from fixed decision instances, the kernel preserves the deletion budget and is obtained by induced-vertex deletions. In particular it preserves bipartiteness and all hereditary restrictions on the input.
+\end{theorem}
+Feng, Xiao and Tian \cite{FXT} prove a \(4k^2+6k\)-vertex kernel on \(\{C_3,C_5\}\)-free graphs (Theorem 5.4), using a uniform cap of \(k+1\) on false-twin classes (Rule 5.2). Their Section 8 asks for a linear vertex kernel. Our cap replaces \(k+1\) with a minimum local boundary cost. Earlier twin-class reductions for Bicluster Editing \cite{GHKZ,Lafond} address a different modification problem allowing edge insertions. No novelty is claimed for false twins as a reduction principle.
+
+\section{The local boundary cost}
+Remove connected components already equal to bicliques or singletons. They have optimum zero. A false-twin class \(U\) consists of all vertices with the same open neighborhood \(N\). Since \(G\) is simple, \(U\) is independent; since isolated vertices have been removed, \(N\ne\varnothing\).
+
+Put
+\[
+ T=\{a\notin N:N\subseteq N_G(a)\}.
+\]
+For \(U\subseteq A\subseteq T\), let \(D(A,N)\) consist of exactly those edges that have at least one endpoint in \(A\cup N\) but do not join \(A\) to \(N\). Deleting \(D(A,N)\) isolates the biclique with parts \(A,N\), with no condition on the graph outside that component. Define
+\[
+ L(U)=\min_{U\subseteq A\subseteq T}|D(A,N)|.
+\]
+This is a local optimization, not the full deletion problem.
+
+\begin{lemma}\label{lem:cut}
+The value \(L(U)\) and an attaining set \(A\) can be computed in polynomial time. If \(G\) has no already-valid connected component, then \(L(U)\ge1\).
+\end{lemma}
+\begin{proof}
+For \(S\subseteq V(G)\), write \(E(S)\) for its induced edges; let \(d_N(a)=|N_G(a)\cap N|\). The designated deletion edges occur in three disjoint categories, yielding
+\begin{align}
+ L(U)&=|E(N)|+\sum_{a\notin N\cup T}d_N(a)\nonumber\\
+ &\quad+\min_{U\subseteq A\subseteq T}
+ \left(|N||T\setminus A|
+ +|\{ab\in E(V(G)\setminus N):a\in A\text{ or }b\in A\}|\right).
+ \label{eq:local}
+\end{align}
+The objective inside the minimum is a cut objective. Add a source \(s\), a sink \(t\), and a node for each \(a\in T\) with an arc \(s\to a\) of capacity \(|N|\). For each edge \(e=ab\in E(V(G)\setminus N)\) having at least one endpoint in \(T\), add a node \(e\) and an arc \(e\to t\) of capacity \(1\). Add arcs of capacity \(M=|E(G)|+1\) from its eligible endpoints to \(e\).
+
+Choosing every eligible node on the sink side gives a cut of capacity \(|N||T|\le |E(G)|\), so a minimum cut never cuts an arc of capacity \(M\). Its source-side eligible nodes form \(A\), and each edge node contributes one unit precisely if at least one eligible endpoint is in \(A\). Each \(u\in U\) has no neighbor outside \(N\), so its only arc is \(s\to u\); every minimum cut includes it in \(A\). The cut therefore computes \eqref{eq:local}.
+
+If \(G\) is triangle-free, both \(N\) and \(T\) are independent, because any two vertices in either set share a neighbor. Hence the direct formula is
+\[
+ L(U)=\sum_{a\notin N\cup T}d_N(a)+
+ \sum_{a\in T}\min\{|N|,\deg_G(a)-|N|\}.
+\]
+Finally \(L(U)=0\) would isolate an existing nonempty connected biclique without deleting any edges. This contradicts the initial component reduction.
+\end{proof}
+
+\section{Adaptive false-twin reduction}
+Apply the following rule whenever possible: if \(|U|>L(U)\), delete one vertex \(u\in U\), retaining \(k\). Recompute false-twin classes and remove already-valid components after each step.
+
+\begin{lemma}\label{lem:safe}
+The adaptive reduction preserves \(\operatorname{opt}(G)\).
+\end{lemma}
+\begin{proof}
+Write \(G'=G-u\), \(U'=U\setminus\{u\}\). By Lemma~\ref{lem:cut}, \(|U'|\ge L(U)\ge1\). The common neighborhood \(N\) is unchanged, as are all eligible vertices other than \(u\). In fact \(U'\) remains a full false-twin class: if an outside vertex acquired neighborhood \(N\) upon deleting \(u\), its old neighborhood would have been \(N\cup\{u\}\); adjacency to \(u\) would imply it lies in \(N\), a contradiction to its own open neighborhood containing \(N\).
+
+All edges at \(u\) join it to \(N\). In the local optimization they are retained, and including or removing \(u\) in the eligible side changes no edges designated for deletion. In particular,
+\[
+ L_{G'}(U')=L_G(U).
+\]
+An optimal deletion set for \(G\) restricts to a feasible set for \(G'\), since induced subgraphs of biclique cluster graphs are biclique cluster graphs. Thus \(\operatorname{opt}(G')\le\operatorname{opt}(G)\).
+
+For the other inequality, take an optimum \(F'\) for \(G'\). If some \(v\in U'\) is incident to no edge of \(F'\), its final biclique has opposite side exactly \(N\). Reattach \(u\) on the side containing \(v\) and restore every edge \(uN\). This gives a feasible deletion set for \(G\) of size \(|F'|\).
+
+Otherwise every vertex of \(U'\) is touched by \(F'\). Since \(U'\) is independent, at least \(|U'|\) distinct deleted edges are incident to \(U'\). Choose \(A'\) attaining \(L_{G'}(U')\), put \(C=A'\cup N\), and replace the edits involving \(C\) by the local boundary edits:
+\[
+ F''=(F'\cap E(V(G')\setminus C))\ \cup\ D(A',N).
+\]
+The graph on \(C\) becomes an isolated biclique; the graph outside \(C\) is an induced subgraph of \(G'-F'\). Thus \(F''\) is feasible. All formerly deleted edges at \(U'\) are now restored, so
+\[
+ |F''|\le |F'|-|U'|+L_{G'}(U')\le |F'|.
+\]
+Every vertex of \(U'\) is now untouched, and we can reattach \(u\) as before. Therefore \(\operatorname{opt}(G)\le\operatorname{opt}(G')\), as required.
+\end{proof}
+The rule is safe even when the retained size is exactly \(L(U)\): the replacement need only tie the previous optimum. No simultaneous choice of unsplit twin classes is assumed.
+
+\section{The \texorpdfstring{\(6k\)}{6k} bound}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Exhaust the component and adaptive false-twin reductions. Each removes a vertex, and each check is polynomial-time, by Lemma~\ref{lem:cut}. The reduced graph contains no already-valid component, and every false-twin class satisfies \(|U|\le L(U)\).
+
+Suppose there is a feasible set \(F\) of at most \(k\) edges, and let \(X\) be its endpoints; \(|X|\le2k\). Classes entirely contained in \(X\) contribute at most \(2k\) vertices in total.
+
+For every other class \(U\), choose one untouched representative \(v\in U\setminus X\). The output component \(H\) of \(v\) is nontrivial, with opposite side \(N=N_G(v)\). Write \(D_H\) for the number of edges of \(F\) with at least one endpoint in \(H\). The actual biclique \(H\) is a candidate local component except that its \(v\)-side might not contain all of \(U\). Adding the remaining vertices of \(U\) to that side restores edges to \(N\) and adds no designated deletion edge: all neighbors of \(U\) lie in \(N\). Thus \(L(U)\le D_H\).
+
+Two untouched vertices on the same side of a final biclique have the same original neighborhood, so at most one false-twin class is assigned to each side of \(H\). There are at most two such classes assigned to each component. Hence the remaining classes contribute at most
+\[
+ \sum_{U\text{ assigned}} |U|
+ \le \sum_{U\text{ assigned}} L(U)
+ \le 2\sum_{H}D_H\le4|F|\le4k.
+\]
+The penultimate inequality follows since a deleted edge meets at most two output components. Altogether \(|V(G)|\le6k\). If the reduced instance exceeds this bound, report no; otherwise return it. For \(k=0\) test the components directly. For determined answers with \(k\ge1\) use the fixed instances \((K_1,0)\) or \((P_4,0)\), within the stated vertex bound.
+\end{proof}
+
+\clearpage
+\section{Two-club cluster deletion}
+\begin{lemma}[Feng--Xiao--Tian, Lemma 5.1]\label{lem:club}
+On a triangle-free graph with no induced five-cycle, every connected diameter-at-most-two subgraph is a biclique.
+\end{lemma}
+\begin{proof}
+In a triangle-free graph every five-cycle is induced, so the class is closed under both vertex and edge deletion. If a connected diameter-at-most-two graph in this class contains an odd cycle, a shortest odd cycle is chordless and has length at least seven. Four consecutive vertices \(v_0,v_1,v_2,v_3\) on it have \(v_0,v_3\) nonadjacent. The diameter bound gives them a common neighbor \(x\), distinct from \(v_1,v_2\) by triangle-freeness. The vertices \(v_0,v_1,v_2,v_3,x\) form a forbidden five-cycle. Thus the graph is bipartite, and every pair of vertices in opposite parts must be adjacent, since their distance is odd and at most two.
+\end{proof}
+
+Every biclique has diameter at most two. Consequently, Theorem~\ref{thm:main} answers the source's linear-vertex-kernel question affirmatively, including the bipartite case. The output may still have quadratically many edges; we make no linear-edge or linear-bit claim. The arbitrary-graph extension in Theorem~\ref{thm:main} concerns only deletion to biclique clusters, not deletion to general two-club clusters.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FXT} Y. Feng, M. Xiao and K. Tian, \emph{Kernelization of 2-Club Cluster Edge Deletion: The Role of Short Cycles}, arXiv:2612.35164v1 (2026), \url{https://arxiv.org/abs/2612.35164v1}.
+\bibitem{GHKZ} J. Guo, F. H\"uffner, C. Komusiewicz and Y. Zhang, Improved algorithms for bicluster editing, \emph{TAMC 2008}, LNCS 4978, pp. 445--456.
+\bibitem{Lafond} M. Lafond, Improved kernelization and fixed-parameter algorithms for bicluster editing, \emph{J. Combin. Optim.} 47 (2024), article 90.
+\end{thebibliography}
+\end{document}
+
