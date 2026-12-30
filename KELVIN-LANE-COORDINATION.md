@@ -1,5 +1,20 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 08:15 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual latest main, primary version, rolling 90-day and older literature before proof/release.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Logic | He–Ma–Peng 2612.46543 | Unrestricted finite-width basis obstruction, ZFC core; separate AD extension | Core audited, preparing publication |
+| Analysis | Rodriguez–Rodriguez 2612.45592 | Coordinate dilation multiparameter log-convexity companion | Audited companion |
+| Probability | Nikeghbali 2612.45702 | Arbitrary finite measures and nonsmooth repulsion companion | Audited companion |
+| Dynamics | Yayama 2402.10199 / ETDS | Anti-diagonal projected continuous Gibbs exact criterion | Audited companion, final attribution |
+| Probability | Basu–Dhar–Kozma–Velusamy 2612.47168 | Return law via BPRE and reversible quenched chain | Investigation |
+| Optimization | Chaudhary–Khandelwal 2612.44057 | Finite polyhedral threshold reduction; 2609.28128v2 strong prior | Modest technical result, low priority |
+
+Recently published 276–279: Fock intervals, log-concave repulsive gas strict regime, Sun exponential-polynomial coefficient extremals, one-sided renewal-gap Bowen criterion. UQ118 prior parity renewal law credited; no duplicate novelty. Qi explicit Conj12.1 disproof entry275. Botler degree question work stopped at documented obstruction. No external acceptance claim.
+
+## Previous snapshot (historical)
+
 Updated 30 December 2026, 07:58 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check latest main paths, latest primary version, rolling90 and older before proof/release.
 
 | Area | Source | Scope | Status |
