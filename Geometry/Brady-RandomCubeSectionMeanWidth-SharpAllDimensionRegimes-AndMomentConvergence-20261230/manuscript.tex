@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Sharp mean widths of random sections of the cube\\ in every dimensional regime}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Haar random $k$-plane $E\subset\R^n$, let $w(E)$ be the ambient spherical mean width of $E\cap[-1,1]^n$. We identify a single asymptotic expression for $w(E)$ along every sequence $1\le k\le n\to\infty$, with convergence of the normalized width in every fixed positive moment. In particular if $n/k\to\infty$, then $w(E)\sim \E\chi_k/\sqrt{2\log(n/k)}$. For proportional dimension the answer is a closed one-variable Gaussian formula. The former regime follows from a uniform mean-volume estimate and a cap sampling argument; the latter from a Gaussian min--max comparison. This refines the order-of-magnitude question in MathOverflow 490776, for which a prior Lean proof gives absolute two-sided bounds.
+\end{abstract}
+\section{Result}
+All spherical measures below are probabilities. Let $\chi_j$ denote the Euclidean norm of a standard $j$-Gaussian and put $c_j=\E\chi_j$. For $\alpha\in(0,1)$ set
+\[
+ \tau=\Phi^{-1}(1-\alpha/2),\qquad
+ F(\alpha)=\sqrt{\frac{(1-\alpha)\E(|Z|-\tau)_+}{\tau}},
+ \qquad F(1)=\sqrt{2/\pi},
+\]
+where $Z$ is a standard normal and $\Phi$ its distribution function.
+\begin{theorem}
+Along every sequence $1\le k\le n\to\infty$ and every fixed $p>0$,
+\[
+ \E\left|\frac{w(E)}{(c_k/\sqrt{k})\sqrt n F(k/n)}-1\right|^p\longrightarrow0.
+\]
+In particular, for $n/k\to\infty$ the denominator is asymptotic to $c_k/\sqrt{2\log(n/k)}$. For $k/n\to\alpha>0$, $w(E)/\sqrt n\to F(\alpha)$ in every fixed positive moment. There are absolute positive two-sided constants for $\E w(E)\asymp\sqrt{k/\log(en/k)}$ for all $1\le k\le n$.
+\end{theorem}
+Here $w(E)=\int_{S^{n-1}} h_{E\cap[-1,1]^n}(x)\,d\sigma_n(x)$, the ambient rather than intrinsic normalization. Brady posed the order question in MO 490776 \cite{brady}; that order is already the target of the accepted Lean proof by mjkang-estrella \cite{lts}. Earlier random-polytope gauge order bounds are in \cite{litvak}, Theorem 4.10 and its remark; the corresponding Gaussian inradius order appears after Theorem 4.2. The exact Gaussian mean-volume formula used below is classical \cite{KZ}, Theorem 1.1; their asymptotic in Theorem 1.2 keeps dimension fixed. The proportional calculation uses the convex Gaussian min--max theorem \cite{CGMT}; regression asymptotics for generalized losses including LAD are a closely related literature \cite{Mest}. We distinguish the explicit width profile and its simultaneous sparse-ratio limit from these antecedents.
+\section{Sparse ratio: a uniform mean-volume estimate}
+Let $G$ be a $k\times n$ standard Gaussian matrix, $R=(GG^\top)^{1/2}$, $Q=R^{-1}G$, $P=GB_1^n$ and $C=QB_1^n$. These are full rank almost surely. The row-orthonormal $Q$ is Haar and independent of $R$ by right orthogonal invariance: multiplying by an independent Haar orthogonal matrix randomizes $Q$ uniformly while preserving $R$. Its row space is $E$, and in the coordinates $Q:E\to\R^k$ the cube section is $C^\circ$, as the defining inequalities are $|\langle Qe_i,y\rangle|\le1$. Gaussian radial decomposition therefore gives
+\[
+ w(E)=\frac{c_k}{c_n}\int_{S^{k-1}}\rho_C(u)^{-1}\,d\sigma_k(u),
+\]
+where $\rho_C$ is radial length. Jensen, radial volume integration and $P=RC$ imply
+\begin{equation}\label{lower}
+ \E w(E)\ge\frac{c_k}{c_n}\left(\frac{\E\vol C}{\kappa_k}\right)^{-1/k},
+ \qquad \E\vol P=\E\det R\,\E\vol C,
+\end{equation}
+where $\kappa_k$ is the unit ball volume.
+
+Write $\bar\Phi=1-\Phi$, $\phi=\Phi'$, $T(u)=\Phi^{-1}(1-u/2)$ and $H(t)=\phi(t)/\bar\Phi(t)$. An equivalent form of the symmetric Gaussian polytope volume formula in \cite{KZ} is
+\begin{equation}\label{beta}
+ \frac{\E\vol P}{\kappa_k}=\E[T(U)H(T(U))^{k-1}],\qquad
+ U\sim\operatorname{Beta}(k,n-k+1).
+\end{equation}
+For completeness, here is a direct derivation. Facets almost surely consist of $k$ signed distinct Gaussian columns; the origin lies inside, so pyramids from the origin partition the volume. A fixed selected $k$-tuple has affine-plane distance $t=|Z|/\sqrt k$. Indeed orthogonally transform its column indices, first direction $(1,\ldots,1)/\sqrt k$, leaving $k-1$ independent standard columns parallel to the affine plane. Its absolute determinant is $|Z|$ times their $(k-1)$-volume, independent of $|Z|$. The other $n-k$ pairs lie behind the chosen plane with conditional probability $(1-2\bar\Phi(t))^{n-k}$. Taking expectations of pyramid volumes thus gives
+\[
+ \E\vol P=\frac{2^k}{k!}\binom nk\E|\det G_k|
+ \int_0^\infty kt e^{-kt^2/2}(1-2\bar\Phi(t))^{n-k}\,dt .
+\]
+The integral here uses the tilted half-normal density proportional to $|Z|$. This also works for $k=1$ with empty parallelotope. Substitute $u=2\bar\Phi(t)$; the integral becomes
+\[
+ \frac{k(2\pi)^{k/2}}{2^k}\int_0^1T(u)H(T(u))^{k-1}
+ u^{k-1}(1-u)^{n-k}\,du.
+\]
+The identities $k\binom nk B(k,n-k+1)=1$ and $(2\pi)^{k/2}\E|\det G_k|/(k!\kappa_k)=1$ (Gram--Schmidt and gamma duplication) prove \eqref{beta}. For $k<n$ integration by parts in the original integral gives \cite{KZ}, equation (3); the argument includes $n=k$ as well.
+
+For $t\ge0$, $t\le H(t)\le t+1$. The first bound follows by integrating $s\phi(s)\ge t\phi(s)$; the second follows since $\bar\Phi(t)-\phi(t)/(t+1)$ decreases to zero. In particular $2\bar\Phi(t)e^{t^2/2}\le1$, giving $T(u)\le\sqrt{2\log(1/u)}$.
+For $k\ge2$ write $r=n/k$, $s=k/2\ge1$. Gamma moments yield
+\[
+ \E U^{-s}=\frac{\Gamma(k-s)\Gamma(n+1)}{\Gamma(k)\Gamma(n+1-s)}
+ \le (4r)^s .
+\]
+Indeed the numerator ratio is at most $(n+1)^s$ by $\frac{d}{dx}\log\Gamma(x)=\E\log\operatorname{Gamma}(x,1)\le\log x$, while the denominator ratio $\Gamma(k)/\Gamma(k/2)\ge(k/2)^s$ by Jensen. For $Y=(\log(1/U)-\log r)_+$ we obtain $\E e^{sY}\le1+4^s$ and $\|Y\|_s\le5/e$ using $y^s\le e^{sy-s}$. Thus $\|\log(1/U)\|_s\le\log r+5/e$. Equation \eqref{beta} gives
+\[
+ (\E\vol P/\kappa_k)^{1/k}
+ \le \|\sqrt{2\log(1/U)}+1\|_k
+ \le\sqrt{2(\log r+5/e)}+1 .
+\]
+For $k=1$ we instead use $\E\log(1/U)=\sum_{j=1}^n1/j\le1+\log n$ and Jensen for the square root. Consequently this mean-volume radius is at most $(1+o(1))\sqrt{2\log r}$, uniformly as $r\to\infty$.
+
+By Gaussian Gram--Schmidt $\E\det R=\prod_{j=1}^k c_{n-j+1}$, so $(\E\det R)^{1/k}/\sqrt n\to1$ uniformly when $k/n\to0$, as $c_j/\sqrt j\to1$. Together with \eqref{lower},
+\[
+ \liminf_{r\to\infty}\E X\ge1,\qquad
+ X=\frac{w(E)\sqrt{2\log r}}{c_k}.
+\]
+\section{Sparse ratio: cap sampling and all moments}
+Fix $0<\epsilon<1/2$, let $t=(1-\epsilon)\sqrt{2\log r}$. Each two-sided Gaussian cap $\{g:|\langle g,u\rangle|>t\}$, $u\in S^{k-1}$, has mass $q=2\bar\Phi(t)\ge c r^{-(1-\epsilon)^2}/\sqrt{\log r}$. In particular $nq/(k\log(er))\to\infty$ uniformly. The standard VC double-sampling argument gives
+\begin{equation}\label{cap}
+ \Pr\{tB_2^k\not\subset P\}
+ \le 2\exp[O(k\log(er))-(\log2)nq/2].
+\end{equation}
+Indeed restrict caps to a countable dense set of directions; if $\min h_P<t$, a dense direction has $h_P<t$. Given a sample missing some such cap, a ghost sample of $n$ independent points has at least $nq/2$ hits in the first missed cap with probability at least $1/2$ (binomial variance, $nq\to\infty$). Randomly split the pooled $2n$ observations into equal halves. For each cap pattern of at least $nq/2$ points the probability all hits land in the ghost half is at most $2^{-nq/2}$. Two-sided caps are unions of two halfspaces. The Sauer bound for affine halfspaces (VC dimension $k+1$) gives at most $(2en/(k+1))^{2(k+1)}$ patterns on $2n$ points. This proves \eqref{cap}.
+
+Also $\|R\|\le(1+\epsilon)\sqrt n$ except with probability $\exp(-c_\epsilon n)$ for $r$ large: test $\|G^\top u\|$ on a fixed sufficiently fine Euclidean net of size $\exp(O_\epsilon(k))$, use the chi-square Chernoff bound, and the operator norm net inequality. On the joint good event
+\[
+ C\supset\frac{t}{(1+\epsilon)\sqrt n} B_2^k,\qquad
+ X\le\frac{1+\epsilon}{1-\epsilon}\frac{\sqrt n}{c_n}.
+\]
+Always the cube section lies in its intrinsic radius-$\sqrt n$ ball, hence $X\le\sqrt{2\log r}\sqrt n/c_n$. The bad-event probability decays as $\exp[-c_\epsilon k r^{2\epsilon-\epsilon^2}/\sqrt{\log r}]$ plus $\exp(-c_\epsilon n)$ by \eqref{cap}. Thus each fixed moment of $X$ on the bad event tends to zero. Letting $\epsilon\downarrow0$ gives $\E(X-1)_+^p\to0$ for every fixed $p>0$. The preceding lower expectation bound implies $\E X\to1$, then $\E(1-X)_+\to0$, and its every positive moment vanishes since $0\le(1-X)_+\le1$. This proves the sparse-ratio assertion.
+
+For bounded $r\le R_0$, the two-sided order also follows directly. The facet triangulation bound and Cauchy--Binet yield
+\[
+ \vol C\le\frac{2^k}{k!}\sum_{|I|=k}|\det Q_I|
+ \le\frac{2^k}{k!}\sqrt{\binom nk}.
+\]
+The first inequality uses origin-pyramids from facets triangulated without new vertices, or continuity from generic $Q$. By Stirling the volume radius is $\le C_0\sqrt{r/k}$; radial Jensen yields $w(E)\ge c\sqrt{k}/r$, whereas the intrinsic radius bound gives $w(E)\le C\sqrt k$. Fix $R_0$ large enough that the sparse regime supplies uniform two-sided bounds above it. This gives the claimed absolute order in all cases.
+\section{Proportional dimension: Gaussian min--max comparison}
+Suppose $k/n\to\alpha>0$, write $m=n-k$ and $\delta=1-\alpha<1$. Let $A$ be an $n\times m$ standard Gaussian matrix, $g$ an independent standard $n$-Gaussian, and $E=\ker A^\top$. Finite-dimensional norm quotient duality gives
+\[
+ H(g,A)=\max_{x\in[-1,1]^n,A^\top x=0}g\cdot x
+ =\min_{y\in\R^m}\|g+Ay\|_1,\qquad \E_g H(g,A)=c_n w(E).
+\]
+We prove $H/n\to F(\alpha)$ in probability. Uniform integrability in every fixed moment follows from $0\le H/n\le\|g\|_1/n$ and Jensen for higher moments. Conditioning and Jensen then give the width limit in every positive moment.
+
+First truncate the minimization to $\|y\|\le M$ with high probability for a fixed large $M$. If $m=0$ the problem is immediate. Otherwise, take $\delta<\delta'<1$ and sufficiently large absolute $L$. With high probability $\|A\|_{2\to2}\le L\sqrt n$ (Gaussian net bound), hence $\|A\|_{2\to1}\le Ln$. For fixed unit $y$,
+\[
+ \Pr\{\|Ay\|_1\le bn\}\le[e\,\E e^{-|Z|/b}]^n\le(Cb)^n.
+\]
+A Euclidean $b/(2L)$-net on $S^{m-1}$ has size $\le(1+4L/b)^m$. Since $m\le\delta'n$, choosing $b>0$ small depending on $\delta'$ gives a vanishing union probability. On the joint good event, $\|Ay\|_1\ge bn\|y\|/2$ for all $y$. A minimizer obeys $\|Ay\|_1\le2\|g\|_1\le4n$ with high probability; thus $M\ge8/b$ suffices.
+
+On these compact convex domains the convex Gaussian min--max theorem \cite{CGMT}, conditional on $g$, compares the primary minimum
+\[
+ \min_{\|y\|\le M}\max_{x\in[-1,1]^n}(x^\top Ay+g\cdot x)
+\]
+to the auxiliary value
+\[
+ \min_{\|y\|\le M}\max_{x\in[-1,1]^n}
+ (\|y\|h\cdot x+\|x\|z\cdot y+g\cdot x),
+\]
+where $h,z$ are independent standard Gaussians of dimensions $n,m$. Both tails of the primary around a deterministic value are bounded by twice the corresponding auxiliary deviation probabilities. Compactness, convexity and the bilinear-plus-linear objective satisfy the comparison hypotheses; integrating over $g$ removes the conditioning. For fixed $t=\|y\|$, one minimizes $z\cdot y$ simultaneously for every $x$, yielding normalized auxiliary $\min_{0\le t\le M}V_n(t)$, with
+\[
+ V_n(t)=\max_{|x_i|\le1}\left\{
+ n^{-1}(g+th)\cdot x-t a_n\sqrt{n^{-1}\textstyle\sum_i x_i^2}\right\},
+ \quad a_n=\|z\|/\sqrt n\to\sqrt\delta.
+\]
+For fixed $t$, let $\sigma_t=\sqrt{1+t^2}$, $Z_i(t)=(g_i+th_i)/\sigma_t$ iid standard normal, and $s_n=t a_n/\sigma_t\to s(t)=t\sqrt\delta/\sigma_t<1$. Define
+\[
+ B(u)=\E\min(Z^2,u^2),\quad A_0(u)=\E(|Z|-u)_+ .
+\]
+If $s(t)>0$, with high probability there is a unique $u_n>0$ with
+$n^{-1}\sum_i\min(Z_i(t)^2,u_n^2)=s_n^2$. The maximizing coordinates are
+$x_i=\sgn Z_i(t)\min(|Z_i(t)|/u_n,1)$: the threshold equation makes the gradient of the norm penalty equal to $\sigma_t u_n x_i/n$, so these satisfy the box optimality conditions of the concave objective. The value is $\sigma_t n^{-1}\sum_i (|Z_i(t)|-u_n)_+$. By LLN and strict monotonicity of $B$ from zero to one, $u_n\to u(t)=B^{-1}(s(t)^2)$, and $V_n(t)\to V(t)=\sigma_t A_0(u(t))$. If $s(t)=0$, a direct comparison to the unpenalized value, with error at most $\sigma_t s_n$, gives the same result with $u(t)=0$.
+
+The functions $V_n(t)$ have Lipschitz constants at most $n^{-1}\sum_i|h_i|+a_n$, bounded in probability, and $V$ is continuous on $[0,M]$. Hence fixed finite nets give uniform convergence in probability, and the auxiliary limit is $\min_{[0,M]}V$. For $\delta=0$ it is $\sqrt{2/\pi}$ at $t=0$, including subsequences $m=0$. For $0<\delta<1$, substitute $t^2=B(u)/(\delta-B(u))$; the unrestricted scalar objective is
+\[
+ V=\frac{\sqrt\delta\,A_0(u)}{\sqrt{\delta-B(u)}},
+ \quad 0\le u<B^{-1}(\delta).
+\]
+Write $q(u)=\Pr(|Z|>u)$. Since $A_0'=-q$ and $B'=2u q$, the derivative of $\log V$ has the sign of $B(u)+uA_0(u)-\delta$. Integration of the Gaussian density gives the identity
+\[
+ B(u)+uA_0(u)
+ =\E[Z^2 1_{\{|Z|\le u\}}+u|Z|1_{\{|Z|>u\}}]
+ =\Pr(|Z|\le u).
+\]
+The unique minimum is therefore at $u=\tau=\Phi^{-1}((1+\delta)/2)$, where $\delta-B(\tau)=\tau A_0(\tau)>0$. Increase the fixed truncation radius $M$ if necessary to include this finite minimizer. The value is $\sqrt{\delta A_0(\tau)/\tau}=F(\alpha)$ as asserted. Gaussian comparison now transfers the convergence to $H/n$.
+\section{Matching the regimes}
+As $\alpha\downarrow0$, $\tau\to\infty$, $\alpha=2\bar\Phi(\tau)$, $\bar\Phi(\tau)\sim\phi(\tau)/\tau$, and
+\[
+ A_0(\tau)=2\int_0^\infty v\phi(\tau+v)\,dv
+ \sim2\phi(\tau)/\tau^2\sim\alpha/\tau.
+\]
+The integral asymptotic follows by the change $v=z/\tau$ and dominated convergence. Thus $F(\alpha)\sim\sqrt{\alpha/(2\log(1/\alpha))}$. At $\alpha\uparrow1$, $\tau\to0$, $\delta/\tau\to2\phi(0)$ and $A_0(\tau)\to\E|Z|$, giving continuity there. For an arbitrary sequence $k/n$, any subsequence has a further subsequence with a limiting ratio in $[0,1]$. If it is zero, use the sparse theorem with the asymptotic for $F$; otherwise use the proportional theorem and $c_k/\sqrt k\to1$. This subsequence criterion proves the unified normalized moment convergence.
+\begin{thebibliography}{9}
+\bibitem{brady} D. Brady, Expected width of a random $k$-section of the $\ell_\infty^n$ ball above the Dvoretzky dimension?, MathOverflow question 490776 (2025).
+\bibitem{lts} mjkang-estrella, Lean proof of the order bounds for MO 490776, Left to Solve, PR 224321, merged December 8, 2026 (credit dated December 14).
+\bibitem{litvak} A. E. Litvak, A. Pajor, M. Rudelson, N. Tomczak-Jaegermann, Smallest singular value of random matrices and geometry of random polytopes, Adv. Math. 195 (2005), 491--523.
+\bibitem{KZ} Z. Kabluchko, D. Zaporozhets, Expected volumes of Gaussian polytopes, external angles, and multiple order statistics, arXiv:1706.08092.
+\bibitem{CGMT} C. Thrampoulidis, S. Oymak, B. Hassibi, Regularized linear regression: a precise analysis of the estimation error, COLT 2015, PMLR 40, 1683--1709.
+\bibitem{Mest} C. Thrampoulidis, E. Abbasi, B. Hassibi, Precise error analysis of regularized M-estimators in high dimensions, arXiv:1601.06233.
+\end{thebibliography}
+\end{document}
+

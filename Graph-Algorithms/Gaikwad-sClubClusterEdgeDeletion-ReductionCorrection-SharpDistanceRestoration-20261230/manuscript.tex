@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Corrected reductions for diameter-bounded cluster edge deletion and a sharp edge-deletion distance bound}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine the reductions in Gaikwad's \emph{On the Parameterized Complexity of $s$-Club Cluster Edge Deletion} (arXiv:2510.07065v5). An explicit triangle instance shows that the literal construction in Theorem 3.1 maps a yes-instance to a no-instance: internal vertices of a long path remain far from the auxiliary tip even when its endpoints have a shortcut. We give a corrected two-tail construction establishing the stated pathwidth and combined pathwidth--cluster-count hardness classifications. We also repair the argument for Lemma 6.1 and prove its sharp strengthening: in a graph of induced cycle length less than $t$, deleting a set $F$ of edges increases a surviving finite distance by at most $(t-3)(|F|-c(G-F)+c(G))$, where $c$ denotes component count. The corrected bound recovers the original bicriteria approximation guarantee.
+\end{abstract}
+
+\section{The source construction and a counterexample}
+In $s$-Club Cluster Edge Deletion, one asks for at most $K$ edges whose deletion makes every connected component have diameter at most $s$. Its $d$-bounded variant also requires at most $d$ components. Gaikwad \cite{gaikwad} claims W[1]-hardness parameterized by pathwidth in Theorem 3.1, and by pathwidth plus $d$ in Corollary 3.2, using the Minimum Maximum Outdegree problem: orient a simple graph $G$ with positive unary integer edge weights $w$ so that every weighted outdegree is at most $r$. This latter problem is W[1]-hard by vertex cover number \cite[Corollary 6.6]{bcw}.
+
+We use the actual construction in \cite[Section 3, v5]{gaikwad}. The input vertices are ordered with a minimum vertex cover first and the independent complement last. A cover-vertex gadget has a spine of $n$ segments, one for every input vertex, and an independent-side gadget has one segment per cover vertex, in the inherited order. Each segment has a two-edge portal shortcut and a reinforced bypass of length $\alpha w(e)$ for an actual input edge, otherwise two. Reciprocal portals of each actual edge are joined by a reinforced length-two path. Each gadget's left endpoint is joined to a private auxiliary tip by a reinforced path of length
+\[
+ L=s-(\alpha r+2n+2),\quad
+ \alpha=2(nr)^2,\quad K=2|E(G)|,\quad s=100(nr)^4 .
+\]
+The source reinforces each even two-step subpath with $K+1$ additional internally disjoint two-step paths; hence all reinforced endpoints remain connected after at most $K$ deletions. An intact reinforced path preserves its longitudinal distances.
+
+\begin{theorem}\label{thm:counter}
+The literal reduction in Gaikwad's Theorem 3.1 maps a yes-instance of Minimum Maximum Outdegree to a no-instance of $s$-Club Cluster Edge Deletion.
+\end{theorem}
+\begin{proof}
+Take $G=K_3$ with unit weights and $r=1$. A directed triangle is a feasible orientation. The source parameters are $n=3$, $\alpha=18$, $K=6$, $s=8100$ and $L=8074$.
+
+Suppose that a feasible cut of size at most six exists in the constructed graph. Each gadget's spine and auxiliary tip remain connected by reinforcement. Distinct gadgets must be in distinct components, since any path between their auxiliary tips must traverse both protected tails and has length at least $2L>s$. For each input edge, if at least one attachment edge survives on both sides, the reinforced reciprocal-portal connector joins the two gadgets. Thus one entire two-edge attachment pair must be cut per input edge. This exhausts the six-edge budget: exactly one side is severed per edge, all other edges are intact. Orient the input edge away from its severed side. Each outgoing segment now has length~18 between its junctions; other segments have the short route of length two. The reciprocal connector of each edge is dangling from its retained portal and gives no alternate spine route.
+
+Any vertex of outdegree at least two has distance at least $L+36>s$ from its left tip to its last spine junction. Thus every vertex has outdegree one, giving a cyclic orientation. Some vertex's outgoing neighbor precedes its incoming neighbor in the global order: otherwise summing the outgoing and incoming neighbor indices would give a strict inequality between two equal sums, since both lists are permutations of the vertices.
+
+At that gadget the prefix before its later incoming segment has length at least 18. The midpoint of the intact length-18 bypass of the incoming segment is distance nine from either endpoint. The remaining two-edge portal shortcut connects only its endpoints; the reinforced two-step replacements do not shorten its longitudinal distances. Hence the auxiliary tip-to-midpoint distance is at least
+\[
+ 8074+18+9=8101>8100.
+\]
+This contradicts feasibility. The argument uses only the inherited order and applies to any choice of the minimum vertex cover and vertex order.
+\end{proof}
+
+The issue is the bound on internal vertices of the reinforced bypasses in the forward direction of \cite[Theorem 3.1, v5]{gaikwad}; bounding endpoint distances using a shortcut does not bound the long bypass's midpoint by the same estimate. The counterexample concerns the stated construction, not the hardness classifications themselves. We next prove those classifications by repairing the construction.
+
+\section{Two unequal protected tails}
+\begin{theorem}\label{thm:repair}
+$s$-Club Cluster Edge Deletion is W[1]-hard parameterized by pathwidth. Its $d$-bounded variant is W[1]-hard parameterized by pathwidth plus $d$.
+\end{theorem}
+\begin{proof}
+We modify the source orientation reduction. Let $G=(V,E)$, $|V|=n$, $|E|=m$, be the Minimum Maximum Outdegree instance, with positive unary integer edge weights, maximum weight $W$ and threshold $r$. Trivially decided cases (edgeless input or $r$ at least the total weight) may be handled separately; assume $m\ge1,n\ge2$. Let $C$ be a vertex cover of size $p$ and $I=V\setminus C$. Find such a cover by the usual fixed-parameter algorithm, and use the global order $C,I$.
+
+Set the new edge budget and lengths to
+\[
+\begin{gathered}
+ K=2m,\qquad \alpha=2n+4,\qquad B=\alpha r+2n,\\
+ D=2(n+1)(\alpha W+2)+8,\qquad
+ L_2=2D,\qquad L_1=L_2+2B,\\
+ S=L_1+L_2+B .
+\end{gathered}
+\]
+Here $S$ is the target diameter. In particular $2L_1=S+B>S$,
+$2L_2+2B=S-B<S$, and $L_i+D\le S$ for $i=1,2$.
+
+A \emph{protected link} of length $h\ge2$ between two specified vertices consists of $K+1$ internally vertex-disjoint paths of length $h$ with private internal vertices. It is robust under at most $K$ deletions. When intact, the endpoint distance within it is $h$, every vertex is within $h$ of either endpoint, and any pair of its vertices has distance at most $h$: on different paths their two routes through the endpoints have lengths summing to $2h$. All links are simple graphs.
+
+\paragraph{Construction.} For each $u\in C$ create junctions $x^u_0,\ldots,x^u_n$ in a spine, with segments in the global order. For each $u\in I$ create junctions $x^u_0,\ldots,x^u_p$, with segments in cover order. A segment corresponding to an actual edge $uv$ contains a protected length-$\alpha w(uv)$ link between its consecutive junctions and a fresh portal $y^u_v$ adjacent to both junctions by ordinary edges. An absent edge segment simply contains a protected length-two link. For each $uv\in E$ connect the two reciprocal portals by a protected length-two link.
+
+For the ordinary problem, attach to every spine root $x^u_0$ a protected length-$L_1$ left tail ending at a fresh tip $a_u$, and to its final junction a protected length-$L_2$ right tail ending at a fresh tip $b_u$. This is one group per input vertex.
+
+For the $d$-bounded variant identify the roots of all independent-side spines into one common root $x_I$. Use a single shared length-$L_1$ left tail at this root, but retain one length-$L_2$ right tail at the final junction of each individual independent-side branch. The cover gadgets stay unchanged. There are $p+1$ groups if $I$ is nonempty and $p$ otherwise; set $d$ to this number. In both versions every group has one left tip. Endpoints of each input edge belong to different groups since $I$ is independent.
+
+\paragraph{Reverse implication.} In any feasible deletion set $F$ of size at most $K$, the protected links preserve their endpoint connectivity. In particular every group's junctions and tail tips are still connected. Two different groups cannot be in the same connected component: a path between their left tips must traverse both left tail bundles, giving distance at least $2L_1>S$. Therefore for each original edge $uv$, at least one full two-edge attachment pair at its reciprocal portal interface must be deleted. Distinct original edges have disjoint attachment pairs. These requirements exhaust the budget $K=2m$, so exactly one pair per edge is removed, with no other deletions.
+
+Orient each edge away from the severed side. The intact reciprocal connector dangles from the retained portal and terminates at the detached portal; it cannot create any spine shortcut. Each branch has junction-to-junction endpoint distance
+\[
+ D_u=\sum_{uv\,\text{outgoing}}\alpha w(uv)
+          +2\cdot\#\{\text{remaining segments of the spine of }u\}.
+\]
+In the merged independent group this is still the exact distance from the shared root to the final junction of branch $u$, because distinct branches meet only at the common root after the saturated cut. Thus the distance from the group left tip to the right tip of branch $u$ is $L_1+D_u+L_2$. If the weighted outdegree of $u$ exceeds $r$, then $D_u\ge\alpha(r+1)>\alpha r+2n=B$, contradicting diameter $S$. The resulting orientation is feasible.
+
+\paragraph{Forward implication.} Given a feasible orientation, sever the two portal attachments on the outgoing side of every edge. Every protected link remains intact. Each group is exactly one connected component: its spine, tails and retained portals are connected, and reciprocal connectors now dangle on just their retained sides. All their internal vertices and detached portals are included in those components.
+
+Every branch has endpoint distance $D_u\le \alpha r+2n=B$. The non-tail core of each component comprises its spines, all link interiors on them, retained portals, and dangling connectors with their detached portals. Any core vertex is within
+\[
+ A=(n+1)(\alpha W+2)+4
+\]
+of its group root: at most $n$ spine segments to a junction, plus at most one extra segment length to an interior, or a retained portal and length-two connector, with the final additive allowance of four. The same bound applies independently on each merged branch. Thus every two core vertices have distance at most $2A=D$.
+
+We check all pairs in the component:
+\begin{enumerate}
+\item Two core vertices have distance at most $D\le S$.
+\item A vertex in a tail of length $L_i$ and any core vertex have distance at most $L_i+D\le S$; two vertices of the same protected tail have distance at most $L_i\le S$.
+\item A vertex on the left tail and a vertex on branch $u$'s right tail have distance at most $L_1+D_u+L_2\le S$.
+\item Two vertices on distinct right tails occur only in the merged independent group. Via the common root their distance is at most $2L_2+D_u+D_v\le2L_2+2B<S$.
+\end{enumerate}
+This includes all interior vertices, irrespective of any portal shortcut. The cut is feasible with the stated number of components.
+
+\paragraph{Parameter bound.} Compress each protected bundle to an abstract edge. For the core skeleton, begin with a bag containing all cover-gadget junctions and portals of their first $p$ segments, at most $p(2p+1)$ vertices. For the $j$th independent vertex, use a bag with the two adjacent junctions and corresponding portal (if any) in each cover spine, and all junctions and portals of that independent-side spine. Its size is at most $5p+1$. Process the independent vertices in their fixed order. Every compressed core edge has both endpoints together in one of these bags. Junctions in successive segments occur in consecutive bags, and portals belong to one bag; all other occurrences are contiguous. In the merged variant include the common independent root in every bag, increasing size by at most one.
+
+To include compressed tail edges, insert copies of a bag containing their attachment root with the new tip adjoined. To expand any compressed edge, choose a bag containing both endpoints and insert copies with the consecutive internal vertices of each path adjoined, in order, returning to the base bag between parallel paths. At most two internal vertices are added at once and all appearances remain contiguous. Thus the actual graph has pathwidth $O(p^2)$ in each version, with $d\le p+1$ in the merged one. All lengths and the number of paths are polynomial in the unary input size (after the trivial threshold test). This is the required FPT reduction from Minimum Maximum Outdegree parameterized by vertex cover, establishing the source's two claimed hardness classifications.
+\end{proof}
+
+\section{Sharp distance inflation under edge deletion}
+The proof of \cite[Lemma 6.1, v5]{gaikwad} also needs repair. Connectivity of two vertices after deletion does not ensure that a deleted edge along their earlier shortest path has connected endpoints afterward. Moreover, a shortest detour in the surviving graph may have chords in the original graph that were deleted. We prove a stronger form of the stated inequality.
+
+\begin{theorem}\label{thm:distance}
+Let every induced cycle of a finite simple graph $G$ have length at most $t-1$, where $t\ge4$. Let $F\subseteq E(G)$ and let $u,v$ be connected in $R=G-F$. Writing $c(H)$ for the number of connected components of a graph $H$, we have
+\[
+ \operatorname{dist}_{R}(u,v)-\operatorname{dist}_{G}(u,v)
+ \le (t-3)\bigl(|F|-c(R)+c(G)\bigr).
+\]
+The bound is sharp for every $t\ge4$ and prescribed nonnegative $\ell,b$ with $|F|=\ell+b$, $c(R)-c(G)=b$.
+\end{theorem}
+\begin{proof}
+First contract each component of $R$ in $G$ to a quotient vertex. Restore edges of $F$ corresponding to a spanning forest of the quotient, namely $b=c(R)-c(G)$ edges. Each addition joins two previously separate components, and cannot change distances within either component, since a path cannot leave and return across a bridge. In particular the distance from $u$ to $v$ is unchanged.
+
+Every remaining missing edge now has connected endpoints in the current graph $Q$. Pick a missing edge $xy$ of minimum current endpoint distance $\operatorname{dist}_Q(x,y)$, and a current shortest path $P$ between them. The cycle $P+xy$ in $G$ is induced: a chord cannot be in $Q$ by shortestness of $P$; a missing chord would have strictly smaller current endpoint distance via a proper subpath of $P$, contradicting the choice of $xy$. Consequently $|E(P)|\le t-2$. Restore $xy$. A shortest path using this edge can instead follow $P$, increasing its length by at most $t-3$. Thus this restoration decreases any connected pair distance by at most $t-3$. Iterate until all remaining edges are restored, and sum the $|F|-b$ bounds. The resulting graph is $G$, giving the inequality.
+
+For sharpness, chain $\ell$ cycles of length $t-1$ along cut vertices, each with distinct adjacent entry and exit vertices. Take $u,v$ at the first entry and last exit. Delete each direct entry-to-exit edge. Their distance changes from $\ell$ to $\ell(t-2)$, with no disconnection. Attach $b$ additional private leaves at $u$ and delete their incident edges. The component count increases by $b$, the distance change is still $\ell(t-3)$, and all induced cycles have length at most $t-1$. For $\ell=0$ instead use one retained $u$--$v$ edge and the deleted leaves.
+\end{proof}
+
+In particular the bicriteria algorithm of \cite[Theorem 6.2]{gaikwad} holds with its original guarantee. For $s\le k(t-3)/\varepsilon$ use the known algorithm parameterized by $s+k$. Otherwise form the undirected Edge Multicut instance whose terminal pairs are all vertices at original distance greater than $s$. A feasible exact cluster deletion set must separate those pairs. The FPT multicut algorithm \cite{bdt} either certifies infeasibility, which is sound for the original problem, or returns at most $k$ deleted edges $F$. Every pair connected in the resulting graph has original distance at most $s$, so Theorem \ref{thm:distance} gives diameter at most
+\[
+ s+(t-3)(|F|-c(G-F)+c(G))\le s+k(t-3)\le(1+\varepsilon)s.
+\]
+This is the original bicriteria scheme with a corrected distance argument and a sharp stronger additive bound. The exact complexity with respect to the deletion budget alone is not settled here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{gaikwad} A. Gaikwad, \emph{On the Parameterized Complexity of $s$-Club Cluster Edge Deletion}, arXiv:2510.07065v5 (August 30, 2026); Journal of Computer and System Sciences 161 (2026), 103820. \url{https://arxiv.org/abs/2510.07065v5}
+\bibitem{bcw} H. L. Bodlaender, G. Cornelissen, M. van der Wegen, \emph{Problems hard for treewidth but easy for stable gonality}, arXiv:2202.06838 (2022). \url{https://arxiv.org/abs/2202.06838}
+\bibitem{bdt} N. Bousquet, J. Daligault, S. Thomassé, Multicut is FPT, SIAM Journal on Computing 47 (2018), 166--207.
+\end{thebibliography}
+\end{document}
