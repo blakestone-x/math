@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An additive approximation scheme for rational cost-constrained finite-output Gelfand--Pinsker optimization}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a rational finite Gelfand--Pinsker channel with a fixed number of output symbols and expected-cost coordinates, we give a deterministic additive approximation algorithm for any rational affine constraints on expected costs. It determines feasibility exactly and returns a rational admissible conditional strategy law and an additive-$\varepsilon$ estimate of the single-letter optimum in time polynomial in the input bit length and $1/\varepsilon$. The proof uses the polynomial-size strategy catalogue from our preceding note, the classical concave decoder variational objective, and exact rational convex quadratic projection. An active-coordinate smoothing argument and a uniform determinant estimate prevent dependence on inverse tiny conditional probabilities or exponential iteration bit growth.
+\end{abstract}
+
+\section{Statement and prior}
+Let $\mathcal S,\mathcal X,\mathcal Y$ be nonempty finite alphabets, $q=|\mathcal Y|$, $\mu$ a rational probability law on $\mathcal S$, and $W(y|x,s)$ a rational channel. Fix $k$ rational cost functions $c_j(x,s)$ for $j=1,\ldots,k$ and impose a finite list of rational affine equalities and non-strict inequalities on their expected vector. All data are presented explicitly. Define $C$ to be the supremum of $I(V;Y)-I(V;S)$ over finite auxiliaries and admissible encoders with these constraints.
+
+Spivak--Permuter \cite{SP} prove the binary-output no-cost extreme-strategy reduction (Theorem 1 and Corollary 1) and ask in Section V about sufficient strategies for larger outputs. Dupuis--Yu--Willems \cite{DYW} give the full exponential strategy alphabet and joint decoder variational program. Our preceding companion \cite{Base} constructs a polynomial-size sufficient common-normal catalogue for fixed $q,k$, preserves expected costs, and gives polynomial-size constrained concave optimization together with a no-cost bit-time approximation result. The present note establishes the constrained bit-time result, using classical exact convex quadratic programming \cite{KTK}. No new operational coding theorem is claimed.
+
+\begin{theorem}\label{main}
+For fixed $q,k$, given the rational input above and rational $0<\varepsilon\le1$, a deterministic algorithm in time polynomial in the input bit length and $1/\varepsilon$ either reports infeasibility exactly, or outputs a rational admissible conditional strategy law with objective at least $C-\varepsilon$ and a rational estimate $\widehat C$ with $|\widehat C-C|\le\varepsilon$. All affine cost constraints are satisfied exactly, including equalities. The statement also covers lower-dimensional feasible cost sets and zero-probability states.
+\end{theorem}
+
+\section{Finite catalogue and feasible positive witness}
+By \cite{Base}, construct a rational polynomial-size catalogue $f_t:\mathcal S\to\mathcal X$, $t=1,\ldots,K$, for the output and cost features. It preserves exact feasibility and the optimum. Its size and construction time are polynomial for fixed $q,k$; concretely, common-normal chambers in dimension $q-1+k$ bound the number by a fixed-degree polynomial in the number of within-state feature comparisons. When that dimension or the number of comparisons is zero, the catalogue is a singleton. Put $W_t(y|s)=W(y|f_t(s),s)$.
+
+The admissible conditional laws $Q_{st}=Q(t|s)$ form a rational compact polytope $P$ given by the row simplex constraints and the stipulated affine constraints on
+\[
+ \mathbb E c_j=\sum_{s,t}\mu_s Q_{st}c_j(f_t(s),s).
+\]
+Exact rational linear programming determines feasibility. Assume henceforth $P$ is nonempty. Maximize each coordinate $Q_i$ on $P$ by exact rational LP. Remove coordinates whose maximum is zero, and for each remaining coordinate choose a maximizing witness $Q^{(i)}\in P$. Their average $Q^0$ lies in $P$ and is strictly positive in every retained coordinate. Denote these coordinates active. Their number is polynomial; rational LP returns polynomial-bit witnesses, and a common-denominator product bounds the bit length of their average polynomially. Let $B\ge1$ bound the denominator bit lengths of positive entries of $Q^0$, so $Q_i^0\ge2^{-B}$ on active coordinates. Each state has some active coordinate because its row sums to one. Inactive entries remain identically zero. This construction requires no strict inequality feasibility for the original affine constraints.
+
+\section{Positive smoothing with exact costs}
+For decoder simplex rows $R_{ty}=R(t|y)$, use the established objective
+\[
+ J(Q,R)=\sum_{s,t,y}\mu_s Q_{st}W_t(y|s)
+       \log_2\frac{R_{ty}}{Q_{st}} .
+\]
+Zero-weight terms are zero; a positive-weight term with zero decoder probability is $-\infty$. Joint concavity follows from the relative-entropy perspective. Maximizing over $R$ gives $I(T;Y)-I(T;S)$, attained by the posterior on positive-mass output states (arbitrary decoder on the others). Thus the maximum over $P$ and decoder rows equals $C$. The finite-alphabet information objective is continuous on compact $P$, so a maximizing pair exists.
+
+Let $R^0$ be uniform in every output row. Then
+\[
+ J(Q^0,R^0)=-\log_2 K+\sum_s\mu_s H(Q^0(\cdot|s))\ge-\log_2K,
+ \qquad C\le \log_2q .
+\]
+Take rational $\delta=\varepsilon/[8(1+q+K)]$. Restrict to
+\[
+ P_\delta=P\cap\{Q_i\ge\delta Q_i^0\text{ for all active }i\},
+ \qquad
+ \mathcal R_\delta=\{R\text{ decoder simplex rows}:R_{ty}\ge\delta/K\}.
+\]
+The compact rational product polytope $E=P_\delta\times\mathcal R_\delta$ is nonempty. Mixing a maximizing pair with $(Q^0,R^0)$ at fraction $\delta$ stays in $E$ and loses at most
+$\delta(\log_2q+\log_2K)\le\varepsilon/8$ by concavity. Thus writing $C_\delta=\max_E J$,
+\[
+ C-\varepsilon/8\le C_\delta\le C.
+\]
+Every element of $E$ satisfies the original cost constraints exactly.
+
+\section{Polynomial gradient bounds}
+Write $B_\delta$ for a positive integer bounding the denominator bit length of $\delta$, so $\delta\ge2^{-B_\delta}$. Differentiation in active coordinates on the positive orthant gives
+\[
+ \frac{\partial J}{\partial Q_{st}}=
+ \mu_s\left[\sum_y W_t(y|s)\log_2 R_{ty}-\log_2 Q_{st}
+                    -\frac1{\ln2}\right],
+ \quad
+ \frac{\partial J}{\partial R_{ty}}=
+ \frac{\sum_s\mu_sQ_{st}W_t(y|s)}{R_{ty}\ln2}.
+\]
+Only active $Q$ coordinates occur in the first formula. On $E$ their absolute partial derivatives are at most $B+2B_\delta+K+2$: indeed $Q_i\ge\delta2^{-B}$ and $R_{ty}\ge\delta/K$. The absolute decoder partial derivatives are at most $2K/\delta$. In particular there is no inverse dependence on the smallest positive feasible $Q_i$.
+
+Set $L=|\mathcal S|K+qK$ and take rational bounds
+\[
+ G=L\max(1,B+2B_\delta+K+2,2K/\delta),\qquad
+ \overline D=2(|\mathcal S|+q).
+\]
+Then $\|\nabla J\|\le G$ and the Euclidean diameter of $E$ is at most $\overline D$ because the squared distance between two vectors in one simplex is at most two. Both bounds are polynomial in the encoded input length and $1/\varepsilon$.
+
+\section{Projected approximate ascent}
+Start at $z_0=(Q^0,R^0)\in E$. Set
+\[
+ \eta=\frac{\varepsilon}{16G^2},\qquad
+ e=\frac{\varepsilon}{16(\overline D+1)},\qquad
+ N=\left\lceil\frac{16\overline D^2}{\eta\varepsilon}\right\rceil .
+\]
+At step $j$ compute a dyadic vector $h_j$ with $\|h_j-\nabla J(z_j)\|\le e$. Use a fixed common dyadic precision for all steps, chosen so that each coordinate error is at most $e/L$, with internal approximation error small enough to permit final rounding. Then $\|h_j\|\le2G$. Define $z_{j+1}$ to be the exact Euclidean projection of $z_j+\eta h_j$ onto $E$. This is a rational strictly convex quadratic program of the type solved in polynomial bit time by Kozlov--Tarasov--Khachiyan \cite{KTK}; equalities are pairs of inequalities. Nonemptiness and compactness give a unique minimizer, even without full dimension.
+
+For a maximizer $z^*$ of $J$ on $E$, concavity and projection nonexpansion imply
+\[
+ J(z^*)-J(z_j)
+ \le \frac{\|z_j-z^*\|^2-\|z_{j+1}-z^*\|^2}{2\eta}
+      +\frac{\eta(2G)^2}{2}+\overline D e.
+\]
+Let $\bar z=N^{-1}\sum_{j=0}^{N-1}z_j$. It belongs exactly to $E$. Average the inequality and use concavity to obtain
+\[
+ C_\delta-J(\bar z)\le
+ \frac{\overline D^2}{2\eta N}+\frac{\eta(2G)^2}{2}
+ +\overline D e<\varepsilon/4 .
+\]
+Hence $J(\bar z)\ge C-3\varepsilon/8$. Return the $Q$ part of $\bar z$, since maximizing over its decoder only improves its information objective, and a rational estimate of $J(\bar z)$ with evaluation error at most $\varepsilon/8$. The latter is within $\varepsilon/2$ of $C$. We next verify that these operations really have polynomial bit complexity.
+
+\section{Control of exact arithmetic and transcendental approximation}
+\paragraph{Logarithms.}
+For positive rational $x$ of finite bit length, compute the exact integer $m$ such that $x=2^m r$ and $1\le r<2$ by binary comparisons. Then
+\[
+ \ln r=2\sum_{\ell\ge0}
+ \frac{((r-1)/(r+1))^{2\ell+1}}{2\ell+1},\qquad
+ 0\le(r-1)/(r+1)<1/3 .
+\]
+The same series at $r=2$ gives $\ln2$ with ratio $1/3$. The geometric tail gives polynomial bit time for the requisite precision; $m$ is bounded in magnitude by the rational input bit length. Thus $\log_2 x=m+\ln r/\ln2$ can be approximated to the needed precision even for exponentially small positive $x$. The partials above use rational arithmetic, logarithms and division by $\ln2$ bounded away from zero; the other division, by $R_{ty}$, has reciprocal at most $K/\delta$. Finite weighted sums and sufficiently fine internal precision permit the stated dyadic gradient rounding and final value evaluation.
+
+\paragraph{No exponential bit growth from projections.}
+The input bit complexity of each exact quadratic program cannot simply be assumed polynomial because its right-hand side includes the preceding iterate. We prove this explicitly. Clear denominators row by row in a fixed description of $E$ by affine inequalities and equalities, obtaining integer coefficients and right sides of bit length bounded by a polynomial $B_E$ in the original data and $\delta,Q^0$. This system is fixed throughout.
+
+For a projected point $z_{j+1}$ let $F_j$ be its minimal containing face. The equalities and tight inequalities there describe the affine hull of $F_j$. Choose a maximal independent subset, written $C_jz=b_j$, with integer rows from the fixed system. Since the projection is in the relative interior of $F_j$, small two-sided tangent variations show that $w_j-z_{j+1}$ is orthogonal to this affine tangent space, where $w_j=z_j+\eta h_j$. Hence the affine projection formula is exact:
+\[
+ z_{j+1}=w_j-C_j^{\mathsf T}(C_jC_j^{\mathsf T})^{-1}
+                    (C_jw_j-b_j).
+\]
+For an empty system the right side is $w_j$. Otherwise the Gram matrix is positive definite and integer. Hadamard's determinant bound gives a uniform polynomial bit bound on $\det(C_jC_j^{\mathsf T})$, namely $O(L(B_E+\log L))$, independent of the iterate and chosen face. If $w_j$ has common denominator $D_j$, the formula supplies a common denominator for the output dividing $D_j\det(C_jC_j^{\mathsf T})$. The rational fixed step and fixed dyadic gradient grid also multiply the preceding denominator by at most a fixed polynomial-bit factor when forming $w_j$.
+
+Consequently the common-denominator bit length grows by at most a polynomial amount per step, not by a multiplicative factor in its previous bit length. Coordinates of each projected point are in $[0,1]$, so their numerator bits satisfy the same bound. Preprojection points also have polynomial-bit numerators. Reduced fractions and their least common denominator obey this bound. Since $N$ is polynomial in the input bit length and $1/\varepsilon$, all projections have polynomial-bit input and outputs. The last average has polynomial-bit common denominator by the product bound over polynomially many iterates.
+
+The exact quadratic-programming theorem now applies at every step with polynomial input length. Together with catalogue enumeration, LP feasibility and witnesses, rational operations, logarithm approximation and the polynomial iteration bound, this proves Theorem \ref{main}.
+
+\section{Scope and verification}
+The result is an additive fully polynomial approximation scheme in the stated fixed-$q,k$ regime, not a relative approximation (the constrained optimum can be zero or negative), not polynomial in $\log(1/\varepsilon)$, and not exact transcendental optimization. It treats affine constraints on expected costs, not arbitrary nonlinear or pathwise constraints. It does not give a coding algorithm or a minimum active auxiliary-support theorem.
+
+Two independent analytic reconstructions checked the smoothing on arbitrary feasible faces, gradient and projection inequality, exact rational projection theorem and additive denominator-bit bound. No numerical optimizer experiment or external referee acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{SP} E. Spivak and H. H. Permuter, \emph{Binary-Output Gelfand--Pinsker Channels: Extreme Strategies and Induced Degradation}, \href{https://arxiv.org/abs/2612.46112v1}{arXiv:2612.46112v1} (2026), Theorem 1, Corollary 1 and Section V.
+\bibitem{DYW} F. Dupuis, W. Yu and F. M. J. Willems, ISIT 2004, Theorem 1 and equations (2)--(4), \url{https://www.comm.toronto.edu/~weiyu/absummary_2.pdf}.
+\bibitem{Base} Stone Mathematical Research, \emph{Polynomial strategy catalogues for finite-output Gelfand--Pinsker channels}, \href{https://github.com/blakestone-x/math/tree/ce618d15ef70468ff0c80aec980e80e3da6b078e/Information-Theory/Kelvin-SpivakPermuter-Polynomial-Gelfand-Pinsker-Strategy-Catalogue-20261230}{immutable preceding note}, December 30, 2026.
+\bibitem{KTK} M. K. Kozlov, S. P. Tarasov and L. G. Khachiyan, \emph{The polynomial solvability of convex quadratic programming}, Zh. Vychisl. Mat. Mat. Fiz. 20 (1980), 1319--1323; USSR Comput. Math. Math. Phys. 20 (1980), 223--228. \href{https://www.mathnet.ru/eng/zvmmf5189}{Original full text}; \href{https://doi.org/10.1016/0041-5553(80)90098-1}{DOI}.
+\end{thebibliography}
+\end{document}

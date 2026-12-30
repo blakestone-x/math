@@ -10,3 +10,5 @@ Scope: not a minimum active auxiliary-support theorem, not an induced-degradatio
 
 
 [Compiled proof](paper.pdf) · [LaTeX](paper.tex) · [Verification](VERIFICATION.md) · [Exact checker](independent-checker.py).
+
+[Cost-constrained additive FPTAS companion](Rational-Cost-Constrained-Additive-FPTAS/README.md): extends polynomial bit-time approximation to affine expected-cost constraints while preserving exact rational feasibility.

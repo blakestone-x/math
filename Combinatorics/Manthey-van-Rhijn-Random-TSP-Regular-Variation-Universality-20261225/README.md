@@ -9,3 +9,5 @@ Extends uniform-weight theorem to every nonnegative iid lower-tail regular varia
 - [Director audit](director-audit.md)
 - [Independent audit](independent-audit.md)
 - [Checksums](SHA256SUMS)
+
+[Conditional empirical LDP and unique all-index equilibrium companion](Kelvin-Conditional-Empirical-LDP-Unique-Equilibrium/README.md): a distinct conditional-law and large-index theorem, preserving the prior regular-variation expectation formula.
