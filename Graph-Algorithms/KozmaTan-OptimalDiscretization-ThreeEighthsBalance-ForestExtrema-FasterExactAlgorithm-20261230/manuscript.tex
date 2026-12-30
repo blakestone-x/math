@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ent}{\mathcal H}
+\title{A Three-Eighths Balance Bound for Optimal Discretization}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kozma and Tan (IPEC 2026) showed that red-blue optimal discretization in general position has an optimum in which the smaller orientation of separators has at most $0.4n$ lines. Their paper asks whether this bound can be improved, suggesting $n/3$. We improve the upper bound to $(3n-2)/8$ and obtain a corresponding bound for aligned coordinates. The main observation is that selecting one neighboring-cell witness per grid boundary gives a forest whose leaves are unique coordinate extrema. Combined with simultaneous exchanges on the larger orientation, this yields exact algorithms running in $O^*(1.93783^n)$ in general position and $O^*(1.94531^n)$ in general, improving the published $O(1.9602^n)$ bound.
+\end{abstract}
+
+Let $R$ and $B$ be disjoint finite sets of planar points, with $n=|R|+|B|\ge1$. The optimal discretization problem asks for a minimum-total-cardinality family of horizontal and vertical lines, not through any input point, such that every cell of their arrangement is monochromatic or empty. The paper of Kozma and Tan \cite{KT} proves a balance bound of $0.4n$ on the smaller orientation of an optimal solution when no two points share an $x$- or $y$-coordinate (Lemma 4). They give an infinite family requiring $0.3n$ lines in each orientation of every optimum (Lemma 6), and in their conclusion ask whether the upper bound can be improved toward $n/3$. Their algorithm guesses the smaller orientation and optimizes the other by interval stabbing. We obtain a tighter balance bound and therefore a faster exact algorithm, including for aligned coordinates.
+
+\begin{theorem}\label{thm}
+Define $d_x=n-|\{x(p):p\in R\cup B\}|$ and $d_y=n-|\{y(p):p\in R\cup B\}|$. Among optimal solutions, choose one minimizing the smaller of the two orientation cardinalities. Name the cardinalities $h$ (horizontal) and $v$ (vertical), swapping axes and $d_x,d_y$ if necessary so that $h\le v$. Then
+\begin{equation}\label{main}
+ 11h+5v\le 6n+3d_x+d_y-4.
+\end{equation}
+In particular, when the points are in general position, $h\le \lfloor(3n-2)/8\rfloor$. Exact optimal discretization can be solved in $O^*(1.93783^n)$ time in general position and $O^*(1.94531^n)$ time for arbitrary coordinate alignments, where $O^*$ suppresses factors polynomial in the input length.
+\end{theorem}
+
+\begin{proof}
+Fix the chosen solution. Index its cells by row in $\{0,\ldots,h\}$ and column in $\{0,\ldots,v\}$. Every occupied cell has a color and a positive multiplicity of input points. Call a cell \emph{heavy} if it contains at least two points. Write $C$ for the number of occupied cells,
+\[
+ e=n-C,\qquad t=C-h-v.
+\]
+There are at most $e$ heavy cells.
+
+A colorful pair consists of one red and one blue point. A selected line \emph{uniquely separates} a pair if it is the only selected line separating it. Every selected line uniquely separates at least one colorful pair, by minimality. For a horizontal line, these pairs are exactly those whose points lie in two opposite-colored occupied cells in the same column and in the two immediately adjacent rows. The vertical case is symmetric. We call these pairs of cells \emph{colorful grid adjacencies}; each contributes the product of the two cell multiplicities as the number of uniquely separated pairs.
+
+Select exactly one colorful grid adjacency per selected boundary, choosing one incident to a heavy cell if possible. Let $A$ be the graph of these unit-grid edges on all $C$ occupied cells. Any cycle in $A$ crosses some axis-coordinate boundary and must cross that same boundary again in order to return to its starting side. But exactly one edge of $A$ crosses each boundary. Thus $A$ is a forest with $t=C-h-v\ge1$ components. Also every row and every column is occupied: each selected line has a witness in the two adjacent rows or columns, and an orientation with zero lines has its sole row or column occupied since $n\ge1$.
+
+\paragraph{The strip bound.}
+Call a line \emph{simple} if it uniquely separates exactly one colorful pair, and \emph{complex} otherwise. A simple horizontal line is \emph{pinned} if its unique pair has equal $x$-coordinates, and movable otherwise. A movable simple horizontal line can be replaced by a vertical line separating that unique pair, preserving feasibility and total cardinality while reducing the smaller orientation count. This contradicts the extremal choice. Thus all simple horizontal lines are pinned.
+
+There are at most $d_x$ pinned simple horizontal lines. In each $x$-coordinate fiber of $m$ points, the unique pair of every such line must be consecutive in the order of their $y$-coordinates. An intervening point would belong to one of the two monochromatic cells containing the endpoints and yield another colorful pair uniquely separated by the same line. Distinct pinned lines cannot have the same unique pair. Summing $m-1$ over fibers gives $d_x$. Similarly there are at most $d_y$ pinned simple vertical lines (defined using equal $y$-coordinates).
+
+Let $F_h$ count the colorful grid adjacencies across horizontal boundaries. A complex horizontal line has either at least two such adjacencies, or a single adjacency touching a heavy cell. Charge the former one of its surplus adjacencies beyond the first; charge the latter a heavy incidence. Each heavy cell has at most two incidences across horizontal boundaries. Since each of the $v+1$ columns is occupied, $F_h\le C-v-1$: in a column with $c$ occupied cells there are at most $c-1$ unit-grid adjacencies. This gives
+\begin{equation}\label{strip}
+ h-d_x\le 2e+F_h-h\le 2e+t-1.
+\end{equation}
+This is a strip-accounting inequality of the kind used in \cite{KT}.
+
+\paragraph{Simultaneous exchanges on the larger orientation.}
+Let $s$ be the number of movable simple vertical lines. Select a subset $S$ consisting of the larger of the two parity classes of their positions in the full ordered vertical list, so $|S|\ge\lceil s/2\rceil$ and no two selected positions are consecutive. Remove the lines in $S$ simultaneously; for each removed line add a horizontal separator between the distinct $y$-coordinates of its unique pair.
+
+To check feasibility, a formerly separated colorful pair that loses all its separators must have had no horizontal separator and all of its vertical separators in $S$. The separating vertical lines of a pair form an interval of consecutive positions in the original list, so there can only have been one, since $S$ contains no consecutive positions. This is precisely a unique pair of a removed line, and it receives a new separator. If added lines coincide, the total only improves; by optimality the total must in fact remain unchanged. If $|S|>v-h$, the new vertical count is strictly smaller than $h$, contradicting the extremal choice. Therefore $s\le2(v-h)$. Including the at most $d_y$ pinned simple vertical lines, there are at least $2h-v-d_y$ complex vertical lines. With $M$ the total number of complex lines, we obtain
+\begin{equation}\label{complexlower}
+ M\ge 3h-v-d_x-d_y.
+\end{equation}
+
+\paragraph{Unique extrema in the grid forest.}
+Each nontrivial component $T$ of $A$ has at most four leaves. Indeed, for a leaf $u$ with neighbor $w$, the edge $wu$ crosses a coordinate boundary exactly once in $A$. Every other vertex of $T$ lies on the side of $w$: otherwise the path in $T-u$ from $w$ to that vertex would cross the same boundary. Thus $u$ is the unique extreme vertex of $T$ in the directed coordinate direction $w\to u$, for example its unique rightmost vertex if that edge points east. There are only four such directions, each permitting at most one leaf.
+
+The tree identity $\sum_{\deg(w)\ge3}(\deg(w)-2)=\#\text{leaves}-2$ now bounds the sum of positive degree excesses above two by two per nontrivial component and zero in a singleton. In particular the sum of the degrees of the heavy cells in $A$ is at most $2e+2t$. Every complex line with a heavy colorful grid adjacency has a selected edge touching a heavy cell by construction, and hence the number of these lines is at most $2e+2t$.
+
+Each remaining complex line has at least two colorful grid adjacencies, all between light cells, so charge an unselected adjacency across that same boundary. The charges are distinct. Counting adjacencies by rows and columns as before, the number of all occupied unit-grid adjacencies, regardless of color, is at most
+\[
+ (C-v-1)+(C-h-1)=2C-h-v-2.
+\]
+Subtract the $h+v$ selected edges: at most $2t-2$ unselected adjacencies exist. We conclude
+\begin{equation}\label{complexupper}
+ M\le 2e+4t-2.
+\end{equation}
+
+Adding twice \eqref{strip} to the combination of \eqref{complexlower} and \eqref{complexupper} gives
+\[
+ 5h-v-3d_x-d_y+4\le6(e+t)=6(n-h-v).
+\]
+This rearranges to \eqref{main}. In particular $16h\le6n+3d_x+d_y-4$, since $v\ge h$.
+
+\paragraph{Algorithms.}
+As in \cite{KT}, once the horizontal lines are guessed, each colorful pair not yet separated imposes an interval of possible vertical gaps, namely those strictly between its two $x$-coordinates. An empty interval makes the guess infeasible. Otherwise greedy stabbing of the intervals in increasing order of right endpoint (choose that endpoint whenever the interval is still unhit) yields the smallest feasible set of vertical gaps. The method is symmetric in the axes and reconstructs the optimal separators. Only gaps between distinct coordinates need be enumerated.
+
+In general position, enumerate subsets of at most $3n/8$ gaps in each orientation and optimize the other. Since the chosen global optimum satisfies the bound, this finds a global optimum. The standard binary entropy bound on binomial sums gives time $O^*(2^{n\ent(3/8)})$, where $\ent(p)=-p\log_2p-(1-p)\log_2(1-p)$, and $2^{\ent(3/8)}<1.93783$.
+
+For arbitrary coordinates, if $\max(d_x,d_y)\ge n/25$, enumerate all gaps in the orientation with the fewer distinct coordinates. There are at most $2^{24n/25}$ subsets. Otherwise, enumerate each orientation up to the bound it would have as the smaller side of the chosen optimum. For horizontal enumeration, at most $n-d_y$ gaps are available and the bound is $(6n+3d_x+d_y)/16$. Setting $\alpha=d_x/n$ and $\beta=d_y/n$, the exponent is at most
+\[
+ f(\alpha,\beta)=(1-\beta)\ent(p),\qquad
+ p=\frac{6+3\alpha+\beta}{16(1-\beta)}.
+\]
+In the range $0\le\alpha,\beta\le1/25$ we have $3/8\le p<1/2$. Thus $f$ increases with $\alpha$, and decreases with $\beta$, because
+\[
+ \frac{\partial f}{\partial\beta}
+ =\log_2(1-p)+\frac1{16}\log_2\frac{1-p}{p}<0.
+\]
+(The latter expression decreases in $p$ and is negative at $3/8$.) Hence $f\le f(1/25,0)=\ent(153/400)<24/25$. The vertical enumeration satisfies the same bound. The resulting time bound is $O^*(2^{24n/25})$, which is $O^*(1.94531^n)$. These comparisons can be verified entirely with integers, respectively by
+\begin{align*}
+ 8^8\cdot100000^8&<193783^8\cdot3^3\cdot5^5,\\
+ 400^{400}&<2^{384}\cdot153^{153}\cdot247^{247},\\
+ 2^{24}\cdot100000^{25}&<194531^{25}.
+\end{align*}
+The algorithms operate on the two coordinate weak orders and return gap positions. For rational input coordinates, a rational midpoint in each selected gap has polynomial bit length.
+\end{proof}
+
+The three-eighths bound narrows the source's gap between $0.3$ and $0.4$, and improves the exact exponential-time bound. Whether $n/3$ is an upper bound in general position remains open here.
+
+\begin{thebibliography}{9}
+\bibitem{KT}
+L. Kozma and J. Tan, Exact algorithms for optimal discretization, in \emph{21st International Symposium on Parameterized and Exact Computation (IPEC 2026)}, LIPIcs 398, 8:1--8:14. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.8}{doi:10.4230/LIPIcs.IPEC.2026.8}. \href{https://arxiv.org/abs/2608.25197}{arXiv:2608.25197}, Lemmas 4, 6, 7 and conclusion.
+\end{thebibliography}
+\end{document}
