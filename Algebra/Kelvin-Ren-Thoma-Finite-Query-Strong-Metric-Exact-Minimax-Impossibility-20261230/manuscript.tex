@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Om}{\Omega}
+\title{Exact finite-query impossibility for Thoma dust and strong parameter losses}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ren proves sharp finite-query Wasserstein recovery on the Thoma simplex from cycle values or entropy-curve samples. We show that several stronger parameter losses exhibit a qualitatively different behavior: their deterministic minimax errors remain maximal for every finite budget, even with exact responses and arbitrary adaptive queries. Specifically, the minimax absolute dust error is $1/2$, the ordered row/column $\ell^1$ error is $1$, and the dust-inclusive $\ell^1$ error is $2$. The lower bounds already hold on finite row-only spectra, via exact history collisions that hide an almost unit mass in arbitrarily many small rows. We prove the same conclusion even when cycle and entropy queries are interleaved, using a uniform Pfaffian zero bound. No randomized-query assertion is made.
+\end{abstract}
+
+\section{Observation model and theorem}
+The Thoma simplex $\Om$ consists of pairs $\omega=(a,b)$ of nonincreasing nonnegative sequences satisfying $\sum_i(a_i+b_i)\le1$. Its dust is
+\[
+ \gamma_\omega=1-\sum_i(a_i+b_i).
+\]
+The associated measure is $\mu_\omega=\gamma_\omega\delta_0+
+\sum_i a_i\delta_{a_i}+\sum_i b_i\delta_{-b_i}$, omitting zero terms. The cycle value for $k\ge2$ is
+\[
+ \chi_\omega(k)=\sum_i a_i^k+(-1)^{k-1}\sum_i b_i^k .
+\]
+We also use the entropy curve of \cite{Ren}. For $v\in[0,1]$ put
+\[
+ \phi_0(v)=-v\log v,\qquad
+ \phi_\sigma(v)=\phi_0(v)+\sigma(1+\sigma v)\log(1+\sigma v)
+ \quad(\sigma=\pm1),
+\]
+with $0\log0=0$. List the positive row and column masses $u_i$ with signs $\sigma_i=+1,-1$, respectively, and the dust with sign zero. The curve is
+\[
+ F_\omega(t)=
+ \max_{\substack{0\le y_i\le u_i\\ \sum_i y_i=t}}
+ \sum_i\big(\phi_{\sigma_i}(y_i)+\phi_{\sigma_i}(u_i-y_i)
+                     -\phi_{\sigma_i}(u_i)\big),\qquad 0\le t\le1.
+\]
+It satisfies $F_\omega(0)=F_\omega(1)=0$ and $F_\omega(t)=F_\omega(1-t)$.
+
+Ren \cite[Theorem 1.5]{Ren} establishes sharp recovery in $W_1(\mu,\mu')$, and explicitly notes that the dust is not continuous in the corresponding weak topology. He also gives finite-position recovery thresholds. The present question concerns exact finite adaptive data in stronger losses, for which discontinuity alone does not prove the sharp impossibility. The generalized Vandermonde and entropy Jacobians, dual parametrization, and adaptive history freezing used here follow earlier methods, particularly \cite[Lemmas 3.1--3.3, 4.3 and Section~4.3]{Ren}.
+
+Define the two parameter distances
+\[
+ d_1(\omega,\omega')=\sum_i |a_i-a_i'|+\sum_i|b_i-b_i'|,
+ \qquad d_1^+(\omega,\omega')=d_1(\omega,\omega')+
+                    |\gamma_\omega-\gamma_{\omega'}|.
+\]
+A deterministic procedure may request at most $N$ scalar observations, each either a cycle value $\chi_\omega(k)$ at an integer $k\ge2$, or an entropy value $F_\omega(t)$ at $t\in[0,1]$. Subsequent requests may depend arbitrarily on preceding responses, and the procedure can stop early. Responses may be exact, or subject to adversarial errors bounded in magnitude by $\delta\ge0$. For the parameter losses the estimator takes values in $\Om$; for dust loss it reports a scalar.
+
+\begin{theorem}\label{main}
+For every finite budget $N\ge0$ and every $\delta\ge0$, the deterministic minimax worst-case losses for estimating dust, row/column sequences, and dust-inclusive sequences are respectively
+\[
+ \boxed{\frac12,\qquad 1,\qquad 2.}
+\]
+This holds separately for cycle-only queries and entropy-only queries, and also for arbitrary interleaving of these two kinds of query.
+
+For each of the separate pure models, the lower bounds already hold on finite row-only inputs with at most $N+1$ distinct positive sizes, with unrestricted multiplicities. For the mixed model the same holds with a larger finite bound depending only on $N$.
+\end{theorem}
+
+The theorem allows arbitrary discontinuous deterministic adaptive rules. It is not a statement about randomized rules, full-curve observations, or query functions other than the two scalar kinds specified.
+
+\section{Hiding a nearly unit mass on an exact history}
+We first describe the mechanism and then establish its required Jacobian rank in each model. Fix $\epsilon\in(0,1/4)$ and put $R=1-2\epsilon$. Choose a finite baseline row-only spectrum $\omega_0$ consisting of $K$ distinct positive rows $u_1>\cdots>u_K>0$ with total $A_0<\epsilon$ and dust $1-A_0$. The value of $K$ depends only on the query budget and type; for each pure model take $K=N$ when $N>0$.
+
+Run an arbitrary deterministic procedure on the exact observations of $\omega_0$ until it stops. Freeze this actual list of queries. Discard repeated cycle lengths, fold entropy queries to $[0,1/2]$, and discard repetitions and zero entropy queries. Let $r\le N$ be the number remaining. Suppose the Jacobian of this observation list with respect to the $K$ baseline row variables has full row rank. Select $r$ row variables giving an invertible square minor, keeping the other rows fixed (if $r=0$, no adjustment is necessary).
+
+Add $M$ rows of the same size $h=R/M$, with fixed total mass $R$. The observation map with these additional rows admits a smooth extension in $h$ near zero, as detailed below, and at $h=0$ equals the baseline observation map. The implicit function theorem therefore supplies adjusted baseline rows $x(h)$ tending to their original values and making every frozen observation exactly equal to its baseline value, for sufficiently small $h=R/M$. For large $M$, the rows remain positive, in their original order, and larger than $h$; their total $A(h)$ tends to $A_0$, so that $A(h)+R<1$. The new spectra $\omega_M$ are valid row-only inputs with at most $K+1$ distinct positive sizes, and
+\begin{equation}\label{collision}
+ \omega_M\text{ has exactly the same finite history as }\omega_0,\qquad
+ \gamma_{\omega_M}\longrightarrow 1-A_0-R.
+\end{equation}
+Identical answers to the recorded queries imply by induction that the actual adaptive rule follows precisely that same history and stopping decision. No regularity of the decision rule is needed. This adaptive freezing device is prior \cite[Section~4.3]{Ren}; the new use is the insertion of near-unit mass in repeated small rows. For $N=0$ the construction uses an empty baseline and requires no equations.
+
+\section{The separate pure query models}
+\subsection*{Cycles}
+The tail of $M$ equal rows contributes $R h^{k-1}$ to the $k$-cycle reading, analytic at $h=0$. At the positive baseline rows the derivative of $\chi_\omega(k)$ with respect to $x_i$ is
+\[
+ kx_i^{k-1}.
+\]
+For $r$ distinct integers $k\ge2$ and $r$ distinct positive baseline nodes, this generalized Vandermonde matrix is nonsingular. A nonzero linear combination of $r$ monomials of distinct exponents has at most $r-1$ distinct positive zeros: divide by the lowest power and differentiate, then apply induction and Rolle's theorem. Thus the rank condition in the construction holds with $K=N$.
+
+\subsection*{Entropy}
+We recall the pressure identities of \cite[Section~3]{Ren}. Write
+\[
+ P_\omega(s)=\max_{t\in[0,1]}(F_\omega(t)+st),\qquad
+ w=\tanh^2(s/2),\qquad X(x)=2x+x^2,\qquad p_0(s)=\log(1+e^s).
+\]
+For a row-only spectrum,
+\[
+ P_\omega(s)=p_0(s)+\sum_i g(a_i,w),
+\]
+where $g(x,w)=x(p_x(s)-p_0(s))$ in the source notation ($p_x$ is the per-unit-mass optimized pressure). For finite $s$ this function is smooth in a positive row variable and near zero, and is analytic with $g(x,w)=O(x^2)$ near zero. For example, the source's integral formula is
+\[
+ g(x,w)=-\frac{x^2}{2}\int_w^1
+       \frac{dv}{\sqrt{1+X(x)v}+1+xv}.
+\]
+For $0<t<1$, $s_\omega(t)$ is the unique solution of $P_\omega'(s)=t$ and $P_\omega''(s)>0$; the dual identity is
+\[
+ F_\omega(t)=P_\omega(s_\omega(t))-t\,s_\omega(t).
+\]
+For folded $t\in(0,1/2]$, $s_\omega(t)\le0$ is finite and $w\in[0,1)$. Distinct such points give distinct $w$.
+
+The repeated tail contributes $R g(h,w)/h$ to the pressure, with analytic extension zero at $h=0$. Near the baseline, define the pressure as $p_0(s)$ plus the sum of baseline-row $g$ terms and this tail term. These expressions are smooth jointly in the adjustable positive row variables, $h$ and finite real $s$ in a neighborhood of each required point, including $s=0$. Since $P''_\omega>0$ at the baseline, solving the critical equation gives a smooth local dual minimum for each frozen entropy sample. At physical $h=R/M$ the unique local solution is the actual minimizer. By the envelope identity its derivative in a baseline row equals $g_x(x_i,w_j)$, where $w_j$ is the dual coordinate of the corresponding baseline sample.
+
+The required rank statement follows directly from source Lemma 4.3 by including the evaluation point $x=0$ (where $g_x=0$) and expanding the constant column. For completeness, we give its short equivalent Rolle argument. The formulas of \cite[(3.3)]{Ren} give
+\begin{align}
+ g_x(x,w)&=\log\frac{1+x+\sqrt{1+X(x)w}}{2(1+x)},\label{gx}\\
+ 2(1-w)\partial_w g_x(x,w)&=(1+x)(1+X(x)w)^{-1/2}-1.\label{gw}
+\end{align}
+Assume the $r$-by-$r$ evaluation matrix of these row derivatives is singular. Then some coefficients $c_i$, not all zero, give
+\[
+ H(w)=\sum_i c_i g_x(x_i,w)
+\]
+vanishing at the $r$ distinct baseline $w_j\in[0,1)$. Also $H(1)=0$, so Rolle gives at least $r$ distinct interior zeros of $H'$. But by \eqref{gw},
+\[
+ 2(1-w)H'(w)=
+ \sum_i c_i\big((1+x_i)(1+X(x_i)w)^{-1/2}-1\big)
+\]
+vanishes at those $r$ interior points and at $1$. This is a nontrivial combination of $r+1$ reciprocal-power functions with parameters $0,X(x_1),\ldots,X(x_r)$, all distinct; the source Chebyshev zero count \cite[Lemma 3.3]{Ren} permits at most $r$ zeros. The contradiction proves nonsingularity. Thus the same hidden-mass construction applies to entropy-only queries with $K=N$.
+
+\section{Interleaved cycle and entropy observations}
+For mixed observations we use a uniform zero bound that does not depend on how large the chosen cycle lengths are or how closely spaced the chosen entropy points are.
+
+\begin{lemma}\label{mixedrank}
+Let a list of at most $N$ functions consist of any distinct functions of the following two types:
+\[
+ A_k(x)=kx^{k-1}\quad(k\ge2),\qquad
+ B_w(x)=\log\frac{1+x+\sqrt{1+w(2x+x^2)}}{2(1+x)}
+ \quad(0\le w<1).
+\]
+Set $L_N=2+3N$, $B_N=2^{L_N(L_N-1)/2}5^{L_N}$ and $K_N=2B_N+1$.
+Then evaluating these functions at any $K_N$ distinct positive nodes gives a matrix of full row rank.
+\end{lemma}
+\begin{proof}
+First the functions in any such list are linearly independent. For $0<w<1$ put
+$Q_w(z)=w(z+1)^2+1-w$. Its two distinct nonreal simple roots
+$-1\pm i\sqrt{(1-w)/w}$ are unique to that value of $w$. Differentiate a putative linear relation. For $0<w<1$,
+\[
+ B'_w(z)=
+ \frac{1+w(1+z)/\sqrt{Q_w(z)}}{1+z+\sqrt{Q_w(z)}}-\frac1{1+z}.
+\]
+The denominator $1+z+\sqrt{Q_w(z)}$ can vanish only at $z=0,-2$, by squaring and using $w\ne1$. Starting from positive real $z$, continue the derivatives along a path avoiding the finite set of branch points and $0,-1,-2$. Near a simple root of $Q_w$ in a slit disk, $1+z$ is nonzero and
+\[
+ B'_w(z)=w/\sqrt{Q_w(z)}+O(1),
+\]
+a nonremovable unbounded singularity. All the other derivative functions in the relation are analytic and bounded there, since their branch points are distinct and no denominator vanishes. Thus the coefficient of $B_w$ must be zero. Repeating for all $w>0$ leaves at most $B_0$ and the monomials. Since $B'_0(z)=1/(2+z)-1/(1+z)$ has a pole and all monomial derivatives are polynomials, its coefficient must vanish as well. Distinct nonconstant monomials are independent.
+
+Second we bound the positive zeros of a nontrivial linear combination uniformly in the query parameters. We use the classical Khovanskii bound for a Pfaffian chain of length $L$, differential polynomial degree at most four, and final polynomial degree at most one. In one variable, on the positive half-line, the bound for nondegenerate zeros is $2^{L(L-1)/2}5^L$; see \cite[Theorem 3.1, (3.1)]{GV}.
+
+Here is the requisite chain on $x>0$. Start with $u=1/x$, $v=1/(1+x)$, satisfying $u'=-u^2$, $v'=-v^2$. For each cycle length append $a=x^{k-1}$ with $a'=(k-1)ua$. For each $w$ append, in order,
+\[
+ p=Q_w(x)^{-1/2},\qquad h=(1+x+\sqrt{Q_w(x)})^{-1},\qquad
+ \varphi=B_w(x).
+\]
+Their equations are
+\[
+ p'=-w(1+x)p^3,\quad
+ h'=-h^2(1+w(1+x)p),\quad
+ \varphi'=h(1+w(1+x)p)-v.
+\]
+Every derivative is a polynomial in $x$ and the current and preceding chain functions, of degree at most four, independent of the magnitude of $k$ or the value of $w$. The chain length is at most $L_N$; pad with constants if necessary. A linear combination $H$ of the list is degree one in this chain, and so is $H-c$ for any constant $c$.
+
+By independence, a nontrivial combination is not the identically zero function. If it has more than $2B_N$ distinct positive zeros, choose $2B_N+1$ of them with disjoint compact neighborhoods inside the positive line. Near each root some nonzero value occurs; at least $B_N+1$ of these neighborhoods allow the same sign. Choose a nonzero level $c$ of that sign sufficiently small to obtain a solution of $H=c$ in each selected neighborhood. A regular level can be chosen since the nonconstant analytic $H$ has only finitely many critical points in these compact neighborhoods. This gives more than $B_N$ nondegenerate zeros of $H-c$, contradicting the Pfaffian bound. Thus every nontrivial combination has at most $2B_N$ distinct positive zeros, so cannot vanish at all $K_N$ nodes. This proves full row rank.
+\end{proof}
+
+Choose the baseline with $K=K_N$ distinct small positive rows. For the frozen mixed history, each row of its observation Jacobian is the evaluation of $A_k$ or $B_w$ as above. Within each type, nontrivial requests have distinct parameters by the discarding and folding rules, and by strict monotonicity of the baseline dual equation in the entropy case. Lemma~\ref{mixedrank} gives full rank. Choose an invertible minor and apply the hidden-mass construction: the cycle tail $Rh^{k-1}$ and the entropy pressure tail $Rg(h,w)/h$ are smooth in the same local variables. The resulting spectra match the complete mixed history exactly and have at most $K_N+1$ positive sizes. The Pfaffian bound is a convenience to guarantee a finite sufficiently large baseline independent of the algorithm; no optimal mixed position threshold is asserted.
+
+\section{Exact minimax losses}
+Fix any deterministic procedure and the corresponding exact history constructed above. Its estimate is the same on $\omega_0$ and all sufficiently large $\omega_M$. The two dust values differ by a quantity tending to $R$, so the larger of their absolute estimation errors has supremum at least $R/2$. Letting $\epsilon\downarrow0$ proves the lower bound $1/2$. The constant estimator $1/2$ attains it on all $\Om$.
+
+For the other losses, let $\widehat\omega$ be the fixed estimate on this history. Its total row/column mass is $\widehat m=1-\widehat\gamma$. For every fixed $j\ge K$, the first $j$ row and column coordinates of $\omega_M$ converge to those of $\omega_0$, whereas the total row mass of $\omega_M$ beyond $j$ tends to $R$. The estimator's total tail mass tends to zero as $j\to\infty$. By taking the finite-coordinate difference and the reverse triangle inequality on the remaining tail, first $M\to\infty$ and then $j\to\infty$, we get
+\[
+ \liminf_{M\to\infty} d_1(\omega_M,\widehat\omega)
+ \ge R+d_1(\omega_0,\widehat\omega).
+\]
+In particular the worst-case loss is at least $R$, hence at least one as $\epsilon\downarrow0$. The pure dust estimator attains one.
+
+For the augmented loss, $d_1(\omega_0,\widehat\omega)\ge\widehat m-A_0$ and by \eqref{collision} the limiting dust difference is
+$|1-A_0-R-\widehat\gamma|\ge\widehat\gamma-(1-A_0-R)$.
+Adding to the previous display gives
+\[
+ \liminf_{M\to\infty}d_1^+(\omega_M,\widehat\omega)
+ \ge R+\widehat m-A_0+\widehat\gamma-(1-A_0-R)=2R.
+\]
+As $\epsilon\downarrow0$ the lower bound is two. Every pair of augmented spectra has $\ell^1$ distance at most two because both are nonnegative vectors of total mass one, giving the matching upper bound.
+
+All lower bounds use exact replies, which are admissible under every nonnegative adversarial error bound. The constant upper estimators are unchanged. This proves Theorem~\ref{main}.
+
+The obstruction is compatible with the source's Wasserstein rates: the added tail has its nonzero sizes tending to zero and approaches dust in the weak measure topology, despite carrying near-unit mass in the strong parameter metric. The new result is the simultaneous \emph{exact} finite-query collision, not merely lack of continuity under noisy weak observations.
+
+\begin{thebibliography}{9}
+\bibitem{Ren} G. Ren, Recovery of Thoma parameters from cycle values and Schur functors, \href{https://arxiv.org/abs/2612.46390v1}{arXiv:2612.46390v1}, especially Section~1.3, Theorem 1.5, Lemmas 3.1--3.3 and 4.3, and Section~4.3.
+\bibitem{GV} A. Gabrielov and N. Vorobjov, Complexity of computations with Pfaffian and Noetherian functions, \href{https://www.math.purdue.edu/~gabriea/GV02.pdf}{survey}, Theorem 3.1 and equation (3.1) (Khovanskii's zero bound).
+\end{thebibliography}
+\end{document}
+

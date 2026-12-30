@@ -1,5 +1,23 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 18:04 UTC. Source/scope reservations only, not unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Verify actual main, primary latest versions and rolling 90-day/older work. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 Problem7.3 | Remaining signed-A / positive-B and positive-positive single reflection regimes; unrestricted symmetry | Signed-B published; exact continuation in progress |
+| Universal algebra | Bahturin–Olshanskii 2603.09655 Problems8–9 | Free-spectrum rationality, general finite-algebra monomial degree bounds | Problem8 audited on main; Problem9 scope reserved for manuscript review |
+| Optimization | Emmanouilidis et al 2604.10373v1 and 2612.42798v1 Open Problem9 | Reshuffling bias, affine stationary extensions, nonlinear invariant laws | Published affine correction; further scopes reserved |
+| Group/ring theory | Olshanskii 2606.04577v3 Q5 | Sharp splitting bounds, BCH semisimple action profile | Audited scopes on main |
+| Combinatorics | Ma et al 2612.46888v1 | Plane spanning tree bounds; spectral moments | Audited scope on main |
+| Representation theory | Ren 2612.46390v1 | Strong metric finite-query recovery | Audited scope |
+| Number theory | Salami 2612.47089 | Weighted projective lines Q6.8/6.9 | Provisional new source reservation; no result claim |
+
+Pinned main before this update 7b8039b4b2a608fa0a80caee5773202c569db243. Recheck source IDs and exact changed paths. Do not duplicate current or historical audited scopes; see index.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 17:38 UTC. Source/scope reservations only, not unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Verify actual main, primary latest versions and rolling90/older work. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
