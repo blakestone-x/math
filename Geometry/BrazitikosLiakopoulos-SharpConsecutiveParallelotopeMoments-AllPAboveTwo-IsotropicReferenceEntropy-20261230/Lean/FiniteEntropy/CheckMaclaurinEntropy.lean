@@ -1,0 +1,37 @@
+import MaclaurinEntropy
+
+#print axioms MaclaurinEntropy.atom_ge
+#print axioms MaclaurinEntropy.atom_eq_iff
+#print axioms MaclaurinEntropy.KL_nonneg
+#print axioms MaclaurinEntropy.KL_zero_iff
+#print axioms MaclaurinEntropy.restrict_prob
+#print axioms MaclaurinEntropy.restriction_identity
+#print axioms MaclaurinEntropy.KL_support_lower
+#print axioms MaclaurinEntropy.KL_support_eq_iff
+#print axioms MaclaurinEntropy.product_prob
+#print axioms MaclaurinEntropy.offdiag_mass
+#print axioms MaclaurinEntropy.square_lower
+#print axioms MaclaurinEntropy.square_eq_uniform
+#print axioms MaclaurinEntropy.marginal_prob
+#print axioms MaclaurinEntropy.marginal_positive
+#print axioms MaclaurinEntropy.product_support
+#print axioms MaclaurinEntropy.offdiag_positive
+#print axioms MaclaurinEntropy.pair_lower
+#print axioms MaclaurinEntropy.pair_eq_uniform
+#print axioms MaclaurinEntropy.entropy_pair_identity
+#print axioms MaclaurinEntropy.distinct_exchangeable_entropy
+#print axioms MaclaurinEntropy.distinct_exchangeable_entropy_eq
+#print axioms MaclaurinEntropy.tilted_prob
+#print axioms MaclaurinEntropy.uniform_prob
+#print axioms MaclaurinEntropy.Gibbs_identity
+#print axioms MaclaurinEntropy.Gibbs_upper
+#print axioms MaclaurinEntropy.Gibbs_eq_iff
+#print axioms MaclaurinEntropy.Gibbs_attained
+#print axioms MaclaurinEntropy.down_prob
+#print axioms MaclaurinEntropy.down_pull
+#print axioms MaclaurinEntropy.transfer_nonneg
+#print axioms MaclaurinEntropy.transfer_support
+#print axioms MaclaurinEntropy.transfer_elog
+#print axioms MaclaurinEntropy.down_support
+#print axioms MaclaurinEntropy.Finner_log
+#print axioms MaclaurinEntropy.Finner_log_eq_constant

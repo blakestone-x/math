@@ -12,3 +12,5 @@ The mixed Aleksandrov–Fenchel inequality holds for \(0<p\le2\), fails for \(p>
 [Manuscript (PDF)](manuscript.pdf) · [TeX source](manuscript.tex)
 
 Prior work: [Brazitikos–Carbery–McIntyre](https://arxiv.org/abs/2310.12789v2) established the positive normalized comparisons at \(p=1,2\); [Brazitikos–Liakopoulos](https://arxiv.org/abs/2511.18602v1) established the real pair maximum across positive exponents. The real and complex finite determinant-power Lorentzian property also follows from [Baker–Huh–Kummer–Lorscheid](https://arxiv.org/abs/2508.02907v1). The manuscript credits these and distinguishes the projection-volume quermassintegral results of [Milman–Yehudayoff](https://arxiv.org/abs/2005.04769).
+
+- [Sharp consecutive ratios for p>2](../BrazitikosLiakopoulos-SharpConsecutiveParallelotopeMoments-AllPAboveTwo-IsotropicReferenceEntropy-20261230/README.md) (isotropic-reference entropy comparison for arbitrary probability measures)

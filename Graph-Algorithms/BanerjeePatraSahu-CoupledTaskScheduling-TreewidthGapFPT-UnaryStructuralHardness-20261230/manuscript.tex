@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact-gap coupled-task scheduling: a treewidth--gap algorithm and structural hardness}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the compatibility-graph model of exact-gap coupled-task scheduling. We prove fixed-parameter tractability by treewidth plus maximum idle gap, even with binary-encoded processing lengths. The algorithm uses chordal span-overlap graphs, consistent local displacement labels, and bounded-treewidth counting optimization. Conversely, unary instances are W[1]-hard by vertex cover, treewidth, feedback vertex set, and vertex distance to a tree, with a corresponding ETH lower bound. This addresses the structural-parameter question raised by Banerjee, Patra and Sahu (FSTTCS 2026).
+\end{abstract}
+
+\section{Model and results}
+A job $i$ consists of processing blocks of positive integer lengths $A_i,B_i$ separated by an exact nonnegative integer gap $L_i$. A feasible nonpreemptive single-machine schedule places all processing blocks without overlap, with nonnegative starting times. If a block of job $j$ is executed inside the gap of job $i$, the jobs must be adjacent in an undirected compatibility graph $G$. The objective is the last completion time. This is the model in \cite{BPS}, whose conclusion asks about fixed-parameter algorithms with parameters measuring distance from trees or forests, including treewidth. Their tree algorithm is pseudopolynomial in the maximum gap; binary-encoded instances are already NP-hard on stars by \cite{BG}.
+
+\begin{theorem}\label{thm:alg}
+There is an exact constructive algorithm of running time $f(\operatorname{tw}(G),L)\,N^{O(1)}$, where $L=\max_i L_i$ and $N$ is the full binary input length. No bound on $A_i,B_i$ is required.
+\end{theorem}
+
+\begin{theorem}\label{thm:hard}
+Even with unary durations and with a complete bipartite compatibility graph, the decision problem is W[1]-hard parameterized by vertex-cover number, treewidth, feedback vertex set, or vertex deletion distance to a tree. For any of these parameters $p$, there is no exact algorithm in $f(p)N^{o(p/\log(p+2))}$ time unless ETH fails.
+\end{theorem}
+
+Thus bounded gaps make treewidth an FPT parameter, whereas merely unary encoding does not suffice in conjunction with these structural parameters.
+
+\section{The overlap certificate}
+Use $g_i$ for the gap start and half-open spans
+\[
+ J_i=[g_i-A_i,g_i+L_i+B_i).
+\]
+The two processing blocks are $[g_i-A_i,g_i)$ and $[g_i+L_i,g_i+L_i+B_i)$. An integral optimum exists: fix the order of processing blocks in an optimal real schedule. Nonoverlap of successive blocks, exact gaps, and nonnegative starts give integer difference constraints on the gap starts. Adding a makespan coordinate gives integer lower-bound difference constraints; the longest-path solution from a fixed zero source is integral and no worse. The block order preserves which blocks lie in another job's gap, so compatibility is unchanged. An optimum exists by compactness after imposing the sequential-schedule upper bound. Equivalently one can minimize over the finitely many feasible block orders.
+
+\begin{lemma}\label{lem:pair}
+For two jobs with disjoint processing blocks and positively intersecting spans, their gap starts are distinct. If $g_i<g_j$, then $0<g_j-g_i\le L$ and
+$J_i\cap J_j\subseteq[g_j-L,g_j+L)$.
+Such a positive span intersection requires compatibility.
+\end{lemma}
+\begin{proof}
+The positive first blocks are disjoint, so the orders of first-block starts and gap starts agree strictly. With the first block of $i$ before that of $j$, intersecting spans have only two block orders: $j$ is wholly inside the gap of $i$, or the blocks interleave $i,j,i,j$. In either case the first block of $j$ fits inside the gap of $i$, giving the gap-start displacement bound and start of $j$ at least $g_i$. In the nested case the intersection ends no later than $g_i+L_i$; in the interleaved case the second block of $i$ fits inside the gap of $j$, ending no later than $g_j+L_j$. The intersection therefore lies in the claimed range. The first block of $j$ in the gap of $i$ requires compatibility.
+\end{proof}
+
+For $L=0$ the sequential schedule is optimal. Otherwise, guess a spanning edge-subgraph $H\subseteq G$ and on each $H$-edge an antisymmetric label $d(i,j)=-d(j,i)\in[-L,L]\setminus\{0\}$, intended to equal $g_j-g_i$. Impose four conditions:
+\begin{enumerate}
+\item $H$ is chordal.
+\item For each triangle $i,j,k$ in $H$, $d(i,j)+d(j,k)+d(k,i)=0$.
+\item For each edge $ij$ in $H$, the pair at gap starts $0,d(i,j)$ has mutually disjoint processing blocks and positively overlapping spans.
+\item For each two-edge path $i,j,k$ in $H$ whose endpoints are distinct and nonadjacent in $H$, the spans of $i,k$ at gap starts $0,d(i,j)+d(j,k)$ are disjoint.
+\end{enumerate}
+
+\begin{lemma}
+These certificates are exactly the overlap graphs and displacement labels of integral feasible schedules, up to independent translations of their components.
+\end{lemma}
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:pair}, except chordality: in an induced cycle of intervals, choose one with the least right endpoint. Both its neighbors contain points just to the left of that endpoint and hence intersect, a chord.
+
+Conversely, chordality and triangle sums imply every closed walk has label sum zero: split walks into simple cycles and backtracks, and split each cycle of length at least four by a chord. Thus integer potentials $g_i$ exist on each component, obtained via a spanning tree. Actual overlap and block-disjointness hold on its edges. To prove disjointness for nonadjacent endpoints in a component, take a shortest (hence induced) path of intervals $J_0,\dots,J_r$. Consecutive intervals overlap, and every distance-two pair is disjoint. Writing starts and ends $s_j,e_j$, reverse the time axis if necessary to obtain $e_0\le s_2$. If $e_j\le s_{j+2}$, the opposite order on the next distance-two pair would give
+\[
+ e_{j+3}\le s_{j+1}< e_j\le s_{j+2}<e_{j+3},
+\]
+a contradiction. Consequently every distance-two pair is oriented consistently. For $r\ge3$, $s_r\ge e_{r-2}>s_{r-1}$ by consecutive overlap, so $s_r\ge s_2\ge e_0$. Nonadjacent spans are disjoint. This proves component legality. Translate and concatenate components separately; this enforces disjoint spans between components without increasing the sum of their union lengths.
+\end{proof}
+
+\section{Finite optimization on a tree decomposition}
+For every integer unit interval covered by a job, assign the unit to the covering job with smallest gap start; ties are impossible among overlapping jobs. For each $t\in\{-L,\ldots,L-1\}$ mark a vertex $j$ in $U_t$ exactly when the unit $[g_j+t,g_j+t+1)$ lies both in $J_j$ and in some earlier neighbor's span. Equivalently, there exists an edge $ij$ of $H$ with $d(i,j)>0$ and the local two-span membership test holds. Lemma~\ref{lem:pair} ensures all unowned units of every job are counted, exactly once per job even if several earlier jobs cover the same unit. Every overlap-component union is an interval, so concatenation has makespan
+\[
+ \sum_i(A_i+L_i+B_i)-\sum_{t=-L}^{L-1}|U_t|.
+\]
+Any schedule gives a certificate whose concatenated makespan is no larger. Conversely every certificate realizes this expression. It therefore suffices to maximize the indicated sum of cardinalities.
+
+This is a finite-label problem with vocabulary depending only on $L$. All required local comparisons can be performed after clipping each $A_i,B_i$ at $M=4L+1$. Indeed, the relative gap starts in edge and length-two-path tests differ by at most $2L$. Nonoverlap compares a processing end (relative offset $0$ or $L_i+B_i$) to a processing start (relative offset $-A_j$ or $L_j$). If a contributing $B_i$ or $A_j$ exceeds $M$, the inequality is false both before and after clipping; otherwise it is unchanged. Positive span overlap is tested by the two start-versus-end comparisons, also unchanged. Unit-membership comparisons use displacement at most $L$ and offsets $t,t+1$ of magnitude at most $L$, so clipping has no effect there either. No comparison of two long same-direction endpoints is required.
+
+The certificate and marks are expressible in monadic second-order logic on a bounded-treewidth graph. For clarity on edge labels, subdivide each compatibility edge into a three-edge path, coloring original and incidence vertices by type. A subset of middle edges specifies $H$; unary incidence labels specify opposite signed displacements at the two incidences. Every local edge, triangle, and two-path constraint becomes a finite disjunction of type and label predicates. Chordality is expressible by forbidding a connected induced subgraph of $H$ of order at least four in which every vertex has degree two (connectivity expressed by cuts). The marks $U_t$ are defined by the local membership predicates. Subdivision increases treewidth to at most $\max(2,\operatorname{tw}(G))$, as witnessed by attaching two bags at an old bag containing the edge's endpoints.
+
+Standard monadic second-order linear-cardinality optimization on bounded treewidth \cite{CMR} maximizes $\sum_t |U_t|$ and returns witness sets in $f(\operatorname{tw}(G),L)N^{O(1)}$ time, after an FPT tree-decomposition algorithm. A tree-automaton implementation stores the optimum count and traceback at each state. Final arithmetic uses the original binary lengths; the integer displacement potentials, translated starting times, and total duration have polynomial bit length. This proves Theorem~\ref{thm:alg}.
+
+\section{Hardness with unary durations}
+We reduce from Unary Bin Packing, which is W[1]-hard in the number $k$ of bins and admits no $f(k)N^{o(k/\log(k+2))}$ algorithm under ETH \cite[Theorems 2--3]{JKMS}. The input is positive item sizes $w_1,\ldots,w_n$ and $k$ bins of capacity $C$. We may assume $1\le k\le n$, each item fits individually, and $1\le C\le\sum_iw_i$; other cases are decided immediately. This ensures polynomial unary output size even if capacity and bin count were originally binary.
+
+Create $k$ bin jobs, all of triple $(2,3C,2)$, and $n$ item jobs of triples $(1,1,3w_i-2)$. Their compatibility graph is $K_{k,n}$, with the bin and item jobs as its two parts. Set deadline
+\[
+ D=k(3C+4).
+\]
+All processing blocks are positive and the item span has length $3w_i$.
+
+Lemma~\ref{lem:pair} implies within-part spans are pairwise disjoint. Since both bin blocks have length two and every item gap has length one, neither a bin nested in an item nor interleaving is possible. Thus any positive bin-item span intersection puts the entire item inside that bin's gap. Given a packing, concatenate bin jobs, and within each bin gap concatenate its assigned items. This achieves $D$. Conversely the disjoint bin spans have total length exactly $D$, so in any schedule meeting the deadline every item must positively intersect a bin span. It is therefore wholly contained in that bin's gap. Disjoint item spans imply $\sum_{i\text{ assigned to bin}} 3w_i\le3C$, yielding a packing.
+
+The bin side is a vertex cover of size $k$; including it in every bag and adding one item per bag is a width-$k$ path decomposition. Deleting all but one bin leaves a connected star, proving the feedback-vertex and distance-to-tree bounds $k-1$. These witnesses may be supplied. The reduction has polynomial size in unary input, and all parameters are at most $k$, so both claimed hardness and ETH lower bounds transfer. There is no claim here about feedback edge set. This proves Theorem~\ref{thm:hard}.
+
+\begin{thebibliography}{9}
+\bibitem{BPS} N. Banerjee, P. K. Patra, A. Sahu, Coupled-Task Scheduling on Paths, Trees and Beyond: Filling the Gaps of DP with Knapsack, FSTTCS 2026, LIPIcs 400, 9:1--9:21. \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2026.9}{DOI}, see Sections 1 and 4.
+\bibitem{BG} S. Bessy, R. Giroudeau, Parameterized complexity of a coupled-task scheduling problem, Journal of Scheduling 22 (2019), 305--313. \href{https://doi.org/10.1007/s10951-018-0581-1}{DOI}.
+\bibitem{CMR} B. Courcelle, J. A. Makowsky, U. Rotics, Linear time solvable optimization problems on graphs of bounded clique-width, Theory of Computing Systems 33 (2000), 125--150. (Standard monadic second-order optimization framework; on bounded treewidth the edge-set version applies via incidence graphs.)
+\bibitem{JKMS} K. Jansen, S. Kratsch, D. Marx, I. Schlotter, Bin packing with fixed number of bins revisited, Journal of Computer and System Sciences 79 (2013), 39--49. \href{https://doi.org/10.1016/j.jcss.2012.04.004}{DOI}.
+\end{thebibliography}
+\end{document}
