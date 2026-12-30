@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\adj}{\operatorname{adj}}
+\title{One-sided augmentation of linear compartmental models:\\ strict discrepancy reduction and rational reconstruction}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Garcia Puente, Gross, Meshkat and Shiu (2026) ask whether adding a single output can always reduce the discrepancy of an unidentifiable linear compartmental model. For strongly connected models with nonempty existing input and output sets, we give an affirmative answer, as well as the input-only counterpart. Fully observing a model with even one input, or actuating every compartment with even one output, allows rational recovery of every edge and leak parameter generically. Consequently at most the initial discrepancy many additional outputs alone, or additional inputs alone, suffice for generic local identifiability. The proof uses a controllability witness respecting the compartmental column-sum constraints and a coefficient-Jacobian span argument.
+\end{abstract}
+
+\section{Model and result}
+We adopt the definitions of \cite{GPGMS}, in particular their equation (4), Definitions 2.11, 2.13 and 2.17. Let $G=(V,E)$ be a finite strongly connected directed graph, with $n=|V|$, no loops or multiple edges, and let $I,O$ be nonempty input and output sets. The leak set $L\subseteq V$ is arbitrary. With independent edge parameters $a_{ij}$ for $j\to i$ and leak parameters $a_{0j}$ for $j\in L$, define the compartment matrix $A$ by
+\[
+ A_{ij}=\begin{cases}a_{ij}&j\to i,\quad i\ne j,\\0&j\not\to i,\quad i\ne j,\end{cases}
+ \qquad A_{jj}=-\sum_{i\ne j}A_{ij}-\mathbf1_{j\in L}a_{0j}.
+\]
+Write $p=|E|+|L|$ for the parameter count. Set $d(z)=\det(z\mathrm{Id}-A)$ and $N(z)=\adj(z\mathrm{Id}-A)$. The source coefficient map $c_{I,O}$ retains the nonzero, nonmonic coefficient functions of the equations
+\[
+ d(\partial)y_i=\sum_{j\in I}N_{ij}(\partial)u_j,\qquad i\in O,
+\]
+where $\partial$ is differentiation in time. Identically zero and known constant coefficients are recoverable without measurements; duplicate entries do not matter for rank. Write $K$ for the rational function field in the independent parameters over $\mathbb R$. The discrepancy is
+\[
+ \delta(I,O)=p-\rank_K Jc_{I,O}.
+\]
+By \cite[Lemma 2.15]{GPGMS}, zero discrepancy is equivalent to generic local identifiability. Generic global identifiability in their Definition 2.13 means injectivity outside a measure-zero exceptional subset of parameter space.
+
+\newpage
+\begin{theorem}\label{thm:main}
+For every such model the following hold.
+\begin{enumerate}
+\item With all vertices observed and any nonempty input set, all parameters are rationally recoverable on a nonempty Zariski-open set, hence generically globally identifiable. The same holds when all vertices are inputs and the output set is any nonempty set.
+\item If $\delta(I,O)>0$, there is a vertex $v\notin O$ with $\delta(I,O\cup\{v\})<\delta(I,O)$. There is also a vertex $w\notin I$ with $\delta(I\cup\{w\},O)<\delta(I,O)$.
+\item Either a pure-output or a pure-input augmentation sequence obtains generic local identifiability in at most $\delta(I,O)$ additions.
+\end{enumerate}
+\end{theorem}
+The strict gain is existential; not every missing input or output need improve rank. This answers the question posed in the last paragraph of \cite[Section 7]{GPGMS}, under the strongly connected, nonempty input/output hypotheses of their augmentation algorithms. Their Proposition 2.26 gives monotonicity under augmentation, and Proposition 6.7 a bound of twice the discrepancy for a joint input/output algorithm. Our result uses only one side. It concerns structural identifiability, not estimation from noisy measurements or the minimum number of additions.
+
+\section{Controllability witnesses with the required column constraints}
+Structural controllability by accessibility for directed row-Laplacian systems is classical; see Subramanian and Mahajan \cite[Theorem 2]{SM}. We spell out the elementary construction and its conversion to the column-conservative model here.
+\begin{lemma}\label{lem:krylov}
+For any fixed $r\in V$, the column Krylov matrix $[e_r,Ae_r,\ldots,A^{n-1}e_r]$ and the row Krylov matrix $[e_r^T; e_r^TA;\ldots;e_r^TA^{n-1}]$ are invertible generically in the model parameters.
+\end{lemma}
+\begin{proof}
+We first construct a row generator $B$ with $B\mathbf1=0$ and support $B_{ij}>0$ on edges $j\to i$. Fix an out-arborescence at $r$. Each nonroot $v$ has parent $q(v)$; choose distinct positive $b_v$ and initially set only $B_{v,q(v)}=b_v$, $B_{vv}=-b_v$, with zero root row. Ordering ancestors before descendants makes $B$ triangular with distinct eigenvalues $0,-b_v$. Put $b_r=0$. A left eigenvector $z^T$ at eigenvalue $\lambda$ obeys
+\[
+ (\lambda+b_u)z_u=\sum_{v:q(v)=u}b_v z_v.
+\]
+For $\lambda=-b_j$, induction upward from the leaves forces $z_v=0$ outside the ancestor chain of $j$, including all descendants of $j$. The coordinate $z_j$ is nonzero in a nonzero eigenvector, and the recurrence successively forces nonzero coordinates along that chain to $r$, since each other divisor $\lambda+b_u$ is nonzero. At $\lambda=0$ the eigenvector is supported at $r$. Thus every left eigenvector pairs nontrivially with $e_r$, which proves invertibility of the Krylov matrix for $B$ by the PBH criterion (or Vandermonde diagonalization). For $n=1$ the Krylov matrix is simply $[1]$.
+
+Add small positive weights to every remaining required edge of $G$, adjusting the diagonal to maintain row sums zero. The nonzero Krylov determinant persists by continuity. The resulting irreducible row generator has a strictly positive stationary left vector $\pi^T B=0$; this follows from Perron--Frobenius applied to $\mathrm{Id}+B/t$ for sufficiently large $t$. Let $D=\operatorname{diag}(\pi)$. Then $A_0=DBD^{-1}$ satisfies
+\[
+ \mathbf1^TA_0=\pi^T B D^{-1}=0,\qquad
+ A_0^j e_r=\pi_r^{-1}D B^j e_r.
+\]
+Hence it has exactly the prescribed edge support, positive edge parameters and zero leaks, and its column Krylov matrix is invertible. Subtract sufficiently small positive leak rates on the diagonal at precisely the vertices in $L$; invertibility persists. This constructs a point of the specified independent-parameter family where the determinant is nonzero, so the determinant polynomial is not identically zero.
+
+For the row Krylov assertion, perform the row-generator construction on the edge-reversed strongly connected graph, with the same root $r$. Its transpose is a genuine column-conservative matrix with the prescribed original graph support. Its row Krylov determinant is nonzero. Adding the required leaks as small positive diagonal perturbations preserves this. Again the polynomial is not identically zero. This argument does not transpose an arbitrary leaky compartment matrix into a putative model with incorrect conservation constraints.
+\end{proof}
+
+\section{Rational parameter recovery}
+Suppose $O=V$ and choose $r\in I$. The coefficient map supplies $d(z)$ and the entire adjugate column $N_{:r}(z)$; the omitted fixed coefficients are known. Consequently it determines the rational vector
+\[
+ (z\mathrm{Id}-A)^{-1}e_r=\frac{N_{:r}(z)}{d(z)}
+    =\sum_{k\ge0} z^{-k-1}v_k,\qquad v_k=A^ke_r,
+\]
+using the formal Laurent expansion at infinity. In particular $v_0,\ldots,v_n$ are obtained by formal division with the known monic denominator. Lemma \ref{lem:krylov} gives the formula
+\[
+ A=[v_1,\ldots,v_n][v_0,\ldots,v_{n-1}]^{-1}
+\]
+on a nonempty Zariski-open set. Edges are the corresponding off-diagonal entries of $A$ and leaks are negative column sums. Thus every parameter is a rational function of the coefficient map there. The exceptional algebraic set has Lebesgue measure zero. In fact any two parameter vectors sharing this coefficient data have the same Krylov matrix, so if one has invertible Krylov matrix then so does the other, and they coincide.
+
+For $I=V$ and $r\in O$, the coefficient map determines the entire row $e_r^T(z\mathrm{Id}-A)^{-1}$ and thus $w_k^T=e_r^TA^k$, $0\le k\le n$. On the row-Krylov open set we recover
+\[
+ A=\begin{bmatrix}w_0^T\\\vdots\\w_{n-1}^T\end{bmatrix}^{-1}
+   \begin{bmatrix}w_1^T\\\vdots\\w_n^T\end{bmatrix}.
+\]
+The same parameter recovery and generic global identifiability conclusions hold. This proves Theorem \ref{thm:main}(1).
+
+\section{Strict discrepancy reduction}
+For fixed $I$, associate to each vertex $i$ the $K$-row span of the Jacobian block of its input-output equation. The coefficients of that block depend on the fixed graph, leak set and $I$, not the other selected outputs. Therefore the full coefficient-Jacobian row span for $O$ is exactly the sum of the blocks indexed by $O$. The sum over every output vertex is all of $K^p$ by rational recovery and \cite[Lemma 2.15]{GPGMS}. If the current row span is proper, at least one missing block is not contained in it; adding that output increases rank by at least one.
+
+Similarly for fixed $O$, the denominator coefficient rows are common to all input choices, and adding a new input appends the rows of the corresponding numerator coefficients for each output. The row span for full inputs has rank $p$ by the preceding section. Thus some missing input strictly increases rank whenever discrepancy is positive. These two arguments prove Theorem \ref{thm:main}(2). Iterating decreases the nonnegative integer discrepancy each time, proving (3). One exact selection algorithm is to compute the generic Jacobian rank for every feasible one-sided addition and choose any that increases rank. Such computations terminate using rational-function arithmetic. No claim of optimal cardinality or polynomial bit complexity is made.
+
+\paragraph{Scope and verification.} The rank, reconstruction and tree-witness arguments were independently reconstructed in two internal proof reviews. This is an AI-assisted manuscript; it has not received external peer review or Lean formalization. The classical row-Laplacian controllability and matrix-realization ingredients are not claimed as new; the source-specific contribution is the strict one-sided discrepancy reduction and consequent augmentation guarantee, with exact recovery at full augmentation.
+\begin{thebibliography}{9}
+\bibitem{GPGMS} L. D. Garcia Puente, E. Gross, N. Meshkat and A. Shiu, \emph{Adding inputs and outputs to achieve parameter identifiability in linear compartmental models}, arXiv:2612.44083v1 (2026), especially Section 7. \url{https://arxiv.org/abs/2612.44083}.
+\bibitem{SM} J. Subramanian and A. Mahajan, \emph{On controllability of leader-follower dynamics over a directed graph}, 2018 IEEE Conference on Decision and Control, pp. 2048--2055. \url{https://www.ece.mcgill.ca/~amahaj1/projects/linear-systems/conference/2018-cdc.pdf}.
+\end{thebibliography}
+\end{document}
