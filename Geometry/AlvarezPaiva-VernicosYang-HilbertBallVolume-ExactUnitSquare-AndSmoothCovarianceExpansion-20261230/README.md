@@ -12,3 +12,5 @@ Vernicos and Walsh reported some small-ball counterexamples in the 2020 INRIA an
 - [2014 question](https://mathoverflow.net/q/157915)
 - [Vernicos–Yang 2019 paper, equation (18)](https://www.numdam.org/item/10.1016/j.crma.2019.07.005.pdf)
 - [INRIA 2020 prior report, §8.2.2](https://rex-radar.inria.fr/report/2020/tropical/uid0.html)
+
+[Companion: exact cube volume and sharp high-dimensional phase](../HilbertGeometry-CubeBusemannBalls-ExactIntegral-SharpHighDimensionAsymptotic-20261230/README.md)

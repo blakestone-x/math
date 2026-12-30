@@ -191,4 +191,6 @@
 
 | Metric geometry | [Hilbert-ball volume comparison](Geometry/AlvarezPaiva-VernicosYang-HilbertBallVolume-ExactUnitSquare-AndSmoothCovarianceExpansion-20261230/README.md): explicit square unit ball exceeds hyperbolic volume; exact smooth symmetric small-radius covariance coefficient with ellipsoid equality. Vernicos–Walsh 2020 small-ball failure credited. |
 
+| Metric geometry | [Hilbert cube Busemann ball volumes](Geometry/HilbertGeometry-CubeBusemannBalls-ExactIntegral-SharpHighDimensionAsymptotic-20261230/README.md): exact all-dimension integral, sharp fixed-radius high-dimensional prefactor, comparison phase with hyperbolic volume, and unit failure for n≥26. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
