@@ -319,7 +319,11 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Optimal derived length with logarithmic-order power-equation failure](Algebra/Yankovskiy-PowerProbabilityGaps-OptimalDerivedLength-LogarithmicOrderScale-AllPrimePowers-20261230/README.md) — for all prime powers, the exact derived-length minimum three and the source's existing 1/log |G| rate hold simultaneously via a mixed-characteristic group-ring construction. Not a first rate claim or optimal size lower bound.
 - [All-real generalized inverse Gaussian order increments](Probability/MaoTian-GIG-AllRealOrderConvolution-ExactRemainder-20261230/README.md) — infinitely divisible order remainders, exact GGC phase and maximum gamma factor, compound Poisson intensity, and a sufficient raw-argument Bessel logarithmic-CM cone. Prior partial and classical results credited.
 
+- [First-difference graph-tree ball property](Geometry/VanDelft-BallProperty-FirstDifferenceGraphTrees-ExactPhaseDegreeEnvelopeAndSecondOrder-20261230/README.md) — exact first-order seed/capacity classification, sharp maximum-degree envelope, and universal pair-ball determination for these graph-tree spaces. Not a claim for every compact metric space or centered outer measures.
+
 ## Recent dated release ledger
+
+- **30 December, 07:04 UTC:** first-difference graph tree ball property exact phase classification, sharp reciprocal-degree envelope, and universal second order via pseudoinverse trace. Three independently audited proof components.
 
 - **30 December, 07:02 UTC:** simultaneous optimal derived length/known log-order rate for all prime powers and all-real GIG increment exact structure. Internally audited, no external review.
 
