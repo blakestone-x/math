@@ -297,7 +297,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Valuation-shift multiplicities](Number-Theory/Korolev-ValuationShiftMultiplicity-TranscendentalDensities-AndPrimeProgressionLaws-20261230/README.md) — all integer bases, exact reflected plus/minus distributions, nontrivial arithmetic-progression density span transcendental, natural boundaries, and uniform fixed-prime-AP laws. No raw prime-factor correlation claim.
 - [Sharp universal sublinear recent-memory elephant walk threshold](Probability/HuXue-RecentMemoryElephantWalk-SharpSublinearFunctionalThreshold-20261230/README.md) — Brownian limit for every monotone one-Lipschitz sublinear memory schedule at p<3/4; explicit non-tight schedules at p≥3/4, locally slow subclass diffusive for all p<1. Earlier proportional counterexample credited.
 
+- [Sharp Schoenberg radii for all ℓq balls](Geometry/CarandoGalicerPinasco-SchoenbergRadius-AllLqBalls-SharpMissingOrders-20261230/README.md) — matching lower bounds for both missing 2015 ranges q=1 and q>2 (including cube), with fixed snowflake exponent; classical 1<q≤2 range credited. Together with the signed Gamma formula, addresses both questions on the workshop slide.
+- [Uniform word-equation probability gaps in metabelian groups](Algebra/Yankovskiy-MetabelianGroups-UniformWordGap-AndSyndeticFailure-20261230/README.md) — arbitrary fixed word equations with constants, syndetic failure in all abstract metabelian groups, finite-index bound, and exact derived-length minimum when v2(n)=2 or v3(n)=2. General higher derived lengths open.
+
 ## Recent dated release ledger
+
+- **30 December, 06:47 UTC:** matching orders of Schoenberg radii in all missing ℓq regimes and universal metabelian word-equation failure theorem. Internal mathematical audits; provisional priority.
 
 - **30 December, 06:44 UTC:** transcendental valuation-shift density laws in integer/prime progressions and sharp universal sublinear elephant-walk functional threshold. Both internally audited, priority provisional.
 
