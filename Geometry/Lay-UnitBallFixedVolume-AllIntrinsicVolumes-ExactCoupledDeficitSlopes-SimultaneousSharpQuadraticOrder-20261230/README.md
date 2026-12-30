@@ -12,3 +12,5 @@ The planar global perimeter profile was already solved by Bogosel (2024), follow
 
 - [Paper](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
+
+- [Lean formalization of the scalar recurrence and sharp deficit estimates](Lean/LayDeficit/README.md)
