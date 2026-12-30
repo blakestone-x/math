@@ -12,3 +12,6 @@ Two independent internal mathematical reviews passed both the threshold and shar
 
 
 [Actual Lean composition optimization](lean/README.md): 35 declarations, independent module/importer70 reports; arbitrary finite positive compositions and exact optimal products. Graph argument remains prose.
+
+
+[Exact eventual unique maximizers](ExactEventualUniqueExtremizers/README.md): complete path blow-ups are the unique connected and bipartite maximizers for all sufficiently large n, exact value formulas; no effective n0 or classification of small orders.
