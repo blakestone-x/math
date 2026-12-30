@@ -385,4 +385,8 @@
 | Group theory | [Canonical residual kernels and finiteness phases](Algebra/MetaftsisTsipaVardakostas-ResidualKernels-AllFiniteVertexGroups-CanonicalLinearFiltration-FinitenessPhases-20261230/README.md): arbitrary finite graphs of finite groups, polynomial table-input recognition, exact primary fibre product and finite-presentation/virtual-cohomological-dimension classification. |
 | Formal mathematics | [Isotropic-reference entropy in Lean](Geometry/BrazitikosLiakopoulos-SharpConsecutiveParallelotopeMoments-AllPAboveTwo-IsotropicReferenceEntropy-20261230/Lean/FiniteEntropy/README.md): 62 total declarations, actual finite real squared-volume pair law and local KL contraction. |
 
+| Probability | [Multivariate isotropic Gaussian mixture inversion](Probability/NguyenNguyen-MultivariateIsotropicGaussianMixture-FilledHullExit-ChoquetBauer-CriticalCusp-20261230/README.md): exact filled-hull exit nullspace, canonical Borel/compact boundary, Choquet/Bauer phase and all-dimensional radial cusp threshold. |
+| Statistics | [Sharp grouped Gaussian identifiability](Probability/GaussianMixture-GroupedReplicates-ExactAffineMeanCovariance-IdentifiabilityThreshold-20261230/README.md): exact affine mean/covariance rank criterion; full covariance needs d+1 replicates for unrestricted mean, d for proper affine mean. |
+| Number theory | [Three distinct powers of Lucas numbers](Number-Theory/IbrahimovMahmudov-LucasThreeDistinctPowers-AllNonnegativeExponents-FullClassification-20261230/README.md): resolves the remaining minimum-positive-exponent question and extends to zero exponent; full nonnegative classification, prior binary base credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

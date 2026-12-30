@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\title{Sharp group sizes for identifying Gaussian mixtures with affine mean and covariance constraints}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the minimum number of conditionally independent observations sharing one Gaussian latent mean and covariance that identifies an arbitrary mixing distribution. For full $d$-dimensional mean and positive-definite covariance the threshold is $d+1$; if the mean belongs to any fixed proper affine subspace it is $d$. For general affine mean and covariance families an explicit linear-algebraic condition is necessary and sufficient. Its failure yields two distinct smooth probability mixing densities with compact support inside any prescribed open parameter neighborhood and with exactly the same grouped-observation law. Its validity gives identifiability for arbitrary Borel mixing measures, without compactness or moment assumptions. The proof combines scatter-matrix geometry, analytic Laplace uniqueness, and a polynomial Fourier--Laplace null differential operator.
+\end{abstract}
+
+\section{Model and question}
+Fix $d\ge1$. Let $U\subseteq\mathbb R^d$ be a real linear subspace of dimension $e$ and let $V\subseteq\operatorname{Sym}_d$ be a linear subspace of real symmetric matrices of dimension $k$. We prescribe an affine mean $\mu_*+u$, $u\in U$, and an affine covariance
+\[
+ \Sigma(h)=\Sigma_*+\sum_{j=1}^k h_jE_j,\qquad
+ h\in\mathcal C=\{h\in\mathbb R^k:\Sigma(h)>0\},
+\]
+where $E_1,\ldots,E_k$ are a Frobenius-orthonormal basis of $V$, $\Sigma_*$ is fixed symmetric, and the positive-definite domain $\mathcal C$ is nonempty. We use Euclidean coordinates on $U$ and $\mathbb R^k$. The case $k=0$ is known covariance; $e=0$ is known mean.
+
+Let $G$ be an arbitrary Borel probability measure on $U\times\mathcal C$. An observed group $Y_1,\ldots,Y_m$ is generated with \emph{one shared latent draw} $(u,h)\sim G$ and, conditionally on that draw,
+\[
+ Y_i\ \text{independent with law}\ N_d(\mu_*+u,\Sigma(h)),
+ \quad 1\le i\le m .
+\]
+Write $\mathcal O_m(G)$ for the joint law of the entire group. We ask when this map is injective on all mixing measures, not just mixing measures with bounded support or finitely many components. Repeated observations with independently resampled latent parameters would be a different model.
+
+Single-observation Gaussian mixture inversion already exhibits nontrivial failures of identifiability \cite{NN}. Grouped observations have been studied extensively for finite mixtures without specified component families, with sharp group-size bounds depending on the number and linear independence of components \cite{VS,VSa,RVS}. Those theorems concern finite mixing measures and a different parameter-count regime. Here we use the specified affine Gaussian family and allow all Borel mixing probabilities. The scatter identity is familiar from multivariate Gaussian and Wishart theory \cite{Muirhead}; the question is its exact role for this unrestricted mixing class. Both the mean and covariance constraints are part of the parameter space, not assumptions on the support of the particular unknown mixing measure.
+
+\section{An exact linear-algebraic criterion}
+For $A\in\operatorname{Sym}_d$, put
+\[
+ \mathsf a(A)=(\operatorname{tr}(E_jA))_{j=1}^k\in\mathbb R^k .
+\]
+Denote the orthogonal projection onto $U$ by $\operatorname{proj}_U$.
+
+\begin{theorem}\label{thm:main}
+For a fixed group size $m\ge1$, the following are equivalent.
+\begin{enumerate}
+\item The map $G\mapsto\mathcal O_m(G)$ is injective on all Borel probability mixing measures on $U\times\mathcal C$.
+\item There exist $\eta\in\mathbb R^d$ and $Y\in\mathbb R^{d\times(m-1)}$ for which the only $H\in V$ satisfying
+\begin{equation}\label{eq:criterion}
+ HY=0,\qquad H\eta\in U
+\end{equation}
+is $H=0$.
+\item The following subset of $U\times\mathbb R^k$ has nonempty relative Euclidean interior:
+\begin{equation}\label{eq:image}
+ \mathcal J_m=
+ \left\{\left(\zeta,\mathsf a\left(
+       \frac{(\zeta+w)(\zeta+w)^\top}{m}+YY^\top\right)\right):
+       \zeta\in U,\ w\in U^\perp,\ Y\in\mathbb R^{d\times(m-1)}\right\}.
+\end{equation}
+\end{enumerate}
+If these conditions fail, every nonempty relative open subset of the parameter domain $U\times\mathcal C$ contains the supports of two distinct smooth compactly supported probability mixing densities with the same group law.
+\end{theorem}
+
+The criterion involves only the direction spaces $U,V$, not their affine centers or the choice of a nonempty open covariance parameter domain. Its positive assertion permits completely unbounded Borel mixing. The negative assertion is local: shrinking to an arbitrarily small open neighborhood of an admissible Gaussian pair cannot restore unrestricted identifiability.
+
+\subsection{Observation geometry}
+For Fourier arguments $\xi_1,\ldots,\xi_m\in\mathbb R^d$, let
+\[
+ \eta=\sum_{i=1}^m\xi_i,\qquad A=\sum_{i=1}^m\xi_i\xi_i^\top .
+\]
+The residual-scatter identity gives
+\begin{equation}\label{eq:scatter}
+ A=\eta\eta^\top/m+B,\qquad B\ge0,\quad\operatorname{rank}B\le m-1 .
+\end{equation}
+Conversely, for a fixed $\eta$, every such $B$ is realizable by Fourier arguments. Factor $B=YY^\top$ with $r\le m-1$ columns. Choose an $r$-by-$m$ matrix with orthonormal rows in the orthogonal complement of the all-ones vector. Multiplying $Y$ by this matrix gives residual columns of sum zero and scatter $B$. Add $\eta/m$ to each residual to obtain \eqref{eq:scatter}. The case $m=1$ has zero residual.
+
+Decompose $\eta=\zeta+w$ with $\zeta=\operatorname{proj}_U\eta$ and $w\in U^\perp$. Introduce the Fourier--Laplace transform
+\[
+ F_G(\zeta,\ell)=\int e^{i\zeta\cdot u-h\cdot\ell/2}\,G(du,dh).
+\]
+At the observable points it is finite even for unbounded mixing because the characteristic function of the group is
+\begin{equation}\label{eq:char}
+ \exp(i\eta\cdot\mu_*-\operatorname{tr}(\Sigma_*A)/2)
+ F_G(\zeta,\mathsf a(A)).
+\end{equation}
+The known factor is nonzero. The scatter realization proves that equality of group laws is exactly equality of $F_G$ at every point of \eqref{eq:image}.
+
+\subsection{The differential condition}
+For fixed $\zeta$, write
+\[
+ \Psi_\zeta(w,Y)=\mathsf a\left(\frac{(\zeta+w)(\zeta+w)^\top}{m}+YY^\top\right).
+\]
+For $H=\sum_jc_jE_j\in V$, the derivative of $c\cdot\Psi_\zeta$ in increments $\delta w\in U^\perp$ and $\delta Y$ is
+\[
+ \frac2m(H\eta)\cdot\delta w+2\operatorname{tr}((HY)^\top\delta Y),
+ \qquad \eta=\zeta+w.
+\]
+It vanishes for every such increment exactly when \eqref{eq:criterion} holds. Hence the derivative has full row rank $k$ precisely for the points in condition 2.
+
+The joint polynomial map $(\zeta,w,Y)\mapsto(\zeta,\Psi_\zeta(w,Y))$ has derivative of rank $e+k$ exactly when its conditional derivative in $(w,Y)$ has rank $k$, because the first $e$ output coordinates are the identity in $\zeta$. A full-rank point gives local interior by the submersion theorem. If none exists, all image points are critical values and Sard's theorem gives a Lebesgue-null image in dimension $e+k$, so it has empty interior. This proves the equivalence of conditions 2 and 3. The zero-dimensional cases have the evident interpretation; in particular $k=0$ makes the condition vacuous.
+
+\section{Identifiability for arbitrary Borel mixtures}
+\begin{proof}[Sufficiency in Theorem~\ref{thm:main}]
+Suppose condition 2 holds. A full-rank $k$-by-$k$ minor of the conditional derivative is nonzero at some $(\zeta_0,w_0,Y_0)$. Holding $w_0,Y_0$ fixed, that minor is a polynomial in $\zeta$, not identically zero. Thus it is nonzero on an open dense set of $\zeta\in U$. For every such $\zeta$, the conditional image of $\Psi_\zeta$ contains a nonempty open subset of $\mathbb R^k$. If $e=0$ the same statement simply refers to the sole Fourier coordinate. If $k=0$ the argument below reduces to Fourier uniqueness for the mean.
+
+Let
+\[
+ \mathcal D=\mathsf a(\operatorname{Sym}_d^{++})
+\]
+be the projection of the strictly positive-definite cone. It is a nonempty open convex cone, since $\mathsf a$ is surjective linear. Projection of any positive semidefinite matrix lies in $\overline{\mathcal D}$ by adding $\varepsilon I$. Consequently every open subset of a conditional observable image lies in the interior of $\overline{\mathcal D}$, which is $\mathcal D$ for an open convex set.
+
+Suppose two group laws coincide. Put $\nu=G-G'$ and, for each fixed $\zeta$, let $\nu_\zeta$ be the finite complex measure on $\mathcal C$ obtained by integrating $e^{i\zeta\cdot u}$ against $\nu$. Its Laplace transform
+\begin{equation}\label{eq:lap}
+ F_\nu(\zeta,\ell)=\int_\mathcal C e^{-h\cdot\ell/2}\,\nu_\zeta(dh)
+\end{equation}
+is holomorphic in the tube $\operatorname{Re}\ell\in\mathcal D$. Here is the required domination without compactness. For $\ell_0=\mathsf a(A_0)$ with $A_0>0$,
+\[
+ h\cdot\ell_0=\operatorname{tr}((\Sigma(h)-\Sigma_*)A_0)
+ \ge-\operatorname{tr}(\Sigma_*A_0).
+\]
+For all sufficiently small coordinate perturbations of $\ell_0$, strictly positive-definite lifts are provided by $A_0+\sum_j\delta_j E_j$. Therefore
+\[
+ e^{-h\cdot\ell_0/2}e^{\varepsilon\sum_j|h_j|}
+ \le \sum_{\omega\in\{-1,1\}^k}
+          e^{-h\cdot(\ell_0+2\varepsilon\omega)/2}
+\]
+is uniformly bounded on $\mathcal C$ for sufficiently small $\varepsilon>0$. This gives dominated analytic expansion in a neighborhood of any point in the tube, since imaginary parts do not change the modulus. The same argument works with a finite complex signed measure $\nu_\zeta$.
+
+For each $\zeta$ in the open dense set just found, equality of the group laws implies $F_\nu(\zeta,\ell)=0$ on a nonempty real open subset of $\mathcal D$. The tube is connected by convexity. Holomorphic uniqueness, first complexifying a small real box coordinate by coordinate and then continuing, gives zero throughout the tube. Fix $\ell_0\in\mathcal D$. Evaluating at $\ell_0+i\beta$ for every $\beta\in\mathbb R^k$ gives the zero Fourier transform of the finite measure $e^{-h\cdot\ell_0/2}\nu_\zeta(dh)$. Fourier uniqueness and the strictly positive tilt imply $\nu_\zeta=0$.
+
+Finally for any Borel $C\subseteq\mathcal C$, the finite signed measure $\nu(\cdot\times C)$ on $U$ has Fourier transform $\nu_\zeta(C)=0$ on a dense set of $\zeta$. By continuity of the Fourier transform of a finite measure, it vanishes everywhere. Fourier uniqueness gives $\nu(\cdot\times C)=0$, and rectangles generate the joint Borel sigma-algebra, so $\nu=0$. This last density-and-continuity step avoids any assumption of exponential moments in the unknown mean.
+\end{proof}
+
+\section{Local smooth counterexamples below the threshold}
+\begin{proof}[Necessity in Theorem~\ref{thm:main}]
+Suppose the differential condition fails everywhere. Then $\mathcal J_m$ has empty interior by the rank argument. It is semialgebraic by the Tarski--Seidenberg theorem, since it is a polynomial image of a Euclidean space. A semialgebraic set of empty interior is contained in the zero set of a nonzero real polynomial: express the set by a finite Boolean combination of polynomial sign conditions and discard identically zero polynomials. At any point where none of the remaining polynomials vanishes, their signs persist in a neighborhood, so membership would imply interior. The product of these nonzero polynomials therefore vanishes on the set.
+
+Choose such a nonzero real polynomial $P_0(\zeta,\ell)$ annihilating $\mathcal J_m$. The image is invariant under $(\zeta,\ell)\mapsto(-\zeta,\ell)$, by also replacing $w$ by $-w$ in \eqref{eq:image}. Thus
+\[
+ P(\zeta,\ell)=P_0(\zeta,\ell)P_0(-\zeta,\ell)
+\]
+is a nonzero real polynomial still vanishing on the image and even under simultaneous reversal of all mean Fourier coordinates. In particular every monomial has even total degree in $\zeta$. Also $P(0,0)=0$ by taking zero arguments.
+
+In any prescribed nonempty relative open parameter neighborhood choose a nonzero real smooth compactly supported bump $f(u,h)$, with its support in a smaller closed ball contained in that neighborhood. Let
+\[
+ v=P(i\partial_u,2\partial_h)f
+\]
+using the commuting constant-coefficient partial differential operators in the indicated coordinates. Although this notation uses $i$, the even total mean-derivative order in every monomial ensures that $v$ is real. It is a compactly supported smooth signed density in the same smaller ball. Integration by parts gives its Fourier--Laplace transform
+\[
+ F_v(\zeta,\ell)=P(\zeta,\ell)F_f(\zeta,\ell),
+\]
+because $i\partial_{u_j}$ has multiplier $\zeta_j$ for the Fourier convention $e^{i\zeta\cdot u}$ and $2\partial_{h_j}$ multiplier $\ell_j$ for $e^{-h\cdot\ell/2}$. This vanishes on every observable point, and $\int v=0$ by $P(0,0)=0$.
+
+Moreover $v$ is nonzero. If it were zero, the entire compact-support transform $F_f$ would vanish on the nonempty real open set where $P\ne0$, hence identically by analytic uniqueness. Taking purely imaginary covariance transform arguments then gives zero ordinary Fourier transform of $f$, a contradiction.
+
+Choose a smooth nonnegative probability density $g$ in a slightly larger ball still within the parameter neighborhood, strictly positive on the support of $v$. For some sufficiently small $\varepsilon>0$ the two densities
+\[
+ g+\varepsilon v,\qquad g-\varepsilon v
+\]
+are nonnegative, smooth, distinct, and integrate to one. Their group characteristic functions coincide by \eqref{eq:char} and the vanishing multiplier on $\mathcal J_m$. Thus their grouped laws are identical. This proves the local negative assertion and necessity.
+\end{proof}
+
+\section{Concrete thresholds and equivalent formulas}
+Define the intrinsic covariance restriction dimension
+\[
+ r_*(V)=\min\{\dim W:\ W\subseteq\mathbb R^d\text{ linear},\
+                   H\in V,\ H|_W=0\ \Longrightarrow H=0\}.
+\]
+It is zero if $V=0$, at most $d$ always, and for $k>0$ at most $k$: if the current common annihilator is nonzero, choose a nonzero $H$ in it and a vector $y$ with $Hy\ne0$; adjoining $y$ strictly decreases that annihilator dimension.
+
+\begin{corollary}\label{cor:dim}
+If $V\ne0$, the minimal group size for full unknown mean $U=\mathbb R^d$ is $r_*(V)+1$; for known mean $U=0$ it is $r_*(V)$. For arbitrary affine mean direction $U$, it is one of $r_*(V)$ and $r_*(V)+1$, with the choice decided exactly by \eqref{eq:criterion} at $m=r_*(V)$. If $V=0$, group size one suffices for every $U$.
+\end{corollary}
+\begin{proof}
+For full unknown mean the second requirement in \eqref{eq:criterion} is vacuous, so existence is equivalent to a restriction-injective subspace of dimension at most $m-1$. For known mean, the second requirement is $H\eta=0$, giving precisely a restriction-injective span of the columns of $Y$ together with $\eta$, of dimension at most $m$. For general $U$, $m\ge r_*+1$ always works by taking $Y$ with suitable range. If $m<r_*$, the span of the columns of $Y$ and $\eta$ has dimension less than $r_*$, so some nonzero $H$ annihilates that span and satisfies \eqref{eq:criterion} for every choice. The asserted dichotomy follows. With known covariance ordinary Gaussian Fourier deconvolution identifies the mean distribution from one observation.
+\end{proof}
+
+\begin{corollary}\label{cor:full}
+For full covariance variability $V=\operatorname{Sym}_d$, the minimal group size is
+\[
+ \begin{cases}
+ d+1,&U=\mathbb R^d,\\
+ d,&U\subsetneq\mathbb R^d .
+ \end{cases}
+\]
+In particular even one known linear constraint on the mean lowers the threshold by one.
+\end{corollary}
+\begin{proof}
+For $V=\operatorname{Sym}_d$, $r_*=d$: every proper subspace has a nonzero annihilating rank-one symmetric matrix. This gives the full-mean case and the lower bound $d$ for any mean. For a proper $U$, take a nonzero vector $v\in U^\perp$, choose the $d-1$ columns of $Y$ to span $v^\perp$, and put $\eta=v$. Any symmetric $H$ annihilating $Y$ is a scalar multiple of $vv^\top$. If $H\eta\in U$ then that scalar is zero since $v\notin U$. The criterion holds at $m=d$.
+\end{proof}
+
+\subsection{Covariance-projection criterion}
+For the full-mean and fixed-mean cases one can equivalently use the projected rank cone
+\[
+ \mathcal D_r=\{\mathsf a(B): B\ge0,\ \operatorname{rank}B\le r\}.
+\]
+With full mean, identifiability is equivalent to nonempty interior of $\mathcal D_{m-1}$; with known mean it is equivalent to nonempty interior of $\mathcal D_m$. Indeed this is the polynomial image of $Y\mapsto\mathsf a(YY^\top)$ for $d$-by-$r$ matrices $Y$. Its derivative has full row rank exactly when no nonzero $H\in V$ annihilates $Y$, by
+\[
+ \delta Y\mapsto\left(2\operatorname{tr}((E_jY)^\top\delta Y)\right)_{j=1}^k.
+\]
+Thus $\mathcal D_r$ has interior exactly when a restriction-injective subspace of dimension at most $r$ exists. In particular a necessary dimension inequality for $0\le r\le d$ is
+\[
+ k\le dr-r(r-1)/2.
+\]
+The right side is the dimension of restrictions of symmetric $d$-by-$d$ matrices to an $r$-dimensional subspace: the restriction determines an $r$-by-$r$ symmetric block and a $(d-r)$-by-$r$ cross block.
+
+For full mean in this special case, the local obstruction can be written particularly simply. If $m\le d$ and $V=\operatorname{Sym}_d$, the polynomial
+\[
+ P(\eta,A)=\det(A-\eta\eta^\top/m)
+\]
+vanishes on every observed scatter. In symmetric covariance coordinates, a real constant-coefficient differential operator with this multiplier is
+\[
+ \det\big(D_\Sigma+m^{-1}\nabla_\mu\nabla_\mu^\top\big),\qquad
+ (D_\Sigma)_{jj}=2\partial_{\Sigma_{jj}},\quad
+ (D_\Sigma)_{j\ell}=\partial_{\Sigma_{j\ell}}\quad(j\ne\ell).
+\]
+All operators commute, and the factors account for the off-diagonal entries of the trace pairing. Applied to a compact bump, this is the explicit nonidentification mechanism of the general theorem.
+
+\subsection{Examples}
+For isotropic covariance variability $V=\operatorname{span}\{I_d\}$, $r_*=1$, since any nonzero vector determines a scalar multiple of the identity by restriction. For all diagonal covariance variability, $r_*=1$ as well: choose a vector with every coordinate nonzero. Thus group size two is necessary and sufficient for full unknown mean in either case, and one suffices for known mean.
+
+More generally suppose $V$ consists of arbitrary independent symmetric diagonal blocks of sizes $d_1,\ldots,d_j$ in a fixed orthogonal decomposition. Then $r_*=\max_i d_i$. For $r$ at least this maximum, choose a $d$-by-$r$ matrix with every block row of full row rank. Its range is restriction-injective since each covariance perturbation block must annihilate its corresponding full-rank block row. Conversely if $r<d_i$ for some block, a nonzero rank-one perturbation supported in that block annihilates any candidate $r$-dimensional range. Hence the exact thresholds are $1+\max_i d_i$ for full mean and $\max_i d_i$ for known mean.
+
+For an arbitrary mean direction space, further restrictions can only help: if $U_1\subseteq U_2$, condition \eqref{eq:criterion} is no harder to achieve for $U_1$. The exact decision for either of the two possible threshold sizes is the finite-dimensional linear-algebraic criterion itself.
+
+\section{Scope}
+These results concern exact identification from the law of a group sharing one latent parameter, over the unrestricted Borel mixture class on the stated affine domains. They include compactly supported smooth counterexamples below every failed threshold, even in arbitrarily small open neighborhoods. They do not assert minimal group sizes for finite-component mixture models, independent latent draws, nonlinear constraints on the parameter manifold, or dependent conditional observations.
+
+\begin{thebibliography}{9}
+\bibitem{NN} N. N. Nguyen and X. Nguyen, \emph{Identifiability of infinite location-scale Gaussian mixtures}, arXiv:2611.29836v1 (2026). \url{https://arxiv.org/abs/2611.29836}.
+\bibitem{VS} R. A. Vandermeulen and C. D. Scott, \emph{An operator theoretic approach to nonparametric mixture models}, arXiv:1607.00071v2 (2016). \url{https://arxiv.org/abs/1607.00071}.
+\bibitem{VSa} R. A. Vandermeulen and R. Saitenmacher, \emph{Generalized identifiability bounds for mixture models with grouped samples}, arXiv:2207.11164 (2022). \url{https://arxiv.org/abs/2207.11164}.
+\bibitem{RVS} A. Ritchie, R. A. Vandermeulen and C. Scott, \emph{Consistent estimation of identifiable nonparametric mixture models from grouped observations}, arXiv:2006.07459 (2020). \url{https://arxiv.org/abs/2006.07459}.
+\bibitem{Muirhead} R. J. Muirhead, \emph{Aspects of Multivariate Statistical Theory}, Wiley, 1982.
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998.
+\bibitem{Hirsch} M. W. Hirsch, \emph{Differential Topology}, Springer, 1976.
+\bibitem{Rudin} W. Rudin, \emph{Fourier Analysis on Groups}, Wiley, 1962.
+\end{thebibliography}
+\end{document}
+
