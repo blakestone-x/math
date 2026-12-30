@@ -1,0 +1,7 @@
+# Verification
+
+Root independent audit PASS and independent referee FULL PASS; both reconstructed the stable entry time and normalized cube change of variables, exact uniform relative exponential tail with competing-coordinate law and moments, stable face eligibility, plateau interval, shrinking-coordinate uniform continuity, exact positive factor H_m, and off-plateau nonzero-slope integrals. Both confirmed that ties concern candidate dimensions, not repeated rates.
+
+Primary: arXiv:2612.47162v1, Assumptions P and L, Lemmas 3.6–3.7, Proposition 2.5, Theorems 8.3–8.4, and Appendix G. Exact source and title overlap had been cleared when the first same-source work started (main 49207b8bf457fe4eaef0260cbe6725b5c58eda47); core and local obstruction have since been published, so this is explicitly a same-source companion. Additional rolling-90-day and older semantic checks for tied exponents, logarithmic occupation, local saddle transit and flux constants located the source scope and adjacent Dulac-time literature, not the precise conditional occupation/visit theorem. Priority remains provisional. Refresh current main before release.
+
+The proof requires stronger conditional density and, for the logarithmic coefficient, full strictly positive continuous facet densities. No assertion of weaker G/GUpBnd implying these assumptions, no unrestricted tied-case resolution, no actual global physical example, and no formal Lean or external referee claim. No numerical evidence is used. Actual manuscript compilation by publication coordinator.

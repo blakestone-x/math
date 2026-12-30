@@ -1,0 +1,9 @@
+# Verification
+
+Two independent analytical reviews passed all stated clauses, including the generalized MRA nondegeneracy argument, finite-grid transfers, Khinchine/associate norm estimates, Fourier averaging, Hardy-to-Boyd deduction, sufficient finite multiplier bounds, closed span and restricted weak convergence. The second reviewer identified and repaired the indexing of the MRA detail spaces: wavelets at length 2^{-j} span V_{j+1} minus V_j in the conventional increasing-frequency notation, so vanishing at j>=1 puts the primitive in V_1, not vanishing at j>=2. The proof uses j>=1, sufficient for the shift construction. This correction is incorporated in the manuscript and leaves every theorem clause unchanged.
+
+No numerical tests or formal proof-assistant verification are claimed. Both reviews are analytic.
+
+Primary source rechecked December 30, 2026: [arXiv:2612.46359v1](https://arxiv.org/abs/2612.46359), the only listed version. Its Theorems 1.1 and 4.1 assume reflexivity; Theorem 3.5/Corollary 3.6 give the averaging identity and limit; Lemma 5.1 gives good windows; Theorems 4.15 and 5.2 provide related nondegeneracy/shift ingredients. The earlier Soardi and Karlovich sufficiency results, classical Boyd interpolation and standard Calderón–Zygmund bounds are credited.
+
+A rolling 90-day and older equivalent-terminology literature search, exact source and author search in the public problem registry, and repository overlap screening found no exact earlier statement of the finite-multiplier necessity in this scope. The canonical repository was checked at c675430ea774c528853f9e81dea616d462a2348c and its complete one-commit delta to 8d6a84241f77542a945bc495fe5e57f29a7a0976; the delta concerns cold-saddle dynamics and PL balls only. Such screening is not a definitive priority guarantee.
