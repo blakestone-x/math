@@ -189,4 +189,6 @@
 
 | Formal convex analysis | [Canonical symmetric row quotient](Analysis/Solberg-MatrixLogarithmConvexity-MO478522-ExactFinitePSDClassification-SupportGraphTrichotomy-20261230/Lean/ClassQuotient/README.md): 21 additional Lean declarations yielding the exact finite simplex tangent Hessian criterion for singular matrices as well; 73 total. |
 
+| Metric geometry | [Hilbert-ball volume comparison](Geometry/AlvarezPaiva-VernicosYang-HilbertBallVolume-ExactUnitSquare-AndSmoothCovarianceExpansion-20261230/README.md): explicit square unit ball exceeds hyperbolic volume; exact smooth symmetric small-radius covariance coefficient with ellipsoid equality. Vernicos–Walsh 2020 small-ball failure credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
