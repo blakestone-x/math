@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ostar}{O^*}
+\title{Subexhaustive exact algorithms for finite-monoid\\neighborhood constraints and generalized domination}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed pair of ultimately periodic sets $\sigma,\rho\subseteq\mathbb N_0$, we give deterministic $\Ostar((2-\varepsilon)^n)$ algorithms for existence, exact counting, minimum and maximum cardinality of $(\sigma,\rho)$-dominating sets, and for minimizing the number of violated neighborhood conditions at a prescribed cardinality. This answers the ultimately periodic case of a question posed by Fomin, Golovach, Kratochv\'{i}l, Kratsch and Liedloff in 2009. The underlying result applies to all fixed-size finite commutative monoid neighborhood constraints with a fixed number of vertex labels. Splitting the vertex set into two halves, we encode the number of violated conditions as an ordinary Boolean inner product. Moderate-dimensional offline dominance counting and exact bichromatic Hamming farthest-neighbor search then give a constant saving in the exponential base.
+\end{abstract}
+
+\section{Introduction}
+A subset $S$ of the vertices of a finite simple graph $G$ is a $(\sigma,\rho)$-dominating set when, for every vertex $v$,
+\[
+|N(v)\cap S|\in
+\begin{cases}\sigma,&v\in S,\\\rho,&v\notin S.\end{cases}
+\]
+In the conclusion of their paper \emph{Sort and search: Exact algorithms for generalized domination}, Fomin et al.~\cite{sort} ask whether a running time $(2-\varepsilon)^n$ is possible for arbitrary choices of $\sigma$ and $\rho$. Their algorithms settle singleton, single progression, and additional small-cardinality cases; the companion branching work \cite{branch} settles other restricted families. We address the whole class of fixed ultimately periodic sets, not necessarily a single arithmetic progression and with arbitrary finite exceptions. The result does not settle the question for arbitrary nonperiodic sets.
+
+We also obtain a general-graph algorithm for the partial variant studied on bounded-treewidth graphs by Greilhuber and Marx~\cite{partial}. Besides its application to domination, the argument works for different local predicates and different finite aggregation monoids at different vertices. Here $O^*$ suppresses polynomial factors in input size, and constants in the exponential saving depend on the fixed state and label bounds.
+
+\section{The finite-state theorem}
+Fix integers $q\ge2$ and $D\ge1$. Each vertex receives a label in $[q]$. Each vertex $v$ has a commutative monoid $M_v$ with at most $D$ elements and identity $e_v$, an acceptance predicate $P_v:[q]\times M_v\to\{0,1\}$, and for each neighbor $u$ a contribution map $f_{vu}:[q]\to M_v$. For a labeling $a$, the condition at $v$ is
+\[
+P_v\left(a(v),\bigoplus_{u\in N(v)} f_{vu}(a(u))\right)=1.
+\]
+The monoid tables, maps, and predicates are explicitly given. They need not be identical across vertices. One may restrict the label list at each vertex and impose lower, upper, or exact counts of each of the $q$ labels.
+
+\begin{theorem}
+For fixed $q,D$, there is an $\varepsilon>0$ such that feasibility, exact counting of feasible labelings, and finding a witness take deterministic $O^*((q-\varepsilon)^n)$ time. Minimizing or maximizing the number of violated local conditions, and returning a witnessing labeling, take deterministic $O^*((q-\varepsilon')^n)$ time for some $\varepsilon'>0$. All optional label lists and cardinality constraints above are allowed. Fixed bounded nonnegative integer penalties on violations are also allowed in the optimization result.
+\end{theorem}
+
+\begin{proof}[Proof: the violation identity]
+Partition $V=A\mathbin{\dot\cup}B$ with sizes differing by at most one. For each side labeling $a:A\to[q]$ and $b:B\to[q]$, compute the partial aggregates
+\[
+x_v(a)=\bigoplus_{u\in N(v)\cap A}f_{vu}(a(u)),\qquad
+y_v(b)=\bigoplus_{u\in N(v)\cap B}f_{vu}(b(u)).
+\]
+Empty sums are identities. Every vertex has full aggregate $x_v(a)\oplus y_v(b)$ under the combined labeling $a\cup b$.
+
+For every tuple $(v,s,x,y)$ with $s\in[q]$, $x,y\in M_v$ and
+\[
+P_v(s,x\oplus y)=0,
+\]
+introduce one coordinate in two Boolean vectors $U(a)$ and $W(b)$. In that coordinate set
+\begin{align*}
+U(a)&=\mathbf1\{x_v(a)=x\}\,\mathbf1\{v\notin A\text{ or }a(v)=s\},\\
+W(b)&=\mathbf1\{y_v(b)=y\}\,\mathbf1\{v\notin B\text{ or }b(v)=s\}.
+\end{align*}
+The membership indicators are understood to be true when the vertex is outside the indicated side; no undefined label is tested. A coordinate contributes one to the inner product precisely when its indicated local state is the actual state of the combined labeling. For every vertex there is exactly one actual triple $(s,x,y)$. Its coordinate exists exactly when the condition is violated. Therefore
+\begin{equation}
+\boxed{\quad \langle U(a),W(b)\rangle
+=\#\{v:\text{the local condition at }v\text{ is violated}\}.\quad}
+\label{eq:dot}
+\end{equation}
+The dimension $d$ is at most $qD^2n$. The lists, including aggregate computations, are produced in $O^*(q^{\lceil n/2\rceil})$ time. Any illegal individual label can be discarded at enumeration.
+\end{proof}
+
+\subsection{Feasibility and exact counting}
+Equation~\eqref{eq:dot} says that a pair is feasible exactly when
+\[
+W(b)\le \mathbf 1-U(a)
+\]
+coordinatewise. We use the offline dominance range-counting theorem of Chan~\cite[Theorem 3.1]{chan}: for a fixed $c>1$, $N$ points and $N$ queries in dimension at most $c\log N$ can be handled deterministically in $N^{2-\delta(c)}$ time for some $\delta(c)>0$. The result uses the derandomized Boolean orthogonal-vector algorithm; the online reporting bound is not needed.
+
+Set $N=q^{\lceil n/2\rceil}$. For multiplicities, append a distinct positive ID coordinate to each actual data point, with query bound $N$. Pad the data list to $N$ with distinct IDs above $N$; such dummy points never contribute. Pad the query list to $N$ and ignore added queries. If distinct query points are desired, a separate coordinate of nonnegative query IDs with zero for every data point suffices. Thus identical aggregate signatures count as distinct assignments, as required. Dimension remains $O(\log N)$, coordinate lengths are polynomially bounded, and the sum of actual query counts is exactly the number of feasible labelings. For a positive query, a scan of the data list recovers a witnessing pair.
+
+To impose cardinality constraints, group the two lists by their $q$ label counts. There are at most $(n+1)^q$ possible groups per side. Solve the problem separately for every compatible group pair and sum the answers, or choose an optimum cardinality among successful pairs. Every labeling occurs in exactly one pair. This also covers feasibility with nonempty selection. Since $q,D$ are fixed, the running time is
+\[
+O^*\big(N^{2-\delta(c)}\big)
+=O^*\big(q^{(1-\delta(c)/2)n}\big).
+\]
+Small orders can be handled by direct enumeration.
+
+\subsection{Partial optimization}
+For each of the Boolean vectors of dimension $d$ define
+\[
+U'=(U,\mathbf1-U,0^d),\qquad W'=(W,0^d,\mathbf1-W).
+\]
+Both vectors have Hamming weight $d$, and their inner product remains $\langle U,W\rangle$. Hence their Hamming distance is
+\begin{equation}
+\operatorname{dist}_H(U',W')=2d-2\langle U,W\rangle.
+\label{eq:hamming}
+\end{equation}
+The minimum violation count is therefore given by a maximum bichromatic Hamming distance. The maximum violation count is given by a minimum distance.
+
+Alman, Chan and Williams~\cite[Theorem 1.4 and Remark 3 in Section 5]{acw} provide deterministic exact offline bichromatic nearest/farthest-neighbor search for $N$ points of each color in dimension $c\log N$ in time $N^{2-1/O(c\log^2 c)}$. For every fixed $c>1$ this is a strict constant saving. It returns a nearest or farthest blue neighbor for each red point, so a globally optimum pair and its labeling are recovered.
+
+Again group by label counts. Ignore empty group pairs; pad nonempty ones by duplicating members to size $N$. This does not affect their extrema. Distinctness can be enforced without changing the extremizing pairs: append two side-specific ID blocks. In the first, a red point uses a binary ID encoded as complementary bit pairs of length $2\lceil\log_2N\rceil$ while all blue points have zeros. The second block reverses the sides. Every cross distance increases by the same $2\lceil\log_2N\rceil$. Thus dimension remains $O(\log N)$ and the source neighbor-search theorem applies. A fixed nonnegative integer penalty on each violated vertex is handled by duplicating its forbidden-state coordinates according to that penalty. This proves the optimization statement of the theorem. We make no claim here about counting labelings with a prescribed positive violation count or about unbounded binary violation penalties.
+
+\section{Applications to domination}
+\begin{corollary}
+For every fixed pair of ultimately periodic sets $\sigma,\rho\subseteq\mathbb N_0$, there is an $\varepsilon>0$ such that existence, exact counting, and minimum and maximum cardinality of $(\sigma,\rho)$-dominating sets are solvable deterministically in $O^*((2-\varepsilon)^n)$ time. The partial problem with size bound $k$ and at most $\ell$ violated vertices has the same form of bound, possibly with a different $\varepsilon$. Witnesses can be returned.
+\end{corollary}
+\begin{proof}
+Choose a common threshold $h\ge0$ and common period $p\ge1$ beyond which membership in either set depends only on the residue modulo $p$. On $\mathbb N_0$ define
+\[
+i\sim j\iff (i=j<h)\ \text{or}\ (i,j\ge h\text{ and }i\equiv j\pmod p).
+\]
+This equivalence is compatible with addition: equal small numbers remain equal after adding the same number, while equal residues above $h$ remain above $h$ and congruent. Consequently $M=\mathbb N_0/{\sim}$ is a finite commutative monoid of size $h+p$. The membership sets descend to well-defined subsets of $M$. Label a vertex $1$ when selected and $0$ otherwise. A neighboring selected vertex contributes $[1]$ and an unselected one $[0]$; the predicate checks membership in $\sigma$ or $\rho$ according to the vertex's own label. Apply the theorem with $q=2$, $D=h+p$. Cardinality constraints and the partial objective have exactly the desired meaning.
+\end{proof}
+
+A set is finite or cofinite precisely when it is ultimately periodic with period one (including the empty set). The corollary therefore includes all fixed finite/cofinite pairs, all combinations of fixed residue classes with finite exceptions, and different vertex-specific accepting sets whose thresholds and periods admit a common fixed bound. It also extends directly to neighborhood sums of nonnegative binary-encoded integer weights, since the contributions can first be reduced to the fixed finite quotient. Several local counters can be encoded using direct products of a fixed number of such monoids. With a fixed number of colors the theorem handles analogous local color-count conditions.
+
+Greilhuber and Marx~\cite[Definition 1.4]{partial} define partial generalized domination using exactly the same satisfied/violated vertex criterion and bounds on the selected set size and number of violated vertices. Their analysis determines tight treewidth-dependent bases for the relevant finite and simple-cofinite cases; our result gives a saving in the base as a function of the total number of vertices, not an improvement to their treewidth bounds.
+
+\section{Scope}
+The commutative aggregation hypothesis is not needed if each vertex's neighborhood is ordered consistently with a common global vertex order: split into a prefix and suffix and use ordered monoid products. The full product is the product of the two partial products in that order. This includes regular-language predicates on the ordered neighborhood labels via finite transition monoids. Arbitrarily unrelated local orders are not covered by this observation.
+
+The result relies on a fixed number of labels and a fixed upper bound on the monoid sizes. Neither the proof nor its applications assert a uniform improvement for arbitrary nonperiodic $\sigma,\rho$, unbounded state size, or a number of labels growing with the input. The fast offline-search routines are established algorithms; the reduction uses their ability to process forbidden local-state pairs and, through~\eqref{eq:hamming}, exact violation counts.
+
+\begin{thebibliography}{9}
+\bibitem{sort} F. V. Fomin, P. A. Golovach, J. Kratochv\'{i}l, D. Kratsch, and M. Liedloff. Sort and search: Exact algorithms for generalized domination. \emph{Information Processing Letters} 109(14), 795--798, 2009. \href{https://doi.org/10.1016/j.ipl.2009.03.023}{doi:10.1016/j.ipl.2009.03.023}.
+\bibitem{branch} F. V. Fomin, P. A. Golovach, J. Kratochv\'{i}l, D. Kratsch, and M. Liedloff. Branch and recharge: Exact algorithms for generalized domination. \emph{Algorithmica} 61, 252--273, 2011.
+\bibitem{chan} T. M. Chan. Orthogonal range searching in moderate dimensions: k-d trees and range trees strike back. \href{https://tmc.web.engr.illinois.edu/high_ors3_17.pdf}{Author manuscript}, March 2017, Theorem 3.1.
+\bibitem{acw} J. Alman, T. M. Chan, and R. Williams. Polynomial representations of threshold functions and algorithmic applications. \href{https://arxiv.org/abs/1608.04355}{arXiv:1608.04355}, 2016, Theorem 1.4 and Remark 3.
+\bibitem{partial} J. Greilhuber and D. Marx. The price of being partial: Complexity of partial generalized dominating set on bounded-treewidth graphs. \emph{ESA 2026}, Article 97. \href{https://doi.org/10.4230/LIPIcs.ESA.2026.97}{doi:10.4230/LIPIcs.ESA.2026.97}.
+\end{thebibliography}
+\end{document}
