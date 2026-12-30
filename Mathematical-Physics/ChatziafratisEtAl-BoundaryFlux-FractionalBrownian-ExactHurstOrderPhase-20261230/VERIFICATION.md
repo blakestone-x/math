@@ -1,0 +1,7 @@
+# Verification record
+
+The frozen mathematical arguments (main Hurst–order theorem, 16,853 bytes; mean-square PDE traces, 4,971 bytes) were independently reconstructed by the literature/audit worker and by the coordinating reviewer. Both returned hard mathematical passes. They checked the causal covariance comparison, kernel domination including the nonstationary (H+1/mge1) case, strong continuous second-chaos convergence, critical and subcritical covariance constants, Gaussian operator norm estimates and joint independence, and the Laplace transfer/trace arguments. These are internal proof audits, not external peer review or Lean formalization.
+
+The primary source's final remark and the actual complete six-page He WRS-P004767-v1 PDF were checked. He's theorem covers the Brownian fourth-order case, not all orders or Hurst parameters. The exact-source and targeted historical searches found no matching theorem in that broader scope. Continuous Breuer–Major and continuous Toeplitz quadratic-form limit theory are cited. This search does not establish absolute historical priority.
+
+The PDF was compiled twice successfully after bibliography corrections, with no warnings or overfull/underfull boxes in the second-pass log. All seven rendered pages were visually inspected. No claims are made for (H<1/2), general odd orders beyond KdV, or PDE uniqueness outside the decaying Laplace class.
