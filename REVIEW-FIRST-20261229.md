@@ -4,6 +4,19 @@
 
 
 
+## Latest high-priority review shortlist (29 December, 21:53 CST)
+
+Current editorial recommendation based on breadth and exact source-question scope, not confirmed priority:
+
+1. [Miller: all finite abelian Bernoulli group matrices](Probability/Miller-BernoulliGroupMatrices-AllFiniteAbelianGroups-CompleteAsymptotics-20261230/README.md): complete 2025 thesis question, relative asymptotics even for rare events; prior cyclic case credited.
+2. [Verreault–Xu: four classical groups and bounded-row characters](Probability/VerreaultXu-HarperBeyondSquareRoot-ClassicalGroups-BoundedRowCharacters-20261230/README.md): growing ranks/powers without relative restrictions, broad random-matrix character theorem.
+3. [Sharp restless temporal path complexity boundary](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-RestlessTemporalPath-SharpFeedbackConnectionThreshold-20261230/README.md): full source question, polynomial at at most one versus NP-complete at exactly two.
+4. [Geodesic finite homogeneity](Geometry/LebedevaPetrunin-GeodesicHomogeneity-Q54-AllFiniteOrders-20261230/README.md): every finite homogeneity order can fail the next, general geodesic spaces; not complete/separable subclasses.
+5. [Bank of identical fractal spectra](Fractal-Geometry/BanajiKolossvary-BedfordMcMullen-Q28-IdenticalUniformSpectra-AllRationalAnisotropies-LaurentCriterion-20261230/README.md): full Q2.8, shared spectra but differing support dimension and exact algebraic classification.
+6. [Squarefree congruence prediction classification](Number-Theory/Gaba-SelfQuotientClassNumberCorrection-CompleteSquarefreeCongruenceClassification-20261230/README.md): exact classification and minimum error; [47 finite Lean declarations](Number-Theory/Gaba-SelfQuotientClassNumberCorrection-CompleteSquarefreeCongruenceClassification-20261230/lean/README.md); class-field steps prose.
+
+All are internal research results, not external peer review. Earlier ranked highlights remain below.
+
 ## Selected current highlights, ranked for outside review (29 December, 20:36 CST)
 
 Provisional editorial selection of breadth, exact open-question relevance and checking strength. This is not human peer review or a claim of global priority. Each link explains the exact scope and prior credit.
@@ -99,7 +112,14 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - **[Maximum products of proper metric spaces](Geometry/Ishiki-ProperMaximumProducts-PointedRoots-CompactHomogeneousCancellation-20261230/README.md).** Proper max-product cancellation with compact common factor, pointed cancellation given aligned orbit (hence homogeneous common factor), and unique pointed roots given aligned diagonal orbit. Extends earlier compact-chain component argument using closed balls and marked closures. Scope restricted to maximum products and stated hypotheses.
 
 
+### Classical-group characters and nonuniqueness of fractal spectra (30 December 2026)
+
+- **[Beyond square-root cancellation for classical compact groups](Probability/VerreaultXu-HarperBeyondSquareRoot-ClassicalGroups-BoundedRowCharacters-20261230/README.md).** Symplectic symmetric and orthogonal harmonic symmetric characters have all p<2 absolute moments tending to zero for arbitrary simultaneous growth of rank and power; extends to arbitrary bounded Young-diagram row count for all four classical groups. Exact weighted Gaussian shift via two-slot invariant theory, and likelihood-ratio martingale separation. Source unitary result, classical FFT and Jacobi–Trudi credited; no unreduced O, unrestricted row count or rates claim.
+- **[Bedford–McMullen spectra: full Banaji–Kolossváry Q2.8](Fractal-Geometry/BanajiKolossvary-BedfordMcMullen-Q28-IdenticalUniformSpectra-AllRationalAnisotropies-LaurentCriterion-20261230/README.md).** One common all-real uniform Lq spectrum for every rational anisotropy ≥2, despite incompatible grids and support Hausdorff dimensions dense in a nondegenerate interval. Exact algebraic criterion for cross-grid equality and all-real packing proof. No general bi-Lipschitz characterization. Both manuscripts independently internally audited.
+
+
 ## Recent dated release ledger
+- **30 December, 03:53 UTC:** [Verreault–Xu classical-group extension](Probability/VerreaultXu-HarperBeyondSquareRoot-ClassicalGroups-BoundedRowCharacters-20261230/README.md) and [Banaji–Kolossváry Q2.8 equal spectra](Fractal-Geometry/BanajiKolossvary-BedfordMcMullen-Q28-IdenticalUniformSpectra-AllRationalAnisotropies-LaurentCriterion-20261230/README.md).
 - **30 December, 03:50 UTC:** [Full Miller finite abelian group-matrix asymptotics](Probability/Miller-BernoulliGroupMatrices-AllFiniteAbelianGroups-CompleteAsymptotics-20261230/README.md) and [Ishiki proper maximum product companion](Geometry/Ishiki-ProperMaximumProducts-PointedRoots-CompactHomogeneousCancellation-20261230/README.md).
 - **30 December, 03:47 UTC:** [Ishiki compact-chain-component products](Geometry/Ishiki-ProperMetricSpaces-CompactChainComponents-LpCancellationRoots-20261230/README.md) and [Maubach tuple density theorem](Number-Theory/Maubach-MonomialSquareForms-ExactTupleDensityExponents-20261230/README.md).
 - **30 December, 03:44 UTC:** [Restless temporal path sharp threshold](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-RestlessTemporalPath-SharpFeedbackConnectionThreshold-20261230/README.md) and [temporal spanning-tree Lean core](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-TemporalSpanningTree-TreewidthFeedbackConnection-FPT-20261230/lean/README.md).
