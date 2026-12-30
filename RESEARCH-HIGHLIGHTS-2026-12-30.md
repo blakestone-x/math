@@ -2,6 +2,7 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Algebra / group diameter | [Full uniform sublogarithmic threshold and sharp worst-group parameter order](Algebra/Bayasgalan-FrattiniClassTwoGroups-SharpDiameterAndOptimalExistence-20261230/Kelvin-Full-Uniform-Threshold/README.md): Bayasgalan §4 fixed-p density question answered; diam = O_p(d+n/log(2+n/d)) uniformly over all groups and generating sets, matching maximum order, canonical minimum and free leading coefficient credited. Triple upper and dual lower internal audits; external review pending. |
 | Discrete geometry | [Admissible ℓp lattice balls](Geometry/WangZhang-AdmissibleLpLatticeBalls-ExactSparsePhases-PrescribedAbelianQuotients-20261230/README.md): exact sparse high-exponent thresholds, all fixed finite group leading dimensions, exact fractional 2-group optimum for all p ≥ 1. |
 | Analysis | [Complete q-Fourier monotone image and weak stable endpoint](Analysis/SandorLimaHontiTsallis-qFourier-GlobalMonotoneStableAdmissibility-20261230/GeneralImageAndRelaxedStableEndpoint/README.md): arbitrary-target exact iff, weighted measure-valued inverse and α=2 plateau. |
 | Algebra | [Modular rank stability of virtually free groups](Algebra/Willis-VirtuallyFreeGroups-Q37-MixedModularRankStability-CyclicSylowEdges-20261230/README.md): same-size linear repair including cyclic Sylow endpoints of modular edges and arbitrary vertex groups along nonmodular edges. |

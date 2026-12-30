@@ -4,7 +4,26 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live routing update — 11:36 UTC, December 30
+### Live routing refresh — 12:25 UTC, December 30
+
+The Bayasgalan class-two uniform density question has an internally audited complete proof and matching worst-group parameterwise order ([package](Algebra/Bayasgalan-FrattiniClassTwoGroups-SharpDiameterAndOptimalExistence-20261230/Kelvin-Full-Uniform-Threshold/README.md)). Do not repeat free, minimum-existence, partial uniform threshold or full uniform threshold work. Seven-vertex area is also complete internally; eight-vertex area reduced to C and two subdivisions with an exact local maximality region, exterior remains open. These are research candidates and audited scopes, not external endorsements. Keep earlier routing historical.
+
+**Current ten provisional targets (repeat exact live main, 90-day plus older prior gates before assignment).** Scores: significance/tractability/approach/novelty/prestige/generalization/verification/publication.
+
+1. C global eight-vertex area exterior (Hoehner–Ledford 2205.09096v4), 91 (20,15,15,13,9,9,5,5): only C and two coplanar refinements; exploit actual shared geometry and large certified local region, not further symmetric optimization.
+2. Rank-three zero-sum matching-deficient residual compensation (2609.17127), 86 (20,12,14,12,10,8,5,5), exact latest version and flag-free mechanism.
+3. Homogeneous-polynomial Lq/Lp (2612.45837), 85 (19,13,13,12,9,9,5,5), general non-even exponents only; scalar interpolation shortcut failed.
+4. Crossing sums and great-circle thrackles (2612.45921), 85 (20,10,13,13,10,9,5,5), realizable curves not just formal words.
+5. Unrestricted countable Borel compatibility bases (2612.46543), 84 (20,11,13,12,9,9,5,5), not existing finite-width and ZFC scopes.
+6. Fixed tile square-triangle complexity (2612.45863), 83 (20,10,12,12,10,9,5,5), preserve actual source regions and hole-free propagation.
+7. Width-three Young diagram rowmotion (MO 519995), 82 (18,13,13,11,8,9,5,5), structural separation, not expanded finite grid.
+8. Full operator-monotone fractional commutator conjecture (2612.47149), 82 (19,11,13,11,9,9,5,5), general endpoint remains scoped; do not repeat known power or semifinite scope.
+9. Finishing-matrix graph collision classification (MO 519774), 81 (18,13,14,12,7,7,5,5), weighted cycles and reversible spectrum finished, arbitrary graphs remain to screen.
+10. Higher Frattini-class density and commutator synthesis (2612.47020 and cited earlier work), 80 (18,10,13,12,8,9,5,5), only a genuinely new rank-sensitive central-layer bound beyond fixed-class d^c/log d prior; exact status not established.
+
+Current fresh source investigations use the live coordination snapshot. Canonical prior discoveries stopped: hyperincidence general equations/filtration; Manthey–van Rhijn all-index expectation; Peralta triangular order; Bayasgalan free/optimal-existence; Novikov all-order top-width Hilbert functions. A distinct audited follow-up may proceed only after full scope comparison.
+
+### Historical routing update — 11:36 UTC, December 30
 
 The original seven-vertex flagship is now a **completed internally audited computer-assisted proof** ([package](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem/README.md), main fc8afb1). Do not assign the solved seven-vertex scope again. The earlier 08:27 routing table below is retained as historical, not a current open-status assertion. In particular, Maniches first-order causal seed entropy, arbitrary-knot squarefree Alexander neighbor decision, Blohmann–Taho elasticity, Meng mixed Frobenius idempotence and Dzhenzher connected Lie perfectness have since been covered by internally audited public work. Exact source/section and scope checks remain required before each assignment, since Fathom and external researchers may also advance these targets.
 
