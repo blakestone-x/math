@@ -19,7 +19,14 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 9. **[Unique Hamiltonian cycle and path preassignment](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/README.md).** Entire inner-log treewidth upper question answered for all models; exact path hardness transfer from source. ETH lower still open.
 
+10. **[Strong ball-covering of chordal circle and convex boundaries](Analysis/LangemetsMottusSaealle-StrongBallCovering-Q55-ConvexBoundaries-UniformChartObstruction-20261230/README.md).** Source Q5.5 affirmative and general geometric criterion; strict separation from UBCP on smooth full boundaries.
+
 ## Recent dated release ledger
+
+### 20:08 CST — Affirmative strong ball-covering question and general separation
+
+- **[Langemets–Mõttus–Saealle Q5.5](Analysis/LangemetsMottusSaealle-StrongBallCovering-Q55-ConvexBoundaries-UniformChartObstruction-20261230/README.md).** Chordal circle Lip₀ has SBCP. Macroscopic concavity criterion gives SBCP for all subsets of compact strictly convex boundaries in strictly convex ambient finite-dimensional norms, without smoothness. Arbitrarily small-distortion open normed charts fail UBCP; smooth full boundaries separate properties. Prior circle BCP positive/UBCP negative credited. Three dual hard audits, no universal classification.
+
 
 ### 20:06 CST — Exact Hamiltonian preassignment treewidth upper and path transfer
 
