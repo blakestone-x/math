@@ -1,0 +1,7 @@
+# Verification record
+
+- Source: [arXiv:2612.46367v1](https://arxiv.org/html/2612.46367v1), current version December 30, 2026; Assumptions 1.1–1.2, Remark 1, Proposition 4.1, Sections 4–5. The source's strong-profile phase and nondegenerate Laplace scales are prior.
+- Two independent internal analytic audits (near-term and literature/verification lanes) separately accepted the full stated theorem: exact many-to-two normalization, exhaustive zero/maximizer alternatives, p-moment block ratio, uniform early L^κ tails, joint W and M limit, pseudo-moment attenuation with possibly flat initial rate, conditional Lyapunov and complex mean/phase. No independence between W and M is required. Root checked those derivations and typeset the proof.
+- Prior-art search October 1–December 30, 2026 plus older primary sources: exact paper ID and author/title, nonconcave and degenerate covariance profiles, RMS limit, Gaussian martingale mixtures, phase boundary. [Weak correlation regime](https://arxiv.org/abs/2304.03574), [homogeneous model](https://doi.org/10.1214/18-EJP245), [complex GREM](https://arxiv.org/abs/1402.2142) explicitly credited. No matching full arbitrary-C¹ strict-strip dichotomy found in the inspected material; absence is not a priority certification.
+- Mathematical proof is analytical; no finite simulation or formal Lean proof is claimed. Current canonical main and recently changed paths checked, and recursive Kelvin private archives screened before publication.
+
