@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Temporal spanning trees parameterized by treewidth and feedback connection number}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Temporal Spanning Tree is fixed-parameter tractable for the combined static treewidth $w$ and temporal feedback connection number $k$, in both the strict and nonstrict settings, in deterministic time $2^{O((w+1)(k+1)\log(k+2))}$ times a polynomial in the input length. The algorithm does not need to compute a feedback connection set. In a fixed pivot branch, each vertex has at most $D_k$ admissible underlying bi-paths to its root, where $D_k=2\sum_{j=0}^k 2^j k!/(k-j)!$. We enumerate these paths by feasibility-tested prefixes and enforce suffix consistency by a finite-domain constraint satisfaction problem on the footprint. This strengthens our earlier affirmative answer for feedback vertex number plus feedback connection number and also optimizes arbitrary rational footprint edge costs.
+\end{abstract}
+\section{Context and statement}
+Komusiewicz, Majumdar, Morawietz and Sommer \cite{kmms} introduce the combined study of temporal graph problems under feedback connection number. Their Theorem 11 gives W[2]-hardness of Temporal Spanning Tree parameterized by static distance to disjoint stars; Theorem 12 gives an XP algorithm for treewidth; Proposition 17 gives a polynomial algorithm for temporal-cycle-free inputs; and Theorem 20 shows NP-hardness already for feedback connection number at most six. Their Section 6 asks whether the problem is FPT for the combined feedback vertex number and feedback connection number. An earlier manuscript \cite{own} answered that question affirmatively using a bounded modulator and a finite-domain CSP. We strengthen that result to treewidth plus feedback connection number and simplify the domain construction: the unknown optimal feedback connection set is used solely to bound output size, not found by the algorithm. The source notes that computing a minimum feedback connection set is itself W[1]-hard for the previously contemplated combined parameter. All pivot and acyclic bi-path uniqueness ideas are credited to \cite{kmms,ccm}.
+ 
+Let a temporal graph have finite simple undirected footprint $G=(V,E)$ and explicitly supplied finite nonempty contact label sets $\lambda(e)\subset\mathbb N$ for $e\in E$. A strict temporal path has strictly increasing contact labels, and a nonstrict one has nondecreasing labels; its underlying static path is simple. Temporal connectivity means existence of such a path for every ordered distinct vertex pair. A temporal spanning tree is a temporally connected subgraph whose footprint is a spanning tree. We keep all original labels on every chosen footprint edge, since adding contacts preserves connectivity. A temporal cycle is a simple footprint cycle of length at least three with a temporal traversal. A feedback connection set $F$ is a set of footprint edges whose removal, with all their time labels, eliminates every temporal cycle of the chosen strict or nonstrict convention. Its minimum size is $k=\operatorname{fcn}$. Write $w=\operatorname{tw}(G)$ and let $N$ be the explicit input length.
+\begin{theorem}\label{main}
+For either convention, a minimum-cost temporal spanning tree (or a report of nonexistence) is computable deterministically in
+\[
+2^{O((w+1)(k+1)\log(k+2))}\operatorname{poly}(N)
+\]
+time, where costs are arbitrary rational costs on footprint edges. In particular existence and constructive search admit the same bound. No feedback connection set is supplied or computed.
+\end{theorem}
+We assume $n=|V|\ge1$, as usual; $n=1$ is the empty-edge tree, and disconnected footprints with $n\ge2$ are rejected. Since $\operatorname{tw}(G)\le\operatorname{fvn}(G)+1$, this strengthens \cite{own} on its original parameterization. The parameter improvement is strict: arbitrarily many disjoint 4-cycles joined by bridges have treewidth two and unbounded feedback vertex number; label each cycle's four edges cyclically $1,3,2,4$ once each, and assign any labels to the bridges. This graph has feedback connection number zero in either convention because no cycle admits a monotonic traversal.
+\section{Pivot branches and root paths}
+The pivot lemma of Casteigts, Corsini and Morawietz \cite{ccm}, reproduced as Lemma 10 of \cite{kmms}, guarantees a pivot contact or pivot vertex in any strict temporally connected tree with at least two vertices, or a pivot contact in the nonstrict case. We enumerate all contacts $(uv,t)$ and all candidate pivot vertices $(r,t)$, taking $t$ from the occurring labels. In strict vertex branches an unoccupied split time can be replaced by the next occurring label without changing inequalities; in a nonstrict branch an unoccupied split can be moved to the preceding or following label. A successful pivot for $n\ge2$ has both inbound and outbound contacts. There are polynomially many choices.
+
+For a vertex pivot, the sole root is $r$. For a contact pivot, remove its edge $uv$ conceptually and consider two roots $u,v$; an allowed candidate path ending at either root must avoid the other root entirely. The edge $uv$ will be added back, with pivot time $t$ fixed. We say a simple static path $P=(v_0,\ldots,v_s)$ from $x=v_0$ to an allowed root $r'=v_s$ is admissible if its edges have two compatible label choices:
+\[
+a_i,b_i\in\lambda(v_{i-1}v_i),\qquad
+a_1<\cdots<a_s,\qquad b_1>\cdots>b_s
+\]
+in the strict case, or the weak counterparts in the nonstrict case. All $a_i$ are early and all $b_i$ late, according to the chosen pivot:
+\[
+\begin{array}{c|cc}
+&\text{early }a_i&\text{late }b_i\\\hline
+\text{strict vertex}&<t&\ge t\\
+\text{strict contact}&<t&>t\\
+\text{nonstrict}&\le t&\ge t
+\end{array}
+\]
+Thus one can travel along $P$ toward the root before the split, and along its reverse after the split. Each root has only its own trivial path, length zero. We store the underlying static sequence and not label choices.
+
+For a spanning tree with the selected pivot, its unique tree paths to the root(s) are admissible. For a contact pivot, use the side of $x$ in the tree with $uv$ removed: the portion of a path before traversing the pivot contact at $t$ and the reverse portion after it supply the required paths. Conversely, if admissible paths define a rooted spanning forest with one root per component, add $uv$ in the two-root case. Any ordered vertex pair can travel inbound to the root, traverse $uv$ at $t$ if necessary, then travel outbound from the appropriate root. The concatenation is a temporal walk with the correct chronological inequalities. Delete closed subwalks if repeated vertices occur, preserving chronological inequalities and endpoints. This gives temporal connectivity of the resulting spanning tree.
+\section{The unknown feedback set bounds all domains}
+The key uniqueness is the same temporal-cycle mechanism as Lemmas 18--19 of \cite{kmms}, applied to subpaths on either side of an unknown feedback edge.
+\begin{lemma}\label{unique}
+In a graph with no temporal cycle, for fixed endpoints $x,y$ and any of the splits above, at most one underlying simple static path $x\to y$ has increasing early labels and decreasing late labels along its forward direction, with the corresponding strict or nonstrict inequalities.
+\end{lemma}
+\begin{proof}
+Compare distinct paths $P,Q$ from $x$ to $y$. Take the end $z$ of their longest common prefix and the first vertex $z'$ subsequently visited by $Q$ that belongs to $P$. This exists because $y$ is common. Since $Q$ is simple, it cannot revisit their common prefix, so $z'$ lies after $z$ along $P$. The branches $P[z,z']$ and $Q[z,z']$ are internally disjoint and start with different edges. In a simple graph they form a simple cycle of length at least three. Traverse the former with its early labels and the reverse of the latter with its late labels. Both traversals obey their own temporal inequalities and the seam obeys the inequality at the split. This is a temporal cycle, contradiction. The equal-endpoint case contains only the trivial simple path.
+\end{proof}
+\begin{lemma}\label{count}
+For fixed pivot and fixed vertex $x$, the number of distinct underlying admissible paths to either allowed root is at most
+\[
+D_k=2\sum_{j=0}^k2^j\frac{k!}{(k-j)!}=2^{O((k+1)\log(k+2))}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a minimum feedback connection set $F$ of size $k$ for analysis only. Encode a candidate path to a prescribed root by the ordered list of oriented $F$ edges it traverses, toward its root. Its simplicity ensures distinct edges, with list size $j\le k$. For each fixed list, every gap including the initial and final gaps is a simple path in $G-F$ with prescribed endpoints. It inherits the same early/late label separation from the original path. Lemma~\ref{unique} shows this gap has at most one underlying static sequence. An empty gap between consecutive listed edges is uniquely prescribed as well. Thus the ordered oriented list determines the entire underlying path. There are at most $\binom{k}{j}j!2^j$ lists of length $j$ and at most two roots. Restrictions excluding the other root only decrease the count. Note that this bound applies to the actual minimum $F$, regardless of whether the algorithm knows it.
+\end{proof}
+\section{Output-sensitive bi-path enumeration}
+We give a direct enumeration algorithm polynomial per distinct path output. For a fixed root and split, consider product states $(v,a,b)$, where $v$ is a current vertex, $a$ an early timestamp and $b$ a late timestamp. Include formal sentinels $-\infty$ and $+\infty$. Initially the state is $(x,-\infty,+\infty)$. A transition along a footprint edge $vv'$ selects $a',b'$ from its actual contact labels, respectively early and late, and requires
+\[
+ a<a',\quad b>b'\quad\text{(strict)},\qquad
+ a\le a',\quad b\ge b'\quad\text{(nonstrict)}.
+\]
+The new state is $(v',a',b')$. The state graph has polynomial size in $N$, as one can compress the distinct occurring labels to their ranks and use infinities as sentinels. Ordinary reachability works even when weak inequalities produce cycles. A product-state walk from $x$ to the root gives a static simple admissible path by deleting closed subwalks; monotonicity of both timestamp sequences persists. This is a two-direction reachability method of the kind already used for bi-paths in \cite{ccm,kmms}; the enumeration below avoids counting label realizations as separate paths.
+\begin{lemma}\label{prefix}
+For every prescribed simple underlying prefix $P_0=(x,\ldots,z)$, one can decide in polynomial time whether it extends to an admissible simple path to the chosen root, while avoiding the other root if applicable.
+\end{lemma}
+\begin{proof}
+Reject a nonsimple prefix, one containing the other root, or one that passes the chosen root before the last vertex. By successive product-state transitions along exactly the prescribed edges, compute the set of possible timestamp-pair states at $z$. If $z$ is the chosen root, feasibility is precisely nonemptiness of this set. Otherwise delete every prefix vertex except $z$, and the prohibited other root if any. In this reduced graph run the product-state reachability search to the chosen root from all the states just computed at $z$. A successful walk can repeat $z$ or later vertices, but delete closed subwalks inside this suffix only. If it repeats $z$ at the start, delete that initial loop: its surviving first edge remains feasible from the initial timestamp pair by transitivity of the inequalities. No earlier prefix vertex can occur in this suffix. The result is an admissible simple extension of the exact prefix. Necessity follows by following any admissible simple extension. Thus the test is exact.
+\end{proof}
+
+Run depth-first enumeration from prefix $(x)$. For each candidate next unvisited allowed neighbor, use Lemma~\ref{prefix} before recursing. A complete path is emitted once, by its unique static vertex-sequence prefix history. All successful recursion nodes are prefixes of emitted paths. Consequently if there are $q$ outputs, at most $1+nq$ successful recursion nodes are explored and at most $n$ extension tests per node. Even when $q=0$, initial feasibility is tested in polynomial time. By Lemma~\ref{count}, every vertex domain is generated in $D_k\operatorname{poly}(N)$ time and space, without knowing $k$ or identifying $F$. There is no enumeration of exponentially many timestamp assignments for the same underlying path.
+\section{Suffix CSP and running time}
+For each fixed pivot branch let $\mathcal D(x)$ be the full domain of admissible underlying paths from vertex $x$ to an allowed root. Empty domains reject the branch. Give each vertex one variable selecting $P_x\in\mathcal D(x)$. For each undirected footprint edge $xy$, impose the two implications
+\begin{align*}
+P_x=(x,y,\ldots)&\Longrightarrow P_y\text{ equals the suffix of }P_x\text{ starting at }y,\\
+P_y=(y,x,\ldots)&\Longrightarrow P_x\text{ equals the suffix of }P_y\text{ starting at }x.
+\end{align*}
+If neither premise applies, this pair is unconstrained. The relations have at most $D_k^2$ pairs per edge, and comparisons of stored static paths are polynomial. A valid spanning tree with the selected pivot supplies a satisfying assignment, by its ordinary tree paths.
+
+Conversely, each nonroot $x$ chooses as parent the second vertex of its path. Every directed parent edge decreases the length of the selected path by exactly one, so the directed parent chain cannot cycle and in fact equals that path all the way to its root. No edge can be chosen mutually. Each parent edge has the same eventual root at its endpoints. Thus each undirected parent-edge component contains exactly one root, and all its vertices are connected to that root with precisely one edge per nonroot. These components are trees. In a contact branch, $uv$ was excluded from candidates by the avoid-other-root rule, so adding the single fixed edge joins the two components into a tree. Section 2 proves its temporal connectivity. This establishes equivalence of the CSP and the pivot branch.
+
+For arbitrary rational footprint edge costs, give a nonroot choice unary cost equal to the cost of its first edge; give roots zero, plus the fixed pivot edge cost as a constant in a contact branch. No parent edge is counted twice. Weighted CSP minimization therefore finds a minimum-cost tree within that branch, and taking the minimum over all branches gives the global optimum. Cost comparisons and addition of polynomially many input rationals have polynomial bit complexity, regardless of sign. This is not an optimization of the number or total cost of selected temporal contacts.
+
+Finally, a standard nice tree decomposition of $G$ of width $W$ allows this finite-domain binary CSP to be solved via tables of all domain assignments for each bag. Introduce/forget/join transitions enforce identical common assignments and every edge relation, adding each unary cost just once (for example at its topmost forget node). These familiar dynamic-programming operations take $D_k^{O(W+1)}\operatorname{poly}(N)$ time with explicit relation tables. A decomposition of width $W=O(w+1)$ is obtainable without a supplied width in $2^{O(w+1)}n$ time by increasing guesses and the $5w+4$ width approximation of Bodlaender et al. \cite{bd}. Including polynomially many pivot branches and output-sensitive domains, the stated running time follows. This proves Theorem~\ref{main}.
+
+\paragraph{Scope and checks.} The unknown-feedback-set counting argument and output-sensitive enumeration strengthen the earlier own parameterization; the source already gives the pivot characterization, acyclic bi-path argument and individual-parameter complexity. We do not claim a first answer to the source question, an FPT algorithm for feedback connection number alone, or any general result on restless paths or exploration. The accompanying exact small-instance diagnostic independently enumerates all spanning trees and all simple root paths. It matches $240$ strict/nonstrict signed-cost optima and $28{,}024$ prefix-product domains, checking the bound from brute minimum feedback connection numbers. The mathematical proof does not rely on these finite tests. The author used AI-assisted mathematical derivation and drafting. Two independent internal mathematical checks were performed; no external peer review or full formalization is claimed.
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{kmms} C. Komusiewicz, D. Majumdar, N. Morawietz and F. Sommer, Restless Paths, Spanning Trees, and Exploration in Nearly Temporally Acyclic Graphs, \href{https://arxiv.org/abs/2612.39701}{arXiv:2612.39701v1}, Dec. 23, 2026.
+\bibitem{ccm} A. Casteigts, T. Corsini and N. Morawietz, In Search of the Lost Tree: Hardness and Relaxation of Spanning Trees in Temporal Graphs, \href{https://arxiv.org/abs/2312.06260}{arXiv:2312.06260}, 2026 full version.
+\bibitem{own} B. Stone, Temporal Spanning Tree: combined FPT, Dec. 29, 2026. \href{https://github.com/blakestone-x/math/tree/eee882a74b06d4d792331b95682189fddedf1cdc/Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-TemporalSpanningTree-Combined-FPT-20261229}{Immutable earlier manuscript and verification}.
+\bibitem{bd} H. L. Bodlaender, P. G. Drange, M. S. Dregi, F. V. Fomin, D. Lokshtanov and M. Pilipczuk, A $c^k n$ 5-Approximation Algorithm for Treewidth, SIAM J. Comput. 45(2), 317--378 (2016), \href{https://doi.org/10.1137/130947374}{DOI:10.1137/130947374}.
+\end{thebibliography}
+\end{document}
