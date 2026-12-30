@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\BFGS}{\operatorname{BFGS}}
+\newcommand{\R}{\mathbb R}
+\title{Inexact optimal-pair BFGS: a sharp fixed-tolerance obstruction and adaptive doubly exponential convergence}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The optimal-curvature-pair BFGS method of Kumada, Marumo and Takeda attains doubly exponential convergence with exact extreme generalized eigenpairs, but their fixed relative accuracy assumption is only known to give a superlinear bound of order $\exp(-\Omega(k^2))$. We show that the latter exponent is sharp under that assumption by constructing a three-dimensional quadratic and an admissible sequence of genuinely inexact pairs whose objective residual is known exactly. In contrast, a gradient-dependent relative tolerance yields doubly exponential convergence from every admissible initialization. The key is a gap-free approximate spectral deletion lemma obtained by backward perturbation of a two-dimensional Ritz block. The adaptive tolerance is parameter-free, but we do not bound the cost of meeting it.
+\end{abstract}
+
+\section{Setup and statements}
+We use exactly the algorithm and pair constraints of Kumada, Marumo and Takeda \cite{KMT}. Let $n\ge2$, and let $f:\R^n\to\R$ be twice continuously differentiable with
+\[
+ \mu I\preceq\nabla^2 f(x)\preceq L I,\qquad
+ \|\nabla^2 f(x)-\nabla^2 f(y)\|\le M\|x-y\|,
+\]
+where $\mu,L,M>0$. Set $\kappa=L/\mu$, $g_k=\nabla f(x_k)$, $G_k=\nabla^2 f(x_k)$ and $f_*=f(x_*)$ at the unique minimizer. The source Algorithm 1 starts with any $\mu I\preceq B_0\preceq L I$. It accepts $x_{k+1}=x_k-B_k^{-1}g_k$ if
+\[
+ f(x_k-B_k^{-1}g_k)-f(x_k)
+ \le-\frac{\|g_k\|^4}{4g_k^TG_kg_k};
+ \tag{1}
+\]
+otherwise it uses the source gradient-descent Armijo safeguard. At update $k$, write $B=B_k$, $G=G_{k+1}$ and let $\lambda_1\le\cdots\le\lambda_n$ be the eigenvalues of $B^{-1}G$. Compute Ritz vectors and values $(\hat v_i,\hat\lambda_i)$, $i=1,n$, with
+\begin{align}
+ \hat V^TB\hat V&=I_2,&
+ \hat V^TG\hat V&=\operatorname{diag}(\hat\lambda_1,\hat\lambda_n),\nonumber\\
+ \max(\hat\lambda_1-\lambda_1,\lambda_n-\hat\lambda_n)
+ &\le\varepsilon_k(\lambda_n-\lambda_1),\qquad&
+ \hat V&=(\hat v_1,\hat v_n).
+ \tag{2}
+\end{align}
+The update is $B_{k+1}=\BFGS(B_k,s,G_{k+1}s)$ where
+\[
+ s=\sqrt{[\hat\lambda_1^{-1}-1]_+}\,\hat v_1+
+    \sqrt{[1-\hat\lambda_n^{-1}]_+}\,\hat v_n.
+ \tag{3}
+\]
+Here $[a]_+=\max(a,0)$; if $s=0$ no update is necessary. Terminate at $g_k=0$.
+
+The source proves global $\exp(-\Omega(k^2))$ convergence with a constant tolerance $0\le\varepsilon<1/2$ and doubly exponential convergence when $\varepsilon=0$. Its conclusion explicitly raises the inexact doubly exponential question. Our two theorems separate the fixed-tolerance guarantee from an adaptive guarantee.
+
+\begin{theorem}[Fixed relative tolerance is insufficient]
+For every $n\ge3$, $0<\varepsilon<1/2$ and $0<\delta_0<1/2$, there is a quadratic objective, an admissible initialization, and an admissible sequence of genuinely inexact pairs with $\varepsilon_k=\varepsilon$ for which
+\[
+ \frac{f(x_k)-f_*}{f(x_0)-f_*}=\delta_0^{2k}(\varepsilon/2)^{\,k^2-1},
+ \qquad k\ge1.
+ \tag{4}
+\]
+Consequently the fixed-tolerance condition (2) alone cannot guarantee doubly exponential convergence. The $\exp(-\Theta(k^2))$ scale is sharp under this oracle assumption.
+\end{theorem}
+
+\begin{theorem}[Adaptive inexact pairs]
+For source Algorithm 1 with any admissible initialization, replace the constant tolerance in (2) by
+\[
+ \varepsilon_k=\min\{1/4,\|g_k\|^2\}.
+ \tag{5}
+\]
+Then every admissible run either terminates finitely or converges doubly exponentially. More precisely, put
+\[
+ \Delta_k=\sqrt{2(f(x_k)-f_*)/\mu},\qquad
+ D=6M/\mu+1200L,\qquad
+ c=2\left(3n(n-1)D+8n\kappa M/\mu\right).
+\]
+Let $K_1$ be the explicit source threshold from its Eq.~(67) with $\varepsilon=1/4$. For all $k\ge K_1+n$,
+\[
+ \Delta_{k+1}\le c\,\Delta_k\Delta_{k-n+1}.
+ \tag{6}
+\]
+Let $\rho>1$ be the unique solution of $\rho^n=\rho^{n-1}+1$. For example, with
+\[
+ K=K_1+n+\left\lceil4\kappa[\log(e c\Delta_0)]_+\right\rceil
+\]
+and any run not yet terminated at $K$,
+\[
+ \frac{f(x_{K+i})-f_*}{f(x_K)-f_*}\le \exp(2-2\rho^i),
+ \qquad i\ge0.
+ \tag{7}
+\]
+The tolerance rule (5) uses no unknown $\mu,L,M$. The theorem concerns the accuracy of the supplied pairs and does not assert that increasingly accurate eigensolves have bounded computational cost.
+\end{theorem}
+
+\section{Proof of Theorem 1}
+Let $f(x)=\|x\|^2/2$, so $G_k=I$ and $f_*=0$. Write $H_k=B_k^{-1}$. Choose a unit $e_0$, set $x_0=e_0$, $H_0=I+\delta_0e_0e_0^T$. This is an admissible initialization with $\mu=(1+\delta_0)^{-1}$, $L=1$ and any $M>0$. The source permits such an initialization, though its optional scalar Rayleigh initialization would be exact on this particular objective.
+
+Set $t=\varepsilon/2$ and inductively suppose $H_k=I+\delta_ke_ke_k^T$. Choose a unit $w_k\perp e_k$ and a unit $z_k$ orthogonal to both $e_k,w_k$; this is possible for $n\ge3$. Put
+\[
+ u_k=\sqrt{1-t}\,e_k+\sqrt t\,w_k,\qquad
+ \hat v_1=z_k,\quad \hat\lambda_1=1,\quad
+ \hat v_n=\frac{u_k}{\sqrt{u_k^TB_ku_k}},\quad
+ \hat\lambda_n=\frac{1+\delta_k}{1+\delta_kt}.
+\]
+These satisfy both Gram conditions in (2). The true extreme eigenvalues are $1$ and $1+\delta_k$, so
+\[
+ (1+\delta_k)-\hat\lambda_n
+ =\frac{(1+\delta_k)\delta_kt}{1+\delta_kt}
+ \le(1+\delta_0)\delta_kt<\varepsilon\delta_k.
+\]
+The approximate maximum is strictly inexact, and (3) chooses $s$ nonzero proportional to $u_k$. By the standard inverse BFGS identity (source Eq.~(14)),
+\[
+ H_{k+1}=P_{u_k^\perp}H_kP_{u_k^\perp}+u_ku_k^T
+ =I+\delta_k(P_{u_k^\perp}e_k)(P_{u_k^\perp}e_k)^T.
+\]
+Here $P_{u^\perp}=I-uu^T$ for a unit vector. Thus
+\[
+ e_{k+1}=\frac{P_{u_k^\perp}e_k}{\sqrt t},
+ \qquad \delta_{k+1}=t\delta_k,\qquad
+ e_{k+1}^Te_k=\sqrt t.
+\]
+This also proves $\delta_k=\delta_0t^k$ and validates the induction.
+
+The safeguard (1) is equivalent in this case to $\|(I-H_k)x_k\|^2\le\|x_k\|^2/2$, which holds since $\|I-H_k\|=\delta_k<1/2$. Therefore $x_{k+1}=-\delta_ke_k(e_k^Tx_k)$. In particular $x_1=-\delta_0e_0$ and, for $k\ge1$, $x_k$ is a nonzero multiple of $e_{k-1}$, yielding $\|x_{k+1}\|=\delta_k\sqrt t\,\|x_k\|$. Multiplication gives $\|x_k\|=\delta_0^k t^{(k^2-1)/2}\|x_0\|$ and establishes (4). Its logarithmic inverse grows quadratically, so no bound of the form $C\exp(-a\rho^k)$ with $\rho>1$, $a>0$ holds eventually. This is a worst-case admissible pair sequence, not an assertion of lower bounds for a particular Lanczos implementation.
+
+\section{A gap-free approximate spectral deletion lemma}
+For a positive-definite $C$ define its sorted nonnegative deviation arrays
+\[
+ p_i(C)=[\lambda_i(C)-1]_+,\qquad
+ m_i(C)=[1-\lambda_{n+1-i}(C)]_+,\quad 1\le i\le n.
+\]
+Both arrays are nondecreasing in $i$.
+
+\begin{lemma}
+Suppose $C=G^{1/2}B^{-1}G^{1/2}$ has spectrum in $[1/3,3]$, and (2) holds with $0\le\varepsilon\le1/4$. Set $\ell=\lambda_n(C)-\lambda_1(C)$. For the update (3), let $C_+=G^{1/2}B_+^{-1}G^{1/2}$. Then $p_1(C_+)=m_1(C_+)=0$ and, for $2\le i\le n$,
+\begin{align}
+ p_i(C_+)&\le p_{i-1}(C)+400\sqrt\varepsilon\,\ell,\nonumber\\
+ m_i(C_+)&\le m_{i-1}(C)+400\sqrt\varepsilon\,\ell .
+ \tag{8}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $J=C^{-1}$ and $z_i=G^{1/2}\hat v_i/\sqrt{\hat\lambda_i}$, $i=1,n$. The two $z_i$ are orthonormal, and $z_i^TJz_j=\delta_{ij}/\hat\lambda_i$. Thus on $S=\operatorname{span}(z_1,z_n)$ the compression of $J$ is diagonal, with entries $r_1=1/\hat\lambda_1$, $r_n=1/\hat\lambda_n$.
+
+The endpoints $r_i$ differ from the corresponding extreme eigenvalues of $J$ by at most $9\varepsilon\ell$, since $\hat\lambda_i\lambda_i\ge1/9$. The spectral spread of $J$ is at most $9\ell$. For a unit vector $z$ and its Rayleigh value $r\in[a,b]$ under a symmetric matrix with spectrum in $[a,b]$, the elementary variance inequality
+\[
+ \|Jz-rz\|^2\le(b-r)(r-a)
+\]
+follows by taking the quadratic form of $(J-aI)(bI-J)\succeq0$. For each of $z_1,z_n$ this yields residual norm at most $9\sqrt\varepsilon\,\ell$.
+
+Construct $\widetilde J$ by zeroing the off-diagonal blocks between $S$ and $S^\perp$, keeping the compressed $S$ block, and clipping the eigenvalues of the $S^\perp$ compression into $[r_n,r_1]$. The removed rectangular block has operator norm at most $9\sqrt2\sqrt\varepsilon\,\ell$, and the symmetric matrix containing it and its transpose has the same norm. The clipping moves eigenvalues by at most $9\varepsilon\ell$. Hence
+\[
+ \|\widetilde J-J\|\le22\sqrt\varepsilon\,\ell.
+\]
+Both matrices have spectrum in $[1/3,3]$. Consequently, with $\widetilde C=\widetilde J^{-1}$,
+\[
+ \|\widetilde C-C\|\le200\sqrt\varepsilon\,\ell.
+ \tag{9}
+\]
+The vectors $z_i$ are now exact extreme eigenvectors of $\widetilde C$ with eigenvalues $\hat\lambda_i$.
+
+The whitened vector $G^{1/2}s$ in (3) equals
+\[
+ \sqrt{[1-\hat\lambda_1]_+}\,z_1+
+ \sqrt{[\hat\lambda_n-1]_+}\,z_n .
+\]
+If it vanishes, (2) with $\varepsilon<1/2$ forces $B=G$, and the conclusion is immediate. Otherwise let $u$ be its unit normalization. The displayed formula is the exact optimal-pair direction for the fictitious target $I$ and approximation $\widetilde C^{-1}$. In whitened coordinates the inverse BFGS identity gives
+\[
+ C_+=P_{u^\perp}CP_{u^\perp}+uu^T,\qquad
+ \widetilde C_+=P_{u^\perp}\widetilde C P_{u^\perp}+uu^T.
+\]
+Thus the updated matrices differ in norm by at most the right-hand side of (9). The exact spectral deletion result of \cite[Lemma 4]{KMT} gives
+\[
+ p_i(\widetilde C_+)=p_{i-1}(\widetilde C),\quad
+ m_i(\widetilde C_+)=m_{i-1}(\widetilde C),\qquad i\ge2.
+\]
+In particular the exact update replaces each extreme lying strictly on its own side of $1$ by $1$ (at most two), and all middle values stay unchanged. Apply Weyl's inequality and the $1$-Lipschitz positive-part map to both the pre- and post-update perturbations (9). This yields (8). Finally $u$ is an exact unit eigenvector of $C_+$, proving the two zero first entries. No eigenvalue-gap hypothesis is needed.
+\end{proof}
+
+\section{Proof of Theorem 2}
+The adaptive pairs also satisfy the fixed tolerance condition with $\varepsilon=1/4$. We can therefore use the source global estimates directly. With
+\[
+ A_k=G_k^{1/2}B_k^{-1}G_k^{1/2},\quad
+ E_k=\sum_i|\log\lambda_i(A_k)|,\quad
+ \Phi_k=E_k+8n\kappa M\Delta_k/\mu,
+\]
+source Lemmas 5, 8, 9 and 10 give
+\[
+ \Delta_{k+1}\le(1-1/(4\kappa))\Delta_k\quad\text{for all }k,
+\]
+and for $k\ge K_1$,
+\[
+ \Phi_k\le1/3,\quad
+ \Delta_k\le\mu/(24M),\quad
+ e^{-1/3}I\preceq A_k\preceq e^{1/3}I,\quad
+ \Delta_{k+1}\le2\Phi_k\Delta_k.
+ \tag{10}
+\]
+These estimates hold for every supplied pair meeting (2), not only for a particular eigensolver.
+
+At update $k$, compare $C_k=G_{k+1}^{1/2}B_k^{-1}G_{k+1}^{1/2}$ with $A_k$ using the isospectral symmetric matrices $B_k^{-1/2}G_{k+1}B_k^{-1/2}$ and $B_k^{-1/2}G_kB_k^{-1/2}$. Since $\|x_k-x_*\|\le\Delta_k$ and $\Delta_k$ is nonincreasing,
+\[
+ \|G_{k+1}-G_k\|\le2M\Delta_k,\qquad
+ \|B_k^{-1}\|\le3/\mu
+\]
+for $k\ge K_1$. Thus the absolute difference of corresponding ordered eigenvalues is at most $6M\Delta_k/\mu$. Also each Hessian is bounded below by $\mu I$, so each is bounded above by $(1+2M\Delta_k/\mu)$ times the other. The spectrum of $C_k$ therefore lies within
+\[
+ \left[\frac{e^{-1/3}}{13/12},\frac{13}{12}e^{1/3}\right]\subset[1/3,3].
+\]
+In particular its spectral spread is less than $3$. The lemma applies at every such update, giving
+\[
+ p_i(A_{k+1})\le p_{i-1}(A_k)+D\Delta_k,\qquad
+ m_i(A_{k+1})\le m_{i-1}(A_k)+D\Delta_k,\quad 2\le i\le n,
+ \tag{11}
+\]
+because $\sqrt{\varepsilon_k}\le\|g_k\|\le L\Delta_k$. The first entries at $k+1$ are zero. Iterate (11) $n-1$ times: for $k\ge K_1+n$ the remaining first entry lies at an index at least $K_1+1$ and vanishes. Thus
+\[
+ \|A_k-I\|\le D\sum_{j=k-n+1}^{k-1}\Delta_j
+ \le(n-1)D\Delta_{k-n+1}.
+\]
+On $[1/3,3]$ we have $|\log\lambda|\le3|\lambda-1|$. Consequently
+\[
+ \Phi_k\le\left(3n(n-1)D+8n\kappa M/\mu\right)\Delta_{k-n+1}.
+\]
+The last inequality of (10) proves (6).
+
+Our specified $K$ satisfies $c\Delta_{K-n+1}\le e^{-1}$ by the global linear bound. For indices $-n+1\le i\le0$, monotonicity implies $c\Delta_{K+i}\le\exp(-\rho^i)$. Induct using (6) and $\rho^{i+1}=\rho^i+\rho^{i-n+1}$ to get $c\Delta_{K+i}\le\exp(-\rho^i)$ for all $i\ge0$. A second induction on the normalized ratio gives $\Delta_{K+i}/\Delta_K\le\exp(1-\rho^i)$: use the preceding absolute bound for the delayed factor and the ratio bound for the current factor. Squaring establishes (7). Finite termination only improves these conclusions.
+
+\section{Scope and prior work}
+The exact-pair deletion theorem and global entry estimates used here are due to Kumada--Marumo--Takeda \cite{KMT}, and their fixed-tolerance upper bound and exact-pair doubly exponential theorem remain prior. Greedy quasi-Newton nonasymptotic superlinear rates were developed in \cite{RN,Jin}; adaptive forcing terms for inexact Newton linear solves are classical \cite{DES,EW}. Our adaptive rule controls the relative extreme-eigenpair accuracy of an entirely different, specific curvature update, rather than the residual of a Newton linear solve directly. The robust deletion lemma and the exact fixed-tolerance lower construction make the separation precise. They do not imply a bounded-cost eigensolver which attains (5), and do not resolve any broader fixed-cost implementation question.
+
+\begin{thebibliography}{9}
+\bibitem{KMT} J. Kumada, N. Marumo, A. Takeda, \emph{Optimal Curvature Pairs for BFGS: Global Superlinear and Doubly Exponential Convergence}, arXiv:2612.45875v1 (2026). \url{https://arxiv.org/abs/2612.45875v1}.
+\bibitem{RN} A. Rodomanov, Y. Nesterov, Greedy quasi-Newton methods with explicit superlinear convergence, \emph{SIAM J. Optim.} (2021). \url{https://doi.org/10.1137/20M1320651}.
+\bibitem{Jin} Q. Jin and coauthors, Sharpened quasi-Newton methods: faster superlinear rate and larger local convergence neighborhood, ICML 2022. \url{https://proceedings.mlr.press/v162/jin22b.html}.
+\bibitem{DES} R. S. Dembo, S. C. Eisenstat, T. Steihaug, Inexact Newton methods, \emph{SIAM J. Numer. Anal.} 19 (1982), 400--408. \url{https://doi.org/10.1137/0719025}.
+\bibitem{EW} S. C. Eisenstat, H. F. Walker, Choosing the forcing terms in an inexact Newton method, \emph{SIAM J. Sci. Comput.} 17 (1996), 16--32. \url{https://doi.org/10.1137/0917003}.
+\end{thebibliography}
+\end{document}

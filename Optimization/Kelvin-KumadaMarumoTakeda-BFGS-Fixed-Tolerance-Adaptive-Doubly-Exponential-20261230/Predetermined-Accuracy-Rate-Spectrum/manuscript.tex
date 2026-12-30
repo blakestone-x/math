@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Predetermined eigenpair accuracy in optimal-pair BFGS: sharp convergence-rate spectrum}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the optimal-pair BFGS algorithm of Kumada, Marumo and Takeda we classify the worst-case asymptotic exponent scale induced by positive predetermined extreme-eigenpair accuracy schedules. Relative tolerance of order $\exp(-ak^p)$, $p>0$, guarantees objective residual $\exp(-\Omega(k^{p+2}))$, and a quadratic example proves that this exponent is sharp in dimensions at least three. For nonincreasing positive prescribed accuracy schedules, a universal doubly exponential convergence guarantee holds exactly when the logarithmic inverse tolerance is eventually bounded below by an exponential. This concerns convergence per outer iteration, not eigensolver cost, and relies on a gap-free spectral deletion estimate.
+\end{abstract}
+
+\section{Setting and statement}
+We use source Assumption 1 and Algorithm 1 of \cite{KMT}: $n\ge2$, $f$ globally $\mu$-strongly convex with $L$-Lipschitz gradient and $M$-Lipschitz Hessian. Put $g_k=\nabla f(x_k)$, $G_k=\nabla^2 f(x_k)$, $\kappa=L/\mu$. The source uses a gradient-descent safeguard, an admissible initialization $\mu I\preceq B_0\preceq LI$, and updates $B_k$ with the exact curvature target $G_{k+1}s$. At this update its two extreme generalized Ritz pairs satisfy
+\begin{align*}
+  \hat V^TB_k\hat V &= I_2,\qquad
+  \hat V^TG_{k+1}\hat V=\operatorname{diag}(\hat\lambda_1,\hat\lambda_n),\\
+  \max(\hat\lambda_1-\lambda_1,\lambda_n-\hat\lambda_n)
+   &\le\varepsilon_k(\lambda_n-\lambda_1),
+\end{align*}
+where $\lambda_1\le\lambda_n$ are the actual extreme generalized eigenvalues, $\hat V=(\hat v_1,\hat v_n)$, and the prescribed schedule satisfies $0<\varepsilon_k\le\bar\varepsilon<1/2$. The direction is
+\[
+ s=\sqrt{[\hat\lambda_1^{-1}-1]_+}\,\hat v_1+
+   \sqrt{[1-\hat\lambda_n^{-1}]_+}\,\hat v_n.
+\]
+The positive-part convention and no-update case are as in the source. All conclusions quantify over arbitrary supplied pairs meeting these constraints, not a specific Lanczos implementation.
+
+The source proves fixed-tolerance $\exp(-\Omega(k^2))$ convergence and exact-pair doubly exponential convergence. Its Section 9 asks about inexact doubly exponential convergence. Our earlier companion \cite{main} establishes a sharp fixed-tolerance obstruction and a positive gradient-adaptive theorem; here we determine the rate spectrum for \emph{predetermined} schedules.
+
+\begin{theorem}
+Suppose that $\varepsilon_k\le C_0\exp(-ak^p)$ eventually, with $C_0,a,p>0$. Then every admissible run satisfies
+\[
+ f(x_k)-f_*\le C\exp(-ck^{p+2})
+\]
+for all sufficiently large $k$, where $C,c>0$ may depend on the problem and tolerance envelope.
+
+Conversely, for $n\ge3$ and any positive schedule with $\log(1/\varepsilon_k)\sim ak^p$, there exists an admissibly initialized quadratic and a sequence of genuinely inexact compliant pairs with
+\[
+ \lim_{k\to\infty}
+ \frac{\log\big((f(x_0)-f_*)/(f(x_k)-f_*)\big)}{k^{p+2}}
+ =\frac{2a}{(p+1)(p+2)}.
+ \tag{1}
+\]
+Thus the power $p+2$ in the exponent is sharp in dimensions at least three, not a claim of a universal leading constant.
+\end{theorem}
+
+\begin{theorem}
+Let $n\ge3$ and let the predetermined positive schedule $\varepsilon_k$ be nonincreasing and uniformly bounded above by $\bar\varepsilon<1/2$. Then a doubly exponential residual guarantee for every admissible run holds if and only if there exist $a>0,r>1$ such that
+\[
+ \log(1/\varepsilon_k)\ge ar^k
+ \quad\text{for all sufficiently large }k.
+ \tag{2}
+\]
+A doubly exponential guarantee here means an eventual bound $C\exp(-cR^k)$ with some $C,c>0,R>1$, allowed to depend on the run. The sufficiency of (2) does not require monotonicity.
+\end{theorem}
+
+No necessity is claimed for general nonmonotone schedules, nor for $n=2$ where the two Ritz constraints are already exact. We assume positive tolerances. The case of a nonincreasing schedule reaching zero is the eventual exact-pair case of the source.
+
+\section{A two-variable block estimate}
+Define
+\[
+ \Delta_k=\sqrt{2(f(x_k)-f_*)/\mu},\quad
+ A_k=G_k^{1/2}B_k^{-1}G_k^{1/2},\quad
+ E_k=\sum_{i=1}^n|\log\lambda_i(A_k)|,\quad
+ \Phi_k=E_k+\frac{8n\kappa M}{\mu}\Delta_k .
+\]
+The source Lemmas 5, 7--10 apply with fixed cap $\bar\varepsilon$. In particular $\Phi_k$ and $\Delta_k$ eventually decrease to zero; once in the source local regime, $\Phi_k\le1/3$ and
+\[
+ \Delta_{k+1}\le 2\Phi_k\Delta_k. \tag{3}
+\]
+Our earlier gap-free deletion lemma \cite{main} gives, for $C=G^{1/2}B^{-1}G^{1/2}$ with spectrum in $[1/3,3]$, after its update,
+\[
+ p_i(C_+)\le p_{i-1}(C)+400\sqrt\varepsilon\,\ell,\qquad
+ m_i(C_+)\le m_{i-1}(C)+400\sqrt\varepsilon\,\ell,\quad i\ge2,
+ \tag{4}
+\]
+where $p_i(C)=[\lambda_i(C)-1]_+$, $m_i(C)=[1-\lambda_{n+1-i}(C)]_+$ and $\ell$ is the spectral spread of $C$. Both first entries after the update are zero. The lemma was stated there for $\varepsilon\le1/4$; its proof works unchanged for $\varepsilon<1/2$: the backward-error clipping bound only uses $\varepsilon\le\sqrt\varepsilon$, while the no-update case uses $\varepsilon<1/2$.
+
+Write $d_k=\|A_k-I\|$. In the local regime the pre-update matrix $C_k=G_{k+1}^{1/2}B_k^{-1}G_{k+1}^{1/2}$ has spectrum in $[1/3,3]$ and corresponding eigenvalue differences from $A_k$ bounded by $D_H\Delta_k$, with $D_H=6M/\mu$, by Hessian Lipschitz continuity and the source relative spectral bounds, as proved in \cite{main}. Also $d_k\le2\Phi_k$, so
+\[
+ \ell_k\le2d_k+2D_H\Delta_k\le4\Phi_k+2D_H\Delta_k.
+\]
+Keeping the spread factor in (4), the one-step ordered-deviation errors after accounting for the Hessian drift are bounded by
+\[
+ 1600\sqrt{\varepsilon_k}\,\Phi_k+801D_H\Delta_k,
+\]
+using $\sqrt{\varepsilon_k}\le1$. Let $b=n-1\ge1$. Iterating the shift inequality $b$ times ends at a zero first entry; therefore, for every sufficiently large $k$,
+\[
+ d_k\le \sum_{i=k-b}^{k-1}
+ (1600\sqrt{\varepsilon_i}\Phi_i+801D_H\Delta_i).
+\]
+Since $E_k\le3nd_k$ in the local regime and both $\Delta_i,\Phi_i$ are nonincreasing, there is a constant $C_1\ge1$, independent of $k$, such that
+\[
+ \Phi_k\le C_1\left[
+ \max_{k-b\le i<k}\sqrt{\varepsilon_i}\,\Phi_{k-b}+\Delta_{k-b}
+ \right].
+\]
+Choose a sufficiently late integer $K$ and set
+\[
+ P_j=\Phi_{K+bj},\quad D_j=\Delta_{K+bj},\quad
+ e_j=\max_{K+bj\le i<K+b(j+1)}\sqrt{\varepsilon_i}.
+\]
+The preceding estimate and (3) give the block inequalities
+\begin{align}
+ P_{j+1}&\le C_1(e_jP_j+D_j),\nonumber\\
+ D_{j+1}&\le(2P_j)^bD_j. \tag{5}
+\end{align}
+We may enlarge $K$ while keeping $C_1$ fixed; since the source guarantees $\Phi_k,\Delta_k\to0$, the initial $P_0,D_0$ in (5) can be made arbitrarily small.
+
+\section{Proof of the sharp power spectrum}
+Suppose $\varepsilon_i\le C_0e^{-ai^p}$ eventually, $p>0$. Take $K\ge b$ in the envelope regime. Since $i\ge K+bj\ge\max(K,b(j+1))$,
+\[
+ e_j\le \sqrt{C_0}\exp(-aK^p/4)\exp(-\alpha(j+1)^p),
+ \qquad \alpha=ab^p/4 .
+\]
+Choose $u>0$ with $u(p+1)\le\alpha$, and any $P_*\in(0,1/2)$. Choose $v>0$ small enough that
+\[
+ v\le b\log(1/(2P_*)),\qquad
+ v(p+2)2^{p+1}\le bu .
+\]
+The constant
+\[
+ M_*=\sup_{j\ge0}\{u(j+1)^{p+1}-v j^{p+2}\}
+\]
+is finite. Pick $D_*>0$ with $D_*\le P_*/(2C_1e^{M_*})$. Enlarge $K$ so that $P_0\le P_*$, $D_0\le D_*$ and $C_1\sqrt{C_0}e^{-aK^p/4}\le1/2$.
+
+We prove by induction
+\[
+ P_j\le P_*e^{-u j^{p+1}},\qquad D_j\le D_*e^{-v j^{p+2}}.
+ \tag{6}
+\]
+The initial case holds. The first summand in the $P$ recurrence (5) is at most $(P_*/2)e^{-u(j+1)^{p+1}}$ because $(j+1)^{p+1}-j^{p+1}\le(p+1)(j+1)^p$. The second summand is at most the same by the choice of $D_*$. The $D$ recurrence implies the second estimate in (6): for $j\ge1$ use
+\[
+ v((j+1)^{p+2}-j^{p+2})\le bu j^{p+1},
+\]
+and at $j=0$ use $v\le b\log(1/(2P_*))$. This completes the induction. Monotonicity of $\Delta_k$ extends the block rate to all indices, and squaring proves the upper objective bound.
+
+For the lower bound, repeat the rank-one quadratic construction of \cite{main}, now using $t_i=\varepsilon_i/2$ at update $i$. Briefly, for $f(x)=\|x\|^2/2$, take $H_0=B_0^{-1}=I+\delta_0 e_0 e_0^T$, $x_0=e_0$, $0<\delta_0<1/2$. At update $i$ choose unit $w_i\perp e_i$ and a unit vector orthogonal to both, then select the inexact maximum Ritz direction $u_i=\sqrt{1-t_i}e_i+\sqrt{t_i}w_i$ and an exact minimum direction orthogonal to this plane. As checked in the earlier construction, the relative maximum error is $(1+\delta_i)\delta_i t_i/(1+\delta_it_i)<\varepsilon_i\delta_i$, all pair constraints hold, and the safeguard accepts the full step. The inverse update gives
+\[
+ H_i=I+\delta_i e_i e_i^T,\quad
+ \delta_i=\delta_0\prod_{j<i}t_j,\quad
+ e_{i+1}^Te_i=\sqrt{t_i}.
+\]
+For each $k\ge1$, the exact objective ratio is therefore
+\[
+ \frac{f(x_k)}{f(x_0)}
+ = \delta_0^{2k}\prod_{i=0}^{k-2}t_i^{\,2(k-1-i)+1}.
+ \tag{7}
+\]
+Indeed the initial step multiplies the squared norm by $\delta_0^2$, and every subsequent step $j$ multiplies it by $\delta_j^2 t_{j-1}$. The factor $t_i$ occurs in $k-1-i$ such subsequent $\delta_j^2$ and in exactly one additional overlap factor. This construction works for every positive schedule, without monotonicity.
+
+When $\log(1/\varepsilon_i)\sim ai^p$, also $\log(1/t_i)\sim ai^p$. Taking minus logarithms in (7) and normalizing by $k^{p+2}$ gives, by the Riemann sum,
+\[
+ 2a\int_0^1(1-x)x^p\,dx=\frac{2a}{(p+1)(p+2)}.
+\]
+The finitely many initial summands and the $\delta_0$ term are $O(k)$ and hence negligible. This proves (1).
+
+\section{Proof of the double-exponential criterion}
+Suppose (2) holds, with no monotonicity required. Choose $R>1$ such that $R<r^b$ and $R(R-1)\le b$; such a choice exists by taking $R$ close to one. Fix $u>0$, $v=uR$, $0<P_*\le1/2$ and $0<D_*\le P_*/(2C_1)$. Enlarge $K$ to ensure
+\[
+ P_0\le P_*e^{-u},\qquad D_0\le D_*e^{-v},\qquad
+ ar^K/2\ge\log(2C_1)+u(R-1).
+\]
+The tolerance envelope then gives
+\[
+ e_j\le e^{-(ar^K/2)(r^b)^j}
+ \le (2C_1)^{-1}e^{-u(R-1)R^j}.
+\]
+The recurrence (5) yields by induction
+\[
+ P_j\le P_*e^{-uR^j},\qquad D_j\le D_*e^{-vR^j}.
+\]
+For its first inequality both contributions are bounded by $(P_*/2)e^{-uR^{j+1}}$, since $v=uR$. For the second use $(2P_*)^b\le1$ and $bu+v\ge vR$. Monotonicity extends this block rate to all iterations, giving doubly exponential convergence with a base $R^{1/b}>1$.
+
+Conversely suppose the schedule is nonincreasing and positive, and $n\ge3$. In the admissible quadratic run (7) put $\alpha_i=\log(2/\varepsilon_i)$, a nondecreasing sequence. For $k\ge2$,
+\[
+ \log(f(x_0)/f(x_k))
+ \le 2k\log(1/\delta_0)+(k^2-1)\alpha_{k-2}.
+\]
+Any universal double-exponential guarantee must hold also on this run, so the left-hand side is eventually at least $cQ^k-\log C'$ for some $c>0,Q>1,C'>0$. It follows that $\alpha_{k-2}$ is eventually at least a positive constant times $Q^k/k^2$. For any $1<Q'<Q$ this implies $\log(1/\varepsilon_i)=\alpha_i-\log2\ge a'(Q')^i$ eventually, with some $a'>0$. This is exactly condition (2), proving necessity.
+
+\section{Scope and prior}
+The source fixed-tolerance and exact-pair convergence, its pair construction and local entry analysis, and the earlier gap-free deletion lemma \cite{main} are the foundations of this companion. Classical inexact Newton forcing sequences \cite{DES,EW} and greedy quasi-Newton superlinear rates \cite{RN} give important earlier context, but do not concern this particular extreme-eigenpair accuracy schedule. Our results classify the sharp worst-case exponent scale for the prescribed envelopes and the positive nonincreasing schedule threshold. They do not assert a uniform eigensolve cost, a particular behavior of Lanczos, an optimal exponent constant across all objectives, or necessity for nonmonotone schedules.
+
+\begin{thebibliography}{9}
+\bibitem{KMT} J. Kumada, N. Marumo, A. Takeda, \emph{Optimal Curvature Pairs for BFGS: Global Superlinear and Doubly Exponential Convergence}, arXiv:2612.45875v1 (2026). \url{https://arxiv.org/abs/2612.45875v1}.
+\bibitem{main} B. Stone, \emph{Inexact optimal-pair BFGS: a sharp fixed-tolerance obstruction and adaptive doubly exponential convergence}, companion research manuscript (2026).
+\bibitem{DES} R. S. Dembo, S. C. Eisenstat, T. Steihaug, Inexact Newton methods, \emph{SIAM J. Numer. Anal.} 19 (1982), 400--408. \url{https://doi.org/10.1137/0719025}.
+\bibitem{EW} S. C. Eisenstat, H. F. Walker, Choosing the forcing terms in an inexact Newton method, \emph{SIAM J. Sci. Comput.} 17 (1996), 16--32. \url{https://doi.org/10.1137/0917003}.
+\bibitem{RN} A. Rodomanov, Y. Nesterov, Greedy quasi-Newton methods with explicit superlinear convergence, \emph{SIAM J. Optim.} (2021). \url{https://doi.org/10.1137/20M1320651}.
+\end{thebibliography}
+\end{document}
