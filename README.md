@@ -36,7 +36,7 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 - **[Erdős #604 and geometric graph distances](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md)** — sharp restricted-class bounds, bridge-dependent obstructions, pinned-distance estimates, and new structural approaches to the still-open unrestricted problem.
 - **[Graph constructions and covering](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/README.md)** — extremal constructions, complexity thresholds, and explicit bounds.
 - **[Metric and measure geometry](Geometry/)** — distance reconstruction, rigidity, dimension, optimization, and geometric counterexamples.
-- **[Probability and stochastic processes](Probability/)** — random structures, limit laws, phase transitions, and sharp convergence.
+- **[Probability and stochastic processes](Probability/)** — random structures, limit laws, phase transitions, and sharp convergence, including [universal weighted-partition limits](Probability/GireeshBal-WeightedPartitions-MixedBoseFermiPoisson-UniversalGrowingPowerLimits-20261230/README.md).
 - **[Algebra](Algebra/) · [Number theory](Number-Theory/) · [Analysis](Analysis/)** — classification theorems, arithmetic structure, inequalities, and analytical methods.
 - **[Mathematical physics](Mathematical-Physics/)** — rigorous mathematical models, transport, measurement, and physical limits.
 
