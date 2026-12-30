@@ -1,0 +1,11 @@
+# Sharp nine-dimensional threshold for self-conjugate nilpotent Lie algebras
+
+**Independent analytical verification completed.**
+
+The manuscript proves that every complex nilpotent Lie algebra of dimension at most eight that is isomorphic to its complex conjugate admits a real form, without assumptions on the minimal generator count or natural grading. Together with De Medts's explicit nine-dimensional five-step example, this gives the exact minimum dimension nine for a self-conjugate nilpotent complex Lie algebra without any real form.
+
+The proof uses an anti-linear automorphism of finite two-power order and its spectral constraints on the lower central series. It exhausts the possible dimensions of the graded pieces, using filtered generator/lift changes, binary quadratic forms, alternating pencils, and exact two-power character identities. The argument is analytic; its main step is the four-or-more-generator analysis needed to finish the unrestricted eight-dimensional case.
+
+Primary question: [De Medts, arXiv:2610.13707v2](https://arxiv.org/abs/2610.13707v2), Introduction, Definition 3.1 and Theorem 5.1. Prior dimension-at-most-seven and two-step cases are credited; the latter explicitly follow from [Borovoi–de Graaf–Guralnick, arXiv:2607.19513v2, Remark 1.3](https://arxiv.org/abs/2607.19513v2). Earlier independently checked [two-generator](https://github.com/blakestone-x/math/tree/main/Algebra/Kelvin-De-Medts-Two-Generated-Nilpotent-Real-Forms-Sharp-Nine-Dimension-20261230) and [three-generator](https://github.com/blakestone-x/math/tree/main/Algebra/Kelvin-De-Medts-Two-Generated-Nilpotent-Real-Forms-Sharp-Nine-Dimension-20261230/Three-Generated-All-Classes-Sharp-Nine) companion proofs are incorporated here.
+
+The motivation also appears in [MathOverflow 504334](https://mathoverflow.net/questions/504334/algebra-isomorphic-to-its-complex-conjugate), where Borovoi anticipated a stronger result without a proof. The theorem concerns nilpotent Lie algebras. It does not assert the same dimension threshold for all complex algebras or all nonnilpotent Lie algebras.
