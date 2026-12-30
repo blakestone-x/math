@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Multiple-Originator Telephone Broadcast on Split Graphs:\\Algorithms for Bounded Independent-Side Origins}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Multiple-originator Telephone Broadcast is NP-complete on split graphs even at deadline two. We prove an exact constructive XP algorithm parameterized by the number of initially informed vertices on the independent side of a given split partition, allowing arbitrarily many clique-side originators. Thus the problem is polynomial-time solvable for each fixed number of independent-side originators. The proof extends the single-originator minimum-square assignment method by tracking vector-valued deadline histograms and matching extra originator calls to the eligibility classes of new receivers.
+\end{abstract}
+
+\section{Statement}
+Let \(G\) be a finite connected simple split graph, with split partition \(C\sqcup I\) into a clique and an independent set. Initially every vertex in a prescribed nonempty set \(O\subseteq V(G)\) knows a message; in each round every previously informed vertex may inform at most one uninformed neighbor. We ask whether all vertices can be informed by deadline \(T\).
+
+Jansen and M\"uller \cite{jansen} prove hardness of multiple-originator Telephone Broadcast on split graphs even at deadline two; see also the historical discussion in \cite{thesis,bringolf}. This does not contradict polynomial solvability when the entire clique is initially informed, which reduces to a capacitated star matching \cite[Lemma 3.2.4]{thesis}, or the recent single-originator algorithm \cite{single}. We extend the latter to an exact structural parameterization.
+
+\begin{theorem}
+Given a split partition, let \(r=|O\cap I|\) be the number of independent-side originators. Multiple-originator Telephone Broadcast is solvable constructively in time \((n+1)^{O(2^r)}\operatorname{poly}(|\mathrm{input}|)\), where \(n=|V(G)|\). In particular it is polynomial-time solvable for each fixed \(r\), with no restriction on \(|O\cap C|\).
+\end{theorem}
+
+We use the supplied split partition. That partition may also be obtained by polynomial-time split recognition, with the time bound then stated in terms of the resulting \(r\). The theorem is an XP result in \(r\), not a fixed-parameter tractability claim. We can restrict \(0\le T\le n-1\) since a sequential broadcast along a spanning tree from one originator suffices by \(n-1\) rounds. The singleton case is immediate.
+
+\section{Reduction to deadline scheduling}
+Apply the leaf transformation of \cite{single} to every non-originator \(v\in I\setminus O\): if its clique parent \(u\) informed \(v\) at time \(a\) and its first clique child \(w\) is informed at \(b>a\), replace the two calls by \(u\to w\) at \(a\) and \(w\to v\) at \(b\). This removes one call from a non-originator independent vertex and is valid because no other outgoing calls of \(v\) precede \(b\), while \(w\) was not informed until \(b\). Neither receiver is an originator. Repeating, all non-originator independent vertices are leaves.
+
+Assign each such leaf to an adjacent clique vertex. Let \(l_v\) count assigned leaves, and define \(D_v=T-l_v\). As before, clique calls of \(v\) can all be made by time \(D_v\), reserving its final \(l_v\) rounds for its assigned leaves. Each clique vertex must be informed by \(D_v\). Initial clique vertices are informed at time zero, while initial independent vertices may supplement clique calls by informing at most one adjacent clique vertex per round.
+
+The balancing lemma of \cite{single} also remains valid. If \(l_u\ge l_v+2\), the transfer of one leaf load from \(u\) to \(v\) gives \(u\) a spare clique call at \(D_u+1<D_v\). Use it to move the last clique call of \(v\) earlier if \(v\) is already informed, or to activate \(v\) earlier and move its last clique call to its original informing round if needed. An original call from any independent-side originator then simply becomes unnecessary. All original calls not involved in the transformation remain valid. Initial clique originators cause no difficulty since their informing time is zero. Thus any feasible assignment admits every feasible balancing transfer of this form.
+
+By the exchange-path argument of \cite{single}, repeated feasible balancing transfers reach a global minimum of \(\sum_{v\in C}l_v^2\). Consequently if any protocol by \(T\) exists, some minimum-square assignment admits one. We need only search the optimum face of the integral min-cost-flow network of \cite{single}, with unit leaf supplies, assignment arcs to clique neighbors of cost zero, and clique-to-sink unit arcs of costs \(2j-1\) for successive units \(j\).
+
+\section{Eligibility classes and the optimum face}
+Index the independent originators by \([r]\). Put all initial clique vertices into a special class \(*\). Each noninitial clique vertex \(v\) instead belongs to the eligibility class \(A(v)\subseteq[r]\) of the independent originators adjacent to \(v\). Write \(q_j\) for the sizes of the resulting \(d=1+2^r\) classes, allowing empty classes.
+
+We recall the optimum-face decomposition of \cite{single}. For an optimal integral assignment flow, use an optimal reduced-cost potential. Every feasible flow which agrees with that optimum on nonzero reduced-cost arcs is optimal, and conversely. Every unfixed leaf has permissible zero-cost assignment arcs only to clique vertices of its own potential group; fixed leaf assignments are known. Each potential group has a mandatory base load \(b\), and either no optional unit at any vertex or one optional unit per vertex. In the latter case exactly \(H\) vertices carry the high load \(b+1\), where \(H\) is the total load assigned to the group minus \(b\) times the group size. Different optional groups have different \(b\). Free leaves never compete across groups.
+
+For each optional group enumerate the possible vectors \(z=(z_j)_j\), where \(z_j\) counts its high-load vertices in class \(j\). Require \(\sum_j z_j=H\) and \(0\le z_j\le |g\cap j|\) for group \(g\). To check each proposed vector, let \(f_v\) be the number of fixed leaves assigned to clique vertex \(v\). If \(f_v\le b\), its free-leaf outflow consists of exactly \(b-f_v\) mandatory units and an optional unit which is sent to a class-\(j\) aggregator. If \(f_v=b+1\), no free assignment is allowed to \(v\), and it contributes one forced high vertex to its class. The aggregator sends exactly \(z_j\) units minus the number of forced highs of that class. Negative residual quotas are rejected. Free leaves supply one unit each, routable only on zero-reduced-cost assignment arcs within the group. Integral flow feasibility with lower bounds decides this test. The group choices are independent because each free leaf belongs to one group. Every combination of feasible vectors therefore has a realizing global optimal assignment.
+
+Groups with no optional units, or with \(H=0\) or \(H=|g|\), have deterministic loads. All other groups are flexible. Their high-load deadline is \(h_g=T-b_g-1\), and their low-load deadline is \(h_g+1\). Because the optional groups have distinct base loads, at most one flexible group has high deadline at an integer time \(t\). Reject negative deadlines of positive population and fixed noninitial deadlines zero. For a flexible group with high deadline zero, keep only the choices with \(z_A=0\) for every noninitial class \(A\); its high vertices must be initially informed. If no such choice exists reject. After this check, every flexible high deadline belongs to \(\{0,\ldots,T-1\}\).
+
+For each class \(j\), let \(F_j(t)\) be the cumulative deadline count of deterministic-load vertices with deadline at most \(t\). Let \(\mathcal Z_t\) be the feasible high-count vectors of the flexible group with high deadline \(t\); if none, take the singleton set containing the zero vector. For \(z\in\mathcal Z_t\), the cumulative class deadlines at time \(t\) are exactly
+\begin{equation}\label{expired}
+ E_j(t;z)= F_j(t)+\sum_{g:h_g<t}|g\cap j|+z_j.
+\end{equation}
+All vertices in earlier flexible groups have expired by this time, independently of their former choices. The current group contributes just its high-load vertices.
+
+\section{Dynamic programming}
+For a schedule with fixed loads, let \(y_A(t)\) count informed noninitial clique vertices of eligibility class \(A\) at the end of round \(t\). Initially \(y_A(0)=0\), and there are also \(q_*\) already informed clique origins. We can always activate additional vertices within each noninitial class in deadline order, since their adjacency to independent originators is identical and all clique senders are adjacent to all other clique vertices.
+
+Suppose deadlines through round \(t-1\) have been met. The number of active clique senders at round \(t\) is exactly
+\begin{equation}\label{active}
+ U_t=q_*+\sum_{A\subseteq[r]}y_A(t-1)
+ -\sum_{j\in\{*\}\cup 2^{[r]}}E_j(t-1).
+\end{equation}
+The expired vertices include initially informed clique vertices whose deadlines passed; all expired vertices were informed and cannot make further clique calls.
+
+For desired nonnegative increments \(\delta_A=y_A(t)-y_A(t-1)\), form a bipartite matching problem between the \(r\) independent-side originators of unit capacity and class nodes \(A\) of capacities \(\delta_A\), with adjacency \(i\sim A\) precisely when \(i\in A\). Let \(M(\delta)\) be its maximum matching cardinality, computable by integral max flow. The exact condition on new receivers is
+\begin{equation}\label{match}
+ \sum_A\delta_A\ \le\ U_t+M(\delta).
+\end{equation}
+Necessity follows from the independent-originator matching bound and the one-call capacity of active clique vertices. Conversely choose the next \(\delta_A\) earliest-deadline vertices of each noninitial class, assign \(M(\delta)\) distinct receivers to the compatible independent originators using a maximum matching, and assign the remaining distinct receivers to active clique senders. This is possible by \eqref{match}. All calls are along edges and senders were informed before the round. If the resulting counts satisfy \(y_A(t)\ge E_A(t)\) for each noninitial class, then every deadline through round \(t\) has been met. This verifies constructive sufficiency; the count inequalities are necessary even for schedules not chosen in deadline order.
+
+A dynamic-programming state at the end of round \(t\) consists of the counts \(y_A\) in all noninitial classes and the current high-count choice \(z\in\mathcal Z_t\). Initialize all \(y_A=0\), and allow each \(z\in\mathcal Z_0\) with \(E_A(0;z)=0\) for every noninitial class. At the transition to time \(t\), choose \(z'\in\mathcal Z_t\) and new counts \(y'_A\) with \(y_A\le y'_A\le q_A\) and \(y'_A\ge E_A(t;z')\). Check \eqref{match} with \(\delta_A=y'_A-y_A\) and active count \eqref{active} computed from \eqref{expired} at the previous state. Accept at time \(T\) if \(y_A=q_A\) in all noninitial classes.
+
+Any feasible protocol can be balanced to an optimal assignment, so its high-count vectors and informed counts trace an accepting state path. Conversely an accepting path specifies all flexible-group choices: combine their realizing assignment flows, then construct clique activations in class deadline order using the matching and clique senders at every round. The actual deadlines have precisely the histograms \eqref{expired}; earlier abstract counts need not be assigned actual labels until the full path is known. Append the assigned independent-leaf calls in the final \(l_v\) rounds of each clique vertex. The resulting broadcast respects all originator constraints and reaches all vertices by \(T\).
+
+There are at most \((n+1)^{2^r+d}\) states per round and at most the same number of candidate transitions per state. Group vector enumeration is \((n+1)^d\) per group, with polynomial flow subroutines, and \(T<n\). This gives the asserted XP bound, and retaining predecessors and matching witnesses gives a constructive protocol. Minimum time follows by testing successive deadlines or binary search. In particular the result applies to an arbitrary subset of initial clique vertices when \(r=0\), not merely when the entire clique is initially informed.
+
+\begin{thebibliography}{9}
+\bibitem{single}
+B. Stone,
+\emph{Telephone Broadcast on Split Graphs is Polynomial-Time Solvable},
+December 2026.
+\href{https://github.com/blakestone-x/math/tree/782733cd5f15a8da87f273da06cf77e2456e4929/Graph-Algorithms/EgamiEtAl-TelephoneBroadcast-AllSplitGraphs-PolynomialExactRecognition-MinCostOptimalLoadFaces-20261230}{Research manuscript}.
+\bibitem{jansen}
+K. Jansen and H. M\"uller,
+The minimum broadcast time problem for several processor networks,
+\emph{Theoretical Computer Science} 147 (1995), 69--85.
+\href{https://doi.org/10.1016/0304-3975(94)00230-G}{doi:10.1016/0304-3975(94)00230-G}.
+\bibitem{thesis}
+N. A. Hovhannisyan,
+\emph{Exact and Factor Two Algorithms for Broadcast Time},
+Ph.D. thesis, Concordia University, 2024, Chapter 3.
+\href{https://spectrum.library.concordia.ca/id/eprint/993845/}{Repository record}.
+\bibitem{bringolf}
+J. Bringolf, H. A. Harutyunyan, S. Kamali and S.-M. Seyed-Javadi,
+\emph{On Hardness and Approximation of Broadcasting in Structured Graphs},
+\href{https://arxiv.org/abs/2510.20026v2}{arXiv:2510.20026v2}, 2026.
+\end{thebibliography}
+\end{document}
