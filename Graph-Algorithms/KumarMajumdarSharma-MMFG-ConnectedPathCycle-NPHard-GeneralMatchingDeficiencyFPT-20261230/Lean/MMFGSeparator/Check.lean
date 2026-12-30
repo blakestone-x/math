@@ -1,0 +1,35 @@
+import MMFGSeparator
+
+#print axioms MMFGSeparator.position_injective
+#print axioms MMFGSeparator.position_bound
+#print axioms MMFGSeparator.position_surjective
+#print axioms MMFGSeparator.old_conflict_iff
+#print axioms MMFGSeparator.restrict_feasible
+#print axioms MMFGSeparator.initial_middle_absent
+#print axioms MMFGSeparator.separator_centers_forced
+#print axioms MMFGSeparator.separator_sides_absent
+#print axioms MMFGSeparator.extension_matching
+#print axioms MMFGSeparator.extension_feasible
+#print axioms MMFGSeparator.count_decompose
+#print axioms MMFGSeparator.count_feasible_upper
+#print axioms MMFGSeparator.count_extension
+#print axioms MMFGSeparator.exact_threshold
+#print axioms MMFGSeparator.exact_opt_gap
+#print axioms MMFGSeparator.freshMate_initial_zero
+#print axioms MMFGSeparator.freshMate_initial_two
+#print axioms MMFGSeparator.freshMate_initial_one
+#print axioms MMFGSeparator.freshMate_center_zero
+#print axioms MMFGSeparator.freshMate_center_succ
+#print axioms MMFGSeparator.freshMate_right_succ
+#print axioms MMFGSeparator.forcing_matching
+#print axioms MMFGSeparator.freshMate_symmetric
+#print axioms MMFGSeparator.forcing_symmetric
+#print axioms MMFGSeparator.freshMate_cover
+#print axioms MMFGSeparator.feasible_iff_matching_cover
+#print axioms MMFGSeparator.fillEmpty_extends
+#print axioms MMFGSeparator.fillEmpty_feasible
+#print axioms MMFGSeparator.fillEmpty_count_lower
+#print axioms MMFGSeparator.optimum_at_least_blocks
+#print axioms MMFGSeparator.approximation_transfer
+#print axioms MMFGSeparator.freshMate_irrefl
+#print axioms MMFGSeparator.forcing_irrefl

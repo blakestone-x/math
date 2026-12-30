@@ -111,4 +111,6 @@
 | Convex geometry | [Floating-body homotheties near half volume](Geometry/FishRyaboginSunYaskin-FloatingBodyHomothety-HalfVolumeSequence-AllConvexBodies-20261230/README.md): a sequence of positive homotheties accumulating at half volume forces an ellipsoid in every dimension, without symmetry, smoothness or a fixed center assumption. |
 | Graph algorithms | [Maximum matching with forcing constraints](Graph-Algorithms/KumarMajumdarSharma-MMFG-ConnectedPathCycle-NPHard-GeneralMatchingDeficiencyFPT-20261230/README.md): NP/APX-hardness on a single path or cycle, contrary to polynomial optimization with a perfect forcing matching on connected graphs; general matching-defect FPT algorithm. |
 
+| Formal graph algorithms | [MMFG separator](Graph-Algorithms/KumarMajumdarSharma-MMFG-ConnectedPathCycle-NPHard-GeneralMatchingDeficiencyFPT-20261230/Lean/MMFGSeparator/README.md) and [soft-clause counting](Graph-Algorithms/KumarMajumdarSharma-MMFG-ConnectedPathCycle-NPHard-GeneralMatchingDeficiencyFPT-20261230/Lean/MMFGSoft/README.md): 50 Lean declarations for actual path/cycle forcing construction, optimum and approximation-gap transfer, conflict/forcing pair counting and exact hard-soft gadget. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
