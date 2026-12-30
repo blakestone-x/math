@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{An improved exponential bound for plane spanning trees via planar spectral moments}
+\author{Kelvin Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that every planar set of $n$ distinct points has $O(87.42^n)$ straight-line noncrossing spanning trees, improving the recent $O(88.77^n)$ result of Ma--Sheffer--Ta\c{s}k{\i}n--Wu. Our main estimate is a degree-sensitive bound for spanning trees of loopless planar multigraphs. It combines the normalized matrix-tree determinant, padded variance of edge weights, a planar triangular-face count, fourth spectral moments, and a Jensen estimate for the even moment tail. The geometric conclusion uses the constrained-Delaunay partition and weighted aggregation of Ma et al., with an exact rational numerical certificate.
+\end{abstract}
+
+\section{Main results}
+Parallel edges of a multigraph are regarded as distinguishable in its spanning-tree count $\tau(G)$.
+
+\begin{theorem}\label{multi}
+For every connected loopless planar multigraph $G$ with $N\geq4$ vertices and every $D>0$,
+\[
+ \tau(G)\leq C \exp\left(\frac{2|E(G)|}{D}\right)
+ \left[D e^{-1-335/16416}\sqrt{\frac56}\right]^N ,
+\]
+where $C$ is an absolute constant, independent of $G$ and $D$.
+\end{theorem}
+
+\begin{theorem}\label{geom}
+Every set of $n$ distinct points in the plane admits $O(87.42^n)$ straight-line noncrossing spanning trees.
+\end{theorem}
+
+Ma--Sheffer--Ta\c{s}k{\i}n--Wu \cite{Ma} recently obtained the bound $O(88.77^n)$, improving the preceding $O(128.242^n)$ derived using the triangulation bound of Gabrielsson--Sheffer--Sober\'on \cite{GSS}. Their key geometric tool is the partition of spanning trees according to their constrained Delaunay triangulations, with each part represented by spanning trees of a contracted planar multigraph. Their Lemma 3.1 uses a length-two directed-cycle penalty. We replace their multigraph estimate by Theorem~\ref{multi}, then use their geometric partition and aggregation without alteration. Spectral matrix-tree and moment expansions themselves are classical; see, e.g., Lyons \cite{Lyons} and McKay \cite{McKay}. The contribution is the specific planar weighted moment estimate and its improved universal geometric bound, not a new determinant technique or triangulation partition.
+
+\section{Proof of the multigraph estimate}
+Write $m_{ij}$ for the multiplicity of the edge between vertices $i,j$ and $d_i=\sum_jm_{ij}$. Define the symmetric normalized adjacency matrix $W$ by
+\[
+ W_{ij}=\frac{m_{ij}}{\sqrt{d_i d_j}} \quad(i\ne j),
+ \qquad W_{ii}=0.
+\]
+It is similar to the random-walk transition matrix, has eigenvalues $1=\lambda_1,\lambda_2,\ldots,\lambda_N\in[-1,1]$, and the eigenvalue one is simple by connectedness. Its unit eigenvector at one has coordinates $u_i=\sqrt{d_i/\sum_jd_j}$. The normalized matrix-tree identity is
+\[
+ \tau(G)=\frac{\prod_i d_i}{\sum_i d_i}
+           \prod_{j=2}^N(1-\lambda_j).
+\]
+Indeed, the $i$th diagonal cofactor of $I-W$ equals both
+$u_i^2\prod_{j=2}^N(1-\lambda_j)$ and
+$\tau(G)/\prod_{j\ne i}d_j$, by the spectral adjugate and ordinary matrix-tree theorem.
+
+Set $r=1-1/N$. Since $1-r\lambda_j\geq r(1-\lambda_j)$,
+$r^{-(N-1)}\leq e$, and $(1-r)\sum_i d_i\geq1$,
+\begin{equation}\label{det}
+ \tau(G)\leq e\left(\prod_i d_i\right)\det(I-rW).
+\end{equation}
+The determinant is strictly positive and
+\begin{equation}\label{series}
+ -\log\det(I-rW)=\sum_{k\geq1}\frac{r^k}{k}\operatorname{tr}W^k .
+\end{equation}
+All traces on the right are nonnegative by entrywise nonnegativity of $W$, and $\operatorname{tr}W=0$. Also $\operatorname{tr}W^k\leq N$. In each fixed retained low-order term, replacing $r^k$ by one costs at most $N(1-r^k)/k\leq1$.
+
+\subsection{Padded weights and degree loss}
+For each unordered edge $e=\{i,j\}$ in the underlying simple support put $w_e=W_{ij}$. The weights lie in $(0,1]$ since $m_{ij}\leq\min(d_i,d_j)$. The support is simple planar and has $m\leq3N-6$ edges. Pad the multiset of weights with zeros to length $3N$ and write
+\[
+ a=\frac{\sum_e w_e}{3N},\qquad y=\frac{\sum_e w_e^2}{N},
+ \qquad y_0=3a^2,\qquad V=N(y-y_0).
+\]
+Thus $V$ is the sum of squared deviations from $a$ over the padded list. In particular $y\geq y_0$. The identity
+\begin{equation}\label{identity}
+ N-2\sum_e w_e=\sum_{i<j}m_{ij}
+ \left(\frac1{\sqrt{d_i}}-\frac1{\sqrt{d_j}}\right)^2
+\end{equation}
+follows by expanding the square and summing degrees. It gives $0<a\leq1/6$ and $y_0\leq1/12$.
+
+Define the degree penalty $P=\sum_i(\sqrt{d_i/D}-1)^2$. Applying
+$(x-y)^2\leq2(x-z)^2+2(y-z)^2$ to the right side of \eqref{identity} with $z=1/\sqrt D$ gives
+\begin{equation}\label{degree}
+ P\geq N/2-\sum_e w_e=N(1/2-3a).
+\end{equation}
+To control the fourth powers, use
+\[
+ w^4-a^4-4a^3(w-a)=(w-a)^2(w^2+2aw+3a^2).
+\]
+The linear terms cancel over the padded list, and $0\leq w\leq1$, so
+\begin{equation}\label{four}
+ \sum_e w_e^4\leq 3Na^4+c(a)V,\qquad c(a)=1+2a+3a^2.
+\end{equation}
+
+\subsection{Triangular faces and third moments}
+Choose any planar embedding of the connected simple support. Every facial boundary walk has length at least three: a walk of length two would traverse a single bridge twice and require both endpoints to have degree one, impossible for connected $N\geq4$. A length-three facial walk is a triangle. Furthermore, distinct triangular faces have distinct underlying triangles, since the same triangle bounding faces on both sides would force the connected support to be the triangle alone.
+
+With $f=m-N+2$ faces and $f_3$ triangular faces, Euler's identity and the sum of face degrees give $2m\geq4f-f_3$, hence
+\[
+ f_3\geq2m-4N+8.
+\]
+Put $p_0=3N-m$, and let $r_e\in\{0,1,2\}$ denote the number of triangular faces incident to an actual edge. Then $f_3\geq2N-2p_0$ and
+\[
+ \sum_e(2-r_e)=2m-3f_3\leq4p_0,\qquad
+ \sum_e(2-r_e)^2\leq8p_0.
+\]
+The actual edge weights have centered sum $p_0a$ and centered square sum $V'=V-p_0a^2$.
+
+We use the global inequality for $x,y,z\geq0$,
+\[
+ xyz\geq x+y+z-2-\frac34\big((x-1)^2+(y-1)^2+(z-1)^2\big).
+\]
+The difference of the two sides is coercive on the nonnegative orthant. At $x=0$, completing squares in $y-1,z-1$ bounds the difference below by $3/4-2/3=1/12$. At an interior stationary point the equations are $yz+(3/2)(x-1)-1=0$ and cyclic permutations. Subtracting two gives $(y-x)(z-3/2)=0$. If all variables are equal, positivity forces them to be one and the difference is zero. Otherwise, after relabeling, $z=3/2$, $xy=1/4$, $x+y=5/3$, so $\{x,y\}=\{3/2,1/6\}$ and the difference is $5/48$. This exhausts possible minima.
+
+Apply the inequality to each triangular face with weights divided by $a$, and multiply by $a^3$. The constant term is at least $(2N-2p_0)a^3$. The linear term is
+\[
+ a^2\sum_e r_e(w_e-a)
+ =2p_0a^3-a^2\sum_e(2-r_e)(w_e-a)
+ \geq2p_0a^3-a^2\sqrt{8p_0 V'}.
+\]
+The quadratic loss is at most $(3/2)aV'$. Thus
+\[
+ \sum_{\text{triangular faces}}\prod_{e\text{ in face}}w_e
+ \geq2Na^3-a^2\sqrt{8p_0V'}-\frac32aV'.
+\]
+If $V>0$, put $u=p_0a^2/V\in[0,1]$. The two loss terms total at most
+\[
+ aV\left(\sqrt{8u(1-u)}+\frac32(1-u)\right)
+ \leq aV\frac{3+\sqrt{41}}4.
+\]
+Indeed, set $t=2u-1$ and apply Cauchy--Schwarz to $3/4-(3/4)t+\sqrt2\sqrt{1-t^2}$. If $V=0$ the losses vanish. Each unordered triangle contributes six trace terms; also $\sqrt{41}<13/2$ and the trace is nonnegative. Therefore
+\begin{equation}\label{third}
+ \frac{\operatorname{tr}W^3}{3N}
+ \geq\max(0,4a^3-(19/4)a(y-y_0)).
+\end{equation}
+
+\subsection{Fourth moment and higher even moments}
+Let $R_i=\sum_j W_{ij}^2$. The diagonal part of $\operatorname{tr}W^4=\sum_{i,j}((W^2)_{ij})^2$ is $\sum_iR_i^2$. For the off-diagonal terms, entrywise nonnegativity gives
+\[
+ \left(\sum_k W_{ik}W_{kj}\right)^2
+ \geq\sum_kW_{ik}^2W_{kj}^2.
+\]
+Summing these terms yields
+\[
+ \operatorname{tr}W^4\geq2\sum_iR_i^2-\sum_{i,j}W_{ij}^4
+ \geq 8Ny^2-2\sum_e w_e^4,
+\]
+using $\sum_iR_i=2Ny$ and Cauchy--Schwarz. By \eqref{four},
+\begin{equation}\label{fourth}
+ \frac{\operatorname{tr}W^4}{4N}
+ \geq 2y^2-\frac32a^4-\frac{c(a)}2(y-y_0).
+\end{equation}
+The second moment is exactly $\operatorname{tr}W^2=2Ny$. For every integer $k\geq3$, Jensen's inequality applied to the nonnegative numbers $\lambda_j^2$ gives
+\[
+ \operatorname{tr}W^{2k}\geq N(2y)^k\geq N(2y_0)^k.
+\]
+Replacing the factor $r^{2k}$ by one in this last lower bound costs at most $(2y_0)^k$, since $N(1-r^{2k})/(2k)\leq1$. As $2y_0\leq1/6$, the sum of these errors over $k\geq3$ is bounded by an absolute constant. Thus the retained even tail, divided by $N$, is at least
+\[
+ T(a)=-\frac12\log(1-6a^2)-y_0-y_0^2-O(1/N).
+\]
+
+\subsection{Combining the losses}
+Write $v=y-y_0\geq0$. The second, fourth and all higher even terms in \eqref{series} give, up to an absolute $O(1/N)$, the normalized nontriangle loss
+\[
+ F_0(a)+D_0(a)v+2v^2,\quad
+ F_0(a)=-\frac12\log(1-6a^2)+\frac{15}2a^4,\quad
+ D_0(a)=\frac12-a+\frac{21}2a^2 .
+\]
+This follows by substituting $y=y_0+v$ into
+$y+2y^2-(3/2)a^4-c(a)v/2+T(a)$.
+The ratio $D_0(a)/a=1/(2a)-1+(21/2)a$ is decreasing on $(0,1/6]$ and has minimum $15/4$. For positive $s,b,t$, minimizing $sv+\max(0,b-tv)$ over $v\geq0$ gives $b\min(1,s/t)$ by comparing the two affine pieces. Adding the third moment \eqref{third} and dropping the nonnegative $2v^2$ therefore gives
+\[
+ D_0(a)v+\max(0,4a^3-(19/4)av)\geq\frac{60}{19}a^3 .
+\]
+After adding the degree penalty \eqref{degree}, the combined normalized loss is at least
+\[
+ \Psi_*(a)=\frac12-3a-\frac12\log(1-6a^2)
+ +\frac{15}2a^4+\frac{60}{19}a^3 .
+\]
+It is decreasing on $[0,1/6]$, since
+\[
+ \Psi_*'(a)=-3+\frac{6a}{1-6a^2}+30a^3+\frac{180}{19}a^2
+ \leq-3+\frac65+\frac5{36}+\frac5{19}<0.
+\]
+It follows that
+\[
+ \Psi_*(a)\geq\Psi_*(1/6)=\frac12\log(6/5)+\frac5{864}+\frac5{342}
+ =\frac12\log(6/5)+\frac{335}{16416}.
+\]
+Finally, the elementary inequality $\log x\leq x-1-(\sqrt x-1)^2$ follows from $\log\sqrt x\leq\sqrt x-1$. With $x=d_i/D$, equation \eqref{det} gives
+\[
+ \log\tau(G)
+ \leq O(1)+\frac{\sum_i d_i}{D}+N\log D-N
+       -N\left(\frac12\log(6/5)+\frac{335}{16416}\right).
+\]
+Here the $O(1)$ arises solely from the determinant prefactor and bounded damping errors; it is absolute. Since $\sum_i d_i=2|E(G)|$, exponentiation proves Theorem~\ref{multi}.
+
+\section{Transfer to plane spanning trees}
+We use the geometric machinery of \cite[Sections 2--3]{Ma}. A sufficiently small generic perturbation of the point set preserves all previously plane trees and ensures that no three points are collinear, no four are cocircular, and all horizontal coordinates are distinct. Thus each plane spanning tree has a unique constrained Delaunay triangulation.
+
+For a triangulation $U$, let $F(U)$ be its set of illegal edges as in \cite{Ma}. Lemmas 2.1--2.2 there establish that $U\mapsto F(U)$ is injective and that the spanning trees assigned to $U$ are exactly those spanning trees in $U$ containing $F(U)$. The class is nonempty exactly when $F(U)$ is a forest. Contract these edges, delete loops, and retain parallel edges as distinguishable. The resulting connected planar multigraph $U'$ has
+\[
+ N=n-|F(U)|,\qquad |E(U')|\leq2n+N-6,
+\]
+and its spanning trees correspond bijectively to the assigned trees.
+
+Define
+\[
+ \Lambda_D=D\exp(2/D-1-335/16416)\sqrt{5/6}.
+\]
+Theorem~\ref{multi} therefore gives
+\[
+ \tau(U')\leq C\,e^{4n/D}\Lambda_D^{N}
+\]
+for $N\geq4$. For $N\leq3$, the bound also holds with a constant depending on $D$: since the original triangulation has at most $3n$ edges, the count is at most $(3n)^{N-1}$, including the single-vertex convention $\tau=1$. The exponential factor $e^{4n/D}$ absorbs this polynomial for fixed $D$.
+
+Consequently the total geometric count is bounded by
+\[
+ O\left(e^{4n/D}\Lambda_D^n\sum_U\Lambda_D^{-|F(U)|}\right),
+\]
+where the sum ranges over nonempty classes. The weighted counting argument of \cite[Lemma 3.2]{Ma} uses only positivity of the weight and the inequality $\Lambda_D^{\alpha/2}>\mu$, where $\mu=5.3793$ is the prior left--right matching constant of Sharir--Welzl \cite{SW}. For $\alpha>1$ satisfying this condition, their degree-profile counting and generating-series estimate give
+\[
+ \sum_H \Lambda_D^{-\alpha |E(H)|}
+ =O\left((1-\mu/\Lambda_D^{\alpha/2})^{-2n}\right),
+\]
+over all plane graphs $H$. The injectivity $U\mapsto F(U)$, H\"older's inequality and the prior triangulation count $O((300/11)^n)$ from \cite{GSS} then give the bound $O(B^n)$, where
+\[
+ B=e^{4/D}\Lambda_D\left(\frac{300}{11}\right)^{1-1/\alpha}
+ \left(1-\frac{\mu}{\Lambda_D^{\alpha/2}}\right)^{-2/\alpha}.
+\]
+
+\section{Exact arithmetic certificate}
+Choose $D=37/4$ and $\alpha=17/4$. Then
+\[
+ B^{17}=\frac{e^{68/D}\Lambda_D^{17}(300/11)^{13}}
+ {(1-\mu/\Lambda_D^{17/8})^8}.
+\]
+To certify $B<87.42$, bounds of modest precision suffice. For $x\geq0$ and $x<52$, define
+\[
+ E_-(x)=\sum_{j=0}^{50}\frac{x^j}{j!},
+ \qquad E_+(x)=E_-(x)+\frac{x^{51}/51!}{1-x/52}.
+\]
+The exponential series gives $E_-(x)\leq e^x\leq E_+(x)$ by a geometric bound on the tail. Set
+\[
+ s_-=\frac{9128709}{10^7},\quad s_+=\frac{9128710}{10^7},
+ \quad L_-=\frac{377829}{10^5},\quad L_+=\frac{377830}{10^5},
+ \quad p=\frac{168558}{10^4},
+ \quad x=1+\frac{335}{16416}-\frac2D .
+\]
+The following seven exact rational comparisons hold:
+\begin{align*}
+ s_-^2&<5/6<s_+^2,\\
+ L_-&< Ds_-/E_+(x),\qquad Ds_+/E_-(x)<L_+,\\
+ p^8&<L_-^{17},\qquad \mu<p,\\
+ E_+(68/D)L_+^{17}(300/11)^{13}/(1-\mu/p)^8&<(4371/50)^{17}.
+\end{align*}
+Thus $L_-<\Lambda_D<L_+$ and $\Lambda_D^{17/8}>p>\mu$, and the last inequality is the required strict bound. These rational comparisons were independently verified with exact integer arithmetic. The accompanying independent JavaScript checker executes these comparisons directly; a separate Python checker uses a 60-term exponential enclosure and rational root bisections. No floating-point approximation is needed. This proves Theorem~\ref{geom}. The earlier weaker exponential base $88$ is an immediate consequence.
+
+\begin{thebibliography}{9}
+\bibitem{Ma} Z.~Ma, A.~Sheffer, O.~S.~Ta\c{s}k{\i}n, Y.~Wu, \emph{Plane spanning trees via constrained Delaunay triangulations}, arXiv:2612.46888v1, 2026. \url{https://arxiv.org/abs/2612.46888v1}.
+\bibitem{GSS} Gabrielsson--Sheffer--Sober\'on, arXiv:2612.43708, 2026. \url{https://arxiv.org/abs/2612.43708}.
+\bibitem{SW} M.~Sharir, E.~Welzl, \emph{On the number of crossing-free matchings, cycles, and partitions}, Theorem 4.4, cited in \cite{Ma}.
+\bibitem{Lyons} R.~Lyons, \emph{Asymptotic enumeration of spanning trees}, Combinatorics, Probability and Computing 14 (2005), 491--522. \url{https://arxiv.org/abs/math/0212165}.
+\bibitem{McKay} B.~D.~McKay, \emph{Spanning trees in regular graphs}, European Journal of Combinatorics 4 (1983), 149--160.
+\end{thebibliography}
+\end{document}
