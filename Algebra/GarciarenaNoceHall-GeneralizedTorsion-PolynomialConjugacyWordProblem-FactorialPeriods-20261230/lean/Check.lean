@@ -1,0 +1,30 @@
+import Full
+
+#print axioms FactorialConjugacy.period_positive
+#print axioms FactorialConjugacy.period_dvd
+#print axioms FactorialConjugacy.late_factorial_gcd
+#print axioms FactorialConjugacy.positive_factorial_gt
+#print axioms FactorialConjugacy.small_period_divides_large
+#print axioms FactorialConjugacy.short_modEq_eq
+#print axioms FactorialConjugacy.short_congruent_eq
+#print axioms FactorialConjugacy.compatible_self
+#print axioms FactorialConjugacy.large_pair
+#print axioms FactorialConjugacy.small_modulus_transfer
+#print axioms FactorialConjugacy.central_compatibility
+#print axioms FactorialConjugacy.reduce_congr_shift
+#print axioms FactorialConjugacy.reduce_at_single
+#print axioms FactorialConjugacy.reduce_local_value
+#print axioms FactorialConjugacy.large_modular_match
+#print axioms FactorialConjugacy.ordinary_shift_unique
+#print axioms FactorialConjugacy.reduce_support_independent
+#print axioms FactorialConjugacy.shifted_reduction
+#print axioms FactorialConjugacy.large_match_iff
+#print axioms FactorialConjugacy.extreme_order
+#print axioms FactorialConjugacy.extreme_outside_zero
+#print axioms FactorialConjugacy.extreme_gap_support
+#print axioms FactorialConjugacy.extreme_gap_nonzero
+#print axioms FactorialConjugacy.extreme_gap_mod_nonzero
+#print axioms FactorialConjugacy.wedge_support_interval
+#print axioms FactorialConjugacy.finite_support_extremes
+#print axioms FactorialConjugacy.delayedPeriod_gt
+#print axioms FactorialConjugacy.factorial_wedge_bound
