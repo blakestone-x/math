@@ -1,0 +1,11 @@
+# Sharp Frattini-class-two diameter and exact sublogarithmic existence threshold
+
+Bayasgalan ([arXiv:2612.47020v1](https://arxiv.org/html/2612.47020v1)) established the O_p(d²/log d) free-group worst diameter and raised questions in §4 on sharper constants and weakening the sufficient central-dimension condition.
+
+This note proves the exact leading asymptotic for the free family, diam(H_{p,d}) ~ (log p)d²/(2 log d), matching volume counting. The streaming block word construction inserts each remaining generator only once and leaves its exponent/internal suffix errors to later blocks.
+
+For every feasible parameter pair (d,n), it also proves min_{G∈H_p(d,n)} diam(G) = Θ_p(d+n/log(d+2)), with diam still the worst generating-set diameter. Consequently n/d→∞ is necessary and sufficient for existence of sublogarithmic-diameter groups with each given pair of parameters. The construction works with arbitrary generating sets, not just direct-product generating bases.
+
+[PDF proof](paper.pdf) · [TeX source](paper.tex)
+
+Fixed prime p. No universal coefficient 2 claim or uniform sufficiency for every quotient. The source's diameter order, free group structure, and quotient transfer are explicitly credited. Internal independent proof audits passed; not peer reviewed.

@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Superexponential lower and double-exponential upper bounds for pinwheel covering critical horizons}
+\author{Independent research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a team of agents with prescribed minimum inter-use periods, the critical horizon $f(k)$ is the shortest window length whose coverage by $k$ agents guarantees a full pinwheel covering schedule. We prove that $\log_2 f(k)\ge k^2/20-5/4$ for all sufficiently large $k$, so $f(k)^{1/k}\to\infty$. The main tool is a tensor product of irregular hole-gap potentials and compatible tight templates. It multiplies the size of the finite potential alphabet; one extra agent subsequently amplifies the exact lifetime by a factor depending on this size. We construct explicit unschedulable instances of $5t+m$ distinct periods with exact lifetime $34^t(2^t+1)^m+(34^t-1)/33-1$. This answers Jalan's ratio-boundedness question much more strongly than an exponential growth base greater than two. The construction uses a previously independently checked five-agent finite certificate. A complementary sorted-suffix argument gives $f(k)\le 2^{7\cdot 2^k}$, improving the source upper bound $2^{k!}$.
+\end{abstract}
+
+\section{Problem and main result}
+
+Let an instance $A=(a_1,\ldots,a_k)$ be a finite list of positive integer periods. Agent $i$ may be assigned multiple integer slots, but consecutive assignments must be at least $a_i$ apart. A schedule covering every slot of $\mathbb Z$ is a full cover. Let $\lambda(A)$ be the largest number of consecutive slots that can be covered, with value infinity if arbitrarily long covers exist. The standard finite rest-state argument gives equivalence between infinite lifetime and full schedulability \cite[Lemma 2.3]{Jalan}. For $k\ge1$, define
+\[
+g(k)=\max\{\lambda(A): |A|=k,\ \lambda(A)<\infty\},\qquad f(k)=g(k)+1.
+\]
+Jalan \cite[Theorem 3.5]{Jalan} proves these are finite, $f(k)\ge 2^k$, and $f(k+1)\ge2f(k)$. In Section 8, Problem 2 asks about the growth of $f(k)$, including whether $f(k)/2^k$ is bounded. The companion note \cite{Seed} verified exact lifetime $34$ for $(3,4,5,6,7)$ (Jalan's Conjecture 3.8), with a finite hole-gap potential, and constructed an exact tripling family. Here we combine such potential systems to obtain unbounded exponential growth bases.
+
+\begin{theorem}\label{main}
+For every integer $t\ge1$ and $m\ge0$ there is an explicit instance $A_{t,m}$ with $5t+m$ distinct periods and
+\[
+\lambda(A_{t,m})=34^t(2^t+1)^m+\frac{34^t-1}{33}-1.
+\]
+Consequently, for all $k\ge10$,
+\[
+\log_2 f(k)\ge \frac{k^2}{20}-\frac54.
+\]
+In particular $f(k)^{1/k}\to\infty$.
+\end{theorem}
+
+All lifetimes are exact for the specified instances, not asserted to be maximal for each team size.
+
+\section{Abstract potential and template systems}
+
+A partial schedule is a valid assignment of any subset of $\mathbb Z$; unassigned slots are called holes. A finite assignment extends to $\mathbb Z$ by leaving all exterior slots unassigned. Let $L$ be a positive integer, $P$ a finite set of nonnegative integers with $\min P=0$, $R=\max P<L$. We say that $A$ has property $(L,P)$ if the following conditions hold.
+\begin{enumerate}
+\item[(U)] For every partial schedule of $A$, one can assign a value $\phi(h)\in P$ to each hole $h$ such that every two consecutive holes $h<h'$ satisfy
+\[
+ h'-h\le L+\phi(h')-\phi(h).
+\]
+The assignment may depend on the entire schedule. In particular, for $r$ consecutive hole intervals the same assignment telescopes to a bound $rL+\phi(\mathrm{end})-\phi(\mathrm{start})$.
+\item[(T)] For each $p,q\in P$ there is a template word $W_A(p,q)$ of length $L+q-p$, covering all its slots except its final hole. For any finite sequence $p_0,\ldots,p_s\in P$, the literal concatenation of the words $W_A(p_{i-1},p_i)$ is a valid partial schedule.
+\end{enumerate}
+The labels in (T) need not be physical states or equal any actual (U)-assignment on those words. Only the lengths and global concatenability are required.
+
+\begin{lemma}\label{life}
+If $A$ has property $(L,P)$, then $\lambda(A)=L+R-1$.
+\end{lemma}
+\begin{proof}
+Pad a finite cover of $N$ slots by a hole immediately before and after it. The holes are consecutive, and (U) gives $N+1\le L+R$. Conversely, remove the final hole from $W_A(0,R)$ to obtain a cover of $L+R-1$ slots.
+\end{proof}
+As a consequence, every partial schedule of such a team has infinitely many holes in both directions: otherwise it contains arbitrarily long busy intervals.
+
+\subsection{The seed}
+
+The exact five-agent certificate in \cite{Seed} gives property $(34,\{0,1\})$ for $A_1=(3,4,5,6,7)$. We recall the finite data and their verification method. An after-slot rest vector has coordinates from $0$ through $a_i-1$. A busy transition chooses an agent with zero rest, sets its coordinate to $a_i-1$, and decrements the others with floor zero; a hole decrements all coordinates. From zero, including holes, there are $674$ reachable states and $203$ post-hole states. Every state in an actual schedule is so reachable by replaying at most seven previous slots from zero, because the longest period is seven. The busy-only directed graph is acyclic, and its longest busy path has length $34$. For every reachable post-hole pair $(s,t)$ let $E_s(t)$ be the maximum length of a segment of busy steps followed by one hole, from $s$ to $t$. Exhaustive reverse-topological dynamic programming verifies all $23{,}069$ reachable inequalities
+\[
+ E_s(t)\le 34+\phi(t)-\phi(s),
+\]
+where $\phi$ is one precisely at $(1,0,2,0,0)$ and $(1,1,1,0,0)$, and zero elsewhere. This gives (U).
+
+For (T), use states $a=(0,0,0,4,0)$ and $b=(1,0,2,0,0)$ of potential zero and one. Digits denote the corresponding period labels and the period symbol denotes a hole. The four words are
+\[
+\begin{array}{c|l}
+a\to a&\texttt{345367345364375346357346534735436.}\\
+a\to b&\texttt{3453673453643753463573463543763453.}\\
+b\to a&\texttt{43563743563475346357346534735436.}\\
+b\to b&\texttt{435637435634753463573463543763453.}
+\end{array}
+\]
+They have lengths $34,35,33,34$, respectively. Exact state simulations verify every use and endpoint, so arbitrary matching concatenations are valid. The previously published immutable standard-library checkers \cite{Seed} independently reproduce both the full state recurrence and all four templates. We do not claim a new finite-state method or original discovery of this seed.
+
+\section{Tensoring potential alphabets}
+
+\begin{lemma}[Potential tensor product]\label{tensor}
+Let $A$ have $(L,P)$ and $B=(b_i)$ have $(K,Q)$, with ranges $R=\max P$ and $S=\max Q$. Assume $L\ge2R+1$. Add to $A$ a distinct lifted copy of each $B$ agent $i$, with period
+\[
+ c_i=L(b_i-1)+R+1.
+\]
+Then the combined team $C$ has property $(LK,P+LQ)$, where
+\[
+ P+LQ=\{p+Lq:p\in P,\ q\in Q\}.
+\]
+Its new potential range is $R+LS$ and its potential alphabet has size $|P||Q|$.
+\end{lemma}
+\begin{proof}
+Since $R<L$, all pairs $(p,q)$ give distinct values. Also $LK\ge L(S+1)>LS+R$.
+
+For (U), take any partial schedule of $C$ and erase the lifted-agent uses, obtaining an $A$ schedule. Index its holes $(h_j)_{j\in\mathbb Z}$ in increasing order, which is possible by Lemma~\ref{life}. Select a (U)-assignment $\phi$ for these holes. Read the lifted labels on the hole index set as a compressed partial schedule of $B$. Indeed, two lifted uses of agent $i$ at hole indices differing by $d\le b_i-1$ would have true separation at most $Ld+R<c_i$, a contradiction. Thus the compressed schedule is valid. Its holes are exactly the surviving holes of $C$. Use (U) for $B$ to assign $\psi\in Q$ to these surviving indices. If two consecutive surviving holes differ by $d$ old-hole steps, then $d\le K+\psi(\mathrm{end})-\psi(\mathrm{start})$. Telescoping for $A$ bounds their true elapsed time by
+\[
+\begin{aligned}
+ Ld+\phi(\mathrm{end})-\phi(\mathrm{start})
+ &\le LK+(\phi+L\psi)(\mathrm{end})\\
+ &\hspace{2.5cm}-(\phi+L\psi)(\mathrm{start}).
+\end{aligned}
+\]
+The assignment $\phi+L\psi$ is defined simultaneously on all surviving holes, including the vacuous case, and proves (U).
+
+For (T), consider desired endpoints $p+Lq$ and $p'+Lq'$. Take the word $W_B(q,q')$ of length $d=K+q'-q$. Choose any chain $p_0,\ldots,p_d\in P$ with endpoints $p,p'$. Concatenate the $d$ words $W_A(p_{j-1},p_j)$, then fill each final hole with the lifted label indicated at slot $j$ in $W_B$, except leave the final hole unassigned. Its length is
+\[
+ Ld+p'-p=LK+(p'+Lq')-(p+Lq),
+\]
+and only its final slot is a hole.
+
+Verify arbitrary finite chains of these combined words. Matching combined labels force matching $p$ and $q$ separately, by injectivity of $p+Lq$. Erasing all lifted uses gives a literal chain of $A$ words with matching labels, valid by (T) for $A$. On the old-hole indices the lifted labels form a literal chain of $B$ words with matching labels, valid by (T) for $B$. If two consecutive lifted uses of agent $i$ are $h\ge b_i$ compressed steps apart, their true elapsed time is a sum of $h$ old-template lengths, hence is at least $Lh-R\ge Lb_i-R$. This is at least $c_i$ by $L\ge2R+1$. This checks all uses including arbitrary seams, so (T) holds.
+\end{proof}
+
+The tensor product is different from the uniform-period compression identity already proved by Jalan \cite[Theorem 3.1]{Jalan}. Iterating Lemma~\ref{tensor} with one new seed each time gives a team $A_t$ of $5t$ agents with
+\[
+ L_t=34^t,\quad
+ P_t=\left\{\sum_{j=0}^{t-1}\varepsilon_j34^j:\varepsilon_j\in\{0,1\}\right\},
+ \quad R_t=\frac{34^t-1}{33},\quad |P_t|=2^t.
+\]
+At stage $t\to t+1$, add the five periods $L_t(b-1)+R_t+1$ for $b\in\{3,4,5,6,7\}$. The required inequality $L_t\ge2R_t+1$ holds throughout. All periods are distinct: within the new group they are strictly increasing, and its smallest period $2L_t+R_t+1$ exceeds the previous maximum, which for $t\ge2$ is $6L_{t-1}+R_{t-1}+1$ and for $t=1$ is seven.
+
+\section{Amplification by one more period}
+
+\begin{lemma}\label{amp}
+Suppose $A$ has property $(L,P)$, with $M=|P|$ and range $R<L$. Adjoining one agent of period $L+1$ produces a team with property $((M+1)L,P)$.
+\end{lemma}
+\begin{proof}
+Erase the new agent from any partial schedule to obtain an old $A$ schedule, and choose its (U)-assignment $\phi$ on its holes. If two consecutive old holes are both filled by the new agent, their true distance is at least $L+1$, and by (U) at most $L+\phi(\mathrm{next})-\phi(\mathrm{prev})$. Hence the potential strictly increases. A run of consecutive filled old holes has length at most $M$. Between consecutive surviving holes there are consequently at most $M$ filled holes, or $M+1$ old-hole steps. Telescoping proves (U) with the length multiplied by $M+1$ and the same potential assignment restricted to remaining holes.
+
+For (T), order $P$ as $p_1=0<p_2<\cdots<p_M=R$. For desired labels $s,t\in P$, concatenate
+\[
+ W_A(s,p_1),\ W_A(p_1,p_2),\ \ldots,\ W_A(p_{M-1},p_M),\ W_A(p_M,t).
+\]
+Fill the final holes of the first $M$ words with the new agent, and keep only the final hole of the last word. The total length is $(M+1)L+t-s$. Consecutive new-agent uses inside a word are separated by $L+p_{j+1}-p_j\ge L+1$. When words with matching label $t$ are concatenated, the seam gap between the last new use of the first word and first new use of the second equals
+\[
+ |W_A(p_M,t)|+|W_A(t,p_1)|=2L-R\ge L+1.
+\]
+All old-agent gaps in arbitrary chains are valid, because erasing new uses recovers a chain of matching old templates. Thus all new and old uses satisfy their periods, proving (T).
+\end{proof}
+
+Starting with $A_t$, use Lemma~\ref{amp} $m$ times. Each stage multiplies $L$ by $2^t+1$, leaving $P_t$ unchanged. The extra periods are
+\[
+ 34^t(2^t+1)^j+1\qquad(0\le j<m).
+\]
+They increase strictly and exceed every period in $A_t$: its maximum is seven for $t=1$, and otherwise $6L_{t-1}+R_{t-1}+1<L_t+1$. By Lemma~\ref{life}, the resulting exact lifetime is the formula in Theorem~\ref{main}.
+
+For integer $k\ge10$ choose $t$ nearest to $k/10$ (either choice at a tie), and take $m=k-5t\ge0$. Then
+\[
+ tm=t(k-5t)=\frac{k^2}{20}-5(t-k/10)^2\ge\frac{k^2}{20}-\frac54.
+\]
+The explicit failing team shows $f(k)\ge34^t(2^t+1)^m+R_t\ge2^{tm}$. This completes Theorem~\ref{main}.
+
+\section{An improved upper bound from sorted suffixes}
+
+The lower bound does not determine the order of growth. We also give a simple structural improvement of the known upper bound, using the largest-period argument of Jalan \cite[Lemma 6.1]{Jalan} for every sorted suffix simultaneously. Set $f(0)=1$ for the empty team, whose lifetime is zero.
+
+\begin{theorem}\label{upper}
+For $k\ge3$,
+\[
+ f(k)\le k!\prod_{i=0}^{k-1} f(i).
+\]
+In particular $f(k)\le 2^{7\cdot 2^k}$ for every $k\ge1$, improving the previous asymptotic upper bound $2^{k!}$.
+\end{theorem}
+\begin{proof}
+Let $p_1\le\cdots\le p_k$ be the periods of an unschedulable team, and consider any finite full window of length $N$. Every subteam is unschedulable. For $1\le j\le k$ write $r=k-j+1$ and $h=f(j-1)$, and mark all slots used by the last $r$ agents. Between consecutive marks there are at most $h-1$ prefix-agent slots. If $p_j>rh$, there cannot be $r+1$ consecutive marks: some one of the $r$ suffix agents would repeat within at most $r$ mark intervals and hence within elapsed time at most $rh<p_j$. Thus there are at most $r$ marks in the full window, and all prefix-only runs (including both end runs) have length at most $h-1$. Therefore
+\[
+ N+1\le(r+1)h\le(k+1)f(k-1).
+\]
+This applies whenever a cap $p_j\le(k-j+1)f(j-1)$ fails. If all caps hold, the source finite rest-state bound gives
+\[
+ \lambda+1\le\prod_{j=1}^k p_j\le k!\prod_{i=0}^{k-1}f(i).
+\]
+For $k\ge3$, the last expression also bounds $(k+1)f(k-1)$ since $k!\ge k+1$ and every $f(i)\ge1$. Taking the maximum proves the recurrence.
+
+Put $b_k=\log_2 f(k)$ and $S_k=\sum_{i=0}^k b_i$. The source values $f(1)=2,f(2)=4$ imply $S_2=3$. From the recurrence,
+\[
+ \frac{S_k}{2^k}\le \frac34+\sum_{j=3}^k\frac{\log_2(j!)}{2^j}
+ <7,
+\]
+since $\log_2(j!)\le j^2$ and $\sum_{j\ge0}j^2/2^j=6$. Thus $b_k\le7\cdot2^k$, and small $k$ satisfy the same inequality.
+\end{proof}
+
+\section{Scope and reproducibility}
+
+The lower theorem answers the ratio-boundedness part of Jalan's Problem 2 negatively, in the stronger sense that no fixed exponential bounds $f(k)$ from above. It does not establish an exact asymptotic growth law. The upper recurrence remains far above our lower bound. We explicitly credit the existing exact five-agent potential seed, state method, tripling family and source compression identity. Only the potential-alphabet tensor product and its generalized amplification are the main new construction. The paper uses AI-assisted mathematical research and independent mathematical checking; outside expert review is welcome.
+
+\begin{thebibliography}{9}
+\bibitem{Jalan} A. Jalan. Finite Horizons in Pinwheel Covering: How Long Can a Failing Team Keep Going?
+\href{https://arxiv.org/abs/2612.45509}{arXiv:2612.45509v1}, 2026.
+\bibitem{Seed} Independent research note. Exact tripling and critical horizons in pinwheel covering, 30 December 2026.
+\href{https://github.com/blakestone-x/math/tree/3060808b7615d98d0bdb820f87117d25a4d5641e/Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230}{Immutable proof and exact checkers}.
+\end{thebibliography}
+\end{document}

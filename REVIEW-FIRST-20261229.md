@@ -8,7 +8,7 @@
 
 Selected substantive results since the previous shortlist. All are internally audited, not externally peer reviewed. Priority is provisional.
 
-1. [Pinwheel covering](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/README.md): exact tripling family, critical horizon grows at least as 3^k, named conjecture and ratio-boundedness question answered, finite horizons through six agents certified.
+1. [Pinwheel covering](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/README.md): superexponential lower 2^(k²/20−5/4), double-exponential upper 2^(7·2^k); [exact base and finite horizons through six](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/README.md) certified. Exact growth remains open.
 2. [Pisot power-base periods](Number-Theory/AkiyamaHichri-PisotPowerBase-FixedOrderPeriodClassification-20261230/README.md): exact classification of the literal conjecture and corrected moving-order version.
 3. [Matrix semigroup decision in positive characteristic](Algebra/BodartDong-PositiveCharacteristic-IdentityGroupProblem-ComputableFieldBoundary-20261230/README.md): full named F_p(X) portion, broad effective-basis extension and computable-field boundary.
 4. [Generalized torsion versus polynomial conjugacy](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/README.md): explicit solvable group separating problems, [28 Lean declarations](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/lean/README.md) verify arithmetic core only.
@@ -264,7 +264,14 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 - **[Pinwheel covering: exact tripling family and critical horizons](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/README.md).** Resolves Conjecture 3.8 and the boundedness part of Problem 2: exact unschedulable lifetimes 34·3^m, so f(k)≥34·3^(k−5)+1. Exact f(4)=16, f(5)=35, f(6)=103; unique extremizers at 5 and 6 agents. Source computational observations credited, strengthened proof and exact certificates supplied, no exact asymptotic upper claim.
 
+
+- **[Pinwheel critical horizons: superexponential lower and double-exponential upper](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/README.md).** Tensor-product potentials and exact amplified families give log₂ f(k)≥k²/20−5/4, while sorted suffix compression gives f(k)≤2^(7·2^k), improving the source 2^(k!) upper. This settles growth beyond every fixed exponential, not exact asymptotics. Source and our exact seed credited; independent audits and tensor sanity-check replay.
+- **[Gaussian lattice peaks: exact necessary and sufficient stencil criterion](Probability/ChengGinos-GaussianLatticePeaks-ExactPrimitiveStencilCriterion-20261230/README.md).** Smooth full joint Gaussian jets, all dimensions, shrinking physical comparison radius. Eventual inclusion of every primitive direction iff continuum height-intensity recovery; finite-stencil strict excess, expanding-stencil Voronoi determinant and pathwise Morse recovery. Classical Kac–Rice/Voronoi and prior finite-grid results credited.
+- **[Frattini-class-two finite groups: sharp diameter and optimal existence](Algebra/Bayasgalan-FrattiniClassTwoGroups-SharpDiameterAndOptimalExistence-20261230/README.md).** Fixed p free family diameter asymptotic (log p/2)d²/log d, streaming block method; exact parameterwise minimal worst-generating-set diameter order Θ_p(d+n/log(d+2)), exact existence sublog iff n/d→∞. Not universal constant or all-quotient sufficiency.
+
 ## Recent dated release ledger
+
+- **30 December, 06:11 UTC:** [Pinwheel superexponential and upper bounds](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/README.md), [Gaussian peak stencil criterion](Probability/ChengGinos-GaussianLatticePeaks-ExactPrimitiveStencilCriterion-20261230/README.md), [sharp Frattini-class-two diameter](Algebra/Bayasgalan-FrattiniClassTwoGroups-SharpDiameterAndOptimalExistence-20261230/README.md).
 
 - **30 December, 06:02 UTC:** [Pinwheel exact tripling and finite horizons](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/README.md).
 
