@@ -294,7 +294,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Signed distance-energy compact rigidity and exact shell gap](Geometry/Finch-SignedDistanceEnergy-ParityRigidity-ExactShellGap-20261230/README.md) — all even dimensions, odd radial shells and sharp isolated-shell deficit; no arbitrary odd-dimensional compact sufficiency.
 - [Two-sided matching planarity, Question 1](Theoretical-Computer-Science/OdakRollinScheele-TwoSidedMatchingPlanarity-Q1-XP-XNLP-Membership-20261230/README.md) — XP algorithm and XNLP membership, with 1,637 independently replayed finite cases; hardness and FPT status remain open.
 
+- [Valuation-shift multiplicities](Number-Theory/Korolev-ValuationShiftMultiplicity-TranscendentalDensities-AndPrimeProgressionLaws-20261230/README.md) — all integer bases, exact reflected plus/minus distributions, nontrivial arithmetic-progression density span transcendental, natural boundaries, and uniform fixed-prime-AP laws. No raw prime-factor correlation claim.
+- [Sharp universal sublinear recent-memory elephant walk threshold](Probability/HuXue-RecentMemoryElephantWalk-SharpSublinearFunctionalThreshold-20261230/README.md) — Brownian limit for every monotone one-Lipschitz sublinear memory schedule at p<3/4; explicit non-tight schedules at p≥3/4, locally slow subclass diffusive for all p<1. Earlier proportional counterexample credited.
+
 ## Recent dated release ledger
+
+- **30 December, 06:44 UTC:** transcendental valuation-shift density laws in integer/prime progressions and sharp universal sublinear elephant-walk functional threshold. Both internally audited, priority provisional.
 
 - **30 December, 06:41 UTC:** exact signed energy constant and rigidity, sharp shell deficit, and XP/XNLP upper classification for two-sided matching planarity (Q1). Internally audited; no external peer review.
 
