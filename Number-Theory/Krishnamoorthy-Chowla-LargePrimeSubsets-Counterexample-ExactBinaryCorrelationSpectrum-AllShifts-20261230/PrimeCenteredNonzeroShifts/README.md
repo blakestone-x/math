@@ -10,3 +10,6 @@ Shift zero is deliberately excluded. A sparse sequence of full prime blocks on w
 - [LaTeX source](manuscript.tex)
 
 Classical one-shift Kátai/Hildebrand and recent Hughes work are credited, alongside the general local products and largest-prime-factor tail input. No general nonpretentious prime correlations, all-prime Chowla resolution, or uniform Ω frequencies are claimed. Two independent internal hard audits passed; direct recent/historical priority screens were clear provisionally, not external peer review. Substantially AI-assisted; no Lean verification claimed.
+
+
+[Canonical quotient base and noise inverse](CanonicalInverse/README.md): CRT local ratio recovery and rigidity of the punctured prime-centered coordinate law, uniquely identifying the projected function and quotient noise distribution.
