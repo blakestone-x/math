@@ -1,0 +1,16 @@
+import IndependentBroadcast
+
+#print axioms IndependentBroadcast.expired_mono
+#print axioms IndependentBroadcast.round_iff
+#print axioms IndependentBroadcast.schedule_to_trace
+#print axioms IndependentBroadcast.backward_sets_aux
+#print axioms IndependentBroadcast.trace_to_schedule
+#print axioms IndependentBroadcast.fixed_histogram_exact
+#print axioms IndependentBroadcast.reachable_zero
+#print axioms IndependentBroadcast.reachable_succ
+#print axioms IndependentBroadcast.reachable_iff_history
+#print axioms IndependentBroadcast.countDP_exact
+#print axioms IndependentBroadcast.expired_group_union
+#print axioms IndependentBroadcast.grouped_deadline_count
+#print axioms IndependentBroadcast.currentHigh_unique
+#print axioms IndependentBroadcast.flexDP_exact
