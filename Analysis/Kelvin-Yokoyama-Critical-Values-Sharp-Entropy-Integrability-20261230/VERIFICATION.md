@@ -1,0 +1,5 @@
+# Verification
+
+Two independent analytic checks passed: root (recursive lower bound, entropy-gap necessity, endpoint phase, packing and disjoint scale bands) and near-term independent referee (source conditions, alternative endpoint argument, fine/coarse integrals, countable/perfect realizability). No finite computation or formal Lean certification claimed. Author's proof is analytic. Source latest v1 December 28 2026, 23:15 UTC; older and rolling-90-day searches returned no exact global entropy-power phase-diagram overlap. Altaf–Csörnyei (arXiv:2504.06488), Balka–Keleti (DOI 10.1016/j.aim.2024.109669) and classical finite spread/endpoint Sard literature are prior and explicitly credited. Canonical main at target selection 6793d8c7d56d430ff3dcdf065e33fe49b6871f90; exact source ID had no result. Final repository freshness check prior to publication remains publisher responsibility.
+
+No assertion that L^p in admissible range suffices for realization, no claim of resolving source's already resolved conjecture, no external priority guarantee. No optional stronger no-universal-rate statement included. TeX compilation pending publisher.

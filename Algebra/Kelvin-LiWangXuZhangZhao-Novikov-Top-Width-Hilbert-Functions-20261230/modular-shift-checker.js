@@ -1,0 +1,7 @@
+function parts(s,m,a=1){if(m===0)return s===0?[[]]:[];let out=[];for(let i=a;i*m<=s;i++)for(let p of parts(s-i,m-1,i))out.push([i,...p]);return out}
+function matrix(B,C,p){let idx=new Map(C.map((v,i)=>[v.join(','),i])),M=Array.from({length:C.length},()=>Array(B.length).fill(0));for(let j=0;j<B.length;j++)for(let k=0;k<B[j].length;k++){let v=B[j].slice();v[k]++;v.sort((a,b)=>a-b);let i=idx.get(v.join(','));M[i][j]=(M[i][j]+1)%p}return M}
+function mod(x,p){return (x%p+p)%p}
+function rank(M,p,w){M=M.map(r=>r.slice());let k=0;for(let j=0;j<w&&k<M.length;j++){let i=k;while(i<M.length&&!M[i][j])i++;if(i===M.length)continue;[M[k],M[i]]=[M[i],M[k]];let inv=1;while(mod(inv*M[k][j],p)!==1)inv++;for(let l=j;l<w;l++)M[k][l]=mod(M[k][l]*inv,p);for(let i=k+1;i<M.length;i++)if(M[i][j]){let f=M[i][j];for(let l=j;l<w;l++)M[i][l]=mod(M[i][l]-f*M[k][l],p)}k++}return k}
+let tests=0,rankchecks=0,entries=0;
+for(let m=1;m<=6;m++)for(let s=m;s<=24;s++){let B=parts(s,m),C=parts(s+1,m),E=parts(s+2,m);for(let p of [2,3,5,7,1009]){let M=matrix(B,C,p),N=matrix(C,E,p),P=N.map(r=>B.map((_,j)=>mod(r.reduce((acc,x,k)=>acc+x*M[k][j],0),p)));let tors=B.filter(v=>v.every(x=>v.filter(y=>y===x).length%p===0)).length;let formula=(m%p===0&&s%p===0)?parts(s/p,m/p).length:0;if(tors!==formula||rank(M,p,B.length)!==B.length-tors||rank(P,p,B.length)!==B.length-tors)throw Error('mismatch '+[m,s,p]);tests++;rankchecks+=2;entries+=C.length*B.length+E.length*C.length+E.length*B.length}}
+console.log(JSON.stringify({tests,rankchecks,entries}));

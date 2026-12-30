@@ -1,0 +1,7 @@
+# Third-order angular rigidity of Whittle–Matérn fields on closed surfaces
+
+We identify the leading odd angular coefficient in the local Whittle–Matérn covariance and in its exactly variance-normalized correlation. On a closed connected surface, angular approximation with error o(κ⁻³) at every basepoint, for one fixed positive scaled radius and smoothness parameter, is equivalent to constant curvature. The sharp angular error is a positive explicit coefficient times |∇S| κ⁻³; constant-curvature local angular oscillation is superalgebraic.
+
+The source is [Jansson–Lewis–Pereira, arXiv:2612.46428v1](https://arxiv.org/abs/2612.46428). Its Theorem 4.2, Corollary 4.3 and Proposition 4.9 establish second-order surface isotropy; Eq. 24 supplies the cubic normal volume density, and Theorem 4.5 the heat-parametrix remainder. These are prior; our result is the exact integrated cubic angular coefficient and its sharp local rigidity consequence, not a new heat coefficient or a claim of globally radial covariance on compact quotients.
+
+The manuscript is analytically checked by two independent reviewers. No numerical experiments are needed for its proof. Priority remains subject to expert review. See VERIFICATION.md for scope and checks.

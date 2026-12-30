@@ -576,3 +576,13 @@ Same-source companion to entry256: [Rare-event fixed-quota exponent](Probability
 Same-source companion to entry259: [Bipartite cactus global mixing classification](Graph-Theory/Kelvin-CaoLuo-Sparse-Cubelike-Exact-Mixing-Times-20261230/Bipartite-Cactus-Classification/README.md). Exact K2,K1,3,C4; quantitative parity and small automorphism support gaps, multicycle and other tree epsilon exclusions. No epsilon corona claim; Monterde/Balani prior credited.
 
 Four independently audited source packets and two same-source companions. Compiled manuscripts and reproduced diagnostics when applicable; originality and outside peer review provisional.
+
+261. [Sharp entropy-integrability phase for critical values](Analysis/Kelvin-Yokoyama-Critical-Values-Sharp-Entropy-Integrability-20261230/README.md). Exact universal entropy-power threshold for dimensions and smoothness, with countable and perfect critical-value counterexamples; source finite-separated-scale result credited. No converse sufficiency.
+
+262. [Third-order angular rigidity of Whittle–Matérn fields](Mathematical-Physics/Kelvin-JanssonLewisPereira-Whittle-Matern-Third-Order-Angular-Rigidity-20261230/README.md). Full local cubic coefficient and normalization in arbitrary dimension; on surfaces, local angular isotropy to o(κ⁻³) iff the scalar-curvature gradient vanishes, plus local superalgebraic radiality for constant curvature. No global or exponential claim.
+
+263. [Exact all-characteristic Hilbert functions for top-width Novikov quotients](Algebra/Kelvin-LiWangXuZhangZhao-Novikov-Top-Width-Hilbert-Functions-20261230/README.md). Complete graded module decomposition, modular torsion, realizable quotient Hilbert functions and simultaneous lower/upper GK growth exponents. Restricted to homogeneous ideals in maximal-width layer; ordinary single GK exponent source result credited.
+
+264. [Complete frontier criterion and fixed-fiber undecidability of polyhedral collapse approximations](Topology/Kelvin-Buklla-Polyhedral-Collapse-Frontier-Criterion-Undecidability-20261230/README.md). Exact frontier nullhomotopy equivalence for finitely many disjoint subcomplexes, general ANR retraction obstruction, and undecidability with one fixed acyclic fiber of dimension at most three and disk quotient. Source graph approximation equivalence, classical group embedding and word problem credited. No contractible ambient or acyclic dimension-two hardness claim.
+
+Four independently audited source packets, compiled manuscripts and reproduced exact diagnostics where applicable. External priority and peer review remain provisional.
