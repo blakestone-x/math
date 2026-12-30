@@ -1,0 +1,11 @@
+# Verification
+
+Two independent internal analytic reviews passed the complete interval-chain theorem over arbitrary nonzero commutative unital rings, including residue-field reduction for nonreduced coefficient rings, monomial cover presentation, all longer forbidden path relations, independent local cover factors, dual-number derivations and finite-field orders. The analytic proof is decisive.
+
+Retained exact `verify.py` checks orders 2–6 and chain lengths 1–4. Actual author execution passed all 1,274 colored path words (246 admissible nonzero, 1,028 forbidden zero), and 20 unimodular change-of-basis matrices. Exhaustive pairs of invertible matrices over F2 in dimensions 2 and 3 checked 28,260 pairs, with exactly 68 satisfying both equivalent local stabilizer criteria, no mismatch. These diagnostics corroborate the proof and are not exhaustive all-order verification.
+
+## Prior and exact scope
+
+Primary [arXiv:2612.44810v1](https://arxiv.org/html/2612.44810v1), equation (3), Theorems 5.17 and 6.9 (order-three formulas) and Theorems 5.2 and 6.2 (general decompositions). Original [arXiv:2612.30672v1](https://arxiv.org/html/2612.30672v1), associative definition. Direct canonical source-ID search and actual proof inspection confirmed exact prior all-order radical/augmentation filtrations, general quadratic-linear polynomial/linearized equation presentation, and full-hypermatrix increasing-color monomial normal form (main checked through 184a043626cd47bf1441fdd06c06be426115c274). These are credited, not repeated as novelty. Rolling 90-day and older equivalent searches found no exact prior closed-form local factors in every order on the interval-chain class beyond the general equations; this is not exhaustive priority certification.
+
+The new result is a same-source companion and narrower than a general-poset classification. No claim that arbitrary multiple-path intervals have the same direct product, or that normalized automorphisms are the whole unnormalized group. No external peer review.

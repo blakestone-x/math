@@ -23,3 +23,5 @@ All certificate comparisons use exact integer or rational arithmetic. Floating-p
 [Strict triangulation A exclusion](Triangulation-A-Exclusion/README.md): excludes A and three nonsimplicial skeletons. At most six graph types remain in this certified reduction.
 
 [Strict triangulation B exclusion](Triangulation-B-Exclusion/README.md): excludes B and two more nonsimplicial skeletons. **Only C and its two nonsimplicial subdivisions remain.** This is not a global optimum proof.
+
+[Shared half-chord local maximality certificate for C](C-Shared-Half-Chord-Local-Maximality/README.md): the candidate strictly maximizes within the .004 half-chord-square neighborhood; global localization remains unresolved.
