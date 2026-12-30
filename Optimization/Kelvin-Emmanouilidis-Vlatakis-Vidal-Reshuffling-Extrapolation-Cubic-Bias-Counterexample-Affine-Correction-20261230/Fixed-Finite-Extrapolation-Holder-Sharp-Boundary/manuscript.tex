@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp regularity limits for fixed finite extrapolation of random-reshuffling stationary means}
+\author{Kelvin Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Even for two individually strongly convex scalar costs with Lipschitz gradients, the stationary mean of constant-step random reshuffling need not have a first-order bias coefficient, signed or unsigned. Two-level Richardson extrapolation can retain linear bias. More generally, for every fixed finite choice of positive scales and real weights summing to one and every $0\leq\alpha\leq1$, we construct costs with $C^{1,\alpha}$ component gradients when $\alpha>0$ for which the extrapolated stationary bias is not $o(\gamma^{1+\alpha})$. For $0<\alpha\leq1$, ordinary two-level extrapolation attains $O(\gamma^{1+\alpha})$ under global Lipschitzness, local derivative H\"older regularity and radial strong monotonicity of the aggregate. This establishes the sharp regularity exponent for fixed finite extrapolation of ordinary reshuffling means.
+\end{abstract}
+
+\section{Scope and source}
+For each epoch take a fresh uniform permutation $\pi$ of $n$ component maps $F_i$ and apply $x\mapsto x-\gamma F_{\pi(j)}(x)$ successively. Write $m_\gamma$ for the invariant epoch mean, with the aggregate root translated to zero. The motivation is the written Lipschitz hypotheses of Emmanouilidis, Vlatakis-Gkaragkounis and Vidal, ICLR 2026, Lemma 4.5 and Theorem 4.6 \cite{evv}, and the follow-up survey \cite{survey}, Question 9. A separate affine companion already disproves the cubic two-level claim even for analytic strongly convex costs. Here we show that the missing regularity is more consequential: under Lipschitz-only assumptions even the first coefficient can fail to exist. We distinguish ordinary reshuffling from the independent centered effective inner noise in their Algorithm 1. We make no assertion about their literal additive epoch noise of standard deviation $O(\gamma)$ in Appendix D.2, or about nonlinear extragradient.
+
+Richardson cancellation is classical. Li et al.~\cite{li} give a two-coefficient stationary expansion and three-level extrapolation for i.i.d.-sample SGD, not without-replacement epochs; Huo et al.~\cite{huo} treat linear Markovian stochastic approximation. These are antecedents for extrapolation and bias expansions, not claims of novelty here. The result below concerns regularity-dependent impossibility for fixed finite scales and weights.
+
+\begin{theorem}[Lipschitz example]\label{lips}
+There are two scalar strongly monotone globally Lipschitz maps with average $x$ for which the invariant mean satisfies $m_\gamma=O(\gamma)$, yet $m_\gamma/\gamma$ and $|m_\gamma|/\gamma$ both fail to converge. Along $\gamma_k=4^{-k}$,
+\[
+\frac{m_{\gamma_k}}{\gamma_k}\to r\ne0,\quad
+\frac{m_{2\gamma_k}}{2\gamma_k}\to-r,\quad
+\frac{m_{\sqrt2\gamma_k}}{\sqrt2\gamma_k}\to0.
+\]
+Consequently $(2m_{\gamma_k}-m_{2\gamma_k})/\gamma_k\to4r\ne0$.
+These assertions remain true with independent centered state-independent inner additive perturbations of $L^2$ norm $O(\gamma^2)$, or such an epoch perturbation. In particular the centered gradient Gaussian of standard deviation $O(\gamma)$ in Algorithm 1 of \cite{evv} is included when multiplied by the step $\gamma$.
+\end{theorem}
+
+\begin{lemma}[Scalar stationary estimates]\label{scalar}
+Let $g$ be odd and globally $\ell$-Lipschitz, $\ell<1/2$, and put
+\[
+ F_1(x)=x+1+g(x),\qquad F_2(x)=x-1-g(x).
+\]
+For small $\gamma$ the epoch law has a unique invariant distribution with $L^2$ norm $O(\gamma)$ and centered variance $O(\gamma^3)$, also under the perturbations in Theorem~\ref{lips}. In the unperturbed case its support is contained in $[-C\gamma,C\gamma]$. For $Y=X/\gamma$ where $X$ has this law, and $g_\gamma(y)=g(\gamma y)/\gamma$,
+\[
+ h_\gamma(y)=-2y+\tfrac12[g_\gamma(y-1)-g_\gamma(y+1)],
+ \qquad |h_\gamma(\mathbb EY)|=O(\sqrt\gamma).
+\]
+In the unperturbed case the exact stationary mean identity is
+\[
+ m_\gamma=\frac{\mathbb E[g(u_-)-g(u_+)]}{2(2-\gamma)},\quad
+ u_\pm=(1-\gamma)X\pm\gamma(1+g(X)).
+ \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+The maps have difference quotients in $[1-\ell,1+\ell]$. For $\gamma\leq(1+\ell)^{-1}$ every realized component update is an increasing contraction with factor $1-\gamma(1-\ell)$, unchanged by additive noise. The epoch factor is $q_\gamma=(1-\gamma(1-\ell))^2\leq1-c\gamma$. Its image of zero has $L^2$ norm $O(\gamma^2)$, because $F_1(0)+F_2(0)=0$ and the perturbation norms are $O(\gamma^2)$. Banach's theorem in the complete quadratic Wasserstein space gives existence and uniqueness of an invariant distribution with finite second moment and convergence from deterministic starts. Any other invariant distribution agrees by synchronous contraction: initial differences are finite almost surely, and their geometric decay gives convergence in probability. Minkowski's inequality gives $\|X\|_2\le q_\gamma\|X\|_2+C\gamma^2$, proving the norm bound. Without noise the same contraction proves the deterministic support bound by backward iteration.
+
+For the variance, condition on the independently realized random epoch map. Conditional variance over $X$ is at most $q_\gamma^2\operatorname{Var}X$ by an independent-copy identity. The random map differs from $(1-2\gamma)X$ in $L^2$ by $O(\gamma^2)$, using Lipschitzness, the norm bound and the perturbation estimates. Thus the variance of the conditional expectations is $O(\gamma^4)$, and total variance yields $\operatorname{Var}X=O(\gamma^3)$.
+
+In order $(1,2)$, the intermediate state is $\gamma(y-1)-\gamma^2(y+g_\gamma(y))$. Therefore the unperturbed endpoint is
+\[
+ \gamma y+\gamma^2[1-2y-g_\gamma(y)+g_\gamma(y-1)]
+     +O(\gamma^3(1+|y|)).
+\]
+Order $(2,1)$ similarly gives
+\[
+ \gamma y+\gamma^2[-1-2y+g_\gamma(y)-g_\gamma(y+1)]
+     +O(\gamma^3(1+|y|)).
+\]
+A centered inner perturbation changes the conditional mean by at most $O(\gamma^3)$, since its direct contribution is centered and its effect on the next component evaluation is multiplied by $\gamma$; epoch noise changes the mean by zero. Stationarity now implies $\mathbb E h_\gamma(Y)=O(\gamma)$. The function is uniformly Lipschitz and $\operatorname{Var}Y=O(\gamma)$, giving the stated bound at its mean.
+
+For (1), direct unperturbed composition yields
+\begin{align*}
+ T_{12}(x)&=(1-\gamma)^2x+\gamma^2-\gamma(1-\gamma)g(x)+\gamma g(u_-),\\
+ T_{21}(x)&=(1-\gamma)^2x-\gamma^2+\gamma(1-\gamma)g(x)-\gamma g(u_+).
+\end{align*}
+Averaging the two and taking stationary expectation proves (1).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lips}]
+Take $g(x)=\varepsilon x\cos(\pi\log_2|x|)$ off zero and $g(0)=0$, with $\varepsilon(1+\pi/\log2)<1/2$. Its derivative off zero is bounded in absolute value by $\ell=\varepsilon(1+\pi/\log2)$; opposite signs follow by the triangle inequality. Both maps are derivatives of strongly convex $C^1$ costs. Their average is exactly the identity and the root oracle values are $\pm1$.
+The scaled profiles at $\gamma_k,2\gamma_k,\sqrt2\gamma_k$ are respectively $g,-g,-\varepsilon y\sin(\pi\log_2|y|)$. For every profile the function $h$ in Lemma~\ref{scalar} is strictly decreasing, with slope inequality $h(y')-h(y)\leq-(2-\ell)(y'-y)$ for $y'>y$. It has a unique zero. The first profile gives $h(0)=-\varepsilon$, hence a nonzero root $r$. Oddness gives $h_{-g}(-y)=-h_g(y)$, so the second root is $-r$. The third profile vanishes at $\pm1$, giving root zero. The lemma and inverse slope bound prove all three limits. Geometric convergence of epoch means from deterministic starts gives the same limiting Ces\`aro mean. The third phase is essential to disprove the unsigned coefficient as well.
+\end{proof}
+
+\section{Every fixed finite extrapolation}
+\begin{theorem}\label{all}
+Fix finitely many positive scales $a_j$ and real weights $w_j$ with $\sum_jw_j=1$. For each $0\leq\alpha\leq1$ there are two strongly monotone globally Lipschitz scalar component gradients, of class $C^{1,\alpha}$ if $\alpha>0$, such that their ordinary reshuffling stationary means satisfy
+\[
+ \limsup_{\gamma\downarrow0}
+ \frac{|\sum_j w_jm_{a_j\gamma}|}{\gamma^{1+\alpha}}>0.
+\]
+Thus no finite fixed extrapolation can universally improve the stated exponent, regardless of polynomial cancellation conditions.
+\end{theorem}
+\begin{proof}
+Combine equal scales and discard zero weights. For $\beta=1+\alpha$ choose $\omega>0$ such that
+\[
+ Z_\beta(\omega)=\sum_j w_ja_j^\beta e^{i\omega\log a_j}\ne0.
+\]
+This finite exponential polynomial is not identically zero: differentiating at zero through order one less than the number of distinct scales gives an invertible Vandermonde matrix. Choose a phase $\phi$ with $\operatorname{Re}(e^{i\phi} Z_\beta)=|Z_\beta|$ and a sequence $\gamma_k\downarrow0$ with $\omega\log\gamma_k\equiv\phi$ modulo $2\pi$.
+
+First suppose $\alpha>0$. In Lemma~\ref{scalar} take
+\[
+ g(x)=\varepsilon\chi(x)\operatorname{sgn}(x)|x|^\beta\cos(\omega\log|x|),\quad g(0)=0,
+\]
+where $\chi$ is an even smooth compactly supported cutoff equal to one near zero. Small $\varepsilon$ gives $\ell<1/2$. The derivative is $O(|x|^\alpha)$ near zero and its derivative off zero is $O(|x|^{\alpha-1})$. For nearby points on one side, the mean value theorem gives the $\alpha$-H\"older bound when their separation is at most half the smaller magnitude; otherwise the magnitude bounds directly give the same estimate. Across zero use the two magnitude bounds; away from zero use smoothness and compact support. Thus $g\in C^{1,\alpha}$ globally, including $\alpha=1$.
+
+The support estimate and (1) give $m_\gamma=O(\gamma^\beta)$. Since $\operatorname{Var}Y=O(\gamma)$, $Y\to0$ in $L^2$. Consequently $u_\pm/\gamma=(1-\gamma)Y\pm(1+g(\gamma Y))\to\pm1$ in probability with bounded support. The cutoff is inactive for small steps. The scaled profile along the chosen phase is continuous, also at zero, and bounded on the support. Dominated convergence in (1) gives
+\[
+ \frac{m_{\gamma_k}}{\gamma_k^\beta}\longrightarrow-\frac{\varepsilon}{2}\cos\phi .
+\]
+At scale $a_j\gamma_k$ replace $\phi$ by $\phi+\omega\log a_j$. The desired weighted limit equals $-\varepsilon|Z_\beta|/2$.
+
+For $\alpha=0$ instead take $g(x)=\varepsilon x\cos(\omega\log|x|)$, $\varepsilon(1+\omega)<1/2$. At phase $\psi$ the profile is $\varepsilon q_\psi(y)$, $q_\psi(y)=y\cos(\omega\log|y|+\psi)$ (zero at zero). The lemma gives the unique root $r(\psi)$ of
+\[
+ -2r+\tfrac{\varepsilon}{2}[q_\psi(r-1)-q_\psi(r+1)]=0
+\]
+as the scaled mean limit. Uniformly in $\psi$, the inverse slope gives $|r|\leq\varepsilon/(2-\varepsilon(1+\omega))$. Comparing the two profile evaluations with their values at $\pm1$ using their global Lipschitz constants gives
+$r(\psi)=-\varepsilon\cos\psi/2+O_\omega(\varepsilon^2)$.
+Therefore the weighted limit divided by $\gamma_k$ is $-\varepsilon|Z_1|/2+O_{\omega,a,w}(\varepsilon^2)$, nonzero for fixed sufficiently small $\varepsilon$.
+\end{proof}
+
+\section{Matching upper bound}
+\begin{theorem}
+Fix $n,d$ and $0<\alpha\leq1$. Suppose the $F_i:\mathbb R^d\to\mathbb R^d$ are globally Lipschitz and $C^{1,\alpha}$ near zero. Let $S=\sum_iF_i$ satisfy $S(0)=0$ and $\langle S(x),x\rangle\geq c\|x\|^2$ globally for some $c>0$. The ordinary reshuffling epoch law has, for sufficiently small steps, a unique invariant mean with
+\[
+ m_\gamma=\gamma J^{-1}\mathbb E B_\pi+O(\gamma^{1+\alpha}),\quad
+ J=DS(0),\quad B_\pi=\sum_{i\text{ before }j} DF_j(0)F_i(0).
+\]
+In particular $2m_\gamma-m_{2\gamma}=O(\gamma^{1+\alpha})$.
+\end{theorem}
+\begin{proof}
+Global Lipschitzness and finite $n$ give uniformly $T_\pi(x)=x-\gamma S(x)+O(\gamma^2(1+\|x\|))$. The radial hypothesis and Lipschitzness of $S$ imply $\|T_\pi(x)\|\leq(1-c'\gamma)\|x\|+C\gamma^2$ for small steps. A slightly enlarged ball of radius $C'\gamma$ is invariant and absorbs each deterministic start; every invariant probability is supported there by iterating the bound and using its vanishing tails. On this convex ball all inner iterates are $O(\gamma)$. The epoch derivative equals $I-\gamma J+O(\gamma^{1+\alpha}+\gamma^2)$ uniformly. The symmetric part of $J$ is bounded below by $cI$, obtained by differentiating the radial hypothesis at zero. Thus the maps contract uniformly on the ball, giving a unique invariant law there.
+
+Write $b_i=F_i(0)$ and $A_i=DF_i(0)$. The local expansion is $F_i(x)=b_i+A_ix+O(\|x\|^{1+\alpha})$. The intermediate state at position $j$ is $x-\gamma\sum_{a<j}b_{\pi(a)}+O(\gamma^2)$ uniformly on the ball. Substituting into the epoch sum and using $\sum_i b_i=0$ proves
+\[
+ T_\pi(x)-x=-\gamma Jx+\gamma^2B_\pi+O(\gamma^{2+\alpha}).
+\]
+Take stationary expectation and use invertibility of $J$. The first coefficient cancels under the specified two-level combination.
+\end{proof}
+
+The lower and upper bounds match in exponent over the indicated regularity class. At $\alpha=1$ the class is $C^{1,1}$, not $C^2$. No claim is made for adaptive, step-dependent or increasing extrapolation scales, general noisy H\"older families, or for optimal constants. The smooth higher-order repair is not contradicted.
+
+\begin{thebibliography}{9}
+\bibitem{evv} K.~Emmanouilidis, E.-V.~Vlatakis-Gkaragkounis and R.~Vidal, \emph{Shuffling the Data, Stretching the Step-size: Sharper Bias in constant step-size SGD}, ICLR 2026; arXiv:2604.10373v1. See published p.~8, Lemma 4.5 and Theorem 4.6, and Algorithm 1.
+\bibitem{survey} K.~Emmanouilidis, \emph{Random Reshuffling: General Analysis And Improved Rates}, arXiv:2612.42798v1, Question 9.
+\bibitem{li} J.~Li, Z.~Lou, S.~Richter and W.~B.~Wu, arXiv:2610.20894v1, Theorem 7 and equation (25), i.i.d.-sample SGD.
+\bibitem{huo} D.~Huo, Y.~Chen and Q.~Xie, arXiv:2210.00953, linear Markovian stochastic approximation.
+\end{thebibliography}
+\end{document}
+

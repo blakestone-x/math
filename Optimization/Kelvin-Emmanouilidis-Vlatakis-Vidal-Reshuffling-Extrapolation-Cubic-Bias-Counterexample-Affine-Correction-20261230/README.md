@@ -14,3 +14,5 @@ The matching official [ICLR 2026 proceedings PDF](https://proceedings.iclr.cc/pa
 
 - [Affine same-sample extragradient two-coefficient profile](Affine-Same-Sample-Extragradient-Two-Coefficient-Profile/README.md): exact noncommuting coefficients and sharp dataset-size scaling; half-step cancels first-order affine bias.
 - [Smooth nonlinear unperturbed stationary bias and centered Gaussian law](Smooth-Nonlinear-Unperturbed-Stationary-Bias-Gaussian-Law/README.md): fixed n,d exact second-order mean and γ^(3/2) small-step centered limit, no Gaussian perturbation or temporal CLT claim.
+- [Sharp fixed-finite extrapolation regularity boundary](Fixed-Finite-Extrapolation-Holder-Sharp-Boundary/README.md): Lipschitz oscillatory counterexample and sharp γ^(1+α) for ordinary C^{1,α}, any fixed finite scales/weights; actual inner perturbation only in specific Lipschitz example.
+- [Serial FlipFlop centered stationary two-phase variance floor](Serial-FlipFlop-Stationary-Two-Phase-Variance-Floor/README.md): complete pairs γ^(5/2) Gaussian, midpoint γ² finite permutation law, independent joint limits, exact covariance floor; no mean-bias improvement claim.
