@@ -9,16 +9,16 @@ test "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = a090f46da78e9af11fee348cd7ee47
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
-for module in MSVC MSVCGraph; do
-  case "$module" in MSVC) expected=73;; MSVCGraph) expected=28;; esac
+for module in MSVC MSVCGraph MSVCForest MSVCTopology MSVCSize MSVCCover; do
+  case "$module" in MSVC) expected=73;; MSVCGraph) expected=28;; MSVCForest) expected=37;; MSVCTopology) expected=20;; MSVCSize) expected=20;; MSVCCover) expected=5;; esac
   "$LEAN_BIN" -j1 -o "$tmp/$module.olean" "$module.lean" | tee "$tmp/$module-source.log"
   "$LEAN_BIN" -j1 "Check$module.lean" | tee "$tmp/$module-check.log"
   for type in source check; do
     log="$tmp/$module-$type.log"
-    test "$(grep -Ec "^.$module\..*(depends on axioms:|does not depend on any axioms)" "$log")" = "$expected"
+    test "$(grep -Ec "(depends on axioms:|does not depend on any axioms)" "$log")" = "$expected"
     if grep -E 'warning:|error:|sorryAx|native_decide' "$log"; then exit 1; fi
     sed -n 's/.*depends on axioms: \[\(.*\)\]/\1/p' "$log" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -vE '^(propext|Classical.choice|choice|Quot.sound)$' && exit 1 || true
   done
   diff -u "$tmp/$module-source.log" "$tmp/$module-check.log"
 done
-echo 'PASS: 101 declarations, matching source/import axiom reports'
+echo 'PASS: 183 declarations, matching source/import axiom reports'

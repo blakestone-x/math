@@ -10,4 +10,4 @@ The proof uses star-of-stars gadgets with exactly two sufficient extreme endpoin
 
 Source: Biniaz–De Carufel–Maheshwari–Odak–Smid, ISAAC 2026, [arXiv:2609.27117](https://arxiv.org/abs/2609.27117), Section 1.
 
-[Lean proof of the reduction core and literal graph gadgets (101 declarations)](Lean/MSVC/README.md), including the endpoint-assignment objective, exact-cover budget equivalence, literal star-of-stars and hub graph gadgets, and private-pair unique cover criterion. The full graph-complexity reduction remains the separate paper above.
+[Lean reduction, graph topology, size bounds and unique cover (183 declarations)](Lean/MSVC/README.md): actual finite X3C budget equivalence on the constructed simple connected acyclic graph of diameter at most six, with polynomial size and its unique minimum ordinary vertex cover. The machine-level complexity implication, optimal-ordering support promise, and diameter-five algorithm are in the paper.
