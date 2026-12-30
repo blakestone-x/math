@@ -2,6 +2,8 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Graph labeling | [Exact radio improvement number](Graph-Theory/BantvaVasoya-RadioLabeling-ExactImprovementNumber-BranchingLevelRegularTrees-20261230/README.md): complete binary trees of height at least two, and the specified branching level-wise regular trees, require exactly the leaves in one root branch to attain the radio lower bound. |
+| Formal graph algorithms | [Bandwidth sorted-role trace](Graph-Algorithms/GimaKimKohler-Depian-Bandwidth-VertexIntegrity-XP-SortedRoleMatching-20261230/Lean/SortedRoleTrace/README.md): fixed-bucket layout equivalence in Lean. |
 | Number theory and coding | [Exact modular-hole invariants](Number-Theory/HongZhaoQi-BinaryElementaryGroups-ExactModularHoleInvariants-DivisibleCodes-20261230/README.md): all nonzero residues for elementary abelian binary groups, exact zero-residue formulas through two-adic valuation two, and the higher-power divisible-code correspondence. |
 | Topology | [Convergent-sequence hyperspaces](Topology/LinLiu-Hyperspaces-ConvergentSequences-Q53Q54-MonotoneNormalityStratifiability-20261230/README.md): affirmative answers to Lin–Liu Questions 5.3 and 5.4 using reserved-sequence product embeddings and closed patches. |
 | Graph algorithms | [Dispersable book thickness](Graph-Algorithms/Pupyrev-DispersableBookThickness-FeedbackEdgeFPT-VertexCoverXP-20261230/README.md): fixed-parameter tractability by feedback-edge number, and an exact XP algorithm by vertex-cover number. |

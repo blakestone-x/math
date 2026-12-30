@@ -8,3 +8,5 @@ This answers the XP tractability part of the gap identified by [Gima et al., Alg
 - [LaTeX source](manuscript.tex)
 - [Verification and priority record](VERIFICATION.md)
 - [Independent small-instance diagnostic](verify.py) and [output](checker.log)
+
+- [Fixed-bucket equivalence in Lean](Lean/SortedRoleTrace/README.md)
