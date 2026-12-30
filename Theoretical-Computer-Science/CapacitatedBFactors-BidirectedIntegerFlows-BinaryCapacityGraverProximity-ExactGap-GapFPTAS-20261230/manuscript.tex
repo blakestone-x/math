@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact above-optimum algorithms for binary-capacitated factors and bidirected flows}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lassota--Ligthart established randomized polynomial-time algorithms for generalized matching integer programs with a fixed number of bounded additional constraints when the objective is unary encoded, and left binary objectives open. We give exact bounded above-optimum algorithms and a gap-FPTAS for arbitrary signed binary objectives in this constraint-backdoor setting. Capacities, balances, label targets and primary signed costs may all be given in binary. A fixed number of label coefficients and congruence moduli are numerically bounded parameters. We use their capacity-independent proximity and exact-matching reduction, and provide a self-contained specialization using alternating walks and Steinitz's lemma. An exact cost gap above the unconstrained optimum is then handled by discarding zero-cost conformal augmentations from a constrained optimizer. The method does not require an explicit odd-cut dual for the capacitated problem.
+\end{abstract}
+
+\section{The problems}
+An integer capacitated $b$-factor on a loopless multigraph $G$ has coordinates $x_e$ with $\ell_e\le x_e\le u_e$ and prescribed degrees $\sum_{e\ni v}x_e=b_v$. All bounds and degrees are finite integers given in binary. We may shift lower bounds to zero. Primary costs $c_e$ are arbitrary signed binary integers. Let $\mu$ be the minimum unrestricted integral cost, before imposing labels.
+
+There are a fixed number $d$ of additional additive-label constraints. Each involves an integer linear form $a_i^Tx$ with coefficients of magnitude at most $C$, and requires an exact total, membership in a closed integer interval, or a congruence modulo a positive integer at most $C$. Exact targets and interval endpoints may be arbitrary binary integers. The goal is to minimize $c^Tx$ under these constraints.
+
+\begin{theorem}\label{main}
+For each fixed $d$, labeled capacitated $b$-factors admit the following randomized algorithms for arbitrary signed binary primary costs, with verified witnesses:
+\begin{enumerate}
+\item Feasibility of a prescribed exact gap $j$ or a gap at most $K$ above $\mu$, for $0\le j\le K$, in time polynomial in the input bit length, $C$, and $K+1$.
+\item For $0<\epsilon\le1$, a gap-FPTAS in time polynomial in the input bit length, $C$, and $1/\epsilon$: if the constrained optimum is $\mathrm{OPT}$, the returned factor satisfies
+\[
+ c^Tx-\mu\le(1+\epsilon)(\mathrm{OPT}-\mu).
+\]
+In particular a feasible gap of zero is detected exactly on the algorithm's success event.
+\end{enumerate}
+The error probability can be reduced to any prescribed inverse exponential in a polynomial number of bits. There is no polynomial dependence on the numerical values of capacities or balances. Ordinary label-feasibility with capacity-independent polynomial complexity for fixed $d$ is already established by Lassota--Ligthart, and is not a new claim.
+\end{theorem}
+
+\begin{theorem}\label{signed}
+The same results hold for bounded integer systems in which every column has at most two signed incidences (each incidence is $+1$ or $-1$), with coincident incidences, single incidences, and zero columns allowed. In particular this covers directed integral network flows, bidirected flows, and degree inequalities with slack variables.
+\end{theorem}
+
+The source \cite{LL}, Theorem~3, Corollary~13 and Section~5.2, proves randomized slice-wise polynomial algorithms with unary objective, using exactly the short-domain proximity and matching reduction underlying Sections 2--4 below. Their conclusion explicitly leaves the dependence on the encoding length of the objective open; we settle the bounded-gap and approximation forms with binary objective, not unrestricted exact optimization. We use the ordinary polynomial capacitated $b$-matching optimizer, which follows from the integral polytope and polynomial blossom separation of Edmonds--Pulleyblank and Padberg--Rao; see Letchford--Reinelt--Theis \cite{LT} for the capacitated case, including perfect $b$-matchings. Prescribed degrees define a face of the ordinary capacitated matching polytope after lower-bound shifting. The restriction to integral coefficients and bounded label magnitudes is essential to the claimed complexity. In particular this is not a binary-weight exact optimization algorithm for arbitrary label coefficients.
+
+\section{Bounding conformal moves}
+Replace an interval constraint by an exact row $a_i^Tx-z_i=0$, with the auxiliary integer $z_i$ bounded by the interval. Replace a congruence by $a_i^Tx-M_i z_i=r_i$ and bound $z_i$ using the extreme values of $a_i^Tx$ over the original finite boxes. These introduce at most $d$ auxiliary coordinates. With $B$ the unsigned vertex-edge incidence matrix, the equations have coefficient matrix
+\[
+ A=\begin{pmatrix}(B\;0)\\ T\end{pmatrix},
+\]
+where the bottom block $T$ has $d$ rows and all coefficient magnitudes at most $C_0=\max(C,1)$. Write $N$ for the number of variables including auxiliaries. The primary cost on auxiliary coordinates is zero.
+
+For integer vectors, $h\preceq g$ means that the signs agree weakly and every absolute coordinate of $h$ is at most the corresponding absolute coordinate of $g$. The Graver vectors of a matrix are its nonzero integer kernel vectors minimal in this order. Every integer kernel vector is a conformal sum of Graver vectors, by repeatedly subtracting a conformal minimal vector.
+
+\begin{lemma}\label{graver}
+Let $n=|V|$ and $H_0=\max(1,2n)$. Every Graver vector of $A$ has $\ell_1$ norm at most
+\[
+ H=H_0(2d C_0H_0+1)^d .
+\]
+\end{lemma}
+\begin{proof}
+First consider the kernel of the degree equations only. A nonzero auxiliary coordinate permits a conformal signed unit kernel vector. Otherwise, replace each edge by the integer number of occurrences prescribed by its absolute coordinate, colored positive or negative according to its sign. At every vertex there are equally many positive and negative incidences. Pair positive and negative incidences bijectively. Following these pairs decomposes occurrences into cyclic alternating trails: the pairing graph on occurrences has one transition at each end of every occurrence and hence consists of cycles, with alternating signs around each cycle. In any such trail, record the state (current vertex, next-edge sign). A shortest nonempty repeated-state segment has length at most $2n$, is closed and alternates also at the seam. Its signed edge multiplicities form a nonzero kernel vector conformal to the original one; no cancellation can occur because all occurrences of an original edge have the same sign. Its norm is at most $H_0$.
+
+Thus any nonzero integer degree-kernel vector decomposes into conformal nonzero vectors of norm at most $H_0$. Take a Graver vector $g$ of the augmented matrix, write $g=\sum_{i=1}^t h_i$ by this decomposition, and put $v_i=Th_i\in\mathbb Z^d$. They sum to zero and satisfy $\|v_i\|_\infty\le C_0H_0$. No proper nonempty subsequence can sum to zero, because its corresponding conformal vector sum would be a strictly smaller nonzero kernel vector of $A$. The classical Steinitz lemma orders the sequence with prefix sums in the integer cube $[-d C_0H_0,d C_0H_0]^d$. The first $t$ prefixes, including the empty prefix but excluding the last, must be distinct. Hence $t\le(2d C_0H_0+1)^d$ and the stated bound follows. For $d=0$ the base bound suffices.
+\end{proof}
+This is a self-contained unsigned-incidence specialization of the augmented Graver bound of Lassota--Ligthart (Corollary 35 of their expanded preprint, based on Berndt--Mnich--Stamm), not a new Graver estimate. It uses the standard Steinitz--Graver counting technique \cite{EHK,EW}; here the bounded alternating moves enter only through their label images.
+
+\section{Capacity-independent proximity}
+\begin{lemma}\label{prox}
+If the rational relaxation of the labeled problem has optimum $x^*$, then, whenever an integer optimum exists, some integer optimum $y$ has $\|y-x^*\|_\infty\le NH$.
+\end{lemma}
+\begin{proof}
+Choose an optimal integer point closest to $x^*$ in $\ell_1$ norm. The pointed rational cone of vectors in $\ker A$ sign-compatible with $y-x^*$ has extreme rays generated by primitive integer vectors. Each such generator is a Graver vector: a nontrivial conformal decomposition would violate extremality unless both parts were parallel, and primitivity forbids a positive proper integral fraction. By conic Carath\'eodory, write $y-x^*=\sum_{i\le N}\lambda_i g_i$ with $\lambda_i>0$, where the $g_i$ are these conformal generators. If $\lambda_i\ge1$, both $x^*+g_i$ and $y-g_i$ satisfy the equations and all bounds, as their coordinates remain between those of $x^*$ and $y$. Fractional optimality gives $c^Tg_i\ge0$, integer optimality gives $c^Tg_i\le0$. Hence $y-g_i$ is an equally good integer point strictly nearer to $x^*$, contradiction. All coefficients are less than one, so the norm bound follows from Lemma~\ref{graver}.
+\end{proof}
+The argument is the classical conformal-ray proximity method \cite{CGST}. The capacity-independent estimate is an antecedent of Lassota--Ligthart \cite{LL}, Corollary 13; the derivation here specializes it to b-factors.
+
+Solve the labeled LP exactly, either with the primary objective or with objective zero. If it is infeasible, return no. Otherwise restrict every coordinate to its original integer box intersected with
+\[
+ [\lceil x^*_i-NH\rceil,\lfloor x^*_i+NH\rfloor].
+\]
+If a restricted box is empty, return no. The remaining widths are at most $2NH$, polynomial in the input size and $C$ for fixed $d$, independent of the binary capacity values. An integer optimum remains whenever one exists. No Graver vectors need to be constructed in the algorithm.
+
+Enumerate the at most $d$ auxiliary coordinates in their shortened boxes; this is polynomial for fixed $d$. For each enumeration shift every edge variable by its new lower bound. The residual problem has nonnegative variables $h_e\le U_e$ with numerical capacities $U_e\le2NH$, prescribed residual degrees and exact label totals. A residual degree outside $[0,\sum_{e\ni v}U_e]$ is impossible; likewise a residual label target outside its independent interval over the residual boxes is impossible. Thus all relevant residual degrees and label targets are numerically polynomially bounded.
+
+\section{Reduction to perfect matching}
+Create $b'_v$ distinct clones of every residual vertex $v$ of prescribed degree $b'_v$. For every unit of an edge capacity $U_e$, $e=uv$, introduce a private pair $p,q$ with edge $pq$. Connect $p$ to every clone of $u$ and $q$ to every clone of $v$. If the private edge is matched, the unit is unused; otherwise both private nodes match external clones, so the unit is used. Put its primary cost and labels on the external edges incident to $p$ and zero on every other edge of the gadget.
+
+Every perfect matching decodes a feasible integer residual factor; every residual factor extends to a perfect matching by assigning its selected units bijectively to the clones. All costs and label totals are preserved, except for the explicit affine lower-bound shifts. Multiple matchings can represent one factor; no counting equivalence is asserted. The graph has polynomial size because all residual capacities and degrees are bounded by the preceding section.
+
+Standard randomized exact matching with a fixed number of bounded additive labels is available by multivariate coefficient testing: use independent edge variables in a Pfaffian, shift each label per edge by a common constant to make it nonnegative, and interpolate the coefficient of the desired totals. Every perfect matching contributes a distinct edge-variable monomial and cannot cancel another. Random field evaluation, coefficient interpolation, and deletion self-reduction give a one-sided randomized polynomial algorithm with verified witnesses. This is the classical exact matching method \cite{MVV,CGM}. Capacity-independent label-feasibility follows, as already proved in Lassota--Ligthart \cite{LL}.
+
+\section{Approximating the gap}
+We first record explicitly how the bounded-label matching oracle and gap-FPTAS are obtained from the earlier exact gap compression \cite{gap}. The original compression replaces binary signed matching weights by nonnegative small weights, such that all true gaps at most $K$ decode exactly by the prescribed ceiling bucket, while larger gaps are separated. It does not change the graph or independent labels. Add one interpolation variable per fixed label, as in the preceding section, and test the coefficients in the corresponding gap bucket at the specified label totals. The degree is polynomial in $K$, the graph size, and $C$, so this gives the required exact-gap matching oracle.
+
+For the matching gap-FPTAS, let $q$ be the common number of edges in a perfect matching, and first test gap zero. For a positive constrained optimal gap $g^*$, try guesses $J=1,2,4,\ldots$ up to a binary-computable upper bound on all gaps. For each guess put $a=\epsilon J/(4(q+1))$ and round original edge costs to $\widetilde c_e=\lfloor c_e/a\rfloor$. If $\widetilde\mu$ is the ordinary rounded optimum, then every matching $M$ satisfies
+\[
+ \left|c(M)-\mu-a(\widetilde c(M)-\widetilde\mu)\right|\le qa.
+\]
+This follows by applying the error bound of $qa$ to each objective and to its minimum, with both rounding errors lying between zero and $qa$. Use the exact-gap matching oracle on the rounded weights for all gap integers through $\lceil J/a\rceil+q$ to find the smallest accepted one. This is polynomial in $q,1/\epsilon$ and the label parameters. When $J\ge g^*$ there is a witness in the window, so on success the first accepted $J$ satisfies $J\le2g^*$. The selected matching minimizes the rounded gap among all label-feasible matchings, since any smaller value also lies within the tested window. Its original gap is at most $g^*+2qa\le(1+\epsilon)g^*$. This is the generic original-weight rounding argument; it does not round capacities or assume the large primary weights were bounded. Exact zero and infeasibility are handled by the same verified oracle.
+
+Use the primary cost in the LP of Section 3. The restricted boxes therefore retain at least one constrained optimum. Ignore labels and auxiliaries in these boxes and let $\mu_R$ be their ordinary minimum cost in the original coordinates. Necessarily $\mu_R\ge\mu$; the reduction to perfect matching gives $\mu_R$ as its unconstrained minimum plus the lower-bound cost offset.
+
+In each auxiliary enumeration, use the previously established gap-FPTAS for perfect matching with binary signed costs and bounded exact labels \cite{gap}. Choose the best verified decoded factor. At the enumeration corresponding to the retained constrained optimum, the returned value satisfies
+\[
+ c^Tx\le\mu_R+(1+\epsilon)(\mathrm{OPT}-\mu_R)
+ \le\mu+(1+\epsilon)(\mathrm{OPT}-\mu).
+\]
+This also preserves the zero case. The restricted ordinary optimum here is an integral optimum, not the fractional value of the degree relaxation. The latter could be strictly below $\mu$; it is used only for proximity. This proves the second part of Theorem~\ref{main}, and avoids rounding original flow quantities with enormous multiplicities.
+
+\section{Exact bounded gaps without a capacitated dual}
+Fix $K\ge0$ and $0\le j\le K$. First run the gap-FPTAS with $\epsilon=1/(2(K+1))$. If no verified result of gap at most $K$ is returned, reject. On success, if any such factor exists, its returned cost is exactly the globally constrained optimum: the approximation error is strictly below one and the costs are integers. Denote the returned constrained optimizer by $z$, including its auxiliary labels.
+
+Suppose $y$ is an integer labeled factor of the requested exact gap $j$. Decompose $y-z$ into a conformal sum of augmented Graver vectors $g_i$. Each $z+g_i$ is feasible because it remains coordinatewise between $z$ and $y$. Hence $c^Tg_i\ge0$ by constrained integer optimality of $z$. Discard all summands with cost zero. The remaining sum gives a feasible witness $y'$ of the same exact cost and labels. Since every positive cost is an integer at least one and $c^Ty-c^Tz\le K$, there are at most $K$ nonzero-cost summands. Thus $\|y'-z\|_\infty\le KH$.
+
+Restrict all original boxes instead to the radius-$KH$ integer box about $z$. Use auxiliary enumeration and the bounded factor matching gadget again. The ordinary optimum $\mu_R'$ of this restricted box (ignoring labels) satisfies $\mu\le\mu_R'\le c^Tz\le\mu+K$. The desired matching gap relative to that box is $\mu+j-\mu_R'$, which is at most $K$ (a negative value is impossible). Invoke the already established exact-above-optimum matching oracle \cite{gap} with that gap and the hard labels. The restricted optimum exists, the matching graph size is polynomial in input length, $C,K+1$, and some target witness is retained whenever it exists on the successful first step.
+
+A suboptimal initial result caused by randomized failure can lead to a false negative, but cannot produce a false positive: check the final decoded solution against the original integer boxes, degrees, labels and exact gap. For an at-most query the initial approximation-threshold step already suffices. Amplify failure probabilities over the polynomially many calls. This proves the first part of Theorem~\ref{main}, including $K=0$.
+
+\section{Signed incidence systems}
+The generalized matching reduction is established in Lassota--Ligthart \cite{LL}, Lemma 5. We spell out an affine normalization for completeness; it is antecedent machinery, not a first signed-incidence reduction.
+Starting with finite integer boxes, subtract lower bounds. Each variable now has capacity $U$. All reductions below preserve every feasible primary and label value up to explicit affine offsets, so the unrestricted and restricted optimum gaps are identical. The coefficient magnitudes of hard labels do not increase.
+
+Two positive incidences give an ordinary edge of capacity $U$. For two negative incidences, replace $x$ by $U-x$, shift the degree right-hand sides and objective offsets, and reduce to positive incidences. For opposite signs at distinct vertices $u,v$, insert an auxiliary vertex $a$ of prescribed degree $U$, and edges $ua,va$ with flows $x,y$. Then $x+y=U$ and the negative incidence $-x$ is $y-U$, an affine shift. Assign the original costs and labels only to the $x$ edge. A positive coincident pair contributes $2x$ at one vertex $v$. Replace a loop by a triangle $vab$ with auxiliary prescribed degrees $U$ at $a,b$: both $va,vb$ carry $x$, and $ab$ carries $U-x$. Put the cost and labels on $va$ only.
+
+A single negative incidence is complemented to positive. Attach every remaining single-positive incidence by an edge to a common dummy vertex $D$. Let $R$ be the sum of the prescribed degrees of all the other vertices. Choose a binary integer $L$ at least the sum of these single-edge capacities with $L\equiv R\pmod 2$ and prescribe degree $L$ at $D$. In a feasible original assignment the total used single incidence $s$ is congruent to $R$ modulo two, since all other edges contribute twice to the sum of the real degrees. A zero-cost dummy loop of flow $(L-s)/2$ and capacity $\lfloor L/2\rfloor$ fills the degree exactly; implement it by the preceding triangle. Thus no additional constraint is imposed. A zero column (including cancelling coincident incidences) is a free variable in $[0,U]$, represented by two parallel edges between private vertices of degree $U$, with flows $x,U-x$ and costs/labels on $x$ only.
+
+These operations add polynomially many vertices and edges, use binary bounds only, and produce a loopless capacitated $b$-factor system. They preserve feasibility, hard labels, and cost gaps. Theorem~\ref{signed} follows. Degree inequalities are handled by a bounded single-incidence slack.
+
+\section{Scope and antecedents}
+Exact flow with unrestricted binary cost is NP-complete even for unit capacities, by the standard subset-sum construction (K\"onen--Stiglmayr \cite{EF}, Theorem 3.11). Our exact gap window or bounded label hypotheses do not assert an exact binary label-constrained optimizer. The feasibility, proximity, and capacitated-to-unit matching reduction of Lassota--Ligthart are prior. Our contribution is to combine above-optimum compression for ordinary matching with their proximity framework to obtain the binary-objective gap-FPTAS, and then recover exact bounded gaps by dropping zero-cost conformal augmentations from a constrained integer optimizer. General totally unimodular matrices with long columns, arbitrary binary label coefficients and unrestricted multiobjective Pareto approximation are outside the theorem.
+
+\begin{thebibliography}{10}
+\bibitem{LL} A.~Lassota and K.~Ligthart, Parameterized algorithms for matching integer programs with additional rows and columns, ICALP 2025, LIPIcs 334, article 112. DOI 10.4230/LIPIcs.ICALP.2025.112; expanded preprint arXiv:2503.05548 (Corollaries 13, 35 and Secs.~5.2, 6).
+\bibitem{LT} A.~N.~Letchford, G.~Reinelt and D.~O.~Theis, Odd minimum cut sets and $b$-matchings revisited, \emph{SIAM J. Discrete Math.} 22 (2008), 1480--1487; arXiv:math/0607088, Sec.~1.
+\bibitem{EHK} F.~Eisenbrand, C.~Hunkenschr\"oder and K.~Klein, Faster algorithms for IPs with block structure, ICALP 2018, LIPIcs 107, article 49.
+\bibitem{EW} F.~Eisenbrand and R.~Weismantel, Proximity results and faster algorithms for integer programming using the Steinitz lemma, SODA 2018; arXiv:1707.00481.
+\bibitem{CGST} W.~Cook, A.~M.~H.~Gerards, A.~Schrijver and E.~Tardos, Sensitivity theorems in integer linear programming, \emph{Math. Programming} 34 (1986), 251--264.
+\bibitem{MVV} K.~Mulmuley, U.~Vazirani and V.~Vazirani, Matching is as easy as matrix inversion, \emph{Combinatorica} 7 (1987), 105--113.
+\bibitem{CGM} P.~M.~Camerini, G.~Galbiati and F.~Maffioli, Random pseudo-polynomial algorithms for exact matroid problems, \emph{J. Algorithms} 13 (1992), 258--273.
+\bibitem{gap} B.~Stone, Above-optimum weight compression and gap approximation for parity matching and conservative odd cycles, manuscript, 30 December 2026. Immutable repository version 8fbd95d52de3da27e73a5260ffc1d644d0e31ec0, folder SchlotterSebo-ElMaaloulyEtAl-ParityMatching-ConservativeOddCycles-AboveOptimumCompression-GapFPTAS-20261230.
+\bibitem{EF} D.~K\"onen and M.~Stiglmayr, Output-sensitive complexity of multi-objective integer network flow problems, \emph{J. Combin. Optim.} 51 (2026), article 14, DOI 10.1007/s10878-025-01376-2.
+\end{thebibliography}
+\end{document}
