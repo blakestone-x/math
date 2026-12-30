@@ -7,3 +7,5 @@ The proof introduces a cyclic base-q carry test for a homogeneous product of tra
 A geometric companion proves the universal first-positive lower bound q+sqrt(q)+1 for odd fields. For all odd square fields q=s² the threshold is attained iff s is not 1 mod 3, using a cyclic Baer subgeometry. Classical Bruen blocking-set bounds, the established trace criterion, Cameron–Ellis–Raynaud orbit constructions, and Li–Yuan's prior boundary results are explicitly credited.
 
 See manuscript.pdf / manuscript.tex for proof, check.py / check-output.txt for a finite exact arithmetic diagnostic, and VERIFICATION.md for scope and source checks.
+
+[Lean: finite cyclic carry normalization and coefficient arithmetic](Lean/CyclicCarry/README.md).
