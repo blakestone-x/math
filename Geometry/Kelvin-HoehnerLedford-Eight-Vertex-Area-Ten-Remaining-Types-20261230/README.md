@@ -40,3 +40,5 @@ All certificate comparisons use exact integer or rational arithmetic. Floating-p
 **One-module stationary reduction:** [proof and exact certificate](C-One-Symmetric-Module-Stationary-Meridian/README.md). One positive symmetric module forces the other into mirrored meridian pairs at a fully stationary strict-simplicial C; the signed outer exception is rigorously excluded, and the same reduction covers full global maxima with allowed virtual diagonals. Unrestricted symmetry remains open.
 
 **Double-signed single-reflection regime excluded:** [fixed-chord proof and exact three-job interval certificate](C-Single-Reflection-Double-Signed-Fixed-Chord-Exclusion/README.md). No claim that all high-area configurations are reflective.
+
+**Signed B outer regime excluded at full global maxima with one reflection:** [five-dimensional directed interval certificate and independently matching replay](C-Single-Reflection-Signed-B-Exclusion/README.md). Remaining positive-positive or other signed/symmetry regimes are not claimed solved.
