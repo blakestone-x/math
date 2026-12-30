@@ -1,0 +1,31 @@
+import BarthLattice
+
+#print axioms Barth.natAbs_smul_mem
+#print axioms Barth.local_global
+#print axioms Barth.column_local_synthesis
+#print axioms Barth.local_pair_target
+#print axioms Barth.local_pairs_global
+#print axioms Barth.basis_lattice_le
+#print axioms Barth.basis_lattice_eq_of_local_pairs
+#print axioms Barth.halfPair_twice
+#print axioms Barth.sourceV_difference
+#print axioms Barth.sourceW_difference
+#print axioms Barth.sourceV_mem_basis
+#print axioms Barth.sourceW_mem_basis
+#print axioms Barth.source_mass_identity
+#print axioms Barth.class_column_mem_basis_of_counts
+#print axioms Barth.exact_moment_lattice_of_certificates
+#print axioms Barth.inverse_ne_self
+#print axioms Barth.disjointSecond_iff
+#print axioms Barth.excluded_card
+#print axioms Barth.disjointSecond_card
+#print axioms Barth.disjoint_edge_pairs_count
+#print axioms Barth.two_cycle_halves_image
+#print axioms Barth.two_cycle_halves_card
+#print axioms Barth.two_cycle_vertices_count
+#print axioms Barth.disjoint_edge_pairs_cycle_count
+#print axioms Barth.class_valuation_general
+#print axioms Barth.class_valuation_0
+#print axioms Barth.class_valuation_1
+#print axioms Barth.class_valuation_2
+#print axioms Barth.class_valuation_factorial_drop2
