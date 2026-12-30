@@ -1,0 +1,114 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Edge-weighted degree-list spanning trees:\\vertex-cover hardness and relative-cost tractability}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that minimum-weight spanning trees with arbitrary admissible degree lists are W[1]-hard parameterized by vertex cover number, resolving the weighted case left open by Bojikian et al. at IPEC 2026. Hardness holds for nonnegative polynomially bounded integer edge weights, a supplied vertex cover inducing a star, and every outside vertex having exactly two neighbors but required tree degree one. The same construction proves hardness of minimum-cost generalized bipartite matching with exact degree one on the large side. We also prove a complementary FPT theorem when the number of distinct relative costs on edges incident to outside vertices is a parameter, even with arbitrary absolute baselines and cover-edge weights. The hardness mechanism is an exact variance identity: a radix-separated degree choice determines a quadratic correction, while increasing marginal edge costs yield a sum of squares that forces consistency at the optimum.
+\end{abstract}
+
+\section{Problem and result}
+In Set of Degrees MST, each vertex $v$ of a graph has an admissible degree set $D(v)$; the objective is a minimum-weight spanning tree $T$ with $\deg_T(v)\in D(v)$ for all $v$. Bojikian, Firbas, Ganian, Hoang and Szil\'agyi~\cite{bfghs} prove fixed-parameter tractability by vertex cover number in the unweighted case and when the maximum admissible-list size is an additional parameter. Their Section 7 leaves the general weighted case open, pointing specifically to weighted generalized bipartite matching. We use the optimization-cost meaning of weighted matching, not the capacitated feasibility representation in Gutin et al.~\cite{gutin}.
+
+\begin{theorem}
+The decision version of weighted Set of Degrees MST is W[1]-hard parameterized by vertex cover number. This remains true for nonnegative polynomially bounded integer edge weights and a supplied vertex cover inducing a star, with every outside vertex having exactly two neighbors and admissible tree-degree set $\{1\}$.
+\end{theorem}
+
+\begin{theorem}
+Minimum-cost generalized factor on a bipartite graph $(U,V,E)$ is W[1]-hard parameterized by $|V|$, even when every vertex in $U$ has degree two in the input and admissible factor degree exactly one, and all edge costs are nonnegative polynomially bounded integers.
+\end{theorem}
+
+\section{Variance-cancellation reduction}
+Reduce from Multicolored Clique with $\kappa\ge2$ color classes and $n$ vertices. Empty classes or missing cross-color edges may be handled immediately as no-instances. Put $d=\kappa-1$. Give each source vertex a distinct positive Sidon label $x_r=r+2nr^2$, for $r\in[n]$, and set $B=n+2n^3$. Indeed, equality of two pair sums first gives equality of the index sums modulo $2n$ and hence exactly (each index sum is between two and $2n$). Equality of the square sums follows, which determines the unordered pair. Let $S_i\subseteq[ B ]$ be the labels in class $i$. For each unordered pair $i<j$ define
+\[
+ P_{ij}=\{x(v)+x(w):v\text{ in class }i,\ w\text{ in class }j,\ vw\in E(H)\}.
+\]
+Choose $M=dB+1$ and $C=MB^2$.
+
+The small side of our factor instance contains variable ports $V_i$, compensation ports $W_i$, and pair ports $E_{ij}$ ($i<j$), altogether $p=2\kappa+\binom\kappa2$ vertices. Every vertex on the large side will have exactly two neighbors and must select exactly one incident edge.
+
+For each ordered pair $(i,j)$, $i\ne j$, create $B$ private vertices indexed $r=1,\ldots,B$, each adjacent to $V_i$ and to $E_{\min(i,j),\max(i,j)}$. The edge to $V_i$ costs zero and the edge to the pair port costs $M(2r-1)$. Let $a_{ij}$ denote the number assigned to the pair port. Their total cost is at least
+\[
+ M\sum_{r=1}^{a_{ij}}(2r-1)=M a_{ij}^{2},
+\]
+with equality by choosing the first $a_{ij}$ leaves.
+
+For every color $i$, create another $C$ private vertices adjacent to $V_i$ and $W_i$. Their edge costs are $d$ to $V_i$ and zero to $W_i$. If $q_i$ of them choose $W_i$, they cost $d(C-q_i)$.
+
+Set the small-side admissible degree lists to
+\begin{align*}
+ D(V_i)&=\{dB+C-dx-Mx^2:x\in S_i\},\\
+ D(W_i)&=\{My^2:y\in S_i\},\\
+ D(E_{ij})&=P_{ij}.
+\end{align*}
+All list values are nonnegative and within the corresponding input degrees. In any feasible factor, the degree at $V_i$ determines some $x_i\in S_i$, and the actual degree at $W_i$ equals $My_i^2$ for $y_i\in S_i$. Thus
+\begin{equation}
+ \sum_{j\ne i}a_{ij}+My_i^2=dx_i+Mx_i^2. \label{balance}
+\end{equation}
+Since both $\sum_{j\ne i}a_{ij}$ and $dx_i$ belong to $[0,dB]$, which is strictly below $M$, congruence modulo $M$ in (\ref{balance}) forces their equality. Positivity of the labels then gives $y_i=x_i$ and $q_i=Mx_i^2$.
+
+The total edge cost is consequently at least
+\begin{align*}
+ \sum_i\left(M\sum_{j\ne i}a_{ij}^2+d(C-Mx_i^2)\right)
+ &=\kappa dC+ M\sum_i\left(\sum_{j\ne i}a_{ij}^2-dx_i^2\right)\\
+ &=\kappa dC+M\sum_i\sum_{j\ne i}(a_{ij}-x_i)^2.
+\end{align*}
+The second equality uses the forced copy sum from (\ref{balance}). The cost threshold is $K=\kappa dC$. Thus every solution of cost at most $K$ has $a_{ij}=x_i$ for every ordered pair. A pair port receives degree $a_{ij}+a_{ji}=x_i+x_j$. Since its list is $P_{ij}$, uniqueness of the unordered Sidon pair and disjointness of the color label sets imply that the source vertices corresponding to $x_i,x_j$ are adjacent. Hence these labels form a multicolored clique.
+
+Conversely, let $x_i\in S_i$ be clique labels. Set $a_{ij}=x_i$ by using the first $x_i$ members of the corresponding group at the pair port, and assign precisely $Mx_i^2$ compensation vertices to $W_i$. All lists are satisfied, and the cost is exactly $K$.
+
+The construction has $O(\kappa^2B+\kappa C)$ vertices, polynomial in $n,\kappa$ since $B=O(n^3)$ and $C=O(\kappa B^3)$. Its largest edge cost is at most $\max(M(2B-1),d)\le C$, hence at most the output graph order. The small side has $p$ vertices independently of $n$. This proves Theorem 2. In particular, the nonlinear consistency check requires neither signed individual costs nor a separate numerical promise.
+
+\section{Spanning-tree transfer}
+Add a new root $R$ adjacent to each small-side port by an edge of cost zero. There are no other new edges. Require $D'(R)=\{p\}$ and shift every port list by one, namely $D'(z)=\{b+1:b\in D(z)\}$. Keep the list $\{1\}$ for all outside vertices.
+
+A spanning tree satisfying these lists necessarily uses all root edges, because $R$ has only $p$ neighbors. Each remaining vertex uses exactly one incident edge, which is precisely a feasible assignment to its two neighboring ports. Conversely any feasible factor together with the root edges is a tree, since every outside vertex is attached as a leaf to the port star. The degree shifts give the exact constraints and the cost is unchanged. This proves Theorem 1 with cover consisting of the root and the $p$ ports. It is supplied, induces a star, and has size depending only on $\kappa$. The graph is simple and connected.
+
+If strictly positive edge costs are preferred, adding one to every edge changes every spanning-tree cost by the same $|V(G)|-1$, so the threshold can be shifted accordingly.
+
+\section{Bounded relative-cost diversity}
+There is a complementary tractable case, generalizing the unweighted algorithm of \cite{bfghs} through optimization on the capacitated module graph of \cite{gutin}.
+
+\begin{theorem}
+Let $X$ be a vertex cover of size $k$, $I=V(G)\setminus X$, and, for each nonisolated $v\in I$, put $a_v=\min_{x\in N(v)}w(v,x)$. Let $q$ be the number of distinct relative costs $w(v,x)-a_v$ on outside-incident edges. Weighted Set of Degrees MST is FPT by $k+q$, with arbitrary binary integer baselines $a_v$ and arbitrary cover-internal weights. In particular it is FPT for any fixed finite weight alphabet.
+
+Similarly, weighted bipartite generalized factor with $|V|=k$, singleton exact degree requirements on the other side $U$, and $q$ distinct relative costs obtained by subtracting the minimum incident cost at each nonisolated $u\in U$, is FPT by $k+q$.
+\end{theorem}
+
+\begin{proof}
+First handle the bipartite factor problem. If the exact degree at $u$ is $c_u$, subtracting its incident minimum $a_u$ from every incident weight changes the optimization objective by the fixed constant $\sum_u c_u a_u$. Group the large-side vertices by their common neighborhood, exact degree $c_u\le k$, and relative cost vector indexed by that neighborhood. There are at most $(k+1)(q+1)^k$ types, with a marker for absent edges. A type of multiplicity $m$ and degree $c$ is represented by one node with exact degree sum $cm$ and an edge of capacity $m$ to each of its neighbors, carrying the common normalized linear cost.
+
+The aggregated variables are nonnegative integer edge counts. Any actual factor induces such counts with matching costs. Conversely, if the counts on a type's incident edges are $x_v\in[0,m]$ summing to $cm$, assign $x_v$ consecutive slots of a periodic sequence $1,\ldots,m,1,\ldots,m,\ldots$ to each successive neighbor $v$. No neighbor receives the same row index twice, because $x_v\le m$, and each row receives exactly $c$ slots globally. Thus this gives a simple factor for the individual vertices, at precisely the aggregate cost.
+
+There exists an optimal aggregate solution in which the edges with counts strictly between zero and capacity form a forest. If there is a cycle of such edges, the bipartite cycle is even. Increase and decrease alternate edge counts by a common positive integer amount, preserving every degree total. Both directions are initially feasible and the cost changes linearly, so at least one direction is non-increasing. Push in that direction until an edge reaches a bound. An optimum remains optimal and the number of strictly interior edges decreases; iteration proves the assertion.
+
+Enumerate each edge status (zero, full capacity, or free), keeping only assignments with a forest of free edges. Fixed statuses contribute a constant cost and degree offset at their endpoints; subtract the offset from the corresponding lists. Allow the free counts to range between zero and capacity, including the endpoints; this relaxation cannot introduce a solution invalid in the original factor. For each rooted forest component, compute at every vertex a minimum cost for every parent-edge count. Process children by min-plus convolution over their chosen edge counts and sum the counts, adding the corresponding linear edge costs. Retain only states whose total including the parent count belongs to the residual list. At a root require parent count zero. All count ranges are at most the number of original edges, so each tree computation and its bit arithmetic take polynomial time. With only a parameter-bounded number of aggregate edges, status enumeration is FPT, and the lift above recovers an optimum.
+
+For spanning trees on $G$, assume connectedness and handle the singleton graph directly. In any spanning tree $T$,
+\[
+ \sum_{v\in I}(\deg_T(v)-1)
+ \le (|V(G)|-1)-|I|=k-1.
+\]
+Thus at most $k-1$ outside vertices are nonleaves. Following \cite[Section 6]{bfghs}, enumerate the nonleaf type multiset and a core spanning tree on those roles and the cover. Now the outside types retain the neighbor subset in $X$, degree list clipped to $[0,k]$, and relative cost vector. The number of types is at most $2^{k+1}(q+1)^k$. There are at most $2k-1$ core vertices. Require actual nonleaf degrees at least two and admissible for their types, and ensure every remaining outside vertex has degree one available.
+
+For a fixed abstract core tree, the normalized cost of the core and the optimum normalized cost of attaching the remaining leaves depend only on the types and their residual multiplicities. The original cost equals normalized cost (cover-internal edges unchanged), plus
+\[
+ \sum_{v\in I}a_v+\sum_{v\text{ a nonleaf outside }X}(\deg_T(v)-1)a_v.
+\]
+The first term is fixed. Within a type, suppose there are $h$ nonleaf roles with positive coefficients $r_j=\deg_T(v_j)-1$. Choose the $h$ smallest baselines in that type, which is optimal since each coefficient is positive, and give the largest coefficients the smallest chosen baselines by the elementary rearrangement exchange inequality. This simultaneously minimizes the extra cost and preserves all normalized cost and feasibility conditions.
+
+Choose representatives accordingly, shift each cover-vertex degree list by its core-tree degree, and solve the remaining normalized leaf-attachment problem using the weighted factor algorithm above. Every extension is a spanning tree; an optimal spanning tree supplies an enumerated type and core-tree pattern, and the representative choice can only improve its cost. Thus taking the minimum over all branches is exact. The enumeration size depends only on $k,q$, and all other computations are polynomial in the binary input size.
+\end{proof}
+
+When a cover is not supplied, a standard fixed-parameter algorithm for Vertex Cover can construct one of minimum size; the relative-cost theorem is formulated for the cover used. If there are at most $q$ distinct absolute costs, every cover has at most $q^2$ distinct relative costs. The hardness construction in the preceding sections uses unbounded relative-cost diversity, even though its numerical magnitudes are small.
+
+\begin{thebibliography}{9}
+\bibitem{bfghs} N. Bojikian, A. Firbas, R. Ganian, H. P. Hoang, K. Szil\'agyi. Not All Degree Constraints Are Created Equal When Computing Spanning Trees. IPEC 2026, LIPIcs 398, 12:1--12:18. \url{https://doi.org/10.4230/LIPIcs.IPEC.2026.12}; arXiv:2608.25530v1.
+\bibitem{gutin} G. Gutin, E. J. Kim, A. Soleimanfallah, S. Szeider, A. Yeo. Parameterized complexity results for general factors in bipartite graphs with an application to constraint programming. arXiv:1106.3527.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+# Verification
+
+- Independent mathematical reconstruction of the 7054-byte hardness proof: Sidon equality, degree radix separation, variance identity and nonnegative cost threshold, clique equivalence, mandatory star and shifted lists, output size and cover bound.
+- Independent mathematical reconstruction of the 7892-byte complementary proof: homogeneous capacity lifting by cyclic slots, linear-cost cycle shifts, min-plus forest DP, source skeleton enumeration and normalized baseline rearrangement.
+- Primary source: Bojikian et al. arXiv:2608.25530v1, §7 lines 681–682; IPEC 2026 DOI 10.4230/LIPIcs.IPEC.2026.12. Their unweighted Theorem 3, weighted combined-parameter Proposition 34 and Gutin et al. arXiv:1106.3527 homogeneous capacitated acyclic argument are credited. Gutin's edge-weighted formulation is edge-capacity feasibility, not minimum optimization cost.
+- Current direct own-repository and live WRS source/title searches found no matching arbitrary-weight vertex-cover theorem; focused historical queries returned the source and related unweighted results. No claim of a new generic module or forest technique.
+- The script independently compares clique with exact reduced aggregate optimum, tests radix arithmetic, enumerates small weighted factors and their aggregate free-forest optima, constructs cyclic lifts, and checks signed baseline selection against exhaustive permutations. Universal statements are proved in the paper.
