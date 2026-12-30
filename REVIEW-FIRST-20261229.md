@@ -4,7 +4,25 @@
 
 
 
+## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
+
+This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.
+
+1. **[Prime-subset correlation spectra and inverse law](Number-Theory/Krishnamoorthy-Chowla-LargePrimeSubsets-Counterexample-ExactBinaryCorrelationSpectrum-AllShifts-20261230/JointProfilesAndInverseLaw/README.md).** A proposed large-prime-subset extension of Chowla fails; exact scalar spectra and joint weak-law geometry, full pretentious-law inverse. Ordinary all-prime Chowla not claimed.
+2. **[Finite-abelian prime-factor word support](Number-Theory/Caolin-PrimePowerAdditiveFunctions-AllFiniteAbelianPatterns-PositiveNaturalLowerDensity-20261229/README.md).** Every finite word of ω modulo any q has positive natural lower density, with arithmetic-progression and affine extensions; [Lean algebraic core](Number-Theory/Caolin-PrimePowerAdditiveFunctions-AllFiniteAbelianPatterns-PositiveNaturalLowerDensity-20261229/lean/README.md), analytic theorem prose. No equidistribution/Ω claim.
+3. **[Universal phase-boundedness recognition](Computer-Science/DelpyMuschollSutre-UniversalPhaseBoundedness-ExactSpaceComplexity-MonitoredFirstOverflowAndTriggeredOscillator-20261230/README.md).** Exact complexity of the CONCUR 2026 open recognition question, fixed and variable phase bounds.
+4. **[Stationary laws under all summable rank-deletion rates](Probability/VargheseGrahamStarr-MultirankThinning-StationaryTransforms-RegularVariationAttraction-20261230/SummableRatesFullInvariantClassification/README.md).** Explicit classification, arbitrary underlying stationary increment environments; distinct from independent unit-rate thinning.
+5. **[Growing-riffle optimal score law](Probability/KrityakierneThanatipanonda-RiffleGuessing-GrowingSublinearPackets-OptimalScore-UniformHalfNormalLimit-20261230/README.md).** Uniform growing sublinear regime, not the fixed-shuffle solution already in prior work.
+
+The remaining dated entries below are a running research ledger, with exact source, status and limitations.
+
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
+
+### 18:46 CST — universal recognition complexity and an arbitrarily slow aperiodic counterexample
+
+**[Universal phase-boundedness of rendezvous automata](Computer-Science/DelpyMuschollSutre-UniversalPhaseBoundedness-ExactSpaceComplexity-MonitoredFirstOverflowAndTriggeredOscillator-20261230/README.md).** Complete decision/complexity answer to Delpy–Muscholl–Sutre CONCUR 2026 §5: EXPSPACE-complete for each fixed positive phase bound; 2EXPSPACE-complete for unary input phase bound; already depth two, also all larger and unbounded depths. Exact monitor, alarm and triggered-oscillator reductions. Source bounded existential coverability credited. No binary-input or unspecified bound claim.
+
+**[Period-set complexity may diverge arbitrarily slowly](Combinatorics/RampersadShallit-PeriodSetComplexity-Remark6-AperiodicBinary-ArbitrarilySlowGrowth-20261230/README.md).** Negative answer to the literal unrestricted aperiodic-word question in Rampersad–Shallit Remark 6. For any divergent nondecreasing g, a non-ultimately-periodic binary word has eventual complexity ≤g. Examples are nonrecurrent; the motivating recurrent/linearly recurrent question is not solved. Dual independently hard-audited; priority provisional.
 
 ### 18:41 CST — simultaneous correlation profiles, inverse identification, and growing riffle shuffles
 

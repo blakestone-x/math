@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\title{Arbitrarily slow period-set complexity in aperiodic binary words}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every nondecreasing divergent function $g$, we construct a non-ultimately-periodic binary word whose period-set complexity is at most $g(n)$ for all sufficiently large lengths $n$. In particular, there is a single aperiodic word with uniformly subpolynomial period-set complexity. This answers the unrestricted question in Remark 6 of Rampersad and Shallit in the negative. The example is not recurrent; it does not resolve the analogous question under linear recurrence.
+\end{abstract}
+
+\section{Statement and construction}
+For a finite word $w=w_0\cdots w_{n-1}$, let
+\[
+ P(w)=\{p\in\{1,\ldots,n-1\}:w_i=w_{i+p}\ (0\leq i<n-p)\}.
+\]
+For an infinite word $x$, denote by $\rho_x^{\rm ps}(n)$ the number of distinct period sets $P(w)$ over all its length-$n$ factors. Rampersad and Shallit \cite{RS} introduced this complexity and proved in their Theorem 1 that it is bounded precisely for ultimately periodic words. Their Corollary 5 gives a logarithmic lower bound infinitely often for a linearly recurrent, nonperiodic word. The immediately following Remark 6 asks whether every aperiodic word has $\rho_x^{\rm ps}(n)>n^c$ infinitely often for some $c>0$. We consider the unrestricted statement as written, interpreting aperiodic as not ultimately periodic, as in their Section 3.2.
+
+\begin{lemma}\label{lem:count}
+Let $L_1<L_2<\cdots$ be positive integers and put
+\[
+ x=0^{L_1}1^{L_2}0^{L_3}1^{L_4}\cdots,\qquad
+ S_j=\sum_{i=1}^j L_i,\quad S_0=0.
+\]
+For $n\geq2$, let $j$ be the largest index with $L_j\leq n-2$, if such an index exists. Then
+\[
+ \rho_x^{\rm ps}(n)\leq 2+S_{j-1}.
+\]
+If no such index exists, the upper bound is $2$.
+\end{lemma}
+
+\begin{proof}
+A factor containing at least two symbol changes must contain an entire intermediate run, with at least one letter on each side. If this is run $i$, then $L_i\leq n-2$, so $i\leq j$. In zero-based indexing its start is strictly earlier than $S_{i-1}$, the start of this intermediate run. It is thus strictly earlier than $S_{j-1}$. There are at most $S_{j-1}$ such starting positions, each determining just one length-$n$ factor. If no $j$ exists, there are no factors with two changes.
+
+All remaining factors are monochromatic or contain exactly one change. Monochromatic factors have period set $\{1,\ldots,n-1\}$. Every word $a^s b^t$ with distinct symbols $a,b$ and $s,t\geq1$ is unbordered, and hence has empty period set. Indeed, a common nonempty proper prefix and suffix would begin with $a$ and end with $b$, so both would contain the unique change. Its position relative to the start would be different in the prefix and suffix, since the suffix starts at a positive offset. Thus these factors contribute at most two period sets in total. Adding the exceptional factors gives the claimed bound.
+\end{proof}
+
+\begin{theorem}\label{thm:slow}
+For every nondecreasing $g:\mathbb N\to\mathbb R$ with $g(n)\to\infty$, there exists a non-ultimately-periodic binary word $x$ such that
+\[
+ \rho_x^{\rm ps}(n)\leq g(n)
+\]
+for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Choose the integers $L_j$ recursively, strictly increasingly, so that
+\[
+ g(L_j+2)\geq 2+S_{j-1}.
+\]
+The previous sum is fixed at stage $j$, so divergence of $g$ ensures that this choice is possible. For each $n\geq L_1+2$, the index $j$ in Lemma~\ref{lem:count} exists. Its bound and monotonicity of $g$ give
+\[
+ \rho_x^{\rm ps}(n)\leq 2+S_{j-1}\leq g(L_j+2)\leq g(n).
+\]
+The word $x$ is not ultimately periodic. It has arbitrarily long runs of each symbol arbitrarily far out. In a periodic tail of period $p$, any run of $p$ zeroes would force that whole tail to consist of zeroes, contradicting later runs of ones.
+\end{proof}
+
+\section{A single explicit counterexample}
+Take $L_j=2^{2^{j^2}}$ in Lemma~\ref{lem:count}. As $n\to\infty$, the corresponding index $j$ tends to infinity, and $n\geq L_j+2$. For $j\geq2$, $S_{j-1}\leq (j-1)L_{j-1}$, so
+\[
+ 0\leq\frac{\log\rho_x^{\rm ps}(n)}{\log n}
+ \leq\frac{\log\big(2+(j-1)L_{j-1}\big)}{\log L_j}\longrightarrow0,
+\]
+using $\log L_{j-1}/\log L_j=2^{1-2j}$. Hence this fixed word has $\rho_x^{\rm ps}(n)=n^{o(1)}$ uniformly in $n$. For every $c>0$, the strict inequality $\rho_x^{\rm ps}(n)>n^c$ fails eventually.
+
+More generally, if $f(n)\to\infty$ is any proposed divergent lower rate (not necessarily monotone), one can apply Theorem~\ref{thm:slow} with a nondecreasing divergent lower envelope of $\sqrt{f(n)}$ to obtain $\rho_x^{\rm ps}(n)=o(f(n))$. The source Theorem 1 guarantees that our examples nevertheless have unbounded period-set complexity. There is no contradiction: the divergence can be arbitrarily slow. These examples are not recurrent, since a complete run of a given length together with its two neighboring letters occurs at most once. We do not settle Remark 6 if it is interpreted with the additional linear-recurrence hypothesis from Corollary 5.
+
+\paragraph{Disclosure.} The proof was developed and independently checked with AI assistance. It has not undergone external peer review. Priority is provisional.
+\begin{thebibliography}{1}
+\bibitem{RS} N. Rampersad and J. Shallit, \emph{Period set complexity and a Morse-Hedlund-like theorem}, arXiv:2612.19321v1 (2026), Theorem 1, Corollary 5, Remark 6, and Section 3.2. \url{https://arxiv.org/abs/2612.19321v1}.
+\end{thebibliography}
+\end{document}

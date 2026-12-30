@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\All}{\mathsf{ALL\text{-}PHASE}}
+\newcommand{\Cov}{\mathsf{Cover}}
+\newcommand{\dn}{\mathsf{Down}}
+\newcommand{\up}{\mathsf{Up}}
+\newcommand{\EX}{\mathsf{EXPSPACE}}
+\newcommand{\DEX}{\mathsf{2EXPSPACE}}
+\title{Universal phase boundedness over rooted trees:\\ exact space complexity}
+\author{Blake Stone\\ \small Independent researcher}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Delpy, Muscholl and Sutre ask whether one can decide if every execution of a parameterized communicating automaton on depth-bounded rooted trees respects a prescribed phase bound. We give an exact complexity classification. At every fixed depth bound at least two, and with no depth bound, the recognition problem is EXPSPACE-complete for each fixed positive phase bound and 2EXPSPACE-complete when the phase bound is given in unary. Depth zero and one are trivial for positive bounds. The upper bound uses a first-overflow monitor and a one-shot upward alarm, adding at most two phases. The lower bound reduces bounded existential root coverability to universal-bound violation using a depth-tagged simulation and a target-triggered oscillator. It does not assume that the original automaton is globally phase bounded.
+\end{abstract}
+
+\section{Model and result}
+We use the rendezvous parameterized communicating automata (PCAs) of \cite{DMS}, Definition 2.1 and Section 2. All vertices of a finite rooted tree run the same finite local automaton $A$, initially in a common state $q_0$. A local action $\tau$ changes one state; a rendezvous pairs a transition labelled $\dn(m)$ at a parent with a transition labelled $\up(m)$ at one child and changes exactly the two corresponding local states. The depth of a tree is its maximum root-to-vertex edge distance. The local trace of any execution at a vertex records its local actions in chronological order.
+
+For $k\ge1$, an execution is $k$-phase bounded precisely when, at every vertex, its trace is a concatenation of at most $k$ words, each using only $\tau$ and downward actions or only $\tau$ and upward actions. Equivalently, on deleting $\tau$ actions, there are at most $k$ maximal nonempty runs of one direction. A trace consisting of local actions alone has zero such directional runs and fits every positive bound. We work with finite executions; an infinite execution violates the bound if and only if some finite prefix does.
+
+Write $\All_A(d,k)$ for the statement that every execution of $A$ on every finite rooted tree of depth at most $d$ is $k$-phase bounded. The notation $d=\infty$ removes the depth bound. For comparison, write $\Cov_A(d,B,s)$ when the target state $s$ is reachable at the physical root in a $B$-phase-bounded execution on a tree of depth at most $d$. The latter is the bounded existential problem studied in \cite{DMS}; the former is the universal recognition question at the end of their Section 5.
+
+\begin{theorem}\label{thm:main}
+For each fixed $d\ge2$, or $d=\infty$, deciding $\All_A(d,k)$ is:
+\begin{enumerate}
+\item $\EX$-complete for each fixed integer $k\ge1$;
+\item $\DEX$-complete if $k\ge1$ is part of the input in unary.
+\end{enumerate}
+Both classifications also hold when $d\ge2$ is part of the input in unary. For $d\le1$ and $k\ge1$, every instance is affirmative.
+\end{theorem}
+
+We use the following established results of \cite{DMS}: depth-one existential root coverability is $\EX$-hard (Lemma 3.1), depth-two existential root coverability with a unary phase bound is $\DEX$-hard (Theorem 4.4), and unbounded-depth bounded-phase root coverability is in $\EX$ for fixed positive phase bounds and in $\DEX$ with unary phase bounds (Theorem 4.7). Their Figure 3 supplies the corresponding depth-bounded upper bounds. The reductions below connect these results to the universal question; no new bound for the existential problem itself is claimed.
+
+\section{From violation to bounded existential coverability}
+\begin{lemma}\label{lem:upper}
+For each $A$ and $k\ge1$, one can construct a homogeneous PCA $\widehat A$ and root target $a$ such that, for every depth cap $d$,
+\[
+\neg\All_A(d,k)\quad\Longleftrightarrow\quad
+\Cov_{\widehat A}(d,k+2,a).
+\]
+The construction has size $O((k+2)(|A|+1))$ in the usual explicit encoding.
+\end{lemma}
+\begin{proof}
+A monitor state is $(q,c,\ell)$, where $q$ is an original state, $0\le c\le k+1$ counts directional runs, and $\ell\in\{\bot,D,U\}$ denotes the last direction (or none). Initially the state is $(q_0,0,\bot)$. A local transition preserves $c,\ell$. For a directional transition of type $x\in\{D,U\}$, update
+\[
+c'=c+\mathbf{1}_{\ell\ne x},\qquad \ell'=x,
+\]
+and include that transition only if $c'\le k+1$. Keep the old rendezvous labels, updating both endpoints independently. Therefore any purely monitored execution projects to an original execution; conversely an original execution with at most $k+1$ directional runs at each vertex lifts exactly.
+
+Add two states $a$ (alarm) and $z$ (dead), and one fresh rendezvous label $\alpha$. Besides the monitored transitions, include only
+\begin{align*}
+(q,k+1,\ell)&\xrightarrow{\tau} a,\\
+(q,c,\ell)&\xrightarrow{\dn(\alpha)}a,\\
+a&\xrightarrow{\up(\alpha)} z.
+\end{align*}
+All displayed monitor states range over their respective domains. States $a,z$ have no original transitions; $z$ has no outgoing transitions. The target is $a$ at the physical root.
+
+\emph{Soundness.} Any execution reaching the target has a first alarm state creation. That transition must be the first displayed transition, since a rendezvous using $\alpha$ requires an alarm before it fires. Delete all fresh protocol actions and freeze each newly alarmed or dead process at its last original state. The remaining transitions are a genuine original execution on the same tree: none of the removed actions modifies an original state used later by an active process, and no original transition involves an alarmed or dead process. The first alarm initiator had already accumulated $k+1$ directional runs. Thus the original execution violates $k$.
+
+\emph{Completeness.} In an original violating execution, stop at the first transition creating any count greater than $k$. Each count is at most $k+1$, so the entire prefix lifts. Among overflowing vertices, choose one $v$ of smallest depth. Every strict ancestor of $v$ has count at most $k$. Create an alarm at $v$ using the $\tau$ transition; relay it upward once per edge to the root without further original actions. Vertex $v$ gains at most one directional run, hence has at most $k+2$. Each strict ancestor gains at most two runs, one downward and one upward (the root sends none). Every other count stays at most $k+1$. This is a $(k+2)$-phase-bounded witness reaching $a$ at the root. The construction merely replicates original states and transitions over $O(k+2)$ bookkeeping states.
+\end{proof}
+
+For unbounded depth the cited upper bounds immediately apply to this lemma. For completeness, the finite depth restriction can also be reduced to the unbounded-depth version by tagging \emph{every} state of $\widehat A$ with a fixed local tag $i\in\{0,\dots,d\}$, chosen in an initial $\tau$ action. Use tagged rendezvous labels $(m,i)$ downward at tag $i<d$ and $(m,i-1)$ upward at tag $i>0$. Keep all local transitions and their tags, including alarm creation. Ask for the target $(a,0)$ at the physical root. The connected component of that root along edges with successive tags $0,1,\ldots$ has depth at most $d$; all its interactions remain in the component. Initial tag choices are erased to recover an ordinary execution on this subtree. Conversely a witness on a tree of depth at most $d$ can be tagged with its physical depths. The added initial action is local and leaves directional counts unchanged. The blowup is $O(d+1)$, polynomial when $d$ is fixed or unary. Thus the upper bounds also follow just from the unbounded-depth theorem. Closure of deterministic space under complement gives the claimed universal upper bounds.
+
+\section{From bounded coverability to universal violation}
+\begin{lemma}\label{lem:lower}
+Let $1\le d_0\le2$, $1\le B\le k$, and $d\ge2$ or $d=\infty$. From a PCA $A$ and target $s$, construct a homogeneous PCA $A'$ satisfying
+\[
+\Cov_A(d_0,B,s)\quad\Longleftrightarrow\quad\neg\All_{A'}(d,k).
+\]
+The construction is polynomial in the explicitly encoded $A$ and unary $B$.
+\end{lemma}
+\begin{proof}
+There is a fresh initial state, with only $\tau$ choices of roles. Each vertex independently chooses either a simulation-depth tag $i\in\{0,\ldots,d_0\}$ and initial simulated state $q_0$, or one of two idle helper roles $C_0,L_0$. Simulation states carry the same directional monitor as in Lemma~\ref{lem:upper}, now with cap $B$ instead of $k+1$. A simulated $\dn(m)$ at tag $i<d_0$ uses label $(m,i)$; a simulated $\up(m)$ at tag $i>0$ uses label $(m,i-1)$. All simulated local actions preserve the tag. There are no source-label actions in idle helper roles.
+
+Only a simulation state with original state $s$ and tag zero is allowed to activate the following fresh protocol. It may act as parent in a $\mathsf{start}$ rendezvous with an idle helper child:
+\begin{align*}
+(s,c,\ell,0)&\xrightarrow{\dn(\mathsf{start})}P, &
+C_0&\xrightarrow{\up(\mathsf{start})}C_D.
+\end{align*}
+The remaining fresh actions are exactly
+\begin{align*}
+P&\xrightarrow{\dn(\mathsf{back})}P,&
+C_D&\xrightarrow{\dn(\mathsf{tick})}C_U,\\
+C_U&\xrightarrow{\up(\mathsf{back})}C_D,&
+L_0&\xrightarrow{\up(\mathsf{tick})}L_0.
+\end{align*}
+All three fresh labels are distinct from one another and from source labels. No helper has source transitions, and no role returns to simulation. The state $P$ cannot occur before a start. With a suitable child of the oscillator, one can alternate tick and back forever, producing arbitrarily many directional runs at the oscillator vertex.
+
+\emph{Exactness of tag-zero target reachability before activation.} Suppose some vertex $v$ with tag zero reaches original state $s$ in a prefix before the first start action anywhere. Consider the subtree rooted at $v$ consisting of descendants reached from $v$ along edges with successively increasing simulation tags. Use the tags chosen by the end of the prefix, omitting nodes still uninitialized or in idle roles. This is a finite subtree of depth at most $d_0$. Its simulation transitions never use nodes outside the subtree. Indeed tags are permanent, and a rendezvous connects precisely a parent of tag $i$ to a child of tag $i+1$. Tag zero cannot talk to its own parent. A vertex not yet initialized has no simulation actions; if it later initializes consistently it was included retrospectively. Erase all actions outside this subtree and erase bookkeeping and initialization from its remaining actions. The result is a genuine execution of $A$, with at most $B$ runs at each vertex and with $v$ reaching $s$ at its root. Conversely a source witness can choose tags equal to physical depths, then lift every source step. No node requires a built-in test for being the physical root.
+
+\emph{No case.} If $\Cov_A(d_0,B,s)$ fails, there cannot be any start action: its first occurrence would contradict the preceding projection. Therefore every active vertex executes only simulation actions, bounded by $B$, and every idle or uninitialized vertex executes at most the initial local action. All executions are $k$-phase bounded since $k\ge B\ge1$. The argument works at arbitrary actual tree depth.
+
+\emph{Yes case.} If a source witness exists, add one fresh child of its root and one fresh child of that new child. The new tree has depth at most $\max(d_0,2)=2$. Put these two new vertices in roles $C_0,L_0$, while assigning physical-depth simulation tags to the original witness vertices. Replay the witness unchanged: idle helper roles cannot take any original actions and rendezvous may choose the original children. At its target, perform the start action with the new child. Then perform tick with the new grandchild, back with the root, tick again, and so on. The oscillator child has participated in an upward start, then alternating downward and upward actions. After finitely many repetitions it has more than $k$ phases. This tree satisfies every physical depth cap $d\ge2$.
+
+The capped monitor grows linearly with $B$ and the explicit source size, the tag range has at most three values, and the fresh protocol is constant size.
+\end{proof}
+
+The oscillator can be pictured as the following two-edge tree; the arrows indicate the directions in the middle process's trace, not an extra operating convention.
+\[
+\begin{array}{c}
+P\quad\text{(former simulated target)}\\[-2pt]
+\updownarrow\quad\mathsf{back}\\[-2pt]
+C_D\ \leftrightarrow\ C_U\\[-2pt]
+\updownarrow\quad\mathsf{tick}\\[-2pt]
+L_0\quad\text{(idle relay)}
+\end{array}
+\]
+
+\section{Complexity classification and scope}
+For any fixed $k\ge1$, use Lemma~\ref{lem:lower} with $B=1,d_0=1$. On every tree of depth at most one, all local directional traces use at most one direction, so the depth-one EXPSPACE-hard problem of \cite[Lemma 3.1]{DMS} is precisely the needed source coverability restriction. For unary $k$, use the 2EXPSPACE-hard depth-two bounded coverability problem of \cite[Theorem 4.4]{DMS} with unary bound $B$ and set $k=B$. Each reduction produces an instance of violation rather than universal recognition. Deterministic space closure under complement transfers hardness to the universal problem. Hardness holds already at actual depth two, and the no-case projection applies at arbitrary depth, so all larger depth caps and the unbounded problem inherit it. If $d$ is an input, set it to two in the reduction. Combined with Lemma~\ref{lem:upper}, this proves Theorem~\ref{thm:main}.
+
+At depth zero or one, each vertex permanently uses at most one direction (the root only downward; leaves only upward), hence the positive-bound problem is trivial. If a bound of zero is allowed under the literal concatenation-of-zero-words convention, only the empty trace qualifies. Existence of any initially enabled action decides violation: an initial local action, or, when the depth cap is at least one, a matching initial down/up transition pair. This is a polynomial check.
+
+The result answers the prescribed-bound universal verification question in \cite[Section 5]{DMS}. It does not decide whether some unspecified finite bound exists, does not classify binary-encoded bounds, and does not address broadcast networks or general non-tree topologies. In particular, the proof uses the source's directional phase definition, rather than a different send/receive phase model. Both reductions use the source's homogeneous rendezvous semantics without a root-test action.
+
+\subsection*{Verification and disclosure} The mathematical reductions were produced with OpenAI reasoning-model assistance and independently reconstructed and adversarially checked in two separate reviews. The proof remains a conventional mathematical argument, not a fully machine-formalized result. Priority checks against current source material and research indexes are provisional; this manuscript is not externally peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{DMS} R. Delpy, A. Muscholl, and G. Sutre, \emph{On Parameterized Verification over Tree Topologies}, 37th International Conference on Concurrency Theory (CONCUR 2026), LIPIcs 391, Article 31, 2026. \href{https://doi.org/10.4230/LIPIcs.CONCUR.2026.31}{doi:10.4230/LIPIcs.CONCUR.2026.31}; \href{https://arxiv.org/abs/2606.27172v1}{arXiv:2606.27172v1}.
+\end{thebibliography}
+\end{document}
