@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathsf P}
+\title{Exact Articulation and Block Decomposition of the Full P-Vertex Property}
+\author{Blake Stone and Kelvin}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an exact one-vertex decomposition for the full P-vertex property of finite simple graphs, equivalently the existence of a nonsingular real symmetric graph matrix with hollow inverse. This yields a block ownership criterion and an exact decision procedure for fixed bounded block orders. In particular, for graphs whose blocks are cliques or have cyclomatic number at most two, with no bound on global cycle rank, the full P-vertex property is equivalent to the existence of a fractional perfect matching. The earlier arbitrary rank-one gluing sufficiency, global cyclomatic rank at most two classification, and complete split-graph classification are credited as prior.
+\end{abstract}
+
+\section{Definition and prior results}
+For a finite simple graph $G$, let $\PP(G)$ signify the existence of a nonsingular real symmetric matrix $A$ whose nonzero off-diagonal pattern is exactly $G$ and whose inverse has zero diagonal. Equivalently, all its principal minors formed by deleting a single vertex vanish, by the cofactor identity. For nonsingular $A$ such a deleted matrix then has nullity exactly one by the rank drop bound. This is the full P-vertex property of \cite{HMRS}. We stipulate that the empty graph has $\PP$, and the singleton does not. Disconnected graphs have $\PP$ precisely when all their components do, by block diagonalization.
+
+Howlader, Mahato, Raickwade and Sivakumar \cite[Theorem 4.2]{HMRS} give a two-branch criterion when a new vertex has exactly one neighbor in each branch. The more general rank-one attachment sufficiency, with an arbitrary subset of one graph joined to a single vertex of the other, is already proved by Schubr \cite[Lemma 5]{Schubr}. Our contribution is its exact articulation converse and the resulting block theory, not a new gluing sufficiency mechanism. Schubr \cite[Theorem 1]{Schubr} also establishes the entire global cyclomatic-rank-at-most-two classification. The results here apply across arbitrary numbers of blocks, including mixed clique, cycle and theta blocks.
+
+\section{One-vertex decomposition}
+\begin{theorem}
+Let $G$ be a connected graph with at least two vertices, $v\in V(G)$, and let $C_1,\ldots,C_m$ be the components of $G-v$. Put $H_i=G[V(C_i)\cup\{v\}]$. Then
+\[
+ \PP(G)\quad\Longleftrightarrow\quad
+ \exists i:\ \PP(H_i)\text{ and }\PP(C_j)\text{ for every }j\ne i.
+\]
+Every individual witnessing matrix has exactly one singular component block after deleting $v$. The feasible choice of index need not be unique across witnesses.
+\end{theorem}
+\begin{proof}
+Let $A$ witness $\PP(G)$. Since $A^{-1}_{vv}=0$, the principal matrix deleting $v$ is singular, and since $A$ is nonsingular it has nullity at most one. Hence its component-diagonal blocks $A[C_j]$ have total nullity one: exactly one, say $i$, is singular.
+
+Group the vertices of $H_i$ first and all other components second. Then
+\[
+ A=\begin{pmatrix}B&W\\ W^\top&C\end{pmatrix},
+ \qquad C=\bigoplus_{j\ne i} A[C_j],\qquad W=e_vw^\top,
+\]
+where $C$ is nonsingular. Its Schur complement
+\[
+ D=B-WC^{-1}W^\top
+\]
+is nonsingular and changes only the free diagonal position $v$ of $B$. Thus its graph is precisely $H_i$. The principal inverse blocks are
+\[
+ (A^{-1})[H_i]=D^{-1},\qquad
+ (A^{-1})[V(G)\setminus V(H_i)]
+ =C^{-1}+C^{-1}W^\top D^{-1}WC^{-1}.
+\]
+The first is hollow. The correction in the second vanishes because
+$W^\top D^{-1}W=w(e_v^\top D^{-1}e_v)w^\top=0$.
+Thus $D$ witnesses $\PP(H_i)$ and the hollow inverse of $C$ shows $\PP(C_j)$ for every $j\ne i$.
+
+Conversely choose witnesses $D$ for $H_i$ and $C_j$ for the remaining components, put $C=\bigoplus_{j\ne i}C_j$, and choose $W=e_vw^\top$ with the required nonzero entries at all edges from $v$ to those components and zero elsewhere. Set
+\[
+ B=D+WC^{-1}W^\top.
+\]
+This diagonal adjustment preserves the graph of $B$, so the displayed $A$ has exactly graph $G$. Its Schur complement is $D$, making $A$ nonsingular. The same inverse formulas show hollow diagonal on both principal blocks. When the eliminated part is empty these statements hold without correction. This is the rank-one gluing construction of \cite[Lemma 5]{Schubr}; the necessity argument above gives the exact converse.
+\end{proof}
+
+We will use the following grouped version. Suppose $G=G_1\cup G_2$ with vertex intersection exactly $\{v\}$ and no edges between the exclusive vertex sets (the two sides may themselves be disconnected). Then
+\begin{equation}
+ \PP(G)\Longleftrightarrow
+ [\PP(G_1)\land\PP(G_2-v)]\ \lor\
+ [\PP(G_1-v)\land\PP(G_2)].
+ \label{eq:union}
+\end{equation}
+For the component containing $v$, group the component branches from the theorem according to their side. Exactly one side contains the active branch, and the other side without $v$ has $\PP$. Components disjoint from $v$ are independent requirements. The reverse implication follows by precisely the same Schur construction, allowing empty sides after deletion. The formula includes the case that either side is a singleton. Rational witnesses remain rational in the construction if the input witnesses and prescribed cross-edge entries are rational.
+
+\section{Block ownership and a decision procedure}
+\begin{theorem}
+Take the usual blocks of a finite simple graph: maximal 2-connected subgraphs, bridges, and isolated vertices. Assign each cutvertex to exactly one of its incident blocks and each noncut vertex to its unique block. For a block $B$, let $U_B$ be the assigned vertices. Then $\PP(G)$ holds if and only if there is such an assignment with
+\[
+ \PP(G[U_B]) \quad\text{for every block }B.
+\]
+Empty and disconnected local induced graphs are permitted.
+\end{theorem}
+\begin{proof}
+We prove the more general statement for bags of vertices glued at shared single vertices, whose incidence graph between bags and shared vertices is a forest; all graph edges lie in bags. After deleting shared vertices, bags need not be internally connected. Induct on the number of bags. If no vertices are shared, the assertion is the disjoint union rule. Otherwise choose a leaf bag $B$ of a nontrivial incidence component. Shared-vertex nodes have degree at least two, so a leaf bag exists and its intersection with the union $R$ of other bags is a unique vertex $v$.
+
+By \eqref{eq:union}, one possibility is $\PP(B-v)$ and $\PP(R)$, assigning $v$ to a remaining bag. Induction on $R$ accounts for precisely those ownership possibilities; if $v$ becomes private it has a forced owner. The other possibility is $\PP(B)$ and $\PP(R-v)$, assigning $v$ to $B$. Delete $v$ from all remaining bags and from the incidence graph. This retains an incidence forest, including if bags become empty or disconnected. Apply induction again. These alternatives account for all assignments and, conversely, each qualifying assignment verifies one of them. Intersections of distinct bags are at most one vertex, so the induced graph on the owned vertices of a bag has no additional edges from other bags. The original block-cut incidence graph is a forest, proving the theorem.
+\end{proof}
+
+For fixed $b$, this gives a polynomial-time decision procedure for graphs whose blocks each have at most $b$ vertices. Precompute the finite truth table of $\PP$ on all simple graphs of order at most $b$, for instance by quantifier elimination over real closed fields applied to the matrix entries, nonzero determinant, exact off-diagonal pattern and vanishing vertex cofactors. Then root each block-cut tree. Each block enumerates the at most $2^b$ subsets of cutvertices it owns, retaining all its private vertices and consulting the table on that induced graph. At each cutvertex require exactly one incident block to own it. These are binary messages on a tree: a cutvertex aggregates whether zero or one child has claimed ownership, and the block combines its children for each candidate subset. The combinatorial stage takes $O(2^b b)$ work per block plus linear incidence work. No polynomial bound in $b$ on precomputation or unrestricted polynomial-time claim is made.
+
+\section{An unbounded global class}
+\begin{theorem}
+Suppose every block of $G$ is a complete graph or has cyclomatic number at most two. Then the following are equivalent:
+\begin{enumerate}
+ \item $\PP(G)$;
+ \item the vertices of $G$ can be covered by disjoint edges and odd cycles;
+ \item $G$ has a fractional perfect matching.
+\end{enumerate}
+For bipartite graphs in this class these are also equivalent to existence of a perfect matching.
+\end{theorem}
+\begin{proof}
+Let $\mathsf F$ denote the edge/odd-cycle cover property. This property obeys \eqref{eq:union}: the unique piece covering $v$ must lie wholly within one side, since an edge cannot cross the separator and a simple cycle cannot traverse $v$ twice. The pieces not covering $v$ lie in their respective sides. Conversely combine disjoint covers of one side and the other side minus $v$.
+
+The stated class is hereditary under induced subgraphs. Each resulting block is contained in an original block. Inside a complete block it remains complete; inside a block of cyclomatic number at most two its cycle-space dimension cannot increase. Thus induction on vertex count via \eqref{eq:union} and the component rule reduces the comparison of $\PP$ and $\mathsf F$ to connected graphs with no cutvertices.
+
+Isolated vertices satisfy neither property. Complete graphs on $n\ge2$ satisfy $\PP$ because $J-I$ is hollow, nonsingular and has inverse $-I+J/(n-1)$, whose off-diagonal entries are all nonzero. This clique property is prior \cite[Theorem 3.19]{AS}. They admit edge/triangle covers by parity. Bridges are included. A 2-connected graph of cyclomatic number one is a cycle; every cycle has $\PP$ by the earlier theorem of Andeli\'c, da Fonseca and Mamede \cite[Theorem 4.2]{AFM}, and it has $\mathsf F$ by alternating edges if even or by the cycle itself if odd.
+
+For cyclomatic number two, minimum degree at least two gives $\sum_v(\deg(v)-2)=2$. A single degree-four vertex and remaining degree-two vertices would be two cycles meeting at a cutvertex, contrary to 2-connectivity. Hence there are two degree-three vertices, and suppressing maximal degree-two paths gives three internally disjoint paths between them (a return loop would imply a cutvertex). This is the theta graph, with path vertex counts $p,q,r$ including both endpoints and at most one count equal to two. The exact source result \cite[Theorem 6.16]{HMRS} states that it has $\PP$ precisely when at least one count is even.
+
+To verify the same criterion for $\mathsf F$, if all three counts are odd, write $p=2a+1,q=2b+1,r=2c+1$. All three paths have even edge length, and the two bipartition sizes are $a+b+c-1$ and $a+b+c$. There is no odd cycle and no perfect matching. If all counts are even, pair the vertices of one complete path and the interior vertices of the other two. If exactly one count is even, the two odd-count paths form an even cycle: match it and pair the interior vertices of the even-count path. If exactly two counts are even, use the odd cycle formed by one even-count and the odd-count path, pairing the interior vertices of the other even-count path. Thus $\PP$ and $\mathsf F$ agree on every base case, and the decomposition induction proves their equivalence on the full class.
+
+Finally, a fractional perfect matching is a nonnegative weighting of edges with incident sum one at each vertex. An edge/odd-cycle cover gives such a weighting (weights one on edges, one-half on odd cycles). Conversely take an extreme point of the nonempty bounded feasible polytope. Its positive-support incidence columns are independent: otherwise a nonzero kernel vector gives a sufficiently small positive and negative perturbation. A degree-one vertex of the positive support forces its incident edge to have weight one and its neighbor to have no other positive edge. Every other support component has minimum degree two and at most as many edges as vertices by column independence, hence it is a cycle. An even cycle has an alternating kernel vector and cannot occur. The remaining components are odd cycles, giving the cover. For a bipartite graph there are no odd cycles.
+\end{proof}
+
+This class includes every cactus, every block graph, and all graphs assembled from mixed clique, cycle and theta blocks, including arbitrary attached trees. Its global cycle rank is unrestricted. The condition can be tested by fractional perfect matching linear feasibility. We do not assert the equivalence for all graphs: the earlier five-vertex split example in \cite[Example 10]{Schubr} shows that \(\PP\) need not imply a fractional perfect matching, and the separate split classification \cite{Split} already treats that distinct class.
+
+\section{Scope}
+The cycles, cliques, theta base cases and global rank-two characterization are prior, as is the sufficiency of the Schur gluing. The new scope is the exact arbitrary articulation converse, the ownership rule and the structural classification for an unbounded mixed-block class. This is a companion to the earlier split-graph result, not a second proof of that result. No absolute priority or external peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{HMRS} A. Howlader, I. Mahato, P. Raickwade and K. C. Sivakumar, \emph{The full P-vertex problem for base bicyclic graphs}, arXiv:2612.45455v1, \url{https://arxiv.org/abs/2612.45455}.
+\bibitem{Schubr} S. Schubr, \emph{The full P-vertex problem for graphs with at most two independent cycles}, edition 2, 24 December 2026, DOI \url{https://doi.org/10.5281/zenodo.25609153}.
+\bibitem{AS} G. Arunkumar and P. Samanta, \emph{On the P-vertex problem in bipartite graphs}, arXiv:2512.10590v1, \url{https://arxiv.org/abs/2512.10590}.
+\bibitem{AFM} M. Andeli\'c, C. M. da Fonseca and R. Mamede, \emph{On the number of p-vertices of some graphs}, Linear Algebra Appl. 434 (2011), 514--525.
+\bibitem{Split} B. Stone and Kelvin, \emph{A complete characterization of the full P-vertex property for split graphs}, 2026, \url{https://github.com/blakestone-x/math/tree/main/Graph-Theory/Kelvin-RaickwadeHowlader-Full-P-Vertex-Split-Graphs-20261230}.
+\end{thebibliography}
+\end{document}
