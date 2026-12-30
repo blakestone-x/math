@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\operatorname{div}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Identifying diffusion, drift and net growth from normalized marginals: generic uniqueness up to a scalar and sharp stability}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the marginal-jet identification method for autonomous elliptic diffusions to unknown net growth. On a flat torus, a generic initial probability density identifies drift, covariance and growth from finite-measure marginal trajectories. More strongly, normalized probability marginals alone identify drift and covariance exactly and growth up to the unavoidable additive constant. A temporal projection removes the unknown time-dependent normalization term and gives sharp conditional Wasserstein inverse stability. For a bounded $C^s$ covariance, $C^{s-1}$ drift and $C^{s-2}$ growth, the sharp respective powers are $s/(s+d+3)$, $(s-1)/(s+d+3)$ and $(s-2)/(s+d+3)$, in every dimension. The bounds concern deterministic trajectory discrepancy, not sample complexity.
+\end{abstract}
+
+\section{Setting and results}
+Yu and Li \cite{yuli} establish the time-marginal spatial jet criterion for recovering an autonomous stochastic differential equation. Section~5 of their paper both asks about Wasserstein robustness and anticipates a net-growth extension (Eq.~14) when total masses are observed alongside normalized marginals. Zhang, Li and Zhou \cite{zlz} study computational learning from unbalanced snapshots. The earlier compact conservative rank theorem \cite{rank} and sharp conservative stability theorem \cite{stability} are prior work. We extend them to unknown net growth, including the case when masses are not observed.
+
+Fix $d\ge1$ and smooth autonomous coefficients on $\T^d$: drift $f$, symmetric uniformly positive definite covariance $H$, and scalar growth $r$. Starting at a probability density $\rho$, the finite-measure evolution is
+\[
+ \partial_t p=\mathcal Fp,\qquad
+ \mathcal Fp=\tfrac12\partial_{ij}(H_{ij}p)-\partial_i(f_i p)+rp .
+\]
+Repeated spatial indices are summed. Put $M(t)=\int p(t,x)\,dx$ and $q(t,x)=p(t,x)/M(t)$. With bounded growth, $M(t)$ is bounded above and away from zero on finite horizons. Positive-time densities are smooth and strictly positive. The backward operator is $L=f\cdot\nabla+(H/2):D^2+r$.
+
+Set $D=1+d+d(d+1)/2$, counting the distinct symmetric entries of the spatial Hessian. Let $m\ge D+d$ distinct times $t_j\in(0,T)$ be prescribed, and choose $\ell$ distinct spatial points $x_l$ such that $\ell(m-D)\ge m-1$. These conditions concern rank witnesses, not the minimum number of bare snapshots for identification. Write $A(x)$ for the $m\times D$ ratio jet matrix with rows $J(t_j,x)^T$ (write the jet as a column) where
+\[
+ J(t_j,x)=(1,\nabla q(t_j,x)/q(t_j,x),D^2q(t_j,x)/q(t_j,x)).
+\]
+We use factors two in the off-diagonal Hessian coefficients.
+\begin{theorem}
+For every fixed smooth uniformly elliptic triple, a relative $L^1$-open dense set of initial probability densities satisfies:
+\begin{enumerate}
+\item $A(x)$ has full column rank everywhere;
+\item $\bigcap_{l=1}^\ell\operatorname{range}A(x_l)=\operatorname{span}\{\boldsymbol 1\}$.
+\end{enumerate}
+For such a density, the full finite-measure trajectory identifies $(f,H,r)$ exactly. The normalized probability trajectory alone identifies $(f,H)$ exactly and $r$ modulo an additive scalar, which is the only ambiguity. These conclusions also hold for the specified spatial jets together with time derivatives at the prescribed times; they are not claims of identification from only the bare snapshots.
+\end{theorem}
+
+For quantitative estimates restrict to a uniformly bounded smooth class with $H$ in $C^s$, $f$ in $C^{s-1}$, $r$ in $C^{s-2}$, integer $s\ge8$, with fixed ellipticity. Let $\Delta$ denote reference coefficient minus comparison coefficient. Comparison initial laws may differ from the reference. For finite measures define
+\[
+ d_{\rm BL}(\mu,\nu)=
+ \sup_{\|\phi\|_\infty\le1,\,\Lip\phi\le1}
+ \left|\int\phi\,d(\mu-\nu)\right|.
+\]
+\begin{theorem}
+If the reference has property (1), the discrepancy $\varepsilon=\sup_{t\in[0,T]}d_{\rm BL}(p(t),\widetilde p(t))$ controls
+\[
+ \|\Delta H\|_\infty\le C\varepsilon^{s/(s+d+3)},\quad
+ \|\Delta f\|_\infty\le C\varepsilon^{(s-1)/(s+d+3)},\quad
+ \|\Delta r\|_\infty\le C\varepsilon^{(s-2)/(s+d+3)}.
+\]
+If the reference also has property (2), the same powers hold with $\varepsilon=\sup_{t\in[0,T]}W_1(q(t),\widetilde q(t))$, and with the last norm replaced by $\inf_{c\in\mathbb R}\|\Delta r-c\|_\infty$. No masses need be observed for this second assertion.
+
+All powers are sharp for every $d\ge1$, even at a fixed informative Brownian reference and common smooth positive initial law. The estimates are conditional on the reference and uniform in the bounded comparison class. The time-grid versions add $C\sqrt\delta$ to maximum grid discrepancy for mesh distance $\delta$, with no claim of exact identification at fixed nonzero mesh.
+\end{theorem}
+
+\section{Generic rank and compatibility}
+We recall the analytic-semigroup argument in \cite{rank} and extend it to the potential and multiple positions. A smooth uniformly elliptic operator on a compact torus, with bounded smooth zeroth-order potential, has an analytic semigroup on Sobolev distribution spaces and is smoothing at positive times \cite{lunardi,pazy}. In particular, for sufficiently large $k$, $e^{tL}$ is injective on $H^{-k}$ for every $t>0$: if it kills a distribution at some positive time, the semigroup property gives zero at all later times, analyticity gives zero at every positive time, and strong continuity at zero recovers the original zero distribution.
+
+Fix any finite distinct spatial points and the prescribed distinct positive times. The linear map from smooth real initial perturbations $v$ to all their forward evolved second jets at these points and times is surjective. Otherwise duality gives a nontrivial relation
+\[
+ \sum_{j=1}^m e^{t_j L}S_j=0
+\]
+where $S_j$ is a linear combination of deltas and their first and second derivatives at those finitely many points. Order the times and factor $e^{t_1L}$; injectivity gives $S_1+\sum_{j>1} e^{(t_j-t_1)L}S_j=0$. Every later term is smooth. A smooth function supported on a finite set is zero, so $S_1=0$. Local polynomial tests show independence of derivatives of point masses, and iteration eliminates every coefficient. This contradicts the nontrivial relation.
+
+For everywhere rank, at each point choose finitely many smooth initial perturbations spanning all $mD$ jet coordinates. They continue to span near that point; compactness yields a single finite list spanning at every point. Start any strictly positive smooth probability density, and perturb by small parameters in this list, preserving positivity. The joint map of position and parameters to the $m\times D$ unnormalized jet matrix is a submersion. Every rank-deficient stratum of rank $r_0<D$ has codimension $(m-r_0)(D-r_0)\ge m-D+1>d$. Parametric transversality (Sard's theorem on the preimage of each stratum) implies almost every sufficiently small parameter meets none of the strata. Normalize the perturbed initial mass afterwards, which does not change rank. This avoids a conservation assumption for the perturbations. Strictly positive smooth densities are $L^1$ dense, and positive-time smoothing from $L^1$ to $C^2$ plus a compact minimum singular value gives relative openness. Positive row scaling shows the same rank for the ratio matrix.
+
+For compatibility fix the $\ell$ points. Let $R:\mathbb R^m\to\mathbb R^{m-1}$ be $Rc=(c_2-c_1,\ldots,c_m-c_1)$ with kernel the scalar vectors. Denote by $G_l$ the last $D-1$ columns of $RA(x_l)$. We want the column spaces of the $G_l$ to have zero intersection, and each $G_l$ to have full column rank. This is equivalent to full column rank of the block linear map
+\[
+ (v_1,\ldots,v_\ell,z)\longmapsto
+ (G_1v_1-z,\ldots,G_\ell v_\ell-z).
+\]
+Its row count exceeds or equals column count exactly by the stated inequality on $\ell$. To see attainability by abstract jets, set all value entries to one and assign arbitrary other derivatives. Then the $G_l$ can be chosen arbitrarily because $R$ is onto. In $\mathbb R^{m-1}$ choose coordinate subspaces of dimension $m-D$ whose union of basis vectors covers the full standard basis. This is possible by the same inequality. Their orthogonal complements have dimension $D-1$ and intersection zero. Take these complement bases as $G_l$ columns.
+
+Thus a maximal minor polynomial of the block map is not identically zero after clearing positive value denominators. Its nonzero set is dense open among positive value jet assignments. The joint finite-point/time surjectivity gives a finite-dimensional right inverse: arbitrarily small jet perturbations can be produced by arbitrarily small smooth initial perturbations, preserving positivity. Normalize afterwards, leaving ratio jets unchanged. This proves density, and positive-time smoothing proves openness. Intersect with the everywhere-rank open dense set. The resulting quotient intersection is zero, so the original column-range intersection is exactly the scalar span. For $m\ge2D-1$ two points already suffice.
+
+\section{Exact growth identification with or without masses}
+Expand the forward operator as
+\[
+ \mathcal Fp=a p+b\cdot\nabla p+C:D^2p,\quad
+ C=H/2,\quad b=\dd H-f,\quad a=\tfrac12\dd\dd H-\dd f+r.
+\]
+The coefficients are recovered by
+\begin{equation}
+ H=2C,\qquad f=2\dd C-b,\qquad r=a+\dd\dd C-\dd b.\label{recover}
+\end{equation}
+If finite-measure trajectories coincide, subtracting their forward equations at the prescribed rank times gives zero effective coefficient differences by full rank. Equation~\eqref{recover} identifies the triple.
+
+For normalized data, $M'=\int rp=M\lambda$, where $\lambda(t)=\int r q(t)$. Hence
+\[
+ \partial_t q=\mathcal Fq-\lambda(t)q.
+\]
+For equal normalized trajectories, subtracting equations gives $(\mathcal F-\widetilde{\mathcal F})q=(\lambda-\widetilde\lambda)q$. Let $w=(\Delta a,\Delta b,\Delta C)$ pair with the ratio jet. At rank times, divide by positive $q$ to get $A(x)w(x)=c$, $c_j=\lambda(t_j)-\widetilde\lambda(t_j)$ independent of $x$. The finite-point compatibility gives $c=c_0\boldsymbol 1$. The first column is ones and full rank is everywhere, so $w=(c_0,0,\ldots,0)$. By \eqref{recover}, $H,f$ agree and $r$ differs by $c_0$. Conversely replacing $r$ by $r+c_0$ multiplies unnormalized evolution by $e^{c_0t}$ and leaves normalization unchanged. The initial probability law is observed at time zero or recovered by weak continuity there when the full open-time trajectory is known.
+
+\section{Finite-measure inverse stability}
+The weak residual argument of \cite{stability} applies to finite measures. Fix small smooth nonnegative time windows $\chi_j$ with integral one about the rank times. Let $p_j=\int\chi_j(t)p(t)\,dt$; the matrix $A_p$ of its second jets retains uniform full rank by continuity and compactness. Its smooth left inverse has bounded derivatives. Subtract evolution equations:
+\[
+ R_j=(\mathcal F-\widetilde{\mathcal F})p_j
+ =-\int\chi'_j(p-\widetilde p)\,dt
+ -\widetilde{\mathcal F}\int\chi_j(p-\widetilde p)\,dt.
+\]
+The finite-measure dual BL bound controls each test by its sup and Lipschitz norm; the backward operator $\widetilde L$ with potential has
+$\|\widetilde L\phi\|_\infty+\Lip(\widetilde L\phi)\le C\|\phi\|_{C^3}$.
+Consequently $|\langle R_j,\phi\rangle|\le C\varepsilon\|\phi\|_{C^3}$. Since $R=A_pw$, testing after multiplication by the smooth left inverse yields
+\begin{equation}
+ |\langle w_\alpha,\phi\rangle|\le C\varepsilon\|\phi\|_{C^3}.\label{weak}
+\end{equation}
+There is no mass-zero primitive improvement when net growth is unknown. We convert this weak bound to coefficient errors after treating normalized data.
+
+\section{Removing the temporal normalization nuisance quantitatively}
+Choose a closed interval $I=[t_-,t_+]\subset(0,T)$ containing all rank times, using normalized temporal Lebesgue measure and normalized spatial torus volume. The reference $q$ has a positive lower bound and smooth bounded derivatives on this cylinder. Let $u=q-\widetilde q$, $c(t)=\lambda(t)-\widetilde\lambda(t)$. The normalized equation difference gives
+\[
+ J(t,x)\cdot w(x)-c(t)=R(t,x)
+ :=q^{-1}(u_t-\widetilde{\mathcal F}u+\widetilde\lambda u).
+\]
+Here $J$ is the ratio jet defined previously, now for all times. Although candidate temporal derivatives need not be uniformly controlled, the residual has the weak bound
+\begin{equation}
+ |\langle R,\Phi\rangle|\le C\varepsilon\|\Phi\|_{C_t^1 C_x^3}.\label{res}
+\end{equation}
+Indeed test against $\Phi/q$ and integrate $u_t$ by parts in time. Boundary terms at both endpoints are controlled by their observed Wasserstein discrepancy. Backward tests involving $\widetilde L$ and the uniformly bounded $\widetilde\lambda$ have spatial Lipschitz norms controlled by the indicated test norm and fixed reference derivatives. Kantorovich--Rubinstein duality applies because the normalized differences have zero mass. No vanishing endpoint restriction is required for tests.
+
+\subsection{A compact temporal projection}
+In $\mathcal H=L^2(I)$ define $A_x:\mathbb R^D\to\mathcal H$ by $(A_xv)(t)=J(t,x)\cdot v$. Reference time rank implies injectivity and a uniformly positive Gram $G_x=A_x^*A_x$. The orthogonal projection onto its range is
+\[
+ (P_x\psi)(t)=J(t,x)^T G_x^{-1}\int_I J(v,x)\psi(v)\,dv ,
+\]
+where the time integral is with normalized measure. This is a smooth kernel in $x,t,v$ with all fixed-order derivatives bounded. It fixes constants. Let $K=\int P_x\,dx$ and $Q=I-K$. The operator $K$ is compact self-adjoint, nonnegative, and a contraction. Moreover
+\[
+ \langle g,Qg\rangle=\int\|(I-P_x)g\|_{\mathcal H}^2\,dx.
+\]
+Its zero kernel consists exactly of constants: continuity in $x$ makes an element of the kernel belong to every range $A_x$, with a smooth representative from any one of them. Evaluation at rank times puts its time vector in every finite-point matrix range and therefore in the scalar span. Full rank at each point then makes its coefficient vector that scalar times the first coordinate, giving a constant function on $I$. Conversely constants are in every range.
+
+On the mean-zero subspace $\mathcal H_0$, $Q$ is invertible with bounded inverse by compact self-adjoint spectral theory; eigenvalue one of $K$ is absent there, so its spectrum is bounded away from one. This is reference-conditioned. For a smooth mean-zero temporal test $\psi$, set $v=Q_0^{-1}\psi$. The equation $v=\psi+Kv$ and smooth kernel bounds from $L^2$ to $C^k$ imply smoothness and
+\[
+ \|v\|_{C^1}\le C\|\psi\|_{C^1}.
+\]
+Likewise the test $(I-P_x)v$ has joint $C_t^1 C_x^3$ norm bounded by $C\|\psi\|_{C^1}$, since $v$ is independent of $x$ and $P_x$ has smooth kernel.
+
+Project the residual identity $A_xw-c=R_x$ by $I-P_x$ and integrate $x$: $Qc=-\int (I-P_x)R_x\,dx$. By self-adjointness,
+\[
+ \langle c,\psi\rangle=\langle Qc,v\rangle
+ =-\int\langle R_x,(I-P_x)v\rangle\,dx .
+\]
+Bound \eqref{res} therefore yields, with $c_0$ the temporal mean of $c$ and general smooth $\psi$ after subtracting its mean,
+\begin{equation}
+ |\langle c-c_0,\psi\rangle|\le C\varepsilon\|\psi\|_{C^1}.\label{time}
+\end{equation}
+
+\subsection{Spatial coefficient recovery}
+Let $B(x,t)=G_x^{-1}J(t,x)$. Applying the Gram inverse gives $w(x)=\int_I B(x,t)(R(t,x)+c(t))\,dt$. Because $J$ has first component one, $\int B\,dt=e_1$. For a smooth spatial test $\phi$, each component of $w-c_0e_1$ pairs as
+\[
+ \langle R,B_\alpha\phi\rangle
+ +\langle c-c_0,\psi_\alpha\rangle,qquad
+ \psi_\alpha(t)=\int B_\alpha(x,t)\phi(x)\,dx .
+\]
+The first term is bounded by $C\varepsilon\|\phi\|_{C^3}$ via \eqref{res}; the second by $C\varepsilon\|\phi\|_{L^1}$ via \eqref{time} and smooth $B$. Thus the same weak spatial bound \eqref{weak} holds for $w-c_0e_1$, with the unknown scalar in the zeroth-order coefficient alone. This is the quantitative analogue of the exact gauge.
+
+\section{Coefficient powers and grid observations}
+For either weak bound use a smooth signed unit-mass kernel $K_h$ of width $h$, with moments through order $s-1$ zero, periodized on the torus. It can be formed from finitely many distinct dilations of a smooth bump by the Vandermonde equations for its moments. For $u\in C^j$, Taylor's remainder gives smoothing error $Ch^{j-k}$ in the $k$th derivative for integers $0\le k<j\le s$. Testing the translated derivative kernel against a distribution obeying the weak $C^3$ bound costs at most $C\varepsilon h^{-d-3-k}$. The effective coefficient $C$ has bounded $C^s$, $b$ has bounded $C^{s-1}$, $a$ has bounded $C^{s-2}$; subtraction of the bounded scalar $c_0$ does not change these minimal regularities. Set $h=\varepsilon^{1/(s+d+3)}$ for small epsilon. We get errors of respective sizes $h^{s-k}$ for $C$ through derivative order two, $h^{s-1-k}$ for $b$ through order one, and $h^{s-2}$ for $a$ (modulo scalar if normalized). Equation~\eqref{recover} proves all asserted powers. Larger errors in the stated range are absorbed by class bounds.
+
+For the grid consequence use the finite-measure Feynman--Kac representation with weights $e^{\int_0^t r(X_u)du}$ along the conservative SDE of drift $f$, covariance $H$. Bounded coefficients yield $\mathbb E\operatorname{dist}(X_t,X_u)\le C(|t-u|+\sqrt{|t-u|})$, and bounded growth yields uniformly bounded weights whose time change is at most $C|t-u|$. Sup-one Lip-one tests thus give $d_{\rm BL}(p(t),p(u))\le C\sqrt{|t-u|}$ on fixed horizon. The time-varying masses are bounded away from zero and their differences are controlled by the constant test. After normalization, subtract a fixed spatial value from Lip-one tests to bound their sup; the same estimate gives $W_1(q(t),q(u))\le C\sqrt{|t-u|}$. Applying the triangle inequality to nearest grid times gives the claimed discrepancy. This is deterministic, with no statistical rate.
+
+\section{Sharp local perturbations in every dimension}
+Fix the Brownian reference and a smooth positive initial density obeying both generic properties (the preceding construction guarantees such densities). Let $\psi$ be a smooth bump in the unit ball of $\mathbb R^d$ with zeroth and first moments zero and $\partial_1^4\psi\not\equiv0$; a second derivative of a suitable bump suffices. Set the symmetric tensor $K_{11}=\partial_{11}\psi$, all other entries zero. In a coordinate ball about $x_0$ define
+\[
+ D_h(x)=h^s K((x-x_0)/h),\quad
+ H_h=I+D_h,\quad f_h=\dd D_h,\quad r_h=\tfrac12\dd\dd D_h .
+\]
+Extend each perturbation smoothly by zero. The uniform bounded-class and ellipticity requirements hold for small $h$. The sup gaps are exactly positive constants times $h^s$, $h^{s-1}$, $h^{s-2}$, respectively. Effective $a_h,b_h$ both vanish, so the candidate forward equation becomes
+\[
+ \partial_tp_h=\tfrac12(I+D_h):D^2p_h,\qquad p_h(0)=\rho.
+\]
+This is equivalently the zero-drift, zero-potential function semigroup with covariance $H_h$ applied to $\rho$; classical forward uniqueness identifies the actual finite-measure marginal of $(f_h,H_h,r_h)$.
+
+We need uniform $C^6$ spatial bounds of $p_h$ for $0\le t\le T$. As in \cite{stability}, the matrix square root of $H_h$ has uniform derivatives through order seven by compact positive spectral bounds and the uniform $C^s$ class. For the zero-drift stochastic flow, first and higher variational equations are linear in the highest derivative with inhomogeneous terms polynomial in lower derivatives and bounded coefficient derivatives. It\^o/BDG estimates, Gronwall and induction in derivative and moment orders give uniform derivative moments through order six over this fixed horizon. The extra bounded derivative justifies the smooth-flow differentiation. Differentiating the expectation of smooth common $\rho$ gives the uniform bound. Positivity and bounded masses also follow from the finite-measure evolution.
+
+Let $P_u$ be ordinary heat semigroup. Duhamel gives, for sup-one Lip-one tests,
+\[
+ \langle p_h(t)-p(t),\phi\rangle=
+ \tfrac12\int_0^t\!\int D_h:D^2p_h(v,x) P_{t-v}\phi(x)\,dx\,dv .
+\]
+Heat preserves both test bounds. For derivatives through order four, $\|D^k P_u\phi\|_\infty\le C_T(1+u^{-(k-1)/2})$ by convolution of a weak first derivative with remaining kernel derivatives. Put $u=t-v$. For $u\le h^2$, subtract $P_u\phi(x_0)$ in the spatial test; support diameter and uniform Hessian yield $Ch^{s+d+1}$. Unlike the conservative example, the source integral need not vanish, but its magnitude is $Ch^{s+d+2}$: integrate the two derivatives of $D_h=h^{s+2}D_x^2\psi_h$ (on the indicated entry) onto the uniform $C^4$ density. Thus the entire short-time contribution is $Ch^{s+d+3}$.
+
+For $u\ge h^2$ integrate the two derivatives of $D_h$ onto the product of the corresponding Hessian of $p_h$ and $P_u\phi$. Zeroth and first moments of $\psi_h$ vanish; subtract the first-order Taylor polynomial of that differentiated product at $x_0$. The uniform $C^6$ density and heat derivative bounds through four yield spatial integral at most $Ch^{s+d+4}(1+u^{-3/2})$. Integrating $u\ge h^2$ costs at most $C_T/h$, hence also $Ch^{s+d+3}$. This proves the uniform BL discrepancy, including its total mass error by the constant test.
+
+For normalized observations $M_h$ is uniformly bounded below, and $|M_h-1|$ is controlled by this BL discrepancy since the reference mass is one. A Lip-one test can be normalized to vanish at $x_0$, so its sup is bounded by torus diameter. Add and subtract $M_h^{-1}\int\phi p$ to see that
+\[
+ \sup_{0\le t\le T}W_1(p_h/M_h,p)\le Ch^{s+d+3}.
+\]
+All coefficient gaps persist; in particular $\inf_c\|r_h-c\|_\infty=\operatorname{osc}(r_h)/2$, a positive fixed multiple of $h^{s-2}$. Taking $h\downarrow0$ contradicts any larger uniform H\"older exponent, also in $d=1$. For deterministic observation-noise lower bounds, the midpoint of the two trajectories is within half their discrepancy of either possible truth; triangle inequality gives at least half the parameter separation for one of them, with the same growth quotient norm. This is not a statistical minimax sample-size claim.
+
+\paragraph{Scope.}
+The source net-growth question is answered for smooth uniformly elliptic compact flat torus models, with exact generic identification also from normalized trajectories alone up to a scalar and sharp conditional stability. The earlier conservative rank and inverse estimates, sectorial elliptic framework, Sard's theorem, KR duality, and unbalanced modeling prior are credited; these standard methods are not claimed as new. We do not identify individual microscopic birth and death rates, a time-dependent model, an arbitrary noncompact system, or coefficients from bare fixed finite snapshots. No statistical sampling rate or numerical reconstruction algorithm is asserted. The frozen proof packets have undergone independent internal adversarial checks; not externally peer-reviewed or Lean-formalized. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{yuli} P. Yu and Q. Li, \emph{On the identifiability of autonomous stochastic differential equations from time marginals}, arXiv:2612.19814v1, Section 5, Eq.~14.
+\bibitem{zlz} Z. Zhang, T. Li and P. Zhou, \emph{Learning stochastic dynamics from snapshots through regularized unbalanced optimal transport}, ICLR 2025, arXiv:2410.00844.
+\bibitem{rank} B. Stone, \emph{Open dense identifiability of compact elliptic diffusions by time-marginal jets at preassigned times}, 29 Dec. 2026, \href{https://github.com/blakestone-x/math/tree/c9193b415a5b558d8e1f3e98f006499e136e4a20/Analysis/Yu-Li-CompactEllipticDiffusion-OpenDense-PreassignedJets-SharpTimeCount-20261229}{immutable repository revision}.
+\bibitem{stability} B. Stone, \emph{Sharp Wasserstein stability for joint drift and diffusion recovery from marginal trajectories}, 30 Dec. 2026, \href{https://github.com/blakestone-x/math/tree/8b58f7b8e5ad1821162b7e8bc40bff178988e291/Analysis/YuLi-CompactEllipticDiffusions-SharpWassersteinTrajectoryStability-20261230}{immutable repository revision}.
+\bibitem{lunardi} A. Lunardi, \emph{Analytic Semigroups and Optimal Regularity in Parabolic Problems}, Birkh\"auser, 1995.
+\bibitem{pazy} A. Pazy, \emph{Semigroups of Linear Operators and Applications to Partial Differential Equations}, Springer, 1983.
+\end{thebibliography}
+\end{document}
