@@ -1,5 +1,22 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 17:38 UTC. Source/scope reservations only, not unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Verify actual main, primary latest versions and rolling90/older work. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 Problem7.3 | Remaining signed-A / positive-B and positive-positive single reflection regimes; unrestricted symmetry | Signed-B exact published; remaining charts running |
+| Group/ring theory | Olshanskii 2606.04577v3 Q5 | Effective-action product bounds, ring splitting and sharpness; faithful-simple coefficient | Group Q5 resolved in published audited scope; ring/faithful-simple in review |
+| Universal algebra | Bahturin–Olshanskii 2603.09655 Problem8; Xue–Yang–Yao 2612.13383v1 | Finite group-term algebra extension of recent free-spectrum machinery | Source-mapped proof in review |
+| Algebra/topology | Entova-Aizenbud–Serganova 2612.46171v1, Higashitani–Ueyama 2610.05311v1 | Periplectic closure parity; surface point-hypergraph deletion criterion | Published audited scopes |
+| Coding theory | Qiu–Zhu–Sun–Li 2612.46678v1 and Con–Guo–Li–Zhang ICALP2025 | Shift-quotient Hamming transfer and field-size obstruction | Published audited, exact nonbinary lengths open |
+| Lie algebras | Arzhantsev–Gaifullin–Lopatkin 2408.05627v2 | Mixed pairs/common direction plus disjoint type-II support | Published audited, arbitrary mixed case open |
+
+Current actual main bd42f5938f415a7a805d051e4f672963fb6102c3. Recheck source IDs and exact changed paths. STOP duplicates Ferudun 2610.06944 s>2 recent Omega, Laschos multiple reversals latest v4, Lupini Q11.1, Trung existing lane, Chen–Kudler-Flam canonical. 
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 17:06 UTC. Source/scope reservations only, no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, primary versions, rolling 90-day and older work; reservations expire after two hours.
 
 | Area | Source | Scope | Status |
