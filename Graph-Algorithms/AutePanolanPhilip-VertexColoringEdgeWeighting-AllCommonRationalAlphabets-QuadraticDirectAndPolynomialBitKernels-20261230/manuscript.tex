@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Quadratic direct kernels for vertex-coloring edge-weighting over arbitrary common alphabets}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a graph with a vertex cover of size $k$, we give a direct equivalent graph with at most $6k^2+2k$ vertices for the problem of assigning edge weights from any common finite rational alphabet so that adjacent incident-weight sums differ. For one-sign alphabets the bound is $4k^2+2k$. This improves the cubic and indirect polynomial kernels for the two-weight cases of Aute, Panolan and Philip. A polynomial bit kernel also holds when the rational alphabet itself is part of the input, by bounded-degree polynomial grid truncation and Frank--Tardos number compression.
+\end{abstract}
+
+\section{Introduction}
+Let $G$ be a finite simple graph and $W$ a finite nonempty set of rational numbers. An edge weighting $w:E(G)\to W$ is proper if its induced vertex colors
+\[
+ c_w(v)=\sum_{e\ni v}w(e)
+\]
+satisfy $c_w(u)\ne c_w(v)$ on every $uv\in E(G)$. All edges have the same permitted alphabet; we do not consider edge-specific lists or preassigned edges.
+
+Aute, Panolan and Philip investigated the cases $W=\{0,1\}$ and $\{1,2\}$ in \cite{APP1}. Their companion preprint \cite{APP2} establishes a cubic-vertex kernel for the first case (Theorem 3.3), and a polynomial compression followed by a many-one reduction back to the original problem for the second (Theorem 4.3 and Corollary 4.4). Their marking procedure is the starting point here. The key difference is that after retaining the common low-degree core, we need not retain the colors of the remaining cover vertices. Replacing their residual neighbors by private leaves lets us freely choose new large or small colors. This gives quadratic direct kernels for both cases, and in fact for every finite rational alphabet.
+
+\begin{theorem}\label{thm:graph}
+Given a graph $G$ and a vertex cover $S$ of size $k\ge1$, an equivalent instance for proper $W$-edge-weighting can be constructed in polynomial time with the same alphabet, a cover of size at most $k$, and at most $6k^2+2k$ vertices. If $W\subseteq[0,\infty)$ or $W\subseteq(-\infty,0]$, the bound improves to $4k^2+2k$.
+\end{theorem}
+For fixed $W$, this gives a polynomial kernel with $O(k^3\log(k+2))$ graph-encoding bits, since the supplied cover remains a cover. If a cover is not supplied, the endpoints of a maximal matching can be used, losing at most a factor two in $k$.
+
+\begin{theorem}\label{thm:bit}
+If the finite rational alphabet $W$ is part of the binary input, there is a polynomial bit kernel parameterized by vertex-cover number alone. It has $O(k^2)$ vertices, $O(k^2)$ integer alphabet values, and $O(k^8)$ total encoding bits. A proper weighting of the reduced instance can be lifted in polynomial time.
+\end{theorem}
+In Theorem~\ref{thm:bit}, the output alphabet may change. In contrast, the graph reduction of Theorem~\ref{thm:graph} retains the original alphabet exactly.
+
+\section{A quadratic graph kernel}
+We may assume $k\ge1$, since an edgeless graph is trivially properly weightable. A singleton alphabet $W=\{a\}$ is also immediate: if $a=0$, the graph must be edgeless; otherwise the condition is precisely that adjacent degrees differ. In those cases return a fixed yes/no instance (an isolated vertex or $K_2$, respectively). Define
+\[
+ \alpha=\min W,\quad \beta=\max W,\quad \delta=\beta-\alpha>0.
+\]
+Write $I=V(G)\setminus S$, an independent set, and let
+\[
+ R=\begin{cases}2k+1,&\alpha\ge0\text{ or }\beta\le0,\\
+ 3k+1,&\alpha<0<\beta.
+ \end{cases}
+\]
+
+\paragraph{Marking and replacement.}
+Initially no cover vertex is marked and $U=\varnothing$. As long as some unmarked $v\in S$ has fewer than $R$ neighbors in $I\setminus U$, mark $v$ low and add all its remaining unmarked neighbors to $U$. This is the marking mechanism of \cite{APP2}, with a different threshold. At most $k$ marking steps occur, each adding at most $R-1$ vertices, so $|U|\le k(R-1)$. Denote the unmarked cover vertices by $H$ (high) and the remaining independent vertices by $J=I\setminus U$. No low vertex has a neighbor in $J$, and each high vertex has at least $R$ neighbors in $J$.
+
+Let $G_0=G[S\cup U]$ be the common core. Construct $G'$ from this induced graph by adjoining $R$ distinct private pendant vertices to each high cover vertex. The same $S$ is a cover. The vertex count is
+\[
+ |V(G')|\le k+k(R-1)+kR=2kR.
+\]
+
+\begin{lemma}\label{lem:choice}
+Fix any weighting on $G_0$. For each high vertex $v$ and each target graph $G$ or $G'$, one can choose $k+1$ distinct attainable totals at $v$, all outside
+\[
+ [a_0,b_0]=[k\min(0,\alpha),\ k\max(0,\beta)].
+\]
+Only weights on the edges outside $G_0$ need be chosen, and only $\alpha,\beta$ are needed there.
+\end{lemma}
+\begin{proof}
+Write $b$ for the known core sum at $v$, and $m\ge R$ for its number of remaining incident edges in the target graph.
+
+If $\alpha\ge0$, then $b\ge0$ and $\beta>0$. Choose $j$ edges of weight $\alpha$ and the others of weight $\beta$, where $0\le j\le k$. The $k+1$ totals $b+m\beta-j\delta$ are distinct and each is at least $(m-k)\beta>k\beta=b_0$.
+
+If $\beta\le0$, then $b\le0$ and $\alpha<0$. Starting all edges at $\alpha$, increase any $j$ to $\beta$; the totals $b+m\alpha+j\delta$ are at most $(m-k)\alpha<k\alpha=a_0$.
+
+Finally suppose $\alpha<0<\beta$. Consider both families
+\[
+ \{b+m\alpha+j\delta:0\le j\le k\},\qquad
+ \{b+m\beta-j\delta:0\le j\le k\}.
+\]
+The minimum of the upper family minus the maximum of the lower family is $(m-2k)\delta$, strictly greater than $k\delta=b_0-a_0$. Thus either the lower family lies entirely strictly below $a_0$, or its maximum is at least $a_0$ and the upper family lies entirely strictly above $b_0$. Each family consists of $k+1$ attainable distinct totals.
+\end{proof}
+
+\paragraph{Equivalence.}
+Suppose either $G$ or $G'$ has a proper weighting. Restrict it to $G_0$ and preserve that restriction in the other graph. Every low cover vertex and every vertex of $U$ keeps its full incident sum. Every independent vertex in either graph has degree at most $k$, so its color lies in $[a_0,b_0]$.
+
+Process high cover vertices greedily. For each, choose a total from Lemma~\ref{lem:choice} avoiding colors of adjacent low cover vertices and previously processed high cover vertices. At most $k-1$ colors are forbidden. The choices for different high vertices concern disjoint edge sets, even when two high vertices share a remaining independent neighbor. Realize each chosen total by the indicated number of edges at $\alpha$ or $\beta$.
+
+Every edge within $S$ is now proper: low-low edges were unchanged, and each high checked all previously fixed neighbors. Every high-independent edge is proper because the high color is outside $[a_0,b_0]$. Low-independent edges are all in $G_0$ with unchanged endpoint sums, and there are no independent-independent edges. This constructs a proper weighting in the target graph. The argument works in both directions, proving Theorem~\ref{thm:graph}. It uses no bounded-color or bounded-large-weight normal form.
+
+The transformation only depends on the signs of the alphabet extrema and the input graph. Constructing a witness from one in the other graph requires rational additions and comparisons of polynomial bit complexity.
+
+\section{Compression of an input alphabet}
+Apply the preceding graph reduction, keeping the input alphabet. Call the resulting graph $F$, and let $\Delta$ be its maximum degree. With $O(k^2)$ vertices and the same cover, it has $O(k^3)$ edges and $\Delta=O(k^2)$. If $F$ has a $K_2$ component, no alphabet allows proper weighting there; return a fixed no-instance. If $F$ is edgeless, return a fixed yes-instance. Remaining instances satisfy $\Delta\ge2$.
+
+\paragraph{Restricting the number of values.}
+For each edge $e$ introduce a variable $X_e$ and consider the polynomial over $\mathbb{Q}$
+\[
+ P(X)=\prod_{uv\in E(F)}
+ \left(\sum_{e\ni u}X_e-\sum_{e\ni v}X_e\right).
+\]
+It is nonzero, since each linear factor is nonzero unless its edge is a $K_2$ component. Each $X_e$ appears in at most $d_F(u)+d_F(v)-2\le D:=2\Delta-2$ factors, where $u,v$ are its endpoints: it cancels in the factor for $uv$. Hence its individual degree is at most $D$.
+
+A nonzero polynomial over a field of individual degrees at most $D$ cannot vanish everywhere on a Cartesian grid whose coordinate sets each have at least $D+1$ distinct values. For completeness, induct on the number of variables, choosing a nonzero coefficient polynomial in the first variables, specializing it nonzero by induction, then using the univariate root bound.
+
+Proper weightings are exactly the points at which $P$ is nonzero. If $|W|>D+1$, replace it by any subset of $D+1$ distinct values, keeping an equivalent instance by the grid lemma. If $|W|\le D+1$, retain it unchanged. No expansion of $P$ is necessary. In either case $r=|W'|=O(k^2)$.
+
+\paragraph{Restricting bit lengths.}
+Write the retained rational weights as a vector $a\in\mathbb{Q}^r$. Every assignment of symbols from $[r]$ to edges induces, on each edge $uv$, an adjacent-color difference $a\cdot b$ for some $b\in\mathbb{Z}^r$ of $\ell_1$ norm at most $d_F(u)+d_F(v)-2\le D$: take the difference of the incident symbol-count vectors, canceling the common edge. Use the Frank--Tardos theorem \cite{FT,EKMR}, with $N=\max(D,2)+1$. In polynomial time it returns $\bar a\in\mathbb{Z}^r$ satisfying
+\[
+ \|\bar a\|_\infty\le 2^{4r^3}N^{r(r+2)},\qquad
+ \operatorname{sign}(a\cdot b)=\operatorname{sign}(\bar a\cdot b)
+ \quad(\|b\|_1\le N-1).
+\]
+The coordinates remain distinct, by applying the sign identity to $b=e_i-e_j$. Every assignment of symbols is proper with respect to the old alphabet exactly when it is proper with respect to the new one. Replace the alphabet by $\{\bar a_i:1\le i\le r\}$. This compression preserves proper patterns exactly.
+
+Each integer has $O(r^3+r^2\log N)=O(k^6+k^4\log(k+2))$ bits; for $r=O(k^2)$ integers the total is $O(k^8)$. Graph bits are $O(k^3\log(k+2))$. All steps are polynomial in the full binary input. A witness lifts by the symbol correspondence, then by the constructive graph-kernel extension. This proves Theorem~\ref{thm:bit}.
+
+\paragraph{Scope.} The direct quadratic vertex reduction improves the fixed-alphabet kernel results of \cite{APP2}; the variable-alphabet kernel additionally uses classical polynomial grid nonvanishing and Frank--Tardos compression. The prior paper also proves treedepth hardness for the two fixed alphabets. We make no new claim about that parameter or the preweighted variants.
+
+\begin{thebibliography}{9}
+\bibitem{APP1} S. Aute, F. Panolan, G. Philip, The Parameterized Complexity of Vertex-Coloring Edge-Weighting, FSTTCS 2026, LIPIcs 400, 7:1--7:22. \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2026.7}{DOI}.
+\bibitem{APP2} S. Aute, F. Panolan, G. Philip, Vertex-Coloring Edge-Weighting: Kernelization and Generalization, \href{https://arxiv.org/abs/2609.27719v1}{arXiv:2609.27719v1}. Sections 3--4.
+\bibitem{FT} A. Frank, \'{E}. Tardos, An application of simultaneous Diophantine approximation in combinatorial optimization, Combinatorica 7 (1987), 49--65. \href{https://doi.org/10.1007/BF02579200}{DOI}.
+\bibitem{EKMR} M. Etscheid, S. Kratsch, M. Mnich, H. R\"oglin, Polynomial kernels for weighted problems, Journal of Computer and System Sciences 84 (2017), 1--10. \href{https://arxiv.org/abs/1507.03439}{arXiv:1507.03439}.
+\end{thebibliography}
+\end{document}

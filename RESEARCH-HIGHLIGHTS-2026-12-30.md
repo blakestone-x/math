@@ -389,4 +389,6 @@
 | Statistics | [Sharp grouped Gaussian identifiability](Probability/GaussianMixture-GroupedReplicates-ExactAffineMeanCovariance-IdentifiabilityThreshold-20261230/README.md): exact affine mean/covariance rank criterion; full covariance needs d+1 replicates for unrestricted mean, d for proper affine mean. |
 | Number theory | [Three distinct powers of Lucas numbers](Number-Theory/IbrahimovMahmudov-LucasThreeDistinctPowers-AllNonnegativeExponents-FullClassification-20261230/README.md): resolves the remaining minimum-positive-exponent question and extends to zero exponent; full nonnegative classification, prior binary base credited. |
 
+| Algorithms | [All common rational edge-weight alphabets](Graph-Algorithms/AutePanolanPhilip-VertexColoringEdgeWeighting-AllCommonRationalAlphabets-QuadraticDirectAndPolynomialBitKernels-20261230/README.md): quadratic direct vertex-cover kernels, including mixed signs, and polynomial bit kernel when the common rational alphabet is part of the input. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
