@@ -1,0 +1,7 @@
+# Verification record
+
+Two frozen mathematical arguments (main theorem, 19,417 bytes; strong-spacing prefactor, 9,848 bytes) were independently reconstructed by the coordinating reviewer and the literature/audit worker. Both returned hard mathematical passes. They checked the sampled centered-bridge Gaussian representation, Jensen centroid-tail domination, the exact harmonic-midpoint Hellinger identity, the local Gaussian transition under the Gibbs tilt, unequal-count Fourier swap invariance, common-loop convergence, and the relative prefactor through the Fourier local limit and conditional high-mode sphere estimates.
+
+The primary source's Eq. (1), exact same-bead rescaling, approximate spring Gaussian law, and its concluding unequal-count direction were checked. The actual Peng et al. 2014 paper preserves the same number of kinetic quasi-particles across replicas and changes only the potential contraction. Classical incomplete-beta acceptance is not claimed new. The focused exact current and historical search found no matching general-potential relative prefactor or uniform unequal-count continuum result. Priority is provisional, not externally certified.
+
+The integrated manuscript compiled twice without warnings or overfull/underfull boxes in the second-pass log, and all seven rendered pages were visually inspected. No external peer review, Lean formalization, empirical testing, or implementation work is claimed.

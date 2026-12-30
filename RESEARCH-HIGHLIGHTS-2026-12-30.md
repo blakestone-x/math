@@ -68,5 +68,6 @@
 | Geometry | [Hausdorff dimensions of compact hyperspaces](Geometry/LutzLutzMayordomo-HyperspaceHausdorffDimensions-AnalyticLowerBound-CompactCounterexample-20261230/README.md): analytic-set doubling-precision Hausdorff lower bound and a full-box perfect real compact counterexample to lower-box equality. |
 | Formal mathematics | [Weiss indexed metric obstruction](Number-Theory/Weiss-FiniteNearestNeighborDistances-PoissonianPairCorrelation-Obstruction-20261230/Lean/ExactIndexedMetricObstruction/README.md): actual nearest-distance type count divergence from continuous pair-correlation convergence and quantitative jump bound. |
 | Algebra and number theory | [Walnut coupled central lattices](Algebra/PrakashShah-WalnutProducts-ExactParityCriterion-RInfinity-20261230/CoupledCentralLattices/README.md): exact R∞ criterion by rational field factors of a totally real diagonal algebra, effective for algebraic lattice bases. |
+| Mathematical physics | [Path-integral replica exchange](Mathematical-Physics/MohrSharmaRossi-ReplicaExchange-ExactBeadAcceptancePhase-UnequalDiscretizations-20261230/README.md): exact bead-number acceptance phase and relative decay prefactor, plus uniform positive acceptance and continuum limit with unequal bead counts. |
 
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
