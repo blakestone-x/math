@@ -1,0 +1,7 @@
+# Scope and verification
+
+Exact frozen proof: KP-OsculatingEllipsoids-HyperoctahedralPolynomialSupport-ExactMinimumDegreeAllDimensions-20261230 (8051 bytes). The dimension threshold is prior He WRS-P004630-v1 (December 10, 2026), including degree-twelve support functions for all n≥3 and planar affirmative proof. Actual prior scope read by independent prior reviewer. The LTS cdev9 Dec8 PR225775 formal proof uses dimension seven; exact body checked by the prior lane. The original MO219837 and Petrunin June23 answer was directly read. None of these earlier results gives the exact least degree of an arbitrary invariant polynomial support function.
+
+Independent root and prior reconstructions of the exact 8051-byte proof passed. Exact rational margin independently recomputed: 802/29403 − 3137/1000000 = 709762789/29403000000 > 0. Mathematical checks: uniqueness and symmetry of the John ellipsoid; invariant polynomial averaging and least-degree convention; exact support-jet osculating matrix and Schur determinant; arbitrary-amplitude log upper bound; complete stationary-minimum analysis on the n=3 squared simplex; exact L_n table and n=4 endpoint obstruction; all n explicit support Hessians, linear margins and finite rational epsilon. The positive constructions use the known descriptor mechanism; sharp lower degree is the principal new result. No minimal-degree assertion without full hyperoctahedral symmetry.
+
+PDF built twice with pdflatex and visually inspected.

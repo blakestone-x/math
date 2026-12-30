@@ -295,4 +295,7 @@
 
 | Algorithms | [Path set packing by feedback-edge number](Graph-Algorithms/AravindSaxena-PathSetPacking-FeedbackEdgeNumber-RandomizedFPT-DeterministicApproximationScheme-20261230/README.md): one-sided randomized exact FPT, deterministic FPT approximation scheme, and deterministic exact FPT for feedback-edge number plus solution size. |
 
+| Probability | [Joint averaging and freezing fluctuations](Probability/CruzSuarez-AveragingFreezingSwitchingReinforcement-CompleteJointFluctuationScales-20261230/README.md): dual contraction thresholds and exact joint environmental/intrinsic fluctuations across slow, critical and fast phases; eventual frozen-environment offset. |
+| Convex geometry | [Sharp minimum cubically symmetric support-polynomial degree](Geometry/KP-OsculatingEllipsoids-ExactMinimumPolynomialDegree-HyperoctahedralSymmetry-20261230/README.md): exact degrees 8 in dimension three, 6 in dimension four and 4 in every higher dimension, ruling out all lower degrees at arbitrary amplitude. He’s prior dimension threshold credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
