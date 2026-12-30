@@ -1,0 +1,24 @@
+import BFSMatch
+#print axioms BFSMatch.row_inj
+#print axioms BFSMatch.col_inj
+#print axioms BFSMatch.mem_fiber
+#print axioms BFSMatch.internal_level_strict
+#print axioms BFSMatch.internal_bound
+#print axioms BFSMatch.complete_bound
+#print axioms BFSMatch.triple_from_card
+#print axioms BFSMatch.upper_bound
+#print axioms BFSMatch.offdiag_bound
+#print axioms BFSMatch.sum_fiber_card
+#print axioms BFSMatch.diagonal_nonempty
+#print axioms BFSMatch.large_match_consistent
+#print axioms BFSMatch.index_card
+#print axioms BFSMatch.consistent_large_match
+#print axioms BFSMatch.pattern_iff
+#print axioms BFSMatch.vertex_before_pair
+#print axioms BFSMatch.vertex_ne_pair
+#print axioms BFSMatch.first_test_exact
+#print axioms BFSMatch.second_test_exact
+#print axioms BFSMatch.mc_consistent_forward
+#print axioms BFSMatch.mc_consistent_backward
+#print axioms BFSMatch.mc_pattern_equiv
+#print axioms BFSMatch.mc_larger_matching_iff
