@@ -1,0 +1,23 @@
+import Prediction
+
+#print axioms FiniteCongruencePrediction.score_eq_sum
+#print axioms FiniteCongruencePrediction.score_le_fiber
+#print axioms FiniteCongruencePrediction.score_le_best
+#print axioms FiniteCongruencePrediction.best_le_fiber
+#print axioms FiniteCongruencePrediction.fiber_sum
+#print axioms FiniteCongruencePrediction.correct_eq_sum
+#print axioms FiniteCongruencePrediction.correct_le_best
+#print axioms FiniteCongruencePrediction.best_attained
+#print axioms FiniteCongruencePrediction.correct_le_card
+#print axioms FiniteCongruencePrediction.bestTotal_le_card
+#print axioms FiniteCongruencePrediction.correct_full_iff
+#print axioms FiniteCongruencePrediction.best_full_iff_factors
+#print axioms FiniteCongruencePrediction.best_error_positive
+#print axioms FiniteCongruencePrediction.coarse_best_le
+#print axioms FiniteCongruencePrediction.jointCorrect_eq_sum
+#print axioms FiniteCongruencePrediction.joint_correct_bound
+#print axioms FiniteCongruencePrediction.joint_total_count
+#print axioms FiniteCongruencePrediction.joint_error_bound
+#print axioms FiniteCongruencePrediction.joint_fine_attained
+#print axioms FiniteCongruencePrediction.joint_normalized_error_bound
+#print axioms FiniteCongruencePrediction.nonfactor_uniform_error
