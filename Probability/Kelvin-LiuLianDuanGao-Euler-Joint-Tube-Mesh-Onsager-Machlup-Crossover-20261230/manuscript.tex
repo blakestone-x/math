@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{An exact joint tube--mesh crossover for the Euler Onsager--Machlup functional}
+\author{Kelvin Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the continuous Brownian interpolation of the Euler approximation of an additive-noise diffusion, shrinking the tube before refining the mesh removes the divergence term of the classical Onsager--Machlup action. We compute the joint limit when the ratio of the time step to the squared tube radius tends to a positive constant. The divergence is replaced by contraction against a matrix which is the normalized stationary increment covariance of the Brownian ground-state process in the tube cross-section. This matrix is strictly decreasing in the Loewner order from the identity to zero. For a cube the coefficient is scalar, independent of dimension, and given by an explicit rapidly convergent spectral series. We also prove the actual joint coarse- and fine-mesh endpoints, the latter for a bounded connected \(C^3\) domain or cube, with no extra rate condition.
+\end{abstract}
+\section{Setting and result}
+Consider the additive Brownian diffusion with drift \(V\), and its continuous Euler interpolation
+\[
+ X^n_t=x+B_t+\int_0^t V(X^n_{\eta_n(u)})\,du,\qquad
+ h_n=1/n,\quad \eta_n(t)=h_n\lfloor t/h_n\rfloor .
+\]
+Here \(V\in C_b^2(\mathbb R^d;\mathbb R^d)\), \(B\) is standard \(d\)-dimensional Brownian motion, and \(\phi\in C^2([0,1];\mathbb R^d)\) satisfies \(\phi(0)=x\).
+The fixed-mesh small-tube calculation of Liu, Lian, Duan and Gao \cite{Liu} gives the action
+\(\int_0^1|\dot\phi(t)-V(\phi(\eta_n(t)))|^2\,dt\);
+their subsequent variational limit omits divergence. The classical continuous-diffusion action instead contains \(\int\mathrm{div}\,V(\phi(t))\,dt\). The result below addresses a different limit, with the tube radius and mesh vanishing simultaneously.
+
+Let \(D\subset\mathbb R^d\) be bounded, connected and open, contain \(0\), and admit the usual Dirichlet heat kernel with compact spectrum and a strictly positive simple ground state (in particular, a bounded connected Lipschitz domain, including the cube \((-1,1)^d\)). Write \(g>0\) for the normalized first Dirichlet eigenfunction of \(-\Delta/2\) on \(D\), with eigenvalue \(\lambda_0\), and \(p_t^D\) for the killed heat kernel. The ground-state transform is the Markov process \(Q\) with transition kernel
+\[
+ P_t^Q(y,dz)=e^{\lambda_0t}p_t^D(y,z)\frac{g(z)}{g(y)}\,dz .
+\]
+Its invariant reversible law is \(\pi(dy)=g(y)^2\,dy\). The ground-state or taboo process is classical; see \cite{GT}. Define
+\[
+ C_D(s)=\frac1s\E_\pi[(Q_s-Q_0)(Q_s-Q_0)^\top],\qquad s>0 .
+\]
+\begin{theorem}
+Let \(\epsilon_n\to0\) and \(s_n=h_n/\epsilon_n^2\to s\in(0,\infty]\). Then
+\[
+\lim_{n\to\infty}
+\frac{\Pp(X_t^n-\phi(t)\in\epsilon_nD\ \forall t\in[0,1])}
+{\Pp(B_t\in\epsilon_nD\ \forall t\in[0,1])}
+=\exp\left\{-\frac12\int_0^1
+ \big[|\dot\phi-V(\phi)|^2+
+ \tr(C_D(s)DV(\phi))\big]dt\right\},
+\]
+where \(C_D(\infty)=0\).
+For \(0<s<\infty\), \(0\prec C_D(s)\prec I\), with strict Loewner decrease in \(s\), and
+\[
+ C_D(0+)=I,\qquad
+ \lim_{s\to\infty}sC_D(s)=2\Cov_\pi(Q_0).
+\]
+If the domain is bounded connected \(C^3\), or the cube, the same probability limit holds for every joint sequence \(s_n\to0\) with \(C_D(0)=I\).
+\end{theorem}
+
+\section{Reduction of the likelihood}
+Put \(Y=\phi+B\) and
+\[
+ u_n(t)=V(\phi(\eta_n(t))+B_{\eta_n(t)})-\dot\phi(t),\qquad
+ R_n=\exp\left(\int_0^1u_n\cdot dB-\frac12\int_0^1|u_n|^2dt\right).
+\]
+The drift \(u_n\) is bounded and adapted. Novikov's condition and Girsanov's theorem imply that \(Y\) under the tilted law \(R_n\,d\Pp\) solves exactly the Euler equation driven by a Brownian motion under that law. Uniqueness follows successively on each mesh cell. Thus the probability ratio in the theorem is \(\E[R_n\mid A_n]\), where \(A_n\) is survival of \(B\) in \(\epsilon_nD\) until time one.
+
+Write \(a_n(t)=V(\phi(\eta_n(t)))-\dot\phi(t)\), \(A_k=DV(\phi(kh_n))\), and \(Z_k=B_{kh_n}/\epsilon_n\). On \(A_n\), boundedness of \(D\) gives \(\sup_t|B_t|=O(\epsilon_n)\). Integration by parts, using a bound on the total variation and supremum of the deterministic \(a_n\) uniformly in \(n\), gives \(\int a_n\cdot dB=O(\epsilon_n)\). The Taylor remainder in \(u_n-a_n-A_k B_{kh_n}\) is constant on a mesh cell and \(O(\epsilon_n^2)\). Its stochastic integral is the sum of the remainders times the Brownian increments, with absolute value \(O(n\epsilon_n^3)\) on \(A_n\). The time integral of \(|u_n|^2\) differs from \(\int_0^1|\dot\phi-V(\phi)|^2dt\) by \(O(\epsilon_n+h_n)\). Uniformly on \(A_n\),
+\begin{equation}\label{eq:log}
+ \log R_n=-\frac12\int_0^1|\dot\phi-V(\phi)|^2dt
+ +\epsilon_n^2\sum_{k=0}^{n-1}(A_k Z_k)\cdot(Z_{k+1}-Z_k)
+ +O(\epsilon_n+h_n+n\epsilon_n^3).
+\end{equation}
+Since \(n\epsilon_n^2=1/s_n\) and \(n\epsilon_n^3=\epsilon_n/s_n\), the error vanishes. For \(s=\infty\), the whole sum is bounded by \(O(1/s_n)\), proving the coarse endpoint. We treat \(0<s<\infty\) next.
+
+\section{Conditional edge law of large numbers}
+By Brownian scaling, under the conditioning \(A_n\) the variables \(Z_k\) are Brownian samples at times \(ks_n\) in \(D\), started at \(0\) and conditioned to survive until \(T_n=ns_n=\epsilon_n^{-2}\). Telescoping the Doob transform shows that this finite-horizon conditional law is the law of \(Q\) started at \(0\), tilted by \(W(Q_{T_n})=1/g(Q_{T_n})\) and normalized by \(\E_0^Q W(Q_{T_n})\).
+
+Fix indices \(i,j\), and let
+\[
+ f(y,z)=y_i(z_j-y_j),\qquad m(v)=\E_\pi f(Q_0,Q_v).
+\]
+For bounded deterministic weights \(a_{n,k}\), we claim that under the finite-horizon conditioned law,
+\begin{equation}\label{eq:lln}
+ \frac1n\sum_{k=0}^{n-1}a_{n,k}
+ \big[f(Z_k,Z_{k+1})-m(s_n)\big]\longrightarrow0
+ \quad\text{in probability}.
+\end{equation}
+Indeed, first consider stationary \(Q\). The eigenbasis of the killed semigroup gives a spectral gap \(\lambda_1-\lambda_0>0\) for \(Q\), with \(L^2(\pi)\) contraction \(e^{-(\lambda_1-\lambda_0)t}\) on centered functions. The covariance of two centered edge observables at index separation \(\ell\ge1\) is bounded by
+\[
+ C e^{-(\lambda_1-\lambda_0)(\ell-1)s_n}.
+\]
+To see this, condition the earlier observable on its final state and the later one on its initial state, apply the Markov property over the gap and then the \(L^2\) contraction. Both conditional expectations have bounded \(L^2\) norm. Since \(s_n\) is bounded below, summing covariances gives variance \(O(1/n)\) for the weighted average.
+
+For the initial state \(0\), discard the first edge, whose contribution is \(O(1/n)\). The density \(r_t\) of \(Q_t\) started at \(0\), relative to \(\pi\), satisfies
+\[
+ \|r_t\|_{L^2(\pi)}^2=\frac{e^{2\lambda_0t}}{g(0)^2}p_{2t}^D(0,0).
+\]
+This is bounded for \(t=s_n\) in a compact positive interval, by the free heat kernel bound. Cauchy--Schwarz transfers the stationary vanishing probabilities to the process started at \(0\). Finally,
+\(\|r_{T_n}\|_2\le \|r_{s_n}\|_2\) by semigroup contraction, and \(W\in L^2(\pi)\) because \(\int W^2\,d\pi=|D|\). Thus
+\[
+ \E_0^Q[W(Q_{T_n})\mathbf1_{\{W(Q_{T_n})>K\}}]
+ \le C\|W\mathbf1_{\{W>K\}}\|_{L^2(\pi)}\to0
+\]
+uniformly in large \(n\). Also \(\E_0^Q W(Q_{T_n})\to\pi(W)>0\) by the spectral gap and Cauchy--Schwarz. Truncating the terminal weight transfers convergence in probability to the conditioned law and proves \eqref{eq:lln}.
+
+Reversibility of \(Q\) implies
+\[
+ m_{ij}(v)=-\tfrac12\E_\pi[(Q_{v,i}-Q_{0,i})(Q_{v,j}-Q_{0,j})].
+\]
+These expectations are continuous in \(v>0\) by strong continuity of the \(L^2\) semigroup. Apply \eqref{eq:lln} with the entries of \(A_k\), and note \(\epsilon_n^2=1/(ns_n)\). Riemann sums yield convergence of the sum in \eqref{eq:log} to
+\[
+ -\tfrac12\int_0^1\tr(C_D(s)DV(\phi(t)))\,dt .
+\]
+All log likelihoods in \eqref{eq:log} are uniformly bounded on \(A_n\), since \(n\epsilon_n^2\) is bounded. Hence convergence in probability of the exponent to a constant gives convergence in expectation of \(R_n\) under the conditioned laws. This proves the probability limit.
+
+\section{Spectrum and endpoints of the coefficient}
+Let \(g_j\) be a real orthonormal Dirichlet eigenbasis, with eigenvalues \(\lambda_j\) in increasing order and \(g_0=g\). For \(j\ge1\) put \(v_j=\int_D y\,g(y)g_j(y)\,dy\). Expanding the coordinate functions in the \(Q\) basis \(g_j/g\) gives
+\begin{equation}\label{eq:series}
+ C_D(s)=\frac2s\sum_{j\ge1}(1-e^{-(\lambda_j-\lambda_0)s})\,v_jv_j^\top.
+\end{equation}
+The matrix series is absolutely convergent by Parseval and boundedness of \(D\). For any vector \(a\ne0\), at least one coefficient \(a^\top v_j\) is nonzero because \(a\cdot y\) is nonconstant on the open domain \(D\). The function \((1-e^{-rs})/s\) decreases strictly for \(r>0\). This proves positivity and strict Loewner decrease.
+
+The ground-state energy identity is
+\[
+ \sum_{j\ge1}(\lambda_j-\lambda_0)(a^\top v_j)^2
+ =\tfrac12\int_D g^2|\nabla(a\cdot y)|^2\,dy
+ =\tfrac12|a|^2 .
+\]
+Indeed \((a\cdot y)g\in H_0^1(D)\); expanding its Dirichlet energy and testing the weak ground-state equation with \((a\cdot y)^2g\) proves the identity. Thus \eqref{eq:series} tends to \(I\) as \(s\downarrow0\), by dominated convergence, and the inequality \(C_D(s)\prec I\) is strict. At infinity Parseval gives \(sC_D(s)\to2\Cov_\pi(Q_0)\). For any symmetry of \(D\) given by an orthogonal transformation, the coefficient commutes with that transformation. In particular it is scalar on centered balls and cubes.
+
+\begin{corollary}
+For \(D=(-1,1)^d\), \(C_D(s)=c(s)I\) with
+\[
+ c(s)=\frac2s\sum_{m=1}^\infty b_m^2(1-e^{-\kappa_m s}),\qquad
+ b_m=\frac{(-1)^{m-1}2m}{\pi^2(m^2-\tfrac14)^2},\qquad
+ \kappa_m=\frac{\pi^2}{2}(m^2-\tfrac14).
+\]
+Moreover
+\[
+ c(s)=1-\frac{\pi^2}{4}s+O(s^{3/2})\quad(s\downarrow0),\qquad
+ c(s)=\frac{2/3-4/\pi^2}{s}+O(e^{-3\pi^2s/8}/s)\quad(s\to\infty).
+\]
+\end{corollary}
+\begin{proof}
+The killed kernel and ground state factor across the interval coordinates, making stationary \(Q\) a product. On \((-1,1)\), \(g(y)=\cos(\pi y/2)\) has \(L^2\) norm one; the only nonzero coefficients of \(y g(y)\) at excited eigenfunctions occur at \(\sin(m\pi y)\). Elementary integration gives
+\(\int_{-1}^1 y\cos(\pi y/2)\sin(m\pi y)dy=b_m\), with gap \(\kappa_m\). This gives the displayed series. The variance of the stationary coordinate is \(1/3-2/\pi^2\); the smallest contributing gap is \(3\pi^2/8\), giving the large-\(s\) estimate. Since \(yg\) belongs to the operator domain on the interval,
+\[
+ \sum_m\kappa_m^2 b_m^2
+ =\|(-\Delta/2-\lambda_0)(yg)\|_2^2
+ =\int_{-1}^1|g'(y)|^2dy=\pi^2/4 .
+\]
+Expand \(1-e^{-z}\) to second order and use \(b_m^2=O(m^{-6})\), \(\kappa_m=O(m^2)\). The scaled cubic remainder for \(m\le s^{-1/2}\) is \(O(s^2\sum_{m\le s^{-1/2}}1)=O(s^{3/2})\). For \(m>s^{-1/2}\), the remainder is bounded by \(C(\kappa_m s)^2\), and hence contributes \(O(s\sum_{m>s^{-1/2}}m^{-2})=O(s^{3/2})\). This proves the small-\(s\) estimate.
+\end{proof}
+
+\section{The actual fine-mesh endpoint}
+For this section assume that \(D\) is a bounded connected \(C^3\) domain containing \(0\), or the cube. We show the same probability limit for \(s_n\to0\), with \(C_D(0)=I\), without a further rate condition.
+
+\subsection{Control of the ground-state drift}
+The ground-state process has generator \(L=\tfrac12\Delta+b\cdot\nabla\), where \(b=\nabla g/g\). The finite-horizon law of \(Q\) started at \(0\) has density \(e^{\lambda_0 T}g(B_T)/g(0)\) on the Brownian survival event. Consequently it remains in the interior through any finite horizon and solves \(dQ_u=dW_u^Q+b(Q_u)\,du\), with local It\^o calculus valid. In particular,
+\[
+ \|b\|_{L^2(\pi)}^2=\int_D|\nabla g|^2<\infty .
+\]
+On a \(C^3\) domain, standard Dirichlet regularity and the Hopf boundary lemma yield \(g\in C^2(\overline D)\) and a uniformly positive inward normal derivative on the compact boundary. In a collar with distance \(r=\mathrm{dist}(y,\partial D)\) and nearest boundary point \(p\),
+\[
+ g(y)=a(p)r+O(r^2),\qquad \nabla g(y)=a(p)\nabla r+O(r),
+ \qquad a(p)>0
+\]
+uniformly, so \(g\asymp r\) and \(b=\nabla r/r+O(1)\). For the cube the product cosine ground state gives this integrability coordinatewise. In both cases, the terminal weight \(W=1/g\) belongs to \(L^p(\pi)\) for \(p<3\).
+
+We require a uniform exponential bound for the time average of \(|b|\), including the initial condition \(0\). Choose a bounded \(C^2\) function \(f\) with bounded derivatives and \(Lf\le C-c|b|\) for some \(c>0\). On the smooth domain take \(f=-r\) in a sufficiently small collar, flattened smoothly inside. The collar expansion gives the claimed inequality, while \(b\) is bounded away from the boundary. On the cube choose \(f=\sum_i f_i(y_i)\), where \(f_i'\) agrees with the outward sign near either endpoint; \(b_i=-(\pi/2)\tan(\pi y_i/2)\) points inward, giving the inequality. It\^o's formula, localized if necessary, gives
+\[
+ c\int_0^T|b(Q_u)|\,du\le CT+2\|f\|_\infty+M_T,
+ \quad M_T=\int_0^T\nabla f(Q_u)\cdot dW_u^Q.
+\]
+The bracket of \(M\) is at most \(T\|\nabla f\|_\infty^2\), so the exponential martingale bound proves, for every \(a>0\),
+\begin{equation}\label{eq:exp-b}
+ \sup_{T\ge1}\E_0^Q\exp\left(\frac aT\int_0^T |b(Q_u)|\,du\right)<\infty .
+\end{equation}
+This also bounds moments of the drift integral on fixed initial intervals. The initial density \(r_1\) belongs to \(L^2(\pi)\) by the heat-kernel formula proved above; the norm of \(r_t\) is uniformly bounded for \(t\ge1\), and \(r_t\to1\) in \(L^2(\pi)\) by the gap. For \(1<q<3/2\), \(W^q\in L^2(\pi)\), hence
+\begin{equation}\label{eq:terminal-q}
+ \sup_{T\ge1}\E_0^Q W(Q_T)^q<\infty,\qquad
+ \E_0^Q W(Q_T)\to\pi(W)>0.
+\end{equation}
+
+\subsection{Likelihood and ergodic limit}
+Write \(\epsilon=\epsilon_n\), \(T=\epsilon^{-2}\), \(s_n=h_nT\), \(u=tT\). In the transformed law \(B_t=\epsilon Q_u\) and \(dB_t=\epsilon(dW_u^Q+b(Q_u)\,du)\) in scaled time. The stochastic integral with a random frozen integrand is a finite sum of increments for each \(n\); consequently the change of path law does not alter its meaning. The deterministic part \(a_n\) is handled by integration by parts as before.
+
+Put \(w_n=V(\phi(\eta_n(t))+\epsilon Q_{\eta_n(t)T})-V(\phi(\eta_n(t)))\); then \(u_n=a_n+w_n\), \(|w_n|\le C\epsilon\), and uniformly on the scaled path,
+\[
+ w_n(t)=\epsilon A_k Q_{ks_n}+O(\epsilon^2),\qquad k=\lfloor u/s_n\rfloor .
+\]
+Thus, under \(Q\) started at \(0\),
+\begin{align*}
+ \int_0^1 w_n\cdot dB
+ &= N_n+\frac1T\int_0^T(A_{\lfloor u/s_n\rfloor}Q_{s_n\lfloor u/s_n\rfloor})\cdot b(Q_u)\,du+e_n,\\
+ N_n&=\epsilon\int_0^T w_n(u/T)\cdot dW_u^Q,\qquad
+ \langle N_n\rangle\le C\epsilon^2,\qquad
+ |e_n|\le \frac{C\epsilon}{T}\int_0^T|b(Q_u)|\,du.
+\end{align*}
+In particular \(N_n\to0\) in \(L^2\) and \(e_n\to0\) in \(L^1\) by \eqref{eq:exp-b}. Replace \(A_{\lfloor u/s_n\rfloor}\) by \(A(u/T)=DV(\phi(u/T))\), incurring at most \(o(1)\) times the average drift magnitude. Also \(\int a_n\cdot dB=O(\epsilon)\), and the energy term differs uniformly from its target by \(O(\epsilon+h_n)\).
+
+Under stationarity, the ground-state energy identity gives
+\(\E_\pi|Q_v-Q_w|^2\le d|v-w|\), by \(1-e^{-r}\le r\). Cauchy--Schwarz therefore bounds the stationary expected absolute average lag error by
+\[
+ \frac1T\int_0^T \E_\pi[|Q_{s_n\lfloor u/s_n\rfloor}-Q_u|\,|b(Q_u)|]\,du
+ \le \sqrt{d s_n}\,\|b\|_2\to0.
+\]
+The functions \(y_i b_j(y)\) belong to \(L^2(\pi)\); integration by parts using the zero boundary trace of \(g\) gives \(\int y_i b_j(y)\,d\pi(y)=-\delta_{ij}/2\). The stationary centered covariance of each such function at lag \(\ell\) is bounded by its squared \(L^2\) norm times \(e^{-(\lambda_1-\lambda_0)\ell}\). Integrated with bounded deterministic weights, the variance of its average over \([0,T]\) is \(O(1/T)\). Therefore the weighted drift average with current \(Q_u\) converges in probability to
+\(-\tfrac12\int_0^1\tr A(t)\,dt\).
+
+For a process started at \(0\), discard the initial grid-aligned interval \([0,t_n]\) where \(t_n=s_n\lceil1/s_n\rceil\in[1,2]\) for large \(n\). Its contribution to the lag and drift averages is bounded by \(C T^{-1}\int_0^2|b(Q_u)|du\to0\) in probability. The remaining observables depend only on the path after \(t_n\), whose initial law has uniformly bounded \(L^2(\pi)\) density. Cauchy--Schwarz transfers the stationary estimates; shifted weights and discarded deterministic means do not affect the limit. Hence the log likelihood under \(Q\) started at \(0\) converges in probability to
+\[
+ -\tfrac12\int_0^1[|\dot\phi-V(\phi)|^2+\tr DV(\phi)]dt.
+\]
+
+It remains to transfer to the Brownian law conditioned on finite-horizon survival. Under \(Q\), the log likelihood is bounded above by a constant plus \(N_n+C T^{-1}\int_0^T|b|\). By Cauchy--Schwarz, the bounded bracket of \(N_n\), and \eqref{eq:exp-b}, the likelihood \(R_n\) has uniformly bounded moments of every fixed positive order. If \(R_*\) denotes the exponential of the preceding limit, convergence in probability and these bounds give \(R_n\to R_*\) in \(L^{q/(q-1)}\), choosing a strictly larger moment for uniform integrability. By \eqref{eq:terminal-q} and H\"older,
+\(\E_0^Q[W(Q_T)|R_n-R_*|]\to0\). Normalizing by \(\E_0^Q W(Q_T)\) completes the proof of the actual fine-mesh endpoint.
+
+\section{Scope and prior work}
+The result is an exact simultaneous small-tube probability ratio for additive Brownian noise, uniform meshes, a fixed cross-section and smooth reference path. It is not a variational convergence theorem for minimizers, a variable diffusion result, or a result for arbitrary adaptive meshes. The fixed-mesh OM derivation and its subsequent variational convergence are due to Liu et al.\ \cite{Liu}. The classical order-of-limits issues in OM sampling and numerical path formulations are discussed in \cite{Pinski}; ground-state conditioning and stationary taboo processes are established probability theory \cite{GT}. The contribution is the normalized stationary increment covariance as the finite tube-to-mesh scale correction, with shape dependence, quantified coefficient endpoints, and actual simultaneous endpoint convergence (all ratios in \( [0,\infty] \) under the stated stronger boundary regularity or cube hypotheses).
+\begin{thebibliography}{9}
+\bibitem{Liu} S. Liu, Q. Lian, J. Duan, H. Gao, \emph{Does Euler discretization preserve most probable transition paths?}, arXiv:2612.46498v1 (2026), \url{https://arxiv.org/abs/2612.46498}.
+\bibitem{GT} P. W. Glynn, H. Thorisson, \emph{Two-sided taboo limits for Markov processes and associated perfect simulation}, Stochastic Processes and their Applications 91 (2001), 1--20, \url{https://web.stanford.edu/~glynn/papers/2001/GThorisson01.html}.
+\bibitem{Pinski} F. J. Pinski, \emph{A novel hybrid Monte Carlo algorithm for sampling path space}, Entropy 23 (2021), 499, \url{https://doi.org/10.3390/e23050499}.
+\end{thebibliography}
+\end{document}

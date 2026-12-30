@@ -1,0 +1,13 @@
+# Verification
+
+The critical/coarse theorem and coefficient analysis received two independent analytic passes; the separate proof of the actual fine-mesh endpoint also received two independent analytic passes. The reviews are mathematical reconstructions, not external peer review or proof-assistant certification.
+
+**Critical and coarse checks.** Girsanov sign and exact Brownian scaling; uniform finite-scale Taylor estimates; stationary edge covariance bound; transfer from stationary initial distribution; unbounded finite-horizon terminal-weight truncation; bounded likelihood passage to expectations; strict Loewner monotonicity, coefficient endpoints, interval eigenfunction coefficients and asymptotic expansions.
+
+**Fine-mesh checks.** Smooth-boundary ground-state expansion and Hopf normal derivative; cube product boundary integrability; singular drift control via a bounded Lyapunov function and exponential martingale; exact frozen-integrand decomposition without the finite-scale Taylor error restriction; uniform all positive likelihood moments; stationary lag estimate and integral spectral-gap variance; grid-aligned early-time truncation; terminal-weight Hölder bound. These establish arbitrary sequences with time-step/tube-radius-squared tending to zero, under the C³ or cube hypotheses. The classical continuous action itself is prior.
+
+**Source and prior.** [Liu–Lian–Duan–Gao, arXiv:2612.46498v1](https://arxiv.org/abs/2612.46498), submitted December 29, 2026. Theorem 3.1 and §4 treat fixed mesh and subsequent mesh refinement, not the simultaneous limit. The manuscript credits established ground-state transforms and stationary taboo-process theory (Glynn–Thorisson, 2001), prior numerical Onsager–Machlup formulations (Pinski, 2021), and classical continuous OM.
+
+**Overlap.** Source-ID and semantic canonical repository searches identified an agenda entry, not an existing proof. Direct registry searches found two adjacent questions about distinct diffusion settings, no equivalent result. Rolling recent and older literature searches included numerical small-tube limits, simultaneous radius/step limits, conditional Brownian quadratic variation, taboo-process kernels and path sampling. No equivalent joint crossover was identified; no absolute bibliographic priority is asserted.
+
+The interval series is analytically derived, not established by numerical tests. The manuscript claims no variable diffusion, adaptive or nonuniform mesh, or convergence of minimizers.
