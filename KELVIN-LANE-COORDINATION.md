@@ -1,15 +1,17 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 22:54 UTC. Advisory source/scope only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check exact current main, latest primary version, rolling 90 days plus older literature and registries.
+Updated 30 December 2026, 23:04 UTC. Advisory source/scope only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check exact current main, latest primary version, rolling 90 days plus older literature and registries.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
 | Graph reliability | Romero 2612.20479v1 | Complete uniform optimizer existence classification; fixed-f limiting survival patterns | Full existence theorem published; further companion review only |
-| Lie algebras | De Medts 2610.13707v2 | Complete unrestricted nilpotent dimension-eight theorem, sharp minimum nine | Independently audited, unified manuscript published; no nonnilpotent claim |
+| Lie algebras | De Medts 2610.13707v2 / MO504334 | Unrestricted nilpotent sharp minimum nine; solvable abelian nilradical dimension≤8 | Both audited and published; Heisenberg/nonabelian route active, no arbitrary solvable claim |
 | Operator metrics | Dinh–Huang–Ibrahim–Vuong 2612.10856v2 §8 | Paired weighted harmonic scalar phase and endpoint-minimal matrix relaxed triangle | Manuscript, independent review; Fuglede prior |
 | Probability | Guo–Pan 2612.46366v1 | All-real regular-variation entropy/gap and worst-pinning influence | Published all-index phase; no arbitrary-pinning entropy claim |
 | Algebra/number theory | Wojewoda 2612.45636v1 | Nonproportional triple-parameter quadruples | Screen stalled, no claim |
 | Combinatorics | Bonamy–Meeks 1703.05380 | Interactive sum-choice cocktail-party obstruction | Screen stalled; static Hall insufficient |
+| Analysis | Taghavi MO521076 / DeSalvo 2611.00263v2 | Exact polynomial-exponential rank multiplier; corrected constant-birth Stein factors | Published; Bessel Q8.1 prior credited |
+| Combinatorics and number theory | MO519598 and MO521115 | Planar degree frequency cone and first-hit; Vieta exceptional density / finite decision | Planar theorem published; Vieta dual audited, final package pending |
 | Remaining ambitious reserves | Freeman global seven-vertex area, rank-three zero-sum residuals, Young rowmotion width≥3 | Existing restricted proofs and open residual only | Awaiting nonduplicate structural route |
 
 Current main pinned 9cc0e9f3bd896d9138e656f92d797d3230a26b6b. Exact stops: Kneser Q9.1 Omega Lean, Nosal already canonical, Yang–Lei–Dai exact canonical; Pham latest v3 one-colour and critical-size obstruction credited. Protect Fathom and concurrent changes. 

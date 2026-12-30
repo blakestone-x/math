@@ -15,3 +15,7 @@ Earlier ten-dimensional examples by Demarche and Borovoi–de Graaf–Guralnick,
 ## Complete unrestricted result: sharp minimum nine
 
 **[Unified 15-page proof and verification](Unrestricted-Sharp-Minimum-Nine/README.md).** The generator restriction has now been fully removed: every self-conjugate complex nilpotent Lie algebra of dimension at most eight admits a real form. De Medts's original nine-dimensional example attains the lower bound. The lower-dimensional and two-step cases are prior; the new filtered class-three-and-higher proof is independently audited. No assertion for nonnilpotent Lie algebras.
+
+## Beyond nilpotent: solvable algebras with abelian nilradical
+
+[Independent companion proof](Solvable-Abelian-Nilradical-Descent/README.md). All self-conjugate solvable complex Lie algebras of dimension at most eight with abelian nilradical admit a real form, including nonsplit extensions; almost abelian descent holds in every dimension. This is a restricted progress theorem toward the broader MO504334 question, not a proof for arbitrary nonnilpotent Lie algebras.
