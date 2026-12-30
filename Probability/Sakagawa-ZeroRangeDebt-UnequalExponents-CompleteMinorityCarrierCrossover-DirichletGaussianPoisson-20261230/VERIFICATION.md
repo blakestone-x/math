@@ -1,0 +1,3 @@
+# Verification
+
+Two independent cold mathematical hard passes covered each finite- and many-carrier proof. Checks include the fixed convolution Dirichlet limit and boundary mass, exact count likelihood and zero-site suppression, anisotropic tilt and row centering, conditional binomial/two-scale local limits with small-count and cap-tail bounds, conditional magnitude empirical convergence and extreme factorial moments with residual conditioning, and joint asymptotic independence. Focused historical searches found the source Remark 1.6 question and classical condensation/conditional Poisson antecedents, but no corresponding anisotropic stationary carrier crossover. Source and predecessors are cited. This is an analytic proof, not a Lean formalization.
