@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Single-Exponential Treewidth Algorithms for\\Directed Gossiping and Weighted Steiner Branching Pairs}
+\author{Blake Stone}
+\date{December 30, 2026}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+Morawietz characterizes label-connected directed multigraphs by arc-disjoint spanning in- and out-branchings with a common root and asks about recognition parameterized by treewidth. We give a deterministic \(2^{O(w)}\operatorname{poly}(n+m)\)-time algorithm, where \(w\) is the treewidth of the underlying simple graph. The algorithm extends to minimum-cost such pairs, including separately prescribed Steiner terminal sets. It uses the standard rank-based cut matrix on a product of two connectivity partitions. For exactly two terminals we also obtain an exact temporal-connectivity characterization by a disjoint Steiner branching pair.
+\end{abstract}
+\section{Introduction and statement}
+A labeling of a directed multigraph assigns one time label to each arc. A temporal path is a directed path with strictly increasing labels. Directed Gossiping asks if the labels can be chosen so that every ordered pair of vertices has a temporal path. Morawietz \cite{M} proves that this holds precisely when the digraph contains an arc-disjoint spanning in-branching and out-branching rooted at a common vertex. We use this theorem as a black box. His Conclusion asks for structural parameter tractability, specifically mentioning treewidth.
+
+The qualitative FPT consequence is immediate from the characterization and monadic second-order model checking. We obtain an explicit single-exponential bound. The rank-based method \cite{BCKN} is standard, and the undirected label-connectivity problem has a prior deterministic single-exponential treewidth algorithm \cite{U}. Our result is the directed, weighted two-branching application.
+
+\begin{theorem}\label{thm:main}
+Let \(D=(V,A)\) be a finite directed multigraph without loops and with \(V\ne\varnothing\), \(w\) the treewidth of its underlying simple graph. Directed Gossiping can be decided deterministically in time \(2^{O(w)}\operatorname{poly}(|V|+|A|)\), with a witness labeling constructed on positive instances. Given nonnegative binary rational arc costs, a minimum-cost label-connected arc subset can be found in the corresponding single-exponential parameterized bit complexity.
+
+More generally, given two terminal sets \(T_-,T_+\subseteq V\), a minimum-cost arc-disjoint pair of in- and out-arborescences with a common root, spanning \(T_-\) and \(T_+\) respectively, can be found in the same time bound. Either arborescence may use arbitrary additional Steiner vertices, and the common root may be prescribed or optimized over all vertices.
+\end{theorem}
+
+\section{Ordinary dynamic program}
+Fix a candidate root \(r\). We add \(r\) to every bag of a tree decomposition of the underlying simple graph, and use a standard nice decomposition with leaf and root bag \(\{r\}\). Include one arc-introduction event for every original arc, with its two endpoints in the bag. Parallel arcs are distinct events and are each introduced exactly once. By Korhonen's approximation algorithm \cite{K}, we may find a decomposition of width \(2w+1\) in single-exponential time and then add \(r\).
+
+There are two colors, denoted \(-,+\). Choose a vertex set for each color containing \(r\) and its required terminals. Assign arcs exclusively to one color or to neither. For the minus color, every selected nonroot vertex must have exactly one outgoing minus arc and \(r\) none. For the plus color use incoming plus arcs in place of outgoing minus arcs. Require undirected connectivity in each color on its selected vertices. The corresponding total arc count is precisely the number of selected vertices minus one. Connectedness then implies that the underlying multigraph is a tree, and the specified degree constraint gives the required directed arborescence. No additional intermediate cycle check is needed.
+
+At a bag \(B\), store a partial witness with the following data:
+\begin{itemize}
+\item for each color \(\sigma\), a mask \(B_\sigma\subseteq B\) of selected vertices, containing \(r\) and the required terminals in the bag;
+\item for each selected bag vertex, a bit indicating its current constrained degree in each color (zero at \(r\));
+\item a partition \(\pi_\sigma\) of \(B_\sigma\) giving the connected components of the partial undirected color graph, including isolated selected vertices;
+\item the partial cost.
+\end{itemize}
+All selected vertices already forgotten have their exact required degrees. Every partial component must meet its bag mask. This condition is necessary for a completion because the root is in the bag and no forgotten vertex has unprocessed incident arcs leading to the exterior.
+
+The transitions are as follows. At a leaf, both masks and partitions consist of \(r\) alone, with zero degrees and cost. At vertex introduction, choose its membership in each color, respecting terminal requirements, and insert a singleton of degree zero when selected. At introduction of \(u\to v\), choose unused, minus, or plus. A used arc requires both endpoints to be selected in its color, increments the appropriate constrained degree bit (tail for minus and head for plus), and merges the two partition blocks in that color. Reject a degree exceeding one or a nonzero constrained degree at \(r\). Charge its cost only if used.
+
+To forget a nonroot vertex, require in each color containing it that its constrained degree is one and that its partition block also includes another bag vertex. Remove its data and project the partition to the remaining bag. At a join, combine child witnesses with identical membership masks. Add the degree bits, respecting the same constraints, and take the join of the two partitions in each color; the join is the equivalence relation generated by their union. Add the costs. The children share only bag vertices, and their introduced arcs are disjoint.
+
+At the root bag \(\{r\}\), every surviving witness has both color graphs connected and all degree constraints exact, hence supplies the desired trees. With all possible partitions retained, these transitions give an exact dynamic program. We next reduce the number of retained partitions.
+
+\section{Compression by two cut vectors}
+Fix a bag and its two masks and degree profiles. For a mask \(U\) containing \(r\), index the two-sided cuts by subsets \(C\subseteq U\) with \(r\in C\), allowing \(C=U\). For a partition \(\pi\) of \(U\), let \(c(\pi)\) be its binary cut row: its coordinate for \(C\) is one precisely when no block of \(\pi\) is split by the cut. Over \(\mathbb F_2\),
+\[
+ c(\pi)\cdot c(\rho)=
+ \begin{cases}1&\text{if }\pi\vee\rho\text{ has one block},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+Indeed, the integer number of cuts respected by both partitions is \(2^{b(\pi\vee\rho)-1}\), where \(b\) counts blocks.
+
+Represent a pair of partitions by the row
+\[
+ v(\pi_-,\pi_+)=c(\pi_-)\otimes c(\pi_+).
+\]
+Its length is \(2^{|B_-|+|B_+|-2}\le 4^{|B|-1}\). The dot product with a query row \(v(\rho_-,\rho_+)\) is the product of the two individual dot products, and so is one if and only if both joined partitions are connected.
+
+Sort the candidate witnesses with this same local membership/degree profile by nondecreasing cost. In that order, retain a witness exactly when its row expands the span of previous retained rows over \(\mathbb F_2\). There are at most \(4^{|B|-1}\) retained witnesses. For any query row, a compatible candidate has dot product one. Its row belongs to the span of retained rows of cost at most its own; therefore at least one such row also has dot product one with the query. Consequently compression preserves the minimum cost of a compatible witness for every pair of queries. The retained objects are actual witnesses, not linear combinations.
+
+\begin{lemma}
+Compressing independently after each dynamic-programming transition preserves the optimum.
+\end{lemma}
+\begin{proof}
+Fix any actual full completion of a partial witness at a bag. The exterior has the complementary arc assignments and may be disconnected, but every exterior component meets its corresponding selected bag mask, since the full solution is connected and contains \(r\) in both colors. Include isolated selected bag vertices to define the two exterior partitions \(\rho_-,\rho_+\).
+
+A replacement with the same membership and degree profile respects all terminal and degree conditions together with this fixed exterior. The two full graphs are connected exactly when their respective joined partitions are one-block, so a compatible row with no greater cost is a valid replacement. The final arc count and degree argument makes these connected graphs trees, regardless of intermediate cycles.
+
+Starting from a full optimum, process the pruning nodes in bottom-up order. After replacing witnesses in the children, the witness induced by the current full solution is still generated by the next transition, as it has the asserted local invariants. Compress and replace the witness there with a compatible retained one, using the actual exterior query. At a join this can also be seen by replacing one child with the sibling fixed as part of the exterior, then replacing the other child; processed interiors and arcs are disjoint. Inductively an optimum remains attainable at the root. Conversely every retained witness is a genuine partial solution, so a root witness cannot falsely certify a solution.
+\end{proof}
+
+\section{Time bound and source application}
+For a bag of size \(b\), there are at most \(4^b\) membership pairs and \(4^b\) degree profiles, with at most \(4^{b-1}\) retained partition pairs each. Hence its table has \(2^{O(b)}\) witnesses. Each transition enumerates at most a product of two such tables. Constructing cut rows explicitly, computing tensor entries, and Gaussian elimination on these rows costs \(2^{O(b)}\) time per bag, up to polynomial input factors. Rational cost arithmetic has polynomial bit complexity, since every partial cost is a sum of input arc costs. Witness pointers reconstruct the selected arcs. The nice decomposition has polynomial size, including all parallel arc events. Trying all \(n\) possible roots and using the width approximation yields \(2^{O(w)}\) times a polynomial in the input length.
+
+For full spanning trees apply Morawietz's Theorem 1. To obtain a temporal labeling, first schedule the in-tree arcs in decreasing distance of their tails from the root, then the out-tree arcs in increasing distance of their heads from the root, breaking ties arbitrarily, and then any unused arcs. Each ordered pair has a temporal walk through the root, and removing closed subwalks gives a temporal path.
+
+For nonnegative costs every label-connected subdigraph contains a good pair by the same source theorem, so some good pair costs no more than the subdigraph; conversely every good pair is itself label-connected. Therefore the minimum-cost good pair solves the minimum-cost label-connected subgraph problem. This proves Theorem~\ref{thm:main}. The Steiner-pair construction likewise realizes every ordered request from \(T_-\) to \(T_+\), but we do not assert necessity for arbitrary terminal sets.
+
+\section{Exactly two terminals}
+\begin{theorem}
+For two distinct terminals \(s,t\), a digraph admits a labeling making each terminal temporally reachable from the other if and only if it contains arc-disjoint in- and out-arborescences with a common root, each spanning \(\{s,t\}\) and possibly Steiner vertices.
+\end{theorem}
+\begin{proof}
+The backward direction is the preceding gather-and-broadcast labeling. For necessity, choose directed temporal paths \(P:s\to t\) and \(Q:t\to s\). If they share no arc, use root \(s\) and the pair \((Q,P)\). Otherwise take any common arc \(e\), let \(r\) be its tail, and split both paths at \(r\). Their prefixes gather both terminals at \(r\), and their suffixes starting at \(r\) reach both terminals. Every prefix arc has label strictly less than \(\lambda(e)\), and every suffix arc has label at least \(\lambda(e)\). Thus the two unions are arc-disjoint. The prefix union contains an in-arborescence through both terminals, by static reachability toward \(r\); the suffix union likewise contains an out-arborescence from \(r\). They remain arc-disjoint.
+\end{proof}
+Together with Theorem~\ref{thm:main}, this gives the deterministic single-exponential treewidth algorithm for exactly-two-terminal mutual gossiping. The arbitrary-terminal characterization in Morawietz's Conclusion is not settled here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{M} N. Morawietz, Characterizing Label-Connected Directed Graphs, arXiv:2612.31750v1 (2026), \url{https://arxiv.org/abs/2612.31750v1}.
+\bibitem{BCKN} H. L. Bodlaender, M. Cygan, S. Kratsch and J. Nederlof, Deterministic single exponential time algorithms for connectivity problems parameterized by treewidth, \emph{Information and Computation} 243 (2015), 86--111, \href{https://doi.org/10.1016/j.ic.2014.12.008}{doi:10.1016/j.ic.2014.12.008}.
+\bibitem{U} R. Klasing, G. B. Mertzios, H. Molter, N. Morawietz and P. G. Spirakis, Recognizing Label-Connected Graphs, arXiv:2611.05144 (2026), Section 6, \url{https://arxiv.org/abs/2611.05144}.
+\bibitem{K} T. Korhonen, A Single-Exponential Time 2-Approximation Algorithm for Treewidth, \emph{SIAM J. Comput.} (2023), \href{https://doi.org/10.1137/22M147551X}{doi:10.1137/22M147551X}.
+\end{thebibliography}
+\end{document}
+
