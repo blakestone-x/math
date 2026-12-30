@@ -4,7 +4,26 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live routing refresh — 14:00 UTC, December 30
+### Live routing refresh — 14:54 UTC, December 30
+
+Current main inspected at 231260dc601fa60fdea84f55cd863fcad18e46d9; the previous active block includes independently audited genus, thermal inversion, probability and configuration results in the index. The Pafis–Tziotziou vertex-increment problem is an exact previously published Kelvin scope and must not be reassigned as discovery. Direct current paths override a negative search result. The following ten priorities are provisional scores, not claims of open status or breakthroughs:
+
+| Priority | Primary source and scope | Score and components (significance/tractability/approach/novelty/prestige/generalization/verification/publication) | Status |
+|---|---|---|---|
+| 1 | Hoehner–Ledford 2205.09096v4 Problem7.3, global eight-vertex area | 93 (20,16,15,13,10,9,5,5) | Common symmetric C subcase under exact verification; general exterior unresolved |
+| 2 | Li–Zhang 2612.46606v1, union graph connectivity beyond single constituents | 91 (19,18,14,12,9,9,5,5) | Independent review reservation |
+| 3 | Finamore 2612.47102v1, arithmetic strata and period counting for torus-fibred contact structures | 90 (18,17,15,12,9,9,5,5) | Independent review reservation |
+| 4 | General deterministic-start ULA cutoff, 2612.45645v1 | 89 (20,12,13,14,10,10,5,5) | Beyond earlier block-radial scope |
+| 5 | Fixed composite alphabet unrestricted injective Hamming, 1404.6278 | 88 (20,12,12,15,10,9,5,5) | Nonadditive mechanisms only |
+| 6 | Rank-three zero-sum compensation, 2609.17127 | 86 (20,12,14,12,10,8,5,5) | Matching-deficient/no-flag residual |
+| 7 | Anholcer et al. 2612.45489v1 §9, fixed convex zero-bottom universal words | 85 (18,13,14,13,9,8,5,5) | New distinct source-question scope |
+| 8 | Homogeneous polynomial Lq/Lp, 2612.45837 | 85 (19,13,13,12,9,9,5,5) | Fresh global approach needed |
+| 9 | Crossing sums/realizable great-circle thrackles, 2612.45921 | 85 (20,10,13,13,10,9,5,5) | Broad structural route, no resolution |
+| 10 | El-Fallah–Mahzouli–Marrhich 2612.45677v1, singular radial Hankel boundary asymptotics | 83 (18,15,14,9,8,9,5,5) | HOLD prior clearance: cited forthcoming source unavailable |
+
+Earlier ranked lists and 64 reserve opportunities below remain historical; every assignment requires current exact overlap and recent/older prior checks before proof and release.
+
+### Previous routing refresh — 14:00 UTC, December 30
 
 The sparse additive complement obstruction and exact all-k pair spectrum, even Tarski prescribed-prime refinement, and prescribed-dynamics shift construction are now internally audited in the index. Eight-vertex C common-symmetric shape localization is audited, but the global exterior is unresolved. Stop the Pafis vertex-increment and Shchastnyi n−2 classification duplicates, already on main. The latter boundary n=2L−2 problem is a distinct provisional reservation. Latest source-level and actual delta checked at 4c30bc473654b496492b078285dea84ae7b2ec00.
 
