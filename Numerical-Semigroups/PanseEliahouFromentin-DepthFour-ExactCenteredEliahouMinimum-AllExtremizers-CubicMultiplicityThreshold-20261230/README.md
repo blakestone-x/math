@@ -11,3 +11,5 @@ We characterize all sharp extremizers by cyclic B₃ offset sets and an explicit
 - [Verification](VERIFICATION.md)
 
 Source: [Panse, arXiv:2612.42217](https://arxiv.org/abs/2612.42217). The general depth-four Wilf conjecture and the fixed-(m,e) minimum when the sharp global value is unattainable remain outside the result.
+
+[Lean formalization of the cyclic B3 cardinal lower bound](Lean/CyclicB3/README.md).
