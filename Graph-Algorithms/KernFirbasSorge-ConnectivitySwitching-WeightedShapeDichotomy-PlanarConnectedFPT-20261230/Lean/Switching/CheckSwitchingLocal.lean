@@ -1,0 +1,22 @@
+import SwitchingLocal
+#print axioms Switching.LocalMatching.internal
+#print axioms Switching.LocalMatching.mateP_unselected
+#print axioms Switching.LocalMatching.selected_Q
+#print axioms Switching.LocalMatching.selected_A
+#print axioms Switching.LocalMatching.class_inj
+#print axioms Switching.LocalMatching.selected_B
+#print axioms Switching.LocalMatching.hub_selected
+#print axioms Switching.LocalMatching.hubOf_spec
+#print axioms Switching.LocalMatching.hubOf_inj
+#print axioms Switching.LocalMatching.card_le
+#print axioms Switching.LocalMatching.hubOf_surj_of_all
+#print axioms Switching.LocalMatching.card_eq_of_all
+#print axioms Switching.LocalMatching.terminal_card
+#print axioms Switching.LocalMatching.nonterminal_card
+#print axioms Switching.Construction.pick_spec
+#print axioms Switching.Construction.pick_at
+#print axioms Switching.Construction.fullMate_invol
+#print axioms Switching.Construction.fullMate_fixed
+#print axioms Switching.Construction.fullMate_valid
+#print axioms Switching.terminal_iff
+#print axioms Switching.nonterminal_iff

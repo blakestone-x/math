@@ -1,0 +1,22 @@
+import SwitchingConverse
+#print axioms Switching.map_nodup_inj
+#print axioms Switching.Net.IncPath.dep_nodup
+#print axioms Switching.Net.IncPath.arr_nodup
+#print axioms Switching.Net.IncPath.a_not_inner
+#print axioms Switching.Net.IncPath.b_not_inner
+#print axioms Switching.Net.IncPath.ab_ne
+#print axioms Switching.Net.IncPath.dep_unique
+#print axioms Switching.Net.IncPath.arr_unique
+#print axioms Switching.Net.IncPath.dep_exists
+#print axioms Switching.Net.IncPath.arr_exists
+#print axioms Switching.Net.IncPath.selected_mem
+#print axioms Switching.Net.IncPath.selected_symmetric
+#print axioms Switching.Net.IncPath.fiber_a
+#print axioms Switching.Net.IncPath.fiber_b
+#print axioms Switching.Net.IncPath.fiber_inside
+#print axioms Switching.Net.IncPath.fiber_outside
+#print axioms Switching.Net.IncPath.local_terminal_a
+#print axioms Switching.Net.IncPath.local_terminal_b
+#print axioms Switching.Net.IncPath.local_inside
+#print axioms Switching.Net.IncPath.local_outside
+#print axioms Switching.Net.IncPath.path_to_matching

@@ -1,0 +1,25 @@
+import SwitchingGlobal
+#print axioms Switching.Net.portId_ext
+#print axioms Switching.Net.extPort_inj
+#print axioms Switching.Net.eq_extPort
+#print axioms Switching.Net.extPort_local
+#print axioms Switching.Net.GlobalMatching.selected_symmetric
+#print axioms Switching.Net.GlobalMatching.selected_mate
+#print axioms Switching.Net.GlobalMatching.nonselected_internal
+#print axioms Switching.Net.GlobalMatching.nonselected_closed
+#print axioms Switching.Net.GlobalMatching.patch_selected
+#print axioms Switching.Net.GlobalMatching.patch_internal
+#print axioms Switching.Net.GlobalMatching.patch_invol
+#print axioms Switching.Net.GlobalMatching.mem_localX
+#print axioms Switching.Net.GlobalMatching.selected_P
+#print axioms Switching.Net.assembled_P
+#print axioms Switching.Net.assembled_port
+#print axioms Switching.Net.assembled_internal
+#print axioms Switching.Net.local_nonselected_closed
+#print axioms Switching.Net.assembled_invol
+#print axioms Switching.Net.assembled_valid
+#print axioms Switching.Net.assembled_external_iff
+#print axioms Switching.Net.global_iff
+#print axioms Switching.Net.terminal_local
+#print axioms Switching.Net.nonterminal_local
+#print axioms Switching.Net.global_pattern_iff

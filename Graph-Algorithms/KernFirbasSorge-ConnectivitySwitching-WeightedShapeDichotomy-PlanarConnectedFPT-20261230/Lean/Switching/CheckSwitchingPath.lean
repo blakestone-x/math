@@ -1,0 +1,22 @@
+import SwitchingPath
+#print axioms Switching.pair_even
+#print axioms Switching.sum_even
+#print axioms Switching.nodup_suffix_from
+#print axioms Switching.simple_chain
+#print axioms Switching.simple_chain_of_reachable
+#print axioms Switching.chain_suffix
+#print axioms Switching.Net.localX_card
+#print axioms Switching.Net.chosenAdj_symm
+#print axioms Switching.Net.chosenAdj_ne
+#print axioms Switching.Net.terminal_reachable
+#print axioms Switching.Net.matching_reachable
+#print axioms Switching.Net.matching_triple
+#print axioms Switching.Net.matching_simple_compatible_path
+#print axioms Switching.Net.matching_degree
+#print axioms Switching.Net.degree_one_unique
+#print axioms Switching.Net.degree_two_exhaust
+#print axioms Switching.Net.path_incidence_is_consecutive
+#print axioms Switching.Net.consecutive_mem
+#print axioms Switching.Net.path_closed
+#print axioms Switching.Net.pathF_symmetric
+#print axioms Switching.Net.pathF_adj_iff
