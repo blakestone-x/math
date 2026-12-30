@@ -21,3 +21,6 @@ AI-assisted proofs and independent mathematical review, not external peer review
 
 
 [Correlations, positive-region density and all-order cumulant signs](CorrelationClosureDensityCumulants/README.md) supplies exact answers to Q32.13 and sign component Q32.15, the density clause of Q32.14, and an exact replayable rational certificate.
+
+
+[All fixed moduli: joint mixtures and exact atom obstruction (Q32.16 modulus clause)](AllFixedModuliAtomObstruction/README.md) extends the normalized count limit law and determines the precise Kolmogorov-distance limit.
