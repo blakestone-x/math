@@ -1,0 +1,31 @@
+import Bridge
+
+#print axioms PinwheelBridge.timer_bound
+#print axioms PinwheelBridge.timer_sub
+#print axioms PinwheelBridge.timer_next
+#print axioms PinwheelBridge.timer_zero
+#print axioms PinwheelBridge.timer_congr
+#print axioms PinwheelBridge.state_bound
+#print axioms PinwheelBridge.state_cd
+#print axioms PinwheelBridge.timer_ready
+#print axioms PinwheelBridge.state_eq_of_cd
+#print axioms PinwheelBridge.state_step
+#print axioms PinwheelBridge.state_hole
+#print axioms PinwheelBridge.state_safe_from
+#print axioms PinwheelBridge.state_safe
+#print axioms PinwheelBridge.busy_interval
+#print axioms PinwheelBridge.seed_local_upper
+#print axioms PinwheelBridge.seed_upper
+#print axioms PinwheelBridge.bit_val
+#print axioms PinwheelBridge.seedBusy_length
+#print axioms PinwheelBridge.offsets_inside
+#print axioms PinwheelBridge.offsets_cover
+#print axioms PinwheelBridge.gapGood_indices
+#print axioms PinwheelBridge.seedBusy_good
+#print axioms PinwheelBridge.adjacent_separation_check
+#print axioms PinwheelBridge.adjacent_offsets
+#print axioms PinwheelBridge.seed_template
+#print axioms PinwheelBridge.seed_exact
+#print axioms PinwheelBridge.actual_superexponential
+#print axioms PinwheelBridge.actual_periods
+#print axioms PinwheelBridge.actual_exact_lifetime

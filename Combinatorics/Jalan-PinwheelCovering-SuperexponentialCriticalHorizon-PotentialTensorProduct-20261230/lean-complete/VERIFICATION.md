@@ -1,0 +1,3 @@
+Bridge pinned stdin source replay against independently compiled exact named Seed/Tensor modules EXIT0; all 29 reports standard-only or fewer, no warning/error. All seed hypotheses discharged for actual_superexponential, actual_exact_lifetime, actual_periods. Independent full three-module / three-importer replay requested of root. No all-instance suffix upper Lean claim.
+
+Independent root full three-module and three-importer replay EXIT 0. 135 declarations, 270 matching standard-or-fewer axiom reports. Actual unconditional superexponential lower construction, exact finite family lifetime, positive distinct periods and unschedulability. No seed premise remains; no claim of Lean verification of independent global upper bound.

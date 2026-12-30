@@ -1,0 +1,21 @@
+# End-to-end Lean formalization of the superexponential pinwheel-covering lower construction
+
+This integrated package contains three exact original modules: Seed.lean (36 declarations), Tensor.lean (70), and Bridge.lean (29). The first establishes the finite cooldown certificate and concrete seed words; the second establishes the abstract construction under explicit seed hypotheses; the third discharges those hypotheses for the actual seed (3,4,5,6,7). All use actual literal schedules rather than merely numerical gap recurrences.
+
+## What is proved unconditionally
+
+`PinwheelBridge.actual_superexponential`: for every natural k >= 10, there exist t,m with a finite family of exactly k agents, 20*t*m+25 >= k^2, no legal cover of all integer slots, and a legal schedule covering a finite consecutive window of length at least 2^(t*m)-1. The period function is the explicit recursive construction of the manuscript. The source interpretation in terms of the original pinwheel cover problem follows by padding finite schedules with unused slots; the integer-time set-of-slots model uses minimum separation between consecutive uses of each agent and disjointness among agents.
+
+`PinwheelBridge.actual_exact_lifetime`: for every t,m, the explicit constructed family has maximum finite covered-window length exactly 34^t*(2^t+1)^m+(34^t-1)/33-1, and the maximum is attained in the literal model. `actual_periods` proves that all periods of these explicit families are positive, distinct, and at most 34^t*(2^t+1)^m.
+
+These are mathematical theorem statements with all seed hypotheses discharged, not conditional claims about the seed or assumptions restating the desired growth. No claim is made that this formalization covers the independent all-instance double-exponential sorted suffix upper bound, the literature search, or novelty classification. The comparison of 2^(tm) with continuous asymptotic notation and the source's finite-vs-infinite convention are ordinary prose interpretations of the checked integer formulas.
+
+## Proof architecture
+
+* Seed.lean: kernel evaluation of the complete finite-state safety/rank/potential certificate, exact upper bound for arbitrary legal busy words, attaining 34-slot word, and exact four seed transitions. No external solver assumption. The certificate uses a safe closed overapproximation, not a claim about exact reachability cardinality.
+* Tensor.lean: literal schedule projection and pullback, exact hole set correspondence, finite alphabet product, full upper and exact tensor and amplifier properties, bi-infinite enumeration and finite template concatenation, exact recursive family lifetime and conditional superexponential witness.
+* Bridge.lean: reconstructs each cooldown from the preceding at most six time slots of an arbitrary legal schedule. Proves exact next-step laws and safety by restricting to a six-slot predecessor history, starting in the checked zero state, and proving that the restriction agrees with the original cooldown. Derives the actual upper potential from the checked local certificate. Defines actual seed block offset sets and checks their exact lengths, same-block legality, and all eight combinations of neighboring blocks via a finite adjacent-boundary separation certificate of size 2^3 times 5 times 6^2. Proves arbitrary finite chains legal using these checks and the wide separation of nonadjacent blocks. Applies the abstract template theorem to realize every desired bi-infinite potential sequence. Finally discharges the seed premises in the exact recursive family construction.
+
+## Reproduce
+
+Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2 and its pinned dependencies. Set MATHLIB_ROOT, optionally LEAN_BIN and MATHLIB_DEPS, and run build.sh. The script checks pins and uses a new temporary build directory. All 135 declarations are checked by the source modules and an independent fresh import check, with exact matching allowed standard-or-fewer axiom reports. The Bridge stdin source replay against the exact independently compiled Seed and Tensor files passed without warnings or errors. Fresh integrated full file + importer replay is to be performed before release. None of these modules uses sorry/admit or native_decide; finite cases use the Lean kernel.

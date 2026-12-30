@@ -8,7 +8,7 @@
 
 Selected substantive results since the previous shortlist. All are internally audited, not externally peer reviewed. Priority is provisional.
 
-1. [Pinwheel covering](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/README.md): superexponential lower 2^(k²/20−5/4), double-exponential upper 2^(7·2^k); [exact base and finite horizons through six](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/README.md) certified. Exact growth remains open.
+1. [Pinwheel covering](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/README.md): [unconditional superexponential lower in Lean](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md) gives log₂ f(k)≥k²/20−5/4; double-exponential upper 2^(7·2^k) prose. Exact base and finite horizons through six certified; exact growth remains open.
 2. [Pisot power-base periods](Number-Theory/AkiyamaHichri-PisotPowerBase-FixedOrderPeriodClassification-20261230/README.md): exact classification of the literal conjecture and corrected moving-order version.
 3. [Matrix semigroup decision in positive characteristic](Algebra/BodartDong-PositiveCharacteristic-IdentityGroupProblem-ComputableFieldBoundary-20261230/README.md): full named F_p(X) portion, broad effective-basis extension and computable-field boundary.
 4. [Generalized torsion versus polynomial conjugacy](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/README.md): explicit solvable group separating problems, [28 Lean declarations](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/lean/README.md) verify arithmetic core only.
@@ -287,7 +287,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - **[Prime positions in generalized arithmetic numerical semigroups](Number-Theory/KomatsuSong-NumericalSemigroups-GeneralizedAP-BoundedVariationApery-PrimeDistribution-20261230/README.md).** Exact uniform full position CDF for arbitrary generalized progression parameters; prime and integer position CDFs agree under bounded-variation truncated Apéry thresholds with large multiplicity and Frobenius/multiplicity. Explicit counterexample without regularity. Source special AP and two-generator results, Apéry and analytic number theory prior credited.
 - **[Moving convex projection diffusions: exact three speed regimes](Probability/Darapaneni-MovingConvexProjectionDiffusions-ThreeSpeedRegimes-20261230/README.md).** Source Q2 under fixed full-dimensional compact Hausdorff-Lipschitz shape path of uniform inradius and diameter, v_T→0: slow uniform equilibrium tracking, critical moving normal reflection, fast deterministic sweeping. Classical moving-domain penalization/sweeping credited, no general moving lower-dimensional result.
 
+
+- **[Unconditional pinwheel superexponential construction in Lean](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md).** Full concrete seed-to-abstract tensor bridge, actual legal schedules on integer time, positive distinct periods, exact lifetime and nonexistence of full cover; theorem constructs k-agent unschedulable family with 20tm+25≥k² and legal finite window≥2^(tm)−1, k≥10. Fresh full three-module and three-importer replay: 135 declarations, 270 matching standard-or-fewer axiom reports. Independent global upper bound remains prose.
+
 ## Recent dated release ledger
+
+- **30 December, 06:36 UTC:** [Unconditional Lean superexponential lower construction](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md).
 
 - **30 December, 06:32 UTC:** [Generalized arithmetic semigroup prime distribution](Number-Theory/KomatsuSong-NumericalSemigroups-GeneralizedAP-BoundedVariationApery-PrimeDistribution-20261230/README.md), [moving convex diffusion regimes](Probability/Darapaneni-MovingConvexProjectionDiffusions-ThreeSpeedRegimes-20261230/README.md).
 
