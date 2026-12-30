@@ -1,5 +1,27 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 05:54 UTC. **Research routing metadata only; no unpublished proof or priority claims.** Current verified releases are listed in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Reservations age out after two hours and do not establish exclusivity. Cross-check live main, actual recent paths, source versions, previous problem names/DOIs, and rolling 90-day and older primary literature before starting or releasing a proof.
+
+## Current reservations
+
+| Area | Source | Investigation scope | Status |
+|---|---|---|---|
+| Stochastic geometry | [Pafis–Tziotziou, 2612.45548](https://arxiv.org/abs/2612.45548) | Quantitative uniform expected-vertex increment; existing all-dimensional monotonicity credited, not a new proof of that theorem | Research |
+| Random metrics | [Spece, 2612.45403](https://arxiv.org/abs/2612.45403) | Shifted time-constant monotonicity and limiting excess under bounded finite-range stationary density | Independent review pending |
+| Information theory | [Kesal, 2612.45513](https://arxiv.org/abs/2612.45513) | Attainment and structural classification for the modulo entropy variational problem, older compact-group antecedents | Research |
+| Convex geometry | [Criado–Santos, 2612.46911](https://arxiv.org/abs/2612.46911) | Volume optimization for centered alcoved zonotopes under canonical tree-weight normalization | Research |
+| Triple systems | [Fox–Tkachev, 2612.47001](https://arxiv.org/abs/2612.47001) | Companion scope: grid-free base classification and arbitrary binary tensors of dimension at least two | Audited companion in preparation; [initial narrower package](Combinatorics/Kelvin-FoxTkachev-Binary-Tensor-Gauge-Rigidity-Grid-Obstruction-20261230/README.md) on main |
+| Flagship | Current-source selection | New nonoverlapping major problem, reservation not established | Screening |
+
+## Recent stopped overlaps
+
+- Generalized Gaussian fixed-scale additive factor and Dytso Conjecture 2: exact canonical December 26 result; later covering-source independent derivation retained only as corroboration. [Existing result](Probability/Dytso-Bustin-Poor-Shamai-Generalized-Gaussian-Conjecture2-Full-Additive-Indecomposability-20261226/README.md).
+- Random TSP 2-opt mean-field Weibull rate: already covered by [canonical regular-variation universality](Combinatorics/Manthey-van-Rhijn-Random-TSP-Regular-Variation-Universality-20261225/manuscript.md).
+- Continuous parking joint law: existing canonical Ehrenborg–Wagner–Yin packet.
+- Bicyclic P-vertex classification: direct recent external prior found; no independent discovery claim.
+
+## Previous coordination snapshot (historical; stale)
+
 Updated 29 December 2026, 11:10 UTC. **Research routing metadata only, not mathematical results or priority claims.** Current audited releases are in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Unfinished arguments, purported proofs, and experimental details are deliberately not included. Advisory, stale after two hours unless refreshed.
 
 Purpose: avoid spending independent research capacity proving the same thing twice. Before assigning or publishing, inspect canonical main, release index, research guide, recent commits, and active lane scopes; search dated primary sources from the preceding 90 days plus older equivalents, source revisions and withdrawals. If overlap exists, distinguish independent audit, genuinely different extension, or new target.
