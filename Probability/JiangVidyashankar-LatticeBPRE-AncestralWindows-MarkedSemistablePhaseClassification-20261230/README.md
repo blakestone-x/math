@@ -9,3 +9,5 @@ Every phase is attainable at the same exponential replication rate. An explicit 
 Kabluchko's earlier lattice independent-product theorem and the source's scalar nonlattice and lattice-free estimates are credited.
 
 [Manuscript PDF](manuscript.pdf) · [TeX source](manuscript.tex)
+
+[Joint finite-window extension and angular Haar criterion](../JiangVidyashankar-BPRE-JointAncestralWindowVector-MarkedStableSemistableAngularPhase-20261230/README.md).
