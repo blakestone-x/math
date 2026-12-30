@@ -330,7 +330,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Joint correlation-matrix densities for mixed-Hurst fractional Brownian paths](Probability/ZhuXie-FractionalBrownian-OccupationJointMatrixDensities-MixedHurst-20261230/README.md) — full joint densities for ordinary and distance covariance matrices of any fixed number of independent paths, arbitrary Hurst indices, roughness elimination via normalized variation. Existing He scalar/fBM/stable density result credited; no stable joint or independence claim.
 - [Yankovskiy actual basic finite group in Lean](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/lean-group/README.md) — complete basic-block properties, actual quotient, p-power law, cyclic automorphism and exact exponent p², 156 declarations and 312 matching axiom reports including prior base. Higher-k lift and lower gap remain prose.
 
+- [Tangential Minty positive subclasses](Geometry/Chaipunya-TangentialMinty-CompleteRTrees-AndProperHilbertHadamard-20261230/README.md) — full resolvent for arbitrary maximal domains on every complete R-tree, and all proper Hilbert-Hadamard spaces with finite-barycenter-stable domain without the half-space assumption. No unrestricted CAT(0) claim.
+- [Yankovskiy indexed central quotient in Lean](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/lean-central/README.md) — actual central product and commuting actions, 197 declarations / 394 matching axiom reports. Wrap and global minimum theorem not yet fully formalized.
+
 ## Recent dated release ledger
+
+- **30 December, 07:27 UTC:** complete R-tree Minty positive and proper flat-tangent barycenter-stable domain, and exact 197-declaration group/central product Lean replay.
 
 - **30 December, 07:22 UTC:** joint mixed-Hurst covariance-matrix densities and actual Yankovskiy basic block group Lean theorem. Two independently audited proof components, fresh formal replay; no full derived-length formalization.
 

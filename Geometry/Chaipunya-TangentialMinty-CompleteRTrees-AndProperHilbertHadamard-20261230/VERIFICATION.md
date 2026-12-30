@@ -1,0 +1,7 @@
+# Verification and priority
+
+- Frozen tree proof (8,178 bytes): independent root and proof-lane reconstructions both HARD PASS. Checked all rooted constraint cases, geodesic convexity, pairwise intersection from normalized monotonicity, projection Helly with no properness, and direct all-parameter converse using actual tree directions and cosine comparison.
+- Frozen proper Hilbert–Hadamard proof (8,129 bytes): independent root and prior-lane reconstructions both HARD PASS. Checked tangent cone convexity, barycentric first variation on completed cones, barycenter continuity, KKM on the simplex with barycenter-stable domain, lower semicontinuity and coercive bounds, properness and finite intersection.
+- Actual source arXiv:2610.25080v1, Approach C, Question 1, Lemma 4.9, Theorems 4.6 and 4.10 checked. Source constraint formula, KKM, flat-slice method and comparison inequalities are credited.
+- Focused historical/current search, exact own repository and live World Research State catalog (14,045 records) found no matching extensions. Classical Hilbert/Hadamard-manifold Minty theorems and source positive results are prior, including Li–López–Martín-Márquez–Wang (2011), Corollary 2. Priority remains provisional.
+- LaTeX compiled twice cleanly; six rendered PDF pages visually inspected. Proofs are prose, independently reconstructed internally, not Lean-formalized or externally peer-reviewed.
