@@ -1,5 +1,31 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 20:17 UTC. Source/scope reservations only, not unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Verify actual main, current primary versions and rolling 90-day/older work including AIxiv and formal proof registries. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Discrete geometry | MO519622 | Growing k / near-diagonal block cover | Same-source companion review |
+| Probability | Cougoulic et al. 2612.46115v1 | Surrogate minimum local profile and entire smooth barrier amplitude | Independent review |
+| Commutative algebra | Hoa–Linh–Vu 2612.46202v1 | Exceptional pair cone transfer and two-side join | Manuscript review |
+| Representation theory | Militaru 2612.11635v4 | Prime order permutation group brace recognition | Manuscript review |
+| Functional analysis | Bourhim–Mbekhta–Oudghiri 2612.42390v1 | Normal bounded algebraicity preservers and kernels | Manuscript review |
+| Operator theory | Ren–Sababheh 2612.42934v1 | Fractional numerical-radius equality and stability | Manuscript review |
+| Algebra | Wang–Yan 2609.16580v2 | Small-block universal coefficient rings and effective stabilization | Manuscript review |
+| Extremal graph theory | Li–Sun–Cui | Uniform multiplicative ladder stability | Manuscript review |
+| Geometry | Schott 2609.12625 / AFMM 2309.16648v5 | Curvature-aware small holes in manifolds | Candidate independent review |
+| Lattice theory | von Bell–Ceballos 2512.20575v2 | Framing lattice finite witness and recognition | Candidate independent review |
+| Designs | Wang–Guan–Yang 2612.46563v1 | Remaining even-characteristic semilinear stabilizers | Candidate |
+| Probability | De Santis et al. 2612.46884v1 | Stochastic point process sign identifiability | Candidate |
+| Differential geometry | Lai–Zhu 2612.45993v1 | Noncompact finite-energy extension only | Screening |
+
+Current recent exact stops: MO519804 prior aiXiv solution v3, Fan–Hou–Ji–Xie exact Kelvin overlap, Tang–Tao d≥3 earlier Kelvin private scope, duplicate current sources Fan/Grassmann/Hyperincidence. Unpublished arguments remain private. Actual main was checked before assembly; inspect recent changed paths before relying on this snapshot.
+
+Pinned main before this update d6dc02d6538745349f216c7792b39f12a602448d.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 19:07 UTC. Source/scope reservations only, not unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Verify actual main, primary latest versions and rolling 90-day/older work. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
