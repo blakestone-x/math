@@ -1,0 +1,34 @@
+import Full
+
+#print axioms BooleanNRD181.flip_R181
+#print axioms BooleanNRD181.P_subset_Q
+#print axioms BooleanNRD181.conditional_violation
+#print axioms BooleanNRD181.link_truth
+#print axioms BooleanNRD181.link_Q_truth
+#print axioms BooleanNRD181.link_same_d
+#print axioms BooleanNRD181.link_touch
+#print axioms BooleanNRD181.link_zero_forbidden
+#print axioms BooleanNRD181.degree_two_zero
+#print axioms BooleanNRD181.flip_nonredundancy
+#print axioms BooleanNRD181.partition
+#print axioms BooleanNRD181.fixed_a_link
+#print axioms BooleanNRD181.to_primed
+#print axioms BooleanNRD181.conditional_reduction
+#print axioms BooleanNRD181.matching
+#print axioms BooleanNRD181.overlap_touch
+#print axioms BooleanNRD181.overlap_card
+#print axioms BooleanNRD181.partite_lift
+#print axioms BooleanNRD181.zbit_sq
+#print axioms BooleanNRD181.wc_eval
+#print axioms BooleanNRD181.evaluation_coefficient
+#print axioms BooleanNRD181.degree_two_equiv
+#print axioms BooleanNRD181.degree_two_linear_independence
+#print axioms BooleanNRD181.degree_two_bound
+#print axioms BooleanNRD181.liftedTuple_injective
+#print axioms BooleanNRD181.eval_lifted
+#print axioms BooleanNRD181.lift_NR
+#print axioms BooleanNRD181.partite_degree_two_bound
+#print axioms BooleanNRD181.finiteLink_coe
+#print axioms BooleanNRD181.exact_link_count
+#print axioms BooleanNRD181.finite_reduction_bound
+#print axioms BooleanNRD181.deletion_multiplicity_bound

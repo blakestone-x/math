@@ -1,0 +1,3 @@
+Exact pinned Full.lean stdin compilation EXIT 0, 32 standard-or-fewer axiom reports, no warnings/errors. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Actual finite R181 witness reduction, matching/overlap property, Q degree-two dimension bound and conditional global finite estimate. External Fox/R299 asymptotic remains prose.
+
+Independent root fresh pinned build EXIT0: 32 source declarations plus 32 separate importer reports (64 matching standard-or-fewer). Exact finite link reduction inspected. This formalizes the weaker subcubic route, not the new 5/2 exponent design-rank argument.

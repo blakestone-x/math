@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NRD}{\operatorname{NRD}}
+\newcommand{\col}{\operatorname{col}}
+\title{A polynomial improvement for the remaining arity-four Boolean CSP non-redundancy problem}
+\author{Blake Stone\\Independent research}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Brakensiek, Guruswami and Putterman classify 399 of the 400 Boolean arity-four predicates and leave predicate $R_{181}$ with non-redundancy between $\Omega(n^2)$ and $O(n^3)$. We prove $\NRD(R_{181},n)=O(n^{5/2})$. The argument uses a quadratic conditional relaxation and real pair-product identities. It separates triples of multiplicity one from repeated triples; in the latter case, differences across labels eliminate the problematic columns and yield a sparse system with bounded column codegrees. An elementary Gram rank bound then limits the bilinear span containing all standard basis vectors. We also identify a weaker subcubic bound obtained directly from the source's analysis of $R_{299}$. The exact growth of $R_{181}$ remains open.
+\end{abstract}
+
+\section{Problem and result}
+For a Boolean predicate $P\subseteq\{0,1\}^r$, an instance is a finite set of ordered $r$-tuples of variables. A tuple may repeat a variable. It is non-redundant if for every constraint there is an assignment violating it and satisfying all the others. Write $\NRD(P,n)$ for the maximum number of constraints in such an instance on $n$ variables. If $P\subseteq Q$, the conditional quantity $\NRD(P\mid Q,n)$ further requires the witness at the designated constraint to have its tuple in $Q\setminus P$.
+
+The classification by Brakensiek, Guruswami and Putterman \cite[Sections 4.3 and 5]{BGP} leaves the predicate
+\[
+R_{181}=\{0000,0001,0010,0100,0111,1000,1011,1101,1111\}
+\]
+with the bounds $\Omega(n^2)$ and $O(n^3)$. We prove the following improvement.
+
+\begin{theorem}
+\label{thm:main}
+There is an absolute constant $C$ such that, for every positive integer $n$,
+\[
+\NRD(R_{181},n)\leq C n^{5/2}.
+\]
+The conclusion also holds for any coordinate permutation and coordinatewise complementation of $R_{181}$.
+\end{theorem}
+
+This is a partial result on the last unresolved predicate in \cite{BGP}, not a matching lower bound or a completed arity-four classification. The sparse-rank perspective is related to the recent upper bounds of Brakensiek et al. \cite{BCG} for BCK, BoolBCK and two punctured variants. Here a different quadratic identity, together with a multiplicity decomposition, is sufficient. The Gram estimate below is a constant-coefficient specialization of the design-matrix approach \cite{DSW}.
+
+\section{Conditional relaxation}
+A four-partite lift makes four disjoint copies $A,B,C,D$ of the original $n$-element variable set and replaces each ordered constraint by the corresponding tuple in these four parts. The tuple map is injective, even if the original tuple repeats variables, and all witnesses lift by assigning the original bit to all its copies. Coordinatewise negation is then simply a bijective change of assignments on the chosen parts. We prove the bound for $R_{181}$ on an arbitrary four-partite instance with parts of size at most $n$; this also proves the claims about the original instances and transformed predicates.
+
+Write $P=R_{181}$ and let
+\[
+Q=P\cup\{1110\}=\{u\in\{0,1\}^4: |u|\ne2\}.
+\]
+For $(a,b,c,d)\in\{0,1\}^4$, let $w=a+b+c+2(1-d)$. The polynomial $w(w-2)$ over $\mathbb F_3$ vanishes exactly on $Q$: its zeros on the possible integer values of $w$ are $0,2,3,5$, which correspond precisely to the displayed set of tuples. Every constraint of a $Q$-non-redundant instance therefore gives a degree-at-most-two multilinear polynomial (reducing $x^2=x$). Evaluating the constraint polynomials on the witnesses gives a diagonal matrix with nonzero diagonal, so the polynomials are linearly independent. Consequently
+\[
+\NRD(Q,N)\le 1+N+\binom{N}{2}.
+\]
+
+Choose one witness for each constraint in a non-redundant instance of $P$. Split its constraints into those whose witness violates $Q$ and those whose witness gives $1110$. The former form a $Q$-non-redundant instance and hence contribute $O(n^2)$ constraints. The latter form a conditionally non-redundant instance for $P\mid Q$. This is the standard conditional decomposition in \cite[Proposition 4 of the conference version]{BGP}. We henceforth denote the latter instance by $E\subseteq A\times B\times C\times D$. For each $e\in E$, its witness gives $1110$ on $e$ and satisfies $P$ on all other edges. The same remains true upon restriction to any subset of edges.
+
+\begin{lemma}
+\label{lem:comb}
+The conditional edge set $E$ has the following properties.
+\begin{enumerate}
+\item A triple containing the fourth coordinate $d$ and two of the first three coordinates occurs in at most one edge.
+\item For two distinct fourth-coordinate labels $d,d'$, all triples $(a,b,c)$ occurring with both labels are pairwise vertex-disjoint.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Suppose two distinct edges share $a,b,d$. The witness of the first has $a=b=1,d=0$ and, on the second, either gives weight two or gives $1110$. Both are forbidden on the second edge. The other two choices of the first-coordinate pair are symmetric.
+
+For the second statement, take any common triple $t$ and the witness of $(t,d)$. All three vertices of $t$ have bit one and $d$ has bit zero. The non-target constraint $(t,d')$ forces $d'=1$. For any other common triple $t'$, let $s$ be its number of ones in this witness. The constraint $(t',d)$ requires $s\in\{0,1\}$; the constraint $(t',d')$ requires $s\in\{0,2,3\}$. Thus $s=0$, and $t'$ is disjoint from $t$. This works for every common triple.
+\end{proof}
+
+\section{Pair vectors and an elementary rank estimate}
+Fix a retained subset $F\subseteq E$. Use the witnesses of $F$ as the coordinates of a real vector space $\mathbb R^F$. For each vertex $u$ let $x_u\in\{0,1\}^F$ be its column of witness bits. For vertices $u,v$ in distinct parts define $y_{uv}=x_u\odot x_v$, where $\odot$ is pointwise multiplication. Every edge $(a,b,c,d)\in F$ gives the vector equalities
+\begin{equation}
+\label{eq:pairs}
+y_{ab}+y_{cd}=y_{ac}+y_{bd}=y_{ad}+y_{bc}.
+\end{equation}
+In fact each witness satisfies $Q$ on this edge. If its weight is zero or one, each of the three complementary pair sums is zero; if three, each is one; if four, each is two.
+
+Let $\delta_e$ denote the unit vector at the witness of $e=(a,b,c,d)$. Then
+\begin{equation}
+\label{eq:unit}
+\delta_e=x_a\odot(x_b-y_{bd}).
+\end{equation}
+The value at the target witness is one. On any other witness the value could be one only if $a=b=1,d=0$, and regardless of $c$ this is forbidden by $P$. Thus the equality holds on every witness row. It follows, by bilinearity of pointwise multiplication, that if $W$ is the span of a collection of pair vectors containing every $y_{bd}$ occurring in $F$, then
+\begin{equation}
+\label{eq:bilinear}
+|F|\leq \dim\operatorname{span}\{x_a:a\in A\}
+  \cdot\dim\bigl(W+\operatorname{span}\{x_b:b\in B\}\bigr)
+\leq n(n+\dim W).
+\end{equation}
+Indeed the product span contains the independent vectors $\delta_e$ for all $e\in F$.
+
+\begin{lemma}[Constant-coefficient design rank]
+\label{lem:rank}
+Let $M$ be a real matrix with $N$ columns and $r$ rows, at most four entries of magnitude one per row, and all other entries zero. Assume each column has at least $k>0$ nonzero entries and any two distinct columns co-occur in at most $t$ rows. Then
+\[
+N-\operatorname{rank}M\leq 12tr/k^2.
+\]
+If the rows are linear relations among $N$ vectors, those vectors span a space of dimension at most $12tr/k^2$.
+\end{lemma}
+\begin{proof}
+The claim is trivial if $N=0$. Otherwise let $D_0$ be the diagonal matrix of squared column norms. The normalized Gram matrix $G=D_0^{-1/2}M^TM D_0^{-1/2}$ is positive semidefinite, has diagonal one and has rank equal to $\operatorname{rank}M$. If $c_{ij}$ counts co-occurring rows, then $|G_{ij}|\leq c_{ij}/k$ for $i\ne j$. Each row contributes at most twelve ordered co-occurrences, so
+\[
+Z:=\sum_{i\ne j}G_{ij}^2\leq k^{-2}\sum_{i\ne j}c_{ij}^2
+\leq 12tr/k^2.
+\]
+Cauchy--Schwarz on the positive eigenvalues yields $\operatorname{rank}G\geq N^2/(N+Z)$, so $N-\operatorname{rank}G\leq Z$. If $V$ has the given vectors as rows, then $MV=0$ and $\operatorname{rank}V\leq N-\operatorname{rank}M$.
+\end{proof}
+
+\section{Multiplicity decomposition}
+Partition $E$ into $E_1$, the edges whose first-three-position triple occurs exactly once in $E$, and $E_2$, the edges whose first-three-position triple occurs at least twice. Each subclass retains its original witnesses. We show that both have size $O(n^{5/2})$.
+
+\subsection{Singleton triples}
+Put $m=|E_1|$. If $m\leq 12n^2$, the claimed bound holds. Otherwise set $k=m/(12n^2)$. Among the at most $6n^2$ pairs between distinct parts, repeatedly process any pair of positive current degree less than $k$, deleting every edge containing it. A processed pair thereafter has degree zero, so at most $6n^2$ steps occur, each removing fewer than $k$ edges. The retained set $F$ has size at least $m/2$, and each active pair has degree at least $k$. Every triple of vertices occurs in at most one retained edge: this holds for triples in the first three parts by definition of $E_1$ and for those containing $d$ by Lemma~\ref{lem:comb}.
+
+Use the active pairs as columns of a real matrix, and for each $e=(a,b,c,d)\in F$ insert the two rows of relations
+\[
+ y_{ab}+y_{cd}-y_{ac}-y_{bd}=0,\qquad
+ y_{ab}+y_{cd}-y_{ad}-y_{bc}=0.
+\]
+The equations follow from \eqref{eq:pairs} on the witness space. All six pairs in each edge occur in at least one row, so every active column has at least $k$ nonzero entries. Two distinct pair columns can co-occur only in an edge containing their union. This union contains at least three vertices; if compatible with the four parts, it contains a triple of codegree at most one. Thus the two columns co-occur in at most two rows. There are at most $2m$ rows, each with exactly four coefficients $\pm1$. Lemma~\ref{lem:rank} gives for the span $W$ of the active pair vectors
+\[
+\dim W=O(m/k^2)=O(n^4/m).
+\]
+The hypotheses of \eqref{eq:bilinear} hold. Thus
+\begin{equation}
+\label{eq:bound}
+m/2\leq |F|\leq n^2+O(n^5/m).
+\end{equation}
+If $m\geq4n^2$, absorb the $n^2$ term into $m/2$ and multiply by $m$. This gives $m^2=O(n^5)$. The remaining smaller values are already bounded. Hence $|E_1|=O(n^{5/2})$.
+
+\subsection{Repeated triples}
+Put $m=|E_2|$, again assuming $m>12n^2$ and setting $k=m/(12n^2)$. Now only pairs of types $AD,BD,CD$ are used; there are at most $3n^2$ such pairs. Partition edges into groups with identical $(a,b,c)$, each group having at least two distinct labels $d$.
+
+Whenever an active pair containing a fourth-part vertex has positive degree less than $k$, delete every edge incident to it, and then delete any unique remaining edge in each group that has just become a singleton. Before this step every group had at least two edges. Each orphan singleton deleted can therefore be charged to a distinct direct deletion in its own group in that step. Orphan deletions empty their groups and cannot create further singleton groups. At most $3n^2$ pairs are processed and each step directly deletes fewer than $k$ edges, so fewer than $2\cdot3n^2 k=m/2$ edges are deleted in total. Let $F$ remain. Every active pair of the three types has degree at least $k$, every nonempty triple group still has at least two labels, and $|F|\ge m/2$.
+
+For a retained group with triple $(a,b,c)$ and $s\geq2$ distinct labels, order the labels arbitrarily along a path. For each adjacent pair of labels $d,d'$ in this path, add two rows of relations
+\begin{equation}
+\label{eq:diff}
+\begin{aligned}
+ y_{ad}-y_{bd}-y_{ad'}+y_{bd'}&=0,\\
+ y_{ad}-y_{cd}-y_{ad'}+y_{cd'}&=0.
+\end{aligned}
+\end{equation}
+They follow by subtracting the identities
+$y_{ad}-y_{bd}=y_{ac}-y_{bc}$ and
+$y_{ad}-y_{cd}=y_{ab}-y_{bc}$
+from \eqref{eq:pairs} for the two edges. The new matrix uses only the active fourth-part pairs, has at most $2|F|$ rows, and has exactly four distinct entries of magnitude one per row.
+
+Every label in a group has at least one adjacent label along its path. Thus every fourth-part pair in every retained edge occurs in at least one row. Distinct edge incidences of one fixed pair come from distinct triple groups, because fixing both the group and its label determines a unique edge. It follows that each active pair column has at least $k$ nonzero entries.
+
+For codegrees, consider distinct columns $(u,d),(v,d')$, where $u,v$ are from the first three parts.
+\begin{enumerate}
+\item If $d=d'$, then $u\ne v$. In any row containing both, $u,v$ lie in different parts and share a triple group with label $d$. By Lemma~\ref{lem:comb}(1) this determines at most one edge and one triple group. In that group's path, at most two adjacencies are incident to $d$, each giving at most two rows. The codegree is at most four.
+\item If $d\ne d'$, a row containing both arises from a triple group shared by $d,d'$ and containing $u$. By Lemma~\ref{lem:comb}(2), such a group is unique if it exists. The labels can be adjacent at most once in its path, giving at most two rows. This also covers $u=v$.
+\end{enumerate}
+Incompatible parts simply give no co-occurrence. This bounded-codegree property is the reason for subtracting across labels, rather than using the initial pair-sum relations when the first-three-position triple has high multiplicity.
+
+Apply Lemma~\ref{lem:rank} to the relations \eqref{eq:diff}. The span $W$ of the active fourth-part pair vectors again satisfies $\dim W=O(n^4/m)$ and contains all the needed $y_{bd}$. By \eqref{eq:bilinear} we obtain exactly \eqref{eq:bound}, so $|E_2|=O(n^{5/2})$.
+
+Combining the two classes and the $O(n^2)$ nonconditional edges proves Theorem~\ref{thm:main}.
+
+\section{A weaker direct link bound}
+For comparison, the source's own analysis of $R_{299}$ also yields a subcubic improvement by simple conditional links. Complement the fourth coordinate of $P,Q$ so the allowed weighted sums $a+b+c+2d$ are respectively $\{0,2,3\}$ and $\{0,2,3,5\}$. Fix a vertex in the first part and restrict to its link. All target witnesses of the link give its first bit one. Complement the remaining three positions; setting the first bit to one in the weighted condition gives precisely
+\[
+P'=\{001,011,101,110\},\qquad Q'=P'\cup\{000\}.
+\]
+This is the source conditional pair $P'_{299}\mid Q'_{299}$, for which \cite[Lemma 4.7 of the arXiv version]{BGP} proves an upper bound $N^2/2^{\Omega(\log^*N)}$ by matching intersection counts and Fox's triangle removal lemma \cite{Fox}. Summing the link bound over at most $n$ first-part vertices, and adding the quadratic nonconditional term, gives
+\[
+\NRD(R_{181},n)\leq n^3/2^{\Omega(\log^*n)}.
+\]
+This is a direct source-derived consequence, subsumed by Theorem~\ref{thm:main}. The polynomial saving in Theorem~\ref{thm:main} instead uses the real pair identities and label differences above.
+
+\paragraph{Scope and verification.}
+The source lower bound $\Omega(n^2)$ remains in place. Neither the exact asymptotic order of $R_{181}$ nor a full dichotomy or classification is established by the present bound. The proof is mathematical, not based on numerical inference. The accompanying finite diagnostic and independently reconstructed proof audits are supporting checks, not substitutes for the argument or external expert review. This work uses AI-assisted mathematical discovery and checking.
+
+\begin{thebibliography}{9}
+\bibitem{BGP} J. Brakensiek, V. Guruswami, and A. Putterman.
+Classification of Non-Redundancy of Boolean Predicates of Arity 4.
+\emph{CP 2026}, LIPIcs 379, 8:1--8:24.
+\href{https://doi.org/10.4230/LIPIcs.CP.2026.8}{doi:10.4230/LIPIcs.CP.2026.8};
+\href{https://arxiv.org/abs/2603.21353}{arXiv:2603.21353v1}.
+\bibitem{BCG} J. Brakensiek, D. Conlon, V. Guruswami, X. He, J. Nie, M. Sankar, and H.-H. H. Yu.
+Upper Bounds for CSP Non-redundancy via Locally Decodable Codes.
+\href{https://arxiv.org/abs/2610.38664}{arXiv:2610.38664v1}, 2026.
+\bibitem{DSW} Z. Dvir, S. Saraf, and A. Wigderson.
+Improved rank bounds for design matrices and a new proof of Kelly's theorem.
+\emph{Forum of Mathematics, Sigma} 2 (2014), e4.
+\href{https://arxiv.org/abs/1211.0330}{arXiv:1211.0330}.
+\bibitem{Fox} J. Fox. A new proof of the graph removal lemma.
+\emph{Annals of Mathematics} 174 (2011), 561--579.
+\end{thebibliography}
+\end{document}
