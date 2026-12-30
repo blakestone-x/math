@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\Ball}{\mathbb B^3}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{A certified resolution of the seven-vertex inscribed surface-area conjecture}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We complete a finite, reproducible proof of the conjecture of Freeman, Hoehner, Ledford, Pack and Walters concerning the surface area of the convex hull of seven points on the unit sphere. The final remaining strict pentagonal-bipyramid graph is treated by two complementary mixed edge--triangle dual certificates. The first excludes a global maximizer having a sufficiently small spoke angle; the second has an exact equality anchor at the regular pentagonal bipyramid and is strict away from it. A quantitative positive support-height lemma permits compact localization at a global maximizer. Together with the preceding graph-type exclusion certificates, linked at an immutable repository revision, this proves the maximum and uniqueness up to orthogonal transformations. All new interval certificates are reproducible by standalone, dependency-free JavaScript. Independent internal mathematical and computational audits have passed; external expert review and priority remain provisional.
+\end{abstract}
+\begin{theorem}[Freeman--Hoehner--Ledford--Pack--Walters, Conjecture 1.2]
+For every convex hull $P$ of at most seven points on $\Sph$,
+\[
+ S(P)\le A_*:=\frac54\sqrt{50-6\sqrt5}.
+\]
+Equality holds precisely for the regular pentagonal bipyramid with poles antipodal and its five equally spaced belt vertices on the equatorial great circle, up to rotation or reflection.
+\end{theorem}
+\section{Dependencies and reduction to the last graph}
+This paper supplies the remaining T5 proof. For clarity and independent reproduction, the preceding exact exclusions are dependencies at the immutable repository revision
+\[
+\texttt{0ab86a16e401842ada306e420dfc19c473f1a808}.
+\]
+The following paths are under \texttt{Geometry/} in that revision. Each package has its own mathematical proof, executable certificate, and verification materials.
+\begin{center}
+\begin{tabular}{p{.48\linewidth}p{.46\linewidth}}\toprule
+Package & Established fact used here\\\midrule
+\href{https://github.com/blakestone-x/math/tree/0ab86a16e401842ada306e420dfc19c473f1a808/Geometry/Kelvin-Seven-Vertex-Inscribed-Area-Exclusions-20261228}{Seven-Vertex-Inscribed-Area-Exclusions} & Origin containment at a maximizer; five triangulated graph types; exact T1--T3 bounds, low-edge and large-facet exclusions, flip enumeration.\\
+\href{https://github.com/blakestone-x/math/tree/0ab86a16e401842ada306e420dfc19c473f1a808/Geometry/Kelvin-Adjacent-Face-Height-Coupling-T4-Gap-20261229}{Adjacent-Face-Height-Coupling-T4-Gap} & Exact shared adjacent support-height identity and signed triangle angle geometry.\\
+\href{https://github.com/blakestone-x/math/tree/0ab86a16e401842ada306e420dfc19c473f1a808/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230}{T5-Reciprocal-Polygon-Reduction} & Remaining nonsimplicial type classification and the exact certificates in its subdirectories below.\\
+\href{https://github.com/blakestone-x/math/tree/0ab86a16e401842ada306e420dfc19c473f1a808/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Double-Quad-Hyperbolic-Cycle-Certificate}{Double-Quad-Hyperbolic-Cycle-Certificate} & Last two-quadrilateral boundary case has area below $A_*$.\\
+\href{https://github.com/blakestone-x/math/tree/0ab86a16e401842ada306e420dfc19c473f1a808/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/One-Quad-Conditional-Height-Certificate}{One-Quad-Conditional-Height-Certificate} & Last one-quadrilateral boundary case and all nonsimplicial origin-containing cases excluded by $7.5605$.\\
+\href{https://github.com/blakestone-x/math/tree/0ab86a16e401842ada306e420dfc19c473f1a808/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Strict-T4-Mixed-Edge-Face-Certificate}{Strict-T4-Mixed-Edge-Face-Certificate} & Strict stacked-octahedron type T4 has area at most $7.5605$.\\
+\href{https://github.com/blakestone-x/math/tree/0ab86a16e401842ada306e420dfc19c473f1a808/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Single-Point-Increment-Localization}{Single-Point-Increment-Localization} & Single-vertex area increment bound and localization (reproved below).\\\bottomrule
+\end{tabular}
+\end{center}
+We use these certified facts, not unverified numerical estimates from the preceding investigations. In particular, their T1--T3 upper endpoints are respectively
+$7.546332445329509906$, $7.460023724070359956$, and $7.496973756333302144$. The same graph enumeration and flip arguments cover triangulations with artificial diagonals, and the separate E13/E14 certificates exclude all nonsimplicial origin-containing cases. For completeness, the nonsimplicial bridge uses actual facets rather than a supposition that every nonsimplicial hull is a limit of strict T5. For the remaining 13- or 14-edge types, all nontriangular facets are quadrilaterals. Triangulate them; excluded T1--T3 cannot occur, and an artificial diagonal in T4 can be flipped to T1, T3, or T5. In T5 an artificial ring edge flips to T2. Thus only artificial spokes remain. One is the exact E14 graph; for two, no actual facet can contain both poles (it would require an artificial ring edge). Their segment is interior apart from endpoints. A sphere-preserving projectivity makes the poles antipodal without changing the face lattice; no area preservation is asserted. The reciprocal projected polygons in the preceding classification then contain the origin in their interiors, with the listed projected vertices on the boundaries by supporting lines and cyclically ordered by the apex fan cones. Radial uniqueness follows from interior origin containment. Simultaneous reciprocal collinearities at the same index contradict the reciprocal Cauchy inequality; the same-pole and nonadjacent opposite-pole flip patterns lead to excluded T3 or T1. The remaining adjacent opposite pair is exactly the actual E13 face list checked by the double-quad certificate. This establishes coverage of actual nonsimplicial hulls, not just limiting configurations. The full conditional proof of the remaining graph is given here.
+
+The numerical separation used below is exact: $\sqrt5<2236068/10^6$ by squaring, and $\frac{25}{16}(50-6\cdot2236068/10^6)-(15121/2000)^2=2809/4000000>0$. Hence $A_*>7.5605$.
+
+A global maximum exists by compactness. The classical six-point maximum is $4\sqrt3<A_*$, and lower-dimensional hulls have intrinsic surface area at most $2\pi<A_*$. Thus a maximizing hull is full-dimensional with exactly seven distinct vertices. It contains the origin: otherwise a small translation opposite a strict separating direction takes its vertices strictly inside the unit ball, permitting dilation and outward pushing to the sphere with larger area. More formally, maximizing over the closed ball gives the same maximum, since an interior vertex may be pushed outward along a ray from an interior point of the hull, enlarging the convex hull; Cauchy's projection formula gives monotonicity of area. If the origin is on the boundary, the previously proved sphere-preserving projective normalization approaches the identity and preserves the face lattice and chosen triangulation, so the preceding uniform bounds apply. As $A_*>7.5605$, those exclusions force a maximizing hull to be a strict T5, with ring $0,\dots,4$ and poles $5,6$; its ten faces are $(i,i+1\bmod5,p)$ for $p=5,6$. We show that every such global maximizer is the regular bipyramid.
+\section{Geometric localization at a maximizer}
+\begin{lemma}[One-point area increment]
+For convex compact $Q\subseteq\Ball$, $y\in Q$, and $x\in\mathbb R^3$,
+\[
+ S(\operatorname{conv}(Q\cup\{x\}))-S(Q)\le\pi\|x-y\|.
+\]
+\end{lemma}
+\begin{proof}
+For a planar projection $Q'$ contained in a unit disk, adding a projected point $x'$ outside gives the area increment
+$\frac12\sum_{e\,{\rm visible}}|e|\,n_e\cdot(x'-p_e)$ with $p_e\in e$. Since $y'\in Q'$, this is at most $\frac12\sum|e|n_e\cdot(x'-y')$. The visible chain's length-weighted outward normals telescope to a rotated endpoint difference of length at most two. The increment is at most $\|x'-y'\|$; it is zero for $x'\in Q'$. Approximation handles degenerate bodies. Integrate in Cauchy's surface-area formula, using $\int_{\Sph}\|\operatorname{proj}_{u^\perp}(x-y)\|\,d\sigma(u)=\pi^2\|x-y\|$.
+\end{proof}
+At any seven-vertex hull with $S\ge7.5605$, deleting a vertex leaves area at most $4\sqrt3$. Since $4\sqrt3+\pi/5<7.5605$, every vertex is at distance greater than $.2$ from the hull of the others. In particular every edge half-chord $\ell$ satisfies $\ell^2>.01$. A triangular face of support $h\ge.983$ can have its three vertices replaced by the outward unit normal; the remaining five-point hull has area at most $3\sqrt{15}/2$. Add the three original vertices back, each at distance at most $\sqrt{2(1-h)}<.1844$ from the normal. Monotonicity and the lemma give
+\[
+ S\le 3\sqrt{15}/2+3\pi(.1844)<7.5605,
+\]
+impossible. Thus all triangular supports are less than $.983$.
+
+We also need a lower bound on support at a global maximizer. For strict T5, the triangular face lattice is stable under sufficiently small perturbations of the vertices. Surface area is then differentiable in vertex coordinates. Sphere stationarity gives $\nabla_{p_i}S=w_i p_i$. For fixed $Q=\operatorname{conv}\{p_j:j\ne i\}$ the function $x\mapsto S(\operatorname{conv}(Q,x))$ is convex: in every planar projection the added area is a sum $\frac12\sum_e |e|\max(0,n_e\cdot(x'-p_e))$ of positive parts of affine functions, and Cauchy's formula preserves convexity. Its supporting inequality at $p_i$ evaluated at any other $p_j$ gives
+\[
+ w_i(1-p_i\cdot p_j)\ge D:=S-4\sqrt3>.632.
+\]
+In particular $w_i>0$. Translation invariance and degree-two homogeneity yield $\sum_iw_ip_i=0$ and $\sum_iw_i=2S$. Taking the dot product with $p_i$ shows some $j\ne i$ has $p_i\cdot p_j\ge-w_i/(2S-w_i)$. Therefore
+\[
+ w_i\ge\frac{2SD}{2S+D}>.606.
+\]
+Positive weighted balance forces the origin into the interior. Below we establish the unconditional bare bound $S<7.622$ for origin-interior T5. For any unit direction $e$, write $s_i=e\cdot p_i$ and $h=\max_i s_i>0$. With $d_i=h-s_i$, weighted balance gives $\sum_i d_i\le 2Sh/.606$. Some $s_i<0$, whence $\sum_i|s_i|\le\sum_i d_i+5h$ (for that vertex $|s_i|=d_i-h$, and for all others use $|s_i|\le d_i+h$). The hull of the orthogonal projections of the seven vertices onto $e^\perp$ has doubled planar area at most $7\sin(2\pi/7)$. Adding the seven original vertices with their projections as contained comparison points, by monotonicity and the lemma,
+\[
+ S\le7\sin(2\pi/7)+\pi(2S/.606+5)h.
+\]
+Use $\sin(2\pi/7)<.782$, $\pi<22/7$, $S<7.622$. At $h\le.022$ the right side is less than $7.559011<7.5605$. (The sine bound follows from $2\pi/7<.8976$ and the alternating Taylor upper $x-x^3/6+x^5/120$.) Thus every triangular face support satisfies
+\[
+ .022<h_f<.983. \tag{2}
+\]
+The lower bound holds in every direction, and is used only at a global maximizing strict T5, not asserted for arbitrary high-area T5 shapes.
+\section{Exact edge/face geometry and bare localization}
+For each edge with adjacent triangles $f,g$, let $h_f,h_g$ be their supports, $R_f=\sqrt{1-h_f^2}$ and $s_f=\operatorname{arctanh}h_f$. A signed face variable $\tau_{fe}=\pi/2-\alpha_{fe}$ is defined from the opposite planar angle $\alpha_{fe}$. It obeys $\ell=R_f\cos\tau_{fe}$, and each triangle has $\sum_e\tau_{fe}=\pi/2$. The corresponding signed angle in the spherical normal-cell edge is $\psi_f=\arctan(\tan\tau_f/h_f)$; the half-sector angle is $\theta=(\psi_f+\psi_g)/2$, and $\sum_{e\ni v}\theta_e=\pi$. These relations follow from the gnomonic edge geometry, including obtuse triangles; see the linked shared-height proof. In particular the signed face fans give
+\[
+ G_e=\tfrac12(R_f^2\sin\tau_f\cos\tau_f+R_g^2\sin\tau_g\cos\tau_g),\qquad S/2=\sum_eG_e.
+\]
+Put $b=(\tau_f+\tau_g)/2$, $m=(\tau_f-\tau_g)/2$, $H=\tanh((s_f+s_g)/2)$, and $J=\tanh((s_f-s_g)/2)$. Along every actual edge
+\[
+0<b<\theta<\pi/2,\quad H=\tan b\cot\theta,\quad
+\tan m=-HJ\cot b,\quad
+h_{f,g}=\frac{H\pm J}{1\pm HJ},
+\]
+\[
+G=\frac{(1-H^2)(1-J^2)}{1-H^2J^2}\sin b\cos b\le
+g=(1-H^2)\sin b\cos b .
+\]
+For example, $m$ follows by equating $R_f\cos(b+m)=R_g\cos(b-m)$; the hyperbolic mean identity follows from the sine half-difference/cosine half-sum of the signed endpoint angles. The triangle budget gives $\sum b=5\pi/2$. The previous joint concavity proof for $g(\theta,b)$ also gives the origin tangent
+\[
+ g(\theta,b)\le 2q_0^3\theta+(1-3q_0^2)b \quad (0\le q_0\le1). \tag{3}
+\]
+
+Two edge types, spoke and ring, have multiplicities ten and five. For \emph{bare localization only}, take vertex weights $.345253$ on ring vertices and $.375355$ on poles. Thus $s_{\rm sp}=.720608$, $s_{\rm ring}=.690506$, and $L=.526704$. Define $q_i=G-s_i\theta+Lb$. The universal bare caps for $q_i$ are
+\[
+ U_{\rm sp}=.002785,\quad U_{\rm ring}=.027615.
+\]
+They are proved by the two BigInt interval trees in \code{bare.js}, checking $0\le H\le1,\ 0\le\tan b\le10$; the tail is bounded by $.1-(s_i-L)b<0$. Counts are 3101 and 1593 nodes. The sum of vertex and angle budgets gives
+\[
+ S/2=(232043/200000)\pi+\sum_e q_i,\qquad
+ \sum_e U_i=6637/40000.
+\]
+This proves $S/2<3.810848$, so $S<7.622$ as required above. For $S\ge A_*>7.5605$, the total deficit $\sum_e(U_i-q_i)<.030598<.0307$, hence every local $q_i\ge U_i-.0307$.
+
+An additional local cut follows from the distance-to-hull bound. When a face endpoint has $\tau<0$, its opposite angle $\alpha=\pi/2-\tau$ is obtuse, other angles $\beta,\gamma$ acute. The altitude foot lies within the opposite segment; the altitude is
+\[
+ 2R\sin\beta\sin\gamma\le R(1+\cos\alpha)
+ =R-\sqrt{R^2-\ell^2}>.2.
+\]
+Necessarily $R>.2$ and $\ell^2>.4R-.04$. On a full triangular local state, whenever two angles have $\tau_j,\tau_k\ge0$, the altitude of the remaining vertex is $2R\cos\tau_j\cos\tau_k>.2$, so $R^2\cos^2\tau_j\cos^2\tau_k>.01$.
+\section{First branch: no small spoke at a global maximizer}
+Suppose some spoke has $b\le.1$. By graph automorphism designate it $05$. Taking $q_0=14231/20000$ in (3) gives
+\[
+ 2q_0^3-.720608=-.00008762790225<0,\qquad
+ \{1-3q_0^2+.526704\}/10=.00077937925.
+\]
+Thus the designated $q$ is at most $.00077937925$ and consumes deficit at least $.00200562075$. Every other edge has deficit less than $.0286$, giving cutoffs $-.025815$ for other spokes and $-.000985$ for ring edges; the designated spoke cutoff is $-.027813$.
+
+Reflect ring vertex $i$ to $-i\bmod5$ and fix poles. The orbit structure and exact local score indexing below use this symmetry of the graph, not an assumption that a geometric shape is symmetric.
+\begin{center}
+\begin{tabular}{c|c|c|c}\toprule
+Edge rep & multiplicity $n_i$ & vertex orbit indices & potential indices\\\midrule
+01&2&0,1&0,1\\
+05&1&0,3&2,2\\
+06&1&0,4&3,3\\
+12&2&1,2&4,5\\
+15&2&1,3&6,7\\
+16&2&1,4&8,9\\
+23&1&2,2&10,11\\
+25&2&2,3&12,13\\
+26&2&2,4&14,15\\\bottomrule
+\end{tabular}\quad
+\begin{tabular}{c|c|c}\toprule
+Face rep & multiplicity $m_k$ & potential indices\\\midrule
+015&2&0,2,6\\
+125&2&4,7,12\\
+235&1&10,13,13\\
+016&2&1,3,8\\
+126&2&5,9,14\\
+236&1&11,15,15\\\bottomrule
+\end{tabular}
+\end{center}
+Vertex orbit representatives are $(0,1,2,5,6)$ with counts $(1,2,2,1,1)$. Face order is pole 5 then pole 6, each with ring edge $i,i+1\bmod5$, in increasing $i$; edges are lexicographic unordered pairs. The sixteen potential indices label incidence orbits. Direct graph expansion of all thirty face--edge incidences verifies identical potential usage on the edge and face sides.
+
+With common polynomial potential $\Phi_j(h,\tau)$ on each incidence orbit, define
+\[
+ E_i=n_i[G-(a_v+a_w)\theta-\Phi_{j_f}(h_f,\tau_f)-\Phi_{j_g}(h_g,\tau_g)],\qquad
+ F_k=m_k\sum_{e\subset f}\Phi_{j_e}(h_f,\tau_{fe}).
+\]
+On summing over actual edges and faces with their orbit multiplicities divided out, the potentials cancel incidence by incidence and vertex weights sum using $\sum_{e\ni v}\theta=\pi$. Hence
+\[
+ S/2=\pi\sum_{\rm vertices} a_v+\sum_{\rm edges}E_i/n_i+\sum_{\rm faces}F_k/m_k .
+\]
+This mixed edge--triangle dual uses full local triangle states rather than a purely edgewise relaxation.
+
+Use the exact integer coefficients of \code{small.js}, scale $10^7$. The vertex numerators, in order, are
+\[2932481,\quad3433313,\quad3259528,\quad4022556,\quad3414294,\]
+with weighted numerator $23755013$. Sixteen potentials are literal rational polynomials in the code. Their coefficient layout is
+\[\begin{gathered}h,h^2,s,\tau,\tau^2,\tau^3,\\ h\tau,h^2\tau,s\tau,h\tau^2,h^2\tau^2,s\tau^2.\end{gathered}\]
+The $s$ and $h^2\tau^2$ coefficients are zero. The nine edge caps followed by six face caps have numerators
+\[
+\begin{array}{rrrrr}
+4644664&821518&1605365&2381644&1275895\\
+1491096&207659&2544979&2134404&-10953946\\
+-11318529&-4500735&-10304039&-11459025&-5425087 .
+\end{array}
+\]
+Their sum is $-36854137$. All thirty-three final interval chart cases certify the corresponding upper bounds, with the geometry cuts above, (2), the conditioned $q$ cutoffs (including the designated cutoff in both natural and centered bounds), and $b\le.1$ on the designated edge. The total is 1,994,261 bisection nodes, 130,377 impossible and 866,770 bounded leaves. Section~\ref{sec:intervals} gives exact chart coverage and arithmetic. Consequently
+\[
+ S/2\le \frac{23755013\pi-36854137}{10^7}
+ <\frac{3777443732673494667}{10^{18}}<3.78025<A_*/2 .
+\]
+This contradicts maximality. Thus \emph{every spoke of a global maximizing strict T5 has $b>.1$}.
+\section{Second branch: the exact equality anchor}
+Let $z=5-2\sqrt5=\tan^2(\pi/5)$ and $h_0=(z+2)^{-1/2}$. Write the regular-bipyramid edge angles as
+\[
+ \theta_{\rm sp}=\pi/5,\quad\theta_{\rm ring}=3\pi/10,\quad
+ y_{\rm sp}=h_0\sqrt z,\quad y_{\rm ring}=h_0/\sqrt z,\quad b_i^0=\arctan y_i.
+\]
+Indeed all ten regular triangles have support $h_0$ (their plane through a pole and consecutive equatorial points has equation $x/\cos(\pi/5)+z_{\rm coordinate}=1$ in suitable coordinates), and $2b_{\rm sp}^0+b_{\rm ring}^0=\pi/2$. These constants are exact. Use new, anchored edge weight sums
+\[
+ w_{\rm sp}=\frac{h_0(z+3)}{2(z+1)},\quad w_{\rm ring}=h_0,
+ \quad a_{\rm ring}=w_{\rm ring}/2,\quad a_{\rm pole}=w_{\rm sp}-a_{\rm ring},
+\]
+distinct from the bare localization weights. Define
+\[
+ e_i(h,\tau)=\tfrac12\{(1-h^2)\sin\tau\cos\tau-w_i\arctan(\tan\tau/h)\}.
+\]
+By the signed endpoint geometry, $G_i-w_i\theta=e_i(h_f,\tau_f)+e_i(h_g,\tau_g)$. Exact linear derivatives at the regular point are
+\[
+ p_{\rm sp}=\frac{\sqrt z(1-z)}{4(z+1)^2},\quad
+ p_{\rm ring}=-2p_{\rm sp},\qquad q_0=-\frac1{(z+1)(z+2)} .
+\]
+These follow by differentiation: along equal $h,\tau$, $G=(1-h^2)\sin\tau\cos\tau$, $\theta=\arctan(\tan\tau/h)$, and each endpoint contributes half. The displayed $w_i$ solve exactly the common $\tau$ derivative and cancellation of $2p_{\rm sp}+p_{\rm ring}$.
+
+Define $a=h-h_0$, $t=\tau-b_i^0$ and
+\[
+ \Phi_i(h,\tau)=p_i a+q_0t+P_i(a,t).
+\]
+In the monomial order
+$(a^2,at,t^2,a^3,a^2t,at^2,t^3,a^4,a^3t,a^2t^2,at^3,t^4)$,
+the exact coefficient numerators over $10^8$ are
+\[
+\begin{array}{r|rrrr}
+\mathrm{sp}&6322415&-7569920&-748233&-11734426\\
+&-60000000&-12912986&-11857736&-60000000\\
+&-60000000&-60000000&-46200887&-7219227\\
+\mathrm{ring}&-23472826&-9569563&-12071111&-60000000\\
+&-40735473&10078260&-8713803&-60000000\\
+&60000000&44226183&-22950260&1326830 .
+\end{array}
+\]
+Let $E_i^0=G_i^0-w_i\theta_i^0$, where $G_i^0=(1-h_0^2)y_i/(1+y_i^2)$. Define the \emph{centered} edge and face scores
+\[
+ \mathcal E_i=G-w_i\theta-\Phi_i(h_f,\tau_f)-\Phi_i(h_g,\tau_g)-E_i^0,
+\]
+\[
+ \mathcal F=\Phi_{\rm sp}(h,\tau_1)+\Phi_{\rm sp}(h,\tau_2)+\Phi_{\rm ring}(h,\tau_3).
+\]
+The face linear terms vanish identically, by $2p_{\rm sp}+p_{\rm ring}=0$ and $\sum\tau=\sum b^0=\pi/2$. All incidence potentials again cancel:
+\[
+ \sum_e\mathcal E_i+\sum_f\mathcal F
+ = S/2-\pi(5a_{\rm ring}+2a_{\rm pole})-10E_{\rm sp}^0-5E_{\rm ring}^0
+ = (S-A_*)/2 .
+\]
+The last equality follows by evaluating the identity on the regular bipyramid, where every centered score vanishes exactly.
+
+\subsection{Strict local certificate}
+For each endpoint $R_i(a,t)=\Phi_i-e_i+e_i(h_0,b_i^0)$ has zero value and gradient at the origin of centered coordinates. The face polynomial likewise has zero value and gradient. In local coordinates $(a,u,v)$ with $u,v$ the spoke deviations, its ring deviation is $-u-v$.
+The exact radial-Hessian certificate in \code{local.js} proves that throughout the endpoint square or face cube of coordinate radius $1/30$, the endpoint residual is strictly positive and the face polynomial strictly negative away from zero. Normalize any nonzero coordinate vector $x$ by $\rho=\|x\|_\infty$ and $d=x/\rho$. One of the direction coordinates is $\pm1$; all others are in $[-1,1]$. The checker covers these fourteen direction charts, all radial positions $t\rho\in[0,1/30]$, and proves strict positive radial second derivative for the endpoints and negative for the face. Taylor's integral identity
+\[
+ f(x)=\int_0^1(1-t)x^\top D^2f(tx)x\,dt
+\]
+for zero value and gradient converts that sign to the desired strict inequality. For reproducibility, put $s=\sin\tau$, $c=\cos\tau$ and $D=h^2c^2+s^2$. Direct differentiation gives\[\begin{aligned}e_{hh}&=-sc-w_i hsc^3/D^2,\\e_{h\tau}&=-h\cos(2\tau)+w_i(h^2c^2-s^2)/(2D^2),\\e_{\tau\tau}&=-(1-h^2)\sin(2\tau)+w_i h(1-h^2)\sin(2\tau)/(2D^2).\end{aligned}\]Subtract these from the ordinary polynomial Hessian for each endpoint residual. For the face, substitute the ring deviation $-u-v$ into the third polynomial and apply the chain rule; the implementation uses the orthogonal direction coordinates $(u+v)/\sqrt2,(u-v)/\sqrt2$. See the attached local proof and exact checker. There are 63,076 nodes and 31,545 accepted leaves, minimum certified positive lower bound $6.971025409696605\cdot10^{-9}$. The ring face coordinate may range twice as far as either spoke coordinate and is already included by the exact relation $-u-v$.
+
+Thus an edge score is nonpositive if both endpoint pairs lie in their local squares, with equality only when both are exactly regular. A face score is nonpositive in its local cube, with equality only at the regular triangle.
+
+\subsection{Global chart certificate}
+The complement of those local boxes is covered by \code{anchored.js}, with the same exact edge geometry, support, chord and bare deficit cuts, plus $b\ge.1$ for spokes. It computes exact interval anchor constants, evaluating the algebraic square roots with validated square bounds and the arctangents with Taylor remainder bounds. For faces, the distinguished centered ring variable is $u=\tau_{\rm ring}-b_{\rm ring}^0$, the two spoke deviations are $-u/2\pm d$ with $d\ge0$ by exchange symmetry. Thus only the centered polynomial need be evaluated for the face. Edge linear terms are grouped via $h_f+h_g-2h_0$ and $2(b-b_i^0)$, while free polynomials are evaluated in centered coordinates. A box is accepted either by the certified local radius or by a strictly negative outward score upper bound; geometrically impossible boxes are cut.
+
+All seven global cases pass, with 384,671 nodes, 17,556 cuts, 172,791 strictly bounded leaves, and 1,992 local-Hessian leaves. Therefore every centered score is nonpositive, and equality in their sum implies every face has its exact regular support and opposite angles. In particular every spoke chord is $\sqrt2$, so each pole is orthogonal to all five distinct ring vertices. Distinct nonparallel pole vectors would have only two common orthogonal unit vectors; the poles must therefore be antipodal, with all ring vertices equatorial. The ring edges have the regular chord length $2\sin(\pi/5)$; their convex cyclic order forces all five central gaps to equal $2\pi/5$ (a major gap of $8\pi/5$ together with four gaps of $2\pi/5$ is impossible). Thus the maximizing hull is exactly the regular pentagonal bipyramid. This proves the theorem.
+\section{Exact interval chart coverage and arithmetic}\label{sec:intervals}
+Both global checkers use the same chart decomposition as the preceding strict T4 certificate. Write $K=(1-H^2)(1-J^2)$. The regular tangent chart uses $y=\tan b\in[.01,1]$ and reciprocal chart $y=\cot b\in[0,1]$. Their chord squares are respectively
+\[
+ \frac{Ky^2}{(1+y^2)(y^2+H^2J^2)},\qquad
+ \frac{Ky^2}{(1+y^2)(1+H^2J^2y^2)}.
+\]
+Both are bounded by $K$. In the first chart the chord constraint also gives $|\tan m|\le\sqrt{K/.01-1}$ on feasible boxes. For the small tangent chart $0<y\le.01$, write $t=\tan\theta=y/H$ and $r=\tan m=-J/t$. Then $y=Ht,J=-rt$, $\theta=\arctan t,m=\arctan r$, and $\ell^2=K/((1+y^2)(1+r^2))$. Because $q\ge-.0307$, $G\le y$ and $b\le y$, one has $s_i\theta<.046$, hence $\theta<.067$, $\tan\theta<.1$; the chord bound gives $|r|<10$. The small chart $t\in[0,.1],r\in[-10,10]$ handles the joint-zero singularity and covers all remaining actual states.
+
+The implementation uses outward binary64 dyadic interval arithmetic. Each standard nearest-rounded basic operation is enclosed by a strictly greater and strictly smaller representable value; a fast positive successor padding is accepted only when strictly greater, otherwise exact bit successor is used. Arctangent uses reciprocal and $\pi/4$ reductions and alternating Taylor bounds. Cosine upper bounds use thirteen alternating terms in the allowed angular interval. Candidate square roots are increased or decreased until an outward square bound validates the claimed enclosure. Centered estimates use interval automatic derivatives and outward displacement, and are skipped for singular derivatives. Chord/angle clips of feasible states are used only in natural interval evaluation; midpoint and gradient paths are not restricted by feasible-only conditions. In the conditioned small-spoke source the designated cutoff is used in both natural and centered $q$ checks.
+
+No ordinary floating-point maximization, numerical sample, or tolerance assertion is relied on as proof. The search heuristics and preliminary failed coefficient fits generate candidate bounds only. Bisection covers both children and any unresolved or exhausted branch is reported as failure. The final unified replay has none.
+\section{Reproducibility and status}
+Run \code{python replay.py} using the supplied companion files and root replay manifest; no third-party numerical libraries are required. The final independent unified replay completed the following mathematically distinct interval trees:
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Certificate&cases/charts&nodes\\\midrule
+Bare q caps (scaled BigInt)&2&4,694\\
+Conditioned small-spoke branch&33&1,994,261\\
+Anchored regular-spoke global branch&7&384,671\\
+Anchored local radial-Hessian charts&14&63,076\\\bottomrule
+\end{tabular}
+\end{center}
+The last three rows total 2,442,008 interval nodes, plus the two bare trees. Repeated independent worker replays are not added. Each complete bisection tree satisfies $N=2L-1$, including local-Hessian leaves. The manifest records exact expected outputs, source hashes and branch arguments. Multiple nonauthor internal reviewers independently checked the two complementary global proofs, the weighted-centroid support lemma, conditioned deficit arithmetic, incidence aggregation, algebraic stationarity, Taylor integral certificate, all directed interval cuts and equality geometry. Independent code replays agree. This is a certified computer-assisted proof subject to external mathematical review; no assertion of external refereeing or formal theorem-prover verification is made.
+
+\section*{Primary sources and attribution}
+Freeman, Hoehner, Ledford, Pack and Walters, \href{https://arxiv.org/abs/2212.12778}{\emph{Surface areas of equifacetal polytopes inscribed in the unit sphere}, arXiv:2212.12778v2}, Conjecture 1.2. Their Theorem 1.1 addresses the congruent-facet subclass. Donahue, Hoehner and Li, \href{https://doi.org/10.1107/S2053273320015089}{\emph{The maximum surface area polyhedron with five vertices inscribed in the sphere}, Acta Crystallographica A (2021)}, Theorem 1 and their discussion of the seven-vertex target, also arXiv:2005.13660. Classical four- and six-vertex maxima, Cauchy's projection formula, cyclic triangle geometry and the normal-cell Voronoi machinery are prior. The earlier linked work gave exact restricted graph exclusions, not the full conjecture; the present two T5 certificates close the remaining case. Recent ninety-day and older primary-source and canonical-repository checks did not locate an existing proof of the full conjecture; novelty and priority remain provisional pending external review.
+\end{document}

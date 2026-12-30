@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 09:15 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual latest main, primary version, rolling 90-day and older literature before proof/release.
+Updated 30 December 2026, 11:29 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual latest main, primary version, rolling 90-day and older literature before proof/release.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
@@ -312,3 +312,14 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Flagship geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Single-point surface increment, stronger high-area localization | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Single-Point-Increment-Localization/README.md) |
 
 | Flagship geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Strict T4 excluded by mixed edge/triangle certificate; only strict T5 remains | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Strict-T4-Mixed-Edge-Face-Certificate/README.md) |
+
+## Current scope reservations, 11:29 UTC
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Entire unrestricted seven-vertex conjecture and equality | [Audited proof package](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem/README.md) |
+| Differential geometry | Blohmann–Taho 2612.46504v1 | E1–E5 elasticity including finite-rank Gauss-map decorations | Published audited scope |
+| Algebra | Meng 2612.46693v1 | Arbitrary mixed exponent sequence idempotence and subunit valuations | Published audited scope |
+| Lie groups | Dzhenzher 2612.46776v1 | Connected perfectness classification; optional noncompact skeleton extension separate | Core published; companion research reserved |
+| Complex dynamics | Trappmann 1008.1409v3 | Off-unit affine classification, unit-irrational small-divisors and nonreal nonlinear extensions | Core under assembly; companions under review |
+| Combinatorics | Damnjanović–Gupta–Maccarello 2612.45604v1 | Colored nested matching extrema in long circulant hosts | Reserved for independent review |
