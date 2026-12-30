@@ -9,3 +9,5 @@ This also gives the same support structure for every extremal series in Landau's
 Source: [Forgotten Open Questions, Question 15](https://hexagonmath.org/pdf/2612.07480v2), and [Révész (2007)](https://www.renyi.hu/~revesz/ChakalovLandauSerdica.pdf). Exact value of the Landau constant, uniqueness in the upper range, individual support positions, and finite-degree pauses remain separate questions.
 
 [Companion: negative feasibility endpoint sharp degree and height rates](../Revesz-NegativeFeasibilityEndpoint-SharpDegreeAndHeightRates-20261230/README.md)
+
+[Lean signed lower optimizer phase](Lean/SignedLowerPhase/README.md)

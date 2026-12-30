@@ -1,0 +1,36 @@
+import Revesz
+
+#print axioms Revesz.sin_mul_bound
+#print axioms Revesz.deficit_identity
+#print axioms Revesz.deficit_nonneg
+#print axioms Revesz.deficit_mul_bound
+#print axioms Revesz.deficit_nonneg_terms
+#print axioms Revesz.deficit_summable
+#print axioms Revesz.sine_ratio_limit
+#print axioms Revesz.finite_moment_bound
+#print axioms Revesz.moment_iff
+#print axioms Revesz.cos_summable
+#print axioms Revesz.deficit_tsum
+#print axioms Revesz.tailSeries_zero
+#print axioms Revesz.tailSeries_le_mass
+#print axioms Revesz.neg_mass_lower
+#print axioms Revesz.pos_mass_lower
+#print axioms Revesz.neg_mass_exact_iff
+#print axioms Revesz.parity_forced
+#print axioms Revesz.tailSeries_pi_period
+#print axioms Revesz.shift_signed
+#print axioms Revesz.pos_mass_exact_iff
+#print axioms Revesz.quadratic_summable
+#print axioms Revesz.quadratic_mass
+#print axioms Revesz.quadratic_moment
+#print axioms Revesz.quadratic_attains
+#print axioms Revesz.quadraticOK
+#print axioms Revesz.positive_all_minimizers
+#print axioms Revesz.negative_all_minimizers
+#print axioms Revesz.small_unique
+#print axioms Revesz.endpoint_unique
+#print axioms Revesz.positive_endpoint_unique
+#print axioms Revesz.negative_endpoint_unique
+#print axioms Revesz.mass_moment_lower
+#print axioms Revesz.positive_strict_gap
+#print axioms Revesz.negative_strict_gap

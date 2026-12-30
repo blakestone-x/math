@@ -221,4 +221,7 @@
 
 | Harmonic analysis | [Révész negative feasibility endpoint](Analysis/Revesz-NegativeFeasibilityEndpoint-SharpDegreeAndHeightRates-20261230/README.md): common positive endpoint atom and support gap give matching quadratic finite-degree convergence and sharp inverse-square-root height divergence, with Kim's earlier endpoint and upper bound credited. |
 
+| Number theory | [Joint Frobenius and genus gap-adjoining law](Number-Theory/Zhou-FrobeniusGenus-AdjoiningGap-JointFareyLaw-ExactDensitySupportAndAllMixedMoments-20261230/README.md): exact Farey mixture, finite joint density and support, discrepancy law and all mixed moments with sharp Kolmogorov order. |
+| Formal harmonic analysis | [Révész signed lower optimizer phase](Analysis/LandauRevesz-ExtremalCosineSeries-AllFeasibleSignedParameters-ExactSparsityPhase-20261230/Lean/SignedLowerPhase/README.md): 34 Lean declarations for actual summable cosine series, both signs, precise all minimizers and strict threshold mass gap. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
