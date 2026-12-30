@@ -1,0 +1,3 @@
+# Verification
+
+Two independent analytic reviews (one by a separate referee and one by the research supervisor) checked the compactness reductions, both rank-one regimes, the lower Hessian bound on the small eigenvalue, and the positive limiting large-eigenvalue Hessian. Both passed. No finite numerical test is needed for this analytic result; numerical explorations are not included as proof. Primary source: https://arxiv.org/abs/2612.45539v1, Proposition 4.11 (right neighborhood prior), Theorem 4.12 (strict left endpoint explicitly undecided), and Lemma 4.1 (invertible Hessian test). Earlier Eriksson AIRR report §6 is prior for other obstructions. Scope remains fixed p∈(1,2) in dimension two; no explicit neighborhood size or q=1 claim.

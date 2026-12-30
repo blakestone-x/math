@@ -15,3 +15,5 @@ Read manuscript.tex and VERIFICATION.md. Run `node checker.js` and `node indepen
 
 
 [Compiled manuscript](manuscript.pdf).
+
+[Exact 24-variable consecutive-label factorization](Consecutive-Label-Factorization/README.md): equivalent bounded integer Laurent identity and necessary restrictions; existence remains unresolved.

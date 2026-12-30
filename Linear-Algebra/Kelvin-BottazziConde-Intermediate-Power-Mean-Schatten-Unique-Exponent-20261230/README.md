@@ -9,3 +9,5 @@ This answers the intermediate-exponent part of Bottazzi–Conde [arXiv:2612.4553
 The manuscript contains the two short witness proofs and an independently audited alternative upper-wedge proof. Two independent analytical checks of each main wedge passed. This is research evidence, not external peer review or machine formalization.
 
 [Compiled manuscript](manuscript.pdf).
+
+[Dimension-two companion](Dimension-Two-Left-Neighborhood/README.md): for every fixed intermediate p, the norm-admissible interval has lower endpoint strictly below p. No trace-norm or full endpoint claim.

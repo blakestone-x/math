@@ -514,3 +514,15 @@ Six independently audited source packets; compiled editable manuscripts and reta
 240. [Single-point completeness tests for nonstationary Moran digit measures](Analysis/Kelvin-MaoOuyangWu-Moran-Single-Point-Completeness-Grid-Zero-Matrix-20261230/README.md). Explicit universal frequency for stipulated matrix grid-zero laws, weight uniformization; complete consecutive-digit test criteria and integer exceptions. No universal existence claim.
 
 Five independently audited source packets; compiled proofs, exact retained diagnostics where applicable, no external priority or peer-review assertion.
+
+241. [Complete split-graph full P-vertex classification](Graph-Theory/Kelvin-RaickwadeHowlader-Full-P-Vertex-Split-Graphs-20261230/README.md). Every split graph of minimum degree ≥2 has an integer realization; any-choice pendant-pair peeling solves arbitrary split graphs. Prior diamond, pendant reduction and special cases credited.
+
+242. [Off-diagonal path-matching Ramsey numbers for nonzero residues](Combinatorics/Kelvin-HuWang-Offdiagonal-Path-Matching-Ramsey-Nonzero-Residues-20261230/README.md). Exact formula, new mixed-residue case with largest target congruent to 1 modulo 3; DGS and Hu–Wang covered cases credited. No divisible-by-three claim.
+
+243. [Tiny zero-sum multiplicity-removal counterexample and unique orbit](Additive-Combinatorics/Kelvin-MuQiYang-Tiny-Zero-Sum-Multiplicity-Counterexample-20261230/README.md). Explicit C2×C6 witness disproves proposed unconditional inverse multiplicity conclusion; precisely one automorphism orbit of low-multiplicity extremizers in this group. Fan et al direct constant is prior.
+
+Same-source companion to entry 236: [Strict dimension-two lower endpoint](Linear-Algebra/Kelvin-BottazziConde-Intermediate-Power-Mean-Schatten-Unique-Exponent-20261230/Dimension-Two-Left-Neighborhood/README.md). For each fixed 1<p<2 a_p<p; no explicit interval size or trace norm conclusion.
+
+Same-source companion to entry 239: [Exact 24-variable Laurent factorization](Graph-Theory/Kelvin-RozmanSparl-Odd-Tetravalent-Cayley-Harmonic-Kernel-20261230/Consecutive-Label-Factorization/README.md). Equivalent bounded integer formulation and necessary restrictions; no consecutive-label solution.
+
+Three independently audited source packets and two same-source companions. Compiled editable manuscripts and retained exact checkers where applicable; external priority and peer review remain provisional.
