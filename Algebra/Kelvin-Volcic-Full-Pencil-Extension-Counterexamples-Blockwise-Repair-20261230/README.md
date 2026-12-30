@@ -5,3 +5,7 @@ Specific counterexamples to Theorem A, Proposition 3.2, Theorem 3.3, Proposition
 The irreducible completion lemma and two-sided gluing construction are credited to the source. Fox's 2026 Example 2.11 is credited for the shift mechanism. This note does not claim that the main rational Positivstellensatz is false.
 
 Compile manuscript.tex twice with pdflatex. The independent proofs and scope are analytic.
+
+
+## Targeted repair in the main proof
+[Theorem 5.2 local domain-extension repair](Theorem52-Local-Extension-Repair/README.md): the exact free-skew-field data satisfy the corrected blockwise condition. This verifies only the extension step and small monic-positivity perturbation, not the complete positivity theorem or other downstream uses.

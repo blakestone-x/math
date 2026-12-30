@@ -9,3 +9,7 @@ The irreducible pencil construction and noncommutative rank theory are prior, as
 [Manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Verification](VERIFICATION.md)
 
 Independently internally reviewed; external peer review and absolute priority are not claimed.
+
+
+## Independent alternate proof
+[Direct affine dimension-surplus proof](Direct-Affine-Alternate-Proof/README.md), independently audited. Same theorem, not a second discovery.
