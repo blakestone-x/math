@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 18:32 CST — complete invariant-law classification for finite total rank-deletion rate
+
+**[Full classification](Probability/VargheseGrahamStarr-MultirankThinning-StationaryTransforms-RegularVariationAttraction-20261230/SummableRatesFullInvariantClassification/README.md) and [adjacent-ratio phase](Probability/VargheseGrahamStarr-MultirankThinning-StationaryTransforms-RegularVariationAttraction-20261230/SummableRatesAdjacentRatioPhase/README.md).** For all strictly positive summable rank rates, exactly the invariant mass partitions arise by a stationary positive log-increment environment independent of the explicit product of geometric index gaps. Exact recovery and mixture classification; sharp adjacent-ratio attraction. Not the independent unit-rate thinning conjecture. Two hard internal audits; prior geometric special case credited; external priority provisional.
+
 ### 18:29 CST — exact prime-subset binary correlation spectrum
 
 **[Large-prime-subset extension of Chowla](Number-Theory/Krishnamoorthy-Chowla-LargePrimeSubsets-Counterexample-ExactBinaryCorrelationSpectrum-AllShifts-20261230/README.md).** A counterexample to Krishnamoorthy's proposed all-large-prime-subset vanishing, with the complete possible binary correlation spectrum for every positive shift (all logarithmic limits and all existing ordinary limits, every value attained ordinarily). This is not a refutation of ordinary all-prime Chowla. Prior paperfolding autocorrelations and pretentious methods are credited. Two independent internal hard checks; external priority provisional.

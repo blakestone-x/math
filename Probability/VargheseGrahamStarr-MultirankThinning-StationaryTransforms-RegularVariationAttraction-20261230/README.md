@@ -12,3 +12,6 @@ The rank-one Gamma law and multirank model are credited to the source. No unrest
 
 
 [Summable-rate ballistic front and RV profile](SummableRatesBallisticProfile/README.md), distinct coherent geometric-attenuation model; no invariant RV law.
+
+
+**Summable positive rank rates: full invariant law and adjacent-ratio phase.** [Classification](SummableRatesFullInvariantClassification/README.md) by independent stationary positive log-increment environment plus exact geometric gaps, including all mixtures; [phase diagram](SummableRatesAdjacentRatioPhase/README.md) for arbitrary summable rates. Scope: strictly decreasing positive infinite normalized mass partitions, not independent rate-one thinning. Both internally audited; priority provisional.
