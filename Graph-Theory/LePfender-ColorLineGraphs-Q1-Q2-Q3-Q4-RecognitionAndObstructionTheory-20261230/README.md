@@ -12,3 +12,7 @@ Four main questions posed by [Le and Pfender (2020), §6](https://arxiv.org/abs/
 The characterization in Question 3 is an effective finite enumeration with an explicit size bound, rather than a short manually listed family. The related separate question on bridgeless cubic graphs is not claimed here.
 
 [Paper (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Diagnostic](verify.py) · [Verification](VERIFICATION.md)
+
+## Formal rigidity and lift
+
+[Lean 4 exact-one characterization, actual proper-root construction and Latin lift](Lean/ExactOneRigidity/README.md).
