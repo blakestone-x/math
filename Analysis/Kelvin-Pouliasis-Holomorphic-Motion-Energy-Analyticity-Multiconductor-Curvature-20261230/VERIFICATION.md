@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor analytical reviews passed both the single-compact and multiconductor theorems (December 30, 2026). Both reconstructed the transport and coercivity argument, norm-analytic operator expansion, actual equilibrium measure formula, exact curvature and equality identities, condenser representers for each plate-mass functional, actual signed measure attainment, and positive-definite matrix inverse. In particular, the reviewers checked that Harnack is used on the positive scalar quadratic form itself, not as a pointwise inequality integrated against a signed product measure. They checked the projected coordinate vectors in the zero-sum charge space and the distinction between the general signed problem and the ordinary two-plate condenser.
+
+Primary prior credit includes the source theorem and Sections 2.1–2.3, Pouliasis 2021 Theorem 3.1 (already arbitrary both-moving superharmonic energy and subharmonic capacity), its weak-star continuity results, and the classical condenser theorem. The focused recent-90-day and older literature search found no identical combined result, but priority remains provisional and an external problem registry could not be fully inspected. No numerical or formal proof-assistant verification is claimed.
+
+The standalone LaTeX source compiled twice with no reported overfull or undefined-reference warnings; all five PDF pages were visually inspected.

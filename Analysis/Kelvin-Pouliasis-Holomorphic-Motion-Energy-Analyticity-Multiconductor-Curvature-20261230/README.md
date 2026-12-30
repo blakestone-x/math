@@ -1,0 +1,7 @@
+# Energy-norm analyticity of equilibrium charges under holomorphic motions
+
+For arbitrary planar compact sets of positive logarithmic capacity transported by holomorphic motions fixing infinity, this manuscript proves real-analytic dependence of their actual equilibrium measure in the fixed logarithmic-energy Hilbert space, and the exact Laplacian formula relating log capacity to the energy of its two first derivatives. It also treats any finite family of disjoint positive-capacity compact plates with prescribed signed net charges, proving attainment by actual measures, analytic response matrices and exact Loewner curvature identities.
+
+Primary source: [Pouliasis, arXiv:2612.45719v1](https://arxiv.org/abs/2612.45719v1), Theorem 1.1 and Sections 2.1–2.3. The scalar capacity analyticity is prior, as are the scalar sign results for two simultaneously moving arbitrary compact plates in [Pouliasis 2021, Theorem 3.1](https://doi.org/10.4153/S000843952000048X), weak-star continuity in that paper, and earlier one-moving-plate and doubly connected results. The additional scope here is strong energy-norm analyticity, exact distribution-free derivative identities, and signed multipolar matrix response. This is not a claim about Ahlfors capacity, total variation derivatives, or prescribed per-plate signs for three or more plates.
+
+Two independent analytical reviewers reproduced the proof. See [verification](VERIFICATION.md). [Manuscript](manuscript.pdf) · [Editable source](manuscript.tex). Research draft; no external expert acceptance claimed.
