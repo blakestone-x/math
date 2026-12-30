@@ -1,0 +1,7 @@
+# Verification record
+
+The exact 15,584-byte frozen proof was independently reconstructed by the coordinating reviewer and dedicated literature/audit worker; both returned hard mathematical passes. They checked generic full-row-rank odds, distinct rational poles, compact submersion and bad-set volume bounds, the full-dimensional sums of shifts, Fubini transfer of null sets at every translated step, commuting finite differences on locally integrable margin potentials, distributional coefficient comparisons, and conditional odds-fiber density uniqueness.
+
+The primary 2011 Byrne thesis, printed p. 16, was read directly. Immediately after Theorem 1.7.1 the author writes, “It is unclear if the converse is true,” regarding arbitrary rectangular strong hyper Markov tables. Corollary 1.7.2 gives margin sufficiency. Byrne–Dawid 2014 Theorems 4–5 and Example 9 state the general construction and cite necessity only for 2×2; Geiger–Heckerman's local-plus-global independence theorem is distinct. Targeted historical and current searches found no matching unrestricted positive-density rectangular converse. The earlier companion's local-log-integrability theorem is explicitly credited. Priority remains provisional rather than externally certified.
+
+The final mathematical proof compiled twice without warnings or overfull/underfull boxes; all six rendered pages were visually inspected. No external peer review or Lean formalization is claimed.
