@@ -1,5 +1,9 @@
 # Ranked research programs worth reading first
 
+### Kelvin: no local geodesic neighborhood in the full Gromov–Hausdorff class (30 December)
+
+- **[Full Gromov–Hausdorff class nowhere locally geodesic](Metric-Geometry/Kelvin-Vikhrov-Full-Gromov-Hausdorff-Class-Nowhere-Locally-Geodesic-20261230/README.md)** — arbitrarily close strictly indecomposable pairs in every neighborhood of every nonempty metric space, preserving boundedness and separability. Exact intermediate-reflecting transplantation of Vikhrov’s prior bounded pair; compact-only GH remains geodesic. [Three-page proof](Metric-Geometry/Kelvin-Vikhrov-Full-Gromov-Hausdorff-Class-Nowhere-Locally-Geodesic-20261230/manuscript.pdf), two independent internal checks.
+
 ### Kelvin: all standard rank-one horospherical equilateral dimensions (30 December)
 
 - **[Quaternionic and octonionic Heisenberg exact equilateral dimensions](Metric-Geometry/Kelvin-Jiang-Cai-Yu-Quaternionic-Octonionic-Heisenberg-Exact-Equilateral-Dimensions-20261230/README.md)** — quaternionic 4n+4 for every n≥1, exceptional octonionic 16, completing the topological-dimension-plus-one pattern alongside prior real and complex results for standard Cygan metrics. [Four-page proof](Metric-Geometry/Kelvin-Jiang-Cai-Yu-Quaternionic-Octonionic-Heisenberg-Exact-Equilateral-Dimensions-20261230/manuscript.pdf), two independent checks per case. Jordan kernel and complex method prior; no claim for arbitrary H-type/CC metrics, external review pending.
