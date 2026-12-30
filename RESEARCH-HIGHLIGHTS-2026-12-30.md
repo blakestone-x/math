@@ -224,4 +224,7 @@
 | Number theory | [Joint Frobenius and genus gap-adjoining law](Number-Theory/Zhou-FrobeniusGenus-AdjoiningGap-JointFareyLaw-ExactDensitySupportAndAllMixedMoments-20261230/README.md): exact Farey mixture, finite joint density and support, discrepancy law and all mixed moments with sharp Kolmogorov order. |
 | Formal harmonic analysis | [Révész signed lower optimizer phase](Analysis/LandauRevesz-ExtremalCosineSeries-AllFeasibleSignedParameters-ExactSparsityPhase-20261230/Lean/SignedLowerPhase/README.md): 34 Lean declarations for actual summable cosine series, both signs, precise all minimizers and strict threshold mass gap. |
 
+| Geometry | [The metric cone of every polyhedral norm](Geometry/AlvarezPaiva-MetricCone-MO162901-AllPolyhedralNorms-ExactThompsonComponent-20261230/README.md): canonical segment-summand classification of its entire Thompson component, answering the 2014 Álvarez Paiva question. [Max-norm rigidity](Geometry/AlvarezPaiva-MetricCone-MO162901-MaxNormExactRigidity-20261230/README.md) also holds with one-way equality preservation in dimensions at least three. |
+| Formal mathematics | [Saffari–Vaughan finite averaging](Number-Theory/SaffariVaughan-ForgottenQuestionsIIQ7-ExactDickmanMixtures-NecessaryThreshold-20261230/Lean/ResidueAveraging/README.md): 30 Lean declarations for exact shifted residues, CRT covariance and weighted variance control. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

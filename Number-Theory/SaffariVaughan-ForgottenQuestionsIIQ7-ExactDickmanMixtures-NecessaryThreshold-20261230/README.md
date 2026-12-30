@@ -11,3 +11,7 @@ For an arbitrary nondecreasing unbounded cutoff p(n)=o(n), convergence at even o
 The original sufficiency question remains open. These are attained subsequential laws and obstruction bounds, not a classification of all limit laws or exact global extremes.
 
 [Paper (PDF)](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md)
+
+## Formal arithmetic component
+
+[Lean 4 residue averaging and covariance](Lean/ResidueAveraging/README.md).

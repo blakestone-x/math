@@ -1,0 +1,32 @@
+import Saffari
+
+#print axioms Saffari.reduced_coprime
+#print axioms Saffari.period_pos
+#print axioms Saffari.residue_compression
+#print axioms Saffari.affine_sum
+#print axioms Saffari.finEquiv_natCast
+#print axioms Saffari.full_period_sum
+#print axioms Saffari.full_affine_period
+#print axioms Saffari.crt_natCast
+#print axioms Saffari.crt_period_product
+#print axioms Saffari.periodic_prefix
+#print axioms Saffari.mean_unit
+#print axioms Saffari.periodic_mean_error
+#print axioms Saffari.seq_periodic
+#print axioms Saffari.seq_periodic_multiple
+#print axioms Saffari.crt_full_mean_product
+#print axioms Saffari.product_mean_error
+#print axioms Saffari.crt_covariance_bound
+#print axioms Saffari.residueStat_compressed
+#print axioms Saffari.compressedStat_unit
+#print axioms Saffari.shifted_residue_covariance
+#print axioms Saffari.grid_mean_error
+#print axioms Saffari.gcd_mul_period
+#print axioms Saffari.compressed_zero_grid
+#print axioms Saffari.compressed_minus_grid
+#print axioms Saffari.grid_sum_zmod
+#print axioms Saffari.compressed_full_mean
+#print axioms Saffari.shifted_residue_mean_error
+#print axioms Saffari.mean_weighted
+#print axioms Saffari.variance_expand
+#print axioms Saffari.weighted_variance_bound
