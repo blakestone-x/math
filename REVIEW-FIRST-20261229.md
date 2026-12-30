@@ -21,7 +21,15 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 10. **[Strong ball-covering of chordal circle and convex boundaries](Analysis/LangemetsMottusSaealle-StrongBallCovering-Q55-ConvexBoundaries-UniformChartObstruction-20261230/README.md).** Source Q5.5 affirmative and general geometric criterion; strict separation from UBCP on smooth full boundaries.
 
+11. **[Unconditional subset partition zeta natural boundaries](Number-Theory/Hunt-SubsetPartitionZeta-KFreeSquareful-UnconditionalNaturalBoundary-20261230/README.md).** Removes RH from the natural-boundary part of Hunt Theorem 1.4; not RH itself or all-candidate singularities.
+
 ## Recent dated release ledger
+
+### 20:16 CST — Unconditional partition zeta natural boundaries and opposite-side self-injectivity
+
+- **[Hunt Theorem 1.4 natural-boundary assertion without RH](Number-Theory/Hunt-SubsetPartitionZeta-KFreeSquareful-UnconditionalNaturalBoundary-20261230/README.md).** Every k-free and squareful subset partition zeta and log have entire imaginary-axis natural boundary. Unconditional critical-line simple zeros, zero density, sparse rays, prime scaling; Hunt source, Landau–Walfisz/Titchmarsh, Conrey/Ingham and Estermann credited. No claim RH, every candidate singularity, or AP family. Dual independent mathematical audits.
+- **[Partial transformation monoids Q10](Algebra/AlBarAssiriUmarZubairu-PartialTransformations-Q10-RightSelfInjectivityFailure-ShojiPriority-20261230/README.md).** Right self-injective iff |X|≤1, all finite/infinite sets. Historical left-side/representation extension priority to Shoji 1983 Theorem4.4/Cor4.5 (Q9 already answered). No new left or order-preserving claim. Dual audits.
+
 
 ### 20:12 CST — ETH-tight Hamiltonian preassignment and universal generalized φ-unimodality closure
 
