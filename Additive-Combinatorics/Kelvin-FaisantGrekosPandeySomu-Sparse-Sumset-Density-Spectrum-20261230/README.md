@@ -15,3 +15,5 @@ The proof uses a classical finite Fourier mixing estimate and a sequence of wide
 The proof is analytical, not a numerical conjecture. No claim is made to classify all other possible lower/upper density pairs or all zero-density sets B. Priority remains provisional.
 
 Files: paper.tex, paper.pdf, VERIFICATION.md. Compile LaTeX twice with pdflatex.
+
+**Follow-on:** [Complete lower–upper density-pair spectrum for every fixed k](Complete-All-K-Density-Pair-Spectrum/README.md) realizes both boundary edges for the constructed B with additional stage separation; no interior pair can occur.

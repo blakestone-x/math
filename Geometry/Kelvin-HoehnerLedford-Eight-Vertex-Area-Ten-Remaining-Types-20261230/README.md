@@ -32,3 +32,5 @@ All certificate comparisons use exact integer or rational arithmetic. Floating-p
 - [Sharp C²,¹ spherical convex-hull surface-area regularity](../Kelvin-Inscribed-Convex-Hull-Surface-Area-Sharp-C21-20261230/README.md) gives general differentiability across polygonal facet flips, not an additional global optimality theorem.
 
 - [Exact two-block spherical assembly and sharp square-root rigidity](C-Two-Block-Assembly-Sharp-Holder-Rigidity/README.md): exact relative rotation counts, second-order rigidity, and quantitative inverse stability for the fourteen-edge subframework. Global area maximization remains open.
+
+- [Common symmetric block shape localization](C-Common-Symmetric-Block-Shape-Localization/README.md): high-area shape rectangle for arbitrary relative proper rotation, exact four-band certificate. Not unrestricted optimality.
