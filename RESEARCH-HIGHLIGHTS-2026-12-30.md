@@ -336,4 +336,6 @@
 | Geometric group theory | [Translation-like wreath-product actions](Group-Theory/Seward-TranslationLikeWreathFunctor-FreeMonoidAllInfiniteBaseWreathProducts-20261230/README.md): preservation in both variables and free-monoid actions for all nontrivial finitely generated lamp groups and infinite finitely generated bases, including Seward’s motivating torsion example. General exponential-growth converse open. |
 | Algorithms | [Improved exact red-blue discretization](Graph-Algorithms/KozmaTan-OptimalDiscretization-ThreeEighthsBalance-ForestExtrema-FasterExactAlgorithm-20261230/README.md): improves smaller-side bound from 2n/5 to 3n/8 in general position and exact time to O*(1.94531^n) in arbitrary coordinates. The n/3 target remains open. |
 
+| Formal mathematics | [Pathwidth five constructive schema](Graph-Theory/KimLidickyMasarikPfender-PackingColoring-Q14-PathwidthFive-FialaGolovachReduction-20261230/Lean/SpineSchema/README.md): actual indexed path decomposition, recursive spine/handle assembly and the width sequence 2–5 in 47 checked Lean declarations. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
