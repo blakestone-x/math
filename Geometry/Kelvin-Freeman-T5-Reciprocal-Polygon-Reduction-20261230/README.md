@@ -11,10 +11,20 @@
 - [Standalone manuscript](manuscript.tex) / [PDF](manuscript.pdf)
 - [Verification and primary sources](VERIFICATION.md)
 - Two independent internal analytic audits passed, including the nonsimplicial classification. Classical stereographic and projective geometry, prior graph exclusions, the six-vertex maximum and planar-bipyramid results are credited.
-- Full unrestricted T5 interior, T4, and the remaining nonsimplicial competitors are open in this work. No external review or first-priority claim.
+- At the original reduction stage these cases remained open; the subsequent certificates below exclude all nonsimplicial cases and strict T4. No external review or first-priority claim.
 
 Compile with `pdflatex manuscript.tex` twice.
 
 
 ## Exact two-quadrilateral boundary exclusion
-[Certified remaining double-quad case](Double-Quad-Hyperbolic-Cycle-Certificate/README.md): upper bound 7.5603, below the conjectured optimum. Two independent reviewers replayed the exact 12,764-node interval certificate. One-quadrilateral and strict interior T5 and T4 remain open.
+[Certified remaining double-quad case](Double-Quad-Hyperbolic-Cycle-Certificate/README.md): upper bound 7.5603, below the conjectured optimum. Two independent reviewers replayed the exact 12,764-node interval certificate. Subsequent certificates exclude one-quadrilateral and strict T4 cases as well.
+
+
+## Current frontier: only strict T5 remains
+- [One-quadrilateral boundary exclusion](One-Quad-Conditional-Height-Certificate/README.md): all nonsimplicial origin-containing candidates excluded at area ≤ 7.5605.
+- [Strict T4 exclusion](Strict-T4-Mixed-Edge-Face-Certificate/README.md): with all preceding graph exclusions, only the strict pentagonal-bipyramid graph can maximize area.
+- [Single-point area increment](Single-Point-Increment-Localization/README.md): stronger exact geometric localization.
+- [Original-coordinate roof slopes and unrestricted-latitude stability](Original-Roof-Slope-Explicit-Stability/README.md): exact parameterization, explicit area deficit for apex midpoint ≤ 1/50 and centered azimuth cosines ≤ 1/3, and a rational obstruction to same-sign flattening.
+- [Two explicit local radii](Explicit-Local-Radii/README.md): vertex radius 1/400 and separate face-coordinate radius 1/75, with exact Hessian replay. No quantitative bridge between gauges or global high-area localization is asserted.
+
+The unrestricted strict T5 conjecture is still open. All listed progress is internally independently audited, with external review pending.
