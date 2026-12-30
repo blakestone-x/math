@@ -1,0 +1,7 @@
+# Verification scope
+
+Separate independent mathematical reconstructions checked the primary Gauss product theorem and the joint mixed-arity companion. The checks covered exponential-quantile tail and simplex-mark constants, all exact-collision components in arbitrary factorial moment orders, cross-row near/far comparisons including interleaved runs, truncated overlap moments, compensated small jumps, exact centering, and transfer to arbitrary absolutely continuous initial probability. The mixed-arity overlap bound and the negligible-identical-row hypothesis were separately verified.
+
+Primary sources checked include Hussain arXiv:2611.20421v1 Eq. (2.4) and Remark 3.2, Hussain–Shulga's published metric theorem, Hussain–Li–Shulga's growing-row metric work, Hu–Hussain–Yu's consecutive-product results, classical single-digit extreme/Poisson theory, Kifer–Varadhan arXiv:1604.05284 (independent inputs), and Kifer–Rapaport's nonconventional rare-cylinder Poisson laws. The research repository, public registry and targeted historical/current searches were checked. The precise result concerns dependent Gauss digit products, fixed arbitrary diverging row maps, exact joint marked extremes and stable sums; no first generic stable law or iid result is claimed. External priority remains provisional.
+
+These are prose proofs, not Lean formalizations or external peer review. The manuscript was built in two passes and visually inspected.
