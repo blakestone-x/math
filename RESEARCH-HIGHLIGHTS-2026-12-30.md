@@ -146,4 +146,6 @@
 | Probability/statistics | [Full hitting-CDF process bootstrap](Probability/AthreyaFuh-StarChain-FullHittingCDFProcess-c0-NormalShiftCriterion-UnbiasedBootstrap-20261230/README.md): arbitrary heterogeneous fixed-cycle star chains, all integer thresholds jointly in c0, exact supremum shift criterion and unbiased corrected bootstrap. |
 | Discrete geometry | [Near-exact universal illumination diameter constant](Geometry/Fukshansky-IlluminationDistance-NearExactUniversalDiameterConstant-MeanWidthVariance-20261230/README.md): continuous lower (n+1)/2 and upper √((n+1)²+17)/2, with covering-radius rounding retaining sharp leading diameter coefficient. |
 
+| Commutative algebra | [Smith equivalence and projective obstructions](Algebra/Smith-Hypersurface-ProjectiveObstructions-UniformIdentityStabilization-20261230/README.md): arbitrary hypersurface power chains and strict intersecting exponent chains classified by explicit projective layers; conditional uniform ≤d identity stabilization for arbitrary nested factors. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
