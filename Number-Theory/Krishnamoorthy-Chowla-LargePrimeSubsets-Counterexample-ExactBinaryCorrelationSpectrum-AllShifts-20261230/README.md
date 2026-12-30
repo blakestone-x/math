@@ -11,3 +11,6 @@ Two independent internal mathematical audits passed. Primary-source and recent/h
 
 
 [All odd-order correlation spectra](OddOrderSpectrum/README.md): exact attainable range of existing ordinary/logarithmic limits for every odd shift count; every value attained ordinarily, no general convergence claim.
+
+
+[Joint profile compactification and inverse law](JointProfilesAndInverseLaw/README.md): common Bernoulli-noise factor, nonclosed simultaneous binary profiles, exact finite binary ambiguity and full pretentious-law identification.

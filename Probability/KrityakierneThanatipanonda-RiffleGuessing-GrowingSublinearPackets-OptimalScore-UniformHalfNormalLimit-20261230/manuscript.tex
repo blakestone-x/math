@@ -1,0 +1,371 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Uniform optimal score limits for growing sublinear riffle packet counts}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $m=2^k\to\infty$ and $m=o(n)$ for an ordered deck of $n$
+cards shuffled by $k$ independent Gilbert--Shannon--Reeds riffles.
+For every actual optimal no-feedback guessing strategy the score,
+normalized by $\sqrt{n/m}$, converges to a sum of two independent
+half-normal variables divided by $\sqrt2$, with convergence of the
+mean and in Wasserstein--1. We prove uniform localization of
+maximizing guesses away from a vanishing end and middle fraction
+of positions, despite overlap of many packet mixture components.
+The score limit uses triangular binomial factorial moments.
+\end{abstract}
+
+\section{Statement and prior scope}
+The no-feedback player guesses each card independently of the
+unrevealed shuffle outcome, and may repeat guesses. The optimal
+expected score is the sum over positions of their largest marginal
+card probabilities. For $k$ fixed, Krityakierne--Thanatipanonda
+\cite{KT} determine the exact optimal strategy for sufficiently
+large $n$ and the leading mean. They explicitly note that their
+method does not give a uniform transition when $k$ grows
+(Section 6). Subsequent He~\cite{HeFixed} proves the full
+fixed-$k$ limiting score law and moment convergence. That
+fixed-parameter result is prior, not a claim here. Ciucu~\cite{Ciucu}
+studies other logarithmic-shuffle regimes, including the
+high-shuffle deterministic splitting strategy.
+
+\begin{theorem}\label{thm:main}
+Let $m=2^{k(n)}\to\infty$ and $a=n/m\to\infty$.
+For every sequence of optimal no-feedback guessing strategies,
+with score $X_n$,
+\[
+ \frac{X_n}{\sqrt a}\Rightarrow\frac{|G_1|+|G_2|}{\sqrt2},
+ \qquad \frac{\E X_n}{\sqrt a}\to\frac2{\sqrt\pi},
+\]
+where $G_1,G_2$ are independent standard normal variables.
+The convergence is also in Wasserstein--1.
+
+For every fixed $0<\varepsilon<1/2-\delta$ with
+$0<\delta<1/4$, at all positions
+$\varepsilon n\le i\le(1/2-\delta)n$, every maximizing guess $j$
+satisfies
+\[
+ |j-1-\lfloor i/m\rfloor|\le1
+\]
+for sufficiently large $n$; the bottom positions obey the reflected
+bound.
+\end{theorem}
+The proof also applies to a single $m$-packet riffle for arbitrary
+integer $m$ in the displayed growth regime. We do not claim exact
+tie decisions in the growing-$m$ regime, convergence of all higher
+moments of the actual optimal score, or a limit when $m/n$ does not
+tend to zero. He~\cite{HeBiased} also studies triangular limits for
+a different two-unequal-packet model.
+
+\section{Exact packet mixture}
+The classical composition law~\cite{BD} makes the $k$ riffles
+equivalent to an $m$-packet riffle. Assign independent uniform marks
+$U_i\in\{1,\ldots,m\}$ to final positions. Conditional on these
+marks, the corresponding original consecutive packets interleave
+in word order. Thus the actual card label is
+\[
+ J_i=\#\{s:U_s<U_i\}+\#\{s\le i:U_s=U_i\}.
+\]
+For $N=i-1$ and $M=n-i$, conditional on $U_i=t+1$,
+$0\le t<m$, this label has distribution
+\[
+ 1+\operatorname{Bin}(N,(t+1)/m)+\operatorname{Bin}(M,t/m),
+\]
+with independent binomials. Denote its point mass by $p_t(j)$,
+mean $\mu_t=1+N/m+(n-1)t/m$ and variance
+\[
+ v_t=N\frac{t+1}{m}\left(1-\frac{t+1}{m}\right)
+     +M\frac{t}{m}\left(1-\frac{t}{m}\right).
+\]
+This is the mixture representation of~\cite{KT,KT2}.
+The unconditional mass is $m^{-1}\sum_{t=0}^{m-1}p_t(j)$.
+Optimal guessing maximizes that sum separately at each row.
+Reflection exchanges top and bottom, so it suffices for
+the analytic row estimates to consider $i\le n/2$.
+
+\section{Uniform bounds for many overlapping components}
+For a Poisson-binomial variable $Z$ of mean $\mu$ and variance
+$v$, the modulus of its characteristic function is bounded by
+$\exp[-2v\sin^2(\theta/2)]$. Fourier inversion gives
+\[
+ \sup_j\Pp(Z=j)\le C(1+v)^{-1/2},\qquad
+ \sup_j\Pp(Z=j)\le (1+o(1))(2\pi v)^{-1/2}\quad(v\to\infty),
+\]
+uniformly in the Bernoulli parameters. The latter follows
+by rescaling the Fourier integral by $\sqrt v$, with dominated
+convergence using the sine lower bound on $[-\pi,\pi]$.
+
+We also need a local bound with decay in the displacement.
+If $v\ge4$, partition the independent Bernoulli summands into
+two groups with variances each at least $v/3$ (accumulate
+variance to $v/3$, overshooting by at most $1/4$).
+On $Z=j$, at least one group deviates from its mean by at least
+$d/2$, where $d=|j-\mu|$. In the convolution for this event,
+bound the other group's mass by its maximal point probability,
+and use Bernstein's inequality on the deviating group.
+Summing the two cases yields absolute constants $C,c>0$ with
+\begin{equation}
+ \Pp(Z=j)\le C v^{-1/2}\exp\left(-c\frac{d^2}{v+d}\right).
+ \label{eq:local}
+\end{equation}
+
+For $t\ge1$ write $w_t=\min(t,m-t)$. For top rows,
+$M\ge n/2$ and consequently
+\[
+ aw_t/4\le v_t\le2aw_t .
+\]
+Put $a'=(n-1)/m$, and $x=(j-1-N/m)/a'$. The displacement of the
+$t$th component is $a'|t-x|$. From \eqref{eq:local},
+for all sufficiently large $a$,
+\[
+ p_t(j)\le\frac{C}{\sqrt{a w_t}}
+ \exp\left(-c a\frac{|t-x|^2}{w_t+|t-x|}\right),
+ \qquad 1\le t<m .
+\]
+\begin{lemma}
+For every integer $R\ge1$, uniformly over all top rows and guesses,
+\begin{equation}
+ \sum_{\substack{1\le t<m\\w_t\ge R}}p_t(j)
+ \le \frac{C}{\sqrt{aR}}+\frac{C}{a}.
+ \label{eq:bulk}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $t_0$ closest to $x$ in $\{1,\ldots,m-1\}$, and set
+$w_0=w_{t_0}$ and $\rho=|t-t_0|$. For $\rho\ge1$,
+$|t-x|\ge\rho/2$, whether $x$ is inside the index range or outside.
+Thus the exponent in the last bound is at least
+$c'a\rho^2/(w_t+\rho)$ (take zero as the lower bound at $\rho=0$).
+
+For $\rho\le w_0/2$, the 1-Lipschitz property of $w_t$ gives
+$w_0/2\le w_t\le3w_0/2$. If this range contains a term with
+$w_t\ge R$, then $w_0\ge2R/3$. Summing the Gaussian bound
+over integer $\rho$ (at most two terms for each), its
+contribution is at most
+\[
+ \frac{C}{\sqrt{a w_0}}
+ \left(1+\sqrt{w_0/a}\right)
+ \le \frac{C'}{\sqrt{aR}}+\frac{C'}a.
+\]
+In the far range $\rho>w_0/2$, we have $w_t<3\rho$ and
+$\rho\ge1$, so the exponent is at least $c''a\rho$.
+On $w_t\ge R$ the prefactor is at most $C/\sqrt{aR}$.
+The resulting geometric sum is bounded by a constant times
+that prefactor. This proves the claim.
+\end{proof}
+Taking $R=1$ and bounding the first component separately by
+its binomial peak gives
+\begin{equation}
+ m\max_j\Pp(J_i=j)\le
+ \frac{C}{\sqrt{1+i/m}}+\frac{C}{\sqrt a}+\frac{C}{a},
+ \qquad i\le n/2.
+ \label{eq:global}
+\end{equation}
+
+\section{Localization of actual maximizing guesses}
+Fix the trimmed top range of Theorem~\ref{thm:main}, and set
+$u=i/n$. The first component is one plus a binomial with
+parameters $N,1/m$. Its peak $B_0$ is at
+$j_0=1+\lfloor i/m\rfloor$, and Stirling's formula at a mode
+gives
+\[
+ B_0=(1+o(1))(2\pi a u)^{-1/2}
+\]
+uniformly in this trimmed range, because its mean and
+complementary mean tend to infinity.
+
+For a fixed large integer $R$ and eventually $m>2R$, consider
+the finite left and right edge sets (besides $t=0$).
+For $1\le t<R$, $v_t/a=t+u+o(1)$, and for $t=m-s$,
+$1\le s<R$, $v_t/a=s-u+o(1)$. These estimates are uniform
+in the trimmed range. Both variances divided by $a$ are at
+least $1-u+o(1)$. Thus their peak masses are at most
+$(1+o(1))(2\pi a(1-u))^{-1/2}$. Because $u\le1/2-\delta$,
+there exists $\gamma>0$ (depending on the trim) such that each
+of these nonzero edge peaks is at most $B_0-\gamma/\sqrt a$.
+
+Choose fixed $R$ large enough that \eqref{eq:bulk} bounds
+the sum of the remaining components by
+$\gamma/(2\sqrt a)$ eventually. All edge means are separated
+by $a'=(n-1)/m$. For any guess $j$, at most one edge mean
+can be within $a'/3$ of $j$. Any other edge has variance
+$O_R(a)$ and displacement at least $a'/3$, so Bernstein's
+inequality bounds its probability by $Ce^{-c_R a}$.
+If $j$ lies outside the $a'/3$ neighborhood of $\mu_0$,
+any nearby edge must be nonzero and hence has the above
+peak gap. Including the bulk and all distant edges gives
+$\sum_t p_t(j)<B_0$ for large $n$. The same conclusion
+holds if no edge is nearby. But at $j_0$ the sum is at least
+$B_0$. Thus every maximizing guess lies within $a'/3$ of
+$\mu_0$.
+
+Within that neighborhood, every $t\ge1$ has displacement at
+least $(2/3)a't$ and variance at most $2at$. Another Bernstein
+bound gives
+\[
+ \sum_{t\ge1}p_t(j)\le\sum_{t\ge1}2e^{-cat}\le C e^{-ca}.
+ \label{eq:off}
+\]
+It remains to locate the maximizing label within a bounded
+number of binomial counts. Write $p=1/m$, $B(s)$ for
+$\operatorname{Bin}(N,p)$ mass and $s_0=\lfloor i/m\rfloor$.
+The adjacent ratios are
+\begin{align*}
+ \frac{B(s+1)}{B(s)}
+ &=1-\frac{s+1-(N+1)p}{(s+1)(1-p)},\\
+ \frac{B(s-1)}{B(s)}
+ &=1-\frac{(N+1)p-s}{(N-s+1)p}.
+\end{align*}
+At $s=s_0+1$ in the first, or $s=s_0-1$ in the second,
+the numerator of the subtracted term is at least one and
+the denominator at most $Ca$. The mode is away from both
+support endpoints on the trimmed range. By monotonicity
+on either side of the binomial modes, every $|s-s_0|\ge2$
+has mass at most $B_0(1-c/a)$. Its deficit is at least
+$c'a^{-3/2}$, larger than the exponentially small interference
+\eqref{eq:off}. No such count can maximize the mixture.
+This proves the asserted bounded displacement for actual
+optimal guesses, without assuming the source's fixed-$k$
+tie conclusions hold uniformly.
+
+\section{A triangular endpoint score limit}
+Put $L=\lfloor n/2\rfloor$. Consider arbitrary deterministic
+count targets $s_i$ for $1\le i\le L$ with
+$|s_i-i/m|\le2$. This includes every retained top-half
+optimal guess minus one, and permits arbitrary extension
+by the standard floor targets. Write independent
+$B_i\sim\operatorname{Bernoulli}(1/m)$,
+$S_i=\sum_{j\le i}B_j$. The first-packet score for these
+targets is
+\[
+ T_L=\sum_{i=1}^L B_i1_{\{S_{i-1}=s_i\}}.
+\]
+For ordered success times $i_1<\cdots<i_r$, set $i_0=0$,
+$g_j=i_j-i_{j-1}$ and $d_j=g_j-1$. The exact joint success
+probability factors into terms
+\[
+ \frac1m\Pp(\operatorname{Bin}(d_j,1/m)=z_j),
+\]
+where $z_1=s_{i_1}$ and $z_j=s_{i_j}-s_{i_{j-1}}-1$ for
+$j>1$. This holds because a success specifies post-count
+$s_i+1$, and the intervening steps are unrestricted.
+The target condition gives $|z_j-d_j/m|$ bounded by an
+absolute constant (including the first term).
+
+For $g_j\ge\eta L$ with fixed $\eta>0$, $d_j/m\to\infty$
+uniformly, as $L/m\to\infty$. The complementary binomial mean
+also diverges. Uniform Stirling for the bounded offsets,
+and $1/m\to0$, give
+\[
+ \frac1m\Pp(\operatorname{Bin}(d_j,1/m)=z_j)
+ =(1+o(1))(2\pi m g_j)^{-1/2}.
+\]
+For every positive $g=d+1$, the Fourier peak bound gives
+\[
+ \frac1m\Pp(\operatorname{Bin}(d,1/m)=z)
+ \le\frac{C}{m\sqrt{1+d/m}}\le\frac{C}{\sqrt{m g}}.
+\]
+All estimates are uniform in the target arrays.
+
+Expanding the falling factorial moment $(T_L)_r$ as $r!$ times
+the ordered-success sum, divide by $(L/m)^{r/2}$. The part
+with some $g_j\le\eta L$ is at most $C_r\sqrt\eta$:
+independently sum that gap with weight $g_j^{-1/2}$ up to
+$\eta L$, and the others up to $L$, then cancel the common
+$m^{-r/2}$. For remaining gaps use the local asymptotic and
+Riemann summation on the cutoff simplex, then $\eta\downarrow0$.
+The resulting Dirichlet integral yields
+\[
+ \lim\frac{\E(T_L)_r}{(L/m)^{r/2}}=
+ \frac{r!}{(2\pi)^{r/2}}
+ \int_{\substack{x_j>0\\\sum x_j\le1}}
+ \prod_j x_j^{-1/2}\,dx
+ =\frac{r!}{2^{r/2}\Gamma(1+r/2)}=\E|G|^r .
+\]
+The same bounds give $O((L/m)^{r/2})$ for every factorial
+moment, and lower-order terms vanish on converting to ordinary
+moments. The half-normal is moment determinate, so
+$T_L/\sqrt{L/m}\Rightarrow |G|$, with integer moment convergence
+for this endpoint score. The proof is valid for any sequence
+of bounded-offset target arrays.
+
+Construct another such endpoint score in the reflected bottom
+half from reversed packet-$m$ indicators. They depend on
+disjoint sets of packet marks and hence are independent.
+Their sum $Z_n$ satisfies
+\[
+ Z_n/\sqrt a\Rightarrow (|G_1|+|G_2|)/\sqrt2,
+ \qquad \E Z_n/\sqrt a\to2/\sqrt\pi.
+\]
+
+\section{Transfer to every actual optimal strategy}
+Use the actual maximizing targets on both retained trimmed
+ranges to construct $Z_n$, and default floor targets elsewhere
+in the corresponding halves. The estimates above apply because
+those retained optimizing targets have bounded offsets. On
+retained rows, $X_n$ differs from the constructed endpoint
+score only via nonendpoint packet matches. By \eqref{eq:off},
+their total expected count is at most
+$C(n/m)e^{-ca}=Ca e^{-ca}=o(1)$, including reflection.
+
+For omitted top rows $i<\varepsilon n$, summing
+\eqref{eq:global} gives an expected optimal score bounded by
+\[
+ \frac{C}{m}\sum_{i<\varepsilon n}(1+i/m)^{-1/2}
+       +C\varepsilon\sqrt a+C\varepsilon
+ \le C'\sqrt{\varepsilon a}+C\varepsilon\sqrt a+O(\varepsilon).
+\]
+For rows $(1/2-\delta)n<i\le n/2$, each row max is
+$O(1/(m\sqrt a))$ by \eqref{eq:global}, and their expected
+score is at most $C\delta\sqrt a+o(\sqrt a)$.
+The endpoint score on omitted rows satisfies the same bounds
+since it is at most the expected optimal row score.
+Reflection gives the identical bounds on the bottom, and
+an odd middle position contributes at most one.
+Consequently
+\[
+ \limsup_{n\to\infty}\frac{\E|X_n-Z_n|}{\sqrt a}
+ \le C(\sqrt\varepsilon+\delta)
+\]
+with absolute $C$, independently of trim choices. For each fixed
+trim, $Z_n/\sqrt a$ has the stated limiting law and mean.
+For bounded Lipschitz tests the expectation discrepancy is
+at most their Lipschitz constant times the last bound.
+Letting $\varepsilon,\delta\downarrow0$ proves the optimal-score
+weak limit and limiting mean. The score is nonnegative;
+weak convergence and convergence of first absolute moments
+give convergence in Wasserstein--1. Uniformity over all
+maximizing targets also handles mixtures of optimal strategies
+independent of the shuffle. This establishes
+Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{KT} T. Krityakierne and T. A. Thanatipanonda,
+Optimal no-feedback card guessing after a fixed number of riffle shuffles,
+\href{https://arxiv.org/abs/2611.04339v1}{arXiv:2611.04339v1},
+Section 6 (2026).
+\bibitem{HeFixed} Z. He, The full score law after a fixed number of riffles
+without feedback, \href{https://worldresearchstate.com/research/papers/WRS-P006014/v/1/}{WRS-P006014-v1}, December 10, 2026.
+\bibitem{HeBiased} Z. He, Optimal guessing without feedback after a biased riffle,
+\href{https://worldresearchstate.com/research/papers/WRS-P009724/v/1/}{WRS-P009724-v1},
+December 14, 2026.
+\bibitem{BD} D. Bayer and P. Diaconis, Trailing the dovetail shuffle to its lair,
+\emph{Ann. Appl. Probab.} 2 (1992), 294--313.
+\bibitem{Ciucu} M. Ciucu, No-feedback card guessing for dovetail shuffles,
+\emph{Ann. Appl. Probab.} 8 (1998), 1251--1269.
+\bibitem{KT2} T. Krityakierne and T. A. Thanatipanonda,
+A generating function framework for the no-feedback card guessing game
+after riffle shuffles, \emph{AIMS Math.} 10 (2025), 24257--24269.
+\bibitem{KP} M. Kuba and A. Panholzer, On card guessing games:
+Limit law for no feedback one-time riffle shuffle,
+\emph{Adv. Appl. Math.} 156 (2024), article 102689.
+\end{thebibliography}
+\end{document}
