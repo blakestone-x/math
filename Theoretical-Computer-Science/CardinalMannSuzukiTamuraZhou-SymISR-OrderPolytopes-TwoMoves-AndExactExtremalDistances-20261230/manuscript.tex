@@ -1,0 +1,114 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=1in,vmargin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Two-move recognition and exact extremal distances\\ in order polytopes and bipartite independent-set reconfiguration}
+\author{Blake Stone Research Project}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cardinal et al. ask about the complexity of shortest connected-flip reconfiguration of independent sets on bipartite graphs. We give two partial answers: distance at most two is recognizable in polynomial time, contrasting with their NP-completeness for two moves on general sparse planar graphs; and the exact distance from any independent set to either full bipartition class is computable in polynomial time. The arguments apply to arbitrary finite order polytopes. For the second result we prove that binary recoloring by arbitrary connected monochromatic subsets cannot improve the optimum of flooding to a prescribed constant color: it is the radius of the monochromatic-component quotient with an appropriate parity correction. This extends the classical two-color whole-component flooding characterization. General shortest paths between arbitrary bipartite endpoints remain unresolved here.
+\end{abstract}
+
+\section{Ideals and connected moves}
+For a finite graph $G$, a connected flip between independent sets $I,J$ means $I\ne J$ and $G[I\triangle J]$ connected. Cardinal et al.~\cite{CM} ask whether shortest sequences of such flips can be computed in polynomial time on bipartite and distance-hereditary graphs. They establish NP-completeness at distance bound two for planar graphs of maximum degree six and degeneracy two. Yao and Liu~\cite{YL} recently give a polynomial algorithm on distance-hereditary graphs and XP on supplied bounded-width split decompositions. We treat arbitrary bipartite graphs but restrict the distance question as specified above.
+
+For a bipartition $X,Y$, independent states correspond bijectively to ideals of the height-two poset with $y<x$ whenever $xy\in E$:
+\[
+ I\longmapsto (I\cap X)\cup(Y\setminus I).
+\]
+Here an ideal is a down-set. The independent-set condition is exactly the ideal condition, and symmetric differences are unchanged. Thus we work more generally on the undirected Hasse graph $H$ of any finite poset.
+
+If $A,B$ are ideals, no element of $A\setminus B$ is comparable to an element of $B\setminus A$: either comparison contradicts one of the ideal conditions. In particular a connected nonempty difference of ideals is comparable, so a flip either adds a connected set or deletes one.
+
+For completeness these flips are precisely the edges of the classical order polytope~\cite{Stanley} (with ideal coordinates). Indeed the inequalities $0\le x_u\le1$ and $x_v\le x_u$ for each cover $u<v$ describe the convex hull of ideal indicators, since every feasible point is the integral of its threshold-ideal indicators. At two indicators the common active bounds fix the variables outside their symmetric difference $D$; the common active cover constraints inside $D$ equate coordinates along the induced Hasse edges. There is no common tight cover equality between $D$ and its complement, since their coordinates differ at exactly one of the two endpoints. All other inequalities are strict at the midpoint. The dimension of the minimal face containing the two indicators is therefore the number of connected components of $H[D]$. Adjacency is exactly connectedness of $D$.
+
+\section{Polynomial recognition of distance at most two}
+\begin{theorem}
+Given arbitrary ideals of a finite poset, distance at most two on its order polytope graph can be recognized, with a witnessing path, in polynomial time.
+\end{theorem}
+\begin{proof}
+Let the endpoints be $A,B$. Equality gives distance zero, connected difference gives one, and at most two difference components give at most two moves by flipping each component once. Each intermediate set is an ideal: a violating cover relation would either contradict an endpoint or connect different difference components.
+
+If the difference has more than two components, two moves of the same direction cannot suffice: their disjoint connected change sets would partition the difference. It remains to consider opposite directions.
+
+In an up-down sequence the middle ideal is
+\[
+ M=(A\cup B)\cup K,\qquad K\subseteq U=V\setminus(A\cup B).
+\]
+The two mandatory change sets are $D_1=B\setminus A$ and $D_2=A\setminus B$; each actual move changes $D_i\cup K$. Since the union of ideals is an ideal, validity of $M$ is equivalent to downward closure of $K$ within $U$. Guess one root $r_i\in D_i\cup U$ for each nonempty connected move set, with at most $n^2$ guesses. Start $K=U$ and repeatedly apply these deletion rules:
+\begin{enumerate}
+\item Remove any optional vertex with a lower cover neighbor in $U\setminus K$.
+\item For each $i$, find the component of $r_i$ in $H[D_i\cup K]$. Reject this guess if the root is absent or a mandatory vertex is not in this component. Remove every optional vertex outside the component.
+\end{enumerate}
+Every genuine solution $K_*$ for these roots survives each deletion: required lower neighbors of its vertices belong to $K_*$ (or the original union), and the genuine connected sets stay inside the respective root components. Thus rejection cannot occur for such a solution. At a nonrejected fixed point the ideal and both connectedness conditions hold exactly, producing a witness. There are at most $n$ deletions, each checked by polynomial scans.
+
+For a down-up sequence instead write $M=(A\cap B)\setminus K$ with optional $K\subseteq A\cap B$. The mandatory sets are now $A\setminus B$ and $B\setminus A$. Validity is upward closure of $K$ within the intersection. The same deletion rules with the cover direction reversed decide this case. Roots also ensure nonempty moves even if a mandatory set is empty. Exhausting both opposite direction cases proves the theorem.
+\end{proof}
+For example $O(n^3(n+m))$ time suffices using straightforward scans of the $n$ vertices and $m$ cover edges per pass and $n^2$ root choices. The height-two correspondence gives polynomial recognition on every bipartite graph for the distance-two case, unlike the known general sparse-graph hardness.
+
+\section{Exact binary subset-flooding distance}
+Consider the following graph game, independent of posets. The input is a connected nonempty graph with binary vertex colors $c$. A move flips any nonempty connected monochromatic vertex subset, even a proper subset of its full monochromatic component. The target is a prescribed constant color $\tau$.
+
+Contract each monochromatic connected component of $c$ to a vertex of $H_c$, suppressing loops and parallel edges. It is connected and properly binary-colored. Let $e_c(v)$ be the eccentricity of a quotient vertex, and define
+\[
+ R_\tau(c)=\min_{v\in H_c}\min\{r\in\mathbb N_0:r\ge e_c(v),
+ \quad c(v)\mathbin{\mathrm{xor}}(r\bmod2)=\tau\}.
+\]
+The inner minimum is simply $e_c(v)$ or $e_c(v)+1$. Classical binary Free-Flood-It on whole monochromatic components has the radius characterization~\cite{MS}, and subset moves at a fixed pivot have been studied by Belmonte et al.~\cite{Bel}. The following lower bound allows arbitrary subset flips and retains the prescribed final color.
+
+\begin{theorem}
+The fewest permitted connected monochromatic subset flips to color $\tau$ is exactly $R_\tau(c)$.
+\end{theorem}
+\begin{proof}
+For the upper bound, repeatedly flip the whole current monochromatic component containing a minimizing initial vertex $v$. In a binary quotient, each flip absorbs all adjacent components; after $r$ flips the pivot component contains every initial component at distance at most $r$ from $v$. In particular after its initial eccentricity the graph is monochromatic, and a final whole-graph flip if needed adjusts parity.
+
+For the lower bound we prove
+\begin{equation}\label{eq:Lip}
+ R_\tau(c)\le R_\tau(c')+1
+\end{equation}
+for any single permitted subset flip $c\to c'$. Let $C$ be the old monochromatic component containing the flipped subset $A$. Let $D$ be its new component, comprising $A$ and all opposite-color old components with a neighbor in $A$. Every other new component is either an unchanged old component or a fragment of $C\setminus A$. Write $H=H_c,H'=H_{c'}$. A new path avoiding $D$ maps to an old walk with no length increase, mapping fragments to $C$. A path of length $t$ from $D$ to a new component maps to an old walk from $C$ of length at most $t+1$: the first outgoing edge might begin in an absorbed old component adjacent to $C$, and all subsequent edges map without increase. The reverse statement holds for paths ending at $D$. These estimates also hold for the zero-length path to $D$, whose old components are $C$ and absorbed neighbors.
+
+Choose a minimizing new center $v'$ with $r\ge e_{c'}(v')$ and $c'(v')\mathbin{\mathrm{xor}}r=\tau$, where only parity of $r$ is used. For every old component $U$ choose its unchanged new component if it has one, and choose $D$ if $U=C$ or is absorbed. Denote the chosen new vertex by $U'$.
+
+\paragraph{Case 1: $v'=D$.}
+Choose old center $C$. It has opposite color and every old $U$ is at distance at most $d_{H'}(D,U')+1\le r+1$. The color parity also allows $r+1$.
+
+\paragraph{Case 2: $v'$ is a fragment of $C$.}
+Choose $C$ with the same color. If a shortest new path from $v'$ to $U'$ avoids $D$, it maps to an old walk with no increase. If it passes through $D$, discard its nonempty prefix to $D$, then use the old path from $C$ corresponding to the tail, with at most one extra edge. The resulting old distance is at most the original length. Therefore eccentricity at most $r$ and the original parity suffice.
+
+\paragraph{Case 3: $v'$ is an unchanged component outside $C,D$.}
+Let $V$ be its old component. Let $d=d_{H'}(v',D)\ge1$, and choose a shortest path to $D$. If $d\ge2$, the first neighbor of $v'$ on this path maps to an old neighbor $V_*$ of $V$ (possibly $C$). The remainder of the path shows $d_H(V_*,C)\le d$. If $d=1$, take an actual edge realizing the adjacency of $v'$ to $D$. On its $D$ side the old component cannot be $C$, since both $V$ and $C$ then have the same old color and would be connected. It must be an absorbed old component. Choose this component as $V_*$; it is adjacent to $V$ and $C$, so again $d_H(V_*,C)\le d$.
+
+In both subcases $V_*$ has the opposite old color to $V$. A shortest path from $v'$ to $U'$ avoiding $D$ maps with no length increase from $V$, so shifting the center to its neighbor costs at most one. If a shortest path passes through $D$, its prefix has length $d$ and its tail length $t$, with $d+t\le r$. Thus
+\[
+ d_H(V_*,U)\le d_H(V_*,C)+d_H(C,U)
+ \le d+t+1\le r+1.
+\]
+Hence eccentricity at most $r+1$ and the opposite parity give the claimed potential bound.
+
+All cases prove~\eqref{eq:Lip}, including a singleton quotient. At the final constant target the potential is zero. Iterating along any successful sequence gives the desired lower bound.
+\end{proof}
+
+\section{Extremal ideal distances}
+\begin{theorem}
+The distance from any ideal to the empty or full ideal is computable exactly in polynomial time; a shortest sequence can also be returned.
+\end{theorem}
+\begin{proof}
+Give the Hasse graph its binary membership colors. Every legal ideal flip is a connected monochromatic subset move. Moreover a whole-component flip is always legal: when adding a 0-component, every lower cover neighbor of an added vertex was either already 1 or belongs to that 0-component. When deleting a 1-component, every upper cover neighbor was either 0 or belongs to the deleted component. The optimal whole-component strategy of the preceding theorem therefore preserves ideals, and the arbitrary-subset lower bound applies to every competing legal path. Thus the distance equals $R_0(c)$ or $R_1(c)$ respectively. For disconnected Hasse graphs the distances sum over components, since a connected flip lies within one component.
+\end{proof}
+The monochromatic-component quotient is obtained by graph search, and all eccentricities by breadth-first searches. Choosing a best center, applying its whole-component flips, and returning each state takes polynomial time (for instance $O(n(n+m))$). For a bipartite graph the empty ideal corresponds to the full $Y$ side and the full ideal to the full $X$ side. The formula also permits target sides chosen independently on connected components.
+
+\section{Scope}
+The distance-two question and the full-side targets are solved on all bipartite graphs, with extensions to all finite order polytopes. These are partial answers to the arbitrary-endpoint source question. We neither establish polynomial-time solvability for all endpoint pairs nor claim a hardness boundary at three moves. The radius result for whole-component binary flooding is classical; the subset-move lower bound and final-color parity are explicit here.
+
+\begin{thebibliography}{9}
+\bibitem{CM} J. Cardinal, K. Mann, A. Suzuki, T. Suzuki, Y. Tamura, and X. Zhou. Finding Shortest Reconfiguration Sequences on Independent Set Polytopes. MFCS 2026, article 37. \url{https://arxiv.org/abs/2604.24132}.
+\bibitem{YL} Z. Yao and S. Liu. Shortest Connected-Flip Reconfiguration of Independent Sets on Distance-Hereditary Graphs. \url{https://arxiv.org/abs/2612.44231v1}.
+\bibitem{Stanley} R. P. Stanley. Two poset polytopes. Discrete and Computational Geometry 1 (1986), 9--23. \url{https://doi.org/10.1007/BF02187680}.
+\bibitem{MS} K. Meeks and A. Scott. The complexity of flood-filling games on graphs. Discrete Applied Mathematics 160 (2012), 959--969. \url{https://people.maths.ox.ac.uk/~scott/Papers/floodit.pdf}.
+\bibitem{Bel} R. Belmonte, M. K. Ghadikolaei, M. Kiyomi, M. Lampis, and Y. Otachi. How Bad is the Freedom to Flood-It? Journal of Graph Algorithms and Applications 23(2) (2019), 111--134. \url{https://www.jgaa.info/index.php/jgaa/article/download/paper486/2460/2267}.
+\end{thebibliography}
+\end{document}

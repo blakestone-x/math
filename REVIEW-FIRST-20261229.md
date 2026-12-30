@@ -310,7 +310,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Sharp Schoenberg radii for all ℓq balls](Geometry/CarandoGalicerPinasco-SchoenbergRadius-AllLqBalls-SharpMissingOrders-20261230/README.md) — matching lower bounds for both missing 2015 ranges q=1 and q>2 (including cube), with fixed snowflake exponent; classical 1<q≤2 range credited. Together with the signed Gamma formula, addresses both questions on the workshop slide.
 - [Uniform word-equation probability gaps in metabelian groups](Algebra/Yankovskiy-MetabelianGroups-UniformWordGap-AndSyndeticFailure-20261230/README.md) — arbitrary fixed word equations with constants, syndetic failure in all abstract metabelian groups, finite-index bound, and exact derived-length minimum when v2(n)=2 or v3(n)=2. General higher derived lengths open.
 
+- [Affine rationality dichotomy for valuation-shift laws](Number-Theory/Korolev-ValuationShiftMultiplicity-AffineRationalityDichotomy-EntirePGF-20261230/README.md) — every controlled rational functional has rational expectation iff affine on the support; otherwise transcendental. Entire PGF, all higher moments and joint rational span. [Lean discrete core](Number-Theory/Korolev-ValuationShiftMultiplicity-TranscendentalDensities-AndPrimeProgressionLaws-20261230/lean/README.md) verifies exact isolated shift and multiplicity only, not transcendence.
+- [Corrected two-sex branching survival and female dichotomy](Probability/GordeevMotaYarovaya-TwoSexBranching-CorrectedSurvival-FemaleDichotomy-20261230/README.md) — bilateral PF drift with accessibility, sharp equality assumptions, source lower hypothesis vacuity and explicit separate trichotomy counterexample.
+- [Order polytopes and bipartite SymISR](Theoretical-Computer-Science/CardinalMannSuzukiTamuraZhou-SymISR-OrderPolytopes-TwoMoves-AndExactExtremalDistances-20261230/README.md) — polynomial two-flip recognition and exact full-layer distances; general arbitrary endpoints remain open.
+
 ## Recent dated release ledger
+
+- **30 December, 06:53 UTC:** valuation-shift affine-vs-transcendental functional law, exact 40-declaration Lean discrete core, corrected two-sex branching and partial order-polytope/SymISR distance classification. Internal audits and exact replay; external peer review unconfirmed.
 
 - **30 December, 06:51 UTC:** [Yankovskiy §12.4 exact derived-length minimum](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/README.md), every nonsquarefree n, independent mathematical audit and norm-identity diagnostic; exact source minimum closed.
 

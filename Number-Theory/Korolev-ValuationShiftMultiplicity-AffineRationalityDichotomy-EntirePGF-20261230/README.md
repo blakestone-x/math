@@ -1,0 +1,11 @@
+# An exact affine rationality criterion for valuation-shift functionals
+
+This is a companion to [Transcendental multiplicity densities of valuation shifts](https://github.com/blakestone-x/math/blob/00753821e047669be09911064d82ebc46db292b0/Number-Theory/Korolev-ValuationShiftMultiplicity-TranscendentalDensities-AndPrimeProgressionLaws-20261230/manuscript.pdf). For all its fixed integer and reduced prime progression laws, expectations of rational functionals with exponential growth and denominators dividing a fixed exponential sequence are rational precisely for affine functions on the support, and otherwise transcendental. The expectation is the limit of actual progression averages. Consequences include rational means, transcendental higher moments, an entire probability generating function, transcendental PGF values at every rational argument except the explicitly classified endpoints, and combined rational linear independence of higher moments and distinct nontrivial rational PGF values.
+
+The rational depth-weight theorem absorbs the one nonzero digit change by multiplying the approximation vector by a controlled integer, rather than choosing a depth beyond finite weight support. It also yields the unit-circle natural boundary for rational coefficients using Bell–Gunn–Nguyen–Saunders, Trans. AMS 376 (2023), 4361–4382, Theorem 1.2. The original laminar geometry, tower decay, and the classical Adamczewski–Bugeaud/Subspace Theorem machinery are credited. No algebraic independence, cross-law or cross-base independence, or general algebraic PGF argument is claimed.
+
+## Verification
+
+Two independent internal AI review lanes reconstructed the depth bound, rational denominator spacing, nonzero isolated perturbation, projective normalization and exact S-adic cancellation over primes dividing BD, generalized Pólya–Carlson hypotheses, tower-tail domination, uniform empirical averaging, affine characterization on support, and moment/exponential-polynomial independence. Primary source theorem statements were inspected. External expert review and complete Lean formalization have not been performed. Final narrow priority screening is provisional. AI assistance is disclosed.
+
+The TeX source was compiled twice without warnings; every rendered PDF page was inspected.

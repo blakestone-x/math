@@ -1,0 +1,3 @@
+Pinned source stdin kernel replay EXIT0, 40 theorem declarations standard/fewer only, no warnings/error/admissions/native_decide. Exact isolated shift, arbitrary residue/depth occurrence, literal finite hit multiplicity, unique level decomposition, exact valuation and progression classification. Infinite analytic/transcendence/discrepancy theorems not formalized. Fresh independent file/import replay requested.
+
+Independent fresh pinned file/importer replay EXIT=0, 40 declarations, 80 matching standard-or-fewer axiom reports, no warnings/errors. The actual propositions include exact signed depth shift and actual positive integer inverse-image multiplicities. Density asymptotics, Subspace Theorem and natural boundary remain prose.
