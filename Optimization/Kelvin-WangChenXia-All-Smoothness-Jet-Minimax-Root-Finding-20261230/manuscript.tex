@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Sharp minimax rates for monotone concave root finding\\at every finite smoothness and jet order}
+\author{Kelvin Research}
+\date{December 30, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+\begin{abstract}
+For monotone concave scalar functions with fixed two-sided slope bounds and uniformly H\"older-smooth inverse near the root, we determine the deterministic minimax error for all finite smoothness orders \(s>q\), when a query supplies the function value and its derivatives through order \(q\geq1\). Put \(h=q+1\), \(m=\lceil s/h\rceil\), and \(\lambda=s-(m-1)h\). The optimal error after \(n\) queries is \(\exp(-\Theta(p^n))\), where \(p>1\) solves \(h\sum_{i=1}^{m-1}p^{-i}+\lambda p^{-m}=1\). We give a certified inverse-Hermite algorithm and a matching indistinguishability lower bound against arbitrary deterministic query histories. This extends the first-order finite-smoothness minimax result of Wang--Chen--Xia beyond order four. Classical local integer-multiplicity interpolation orders are antecedents; our result concerns uniform finite-H\"older oracle minimax rates.
+\end{abstract}
+\section{Setting and result}
+Fix \(0<\mu<M\), \(R,r,L>0\), an initial query \(x_0\in\R\), an integer \(q\ge1\) and a real number \(s>q\). Write \(j=\lceil s\rceil-1\), \(\nu=s-j\in(0,1]\). Consider concave \(F:\R\to\R\) with
+\[
+ \mu(b-a)\le F(a)-F(b)\le M(b-a)\quad(a<b),
+\]
+unique root \(x_*\), and \(|x_0-x_*|\le R\). Require \(\psi=F^{-1}\) to belong to \(C^{j,\nu}([-r,r])\), with \([\psi^{(j)}]_\nu\le L\) and \(\|\psi^{(i)}\|_\infty\le L\) for \(2\le i\le j\). For \(q=1\), a query returns \(F(x)\) and any supergradient (necessarily the derivative in the smooth region). For \(q>1\), additionally require \(F\in C^q(\R)\), and a query returns \(F(x),F'(x),\dots,F^{(q)}(x)\). One simultaneous jet counts as one query. The first query is \(x_0\); subsequent queries and the final estimate can be arbitrary real numbers, using all previous answers.
+
+Let \(V_n(q,s)\) be the infimum over deterministic \(n\)-query algorithms of their supremal error \(|\widehat x-x_*|/R\) over this class and all admissible replies. Set
+\[
+ h=q+1,\quad m=\lceil s/h\rceil,\quad d=(m-1)h,\quad
+ \lambda=s-d,\qquad
+ w_i=\begin{cases}h&i<m,\\ \lambda&i=m.\end{cases}
+\]
+\begin{theorem}
+There exists a unique \(p>1\) satisfying
+\begin{equation}\label{eq:p}
+ \sum_{i=1}^{m}w_i p^{-i}=1.
+\end{equation}
+For positive constants \(c,C\) depending only on the fixed class parameters and sufficiently large \(n\),
+\[
+ e^{-Cp^n}\le V_n(q,s)\le e^{-cp^n}.
+\]
+The upper bound is attained by a deterministic finite-memory method maintaining a certified interval containing \(x_*\). Its width has the same uniform upper rate. The optimal query budget for normalized error \(\varepsilon\), and the budget of this certified method, are both
+\[
+ \frac{\log\log(1/\varepsilon)}{\log p}+O(1).
+\]
+\end{theorem}
+For \(q=1\), the setting agrees with Wang--Chen--Xia \cite{WCX} (their Section 4). Their theorem covers \(1<s\le4\) with \(p=s\) for \(s\le2\) and \(p=1+\sqrt{s-1}\) for \(2<s\le4\); their Remark 3.2 restricts their minimax analysis to that range. For \(4<s\le6\) our rate is determined by \(p^3=2p^2+2p+s-4\), and similarly at every higher order. The local fixed-memory characteristic equation at full integer multiplicities and limiting local order \(q+2\) are classical, as in Brent--Winograd--Wolfe \cite{BWW}; generalized interpolation and maximal local order also appear in Wo\'zniakowski \cite{Woz}. We do not claim these local results as new.
+
+\section{A fractional Hermite bound}
+\begin{lemma}\label{lem:hermite}
+Let \(y_1,\dots,y_m\) be distinct nonzero residuals in \([-r,r]\), in order of nondecreasing magnitude, and \(A=|y_m|\). Let \(t=\lceil\lambda\rceil=j+1-d\). The polynomial \(P\) of degree at most \(j\) matching the derivatives of \(\psi\) through order \(h-1\) at \(y_1,\dots,y_{m-1}\) and through order \(t-1\) at \(y_m\) satisfies
+\[
+ |\psi(0)-P(0)|\le \frac{2L}{j!}A^\lambda\prod_{i<m}|y_i|^h.
+\]
+\end{lemma}
+\begin{proof}
+There are \(d+t=j+1\) conditions, uniquely determining \(P\) by the zero-multiplicity bound for polynomials. All prescribed inverse derivatives are obtained from the oracle by recursively differentiating \(F(\psi(y))=y\), since the first derivative does not vanish.
+
+The confluent Newton remainder expresses \(\psi(0)-P(0)\) as a divided difference of order \(j+1\), with the \(j+1\) interpolation nodes counted with multiplicity and the additional node \(0\), times \(\prod_{i<m}(-y_i)^h(-y_m)^t\). This is an algebraic identity for the available confluent differences; no derivative of order \(j+1\) is required. Order the nodes, counting multiplicities. Their endpoint span is at least \(A\). Subtract the degree-\(j\) Taylor polynomial of \(\psi\) at zero, which does not change the order-\((j+1)\) divided difference. The resulting function \(g\) satisfies \(\sup|g^{(j)}|\le LA^\nu\) on their convex hull. Each order-\(j\) difference obtained by dropping one endpoint is bounded in absolute value by \(LA^\nu/j!\), by the confluent mean value theorem (if all nodes coincide, the derivative identity gives the same bound). The divided-difference recursion thus bounds the order-\((j+1)\) difference by \(2LA^{\nu-1}/j!\). Multiplying by the product and using \(t+\nu-1=\lambda\) proves the claim. Integer \(s\) is included by taking \(\nu=1\); the argument also includes \(m=1\).
+\end{proof}
+
+\section{Certified global upper bound}
+Maintain a closed interval \(I\), initially \([x_0-R,x_0+R]\). At a query \(x\) with residual \(y=F(x)\), intersect \(I\) with the interval having endpoints \(x+y/\mu\) and \(x+y/M\). The two-sided slope bound gives this enclosure for either sign of \(y\). If \(y=0\) or \(I\) is a singleton, terminate exactly. Otherwise every prior queried point is outside the current interval: its nonzero residual certified a strictly positive distance from the root. In particular midpoint queries never repeat.
+
+During a fixed warm-up, query the midpoint of \(I\) (after the prescribed initial query). Sign information halves the interval width at each midpoint query. It therefore takes only a class-dependent constant number of queries to make all subsequent residuals as small as desired. Collect \(m\) small nonzero residuals. At every subsequent stage, sort the last \(m\) residuals by absolute value and apply Lemma \ref{lem:hermite}. Intersect \(I\) with the certified interval
+\[
+ [P(0)-\epsilon_H,P(0)+\epsilon_H],\qquad
+ \epsilon_H=\frac{2L}{j!}A^\lambda\prod_{i<m}|y_i|^h.
+\]
+The next query is the midpoint of the resulting nonempty interval. All residuals stay within \([-r,r]\) by the warm-up and the nonincreasing interval width.
+
+For a quantitative bound choose \(D\ge1\) so \((2ML/j!)D^{1-s}\le1\). Use a warm-up sufficient that the first \(m\) residual magnitudes \(u_0,\dots,u_{m-1}\) are at most \(D^{-1}e^{-1}\) and at most \(r\). Take \(c_0>0\) with \(c_0p^{m-1}\le1\). Inductively,
+\[
+ u_k\le D^{-1}\exp(-c_0p^k).
+\]
+Indeed order statistics preserve coordinatewise bounds, so the sorted last \(m\) residuals are bounded by the corresponding sorted envelopes \(D^{-1}\exp(-c_0p^{k+1-i})\), \(1\le i\le m\), even if the actual errors oscillate. The next midpoint is within \(\epsilon_H\) of the root, and hence
+\[
+ u_{k+1}\le \frac{2ML}{j!}D^{-s}
+       \exp\left(-c_0\sum_{i=1}^{m}w_i p^{k+1-i}\right)
+ \le D^{-1}\exp(-c_0p^{k+1}),
+\]
+by \eqref{eq:p}. The interval width is at most \(2\epsilon_H\) after each interpolation step. The fixed warm-up index shift and constant factors change only the constant in the exponent. The midpoint, either endpoint, and the last queried point each therefore yield the asserted upper rate. The method uses the known smoothness parameters and exact arithmetic; it has no assumed higher unobserved derivatives.
+
+\section{Matching adversary against arbitrary histories}
+Work in inverse coordinates. A decreasing concave bijection with slopes in \([-1/\mu,-1/M]\) has a decreasing concave inverse satisfying the original slope bounds. A nonzero derivative allows inverse jets through order \(q\) to be recovered in both directions. Consequently, altering \(\psi\) while preserving its values and jets at the residuals already observed preserves all past replies.
+
+Put \(\beta=x_0-R/2\), choose \(\ell\in(1/M,1/\mu)\), and use a baseline inverse
+\[
+ \psi_0(y)=\beta-\ell y-c_b|y|^{\min\{s,2\}}
+ \quad (|y|\le2r)
+\]
+with small \(c_b>0\). For \(1<s<2\) (necessarily \(q=1\)), extend along endpoint tangents. For \(s\ge2\), extend by integrating a smooth nonpositive curvature equal to \(-2c_b\) on \([-2r,2r]\) and vanishing outside a compact interval. A sufficiently small \(c_b\) leaves strict room in the required slope and local H\"older bounds; the latter extension is globally smooth.
+
+Fix \(0<r_0<\min(r,1)/2\), and a nonnegative smooth cutoff \(\chi\) supported in \((-1,1)\) and equal to one on \([-1/2,1/2]\). Before query \(k\), let \(B_1\le\dots\le B_m=A\) be the \(m\) smallest elements of the multiset consisting of \(m\) copies of \(r_0\) and all previous residual magnitudes. Associate signed residuals \(\widetilde y_i\) to them, using \(r_0\) for dummy copies. All these quantities are positive by the construction below. Define
+\[
+ \varphi_k(y)=\sigma A^\lambda\chi(y/A)
+        \prod_{i<m}(y-\widetilde y_i)^h,\qquad
+ \sigma\in\{-1,1\}\ \text{chosen so that }\varphi_k(0)>0.
+\]
+Then
+\begin{equation}\label{eq:phi}
+ \varphi_k(0)=A^\lambda\prod_{i<m}B_i^h.
+\end{equation}
+At every earlier residual of magnitude less than \(A\), a factor of multiplicity \(h=q+1\) makes all derivatives through \(q\) vanish. At residuals of magnitude at least \(A\), including ties, the smooth cutoff and its derivatives vanish. Repeated queries cause no problem.
+
+Writing \(\varphi_k(y)=A^s W_k(y/A)\), the normalized functions \(W_k\) have uniformly bounded derivatives at every fixed order: their polynomial factors have roots in \([-1,1]\), and the cutoff is fixed. Hence
+\[
+ \|\varphi_k^{(i)}\|_\infty\le C_1 A^{s-i}\ (i\le j),
+ \qquad [\varphi_k^{(j)}]_\nu\le C_1.
+\]
+For \(s\ge2\), their second derivatives are uniformly bounded. For \(1<s<2\) we have \(m=1\), and \(\varphi_k''\) is supported in \(A/2\le|y|\le A\), with magnitude bounded by \(C_2|y|^{s-2}\). In either case the baseline curvature can absorb all perturbations whose coefficients have sufficiently small total absolute sum. Across the cusp at zero in the latter case, first derivative continuity ensures concavity. Thus one can choose a fixed sufficiently small \(\eta>0\) so that subtracting any finite sequence of the indicated perturbations with nonnegative coefficients summing to at most \(2\eta\) preserves concavity, slope bounds, H\"older bounds, and the initial root radius. All supports are strictly within \((-r,r)\), so there is no tail issue.
+
+Set \(\eta_k=\eta\,2^{-k-1}\) and \(a_k=\eta_k\varphi_k(0)\). Once the deterministic algorithm has chosen \(x_k\), change the current inverse \(\psi\) to either
+\(\psi-\eta_k\varphi_k\) or \(\psi-2\eta_k\varphi_k\), choosing the root farther from \(x_k\). The two roots differ by \(a_k\), so the new residual satisfies
+\begin{equation}\label{eq:res}
+ |y_k|\ge \mu a_k/2>0.
+\end{equation}
+Return the exact value and requested jets of the new inverse's inverse \(F\). All earlier replies remain unchanged. After \(n\) queries, compare the resulting inverse with its further perturbation \(-\eta_n\varphi_n\). The total coefficient budget is at most \(2\eta\), and the two fixed admissible functions have the same full history but roots separated by \(a_n\). Any deterministic output errs by at least \(a_n/2\) on one.
+
+To estimate this separation define
+\[
+ z_i=\log\frac{r_0}{\min(r_0,|y_i|)},\qquad
+ Z_k=K(k+1)+\sum_{i=1}^{m}w_i Z_{k-i},\quad Z_\ell=0\ (\ell<0).
+\]
+For \(K\) sufficiently large, \(Z_k\) is nondecreasing and bounds \(z_k\) and \(-\log a_k\). Indeed the \(m\) largest previous logarithmic reductions (including dummy zeros) are bounded in order by \(Z_{k-1},\dots,Z_{k-m}\), by induction and monotonicity. From \eqref{eq:phi},
+\[
+ -\log a_k\le -\log(\eta_kr_0^s)
+       +\sum_{i=1}^{m}w_i Z_{k-i}.
+\]
+The first term is \(O(k+1)\). Equation \eqref{eq:res} gives \(z_k\le\max(0,-\log a_k+\log(2r_0/\mu))\). Taking \(K\) to cover both terms with slack establishes the induction. After division by \(p^k\), the recurrence averages preceding normalized terms with nonnegative weights \(w_i p^{-i}\) summing to one, and adds \(K(k+1)p^{-k}\). Consequently
+\[
+ Z_k/p^k\le K\sum_{\ell=0}^\infty(\ell+1)p^{-\ell}<\infty.
+\]
+Thus \(a_n\ge e^{-C_3p^n}\). The normalized lower error \(a_n/(2R)\) proves the theorem after adjusting the constant. This construction applies to arbitrary deterministic adaptive queries, including repeated or distant queries, and arbitrary scalar final outputs.
+
+\section{Rate boundaries and scope}
+The left side of \eqref{eq:p} decreases strictly from \(s>1\) at one to zero at infinity, so the unique root is greater than one. It increases continuously with \(s\): on each interval between consecutive multiples of \(h\), the last coefficient increases strictly, and the next interval starts with that same full coefficient and a new zero coefficient. At \(p=h+1\), the finite sum is strictly less than the infinite sum \(h/(p-1)=1\), hence \(p<h+1\). As \(s\to\infty\), for any fixed \(p<h+1\) the sums eventually exceed one, showing that the roots tend to \(h+1=q+2\). When \(s\le h\), \(m=1\) and \(p=s\). Taking two logarithms in the matched bounds gives the stated query complexity; a certified interval gives an approximation by its midpoint or endpoints.
+
+The proof concerns deterministic exact simultaneous-jet oracle complexity with fixed finite H\"older regularity and known class constants. It is not a claim about randomized methods, finite-precision complexity, per-derivative charging, analytic-class minimax rates, unknown-smoothness adaptation, or asymptotic Q-order of a particular iteration. In contrast to the source's first-order algorithm, our method uses the smoothness parameters. No fractional-programming oracle extension is asserted here.
+
+\begin{thebibliography}{9}
+\bibitem{WCX} J. Wang, H. Chen, Y. Xia, \emph{Minimax-optimal root finding for monotone concave functions}, \href{https://arxiv.org/abs/2612.46638v1}{arXiv:2612.46638v1}, 29 December 2026, especially Remark 3.2, Lemma 4.2 and Theorem 4.3.
+\bibitem{BWW} R. P. Brent, S. Winograd, P. Wolfe, \emph{Optimal iterative processes for root-finding}, Numer. Math. 20, 327--341, \href{https://maths-people.anu.edu.au/~brent/pd/rpb016i.pdf}{author copy}.
+\bibitem{Woz} H. Wo\'zniakowski, \emph{Maximal stationary iterative methods for the solution of operator equations}, SIAM J. Numer. Anal. 11 (1974), \href{https://doi.org/10.1137/0711073}{doi:10.1137/0711073}; \emph{Generalized information and maximal order of iteration for operator equations}, SIAM J. Numer. Anal. (1975), \href{https://doi.org/10.1137/0712012}{doi:10.1137/0712012}.
+\bibitem{Sik} K. A. Sikorski, \emph{Optimal Solution of Nonlinear Equations}, Oxford University Press (2001), \href{https://doi.org/10.1093/oso/9780195106909.001.0001}{doi:10.1093/oso/9780195106909.001.0001}.
+\end{thebibliography}
+\end{document}
