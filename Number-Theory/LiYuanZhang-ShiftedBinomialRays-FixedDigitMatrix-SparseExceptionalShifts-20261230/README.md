@@ -10,3 +10,5 @@ A fixed arithmetic digit-matrix characterization for the exceptional shifts in [
 The source's primitive-root classification and original finite test, as well as the [previous own signed-digit coefficient-unit theorem](https://github.com/blakestone-x/math/tree/main/Number-Theory/Li-Yuan-Zhang-Shifted-Binomial-Rays-Unit-Coefficients-No-Vanishing-20261229), are explicitly credited. The new arithmetic characterization is a fixed digit-matrix product, not a first decision procedure or a claimed finite union of congruence classes.
 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
+
+[Exact binary exceptional-shift proof in Lean](Lean/ExactBinaryNonperiodic/README.md).

@@ -11,3 +11,5 @@ The positive result covers the original arXiv v3 gauge assumptions without the l
 - [LaTeX source](manuscript.tex)
 - [Proof record](VERIFICATION.md)
 - [Original published question](https://doi.org/10.1016/j.ic.2023.105078) (introduction after Eq. 1.8, Section 7)
+
+[Exact all-gauge classification for cubes and final journal counterexample](AllGaugeCubeClassification/README.md).

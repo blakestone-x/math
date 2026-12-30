@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Matrix-Product Factorizations of Graphs:\\Fixed-Parameter Algorithms for Factor Rank and Edge Count}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bose, Maheshwari, Miraftab and Mohammadi Mohammadi ask about the parameterized complexity of graph matrix-product factorization with respect to the ranks and edge counts of the factors. We prove fixed-parameter tractability for each of these measures even when the parameter bounds only one factor, with the other unconstrained. A bounded-rank factor has a bounded number of equal-row classes, and the second factor can be reconstructed from a finite set of neighborhood-count signatures by matching endpoints between classes. The resulting fixed-dimensional integer program decides feasibility and produces a factorization. A second integer program handles simultaneous separate rank bounds on both factors. Bounding one factor's edge count instead permits an elementary finite-support reduction.
+\end{abstract}
+
+\section{Introduction}
+All graphs are finite, undirected, simple and on the same labeled vertex set \(V\) of size \(n\). A matrix-product factorization of an adjacency matrix \(A\) is an identity \(A=BC\), where \(B\) and \(C\) are themselves adjacency matrices, with multiplication over the integers. Since the matrices are symmetric, \(BC=A=CB\), so the order of the factors is immaterial. We allow isolated vertices and empty graphs.
+
+Bose et al. \cite{bose} show that deciding the existence of such a factorization is NP-complete. Their Open Problem 6 asks, among other parameters, about the ranks and edge counts of the factors. Their Open Problem 9 also asks about minimizing the maximum of the two ranks. We give algorithms for the factor-rank and factor-edge-count parameters. Here and throughout, rank is ordinary rational matrix rank, equivalently real matrix rank.
+
+\begin{theorem}\label{thm:one}
+Given \(A\) and a nonnegative integer \(r\), deciding whether \(A=BC\) for adjacency matrices with \(\operatorname{rank} B\le r\) is fixed-parameter tractable in \(r\) alone. The algorithm can instead impose \(\operatorname{rank} B=r\), and may additionally impose separate maximum-degree upper bounds on both factors. It reconstructs both factors on the given vertex set, and also handles a specified factor \(B\) of bounded rank.
+\end{theorem}
+
+\begin{theorem}\label{thm:both}
+For separate rank upper bounds \(r_B,r_C\), the existence of \(A=BC\) with \(\operatorname{rank} B\le r_B\) and \(\operatorname{rank} C\le r_C\) can be decided constructively in fixed-parameter time in \(\max(r_B,r_C)\). Exact ranks and separate degree upper bounds can also be imposed.
+\end{theorem}
+
+\begin{theorem}\label{thm:edge}
+Given \(A\) and an edge-count cap \(m\) on one factor, the constrained factorization problem admits a deterministic \(2^{O(m^2)}\operatorname{poly}(n)\)-time algorithm. Exact edge count on the bounded factor and an additional edge-count or rank upper bound on the other factor can also be imposed.
+\end{theorem}
+
+Theorems \ref{thm:one} and \ref{thm:edge} in particular handle a bound on the minimum of the two factor ranks or edge counts. Theorem \ref{thm:both} gives a parameterized algorithm for minimizing the maximum rank over factorizations of a factorable input by testing successive simultaneous caps, with parameter the optimum value. None of these statements presupposes a supplied factorization.
+
+\section{One-factor rank: quotient and signatures}
+The case \(n=0\) is immediate, so assume \(n\ge1\). An arbitrary binary matrix of rank at most \(r\) has at most \(2^r\) distinct rows: choose a column basis, and restrict each row to the basis columns. These coordinates determine the entire row.
+
+For a symmetric zero-diagonal binary matrix, equal-row classes are independent sets of vertices with identical neighborhoods. The vertices in a class are pairwise nonadjacent since a row has zero at its own index, and interclass adjacency is uniform by row equality and symmetry. Thus \(B\) of rank at most \(r\) is a blow-up of an adjacency matrix \(H\) of order \(b\le2^r\). If \(X\) is the \(n\times b\) indicator matrix of the nonempty classes, then \(B=XHX^\mathsf{T}\). Because \(X\) has full column rank, \(\operatorname{rank} B=\operatorname{rank} H\).
+
+Let \(V_1,\ldots,V_g\) be the equal-row classes of the input matrix \(A\), with sizes \(N_1,\ldots,N_g\) and quotient adjacency matrix \(J\). Because \(A=BC\), every equal-row class of \(B\) is contained in an equal-row class of \(A\). We reject if \(g>2^r\). We can enumerate, in time depending only on \(r\), the possible size \(1\le b\le2^r\), zero-diagonal symmetric binary quotient \(H\) of the prescribed rank, and a surjection
+\[
+ \alpha:[b]\longrightarrow[g]
+\]
+indicating the target class of each \(B\)-type. In a guessed quotient, redundant equal-row types need not be excluded: the equations below still require an exact product, and the rank identity holds whenever every type is occupied.
+
+Fix such a guess. We seek a partition into nonempty classes \(U_1,\ldots,U_b\) refining the target classes according to \(\alpha\), then construct \(B\) as the blow-up of \(H\). We next characterize whether a second adjacency matrix \(C\) can realize the prescribed product.
+
+\subsection{Isolated types}
+Suppose \(i\) is an isolated type in \(H\), so a vertex \(v\in U_i\) has zero row in \(B\), hence also in \(A\). There is no \(C\)-edge from \(v\) to a vertex \(w\) in a nonisolated \(B\)-type: any \(B\)-neighbor \(z\) of \(w\) would give \((BC)_{zv}\ge1\) although \(A_{zv}=0\). Edges of \(C\) between two \(B\)-isolated vertices can be omitted without changing \(BC\). Thus we may assume that \(C\) has no edges incident to any isolated \(B\)-type, also preserving upper bounds on its maximum degree.
+
+\subsection{Signatures}
+For \(v\in U_j\), let \(d(v)=(d_1(v),\ldots,d_b(v))\), where \(d_i(v)=|N_C(v)\cap U_i|\). For \(u\in U_h\) we have
+\[
+ (BC)_{uv}=\sum_{i=1}^{b}H_{hi}d_i(v).
+\]
+Consequently the product is correct exactly when each vertex in type \(j\) has a signature satisfying
+\begin{equation}\label{eq:sig}
+ H d(v)=a_j,\qquad (a_j)_h=J_{\alpha(h),\alpha(j)}.
+\end{equation}
+The target vector is binary. Every column \(i\) of \(H\) belonging to a nonisolated type has at least one entry \(1\). Since the counts are nonnegative, equation \eqref{eq:sig} forces \(d_i(v)\le1\) on each such type. On isolated types we may assume the count zero. Therefore there is a bounded list
+\[
+ \mathcal D_j=\{d\in\{0,1\}^b:Hd=a_j,\ d_i=0\text{ for every isolated type }i\}
+\]
+of allowed signatures. If \(j\) is isolated the only signature is zero since all entries of \(a_j\) vanish. A degree cap \(D_C\) is handled by further requiring \(\sum_i d_i\le D_C\). The equation applies also when \(h=j\); in particular it enforces the diagonal zero of the product.
+
+\subsection{Integer feasibility}
+For each \(j,d\in\mathcal D_j\) introduce a nonnegative integer \(x_{j,d}\) counting vertices of type \(j\) with this signature, and put \(x_j=\sum_d x_{j,d}\). Require
+\begin{align}
+ x_j&\ge1 &&(j\in[b]),\\
+ \sum_{j:\alpha(j)=h}x_j&=N_h &&(h\in[g]).
+\end{align}
+For distinct types \(i,j\), require balance of matching endpoints,
+\begin{equation}\label{eq:balance}
+ \sum_{d\in\mathcal D_j:d_i=1}x_{j,d}
+ =\sum_{e\in\mathcal D_i:e_j=1}x_{i,e}.
+\end{equation}
+For each \(j\), require evenness of the number of endpoints internal to that type,
+\begin{equation}\label{eq:parity}
+ \sum_{d\in\mathcal D_j:d_j=1}x_{j,d}=2z_j,
+ \qquad z_j\in\mathbb Z_{\ge0}.
+\end{equation}
+An optional degree cap \(D_B\) on \(B\) is imposed by \(\sum_{i:H_{ji}=1}x_i\le D_B\) for each \(j\).
+
+These are linear integer constraints in at most \(b(2^b+1)\) variables after substituting the \(x_j\). Their feasibility is decidable constructively by fixed-dimensional integer programming \cite{lenstra}. The dimension and number of guesses depend only on \(r\), and all coefficients and right sides have polynomial input bit length.
+
+\begin{proof}[Proof of Theorem \ref{thm:one}]
+Necessity follows by taking the equal-row partition of an actual factor \(B\), omitting irrelevant \(C\)-edges among \(B\)-isolated vertices, and counting signatures. Because all signature entries are at most one, the endpoints between two distinct types form a matching and internal endpoints are paired. Hence \eqref{eq:balance} and \eqref{eq:parity} follow.
+
+Conversely, let the integer system be feasible. Assign actual vertices of each target class to types and signature groups with the specified sizes; the cardinality equations guarantee this. Make \(B\) the complete blow-up of \(H\). For each pair \(i<j\), match the type-\(i\) vertices with \(j\)-coordinate one bijectively to the type-\(j\) vertices with \(i\)-coordinate one. This is possible by \eqref{eq:balance}. Within type \(j\), pair distinct vertices with \(j\)-coordinate one using \eqref{eq:parity}. The resulting union of matchings defines \(C\). The unordered edge sets for different type pairs are disjoint, so \(C\) is simple and realizes all assigned signatures simultaneously. No additional alignment is necessary: \eqref{eq:sig} determines the product entry for every ordered pair \(u,v\), including equal vertices. Thus \(BC=A\).
+
+The rank is the rank of the quotient, the optional degree inequalities hold, and the enumeration and integer feasibility have fixed-parameter running time as argued. Vertex assignment and the matching construction take polynomial additional time. If \(B\) is specified, compute its equal-row types and skip the guesses, fixing each population \(x_j\) to the actual size. This preserves all original vertex labels and the specified \(B\).
+\end{proof}
+
+\section{Two rank bounds}
+\begin{proof}[Proof of Theorem \ref{thm:both}]
+Because \(A=BC=CB\), equal-row classes of both factors refine the target classes. Enumerate two quotient graphs \(H,K\) on \(b\le2^{r_B}\) and \(c\le2^{r_C}\) labels, the maps \(\alpha:[b]\to[g]\) and \(\gamma:[c]\to[g]\), and a support \(S\subseteq[b]\times[c]\) of occupied joint types. Every type of either factor must occur; each occupied joint type \((i,j)\) must satisfy \(\alpha(i)=\gamma(j)\). Reject a guess violating these conditions or the prescribed quotient ranks.
+
+Let \(x_{ij}\ge1\) for \((i,j)\in S\), and set \(x_{ij}=0\) otherwise. Require
+\[
+ \sum_{(i,j)\in S:\alpha(i)=h}x_{ij}=N_h.
+\]
+For every ordered pair of occupied types \((i,j),(i',j')\), including identical types, require
+\begin{equation}\label{eq:joint}
+ \sum_{a=1}^{b}\sum_{d=1}^{c}
+ H_{ia}K_{dj'}x_{ad}=J_{\alpha(i),\alpha(i')}.
+\end{equation}
+Indeed a vertex \(w\) of joint type \((a,d)\) contributes exactly \(H_{ia}K_{dj'}\) to the product entry for vertices of the two indicated joint types. The zero quotient diagonals ensure this holds also if \(w\) is an endpoint. All constraints are linear with at most \(bc\) variables. Optional degree caps use the marginal type sizes in the quotient adjacency sums and are likewise linear.
+
+Necessity follows from the actual factor partitions. Conversely, assign actual vertices of each target class to joint labels according to the feasible counts and make the factors the blow-ups of \(H\) and \(K\). Equation \eqref{eq:joint} verifies every product entry, and the nonempty quotient classes give the specified ranks. Fixed-dimensional integer programming decides each guess, with the number of variables and guesses bounded in terms of \(\max(r_B,r_C)\). This completes the proof.
+\end{proof}
+
+\section{One sparse factor}
+\begin{proof}[Proof of Theorem \ref{thm:edge}]
+A factor \(B\) with at most \(m\) edges has at most \(2m\) nonisolated vertices. All nonisolated vertices of \(A=BC\) belong to this set, so we reject if \(A\) has more than \(2m\) nonisolated vertices. The remaining vertices in the active set of \(B\), if any, are isolated in \(A\). All \(A\)-isolates are exchangeable under automorphisms of \(A\). It therefore suffices to choose one representative set of each permissible cardinality \(0,1,\ldots,\min(n_0,2m-n_+)\) of extra isolates, where \(n_0,n_+\) count the isolated and nonisolated vertices of \(A\).
+
+On each active set, enumerate all pairs of simple adjacency matrices \(B,C\); check the desired product and the edge count of \(B\). Set both factors zero on the rest of the vertices. This is complete: as in Section 2, \(C\) cannot join a \(B\)-isolated vertex to a \(B\)-nonisolated vertex, and the edges of \(C\) within the former set may be deleted without affecting \(BC\). Such deletion preserves upper bounds on the edge count and rank of \(C\), since it simply removes a diagonal block. It does not necessarily preserve an exact specification of the second factor's rank or edge count, which we do not claim here. The active set has size at most \(2m\); enumeration is \(2^{O(m^2)}\operatorname{poly}(n)\). The edge count of \(B\) itself can also be prescribed exactly.
+\end{proof}
+
+\section{Scope}
+The algorithms settle the factor-rank and factor-edge-count parameterizations in Open Problem 6 of \cite{bose}. In particular, the one-rank proof avoids a rank bound on the other factor by using matching signatures rather than enumerating both partitions. For Open Problem 9, the two-rank algorithm gives fixed-parameter optimization of the maximum rank in terms of its optimal value. This does not assert polynomial-time solvability for an unbounded optimum, solve the general minimum-edge-sum optimization problem, or settle the other structural parameters of the target graph. The prescribed-factor and cubic-graph questions are distinct from the factor-rank parameters addressed here.
+
+\begin{thebibliography}{9}
+\bibitem{bose}
+P. Bose, A. Maheshwari, B. Miraftab and F. Mohammadi Mohammadi,
+\emph{Matrix Product Factorizations: Complexity and Randomness},
+\href{https://arxiv.org/abs/2612.22408}{arXiv:2612.22408v1}, 2026.
+\bibitem{lenstra}
+H. W. Lenstra, Jr.,
+Integer programming with a fixed number of variables,
+\emph{Mathematics of Operations Research} 8 (1983), 538--548.
+\href{https://doi.org/10.1287/moor.8.4.538}{doi:10.1287/moor.8.4.538}.
+\end{thebibliography}
+\end{document}

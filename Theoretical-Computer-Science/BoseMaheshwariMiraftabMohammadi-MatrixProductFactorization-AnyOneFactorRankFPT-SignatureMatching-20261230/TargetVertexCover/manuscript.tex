@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Graph Matrix-Product Factorization is Fixed-Parameter Tractable by Target Vertex Cover}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic fixed-parameter algorithm for graph adjacency matrix-product factorization parameterized by the vertex cover number of the target, without any restrictions on the ranks or edge counts of the two factors. The product must vanish on pairs of vertices outside the cover, forcing each intermediate vertex to have outside-cover neighbors in at most one factor. This leads to bounded binary neighborhood-count signatures, a fixed-dimensional integer program, and a direct reconstruction by matchings. The algorithm also handles separate maximum-degree upper bounds on the two factors.
+\end{abstract}
+
+\section{Problem and statement}
+For finite simple undirected graphs on a common vertex set \(V\), an adjacency matrix-product factorization (MPF) is an equality \(A=BC\) under ordinary matrix multiplication, with all three matrices symmetric binary with zero diagonal. Bose et al. \cite{bose} prove NP-completeness of deciding factorability and ask in Open Problem 6 about parameterization by structural parameters of the target graph. We establish the vertex-cover restriction of that direction, independent of any bound on the ranks of the factors.
+
+\begin{theorem}
+Given a target adjacency matrix \(A\), the existence of a factorization \(A=BC\) can be decided constructively in fixed-parameter time in the vertex cover number \(k\) of the target graph. Separate upper bounds on the maximum degrees of the two factors can also be imposed.
+\end{theorem}
+
+A minimum vertex cover can be found in \(2^{O(k)}\operatorname{poly}(|V|)\) time by standard endpoint branching with increasing search depth. Hence the cover need not be given as part of the input.
+
+\section{Preliminaries}
+The transpose of the product identity gives \(BC=A=CB\). If \(v\) is isolated in the target, all its \(B\)-neighbors have \(C\)-degree zero because the \(v\)-row of \(BC\) is zero. Such a neighbor is itself isolated in \(A=CB\). Similarly every \(C\)-neighbor of \(v\) is isolated in \(A=BC\). Therefore neither factor has any edge joining the isolated vertices of \(A\) to its nonisolated vertices. We may delete all target isolates and append zero rows and columns to both factors after constructing a factorization of the remainder. This preserves existence and degree upper bounds, and handles the empty remainder trivially. We now assume there are no isolates in the target; both factors then also have no isolates.
+
+Fix a vertex cover \(S\) of size at most \(k\), and let \(I=V\setminus S\), an independent set in \(A\). For every \(w\in V\), at least one of \(N_B(w)\cap I\) and \(N_C(w)\cap I\) is empty. Otherwise there would be \(u,v\in I\) with \(B_{uw}C_{wv}=1\), contradicting \(A_{uv}=0\). This also applies when \(u=v\).
+
+Assign every vertex in \(I\) one of three categories: type \(U\) may have internal \(B\)-neighbors in \(I\), but no internal \(C\)-neighbors; type \(W\) may have internal \(C\)-neighbors, but no internal \(B\)-neighbors; and type \(N\) has neither. The previous observation proves this covers every factorization. In particular internal \(B\)-edges must have both endpoints in category \(U\), and internal \(C\)-edges must have both endpoints in \(W\). Since there are no isolated vertices in either factor, the \(C\)-neighbors of each \(U\)-vertex form a nonempty subset of \(S\), and the \(B\)-neighbors of each \(W\)-vertex form a nonempty subset of \(S\). Both neighborhoods of an \(N\)-vertex are nonempty subsets of \(S\).
+
+\section{Types and signatures}
+For every \(v\in I\), let \(a(v)\in\{0,1\}^{S}\) denote its target adjacency vector on the cover. The populations \(N_a=|\{v\in I:a(v)=a\}|\) are given. We guess the adjacency matrices \(B_S,C_S\) on the cover, and the occupied set \(\mathcal T\) of base types
+\[
+ t=(a_t,b_t,c_t,\rho_t), \qquad
+ a_t,b_t,c_t\in\{0,1\}^{S},\quad \rho_t\in\{U,W,N\}.
+\]
+A vertex of type \(t\) is to have target, \(B\)- and \(C\)-attachment vectors \(a_t,b_t,c_t\), and category \(\rho_t\). The guess requires \(c_t\ne0\) for category \(U\), \(b_t\ne0\) for category \(W\), and \(b_t,c_t\ne0\) for category \(N\). There are at most \(3\cdot2^{3k}\) possible base types. Each occupied type must eventually be assigned at least one vertex. For every ordered pair of occupied types \(t,t'\), including identical types, require
+\begin{equation}
+ b_t\cdot c_{t'}=0.
+ \label{eq:ii}
+\end{equation}
+This says that no entry of the product on \(I\times I\) gains a contribution from a vertex of \(S\); contributions from intermediate vertices in \(I\) vanish by the category condition.
+
+For a vertex \(v\) of base type \(t\), let \(d_{t'}\) and \(e_{t'}\) be the number of its internal \(B\)- and \(C\)-neighbors, respectively, of base type \(t'\). For category \(U\), the only possibly nonzero coordinates are \(d_{t'}\) for other \(U\)-types (including one's own type). For \(W\), only \(e_{t'}\) for \(W\)-types may be nonzero. For \(N\), both vectors are zero.
+
+Moreover every coordinate is at most one. If \(t'\) is a \(U\)-type then there is \(s\in S\) with \(c_{t'}(s)=1\). Each internal \(B\)-neighbor of type \(t'\) contributes one to \((BC)_{vs}\), so \(d_{t'}\le1\). Similarly for \(W\)-types \(e_{t'}\le1\) using \(CB\).
+
+We can thus enumerate a bounded list \(\mathcal D_t\) of allowed binary signatures \((d,e)\) for each \(t\). Retain precisely those satisfying the support conditions and the equations
+\begin{align}
+ b_t C_S+\sum_{t'\in\mathcal T}d_{t'} c_{t'}&=a_t,\label{eq:cross1}\\
+ c_t B_S+\sum_{t'\in\mathcal T}e_{t'} b_{t'}&=a_t.\label{eq:cross2}
+\end{align}
+The first gives \((BC)_{v,S}\), the second \((CB)_{v,S}=(BC)_{S,v}^{\mathsf T}\). Degrees are \( |b_t|_1+\sum d_{t'}\) in \(B\) and \( |c_t|_1+\sum e_{t'}\) in \(C\); we can require positive degrees and impose any optional upper bounds here.
+
+\section{Integer program and construction}
+For each occupied \(t\in\mathcal T\) and allowed signature \((d,e)\in\mathcal D_t\), introduce a nonnegative integer \(x_{t,d,e}\) counting vertices with these labels. Write \(n_t=\sum_{(d,e)\in\mathcal D_t}x_{t,d,e}\) and impose
+\[
+ n_t\ge1,\qquad \sum_{t:a_t=a}n_t=N_a
+\]
+for all occupied types and all target attachment vectors \(a\).
+
+For distinct types \(t,t'\), require balanced internal \(B\)-edge endpoint counts
+\begin{equation}
+ \sum_{(d,e)\in\mathcal D_t:d_{t'}=1}x_{t,d,e}
+ =
+ \sum_{(d',e')\in\mathcal D_{t'}:d'_t=1}x_{t',d',e'}.
+ \label{eq:bal}
+\end{equation}
+Impose the analogous equality for \(C\), replacing \(d,d'\) by \(e,e'\). For internal edges within each type \(t\), require the number of its vertices with \(d_t=1\) to be even, and likewise for \(e_t=1\). These are linear constraints with auxiliary nonnegative integer variables equal to half the respective sums.
+
+Finally for \(s,s'\in S\), including \(s=s'\), require
+\begin{equation}
+ (B_SC_S)_{ss'}+\sum_{t\in\mathcal T} n_t b_t(s)c_t(s')=A_{ss'}.
+ \label{eq:ss}
+\end{equation}
+Optional degree caps on each cover vertex use its degree within \(B_S\) or \(C_S\) and the corresponding sum of \(n_t b_t(s)\) or \(n_t c_t(s)\). All constraints are linear with a number of integer variables bounded by a function of \(k\). They are decidable constructively by fixed-dimensional integer programming \cite{lenstra}.
+
+\begin{proof}[Proof of the theorem]
+Necessity follows by taking the actual factor matrices on \(S\), assigning categories and base types, and recording their signatures. The pair condition \eqref{eq:ii}, cross equations \eqref{eq:cross1}--\eqref{eq:cross2} and cover equations \eqref{eq:ss} are necessary by the product identity. Binary signature coordinates and symmetry give the endpoint balance and parity conditions.
+
+Conversely, fix a feasible integer assignment. Partition each actual target attachment class among the prescribed base types and signature classes. Make the guessed factor graphs on \(S\), and insert the \(S\)-\(I\) edges specified by the base types. For distinct internal types \(t,t'\), the vertices of type \(t\) with \(d_{t'}=1\) can be matched bijectively to the vertices of type \(t'\) with \(d'_t=1\), by \eqref{eq:bal}. For each type, pair its distinct vertices with \(d_t=1\) arbitrarily; this is possible by parity. These matchings construct all internal \(B\)-edges without loops or duplicate edges. Repeat using the \(e\) coordinates to construct all internal \(C\)-edges. Matchings for distinct unordered type pairs do not compete for any unordered possible edge, and a vertex may participate in matchings for multiple types as intended. The two internal constructions are on disjoint category pairs.
+
+The factors are simple undirected graphs. Every \(I\times I\) entry of the product is zero: intermediate vertices in \(S\) contribute zero by \eqref{eq:ii}, and those in \(I\) contribute zero by their categories. The cross equations ensure all ordered cross entries agree with \(A\), and \eqref{eq:ss} ensures that all cover entries agree. Thus \(BC=A\), with any prescribed degree upper bounds respected. Append zero rows and columns for the originally removed isolates.
+
+The number of guesses, signature list sizes and integer-program dimensions depend only on \(k\). All coefficient and population data have polynomial input bit length. Hence the complete algorithm runs in deterministic fixed-parameter time and the construction of a labeled witness takes polynomial additional time.
+\end{proof}
+
+The theorem concerns target vertex cover, not the broader treewidth, rankwidth, clique-width or maximum-degree parameters posed in \cite{bose}. It does not assume or bound either factor's rank.
+
+\begin{thebibliography}{9}
+\bibitem{bose}
+P. Bose, A. Maheshwari, B. Miraftab and F. Mohammadi Mohammadi,
+\emph{Matrix Product Factorizations: Complexity and Randomness},
+\href{https://arxiv.org/abs/2612.22408}{arXiv:2612.22408v1}, 2026.
+\bibitem{lenstra}
+H. W. Lenstra, Jr.,
+Integer programming with a fixed number of variables,
+\emph{Mathematics of Operations Research} 8 (1983), 538--548.
+\href{https://doi.org/10.1287/moor.8.4.538}{doi:10.1287/moor.8.4.538}.
+\end{thebibliography}
+\end{document}
