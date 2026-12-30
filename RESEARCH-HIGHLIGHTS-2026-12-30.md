@@ -58,5 +58,6 @@
 | Geometry | [Pointed two-gap directional convexity](Geometry/MeroniMoninMoor-DirectionalConvexity-QuadraticGraphTransfer-PointedTwoGapInfiniteCaratheodory-20261230/README.md): exact and asymptotic quadratic graph transfer, infinite Carathéodory number even with two pointed simplicial complement cones in dimension ≥4. |
 | Mathematical physics | [Hurst–order boundary-flux phase diagram](Mathematical-Physics/ChatziafratisEtAl-BoundaryFlux-FractionalBrownian-ExactHurstOrderPhase-20261230/README.md): exact causal fractional-Brownian centered-square limits, including all even-order boundary PDEs and KdV. |
 | Group theory | [Compact twisted conjugacy structure](Algebra/PrakashShah-CompactGroups-TwistedConjugacy-ExactConnectedCriterion-ProfiniteFibers-20261230/README.md): exact connected-group finite criterion, reduction through profinite component fibers, infinite orbit removal, and complete possible power spectra. |
+| Graph algorithms | [Partial BFS and DFS search orders](Graph-Algorithms/Scheffler-PartialSearchOrder-BFSDFS-XPBoundedPosetWidth-20261230/README.md): output-sensitive ideal-family algorithms, XP by poset width and O*(2^n) for both ordinary searches. |
 
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

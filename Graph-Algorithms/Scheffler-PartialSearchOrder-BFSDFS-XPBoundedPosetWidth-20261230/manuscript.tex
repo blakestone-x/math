@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Partial Search Orders for Breadth-First and Depth-First Search:\\Algorithms Parameterized by Poset Width}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Scheffler asks whether Partial Search Order admits polynomial-time algorithms for partial orders of bounded width beyond forgetful searches, and whether single-exponential algorithms exist for general partial orders. For ordinary breadth-first and depth-first search we answer both questions affirmatively. If \(J(P)\) denotes the number of order ideals of the given partial order \(P\), both problems have deterministic \(J(P)n^{O(1)}\)-time algorithms, producing a compatible ordering whenever one exists. Consequently both problems are in XP by poset width and admit \(O^*(2^n)\)-time algorithms. The BFS algorithm uses union-closed families of feasible layer prefixes, and the DFS algorithm uses a recursively closed family of connected components in intervals between order ideals.
+\end{abstract}
+
+\section{Introduction}
+For a finite connected simple graph \(G\) and a partial order \(P\) on its vertices, the Partial Search Order Problem (PSOP) asks whether an ordering produced by a specified graph search is a linear extension of \(P\). Scheffler \cite{scheffler} introduced and studied this problem. His algorithm for forgetful searches---including maximum cardinality search and maximal neighborhood search---runs in polynomial time for each fixed width of the partial order and in single-exponential time for general orders. In Section 7 he asks about bounded-width partial orders for non-forgetful searches; Section 4.2 also asks for single-exponential PSOP algorithms. We address both questions for ordinary breadth-first search (BFS) and depth-first search (DFS). The latter searches are not forgetful: the eligible next vertices can depend on the order, rather than just the set, of earlier visited vertices.
+
+Let \(n=|V(G)|\), let \(k\) be the width of \(P\), and let \(J(P)\) be its number of order ideals.
+
+\begin{theorem}
+For both BFS and DFS, the Partial Search Order Problem admits a deterministic algorithm running in time \(J(P)n^{O(1)}\), including producing a compatible ordering when one exists. This holds also with a specified root.
+In particular, the problems admit \((n+1)^{k+O(1)}\)-time algorithms and \(2^nn^{O(1)}\)-time algorithms.
+\end{theorem}
+
+The single-exponential bound extends beyond the previously known bound for their End-Vertex Problems recalled by Scheffler \cite[Section 4.2]{scheffler}. Our algorithms differ from the forgetful-search recurrence because they store layer feasibility or connected subproblems instead of a representative search prefix for each ideal.
+
+\section{Preliminaries}
+Write \(u\prec v\) for strict precedence in \(P\). An \emph{ideal} is a downward closed set. An ordering is a linear extension exactly when all its prefix sets are ideals. If the order is given by its Hasse diagram, we may compute its transitive closure in polynomial time.
+
+By Dilworth's theorem \cite{dilworth}, a poset of width \(k\) partitions into \(k\) chains. Thus
+\[
+J(P)\le (n+1)^k,\qquad J(P)\le 2^n.
+\]
+The use of chain-prefix tuples for enumerating ideals is standard and is part of Scheffler's forgetful-search algorithm. An output-sensitive alternative enumerates ideals starting from the empty ideal, repeatedly adding a minimal element of the complement, and deduplicating sets. Every ideal is obtained since it has a linear extension; there are at most \(n\) candidate additions per set, each tested in polynomial time. We can therefore enumerate ideals deterministically in \(J(P)n^{O(1)}\) time using sorted bit vectors or a trie.
+
+If \(P|_X\) is the order restricted to \(X\subseteq V(G)\), then
+\[
+J(P|_X)\le J(P).
+\]
+Indeed, downward closure in \(P\) of an ideal of \(P|_X\) intersects \(X\) in exactly that ideal. The closure map is therefore an injection into the full ideal family.
+
+\section{Breadth-first search}
+Fix a possible root \(s\), and let \(L_0,\ldots,L_d\) be its distance layers, with \(L_0=\{s\}\). Reject if there is a precedence \(u\prec v\) with \(u\) in a strictly later layer than \(v\). Otherwise all cross-layer precedences are automatically respected by any layer-concatenated ordering. Write \(P_i=P|_{L_i}\).
+
+For a subset \(X\subseteq L_i\) put \(N_i(X)=N_G(X)\cap L_{i+1}\), for \(i<d\). If the order of \(L_i\) is \((x_1,\ldots,x_t)\), write \(X_j=\{x_1,\ldots,x_j\}\), with \(X_0=\varnothing\). The possible BFS orders of \(L_{i+1}\) are exactly the concatenations, in increasing \(j\), of arbitrary permutations of the sets
+\[
+N_i(X_j)\setminus N_i(X_{j-1}).
+\]
+These are the FIFO discovery groups: processing \(x_j\) enqueues its as-yet-undiscovered neighbors in \(L_{i+1}\). All vertices in \(L_i\) are already enqueued by the time processing \(L_i\) starts, and no edges skip distance layers. Conversely arbitrary permutations of these groups are achievable by tie-breaking. Empty groups are omitted. Equivalently each \(N_i(X_j)\) must be a prefix set of the next-layer order.
+
+\subsection{Feasible prefix sets}
+Let \(F_d=A_d\) be the family of all ideals of \(P_d\). For \(i=d-1,\ldots,0\), define
+\begin{align*}
+A_i&=\{X\text{ ideal of }P_i:N_i(X)\in F_{i+1}\},\\
+F_i&=\{X:\text{an add-one chain from }\varnothing\text{ to }X
+                   \text{ lies in }A_i\}.
+\end{align*}
+Here an add-one chain is a sequence of nested sets with each increase adding exactly one element. These families contain the empty set, and \(F_i\subseteq A_i\).
+
+\begin{lemma}\label{lem:union}
+For each layer \(i\), the families \(A_i,F_i\) are closed under union. If \(X\subseteq Y\) belong to \(F_i\), there is an add-one chain from \(X\) to \(Y\) in \(A_i\).
+\end{lemma}
+\begin{proof}
+The base case is the last layer: the family of ideals is closed under union and each ideal has an add-one chain of ideals from the empty set. Inductively, \(A_i\) is union-closed since \(P_i\)-ideals are union-closed and
+\[
+N_i(X\cup Y)=N_i(X)\cup N_i(Y).
+\]
+If \(X,Y\in F_i\), take a valid chain to \(X\) and a chain
+\(\varnothing=Y_0\subset\cdots\subset Y_\ell=Y\) in \(A_i\).
+After reaching \(X\), append the sets \(X\cup Y_j\), skipping repetitions. Each belongs to \(A_i\), and each new set adds one element; this proves \(X\cup Y\in F_i\).
+If also \(X\subseteq Y\), the same appended sequence is a chain from \(X\) to \(Y\), as desired.
+\end{proof}
+
+In particular, any nested sequence of sets in \(F_i\) beginning at the empty set can be joined into an add-one chain in \(A_i\) that hits all of them, simply by applying the last assertion between consecutive specified sets.
+
+\subsection{Correctness and implementation}
+Suppose a compatible BFS ordering exists. All prefixes of the order on the last layer belong to \(F_d\). Inducting upwards, if every prefix on layer \(i+1\) belongs to \(F_{i+1}\), then each prefix \(X\) of the order on layer \(i\) is an ideal with \(N_i(X)\in F_{i+1}\), by the FIFO group characterization. Hence every such prefix is in \(A_i\), and its chain from the empty set shows it belongs to \(F_i\). Thus \(L_0\in F_0\).
+
+Conversely, let \(L_0\in F_0\). The unique order of the root layer has all its prefixes in \(A_0\). Suppose we have selected a layer-\(i\) order whose prefix sets all belong to \(A_i\). Their images under \(N_i\) form a nested sequence in \(F_{i+1}\) from the empty set to \(L_{i+1}\). By Lemma~\ref{lem:union}, an add-one chain in \(A_{i+1}\) hits every one of these boundary sets. The successive single new elements give an order extending \(P_{i+1}\) and satisfying the FIFO group requirements. Repeating to the final layer yields a BFS ordering extending \(P\).
+
+For each layer enumerate its ideals. Compute membership of \(A_i\) by a lookup in \(F_{i+1}\), and membership of \(F_i\) by increasing cardinality: an eligible nonempty set is reachable exactly when deleting one element yields a reachable ideal. Store a predecessor for each reachable nonempty set. The layer tables have at most \(nJ(P)\) total entries, with polynomial work per entry. For reconstruction, a stored chain to \(Y\) can be unioned with the preceding boundary \(X\subseteq Y\) as in Lemma~\ref{lem:union}; this takes polynomial extra work. Test all roots unless supplied. This proves the claimed BFS bound.
+
+\section{Depth-first search}
+The DFS algorithm uses different information about the structure of recursive traversal. Let \(C\) be a nonempty vertex set inducing a connected graph. We ask for a DFS order of \(G[C]\) starting at a designated vertex \(r\in C\), extending \(P|_C\).
+
+Remove \(r\) and let \(D_1,\ldots,D_m\) be the components of \(G[C\setminus\{r\}]\). DFS from \(r\) visits each component contiguously before returning to \(r\), starting each at a neighbor of \(r\), and traversing it by a DFS of its induced graph. Conversely any choice of component ordering and of such DFS orders is realizable by the ordinary DFS tie-breaking.
+
+Construct a directed graph on the components, placing an arc \(D\to D'\) for distinct components if some \(u\in D\) and \(v\in D'\) satisfy \(u\prec v\). This gives the following exact recurrence for root feasibility:
+\begin{enumerate}
+\item \(r\) is minimal in \(P|_C\);
+\item the component precedence digraph is acyclic;
+\item each \(D_j\) has a feasible rooted DFS order at some neighbor of \(r\) in \(D_j\).
+\end{enumerate}
+Necessity follows from contiguous component traversal. Sufficiency follows by using a topological ordering of the component digraph, concatenating the recursively compatible orders, preceded by \(r\). The singleton case satisfies all conditions.
+
+\subsection{A closed family of induced subproblems}
+To make the recurrence efficient, define \(\mathcal C\) to be the family of all nonempty sets \(C\) for which some ideal \(I\) of \(P\) satisfies:
+\begin{enumerate}
+\item \(C\) is a connected component of \(G-I\);
+\item \(I\cup C\) is an ideal of \(P\).
+\end{enumerate}
+There are at most \(nJ(P)\) members of \(\mathcal C\), enumerable by taking the components of \(G-I\) for each ideal \(I\) and testing whether \(I\cup C\) is also an ideal. In particular \(V(G)\in\mathcal C\), with certificate \(I=\varnothing\).
+
+\begin{lemma}
+If \(C\in\mathcal C\), \(r\) is minimal in \(P|_C\), and the component precedence digraph for \(C\setminus\{r\}\) is acyclic, all its components belong to \(\mathcal C\).
+\end{lemma}
+\begin{proof}
+Choose a certificate ideal \(I\) for \(C\), and reindex the components \(D_1,\ldots,D_m\) in a topological order of the component digraph. Put
+\[
+I_j=I\cup\{r\}\cup \bigcup_{h<j}D_h.
+\]
+Both \(I_j\) and \(I_j\cup D_j\) are ideals: every predecessor of a vertex in \(C\) outside \(C\) belongs to \(I\), since \(I\cup C\) is an ideal. The root has no predecessor within \(C\), and every predecessor within a different component must lie in an earlier component in the topological order. Predecessors within an included component are included as well.
+
+Also \(D_j\) is a component of \(G-I_j\): \(C\) was a component of \(G-I\); removing \(r\) separates its components \(D_l\), and removing earlier entire siblings does not change \(D_j\). Therefore \(I_j\) certifies \(D_j\in\mathcal C\).
+\end{proof}
+
+\subsection{Algorithm}
+Compute \(\mathcal C\) and process its members in increasing cardinality. For each \(C\), store a Boolean feasibility entry for every root \(r\in C\), evaluated by the three recurrence conditions above. Reject roots failing either of the first two tests before consulting children. For all other roots, the closure lemma guarantees that every child is a member of \(\mathcal C\) of smaller cardinality, whose root entries have already been computed. Test whether each child has a feasible root adjacent to \(r\). Store a chosen such root for each child and a topological component order.
+
+Correctness follows by induction from the exact component recurrence and closure lemma. The entry for \(C=V(G)\) gives the desired answer, with any root or the specified root. Concatenating the recursively stored child orders recovers a compatible ordering. The number of table entries is at most \(n^2J(P)\), each of which takes polynomial time in \(n\). This proves the DFS bound and completes the theorem. \qed
+
+\paragraph{Scope.}
+The arguments use ordinary FIFO breadth-first search and recursive depth-first search. They do not directly apply to lexicographic variants, and the bounded-width results are XP rather than FPT claims.
+
+\begin{thebibliography}{9}
+\bibitem{scheffler} R. Scheffler. The Partial Search Order Problem. \emph{Electronic Journal of Combinatorics} 32(4) (2025), \#P4.5. \href{https://doi.org/10.37236/12654}{doi:10.37236/12654}.
+\bibitem{dilworth} R. P. Dilworth. A decomposition theorem for partially ordered sets. \emph{Annals of Mathematics} 51 (1950), 161--166.
+\end{thebibliography}
+\end{document}
