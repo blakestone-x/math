@@ -1,0 +1,128 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Strong metric dimension: the bipartite diameter threshold and linear-vertex kernels}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+DasGupta and Mobasheri (2017) ask whether their approximation hardness for strong metric dimension persists on bipartite graphs of diameter at most three, and whether the problem admits a linear kernel. We give an exact polynomial-time algorithm in the diameter-three case by a twin-class quotient and bipartite vertex cover. At diameter four, we give an independent exact reduction from Vertex Cover yielding twin-free bipartite graphs of radius two, with approximation factors preserved up to arbitrarily small additive loss. The original broad diameter-four hardness was already stated in the source; our construction avoids its subdivision argument. A second compact realization of Vertex Cover, together with classical kernelization and sparsification bounds, gives a linear-vertex kernel for strong metric dimension (at most $2k-c\log_2 k$ vertices for each fixed $c>0$ and sufficiently large $k$), while ruling out $O(k^{2-\epsilon})$ bit compression under $\mathrm{coNP}\not\subseteq\mathrm{NP/poly}$. Thus linear vertices and linear bits have different answers.
+\end{abstract}
+\section{Introduction and preliminaries}
+DasGupta and Mobasheri \cite{dm}, Section 3, Question 1, ask whether the $(2-\epsilon)$ approximation lower bound for strong metric dimension holds for bipartite graphs of diameter at most three. Their Theorem 1.1(b)(ii),(c)(ii) already states the corresponding hardness for diameter at most four. Question 3 asks whether the problem admits a linear kernel parameterized by solution size. We resolve the first question by a polynomial exact algorithm, provide an independent restricted hardness construction at diameter four, and clarify the kernel question. We distinguish our results from the source's original broad hardness statement. The recent work of Tale \cite{tale} gives hardness for general diameter-two graphs and for constant pathwidth plus feedback vertex set. Tale's separate question in Section 5 about \emph{ordinary} Metric Dimension is not claimed answered here.
+
+All graphs are finite, simple, undirected and connected when their metric dimension is considered. Write $d_G$ for shortest-path distance and $N_G(u)$, $N_G[u]$ for open and closed neighborhoods. A vertex $w$ strongly resolves distinct vertices $u,v$ if one of $u,v$ lies on a shortest path from $w$ to the other. The minimum cardinality of a strong resolving set is the strong metric dimension $\operatorname{sdim}(G)$. Two vertices are false twins if their open neighborhoods agree and true twins if their closed neighborhoods agree. A vertex $u$ is maximally distant from $v$ if every neighbor $x$ of $u$ satisfies $d_G(x,v)\le d_G(u,v)$. A pair is mutually maximally distant (MMD) if this holds in both directions. Let $R(G)$ be the graph on all vertices of $G$ with precisely the MMD pairs as edges; isolated vertices are immaterial. Write $\tau(H)$ for the minimum vertex cover size of $H$.
+\begin{lemma}[Oellermann--Peters-Fransen {\cite{op}}]\label{sr}
+A strong resolving set of $G$ is exactly a vertex cover of $R(G)$. In particular, $\operatorname{sdim}(G)=\tau(R(G))$.
+\end{lemma}
+\begin{proof}
+An MMD pair can be strongly resolved only by one of its endpoints: an outside resolving vertex would give an extension of a shortest path at one endpoint to a vertex farther from the other, contrary to maximality. Conversely extend a shortest path between any given pair at either endpoint whenever that endpoint is not maximally distant from the other. Each extension increases the distance by exactly one and preserves a shortest path. Finiteness ensures termination at an MMD pair. A vertex cover contains one of its endpoints, which therefore strongly resolves the original pair lying along the extended shortest path.
+\end{proof}
+The resolving-graph transformation and its realization problem have been extensively studied, including \cite{realize}; we do not claim the general identity or the use of graph complement and binary distinguishing codes as new.
+\section{Diameter at most three: a polynomial formula}
+\begin{theorem}\label{three}
+For a connected bipartite graph $G$ of diameter at most three with at least three vertices, partition each side of the bipartition into its false-twin classes. Form the bipartite graph $Q$ on the classes, with an edge between opposite-side classes exactly when the cross-pairs are nonadjacent in $G$. Then
+\[
+ \operatorname{sdim}(G)=\sum_{C\text{ twin class}}(|C|-1)+\tau(Q).
+\]
+The optimum and a strong resolving set can be computed in polynomial time. The one- and two-vertex connected graphs have strong metric dimension zero and one, respectively.
+\end{theorem}
+\begin{proof}
+Every distance-three pair is MMD because the diameter is at most three. Opposite-side nonadjacent vertices are at distance three. Opposite-side adjacent vertices are not MMD: at least one endpoint has a different neighbor, because the connected graph is not $K_2$, and that neighbor has distance two from the other endpoint. Same-side distinct vertices have distance two. The neighbors of $u$ have distance either one or three from $v$, so $u$ is maximally distant from $v$ exactly when $N_G(u)\subseteq N_G(v)$. The analogous reverse condition proves that the same-side pairs in $R(G)$ are exactly the false-twin pairs.
+
+Thus $R(G)$ contains a clique in each class and complete bipartite edges across precisely the class pairs specified in $Q$; adjacency between opposite classes in $G$ is uniformly present or uniformly absent by equality of neighborhoods. Every cover of $R(G)$ picks at least $|C|-1$ vertices in each class $C$. The fully selected classes must form a vertex cover of $Q$, because otherwise omitted vertices at both ends of a class edge leave an uncovered edge in $R(G)$. Conversely a cover of $Q$ yields a cover of $R(G)$ by selecting every vertex in its classes and all but one in each other class. This proves the formula by Lemma~\ref{sr}. Bipartite minimum vertex cover is computable by maximum matching and K\H{o}nig's theorem. The small cases are immediate.
+\end{proof}
+This answers the source's historical Question 1 negatively in the usual complexity-theoretic sense: the restricted problem is polynomial-time solvable exactly, so no nontrivial NP-hardness of approximation can hold unless $\mathrm{P}=\mathrm{NP}$.
+\section{Diameter four: a radius-two, twin-free reduction}
+\begin{theorem}\label{four}
+Given a simple graph $H$ on $n\ge2$ vertices with at least one edge and any power of two $m=2^b\ge2$, one can construct a bipartite, twin-free graph $G$ of diameter exactly four and radius exactly two, of size polynomial in $n,m$, with
+\begin{equation}\label{value4}
+ \operatorname{sdim}(G)=m\tau(H)+s,\qquad s=n+\binom n2-|E(H)|+2nb+2.
+\end{equation}
+Any strong resolving set $S$ of $G$ yields a vertex cover of $H$ of size at most $(|S|-s)/m$. Consequently strong metric dimension is NP-complete on this restricted class, and for every fixed $\alpha\ge1$ and $\varepsilon>0$, an $\alpha$-approximation on this class yields an $(\alpha+\varepsilon)$-approximation for Vertex Cover in polynomial time.
+\end{theorem}
+\paragraph{Construction.} Replace each $v\in V(H)$ by an independent group $X_v$ of $m$ left vertices indexed by binary words of length $b$. Let $X$ be the union of these groups. Introduce $s$ right vertices collected in $Y$:
+\begin{enumerate}
+\item $y_v$ for each $v$, adjacent to all vertices of $X_v$;
+\item $y_{v,w}$ for each unordered nonedge $vw$ of $H$, adjacent to $X_v\cup X_w$;
+\item $y_{v,j,a}$ for each $v$, bit position $j\in[b]$, and $a\in\{0,1\}$, adjacent to the clones of $v$ with bit $j$ equal to $a$;
+\item two additional right vertices with no neighbors in $X$.
+\end{enumerate}
+These are exactly the edges between $X$ and $Y$. Add to the left side a hub $z$ adjacent to every right vertex, and a private dummy $d_y$ for each $y\in Y$, adjacent to every right vertex except $y$. There are no other edges.
+
+\paragraph{Distances and twin-freeness.} Each clone has at least two right neighbors ($y_v$ and a bit site). Every left vertex has a right neighbor, and every right vertex meets the hub. Hence the graph is connected and every right pair has distance two via the hub. Every left vertex other than the hub has distance two from it. A dummy shares a right neighbor with every clone (there are at least two choices and the dummy omits only one); two different dummies also share a right neighbor because $s\ge3$. Thus dummies have distance two to every other left vertex. Clones in the same group share $y_v$. Clones in different groups $X_v,X_w$ share a right neighbor exactly when $vw$ is a nonedge of $H$. For $vw\in E(H)$ they have distance four via the hub and their respective right neighbors. These are exactly all left-side distance-four pairs. Opposite-side nonadjacent pairs have distance three via the hub and a right neighbor of the left endpoint. Since $H$ has an edge, the diameter is exactly four and the hub's eccentricity two gives radius two.
+
+Two distinct right vertices $y,y'$ have different neighborhoods because $d_y$ omits $y$ but not $y'$. Dummies omit distinct right vertices; the hub omits none. Every clone omits both additional right vertices, so differs from the hub and the dummies. Distinct clone groups differ on group sites $y_v$, and distinct clones in one group differ on bit sites. Therefore every open neighborhood is distinct (opposite-side nonempty neighborhoods belong to disjoint parts). Adjacent true twins in a bipartite graph could only be endpoints of an isolated $K_2$, since any other neighbor of one would not belong to the other's closed neighborhood. Connectedness and the number of vertices exclude this case. Hence $G$ is twin-free.
+
+\paragraph{The resolving graph.} All distance-four pairs are MMD. The same-side distance-two pairs are MMD precisely when their open neighborhoods agree, by the parity argument of Theorem~\ref{three} (their neighbor distances can only be one or three). None exist here. No adjacent pair is MMD. The nonadjacent pair $(d_y,y)$ has distance three and is MMD: every neighbor of $d_y$ is a right vertex at distance two from $y$, and every neighbor of $y$ is left and at distance two from $d_y$. There is no other possible MMD partner for $d_y$, since it is adjacent to all other right vertices and distance two from all other left vertices with unequal neighborhoods. The hub has no MMD partner. The remaining possible MMD edges outside the clones join clones to right vertices; we need not decide which occur.
+
+Let $H^{(m)}$ be the graph obtained by replacing each vertex by an independent group of $m$ vertices and each edge by the complete bipartite graph between its groups. The preceding classification proves $R(G)[X]=H^{(m)}$. Every cover of $R(G)$ contains a cover of this induced subgraph and pays at least $s$ additional vertices for the vertex-disjoint edges $\{d_y,y\}$ outside $X$. Conversely selecting all of $Y$ and any vertex cover of $H^{(m)}$ covers every edge of $R(G)$. Hence
+\[
+ \operatorname{sdim}(G)=\tau(H^{(m)})+s.
+\]
+For a cover of $H^{(m)}$, the groups selected in full form a vertex cover of $H$: otherwise two omitted vertices in adjacent groups would leave an uncovered edge. This pulls a cover back at size at most $1/m$ of its original cardinality. Conversely a cover of $H$ yields a cover of $H^{(m)}$ by selecting its whole groups. Thus $\tau(H^{(m)})=m\tau(H)$, proving \eqref{value4} and the witness claim. Taking $m=2$ gives the polynomial many-one reduction with threshold $2K+s$ for a Vertex Cover instance with threshold $K$. Membership in NP follows by computing all pair distances and checking the proposed resolving set.
+
+\paragraph{Approximation.} For fixed $\alpha,\varepsilon$, handle an edgeless $H$ directly. Choose $m$ (a power of two) so large that $s/m\le\varepsilon/\max(1,\alpha-1)$. This can be done by doubling $m$ until the inequality holds; polynomial $m$ suffices because $s=O(n^2+n\log_2 m)$. For example a sufficiently large constant (depending only on $\alpha,\varepsilon$) times $n^4$, rounded up to a power of two, suffices. The construction has polynomial size with that choice. If $|S|\le\alpha\operatorname{sdim}(G)$, the pullback gives a cover $C$ of $H$ satisfying
+\[
+ |C|\le \frac{|S|-s}{m}\le \alpha\tau(H)+(\alpha-1)\frac{s}{m}\le(\alpha+\varepsilon)\tau(H),
+\]
+because $\tau(H)\ge1$. This proves Theorem~\ref{four}. In particular the known constant-factor hardness results for Vertex Cover of Dinur--Safra \cite{ds} and (conditionally on the Unique Games Conjecture) Khot--Regev \cite{kr} transfer with arbitrarily small approximation loss. A factor of two is available by the standard vertex-cover approximation on $R(G)$, as in \cite{dm}. We do not claim an unconditional factor-two lower bound or the first diameter-four hardness theorem.
+\section{An observation on the earlier subdivision proof}
+The source's arXiv v2 proof of Theorem 1.1(b)(ii) and Claim 2.1.2 \cite{dm} subdivides every edge of a diameter-two graph and asserts that the resulting graph has diameter at most four and that no maximal geodesic ends at a new midpoint. The general subdivision assertions are not valid for all inputs of its construction. If $J$ is a connected graph and $S(J)$ subdivides every edge once, original-original distances double. For two different old edges $e,f$, their midpoint distance is
+\[
+ d_{S(J)}(x_e,x_f)=2+2\min_{u\in e,\,v\in f}d_J(u,v).
+\]
+This follows by exiting one midpoint at an old endpoint and entering the other from an old endpoint. Original-to-midpoint distances similarly equal one plus twice the minimum endpoint distance. In particular a diameter-two graph can have a subdivision of diameter six.
+
+For a concrete connected base graph in the source transformation take $H=C_4$. The binary-code augmentation leaves the induced graph on the original four vertices unchanged; the complement construction makes it an induced $2K_2$, with edges $u_1u_3$ and $u_2u_4$, and retains the same induced graph on those four vertices when auxiliaries and the universal vertex are added. All cross-pair distances between the two edges are then exactly two in $J$. The displayed formula gives distance six between their new midpoints in $S(J)$. Since $\operatorname{diam}(S(J))\le6$, this pair is MMD, so both midpoint endpoints lie on a maximal geodesic. This observation concerns the graph transformation itself; we do not assert that this $C_4$ is an output of the promised hardness-instance generator in the source. Nor do we assert that the stated inapproximability conclusions are false: Theorem~\ref{four} supplies independent proofs of those conclusions with additional restrictions.
+\section{Kernelization: vertices versus bits}
+We next address historical Question 3 of \cite{dm}. In graph kernelization it is common to state a vertex bound separately from an actual bit-size bound; the two are distinct here. The following realization refines the graph-complement and distinguishing-code approach of \cite[Theorem 2.1(b) and its Theorem 1.1(b) proof]{dm}.
+\begin{lemma}\label{small}
+Given any simple graph $H$ on $N\ge2$ vertices without isolated vertices, one can construct a true-twin-free connected graph $K$ of diameter two on $N+2r+1$ vertices, $r=\lceil\log_2 N\rceil$, such that
+\[
+ \operatorname{sdim}(K)=\tau(H)+r.
+\]
+The transformation is polynomial-time and a strong resolving set pulls back to a vertex cover of $H$ of size at most its own size minus $r$.
+\end{lemma}
+\begin{proof}
+Let $X$ be the original vertices, assign each a distinct binary word of length $r$, and let $C=\{c_j:j\in[r]\}$ and $D=\{d_j:j\in[r]\}$ be disjoint code and dummy vertices. Add a hub $z$. Inside $X$ use exactly the complement of $H$; $z$ is universal; each of $C,D$ is a clique; every $d_j$ is adjacent to every other vertex except $c_j$. Join $c_j$ to an original vertex exactly when its bit $j$ is one. This specifies all edges. The diameter equals two, since $H$ has an edge and $z$ is universal.
+
+Originals have distinct closed neighborhoods by their codes in $C$. Each original misses another original (no isolates in $H$), so its closed neighborhood differs from that of the hub or any dummy, which contain all originals. An original is adjacent to all dummies, whereas $c_j$ misses $d_j$; this also distinguishes $c_j$ from every dummy (whose closed neighborhood contains all dummies) and the hub. Code vertices are distinguished from one another by their private missing dummies. Dummies miss different single code vertices and are distinct from the universal hub. Thus no two closed neighborhoods agree.
+
+In diameter two every nonadjacent pair is MMD and an adjacent pair is MMD precisely when their closed neighborhoods agree (both inclusions are exactly the maximality condition). Hence $R(K)$ is exactly the graph complement of $K$. It induces $H$ on $X$; each $d_j$ has sole neighbor $c_j$, the hub is isolated, and all other edges outside $X$ touch $C$. The $r$ private edges are vertex-disjoint and disjoint from $X$. Each vertex cover pays at least $r$ additional vertices besides a cover on $X$; selecting every code vertex and a minimum cover of $H$ attains that bound. Lemma~\ref{sr} gives the claimed identity and pullback.
+\end{proof}
+\begin{theorem}\label{kernel}
+Parameterizing Strong Metric Dimension by the target cardinality $k$, there is a polynomial-time kernel on at most $2k+2\lceil\log_2(2k)\rceil+1$ vertices for $k\ge1$, with target parameter at most $k+\lceil\log_2(2k)\rceil$. Moreover, for every fixed $c>0$ a polynomial-time kernel on at most $2k-c\log_2 k$ vertices exists for sufficiently large $k$. These kernels have $O(k^2)$-bit adjacency-matrix encodings. Conversely, if $\mathrm{coNP}\not\subseteq\mathrm{NP/poly}$, for every fixed $\epsilon>0$ no polynomial-time compression to $O(k^{2-\epsilon})$ bits exists, even when the input graph has diameter two.
+\end{theorem}
+\begin{proof}
+Given $(G,k)$, compute $R(G)$ and apply the classical Nemhauser--Trotter vertex cover kernel \cite{nt} to $(R(G),k)$. This gives an equivalent Vertex Cover instance $(H,k_0)$ with $N\le2k$ vertices and $k_0\le k$, or decides the input. Remove isolated vertices of $H$; if there are no edges, decide directly. Cases $k=0$ and fixed trivial yes/no outputs can likewise be handled directly. Otherwise use Lemma~\ref{small} with threshold $k_0+r$. The output is an equivalent Strong Metric Dimension instance of the stated order and parameter.
+
+For the improved vertex bound use, instead, the known Vertex Cover kernel of Lampis \cite{lampis} or Lokshtanov et al. \cite[Section 5.4]{lp}, achieving at most $2k-C_0\log_2 k$ vertices for any fixed constant $C_0>0$ and new parameter at most $k$ (logarithm base absorbed in the constant). With $C_0=c+4$ and $N\le 2k$, Lemma~\ref{small} adds at most $2\log_2 k+5$ vertices, so the final order is at most $2k-c\log_2 k$ for sufficiently large $k$. Finitely many smaller $k$ can be decided in polynomial time by fixed-size subset enumeration, returning a fixed yes/no instance. This uses a known VC kernel, not an improved VC kernel result. The adjacency matrix and parameter require $O(k^2)$ bits.
+
+For the lower bound use Dell--van Melkebeek \cite[Theorem 2, $d=2$]{dvm}, which under $\mathrm{coNP}\not\subseteq\mathrm{NP/poly}$ rules out a communication protocol of cost $O(n^{2-\epsilon})$ for deciding Vertex Cover on $n$-vertex graphs, with a polynomially bounded first player and computationally unbounded second player. Suppose an $O(k^{2-\epsilon})$-bit compression for Strong Metric Dimension exists, to any fixed decision language. Given an $n$-vertex Vertex Cover instance with threshold $q$, the first player handles trivial cases $q\ge n$, negative thresholds and edgeless graphs, and removes isolates. Apply Lemma~\ref{small} to the remaining graph, producing a diameter-two input with target $k=q+r=O(n)$. Run the proposed compression and transmit its output to the second player, who evaluates the fixed language. This is a polynomial first-player protocol of cost $O(n^{2-\epsilon})$, contradicting the cited theorem. As a kernel is a compression to its original decision language, the kernel lower follows as well. The conditional bit lower is a direct transfer of the classical lower bound, not a new lower-bound framework.
+\end{proof}
+Thus Question 3 admits linear \emph{vertex} kernels, even with a logarithmic saving relative to $2k$ for each fixed constant, while the literal linear bit-size version is conditionally excluded by a much stronger subquadratic-bit lower bound.
+\section*{Scope, provenance and verification}
+The diameter-three algorithm, restricted exact and approximation-preserving diameter-four realization, and small diameter-two realization are all proved above. We credit the original broad diameter-four approximation result, its complement and code method, and the established resolving-graph, vertex cover kernel and compression theorems. The subdivision observation is restricted to an explicit input of the graph transformation, not a claim that the hardness conclusion itself is false. No assertion is made about ordinary metric dimension, parameterization by graph vertex cover size, or a linear number of encoding bits. Priority screening remains provisional.
+
+The manuscript was developed with AI assistance and passed independent internal mathematical audits. The dependency-free checker exhausts or samples small labeled graphs, verifies 163 connected bipartite diameter-three-or-less instances against exhaustive cover optima, 476 twin-free diameter-four constructions, 238 compact diameter-two constructions against exhaustive cover optima, and a distance-six MMD midpoint pair in the illustrative subdivision. These checks supplement the proofs; neither external peer review nor a complete Lean formalization is claimed.
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{dm} B. DasGupta and N. Mobasheri, On optimal approximability results for computing the strong metric dimension, \emph{Discrete Appl. Math.} 221 (2017),18--24. \href{https://arxiv.org/abs/1408.1390}{arXiv:1408.1390v2}.
+\bibitem{tale} P. Tale, On the Hardness of Strong Metric Dimension, \emph{IPEC 2026}, LIPIcs 398, Article 28. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.28}{DOI link}.
+\bibitem{op} O. R. Oellermann and J. Peters-Fransen, The strong metric dimension of graphs and digraphs, \emph{Discrete Appl. Math.} 155(3) (2007),356--364.
+\bibitem{realize} D. Kuziak, M. L. Puertas, J. A. Rodr\'iguez-Vel\'azquez and I. G. Yero, Strong resolving graphs: the realization and the characterization problems, \emph{Discrete Appl. Math.} 236 (2018),270--287.
+\bibitem{ds} I. Dinur and S. Safra, On the hardness of approximating minimum vertex cover, \emph{Annals of Mathematics} 162(1) (2005),439--485.
+\bibitem{kr} S. Khot and O. Regev, Vertex cover might be hard to approximate to within $2-\epsilon$, \emph{J. Comput. Syst. Sci.} 74(3) (2008),335--349.
+\bibitem{nt} G. L. Nemhauser and L. E. Trotter, Jr., Vertex packings: structural properties and algorithms, \emph{Math. Programming} 8 (1975),232--248.
+\bibitem{lampis} M. Lampis, A kernel of order $2k-c\log k$ for vertex cover, \emph{Inform. Process. Lett.} 111 (2011),1089--1091.
+\bibitem{lp} D. Lokshtanov, N. S. Narayanaswamy, V. Raman, M. S. Ramanujan and S. Saurabh, Faster Parameterized Algorithms using Linear Programming, \href{https://arxiv.org/abs/1203.0833}{arXiv:1203.0833}, Section 5.4.
+\bibitem{dvm} H. Dell and D. van Melkebeek, Satisfiability Allows No Nontrivial Sparsification Unless the Polynomial-Time Hierarchy Collapses, \emph{J. ACM} 61(4) (2014),Art.23. \href{https://pages.cs.wisc.edu/~dieter/Papers/sparsification-full.pdf}{Full paper}.
+\end{thebibliography}
+\end{document}
