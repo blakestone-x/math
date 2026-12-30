@@ -17,3 +17,5 @@ All certificate comparisons use exact integer or rational arithmetic. Floating-p
 
 [Compiled manuscript](paper.pdf) · [Verification](VERIFICATION.md).
 [Independent deletion checker](independent-deletion.py) · [Exact replay log](replay.log).
+
+**Further result:** [Exact global optimum within the two-parameter D2d symmetric family](D2d-Symmetric-Optimizer/README.md). The unrestricted problem remains open.
