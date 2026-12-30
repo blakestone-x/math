@@ -18,3 +18,6 @@ AI-assisted proofs and independent mathematical review, not external peer review
 
 
 [Unconditional scalar/joint Kolmogorov rates](QuantitativeKolmogorovRates/README.md): near-optimal singular-series bounds, quantitative count transfer for source moduli, and literal Fourier hypothesis obstruction. Exact O(1/log X) scalar upper remains open.
+
+
+[Correlations, positive-region density and all-order cumulant signs](CorrelationClosureDensityCumulants/README.md) supplies exact answers to Q32.13 and sign component Q32.15, the density clause of Q32.14, and an exact replayable rational certificate.
