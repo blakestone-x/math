@@ -12,3 +12,5 @@ The source's ordinary FPRAS remains valid, because the exact reduction does not 
 - [Finite diagnostic](verify.py) and [log](verification.log)
 
 The exact treewidth obstruction also persists for planar ordinary incidence graphs (decision consequence of XALP-complete planar all-or-nothing flows).
+
+[Lean 4: exact capacity-two conservation, flow–BID bijection, Gaussian coefficient and radix recovery, binary path counts](Lean/ClassProb/README.md).
