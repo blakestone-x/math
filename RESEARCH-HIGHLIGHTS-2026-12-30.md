@@ -2,6 +2,8 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Dynamical systems | [Exact non-Borel distribution-measure construction](Dynamical-Systems/Kelvin-SanhuezaPacifico-NonBorel-Distribution-Measures-Analytic-Boundary-Spectrum-20261230/README.md): binary two-sided and onto one-sided, arbitrary analytic boundary and exactly three generated measures. Q1 answered; dual internal analytic review. |
+| Complex analysis | [Exact powered Bohr constants](Analysis/Kelvin-AlluBiswas-Exact-Powered-Bohr-Constants-Critical-Crossover-20261230/README.md) and [general Banach crossover](Analysis/Kelvin-AlluBiswas-Exact-Powered-Bohr-Constants-Critical-Crossover-20261230/General-Banach-Critical-Endpoint-Minimum/README.md): sharp fixed-power constants, Hilbert joint asymptotics, general ordinary/mixed endpoint-minimum law. |
 | Convex geometry | [Seven-vertex inscribed area](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem/README.md): complete maximum and equality, exact-certified internally reviewed proof. |
 | Additive number theory | [Sparse set full iterated-sumset density-pair spectrum](Additive-Combinatorics/Kelvin-FaisantGrekosPandeySomu-Sparse-Sumset-Density-Spectrum-20261230/Complete-All-K-Density-Pair-Spectrum/README.md): exactly two boundary edges. |
 | Group theory | [Even Tarski at every prime](Group-Theory/Kelvin-Golan-Prescribed-Prime-Even-Tarski-Spectrum-20261230/README.md): prescribed prime and local-finiteness threshold. |

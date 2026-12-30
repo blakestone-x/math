@@ -16,6 +16,7 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Dynamical systems | [Non-Borel distribution measures of binary subshifts](Dynamical-Systems/Kelvin-SanhuezaPacifico-NonBorel-Distribution-Measures-Analytic-Boundary-Spectrum-20261230/README.md) | Negative answer to Sanhueza–Pacifico Q1; arbitrary analytic edge complexity, only three generated measures; independently audited. |
 | Coding theory / algebraic geometry | [Elliptic deep holes and plane quintic monodromy](Coding-Theory/WuFangLiuZhou-EllipticDeepHoles-ConjectureI1-RankSevenSecantReduction-20261230/README.md) | All four outstanding redundancy cases in Wu–Fang–Liu–Zhou Conjecture I.1 in every characteristic; exact positive-genus quintic monodromy classification and split-line asymptotics. The remaining small-dimension range stays open. |
 | Convex geometry | [Seven-vertex inscribed area theorem](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem/README.md) | Complete surface-area maximum and equality via exact certificates; internal audits, external review pending. |
 | Additive number theory | [Sparse set density-pair spectrum](Additive-Combinatorics/Kelvin-FaisantGrekosPandeySomu-Sparse-Sumset-Density-Spectrum-20261230/Complete-All-K-Density-Pair-Spectrum/README.md) | One sparse set has exactly two boundary edges of attainable density pairs for every fixed iterated sumset. |
