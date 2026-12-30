@@ -1,0 +1,19 @@
+# Eight vertices: ten remaining combinatorial types
+
+**Scope:** rigorous partial theorem for Hoehner–Ledford, arXiv:2205.09096v4, Problem 7.3. Not a complete resolution.
+
+An exact rational eight-point configuration on the unit sphere has convex hull surface area greater than **8.12223**. All but **ten of the 257** eight-vertex combinatorial graph types are excluded from global maximization: three triangulated types and seven with triangles and quadrilaterals. The numerical candidate is not certified optimal.
+
+- [Proof](paper.pdf) ([LaTeX](paper.tex))
+- [Reproduction and audit status](VERIFICATION.md)
+- [Integer lower witness](lower-witness.py)
+- [Triangulation enumerator](triangulations.py)
+- [Ten strict graph caps](triangulated-caps.js)
+- [Low-edge caps](low-edge-caps.js)
+- [Nonsimplicial enumeration](nonsimplicial-enumerator.py)
+- [Three actual skeleton caps](nonsimplicial-caps.js)
+
+All certificate comparisons use exact integer or rational arithmetic. Floating-point search only suggested probes and a lower witness. The method builds on prior published seven-vertex edge-envelope geometry. No global optimum or numerical priority is claimed. External peer review remains pending.
+
+[Compiled manuscript](paper.pdf) · [Verification](VERIFICATION.md).
+[Independent deletion checker](independent-deletion.py) · [Exact replay log](replay.log).

@@ -17,11 +17,11 @@ The original seven-vertex flagship is now a **completed internally audited compu
 5. Unrestricted Borel compatibility bases, [2612.46543](https://arxiv.org/abs/2612.46543), 84 (20,11,13,12,9,9,5,5): beyond existing ZFC and finite-width classification.
 6. Square-triangle fixed tile complexity, [2612.45863](https://arxiv.org/abs/2612.45863), 83 (20,10,12,12,10,9,5,5): exact source regions and hole-free propagation.
 7. Rowmotion width-three reconstruction, [MO 519995](https://mathoverflow.net/questions/519995), 82 (18,13,13,11,8,9,5,5): structural separation of finite candidate list, not larger grids.
-8. Clique-factor universal degree threshold, 82 (19,13,13,11,8,8,5,5): r≡1 mod3, r≥7, exclude or construct remaining one-degree gap with genuinely nonuniform components.
+8. Clique-factor universal degree threshold: **closed; do not reassign.** Direct canonical all-r theorem [entry 192](Combinatorics/Kelvin-Exact-All-R-Clique-Factor-Degree-Threshold-Dichotomy-20261230/README.md) already resolves the r≡1 mod3 gap. Replace this reservation with eight-vertex actual-face compatibility or a fresh nonduplicating structural source after screening.
 9. Full operator-monotone commutator conjecture, [2612.47149](https://arxiv.org/abs/2612.47149), 82 (19,11,13,11,9,9,5,5): existing fractional-power and semifinite cases prior; general operator monotone class only if exact source still open.
 10. Random-walk finishing-matrix collisions, [MO 519774](https://mathoverflow.net/questions/519774), 80 (18,13,13,12,7,7,5,5): full structural classification beyond known cut-row reconstructibility.
 
-Current independently assigned work additionally includes Trappmann pointwise Abel classification, Wang code-quotient local geometry, and Maniches distinct second-order refinement. Consult the live lane snapshot and actual main delta before opening another assignment.
+Current Trappmann pointwise Abel classification, Wang code-quotient local geometry, Maniches exact second-order, Liu–Wu odd recoloring threshold and Hinz–Struwe capacity universality have completed internally audited packages. Eight-vertex area now has an exact lower witness and ten remaining graph types; the global optimization is ongoing. Consult the live lane snapshot and actual main delta before opening another assignment.
 
 ### Historical research routing — 08:27 UTC
 

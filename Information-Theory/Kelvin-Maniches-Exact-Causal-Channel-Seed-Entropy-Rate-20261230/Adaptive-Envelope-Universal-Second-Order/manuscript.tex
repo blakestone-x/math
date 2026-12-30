@@ -1,0 +1,256 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\SD}{SD}
+\DeclareMathOperator{\Var}{Var}
+\title{The adaptive-surprise profile and exact second-order seed entropy of causal channel realizations}
+\author{Kelvin research notes}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the minimum entropy of a precommitted exact causal response tree, to within the universal additive constant $\log_2 e$, by the integrated upper tail of path surprise over deterministic adaptive input policies. This holds for arbitrary finite-horizon history-dependent causal kernels. For finite memoryless channels it gives the exact second-order asymptotic
+\[
+ C_T(W)=Th+\sqrt{2/\pi}\,(b-a)\sqrt{T}+o(\sqrt{T}),
+\]
+where $h$ is the largest row entropy and $a,b$ are the minimum and maximum standard deviations of surprise among rows attaining $h$. In particular, the previously known $O_W(\sqrt T)$ excess bound is sharp, and the square-root coefficient depends only on the spread of maximizing-row standard deviations. We derive the profile limit by a discrete comparison with the classical two-phase uncertain-volatility heat profile, dealing also with submaximal-entropy rows and zero minimum variance. A rational two-row channel has an explicit finite-horizon envelope given by the running maximum of a simple symmetric random walk.
+\end{abstract}
+
+\section{Setup and results}
+All logarithms are base two unless denoted $\ln$. Let $\mathcal X,\mathcal Y$ be finite nonempty alphabets. A deterministic response tree of depth $T$ is a family $s_t:\mathcal X^t\to\mathcal Y$, $1\le t\le T$. Let $S$ be a random tree, chosen before any input. For a finite memoryless channel $W$, exactness means
+\[
+ \Pr\{S_t(x^t)=y_t,\ 1\le t\le T\}=\prod_{t=1}^T W(y_t\mid x_t)
+\]
+for every fixed input and output word. We also allow history-dependent kernels $W_t(y_t\mid x^t,y^{t-1})$, replacing the product by the product of these kernels. Write $P(h)$ for the product along a history $h=(x_1,y_1,\ldots,x_t,y_t)$ and $P(\varnothing)=1$. For each possible next input $x$, $P(h)=\sum_yP(hxy)$.
+
+The minimum entropy $C_T$ of an exact random tree exists: the set of distributions over finitely many deterministic trees satisfying the path equations is a nonempty compact polytope (one may generate labels conditionally along the tree); entropy is continuous. This is the object of Maniches \cite[Definition 1]{maniches} in the memoryless case.
+
+A deterministic adaptive input policy $\pi$ chooses the next input as a function of preceding history. Its path surprise $I_\pi=-\log_2 P(h_T)$ is defined on positive-probability terminal histories. Define
+\[
+ F_T(v)=\max_\pi\Pr_\pi(I_\pi\ge v),\qquad
+ A_T=\int_0^\infty F_T(v)\,dv.
+\]
+There are finitely many policies. The envelope $F_T$ is measurable, equals one for $v\le0$, and vanishes above the largest surprise of any positive-probability terminal history.
+
+\begin{theorem}[Adaptive-surprise envelope]\label{env}
+For every finite causal history-dependent kernel of depth $T$,
+\[
+ A_T\le C_T\le A_T+\log_2 e .
+\]
+The upper bound is satisfied by a finite exact greedy construction. No computational efficiency or optimality of the greedy construction is asserted.
+\end{theorem}
+
+For the remainder, let $W$ be memoryless and put
+\[
+ h=\max_x H(W(\cdot\mid x)),\quad
+ a=\min_{H(W_x)=h}\SD(-\log_2 W(Y\mid x)),\quad
+ b=\max_{H(W_x)=h}\SD(-\log_2 W(Y\mid x)),
+\]
+where the sampling law is $Y\sim W_x$ and zero-probability symbols are omitted.
+\begin{theorem}[Exact second order]\label{main}
+For every fixed finite memoryless channel,
+\[
+ \boxed{C_T(W)=Th+\sqrt{\frac2\pi}\,(b-a)\sqrt T+o(\sqrt T).}
+\]
+If $b=0$, the stronger conclusion $C_T(W)=Th+O_W(1)$ holds. The error terms concern fixed $W$; no uniformity over changing channels is claimed.
+\end{theorem}
+Thus the square-root coefficient is strictly positive exactly when the entropy-maximizing rows have different surprise standard deviations. Equal positive standard deviations yield $o(\sqrt T)$ excess, not necessarily bounded excess.
+
+The earlier same-project first-order theorem \cite{rate} already answered Maniches's Section 10 asymptotic question, giving $C_T(W)/T\to h$, an $O_W(\sqrt T)$ upper bound, and bounded excess for channels with a uniform row on the entire output alphabet. Our new conclusions are Theorems \ref{env} and \ref{main}, the history-dependent finite-horizon extension of the former, and the explicit example below.
+
+\section{Finite envelope}
+\begin{proof}[Proof of the lower bound in Theorem \ref{env}]
+For a fixed adaptive policy, the output word is a deterministic function of the seed tree. For any output word $y^T$, the policy determines a unique corresponding input word recursively. Producing this word under the policy is exactly the event that the responses along that fixed input word match $y^T$. Hence by exactness its mass is $P(h_T)$. Every seed atom producing it has mass at most $P(h_T)$, so the seed surprise is pointwise at least the surprise under this policy. Taking the maximum of tail probabilities over policies and integrating proves $H(S)\ge A_T$.
+\end{proof}
+
+For self-containment we recall the finite residual greedy construction of \cite{rate}. Write $1_s(h)$ for the indicator of consistency with a deterministic tree $s$; it satisfies the same child-sum identity as $P$. Maintain a nonnegative residual $r=P-\sum_j p_j1_{s_j}$ at every history, with root mass $R=r(\varnothing)$. The maximal feasible next atom is
+\[
+ q(r)=\max_s\min_{x^T}r(x^T,s(x^T)).
+\]
+Its value is computed by backward induction:
+\[
+ B(h)=r(h)\ (|h|=T),\qquad B(h)=\min_x\max_y B(hxy)\ (|h|<T).
+\]
+For each next input the maximizing output and continuation may be chosen separately, since their input-prefix subtrees are disjoint. Only one output history is reached at each input prefix of the resulting deterministic strategy; all unused labels may be arbitrary. Thus this recursion constructs a valid maximizing tree with $q(r)=B(\varnothing)$.
+
+Choose also a deterministic adaptive policy minimizing the displayed maximum at every nonterminal history. Along every output path its $B$ values are nonincreasing. Every terminal residual under this policy is at most $q(r)$, and the leaf residuals sum to $R$ by consistency. There are $|\mathcal Y|^T$ terminal output words; hence $q(r)\ge R/|\mathcal Y|^T$. If $R>0$, subtract the positive atom $q(r)1_s$ of a maximizing tree. Terminal residuals remain nonnegative by definition, and shorter ones by consistency. At least one positive terminal is made permanently zero, so the procedure terminates after at most $(|\mathcal X||\mathcal Y|)^T$ steps, leaving root mass zero and all residuals zero. The resulting distribution is exactly feasible. The weights $p_j$ are nonincreasing, since residuals decrease pointwise; the same tree cannot be peeled twice, since one of its terminal residuals has become zero.
+
+\begin{proof}[Proof of the upper bound in Theorem \ref{env}]
+At threshold $v\ge0$, take the first peeled atom with $p_j\le2^{-v}$, if it exists. The upper tail of greedy seed surprise then equals the remaining mass $R_j=\sum_{k\ge j}p_k$ (otherwise it is zero). Use the minimizing adaptive policy for this residual. Every leaf residual is at most $p_j$, and at most its original mass. Consequently
+\[
+ \Pr(I_{\rm greedy}\ge v)=R_j
+ \le\sum_{\rm leaves}\min(P(h),2^{-v})
+ =\mathbb E_\pi\min(1,2^{I_\pi-v}).
+\]
+Null leaves contribute zero. The exact identity
+\[
+ \min(1,2^{I-v})=\int_0^\infty(\ln 2)2^{-u}1_{\{I\ge v-u\}}\,du
+\]
+implies that the greedy survival function is bounded by
+\[
+ \int_0^\infty(\ln 2)2^{-u} F_T(v-u)\,du.
+\]
+The optimizing policy may vary with the threshold and residual; the bound holds pointwise nevertheless. Tonelli's theorem and $F_T(w)=1$ for $w\le0$ give
+\[
+ H(S_{\rm greedy})\le
+ \int_0^\infty(\ln 2)2^{-u}(A_T+u)\,du=A_T+\log_2 e.
+\]
+\end{proof}
+
+\section{The adaptive surprise limit}
+For each row $x$ define its bounded centered increment $\xi_x=-\log_2 W(Y\mid x)-h$ under $Y\sim W_x$. Its mean $\mu_x$ is nonpositive, and is zero exactly for entropy-maximizing rows. For a bounded real function $g$, let
+\[
+ (Qg)(z)=\max_x\mathbb E g(z+\xi_x),\qquad V_n=Q^n1_{[0,\infty)}.
+\]
+Backward induction gives $V_n(z)=\sup_\pi\Pr_\pi(z+\sum_{i=1}^n \xi_{X_i}\ge0)$: after each history the selected row governs the next increment, and the accumulated surprise suffices as a state for the terminal objective. In particular $F_T(Th+u)=V_T(-u)$. The operator $Q$ preserves order, is nonexpansive in sup norm, and commutes with shifts in the argument and additions of constants.
+
+\subsection{Positive minimum variance}
+Suppose $0<a\le b$. Let $\Phi,\phi$ denote the standard normal distribution and density. Consider the classical one-sided uncertain-volatility heat profile \cite{pengzhou}:
+\[
+ f(t,z)=
+ \begin{cases}
+ \dfrac{2b}{a+b}\Phi(z/(b\sqrt t)),&z\le0,\\[4pt]
+ 1-\dfrac{2a}{a+b}\Phi(-z/(a\sqrt t)),&z\ge0 .
+ \end{cases}
+\]
+It is globally $C^2$ in $z$, with equal value $b/(a+b)$, equal first derivative $2\phi(0)/((a+b)\sqrt t)$ and zero second derivative at the junction. On each side write $\sigma=b$ below zero, $a$ above zero. Then
+\[
+ f_z=\frac{2\phi(z/(\sigma\sqrt t))}{(a+b)\sqrt t},\qquad
+ \frac{f_{zz}}{f_z}=-\frac z{\sigma^2t},\qquad f_t=\frac{\sigma^2}2 f_{zz}.
+\]
+In particular $f_{zz}\ge0$ below zero and $f_{zz}\le0$ above it. This is the two-phase solution of the uncertain-volatility heat equation, whose profile is prior; the discrete comparison below is included to handle the channel's nonmaximizing rows.
+
+For fixed positive $a,b$ and $t\ge1$, piecewise Gaussian differentiation gives uniform bounds $|f_{zzz}|\le K_a t^{-3/2}$ and $|f_{tt}|\le K_a t^{-2}$. In particular $f_{zz}$ is globally Lipschitz with the indicated bound, including across zero. Boundedness of the increments and Taylor's formula in space and time give uniformly in $z,x$
+\begin{equation}\label{taylor}
+ \mathbb Ef(t,z+\xi_x)-f(t+1,z)
+ =\mu_x f_z+\tfrac12(\mathbb E\xi_x^2-\sigma^2)f_{zz}
+ +O_{W,a}(t^{-3/2}),
+\end{equation}
+with derivatives at $(t,z)$. For maximizing rows, $\mu_x=0$; the second term is nonpositive by the curvature signs and vanishes for one extreme-variance maximizing row (either suffices at zero).
+
+If lower-entropy rows exist, let $\delta=\min_{\mu_x<0}(-\mu_x)>0$ and $D=\max_x\mathbb E\xi_x^2+b^2>0$. For $|z|\le\delta a^2 t/D$, the absolute second term of \eqref{taylor} is at most $(D/2)|f_{zz}|\le(\delta/2)f_z$, so the negative mean dominates. Outside this region, $|v|\phi(v)\le K\exp(-v^2/4)$ and $\sigma\le b$ give
+\[
+ |f_{zz}|\le K_a t^{-1}\exp(-\delta^2a^4t/(4D^2b^2))=O_{W,a}(t^{-3/2}).
+\]
+The mean term is nonpositive. If no lower rows exist, this step is unnecessary. Together these bounds give
+\[
+ \|Qf(t,\cdot)-f(t+1,\cdot)\|_\infty\le Kt^{-3/2}
+\]
+for fixed $W$. The lower inequality uses the extreme maximizing row appropriate to the sign of curvature.
+
+To compare the discontinuous initial indicator, fix integer $M\ge1$ and $\eta>0$, and choose $d\ge0$ with $f(M,-d)\le\eta$ and $f(M,d)\ge1-\eta$. Monotonicity gives
+\[
+ f(M,z-d)-\eta\le 1_{\{z\ge0\}}\le f(M,z+d)+\eta .
+\]
+Iterating $Q$ and using nonexpansion and the previous error bound yields lower and upper estimates for $V_T(z)$ by $f(M+T,z-d)$ and $f(M+T,z+d)$, respectively, each with error at most
+\[
+ \eta+K\sum_{t=M}^{M+T-1}t^{-3/2}.
+\]
+For fixed $M,d$, set $z=-u\sqrt T$ and let $T\to\infty$. Both profiles converge to $f(1,-u)$. Choose $M$ arbitrarily large to control the error sum, and $\eta$ arbitrarily small (with $d$ chosen before the limit). We conclude
+\begin{equation}\label{lim}
+ F_T(Th+u\sqrt T)\longrightarrow f(1,-u)\qquad(u\in\mathbb R).
+\end{equation}
+
+\subsection{Zero minimum variance}
+Suppose $a=0<b$. For the upper comparison use the same profile $f_\alpha$ with artificial parameter $0<\alpha\le\min(b,1)$ replacing $a$. The derivative estimates now hold with
+\[
+ |(f_\alpha)_{zzz}|\le C_W\alpha^{-2}t^{-3/2},\quad
+ |(f_\alpha)_{tt}|\le C_Wt^{-2},\quad
+ |(f_\alpha)_{zz}|\le C_W\alpha^{-1}t^{-1}e^{-v^2/4},
+ \qquad v=z/(\sigma\sqrt t).
+\]
+They follow directly by differentiating the two Gaussian formulas; the denominator $\alpha+b\ge b$. For lower-entropy rows repeat the preceding argument with the cutoff $|z|\le\delta\alpha^2t/D$. Outside, $\sqrt t\,e^{-c_W\alpha^4t}\le C_W\alpha^{-2}$, so the residual curvature term is $O_W(\alpha^{-3}t^{-3/2})$. For maximizing rows on the negative half-line the variance discrepancy is still nonpositive. On the positive half-line it may now be positive if the actual variance is below $\alpha^2$, but is at most $\tfrac12\alpha^2|(f_\alpha)_{zz}|\le C_W\alpha/t$. Thus uniformly
+\[
+ Qf_\alpha(t,\cdot)\le f_\alpha(t+1,\cdot)
+ +C_W(\alpha^{-3}t^{-3/2}+\alpha/t).
+\]
+Take $\alpha=\min(b,1,(\ln(T+2))^{-2})$, $M=\lceil\sqrt T\rceil$. For fixed $\eta>0$ take $d=K_\eta\sqrt M$, valid uniformly in $\alpha$ because both initial error tails are at most $2\Phi(-K_\eta/b)$. Iterating the upper comparison as before yields
+\[
+ V_T(z)\le f_\alpha(M+T,z+d)+\eta+
+ O_W\left(\frac{\alpha^{-3}}{\sqrt M}+\alpha\ln(1+T/M)\right).
+\]
+Both error terms vanish, and $d=o(\sqrt T)$. At $z=-u\sqrt T$ with $u>0$, the limit superior is therefore at most $2\Phi(-u/b)$ after $\eta\downarrow0$.
+
+For the reverse bound choose a maximizing row of variance $b^2$ until the partial centered surprise first reaches $u\sqrt T$, then choose a zero-variance maximizing row for all remaining steps. The latter has deterministic centered surprise zero. The success probability is exactly the hitting probability of this level by time $T$ for the i.i.d.\ centered increments of the first row. Donsker's invariance principle and Brownian reflection give the limit $2\Phi(-u/b)$ for $u>0$. For $u\le0$, choose the zero-variance row always; success probability one. Thus the limiting upper tail is $2\Phi(-u/b)$ for $u>0$, and one for $u\le0$.
+
+\subsection{All maximizing variances zero}
+If $b=0$, every maximizing row contributes deterministic centered surprise zero. Each other row has strictly negative mean and bounded increments. By differentiability at zero of the exponential moment and finiteness of the row set, some $\lambda>0$ satisfies $\mathbb Ee^{\lambda\xi_x}\le1$ for every row. Conditional iteration under any policy gives $F_T(Th+u)\le e^{-\lambda u}$ for $u>0$, and $F_T(Th+u)=1$ for $u\le0$ by the deterministic-surprise maximizing row. Hence $A_T-Th\le1/\lambda$. If all rows maximize, all have uniform supports of the same cardinality and a shared uniform symbol index at each use gives $C_T=Th$ exactly. This includes deterministic channels.
+
+\section{Integration and sharp example}
+\begin{proof}[Proof of Theorem \ref{main}]
+Let $L=\max_{x,y:W(y\mid x)>0}-\log_2W(y\mid x)$. The case $L=0$ is trivial. Conditional Hoeffding's lemma bounds the centered surprise upper tail uniformly over adaptive policies because increments have range length $L$ and nonpositive conditional means. For $u>0$,
+\[
+ F_T(Th+u\sqrt T)\le e^{-2u^2/L^2}.
+\]
+For $u<0$, using a fixed entropy-maximizing row and the ordinary lower-tail Hoeffding bound gives
+\[
+ 1-F_T(Th+u\sqrt T)\le e^{-2u^2/L^2}.
+\]
+The tails are extended by one below zero actual surprise threshold. Therefore
+\[
+ \frac{A_T-Th}{\sqrt T}=\int_{\mathbb R}
+ [F_T(Th+u\sqrt T)-1_{\{u\le0\}}]\,du
+\]
+admits dominated convergence. For $0<a\le b$ the positive half-line limit is $\frac{2b}{a+b}\Phi(-u/b)$, whereas the negative half-line discrepancy is $-\frac{2a}{a+b}\Phi(u/a)$. As $\int_0^\infty\Phi(-v)\,dv=1/\sqrt{2\pi}$, the integral converges to
+\[
+ \frac{2(b^2-a^2)}{(a+b)\sqrt{2\pi}}
+ =\sqrt{\frac2\pi}(b-a).
+\]
+The case $a=0<b$ has the same integral with negative discrepancy zero. The all-zero-variance case was bounded above directly. Theorem \ref{env} transfers the result to $C_T$ with only a constant error.
+\end{proof}
+
+\begin{corollary}[Two-row freezing profile]
+If one row is uniform on a support of size $m\ge2$ and the other row has precisely the same entropy $h=\log_2m$, let $S_k$ be the random walk of centered surprises of the second row, with $S_0=0$, and $M_T=\max_{0\le k\le T}S_k$. Then exactly
+\[
+ A_T=Th+\mathbb EM_T,\qquad Th+\mathbb EM_T\le C_T\le Th+\mathbb EM_T+\log_2e.
+\]
+\end{corollary}
+\begin{proof}
+Above threshold $Th+c$, $c>0$, every policy can use at most $T$ i.i.d.\ nonuniform-row increments, interspersed with zero increments from the uniform row. One may couple by pre-generating the two independent streams and consuming each in order when selected; the final centered sum is $S_N$ for an adaptively chosen $N\le T$, at most $M_T$. The policy that chooses the nonuniform row until the threshold is crossed and then freezes with the uniform row realizes the hitting event exactly. Below or at $Th$ the uniform row alone succeeds. Integrate the resulting exact tails.
+\end{proof}
+
+Take the rational channel
+\[
+ W=\begin{pmatrix}
+ 1/4&1/4&1/4&1/4&0\\
+ 1/2&1/8&1/8&1/8&1/8
+ \end{pmatrix}.
+\]
+Both row entropies equal two bits; the second row's centered surprise is a fair $\pm1$ variable. For its simple symmetric walk, reflection at the first hit of an integer $j\ge1$ gives
+\[
+ \Pr(M_T\ge j)=\Pr(S_T\ge j)+\Pr(S_T\ge j+1).
+\]
+Summing yields $\mathbb EM_T=\mathbb E|S_T|-\tfrac12(1-\Pr(S_T=0))$. The recurrence $\mathbb E|S_{t+1}|-\mathbb E|S_t|=\Pr(S_t=0)$ gives
+\[
+ \mathbb E|S_{2n}|=2n\binom{2n}{n}2^{-2n},\quad
+ \mathbb E|S_{2n+1}|=(2n+1)\binom{2n}{n}2^{-2n},
+\]
+and $\Pr(S_{2n}=0)=\binom{2n}{n}2^{-2n}$, odd zero. The corollary gives an explicit interval of width $\log_2 e$ at every horizon, and Stirling's formula gives
+\[
+ C_T(W)=2T+\sqrt{2T/\pi}+O(1).
+\]
+Thus the previously known general $O_W(\sqrt T)$ upper order cannot be improved for all channels. The earlier source example $W_0$ has a full-output uniform row and bounded excess; it is not contradicted.
+
+\section{Prior scope}
+Maniches \cite{maniches} introduced the precise finite-horizon entropy objective under precommitted input-oblivious exact path constraints, and computed the two-use optimum of its particular binary channel. The earlier Kelvin proof \cite{rate} already gave all-channel first-order rates and bounded excess for $W_0$, and supplies the greedy residual/minimax construction recalled here. Ordinary minimum-entropy coupling greedy methods and profiles \cite{kocaoglu,compton,profile} precede our work, as do mixed/behavioral strategy equivalence and support compression \cite{kuhn,koller}. The causal adaptive envelope is needed because the joint object is a single consistent response tree, not an unconstrained coupling of all input-word marginals.
+
+The $G$-normal distribution and associated nonlinear heat equations are classical \cite{peng,peng2}. In particular Peng and Zhou \cite{pengzhou} explicitly computed the one-sided adaptive-volatility tail capacity. We do not claim novelty of the two-phase Gaussian profile, its control interpretation, or the central limit theorem under sublinear expectations. The new scope is the causal surprise envelope bound and exact seed-entropy second-order transfer, including the treatment of lower-entropy rows and degenerate variance. These results are mathematical derivations, not claims of external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{maniches} S. Maniches, The seed entropy of exact causal channel realizations: an exact two-use value and a three-use construction, arXiv:2612.27484v2 (2026), \url{https://arxiv.org/html/2612.27484v2}.
+\bibitem{rate} Kelvin research notes, Exact causal channel realizations at the maximal row entropy rate (2026), \url{https://github.com/blakestone-x/math/tree/main/Information-Theory/Kelvin-Maniches-Exact-Causal-Channel-Seed-Entropy-Rate-20261230}.
+\bibitem{kocaoglu} M. Kocaoglu et al., Entropic causality and greedy minimum entropy coupling, arXiv:1701.08254.
+\bibitem{compton} S. Compton, A tighter approximation guarantee for greedy minimum entropy coupling, arXiv:2203.05108.
+\bibitem{profile} S. Compton, D. Katz, B. Qi, K. Greenewald, M. Kocaoglu, Minimum-entropy coupling approximation guarantees beyond the majorization barrier, Proc.\ AISTATS, PMLR 206 (2023), 10445--10469.
+\bibitem{kuhn} H. W. Kuhn, Extensive games and the problem of information, Contributions to the Theory of Games II (1953), 193--216.
+\bibitem{koller} D. Koller and N. Megiddo, Finding mixed strategies with small supports in extensive form games, Int.\ J.\ Game Theory 25 (1996), 73--92.
+\bibitem{peng} S. Peng, Law of large numbers and central limit theorem under nonlinear expectations, arXiv:math/0702358.
+\bibitem{peng2} S. Peng, A new central limit theorem under sublinear expectations, arXiv:0803.2656.
+\bibitem{pengzhou} S. Peng and Q. Zhou, A hypothesis-testing perspective on the G-normal distribution theory, Statistics \& Probability Letters (2020), 108623, arXiv:1909.03530, \url{https://doi.org/10.1016/j.spl.2019.108623}.
+\end{thebibliography}
+\end{document}

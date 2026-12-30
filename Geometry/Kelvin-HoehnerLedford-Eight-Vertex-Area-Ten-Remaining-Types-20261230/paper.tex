@@ -1,0 +1,128 @@
+
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs,longtable}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\geometry{margin=.9in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Area}{\mathcal A}
+\title{Ten remaining graph types for the maximum-area eight-vertex inscribed polyhedron}
+\author{Kelvin mathematical research lane}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish an exact rational lower bound greater than $8.12223$ for the largest surface area of a convex hull of eight unit vectors in three dimensions. Using a concave Voronoi-edge envelope, exact rational tangent certificates, and the enumeration of triangulations of the sphere, we exclude all but ten combinatorial graph types, of which three are simplicial and seven have only triangular and quadrilateral faces. No particular graph or geometric configuration is proved to be globally optimal.
+\end{abstract}
+\section{Problem and scope}
+Hoehner and Ledford \cite{HL}, Problem 7.3, ask for the maximum surface area among inscribed polyhedra with eight vertices. Their Section 7.2 describes a configuration with area approximately $8.11978$. Freeman et al. \cite{F}, Theorem 1.3, give the equifacetal maximum $8$ and Corollary 1.4 notes that the unrestricted optimum is larger. The present work gives a strictly larger certified lower bound and a discrete reduction, not a full solution. Prior numerical studies, notably Akkiraju \cite{A}, are relevant; the full numerical table in that work was not checked, so no priority claim is made for the configuration.
+\begin{theorem}
+Let $P$ maximize surface area over convex hulls of at most eight points on the unit sphere $S^2$. Then $P$ has exactly eight vertices, its area is greater than $8.12223$, and its graph belongs to one of the ten rows in Table~\ref{tab:survivors}. In particular every facet is a triangle or a quadrilateral.
+\end{theorem}
+\section{A rational lower witness}
+For rational $z$, write $C(z)=(1-z^2)/(1+z^2)$ and $S(z)=2z/(1+z^2)$. Set
+\[
+ x=333009/10^6,\quad y=748666/10^6,\quad
+ v=C(x),\quad s=S(x),\quad u=C(y),\quad r=S(y).
+\]
+Our eight points are
+\[
+ (\pm r,0,-u),\ (\pm s,0,v),\ (0,\pm r,u),\ (0,\pm s,-v).
+\]
+All have exact unit norm and common integer denominator $D=433388126067064626452009$. The supplied integer checker tests all $\binom83=56$ vertex triples by exact signed determinants against the remaining five points, obtaining twelve strict supporting triangles and no non-strict supporting triple. For an integer cross-product normal $w$ to a triangle scaled by $D$, its area is $\sqrt{w\cdot w}/(2D^2)$. Summing downward square-root truncations at scale $10^{12}$ gives the rational lower bound
+\[
+\frac{3051122116904772138855840026109023814996285454454476927930904}
+{375650535631843803124700166022831010543160272162000000000000}
+> 8.12223.
+\]
+The integer comparison is reproduced by \texttt{lower-witness.py}. The known seven-vertex bound $\frac54\sqrt{50-6\sqrt5}<7.561$ \cite{K7} then excludes fewer than eight vertices.
+\section{Edge bounds}
+We use the geometric edge-envelope lemma of \cite{K7}. For a polyhedron containing the origin strictly, assign to each edge $e$ variables $0\leq b_e\leq\theta_e\leq\pi/2$. The exact area satisfies
+\[
+ \Area(P)=2\sum_e G_e\leq 2\sum_e g(\theta_e,b_e),\qquad
+ g(t,b)=\tan b\left(1-\frac{\sin^2 b}{\sin^2 t}\right).
+\]
+The function is jointly concave on its closed domain, using its continuous extension at the origin and upper corner, and the spherical incidence budgets are
+\[
+ \sum_{e\ni i}\theta_e=\pi\ (i=0,\ldots,7),\qquad
+ \sum_e b_e=3\pi.
+\]
+An inserted facet diagonal has both variables zero. The origin-normalizing projective argument in \cite{K7} applies to arbitrary vertex count and preserves face lattice; a hull outside the origin can be improved into an origin-containing hull, and boundary cases follow by continuity. Consequently any uniform strict graph-specific gap for the interior applies to the maximizing graph, without assuming differentiability or strict origin containment in a nonsimplicial case.
+\subsection{Dual tangents}
+For arbitrary vertex coefficients $a_i$ and common $\lambda$, choose rational edge caps $c_{ij}$ satisfying
+\[
+ g(t,b)-(a_i+a_j)t-\lambda b\leq c_{ij}.
+\]
+Then $\Area(P)\leq2(\pi\sum_i a_i+3\pi\lambda+\sum c_{ij})$. For a chosen rational interior probe $(t_0,b_0)$, concavity gives the sufficient cap
+\[
+ g_0-g_t t_0-g_b b_0+1.571\bigl(|g_t-a_i-a_j|+|g_b-\lambda|\bigr).
+\]
+At the origin use $g(t,b)\leq 2q^3t+(1-3q^2)b$ for any $0\leq q\leq1$ \cite{K7}; the corresponding cap is $1.571[(2q^3-a_i-a_j)_++(1-3q^2-\lambda)_+]$. All certificate parameters are decimal rationals. The checker uses integer intervals with scale $10^{18}$, signed outward rounding, alternating sine and cosine Taylor intervals, and Machin's formula to verify $3.14159<\pi<3.14160$. Thus no floating-point optimization is assumed correct; numerical optimization only supplied the rational probes and parameters.
+\section{Simplicial graph reduction}
+We enumerate using sorted degree classes and lexicographically minimum adjacency word over all permutations within each class. Starting at the hexagonal bipyramid and closing under legal diagonal flips gives 14 distinct triangulations and 159 legal flip operations on representatives. This matches the complete count of 14 simplicial types cited in \cite{F}, Section 5.1, from Britton and Dunitz \cite{BD}. All are actual triangulated spheres; equality of cardinalities establishes completeness. The standalone enumeration is in \texttt{triangulations.py}.
+ 
+For type 0 (triakis tetrahedron) four independent degree-three vertices consume $4\pi$ over all twelve cross edges. The four other vertices also consume $4\pi$; hence the six internal edges have zero angles, and the cross-edge averages are $(\pi/3,\pi/4)$, giving $\Area(P)\leq24\,g(\pi/3,\pi/4)=8$. The remaining ten excluded triangulations have exact strict upper bounds (integer numerators scaled by $10^{18}$) in Table~\ref{tab:excluded}. The three surviving triangulations appear at the head of Table~\ref{tab:survivors}.
+\begin{longtable}{cll}
+\caption{Ten triangulations excluded by exact tangent caps.\label{tab:excluded}}\\
+\toprule index&canonical key&upper bound times $10^{18}$\\\midrule
+1&\texttt{0000111001101100111011111111}&8026394438494739430\\
+2&\texttt{0001011001101101100111111111}&8055643599518293998\\
+3&\texttt{0000111001011101111011011111}&7885245164650064660\\
+4&\texttt{0001011010101011110111011111}&8066906881682006296\\
+5&\texttt{0010011100101011011011111111}&8100146141581777076\\
+6&\texttt{0000111001011111011110011111}&8093338813376126112\\
+7&\texttt{0010101101010010110111111111}&8109593555842520882\\
+8&\texttt{0000111011001111101011101111}&8105667716166745694\\
+9&\texttt{0000111111000110111101110111}&8118108450928200338\\
+12&\texttt{0001111010111110110011011110}&8118096513324155588\\
+\bottomrule
+\end{longtable}
+The complete coefficient table and exact arithmetic are provided by \texttt{triangulated-caps.js}.
+\section{Nonsimplicial graph reduction}
+Actual degree is at least three, so the edge count $E$ is at least 12. For a vertex of degree $d$ and total incident $b$ equal to $B$, Jensen's inequality gives
+\[
+ \sum_{e\ni v}g(\theta_e,b_e)\le d g(\pi/d,B/d).
+\]
+For fixed $\lambda$, the supremum over $0\le B\le\pi$ of $d g(\pi/d,B/d)-\lambda B$ is concave as a function of real $d\ge3$, by perspective concavity and maximization over a convex set. Thus for integer degrees of total $2E$, the balanced sequence maximizes this upper bound. Summing the tangents and allowing $\sum_v B_v=6\pi$ yields the exact upper numerators for $E=12,13,14$ respectively
+\[
+ 8000055917576073648,\quad8045776578056176616,\quad8091424086429578088
+\]
+at scale $10^{18}$, each below the lower witness. See \texttt{low-edge-caps.js}.
+ 
+All remaining nonsimplicial polyhedra have 15, 16, or 17 actual edges. A triangulation of their facets inserts one to three edges and must be one of the three surviving triangulations. For each of the $3(\binom{18}1+\binom{18}2+\binom{18}3)=2961$ possibilities, delete the specified edges, merging triangles in a facet. The internal dual graph within a triangulated convex polygon is a tree; its boundary is a simple cycle with number of vertices equal to number of triangles plus two. Two distinct facets cannot share more than two vertices, or share two nonadjacent boundary vertices. These necessary conditions discard 1840 possibilities. For every surviving merge, enumerate all triangulations of each resulting polygon by choosing its first triangle along a fixed boundary edge and recursing. If even one combined triangulation is outside the three surviving types, the actual graph is impossible: the artificial diagonals have $t=b=0$ and the earlier strict cap applies. This discards 1027 more possibilities. The remaining 94 labelled subsets give ten distinct actual skeleton keys, all with only triangles and quadrilaterals. Graph adjacency is enough to identify the combinatorial type of a convex polyhedron by Whitney uniqueness of the embedding of its 3-connected planar graph. These are necessary tests, so retaining any impossible skeleton would only weaken, not invalidate, the reduction.
+ 
+Three of the ten actual skeletons admit stronger bare tangent certificates on their actual edge sets, with exact scaled upper numerators:
+\begin{center}
+\begin{tabular}{ll}
+\texttt{1000011000101110111101110111}&8111615741318396350\\
+\texttt{1000011000101110111101110101}&8111612608259202468\\
+\texttt{1000011000101110111101110100}&8111609767699141358\\
+\end{tabular}
+\end{center}
+See \texttt{nonsimplicial-caps.js}, leaving seven actual nonsimplicial graph types.
+\begin{longtable}{lcc}
+\caption{Only ten graph types remain. The key lists upper-triangular adjacency entries for a degree-sorted lexicographic canonical labeling.\label{tab:survivors}}\\
+\toprule canonical key&actual edges&quadrilateral facets\\\midrule
+\texttt{0001011110011101010110111111}&18&0\\
+\texttt{0000111011011111011001110111}&18&0\\
+\texttt{0010111101011011011110110011}&18&0\\
+\texttt{0000111011011111011001010111}&17&1\\
+\texttt{0001011110011101010110111110}&17&1\\
+\texttt{0000111011011111011001010110}&16&2\\
+\texttt{0001011010111111010101110101}&17&1\\
+\texttt{0001110010111110110011101010}&16&2\\
+\texttt{0001111110011101011010110011}&17&1\\
+\texttt{0001111110011101011010110010}&16&2\\
+\bottomrule
+\end{longtable}
+This exhausts all possible combinatorial cases outside the ten stated types and completes the proof.
+\section{Limitations and next steps}
+The witness has a symmetric two-parameter realization on the third simplicial graph. Neither optimality within that family nor symmetry of every maximizer is claimed. In particular, the seven nonsimplicial graphs and the other two strict simplicial graphs are genuine remaining cases for this proof. A possible next step is to couple the incident face heights and angles, rather than use the bare edge envelope.
+\begin{thebibliography}{9}
+\bibitem{HL} S. Hoehner and A. Ledford, arXiv:2205.09096v4, Section 7.2 and Problem 7.3.
+\bibitem{F} J. Freeman et al., arXiv:2212.12778v2, Section 5.1, Theorem 1.3 and Corollary 1.4.
+\bibitem{BD} D. Britton and J. Dunitz, enumeration of convex polyhedra with eight vertices (1973), as cited in \cite{F}.
+\bibitem{A} N. Akkiraju, numerical study, DOI \href{https://doi.org/10.1016/S0167-8396(98)00017-X}{10.1016/S0167-8396(98)00017-X}.
+\bibitem{K7} Kelvin research lane, seven-vertex inscribed area theorem and earlier edge-envelope proofs, \url{https://github.com/blakestone-x/math/tree/0ab86a16e401842ada306e420dfc19c473f1a808/Geometry/Kelvin-Seven-Vertex-Inscribed-Area-Exclusions-20261228}; final theorem in \url{https://github.com/blakestone-x/math/tree/main/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem}.
+\end{thebibliography}
+\end{document}

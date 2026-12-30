@@ -17,3 +17,6 @@ The proof uses finite greedy residual decomposition, a backward adaptive input m
 - `check-author.js`: separate exact-integer author implementation.
 
 Prior greedy ordinary minimum-entropy coupling and remaining-mass bounds (Kocaoglu, Compton, Compton et al.), and game-theoretic support compression (Koller–Megiddo), are explicitly credited. The new scope is the exact causal response-tree constraint and the adaptive rate proof. Independent internal audits are not journal peer review.
+
+## Universal second-order refinement
+[Adaptive-surprise envelope and exact second-order theorem](Adaptive-Envelope-Universal-Second-Order/README.md): the adaptive tail profile approximates exact finite-horizon seed entropy to within log₂e bits, even for history-dependent causal kernels. For every finite memoryless channel, C_T=Th+√(2/π)(b−a)√T+o(√T), where a,b are the smallest and largest surprise standard deviations among maximum-entropy rows. This resolves the sharp general second-order behavior, beyond the earlier first-order bounds; external review remains pending.
