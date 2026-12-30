@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Minimal Bounded-Degree Cut Enumeration: Polynomial-Delay Kernels and an Unconditional Fully-Polynomial Kernel Obstruction}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $d\ge1$, enumerating inclusion-minimal $d$-cut edge sets has an induced-subgraph polynomial-delay enumeration kernel with $O_d((k+1)^{d+2})$ vertices, where $k$ is the cluster vertex deletion number. We adapt the all-cut capacity-free completion mechanism by preserving connectivity within each side of a cut. In contrast, no fully-polynomial enumeration kernel, of any parameter-bounded size, exists for this parameter for any of the all-cut, minimal-cut, or maximal-cut variants. The lower bounds are unconditional and arise from explicit families with arbitrarily high polynomial output growth at fixed parameter, rather than a complexity assumption.
+\end{abstract}
+\section{Introduction and statements}
+For a finite simple graph $G$, a $d$-cut edge set is the set of edges crossing a bipartition into two nonempty sides, with at most $d$ crossing edges incident to any vertex. The problem Enum Min-$d$-Cut enumerates its inclusion-minimal such edge sets, and Enum Max-$d$-Cut enumerates inclusion-maximal ones. The empty edge set is a valid cut precisely when $G$ is disconnected (has at least two components), and in that case it is the unique inclusion-minimal cut.
+
+A polynomial-delay enumeration kernel (PDE kernel) compresses the input to an instance of parameter-bounded size and associates with every compressed solution a nonempty family of original solutions, these families forming a partition of the original solution set. It enumerates each family with polynomial delay in the original and compressed input sizes and parameters. The more restrictive fully-polynomial enumeration kernel (FPE kernel) requires polynomial \emph{total time} for the lifting of each compressed solution. We use the models introduced by Golovach et al.~\cite{GKKL} and employed by Komusiewicz and Majumdar~\cite{KM}.
+
+The conclusion of Komusiewicz--Majumdar~\cite{KM}, version 6, asks about these enumeration kernels parameterized by cluster vertex deletion even for $d=1$. Their earlier FPE kernels for minimal cuts use vertex cover or neighborhood diversity instead. Gomes et al.~\cite{GJMS} likewise ask about distinguishing FPE and PDE kernels and the all-matching-cut cluster case. The latter was treated in our earlier note~\cite{old}, and extended to arbitrary fixed $d$ in the companion paper~\cite{base}. We now handle the minimal variant and establish a separation between the two kernel models.
+
+\begin{theorem}\label{t:positive}
+For every fixed integer $d\ge1$, Enum Min-$d$-Cut parameterized by the cluster vertex deletion number $k$ admits a PDE kernel with $O_d((k+1)^{d+2})$ vertices. The output is an induced subgraph of the input graph.
+\end{theorem}
+\begin{theorem}\label{t:negative}
+For every fixed integer $d\ge1$, none of Enum $d$-Cut, Enum Min-$d$-Cut, and Enum Max-$d$-Cut parameterized by cluster vertex deletion admits an FPE kernel of size bounded by any function of the parameter.
+\end{theorem}
+
+The proof of Theorem~\ref{t:positive} uses the capacity-free marking mechanism of the companion~\cite{base}, recalled below with an extra connectivity marking rule. Theorem~\ref{t:negative} is independent of this positive result.
+\section{Polynomial-delay kernel for minimal cuts}
+\subsection{Bonds and the compressed graph}
+In a connected graph, a nontrivial $d$-cut is inclusion minimal among $d$-cuts if and only if its two induced sides are connected. Such a cut is called a bond. Indeed if one side is disconnected, one of its components has a nonempty crossing edge set strictly contained in the given cut (the other components each have an edge to the other side by connectivity of the graph). Its crossing degrees are no larger. Conversely if both sides are connected, any cut whose crossing edge set is contained in the given cut must assign each of the original sides a uniform label, and a proper cut must separate the two sides, giving equality.
+
+For a disconnected graph return two isolated vertices taken from different components, and lift the sole minimal solution $\varnothing$ to itself. The empty graph and singleton may be kept unchanged. We henceforth assume $G$ connected. Obtain a cluster modulator $S$ of size $s\le3k$ by deleting the union of a maximal vertex-disjoint induced $P_3$ packing. Let $\mathcal C$ be the components of $G-S$, all cliques. A clique is large if it has at least $2d+1$ vertices, and small otherwise. Every large clique is monochromatic under a valid $d$-cut labeling. If $S$ is empty, $G$ is a single clique; retain it entirely if small, and retain any $2d+1$ vertices if large (neither large clique has a nontrivial $d$-cut). Thus assume $S$ nonempty; every component now touches $S$.
+
+A placement of a clique $C$ given binary labels on $S$ is locally admissible if every vertex of $C$ has crossing degree at most $d$ (counting edges to $S$ as well). Its consumption vector counts its crossing edges at each $x\in S$. A free placement is one with zero consumption. Relative to a labeled $W\subseteq S$, a free placement ignores the edges to $S\setminus W$. Small-clique placements can be listed among at most $2^{2d}$ assignments, and large-clique placements are uniform, at most two choices.
+
+Mark components as follows; fix deterministic choices throughout.
+\begin{enumerate}
+\item For every unordered pair $\{x,y\}\subseteq S$, mark up to $2d+1$ large cliques adjacent to both, all if fewer.
+\item For every $W\subseteq S$ with $1\le |W|\le d+2$ and every labeling of $W$, mark up to $d|W|+1$ small cliques that have no free placement relative to this labeled $W$, all if fewer.
+\item For every unordered pair $\{x,y\}\subseteq S$, mark up to $2d+1$ components of either size adjacent to both, all if fewer.
+\item Label $S$ uniformly by $0$. Test all local placements of each component separately, with every other component uniform $0$, for a nonempty valid $d$-cut whose two sides are connected. If such a bond exists, mark one component $C_0$ supporting it and remember that placement.
+\end{enumerate}
+Step 4 is polynomial-time: it checks at most $2^{2d}|\mathcal C|$ placements (and at most two for each large clique), each by a crossing-degree and connectivity test. Retain $S$ and each marked small clique in full. From each marked large clique retain up to $d+1$ neighbors of each $x\in S$ (all if fewer), and pad the union to at least $2d+1$ vertices. Let $H$ be the induced graph on these vertices.
+
+The number of marked large cliques is $O_d((s+1)^2)$, each contributing $O_d(s+1)$ vertices. The number of marked small cliques is $O_d((s+1)^{d+2})$, each of size at most $2d$. Hence $H$ has $O_d((s+1)^{d+2})$ vertices, with polynomial-time construction for fixed $d$.
+
+\subsection{Connectivity and free placements}
+We recall three properties of the all-cut compressor~\cite{base}, valid with the extra marking above. First, $H$ is connected: the connectivity relation among $S$ vertices is preserved by marking a clique adjacent to each pair sharing such a neighbor, and each retained component connects to $S$. Second, all removed vertices of retained large cliques can be restored with the clique's common label, introducing no crossing edge. If a vertex $x\in S$ has at most $d$ neighbors in that clique, all are retained; if it has more, the retained $d+1$ neighbors force $x$ to have the same label as the clique. This proves the restoration property.
+
+Third, for every valid labeling of $H$, each unmarked component has a free placement. For completeness, if a large one lacks a free placement, there are two oppositely labeled vertices $x,y\in S$ adjacent to it. At least $2d+1$ other marked large cliques each consume a distinct crossing edge incident to $x$ or $y$, impossible. For a small clique with no free placement, either one vertex has opposed prescribed neighbors (a two-vertex witness $W$), or each vertex with an $S$-neighbor has a unique prescribed label. If only one label is prescribed, a uniform placement is free. If both labels are prescribed, the total clique size is at most $2d$, and both sides can have size at most $d$ if and only if neither prescribed side count exceeds $d$. Thus failure has a witness of $d+1$ prescribed vertices on one side and one on the other; take one $S$-neighbor for each, giving a set $W$ of cardinality at most $d+2$. Step 2 retained $d|W|+1$ small cliques with the same obstruction, each using at least one edge crossing from $W$ in $H$, impossible by total capacity $d|W|$.
+
+The strengthened step 3 gives a further property needed for bonds.
+\begin{lemma}\label{l:side}
+Under the restriction of any valid $d$-cut labeling of $G$ to $H$, two $S$ vertices connected within one side of $G$ remain connected within that side of $H$.
+\end{lemma}
+\begin{proof}
+Consider two equally labeled $S$ vertices $x,y$ whose neighbors within some clique of $G-S$ are connected to them within their side. If the clique is marked, their connection survives: small cliques are retained entirely, while a retained large clique is monochromatic and both nonempty adjacencies are preserved. If the clique is unmarked, step 3 retained $2d+1$ other components adjacent to both. At least one retained component $D$ has a neighbor of $x$ and a neighbor of $y$ with their common label. Otherwise each component would have all its neighbors of at least one of $x,y$ oppositely labeled, contributing a distinct crossing edge incident to $\{x,y\}$, exceeding its total capacity $2d$. The two same-label neighbors in $D$ coincide or are adjacent, forming a same-side connection. A same-label path between $S$ vertices in $G$ is a succession of $S$-edges and such within-clique connections. Replace each by a connection in $H$.
+\end{proof}
+
+\begin{lemma}\label{l:restrict}
+Every bond of $G$ whose crossing-edge restriction to $H$ is nonempty restricts to a bond of $H$.
+\end{lemma}
+\begin{proof}
+Let a side of the original bond meet $S$. Each nonempty portion of an outside clique on that side must attach to some $S$ vertex on the same side; otherwise this portion forms a disconnected component of the induced side, which also contains an $S$ vertex elsewhere. This attachment survives in $H$ whenever the clique is retained: exact for small cliques, and by monochromaticity and preservation of nonempty $S$-adjacencies for large cliques. All the $S$ vertices on that side remain connected in $H$ by Lemma~\ref{l:side}, so the whole retained side is connected.
+
+If a side misses $S$, its connectivity in $G$ implies it lies within a single outside clique; its retained nonempty portion is a clique and is connected. Both sides are nonempty in $H$ because the restriction contains a crossing edge. Its crossing degrees do not increase under vertex deletion. Thus the restriction is a bond of $H$.
+\end{proof}
+
+\subsection{Normal lifting families}
+Let $F'$ be a minimal $d$-cut edge set of $H$. Since $H$ is connected, decode its representing labels by fixing one vertex to $0$ and propagating along edges, flipping precisely on $F'$. This determines the labels uniquely up to global complement. Its two sides are connected. First restore the removed vertices of every marked large clique with their common label; these vertices attach to their own side and introduce no crossing edges.
+
+Suppose both sides meet $S$. For each unmarked clique enumerate all locally admissible placements, with the additional requirement that each nonempty portion of it on either side have a same-side neighbor in $S$. There is always a free placement satisfying this requirement. If the clique's neighbors in $S$ have only one label, choose the whole clique with that label. Its $S$-neighborhood is nonempty. If these neighbors have both labels, every free placement must agree with all the incident $S$ labels and therefore attach each of its two nonempty portions to its corresponding side of $S$. A free placement exists by the property above.
+
+Maintain residual capacities at $S$, initialized to $d$ minus the crossing degrees of $F'$. Enumerate by depth-first traversal over unmarked cliques, using only local placements whose consumption fits the current residual vector. Each prefix extends using free placements for the remaining cliques. Since depth is at most $|V(G)|$, branching at most $2^{2d}$, and individual work polynomial, the delay is polynomial including the first and last output. Both resulting sides are connected: they were already connected in $H$, every newly added clique portion attaches to the appropriate side, and marked tails attach as well. Thus all resulting solutions are bonds of $G$.
+
+Conversely every original bond restricting to $F'$ agrees with the chosen labels after global complementation, and each nonempty portion of an unmarked clique attaches to $S$ on its own side, by connectivity of the original sides. It therefore appears in this enumeration. Different placements yield distinct local crossing-edge sets, since the labels in a connected clique are determined by those edge sets and the fixed label of an attached $S$ vertex. Hence this family is nonempty and has no duplicate edge sets.
+
+Now suppose one side of $F'$ misses $S$. Label this side $1$ and the other $0$. Its connectivity implies the $1$-side in $H$ lies in one retained clique. In every original bond restricting to $F'$, all unmarked cliques must be labeled uniformly $0$: the $1$-side cannot meet two different outside cliques without containing $S$ vertices. Conversely assigning all unmarked cliques label $0$ is valid and retains side connectivity, as they each attach to $S$. There are no new crossing edges and the normal fiber contains exactly one edge set, $F'$ itself.
+
+\subsection{Empty restrictions and completion of the proof}
+An original bond with empty restriction to $H$ has a labeling uniform on $H$ because $H$ is connected. Take this common label to be $0$. Since $S\subseteq V(H)$, the entire $1$-side lies in one outside clique. It must lie in an unmarked clique: small marked cliques are retained entirely and large marked cliques are monochromatic and have retained vertices. Consequently the missing original bonds are exactly those obtainable by labeling one unmarked clique nonuniformly or uniformly $1$ as appropriate, all other vertices $0$, and testing validity and both sides' connectivity. There are only $O_d(|V(G)|)$ local placements to test, hence this family can be listed in polynomial total time.
+
+If a missing bond exists, step 4 found a component $C_0$ and remembered a placement defining some bond of $G$. Its restriction to $H$ is nonempty because its $1$-side is not lost in the truncation of the now marked clique. By Lemma~\ref{l:restrict} this restriction is a genuine minimal kernel solution $F_0$. Assign all missing bonds to $F_0$ in addition to its usual normal family. If no missing bond exists there is nothing to append. Different missing bonds are distinct edge sets (labels in connected $G$ are uniquely determined after fixing the uniform label of $S$). Their restrictions are empty, so they are disjoint from all normal fibers. All normal fibers are nonempty and disjoint by restriction. This proves Theorem~\ref{t:positive}.
+
+\section{No fully-polynomial enumeration kernel}
+\subsection{All cuts and minimal cuts}
+Let integers $r\ge3$ and $t\ge1$ be given. Construct a connected graph with two disjoint $r$-cliques $X=\{x_i:i\in[r]\}$ and $Y=\{y_i:i\in[r]\}$, and $rt$ disjoint edges $a_{ij}b_{ij}$ for $i\in[r]$, $j\in[t]$. Attach the edge endpoints by $x_i a_{ij}$ and $y_i b_{ij}$, and introduce no other edges. Deleting $S=X\cup Y$ leaves only disjoint edge-cliques, hence the cluster vertex deletion number is at most $2r$.
+
+For every choice vector $(j_i)_{i\in[r]}\in[t]^r$, put $X$, all $a_{ij}$, and the selected vertices $b_{i,j_i}$ on the left; put $Y$ and all remaining $b_{ij}$ on the right. The two sides are connected: left vertices attach to $x_i$ or to an attached $a_{ij}$, and right vertices attach to $y_i$. The crossing edges in group $i$ are
+\[
+\{a_{ij}b_{ij}:j\ne j_i\}\ \cup\ \{y_i b_{i,j_i}\}.
+\]
+They form a matching, so every such cut is a $d$-cut for every $d\ge1$, and is a bond, hence inclusion minimal. Distinct choice vectors give distinct edge sets. There are at least $t^r$ minimal cuts on $n=2r(t+1)$ vertices with the parameter bounded by $2r$.
+
+\subsection{Maximal cuts}
+Modify the preceding graph by attaching one private leaf $\ell_i$ to each $x_i$. In each of the $t^r$ cuts, put all $\ell_i$ on the right. The crossing edges now also include $x_i\ell_i$, so still form a matching. Every $x_i,y_i$, every $b_{ij}$, every unselected $a_{ij}$ and every $\ell_i$ is saturated (incident to one crossing edge). The only unsaturated vertices are the selected $a_{i,j_i}$. Each uncut edge has at least one saturated endpoint, so no strict superset of this crossing set can be a matching cut. All $t^r$ cuts are inclusion maximal for $d=1$.
+
+For arbitrary fixed $d$, replace each vertex by a clique of $d$ vertices, and each edge by a complete join between the two corresponding cliques. Deleting all clones of $X\cup Y$ (at most $2dr$ vertices) leaves edge-cliques of order $2d$ and leaf-cliques of order $d$. Each of the former matching cuts lifts by labeling all vertices in a clone clique with the old label. Every old crossing edge lifts to $K_{d,d}$ crossing edges, so each clone of an old saturated vertex is saturated at crossing degree $d$. Clones of selected $a$ vertices have crossing degree zero.
+
+Suppose a strict superset of such a lifted crossing set were a $d$-cut. It cannot add an edge incident with any saturated clone, and thus cannot add any inter-clique edge, since every currently uncut join has a saturated endpoint class. Nor can it add an edge internal to a saturated clone clique. The only possibility would be an edge inside the clone clique of a selected $a_{i,j_i}$. But all its clones are adjacent by currently uncut edges to a fixed saturated clone of $x_i$. None of these edges can become crossing, so the selected-$a$ clones must all have the same label. No internal edge can become crossing either. This is a contradiction. We have $t^r$ distinct maximal $d$-cuts on $dr(2t+3)$ vertices, with cluster deletion number at most $2dr$.
+
+\subsection{Cardinality obstruction}
+Suppose any of the three enumeration problems admitted an FPE kernel with output size and parameter bounded by a function of the parameter. Fix $r$ (and fixed $d$). The constructed inputs all have parameter bounded by a constant depending on $d,r$, so the compressed instance ranges over a finite set of possible encodings, each with finitely many solutions. The number of compressed solutions is thus bounded by a constant depending only on $d,r$. Each lifting family is produced in polynomial \emph{total} time in the original and compressed instance sizes and parameters, and hence has cardinality at most $C_{d,r} n^c$, for one exponent $c$ independent of $r$; here we use an ordinary polynomial-size graph encoding such as an adjacency matrix. Multiplying by the bounded number of compressed solutions yields the same polynomial upper bound on the entire output, with a different constant. Choose $r>\max(3,c)$ and let $t\to\infty$. All three families have at least $t^r$ outputs and $n=O_{d,r}(t)$, contradiction. Theorem~\ref{t:negative} follows, without a computational-complexity assumption.
+
+The lower bound is an output-cardinality obstruction to fully-polynomial lifting, not an obstruction to polynomial-delay lifting. The positive results here and in the companion establish this distinction for the minimal and all-cut variants. We do not assert the existence or nonexistence of a PDE kernel for maximal cuts under this parameterization.
+
+\begin{thebibliography}{9}
+\bibitem{KM} C. Komusiewicz and D. Majumdar. Enumeration Kernels of Polynomial Size for Cuts of Bounded Degree. SOFSEM 2026, pp. 172--186. \href{https://arxiv.org/abs/2308.01286}{arXiv:2308.01286v6}.
+\bibitem{GJMS} G. C. M. Gomes, E. Juliano, G. Martins, and V. F. dos Santos. Matching (Multi)Cut: Algorithms, Complexity, and Enumeration. IPEC 2024, 25:1--25:15. \href{https://arxiv.org/abs/2407.02898}{arXiv:2407.02898}.
+\bibitem{GKKL} P. A. Golovach, C. Komusiewicz, D. Kratsch, and V. B. Le. Refined Notions of Parameterized Enumeration Kernels with Applications to Matching Cut Enumeration. STACS 2021, 37:1--37:18. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.37}{doi:10.4230/LIPIcs.STACS.2021.37}.
+\bibitem{old} B. Stone. Enum Matching Cut: A Polynomial-Delay Enumeration Kernel for Cluster Deletion. December 24, 2026. \href{https://github.com/blakestone-x/math/blob/81aab2118eb4d0891b5f925a9873f64cb477250b/Graph-Theory/Gomes-Juliano-Martins-dos-Santos-Enum-Matching-Cut-Cluster-Kernel-20261224/paper.tex}{Earlier manuscript}.
+\bibitem{base} B. Stone. Polynomial-Delay Enumeration Kernels for Bounded-Degree Cuts Parameterized by Cluster Vertex Deletion. December 30, 2026. \href{https://github.com/blakestone-x/math/tree/49cabd42f5919cec98aabc7a503cedc858983603/Graph-Algorithms/GomesKomusiewiczMajumdar-EnumDCut-ClusterVertexDeletion-PolynomialDelayKernels-20261230}{Companion manuscript}.
+\end{thebibliography}
+\end{document}
