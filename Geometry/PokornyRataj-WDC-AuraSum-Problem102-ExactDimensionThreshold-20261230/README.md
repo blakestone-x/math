@@ -7,3 +7,5 @@ The proof uses directional subgradient limits in a narrow cone for the positive 
 [Paper (PDF)](manuscript.pdf) · [TeX](manuscript.tex) · [Source](https://arxiv.org/abs/1209.2305)
 
 The separate normal-bundle and higher-dimensional local/global WDC questions in Problem 10.2 are not addressed. Earlier non-touching and planar distance-aura theorems are credited.
+
+[Companion: smooth unit-ball counterexample](SmoothUnitBallCounterexample/README.md)

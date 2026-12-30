@@ -129,4 +129,6 @@
 
 | Lie algebra | [Nilpotentizer and hypercenter](Algebra/TowersGutierrezFernandez-Nilpotentizer-Hypercenter-ArbitraryCharacteristic-SolvableBipartitePhase-20261230/README.md): equality for all infinite fields, finite fields at least the dimension, and all solvable Lie algebras; exact solvable bipartite graph classification and separate counterexamples. |
 
+| Geometric analysis | [Smooth unit-ball aura-sum counterexample](Geometry/PokornyRataj-WDC-AuraSum-Problem102-ExactDimensionThreshold-20261230/SmoothUnitBallCounterexample/README.md): negative examples in every d≥3 even with Euclidean ball zero set, globally Lipschitz semialgebraic auras and uniform exterior nondegeneracy. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
