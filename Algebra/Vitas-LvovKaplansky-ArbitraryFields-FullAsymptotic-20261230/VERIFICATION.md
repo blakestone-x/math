@@ -15,6 +15,9 @@ No Lean formalization or external referee review is claimed.
 - [He WRS-P006112-v1](https://worldresearchstate.com/research/papers/WRS-P006112/v/1/): actual summary and Theorems 1–2 give sharp grouped cyclotomic exception count and the smaller explicit complex cutoff, not the arbitrary-field descent. The cutoff is credited, not claimed here.
 - [Fiedler, Linear Algebra Appl. 372 (2003), 325–331](https://doi.org/10.1016/S0024-3795(03)00548-2): arbitrary-field pentadiagonal companion similarity, used for the positive-characteristic noncommutator case.
 
-Exact own-repository source-ID and title searches returned no matching work. Live WRS returned the aforementioned He complex cutoff paper; its exact scope was reviewed. Focused historical/current searches for asymptotic L'vov–Kaplansky over arbitrary nonsplitting fields returned the complex source and standard companion machinery, not the new arbitrary-field theorem. These results establish scope distinction in the sources checked, not exhaustive bibliographic priority.
+Earlier exact own-repository source-ID and title searches returned no matching work. Live WRS returned the aforementioned He complex cutoff paper; its exact scope was reviewed. Focused historical/current searches for asymptotic L'vov–Kaplansky over arbitrary nonsplitting fields returned the complex source and standard companion machinery, not the new arbitrary-field theorem. These results establish scope distinction in the sources checked, not exhaustive bibliographic priority.
 
 Rebuilt with two pdfLaTeX passes, six pages, no warnings or overfull boxes; all pages visually inspected.
+
+**Priority correction (December 30, 2026).** Qiyue Tang’s [November 8 preprint, Theorem 1.1](https://hexagonmath.org/2611.00206v2) already reports the broader all-field asymptotic image classification, even on traceless inputs. The present result is an independent proof via rational block splitting and monomial descent for the stated field class. Its explicit degree-dependent cutoff is a separate quantitative feature; no priority or improvement claim is made for the classification itself.
+
