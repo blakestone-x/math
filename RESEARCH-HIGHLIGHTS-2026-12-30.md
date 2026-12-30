@@ -247,4 +247,7 @@
 | Metric geometry | [Finite cubic rigidity criterion](Geometry/AlvarezPaiva-PolyhedralGeodesicEquality-PolynomialRidgeClassification-Dodecahedron-20261230/appendix.pdf): a finite linear program decides nonlinear one-way geodesic rigidity, and every centrally symmetric simplicial dual polytope in dimension at least three is scalar-rigid. |
 | Formal mathematics | [Complete finite discriminator-chain iff](Number-Theory/BasicSanna-DiscriminatorSequences-DivisibleChains-ExactFiniteAndInfinitePhase-UniversalPrimeReservoir-20261230/Lean/FiniteChain/README.md): Lean proof of necessity and constructive sufficiency for actual integer sequences. |
 
+| Geometry / regularity | [Sharp C²,¹ surface-area regularity for spherical convex hulls](Geometry/Kelvin-Inscribed-Convex-Hull-Surface-Area-Sharp-C21-20261230/README.md): general twice differentiable hull area with locally Lipschitz Hessian despite polygonal facet flips, and explicit third-derivative obstruction for every n≥5. Classical cotangent identities credited. |
+| Flagship geometry | [Robust ten-edge localization for the eight-vertex C triangulation](Geometry/Kelvin-HoehnerLedford-Eight-Vertex-Area-Ten-Remaining-Types-20261230/C-Robust-Ten-Edge-Relative-Rotation-Certificate/README.md): global conditional proof with 129,020 verified interval nodes; unrestricted maximum remains open. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

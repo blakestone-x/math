@@ -25,3 +25,8 @@ All certificate comparisons use exact integer or rational arithmetic. Floating-p
 [Strict triangulation B exclusion](Triangulation-B-Exclusion/README.md): excludes B and two more nonsimplicial skeletons. **Only C and its two nonsimplicial subdivisions remain.** This is not a global optimum proof.
 
 [Shared half-chord local maximality certificate for C](C-Shared-Half-Chord-Local-Maximality/README.md): the candidate strictly maximizes within the .004 half-chord-square neighborhood; global localization remains unresolved.
+
+## Further conditional and structural results
+
+- [Robust C ten-edge relative-rotation certificate](C-Robust-Ten-Edge-Relative-Rotation-Certificate/README.md) handles all relative orientations and remaining eight edges in the stated ten-edge box. The unrestricted eight-vertex maximum remains open.
+- [Sharp C²,¹ spherical convex-hull surface-area regularity](../Kelvin-Inscribed-Convex-Hull-Surface-Area-Sharp-C21-20261230/README.md) gives general differentiability across polygonal facet flips, not an additional global optimality theorem.

@@ -1,0 +1,109 @@
+
+const O=1,Z=0; const buf=new ArrayBuffer(8),dv=new DataView(buf);
+function bitUp(x){if(x===Infinity)return x;if(x===0)return Number.MIN_VALUE;if(!Number.isFinite(x))throw Error("nonfinite");dv.setFloat64(0,x,false);let h=dv.getUint32(0,false),l=dv.getUint32(4,false);if(x>0){if(l===0xffffffff){l=0;h++}else l++}else{if(l===0){l=0xffffffff;h--}else l--}dv.setUint32(0,h,false);dv.setUint32(4,l,false);return dv.getFloat64(0,false)}
+function up(x){if(x===Infinity)return x;if(!Number.isFinite(x))throw Error('nonfinite');let y=x+Math.abs(x)*3.552713678800501e-15+Number.MIN_VALUE;return y>x?y:bitUp(x)}
+function dn(x){return -up(-x)}
+const I=x=>[x,x],one=I(1),two=I(2);
+function add(a,b){return[dn(a[0]+b[0]),up(a[1]+b[1])]}
+function neg(a){return[-a[1],-a[0]]}
+function sub(a,b){return add(a,neg(b))}
+function mul(a,b){let c=[a[0]*b[0],a[0]*b[1],a[1]*b[0],a[1]*b[1]];return[dn(Math.min(...c)),up(Math.max(...c))]}
+function div(a,b){if(b[0]<=0)throw Error("denominator");let c=[a[0]/b[0],a[0]/b[1],a[1]/b[0],a[1]/b[1]];return[dn(Math.min(...c)),up(Math.max(...c))]}
+function sq(a){if(a[0]>=0)return[Math.max(0,dn(a[0]*a[0])),up(a[1]*a[1])];if(a[1]<=0)return sq(neg(a));return[0,up(Math.max(a[0]*a[0],a[1]*a[1]))]}
+function R(n,d){return div(I(n),I(d))}
+const PI=[R(3141592653589,1e12)[0],R(3141592653590,1e12)[1]],PI2=div(PI,two),PI4=div(PI,I(4));
+const atanCache=new Map(),athCache=new Map();
+function atSmall(a){a=[Math.max(0,a[0]),a[1]];let aa=sq(a),p=a,sum=I(0);for(let j=0;j<18;j++){let term=div(p,I(2*j+1));sum=add(sum,j%2?neg(term):term);p=mul(p,aa)}let err=div(p,I(37));return[sum[0],up(sum[1]+err[1])]}
+function atanPos(x){if(atanCache.has(x))return atanCache.get(x);let r=atanRaw(x);if(atanCache.size<500000)atanCache.set(x,r);return r}
+function atanRaw(x){if(x===0)return I(0);if(x>1){let r=div(one,I(x));return sub(PI2,[atanPos(r[0])[0],atanPos(r[1])[1]])}if(x>.5){let z=div(sub(one,I(x)),add(one,I(x)));return sub(PI4,atSmall(z))}return atSmall(I(x))}
+function logSmall(z){z=[Math.max(1,z[0]),z[1]];let r=div(sub(z,one),add(z,one));r=[Math.max(0,r[0]),r[1]];let r2=sq(r),p=r,sum=I(0);for(let j=0;j<16;j++){sum=add(sum,div(p,I(2*j+1)));p=mul(p,r2)}let rem=div(p,mul(I(33),sub(one,r2)));let lo=mul(two,sum),hi=mul(two,add(sum,rem));return[lo[0],hi[1]]}
+const LOG2=logSmall(I(2));
+function logPos(q){let n=0;while(q[0]>=2){q=div(q,two);q[0]=Math.max(1,q[0]);n++}return add(logSmall(q),mul(I(n),LOG2))}
+function atanhPos(x){if(athCache.has(x))return athCache.get(x);let r=x===0?I(0):div(logPos(div(add(one,I(x)),sub(one,I(x)))),two);if(athCache.size<500000)athCache.set(x,r);return r}
+function atanSignedPos(x){return x>=0?atanPos(x):neg(atanPos(-x))}
+function atanSigned(a){return[atanSignedPos(a[0])[0],atanSignedPos(a[1])[1]]}
+function ratioAtan(y,x){if(x===0){if(y===0)return[-PI2[1],PI2[1]];return y>0?PI2:neg(PI2)}return atanSigned(div(I(y),I(x)))}
+function atan2I(Y,X){let lo=Y[0]===0?0:ratioAtan(Y[0],Y[0]>0?X[1]:X[0])[0],hi=Y[1]===0?0:ratioAtan(Y[1],Y[1]>0?X[0]:X[1])[1];if(Y[0]===0&&Y[1]===0&&X[0]===0&&X[1]===0)return[-PI2[1],PI2[1]];return[lo,hi]}
+function sqrtI(a){let l=Math.max(0,a[0]),h=Math.max(0,a[1]);let lo=Math.sqrt(l),hi=Math.sqrt(h);while(sq(I(lo))[1]>l&&lo>0)lo=dn(lo);while(sq(I(hi))[0]<h)hi=up(hi);return[Math.max(0,lo),hi]}
+
+let GRAD=false,DIM=13;
+const zgrad=()=>Array.from({length:DIM},()=>I(0));
+function C(a){return{v:a,d:GRAD?zgrad():null}}
+function V(a,j){let d=GRAD?zgrad():null;if(d)d[j]=one;return{v:a,d}}
+function A(a,b){return{v:add(a.v,b.v),d:a.d&&b.d?a.d.map((x,j)=>add(x,b.d[j])):null}}
+function N(a){return{v:neg(a.v),d:a.d?a.d.map(neg):null}}
+function B(a,b){return A(a,N(b))}
+function M(a,b){return{v:mul(a.v,b.v),d:a.d&&b.d?a.d.map((x,j)=>add(mul(x,b.v),mul(a.v,b.d[j]))):null}}
+function D(a,b){return{v:div(a.v,b.v),d:a.d&&b.d&&sq(b.v)[0]>0?a.d.map((x,j)=>div(sub(mul(x,b.v),mul(a.v,b.d[j])),sq(b.v))):null}}
+function Q(a){return{v:sq(a.v),d:a.d?a.d.map(x=>mul(mul(two,a.v),x)):null}}
+function AT(a){return{v:atanSigned(a.v),d:a.d?a.d.map(x=>div(x,add(one,sq(a.v)))):null}}
+function SQ(a){let v=sqrtI(a.v);return{v,d:a.d&&v[0]>0?a.d.map(x=>div(x,mul(two,v))):null}}
+const cc=x=>C(I(x)),cr=(n,d)=>C(R(n,d)),c1=()=>C(one),cpi=()=>C(PI),cpi2=()=>C(PI2),sum=a=>a.reduce(A,cc(0));
+function sinCosPoint(x,cos){let xx=sq(I(x)),p=cos?one:I(x),s=p;for(let j=1;j<=14;j++){let k=cos?2*j:2*j+1;p=div(mul(p,xx),I(k*(k-1)));s=add(s,j%2?neg(p):p)}let k=cos?30:31;let rem=neg(div(mul(p,xx),I(k*(k-1))));let b=add(s,rem);return[Math.min(s[0],b[0]),Math.max(s[1],b[1])]}
+function sinI(a){if(a[0]<-PI2[1]||a[1]>PI2[1])return[-1,1];return[a[0]<=-PI2[0]?-1:sinCosPoint(a[0],false)[0],a[1]>=PI2[0]?1:sinCosPoint(a[1],false)[1]]}
+function cosI(a){if(a[0]<-PI2[1]||a[1]>PI2[1])return[-1,1];let lo=Math.max(0,cosSinLower(Math.max(Math.abs(a[0]),Math.abs(a[1]))));let hi=a[0]<=0&&a[1]>=0?1:Math.min(1,sinCosPoint(Math.min(Math.abs(a[0]),Math.abs(a[1])),true)[1]);return[lo,hi]}
+function cosSinLower(x){return x>PI2[0]?0:sinCosPoint(x,true)[0]}
+function SIN(a){return {v:sinI(a.v),d:a.d?a.d.map(x=>mul(cosI(a.v),x)):null}}
+function COS(a){return {v:cosI(a.v),d:a.d?a.d.map(x=>neg(mul(sinI(a.v),x))):null}}
+function clip(a,lo,hi){if(a.v[1]<lo||a.v[0]>hi)throw 'cut';return{v:[Math.max(a.v[0],lo),Math.min(a.v[1],hi)],d:a.d}}
+
+const XX=[R(333008573856,1e12)[0],R(333008573864,1e12)[1]],YY=[R(748665692316,1e12)[0],R(748665692324,1e12)[1]];
+const F=[[0,1,4],[0,1,7],[0,4,5],[0,5,6],[0,6,7],[1,2,4],[1,2,7],[2,3,4],[2,3,7],[3,4,5],[3,5,6],[3,6,7]];
+const E=[...new Set(F.flatMap(f=>[[f[0],f[1]],[f[0],f[2]],[f[1],f[2]]].map(e=>e.join(','))))].map(x=>x.split(',').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+const FI=F.map(f=>f.map((_,i)=>E.findIndex(e=>e.join(',')===f.filter((_,j)=>j!==i).join(','))));
+const rotate=new Set([0,3,5,6]);
+const dotD=(a,b)=>sum(a.map((v,i)=>M(v,b[i])));
+const crossD=(a,b)=>[B(M(a[1],b[2]),M(a[2],b[1])),B(M(a[2],b[0]),M(a[0],b[2])),B(M(a[0],b[1]),M(a[1],b[0]))];
+const subD=(a,b)=>a.map((x,i)=>B(x,b[i]));
+function anchor(){let xx=Q(C(XX)),yy=Q(C(YY)),v=D(B(c1(),xx),A(c1(),xx)),s=D(M(cc(2),C(XX)),A(c1(),xx)),u=D(B(c1(),yy),A(c1(),yy)),r=D(M(cc(2),C(YY)),A(c1(),yy)),z=cc(0);
+ return [[r,z,N(u)],[s,z,v],[N(s),z,v],[N(r),z,N(u)],[z,N(r),u],[z,N(s),N(v)],[z,s,N(v)],[z,r,u]];}
+GRAD=false;
+const P0=anchor();
+const d0=E.map(([i,j])=>D(B(c1(),dotD(P0[i],P0[j])),cc(2)).v);
+const sg=F.map(f=>{let h=dotD(crossD(subD(P0[f[1]],P0[f[0]]),subD(P0[f[2]],P0[f[0]])),P0[f[0]]).v;if(h[0]>0)return 1;if(h[1]<0)return -1;throw Error('anchor sign')});
+const Eps=R(Number(process.argv[3]||1),1000000)[1];
+const BE=E.map((e,k)=>rotate.has(e[0])===rotate.has(e[1])?k:-1).filter(k=>k>=0);if(BE.length!==10)throw Error('ten edges');let BCenter=false;const blockDi=(i,j)=>{let k=E.findIndex(e=>e.join(',')===[i,j].sort((a,b)=>a-b).join(',')),t=BE.indexOf(k);if(t<0)throw Error('block edge');return V(BCenter?d0[k]:add(d0[k],[-Eps,Eps]),3+t)};
+function block(a,b,c,d,second){
+ let dd=blockDi(a,b),s=SQ(dd),v=SQ(B(c1(),dd)),z=cc(0);
+ let out={};out[a]=[s,z,v];out[b]=[N(s),z,v];
+ for(let [j,sgn] of [[c,-1],[d,1]]){
+  let g=B(c1(),M(cc(2),blockDi(a,j))),h=B(c1(),M(cc(2),blockDi(b,j)));
+  let x=D(B(g,h),M(cc(2),s)),zz=D(A(g,h),M(cc(2),v)),rad=B(B(c1(),Q(x)),Q(zz));if(rad.v[0]<=0)throw Error('block residual includes zero');out[j]=[x,M(cc(sgn),SQ(rad)),zz];
+ }
+ if(second)for(let j of [a,b,c,d]){let [x,y,z]=out[j];out[j]=[N(y),N(x),N(z)]}
+ return out;
+}
+function uncertainAnchor(){let p=block(1,2,4,7,false),q=block(5,6,0,3,true);return Array.from({length:8},(_,i)=>p[i]||q[i])}
+function rotation(k,X){let q=[],j=0;for(let i=0;i<4;i++)q.push(i===k?cc(1):V(X[j],j++));let [w,x,y,z]=q,T=sum(q.map(Q)),T2=D(cc(2),T);
+ return [[B(c1(),M(T2,A(Q(y),Q(z)))),M(T2,B(M(x,y),M(w,z))),M(T2,A(M(x,z),M(w,y)))],[M(T2,A(M(x,y),M(w,z))),B(c1(),M(T2,A(Q(x),Q(z)))),M(T2,B(M(y,z),M(w,x)))],[M(T2,B(M(x,z),M(w,y))),M(T2,A(M(y,z),M(w,x))),B(c1(),M(T2,A(Q(x),Q(y))))]];}
+function area(ds){let Ts=[];for(let i=0;i<3;i++){let j=(i+1)%3,k=(i+2)%3;Ts.push(B(M(cc(4),M(ds[i],ds[j])),Q(B(B(ds[k],ds[i]),ds[j]))))}
+ let lo=Math.max(...Ts.map(t=>t.v[0])),hi=Math.min(...Ts.map(t=>t.v[1]));if(hi<0)return null;
+ let T=Ts.sort((a,b)=>(a.v[1]-a.v[0])-(b.v[1]-b.v[0]))[0];T={v:[Math.max(0,lo),Math.max(0,hi)],d:T.d};return SQ(T)}
+const outer=new Set([0,3,4,7]),localrad=E.map(e=>R(e.every(v=>outer.has(v))?16:10,1000)[0]),target=R(8122235502137,1e12)[0];
+function evalBox(k,X,grad=false,feas=true,center=false){
+ GRAD=grad;BCenter=center;let mat=rotation(k,X),P=uncertainAnchor().map((p,i)=>rotate.has(i)?mat.map(row=>dotD(row,p)):p);
+ let ds=E.map(([i,j],t)=>rotate.has(i)===rotate.has(j)?blockDi(i,j):D(B(c1(),dotD(P[i],P[j])),cc(2)));
+ if(feas){
+  if(ds.every((d,i)=>{let e=sub(d.v,d0[i]);return e[0]>=-localrad[i]&&e[1]<=localrad[i]}))return{local:true}
+  // Every supporting triangle uses the anchor orientation; all nonincident vertices lie on its inward side.
+  for(let i=0;i<F.length;i++){let f=F[i],p=P[f[0]],n=crossD(subD(P[f[1]],p),subD(P[f[2]],p)).map(v=>M(cc(sg[i]),v));
+   let h=dotD(n,p).v;if(h[1]<=0)return{cut:true};
+   for(let j=0;j<8;j++)if(!f.includes(j)){let val=dotD(n,subD(P[j],p)).v;if(val[0]>0)return{cut:true}}
+  }
+ }
+ let a=[];for(let f of FI){let z=area(f.map(e=>ds[e]));if(!z)return feas?{cut:true}:null;a.push(z)}
+ return {score:sum(a)};
+}
+function centered(d,p,X,mid){if(!d.d)return d.v[1];let u=p.v[1];for(let j=0;j<X.length;j++)u=up(u+mul(d.d[j],sub(X[j],I(mid[j])))[1]);for(let j=3;j<13;j++)u=up(u+mul(d.d[j],[-Eps,Eps])[1]);return Math.min(u,d.v[1])}
+function check(k,limit=2000000){
+ let stack=[[[-1,1],[-1,1],[-1,1]]],nodes=0,cut=0,local=0,accept=0,highest=-Infinity,depth=0;
+ while(stack.length){let X=stack.pop();if(++nodes>limit)return{fail:'budget',k,X,nodes,cut,local,accept};if(nodes%100000===0)console.error(JSON.stringify({k,nodes,cut,local,accept}));
+ let r=evalBox(k,X,false,true);if(r.cut){cut++;continue}if(r.local){local++;continue}
+ if(r.score.v[1]<target){accept++;highest=Math.max(highest,r.score.v[1]);continue}
+ let mid=X.map(v=>(v[0]+v[1])/2),p=evalBox(k,mid.map(I),false,false,true),d=evalBox(k,X,true,false),u=Infinity;
+ if(p&&d){u=centered(d.score,p.score,X,mid);if(u<target){accept++;highest=Math.max(highest,u);continue}}
+ if(X.every(a=>a[1]-a[0]<1e-11))return{fail:'tiny',k,X,nodes,cut,local,accept,u,p:p?.score.v,target};
+ let w=X.map((a,j)=>(a[1]-a[0])*(d?.score.d?Math.max(.05,Math.abs(d.score.d[j][0]),Math.abs(d.score.d[j][1])):1)),j=w.indexOf(Math.max(...w)),m=mid[j],a=X.map(v=>v.slice()),b=X.map(v=>v.slice());a[j][1]=m;b[j][0]=m;stack.push(a,b);
+ }return{k,nodes,cut,local,accept,highest,target};
+}
+if(process.argv.length>2)console.log(JSON.stringify(check(+process.argv[2])));
