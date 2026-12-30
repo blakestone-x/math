@@ -1,5 +1,9 @@
 # Ranked research programs worth reading first
 
+### Kelvin: scalar curvature from Gromov–Hausdorff small holes (30 December)
+
+- **[Exact small-hole metric and scalar-curvature recovery](Metric-Geometry/Kelvin-Schott-AFMM-Exact-Small-Hole-Gromov-Hausdorff-Scalar-Curvature-Recovery-20261230/README.md)** — for every smooth closed connected manifold of dimension n≥2, exact half-diameter of an optimal local balanced simplex, and every optimizer is geodesically equilateral. Cubic correction −c_n Scal(a)/(12n²) gives pointwise scalar curvature from GH distances to punctured complements. Sharp nonlinear curved Jung lower and exact space-form formulas; earlier AFMM/Schott methods credited. [Six-page proof](Metric-Geometry/Kelvin-Schott-AFMM-Exact-Small-Hole-Gromov-Hausdorff-Scalar-Curvature-Recovery-20261230/manuscript.pdf), two independent analytic checks per component, external review pending.
+
 ### Kelvin: two sharp Turán conjecture corrections (30 December)
 
 - **[Conjectures 5.1 and 5.2 of Wu–Li–Zhang–Ren resolved](Combinatorics/Kelvin-Wu-Li-Zhang-Ren-Two-Sharp-Linear-Turan-Conjecture-Corrections-20261230/README.md)** — corrected sharp bounds 2n/r for every r≥4 in the five-path family and n for the 3-uniform hammer family, with all equality cases. [Six-page proof](Combinatorics/Kelvin-Wu-Li-Zhang-Ren-Two-Sharp-Linear-Turan-Conjecture-Corrections-20261230/manuscript.pdf), two independent finite template enumerations and independent doily check. Classical graph structure and generalized quadrangles credited; external review pending.
