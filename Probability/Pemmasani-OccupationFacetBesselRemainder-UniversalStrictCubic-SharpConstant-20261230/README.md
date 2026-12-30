@@ -6,3 +6,6 @@ Thus the relative Bessel law at an unequal profile has the exact range x=o(T¬π·ê
 
 - [Manuscript PDF](manuscript.pdf)
 - [LaTeX](manuscript.tex)
+
+
+[Global strict-sign and log-convexity companion](../Pemmasani-OccupationFacetBesselRemainder-GlobalStrictSign-LogConvexSlope-20261230/README.md).

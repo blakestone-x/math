@@ -317,4 +317,6 @@
 
 | Coding theory / algebraic geometry | [Elliptic deep holes in every characteristic](Coding-Theory/WuFangLiuZhou-EllipticDeepHoles-ConjectureI1-RankSevenSecantReduction-20261230/README.md): settles all four outstanding redundancy cases 7–10, uniformly extends to near-full-length codes, and [classifies positive-genus plane quintic sectional monodromy](Coding-Theory/WuFangLiuZhou-EllipticDeepHoles-ConjectureI1-RankSevenSecantReduction-20261230/AllCharacteristics-PlaneQuinticMonodromy/README.md) including the classical A5 exception and exact split-line parity. The small-dimension range remains open. |
 
+| Probability | [Global strict sign and log-convex Bessel slope](Probability/Pemmasani-OccupationFacetBesselRemainder-GlobalStrictSign-LogConvexSlope-20261230/README.md): negative rate remainder at every positive parameter for unequal laws, with a global differential inequality and explicit upper bound; exact sharp cubic companion linked. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
