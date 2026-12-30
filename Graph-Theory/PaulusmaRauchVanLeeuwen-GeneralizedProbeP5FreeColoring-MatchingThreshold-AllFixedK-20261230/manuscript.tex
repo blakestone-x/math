@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{The matching threshold for colouring generalized probe \(P_5\)-free graphs}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the generalized partitioned probe model, a finite simple graph has a specified partition \((P,N)\), and edges can be added inside \(N\) to obtain a \(P_5\)-free graph. Paulusma, Rauch and van Leeuwen established polynomial-time 3-colouring when \(N\) is independent and asked about the intermediate model allowing initial edges in \(N\). We show a sharp boundary: 3-colouring is NP-complete when the initial \(G[N]\) is a matching, even a perfect matching, all its vertices have degree three, and an explicit \(2P_2\)-free completion is provided. The reduction extends to every fixed \(k\geq3\), with \(G[P]\) a clique of order \(k-1\) plus isolated vertices and every vertex of \(N\) of degree \(k\). This does not settle the independent-\(N\) problem for \(k\geq4\).
+\end{abstract}
+\section{Setting and result}
+A graph is \(H\)-free if it has no induced copy of \(H\). A partitioned probe \(H\)-free graph, as considered by Paulusma, Rauch and van Leeuwen \cite{prv}, is a graph \(G\) with specified partition \((P,N)\), where \(N\) is independent and some edges with both endpoints in \(N\) can be added to make the graph \(H\)-free. Their Theorem 3 proves that 3-Colouring is polynomial-time solvable on partitioned probe \(P_5\)-free graphs. Section 6, Problem 29, asks about the generalized model where initial edges are allowed in \(N\). The authors already observe that unrestricted initial edges give immediate hardness by setting \(N=V(G)\) and completing to a clique. The point of the following result is the much stronger matching restriction, not unrestricted hardness.
+
+\begin{theorem}
+Fix \(k\geq3\). The following restricted \(k\)-Colouring problem is NP-complete. The input consists of a graph \(G\), partition \((P,N)\), and an explicit completion \(F\) consisting of nonedges of \(G\) inside \(N\), with:
+\begin{enumerate}
+\item \(G[P]\) a single \((k-1)\)-clique \(R\) together with isolated vertices;
+\item \(G[N]\) a perfect matching;
+\item each vertex of \(N\) adjacent to its mate, exactly \(k-2\) vertices of \(R\), and one vertex of \(P\setminus R\);
+\item \(G+F\) is \(2P_2\)-free.
+\end{enumerate}
+Hardness holds even when \(F\) consists of all missing edges in \(N\).
+\end{theorem}
+
+In particular every non-probe vertex has degree exactly \(k\) in the original graph. The completion, rather than the graph being coloured, must satisfy the forbidden-induced-subgraph condition.
+
+\section{Reduction}
+Reduce from ordinary \(k\)-Colouring on a finite simple graph \(H=(V,E)\), which is NP-complete for each fixed \(k\geq3\) \cite{gj}. We can assume \(E\ne\varnothing\) by adding a disjoint edge. Let
+\[
+ P=R\cup\{p_v:v\in V\},\qquad R=\{r_1,\ldots,r_{k-1}\}.
+\]
+The references \(R\) induce a clique, while the vertices \(p_v\), called terminals, are isolated in \(G[P]\).
+
+For each edge \(uv\in E\) (orient its notation arbitrarily) and each index \(i\in\{1,\ldots,k-1\}\), create a fresh pair \(x_{uv,i},y_{uv,i}\) in \(N\). Join them. Join each endpoint to \(r_j\) for all \(j\ne i\). Finally, join \(x_{uv,i}\) to \(p_u\) and \(y_{uv,i}\) to \(p_v\). There are no other edges.
+
+This constructs a perfect matching in \(N\). Its vertices each have exactly \(1+(k-2)+1=k\) neighbors as required. The graph has \(|V|+k-1+2(k-1)|E|\) vertices, and polynomially many edges. Take \(F\) to be all missing pairs inside \(N\), also of polynomial size.
+
+\subsection{Colourability equivalence}
+Suppose \(G\) is \(k\)-colourable. Since the reference vertices form a \((k-1)\)-clique, relabel colours so that \(r_j\) has colour \(j\). For any pair with index \(i\), its two vertices have available colours \(\{i,k\}\) before considering the incident terminals and the edge joining the pair.
+
+If both terminals of an original edge have colour \(i\), both vertices of its index-\(i\) pair are forced to colour \(k\), an impossibility. If both terminals have colour \(k\), both vertices in every pair for that edge are forced to colour \(i\), again impossible. Thus equal terminal colours of any kind are forbidden: for a common colour \(t<k\), use \(i=t\); for a common colour \(k\), use any pair. Consequently the terminal colours give a proper colouring of \(H\).
+
+Conversely, suppose \(c:V\to\{1,\ldots,k\}\) properly colours \(H\). Colour \(r_j\) by \(j\) and \(p_v\) by \(c(v)\). In the pair indexed by \(uv,i\), the two available sets are
+\[
+ A_x=\{i,k\}\setminus\{c(u)\},\qquad
+ A_y=\{i,k\}\setminus\{c(v)\}.
+\]
+Both are nonempty. Two nonempty subsets of a two-element set fail to have distinct representatives exactly when they are equal singletons. For these particular sets, that would mean \(c(u)=c(v)\in\{i,k\}\), contrary to the proper colouring of \(H\). Choose distinct representatives and colour the two pair vertices accordingly. The pairs have no other edges between them, hence these choices extend independently to a proper colouring of \(G\).
+
+We have proved
+\[
+ H\text{ is }k\text{-colourable}\quad\Longleftrightarrow\quad
+ G\text{ is }k\text{-colourable}.
+\]
+No precoloured vertices or list constraints are present in the output: the reference clique implements the two-element palettes through ordinary edges.
+
+\subsection{Forbidden induced matchings in the completion}
+Put \(J=G+F\), so that \(N\) is a clique. The subgraph \(J[P]\) remains a clique \(R\) plus isolates. Each \(N\)-vertex misses exactly one member of \(R\).
+
+Suppose four vertices induce \(2P_2\) in \(J\). We distinguish the number belonging to \(N\).
+\begin{itemize}
+\item At least three: they form a triangle in \(N\), impossible in \(2P_2\).
+\item Exactly two: they are adjacent and thus form one of the two induced edges. The other edge lies in \(P\), hence both its endpoints lie in \(R\). Each of the two \(N\)-vertices is adjacent to at least one of these endpoints, contradicting inducedness.
+\item Exactly one: the induced edge not containing the \(N\)-vertex lies in \(R\). Again that \(N\)-vertex is adjacent to at least one endpoint of the other edge.
+\item None: the edges would both belong to the single clique \(R\), impossible for an induced matching.
+\end{itemize}
+All cases contradict an induced \(2P_2\). Since the first two and last two vertices of an induced \(P_5\) induce \(2P_2\), the completion is also \(P_5\)-free.
+
+The construction and equivalence establish NP-hardness. Membership in NP follows by verifying a proper \(k\)-colouring; even validity of the supplied completion and the structural restrictions can be checked in polynomial time (test all quadruples for an induced \(2P_2\)). This proves the theorem. If the completion is not supplied, hardness still holds and membership in NP can use a guessed completion.
+
+\begin{corollary}
+For 3-Colouring in the generalized partitioned probe \(P_5\)-free model, the transition from \(\Delta(G[N])=0\) to \(\Delta(G[N])\leq1\) is a sharp complexity boundary: the first case is polynomial-time solvable, whereas the second is NP-complete, even on the restricted family of the theorem with \(\Delta(G[N])=1\).
+\end{corollary}
+\begin{proof}
+The independent case is \cite[Theorem 3]{prv}. The matching case is the theorem with \(k=3\), which provides a \(2P_2\)-free and hence \(P_5\)-free completion.
+\end{proof}
+
+\section{Scope and prior work}
+The reference-clique palette method is standard, and the source's Theorem 21 uses a related reference-clique approach for a different probe class. Our contribution is the perfect-matching restriction and explicit \(2P_2\)-free completion, not the already-known unrestricted hardness. The source's Problems 23 and 24 concerning ordinary independent non-probes, and Problem 28 concerning unpartitioned recognition, are unchanged by this argument. For \(k\geq4\), we make no independent-to-matching dichotomy claim, because the independent case is not settled here.
+
+\paragraph{Verification disclosure.}
+This manuscript was developed with AI assistance. Two independent mathematical reconstructions checked the reduction, all colour cases, and all induced-matching cases. The finite checker accompanying the manuscript illustrates the local palette mechanism; the proof itself is for all fixed \(k\). The source and recent indexed and direct research records were checked for this precise matching restriction, but priority remains provisional and no external peer review or full proof-assistant formalization is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{prv} D. Paulusma, J. Rauch and E. J. van Leeuwen, \emph{Colouring Probe \(H\)-Free Graphs}, STACS 2026, Article 73, DOI \href{https://doi.org/10.4230/LIPIcs.STACS.2026.73}{10.4230/LIPIcs.STACS.2026.73}; arXiv:\href{https://arxiv.org/abs/2505.20784}{2505.20784}.
+\bibitem{gj} M. R. Garey and D. S. Johnson, \emph{Computers and Intractability}, W. H. Freeman, 1979.
+\end{thebibliography}
+\end{document}
+

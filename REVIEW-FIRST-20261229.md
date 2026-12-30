@@ -8,6 +8,10 @@
 
 - **[Sharp-order scalar triangle bound and general polygon finite enumeration](Geometry/Georgiou-MonohedralConvexPolygonFacets-UniformSharpInverseAngleBound-ExactEnumeration-20261230/README.md).** Uniform face/vertex count (O(1/\alpha_{min})) for congruent triangular, quadrilateral and pentagonal maximal facets. Scalene lower-order construction and stronger isosceles prior credited; exact finite algebraic shape tests, not a closed-form classification. Two independent internal cold checks; [manuscript](Geometry/Georgiou-MonohedralConvexPolygonFacets-UniformSharpInverseAngleBound-ExactEnumeration-20261230/manuscript.pdf).
 
+### 19:43 CST — Exact complexity boundary for generalized probe coloring
+
+- **[Matching threshold for generalized probe P5-free graphs](Graph-Theory/PaulusmaRauchVanLeeuwen-GeneralizedProbeP5FreeColoring-MatchingThreshold-AllFixedK-20261230/README.md).** For k=3 independent non-probes are polynomial by prior work, but allowing a perfect matching yields NP-completeness even with an explicit 2P2-free completion. Hard for every fixed k≥3 in this matching model; unrestricted hardness already known. Dual internal mathematical audit plus root checker replay. [Paper](Graph-Theory/PaulusmaRauchVanLeeuwen-GeneralizedProbeP5FreeColoring-MatchingThreshold-AllFixedK-20261230/manuscript.pdf).
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.
