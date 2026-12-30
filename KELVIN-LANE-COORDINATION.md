@@ -367,3 +367,5 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Random polytopes | Pafis–Tziotziou 2612.45548v1 | Uniform vertex-increment order | Reserved; proof work underway |
 | Group theory | Golan 2612.47178v1 | Tarski numbers, characteristic-general transfer | Reserved for source check |
 | Operator theory | Müller–Tomilov 2612.00340v1 | Prescribed nonsingular dynamical systems and shift invariant structure | Reserved for prior and proof checks |
+
+**13:49 UTC correction:** Pafis–Tziotziou 2612.45548v1 reservation withdrawn: exact stronger result already on canonical main at [uniform vertex increment](Geometry/Kelvin-PafisTziotziou-Uniform-Polynomial-Vertex-Increment-20261230/README.md). No duplicate packet. The Grekos–Pandey–Somu 1809.07584 Q3/Q6 additive complement counterexample is under independent verification and manuscript preparation; no open-status or verified-publication claim until final checks.

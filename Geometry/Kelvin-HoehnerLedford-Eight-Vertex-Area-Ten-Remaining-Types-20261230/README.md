@@ -30,3 +30,5 @@ All certificate comparisons use exact integer or rational arithmetic. Floating-p
 
 - [Robust C ten-edge relative-rotation certificate](C-Robust-Ten-Edge-Relative-Rotation-Certificate/README.md) handles all relative orientations and remaining eight edges in the stated ten-edge box. The unrestricted eight-vertex maximum remains open.
 - [Sharp C²,¹ spherical convex-hull surface-area regularity](../Kelvin-Inscribed-Convex-Hull-Surface-Area-Sharp-C21-20261230/README.md) gives general differentiability across polygonal facet flips, not an additional global optimality theorem.
+
+- [Exact two-block spherical assembly and sharp square-root rigidity](C-Two-Block-Assembly-Sharp-Holder-Rigidity/README.md): exact relative rotation counts, second-order rigidity, and quantitative inverse stability for the fourteen-edge subframework. Global area maximization remains open.
