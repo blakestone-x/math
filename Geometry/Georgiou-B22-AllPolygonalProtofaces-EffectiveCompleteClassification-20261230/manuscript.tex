@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\textheight}{8.8in}
+\setlength{\topmargin}{-0.35in}
+\emergencystretch=1em
+\newtheorem{theorem}{Theorem}
+\title{An effective decision theorem for congruent polygonal facets}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The polygonal version of Problem B22 asks whether a given
+polygon occurs as the common facet of a convex polyhedron,
+and which counts and arrangements are attainable.
+We give a terminating exact decision and enumeration procedure
+for algebraic input polygons. Its key ingredient is a uniform
+bound on facet counts, valid even when the angle defects
+of particular vertices approach zero. The resulting
+classification is effective, not a simple list of all
+feasible polygon shapes.
+\end{abstract}
+
+\section{Statement}
+Problem B22 of Croft, Falconer and Guy~\cite{cfg} asks for
+convex polyhedra with all faces congruent to a given polygon.
+Georgiou~\cite{georgiou} addresses the triangle minimum and
+explicitly distinguishes the polygonal problem. In our
+triangle companion~\cite{companion}, we use rational
+angle witnesses to give the uniform sharp-order bound
+$F\le1152\pi/\alpha$ for triangles of minimum angle $\alpha$.
+Here the method extends to quadrilaterals and pentagons;
+larger polygons are excluded by the classical Euler count.
+The result is an algorithmic classification, not a closed
+form description of all possible protofaces. Gr\"unbaum's
+qualitative triangle finiteness~\cite{grunbaum} and the
+classical combinatorial and rigidity inputs are prior.
+
+\begin{theorem}
+Let $T$ be a strictly convex polygon (all corner angles strictly
+between zero and $\pi$), with $n$ vertices and ordered angles
+$\alpha_1\le\cdots\le\alpha_n$.
+Suppose a three-dimensional convex polytope has $F$ maximal facets,
+all congruent to $T$. Then $3\le n\le5$. Moreover,
+\[
+\begin{array}{ll}
+n=3:& F\le1152\pi/\alpha_1,\\
+n=4:& F\le20736\pi^2/(\alpha_1\alpha_2),\\
+n=5:& F\le414720\pi^2/(\alpha_1\alpha_2).
+\end{array}
+\]
+For each exact real algebraic input polygon, there is an exact finite
+procedure deciding existence and outputting all attainable facet counts
+and congruence classes of convex polytopes. Over polygons with minimum
+angle uniformly bounded below, the set of attainable counts and
+labelled facet arrangements is constant on the members of a finite
+semialgebraic partition of the input coordinate space.
+\end{theorem}
+
+\section{Uniform bounds}
+The triangle bound is proved in~\cite{companion}. To treat the other
+cases, let $V,E$ be the vertex and edge counts. Since every facet
+has $n$ edges and every edge belongs to two facets, Euler's formula
+gives
+\[
+E=nF/2,\qquad V=(n-2)F/2+2.
+\]
+Every vertex has degree at least three, so $3V\le2E$ and hence
+$(6-n)F\ge12$. This forces $n\le5$.
+
+Suppose $n=4$ or $5$. The third smallest angle satisfies
+$\alpha_3>\pi/3$: otherwise the first three angles sum to at most
+$\pi$, the other $n-3$ sum to strictly less than $(n-3)\pi$, and
+the total is less than $(n-2)\pi$, a contradiction.
+
+Label the corners of each facet consistently with the angle labels
+of $T$, choosing arbitrarily among equivalent assignments. Let
+$r_i(v)$ count incident corners of label $i$ at vertex $v$.
+Then
+\[
+\sum_v r_i(v)=F\quad(1\le i\le n),\qquad
+\sum_i r_i(v)\alpha_i<2\pi
+\]
+by strict vertex curvature. In particular $r_i(v)<6$ for $i\ge3$,
+and every $r_i(v)<2\pi/\alpha_i$.
+
+Set $m=n-1$. Consider the polytope of normalized angle variables
+$X_1,\ldots,X_m$, with $X_n=n-2-\sum_{i=1}^m X_i$,
+subject to $0\le X_i\le1$ for every $i$, and
+\[
+\sum_{i=1}^m (r_i-r_n)X_i\le 2-(n-2)r_n
+\]
+for each occurring vertex type $(r_1,\ldots,r_n)$.
+The actual normalized angles $\alpha_i/\pi$ satisfy all
+the inequalities strictly. Thus the feasible polytope is bounded
+and full dimensional in $\mathbb R^m$.
+
+Every constraint has integer coefficients. In columns one and two
+their absolute values are at most $6\pi/\alpha_1$ and
+$6\pi/\alpha_2$, respectively, while all other columns have
+absolute values at most $6$. The domain inequalities obey these
+same bounds. Every vertex of the polytope solves $m$ independent
+active equations. Expansion of the determinant gives a common
+positive denominator of size at most
+\[
+D=m!\,6^m\frac{\pi^2}{\alpha_1\alpha_2}
+\]
+for each vertex's rational coordinates. Select $m+1=n$ affinely
+independent vertices. Write each with a common positive denominator
+$D_j\le D$, and average those vertices with weights proportional
+to $D_j$. The resulting point lies strictly in every defining
+halfspace, since equality would force all $n$ affinely independent
+vertices onto one hyperplane. All $n$ angle coordinates have a
+common denominator
+\[
+Q=\sum_{j=1}^n D_j\le nD.
+\]
+Replace the original angles, for counting only, by the new
+angles $\pi X_i$. They sum to $(n-2)\pi$ and preserve every
+strict angle-defect inequality. Each vertex defect is now a
+positive integer multiple of $\pi/Q$, and the total defect is
+still
+\[
+2\pi V-(n-2)\pi F=4\pi .
+\]
+Thus $V\le4Q$ and
+\[
+F=\frac{2(V-2)}{n-2}\le \frac{8n\,m!\,6^m}{n-2}
+\frac{\pi^2}{\alpha_1\alpha_2}.
+\]
+Inserting $n=4,5$ yields the stated constants.
+No sharp-order assertion is made in these two cases.
+
+\section{Decision and enumeration}
+Assume the input polygon is given by real algebraic planar
+coordinates in cyclic order. All quantities $\sin\alpha_i$
+are positive algebraic numbers, computed from the relevant
+edge vectors by cross product and lengths. Because
+$\alpha_i\ge\sin\alpha_i$ and $\pi<4$, the angle bounds give
+an effectively computable integer upper bound $N$ for $F$.
+For example, for $n=4,5$ one may use the least squared sine
+of all angles in place of $\alpha_1\alpha_2$ to get a
+possibly larger algebraic upper bound, then round up.
+For $n>5$ the answer is negative by the Euler argument.
+A polygon with a nonconvex corner or a redundant collinear
+vertex does not occur as a maximal facet with that vertex structure.
+
+For each $F\le N$ with $V=(n-2)F/2+2$ integral and $V>n$, enumerate
+all collections of $F$ distinct cyclically ordered $n$-subsets
+of $\{1,\ldots,V\}$, using every vertex index and having each
+polygon edge in exactly two listed cycles. For each listed
+facet choose one of the finitely many corner correspondences
+to the input polygon, allowing cyclic orientations in either
+direction.
+
+Introduce points $p_1,\ldots,p_V\in\mathbb R^3$ as variables.
+For each listed facet, require the squared distances between
+\emph{all} pairs of its points to agree with the assigned
+input polygon distances. Also require coplanarity (the first
+three points determine a plane since the assigned polygon is
+strictly convex), pairwise distinctness of all the points,
+and that every point not listed in that facet lie strictly
+on the same side of its plane. The last condition is the
+disjunction of two simultaneous systems of strict signed
+determinant inequalities. These are finite polynomial
+systems over the real algebraic numbers.
+
+Real quantifier elimination decides existence and gives exact
+real algebraic sample points for feasible systems. We check
+why this procedure neither misses a desired polytope nor
+accepts a spurious one.
+
+Equal full pairwise distance matrices give congruent labelled
+point configurations by the Gram-matrix identity, so each
+listed polygon is congruent to $T$ in its specified order.
+Strict support ensures it is a maximal facet of the convex
+hull of the sample points. Because $V>n$, some point is
+strictly outside any listed face plane, and the hull is full
+dimensional. Every point index belongs to a genuine listed
+facet and hence is a hull vertex. Each edge of a listed
+facet is therefore a hull edge. Since every such edge belongs
+to exactly two listed facets, no unlisted hull facet can share
+an edge with any listed one. The facet-dual graph of a convex
+three-dimensional polytope is connected, so every hull facet
+must be listed. Conversely, the facets of any desired
+polytope appear in the enumeration and satisfy the conditions.
+
+Cauchy rigidity for convex polyhedra implies that consistent
+labelled facet arrangements with specified congruent facets
+determine at most one congruence class. Hence selecting one
+sample per feasible system is exhaustive, with duplicate
+labellings removed by exact pairwise distance comparisons
+under finite vertex permutations.
+
+On a polygon family with minimum angle at least some fixed
+$\alpha_0>0$, the bounds give a common finite $N$. Treat the
+input planar coordinates as variables, and eliminate the
+unknown realization coordinates for every enumerated system.
+The finitely many resulting semialgebraic feasibility sets
+partition the parameter domain by their membership patterns.
+Within each such member the attainable facet counts and
+labelled facet arrangements are the same. The strictly
+convex ordered polygon domain and lower-angle requirement
+are themselves semialgebraic (using dot products and the
+fixed cosine threshold). This finishes the effective
+classification statement.
+\qed
+
+\begin{thebibliography}{9}
+\bibitem{cfg}
+H. T. Croft, K. J. Falconer and R. K. Guy,
+\emph{Unsolved Problems in Geometry}, Springer, 1991,
+Problem B22.
+\bibitem{georgiou}
+G. M. Georgiou, Convex polyhedra with congruent triangular
+faces: the minimum face count, with and without reflections,
+arXiv:2608.01109v2 (2026).
+\bibitem{companion}
+B. Stone, Congruent triangular facets: a uniform sharp-order
+bound and effective classification, companion manuscript,
+2026. Repository blakestone-x/math, commit
+\texttt{f117021f64d9b84cce65e358db90faece5cfb92c}.
+\bibitem{grunbaum}
+B. Gr\"unbaum, Acoptic polyhedra, in \emph{Advances in
+Discrete and Computational Geometry}, Contemp. Math. 223
+(1999), 163--199, Section 8.
+\end{thebibliography}
+\end{document}
