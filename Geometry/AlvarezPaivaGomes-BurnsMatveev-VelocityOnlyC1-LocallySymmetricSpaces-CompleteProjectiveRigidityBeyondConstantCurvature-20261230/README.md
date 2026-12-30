@@ -1,0 +1,7 @@
+# Velocity-only C¹ rigidity on locally symmetric spaces
+
+The [local symmetric-space projective classification](https://github.com/blakestone-x/math/tree/caf31c2342a5cdf7c33f932baebdaddb26ff44d9/Geometry/AlvarezPaivaGomes-BurnsMatveev-LocalSymmetricSpaces-CompleteProjectiveRigidityBeyondConstantCurvature-20261230) holds with **no spatial derivatives and no strong convexity assumption**. A continuous positive convex degree-one integrand differentiable at every nonzero velocity, whose sufficiently short standard geodesic arcs minimize length, is a parallel norm plus a continuous locally exact one-form.
+
+The proof uses distributional transport of the Hilbert two-form, regular polar charts and finite root-wall rotations, then distributional orbit-span equations and mixed derivatives for Euclidean factors. It handles arbitrary connected locally symmetric regions including full disconnected holonomy by co-ball centroid centering. Wholly flat and solitary real constant-curvature models are excluded. No unrestricted C0 higher-rank statement holds; the [continuous-distance companion](https://github.com/blakestone-x/math/tree/1490a3e54f9b64b38e722fb3d5dc6e5584994886/Geometry/BurnsMatveev-PaivaGomes-NonrealRankOneSymmetricSpaces-ContinuousProjectiveDistances-LocalExactPotentialNormalForm-20261230) gives a locally Lipschitz mixed-product counterexample with lost velocity differentiability on a singular wall.
+
+[PDF](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md)
