@@ -1,0 +1,117 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The Exponential Capacity of Strong-Connectivity Compatibility:\\Triangular Families and an Explicit Lower Bound}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An open question of Ameli, Koana, Nederlof and Wang (IPEC 2026) asks for the maximum induced matching in the compatibility matrix for strong connectivity under arc-set union on a fixed vertex set. We prove that its exponential growth rate exists and is equal to that of triangular compatibility families, which are easier to construct. A deterministic five-vertex construction of 886 triangular states yields a lower exponential base \(886^{1/4}>5.45\). A determinant-product representation gives the upper bound \(\binom{2n-2}{n-1}^2\). The exact exponential base remains to be determined.
+\end{abstract}
+
+\section{Compatibility and main result}
+Let \(V\) be a labeled \(n\)-vertex set, and let \(A,B\) be subsets of the arcs of the complete loopless digraph on \(V\). Write
+\[
+ C(A,B)=\mathbf 1\{(V,A\cup B)\text{ is strongly connected}\}.
+\]
+Ameli, Koana, Nederlof and Wang~\cite{source}, Open Question 2, ask how large \(\ell\) can be if there are arc sets \(A_1,\dots,A_\ell\), \(B_1,\dots,B_\ell\) such that \(C(A_i,B_j)=1\) exactly when \(i=j\). Denote this maximum by \(I(n)\). We also consider the triangular relaxation \(T(n)\): require the diagonal entries to be one and the entries strictly below the diagonal to be zero, with no condition above. Thus \(I(n)\le T(n)\). Both are finite positive integers.
+
+\begin{theorem}
+The two limits
+\[
+ c=\lim_{n\to\infty} I(n)^{1/(n-1)}
+  =\lim_{n\to\infty} T(n)^{1/(n-1)}
+\]
+exist, coincide, and satisfy
+\[
+ 886^{1/4}\le c\le16.
+\]
+More precisely, with \(t=\lfloor(n-1)/4\rfloor\),
+\[
+ \frac{886^t}{885t+1}\le I(n)\le T(n)\le
+ \binom{2n-2}{n-1}^{\!2}.
+\]
+\end{theorem}
+In particular the lower base exceeds \(5.45\), improving strictly on the base four given by fixed-cardinality arc splits of a bidirected star. The result gives an exponential-rate formulation of Open Question 2 and a quantitative interval; it does not identify \(c\) or establish \(I(n)=\Theta(c^n)\), the stronger form appearing in the source's Conjecture 5.1.
+
+\section{A determinant upper bound}
+Fix a root \(r\) and put \(d=n-1\). For a nonnegative arc-weight vector \(X\), let \(L_+(X)\) be its outgoing directed Laplacian with row and column \(r\) removed, and define \(L_-(X)\) likewise after reversing the arcs. Both are linear in \(X\). The directed matrix-tree theorem~\cite{chaiken} identifies their determinants with nonnegative weighted spanning arborescence sums, directed toward and away from the root, respectively. Hence
+\[
+ F(X)=\det L_+(X)\det L_-(X)
+\]
+is positive precisely when the positive arcs form a strongly connected graph. This uses the same in- and out-branching characterization underlying the source's algorithm. If \(X=\mathbf 1_A+\mathbf 1_B\), multiplicity two for an arc shared by both sets has no effect on this positivity test. The support of \(F(\mathbf 1_A+\mathbf 1_B)\) is exactly \(C(A,B)\).
+
+For square \(d\)-by-\(d\) matrices \(U,V\), row multilinearity and the Laplace expansion give
+\[
+ \det(U+V)=\sum_{\substack{S,T\subseteq[d]\\|S|=|T|}}
+ (-1)^{\sum S+\sum T}\det U[S,T]\det V[S^c,T^c].
+\]
+There are \(\sum_{k=0}^d\binom dk^2=\binom{2d}d\) separated products. Applying this to each reduced Laplacian shows that the matrix with entries \(F(\mathbf 1_A+\mathbf 1_B)\), indexed by all arc sets, has rank over \(\mathbb Q\) at most \(\binom{2d}d^2\): multiply the separated representations of the two determinants. Any triangular compatibility family restricts the matrix to an upper triangular real matrix with positive diagonal, which has full rank. Thus
+\[
+ I(n)\le T(n)\le\binom{2d}d^2=O(16^d/(d+1)).
+\]
+The one-vertex case is immediate with both parameters one.
+
+\section{Shared-root gluing and capacity equality}
+Identify one vertex from each of two digraphs on disjoint vertex sets. There are no arcs directly between the remaining vertices of the two copies. Their gluing is strongly connected if and only if both restrictions are strongly connected. Indeed paths can pass between copies only through the shared root; any excursion out of one copy returns through that same root, and cannot supply missing reachability inside the copy.
+
+Therefore product families give
+\[
+ I(n+m-1)\ge I(n)I(m),\qquad
+ T(n+m-1)\ge T(n)T(m).
+\]
+For the triangular claim use lexicographic order on the pair indices; the first differing coordinate of a later row and earlier column is a forbidden backward pair in one copy. Fekete's lemma applied to the logarithms as functions of \(n-1\), together with the upper bound, proves existence of both exponential limits and identifies each with the supremum of its finite-size exponential roots.
+
+We next show that the triangular relaxation has exactly the same exponential capacity. Take any triangular family of length \(L\) on \(n_0\ge2\) vertices and glue \(s\) copies at a common root. Index the product pairs by vectors \(a\in\{1,\ldots,L\}^s\). Partition these vectors by their ordinary integer coordinate sum. There are \(s(L-1)+1\) possible sums, so one class contains at least
+\[
+ \frac{L^s}{s(L-1)+1}
+\]
+vectors. For distinct vectors \(a,b\) in this class, some coordinate of \(a\) exceeds that of \(b\), and another is smaller. Thus the union of row \(a\) with column \(b\) fails strong connectivity in one copy, and the reversed combination fails in another. Each diagonal remains strongly connected in all copies. Consequently the equal-sum class is an induced matching:
+\[
+ I(s(n_0-1)+1)\ge \frac{L^s}{s(L-1)+1}.
+\]
+Taking \(s\to\infty\) and then the supremum over finite triangular families proves equality of the two capacities. This construction also yields bounds at vertex counts not of the form \(s(n_0-1)+1\): add the remaining vertices as fixed bidirected leaves at the common root, the same on every diagonal combination. They cannot repair a failure inside an existing copy.
+
+\section{An exact small construction}
+We use reachability relations to construct a triangular family of length 886 on five vertices. A \emph{preorder} is a reflexive transitive relation. The reachability relation of a digraph is a preorder. Replacing each arc set by its reachability relation, with loops removed, does not change any union's reachability: each added shortcut can be expanded to a path in its own original arc set. Thus all preorders are sufficient candidates.
+
+Here is a finite deterministic construction expressed entirely with integer bitsets. Represent the pair \((u,v)\) by bit \(u n+v\), for vertices \(0,\ldots,n-1\). Start a list \(P\) at the diagonal relation. Iterate through its entries in insertion order. For each relation \(a\) and each absent off-diagonal ordered pair \((u,v)\), in lexicographic order, add all pairs \((i,j)\) for which \(i\,a\,u\) and \(v\,a\,j\). Append the new relation only if it is not already present. This adds exactly the transitive closure of \(a\) together with \(u\to v\): a path witnessing a new pair needs the new arc at most once, and is otherwise made of old paths. Every preorder can be generated by adding its pairs one at a time, with intermediate closures contained in it. Hence the procedure terminates with precisely the preorders.
+
+For each nonempty proper vertex subset \(S\), let \(C_S\) be its outgoing cut mask, and let \(D_S\) be the bitset of row indices \(i\) with \(P_i\cap C_S=\varnothing\). A union of two arc sets is strongly connected exactly when it hits every such outgoing cut. The neighborhood of column \(b\in P\) can thus be computed as
+\[
+ N_b=\{1,\ldots,|P|\}\setminus\bigcup_{S:\,b\cap C_S=\varnothing}D_S.
+\]
+Maintain unused rows \(R\), initially all of them. Repeat the following until there is no column with a positive intersection:
+\begin{enumerate}
+\item Choose the earliest column \(b\) in the insertion order of \(P\) minimizing the positive cardinality of \(R\cap N_b\).
+\item Take the earliest row \(a\in R\cap N_b\), output the pair \((a,b)\) with loops removed, and replace \(R\) by \(R\setminus N_b\).
+\end{enumerate}
+Every output diagonal is compatible; every later row is outside every earlier selected column neighborhood. The output is therefore a triangular family, independently of whether the greedy rule is optimal.
+
+The accompanying Python program implements these steps, then checks each diagonal and each strictly lower triangular cell separately by forward and reverse graph reachability. The exact results are
+\[
+\begin{array}{c|r|r|r}
+ n&\text{preorders}&\text{triangular states}&\text{cells checked}\\\hline
+ 2&4&4&10\\
+ 3&29&22&253\\
+ 4&355&136&9\,316\\
+ 5&6\,942&886&392\,941
+\end{array}
+\]
+The five-vertex construction proves \(T(5)\ge886\). The shared-root equal-sum construction proves the lower bound in Theorem~1, including all residues of \(n-1\) modulo four. In particular
+\[
+ c\ge 886^{1/4}=5.45579986\ldots>109/20.
+\]
+The final strict inequality is the integer inequality \(886\cdot20^4>109^4\).
+
+For comparison, a bidirected star on \(n\) vertices requires every one of its \(2(n-1)\) arcs for strong connectivity. Split them into complementary pairs \((A,B)\) with all \(A\) of cardinality \(n-1\). The union of one row and another column is strong if and only if the first row contains the second row, hence if and only if they are identical. This gives \(\binom{2n-2}{n-1}\) pairs with exponential base four. The construction above grows strictly faster.
+
+\begin{thebibliography}{9}
+\bibitem{source} A. Jabal Ameli, T. Koana, J. Nederlof and S. Wang. New parameterized and exact exponential time algorithms for strongly connected Steiner subgraph. IPEC 2026, 15:1--15:16. doi:10.4230/LIPIcs.IPEC.2026.15; arXiv:2604.25585.
+\bibitem{chaiken} S. Chaiken. A combinatorial proof of the all minors matrix tree theorem. SIAM J. Algebraic Discrete Methods 3 (1982), 319--329.
+\end{thebibliography}
+\end{document}
