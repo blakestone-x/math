@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\torso}{\operatorname{torso}}
+\title{Minimum Sum Coloring Above Maximum Matching\\Is Fixed-Parameter Tractable}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mishra, Pawar, Purohit, Roy and Saurabh (FSTTCS 2026) ask whether Minimum Sum Coloring Above Maximum Matching is fixed-parameter tractable: given a graph $G$, decide whether it has a proper positive-integer coloring whose sum is at most $|V(G)|+\mu(G)+k$, parameterized by $k$, where $\mu(G)$ is its maximum matching size. We answer affirmatively. Grouping matching edges into variables gives exactly two zero-excess ordinary states and finitely many positive-cost exceptional states. Ordinary binary constraints are equality or disequality (or impossible). Adapting Marx--O'Sullivan--Razgon's treewidth-reduction argument for constrained list coloring to arbitrary edge-specific relations and positive exceptional costs gives a constructive fixed-parameter algorithm.
+\end{abstract}
+
+For a graph $G=(V,E)$, a minimum sum coloring minimizes $\sum_{v\in V}c(v)$ over proper colorings $c:V\to\mathbb{N}$, where colors are positive integers. The sum is at least $n=|V|$, and at least $n+\mu(G)$ because every edge of a maximum matching forces one endpoint to contribute at least one over color 1. Mishra et al. \cite{MPPRS} show fixed-parameter tractability for a budget of $n+k$ and ask in their conclusion whether the stronger parameterization by excess above $n+\mu(G)$ is also fixed-parameter tractable.
+
+\begin{theorem}\label{main}
+Given a finite simple graph $G$ and $k\ge0$, one can decide in $f(k)|V(G)|^{O(1)}$ time for a computable function $f$ whether there is a proper coloring $c$ with
+\[
+ \sum_{v\in V(G)}c(v)\le |V(G)|+\mu(G)+k .
+\]
+A corresponding coloring can be constructed in the same fixed-parameter time.
+\end{theorem}
+
+We use Marx, O'Sullivan and Razgon's treewidth-reduction framework \cite{MOR}, in particular their recursive argument for constrained list homomorphism with two unrestricted colors. The new matching-block encoding requires edge-specific relations and positive vertex-specific exceptional costs; we give the needed adaptation explicitly.
+
+\section{An encoding by matching blocks}
+
+Compute a maximum matching $M$, with $|M|=\mu(G)$. Partition $V(G)$ into two-vertex blocks corresponding to edges of $M$, and singleton blocks for unmatched vertices. Fix an ordering of the pair in each matched block. A matched block with two distinct colors $a,b$ contributes excess $a+b-3$; a singleton with color $c$ contributes $c-1$. The zero baselines sum to $3\mu(G)+(n-2\mu(G))=n+\mu(G)$, and all block excesses are nonnegative integers.
+
+Each matched block has two zero-excess states, $(1,2)$ and $(2,1)$, which we label 0 and 1. Every other proper pair of colors is exceptional, with its positive excess as cost. For a singleton interpret ordinary labels 0 and 1 as colors 1 and 2 respectively but disallow label 1 in its list; its actual color 2 is represented by a separate exceptional label of cost one. Its other exceptional labels are colors $c\ge3$ of cost $c-1$. No block can use an original color greater than $k+2$ in a budget-$k$ solution, since its excess alone would exceed the budget. Hence the joint finite label domain, using distinct exceptional symbols for pairs and singletons, has size $O((k+2)^2)$.
+
+Form a simple interaction graph $J$ on the blocks, putting an edge between two blocks whenever any original edge joins them. The relation on each such edge permits precisely those label pairs for which every original crossing edge has differently colored endpoints. Lists enforce each block's label type and the singleton restriction. Within a matched block, properness is already enforced by its pair domain.
+
+When both blocks use ordinary labels, each crossing original edge imposes an XOR constraint on the two bits: at either ordered matching endpoint its original color is $1+b$ or $2-b$ for bit $b$, and at a singleton it is $1+b$ (with bit 1 forbidden by the list). A conjunction of these XOR constraints is either equality, disequality, or the empty relation on the two bits. This ignores unary lists for the relation itself, as intended. Thus the encoding is an instance of the following more general problem.
+
+\begin{theorem}\label{csp}
+Consider a binary constraint satisfaction problem on a graph $J$ with finite label domain $\mathcal D$ containing ordinary labels 0 and 1. Each vertex has an allowed list and a nonnegative integer cost for every allowed label: cost zero for the ordinary labels, and positive cost for all exceptional labels. Binary relations may depend on the edge, but each restricted to the two ordinary labels is either equality, disequality, or empty. Satisfiability with total cost at most $K$ is fixed-parameter tractable by $K+|\mathcal D|$, with a constructive solution.
+\end{theorem}
+
+Theorem \ref{csp} implies Theorem \ref{main}: block assignments and proper colorings are in exact cost-preserving correspondence after subtracting the matching baseline.
+
+\section{Normalization to equality}
+
+\paragraph{Normalization.}
+The size of an exceptional set, meaning the vertices assigned exceptional labels, is at most $K$ in any feasible labeling. Initially ignore unary lists and form an auxiliary graph on the variables, representing disequality by a direct edge and equality by a length-two path with a fresh private subdivision vertex. For an empty ordinary relation include both constraints, forming a triangle. Every budget-$K$ solution gives an odd cycle transversal of size at most $K$ in this auxiliary graph: delete its exceptional variables and color remaining ordinary variables and the subdivision vertices with the two bits. Thus the standard FPT algorithm for Odd Cycle Transversal (as in the preprocessing of \cite[Theorem 5.1]{MOR}) either returns a deletion set of size at most $K$ or certifies infeasibility.
+
+Replace each subdivision vertex in the returned deletion set by either of its original endpoints, taking the union with all deleted original variables. This gives $X\subseteq V(J)$, $|X|\le K$, such that all ordinary parity constraints in $J-X$ are simultaneously satisfiable, ignoring lists. To check this, restrict a bipartite coloring of the auxiliary graph after deletion to the original variables outside $X$. Every surviving equality constraint has its two-edge path intact, since a deleted subdivision vertex caused an endpoint to be put into $X$. Every surviving disequality edge is intact. No empty-relation triangle can retain both original endpoints.
+
+Branch on all actual labels of $X$, at most $|\mathcal D|^K$ possibilities. Check internal constraints and subtract the chosen cost from the budget, rejecting negative residual budgets; restrict each vertex's allowed list according to every incident constraint to a fixed vertex in $X$. Delete $X$. The branches exactly account for its possible labels.
+
+In each branch take a satisfying Boolean assignment of the remaining ordinary parity constraints, still ignoring unary lists. At each vertex relabel its two ordinary labels so 0 denotes its value in this assignment and 1 its complement. Transport lists and relations by these bijections; exceptional labels and costs are unchanged. Now the ordinary restriction of every surviving edge is exactly equality. We solve this equality-backbone subclass below. All label transformations and branch decisions can be undone to reconstruct the original solution.
+
+\section{Treewidth reduction of exceptional labels}
+
+For a graph $J$ and a set $C\subseteq V(J)$, the torso $\torso(J,C)$ has vertex set $C$ and puts an edge between vertices of $C$ if they are adjacent in $J$ or joined by a path whose internal vertices lie outside $C$. We use the following established ingredients of Marx--O'Sullivan--Razgon \cite{MOR}:
+\begin{itemize}
+\item Lemma 3.9: for any two vertex sets $A,B$ and budget $K$, in FPT time find a set $C_0$ containing all inclusionwise minimal $A$--$B$ separators of size at most $K$, with torso width a function of $K$. Such separators may include vertices of $A$ or $B$.
+\item Lemma 2.8: if individually the torsos on finitely many vertex subsets have bounded width, then their union torso has width bounded by the sum of the individual widths plus one per set (their bramble-number formulation).
+\item Lemma 2.9: if $P$ ranges over components of $J-C_0$ and $C_P\subseteq V(P)$, the width of $\torso(J,C_0\cup\bigcup_P C_P)$ is at most the width of $\torso(J,C_0)$ plus $1+\max_P\tw(\torso(P,C_P))$.
+\end{itemize}
+Their Lemma 5.4 uses these ingredients to preserve minimal exceptional sets in constrained list homomorphism. The next lemma adapts that argument to an edge-specific equality backbone and a total positive-cost budget.
+
+Call a feasible labeling \emph{minimal} if no feasible labeling within the same budget has a proper subset of its exceptional set. Every feasible instance has a minimal solution.
+
+\begin{lemma}\label{cover}
+For an equality-backbone instance with budget $K$, we can compute in $f(K,|\mathcal D|)$ times a polynomial in input length a set $C$ with $\tw(\torso(J,C))\le g(K,|\mathcal D|)$ that contains the exceptional set of every minimal feasible labeling.
+\end{lemma}
+\begin{proof}
+Induct on $K$. For $K=0$ return $C=\varnothing$, since exceptions have positive costs. For positive $K$ set
+\[
+ A=\{v:1\notin L_v\},\qquad B=\{v:0\notin L_v\},
+\]
+where $L_v$ is the allowed list. If no $A$--$B$ path exists (allowing a length-zero path at an intersection), each connected component can be assigned a single allowed ordinary bit throughout, giving cost zero. Every minimal feasible labeling then has empty exceptional set, so again return $C=\varnothing$.
+
+Otherwise, the exceptional set of any feasible labeling is an $A$--$B$ separator of size at most $K$: each surviving component, by equality constraints, must have a constant bit, whereas surviving $A$ and $B$ vertices force opposite bits. Use the separator lemma to compute $C_0$ containing all minimal $A$--$B$ separators of size at most $K$ with bounded torso width $w_0$. If no separator of size at most $K$ exists, return the empty candidate set: the present subinstance has no feasible labeling. Every feasible exceptional set contains a minimal separator, which is nonempty in this case. Thus it contains at least one exceptional vertex in $C_0$.
+
+For each component $P$ of $J-C_0$, its external neighbor set $N_P$ is a clique in the torso on $C_0$, and $|N_P|\le w_0+1$. Enumerate all label assignments $\theta$ of $N_P$ and all residual budgets $K'\in\{0,\ldots,K-1\}$ (including assignments that may not be globally feasible). For each such choice restrict each list inside $P$ according to the fixed boundary labels using the actual edge-specific relations; solve the inductive candidate-set construction on $P$ with its original internal relations, original vertex costs and new lists and budget $K'$. This gives $C_{P,\theta,K'}$. Put
+\[
+ C_P=\bigcup_{\theta,K'} C_{P,\theta,K'},\qquad
+ C=C_0\cup\bigcup_P C_P .
+\]
+The number of choices per component is at most $K|\mathcal D|^{w_0+1}$, bounded by the parameters. Lemma 2.8 bounds the width of each union torso on $C_P$, and Lemma 2.9 bounds the final torso width. The recursion depth is at most $K$; each level uses a parameter-bounded multiplicity of choices on disjoint component subinstances. Consequently its time is $f(K,|\mathcal D|)$ times a polynomial with constant exponent in the original input size.
+
+To prove preservation, let $\phi$ be any minimal feasible labeling. Its exceptional set intersects $C_0$, consuming at least one unit of cost. Fix a component $P$, and let $K'$ be the actual cost spent in $P$, so $K'\le K-1$. Its true boundary assignment $\theta$ and this budget occur among the enumerated choices. The restriction $\phi|_P$ is minimal for that induced subproblem: a feasible replacement with a proper subset of its exceptional set and cost at most $K'$ would respect the boundary relations and give a global feasible labeling with strictly fewer exceptional vertices, contrary to minimality. Thus all its exceptional vertices in $P$ belong to $C_{P,\theta,K'}$ by induction. The ones in $C_0$ are already in $C$, as required.
+\end{proof}
+
+\paragraph{Finishing Theorem \ref{csp}.}
+Compute $C$ by Lemma \ref{cover}. A feasible labeling exists if and only if one exists whose exceptional set is contained in $C$. In such a labeling, every component $P$ of $J-C$ uses only ordinary labels and, by equality, a single common bit. Replace $P$ by a single auxiliary variable with allowed list $\{0,1\}\cap\bigcap_{v\in P}L_v$ and zero cost. For each neighbor $u\in C$ impose the combined edge relation to the component bit: a pair of labels is permitted exactly if every original relation between $u$ and its neighbors in $P$ holds when they take the common bit. Keep the exact original relations on edges inside $C$. Expanding an auxiliary bit to all vertices of its component preserves all constraints and zero cost, so this compression is exact for labelings restricted to exceptional set $C$.
+
+The compressed graph has treewidth at most $\tw(\torso(J,C))+1$: the neighbor set of each compressed component is a clique in the torso and can be extended by its new vertex as a leaf bag at a bag containing that clique. No artificial torso fill edge is imposed as a constraint. For empty $C$ all compressed components are independent variables.
+
+Compute a bounded-width decomposition by standard FPT methods (for instance \cite{Korhonen}). On that decomposition solve the finite-domain weighted CSP by the standard table of bag label assignments, storing minimum achievable cost in the processed interior. Check lists and assigned edge relations when introduced, charge each vertex exactly once when forgotten, combine compatible child states and sum their disjoint interior costs at joins. The width and label domain size are bounded in the parameters. This is FPT and reconstructs a labeling by predecessor records. Undo component compression, normalization, and branching on $X$ to obtain a solution of Theorem \ref{csp}, and then the original coloring of Theorem \ref{main}. All costs and arithmetic are nonnegative integers of polynomial bit length, and costs above the budget may be truncated or discarded.
+
+This gives an affirmative answer to the first question in the source's conclusion. The proof uses the constrained-separation framework of \cite{MOR}. We do not claim a single-exponential dependence on the parameter.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{MPPRS} S. Mishra, R. Pawar, N. Purohit, S. K. Roy and S. Saurabh, Minimum sum coloring revisited, \emph{FSTTCS 2026}, LIPIcs 400, 42:1--42:21. \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2026.42}{doi:10.4230/LIPIcs.FSTTCS.2026.42}, Section 6.
+\bibitem{MOR} D. Marx, B. O'Sullivan and I. Razgon, Finding small separators in linear time via treewidth reduction, \emph{ACM Trans. Algorithms} 9(4) (2013). \href{https://arxiv.org/abs/1110.4765}{arXiv:1110.4765}, Lemmas 2.8, 2.9, 3.9, 5.4 and Theorem 5.1.
+\bibitem{Korhonen} T. Korhonen, A single-exponential time 2-approximation algorithm for treewidth, \emph{FOCS 2021}, pp. 184--192. \href{https://arxiv.org/abs/2104.07463}{arXiv:2104.07463}.
+\end{thebibliography}
+\end{document}
