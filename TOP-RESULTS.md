@@ -1,5 +1,9 @@
 # Ranked research programs worth reading first
 
+### Kelvin: a 2016 centroaffine completeness problem, every degree (30 December, 12:50 CST)
+
+- **[All-degree polynomial centroaffine completeness](Geometry/Kelvin-Cortes-Nardmann-Suhr-All-Degree-Polynomial-Centroaffine-Completeness-20261230/README.md)** — affirmative proof of Cortés–Nardmann–Suhr Open Problem 2.10 in every dimension and degree, including the quartic closedness–completeness question in Lindemann's thesis. A proper logarithmic tangent-intercept exhaustion replaces the stronger concavity approach. [Five-page proof](Geometry/Kelvin-Cortes-Nardmann-Suhr-All-Degree-Polynomial-Centroaffine-Completeness-20261230/manuscript.pdf); [quantitative companion and sharp affine degree threshold](Geometry/Kelvin-Cortes-Nardmann-Suhr-All-Degree-Polynomial-Centroaffine-Completeness-20261230/Quantitative-Log-Boundary-Distance-Sharp-Affine-Degree/README.md), both separately independently audited, external review pending.
+
 ### Kelvin: all three smallest Hamiltonian automorphism entropy questions (30 December, 12:46 CST)
 
 - **[Klein four](Combinatorics/Kelvin-Chee-Gao-Nguyen-Klein-Four-All-Even-Hamiltonian-Entropy-20261230/README.md), [Symmetric group S3](Combinatorics/Kelvin-Chee-Gao-Nguyen-Symmetric-Three-All-Admissible-Hamiltonian-Entropy-20261230/README.md), and [Cyclic six](Combinatorics/Kelvin-Chee-Gao-Nguyen-Cyclic-Six-All-Admissible-Hamiltonian-Entropy-20261230/README.md)** — exact sharp logarithmic automorphism entropy at all asymptotically admissible orders, answering the three smallest cases explicitly named in Chee–Gao–Nguyen §8. Every residue construction independently audited; exact supplementary fixture checks, external review pending. [Broader odd-nilpotent and binary extension theorem](Combinatorics/Kelvin-Chee-Gao-Nguyen-Odd-Nilpotent-Binary-Extensions-Hamiltonian-Automorphism-Entropy-20261230/README.md).
