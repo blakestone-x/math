@@ -327,7 +327,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Functional growing-power partitions](Probability/GireeshBal-UniformPartitions-GrowingPowerSums-FunctionalGaussianStableProcesses-20261230/README.md) — exact Gaussian covariance kernels including critical windows, stable parameter process, independence, and maximum dominance; distinct from fixed-order antecedents.
 - [Yankovskiy polynomial and norm core in Lean](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/lean/README.md) — 78 declarations, 156 matching standard-or-fewer axiom reports, actual polynomial quotient and affine power, invariant coefficient/function quotient, finite norm and exact probability arithmetic. Full group construction and d_min theorem remain prose.
 
+- [Joint correlation-matrix densities for mixed-Hurst fractional Brownian paths](Probability/ZhuXie-FractionalBrownian-OccupationJointMatrixDensities-MixedHurst-20261230/README.md) — full joint densities for ordinary and distance covariance matrices of any fixed number of independent paths, arbitrary Hurst indices, roughness elimination via normalized variation. Existing He scalar/fBM/stable density result credited; no stable joint or independence claim.
+- [Yankovskiy actual basic finite group in Lean](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/lean-group/README.md) — complete basic-block properties, actual quotient, p-power law, cyclic automorphism and exact exponent p², 156 declarations and 312 matching axiom reports including prior base. Higher-k lift and lower gap remain prose.
+
 ## Recent dated release ledger
+
+- **30 December, 07:22 UTC:** joint mixed-Hurst covariance-matrix densities and actual Yankovskiy basic block group Lean theorem. Two independently audited proof components, fresh formal replay; no full derived-length formalization.
 
 - **30 December, 07:11 UTC:** exact source centered-cover necessity counterexamples, functional growing-power partition processes, and 78-declaration Lean polynomial/norm core for optimal derived length. Scope and prior credits recorded.
 

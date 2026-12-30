@@ -1,0 +1,3 @@
+YankGroup pinned stdin source replay against exact independently compiled YankBase EXIT0, 78 reports all standard-only, no warnings/errors/admissions. Concrete source finite metabelian basic block, central quotient and cyclic automorphism all exact. Higher-k construction and lower metabelian gap not fully formalized. Total target 156 theorem declarations /312 matching source+import checks; root independent release replay requested.
+
+Independent full pinned two-module and fresh-importer replay: EXIT=0; 78+78 source declarations, 156+156 matching standard-or-fewer axiom reports, no warnings/errors. Exact actual basic_block_properties theorem and finite group quotient/automorphism; higher-k lift and full derived-length theorem remain prose.
