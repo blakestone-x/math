@@ -15,3 +15,5 @@ See manuscript.tex, VERIFICATION.md, and the two exact diagnostic scripts.
 
 ## Companion
 [Near-complete exact matching-complement optimum](Near-Complete-Matching-Complement/README.md): independently audited separate theorem, valid near survival probability one. It does not assert a full conjecture resolution.
+
+[Even-floor average degree companion](Even-Floor-Average-Degree/README.md): proves every near-one optimum almost regular throughout every feasible even floor average-degree band ≥4; Vasilev prior credited. Odd-degree bands remain open in this packet.
