@@ -40,5 +40,6 @@
 | Stochastic analysis | [Brownian winding sectors](Probability/WangEtAl-BrownianSingleWindingSectors-UniformAllTimeIntervals-SpatialBLRates-20261230/README.md): all intervals, both conventions, motion and loops, uniform spatial and moment bounds. |
 | Algebra | [Centralizer classification](Algebra/MishraSingh-CentralSimpleAlgebra-CentralizerTypes-ExactClassification-20261230/README.md): all fields, including inseparable primary factors, exact degree/index exceptions. |
 | Measure theory | [Upper box-counting inner regularity](Geometry/HrusakZindulka-UpperBoxCountingSubmeasure-ExactInnerRegularityPhase-20261230/README.md): exact phase for continuous gauges. |
+| Formal coding theory | [Griesmer exact binary-code length](Geometry/WangZhang-AdmissibleLpLatticeBalls-ExactSparsePhases-PrescribedAbelianQuotients-20261230/Lean/GriesmerExactCodeLength/README.md): actual arbitrary binary linear-code lower bound and exact repeated-simplex attainment and feasibility in the constructive range. |
 
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
