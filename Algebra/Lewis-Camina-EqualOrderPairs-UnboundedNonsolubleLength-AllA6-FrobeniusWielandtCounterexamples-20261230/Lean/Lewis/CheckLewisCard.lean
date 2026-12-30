@@ -1,0 +1,23 @@
+import LewisCard
+#print axioms Lewis.pairToL_inj
+#print axioms Lewis.pairToL_surj
+#print axioms Lewis.L_card
+#print axioms Lewis.beta_cube_not_mem
+#print axioms Lewis.beta_small_not_mem
+#print axioms Lewis.H4_surj
+#print axioms Lewis.H4_index_eq
+#print axioms Lewis.H4_inj
+#print axioms Lewis.H_card
+#print axioms Lewis.G16_surj
+#print axioms Lewis.G16_inj
+#print axioms Lewis.G_card
+#print axioms Lewis.KGtoLH_bij
+#print axioms Lewis.LH_not_simple
+#print axioms Lewis.LH_below_NH
+#print axioms Lewis.counterexample_radical_free
+#print axioms Lewis.outer_order_exact
+#print axioms Lewis.betaH_outside
+#print axioms Lewis.betaH_order
+#print axioms Lewis.highH_outside
+#print axioms Lewis.highH_pow8_ne
+#print axioms Lewis.highH_order
