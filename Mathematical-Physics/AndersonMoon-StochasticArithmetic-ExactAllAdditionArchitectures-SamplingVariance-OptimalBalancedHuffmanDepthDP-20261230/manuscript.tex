@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Exact sampling variance and optimal addition architectures in stochastic reaction networks}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the exact stationary sampling variance for every feedforward addition network built from unit-rate catalytic birth and death modules. For full binary addition trees, it becomes a weighted cost of leaf depths. Equal-weight depth-balanced trees minimize variance for every finite nonnegative sampling measure, while weighted Huffman trees minimize the long-run continuous sample-mean variance. For every finite sampling scheme, suitable heterogeneous weights make a Huffman tree strictly suboptimal; an exact depth-profile dynamic program solves this finite-sampling problem. The same impulse formula quantifies correlated-noise amplification from shared subexpressions in directed acyclic graphs.
+\end{abstract}
+
+\section{Model and results}
+Consider a finite directed acyclic multigraph of species. Source $i$ has immigration rate $a_i>0$ and unit per-particle death. Each internal node $v$ receives a catalytic birth channel from each incoming edge $u\to v$, at rate $X_u$, and has unit per-particle death. This is the identification/addition module of Anderson--Moon~\cite{AM}. Multiple parents sum their input populations. Assume all nodes are reachable from sources and omit unused nodes not reaching output $r$. Write $A_{vu}$ for incoming edge multiplicity, $a_v=a_i$ for sources and zero otherwise, $B=A-I$, and $m=(I-A)^{-1}a$. The matrix $A$ is nilpotent.
+
+Let $\omega$ be any nonzero finite deterministic nonnegative sampling measure on $\mathbb R$, including a weighted finite set of observations or a normalized interval measure. Under stationarity set $S_\omega=\int X_r(t)\omega(dt)$. Write
+\[
+ g_h(u)=\mathbf 1_{\{u\ge0\}}e^{-u}u^h/h!,\quad
+ f_{rv}(u)=\sum_{\gamma:v\to r}g_{|\gamma|}(u),\quad
+ W(f,\omega)=\int_{\mathbb R}\left[\int f(t-u)\omega(dt)\right]^2du .
+\]
+Paths count edge multiplicity, and the empty path at $r$ is included.
+
+\begin{theorem}\label{dag}
+The stationary law satisfies
+\[
+ \E S_\omega=m_r\omega(\mathbb R),\qquad
+ \operatorname{Var}(S_\omega)=2\sum_v m_v W(f_{rv},\omega).
+\]
+For $\bar X_T=T^{-1}\int_0^T X_r(t)dt$,
+\[
+ \sqrt T(\bar X_T-m_r)\Rightarrow \mathcal N(0,V),\qquad
+ T\operatorname{Var}(\bar X_T)\to V
+ =2\sum_v m_v[((I-A)^{-1})_{rv}]^2 .
+\]
+\end{theorem}
+
+For a full binary addition tree with independent source leaves of means $a_i$ at depths $d_i$, let $W_h=W(g_h,\omega)$, $F(d)=\sum_{h=0}^d W_h$. The theorem gives
+\begin{equation}\label{treecost}
+ \operatorname{Var}(S_\omega)=2\sum_i a_i F(d_i),\qquad
+ V=2\sum_i a_i(d_i+1).
+\end{equation}
+We will prove that equal-weight optimal trees have depths differing by at most one for \emph{every} finite nonnegative sampling measure. Weighted Huffman is exactly the long-run optimum, but need not be the finite-readout optimum. An exact $O(n^4)$ depth-profile optimization is given for finite readout. Finally, unrolling shared subexpressions into independent copies strictly reduces noise wherever a positive-mean node has multiple output paths (without hardware cost constraints).
+
+Anderson--Moon~\cite{AM}, Section 6.2, compare equal-input complete binary trees and linear chains; their Section 7 emphasizes architecture and readout costs. Classical linear reaction-network covariance, martingale resolvents and Huffman coding~\cite{Huffman} are established techniques. Our claim is the exact all-architecture, all-sampling optimization in this specific stochastic module model, not a new general spectral identity or coding algorithm.
+
+\section{Stationarity and impulse-response proof}
+Construct stationary paths recursively using independent translation-invariant Poisson random measures on time, with independent exponential lifetimes of mean one. At sources, births have constant rate $a_i$. At internal node $v$, conditional on earlier parent paths, births have Cox intensity $\beta_v(t)=\sum_u A_{vu}X_u(t)$, using an independent driving measure. The conditional number alive at time $t$ is Poisson with mean
+\[
+ \int_{-\infty}^te^{-(t-u)}\beta_v(u)\,du.
+\]
+This has finite expectation by induction, which gives the mean equation $m=a+Am$. All integer moments are finite: conditional Poisson moments are polynomials in the random mean, whose powers are bounded by Jensen with the probability weight $e^{-(t-u)}du$ and finite stationary intensity moments. Counts are finite at each fixed time and births are locally finite almost surely by their finite expected integrals. The memoryless lifetimes yield the prescribed reaction rates. The finite process is nonexplosive also from finite states (total birth rate at most linear in total count). It is irreducible: one can first empty all species by a finite string of death events, then build desired counts and necessary temporary upstream catalysts with positive-rate births and remove any surpluses. Thus the stationary law is unique. The stationary construction is ergodic as a time-translation-equivariant factor of independent stationary Poisson measures, which are mixing under time translations. We do not require internal species to be independent.
+
+Let $Y=X-m$. The compensated reaction martingale satisfies $dY=BY\,dt+dM$. Different channels change a single species by $\pm1$, so simultaneous jumps have probability zero and
+\[
+ d\langle M_v,M_w\rangle_t=\mathbf1_{\{v=w\}}(\beta_v(t)+X_v(t))dt
+\]
+with constant source $\beta_v=a_v$. Expected stationary bracket rate is $2m_v$. Variation of constants gives
+\[
+ Y(t)=e^{B(t-s)}Y(s)+\int_s^t e^{B(t-u)}\,dM(u).
+\]
+Since $B=A-I$ and $A$ is nilpotent, the first term tends to zero in $L^2$ as $s\to-\infty$ by stationarity. The integral converges in $L^2$ by the martingale isometry. Expanding the matrix exponential gives exactly the path-count impulse $f_{rv}$. Thus
+\[
+ Y_r(t)=\sum_v\int_{-\infty}^t f_{rv}(t-u)dM_v(u),\qquad
+ \operatorname{Cov}(X_r(t),X_r(s))
+ =2\sum_v m_v\int_{\mathbb R}f_{rv}(t-u)f_{rv}(s-u)\,du.
+\]
+This uses martingale orthogonality, not species independence. Integrating the covariance against $\omega\times\omega$ is justified by finite stationary second moments and Tonelli for the nonnegative deterministic kernels. The mean is finite by the finite mass of $\omega$. This proves the finite sampling formula.
+
+For $R_f(s)=\int f(u)f(u+s)du$ set $\omega_T=\mathbf1_{[0,T]}dt/T$. Its variance contribution satisfies $T W(f,\omega_T)=\int_{-T}^T(1-|u|/T)R_f(u)du\to(\int f)^2$, since $R_f\ge0$ and integrable. The impulse integral counts all paths, giving the asserted limit. For the CLT, integrating the martingale equation yields
+\[
+ T^{-1/2}\int_0^T Y(t)dt
+ =B^{-1}\big[Y(T)-Y(0)-M(T)+M(0)\big]/\sqrt T .
+\]
+The boundary term vanishes in $L^2$ by stationarity. Ergodicity yields the normalized predictable bracket limit $2\operatorname{diag}(m)$; jumps have bounded size, giving the martingale Lindeberg condition under $\sqrt T$ scaling. The multivariate martingale CLT and output projection prove Theorem~\ref{dag}.
+
+For a tree, each node $v$ has a unique path of length $h_v$ to root, so $f_{rv}=g_{h_v}$; $m_v$ sums all descendant leaf means. Exchanging these two finite sums yields \eqref{treecost}, each leaf contributing once at each distance $h=0,\ldots,d_i$.
+
+\section{Gamma inequalities and equal-weight optimal trees}
+For each finite nonzero positive sampling measure, convolution with $\tilde g_h(u)=g_h(-u)$ is in $L^2$ by Young's inequality. Since $g_{h+1}=g_h*g_0$, Plancherel with Fourier convention $e^{-i\xi t}$ gives $W_{h+1}<W_h$: the additional multiplier squared is $(1+\xi^2)^{-1}<1$ off zero, and $\widehat\omega$ is continuous and nonzero on an interval about zero, as $\omega$ has positive mass. All $W_h$ are positive.
+
+For every $s\ge0$ the gamma autocorrelation is
+\[
+ R_h(s)=\int g_h(u)g_h(u+s)du
+ =\frac{e^{-s}}{(h!)^2}\sum_{k=0}^h \binom hk s^k
+ \frac{(2h-k)!}{2^{2h-k+1}},
+\]
+by expanding the integral of $e^{-2u-s}u^h(u+s)^h/(h!)^2$. For $k\le h$, the ratio between corresponding coefficients in $R_{h+1}$ and $R_h$ (after factoring out $e^{-s}$) equals
+\[
+ \frac{(2h+2-k)(2h+1-k)}{4(h+1)(h+1-k)}\ge\frac12.
+\]
+Indeed put $p=h+1,q=h+1-k$; the numerator minus $2pq$ is $p(p-1)+q(q-1)\ge0$, strictly positive if $h\ge1$. The remaining higher coefficient is nonnegative. Therefore $R_{h+1}(s)>\frac12 R_h(s)$ for $h\ge1$ and all $s\ge0$. Integrating against $\omega\times\omega$ gives
+\begin{equation}\label{gamma}
+  W_h>W_{h+1}>\tfrac12 W_h\qquad(h\ge1).
+\end{equation}
+
+For equal positive leaf weights, suppose the minimum leaf depth is $d$ and maximum is $D\ge d+2$. Choose one shallow leaf and a deepest sibling pair (both siblings must be leaves by maximal depth). They are disjoint subtrees. Replace the shallow leaf by a pair at depth $d+1$ and replace the deep pair by a leaf at depth $D-1$, preserving the tree being full and its leaf count. The change in \eqref{treecost}, divided by twice the common weight, is
+\[
+ 2F(d+1)+F(D-1)-F(d)-2F(D)
+ =-\sum_{h=d+1}^{D-1}W_h+2(W_{d+1}-W_D)<0
+\]
+by telescoping \eqref{gamma}. Hence every non-depth-balanced tree strictly improves. Full tree shapes with fixed leaf count are finite. Trees with depths differing by at most one exist by expanding leaves of a complete depth-$\lfloor\log_2 n\rfloor$ tree; their two depth counts are fixed by Kraft equality $\sum_i2^{-d_i}=1$. Their costs coincide, so exactly these trees minimize every finite sampling variance (the $n=1$ case is trivial). In particular this simultaneously optimizes instantaneous variance, arbitrary source-style stationary weighted observations, and the continuous sample mean.
+
+\section{Long-run Huffman and exact finite-readout optimization}
+The limiting variance in \eqref{treecost} is twice weighted external path length plus the topology-independent constant $2\sum_i a_i$. Classical Huffman coding minimizes the weighted path length for full binary prefix trees: two smallest weights can be assigned to deepest sibling leaves by exchange, collapsing that pair to its parent with their summed weight reduces to the smaller instance. Thus Huffman is optimal for asymptotic readout variance; ties may permit other representations.
+
+However, for \emph{every} fixed finite nonzero positive sampling measure, Huffman need not be optimal for finite readout. Put $\rho=W_3/W_2$; by \eqref{gamma}, $1/2<\rho<1$. Choose
+\[
+ 2\rho<a_1<2,\qquad 1<a_2<a_1,\qquad a_3=a_4=1.
+\]
+Huffman first merges the two unit weights, then merges $a_1,a_2$ (both less than 2), giving a balanced tree. Instead take the chain depths $1,2,3,3$ with weights in decreasing order. The finite variance difference (chain minus balanced), divided by 2, is
+$-a_1 W_2+2W_3<0$. Thus the asymptotically optimal Huffman architecture is strictly inferior to this chain under that finite sample scheme. For an instantaneous observation the ratio is $5/6$, so $(1.8,1.5,1,1)$ is an explicit example, also valid for sufficiently short uniform time intervals by continuity of $R_h$.
+
+The exact finite-sampling optimal depth profile for arbitrary weights has a polynomial-size arithmetic dynamic program once $W_h$ for $0\le h<n$ are given. Sort $a_1\ge\cdots\ge a_n$. Since $F(d)$ is strictly increasing, exchanging inverted leaf assignments never increases cost; largest weights may be assigned to shallowest leaves. A state at depth $d$ records $k$ already assigned leaves and $s$ available nodes at this level. Start $(d,k,s)=(0,0,1)$. Choose $\ell$ leaves, $0\le\ell\le\min(s,n-k)$, charge
+\[
+ F(d)\sum_{i=k+1}^{k+\ell}a_i,\qquad
+ (d',k',s')=(d+1,k+\ell,2(s-\ell)).
+\]
+Discard $s'>n-k'$ or $s'=0$ with $k'<n$. Terminate at $k=n,s=0$. Every full tree yields such a depth profile, and every feasible completed sequence constructs a tree by expanding all non-leaf nodes. Full trees have depth at most $n-1$, so $d,k,s\le n$; prefix sums evaluate each transition in constant arithmetic steps. Thus $O(n^4)$ arithmetic/comparison operations suffice, with $O(n^3)$ direct state storage. Track a predecessor for an optimal tree. This is not a real-number bit-complexity claim when exact sampling weights or integrals are transcendental.
+
+\section{Sharing costs in an addition DAG}
+Unroll the root expression into a tree of copies: each occurrence of an upstream node is created separately along every output path, source occurrences now being independent species with the same mean. The mean of every copy equals its original node mean by induction, so the root computes the same linear expression with multiplicities. For an original node $v$ with several paths, its contribution to \eqref{treecost}'s DAG analogue is
+$2m_v W(\sum_\gamma g_{|\gamma|},\omega)$, while the corresponding independent copied channels contribute
+$2m_v\sum_\gamma W(g_{|\gamma|},\omega)$.
+All filtered functions inside $W$ are nonnegative, so the square of the sum dominates the sum of squares. Cross terms are strictly positive whenever two paths exist: some compact interval has positive $\omega$ mass and, for integration variables strictly before that interval, both impulses are strictly positive on it. Thus unrolling reduces variance strictly if a positive-mean node is shared along two output paths. Likewise the limiting variance compares squared path counts with the sum of independent unit path contributions. The proof assumes additional source copies may be made independent and ignores their hardware or resource cost; it is not an optimization under sharing constraints or for nonlinear gates.
+
+\section{Verification and scope}
+Two independent adversarial mathematical reviews checked the stochastic construction, martingale bracket and covariance formula, gamma inequalities, topology exchange, finite-sampling counterexample, depth-profile program and unrolling. The source Section 6.2 prior equal complete trees and chains are included as special cases. Current source-specific and historical/rolling 90-day searches found no matching optimization theorem; priority remains provisional. Established linear systems and coding results are credited; no nonlinear multiplication or mixed-operation claim, external expert acceptance, or full Lean formalization.
+\begin{thebibliography}{9}
+\bibitem{AM} D. F. Anderson and S. Moon, Mean-level arithmetic computation via stochastic reaction networks, \href{https://arxiv.org/abs/2611.11069v1}{arXiv:2611.11069v1} (2026), Sections 6.2 and 7.
+\bibitem{Huffman} D. A. Huffman, A method for the construction of minimum-redundancy codes, Proceedings of the IRE 40 (1952), 1098--1101.
+\bibitem{AK} D. F. Anderson and T. G. Kurtz, Stochastic Analysis of Biochemical Systems, Springer (2015).
+\bibitem{DG} J. Dean and A. Ganesh, Noise dissipation in gene regulatory networks via second order statistics of networks of infinite server queues, J. Math. Biol. 85 (2022), 14.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Factorial-free pivoting to a nearest local optimum\\under bounded interactions}
+\author{Blake Stone\\Independent researcher}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite-domain single-variable local search with maximum interaction degree $\Delta$, domain size at most $q$, and distance $\ell$ from the initial assignment to the nearest local optimum, we give an algorithm returning a shortest improving path in $(O(q(\Delta+1)))^\ell$ times a polynomial in input length. The parameter $\ell$ need not be supplied. In particular, bounded-degree weighted Max-Cut/Flip has a single-exponential pivoting algorithm, sharpening Naser's previously established $(\Delta+1)^\ell \ell!$ bound for this source problem. The proof enumerates supports rather than sequences of flips.
+\end{abstract}
+\section{Problem and preceding work}
+Ganian, Hoang, Komusiewicz and Morawietz \cite{ganian}, Section 7, ask whether a natural PLS-complete local search problem with unbounded large neighborhoods has an FPT pivoting formulation parameterized by the shortest improving distance $\ell$ to a local optimum. Naser \cite{naser} already answered the qualitative question affirmatively by applying a deactivation fan-out bound to bounded-degree positive-weight Max-Cut with vertex flips, obtaining running time $(\Delta+1)^\ell\ell!$ times a polynomial. Naser also proves FPT for certain subpolynomial degree classes and hardness on unrestricted graphs. We do not claim the first affirmative answer or the first such FPT result. Our contribution is a factorial-free bound throughout the bounded-interaction setting.
+
+Consider an optimization problem whose feasible solutions are all assignments to $n$ variables, each with a finite explicitly given nonempty domain of size at most $q$. The objective is polynomial-time computable and exactly comparable, for example a binary-encoded rational potential. A move replaces one variable by any other value in its domain. An improving move strictly increases the objective (negate it for minimization). An optimum is local if no ordinary move improves.
+
+Assume that a supplied or polynomially constructible undirected interaction graph $G$ on the variables, of maximum degree $\Delta$, has the following dependency property: for each variable $v$, whether changing its value to a specified different value strictly improves the objective depends only on the assignments in its closed neighborhood $N_G[v]$ and the proposed new value. This includes objectives that are sums of local terms whose scopes induce cliques of $G$.
+\begin{theorem}\label{thm:general}
+Given an initial assignment $x^0$, let $\ell$ be the minimum length of a strictly improving single-variable sequence reaching a local optimum. A shortest such sequence, including its endpoint, can be found deterministically in time
+\[
+    (O(q(\Delta+1)))^\ell \operatorname{poly}(|I|),
+\]
+where $|I|$ is the full binary input length. The algorithm does not require $\ell$ beforehand.
+\end{theorem}
+For fixed domain size and interaction degree this is single-exponential FPT in $\ell$. The output is the entire path, as required by \cite{ganian}, rather than merely an endpoint or the result of a prescribed pivot rule.
+\section{The support of a short path}
+Write $I(x)$ for the set of variables admitting at least one strictly improving replacement at $x$, and $I_0=I(x^0)$. The finite explicit domains permit computing $I_0$ in polynomial time.
+
+Consider any strictly improving sequence of length at most $d$ that terminates at a local optimum, and let $S$ denote the set of variables changed at least once. We have $|S|\le d$. Each initially improving variable lies in $\bigcup_{u\in S}N_G[u]$: otherwise its whole closed neighborhood is unchanged at the endpoint, and the initial improving replacement remains available by the dependency property. This contradicts local optimality. Consequently
+\begin{equation}\label{eq:prune}
+ |I_0|\le(\Delta+1)d.
+\end{equation}
+If this bound fails, depth $d$ can be rejected immediately.
+
+There is a second, crucial restriction on the support: every connected component of $G[S]$ contains a member of $I_0$. Indeed, take the first move in the sequence at a vertex $v$ of that component. No other vertex of that component has changed yet. Every neighbor of $v$ outside the component is outside $S$ and hence never changes. Thus immediately before the move, the assignment on $N_G[v]$ is exactly as in $x^0$. The same replacement was already improving initially, so $v\in I_0$. This argument permits repeated changes at a variable and arbitrary finite domains.
+\section{Factorial-free support enumeration}
+For each candidate depth $d\ge1$ satisfying \eqref{eq:prune}, enumerate all sets $S'$ of size at most $d$ whose every component in $G[S']$ meets $I_0$. We describe an explicit deterministic recursion using a fixed total vertex order.
+
+Initially the included and excluded sets are empty. The frontier consists of all vertices of $I_0$ and neighbors of included vertices, omitting those already included or excluded. If the frontier is empty or the included size equals $d$, emit the included set. Otherwise take the least undecided frontier vertex and branch on including it or excluding it permanently. An inclusion reveals its neighbors. Every emitted support meets the component condition: each included vertex is either an initial root or adjacent to an earlier included vertex.
+
+Conversely, let $S'$ be any desired set. Follow the branch that includes a tested vertex precisely when it belongs to $S'$. If a component of $G[S']$ has not begun to be included, one of its roots in $I_0$ remains available. If it has begun but is incomplete, there is a path in the component from an included vertex to a missing one, and the first missing vertex is an available frontier vertex. Therefore the branch cannot terminate with empty frontier before including all of $S'$. Termination at size $d$ also gives equality. The empty set is included in this enumeration.
+
+Along any branch, the number of tested vertices is at most
+\[
+ M=|I_0|+\Delta d\le(2\Delta+1)d,
+\]
+since only initial roots and neighbors of included vertices are ever examined, and each tested vertex is decided permanently. There are at most $d$ inclusion decisions. Encode an inclusion by one and an exclusion by zero. Leaf decision strings are prefix-free. Padding them with zeros to common length $(2\Delta+1)d$ preserves their distinctness. Thus the number of leaves is at most
+\[
+ \sum_{j=0}^d \binom{(2\Delta+1)d}{j}
+ \le \binom{(2\Delta+2)d}{d}
+ \le \big(e(2\Delta+2)\big)^d .
+\]
+The middle inequality follows by augmenting a $j$-subset with a fixed initial segment of $d-j$ new labels. Each recursion node lies on a root-to-leaf path, so the number of nodes is at most $(M+1)$ times the number of leaves. Frontier updates are polynomial per node. The factor $d+1$ is absorbed in a constant to the $d$th power and $\Delta\le n$; thus total enumeration time is $(O(\Delta+1))^d\operatorname{poly}(|I|)$. No ordering of the potential flips is enumerated.
+\section{Finding the shortest path within a support}
+For every emitted support $S'$, fix variables outside it at their initial values. The resulting state space has at most $q^{|S'|}\le q^d$ assignments. Use breadth-first search from the initial assignment in the directed graph of strictly improving moves changing one variable of $S'$. Explore only depth at most $d$. At each reached state test for a genuine local optimum by checking \emph{every} single-variable replacement in the original problem, also those outside $S'$. Parent pointers recover the path. The work per state is polynomial in the binary input; domains are explicit and objective comparisons are exact. First visits suffice because future moves depend only on the assignment.
+
+If a length-at-most-$d$ improving path to local optimality exists, its support obeys the previous section and is enumerated. The corresponding breadth-first search therefore succeeds. Conversely any returned path is a valid improving path to a genuine local optimum and has length at most $d$. This is an exact depth test with running time
+\[
+ (O(q(\Delta+1)))^d\operatorname{poly}(|I|).
+\]
+Check depth zero directly by testing $I_0=\varnothing$, then run depths $1,2,\ldots$ until the first success. Strict improvement on the finite state space ensures that a local optimum is reachable, so the first successful depth equals $\ell$. Summing the geometric bound over depths proves Theorem~\ref{thm:general}. The argument imposes no polynomial bound on weight magnitudes or the optimum distance.
+\section{Consequences for natural PLS-complete problems}
+\begin{corollary}
+Weighted Max-Cut/Flip on graphs of maximum degree five admits a shortest-pivot-path algorithm in $2^{O(\ell)}\operatorname{poly}(|I|)$ time, although finding a local optimum in the ordinary, unparameterized sense is PLS-complete.
+\end{corollary}
+\begin{proof}
+The cut objective is $\sum_{uv\in E}w_{uv}\mathbf1_{\{x_u\ne x_v\}}$ on binary variables. The gain from flipping $v$ depends only on its closed neighborhood; apply Theorem~\ref{thm:general} with $q=2$ and the original graph as interaction graph. The classical PLS-completeness result is Els\"asser and Tscheuschner \cite[Theorem 2]{et}, not a new hardness result here.
+\end{proof}
+In this natural class the improving neighborhoods really are unbounded. On a connected unit-weight path of $4m$ vertices, assign successive blocks the colors $(0,0,0,b_j)$ for independent choices $b_j\in\{0,1\}$. In each block the second vertex has two same-colored neighbors, and flipping it gains two. Thus exponentially many assignments each have at least $m$ improving moves, even if complementary assignments are identified as the same cut. This is not a restriction to a prescribed or constant-size pivot neighborhood.
+
+Weighted Max-2SAT/Flip with a fixed occurrence bound likewise has bounded interaction degree. Els\"asser and Tscheuschner \cite[p. 2]{et} note PLS-completeness even when each variable occurs at most ten times. Our theorem gives the same single-exponential algorithm. More generally, bounded-arity and bounded-occurrence weighted CSPs with fixed finite domain have bounded primal interaction degree. This is an algorithmic extension, not a claim of PLS-hardness for every such CSP.
+
+\section{Scope}
+The factorial-free bound sharpens Naser's source-specific prior FPT result, including the fixed degree-five case; we make no first-FPT or first-resolution claim. We do not settle the parameterization for unrestricted degree, unrestricted swap neighborhoods, generic PLS problems or prescribed pivot rules. The proof was developed using OpenAI reasoning-model assistance and independently reconstructed in two mathematical reviews. An author sanity checker compared the algorithm to unrestricted BFS on 480 random finite-domain weighted instances. Prior-art findings remain provisional; no complete Lean formalization or external peer review is asserted.
+\begin{thebibliography}{9}
+\bibitem{ganian} R. Ganian, H. P. Hoang, C. Komusiewicz, N. Morawietz, A Parameterized-Complexity Framework for Finding Local Optima, ITCS 2026, 66:1--66:20. \href{https://doi.org/10.4230/LIPIcs.ITCS.2026.66}{doi}; \href{https://arxiv.org/abs/2601.00560}{arXiv:2601.00560}.
+\bibitem{naser} H. Naser, Pivoting Local Max-Cut: Deactivation Fan-Out and Subpolynomial Degree, SSRN, August 29, 2026. \href{https://ssrn.com/abstract=7370109}{SSRN 7370109}.
+\bibitem{et} R. Els\"asser and T. Tscheuschner, Settling the Complexity of Local Max-Cut (Almost) Completely, ICALP 2011, LNCS 6755, 171--182. \href{https://arxiv.org/abs/1004.5329}{arXiv:1004.5329v3}.
+\end{thebibliography}
+\end{document}
