@@ -10,3 +10,5 @@ The new feature is the complete even-degree obstruction criterion. If kappa is t
 The unshifted odd case extends Gary McGuire's December 2026 theorem beyond q = +/-1 modulo n. The even unshifted obstruction and classical Gao–Mullen irreducibility theory are credited. The proof combines affine Frobenius cycles, exact shared-zero valuations and elementary cyclotomic power identities with the Fu–Wan character sum estimate.
 
 Files: manuscript.pdf, manuscript.tex, check.py (finite diagnostic), check-output.txt, VERIFICATION.md.
+
+[Lean formalization](Lean/DicksonOrbit/README.md): exact modular affine-cycle arithmetic, prime-power geometric sums, Hull–Dobell criterion and admissible-sign uniqueness.
