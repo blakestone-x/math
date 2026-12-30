@@ -25,7 +25,14 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 12. **[Petrunin normed-plane Pent(4) rigidity](Geometry/Petrunin-FivePointAlexandrov-NormedPlane-ExactPent4-InnerProductRigidity-20261230/README.md).** Exact complete affirmative 2014/2018 question, stronger single-type criterion in all norms; arbitrary length-space questions remain separate.
 
+13. **[Minimal finite measurement and sharp Prony inversion](Analysis/JiangKurokawaLinNakamura-Rheometer-MinimalFiniteTransientMeasurements-SharpPronyInverseStability-20261230/README.md).** Exact dimensional sample count, joint conditioning, all-time curve stability at rate collisions in the source mathematical model.
+
 ## Recent dated release ledger
+
+### 20:22 CST — Exact minimal transient measurement theorem for the Prony inverse problem
+
+- **[Rheometer inverse problem: minimum finite samples and sharp stability](Analysis/JiangKurokawaLinNakamura-Rheometer-MinimalFiniteTransientMeasurements-SharpPronyInverseStability-20261230/README.md).** Pure math source model with fixed compact Prony order/rates/gains: exact minimum 2N+1 readings known inertia, 2N+2 unknown inertia, curve recovered globally Lipschitz without rate separation, spectral BL exponent and joint small-grid/noise minimax sharp. Prior generic moment stability and continuous transfer explicitly credited; four dual hard mathematical audits. No hardware, commercial implementation, arbitrary-grid optimum or individual colliding pole recovery claim.
+
 
 ### 20:20 CST — Exact affine cancellation classification and line-graph clue transfer
 
