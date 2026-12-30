@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Exact power and logarithmic orders for\\monomial square form tuple counts}
+\author{Blake Stone\\Independent researcher\\{\small With AI assistance}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We make precise the density-exponent heuristic in Section 2.3 of Maubach's \emph{Universality of monomial square forms}. For every fixed form, the number of distinct absolute monomial tuples with sum of squares at most $T$ is comparable to $T^e(\log T)^d$, with both exponents computable by a finite family of linear programs. The logarithmic exponent must be computed after merging duplicate nonzero incidence columns separately in every zero specialization. The upper bound is a weighted polyhedral lattice estimate; the lower bound uses pairwise coprime variable assignments to recover the variables from their monomial outputs. This identifies the exact order of tuple counts, not the number of distinct represented integers.
+\end{abstract}
+
+\section{Definitions and result}
+Let $F=\sum_{i=1}^k M_i^2$, where the $M_i$ are distinct nonconstant squarefree monomials in finitely many variables. Define
+\[
+ N_F(T)=\#\{ (|M_1(x)|,\ldots,|M_k(x)|): x\in\mathbb Z^r,\ F(x)\leq T\}.
+\]
+Maubach \cite[Section 2.3]{M} proposes a density heuristic based on linear constraints on variable sizes and the dimension of an optimal face. We prove an exact order statement with a branchwise reduction.
+
+Choose a subset of variables to set equal to zero, requiring all other variable absolute values to be positive. Remove all monomials that vanish and all variables that no longer occur. The \emph{fingerprint} of a remaining variable is its zero-one incidence column indexed by the surviving monomials. Merge variables with identical fingerprints, replacing their product by a single positive variable. This reduction preserves the set of output tuples exactly: the merged variable can take every positive integer value by assigning that value to one old variable and $1$ to the others. This is the source's incidence reduction \cite[Lemma 2.2]{M}; we apply it separately in each branch. Surviving monomials remain distinct, and the retained fingerprints are distinct and nonzero.
+
+If a branch has no surviving monomial, assign it $(e,d)=(0,0)$. Otherwise let $S_1,\ldots,S_b\subseteq\{1,\ldots,a\}$ be its reduced supports and define
+\[
+ P=\left\{w\in\mathbb R_{\geq0}^a:\ \sum_{j\in S_i}w_j\leq \tfrac12
+       \ \text{for every }i\right\},\qquad
+ \ell(w)=\sum_j w_j.
+\]
+The polytope is compact since every retained variable occurs in a surviving monomial. Put
+\[
+ e=\max_{w\in P}\ell(w),\qquad G=\{w\in P:\ell(w)=e\},\qquad
+ d=\dim G
+\]
+where dimension means affine dimension. Let $(e_F,d_F)$ be the lexicographically largest pair over the finitely many branches (including the branch with no variables set to zero).
+
+\begin{theorem}
+For every such fixed form,
+\[
+ N_F(T)\asymp_F T^{e_F}(\log T)^{d_F}\qquad(T\longrightarrow\infty).
+\]
+Each branch has the same two-sided order estimate with its own pair $(e,d)$. In particular, if $e_F<1$, the set of represented positive integers has natural density zero.
+\end{theorem}
+
+The duplicate fingerprint reduction matters for the logarithmic power. For example, $F=(xy)^2$ has $N_F(T)=\lfloor\sqrt T\rfloor+1$, but the unmerged polytope $w_x+w_y\leq 1/2$ has an optimal face of dimension $1$. After merging $x,y$, the dimension is $0$ and the formula is correct. Merging identical columns does not affect the optimal exponent $e$ because the corresponding weights enter the constraints and objective only through their sum.
+
+\section{Proof: upper bound}
+Consider one reduced nonzero branch and put $L=\log_2 T$. If a positive variable lies in the dyadic interval $[2^{u_j},2^{u_j+1})$ for $u_j\in\mathbb Z_{\geq0}$, the sum of squares bound implies $u=(u_1,\ldots,u_a)\in LP$. The interval contains $2^{u_j}$ positive integers, and hence that box contributes at most $2^{\ell(u)}$ distinct outputs.
+
+There is a constant $C_P$ such that for every $w\in P$,
+\[
+ \operatorname{dist}(w,G)\leq C_P(e-\ell(w)).
+\]
+To see this, express $w$ as a convex combination of vertices of $P$. If there are nonoptimal vertices, let $\delta>0$ be their minimum objective deficit. Their total coefficient is at most $(e-\ell(w))/\delta$; replacing them by a fixed optimal vertex gives a point of $G$ at distance bounded by this coefficient times the diameter of $P$. If every vertex is optimal then $P=G$ and the estimate is trivial.
+
+After scaling, lattice points with objective defect $h\leq eL-\ell(u)<h+1$ lie within distance $C_P(h+1)$ of $LG$. A bounded $d$-dimensional polytope of diameter $O(L)$ is covered by $O((1+L)^d)$ unit balls in its affine space, by a grid or maximal packing. Each enlarged ambient ball of radius $O(1+h)$ contains $O((1+h)^a)$ integer points. Thus the box count is at most
+\[
+ \sum_{u\in LP\cap\mathbb Z^a}2^{\ell(u)}
+ \ll_F 2^{eL}(1+L)^d\sum_{h=0}^\infty (1+h)^a2^{-h}
+ \ll_F T^e(\log T)^d .
+\]
+
+\section{Proof: lower bound}
+Let $J$ be the coordinates positive somewhere on the optimal face $G$. At every relative-interior point they are all positive: a nonnegative affine coordinate vanishing at a relative-interior point vanishes identically on the face. Choose a compact $d$-dimensional relative ball or small parallelepiped $G_0$ inside the relative interior of $G$, with positive relative volume, such that $w_j\geq\epsilon>0$ for all $w\in G_0$, $j\in J$. If $d=0$ choose the single optimal point. All coordinates outside $J$ are zero on $G$.
+
+Choose a fixed constant $C_0>2a+\log_2 b$, and let $L'=L-C_0$. For every $w\in G_0$ put $u_j=\lfloor L'w_j\rfloor$. There are $\gg_F (1+L)^d$ distinct such integer vectors. Indeed the $d$-volume of $L'G_0$ is proportional to $(L')^d$ and its intersection with each unit cube has bounded relative $d$-volume, since the cube has uniformly bounded diameter. Half-open cubes assign boundary points uniquely. The case $d=0$ gives one box.
+
+Fix $x_j=1$ outside $J$ and choose active variables in their positive integer dyadic intervals. For each such assignment,
+\[
+ |M_i(x)|< 2^{\sum_{j\in S_i}u_j+a}
+ \leq 2^{L'/2+a},\qquad
+ F(x)< b\,2^{L'+2a}<T.
+\]
+Also $\sum_j u_j\geq eL'-a$, so the number of variable choices in every box is at least a constant times $T^e$. Active interval lengths $H_j=2^{u_j}$ satisfy $c_F T^\epsilon\leq H_j\leq T^{1/2}$ uniformly.
+
+\paragraph{Uniform coprimality.}
+For a fixed prime cutoff $Y$, the fraction of choices such that no two active variables share a prime $p\leq Y$ tends uniformly in these boxes to
+\[
+ \delta_Y=\prod_{p\leq Y}
+ \left[(1-1/p)^s+\frac{s}{p}(1-1/p)^{s-1}\right],
+ \quad s=|J|.
+\]
+This follows by CRT and counting residues in intervals whose lengths tend uniformly to infinity. Each factor is the probability that at most one of $s$ uniform residues is divisible by $p$. For $s\geq2$ the factors are positive and equal to $1-O_s(p^{-2})$; consequently $\delta_Y$ decreases to $\delta>0$. For $s=1$ the condition is automatic.
+
+For a fixed pair of active variables, the fraction sharing any prime $p>Y$ is at most
+\[
+ \sum_{Y<p\leq 2\min(H_i,H_j)}
+     (1/p+1/H_i)(1/p+1/H_j).
+\]
+The cutoff follows since all variables are positive and less than twice their interval lengths. The sum of first terms is $O(1/Y)$; the cross terms are
+$O_F(T^{-\epsilon}\log T)$ by harmonic sum comparison; and the sum of the last terms is at most $2/\max(H_i,H_j)=O_F(T^{-\epsilon})$. Summing over pairs, then choosing $Y$ large and $T$ sufficiently large, gives a positive lower bound independent of the dyadic box for the fraction of assignments that are pairwise coprime.
+
+\paragraph{Injectivity.}
+For a pairwise coprime assignment of the active variables, each prime occurs in at most one variable. Its valuation vector across the output monomials is therefore the exponent of that prime times the nonzero fingerprint of that variable. Distinct zero-one fingerprints identify the variable uniquely and any nonzero component identifies the exponent. Prime factorization thus recovers all variables from the output tuple. This injectivity holds even across different dyadic boxes; inactive variables are fixed at $1$.
+
+The disjoint boxes each contain at least $c_F T^e$ pairwise coprime choices, and there are at least $c_F(1+L)^d$ boxes. This proves the matching lower bound for the branch.
+
+\section{Aggregation and scope}
+Every integer assignment belongs to a zero-variable branch. The tuple count is bounded above by the sum of branch tuple counts and below by their maximum, even when different branch descriptions produce identical outputs. Finitely many branches imply that the lexicographically largest pair dominates. This proves the theorem. The count of distinct represented integers is no larger than the tuple count, so $e_F<1$ implies density zero; no converse or universality implication for $e_F\geq1$ is claimed.
+
+For comparison, the nested chain with $k$ monomials has positive branches consisting of initial segments of lengths $1\leq t\leq k$. For such a branch the largest support contains all $t$ variables, the optimum is $1/2$, and its optimal face has dimension $t-1$. All fingerprints are distinct. Therefore its total tuple count has exact order $\sqrt T(\log T)^{k-1}$.
+
+\paragraph{Prior methods and verification.}
+The source's density-exponent heuristic and incidence reduction are explicitly credited. Multiplicative polyhedral and toric height counting methods are classical \cite{BT,Bret}; the contribution here is the exact tuple order in the source's monomial-square setting, with branchwise fingerprint collapse and an elementary coprime-output injection. We do not claim the first polyhedral height asymptotic or an exact leading constant. Two independent internal mathematical reconstructions checked the proof and prior screening found no exact source-specific duplicate; this is provisional, not external peer review or formal Lean verification.
+
+\begin{thebibliography}{9}
+\bibitem{M} S. Maubach, \emph{Universality of monomial square forms}, arXiv:2611.03057v1 (2026), Section 2.3 and Lemma 2.2.
+\bibitem{BT} V. V. Batyrev and Y. Tschinkel, \emph{Counting points in multiplicative polyhedra and split toric varieties}, preprint (1991), and \emph{Height zeta functions of toric varieties}, arXiv:alg-geom/9606003 (1996).
+\bibitem{Bret} R. de la Bret\`eche, \emph{Estimation de sommes multiples de fonctions arithm\'etiques}, Compos. Math. 128 (2001), 261--298. DOI: 10.1023/A:1011803816545.
+\end{thebibliography}
+\end{document}
