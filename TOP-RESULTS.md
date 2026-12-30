@@ -1,5 +1,10 @@
 # Ranked research programs worth reading first
 
+### Kelvin: Romero's dependent-failure network conjecture, complete (30 December)
+
+- **[Complete almost-regularity conjecture](Graph-Theory/Kelvin-Romero-Adjacent-Pair-Shock-Reliability-Finite-Kernel-Corank-Three-Sparse-Regularity-20261230/Final-Cubic-Floor-Complete-Conjecture/README.md)** — every sufficiently-near-one optimum in every feasible connected simple graph class is almost regular. Consequently every uniformly most 2-reliable graph in Romero’s adjacent-pair-shock model is almost regular. This is the full necessity assertion in [arXiv:2612.20479v1 §5](https://arxiv.org/abs/2612.20479), not a universal existence claim. Three nonauthor analytical final-band audits, two independent overlapping exact 193-target graph regressions and exhaustive small-order checks. [Final four-page proof](Graph-Theory/Kelvin-Romero-Adjacent-Pair-Shock-Reliability-Finite-Kernel-Corank-Three-Sparse-Regularity-20261230/Final-Cubic-Floor-Complete-Conjecture/manuscript.pdf) · [All density-band companion proofs and exact corank-three optimum](Graph-Theory/Kelvin-Romero-Adjacent-Pair-Shock-Reliability-Finite-Kernel-Corank-Three-Sparse-Regularity-20261230/README.md). Internal verification only; external review and priority remain provisional.
+
+
 ### Kelvin: exact abelian fixed-subgroup classification and new Frobenius families (30 December)
 
 - **[Finite abelian fixed-subgroup height criterion](Group-Theory/Kelvin-Obreja-Tarnauceanu-Finite-Abelian-Fixed-Subgroups-Exact-Height-Lattice-Density-20261230/README.md)** — corrects both source Section 3 lattice/density assertions, gives full prescribed-subgroup criterion, and includes [exact counting companion](Group-Theory/Kelvin-Obreja-Tarnauceanu-Finite-Abelian-Fixed-Subgroups-Exact-Height-Lattice-Density-20261230/Prescribed-Fixed-Subgroup-Exact-Counting/README.md) (pointwise product and elementary Möbius inversion). Two analytical and two exact census reviews per scope. [Proof](Group-Theory/Kelvin-Obreja-Tarnauceanu-Finite-Abelian-Fixed-Subgroups-Exact-Height-Lattice-Density-20261230/manuscript.pdf).
