@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\E}{\mathbb E}
+\title{A uniform polynomial lower bound for expected vertex increments of random convex hulls}
+\author{Blake Stone\\ \small Independent research; AI-assisted mathematical development and verification}
+\date{30 December 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed dimension $d\geq 3$, we prove that the increment in the expected number of vertices of the convex hull of $n$ independent uniform points in an arbitrary convex body is at least $c_d n^{-1-2/(d+1)}$, where $c_d>0$ is independent of the body and the sample size. This improves the previously available exponential uniform lower bound. The proof combines the cap-centroid differential inequalities of Pafis and Tziotziou with a quantitative scalar gap and a cone-measure estimate based on an enclosing-ball cap. This is a partial answer to their question about the optimal asymptotic order of the increment, not a determination of that order.
+\end{abstract}
+
+\section{Statement and prior work}
+Let $K\subset\mathbb R^d$ be a compact convex body with nonempty interior, and let $P_n$ be the convex hull of $n$ independent uniform points in $K$. Write $f_i(P)$ for the number of $i$-dimensional faces of a polytope and
+\[
+D_n(K)=\E f_0(P_{n+1})-\E f_0(P_n).
+\]
+The monotonicity of the expected vertex count was posed by Vu \cite{Vu}. Devillers, Glisse, Goaoc, Moroz and Reitzner proved it in dimension two \cite{Devillers}; Aiger proved dimension three with an explicit positive lower bound \cite{Aiger}. An independent all-dimensional proof appeared in the repository author's earlier note \cite{Stone}. Pafis and Tziotziou \cite[Theorem 1.1]{PT} independently established the strict all-dimensional estimate
+\[
+D_n(K)>L_{n,d}:=2^{2-n}\sum_{j=0}^{d-2}\binom{n-2}{j}
+\quad(d\ge3,\ n\ge d+1).
+\]
+Their Section 8.1 asks for the optimal asymptotic order, for fixed $d$, of the infimum of $D_n(K)$ over all convex bodies. Our contribution is a polynomial improvement of this estimate, using their established differential and integral identities. We do not claim a new monotonicity theorem.
+
+\begin{theorem}\label{thm:main}
+For every integer $d\geq3$ there is an explicit constant $c_d>0$ such that for every compact convex body $K\subset\mathbb R^d$ with nonempty interior and every $n\geq d+1$,
+\[
+D_n(K)\geq c_d n^{-\alpha_d},
+\qquad \alpha_d=1+\frac2{d+1}.
+\]
+In dimension three the corresponding expected edge and facet increments are at least $3c_3n^{-3/2}$ and $2c_3n^{-3/2}$, respectively.
+\end{theorem}
+
+\section{A quantitative cap-centroid deficit}
+All quantities in Theorem~\ref{thm:main} are affine invariant. First normalize the centroid of $K$ to zero and $\Vol(K)=1$. For $0<s<1$ and a unit vector $u$, let $t(u,s)$ be the cut level of the upper cap of volume $s$ and let $b(u,s)$ be its centroid. Denote the convex hull of these centroids by $B_s$, its support function by $h_s$, and its volume by $v(s)$. Write
+\[
+Q(s)=v(s)-sv'(s).
+\]
+As established in \cite[Lemma 2.1 and Proposition 2.2]{PT}, $B_s$ is inside the interior of $K$, contains the origin in its interior, and its boundary is parametrized by $b(u,s)$ with unique outer unit normal $u$. On a ray with unit direction $\xi$, put
+\[
+x=\frac{\rho_{B_s}(\xi)}{\rho_K(\xi)},\quad
+\delta=1-x,\quad \lambda=1/x,\quad
+\eta=\frac{h-t}{\lambda h},
+\]
+where $\rho$ denotes the radial function, $u$ is the normal at $\rho_{B_s}(\xi)\xi$, $h=h_s(u)>0$ and $t=t(u,s)<h$. Thus $0<x<1$ and $\eta>0$. If $\omega_K$ denotes the probability cone measure
+\[
+d\omega_K(\xi)=\frac{\rho_K(\xi)^d}{d\Vol(K)}\,d\sigma(\xi)
+\]
+on the unit sphere, the identity \cite[Eq.~(2.6)]{PT} becomes
+\begin{equation}\label{eq:deficit}
+1-Q(s)=\int_{S^{d-1}}(1-x^d-d\eta x^{d-1})\,d\omega_K.
+\end{equation}
+
+For completeness, the following is the exact previously established scalar inequality used in our quantitative argument. At the point $\lambda b(u,s)\in\partial K$, choose a supporting normal $\nu$ and let
+\[
+U(y)=1-\frac{u\cdot y}{\lambda h},\qquad
+V(y)=1-\frac{\nu\cdot y}{h_K(\nu)}.
+\]
+Both affine functions have mean $1$ on $K$ and mean $\delta$ on the cap $U\leq\tau=1-t/(\lambda h)$; $V\ge0$ and $\eta=\tau-\delta$. By \cite[Proposition 6.1]{PT}, with
+\[
+q=(1-s)^{1/d},\qquad \gamma=\delta+\frac{x}{1-s},
+\]
+one has
+\[
+\frac{\gamma}{\delta}-\frac{\gamma-\tau}{\eta}
+<d+1-\frac{d(d-1)}{d+2}q.
+\]
+Rearranging gives
+\begin{equation}\label{eq:scalar}
+x\left(\frac1\delta-\frac1\eta\right)
+<R_d(q):=(d-1)\left(1-\frac{d}{d+2}q\right)q^d.
+\end{equation}
+This inequality also appears in the earlier all-dimensional proof \cite{Stone}; it is not a new estimate here. We will extract from it a quantitative, rather than qualitative, gap.
+
+Set
+\[
+r_0=\frac{d-2}{4d(d+2)},\qquad s_0=r_0^d,\qquad
+g_d=\frac{(d-1)(d-2)}{4(d+2)}.
+\]
+\begin{lemma}\label{lem:pointwise}
+For every $0<s\le s_0$ and every ray as above,
+\[
+1-x^d-d\eta x^{d-1}\ge \frac{d g_d}{4}\,\delta^2.
+\]
+\end{lemma}
+\begin{proof}
+Put $r=s^{1/d}$. For any support point $z$ of $K$ in direction $u$, the homothetic copy $(1-r)z+rK$ lies in $K$, has volume $s$ and centroid $(1-r)z$. Among sets of volume $s$, the upper cap maximizes the mean of $u\cdot y$. Thus $h_s(u)\ge(1-r)h_K(u)$ for every $u$, so $B_s\supset(1-r)K$. In particular $\delta\le r$.
+
+Define
+\[
+A=\frac{1-x^d}{d x^{d-1}},\qquad
+\psi=x\left(\frac1\delta-\frac1A\right).
+\]
+As in the elementary arithmetic--geometric mean step in \cite[Lemma 7.1]{PT},
+\[
+\psi=\frac{\sum_{j=1}^{d-1}x^j-(d-1)x^d}{1-x^d}
+\ge(d-1)\frac{x^{d/2}}{1+x^{d/2}}.
+\]
+Only this unconditional inequality is used. Since $x\ge1-r$ and $r\le r_0$, Bernoulli's inequality gives $x^{d/2}\ge1-dr/2$ and $x^{d-1}\ge3/4$. Therefore
+\[
+\psi\ge(d-1)(1/2-dr/4).
+\]
+Also $q\ge1-s$ and $q^d\le1$, whence
+\[
+R_d(q)\le(d-1)\frac{2+ds}{d+2}.
+\]
+Using $s\le r$ and $1/4+1/(d+2)\le1/2$, we obtain
+\[
+\psi-R_d(q)\ge
+(d-1)\left(\frac{d-2}{2(d+2)}-\frac{dr}{2}\right)\ge g_d.
+\]
+Subtracting \eqref{eq:scalar} from this comparison shows
+\[
+x\left(\frac1\eta-\frac1A\right)>g_d,\qquad
+A-\eta>\frac{g_d A^2}{x+g_d A}.
+\]
+Since $\delta\le A\le 2\delta$, $g_d\le d/4$ and $x+g_d A<2$, we find $A-\eta\ge(g_d/2)\delta^2$. The asserted estimate follows from
+\[
+1-x^d-d\eta x^{d-1}=d x^{d-1}(A-\eta)
+\]
+and $x^{d-1}\ge1/2$.
+\end{proof}
+
+\section{A cone-measure estimate from an outer cap}
+Let $\kappa_j$ denote the volume of the Euclidean unit ball in $\mathbb R^j$. Set
+\[
+a_d=\frac1{2(d+1)},\qquad
+M_d=\frac{\kappa_{d-1}}{\kappa_d}\,2^{(d-1)/2}(2d)^d.
+\]
+\begin{lemma}\label{lem:cone}
+For each $0<s<1$ there is an affine position of $K$ with centroid zero in which
+\[
+\int_{S^{d-1}}\delta^2\,d\omega_K
+\ge \frac{a_d^{d+1}}d M_d^{-2/(d+1)}s^{1+2/(d+1)}.
+\]
+\end{lemma}
+\begin{proof}
+Use John's ellipsoid theorem \cite{John} to place $K_0$ between the unit ball and its $d$-dilate, and then translate its centroid to zero. The resulting $K$ satisfies $\Vol(K)\ge\kappa_d$ and $K\subset 2d B^d$. It is not necessary to normalize the volume in this step; all cap masses are relative to $\Vol(K)$, and the formula for $\omega_K$ is invariant under scalar dilation.
+
+Take an outermost point $z\in K$, let $R=\|z\|=\max_{y\in K}\|y\|$, and let $u=z/R$. Then $h_K(u)=R$ and $K\subset R B^d$. Let $C$ be the cap of relative mass $s$ in direction $u$, with depth $H=R-t(u,s)>0$. The enclosing ball gives
+\[
+s\Vol(K)=\Vol(C)\le \kappa_{d-1}(2RH)^{(d-1)/2}H.
+\]
+Indeed every slice of this cap has perpendicular radius at most $\sqrt{2RH}$. Since $R\le2d$, it follows that
+\begin{equation}\label{eq:height}
+H/R\ge M_d^{-2/(d+1)}s^{2/(d+1)}.
+\end{equation}
+
+For $y\in C$ let the depth be $D(y)=R-u\cdot y$. Choose a point $p$ in the bottom plane $D(p)=H$. For $0\le b\le1$ the map $y\mapsto bp+(1-b)y$ sends $C$ into $C\cap\{D\ge bH\}$ and scales volume by $(1-b)^d$. Integrating the resulting lower tail bound for uniform points in $C$ yields
+\[
+R-h_s(u)=\E[D\mid C]\ge H\int_0^1(1-b)^d\,db=\frac{H}{d+1}.
+\]
+Let $C'=K\cap\{D\le a_dH\}$ be the shallower cap. The map $y\mapsto(1-a_d)z+a_dy$ sends $C$ into $C'$; hence $\Vol(C')\ge a_d^d s\Vol(K)$. Its defining plane has positive level $R-a_dH>R/2$, whereas $h_s(u)\le R-2a_dH$. Here positivity follows from $h_s(u)>0$ and the preceding mean-depth inequality.
+
+Let $E$ be the directions whose radial endpoint in $K$ belongs to $C'$. For $\xi\in E$, the $u$-coordinate of its endpoint in $B_s$ is at most $R-2a_dH$ and that of its endpoint in $K$ is at least $R-a_dH$. Thus
+\[
+\delta(\xi)\ge \frac{a_dH}{R-a_dH}\ge\frac{a_dH}{R}.
+\]
+Every point in $C'$ is outside $B_s$ and lies on a ray in $E$. Polar integration and $1-(1-\delta)^d\le d\delta$ give
+\[
+a_d^d s\le \frac{\Vol(C')}{\Vol(K)}
+\le\int_E [1-(1-\delta)^d]\,d\omega_K
+\le d\int_E\delta\,d\omega_K.
+\]
+Multiplying the last bound by $a_dH/R$ and using \eqref{eq:height} proves the lemma.
+\end{proof}
+
+The cap-centroid volumes transform by the determinant of any invertible affine map, so $Q(s)/\Vol(K)$ is affine invariant. After the position in Lemma~\ref{lem:cone}, scale to unit volume to apply Lemma~\ref{lem:pointwise} and \eqref{eq:deficit}. Their combination yields the uniform quantitative bound, in any affine position,
+\begin{equation}\label{eq:Qbound}
+1-\frac{Q(s)}{\Vol(K)}\ge B_d s^{\alpha_d}
+\quad(0<s\le s_0),\qquad
+B_d=\frac{g_d a_d^{d+1}}4 M_d^{-2/(d+1)}.
+\end{equation}
+Here $Q(s)$ for arbitrary volume denotes the same expression using caps of relative mass $s$.
+
+\section{Conversion to expected vertex increments}
+Normalize $\Vol(K)=1$. We invoke the positive kernel identity \cite[Proposition 4.1, Eq.~(4.2)]{PT}, equivalent to the kernel argument in \cite{Stone}:
+\begin{align}
+D_n(K)&=L_{n,d}+2^{1-n}\binom{n-1}{d}\bigl[1-Q(1/2)\bigr]\notag\\
+&\quad+C_{n,d}\int_0^{1/2}k_{n,d}(s)[1-Q(s)]\,ds,\label{eq:kernel}\\
+C_{n,d}&=(d+1)\binom{n}{d+1},\notag
+\end{align}
+and
+\[
+k_{n,d}(s)=s^d(1-s)^{n-d-1}+s^{n-1}
+-\frac{n-d-1}{n}s^{n-2}.
+\]
+The source proves $k_{n,d}(s)>0$ and $Q(s)<1$ throughout $0<s\le1/2$. The use of this global strict sign is essential to drop the part of the integral outside the following window.
+
+Put
+\[
+N_d=\max\{2(d+1),\,\lceil 1/s_0\rceil,\,4\}.
+\]
+For $n\ge N_d$ and $s\in[1/(2n),1/n]$, the magnitude of the negative term of $k_{n,d}$ relative to its first term is at most
+\[
+\frac{(s/(1-s))^{n-d-2}}{1-s}
+\le\frac{n}{(n-1)^2}\le\frac12.
+\]
+Consequently
+\[
+k_{n,d}(s)\ge\tfrac12 s^d(1-s)^n\ge s^d/8,
+\]
+using $(1-1/n)^n\ge1/4$ for $n\ge2$. Also $C_{n,d}\ge(n/2)^{d+1}/d!$. Retain just this interval in \eqref{eq:kernel}, use \eqref{eq:Qbound} and bound $s^{d+\alpha_d}$ below by $(2n)^{-d-\alpha_d}$. The resulting estimate is
+\[
+D_n(K)\ge
+\frac{B_d}{8\,d!\,2^{\,2d+\alpha_d+2}}\ n^{-\alpha_d}.
+\]
+For the finitely many $d+1\le n<N_d$, the strict bound $D_n(K)>L_{n,d}$ suffices. In particular the theorem holds with
+\[
+c_d=\min\left\{\frac{B_d}{8\,d!\,2^{2d+\alpha_d+2}},
+\ \min_{d+1\le m<N_d} m^{\alpha_d} L_{m,d}\right\}>0.
+\]
+In dimension three the hull is almost surely simplicial for $n\ge4$, and Euler's formula gives $f_1=3f_0-6$ and $f_2=2f_0-4$, proving the two stated consequences.
+
+\section{Scope}
+The exponent in Theorem~\ref{thm:main} is not claimed optimal, and the exact infimum over sampling bodies is not determined. The theorem treats uniform samples from arbitrary full-dimensional compact convex bodies, including nonsmooth bodies. It neither resolves general expected facet monotonicity in dimensions four and above nor extends to all log-concave sampling measures. The proof relies on the established scalar comparison and kernel identity of Pafis--Tziotziou and the earlier repository proof; its distinct contribution is the quantitative small-cap deficit \eqref{eq:Qbound} and resulting polynomial increment bound. Priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Vu} V. H. Vu, Sharp concentration of random polytopes, \emph{Geom. Funct. Anal.} 15 (2005), 1284--1318, \href{https://doi.org/10.1007/s00039-005-0541-8}{doi:10.1007/s00039-005-0541-8}.
+\bibitem{Devillers} O. Devillers, M. Glisse, X. Goaoc, G. Moroz and M. Reitzner, The monotonicity of $f$-vectors of random polytopes, \emph{Electron. Commun. Probab.} 18 (2013), no. 23, 1--8, \href{https://doi.org/10.1214/ECP.v18-2469}{doi:10.1214/ECP.v18-2469}.
+\bibitem{Aiger} D. Aiger, Monotonicity of expected face numbers of random polytopes in $\mathbb R^3$, \href{https://arxiv.org/abs/2612.05819}{arXiv:2612.05819v1}, 2026.
+\bibitem{Stone} B. Stone, Expected vertex count of uniform random convex hulls strictly increases in every dimension, independent research note, 27 Dec. 2026, \href{https://github.com/blakestone-x/math/tree/main/Geometry/Vu-Random-Convex-Polytopes-AllDimensions-Expected-Vertex-Monotonicity-20261227}{repository manuscript}.
+\bibitem{PT} M. Pafis and N. Tziotziou, Monotonicity of the expected number of vertices of random polytopes in arbitrary dimension, \href{https://arxiv.org/abs/2612.45548}{arXiv:2612.45548v1}, 28 Dec. 2026.
+\bibitem{John} F. John, Extremum problems with inequalities as subsidiary conditions, in \emph{Studies and Essays Presented to R. Courant on his 60th Birthday}, Interscience, 1948, pp. 187--204.
+\end{thebibliography}
+\end{document}

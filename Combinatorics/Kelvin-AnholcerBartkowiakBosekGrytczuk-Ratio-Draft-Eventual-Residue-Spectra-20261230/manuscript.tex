@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\title{Exact eventual length spectra of ratio-bounded universal picking drafts}
+\author{Kelvin research lane}
+\date{30 December 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\renewcommand{\labelitemii}{$\circ$}
+\begin{document}
+\maketitle
+\begin{abstract}
+A recent count-vector characterization of universal envy-free sequential drafts reduces existence of arbitrarily long ratio-bounded drafts to graph circular colorability. We determine the full eventual length spectrum. On a connected graph its eventual period divides the greatest common divisor of the number of agents and the circular palette size; admissible residues are exactly the sums of circular colorings modulo that divisor. The proof uses integer lifts and a unit-coordinate descent for difference constraints. We obtain an explicit threshold, an endpoint parity obstruction, and an effective finite-plus-arithmetic description for arbitrary disconnected graphs.
+\end{abstract}
+
+\section{Problem and precise scope}
+Let $G$ be a finite simple graph on $n\ge1$ agents, let $h\ge1$ be an integer deletion budget, and let $R\ge1$ bound the ratio of positive additive singleton values. Set
+\[
+D=\max(0,\lceil R-1-h\rceil).
+\]
+Anholcer, Bartkowiak, Bosek and Grytczuk \cite[Theorem 7.1]{ABBG} establish that a nonnegative integer count vector $b$ comes from a ratio-universal $\mathrm{EF}h\mathrm X$ sincere-picking draft precisely when, for every edge $uv$, the quantities $x=\min(b_u,b_v)$ and $y=\max(b_u,b_v)$ satisfy
+\begin{equation}\label{eq:criterion}
+0\le y-x\le h,\qquad x\le h\quad\text{or}\quad y-x\ge D .
+\end{equation}
+Their construction orders the agents of each round by increasing final counts. We use their published characterization without changing the model. Write $\mathcal L(G)$ for the possible lengths, equivalently sums of feasible count vectors. The source's Corollary 7.2 identifies unboundedness with circular colorability of a component. Our contribution is the arithmetic refinement: all sufficiently large feasible lengths, rather than existence of arbitrarily large ones. No claim is made regarding their unrelated Section 9 questions.
+
+For $1\le D\le h$, put $P=h+D$. A circular coloring is a map $c:V(G)\to\{0,\ldots,P-1\}$ with $D\le|c_u-c_v|\le h$ on each edge; this is the source's $(P,D)$ convention.
+
+\begin{theorem}\label{thm:main}
+Suppose $G$ is connected of order $n$, diameter $d$, and $1\le D\le h$. Set $g=\gcd(n,P)$ and
+\[
+C_G=\left\{\sum_{v\in V(G)} c_v\bmod g:\ c\text{ is a }(P,D)\text{-circular coloring}\right\}.
+\]
+Then for every integer $L\ge n(h+1+hd)$,
+\[
+L\in\mathcal L(G)\quad\Longleftrightarrow\quad L\bmod g\in C_G.
+\]
+In particular $g$ is an eventual period, not necessarily the least one. If $g=1$ and $C_G\ne\varnothing$, the spectrum is cofinite.
+\end{theorem}
+
+\section{The lift lemma}
+Call $a:V(G)\to\mathbb Z$ a height assignment when $D\le|a_u-a_v|\le h$ on edges. Modulo $P$ it gives a circular coloring, since each allowed positive gap $\delta$ and its complement $P-\delta$ both lie in $[D,h]$.
+
+\begin{lemma}\label{lem:lift}
+For fixed circular coloring $c$ on connected $G$, the sums of its height lifts modulo $n$ are precisely the residues congruent to $\sum_v c_v$ modulo $g$.
+\end{lemma}
+\begin{proof}
+Write $a_v=c_v+Pk_v$ with $k_v\in\mathbb Z$. For an edge with $c_u<c_v$, its color difference $\Delta=c_v-c_u$ lies in $[D,h]$. The lifted difference $\Delta+P(k_v-k_u)$ has absolute value in $[D,h]$ precisely when $k_v-k_u\in\{0,-1\}$; other integers lie beyond both allowed intervals. Thus introduce directed arcs $u\to v$ of weight $0$ and $v\to u$ of weight $1$, imposing $k_j\le k_i+w(i,j)$ for each arc.
+
+Fix a root $r$ with $k_r=0$, and write $\ell(i,j)$ for weighted shortest-path distance. All distances exist by connectedness. Every feasible $k$ obeys
+\[
+k^-_v=-\ell(v,r)\le k_v\le \ell(r,v)=k^+_v .
+\]
+Both extremes are feasible by the triangle inequalities. Zero-weight arcs strictly increase the color, so no directed zero-weight cycle exists. Hence $\ell(r,v)+\ell(v,r)\ge1$ for every $v\ne r$. It follows that $\sum_v(k^+_v-k^-_v)\ge n-1$.
+
+We show that all integer intermediate sums occur. Start at $k^+$, with $k\ne k^-$. A vertex with $k_i>k^-_i$ has slack relative to the lower vector. If its outgoing arc $i\to j$ is tight, then
+\[
+k_j=k_i+w(i,j)>k^-_i+w(i,j)\ge k^-_j.
+\]
+Thus slack propagates on outgoing tight arcs. The tight-arc graph is acyclic: a directed tight cycle would telescope to a zero total weight, contradicting the color increase on every zero-weight arc. Follow tight arcs from any slack vertex to a slack sink. The sink is not the root, and decreasing its coordinate by one preserves each incoming inequality and each outgoing inequality (the latter had integral slack at least one). This operation also preserves the lower bound. Repeat until $k^-$, traversing all integer sums between the extremes.
+
+Consequently $\sum_v a_v$ covers $\sum_v c_v+Ps$ for a consecutive interval of integers $s$ containing at least $n$ terms. The order of $P$ in $\mathbb Z/n\mathbb Z$ is $n/g$; the interval therefore covers the full coset claimed. Conversely every lift sum is congruent to $\sum c_v$ modulo $g$, and the root gauge only removes translations by a multiple of $P$, which change the sum by a multiple of $n$.
+\end{proof}
+
+\section{Proof of the eventual criterion}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If a count vector satisfying \eqref{eq:criterion} has some entry at most $h$, all entries are at most $h+hd$ by path bounds. Its total is then at most $nh(1+d)$, smaller than the stated threshold. For larger lengths every count is above $h$, so \eqref{eq:criterion} becomes the height constraints. Reducing modulo $P$ gives the necessary residue.
+
+Conversely suppose $L\bmod g$ is a coloring residue. Lemma~\ref{lem:lift} gives a height assignment of total congruent to $L$ modulo $n$. Subtract its minimum to obtain $A$ with minimum zero, maximum at most $hd$ (again by path bounds) and sum $S\le nhd$, still congruent to $L$ modulo $n$. Then $t=(L-S)/n$ is integral and at least $h+1$. The vector $b_v=A_v+t$ satisfies \eqref{eq:criterion} and sums to $L$. The source count theorem provides the draft. This includes the one-vertex case.
+\end{proof}
+
+All lengths with every count above $h$ can also be described exactly: for each residue modulo $n$, take the smallest sum of a normalized height assignment with that residue, if any, and add $n(h+1)$. The resulting starting values generate progressions with period $n$. Count vectors with a low entry contribute a finite set bounded by $nh(1+d)$. This is an effective full spectrum description, even below the theorem's threshold.
+
+\begin{corollary}
+For $D=h$, a connected bipartite graph with parts $U,V$ has the eventual condition $L\equiv h|V|\pmod{\gcd(n,2h)}$. A connected nonbipartite graph has finite spectrum.
+\end{corollary}
+\begin{proof}
+When $P=2h$, the only allowed edge difference is $h$ modulo $P$. A coloring exists exactly when the graph is bipartite, and its colors alternate between $s$ and $s+h$ modulo $2h$. Its sum modulo $g$ is $h|V|$. Swapping parts does not change the residue since $h(|U|-|V|)=hn-2h|V|$. Apply Theorem~\ref{thm:main}.
+\end{proof}
+For example $h=1$ and $2<R\le3$ yield a genuine eventual parity obstruction on any connected bipartite graph of even order.
+
+\section{Disconnected graphs and remaining parameters}
+An isolated agent makes every length attainable, by giving that agent all turns. Otherwise let $G_i$ be the connected components, with orders $n_i$, diameters $d_i$, thresholds $T_i=n_i(h+1+hd_i)$, and $g_i=\gcd(n_i,P)$. Let $F_i$ be the exact feasible lengths below $T_i$, obtained by finite enumeration of \eqref{eq:criterion}, and for $\gamma\in C_{G_i}$ let $A_{i,\gamma}$ be the least integer at least $T_i$ congruent to $\gamma$ modulo $g_i$. The full spectrum for $1\le D\le h$ is the Minkowski sum of
+\[
+F_i\ \cup\ \bigcup_{\gamma\in C_{G_i}}\left(A_{i,\gamma}+g_i\N\right).
+\]
+Indeed the component count constraints are independent. Expand this sum into finitely many choices: each term is a base $B$ plus the monoid generated by the chosen positive periods. With no positive period the term is only $B$. Otherwise let $e$ be their gcd, and divide the periods by $e$ to obtain relatively prime generators with smallest $a$ and largest $b$. Every residue modulo $a$ is reachable by adding generators; a shortest path in the directed residue graph takes at most $a-1$ steps. Each residue therefore has a nonnegative representative sum at most $(a-1)b$, and every larger integer of that residue is obtained by adding copies of $a$. This establishes eventual membership exactly on $L\equiv B\pmod e$, beyond $B+e(a-1)b$. In particular the global threshold $1+n^2+\sum_i(T_i+g_i-1)$ suffices: periods are at most $n$, so $e(a-1)b\le n^2$. No minimality of conductor or threshold is claimed.
+
+If $D=0$, balanced count vectors give every length. If $D>h$ and there is no isolate, high-count vertices form an independent set, each with count at most $2h$ by its low neighbor. Thus the maximum attainable length is $h(n+\alpha(G))$. All smaller lengths are realized first by counts at most $h$, then by starting at $h$ on every vertex and adding up to $h$ to each vertex of a maximum independent set. This is a direct corollary of the source's count criterion, and the same interval is given by their Theorem 8.1(i) in the stronger unrestricted additive domain.
+
+\section{Verification and literature boundary}
+The included exact JavaScript diagnostic independently enumerates height assignments and circular colorings for every connected labeled simple graph of order at most five and all $h=1,2,3$, $1\le D\le h$. It tested $772$ graphs, $4632$ parameter instances, $538750$ integer lifts and $44286$ circular colorings; no discrepancy was found. The finite check supplements but does not establish the general theorem. Two independent internal analytic audits reproduced the residue theorem, disconnected extension and boundary cases. No Lean formalization or external review is claimed.
+
+The source's count criterion and unboundedness theorem are prior, as are standard difference constraints, circular colorings and numerical-semigroup arguments. Our contribution is the residue characterization obtained from the unit-coordinate descent across all intermediate lift sums. Targeted searches through 30 December 2026 for the recent source and equivalent formulations, including older literature and the preceding 90 days, did not identify the same refinement. Priority remains provisional and outside peer review.
+
+\begin{thebibliography}{9}
+\bibitem{ABBG} M. Anholcer, M. Bartkowiak, B. Bosek and J. Grytczuk, \emph{Beyond Borda. Universal Fairness in Sequential Drafts}, arXiv:2612.45489v1, December 2026. \url{https://arxiv.org/abs/2612.45489}.
+\end{thebibliography}
+\end{document}

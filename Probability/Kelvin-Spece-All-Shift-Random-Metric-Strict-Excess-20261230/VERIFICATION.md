@@ -1,0 +1,9 @@
+# Verification
+
+Two independent nonauthor internal analytic audits passed both the all-shift theorem and the two-sided near-straight law. Each reconstructed the transverse-variation inequality and center-list entropy, mutual independence of separated slabs, Hoeffding union bound over deterministic lists, selected first/last-hit crossing arcs, bad-slab and leftover length estimates, arbitrary endpoint displacement, and the measurable exceptional event. Each verified the strict upper mean comparison by integrated weak transverse first variation (without differentiating the continuous field), Kingman's theorem at zero shift, the uniform large-shift limit, concavity and strict increase, and compactness of the direction space for fixed-shift uniformity.
+
+No numerical computation is required or claimed. The reviews are mathematical analyses, not journal/referee acceptance or formal verification.
+
+Final preflight December 30, 2026: arXiv:2612.45403 v1 remained the latest source. Repository main d1011cd13a388b0a6793be8470e34a7219e20e78, exact source ID, Spece/time constant and near-straight/random metric searches no matching canonical item; inspected recent changed files. Full historical internal overlap scan also found no match. Rolling-90-day and older primary source/title/semantic searches, plus available aiXiv, AIRR and Hexagon title searches, did not locate equivalent continuum all-shift theorem. Direct LeftToSolve ID/author issue and pull request searches found no matches. TrueTuring not confirmed. Prior sources explicitly credited: Spece's entropy and strict minimum-density inequality, lattice shift and geodesic-length duality of Krishnan–Rassoul-Agha–Seppäläinen, Jacquet's lattice directed comparison, LaGatta–Wehr continuum shape theorem. Priority is provisional.
+
+Compilation and PDF inspection are separate release checks.

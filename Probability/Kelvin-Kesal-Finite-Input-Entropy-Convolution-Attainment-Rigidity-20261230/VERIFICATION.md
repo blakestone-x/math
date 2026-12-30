@@ -1,0 +1,14 @@
+# Verification
+
+**Two independent nonauthor analytic reviews: PASS**, 30 December 2026. Both independently checked the entire two-input and finite-input theorem, including all positive-deficit hypotheses, zero-deficit boundary exceptions, and exact source dependencies. No numerical or machine formalization was necessary or performed for this theorem.
+
+Checked proof components:
+- Uniform integrability of the convolution entropy under bounded input deficits: two high parts have small mass, and Jensen bounds the entropy of their convolution. The proof never assumes entropy is continuous on the un-convolved (L^1) input ball.
+- Centered decreasing entropy sublevel compactness: Helly, Vitali, lower semicontinuity. Attainment, exact saturation by strict compression, and parameter continuity through dilation or mixing with Haar.
+- Strict preservation of centered majorization under convolution with a nonuniform centered decreasing density, from positive first Fourier coefficients.
+- Universal circle comparison and equality: direct use of the published Christ–Iliopoulou Theorems 1.1 and 1.2, all strict admissibility inequalities, rational output-set masses, layer-cake equality and Fubini, uniqueness of the character direction by Fourier support and nonzero first coefficient of a nontrivial arc, and closedness of the pullback (L^1) subspace.
+- Arbitrary finite number of inputs: every initial pair can be placed first; a strict rearrangement gap would survive each remaining nonuniform factor. Pairwise character identification agrees via one common typical level.
+
+Prior verification: the primary source [Kesal v1](https://arxiv.org/abs/2612.45513v1), §IV and §XI; published [Christ–Iliopoulou (2022)](https://doi.org/10.1353/ajm.2022.0032), Thms 1.1 and 1.2 (numbering differs from arXiv versions); [Nowicki–Eve](https://doi.org/10.5281/zenodo.24450650) full source, Thm 5.1, already equates relaxed and exact suprema, not attainment of the output maximum; [Gavalakis et al.](https://arxiv.org/abs/2608.22534v1) strict entropy growth prior. Adjacent [van Dijk public abstracts](https://hexagonmath.org/users/user_c3740d3f-07a3-4fc9-9445-9363dbb4ab6d) checked, but full text was unavailable for Hexagon 2612.10437v1 and the adjacent 2612.10458v1; exact priority therefore remains provisional. The source's explicit numerical optimizer problem is not fully solved.
+
+The rolling literature search and repository overlap check were refreshed 30 December 2026 at commit [70926bd1](https://github.com/blakestone-x/math/commit/70926bd1e2d035894ff3c81b98de4abfa51e7c41); exact source identifiers, older DOI and equivalent terms showed no matching canonical proof. Existing Christ–Iliopoulou references in planar carries concern a different problem. This is not a proof of exhaustive literature novelty.

@@ -488,3 +488,17 @@ Ten internally independently audited source packets, compiled editable proofs an
 
 
 Same-source companion to entry 221: [Grid-free Hsiang systems and all ordinary binary tensors of dimension ≥2](Combinatorics/Kelvin-FoxTkachev-Binary-Tensor-Gauge-Rigidity-Grid-Obstruction-20261230/Grid-Free-Classification/README.md). Full arbitrary-base classification; no extra source count, no repeated checker counts.
+
+230. [Strict additive-shift inequalities and mean limit for random metrics](Probability/Kelvin-Spece-All-Shift-Random-Metric-Strict-Excess-20261230/README.md). Finite-range bounded continuous density; exact strict shift excess, directionwise near-straight concentration; no KPZ or simultaneous uncountable a.s. claims.
+
+231. [Uniform polynomial expected vertex-increment lower bound](Geometry/Kelvin-PafisTziotziou-Uniform-Polynomial-Vertex-Increment-20261230/README.md). All d≥3 and convex bodies, n^(-1−2/(d+1)) uniform lower bound. Prior all-dimensional monotonicity credited, optimum unresolved.
+
+232. [Attainment and common-character rigidity for finite-input entropy convolution](Probability/Kelvin-Kesal-Finite-Input-Entropy-Convolution-Attainment-Rigidity-20261230/README.md). Connected metrizable compact abelian groups, finite input deficits; complete attained profile geometry and positive-deficit character rigidity, not explicit optimizer/numerical profile; van Dijk full-text priority caveat.
+
+233. [Sharp volume bounds and optimal outerplane conductances](Geometry/Kelvin-CriadoSantos-Alcoved-Zonotope-Optimal-Tree-Weights-20261230/README.md). Unique fixed-total tree determinant optimum, all tree metrics sharp gauge volume and exact equality classification; split representation prior.
+
+234. [Full counting laws and quantitative critical-bulk endpoint decoupling](Probability/Kelvin-Berezin-Critical-Bulk-Endpoint-Charge-Counting-Laws-20261230/README.md). Joint count differences of stationary lattice charges with quantitative TV decoupling, no closed charge PMF or soft-edge result.
+
+235. [Exact eventual length spectra of ratio-bounded universal picking drafts](Combinatorics/Kelvin-AnholcerBartkowiakBosekGrytczuk-Ratio-Draft-Eventual-Residue-Spectra-20261230/README.md). All connected/disconnected finite graph residue/conductor description; count criterion and D>h branch prior. No optimal conductor claim.
+
+Six independently audited source packets; compiled editable manuscripts and retained finite diagnostics where applicable. External review and priority remain provisional.

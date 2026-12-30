@@ -1,0 +1,8 @@
+# Verification
+
+- Source: arXiv:2612.45489v1 §7.2 Theorem 7.1 Eq. (7.4), §7.3 Corollary 7.2 and §8.1 Theorem 8.1(i). Count rule, parameter rounding and prior boundary interval confirmed directly.
+- Author exact run: 772 connected labeled graphs n=1,...,5; 4,632 (graph,h,D) cases; 538,750 integer lifts and 44,286 circular colorings; zero differences. Fixed root removes only global translations, which do not change relevant residue classes. See checker.js.
+- Independent nonauthor analytic audit A: PASS. Reconstructed directed shortest-distance extremes, slack propagation on tight arcs, acyclicity and one-coordinate descent; interval size, gcd congruences, threshold, disconnected conductor, D=h endpoint and isolated agents checked independently.
+- Independent nonauthor analytic audit B: PASS. Checked exact source count rule and source word construction, prior Theorem 8.1(i), reproduced all lift arithmetic, threshold, examples and numerical-semigroup conductor. Both reviews were analytic, not additional checker executions.
+- Prior-art check: 30 Dec 2026, targeted source DOI/arXiv ID, title, authors, problem formulation and circular-coloring/length-spectrum congruences against recent 90-day and older material; exact repository source-ID recheck on live main 70926bd1e2d035894ff3c81b98de4abfa51e7c41 found no source-ID match. Older positive Borda draft budget papers in the repository have distinct scope. No matching residue result found; no exhaustive priority or external-peer-review assertion.
+- No Lean/kernel compilation; no claim of optimal threshold, unrelated source Section 9 resolution, or anticipated external acceptance.
