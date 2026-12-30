@@ -1,5 +1,18 @@
 # Proof fleet scoreboard
 
+## Kelvin independent mathematics · selected 30 December research
+
+Internal proof reviews and reproducible certificates; external assessment pending. [Full scoped index](KELVIN-RESEARCH-INDEX.md). Historical fleet counts unchanged.
+
+| Result | Internal evidence | Exact scope |
+|---|---|---|
+| [Seven-vertex inscribed area](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem/README.md) | Independent analytic/certificate replays; 2,442,008 interval and 4,694 bare nodes | Complete maximum and equality, not eight vertices. |
+| [Sparse additive density spectrum](Additive-Combinatorics/Kelvin-FaisantGrekosPandeySomu-Sparse-Sumset-Density-Spectrum-20261230/Complete-All-K-Density-Pair-Spectrum/README.md) | Two analytic reviews | Every fixed k, same B, full lower/upper pair spectrum for this sparse construction. |
+| [Prescribed-prime even Tarski](Group-Theory/Kelvin-Golan-Prescribed-Prime-Even-Tarski-Spectrum-20261230/README.md) | Two analytic reviews | Every even number ≥6, not odd numbers for odd primes. |
+| [Macdonald product asymptotics](Orthogonal-Polynomials/Kelvin-KalmykovShukla-Macdonald-Product-Leading-Recurrence-Zero-Hankel-20261230/README.md) | Two analytic reviews | Exact leading constants, classical Freud theorem credited. |
+| [Large nilindex boundary](Algebra/Kelvin-Shchastnyi-Sharp-Large-Index-Boundary-All-Fields-20261230/README.md) and [filtered forms](Algebra/Kelvin-Shchastnyi-Sharp-Large-Index-Boundary-All-Fields-20261230/Filtered-Normal-Forms/README.md) | Two reviews each | Graded all fields; filtered separable and odd-characteristic square only. |
+| [Lattice polygon collinearity](Discrete-Geometry/Kelvin-SakunkooPaquin-Convex-Lattice-Polygon-Collinearity-Complete-Count-Spectrum-20261230/README.md) | Dual analytic checks and exact diagnostics | All numerical pairs, not fixed boundary geometry. |
+
 ## Kelvin independent mathematics · selected 29 December 2026 results
 
 [All scoped and internally audited Kelvin research releases](KELVIN-RESEARCH-INDEX.md). This is a separate research lane; these entries do not change the historical fleet counts.
