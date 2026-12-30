@@ -143,4 +143,7 @@
 
 | Analytic number theory | [Power-free and bounded divisor-filter Legendre sums](Number-Theory/Nosal-PowerFree-DivisibilityFilteredLegendreSums-UniversalLongMean-20261230/README.md): universal smooth long-range mean for all k-free restrictions and bounded divisor filters, with an exact squarefree critical sign distinction. |
 
+| Probability/statistics | [Full hitting-CDF process bootstrap](Probability/AthreyaFuh-StarChain-FullHittingCDFProcess-c0-NormalShiftCriterion-UnbiasedBootstrap-20261230/README.md): arbitrary heterogeneous fixed-cycle star chains, all integer thresholds jointly in c0, exact supremum shift criterion and unbiased corrected bootstrap. |
+| Discrete geometry | [Near-exact universal illumination diameter constant](Geometry/Fukshansky-IlluminationDistance-NearExactUniversalDiameterConstant-MeanWidthVariance-20261230/README.md): continuous lower (n+1)/2 and upper √((n+1)²+17)/2, with covering-radius rounding retaining sharp leading diameter coefficient. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

@@ -1,0 +1,5 @@
+# Verification
+
+Exact frozen 17116-byte full c0 process proof independently reconstructed by root and prior agents. Checked uniform-in-threshold variation of scaled derivatives, Taylor residual and composition correction, likelihood-ratio crossings, independent-bin maximal inequality and entropy chaining, Poissonization and deterministic-window de-Poisson comparison with uniform integrability, conditional finite-plus-tail CLT, uniform bias shifts and exact bounded-Lipschitz translation criterion. Two warning-free TeX passes and all eight pages visually inspected.
+
+The 30 December finite-threshold and 29 December supercritical obstruction manuscripts are explicitly credited. Classical Rao–Blackwell sufficient-statistic correction, Rademacher chaining and Poissonization are used as prior methods. Focused historical/current prior checks and exact own manuscript inspection found no matching full-process arbitrary-star fitted-bootstrap shift and correction theorem; the earlier finite-vector and supercritical results remain antecedents. No external peer review or arbitrary Markov chain claim.

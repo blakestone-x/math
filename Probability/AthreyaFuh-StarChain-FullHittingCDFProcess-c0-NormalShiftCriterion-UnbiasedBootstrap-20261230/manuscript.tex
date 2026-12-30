@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf1}
+\title{The full hitting-CDF process for a countable star chain:\protect\\ Gaussian translations and corrected fitted bootstrap}
+\author{}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the normal-translation criterion for the fitted-transition bootstrap on a countable star chain from finitely many hitting-time thresholds to the entire distribution function, with the supremum norm. Branch probabilities and geometric exit parameters are arbitrary and heterogeneous. The bootstrap succeeds if and only if the two explicit deterministic bias processes approach one another uniformly. A data-based unbiased correction restores functional bootstrap validity without a return-time second moment. The proof combines uniform bounded-variation estimates over all thresholds with a maximal inequality for independent bins and a Poissonization comparison.
+\end{abstract}
+
+\section{Model and functional result}
+Let the chain on $\{0,1,2,\ldots\}$ have transition probabilities
+\[
+ P(0,j)=p_j,\qquad P(j,0)=q_j,\qquad P(j,j)=1-q_j
+ \quad(j\ge1),
+\]
+where $p_j>0$, $\sum_jp_j=1$, and $q_j\in(0,1]$. Its successive complete return cycles from $0$ give iid observations $(I_i,G_i)$: $I_i$ has probabilities $(p_j)$, and conditionally on $I_i=j$, $G_i$ is geometric$(q_j)$ on $\{1,2,\ldots\}$. The return length is $1+G_i$. If positive recurrence is desired assume $\sum_jp_j/q_j<\infty$; the complete-cycle model itself does not need this assumption.
+
+The historical fitted-trajectory bootstrap question is due to Fuh and Athreya--Fuh, as discussed by Bouzebda and Trevezas \cite{bt}. Stone \cite{obstruction} established a supercritical obstruction even in a uniformly ergodic star, extending to arbitrary diverging simulation horizons. In \cite{finite} a normal translation and exact validity criterion were established for any fixed finite set of hitting thresholds for equal complete-cycle samples. Here we extend that result to every integer threshold simultaneously. We retain the complete-cycle restriction; no fixed-transition or adaptive-horizon result is asserted here.
+
+For $h\ge0$ an integer, put $g_h(u)=1-(1-u)^h$ (with $g_0=0$), $\tau_h=\sum_jp_jg_h(q_j)$. Given $m$ complete cycles, write $K_j$ for the count of branch $j$ and $S_j$ for the sum of its holding times. The fitted probabilities on occupied branches are $\widehat p_j=K_j/m$ and $\widehat q_j=K_j/S_j$. The fitted hitting CDF is
+\[
+ T_{m,h}=\frac1m\sum_{K_j>0} K_j g_h(\widehat q_j).
+\]
+Simulate $m$ complete cycles from this empirical matrix and refit, obtaining $T_{m,h}^*$. A star denotes a conditional quantity given the observations.
+
+For $k\ge1$, let $S_k(u)$ be a sum of $k$ iid geometric$(u)$ variables, and $\eta_k(u)=k/S_k(u)$. Define
+\begin{align*}
+\phi_{k,h}(u)&=k\bigl(\E g_h(\eta_k(u))-g_h(u)\bigr),\\
+B_{m,k,h}(u)&=\E_{J\sim\Bin(m,k/m)}\phi_{J,h}(u).
+\end{align*}
+The functions vanish for $k=0$. The deterministic shifts of \cite{finite} are
+\begin{align*}
+ d_{m,h}&=m^{-1/2}\sum_j\E\phi_{K_j,h}(q_j),\\
+ d^*_{m,h}&=m^{-1/2}\sum_j\E B_{m,K_j,h}(\eta_{K_j}(q_j)),
+\end{align*}
+where in each expectation $K_j\sim\Bin(m,p_j)$ and the holding sum is conditional on $K_j$.
+
+For the unbiased correction, define
+\[
+ U_{k,h}(s)=1-\frac{\binom{s-h-1}{k-1}}{\binom{s-1}{k-1}}
+ \quad(k\ge2),\qquad
+ U_{1,h}(s)=\ind_{\{s\le h\}},
+\]
+with the numerator zero if $s-k<h$. This is the conditional probability that the first geometric hold is at most $h$, given the sum $s$ of $k$ holds, using uniform positive integer compositions. As in \cite{finite}, it is unbiased for $g_h(u)$; the sufficient-statistic construction itself is classical. Write
+\[
+ C_{k,h}(s)=k\big(g_h(k/s)-U_{k,h}(s)\big),\qquad C_{0,h}=0.
+\]
+The observable shifts and unbiased CDF are
+\begin{align*}
+ \widehat d_{m,h}&=m^{-1/2}\sum_j C_{K_j,h}(S_j),\\
+ \widehat d_{m,h}^*&=m^{-1/2}\sum_{K_j>0} B_{m,K_j,h}(\widehat q_j),\\
+ T_{m,h}^u&=m^{-1}\sum_{K_j>0}K_j U_{K_j,h}(S_j).
+\end{align*}
+
+All centered CDF differences and shifts are sequences in $c_0$, the Banach space of sequences vanishing at infinity, with its supremum norm. This follows for the deterministic shifts from dominated convergence and the uniform per-bin bounds proved below. Denote bounded-Lipschitz distance of probability laws on $c_0$ by $d_{\mathrm{BL}}$.
+
+\begin{theorem}\label{main}
+There exists a centered Gaussian random sequence $Z$ in $c_0$ with covariance
+\begin{equation}\label{cov}
+ \Sigma_{h\ell}=\Cov_p(g_h(q_j),g_\ell(q_j))+
+ \sum_jp_jq_j^2(1-q_j)g'_h(q_j)g'_\ell(q_j).
+\end{equation}
+As $m\to\infty$,
+\[
+ \sqrt m(T_m-\tau)-d_m\Rightarrow Z
+ \quad\text{in }c_0,
+\]
+and, conditionally in probability,
+\[
+ \sqrt m(T_m^*-T_m)-d_m^*\Rightarrow Z
+ \quad\text{in }c_0.
+\]
+The observable corrections satisfy
+\[
+ \|\widehat d_m-d_m\|_\infty+
+ \|\widehat d_m^*-d_m^*\|_\infty\longrightarrow0
+ \quad\text{in probability}.
+\]
+The uncorrected bootstrap is valid in bounded-Lipschitz metric on $c_0$ if and only if $\|d_m-d_m^*\|_\infty\to0$. In all cases the translated bootstrap pivot
+$\sqrt m(T_m^*-T_m)+\widehat d_m-\widehat d_m^*$
+is valid in that metric for the original sampling process.
+
+The unbiased CDF satisfies $\sqrt m(T_m^u-\tau)\Rightarrow Z$ in $c_0$. The unbiased simulated refit satisfies $\sqrt m(T_m^{u,*}-T_m)\Rightarrow Z$ conditionally almost surely. Its center is the fitted target $T_m$, not the unbiased original CDF $T_m^u$.
+\end{theorem}
+
+The result treats arbitrarily small exit probabilities and does not require any second moment of the raw cycle duration.
+
+\section{Uniform variation estimates}
+For a sequence $f=(f(h))_{h\ge0}$, write
+\[
+ V(f)=\sum_{h\ge0}|f(h+1)-f(h)|,
+ \qquad V_H(f)=\sum_{h\ge H}|f(h+1)-f(h)|.
+\]
+All sequences in the variation estimates below start at zero.
+
+\subsection{Taylor residuals}
+For $0<x\le1$, $h\mapsto g_h(x)$ increases from zero to one. For $r=1,2,3$, the magnitude of $x^r g_h^{(r)}(x)$ equals
+\[
+ x^r(h)_r(1-x)^{h-r}\quad(h\ge r),
+\]
+and vanishes for $h<r$. Here $(h)_r=h(h-1)\cdots(h-r+1)$. This sequence is unimodal in $h$, since the successive ratio on its positive range decreases; the endpoint $x=1$ is immediate. Its maximum is at most $r!$, by the binomial probability formula. Its total variation is consequently at most $2r!$.
+
+For $k$ geometric$(u)$ holds let $S=S_k$, $v=uS/k\ge u$, and $Y_i=u G_i-1$. The normalized geometric variables have uniformly bounded fourth moments and variance $1-u$ as in \cite{finite}. Define the remainder sequence
+\[
+ R_k(h)=k\bigl(g_h(u/v)-g_h(u)+u g'_h(u)(v-1)\bigr).
+\]
+It gives the exact linearization
+\begin{equation}\label{linearbin}
+ k(g_h(k/S)-g_h(u))=-u g'_h(u)(uS-k)+R_k(h).
+\end{equation}
+
+The derivatives up to order three in $v$ of $g_h(u/v)$ have uniformly bounded variation as sequences in $h$ when $v\ge1/2$ and $v\ge u$. Indeed the chain rule expresses the derivative of order $r$ as $v^{-r}$ times a fixed linear combination of the scaled derivatives above, evaluated at $x=u/v$. Hence Taylor's formula in $v$, for $v\ge1/2$, gives $V(R_k)\le Ck(v-1)^2$. For $v<1/2$ the direct triangle inequality gives $V(R_k)\le Ck$, also bounded by $C'k(v-1)^2$. Thus
+\begin{equation}\label{resbound}
+ V(R_k)\le C\frac{(\sum_i Y_i)^2}{k},\qquad
+ \sup_{k,u}\E V(R_k)^2<\infty.
+\end{equation}
+Since $\E R_k(h)=\phi_{k,h}(u)$, the sequences $\phi_{k,\cdot}(u)$ have uniformly bounded variation.
+
+A Taylor expansion to second order gives, uniformly over $u,h$,
+\begin{equation}\label{meanbound}
+ \phi_{k,h}(u)=\beta_h(u)+O(k^{-1/2}),
+ \quad
+ \beta_h(u)=(1-u)\left(u g'_h(u)+\tfrac12 u^2g''_h(u)\right).
+\end{equation}
+For $v\ge1/2$ the third derivative is uniformly bounded, so the expected remainder is at most $Ck\E|v-1|^3=O(k^{-1/2})$ by the normalized fourth moment. For $v<1/2$ the direct quadratic bound for the remainder minus its quadratic term is also bounded by $Ck|v-1|^3$ since $|v-1|>1/2$. The quadratic term has expectation as stated because $k\E(v-1)^2=1-u$. This proves \eqref{meanbound}. In particular successive count increments vanish uniformly in $u,h$. The sequence $\beta(u)$ is continuous as a $c_0$-valued function at each $u>0$: fixed coordinates are continuous and the tails are uniformly bounded by polynomials in $h$ times a geometric factor on any parameter neighborhood bounded away from zero.
+
+The $B_{m,k,\cdot}(u)$ sequences also have uniformly bounded variation and satisfy
+\[
+ \sup_{u,h}|B_{m,k,h}(u)-\beta_h(u)|\le Ck^{-1/2}
+ \qquad(1\le k\le m).
+\]
+Indeed, split the binomial count at $k/2$, using probability bound $4/k$ for its lower part. For use in Poissonization, extend the definition for $k>m$ by using $\Bin(m,\min(k/m,1))$; the same estimates hold with $k$ replaced by $\min(k,m)$.
+
+\subsection{Uniform variation of the unbiased correction}
+We prove the additional bound
+\begin{equation}\label{corrbound}
+ \sup_{s\ge k\ge1} V(C_{k,\cdot}(s))<\infty.
+\end{equation}
+For $k=1$ this follows from the difference of two distribution functions. For $s=k$ the correction is zero. Otherwise let $k\ge2$, $s>k$, $a=(s-k)/s$, and write $P_h$ for the conditional-composition survival probability $1-U_{k,h}(s)$. Then $C_{k,h}(s)=k(P_h-a^h)$. On the support of the survival product its factors are
+\[
+ f_i=\frac{s-k-i}{s-1-i},\qquad i=0,\ldots,h-1.
+\]
+Set $a_+=1-(k-1)/s$. Since every positive factor is at most $a_+$ and the survival is zero beyond its support, the positive difference satisfies
+\[
+ k(P_h-a^h)_+\le k(a_+^h-a^h)
+ \le (kh/s)a_+^{h-1}\le C.
+\]
+The last bound follows for $h\ge2$ from
+$a_+^{h-1}\le e^{-kh/(4s)}$, and for $h=1$ directly.
+
+For the negative difference, when $h>s/2$ one has
+$k(a^h-P_h)_+\le k e^{-k/2}\le C$. For $h\le s/2$, use the product of nonnegative clipped factors $f_i=(s-k-i)_+/(s-1-i)$. Each denominator is at least $s/2$. If the numerator is nonnegative, elementary subtraction gives
+$(a-f_i)_+\le2ik/s^2$. If the numerator is negative then $i>s-k$ and $k>s/2$, so $a<i/s\le2ik/s^2$, the same bound. Product telescoping, retaining only positive contributions to $a^h-P_h$, gives
+\[
+ k(a^h-P_h)_+\le (kh/s)^2 a_+^{h-1}\le C.
+\]
+Here $h=1$ has zero negative part and for $h\ge2$ use the same exponential bound. This proves a uniform supremum bound on the correction.
+
+Its discrete increments are $k$ times the difference of the geometric and composition marginal probability mass functions. On its positive support the latter is
+\[
+ \frac{\binom{s-t-1}{k-2}}{\binom{s-1}{k-1}},
+ \qquad 1\le t\le s-k+1.
+\]
+Relative to the geometric mass $(k/s)a^{t-1}$, the successive likelihood-ratio quotient is
+\[
+ \frac1a\frac{s-t-k+1}{s-t-1}.
+\]
+It decreases in $t$ for $k>2$; for $k=2$ it is constant before support ends. The likelihood ratio is thus unimodal, with zeros after the support. The sign of the mass difference changes at most twice. The variation of its cumulative difference is at most six times its supremum norm. With the uniform supremum bound, this proves \eqref{corrbound}. Finally,
+$\E C_{k,h}(S_k(u))=\phi_{k,h}(u)$ by the sufficient-statistic unbiased estimator.
+
+\section{A maximal inequality}
+\begin{lemma}\label{max}
+If $F_1,\ldots,F_n$ are independent random sequences, $F_j(0)=0$, and $\E V(F_j)^2<\infty$, then
+\[
+ \E\left\|\sum_j(F_j-\E F_j)\right\|_\infty
+ \le C\left(\sum_j\E V(F_j)^2\right)^{1/2}.
+\]
+If the sequences tend to zero at infinity, the same inequality holds for the supremum over $h\ge H$ with $V_H$ in place of $V$.
+\end{lemma}
+\begin{proof}
+Independent-copy symmetrization reduces the estimate to a Rademacher sum of deterministic sequences $f_j$ with $v_j=V(f_j)$ and $A^2=\sum_jv_j^2$. If $A=0$ there is nothing to prove. Its increment metric satisfies, for $h<h'$,
+\[
+ d(h,h')^2=\sum_j|f_j(h)-f_j(h')|^2
+ \le M(h')-M(h),
+ \quad M(h)=\sum_jv_j\sum_{r<h}|f_j(r+1)-f_j(r)|.
+\]
+The cumulative mass $M(h)$ lies in $[0,A^2]$, so a metric cover of radius $\epsilon A$ has at most $1+\lceil\epsilon^{-2}\rceil$ representatives by grouping the values of $M$ into intervals of length $\epsilon^2 A^2$.
+
+Rademacher increments are subgaussian under $d$. For clarity, dyadic chaining uses covers with radii $2^{-l}A$ and a nearest cover representative at every scale. Successive representative pairs have distance at most $3\cdot 2^{-l+1}A$, and there are $O(2^{4l})$ pairs. The exponential moment bound for Rademacher sums and the union bound give expectation of the maximum absolute increment at most $C A2^{-l}\sqrt{l+1}$. Summing over scales proves the bound $C A$, starting at $h=0$. One can first restrict to finite sets of indices, then pass to the full supremum by monotone convergence. After symmetrization, the variations of the independent-copy differences are at most the sums of the two variations; Jensen's inequality yields the asserted bound. For the tail estimate start at $H$, and use $|f_j(H)|\le V_H(f_j)$ because the sequence tends to zero. The same covering proof with tail variation gives the result.
+\end{proof}
+The lemma also holds for countably many summands if the sum of expected variations is finite, by passing to finite partial sums in mean supremum norm. We will only need this extension for Poissonized bins with finitely many occupied bins almost surely and finite expected occupied count.
+
+\section{Uniformly negligible centered remainders}
+Let $O_m$ be the original occupied count. As in \cite{finite}, $O_m/m\to0$ almost surely and in mean by a strong law on every finite head of branch labels followed by exhaustion. Given the original labels, the branch remainders $R_{K_j}(\cdot)$ from \eqref{linearbin} are independent. Denote their sum by $R_m$ and its conditional mean by
+\[
+ U_m(h)=\sum_j\phi_{K_j,h}(q_j).
+\]
+By Lemma~\ref{max} and \eqref{resbound}, their centered sum has expected supremum norm bounded by $C\E\sqrt{O_m}=o(\sqrt m)$. The same holds for the observable correction sum centered by $U_m$, by \eqref{corrbound}. For a bootstrap sample, conditioning also on bootstrap labels yields the analogous conditional bounds $C\sqrt{O_m}=o(\sqrt m)$ almost surely, since no unseen branch is used. The corresponding bootstrap count mean is $U_m^*(h)=\sum_j\phi_{K_j^*,h}(\widehat q_j)$.
+
+It remains to center these count-dependent means uniformly. In particular, put
+\[
+ V_m(h)=\sum_{K_j>0}B_{m,K_j,h}(\widehat q_j).
+\]
+We prove
+\begin{equation}\label{processmean}
+ \E\|U_m-\E U_m\|_\infty+
+ \E\|V_m-\E V_m\|_\infty=o(\sqrt m),
+\end{equation}
+and conditionally almost surely,
+\begin{equation}\label{conditionalmean}
+ \E^*\|U_m^*-V_m\|_\infty=o(\sqrt m).
+\end{equation}
+
+\subsection{Poissonization and comparison to fixed cycle count}
+Let $N\sim\Poi(m)$, independent of the original iid observations, and use the first $N$ of them. The branch counts are then independent Poisson$(mp_j)$ variables, and the marked bins of holding times are independent. For $U_N$ and the version $V_{m,N}$ of $V_m$ computed from these $N$ observations while retaining the parameter $m$ in $B_{m,k,h}$, each bin sequence has uniformly bounded variation, zero if unoccupied. The expected number of occupied bins is
+\[
+ \sum_j(1-e^{-mp_j})=o(m),
+\]
+since the summands divided by $m$ tend individually to zero and are bounded by $p_j$. The maximal inequality gives both Poissonized centered supremum norms $o(\sqrt m)$ in expectation.
+
+In the natural coupling compare the first $N$ observations with the first $m$. Adding or deleting one cycle changes only one bin, by at most an absolute constant in sup norm. Fix $L>0$ and restrict to the deterministic window of integer sample sizes $[m-L\sqrt m,m+L\sqrt m]$. In each fixed finite head of branches the counts at its lower endpoint tend to infinity almost surely. For $U$ the single-cycle increments therefore tend uniformly to zero on this head by \eqref{meanbound}. For $V$ both the counts and fitted exit probabilities on this head converge along the original sequence, uniformly across the window, respectively to infinity and the true $q_j$. By the uniform approximation of $B$ by $\beta$, and continuity of $\beta(q)$ in $c_0$, the single-cycle sup changes again tend uniformly to zero on the head. Hence the total head contribution in the window is $o_{\Pp}(\sqrt m)$. Tail contributions are bounded by a constant times the number of tail labels in the entire window, of expected size at most $(2L\sqrt m+2)\sum_{j\text{ outside head}}p_j$. Choose $L$ large enough that $N$ lies in the window with arbitrarily high probability, then choose the head large enough to make the normalized expected tail count arbitrarily small. This yields
+\[
+ \|U_N-U_m\|_\infty+\|V_{m,N}-V_m\|_\infty
+ =o_{\Pp}(\sqrt m).
+\]
+Globally the left side is bounded by a constant times $|N-m|$, so the normalized differences are uniformly integrable by the Poisson variance bound. Their expectations also vanish after normalization. The Poissonized maximal bounds now imply \eqref{processmean}, including centering at the fixed-sample deterministic expectations.
+
+For \eqref{conditionalmean} fix an original sample in the probability-one set where all fitted branch probabilities and exits converge on every finite head, and $O_m/m\to0$. Conditionally Poissonize the number of fitted cycles as above. The independent Poisson-bin variation bound now has total expected occupied count at most $O_m$, so its centered expectation is $o(\sqrt m)$. In the same deterministic comparison window, the count on each fixed head branch at its lower endpoint tends to infinity in conditional probability since its fitted branch probability tends to a positive value. Use the uniform-in-parameter increment estimate for $\phi$ there. The fitted tail mass converges to the true tail mass outside each finite head, and the same window argument and Poisson variance bound give the conditional $o(\sqrt m)$ comparison in mean. Since $\E^*U_m^*=V_m$, this proves \eqref{conditionalmean}.
+
+Combining these estimates, the original residual and correction sums uniformly differ from their deterministic expectations $\sqrt m d_m$ by $o_{\Pp}(\sqrt m)$. The conditional starred residual and correction sums uniformly differ from $V_m$ by $o_{\Pp^*}(\sqrt m)$ almost surely, and
+$\|V_m-\sqrt m d_m^*\|_\infty=o_{\Pp}(\sqrt m)$ by \eqref{processmean} and the deterministic expectation identity from \cite{finite}.
+
+\section{The linear functional central limit theorem}
+The exact decomposition \eqref{linearbin} summed over branches gives
+\[
+ \sqrt m(T_m-\tau)=m^{-1/2}\sum_{i=1}^m X_i+m^{-1/2}R_m,
+\]
+where the iid linear influence sequences are
+\[
+ X_i(h)=g_h(q_{I_i})-\tau_h
+ -q_{I_i}g'_h(q_{I_i})(q_{I_i}G_i-1).
+\]
+They are centered and have covariance \eqref{cov}. Furthermore they start at zero and vanish at infinity almost surely, and
+\[
+ V(X_i)\le2+2|q_{I_i}G_i-1|.
+\]
+This envelope is uniformly square integrable in the sense that its second moment is bounded by a universal constant. The actual tail variation tends to zero almost surely and is dominated in $L^2$ by this envelope. The tail version of Lemma~\ref{max} therefore yields
+\[
+ \E\sup_{h\ge H}\left|m^{-1/2}\sum_{i=1}^m X_i(h)\right|
+ \le C(\E V_H(X_1)^2)^{1/2}\longrightarrow0
+\]
+uniformly in $m$. Together with the finite-dimensional iid central limit theorem this proves convergence in $c_0$: tightness follows from finite-coordinate tightness and uniformly vanishing tails, using the usual compactness criterion in $c_0$. The finite-dimensional Gaussian distributions determine the limit, establishing the asserted Gaussian random sequence $Z$.
+
+The conditional linear influence has the identical formula with fitted branch parameters and fitted target $T_m$. Its conditional finite-dimensional central limit theorem holds almost surely by normalized fourth moments and convergence of each covariance entry on finite heads, as in \cite{finite}. For tail control let $a_h(q)=qg'_h(q)$ and $b_H(q)=V_H(a(q))$. The variation bound gives $b_H(q)\le2$, and the explicit derivative formula shows that its tails tend to zero uniformly over any neighborhood of a fixed $q>0$ bounded away from zero. The tail variation of $g_h(q)$ is $(1-q)^H$. Since the normalized geometric second moment of $qG-1$ is at most one,
+\[
+ \E^* V_H(X_1^*)^2\le
+ C\sum_j \widehat p_j\left((1-\widehat q_j)^{2H}
+ +b_H(\widehat q_j)^2\right).
+\]
+For the deterministic fitted target use Jensen on its mixture of tails. By fixed-head convergence and small fitted tail mass, the right side tends to zero if first the limsup in $m$ and then the limit in $H$ are taken, almost surely. The tail maximal inequality and finite-dimensional conditional CLT therefore give conditional weak convergence of the linear process in $c_0$ almost surely.
+
+\section{Completion of the functional theorem}
+Adding the uniformly negligible residual errors proved above establishes the original and conditional translated Gaussian limits. The same bounds for the observable correction sums prove
+$\|\widehat d_m-d_m\|_\infty+\|\widehat d_m^*-d_m^*\|_\infty\to0$ in probability. In the corrected refit the starred residual and correction count means are exactly the same $V_m$, so their difference is negligible in conditional probability almost surely. Its correct center is $T_m$. The original corrected CDF has the centered Gaussian limit by subtraction of the observable bias, and it is exactly unbiased by the per-bin composition identity.
+
+For the validity criterion, bounded-Lipschitz distance is invariant under translations. Thus it suffices to compare the two deterministic translates of the fixed Gaussian law $Z$. If the difference of the shifts tends to zero in sup norm the Lipschitz test immediately gives closeness. Conversely, if this norm does not tend to zero, pass to a subsequence and coordinate $h_m$ at which the shift difference has modulus bounded below by $\epsilon>0$. If $h_m$ is bounded, pass to one coordinate and use the fact that a real Gaussian law and its nonvanishing translate cannot approach in bounded-Lipschitz distance (also for zero variance). If $h_m\to\infty$, the Gaussian coordinate tends to zero in probability because $Z\in c_0$. After common translation, a scalar Lipschitz tent around zero in that coordinate separates the original Gaussian and its translate by at least $\epsilon$ in position. Hence the translated laws cannot become close. Triangle inequalities and the functional Gaussian approximations give the asserted if and only if criterion. The observable shift difference restores closeness because its estimation error vanishes in sup norm. This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{bt} S. Bouzebda and S. Trevezas, \emph{Transition counts, stationary responses and the bootstrap for countable Markov chains}, arXiv:2612.42987v1, 2026.
+\bibitem{obstruction} B. Stone, \emph{A uniformly ergodic counterexample to the fitted Markov hitting-time bootstrap: Exact occupancy bias and failure at every simulation horizon}, 29 December 2026, GitHub blakestone-x/math, commit \texttt{c8a91ffdf8ebb166a75e40655977ccae7d4a5436}.
+\bibitem{finite} B. Stone, \emph{Normal bias translations and exact bootstrap validity for hitting distributions on countable star chains}, 30 December 2026, GitHub blakestone-x/math, commit \texttt{a39a335862c3ca0360b8ab0c41097bca14c5171a}.
+\end{thebibliography}
+\end{document}
