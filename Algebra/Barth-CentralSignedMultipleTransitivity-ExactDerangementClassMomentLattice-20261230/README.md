@@ -11,6 +11,6 @@ where d=n(n−1)(n−2)(n−3)/2 for even n and d=n(n−1)(n−2)(n−3) for odd
 - [Exact finite diagnostic](check.py)
 - [Diagnostic output](check.out)
 - [Verification](VERIFICATION.md)
-- [Lean proof of both original central module memberships (79 checked declarations)](Lean/BarthLattice/README.md)
+- [Complete Lean proof of the exact class-moment lattice and both source memberships (111 checked declarations)](Lean/BarthLattice/README.md)
 
 The theorem addresses the central class-supported restriction left outside the [earlier unrestricted integral Schur–Weyl result](https://github.com/blakestone-x/math/blob/2c61827a6d7bc31bda19641db89c8fac8711affa/Algebra/Barth-Signed-MultipleTransitivity-Integral-SchurWeyl-Saturation-20261227/paper.md). The question comes from [Barth, arXiv:1602.05164, Section 6](https://arxiv.org/abs/1602.05164). It does not assert existence of sharply 2-transitive sets or finite projective planes.
