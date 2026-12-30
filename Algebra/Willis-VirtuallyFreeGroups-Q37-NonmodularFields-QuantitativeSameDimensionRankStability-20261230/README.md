@@ -9,3 +9,5 @@ The argument adapts the compatibility-cone method of Lazarovich and Levit (permu
 [Proof manuscript (PDF)](manuscript.pdf) · [TeX source](manuscript.tex) · [Verification record](VERIFICATION.md)
 
 Independent AI mathematical reconstructions completed; not a Lean formalization, not external peer review. The source and prior search was current at drafting but is not a priority guarantee.
+
+[Mixed modular extension](../Willis-VirtuallyFreeGroups-Q37-MixedModularRankStability-CyclicSylowEdges-20261230/README.md): cyclic Sylow on endpoints of modular edges, arbitrary other vertex groups.

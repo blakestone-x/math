@@ -2,6 +2,8 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Algebra | [Modular rank stability of virtually free groups](Algebra/Willis-VirtuallyFreeGroups-Q37-MixedModularRankStability-CyclicSylowEdges-20261230/README.md): same-size linear repair including cyclic Sylow endpoints of modular edges and arbitrary vertex groups along nonmodular edges. |
+| Formal mathematics | [Negative-rational element-order moment collisions](Algebra/PorrasBarreraGomezRamirezRua-ElementOrderMoments-AllNegativeRationalPhase-20261230/Lean/NegativeMomentCollisions/README.md): actual nonisomorphic finite abelian p-groups of same size and equal moment for every rational s ≤ −2. |
 | Geometry | [Exact Lp-sum volume deficit](Geometry/FradeliziEtAl-LpSumConvexification-ExactWorstVolumeDeficit-SharpLogRate-20261230/README.md): sharp finite-k extremum and explicit log(k)/k² leading coefficient. |
 | Algorithms | [Linear bicluster-deletion kernel](Theoretical-Computer-Science/FengXiaoTian-BiclusterEdgeDeletion-AllGraphs-LinearVertexKernel-20261230/README.md): 6k-vertex kernel on arbitrary graphs with biclique target; answers source 2-club question on the triangle/five-cycle-free class. |
 | Number theory | [Arithmetic quadratic visibility](Number-Theory/Shamir-RealQuadraticVisibility-AllJordanWindows-ExactDensityRange-20261230/README.md): exact all-window density range, monotone ball translations, effective truncation. |

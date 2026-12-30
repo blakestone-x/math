@@ -13,3 +13,5 @@ The proof uses two residue-valuation arguments, conjugate-partition collision fa
 The classification concerns a single fixed prime; arbitrary composite-order groups remain outside its scope.
 
 [Manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Supporting records](VERIFICATION.md)
+
+[Same-order collision theorem in Lean](Lean/NegativeMomentCollisions/README.md): actual finite abelian groups and moments for every rational s ≤ −2 and each prime, with the credited −3/2 example.
