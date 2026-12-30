@@ -1,0 +1,795 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Gen}{\operatorname{gen}}
+\title{Exact finite-metric realization on smooth surfaces:\\
+local nonbranching, minimum genus, and rational decision}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an explicit local criterion for whether a finite metric embeds
+isometrically in any complete smooth Riemannian manifold. The criterion
+is a matching condition on the incident edges of the primitive weighted
+graph, and it is testable in cubic time. A positive instance embeds into
+a closed orientable smooth Riemannian surface of genus at most half the
+cyclomatic number, rounded down. More generally, we characterize the
+least possible orientable genus by finitely many crossing arrangements
+with polynomial-size linear programs. Consequently the fixed-genus
+decision problem for rational finite metrics is in NP, and the exact
+least genus is computable in singly exponential time in a polynomial
+of the number of points. For unweighted graph metrics we obtain an
+exact graph-class characterization and a constrained rotation-system
+formula for the minimum genus. The maximum least genus among strict-triangle
+metrics with a given number of points is the ordinary genus of the
+complete graph. We distinguish these explicit classification and
+algorithmic results from earlier qualitative nonbranching and
+strict-triangle realization observations.
+\end{abstract}
+
+\section{Setting and results}
+
+Let \((X,d)\) be a nonempty finite metric space. By a realization we
+mean an isometric embedding of \(X\) for the intrinsic distance of an
+abstract complete connected smooth Riemannian manifold. In the surface
+problem we allow the Riemannian metric to vary freely on a closed
+connected orientable smooth surface; we do not require the metric to be
+induced by an embedding of the surface into \(\R^3\).
+
+Liu--Li--Li \cite{liu} discuss the need for a systematic characterization
+of exactly realizable finite metrics, and prove a different, approximate
+embedding theorem into smooth surfaces embedded in \(\R^3\)
+(Theorem IV.1 and Corollary IV.2). Their four-point star obstruction
+uses the smooth continuation of minimizing geodesics. The earlier
+introductory observation of Eilat--Klartag \cite[p.~2]{eilat}
+already asserts qualitative realization of finite nonbranching metrics
+in sufficiently high-genus surfaces. We do not claim that qualitative
+existence is new. Petrunin \cite{petrunin10,petrunin22} and
+Henriques \cite{henriques} discuss tripod obstructions, thick graph
+constructions, strict-triangle realizations, and equilateral crossing
+obstructions. Here we give an explicit finite criterion, control
+the topology of an exact realization, and derive a finite
+algorithm for its minimum genus, including weak triangle equalities.
+Sanki \cite{sanki} studies edge-length-preserving essential embeddings
+of metric graphs in hyperbolic surfaces, after rescaling; and
+Hubard et al.\ \cite{hubard} study shortest-path graph embeddings
+in fixed Riemannian metrics. Those problems do not prescribe all
+ambient distances between the finite marked points.
+
+The \emph{primitive graph} \(H\) of \(X\) has vertex set \(X\);
+distinct vertices \(x,y\) are joined if there is no
+\(z\in X\setminus\{x,y\}\) with
+\[
+             d(x,y)=d(x,z)+d(z,y).
+\]
+Give its edges weight \(d(x,y)\). At every vertex \(v\), define a
+relation on its distinct incident edges by
+\[
+       vx\sim_v vy
+       \quad\Longleftrightarrow\quad
+       d(x,y)=d(x,v)+d(v,y).                         \tag{1}
+\]
+We call the relation a matching if every incident edge participates in
+at most one unordered pair. Write \(n=|X|\), \(m=|E(H)|\).
+Let \(g(X,d)\) be the least orientable genus of a closed smooth
+surface realization, or \(+\infty\) if none exists.
+
+\begin{theorem}[Local criterion]\label{thm:local}
+The following are equivalent.
+\begin{enumerate}
+\item \(X\) has a realization in a complete connected smooth
+Riemannian manifold of some dimension.
+\item All primitive pairing relations (1) are matchings.
+\item Whenever \(y\) is distinct from \(x,z,w\) and
+\[
+d(x,z)=d(x,y)+d(y,z),\qquad
+d(x,w)=d(x,y)+d(y,w),
+\]
+one has \(d(z,w)=|d(y,z)-d(y,w)|\).
+\item \(g(X,d)<+\infty\).
+\end{enumerate}
+If these hold, the primitive graph is connected, its shortest-path
+metric equals \(d\), and
+\[
+               g(X,d)\leq\left\lfloor\frac{m-n+1}{2}\right\rfloor.
+\]
+Every larger genus than one that admits a realization also admits a
+realization. The criterion can be tested in \(O(n^3)\) exact arithmetic
+operations and comparisons, polynomial in the bit length for rational input.
+\end{theorem}
+
+Our main topological result is constructive.
+\begin{theorem}[Exact minimum genus and rational decision]\label{thm:algorithm}
+The least genus \(g(X,d)\) equals the minimum capped ribbon genus
+over the feasible finite crossing arrangements defined in Section~\ref{sec:algorithm}.
+Each arrangement has at most \(\binom{m}{2}\) extra vertices, and
+feasibility is characterized by a polynomial-size linear program
+with a positive common slack.
+
+For rational \(d\), the decision problem \(g(X,d)\leq g\), with
+\(g\) a nonnegative integer, belongs to NP. The exact minimum is
+computable deterministically in
+\[
+         2^{O(m^2\log(m+2))}\operatorname{poly}(n,\text{input bits})
+\]
+time, returning \(+\infty\) if none exists. Equivalently this decides
+exact realization on a closed orientable surface of prescribed genus.
+For arbitrary real \(d\) the finite arrangement and real linear
+feasibility characterization remains valid.
+\end{theorem}
+
+We first prove an exact geometric construction useful for both
+theorems, then establish the topological necessity and the algorithm.
+
+\section{The primitive graph and nonbranching}
+
+Any nonprimitive pair \(x,y\) splits into two pairs of strictly
+smaller positive distances. Recursing terminates since the finite
+list of distance values strictly decreases along each branch.
+Thus there is a walk of primitive edges of total length \(d(x,y)\).
+The triangle inequality gives the reverse lower bound for all walks.
+This proves connectivity and equality of the shortest-path and
+original metrics, without requiring a realization. Every shortest
+walk has additive subwalk lengths.
+
+Suppose there is a realization in a complete connected smooth
+Riemannian manifold. For the points in assertion 3 of
+Theorem~\ref{thm:local}, choose a minimizing geodesic from \(x\)
+to \(y\), and minimizing geodesics from \(y\) to \(z\) and \(w\).
+Their concatenations minimize by the given equalities. They are
+therefore smooth at \(y\), share the incoming tangent, and have the
+same outgoing unit tangent. Uniqueness of the geodesic equation
+implies the outgoing arcs agree up to the length of the shorter one.
+The longer arc is minimizing, so its subarc joining \(z,w\)
+has length \(|d(y,z)-d(y,w)|\). This gives assertion 3.
+
+Assertion 3 implies the matching criterion: two distinct continuations
+of a primitive edge at a vertex would either have the same endpoint
+(if their lengths agree) or one would be nonprimitive (if one outgoing
+endpoint is nearer than the other). Conversely, assume the matching
+criterion and the two equalities in assertion 3. Choose the same
+shortest primitive path \(x\to y\), and append shortest paths to \(z\)
+and to \(w\). Both concatenations minimize. The continuation after
+each common incoming edge is forced by (1), until one path stops.
+Consequently one outgoing path is an initial subpath of the other,
+and its length difference is \(d(z,w)\). This is an unequal-length
+nonbranching condition, not merely a condition on equal-length
+midpoints.
+
+For rational input, forming \(H\) requires testing triangles for all
+pairs. Counting relation (1) at every incident edge likewise takes
+\(O(n^3)\) comparisons and additions. These are exact rational
+operations of polynomial bit complexity.
+
+\section{An exact marked ribbon construction}\label{sec:ribbon}
+
+A \emph{rotation system} is a cyclic order of the incident halfedges at
+each vertex. A matching of halfedges at a vertex is compatible with
+its rotation if one can represent the halfedges in that cyclic order
+by distinct unit vectors, with paired vectors antipodal.
+Given any matching, at least one such order exists: choose distinct
+axes for its pairs, their two directions, and distinct extra directions
+for the unpaired halfedges. More explicitly, compatibility is equivalent
+to alternation of the endpoints of every two paired chords in the
+cyclic order. Necessity is immediate. For sufficiency with at least
+two pairs, one pair cuts the circle into two half-circles,
+and every other pair has an end in each. Alternation forces the same
+order of paired ends in the two half-circles. Place the first half's
+ends in their order and the other ends at their antipodes,
+inserting unpaired directions into the prescribed gaps.
+With zero or one pair the claim is immediate.
+
+The following construction controls distances only between marked
+vertices. This flexibility will allow new crossing vertices.
+
+\begin{lemma}[Marked ribbon]\label{lem:ribbon}
+Let \(Q\) be a connected finite positively weighted simple graph with
+a set \(X\) of at least two marked vertices. At each vertex let a
+matching of halfedges be prescribed. Assume every shortest graph
+path between distinct marked points uses only prescribed paired
+transitions at its internal vertices. Choose any compatible
+rotation system. If its orientable ribbon neighborhood has
+\(b\geq1\) boundary curves, then the marked shortest-path metric has
+a closed connected orientable smooth Riemannian surface realization
+of genus
+\[
+            g_Q=\frac{2-|V(Q)|+|E(Q)|-b}{2},         \tag{2}
+\]
+and of every larger genus.
+\end{lemma}
+
+\begin{proof}
+We give the metric and topological details.
+
+\paragraph{A uniform gap.}
+Let \(L_e>0\) be the edge weights, \(d_Q\) graph distance, and
+\[
+D=\max_{s,t\in X}d_Q(s,t),\qquad L_0=\min_e L_e,\qquad
+K=\left\lceil 2D/L_0\right\rceil .
+\]
+There are finitely many walks of at most \(K\) edges between
+distinct marked points. Let \(\Delta>0\) be the least strictly
+positive excess of their walk length over their corresponding
+marked distance, or any positive number if no such excess occurs.
+Choose \(\rho>0\) such that
+\[
+            \rho<L_0/4,\qquad 2\rho K<\Delta.         \tag{3}
+\]
+
+\paragraph{Flat marked polygons and bands.}
+For each vertex \(v\) choose the unit normals \(u_{v,e}\) representing
+the prescribed compatible order. Let \(P_v\) be the intersection of
+the supporting half-planes
+\[
+                     u\cdot p\leq \rho
+\]
+for these normals, and finitely many additional distinct unit normals
+chosen to make the intersection bounded (for example the four
+normals of a rotated square). The origin is interior. For each
+prescribed \(u\), the point \(\rho u\) lies strictly inside all
+other half-planes, as the dot product of distinct unit vectors is
+less than one. Choose a small common \(\eta>0\) so that
+the port segments
+\(\rho u+[-\eta,\eta]u^\perp\)
+are disjoint and in the relative interiors of their facets.
+For every port, the Euclidean distance from the origin to it is at
+least \(\rho\), and for opposite ports the distance between any two
+points, one in each, is at least \(2\rho\). In both statements equality
+is attained at port midpoints by the corresponding straight segment.
+
+For edge \(e=vw\), glue a flat rectangle
+\([0,L_e-2\rho]\times[-\eta,\eta]\)
+along its two short ends to the respective ports of \(P_v,P_w\),
+midpoint to midpoint. Choose gluing orientations consistently
+to obtain an orientable disk-and-band neighborhood \(W_0\).
+There are no interior singularities: at an interior point of a
+glued port the two flat half-plane charts fit together into a full
+plane. All corners are on the boundary. Every edge has its
+\emph{core}: the two radial segments from origins to port midpoints
+and the middle longitudinal segment of its rectangle. They give
+an embedded copy of \(Q\), entirely in the interior of \(W_0\),
+with edge lengths exactly \(L_e\).
+
+\paragraph{No marked shortcuts.}
+A shortest graph path along the core yields the upper bound
+\(d_{W_0}(s,t)\leq d_Q(s,t)\) between marked origins.
+Consider any rectifiable curve between two distinct marked origins
+with length at most \(D\); other curves cannot give a smaller distance.
+Record the entire band crossings, as follows. Starting in the current
+polygon, take the first time the curve hits a different polygon
+(if any), and the last time in the current polygon before that hit.
+The interval joins the two ends of one band, and its length is at
+least \(L_e-2\rho\geq L_0/2\). Repeat from the newly entered polygon.
+At most \(K\) crossings occur, so the process terminates. The
+endpoints of these intervals exist by continuity and compactness of
+the polygon pieces; in between the curve stays in the one band.
+The remaining intervals visit only a given polygon and possibly
+partial excursions into its incident bands without touching another
+polygon.
+
+Such a remaining interval can be projected to its polygon, by
+identity there and orthogonal longitudinal collapse of each incident
+band to the corresponding current port. The maps agree at the
+glued ends. They are length-nonincreasing in the local
+piecewise-Euclidean path metric, including at the seams (develop the
+two half-plane charts or split the length at their common line).
+Consequently they do not increase the length of a rectifiable curve
+in this star. This argument does not require counting the partial
+excursions, which could be infinitely many.
+
+The full crossings record a walk \(Z\) of \(k\leq K\) edges from \(s\)
+to \(t\). Write \(L(Z)\) for its weighted length. If this is not a
+shortest graph walk, its crossing portions alone have length
+\[
+          \geq L(Z)-2\rho k
+          \geq d_Q(s,t)+\Delta-2\rho K>d_Q(s,t).
+\]
+If it is shortest, it is a path by positive edge lengths.
+Each internal transition then uses a prescribed pair of edges.
+The projected intervals between consecutive crossings join opposite
+ports and cost at least \(2\rho\); the initial and terminal
+intervals each cost at least \(\rho\). Hence the whole curve has
+length at least
+\[
+           L(Z)-2\rho k+2\rho(k-1)+2\rho
+                  =d_Q(s,t).
+\]
+This proves exact marked distances. It claims nothing about
+distances between auxiliary unmarked origins.
+
+\paragraph{Smooth boundary and noncontracting collars.}
+Take a smooth compact regular neighborhood \(W\) of the embedded
+core within the flat interior of \(W_0\), with its inherited metric.
+Such a neighborhood is obtained by small disks at the vertices,
+thin strips on the edge interiors, and rounding finitely many
+joins in the interior. It has the same cyclic orders, Euler
+characteristic \( |V(Q)|-|E(Q)|\), and \(b\) boundary curves.
+It contains the entire core in its interior, so passing to \(W\)
+does not shorten marked distances and retains all core upper bounds.
+No outward smoothing of the corners of \(W_0\) is needed.
+
+Use thin disjoint inward Fermi collars at the smooth boundary curves
+of \(W\), away from the core. In a collar with coordinate \(t\) of
+boundary arclength modulo \(\ell\) and inward normal distance \(s\),
+the smooth metric is \(ds^2+a(s,t)^2dt^2\), \(a>0\).
+Choose \(C\geq\sup a\) on a closed subcollar, and replace \(a^2\)
+on it by
+\[
+               \chi(s)C^2+(1-\chi(s))a(s,t)^2,
+\]
+where the smooth cutoff \(0\leq\chi\leq1\) is one near the boundary
+and zero away from it. The metric now dominates the previous
+one pointwise, agrees along the core, and is the product
+\(ds^2+C^2dt^2\) near the boundary. Marked distances remain exact.
+The new circumference of this boundary is \(B=C\ell\).
+
+\paragraph{Capping without shortcuts.}
+Attach at each product boundary a product cylinder
+\([0,R]\times(\R/\ell\mathbb Z)\) with the same tangential metric,
+where \(R>B\). At its far end glue any smooth compact orientable
+one-boundary surface with an identical product collar.
+For a disk cap this is easy to arrange: start with a smooth metric
+on the disk, put a collar in product form by smooth interpolation,
+and make it equal to the desired product near the gluing circle.
+The same procedure works for a higher-genus cap. The seams are
+smooth by the product collars.
+
+No attached piece shortens distances inside \(W\). A path excursion
+through such a piece with both ends on the attaching boundary either
+stays in the cylinder, and projects nonexpansively to its boundary
+circle, or hits its far end. In the latter case it costs at least
+\(2R\), whereas a shorter arc of the boundary costs at most \(B/2\).
+Thus either excursion can be replaced by a no-longer boundary path.
+For arbitrary rectifiable paths, the preimage of the complement
+of \(W\) is a countable union of open excursion intervals.
+Parametrize by arclength, and make each replacement at constant
+speed no greater than one on its interval. Lengths of the disjoint
+excursions sum to at most the total length; their replacement
+diameters tend to zero apart from finitely many intervals, ensuring
+continuity of the modified path. Equivalently, its length on any
+parameter subinterval is bounded by that of the original interval
+after splitting at excursion endpoints. Hence the replacement
+gives a curve in \(W\) no longer than the original.
+
+Capping all boundary curves by disks gives
+\(\chi_{\rm closed}=|V(Q)|-|E(Q)|+b\), and therefore (2).
+Replacing one disk by a genus-\(h\) cap adds exactly \(h\) to the
+genus, and the same long cylinder prevents shortcuts. The resulting
+closed connected orientable smooth Riemannian surface is complete.
+\end{proof}
+
+Apply Lemma~\ref{lem:ribbon} with \(Q=H\), every point marked,
+and relation (1). All shortest paths use only matched transitions
+by additivity of subwalks, so every compatible order gives an exact
+realization. Since \(b\geq1\), (2) gives
+\(g_H\leq\lfloor(m-n+1)/2\rfloor\). The singleton is realized by
+one point on a sphere. This completes Theorem~\ref{thm:local},
+except for the statement about every genus larger than an arbitrary
+realizing genus, which also follows from the next theorem.
+
+\section{All possible genera via crossing arrangements}\label{sec:algorithm}
+
+We assume \(n\geq2\) and the primitive matching criterion.
+The remaining cases are settled by Theorem~\ref{thm:local}.
+Let \(N=\binom m2\).
+
+\subsection{Finite arrangements and strict constraints}
+
+A crossing arrangement specifies at most \(N\) additional
+unmarked vertices, and at each such vertex \(c\) a subset \(S_c\)
+of at least two original primitive edges, so that
+\begin{enumerate}
+\item the edges in \(S_c\) have pairwise disjoint endpoints;
+\item no two primitive edges occur together in more than one \(S_c\).
+\end{enumerate}
+For each primitive edge choose the linear order of all its
+crossings in \(S_c\), oriented from one of its endpoints to the other.
+Subdivide it at these vertices into a chain of positive unknown
+edge lengths. Call the resulting graph \(Q\); the original \(X\)
+are the marked vertices. It is a connected simple graph: parallel
+segments between distinct crossing vertices would repeat a pair
+of primitive edges, and parallel segments from a marked vertex
+to a crossing would put adjacent primitive edges in \(S_c\).
+No loop can occur since each chain has distinct subdivision vertices.
+
+At a marked vertex, prescribe the pairings (1) on the incident
+halfedges of their primitive chains. At a crossing \(c\), prescribe
+the two halfedges from each original edge in \(S_c\) as a pair.
+They define a matching at each vertex. A transition uses two
+consecutive oriented edges \(u\to v\to w\); it is allowed precisely
+when the two distinct halfedges at \(v\) are prescribed as a pair.
+All other transitions, including retracing an edge, are forbidden.
+Choose a compatible rotation system and let \(g_Q\) be (2).
+The following length conditions define feasibility:
+\begin{enumerate}
+\item Every split length is strictly positive, and the sum along
+each original chain \(e\) equals \(d(e)\).
+\item For every simple path between distinct marked \(s,t\), its
+length is at least \(d(s,t)\), with strict inequality if any
+internal transition is forbidden.
+\end{enumerate}
+These conditions ensure exact marked graph distances: no path can
+shorten them, and concatenating complete chains for an original
+primitive shortest path realizes each \(d(s,t)\).
+Positive lengths ensure every shortest walk is simple and allowed
+throughout. Conversely those two properties of the split graph
+imply the stated path inequalities.
+
+By Lemma~\ref{lem:ribbon}, each feasible arrangement yields a smooth
+closed orientable intrinsic realization of genus \(g_Q\), and of
+every larger genus. We now establish that this finite search loses
+no possible optimum.
+
+\subsection{Necessity from any realizing surface}
+
+Let a surface \(M\) realize the finite metric. For every primitive
+edge \(e\) choose a unit-speed minimizing smooth geodesic segment
+\(\gamma_e\) joining its marked endpoints. A minimizing segment is
+injective and no third marked point is interior to it, by
+primitiveness.
+
+Two distinct such segments cannot share a positive-length arc.
+If they did, orient their arclength parameters to agree on an
+interval, with a shift. The uniqueness of the geodesic equation
+gives agreement on the intersection of their shifted parameter
+intervals. If both parameter intervals are the same, their
+endpoint pairs agree. Otherwise a marked endpoint of one lies
+strictly inside the other positive-length minimizing segment,
+contradicting primitiveness. Similarly a common interior point
+with proportional tangent directions forces a common positive arc
+by geodesic uniqueness. So any interior intersection of distinct
+primitive segments is transverse.
+
+If two segments share a marked endpoint \(v\), then a second common
+point \(p\) must be interior to both. Their prefixes from \(v\) to
+\(p\) have equal length \(d_M(v,p)\). Replace the prefix of one by
+the other. The total path length remains the marked distance,
+so the replacement is minimizing and smooth at \(p\). Tangent
+agreement implies that they share an arc, impossible. Thus adjacent
+primitive segments meet only at their common endpoint.
+If two segments have disjoint marked endpoint sets but meet at
+two distinct points \(p,q\), both are interior to both. Orient
+the subsegments from \(p\) to \(q\) consistently. Both subsegments
+have length \(d_M(p,q)\). Replace the subsegment of one primitive
+geodesic by that of the other. The resulting entire marked path
+still minimizes, so smoothness at \(p\) and tangent uniqueness
+again imply shared local arc, contradiction. Thus two disjoint
+primitive segments meet at most once.
+
+There are consequently at most \(N\) distinct interior crossing
+points, possibly involving several pairwise transverse edges.
+The original edges through any one such point have disjoint
+endpoints. Each pair occurs together at most once and the
+geodesic parameters give the required linear orders. Subdividing
+by these crossing points gives a topologically embedded graph
+\(Q\) in \(M\).
+
+Its cyclic orders are compatible. At an inserted crossing the
+two parts of each original minimizing segment have opposite
+outgoing tangents, and separate original segments have distinct
+tangent lines. At a marked vertex the prescribed paired segments
+have opposite outgoing tangents by minimizing continuation and
+(1). Distinct outgoing tangent vectors cannot coincide by
+geodesic uniqueness. There may be additional local antipodality at
+a marked vertex for pairs that do not form globally minimizing
+continuations; our compatibility condition does not prohibit this.
+The rotation system of this embedded graph has a ribbon
+neighborhood in \(M\); the orientable genus of its disk-capping
+is at most that of \(M\), by genus monotonicity for embedded
+oriented subsurfaces. For example a symplectic handle-basis in
+the ribbon's interior retains its nondegenerate intersection
+pairing in the closed ambient surface.
+
+Give each chain segment the length of its corresponding geodesic
+subarc. These lengths are positive and sum to \(d(e)\).
+Every graph path between marked points maps to an ambient path
+of that length, so none shortens \(d\). If any walk has length
+equal to the marked distance, its image is a globally minimizing
+curve, smooth at all internal vertices. At each crossing,
+smoothness forces it to stay on the same original geodesic;
+separate original geodesics have transverse tangent lines there.
+Therefore between any two consecutively encountered marked
+vertices the walk traverses one complete primitive chain.
+An internal marked transition is between consecutive full
+primitive edges, which must form a pair in (1) by additivity
+of subpath lengths. All internal transitions of such an equality
+walk are thus allowed. This proves the strict path inequalities
+and feasibility.
+
+Necessity and Lemma~\ref{lem:ribbon} now establish that the
+minimum feasible \(g_Q\) is exactly \(g(X,d)\).
+Every larger genus is possible by the same capping construction.
+The finite arrangement set is nonempty whenever the matching
+criterion holds, because the crossing-free arrangement is then
+feasible.
+
+\subsection{Polynomial-size linear programming}
+
+The path inequalities have an equivalent polynomial-size
+formulation. Let \(\ell_{uv}\) denote the unknown split lengths,
+and for each marked source \(s\) introduce a potential
+\(p_s:V(Q)\to\R\). Use a common slack \(\varepsilon\) and impose
+\begin{align}
+&0\leq \varepsilon\leq1,\quad
+ \ell_{uv}\geq\varepsilon,\quad
+ \sum_{\text{segments of }e}\ell_{uv}=d(e)
+                       &&(e\in E(H)),                    \tag{4}\\
+&p_s(t)=d(s,t)         &&(s,t\in X),                       \tag{5}\\
+&-\ell_{uv}\leq p_s(u)-p_s(v)\leq\ell_{uv}
+                       &&(uv\in E(Q),\,s\in X),           \tag{6}\\
+&p_s(u)+\ell_{uv}+\ell_{vw}+p_t(w)\geq d(s,t)+\varepsilon
+                       &&\begin{array}{l}
+                       (s,t\in X,\ s\ne t,\\[-2pt]
+                       \ u\to v\to w\ \text{forbidden}).
+                       \end{array}                      \tag{7}
+\end{align}
+Maximize \(\varepsilon\) and test whether the optimum is positive.
+For (7) immediate backtracking \(w=u\) can also be included.
+
+If there is a solution with positive slack, telescoping (6)
+along a marked path and using (5) proves its lower distance
+bound. For a path using a forbidden transition \(u\to v\to w\),
+telescope \(p_s\) along the prefix ending at \(u\), and \(p_t\)
+along the reversed suffix ending at \(w\). Its total length is
+at least the left-hand side of (7), proving the strict condition.
+
+Conversely, given feasible split lengths with the strict path
+conditions, put \(p_s(u)=d_Q(s,u)\). Then (5)--(6) hold.
+For each forbidden transition and distinct \(s,t\), concatenate
+a shortest graph \(s\)-to-\(u\) path, the two consecutive edges,
+and a shortest \(w\)-to-\(t\) path. This is a walk with that
+forbidden transition. Its length cannot equal \(d(s,t)\), since
+positive edge lengths would make an equality walk simple and
+the strict condition excludes it. The left-hand side of (7) is
+exactly the length of this walk, hence strictly greater than
+\(d(s,t)\). All these finitely many gaps, and all individual
+positive split lengths, have a common positive lower bound,
+capped at one. Choose this bound as slack in (4)--(7).
+This proves equivalence of the LP and the path conditions.
+
+\subsection{Decision and complexity}
+
+For \(N\geq1\), enumerate assignments of the \(N\) unordered
+pairs of primitive edges to either no crossing or one of \(N\)
+labels. There are at most \((N+1)^N\) assignments.
+Require for every nonempty label that its assigned pairs
+form exactly the complete graph of pairs on a set \(S_c\)
+with disjoint original endpoints. Unused labels are harmless.
+When \(N=0\) there is one empty choice. Total crossing
+incidence size is at most
+\[
+               \sum_c |S_c|\leq
+               2\sum_c\binom{|S_c|}{2}\leq2N.
+\]
+There are at most \((2N)!\) choices of orders along all primitive
+edges, and \(Q\) has at most \(n+N\) vertices and \(m+2N\) edges.
+Enumerate rotations of its incident halfedges; there are no more
+than \((2m+4N)!\) such choices. Test matching compatibility
+by alternation, and compute \(b\) as the boundary cycle count
+of the orientable ribbon (the usual permutation of halfedges
+combining rotation and reversal). The product of the enumeration
+bounds is \(2^{O(m^2\log(m+2))}\).
+
+For each arrangement solve the rational LP (4)--(7).
+It has \(O(n|V(Q)|+|E(Q)|)\) variables and
+\(O(n|E(Q)|+n^2\sum_v\deg_Q(v)^2+n^2+m)\) constraints,
+with coefficients and right-hand side rational of polynomial
+bit size. Standard polynomial-time rational LP algorithms
+decide whether its maximum slack is positive.
+Return the minimum \(g_Q\) across feasible arrangements
+(or infinity after the initial matching rejection).
+Connectedness gives \(n\leq m+1\) when \(n\geq2\), so the
+claimed deterministic time follows.
+
+For decision at a given nonnegative genus \(g\), a crossing
+assignment, orders and rotation system are a certificate of
+polynomial bit length. A verifier checks the combinatorial
+conditions, computes \(g_Q\leq g\), and solves the polynomial-size
+rational LP exactly. Theorem~\ref{thm:algorithm} follows.
+No NP-hardness or polynomial-time algorithm for unrestricted
+minimum genus is claimed.
+
+\section{Graph metrics and sharp strict-triangle genus}
+
+There is a useful special case in which the geometric crossing
+problem disappears entirely.
+
+\begin{lemma}[Minimum-distance graph]\label{lem:unit}
+In any surface realization of a finite metric, the minimizing
+geodesics chosen for the pairs attaining the smallest nonzero
+distance form a topologically embedded graph. Their interiors
+contain no third marked point and are mutually disjoint except
+for their common endpoints.
+\end{lemma}
+
+\begin{proof}
+Scale the minimum nonzero distance to one. Every such pair is
+primitive, and by the previous geodesic arguments adjacent segments
+cannot meet again. For two disjoint unit segments \(ab,cd\)
+suppose they meet at an interior point \(p\). Put
+\[
+d_M(a,p)=A,\quad d_M(b,p)=1-A,\quad
+d_M(c,p)=C,\quad d_M(d,p)=1-C.
+\]
+All distinct marked distances are at least one.
+The triangle bounds through \(p\) imply \(A+C\geq1\) and
+\(2-A-C\geq1\), hence \(A+C=1\). Similarly
+\(A+1-C\geq1\) and \(1-A+C\geq1\) give \(A=C\).
+Thus all four split lengths are \(1/2\) and all cross
+distances equal one. The paths \(a\to p\to c\) and
+\(a\to p\to d\) both minimize. By smooth continuation they
+share the outgoing unit tangent at \(p\), and by their equal
+lengths \(1/2\) they have the same endpoint, a contradiction.
+This is the equilateral crossing mechanism of Henriques
+\cite{henriques}, in a minimum-distance graph form.
+\end{proof}
+
+\begin{theorem}[Unweighted graph metrics]\label{thm:graphs}
+For a finite connected simple unweighted graph, its shortest-path
+metric is realizable in a complete connected smooth Riemannian
+manifold if and only if it is a path (including a singleton),
+a cycle, or a complete multipartite graph all of whose parts
+have size at most two.
+
+For every such graph, the least orientable surface realization
+genus equals the minimum capped ribbon genus among its compatible
+rotation systems for the matching (1), and every larger genus
+is possible.
+\end{theorem}
+\begin{proof}
+Every edge of an unweighted connected graph is primitive, with
+length one, and every pair at distance at least two has a third
+vertex on a shortest path. Hence the primitive graph is exactly
+the original graph. Lemma~\ref{lem:unit} shows that in any surface
+realization the primitive graph is embedded. Its rotation orders
+are compatible by the minimizing continuation test. Consequently
+the least capped compatible ribbon genus is a lower bound on
+ambient genus, and Lemma~\ref{lem:ribbon} gives equality and all
+larger genera.
+
+For the graph-class description, two distinct neighbors of \(v\)
+are paired in (1) if and only if they are not adjacent.
+The failure of matching in a neighborhood means two nonadjacent
+pairs sharing a neighbor. On \(v\) and those three neighbors this
+induces either a claw (three independent leaves) or a paw
+(a triangle with a pendant leaf), according as the other two
+neighbors are nonadjacent or adjacent. Both induced subgraphs
+give such failure at their degree-three vertex. Thus the criterion
+is exactly claw- and paw-freeness.
+
+The classical theorem of Olariu \cite{olariu} says every connected
+paw-free graph is triangle-free or complete multipartite. Here
+is its short relevant argument. If a triangle exists, take a
+maximal induced complete multipartite subgraph \(U\) with at
+least three parts. If proper, by connectivity some outside
+vertex \(q\) has a neighbor in \(U\). It cannot completely miss
+two parts, since the neighbor and one vertex from each of those
+two parts form a triangle with \(q\) attached only to the first
+vertex, a paw. Hence at least two parts contain neighbors of \(q\).
+Within any touched part, if \(a\) is a neighbor and \(a'\) is
+not, and \(b\) is a neighbor in another touched part, then
+\(q,a,b\) form a triangle with \(a'\) adjacent only to \(b\),
+again a paw. Thus every touched part is fully adjacent to
+\(q\), which either joins the one missed part or is a new singleton
+part. This contradicts maximality, showing \(U\) is the whole graph.
+
+In the triangle-free claw-free case every neighborhood is independent,
+so every degree is at most two; connectivity gives a path or cycle.
+For complete multipartite graphs with at least two parts,
+claw-freeness means each part has size at most two: a part of size
+three gives the leaves of a claw at any center in a different
+part, and smaller parts exclude three independent neighbors.
+Such graphs are paw-free automatically. The singleton is already a
+path. Applying Theorem~\ref{thm:local} completes the proof.
+\end{proof}
+
+The graph structure used here is classical (and its
+claw-free/paw-free consequences appear elsewhere); the claim is its
+metric realization interpretation and genus criterion, not a new
+abstract graph-class theorem.
+
+\begin{corollary}[Exact strict-class genus maximum]\label{cor:strict}
+Among all strict-triangle \(n\)-point metrics, the maximum of
+\(g(X,d)\) is the ordinary orientable graph genus of \(K_n\),
+namely
+\[
+ \max_{\substack{|X|=n\\\text{strict triangles}}}g(X,d)
+       =\Gen(K_n)
+       =\begin{cases}
+           0,&n=1,2,\\
+           \left\lceil (n-3)(n-4)/12\right\rceil,&n\geq3 .
+         \end{cases}
+\]
+In particular the worst possible least genus over all realizable
+\(n\)-point metrics has sharp order \(\Theta(n^2)\).
+\end{corollary}
+\begin{proof}
+For strict triangles \(H=K_n\) and no pairings occur, so every
+rotation system on \(K_n\) is compatible. Use a minimum-genus
+ordinary graph embedding and cap its ribbon neighborhood; its
+genus is the graph genus. Lemma~\ref{lem:ribbon} realizes the
+metric in this genus. Conversely an equilateral metric has
+minimum-distance graph \(K_n\); Lemma~\ref{lem:unit} forces
+an embedding of that graph in any realizing surface, so genus
+cannot be smaller. The numerical value is the classical
+Ringel--Youngs complete graph genus formula \cite{ringel}.
+The upper bound of Theorem~\ref{thm:local} and
+\(m\leq n(n-1)/2\) yield the matching quadratic-order bound for
+all realizable metrics.
+\end{proof}
+
+Corollary~\ref{cor:strict} is an explicit consequence of the
+capped ribbon construction and earlier equilateral and
+graph-genus results. We do not claim first strict-metric existence,
+first equilateral obstruction, or the exact worst-case constant
+among metrics allowing non-strict triangle equalities.
+
+\section*{Scope and verification}
+The complete finite local criterion and the exact rational
+fixed-genus decision procedure are intrinsic statements about
+abstract smooth Riemannian manifolds. No result here concerns
+fixed curvature, volume, reach, an induced metric from
+\(\R^3\), cost transfer for network coding, nonorientable targets,
+or general infinite metric spaces. Qualitative finite
+nonbranching realization and the main prior ideas are explicitly
+credited. The original primitive-matching and genus construction,
+the graph metric consequences, and the subsequent crossing
+arrangement and linear program were independently reconstructed and
+critically checked by two reviewers distinct from the authoring
+worker. This is internally audited AI-assisted research; substantial
+AI assistance was used in discovery, proof development and writing.
+It is not external peer review or complete formal verification.
+The focused historical and current-source search is not a guarantee
+of priority.
+
+\begin{thebibliography}{10}
+\bibitem{liu}
+S.~Liu, Z.~Li and B.~Li,
+\emph{Almost-Isometric Embeddings of Graphs into Riemannian Manifolds},
+arXiv:2611.29469v1, November 22, 2026, Sections I, IV and IX.
+\url{https://arxiv.org/abs/2611.29469v1}.
+\bibitem{eilat}
+M.~Eilat and B.~Klartag,
+\emph{Rigidity of Riemannian embeddings of discrete metric spaces},
+Invent.\ Math.\ \textbf{226} (2021), 349--391;
+arXiv:2004.08621, p.~2 of preprint.
+\url{https://doi.org/10.1007/s00222-021-01048-y}.
+\bibitem{petrunin10}
+A.~Petrunin, answer to \emph{Representability of finite metric spaces},
+MathOverflow, January 2010.
+\url{https://mathoverflow.net/a/12446}.
+\bibitem{petrunin22}
+A.~Petrunin, answer to \emph{Can we make distances in a finite subset
+of a manifold whatever we want?}, MathOverflow, March 11, 2022.
+\url{https://mathoverflow.net/questions/417896}.
+\bibitem{henriques}
+A.~Henriques, answer and comments to the same MathOverflow question,
+March 11, 2022, \url{https://mathoverflow.net/a/417951}.
+\bibitem{olariu}
+S.~Olariu, \emph{Paw-free graphs},
+Inform.\ Process.\ Lett.\ \textbf{28} (1988), 53--54.
+\url{https://doi.org/10.1016/0020-0190(88)90143-3}.
+\bibitem{ringel}
+G.~Ringel and J.~W.~T.~Youngs,
+\emph{Solution of the Heawood map-coloring problem},
+Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{60} (1968), 438--445.
+\bibitem{sanki}
+B.~Sanki, \emph{Embedding of metric graphs on hyperbolic surfaces},
+Bull.\ Aust.\ Math.\ Soc.\ \textbf{99} (2019), 508--520;
+arXiv:1703.02359v4, edge-length isometry definition.
+\url{https://doi.org/10.1017/S0004972719000145}.
+\bibitem{hubard}
+A.~Hubard, V.~Kalu\v{z}a, A.~de Mesmay and M.~Tancer,
+\emph{Shortest Path Embeddings of Graphs on Surfaces},
+SoCG 2016, LIPIcs \textbf{51}, 43:1--43:16;
+arXiv:1602.06778.
+\url{https://doi.org/10.4230/LIPIcs.SoCG.2016.43}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+Pinned exact Full.lean stdin compilation EXIT 0, 20 reports, no warnings/errors. All standard-only propext, Classical.choice, Quot.sound. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Full actual n=8 recursive path-polynomial no-conic result, several arbitrary-degree phase ingredients; no complete general root-inclusion/asymptotic formal claim.
+
+Independent root pinned fresh build EXIT0: 20 declarations and 20 independent importer reports (40 matching standard-or-fewer axiom reports). Exact n=8 recursive path equation no-conic statement inspected; general determinant bridge and all-root inclusion/asymptotic remain prose.
