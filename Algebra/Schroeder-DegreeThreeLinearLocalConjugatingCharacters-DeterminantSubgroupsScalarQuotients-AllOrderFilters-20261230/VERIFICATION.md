@@ -1,0 +1,4 @@
+# Verification
+
+Exact frozen proof (12072 bytes) independently reconstructed by root and discovery. Checked all eight table entries and orbit-sum coefficients, split regular Jordan factor, scalar-multiplier fixed subgroups, Clifford reduction, regular quadratic bound, and q=2 exceptions. Primary ordinary table: Aburto-Hageman–Pantoja–Soto-Andrade arXiv:0901.0292v1 §2 p5, directly read; Steinberg 1951 and Green 1955 credited. Original Schroeder arXiv:2609.26464v2 §3 Conjecture 3.5. Focused historical and recent exact scope searches found source and classical table only, not matching filtered theorem. Direct raw WRS 14,045 index exact source/topic zero; own GitHub exact0901.0292 zero. Scope provisional priority, no broader conjecture claim.
+ Latest v2 (Dec 1) primary §3 Conjecture 3.5 unchanged; Theorem 3.6 remains PSU3 Weil only.
