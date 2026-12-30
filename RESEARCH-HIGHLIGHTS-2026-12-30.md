@@ -2,6 +2,7 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Probability | [Quenched Gaussian empirical profiles](Probability/Attali-QuenchedGaussianEmpiricalProfiles-AllSamplingShapes-SummableInfluence-20261230/README.md): all sampling shapes with exact displacement-overlap covariance and full bounded continuous summable-influence spin-system rates. |
 | Graph labeling | [Exact radio improvement number](Graph-Theory/BantvaVasoya-RadioLabeling-ExactImprovementNumber-BranchingLevelRegularTrees-20261230/README.md): complete binary trees of height at least two, and the specified branching level-wise regular trees, require exactly the leaves in one root branch to attain the radio lower bound. |
 | Formal graph algorithms | [Bandwidth sorted-role trace](Graph-Algorithms/GimaKimKohler-Depian-Bandwidth-VertexIntegrity-XP-SortedRoleMatching-20261230/Lean/SortedRoleTrace/README.md): fixed-bucket layout equivalence in Lean. |
 | Number theory and coding | [Exact modular-hole invariants](Number-Theory/HongZhaoQi-BinaryElementaryGroups-ExactModularHoleInvariants-DivisibleCodes-20261230/README.md): all nonzero residues for elementary abelian binary groups, exact zero-residue formulas through two-adic valuation two, and the higher-power divisible-code correspondence. |
