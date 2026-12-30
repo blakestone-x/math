@@ -1,0 +1,7 @@
+# Verification record
+
+- Frozen main module and Lie nilpotentizer proof: 9,606 bytes; companion solvable bipartite classification: 4,167 bytes (2026-12-30). Both independently reconstructed by the root and a separate proof reviewer. The large-field polynomial top coefficient cancels, so equality of field cardinality with module dimension is included. The solvable proof was independently checked at each Fitting-invariant block, Sylvester graph, and hypercentral quotient step.
+- Actual journal final Questions (Nov 20, 2026; Dec 10 reference-only correction) and arXiv2506.19758v1 Theorem 3.4 and questions directly inspected. Engel theorem, source nilpotentizer containment and original t(2,F₂) computation credited.
+- Direct source/title and focused own repository searches found no duplicate; live WRS archive 14,045 entries found no exact matching source/topic. Historical right Engel Lie module, nilpotentizer/hypercenter, and nilpotent graph bipartiteness searches returned source, group Engel literature and neighboring Lie superalgebra/Engel graph papers, not the exact module or solvable classification. No first generic Engel theorem claim.
+- Exploratory computation of 5,714 distinct pair-generated matrix Lie subalgebras in gl₃(F₂) and 300,000 randomized/sparse generator pairs in gl₄(F₂) found no counterexample to the module identity. These diagnostics do not establish the remaining small-field general case and are not used in the proofs.
+- Standalone PDF compiled twice and all pages visually inspected. No Lean formalization claimed.

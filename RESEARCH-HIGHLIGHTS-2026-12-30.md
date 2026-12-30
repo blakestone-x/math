@@ -127,4 +127,6 @@
 
 | Formal algorithms | [Directed TSP path forests and zero-cost rejoining](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/Lean/DenseZeroCycle/README.md): 71 total Lean declarations (53 additional), actual extraction, exact cost and path partition, dense completion and integrated rejoining. |
 
+| Lie algebra | [Nilpotentizer and hypercenter](Algebra/TowersGutierrezFernandez-Nilpotentizer-Hypercenter-ArbitraryCharacteristic-SolvableBipartitePhase-20261230/README.md): equality for all infinite fields, finite fields at least the dimension, and all solvable Lie algebras; exact solvable bipartite graph classification and separate counterexamples. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
