@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Further subexponential-time characterizations of $\mathsf{FPT}=\mathsf{W[1]}$: packing, exact cover and rainbow paths and cycles}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Koana and Kumabe (2026) ask which further natural problems admit subexponential parameterized algorithms exactly when $\mathsf{FPT}=\mathsf{W[1]}$. We give such equivalences for Exact Cover and Set Packing by universe size, Set Packing by solution size times rank, and rainbow paths and cycles by palette size. The rainbow hardness implications hold even for simple series-parallel graphs, including acyclic directed graphs for paths and instances in which every prescribed-endpoint path is shortest. A common bit-incidence selection construction gives logarithmic-parameter hardness transfers; the conditional algorithms follow from Koana and Kumabe's monotone circuit theorem. Compact set-packing reductions are credited as antecedents.
+\end{abstract}
+
+\section{Results and background}
+In the terminology of Koana and Kumabe \cite{KK}, a factor $2^{o(p)}$ is bounded by $2^{p/\delta(p)}$ for some computable positive nondecreasing $\delta(p)$ tending to infinity. Their Theorem 1.1 proves that $\mathsf{FPT}=\mathsf{W[1]}$ is equivalent to the existence of subexponential parameterized algorithms for several fundamental problems. Their broader Theorem 1.2 shows, under the collapse, that a monotone arithmetic circuit $C$ of size $s$ has its degree-$d$ multilinear monomial existence problem decidable in $2^{o(d)}s^{O(1)}$ time. In Section 4 they ask for further problems of this kind.
+
+\begin{theorem}\label{thm}
+Each of the following statements is equivalent to $\mathsf{FPT}=\mathsf{W[1]}$. The stated time bound is $2^{o(p)}$ times a polynomial in the full input size.
+\begin{enumerate}
+\item Exact Cover, parameter $p$ the universe size, admits this bound.
+\item Set Packing, parameter $p$ the universe size, admits this bound.
+\item Set Packing, parameter $p=t r$ where $t$ sets are requested and $r$ is the largest set size, admits this bound.
+\item Rainbow $s$--$t$ Path, parameter $p$ the number of edge colors, admits this bound, for undirected or directed graphs, even restricted to two-terminal series-parallel graphs (acyclic in the directed case). The same equivalence holds if the path must be shortest, or must use every color.
+\item Rainbow Cycle, parameter $p$ the number of edge colors, admits this bound, for undirected or directed graphs, even when the underlying graph is series-parallel. The same equivalence holds if the cycle must use every color.
+\end{enumerate}
+\end{theorem}
+
+Each restriction and variation in the theorem is itself an equivalence, not merely a consequence of the unrestricted statement. In contrast, ordinary undirected $k$-Path is known to have a subexponential parameterized algorithm without assuming the collapse \cite{KK}.
+
+We use a common compact packing construction of the kind pioneered by Gadekar \cite{Gadekar}, who already established logarithmic-universe Clique reductions for set packing and related compact problems (in particular Theorem 4). Our contribution is the exact subexponential equivalences using the new monotone circuit theorem and the rainbow graph variants.
+
+\section{A compact selection construction}
+Reduce from Multicolored Clique, with $k\ge2$ color classes $V_1,\dots,V_k$, each of size at most $N\ge2$; within-class edges may be ignored. Give each vertex within a class a distinct binary identifier of length $\ell=\lceil\log_2 N\rceil$. Cases of empty classes, missing pair groups, or trivial $k,N$ are directly decided and mapped to fixed yes/no instances if necessary.
+
+Let there be $g=k+\binom{k}{2}$ selection groups, one for each class $i$ and one for each unordered pair $\{i,j\}$. The universe $U$ has one token for each group, and for every incidence of a class $i$ with a pair group $e$ containing $i$, and every position $b\in[\ell]$, two distinct elements
+\[
+ (i,e,b,0),\quad (i,e,b,1).
+\]
+Therefore $|U|=g+2k(k-1)\ell=O(k^2\log(N+2))$.
+
+For each vertex $v\in V_i$, introduce an option set in group $i$. It contains the group token and the element $(i,e,b,\operatorname{bit}_b(v))$ for each incident pair group $e$ and bit $b$.
+
+For each edge $uv$ between $V_i$ and $V_j$, introduce an option set in group $e=\{i,j\}$. It contains the pair token and elements
+\[
+ (i,e,b,1-\operatorname{bit}_b(u)),\quad
+ (j,e,b,1-\operatorname{bit}_b(v))
+ \qquad(b\in[\ell]).
+\]
+
+A disjoint collection contains at most one option from each group. A packing of at least $g$ options, or an exact cover of the universe, therefore chooses exactly one from each group. At each incidence and bit, the selected vertex option and the selected pair option occupy different slots if and only if the vertex bit agrees with the corresponding selected edge endpoint bit. Identifiers are injective within each class. Thus disjointness forces every selected edge to join the selected vertices in its two classes, giving a multicolored clique.
+
+Conversely a clique selects one vertex and one edge option in each relevant group. The selected sets are disjoint and cover each token and both slots of every incidence-bit pair. They are simultaneously a packing of size $g$ and an exact cover. All descriptions have polynomial size. Their maximum set size is at most $1+\max(k-1,2)\ell$, so the packing parameter $g r$ is $O(k^3\log(N+2))$. This proves the three packing/cover reductions.
+
+\section{Rainbow paths and cycles on series-parallel graphs}
+Make a chain of $g$ two-terminal gadgets with consecutive endpoints $s_0,\dots,s_g$. For every option in group $j$, create a path between $s_{j-1}$ and $s_j$ with private internal vertices. Its edges are colored by the distinct elements of that option, in any order. Each option has at least two elements, making the graph simple. All option paths in a given group have the same length: $1+(k-1)\ell$ for a vertex group, and $1+2\ell$ for a pair group.
+
+The underlying graph is two-terminal series-parallel by construction. Orienting every branch forward yields an acyclic digraph. A simple $s_0$--$s_g$ path, undirected or directed, selects exactly one complete branch in every group. It is rainbow precisely when these options are disjoint. Further, every such path has the same length and hence is a shortest path, and every successful rainbow path uses every element of $U$. Both the shortest and all-colors variants therefore have the same yes/no condition.
+
+For cycles, add the closing edge $s_gs_0$ with one fresh color (or arc $s_g\to s_0$ for directed cycles). This is a further parallel composition, preserving the underlying series-parallel property. An undirected simple cycle without the closing edge lies in one group and consists of two branches, which repeat the mandatory group-token color. It is not rainbow. The directed graph without the closing edge is acyclic. Thus every rainbow cycle includes the closing edge and corresponds to a rainbow path through all groups. Every successful cycle uses all its palette colors.
+
+In either construction the palette has size at most $|U|+1=O(k^2\log(N+2))$. It is legitimate to measure the actual colors present in the graph: in any yes-instance every universe element appears; if an element is absent, the original selection cannot be an exact cover or a packing of all groups. In all cases the logarithmic upper bound suffices.
+
+\section{Logarithmic parameter transfer}
+Each constructed instance has polynomial input size and parameter $p\le a(k)\log_2(N+2)$ for a computable $a$. Suppose any of the specified targets has a $2^{o(p)}\operatorname{poly}(\text{input})$ algorithm in the effective sense above. Choose a computable threshold $P(k)$ with $\delta(p)\ge a(k)$ for $p\ge P(k)$. For these parameters, $2^{p/\delta(p)}\le N+2$. For smaller $p$ this factor has a finite computable bound depending only on $k$. The composed running time is therefore fixed-parameter tractable in $k$. Since Multicolored Clique is W[1]-complete, each subexponential solver implies $\mathsf{FPT}=\mathsf{W[1]}$. This implication uses no ETH assumption.
+
+\section{Subexponential algorithms under the collapse}
+For the converse we use Theorem 1.2 of \cite{KK} directly. All circuits below are monotone with polynomial description size. Testing multiple degrees up to $O(p)$ preserves the effective subexponential bound, since the maximum of $2^{o(d)}$ for $d\le O(p)$ is $2^{o(p)}$ (split at a fixed threshold for any prescribed exponent accuracy).
+
+\paragraph{Exact Cover.}
+For each set $S$ form the monomial $m_S=\prod_{u\in S}x_u$. The monotone circuit
+\[
+ \prod_{S}(1+m_S)
+\]
+has a multilinear monomial of degree $|U|$ iff the selected sets are disjoint and cover $U$. Apply the circuit theorem at that degree.
+
+\paragraph{Set Packing.}
+For indexed sets $S_1,\ldots,S_m$ use
+\[
+ P_{i,j}=P_{i-1,j}+m_{S_i}P_{i-1,j-1},
+\]
+where $P_{0,0}=1$ and impossible indices have value zero. A term of $P_{m,t}$ selects exactly $t$ sets. Such a term is multilinear iff they are pairwise disjoint; its degree is at most $\min(|U|,tr)$. Thus test all positive degrees up to this bound, and separately detect the constant term if empty sets are permitted. The circuit sizes and degree loop are polynomial in the input ($t>m$ is immediately impossible). This works for either parameter.
+
+\paragraph{Rainbow paths.}
+Use variable families $x_v$ for vertices and $y_a$ for colors, with no overlap between the two families. For a fixed start $s$, set $P_{0,s}=x_s$ and $P_{0,v}=0$ for $v\ne s$. Define
+\[
+ P_{j,v}=x_v\sum_{u\to v}y_{\operatorname{color}(uv)}P_{j-1,u},
+\]
+taking both directions of an undirected edge. Terms correspond to walks of length $j$ and have degree $2j+1$. Multilinearity is equivalent to distinct vertices and distinct edge colors, precisely a rainbow simple path. If the palette has size $p$, test $P_{j,t}$ for $1\le j\le p$ (take the trivial zero-length path separately). For all-colors paths test only $j=p$; for shortest paths find the ordinary distance $d(s,t)$ and test only that degree/length, rejecting if it exceeds $p$ or is infinite. The all-colors-shortest combination additionally requires $d(s,t)=p$. This proves the conditional algorithm even on unrestricted graphs.
+
+\paragraph{Rainbow cycles.}
+For each start $s$ and length $j\le p$ (at least three in undirected simple graphs, at least two in loopless directed graphs), use the same recurrence for $j-1$ steps and close with
+\[
+ Q_{j,s}=\sum_{u:\,u\to s}y_{\operatorname{color}(us)}P_{j-1,u}.
+\]
+The final return does not multiply by another $x_s$. Every term has degree $2j$ and is multilinear precisely when it is a rainbow simple cycle with its initial vertex repeated only at the closing step. Enumerate starts and lengths, or take only $j=p$ for the all-colors variant.
+
+Thus under the collapse every listed problem has the indicated deterministic subexponential algorithm. Together with the reductions, this proves Theorem~\ref{thm}. The general monotone-circuit method and compact-gadget antecedent are credited; no unconditional subexponential claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{KK} T. Koana, S. Kumabe, On Problems Exactly as Hard as $\mathsf{FPT}=\mathsf{W[1]}$, \href{https://arxiv.org/abs/2612.10657v1}{arXiv:2612.10657v1}, 2026. Theorem 1.2 and Section 4.
+\bibitem{Gadekar} A. Gadekar, On the Parameterized Complexity of Compact Set Packing, Algorithmica 86 (2024), 3579--3597. \href{https://doi.org/10.1007/s00453-024-01269-6}{DOI}.
+\end{thebibliography}
+\end{document}
