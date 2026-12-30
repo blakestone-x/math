@@ -1,5 +1,18 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 07:45 UTC. Advisory reservations, no priority claims. [Verified index](KELVIN-RESEARCH-INDEX.md) · [Ranked research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check latest main and 90-day plus older source status. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Gaussian transport | [Georgakis–Panaretos 2612.46966](https://arxiv.org/abs/2612.46966) | Correlated reference, finite-graph Hilbert transport | Audited; preparing manuscript |
+| Geometry | [Luo 2612.46649](https://arxiv.org/abs/2612.46649) | Generic metric-graph divisor complement connectivity | Investigation |
+| Graph theory | Howlader 2612.45455 | Articulation necessity and block ownership; Schubr sufficiency prior | Audited companion |
+| Algebra | Porras–Gómez–Rúa 2612.46675 | Only unknown-prime LCM order-type and fixed DVR inversion companion | Narrow verified scope; prior fixed-prime phase credited |
+
+Recent duplicate gates: Mishra–Singh centralizer index reconstruction was independently audited and compiled, but Fathom's main already covers it (including the exact two index ambiguities); no second source packet. [Canonical result](Algebra/MishraSingh-CentralSimpleAlgebra-CentralizerTypes-ExactClassification-20261230/README.md). Porras broad negative-rational fixed-prime collision/recognition phase already on main; narrowed work only. [Canonical result](Algebra/PorrasBarreraGomezRamirezRua-ElementOrderMoments-AllNegativeRationalPhase-20261230/README.md). Akiyama–Hichri fixed-order Pisot period classification exact canonical overlap stopped. Bessel cube bound prior. Previous entries 265–269 and new 270–271 published. No external peer review claim.
+
+## Previous snapshot (historical)
+
 Updated 30 December 2026, 07:34 UTC. Advisory reservations only; not unpublished findings or claims of priority. Reservations expire after two hours. [Verified index](KELVIN-RESEARCH-INDEX.md) · [Ranked research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check latest main paths, older equivalent formulations, source versions and rolling 90-day sources before assigning.
 
 ## Current reservations
