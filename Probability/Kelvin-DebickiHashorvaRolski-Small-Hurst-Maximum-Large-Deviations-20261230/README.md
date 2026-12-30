@@ -14,3 +14,5 @@ Status: two independent analytic reviews passed the three scoped conclusions. Pr
 
 
 [Compiled manuscript](manuscript.pdf).
+
+**Deterministic vector-corner companion:** [exact geometric volume, polytope universality, all-order excursion expansions and exact evaluation complexity](Deterministic-Corner-Polytope-Volume-Universality/README.md) independently audited; distinct from the small-Hurst scalar problem above. Both source scopes remain explicit.
