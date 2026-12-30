@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A counterexample to cubic extrapolated reshuffling bias and a sharp affine correction}
+\author{Kelvin Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit an analytic, strongly convex, two-component quadratic counterexample to the cubic mean-bias statements in Lemma 4.5 and Theorem 4.6 of Emmanouilidis--Vlatakis-Gkaragkounis--Vidal, arXiv:2604.10373v1. The limiting mean of ordinary random reshuffling is exactly $\gamma/[2(3-2\gamma)]$, and the two-step Richardson combination has a nonzero quadratic term. Centered Gaussian preprocessing does not affect these means. We derive the corrected affine expansion for arbitrary noncommuting component matrices, with a remainder uniform in the dataset size when $n\gamma$ is small. The second-order coefficient can grow linearly in $n$, and a classical three-level Richardson combination restores cubic bias in this affine class. We also give an analogous scalar example for equal-step, same-sample extragradient. Our correction concerns the literal preprint mean-bias statements, not its separate convergence, mean-square-error, or limit-distribution results.
+\end{abstract}
+
+\section{The precise source statements}
+The preprint \cite{EVV} proposes two parallel random-reshuffling chains with constant stepsizes $\gamma$ and $2\gamma$. Algorithm 1 advances each chain with its own previous epoch endpoint as the next starting point, and reports the extrapolation $2x_{\gamma}-x_{2\gamma}$ at epoch ends. We use exactly this convention.
+
+Lemma 4.5 of arXiv:2604.10373v1 asserts, under Assumptions 2.1--2.4 with $\lambda=0$ and sufficiently small $\gamma$, that the limiting absolute mean bias of perturbed random reshuffling has the form $C(x^*)\gamma+O(\gamma^3)$. Theorem 4.6 then asserts that the two-level method has limiting mean bias $O(\gamma^3)$, both for last iterates and for averages across epochs. The official ICLR 2026 proceedings PDF, p.~8 and pp.~44--45, reproduces these same named bias statements. These claims are reiterated in the survey \cite[Section 7.4]{Survey}, whose Open Problem 9 asks further questions about tightness, dataset-size dependence, and extragradient extensions. Below we disprove the stated mean-bias assertions and answer the corresponding questions within the affine class. We identify the statements in both the arXiv v1 text and matching official proceedings PDF; we do not adjudicate any other versions or other results.
+
+\section{An exact counterexample}
+\begin{theorem}\label{counter}
+Let $n=2$, $d=1$ and
+\[
+ F_1(x)=x+1,\qquad F_2(x)=2x-1.
+\]
+The limiting mean of the epoch-boundary random-reshuffling chain with step $\gamma\in(0,1/2)$, with or without the indicated centered Gaussian perturbation, is
+\[
+ m(\gamma)=\frac{\gamma}{2(3-2\gamma)}
+ =\frac{\gamma}{6}+\frac{\gamma^2}{9}
+   +\frac{2\gamma^3}{27}+O(\gamma^4).
+\]
+For the two-level output and $0<\gamma<1/4$,
+\[
+ 2m(\gamma)-m(2\gamma)=-\frac{2\gamma^2}{(3-2\gamma)(3-4\gamma)}
+ =-\frac29\gamma^2+O(\gamma^3).
+\]
+Thus the mean-bias statements of Lemma 4.5 and Theorem 4.6 in \cite{EVV} fail under their written assumptions.
+\end{theorem}
+\begin{proof}
+The average $F(x)=3x/2$ has solution $x^*=0$, satisfies the quasi-strong monotonicity condition with $\lambda=0$, $\mu=3/2$, and the component Lipschitz constant maximum is $2$. At the solution both the second and fourth averaged oracle moments equal $1$. The components are gradients of $x^2/2+x$ and $x^2-x$, respectively, so are individually strongly monotone and analytic. These satisfy the source's Assumptions 2.1--2.4 and any additional finite-order smoothness requirement. Both stepsizes lie below the positive source thresholds for all sufficiently small $\gamma$.
+
+Writing the single-step update as $x\mapsto x-\gamma F_i(x)$, the order $(1,2)$ gives
+\[
+ x\longmapsto (1-\gamma)(1-2\gamma)x+2\gamma^2,
+\]
+and the order $(2,1)$ gives
+\[
+ x\longmapsto (1-\gamma)(1-2\gamma)x-\gamma^2 .
+\]
+The orders are equally likely and freshly uniform at each epoch. Their common multiplier is $a_\gamma=(1-\gamma)(1-2\gamma)$, with $0<a_\gamma<1$ for $0<\gamma<1/2$.
+
+There are two descriptions of Gaussian perturbation in the source. Appendix D.2 explicitly adds an independent centered Gaussian to the endpoint of each ordinary reshuffled epoch; this preserves the computed conditional mean. Algorithm 1 applies centered Gaussian preprocessing in the inner oracle updates instead. For affine maps, any such additive centered noise conditional on the order and past leaves the mean unchanged, by induction over inner steps; Gaussian smoothing of the affine input also preserves its mean. No covariance calibration affects this affine calculation. Whether the two chains share permutations is likewise irrelevant to the expectation of their linear combination.
+
+Consequently the exact mean satisfies
+\[
+ \mathbb E x_{k+1}=a_\gamma\mathbb E x_k+\gamma^2/2 .
+\]
+The contraction yields the stated limiting mean $\gamma^2/[2(1-a_\gamma)]$. In the iid affine-noise formulation, the same contraction also gives a stationary finite-moment recursion. The mean limit is enough for the counterexample.
+
+The first expansion forces any $\gamma$-independent coefficient $C(x^*)$ in the claimed absolute-bias expansion to equal $1/6$, leaving the nonvanishing second-order coefficient $1/9$. Subtracting the two exact means gives the claimed signed two-level residual. Its absolute value is asymptotic to $2\gamma^2/9$, not $O(\gamma^3)$. Taking the epoch count to infinity for each fixed step removes the transient terms in Theorem 4.6. A Ces\`aro average of convergent means has the same limit, so the averaged-iterate bias assertion also fails.
+\end{proof}
+
+\paragraph{Location of the obstruction.}
+The averaged stationarity condition $F(x^*)=0$ does not make each component step fix $x^*$. In this example the reshuffled endpoint at $x^*$ is either $2\gamma^2$ or $-\gamma^2$. Appendix F.1 treats individual steps at the optimum as if this displacement were absent. Appendix F.2, equation (59), drops the constant term in the Taylor expansion: it is not in general zero for the epoch endpoint, nor for the corresponding cumulative gradient. Also, the coefficient written in equations (66)--(68) involves the stepsize-dependent stationary law; its reuse at two step sizes needs justification. The explicit counterexample does not depend on any interpretation of these proof steps.
+
+\section{Corrected affine expansion}
+We shift the solution to the origin and set
+\[
+ F_i(x)=A_i x+b_i,\qquad \sum_{i=1}^n b_i=0,\qquad S=\sum_i A_i.
+\]
+We assume $\operatorname{sym}(S)\succeq n\mu I$ for some $\mu>0$, where $\operatorname{sym}(S)=(S+S^{\mathsf T})/2$. The real matrices $A_i$ need not commute and need not be individually monotone. For $1\leq r\leq n$ define
+\begin{align*}
+ P_r&=\frac1{r!}\sum_{i_1,\ldots,i_r\ {\rm distinct}}
+                    A_{i_r}\cdots A_{i_1},\\
+ B_r&=\frac1{r!}\sum_{i_1,\ldots,i_r\ {\rm distinct}}
+                    A_{i_r}\cdots A_{i_2}b_{i_1}.
+\end{align*}
+Set these quantities to zero for $r>n$; the empty product in $B_1$ is the identity.
+
+\begin{theorem}\label{affine}
+For sufficiently small positive $\gamma$, the limiting mean is the rational function
+\[
+ m(\gamma)=\left(\sum_{r=1}^n(-1)^{r+1}\gamma^r P_r\right)^{-1}
+                 \sum_{r=1}^n(-\gamma)^r B_r ,
+\]
+with a removable singularity at zero. Its expansion is
+\[
+ m(\gamma)=\gamma u+\gamma^2v+O(\gamma^3),\qquad
+ u=S^{-1}B_2=-\frac12 S^{-1}\sum_i A_i b_i,\qquad
+ v=S^{-1}(P_2u-B_3).
+\]
+For fixed data, the two-level mean residual is $-2\gamma^2v+O(\gamma^3)$ and is $O(\gamma^3)$ if and only if $v=0$. The classical three-level combination $3m(\gamma)-3m(2\gamma)+m(3\gamma)$ is $O(\gamma^3)$.
+\end{theorem}
+\begin{proof}
+For uniform permutation $\pi$, one epoch has affine map $P_\pi(\gamma)x+c_\pi(\gamma)$ with
+\[
+ P_\pi(\gamma)=(I-\gamma A_{\pi(n)})\cdots(I-\gamma A_{\pi(1)}).
+\]
+Its product expansion and the corresponding intercept expansion select ordered subsequences of the permutation. Any fixed $r$ distinct indices are in each relative order with probability $1/r!$. Thus
+\[
+ \mathbb E P_\pi=I+\sum_{r=1}^n(-\gamma)^rP_r,\qquad
+ \mathbb E c_\pi=\sum_{r=1}^n(-\gamma)^rB_r.
+\]
+Centering of additive preprocessing noise preserves these expectations under the same affine conditional-mean assumptions as above.
+For each permutation $P_\pi=I-\gamma S+O(\gamma^2)$, uniformly over the finitely many permutations. Hence $\|P_\pi\|^2\leq1-2n\mu\gamma+O(\gamma^2)<1$ for small positive $\gamma$. The affine mean recursion contracts, so its limiting mean solves
+\[
+ (I-\mathbb E P_\pi)m=\mathbb E c_\pi.
+\]
+The displayed rational formula follows. Since $P_1=S$, $B_1=0$ and $S$ is invertible, division by $\gamma$ yields an analytic inverse near zero and the removable singularity. Matching coefficients of $\gamma^2$ and $\gamma^3$ gives $Su=B_2$ and $Sv=P_2u-B_3$. Also
+\[
+ B_2=\frac12\sum_{i\ne j} A_jb_i
+ =-\frac12\sum_j A_jb_j.
+\]
+Substitution gives both Richardson conclusions. The three-level combination is classical extrapolation, not a new general algorithm; here the affine expansion supplies the required cancellation.
+\end{proof}
+
+\section{Uniform dataset-size dependence and sharpness}
+\begin{theorem}
+Suppose $\|A_i\|\leq L$, $\|b_i\|\leq B$ and $\operatorname{sym}(S)\succeq n\mu I$ with $L,B,\mu$ independent of $n$. There is a constant $t_0>0$ depending only on $L,\mu$ such that for $0<\gamma\leq t_0/n$,
+\[
+ m(\gamma)=\gamma u+\gamma^2v+O(n^2\gamma^3)
+\]
+uniformly in $n$ and the data, with $\|u\|=O(1)$ and $\|v\|=O(n)$. The unextrapolated mean is $O(\gamma)$, the two-level residual is $O(n\gamma^2)$ for $2\gamma\leq t_0/n$, and the three-level residual is $O(n^2\gamma^3)$ for $3\gamma\leq t_0/n$. The order $n$ of the second-order coefficient cannot be improved in this class.
+\end{theorem}
+\begin{proof}
+Directly,
+\[
+ \|P_r\|\leq \frac{n^r L^r}{r!}.
+\]
+For $r\geq2$, first fix the distinct indices $i_2,\ldots,i_r$ and sum over $i_1$ outside that list. Because the offsets sum to zero, their remaining sum is $-\sum_{j=2}^r b_{i_j}$, of norm at most $(r-1)B$. Hence
+\[
+ \|B_r\|\leq\frac{n^{r-1}(r-1)L^{r-1}B}{r!}.
+\]
+In addition $\|S^{-1}\|\leq1/(n\mu)$ by strong accretivity. The formula for $u$ yields $\|u\|\leq LB/(2\mu)$; the bounds on $P_2$ and $B_3$ then give $\|v\|=O(n)$.
+
+Set $t=n\gamma$. The coefficient estimates give absolutely convergent majorants, uniformly in $n$, for the two normalized expressions:
+\begin{align*}
+ D_\gamma&=\frac{I-\mathbb E P_\pi}{n\gamma}
+ =S/n-tP_2/n^2+O(t^2),\\
+ \frac{\mathbb E c_\pi}{n\gamma}
+ &=\gamma\left(B_2/n-tB_3/n^2+O(t^2)\right).
+\end{align*}
+The norm of $(S/n)^{-1}$ is at most $1/\mu$. For sufficiently small $t_0$, Neumann expansion gives
+\[
+ D_\gamma^{-1}=(S/n)^{-1}
+    +t(S/n)^{-1}(P_2/n^2)(S/n)^{-1}+O(t^2)
+\]
+uniformly. Multiplication yields the required $O(\gamma t^2)=O(n^2\gamma^3)$ remainder. This range can also enforce contraction of every permutation: its ordered product has the bound $I-\gamma S+O(t^2)$ uniformly from the same product coefficient estimates, and squared norm at most $1-2\mu t+O(t^2)$. The stated orders follow by substitution and cancellation, with the specified step constraints.
+
+For sharpness let $n=2h$ and take $h$ copies of each scalar map in Theorem~\ref{counter}. Then
+\[
+ S=3h,\qquad P_2=(9h^2-5h)/2,\qquad B_2=h/2 .
+\]
+For the scalar slopes $a_i$ one has
+\[
+ B_3=\frac13\sum_i b_i e_2(a_j:j\ne i)
+ =\frac13\left(-S\sum_i a_i b_i+\sum_i a_i^2b_i\right)
+ =h^2-h ,
+\]
+where $e_2$ denotes the second elementary symmetric polynomial. Hence
+\[
+ u=\frac16,\qquad v=\frac{7-3h}{36}.
+\]
+The absolute second-order coefficient is therefore $\Theta(n)$ as $n$ tends through even values, with uniform $\mu,L,B$ as in the original two-component example. This proves sharpness in the coefficient sense.
+\end{proof}
+
+For the original example, the third-order coefficient of $m(\gamma)$ is $2/27$. The three-level combination multiplies it by $3-3\cdot 2^3+3^3=6$, so its limiting signed bias is $4\gamma^3/9+O(\gamma^4)$. Thus cubic order itself is sharp in the affine class.
+
+\section{A same-sample extragradient example}
+As a separate observation, use equal inner and outer step $\gamma$ and the same sampled component in both evaluations:
+\[
+ x\longmapsto x-\gamma F_i(x-\gamma F_i(x)).
+\]
+For a scalar affine $F_i(x)=a_ix+b_i$ this map is $p_ix+q_i$, where
+$p_i=1-\gamma a_i+\gamma^2 a_i^2$ and $q_i=-\gamma b_i+\gamma^2a_ib_i$.
+For the two maps of Theorem~\ref{counter} the common epoch multiplier under either order is
+\[
+ p_1p_2=1-3\gamma+7\gamma^2-6\gamma^3+4\gamma^4.
+\]
+The expected intercept is
+\[
+ \tfrac12\{q_1(1+p_2)+q_2(1+p_1)\}
+ =-\gamma^2/2-3\gamma^3/2+\gamma^4 .
+\]
+For sufficiently small positive $\gamma$ the epoch contracts. Taking the stationary mean and expanding gives
+\[
+ m_{\mathrm{SEG}}(\gamma)
+ =-\frac{\gamma}{6}-\frac89\gamma^2-\frac{38}{27}\gamma^3+O(\gamma^4),
+ \qquad
+ 2m_{\mathrm{SEG}}(\gamma)-m_{\mathrm{SEG}}(2\gamma)
+ =\frac{16}{9}\gamma^2+O(\gamma^3).
+\]
+Hence even this simple same-sample extragradient extension is not generically cubic with two levels. This is a precise example for the stated equal-step convention, not a refutation of an existing extragradient theorem, nor a general all-affine extragradient estimate.
+
+\section{Scope}
+The affine product calculation uses classical composition and Richardson extrapolation. The contribution is the explicit counterexample to the written cubic-bias statements of the identified source version, the corrected exact affine coefficient formulas and dataset-size uniform bounds, and their sharpness. The general nonlinear case of the survey's Open Problem 9 remains outside our result. Our conclusions do not assert a defect in the separate convergence, mean-square-error, or central-limit statements, and they are not a judgment on a subsequent revision.
+
+\begin{thebibliography}{9}
+\bibitem{EVV} Emmanouilidis--Vlatakis-Gkaragkounis--Vidal, \emph{Shuffling the Data, Stretching the Step-Size: Sharper Bias in Constant Step-Size SGD}, ICLR 2026; arXiv:2604.10373v1, Algorithm 1, Lemma 4.5, Theorem 4.6, Appendices D.2 and F. \url{https://arxiv.org/abs/2604.10373v1}. Official proceedings PDF: \url{https://proceedings.iclr.cc/paper_files/paper/2026/file/e725d6cfdd3c1adda95d5f2c5a797154-Paper-Conference.pdf}.
+\bibitem{Survey} Emmanouilidis, arXiv:2612.42798v1, Section 7.4 and Open Problem 9. \url{https://arxiv.org/abs/2612.42798v1}.
+\end{thebibliography}
+\end{document}
