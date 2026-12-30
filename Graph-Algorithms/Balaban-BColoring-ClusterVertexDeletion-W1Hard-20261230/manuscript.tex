@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Wone}{\ensuremath{\mathsf{W[1]}}}
+\title{The Hardness of \(b\)-Coloring Parameterized by\\Distance to Cluster Graphs}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Balab\'an asks whether \(b\)-Coloring is fixed-parameter tractable with respect to the vertex-deletion distance to a cluster graph. We show that it is \Wone-hard under this parameterization, even on connected graphs supplied with a deletion set that induces a clique. The same holds for the problem of deciding whether the \(b\)-chromatic number is at least a given integer. Our reduction from Exact Unary Bin Packing uses the saturation of the number of available witnesses for colors absent from the deletion set, together with exact degree constraints at that set.
+\end{abstract}
+
+\section{Introduction}
+A \emph{\(b\)-coloring} is a proper vertex coloring in which each color class contains a vertex adjacent to a vertex of every other color. Such a vertex is a \emph{\(b\)-vertex}. The problem \(b\)-Coloring asks whether a graph has a \(b\)-coloring using exactly \(k\) colors. The \(b\)-chromatic number \(\chi_b(G)\) is the largest number of colors in any \(b\)-coloring of \(G\); the related decision problem \(b\)-Chromatic Number asks whether \(\chi_b(G)\ge k\) \cite{balaban,irving}.
+
+A cluster graph is a disjoint union of cliques. Its vertex-deletion distance is the minimum number of vertices whose removal leaves a cluster graph. Balab\'an \cite[Section 1, Future research directions]{balaban} asks if \(b\)-Coloring is fixed-parameter tractable with respect to this parameter, after noting earlier tractability for the more restrictive twin-cover parameter \cite{jaffke}. His new fixed-parameter algorithms by distance to co-cluster and feedback edge number concern different graph parameters. We give a negative answer, unless \(\mathsf{FPT}=\Wone\).
+
+\begin{theorem}
+Both \(b\)-Coloring and \(b\)-Chromatic Number are \Wone-hard parameterized by vertex-deletion distance to cluster graphs. This holds on connected simple graphs, even when a modulator inducing a clique is supplied.
+\end{theorem}
+
+The proof is based on an exact capacity balance. The anonymous colors (those not used on the modulator) can have at most as many witnesses as there are anonymous colors. Attainment forces every modulator vertex to be a \(b\)-vertex. Exact neighborhood sizes then make those vertices enforce a partition of the anonymous colors into bins.
+
+\section{The reduction}
+Unary Bin Packing is \Wone-hard parameterized by its number of bins \cite{bin}. We may assume that the input consists of positive integer weights \(w_1,\ldots,w_m\) and \(p\ge2\) bins of positive capacity \(B\), with
+\[
+W:=\sum_{i=1}^m w_i=pB.
+\]
+Indeed, if the total exceeds \(pB\), reject; otherwise append \(pB-\sum_i w_i\) unit items. The resulting exact packing exists if and only if the original does. An item larger than \(B\), zero capacities, and \(p\le1\) are settled directly. If necessary cap \(B\) at the original total to ensure polynomial unary size; if \(p\) exceeds the number of original items, the instance is trivial after checking each item. We map trivial yes/no instances to \(K_2\) with requested number of colors two/three, respectively.
+
+Put
+\[
+a=p(W+1),\qquad r=p+1,\qquad K=a+r=a+p+1.
+\]
+Construct the modulator \(S\) as a clique on vertices \(b_1,\ldots,b_p,z\). All components of \(G-S\) are the following disjoint cliques. No additional edges are present.
+
+\paragraph{Base clique.}
+The clique \(C_0\) has order \(K-1=a+p\). It has \(a\) distinguished vertices partitioned into groups \(T_1,\ldots,T_p\), each of size \(W+1\). A vertex of \(T_j\) is adjacent to exactly the vertices \(b_l\) for \(l\ne j\) among \(b_1,\ldots,b_p\). Partition \(T_j\) into \(T_j^+\) of size \(W+1-B\), adjacent also to \(z\), and \(T_j^-\) of size \(B\), not adjacent to \(z\). The remaining \(p\) vertices of \(C_0\) are padding vertices with no neighbors in \(S\).
+
+\paragraph{Item cliques.}
+For each item \(i\) add a clique \(C_i\) of order \(K-1\). For each \(j\in[p]\), it has a group \(U_{ij}\) of \(w_i\) distinguished vertices, each having sole neighbor \(b_j\) in \(S\). Its remaining \(a+p-pw_i\) vertices are padding with no neighbors in \(S\).
+
+\paragraph{Other components.}
+For each \(j\), add one singleton \(d_j\) adjacent only to \(b_j\). Add an auxiliary clique \(C_z\) of order \(a\), every vertex of which has sole neighbor \(z\) in \(S\).
+
+The graph is connected: each listed clique attaches to the clique \(S\), since \(p\ge2\) and all original weights are positive. Deleting \(S\) yields a cluster graph, so the parameter is at most \(p+1\). The construction has polynomial size: there are \(m+2\) nonsingleton cliques, each of order at most \(a+p\), and \(O(p)\) other vertices. All padding counts are nonnegative. We request exactly \(K\) colors.
+
+\section{Witness saturation}
+Consider any proper coloring with \(K\) colors. The colors on \(S\) are distinct, and we call those \(r\) colors \emph{named}; the other \(a\) colors are called \emph{anonymous}. We first count the possible \(b\)-vertices outside \(S\).
+
+\begin{lemma}
+There are at most \(a-W\) \(b\)-vertices in \(C_0\), at most \(w_i\) in each \(C_i\), and none in \(C_z\) or among the singletons \(d_j\).
+\end{lemma}
+\begin{proof}
+Each clique of order \(K-1\) contains exactly \(K-1\) distinct colors. A vertex there is a \(b\)-vertex exactly when it sees the unique missing color in \(S\). If the missing color is anonymous, there is no such vertex. Otherwise its \(b\)-vertices are precisely the neighbors of the unique modulator vertex of the missing color.
+
+For \(C_0\), if the missing color is that of \(z\), the number is \(p(W+1-B)=a-W\). If the missing color is that of \(b_j\), it is \(a-W-1\). For \(C_i\), omitting the color of \(b_j\) gives exactly \(w_i\) such vertices; omitting the color of \(z\) gives none. Padding vertices never qualify. Finally, vertices of \(C_z\) have degree \(a<K-1\), and singletons have degree one, so none is a \(b\)-vertex.
+\end{proof}
+
+\begin{lemma}
+If the coloring is a \(b\)-coloring, then:
+\begin{enumerate}
+\item every \(b\)-vertex outside \(S\) has an anonymous color, and every vertex of \(S\) is a \(b\)-vertex;
+\item the base clique omits the color of \(z\), and each item clique \(C_i\) omits the color of some \(b_{j(i)}\);
+\item every distinguished vertex in the base and item cliques, and every singleton \(d_j\), is colored anonymously.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All \(a\) anonymous colors need distinct witnessing vertices outside \(S\). The preceding upper bound on the number of available witnesses is
+\[
+(a-W)+\sum_i w_i=a.
+\]
+It is therefore attained, with each outside witness having a distinct anonymous color. No named color has a witness outside \(S\), so each vertex of \(S\) must be a \(b\)-vertex. Attainment forces the unique missing colors stipulated in part 2.
+
+The outside neighborhood of \(b_j\) has cardinality
+\[
+(a-W-1)+W+1=a:
+\]
+these neighbors are all the base distinguished vertices outside \(T_j\), the \(W\) item vertices in \(\bigcup_i U_{ij}\), and \(d_j\). Since \(b_j\) is a \(b\)-vertex, these \(a\) neighbors must have all the anonymous colors exactly once each. Every distinguished base vertex belongs to the outside neighborhood of some \(b_j\) because \(p\ge2\); the remaining distinguished and singleton vertices do so by construction. This proves part 3.
+\end{proof}
+
+\section{Soundness and completeness}
+Suppose first that a \(b\)-coloring with \(K\) colors exists. Let \(A_j\) be the colors on the base group \(T_j\). By witness saturation these are disjoint sets of anonymous colors, each of size \(W+1\), and partition all \(a\) anonymous colors.
+
+Every color not in \(A_j\) already appears at a base vertex adjacent to \(b_j\). Its outside neighborhood contains each anonymous color exactly once, so the item vertices in \(\bigcup_i U_{ij}\) and \(d_j\) have colors forming a bijection onto \(A_j\). In particular an outside witness in an item group \(U_{ij}\) has its color in \(A_j\).
+
+The \(B\) colors on \(T_j^-\) have no base witness: the missing base color is that of \(z\), and these vertices are not adjacent to \(z\). Those colors must be witnessed in item cliques. By the previous paragraph, only item groups \(U_{ij}\) with \(j(i)=j\) can supply them. Hence
+\[
+\sum_{i:j(i)=j} w_i\ge B.
+\]
+Since the sum over all \(j\) is \(W=pB\), equality holds for each \(j\). Therefore \(i\mapsto j(i)\) is an exact packing.
+
+Conversely, let \(i\mapsto j(i)\) be an exact packing. Give distinct named colors to \(S\) and partition the anonymous colors into sets \(A_j\) of size \(W+1\). Assign \(A_j\) bijectively to \(T_j\), and give the \(p\) base padding vertices the colors of \(b_1,\ldots,b_p\).
+
+For each \(j\), assign the \(B\) vertices of \(\bigcup_{i:j(i)=j}U_{ij}\) bijectively to the colors on \(T_j^-\). Assign the remaining vertices of \(\bigcup_i U_{ij}\), together with \(d_j\), bijectively to the other \(W+1-B\) colors of \(A_j\). These assignments create no repetitions within an item clique because the palettes \(A_j\) are disjoint and each assignment within a palette is injective. In \(C_i\) assign its remaining anonymous colors and the \(p\) named colors other than the color of \(b_{j(i)}\) distinctly to its padding vertices; the number of these colors is exactly \(a-pw_i+p\), the padding count. Give \(C_z\) all anonymous colors, distinctly.
+
+This is a proper coloring: distinguished vertices are anonymous, and named colors in cliques are confined to padding without edges to \(S\). The colors on \(T_j^+\) have base witnesses; the colors on \(T_j^-\) have witnesses in the assigned item groups because those groups see the omitted named color. Each \(b_j\) sees all anonymous colors by the constructed bijections, and \(z\) sees them in \(C_z\). The modulator clique ensures all other named colors are visible to each modulator vertex. Thus every color has a witness, proving the exact-color hardness.
+
+\paragraph{Larger numbers of colors.}
+There is no \(b\)-coloring with \(K'>K\) in any constructed nontrivial instance. Every item distinguished vertex has degree \(K-1\); every padding, singleton or auxiliary vertex has degree at most \(K-1\), so none could be a witness with \(K'\) colors. Only the \(a\) base distinguished vertices outside \(S\) could qualify. But there would be \(K'-r>a\) anonymous colors, each requiring a distinct outside witness, a contradiction. Hence \(\chi_b(G)\ge K\) is equivalent to the exact-color decision on these instances, proving the same hardness for \(b\)-Chromatic Number. \qed
+
+\begin{thebibliography}{9}
+\bibitem{balaban} J. Balab\'an. Finding \(b\)-Colorings Using Feedback Edges. \emph{MFCS 2026}, LIPIcs 386, Art. 36. \href{https://doi.org/10.4230/LIPIcs.MFCS.2026.36}{doi:10.4230/LIPIcs.MFCS.2026.36}; \url{https://arxiv.org/abs/2512.14390}.
+\bibitem{irving} R. W. Irving and D. F. Manlove. The \(b\)-chromatic number of a graph. \emph{Discrete Applied Mathematics} 91 (1999), 127--141.
+\bibitem{jaffke} L. Jaffke, P. T. Lima, and R. Sharma. Structural parameterizations of \(b\)-coloring. \emph{ISAAC 2023}, LIPIcs 283, Art. 40. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2023.40}{doi:10.4230/LIPIcs.ISAAC.2023.40}.
+\bibitem{bin} K. Jansen, S. Kratsch, D. Marx, and I. Schlotter. Bin packing with fixed number of bins revisited. \emph{Journal of Computer and System Sciences} 79 (2013), 39--49. \href{https://doi.org/10.1016/j.jcss.2012.04.004}{doi:10.1016/j.jcss.2012.04.004}.
+\end{thebibliography}
+\end{document}

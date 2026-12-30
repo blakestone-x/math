@@ -1,0 +1,7 @@
+# Verification record
+
+- Frozen proof: 12,687 bytes, December 30, 2026. Independent root and prior-lane mathematical reconstructions both returned HARD PASS. They checked the complete regularity/local-finiteness support construction, clipping and closed graph, adjoint lower estimate and Schur embedding, finite-rank seminorm kernel, Baire argument, separable-target JNP sequence, canonical norm equivalence and Sacks-model cardinal density.
+- Exact primary source inspected: arXiv:2606.27568v1, Problem 5 lines 89–91, Theorem 14 and Example 15. Brech's original theorem was inspected in the author-hosted 2006 Proc. AMS article (DOI 10.1090/S0002-9939-06-08401-2).
+- Independent prior screen: own exact source search and full WRS catalog (14,045 entries) had no source-ID match. Focused current/historical exact searches found no matching arbitrary weaker locally convex Banach model theorem or deduction for source Problem 5. The manuscript explicitly credits prior support/clipping/Schur techniques of Banakh–Gabriyelyan, Kąkol–Śliwa, and Kania–Kąkol; BKS JNP equivalence and weak-target finite-rank theorem of Kąkol–Leiderman–Michalak are not new claims. Kąkol–Sobota–Zdomskyy's known Grothendieck/JNP implication is credited. Kania–Kąkol's selected Talagrand model addresses a different question/model.
+- Two successful TeX passes; no undefined citations, warnings, overfull or underfull boxes in final log. All five pages rendered and checked visually.
+- Prose proof; no Lean formalization or external peer review claimed.
