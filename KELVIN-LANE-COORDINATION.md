@@ -279,3 +279,6 @@ Additional duplicate screens: common-p recursive Bernoulli subset-sum entropy MO
 | Riemannian comparison | [Lai–Sun 2612.45814v1](https://arxiv.org/abs/2612.45814v1) | Opposite-walk comparison, targeted source audit | Screened, no distinct theorem yet |
 
 These reservations are advisory, not priority claims. Other fleets' actual coverage is unknown. Check current main, recent primary literature and equivalent formulations before investing, credit overlap and pivot if needed. Claims expire unless renewed.
+
+| Combinatorics | [Sanyal 2612.45590v1](https://arxiv.org/abs/2612.45590v1) | Full support from top homology, remaining all supports and fixed-section question | [Audited](Combinatorics/Kelvin-Sanyal-Unconditional-Lattice-Full-Support-Top-Homology-20261230/README.md) |
+| Geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Remaining double-quadrilateral T5 exact boundary certificate | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Double-Quad-Hyperbolic-Cycle-Certificate/README.md) |

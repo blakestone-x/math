@@ -1,0 +1,12 @@
+# Verification and limitations
+
+- Primary source: Raman Sanyal, arXiv:2612.45590v1, dated December 28, 2026. Definition 1.3 supplies the commuting involutions, fixed-lattice rank and product fixed-point equality. Theorem 2.1 and Questions 7.1–7.2 were checked directly in the HTML version. Source already establishes both concluding questions for d≤3.
+- Author proof independently reviewed by the research project director and a separate analytical referee; both passed the exact theorem. These are internal independent checks, not external peer review.
+- Relative contraction check: for z proper and fixed by s_i, x∨s_i(x) lies in (0,z], is fixed by s_i, and preserves every s_j-fixed subcomplex by commutativity. The comparable order maps provide a homotopy of pairs, not merely an absolute contraction. The terminal map has image in the relative subspace.
+- Cover check: principal ideals of proper coatoms cover every nonempty chain. Intersections are principal ideals at meets; the meet-zero complex has empty realization, hence its ordinary relative groups vanish. Finite relative Mayer–Vietoris applies to subcomplex pairs, including empty intersections.
+- Top-degree check: the rank drop by one bounds the dimension of the union of coordinate fixed complexes by d−2. The d=1 case uses H_0 directly.
+- Cohen–Macaulay check: the product involution fixes no proper vertices, and cannot preserve a nonempty chain setwise without fixing its vertices. Hence all f-vector entries are even and the integer reduced Euler characteristic is odd. This is an integer Euler characteristic argument valid over any coefficient field, including characteristic two.
+- Priority check: source Theorem 2.1 supplies the essential join construction and relative-Euler cancellation. The new argument uses standard order-map homotopy and relative Mayer–Vietoris to weaken the hypotheses for full support alone. Earlier Sanyal–Winter work on unconditional polytopes, classical rank-selected Cohen–Macaulay posets and Smith theory were screened, as were recent follow-ups; no exact ambient-top-homology statement was located in the bounded search. Priority remains provisional.
+- No computational experiments or computer-aided proof are necessary. No claim is made about all supports, ambient CM implying sectional CM, the general 3^d+1 inequality, or external acceptance.
+
+- Standalone manuscript compiled twice with pdfLaTeX, producing three pages; final log contained no warnings or overfull boxes. Extracted PDF text was checked.

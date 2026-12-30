@@ -14,3 +14,7 @@
 - Full unrestricted T5 interior, T4, and the remaining nonsimplicial competitors are open in this work. No external review or first-priority claim.
 
 Compile with `pdflatex manuscript.tex` twice.
+
+
+## Exact two-quadrilateral boundary exclusion
+[Certified remaining double-quad case](Double-Quad-Hyperbolic-Cycle-Certificate/README.md): upper bound 7.5603, below the conjectured optimum. Two independent reviewers replayed the exact 12,764-node interval certificate. One-quadrilateral and strict interior T5 and T4 remain open.
