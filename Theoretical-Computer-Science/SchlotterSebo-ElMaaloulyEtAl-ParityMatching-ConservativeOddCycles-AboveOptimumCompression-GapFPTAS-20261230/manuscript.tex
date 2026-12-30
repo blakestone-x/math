@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PM}{\mathcal M}
+\title{Above-optimum weight compression and gap approximation for parity matching and conservative odd cycles}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a weight compression for perfect matchings with arbitrary signed binary integer weights. Relative to the unconstrained optimum, every gap at most a prescribed integer $K$ is encoded exactly by new weights polynomially bounded in graph size and $K$, while every larger gap stays outside that range. The construction works for all matchings simultaneously and preserves independent edge labels. It gives randomized exact above-gap algorithms for exact-weight and parity-constrained matching, deterministic on planar or Pfaffian-oriented graphs, and a fully polynomial approximation scheme for the gap of a minimum-cost parity-constrained matching. A planar parity-gadget reduction yields these guarantees for odd $T$-joins and conservative signed shortest odd cycles, including a deterministic planar FPTAS. We also identify a negative-weight issue in the Bellman--Ford modification proposed in a 2005 planar odd-circuit algorithm.
+\end{abstract}
+
+\section{Problem and results}
+Let $G=(V,E)$ be a finite loopless undirected graph with $n=|V|$ even and at least one perfect matching. Write $w(M)=\sum_{e\in M}w_e$ for arbitrary binary integer weights, $\mu=\min_{M\in\PM}w(M)$, and
+\[
+d(M)=w(M)-\mu.
+\]
+Here $\PM$ is the family of perfect matchings. A separate binary label $r_e$ on each edge specifies the desired parity of $\sum_{e\in M}r_e$. This includes correct weight parity when $r_e=w_e\bmod 2$.
+\begin{theorem}[Exact gap compression]\label{thm:compression}
+For every integer $K\ge0$, in polynomial bit time one can assign nonnegative integer edge costs $c_e\le\operatorname{poly}(|G|)(K+1)$ and compute integers $C_0\ge0$ and $L>0$ so that, for every $M\in\PM$,
+\[
+D(M):=c(M)-C_0\ge0,\qquad
+d(M)\le K\iff D(M)\le LK,
+\]
+and in the latter case $d(M)=\lceil D(M)/L\rceil$. The minimum of $c(M)$ is $C_0$.
+\end{theorem}
+The number of graph vertices and edges is unchanged. The theorem yields randomized time polynomial in input size and $K+1$ for deciding or producing a matching of specified exact gap, or with gap at most $K$ and prescribed parity. These algorithms are deterministic on planar graphs, and more generally on a graph supplied with a Pfaffian orientation.
+
+\begin{theorem}[Gap approximation]\label{thm:approx}
+For any $\epsilon>0$, there is a randomized algorithm polynomial in input bit length and $1/\epsilon$ which, if the required parity is feasible, produces a perfect matching of that parity whose gap is at most $(1+\epsilon)d_*$, where $d_*$ is the minimum gap subject to the parity. Zero gap is handled exactly. The failure probability can be made at most any prescribed $\eta>0$ with polynomial dependence on $\log(1/\eta)$. The algorithm is deterministic on planar graphs or graphs with a supplied Pfaffian orientation.
+\end{theorem}
+The approximation applies to the difference from the ordinary optimum, not the absolute objective (which may be signed). Rational weights are admitted in Theorem~\ref{thm:approx} by clearing denominators.
+\begin{theorem}[Odd joins and cycles]\label{thm:cycles}
+The same exact above-gap and gap approximation guarantees hold for $T$-joins with an arbitrary binary label parity condition, with baseline the minimum unconstrained $T$-join cost. In particular, a minimum-cost odd cycle in a conservative weighted undirected graph admits a randomized FPTAS, and a deterministic one on planar graphs. Here conservative means that each simple cycle has nonnegative total weight; odd means either an odd number of edges or an arbitrary prescribed odd sum of binary edge labels. With integer weights the exact algorithms are polynomial in the threshold $K+1$ and the binary input size.
+\end{theorem}
+
+The questions on conservative odd cycles and odd $T$-joins are studied by Schlotter--Seb\H{o}~\cite{ss}; El Maalouly--Steiner--Wulf~\cite{msw} study bounded correct-parity matching; El Maalouly et al.~\cite{mhtw} establish weight-preserving equivalences. The ordinary unary exact matching machinery and these reductions are precedents. Our results concern the numerical gap above the unconstrained optimum and approximation with respect to that gap. They do not give an exact deterministic polynomial algorithm for general binary-weight conservative odd cycles.
+
+\section{Nonnegative dual deficits}
+Edmonds' perfect matching polytope~\cite{edmonds} has constraints
+\[
+ x_e\ge0,\quad x(\delta(v))=1,\quad x(\delta(A))\ge1\quad (|A|\text{ odd}).
+\]
+Its integral vertices are the incidence vectors of perfect matchings. A rational optimal dual for minimum weight has free vertex variables $y_v$, nonnegative $z_A$ on odd sets, and nonnegative edge slacks
+\[
+ s_e=w_e-y_u-y_v-\sum_{A:e\in\delta(A)}z_A,\qquad
+ \mu=\sum_v y_v+\sum_A z_A.
+\]
+We need only a dual of polynomial support and encoding length, not integral or laminar dual variables.
+
+For completeness, such a dual can be found with the usual exact optimization/separation machinery~\cite{gls,pr}. Compute $\mu$ by standard weighted matching. Suppose $m=|E|\ge1$ (the empty graph is trivial), put $Q=m^m$, and run exact rational LP feasibility with the additional inequality $w\cdot x\le\mu-1/(2Q)$. A strong separation oracle checks the explicit degree and nonnegativity constraints and returns a violated odd cut if needed, by minimum odd-cut separation. Record every odd-cut inequality returned in this polynomial-time run. The system with only these recorded odd cuts, the explicit constraints, and the extra objective bound is also infeasible: replay the same separation answers, which are valid for this restricted system at every query point, in the exact feasibility algorithm. Its dimension and inequality complexity bound are unchanged. Removing the extra objective bound leaves a bounded nonempty rational polytope, because $0\le x_e\le1$ follows from the explicit constraints. Every vertex has common denominator at most $Q$ by the determinant bound for a full-rank set of $m$ active rows with coefficients $0,\pm1$. Its minimum integer-weight objective cannot lie strictly between $\mu-1/(2Q)$ and $\mu$. Hence its optimum is exactly $\mu$, and a rational dual of this explicit polynomial-size LP supplies the desired dual. This uses strong rational feasibility, including lower-dimensional systems, not approximate feasibility.
+
+For any perfect matching, every odd set is crossed an odd positive number of times. Therefore
+\begin{equation}\label{eq:gap}
+ d(M)=\sum_{e\in M}s_e+\sum_A z_A\bigl(|M\cap\delta(A)|-1\bigr).
+\end{equation}
+All coefficients and multiplicities on the right are nonnegative. Write $q$ for the number of positive $z_A$ and $B=(n/2)(1+q)$. The sum of the multiplicities of all terms is at most $B$. A minimum matching $M_0$ makes each positively weighted term vanish.
+
+\section{Clipping and rounding: proof of Theorem~\ref{thm:compression}}
+Set $L=B+1$ and
+\[
+ S_e=\left\lfloor L\min(s_e,K+1)\right\rfloor,\qquad
+ Z_A=\left\lfloor L\min(z_A,K+1)\right\rfloor.
+\]
+Define $c_e=S_e+\sum_{A:e\in\delta(A)}Z_A$ and $C_0=\sum_A Z_A$. For every perfect matching, the expression $D(M)=c(M)-C_0$ is exactly the right-hand side of \eqref{eq:gap} with atoms $s_e,z_A$ replaced by $S_e,Z_A$. Thus $D\ge0$, and $D(M_0)=0$. Each edge cost is at most $L(K+1)(q+1)$.
+
+If $d(M)\le K$, no clipped atom has positive multiplicity and $0\le Ld(M)-D(M)\le B<L$. Therefore $\lceil D(M)/L\rceil=d(M)$. If $d(M)>K$, either a clipped atom occurs, contributing at least $L(K+1)$ to $D$, or the same rounding estimate gives $D\ge Ld(M)-B>LK$ using integrality of $d(M)$. This proves the theorem, including $K=0$. No rounding changes any independent edge label.
+
+\section{Small-weight matching oracle}
+Here are the standard polynomial-sieve details needed for the algorithmic conclusions. For small nonnegative integer costs $c_e$, use one variable $X_e$ per edge and form the skew-symmetric matrix whose upper entries are sums of $X_e t^{c_e}u^{r_e}$ over the corresponding edges. Its Pfaffian expansion has one signed squarefree monomial per perfect matching. Distinct matchings have distinct monomials. Project to the desired parity by the half-sum or half-difference of the Pfaffians at $u=1,-1$. The coefficient at $t^j$ is nonzero as a polynomial in the $X_e$ exactly when a matching of cost $j$ and the desired parity exists. The degree in these variables is $n/2$ and degree in $t$ is at most $(n/2)\max c_e$.
+
+Over an odd prime field larger than the latter degree, evaluate the $X_e$ randomly and interpolate the $t$ coefficients from Pfaffian evaluations. A nonzero coefficient is missed with probability at most $(n/2)/|\mathbb F|$ by Schwartz--Zippel; identically zero coefficients never give false positives. Choose polynomially large field size for simultaneous high constant success over the polynomially many coefficients and calls below, and amplify by independent repetitions. This is the usual bounded-weight exact matching polynomial technique~\cite{mvv}. Prime selection, arithmetic and interpolation have polynomial bit time in these bounds.
+
+A nonzero evaluated coefficient yields a witness by self-reduction with the same evaluation and vertex order. Partition the current family by absence or presence of an undecided edge, deleting that edge or deleting its incident competitors, respectively. The two restricted signed polynomials sum to the old one, so at least one evaluated coefficient stays nonzero. Repeating gives a perfect matching of precisely the selected cost and parity. No additional probabilistic assumption is needed for this witness step.
+
+If the graph is planar, use a polynomial-time Pfaffian orientation~\cite{kast}; an orientation supplied with a graph suffices as well. Set every $X_e=1$. All perfect matchings now have the same sign, hence coefficients after parity projection cannot cancel within a nonempty target family. Exact rational interpolation and arithmetic give the deterministic oracle. For degree $D$ we may evaluate at $0,1,\ldots,D$, with polynomial bit sizes (each Pfaffian has at most $n!$ products of $n/2$ entries; exact elimination and polynomial interpolation have polynomial-sized minors and denominators). The same orientation and original vertex order preserve the sign property after restriction to any of the witness subfamilies.
+
+Scanning the compressed coefficients in $0\le c(M)-C_0\le LK$ and imposing the decoded gap and independent parity gives the claimed exact algorithms.
+
+\section{Multiplicative approximation of the gap}
+Assume $0<\epsilon\le1$. First use the exact algorithm with $K=0$, returning a zero-gap parity matching if one exists. Otherwise $d_*\ge1$ if a feasible parity matching exists. Try $H=1,2,4,\ldots$ up to a power at least $2n\max(1,\max_e |w_e|)$, sufficient for every possible gap. At a given guess put $a=\epsilon H/(2B)$, clip every atom of \eqref{eq:gap} at $4H$ and replace it by the floor of its clipped value divided by $a$. Construct edge costs and baseline as in the previous section. All rounded atoms are at most $8B/\epsilon$. Use the oracle to minimize the rounded gap $D=c(M)-C_0$ over parity matchings and accept if $D\le\lfloor H/a\rfloor$.
+
+If a true gap is at most $H$, its rounded gap is at most $H/a$, so a successful oracle accepts by the first power $H\ge d_*$. Conversely, any accepted matching has no clipped atom with positive multiplicity: such an atom would contribute $\lfloor4H/a\rfloor>H/a$. Therefore
+\[
+ aD(M)\le d(M)\le aD(M)+Ba\le H+\epsilon H/2.
+\]
+With all oracle calls correct, the first accepted $H$ is at most $2d_*$. If $H\le d_*$ the last bound proves the ratio. If $H>d_*$, a true optimal parity matching $M_*$ has rounded gap $D(M_*)\le d_*/a$; our rounded minimizer thus satisfies
+\[
+ d(M)\le aD(M_*)+Ba\le d_*+\epsilon H/2\le(1+\epsilon)d_*.
+\]
+The number of guesses is logarithmic in the magnitude of the original weights, and all rounded costs are polynomial in graph size and $1/\epsilon$. The field sizes and repetition counts can be chosen for simultaneous success over these calls and the exact zero stage. Every returned matching is verified on original data; repeated runs can retain the least original cost. If parity is infeasible, all oracle families are empty. Scaling rational costs by the product of their denominators gives integer costs with polynomial encoding length and preserves the ratio of gaps. This proves Theorem~\ref{thm:approx}.
+
+\section{Odd joins and conservative odd cycles}
+We give the explicit parity-gadget reduction, of the standard Fisher type~\cite{fisher}, to preserve planarity and all costs. A $T$-join is an edge subset whose odd-degree vertices are exactly $T$. At a vertex $v$ of degree $d>0$, introduce a chain of $h=d$ triangles, each with ports $L,R,X$, one per original incidence. Append one dummy triangle if needed so that $h\equiv 1_{v\in T}\pmod2$. Link $R$ of each triangle to $L$ of the next; the first $L$ and last $R$ have no links. The $X$ port of each real triangle is connected to the appropriate $X$ across its original edge, and a dummy $X$ has no external edge. Give original-edge links their original costs and binary labels; all other edges cost zero and have label zero.
+
+Given a chosen original edge subset, let $x_i$ indicate whether the $X$ link is in a prospective perfect matching of the expanded graph. Similarly let $l_i,r_i$ indicate selected internal chain links. A triangle's remaining vertices admit an internal matching exactly when $l_i+r_i+x_i$ is odd, in which case the internal matching is unique. The recurrence
+\[
+ l_1=r_h=0,\quad l_{i+1}=r_i,\quad r_i\equiv1-l_i-x_i\pmod2
+\]
+uniquely determines link usage and is consistent precisely when $\sum_i x_i\equiv h\pmod2$. This is the required degree parity at $v$. Thus the gadget construction is a one-to-one correspondence of $T$-joins and perfect matchings with original cost and labels. An isolated required odd vertex is infeasible; other isolated vertices may be discarded. If the input graph is planar, replace vertices in disjoint small disks and place triangles in cyclic incident-edge order along each disk boundary with consecutive chain links internal. The original edges remain in the embedding corridors; no crossing is introduced. The construction has linear size.
+
+Applying the preceding theorems to this gadget gives the statements for parity-constrained $T$-joins, including arbitrary signed weights. For the conservative odd-cycle problem let $T=\varnothing$. Every even-degree edge subset is an edge-disjoint union of simple cycles. Conservativity gives each constituent nonnegative cost, so the minimum unconstrained even join has cost zero. Any odd-parity even join contains an odd-parity constituent of cost at most the total, and each odd-parity cycle is a feasible join. Optima are equal; extracting the desired constituent preserves the approximation ratio or exact threshold. The empty graph and infeasible parity are handled directly. This proves Theorem~\ref{thm:cycles}.
+
+\section{A specific earlier negative-weight issue}
+Letchford--Pearson~\cite{lp} give a planar minimum odd circuit algorithm for nonnegative weights. At the end of Section~4 (p.~628) they propose handling conservative weights by replacing Dijkstra's algorithm on the doubled graph with Moore--Bellman--Ford to obtain an $O(n^{5/2})$ algorithm. This replacement is invalid for the undirected conservative convention.
+
+Consider a planar triangle with weights $-1,1,1$. Its sole simple circuit has weight $1$ and is odd. Yet in the ordinary directed shortest-walk representation of the doubled graph, each lift of the negative edge supplies a negative directed two-cycle by traversal in both directions. The double cover of the triangle is connected. The relevant shortest-walk distances are consequently unbounded below, even though the simple odd-circuit optimum is finite. Bellman--Ford cannot provide the claimed finite path using this substitution. This is an issue with the stated negative-weight modification, not their nonnegative algorithm or a proof that some other exact polynomial planar approach is impossible.
+
+We obtain the distinct numerical guarantees above. The unrestricted deterministic polynomial-time conservative odd-cycle conjecture, and exact binary-weight planar complexity beyond these bounds, are not settled here.
+
+\begin{thebibliography}{99}
+\bibitem{edmonds} J. Edmonds, Maximum matching and a polyhedron with 0,1-vertices, \emph{J. Res. Nat. Bur. Standards B} 69 (1965), 125--130.
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz, A. Schrijver, The ellipsoid method and its consequences in combinatorial optimization, \emph{Combinatorica} 1 (1981), 169--197, especially Theorem 3.10 and Section 4; and \emph{Geometric Algorithms and Combinatorial Optimization}, Springer, 1988.
+\bibitem{pr} M. W. Padberg and M. R. Rao, Odd minimum cut-sets and b-matchings, \emph{Math. Oper. Res.} 7 (1982), 67--80.
+\bibitem{mvv} K. Mulmuley, U. V. Vazirani, V. V. Vazirani, Matching is as easy as matrix inversion, \emph{Combinatorica} 7 (1987), 105--113.
+\bibitem{kast} P. W. Kasteleyn, Graph theory and crystal physics, in \emph{Graph Theory and Theoretical Physics}, Academic Press, 1967, 43--110.
+\bibitem{fisher} M. E. Fisher, On the dimer solution of planar Ising models, \emph{J. Math. Phys.} 7 (1966), 1776--1781.
+\bibitem{ss} I. Schlotter and A. Seb\H{o}, Odd paths, cycles, and T-joins: connections and algorithms, \emph{SIAM J. Discrete Math.}, DOI \href{https://doi.org/10.1137/23M158156X}{10.1137/23M158156X}; \href{https://arxiv.org/abs/2211.12862}{arXiv:2211.12862}.
+\bibitem{msw} N. El Maalouly, R. Steiner, L. Wulf, Exact matching: correct parity and FPT parameterized by independence number, ISAAC 2023, LIPIcs 283, 28:1--28:18.
+\bibitem{mhtw} N. El Maalouly, S. Haslebacher, A. Taubner, L. Wulf, On finding $\ell$-th smallest perfect matchings, ESA 2025, LIPIcs 351, article 19, DOI \href{https://doi.org/10.4230/LIPIcs.ESA.2025.19}{10.4230/LIPIcs.ESA.2025.19}.
+\bibitem{lp} A. N. Letchford and N. A. Pearson, A fast algorithm for minimum weight odd circuits and cuts in planar graphs, \emph{Oper. Res. Lett.} 33 (2005), 625--628, DOI \href{https://doi.org/10.1016/j.orl.2004.12.001}{10.1016/j.orl.2004.12.001}.
+\end{thebibliography}
+\end{document}
