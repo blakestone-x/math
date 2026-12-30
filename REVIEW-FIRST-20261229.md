@@ -316,7 +316,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 - [Weighted Hilbert cube ball determination](Geometry/VanDelft-BallProperty-WeightedHilbertCubes-AllExponents-20261230/README.md) — positive determination for all finite positive powers and weighted supremum, including missing p>2/∞ cases of Example 5.1 under finite-metric assumptions; prior p≤2 credited.
 
+- [Optimal derived length with logarithmic-order power-equation failure](Algebra/Yankovskiy-PowerProbabilityGaps-OptimalDerivedLength-LogarithmicOrderScale-AllPrimePowers-20261230/README.md) — for all prime powers, the exact derived-length minimum three and the source's existing 1/log |G| rate hold simultaneously via a mixed-characteristic group-ring construction. Not a first rate claim or optimal size lower bound.
+- [All-real generalized inverse Gaussian order increments](Probability/MaoTian-GIG-AllRealOrderConvolution-ExactRemainder-20261230/README.md) — infinitely divisible order remainders, exact GGC phase and maximum gamma factor, compound Poisson intensity, and a sufficient raw-argument Bessel logarithmic-CM cone. Prior partial and classical results credited.
+
 ## Recent dated release ledger
+
+- **30 December, 07:02 UTC:** simultaneous optimal derived length/known log-order rate for all prime powers and all-real GIG increment exact structure. Internally audited, no external review.
 
 - **30 December, 06:58 UTC:** all weighted Hilbert cubes have the ball property (fixed summable weights for finite powers, vanishing weights for supremum), resolving the suggested missing regimes of Example 5.1. Internally audited, not externally peer-reviewed.
 

@@ -1,0 +1,5 @@
+# Verification
+
+Root and independent prior/mathematics reviewer separately reconstructed the exact 14,460-byte frozen mathematical proof, including exact Stieltjes-measure mass difference, normalization factors in the GIG derivative, all-real nonnegative difference kernel, signed Thorin measure uniqueness, maximal gamma via Laplace and moment-generating asymptotics, finite compound-Poisson intensity and Bessel ratio, Stieltjes-parametrized Poisson process, sufficient raw-Bessel logarithmic-CM cone and explicit negative-order obstruction. Zero-order endpoint covered using monotone convergence from positive orders.
+
+Actual Mao–Tian arXiv:2611.24348v1 §4 and its partial order range checked. Classical Ismail 1977 Eq. (2.1), Thm. 5.1, Ismail–Kelker, Nicholson, and GIG/GGC references credited. Focused historical and recent indexed queries, exact source/topic search of own work and live WRS catalog found no equivalent all-real ID remainder classification. Novelty remains provisional; no general Tricomi or full raw Bessel order claim. Two clean TeX passes and all five rendered pages visually checked. AI-assisted internal research, not external peer review.

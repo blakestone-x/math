@@ -1,0 +1,5 @@
+# All-real generalized inverse Gaussian order increments
+
+Mao–Tian, [arXiv:2611.24348v1](https://arxiv.org/abs/2611.24348v1), §4, proves a partial order-parameter additive decomposition. We establish the full real-order result at fixed positive parameters, with a unique infinitely divisible remainder; characterize its GGC phase, exact maximal gamma factor at the original rate, and gamma-plus-compound-Poisson representation and intensity when absolute order grows. We also prove coordinatewise sufficient order, individual converses, an order-indexed additive process, and a sufficient raw-argument Bessel logarithmic-complete-monotonicity cone.
+
+The classical GIG Lévy/Thorin representation, Stieltjes Bessel formula, Nicholson monotonicity, positive-order squared-argument CM, and opposite-order gamma identity are credited. No claim of first generic GIG infinite divisibility, full raw-argument classification, or Tricomi solution. Independent internal mathematical audits and focused prior screen passed; no external peer review or Lean formalization.
