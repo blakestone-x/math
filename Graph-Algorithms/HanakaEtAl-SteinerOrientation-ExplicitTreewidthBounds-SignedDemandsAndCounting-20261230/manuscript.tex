@@ -1,0 +1,79 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Explicit Treewidth Bounds for Steiner Orientation,\\ Including Signed Demands and Orientation Counts}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hanaka et al. established fixed-parameter tractability for Steiner Orientation by augmented treewidth via Courcelle's theorem, leaving explicit parameter dependence as a question. We obtain a deterministic $2^{O((w+1)^2)}$ polynomial-time-factor algorithm for augmented treewidth $w$. It allows both required and forbidden reachability pairs, exact counting of orientations, and additive orientation costs. For $k$ required pairs and underlying treewidth $t$, a separate directed path-certificate dynamic program gives the bound $2^{O(k(t+1))}$, without augmenting the graph. Both algorithms are constructive.
+\end{abstract}
+\section{Setting and results}
+A mixed graph contains fixed directed arcs and undirected edges to be oriented. For each ordered pair $(s,t)$ in a list of positive demands the orientation must give a directed $s$--$t$ path. A negative demand prohibits such a path. A vertex reaches itself (length zero); self-demands can therefore be handled in preprocessing. Each direction of each orientable edge may have a binary integer cost, and the optimization objective is the sum of costs of the chosen orientations. The unweighted decision problem with positive demands is Steiner Orientation.
+
+Hanaka et al.\ \cite{source} prove fixed-parameter tractability with respect to the treewidth of the augmented underlying graph (the underlying graph with one additional structural edge for every demand). Their Section 8 asks for explicit dependence on treewidth and number of demands.
+\begin{theorem}
+For augmented treewidth $w$, signed Steiner Orientation admits deterministic algorithms for feasibility, exact counting, and minimum additive orientation cost with a witness, in time $2^{O((w+1)^2)}\operatorname{poly}(|I|)$. Here $|I|$ is the full input length, including demands and costs.
+\end{theorem}
+\begin{theorem}
+For $k$ positive demands and underlying treewidth $t$, minimum-cost Steiner Orientation and feasibility with a witness are solvable in $2^{O(k(t+1))}\operatorname{poly}(|I|)$ time.
+\end{theorem}
+For either theorem a tree decomposition of the indicated width suffices. Without a given decomposition, the single-exponential treewidth approximation of Bodlaender et al.\ \cite{tw} obtains width at most $5w+4$ or $5t+4$ without changing the respective asymptotic bounds (try increasing parameters; handle $k=0$ directly in Theorem 2). Since adding $k$ demand edges increases treewidth by at most $k$, Theorem 1 also gives $2^{O((t+k+1)^2)}$ for signed demands. The bounds are upper bounds, not claims of optimal parameter dependence.
+
+\section{Two-sided reachability matrices}
+We use rooted nice tree decompositions with empty root and leaves, vertex introduction and forgetting, and binary joins. Introduce each physical arc or orientable edge at exactly one node whose bag contains both endpoints. Introduce each demand in a separate event node containing its endpoints; its structural edge is not part of the reachability graph. This conversion is standard and has polynomial size. A physical multiedge, if present, has its own event.
+
+For a node with bag $B$, call the physical edges and arcs introduced in its subtree the \emph{inside}, and all others the \emph{outside}. The two parts share no incident vertices outside $B$, by the connected-bag property. For a fixed orientation, write $I$ and $O$ for their respective reflexive reachability relations on $B$ (include isolated bag vertices in each part). Global reachability on $B$ is
+\[
+ R=\operatorname{tc}(I\cup O),
+\]
+where $\operatorname{tc}$ denotes reflexive transitive closure. Indeed, a path can alternate between the parts only at bag vertices, and conversely a chain of such reachabilities gives a directed walk and hence a path.
+
+The state is a pair $(I,O)$ of reflexive transitive relations on the current bag. The inside is an actual partial orientation, while the outside relation is a hypothesized exterior summary. Two-sided reachability arrangements have a prior algorithmic precedent in the directed deletion work of Bla\v{z}ej et al.\ \cite{escad}; here they are used to test signed demands locally and count orientations without duplication. Store the number of compatible inside orientations, or their minimum orientation cost. A demand event checks its truth in $\operatorname{tc}(I\cup O)$.
+
+Let a subscript $c$ indicate a child, and let $\restriction_{B'}$ denote restriction to pairs in $B'$. Extend a relation by an isolated vertex by adding its diagonal pair and no other incident pairs. The transitions are as follows.
+\begin{enumerate}
+\item \textbf{Empty leaf.} The two relations are empty, with count one and cost zero.
+\item \textbf{Introduce vertex.} If the parent introduces $v$, then $I$ is $I_c$ extended by isolated $v$. The child outside relation is $O_c=O\restriction_{B_c}$. There is no new physical edge.
+\item \textbf{Forget vertex.} If the parent forgets $v$, then $I=I_c\restriction_B$ and $O_c$ is $O$ extended by isolated $v$. All physical edges incident to $v$ have been introduced in the child subtree, so there is no exterior incident edge. Restricting the transitive relation retains all paths via the forgotten vertex.
+\item \textbf{Physical edge.} For each allowed orientation $a=(u,v)$ of the introduced edge (the single fixed direction for an arc),
+\[
+ I=\operatorname{tc}(I_c\cup\{a\}),\qquad
+ O_c=\operatorname{tc}(O\cup\{a\}).
+\]
+Add the orientation cost at this event. The arc is inside the parent and outside the child.
+\item \textbf{Demand.} Keep both relations unchanged. Retain the transition precisely if $(s,t)$ belongs to $\operatorname{tc}(I\cup O)$ for a positive demand, or is absent for a negative demand.
+\item \textbf{Join.} For the two children with the same bag,
+\begin{align*}
+ I&=\operatorname{tc}(I_1\cup I_2),\
+ O_1&=\operatorname{tc}(O\cup I_2),\
+ O_2&=\operatorname{tc}(O\cup I_1).
+\end{align*}
+Multiply the two counts or add the two costs, since their physical edge sets are disjoint.
+\end{enumerate}
+Sum counts over compatible transitions; for costs take the minimum, with infeasible entries assigned infinity. At the empty root there is one pair of empty relations.
+
+\paragraph{Correctness and counting.}
+A complete feasible orientation supplies its actual inside and outside relation at every node. Each displayed transition follows from its edge partition, using transitive closure to account for alternation across bag vertices. Thus this orientation gives an accepted derivation.
+
+Conversely, an accepted derivation specifies an orientation at each physical edge event. Its inside relations are the actual ones by induction bottom up. The root exterior is empty, and by induction top down each outside relation is the actual one: passing from a parent to a child restricts the interface, adds an isolated vertex, transfers the introduced arc to the exterior, or transfers the sibling's inside edges to the exterior exactly as specified. In particular, alternating paths through the sibling and parent exterior are accounted for by the join closure. Each local demand check consequently uses the true global reachability. All demands are satisfied. Moreover, every accepting orientation induces \emph{unique} actual relations at every node and unique physical edge decisions. Hence an orientation is counted exactly once, notwithstanding the hypothetical exterior relations used during intermediate computation. Minimization and reconstruction follow from the same correspondence.
+
+There are at most $2^{2|B|^2}$ pairs of relations per bag. Enumerating a constant number of such matrices at each node, and computing their transitive closures in polynomial time, costs $2^{O((w+1)^2)}\operatorname{poly}(|I|)$. Counts have at most one more bit than the number of orientable edges, and sums of binary costs have polynomial bit length. Predecessor pointers recover a minimum-cost orientation. This proves Theorem 1.
+
+\section{A local path certificate for positive demands}
+The positive case permits a second algorithm with smaller dependence on the original width if the number of demands is small. We use a standard unit-flow degree certificate rather than reachability matrices.
+
+For a positive pair $(s_i,t_i)$ with distinct endpoints, choose a subset of oriented arcs, called the certificate for pair $i$. Require all its indegrees and outdegrees to be at most one. At $s_i$ require indegree zero and outdegree one; at $t_i$ require indegree one and outdegree zero. At each other vertex require equality of the two degrees. These conditions are equivalent to the existence of a directed $s_i$--$t_i$ path: follow the unique outgoing arc from $s_i$. It cannot revisit any vertex, for that would violate indegree one or the source's indegree zero, and can terminate only at $t_i$. Any extra directed cycles are harmless. Conversely a simple directed path provides such a certificate.
+
+Use a nice decomposition of the original underlying graph, not the augmented graph. For each bag vertex and each of the $k$ commodities, store the two bits recording its current indegree and outdegree among the certificate arcs introduced below. An introduce-vertex event initializes the bits to zero. A physical edge event chooses its orientation and a subset of the $k$ commodities using it; fixed arcs have their given direction. Increment the appropriate two endpoint bits for these commodities, discarding a transition if a degree would exceed one. Charge the orientation cost once, independently of the subset of commodities. A forget event checks the final degree conditions for all commodities at the forgotten vertex: all its incident edges have been introduced by then. Join adds corresponding bits, rejecting sums above one, and adds the two costs. Keep the minimum cost for each state.
+
+The empty-root acceptance criterion imposes exactly the degree constraints for all vertices. Thus selecting a feasible state derivation yields a feasible orientation and the certificate subgraphs, from which the actual paths are recovered. Conversely an orientation satisfying the demands admits simple path certificates; their transition choices appear in the DP. Each cost is counted once, so the optimum is exact and predecessor pointers yield a witness. No connectivity partition is needed. There are $4^{k(t+1)}$ states per bag and at most $2^{k+1}$ choices per physical edge, with the join cost bounded by the square of the number of states. This gives Theorem 2. Counting these certificates would generally count the same orientation multiple times; the counting algorithm in Theorem 1 instead has unique relation states.
+
+\begin{thebibliography}{9}
+\bibitem{source} T. Hanaka, M. Lampis, N. Melissinos, E. Nemery, H. Ono and M. Vasilakis, Structural Parameters for Steiner Orientation. ISAAC 2025, LIPIcs 359, 38:1--38:15. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2025.38}{DOI}; \href{https://arxiv.org/abs/2507.21445}{arXiv:2507.21445}.
+\bibitem{escad} V. Bla\v{z}ej, S. Jana, M. S. Ramanujan and P. Strulo, On the Parameterized Complexity of Eulerian Strong Component Arc Deletion. Algorithmica 87 (2025), 1669--1709. Section 3.4, reachability arrangements. \href{https://doi.org/10.1007/s00453-025-01336-6}{DOI}; \href{https://arxiv.org/abs/2408.13819}{arXiv:2408.13819}.
+\bibitem{tw} H. L. Bodlaender, P. G. Drange, M. S. Dregi, F. V. Fomin, D. Lokshtanov and M. Pilipczuk, A $c^k n$ 5-Approximation Algorithm for Treewidth. SIAM J. Comput. 45 (2016), 317--378. \href{https://doi.org/10.1137/130947374}{DOI}.
+\end{thebibliography}
+\end{document}
