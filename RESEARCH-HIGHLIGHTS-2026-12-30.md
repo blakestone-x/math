@@ -160,4 +160,6 @@
 | Probability | [Joint hyperbolic Brownian hull fluctuations](Probability/Bolotin-HyperbolicBrownianHull-JointAreaPerimeter-FunctionalCLT-PositiveDefiniteCovariance-20261230/README.md): joint continuous area/perimeter FCLT with positive-definite covariance and all polynomial-growth path moments. |
 | Discrete geometry | [Simplicial and simple antipodal graph counterexamples](Geometry/Hubard-AntipodalGraphDiameter-UnboundedRatio-SimplicialAndSimple-20261230/README.md): the unbounded ratio persists separately for rational centrally symmetric simplicial and simple polytopes in every d≥4. |
 
+| Graph algorithms | [Vertex Cover above treewidth and treedepth](Graph-Algorithms/KellerhalsKoanaKunz-VertexCoverAboveTreewidth-PolynomialExpansion-AndBoundedExpansionGap-20261230/README.md): linear induced kernel and subexponential target-gap algorithm on polynomial-expansion classes; broader bounded-expansion structural separation and actual optimum-gap tractability. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

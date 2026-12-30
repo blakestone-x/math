@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\vc}{\operatorname{vc}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\td}{\operatorname{td}}
+\newcommand{\OO}{\mathcal O^*}
+\title{Vertex Cover above Structural Guarantees in\\Polynomial-Expansion and Bounded-Expansion Classes}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kellerhals, Koana and Kunz left open fixed-parameter tractability of Vertex Cover above treewidth on classes excluding a fixed minor and on general graphs. The excluded-minor case follows directly from the classical linear grid-minor theorem. We extend the former conclusion to every subgraph-closed class with polynomial expansion, equivalently strongly sublinear separators. For separator exponent $\alpha<1$, we prove the stronger structural inequality $\td(G)=O(\vc(G)^\alpha+1)$ and obtain a linear kernel and $\OO(2^{O((\ell+1)^\alpha)})$ time, even above the treedepth guarantee, with $\ell=\max\{0,k-\td(G)+1\}$. Neither treewidth nor treedepth is supplied. Separately, for all bounded-expansion classes we prove $\td(G)\le (1-\epsilon)\vc(G)+2$ for a class-dependent $\epsilon>0$. This gives fixed-parameter algorithms in the actual optimum-to-width gap. The two parameterizations are distinct.
+\end{abstract}
+
+\section{Introduction}
+Vertex Cover asks, given a finite simple graph $G$ and integer $k$, whether $\vc(G)\le k$, where $\vc(G)$ is its minimum vertex cover size. Kellerhals, Koana and Kunz~\cite{KKK} study the parameter $k-\tw(G)$, without receiving the treewidth as input. Their Section 5 gives fixed-parameter tractability on planar graphs and asks about fixed-minor-free and arbitrary graphs. For every graph, $\tw(G)\le\pw(G)<\td(G)\le\vc(G)+1$ (with the empty-graph convention). Thus $\td(G)-1$ is also a lower guarantee.
+
+We distinguish the two parameters:
+\[
+ \ell_{\rm tw}=\max\{0,k-\tw(G)\},
+ \qquad
+ \ell_{\rm td}=\max\{0,k-\td(G)+1\}.
+\]
+Using a clamp only adds a convention for negative differences. The main theorem applies to the supplied target $k$ even for negative instances.
+
+A balanced separator in an $n$-vertex graph is a vertex set whose removal leaves every component with at most $2n/3$ vertices. A depth-one shallow minor contracts pairwise disjoint connected vertex sets of radius at most one and deletes vertices or edges. A class of polynomial expansion has strongly sublinear separators by Plotkin, Rao and Smith, and the converse for subgraph-closed classes follows from Dvořák and Norin~\cite{DN}.
+
+\begin{theorem}\label{main}
+Let $\mathcal C$ be a fixed subgraph-closed graph class in which every $n$-vertex graph has a balanced separator of size $O(n^\alpha)$, where $0<\alpha<1$. Then for every $G\in\mathcal C$,
+\[
+ \td(G)=O_{\mathcal C}(\vc(G)^\alpha+1).
+\]
+Vertex Cover on $\mathcal C$ admits a polynomial-time induced-subgraph kernel with $O_{\mathcal C}(\ell+1)$ vertices and edges, and a deterministic algorithm taking $\OO(2^{O_{\mathcal C}((\ell+1)^\alpha)})$ time, for either $\ell=\ell_{\rm tw}$ or $\ell=\ell_{\rm td}$. No width parameter need be supplied to the algorithm.
+\end{theorem}
+
+\section{Compression of independent-side neighborhood types}
+We first give a reduction in graph size for bounding width, not for directly preserving vertex cover. The result uses only bounded depth-one shallow-minor density. This is a special case of the prior linear-neighborhood-complexity theorem of Reidl, Sánchez Villaamil and Stavropoulos~\cite{RSV}; the elementary argument below is tailored to vertex covers.
+
+\begin{lemma}\label{types}
+Suppose that every depth-one shallow minor of $G$ has average degree at most an integer $D\ge1$. Let $X$ be a vertex cover of size $x\ge1$ and $I=V(G)\setminus X$. The number of distinct neighborhoods $N(v)\subseteq X$, $v\in I$, is at most $1+(D/2+2^D)x$.
+\end{lemma}
+\begin{proof}
+Select one representative for each distinct neighborhood. Start with $H=G[X]$ and process the representatives successively. If the current neighborhood $N(v)$ is a clique in $H$, skip it. Otherwise choose nonadjacent $a,b\in N(v)$ and contract $v$ into $a$, adding edges from $a$ to the other vertices in $N(v)$. Each such contraction adds at least one edge. At every step $H$ is a depth-one shallow minor of $G$: each branch set consists of one vertex of $X$ and the representatives assigned to it, forming a star centered at that vertex. All unprocessed and skipped representatives are deleted from the minor model. Hence at most $Dx/2$ contractions occur.
+
+Every skipped neighborhood is a distinct clique in the final $H$, because edges were only added. Every subgraph of $H$ is likewise a depth-one shallow minor and has average degree at most $D$. Hence $H$ is $D$-degenerate. In a degeneracy order, charge a nonempty clique to its first vertex; all other members are among at most $D$ later neighbors. Thus there are at most $1+x2^D$ cliques including the empty clique. The two counts prove the claim.
+\end{proof}
+
+Put $h=D+1$. No $K_{h,h}$ can occur as a subgraph, since its average degree would exceed $D$. In particular a neighborhood type with at least $h$ neighbors has fewer than $h$ vertices. Let $G'$ contain $X$, every vertex of each type with at least $h$ neighbors, and one representative of every other type. This is an induced subgraph of $G$, with $O_D(x+1)$ vertices by Lemma~\ref{types}. Write $L$ for the retained representatives of the low-neighborhood types, each of which has fewer than $h$ neighbors.
+
+\section{Lifting a treedepth forest through the torso}
+For a graph $G'$, an elimination forest is a rooted forest on its vertices in which the endpoints of each edge are comparable by ancestry. Its minimum height (vertices on a root-to-leaf path) is the treedepth. Define the torso $T$ by discarding $L$ from $G'$ and filling each of their neighborhoods into a clique. We do not assume that $T$ belongs to the original graph class.
+
+\begin{lemma}\label{lift}
+With the compression above,
+\[
+ \td(G)\le \max\{1,h-1\}\,\td(G')+1 .
+\]
+\end{lemma}
+\begin{proof}
+Fix an elimination forest $F$ of $G'$. For every retained vertex $u\in R=V(G')\setminus L$ choose an anchor: the highest ancestor of $u$ in $F$ which belongs to $L$ and is adjacent to $u$ in $G'$, if any; otherwise choose $u$ itself. Replace each node of $F$ by an arbitrary chain of all retained vertices anchored at it. A node in $L$ has at most $h-1$ such vertices, and a node outside $L$ has at most one. Empty chains are skipped, connecting nonempty descendant chains to the end of the closest nonempty ancestor chain, or making them roots if none exists. This new forest on $R$ has depth at most $\max(1,h-1)$ times the depth of $F$.
+
+For an original retained edge $uv$, its endpoints are comparable in $F$, say $u$ is an ancestor of $v$. Both anchors lie on the root-to-$v$ path, hence are comparable. For an edge $uw$ added to the torso through a common representative $t\in L$, both $u$ and $w$ were comparable to $t$ in $F$. If $u$ was an ancestor of $t$, then its anchor is also an ancestor of $t$. If $u$ was a descendant of $t$, then $t$ is itself an eligible anchor, so the highest eligible anchor is an ancestor of $t$ or $t$ itself. Similarly for $w$. Hence both anchors lie on the root-to-$t$ chain. Vertices with comparable anchors remain comparable after chain substitution. This covers all torso edges.
+
+Every low-neighborhood type has its common neighborhood as a clique in $T$, so all its neighbors are on one ancestor chain in the new forest. Attach each original vertex of that type, including its representative, as a leaf below its deepest neighbor; if the neighborhood is empty, make it a separate root. The outside side $I$ is independent, so no additional edges need checking. This increases height by at most one.
+\end{proof}
+
+\begin{proof}[Proof of the structural part of Theorem~\ref{main}]
+By Dvořák--Norin~\cite{DN}, the class has bounded depth-one density, with fixed $D$. Apply the compression to a minimum vertex cover $X$ (the edgeless case is immediate). Because $G'$ is induced it belongs to $\mathcal C$. Recursively choose balanced separators of its induced subgraphs, placing each separator in a chain and attaching component forests below the final separator vertex. The size of a component shrinks by at least a factor $2/3$ at each step. Hence the depth is $O(|V(G')|^\alpha)$ by the geometric sum of separator sizes. Lemma~\ref{lift} gives $\td(G)=O_{\mathcal C}((x+1)^\alpha)$.
+\end{proof}
+
+\section{Above-guarantee algorithms and linear kernels}
+\begin{proof}[Proof of the algorithmic part of Theorem~\ref{main}]
+First compute a maximal matching. If it has more than $k$ edges, reject. Otherwise its endpoints form a vertex cover $X$ of size at most $2k$, even on negative inputs. The structural argument applied to this cover gives
+\[
+ \td(G)\le C(k+1)^\alpha
+\]
+for a class-dependent constant $C$. Thus for either parameter in the theorem,
+$k\le \ell+C(k+1)^\alpha$. For all sufficiently large $k$ the second term is at most $k/2$, so $k=O_{\mathcal C}(\ell+1)$ on every instance surviving the matching check. This is an analytical bound; the algorithm never computes $\ell$, treewidth or treedepth. Negative budgets and budgets at least $|V(G)|$ give immediate decisions.
+
+Apply the standard Nemhauser--Trotter vertex-cover kernel~\cite{NT}, retaining the half-integral LP vertices in an induced subgraph $G''$ and reducing the budget by the number of vertices fixed to one. Reject if the residual LP lower bound exceeds the remaining budget. The output has at most $2k$ vertices and, by bounded average degree, $O(k)$ edges. It is induced in $G$, hence still belongs to $\mathcal C$. The associated edge-list encoding uses $O_{\mathcal C}((\ell+1)\log(\ell+2))$ bits after reindexing. The kernel test and standard solution recovery are polynomial.
+
+Let $N=|V(G'')|$. Its separators give $\tw(G'')=O_{\mathcal C}(N^\alpha)$ (or use the stronger treedepth bound above). Korhonen's treewidth approximation~\cite{Korhonen} takes $2^{O(t)}N$ time to produce width at most $2t+1$ or determine treewidth greater than $t$. Double $t$ beginning at one until a decomposition is obtained. Since the first power of two at least the true treewidth suffices, the total time is $2^{O_{\mathcal C}(N^\alpha)}$ times a polynomial, and the resulting width is $O_{\mathcal C}(N^\alpha)$. Applying the standard vertex-cover dynamic program on it and lifting through the kernel proves the running time.
+\end{proof}
+
+\paragraph{Excluded-minor case and strict extension.}
+For every fixed excluded minor $H$, the Demaine--Hajiaghayi linear grid-minor theorem~\cite{DH} implies $\tw(G)=O_H(\sqrt{\vc(G)}+1)$: vertex cover is minor-monotone, and a $g$ by $g$ grid contains a matching of size at least $g\lfloor g/2\rfloor$. Thus fixed-minor-free tractability above treewidth is already a direct consequence of the original planar method and the classical grid theorem. The preceding construction also handles the stronger treedepth guarantee and classes not excluding a fixed minor.
+
+For example, take the subgraph closure of graphs obtained from any $m$-vertex simple graph by replacing every edge with a path having $m^2$ internal vertices. This class contains subdivisions of all cliques, so excludes no fixed minor. In any $n$-vertex subgraph, if a component has more than $2n/3$ vertices, let $s$ be its number of original branch vertices. If $s\ge2$, connectivity between them uses at least $s-1$ complete subdivided paths with disjoint interiors, so $n\ge(s-1)m^2\ge(s-1)s^2$. Remove these $s=O(n^{1/3})$ branch vertices; for $s\le1$ the same bound holds. The remaining pieces are paths or singletons; at most one can have more than $2n/3$ vertices, and it is split by one midpoint. Thus the class has balanced separators of order $O(n^{1/3})$ uniformly in all subgraphs.
+
+\section{A linear gap on every bounded-expansion class}
+The next result requires only bounded depth-one average degree, not polynomial expansion or sublinear separators. It concerns the {\em actual} optimum gap, so it does not claim a solution to the target-budget above-treewidth question on all bounded-expansion classes.
+
+\begin{theorem}\label{gap}
+For every fixed bounded-expansion class $\mathcal D$ there is $\epsilon_{\mathcal D}>0$ such that for every $G\in\mathcal D$ and every vertex cover $X$ of size $x$,
+\[
+ \td(G)\le(1-\epsilon_{\mathcal D})x+2,\qquad
+ \pw(G),\tw(G)\le(1-\epsilon_{\mathcal D})x+1.
+\]
+Given $X$, such decompositions can be constructed in polynomial time for fixed class bounds.
+\end{theorem}
+\begin{proof}
+Use the preceding neighborhood compression, with $x\ge1$; the edgeless case is immediate. Let $J$ consist of all high-neighborhood outsiders, which were retained in $G'$. Form a conflict graph $F$ on $X$ by taking edges of $G[X]$ and all pairs within each low-type neighborhood. By Lemma~\ref{types} and the fixed degree bound on low types, there is a constant $a\ge1$ with $|E(F)|\le ax$. Also $\sum_{v\in J} d_v\le bx$ for a constant $b\ge1$, where $d_v=|N(v)|$, because $G'$ has $O(x)$ vertices and bounded average degree.
+
+Select $Y\subseteq X$ independently with probability $p$. Let $Z$ be the subset of $J$ having at least two neighbors in $Y$. Delete an endpoint of every edge in $F[Y]$ to make $Y'\subseteq Y$ independent. Consider the surrogate
+\[
+ U(Y)=|Y|-|E(F[Y])|-|Z|
+ \le |Y'|-|Z|.
+\]
+The union bound over pairs gives
+\[
+ \mathbb E U(Y)\ge px-ap^2x-\sum_{v\in J}\min(1,p^2d_v^2).
+\]
+For $p_j=2^{-j}$, $j\ge1$, and integer $d\ge1$,
+\[
+ \sum_{j\ge1}\min(1/p_j,p_j d^2)
+ =\sum_{j\ge1}\min(2^j,d^22^{-j})\le 4d.
+\]
+Split the geometric sums at $\lfloor\log_2d\rfloor$ to see that each part is at most $2d$. Choose $j_0\ge1$ with $a2^{-j_0}\le 1/4$, and choose an integer $L_0\ge16b$. Over the scales $j_0,\ldots,j_0+L_0-1$, the sum of $\mathbb E|Z_j|/p_j$ is at most $4bx$. At some scale, then, $\mathbb E|Z_j|\le p_jx/4$, and $\mathbb E U(Y)\ge p_jx/2\ge 2^{-(j_0+L_0)}x$. Set $\epsilon_{\mathcal D}=2^{-(j_0+L_0)}$.
+
+We may choose a maximizing scale by computing the exact expected surrogate; then derandomize by conditional expectation. The probability that a high-neighborhood vertex has at least two selected neighbors is explicit for independent Bernoulli variables. In particular, after fixing a subset of the decisions, if it has $s$ remaining unassigned neighbors and already has zero selected neighbors, the probability is $1-(1-p)^s-sp(1-p)^{s-1}$ for $s\ge1$ and zero for $s=0$; with one already selected it is $1-(1-p)^s$, and with at least two it is one. Edge terms are equally direct. All probabilities are dyadic rationals of polynomial bit length. Fixing each vertex to maximize conditional expectation therefore produces $U(Y)\ge\epsilon_{\mathcal D}x$ in polynomial time. Clean $Y$ as above, keeping $Z$.
+
+Put $S=(X\setminus Y')\cup Z$, with $|S|\le(1-\epsilon_{\mathcal D})x$. The remaining vertices of $X$ are independent by the conflict definition. Each outside vertex has at most one remaining neighbor: low types because their common neighborhoods were cliqued in $F$, and high types because those with two neighbors in the original $Y$ belong to $Z$. The outside side itself is independent. Hence $G-S$ is a disjoint union of stars and isolated vertices. Put $S$ in an ancestor chain above the rooted stars to obtain depth at most $|S|+2$. Or append $S$ to every bag of a path decomposition of the star forest (width at most one) to obtain pathwidth at most $|S|+1$. This proves the bounds and the construction.
+\end{proof}
+
+\begin{corollary}
+On any fixed bounded-expansion class, the actual gap
+\[
+ g(G)=\max\{0,\vc(G)-\td(G)\}
+\]
+is linearly equivalent, up to additive constants, to vertex-cover number. The same is true for the actual gaps to treewidth and pathwidth. Thus minimum vertex cover and exact width computation are single-exponential in these parameters, and testing $\vc(G)-\tw(G)\le r$ for given $r\ge0$ is fixed-parameter tractable (polynomial for fixed $r$).
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{gap}, $\vc(G)\le (g(G)+2)/\epsilon_{\mathcal D}$. The reverse comparison is immediate. Compute a minimum vertex cover by increasing the target budget until the ordinary FPT algorithm succeeds. For exact treewidth and pathwidth use the $\OO(3^{\vc(G)})$ algorithm of Chapelle et al.~\cite{Chapelle}, and for treedepth the $\OO(4^{\vc(G)})$ algorithm of Kobayashi and Tamaki~\cite{KT}. The analytical bound gives the claimed single-exponential dependence without providing the actual gap. To test $\vc(G)-\tw(G)\le r$, reject if a maximal matching has more than $(r+1)/\epsilon_{\mathcal D}$ edges; this is sound by the structural inequality. Otherwise its endpoints supply a cover of size $O_{\mathcal D}(r+1)$, so exact cover and width computation and comparison are fixed-parameter. The same reasoning applies to the clamped actual treedepth gap, using threshold $(r+2)/\epsilon_{\mathcal D}$.
+\end{proof}
+
+No implication is claimed here for a small {\em target} gap $k-\tw(G)$ on arbitrary bounded-expansion classes, since on negative instances the actual optimum can exceed $k$. Theorem~\ref{main} avoids this issue by first controlling a supplied matching-based cover on all instances.
+
+\begin{thebibliography}{9}
+\bibitem{KKK} L. Kellerhals, T. Koana and P. Kunz. Vertex Cover and Feedback Vertex Set Above and Below Structural Guarantees. IPEC 2022, 19:1--19:14. \href{https://doi.org/10.4230/LIPIcs.IPEC.2022.19}{doi:10.4230/LIPIcs.IPEC.2022.19}.
+\bibitem{DN} Z. Dvo\v{r}\'ak and S. Norin. Strongly sublinear separators and polynomial expansion. \emph{SIAM J. Discrete Math.} 30 (2016), 1095--1101. \href{https://doi.org/10.1137/15M1017569}{doi:10.1137/15M1017569}.
+\bibitem{RSV} F. Reidl, F. S\'anchez Villaamil and K. Stavropoulos. Characterising bounded expansion by neighbourhood complexity. \emph{European J. Combin.} 75 (2019), 152--168. \href{https://doi.org/10.1016/j.ejc.2018.08.001}{doi:10.1016/j.ejc.2018.08.001}.
+\bibitem{NT} G.L. Nemhauser and L.E. Trotter Jr. Vertex packings: structural properties and algorithms. \emph{Math. Programming} 8 (1975), 232--248.
+\bibitem{Korhonen} T. Korhonen. A single-exponential time 2-approximation algorithm for treewidth. FOCS 2021, 184--192; \href{https://doi.org/10.1137/22M147551X}{doi:10.1137/22M147551X}.
+\bibitem{DH} E.D. Demaine and M. Hajiaghayi. Linearity of grid minors in treewidth with applications through bidimensionality. \emph{Combinatorica} 28 (2008), 19--36.
+\bibitem{Chapelle} M. Chapelle, M. Liedloff, I. Todinca and Y. Villanger. Treewidth and pathwidth parameterized by the vertex cover number. \emph{Discrete Appl. Math.} 216 (2017), 114--129.
+\bibitem{KT} Y. Kobayashi and H. Tamaki. Treedepth parameterized by vertex cover number. IPEC 2016, 18:1--18:11.
+\bibitem{BBG} M. Bougeret, J.P. Bravo and D. Gon\c{c}alves. Subexponential algorithms for structural parameterizations of Vertex Cover in geometric graphs. \href{https://arxiv.org/abs/2611.21078}{arXiv:2611.21078} (2026). Their distance-to-triviality parameterizations and modulator-bounded treewidth framework address complementary questions.
+\end{thebibliography}
+\end{document}
