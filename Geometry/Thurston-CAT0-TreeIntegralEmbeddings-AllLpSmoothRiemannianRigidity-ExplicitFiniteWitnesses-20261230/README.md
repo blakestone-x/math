@@ -7,3 +7,5 @@ For every $1<p<\infty$, a smooth Riemannian manifold is locally isometrically em
 Seven explicit points in a hyperbolic equilateral triangle obstruct such embeddings for every fixed $p$ at all sufficiently small side lengths. For $p=2$, the concrete side length $\operatorname{arcosh}2$ is also certified by exact rational arithmetic.
 
 The proof uses Lytchak's local affine-seminorm theorem. Thurston's original question, Monod's continuum finite-product obstruction and Petrunin's earlier nonsmooth finite examples are credited. The new scope is the smooth classification and hyperbolic finite witness, not the first general CAT(0) counterexample. Robertson's classical Crofton formula explains the $p=1$ boundary.
+
+[Lean proof of the explicit seven-point metric obstruction (76 declarations)](Lean/TreeSeven/README.md). The formal proof constructs the actual hyperboloid metric and seven distinct points; no assumed numerical distance matrix remains.
