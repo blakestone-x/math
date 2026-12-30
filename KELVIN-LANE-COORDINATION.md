@@ -1,5 +1,27 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 21:23 UTC. Advisory source/scope reservations only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual main, exact source version, rolling 90 days plus older work, and current proof registries. No duplicated published result.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Topology | Xi–Shen–Zhao 2608.11598 / 2608.00408 | Scott-square converse, complete ccc algebras | Manuscript review; canonical positive prior |
+| Finite geometry | Zou 2612.46975v1 | Odd m-ovoid norm-torus subgroup obstruction and irreducible stabilizers | Manuscript review |
+| Graphing matroids | Bérczi–Borbényi–Lovász–Tóth 2406.08945v3 | Finite cycle-block supports, not unrestricted integrality | Manuscript review; canonical acyclic prior |
+| Algebra | Obreja–Tărnăuceanu 2611.07224v1 | Abelian individual fixed-subgroup criterion and source lattice/density claims; separate class-two families | Manuscript review and prior audit |
+| Convex geometry | Zhou 2611.29323v1 | Symmetry-restricted central and orthogonal John cuts | Manuscript review |
+| Probability/analysis | Ji–Sheng 2612.46718v1 | Admitted marked gluing Nash stability and extremal traces | Independent review |
+| Metric geometry | Balogh–Ströher–Titkos–Virosztek 2611.19372v1 | Simultaneous uncountably many finite orders and cross-order stability | Manuscript review; canonical finite-base prior |
+| Probability | Zaporozhets 2612.41390v1 | Only distinct logarithmically diverging scales and nongap shrinking-radius endpoint; variable scale Haar corollaries | Prior-dependent companion review; unscaled law already canonical |
+| Free probability | Arizmendi–Domínguez–Nasu–Sakuma 2612.25941v1 | Critical/subcritical support normalization; credited finite Gaussian application | Manuscript review |
+| Homological algebra | Martsinkovsky 2612.46611v1 | Ring-level UCT coefficient and joint-natural criteria | Manuscript review |
+| Functional analysis | Chen–Lian–Wu–Xue | Quantitative near-Euclidean covering behavior | Manuscript review; larger-p unresolved |
+
+Exact prior stops: Peralta–Saavedra trace class stronger Dec24 canonical; full-spark minimum rank already Omega Lean; graphing acyclic support already canonical Dec23; Marin–Watrigant disk subcoloring stronger canonical; Chernev extension-field cycles Omega; Bardakov–Sangare exact canonical. Exact current main checked at d9bd24c7cff8f8afc8c1f0f539ef517c3b997d17. Preserve other lanes' changes. 
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 20:17 UTC. Source/scope reservations only, not unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Verify actual main, current primary versions and rolling 90-day/older work including AIxiv and formal proof registries. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
