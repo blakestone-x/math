@@ -15,3 +15,5 @@ in the gauge with the last coordinate set to zero. For Euclidean quotient volume
 The paper includes full analytic proofs. The split representation, outerplanar graphical connection, and matrix-tree theorem are prior; the contribution concerns the exact weight optimization and sharp volume/equality. No arbitrary metric maximization claim.
 
 Files: `manuscript.tex`, `manuscript.pdf`, `checker.js`, and `VERIFICATION.md`.
+
+[Quantitative four-point companion](Four-Point-Zonoid-Distance/README.md): exact unrestricted zonoid distance Δ/8 versus alcoved Δ/4 in the variation norm. All-size lower bound, no exact higher-dimensional claim.

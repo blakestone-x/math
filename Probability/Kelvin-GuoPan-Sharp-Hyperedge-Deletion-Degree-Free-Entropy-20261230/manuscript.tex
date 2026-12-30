@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref,geometry}
+\geometry{margin=.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\BF}{\mathrm{BF}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\title{Sharp independent hyperedge deletion and degree-free entropy factorization for summable many-body interactions}
+\author{}
+\date{}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give the exact homogeneous Bernoulli domination parameter for independent deletion of hyperedges of bounded arity. Combined with the entropy observation method of Guo and Pan, this yields weighted block factorization for finite Gibbs systems whose strong or hard factors have bounded primal degree and whose remaining positive factors have uniformly summable oscillations of bounded arity. A version with exponentially weighted oscillations accommodates unbounded arities. In particular the factorization holds degree-independently for bounded-order ferromagnetic multispin Ising interactions under marginal boundedness and spectral independence. We do not assert the conclusion for arbitrary many-body systems.
+\end{abstract}
+
+\section{Sharp product domination}
+
+All subsets are ordered by inclusion. Let \(S_p\) denote independent Bernoulli site sampling of density \(p\), on a finite vertex set \(V\).
+\begin{theorem}\label{thm:sharp}
+Independently select labeled hyperedges \(e\) of cardinality at most \(k\), each with probability \(1-e^{-M_e}\), where \(k\ge1\) and \(M_e\ge0\). Denote their union by \(U\), and suppose that \(\max_{i\in V}\sum_{e\ni i}M_e\le B\). Independently sample \(S_p\), \(0\le p\le1\). Then
+\[
+ S_p\setminus U\succeq S_r,\qquad
+ r=1-\left[1-\big(1-(1-p)^k\big)e^{-B}\right]^{1/k}.
+\]
+This parameter is optimal uniformly over the class allowing an edge of size \(k\).
+\end{theorem}
+\begin{proof}
+For a single edge with survival probability \(K\), define
+\[
+ N_a(t)=(1-K+Kt^a)^{1/a}\quad(a\ge1,\ 0\le t\le1).
+\]
+This is the \(L^a\) norm of the two-valued random variable taking values \(1,t\) with probabilities \(1-K,K\). Accordingly, \(N_a\) is convex and nondecreasing in \(t\), nondecreasing in \(a\), and \(N_a(t)\ge t\).
+
+Let \(P\) be any product distribution of presence bits on \(m\le k\) sites, with absence probabilities \(u_i\). Let \(Q\) be the product distribution with absence probabilities \(u_i'=N_k(u_i)\). For every nonempty decreasing event \(D\) we prove by induction on \(m\) that
+\[
+ Q(D)\ge N_{k/m}(P(D)).
+\tag{1}
+\]
+Every nonempty decreasing event contains the all-absent configuration. The claim is immediate for \(m=1\). For \(m>1\), slice \(D\) on one coordinate absent or present, obtaining decreasing events \(D_0\supseteq D_1\). Put \(b_j=P(D_j)\), where probabilities now use the remaining-coordinate product. If both slices are nonempty, the induction hypothesis, convexity and monotonicity give, with \(a'=k/(m-1)\) and \(u=u_i\),
+\[
+\begin{aligned}
+Q(D)&\ge u_i'N_{a'}(b_0)+(1-u_i')N_{a'}(b_1)\\
+&\ge N_{a'}(u_i'b_0+(1-u_i')b_1)\\
+&\ge N_{a'}(u b_0+(1-u)b_1)
+\ge N_{k/m}(P(D)).
+\end{aligned}
+\]
+If \(D_1\) is empty, then by H\"older's inequality on the same two-point space,
+\[
+Q(D)=N_k(u)Q(D_0)\ge N_k(u)N_{k/(m-1)}(b_0)
+\ge N_{k/m}(u b_0).
+\]
+Indeed the last norm is the norm of the product, and the reciprocal exponents sum to \(m/k\). This proves (1), including degenerate marginals. The empty event is trivial for the stochastic comparison.
+
+The mixture that deletes the entire edge with probability \(1-K\) assigns to every nonempty decreasing event on that edge probability \(1-K+KP(D)\). By (1) and \(N_{k/m}\ge N_1\), the transformed product assigns at least this probability. Consequently it is stochastically dominated by the mixture. Coordinates outside the edge are unaffected. Each edge-deletion operation preserves stochastic order using a common deletion coin.
+
+Process the edges sequentially, applying this product lower comparison each time. At site \(i\) the quantity \(1-u_i^k\) is multiplied by \(e^{-M_e}\) when an incident edge is processed. Its final value is at least \((1-(1-p)^k)e^{-B}\), proving the assertion by a final homogeneous product comparison. To see optimality use one edge of size \(k\) and weight \(B\). Its probability of at least one surviving site is exactly \(e^{-B}(1-(1-p)^k)=1-(1-r)^k\), which rules out a larger uniform parameter.
+\end{proof}
+
+The result extends the sharp two-endpoint estimate of \cite[Lemma 4.1]{GP}; Spinka \cite[Section~2]{Spinka} previously studied domination for independent unions of arbitrary finite sets with site noise. We next record a complementary bound for unbounded arities.
+
+\begin{lemma}\label{lem:unbounded}
+Without an arity bound, let \(0<p<1\) and
+\[
+ B_p=\max_i \sum_{e\ni i}\frac{M_e}{(1-p)^{|e|-1}}.
+\]
+Under the same independent deletion scheme, \(S_p\setminus U\succeq S_{p e^{-B_p}}\).
+\end{lemma}
+\begin{proof}
+For an edge survival coin \(K=e^{-M_e}\), suppose the current lower product has presence marginals \(t_i\le p\). Expose the edge coordinates in order after the possible deletion. If an earlier coordinate is present, the edge survived and the next presence probability is \(t_i\). If all earlier coordinates are absent, let \(c\) be the product of their original absence probabilities. The next presence probability is
+\[
+ \frac{t_i Kc}{1-K+Kc}
+ =\frac{t_i}{1+(e^{M_e}-1)/c}
+ \ge t_i e^{-M_e/c}
+ \ge t_i\exp\!\left(-\frac{M_e}{(1-p)^{|e|-1}}\right).
+\]
+Here \(c\ge(1-p)^{|e|-1}\) and \(1+(y-1)/c\le y^{1/c}\) for \(y\ge1\). Sequential uniform coupling gives an independent lower product with the indicated decreased parameters. As in Theorem \ref{thm:sharp}, common-coin monotonicity allows iteration.
+\end{proof}
+
+\section{Weighted entropy block factorization}
+
+Use the definitions of marginal boundedness and signed spectral independence in \cite[Section~1.1]{GP}, in both cases uniformly over feasible ordinary pinnings. Thus each positive one-site conditional marginal is at least \(b>0\), and the signed influence matrix has largest eigenvalue at most \(\eta\). Total connectivity means that every feasible pinned support is connected by single-site moves. Write \(\BF(C)\) for
+\[
+ \gamma(\alpha)\Ent_\mu f
+ \le C\sum_{A\subseteq V}\alpha_A\,\mu[\Ent_A f],
+ \qquad \gamma(\alpha)=\min_i\sum_{A\ni i}\alpha_A,
+\tag{2}
+\]
+for every nonnegative \(f\) and all nonnegative block weights \(\alpha_A\). Here \(\Ent_A f\) denotes conditional entropy with the exterior of \(A\) fixed.
+
+Suppose the density admits a factorization
+\[
+ \mu(x)\propto W(x)\prod_{e\in E'}w_e(x_e),\qquad
+ 1\le w_e\le e^{M_e},
+\tag{3}
+\]
+where \(W\) is a product of nonnegative core factors, including unary factors if necessary. Let \(H\) be the primal graph of these core factors: every pair of sites in a common core factor is adjacent. Write \(d=\max\deg H\), \(B=\max_i\sum_{e\ni i}M_e\), and suppose the active alphabet sizes are at most \(q\), \(q\ge2\). Deterministic laws themselves satisfy (2) trivially.
+
+\begin{theorem}\label{thm:bf}
+Assume the preceding marginal, spectral and connectivity hypotheses. Set \(K_0=1+\eta/b\), \(a=be^{-B}\), \(L=2q/a\).
+For \(d\ge1\) choose \(0<p\le [2L(d+1)^2]^{-(d+1)}\) and \(r\) as follows:
+\begin{itemize}
+\item If the positive factors in (3) have arity at most \(k\), take the sharp parameter \(r\) of Theorem \ref{thm:sharp}.
+\item More generally, if \(B_p<\infty\), take \(r=p e^{-B_p}\).
+\end{itemize}
+Then \(\BF(\tfrac32(d+1)r^{-K_0})\) holds.
+For \(d=0\) the constant is \(r^{-K_0}\) with any allowed \(p\), using the same choices of \(r\); in the bounded-arity case one may take \(p=1\), giving \(\BF((k e^B)^{K_0})\).
+All estimates remain valid under feasible ordinary pinnings. In particular the bound is uniform in system size whenever the stated parameters are uniformly controlled.
+\end{theorem}
+\begin{proof}
+The argument extends the two-observation and component-color proof of Guo and Pan \cite[Section~Section~4--5]{GP}; we identify the precise places where hyperedges enter.
+
+For \(\nu\ll\mu\) define \(D=D(\nu\Vert\mu)\), and \(F(A)=D-D(\nu_{A^c}\Vert\mu_{A^c})\). This is increasing in \(A\). Source Lemma 2.2, applicable to arbitrary distributions satisfying the marginal and spectral independence hypotheses, gives
+\[
+ \mathbb E F(S_r)\ge r^{K_0}D.
+\tag{4}
+\]
+Use the same observation kernel under both \(\mu\) and \(\nu\). Propose each positive factor independently with probability \(1-e^{-M_e}\), yielding set \(P\), independently of \(X\). Given \(X,P\), accept each proposal independently with probability
+\((1-w_e(X)^{-1})/(1-e^{-M_e})\). Factors with \(M_e=0\) are never proposed. Let \(R\) be the accepted set and observe \(Z=(R,X_{\cup R})\).
+
+Conditionally on \(X\), acceptance probabilities are independent and equal \(1-w_e(X)^{-1}\). In the reference posterior \(\mu_z\), each unaccepted factor cancels and each accepted factor becomes \(w_e(X)-1\), constant positive on its observed fiber. The posterior is therefore precisely a core-factor law with the observed spins fixed. Strict positivity of the removed factors preserves the original pinned support and all subsequent pinning connectivity. Each feasible conditional atom of \(s\) sites given their exterior has original mass at least \(b^s\) by successive conditioning. Deleting positive factors changes the log potential across that fiber by oscillation at most \(sB\). Hence its posterior mass is at least \(a^s\).
+
+Choose \(S_p\) independently of all data above, and put \(T=S_p\setminus\cup P\). The residual conditional divergence after observing \(Z,S_p,X_{S_p^c}\) equals \(\mathbb E_{\nu_Z}\mathbb E_{S_p}F_z(S_p)\). Reveal additionally \(P\) and \(X_{\cup P}\). The refined observation specifies \(P,S_p,X_{T^c}\); the acceptance decisions add no information on hidden \(X_T\), since all their probabilities depend only on revealed spins. Thus by the relative entropy chain rule and independence of \(P,S_p\) from \(X\),
+\[
+ \mathbb E_{\nu_Z}\mathbb E_{S_p}F_z(S_p)
+ \ge \mathbb E_{P,S_p} F(T)
+ \ge \mathbb E F(S_r)\ge r^{K_0}D.
+\tag{5}
+\]
+The middle inequality is Theorem \ref{thm:sharp} or Lemma \ref{lem:unbounded}. No spectral independence assumption on the posterior is used.
+
+For clarity we explain why the source Proposition 5.2 applies to the core-factor posterior even though it is not necessarily pairwise. Conditioned on the exterior of any set \(S\), each remaining factor belongs to a single connected component of \(H[S]\), because its free sites form a clique. Such components are therefore conditionally independent. Conditioned on the exterior of an independent color class \(I\), every factor involves at most one free site, giving a conditional product on \(I\). These are exactly the factor-structure inputs in that proposition. All feasible pinned supports are connected and positive conditional atoms on \(s\) sites have mass at least \(a^s\), as just shown.
+
+Here is the remaining component bound explicitly. Apply the chain rule to \(F_z(S)\), ordering connected components by nonincreasing size. On a component of size \(s\), the local partition estimate of \cite[Lemma 5.1]{GP} for its intersections with color classes gives a cost \(c_1=1\), \(c_s=L^s\) for \(s\ge2\) (and \(c_0=0\)); indeed \(2(q^s-1)a^{-s}\le L^s\). For one color \(I\), set \(U_0=S\cap I\) and \(U_s\) equal to those sites of \(U_0\) in components of size at least \(s\). Enlarge the conditioning exterior to \(U_0^c\) plus the already processed sites of \(U_0\). Conditional component independence and source Lemma 2.1 justify this operation. The component sizes are nonincreasing, so telescoping the \(c_s\) and using the chain rule bounds that color contribution by
+\[
+ \sum_{s\ge1}(c_s-c_{s-1})\,\mathcal D_z(U_s\mid U_0^c),
+\]
+where \(\mathcal D_z(J\mid W)\) is the conditional relative entropy of coordinates \(J\) given \(W\) under the posterior pair. Given \(U_0\), membership of \(i\in U_0\) in \(U_s\) for \(s\ge2\) requires a connected size-\(s\) set containing \(i\) inside \(S\). There are at most \((d+1)^{2s}\) such sets by encoding a spanning-tree walk. Each contains at least \(s/(d+1)\) sites outside the independent class \(I\): every vertex in \(I\) in such a set has a neighbor outside \(I\), and each outside vertex accounts for at most \(d\). Thus the probability, conditionally on \(U_0\), is at most \((d+1)^{2s}p^{s/(d+1)}\). Source Lemma 2.3 for conditional products bounds the expected corresponding divergence by this probability times \(F_z(U_0)\); its \(s=1\) term is \(F_z(U_0)\). Summing yields
+\[
+ \left(1+\sum_{s\ge2}[L(d+1)^2p^{1/(d+1)}]^s\right)F_z(U_0)
+ \le\tfrac32 F_z(I).
+\]
+Summing over a proper coloring with at most \(d+1\) classes gives
+\(\mathbb E_{S_p}F_z(S_p)\le\tfrac32\sum_I F_z(I)\).
+Source Lemma 2.3 also gives
+\(\gamma(\alpha) F_z(I)\le\sum_A\alpha_A F_z(A)\)
+for each independent color class, and source Lemma 2.1 gives
+\(\mathbb E_{\nu_Z} F_z(A)\le F(A)\).
+Combining with (5), and taking \(\nu=f\mu/\mu f\), proves (2).
+
+If \(d=0\), the posterior is a product, and \(\mathbb E_S F_z(S)\le F_z(V)\). The conditional product inequality for \(V\) then gives the constant \(r^{-K_0}\), with no color-component step. For finite arity take \(p=1\); the bound \(1-(1-e^{-B})^{1/k}\ge e^{-B}/k\) gives the advertised constant.
+
+After any feasible pinning, the original spectral and marginal hypotheses still apply; the support remains totally connected, and the restricted factors have no increased oscillations, arities or core degree. Their original normalizations are allowed. All constants therefore remain valid.
+\end{proof}
+
+\begin{corollary}
+Consider a full-support binary spin law
+\[
+ \mu(x)\propto\exp\left(\sum_i h_i x_i+
+       \sum_{2\le |e|\le k}J_e\prod_{i\in e}x_i\right)
+\quad(x_i\in\{-1,1\}).
+\]
+Suppose every \(J_e\ge0\), or more generally, at each site \(i\) there exists an assignment of the other spins simultaneously making each incident signed term \(J_e\prod_{j\in e\setminus\{i\}}x_j\) equal to \(|J_e|\). Under \(b\)-marginal boundedness and \(\eta\)-spectral independence under all feasible pinnings, the law satisfies
+\[
+ \BF\!\left(\left[k\left(\frac{1-b}{b}\right)^2\right]^{1+\eta/b}\right).
+\]
+This requires no degree bound or smallness assumption on the sum of interactions.
+\end{corollary}
+\begin{proof}
+At site \(i\), the conditional log odds are \(2h_i+2g_i(x_{-i})\), with \(g_i\) the sum of incident signed monomials on other spins. They lie in \([-\ell_b,\ell_b]\), \(\ell_b=\log((1-b)/b)\). Thus \(\operatorname{osc}(g_i)\le\ell_b\). Each nonconstant incident monomial averages to zero under independent uniform signs, so the minimum of \(g_i\) is nonpositive. The alignment hypothesis gives maximum \(\sum_{e\ni i}|J_e|\). Hence this sum is at most \(\ell_b\) for every \(i\). Normalize \(w_e=\exp(J_e\prod_{i\in e}x_i+|J_e|)\), so \(B\le2\ell_b\), with product core \(d=0\). Apply Theorem \ref{thm:bf}. Alignment is required only before pinning: the normalized factor bounds are inherited even when pinning changes a sign.
+\end{proof}
+
+\paragraph{Scope and prior work.}
+The pairwise theorem of Guo and Pan derives the required structural decomposition from marginal boundedness and spectral independence. We assume the decomposition for general hypergraphs, or obtain its positive-factor bound in the aligned multispin subclass above. The older bounded-primal-degree hypergraph entropy setting of Feng, Guo and Wang \cite{FGW} imposes a degree bound on the full primal graph. The high-dimensional-expansion block factorization framework \cite{CLV} and the observation and component method \cite{GP} are essential prior ingredients; the new step here is the exact arity-\(k\) deletion domination and its structural entropy extension. The cross-ratio high-temperature criterion of \cite[Theorem 6.1]{GP} applies to general positive laws but requires small cross-ratio matrix norm. Their Proposition 8.1 gives a counterexample to the unrestricted many-body implication from \(b,\eta\) alone. Our result does not contradict it, and makes no claim for arbitrary frustrated higher-order interactions. Sharpness refers to the independent deletion parameter, not the resulting entropy constant.
+
+\begin{thebibliography}{9}
+\bibitem{GP} H. Guo and C. Pan, \emph{Degree-free block factorization of entropy from spectral independence}, arXiv:2612.46366v1 (2026), \url{https://arxiv.org/abs/2612.46366v1}.
+\bibitem{Spinka} Y. Spinka, \emph{Finitary codings and stochastic domination for Poisson representable processes}, arXiv:2506.04797v1 (2025), \url{https://arxiv.org/abs/2506.04797v1}.
+\bibitem{FGW} W. Feng, H. Guo and J. Wang, \emph{Swendsen--Wang dynamics for the ferromagnetic Ising model with external fields}, Information and Computation 294 (2023), 105066, DOI 10.1016/j.ic.2023.105066.
+\bibitem{CLV} Z. Chen, K. Liu and E. Vigoda, \emph{Optimal mixing of Glauber dynamics: entropy factorization via high-dimensional expansion}, \href{https://doi.org/10.1137/21M1443340}{DOI:10.1137/21M1443340}.
+\end{thebibliography}
+\end{document}

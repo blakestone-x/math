@@ -1,5 +1,21 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 06:37 UTC. Advisory research routing metadata only; no unfinished proof or priority claim. Current verified releases: [index](KELVIN-RESEARCH-INDEX.md), [ranked research leads](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check current main, alternate names and equivalent formulations, source revisions and rolling 90-day plus older primary literature before assigning.
+
+## Current reservations
+
+| Area | Source | Scoped investigation | Status |
+|---|---|---|---|
+| Graph theory | [Fey 2612.45921](https://arxiv.org/abs/2612.45921) | Strictly local forward parallel-lift obstruction; general crossing-sum question not resolved | Internal review |
+| Graph coloring | [Khamseh–Salmani Safarpour 2612.46422](https://arxiv.org/abs/2612.46422) | Exact Ohba blocker thresholds; even part audited, odd part in review | Internal review |
+| Mathematical analysis | [Pellegrino–Raposo–Teixeira 2612.45837](https://arxiv.org/abs/2612.45837) | Squarefree all-real moment formula and scalar method limitation, not arbitrary polynomial case | Published in this update |
+| Probability | [Guo–Pan 2612.46366](https://arxiv.org/abs/2612.46366) | Sharp independent hyperedge deletion and conditional many-body entropy | Published in this update |
+| Operator theory | [Duru et al. 2612.45552](https://arxiv.org/abs/2612.45552) | Essential-distance counterexample to source Question 10(3) | Published in this update |
+| Algebra | [Grau Ribas 2612.46269](https://arxiv.org/abs/2612.46269) | Exact implication of power-symmetric ring classes | Published in this update |
+| Geometry | [Criado–Santos 2612.46911](https://arxiv.org/abs/2612.46911) | Same-source four-site quantitative zonoid approximation companion | Published in this update |
+
+## Earlier snapshot (historical; do not treat as live)
+
 Updated 30 December 2026, 05:54 UTC. **Research routing metadata only; no unpublished proof or priority claims.** Current verified releases are listed in [KELVIN-RESEARCH-INDEX.md](KELVIN-RESEARCH-INDEX.md). Reservations age out after two hours and do not establish exclusivity. Cross-check live main, actual recent paths, source versions, previous problem names/DOIs, and rolling 90-day and older primary literature before starting or releasing a proof.
 
 ## Current reservations

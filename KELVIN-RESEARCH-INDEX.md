@@ -526,3 +526,15 @@ Same-source companion to entry 236: [Strict dimension-two lower endpoint](Linear
 Same-source companion to entry 239: [Exact 24-variable Laurent factorization](Graph-Theory/Kelvin-RozmanSparl-Odd-Tetravalent-Cayley-Harmonic-Kernel-20261230/Consecutive-Label-Factorization/README.md). Equivalent bounded integer formulation and necessary restrictions; no consecutive-label solution.
 
 Three independently audited source packets and two same-source companions. Compiled editable manuscripts and retained exact checkers where applicable; external priority and peer review remain provisional.
+
+244. [Sharp hyperedge deletion and degree-free entropy factorization](Probability/Kelvin-GuoPan-Sharp-Hyperedge-Deletion-Degree-Free-Entropy-20261230/README.md). Exact universal retained density for bounded arity, bounded-weight unbounded arity and conditional aligned multispin Gibbs extension. Sharp deletion, not sharp entropy constant or unrestricted many-body claim.
+
+245. [Sharp all-real upper moments of tetrahedral homogeneous polynomials](Functional-Analysis/Kelvin-PellegrinoRaposoTeixeira-Sharp-Tetrahedral-All-Real-Moments-20261230/README.md). Exact Gamma ratio for squarefree scalar polynomials and finite q≥2; Gaussian/Lieb–Solovej and Kwapień prior credited. Separately audited scalar interpolation limitation, no general non-even Bayart solution.
+
+246. [All-threshold counterexamples to essential-distance optimality of pre-Markov retractions](Functional-Analysis/Kelvin-DuruKitoverIlterAkay-Pre-Markov-Essential-Nearest-Counterexamples-20261230/README.md). Negative answer for each 0<r≤1; exact endpoint global infimum a, compact metrizable convergent-sequence witnesses. Source norm optimality intact.
+
+247. [Exact graph criterion for intersections of power-symmetric ring classes](Algebra/Kelvin-GrauRibas-Power-Symmetric-Ring-Exact-Intersection-Closure-20261230/README.md). Full implication closure, finite local counterwitnesses, every intersection finitely generated, S2∩S3=S∞. No ambient quasivariety join claim.
+
+Same-source companion to entry 233: [Exact four-point zonoid approximation](Geometry/Kelvin-CriadoSantos-Alcoved-Zonotope-Optimal-Tree-Weights-20261230/Four-Point-Zonoid-Distance/README.md). Sharp arbitrary vs alcoved distance Δ/8 vs Δ/4 for four sites; arbitrary n lower bound and classical approximate-tree credit.
+
+Four independently audited source packets plus one same-source companion. External novelty and review provisional; compiled proofs and retained checkers where applicable.

@@ -1,0 +1,5 @@
+# Verification
+
+Two independent analytic reviews passed the core counterexamples (research supervisor and a separate referee). The exact global essential minimum at r=1 was independently derived by the referee and separately confirmed by the supervisor and manuscript author. The proof checks all continuous maps on the convergent-sequence space using the dichotomy between isolated output limits, extraneous moving points, infinitely many majority disagreements, and eventual agreement with the majority. All essential norm estimates permit arbitrary compact complex-linear perturbations. No numerical test is needed.
+
+Primary source: https://arxiv.org/abs/2612.45552v1, Question 10(3), Theorem 4.8, Lemma 2.1 and Theorem 2.3. Existing norm-nearest results are explicitly credited. The result is restricted to a negative answer to that question, not a refutation of the source theorem or a solution of the other questions.

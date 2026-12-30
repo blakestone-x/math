@@ -1,0 +1,7 @@
+# Verification
+
+Two independent analytical reviews reconstructed the zero-product transport and cyclic monomial separation proofs, including arbitrary inhomogeneous elements, unit cases, the finite subintersection argument, and the precise finite union and intersection inclusion rule. Both passed. These are internal mathematical checks, not external peer review.
+
+The original JavaScript checker tests every subset of exponent steps in [2,m] for m=1,...,11. It covers 2,047 subset instances (1,941 reachable and 106 not reachable), 53,520 cyclic rotation tests and 34,012 power-block swap tests on the separating witness sets, with zero failures. These finite tests check the monomial combinatorics only; the general ring identities and all quantifiers are established by the analytic proof.
+
+Primary source: J. M. Grau Ribas, arXiv:2612.46269v1, Definition 3.1, Proposition 3.2, Theorems 7.2–7.3 and 8.1, Corollary 8.2, and Section 11, Problem (1). The source's earlier techniques and single-exponent theorem are credited. A rolling 90-day and older-literature search, source-title/author checks and registry searches found no exact earlier graph rule or multiple-exponent classification. This is a provisional priority assessment, not a guarantee of novelty.
