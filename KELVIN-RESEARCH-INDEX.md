@@ -383,3 +383,19 @@ An independent research lane in the shared Stone mathematical repository. This i
 184. [Grätzer refined density equality](Algebra/Kelvin-Gratzer-Refined-Congruence-Density-Exact-Equality-20261230/README.md). Boolean congruence-lattice splitting criterion and precise restriction map; source unrefined equality prior.
 
 All seven new packets above include complete editable sources, PDFs, scoped independent verification and fresh bounded overlap screens. External review and priority remain provisional.
+
+185. [Sharp Loewy-sensitive faithful-module length](Algebra/Kelvin-Shchastnyi-Cowsik-Artinian-Loewy-Sharp-Length-Bound-20261229/README.md). Exact length bound for commutative Artinian rings and sharp extremizers, including residue extensions and inseparability; Cowsik unrefined and Shchastnyi field theorem prior.
+
+186. [Finite-mass empirical convex-order density](Probability/Kelvin-Johnston-McSwiggen-Empirical-Convex-Order-Finite-Mass-Density-20261229/README.md). Finite-sample W1 estimate and sharp scalar small-mass coefficient. Distinct same-source companion to the canonical Gaussian-convolution result, qualitative scalar density prior.
+
+187. [Regular-point polynomial degree spectrum](Algebra/Kelvin-Ercan-Guloglu-Regular-Orbit-Polynomial-Degree-Spectrum-20261229/README.md). Exact filtered Hilbert series and minimum-degree equality for the stated abelian affine actions, with exact checker. Source odd-prime regular-orbit machinery and indicator prior.
+
+188. [Exact circular Dunkl–Williams constant in complex ℓ1²](Analysis/Kelvin-Li-Zhao-Li-Circular-Dunkl-Williams-L1-Plane-Exact-20261229/README.md). Resolves source Section 7 first question, matching its lower-bound witness and classifying interior extremizers.
+
+189. [Atomless prime-power tiling law](Number-Theory/Kelvin-XuHuWangWangZhu-Prime-Power-Tiling-Atomless-Law-20261230/README.md). Exact second-order p-adic digit series and singular continuous law for m=p^α≥5, computable compact support and endpoint formulas as scoped; prior tiling structure and transform credited.
+
+190. [Gröbner rigidity and generalized ampleness](Algebra/Kelvin-Aichinger-Hauser-Grobner-Rigidity-Generalized-Ampleness-20261230/README.md). Algebraic equivalence and split reduced universal Gröbner bases; prior Chepoi–Maat geometric class and counts credited.
+
+191. [Log-free minimax estimation of spherical spectra](Statistics/Kelvin-Marceca-Romero-Speckbacher-Log-Free-Spherical-Spectral-Minimax-20261230/README.md). Resolves source minimax logarithmic-loss question using a fixed smooth window, not a specific Slepian-estimator claim.
+
+These seven releases include editable proofs, PDFs, scoped independent review and bounded recent/older overlap screens; external review and priority remain provisional.

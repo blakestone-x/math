@@ -1,0 +1,5 @@
+# Log-free minimax estimation of spherical spectra from a fixed observation patch
+
+This paper answers the explicit minimax-rate question in [Marceca–Romero–Speckbacher, arXiv:2612.37746v1, Theorem 1.2](https://arxiv.org/abs/2612.37746v1), removing the logarithmic loss for 0<β≤1/2. The estimator is a fixed smooth-window periodogram, not the specific spherical Slepian multitaper estimator; no claim about the latter's separate calibration question is made.
+
+The result also gives upper bounds on measurable domains containing an open patch and a lower bound wherever an open interval of pairwise dot products is unobserved. It credits classical windowed spectral analysis and the source lower bound and smoothness regimes. Two independent AI-assisted analytic reviews passed, using different proofs of the Legendre limit. No numerical tests or formal verification are claimed. Priority is provisional; there is no external peer review or acceptance.
