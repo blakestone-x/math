@@ -1,0 +1,24 @@
+import Strict
+#print axioms GeodesicComposition.W_one_strict
+#print axioms GeodesicComposition.W_two_strict
+#print axioms GeodesicComposition.optimal_tail
+#print axioms GeodesicComposition.optimal_head_le_three
+#print axioms GeodesicComposition.optimal_large_head
+#print axioms GeodesicComposition.all_optimal_heads_small
+#print axioms GeodesicComposition.optimal_empty
+#print axioms GeodesicComposition.optimal_one
+#print axioms GeodesicComposition.optimal_three
+#print axioms GeodesicComposition.optimal_five_unique
+#print axioms GeodesicComposition.optimal_six_unique
+#print axioms GeodesicComposition.optimal_seven_unique
+#print axioms GeodesicComposition.optimal_five_shape
+#print axioms GeodesicComposition.optimal_six_shape
+#print axioms GeodesicComposition.optimal_seven_shape
+#print axioms GeodesicComposition.unique_optimal_composition
+#print axioms GeodesicComposition.W_one_gap
+#print axioms GeodesicComposition.W_two_gap
+#print axioms GeodesicComposition.head_one_gap
+#print axioms GeodesicComposition.head_two_gap
+#print axioms GeodesicComposition.large_split_relative
+#print axioms GeodesicComposition.nonoptimal_gap
+#print axioms GeodesicComposition.near_optimal_forces_exact

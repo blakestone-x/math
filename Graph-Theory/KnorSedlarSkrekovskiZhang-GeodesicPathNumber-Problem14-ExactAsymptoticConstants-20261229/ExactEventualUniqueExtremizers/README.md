@@ -13,3 +13,6 @@ The unique maximizers eventually are complete independent-layer path blow-ups wi
 - n=8+3h: (1,2, h triples,2,2,1), or its reversal.
 
 The manuscript gives exact maximum formulas. No explicit onset n0 is claimed. Two independent internal proof reviews passed, no external or formal review claimed.
+
+
+[Actual Lean strict composition supplement](lean/README.md): 23 new declarations, unique exact optimizing shapes for m≥5 and uniform 1% stability, full modular replay81 reports.

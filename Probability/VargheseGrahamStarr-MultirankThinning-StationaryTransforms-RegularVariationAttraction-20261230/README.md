@@ -9,3 +9,6 @@ The rank-one Gamma law and multirank model are credited to the source. No unrest
 - [Manuscript PDF](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
 - [Verification](VERIFICATION.md)
+
+
+[Summable-rate ballistic front and RV profile](SummableRatesBallisticProfile/README.md), distinct coherent geometric-attenuation model; no invariant RV law.

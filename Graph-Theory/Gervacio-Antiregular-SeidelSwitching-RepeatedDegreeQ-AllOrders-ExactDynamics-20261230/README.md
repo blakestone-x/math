@@ -8,3 +8,6 @@ Exact formulas for every order, answering the repeated-degree selector Q questio
 - `check.log`: replay output: all 499 orders 2 through 500 checked, including isomorphism witnesses.
 
 Two independent internal mathematical reviews reconstructed the proof, and a separate JavaScript replay tested orders through 800. These checks are not a formal Lean proof or independent human peer review. Source examples and the earlier general equivariance observation are credited. AI assistance disclosed.
+
+
+[Actual Lean signed switching-walk core](lean/README.md): 51 declarations, root 102 reports; graph reduction and large peak transitions prose.
