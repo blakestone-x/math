@@ -13,3 +13,6 @@ The resulting exact algorithm runs in O*(1.93783^n) in general position and O*(1
 The proof uses the source's strip accounting and interval-stabbing enumeration, strengthened by simultaneous safe swaps on the larger orientation and the observation that a unit-grid graph selecting exactly one edge per coordinate boundary is a forest with at most four leaves per component. Its leaves are unique directed coordinate extrema.
 
 Source: László Kozma and Junqi Tan, *Exact algorithms for optimal discretization*, IPEC 2026, LIPIcs 398, 8:1–8:14; [arXiv:2608.25197v1](https://arxiv.org/html/2608.25197v1), Lemmas 4, 6, 7 and conclusion.
+
+
+**Stronger result:** [full one-third balance by cactus contraction](../KozmaTan-OptimalDiscretization-FullOneThirdBalance-CactusContraction-20261230/README.md).

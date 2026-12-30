@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ent}{\mathcal H}
+\title{The One-Third Balance Bound for Optimal Discretization}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kozma and Tan (IPEC 2026) asked whether optimal planar red-blue discretization in general position has an optimum with the smaller orientation containing at most $n/3$ separator lines, improving their $0.4n$ bound. We prove this upper bound. More generally, for horizontal and vertical counts $h\le v$ in an optimum minimizing the smaller orientation, we prove $5h+v\le2n+d_x+d_y$, where $d_x,d_y$ are the coordinate degeneracies. The proof uses a grid cactus obtained by choosing at most two neighboring-cell witnesses per boundary; contraction of the duplicated-boundary edges produces a forest whose leaves are unique directed extrema. This gives exact algorithms with running time $O^*(1.88989^n)$ in general position and $O^*(1.90528^n)$ with arbitrary coordinate alignments.
+\end{abstract}
+
+The optimal discretization problem takes disjoint finite red and blue point sets $R,B$ in the plane and asks for a family of horizontal and vertical separator lines of minimum total cardinality, avoiding all input points, whose arrangement has only monochromatic or empty cells. For $n=|R|+|B|$, when the points are in general position (distinct $x$- and $y$-coordinates), Kozma and Tan \cite{KT} proved that some optimum has $\min(h,v)\le0.4n$ (their Lemma 4), and constructed a family requiring at least $0.3n$ in each orientation (Lemma 6). Their conclusion explicitly suggests $n/3$ as an improved upper bound. We prove this suggested bound, strengthening the earlier three-eighths argument \cite{threeeighths}. The existing lower bound remains $0.3n$; we do not establish that the improved upper coefficient is sharp.
+
+\begin{theorem}\label{thm}
+Let $R,B$ be as above, with $n\ge1$, and let $d_x=n-|\{x(p):p\in R\cup B\}|$ and $d_y=n-|\{y(p):p\in R\cup B\}|$. Among optimal solutions, choose one minimizing the smaller orientation cardinality. Name its horizontal and vertical counts $h\le v$, swapping axes and $d_x,d_y$ if necessary. Then
+\begin{equation}\label{bound}
+ 5h+v\le2n+d_x+d_y.
+\end{equation}
+In particular $h\le\lfloor n/3+(d_x+d_y)/6\rfloor$, and in general position $h\le\lfloor n/3\rfloor$. An optimum can be found in $O^*(1.88989^n)$ time in general position and $O^*(1.90528^n)$ time with arbitrary coordinate alignments, where $O^*$ suppresses polynomial factors in input length.
+\end{theorem}
+
+\begin{proof}
+Index the cells of the chosen optimum by columns $0,\ldots,v$ and rows $0,\ldots,h$. Let $C$ be the number of occupied cells, $e=n-C$ the excess point count, and $t=C-h-v$. Every occupied cell is monochromatic. Call it \emph{heavy} if it contains at least two points, and \emph{light} otherwise; at most $e$ cells are heavy.
+
+A colorful pair is a pair of points of opposite colors. A line \emph{uniquely separates} a pair if it is the only selected line separating it. Every selected line uniquely separates at least one colorful pair, or else could be removed. In grid terms, pairs uniquely separated by a horizontal boundary are exactly pairs of opposite colors in occupied cells in the same column and the two immediately adjacent rows; similarly for vertical boundaries. Call the corresponding pairs of cells \emph{colorful grid adjacencies}. Each adjacency contributes the product of its two cell multiplicities to the number of unique pairs. A line is \emph{simple} if it uniquely separates exactly one pair, and \emph{complex} otherwise.
+
+\paragraph{Lower count of complex lines.}
+As in \cite{KT}, a simple horizontal line whose unique pair has distinct $x$-coordinates can be replaced by a vertical line separating that pair. Such a swap preserves feasibility and total cardinality, and reduces the smaller orientation count. Therefore all simple horizontal lines are pinned: their unique pair has equal $x$-coordinates. Each pinned pair must be consecutive in its $x$-coordinate fiber in $y$-order. An intervening point belongs to the union of the two adjacent monochromatic cells and creates a second unique pair. Distinct pinned lines cannot have the same unique pair; summing the number of consecutive pairs in each fiber gives at most $d_x$ pinned simple horizontal lines. Analogously, at most $d_y$ simple vertical lines have their unique pair pinned by equality of $y$-coordinates.
+
+We also use a simultaneous exchange \cite{threeeighths}. If there are $s$ simple vertical lines with unpinned unique pairs, select a set $S$ of at least $\lceil s/2\rceil$ by taking the larger parity class of their positions in the full ordered vertical list. No two selected positions are consecutive. Remove $S$ and add a horizontal separator for each removed line's unique pair. Any colorful pair which loses all its separators by removing $S$ must have had no original horizontal separator, and every original vertical separator for that pair is in $S$. The latter separators form a consecutive interval in the original vertical list, so there was precisely one. Thus the pair is one of the removed lines' unique pairs and gets a new separator. Feasibility and optimality are preserved (any smaller total would contradict optimality). If $|S|>v-h$, the remaining vertical count $v-|S|$ is less than $h$, contrary to the extremal choice. Hence $s\le2(v-h)$.
+
+Writing $M$ for the total number of complex lines, the at least $h-d_x$ complex horizontal lines and at least $v-d_y-2(v-h)$ complex vertical lines give
+\begin{equation}\label{lower}
+ M\ge3h-v-d_x-d_y.
+\end{equation}
+
+\paragraph{The grid cactus.}
+For each of the $L=h+v$ selected boundaries choose exactly one colorful grid adjacency, preferring one incident to a heavy cell if any exists. Let $A$ be the graph on all $C$ occupied integer-grid cells formed by these unit edges. A cycle must cross some coordinate cut and return across it, but each cut is crossed by exactly one edge of $A$. Hence $A$ is a forest with $t=C-L\ge1$ components.
+
+Let $D$ count the complex lines for which no colorful adjacency meets a heavy cell. Each such line has at least two different colorful adjacencies, all light--light (each contributes only one unique pair). For each of the $D$ boundaries add one further such adjacency, distinct from the selected edge. Let $F$ be the resulting graph on the same occupied cells, with $L+D$ edges and $k$ connected components. Exactly two edges of $F$ cross each of the $D$ designated coordinate cuts and exactly one crosses every other cut.
+
+We claim that no two distinct simple cycles of $F$ share an edge. Otherwise they contain a theta subgraph, comprising three internally vertex-disjoint paths between distinct vertices: take an excursion of the second cycle outside the first, with distinct endpoints on the first and no internal vertex on it, and use the two arcs of the first. Such an excursion exists because the two cycles are distinct and share an edge. But any two distinct grid vertices are separated by some coordinate cut; the three paths of a theta must each cross it by a different edge. This contradicts the maximum of two crossing edges per cut. Thus $F$ is a cactus.
+
+Each simple cycle uses only edges crossing designated cuts: a cycle crosses any cut used by it at least twice. Every grid cycle uses both horizontal and vertical unit edges and therefore uses at least two distinct designated cuts. Moreover two cycles cannot use a common designated cut, since each would use both of its crossing edges, contradicting edge-disjointness.
+
+The cyclomatic number $\mu=L+D-C+k=D-t+k$ equals the number of simple cycles: deleting one edge per cycle preserves connectivity and destroys all cycles since the cycles are edge-disjoint. As the cycles each consume at least two different designated cuts and cannot share them, $2\mu\le D$. Substitution gives
+\begin{equation}\label{duplicate}
+ D\le2(t-k).
+\end{equation}
+
+\paragraph{Extreme leaves after contraction.}
+Contract every connected component of the spanning subgraph of $F$ formed solely by edges crossing designated cuts, including isolated vertices, to obtain $Q$. Every edge of $F$ crossing a non-designated cut is a bridge, since it is the only edge crossing that cut. The contraction leaves only these bridges; no loops, parallel edges or cycles can arise, since an alternative route in $Q$ would lift to a walk avoiding the corresponding original bridge. Thus $Q$ is a forest with exactly $k$ components.
+
+Every heavy vertex is a singleton contracted class, because all edges crossing designated cuts in $F$ are light--light. Its degree in $Q$ equals its degree in $A$: the added edges were all light--light, and no edges incident to the heavy vertex become loops or parallel edges under contraction.
+
+Every nontrivial component $T$ of $Q$ has at most four leaves. Indeed, consider a leaf class $U$ and its sole connecting bridge, from $W$ to $U$. This original unit-grid edge crosses a non-designated coordinate cut, uniquely in $F$. The vertices of the connected class $U$ all lie on the leaf endpoint's side of the cut. The union of the other classes of $T$ is connected after removing the bridge, because $T-U$ is connected and all contracted classes are internally connected, so all of their original vertices lie on the other side. Therefore every vertex of $U$ lies strictly farther in the directed axis direction of $W\to U$ than every vertex of the other classes in $T$. There cannot be two distinct leaves in the same direction: each would be strictly farther than the other. The four directed coordinate directions bound the number of leaves.
+
+Consequently the sum of positive degree excesses above two is at most two per nontrivial component of $Q$, by the tree identity $\sum_{\deg(w)\ge3}(\deg(w)-2)=\#\text{leaves}-2$ (and is zero for an isolated component). As at most $e$ vertices are heavy, their total $Q$-degree, and hence total $A$-degree, is at most $2e+2k$. Every complex line outside the $D$ designated lines is represented by a chosen edge touching a heavy cell; hence their number is at most that degree sum. Equation \eqref{duplicate} yields
+\begin{equation}\label{upper}
+ M\le 2e+2k+D\le2e+2t.
+\end{equation}
+Combining \eqref{lower} and \eqref{upper}, using $e+t=n-h-v$, proves
+\[
+ 3h-v-d_x-d_y\le 2(n-h-v),
+\]
+which is exactly \eqref{bound}. Since $h\le v$, we have $6h\le2n+d_x+d_y$.
+
+\paragraph{Algorithms.}
+Use the standard enumeration of one orientation followed by interval stabbing for the other, as in \cite{KT}. Only gaps between distinct input coordinates need be considered. For a guessed horizontal family, every colorful pair not yet separated requires a vertical separator in the interval of gaps between its two $x$-coordinates. An empty interval makes the guess infeasible. Otherwise the usual greedy earliest-right-endpoint stabbing algorithm finds the minimum set of gaps satisfying all intervals and reconstructs a solution. The method is symmetric in the axes.
+
+In general position enumerate both axis subsets of size at most $\lfloor n/3\rfloor$, optimizing the other orientation. The theorem guarantees that some optimum is found. With binary entropy $\ent(p)=-p\log_2 p-(1-p)\log_2(1-p)$, the time is $O^*(2^{n\ent(1/3)})$, below $O^*(1.88989^n)$.
+
+For arbitrary coordinates, if $\max(d_x,d_y)\ge7n/100$, enumerate all choices in the axis with fewer distinct coordinates, at most $2^{93n/100}$ subsets. Otherwise enumerate each axis up to the bound $(2n+d_x+d_y)/6$ (rounded down). In horizontal enumeration there are at most $n-d_y$ available gaps, so the binomial entropy exponent divided by $n$ is at most
+\[
+ f(\alpha,\beta)=(1-\beta)\ent(p),\qquad
+ p=\frac{2+\alpha+\beta}{6(1-\beta)},\quad
+ \alpha=\frac{d_x}{n},\quad\beta=\frac{d_y}{n}.
+\]
+In the range $0\le\alpha,\beta\le7/100$, we have $1/3\le p<1/2$. Thus $f$ increases with $\alpha$, and decreases with $\beta$ because
+\[
+ \frac{\partial f}{\partial\beta}
+ =\log_2(1-p)+\frac1{6}\log_2\frac{1-p}{p}<0.
+\]
+This expression decreases in $p$ and is already negative at $p=1/3$. Hence $f\le f(7/100,0)=\ent(69/200)<93/100$. The vertical enumeration is symmetric. The resulting time bound is $O^*(2^{93n/100})$, which is $O^*(1.90528^n)$. For reproducibility, all numerical base comparisons are certified by the integer inequalities
+\begin{align*}
+ 27\cdot100000^3&<4\cdot188989^3,\\
+ 200^{200}&<2^{186}\cdot69^{69}\cdot131^{131},\\
+ 2^{93}\cdot100000^{100}&<190528^{100}.
+\end{align*}
+For rational coordinates a midpoint in each selected gap gives a representative separator with polynomial bit length.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KT}
+L. Kozma and J. Tan, Exact algorithms for optimal discretization, in \emph{21st International Symposium on Parameterized and Exact Computation (IPEC 2026)}, LIPIcs 398, 8:1--8:14. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.8}{doi:10.4230/LIPIcs.IPEC.2026.8}. \href{https://arxiv.org/abs/2608.25197}{arXiv:2608.25197}, Lemmas 4, 6, 7 and conclusion.
+\bibitem{threeeighths}
+A three-eighths balance bound for optimal discretization, December 30, 2026. Earlier \href{https://github.com/blakestone-x/math/tree/ef112282001d764a2feeda28a2a2b0ff5efe6e25/Graph-Algorithms/KozmaTan-OptimalDiscretization-ThreeEighthsBalance-ForestExtrema-FasterExactAlgorithm-20261230}{research note}.
+\end{thebibliography}
+\end{document}
