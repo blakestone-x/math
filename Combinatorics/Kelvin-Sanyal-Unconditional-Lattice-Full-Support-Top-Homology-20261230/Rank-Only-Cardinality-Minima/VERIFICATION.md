@@ -1,0 +1,11 @@
+# Verification and scope
+
+- Source directly checked: Sanyal arXiv:2612.45590v1, Definition 1.3, Section 2 orbit-size formula, and Section 7, especially lines 430–433. The singleton/pair occurrence, cover-comparability and missing-support full-flag structure are due to the source. The bipartite-link consequence, exact rank-only minima and signed examples are the results under review.
+- Two independent nonauthor analytical checks passed the missing-triple link proof and rank-only claims. The dimension-four exact minimum follows immediately from the at-most-two missing triples and additional pair orbit forced by any missing triple.
+- Supplied standalone Python checker independently reconstructs the models from type tables and sign agreement. It verifies transitive closure, ambient rank covers, greatest lower and least upper bounds for every ordered pair, group composition and order preservation, product fixed-point equality, all intrinsic fixed-section saturated-chain lengths and counts, exact support counts, and exact GF(2) proper-complex boundary ranks.
+- Dimension 3: 24 elements, 576 lattice pairs, 4,608 action/order checks, 1,536 composition checks; proper f-vector (22,48,24), reduced GF(2) Betti (0,3,0).
+- Dimension 4: 54 elements, 2,916 lattice pairs, 46,656 action/order checks, 13,824 composition checks; proper f-vector (52,272,384,160), reduced GF(2) Betti (0,0,3,0). Exactly the triple supports 123 and 124 are missing, as well as full support.
+- Analytic proofs cover the lower bounds and higher-dimension examples; finite exact checks certify the types in dimensions 3 and 4. The previously proved ambient top-homology/full-support implication rules out CM for these missing-full-support constructions.
+- Classical bipartite graph edge bound, source comparability and orbit formulas credited. Recent/older exact-term searches located no equivalent result; priority remains provisional. No claim resolving Question 7.1, no CM counterexample or speculative topology repair included, no external peer-review claim.
+
+- Manuscript compiled twice with pdfLaTeX, four pages, no final warnings or overfull boxes; all pages rendered and visually inspected. The preceding full-support theorem is cited at its exact canonical commit.
