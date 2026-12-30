@@ -17,11 +17,17 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 7. **[Universal parabolic rare-innovation laws](Probability/Khomidov-ParabolicBinaryAR1-AllNeutralOrders-RareInnovationDimensionScalingAndMomentTrichotomy-20261230/README.md).** Dimension limit, all-moment scaling and small-level tails for explicit regularity/neutral order. No all-bias arbitrary-overlap classification.
 8. **[Stochastic multiplication architecture comparison](Mathematical-Physics/AndersonMoon-StochasticArithmetic-BalancedVsChain-AllInputMeans-ExactExponentialVarianceSeparation-20261230/README.md).** Strict exponential balanced-versus-chain covariance/variance separation at every common positive mean, rational certificate; not hardware or finite-n universal claim.
 
-9. **[Unique Hamiltonian cycle and path preassignment](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/README.md).** Entire inner-log treewidth upper question answered for all models; exact path hardness transfer from source. ETH lower still open.
+9. **[Unique Hamiltonian cycle and path preassignment](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/README.md).** Entire inner-log treewidth upper question answered for all models; [matching ETH-conditional lower bound](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/ETHTightLowerBound/README.md) and exact path extension. Both source questions answered; no planar lower.
 
 10. **[Strong ball-covering of chordal circle and convex boundaries](Analysis/LangemetsMottusSaealle-StrongBallCovering-Q55-ConvexBoundaries-UniformChartObstruction-20261230/README.md).** Source Q5.5 affirmative and general geometric criterion; strict separation from UBCP on smooth full boundaries.
 
 ## Recent dated release ledger
+
+### 20:12 CST — ETH-tight Hamiltonian preassignment and universal generalized φ-unimodality closure
+
+- **[Both PAU-HC source treewidth questions answered](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/ETHTightLowerBound/README.md).** Upper 2^{2^{O(w)}} poly(n) and matching ETH-conditional no 2^{2^{o(w)}} poly(n) lower for all three clue models. Cubic bipartite source reductions with logarithmic pathwidth; path variant inherits lower. No planar lower. Dual audits and exact root replay of diagnostic.
+- **[Every generalized φ-unimodal class is weakly closed](Probability/ZobelMunk-GeneralPhiUnimodality-WeakClosure-LocalC1QuantileStability-AtomExistence-20261230/README.md).** Local C¹ quantile stability under weak convergence, uniform AC approximation ≤ε/2, exact modal atom integrability and prescribed weights; source prior representation/continuity and classical mass-only positive cases explicitly credited. No refutation of unspecified length-dependent conjecture.
+
 
 **Proof correction, 20:10 CST:** [Exact projected endpoint law](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/ExactAsymmetricEndpointPhaseDiagram/CORRECTION.md): mixed-sign uncontrolled large-prime tail receives an independent Markov event with negligible deficit/log probability. Scalar and theorem constants unchanged. Latest manuscript supersedes the earlier version.
 

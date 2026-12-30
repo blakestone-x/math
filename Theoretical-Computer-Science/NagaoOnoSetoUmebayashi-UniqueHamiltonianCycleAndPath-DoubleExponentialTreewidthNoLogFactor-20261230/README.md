@@ -1,5 +1,8 @@
 # Pre-assignment for unique Hamiltonian cycles and paths
 
-This manuscript answers the inner-logarithm running-time question of Nagao–Ono–Seto–Umebayashi (arXiv:2612.18364v1, §5): all three clue models have exact optimization time `2^{2^{O(w)}} n^{O(1)}`. The two-basis clipped multiplicity argument is compatible with the common pre-assignment dynamic program; a fixed number of surviving cycles is also supported. A companion transfers the source's designated-edge hardness to unique Hamiltonian paths and obtains the same parameterized upper bound. No ETH-tightness claim is made.
+This manuscript answers the inner-logarithm running-time question of Nagao–Ono–Seto–Umebayashi (arXiv:2612.18364v1, §5): all three clue models have exact optimization time `2^{2^{O(w)}} n^{O(1)}`. The two-basis clipped multiplicity argument is compatible with the common pre-assignment dynamic program; a fixed number of surviving cycles is also supported. A companion transfers the source's designated-edge hardness to unique Hamiltonian paths and obtains the same parameterized upper bound. This original upper-bound manuscript alone does not claim ETH tightness. The independently audited companion below establishes the matching conditional lower bound.
 
 See `manuscript.pdf` or `manuscript.tex`. Run `python verify.py` for an exact finite diagnostic of the rank compression, not a substitute for the proof. See `VERIFICATION.md` for scope and checks.
+
+
+**[ETH-tight lower bound](ETHTightLowerBound/README.md).** Under ETH none of the three cycle models admits 2^{2^{o(w)}} poly(n), even cubic bipartite graphs with supplied logarithmic-width path decompositions. Exact source-derived path transfer yields same lower. Together with this upper theorem, both source §5 treewidth-dependence questions are answered, with matching exponent order under ETH. No planar lower or Lean complexity claim.

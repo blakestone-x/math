@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=0.95in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{An ETH-tight treewidth bound for pre-assignment of a unique Hamiltonian cycle}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nagao, Ono, Seto and Umebayashi asked whether pre-assignment for a unique Hamiltonian cycle necessarily has a doubly exponential running-time dependence on treewidth. Assuming the Exponential Time Hypothesis, we rule out time \(2^{2^{o(w)}}N^{O(1)}\) for each of their Include, Exclude and Mixed models, even on cubic bipartite graphs, where \(w\) is treewidth and \(N\) is input size. We encode a 3SAT instance using a baseline assignment and a challenge selecting a falsified clause by logarithmically many address bits. Private two-fold ambiguities consume the entire clue budget, preventing auxiliary clues from evading the challenge. A parsimonious 1-in-3SAT encoding admits an ordered block layout, and the original authors' Hamiltonian-cycle construction with suitable occurrence and backbone orders has logarithmic pathwidth. Together with the companion upper bound this resolves both treewidth-dependence questions of the source under ETH. The same lower bound transfers to the path variant.
+\end{abstract}
+
+\section{The problem}
+The Pre-assignment Problem for a Unique Hamiltonian Cycle (PAU-HC) asks whether a finite simple undirected graph can be made to admit exactly one Hamiltonian cycle edge set by specifying at most \(k\) edges to be included or excluded. In the Include model only inclusion clues are permitted, in the Exclude model only exclusion clues, and in the Mixed model either is allowed. Nagao et al.~\cite{source} prove \(\Sigma_2^P\)-completeness for all three and give an algorithm of time \(2^{2^{O(w\log w)}}N^{O(1)}\) for treewidth \(w\). Section 5 of their paper asks both whether the double exponent is necessary under ETH and whether the inner logarithm can be removed. A companion manuscript \cite{upper} gives the improved \(2^{2^{O(w)}}N^{O(1)}\) upper bound. Here we prove the matching lower bound in the precise double-exponential sense.
+
+\begin{theorem}\label{main}
+Assuming ETH, for each of the Include, Exclude and Mixed models, PAU-HC admits no algorithm of running time \(2^{2^{o(w)}}N^{O(1)}\), where \(w\) is treewidth and \(N\) is input size. This remains true restricted to cubic bipartite graphs, with a path decomposition supplied whose width is logarithmic in the number of variables of the original 3SAT instance in the reduction. The corresponding minimum-cost optimization has the same lower bound.
+\end{theorem}
+
+The reduction proceeds through Fewest Clues 1-in-3SAT, a problem introduced and shown hard by Demaine et al.~\cite{fcp}. The use of logarithmically many clause-address bits is related to known ETH lower-bound methods for quantified SAT, notably Lampis and Mitsou~\cite{lm}. We use a direct reduction from 3SAT and the actual source graph construction, not an implication from the ordinary polynomial-hierarchy hardness of PAU-HC. We assume the usual ETH formulation ruling out \(2^{o(n)}\) time up to polynomial input factors for 3SAT with \(n\) variables.
+
+\section{Baseline and challenge relation}
+Start from 3SAT on variables \(x_1,\ldots,x_n\) with \(m\) nonempty clauses of length at most three. Remove repeated literals within clauses, tautologies and duplicate clauses. Trivial empty-clause and empty-formula instances can be answered directly. There are then \(m=O(n^3)\) clauses. Repeat some clauses to reach a power of two \(M\), with \(m\leq M<2m\). Let \(\ell=\log_2 M\), and index the repeated clauses by \(0,\ldots,M-1\). Introduce shared address bits \(y=(y_1,\ldots,y_\ell)\) and a bit \(z\).
+
+Define a relation on \((x,y,z)\) in which \(z=0\) is possible exactly at \(y=0\), while \(z=1\) is possible exactly when the addressed clause is falsified by \(x\). This relation is represented by the following ordinary disjunctions:
+\begin{itemize}
+\item \(z\lor\neg y_j\), for every address bit;
+\item for every index \(i\) and literal \(L\) of clause \(i\), impose \((z=1\land y=i)\Rightarrow\neg L\).
+\end{itemize}
+The second disjunction consists of \(\neg z\), the \(\ell\) mismatch literals for the binary representation of \(i\), and \(\neg L\). In particular every ordinary clause uses only shared bits and at most one original variable. For every fixed \(x\) there is exactly one baseline \((z,y)=(0,0)\); there is a challenge \((z,y)=(1,i)\) if and only if the original clause \(i\) is falsified. This includes \(M=1\), where the address is the empty bit string. All underlying variables within any of these disjunctions are distinct.
+
+\section{Parsimonious exact-one conversion}
+Write \(E(A,B,C)\) for the requirement that exactly one of the three Boolean literals is true. We encode the ordinary relation above using only exact-one clauses with three distinct underlying variables, allowing negation.
+
+For distinct-input literals \(A,B\), introduce four fresh bits \(q_{00},q_{01},q_{10},q_{11}\). Impose
+\begin{align*}
+ E(q_{10},q_{11},\neg A),&\qquad E(q_{00},q_{01},A),\\
+ E(q_{01},q_{11},\neg B),&\qquad E(q_{00},q_{10},B).
+\end{align*}
+The first row says \(q_{10}+q_{11}=A\) and \(q_{00}+q_{01}=1-A\); the second row says \(q_{01}+q_{11}=B\) and \(q_{00}+q_{10}=1-B\), identifying each literal with its value. Exactly one state bit is therefore true, namely \(q_{AB}\). There is a unique extension for every input pair, and \(\neg q_{00}\) is the disjunction of \(A,B\).
+
+Encode each ordinary disjunction by a left-to-right cascade of these OR constructions, giving an output literal \(r\). If needed a single input literal is its own output. Force \(r=1\) with fresh \(u,v\) and the following three clauses:
+\[
+ E(r,u,v),\qquad E(\neg r,\neg u,v),\qquad E(\neg r,u,\neg v).
+\]
+For \(r=1\) these hold precisely for \(u=v=0\). For \(r=0\), the first requires \(u+v=1\), and the second and third rule out the respective two possibilities. Hence this forces the desired truth value with a unique auxiliary extension. All fresh variables used for different ordinary disjunctions are disjoint. As the disjunctions have lengths at most \(\ell+2\), each has an exact-one encoding of size \(O(\ell+1)\), with a unique assignment of its auxiliary bits if satisfied and no such assignment otherwise. Negation of a negated literal just means the positive literal. The construction consists solely of legal 1-in-3SAT clauses on three different variables.
+
+\section{Private ambiguity forces the clue budget}
+For each original variable \(x_i\), add four fresh private bits \(a_i,b_i,c_i,d_i\) and clauses
+\[
+ E(a_i,b_i,x_i),\qquad E(c_i,d_i,\neg x_i).
+\]
+If \(x_i=0\), exactly one of \(a_i,b_i\) is true and \(c_i=d_i=0\). If \(x_i=1\), exactly one of \(c_i,d_i\) is true and \(a_i=b_i=0\). Thus there are precisely two private states for either value of \(x_i\), and these private bits occur nowhere else.
+
+Call the resulting exact-one formula \(\Phi\) and set the clue budget to \(k=n\). A clue for Fewest Clues 1-in-3SAT assigns a value, zero or one, to a chosen variable. Its objective is for exactly one satisfying assignment to remain compatible with all clues.
+
+\begin{lemma}\label{equiv}
+The original 3SAT instance is satisfiable if and only if \(\Phi\) admits at most \(n\) clues leaving exactly one satisfying assignment.
+\end{lemma}
+\begin{proof}
+For a satisfying original assignment, choose the single clue \(a_i=1\) when \(x_i=0\), and \(c_i=1\) when \(x_i=1\). The clues force all original bits and their private states. There is no challenge, so only the baseline can occur. Its gate bits are uniquely determined by the parsimonious encoding.
+
+Conversely suppose a clue set of size at most \(n\) leaves a unique solution. Every private group \(\{a_i,b_i,c_i,d_i\}\) must contain a clued variable: otherwise switch its two private states in that solution, without affecting any other variables or clues. Thus the entire budget is spent with one clue in each private group. No clue can involve an original bit, address, \(z\), or any gate bit. Consider the surviving solution's original assignment and private states. If the assignment falsifies any original clause, a baseline and at least one challenge both exist, with these same private states and uniquely determined auxiliary bits. They satisfy every clue, a contradiction. The original assignment must satisfy 3SAT. This argument applies to arbitrary clue values, not only the forward construction's positive clues.
+\end{proof}
+
+\section{Ordered blocks and the source graph}
+We next choose the input orders of the known FCP-to-PAU-HC reduction in \cite[Section 3.1, Figures 1--5]{source}. First lay out the exact-one formula in consecutive blocks. Place each encoded baseline disjunction in one block. Then process the original variables \(x_1,\ldots,x_n\) consecutively. In the group for \(x_i\), use a block with its two private clauses, followed by one block for each encoded ordinary implication involving \(x_i\). Each implication involves precisely one original variable. Every block has \(O(\ell+1)\) variables and literal occurrences, including auxiliaries; shared address bits and \(z\) may recur throughout, while every gate variable and private bit has its occurrences in one block. Each original variable's occurrences lie in one contiguous group. At every cut between blocks, the set of variables with occurrences on both sides contains at most \(\ell+2\) elements: the address bits, \(z\), and at most one original variable.
+
+Order the exact-one clauses by their blocks and the variables by the block of their first occurrence, with arbitrary ties. For each variable and sign, order its literal occurrences according to that clause order. These orders can be specified before applying the source construction. Every introduced variable has at least one occurrence.
+
+The unplanarized Nagao et al. reduction from Fewest Clues 1-in-3SAT produces a cubic bipartite graph with one fixed-size variable gadget for each variable, one fixed-size clause gadget for each clause, and one fixed-size exclusive-OR gadget for each literal occurrence. Required-edge gadgets are fixed-size within these pieces. The variable and clause gadgets form two ordered backbone columns joined by their end links (as illustrated in Figure 5). For each variable and sign, the first occurrence gadget replaces the variable port edge; a subsequent occurrence gadget replaces an outer top edge of its predecessor. The other side of each occurrence gadget attaches at the port of the associated clause. Both outer top edges encode the same truth value, so this chain can be ordered according to the occurrences just specified. The chosen orders preserve the source truth-consistency and backbone construction.
+
+The source's Theorem 2 and proof give an exact decision reduction with budget
+\[
+ k'=\begin{cases} n+4r&\text{Include},\\ n+2r&\text{Exclude or Mixed},\end{cases}
+\]
+where \(r\) is the number of required-edge gadgets. This uses the cost of making internal traversals unique, not just existence of a cycle. The source proves that the remaining edge clues transfer to variable clues, including clues in the clause and XOR gadgets. We therefore invoke that result with the above ordering rather than replacing it by an ordinary parsimonious Hamiltonicity argument. No crossover or planarization is performed.
+
+\begin{lemma}\label{width}
+The source graph so constructed admits a polynomial-time constructible path decomposition of width \(O(\ell+1)\).
+\end{lemma}
+\begin{proof}
+Assign each fixed-size variable gadget (including its intrinsic XOR and required-edge pieces) to the variable's first-occurrence block. Assign a clause gadget to its clause block and each occurrence XOR gadget to its associated clause block. Assign all required-edge pieces to their enclosing gadget block. An edge-replacement linking a successor occurrence to a predecessor has only the constant number of corresponding terminal links; it creates no other long-range links. The source unplanarized graph has only the following interblock edges:
+\begin{itemize}
+\item Along a variable-sign chain, the links between successive occurrence gadgets, beginning at the variable port. The relevant block indices are nondecreasing. At most a constant number of links of this chain straddle any block cut, and a crossing requires that the variable has an occurrence on both sides (its home was a first occurrence).
+\item Along each of the variable and clause backbone columns, the links between successive gadgets in their chosen orders, as well as the two closing end links. At most a constant number of these links straddle a cut.
+\end{itemize}
+The occurrence-to-clause links are local. If a fixed-size connector belongs to an interblock link, put it in the earlier endpoint block. Thus at any cut the number of crossing edges is \(O(\ell+1)\), since at most \(\ell+2\) variables are active, each with two sign chains. Each block contains \(O(\ell+1)\) graph vertices: it contains that many clause, occurrence or newly appearing variable gadgets, all of bounded size.
+
+For each block \(j\), form a bag of its vertices and all earlier vertices having a neighbor in block \(j\) or a later block. Such earlier vertices are endpoints of edges crossing the cut before \(j\), so the bag has size \(O(\ell+1)\). Each vertex appears from its own block through the block of its last later neighbor, an interval; each edge lies in the bag of its later endpoint or its common block. The bags thus form the desired path decomposition. The procedure and graph construction take polynomial time.
+\end{proof}
+
+\section{Lower bound and the path companion}
+By Lemma~\ref{equiv} and the source decision reduction, each of the three PAU-HC instances is equivalent to the original 3SAT instance. Its size \(N\) is polynomial in \(n\), and Lemma~\ref{width} gives \(w=O(\log(n+2))\), even when a decomposition is required as input. A running time \(2^{2^{o(w)}}N^{O(1)}\) on these instances would give \(2^{n^{o(1)}}n^{O(1)}=2^{o(n)}\) time for 3SAT, contrary to ETH. The same argument covers bounded \(w\), where the assumed algorithm is polynomial. This proves Theorem~\ref{main}, including the optimization consequence.
+
+The source's question about Hamiltonian paths also has the same doubly exponential lower bound. The reduced graphs have a designated required edge \(e=uv\) from a required-edge gadget, contained in all Hamiltonian cycles by \cite[Figure 1 and Section 3.1]{source}. Remove that edge, add a new leaf adjacent to \(u\), and another adjacent to \(v\). All Hamiltonian paths must use both leaves as endpoints. Deleting their two incident edges and restoring \(e\) bijects the undirected path edge sets with Hamiltonian cycle edge sets of the original graph. Inclusions of forced edges are redundant, exclusions infeasible, and remaining clues transfer with their exact cost. This graph remains bipartite and subcubic; its two leaves are the only noncubic vertices. Adding leaf bags at the neighbors increases treewidth by at most a constant; alternatively they can be appended to their respective bags in the supplied path decomposition, increasing its width by at most two. Hence the same ETH lower bound holds for each path-clue model. This is the mandatory-edge transfer already used in the upper-bound companion \cite{upper}.
+
+\section{Scope and verification}
+Together with \cite{upper}, this establishes the two-level exponential order of the treewidth dependence for the source problem, conditional on ETH. Neither statement equates exact constants in the inner exponent. The present lower bound applies to cubic bipartite graphs without an assertion that the logarithmic-width instances are planar. The source planarization is not invoked. The new steps are the parsimonious baseline/challenge construction with a budget-saturating private ambiguity and explicit width accounting for the source's fixed gadgets. The source's original complexity results, graph gadgets and ordinary FCP hardness are credited, as are related logarithmic-address QBF techniques. No general lower-bound novelty for QBF is asserted.
+
+This manuscript was developed with AI assistance. Two independent mathematical reconstructions checked the formula encoding, clue-budget argument, source graph layout and the width accounting; the original source and priority were checked separately. A finite exact diagnostic of the local gate constraints accompanies this manuscript; the proof is not contingent on it. No full Lean formalization or external peer review is claimed. Priority screening is provisional.
+
+\begin{thebibliography}{9}
+\bibitem{source} A. Nagao, H. Ono, K. Seto and K. Umebayashi, \emph{Pre-assignment Problem for a Unique Hamiltonian Cycle}, arXiv:\href{https://arxiv.org/abs/2612.18364}{2612.18364}, 2026.
+\bibitem{fcp} E. D. Demaine, F. Ma, A. Schvartzman, E. Waingarten and S. Aaronson, The Fewest Clues Problem, FUN 2016, 12:1--12:12. \href{https://doi.org/10.4230/LIPIcs.FUN.2016.12}{DOI:10.4230/LIPIcs.FUN.2016.12}.
+\bibitem{lm} M. Lampis and V. Mitsou, Treewidth with a Quantifier Alternation Revisited, IPEC 2017, 26:1--26:12. \href{https://doi.org/10.4230/LIPIcs.IPEC.2017.26}{DOI:10.4230/LIPIcs.IPEC.2017.26}.
+\bibitem{upper} B. Stone, Removing the inner logarithmic factor for pre-assignment of a unique Hamiltonian cycle, December 30, 2026. \href{https://github.com/blakestone-x/math/tree/d5273e3bb3d1d2943db5bd38d56c7e296f19a95c}{Immutable repository version}.
+\end{thebibliography}
+\end{document}
