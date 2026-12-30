@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{Exact minimax gain of Haar quadratic block minimization\\ and inversion of mean subspace projections}
+\author{Stone Mathematical Research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a positive definite quadratic with Hessian spectrum in $[\mu,L]$, we determine the exact worst-case expected relative gain of minimization over a Haar random affine $r$-plane and show it is optimal among objective-independent rank-$r$ laws. The value is a beta integral, attained by a one-spike Hessian. Its large-condition-number behavior has three distinct regimes according to codimension. We also characterize the complete range of the expected projector onto a linearly transformed Haar $r$-plane: modulo scale the positive definite transform shape is uniquely determined by its mean projector, whose possible values are exactly the strict positive contractions of trace $r$. We obtain quantitative two-sided Frobenius stability in log-shape coordinates, with optimal condition-number order in the stated rank range.
+\end{abstract}
+
+\section{Scope and context}
+Omiya, Poirion and Takeda \cite{omiya}, Section 4.1, study exact line search in a projected-gradient direction. On a quadratic, the one-dimensional step is also exact minimization over the drawn affine line. For $r>1$ we study instead exact minimization over the entire affine $r$-plane; this is a stronger oracle, and our results do not assert the same bound for projected-gradient line search. We do not address acceleration or adaptive-query minimax complexity. Random pursuit and sketch-and-project methods have a substantial literature \cite{leventhal,stich,gower}. In particular, the expected projection matrix and its least eigenvalue already appear in randomized subspace Newton analysis \cite{gowernewton}. Our aim is the exact fixed-law worst-case evaluation and the full inverse-range statement.
+
+\section{Exact one-step minimax}
+Fix $d\geq 1$, $1\leq r\leq d$, and $0<\mu\leq L$. Set $\kappa=L/\mu$. Let $f(x)=\tfrac12(x-x_*)^TA(x-x_*)$, where $\mu I\preceq A\preceq LI$. At a fixed starting point $x$, a probability law $\nu$ on the Grassmannian of $r$-planes is independent of the actual $A,x_*$ and gradient, and may depend on $d,r,\mu,L,x$. Draw $S\sim\nu$ and set $x^+=\arg\min_{z\in x+S}f(z)$. For $x\ne x_*$ put $g_\nu(A,x_*)=1-\E f(x^+)/f(x)$.
+\begin{theorem}
+\[
+ \sup_\nu\ \inf_{\substack{\mu I\preceq A\preceq LI\\x_*\ne x}}
+ g_\nu(A,x_*)=q_{d,r}(\kappa):=\E\frac{T}{T+\kappa(1-T)},
+\]
+where $T\sim\mathrm{Beta}(r/2,(d-r)/2)$ if $r<d$, and $T=1$ if $r=d$.
+Haar measure attains the supremum. Its worst case is attained by
+$A=LI-(L-\mu)vv^T$ with $v$ unit and $x-x_*$ a nonzero multiple of $v$.
+\end{theorem}
+\begin{proof}
+Write $y=A^{1/2}(x-x_*)$, and let $U$ have orthonormal columns spanning $S$. The transformed minimization is orthogonal projection onto the complement of $A^{1/2}S$. Thus the gain equals $y^TM_\nu(A)y/\|y\|^2$, where
+\[
+ M_\nu(A)=\E_\nu\big[A^{1/2}U(U^TAU)^{-1}U^TA^{1/2}\big].
+\]
+For Haar measure write $M=M_\nu$. Orthogonal equivariance permits diagonalizing $A=\operatorname{diag}(\lambda_i)$, and coordinate sign symmetry makes $M$ diagonal. For fixed $U$, let $u_i$ be its transposed $i$th row and $R=\sum_j\lambda_j u_ju_j^T$. Then the $i$th diagonal entry of the random projector is $\ell_i=\lambda_i u_i^TR^{-1}u_i$, which lies in $[0,1]$. Differentiation gives
+\[
+ \partial_{\lambda_i}\ell_i=\lambda_i^{-1}\ell_i(1-\ell_i)\ge0,\qquad
+ \partial_{\lambda_j}\ell_i=-\lambda_i(u_i^TR^{-1}u_j)^2\le0\quad(j\ne i).
+\]
+Consequently every mean diagonal entry is bounded below by its value when $\lambda_i=\mu$ and $\lambda_j=L$ for all $j\ne i$. Then
+$R=LI_r-(L-\mu)u_iu_i^T$, and inversion along the $u_i$ direction yields
+\[
+ \ell_i=\frac{\mu\|u_i\|^2}{L-(L-\mu)\|u_i\|^2}
+       =\frac{T}{T+\kappa(1-T)},\quad T=\|P_Se_i\|^2.
+\]
+Haar invariance makes $T$ the sum of the first $r$ squared coordinates of a uniform unit vector; normalization of independent Gaussian coordinates gives the claimed beta distribution. This proves the lower bound and the stated attaining spike.
+
+Conversely let $\nu$ be arbitrary. Randomize the adversarial spike direction $v$ uniformly over the unit sphere, and set $x_*=x-v$. For every fixed $S$, the same rank-one inversion gives the gain as a function of $T=\|P_Sv\|^2$. Averaging over $v$ gives exactly $q_{d,r}(\kappa)$, independently of $S$. Fubini's theorem gives that same average over $v$ of $g_\nu$. The infimum is at most the average, finishing the proof. The full-space case is immediate.
+\end{proof}
+\noindent In particular $q_{d,r}(1)=r/d$ and $q_{d,d}=1$. With independent Haar choices at successive steps, conditioning on the past gives
+$\E f(x_N)\le(1-q_{d,r}(\kappa))^Nf(x_0)$.
+This uses the sharp one-step constant, not a claim of multistep sharpness.
+
+\section{Codimension phases}
+\begin{theorem}
+For fixed $1\le r<d$, as $\kappa\to\infty$,
+\[
+q_{d,r}(\kappa)\sim
+\begin{cases}
+r/((d-r-2)\kappa),&d-r\ge3,\\
+(r/2)\log\kappa/\kappa,&d-r=2,\\
+\pi/(B(r/2,1/2)\sqrt{\kappa}),&d-r=1.
+\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Put $a=r/2,b=(d-r)/2$, and use $y=1-T$:
+\[
+q=\frac1{B(a,b)}\int_0^1\frac{(1-y)^ay^{b-1}}{1+(\kappa-1)y}\,dy.
+\]
+If $b>1$, the integrand multiplied by $\kappa$ is bounded by $(1-y)^ay^{b-2}$ and converges to that function. The beta ratio is $B(a+1,b-1)/B(a,b)=a/(b-1)$. If $b=1$, omitting $(1-y)^a$ gives the upper integral $\log\kappa/(\kappa-1)$; restricting to $y\le\epsilon$ and multiplying by $(1-\epsilon)^a$ gives the matching asymptotic lower bound as $\epsilon\downarrow0$, with $B(a,1)=1/a$. If $b=1/2$, substitute $s=(\kappa-1)y$, extend the rescaled integrand by zero past $\kappa-1$, and dominate it by $s^{b-1}/(1+s)$. The limiting integral is $\pi$.
+\end{proof}
+The planar case $d=2,r=1$ yields the exact familiar formula
+$q=1/(1+\sqrt{\kappa})$: expressing $T=\cos^2\theta$ reduces the integral to
+$(2/\pi)\int_0^\infty[(1+t^2)(1+\kappa t^2)]^{-1}\,dt$.
+This is also the known bivariate spatial-sign covariance eigenvalue formula \cite{dvf}.
+
+\section{Inverse mean-projector range}
+The transformed Haar distribution is the classical matrix angular central Gaussian distribution \cite{chikuse}. The related Grassmann scatter gradients, projector Hessians and geodesic convexity have been studied in \cite{ciobotaru}; rank-one shape-eigenvalue injectivity and strict order are established in \cite{dtv}. We use a log-coordinate convex formulation to obtain the entire target range and an explicit inverse variational specification.
+\begin{theorem}
+For $1\le r<d$, the map $A\mapsto M(A)=\E P_{A^{1/2}S}$ from positive definite real symmetric matrices modulo positive scale is a bijection onto
+\[
+ \{P=P^T:\ 0\prec P\prec I,\quad \operatorname{tr}P=r\}.
+\]
+It preserves eigenvalue order strictly and preserves multiplicities and eigenspaces. In normalized log-eigenvalue coordinates the map and inverse are smooth.
+\end{theorem}
+\begin{proof}
+Diagonalize $A$ and write $\theta_i=\log\lambda_i$. Set
+\[
+ F(\theta)=\E\log\det(U^T\operatorname{diag}(e^{\theta_i})U)
+          =\E\log\sum_{|I|=r} c_I e^{\sum_{i\in I}\theta_i},\qquad
+ c_I=\det(U_I)^2 .
+\]
+The last equality is Cauchy--Binet, and $\sum c_I=1$. All $c_I>0$ almost surely: take $U=G(G^TG)^{-1/2}$ for a standard Gaussian $d\times r$ matrix $G$. Every $r$-row square submatrix is invertible almost surely. Moreover $\E|\log c_I|<\infty$: the difference of the log determinants of $G_I^TG_I$ and $G^TG$ equals $\log c_I$, and Gaussian Gram--Schmidt expresses each determinant as a product of chi-square variables with positive degrees of freedom. All such variables have finite absolute log moment.
+
+Differentiation gives $\nabla F_i=\E\ell_i$, the mean diagonal projector entries, equivalently subset inclusion probabilities under weights proportional to $c_I e^{\sum_{i\in I}\theta_i}$. All entries are strictly between $0$ and $1$ and sum to $r$. The Hessian quadratic form at a vector $z$ is the expected variance of $\sum_{i\in I}z_i$ under these positive weights. All $r$-subsets have positive probability. Zero variance forces every $z_i=z_j$, by comparing subsets obtained by swapping $i$ and $j$. Hence the Hessian is strictly positive on $H=\{\theta:\sum_i\theta_i=0\}$. Differentiation under expectation at all orders is justified by bounded softmax derivatives (cumulants of bounded subset indicator vectors). In particular $F$ is smooth, permutation invariant, and $F(\theta+t\mathbf1)=F(\theta)+rt$.
+
+Let $h(\theta)=\max_{|I|=r}\sum_{i\in I}\theta_i$. Retaining a maximizing summand for the lower bound and using $\sum c_I=1$ for the upper gives
+$h(\theta)-C\le F(\theta)\le h(\theta)$ for a fixed finite $C$ by the log moment bound. The convex hull of all $r$-subset indicator vectors is the hypersimplex $\{p:0\le p_i\le1,\sum p_i=r\}$: any vertex of the latter must be integral, because two fractional coordinates permit an opposite perturbation, and precisely one is impossible with integral sum. A strict target $p$ lies in its relative interior, so $p+\delta B_H$ is contained in it for some $\delta>0$, whence $h(\theta)-p\cdot\theta\ge\delta\|\theta\|$ on $H$.
+
+It follows that $F(\theta)-p\cdot\theta$ is coercive and strictly convex on $H$. Its unique minimizer satisfies $\nabla F=p$ since both vectors sum to $r$. Strict Hessian positivity proves injectivity and local invertibility on $H$, and therefore smoothness of the inverse throughout the range. Equal coordinates of $\theta$ give equal gradient coordinates by symmetry. For unequal coordinates, compare $\theta$ to its transposition $\theta'$ swapping $i,j$: strict monotonicity of the gradient on $H$ gives
+\[
+0<(\theta-\theta')\cdot(\nabla F(\theta)-\nabla F(\theta'))
+=2(\theta_i-\theta_j)(p_i-p_j).
+\]
+Thus the strict order and multiplicities coincide. Diagonalize a prescribed symmetric target $P$, solve the unique log-coordinate problem on $H$, and exponentiate in that basis. The result is independent of choices within repeated eigenspaces, and any other positive definite preimage has exactly those eigenspaces and the same normalized eigenvalues. This proves the assertion modulo scale.
+\end{proof}
+For $r=d-1$ the identity
+$M_r(A)=I-M_{d-r}(A^{-1})$ follows from $(A^{1/2}S)^\perp=A^{-1/2}S^\perp$; the complement is again Haar. Thus the endpoint rank inversion is closely related to the rank-one prior; the range formulation includes all intermediate ranks.
+
+For an optimization application with fixed known $A$, one can realize any such prescribed mean energy projector $P$: choose $B\succ0$ by the inverse theorem, draw Haar $S_0$, and take $S=A^{-1/2}B^{1/2}S_0$. Then the exact block step has mean fractional gain $y^TPy/\|y\|^2$. This representation does not imply an optimal adaptive algorithm.
+
+\section{Quantitative log-shape stability}
+For \(1\le r<d\), write \(H(X)=M(e^X)\) on real symmetric trace-zero matrices, and put \(c=r(d-r)/((d-1)(d+2))\). The following estimates quantify the inverse, including noncommuting shapes.
+\begin{theorem}
+If the spectral oscillations of \(X,Y\) are both at most \(\log\kappa\), then
+\begin{align*}
+ \langle H(X)-H(Y),X-Y\rangle_F&\ge (c/\kappa)\|X-Y\|_F^2,\\
+ (c/\kappa)\|X-Y\|_F&\le\|H(X)-H(Y)\|_F
+ \le \min(\kappa c,1/2)\|X-Y\|_F.
+\end{align*}
+The differential at zero is \(cI\) on the trace-zero symmetric space. If \(\max(r,d-r)\ge3\), the order \(\kappa^{-1}\) of the uniform lower constant is optimal for fixed \(d,r\) as \(\kappa\to\infty\).
+\end{theorem}
+\begin{proof}
+First take diagonal log-shape \(\theta\), \(A=\operatorname{diag}(e^\theta)\), and \(D=\operatorname{diag}z\). Set
+\[Q=A^{1/2}U(U^TAU)^{-1/2},\qquad P=QQ^T,\qquad P_0=UU^T.\]
+ The fixed-\(U\) log-determinant second derivative is
+\[
+ \operatorname{tr}(Q^TD^2Q)-\operatorname{tr}((Q^TDQ)^2)
+ =\|(I-P)DQ\|_F^2.
+\]
+This is the commuting specialization of the classical projection Hessian in \cite{ciobotaru}. Since \(D\) commutes with \(A^{1/2}\),
+\((I-P)DQ=(I-P)A^{1/2}DU(U^TAU)^{-1/2}\).
+The distance of \(A^{1/2}w\) to \(A^{1/2}S\) lies between \(\sqrt{\lambda_{\min}(A)}\,\operatorname{dist}(w,S)\) and \(\sqrt{\lambda_{\max}(A)}\,\operatorname{dist}(w,S)\), by minimizing over \(s\in S\). Apply this columnwise, and use the extreme singular values of \((U^TAU)^{-1/2}\). The result is
+\[
+ \kappa^{-1}\|(I-P_0)DU\|_F^2
+ \le\|(I-P)DQ\|_F^2
+ \le\kappa\|(I-P_0)DU\|_F^2.
+\]
+Averaging gives \(\kappa^{-1}\nabla^2F(0)\preceq\nabla^2F(\theta)\preceq\kappa\nabla^2F(0)\).
+The Hessian entries are \(\E[P_{ii}(1-P_{ii})]\) on the diagonal and \(-\E P_{ij}^2\) off it. At zero, \(P_{0,ii}\) is beta distributed, giving diagonal \(r(d-r)/(d(d+2))\); permutation invariance and zero row sums give off-diagonal \(-r(d-r)/(d(d-1)(d+2))\). Thus the Hessian at zero acts by \(cI\) on \(\mathbf1^\perp\). Everywhere its diagonal entries are at most \(1/4\), and the off-diagonal absolute row sum equals the diagonal, so its top eigenvalue is at most \(1/2\). Integrating the Hessian on the convex set of log-vectors with zero sum and oscillation at most \(\log\kappa\) proves the vector strong monotonicity and Lipschitz bounds.
+
+For noncommuting matrices choose orthonormal eigenbases \(u_i,v_j\) for \(X,Y\) with eigenvalues \(\theta_i,\eta_j\). Put \(p=\nabla F(\theta),q=\nabla F(\eta)\). By eigenspace preservation these are eigenvalue vectors for \(H(X),H(Y)\) in the same bases. The doubly stochastic matrix \(W_{ij}=|u_i^Tv_j|^2\) gives
+\begin{align*}
+\|X-Y\|_F^2&=\sum_{ij}W_{ij}(\theta_i-\eta_j)^2,\\
+\|H(X)-H(Y)\|_F^2&=\sum_{ij}W_{ij}(p_i-q_j)^2,\\
+\langle H(X)-H(Y),X-Y\rangle_F&=\sum_{ij}W_{ij}(p_i-q_j)(\theta_i-\eta_j).
+\end{align*}
+By the Birkhoff--von Neumann theorem \(W\) is a convex combination of permutation matrices. Apply the vector inequalities to each permuted pair, using permutation equivariance, then average. Cauchy--Schwarz gives the lower norm bound. The differential at zero follows by spectral expansion from \(\nabla F(\theta)=(r/d)\mathbf1+c\theta+o(\|\theta\|)\).
+
+For optimal order when \(d-r\ge3\), consider the spike \(A=\operatorname{diag}(\kappa^{-1},1,\ldots,1)\), normalized by a scalar. Along \(z=e_1-\mathbf1/d\) the Hessian quadratic form is \(\E[\ell_1(1-\ell_1)]\le q_{d,r}(\kappa)=O(\kappa^{-1})\). Therefore the least eigenvalue on \(\mathbf1^\perp\) is \(O(\kappa^{-1})\); use the analogous spike of condition \(\kappa/2\) for \(\kappa>2\) to make all sufficiently small normalized log-coordinate perturbations valid. An eigenvector of that least eigenvalue shows the optimal uniform lower norm and monotonicity constants are \(O(\kappa^{-1})\). If \(r\ge3\) instead, the exact complementary-rank identity above exchanges rank and codimension and replaces log-shape by its negative, proving the same result. No optimal-order assertion is made outside the stated rank range.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{omiya} G. Omiya, P.-L. Poirion, A. Takeda, Randomized Subspace Gradient Descent without Smoothness Information: Adapting to Matrix Smoothness, \href{https://arxiv.org/abs/2612.46709}{arXiv:2612.46709v1}, 2026.
+\bibitem{leventhal} D. Leventhal, A. S. Lewis, Randomized methods for linear constraints: convergence rates and conditioning, \href{https://arxiv.org/abs/0806.3015}{arXiv:0806.3015}; see also their randomized optimization analysis \href{https://people.orie.cornell.edu/aslewis/publications/11-randomized.pdf}{online}.
+\bibitem{stich} S. U. Stich, C. L. M\"uller, B. G\"artner, Optimization of convex functions with random pursuit, SIAM J. Optim. (2013), \href{https://doi.org/10.1137/110853613}{doi:10.1137/110853613}; Variable metric random pursuit, \href{https://arxiv.org/abs/1210.5114}{arXiv:1210.5114}.
+\bibitem{gower} R. M. Gower, P. Richt\'arik, Randomized iterative methods for linear systems, \href{https://arxiv.org/abs/1506.03296}{arXiv:1506.03296}.
+\bibitem{gowernewton} R. M. Gower, D. Kovalev, F. Lieder, P. Richt\'arik, RSN: Randomized Subspace Newton, NeurIPS 2019, \href{https://proceedings.nips.cc/paper_files/paper/2019/file/bc6dc48b743dc5d013b1abaebd2faed2-Paper.pdf}{paper}, Section 3.1.
+\bibitem{dvf} A. D\"urre, D. Vogel, R. Fried, Spatial sign correlation, J. Multivar. Anal. 135 (2015), 89--105, \href{https://doi.org/10.1016/j.jmva.2014.12.002}{doi:10.1016/j.jmva.2014.12.002}.
+\bibitem{dtv} A. D\"urre, D. E. Tyler, D. Vogel, On the eigenvalues of the spatial sign covariance matrix in more than two dimensions, Statist. Probab. Lett. 111 (2016), 80--85, \href{https://arxiv.org/abs/1512.02863}{arXiv:1512.02863}, Prop.~1.
+\bibitem{chikuse} Y. Chikuse, The matrix angular central Gaussian distribution, J. Multivar. Anal. 33 (1990), 265--274, \href{https://doi.org/10.1016/0047-259X(90)90050-R}{doi:10.1016/0047-259X(90)90050-R}.
+\bibitem{ciobotaru} C. Ciobotaru, C. Mazza, Geometrical and statistical properties of M-estimates of scatter on Grassmann manifolds, \href{https://arxiv.org/abs/1812.11605}{arXiv:1812.11605}, Lemmas 4.2--4.4 and Section 5; Consistency and asymptotic normality of M-estimates of scatter on Grassmann manifolds, J. Multivar. Anal. 190 (2022), 104998, \href{https://doi.org/10.1016/j.jmva.2022.104998}{doi:10.1016/j.jmva.2022.104998}.
+\end{thebibliography}
+\end{document}

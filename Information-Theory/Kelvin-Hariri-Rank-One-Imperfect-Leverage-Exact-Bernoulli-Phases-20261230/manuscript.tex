@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp Bernoulli sampling phases for rank-one matrix completion with imperfect leverage information}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For fixed matrix dimensions and any strict slack in imperfect leverage information, we find the exact leading expected cost of nonadaptive independent Bernoulli rank-one completion as the required success probability tends to zero. A finite indistinguishability grid forces connectivity of the observation graph even for arbitrary pointwise randomized decoders. Optimizing its leading spanning-tree polynomial gives the sharp coefficient, and a deterministic support-recovery decoder attains the exact uniform design for sufficiently small positive success probabilities. We also prove a general near-certainty tree-design theorem, apply it under small leverage slack, and give an exact two-by-two incoherence phase diagram.
+\end{abstract}
+\section{Models and theorem}
+Fix \(n,m\ge1\), \(N=nm\), \(h=n+m-1\), and \(\alpha>1\). Targets are real matrices of rank exactly one. In the incoherence experiment, the sampler and decoder know that the squared coordinates \(u_i,v_j\) of the unit left and right singular vectors satisfy \(u_i\le\alpha/n\), \(v_j\le\alpha/m\). In the overestimate experiment they instead receive coordinatewise upper bounds \(\widetilde u_i\ge u_i,\widetilde v_j\ge v_j\), with sums at most \(\alpha\) on each side. These are the models of Hariri \cite[Section 7, Eq.\ (15)]{hariri}. All entry positions are selected independently before seeing any values. Write \(B(q)\) for the infimum expected number of observed entries over designs and possibly randomized decoders with success at least \(q\) for every compatible target, taking the worst budget over supplied profiles in the overestimate experiment. We distinguish arbitrary pointwise decoders (a probability law assigned to each possible record) from Borel measurable decoders.
+
+\begin{theorem}\label{main}
+For either imperfect-information experiment, and for either pointwise or Borel decoding,
+\[
+ B(q)\sim
+ \frac{nm}{[n^{m-1}m^{n-1}]^{1/(n+m-1)}}\,q^{1/(n+m-1)}
+ \qquad(q\downarrow0).
+\]
+Moreover, for every \(0<q\le1\),
+\[
+ B(q)\ge \frac{N}{[n^{m-1}m^{n-1}]^{1/h}}\,q^{1/h}.
+\]
+If \(n=1\) or \(m=1\), this bound is exact for every success probability.
+\end{theorem}
+Here dimensions and strict slack are fixed in the asymptotic statement. We do not assert a dimension-uniform remainder or a solution of the full all-confidence or additive-leverage single-logarithm questions.
+
+\section{Connectivity is necessary even for pointwise decoders}
+Choose \(\epsilon>0\) with \(e^{2\epsilon}<\alpha\). For an integer \(L\ge1\), form \(L^h\) positive rank-one matrices
+\[
+ X_{ij}=\exp(\epsilon(x_i+y_j)/L),\quad
+ x_1=0,\quad x_2,\ldots,x_n,y_1,\ldots,y_m\in\{0,\ldots,L-1\}.
+\]
+These are exactly the type of finite exponential grids used by Hariri \cite[Theorem 32, proof]{hariri} to obtain the fixed-count lower bound; we use them to extract the stronger observation-graph constraint. The matrices are distinct because the first row fixes all \(y_j\) and row ratios fix all \(x_i\). The positive factor coordinates lie in \([1,e^\epsilon]\), so their normalized squares are at most \(e^{2\epsilon}/n,e^{2\epsilon}/m\). All targets meet the given cap. In the overestimate experiment use the common supplied bounds \(\alpha/n,\alpha/m\) at each coordinate. Thus throughout this finite grid the observation-mask law is fixed.
+
+Associate to a mask \(\Omega\) the bipartite graph on all \(n+m\) row and column vertices, including isolated vertices, with observed positions as edges. Let \(c(\Omega)\) be its number of connected components. After applying the scalar logarithm to observed values, the record determines the linear observations \(x_i+y_j\) at observed positions. The map on the \(h\) free coordinates has rank
+\[
+ r_\Omega=n+m-c(\Omega).
+\]
+Indeed before fixing \(x_1=0\), its kernel contains one scalar gauge for each connected component, with opposite signs on its two bipartite sides; these are all kernel vectors, including arbitrary coordinates on isolated vertices. The constraint \(x_1=0\) removes exactly one kernel dimension, leaving rank \(h-(c(\Omega)-1)\).
+
+Select \(r_\Omega\) independent observation rows. Their values determine all other observations, and each selected value takes at most \(2L\) possible values. Thus for a disconnected mask there are at most \((2L)^{h-1}\) distinct records on the grid. For any one record the decoder's success probabilities summed over distinct compatible targets are at most one. Hence, conditional on a disconnected mask, the mean success under the uniform finite target grid is at most \(2^{h-1}/L\). For connected masks it is at most one. Uniform target success therefore implies
+\[
+ q\le \Pr(\Omega\text{ is connected})+\frac{2^{h-1}}L.
+\]
+The mask law does not depend on \(L\), and letting \(L\to\infty\) gives the necessary constraint
+\begin{equation}\label{conn}
+ q\le \Pr(\Omega\text{ is connected}).
+\end{equation}
+This argument is valid for any value-independent mask law and any pointwise decoder; no measurability on the continuum of possible matrices was used. The original exponential grid and finite record counting are prior; the improvement is the rank of the log-observation map, which excludes all disconnected masks, even large ones.
+
+\section{Optimizing the spanning-tree upper bound}
+Let \(p_e\) denote the independent observation probabilities and \(b=\sum_e p_e\). A connected mask contains at least one spanning tree of \(K_{n,m}\), so \eqref{conn} and a union bound give
+\[
+ q\le P(p):=\sum_{T\text{ spanning tree of }K_{n,m}}\prod_{e\in T}p_e.
+\]
+By the weighted matrix-tree theorem, \(P(p)=\det L_0(p)\), where \(L_0\) is a principal cofactor of the weighted Laplacian, linear in \(p\). If \(P(p)>0\), the cofactor is positive definite. Its determinant is invariant under row and column permutations of the bipartite host (the cofactor vertex does not affect the determinant). Concavity of \(\log\det\) on positive definite matrices, applied to the permutation orbit, gives
+\[
+ P(p)\le P\bigl((b/N)_{e}\bigr)
+       = \tau (b/N)^h,\qquad
+ \tau=n^{m-1}m^{n-1}.
+\]
+The zero-determinant case is trivial. The orbit average is uniform by transitivity on edges, and \(\tau\) is the classical spanning-tree count of a complete bipartite graph. This proves the asserted lower bound. The weighted tree polynomial and tree-count averaging are classical redundancy tools (see Cohen \cite{cohen}); the application to the necessary connectivity constraint for the matrix-completion minimax problem is the contribution here.
+
+\section{Exact small-budget uniform design}
+For a finite connected simple graph \(H\) on at least two vertices, let \(N_H\) be its number of edges and \(h_H=|V(H)|-1\). Write \(R_H(p)\) for the probability that independent edge choices of probabilities \(p_e\) yield a connected spanning subgraph, and
+\[
+ C_H(b)=\max_{\substack{0\le p_e\le1\\ \sum_e p_e=b}}R_H(p).
+\]
+
+\begin{theorem}\label{reliability}
+If \(H\) is edge-transitive, then for every sufficiently small \(b>0\), the unique optimizer in \(C_H(b)\) is \(p_e=b/N_H\).
+For every fixed finite connected simple \(H\), when \(b<h_H\) is sufficiently close to \(h_H\), all optimizers consist of a spanning tree with \(p_e=b/h_H\) on that tree and zero elsewhere. In particular \(C_H(b)=(b/h_H)^{h_H}\) in this latter range.
+\end{theorem}
+\begin{proof}
+For the first assertion write \(p=bx\) with \(x\) in the probability simplex. Reliability is a polynomial whose lowest nonzero homogeneous part is the spanning-tree polynomial \(T\), of degree \(h_H\). Thus \(R_H(bx)/b^{h_H}\to T(x)\) uniformly together with its first two derivatives on the simplex. By the matrix-tree theorem, \(T(x)=\det L_0(x)\). The linear map \(x\mapsto L_0(x)\) is injective: off-diagonal entries identify edges not incident on the deleted vertex, and subtracting these contributions from the diagonal identifies each remaining edge. Simplicity rules out parallel-edge ambiguity. Consequently \(\log\det L_0(x)\) is strictly concave wherever the cofactor is positive definite; its directional second derivative in any nonzero direction \(v\) is
+\[
+ -\operatorname{tr}[(L_0^{-1/2}L_0(v)L_0^{-1/2})^2]<0.
+\]
+Orbit averaging as in the previous section proves that uniform \(x^*\) uniquely maximizes \(T\), including the simplex boundary (if \(T=0\), it is not maximizing). At \(x^*\) the tangent gradient vanishes by symmetry, so the tangent Hessian of \(T\) is negative definite. Choose a fixed convex relative neighborhood of \(x^*\) in the positive simplex on which it remains uniformly negative definite. The \(C^2\) convergence preserves that strict concavity for all sufficiently small \(b\). Compactness and uniqueness of the maximizer of \(T\) imply that all maximizers of \(R_H(bx)/b^{h_H}\) lie in this neighborhood for such \(b\). Its uniform point is stationary by edge transitivity, hence uniquely optimal. The one-edge case is immediate.
+
+For the second assertion, the equal-probability tree design achieves \((b/h_H)^{h_H}\to1\). Every convergent subsequence of maximizers with \(b\uparrow h_H\) therefore has limit \(p^*\) of sum \(h_H\) and reliability one. The certain edges must span a connected graph, since the event that all uncertain edges are absent has positive probability. There are at least \(h_H\) certain edges, so the sum constraint forces precisely a deterministic tree. Thus all optimizers for \(b\) sufficiently close to \(h_H\) lie near the finite set of deterministic tree vectors. At such a vector the partial derivative of the multi-affine reliability polynomial is one on each tree edge and zero on each other edge, by forcing one edge present versus absent. In small neighborhoods this strict derivative ordering persists. If an optimizer there has positive mass off the tree, some tree probability is below one (as \(b<h_H\)); transferring a sufficiently small mass from the former to the latter strictly improves reliability. This contradiction gives tree support. The product of its probabilities is maximized uniquely by equal allocation on that tree by AM--GM. 
+\end{proof}
+
+\begin{theorem}\label{small}
+For both experiments and every fixed \(\alpha>1\), for every sufficiently small \(q>0\) the exact optimal budget is \(B(q)=Np\), where \(p\in(0,1)\) solves
+\[
+ R_{K_{n,m}}((p)_e)=q.
+\]
+The threshold can be chosen to depend only on \(n,m\), not on \(\alpha\). In the incoherence model the optimal probability vector is uniquely uniform in this regime. For the common flat supplied overestimate profile the same uniqueness holds.
+\end{theorem}
+\begin{proof}
+A deterministic decoder can infer the active row and column sets from the endpoints of observed nonzero entries. If the graph of those entries is nonempty, connected, and its values are compatible with rank one, reconstruct on the inferred support rectangle using a lexicographically chosen spanning tree and put zero elsewhere. Otherwise output a fixed matrix. This is Borel, since there are finitely many graph branches and reconstruction uses finite arithmetic and nonzero divisions. A rank-one target has true support \(R\times C\) for nonempty \(R,C\); whenever the observed graph induced on these vertices is connected and spanning, the inferred rectangle is exact and the decoder succeeds. For a full-support matrix this event has probability \(R_{K_{n,m}}((p)_e)\). For every proper support its probability is at least \(p^{h'}\), where \(h'=|R|+|C|-1\le h-1\), by observing a fixed spanning tree of that rectangle. For all sufficiently small \(p>0\) this exceeds \(\tau p^h\), hence the full-support reliability. This decoder ignores the score information and works for all rank-one targets, including zeros outside their support. The lower bound \eqref{conn} and Theorem \ref{reliability} give exact optimality and the stated uniqueness. The uniform reliability is continuous and strictly increasing from zero to one; strictness on the interior follows by coupling one pivotal tree edge with all other edges set to a fixed tree-minus-one pattern. This proves the inverse assertion.
+\end{proof}
+
+The first homogeneous term of uniform reliability is \(\tau p^h\), proving the asymptotic in Theorem \ref{main}. If \(n=1\) or \(m=1\), the necessary connectivity event requires all \(h=N\) entries; equal probability \(q^{1/h}\) suffices, even for arbitrary support, proving the all-confidence statement.
+
+\section{Small leverage slack and near certainty}
+Put \(\alpha_0=\min\{n/(n-1),m/(m-1)\}\), interpreting a term as infinity when its dimension is one.
+
+\begin{theorem}\label{high}
+For \(1<\alpha<\alpha_0\), the incoherence experiment satisfies at every confidence \(B(q)=\min\{b:C_{K_{n,m}}(b)\ge q\}\). For both imperfect experiments with this slack, the exact near-certainty budget is
+\[
+ B(q)=h q^{1/h}
+\]
+for \(q\) sufficiently close to one.
+\end{theorem}
+\begin{proof}
+A vanishing coordinate would force another squared coordinate to be at least \(1/(n-1)>\alpha/n\) on the left, and similarly on the right. Thus all incoherence targets have full support. Connectivity is sufficient by tree reconstruction and necessary by \eqref{conn}. Compactness gives the maximizing design and the minimal budget (the set of designs of reliability at least \(q\) is closed). By Theorem \ref{reliability}, the near-certainty inverse is the asserted tree phase: certainty is impossible at any \(b<h\), so all optimal budgets tend to \(h\) as \(q\uparrow1\) by compactness and the tree upper bound.
+
+In the overestimate experiment, let \(T=\sum_i\widetilde u_i\le\alpha<n/(n-1)\). Some \(\widetilde u_i>T-1\), since otherwise \(T\le n(T-1)\). Hence \(u_i\ge 1-\sum_{k\ne i}\widetilde u_k>0\). Similarly there is a certified nonzero column. Sample the cross of that row and column independently, each with probability \(q^{1/h}\). The entire cross event has probability \(q\), and the nonzero pivot permits exact rank-one reconstruction even if other rows or columns vanish. This gives the all-confidence upper bound \(h q^{1/h}\). The common flat profile gives the preceding connectivity lower bound and exact near-certainty attainment.
+\end{proof}
+
+\section{The two-by-two phase for small slack}
+For \(n=m=2\), the reliability of \(K_{2,2}\) is the probability of at least three successes among four independent trials. In particular it equals \(e_3(p)-3e_4(p)\), where \(e_j\) are elementary symmetric polynomials. The following probability optimization is a special case of Hoeffding's classical extremal theorem \cite[Corollary 2.1]{hoeffding}; we provide the finite evaluation for clarity.
+\begin{theorem}\label{square}
+For \(0\le b\le3\),
+\[
+ C_{K_{2,2}}(b)=\max\{b^3(16-3b)/256,(b/3)^3\},
+\]
+and \(C_{K_{2,2}}(b)=1\) for \(b\ge3\) up to four. The switch is at \(b_*=176/81\), \(q_*=(176/243)^3\). Consequently for the incoherence experiment with \(1<\alpha<2\), the exact budget below \(q_*\) is the unique root \(b\in[0,b_*]\) of \(b^3(16-3b)/256=q\); above \(q_*\) it is \(3q^{1/3}\).
+\end{theorem}
+\begin{proof}
+Hoeffding's extremal result allows an optimizer with all interior coordinates equal, the remaining ones zero or one. Alternatively choose a global maximizer minimizing the number of interior coordinates: for two unequal interior coordinates \(x,y\), preserving their sum makes the objective affine in \(xy\), with coefficient \(c+d-3cd\) for complementary probabilities \(c,d\). If the coefficient is positive, equalizing improves it; if negative, moving to the boundary improves it; if zero, moving to the boundary leaves it unchanged and contradicts minimality. Thus the remaining interior coordinates are equal. Uniform gives the first candidate. A zero gives reliability at most \((b/3)^3\). With exactly one certain edge and the other three probabilities equal to \(u=(b-1)/3\), the reliability is \(3u^2-2u^3\), dominated by \((b/3)^3\) because their difference is \(u(3u-1)^2/3+1/27>0\). With at least two certain edges, reliability is at most \(b-2\le(b/3)^3\) for \(2\le b\le3\) (the tangent inequality for the cubic at \(b=3\)). Both uniform and equal tree candidates are achievable. Comparing them gives the stated switch and inverse by Theorem \ref{high}.
+\end{proof}
+
+\section{The two-by-two phase without support restrictions}
+\begin{theorem}\label{squarelarge}
+For \(n=m=2\) and \(\alpha\ge2\), in either experiment the exact optimal budget is \(B(q)=4t\), where
+\[
+ \begin{cases}
+ 4t^3-3t^4=q,\quad 0\le t\le 1/3, & 0\le q\le1/9,\\
+ t=\sqrt q,&1/9\le q\le1 .
+ \end{cases}
+\]
+Uniform independent entry sampling attains it with the deterministic nonzero-support decoder.
+\end{theorem}
+\begin{proof}
+All rank-one matrices are admissible under this incoherence cap, and the common all-one supplied cap profile admits every rank-one matrix under the overestimate model. In this fixed design, the full-support grid gives \(q\le R(p)\). For each possible active row or active column of a \(2\times2\) target, finite grids with independently varying two positive entries and zeros elsewhere force success at most the probability both entries are observed: otherwise at least \(L\) compatible targets remain indistinguishable on an \(L\times L\) grid. Taking \(L\to\infty\) proves
+\[
+ q\le \min\{R(p),p_{11}p_{12},p_{21}p_{22},p_{11}p_{21},p_{12}p_{22}\}.
+\]
+Conversely the nonzero-support decoder achieves this minimum or better on every support (a singleton success probability is at least the corresponding pair product). Thus this bound characterizes the worst-target success at fixed design when all supports are admissible. Put \(b=\sum p_e\) and \(t=b/4\). If \(t\le1/3\), Theorem \ref{square} bounds \(R(p)\le4t^3-3t^4\) since \(4t\le4/3<176/81\); uniform sampling attains the minimum because \(4t^3-3t^4\le t^2\). If \(t\ge1/3\), the smallest of the four pair products is at most their geometric mean, namely \((\prod_ep_e)^{1/2}\le t^2\). Uniform probabilities attain \(t^2\) because \(4t^3-3t^4\ge t^2\) in this interval. Both branches are increasing and agree at \(t=1/3\), proving the inverse.
+\end{proof}
+
+For supplied overestimates with \(1<\alpha<2\) in dimension \(2\times2\), the same deterministic uniform decoder and the unrestricted-support calculation give exact attainment of the uniform branch for \(q\le1/9\), since the common flat-profile lower bound still applies. The certified cross construction and Theorem \ref{square} give the tree formula \(B(q)=3q^{1/3}\) for \(q\ge(176/243)^3\). We do not claim a solution for the middle confidence interval in this small-slack overestimate experiment.
+
+\section{Scope and antecedents}
+The necessity of a connected observation graph for unique nonzero rank-one completion is classical (e.g.\ Cand\`es--Recht \cite{CR} and Strang \cite{strang}). Our finite-grid argument turns this into a probabilistic minimax necessity for arbitrary randomized pointwise decoding with strict imperfect-information slack. Hariri \cite[Theorem 32]{hariri} already uses the same exponential grid and a finite counting lower bound for the fixed-count floor; the refinement here is the exact graph rank. Hariri's Section 12.2 gives the exact-score rank-one Bernoulli asymptotic \(2^{h-1}q\); it is prior and distinct. In particular at \(\alpha=1\) the incoherence model has flat scores, and the two score models have that same worst-case leading rate. At every fixed \(\alpha>1\), Theorem \ref{main} gives instead exponent \(1/h\) (different when \(h>1\)). No coupled \(\alpha\downarrow1\), \(q\downarrow0\) limit is claimed.
+
+Theorems \ref{main}, \ref{small}, \ref{high} and \ref{square} give exact endpoint phases and both a small-slack incoherence square phase and an unrestricted-support square phase for the imperfect rank-one all-confidence question in Hariri's Section 17. Theorem \ref{reliability} also partially addresses the reliability-allocation question posed by Cohen \cite[p.~328]{cohen}; Cohen's triangle example on p.~325 already shows that tree designs need not optimize over the whole subcertainty range. Hoeffding's extremal result is prior; no new general Poisson-binomial optimization is claimed. It does not replace the source's high-confidence bounds or its broader model comparisons. Classical tree optimization and tree reconstruction are not new. Priority remains provisional pending specialist review.
+\begin{thebibliography}{9}
+\bibitem{hariri} E. Hariri, \emph{Optimal Sampling for Matrix Completion}, arXiv:2612.47139v1 (2026), \url{https://arxiv.org/abs/2612.47139}.
+\bibitem{CR} E. J. Cand\`es and B. Recht, \emph{Exact Matrix Completion via Convex Optimization}, arXiv:0805.4471, Found. Comput. Math. 9 (2009), 717--772.
+\bibitem{cohen} J. E. Cohen, \emph{Connectivity of finite anisotropic random graphs and directed graphs}, Math. Proc. Cambridge Philos. Soc. 99 (1986), 315--330, \href{https://doi.org/10.1017/S0305004100064239}{DOI:10.1017/S0305004100064239}.
+\bibitem{hoeffding} W. Hoeffding, \emph{On the distribution of the number of successes in independent trials}, Ann. Math. Statist. 27 (1956), 713--721.
+\bibitem{strang} G. Strang, \emph{Linear Algebra and Learning from Data}, Wellesley-Cambridge Press (2019), Section IV.8.
+\end{thebibliography}
+\end{document}

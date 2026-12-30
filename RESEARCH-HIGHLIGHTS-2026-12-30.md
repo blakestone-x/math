@@ -235,4 +235,7 @@
 
 | Number theory | [Discriminator sequences: exact divisibility-chain classification](Number-Theory/BasicSanna-DiscriminatorSequences-DivisibleChains-ExactFiniteAndInfinitePhase-UniversalPrimeReservoir-20261230/README.md): all finite divisible chains, exact infinite static-prime-power phase, recurrent-prime realization, and a universal nonsummable prime reservoir with upper relative density one. |
 
+| Optimization | [Exact Haar block minimax and inverse mean projections](Optimization/Kelvin-OmiyaPoirionTakeda-Haar-Block-Exact-Minimax-And-Mean-Projection-Inverse-20261230/README.md): beta-integral worst-case gain, three condition-number phases, exact inverse range and quantitative noncommuting stability, with known random-pursuit and Grassmann Hessian prior credited. |
+| Matrix completion / network reliability | [Exact imperfect-leverage Bernoulli design phases](Information-Theory/Kelvin-Hariri-Rank-One-Imperfect-Leverage-Exact-Bernoulli-Phases-20261230/README.md): exact small-budget and rare-success optimal rank-one completion plus general graph near-certainty tree phase, with Cohen 1986 partial-question scope and Hoeffding prior credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
