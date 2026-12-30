@@ -16,3 +16,4 @@ Uniformity means each congruence of the free algebra has equal-cardinality class
 
 Files: `manuscript.tex` (complete proof), `VERIFICATION.md` (independent review).
 
+[Sharp nonuniform Mal'tsev counterexample and rationality classification](Nonuniform-Maltsev-Rationality-Counterexample/README.md): logarithmic spectrum rational iff block sizes equal for full equivalence-preserving clones; infinite prime support on three elements, integer growth limits unchanged. Berman enumeration prior.

@@ -14,3 +14,5 @@ The source [Qiu–Zhu–Sun–Li, arXiv:2612.46678v1](https://arxiv.org/abs/2612
 No exact N_q classification, exact matching field-size upper bound, or alphabet-growth necessity for fixed positive normalized gap is claimed. No absolute priority or external peer review claim.
 
 Files: `manuscript.tex`, `manuscript.pdf`, `VERIFICATION.md`, and `checker.py` (supplementary exact diagnostics).
+
+[Fixed-rank superlinear alphabet bound](Fixed-Rank-Superlinear-Alphabet-Counting/README.md): arbitrary linear generator, finite distinct-symbol packing, q grows superlinearly for fixed rank and bounded absolute defect. Earlier rank-two ordinary theorem and RS exponent credited.

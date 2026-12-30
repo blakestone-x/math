@@ -1,0 +1,8 @@
+# Verification and scope
+
+- Two separate analytical checks: the research lead independently reconstructed the partition-fiber counting, selector realization, unequal-block remainder dichotomy, and Fermat example; a second nonauthor cold referee independently confirmed every clause, including the singleton-block subexponential/superpolynomial argument and the fixed-prime valuation qualification.
+- Berman's primary author PDF, §9.3 (equation (9.5) and the immediately following single-relation specialization, searchable lines 1908–1918), explicitly contains the enumeration; §9.4 Theorem 9.3 covers a uniform-chain setting. This prior is credited prominently rather than claimed as original.
+- Recent 90-day and older literature searches for nonrational Mal'tsev free spectra, equivalence-preserving clone cardinalities, and Fermat-number free spectra did not locate the precise logarithmic rationality classification. This is limited evidence, not an absolute-priority claim.
+- No numerical checker, Lean formalization, external peer review or independent editor acceptance is asserted. The proof uses direct finite decision-tree realization, exact counting, elementary estimates, the rational-function partial-fraction coefficient bound and the classical Fermat identity.
+- The singleton algebra is excluded from the ratio statement. Unequal blocks do not imply infinite prime support in all cases. In the explicit three-element example, individual prime-valuation series remain rational; only bounded collective prime support and logarithmic-series rationality fail. Root and ratio limits remain integral. This is a same-source companion, not a refutation of the original linear free-spectrum conjecture.
+

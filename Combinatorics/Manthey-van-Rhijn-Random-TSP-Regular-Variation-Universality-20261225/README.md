@@ -11,3 +11,5 @@ Extends uniform-weight theorem to every nonnegative iid lower-tail regular varia
 - [Checksums](SHA256SUMS)
 
 [Conditional empirical LDP and unique all-index equilibrium companion](Kelvin-Conditional-Empirical-LDP-Unique-Equilibrium/README.md): a distinct conditional-law and large-index theorem, preserving the prior regular-variation expectation formula.
+
+[Sharp density-slope square-root correction](Kelvin-Sharp-Density-Slope-Square-Root-Correction/README.md): proof of Li's explicit §7 prediction, including both slope signs and remote atoms or tails; distinct from exponential rate and conditional LDP.
