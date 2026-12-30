@@ -1,0 +1,29 @@
+import WeightedSeed
+
+#print axioms WeightedSeed.mem_seeds
+#print axioms WeightedSeed.priorFail_nonneg
+#print axioms WeightedSeed.local_feasible
+#print axioms WeightedSeed.priorFail_congr
+#print axioms WeightedSeed.distinct_labels_budget
+#print axioms WeightedSeed.unique_local
+#print axioms WeightedSeed.seed_determines
+#print axioms WeightedSeed.feasible_count
+#print axioms WeightedSeed.chooseLocal_correct
+#print axioms WeightedSeed.step_correct
+#print axioms WeightedSeed.sweep_reconstruct
+#print axioms WeightedSeed.sweep_recovers_all
+#print axioms WeightedSeed.decode_iff
+#print axioms WeightedSeed.product_nonneg
+#print axioms WeightedSeed.product_union_bound
+#print axioms WeightedSeed.weighted_seed_surrogate
+#print axioms WeightedSeed.mass_step
+#print axioms WeightedSeed.remain_erase
+#print axioms WeightedSeed.local_sum
+#print axioms WeightedSeed.sum_local_next
+#print axioms WeightedSeed.sum_next
+#print axioms WeightedSeed.exists_next
+#print axioms WeightedSeed.order_exists
+#print axioms WeightedSeed.advanceAlong_count
+#print axioms WeightedSeed.cost_seed_length
+#print axioms WeightedSeed.exact_order_bound
+#print axioms WeightedSeed.seed_membership_prefix

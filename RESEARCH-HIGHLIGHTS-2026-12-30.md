@@ -148,4 +148,6 @@
 
 | Commutative algebra | [Smith equivalence and projective obstructions](Algebra/Smith-Hypersurface-ProjectiveObstructions-UniformIdentityStabilization-20261230/README.md): arbitrary hypersurface power chains and strict intersecting exponent chains classified by explicit projective layers; conditional uniform ≤d identity stabilization for arbitrary nested factors. |
 
+| Formal graph algorithms | [Deterministic majority seed and weighted decoding](Graph-Algorithms/ChenHsiehLeLePeng-MatchingCut-AllLinearMinimumDegree-SingleExponentialInverseDegree-WeightedAllowances-20261230/Lean/WeightedSeed/README.md): 27 Lean declarations for exact seed-order counting and finite weighted-label feasibility/uniqueness. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
