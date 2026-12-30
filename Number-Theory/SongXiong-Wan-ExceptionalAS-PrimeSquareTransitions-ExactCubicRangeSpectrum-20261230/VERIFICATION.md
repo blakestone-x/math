@@ -1,0 +1,6 @@
+# Verification
+
+- Frozen mathematical proof independently reviewed by two separate reviewers (parent and prior-art/math reviewer), both HARD pass. Review covered cyclic p'-stabilizer and fixed-free action, tame finite ramification, wild inertia and the arithmetic-stable ramification filtration, Riemann–Hurwitz and genus-zero descent, exact cyclic divisor field condition, monodromy-derived dihedral transition, explicit witnesses and common extension progressions, composition and the cubic threshold.
+- The prior reviewer inspected the actual Guralnick–Müller (1997) primary text, including Theorem 1.4, Proposition 6.1 and the derivative-degree remark following Proposition 3.1; internal prime parameter p and extension criterion were checked. Song–Xiong 2612.20954v1 and companion 2612.20835v1 were checked in scope, with classical FGS affine structure explicitly cited.
+- Exact own-repository source search and raw WRS registry (14,045 entries) source/title/author search for both Song–Xiong preprints returned no overlapping result. Focused current and historical searches found the classical prime-square affine classification, not this exact reduced-degree cubic-spectrum extraction. This is a scoped search, not a guarantee of priority.
+- TeX compiled twice, and all five PDF pages visually inspected. No computational assumptions or external submissions.
