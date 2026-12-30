@@ -31,3 +31,5 @@ The proof combines a sparse random Fourier dictionary that covers every target i
 The [canonical free-group and optimal existence note](../README.md) already determined the exact free-family leading coefficient and the **minimum** diameter order over groups with given parameters. The [earlier uniform density companion](../Kelvin-Uniform-Density-Threshold/README.md) proved sufficiency above d^(3/2). Both are credited. The present result fills the remaining uniform threshold gap and determines the **maximum** order, not the minimum.
 
 All estimates are for fixed p. The proof is an existence/word-length argument, not a polynomial-time synthesis algorithm; no claim is made about a best universal leading coefficient for all finite groups, higher Frattini classes, external specialist acceptance or absolute priority.
+
+[Higher-class extension](../Kelvin-All-Fixed-Class-Uniform-Threshold/README.md): the same exact rank/order separation criterion now holds in every fixed Frattini class and fixed-class/fixed-exponent finite nilpotent groups, though the higher-class quantitative rate need not be optimal.

@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The simultaneous large-tuning limit of univariate total variation denoising}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed piecewise constant signal, we establish the complete interior pointwise limit classification of total variation denoising in the simultaneous regime \(\sqrt n\ll\lambda_n\ll n\). Equal signed neighboring jumps give isotonic or antitonic limits, a constant signal gives the ordinary sample mean, and unequal signs give Gaussian fluctuations after explicit shrinkage-bias correction. The argument uses only finite-variance errors and strengthens the change-point dual consistency estimate to an unnormalized tight bound.
+\end{abstract}
+\section{Statement}
+Let \(Y_i=f_0(i/n)+\varepsilon_i\), \(1\le i\le n\), with fixed piecewise constant \(f_0\) having finitely many distinct adjacent levels and positive block lengths. The errors are iid, centered, with variance \(0<\sigma^2<\infty\). Define
+\[
+ \widehat\theta=\arg\min_\theta\left\{\tfrac12\sum_i(Y_i-\theta_i)^2+
+ \lambda_n\sum_{i<n}|\theta_{i+1}-\theta_i|\right\},
+ \qquad \lambda_n/\sqrt n\to\infty,\quad \lambda_n/n\to0 .
+\]
+For a true constancy block with endpoints \(a<b\), set \(m=m_n\) equal to its number of observations, so \(m/n\to\ell=b-a\). Let \(s_L,s_R\in\{-1,0,1\}\) be the signs of the changes entering and leaving the block, zero at sample boundaries. Fix \(x\in(a,b)\) and \(i_n=\lceil nx\rceil\). Denote by \(\bar Y\) the block sample mean.
+\begin{theorem}\label{main}
+Let \(z_j=\lambda_n^{-1}\sum_{i\le j}(\widehat\theta_i-Y_i)\).
+At each true change index \(j\), \(\lambda_n|z_j-\operatorname{sign}(f_0((j+1)/n)-f_0(j/n))|=O_{\mathbb P}(1)\). Uniformly on compact subintervals of a true block, the original fit differs by \(O_{\mathbb P}(n^{-1})\) from the oracle TV fit using true endpoint signs.
+\begin{enumerate}
+\item If \(s_L=s_R=0\), the actual fit equals the sample mean everywhere with probability tending to one.
+\item If \(s_L=s_R=1\), the block oracle equals increasing isotonic regression with probability tending to one. The centered actual fit multiplied by \(\sqrt n\) converges to the slope at \(x\) of the greatest convex minorant of \(\sigma W\) on \([a,b]\), for standard Brownian motion \(W\). For both signs \(-1\), the analogous decreasing isotonic limit holds.
+\item If \(s_L\ne s_R\), uniformly on any fixed compact subinterval strictly inside the block,
+\[
+ \widehat\theta_i=\bar Y+\lambda_n(s_R-s_L)/m+o_{\mathbb P}(n^{-1/2}).
+\]
+Hence the pointwise error after subtracting this bias, multiplied by \(\sqrt n\), converges to \(N(0,\sigma^2/\ell)\).
+\end{enumerate}
+These conclusions also hold jointly at any fixed finite collection of interior points, with the natural shared Brownian paths within each block.
+\end{theorem}
+There is no assertion of exact change-location recovery, boundary-point convergence, growing numbers of change points, or the regimes \(\lambda_n=O(\sqrt n)\) and \(\lambda_n\asymp n\).
+
+\section{A tight unnormalized dual error}
+The KKT conditions are \(z_0=z_n=0\), \(|z_j|\le1\), with \(z_j=\operatorname{sign}(\widehat\theta_{j+1}-\widehat\theta_j)\) at strict changes, and
+\[
+ \widehat\theta_i-Y_i=\lambda_n(z_i-z_{i-1}).
+\]
+Consider a true upward change at \(j\), from \(A\) to \(B>A\), with midpoint \(t=(A+B)/2\) and \(d=(B-A)/2>0\). Choose deterministic windows of lengths proportional to \(n\) on either side, contained within the two true constant blocks and adjacent to the change. By summing KKT, the average fit differs from the average data in each window by at most \(2\lambda_n/\text{length}=o(1)\); the law of large numbers gives respective limits \(A,B\). Thus with probability tending to one the fit takes a value at most \(t\) in the left window and above \(t\) in the right.
+
+If \(\widehat\theta_j>t\), choose the largest index \(k<j\) in the left window with \(\widehat\theta_k\le t\). Then \(z_k=1\) and \(\widehat\theta_i>t\) for \(k<i\le j\), so
+\[
+ 0\le\lambda_n(1-z_j)
+ =-\sum_{i=k+1}^j(\widehat\theta_i-A-\varepsilon_i)
+ \le\sum_{i=k+1}^j\varepsilon_i-d(j-k).
+\]
+If \(\widehat\theta_j\le t\), choose the first index \(k+1>j\) in the right window with fit above \(t\). Again \(z_k=1\), and
+\[
+ 0\le\lambda_n(1-z_j)
+ =\sum_{i=j+1}^k(\widehat\theta_i-B-\varepsilon_i)
+ \le-\sum_{i=j+1}^k\varepsilon_i-d(k-j).
+\]
+The empty sum covers \(k=j\). The right-hand sides are stochastically bounded by the suprema of iid forward or reversed random walks with strict negative drift. Such suprema are almost surely finite by the strong law. This proves the asserted tightness. Negating observations treats downward jumps. Sample endpoints already have exactly zero error. There are only finitely many true changes.
+
+The midpoint-crossing argument is that of Ghoshal--Goswami--Chatterjee \cite{GGC}, Appendix A.7, Lemma 3.9. The important strengthening here is retaining the strict negative drift rather than dropping it in the bound, so the unnormalized gap is tight.
+
+\section{Oracle restriction}
+Subtract the constant true level on a block of indices \(l,\dots,r\), and write \(\lambda=\lambda_n\). The exact restriction of the original fit minimizes
+\[
+ \tfrac12\sum_{i=l}^r(\varepsilon_i-v_i)^2+
+ \lambda\sum_{i=l}^{r-1}|v_{i+1}-v_i|
+ +\lambda z_{l-1}v_l-\lambda z_rv_r.
+\]
+The oracle substitutes \(s_L,s_R\) for the two duals. The deterministic oracle bound of \cite[Lemma 3.10, Eq.\ (45)]{GGC}, valid for each \(\lambda\), is
+\[
+ |\widehat\theta_i-f_0(i/n)-v_i^{\rm or}|
+ \le \frac{\lambda|z_{l-1}-s_L|}{i-l+1}
+       +\frac{\lambda|z_r-s_R|}{r-i+1}.
+\]
+The previous section proves that the right side is \(O_{\mathbb P}(n^{-1})\) uniformly on a fixed compact interior subinterval. This uses the source's existing exact oracle restriction and deterministic stability inequality, not a new claim for either identity.
+
+\section{Equal signs}
+Renumber the block \(1,\ldots,m\), write \(S_k=\sum_{i=1}^k\varepsilon_i\), \(S_0=0\), and \(M=\max_{k\le m}|S_k|=O_{\mathbb P}(\sqrt n)\) by Kolmogorov. Oracle KKT uses \(z_0=s_L,z_m=s_R\) and usual interior sign conditions. If both signs are zero, the block fit equals \(S_m/m\) whenever \(\max_k|kS_m/m-S_k|\le\lambda\), verified by setting \(z_k=(kS_m/m-S_k)/\lambda\). This holds with probability tending to one; the block in this case is the entire sample.
+
+If both signs are \(+1\), let \(u\) be the increasing isotonic fit and \(U_k=\sum_{i\le k}u_i\) the greatest convex minorant of the piecewise linear cumulative data. Then \(U_0=0,U_m=S_m,U_k\le S_k\), with equality wherever the fit jumps upward. Also \(-M\le U_k\le M\), since the constant \(-M\) is a convex minorant. Set \(z_k=1+(U_k-S_k)/\lambda\). On \(M\le\lambda\) these duals belong to \([-1,1]\), have correct endpoints, and equal \(1\) at upward jumps. Hence this is the unique oracle fit. Negation treats two negative signs.
+
+For completeness, the flat-block isotonic limit needs only finite variance. Donsker's principle for the cumulative noise path on the block, with time normalized by \(m\) and height by \(\sqrt m\), yields Brownian motion; the greatest-convex-minorant map is \(1\)-Lipschitz in uniform distance. Uniform convergence of convex functions implies convergence of slopes at interior differentiability points of the limit, by bounding slopes with secants. Brownian GCM is differentiable almost surely at each fixed deterministic interior point: failure would require contact with the Brownian path (noncontact intervals are affine), but any contact has a finite supporting-line slope and contradicts the local Brownian iterated logarithm at a deterministic point. Restoring physical time and scaling by \(\sqrt n\) gives precisely the Brownian slope on \([a,b]\). The same uniform coupling proves joint convergence at finitely many fixed interior points. The deterministic oracle bound transfers these results to the actual fit.
+
+\section{Unequal signs}
+Write \(\Delta=s_R-s_L\), and by negation assume \(\Delta>0\). The possibilities are \((-1,0),(-1,1),(0,1)\). For the oracle define its cumulative fit \(U_k=\sum_{i\le k}v_i^{\rm or}\). KKT is equivalent to the tube and contact conditions
+\[
+ U_0=0,\quad U_m=S_m+\lambda\Delta,\qquad
+ S_k-\lambda(1+s_L)\le U_k\le S_k+\lambda(1-s_L).
+\]
+A strict upward (downward) slope jump can occur only at an upper (lower) contact. Put \(T_k=\lambda\Delta k/m\), the affine zero-noise path inside the zero-noise tube. We claim
+\begin{equation}\label{sup}
+ |U_k-T_k|\le M\qquad(0\le k\le m).
+\end{equation}
+Indeed, on any maximal consecutive set where \(U>T+M\), the fit is above the noisy lower obstacle; there can be no downward slope jumps. Thus \(U-T-M\) is discrete convex there, including its bordering nodes, where it is nonpositive. The endpoints also give nonpositive difference, contradicting strictly positive interior values. The reverse inequality follows by discrete concavity below \(T-M\), where upward jumps are impossible. This proves \eqref{sup} directly without an appeal to a continuous obstacle approximation.
+
+Since \(M=o_{\mathbb P}(\lambda)\), the affine path's macroscopic interior distance from both obstacles dominates the error, so there are no strict jumps on any fixed compact interior fraction with probability tending to one. Write \(v\) for the central plateau slope and \(j,k\) for the nearest strict jumps on either side of a central index, taking \(0,m\) if absent. Thus \(j/m\to0\), \(k/m\to1\) in probability. Using \eqref{sup} across a fixed macroscopic central interval gives \(v=\lambda\Delta/m+O_{\mathbb P}(n^{-1/2})\), hence \(v\ge\lambda\Delta/(2m)>0\) with probability tending to one.
+
+For \(M/\lambda\) sufficiently small, no upper contact occurs to the left of the midpoint, by its affine distance from the upper bound; hence the slopes there are nonincreasing. If \(s_L=0\), there is also no lower contact on this half and \(j=0\); otherwise \(s_L=-1\) and a strict jump at \(j>0\) gives lower contact \(U_j=S_j\). This identity also holds at \(j=0\). Similarly no lower contact occurs on the right half, where slopes are nondecreasing. If \(s_R=0\), \(k=m\); otherwise a strict jump at \(k<m\) gives upper contact \(U_k=S_k+\lambda\Delta\), an identity also true at \(k=m\).
+
+By monotonicity of the slopes on the two sides, \(S_j=U_j\ge jv\), and \(S_m-S_k=U_m-U_k\ge(m-k)v\). Consequently
+\[
+ \lambda j/m\le 2|S_j|/\Delta=o_{\mathbb P}(\sqrt n),
+ \quad \lambda(m-k)/m\le2|S_m-S_k|/\Delta=o_{\mathbb P}(\sqrt n),
+\]
+using the tight modulus of continuity in Donsker's principle and the fact that \(j/m,(m-k)/m\to0\). The identities hold trivially at sample endpoints. The plateau has exact slope
+\[
+ v=\frac{S_k-S_j+\lambda\Delta}{k-j}
+  =\frac{S_m+\lambda\Delta}{m}+o_{\mathbb P}(n^{-1/2}),
+\]
+since the endpoint noises are \(o_{\mathbb P}(\sqrt n)\), the omitted fraction of length is \(o_{\mathbb P}(1)\), and its product with \(\lambda\) is \(o_{\mathbb P}(\sqrt n)\) by the preceding estimates. This holds uniformly over a fixed compact interior subinterval with probability tending to one. Negation treats \(\Delta<0\); the oracle stability bound completes the result for the original estimate, and the ordinary CLT gives its centered Gaussian limit. Replacing \(m\) in the explicit bias by \(n\ell\) causes only \(o(n^{-1/2})\) error because the grid rounding is bounded and \(\lambda=o(n)\). Joint finite-point limits follow from the same simultaneous oracle bounds and partial-sum convergence; independent block noise supplies independent limiting Brownian increments on distinct blocks.
+
+\section{Relation to previous work}
+Ghoshal--Goswami--Chatterjee \cite{GGC}, Theorem 1.1, prove a fixed-\(c\) pointwise limit for \(\lambda_n=c\sqrt n\). Their Theorem 2.2 describes the subsequent \(c\to\infty\) limit of that Brownian functional; the paragraph immediately following explicitly leaves the simultaneous estimator limit \(\lambda_n/\sqrt n\to\infty,\lambda_n/n\to0\) untreated. We establish the simultaneous regime itself, under finite variance. The source's deterministic oracle identity and bound, midpoint-crossing argument, classical isotonic cumulative GCM and Brownian tools are credited. The result does not reprove or claim novelty for their fixed-\(c\) theorem, or prior change-point detection and risk results. Priority remains provisional pending specialist review.
+\begin{thebibliography}{9}
+\bibitem{GGC} D. Ghoshal, S. Goswami and S. Chatterjee, \emph{Limit Distribution Theory for Univariate Total Variation Denoising}, arXiv:2612.47023v1 (2026), \url{https://arxiv.org/abs/2612.47023}.
+\bibitem{BBBB} R. E. Barlow, D. J. Bartholomew, J. M. Bremner and H. D. Brunk, \emph{Statistical Inference under Order Restrictions}, Wiley (1972).
+\bibitem{Billingsley} P. Billingsley, \emph{Convergence of Probability Measures}, second ed., Wiley (1999).
+\end{thebibliography}
+\end{document}

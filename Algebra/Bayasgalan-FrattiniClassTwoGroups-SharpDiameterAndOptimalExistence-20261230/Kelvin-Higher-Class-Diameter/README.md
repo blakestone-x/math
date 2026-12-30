@@ -11,3 +11,5 @@ Method: compress the first two indices of a graded multilinear commutator expres
 See `manuscript.tex` and `VERIFICATION.md`.
 
 [Compiled manuscript](manuscript.pdf).
+
+[New full higher-class uniform threshold proof](../Kelvin-All-Fixed-Class-Uniform-Threshold/README.md): complements the earlier rank-order and dense-family result with sublogarithmic diameter for every sequence satisfying rank/order separation.
