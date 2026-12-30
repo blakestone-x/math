@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Bandwidth is solvable in polynomial time on graphs of bounded vertex integrity}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic algorithm for Bandwidth running in
+$(n+2)^{2^{O(k^2)}}$ time, up to polynomial encoding overhead, where $n$ is the number of vertices and $k$ is the vertex integrity. A small diameter bound reduces feasible layouts to a bounded number of position buckets. For each bounded component type and bucket assignment, a sorted-role matching lemma reduces the remaining problem to a prefix-count dynamic program. The algorithm constructs a layout when one exists. This establishes XP membership for the parameter identified as open by Gima et al. and as a special case of Question~3 by Depian et al.; fixed-parameter tractability remains unresolved.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple graph $G=(V,E)$, a layout is a bijection $\pi:V\to\{1,\ldots,n\}$, where $n=|V|$. Its bandwidth is $\max_{uv\in E}|\pi(u)-\pi(v)|$, with bandwidth zero for edgeless graphs. The decision problem asks whether a layout of bandwidth at most a given integer $b\ge0$ exists. The vertex integrity is
+\[
+ \operatorname{vi}(G)=\min_{S\subseteq V}\left(|S|+
+                 \max_{C\text{ component of }G-S}|V(C)|\right),
+\]
+where the maximum of the empty family is zero.
+
+Bandwidth is fixed-parameter tractable by vertex cover number, but is NP-hard on graphs of bounded pathwidth and is W[1]-hard by treedepth. Gima, Kim, K\"ohler, Melissinos and Vasilakis \cite{GKKMV} give fixed-parameter tractability by cluster vertex deletion plus clique number and W[1]-hardness by cluster vertex deletion alone. They identify vertex integrity as a further parameter for which relevant tractability and hardness bounds are missing. Depian et al.\ \cite{DFGNS} identify this question as a special case of their Question~3 on Pattern Avoidance by the sum of vertex integrity and the number of constrained pattern edges. Their algorithm parameterized by the number of pattern vertices does not suffice for arbitrary bandwidth targets.
+
+\begin{theorem}\label{main}
+Bandwidth, with unrestricted target $b$, is solvable in
+$(n+2)^{2^{O(k^2)}}$ time, up to polynomial input-encoding overhead, where $k=\operatorname{vi}(G)$. A witnessing layout can be recovered in the same time bound.
+\end{theorem}
+
+\section{From diameter to position buckets}
+It is enough to consider connected graphs. A layout restricts to a layout of each component, and compressing positions cannot increase edge spans. Conversely, component layouts can be concatenated. Each component has vertex integrity at most that of the graph. Empty graphs, $b=0$, and $b\ge n-1$ are immediate; hence suppose the graph is connected with $1\le b<n-1$.
+
+Find a set $S$ witnessing vertex integrity $k$ by enumerating sets of size at most $k$ and testing the component size bound. If $k$ is not given, increment the bound until a witness is found. This needs only $(n+2)^{O(k)}$ time. Denote the resulting separator by $S$. If $S$ is empty, then $n\le k$ and testing every layout suffices.
+
+Every simple graph path contains at most $|S|$ vertices of $S$ and at most $|S|+1$ subpaths outside $S$, each of size at most $k$. Thus its number of vertices is at most $|S|+(|S|+1)k\le k^2+2k$. In particular the diameter is at most $D=k^2+2k$. If a layout of bandwidth at most $b$ exists, a shortest graph path from its first vertex to its last gives
+\[
+ n-1\le Db.
+\]
+We reject if this inequality fails.
+
+Partition the $n$ positions into $q=\lceil n/b\rceil$ consecutive buckets, each of capacity $b$ except possibly the last, of capacity $L=n-(q-1)b$. Then $q\le D+1$ and $1\le L\le b$. Position $(i-1)b+t$ has bucket $i$ and offset $t$. Once the bucket of each vertex is fixed, the following are the exact edge constraints:
+\begin{enumerate}
+\item An edge within a bucket automatically spans at most $b-1$.
+\item An edge between buckets with index difference at least two necessarily spans more than $b$.
+\item For an edge between adjacent buckets, its span is
+$b+t_{\rm high}-t_{\rm low}$. Thus the higher-bucket vertex must have offset at most that of the lower-bucket vertex.
+\end{enumerate}
+Call the final condition a \emph{precedence arc} directed from higher bucket to lower bucket. It is nonstrict, since equal offsets in distinct buckets represent distinct actual positions.
+
+\section{Component types and sorted roles}
+Guess the absolute positions of all named separator vertices $S$, requiring injectivity, and check edges within $S$. This is at most $n^{|S|}$ guesses.
+
+A \emph{type} of a component of $G-S$ is its graph up to isomorphism preserving adjacency to each named vertex of $S$. Since each component has at most $k$ vertices, the types and explicit representative isomorphisms are computable by trying at most $k!$ labelings per component. There are at most
+\[
+ \sum_{s=1}^k 2^{\binom{s}{2}+sk}=2^{O(k^2)}
+\]
+possible types. There are no edges between distinct components of $G-S$.
+
+For every type, enumerate assignments of buckets to all vertices of its labeled representative. Reject assignments producing a bucket gap of at least two on any edge within the representative or to $S$. A retained type and bucket assignment constitute a \emph{subtype} $\sigma$. Its labeled vertices are its \emph{roles}, each with a fixed bucket. The number $M$ of possible subtypes satisfies
+$M\le 2^{O(k^2)}q^k=2^{O(k^2)}$. Record their precedence arcs within each representative and to the fixed separator positions.
+
+For each original type, guess the nonnegative multiplicity $N_\sigma$ of its copies assigned to each of its retained subtypes, with the sum equal to the actual number of components of that type. This is at most $(n+1)^M$ guesses in total. If desired, reject if the resulting number of vertices assigned to a bucket (including $S$) differs from its capacity. Identical components are interchangeable, so assign actual copies to subtypes according to these multiplicities, retaining the representative labels.
+
+For a fixed subtype with $N=N_\sigma$ copies, each role must occupy exactly $N$ positions in its assigned bucket. Write these offsets in increasing order as $t_v(1),\ldots,t_v(N)$ for role $v$. Each sequence is strictly increasing, since a bucket has only one position at each offset. Define
+$C_v(t)=|\{j:t_v(j)\le t\}|$.
+
+\begin{lemma}[Sorted-role matching]\label{sorted}
+For a within-component precedence arc $v\to w$, the existence of a matching of the two role sequences to the same copies respecting paired precedence implies
+\begin{equation}
+ C_v(t)\ge C_w(t)\quad\text{for every prefix }t.
+ \label{prefix}
+\end{equation}
+Conversely, if these inequalities hold for every precedence arc of a subtype, assigning the $j$-th occurrence of every role to its $j$-th component copy respects all its precedence arcs simultaneously.
+\end{lemma}
+\begin{proof}
+In any feasible copy matching, each occurrence of $w$ at or before offset $t$ has the paired occurrence of $v$ also at or before $t$. This gives \eqref{prefix}. Conversely take $t=t_w(j)$ in \eqref{prefix} to obtain $t_v(j)\le t_w(j)$. Assigning equal ranks to the same copy now works for every precedence arc, using the same copy index across all roles. No cross-copy edge constraints exist.
+\end{proof}
+
+A precedence arc between a role and a named separator vertex is also expressible by counts. If $s\in S$ has fixed offset $t_s$, an arc $s\to v$ requires every occurrence of $v$ to have offset at least $t_s$, equivalently $C_v(t)=0$ for every $t<t_s$. An arc $v\to s$ requires every occurrence to have offset at most $t_s$, equivalently $C_v(t_s)=N_\sigma$. Both allow equal offsets.
+
+\section{Prefix-count dynamic programming}
+For the guessed separator positions and subtype multiplicities, process offsets $t=1,\ldots,b$. All buckets except the last have a position at each offset; the final bucket has a position precisely when $t\le L$. Each such position must be filled by exactly one vertex. If occupied by a fixed separator vertex, take it as already prescribed. Otherwise choose one role assigned to that bucket whose multiplicity is not exhausted.
+
+A state at the end of offset $t$ consists only of the vector of cumulative counts $C_{\sigma,v}(t)$ for all subtype roles. Initially every count is zero. At each new offset enumerate one role in each unoccupied active bucket, increment those counts simultaneously, and reject any count exceeding $N_\sigma$. After the increments test every inequality of the following forms:
+\begin{align*}
+ C_v(t)&\ge C_w(t)&&\text{for each within-component arc }v\to w,\\
+ C_v(t)&=0&&\text{for each }s\to v\text{ with }t<t_s,\\
+ C_v(t)&=N_\sigma&&\text{for each }v\to s\text{ with }t\ge t_s.
+\end{align*}
+In particular simultaneous placements at one offset are correctly treated as nonstrict precedence. Store reachable states and a predecessor choice. After offset $b$, accept exactly when every role count equals its multiplicity.
+
+Any valid layout induces one of the separator guesses, subtype multiplicity guesses and sequences of role choices. Its prefix counts satisfy all tests, so the dynamic program accepts. Conversely an accepting sequence fills every actual position exactly once. Assign occurrences to component copies by equal-rank matching separately in each subtype. Lemma~\ref{sorted} ensures all within-component adjacent-bucket constraints, while the separator tests ensure all between-component-and-separator adjacent-bucket constraints. Edges within buckets are safe and larger gaps were excluded. Therefore the induced layout has bandwidth at most $b$. Backtracking and the stored representative isomorphisms produce the actual vertex order.
+
+\paragraph{Running time.}
+There are at most $kM$ roles, so at most $(n+1)^{kM}$ count vectors at each offset. Each step has at most $(1+kM)^q$ role choices, and checking a transition takes a number of operations polynomial in the input size and in $k,M$. Since $M=2^{O(k^2)}$, $q=O(k^2)$, and $b\le n$, multiplying these bounds by the separator enumeration, the $n^{|S|}$ position guesses and $(n+1)^M$ subtype multiplicity guesses yields
+\[
+ (n+2)^{2^{O(k^2)}}.
+\]
+All counts and offsets are integers bounded by $n$; the original target can be clamped at $n-1$. Thus binary encoding contributes only polynomial overhead. The number of connected components is at most $n$, whose factor is absorbed. This proves Theorem~\ref{main}.
+
+\section{Conclusion}
+The algorithm gives an XP upper bound for the vertex-integrity parameter without restricting the target bandwidth. The sorted-role lemma is the key simplification: it eliminates the need to remember which component copies are partially placed, while retaining the exact adjacent-bucket inequalities. A fixed-parameter algorithm would require a further compression of the high-multiplicity prefix-count state space. The result does not settle that stronger question, nor the general constrained-edge Pattern Avoidance question.
+
+\paragraph{Acknowledgment.}
+OpenAI AI assistance was used for mathematical exploration, proof development, independent checking and manuscript preparation.
+
+\begin{thebibliography}{9}
+\bibitem{GKKMV}
+T. Gima, E. J. Kim, N. K\"ohler, N. Melissinos, and M. Vasilakis.
+Bandwidth Parameterized by Cluster Vertex Deletion Number.
+\emph{Algorithmica}, 2025.
+\href{https://doi.org/10.1007/s00453-025-01315-x}{doi:10.1007/s00453-025-01315-x};
+\href{https://arxiv.org/abs/2309.17204v3}{arXiv:2309.17204v3}.
+\bibitem{DFGNS}
+T. Depian, S. D. Fink, A. Firbas, R. Ganian, M. N\"ollenburg, and M. D. Sieper.
+The (Parameterized) Complexity of Ordering a Graph While Avoiding a Forbidden Pattern.
+IPEC 2026, LIPIcs 398, 26:1--26:18.
+\href{https://doi.org/10.4230/LIPIcs.IPEC.2026.26}{doi:10.4230/LIPIcs.IPEC.2026.26};
+\href{https://arxiv.org/abs/2608.30667v1}{arXiv:2608.30667v1}.
+\end{thebibliography}
+\end{document}
