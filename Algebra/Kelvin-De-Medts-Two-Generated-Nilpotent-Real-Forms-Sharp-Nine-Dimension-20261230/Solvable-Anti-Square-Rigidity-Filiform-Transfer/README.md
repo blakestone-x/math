@@ -1,0 +1,5 @@
+# Anti-square rigidity and solvable descent
+
+A dimension-independent transfer theorem: every self-conjugate solvable complex Lie algebra whose nilradical is anti-square rigid has a real form. Two sufficient criteria are proved, via odd lower-central widths for two-generated nilradicals and an anti-characteristic flag of the abelianization. In particular, every self-conjugate solvable extension of **any filiform nilradical of dimension at least four** has a real form.
+
+This complements the Heisenberg and nilpotent cases but does not settle arbitrary nonabelian nilradicals. Selected filiform-extension classifications by [Šnobl–Winternitz (2005)](https://doi.org/10.1088/0305-4470/38/12/011) and [Šnobl–Winternitz (2009)](https://doi.org/10.1088/1751-8113/42/10/105201) are credited. No new isomorphism classification is claimed.

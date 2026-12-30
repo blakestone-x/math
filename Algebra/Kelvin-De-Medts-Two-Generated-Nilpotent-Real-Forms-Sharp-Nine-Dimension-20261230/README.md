@@ -19,3 +19,8 @@ Earlier ten-dimensional examples by Demarche and Borovoi–de Graaf–Guralnick,
 ## Beyond nilpotent: solvable algebras with abelian nilradical
 
 [Independent companion proof](Solvable-Abelian-Nilradical-Descent/README.md). All self-conjugate solvable complex Lie algebras of dimension at most eight with abelian nilradical admit a real form, including nonsplit extensions; almost abelian descent holds in every dimension. This is a restricted progress theorem toward the broader MO504334 question, not a proof for arbitrary nonnilpotent Lie algebras.
+
+## Further scoped solvable descent
+
+- [Heisenberg nilradical](Solvable-Heisenberg-Nilradical-Descent/README.md): arbitrary-dimensional codimension one and all total dimension at most eight, central cocycles included. Dual analytic reviews passed; prior classification credited.
+- [Anti-square rigidity transfer and filiform nilradicals](Solvable-Anti-Square-Rigidity-Filiform-Transfer/README.md): arbitrary solvable dimension and codimension whenever the nilradical satisfies the stated sufficient criteria, notably every filiform nilradical of dimension at least four. Dual analytic reviews passed. These are restricted progress, not arbitrary solvable or nonnilpotent classification.
