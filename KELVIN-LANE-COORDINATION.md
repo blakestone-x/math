@@ -282,3 +282,5 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 
 | Combinatorics | [Sanyal 2612.45590v1](https://arxiv.org/abs/2612.45590v1) | Full support from top homology, remaining all supports and fixed-section question | [Audited](Combinatorics/Kelvin-Sanyal-Unconditional-Lattice-Full-Support-Top-Homology-20261230/README.md) |
 | Geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Remaining double-quadrilateral T5 exact boundary certificate | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Double-Quad-Hyperbolic-Cycle-Certificate/README.md) |
+
+| Probability | [Yahata 2612.46689v1](https://arxiv.org/abs/2612.46689v1) / [Letac 2022](https://arxiv.org/abs/2104.05510v2) | Dual spectra of dilogarithm and equally spaced three-point laws | [Audited](Probability/Kelvin-Yahata-Letac-Dilogarithm-Dual-Three-Point-Phase-20261230/README.md) |
