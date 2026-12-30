@@ -1,0 +1,5 @@
+# Verification
+
+Frozen 5,401-byte proof note independently reconstructed by two reviewers. Checks include the product surface-area measure via facets and weak limits, disjoint factor spheres, cosine-transform injectivity, planar Minkowski linearity, exact triangle area ratio, and uniform projection-volume convergence under smooth strictly positively curved approximation. The original product idea was supplied by the prior-work research lane; the exact product criterion and approximation proof were developed in the geometry lane.
+
+Primary source: Alvarez Paiva MO390499, April 18, 2021, and author's May 3 reformulation of Schneider 1981 / Gardner Problem 3.5. The unrestricted version is distinct from the questioner's explicit smooth interest. Howard's regular-gauge theorem in dimension three and Howard–Hug proportional-projection results are credited. Direct historical/current searches, exact WRS index and own repository checks found no matching product counterexample; Horváth's product counterexamples concern the covariogram instead. No claim about the exact smooth or odd-dimensional conjecture or unrestricted n=3. No Lean formalization claimed.
