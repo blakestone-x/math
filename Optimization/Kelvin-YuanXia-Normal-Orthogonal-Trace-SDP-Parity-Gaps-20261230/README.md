@@ -1,0 +1,9 @@
+# Exact spectral SDP bounds and parity gaps for real normal matrices
+
+The full row-and-column semidefinite relaxation of real orthogonal trace optimization has exact spectral-assignment endpoints when both matrices are normal, and both endpoints have real SDP lifts of rank at most two. Doubling the matrices makes the ordinary real orthogonal extrema agree exactly with these SDP endpoints; even real-eigenvalue multiplicities give exactness without doubling. The joint statement for internally commuting normal families concerns convex images, not individual simultaneous attainment.
+
+For the two-type real normal family with a single conjugate-pair spectral type and a single scalar spectral type, the paper gives complete ordinary and SDP endpoint formulas and exactly classifies both gaps. An odd-dimensional parity obstruction generates strict gaps in the appropriate parameter regimes; the displayed dimension-three example has the best feasible improvement $8/9$ of its relaxation range. This is not a universal approximation guarantee.
+
+Primary: [Yuan–Xia, arXiv:2612.46844v1](https://arxiv.org/abs/2612.46844v1), 29 December 2026. Their separate symmetric/skew SDP component exactness, general nonsymmetric hardness, and two-thirds guarantee remain prior and unchanged. [Hadley–Rendl–Wolkowicz (1992)](https://doi.org/10.1016/0024-3795(92)90338-B), classical Birkhoff and normal spectral techniques are credited.
+
+[Compiled proof](paper.pdf) · [LaTeX](paper.tex) · [Verification](VERIFICATION.md) · three exact checkers. Two independent internal mathematical reviews passed. No external referee endorsement or all-normal ordinary rank-one exactness is claimed.

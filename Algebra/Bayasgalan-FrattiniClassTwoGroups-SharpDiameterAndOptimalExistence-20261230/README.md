@@ -9,3 +9,5 @@ For every feasible parameter pair (d,n), it also proves min_{G∈H_p(d,n)} diam(
 [PDF proof](paper.pdf) · [TeX source](paper.tex)
 
 Fixed prime p. No universal coefficient 2 claim or uniform sufficiency for every quotient. The source's diameter order, free group structure, and quotient transfer are explicitly credited. Internal independent proof audits passed; not peer reviewed.
+
+[Uniform all-groups density improvement](Kelvin-Uniform-Density-Threshold/README.md): subsequent independently audited partial sufficient condition n/d^(3/2)→∞ for worst-generating-set sublog diameter; distinct from the optimal-existence and free-group results above.

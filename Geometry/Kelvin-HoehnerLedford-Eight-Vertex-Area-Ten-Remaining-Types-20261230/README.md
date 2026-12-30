@@ -21,3 +21,5 @@ All certificate comparisons use exact integer or rational arithmetic. Floating-p
 **Further result:** [Exact global optimum within the two-parameter D2d symmetric family](D2d-Symmetric-Optimizer/README.md). The unrestricted problem remains open.
 
 [Strict triangulation A exclusion](Triangulation-A-Exclusion/README.md): excludes A and three nonsimplicial skeletons. At most six graph types remain in this certified reduction.
+
+[Strict triangulation B exclusion](Triangulation-B-Exclusion/README.md): excludes B and two more nonsimplicial skeletons. **Only C and its two nonsimplicial subdivisions remain.** This is not a global optimum proof.
