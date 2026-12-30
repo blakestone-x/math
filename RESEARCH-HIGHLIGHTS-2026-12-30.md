@@ -265,4 +265,7 @@
 | Combinatorics | [Odd runs in minimal-difference partitions](Combinatorics/FuLi-MinimalDifferencePartitions-OddRuns-ExactJointLatticeLocalLimit-AndIndependentExtremeProcess-20261230/README.md): full residue-split joint uniform local Gaussian law with exact lattice factor and independent extremal Poisson process. |
 | Formal mathematics | [Rational conic endpoint criteria](Number-Theory/Vorobtsov-EulerRamanujan-QuadraticIdentities-ExactConicEndpointClassification-And172System-20261230/Lean/ConicEndpoint/README.md): 56 Lean declarations including arbitrary rational isotropic endpoints, signed swap tests, and the actual positive w=172 cubic identity. |
 
+| Graph algorithms | [Rainbow matching with few nonstar components](Graph-Algorithms/LePfender-RainbowMatching-InternalVertexCover-RandomizedSingleExponentialFPT-20261230/README.md): single-exponential randomized FPT for P6/P7-free forests and arbitrary graphs by internal vertex cover. |
+| Formal mathematics | [Unique positive base for w=172](Number-Theory/Vorobtsov-EulerRamanujan-QuadraticIdentities-ExactConicEndpointClassification-And172System-20261230/Lean/W172Finite/README.md): exact bounded integer search proved in Lean's kernel without a native checker axiom. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

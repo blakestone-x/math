@@ -1,0 +1,87 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Randomized fixed-parameter tractability of rainbow matching\\beyond star forests}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a randomized single-exponential algorithm for maximum rainbow matching by the vertex cover number $p$ of the graph induced by vertices of degree at least two. The running time is $2^p$ times a polynomial in the input size. Consequently, on $P_6$-free forests the problem admits a randomized $O^*(2^k)$ algorithm, and on $P_7$-free forests a randomized $O^*(4^k)$ algorithm, where $k$ counts only components containing $P_4$. This gives the randomized analogue of a question left open by Le and Pfender (2014). We convert the problem to marked bipartite matching with a bounded set of center marks, and use determinant evaluation and a subset sieve to enforce that each mark appears at most once. A nonzero evaluation gives a deterministically recoverable and verifiable matching. The deterministic FPT question is not settled here.
+\end{abstract}
+
+\section{Introduction}
+A rainbow matching in an edge-colored graph is a matching whose edges have distinct colors; the edge coloring need not be proper. Le and Pfender~\cite{lp}, Sections 5 and 6, studied maximum rainbow matching on forests without long paths, parameterized by the number $k$ of components containing a four-vertex path. They showed fixed-parameter tractability on $P_5$-free forests and an XP algorithm on $P_7$-free forests, and explicitly asked whether the intermediate $P_6$-free case (equivalently, $P_7$-free forests) is FPT or W[1]-hard. Here $P_j$ denotes a path on $j$ vertices, so in a forest forbidding it as an induced subgraph or any subgraph is equivalent. The parameter is not the total number of components.
+
+We use a broader structural parameter. For a graph $G$, define
+\[
+ U=\{v\in V(G):\deg_G(v)\ge2\},\qquad p=\tau(G[U]).
+\]
+Thus the parameter is a vertex cover number after taking the graph induced by original nonleaves, excluding isolated vertices. Our algorithm uses classical randomized determinant testing for exact matching~\cite{mvv} and inclusion--exclusion, with the reduction arranged to sieve only the small number of center marks. The earlier parameterized rainbow matching algorithms by solution size, including the randomized single-exponential algorithm of Gupta et al.~\cite{kernel}, concern a different parameter.
+
+\begin{theorem}
+\label{thm:main}
+For every simple edge-colored graph $G$, maximum-cardinality rainbow matching admits a randomized $O^*(2^p)$ algorithm with one-sided failure, where $p=\tau(G[U])$ and $O^*$ suppresses polynomial input factors. A successful search returns an actual maximum-size matching with probability at least $1-\varepsilon$, for any fixed desired $\varepsilon>0$ (with an extra factor $O(\log(1/\varepsilon))$). Every returned matching is feasible. On a $P_6$-free forest this gives $O^*(2^k)$, and on a $P_7$-free forest $O^*(4^k)$, where $k$ is the number of components containing $P_4$.
+\end{theorem}
+
+\section{A marked bipartite matching formulation}
+Choose a vertex cover $C$ of $G[U]$ of size $p$, computable by the usual two-way branching on an uncovered edge in $O^*(2^p)$ time. Outside $C$, no edge has two original nonleaf endpoints. Consequently every component of $G-C$ is a star. If it has an original nonleaf vertex, that vertex is its unique center and all other vertices in the component have original degree one. Otherwise the component is isolated or an isolated edge of $G$, with either endpoint chosen as center in the latter case. The center of a singleton is its sole vertex. Every edge from $C$ to a component of $G-C$ ends at its designated center: a noncenter has its sole incident edge within the component.
+
+Construct a bipartite multigraph $B$. Its left vertices consist of one resource for each component of $G-C$, and one additional private resource $d_e$ for each edge $e$ inside $C$. Its right vertices are the original edge colors. Every original edge $e$ gives a distinct bipartite edge with right endpoint its color, and with left endpoint and a set of marks $J_e\subseteq C$ as follows.
+\begin{enumerate}
+\item For an edge inside a star component, use that component's resource and $J_e=\varnothing$.
+\item For an edge from $c\in C$ to a star component, use that component's resource and $J_e=\{c\}$.
+\item For an edge $e=cc'$ inside $C$, use $d_e$ and $J_e=\{c,c'\}$.
+\end{enumerate}
+Retain parallel edges with distinct identities. Call a bipartite matching admissible if its edges' mark sets are pairwise disjoint. A rainbow matching in $G$ corresponds precisely to an admissible matching in $B$ of the same size. Right endpoints enforce distinct colors. Each star's internal edges and its edges to $C$ meet its designated center, so the left resource enforces exactly their mutual incompatibility. The private resources add no constraint for edges inside $C$, and shared original endpoints in $C$ are captured exactly by mark intersections. This proves the equivalence.
+
+For a component of a $P_6$-free forest, the diameter is at most four. Choose a central vertex in each component containing $P_4$; all other vertices are within distance two and every nonleaf edge is incident with that center. For $P_7$-free forests the diameter is at most five; if it is five, choose the two endpoints of the central edge, otherwise choose one center as above. Every nonleaf edge meets the chosen centers. These center properties follow from the longest path in a tree and its midpoint; a branch off the path cannot extend further from either endpoint than the whole diameter. Components not containing $P_4$ are stars and need no center chosen. This gives a supplied cover $C$ of $G[U]$ with $|C|\le k$ or $|C|\le2k$, respectively. Thus it suffices to solve the marked matching problem efficiently by the number of marks.
+
+\section{A subset sieve for marked matching}
+\begin{lemma}
+\label{lem:sieve}
+Given a bipartite multigraph $B$ with an arbitrary subset $J_e\subseteq[p]$ assigned to each edge $e$, one can decide whether it has an admissible matching of a prescribed size $s$ in randomized $O^*(2^p)$ time with one-sided error. Upon detection, an admissible matching can be recovered deterministically within the same running-time bound.
+\end{lemma}
+\begin{proof}
+Let the two part sizes be $a,b$, and reject if $s\notin[0,\min(a,b)]$. Add $b-s$ dummy left vertices and $a-s$ dummy right vertices. Join each dummy left vertex to every real right vertex, and each dummy right vertex to every real left vertex, with unmarked edges; there are no edges between dummies. The two parts of the resulting graph $D$ have equal size $d=a+b-s$. Exactly $s$ real edges are used in any perfect matching of $D$, as all $a-s$ dummy right vertices consume real left vertices and all $b-s$ dummy left vertices consume real right vertices. Conversely every size-$s$ matching of $B$ extends to such a perfect matching. The case $d=0$ is trivial.
+
+Assign a distinct indeterminate $X_e$ to each edge of $D$, including parallel and dummy edges. For $U\subseteq[p]$, define a $d\times d$ matrix $M_U(t)$ with entries
+\[
+ (M_U(t))_{ij}=\sum_{e: i\!\sim\! j,\ J_e\subseteq U}X_e t^{|J_e|},
+ \qquad D_U(t)=\det M_U(t).
+\]
+Each perfect matching whose marks are all in $U$ contributes a distinct monomial in the edge indeterminates, with sign given by its matching permutation and $t$-degree the total number of marks counted with multiplicity. Distinct perfect matchings, including choices of parallel edges, have distinct monomials.
+
+For $S\subseteq[p]$ consider
+\[
+ E_S(t)=\sum_{U\subseteq S}(-1)^{|S\setminus U|}D_U(t).
+\]
+A perfect matching of mark union $W\subseteq S$ contributes with multiplier $\sum_{W\subseteq U\subseteq S}(-1)^{|S\setminus U|}$, equal to one if $W=S$ and zero otherwise. It follows that
+\begin{equation}
+\label{eq:filter}
+ F_S=[t^{|S|}]E_S(t)
+\end{equation}
+is the signed sum of all perfect matchings whose mark union is $S$ and whose total mark multiplicity is $|S|$. Precisely these matchings have disjoint mark sets. Because their edge monomials are distinct, $F_S$ is a nonzero polynomial over any field if and only if at least one such matching exists. Thus the desired matching exists exactly when some $F_S$ is nonzero.
+
+Choose a prime $P>\max(4d,pd+1,2)$ of polynomial magnitude, available by standard prime existence bounds and trial division. Sample all $X_e$ independently uniformly in $\mathbb F_P$. For each $U$, compute the resulting numerical polynomial $D_U(t)$ by evaluating at $pd+1$ distinct field elements and interpolating (its degree is at most $pd$). Each evaluation is an ordinary scalar determinant. Compute all $E_S$ via the subset M\"obius transform for each coefficient array, then test \eqref{eq:filter}. This takes $2^p$ times polynomially many field operations on polynomial-bit-size operands.
+
+A no-instance never produces a nonzero result. On a yes-instance, at least one $F_S$ is a nonzero polynomial of total degree $d$ in the edge indeterminates. The Schwartz--Zippel bound gives probability at most $d/P<1/4$ that this coefficient evaluates to zero. Independent repetition amplifies failure.
+
+For witness extraction, fix a detected set $S$ and the sampled field values, so its numerical $F_S$ is nonzero. Choose a left vertex not yet forced and partition the current perfect matchings by their chosen edge at this vertex. For each candidate edge $e$, restrict the graph by deleting all other edges at its endpoints. Compute the same coefficient from this restricted graph, with the same $S$ and sampled values. The restricted matching families partition the current family; consequently the coefficients sum to the current nonzero one. At least one is nonzero. Choose such an edge, retain its restrictions and continue. Previously forced edges remain forced. This process ends with a perfect matching whose nonzero coefficient certifies admissibility. It makes only polynomially many additional calls to the same evaluation procedure, with no further random choices. Remove the dummy edges to obtain a witness of size $s$.
+\end{proof}
+
+To optimize, test sizes in decreasing order until finding a witness; size zero is trivial if necessary. Every size above the true optimum has zero coefficient identically, while the true optimum is detected with probability at least $1-\varepsilon$ after independent amplification. Thus the algorithm never overstates the optimum and supplies only feasible matchings; with the stated probability it returns an optimal one. The reductions of Section 2 now prove Theorem~\ref{thm:main}. The decision form with target size at least $s$ is equivalent to exact size $s$ by taking a subset, so it too has one-sided error.
+
+For completeness, nonnegative integer edge weights whose total is polynomially bounded can also be handled. Multiply every real entry term for an edge of weight $w$ by $z^w$, dummy terms by $z^0$. Interpolate the numerical determinants in $t,z$ over a field also larger than the total weight. The sieve in $t$ is unchanged; test the highest $z$-degree whose coefficient for disjoint marks is nonzero, iterating over $s$ if necessary. Edge monomials are still distinct and the Schwartz--Zippel degree in edge variables is still $d$. Deterministic extraction fixes both the selected mark subset and weight degree. Running time remains $O^*(2^p)$ with a polynomial dependence on the total weight. No extension here to unbounded binary-encoded weights is claimed.
+
+The result is a randomized FPT algorithm for the precise component parameter in the 2014 question, and a stronger arbitrary-graph structural theorem. It is not a deterministic algorithm or a claim that deterministic W[1]-hardness has been unconditionally excluded.
+
+\begin{thebibliography}{9}
+\bibitem{lp} V. B. Le and F. Pfender, Complexity results for rainbow matchings, \emph{Theoretical Computer Science} 524 (2014), 27--33. \href{https://doi.org/10.1016/j.tcs.2013.12.013}{DOI:10.1016/j.tcs.2013.12.013}; \href{https://arxiv.org/abs/1312.7253}{arXiv:1312.7253}, Sections 5--6.
+\bibitem{mvv} K. Mulmuley, U. V. Vazirani and V. V. Vazirani, Matching is as easy as matrix inversion, \emph{Combinatorica} 7 (1987), 105--113.
+\bibitem{kernel} S. Gupta, S. Roy, S. Saurabh and M. Zehavi, Parameterized algorithms and kernels for rainbow matching, MFCS 2017, \href{https://doi.org/10.4230/LIPIcs.MFCS.2017.71}{DOI:10.4230/LIPIcs.MFCS.2017.71}.
+\end{thebibliography}
+\end{document}

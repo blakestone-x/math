@@ -14,3 +14,5 @@ Source: Nick Vorobtsov, [arXiv:2612.46546v1](https://arxiv.org/html/2612.46546v1
 ## Formal conic algebra
 
 [Lean 4 general rational endpoint criterion and the w=172 identity](Lean/ConicEndpoint/README.md).
+
+[Lean kernel-checked unique sorted positive base at w=172](Lean/W172Finite/README.md).
