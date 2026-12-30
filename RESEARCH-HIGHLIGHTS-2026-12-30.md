@@ -121,4 +121,6 @@
 | Algebra and complexity | [Uniform membership without exponent bounds](Algebra/MiasnikovUshakov-UniformMembership-ArbitraryExponent-ExtremeRanks-AndFreeMetabelian-20261230/README.md): fixed metabelian ambient groups with extreme projection ranks, all abelianization ranks ≤1, and rationally torsion-free derived modules including free metabelian groups; polynomial binary power-word witnesses. |
 | Probability | [Dependent Weibull projection convex order](Probability/KhribchCheriefAbdellatif-DependentWeibullProjection-SharpDimensionalConvexOrderFactor-20261230/README.md): sharp dimensional factor N^{1/p−1/2} for all 1≤p≤2, answering the source exponential projection question and extending it to Weibull tails. |
 
+| Geometric analysis | [Nondegenerate DC aura sums](Geometry/PokornyRataj-WDC-AuraSum-Problem102-ExactDimensionThreshold-20261230/README.md): exact ambient dimension threshold for the same-set sum question from Pokorný–Rataj Problem 10.2 (2013); positive in d≤2, explicit convex-polytope counterexamples in d≥3. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
