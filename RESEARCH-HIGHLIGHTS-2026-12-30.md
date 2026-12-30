@@ -2,6 +2,8 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Geometric analysis | [Optimal irrigation exponential tails and uniform planar detour bounds](Geometry/Prouff-OptimalSingleSourceIrrigation-ExponentialTails-AlphaUniformPlanarDetour-20261230/README.md): all moments and exponential control for general compact single-source targets above the threshold; α-independent local detour on convex boundaries. |
+| Formal mathematics | [Binary modular holes, complete coding-theoretic reduction](Number-Theory/HongZhaoQi-BinaryElementaryGroups-ExactModularHoleInvariants-DivisibleCodes-20261230/Lean/FullBinaryModularHoles/README.md): 185 Lean declarations for all nonzero residues, the exact zero-residue threshold, explicit low-power formulas and higher-power coding equivalence. |
 | Number theory | [Absolutely normal Egyptian targets at optimal irrationality exponent two](Number-Theory/KovacTang-EgyptianUnderapproximations-AbsolutelyNormalOptimalExponentTwo-20261230/README.md): compact, full-dimensional sets of absolutely normal transcendentals with uniquely optimal greedy Egyptian underapproximations at every order. |
 | Algebra | [Dimension-six index-four nilpotent algebras](Algebra/Shchastnyi-MaximalCommutativeNilpotentMatrixAlgebras-IndexFourDimensionSix-20261230/README.md): full arbitrary-field tensor-orbit conjugacy classification, completing the remaining n=6 scope of the index n−2 program. |
 | Probability | [Branching-process sampling thresholds](Probability/BrunoHermangeTrevezas-BranchingSampling-ArbitraryFiniteMean-UniformDurationAndLogTailThreshold-20261230/README.md): exact worst-duration risk for arbitrary finite mean, universal uniform error O(1/K), and a stretched-exponential logarithmic-tail threshold. |
