@@ -502,3 +502,15 @@ Same-source companion to entry 221: [Grid-free Hsiang systems and all ordinary b
 235. [Exact eventual length spectra of ratio-bounded universal picking drafts](Combinatorics/Kelvin-AnholcerBartkowiakBosekGrytczuk-Ratio-Draft-Eventual-Residue-Spectra-20261230/README.md). All connected/disconnected finite graph residue/conductor description; count criterion and D>h branch prior. No optimal conductor claim.
 
 Six independently audited source packets; compiled editable manuscripts and retained finite diagnostics where applicable. External review and priority remain provisional.
+
+236. [Complete intermediate power-mean Schatten admissibility in dimensions ≥3](Linear-Algebra/Kelvin-BottazziConde-Intermediate-Power-Mean-Schatten-Unique-Exponent-20261230/README.md). Q_n(p)={p} for n≥3,1<p<2 by explicit 3×3 witnesses both sides; p>2 and n2 not asserted.
+
+237. [Sharp arbitrary-weight finite-attachment spectral radius threshold](Functional-Analysis/Kelvin-Golovanov-Arbitrary-Weight-Finite-Attachment-Spectral-Radii-20261230/README.md). Exact radius-one criterion for common arbitrary weights, arbitrary inverse coupling; revised Dec29 v2 fixed-weight results and alternative proof credited.
+
+238. [Dense exceptional real exponents for finite abelian group recognition](Algebra/Kelvin-PorrasGomezRua-Real-Element-Order-Moment-Collision-Exponents-20261230/README.md). Fixed-p unknown-order dense transcendental exceptions, same-order all-positive-real recognition, fixed two primes same-order dense irrational exceptions. Rational recognition prior.
+
+239. [Modular nonsingularity and exact harmonic kernel of the odd tetravalent candidate](Graph-Theory/Kelvin-RozmanSparl-Odd-Tetravalent-Cayley-Harmonic-Kernel-20261230/README.md). p-by-abelian exclusion, exact nullity 24 and distinct integer harmonic labels of 10125-vertex candidate, not consecutive distance magic.
+
+240. [Single-point completeness tests for nonstationary Moran digit measures](Analysis/Kelvin-MaoOuyangWu-Moran-Single-Point-Completeness-Grid-Zero-Matrix-20261230/README.md). Explicit universal frequency for stipulated matrix grid-zero laws, weight uniformization; complete consecutive-digit test criteria and integer exceptions. No universal existence claim.
+
+Five independently audited source packets; compiled proofs, exact retained diagnostics where applicable, no external priority or peer-review assertion.

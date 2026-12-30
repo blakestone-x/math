@@ -1,0 +1,11 @@
+# Verification
+
+Two independent analytic reconstruction reviews passed the exact stated theorem. Checks:
+- Uniform separated powered sample nodes, evaluation and bounded holomorphic division, power similarity, and graph-space completeness.
+- Scalar zero-free inverse in light regime and all radii above one. Calkin lower radius bound.
+- Normalized kernel Bessel estimates, cardinal synthesis and orthogonal graph decomposition valid with tiny, oscillatory or unbounded weights. Finite Blaschke partial fraction residues, convergence, arrowhead invertibility at and between all exterior nodes, reflexivity.
+- Arbitrary-coupling determinant kernel and Fredholm equivalence, holomorphic auxiliary cancellation. The formula for the left inverse follows from factorization through evaluation at zero, not from constant functions which need not belong to the weighted space.
+- Bounded type via Cauchy transforms of L1 boundary data and weighted sample terms, near-node divided-difference estimates, normalized evaluating kernels and Hadamard bound; harmonic Poisson lower bound after removing finitely many zeros.
+- Exact scope: identical arbitrary positive finite weights, prescribed dyadic radial nodes, finite powers, copies and attachments; no claim of a universal characterization of general Kato regular parts.
+
+Source checks directly against Golovanov arXiv:2612.01312v1 and 2612.01406v1, with the latest 2612.01312v2 (December 29) separately compared before release. V2 retains the fixed weights in Eq. (4.8), the fixed-weight mixed-coordinate obstruction in Proposition 5.4 and polynomial growth bound of Lemma 5.3, and the fixed-model multicopy classification in Theorem 7.1/Corollary 7.2. Its new Baranov–Yakubovich rank-one perturbation argument in Section 6.7 and sharpened general Question 8.3 are credited. It does not establish the arbitrary common-weight growth threshold; this distinct extension is the scope here. The second source remains v1. Targeted recent and older searches and canonical comparison found no exact arbitrary-weight multicopy theorem, but priority is provisional. No numerical verification required; proof is analytic. This is an internal review record, not external acceptance.

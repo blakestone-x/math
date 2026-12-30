@@ -1,0 +1,11 @@
+# Sharp arbitrary-weight finite-attachment spectral-radius threshold
+
+A theorem for the graph-norm Hardy multiplier with samples r_j=1−2^(-j) and arbitrary individually positive finite weights w_j. For T=(A_w^m)^{⊕q}⊕0 on a finite k-dimensional summand, both the inner-inverse and reflexive-inner-inverse radius sets are [1,∞) if sup_j (1−r_j) log^+ w_j is finite or k≥q, and (1,∞) otherwise. In the latter regime every inner inverse has infinitely many distinct eigenvalues outside the unit disk.
+
+The proof gives uniformly bounded normalized Hardy sampling and cardinal synthesis for the arbitrary-weight space, exact one-zero-direction arrowhead attachment, and a Nevanlinna-class characteristic determinant obstructing radius one when there are fewer than q directions. The latter removes the extra logarithmic loss that would otherwise exclude slowly divergent weight growth.
+
+Prior: Yaashaa Golovanov, [arXiv:2612.01312v2](https://arxiv.org/abs/2612.01312v2), revised December 29, Theorem C and Theorem 7.1/Corollary 7.2 give the fixed superexponential-weight all-copy threshold and underlying determinant/arrowhead constructions. The revised paper retains the fixed weights in Eq. (4.8), adds the Baranov–Yakubovich rank-one perturbation route in §6.7, and sharpens Question 8.3. These revised results are prior. The obstruction of Proposition 5.4 still uses the fixed rapid weight growth and the additional logarithmic loss in Lemma 5.3; the arbitrary common-weight threshold here is distinct. [arXiv:2612.01406v1](https://arxiv.org/abs/2612.01406), Proposition 3.5 and Corollary 3.6 give the exact arbitrary scalar, no-attachment criterion and larger radii. This manuscript's new scope is the arbitrary common weight sequence, arbitrary powers and finite copy count, and arbitrary coupling of inverse blocks. It supplies a special family for Question 8.3 of the first paper; not a full regular-part characterization. No heterogeneous weights or arbitrary sampling nodes are asserted.
+
+Read manuscript.tex (and the compiled manuscript when supplied). Verification is analytic, with two independent internal proof reconstructions; not external peer review or formalization.
+
+[Compiled manuscript](manuscript.pdf).
