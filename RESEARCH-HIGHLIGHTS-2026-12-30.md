@@ -313,4 +313,6 @@
 
 | Probability | [Sharp strict cubic correction to facet Bessel laws](Probability/Pemmasani-OccupationFacetBesselRemainder-UniversalStrictCubic-SharpConstant-20261230/README.md): unequal entry/exit laws always have a strictly negative cubic coefficient, with optimal dimension-uniform constant and exact T^(1/3) crossover; He’s earlier whole-germ converse credited. |
 
+| Graph theory | [Packing coloring hardness at pathwidth five](Graph-Theory/KimLidickyMasarikPfender-PackingColoring-Q14-PathwidthFive-FialaGolovachReduction-20261230/README.md): answers 2018 Question 14 by proving the original Fiala–Golovach NP-hardness tree construction has pathwidth at most five; original reduction explicitly credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

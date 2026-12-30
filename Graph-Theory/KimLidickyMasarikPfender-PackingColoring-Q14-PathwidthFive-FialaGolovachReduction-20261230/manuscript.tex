@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\pw}{\operatorname{pw}}
+\title{The Fiala--Golovach Packing Coloring Reduction\\Has Pathwidth at Most Five}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kim, Lidický, Masařík and Pfender ask whether Packing Coloring is FPT or XP parameterized by pathwidth. We observe that the original Fiala--Golovach NP-hardness construction on trees already has pathwidth at most five. This gives a negative answer unless \(P=NP\). The entire hardness reduction is due to Fiala and Golovach; the additional observation is a direct pathwidth bound on their four explicit constructions.
+\end{abstract}
+A packing \(k\)-coloring of a graph assigns colors from \([k]\) to vertices, with any two distinct vertices of color \(i\) at distance greater than \(i\). Deciding existence is NP-complete on trees by Fiala and Golovach \cite{FG,FGpre}. Subsequently Kim, Lidický, Masařík and Pfender \cite{KLM} posed the pathwidth parameter question (Question 14), noting in their introduction that the earlier hardness reduction has unbounded pathwidth. This observation is not true of the explicit constructions in the publicly available Fiala--Golovach author preprint \cite{FGpre}.
+
+\begin{theorem}
+Packing Coloring is NP-complete on trees of pathwidth at most five, also with a width-five decomposition supplied. Consequently it is para-NP-hard parameterized by pathwidth.
+\end{theorem}
+\begin{proof}
+We use the original Fiala--Golovach construction without modifying it.
+
+First, recall an elementary bound for any tree \(T\). If \(P\) is a nonempty simple path (possibly a single vertex) and every component of \(T-V(P)\) has pathwidth at most \(w\), then
+\begin{equation}\label{lemma}
+\pw(T)\le\max(1,w+1).
+\end{equation}
+Indeed, each component \(Q\) has a unique attaching edge to a vertex \(x_Q\) on \(P\). Add \(x_Q\) to every bag of a width-\(w\) decomposition of \(Q\). Process the vertices of \(P\) in order, inserting the augmented decompositions at their attachment vertices and edge bags for consecutive spine vertices. This covers all edges, preserves consecutiveness of bags containing each vertex, and increases the component widths by at most one.
+
+In what follows a \emph{handle} at a vertex is any path attached at that vertex, disjoint from the rest of the tree except for the attaching vertex; the length may be zero.
+
+\paragraph{Construction 1 of \cite{FGpre} (p.~4).}
+The tree \(S_t\) consists of a center \(v_0\) with \(t-1\) neighbors, each supporting leaves. The designated root is a leaf. Even with an arbitrary handle attached at any vertex of \(S_t\), its pathwidth is at most two. Choose as spine the path from the far end of the handle to the center through its attachment. Removing that path leaves only stars or isolated vertices, of pathwidth at most one. Apply \eqref{lemma}.
+
+\paragraph{Construction 2 (p.~5).}
+The gadget \(T_i\) has an initial copy of \(S_i\) with its chosen leaf \(u_3\), and for \(i<k\) a final copy of \(S_k\) whose root \(u_{k-3}\) is joined to \(u_3\) by the central path. All other attached copies of \(S_j\), including the optional \(S_{i+1}\), are joined at their leaf roots via private paths to vertices of this central path. The designated root \(r_i\) is in the initial \(S_i\).
+
+We claim that \(T_i\) has pathwidth at most three, even with an arbitrary handle attached at \(r_i\). For \(i=k\), \(T_i=S_i\) and the previous bound applies. Otherwise take the spine from the far end of the handle through \(r_i\), along the path in the initial \(S_i\) to \(u_3\), then along the entire central path to \(u_{k-3}\). This is a simple path. Removing it leaves components of the initial and final stars-of-stars, of pathwidth at most two, and other \(S_j\) copies with their surviving connector handles, likewise of pathwidth at most two. Thus \eqref{lemma} gives the claimed bound three.
+
+\paragraph{Construction 3 (p.~7).}
+The gadget \(T_L\) consists of a copy of \(S_{d+1}\), an inner vertex \(u\) of that copy, and separate \(T_j\) gadgets joined at their designated roots by private paths to distinct leaf neighbors of \(u\). Its designated root \(r_L\) is a leaf of \(S_{d+1}\) at distance three from \(u\).
+
+Even with a handle attached at \(r_L\), choose the spine from the far end of the handle via \(r_L\) to \(u\) in \(S_{d+1}\). After removing this spine, distinct \(T_j\) gadgets lie in distinct components because their attachment leaves were adjacent to the deleted vertex \(u\), and have no other connection into \(S_{d+1}\). Each surviving attached component is a \(T_j\) with a handle at its designated root, of pathwidth at most three by the preceding argument. Any remaining component within \(S_{d+1}\) has pathwidth at most two. Equation \eqref{lemma} gives a width-four bound for \(T_L\), including the handle.
+
+\paragraph{Construction 4 (p.~8).}
+For a 3-CNF formula \(\Phi\), the final reduction takes disjoint \(T_{X_i}\) gadgets for variables and \(T_{C_j}\) gadgets for clauses, then connects each designated root to a new common vertex by a private path. Removing that vertex leaves each gadget with a handle at its root. By the preceding paragraph every resulting component has pathwidth at most four; one final application of \eqref{lemma} yields pathwidth at most five.
+
+Fiala and Golovach prove in their Lemma 4 that this very tree \(T_\Phi\) admits a packing \(k\)-coloring if and only if \(\Phi\) is satisfiable, with polynomial construction size. Thus their reduction is already a polynomial reduction to the bounded-pathwidth case. The decompositions constructed above are explicit and polynomial in graph size. Membership in NP follows from polynomial verification of a proposed coloring and all relevant graph distances.
+\end{proof}
+
+This settles the precise pathwidth question of \cite{KLM} by analysis of the original reduction. It does not identify the smallest hard constant pathwidth, and does not address their Questions 12--13 concerning interval graphs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FG} J. Fiala and P. A. Golovach, Complexity of the packing coloring problem for trees, \emph{Discrete Applied Mathematics} 158(7) (2010), 771--778. \href{https://doi.org/10.1016/j.dam.2008.09.001}{doi:10.1016/j.dam.2008.09.001}.
+\bibitem{FGpre} J. Fiala and P. A. Golovach, Complexity of the Packing Coloring Problem of Trees, DIAMATIA--ITI 2008-376. \href{https://iti.mff.cuni.cz/series/2008/376.pdf}{Author preprint}, Constructions 1--4, Lemma 4.
+\bibitem{KLM} M. Kim, B. Lidický, T. Masařík and F. Pfender, Notes on complexity of packing coloring, \emph{Information Processing Letters} 137 (2018), 6--10. \href{https://doi.org/10.1016/j.ipl.2018.04.012}{doi:10.1016/j.ipl.2018.04.012}. \href{https://arxiv.org/abs/1712.08373}{arXiv:1712.08373}, Question 14.
+\end{thebibliography}
+\end{document}
+

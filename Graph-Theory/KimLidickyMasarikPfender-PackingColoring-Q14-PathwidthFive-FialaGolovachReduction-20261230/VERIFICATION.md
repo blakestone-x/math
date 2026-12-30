@@ -1,0 +1,9 @@
+# Verification and credit
+
+The frozen proof has 8,593 bytes, `KimLidickyMasarikPfender-PackingColoring-Question14-PathwidthFive-OriginalFialaGolovachReduction-20261230.md`.
+
+Primary source: the accessible author preprint [DIAMATIA–ITI 2008-376](https://iti.mff.cuni.cz/series/2008/376.pdf), Constructions 1–4 and Lemma 4. The original published article is Fiala and Golovach, Discrete Applied Mathematics 158(7), 771–778 (2010), [DOI](https://doi.org/10.1016/j.dam.2008.09.001). The proof uses the literal author-preprint construction, which already proves hardness independently, and does not need the subscriber-only journal body.
+
+Target source: [Kim et al., arXiv:1712.08373](https://arxiv.org/html/1712.08373), Question 14, HTML lines 195–198, and the [published 2018 article](https://doi.org/10.1016/j.ipl.2018.04.012). Their introduction explicitly states that the earlier reduction has unbounded pathwidth. A large star in itself has pathwidth one; the note analyzes the entire nested construction rather than only individual stars.
+
+Two independent mathematical reviews (coordinator and prior-art lane) read the original Constructions 1–4 and Question 14 and reconstructed the upper-bound path deletion proof, including arbitrary connecting handles at designated roots. Both passed. Direct repository source/path checks and the live 14,045-entry WRS index found no exact match; focused historical/current pathwidth packing-coloring searches returned the source question and general tree hardness but no explicit matching width-five observation. The original hardness equivalence and all coloring gadget details are credited to Fiala and Golovach; the new observation is the explicit width bound. The final note is two pages, compiled twice without reference or layout warnings and visually inspected.
