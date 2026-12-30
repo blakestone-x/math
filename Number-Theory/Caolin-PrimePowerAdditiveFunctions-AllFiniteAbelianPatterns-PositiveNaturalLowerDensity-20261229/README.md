@@ -8,3 +8,6 @@ Two independent internal mathematical audits of the full proof passed; external 
 
 
 [All arithmetic progressions companion](AllArithmeticProgressions/README.md): every modulus M and residue a, all ω mod q words even along that progression; prime-square generation on p≡1 mod M.
+
+
+[Actual Lean finite-abelian support and factorization core](lean/README.md): 28 declarations, 56 module/importer axiom reports. The analytic positivity theorem remains audited prose.

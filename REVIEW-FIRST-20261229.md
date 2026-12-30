@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 18:39 CST — verified all-length switching dynamics and finite abelian support in Lean
+
+**[Gervacio residual switching walk](Graph-Theory/Gervacio-Antiregular-SeidelSwitching-RepeatedDegreeQ-AllOrders-ExactDynamics-20261230/lean/README.md).** Actual all-length exact preperiod, least period and half-period flip, including generic large peak transitions. Root replayed 102 declarations in two modules and two standalone importers, 204 standard-or-fewer reports. Graph-specific reduction is still prose. [Caolin prime-factor support core](Number-Theory/Caolin-PrimePowerAdditiveFunctions-AllFiniteAbelianPatterns-PositiveNaturalLowerDensity-20261229/lean/README.md): 28 additional actual declarations, 56 standard-or-fewer reports; analytic density proof remains prose.
+
 ### 18:36 CST — all odd-order prime-subset spectra, topology and distance spectra
 
 **[All odd-order spectra](Number-Theory/Krishnamoorthy-Chowla-LargePrimeSubsets-Counterexample-ExactBinaryCorrelationSpectrum-AllShifts-20261230/OddOrderSpectrum/README.md).** For every finite odd set of shifts the complete possible range of existing ordinary and logarithmic prime-subset correlations is the same explicit finite-extremum interval, with every value attained ordinarily. Exact KMT odd-order and prior singleton/zero results credited, no universal existence or even-order claim. Independently hard-audited and prior priority provisional.

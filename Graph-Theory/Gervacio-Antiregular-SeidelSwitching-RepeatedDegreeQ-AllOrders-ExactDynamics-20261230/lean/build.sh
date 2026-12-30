@@ -26,9 +26,12 @@ for spec in "${packages[@]}"; do
  [[ -d "$lib" ]] && lp="$lp:$lib"
 done
 export LEAN_PATH="$lp"
-cp "$here/Full.lean" "$here/Check.lean" "$obj/"
+cp "$here/Full.lean" "$here/Check.lean" "$here/Peak.lean" "$here/CheckPeak.lean" "$obj/"
 cd "$obj"
 "$lean_bin" -j1 --root="$obj" -o Full.olean Full.lean 2>&1 | tee Full.log
 echo EXIT0 Full
 "$lean_bin" -j1 --root="$obj" Check.lean 2>&1 | tee Check.log
-echo "PASS proof module and standalone importer; logs and objects $obj"
+"$lean_bin" -j1 --root="$obj" -o Peak.olean Peak.lean 2>&1 | tee Peak.log
+echo EXIT0 Peak
+"$lean_bin" -j1 --root="$obj" CheckPeak.lean 2>&1 | tee CheckPeak.log
+echo "PASS Full and Peak proof modules and standalone importers; logs and objects $obj"
