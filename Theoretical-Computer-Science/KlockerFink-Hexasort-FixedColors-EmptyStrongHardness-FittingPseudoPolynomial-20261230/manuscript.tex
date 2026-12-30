@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A Sharp Numeric-Complexity Contrast in Hexasort\\\large Pseudo-polynomial Fitting with fixed colors; strong Empty hardness with one color}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Klocker and Fink (FUN 2026) suggest investigating strong NP-hardness of Fitting Hexasort when the number of colors is constant. We prove a pseudo-polynomial algorithm for Fitting with any fixed number of colors, precluding such strong NP-hardness unless P=NP. The algorithm uses a bounded vertex cover when the source's easy matching condition fails, and records only counts and threshold-clipped mass by independent-neighborhood type and color. In contrast, Empty Hexasort is strongly NP-complete with just one color on a matching. A modular marker-and-unit construction forces every bin to survive until the final phase and encode an exact 3-Partition triple. The two results separate the fixed-color numeric complexity of the two variants.
+\end{abstract}
+
+\section{Setting and results}
+We use the monochromatic Hexasort model of Klocker and Fink \cite{kf}. The input consists of an initially empty finite simple graph $G$, an ordered sequence $S$ of stacks of positive integral heights and colors, and positive integral threshold $t$. To place the next stack, choose an empty vertex $x$. All occupied neighbors of $x$ bearing its color move their stacks onto $x$ and their former vertices become empty. If the resulting height at $x$ is at least $t$, the resultant stack disappears, leaving $x$ empty; otherwise it remains there. Fitting Hexasort asks whether all input stacks can be placed using legal moves. Empty Hexasort adds the requirement that the board be empty at termination. Heights may be capped at $t$ without changing transitions.
+
+The source gives weak NP-hardness for Empty with one color on two independent edges, and thereby for Fitting with five colors. Their strong hardness construction for Empty uses a growing number of colors. They also establish FPT for Fitting with the number of colors and threshold combined. In Section~4, while discussing Fitting complexity, they suggest extending the hardness to strong NP-hardness when the number of colors is constant. Our results give opposite answers for the two variants:
+\begin{theorem}\label{fit}
+For any fixed number $q$ of colors, Fitting Hexasort on arbitrary explicitly given graphs has a constructive pseudo-polynomial algorithm. In particular it is polynomial-time if $t$ is unary encoded or bounded polynomially in the input size. Thus it is not strongly NP-hard with a constant number of colors unless P=NP.
+
+More generally, with a given vertex cover of size $k$, either variant admits an exact algorithm with running time polynomial in the input size times
+\[
+  [1+q(t-1)]^k\big[(n+1)(t+1)\big]^{q2^k},
+\tag{1}
+\]
+where $n=|V(G)|$, for $q,t\ge1$. For Fitting on arbitrary graphs the same bound holds with $k=2q-2$ after an easy case, for $q\ge1$.
+\end{theorem}
+\begin{theorem}\label{empty}
+Empty Hexasort is strongly NP-complete with exactly one color on a graph consisting of disjoint edges. Every input height is strictly between zero and the threshold. The sequence has three blocks: identical large marker stacks, data stacks, and identical unit stacks.
+\end{theorem}
+
+Both algorithms and reductions respect the actual source operation (merging \emph{all} neighboring stacks of the specified color). Theorem~\ref{fit} is not an FPT claim in $q$ alone: the numeric parameter $t$ appears in the running time, and can be exponentially larger than its binary description. Theorem~\ref{empty} concerns Empty only, not Fitting.
+
+\section{A pseudo-polynomial algorithm for Fitting}
+Handle immediately an empty sequence, an empty board, or threshold one. In the remaining cases assume $n\ge1$, $q\ge1$, $t\ge2$. Compute a greedy maximal matching of $G$. If it has at least $q$ edges, Fitting always succeeds: reserve a distinct matched edge for each color, and alternate between its endpoints whenever its stack remains live, restarting after a clearance. Different colors cannot interfere via extra edges. This is exactly source Lemma~11 \cite{kf} and is not our new step.
+
+Otherwise the endpoints $X$ of the maximal matching form a vertex cover with $k=|X|\le2q-2$. The remainder $I=V(G)\setminus X$ is independent. Partition $I$ into neighborhood types, two vertices in the same type if and only if they have the same neighborhood in $X$. Identify a type $T$ with its set of neighbors in $X$, and denote its size by $n_T$. There are at most $2^k$ types, and at most $n$ present types. All vertices of one type have precisely the same neighbors, and none have edges to any other vertex of $I$.
+
+\subsection{Exact quotient state}
+For every vertex $x\in X$, retain its exact stack state (empty or a color and height in $\{1,\ldots,t-1\}$). For every present type $T$ and color $c$, retain just
+\[
+ a_{Tc}=\#\{\text{occupied vertices of type }T\text{ with color }c\},
+\qquad
+ b_{Tc}=\min\!\left(t,\sum_{\substack{y\text{ of type }T\\
+             y\text{ bearing }c}} \mathrm{height}(y)\right).
+\]
+These are the number of occupied vertices and the threshold-clipped total height. Type $T$ has an available empty vertex exactly when $\sum_c a_{Tc}<n_T$. The actual individual heights inside $I$ are not retained. They are unnecessary because a move at an independent vertex only inspects vertices of $X$, and a move at a cover vertex, for each adjacent type, consumes the entire collection of its occupied vertices of the current color. It never consumes a strict subset of those stacks.
+
+For nonnegative integers define $u\oplus v=\min(t,u+v)$. This operation is associative and commutative. Clipping summands before adding preserves both the threshold test and the exact subthreshold sum. In particular a clipped value equal to $t$ can safely represent any actual mass of at least $t$, because if consumed it makes the resulting stack clear.
+
+\subsection{Exact transitions}
+Let the next input have color $c$ and height $h\le t$. There are two forms of transition.
+
+\paragraph{Placement on a cover vertex.}
+For each empty $x\in X$, consider a placement there. Initialize $z=h$. For every cover neighbor $y$ occupying color $c$, add its exact height to $z$ using $\oplus$ and clear $y$. For every present type $T$ with $x\in T$, add $b_{Tc}$ to $z$ using $\oplus$, and reset $a_{Tc}=b_{Tc}=0$. All other type-color entries are unchanged. If $z=t$, leave $x$ empty; otherwise set its occupied color to $c$ and height to $z$. This transition is precisely the quotient image of the concrete move because $x$ is adjacent to every vertex of each of these types.
+
+\paragraph{Placement outside the cover.}
+For each type $T$ with positive empty capacity, consider a placement on an arbitrary empty vertex of that type. All candidates have identical cover neighbors $T$ and no outside neighbors. Initialize $z=h$. For each currently occupied $y\in T\subseteq X$ bearing color $c$, add its stored height to $z$ using $\oplus$ and clear $y$. If $z=t$, the newly placed stack disappears and the abstract outside state is unchanged. Otherwise increment $a_{Tc}$ by one and set $b_{Tc}\leftarrow b_{Tc}\oplus z$. Every other type-color entry is unchanged.
+
+These are all legal move choices at the quotient level. For any two concrete configurations with the same quotient, the available quotient move choices coincide: cover emptiness is stored exactly, and outside emptiness is determined by counts. Moreover each such choice gives the same successor quotient from either configuration. Conversely any actual legal move is one of these two choices. Thus this is an exact configuration quotient, not just a relaxation or bound. Clipping remains exact even if the original type mass is larger than $t$: it only gets consumed in full by a move causing immediate clearance, or gets increased with its clipped value still $t$.
+
+\subsection{Dynamic program and complexity}
+Initialize the all-empty quotient state. Iterate through the input sequence, maintaining reachable states. For every reachable state try both transition forms and discard duplicate successor tuples. By the exact congruence, the states reached are exactly the quotients of reachable concrete configurations. Formally, each concrete move projects to an abstract move and each abstract move lifts from any concrete configuration of its initial quotient. This gives induction through the sequence.
+
+For Fitting, accept precisely when a reachable state exists at termination. For Empty, require a reachable state with all cover vertices empty and all outside counts zero. To construct a witness, keep predecessor and move labels for each reachable state, recover a path and replay on the actual board. For a placement of outside type $T$, choose an arbitrary currently empty vertex in $T$. The congruence proves that every such representative is valid along the recovered path.
+
+A cover vertex has at most $1+q(t-1)$ states. There are at most $(n_T+1)(t+1)$ possible count-mass pairs per type and color. It follows that the total number of quotient states is at most
+\[
+ [1+q(t-1)]^k\prod_T[(n_T+1)(t+1)]^q
+ \le [1+q(t-1)]^k[(n+1)(t+1)]^{q2^k}.
+\]
+Only present types need be enumerated; there are at most $n$ of them, so the branching and overhead per state are polynomial in actual input size. Arithmetic uses $O(\log n+\log t)$-bit counts and masses and capped additions. The sequence itself is iterated once. This proves (1), both variants for a given cover, and in the Fitting case $k\le2q-2$ after the matching test.
+
+For constant $q$ this time bound is polynomial in the numerical value of $t$ and the explicit graph and sequence sizes. It is hence polynomial when numeric values are supplied in unary or polynomially bounded. Theorem~\ref{fit} follows. The pseudo-polynomial classification complements rather than contradicts the source's weak fixed-color hardness.
+
+\section{Strong single-color hardness for Empty}
+We use strongly NP-complete 3-Partition \cite{gj}: given positive integers $a_1,\ldots,a_{3m}$ and $B$ with
+\[
+ \frac B4<a_i<\frac B2,\qquad \sum_i a_i=mB,
+\]
+decide whether the items split into $m$ triples at sum exactly $B$. Its strong NP-hardness persists under polynomially bounded numbers.
+
+Let the board be a matching of $m$ independent edges. Every stack has the same color. On each edge, at most one live stack can exist: a new placement at its other endpoint merges and either moves the stack there or clears the edge. Different edges are independent. This accumulator interpretation is already used in the source's weak hardness reduction (Theorem~1 \cite{kf}).
+
+Define
+\[
+ M=m+1,\qquad t=2(mBM+m+1),\qquad h=t-BM-1.
+\tag{2}
+\]
+The input sequence consists of $m$ identical marker stacks of height $h$, then $3m$ stacks of heights $Ma_i$ in their given order, then $m$ unit stacks. All heights are strictly less than $t$ and positive, $2h\ge t$, and the total mass of \emph{all nonmarker items} is
+\[
+ mBM+m<t.
+\tag{3}
+\]
+The reduction is polynomial in the ordinary input, and the numbers in (2) are polynomial in $m$ and $B$. It retains polynomial bounds on the strongly hard subfamily of 3-Partition.
+
+\paragraph{Completeness.}
+Given a 3-Partition solution, associate its triples with the $m$ edges. Place one marker on each edge. During the data block, allocate each incoming item to its triple's edge, alternating endpoints. No accumulator clears during the block, because its running data subtotal is at most $BM$ and $h+BM=t-1$. In the suffix place one unit item on each edge, raising its stack to exactly the threshold and clearing. The board empties.
+
+\paragraph{Soundness.}
+Consider a winning Empty play. By (3), every elimination event must consume at least one marker: nonmarker mass alone anywhere, even in the entire input, is insufficient to clear. Also, no live stack ever contains two markers, because their combined height is at least $t$.
+
+All markers and data items have been placed at the start of the unit suffix. Any live accumulator containing a marker now has exactly one marker plus data of total height $Ms$ for a nonnegative integer $s$, and is below $t$. Its deficit is
+\[
+ t-(h+Ms)=1+M(B-s).
+\tag{4}
+\]
+Positivity of the deficit implies $s\le B$. If $s<B$ the deficit is at least $M+1>m$, impossible to fill with the entire unit suffix of total height $m$. Thus in a winning play every such marker accumulator has $s=B$ and clears with exactly its first suffix unit assigned to that edge.
+
+An accumulator without a surviving marker cannot merge with a marker in the suffix: all markers have appeared, at most one live accumulator exists per edge, and no transfer between different edges is possible. It cannot clear using nonmarkers alone by (3). Consequently each of the $m$ unit items must clear a distinct surviving marker accumulator, each with deficit one by (4). There were only $m$ markers in the input. Hence all $m$ markers survive to the suffix, one on each edge, and none has been consumed earlier. Every data item ends up in one of these marker accumulators, since it cannot clear without a marker and no marker cleared earlier. For every edge its data values sum to $B$. Each such group contains exactly three items by the strict 3-Partition size inequalities. These groups are a 3-Partition solution.
+
+This soundness argument rules out the failure of a naive extension of the source's weak Partition reduction to many edges: that would allow premature resets. Here the final unit block and modular deficits force all markers to persist through the data block. Exact simulation from a certificate of chosen placement vertices proves membership in NP. The polynomial numeric bounds on the strongly hard subfamily prove strong NP-completeness, establishing Theorem~\ref{empty}.
+
+\section{Scope and verification}
+Theorem~\ref{fit} answers the source's suggested constant-color strong hardness for Fitting negatively unless P=NP. Theorem~\ref{empty} proves the corresponding strong hardness in the distinct Empty variant, even at color count one, but does not transfer it to Fitting with a bounded number of colors: the source's Empty-to-Fitting reduction adds fresh colors, and the matching-board Fitting problem is already automatic with a sufficient matching. Similarly, the one-color Empty theorem has unbounded vertex-cover size, and is entirely consistent with the pseudo-polynomial type DP on fixed cover size and colors.
+
+The source's matching argument, ordinary exact configuration DP, weak matching accumulator reduction and 3-Partition antecedent are credited; standard vertex-cover neighborhood types are not new. The distinct contributions here are the exact sufficient count/mass quotient, and modular marker-deficit phase. The quotient was derived independently by two research lanes. The accompanying exact finite diagnostic compares concrete and quotient successor states, and checks the marker reduction on small instances against direct triple-partition enumeration. Neither general proof depends on computational samples. These results were internally independently audited and subjected to current/source/historical priority screening; no external review or absolute priority is claimed. Substantial AI assistance was used in discovery, proof preparation and review.
+\begin{thebibliography}{9}
+\bibitem{kf}
+L. Klocker and S. D. Fink.
+Hexasort --- the Complexity of Stacking Colors on Graphs.
+\emph{FUN 2026}, LIPIcs 366, 26:1--26:12.
+\href{https://doi.org/10.4230/LIPIcs.FUN.2026.26}{doi:10.4230/LIPIcs.FUN.2026.26};
+\href{https://arxiv.org/abs/2603.01244}{arXiv:2603.01244}.
+\bibitem{gj}
+M. R. Garey and D. S. Johnson.
+Computers and Intractability: A Guide to the Theory of NP-Completeness.
+W. H. Freeman, 1979. Problem SP15 (3-Partition).
+\end{thebibliography}
+\end{document}
