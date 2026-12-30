@@ -10,3 +10,6 @@ This improves Pandey's inverse-power-of-log-log bound and our [preceding recipro
 
 
 **Generalizations:** [all number fields](../PandeySaha-NumberFieldFurstenbergSarkozy-LogPowerAndRationalLocalizedPower-GammaTriangularIdealKernel-20261230/README.md) and [arbitrary prime-ideal S-integer localization](../PandeySaha-ArbitraryPrimeIdealSIntegerFurstenbergSarkozy-NaturalGridPowerSaving-BalancedDenominators-20261230/README.md).
+
+
+[Lean: arithmetic phase absorption](Lean/Absorption/README.md).
