@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=0.85in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Graph complementation to degenerate targets: finite toggle templates and linear XP exponents}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the subgraph-complementation algorithm of Fomin, Golovach, Str\o mme and Thilikos for a recognizable target class of \(d\)-degenerate graphs from \(n^{O^*(4^d)}\) to \(n^{O(d+1)}\) recognition calls, enumerating every feasible flip set. The argument also covers target classes with bounded maximum average degree. We then address repeated subgraph complementation, an open direction of their original paper, for the class of \(d\)-degenerate graphs: for any fixed \(d,r\), deciding whether at most \(r\) flips suffice takes polynomial time, specifically \(f(d,r)n^{O((d+1)^2 2^r)}\). Binary dot-product labels, majority anchors and bounded density make the graph outside a bounded rare-type interface fixed. A deletion-order algorithm resolves the remaining independent choices of edges to that interface. The same method treats arbitrary finite symmetric toggle templates with vertexwise type lists, including fixed combinations of subgraph complementation, Seidel switching and local complementation. All results are XP rather than an asserted FPT bound.
+\end{abstract}
+
+\section{Preliminaries and prior results}
+All graphs are finite, simple and undirected. Subgraph complementation on \(S\subseteq V(G)\) toggles every adjacency between distinct vertices of \(S\); write \(G\oplus S\) for the resulting graph. A graph is \(d\)-degenerate if every nonempty induced subgraph has a vertex of degree at most \(d\), equivalently if its vertices can be successively deleted with current degree at most \(d\). This means degeneracy at most \(d\), not necessarily exactly \(d\).
+
+Fomin et al.~\cite[Theorem 7]{fomin} show that for a class \(\mathcal C\) of \(d\)-degenerate graphs, recognizable in time \(f(n)\), the existence of a set \(S\) with \(G\oplus S\in\mathcal C\) can be decided in time \(f(n)n^{O^*(4^d)}\). Antony et al.~\cite[Theorem 4.6]{antony} extend a related single-complementation algorithm to fixed clique-free target classes, with a bound involving Ramsey numbers. In particular their bound for a \(K_t\)-free class is \(f(n)n^{8R(t,t)+4}\). The original paper \cite[Section 8]{fomin} also asks about recognizing classes obtained by allowing more than one subgraph complementation.
+
+This paper replaces the exponential correction-set exponent of the original sparse-class anchor argument by a linear one, and gives a polynomial algorithm for any fixed number of flips to a fixed-degeneracy target. Section 8 of the source also raises combinations with other operations such as Seidel switching; we treat these through a finite-template generalization with vertexwise lists. The binary-label representation of repeated flips is classical; see especially Buchanan, Purcell and Rombach~\cite{rank}, who treat the edgeless target via minimum rank and orthogonal representations over \(\mathbb F_2\). The new algorithmic ingredient for repeated flips is an elimination lemma for the small interface of rare labels, not the binary algebra representation itself.
+
+\section{Single complementation: a linear exponent}
+\begin{theorem}\label{single}
+Let \(d\geq0\) be an integer, and let every graph \(H\) in a recognizable class \(\mathcal C\) satisfy
+\begin{equation}\label{density}
+ |E(H[U])|\leq d|U| \qquad (U\subseteq V(H)).
+\end{equation}
+If recognition takes time \(f(n)\), then all sets \(S\subseteq V(G)\) with \(G\oplus S\in\mathcal C\) can be enumerated without repetition in time \(n^{O(d+1)}(f(n)+n^2)\). In particular this gives decision, counting, and minimum-cardinality or rational vertex-additive-cost optimization within the same linear XP exponent, up to polynomial bit complexity.
+\end{theorem}
+Condition \eqref{density} holds for every \(d\)-degenerate graph by the deletion-order characterization. It is precisely the uniform maximum-average-degree bound at most \(2d\), and thus the theorem applies also to some classes which do not consist of \(d\)-degenerate graphs.
+
+\begin{proof}
+Put \(D=\max(1,d)\) and \(t=4D\). Try all subsets of size less than \(t\), testing whether the resulting graph is in \(\mathcal C\). For candidate feasible sets of size at least \(t\), enumerate all \(t\)-subsets \(X\) of the original vertex set, intending \(X\subseteq S\).
+
+For each \(v\notin X\), predict that \(v\in S\) if and only if \(v\) has more than \(2D\) neighbors in \(X\) in the original graph. Fix for the moment an actual feasible large \(S\) containing \(X\), and let \(W\) be the set of vertices on which the prediction is wrong. Set \(H=G\oplus S\). If such a vertex lies outside \(S\), it originally has more than \(2D\) neighbors in \(X\), and all these edges are unchanged. If instead it belongs to \(S\), it originally has at most \(2D\) such neighbors, and after complementation it has at least \(2D\). Hence each vertex of \(W\) has at least \(2D\) neighbors in \(X\) in \(H\). By \eqref{density},
+\[
+ 2D|W|\leq |E(H[X\cup W])|\leq D(t+|W|).
+\]
+Since \(D>0\), this gives \(|W|\leq t=4D\).
+
+It suffices, therefore, to enumerate all subsets \(W\subseteq V(G)\setminus X\) of size at most \(t\), reverse the predicted membership on \(W\), include all vertices of \(X\), and test the resulting \(S\) by the recognition algorithm. Every feasible large set appears for any choice of its \(t\)-vertex anchor. Conversely every accepted solution is feasible by direct testing. The number of candidates is at most \(n^{2t+O(1)}=n^{O(d+1)}\). For \(n<t\) the first exhaustive step suffices, and \(n\leq1\) is direct.
+
+To enumerate without duplicates, fix an ordering of the vertices and keep each accepted large set only when \(X\) consists of its first \(t\) vertices in that order. For a given \(S,X\), the correction set \(W\) is unique. Small sets are generated separately. Thus counting and optimization can stream the enumeration, using a count of at most \(n+1\) bits and storing one optimal witness. For rational vertex costs, exact sums and comparisons have bit complexity polynomial in the input bit length. Beyond the recognition routine's own workspace, only polynomial working space is needed for the enumeration. This proves the result.
+\end{proof}
+
+The original algorithm \cite{fomin} guesses an anchor of size \(2d+1\), and uses a pigeonhole bound over all \((d+1)\)-subsets of it. Taking a slightly larger anchor permits the edge count above, avoiding that exponential correction bound. This also gives a stronger runtime than substituting \(t=d+2\) into the general fixed-clique-free method of \cite{antony}; we are not claiming its full clique-free scope.
+
+\section{Repeated complementation by binary labels}
+\begin{theorem}\label{multi}
+For nonnegative integers \(d,r\), the problem of finding at most \(r\) subgraph complementations that transform an arbitrary graph into a \(d\)-degenerate graph admits an algorithm of time
+\[
+ f(d,r)n^{O((d+1)^2 2^r)}.
+\]
+A witnessing sequence can be returned. The algorithm also decides the variant of exactly \(r\) nonempty flips, where repeated identical flip sets are allowed.
+\end{theorem}
+
+Represent the flips by labels \(x_v\in\mathbb F_2^r\), with bit \(j\) recording whether \(v\) belongs to the \(j\)-th flip set. For distinct vertices \(u,v\), the resulting adjacency bit is
+\begin{equation}\label{dot}
+ H_{uv}=G_{uv}\oplus (x_u\cdot x_v),
+\end{equation}
+where the dot product and the addition \(\oplus\) are over \(\mathbb F_2\). This is the standard parity representation \cite{rank}. Conversely each such labeling is realized by the corresponding sequence of flips. Empty sets allow padding to exactly \(r\) slots.
+
+Set \(T=2^r\), \(D=\max(1,d)\) and \(t=4D\). A label type is rare in a feasible labeling if it occurs fewer than \(t\) times, large otherwise. We guess the set \(L\) of large types and completely guess the vertices and labels of all rare types, allowing zero occurrences. Their union \(R\) has size \(s<tT\), and every label in it is fixed. The other vertices form the bulk set \(B\). Every bulk label must belong to \(L\). For each \(b\in L\) guess a set \(X_b\subseteq B\) of \(t\) anchor vertices labeled \(b\); require all anchors disjoint. A true feasible labeling gives such guesses. If \(L\) is empty then all labels are fixed, so reject unless \(B\) is empty and test the resulting graph directly.
+
+For each unanchored bulk vertex \(v\) and large type \(b\), predict its dot-product bit with \(b\) by majority adjacency to \(X_b\): take
+\[
+ p_b(v)=\mathbf 1_{|N_G(v)\cap X_b|>2D}.
+\]
+For any actual feasible labeling, if the true dot-product bit differs from this prediction, \eqref{dot} implies at least \(2D\) resulting edges between \(v\) and \(X_b\), by exactly the same count as in Theorem~\ref{single}. Let \(W_b\) be the erroneous unanchored bulk vertices for this anchor type. Then \(2D|W_b|\leq D(t+|W_b|)\), so \(|W_b|\leq4D\). Guess each such correction set and define the possible labels of an unanchored bulk vertex by
+\[
+ L_v=\{x\in L:x\cdot b=p_b(v)\oplus\mathbf 1_{v\in W_b}\quad\text{for all }b\in L\}.
+\]
+Anchored bulk vertices instead have their fixed singleton label set. Discard if any list is empty. Every true feasible labeling is included by one of these guesses. Every retained choice of one label from each list, along with the fixed labels, realizes the guessed division into rare and large types, as each large type keeps its anchors and no other vertex can have a rare type.
+
+\subsection*{The bulk graph is determined}
+For two distinct bulk vertices \(u,v\), take any \(x,x'\in L_u\) and \(y,y'\in L_v\). All four labels are large. Labels in each one list have identical dot-products with every large type (trivial for singleton anchors). Consequently
+\[
+ x\cdot y=x'\cdot y=x'\cdot y',
+\]
+where symmetry of the dot-product is used for the second equality. Thus the adjacency of \(u,v\) in the resulting graph does not depend on which permitted labels are chosen. Compute a fixed bulk graph \(Q\) using arbitrary representatives of the lists. The graph \(J\) on rare vertices is also fixed. Each bulk vertex still has a finite list of admissible neighborhoods in the rare set, determined by its possible labels and \eqref{dot}. These choices are independent across different bulk vertices. Distinct labels in a bulk list may have the same bulk profile yet differ on rare labels; we retain all their possible neighborhoods and representative labels rather than identifying them incorrectly. The remaining task is the following graph completion problem.
+
+\section{An exact sparse-interface completion lemma}
+\begin{lemma}\label{interface}
+Suppose a vertex set is partitioned into bulk \(B\) and rare \(R\) with \(|R|=s\). The graph \(Q\) on \(B\) and the graph \(J\) on \(R\) are fixed. For every bulk vertex \(v\) we are given a nonempty finite list \(\mathcal P_v\subseteq 2^R\) of its allowed neighborhoods in \(R\), independently selectable. Deciding whether some completion is \(d\)-degenerate, and finding such a completion, takes time \(f(d,s)n^{O(ds+1)}\) times a polynomial in the explicit list size.
+\end{lemma}
+\begin{proof}
+Guess the order \(r_1,\ldots,r_s\) of the rare vertices in some legal degeneracy deletion order. Let \(b_j\) be the fixed number of neighbors of \(r_j\) in \(J\) among the later rare vertices. If \(b_j>d\), reject this order. For each \(j\) guess an \emph{upper set} \(A_j\subseteq B\) of size at most \(d-b_j\), intended to contain all bulk neighbors of \(r_j\) still present when \(r_j\) is deleted. No condition requires a named vertex actually to survive to that point, nor to be adjacent. If a legal completion and deletion order exist then such guesses exist, by taking the actual remaining bulk-neighbor sets. This requires \(s!\) orders and \(\prod_j\sum_{a=0}^{d-b_j}\binom{|B|}{a}\) upper-set choices. These are bounded by \(f(d,s)n^{O(ds)}\); when \(d=0\), all upper sets are empty.
+
+For each guess, start with all bulk vertices alive and their full lists. At stage \(j\), the rare vertices \(r_1,\ldots,r_{j-1}\) are deleted, and the alive bulk lists have been restricted by the earlier steps: each still-alive vertex \(v\notin A_i\) must avoid \(r_i\) in its pattern, for all \(i<j\). A formerly deleted bulk vertex already chose a pattern, and need not meet later restrictions. Perform the following operations.
+\begin{enumerate}
+\item Greedily delete any alive bulk vertex \(v\) for which there is a currently allowed pattern \(P\in\mathcal P_v\) satisfying
+\[
+  \deg_{Q[B_{\mathrm{alive}}]}(v)+|P\cap\{r_j,\ldots,r_s\}|\leq d.
+\]
+Record that pattern, and remove \(v\) from the alive set. Continue until no such vertex exists.
+\item Delete \(r_j\) and impose nonadjacency to \(r_j\) on every still-alive bulk vertex not in \(A_j\), filtering its list. If a list becomes empty, reject the guess. For vertices in \(A_j\) no new restriction is imposed.
+\end{enumerate}
+After the last rare vertex is deleted, run the same greedy bulk deletion with no remaining rare neighbors. Accept if all bulk vertices can be removed, with a recorded pattern for each.
+
+\emph{Soundness.} Fill each bulk-to-rare neighborhood from the pattern recorded when the bulk vertex was removed. Each bulk deletion has degree at most \(d\) by its degree test, since the bulk graph is fixed and the remaining rare neighbors are exactly those used in that pattern. For each rare deletion \(r_j\), any earlier removed bulk vertex was absent at that deletion. Every bulk vertex still alive then is either in \(A_j\) or has a final pattern avoiding \(r_j\), because the restriction was imposed at that step and maintained until its deletion. Thus the degree of \(r_j\) at deletion is at most \(b_j+|A_j|\leq d\). The constructed deletion order therefore certifies a \(d\)-degenerate completion.
+
+\emph{Completeness.} Suppose an actual completion and legal deletion order \(\mathcal O\) exist. Guess its rare order and, for each rare vertex \(r_j\), take \(A_j\) as the actual bulk-neighbor set still present just before its deletion in \(\mathcal O\). We show inductively that before stage \(j\) the greedy process has already removed every bulk vertex deleted before \(r_{j-1}\) in \(\mathcal O\), and each alive vertex's actual completion pattern remains allowed. Both claims are trivial initially. If a vertex of the actual order occurring before \(r_j\) remains when the greedy bulk deletions at stage \(j\) stop, consider the earliest such vertex in \(\mathcal O\). Every original predecessor is absent from the greedy residual set (for rare predecessors by the common rare order, for bulk predecessors by the induction and the earliest choice). Thus the greedy alive bulk set is a subset of the bulk set at this vertex's actual deletion. Its actual pattern remains allowed by the inductive invariant, and its neighbors in the current rare set are the same as at its actual deletion. Its greedy degree test therefore passes using its actual pattern, contradicting termination of the greedy step. So all bulk predecessors of \(r_j\) in \(\mathcal O\) have been removed. All surviving bulk vertices occur after \(r_j\) in \(\mathcal O\). Their actual patterns either avoid \(r_j\) or place the vertex in the actual \(A_j\), so filtering cannot make a list empty and the invariant continues. At the final stage all rare vertices have gone; the same earliest-surviving argument shows that the greedy process deletes the remaining bulk vertices.
+
+Greedy choices of patterns for removed vertices cannot harm this argument: they only describe edges to rare vertices, and have no effect on the fixed graph among other live bulk vertices. For earlier rare deletions the applicable restrictions were enforced, and for later rare deletions the removed vertices are absent. The comparison with \(\mathcal O\) serves only to witness availability of patterns of vertices still alive. It does not require the greedy-recorded patterns to equal the actual ones.
+
+A guess takes polynomial time in the graph and explicit lists by straightforward scans and filtering. Together with the enumerated orders and upper sets this proves the claimed bound and reconstruction.
+\end{proof}
+
+\section{Completing the repeated-flip algorithm}
+Apply Lemma~\ref{interface} to the fixed bulk graph, fixed rare graph and neighborhood lists of Section 3, keeping a representative allowed label for each permitted pattern. Successful completion determines one label for each bulk vertex, in addition to all fixed labels, hence yields the \(r\) flip sets by their coordinates in \eqref{dot}. The majority analysis ensures that any feasible labeling appears under some guess, and the interface lemma then succeeds. Conversely a success gives legal labels with an explicit degeneracy order of the resulting graph.
+
+The number of guesses for the rare/large type classification is at most \(2^T\). Exact rare vertex sets, disjoint anchor sets, and the error sets cost \(f(d,r)n^{O(DT)}\) altogether. Constructing the fixed graphs and lists takes \(f(d,r)n^{O(1)}\) time, with at most \(T\) possible labels for each bulk vertex. The rare set has size \(s<tT=O(DT)\); its interface lemma costs \(f(d,r)n^{O(ds+1)}\), giving overall \(f(d,r)n^{O((d+1)^2 2^r)}\). This estimate includes \(d=0\) using \(D=1\) for anchors but the actual deletion threshold zero. The case \(r=0\) is direct degeneration testing, or the same representation with the unique zero-length label. Trivial graphs on at most one vertex may be handled by inspection. For exactly \(r\) nonempty flips, discard any guess unless for every coordinate there is a known nonempty type with that bit equal to one. Indeed nonempty rare type sets are known and every large type has its fixed anchors, so the check is both necessary and sufficient for the corresponding flip set to be nonempty. This finishes Theorem~\ref{multi}.
+
+\section{Finite toggle templates and combinations of graph operations}
+The dot-product structure used in Theorem~\ref{multi} is not essential. Only a symmetric finite table of toggle bits is needed. Partition flips (also called \(P\)-flips) with arbitrary pair toggles are a pre-existing representation \cite{pflips}; our contribution is the sparse-target recognition algorithm with unary type lists.
+\begin{theorem}\label{template}
+Let \(P\) be a symmetric binary \(q\times q\) matrix and let every vertex \(v\) of an input graph have an allowed type list \(L_v\subseteq[q]\). One can decide and find a choice \(x_v\in L_v\) such that the graph defined for distinct vertices by
+\[
+ H_{uv}=G_{uv}\oplus P[x_u,x_v]
+\]
+is \(d\)-degenerate in time \(f(d,q)n^{O((d+1)^2q)}\) times a polynomial in the explicit input size. Diagonal entries of \(P\) affect pairs of distinct vertices of the same type, not loops. Empty lists are handled by immediate rejection if the vertex exists.
+\end{theorem}
+\begin{proof}
+Use the same guesses and elimination lemma as in Theorem~\ref{multi}, with \(q\) in place of \(T\). Guess the set of large types \(A\subseteq[q]\), all occurrences and exact labels of rare types, and \(t=4\max(1,d)\) disjoint anchors \(X_i\) for every large type \(i\). Require each fixed label to belong to its vertex's input list. For an unanchored bulk vertex, use the majority prediction for \(P[x_v,i]\) from original adjacency to \(X_i\). Each wrong prediction gives at least \(2\max(1,d)\) edges to \(X_i\) in a feasible output, so the same density argument bounds the correction set by \(t\). Guess each correction set and restrict each vertex's input list to large types having the corrected matrix profile on all large types; anchors remain fixed. Empty lists reject.
+
+If \(a,a'\) are allowed labels of one bulk vertex and \(b,b'\) those of another, then profile equality and symmetry give
+\[
+ P[a,b]=P[a',b]=P[b,a']=P[b',a']=P[a',b'].
+\]
+The bulk-bulk graph is thus fixed exactly as before; rare labels are fixed, and the only uncertain edges are the independent allowed neighborhoods of each bulk vertex in the rare set. Apply Lemma~\ref{interface} unchanged. Recover a representative allowed type from every chosen pattern. A true feasible labeling provides the guesses and a successful interface completion; conversely a returned labeling respects its lists and realizes the found graph. The count of guesses and the rare-set bound \(s<tq\) give the claimed time. This proof retains all equal-profile labels when they differ on rare neighbors; it requires no nondegeneracy assumption on the template.
+\end{proof}
+
+\begin{corollary}\label{switch}
+For fixed \(d,k\), deciding whether a graph becomes \(d\)-degenerate by a given word of \(k\) subgraph complementations, Seidel switches and local complementations, with sets or pivots to be chosen, takes time \(f(d,k)n^{O((d+1)^2 2^k)}\). The algorithm returns a realizing sequence. The same bound up to parameter factors holds if any word of length at most \(k\) is allowed.
+\end{corollary}
+\begin{proof}
+The definitions of subgraph complementation, Seidel switching and local complementation are the standard ones in \cite[Section 1]{fomin}. A subgraph complementation toggles pairs both in its chosen set; a Seidel switch toggles pairs with exactly one endpoint in its set; a local complementation at vertex \(c\) toggles pairs inside the current open neighborhood of \(c\). Use a membership-history type \(x\in\{0,1\}^k\) for every vertex. For the \(j\)-th operation let
+\[
+ F_j(a,b)=\begin{cases}a\land b&\text{subgraph or local complementation},\\
+ a\oplus b&\text{Seidel switch}.
+ \end{cases}
+\]
+The final toggle template is the symmetric matrix
+\[
+ P[x,y]=\bigoplus_{j=1}^{k}F_j(x_j,y_j),\qquad q=2^k.
+\]
+For words with no local complementation, all type lists are initially unrestricted and this immediately applies Theorem~\ref{template}. Here the sets of arbitrary operations are simply the corresponding bit classes.
+
+For a word containing local complementation, guess the pivot vertices \(c_j\) at the local steps, and the entire type of each distinct pivot. Repeated occurrences of the same vertex must have the same full type. This takes at most \(n^k q^k\) choices. For each vertex \(v\), construct its allowed-type list by testing every type \(x\in\{0,1\}^k\) against the following conditions at each local step \(j\) with pivot \(c_j\). If \(v=c_j\), require \(x_j=0\), since open neighborhoods do not include their pivot. Otherwise require
+\begin{equation}\label{pivot}
+ x_j=G_{v,c_j}\oplus\bigoplus_{i<j}F_i(x_i,(x_{c_j})_i).
+\end{equation}
+Enforce also the fixed guessed type at each pivot. Since each pivot type is known under the guess, \eqref{pivot} is a restriction only on the candidate label of \(v\), hence a unary list condition. Apply Theorem~\ref{template} to these lists and the final toggle matrix.
+
+For soundness, reconstruct each arbitrary-set operation from its bit class and each local operation from its guessed pivot. Induction on the operation index shows the current adjacency between any two distinct vertices equals its original adjacency XOR the pair-toggle bits for the steps already performed. This is immediate for subgraph complementations and Seidel switches. At a local step, the unary constraints \eqref{pivot} and the zero pivot bit ensure that its membership history bit exactly indicates membership in the current open neighborhood of the pivot. The actual local toggle therefore also has the prescribed AND form. The induction proves that the reconstructed sequence produces the final graph of the template, which the algorithm certified to be \(d\)-degenerate. Conversely any actual sequence supplies its pivots and consistent full labels and so provides one of the guesses. No adjacency-consistency relaxation is used.
+
+The extra \(n^kq^k\) guesses are absorbed into \(f(d,k)n^{O((d+1)^2 2^k)}\). Enumerating the allowed words of length at most \(k\) has at most a parameter-dependent factor. Empty graphs with a prescribed pivot operation are handled separately, since no pivot exists; otherwise the same construction applies. Preassigned pivot sequences or vertexwise membership restrictions can simply reduce the guesses or lists.
+\end{proof}
+
+The operations above allow identity choices in the usual conventions: an empty or singleton subgraph flip, an empty or full Seidel side, or a local complementation at a pivot of degree at most one. If nonempty sets are required for arbitrary-set operations, discard guesses lacking a nonempty type with the required bit one. If a nontrivial Seidel cut is required, also require a nonempty type with bit zero. If at least two vertices must participate in a subgraph flip or local neighborhood, require that the total size of types with that bit one is at least two. These checks are determined by the exact sizes of rare classes and the guaranteed anchor sizes of large classes (any such large type is already of size at least four). Hence even the exact-word variants with these restrictions are covered, with no change in the bound. An at-most-length variant can instead enumerate shorter words directly.
+
+\section*{Scope and verification}
+The first theorem accelerates the original anchor enumeration; enumerating feasible candidates already permits optimization, so the contribution is the sharper exponent and the uniform edge-density argument rather than a first optimization interpretation. The repeated-flip and finite-template theorems answer the source's repeated and combined-operation questions for the specific target class of graphs of degeneracy at most \(d\), not for arbitrary recognizable classes or exact degeneracy equal to \(d\). In particular the \(d=0\) target for repeated subgraph complementations was already addressed by different minimum-rank methods in \cite{rank}. No FPT, ETH-tightness, or multi-flip minimum-weight claim is made. The independent-choice interface lemma is stated separately for reuse.
+
+This manuscript was developed with AI assistance. The accompanying dependency-free Python diagnostic compares the interface algorithm to direct exhaustive neighborhood assignment on 800 deterministic small instances, including both feasible and infeasible cases. It is not a proof of the full transformation. The diagnostic also verifies 600 exact random mixed-operation pivot histories against explicit sequential toggles. The mathematical proof is independent of these diagnostics. Prior screening is provisional; no complete Lean formalization or external peer review is claimed.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{fomin} F. V. Fomin, P. A. Golovach, T. J. F. Str\o mme and D. M. Thilikos, Subgraph Complementation, \emph{Algorithmica} 82 (2020), 1859--1880. \href{https://doi.org/10.1007/s00453-020-00677-8}{DOI:10.1007/s00453-020-00677-8}.
+\bibitem{antony} D. Antony, J. Garchar, S. Pal, R. B. Sandeep, S. Sen and R. Subashini, On Subgraph Complementation to \(H\)-free Graphs, \emph{Algorithmica} 84 (2022), 2842--2870. arXiv:\href{https://arxiv.org/abs/2103.02936}{2103.02936}.
+\bibitem{rank} C. Buchanan, C. Purcell and P. Rombach, Subgraph complementation and minimum rank, \emph{Electronic Journal of Combinatorics} 29(1) (2022), P1.38. \href{https://doi.org/10.37236/10383}{DOI:10.37236/10383}.
+\bibitem{pflips} Separability Properties of Monadically Dependent Graph Classes, \emph{ICALP 2025}, LIPIcs 334, Article 147. \href{https://doi.org/10.4230/LIPIcs.ICALP.2025.147}{DOI:10.4230/LIPIcs.ICALP.2025.147}.
+\end{thebibliography}
+\end{document}
