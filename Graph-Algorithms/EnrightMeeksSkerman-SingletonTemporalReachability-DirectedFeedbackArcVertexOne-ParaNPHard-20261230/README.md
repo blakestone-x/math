@@ -12,3 +12,6 @@ This answers the directed structural parameter question raised immediately after
 
 
 [Lean: actual padded graph and necessity direction](Lean/Necessity/README.md).
+
+
+[Lean: complete finite reduction and exact optimum](Lean/Complete/README.md) (both directions, 67 checked declarations).

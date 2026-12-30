@@ -325,4 +325,6 @@
 | Convex geometry | [Sharp near-full ball deficit order](Geometry/Lay-UnitBallSurfaceVolumeDeficit-SharpNearFullQuadraticOrder-20261230/README.md): in three dimensions maximum surface area is 4π−Δ−Θ(Δ²), with explicit lower and constructive upper deficit constants. |
 | Additive number theory | [Reciprocal-log S-integer Sárközy density](Number-Theory/Pandey-SIntegerFurstenbergSarkozy-ReciprocalLogDensity-NestedModulusFourierKernel-20261230/README.md): improves the source log-log density bound to O(1/log N) at identical hypotheses, by nested progression Fourier averaging and a uniform geometric oscillatory tail. |
 
+| Formal mathematics | [Complete finite temporal reachability reduction and exact optimum](Graph-Algorithms/EnrightMeeksSkerman-SingletonTemporalReachability-DirectedFeedbackArcVertexOne-ParaNPHard-20261230/Lean/Complete/README.md): actual literal graph, consecutive timing order, both reduction directions, all-walk reachability, and exact K/K+1 optimum; combined 67 checked Lean declarations. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
