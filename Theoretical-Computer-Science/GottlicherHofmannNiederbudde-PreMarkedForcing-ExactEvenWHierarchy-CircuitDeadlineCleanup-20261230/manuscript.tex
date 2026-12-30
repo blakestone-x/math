@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\W}{\mathsf{W}}
+\title{The Exact Even-Level Classification of\texorpdfstring{\\}{ } Bounded-Round Pre-Marked Forcing}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+G\"ottlicher, Hofmann and Niederbudde leave a gap between $\W[2(\ell-2)]$-hardness and membership in $\W[2\ell]$ for bounded-round pre-marked $k$-forcing, with the number of additional marks as parameter. We close this gap: for each fixed $k\ge1$ and $\ell\ge2$, this problem is $\W[2\ell-2]$-complete. Hardness holds even on bipartite graphs with an independent pre-marked set. The upper bound saves the initialization layer in the monotone circuit simulation and uses the even-level classification of monotone normalized satisfiability. The lower bound uses pre-marked conjunction gates and private deadline paths to realize exactly one circuit pair per propagation round.
+\end{abstract}
+
+\section{Model and result}
+For a finite simple graph $G$, a pre-marked set $P\subseteq V(G)$, and a selected set $S$ of at most $d$ vertices, set $M_0=P\cup S$ and
+\[
+ M_{t+1}=M_t\cup\bigcup_{w\in M_t:\,|N(w)\setminus M_t|\le k}N(w).
+\]
+We ask whether $M_{\ell-1}=V(G)$; the initialization counts as round one in the convention of G\"ottlicher, Hofmann and Niederbudde \cite{forcing}. The parameter is $d$, and $k,\ell$ are fixed. Their Theorem 11 (Theorem 17 in the arXiv version) leaves the stated gap for $\ell\ge3$.
+\begin{theorem}
+For every fixed $k\ge1$ and $\ell\ge2$, Pre-Marked $\ell$-round $k$-Forcing is $\W[2\ell-2]$-complete. The lower bound holds for bipartite graphs in which $P$ is independent. For $\ell=1$ the problem is decidable in polynomial time.
+\end{theorem}
+The final statement follows from $|V(G)\setminus P|\le d$. We prove the other statements below. This is a fixed-round classification; unrestricted propagation has a different complexity, as established in \cite{forcing}.
+
+\section{Membership}
+Assign a Boolean variable $x_v$ to each initially unmarked vertex. Put $F_0(v)=1$ for $v\in P$, and $F_0(v)=x_v$ otherwise. Recursively define
+\begin{align*}
+F_{t+1}(v)={}&F_t(v)\
+ &\lor\bigvee_{w\in N(v)}\ 
+ \bigvee_{\substack{T\subseteq N(w)\setminus\{v\}\\
+ |T|=\min(k-1,|N(w)|-1)}}
+ \left(F_t(w)\land
+ \bigwedge_{u\in N(w)\setminus(\{v\}\cup T)}F_t(u)\right).
+\end{align*}
+For a fixed assignment, $F_t(v)$ is true precisely when $v\in M_t$. If $v$ is not already marked, a marked neighbor $w$ forces it exactly when at most $k-1$ other neighbors of $w$ are unmarked. These other neighbors can be extended to a set $T$ of the displayed size. Conversely a true conjunction certifies this condition.
+
+The resulting formula $\bigwedge_v F_{\ell-1}(v)$ is monotone and has $2\ell-1$ alternating gate layers, counting its output AND gate; use a singleton AND for each carry-over term and unfold the shared subexpressions into a formula. For fixed $k,\ell$, the unfolded size is polynomial, bounded by $(n+2)^{O(k\ell)}$. Simplify constants and handle a constant output directly. The formula can be normalized by merging adjacent identical gate types and inserting singleton gates if desired. Minimum weight at most $d$ is equivalent to exact weight $d$ after allowing dummy variables, since the formula is monotone. We may first cap $d$ by $n$; unused variables or dummy inputs can be retained without changing satisfiability.
+
+By the classical classification of weighted monotone normalized satisfiability, an odd depth $r\ge3$ gives membership in $\W[r-1]$ (see Kanj and Xia \cite{kanj}, abstract and Section 2.2 for their convention counting the output AND in the depth). With $r=2\ell-1$ this yields the desired membership. The difference from the general initialization circuit in \cite{forcing} is that $F_0(v)$ is a literal or a constant, not an unbounded OR.
+
+\section{Hardness}
+Put $L=\ell-1$. Reduce weighted monotone $2L$-normalized satisfiability, which is $\W[2L]$-complete \cite{kanj}. The alternating formula has one output AND, $L$ OR layers (numbered from inputs upward), and conjunctions between successive OR layers. Each OR is a disjunction of terms which are conjunctions of previous-layer signals; for the first layer each term is merely an input variable. By using singleton gates and simplifying constants we may assume the layers are full and terms nonempty. Handle a constant formula directly. Terms have distinct inputs. The number of selected variables may be taken at most $d$ rather than exactly $d$, since a satisfying assignment can be extended to weight $d$ when $d$ does not exceed the number of variables. If $d$ exceeds this number or $d=0$, decide the source directly.
+
+\paragraph{Graph.}
+Create a shared, initially unmarked proxy for each variable. Create $d+1$ separate copies of the layered circuit. Except for the shared proxies, the copies are vertex-disjoint. In each copy, every OR gate is an initially unmarked \emph{signal} in its corresponding layer. For each term entering signal $v$, introduce a pre-marked gate vertex $g$ adjacent to $v$ and all inputs of the term; add $k-1$ private initially unmarked dummy neighbors of $g$. The inputs are proxies in layer one and previous-layer signals otherwise.
+
+To ensure that vertices not needed for the output are nevertheless marked at the deadline, attach a private path of length $L$ to each proxy, each dummy, and each signal in a layer $j<L$. The far endpoint of each such path is pre-marked; its internal vertices are initially unmarked. All vertices on a proxy's private path are global, outside the copies. The other paths belong to their respective copies. Top-layer signals have no such path. There are no further edges or pre-marks. The new budget is $d$.
+
+This graph is bipartite: before adding paths the gate vertices and every other vertex form its two parts, and attaching private paths preserves bipartiteness. Pre-marked gates are independent, and the far path endpoints are independent of them and one another. The size of the construction is polynomial for fixed $L,k$, and the parameter is preserved. The pre-marked conjunction gates and the use of copies draw on the circuit and copy gadgets in \cite{forcing}; the deadline paths supply the global coverage requirement without extra propagation rounds.
+
+\paragraph{Timing.}
+Call a copy clean if no additionally selected vertex belongs to it. In a clean copy, a private path cannot first mark its target before time $L$. Until the target itself is marked, the path can receive marks only along its length from the pre-marked endpoint. Conversely the marked endpoint can force along its entire path at one edge per step, since the next path edge is the sole potentially unmarked neighbor of a marked path vertex once its predecessor is marked. Thus all path vertices, including the target, are marked by time $L$ in any copy.
+
+Consider a gate $g$ in a clean copy. In any transition before or at the deadline, its first marking of a new neighbor must occur when its $k-1$ private dummy neighbors remain unmarked. Indeed, their only other source of marking is their cleanup path, which can first mark a target at time $L$. The forcing condition therefore permits at most one unmarked signal or proxy among the term inputs and the output signal. After such a firing, all gate neighbors are marked, so no later firing of the same gate can create a new mark. Consequently a gate first marking its output has all its inputs marked; a gate first marking an input must already have its output marked. Conversely a gate whose inputs are marked can force its output in the next step, if the output is not yet marked. These statements hold also for $k=1$, with no dummies.
+
+Let $B$ be the set of proxies actually selected at time zero. Within a clean copy all layer-$j$ signals remain unmarked at times $t<j$. Induct on $t$: during a transition $t\to t+1$, an initially unmarked signal of layer $j>t+1$ cannot be marked by an incoming gate, since that gate has a nonempty term of inputs in layer $j-1>t$; nor can an outgoing gate mark it, since the output of that outgoing gate belongs to layer $j+1>t$. A cleanup path cannot mark it before $L$, and there is no layer higher than $L$ at the deadline. No other edges offer a route to a signal.
+
+We now prove by induction on $j$ that a layer-$j$ signal is marked at time $j$ if and only if the OR gate evaluates true under $B$. By the previous bound it was unmarked at time $j-1$. At this transition no outgoing gate can force it, since the outgoing gate's output is still unmarked. No cleanup path can first mark it at time $j<L$, and the top layer has no path. Hence its incoming terms determine its earliest mark, precisely those whose inputs are all marked at time $j-1$. For $j=1$ these are the time-zero proxies. For $j>1$ their values agree with the preceding OR layer by induction. Importantly, global proxies may be affected later by marks from other copies; this is immaterial to the earliest-time statements, which inspect their marks only at time zero.
+
+\paragraph{Equivalence.}
+A satisfying assignment supplies at most $d$ selected proxies. Every copy is clean, so the top signals all mark by the deadline. Gates were pre-marked; all other vertices mark along their private paths by time $L$. This gives a feasible forcing set.
+
+Conversely, any feasible set of at most $d$ additional marks leaves a clean copy among the $d+1$ copies. Every top-layer signal of that copy must mark by time $L$, so each of its top OR gates evaluates true under the variables corresponding to the actual time-zero selected proxies. The output AND is therefore true. At most $d$ proxies were selected, proving satisfiability under the budget. The reduction is valid even if the selected set includes vertices inside other copies or private global cleanup paths. This completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{forcing} M. G\"ottlicher, L. Hofmann and C. Niederbudde, From FPT to W[P]: Classifying Zero Forcing, Power Domination and Their Variants. IPEC 2026, LIPIcs 398, 1:1--1:16. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.1}{DOI}; expanded numbered version \href{https://arxiv.org/abs/2609.29966}{arXiv:2609.29966}.
+\bibitem{kanj} I. Kanj and G. Xia, What makes normalized weighted satisfiability tractable, \href{https://arxiv.org/abs/1112.1040}{arXiv:1112.1040} (2011). See also On the parameterized complexity of monotone and antimonotone weighted circuit satisfiability, Information and Computation 257 (2017), 139--156, \href{https://doi.org/10.1016/j.ic.2017.11.002}{DOI}.
+\end{thebibliography}
+\end{document}
