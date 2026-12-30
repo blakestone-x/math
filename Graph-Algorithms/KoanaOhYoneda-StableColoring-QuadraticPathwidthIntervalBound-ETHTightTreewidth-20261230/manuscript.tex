@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\reach}{\operatorname{reach}}
+\newcommand{\pw}{\operatorname{pw}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\stable}{\chi_{\mathrm{stable}}}
+\title{Stable Coloring on Interval and Bounded-Pathwidth Graphs\\and an Optimal Treewidth Exponent}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Koana, Oh and Yoneda introduced stable coloring with vertex-specific color preferences and asked about additional graph classes, including interval graphs. We prove that every interval graph of clique number $\omega$ admits an acyclic orientation in which at most $16\omega^2$ vertices are reachable from any vertex. Their reachability theorem consequently bounds the stable chromatic number by $16\omega^2$. The result extends to all graphs of pathwidth $p$ with bound $16(p+1)^2$, as well as circular-arc graphs and graphs of bounded leafage. Separately, we improve their exact treewidth algorithm for minimum stable coloring from $2^{O(t^2)}$ to $2^{O(t\log(t+2))}$ times a polynomial, by storing total orders on bag vertices instead of reachability relations. This exponent is optimal under the Exponential Time Hypothesis, by the ordinary chromatic number special case.
+\end{abstract}
+
+A stable coloring in the model of Koana, Oh and Yoneda \cite{KOY} is a proper coloring $\phi:V(G)\to[k]$ with no directed cycle in its envy digraph: for every edge $uv$, include an arc $u\to v$ if vertex $u$ strictly prefers the color $\phi(v)$ to its own color $\phi(u)$. Preferences are strict total orders on the colors. A directed cycle is forbidden even if the corresponding exchange of colors would not preserve properness. The stable chromatic number $\stable(G)$ is the minimum $k$ sufficient for every preference profile.
+
+For an acyclic orientation $D$ of an undirected graph, let $R_D(v)$ be the set of vertices reachable in $D$ from $v$, including $v$ itself. Let $\reach(G)$ be the minimum of $\max_v |R_D(v)|$ over acyclic orientations. The source establishes $\stable(G)\le\reach(G)$ (Theorem 3.1), a bound of order $t\log(1+n/t)$ for treewidth $t$, and an exact minimum stable coloring algorithm of time $2^{O(t^2)}n^{O(1)}$. Its conclusion suggests the study of interval graphs. We give a quadratic bound in clique number for interval graphs and improve the treewidth algorithm to an ETH-tight dependence.
+
+\section{Interval and related graph classes}
+
+\begin{theorem}\label{interval}
+For every nonempty interval graph $G$ of clique number $\omega$,
+\[
+ \stable(G)\le\reach(G)\le\min\{|V(G)|,16\omega^2\}.
+\]
+The orientation and a stable coloring for any given preferences can be constructed in polynomial time from an interval representation.
+\end{theorem}
+
+\begin{proof}
+Use a finite family of nonempty closed intervals $I_v=[a_v,b_v]$, possibly with equal intervals for distinct vertices. At most $\omega$ intervals contain any one point. Give $v$ the containment rank $\rho(v)$, the maximum length of a strictly decreasing inclusion chain of intervals ending at $I_v$. Thus strict inclusion $I_v\subsetneq I_u$ implies $\rho(v)>\rho(u)$, equal intervals cause no strict inclusion, and $1\le \rho(v)\le\omega$ since each inclusion chain shares a point.
+
+Orient an edge between different ranks from greater to smaller rank. Within each rank there are no strict containments, so when intervals are ordered by nondecreasing left endpoint, their right endpoints are nondecreasing too; equal left endpoints imply identical intervals. Partition this ordered list greedily into clique blocks: take its first remaining interval $I$, then every remaining interval whose left endpoint is at most the right endpoint of $I$. All selected intervals contain the latter point. Continue with the next remaining interval.
+
+Only consecutive blocks can have edges between them. In fact the right endpoint of the last interval in block $i$ is at most the right endpoint of the first interval in block $i+1$, and the first interval of block $i+2$ starts strictly after the latter endpoint. Orient each edge between consecutive blocks from the even-indexed block toward the odd-indexed block. Within each block orient the edges acyclically by any total order. This gives an acyclic orientation $D$ of the graph: inter-rank edges decrease rank, and within one rank a directed path can change blocks at most once (even to odd), while each block is acyclic. In particular, the part of any directed path at a specified rank occupies at most two clique blocks.
+
+Fix a vertex $s$ and its inclusive reach set $R=R_D(s)$. For $1\le q\le\rho(s)$ let $U_q$ be the union of all intervals of vertices in $R$ of rank at least $q$. This is a nonempty closed interval. Indeed, any directed path to a vertex of rank at least $q$ stays at ranks at least $q$, and the union of the intervals on that path is connected and contains $I_s$. Set $U_{\rho(s)+1}=\varnothing$.
+
+We claim that, descending through the ranks $q$, we can cover $U_q$ by selected reached intervals of ranks at least $q$, retaining previous choices and adding at most eight intervals of rank $q$. Suppose we have covered $U_{q+1}$. If $U_q$ extends farther left, select a path from $s$ to a rank-$q$ vertex whose interval attains the leftmost endpoint of $U_q$; if it extends farther right, do the same for the rightmost endpoint. At the initial step with $U_{q+1}=\varnothing$, use both extreme paths. Each path has a contiguous rank-$q$ suffix, preceded, if at all, by vertices of higher rank whose intervals lie in $U_{q+1}$. Each suffix occupies at most two clique blocks. The suffix intervals in a block all share a point, so their union can be covered by at most two of them, attaining its extreme endpoints. Thus at most four selected intervals cover either entire suffix. The union of the selected intervals and the previous $U_{q+1}$ is connected: every suffix connects to its higher-rank predecessor, or in the initial step both paths contain $I_s$. It lies in $U_q$ and contains its two extreme endpoints, so equals $U_q$. If there is no extension, no selections are needed.
+
+Over all ranks at most $8\omega$ intervals are selected. For any vertex $v\in R$ of rank $q$, its interval intersects a selected interval $J$ of rank at least $q$, since the selections through rank $q$ cover $U_q$. Moreover $I_v$ cannot be strictly contained in $J$, as that would force its rank strictly greater than the rank of $J$. Two intersecting closed intervals where the first is not strictly contained in the second have the property that the first contains at least one endpoint of the second. This also holds for identical intervals and endpoint contacts. Therefore $I_v$ contains at least one endpoint of a selected interval $J$. Each endpoint is contained in at most $\omega$ intervals. Counting the two endpoints per selected interval gives
+\[
+ |R|\le 2\omega\cdot8\omega=16\omega^2.
+\]
+Since $s$ was arbitrary, this proves the reachability bound.
+
+For completeness, the reachability-to-stability construction of \cite[Theorem 3.1]{KOY} proceeds in reverse topological order of $D$. For each $v$ choose its most preferred color among $[K]$ not already used by another vertex reachable from $v$, where $K=\min(n,16\omega^2)$. The choice exists and is proper on each edge. If $v\to u$ is an oriented edge and $u$ envies $v$, then $v$'s color must have been excluded at $u$ by a vertex reachable from $u$. That vertex is also reachable from $v$, a contradiction to the choice for $v$. Thus all envy arcs follow $D$ and no directed cycle occurs. The containment ranks, orientations, reachability sets and this coloring are all computable in polynomial time.
+\end{proof}
+
+\begin{corollary}
+Every graph of pathwidth $p$ has stable chromatic number at most $\min(n,16(p+1)^2)$.
+\end{corollary}
+\begin{proof}
+Given a width-$p$ path decomposition, represent vertex $v$ by the interval of bag indices from its first occurrence to its last. These intervals give a supergraph $H$ of $G$ with clique number at most $p+1$: any common point of intervals can be replaced by an integer bag index contained in all of them, and every clique of intervals shares a point. Restrict the orientation of Theorem \ref{interval} to $G$, which only reduces reachability sets.
+\end{proof}
+This is an $n$-independent bound for every fixed pathwidth, unlike treewidth: the binomial-tree family in \cite[Corollary 3.12]{KOY} has stable chromatic number unbounded already at treewidth one.
+
+\begin{corollary}
+For a circular-arc graph of clique number $\omega$ the stable chromatic number is at most $\min(n,16\omega^2+\omega)$. For a graph represented by subtrees of a host tree with $\ell\ge2$ leaves, it is at most $\min(n,16\omega^2+\omega(\ell-2))$. These bounds are constructive given the representations.
+\end{corollary}
+\begin{proof}
+In the circular-arc case, delete all vertices whose arcs contain a chosen point of the circle. They form a clique of size at most $\omega$, and the rest is an interval graph on the cut-open circle. Orient the remaining graph by Theorem \ref{interval}, direct all edges between it and deleted vertices toward the deleted set, and orient that set acyclically. Reachability grows by at most its cardinality.
+
+In the subtree case remove every vertex whose representing subtree contains any branch vertex (degree at least three) of the host tree. There are at most $\ell-2$ branch vertices, each contained in a clique of at most $\omega$ subtrees. The remaining host components are paths, giving a disjoint union of interval graphs. Orient toward the removed vertices as before. A singleton host gives a clique, which is immediate.
+\end{proof}
+
+\section{Exact algorithms and a matching conditional lower bound}
+
+\begin{theorem}\label{dp}
+Given a width-$w$ tree decomposition, stable $k$-colorability can be decided and a coloring recovered in $k^{w+1}(w+1)!$ times a polynomial in input length. The minimum stable color count for a supplied preference profile can be computed in $2^{O(t\log(t+2))}$ times a polynomial in input length, where $t=\tw(G)$, even without a supplied decomposition. Under the Exponential Time Hypothesis no algorithm can achieve $2^{o(t\log t)}$ times a polynomial for the minimum or variable-$k$ decision problem, even with a decomposition supplied. The corresponding exponent in pathwidth is also tight.
+\end{theorem}
+
+\begin{proof}
+We use the standard nice tree decomposition with empty root and leaves, introduce-vertex, forget-vertex, introduce-edge (each edge introduced once with both endpoints present), and binary join nodes. Let $B_x$ be the bag of node $x$, $V_x$ the union of bags in its rooted subtree and $E_x$ the edges introduced there. In place of the source's reachability-relation state, store a color assignment $\alpha:B_x\to[k]$ and a total order $\pi$ of $B_x$.
+
+A table entry is true exactly when there is a coloring of $V_x$ extending $\alpha$, proper for edges in $E_x$, and a total order of $V_x$ extending $\pi$ in which all envy arcs induced by $E_x$ point forwards. These are the transitions:
+\begin{itemize}
+\item Empty leaf: the empty entry is true.
+\item Introduce vertex: extend the assignment and insert the new vertex at an arbitrary position of the bag order. The vertex was not in the child subtree, hence no edge incident to it has been introduced there, so its insertion in the corresponding gap of a full witness order is unrestricted.
+\item Introduce edge: require different endpoint colors and check that every induced envy arc (determined by endpoint preferences and colors) is forward in the bag order. The child full order already extends that order.
+\item Forget vertex: existentially project the child color assignments and orders onto the smaller bag. The full coloring and order in the subtree are unchanged.
+\item Join: require exactly the same assignment and total order true in both child tables. The child vertex sets intersect precisely in the bag. Their full witness orders agree on the relative order of bag vertices and can be merged by interleaving their private vertices within each gap before, between or after bag vertices, emitting each bag vertex once. This preserves both total orders on their respective vertex sets. Each edge already introduced belongs to one of the two child subtrees; there is no introduced edge between private vertices of different children. Thus the merged full order respects all envy arcs. Conversely any parent witness restricts to both child witnesses with the same bag order.
+\end{itemize}
+These arguments give both directions of each transition inductively. At the empty root all vertices and edges are processed, and a forward order of the full envy digraph is equivalent to its acyclicity. Predecessor records recover a coloring.
+
+There are at most $k^{w+1}(w+1)!$ states per node, and each transition is processed with polynomial overhead by matching identical states at joins, and enumerating or projecting states at the remaining nodes. Large $k\ge n$ is already feasible by \cite[Theorem 3.1]{KOY}, so $k$ and $w$ can be bounded by $n$ in the explicit computation.
+
+For minimization use the source's color cap \cite[Theorem 3.10]{KOY}: given a width-$w$ decomposition, some stable coloring exists with at most
+\[
+ q=\min\left\{n,(w+1)\left(\left\lceil\log_2\frac{n}{w+1}\right\rceil+1\right)\right\}
+\]
+colors. A width-$w\le2t+1$ decomposition is computable in $2^{O(t)}n^{O(1)}$ time by Korhonen \cite{Korhonen} (as used by the source); clip its width to the actual maximum bag size minus one. Try $k=1,\ldots,q$. For $r=w+1$ and $n\ge2$, $q\le r(2+\log_2 n)$ and $(2+\log_2 n)^r\le(3r)^r n$. For the latter inequality, put $x=\log_2n$ and use $2+x\le3r\max(1,x/r)$ and $y\le2^y$ for $y\ge1$. Thus $q^r r!\le n(3r^3)^r$. At most $n$ calls yield the stated $2^{O(t\log(t+2))}$ bound. Trivial edgeless cases are immediate.
+
+Finally, set every vertex's color preference to the same order $1\succ2\succ3\succ\cdots$. Every proper coloring is stable, as every envy arc strictly decreases color number. Thus ordinary Chromatic Number is a special case. Lokshtanov, Marx and Saurabh \cite[Theorem 6.1]{LMS} prove the ETH lower bound $2^{o(k\log k)}n^{O(1)}$ for Chromatic Number even with a supplied vertex cover of size $k$. Each such graph admits an explicit path decomposition of width at most $k$: use a bag consisting of the cover and a bag consisting of the cover plus each outside vertex, in any order. This yields the claimed lower bound by either treewidth or pathwidth, including supplied-decomposition inputs. The upper bound for pathwidth follows by $t\le p$. The same reduction applies to exact minimization and variable-$k$ decision.
+\end{proof}
+
+The structural conclusions do not determine the optimal dependence on clique number for interval graphs, or the general planar stable chromatic asymptotic. The treewidth exponent conclusion is for variable $k$ or minimization, not a claimed $t\log t$ lower bound at fixed $k$.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KOY} T. Koana, Y. Oh and H. Yoneda, Graph coloring with color preferences, \href{https://arxiv.org/abs/2609.00569}{arXiv:2609.00569v1}, 2026. Theorems 3.1, 3.10 and 4.3, Proposition 4.2, and Section 5.
+\bibitem{Korhonen} T. Korhonen, A single-exponential time 2-approximation algorithm for treewidth, \emph{FOCS 2021}, pp.~184--192. \href{https://arxiv.org/abs/2104.07463}{arXiv:2104.07463}.
+\bibitem{LMS} D. Lokshtanov, D. Marx and S. Saurabh, Slightly superexponential parameterized problems, \emph{SIAM J. Comput.} 47(3) (2018), 675--702. \href{https://doi.org/10.1137/16M1104834}{doi:10.1137/16M1104834}, \href{https://arxiv.org/abs/1902.08723}{arXiv:1902.08723}, Theorem 6.1.
+\end{thebibliography}
+\end{document}

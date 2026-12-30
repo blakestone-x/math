@@ -1,0 +1,5 @@
+# Mathematical verification and scope
+
+Two independent mathematical reconstructions passed the 8,251-byte frozen proof derives the exact area law and sharp product-norm coefficients without reflexivity. Checked Ekeland perturbation minimizer and exact sum-rule qualifications, ball normal pairing, convex radial value function and integration, absolute-norm quarter area, endpoint subgradients of explicit extremizers, and global uniform-proximity examples. Sharpness extends directly to every nonzero Banach space by a norm-one functional pullback.
+
+Classical Brøndsted–Rockafellar rectangular approximation, Ekeland's principle, graph convergence work of Attouch–Beer and Penot, and the prior negative fixed-basepoint answer MO184900 are credited. Focused historical/current graph-gap constant and sharp BR queries, and exact own/WRS source/topic searches found no matching sharp area law. The Penot/Attouch targeted sources concern convergence. The exact sharp graph constants and area law are the scope of this paper.

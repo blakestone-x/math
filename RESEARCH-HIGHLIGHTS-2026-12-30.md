@@ -358,4 +358,8 @@
 | Additive number theory | [Multivariate intersective scalar polynomial differences](Number-Theory/PandeySaha-MultivariateIntersectiveScalarPolynomials-AllNumberFields-SIntegerGrids-SmoothMultiplicityStrata-20261230/README.md): all number fields and arbitrary finite prime-ideal localizations, with inverse-log-power and physical-range power savings respectively. |
 | Algebra | [Prime monomial shuffle-operad growth gap](Algebra/LiQiXuZhangZhangZhao-PrimeMonomialShuffleOperads-FullMonomialClass-GKGap-20261230/README.md): arbitrary finite arities, no Gelfand–Kirillov dimension strictly between one and two in the prime/just-infinite monomial classes. Nonmonomial case remains open. |
 
+| Convex analysis | [Sharp Brøndsted–Rockafellar area law](Analysis/BrondstedRockafellar-SharpAreaLaw-SubgradientGraphDistance-AllAbsoluteProductNorms-20261230/README.md): exact universal Fenchel-gap to graph-distance coefficient in every Banach space for every absolute product norm; sharp global Hausdorff stability. |
+| Probability | [Analytic inverse-MGF rigidity and arithmetic exclusion](Probability/LaraBenitez-GaussianAbsoluteSum-AnalyticInverseMGFConstraint-ArithmeticExclusion-20261230/README.md): necessary analytic inverse relation and arithmetic obstructions to Gaussian absolute-sum matching, with exact hypotheses. |
+| Graph algorithms | [Stable coloring, pathwidth and treewidth](Graph-Algorithms/KoanaOhYoneda-StableColoring-QuadraticPathwidthIntervalBound-ETHTightTreewidth-20261230/README.md): quadratic n-independent bound in pathwidth and interval clique number; ETH-tight single total-order bag DP. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
