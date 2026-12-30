@@ -321,7 +321,11 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 - [First-difference graph-tree ball property](Geometry/VanDelft-BallProperty-FirstDifferenceGraphTrees-ExactPhaseDegreeEnvelopeAndSecondOrder-20261230/README.md) — exact first-order seed/capacity classification, sharp maximum-degree envelope, and universal pair-ball determination for these graph-tree spaces. Not a claim for every compact metric space or centered outer measures.
 
+- [Growing-power random partition phase diagram](Probability/GireeshBal-UniformPartitions-GrowingPowerSums-GaussianStablePhase-20261230/README.md) — normal-to-stable transition at r/log b=1/2, exact critical centering/scaling at 1/2 and 1, joint distinct Gaussian indices and shared extreme process. Source-adjacent, not a named conjecture; classical iid/Fristedt antecedents credited.
+
 ## Recent dated release ledger
+
+- **30 December, 07:07 UTC:** growing-power partition sums exact Gaussian/stable phase, critical windows and joint distinct-index limits. Internally audited source-adjacent theorem.
 
 - **30 December, 07:04 UTC:** first-difference graph tree ball property exact phase classification, sharp reciprocal-degree envelope, and universal second order via pseudoinverse trace. Three independently audited proof components.
 
