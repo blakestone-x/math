@@ -2,6 +2,8 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Number theory | [Absolutely normal Egyptian targets at optimal irrationality exponent two](Number-Theory/KovacTang-EgyptianUnderapproximations-AbsolutelyNormalOptimalExponentTwo-20261230/README.md): compact, full-dimensional sets of absolutely normal transcendentals with uniquely optimal greedy Egyptian underapproximations at every order. |
+| Algebra | [Dimension-six index-four nilpotent algebras](Algebra/Shchastnyi-MaximalCommutativeNilpotentMatrixAlgebras-IndexFourDimensionSix-20261230/README.md): full arbitrary-field tensor-orbit conjugacy classification, completing the remaining n=6 scope of the index n−2 program. |
 | Probability | [Branching-process sampling thresholds](Probability/BrunoHermangeTrevezas-BranchingSampling-ArbitraryFiniteMean-UniformDurationAndLogTailThreshold-20261230/README.md): exact worst-duration risk for arbitrary finite mean, universal uniform error O(1/K), and a stretched-exponential logarithmic-tail threshold. |
 | Number theory | [Full Hausdorff dimension of greedy Egyptian underapproximations](Number-Theory/KovacTang-EgyptianUnderapproximations-FullHausdorffDimension-20261230/README.md): full dimension for unique greedy optimality at every order, and local full dimension of eventual greediness in every interval, even on non-Liouville transcendental targets. |
 | Algebra | [Complete long-index nilpotent algebra classification](Algebra/Shchastnyi-MaximalCommutativeNilpotentMatrixAlgebras-IndexNMinusTwo-AllFields-20261230/README.md): arbitrary-field conjugacy classification for maximal commutative nilpotent matrix algebras of index n−2, n≥7. |

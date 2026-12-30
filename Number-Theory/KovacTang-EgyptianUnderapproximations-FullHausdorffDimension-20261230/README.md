@@ -5,3 +5,5 @@ The always uniquely greedy Egyptian set has full Hausdorff dimension, including 
 Kovač's 2025 Lebesgue measure-zero theorem, Kovač–Tang's rational eventual-greediness theorem and their Liouville example, and Nathanson's source question are prior. This is a dimension classification compatible with the already resolved Erdős #206 almost-everywhere question, not a new claim of its resolution. No algebraic irrational target is claimed.
 
 [Manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Supporting records](VERIFICATION.md)
+
+[Stronger companion: absolute normality and optimal irrationality exponent two](../KovacTang-EgyptianUnderapproximations-AbsolutelyNormalOptimalExponentTwo-20261230/README.md).
