@@ -1,0 +1,7 @@
+# Verification and source record
+
+- [Dajani arXiv:2610.38031v1](https://arxiv.org/pdf/2610.38031v1), latest 30 December 2026. Theorem1.1 and Prop3.11 exact supercritical n=2/3 structure prior; Lemma3.7 exact all-dimensional outer sphere mass, negative derivative and fixed excess gap prior; §6 p28 exact small smooth perturbation separation question. Value continuity (Meckes/source finite-net estimate) prior.
+- Main four components passed two independent analytical audits: positive-definite energy cross estimate and point-mass potential, smooth bump Fourier r^−1 norm, retained masses and support exclusions, weak uniform small-ball bound and truncated gradient continuity even if perturbed measures atomic, exact one-sided negative derivative and boundary conclusion. No full boundary equality/connectedness claim.
+- Independently dual-checked stronger exact energy modulus 2(1−e^−h) with singleton equality for every h, and all-dimensional large-radius extension by normalized sphere cap polynomial lower bound vs exponential center potential. Inner group away from entire perturbed boundary requires explicit collar/smooth deformation; arbitrary compact perturbations can have every point on the boundary.
+- Rolling Oct 1–Dec 30, 2026 and older primary and proof registry searches, current canonical and recursive archive checked before release. No matching explicit support-gap perturbation theorem located in inspected sources; this is not priority certification. No numerical premise or formal Lean proof.
+
