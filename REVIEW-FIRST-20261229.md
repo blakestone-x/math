@@ -235,7 +235,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 - **[Splitting dimension finite-tree core in Lean](Fractal-Geometry/Orponen-SplittingDimension-ExactJointRange-CompleteMonotoneProductProfiles-20261230/lean/README.md).** 31 declarations and 62 matching standard-or-fewer axiom reports; adaptive leaf selection, mass, maximum split count, mixed-depth fractional cover, grouped digits. Continuum dimension and classification remain prose.
 
+
+- **[Solvable generalized torsion undecidability with polynomial conjugacy](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/README.md).** Fixed two-generated torsion-free residually finite derived-length-three group with deterministic polynomial-time word, conjugacy and power decision, but c.e.-complete generalized torsion. Factorial delayed periods, exact linear system and CRT proof, reproducible diagnostics. Classical Hall and Arzhantseva–Lafont–Minasyan credited; no ordinary finite presentation or short conjugator claim.
+- **[Splitting dimension ranges over [0,1] in one quasisymmetry class](Fractal-Geometry/Orponen-SplittingDimension-FullRangeOneQuasisymmetryClass-20261230/README.md).** Explicit compact Cantor sets all quasisymmetrically equivalent with every splitting value, classical H/P/box=s/2, A=1/2, lower Assouad=0. Source snowflake and uniform-perfectness invariance not contradicted. Independent mathematical audits, no external priority assertion.
+
 ## Recent dated release ledger
+
+- **30 December, 05:53 UTC:** [Factorial generalized torsion versus polynomial conjugacy](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/README.md), [splitting dimension under quasisymmetry](Fractal-Geometry/Orponen-SplittingDimension-FullRangeOneQuasisymmetryClass-20261230/README.md).
 
 - **30 December, 05:50 UTC:** [Pisot exact conjecture classification](Number-Theory/AkiyamaHichri-PisotPowerBase-FixedOrderPeriodClassification-20261230/README.md), [complete splitting dimension profiles](Fractal-Geometry/Orponen-SplittingDimension-ExactJointRange-CompleteMonotoneProductProfiles-20261230/README.md), [finite tree Lean](Fractal-Geometry/Orponen-SplittingDimension-ExactJointRange-CompleteMonotoneProductProfiles-20261230/lean/README.md).
 

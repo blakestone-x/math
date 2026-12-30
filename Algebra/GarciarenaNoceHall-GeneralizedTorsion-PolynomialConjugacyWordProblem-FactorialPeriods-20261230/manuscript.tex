@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\GT}{\operatorname{GT}}
+\title{Undecidable generalized torsion with polynomial-time conjugacy in a torsion-free two-generator solvable group}
+\author{Independent research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a fixed two-generator torsion-free residually finite group of derived length exactly three whose ordinary word, conjugacy and power problems are decidable in deterministic polynomial time, but whose generalized torsion problem is computably enumerable complete. The group uses a factorial-period modification of Hall's shifted free class-two construction. Low-modulus quotient tests depend on only bounded computations despite the undecidable orbital periods; a maximum-distance support bound handles integer conjugacy equations in the base. We give the exact generalized torsion subgroup and show that generalized orders have no computable upper bound. In contrast, the analogous power-of-two period construction has undecidable conjugacy. No finite ordinary presentation or polynomial-length conjugator certificate is asserted.
+\end{abstract}
+
+\section{Introduction and statement}
+An element $g$ of a group $G$ is a generalized torsion element if a nonempty finite product of conjugates of $g$ equals the identity. We include the identity in this definition; it can be excluded without affecting any negative decidability result below. The generalized order of such an element is the least positive number of factors in a generalized torsion relation. Recent work of Garciarena and Noce \cite{GN} gives structural results under appropriate hypotheses on the normal closure. Dong's Group Problem algorithm \cite{Dong}, together with the elementary diagonal-product reduction described below, gives decidability of generalized torsion in finitely generated metabelian groups supplied by finite metabelian presentations.
+
+We prove a contrasting obstruction at derived length three, even with efficient ordinary conjugacy.
+
+\begin{theorem}
+\label{main}
+There exists a fixed group $G=\langle a,t\rangle$ with the following properties.
+\begin{enumerate}
+\item $G$ is torsion-free, of derived length exactly three, recursively presented, and residually finite.
+\item The word, conjugacy-decision and ordinary power problems in the fixed generating set $\{a,t\}$ are solvable in deterministic polynomial time.
+\item The generalized torsion problem is computably enumerable complete. This remains true when the identity is excluded.
+\item There is no total computable upper bound, as a function of word length, on the generalized order of generalized torsion elements of $G$.
+\end{enumerate}
+\end{theorem}
+
+The underlying two-generator construction by shifting countably many class-two nilpotent generators is due to Philip Hall \cite[p. 435]{Hall}. The closely related argument of Arzhantseva, Lafont and Minasyan \cite[Proposition 3.2, pp. 7--8 of the preprint]{ALM} uses a central quotient of Hall's group to obtain nonrecursive ordinary torsion with decidable word problem. Here we instead identify distinct commutator symbols along selected shift orbits, keeping the resulting central group free abelian. This distinguishes ordinary torsion from generalized torsion and allows both torsion-freeness and effective finite quotients. Here the factorial period choice also yields polynomial-time conjugacy, unlike the power-of-two period construction.
+
+\section{Orbital periods and the explicit group}
+Fix a standard effective binary coding of deterministic Turing machines on blank input, for which simulation of a specified finite number of steps has polynomial overhead in that number and the code length. Let $K\subseteq\mathbb N_{>0}$ be the halting set in this coding, treating invalid descriptions as nonhalting. For each $k\in K$ let $T_k\geq0$ be its actual halting time. Define
+\[
+m_k=
+\begin{cases}
+(k+T_k+2)!,& k\in K,\\
+\infty,&k\notin K.
+\end{cases}
+\]
+Thus every finite period is a factorial at least six. The finite periods form a divisibility chain; this is essential to the conjugacy algorithm.
+
+Let $C_k$ be a free abelian group with basis $c_{i,k}$ indexed by $i\in\mathbb Z$ if $m_k=\infty$, and by $i\in\mathbb Z/m_k\mathbb Z$ otherwise. In the finite case, an integer index always denotes its residue class. Put
+\[
+A=\bigoplus_{i\in\mathbb Z}\mathbb Z e_i,
+\qquad C=\bigoplus_{k\geq1} C_k.
+\]
+For finite-support vectors $v,w\in A$, define the bilinear map
+\[
+ B(v,w)=\sum_{i<j}v_i w_j c_{i,j-i}\in C.
+\]
+Make $N=A\times C$ a group by
+\begin{equation}
+\label{mult}
+(v,z)(w,z')=(v+w,z+z'+B(v,w)).
+\end{equation}
+Bilinearity gives associativity, and the inverse is $(-v,-z+B(v,v))$. The subgroup $\{0\}\times C$ is central. With the convention $[x,y]=xyx^{-1}y^{-1}$,
+\[
+[(v,z),(w,z')]=(0,B(v,w)-B(w,v)).
+\]
+In particular, for $a_i=(e_i,0)$,
+$[a_i,a_j]=(0,c_{i,j-i})$ when $i<j$. These elements generate $C$, so $N'=C$, and the $a_i$ generate $N$. There are no additional hidden central relations in this explicit model. The group $N$ is torsion-free: a finite-order element has zero image in the torsion-free quotient $A$, and hence belongs to the torsion-free central subgroup $C$.
+
+Let $\sigma$ shift each index $i$ by $+1$ in $A$ and in every $C_k$. The shift preserves the index order and differences, so $B(\sigma v,\sigma w)=\sigma B(v,w)$. It is an automorphism of $N$. Define
+\[
+ G=N\rtimes_\sigma\langle t\rangle,
+ \qquad t a_i t^{-1}=a_{i+1}.
+\]
+Here $\langle t\rangle\cong\mathbb Z$. All $a_i=t^i a_0 t^{-i}$, so $G$ is generated by $a=a_0$ and $t$. A finite-order element of $G$ must project trivially to $\langle t\rangle$, and then lies in $N$, which is torsion-free. Since $N$ is nilpotent of class two and $G/N$ abelian, the derived length is at most three.
+
+For exactness, take $k\geq2$ and set $u=[a_0,t]=a_0a_1^{-1}$ and $w=[a_k,t]=a_ka_{k+1}^{-1}$. These lie in $G'$, and their commutator has central coordinate
+\[
+c_{0,k}-c_{0,k+1}-c_{1,k-1}+c_{1,k}.
+\]
+Its component at distance $k+1$ is $-c_{0,k+1}\ne0$, so $G''\ne1$. Thus the derived length is exactly three.
+
+For an explicit recursive two-generator presentation write $a_i=t^iat^{-i}$. Impose all
+$[[a_i,a_j],a_l]=1$ for $i,j,l\in\mathbb Z$, and for each machine that halts, impose
+\[
+[a_i,a_{i+k}]=[a_{i+m_k},a_{i+m_k+k}]\quad(i\in\mathbb Z).
+\]
+This list is recursively enumerable by dovetailing the machine simulations. The orbit-generator subgroup in the presented group is normal and class-two nilpotent, since the basic commutators are central in it. Class-two collection writes every word in ordered generator powers and central basic commutators. The displayed identifications give precisely the basis of $C$ defined above, while the model \eqref{mult} shows that no further identifications hold. Adjoining the shift and eliminating $a_i$ for $i\ne0$ gives the required presentation. In particular, this is an ordinary \emph{recursive} presentation, not a claimed finite one.
+
+\section{Polynomial-time word problem}
+Scan a word of length $\ell$ over $a^{\pm1},t^{\pm1}$, writing it as an $N$-word followed by a power of $t$. While scanning, maintain the accumulated shift exponent $s$: a letter $a^{\pm1}$ contributes $a_s^{\pm1}$ to the $N$ factor, and a letter $t^{\pm1}$ changes $s$ by $\pm1$. All encountered indices are in $[-\ell,\ell]$.
+
+Collect the $N$ factor using \eqref{mult}, initially leaving the central symbols with integer indices unquotiented. The result has finitely many $A$ coordinates and $O(\ell^2)$ central coordinate pairs $(i,k)$, with $k\leq2\ell$ and coefficients of magnitude $O(\ell^2)$. These calculations take polynomial bit complexity. If the final shift exponent or the $A$ vector is nonzero, the group element is nonidentity.
+
+Otherwise, for each distance $k$ present in the central word, let $\Delta_k$ be the difference between the largest and smallest indices $i$ in its support. A singleton support has $\Delta_k=0$. Simulate machine $k$ for $\Delta_k$ steps, checking also for a halt at time zero. If it halts by then, its period $m_k=(k+T_k+2)!$ has $O(\ell\log(\ell+1))$ binary digits and we reduce all indices at this distance modulo $m_k$. Equality in $C_k$ is precisely vanishing of all reduced coefficient sums. If it has not halted by then, either its period is infinite or its eventual finite period is greater than $\Delta_k$. In either event no two distinct indices of the finite support can be identified. Thus in this second case it suffices to check that all unreduced coefficients are zero.
+
+There are at most $2\ell$ distances, each simulation uses at most $2\ell$ steps and a code of length $O(\log\ell)$, and the additional modular arithmetic and collection are polynomial. This gives a deterministic polynomial-time decision without learning the full halting set.
+
+\section{Exact generalized torsion and its undecidability}
+Any generalized torsion element has zero projection to the infinite cyclic quotient. Thus it belongs to $N$. Quotient further by $C$, so that the group is $A\rtimes\mathbb Z$, with $A\cong\mathbb Z[X^{\pm1}]$ and shift multiplication by $X$. Conjugating any element of the base $A$ produces a monomial translate. If an element of $N$ has nonzero image $v\in A$, a nonempty positive sum of such translates would give $f(X)v=0$ for a nonzero Laurent polynomial $f$ with nonnegative integer coefficients. This is impossible in the integral domain. Consequently
+\[
+\GT(G)\subseteq C.
+\]
+
+For an element $c\in C$, conjugation by $N$ is trivial, and conjugation by $t$ shifts all indices. On any infinite-period component, a nonzero Laurent polynomial cannot be annihilated by a nonempty positive sum of monomial translates. For each finite-period component let $\epsilon_k:C_k\to\mathbb Z$ sum its coordinates. This augmentation is shift-invariant, so it must vanish on that component of a generalized torsion element. Conversely, suppose all infinite-period components of $c$ vanish and all finite-period components have zero augmentation. Take any common positive multiple $M$ of the finitely many periods present in its support (take $M=1$ for zero support). Then
+\[
+\sum_{j=0}^{M-1}\sigma^j c=0:
+\]
+each coefficient in each finite component contributes $M/m_k$ times to every residue, whose sum is zero. This is a nonempty positive conjugate relation. In particular we obtain the exact formula
+\begin{equation}
+\label{GT}
+\GT(G)=\bigoplus_{k:m_k<\infty}\ker\epsilon_k \subseteq C
+\end{equation}
+with the identity included. This is a subgroup.
+
+Now for each $k\geq1$ define the explicit word
+\[
+g_k=[a_0,a_k][a_1,a_{k+1}]^{-1}=c_{0,k}-c_{1,k}
+\]
+in additive central coordinates. Expressing the $a_i$ by conjugation of $a$ makes this a computable word of length $O(k)$ over the two fixed generators. It is nonidentity, because finite periods are at least six and the infinite orbit also distinguishes its two indices. It always has infinite ordinary order. Formula \eqref{GT} gives
+\[
+g_k\in\GT(G)\quad\Longleftrightarrow\quad m_k<\infty
+\quad\Longleftrightarrow\quad k\in K.
+\]
+Since the word problem of $G$ is decidable, the generalized torsion problem is computably enumerable by enumerating nonempty conjugate lists and testing their products. The reduction from the halting set proves computable enumerability completeness.
+
+In fact, when $m_k<\infty$, the generalized order of $g_k$ is exactly $m_k$. A positive product of conjugates corresponds to a nonnegative multiplicity vector $f$ on $\mathbb Z/m_k\mathbb Z$. Its product equals the identity exactly when the successive differences of $f$ vanish: the coefficient vector of $(1-X)f$ is zero. Hence $f$ is constant on the cycle. A nonempty product has positive constant multiplicity and length a positive multiple of $m_k$. Taking one translate at each residue realizes length $m_k$.
+
+If some total computable function of word length bounded all generalized orders of generalized torsion elements in $G$, then, given $k$, compute the bound for the word $g_k$ and simulate machine $k$ for that many steps. Any later halt would give $m_k$ exceeding the bound since $m_k=(k+T_k+2)!>T_k$. This would decide the halting set. Hence there is no such computable bound. This concerns the number of conjugates, not their individual lengths.
+
+\section{Residual finiteness}
+For factorials $L=n!\geq6$ and powers of two $q\geq2$, use the finite class-two model on cyclically indexed generators $u_i$, $i\in\mathbb Z/L\mathbb Z$. Its generator-coordinate group is $(\mathbb Z/q\mathbb Z)^L$, and its central basic-commutator-coordinate group is $(\mathbb Z/q\mathbb Z)^{\binom L2}$. Multiplication is the bilinear rule \eqref{mult} with the ordered indices $0,\ldots,L-1$ and an independent central symbol for each pair. This group has order a power of two; each generator and each basic commutator has order $q$.
+
+Permuting the generators induces an automorphism, although it need not preserve the particular bilinear normal form. Indeed the presentation with all triple commutators trivial, generator $q$-th powers trivial, and basic commutator $q$-th powers trivial gives exactly the model by central collection and independent coordinates. These relations are permutation-invariant. In particular cyclic rotation of the $u_i$ acts with order dividing $L$.
+
+For every $k'\in\{1,\ldots,L-1\}$ whose finite period satisfies $m_{k'}<L$, impose all the central relations
+\begin{equation}
+\label{qrel}
+ [u_i,u_{i+k'}]=[u_{i+m_{k'}},u_{i+m_{k'}+k'}]
+ \quad(i\bmod L).
+\end{equation}
+This is a finite, computable list: if $L=n!$, simulate $k'$ for at most $n$ steps (including time zero), and include the relations precisely when a detected finite period is smaller than $L$. Indeed $m_{k'}<L$ requires $k'+T_{k'}+2<n$, so no larger index or later halt can produce a smaller period. The relations are cyclic-rotation invariant, so the resulting finite group $N_{L,q}$ inherits the rotation automorphism. Set
+\[
+G_{L,q}=N_{L,q}\rtimes(\mathbb Z/L\mathbb Z),
+\]
+with this action. It is a finite group.
+
+There is a surjective homomorphism $G\to G_{L,q}$ sending $a_i$ to $u_{i\bmod L}$ and $t$ to the cyclic generator. If $k'\geq L$, every finite $m_{k'}$ is divisible by $L$ since the factorial argument is at least $k'+2$. If $1\leq k'<L$, a finite $m_{k'}$ is either divisible by $L$ or is included in \eqref{qrel}. Thus every central period relation of $G$ holds in this quotient, as do the class-two and shift relations.
+
+We check that the quotients separate elements. For any fixed positive circular distance $k<L/2$, the $L$ oriented symbols
+\[
+z_{i,k}=[u_i,u_{i+k}]\qquad(i\bmod L)
+\]
+give, up to changing signs in the ordered basis, a basis of a free $(\mathbb Z/q\mathbb Z)^L$ summand of the original central-coordinate group. Their unordered pairs are distinct, and different such distances give disjoint summands. The distance $L-k$ describes the same summand with opposite orientations,
+$z_{i,L-k}=-z_{i+L-k,k}$ in additive coordinates. Distance $L/2$ has a separate summand, irrelevant to all smaller distances. Any relations affecting the summand for $k$ come only from distances $k$ and $L-k$. For fixed $k$ and sufficiently large $L=n!$, we have $L-k+2\geq n$, so every finite $m_{L-k}$ is divisible by $L$. Thus it adds no relation. The remaining distance-$k$ relations just identify $z_{i,k}$ with $z_{i+m_k,k}$ if $m_k<L$ is finite. The quotient of this summand is free over $\mathbb Z/q\mathbb Z$ on indices modulo $\gcd(L,m_k)$ if finite, or modulo $L$ if infinite. In particular no new integer torsion relations or sign identifications occur within this summand.
+
+If a nonidentity element of $G$ has nonzero $t$ exponent, take $L$ exceeding its absolute value. If it has zero exponent but nonzero $A$ vector, take $L$ greater than the support span and $q$ exceeding a nonzero coefficient in absolute value; the central relations do not affect the $A$ vector.
+
+Finally, suppose the element is a nonzero element of $C$. Choose a nonzero distance component $k$. Take $L$ a factorial exceeding twice the largest distance in the whole finite support, large enough for the preceding complement-distance argument, and satisfying the following additional condition. If $m_k$ is finite take $L\geq m_k$, so that $\gcd(L,m_k)=m_k$; if infinite take $L$ greater than the span of the support indices of that component. Then distinct indices of the selected component in its original basis remain distinct in the quotient. Other distances in the element have distinct smaller-than-$L/2$ circular distances, so cannot cancel this component. Choose $q$ exceeding the absolute value of a nonzero selected coefficient. It remains nonzero in the quotient. Thus the family separates all nonidentity elements. The family is effective even though this existence argument for a sufficiently large $L$ may depend on unknown finite periods: one can enumerate all $L,q$ and compute the quotients. This proves the residual finiteness assertion of Theorem~\ref{main}; the finite quotient orders need not be powers of two.
+
+\section{Exact conjugacy equations}
+Represent an element as $(v,z,s)$ with $v\in A$, $z\in C$ and $s\in\mathbb Z$. The multiplication is
+\[
+(v,z,s)(w,y,t)=(v+\sigma^sw,z+\sigma^sy+B(v,\sigma^sw),s+t).
+\]
+Given words $g=(v,z,s)$, $h=(w,y,t)$ of total length $\ell$, collect their coordinates as in Section~3 with raw integer central indices. All indices are in $[-\ell,\ell]$, distances are at most $2\ell$, and coefficients have magnitude $O(\ell^2)$. Conjugacy requires $t=s$. A conjugator $(u,c,r)$ satisfying $(u,c,r)g=h(u,c,r)$ exists precisely when
+\begin{align}
+(1-\sigma^s)u&=w-\sigma^rv,\label{ceqa}\\
+(1-\sigma^s)c&=y-\sigma^rz+B(w,\sigma^su)-B(u,\sigma^rv).
+\label{ceqc}
+\end{align}
+We decide these equations, without asserting a polynomial-length conjugating word.
+
+\subsection{Nonzero shift exponent}
+Suppose $s\ne0$. Multiplying any conjugator on the right by $g^j$ preserves the conjugating equation and changes its shift exponent by $js$. Thus it suffices to try the $|s|$ integers $0\leq r<|s|$.
+
+In $A=\mathbb Z[X^{\pm1}]$, equation \eqref{ceqa} has at most one solution because this ring is an integral domain. For positive $s$ put $b=w-X^rv$. The equation is $u_i-u_{i-s}=b_i$. Summing within each residue class modulo $s$ is necessary for finite-support solvability: each sum must be zero. Conversely if these sums vanish, the unique solution consists of cumulative sums $u_i=\sum_{j\ge0}b_{i-js}$; these are finitely supported and lie between the extreme indices of $b$. For negative $s$, multiply the equation by $-X^{|s|}$ to reduce to positive $|s|$. The support span and coefficient bit lengths are polynomial in $\ell$ in either case. If the right side is zero, take $u=0$.
+
+Compute the right side of \eqref{ceqc} explicitly using raw central indices. On a central distance component $C_k$ we have
+\[
+C_k/(1-\sigma^s)C_k\cong
+\begin{cases}
+\mathbb Z^{\gcd(m_k,|s|)},&m_k<\infty,\\
+\mathbb Z^{|s|},&m_k=\infty.
+\end{cases}
+\]
+The quotient coordinates are sums over the residues of the displayed modulus: the relations identify indices differing by $s$, and impose no other relations. The modulus is computable exactly. Simulate machine $k$ for $|s|$ steps, checking time zero as well. If it halts, compute its factorial and the gcd. Otherwise a future finite period is divisible by $|s|$, and the infinite case gives the same modulus $|s|$. Thus the right side of \eqref{ceqc} is in $(1-\sigma^s)C$ exactly when every quotient coordinate sum vanishes. This equivalence follows directly from the quotient presentation, or by telescoping differences within each orbit; zero-sum finite-support vectors on infinite orbits also telescope. There are only polynomially many components and indices, of magnitude $O(\ell)$, and all computed factorials have polynomial bit lengths. We accept if any tested $r$ satisfies both equations.
+
+\subsection{Zero shift exponent and noncentral base vector}
+Suppose $s=0$, $v\ne0$. Equation \eqref{ceqa} is $w=\sigma^rv$. Reject if $w=0$; otherwise the only possible $r$ is the difference between the least support indices of $w$ and $v$, and we test equality. Then \eqref{ceqc} becomes
+\begin{equation}
+ B(u,w)-B(w,u)=y-\sigma^rz=:d_0.
+\label{wedge}
+\end{equation}
+The central conjugator coordinate is free.
+
+Let $D$ be the largest distance in the raw representative of $d_0$ (zero if empty), and write $p=\min\operatorname{supp}w$, $q_0=\max\operatorname{supp}w$. Cancellation in the central quotient could lower the largest actual distance, so the raw $D$ is a safe upper bound.
+
+\begin{lemma}
+Any finite-support solution $u$ of \eqref{wedge} has support contained in $[p-D,q_0+D]$.
+\end{lemma}
+\begin{proof}
+The assertion is immediate if $u=0$. Otherwise write $p_u,q_u$ for its extreme indices. If the asserted interval fails, then
+\[
+k=\max(q_u-p,q_0-p_u)>D,\qquad k>q_0-p.
+\]
+The maximum absolute separation of a $u$-support index and a $w$-support index is $k$. Only the two opposite extreme pairs $(q_u,p)$ and $(p_u,q_0)$ can have this separation. Any one attaining it uses a $u$ endpoint strictly outside $[p,q_0]$, so its wedge coefficient is a nonzero product, because $w$ vanishes at that endpoint. If both pairs attain $k$, their increasing-order starting indices $p$ and $p_u$ are distinct: equality together with the two equal gaps would force $q_u=q_0$ and contradict the outside endpoint. Also $|p-p_u|\leq k$, since both intervals' opposite extremes at that separation bound the difference of their starts. No other cross pair has distance $k$.
+
+In $C_k$ distinct such starts cannot coincide, because each finite $m_k=(k+T_k+2)!>k$, and in the infinite case no periodic identifications exist. The distance-$k$ component of the left side is nonzero. The right side has no such component since $k>D$, contradiction.
+\end{proof}
+
+Consequently we restrict the unknown coefficients $u_i$ to an interval of length $O(\ell)$. The wedge is a finite integer linear system in these coefficients. Include every central symbol that could occur in a contribution $u_iw_j$ or in $d_0$. The possible starts and distances are $O(\ell)$, and the number of contributions is polynomial. For each distance let $\Delta$ be the span of all prospective starts including those of $d_0$. Simulate its machine for $\Delta$ steps. If it halts, reduce starts modulo the computed factorial. Otherwise the eventual period, if finite, exceeds $\Delta$, and no distinct starts in this set can coincide. Equating coefficients in this exact finite quotient produces an integer linear system of polynomial dimensions and bit lengths. Integer solvability can be decided in polynomial time by Smith/Hermite normal forms with transformation multipliers \cite{KB}. Conversely every solution lifts to a conjugator, taking $c=0$. This completes this case.
+
+\subsection{Central elements}
+Suppose now $s=0$ and $v=0$. Reject if $w\ne0$. Conjugacy is exactly the existence of a shift $r\in\mathbb Z$ with $\sigma^r z=y$. This is a simultaneous shift problem for finitely many central components whose periods need not be computable.
+
+Classify the period of each occurring distance as small if finite and at most $4\ell$, and large otherwise (including infinity). This distinction is computable by simulation through $4\ell$ steps: a later halt cannot produce a period at most $4\ell$. For small periods collect coefficients modulo the known modulus; for large periods no distinct raw indices collide. Discard components with both vectors zero; if exactly one vector is zero, reject.
+
+For a nonzero small component, try all residues $r$ modulo $m_k$. Reject if none matches. The successful residues are a coset of the cyclic stabilizer of the first vector. If $r_0$ is one successful residue, let $d$ be the gcd of $m_k$ and all differences from $r_0$ of the successful residues. The exact condition is $r\equiv r_0\pmod d$.
+
+For a nonzero large component, choose a nonzero index $i$ of $z$. Every successful shift must align it with some nonzero index $j$ of $y$ having the same coefficient, because neither vector has internal collisions and translation is invertible. In the finite case the shift is congruent to $r_0=j-i$ modulo $m_k$; in the infinite case it equals $r_0$. The candidate $r_0$ satisfies $|r_0|\leq2\ell$. All translated raw indices and raw target indices differ by at most $4\ell$, so for this candidate comparison modulo any large finite period is precisely comparison as finite sequences on $\mathbb Z$. Try all candidate differences. At most one succeeds because a nonzero finite sequence has no nonzero translation stabilizer on $\mathbb Z$. Reject if none succeeds. The exact, possibly unknown-period constraint is now either $r=r_0$ or $r\equiv r_0\pmod{m_k}$.
+
+If at least one nonzero large component remains, all their bounded representatives $r_0$ must agree. Indeed finite factorial periods form a divisibility chain, so any two large finite moduli have gcd exceeding $4\ell$; two candidate representatives differ by at most $4\ell$. Infinite periods impose exact equality. Thus a solution forces one common value $r_*$. Conversely $r_*$ satisfies all large constraints. Each small constraint modulus divides its factorial period, which in turn divides every large finite period. Therefore every solution to the large constraints has exactly the same small residues as $r_*$. We merely test $r_*$ against all small constraints.
+
+If no nonzero large component remains, solve the explicitly known small congruences by the generalized Chinese remainder theorem, with empty constraints vacuously feasible. Intermediate lcm values have $O(\ell\log(\ell+1))$ bits, since there are only $O(\ell)$ moduli each at most $4\ell$. All support comparisons, bounded simulations and arithmetic take polynomial time. This proves the conjugacy-decision assertion of Theorem~\ref{main}.
+
+\section{Ordinary powers and a contrasting period choice}
+The ordinary power problem asks whether $x^j=y$ for some integer $j$. If $x=1$, test $y=1$. If the shift exponent of $x$ is nonzero, the quotient onto $\mathbb Z$ determines the only possible exponent, with absolute value at most the input length. Test integrality and the resulting expanded word. If the shift is zero and the $A$ vector is nonzero, the image of $y$ must also have zero shift, and a nonzero coefficient of the $A$ vector similarly determines the only possible integer $j$, again bounded by the input length. Finally if $x$ is nonzero central, $y$ must be central. Compare exact central coordinates using bounded simulations on their combined support spans, as in the word algorithm. A nonzero coordinate of $x$ determines the only possible ratio $j$, now of magnitude at most $O(\ell^2)$ by the coefficient bounds. Testing this expanded word remains polynomial. Positive exponents are decided by imposing $j>0$.
+
+The same construction with periods $m_k=2^{k+T_k+1}$ when finite instead has undecidable conjugacy, despite the same polynomial-time word problem and c.e.-complete generalized torsion result. For that variant consider $t^3$ and $g_kt^3$, where $g_k=c_{0,k}-c_{1,k}$. Equation \eqref{ceqa} forces $u=0$, and \eqref{ceqc} is $(1-\sigma^3)c=g_k$, independent of $r$. In the finite case the quotient has modulus $\gcd(m_k,3)=1$, where $g_k$ vanishes. In the infinite case the two indices are distinct modulo $3$ and $g_k$ does not vanish. Thus the two words are conjugate exactly when machine $k$ halts. The conjugacy problem of the power-of-two group is c.e.-complete by enumeration and its decidable word problem. The factorial choice changes precisely this low-modulus behavior while leaving orbital generalized torsion undecidable. This also explains why residual finiteness, rather than residual finiteness by $2$-groups, is the asserted scope of the factorial construction.
+
+\section{Contrast with metabelian groups and scope}
+For any finitely generated group $H$ and element $g$, take the semigroup of $H\times H$ generated by the diagonal of a finite symmetric generating set and $(g,1)$. Moving all diagonal factors right shows that its elements are exactly $(ph,h)$, where $p$ is a product of zero or more conjugates of $g$. The semigroup is a group precisely when it contains $(g^{-1},1)$, equivalently when $g$ is generalized torsion. Since the direct square of a finitely generated metabelian group admits an effective finite metabelian presentation, this is a direct consequence of Dong's Group Problem theorem \cite{Dong}. It gives the relevant positive fixed-group contrast at derived length two. Bodart and Dong \cite{BD} prove broader semigroup decidability results via rational automata; those are important adjacent algorithms, not a first contribution of the present paper.
+
+We do not assert a finite ordinary presentation for our example, or undecidability uniformly in any particular finitely presented solvable subclass. The group is a fixed two-generator recursively presented group; its ordinary torsion problem is trivial because it is torsion-free with decidable word problem. The exact formula \eqref{GT} concerns generalized torsion. The primary mathematical contribution is the delayed factorial-period identification and its efficient conjugacy algorithm, not the classical Hall group or ordinary torsion construction. Independent mathematical audits and a finite diagnostic accompany the proof. This work uses AI-assisted mathematical research and checking; outside expert review remains welcome.
+
+\begin{thebibliography}{9}
+\bibitem{KB} R. Kannan and A. Bachem. Polynomial algorithms for computing the Smith and Hermite normal forms of an integer matrix.
+\emph{SIAM J. Comput.} 8 (1979), 499--507.
+\href{https://doi.org/10.1137/0208040}{doi:10.1137/0208040}.
+\bibitem{Hall} P. Hall. Finiteness conditions for soluble groups.
+\emph{Proc. London Math. Soc.} (3) 4 (1954), 419--436.
+\href{https://doi.org/10.1112/plms/s3-4.1.419}{doi:10.1112/plms/s3-4.1.419}.
+\bibitem{ALM} G. Arzhantseva, J.-F. Lafont, and A. Minasyan.
+Isomorphism versus commensurability for a class of finitely presented groups.
+\emph{J. Group Theory} 17 (2014), 361--378.
+\href{https://arxiv.org/abs/1109.2225}{arXiv:1109.2225}.
+\bibitem{GN} M. E. Garciarena and M. Noce.
+Generalized torsion in amenable groups.
+\href{https://arxiv.org/abs/2612.45372}{arXiv:2612.45372v1}, 2026.
+\bibitem{Dong} R. Dong. Semigroup algorithmic problems in metabelian groups.
+\href{https://arxiv.org/abs/2304.12893}{arXiv:2304.12893v1}.
+STOC 2024; SIAM J. Comput., 2026.
+\bibitem{BD} C. Bodart and R. Dong.
+The Identity Problem in virtually solvable matrix groups over algebraic numbers.
+\href{https://arxiv.org/abs/2404.02264}{arXiv:2404.02264v2}; LICS 2025.
+\end{thebibliography}
+\end{document}
