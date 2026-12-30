@@ -1,0 +1,11 @@
+import Global
+
+#print axioms PinwheelSuffixGlobal.integer_states_legal
+#print axioms PinwheelSuffixGlobal.repeated_state_int
+#print axioms PinwheelSuffixGlobal.global_restrict
+#print axioms PinwheelSuffixGlobal.global_iff_unbounded
+#print axioms PinwheelSuffixGlobal.no_global_double_exponential
+#print axioms PinwheelSuffixGlobal.global_set_equiv
+#print axioms PinwheelSuffixGlobal.window_finite_word
+#print axioms PinwheelSuffixGlobal.no_full_cover_window_bound
+#print axioms PinwheelSuffixGlobal.no_full_cover_actual

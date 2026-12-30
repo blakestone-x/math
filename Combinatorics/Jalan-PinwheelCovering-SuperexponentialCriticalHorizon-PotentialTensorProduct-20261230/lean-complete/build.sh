@@ -24,7 +24,7 @@ MATHLIB_LIB="$MATHLIB_ROOT/.lake/build/lib/lean"
 }
 
 # A fresh, unique directory. No stale project .olean can substitute for a source.
-BUILD="$(mktemp -d "${TMPDIR:-/tmp}/pinwheel-complete-build.XXXXXXXX")"
+BUILD="$(mktemp -d "${TMPDIR:-/tmp}/pinwheel-complete-two-sided-build.XXXXXXXX")"
 mkdir -p "$BUILD/logs"
 git -C "$MATHLIB_ROOT" diff --quiet HEAD -- || {
   echo "Tracked Mathlib sources are modified." >&2
@@ -50,8 +50,8 @@ PY
 LEAN_PATH="$BUILD:$MATHLIB_LIB${DEPS_PATHS:+:$DEPS_PATHS}"
 export LEAN_PATH
 
-modules=(Seed Tensor Bridge)
-checkers=(SeedCheck TensorCheck BridgeCheck)
+modules=(Seed Tensor Bridge Suffix Global)
+checkers=(SeedCheck TensorCheck BridgeCheck SuffixCheck GlobalCheck)
 
 cd "$ROOT"
 for mod in "${modules[@]}"; do
@@ -71,9 +71,9 @@ from pathlib import Path
 import re, sys
 
 logdir = Path(sys.argv[1])
-modules = ["Seed", "Tensor", "Bridge"]
-checks = ["SeedCheck", "TensorCheck", "BridgeCheck"]
-counts = [36, 70, 29]
+modules = ["Seed", "Tensor", "Bridge", "Suffix", "Global"]
+checks = ["SeedCheck", "TensorCheck", "BridgeCheck", "SuffixCheck", "GlobalCheck"]
+counts = [36, 70, 29, 44, 9]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 
 def check(name, expected):
@@ -106,8 +106,8 @@ for mod, imp, count in zip(modules, checks, counts):
         raise SystemExit(f"{mod}/{imp}: source and importer reports differ")
     print(f"{mod:14} {count:3} declarations; same {count:3} independent import reports")
 
-assert sum(counts) == 135
-print("PASS: 135 declarations, 270 matching standard-or-fewer axiom reports.")
+assert sum(counts) == 188
+print("PASS: 188 declarations, 376 matching standard-or-fewer axiom reports.")
 PY
 
 printf 'Fresh build and logs: %s\n' "$BUILD"

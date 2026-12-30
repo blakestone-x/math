@@ -8,7 +8,7 @@
 
 Selected substantive results since the previous shortlist. All are internally audited, not externally peer reviewed. Priority is provisional.
 
-1. [Pinwheel covering](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/README.md): [unconditional superexponential lower in Lean](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md) gives log₂ f(k)≥k²/20−5/4; double-exponential upper 2^(7·2^k) prose. Exact base and finite horizons through six certified; exact growth remains open.
+1. [Pinwheel covering](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/README.md): [unconditional superexponential lower in Lean](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md) gives log₂ f(k)≥k²/20−5/4; the same-model upper N+1≤2^(6·2^k) is now also formally verified, including the perpetual-cover equivalence. Exact base and finite horizons through six certified; exact growth remains open.
 2. [Pisot power-base periods](Number-Theory/AkiyamaHichri-PisotPowerBase-FixedOrderPeriodClassification-20261230/README.md): exact classification of the literal conjecture and corrected moving-order version.
 3. [Matrix semigroup decision in positive characteristic](Algebra/BodartDong-PositiveCharacteristic-IdentityGroupProblem-ComputableFieldBoundary-20261230/README.md): full named F_p(X) portion, broad effective-basis extension and computable-field boundary.
 4. [Generalized torsion versus polynomial conjugacy](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/README.md): explicit solvable group separating problems, [28 Lean declarations](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/lean/README.md) verify arithmetic core only.
@@ -301,6 +301,8 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Uniform word-equation probability gaps in metabelian groups](Algebra/Yankovskiy-MetabelianGroups-UniformWordGap-AndSyndeticFailure-20261230/README.md) — arbitrary fixed word equations with constants, syndetic failure in all abstract metabelian groups, finite-index bound, and exact derived-length minimum when v2(n)=2 or v3(n)=2. General higher derived lengths open.
 
 ## Recent dated release ledger
+
+- **30 December, 06:49 UTC:** [Fully integrated two-sided Lean pinwheel bounds](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md), 188 declarations / 376 matching axiom reports, both actual schedule bounds and periodic cover bridge. Sharp growth open.
 
 - **30 December, 06:47 UTC:** matching orders of Schoenberg radii in all missing ℓq regimes and universal metabelian word-equation failure theorem. Internal mathematical audits; provisional priority.
 
