@@ -25,6 +25,11 @@
 
 - **[Norin Question 6.1: positive density in every fixed dimension](Topology/Norin-HighDimensionalBramble-Q61-AllFixedDimensions-SharpOrder-DenseConeCleaning-20261230/README.md).** Pure brambles have order Θ_d(N^(d+1)), explicit positive fraction of all top faces by dense-link cleaning and cochain contraction, plus deletion resilience. New higher-dimensional scope d≥4; earlier dimensions credited. Exact leading coefficient and normalized limit remain open. [Paper](Topology/Norin-HighDimensionalBramble-Q61-AllFixedDimensions-SharpOrder-DenseConeCleaning-20261230/manuscript.pdf), dual mathematical audits.
 
+### 19:52 CST — Singular joint prime-factor laws and universal rare-innovation dimensions
+
+- **[Prime covariance correction law: full-dimensional support, zero measure dimension](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/SingularJointLawsAndFullDimensionalSupport/README.md).** Every fixed affine/AP joint law is carried by a Hausdorff-dimension-zero Borel set. Pairwise nonproportional forms imply every nonzero projection atomless and support containing an open box on every fixed AP. Classical sparse-digit and singularity methods credited. No raw covariance convergence; dual hard audits.
+- **[Parabolic AR(1) rare innovations, all neutral orders](Probability/Khomidov-ParabolicBinaryAR1-AllNeutralOrders-RareInnovationDimensionScalingAndMomentTrichotomy-20261230/README.md).** Under explicit map regularity, both Hausdorff dimensions approach α/(1+α) including full interval overlap, critical touching singular at every bias, exact distribution scaling and all positive moment trichotomy and small-level tail. Source α=1 included, classical inducing and renewal antecedents credited. No full arbitrary-bias overlap classification or exact-dimensional overlap claim. Dual hard audits.
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.
