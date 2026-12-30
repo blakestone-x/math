@@ -150,4 +150,6 @@
 
 | Formal graph algorithms | [Deterministic majority seed and weighted decoding](Graph-Algorithms/ChenHsiehLeLePeng-MatchingCut-AllLinearMinimumDegree-SingleExponentialInverseDegree-WeightedAllowances-20261230/Lean/WeightedSeed/README.md): 27 Lean declarations for exact seed-order counting and finite weighted-label feasibility/uniqueness. |
 
+| Formal graph algorithms | [Exact weighted seed integral recurrence](Graph-Algorithms/ChenHsiehLeLePeng-MatchingCut-AllLinearMinimumDegree-SingleExponentialInverseDegree-WeightedAllowances-20261230/Lean/WeightedIntegral/README.md): 24 additional Lean declarations for rational polynomial integral and deterministic weighted order; 51 total. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

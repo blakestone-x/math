@@ -15,3 +15,5 @@ For uniform allowance \(d\) the exponent is at most \((2d+1)n/(\delta+1)\), with
 - [Proof checks and prior sources](VERIFICATION.md)
 - [Exhaustive unweighted diagnostic](verify.js) and [output](checker.log)
 - [Exact rational weighted diagnostic](verify-weighted.py) and [output](weighted-checker.log)
+
+[Lean seed decoding (27 declarations)](Lean/WeightedSeed/README.md) · [Lean weighted integral recurrence (24 declarations)](Lean/WeightedIntegral/README.md)
