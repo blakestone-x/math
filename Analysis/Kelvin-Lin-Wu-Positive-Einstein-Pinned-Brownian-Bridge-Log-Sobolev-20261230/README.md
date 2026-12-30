@@ -9,3 +9,5 @@ We extend the intrinsic, unweighted based-loop logarithmic Sobolev inequality pr
 Primary: [Lin–Wu, arXiv:2612.45752v1](https://arxiv.org/abs/2612.45752), Theorem 1.1. The source's entropy argument, the Driver variation, and the prior weak Poincaré and Rothaus tightening methods are explicitly credited. See also [Fang–Wu](https://arxiv.org/abs/1508.07657), [Chen–Li–Wu](https://doi.org/10.1007/s00440-010-0308-5), and [Chen's thesis](https://www.xuemei.org/Chen-Xin-Warwick-thesis.pdf), Chapter 3.
 
 This is a research manuscript with independent analytical checks, not external peer review. No claim covers general non-Einstein positive Ricci manifolds, full LSI across disconnected homotopy classes, or an absolute first-priority assertion. The perturbative non-Einstein candidate is intentionally excluded.
+
+[Quantitative fixed-duration nearly Einstein companion](Nearly-Positive-Einstein-Fixed-Duration-Perturbation/README.md): small uniform Ricci-operator deviation with explicit threshold, no arbitrary Ricci or all-time conclusion.
