@@ -1,0 +1,5 @@
+# Verification
+
+Exact frozen 16343-byte critical-window proof received two fresh independent hard mathematical audits (research director and prior-art lane). They reconstructed the uniform fixed-edge Poisson limits and interior Fourier local CLT/tail summation, Fourier first-harmonic finite optimizer cutoff uniformly over rows, finite analytic tie set, independent joint Poisson packet processes at both edges, canonical score transfer, bounded all-moment convergence and exact mean profile integral.
+
+Direct WRS catalog 13,749 papers and actual related riffle works checked; He WRS-P006014-v1 is fixed-m prior and credited; P009724 is unequal two-packet biased, P009650 asymmetric complete feedback. Ciucu (1998) covers distinct high logarithmic regimes, source arXiv:2611.04339v1 Section 6 notes the fixed-k uniform transition gap. Focused current/historical exact critical linear-packet profile/score searches found no equivalent. Author-linked Maple OptGuess.txt inaccessible in attempted shell and web checks; not inspected. Novelty provisional, internal mathematical review only, no formal kernel or external peer review.

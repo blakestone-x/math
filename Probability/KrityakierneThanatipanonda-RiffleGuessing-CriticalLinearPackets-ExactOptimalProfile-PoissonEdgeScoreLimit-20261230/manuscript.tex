@@ -1,0 +1,380 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{The critical linear-packet riffle score: exact optimal profiles and Poisson edge limits}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the no-feedback card-guessing game, let the number of packets
+$m=2^k$ of the Gilbert--Shannon--Reeds shuffle grow proportionally to
+the deck size: $n/m\to a\in(0,\infty)$. We derive the exact limiting
+marginal optimal profile and prove that every optimal guessing
+strategy eventually uses only a bounded number of labels at each
+deck edge. The complete limiting score is an explicit functional
+of two independent sequences of Poisson packet point processes.
+Every positive integer moment converges. The proof resolves
+the linear-packet critical window by combining local limits,
+a periodic gamma Fourier argument and joint packet convergence.
+\end{abstract}
+
+\section{Main result and context}
+For an ordered deck of $n$ distinct cards after $k$ independent
+Gilbert--Shannon--Reeds riffle shuffles, let $m=2^k$.
+The guesser receives no feedback, and repeated guesses are permitted.
+The optimum maximizes each position's marginal correct-guess
+probability independently. Let $J_i$ be the label at position
+$i$ and $X_n$ the score of any optimal guessing strategy.
+
+Krityakierne--Thanatipanonda~\cite{KT} establish the exact
+optimal strategy for fixed $k$ and its leading expected score;
+their Section 6 notes the absence of a uniform theory approaching
+the logarithmic-shuffle regime. He~\cite{HeFixed} resolves the
+fixed-$k$ limiting score law. Ciucu~\cite{Ciucu} studies different
+logarithmic regimes, including sufficiently many shuffles for the
+exact endpoint split to be optimal. We consider the linear-packet
+window $m\asymp n$, not those fixed or higher-shuffle regimes.
+
+Fix $a>0$ and define for positive integers $j$ and $x\in[0,1]$
+\[
+ F_j(x)=a\sum_{t=0}^\infty
+ e^{-a(t+x)}\frac{[a(t+x)]^{j-1}}{(j-1)!},
+ \qquad
+ M_a(x)=\sup_{j\ge1}\max\{F_j(x),F_j(1-x)\},
+\]
+with $0^0=1$. Denote symbolically by $L_j$ original card $j$,
+and by $R_j$ card $n+1-j$.
+
+\begin{theorem}\label{thm:main}
+Suppose $m\to\infty$ and $n/m\to a\in(0,\infty)$.
+There exists a finite $K=K(a)$ such that:
+\begin{enumerate}
+\item $M_a(x)$ is attained among $1\le j\le K$ for all
+$x\in[0,1]$. For all sufficiently large $n$, every actual
+maximizing guess at every position belongs to
+$\{L_j,R_j:1\le j\le K\}$. Moreover
+\[
+ \sup_{1\le i\le n}
+ |n\max_j\Pp(J_i=j)-M_a(i/n)|\to0.
+\]
+\item Choose $g_a(x)$ to be a maximizing symbol for the profiles
+$L_j\mapsto F_j(x)$ and $R_j\mapsto F_j(1-x)$.
+Except at a finite tie set it is unique. Write
+$C_j^+=\{x:g_a(x)=L_j\}$ and $C_j^-=\{x:g_a(x)=R_j\}$,
+with any fixed tie rule.
+\item Construct two independent arrays of independent homogeneous
+Poisson point processes of rate $a$ on $[0,1]$, indexed by
+packet $1,2,\ldots$. In each array concatenate the points in
+packet order, sorting positions increasingly within each packet.
+Let $V_1,\ldots,V_K$ and $V'_1,\ldots,V'_K$ be the first
+$K$ concatenated points in the two arrays. Then
+\[
+ X_n\Rightarrow X_a:=
+ \sum_{j=1}^K1_{\{V_j\in C_j^+\}}
+ +\sum_{j=1}^K1_{\{1-V'_j\in C_j^-\}} .
+\]
+The limit is a sum of two independent identically distributed
+bounded edge scores, and every positive integer moment converges.
+In particular
+\[
+ \E X_n\to\int_0^1 M_a(x)\,dx.
+\]
+\end{enumerate}
+\end{theorem}
+The statement holds uniformly over choices of true maximizing labels,
+and also for mixtures of optimal strategies independent of the shuffle.
+It extends to arbitrary integer $m$-packet riffles in this ratio regime.
+No exact finite-$n$ tie rule, elementary closed formula for every
+limit probability, or theorem for $m/n\to\infty$ is asserted here.
+
+\section{Exact packet marginals and edge limits}
+By the classical $m$-shuffle representation~\cite{BD}, draw
+independent uniform packet marks $U_i\in\{1,\ldots,m\}$ at the
+final positions. Marks give multinomial packet sizes and uniform
+interleaving of original consecutive packets, preserving order
+inside each packet. Equivalently, the inverse permutation is
+stable sorting by these marks. The actual label is
+\[
+ J_i=\#\{s:U_s<U_i\}+\#\{s\le i:U_s=U_i\}.
+\]
+Let $N=i-1$, $M=n-i$. Conditional on $U_i=t+1$, $0\le t<m$,
+the label has distribution
+\[
+ 1+\operatorname{Bin}(N,(t+1)/m)+\operatorname{Bin}(M,t/m)
+\]
+with independent bins, as in the source marginal mixture
+\cite{KT,KT2}. Denote its mass by $p_t(j)$, mean
+$\mu_t=1+N/m+(n-1)t/m$ and variance $v_t$.
+Writing $a_n=n/m$, note that
+$n\Pp(J_i=j)=a_n\sum_t p_t(j)$.
+
+For fixed $j,t$, the underlying Bernoulli sum has mean converging
+uniformly across rows $x=i/n$ to $a(t+x)$; its maximum
+Bernoulli parameter is at most $(t+1)/m\to0$. Le Cam's
+inequality gives Poisson approximation uniformly in the rows
+because the sum of squared parameters is $O_t(n/m^2)\to0$.
+For the tail of the component sum, writing $Z=J_i-1$,
+\[
+ \Pp(Z\le j-1\mid U_i=t+1)
+ \le e^{j-1}\E(e^{-Z}\mid U_i=t+1)
+ \le C_j e^{-c_a t}.
+\]
+The last step uses $1-y(1-e^{-1})\le e^{-y(1-e^{-1})}$
+for each Bernoulli factor and conditional mean at least a
+positive constant times $t$. This uniform summable bound also
+holds for the limiting Poisson terms. Therefore
+\begin{equation}
+ \sup_i|n\Pp(J_i=j)-F_j(i/n)|\to0
+ \qquad\text{for each fixed }j.
+ \label{eq:edge}
+\end{equation}
+Reflecting deck positions and labels gives
+$n\Pp(J_i=n+1-j)=F_j(1-i/n)+o(1)$ uniformly
+(the coordinate shift $1/n$ is negligible by continuity).
+The conclusion is uniform over each fixed finite label set.
+
+\section{Interior labels have asymptotically uniform marginal mass}
+We prove that for every sequence of rows and labels satisfying
+$j\to\infty$, $n+1-j\to\infty$,
+\begin{equation}
+ n\Pp(J_i=j)\to1.
+ \label{eq:interior}
+\end{equation}
+First recall two elementary bounds for a sum $Z$ of independent
+Bernoulli variables with mean $\mu$ and total variance $v$.
+
+Its centered characteristic function $\psi$ obeys
+$|\psi(\theta)|\le e^{-2v\sin^2(\theta/2)}$.
+Taylor expansion for small $\theta$ gives log centered
+characteristic function of a Bernoulli$(p)$ variable
+$-p(1-p)\theta^2/2+O(p(1-p)|\theta|^3)$, uniformly in
+$p\in[0,1]$ (its third absolute centered moment is at most
+$p(1-p)$). Summing and rescaling by $\sqrt v$, then using
+the sine bound for domination in Fourier inversion, gives
+\[
+ \sup_{h\in\mathbb Z}
+ \left|\sqrt v\Pp(Z=h)-\phi((h-\mu)/\sqrt v)\right|\to0
+ \quad(v\to\infty)
+\]
+uniformly over the arrays, where $\phi$ is the standard normal
+density. Indeed the rescaled centered characteristic
+functions converge in $L^1$ on the enlarged Fourier intervals
+to $e^{-z^2/2}$, with uniform Gaussian domination; the oscillatory
+inversion factor has unit modulus.
+
+We also use the local Bernstein bound
+\begin{equation}
+ \Pp(Z=h)\le C(1+v)^{-1/2}
+ \exp\left(-c\frac{d^2}{v+d}\right),\qquad d=|h-\mu|,
+ \label{eq:local}
+\end{equation}
+interpreting the exponent as zero if $v=d=0$.
+For $v\ge4$, split the summands into independent groups each
+having variance at least $v/3$, by accumulating variance up
+to $v/3$ with overshoot at most $1/4$. On $Z=h$, one group
+deviates at least $d/2$. Bound the other group's maximum
+mass by $C/\sqrt v$ via the characteristic function, and the
+deviation by Bernstein's inequality. The sum of two such
+bounds proves \eqref{eq:local}; for $v<4$ ordinary Bernstein
+suffices with a larger constant.
+
+To apply these facts let
+$a_n'=(n-1)/m\to a$ and
+$x_*=(j-1-N/m)/a_n'$, so $\mu_{x_*}=j$ under linear
+interpolation. The first component mean is uniformly bounded
+and the last within a bounded distance of $n$.
+Thus $x_*\to\infty$ and $m-1-x_*\to\infty$.
+Let $t_0$ be the nearest integer to $x_*$ in $\{1,\ldots,m-2\}$
+and put $w_t=\min(t,m-1-t)$ on these interior indices.
+The two Bernoulli variance factors there are comparable to
+$w_t/m$, uniformly in $t$, hence
+\[
+ c_a w_t\le v_t\le C_a w_t,qquad
+ |v_t-v_{t_0}|\le a_n'|t-t_0| .
+\]
+The latter bound follows from the unit Lipschitz constant of
+$p(1-p)$ and step size $1/m$. Set $v_0=v_{t_0}$ and
+$w_0=w_{t_0}$; both tend to infinity and are comparable.
+
+Fix $B<\infty$. On $|t-x_*|\le B\sqrt{v_0}$, all indices
+are interior for sufficiently large $n$, and $v_t/v_0\to1$
+uniformly. The local limit estimate gives
+\[
+ p_t(j)=\frac1{\sqrt{v_0}}
+ \left[\phi\left(\frac{a_n'(t-x_*)}{\sqrt{v_0}}\right)+o(1)\right].
+\]
+Summing over this window is a Riemann sum with mesh
+$1/\sqrt{v_0}$, and converges to
+$\int_{-B}^B\phi(ay)\,dy$.
+
+For the remaining interior terms write $\rho=|t-t_0|$.
+The displacement is $a_n'|t-x_*|$, at least $a_n'\rho/2$
+when $\rho\ge1$. Bound \eqref{eq:local} has exponent at least
+$c_a\rho^2/(w_t+\rho)$ in magnitude. For $\rho\le w_0/2$,
+$w_t$ comparable to $w_0$, and the point masses are bounded by
+$C_a w_0^{-1/2} e^{-c_a\rho^2/w_0}$.
+The tail outside the window has uniformly vanishing Gaussian
+sum as $B\to\infty$. For $\rho>w_0/2$,
+$w_t\le w_0+\rho<3\rho$, so the bound decays as
+$Ce^{-c_a\rho}$, whose sum tends to zero. The endpoint
+components $0,m-1$ have bounded variance and means near the
+corresponding deck edges, so contribute $o(1)$ by Bernstein's
+inequality. Thus letting $B\to\infty$ gives
+$\sum_t p_t(j)\to\int_{\mathbb R}\phi(ay)dy=1/a$,
+and multiplication by $a_n$ proves \eqref{eq:interior}.
+
+\section{A uniform finite edge-label cutoff}
+For $j\ge2$, $F_j$ has a continuous periodic extension with
+period one. If $g_j(y)=y^{j-1}e^{-y}/(j-1)!$ for $y\ge0$,
+then $F_j(x)=\sum_{t\ge0}a g_j(a(t+x))$.
+Its Fourier coefficients are
+\[
+ \widehat F_j(\ell)=\int_0^\infty
+ a g_j(au)e^{-2\pi i\ell u}\,du
+ =\left(\frac{a}{a+2\pi i\ell}\right)^j .
+\]
+The series is absolutely convergent for $j\ge2$, and gives
+$F_j$ by continuity and Fourier uniqueness. Put
+$r_\ell=|a/(a+2\pi i\ell)|$ and
+$\theta=\arctan(2\pi/a)\in(0,\pi/2)$. Then
+\[
+ F_j(x)=1+2r_1^j\cos(2\pi x-j\theta)+\operatorname{Err}_j(x),
+ \qquad |\operatorname{Err}_j(x)|\le2\sum_{\ell\ge2}r_\ell^j.
+\]
+Since $r_2<r_1<1$ and $\sum_{\ell\ge2}r_\ell^2<\infty$,
+the error divided by $r_1^j$ tends uniformly to zero.
+Choose $j_0\ge2$ so that for all $j\ge j_0$ this error is
+at most $r_1^j$.
+The phases of the consecutive indices from $j_0$ through
+$j_0+\lfloor2\pi/\theta\rfloor$ cover the circle with gaps
+at most $\theta$. Thus for every $x$ some such phase is
+within $\theta/2$ modulo $2\pi$ of $2\pi x$, and its cosine
+is at least $\sqrt2/2$. It follows that, with a constant
+$\kappa>0$ depending only on $a$,
+\[
+ \max_{j_0\le j\le j_0+\lfloor2\pi/\theta\rfloor} F_j(x)
+ \ge1+\kappa\quad\text{uniformly over }x\in[0,1].
+\]
+On the other hand $F_j(x)\to1$ uniformly in $x$ as $j\to\infty$,
+by the absolutely summable Fourier tail bounded by
+$2\sum_{\ell\ge1}r_\ell^j$. Choose $K$ containing the indicated
+finite block and large enough that $F_j(x)\le1+\kappa/2$ for
+$j>K$, uniformly in $x$. The same applies to reflected profiles.
+Thus $M_a$ is attained among the first/last $K$ profiles.
+In particular it is continuous and bounded.
+
+Suppose actual maximizing labels outside the first/last $K$
+existed for some sequence of deck sizes and rows. Along
+a subsequence, either their distance in label index from
+both edges tends to infinity, or they have a fixed edge
+index $j>K$. In the first case \eqref{eq:interior} gives
+scaled marginal limit one; in the second \eqref{eq:edge}
+and its reflection bound that marginal by $1+\kappa/2+o(1)$.
+Both contradict existence of an edge-label guess with
+scaled marginal at least $1+\kappa-o(1)$, uniformly in the rows,
+by finite-profile convergence. This proves the finite cutoff for
+all actual optimizers eventually. Taking the maximum in
+\eqref{eq:edge} and its reflection over the finite retained
+labels gives the claimed uniform convergence of row maxima.
+
+\section{Limiting choice and score}
+For fixed $j$, the function $F_j(x)$ is $e^{-ax}$ times
+a polynomial of degree exactly $j-1$, as follows by expanding
+$(t+x)^{j-1}$ and summing its exponentially weighted coefficients.
+The reflected profile is $e^{ax}$ times a nonzero polynomial.
+Different same-side profiles have different polynomial degrees;
+opposite-side profiles cannot agree identically (a nonzero
+polynomial cannot equal $e^{2ax}$ times another polynomial on
+the entire real line). These analytic functions extend past the
+interval endpoints. Every pair therefore ties at only finitely
+many points of $[0,1]$. Since there are finitely many profiles,
+the maximal tie set is finite and the unique maximizing symbol
+is locally constant elsewhere.
+
+Away from arbitrarily small fixed neighborhoods of the tie points,
+the finite-profile maximizing margin has positive minimum by
+compactness. Uniform marginal convergence therefore makes every
+actual optimizer agree there with $g_a(i/n)$ for all large $n$.
+Let $\widetilde X_n$ be the score of this canonical limiting rule
+on the finite deck. On any row where the two guesses differ,
+the expected absolute score-indicator difference is at most the
+sum of the two correct-guess probabilities, bounded by $C/n$
+from the finite profile bound. The number of rows in
+neighborhoods of radius $\eta$ of the finite tie set is
+$O_K(\eta n+1)$. Sending first $n\to\infty$ and then
+$\eta\downarrow0$ gives $\E|X_n-\widetilde X_n|\to0$.
+Both scores are eventually bounded by $2K$, since each of
+the retained labels occurs once in the deck even if guessed
+repeatedly. This transfer preserves weak limits and all moments.
+
+For a fixed $R$, eventually $m>2R$, and consider the point
+processes of scaled positions carrying each of the first $R$
+and last $R$ packet marks. For continuous nonnegative tests
+$f_t$ of these $2R$ processes, their joint Laplace functional is
+\[
+ \prod_{i=1}^n\left(1+\frac1m
+ \sum_{t=1}^{2R}(e^{-f_t(i/n)}-1)\right).
+\]
+Expanding the logarithm, the quadratic error is $O_R(n/m^2)\to0$
+and Riemann sums give the Laplace functional of independent
+homogeneous Poisson processes of rate $a$ on $[0,1]$.
+For the last $R$ packet marks reflect positions, which
+preserves the independent homogeneous Poisson limit.
+
+The first $K$ original labels occupy the first $K$ points
+of the ordered packet concatenation. The reverse ordering
+of the last $K$ original labels is the same concatenation
+of the last packet marks, in decreasing packet order and after
+reflecting positions. Restrict either side to $R$ packets.
+The probability that this loses any of the requested labels
+is at most the probability their combined count
+$\operatorname{Bin}(n,R/m)$ is below $K$ (on each side).
+The limiting bound for the two sides is
+$2\Pp(\operatorname{Poisson}(aR)<K)\to0$ as $R\to\infty$.
+For fixed packet number, ordering and concatenation of finite
+simple point measures are continuous at configurations with no
+boundary atoms or collisions: total counts stabilize and the
+ordered points converge. Pad arbitrarily if the count is
+insufficient, then let $R\to\infty$ using the last bound.
+Consequently the first/last $K$ position vectors converge jointly
+to the independent concatenated Poisson arrays of the theorem.
+
+Each selected position in these arrays is atomless (conditional
+on packet counts it is a uniform order statistic).
+The canonical score counts each low-label position in
+$C_j^+$ and each high-label position in $C_j^-$. Their
+finite cell boundaries have probability zero in the limit,
+so the score converges to the random variable $X_a$.
+The reflection swaps $C_j^+$ and the reflection of $C_j^-$
+away from the finite tie set, giving identically distributed,
+independent edge scores. Boundedness and the previous transfer
+yield convergence of all moments of true optimal scores.
+Finally,
+\[
+ \E X_n=\frac1n\sum_{i=1}^n n\max_j\Pp(J_i=j)
+ \longrightarrow\int_0^1M_a(x)\,dx
+\]
+by the uniform row maximum convergence and continuity.
+This completes Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{KT} T. Krityakierne and T. A. Thanatipanonda,
+Optimal no-feedback card guessing after a fixed number of riffle shuffles,
+\href{https://arxiv.org/abs/2611.04339v1}{arXiv:2611.04339v1},
+Section 6 (2026).
+\bibitem{HeFixed} Z. He, The full score law after a fixed number of riffles
+without feedback, \href{https://worldresearchstate.com/research/papers/WRS-P006014/v/1/}{WRS-P006014-v1}, December 10, 2026.
+\bibitem{BD} D. Bayer and P. Diaconis, Trailing the dovetail shuffle to its lair,
+\emph{Ann. Appl. Probab.} 2 (1992), 294--313.
+\bibitem{Ciucu} M. Ciucu, No-feedback card guessing for dovetail shuffles,
+\emph{Ann. Appl. Probab.} 8 (1998), 1251--1269.
+\bibitem{KT2} T. Krityakierne and T. A. Thanatipanonda,
+A generating function framework for the no-feedback card guessing game
+after riffle shuffles, \emph{AIMS Math.} 10 (2025), 24257--24269.
+\end{thebibliography}
+\end{document}
