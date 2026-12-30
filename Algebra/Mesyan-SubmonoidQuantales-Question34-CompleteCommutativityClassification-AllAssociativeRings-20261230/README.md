@@ -9,3 +9,5 @@ The earlier Trure counterexample in nonunital semirings is credited; this result
 [Manuscript](manuscript.pdf) · [LaTeX](manuscript.tex) · [Proof scope](VERIFICATION.md)
 
 [Extension to every additively cancellative semiring](../Mesyan-SubmonoidQuantales-Question34-AllAdditivelyCancellativeSemirings-GrothendieckCompletion-20261230/README.md).
+
+[Lean 4: ordinary ring-domain equivalence, prime-characteristic classification and cyclic criterion](Lean/Mesyan/README.md).
