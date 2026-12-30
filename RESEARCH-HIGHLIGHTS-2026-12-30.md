@@ -2,6 +2,9 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Geometric measure theory | [Finite-dimensional Besicovitch half-density counterexamples](Analysis/WangZhao-BesicovitchHalf-FiniteDimensionalUniformlyConvexCounterexamples-20261230/README.md): a near-isometric finite-dimensional embedding for all doubling ultrametric-like metrics, yielding counterexamples in uniformly convex finite-dimensional normed spaces. |
+| Formal mathematics | [Every nonzero binary modular-hole invariant in Lean](Number-Theory/HongZhaoQi-BinaryElementaryGroups-ExactModularHoleInvariants-DivisibleCodes-20261230/Lean/NonzeroModularHoles/README.md): actual least forcing length, including Walsh, parity-check kernel, and extremizers. |
+| Graph algorithms | [Bounded-degree vertex-cover interdiction](Graph-Algorithms/ItoEtAl-VertexCoverInterdiction-BoundedDegreeThreshold-20261230/README.md): deterministic one-sided degree-three algorithm, randomized unrestricted degree-three algorithm, and planar degree-four NP-hardness. |
 | Probability | [Quenched Gaussian empirical profiles](Probability/Attali-QuenchedGaussianEmpiricalProfiles-AllSamplingShapes-SummableInfluence-20261230/README.md): all sampling shapes with exact displacement-overlap covariance and full bounded continuous summable-influence spin-system rates. |
 | Graph labeling | [Exact radio improvement number](Graph-Theory/BantvaVasoya-RadioLabeling-ExactImprovementNumber-BranchingLevelRegularTrees-20261230/README.md): complete binary trees of height at least two, and the specified branching level-wise regular trees, require exactly the leaves in one root branch to attain the radio lower bound. |
 | Formal graph algorithms | [Bandwidth sorted-role trace](Graph-Algorithms/GimaKimKohler-Depian-Bandwidth-VertexIntegrity-XP-SortedRoleMatching-20261230/Lean/SortedRoleTrace/README.md): fixed-bucket layout equivalence in Lean. |

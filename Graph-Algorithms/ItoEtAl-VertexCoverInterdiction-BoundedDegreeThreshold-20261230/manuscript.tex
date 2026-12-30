@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Degree thresholds for bipartite vertex-cover interdiction}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bipartite Vertex Cover Interdiction asks whether at most \(t\) selectable vertices intersect every vertex cover of cardinality at most \(k\). We give a deterministic polynomial-time algorithm when selectable vertices lie in one bipartition class and have degree at most three, and a randomized polynomial-time algorithm for arbitrary selectable sets of degree at most three. At degree at most two the algorithm is deterministic without a one-sided restriction. NP-completeness holds at maximum degree four, even for planar bipartite graphs of any prescribed fixed girth with a one-sided selectable set. The algorithms use transversal-matroid contraction, weighted matching, and Exact Matching.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple bipartite graph \(G=(V,E)\), an allowed set \(B\subseteq V\), and nonnegative integers \(t,k\), the Vertex Cover Interdiction problem asks whether there is \(X\subseteq B\), \(|X|\le t\), intersecting every vertex cover of size at most \(k\). Ito, Kakimura, Kamiyama, Kobayashi and Okamoto \cite{ito} recently proved NP-completeness of this problem on bipartite graphs. They also established tractability when \(k\) is the minimum cover size and studied the parameters \(k\) and the excess over the minimum cover size. Their general hardness reduction uses a one-sided selectable set and private leaves. We determine the low-degree boundary for that one-sided model, and the corresponding randomized boundary for arbitrary selectable sets.
+
+The weighted version of the same blocking model occurs in Wei and Walteros \cite{wei}. A different deletion problem of Bazgan, Toubaline and Tuza is discussed in \cite{ito}. Our arguments use the weighted-cover duality in \cite{ito}, classical transversal matroids and weighted matching \cite{schrijver}, and the randomized algorithm for Exact Matching \cite{mvv}. None of the general matching results is claimed new.
+
+\begin{theorem}\label{main}
+For Bipartite Vertex Cover Interdiction:
+\begin{enumerate}
+\item If every selectable vertex has degree at most two, the problem is in \(\mathsf P\).
+\item If \(B\) lies in one bipartition class and every selectable vertex has degree at most three, the problem is in \(\mathsf P\).
+\item With arbitrary \(B\) whose vertices have degree at most three, the problem belongs to \(\mathsf{RP}\).
+\item The problem is NP-complete even for planar bipartite graphs of maximum degree four, with \(B\) one-sided and all nonselectable vertices of degree at most two, for every prescribed fixed lower bound on girth.
+\end{enumerate}
+\end{theorem}
+
+In particular, the one-sided degree threshold is sharp unless \(\mathsf P=\mathsf{NP}\). For arbitrary selectable sets the randomized threshold is sharp unless \(\mathsf{RP}=\mathsf{NP}\). The deterministic complexity at selectable degree three on both sides is not resolved here.
+
+\section{A matching reformulation}
+Let \(\tau\) be the minimum cardinality of a vertex cover; by bipartiteness this equals the maximum matching size. If \(\tau>k\) the empty set works. Otherwise \(t=0\) is negative. If \(t\le1\), test the polynomially many candidates using the weighted bipartite cover test in \cite[Proposition~1]{ito}. If \(t\ge2\) and \(B\) contains an edge, its endpoints intersect every cover. In all other cases \(B\) is independent. A selected set can then be avoided by the cover \(V\setminus X\), so \(k\ge |V|\) is negative. We clamp \(t\le |B|\).
+
+For independent \(X\), assign vertex weights \(k+1\) on \(X\) and one elsewhere. The minimum weighted cover value exceeds \(k\) exactly when no cover of size at most \(k\) avoids \(X\). By integral bipartite weighted-cover/\(b\)-matching duality, as in \cite[Section~4.1]{ito}, this is equivalent to an edge multiset of size \(k+1\) with vertex capacities \(k+1\) on \(X\) and one elsewhere. Since \(X\) is independent, every edge has an endpoint of capacity one. Thus the multiset is a simple edge set. The capacity on each selected vertex can be replaced by its degree: any set of size \(k+1\) satisfies the original capacity bound, and no simple edge set exceeds the degree bound. Selecting a vertex of degree at most one has no effect, so discard these from \(B\) for this purpose. Write \(B'\) for the remaining eligible vertices and clamp \(t\le |B'|\).
+
+Replace each \(v\in B'\) by \(d(v)\) clones on its original side, one designated base clone and \(d(v)-1\) extra clones; other vertices retain only their base clone. Replace each edge by all edges between clones of its endpoints. Call these edges blue. No edge joins two nonsingleton clone groups, since \(B'\) is independent. For a selected set \(X\), retain all base clones and only extras belonging to \(X\). Matchings in this graph correspond, by projection and by allocating distinct clones, to the capacitated edge sets above. Thus the problem is to activate at most \(t\) groups of extra clones so that a blue matching of size \(k+1\) exists.
+
+If each selectable vertex has degree at most two, every group is a singleton. Give a blue edge cost one if it meets an extra clone and zero otherwise. The cost of a matching equals the number of activated groups it uses. Hence a minimum-cost bipartite matching of cardinality \(k+1\) decides assertion 1 of Theorem~\ref{main}. Standard minimum-cost flow returns a witness.
+
+\section{One-sided selectable sets of degree at most three}
+Suppose all selectable vertices lie in the same bipartition class, which we call the left side. On the expanded left vertex set take the transversal matroid \(M\) whose independent sets are those matchable to the right side. Let \(A\) consist of the base left vertices and \(D\) of the extra left vertices. Its rank on \(A\) is \(\tau\). Contract \(A\), obtaining the matroid \(N=M/A\) on \(D\); for any \(S\subseteq D\),
+\[
+r_N(S)=r_M(A\cup S)-\tau.
+\]
+Every group of extras has size one or two. Let \(\ell=k+1-\tau>0\). The activation condition is equivalent to the following:
+\begin{enumerate}
+\item \(r_N(D)\ge\ell\);
+\item \(\ell\le2t\);
+\item if \(\ell>t\), there are at least \(\ell-t\) designated size-two groups whose union is independent in \(N\).
+\end{enumerate}
+Indeed any feasible activation supports an independent extra set of size exactly \(\ell\). With at most \(t\) groups, this set has at least \(\ell-t\) fully occupied pairs and size at most \(2t\). Conversely, if \(\ell\le t\), any independent \(\ell\)-set suffices. Otherwise take exactly \(p=\ell-t\) independent pairs and extend their union to an independent \(\ell\)-set using matroid augmentation; this is possible since \(2p\le\ell\) and the total rank is at least \(\ell\). The resulting set uses at most
+\[
+p+(\ell-2p)=t
+\]
+groups. The total rank is obtained from two bipartite maximum matchings.
+
+For completeness, the required maximum number of independent pairs can be computed by deterministic weighted graph matching, without constructing a linear representation of the matroid. Keep all base vertices, and only the extra groups of size two. Join the two extras of every such pair by an additional red edge. Optimize a general-graph matching lexicographically by:
+\begin{enumerate}
+\item the count of matched extra vertices;
+\item the count of matched base left vertices;
+\item the count of extra vertices matched by blue edges.
+\end{enumerate}
+Each coordinate is additive over edges. A positional encoding with radix greater than the number of vertices produces polynomial-bit integer weights. Taking all red edges realizes the first maximum, while an independent maximum matching of the base graph realizes the second maximum \(\tau\) simultaneously. Thus after the first two priorities, every extra pair is either joined by its red edge or both of its extras are matched by blue edges, and exactly \(\tau\) base left vertices are matched. If \(P\) is the union of the pairs of the latter kind, then
+\[
+r_M(A\cup P)=\tau+|P|,
+\]
+which is precisely independence of \(P\) in \(N\). Conversely, if a union \(P\) of designated pairs is independent in \(N\), a matching in \(A\cup P\) of size \(\tau+|P|\) necessarily covers all of \(P\) and \(\tau\) base vertices. Add the red edges of all other pairs. This realizes both first priorities and makes the third coordinate \(|P|\). Hence weighted matching finds the required maximum number of independent pairs. Matroid augmentation with explicit rank tests recovers the activating groups. This proves assertion 2.
+
+\section{Arbitrary selectable sets of degree at most three}
+Now allow eligible groups on both bipartition sides, still with degree at most three. In the clone graph keep all groups, and add one red edge to each: for a pair, the edge joins its two extras; for a singleton, join its extra to a new private vertex. These private vertices have no other edges. The red edges form a matching. Put \(g=|B'|\), \(q=g-t\), and \(b=k+1\).
+
+A desired activation exists if and only if the resulting graph has a matching with at least \(b\) blue and at least \(q\) red edges. In the forward direction, a blue matching exists using extras of at most \(t\) groups. Include the red edges of all other groups; they are disjoint from it. Conversely every group whose red edge is present has all of its extra clones unavailable for blue edges. Activating the at most \(g-q=t\) remaining groups therefore supports the required blue matching.
+
+We can trim surplus edges, so ask for a matching with exactly \(b\) blue and \(q\) red edges. To reduce explicitly to Exact Matching on perfect matchings, let \(N\) be the number of vertices and \(s=b+q\). Reject if \(2s>N\); otherwise add \(N-2s\) new independent vertices, each joined to every old vertex by blue edges. Any perfect matching uses exactly \(N-2s\) edges incident to new vertices and exactly \(s\) old-old edges. It has exactly \(q\) red edges if and only if the old-old matching has the required color counts. Conversely every desired partial matching extends to such a perfect matching by a bijection between its unmatched vertices and the new vertices.
+
+Classical Exact Matching is in \(\mathsf{RP}\) \cite{mvv}, so this reduction establishes assertion 3. One-sided error is preserved, and randomized witness recovery by self-reduction and verification is possible. This does not settle deterministic polynomial-time Exact Matching, nor the mixed-side deterministic degree-three case.
+
+\section{Hardness at degree four}
+Take a planar Vertex Cover instance \((H,t)\) of maximum degree three, a classical NP-complete restriction \cite[Section~4]{lichtenstein}. For each vertex \(v\) create a selectable vertex \(b_v\) and a private leaf \(l_v\), joined by an edge. For each edge \(e=uv\) create a nonselectable vertex \(a_e\) adjacent to \(b_u,b_v\). This is a simple planar bipartite graph: it is obtained by subdividing every edge and appending private leaves. The selectable vertices comprise one side of the bipartition and have degree at most four; all other degrees are at most two. Put \(B=\{b_v:v\in V(H)\}\) and
+\[
+k=|V(H)|+|E(H)|-1.
+\]
+Edgeless source instances can be handled separately.
+
+For any \(X\subseteq B\), a minimum cover of the new graph avoiding \(X\) has size
+\[
+|V(H)|+\bigl|\{uv\in E(H): b_u\in X\text{ or }b_v\in X\}\bigr|.
+\]
+For the lower bound, at least one endpoint of each disjoint private edge is used, and every incidence vertex adjacent to \(X\) is forced. For attainment, take all unchosen \(b_v\), the private leaves of all chosen \(b_v\), and the forced incidence vertices. Every edge is covered. It follows that \(X\) intersects all covers of cardinality at most \(k\) if and only if the chosen source vertices cover every edge of \(H\). This is a degree-bounded planar specialization of the private-leaf construction in \cite[Theorem~2]{ito}. NP membership follows from their weighted-cover test.
+
+For an arbitrarily prescribed fixed girth bound, first replace every source edge by a path of length \(2a+1\), for a sufficiently large fixed integer \(a\ge1\). Planarity and maximum degree three persist. Conditioned on a chosen subset \(S\) of the old vertices, each new path requires exactly \(a\) internal cover vertices if one or both of its endpoints are chosen, and \(a+1\) if neither is chosen, by alternating covers and the disjoint-edge lower bound. Thus the new cover number equals
+\[
+a|E(H)|+\min_{S\subseteq V(H)}
+\bigl(|S|+|\{uv\in E(H):u,v\notin S\}|\bigr)
+=a|E(H)|+\tau(H).
+\]
+The last identity follows by adding one endpoint per uncovered edge, while choosing a minimum cover attains equality. Shift the source budget accordingly. Every cycle length is multiplied by \(2a+1\), and the subsequent incidence subdivision doubles cycle lengths. Private leaves introduce no cycles. This proves assertion 4 and completes Theorem~\ref{main}.
+
+\paragraph{Acknowledgment.} OpenAI AI assistance was used in mathematical exploration, proof development and independent checking.
+\begin{thebibliography}{9}\raggedright
+\bibitem{ito} T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi, Y. Okamoto. Vertex Cover Interdiction in Bipartite Graphs. ISAAC 2026, LIPIcs, 40:1--40:13. DOI:10.4230/LIPIcs.ISAAC.2026.40; arXiv:2609.24624v1.
+\bibitem{wei} N. Wei and J. L. Walteros. On Supervalid Inequalities for Binary Interdiction Games. 2023 preprint, Example 3 and Sections 2--4. \url{https://optimization-online.org/wp-content/uploads/2023/03/SVI-in-BIGs.pdf}.
+\bibitem{schrijver} A. Schrijver. Combinatorial Optimization: Polyhedra and Efficiency. Springer, 2003.
+\bibitem{mvv} K. Mulmuley, U. V. Vazirani, V. V. Vazirani. Matching is as easy as matrix inversion. Combinatorica 7 (1987), 105--113.
+\bibitem{lichtenstein} D. Lichtenstein. Planar Formulae and Their Uses. SIAM Journal on Computing 11(2) (1982), 329--343, Section 4. DOI:10.1137/0211025.
+\end{thebibliography}
+\end{document}

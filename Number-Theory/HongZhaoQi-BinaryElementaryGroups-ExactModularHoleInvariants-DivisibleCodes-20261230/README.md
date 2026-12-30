@@ -7,3 +7,5 @@ Hong–Zhao (Discrete Mathematics 2024, DOI 10.1016/j.disc.2024.113967) and Qi (
 [Manuscript](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Supporting records](VERIFICATION.md)
 
 The finite diagnostic is reproducible with Python 3.8 or newer: `python checker.py`. It exhausts ranks 1–3 and moduli 2–16, omitting the infinite zero-hole case modulo two. This is a consistency check, not a proof of the general theorem.
+
+[Complete nonzero-residue theorem in Lean](Lean/NonzeroModularHoles/README.md)

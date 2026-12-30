@@ -1,0 +1,5 @@
+# Build and proof scope
+
+Fresh root source compile and separate import-only checker passed: 73 declarations and 146 matching standard-or-fewer axiom reports, no admissions or warnings. Literal main proposition `HongZhao.least_forcing_length` quantifies over all finite column sequences in F₂^r, nonempty finite subsets with vanishing sum, and length not congruent to a modulo k. The nonzero-residue case and its residual-code parametrization are formalized; zero-residue formulas are not included in this module.
+
+Pinned Lean 4.30.0-rc1 (714601baf118066cbf3f282361339c6d06665b2a), Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. No project modules or custom overlay. Prepare Mathlib's pinned dependencies and cache, then run MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh. If those dependencies are sibling checkouts, set MATHLIB_DEPS to their parent. The script builds in an empty temporary directory, checks all source/import axiom reports, and rejects diagnostics. See replay.log.
