@@ -293,4 +293,6 @@
 | Geometry | [Quantitative recursively convex and moment curves](Geometry/Ogranovich-QuantitativePolyaWiener-SharpFiniteDepthMomentCurveRigidity-ExactDeterminantClass-20261230/README.md): sharp finite-depth Fourier rigidity, all-dimensional affine normalization and corrected exact determinant-only trigonometric classification. |
 | Formal mathematics | [Sharp-degree color-line rigidity and cube equality](Graph-Theory/LePfender-ColorLine-SharpDegreeThreshold-SubcubicFormula-PlanarBridgelessCubicOptimum-20261230/Lean/SharpDegree/README.md): 16 new Lean declarations for no-Berge structural equivalence, degree bounds and exact cube gadget. |
 
+| Algorithms | [Path set packing by feedback-edge number](Graph-Algorithms/AravindSaxena-PathSetPacking-FeedbackEdgeNumber-RandomizedFPT-DeterministicApproximationScheme-20261230/README.md): one-sided randomized exact FPT, deterministic FPT approximation scheme, and deterministic exact FPT for feedback-edge number plus solution size. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\poly}{\operatorname{poly}}
+\title{Path Set Packing at Bounded Feedback Edge Number:\\Randomized Exact Algorithms and a Deterministic Approximation Scheme}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}\sloppy
+Path Set Packing asks for as many pairwise edge-disjoint paths as possible from a supplied collection. We give a one-sided-error randomized exact algorithm in time \(2^{O((\lambda+1)\log(\lambda+2))}\poly(I)\), where \(\lambda\) is the feedback edge number and \(I\) is the explicit input. Interaction chains of selected paths in the cyclic core compress to options consuming at most two hanging-tree resources; the resulting global optimization is an edge-colored matching. Deterministic color coding also gives exact decision FPT by \(\lambda+k\), where \(k\) is the requested size, and a deterministic \((1-\varepsilon)\)-approximation in time \(2^{O((\lambda+1)\log(\lambda+2)+(\lambda+1)/\varepsilon)}\poly(I)\). These results address the randomized analogue of the open feedback-edge parameter question of Aravind and Saxena and improve their parameterized factor-four approximation. Deterministic exact FPT by \(\lambda\) alone remains unclaimed.
+\end{abstract}
+\section{Introduction}
+For a finite simple undirected graph \(G\), an explicitly supplied collection \(\mathcal P\) of simple paths, and an integer \(k\), Path Set Packing (PSP) asks whether at least \(k\) supplied paths are pairwise edge-disjoint. Its optimization version maximizes the number of paths. Write
+\[
+\lambda=|E(G)|-|V(G)|+c(G)
+\]
+for the feedback edge number, where \(c(G)\) counts components. Xu and Zhang \cite{XZ} established polynomial-time solvability on trees. Aravind and Saxena \cite{AS,ASpre} gave a factor-four approximation in FPT time by \(\lambda\) (Theorem 1.4 in \cite{ASpre}) and explicitly left open FPT by this parameter in Section 6 of their preprint.
+
+\begin{theorem}\label{main}
+For PSP with explicit input size \(I\):
+\begin{enumerate}
+\item A randomized algorithm in time \(2^{O((\lambda+1)\log(\lambda+2))}\poly(I)\) outputs a maximum packing with probability at least \(3/4\). Every output is feasible.
+\item Exact decision is deterministically FPT by \(\lambda+k\).
+\item For rational \(0<\varepsilon<1\), a deterministic \((1-\varepsilon)\)-approximation algorithm runs in time
+\[
+2^{O((\lambda+1)\log(\lambda+2)+(\lambda+1)/\varepsilon)}\poly(I).
+\]
+\end{enumerate}
+\end{theorem}
+The core decomposition, local replacement argument and degree-two interactions come from \cite[Sections 5.1--5.2]{ASpre}. Our structural step is to compress the interaction components into options with at most two hanging-tree resources and then handle the unbounded number of hanging branches by matching. We use classical algebraic matching \cite{MVV} and standard deterministic perfect hash families \cite{NSS}.
+
+\section{The core and optimal normal form}
+Remove zero-edge paths and add them back unconditionally at the end. Deduplicate repetitions of nonempty edge sets. Following \cite[Section 5.1]{ASpre}, join components by unused edges in a tree, and attach a \(K_4\) at one vertex with all its new edges unused by supplied paths. Trivial empty instances are handled directly. The connected augmented graph has the same feasible packings and cyclomatic number \(\lambda'=\lambda+3\).
+
+Let \(C\) be the 2-core and \(X\) its vertices of degree at least three. Every off-core component is a tree attached to \(C\) by exactly one edge. Since \(X\) is nonempty, \(C-X\) consists of paths, possibly single vertices. Augment each such path by all trees directly hanging from it, producing a tree \(D\) with exactly two distinct external edges to \(X\). Denote these trees by \(\mathcal D\). The remaining off-core tree components \(\mathcal T\) each attach by one edge \(e_T\) directly to a vertex \(x(T)\in X\). The sets \(X\), \(V(D)\), and \(V(T)\) partition the graph. Set
+\[
+B=E(G[X])\cup\bigcup_{D\in\mathcal D}E(V(D),X).
+\]
+Since \(\sum_{v\in C}(\deg_C(v)-2)=2\lambda'-2\), we have \(|X|\le 2\lambda'-2\) and \(\sum_{x\in X}\deg_C(x)\le6\lambda'-6\). Thus \(|B|,|\mathcal D|=O(\lambda+1)\). The graph \(G-B\) is a forest: its components are the \(D\) trees and the trees consisting of a vertex \(x\in X\) together with its directly hanging branches.
+
+For a forest \(F\), let \(\opt(F)\) denote the maximum packing of original supplied nonempty paths entirely contained in \(F\). Both the value and a witness can be found in polynomial time by \cite{XZ} (also \cite[Proposition 2 and Corollary 5]{ASpre}). The same applies to a forest after deleting any edge set.
+
+\begin{lemma}\label{normal}
+There exists a maximum packing containing \(\opt(T)\) internal paths in every \(T\in\mathcal T\). In such a packing every noninternal selected path \(p\) using \(e_T\) satisfies \(\opt(T-E(p))=\opt(T)\).
+\end{lemma}
+\begin{proof}
+Use the one-port replacement of \cite[Lemma 5]{ASpre}. If the current internal selection in \(T\) has fewer than \(\opt(T)\) paths, remove them and remove the at most one other selected path meeting an internal edge of \(T\) (it must use the unique external edge). Insert a maximum internal packing of \(T\). Its size does not decrease, and no internal path of another branch is removed. Repeating this for all branches gives the assertion; otherwise a used leg would prevent an internal optimum.
+\end{proof}
+Precompute \(\opt(T),\opt(D)\). Filter out any noninternal supplied path failing the equality in Lemma~\ref{normal} for a \(T\) whose external edge it uses. Do not remove internal branch paths. If such a leg has no edges inside \(T\), the test holds automatically. With at most one noninternal path through each port, the test guarantees coexistence with a full local optimum.
+
+\section{Core-chain compression}
+A supplied path is called special if it uses an edge of \(B\). A packing contains at most \(|B|\) special paths. Enumerate collections of pairwise disjoint nonempty subsets \(B_1,\dots,B_s\subseteq B\), including the empty collection. The domain \(\mathcal P_i\) for type \(i\) consists of filtered paths satisfying \(E(p)\cap B=B_i\). Also guess the multiset of the two endpoint categories of each type: a particular \(D\), a vertex \(x\in X\), or some \(T\) attached directly at a particular \(x\in X\). Restrict each domain accordingly. The categories partition the vertices, and there are \(O(\lambda+1)\) categories and \(O(\lambda+1)\) core edges, so there are \(2^{O((\lambda+1)\log(\lambda+2))}\) guesses.
+
+For \(D\in\mathcal D\), let \(I_D\) consist of the types whose \(B_i\) contains an external edge of \(D\). Since the two ports are distinct and \(B_i\) disjoint, \(|I_D|\le2\). If \(I_D\) is empty there is no selected special path inside \(D\). For \(I_D=\{i\}\) compute the unary loss
+\[
+g_D(p)=\opt(D-E(p))-\opt(D).
+\]
+For \(I_D=\{i,j\}\) compute the binary loss
+\[
+g_D(p,q)=\opt(D-(E(p)\cup E(q)))-\opt(D)
+\]
+when the internal edge sets of \(p,q\) are disjoint, and assign \(-\infty\) otherwise. These are polynomial-time forest computations. In particular, a type using both ports of one \(D\) need not traverse it internally: both its endpoints could be in \(D\), with an exterior detour. We evaluate the actual supplied path's internal edges in its unary term, covering this case as well.
+
+Form a multigraph \(J\) on the selected types, adding an edge \(ij\) per \(D\) for which \(I_D=\{i,j\}\). Every incident edge at \(i\) consumes one distinct endpoint: its path uses exactly one external edge of the corresponding \(D\), so has an endpoint inside \(D\). Let \(e_i\) be the number of guessed endpoint categories of the form some \(T\) attached at \(x\). Then
+\[
+\deg_J(i)+e_i\le2.
+\]
+The components \(Q\) of \(J\) are isolated vertices, paths, or cycles (including a double edge). Each has at most two hanging-branch endpoint slots, since
+\[
+e_Q:=\sum_{i\in Q}e_i\le2|V(Q)|-2|E(Q)|\le2.
+\]
+For a cycle this sum is zero. A special path cannot traverse another hanging branch without ending there, because its external edge is unique.
+
+Enumerate each assignment of actual \(T\) identities to the at most two slots of \(Q\), respecting the guessed attachments and requiring distinct identities if there are two slots. If the two endpoint categories of an isolated type coincide, either ordering of the two branch identities is allowed. There are at most quadratically many assignments. For each assignment, restrict the actual candidate domains, and maximize
+\begin{equation}\label{weight}
+w_Q=|V(Q)|+\sum_{D:\,\varnothing\ne I_D\subseteq V(Q)}g_D
+\end{equation}
+over one candidate of each type, requiring all terms finite. Unary losses belong to their one variable; binary losses join adjacent variables. On a path component, process in order, keeping the best accumulated score for each candidate of the last variable. For a cycle fix the first candidate, run the path algorithm and impose the wraparound term, maximizing over first candidates. For a double edge combine the two binary functions; isolated variables use unary functions only. Store a maximizing tuple or discard the infeasible assignment. The exponent is polynomial independent of \(\lambda\): each interaction is between two candidates, each cycle enumerates one additional candidate, and each component enumerates at most two branch identities.
+
+All conflict and cardinality losses inside \(D\) are covered by these tables. Interactions between different components can now occur only at a hanging branch whose unique port would be used twice.
+
+\section{An exact weighted matching instance}
+Construct a loopless weighted multigraph \(H\) with one resource vertex per \(T\in\mathcal T\). For each feasible option of a component \(Q\), add an edge of distinguished color \(Q\), weight \eqref{weight}, and endpoints the two chosen branch vertices, if there are two. If there is one, use that vertex and a private dummy unique to \(Q\); if none, use a private pair unique to \(Q\). Preserve the actual maximizing tuple and distinguish parallel edges. There are \(r\le s\) distinguished colors.
+
+A nonempty nonspecial path is wholly contained in \(G-B\). It is either internal to a \(D\), internal to a \(T\), or crosses a vertex \(x\in X\) through one or two distinct hanging-branch ports at \(x\). The first two cases are accounted for by local optima. For every filtered ordinary path of the third kind, add an uncolored edge of weight one between its two branch resource vertices, or between its sole resource and a private dummy unique to that path. This covers all possibilities since the path is simple and cannot repeat an external edge. Store its label.
+
+Set
+\[
+C_0=\sum_{T\in\mathcal T}\opt(T)+\sum_{D\in\mathcal D}\opt(D).
+\]
+\begin{lemma}\label{equiv}
+For a fixed guess, the best normal-form packing consistent with that guess equals \(C_0\) plus the maximum weight of a matching in \(H\) containing exactly one edge of every distinguished color, when such a matching exists.
+\end{lemma}
+\begin{proof}
+From a matching, recover the special tuples and ordinary paths. They are pairwise edge-disjoint: the fixed core edge sets are disjoint, the local \(D\) interactions were checked exactly, and no hanging branch is used twice. Insert an optimum internal packing in every \(T\) after deleting its used leg, possible by the filter, and an optimum in every \(D\) after deleting all selected special internal edges. The resulting cardinality is exactly \(C_0\) plus the matching weight.
+
+Conversely, a normal-form packing of this guess specifies branch assignments in every component and an uncolored edge for every ordinary crossing path. Each component can choose an option of weight at least the contribution of its true tuple, because the dynamic program maximizes over that same branch assignment. These options and ordinary edges form a matching, because the original ports are distinct. Its weight plus \(C_0\) is at least the packing size. The forward direction gives equality at optimum.
+\end{proof}
+The graph \(H\) has polynomial size in the explicit input (at most quadratically many options per component plus one edge per eligible ordinary path). Weights may be negative but are polynomially bounded in absolute value: the disjoint \(D\) trees have total internal optimum at most \(|\mathcal P|\), and there are at most \(|B|\) special paths. We next solve this matching problem.
+
+\section{Randomized exact matching}
+Use the standard determinant method for matching \cite{MVV}. Write \(N=|V(H)|\). Add \(N\) padding vertices, all real-to-padding edges and all edges between distinct padding vertices, uncolored and of weight zero. Every matching on real vertices extends to a perfect matching: pair unmatched real vertices to distinct padding vertices, then pair the even number of remaining padding vertices. Conversely restrict a perfect matching to real-real edges. If \(N=0\), solve directly. Shift every edge weight by a nonnegative integer \(a\) so all \(w_e\ge0\). A perfect matching has \(N\) edges, so the total shift is always \(Na\). Put \(W=\max_e w_e\), polynomially bounded.
+
+Give each distinct actual edge \(e\) its own indeterminate \(X_e\), including parallel and padding edges. Work in a characteristic-two field \(\mathbb F\) of size exceeding \(\max(8N,2N+1,2NW+1)\), constructible in polynomial time by enumerating and testing irreducible binary polynomials of logarithmic degree. For \(U\subseteq[r]\), the symmetric zero-diagonal matrix \(A_U\) of size \(2N\) has entry
+\[
+(A_U)_{ij}=\sum_{\substack{e\text{ between }i,j\\
+\text{uncolored or color in }U}}X_e t^{c_e}z^{w_e},
+\]
+with \(c_e=1\) for distinguished colors and zero otherwise. In characteristic two, every permutation containing a cycle of length greater than two cancels with the permutation reversing the first such cycle, chosen by a fixed vertex order; fixed points vanish and remaining permutations are transpositions. Squaring the sum of parallel-edge entries has no cross terms. Hence
+\[
+\det A_U=\sum_{\substack{M\text{ perfect}\\\text{allowed by }U}}\prod_{e\in M}X_e^2
+t^{2\sum_{e\in M}c_e}z^{2\sum_{e\in M}w_e}.
+\]
+Let \(F=\sum_{U\subseteq[r]}(-1)^{r-|U|}\det A_U\). Matchings using color set \(S\) have multiplicity \(2^{r-|S|}\) modulo two, so only those using every color remain. Thus
+\begin{equation}\label{coeff}
+[t^{2r}z^{2b}]F
+\end{equation}
+is a nonzero polynomial exactly if there is a perfect matching using every distinguished color exactly once and shifted weight \(b\). Distinct matchings have distinct squared edge monomials, so no cancellation is possible before evaluation. Its degree in \(X_e\) collectively is \(2N\).
+
+Choose independent uniform values of all \(X_e\). Evaluate and interpolate the determinant sum in \(t,z\), whose degrees are at most \(2N,2NW\). The field has enough distinct interpolation points and this costs \(2^r\poly(I)\) time including field arithmetic. Choose the largest \(b\) with nonzero evaluated coefficient. Every detection implies a genuine eligible matching, and the Schwartz--Zippel bound guarantees failure probability below \(1/4\) for the true optimum coefficient.
+
+To recover a witness, keep the evaluations and target coefficient fixed. At any vertex not yet paired, partition eligible matchings by their chosen incident edge, including the distinction of parallel edges. Testing an edge means deleting every other edge incident to either of its endpoints, thereby forcing that edge. Recompute \eqref{coeff} on each restricted graph; their evaluated sum equals the current nonzero coefficient, so at least one remains nonzero. Retain that restriction and repeat. This uses polynomially many tests and determines a true perfect matching with the target weight and color counts. Remove padding, undo the shift and reconstruct the packing via Lemma~\ref{equiv}.
+
+Some fixed guess captures a global optimum by Lemma~\ref{normal}. Its optimum coefficient is detected with probability at least \(3/4\). There are no false positive detections in any guess, so no union bound over guesses is necessary. Take the best reconstructed packing (or the empty packing if no detection succeeds). Multiplying the number of guesses by the colored matching running time gives the first assertion of Theorem~\ref{main}.
+
+\section{Deterministic exact decision and approximation}
+Suppose \(K\ge\mathrm{OPT}\) is a known bound on the global optimum. In each guess, any eligible matching contains at most \(K\) edges: each colored option represents at least one selected original special path, and each uncolored edge represents one original path. These represented paths survive in the constructed packing even if the option's loss-adjusted weight is negative.
+
+Use a deterministic \((|V(H)|,2K)\)-perfect hash family to \([2K]\), with size \(2^{O(K)}\log(|V(H)|+1)\) and construction time \(2^{O(K)}\poly(I)\) by \cite{NSS} (a factor \(K^{O(\log K)}\) is absorbed). If there are fewer than \(2K\) vertices, use an injective identity labeling. Handle \(K=0\) directly. For each hash, discard edges whose endpoint labels coincide. A zero-one knapsack processes the actual multiedges, with state the used endpoint-label subset of \([2K]\), the used distinguished-color subset of \([r]\), and the maximum accumulated integer weight. Take an edge only if both labels are unused and its color, if present, is unused. Insert both labels and, for colored edges, its color. Skipping is allowed. Maximize among final states with all required colors used. The signed weights are harmless because the distinguished-color mask is exact. Backpointers recover a matching.
+
+Every table witness is a real matching, since equal physical vertices would share labels. Conversely each eligible matching of at most \(K\) edges has at most \(2K\) endpoints, and some perfect hash is injective on that set, so its matching appears in the corresponding knapsack. Combining with the structural reduction yields deterministic exact optimization under the known bound in time
+\begin{equation}\label{small}
+2^{O((\lambda+1)\log(\lambda+2)+K)}\poly(I).
+\end{equation}
+
+Compute \(L=\opt(G-B)\) in polynomial time with witness. Every packing has at most \(|B|\) special paths and its remaining paths lie in \(G-B\). Therefore
+\[
+L\le\mathrm{OPT}\le L+|B|.
+\]
+For decision, if \(L\ge k\) return yes with the forest witness. Otherwise \(K=k+|B|\) is a valid upper bound and \eqref{small} is FPT by \(\lambda+k\). An input threshold larger than the collection size can be rejected directly.
+
+For approximation, if \(L\ge |B|/\varepsilon\) return the forest optimum: \(\mathrm{OPT}\le(1+\varepsilon)L\), giving the claimed ratio. Otherwise \(K=L+|B|=O((\lambda+1)/\varepsilon)\), and \eqref{small} computes an exact optimum. All comparisons are exact rational arithmetic. Adding back zero-edge paths can only improve the approximation ratio. This proves the remaining assertions.
+
+\section{Scope}
+The results give randomized exact FPT for feedback edge number, deterministic FPT for the combined parameter, and a deterministic parameterized approximation scheme. The unit-cardinality objective is used in the one-port normal form; arbitrary input weights are outside scope. No deterministic exact FPT for feedback edge number alone is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{AS} N. R. Aravind and R. Saxena, Parameterized Complexity of Path Set Packing, \emph{Algorithmica} 87 (2025), 1864--1898. \href{https://doi.org/10.1007/s00453-025-01329-5}{doi:10.1007/s00453-025-01329-5}.
+\bibitem{ASpre} N. R. Aravind and R. Saxena, Parameterized Complexity of Path Set Packing, \href{https://arxiv.org/abs/2209.08757v3}{arXiv:2209.08757v3} (2024), Sections 5.1--5.3 and 6.
+\bibitem{XZ} C. Xu and G. Zhang, The Path Set Packing Problem, COCOON 2018, LNCS 10976, 305--315. Springer, 2018. \href{https://doi.org/10.1007/978-3-319-94776-1_26}{doi:10.1007/978-3-319-94776-1\_26}.
+\bibitem{MVV} K. Mulmuley, U. Vazirani and V. Vazirani, Matching is as easy as matrix inversion, \emph{Combinatorica} 7 (1987), 105--113.
+\bibitem{NSS} M. Naor, L. J. Schulman and A. Srinivasan, Splitters and near-optimal derandomization, Proc. FOCS 1995, 182--191.
+\end{thebibliography}
+\end{document}
+
