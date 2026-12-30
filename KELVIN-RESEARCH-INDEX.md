@@ -554,3 +554,5 @@ Two independently audited source packets; general conjecture outside Fey model r
 253. [Polynomial stability with r+1 adaptive entropy observations of Thoma spectra](Representation-Theory/Kelvin-Ren-Thoma-Polynomial-Adaptive-Entropy-Recovery-20261230/README.md). Uniform positive-power Wasserstein bound at fixed r, one Borel adaptive scheme independent of adversarial noise. Qualitative source consistency prior, optimum exponent unresolved.
 
 Four independently audited source packets, compiled proofs and retained diagnostics as applicable. Literature priority and external review remain provisional.
+
+254. [Rademacher orthonormal bases on singular continuous measures of every dimension](Analysis/Kelvin-YiZhang-Rademacher-ONB-Singular-Continuous-All-Dimensions-20261230/README.md). Counterexample to literal Yi–Zhang Theorem6; necessity of singular continuity on [0,1), compact examples exact dimension θ for each θ∈[0,1], also without constant coordinates. Classical Walsh/Haar basis prior, no general inverse-frequency or Cantor-measure result. Independently audited analytic proof; external priority provisional.
