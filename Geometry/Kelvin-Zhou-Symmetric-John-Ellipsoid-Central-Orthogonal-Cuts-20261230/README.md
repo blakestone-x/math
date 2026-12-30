@@ -15,3 +15,6 @@ The proof uses classical John characterization and uniqueness, the exact stadium
 - [Manuscript (TeX)](manuscript.tex)
 - [Verification and scope](VERIFICATION.md)
 
+### Companion: complete noncentral reflection equality
+
+[Proof and verification](Complete-Noncentral-Reflection-Equality/README.md) · [PDF](Complete-Noncentral-Reflection-Equality/manuscript.pdf). Removes the extra central-inversion assumption from the equality classification for orthogonal reflection cuts: exact tilted covariance and center form, unique tilt, contact characterization and a PSD feasibility test for equality bodies. Two separate analytic reviews passed. The original symmetric theorem remains prior.

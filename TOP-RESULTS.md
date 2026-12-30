@@ -1,5 +1,14 @@
 # Ranked research programs worth reading first
 
+### Kelvin: exact abelian fixed-subgroup classification and new Frobenius families (30 December)
+
+- **[Finite abelian fixed-subgroup height criterion](Group-Theory/Kelvin-Obreja-Tarnauceanu-Finite-Abelian-Fixed-Subgroups-Exact-Height-Lattice-Density-20261230/README.md)** — corrects both source Section 3 lattice/density assertions, gives full prescribed-subgroup criterion, and includes [exact counting companion](Group-Theory/Kelvin-Obreja-Tarnauceanu-Finite-Abelian-Fixed-Subgroups-Exact-Height-Lattice-Density-20261230/Prescribed-Fixed-Subgroup-Exact-Counting/README.md) (pointwise product and elementary Möbius inversion). Two analytical and two exact census reviews per scope. [Proof](Group-Theory/Kelvin-Obreja-Tarnauceanu-Finite-Abelian-Fixed-Subgroups-Exact-Height-Lattice-Density-20261230/manuscript.pdf).
+- **[Frobenius groups with abelian kernel](Group-Theory/Kelvin-Obreja-Tarnauceanu-Frobenius-Abelian-Kernel-Exact-Fixed-Subgroup-Classification-20261230/README.md)** — complete classification for this family, all subgroups realizable precisely for F_p² semidirect C_r, odd primes, determinant-one action. Infinite positive nonnilpotent families, arbitrary nonabelian kernel not claimed. [Proof](Group-Theory/Kelvin-Obreja-Tarnauceanu-Frobenius-Abelian-Kernel-Exact-Fixed-Subgroup-Classification-20261230/paper.pdf).
+
+### Kelvin: exact instability of marked-gluing Nash inequalities (30 December)
+
+- **[Exact boundary trace criterion and instability spectrum](Analysis/Kelvin-Ji-Sheng-Nash-Gluing-Exact-Boundary-Trace-Stability-Instability-Spectrum-20261230/README.md)** — full possible limit spectrum of relative energy instability, exact trace iff, quantitative one-branch concentration in the source class. [Proof](Analysis/Kelvin-Ji-Sheng-Nash-Gluing-Exact-Boundary-Trace-Stability-Instability-Spectrum-20261230/manuscript.pdf), two independent internal checks.
+
 ### Kelvin: exact Scott-square Maharam converse (30 December)
 
 - **[Scott-square sobriety and joint meet characterize Maharam algebras](Topology/Kelvin-Xi-Shen-Zhao-Scott-Square-Maharam-Exact-Converse-20261230/README.md)** — complete ccc Boolean algebras: nine equivalent conditions, including existence of positive continuous submeasure, product Scott equality, and square sobriety. The non-Maharam hyperconnected residual is intrinsically detected by irreducible disjoint-pair sets. Canonical positive direction and classical decomposition prior. [Proof](Topology/Kelvin-Xi-Shen-Zhao-Scott-Square-Maharam-Exact-Converse-20261230/manuscript.pdf); two independent analytical reviews.

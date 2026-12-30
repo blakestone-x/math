@@ -1,0 +1,11 @@
+# Verification
+
+The proof handles arbitrary finite abelian groups, including cyclic and zero groups, all prime characteristics, and actual subgroups rather than only subgroup types. It derives the socle-height inequality from a flag-preserving injection, including the characteristic-two singleton obstruction; the lattice and strict-interval-density tests are exact consequences. An independent proof of source Theorem 1.2 retains its statement; in particular it does not rely on an undefined quotient T/M in the printed proof.
+
+Two independent analytic reconstructions passed: both verified the exact height criterion, upward closure, sublattice classification, strict-interval-density classification and both source counterexamples. The revised manuscript was prepared to preserve all these scopes.
+
+Supplementary author computation: dependency-free JavaScript, run `node verify.js`. Actual exact execution passed 23 primary abelian types (all 2-groups of orders up to 32 except elementary C2^5, and all 3-groups of orders up to 27), 55,675 actual automorphisms, 468 subgroup comparisons and all 23 lattice/density classifications. Independent exhaustive checker (`node verify-independent.js`) checked the same 23 types using 229,500 endomorphisms, 55,675 automorphisms, 468 actual subgroups, of which 370 realized; every criterion, lattice and density comparison passed. Counts are regression diagnostics, not proof assumptions.
+
+Primary paper/version checked: Obreja–Tărnăuceanu arXiv:2611.07224v1, Theorem 1.2 and Section 3 (individual existence, lattice and interval-density assertions). The follow-up arXiv:2612.10229v1 is about ZM-groups. Older classical fixed-point-free and automorphism structure results and particular counting papers are credited. The 2010 Checco et al. abstract was found but its complete PDF was not accessible; no negative priority inference is drawn from that. The 2018 and 2019 rank-two fixed-count papers were directly inspected. No matching general criterion was located in the targeted searches, not a priority guarantee.
+
+No external peer review or formal proof-assistant verification claimed. The present paper is the abelian existence/classification result, not a count formula or nonabelian classification.
