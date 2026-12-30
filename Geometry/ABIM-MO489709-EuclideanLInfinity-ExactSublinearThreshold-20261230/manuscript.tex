@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{The exact sublinear-dimension threshold for finite Euclidean sets in \(\ell_\infty\)}
+\author{Blake Stone\\{\small Independent research with substantial OpenAI AI assistance}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(N_D(k)\) be the smallest dimension of an \(\ell_\infty\) target in which every \(k\)-point Euclidean set admits an embedding of distortion at most \(D\). We prove \(N_D(k)=\Theta(k)\) for \(1\le D\le\sqrt2\), while for every fixed \(D>\sqrt2\),
+\[
+N_D(k)=O_D\left(k^{1/(D^2-1)}(\log(2k))^{3/2}\right)=o(k).
+\]
+The lower bound at the critical value uses antipodal directions with strictly negative mutual inner products. The upper bound uses Gaussian linear functions modified by a Lipschitz infimum envelope: to separate a pair, it suffices that the envelope be exact at one endpoint, an event controlled by conditioning on the Gaussian's component along the pair direction. A sphere-net argument also gives a polynomial lower bound for every fixed \(D\); the sharp exponent above the threshold remains undetermined.
+\end{abstract}
+
+\section{Statement}
+For \(D\ge1\), let \(N_D(k)\) be the least positive integer \(N\) for which every \(k\)-point set \(F\) in a real Euclidean space of arbitrary finite dimension admits a map \(\Phi:F\to\ell_\infty^N\) satisfying
+\[
+D^{-1}\|x-y\|_2\le \|\Phi(x)-\Phi(y)\|_\infty\le\|x-y\|_2.
+\]
+Multiplication by \(D\) gives the equivalent noncontracting normalization. Using Fréchet distances to all but one point of \(F\) shows \(N_D(k)\le k-1\) when \(k\ge2\). AB\_IM \cite{MO} asked for improved dimension bounds with distortion fixed in March 2025, in the specific setting of Euclidean subsets. The later LeftToSolve formalization \cite{LTS} proves the general Fréchet bound with one fewer coordinate. For arbitrary finite metrics, earlier dimension--distortion tradeoffs include the work of Johnson, Lindenstrauss and Schechtman and that of Matoušek \cite{Mat}. Euclidean source geometry gives a different regime here.
+
+\begin{theorem}\label{main}
+For all \(k\ge2\) and \(1\le D\le\sqrt2\),
+\[
+\left\lceil \frac{\lfloor k/2\rfloor}{2}\right\rceil
+\le N_D(k)\le k-1.
+\]
+For each fixed \(D>1\) one also has
+\[
+N_D(k)\le C_D k^{1/(D^2-1)}(\log(2k))^{3/2},
+\]
+where \(C_D\) depends only on \(D\). In particular for fixed \(D\ge1\) the worst-case dimension is sublinear in \(k\) if and only if \(D>\sqrt2\).
+\end{theorem}
+
+\section{Antipodal obstruction at the threshold}
+Put \(m=\lfloor k/2\rfloor\). Let \(v_1,\ldots,v_m\) be unit vectors with Gram matrix having diagonal one and all off-diagonal entries \(-1/(2m)\). Such a positive definite matrix exists: the eigenvalue on the constant vector is \(1-(m-1)/(2m)>0\) and all other eigenvalues are \(1+1/(2m)>0\). Thus these are \(2m\) distinct points \(\{\pm v_i\}\), and a further distinct point can be added when \(k\) is odd.
+
+In an embedding of distortion \(D\), normalized as above, every opposite pair has at least one coordinate \(f\) such that
+\[
+|f(v_i)-f(-v_i)|\ge 2/D.
+\]
+Say that the coordinate captures that pair. For every captured index choose \(\varepsilon_i\in\{-1,1\}\) with
+\[
+f(\varepsilon_i v_i)-f(-\varepsilon_i v_i)\ge2/D.
+\]
+If a coordinate captures two distinct indices \(i,j\), adding the two inequalities and rearranging crosswise gives
+\[
+\frac4D\le
+[f(\varepsilon_i v_i)-f(-\varepsilon_j v_j)]
++[f(\varepsilon_j v_j)-f(-\varepsilon_i v_i)]
+\le2\|\varepsilon_i v_i+\varepsilon_j v_j\|_2.
+\]
+If \(\varepsilon_i=\varepsilon_j\), the last expression is strictly less than \(2\sqrt2\) by negativity of the off-diagonal Gram entry. This is impossible when \(D\le\sqrt2\). Thus any two different captured indices must have opposite signs, and a coordinate captures at most two pairs. Since every one of the \(m\) pairs must be captured, at least \(\lceil m/2\rceil\) coordinates are necessary. For \(D<\sqrt2\) the same argument with the orthonormal vectors \(e_i\) gives the even stronger bound \(m\). The strict negative inner products are what retain a linear lower bound at \(D=\sqrt2\) itself.
+
+\section{Gaussian Lipschitz envelopes}
+Fix \(D>1\) and \(F\subset\R^n\) with \(k\) distinct points. Let
+\[
+L_0=\sqrt{2\log(2k)},\qquad
+T_0=\frac{L_0}{\sqrt{D^2-1}},\qquad
+A=T_0+\frac1{T_0},\qquad L=DA.
+\]
+Assume \(k\) sufficiently large depending only on \(D\) so that \(T_0\ge1\). For smaller \(k\) absorb the Fréchet embedding into the constant.
+
+For a standard Gaussian vector \(g\) in the span of the source set, write \(g(x)=\langle g,x\rangle\), and define the random coordinate
+\begin{equation}\label{envelope}
+f_g(x)=\frac1L\min_{z\in F}\{g(z)+L\|x-z\|_2\}.
+\end{equation}
+The minimum of these \(1\)-Lipschitz functions is \(1\)-Lipschitz. Also \(f_g(x)\le g(x)/L\) by choosing \(z=x\). This infimum envelope is related to the classical Lipschitz extension formula, but the initial Gaussian function need not be Lipschitz on \(F\) with constant \(L\). We exploit the probability of exactness at a specified point rather than controlling its global Lipschitz constant before taking the envelope.
+
+Fix distinct \(x,y\in F\), put \(d=\|x-y\|_2\) and \(w=(x-y)/d\). Write
+\[
+g=-T w+g_\perp
+\]
+where \(T\) is a standard normal and the orthogonal residual \(g_\perp\) is an independent standard Gaussian on \(w^\perp\) in the source span. Consider the event \(E_y\) that
+\[
+\langle g_\perp,z-y\rangle
+\ge -L_0\|\operatorname{proj}_{w^\perp}(z-y)\|_2
+\qquad\text{for all }z\in F.
+\]
+For every nonzero residual direction, failure is a one-sided standard Gaussian tail at \(L_0\), of probability at most \(e^{-L_0^2/2}=1/(2k)\). Zero residual directions satisfy the inequality automatically. The union bound shows \(\Pr(E_y)\ge1/2\), independently of \(T\).
+
+Set \(H=\sqrt{L^2-L_0^2}\). On the event \(E_y\cap\{A\le T\le H\}\), for each \(z\in F\) we have
+\[
+\begin{aligned}
+g(z)-g(y)
+&=-T\langle w,z-y\rangle+\langle g_\perp,z-y\rangle\\
+&\ge-\sqrt{T^2+L_0^2}\,\|z-y\|_2
+\ge-L\|z-y\|_2.
+\end{aligned}
+\]
+Consequently the envelope in \eqref{envelope} is exact at \(y\): \(f_g(y)=g(y)/L\). Since \(g(x)=g(y)-Td\) and \(f_g(x)\le g(x)/L\), it follows that
+\[
+f_g(y)-f_g(x)\ge Td/L\ge d/D.
+\]
+Thus a randomly chosen coordinate captures a particular pair whenever these two independent events occur. This argument involves no bound on the aspect ratio or dimension of \(F\).
+
+It remains to estimate the probability of \(A\le T\le H\). Direct calculation gives
+\[
+\begin{split}
+H^2-A^2&=(D^2-1)(2+T_0^{-2})>0,\\
+H^2&=T_0^2+2D^2+D^2T_0^{-2}\le T_0^2+3D^2.
+\end{split}
+\]
+Since \(A\le2T_0\) and \(H\le DA\), the interval has length \(H-A\ge c_D/T_0\). Its Gaussian mass is at least its length times the density at \(H\), so
+\[
+\Pr(A\le T\le H)
+\ge c'_D T_0^{-1} e^{-T_0^2/2}
+\ge c''_D k^{-1/(D^2-1)}(\log(2k))^{-1/2}.
+\]
+After multiplying by \(\Pr(E_y)\ge1/2\), every distinct pair is captured with probability at least
+\[
+p_k=c'''_D k^{-1/(D^2-1)}(\log(2k))^{-1/2}.
+\]
+Take \(N=\lceil3\log(2k)/p_k\rceil\) independent Gaussian coordinates. Each pair fails to be captured by all coordinates with probability at most \(e^{-Np_k}\). The union bound over fewer than \(k^2\) pairs leaves positive probability of simultaneous capture. On that event, the map given by these \(N\) coordinates is nonexpanding and has lower distance ratio \(1/D\), as required. This proves the upper bound and Theorem~\ref{main}.
+
+\section{A polynomial lower bound at every fixed distortion}
+The upper bound for \(D>\sqrt2\) is not asserted sharp. The following general lower estimate shows that, even at any fixed large distortion, the worst-case target dimension is polynomial rather than logarithmic in the cardinality.
+
+\begin{theorem}
+There are absolute positive constants \(c,C\) such that for every fixed \(D\ge1\), and sufficiently large \(k\) depending on \(D\),
+\[
+N_D(k)\ge c\exp\left(\frac{C\log k}{D^2\log(1+32D)}\right).
+\]
+\end{theorem}
+\begin{proof}
+Let \(\delta=1/(16D)\) and \(m=\lfloor \log k/\log(1+32D)\rfloor\). Choose a maximal \(\delta\)-separated subset \(F\) of \(S^{m-1}\) in chord distance. The disjoint open Euclidean balls of radius \(\delta/2\) about its points lie in the ball of radius \(1+\delta/2\), so \(|F|\le(1+2/\delta)^m\le k\). Maximality makes it a net. Add extra points if necessary to attain cardinality \(k\).
+
+Given any nonexpanding distortion-\(D\) embedding of this set into \(\ell_\infty^N\), extend each of its coordinates \(f_i\) to the sphere by a \(1\)-Lipschitz extension in chord distance. For every antipodal pair \(u,-u\), choose net points \(x,y\) within \(\delta\) of them. Some coordinate has \(|f_i(x)-f_i(y)|\ge(2-2\delta)/D\); therefore
+\[
+|f_i(u)-f_i(-u)|\ge (2-2\delta)/D-2\delta\ge1/D.
+\]
+By the classical concentration of measure on the sphere, every \(1\)-Lipschitz function for spherical geodesic distance has probability at most \(C_0 e^{-c_0m t^2}\) of differing from its median by at least \(t\). Our chord-Lipschitz extensions are also geodesic-Lipschitz. A coordinate achieving the last antipodal difference must deviate from its median at one of \(u,-u\) by at least \(1/(2D)\). By symmetry the measure of the corresponding antipodal crossing event is at most \(2C_0 e^{-c_0 m/(4D^2)}\). These \(N\) events cover the whole sphere, hence
+\[
+N\ge (2C_0)^{-1}e^{c_0m/(4D^2)}.
+\]
+The definition of \(m\) gives the asserted bound.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{MO} AB\_IM, \emph{Finite-Dvoretzky theorem variant with codomain of prespecified dimension}, \href{https://mathoverflow.net/questions/489709}{MathOverflow 489709}, March 19, 2025.
+\bibitem{LTS} faddat, formal proof of the general distance-coordinate bound for MO489709, LeftToSolve, December 7, 2026, \href{https://github.com/lefttosolve2/open-math-agents/pull/205800}{PR 205800}.
+\bibitem{Mat} J. Matoušek, \emph{Note on bi-Lipschitz embeddings into normed spaces}, Comment. Math. Univ. Carolin. 33 (1992), 51--55.
+\bibitem{JL} W. B. Johnson and J. Lindenstrauss, \emph{Extensions of Lipschitz mappings into a Hilbert space}, Contemp. Math. 26 (1984), 189--206.
+\bibitem{Ledoux} M. Ledoux, \emph{The Concentration of Measure Phenomenon}, AMS, 2001.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,169 @@
+\documentclass[10pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\vc}{\operatorname{VCdim}}
+\newcommand{\AC}{\textnormal{\textsc{Achromatic Number}}}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Polynomial kernels for achromatic number on graphs of bounded VC-dimension and quadratic sparse kernels}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We connect the new polynomial Ramsey theorem for set systems of bounded VC-dimension to kernelization of \AC. For every fixed bound on neighborhood VC-dimension, the problem has a polynomial vertex kernel parameterized by the desired number $k$ of colors. Only the first homogenization step of the Ramsey theorem is necessary. Separately, an induced-star-forest capacity argument yields $O(k^2)$-vertex kernels on every fixed class of bounded expansion and $O(k^{2+\varepsilon})$-bit kernels on every fixed nowhere dense class, for each $\varepsilon>0$. On $d$-degenerate graphs we obtain $O_d(k^{d+1})$ vertices, improving the ISAAC 2025 bound $O(k^{24d+2})$ for $d\ge2$. We also give an explicit biclique-free bound. All kernels are deterministic decision kernels.
+\end{abstract}
+
+\section{Problem and results}
+A complete coloring of a finite simple graph $G$ is a proper vertex coloring in which every distinct pair of used colors occurs on the endpoints of an edge. The achromatic number $\psi(G)$ is the maximum number of colors in a complete coloring. We ask whether $\psi(G)\ge k$, with parameter $k$. Jana, Saha, Saurabh and Upasana~\cite{JSSU} ask whether a polynomial kernel exists for general graphs; they give $O(k^2)$ vertices for forests and $O(k^{24d+2})$ for $d$-degenerate graphs. We resolve the polynomial-kernel question on a broad range of graph classes, without resolving the unrestricted question.
+
+\begin{theorem}\label{thm:vc}
+For every fixed $d\ge1$, \AC\ on graphs of neighborhood VC-dimension at most $d$ has a polynomial vertex kernel. More precisely, if $e(D)>0$ is an Erd\H{o}s--Hajnal exponent for graphs of neighborhood VC-dimension at most $D$, put $E=\lceil 1/e(4d+3)\rceil$, taking $e(4d+3)\le1$. For $k\ge3$ the output has at most
+\[
+ 3k^{d+2}\binom{k}{2}^{dE}
+\]
+vertices, or is a fixed trivial instance.
+\end{theorem}
+
+\begin{theorem}\label{thm:sparse}
+The following further vertex kernel bounds hold for \AC:
+\begin{enumerate}
+\item $O_d(k^{d+1})$ on $d$-degenerate graphs for every fixed $d\ge1$;
+\item $O_t(k^{2t^2})$ on graphs excluding $K_{t,t}$ as a subgraph, for every fixed $t\ge2$;
+\item $O_{\mathcal C}(k^2)$ on every fixed class $\mathcal C$ of bounded expansion, with $O_{\mathcal C}(k^2\log(k+2))$ bits;
+\item $O_{\mathcal C,\varepsilon}(k^{2+\varepsilon})$ on every fixed nowhere dense class $\mathcal C$, for each fixed $\varepsilon>0$, also with $O_{\mathcal C,\varepsilon}(k^{2+\varepsilon})$ bits.
+\end{enumerate}
+\end{theorem}
+
+The fixed-class constants need not be supplied with the input. In each case the promise may be replaced by its subgraph closure when appropriate; nontrivial kernel outputs are induced subgraphs of the input. All size-triggered affirmative outputs follow from proved sufficient conditions, not from a search for the coloring.
+
+\section{Preliminaries}
+A partial complete $k$-coloring is a complete coloring of an induced subgraph. It extends to a complete coloring of the whole graph using at least $k$ colors: add each remaining vertex to a color class to which it has no neighbor, or use a new color if it has a neighbor in every class. This is the extension principle used in~\cite[Lemma 6]{JSSU}, attributed there to~\cite{KK}. Hence $\psi(G)\ge k$ if and only if there is a partial complete coloring with exactly $k$ colors, by restricting to $k$ classes of any larger complete coloring. We may handle $k=1,2$ and $k>|V(G)|$ directly, and subsequently assume $k\ge3$. Write
+\[
+ L=\binom{k}{2},\qquad T=L+k(k-1).
+\]
+Isolated vertices are immaterial for $k\ge2$.
+
+Distinct vertices with equal open neighborhoods are false twins. They are nonadjacent, and between two different false-twin classes the adjacency relation is uniform. Keep any $\min(k,|R|)$ vertices in every class $R$. This reduction, used in~\cite[Reduction Rule 2]{JSSU}, preserves the decision: in a partial complete $k$-coloring retain one vertex of each used color of each class, and remap these vertices injectively to the representatives kept from that class. Uniform adjacency preserves properness and all witnessed color pairs. The reverse direction follows by extension. The classes do not merge under this reduction, since a distinguishing neighbor from any original class has a retained representative with the same adjacency to both vertices. In particular the induced graph on exactly one representative per class is false-twin-free. We call this the twin quotient.
+
+We use two simple paired-vertex certificates. If $x_1y_1,\ldots,x_Ly_L$ is a matching, both endpoints sets are independent, and $x_i y_j$ is absent for $i<j$, then $\psi(G)\ge k$. Enumerate all unordered color pairs $(a_i,b_i)$ with $a_i<b_i$ in nondecreasing order of $b_i$. Give $x_i$ color $b_i$ and $y_i$ color $a_i$. Every cross edge has $i\ge j$ and hence $b_i\ge b_j>a_j$. The diagonal edges witness all pairs. This is the semi-independent matching criterion of~\cite[Lemmas 7--8]{JSSU}. In particular an induced matching of $L$ edges suffices. Second, if $x_i y_i$ is absent but $x_i y_j$ is present for every $i<j$, then any $k$ indexed pairs can be given distinct colors, assigning both vertices of each pair the same color. This also gives a partial complete $k$-coloring.
+
+\section{Bounded neighborhood VC-dimension}
+For a graph $G$, $\vc(G)$ is the VC-dimension of the set system of open neighborhoods on $V(G)$. For a binary rectangular matrix, use the maximum of the row and column set-system VC-dimensions. A submatrix of an adjacency matrix of $G$ has matrix VC-dimension at most $\vc(G)$, by symmetry and restriction of set systems.
+
+We invoke Hons' polynomial Ramsey theorem~\cite{Hons}, in the form of its first homogenization lemma. A switch matrix of size $r$ has $r$ rows and $2r$ columns, with
+\[
+ B_{i,2i-1}=0,\quad B_{i,2i}=1,\qquad
+ B_{i,2j-1}=B_{i,2j}\quad(i<j).
+\]
+If its matrix VC-dimension is at most $d$, Hons~\cite[Lemma 3]{Hons} gives a square submatrix of order at least $r^{e(4d+3)}$ using a subset of the row indices and one column from each corresponding pair. It has either diagonal zero and all entries strictly above the diagonal one, or diagonal one and all entries strictly above the diagonal zero. Entries below the diagonal need not be homogeneous. The exponent $e(D)>0$ exists by Nguyen, Scott and Seymour~\cite{NSS}; Hons proves the bound by applying this theorem to an upper-triangular auxiliary graph of VC-dimension at most $4d+3$.
+
+For clarity, a direct quantitative form of Hons' switch construction suffices. A binary matrix with $N$ distinct columns and VC-dimension at most $d\ge1$ contains a switch matrix of size $r$ whenever $N\ge3r^d$. Indeed, after choosing $i<r$ rows and $i$ column pairs, by Sauer--Shelah there are at most
+\[
+ \sum_{j=0}^d\binom{i}{j}\le(i+1)^d
+\]
+different traces on those rows. Since $2i+(i+1)^d<3r^d$, two unused columns have the same trace. As they are distinct in the original matrix, an unused row distinguishes them. Place the two columns in the order zero, one on that row and repeat. This is the switch construction of~\cite[Lemma 1 and Corollary 1]{Hons}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:vc}]
+Let $R$ be the twin quotient, of order $q$. A greedy complete coloring (the extension algorithm starting with no colors) gives a partition into $p$ independent classes. If $p\ge k$ we answer yes. Otherwise take a largest class $I$, with $N=|I|\ge q/k$. Its vertices have distinct neighborhoods in $V(R)\setminus I$, because they have distinct full neighborhoods and no neighbors in $I$. Form the binary adjacency submatrix with these columns and with rows $V(R)\setminus I$; its VC-dimension is at most $d$.
+
+Set $r=kL^E$. If $q\ge3k^{d+1}L^{dE}$ then $N\ge3r^d$, giving a switch matrix of size $r$. At least $r/k=L^E$ rows have the same greedy color. Restrict to those rows and both corresponding columns per row, preserving the switch property. All remaining rows form an independent set, as do the columns in $I$. Hons' first homogenization gives one of the two paired certificates above, of order at least $(L^E)^{e(4d+3)}\ge L$. Since $L\ge k$, in either case $\psi(R)\ge k$ and thus $\psi(G)\ge k$. We need not find the homogeneous set for a decision kernel.
+
+Otherwise retain at most $k$ vertices per original twin class. The resulting equivalent graph has fewer than $3k^{d+2}L^{dE}$ vertices. All preprocessing and the threshold comparison take polynomial time for fixed $d$; an arbitrary fixed admissible exponent may be hardcoded via the integer $E$.
+\end{proof}
+
+In particular the theorem applies to dense graph classes of bounded neighborhood VC-dimension as well as sparse classes. The recent quantitative Erd\H{o}s--Hajnal bound of Sun, Wang and Zeng~\cite[Theorem 1.2]{SWZ} states $e(D)\ge(hD)^{-D}$ for an absolute $h\ge1$. Substituting that bound gives a vertex bound of the form $k^{(Cd)^{O(d)}}$ for an absolute constant $C$. The qualitative polynomial bound uses only~\cite{NSS,Hons}.
+
+\section{A star-forest capacity lemma}
+
+\begin{lemma}\label{lem:capacity}
+Suppose $G$ has an induced star forest with nontrivial stars of leaf counts $d_1,\ldots,d_m$. If
+\[
+ \sum_{i=1}^m \min(d_i,k-1)\ge T,
+\]
+then $\psi(G)\ge k$.
+\end{lemma}
+\begin{proof}
+Maintain a missing-pair graph on the $k$ color names, initially $K_k$. For each star, if any pairs remain, choose a color $c$ of maximum degree $D\ge1$ in the missing-pair graph. Color the center $c$ and choose $\min(a_i,D)$ leaves to receive distinct still-missing neighbor colors of $c$, where $a_i=\min(d_i,k-1)$. Delete the resulting witnessed pairs. Different stars are anticomplete, and no chosen leaf has its center's color, so the partial assignment is proper.
+
+If $a_i>D$ the step exhausts all remaining pairs incident with $c$, which is never active again, and wastes at most $k-1$ units of capacity. There are at most $k$ such steps before completion. If after all stars a pair were still missing, at most $L-1$ units would have been used and at most $k(k-1)$ wasted, contradicting the sum bound. Thus all $k$ colors are used and all pairs witnessed. Extend the partial coloring.
+\end{proof}
+
+\section{Bounded expansion and nowhere dense classes}
+Cap false twins at $k$ and remove isolates, obtaining a graph $G'$ with $n$ vertices. Assume $n>0$ and $\psi(G')<k$. Suppose $G'$ has a star coloring with $s$ colors: it is proper and every two color classes induce a star forest. For each pair of classes, in each nontrivial star choose its center (either endpoint for $K_2$), mark it and mark up to $k-1$ leaves. Call a center heavy if its star has at least $k$ leaves. Let $Z$ be all marked vertices and $H$ all heavy centers. By Lemma~\ref{lem:capacity}, each color pair has capped capacity less than $T$. Each star costs at most twice its capped capacity in marks, and every heavy star contributes $k-1$ capacity. Consequently
+\begin{equation}\label{eq:marks}
+ |Z|\le2T\binom{s}{2},\qquad
+ |H|\le\frac{T}{k-1}\binom{s}{2}.
+\end{equation}
+Any unmarked vertex $v$ has a neighbor. For each neighbor $u$, the bichromatic star containing $uv$ cannot have $v$ as center, and cannot be a smaller star whose leaves were all marked. It is a heavy star centered at $u$. Thus $N(v)\subseteq H$. The open neighborhoods of unmarked vertices are therefore their traces on $H$, and each trace occurs at most $k$ times by the twin cap. If $\nu_1(G',H)$ counts distinct closed radius-one neighborhood traces on $H$, then for $H\ne\varnothing$,
+\begin{equation}\label{eq:trace}
+ n\le |Z|+k\nu_1(G',H).
+\end{equation}
+If $H$ is empty, all vertices are marked.
+
+For bounded-expansion classes, the weak coloring number $\operatorname{wcol}_2$ is bounded; for nowhere dense classes it is $O_{\mathcal C,\delta}(n^\delta)$ for every fixed $\delta>0$ on all subgraphs. These are classical characterizations~\cite{NOM,GKS}. To see the needed star coloring directly, greedily color in an ordering witnessing $\operatorname{wcol}_2$, forbidding colors of earlier vertices weakly reachable by paths of length at most two (the earlier endpoint is the minimum on the path). The coloring is proper. A bichromatic path on four vertices would contain a minimum vertex and a same-colored vertex two steps away, a forbidden coincidence. Therefore every bichromatic component is a star. So $s=O_{\mathcal C}(1)$ for bounded expansion and $s=O_{\mathcal C,\delta}(n^\delta)$ for nowhere dense classes.
+
+The radius-one neighborhood complexity theorems~\cite{RSS,EGKKPRS} give $\nu_1(G',H)=O_{\mathcal C}(|H|)$ in the first setting and $O_{\mathcal C,\delta}(|H|^{1+\delta})$ in the second, for nonempty $H$. Thus~\eqref{eq:marks}--\eqref{eq:trace} immediately yield $n=O_{\mathcal C}(k^2)$ for every reduced no-instance of bounded expansion. For a nowhere dense class, they give, for arbitrarily small fixed $\delta>0$,
+\[
+ n=O_{\mathcal C,\delta}\bigl(k^2 n^{2\delta}+
+ k^{2+\delta}n^{2\delta(1+\delta)}\bigr)
+ =O_{\mathcal C,\delta}\bigl(k^{2+\delta}n^{2\delta(1+\delta)}\bigr).
+\]
+Taking $\delta<1/4$ and dividing gives
+\[
+ n=O_{\mathcal C,\delta}\left(
+ k^{(2+\delta)/(1-2\delta(1+\delta))}\right).
+\]
+The exponent tends to two as $\delta\downarrow0$. For every fixed $\varepsilon>0$ this gives an $O_{\mathcal C,\varepsilon}(k^{2+\varepsilon})$ vertex bound.
+
+The kernel algorithms simply cap twins, remove isolates, and apply the appropriate proved threshold. The bounded expansion edge bound $O_{\mathcal C}(n)$ yields $O_{\mathcal C}(k^2\log(k+2))$ bits in a relabeled edge-list encoding. The nowhere dense depth-zero density bound $O_{\mathcal C,\delta}(n^{1+\delta})$ holds for each fixed $\delta>0$~\cite{NOM,GKS}. Taking a smaller auxiliary vertex exponent and sufficiently small density exponent, and absorbing the logarithm, gives $O_{\mathcal C,\varepsilon}(k^{2+\varepsilon})$ bits. This proves Theorem~\ref{thm:sparse}(3)--(4).
+
+\section{Explicit bounds for degeneracy and biclique exclusion}
+Take a maximal matching $M$, with $m=|M|$, and form its conflict graph $J$: two matching edges conflict if some real edge joins their endpoints. An independent set in $J$ is an induced matching in $G$. For every $h$-vertex induced subgraph of $J$, the number of its edges is at most the number of edges in the subgraph of $G$ induced by the $2h$ corresponding matching endpoints. We use the standard matching-conflict kernel framework for induced matching, as in~\cite[Chapter 3]{Koana}. If the greedy minimum-degree independent set in $J$ contains $L$ edges, answer yes. Otherwise $C=V(M)$ is a vertex cover of size $2m$, and $I=V(G)\setminus C$ is independent. We cap false twins in $I$ and keep $C$ unchanged.
+
+\subsection{Degenerate graphs}
+In a $d$-degenerate graph every $h$-vertex induced subgraph has at most $dh$ edges. Thus every $h$-vertex induced subgraph of $J$ has at most $2dh$ edges, so the greedy procedure gives at least $m/(4d+1)$ independent vertices. In the nontrivial branch
+\[
+ |C|\le C_0:=2(4d+1)(L-1).
+\]
+Let $I_>$ consist of vertices in $I$ with degree at least $d+1$. Counting edges in $G[C\cup I_>]$ gives $(d+1)|I_>|\le d(|C|+|I_>|)$, or $|I_>|\le d|C|$. Let $I_\le=I\setminus I_>$, ignoring isolated vertices, and for $c\in C$ put $D(c)=|N(c)\cap I_\le|$.
+
+Assume $\psi(G)<k$. We claim
+\begin{equation}\label{eq:sample}
+ \sum_{c\in C}\min(D(c),k-1)\le B:=(d+1)2^d T.
+\end{equation}
+Properly color $G[C]$ using at most $d+1$ colors in a degeneracy order, and fix an independent class $A$. Select each $c\in A$ independently with probability $1/2$, giving $X$. Include every vertex of $I_\le$ with exactly one neighbor in $X$. These vertices and $X$ induce a star forest. Conditional on $c\in X$, each of its $D(c)$ possible leaves survives with probability at least $2^{-(d-1)}$. For $0\le x\le D$ with $D>0$ we have
+\[
+ \min(x,k-1)\ge x\min(D,k-1)/D.
+\]
+Thus the expected capped capacity of this forest is at least $2^{-d}\sum_{c\in A}\min(D(c),k-1)$, treating $D(c)=0$ as zero contribution. But each outcome has capacity less than $T$ by Lemma~\ref{lem:capacity}. Sum over the at most $d+1$ classes to prove~\eqref{eq:sample}. Random selection is an argument for a deterministic size bound, not a randomized algorithm.
+
+Now let $H=\{c\in C:D(c)\ge k-1\}$. By~\eqref{eq:sample}, $|H|\le\lfloor B/(k-1)\rfloor$. There are at most $B$ vertices in $I_\le$ that touch a vertex in $C\setminus H$, by summing degrees of those cover vertices. Every remaining vertex in $I_\le$ has neighborhood of size at most $d$ contained in $H$. There are at most $\sum_{j=0}^{d}\binom{|H|}{j}$ such types; each has at most $k$ retained representatives. The total order of the reduced no-instance is at most
+\[
+ (d+1)C_0+B+k\sum_{j=0}^{d}\binom{\lfloor B/(k-1)\rfloor}{j}
+ =O_d(k^{d+1}).
+\]
+The deterministic kernel compares its reduced order with this explicit threshold. Its edges are at most $d$ times its vertices. This proves Theorem~\ref{thm:sparse}(1).
+
+\subsection{Biclique-free graphs}
+Fix $t\ge2$ and exclude $K_{t,t}$ as a subgraph. By the K\H{o}v\'ari--S\'os--Tur\'an bound~\cite{KST}, an induced subgraph on $u$ vertices has $O_t(u^{2-1/t})$ edges. Therefore every $h$-vertex induced subgraph of $J$ has a vertex of degree $O_t(m^{1-1/t})$. The greedy procedure finds an induced matching of size $\Omega_t(m^{1/t})$. In the nontrivial branch $|C|=O_t(k^{2t})$.
+
+Each outside vertex with degree at least $t$ contains a $t$-subset of $C$ in its neighborhood. Any particular $t$-subset belongs to at most $t-1$ such neighborhoods of distinct outside vertices, or else there is a $K_{t,t}$ subgraph. So there are at most $(t-1)\binom{|C|}{t}$ high vertices. The remaining vertices have at most $\sum_{j=0}^{t-1}\binom{|C|}{j}$ neighborhood types, each retained at most $k$ times. In total the kernel has $O_t(k^{2t^2})$ vertices, giving Theorem~\ref{thm:sparse}(2). Ordinary subgraph exclusion, not merely induced biclique exclusion, is used here.
+
+These results establish polynomial kernelization across dense bounded-VC-dimension classes and quantitatively stronger sparse regimes than the known general degeneracy kernel. The unrestricted polynomial-kernel question remains open.
+
+\begin{thebibliography}{99}
+\bibitem{JSSU} S. Jana, S. Saha, S. Saurabh, A. Upasana. Parameterized Reunion with Achromatic Number. ISAAC 2025, LIPIcs 359, 42:1--42:20. doi:10.4230/LIPIcs.ISAAC.2025.42.
+\bibitem{KK} G. Kortsarz, R. Krauthgamer. On Approximating the Achromatic Number. SIAM Journal on Discrete Mathematics 14(3) (2001), 408--422. doi:10.1137/S0895480100379579.
+\bibitem{Hons} T. Hons. A polynomial Ramsey statement for bounded VC-dimension. European Journal of Combinatorics 133 (2026), 104303. arXiv:2502.20461v2, especially Corollary 1 and Lemmas 2--3.
+\bibitem{NSS} T. Nguyen, A. Scott, P. Seymour. Induced subgraph density. VI. Bounded VC-dimension. Advances in Mathematics 482A (2025), 110601.
+\bibitem{SWZ} S. Sun, Y. Wang, J. Zeng. A Single-Exponential Erd\H{o}s--Hajnal Bound for Graphs of Bounded VC-Dimension. arXiv:2607.09049v1, 2026, Theorem 1.2.
+\bibitem{NOM} J. Ne\v{s}et\v{r}il, P. Ossona de Mendez. Grad and classes with bounded expansion I. Decompositions. European Journal of Combinatorics 29 (2008), 760--776; and On nowhere dense graphs. European Journal of Combinatorics 32 (2011), 600--617.
+\bibitem{GKS} M. Grohe, S. Kreutzer, S. Siebertz. Characterisations of Nowhere Dense Graphs. FSTTCS 2013, LIPIcs 24, 21--40, especially Theorems 3.1--3.3. doi:10.4230/LIPIcs.FSTTCS.2013.21.
+\bibitem{RSS} F. Reidl, F. S\'anchez Villaamil, K. Stavropoulos. Characterising bounded expansion by neighbourhood complexity. European Journal of Combinatorics 75 (2019). arXiv:1603.09532.
+\bibitem{EGKKPRS} K. Eickmeyer, A. C. Giannopoulou, S. Kreutzer, O.-j. Kwon, M. Pilipczuk, R. Rabinovich, S. Siebertz. Neighborhood Complexity and Kernelization for Nowhere Dense Classes of Graphs. ICALP 2017, LIPIcs 80, 63:1--63:14. arXiv:1612.08197.
+\bibitem{Koana} T. Koana. New Parameterized Algorithms for Matching and Packing Problems. PhD thesis, TU Berlin, 2024, Chapter 3.
+\bibitem{KST} T. K\H{o}v\'ari, V. T. S\'os, P. Tur\'an. On a problem of K. Zarankiewicz. Colloquium Mathematicum 3 (1954), 50--57.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,7 @@
+# Verification and sources
+
+- Primary Huang, arXiv:2612.29229v1 (December 17), actual Theorem 1.1, Sections 1–3: exact rank-two mean endpoints and lattice-shift mechanism explicitly credited. The present all-rank uniform/ordinary exponents, common point-mass subsequences, full rank-two weak spectrum, and discrete moving moment model are distinct.
+- Bérczes–Dujella–Hajdu, JNT 138 (2014), 48–68, Theorems 2.2–2.3, and classical three-distance theorem: actual spacing antecedents; Haynes–Roeder multidimensional harmonic oscillator spacing work. Languasco–Luca–Moree–Togbé 2025, Question 4.1: original two-prime context.
+- Independent mathematical reconstruction of all-rank endpoint and intermediate-crossing proof, rank-two weak-limit classification and moving discrete moments, including the global shortest-gap floor beyond the next denominator, near-cutoff rare spikes, and boundary estimates for all positive moment powers.
+- Direct own repository exact source search and live WRS registry (14,045 entries) returned no exact source match. Focused historical searches for multidimensional normalized mean gap exponents, empirical rank-two exponent mixtures, and moving moment model found the source and related actual spacing work, not the stated results. Searches are bounded, not a claim of exhaustive novelty.
+- The scope is normalized log-gap exponents, not raw-spacing distributions or a new Diophantine theorem for logarithms of algebraic numbers.

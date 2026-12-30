@@ -2,6 +2,7 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Algebra | [Asymptotic L'vov–Kaplansky over arbitrary fields](Algebra/Vitas-LvovKaplansky-ArbitraryFields-FullAsymptotic-20261230/README.md): full characteristic-zero extension of the complex result, plus a uniform large-characteristic noncommutator theorem. |
 | Metric geometry | [Sublinear distortion for every finite diversity](Geometry/BryantTupper-Kaminski-AllWeightedDiversityEmbedding-SublinearNThreeQuartersLogQuarterUpper-20261230/README.md): general upper improves O(n) to O(n^(3/4) log^(1/4) n), with square-root lower; [metric-only obstruction](Geometry/BryantTupper-Kaminski-DiversityEmbedding-SquareRootLower-UnweightedNearMatchingUpper-MetricOnlyLinearObstruction-20261230/README.md) is linear. |
 | Convex geometry | [Schneider’s relative Nakajima conjecture](Geometry/AlvarezPaiva-Schneider-RelativeNakajima-CartesianProductCounterexamples-AllEvenDimensions-20261230/README.md): Explicit nonsymmetric Cartesian products refute the unrestricted conjecture in every even dimension ≥4; smooth exact and 3D cases remain open. |
 | Group theory | [Signed two-transitive designs](Algebra/Barth-CentralSignedMultipleTransitivity-ExactDerangementClassMomentLattice-20261230/README.md): Both central module conjectures of Barth (2016); [alternating-group classification](Algebra/MullerNagyBarth-AlternatingSignedTwoTransitivity-ExactIntegralPairActionLattice-20261230/README.md) shows inversion parity is the only relative lattice obstruction for n≥7. Signed integer coefficients, not sharply transitive sets. |

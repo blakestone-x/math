@@ -7,3 +7,5 @@ The unweighted-to-weighted transfer uses a cap operation on L1 cut mixtures and 
 The exact unrestricted worst-case order remains open: the companion affine-plane result gives Ω(sqrt(n)). The upper bound uses the full diversity or weighted hypergraph, not only its induced metric.
 
 [Paper (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Companion paper](https://github.com/blakestone-x/math/tree/b38e7689741d51be577381b3803edd7510a15dd5/Geometry/BryantTupper-Kaminski-DiversityEmbedding-SquareRootLower-UnweightedNearMatchingUpper-MetricOnlyLinearObstruction-20261230) · [Original open problem](https://arxiv.org/abs/1712.01960)
+
+[Lean proof of the finite cut-mixture capping lemma](Lean/DiversityCap/README.md)
