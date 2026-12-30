@@ -250,4 +250,7 @@
 | Geometry / regularity | [Sharp C²,¹ surface-area regularity for spherical convex hulls](Geometry/Kelvin-Inscribed-Convex-Hull-Surface-Area-Sharp-C21-20261230/README.md): general twice differentiable hull area with locally Lipschitz Hessian despite polygonal facet flips, and explicit third-derivative obstruction for every n≥5. Classical cotangent identities credited. |
 | Flagship geometry | [Robust ten-edge localization for the eight-vertex C triangulation](Geometry/Kelvin-HoehnerLedford-Eight-Vertex-Area-Ten-Remaining-Types-20261230/C-Robust-Ten-Edge-Relative-Rotation-Certificate/README.md): global conditional proof with 129,020 verified interval nodes; unrestricted maximum remains open. |
 
+| Number theory | [Euler–Ramanujan quadratic identities](Number-Theory/Vorobtsov-EulerRamanujan-QuadraticIdentities-ExactConicEndpointClassification-And172System-20261230/README.md): complete rank-three endpoint criterion, exact equivalence of known conics, and positive-base w=172 system with sharp max coefficient 268. |
+| Probability | [Positive infinitely divisible chains](Probability/Grabchak-PositiveIDChainability-ArbitraryMassSequences-AllCycles-SymbolicDynamics-20261230/README.md): realizes arbitrary positive mass and mean itineraries, classifies finite cycles, and conjugates compact mean alphabets to the full one-sided shift. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
