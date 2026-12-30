@@ -369,4 +369,6 @@
 | Probability | [Ξ-coalescent diversity and Gibbs rigidity](Probability/AlbuquerqueMacedoOspina-XiCoalescent-GibbsRigidity-UniversalDiversity-PositivePDObstruction-20261230/README.md): universal almost-sure logarithmic and polynomial diversity, full zero-index classification, and exclusion of every positive-index two-parameter Poisson–Dirichlet law with constant mutation. |
 | Formal mathematics | [Actual finite-grid contraction in Lean](Graph-Algorithms/KozmaTan-OptimalDiscretization-FullOneThirdBalance-CactusContraction-20261230/Lean/KozmaTan/README.md): 40 declarations including actual quotient forest and at most four degree-one vertices per component. |
 
+| Algorithms | [Minimum Sum Coloring above maximum matching](Theoretical-Computer-Science/MishraPawarPurohitRoySaurabh-MinSumColoring-AboveMaximumMatching-FPT-WeightedBooleanBackboneCSP-20261230/README.md): affirmative resolution of FSTTCS 2026 §6 fixed-parameter question via weighted Boolean-backbone CSP and treewidth reduction. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
