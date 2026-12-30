@@ -187,4 +187,6 @@
 
 | Algebra | [Weber self-Bézoutiant image](Algebra/Weber-SelfBezoutiant-ExactRealImage-NinePolynomialSignTests-20261230/README.md): exact quantifier-free real image criterion by nine polynomial sign tests independent of degree, complete real fibers and exact inertia; minimizing the test count remains open. |
 
+| Formal convex analysis | [Canonical symmetric row quotient](Analysis/Solberg-MatrixLogarithmConvexity-MO478522-ExactFinitePSDClassification-SupportGraphTrichotomy-20261230/Lean/ClassQuotient/README.md): 21 additional Lean declarations yielding the exact finite simplex tangent Hessian criterion for singular matrices as well; 73 total. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

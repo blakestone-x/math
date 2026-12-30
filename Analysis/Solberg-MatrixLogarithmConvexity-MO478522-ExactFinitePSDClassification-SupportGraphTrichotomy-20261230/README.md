@@ -20,3 +20,5 @@ The same criterion determines strict convexity and gives an exact polynomial-tim
 [Companion: arbitrary nonsymmetric matrices and directed support patterns](../Solberg-MatrixLogarithmConvexity-NonsymmetricAllMatrices-ProportionalRowCriterion-DirectedSupportTrichotomy-20261230/README.md)
 
 [Lean formalization of symmetric finite Hessian and singular kernel classes](Lean/MatrixHessian/README.md)
+
+[Full canonical row quotient and simplex-tangent Hessian criterion in Lean (73 declarations together)](Lean/ClassQuotient/README.md)
