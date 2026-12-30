@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Vertex-cover interdiction is fixed-parameter tractable by treewidth}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}\renewcommand\labelitemi{$\bullet$}
+\maketitle
+\begin{abstract}
+Vertex Cover Interdiction asks whether at most \(t\) allowed vertices can intersect every vertex cover of cardinality at most \(k\). Although this problem is \(\Sigma_2^p\)-complete on general graphs, we establish fixed-parameter tractability by treewidth alone. We truncate the inner minimum-cover response table to a bounded range relative to its full-bag value, and prove that this pruning preserves the global optimum for every forbidden set. The outer optimization then requires only finitely many normalized response profiles per bag, plus the interdiction budget and one scalar baseline. The approach also handles interdiction of minimum covers. A simpler single-exponential treewidth algorithm follows in the bipartite case.
+\end{abstract}
+
+\section{Main result}
+Let \(G=(V,E)\) be a finite simple undirected graph. Given an allowed set \(B\subseteq V\) and nonnegative integers \(t,k\), Vertex Cover Interdiction asks whether there is \(X\subseteq B\) of size at most \(t\) meeting every vertex cover of size at most \(k\). Minimum Vertex Cover Interdiction asks the same for all minimum vertex covers.
+
+Gr\"une and Wulf \cite{grune} established \(\Sigma_2^p\)-completeness of Vertex Cover Interdiction on unrestricted graphs. Ito, Kakimura, Kamiyama, Kobayashi and Okamoto \cite{ito} studied the bipartite case, with NP-completeness and parameterized results, and showed \(\Sigma_2^p\)-completeness for minimum-cover interdiction on general graphs in Appendix A. A weighted formulation of this blocking model was studied by Wei and Walteros \cite{wei}. We give a structural algorithm for the unweighted case on general graphs. The treewidth parameterization is a strengthening beyond the parameters studied in \cite{ito}, not an explicitly numbered open question there. Recent logical approaches to quantifying over optimal sets \cite{gima} address optimality predicates; here the inner optimum itself varies with an outer forbidden set and we compute its response directly.
+
+\begin{theorem}\label{main}
+Vertex Cover Interdiction on general graphs is fixed-parameter tractable by treewidth alone. Given a width-\(w\) tree decomposition it admits a deterministic algorithm with running time
+\[
+2^{O(2^w\log(w+3))}\,|\mathrm{input}|^{O(1)},
+\]
+including witness recovery. The same holds for Minimum Vertex Cover Interdiction. Neither \(k\) nor \(t\) is an additional parameter.
+\end{theorem}
+
+\section{The inner response}
+For a forbidden set \(X\), let
+\[
+c_G(X)=\min\{|C|: C\text{ is a vertex cover of }G,\ C\cap X=\varnothing\},
+\]
+with value \(+\infty\) if impossible. The objective is to test whether \(\max_{X\subseteq B,\ |X|\le t}c_G(X)>k\). If \(t\ge2\) and \(B\) contains an edge, its two ends already give a positive answer. In the remaining cases all allowable \(X\) are independent, either because \(B\) is independent or \(t\le1\). Thus \(V\setminus X\) is always a feasible cover. Clamp \(t\le|B|\); if \(k\ge|V|\) the nontrivial case is negative.
+
+Use a rooted nice tree decomposition with empty root and leaves, introduce-vertex, forget-vertex, introduce-edge and join nodes. Each edge is introduced once with both ends present. At node \(a\), let \(W_a\) be its bag, \(V_a\) the union of bags in its subtree, \(I_a=V_a\setminus W_a\), and \(E_a\) the edges introduced in the subtree. All edges incident to \(I_a\) belong to \(E_a\), and the only possible edges from \(V_a\) to the outside meet its bag. Child interiors and introduced edges at a join are disjoint.
+
+For now fix any full independent forbidden set \(X\). At each node a cost table is indexed by \(S\subseteq A_a=W_a\setminus X\) prescribing the exact membership in the cover on the bag. It counts only selected interior vertices, not bag vertices. Let \(c_a(S)\) be the value computed before the local pruning rule and \(\widehat c_a(S)\) the value after pruning. Compute the pre-pruning table using the retained tables at the children:
+\begin{itemize}
+\item Empty leaf: value zero.
+\item Introduce vertex \(v\): use the child state \(S\setminus\{v\}\) with no cost.
+\item Introduce edge \(uv\): keep child value if \(u\in S\) or \(v\in S\), and use \(+\infty\) otherwise.
+\item Forget vertex \(v\): if \(v\in X\) use the child value for \(S\). Otherwise use
+\[
+\min\{\widehat c_{\rm child}(S),\,1+\widehat c_{\rm child}(S\cup\{v\})\}.
+\]
+\item Join: add the two child values for \(S\).
+\end{itemize}
+The local pruning rule is
+\[
+\widehat c_a(S)=\begin{cases}
+c_a(S),&c_a(S)\le c_a(A_a)+|W_a|,\\
++\infty,&\text{otherwise}.
+\end{cases}                                                 \tag{1}
+\]
+The full-bag value is finite. Every finite entry is realized by an actual partial cover of \((V_a,E_a)\) avoiding \(X\), with the prescribed bag membership, by the recurrences. Moreover these tables, before and after pruning, are nonincreasing under inclusion of their allowed-bag states: introducing/forgetting vertices preserves the relation, coverage at edge introduction is monotone, and a join sums nonincreasing functions. The full state remains finite by induction using independence of \(X\), and the pruning threshold is uniform within a node so pruning also preserves monotonicity. In particular the full state is always cheapest and never pruned.
+
+We do not claim that retained states yield the unrestricted minimum interior cost for each fixed boundary assignment. Only exactness at the root is needed.
+
+\begin{lemma}\label{safe}
+For every independent forbidden set \(X\), the pruned table at the empty root equals \(c_G(X)\).
+\end{lemma}
+\begin{proof}
+Fix a global minimum vertex cover \(C^*\) avoiding \(X\). Induct on the decomposition to show that the retained state for \(S=C^*\cap W_a\) has finite cost at most \(|C^*\cap I_a|\). At an empty leaf this is immediate. The usual recurrences give this inequality before pruning by using the child states induced by \(C^*\); at a forget node take the branch prescribed by its membership in \(C^*\), and at a join use disjoint interiors.
+
+If this entry were pruned, then
+\[
+|C^*\cap I_a|\ge c_a(S)>c_a(A_a)+|W_a|.
+\]
+Replace the interior part of \(C^*\) by a genuine partial-cover witness of the full state \(A_a\), and enlarge the bag membership to \(A_a\). Keep all other vertices of \(C^*\) in the cover. Every edge in \(E_a\) is covered by the replacement. All other edges stay covered: none meets \(I_a\), and bag membership has only increased. The modified cover avoids \(X\), and its cost has increased by at most
+\[
+c_a(A_a)-|C^*\cap I_a|+|W_a|<0,
+\]
+contradicting the minimum property of \(C^*\). Thus the state survives, and the induction holds even after earlier prunings. At the empty root the cost is at most \(|C^*|\), and every finite cost there is realized by a global cover avoiding \(X\), so equality follows.
+\end{proof}
+
+\section{Outer optimization by normalized profiles}
+For fixed \(X\) the inner algorithm is a deterministic calculation on the tree. By monotonicity and (1), the normalized retained profile
+\[
+d_a(S)=\widehat c_a(S)-\widehat c_a(A_a),
+\]
+where \(+\infty\) is retained as a symbol, takes values in \(\{0,1,\ldots,|W_a|\}\cup\{+\infty\}\). This gives a finite collection of possible profiles depending only on bag size, even when the unnormalized costs are large.
+
+We now choose \(X\) inside the dynamic program. At each node retain records of the form
+\[
+(Y,j,d,\lambda),
+\]
+where \(Y\subseteq B\cap W_a\) is the forbidden part of the bag, \(j\) counts forbidden interior vertices, \(d\) is a normalized profile over subsets of \(W_a\setminus Y\), and \(\lambda\) is the unnormalized full-state baseline. Retain only records with \(j+|Y|\le t\), and only the largest \(\lambda\) for a given triple \((Y,j,d)\). Every retained record represents an actual partial forbidden set and its pruned inner process.
+
+At an empty leaf initialize the empty forbidden set and zero budget and cost. At a vertex introduction, choose whether the new vertex lies in \(Y\), allowing forbidden status only for vertices in \(B\). At edge introduction discard if both ends are forbidden and otherwise apply the inner edge constraint. At a forget node remove the vertex from \(Y\), incrementing \(j\) if it was forbidden. At a join combine child records agreeing on \(Y\), and sum their interior budget counts. In each transition reconstruct the child inner tables as \(\lambda+d\) on finite entries, apply the corresponding inner recurrence, normalize and prune by (1), and aggregate the resulting records by keeping the largest baseline for each triple.
+
+Discarding smaller baselines is exact. Shifting all finite costs of a child table by the same constant (without changing its infinite entries) shifts every finite resulting cost, including its full-state baseline, by precisely that constant. This follows directly from the recurrences; at a join the shifts add. Normalization and pruning only compare differences from the full-state baseline. Consequently the resulting profile and outer parameters do not depend on the discarded baseline, and replacing it by a greater baseline cannot decrease the new one.
+
+More precisely, an induction establishes that every retained record is realized by some partial forbidden choice and, for every feasible partial choice, its normalized triple is represented with at least its true baseline in the pruned inner calculation. The transition operations build actual forbidden choices; at a join representatives agree on the bag, their interiors are disjoint and there is no edge between the interiors, so compatibility is independent of their particular choices. Budget and edge feasibility are enforced in the transitions. The dominance statement follows from translation equivariance. At the empty root, all records represent global forbidden sets and their baselines are exact by Lemma~\ref{safe}. The maximum over budget-feasible root baselines is therefore precisely \(\max c_G(X)\). Comparing to \(k\) decides the problem. Backtracking the stored predecessor records recovers an optimizing forbidden set.
+
+At a bag of size \(b\le w+1\), there are at most
+\[
+2^b(t+1)(b+2)^{2^b}
+\]
+normalized-state triples. A join enumerates pairs with the same forbidden bag membership. The operations on each profile use at most \(O(2^b)\) arithmetic operations on counts bounded by the input size or the infinite symbol. All thresholds and baselines have ordinary polynomial bit complexity. The bound in Theorem~\ref{main} follows from the size of a nice decomposition. For an input graph alone a tree decomposition of width bounded by a function of treewidth can be found in fixed-parameter time by standard decomposition algorithms. For minimum-cover interdiction, compute the minimum cover size by the usual one-tier treewidth dynamic program and use it as \(k\). This proves Theorem~\ref{main}.
+
+\section{A single-exponential bipartite algorithm}
+For bipartite graphs, the source's duality framework gives a simpler algorithm.
+\begin{theorem}
+On bipartite graphs, Vertex Cover Interdiction with supplied tree decomposition of width \(w\) is decidable in time \(9^{w+1}|\mathrm{input}|^{O(1)}\), deterministically.
+\end{theorem}
+\begin{proof}
+Use the independent-forbidden-set preprocessing from Section 2. By the weighted vertex-cover / integral \(b\)-matching duality in \cite[Section~4.1]{ito}, an independent set \(X\) meets every cover of size at most \(k\) if and only if there is an edge multiset of size \(k+1\) with capacities \(k+1\) on \(X\) and one elsewhere. Since \(X\) is independent, every edge has an endpoint of capacity one, so there can be no repeated edge. Equivalently we seek a simple edge set \(M\) of size at least \(k+1\) such that every vertex outside \(B\) has \(M\)-degree at most one, and at most \(t\) vertices have \(M\)-degree at least two. Those higher-degree vertices are the required forbidden set; any oversized edge set can be truncated to size \(k+1\).
+
+Use an edge-subset dynamic program with the same nice decomposition. At every bag record each vertex's degree in the selected, introduced edges, truncated to \(0,1,2\). Reject truncated degree two for nonselectable vertices. Record also the number of forgotten degree-two states, at most \(t\), and store the maximum edge count for that record. At vertex introduction the new degree is zero; at edge introduction choose whether to include the edge, updating endpoints and count. Forget nodes charge the budget if the forgotten vertex has truncated degree two. Joins add the truncated degree values componentwise and truncate again, adding the forgotten-budget and edge counts. The two child edge sets and interiors are disjoint. These recurrences exactly enumerate feasible edge sets. There are at most \(3^{w+1}(t+1)\) states per bag and at most \(9^{w+1}(t+1)^2\) pairs per join. At the root test for an edge count at least \(k+1\); a witness is recoverable by backtracking.
+\end{proof}
+
+\paragraph{Acknowledgment.} OpenAI AI assistance was used in mathematical exploration, proof development and independent checking.
+\begin{thebibliography}{9}\raggedright
+\bibitem{grune} C. Gr\"une and L. Wulf. Completeness in the Polynomial Hierarchy for Many Natural Problems in Bilevel and Robust Optimization. IPCO 2025, LNCS 15620, 256--269.
+\bibitem{ito} T. Ito, N. Kakimura, N. Kamiyama, Y. Kobayashi, Y. Okamoto. Vertex Cover Interdiction in Bipartite Graphs. ISAAC 2026, LIPIcs, 40:1--40:13. DOI:10.4230/LIPIcs.ISAAC.2026.40; arXiv:2609.24624v1.
+\bibitem{wei} N. Wei and J. L. Walteros. On Supervalid Inequalities for Binary Interdiction Games. 2023 preprint, Example 3. \url{https://optimization-online.org/wp-content/uploads/2023/03/SVI-in-BIGs.pdf}.
+\bibitem{gima} T. Gima. Quantifying over Optimal MSO-Definable Sets on Graphs of Bounded Clique-Width. arXiv:2608.20175v1, 2026.
+\end{thebibliography}
+\end{document}

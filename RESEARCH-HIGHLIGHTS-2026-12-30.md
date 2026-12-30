@@ -2,6 +2,9 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Number theory | [Full Hausdorff dimension of greedy Egyptian underapproximations](Number-Theory/KovacTang-EgyptianUnderapproximations-FullHausdorffDimension-20261230/README.md): full dimension for unique greedy optimality at every order, and local full dimension of eventual greediness in every interval, even on non-Liouville transcendental targets. |
+| Algebra | [Complete long-index nilpotent algebra classification](Algebra/Shchastnyi-MaximalCommutativeNilpotentMatrixAlgebras-IndexNMinusTwo-AllFields-20261230/README.md): arbitrary-field conjugacy classification for maximal commutative nilpotent matrix algebras of index n−2, n≥7. |
+| Graph algorithms | [General graph vertex-cover interdiction](Graph-Algorithms/ItoEtAl-VertexCoverInterdiction-GeneralGraph-TreewidthFPT-20261230/README.md): fixed-parameter tractability by treewidth alone, with a normalized response-profile algorithm. |
 | Geometric measure theory | [Finite-dimensional Besicovitch half-density counterexamples](Analysis/WangZhao-BesicovitchHalf-FiniteDimensionalUniformlyConvexCounterexamples-20261230/README.md): a near-isometric finite-dimensional embedding for all doubling ultrametric-like metrics, yielding counterexamples in uniformly convex finite-dimensional normed spaces. |
 | Formal mathematics | [Every nonzero binary modular-hole invariant in Lean](Number-Theory/HongZhaoQi-BinaryElementaryGroups-ExactModularHoleInvariants-DivisibleCodes-20261230/Lean/NonzeroModularHoles/README.md): actual least forcing length, including Walsh, parity-check kernel, and extremizers. |
 | Graph algorithms | [Bounded-degree vertex-cover interdiction](Graph-Algorithms/ItoEtAl-VertexCoverInterdiction-BoundedDegreeThreshold-20261230/README.md): deterministic one-sided degree-three algorithm, randomized unrestricted degree-three algorithm, and planar degree-four NP-hardness. |

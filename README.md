@@ -16,6 +16,7 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Number theory | [Greedy Egyptian underapproximations](Number-Theory/KovacTang-EgyptianUnderapproximations-FullHausdorffDimension-20261230/README.md) | Exact full Hausdorff dimension of the always-uniquely-greedy set and local full dimension of eventual greediness, despite the known Lebesgue measure-zero result. |
 | Measure theory | [Upper box-counting inner regularity](Geometry/HrusakZindulka-UpperBoxCountingSubmeasure-ExactInnerRegularityPhase-20261230/README.md) | Negative answer to Question 3.5 for every $0<s<n$, extended to an exact phase for all continuous gauges. |
 | Geometric analysis | [Tangential Minty surjectivity](Geometry/ChaipunyaPischke-TangentialMinty-Negative-ProperCAT0-AndExplicitHadamardManifold-20261230/README.md) | Explicit three-pair counterexamples on the smooth Hadamard manifold $\mathbb H^2\times\mathbb R$ answer two domain and surjectivity questions negatively. |
 | Algebra | [Central simple algebra centralizers](Algebra/MishraSingh-CentralSimpleAlgebra-CentralizerTypes-ExactClassification-20261230/README.md) | Exact all-field classification, including inseparable primary factors; degree and index recovered with two exceptional ambiguities. |
