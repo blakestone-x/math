@@ -9,3 +9,5 @@ This answers the analytic k = 1 subclass of [Dobbins et al., Question 1, Section
 **What is established here.** The graph classification uses elementary analytic half-germ matching and a split graph; the converse uses interpolation and a finite-dimensional submersion argument and gives a controlled parametrization degree. A polynomial height lift gives a genuine analytic embedding. The older normalization structure for semialgebraic curves is credited to Fernando–Gamboa (2012) and Fernando (2025), the local analytic branch factorization to classical theory and Kurdyka (2017), and the neighboring implicit algebraic nodal realization to Santos. We do not claim first semialgebraic normalization or a new unrestricted shadow theorem. See the manuscript's prior-work paragraph.
 
 **Files.** `manuscript.tex` contains the proof and references; `VERIFICATION.md` describes independent analytical checks. No computational experiment is required.
+
+**Companion:** [Exact Euler-trail cover number for analytic curve unions](Exact-Euler-Trail-Cover-Number/README.md): minimum components max(1,o/2), simultaneous polynomial realizations and disjoint embedded analytic circles.

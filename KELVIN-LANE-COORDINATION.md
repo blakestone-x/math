@@ -1,5 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 16:02 UTC. Source/scope reservations only, not unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, primary versions, rolling 90-day and older prior sources. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 Problem 7.3 | Stationary one-module symmetry; general module cross equality | Positive symmetric module reduction audited on main; broader signed module in review; arbitrary symmetry open |
+| Logic | Carnevale–Feller–Karl–Pinsker 2612.46848v1 | Full bounded-exponent abelian subgroup-lattice intervals | Audited packet |
+| Geometry | Pejó–Földvári 2612.46944v1 | Analytic graph images and exact family cover | Audited packet |
+| Statistics | Ye–Qiu–Zhang 2612.46642v1 | Repeated-marginal MMD moment and tail calibration | Audited packet |
+| Queueing | Shi–Feng 2612.46685v1 | Heterogeneous capacity and Poisson strict interior | Audited packet |
+| Functional analysis | Yan–Zheng 2612.45845v1 | Strong-domain radial Toeplitz spectrum and algebra; optimal length follow-on | Core audited; length follow-on reserved |
+| Algebra | Gao 2612.47084v1 | Symplectic finite-precision lifting beyond determinant | Active screening and proof candidate |
+| Analysis | Kato–Wang 2612.46993v1 | Entropic map stability | Active screening |
+| Mathematical systems | Guiver 2612.45698v1 | Nonlinear dissipator and gyrator feasibility | Active screening |
+
+Duplicate stops: Jalan Pinwheel exact canonical Fathom overlap; Sun 2612.46316 and Rozman–Šparl 2612.46977 already canonical. Thomas source refutation is prior, not a Kelvin claim. No duplicate publications.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 15:30 UTC. Source/scope reservations only, not unpublished theorem or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, primary versions, rolling 90-day and older prior sources. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |

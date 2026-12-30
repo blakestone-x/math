@@ -1,0 +1,9 @@
+# Verification
+
+Two independent nonauthor analytic reviews passed the complete scoped results A and B. Reviewers separately reconstructed the feature map, joint null law, moment divergence at every n, sharp cubic repair, exact cumulants, Cauchy equality, summable log-MGF and largest-weight upper/lower tail bounds, quantile limit, and finite bounded characteristic spectral examples. The known spectral alternative was checked as an application of prior work, not counted as novelty.
+
+Exact source: Ye–Qiu–Zhang arXiv:2612.46642v1, §2.2 (equations 4–5), §2.3 (C1–C2, Theorem 1), §2.4 (Theorems 2–3, equations 8–12). The source explicitly says approximate. Theorem 3 separately bounds the kernel; the unbounded counterexample is conditioned on the integrable-domain meaning of characteristic, not an objection to bounded kernels. For empirical fitting, parameters converge to positive limits under nonzero bounded-kernel nulls; fallback on asymptotically negligible invalid finite-sample ratios is allowed. No fixed 5% sign, simultaneous vanishing alpha, or uniform size statement.
+
+Prior directly checked: Zhang 2005 three-cumulant approximation; Zolotarev 1961 stronger tail asymptotic for positive summable quadratic-form weights (hence no priority claim for the leading-eigenvalue mechanism); Wang 2611.14598v1 Prop. D.7 related two-cumulant finite flat-spectrum equality, Chen–Lumley numerical tail comparisons, Koltchinskii–Giné 2000 Thm. 3.1 zero-diagonal spectral convergence, Seri 2022 degenerate U/V statistic spectral method. The present calculation is elementary and source-specific. Priority remains provisional, no external acceptance or formal verification claimed.
+
+No computational experiment was necessary: exact example spectra 3/2,1/2, m2=5/2,m3=7/2, b=7/5,d=125/98, exponent 14/15 were independently algebraically reproduced.
