@@ -12,3 +12,5 @@ An explicit continuous-coefficient degree-100 polynomial has a sixfold zero at t
 - [Verification](VERIFICATION.md)
 
 The source is [El Otmani–Idris–Sac-Épée, arXiv:2611.18323](https://arxiv.org/abs/2611.18323). Earlier continuous multiple-root theory and height-one existence are credited. The fifth-power question remains open in this work.
+
+[Lean formalization of the complete finite numerical certificate](Lean/ExactCertificate/README.md).
