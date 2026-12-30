@@ -182,4 +182,6 @@
 | Probability | [Strong super-Gaussian mixed convolution](Probability/Palmer-StrongSuperGaussianity-GaussianScaleMixtureConvolution-AllDimensions-ExactClosureAndStrictness-20261230/README.md): every radial squared-logconvex density remains squared-logconvex after convolution with any isotropic Gaussian scale mixture in every dimension, with exact strictness. |
 | Formal convex analysis | [Symmetric matrix logarithm Hessian](Analysis/Solberg-MatrixLogarithmConvexity-MO478522-ExactFinitePSDClassification-SupportGraphTrichotomy-20261230/Lean/MatrixHessian/README.md): 52 Lean declarations for finite column PSD criterion, singular kernel classes, strict Hessian and literal rational 3×3 counterexample. |
 
+| Probability | [Conditional functional CLT for local multinomial statistics](Probability/Elezovic-MultinomialLocalStatistics-AllOccupancyRegimes-ConditionalFunctionalCLT-20261230/README.md): all fixed window radii, comparable nonuniform cell probabilities and sparse interaction orders, arbitrary occupancy rates; exact Gaussian projection and rare adjacency point process. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
