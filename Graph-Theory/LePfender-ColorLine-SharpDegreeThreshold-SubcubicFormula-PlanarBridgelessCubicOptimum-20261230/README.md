@@ -10,3 +10,7 @@ Additional results:
 This gives the sharp degree threshold and answers the related cubic question of [Le and Pfender (2020), §6](https://arxiv.org/abs/1511.01025), complementing the [four-question paper](https://github.com/blakestone-x/math/tree/476c032b9db41e68a16755d8517dbadcc320114e/Graph-Theory/LePfender-ColorLineGraphs-Q1-Q2-Q3-Q4-RecognitionAndObstructionTheory-20261230).
 
 [Paper (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Diagnostic](verify.py) · [Verification](VERIFICATION.md)
+
+## Formal sharp-degree mechanism
+
+[Lean 4 no-Berge typed-label characterization and cube equality gadget](Lean/SharpDegree/README.md).

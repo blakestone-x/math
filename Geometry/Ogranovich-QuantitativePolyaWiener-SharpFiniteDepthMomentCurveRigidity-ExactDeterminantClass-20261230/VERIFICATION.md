@@ -1,0 +1,9 @@
+# Scope and verification
+
+Primary source: Vadim Ogranovich, MO292598 (9 February 2018), exact literal simple-convex and determinant-only formulations directly read. The positive geometric conclusion already follows from classical Pólya–Wiener (1942); this is credited rather than claimed as a new theorem. Pólya–Schoenberg (1958) Sections 3–4 give mode-dominance criteria and the qualitative theorem. Steinerberger (arXiv:1705.02651) gives a related quantitative low-frequency lower bound. Barvinok’s survey of Carathéodory’s trigonometric moment curve and its convexity is credited separately. The new estimates concern high/low coefficient ratios with sharp polynomial power, finite-order derivative suppression, sharp uniform affine-normalized moment-curve and ellipse approximation, plus the exact determinant-only finite classification.
+
+The three frozen exact notes (12465 bytes, 1875 bytes, 6214 bytes) were independently reconstructed by root and prior lanes. Checks cover alternating sign arcs, polynomial interpolation and division, coefficient bounds and finite-difference sharpness, normalized affine spanning, C^r bounds and explicit perturbations, self-inversive root count and Vieta contradiction, exact winding and top-harmonic rank/orientation, explicit finite positivity threshold and the nonelliptic counterexample. The source's determinant-only assertion does not require winding one, while the intended simple-convex condition does. No new claim for the underlying classical Fourier cutoff.
+
+Focused source and historical searches, exact own repository and WRS checks, and LeftToSolve current problem status found no matching sharp quantitative theorem. The prior lane separately confirmed the neighboring classical and quantitative results. No external submission or formal proof claimed for this manuscript.
+
+PDF built twice with pdflatex.

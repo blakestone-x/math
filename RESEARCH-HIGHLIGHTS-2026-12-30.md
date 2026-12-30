@@ -289,4 +289,8 @@
 | Number theory | [Sharp minimum Pell degree for five jumps](Number-Theory/Abel-ForgottenQuestionsII-Q3-SharpMinimumPellDegree27-FiveJumps-UniqueCurveAndAllThreeWords-20261230/README.md): exact minimum 27, three possible words and a unique underlying genus-two curve at that minimum. |
 | Probability | [Critical logarithmic random-environment clock](Probability/FontesGomes-IndependentScalingDynamicEnvironments-CriticalLogarithmicStrongClock-20261230/README.md): strong clock law and quenched functional limit in all dimensions at the critical scaling index with diverging regularly varying log-time speed. |
 
+| Probability | [Critical-switching reinforced processes](Probability/CruzSuarez-CriticalSwitchingReinforcement-CompleteContractionPhase-MixedFunctionalLimits-20261230/README.md): exact slow, critical and fast contraction fluctuations, logarithmic-time Brownian limit and joint independence structure. |
+| Geometry | [Quantitative recursively convex and moment curves](Geometry/Ogranovich-QuantitativePolyaWiener-SharpFiniteDepthMomentCurveRigidity-ExactDeterminantClass-20261230/README.md): sharp finite-depth Fourier rigidity, all-dimensional affine normalization and corrected exact determinant-only trigonometric classification. |
+| Formal mathematics | [Sharp-degree color-line rigidity and cube equality](Graph-Theory/LePfender-ColorLine-SharpDegreeThreshold-SubcubicFormula-PlanarBridgelessCubicOptimum-20261230/Lean/SharpDegree/README.md): 16 new Lean declarations for no-Berge structural equivalence, degree bounds and exact cube gadget. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
