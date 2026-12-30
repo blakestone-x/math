@@ -11,3 +11,7 @@ The proof retains a quantitative stationary energy deficit via a monotone radial
 The Gaussian, quasi-isotropic and sufficiently remote-start cases, the mixing-window theorem and Poincaré/test mechanism are source prior. Classical stochastic ordering of noncentral Gaussian norms is credited. Broader continuous-time curved-diffusion and proximal-sampler results are distinguished.
 
 Two independent internal mathematical reviews passed. External specialist review and priority remain open. [Compiled proof](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md).
+
+## Companion: arbitrary blocks and nonseparable force perturbations
+
+[Full proof and verification](Arbitrary-Blocks-Nonseparable-Force-Perturbations/README.md). A distinct perturbative class establishes cutoff to the actual biased invariant without requiring global attraction. The full general conjecture remains outside scope.

@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor analytical reviews passed the exact power-exponential phase, full convex equality classification and general radial-generator corollary. The reviewers checked the continuous four-functions discretization and lower-ideal boundary issue, exact block assignment from join to Minkowski sum, Dirichlet factorization for arbitrary positive block shapes, strict positive and negative likelihood-ratio comparisons including all leftover shape parameters, and the strict shared-width join gap. The general-generator marginal log-curvature proof was checked for r<1, r=1, r>1 and the empty complementary group.
+
+Primary source: Al-Ghattas–Gamarnik arXiv:2612.45918v1, Theorem 1.1; the source solves the centered Gaussian difference question. Milman–Nakamura–Tsuji arXiv:2602.07981v1, Theorem 1.1 is the prior conjugate Gaussian sum theorem. Ahlswede–Daykin (1978), Karlin–Rinott (1980), and Gupta–Richards (1987), particularly Sections 3–5, Propositions 5.2/5.6 and Theorem 5.4, are explicit classical prior for the lattice inequality and Liouville dependence machinery.
+
+All results here are analytical geometric statements. No numerical experiment, formal-proof-assistant compilation, or external refereeing is claimed. General arbitrary centered convex sets outside the block-radial class are not treated.

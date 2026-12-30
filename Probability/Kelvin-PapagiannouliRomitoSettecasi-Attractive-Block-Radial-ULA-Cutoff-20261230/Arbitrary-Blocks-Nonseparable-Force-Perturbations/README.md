@@ -1,0 +1,9 @@
+# ULA cutoff with an approximately block-product reference
+
+Companion to Papagiannouli–Romito–Settecasi [arXiv:2612.45645v1](https://arxiv.org/abs/2612.45645), Conjecture 5.1 and source Theorem 3.3. This theorem covers arbitrary deterministic starts when an orthogonal reference product contains B_d→∞ good blocks of bounded dimension and bounded curvature relative to the common lower bound α_d, and the actual potential satisfies sup‖∇V_d−∇U_d‖²/α_d=o(B_d). The actual potential can be fully nonseparable. For any fixed scaled time T, the actual transient and its invariant law have TV distance tending to one; the source window theorem then gives cutoff.
+
+A uniform finite-time nonmixing lemma for each good block treats both positive-step and diffusion limits; exponential Hellinger separation and controlled bridges transfer the result through relative entropy. The global condition number need not be bounded in this special class, but we do not prove the general conjecture, do not locate cutoff to leading order, and do not claim varying relative curvature within the informative blocks. Prior product-chain and shifted-composition tools are credited. This is a same-source companion to the earlier attractive block-radial result, not a new source count.
+
+The independently reviewed optional averaged-force criterion replaces the supremum by separate stationary and finite-time trajectory squared-force expectations, each sublinear at the required scale. It does not assert the trajectory condition for all arbitrary starts when the force is unbounded.
+
+Review status: two independent nonauthor analytical reviews (root and flagship) PASS the theorem and optional criterion. No numerical or formal verification claimed.

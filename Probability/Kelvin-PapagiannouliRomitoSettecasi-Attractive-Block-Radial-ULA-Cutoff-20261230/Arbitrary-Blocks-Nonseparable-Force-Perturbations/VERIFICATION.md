@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytical reviews (root and flagship) PASS the core theorem, including finite-time block compactness/injectivity in positive-step and diffusion limits, product test, Gaussian chain-rule stationary bridge, and final entropy transfer. Both independently PASS the optional averaged-force criterion with distinct stationary and finite-time trajectory assumptions; these assumptions are stated explicitly and not inferred from one another.
+
+Primary source Papagiannouli–Romito–Settecasi arXiv:2612.45645v1 Assumptions 1–2, Theorem 3.3 (window prior), and Conjecture 5.1. The earlier attractive block-radial result is a distinct scoped same-source companion. Chen–Kumagai product Hellinger and Altschuler–Chewi shifted composition are explicit prior tools. The present theorem is limited to sufficiently controlled reference blocks and force discrepancy, not a full resolution of Conjecture 5.1. No external peer review, numerical enumeration, or formal proof-assistant compilation is claimed.

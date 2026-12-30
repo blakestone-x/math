@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\KL}{\mathrm{KL}}
+\title{Deterministic-start cutoff for Langevin algorithms\\with an approximately block-product reference potential}
+\author{Kelvin mathematical research}
+\date{December 30, 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove total-variation cutoff for unadjusted Langevin algorithms with an arbitrary deterministic initial condition when a reference potential contains increasingly many uniformly controlled bounded-dimensional orthogonal blocks and the actual potential differs from that reference by a sufficiently small squared force discrepancy. The blocks need not be radial, symmetric, or internally separable, and the actual potential need not split at all. The argument combines a compactness and injectivity lemma, exponential product discrimination, and a discrete controlled coupling for stationary relative entropy. It gives a partial result toward the general deterministic-start cutoff conjecture of Papagiannouli, Romito and Settecasi.
+\end{abstract}
+
+\section{Statement}
+The unadjusted Langevin algorithm (ULA) for a $C^2$ potential $V$ on $\mathbb R^d$ is
+\[
+X_{i+1}=X_i-h\nabla V(X_i)+\sqrt{2h}\,\xi_i,
+\]
+where the $\xi_i$ are independent standard Gaussian vectors. Throughout, $\alpha I\preceq\nabla^2V\preceq\beta I$ and $0<h\le 1/(2\beta)$. Denote its unique invariant law by $\widehat\pi_V$. We consider convergence to this law, not to the continuous-time target density $e^{-V}/Z$.
+
+\begin{theorem}\label{thm}
+For each dimension $d$, let $V_d,U_d$ both satisfy the above smoothness and curvature conditions with common parameters $\alpha_d,\beta_d,h_d$. Suppose $U_d$ splits into a sum of potentials over mutually orthogonal coordinate blocks. Among these blocks, let $B_d\to\infty$ have dimension at most a fixed $r_0$ and Hessian between $\alpha_d I$ and $K\alpha_d I$, where $K$ is fixed. Other blocks need only satisfy the common global bounds.
+
+Assume
+\[
+F_d^2/\alpha_d=o(B_d),\qquad
+F_d=\sup_{x\in\mathbb R^d}|\nabla V_d(x)-\nabla U_d(x)|.
+\]
+Then for any deterministic initial points $x_d$ and any fixed $T>0$,
+\[
+\left\|\mathcal L(X_{\lfloor T/(\alpha_d h_d)\rfloor})
+-\widehat\pi_{V_d}\right\|_{\tv}\longrightarrow1.
+\]
+Consequently the ULA for $V_d$ exhibits cutoff, with the mixing-window bound of Theorem 3.3 of \cite{PRS}. 
+\end{theorem}
+
+In particular, if $U_d=V_d$, arbitrary independent bounded-dimensional blocks with uniformly bounded relative condition number satisfy cutoff. The theorem also permits completely coupled $V_d$, for example by adding differentiable convex ridge interactions with sufficiently small total bounded force to a product reference, provided the curvature bounds persist. The global $\beta_d/\alpha_d$ need not be bounded; only the indicated blocks have the stated fixed relative curvature bound. We do not assert the full Conjecture 5.1 of \cite{PRS}, which concerns arbitrary nonseparable potentials with $\beta_d/\alpha_d=o(\log d)$.
+
+\section{A uniform finite-time obstruction in bounded dimension}
+\begin{lemma}\label{block}
+Fix $r_0,K,T$. There is $c=c(r_0,K,T)>0$ such that, for every dimension $1\le r\le r_0$, every normalized potential $U$ with minimum at zero, $\nabla U(0)=0$, and Hessian between $I$ and $KI$, every admissible step $s$ with $s\|\nabla^2U\|_\infty\le1/2$, every initial point and every integer $N$ with $Ns\le T$, the ULA law at time $N$ has TV distance at least $c$ from its invariant law.
+\end{lemma}
+\begin{proof}
+Suppose no such $c$ exists. Take a sequence with TV distance tending to zero. Pass to a fixed dimension and normalize $U(0)=0$. The gradients are uniformly $K$-Lipschitz and vanish at zero, so Arzel\`a--Ascoli yields locally uniform convergence to $\nabla U_*$ for a $C^{1,1}$ potential; this follows also by integrating along line segments. The strong monotonicity and Lipschitz bounds pass to the limit. Pass further so $s\to s_*\in[0,1/2]$ and $Ns\to t\in[0,T]$.
+
+For the deterministic iterates of $G=I-s\nabla U$ from $x$, the distance to zero is at least $(1-s\beta_U)^N|x|\ge e^{-2KT}|x|$, where $\beta_U=\|\nabla^2 U\|_\infty$. Coupling the deterministic and noisy trajectories with the same initial point gives
+\[
+\mathbb E|X_N-G^N(x)|^2\le \frac{2rs}{1-(1-s)^2}\le \frac43r.
+\]
+This follows by contraction and the mean-zero independent Gaussian increment. The same estimate bounds the invariant second moment around zero. If the initial points escaped to infinity, their noisy laws would concentrate in balls moving to infinity while invariant laws remain tight, contradicting TV convergence to zero. Thus the starts have a convergent subsequence $x\to x_*$, and invariant laws have a weakly convergent subsequence $\mu_*$.
+
+If $s_*>0$, pass to a constant $N$. The finite-iterate laws converge weakly to the ULA with limit map $G_*=I-s_*\nabla U_*$, by local uniform map convergence and coupling Gaussian increments. Invariance also passes to $\mu_*$ by the same local convergence on compact sets and tightness. The map $G_*$ is a bijection: its inverse at $y$ is the fixed point of the contraction $x\mapsto y+s_*\nabla U_*(x)$, whose Lipschitz constant is at most $1/2$. Thus pushforward by $G_*$ is injective on measures; convolution with a nondegenerate Gaussian is also injective, by characteristic functions. The limiting ULA kernel is injective on probability measures. Equality of the limiting time-$N$ law with $\mu_*$ therefore forces $\delta_{x_*}=\mu_*$ by applying injectivity repeatedly. This is impossible since $\mu_*$ is invariant under Gaussian noise.
+
+If $s_*=0$, finite-time Euler convergence yields the limiting law $P_t(x_*,\cdot)$ of
+\[
+dZ_u=-\nabla U_*(Z_u)\,du+\sqrt2\,dW_u.
+\]
+Here Euler convergence is uniform on bounded starting points for the sequence: the globally uniform Lipschitz bound gives the usual squared grid-error estimate $O(s)$ on bounded time intervals by Brownian increment estimates and Gr\"onwall's inequality. Local uniform convergence of gradients gives convergence of the continuous dynamics by coupling with the same Brownian motion, localizing to a ball and using Gr\"onwall. The uniform moment bounds allow removal of localization. For weakly converging random starts the same argument follows by an almost surely convergent coupling and truncation. In particular, starting with the invariant ULA laws and using $\lfloor u/s\rfloor$ steps for each fixed $u>0$ shows $\mu_*$ invariant under $P_u$. The unique invariant law is $\pi_*=e^{-U_*}\,dx/Z_*$, by strong-convexity contraction and the gradient diffusion's integration-by-parts identity.
+
+We show that this reversible diffusion cannot reach $\pi_*$ at any finite time from a point. The case $t=0$ is immediate. For $t>0$, its transition law from any point has an $L^2(\pi_*)$ density; the following elementary coupling gives the fact without requiring any pointwise heat-kernel regularity. Write $b=-\nabla U_*$ and fix $u>0$. Start a diffusion $Z$ at $x$ and define
+\[
+Y_a=Z_a+(1-a/u)(y-x),\qquad 0\le a\le u.
+\]
+Then $Y_0=y,Y_u=Z_u$ and its extra drift relative to $b(Y_a)$ is
+\[
+v_a=b(Z_a)-b(Y_a)-(y-x)/u,
+\qquad |v_a|\le (K+1/u)|x-y|.
+\]
+Girsanov with exponential density
+$\mathcal Z=\exp(-\int v/\sqrt2\cdot dW-\tfrac14\int|v|^2)$
+gives the unforced diffusion law for $Y$ under the changed measure. Cauchy--Schwarz therefore yields
+\[
+|P_u f(x)|^2\le
+e^{u(K+1/u)^2|x-y|^2/2}\,P_u(f^2)(y).
+\]
+Indeed the second moment of the inverse density under the changed measure equals $\mathbb E\mathcal Z^{-1}$ under the original one, bounded by the displayed exponential by factoring a mean-one exponential martingale. Integrating over any fixed ball of positive $\pi_*$-mass bounds $|P_u f(x)|$ by a constant times $\|f\|_{L^2(\pi_*)}$ using invariance. Riesz representation supplies the desired density $r_u$.
+
+The diffusion semigroup is selfadjoint on $L^2(\pi_*)$ by reversibility, hence injective by the spectral theorem for its nonnegative selfadjoint generator. If $P_t(x_*,\cdot)=\pi_*$, then $P_{t/2}r_{t/2}=1$ and injectivity gives $r_{t/2}=1$. Repeating and using stochastic continuity at zero gives $\delta_{x_*}=\pi_*$, a contradiction. Thus neither step-size limit permits the hypothesized TV convergence to zero, proving the lemma.
+\end{proof}
+
+\section{Exponential tests for the reference product}
+Rescale each controlled block by $\sqrt{\alpha_d}$ after translating its minimizer. Its potential satisfies Lemma \ref{block} with step $s=\alpha_d h_d$. At $N=\lfloor T/(\alpha_d h_d)\rfloor$ the lemma gives a uniform TV gap $c_T$ for every good block. For probability measures $\mu,\nu$, their Hellinger affinity satisfies
+\[
+\int\sqrt{d\mu\,d\nu}\le\sqrt{1-\|\mu-\nu\|_{\tv}^2}
+\]
+by Cauchy--Schwarz, and common mass is at most affinity. Affinities multiply for independent products. Thus the transient law $\nu_U$ of the reference ULA and its invariant law $\widehat\pi_U$ admit a measurable set $E$ with
+\[
+\nu_U(E^c)+\widehat\pi_U(E)\le (1-c_T^2)^{B_d/2}\le e^{-c'_T B_d}.
+\]
+For example choose the likelihood-ratio decision set on the good-block coordinates and ignore other coordinates. At zero steps the point mass itself is also separated from the continuous invariant measure. This product argument is classical \cite{CK}; the uniform block separation, rather than the product principle itself, is the needed analytic input.
+
+\section{Transfer through force discrepancy}
+Suppress $d$ and write $A(x)=x-h\nabla V(x)$, $B(x)=x-h\nabla U(x)$, and $F=\sup|\nabla V-\nabla U|$. The Gaussian one-step relative entropy formula and chain rule, with the same deterministic start, give
+\[
+\KL(\nu_V\mid\nu_U)\le NhF^2/4\le TF^2/(4\alpha).
+\]
+We also need stationary relative entropy in the same direction. A synchronous one-step coupling of the invariant measures gives
+\[
+W_2(\widehat\pi_V,\widehat\pi_U)
+\le (1-\alpha h)W_2(\widehat\pi_V,\widehat\pi_U)+hF,
+\]
+hence $W_2\le F/\alpha$. Both stationary laws have finite second moments by strong-convexity contraction (center each at its minimizer).
+
+Let $k=\lceil1/(\alpha h)\rceil$. Start an optimal stationary coupling $(X_0,Y_0)$ and let $X_i$ follow the actual ULA, while a controlled reference chain follows
+\[
+Y_{i+1}=B(Y_i)+u_i+\sqrt{2h}\xi_i,\qquad
+u_i=A(X_i)-B(X_i)+\frac{B(X_i)-B(Y_i)}{k-i},
+\quad 0\le i<k,
+\]
+with the same independent Gaussian increments as $X$. Then
+\[
+X_{i+1}-Y_{i+1}
+=\left(1-\frac1{k-i}\right)(B(X_i)-B(Y_i)).
+\]
+The map $B$ is a contraction, so induction gives
+$|X_i-Y_i|\le (k-i)|X_0-Y_0|/k$ and $X_k=Y_k$. Moreover
+$|u_i|\le hF+|X_0-Y_0|/k$.
+
+Condition on the initial pair and the successive controlled $Y$ positions. The corresponding $X$ trajectory is reconstructible recursively: knowing prior positions and the shift determines the Gaussian increment from the next $Y$ position, hence the next $X$ position. Conditional on that history the new transition for $Y$ is Gaussian with covariance $2hI$ and mean $B(Y_i)+u_i$. Compare the joint law of the initial pair and controlled path to the law with the same initial-pair distribution and unshifted reference transitions. The relative entropy chain rule and data processing at the endpoint imply
+\[
+\begin{aligned}
+\KL(\widehat\pi_V\mid\widehat\pi_U)
+&\le \frac1{4h}\sum_{i<k}\mathbb E|u_i|^2\\
+&\le \frac{kh F^2}{2}+
+ \frac{\mathbb E|X_0-Y_0|^2}{2kh}
+\le \frac{5F^2}{4\alpha}.
+\end{aligned}
+\]
+We used $\alpha h\le1/2$ and $1/\alpha\le kh\le3/(2\alpha)$. This explicit bridge is a special case of shifted-composition coupling methods \cite{AC,ACIII}; the contribution is its use to transfer a product cutoff test, not a new general entropy chain rule.
+
+For any event $C$ with reference probability $Q(C)>0$, data processing to its indicator gives
+\[
+P(C)\le \frac{\KL(P\mid Q)+\log 2}{\log(1/Q(C))}
+\]
+when $Q(C)<1$. If $Q(C)=0$, finite KL gives $P(C)=0$. Apply this inequality to the two error events from the preceding section. Both relevant KL bounds are $o(B_d)$ by assumption, while both reference probabilities are exponentially small in $B_d$. Consequently the actual transient assigns probability tending to one to $E$, and its invariant law assigns probability tending to zero. Its TV distance therefore tends to one, as asserted in Theorem \ref{thm}.
+
+\section{An averaged-force criterion}
+In the same setting, the uniform force bound in Theorem \ref{thm} can be replaced by two averaged conditions. Put
+\[
+g_d(x)=\nabla V_d(x)-\nabla U_d(x),\qquad
+F_{\mathrm{stat},d}^2=\int|g_d(x)|^2\,\widehat\pi_{V_d}(dx).
+\]
+Suppose
+\[
+\frac{F_{\mathrm{stat},d}^2}{\alpha_d}=o(B_d),
+\qquad
+h_d\sum_{i<\lfloor T/(\alpha_dh_d)\rfloor}
+\mathbb E|g_d(X_i)|^2=o(B_d)
+\quad\text{for every fixed }T>0,
+\]
+where $X_i$ follows the actual ULA from the prescribed deterministic start. Then the same conclusion holds. These are separate stationary and trajectory conditions; neither is inferred merely from the other.
+
+Indeed the transient path relative entropy is bounded by one fourth of the second displayed sum. In the stationary synchronous coupling, the drift difference term in the $L^2$ triangle inequality has norm $h F_{\mathrm{stat}}$ because the actual marginal is stationary. Thus $W_2\le F_{\mathrm{stat}}/\alpha$. The same controlled bridge has
+$|u_i|\le h|g(X_i)|+|X_0-Y_0|/k$,
+and the actual path is stationary throughout it. Consequently
+\[
+\KL(\widehat\pi_V\mid\widehat\pi_U)
+\le khF_{\mathrm{stat}}^2/2+
+W_2^2/(2kh)\le 5F_{\mathrm{stat}}^2/(4\alpha).
+\]
+The entropy transfer of the exponential test is unchanged. This permits some unbounded force discrepancies when both averaged conditions hold. No claim is made that the trajectory condition holds uniformly over arbitrary starting points for such unbounded discrepancies.
+
+\section{Cutoff and limitations}
+The source's deterministic-start mixing-window bound is
+\[
+w_{\mathrm{mix}}(\varepsilon)
+\le \left\lceil \frac{3}{\alpha_d h_d}\log\frac1\varepsilon\right\rceil,
+\qquad 0<\varepsilon<1/2,
+\]
+by \cite{PRS}, Theorem 3.3 and the deterministic Poincar\'e initial condition. Since the TV distance tends to one at every fixed scaled time $T$, monotonicity yields $\alpha_d h_d\,t_{\mathrm{mix}}(1-\varepsilon)\to\infty$. Dividing the window bound by this mixing time proves cutoff.
+
+We do not give the cutoff location to leading order, a uniform-in-$T$ estimate, or a solution for every nonseparable strongly convex potential. The previous attractive block-radial theorem treats a distinct potentially growing condition-number regime; here blocks have unrestricted internal shape but uniformly bounded relative curvature. The perturbation condition permits genuine interblock interactions without requiring TV closeness of the actual and reference stationary laws, since only relative entropy sublinear in the number of informative blocks is needed.
+
+\begin{thebibliography}{9}
+\bibitem{PRS} K. Papagiannouli, M. Romito, D. Settecasi, \emph{When Do Unadjusted Langevin Algorithms Mix Abruptly?}, arXiv:2612.45645v1 (2026), Theorem 3.3 and Conjecture 5.1. \url{https://arxiv.org/abs/2612.45645}.
+\bibitem{CK} G.-Y. Chen, T. Kumagai, \emph{Cutoffs for product chains}, Stochastic Processes and their Applications 128 (2018), 3840--3879. \url{https://arxiv.org/abs/1701.06665}.
+\bibitem{AC} J. Altschuler, S. Chewi, \emph{Shifted Composition I: Harnack and Reverse Transport Inequalities}, arXiv:2311.14520; IEEE Transactions on Information Theory 71 (2025).
+\bibitem{ACIII} J. Altschuler, S. Chewi, \emph{Shifted Composition III: Local Error Framework for KL Divergence}, arXiv:2412.17997.
+\end{thebibliography}
+\end{document}
