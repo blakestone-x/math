@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\linespread{0.95}
+\title{Exact class probabilities on bounded-width BID instances:\\uniform two-choice hardness and an approximation separation}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce counting unary all-or-nothing flows to a single exact class-probability computation in a block-independent disjoint (BID) database, preserving incidence treewidth and pathwidth up to an additive constant. Every block has exactly two equally probable alternatives. The reduction uses exact Gaussian-integer factorization, balanced radix encoding, and compact path-count gadgets. Combined with the parsimonious structure of known flow reductions, it establishes \(\#\mathsf{XLP}\)-hardness and \(\#\mathsf{XALP}\)-hardness by incidence pathwidth and treewidth, respectively, under parameterized logspace metric reductions. This settles the ordinary exact-computation question of Kanellopoulos, Koutras and Pagourtzis under the standard fixed-parameter intractability assumptions. By contrast with their FPRAS for ordinary class probability, the compatibility-constrained variant has no FPRAS unless \(\mathsf{RP}=\mathsf{NP}\), even for planar augmented incidence graphs of maximum degree seven and uniform supports of size at most three.
+\end{abstract}
+
+\section{Definitions and results}
+A BID instance consists of blocks, each independently choosing exactly one tuple type according to its rational probability distribution. ClassProb computes the probability of all worlds attaining a prescribed multiplicity vector $k=(k_v)_v$. Its incidence graph has blocks on one side and tuple types on the other, with an edge for each positive-probability alternative. CompClassProb also forbids listed pairs of alternatives at two blocks; the augmented incidence graph adds a block--block edge for each such restriction. A feasible-world probability is the sum of its original product-probability weights, not a conditional normalization.
+
+Kanellopoulos, Koutras and Pagourtzis~\cite{kkp} give an FPRAS for ClassProb and exact XP algorithms by incidence pathwidth/treewidth. Their Section 6 asks whether the exact ordinary problem is FPT for these width parameters, and whether CompClassProb admits an FPRAS. They already prove counting hardness for the compatibility version, and ordinary $\#\mathsf P$-hardness for uniform two-choice blocks. We answer the width question by a width-preserving reduction maintaining the latter restrictions.
+
+\begin{theorem}
+For ordinary ClassProb with every block having exactly two alternatives of probability $1/2$, exact computation is $\#\mathsf{XLP}$-hard by incidence pathwidth and $\#\mathsf{XALP}$-hard by incidence treewidth under parameterized logspace metric reductions. In particular, an FPT algorithm would put the corresponding XNLP- or XALP-complete decision problems in FPT. The treewidth obstruction persists even on planar incidence graphs.
+\end{theorem}
+
+\begin{theorem}
+Unless $\mathsf{RP}=\mathsf{NP}$, CompClassProb has no FPRAS even when the augmented incidence graph is planar of maximum degree at most seven, all supports have size at most three with uniform probabilities, and every tuple has target multiplicity one.
+\end{theorem}
+
+\section{Encoding all-or-nothing flows}
+Consider a directed network with positive unary capacities $m_e$, source $s$, sink $t$, and prescribed integral flow value $r$. A flow is all-or-nothing when $f(e)\in\{0,m_e\}$. Loops, if any, can be removed with a multiplicative factor two per loop. Let $N=\sum_e m_e$, $n_v=\sum_{e\text{ outgoing at }v}m_e$, and $d_s=r,d_t=-r,d_v=0$ otherwise. Set $k_v=n_v-d_v$. Handle impossible multiplicities and the empty network directly. Then $\sum_v k_v=N$.
+\begin{lemma}
+The number of all-or-nothing flows equals
+\[
+ [X^k]\prod_{e=(u,v)}(X_u^{m_e}+X_v^{m_e}),\qquad X^k=\prod_v X_v^{k_v}.
+\]
+\end{lemma}
+\begin{proof}
+An unused arc contributes its entire capacity to the tail exponent, a used arc to the head exponent. The exponent at $v$ is therefore $n_v-\bigl(\sum_{e\text{ out}}f(e)-\sum_{e\text{ in}}f(e)\bigr)$. The target fixes precisely the required divergences. Separate factors distinguish parallel arcs.
+\end{proof}
+
+\paragraph{Reduction to capacities one and two.}
+Bodlaender and Szil\'agyi~\cite{bs}, Section 6.1, Lemma 3 and Corollary 3, reduce unary all-or-nothing flow to capacities in $\{1,2\}$. Their construction is parsimonious: replace an arc $x\to y$ of capacity $m\ge3$ by a chain $v_1,\ldots,v_{2m-4}$. Add arcs $x\to v_1$ and $v_{2m-4}\to y$ of capacity two. For odd $i$ the chain arc $v_i\to v_{i+1}$ has capacity one, and for even $i$ it has capacity two. For every even $i$ add $x\to v_i$ of capacity one, and for every odd $i$ add $v_i\to y$ of capacity one. At every odd node the incoming capacity two splits into two ones; at every even node two ones join into two. (This is the alternating construction in their Figure 7; the HTML text assigning capacity one to the even chain arcs appears to be a typographical error.) Conservation and the all-or-nothing condition force every internal node either to use all incident arcs or none. The status propagates along the chain. Both states are unique, and the full state carries $2+(m-2)=m$ units from $x$ to $y$. Thus the flow count is unchanged. Capacities one and two need no modification. The chain and its endpoint fans embed in an edge corridor; copies of an endpoint-containing bag with two successive internal vertices increase pathwidth or treewidth by at most two. The size increase is polynomial in unary capacities.
+
+\begin{lemma}
+For a network of capacities one and two, the coefficient above can be recovered from a single positive integer evaluation with $N=\sum_e m_e$ linear factors, all supported on their original endpoints and with $O(N)$-bit coefficients.
+\end{lemma}
+\begin{proof}
+For capacity one use the factor $X_u+X_v$. For capacity two use
+\[
+ X_u^2+X_v^2=(X_u+iX_v)(X_u-iX_v).
+\]
+Define $Q_\pm(z)=2(1+z^2)\pm z$. These polynomials are strictly positive for all real $z$ and $Q_\pm(i)=\pm i$. Replace each Gaussian factor by $X_u+Q_\pm(z)X_v$; in the unit-capacity case use $Q(z)=1$. Let
+\[
+ P(z)=[X^k]\prod_{j=1}^N (X_{u_j}+Q_j(z)X_{v_j}).
+\]
+Then $P(i)$ is precisely the desired integer flow count. The polynomial $P$ has degree at most $2N$. The sum of absolute coefficients of each full factor is at most six, hence every coefficient of $P$ has absolute value at most $M=6^N$. Put $R=2M+1$. Every factor weight at $R$ is a positive integer of $O(N)$ bits. Given the integer $Z=P(R)$, set
+\[
+ T=Z+M\sum_{h=0}^{2N}R^h.
+\]
+Writing $P(z)=\sum_h c_h z^h$, we have $T=\sum_h(c_h+M)R^h$, with digits in $[0,R-1]$. Thus
+\[
+ c_h=\bigl(\lfloor T/R^h\rfloor\bmod R\bigr)-M,
+ \qquad
+ P(i)=\sum_{h\text{ even}}(-1)^{h/2}c_h.
+\]
+All identities are exact: the imaginary part vanishes by the original binomial factorization. No roots need to be approximated.
+\end{proof}
+
+\section{Uniform probabilities and width}
+\begin{lemma}
+Any target coefficient of a product of positive binary integer factors $a_jX_{u_j}+b_jX_{v_j}$, with $u_j\ne v_j$, is the feasible-world count of an ordinary BID instance with two equally probable alternatives per block. The incidence pathwidth and treewidth are at most the corresponding width of the graph with edges $u_jv_j$, plus six. Output size is polynomial in the binary description.
+\end{lemma}
+\begin{proof}
+First build a directed acyclic unit-capacity network. Original tuple vertices are common sinks with divergence $-k_v$. For each factor introduce a private source $s_j$ of divergence one and two private path-count gadgets, one ending at $u_j$, one at $v_j$, with respectively $a_j$ and $b_j$ paths. Their only common vertex is the private source; all intermediate vertices have divergence zero.
+
+For any positive binary integer $W$, construct a gadget with exactly $W$ paths as follows. Start with one arc $s\to y_0$. For each bit after the leading one, introduce $y_i$ and two private vertices forming two separate length-two paths from $y_{i-1}$ to $y_i$. If the bit is one, add the arc $s\to y_i$. Finish with an arc from the last $y_i$ to the target. The number of paths to $y_i$ is twice the previous count plus the current bit. The gadget is simple, acyclic and has size $O(1+\log W)$.
+
+A feasible integral unit flow in the resulting network is exactly one private source-to-sink path per factor. Indeed, each source emits one unit. Topological processing and conservation force a single continuation path; no extra flow can originate at another internal vertex or at a common sink. Each choice of sink is weighted in the count by precisely the number of corresponding paths. The sink demands impose the target exponents, proving that the resulting flow count is the desired coefficient.
+
+For each directed unit arc $x\to y$ create one BID block with tuple types $x,y$ and probabilities $1/2,1/2$. The block chooses $y$ when the arc carries one unit and $x$ when unused. Prescribe at each vertex $z$ the multiplicity $\operatorname{outdeg}(z)-d_z$, where $d_z$ is its required divergence. These numbers are nonnegative and sum to the number of arcs. This gives a bijection between feasible flows and worlds of the prescribed class. If there are $L_0$ arcs, the coefficient is exactly $2^{L_0}$ times the class probability.
+
+For the width bound, use a bag $B$ containing both original endpoints of each factor. Insert a sequence of copies of $B$ carrying the private source and successive gadget bags $\{s,y_{i-1},x_i,x_i',y_i\}$; end bags cover the terminal arcs. The source stays throughout both gadgets. The sequence can be inserted into a path decomposition or attached as a path to a tree bag. Each arc is finally subdivided by its block vertex in an arc-covering bag or inserted copy. The increase in bag size is at most six. All sizes are polynomial.
+\end{proof}
+Combining the lemmas gives a single ordinary uniform ClassProb query for exact counting of all-or-nothing flows. It remains to identify the hardness source and reduction model.
+
+\section{Parsimonious source and logspace implementation}
+Bodlaender, Groenland, Jacob, Pilipczuk and Pilipczuk~\cite{bgjpp}, Theorem 14 and Lemma 16, reduce bounded-degree BinaryCSP to unary all-or-nothing flow by a Sidon-set construction. We recall why it preserves counts. Each variable has a private color set, disjoint from all others. Assign distinct Sidon numbers $S_\gamma\in(2L,3L)$ to all colors, so unordered pairs have distinct sums including repeated entries. For $m$ colors, for example, use $i+2mi^2$ for $1\le i\le m$, then add $2L$ for $L$ larger than all these numbers. Pair-sum equality first gives equal index sums modulo $2m$, hence exactly, and then equal sums of squares.
+
+For a variable $v$ of degree $d_v$ construct nodes $x_v,v_0,\dots,v_{d_v}$. From the common source to $x_v$ give capacity $6L$; from $x_v$ to $v_0$ and to the common sink give parallel arcs of capacities $S_\gamma$ and $6L-S_\gamma$, respectively. Require total source flow $6L$ times the number of variables. This forces exactly one color and its complementary arc at each $x_v$: two small capacities sum to less than $6L$, two large ones to more, and three capacities exceed $6L$.
+
+For an edge $vw$, indexed as the $j$th neighbor of $v$ and $j'$th neighbor of $w$, insert a pair of gadget nodes $y,z$. From $v_{j-1}$ to $y$ and from $z$ to $v_j$ put arcs with capacities $S_\gamma$ for its colors; similarly for $w$. Between $y,z$ put an arc of capacity $S_\gamma+S_\delta$ for each permitted pair. The final node $v_{d_v}$ has arcs to the sink with the same color capacities. Process edges in increasing sum of endpoint indices, ordering each variable's neighbors by the same global numbering. Both input flows are then fixed at each gadget. Its middle flow in $(4L,6L)$ forces a single allowed-pair arc. The two outgoing color capacities are uniquely determined by the Sidon property and disjoint color sets. This forces all arc choices uniquely; conversely every satisfying CSP assignment determines that flow. All capacities are unary polynomial-size. The decomposition replaces each CSP bag by the source, sink, variable arrays and constraint gadget nodes of edges with both endpoints in the bag, increasing width to $O((d+1)(w+1))$. Thus the source reduction is parsimonious and works for both path and tree decompositions.
+
+Mannens~\cite{mannens} establishes completeness of counting chained and tree-chained multicolored independent sets for $\#\mathsf{XLP}$ and $\#\mathsf{XALP}$, respectively (also used in \cite[Section 5]{kkp}). For $\kappa$ classes per layer or binary-tree node, make one CSP variable per class, with its vertices as colors. Constraints within the same or adjacent layers/nodes forbid choosing adjacent original vertices. Empty classes are trivial zero instances. Consecutive-layer or neighboring-node bags have at most $2\kappa$ variables and the CSP has maximum degree $4\kappa-1$. Assignments are bijective with counted independent sets. These constructions, using index counters, are parameterized logspace. Together with our lemmas they already give hardness under polynomial metric reductions of the kind specified in \cite[Section 2.3]{kkp}.
+
+For the stronger logspace metric statement, use Hesse, Allender and Barrington~\cite{hab}: binary division and iterated multiplication (as well as sums and comparisons) have uniform constant-depth threshold circuits and therefore deterministic logspace bit transductions. A fixed number of compositions remains logspace by recomputing intermediate bits on demand. The capacity-two transformation is a logspace streaming construction from unary capacities. The integers $M=6^N$, $R$, and $Q_\pm(R)$ are obtained by iterated multiplication and basic integer arithmetic. Stream the uniform path-count gadgets from the bits of these weights, using index counters, and generate the final multiplicities by scanning incident arcs. In postprocessing, obtain $Z$ from the binary rational oracle answer by multiplying by $2^{L_0}$ and exact integer division. Compute the shifted radix integer $T$ by iterated products and sums, generate each digit independently by powering and division, and form the signed even-index sum. No sequential storage of long intermediate integers is needed. This yields the claimed parameterized logspace metric reduction and proves the hardness assertions of Theorem 1. The rational-valued function itself need not be identified with an integer counting class.
+
+\paragraph{Planarity.}
+Bodlaender and Szil\'agyi~\cite[Theorem 5.1]{bs} show that unary All-or-Nothing Flow on planar networks is XALP-complete by outerplanarity, which bounds treewidth linearly. Their capacity-two gadget preserves planarity as above. Each binary path-count gadget has a planar drawing with its source and target cofacial: draw its doubling diamonds successively along a chain, and the nested source-to-chain fan edges on the outer side of the diamonds. Gluing two such gadgets at their common source leaves both target endpoints cofacial. Insert these drawings in disjoint thin arc corridors; subdivision of arcs by BID blocks retains planarity. Width increases only by the previously stated constants. This gives the planar treewidth decision obstruction of Theorem 1, without claiming planar counting-class hardness.
+
+\section{Compatibility and approximation}
+\begin{proof}[Proof of Theorem 2]
+Use planar degree-four 3-Colorability, NP-complete by Garey, Johnson and Stockmeyer~\cite{gjs}. For each vertex $v$, introduce a private selector block $P_v$ with three alternatives $t_{v,1},t_{v,2},t_{v,3}$ and a dummy type $d_v$. For each $c$ introduce a balancing block $A_{v,c}$ with alternatives $t_{v,c},d_v$. All supports are uniform and all multiplicities equal one. This is the selection-and-balancing construction of \cite[Appendix 0.D]{kkp}.
+
+If $P_v$ selects $t_{v,c}$, multiplicity one forces $A_{v,c}$ to select $d_v$ and each other balancing block its own private type. For each edge $vw$, forbid the equal-color pair $t_{v,c},t_{w,c}$ at the two selectors. Feasible worlds are thus in bijection with proper 3-colorings and have common initial probability $(3\cdot2^3)^{-|V|}$. In the augmented incidence graph, the private gadget consists of three internally disjoint paths from $P_v$ to $d_v$ and meets the original graph of selectors only at $P_v$. Hence the augmented graph is planar, selectors have degree at most seven, and all other vertices degree at most three.
+
+If an FPRAS existed, a relative error $1/2$ estimate distinguishes positive probability from zero with high probability. To obtain an RP algorithm rather than merely two-sided decision, fix colors one vertex at a time, testing each candidate color in the residual list instance. A fixed color is implemented by restricting its selector support to that singleton and keeping the balancing gadget and targets unchanged; uniformity and planarity remain. Amplify each of at most $3|V|$ tests to failure probability below $1/(100|V|)$. On a colorable graph the tests are all correct with probability at least $0.97$, even adaptively, and find a coloring. Accept only after deterministic verification of the full coloring. No noncolorable graph can be accepted, yielding RP=NP.
+\end{proof}
+The ordinary FPRAS in \cite{kkp} remains valid: the exact reduction is not approximation-preserving, because radix decoding and complex cancellations require exact counts.
+
+\begin{thebibliography}{9}
+\bibitem{kkp} S. Kanellopoulos, I. Koutras, A. Pagourtzis. The Complexity of Computing Class Probabilities in BID Probabilistic Databases. arXiv:2609.21245v2, November 22, 2026. \url{https://arxiv.org/html/2609.21245v2}.
+\bibitem{bgjpp} H. L. Bodlaender, C. Groenland, H. Jacob, M. Pilipczuk, M. Pilipczuk. On the Complexity of Problems on Tree-Structured Graphs. IPEC 2022, LIPIcs 249, 6:1--6:17. \url{https://arxiv.org/html/2206.11828}.
+\bibitem{bs} H. L. Bodlaender, K. Szil\'agyi. XALP-completeness of parameterized problems on planar graphs. Discrete Applied Math. 386 (2026), 156--174. \url{https://doi.org/10.1016/j.dam.2026.01.021}.
+\bibitem{mannens} I. Mannens. Parameterized Graph Problems: Counting, the Tutte Polynomial and Logarithmic Space. PhD thesis, Utrecht University, 2024. Chapter 7.
+\bibitem{hab} W. Hesse, E. Allender, D. A. M. Barrington. Uniform constant-depth threshold circuits for division and iterated multiplication. J. Comput. System Sci. 65 (2002), 695--716. \url{https://doi.org/10.1016/S0022-0000(02)00025-9}.
+\bibitem{gjs} M. R. Garey, D. S. Johnson, L. Stockmeyer. Some simplified NP-complete graph problems. Theoret. Comput. Sci. 1 (1976), 237--267.
+\end{thebibliography}
+\end{document}

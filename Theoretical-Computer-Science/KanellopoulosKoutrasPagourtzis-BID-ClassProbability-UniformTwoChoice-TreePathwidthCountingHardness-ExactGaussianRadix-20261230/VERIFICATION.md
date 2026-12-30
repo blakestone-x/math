@@ -1,0 +1,9 @@
+# Verification
+
+The exact proof (11589 bytes), uniform-probability/logspace argument (9276 bytes), and final Gaussian-integer simplification (4655 bytes) each passed independent mathematical reconstruction by both the coordinator and the prior-art worker. They checked the coefficient identity, signed-radix uniqueness, parsimonious flow source, capacity-two gadget, exact Gaussian evaluation, unit DAG path-count conversion, incidence decompositions, uniform TC0 arithmetic, planar compatibility construction and RP self-reduction. The final manuscript uses exact Gaussian factors in place of the more general independently checked approximation method.
+
+Sources checked directly: Kanellopoulos et al. arXiv:2609.21245v2 §§2.3, 3.1, 4.1, 5, 6 and Appendix 0.D; Bodlaender et al. arXiv:2206.11828 §5.4 Theorem 14 and Lemma 16; Bodlaender–Szilágyi arXiv:2402.03087 §6.1 Lemma 3, Corollary 3 and Theorem 5.1; Mannens doctoral thesis chapter 7; Hesse–Allender–Barrington JCSS 65 (2002) main uniform division/iterated multiplication theorem; Garey–Johnson–Stockmeyer planar degree-four 3-coloring hardness. The earlier uniform #P-hardness, selection-and-balancing gadget, Sidon flow and capacity-two reductions, and arithmetic machinery are explicitly credited.
+
+Current direct own-repository and WRS source/title searches found no exact matching result; the relevant primary source itself explicitly asks both questions. The finite script independently compares brute flow counts with exact Gaussian packed coefficient recovery, verifies path-count gadgets on the resulting weights, exhaustively checks capacity-gadget states, and enumerates small unit flows.
+
+No assumption on ETH is used. Hardness is under the stated parameterized logspace metric reductions, not parsimonious reduction to ordinary probabilities, so no approximation contradiction occurs. The planar ordinary result is a decision-based exact-computation obstruction, not planar counting-class hardness.
