@@ -4,7 +4,26 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live routing refresh — 16:12 UTC, December 30
+### Live routing refresh — 17:06 UTC, December 30
+
+Actual main f2bb028348c5b5ac752790956aa8e8fcb60be3ab inspected. The latest two-degree Conjecture B and general pentagonal Kempe fiber results are published, with precise scopes in the audited index. The ranked working leads below are not claims of proof, novelty, or open status; scores are judgments using the eight-component rubric.
+
+| Priority | Scope | Score (significance/tractability/approach/novelty/prestige/generalization/verification/publication) |
+|---|---|---|
+| 1 | Hoehner–Ledford 2205.09096 Problem7.3: remaining single-reflection branch and unrestricted symmetry | 94 (20,16,15,14,10,9,5,5) |
+| 2 | Felipe–Gilabert–Sanus 2606.20379v1 §6: three-degree solvability | 93 (20,17,14,13,10,9,5,5) |
+| 3 | Krumm/Ingram 2612.45454v1: rational periodic orbits over integer parameters and fixed denominator, distinct scopes | 92 (20,17,14,13,9,9,5,5) |
+| 4 | Kirillov–Nenashev–Shapiro–Vaintrob 2609.07728v2 Conj9.7: rooted-tree injectivity g≥3 | 90 (19,16,14,13,9,9,5,5) |
+| 5 | Rank-three zero-sum compensation 2609.17127: remaining matching-deficient, no-flag residuals | 86 (20,12,14,12,10,8,5,5) |
+| 6 | Fixed composite alphabet unrestricted injective Hamming 1404.6278: nonadditive inner codes | 88 (20,12,12,15,10,9,5,5) |
+| 7 | General deterministic-start ULA cutoff 2612.45645v1: variance/rotation mismatch | 89 (20,12,13,14,10,10,5,5) |
+| 8 | MO519995 width-three rowmotion: structural separation after finite reduction | 85 (18,13,14,12,9,9,5,5) |
+| 9 | Remaining r≡1 mod3 universal bounded-degree clique-factor threshold; avoid restricted cloning repetition | 86 (18,14,14,12,9,9,5,5) |
+| 10 | Homogeneous polynomial Lq/Lp 2612.45837 and realizable great-circle crossing sums 2612.45921: reserve | 83 (19,11,12,12,9,10,5,5) |
+
+Prior historical rankings and 64 reserve leads retained. Exact canonical overlap and 90-day plus older primary checks before any research assignment and release. The broad loopy polynomial conjecture is already refuted by prior work; only rooted-tree scoped inquiry is reserved.
+
+### Previous routing refresh — 16:12 UTC, December 30
 
 Actual main 4a8add6fceffce9a72f7a4226bd394848d876e99 inspected before the following release. Completed scope appears in the audited index; these are ranked working leads or scope reservations, NOT claims of open status or proof. Every new assignment requires primary-source, exact-main and rolling 90-day plus older checks. Listed scores are judgment estimates and sum the eight rubric components.
 

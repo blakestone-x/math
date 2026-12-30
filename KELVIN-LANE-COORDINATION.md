@@ -1,5 +1,22 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 17:06 UTC. Source/scope reservations only, no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, primary versions, rolling 90-day and older work; reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 Problem 7.3 | Remaining single-reflection signed branch and broader symmetry | Double-signed exclusion published; independent wider certificate in progress |
+| Group theory | Felipe–Gilabert–Sanus 2606.14333v1; 2606.20379v1 §6 | Two-degree Conjecture B complete proof; distinct three-degree solvability question | B internally audited and published; three-degree scope reserved for review |
+| Arithmetic dynamics | Krumm 2612.45454v1 and Ingram | Integer parameters both reversible signs; fixed denominator separately | Two independent scope reservations; audit pending |
+| Combinatorics | Kirillov–Nenashev–Shapiro–Vaintrob 2609.07728v2 Conj9.7 | Rooted tree root-injectivity for g≥3 | Active; broader loopy/U refutation prior |
+| Algebra | Murphy–Lopez | Higher cyclic semilocal rank and support classifications | Separate from canonical quadratic entry; assembly |
+| Graph theory | Ueno 2612.46238v1 Q6.7, Yin–Pan Q5.1/Q1.1, Lee 2611.12780v1 | Published precise graph-theoretic scopes, not further conjectures | Audited on main |
+
+No duplicate claims. Recent exact main inspected; source-specific scope checks remain required. 
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 16:02 UTC. Source/scope reservations only, not unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, primary versions, rolling 90-day and older prior sources. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
