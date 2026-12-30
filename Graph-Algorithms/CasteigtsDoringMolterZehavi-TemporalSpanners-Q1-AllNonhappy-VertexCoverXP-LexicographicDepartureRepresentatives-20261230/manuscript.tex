@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TC}{\mathsf{TC}}
+\title{Minimum Temporal Spanners on Arbitrary Temporal Graphs are in XP by Vertex Cover}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Casteigts, Döring, Molter and Zehavi asked whether their vertex-cover-parameterized XP algorithm for minimum temporal spanners on happy graphs extends to non-happy graphs. We answer affirmatively for both strict and nonstrict temporal paths, with arbitrary simultaneous labels and repeated appearances of an underlying edge. The algorithm runs in $N^{2^{O(d\log(d+2))}}$ time, where $d$ is the underlying vertex-cover number and $N$ the explicit input length. For nonstrict graphs and for proper strict graphs the exponent improves to $O((d+1)^2)$. Both edge and label minimization, including nonnegative rational costs, are supported. The main mechanism selects lexicographically maximal departure-time representatives and uses inward as well as outward certificates to deal with strict time ties.
+\end{abstract}
+\section{Introduction}
+A finite undirected temporal graph is specified by time-edges $(uv,t)$, with $u\ne v$. A strict temporal path has strictly increasing labels along its vertex-simple route; a nonstrict path permits equal successive labels. A graph is temporally connected ($\TC$) if every ordered vertex pair has a temporal path. We use the explicit time-edge representation; labels may be binary encoded. A proper temporal graph has at most one incident time-edge at any vertex at each time. A happy graph is both proper and simple (one time label per underlying edge).
+
+Minimum Temporal Spanner asks for a minimum-size retained subgraph that remains $\TC$. In the Min-Label version the cost is paid per retained time-edge; in Min-Edge it is paid per retained underlying edge, and all appearances of that edge may be retained. We allow nonnegative binary-encoded rational costs on the respective objects.
+
+Casteigts et al.\ \cite{source}, current arXiv v2 (September 25, 2026), Theorem 9 and Algorithm 1, give an XP algorithm for happy graphs parameterized by the vertex-cover number, using an underlying out-tree skeleton and per-vertex attachment choices. Their Section 5, Question 1, asks whether this extends to the non-happy setting. The same paper has already established W[1]-hardness of the parameter even on happy graphs; we seek XP, not FPT.
+
+\begin{theorem}\label{thm:full}
+Minimum Temporal Spanner with either strict or nonstrict paths, under either Min-Edge or Min-Label costs, admits a deterministic algorithm running in $N^{2^{O(d\log(d+2))}}$ time and returning an optimum subgraph. There is no properness or simplicity assumption.
+\end{theorem}
+\begin{theorem}\label{thm:fast}
+For arbitrary nonstrict inputs, and for proper strict inputs, the running time improves to $N^{O((d+1)^2)}$.
+\end{theorem}
+Thus Theorem~\ref{thm:full} answers the first question in the source conclusion in both usual temporal conventions; Theorem~\ref{thm:fast} improves the dependence in two broad settings. We make no claim concerning the source's feedback-vertex-number question.
+
+\section{Temporal tree certificates}
+Fix a minimum vertex cover $X$ of the underlying graph, $|X|=d$. It is computable by standard two-branch vertex-cover search. The set $I=V\setminus X$ is independent. The cases $|V|\le1$ are trivial, and otherwise we first check temporal connectivity in the original graph and reject if not connected. Henceforth $d\ge1$ and the graph has at least two vertices.
+
+A temporal out-tree rooted at $r$ is an ordinary spanning rooted tree, oriented away from $r$ and equipped with one selected time-edge label per edge, such that every root path is temporal. An in-tree is oriented toward $r$, and every path to $r$ is temporal. If $r$ reaches all vertices, an out-tree exists: for strict paths process labels in order, adding each newly reached vertex with parent reached at an earlier label; for nonstrict paths, at each label explore each snapshot component reachable from already reached vertices, assigning its previously unreached vertices parents along a forest rooted at those seeds. In both cases each vertex is added once. In-trees follow by reversing time and path direction. A temporal walk can be shortened to a path by deleting closed subwalks, preserving both types of time order.
+
+The skeleton of either kind of temporal tree retains $X$, the root, and the internal independent vertices in its ordinary rooted-tree structure. All deleted vertices are independent leaves. Each independent internal vertex has a child in $X$, and distinct internal vertices have different children. Thus a skeleton has at most $2d+1$ vertices. The labels and rooted-tree structure are inherited. We can enumerate actual candidate skeletons in $N^{O(d+1)}$ time by enumerating their vertices and labeled edges and testing incidence, rooted-tree structure and temporal order. A deleted independent leaf $v$ can attach only to some $y\in X$:
+\begin{enumerate}
+\item in an out-tree its edge label must be at least the arrival label at $y$ along the root path (strictly greater for strict paths);
+\item in an in-tree its edge label must be at most the first label of the path from $y$ to the root (strictly smaller for strict paths).
+\end{enumerate}
+Use $-\infty$ and $+\infty$, respectively, for the empty root path. These tests depend only on the guessed skeleton, and choices for different leaves do not affect them.
+
+\section{Lexicographic departure representatives}
+Take any $\TC$ retained subgraph $S$. For $v\in I$ and $h\in X$, define $t_v(h)$ to be the earliest retained label of $vh$ if it exists. Its nonempty set of such hubs is $J_v\subseteq X$. Group $J_v$ into an ordered partition $(B_1,\ldots,B_k)$ by equal values of $t_v(h)$, ordering the blocks by increasing time. Call this the departure type of $v$ and denote the increasing vector of block times by $\mathbf t_v=(t_{v,1},\ldots,t_{v,k})$. The number of possible departure types is at most
+\[
+f=(d+1)^d,
+\]
+since a hub may be coded by zero if absent and otherwise by its positive block index. For every realized type choose a representative $s$ with lexicographically maximal $\mathbf t_s$. Distinct types have distinct representatives.
+
+Retain one earliest edge to each hub of each $v$ as a departure witness. Select an out-tree and an in-tree for every representative, and an out-tree for every vertex of $X$. Each path in the representative's out-tree has initial label $a\ge t_s(h)$ at its first hub $h$.
+
+\begin{lemma}[Departure emulation]\label{lem:emulation}
+Suppose $v$ has departure witness edges with the same ordered type as $s$, with $\mathbf t_v\le_{\rm lex}\mathbf t_s$. Suppose an out-tree rooted at $s$ has every first edge to a hub $h$ of that type with label at least $t_s(h)$; the values here need only be declared witness labels, not actual minima in the containing graph. Then $v$ reaches every vertex other than possibly $s$ using the departure witnesses of $v,s$ and that out-tree.
+\end{lemma}
+\begin{proof}
+Take a path from $s$ to $w\ne s$ in the out-tree, beginning with $sh$ at label $a$. If the vectors are equal, substitute the first edge by $vh$ at $t_v(h)=t_s(h)\le a$ and keep the suffix. Strict order is preserved, since the suffix begins strictly after $a$ in the strict case.
+
+Otherwise let $r$ be the first differing block, so $t_{v,r}<t_{s,r}$. If $a\le t_{s,r}$, the initial hub $h$ is in a block numbered at most $r$, as $t_s(h)\le a$. Its witness edge from $v$ has label $t_v(h)\le t_s(h)\le a$, allowing the same substitution.
+
+If $a>t_{s,r}$, take any $h'\in B_r$. Traverse the two edges $vh'$ and $h's$ at labels $t_{v,r}$ and $t_{s,r}$, respectively, then follow the entire original path. Both inequalities $t_{v,r}<t_{s,r}<a$ are strict, so this also works for strict paths. In all cases, shorten the walk if it repeats a vertex.
+\end{proof}
+
+The in-tree toward $s$ supplies the missing target $s$ in Lemma~\ref{lem:emulation}; this matters when departure vectors tie exactly. Consequently the chosen witnesses and trees form a $\TC$ certificate. This argument bypasses properness altogether.
+
+\section{Optimizing the certificate}
+We prove Theorem~\ref{thm:full}. Enumerate the set of realized departure types and choose one distinct representative $s\in I$ for each. For each representative guess one actual time-edge $sh$ per declared hub, with labels realizing its type and vector. There are at most $2^f N^{O((d+1)f)}$ such guesses. Representatives' witness labels need not be actual earliest labels in the eventual output.
+
+For each guess enumerate a skeleton for the out-tree of each $x\in X$ and the out- and in-trees of each representative. The number is at most $d+2f$, so all skeletons can be enumerated in $N^{O((d+1)(d+2f))}$ time. Check that each first edge at a representative out-root goes to a declared hub with label at least its declared witness label. All its root children are in $X$, so they are in the skeleton; attaching independent leaves later cannot create new edges at that independent root. Let $K$ be the union of all guessed skeleton edges and declared representative witness time-edges. Charge these once, as time-edges or underlying edges according to the objective.
+
+Process each independent vertex $v\in I$ separately. For every guessed tree whose skeleton omits $v$, select one incident time-edge attaching $v$ as a leaf, passing the corresponding skeleton test from Section 2. There are at most $d+2f$ such requirements. If $v$ is not a representative, also choose one of the guessed departure types and, for every hub of that type, one actual time-edge from $v$ to it. The labels must realize the same ordered partition and their block-time vector must be lexicographically at most the declared vector of that type's representative. Representatives have their declared witnesses already in $K$.
+
+Enumerate all witness tuples for these requirements, at most $fN^{O(d+f)}$ possibilities per vertex, and minimize the incremental cost of their union beyond $K$. For Min-Label count distinct labeled edges; for Min-Edge count distinct underlying edges. If no tuple works, discard the guess. The independence of $I$ implies that the incident edge sets of distinct independent vertices are disjoint, so the minimized incremental costs are additive. Nonnegative costs mean no other edge is needed in a chosen tuple. Combine $K$ with all chosen witnesses. For Min-Edge retain all available time labels on the selected underlying edges.
+
+Each tree now has a leaf attachment for every omitted vertex, making it a spanning temporal tree. Lemma~\ref{lem:emulation} and the representative's in-tree guarantee reachability from every nonrepresentative; the other roots have their own out-trees. The output is therefore $\TC$. Extra labels retained in Min-Edge cannot invalidate any of these paths.
+
+Conversely, take an optimum spanner and its certificate from Section 3, using its actual earliest time-edges and lexicographic maxima. It gives one enumerated guess. Its tree skeletons pass all tests, and each of its independent leaves and departure witnesses is available for the corresponding local requirements. The minimum local choices sum to no greater cost than those witnesses from the optimum. Our output for that guess is $\TC$, so its cost is exactly optimum. Minimizing over successful guesses returns a witness of optimum cost.
+
+Since $f=(d+1)^d=2^{O(d\log(d+2))}$, the enumeration and local computation use $N^{2^{O(d\log(d+2))}}$ total time. All sums and comparisons of binary rational costs take polynomial bit complexity. This proves Theorem~\ref{thm:full}.
+
+\section{A faster algorithm for nonstrict or proper strict inputs}
+We now prove Theorem~\ref{thm:fast}, adapting the happy-graph out-tree framework of \cite{source}. In a nonstrict graph arbitrary simultaneous labels are allowed; in a proper strict graph an edge may still have arbitrarily many time appearances.
+
+Take an optimum spanner $S$, and for every $v\in I$ choose a temporal out-tree $T_v$ rooted at $v$. A minimum label in $T_v$ occurs at a root edge $vx$, $x\in X$; choose one such edge and assign $v$ to the group $V_x$ with time $t_v$. For each nonempty $V_x$, choose $s_x$ whose $t_v$ is maximum and write $\tau_x=t_{s_x}$. Retain $T_{s_x}$ rooted at $s_x$, including the defining edge $e_x=s_xx$ with label $\tau_x$.
+
+This ordinary tree can also be re-rooted at $x$. In the nonstrict case all labels are at least $\tau_x$, so paths starting with $xs_x$ and then following another root branch remain temporal. Paths in the original $x$-subtree keep their order. In the proper strict case, $e_x$ is the unique earliest root edge, and in fact every other tree edge has label strictly larger than $\tau_x$: each separate root branch starts later, and descendants of $e_x$ also occur later. Thus the same re-rooting is strict. For $v\in V_x\setminus\{s_x\}$, its assigned edge to $x$ at $t_v\le\tau_x$ lets it use the re-rooted tree, shortening a walk if needed. When strict proper, $t_v<\tau_x$ because distinct edges cannot have the same label at $x$. The representative $s_x$ itself uses the original out-tree. For every empty $V_x$, choose a spanning temporal out-tree rooted at $x$ directly.
+
+We have obtained exactly $d$ trees, plus one outgoing time-edge per independent nonrepresentative, sufficient for temporal connectivity. To optimize, guess for each $x$ whether its group is used and, when used, its distinct representative $s_x$ and label $\tau_x$ on edge $s_xx$. Enumerate all $d$ skeletons with prescribed roots and include $e_x$ in the used skeleton. For a used tree require $\tau_x$ to be the weak global minimum label (nonstrict) or to occur only on $e_x$ and be the strict minimum (proper strict).
+
+For each independent vertex, one leaf-attachment witness is required for each tree omitting it from its skeleton. Test path order as before and, for used trees, also require the attachment label to be at least $\tau_x$ (strictly greater when strict). These additional tests preserve re-rootability and hold in the optimum certificate. Every nonrepresentative must also select one outgoing edge to some used hub $x$ at label at most $\tau_x$ (strictly smaller when strict). Representatives already reach all vertices from their own roots. There are at most $d+1$ local requirements, with one witness time-edge each. Enumerate their tuples and choose minimum incremental edge or label cost beyond the forced skeleton union, exactly as in Section 4.
+
+The same independence-of-cost argument applies. Soundness follows from temporal leaf attachment and re-rooting; completeness follows by taking the skeletons and witness edges of the described optimum certificate. The $d$ root/threshold guesses and $d$ skeletons take $N^{O((d+1)^2)}$ total possibilities; local tuples use $N^{O(d+1)}$ time per vertex. Thus Theorem~\ref{thm:fast} follows.
+
+\section*{Conclusion}
+Arbitrary strict nonproper and nonstrict temporal spanners are in XP by the vertex-cover number, with a sharper exponent for nonstrict and proper inputs. The strict-tie obstacle is resolved by lexicographic departure types, not by perturbing equal labels or imposing properness. Both algorithms preserve the original labeled host and the two distinct cost objectives.
+
+\begin{thebibliography}{9}
+\bibitem{source}
+A. Casteigts, M. Döring, H. Molter and M. Zehavi.
+Minimum Temporal Spanners in Happy Graphs.
+\href{https://arxiv.org/abs/2604.24227v2}{arXiv:2604.24227v2},
+September 25, 2026.
+\end{thebibliography}
+\end{document}
