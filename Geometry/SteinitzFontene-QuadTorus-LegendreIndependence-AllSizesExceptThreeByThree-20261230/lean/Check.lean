@@ -1,0 +1,29 @@
+import Full
+
+#print axioms QuadTorus.det3_eq
+#print axioms QuadTorus.det4_eq
+#print axioms QuadTorus.planar_base
+#print axioms QuadTorus.cofactor_det
+#print axioms QuadTorus.rationalTable_exact
+#print axioms QuadTorus.rationalInverse_exact
+#print axioms QuadTorus.baseMinor_det_nonzero
+#print axioms QuadTorus.det_coordinate_bump
+#print axioms QuadTorus.baseRows_independent
+#print axioms QuadTorus.upper_split_det
+#print axioms QuadTorus.lower_split_det
+#print axioms QuadTorus.perspective_det
+#print axioms QuadTorus.perspectiveAB
+#print axioms QuadTorus.perspectiveCB
+#print axioms QuadTorus.dirU_nonzero
+#print axioms QuadTorus.affineD
+#print axioms QuadTorus.perspectiveAD
+#print axioms QuadTorus.perspectiveCD
+#print axioms QuadTorus.lift_affine
+#print axioms QuadTorus.iOf_idx
+#print axioms QuadTorus.jOf_idx
+#print axioms QuadTorus.idx_of
+#print axioms QuadTorus.homogeneous_faceH
+#print axioms QuadTorus.perspective_det_reverse
+#print axioms QuadTorus.allParameterFace
+#print axioms QuadTorus.allParameterPlanarity
+#print axioms QuadTorus.admissibleAtBase
