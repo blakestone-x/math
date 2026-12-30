@@ -108,4 +108,7 @@
 | Mathematical physics | [Uniform boundary-loss spectral gap](Mathematical-Physics/CarlenHuseLebowitz-BoundaryFermions-UniformLargeChainGap-AnyFixedLossWidth-20261230/README.md): exact thermodynamic coefficient for every fixed contiguous loss width, uniform over all positive coupling strengths, exact optimal two-site coupling. |
 | Formal graph algorithms | [Split broadcast optimal flow face](Graph-Algorithms/EgamiEtAl-TelephoneBroadcast-AllSplitGraphs-PolynomialExactRecognition-MinCostOptimalLoadFaces-20261230/Lean/BroadcastOptimalFace/README.md): 58 additional declarations for exact optimal face and minimum-square flow/assignment correspondence under a supplied residual sign potential. |
 
+| Convex geometry | [Floating-body homotheties near half volume](Geometry/FishRyaboginSunYaskin-FloatingBodyHomothety-HalfVolumeSequence-AllConvexBodies-20261230/README.md): a sequence of positive homotheties accumulating at half volume forces an ellipsoid in every dimension, without symmetry, smoothness or a fixed center assumption. |
+| Graph algorithms | [Maximum matching with forcing constraints](Graph-Algorithms/KumarMajumdarSharma-MMFG-ConnectedPathCycle-NPHard-GeneralMatchingDeficiencyFPT-20261230/README.md): NP/APX-hardness on a single path or cycle, contrary to polynomial optimization with a perfect forcing matching on connected graphs; general matching-defect FPT algorithm. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

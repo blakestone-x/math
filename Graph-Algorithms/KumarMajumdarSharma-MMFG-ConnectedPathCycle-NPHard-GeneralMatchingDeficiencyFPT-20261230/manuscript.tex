@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.9in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\opt}{\operatorname{OPT}}
+\newcommand{\MMFG}{\textnormal{\textsc{MMFG}}}
+\title{Maximum matching with forcing pairs: connected paths and cycles, and a deficiency parameter}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the unweighted maximum matching problem with positive disjunctive constraints is NP-complete and APX-complete even when the primary graph is a single path or a single cycle and the forcing graph is a matching. We also give a deterministic fixed-parameter algorithm on arbitrary primary and forcing graphs, with dependence $15^d$ up to polynomial factors, where $d$ is half the sum of the two matching deficiencies in the line graph and the forcing graph. Equivalently, the first deficiency counts the primary connected components having an odd number of edges. In particular, a connected primary graph with a perfect matching in its forcing graph admits exact unweighted optimization by a feasibility test alone.
+\end{abstract}
+
+\section{Definitions and context}
+Let $G$ and $H$ be finite simple graphs with $V(H)=E(G)$. A feasible matching $M$ is simultaneously a matching in $G$ and a vertex cover in $H$. The unweighted decision problem \MMFG{} asks whether a feasible matching of cardinality at least $t$ exists. A forcing constraint on $ef\in E(H)$ requires that at least one of the primary edges $e,f$ be selected.
+
+Kumar, Majumdar and Sharma \cite{source} prove NP-hardness on disjoint unions of small paths with small forcing components, and give a polynomial-time feasibility algorithm using 2-SAT. Their work distinguishes the earlier weighted hardness results of Darmann et al.\ \cite{dam}. Our earlier paper \cite{previous} further proves unweighted NP- and APX-completeness when $G$ is a disjoint union of four-vertex paths and $H$ is a perfect matching. We use that exact result as an antecedent, and analyze connected primary graphs and matching deficiencies.
+
+\section{Connected paths and cycles}
+\begin{theorem}\label{hard}
+\MMFG{} is NP-complete even when the primary graph is a single path, and separately when it is a single cycle, with the forcing graph a matching. The corresponding maximum-cardinality optimization problem is APX-complete on feasible instances of either restriction.
+\end{theorem}
+\begin{proof}
+Start with an instance $(G_0,H_0)$ of the class proved hard in \cite{previous}: $G_0$ is a disjoint union of $N\ge1$ copies of $P_4$ and $H_0$ is a perfect matching on its edge set.
+
+Make an additional initial $P_4$ whose consecutive edges are named $g,f,h$. Arrange it and the $N$ old paths in sequence. Between each consecutive pair insert a three-edge path with edges $(l_i,e_i,r_i)$, introducing two new vertices between the endpoint of the preceding path and the starting vertex of the next path. For the cycle case insert one more such path connecting the last endpoint back to the initial endpoint. Thus the primary graph is a single path or cycle, with $s=N$ or $s=N+1$ separators, respectively.
+
+Keep all old forcing pairs, and add the pairs
+\[
+ \{g,h\},\quad \{f,e_1\},\quad
+ \{r_i,e_{i+1}\}\quad(1\le i<s).
+\]
+These pairs are disjoint as pairs of primary edges. Each center $e_i$ appears once, each $r_i$ other than $r_s$ appears once, and the three initial edges appear once. The side edges $l_i$ and $r_s$ remain isolated vertices of $H$, so $H$ is a matching.
+
+In every feasible matching the middle edge $f$ is absent: selecting it would exclude both $g,h$, contrary to their forcing pair. Consequently $e_1$ must be selected. If $e_i$ is selected, $r_i$ is absent and its forcing pair requires selecting $e_{i+1}$. By induction all centers $e_i$ are selected and all side edges $l_i,r_i$ are absent. The old primary path components are thus separated in the chosen matching.
+
+Restriction to the old edges gives a feasible matching for $(G_0,H_0)$. Conversely every old feasible matching extends by adding all centers and the two edges $g,h$; this respects both matching and forcing constraints. The initial path contributes at most two selected edges, so whenever feasible the exact equality is
+\[
+ \opt(G,H)=\opt(G_0,H_0)+s+2.                 \tag{1}
+\]
+Feasibility itself is preserved in both directions. Shifting the decision target by $s+2$ proves NP-hardness in both connected classes. The construction is linear in the old instance size; membership in NP is immediate.
+
+For the approximation claim we use the always-feasible APX-hard instances from \cite{previous}. Their optimum is at least $N$, since a feasible matching can be extended by adding an edge in every unused $P_4$ component. Thus
+\[
+ \opt(G,H)\le\opt(G_0,H_0)+N+3
+             \le5\opt(G_0,H_0).
+\]
+Every feasible new matching $M$ restricts to an old feasible $M_0$ with $|M|\le|M_0|+s+2$. Equation (1) implies
+\[
+ \opt(G_0,H_0)-|M_0|\le\opt(G,H)-|M|.
+\]
+These are the L-reduction inequalities with constants $5,1$. A polynomial half-approximation for unweighted MMFG on feasible instances follows by finding a feasible matching using the source's 2-SAT algorithm and extending it to a maximal primary matching. Each such addition preserves covering $H$, and a maximal matching has at least half the size of a maximum unconstrained matching. This proves APX membership and completes the proof.
+\end{proof}
+
+\section{A structural parameter for arbitrary graphs}
+Write $m=|E(G)|$. Let $C=L(G)$ be the conflict graph (the line graph of $G$), and let $\nu(X)$ denote the maximum matching size of a graph $X$. Define
+\[
+ \mu=\nu(C),\qquad \eta=\nu(H),\qquad
+ U=m-\mu,\qquad d=m-\mu-\eta.
+\]
+Both $\mu,\eta\le\lfloor m/2\rfloor$, so $d\ge0$.
+
+\begin{theorem}\label{fpt}
+On arbitrary $G,H$, \MMFG{} is solvable in deterministic time $15^d\,\operatorname{poly}(\text{input size})$, with matching recovery. More precisely, the decision problem is fixed-parameter tractable in the deficit $U-t$ for $0\le t\le U$. Furthermore
+\[
+ d=\frac{o+z_H}{2},
+\]
+where $o$ is the number of connected components of $G$ with an odd number of edges and $z_H=m-2\nu(H)$ is the matching deficiency of $H$.
+\end{theorem}
+\begin{proof}
+A matching in $H$ has $\eta$ disjoint pairs, of which every feasible solution must cover each. Thus $|M|\ge\eta$ for any feasible matching $M$. Let $J$ be a maximum matching in $C$. It partitions the primary edges into $\mu$ conflict pairs and $m-2\mu$ singletons. Since a primary matching selects at most one edge in each pair and singleton, $|M|\le U$.
+
+Introduce a Boolean variable $x_e$ for each primary edge. The hard clauses are
+\[
+ \neg x_e\lor\neg x_f\quad(ef\in E(C)),\qquad
+ x_e\lor x_f\quad(ef\in E(H)).
+\]
+As in \cite[Lemma 1]{source}, their satisfying assignments are exactly the feasible matchings.
+
+For every pair $\{e,f\}\in J$ introduce the soft clause $x_e\lor x_f$, and for every unpaired edge $e$ introduce the soft unit clause $x_e$. There are $U$ soft clauses, and in every hard-satisfying assignment their number of satisfied clauses is precisely $|M|$: each partition block contributes one if and only if a selected primary edge is present.
+
+If $t\le\eta$ then plain 2-SAT feasibility suffices. If $t>U$ the answer is no. Otherwise put $k=U-t$, so $0\le k\le d-1$. We ask whether all hard clauses can be satisfied and at most $k$ soft clauses violated.
+
+We reduce to \emph{Almost 2-SAT}, the problem of deleting at most $k$ clauses from a 2-CNF formula to obtain a satisfiable formula. To enforce hard clauses without requiring repeated identical clauses, replace each hard clause $(a\lor b)$ by $k+1$ copies of the following two-clause gadget, with separate fresh auxiliary variables $z$:
+\[
+ (a\lor z),\qquad (\neg z\lor b).
+\]
+Replace each soft clause by one such gadget. Unit clauses are represented by $a\lor a$. Every auxiliary variable is fresh, so all resulting clauses are distinct. If $a\lor b$ is true, its gadget admits an extension satisfying both clauses; if false, exactly one clause must be false. Therefore a false hard clause entails at least $k+1$ deletions, whereas each false soft clause costs exactly one deletion. This proves equivalence. The deterministic algorithm of Razgon and O'Sullivan \cite{almost} solves Almost 2-SAT in $O(15^k k q^3)$ time on a formula of $q$ clauses, using plain 2-SAT when $k=0$. The gadget count is polynomial in the original explicit input size, since $k\le m$. Discarding the auxiliary variables from a satisfying assignment of the retained formula recovers a feasible matching with the required cardinality. If only a decision oracle is used, pinning original variables successively with hard unit clauses gives recovery with polynomial overhead. Binary search on the objective yields exact optimization. The bound in $d$ and the target-deficit bound follow.
+
+It remains to identify $\mu$. This also follows from the classical line-graph matching result of Sumner \cite{sumner}; we give an elementary construction. For a connected primary component with at least one edge, root a spanning tree and assign each nontree edge to one of its endpoints. Process vertices in bottom-up tree order. At a vertex collect its assigned nontree edges and unpaired child-tree edges passed up from its children. Pair these edges arbitrarily, since all are incident to the current vertex. If one remains and the current vertex is not the root, pair it with the parent-tree edge. If none remains and the vertex is not the root, pass the parent-tree edge up unpaired. At the root at most one edge remains. Every pair uses distinct adjacent primary edges, hence these pairs form a matching in the line graph. Exactly one edge remains unpaired if the component has odd edge count, and zero if even. No matching in the line graph can improve this parity bound for any component. Isolated primary vertices contribute no line-graph vertices. Thus
+\[
+ m-2\mu=o,\qquad m-2\eta=z_H,\qquad
+ 2d=o+z_H,
+\]
+as asserted.
+\end{proof}
+
+\clearpage
+\begin{theorem}\label{easy}
+If $G$ is connected, \MMFG{} is fixed-parameter tractable by the matching deficiency $z_H$ of the forcing graph alone. In particular, if $H$ admits a perfect matching, every feasible primary matching is optimal and exact optimization is polynomial-time solvable.
+\end{theorem}
+\begin{proof}
+For connected $G$, $o\le1$, and Theorem~\ref{fpt} gives the parameter bound (including the trivial edgeless case). If $H$ has a perfect matching, $m$ is even, $o=0$, and $z_H=0$, so $d=0$. Every feasible matching has size between $\eta=m/2$ and $U=m/2$; hence feasibility alone suffices. Additional forcing edges do not change this implication.
+\end{proof}
+
+When $H$ is itself a matching, $z_H$ is its number of isolated vertices. In particular Theorems~\ref{hard} and~\ref{easy} give a sharp connected distinction between allowing unmatched forcing vertices and requiring none. The earlier hard instances \cite{previous} have perfect $H$ but unbounded $o$ (one odd-edge component per old $P_4$), exactly the other part of the parameter in Theorem~\ref{fpt}. We make no corresponding weighted fixed-parameter claim.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{source} A. Kumar, D. Majumdar and S. Sharma, \emph{On Finding a Maximum Matching with Positive Disjunctive Constraints -- A Parameterized Perspective}, \href{https://arxiv.org/abs/2612.38699}{arXiv:2612.38699v1}, 2026.
+\bibitem{previous} B. Stone, \emph{Sharp unweighted forcing-matching complexity with only four-vertex paths and disjoint forcing pairs}, 25 December 2026. \href{https://github.com/blakestone-x/math/blob/3cf05aad94a7820affdd72e5735ed69251f89cfa/Combinatorics/Kumar-Majumdar-Sharma-MMFG-P4-Perfect-Forcing-Matching-20261225/manuscript.md}{Immutable manuscript}.
+\bibitem{dam} A. Darmann, U. Pferschy, J. Schauer and G. J. Woeginger, Paths, trees and matchings under disjunctive constraints, \emph{Discrete Applied Mathematics} 159 (2011), 1726--1735. \href{https://doi.org/10.1016/j.dam.2010.12.016}{doi:10.1016/j.dam.2010.12.016}.
+\bibitem{almost} I. Razgon and B. O'Sullivan, Almost 2-SAT is fixed-parameter tractable, \emph{Journal of Computer and System Sciences} 75 (2009), 435--450. \href{https://arxiv.org/abs/0801.1300}{arXiv:0801.1300}.
+\bibitem{sumner} D. P. Sumner, Graphs with 1-factors, \emph{Proceedings of the American Mathematical Society} 42 (1974), 8--12. \href{https://doi.org/10.1090/s0002-9939-1974-0323648-6}{doi:10.1090/s0002-9939-1974-0323648-6}.
+\end{thebibliography}
+\end{document}
+
