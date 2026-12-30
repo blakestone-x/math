@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\TV}{\mathsf T}
+\newcommand{\PSD}{\succeq}
+\title{A finite vertex test for less-noisy domination and exact Gaussian noise comparators}
+\author{Kelvin Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reduce less-noisy domination by a strictly positive, invertible, square stochastic channel to a finite family of matrix inequalities at the vertices of the input simplex. The dominated channel may have arbitrary measurable output. This gives an exact replacement for the optimization over input priors in the symmetric-channel comparison problem. For uniform replacement noise, the test uses one likelihood-ratio Gram matrix per input letter. For binary inputs the least admissible retention probability is exactly the square root of \(C/(C+4)\), where \(C\) is the maximum directed pairwise chi-square divergence; no symmetry of the output channel is needed. Gaussian location channels admit explicit exponential Gram matrices, and regular simplex alphabets yield two scalar quadratic threshold inequalities.
+\end{abstract}
+
+\section{Introduction and scope}
+The less-noisy order compares channels through every possible input law and auxiliary variable. Makur and Polyanskiy established its equivalent chi-square characterization for arbitrary measurable Markov kernels and its all-prior matrix characterization for finite channels, and studied domination by symmetric channels \cite{mp}. In Section VI, equations (42)--(46), they formulate the optimal symmetric comparator for a general finite-output channel as a minimax over input priors and propose numerical approximation. Their proof of Proposition 11 also uses inverse matrices and vertex tests for a comparison involving two square symmetric channels.
+
+In recent work, Han and Wang compare arbitrary finite-input memoryless channels to uniform replacement noise \cite{hw}. Their Proposition 5.4 and Lemma I.2 show domination under the pairwise chi-square strength bound \(C\in(0,\infty)\) when the retention probability \(r\) satisfies \(r^2/(1-r)=C\). This is a sufficient condition; we do not dispute it. We give an exact finite test for the general comparator, an improved sufficient bound in terms of \(C\), and an exact formula in the binary case. The square invertible special case follows directly from the earlier inverse-matrix argument; our scope is the arbitrary-output, potentially rank-deficient dominated channel, together with exact symmetric and Gaussian consequences. Results on binary symmetric-output extremality at fixed contraction coefficient \cite{hs,gp} concern a different normalization. Section IV of \cite{hs} considers nonsymmetric binary inputs but not the maximum-directed-row-chi-square threshold studied here. We make no assertion about other diffusion estimates, training, or empirical performance.
+
+\section{Channels and the vertex test}
+Let the input alphabet be \([K]=\{1,\dots,K\}\), \(K\ge2\). A channel \(Q=(Q_i)_{i=1}^K\) consists of probability measures on a common measurable space. Write \(\mu=\sum_i Q_i\), \(q_i=dQ_i/d\mu\), and regard \(q\) and the input prior \(p\) as column vectors. For an interior prior define
+\[
+ J_Q(p)=\int \frac{qq^{\TV}}{p^{\TV}q}\,d\mu .
+\]
+The integrals are finite because \(p_i>0\). If \(A\) is a square stochastic matrix, rows indexed by inputs, its analogous matrix is
+\[
+ J_A(p)=A\diag(A^{\TV}p)^{-1}A^{\TV}.
+\]
+Here \(B\PSD D\) means \(B-D\) is positive semidefinite. Define
+\[
+ \chi^2(P\Vert R)=\int \left(\frac{dP}{dR}-1\right)^2dR,
+\]
+with value infinity if absolute continuity or square integrability fails.
+
+\begin{theorem}[Finite vertex criterion]\label{th:vertex}
+Let \(A\) be a strictly positive invertible \(K\times K\) row-stochastic matrix and let \(Q\) be any channel as above. The following statements are equivalent.
+\begin{enumerate}
+\item \(A\) is less noisy than \(Q\): for every finite auxiliary variable \(U\) and input \(X\), \(I(U;Y_A)\ge I(U;Y_Q)\), where the outputs are generated conditionally only from \(X\).
+\item For every prior and real input function \(\phi\),
+\[
+ \E[(\E[\phi(X)\mid Y_A])^2]\ge
+ \E[(\E[\phi(X)\mid Y_Q])^2].
+\]
+\item Every ordered pair \(\chi^2(Q_j\Vert Q_i)\) is finite, and
+\[
+ J_A(e_i)\PSD J_Q(e_i),\qquad i=1,\ldots,K.
+\]
+\end{enumerate}
+The vertex matrices in (3) are well-defined under its finiteness condition.
+\end{theorem}
+
+\begin{proof}
+For an interior prior \(p\), put \(m=p^{\TV}q\). If \(h\in L^2(m\,d\mu)\), define the column vectors
+\[
+ x_i=\int h\,dQ_i,\qquad g=A^{-1}x.
+\]
+The map \(h\mapsto g\), from \(L^2(m\,d\mu)\) to the Euclidean space weighted by \(D=\diag(A^{\TV}p)\), is a contraction exactly when
+\[
+ \sum_i p_i\int h^2dQ_i\ge \sum_i p_i\sum_j A_{ij}g_j^2. \tag{1}
+\]
+Indeed its matrix of adjoint products after changing the output norm to the usual Euclidean norm is
+\[
+ D^{1/2}A^{-1}J_Q(p)A^{-\TV}D^{1/2}.
+\]
+Consequently (1) for all \(h\) is equivalent to \(J_A(p)\PSD J_Q(p)\).
+
+For every fixed bounded \(h\), both sides of (1) are affine in \(p\), since \(g\) does not depend on the prior. Thus (1) holds for all interior priors if and only if it holds at all simplex vertices. Necessity of finite pairwise chi-square follows directly: at vertex \(e_i\), every coordinate of \(g\) is bounded by a constant times \(\|h\|_{L^2(Q_i)}\), since each \(A_{ij}>0\). The same is true of all coordinates of \(x=Ag\). Applied to bounded functions, this implies \(Q_j\ll Q_i\) and, by the Riesz representation theorem, \(dQ_j/dQ_i\in L^2(Q_i)\). With these properties, bounded functions are dense and the same operator argument at each vertex identifies its inequality with \(J_A(e_i)\PSD J_Q(e_i)\). Conversely the vertex matrix inequalities imply (1) at vertices, hence everywhere by averaging. Density extends (1) to the required \(L^2\) spaces.
+
+The posterior mean formula for interior priors reads
+\[
+ \E[(\E[\phi(X)\mid Y_Q])^2]
+ =(p\odot\phi)^{\TV}J_Q(p)(p\odot\phi).
+\]
+As \(p\odot\phi\) ranges over all vectors, the equivalent matrix inequality is precisely (2) in the interior. Boundary priors follow by bounded convergence: for fixed \(\phi\), the integrand is bounded by \(\|\phi\|_\infty^2 p^{\TV}q\), with the quotient assigned zero if its denominator vanishes.
+
+For completeness, the all-prior matrix test is also sufficient and necessary for item (1) in the theorem's statement. For any interior priors \(p,p'\), the Hessian in the first prior of \(D_{\rm KL}(p'Q\Vert pQ)\), restricted to the simplex, is \(J_Q(p')\) restricted to tangent vectors. Differentiation under the integral is justified locally because mixture densities of interior priors are comparable to \(\mu\). Integrating the Hessian along the segment of the priors gives relative-entropy domination. Conversely relative-entropy domination implies the matrix order on tangent vectors by a second-order expansion. This extends to all vectors, because \(J_Q(p)p=\one=J_A(p)p\), and each vector is a tangent vector plus a multiple of \(p\). Boundary relative entropy is obtained by simultaneously mixing both priors with a fixed interior prior and letting its proportion tend to zero; joint convexity and lower semicontinuity give the requisite convergence, including infinite values.
+
+Relative-entropy domination implies less-noisy domination by averaging the divergences of the conditional input priors given \(U\) against their overall prior. Conversely less-noisy domination applied to a binary auxiliary variable with equally likely conditional interior priors \(p+\varepsilon v\) and \(p-\varepsilon v\), where \(\one^{\TV}v=0\), yields the tangent matrix order on taking the quadratic term in \(\varepsilon\). This proves all equivalences.
+\end{proof}
+
+\section{Exact uniform replacement}
+For \(0<r<1\), set
+\[
+ A_r=rI+t\one\one^{\TV},\qquad t=(1-r)/K.
+\]
+The channel keeps its input with probability \(r\) and otherwise generates a uniform letter. For each reference letter \(a\), define the \((K-1)\times(K-1)\) matrix, indexed by \(i,j\ne a\),
+\[
+ G_a(i,j)=\int\left(\frac{dQ_i}{dQ_a}-1\right)
+                  \left(\frac{dQ_j}{dQ_a}-1\right)dQ_a.
+\]
+\begin{theorem}[Exact threshold]\label{th:uniform}
+If all ordered pairwise chi-square divergences are finite, then \(A_r\) is less noisy than \(Q\) exactly when
+\[
+ G_a\preceq \frac{Kr^2}{1-r} I+
+            \frac{Kr^2}{1+(K-1)r}\one\one^{\TV}
+ \quad(a=1,\dots,K). \tag{2}
+\]
+There is a least admissible retention probability \(r_*\). If all rows of \(Q\) coincide, it is zero; otherwise it belongs to \((0,1)\) and is attained. If any ordered pair has infinite divergence then \(r_*=1\).
+\end{theorem}
+\begin{proof}
+For each vertex \(e_a\), \(J_Q(e_a)-\one\one^{\TV}\) has zero row and column \(a\), with remaining principal block \(G_a\). The comparator has row differences \(r(e_i-e_a)^{\TV}\), with denominator row \(a\) equal to \(r+t\) at index \(a\) and \(t\) elsewhere. Its corresponding block is therefore
+\[
+ \frac{r^2}{t} I+\frac{r^2}{r+t}\one\one^{\TV}.
+\]
+Theorem~\ref{th:vertex} gives (2). Both coefficients increase strictly and continuously on \((0,1)\), with the matrix tending to zero as \(r\to0\), and its least eigenvalue tending to infinity as \(r\to1\). Thus the intersection of the finitely many admissible sets is a closed terminal interval relative to \((0,1)\), with the stated threshold and endpoint cases. Necessity of finite pairwise divergences is part of Theorem~\ref{th:vertex}; the identity channel always dominates.
+\end{proof}
+
+If \(Q\) has finite rational stochastic matrix entries and finite pairwise divergences, (2) is a finite family of rational matrix PSD tests for any rational \(r\in(0,1)\). Rational bisection yields certified threshold brackets. For arbitrary measurable outputs, the same criterion is exact in terms of the displayed Gram integrals, not a claim of unconditional computability of these integrals.
+
+\begin{corollary}[A strength bound and exact binary formula]
+Let \(C=\max_{i\ne j}\chi^2(Q_i\Vert Q_j)\) be finite. A sufficient condition for all \(K\) is
+\[
+ \frac{r^2}{1-r}\ge\frac{K-1}{K}C. \tag{3}
+\]
+For \(K=2\) the exact threshold, with no output symmetry assumption, is
+\[
+ \boxed{r_*^2=\frac{C}{C+4}.} \tag{4}
+\]
+\end{corollary}
+\begin{proof}
+Each \(G_a\) is PSD and has trace at most \((K-1)C\). Its largest eigenvalue is at most that trace; (3) implies (2). In the binary case both sides are scalar, the two left sides being the two directed divergences, and the right side is
+\[
+ \frac{2r^2}{1-r}+\frac{2r^2}{1+r}=\frac{4r^2}{1-r^2}.
+\]
+Solving for the threshold gives (4).
+\end{proof}
+Bound (3) improves the strength-only condition in \cite{hw} but need not be sharp at \(K>2\).
+
+The same comparisons hold coordinatewise for arbitrary finite input sequences with any joint law. To see this, condition on the current outputs at all other coordinates during one replacement. The local output is conditionally independent of the full input and the other outputs given the local input letter. The local conditional mean comparison therefore applies to the conditional prior of that letter and the conditional target obtained by first taking expectation of the full target given that letter and the other observations. Averaging over the other observations proves the one-coordinate step. Successively replacing coordinates yields the comparison of posterior mean squared norms for the whole sequence. No independence assumption on the input letters is used.
+
+\section{Gaussian alphabets}
+Suppose \(Q_i=N(m_i,\sigma^2I_D)\), where the embedded means \(m_i\in\R^D\) are arbitrary and \(\sigma>0\). Under \(Q_a\), put \(Z=Y-m_a\). Then
+\[
+ L_i=\frac{dQ_i}{dQ_a}(Y)
+ =\exp\left(\frac{(m_i-m_a)^{\TV}Z}{\sigma^2}
+             -\frac{\|m_i-m_a\|^2}{2\sigma^2}\right).
+\]
+The Gaussian moment generating function gives
+\[
+ \boxed{G_a(i,j)=
+ \exp\left(\frac{(m_i-m_a)^{\TV}(m_j-m_a)}{\sigma^2}\right)-1.} \tag{5}
+\]
+Thus (2) is an explicit finite matrix characterization requiring no integration of output densities.
+
+For two means at separation \(R\), \(C=e^{R^2/\sigma^2}-1\), so (4) yields
+\[
+ r_*^2=\frac{e^{R^2/\sigma^2}-1}{e^{R^2/\sigma^2}+3}.
+\]
+\begin{corollary}[Regular simplex]
+Suppose \(K\) means form a regular simplex of edge length \(R>0\). Write \(C=e^{R^2/\sigma^2}-1\) and \(c=e^{R^2/(2\sigma^2)}-1\). The exact threshold is the least \(r\) satisfying
+\[
+ \frac{Kr^2}{1-r}\ge C-c\quad(K\ge3),\qquad
+ \frac{K^2r^2}{(1-r)(1+(K-1)r)}\ge C+(K-2)c. \tag{6}
+\]
+For \(K=2\) only the second inequality is required. Each inequality has a unique threshold in \((0,1)\), given by its quadratic equality.
+\end{corollary}
+\begin{proof}
+Two different outgoing edges from the same simplex vertex have dot product \(R^2/2\). Equation (5) gives \(G_a=(C-c)I+c\one\one^{\TV}\). Both matrices in (2) decompose into the all-ones line and its orthogonal complement. Their eigenvalues on the latter are \(C-c\) and \(Kr^2/(1-r)\); on the all-ones line they are \(C+(K-2)c\) and the second left side of (6). This proves the claim, including uniqueness by strict monotonicity.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{hw} Y. Han and H.-X. Wang, \emph{Which Noise Levels Matter in Diffusion on Discrete Data? Learning and Sampling via Log-Sobolev Inequalities}, arXiv:2612.47148v1 (2026), Proposition 5.4 and Appendix I.3. \url{https://arxiv.org/abs/2612.47148}.
+\bibitem{mp} A. Makur and Y. Polyanskiy, \emph{Comparison of channels: criteria for domination by a symmetric channel}, IEEE Transactions on Information Theory (2018), DOI \href{https://doi.org/10.1109/TIT.2018.2839743}{10.1109/TIT.2018.2839743}, arXiv:1609.06877, Theorem 1, Propositions 8 and 11, Section VI. \url{https://arxiv.org/abs/1609.06877}.
+\bibitem{hs} C. Hirche and O. Shaya, \emph{Partial orders and contraction for BISO channels}, arXiv:2504.16726. \url{https://arxiv.org/abs/2504.16726}.
+\bibitem{gp} Y. Gu and Y. Polyanskiy, \emph{Weak Recovery Threshold for the Hypergraph Stochastic Block Model}, Proceedings of Machine Learning Research 195 (2023), Lemma 21 (crediting Roozbehani--Polyanskiy). \url{https://proceedings.mlr.press/v195/gu23b.html}.
+\end{thebibliography}
+\end{document}
