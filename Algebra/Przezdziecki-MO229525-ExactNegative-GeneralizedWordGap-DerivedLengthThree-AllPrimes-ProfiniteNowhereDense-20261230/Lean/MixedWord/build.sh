@@ -10,12 +10,17 @@ test "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = a090f46da78e9af11fee348cd7ee47
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
-"$LEAN_BIN" -j1 -o "$tmp/MixedWord.olean" MixedWord.lean | tee "$tmp/source.log"
-"$LEAN_BIN" -j1 CheckMixedWord.lean | tee "$tmp/check.log"
-for log in "$tmp/source.log" "$tmp/check.log"; do
-  test "$(grep -Ec '^.MixedWord\..*(depends on axioms:|does not depend on any axioms)' "$log")" = 36
-  if grep -E 'warning:|error:|sorryAx|native_decide' "$log"; then exit 1; fi
-  sed -n 's/.*depends on axioms: \[\(.*\)\]/\1/p' "$log" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -vE '^(propext|Classical.choice|choice|Quot.sound)$' && exit 1 || true
+
+for module in MixedWord MixedExponent MixedGeneration; do
+  case "$module" in MixedWord) expected=36;; MixedExponent) expected=15;; MixedGeneration) expected=17;; esac
+  "$LEAN_BIN" -j1 -o "$tmp/$module.olean" "$module.lean" | tee "$tmp/$module-source.log"
+  "$LEAN_BIN" -j1 "Check$module.lean" | tee "$tmp/$module-check.log"
+  for type in source check; do
+    log="$tmp/$module-$type.log"
+    test "$(grep -Ec '^.MixedWord\..*(depends on axioms:|does not depend on any axioms)' "$log")" = "$expected"
+    if grep -E 'warning:|error:|sorryAx|native_decide' "$log"; then exit 1; fi
+    sed -n 's/.*depends on axioms: \[\(.*\)\]/\1/p' "$log" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -vE '^(propext|Classical.choice|choice|Quot.sound)$' && exit 1 || true
+  done
+  diff -u "$tmp/$module-source.log" "$tmp/$module-check.log"
 done
-diff -u "$tmp/source.log" "$tmp/check.log"
-echo 'PASS: 36 declarations, matching source/import axiom reports'
+echo 'PASS: 68 declarations, matching source/import axiom reports'

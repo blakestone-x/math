@@ -13,4 +13,4 @@ This construction does not provide a constant-free counterexample; the unrestric
 
 Priority clarification: [Yankovskiy, arXiv:2612.39889v1 (December 23, 2026)](https://arxiv.org/abs/2612.39889) already gives constant-free counterexamples for every nonsquarefree positive exponent, among finite nilpotent groups of bounded derived length. The present theorem concerns a different restricted class or a specific arbitrary-constant construction.
 
-[Lean proof of the all-prime finite-group counterexample and exact derived length (36 declarations)](Lean/MixedWord/README.md).
+[Lean proof of the all-prime finite-group counterexample, exact derived length, bounded exponent and four-generation (68 declarations)](Lean/MixedWord/README.md).
