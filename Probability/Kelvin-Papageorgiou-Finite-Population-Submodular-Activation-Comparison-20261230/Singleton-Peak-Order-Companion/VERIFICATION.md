@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic checks verified the finite skip-free characterization and the variance-compatible counterexample. The checks covered the exact finite count generator, first-moment intensity bound, common exponential removal-clock construction, pure-birth ordering at equality and strict inequality, calendar-time interpolation across stages, extinction endpoints, small-time necessity, conditional second moments for all four-attendee compositions, finite without-replacement and multinomial normalizations, and the exact all-time rational witness.
+
+The primary source Theorem 4.3 gives an equivalence of stochastic peak order and expected-peak inequalities for its diffusion. This manuscript addresses the finite-chain stochastic order and upper-tail transfer only; it does not disprove or prove the separate expected-peak comparison with batches. The proof uses only finite-state Markov chains, elementary coupling and exact algebra. No numerical or external peer-review claim is made.
