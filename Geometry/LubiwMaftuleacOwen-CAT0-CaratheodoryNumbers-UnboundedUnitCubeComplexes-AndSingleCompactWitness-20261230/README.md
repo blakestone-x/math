@@ -9,3 +9,5 @@ A binary-tree construction also gives exact generation depth and examples in cur
 Together with the [sharp CAT(0) Radon and prime-power Tverberg threshold](https://github.com/blakestone-x/math/tree/396ca445b78dffd211906b42d0bbead23c73f75a), this exhibits finite universal Radon number but arbitrarily large necessary hull-generator support even in compact two-dimensional spaces. The smooth Cartan–Hadamard manifold problem is distinct and not claimed settled.
 
 Adjacent recent prior: Zixuan He's [Finite attainment and linear skeleton termination in two-dimensional CAT(0) complexes](https://worldresearchstate.com/research/papers/WRS-P008999/v/1/paper.pdf) (Dec. 13, 2026) proves finite hull attainment and iteration bounds depending on input and cell count. It does not give a dimension-only bound on the number of distinct essential generators.
+
+[Lean: compact comb, actual metric and essential marks (100 declarations)](Lean/Comb/README.md). The quantitative proper-subset hull obstruction and unit-square charts are formalized; CAT(0) curvature/dimension gluing and the single infinite compact wedge remain in the manuscript.
