@@ -4,6 +4,10 @@
 
 
 
+## Further highest-priority named problem resolution (30 December, 01:29 CST)
+
+- [Tangential Minty surjectivity counterexamples](Geometry/ChaipunyaPischke-TangentialMinty-Negative-ProperCAT0-AndExplicitHadamardManifold-20261230/README.md) — **negative answer to Chaipunya's unrestricted Approach C and Pischke's domain-omission question, explicitly on the standard smooth Hadamard manifold H²×ℝ.** Three monotone pairs, exact strictly positive quadratic certificate, maximal extension. Classical full-domain positive theorem not contradicted; full-domain question remains distinct. [Complementary positive subclasses](Geometry/Chaipunya-TangentialMinty-CompleteRTrees-AndProperHilbertHadamard-20261230/README.md) fully cover complete R-trees and proper Hilbert-Hadamard barycenter-stable domains.
+
 ## Current highest-priority review (30 December, 00:51 CST)
 
 - [Yankovskiy §12.4: exact minimum derived length three for every nonsquarefree exponent](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/README.md). **Complete named question**, internal independent mathematical audit; general construction via a truncated polynomial semidirect product, exact norm and probability, combined with uniform metabelian gap. Size optimization and squarefree exponents are separate.
@@ -334,6 +338,8 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Yankovskiy indexed central quotient in Lean](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/lean-central/README.md) — actual central product and commuting actions, 197 declarations / 394 matching axiom reports. Wrap and global minimum theorem not yet fully formalized.
 
 ## Recent dated release ledger
+
+- **30 December, 07:29 UTC:** [Full negative unrestricted tangential Minty answer and smooth domain-omission counterexample](Geometry/ChaipunyaPischke-TangentialMinty-Negative-ProperCAT0-AndExplicitHadamardManifold-20261230/README.md), dual audited named theorem scope and exact arithmetic diagnostic. Full-domain positive prior credited.
 
 - **30 December, 07:27 UTC:** complete R-tree Minty positive and proper flat-tangent barycenter-stable domain, and exact 197-declaration group/central product Lean replay.
 
