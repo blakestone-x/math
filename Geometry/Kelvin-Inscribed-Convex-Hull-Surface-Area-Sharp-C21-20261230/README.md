@@ -16,3 +16,5 @@ The result concerns the manifold of distinct spherical vertex configurations wit
 **Converse companion:** [Cyclic-facet pointwise criterion and five-point characterization of balls](Cyclic-Facet-Five-Point-Ball-Converse/README.md). Ambient and strictly convex boundary pointwise second differentiability occurs exactly for cyclic polygonal facets; the five-point test characterizes round balls. No nearby nonspherical C² claim.
 
 **All-dimensional companion:** [Weighted spherical Voronoi integrals and sharp V1/V2 regularity](All-Dimensional-Weighted-Voronoi-Intrinsic-V1-V2/README.md). Explicit Hessian, Hölder stability and sharp non-C³ examples for both first intrinsic volumes.
+
+**All-order companion:** [Exact intrinsic-volume increments and joint differentiability](All-Intrinsic-Volumes-Point-Addition-Differentiability/README.md). Exact mixed-area hinge formula, affine-face criterion, and simultaneous higher-volume non-C1 examples on the same small-site curves.
