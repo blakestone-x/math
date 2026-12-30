@@ -556,3 +556,9 @@ Two independently audited source packets; general conjecture outside Fey model r
 Four independently audited source packets, compiled proofs and retained diagnostics as applicable. Literature priority and external review remain provisional.
 
 254. [Rademacher orthonormal bases on singular continuous measures of every dimension](Analysis/Kelvin-YiZhang-Rademacher-ONB-Singular-Continuous-All-Dimensions-20261230/README.md). Counterexample to literal Yi–Zhang Theorem6; necessity of singular continuity on [0,1), compact examples exact dimension θ for each θ∈[0,1], also without constant coordinates. Classical Walsh/Haar basis prior, no general inverse-frequency or Cantor-measure result. Independently audited analytic proof; external priority provisional.
+
+255. [Sharp quadratic exponential growth of limiting-density obstructions](Graph-Theory/Kelvin-KominatosMahmoudThilikos-Density-Obstruction-Quadratic-Exponential-Counts-20261230/README.md). Both strict and non-strict families exp(Θ(j²)); K4-minor-free and maximum-order subfamilies exact leading log constant 2log λ₂. Source structure and classical unlabeled enumeration credited; no unrestricted exact constant.
+
+256. [Sharp small-projection-budget recall for orthogonal Gaussian half-spaces](Probability/Kelvin-Gim-Orthogonal-Halfspaces-Sharp-Small-Projection-Budget-20261230/README.md). Two-term sparse-rank expansion and allocation rigidity, phase transition, all-density 3/K concavification error. Common deterministic rank-p projection, equiprobable orthogonal normals, fixed z and quota; no general-normals or training claim. Source two-group symmetry/threshold prior credited.
+
+Two independently reviewed analytic source packets, compiled manuscripts, external priority and peer review provisional.
