@@ -206,4 +206,8 @@
 | Convex geometry | [Inscribed polytope facet threshold](Geometry/Milo-InscribedPolytopeFacetBudget-MO484890-ExactVolumeRadiusThreshold-20261230/README.md): near-unit optimal volume radius if and only if m/n→∞, resolving the qualitative question even for arbitrarily slowly superlinear facets. |
 | Number theory | [Gauss simplest equivalence exponent](Number-Theory/Gauss204-ForgottenQuestionsIIQ2-UniversalPellAdjustmentBound-20261230/README.md): universal |e|≤14 for all integer minimizers of three norms, |e|≤13 Frobenius; sharp bound remains open. |
 
+| Combinatorics | [Canonical Gauss word inventory and growth](Combinatorics/GaussWords-GrowthBelowNine-CanonicalComponentInventory-LargeDeviations-20261230/README.md): improved explicit total growth bound below 8.993, weighted pressure and exact type-inventory LDP; Chapman and Janson antecedents credited. |
+| Formal algebra | [Weber finite image reconstruction](Algebra/Weber-SelfBezoutiant-ExactRealImage-NinePolynomialSignTests-20261230/Lean/ImageReconstruction/README.md): 31 Lean declarations verify literal degree coefficient chart, Pfaffian/wedge reconstruction and positivity normalization; sign-test compression and full fibers prose. |
+| Analytic number theory | [Saffari–Vaughan all-alpha logarithmic-power nonconvergence](Number-Theory/SaffariVaughan-ForgottenQuestionsIIQ7-ExactDickmanMixtures-NecessaryThreshold-20261230/README.md): exact ordinary and harmonic Dickman mixture limits and a necessary superpolylogarithmic threshold for monotone cutoffs. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

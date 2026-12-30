@@ -1,0 +1,33 @@
+import Weber
+
+#print axioms Weber.wedge_skew
+#print axioms Weber.wedge_plucker
+#print axioms Weber.skew_diag
+#print axioms Weber.pivot_wedge
+#print axioms Weber.pivot_plane_of_wedge
+#print axioms Weber.plane_wedge
+#print axioms Weber.gradient_integrable
+#print axioms Weber.reconstructed_gradient
+#print axioms Weber.integrable_add_scale
+#print axioms Weber.plane_add_scale
+#print axioms Weber.integrable_scale
+#print axioms Weber.oriented_wedge
+#print axioms Weber.oriented_perturb
+#print axioms Weber.gradient_leading
+#print axioms Weber.reconstruction_iff
+#print axioms Weber.dot_symm
+#print axioms Weber.dot_add_scale
+#print axioms Weber.gramScale_wedge
+#print axioms Weber.gramAct_wedge
+#print axioms Weber.gramScale_pos
+#print axioms Weber.gram_plane_iff
+#print axioms Weber.quad_orientation
+#print axioms Weber.reconstruction_projected_iff
+#print axioms Weber.zero_wedge_realizable
+#print axioms Weber.exact_projected_image
+#print axioms Weber.symmetric_lift_skew
+#print axioms Weber.exact_self_bezoutiant
+#print axioms Weber.lift_zero_iff
+#print axioms Weber.gramScale_zero_iff
+#print axioms Weber.truncate_gradient
+#print axioms Weber.exact_supported_image
