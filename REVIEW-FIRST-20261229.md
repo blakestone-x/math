@@ -23,7 +23,14 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 11. **[Unconditional subset partition zeta natural boundaries](Number-Theory/Hunt-SubsetPartitionZeta-KFreeSquareful-UnconditionalNaturalBoundary-20261230/README.md).** Removes RH from the natural-boundary part of Hunt Theorem 1.4; not RH itself or all-candidate singularities.
 
+12. **[Petrunin normed-plane Pent(4) rigidity](Geometry/Petrunin-FivePointAlexandrov-NormedPlane-ExactPent4-InnerProductRigidity-20261230/README.md).** Exact complete affirmative 2014/2018 question, stronger single-type criterion in all norms; arbitrary length-space questions remain separate.
+
 ## Recent dated release ledger
+
+### 20:17 CST — Petrunin five-point Alexandrov normed-plane question resolved
+
+- **[Exact Pent(4)-only rigidity](Geometry/Petrunin-FivePointAlexandrov-NormedPlane-ExactPent4-InnerProductRigidity-20261230/README.md).** Every real non-inner-product norm contains a literal Pent(4), via a repeated positive second-difference lemma and strictly negative Gram plane. Thus Pent(4) avoidance alone classifies inner-product norms in any dimension; source asked simultaneous Pent(3)/Pent(4) avoidance for planes. Dual independent cold audits and exact historical/current priority screen. No arbitrary length-space claim.
+
 
 ### 20:16 CST — Unconditional partition zeta natural boundaries and opposite-side self-injectivity
 
