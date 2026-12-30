@@ -11,3 +11,5 @@ The prior critical window and means are credited to Ilienko–Jin, and the 1995 
 Build: pdflatex manuscript.tex twice. No claim for the r=1 limit at this window or general nonproduct coordinates. Continuous product marginals can be transformed to uniform coordinates.
 
 [Manuscript](manuscript.pdf) · [Editable source](manuscript.tex) · [Verification](VERIFICATION.md)
+
+**Audited follow-ons:** [Exact-r below-window divergence and normalized projected LLN](Below-Window-Exact-Degree-Projected-LLN/README.md) and [Gaussian independence of rare degree hubs](Gaussian-Hub-Independence/README.md). The latter uses the previously established marginal Gaussian CLT and proves joint independence, not a new marginal central limit theorem.
