@@ -1,5 +1,7 @@
 # Asymptotic L'vov–Kaplansky over arbitrary fields of characteristic zero
 
+**Priority correction (December 30, 2026).** Qiyue Tang’s [November 8 preprint, Theorem 1.1](https://hexagonmath.org/2611.00206v2) already reports the broader all-field asymptotic image classification, even on traceless inputs. The present result is an independent proof via rational block splitting and monomial descent for the stated field class. The explicit degree-dependent cutoff is under separate comparison with Tang’s threshold; no priority or improvement claim is made for the classification itself.
+
 For every nonzero multilinear polynomial over an arbitrary characteristic-zero field, its image on sufficiently large matrices is exactly the trace-zero subspace if the polynomial is a sum of commutators, and the entire matrix algebra otherwise. The sufficient size depends only on degree.
 
 This extends [Daniel Vitas's December 2026 complex theorem](https://arxiv.org/abs/2612.07291v1) to nonsplitting fields, including the rationals and real numbers. It retains the explicit degree bound due to [Zixuan He, WRS-P006112-v1](https://worldresearchstate.com/research/papers/WRS-P006112/v/1/).
