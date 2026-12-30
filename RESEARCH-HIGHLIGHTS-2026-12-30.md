@@ -176,4 +176,7 @@
 | Convex analysis | [Nonsymmetric matrix logarithm convexity](Analysis/Solberg-MatrixLogarithmConvexity-NonsymmetricAllMatrices-ProportionalRowCriterion-DirectedSupportTrichotomy-20261230/README.md): exact criterion for all nonnegative positive-diagonal matrices, proportional-row reduction, boundary strictness and directed support trichotomy. |
 | Graph algorithms | [Minimum temporal spanners, Question 1](Graph-Algorithms/CasteigtsDoringMolterZehavi-TemporalSpanners-Q1-AllNonhappy-VertexCoverXP-LexicographicDepartureRepresentatives-20261230/README.md): exact XP algorithm by vertex cover for arbitrary strict and nonstrict multilabel graphs, with a faster quadratic exponent for nonstrict or proper inputs. |
 
+| Number theory | [Frobenius–Mirimanoff finite polylogarithm orbit barrier](Number-Theory/FrobeniusMirimanoff-FinitePolylogarithms-ExactS3OrbitBarrier-AllHigherWeights-20261230/README.md): for each fixed weight n≥4 and bounded ordinary coefficient degree, no new S3 orbit identity modulo lower-weight products for sufficiently large primes; multivariate divisor-direction criterion. |
+| Geometry of numbers | [Random Construction A short-coset Poisson law](Geometry/WangZhang-AdmissibleLpBall-RandomConstructionA-Poisson-RootNLogPolynomialFactor-20261230/README.md): relative rare-zero asymptotic for growing mean and polynomial improvement c√(n/log n) over the Wang–Zhang stated admissible index scale. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
