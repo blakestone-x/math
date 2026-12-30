@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytical reviews (root and near-term) pass the complete theorem, including the explicit saturation threshold, both equality branches, exact f=2 and f=3 exceptional leading multiplicities, and the strict higher-order overlap of distinct optimal tree events. No numerical enumeration or formal proof assistant verification is asserted.
+
+The primary source arXiv:2612.20479v1 §2–4 establishes the precise adjacent-pair shock model and local existence (Theorem 6), not these optimizers. The earlier same-model fixed-missing-graph saturation argument, near-one almost regularity, fixed-interior-p asymptotic missing-star result, and complete uniform classification are explicitly distinct dependencies/related results. The present proof is for f≥2 and n≥6f(f+1)+2, with p tending to zero at fixed n,f. The stated bound is sufficient, not optimal; no uniformity in p for the fixed-interior asymptotics is claimed. The manuscript has internal independent mathematical review, not external peer-review acceptance.

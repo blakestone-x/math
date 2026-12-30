@@ -16,3 +16,5 @@ Status: both mathematical components independently reconstructed twice; priority
 
 
 [Compiled manuscript](manuscript.pdf).
+
+[Magnetization power-tilt exact entropy phase diagram](Magnetization-Power-Tilt-Exact-Entropy-Phase-Diagram/README.md): fixed α, all-pinning bounded SI/marginals, but unpinned entropy tensorization, inverse Poincaré and log-Sobolev exhibit constant, logarithmic, and arbitrary polynomial orders. Many-body, not a pairwise theorem contradiction.

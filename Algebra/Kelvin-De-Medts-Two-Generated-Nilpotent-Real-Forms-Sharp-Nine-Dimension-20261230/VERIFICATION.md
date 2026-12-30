@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor analytical reviews passed the full two-generator theorem. The checks included real spectral decomposition on the underlying real Lie algebra, generalized-eigenvalue bracket multiplication, anti-linear parity and compact torus torsion, the finite-order kernel on abelianization, eigenvalue pairing and parity of odd graded dimensions, generation by the chosen complement, filtered-kernel homogeneous splitting in the only possible class-five pattern, binary quadratic rank for lines and dual annihilator planes, and the forced degree-five ideal.
+
+The exact latest primary source is arXiv:2610.13707v2 (6 December 2026), directly checked. Its Introduction leaves unrestricted dimension eight open, and its Theorem 5.1 gives the nine-dimensional two-generated witness for sharpness. The present result does not claim that witness as new or solve unrestricted dimension eight.
+
+Targeted rolling 90-day and older searches (including the exact title/surname and equivalent formulations, AIxiv and EulerSolve) located the source open remark and prior low-dimensional/class-two classification results, but no equivalent two-generated theorem in the examined results. Classical compact abelian Lie groups, free Lie dimensions, binary quadratic rank classification, and the prior work of Deré, Demarche, and Borovoi–de Graaf–Guralnick are credited. This is an internal analytic verification, not external peer review, numerical evidence, or proof-assistant certification.

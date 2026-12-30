@@ -41,3 +41,9 @@ See manuscript.tex, VERIFICATION.md, and the two exact diagnostic scripts.
 ## Complete uniform-optimum existence classification
 
 **[Every feasible (n,m): complete classification and final exact n=8 certificate](Complete-Uniform-Optimum-Existence-Classification/README.md).** The final order-eight two-missing-edge comparison has two independent exact full Boolean Möbius evaluations, each covering 134,217,728 masks across both graph types, with identical integer coefficients. Combined with the separate audited regimes, the theorem determines every parameter class in which a uniform optimum exists and all such graph types. For every other feasible class, none exists. This concerns Romero's dependent-shock model, not classical independent-edge reliability.
+
+[Uniform low-survival first crossover](Uniform-Low-Survival-First-Crossover/README.md): exact first-root scaling for two missing edges, later sign-changing zero tends one.
+
+[Exact balanced missing-double-star near-zero optimum](Near-Zero-Balanced-Missing-Double-Star-Optimizer/README.md): unique high-failure optimizer at fixed missing-edge count with explicit sufficient n; three distinct limiting regimes for f≥3.
+
+[Sharp polynomial-survival envelope](Fixed-F-Polynomial-Survival-Global-Envelope/README.md): exact n-growth exponent at p=c n^(−α), all fixed f and α>0, every pattern bound sharp.

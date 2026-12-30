@@ -1,0 +1,5 @@
+# Exact dense high-failure optimizer: balanced missing two-star complement
+
+Companion to Romero's [arXiv:2612.20479v1](https://arxiv.org/abs/2612.20479) on independent shocks deleting adjacent edge pairs. For every f≥2 and n≥6f(f+1)+2, the unique near-zero optimizer among graphs with f missing edges is the complete graph minus two vertex-disjoint stars of sizes floor(f/2),ceil(f/2). The exact leading reliability exponent is 2m−n+(n−2)(n−3)/2−floor(f²/4), and the coefficient is 8,4,2 for f=2,3,≥4 respectively.
+
+The analytic proof uses spanning-tree survival, an explicit saturated-hub reduction, a sharp peripheral inequality with full equality classification, and a disjoint leading-order tree-event count. It complements the previously proved matching near p=1 and single-star optimum for each fixed interior p as n grows. These are three distinct regimes for f≥3, not a uniform-in-p asymptotic or optimal n-threshold assertion. The full all-orders uniform existence classification is separate. No new source count.
