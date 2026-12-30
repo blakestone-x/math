@@ -1,0 +1,7 @@
+# Verification
+
+The mathematical arguments, including the induced-link identity, exact three-cut classification, one- and two-cap separator proofs, all size ranges, low-index circular-ladder collapse, and explicit maximal-index shelling, were independently reconstructed in separate mathematical review passes. The rectangular prior's geometric construction is used only within its exact induced-size range. The finite D₂ table and F₂ face counts, boundary ranks, and Betti numbers were independently replayed, including a separate JavaScript implementation. The included Python 3 checker tests every unordered pair of removed vertices for each of the 20 witnesses and computes exact binary linear-algebra ranks for four ladder complexes. It requires only the standard library.
+
+To reproduce, run `python3 checker.py` and compare with EXPECTED_OUTPUT.txt. The final manuscript was compiled twice and visually checked. The finite certificate does not formalize the general geometric and shelling arguments in Lean.
+
+Priority screening checked the current primary source Q4.1 and recent/historical indexed work, the repository and the directly accessible WRS catalogue. The source's numerical shelling-search outcomes are credited and not treated as proofs of nonshellability. The earlier circular-ladder homology results in Agarwal et al. §9.2 and the rectangular cut-complex results are expressly credited. No external peer review, complete exhaustive priority claim, or resolution of the remaining indices is represented here.

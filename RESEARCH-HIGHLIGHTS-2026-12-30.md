@@ -113,4 +113,7 @@
 
 | Formal graph algorithms | [MMFG separator](Graph-Algorithms/KumarMajumdarSharma-MMFG-ConnectedPathCycle-NPHard-GeneralMatchingDeficiencyFPT-20261230/Lean/MMFGSeparator/README.md) and [soft-clause counting](Graph-Algorithms/KumarMajumdarSharma-MMFG-ConnectedPathCycle-NPHard-GeneralMatchingDeficiencyFPT-20261230/Lean/MMFGSoft/README.md): 50 Lean declarations for actual path/cycle forcing construction, optimum and approximation-gap transfer, conflict/forcing pair counting and exact hard-soft gadget. |
 
+| Combinatorial topology | [Cylinder cut complexes](Combinatorics/ChauhanShukla-CylindricalCutComplexes-MaximalShellabilityClassification-BroadNonCMRange-20261230/README.md): maximal-index shellability iff circumference three, with broad nonshellability ranges and exact lower-index certificates. |
+| Probability | [Infinitely divisible central concentration](Probability/ZhangHuSun-InfinitelyDivisible-SharpCentralConcentrationThreshold-OpenClosedEquality-20261230/README.md): open/closed infima coincide at every radius; exact positivity threshold 1/√2, unique support-gap extremizer and threshold rigidity. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
