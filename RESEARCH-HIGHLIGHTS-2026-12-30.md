@@ -164,4 +164,6 @@
 
 | Group theory | [Dimitrov mixed powerful condition](Algebra/Dimitrov-OrderedDavenport-OddClassTwoMixedPowerCondition-20261230/README.md): ordered Davenport equals Loewy length for odd class-two groups with p[A,A]⊂p²A, allowing higher derived exponent beyond the elementary-derived theorem. |
 
+| Convex analysis | [Matrix logarithm convexity](Analysis/Solberg-MatrixLogarithmConvexity-MO478522-ExactFinitePSDClassification-SupportGraphTrichotomy-20261230/README.md): exact finite PSD characterization for symmetric nonnegative positive-diagonal matrices, rational dimension-three counterexample, and complete support-graph trichotomy. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

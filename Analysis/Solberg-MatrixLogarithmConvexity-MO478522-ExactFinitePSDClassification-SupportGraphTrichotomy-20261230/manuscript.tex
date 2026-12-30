@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\diag}{\operatorname{diag}}
+\title{Convexity of the matrix logarithm functional:\\ an exact finite matrix criterion and support-graph classification}
+\author{Blake Stone}
+\date{December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Solberg asked whether the function \(\sum_i x_i\log((Cx)_i)\) is convex on the probability simplex whenever \(C\) is a positive definite nonnegative correlation matrix. We give a negative answer, with a strictly positive rational counterexample already in dimension three; dimensions one and two are affirmative. More generally, for every symmetric nonnegative matrix with positive diagonal we give an exact finite characterization: merge identical rows, require the resulting matrix \(C_0\) to be positive definite, and test a family of \(m\) explicit positive semidefinite matrices of size \(m\), where \(m\) is the number of distinct rows. The criterion follows from a Hessian congruence whose transformed quadratic form is linear in \(C_0x\). It also yields strict convexity on distinct class sums and a complete support-pattern trichotomy: connected support components must be cliques.
+\end{abstract}
+\section{Statement}
+For a real symmetric \(n\times n\) matrix \(C\) with nonnegative entries and positive diagonal, define
+\[
+ f_C(x)=\sum_{i=1}^n x_i\log((Cx)_i),\qquad x\in\R_{>0}^n.
+\]
+The positivity assumptions ensure every logarithm is defined. Solberg \cite{Solberg} asks whether this function is convex on the positive probability simplex for positive definite \(C\) with unit diagonal and entries in \([0,1]\). The source gives a Hessian calculation and suggests the coordinate change \(y=Cx\). We develop this change into an exact criterion and extend it to singular and indefinite matrices.
+
+Group identical rows of \(C\) into classes \(E_1,\ldots,E_m\). By symmetry the columns within every class are also identical. Let \(C_0\) be the representative matrix: \((C_0)_{ab}=C_{i_a i_b}\) for \(i_a\in E_a\), \(i_b\in E_b\).
+\begin{theorem}\label{main}
+The function \(f_C\) is convex on the positive probability simplex if and only if both conditions hold:
+\begin{enumerate}
+\item \(C_0\) is positive definite;
+\item setting \(B=C_0^{-1}\), each of the following \(m\) symmetric matrices is positive semidefinite:
+\[
+ M_k=\diag(C_0e_k)B+B\diag(C_0e_k)-e_ke_k^T,
+ \qquad k=1,\ldots,m.
+\]
+\end{enumerate}
+Convexity on the positive simplex is equivalent to convexity on the whole positive orthant. In the convex case the reduced function \(f_{C_0}\) is strictly convex. The continuous extension to the closed nonnegative orthant is convex and strictly convex between pairs having different class sums. For rational \(C\), this criterion gives an exact polynomial-time decision algorithm in the input bit length.
+\end{theorem}
+\begin{corollary}\label{dim}
+Every positive definite nonnegative correlation matrix in dimensions one and two has convex \(f_C\). In every dimension at least three there is a strictly positive rational correlation matrix with positive definiteness for which \(f_C\) is nonconvex even on the open probability simplex.
+\end{corollary}
+\begin{theorem}\label{support}
+For every symmetric nonnegative matrix with positive diagonal and convex \(f_C\), its support graph (distinct indices adjacent if their matrix entry is positive) is a disjoint union of cliques.
+
+In the positive definite correlation-matrix class with prescribed support graph \(G\), the following trichotomy holds.
+\begin{itemize}
+\item[$\bullet$] If some component of \(G\) is not a clique, no matrix has convex \(f_C\).
+\item[$\bullet$] If all components are cliques of size at most two, every matrix has convex \(f_C\).
+\item[$\bullet$] If all components are cliques and at least one has size at least three, both convex and nonconvex examples exist, with rational entries and exactly the prescribed support.
+\end{itemize}
+\end{theorem}
+\section{Hessian and the positive simplex}
+Write \(y=Cx\), \(D=\diag(1/y_i)\), and \(E=\diag(x_i/y_i^2)\). Differentiation gives
+\[
+ \nabla f_C(x)=\log y+CDx,\qquad
+ H(x)=\nabla^2f_C(x)=DC+CD-CEC.
+\]
+In particular
+\begin{equation}\label{quad}
+ w^TH(x)w=2\sum_i\frac{w_i(Cw)_i}{y_i}
+              -\sum_i x_i\left(\frac{(Cw)_i}{y_i}\right)^2.
+\end{equation}
+Since \(H(x)x=\one\), if \(x\) is normalized by \(\sum_i x_i=1\), any vector \(w\) decomposes as \(w=v+s x\), where \(s=\sum_i w_i\) and \(\sum_i v_i=0\). Hence
+\[
+ w^TH(x)w=v^TH(x)v+s^2.
+\]
+Nonnegative Hessian on the simplex tangent space is therefore equivalent to a positive semidefinite full Hessian there. Also \(H(tx)=H(x)/t\) for \(t>0\). This proves the equivalence between positive-simplex convexity and positive-orthant convexity, without requiring invertibility of \(C\).
+
+\section{The singular case and identical rows}
+Suppose \(f_C\) is convex. If \(Cv=\lambda v\) for a nonzero real eigenvector with \(\lambda<0\), then \eqref{quad} gives
+\[
+ v^TH(x)v=2\lambda\sum_i v_i^2/y_i
+            -\lambda^2\sum_i x_i v_i^2/y_i^2<0,
+\]
+a contradiction. Thus \(C\) is positive semidefinite.
+
+For \(v\in\ker C\), \eqref{quad} gives \(v^TH(x)v=0\). Since \(H(x)\) is positive semidefinite, \(H(x)v=0\). The Hessian formula then yields \(CDv=0\). Consequently every diagonal matrix \(D=\diag(1/(Cx)_i)\) for positive \(x\) preserves \(\ker C\).
+
+Choose one positive vector \(x\) such that \((Cx)_i\ne(Cx)_j\) whenever rows \(i,j\) differ. This is possible because the forbidden conditions form a finite union of proper linear hyperplanes. The eigenspace blocks of this particular diagonal \(D\) are exactly the identical-row classes. Coordinate projections onto these blocks are polynomials in \(D\), by interpolation on its finitely many distinct eigenvalues. They therefore preserve the kernel. Every kernel vector splits into kernel vectors supported on the separate classes.
+
+A vector supported on one class is mapped by \(C\) to its coordinate sum times the common column of that class. The column is nonzero, since the diagonal is positive. It follows that
+\[
+ \ker C=\{v:\ \,\sum_{i\in E_a}v_i=0\text{ for each }a\}.
+\]
+Here the reverse inclusion follows directly from the identical columns.
+
+As a principal submatrix, \(C_0\) is positive semidefinite. If \(C_0z=0\), lift \(z\) to a vector \(v\) supported on class representatives, with values \(z_a\). Then \(Cv=0\) by the block-constant form of \(C\); the kernel characterization forces all class sums \(z_a\) to vanish. Thus \(C_0\) is positive definite.
+
+For any matrix under consideration, whether convex or not, write \(t_a=\sum_{i\in E_a}x_i\). Directly from the class structure,
+\[
+ f_C(x)=f_{C_0}(t).
+\]
+Thus convexity of the reduced function implies that of the original by linear composition; conversely restrict to the positive linear section \(x_i=t_a/|E_a|\). This reduces the remaining criterion to the positive definite case. It also proves that any singular matrix with distinct rows fails convexity.
+\section{The exact finite test}
+In this section write \(C\) for the positive definite reduced matrix, \(B=C^{-1}\), and \(b=B\one\). For fixed \(x>0\), make the invertible change of tangent variable \(w=B\diag(y)u\), where \(y=Cx\). Then \(Cw=\diag(y)u\) and \eqref{quad} becomes
+\begin{align}
+ Q_y(u)
+ &=2\sum_i(B\diag(y)u)_i u_i-\sum_i x_i u_i^2\notag\\
+ &=\sum_i(2B_{ii}y_i-x_i)u_i^2+
+    2\sum_{i<j}B_{ij}(y_i+y_j)u_i u_j.\label{diagq}
+\end{align}
+Since \(x=By\), the same quadratic form is
+\begin{equation}\label{weighted}
+ Q_y(u)=\sum_i y_i b_i u_i^2-
+        \sum_{i<j}B_{ij}(y_i+y_j)(u_i-u_j)^2.
+\end{equation}
+Indeed the diagonal coefficient in this expression equals
+\[
+ y_i b_i-\sum_{j\ne i}B_{ij}(y_i+y_j)=2B_{ii}y_i-(By)_i.
+\]
+In matrix terms \eqref{diagq} is
+\[
+ Q_y(u)=u^T\big(\diag(y)B+B\diag(y)-\diag(By)\big)u.
+\]
+The transformed form is linear in \(y\), hence in \(x\). In particular
+\[
+ Q_{Cx}(u)=\sum_k x_k,u^TM_k u,
+ \qquad M_k=\diag(Ce_k)B+B\diag(Ce_k)-e_ke_k^T.
+\]
+If all \(M_k\) are positive semidefinite, so is every transformed Hessian with positive \(x\), hence every original Hessian by invertible congruence. Conversely, if the Hessian is positive semidefinite for every positive \(x\), let normalized positive \(x\) tend to \(e_k\). The transformed form is continuous at this boundary vector regardless of zero entries in the column \(Ce_k\); thus \(M_k\) is positive semidefinite. This establishes the necessary and sufficient criterion. In particular no inverse of a zero boundary coordinate is needed.
+
+For rational input, row comparisons and inversion require polynomial bit complexity. Each of the at most \(n\) rational matrices is tested for positive semidefiniteness by symmetric elimination: reject a negative diagonal entry, and if a positive diagonal pivot exists, reduce by its Schur complement. If all remaining diagonal entries are zero, the remaining matrix must be zero. This uses polynomially many rational operations; the Schur complement entries are ratios of minors of the original rational matrix, so after clearing denominators their bit lengths are polynomially bounded by the determinant bound. Thus the decision procedure is exact and polynomial in input bit size.
+
+The weighted-difference expression \eqref{weighted} also gives a simple sufficient condition: if all off-diagonal entries of \(B\) are nonpositive and its row sums are nonnegative, then each column form is nonnegative. This condition is not needed for the full criterion.
+\section{Strict convexity and the closed domain}
+Continue with a positive definite reduced \(C\) passing every column test. If \(Q_{Cx}(u)=0\) at positive \(x\), the positive coefficients \(x_k\) and the positive semidefiniteness of \(M_k\) force \(M_ku=0\) for all \(k\).
+
+The matrix of \(Q_y\) is linear in \(y\). Since the columns of \(C\) span the whole space, this matrix annihilates \(u\) for every real \(y\). Use \(y=e_j\) and \eqref{weighted}: the component at \(i\ne j\) is \(-B_{ij}(u_i-u_j)\), so \(u_i=u_j\) whenever \(B_{ij}\ne0\). Thus \(u\) is constant on each component of the graph of nonzero off-diagonal entries of \(B\). In the coordinate at \(j\), the difference terms now vanish, leaving \(b_j u_j=0\). The matrix \(B\) is block diagonal by these components and every block is invertible. Its row-sum vector cannot vanish identically on any component, since that would put the all-ones vector of the block in its kernel. Hence every component constant is zero. Therefore \(Q_{Cx}\), and by congruence the Hessian, is positive definite for every positive \(x\), proving strict convexity on the positive orthant.
+
+The function extends continuously to the closed nonnegative orthant by giving each term with \(x_i=0\) value zero even if \((Cx)_i=0\). Indeed on bounded sets \((Cx)_i\) is bounded above and bounded below by \(C_{ii}x_i\), so the corresponding term tends to zero when \(x_i\to0\). Convexity extends by continuity. To prove strict convexity between any distinct reduced nonnegative endpoints, restrict to the coordinate face indexed by the union of their supports. This restricted function is associated with a positive definite principal submatrix and is convex by restriction. The preceding strict-Hessian argument applies to it on the relative positive orthant. The open segment between the two endpoints lies there and has strictly positive second directional derivative, so the extension satisfies strict Jensen inequality along it. Returning to original coordinates gives strict convexity precisely between different class-sum vectors. This completes Theorem~\ref{main}.
+\section{The minimal counterexample dimension}
+In dimension one the source condition gives \(C=[1]\). In dimension two write
+\[
+ C=\begin{pmatrix}1&c\\c&1\end{pmatrix},\qquad 0\le c<1.
+\]
+The inverse has nonpositive off-diagonal entries and both row sums equal \(1/(1+c)>0\). The sufficient condition from \eqref{weighted} applies.
+
+In dimension three let
+\[
+ C=\begin{pmatrix}
+ 1&1/100&3/5\\
+ 1/100&1&4/5\\
+ 3/5&4/5&1
+ \end{pmatrix}.
+\]
+Its leading principal minors are \(1\), \(9999/10000\), and \(19/2000\), all strictly positive, so \(C\) is positive definite. All entries are positive and at most one. At the point \(x=(1/3,1/3,1/3)^T\), take the simplex-tangent vector \(w=(-7,-10,17)^T\). Here
+\[
+ Cx=(161/300,181/300,4/5)^T,\quad
+ Cw=(31/10,353/100,24/5)^T.
+\]
+The ratios \((Cw)_i/(Cx)_i\) are \(930/161,1059/181,6\). Substituting in \eqref{quad} gives the exact value
+\[
+ w^TH(x)w=-\frac{24133463415}{849197881}<0.
+\]
+Thus convexity fails even in the interior of the simplex.
+
+For \(n>3\), take block diagonal \(C\oplus I_{n-3}\). Choose \(x\) positive with its first three coordinates equal to \(\lambda/3\), for \(0<\lambda<1\), and its remaining coordinates summing to \(1-\lambda\). Extend \(w\) by zero. The corresponding Hessian quadratic is \(1/\lambda\) times the negative value above, by block separation and homogeneity. Strict positive definiteness and strict negative curvature survive a sufficiently small positive rational perturbation of the zero off-diagonal entries, leaving the unit diagonal unchanged. This proves Corollary~\ref{dim}.
+\section{Support graphs}
+Assume first that \(C\) is positive definite and \(f_C\) convex. For a fixed column index \(k\), let
+\[
+ S=\{i:C_{ik}>0\}.
+\]
+The set contains \(k\). For \(i\notin S\) the diagonal of \(M_k\) at \(i\) is zero. A positive semidefinite matrix with zero diagonal entry has the corresponding row zero, by its two-dimensional principal minors. For \(i\notin S\) and \(j\in S\), the entry of \(M_k\) is \(B_{ij}C_{jk}\), so \(B_{ij}=0\). The inverse \(B\) is block diagonal across \(S,S^c\), hence so is \(C\). There are no support edges across these sets, while every vertex of \(S\setminus\{k\}\) is adjacent to \(k\). Thus \(S\) is exactly the connected component of \(k\). This holds for each \(k\), so every component is a clique.
+
+If \(C\) is singular and convex, deduplicate rows as in Theorem~\ref{main}. The representative positive definite matrix has clique components. Every original class is a clique because entries within it equal a positive diagonal entry, and cross-class entries equal the representative entry. Replacing each vertex of a union of cliques by a clique in this way preserves the property. Thus necessity holds throughout the expanded matrix class.
+
+For the source positive definite correlation matrices, a prescribed union of clique components forces block diagonal structure after permutation. The function is the sum of its block functions. Convexity on the positive orthant holds exactly when all blocks are convex there (fix the other variables for the converse), and this is equivalent to simplex convexity. All blocks of order at most two are convex by the previous section.
+
+For a clique of size \(m\), choose the rational equicorrelation block \(C=(1-c)I+cJ\) for rational \(0<c<1\), or simply \([1]\) for \(m=1\). Here \(J\) is the all-ones matrix. It is positive definite and its inverse is
+\[
+ B=\frac1{1-c}I-\frac{c}{(1-c)(1+(m-1)c)}J.
+\]
+Off-diagonal entries are nonpositive and row sums are positive, ensuring convexity. This gives a convex rational example for every union of clique supports. If any component has size at least three, instead choose in that block the strictly positive rational counterexample from Corollary~\ref{dim}, with equicorrelation blocks elsewhere. The resulting function is nonconvex. Finally, any prescribed graph admits matrices in the source class, e.g. \(I+\varepsilon A_G\), where \(A_G\) is its adjacency matrix and \(0<\varepsilon<1/(n+1)\) is rational; the bound \(\|A_G\|\le n-1\) ensures positive definiteness. Hence the trichotomy is not vacuous and Theorem~\ref{support} follows.
+
+\begin{thebibliography}{9}
+\bibitem{Solberg} T.~Solberg, Proving this function is convex, \emph{MathOverflow} 478522, September 9, 2024. \url{https://mathoverflow.net/questions/478522/proving-this-function-is-convex}.
+\end{thebibliography}
+\end{document}
