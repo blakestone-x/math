@@ -437,3 +437,19 @@ Eight source packets plus one same-source companion include complete editable pr
 208. [Complete alphabet-order classification for quasisymmetric plethysm](Combinatorics/Kelvin-Loehr-Quasisymmetric-Plethysm-Alphabet-Order-Classification-20261230/README.md). Exact formal, scalar and colored order classifications; exceptional z=1 over all fields with sharp degree-four test for the infinite alphabet.
 
 Nine packets include editable proofs, PDFs, scoped independent verification and bounded recent/older literature checks. No external adjudication or certified first priority.
+
+209. [Residual Bowen dimension formula for multivalued repellers](Dynamics/Kelvin-LiSiqueiraZhang-Residual-Bowen-Formula-20261230/README.md). Resolves source equality under Definition A; no total-pressure equality or maximizing-measure claim.
+
+210. [Exact spectral phases for beta-memory elephant random walks](Probability/Kelvin-WangYang-Beta-Memory-Elephant-Spectral-Phases-20261230/README.md). All single-beta parameters in stated density class and products with second shapes ≥1; exact crossings and variance divergence, not new limit laws.
+
+211. [Spectral disks for weighted rooted-forest shifts](Functional-Analysis/Kelvin-PellegrinoRaposoSantos-Weighted-Rooted-Forest-Spectra-20261230/README.md). Arbitrary solid complex quasi-Banach sequence lattices, rooted forest spectrum and positive subsolution criterion; original unweighted result prior.
+
+212. [Two-term cubic reducibility asymptotics for arbitrary fixed positive gaps](Number-Theory/Kelvin-NewtonKakuma-Arbitrary-Gap-Cubic-Reducibility-20261230/README.md). Explicit leading and strictly negative secondary coefficient, remainder O(X^(1/3) log X); source equal-gap multiplicity ≥6 remains open.
+
+213. [Sharp uniform exponential decay for type-A automorphism cosets](Algebra/Kelvin-LucchiniSpiga-Type-A-Two-Element-Decay-20261230/README.md). Field-uniform PSL/PSU two-element rates, optimal exponents in stated union/subclasses; exact defining-characteristic witnesses prior.
+
+214. [Prescribed Brownian continuation sets and finite-fuel approximation](Probability/Kelvin-Ano-Prescribed-Continuation-Sets-20261230/README.md). Arbitrary bounded open one-right continuation and simultaneous finite-level exceptional-time dimension bound; finite-fuel companion with sharp scoped approximation rates.
+
+215. [Conditional coNP-completeness for monotone GL and Plott logic](Logic/Kelvin-Beklemishev-Monotone-GL-Plott-Conditional-Complexity-20261230/README.md). Polynomial certificates and filtration; complexity theorem explicitly conditional on announced source completeness and cut elimination, not verified independently here.
+
+Six unconditional source packets, one explicitly conditional complexity packet and one same-source companion. Complete editable papers and PDFs; independent internal reviews, not external adjudication.

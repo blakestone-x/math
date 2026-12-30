@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\mGL}{\mathsf{mGL}}
+\newcommand{\pmGL}{\overline{\mathsf m}\mathsf{GL}}
+\newcommand{\Plo}{\mathsf{Plo}}
+\newcommand{\coNP}{\mathsf{coNP}}
+\newcommand{\NP}{\mathsf{NP}}
+\title{Polynomial certificates and coNP-completeness for monotone G\"odel--L\"ob and Plott logic}
+\author{Stone Mathematical Research --- Kelvin lane\\Independently audited research manuscript}
+\date{December 30, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Using the cut-free sequent calculus announced in Beklemishev's preliminary report, we show that validity in monotone G\"odel--L\"ob logic, its necessitating extension, and Plott logic is coNP-complete. The key is a finite Boolean closure on the implication pairs of boxed subformulas. Nonvalidity has an explicit polynomial-size certificate consisting of a proposed closed implication table and propositional witnesses for its missing entries. A restriction to admissible alternatives gives an exact reduction from the necessitating extension to the base logic. We also give an exponential semantic filtration bound using the classical direct-image operation on Plott choice functions. The complexity proof uses the announced cut elimination as an input; it does not prove that result independently.
+\end{abstract}
+
+\section{Setting and statements}
+Beklemishev \cite{B} introduces a monotone version \(\mGL\) of the G\"odel--L\"ob logic. It consists of classical propositional logic, L\"ob's axiom
+\[
+\Box(\Box A\to A)\to\Box A,
+\]
+and the monotonicity rule \(A\to B\,/\,\Box A\to\Box B\). The necessitating variant \(\pmGL\) adds \(\Box\top\). Plott logic \(\Plo\) uses a contracting choice modality \(C\) satisfying path independence; its translation into \(\mGL\) is \(CA=A\land\Box\neg A\) \cite[Corollary 6.5]{B}.
+
+The source \cite[Theorems 5 and 6]{B}, crediting Shamkanov, announces completeness for finite Plott spaces and a cut-free sequent calculus consisting of a classical propositional system such as G1cp and the sole modal rule
+\begin{equation}\label{eq:rule}
+ \frac{\Box A,\ A,\ \Box B\Rightarrow B}{\Box A\Rightarrow\Box B}.
+\end{equation}
+In particular, this modal inference has no persistent left or right context. The source gives decidability as Corollary 6.4; we extract an exact complexity bound from this calculus. Its cut-elimination theorem is used as a stated result, not re-established here.
+
+\begin{theorem}\label{thm:complex}
+The theoremhood and validity problems of \(\mGL,\pmGL,\Plo\) are \(\coNP\)-complete under polynomial-time many-one reductions. Their satisfiability problems are \(\NP\)-complete. The upper bounds hold also for formulas represented by shared subformula directed acyclic graphs, with size measured by the number of nodes and symbol labels. In \(\mGL\), a formula having \(s\) distinct subformulas has a nonprovability certificate of \(O(s^3)\) Boolean bits, verifiable in polynomial time.
+\end{theorem}
+
+\begin{theorem}\label{thm:proper}
+The following is an exact theoremhood reduction:
+\[
+ \vdash_{\pmGL} A\quad\Longleftrightarrow\quad
+ \vdash_{\mGL}\Box\top\to A.
+\]
+Semantic validity in proper Plott spaces (choice never empty on nonempty menus) is likewise \(\coNP\)-complete, in either the box language or the choice language.
+\end{theorem}
+
+\begin{theorem}\label{thm:filter}
+Every formula with \(s\) distinct subformulas that fails at a point of a Plott model fails at a point of a Plott model having at most \(2^s\) points. If the original space is proper, so is the smaller one.
+\end{theorem}
+The last theorem is an explicit semantic filtration bound, not a claim that the polynomial Boolean certificates in Theorem \ref{thm:complex} are polynomial-size semantic models.
+
+\section{Finite Boolean saturation of the cut-free calculus}
+Let \(\theta\) be the input formula. Enumerate its syntactically distinct boxed subformulas as \(\Box A_1,\ldots,\Box A_m\), \(m\le s\). For each subformula \(B\), let \(B^\circ\) denote its propositional skeleton, interpreting each maximal boxed occurrence \(\Box A_i\) as a new atom \(b_i\). All occurrences of the same syntactic boxed formula use the same atom, and original propositional variables retain their identity. In particular \(A_i^\circ\) is itself a propositional skeleton over this common finite variable set.
+
+For each pair \(i,j\), define
+\[
+ C_{ij}=(b_i\to b_j),\qquad
+ P_{ij}=((b_i\land A_i^\circ\land b_j)\to A_j^\circ).
+\]
+The latter is exactly the Boolean interpretation of the premise of \eqref{eq:rule}; the former is its conclusion. For \(H\subseteq\{1,\ldots,m\}^2\), put \(T_H=\bigwedge_{(i,j)\in H}C_{ij}\) and set
+\[
+ \mathcal F(H)=H\cup\{(i,j):T_H\models_{\mathrm{CPL}}P_{ij}\},
+\]
+where \(\models_{\mathrm{CPL}}\) denotes ordinary propositional entailment. This is a monotone inflationary operator on a finite set of \(m^2\) entries, so iteration from \(\emptyset\) reaches the least fixed point \(H_*\).
+
+\begin{lemma}\label{lem:saturation}
+\(\vdash_{\mGL}\theta\) if and only if \(T_{H_*}\models_{\mathrm{CPL}}\theta^\circ\).
+\end{lemma}
+\begin{proof}
+First, every pair entering \(H_*\) corresponds to a theorem \(\Box A_i\to\Box A_j\) of \(\mGL\). Induct on the saturation stages: a propositional consequence of already provable implications gives the formula
+\[
+ (A_i\land\Box A_i)\to(\Box A_j\to A_j).
+\]
+The source's derived strong transitivity \(\Box A\to\Box(A\land\Box A)\) \cite[Lemma 6.2]{B}, the monotonicity rule, and L\"ob's axiom yield
+\[
+ \Box A_i\to\Box(A_i\land\Box A_i)
+ \to\Box(\Box A_j\to A_j)\to\Box A_j.
+\]
+Here the arrows denote the successive derivable implications. Consequently, if \(T_{H_*}\models_{\mathrm{CPL}}\theta^\circ\), substituting the original boxed formulas for the Boolean atoms and using the pair theorems proves \(\theta\).
+
+For the reverse direction, fix any \(H\) with \(\mathcal F(H)=H\). We claim that every derivable cut-free sequent whose proof uses only subformulas of \(\theta\) is propositionally valid under all assignments satisfying \(T_H\). Initial sequents and the classical structural and logical rules preserve this validity. For the modal rule \eqref{eq:rule}, its premise validity says \(T_H\models_{\mathrm{CPL}}P_{ij}\) for its two boxed subformulas. Closure implies \((i,j)\in H\), so its conclusion \(C_{ij}\) is valid under all those assignments. This proves the claim by induction on the derivation. Since the cut-free rules are subformula preserving when read backwards, the source calculus gives such a proof of \(\Rightarrow\theta\) whenever \(\theta\) is a theorem. Applying the claim with \(H=H_*\) proves the reverse implication.
+\end{proof}
+
+\begin{proof}[Proof of the \(\mGL\) upper bound in Theorem \ref{thm:complex}]
+For nonprovability, guess \(H\subseteq\{1,\ldots,m\}^2\), one valuation \(v_0\) satisfying \(T_H\) and falsifying \(\theta^\circ\), and for every \((i,j)\notin H\) a valuation \(v_{ij}\) satisfying \(T_H\) and falsifying \(P_{ij}\). These conditions enforce \(\mathcal F(H)=H\). Thus Lemma \ref{lem:saturation}, or the induction in its proof, precludes any proof of \(\theta\).
+
+Conversely, if \(\theta\) is not provable, choose \(H=H_*\). Lemma \ref{lem:saturation} guarantees \(v_0\), and fixed-point closure guarantees the witnesses for every missing entry. Completeness of the certificate is therefore exact.
+
+The table uses \(m^2\) bits; there are at most \(m^2+1\) witness assignments each having at most \(s\) bits. Checking all implications for all witnesses takes \(O(m^4)\) Boolean comparisons, and evaluation of each skeleton is polynomial (linear in its shared subformula graph). Thus the certificate has \(O(s^3)\) Boolean bits and a polynomial-time verifier. For DAG inputs, syntactically identical nodes may first be merged by bottom-up canonicalization of operator and child identifiers; the construction remains polynomial. The modal-free case is exactly classical tautology, so coNP-hardness holds. The latter follows also from the one-point proper Plott space with arbitrary valuation. Negation gives NP-completeness of satisfiability.
+\end{proof}
+
+An explicit polynomial-size SAT encoding of nonprovability is obtained using variables \(h_{ij}\) for table membership and a valuation block for \(v_0\) and each \(v_{ij}\). Require
+\[
+ \neg\theta^\circ(v_0),\quad
+ h_{ef}\to C_{ef}(v_0),\quad
+ \neg h_{ij}\to\neg P_{ij}(v_{ij}),\quad
+ (\neg h_{ij}\land h_{ef})\to C_{ef}(v_{ij})
+\]
+for all indicated indices. This Boolean circuit has polynomial size, and ordinary auxiliary-variable CNF encoding gives a polynomial reduction to SAT. It does not purport to encode actual Plott models.
+
+The source translation \(CA\mapsto A\land\Box\neg A\) adds only a constant number of DAG nodes per choice node by sharing the translated child. Applying the preceding result and \cite[Corollary 6.5]{B} proves the \(\Plo\) complexity bound. Classical tautology is again a lower bound. Finite local-entailment sequents reduce to the implication from their conjunction of antecedents to the disjunction of consequents. We make no claim about global consequence under arbitrary assumptions, which is a distinct notion (cf.\ \cite[Remark 4.1]{B}).
+
+\section{The exact proper-space reduction}
+Let \(C:2^W\to2^W\) be a path-independent choice function on \(W\), so \(C(A)\subseteq A\) and
+\[
+ C(A\cup B)=C(C(A)\cup B).
+\]
+It satisfies heredity (\(A\subseteq B\Rightarrow C(B)\cap A\subseteq C(A)\)) and outcast (\(C(B)\subseteq A\subseteq B\Rightarrow C(A)=C(B)\)), either directly from path independence or as recalled in \cite[Section 2]{B}.
+
+Define
+\[
+ L=\{x\in W:x\in C(\{x\})\}=\Box_W W.
+\]
+Heredity gives \(C(A)\subseteq A\cap L\), and outcast then gives \(C(A)=C(A\cap L)\). The restriction \(C_L\) of \(C\) to subsets of \(L\) is proper: if a nonempty \(A\subseteq L\) had \(C(A)=\emptyset\), outcast applied to any \(x\in A\) would give \(C(\{x\})=\emptyset\), a contradiction.
+
+Using the source's box interpretation \(x\in\Box_W A\) iff \(x\in C((W\setminus A)\cup\{x\})\), for \(x\in L\) we have
+\[
+\begin{split}
+ x\in\Box_W A
+ &\iff x\in C((W\setminus A)\cup\{x\})\\
+ &\iff x\in C_L((L\setminus(A\cap L))\cup\{x\})\\
+ &\iff x\in\Box_L(A\cap L).
+\end{split}
+\]
+Formula satisfaction at points of \(L\) is therefore preserved by restriction, by induction on Boolean and boxed subformulas. If \(L\) is empty, \(\Box\top\) is false everywhere and the guarded formula below holds vacuously.
+
+\begin{proof}[Proof of Theorem \ref{thm:proper}]
+If \(\pmGL\vdash A\), then \(A\) is valid in every proper Plott space by soundness, so the restriction argument shows \(A\) is true at every point satisfying \(\Box\top\) in every Plott space. By \cite[Theorem 5]{B}, \(\mGL\vdash\Box\top\to A\). Conversely, the latter theorem gives \(A\) in \(\pmGL\) using the additional axiom and modus ponens. The same semantic argument proves that proper-space validity is equivalent to this guarded theoremhood. The reduction adds constant size, so the preceding coNP result applies. For choice formulas use the shared translation followed by the guard. Both languages contain the ordinary propositional fragment, establishing the lower bounds.
+\end{proof}
+This completes the remaining complexity claims of Theorem \ref{thm:complex}.
+
+\section{An explicit finite semantic filtration}
+The direct image of a Plott choice function is itself Plott \cite[Proposition 8]{DK}. We record the short argument and its application to modal filtration.
+
+Let \(\pi:W\to Y\) be a surjection. Define \(D(B)=\pi[C(\pi^{-1}B)]\). It is a contracting choice function. For \(B,E\subseteq Y\), put \(S=\pi^{-1}B\), \(T=\pi^{-1}E\), \(U=C(S)\), and \(S_0=\pi^{-1}(\pi U)\cup T\). Path independence gives \(C(S\cup T)=C(U\cup T)\subseteq U\cup T\), and
+\[
+ C(S\cup T)\subseteq U\cup T\subseteq S_0\subseteq S\cup T.
+\]
+Outcast gives \(C(S_0)=C(S\cup T)\), hence \(D(D(B)\cup E)=D(B\cup E)\). If \(C\) is proper, so is \(D\) by surjectivity.
+
+For a point \(y\in Y\), write \(F_y=\pi^{-1}\{y\}\) and let \(S=\pi^{-1}(Y\setminus B)\). The box operators associated to \(C,D\) satisfy
+\begin{equation}\label{eq:boximage}
+ y\in\Box_D B\quad\Longleftrightarrow\quad
+ \exists x\in F_y\ \bigl(x\in\Box_C(\pi^{-1}B)\bigr).
+\end{equation}
+Indeed the left side means \(C(S\cup F_y)\cap F_y\ne\emptyset\). A chosen \(x\) in this intersection remains chosen in \(S\cup\{x\}\) by heredity, proving one direction. Conversely, if \(C(S\cup F_y)\) misses \(F_y\), it lies inside \(S\); outcast then yields \(C(S\cup\{x\})=C(S\cup F_y)\) for each \(x\in F_y\), so none of these \(x\) is chosen. This proves \eqref{eq:boximage} in all cases.
+
+\begin{proof}[Proof of Theorem \ref{thm:filter}]
+In the original model, identify points with the same truth vector on all \(s\) distinct subformulas of the input \(\theta\). Let \(\pi\) be the quotient projection to the set \(Y\) of these equivalence classes. Then \(|Y|\le2^s\). Endow \(Y\) with the direct-image Plott function and the valuation induced by the original variable valuations for variables occurring in \(\theta\).
+
+By induction, every subformula has the same truth value at an original point and at its equivalence class. Boolean steps are immediate from the partition. For the box step, the original truth set of its argument is the inverse image of the smaller-model truth set by induction. Equation \eqref{eq:boximage} then says that the box holds at the class exactly when some representative satisfies it. The class is homogeneous on this boxed subformula by construction, so this is equivalent to the box holding at the original point. A falsifying point therefore maps to a falsifying class. Properness is preserved by the direct-image operation as above.
+\end{proof}
+
+\section{Prior work and scope}
+Related coNP decision procedures for nonnormal modal logic cubes, deontic extensions, and fusions are established in \cite{DLOP,DM}; their systems and proof-search rules differ from the iterative L\"ob rule here. We credit their complexity and proof-theoretic methods. The present result concerns precisely Beklemishev's \(\mGL\) and Plott logic, via the rule announced in \cite{B}. We also credit the direct-image operation of \cite{DK}; our filtration applies it to modal truth sets. No claim is made about the complexity of normal GL, global consequence, fixed-variable fragments, or first-order or higher-order extensions. We have not established a polynomial bound on actual semantic countermodel cardinality.
+
+\begin{thebibliography}{9}
+\bibitem{B} L. D. Beklemishev, \emph{Path-independent choice and monotone G\"odel--L\"ob logic: a preliminary report}, arXiv:2612.44633v1, December 28, 2026. \url{https://arxiv.org/abs/2612.44633}.
+\bibitem{DK} V. I. Danilov and G. A. Koshevoy, \emph{Mathematics of Plott choice functions}, Mathematical Social Sciences \textbf{49} (2005), 245--272; arXiv:math/0304171.
+\bibitem{DLOP} T. Dalmonte, B. Lellmann, N. Olivetti and E. Pimentel, \emph{Hypersequent calculi for non-normal modal and deontic logics: countermodels and optimal complexity}, Journal of Logic and Computation \textbf{31} (2021), 67--111; arXiv:2006.05436.
+\bibitem{DM} T. Dalmonte and A. Mazzullo, \emph{CoNP Complexity for Combinations of Non-normal Modal Logics}, TABLEAUX 2023, LNCS \textbf{14278}, 302--321. \url{https://doi.org/10.1007/978-3-031-43513-3_17}.
+\end{thebibliography}
+\end{document}
