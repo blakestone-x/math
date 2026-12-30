@@ -9,3 +9,5 @@ An improvement of the kernels of Aute–Panolan–Philip ([FSTTCS 2026](https://
 The direct transformation preserves only a common core, rather than original colors of the high cover vertices: their residual neighbors can be replaced by private leaves and their colors chosen greedily. The variable-alphabet result uses classical grid nonvanishing and Frank–Tardos compression.
 
 [Manuscript (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Verification](VERIFICATION.md)
+
+[Lean 4: end-to-end finite graph reduction and exact vertex bounds](Lean/AuteKernel/README.md).
