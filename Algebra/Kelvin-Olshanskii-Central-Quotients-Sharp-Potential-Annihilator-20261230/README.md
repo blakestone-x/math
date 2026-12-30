@@ -9,3 +9,5 @@ Primary source: [Olshanskii, arXiv:2606.04577v3](https://arxiv.org/abs/2606.0457
 Independent internal proof reviews passed. Work developed with substantial AI assistance; external peer review and first priority remain unverified.
 
 **Question 5 for finite groups now resolved negatively:** [sharp effective-action product and square bound, with unbounded splitting loss](Group-Split-Extension-Unbounded-Potential-Gap/README.md). This is a new scope beyond the earlier nonassociative-ring counterexample.
+
+**Further Q5 results:** [sharp cube/square and effective-action bounds for splitting abelian ideals in finite rings](Ring-Splitting-Sharp-Cube-Square-Effective-Action/README.md) (including associative and Lie negative answers); [exact leading spectrum for self-centralizing abelian minimal normal subgroups](Faithful-Abelian-Minimal-Normal-Exact-Leading-Free-Spectrum/README.md) (a substantial positive group subclass).
