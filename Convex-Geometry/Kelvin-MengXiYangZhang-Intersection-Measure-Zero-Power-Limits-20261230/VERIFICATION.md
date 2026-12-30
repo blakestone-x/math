@@ -1,0 +1,11 @@
+# Verification summary
+
+This pooled manuscript distinguishes three independently evaluated scopes.
+
+- **Smooth positive-curvature limit (including the Hölder rate), simple-polytope qualitative limit, and fixed-polytope failure of weak classical-area convergence:** two nonauthor analytic checks passed (an independent referee and a separate root review). The checks included the exact Haar beta law, curvature compression and Cauchy–Binet, normal-fan stability and fixed-direction secant squeeze, the normalization caveat, and the previously known discrete facet-normal support.
+- **All-polytope exact alternative limit, including nonsimple polytopes:** two independent nonauthor analytic reviews passed. They separately checked generic projection geometry, bounded full-dimensional transverse auxiliary polytopes, divergence/barycentric identities, linear coarea, exact local fiber scaling, and weighted mass closure from the source Euler formula. No nonsimple rate is claimed.
+- **Rounded-body extension and quantitative affine-support-path estimate:** two independent nonauthor analytic reviews passed (the fresh reviewer and separate root review). They checked semidefinite tangent compressions and singular divergence, the uniform interior-ball majorant, area-measure Steiner identification for $C^{1,1}$ boundaries, and quantitative secant interpolation. The earlier smooth/simple reviews do not independently certify these stronger conclusions.
+
+The ball beta-integral and the cube Steiner formula give exact analytic normalization examples. No numerical tests were performed or required; no executable checker or formal proof certificate is claimed.
+
+The direct primary source was checked as the sole Dec 2 version, arXiv:2612.03201v1. The earlier chord paper (arXiv:2502.08082 / CPAM 2024) Proposition 4.13, Corollary 4.14, and the qualitative question and fixed-polytope support observation are credited. Recent Nov 2026 chord Brunn–Minkowski and uniqueness results are distinguished from the present limits. Rolling 90-day and older literature searches, exact and semantic canonical repository searches, and available direct registry checks found no matching full scoped theorem. Priority is provisional; external peer review has not occurred.

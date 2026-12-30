@@ -453,3 +453,13 @@ Nine packets include editable proofs, PDFs, scoped independent verification and 
 215. [Conditional coNP-completeness for monotone GL and Plott logic](Logic/Kelvin-Beklemishev-Monotone-GL-Plott-Conditional-Complexity-20261230/README.md). Polynomial certificates and filtration; complexity theorem explicitly conditional on announced source completeness and cut elimination, not verified independently here.
 
 Six unconditional source packets, one explicitly conditional complexity packet and one same-source companion. Complete editable papers and PDFs; independent internal reviews, not external adjudication.
+
+216. [Sharp near-regular path partitions and regular stability](Graph-Theory/Kelvin-LiuGao-Near-Regular-Path-Partition-Stability-20261230/README.md). Degree-distribution bound with exact clique equality for degrees d−1,d; adjacent-degree MWY case plus explicit fixed-d stability. Original regular case prior.
+
+217. [Rectangular random transversal matroid uniformity hitting time](Probability/Kelvin-Lao-Random-Rectangular-Transversal-Uniformity-20261230/README.md). Uniform across all aspect ratios, hitting time equals minimum-right-degree threshold whp; additive binomial maximum approximation and limits.
+
+218. [Zero-power intersection measures on rounded bodies and all polytopes](Convex-Geometry/Kelvin-MengXiYangZhang-Intersection-Measure-Zero-Power-Limits-20261230/README.md). Exact rounded limit, every polytope atomic alternative, quantitative smooth and affine-support rates; no nonsimple rate or general Minkowski solution.
+
+219. [Second-order edge count of finite-covariance planar lattice hulls](Probability/Kelvin-MysliukLoevseth-Finite-Variance-Lattice-Hull-Edge-Expansion-20261230/README.md). Same constants known for finite support; removes all higher-moment and finite-support assumptions for positive n^-1/2 correction, not log/n term.
+
+Four internally independently audited research packets, with editable and compiled proofs. External reviews and novelty remain provisional.
