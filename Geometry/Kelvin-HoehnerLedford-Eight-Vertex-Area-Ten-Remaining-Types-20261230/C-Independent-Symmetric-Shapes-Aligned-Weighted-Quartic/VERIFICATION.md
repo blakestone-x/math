@@ -1,0 +1,15 @@
+# Independent internal verification
+
+Near-term independent analytic review passed both results, including module deficit doubling, individual shape ordering, exact area formulas, interval AD and weighted quartic, and an actual replay of all 3207 weighted shape boxes. Fresh independent review passed analytic scope and actual exact x-cap, aligned five-region and weighted replays. Author's separate exact symbolic expansion verifies row and column quartic identities.
+
+Node v24.24.0. Aligned raw SHA-256 0f314daef26ae279fef80e141403823471020269457d4ab2ed735583e4372fbb; run `node aligned-checker.js` (all five) or specify integer region 0..4. Expected total 242403 nodes,9695 cuts,2129 local,109380 strict. Largest strict upper 8.122235478675707<cap 8.122235502136972. Each binary tree complete. Individual x-cap raw outputs two complete charts 590143 nodes/295072 cuts and146959/73480. Failed earlier k2 restricted y-bound and subsequent y45 attempt explicitly not used; all y≥x≥.22 are covered by aligned regions. `node weighted-checker.js` outputs 3207 nodes/1604 accepted, cuMax−.000048672422092277225, czMax−.00030578141630423455, hMin .7858861936159832, sideMax−.4770516952874835. `python formula-checker.py` checks both quartic expansions symbolically with SymPy.
+
+External review pending. Only aligned independent-module maximum and the stated weighted rotation box are established; no full independent-shape arbitrary rotation claim. Repository dependencies linked in README and original proof series.
+
+Pinned earlier proof dependencies:
+- [D2d symmetric optimizer](https://github.com/blakestone-x/math/tree/00d4a4ad279fc038834101ba399c4a806ceaa3d5/Geometry/Kelvin-HoehnerLedford-Eight-Vertex-Area-Ten-Remaining-Types-20261230/D2d-Symmetric-Optimizer).
+- [Anisotropic shared-half-chord local extension](https://github.com/blakestone-x/math/tree/7a542abae342403f083e67402795edee0d61e702/Geometry/Kelvin-HoehnerLedford-Eight-Vertex-Area-Ten-Remaining-Types-20261230/C-Shared-Half-Chord-Local-Maximality/Integrated-Anisotropic-Extension).
+- [Bare-cap and common-module deficit formula](https://github.com/blakestone-x/math/tree/6f6bcc74054faf155feed17f06ff7ee35c75514e/Geometry/Kelvin-HoehnerLedford-Eight-Vertex-Area-Ten-Remaining-Types-20261230/C-Common-Symmetric-Block-Shape-Localization).
+- [Seven-vertex theorem and single-point increment](https://github.com/blakestone-x/math/tree/33d20ddb18898ab914c1ff5fadac45d2723dbeaa/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Single-Point-Increment-Localization).
+
+Root rebuilt the four-page PDF without overfull or undefined warnings and inspected all pages. Root independently reran all four published checkers: aligned five-region raw 242403 nodes, x-cap clean loop restricted to required k=0,1 (737102 nodes), weighted 3207 nodes, symbolic formula PASS; exact outputs retained in aligned.log, x-caps.log, weighted.log and formula.log. Clean x-cap SHA-256 a4eaa5ae713c9d31e4c6f225b1fd4b7410ed2ab4959a935b03a3da1a9779c25d; only change relative to independently checked original is loop bound 3 to 2, removing explicitly unused y-bound chart.
