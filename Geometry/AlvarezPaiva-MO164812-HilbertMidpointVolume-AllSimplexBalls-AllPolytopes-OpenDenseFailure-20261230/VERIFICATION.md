@@ -1,0 +1,10 @@
+# Verification and source record
+
+Date: 2026-12-30.
+
+- Main frozen derivation (11,624 UTF-8 bytes) received separate HARD mathematical checks from the research director, proof lane and prior-art lane. They reconstructed the cross-ratio midpoint formula, arbitrary-center oscillation perturbation and open disjoint patch, local metric/measure convergence, equal-volume radius calibration, Brouwer coverage, flag degeneration and analytic approximation.
+- General open-ball failure-set openness addendum (2,527 UTF-8 bytes) received separate HARD checks from the director and proof lane: radial midpoint homeomorphism, fixed compact inverse families and uniform approximation, compact subcover and Radon inner regularity. No equivalence with the complete closed-ball failure set is asserted.
+- Actual source: Álvarez Paiva, MathOverflow 164812 (30 April 2014); author explicitly specifies straight-chord midpoints. The direct current Left to Solve page and merged Dec 6 PR 212831 were read, including actual raw Lean proof. Its Euclidean-subtype-distance predicate defect is explicit in the proof and makes the accepted result inapplicable to the intended Hilbert metric. No external contact or issue report was made.
+- Fresh own-repository exact source check at main bbf4312 found no matching prior packet. Direct current WRS registry (14,045 entries) source/title/topic query returned zero matches. Focused public/history search returned the original question and adjacent classical Hilbert geometry, not the exact claimed phase/transfer. This is scoped evidence, not an exhaustive priority assertion.
+- De la Harpe/Nussbaum simplex norm representation and the earlier projective simplex-degeneration result are expressly credited. The Dec 25 own symmetry-orbit manuscript and its earlier Project Diderot/Talia attribution are cited; the new argument does not claim a new projective degeneration.
+- LaTeX source compiled twice without warnings; final four-page PDF inspected. All mathematical statements are proved in the manuscript. This receipt describes independent prose verification, not full Lean formalization of the metric/measure theorem.
