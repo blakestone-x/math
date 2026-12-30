@@ -8,3 +8,5 @@ Three open questions of Christoph Kern, Alexander Firbas and Manuel Sorge, [Algo
 The weighted classification uses an incidence-path objective and a perfect-matching construction; the planar result uses unary local switch identification and the sub-connectivity logic theorem of Mählmann et al.
 
 [Paper (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md) · [Exact finite checker](verify.js)
+
+[Lean proof of the exact positive weighted shape reduction (163 declarations)](Lean/Switching/README.md). Includes the original configuration-to-matching budget equivalence and witness reconstruction; algorithmic complexity and negative hardness remain in the manuscript.
