@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Single-exponential treewidth for\\edge-capacitated vehicle routing\\\large An indivisible depot-pair reduction and capacity boundaries}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For edge-capacitated vehicle routing on graphs of treewidth $w$, D\"oring et al. (IPEC 2025) give a $2^{O(w\log w)}n^{O(1)}$ algorithm and leave a single-exponential dependence open. We obtain a deterministic $2^{O(w)}\operatorname{poly}(N)$ algorithm, with $N$ the binary input length. The key is to introduce one artificial vertex and attach a chosen depot by an indivisible pair of edges, thereby replacing the requirement of at most $k$ depot-containing Eulerian components by a connected Eulerian solution and a polynomially bounded counter. The usual connectivity rank compression then applies. The algorithm returns minimum-cost routes, also for binary edge capacities and nonnegative rational costs. We additionally clarify the binary versus unary encoding boundary for vehicle-capacitated variants and sharpen all four variants without edge capacities to single-exponential time in the number of clients.
+\end{abstract}
+\section{Model and result}
+Let $G=(V,E)$ be a finite undirected graph, $D\subseteq V$ a nonempty set of depots, $C\subseteq V$ a set of clients, and $k\geq0$ the number of available vehicles. Each edge $e$ has nonnegative cost $a(e)$ and a nonnegative integer capacity $b(e)$. A routing comprises at most $k$ closed walks, each starting and ending at the same depot, collectively visiting every client. The sum of its edge multiplicities over all vehicles cannot exceed $b(e)$, and its cost is the sum of edge costs counted with multiplicity. The ordinary vehicle routing problem has no edge capacity constraint. This is the edge-capacitated vehicle routing (EVRP) problem of \cite[Definitions 2.3--2.5]{df}; in particular there is no per-vehicle load or fuel limit. The source obtains $2^{O(w\log w)}n^{O(1)}$ time and explicitly raises the question of improving to single exponential dependence on treewidth \cite[Sections 1 and 3]{df}.
+\begin{theorem}\label{thm:main}
+The EVRP optimum and a corresponding routing, or an infeasibility decision, can be computed deterministically in $2^{O(w)}\operatorname{poly}(N)$ time, where $w=\operatorname{tw}(G)$ and $N$ is the binary input length. The bound is independent of the number of depots and vehicles. It holds for nonnegative integer or rational edge costs and binary integer capacities.
+\end{theorem}
+\section{A connected formulation}
+An even submultigraph is a selected vertex set together with edge multiplicities within their capacities, all degrees even. Selected isolated vertices are permitted. The standard reformulation \cite[Lemmas 3.6--3.7]{df} is particularly useful here: an optimum EVRP routing corresponds to an even submultigraph containing $C$, with at most $k$ connected components and at least one depot in every component. Indeed, taking the union of all closed walks gives such a multigraph. Conversely take an Euler tour of each nontrivial component starting at a depot (and a length-zero walk at a singleton component, necessarily a depot). Every client can be assigned to its component's tour. These transformations preserve cost and capacities. Any real edge with multiplicity at least three can have its multiplicity decreased by two, preserving connectivity and even degrees, and not increasing cost. Hence we may cap all multiplicities at $\min\{2,b(e)\}$. Parallel input edges can be treated as distinct identities; loops are dispensable by nonnegativity.
+
+Add a new vertex $s$, and for every depot $d\in D$ introduce a pair of zero-cost parallel artificial edges $sd$. A pair is selected in full or not at all. Count each selected pair as one unit of a separate counter. Require the augmented selected even submultigraph to contain $s$ and $C$, be connected, and select at most $\min\{k,|D|\}$ depot pairs.
+\begin{lemma}\label{lem:root}
+The minimum cost of this augmented problem equals the EVRP optimum, including infeasibility.
+\end{lemma}
+\begin{proof}
+For every component of an original solution choose one depot in that component and include its artificial pair. All components are thereby connected to $s$ and all degrees stay even. The counter is the number of components and cost is unchanged. If the original solution is empty (possible if $C=\varnothing$), use $s$ alone.
+
+In the reverse direction remove $s$ and all artificial edges, retaining every other selected vertex. Each remaining component must have a depot whose artificial pair was selected; otherwise it was never connected to $s$. Thus the number of components is at most the number of selected pairs, all degrees are still even, and all clients remain selected. The original real-edge cost is unchanged. More than one selected pair in the same component merely overcounts the required number of vehicles and cannot give a false acceptance. Use one tour per remaining component as above.
+\end{proof}
+\section{Tree-decomposition algorithm}
+Use a nice tree decomposition with the new vertex $s$ in every bag, including the leaf and root bag $\{s\}$. An introduce-edge event exists once for every real edge, and one indivisible introduce-pair event exists per depot. The bag width increases by at most one. A width-$O(w)$ decomposition can be obtained in $2^{O(w)}\operatorname{poly}(N)$ time by the 2-approximation of Korhonen \cite{k} (try doubling parameter guesses if necessary).
+
+A partial solution at node $t$ selects vertices in the processed subtree and uses only processed edges or artificial-pair events. Every processed client and $s$ must be selected. All forgotten selected vertices have even degree and every component of the partial support meets the current bag $B$. Its state consists of
+\begin{itemize}\renewcommand{\labelitemi}{$\bullet$}
+\item the selected bag mask $U\subseteq B$, with $s\in U$;
+\item the set $O\subseteq U$ of selected bag vertices currently of odd degree;
+\item the number $j\leq\min\{k,|D|\}$ of selected artificial pairs;
+\item the connectivity partition $p$ of $U$ into intersections of components of the partial support with $U$, with minimum real-edge cost as weight.
+\end{itemize}
+All states have real witnesses. The transitions are as follows.
+\begin{enumerate}
+\item A leaf has only $s$, even, with zero cost and count and the singleton partition.
+\item On introducing a real vertex, either leave it unselected (if it is not a client), or select it as an even singleton. The vertex has no edges in the processed child.
+\item On introducing a real edge $uv$, choose multiplicity $m\in\{0,1,2\}$ within its cap. If $m>0$, both endpoints must be selected and their blocks merge. Toggle their odd bits when $m$ is odd. Add $ma(uv)$ to cost.
+\item On introducing an artificial pair $sd$, choose absent or present. In the latter case $d$ must be selected, merge its block with the block of $s$, increase $j$ by one, and leave both parity and cost unchanged.
+\item On forgetting a selected real vertex, require its parity even and its partition block of size at least two, then remove it from the block and masks. Forgetting an unselected vertex requires nothing. The block condition prevents a component from being closed off from the permanently present vertex $s$.
+\item At a join require equal selected masks in both children. XOR their odd masks, sum counters and costs, and take the partition join (transitive closure of the union of their equivalence relations). The child interiors and introduced edge-event sets are disjoint.
+\end{enumerate}
+Discard counts beyond their cap. The root accepts the singleton partition on $\{s\}$ with even parity and any permitted count. This guarantees every component meets $s$, all parity obligations are fulfilled and all clients are present. Conversely, any valid connected global solution yields legal partial states: a partial component missing the bag could never connect to $s$ by future edge events.
+\section{Weighted rank compression}
+We use the standard partition framework of Bodlaender et al. \cite{bckn}, as used for waypoint routing by Schierreich and Such\'y \cite{ss}. For each fixed $U,O,j$, index columns by $A\subseteq U$ with $s\in A$, and let $v_p(A)=1$ over $\mathbb F_2$ if every block of $p$ lies wholly in $A$ or wholly in $U\setminus A$. Then
+\begin{equation}\label{eq:rank}
+v_p\cdot v_q=\begin{cases}1,&p\vee q=\{U\},\\0,&\text{otherwise}.\end{cases}
+\end{equation}
+Indeed, there are $2^{b-1}$ common cuts, where $b$ is the number of blocks of $p\vee q$. Sorting candidate rows by nondecreasing weight and keeping a greedy independent basis leaves at most $2^{|U|-1}$ rows. Any omitted row is a combination of retained rows no heavier; for every exterior partition $q$ with connected join, \eqref{eq:rank} implies that some such retained row has connected join with $q$. Thus the best weight compatible with every possible $q$ is preserved.
+
+For completeness we give the global replacement invariant. Consider a partial witness that is part of a feasible full augmented solution. Remove its interior vertices and processed edge events from the full solution, retaining the selected bag vertices. Every connected component of this exterior meets the selected bag: otherwise it could not be connected to $s$. The exterior defines a partition $q$ of $U$, and global connectivity is precisely connected join with the partial partition. The retained row replacing the partial witness has the same $U,O,j$, satisfies all its internal obligations, and has no larger cost. Keeping the exterior fixed therefore preserves even degrees at the boundary, total pair count, all clients, and connectivity. No capacity conflicts arise since the edge events are disjoint. At a join one can replace one child first, regarding the other as part of the exterior, and then replace the second. Induction from the leaves upward preserves an optimal whole witness under all row reductions. Retained rows are genuine partial solutions, so they never create a spurious optimum.
+
+There are at most $3^{|B|}$ selected and odd mask combinations, at most $|D|+1$ counters, and at most $2^{|B|-1}$ rows for each. Pairing child tables and generating all local candidates thus takes $2^{O(w)}\operatorname{poly}(N)$ time per node. Computing cut rows and eliminating over $\mathbb F_2$ takes the same bound. Costs have polynomial bit length because each real edge is used at most twice (clear rational denominators first, if necessary). The decomposition has polynomial size. Witness pointers yield the augmented optimum, then Lemma~\ref{lem:root} gives the desired routing; the total output walk length is at most $2|E|$ in nontrivial components, plus singleton depot visits. This proves Theorem~\ref{thm:main}.
+\section{Scope}
+The pair mechanism reduces a depot-containing component requirement to ordinary connectedness without changing parity. The counter is polynomially bounded and avoids guessing a depot set in advance. The source's previous obstacle was the need to handle arbitrary final partitions rather than a single connected partition. The artificial vertex makes the latter sufficient. It does not permit individual vehicle load or fuel limits, because the reverse transformation can combine tours inside a component.
+\section{Vehicle capacities: the encoding boundary}
+The source also leaves open XP tractability for the combined parameter treewidth, number of vehicles, and number of depots for its load-, gas-, and load-and-gas-capacitated problems (CVRP) \cite[Section 5]{df}. In these variants a vehicle is assigned a subset of visited clients; the sum of their positive integer demands cannot exceed a load limit $L$, and/or the cost of its walk cannot exceed a gas limit $g$. The total cost is minimized. There is no global edge-capacity constraint in these variants. We use the usual indexed-vehicle convention, in which two vehicles may follow identical walks.
+\begin{theorem}\label{thm:binary}
+For binary-encoded numeric inputs each of the three CVRP variants is NP-hard already on a star with two available vehicles and one depot. For unary (or polynomially bounded) demands and edge weights as relevant to the capacity constraints, there is an XP algorithm in treewidth plus number of vehicles, independent of the number of depots.
+\end{theorem}
+\begin{proof}
+For the binary lower bound, use a PARTITION instance of positive integers $a_1,\ldots,a_m$ summing to $2B$. Make a star with central depot and one client leaf per item. Each visited leaf requires two traversals of its incident edge, so setting the total cost budget to exactly twice the sum of edge weights forces each leaf to be visited by exactly one vehicle, provided all weights are positive. In LoadCVRP use unit edge weights, demands $a_i$, and load bound $B$. In GasCVRP give the incident edge weight $a_i$ and set $g=2B$. In the combined problem use the load construction with a nonbinding gas bound $2m$. Each case has a feasible routing of that budget precisely when the items partition into two sets of sum $B$. This binary-input distinction is complementary to the source's strong W[1]-hardness using unary bin packing even on trees with unit demands and weights \cite[Theorem 4.8]{df}.
+
+For the XP upper bound, label vehicles by $i\in[k]$. For each vehicle independently use a connected even submultigraph, with a permanent artificial vertex $s_i$ in all bags, and the same indivisible depot pairs as before, except now at most one pair may be selected for that vehicle. Each real edge occurs at most twice per vehicle in an optimum: removing two of three or more copies retains the support, preserves parity and does not increase cost or gas consumption \cite[Lemma 42 of the arXiv version]{df}. An unused vehicle has only $s_i$ selected. A used vehicle has one pair; removing that pair and $s_i$ leaves its original connected even support, since the only neighbor of $s_i$ was its one depot. A singleton depot visit is allowed. Each resulting vehicle walk is an Euler tour based at that depot.
+
+For each vehicle the boundary states and transitions are as in Section 3, with a one-bit depot-pair counter. Masks for different vehicles can overlap. At forgetting a client require it to be selected in at least one vehicle, and assign it to exactly one such vehicle, incrementing the corresponding load counter by its demand if load constraints are active. No counter for a bag client is charged until its unique forget event. At joins the forgotten client sets are disjoint, so their loads add. For gas limits track each vehicle's real-edge cost and add it at edge and join events; otherwise keep total cost as a minimization value. Reject any counter exceeding its capacity. At the root all clients have been assigned and each vehicle is either unused or has one valid connected tour. This gives an exact representation and dynamic program, with witness reconstruction.
+
+For a bag of size $O(w+1)$, each vehicle has $2^{O((w+1)\log(w+2))}$ boundary-structure choices; the extra permanent sentinels can be excluded from other vehicles' masks. A load counter never exceeds the sum of demands, and a gas counter never exceeds twice the sum of edge weights, which are polynomial in the input length $N$ in the unary regime. Arbitrarily large capacity thresholds may be clipped to these bounds. The product state count, including all counters, and the join cost give a running time $2^{O(k(w+1)\log(w+2))}N^{O(k+1)}$, which is XP in $w+k$. For LoadCVRP numeric edge weights need not be unary, as they are only used for total-cost minimization; for GasCVRP demands are irrelevant. The combined variant needs both relevant numerical sums polynomially bounded for this algorithm.
+\end{proof}
+\section{A single-exponential client parameter}
+D\"oring et al. obtain algorithms with dependence $|C|^{O(|C|)}$ on the number of clients for VRP and all CVRP variants \cite[Theorems 3.2 and 4.1]{df}. A standard subset optimization gives a sharper bound.
+\begin{theorem}
+Ordinary VRP, LoadCVRP, GasCVRP, and LoadGasCVRP (without global edge-capacity constraints) can all be optimized deterministically in $O(3^c\operatorname{poly}(N))$ time, where $c=|C|$, including binary numeric inputs.
+\end{theorem}
+\begin{proof}
+Compute all shortest-path distances. For every depot $d$ and subset $S\subseteq C$, the minimum length $f_d(S)$ of a closed walk from $d$ visiting $S$ is the metric traveling-salesman length on $S\cup\{d\}$. If $d\in S$, exclude it from the list of vertices to travel to; a trivial visit costs zero. This follows by taking an order of first visits in a walk, then conversely concatenating shortest paths. Unreachable subsets have infinite cost. The Held--Karp dynamic program \cite{hk} gives all $f_d(S)$ simultaneously in $O(c^2 2^c)$ operations per depot. Let $f(S)=\min_{d\in D}f_d(S)$. A nonempty subset is admissible for one vehicle precisely when this value is finite and satisfies the gas bound if active, and the sum of demands of $S$ satisfies the load bound if active. A walk may visit other clients incidentally; only assigned clients consume load.
+
+Delete vehicles with empty assignments, so $k$ can be capped at $c$. If $c=0$, return no vehicles. For $j\geq1$ and $T\subseteq C$ compute
+\[
+F_j(T)=\min_{\substack{\varnothing\ne S\subseteq T\\ S\text{ admissible}}}
+\left(f(S)+F_{j-1}(T\setminus S)\right),
+\]
+with $F_0(\varnothing)=0$ and other $F_0$ values infinite. The answer is $\min_{0\le j\le k}F_j(C)$. Every actual routing induces a partition of assigned clients and costs at least the sum of $f$ on its parts; conversely the minimizing routes for each part can be used independently because there is no global edge-capacity constraint. There are $3^c$ subset pairs in each layer and $O(c)$ layers. Shortest paths, demand sums and total costs have polynomial bit length. Backtracking outputs the partition, depots and walks.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{df} M. D\"oring, J. Fehse, T. Friedrich, P. Marten, N. Mohrin, K. Simonov, F. Soheil, J. Timm, S. Verma. Parameterized Complexity of Vehicle Routing. \emph{IPEC 2025}, LIPIcs 358, Article 10. \href{https://doi.org/10.4230/LIPIcs.IPEC.2025.10}{DOI}; \href{https://arxiv.org/abs/2509.10361}{arXiv:2509.10361}.
+\bibitem{bckn} H. L. Bodlaender, M. Cygan, S. Kratsch, J. Nederlof. Deterministic single exponential time algorithms for connectivity problems parameterized by treewidth. \emph{Information and Computation} 243 (2015), 86--111. \href{https://doi.org/10.1016/j.ic.2014.12.008}{DOI}.
+\bibitem{ss} \v{S}. Schierreich, O. Such\'y. Waypoint routing on bounded treewidth graphs. \emph{Information Processing Letters} 173 (2022), 106165. \href{https://doi.org/10.1016/j.ipl.2021.106165}{DOI}.
+\bibitem{k} T. Korhonen. A single-exponential time 2-approximation algorithm for treewidth. \emph{SIAM Journal on Computing}. \href{https://doi.org/10.1137/22M147551X}{DOI}.
+\bibitem{hk} M. Held and R. M. Karp. A Dynamic Programming Approach to Sequencing Problems. \emph{J. Soc. Indust. Appl. Math.} 10 (1962), 196--210. \href{https://doi.org/10.1137/0110015}{DOI}.
+\end{thebibliography}
+\end{document}
