@@ -1,0 +1,9 @@
+# Verification
+
+The manuscript proves that every m≥1 occurs as the exact far-vertex count at a degree-three vertex in a twin-free minimal prime graph complement and establishes upper and lower order bounds differing by seven vertices. The proof uses finite saturation, permanence of common-neighbor and color obstructions, false-twin quotient preservation, and a bipartite maximal-independent-set count. It is analytic/combinatorial; no finite enumeration or proof assistant check is represented.
+
+Two independent analytic reviews passed both the construction and the sharp order bounds, including the paired-marker compression and the bipartite maximal-independent-set argument. The second reviewer independently reconstructed the same binary upper construction before final comparison. No defects remain in the stated scope.
+
+The explicit source is [Keller, arXiv:2612.46338v1](https://arxiv.org/html/2612.46338v1), Question 8.3 and Example 4.4/Proposition 4.5. The source's duplication construction already gives unrestricted unboundedness, and its G12, blocking, edge-maximality, twin-core and degree-two classification supply prior ingredients. The new statement requires twin-freeness, exact prescribed count and sharp logarithmic order; no neighboring question or exact additive constant is claimed.
+
+Latest version verified directly: v1, December 29, 2026. Rolling 90-day and older semantic searches located the source and related MPGC literature, not an exact theorem. Direct public Left to Solve registry pagination screened 153 source-ID records, 40 surname records and 2098 semantic records, without an exact match or failed pages. The current repository and historical scopes were checked. These checks do not establish absolute priority or external acceptance.

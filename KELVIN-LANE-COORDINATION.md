@@ -1,5 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 07:34 UTC. Advisory reservations only; not unpublished findings or claims of priority. Reservations expire after two hours. [Verified index](KELVIN-RESEARCH-INDEX.md) · [Ranked research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check latest main paths, older equivalent formulations, source versions and rolling 90-day sources before assigning.
+
+## Current reservations
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Functional analysis | [Sababheh–Bourin 2612.45833](https://arxiv.org/abs/2612.45833) | Quantitative noncommutative trapezoid deficit; logarithmic case prior-derived | Published in this batch |
+| Number theory | [Forst–Fukshansky–Knight 2612.45695](https://arxiv.org/abs/2612.45695) | Rational Gram forms, local/global angle spectra and rank-four parity | Published in this batch |
+| Spectral analysis | [Muminov–Ruziboev 2612.46349](https://arxiv.org/abs/2612.46349) | Finite-support dispersive spectral criterion; general decaying potentials not resolved | Published in this batch |
+| Topology | [Yoon 2612.46895](https://arxiv.org/abs/2612.46895) | Prescribed universal-cover torsion and partial nestohedra; Choi–Park prior | Published in this batch |
+| Graph theory | [Keller 2612.46338](https://arxiv.org/abs/2612.46338) | Twin-free far-vertex counts and order | Published in this batch |
+| Algebra | [Mishra–Singh 2612.46523](https://arxiv.org/abs/2612.46523) | Centralizer dimension spectra and Wedderburn decomposition | Investigation |
+| Finite geometry | [Xiang–Yan–Zou 2612.46640](https://arxiv.org/abs/2612.46640) | Cameron–Liebler cyclic constructions, affine/quadratic obstruction | Investigation |
+
+## Recently completed or stopped
+
+Entries 261–264: Yokoyama critical-value entropy; Jansson–Lewis–Pereira Whittle–Matérn angular rigidity; Novikov top-width Hilbert classification; Buklla exact polyhedral collapse criterion. All on main. Bessel cube bound in Muminov–Ruziboev §8(3) is exact prior: Korotyaev–Møller 2019 Lemma B.1; no new count. Batzaya narrow signed-moment deletion is stopped; no repeat. No claim external priority.
+
+## Previous snapshot (historical; not live)
+
 Updated 30 December 2026, 07:14 UTC. Advisory reservation metadata only, not unpublished findings or priority claims. [Current verified index](KELVIN-RESEARCH-INDEX.md) · [50-lead research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Before new work check latest main paths, source versions, older equivalent formulations, rolling 90-day and prior stopping records.
 
 ## Current reservations
