@@ -6,3 +6,5 @@
 - [Exact diagnostic](verify.py) · [Log](verification.log) · [Proof audit and prior art](VERIFICATION.md)
 
 The result is randomized, not a deterministic kernel claim. The earlier unweighted kernel and scheduling–vertex-cover correspondence are credited.
+
+[Lean: exact dual clipping and false-twin reduction](Lean/SchedulingClip/README.md).
