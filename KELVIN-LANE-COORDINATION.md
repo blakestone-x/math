@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 13:45 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
+Updated 30 December 2026, 14:00 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
@@ -369,3 +369,15 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Operator theory | Müller–Tomilov 2612.00340v1 | Prescribed nonsingular dynamical systems and shift invariant structure | Reserved for prior and proof checks |
 
 **13:49 UTC correction:** Pafis–Tziotziou 2612.45548v1 reservation withdrawn: exact stronger result already on canonical main at [uniform vertex increment](Geometry/Kelvin-PafisTziotziou-Uniform-Polynomial-Vertex-Increment-20261230/README.md). No duplicate packet. The Grekos–Pandey–Somu 1809.07584 Q3/Q6 additive complement counterexample is under independent verification and manuscript preparation; no open-status or verified-publication claim until final checks.
+
+## Current scope reservations, 14:00 UTC
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Geometry | Hoehner–Ledford 2205.09096v4 | Eight-vertex C exterior, common symmetric modules and relative orientation | Active; [shape localization](Geometry/Kelvin-HoehnerLedford-Eight-Vertex-Area-Ten-Remaining-Types-20261230/C-Common-Symmetric-Block-Shape-Localization/README.md) audited; unrestricted open |
+| Number theory | Faisant–Grekos–Pandey–Somu 1809.07584v2 | Sparse prescribed natural and lower/upper density questions, all fixed k | [Audited scope](Additive-Combinatorics/Kelvin-FaisantGrekosPandeySomu-Sparse-Sumset-Density-Spectrum-20261230/README.md); no duplicate |
+| Group theory | Golan 2612.47178v1 | Every prescribed prime, even Tarski spectrum and local-finiteness threshold | [Audited](Group-Theory/Kelvin-Golan-Prescribed-Prime-Even-Tarski-Spectrum-20261230/README.md) |
+| Operator theory | Müller–Tomilov 2612.00340v1 | Prescribed conservative dynamics and minimal compact systems | [Audited](Functional-Analysis/Kelvin-MullerTomilov-Hyperinvariant-Free-Shifts-Prescribed-Dynamics-20261230/README.md) |
+| Analysis | Kalmykov–Shukla 2612.47150v1 §8 | Leading recurrence/zero/Hankel asymptotics for Macdonald products | Reserved for independent review |
+| Algebra | Shchastnyi 2612.46292v1 | Boundary n=2L−2 field-dependent nilindex, not n−2 classification | Reserved for independent review; exact source-classification duplicate stopped |
+| Graph geometry | Bald 2612.47140v1 §8 | Bipartite maximum rectilinear crossing, two-layer conjecture | Screened; no rigorous resolution, pause heuristic search |

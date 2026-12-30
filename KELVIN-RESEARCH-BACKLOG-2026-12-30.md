@@ -4,7 +4,26 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live routing refresh — 13:45 UTC, December 30
+### Live routing refresh — 14:00 UTC, December 30
+
+The sparse additive complement obstruction and exact all-k pair spectrum, even Tarski prescribed-prime refinement, and prescribed-dynamics shift construction are now internally audited in the index. Eight-vertex C common-symmetric shape localization is audited, but the global exterior is unresolved. Stop the Pafis vertex-increment and Shchastnyi n−2 classification duplicates, already on main. The latter boundary n=2L−2 problem is a distinct provisional reservation. Latest source-level and actual delta checked at 4c30bc473654b496492b078285dea84ae7b2ec00.
+
+**Ten provisional priorities** (significance/tractability/approach/novelty/prestige/generalization/verification/publication):
+
+1. Eight-vertex C exterior, 2205.09096v4, 93 (20,16,15,13,10,9,5,5): use shared geometry and relative orientation with distinct shape parameters, not repeated completed local regions.
+2. Leading Macdonald-product recurrence, 2612.47150v1 §8, 91 (19,17,15,12,9,9,5,5): exact primary LMS prior, independent verification reservation; no novelty claim for classical theorem.
+3. Shchastnyi high-nilindex boundary n=2L−2, 2612.46292v1, 89 (18,16,14,12,9,10,5,5): field-dependent failure and filtered theory; not completed n−2 source classification.
+4. General deterministic-start ULA cutoff, 2612.45645v1, 89 (20,12,13,14,10,10,5,5): beyond attractive block-radial scope.
+5. Fixed composite alphabet unrestricted injective Hamming, 1404.6278, 88 (20,12,12,15,10,9,5,5): nonadditive mechanisms only.
+6. Rank-three zero-sum matching-deficient residual compensation, 2609.17127, 86 (20,12,14,12,10,8,5,5).
+7. Binary inverse-power intermediate-rank spaces, 2612.46533/2110.15582, 86 (18,13,14,13,9,9,5,5).
+8. Homogeneous polynomial Lq/Lp, 2612.45837, 85 (19,13,13,12,9,9,5,5).
+9. Crossing sums/realizable great-circle thrackles, 2612.45921, 85 (20,10,13,13,10,9,5,5).
+10. Unrestricted countable Borel compatibility bases, 2612.46543, 84 (20,11,13,12,9,9,5,5).
+
+All historical and reserve entries below retain their original dates and require renewed status and overlap checks. No unfinished proof assertions are made here.
+
+### Historical routing refresh — 13:45 UTC, December 30
 
 New audited work has substantially changed the previous routing. Seven-vertex geometry and the fixed-class Frattini rank–order bound are completed in scope; eight-vertex C exterior remains open. Hamming prime-power injective all-length, Lin three-way judicious partition, and Guyon positive-surjectivity have exact internally audited answers in their stated scopes. Do not repeat. General nonsymmetric ULA, fixed composite Hamming and higher binary inverse-power classification remain open candidates; source/priority recheck is essential before each new assignment.
 
