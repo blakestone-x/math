@@ -362,4 +362,7 @@
 | Probability | [Analytic inverse-MGF rigidity and arithmetic exclusion](Probability/LaraBenitez-GaussianAbsoluteSum-AnalyticInverseMGFConstraint-ArithmeticExclusion-20261230/README.md): necessary analytic inverse relation and arithmetic obstructions to Gaussian absolute-sum matching, with exact hypotheses. |
 | Graph algorithms | [Stable coloring, pathwidth and treewidth](Graph-Algorithms/KoanaOhYoneda-StableColoring-QuadraticPathwidthIntervalBound-ETHTightTreewidth-20261230/README.md): quadratic n-independent bound in pathwidth and interval clique number; ETH-tight single total-order bag DP. |
 
+| Number theory | [Weighted matrix-square universality](Number-Theory/LiZhang-WeightedMatrixSquares-ThreeLocalUnits-AllOrders-OrthogonalQuaternaryReduction-20261230/README.md): every matrix order n≥2 for integer tuples with at least three unit coefficients at each prime, even without a pairwise-coprime coordinate quadruple. |
+| Formal mathematics | [Kozma–Tan grid combinatorics in Lean](Graph-Algorithms/KozmaTan-OptimalDiscretization-FullOneThirdBalance-CactusContraction-20261230/Lean/KozmaTan/README.md): actual walks, cut crossing, cycle counts and leaf extremality in 19 declarations. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

@@ -15,3 +15,5 @@ The improved structural theorem gives exact algorithms running in O*(1.88989^n) 
 Core mechanism: simultaneous swaps of nonconsecutive simple lines on the larger orientation, then a unit-grid cactus with one chosen edge on each separator boundary plus a second light–light edge on designated duplicated boundaries. A theta would cross a coordinate cut three times; this is impossible. Each cactus cycle consumes at least two different duplicated cuts. Contracting the duplicated-cut edges produces a forest with at most four leaves per component, while heavy cell degrees remain intact.
 
 Source: László Kozma and Junqi Tan, *Exact Algorithms for Optimal Discretization*, IPEC 2026.8, LIPIcs 398, pp.8:1–8:14, [DOI 10.4230/LIPIcs.IPEC.2026.8](https://doi.org/10.4230/LIPIcs.IPEC.2026.8), [arXiv:2608.25197v1](https://arxiv.org/html/2608.25197v1), Lemmas 4, 6, 7 and conclusion. Their interval-stabbing enumeration and basic unique-pair swap are credited.
+
+- [Lean formalization of grid-cut, cycle and leaf-block combinatorics](Lean/KozmaTan/README.md)
