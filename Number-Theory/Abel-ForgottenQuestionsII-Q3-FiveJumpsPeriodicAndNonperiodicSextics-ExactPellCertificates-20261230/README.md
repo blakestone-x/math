@@ -14,3 +14,7 @@ A second monic rational sextic has five jumps in a nonperiodic expansion. Its no
 - [Verification and scope](VERIFICATION.md)
 
 The exact sharp maxima and full realizable-word classification remain open. The modern question is formulated by the editors of Forgotten Open Questions II, inspired by Abel.
+
+## Sharp periodic threshold and classification
+
+[Minimum fundamental Pell degree 27 and all three words](../Abel-ForgottenQuestionsII-Q3-SharpMinimumPellDegree27-FiveJumps-UniqueCurveAndAllThreeWords-20261230/README.md).

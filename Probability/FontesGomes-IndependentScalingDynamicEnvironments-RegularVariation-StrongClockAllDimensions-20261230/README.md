@@ -10,3 +10,7 @@ The [source-specific theorem](../FontesGomes-NullRecurrentDynamicalEnvironment-A
 
 - [Manuscript (PDF)](manuscript.pdf)
 - [LaTeX](manuscript.tex)
+
+## Critical scaling boundary
+
+[Strong clock at Hα=1 with positive-index regularly varying log speed](../FontesGomes-IndependentScalingDynamicEnvironments-CriticalLogarithmicStrongClock-20261230/README.md).

@@ -286,4 +286,7 @@
 
 | Graph theory | [Sharp color-line degree threshold](Graph-Theory/LePfender-ColorLine-SharpDegreeThreshold-SubcubicFormula-PlanarBridgelessCubicOptimum-20261230/README.md): ordinary and proper recognition in P for Δ≤3 and NP-complete for planar bridgeless Δ≤4; exact subcubic common minimum-color formula, planar cubic optimization hardness and sharp extrema. |
 
+| Number theory | [Sharp minimum Pell degree for five jumps](Number-Theory/Abel-ForgottenQuestionsII-Q3-SharpMinimumPellDegree27-FiveJumps-UniqueCurveAndAllThreeWords-20261230/README.md): exact minimum 27, three possible words and a unique underlying genus-two curve at that minimum. |
+| Probability | [Critical logarithmic random-environment clock](Probability/FontesGomes-IndependentScalingDynamicEnvironments-CriticalLogarithmicStrongClock-20261230/README.md): strong clock law and quenched functional limit in all dimensions at the critical scaling index with diverging regularly varying log-time speed. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
