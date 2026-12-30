@@ -6,6 +6,10 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 18:29 CST — exact prime-subset binary correlation spectrum
+
+**[Large-prime-subset extension of Chowla](Number-Theory/Krishnamoorthy-Chowla-LargePrimeSubsets-Counterexample-ExactBinaryCorrelationSpectrum-AllShifts-20261230/README.md).** A counterexample to Krishnamoorthy's proposed all-large-prime-subset vanishing, with the complete possible binary correlation spectrum for every positive shift (all logarithmic limits and all existing ordinary limits, every value attained ordinarily). This is not a refutation of ordinary all-prime Chowla. Prior paperfolding autocorrelations and pretentious methods are credited. Two independent internal hard checks; external priority provisional.
+
 ### 18:22 CST — ballistic summable-rate thinning profile
 
 **[All summable rank rates](Probability/VargheseGrahamStarr-MultirankThinning-StationaryTransforms-RegularVariationAttraction-20261230/SummableRatesBallisticProfile/README.md).** Uniform a.s. index front (K_i−i)/t→Λ across every rank, and all regularly varying initial mass laws q>1 have exact normalized mass-rank profile (q−1)Λ^{q−1}(Λ+x)^−q dx, t p1→(q−1)/Λ. No invariant RV law (not arbitrary partitions); coherent actual rank-rate model, not source malformed q kernel. Classical pure birth/regular variation credited, dual hard audit.
