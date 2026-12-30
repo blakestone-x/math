@@ -323,7 +323,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 - [Growing-power random partition phase diagram](Probability/GireeshBal-UniformPartitions-GrowingPowerSums-GaussianStablePhase-20261230/README.md) — normal-to-stable transition at r/log b=1/2, exact critical centering/scaling at 1/2 and 1, joint distinct Gaussian indices and shared extreme process. Source-adjacent, not a named conjecture; classical iid/Fristedt antecedents credited.
 
+- [Centered outer-measure necessity counterexamples](Geometry/VanDelft-BallProperty-CenteredOuterMeasure-NecessityCounterexamples-20261230/README.md) — explicit full-support nonatomic weighted supremum cube and compact null subset contradict the necessity directions of Proposition 3.4 and Theorem 3.6; direct unbounded projected covering numbers. Davies, Studený cube embedding and Christensen precedents credited. No claim reverse implications fail.
+- [Functional growing-power partitions](Probability/GireeshBal-UniformPartitions-GrowingPowerSums-FunctionalGaussianStableProcesses-20261230/README.md) — exact Gaussian covariance kernels including critical windows, stable parameter process, independence, and maximum dominance; distinct from fixed-order antecedents.
+- [Yankovskiy polynomial and norm core in Lean](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/lean/README.md) — 78 declarations, 156 matching standard-or-fewer axiom reports, actual polynomial quotient and affine power, invariant coefficient/function quotient, finite norm and exact probability arithmetic. Full group construction and d_min theorem remain prose.
+
 ## Recent dated release ledger
+
+- **30 December, 07:11 UTC:** exact source centered-cover necessity counterexamples, functional growing-power partition processes, and 78-declaration Lean polynomial/norm core for optimal derived length. Scope and prior credits recorded.
 
 - **30 December, 07:07 UTC:** growing-power partition sums exact Gaussian/stable phase, critical windows and joint distinct-index limits. Internally audited source-adjacent theorem.
 
