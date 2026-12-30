@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Quadratic Compression Lower Bounds for Product Graph Cores}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Berkman and Haviv prove a near-quadratic conditional compression lower bound for coloring by every nonbipartite projective core, and ask about nonprojective cores. We answer for every connected nonbipartite core that is a nontrivial direct product with a truly projective factor. The reduction uses a shared anchor and a constant-size list-exclusion gadget for each forbidden color at each input vertex; no gadget is needed for an input edge. Separately, the quadratic compression lower bound transfers from any multiplicative graph to the core of its direct product with an incomparable factor in the specified direction. This gives, in particular, nonprojective product cores of clique number at most three and arbitrarily large odd girth. The results extend to certain disconnected target cores.
+\end{abstract}
+\section{Definitions and main result}
+All graphs are finite, simple, and loopless. The problem $H$-Coloring asks whether $G\to H$, where an arrow denotes a graph homomorphism and $H$ is fixed. A core is a graph whose endomorphisms are all automorphisms. Every finite graph has a homomorphically equivalent core. The direct product $F\times Q$ has vertices $(a,b)$ and adjacency when both coordinates are adjacent. A graph $F$ is projective when every idempotent homomorphism $F^s\to F$ is a coordinate projection. We use the stronger notion of true projectivity from Okrasa and Rzazewski~\cite{OR}: for $|V(F)|\ge3$, every $s\ge2$ and every connected core $Q$ homomorphically incomparable with $F$, every homomorphism $f:F^s\times Q\to F$ satisfying
+\[
+f(x,\ldots,x,q)=x\qquad(x\in V(F),q\in V(Q))
+\]
+is a projection onto one of the $s$ copies of $F$.
+
+Berkman and Haviv~\cite{BH}, Theorem 5 and the concluding discussion, give the lower bound for projective nonbipartite cores and ask whether it also holds for nonprojective ones. A compression need not output an instance of the same problem. We assume throughout the usual noncontainment $\mathrm{NP}\not\subseteq\mathrm{coNP/poly}$.
+
+\begin{theorem}\label{main}
+Let $H=F\times Q$ be a connected nonbipartite core, with nontrivial factors and with $F$ truly projective. For every fixed $\varepsilon>0$, $H$-Coloring has no polynomial-time compression to $O(n^{2-\varepsilon})$ bits, where $n$ is the number of input vertices. The same exclusion holds for a supplied vertex cover of size $k$, with bound $O(k^{2-\varepsilon})$ bits.
+\end{theorem}
+
+The two factors are connected (by projecting paths) and nonbipartite (otherwise the product is bipartite). Every noninjective endomorphism of a factor would lift to a noninjective endomorphism of $H$, so both are cores. Also neither maps to the other: for example $Q\to F$ would give a homomorphism $Q\to H$ by adjoining the identity on $Q$, so composing with the projection $H\to Q$ would be a noninjective endomorphism of $H$. Both factors have at least three vertices. The product is nonprojective: $( (a,b),(c,d))\mapsto(a,d)$ is idempotent and is neither projection.
+
+\subsection{The bipartite list lower bound}
+We will use the following form of the theorem of Chen, Jansen, Okrasa, Pieterse and Rzazewski~\cite{CJOPR}. If $F$ is connected and nonbipartite, List-$F$-Coloring on bipartite input graphs has no $O(n^{2-\varepsilon})$-bit compression. To see the exact scope of the quoted result, their associated bipartite graph $F^*=F\times K_2$ is not a bi-arc graph, and the lower-bound construction in the proof of Theorem 1 (see also their consistent instances and Theorem 10, Proposition 12) uses only bipartite inputs with lists on prescribed sides of $F^*$. Erasing the side from each allowed color gives List-$F$. A list homomorphism of the erased instance lifts, by adding the prescribed side at each vertex, to a consistent list homomorphism to $F^*$. The converse is its first-coordinate projection. This erasure does not increase the number of vertices.
+
+\subsection{A shared anchor and the list-exclusion gadget}
+Let $G$ be a bipartite input graph, with parts $A,B$, and lists $L(v)\subseteq V(F)$. Fix an edge $ab$ of $Q$, and put $q_v=a$ for $v\in A$ and $q_v=b$ for $v\in B$. Enumerate the ordered unequal pairs of $F$ as $(x_i,y_i)$ for $1\le i\le s=|V(F)|(|V(F)|-1)$. Set $X=(x_i)_i$ and $Y=(y_i)_i$. Neither tuple is constant. In $T=F^s\times Q$, the diagonal vertices $((x,\ldots,x),q)$ induce a copy of $H$. The construction is similar to the projection gadget of Okrasa and Rzazewski~\cite{OR}, Lemma 23, but we will use it to exclude a single color rather than to impose an edge predicate.
+
+Construct $G'$ as follows. Retain all vertices and edges of $G$, and add one anchor copy of $H$. For each vertex $v$ and each color $y\notin L(v)$ take a new copy of $T$. Identify its whole diagonal with the shared anchor. Identify $(X,q_v)$ with $v$, and identify $(Y,q_v)$ with the anchor vertex $(y,q_v)$. All other vertices are private. Suppress duplicate edges. No loops are created: the last identification merges vertices with identical $Q$ coordinate, hence nonadjacent, and the diagonal identification itself is injective. The number of vertices is $O_H(|V(G)|+1)$, and construction time is polynomial.
+
+Suppose that $\phi:G\to F$ respects the lists. Map $v$ to $(\phi(v),q_v)$ and the anchor identically to $H$. For a gadget excluding $y$ from $v$, the pair $(\phi(v),y)$ is unequal, hence is some $(x_i,y_i)$. The map $(z,q)\mapsto(z_i,q)$ is a homomorphism $T\to H$, fixes the diagonal, and maps both identified terminals exactly as required. All gadgets agree on the shared vertices. The edges of $G$ are respected because they join different parts and $ab\in E(Q)$. Thus $G'\to H$.
+
+Conversely, suppose $G'\to H$. Its restriction to the anchor is an automorphism, because $H$ is a core; compose the whole map with its inverse so that the anchor is fixed pointwise. In each copy of $T$, the first coordinate of the composed map fixes every diagonal as in the definition of true projectivity. Consequently it is some coordinate projection. The first-coordinate images of its two terminals are unequal since every $(x_i,y_i)$ is unequal. The second terminal is fixed to $(y,q_v)$, so the first coordinate of $v$ is not $y$. This works for every forbidden color, even if the second coordinate of some input vertex is not $q_v$. The first coordinates of the input vertices therefore give a list-respecting homomorphism $G\to F$, since the original edges are retained.
+
+We have reduced the lower-bound problem to ordinary $H$-Coloring with linear vertex blow-up. A subquadratic compression on $G'$ would give one of the forbidden compressions of the list problem. Supplying the whole vertex set as a vertex cover proves the second assertion; it is legitimate even if the parameter is the minimum vertex cover number, which is no larger. This proves Theorem~\ref{main}.
+
+\section{A separate multiplicative transfer}
+Call $F$ multiplicative if $G\times Q\to F$ implies $G\to F$ or $Q\to F$. This is a sufficient condition for a different transfer, not an assumption in Theorem~\ref{main}.
+\begin{theorem}\label{mult}
+Suppose $F$ is multiplicative and $F$-Coloring has the above near-quadratic compression lower bound. For every fixed $Q\not\to F$, the same lower bound holds for $H=\operatorname{core}(F\times Q)$, including the supplied-vertex-cover parameter.
+\end{theorem}
+\begin{proof}
+Send an input $G$ to $G\times Q$, which has $|V(Q)||V(G)|$ vertices. If $G\to F$, then $G\times Q\to F\times Q\to H$. Conversely a map $G\times Q\to H$ followed by the inclusion into $F\times Q$ and projection to $F$ implies $G\to F$ by multiplicativity and $Q\not\to F$. The size transfer is linear. Again one can supply the whole vertex set as a cover.
+\end{proof}
+
+This is a direct consequence of multiplicativity. It does not require the product of arbitrary incomparable cores itself to be a core. The multiplicativity of $K_3$ is the classical theorem of El-Zahar and Sauer~\cite{ES}, and the required $3$-Coloring lower bound is due to Jansen and Pieterse~\cite{JP}. Okrasa and Rzazewski~\cite{OR}, Section 5, already verified product cores $K_3\times Q$ computationally for several triangle-free targets. For concrete nonprojective targets, we give an elementary sufficient condition under which a product with $K_3$ is already a core.
+
+\begin{lemma}\label{core}
+Let $Q$ be a connected core with chromatic number at least four and girth at least seven. Then $K_3\times Q$ is a connected nonbipartite core. Every endomorphism is the product of a permutation of $K_3$ and an automorphism of $Q$.
+\end{lemma}
+\begin{proof}
+Write the first coordinates of an endomorphism's values on $(1,q),(2,q),(3,q)$ as a triple $A(q)$ in $\{1,2,3\}^3$. For every edge $qr$ and $i\ne j$, entries $A_i(q)$ and $A_j(r)$ differ. If $A(q)$ has a repeated value $c$, then no entry of $A(r)$ can be $c$, so $A(r)$ also has a repeat. By connectedness all triples would have repeats. Taking their repeated colors gives a proper $3$-coloring of $Q$, contrary to hypothesis. Thus all triples are permutations. Along an edge their permutations must be identical, because every entry on the $r$ side has to avoid the two other entries on the $q$ side. So there is one global permutation.
+
+Now let $B(q)$ denote the triple of second coordinates, in $V(Q)^3$. Again for any $qr\in E(Q)$ and distinct indices, $B_i(q)$ is adjacent to $B_j(r)$. If both triples on an edge have three distinct entries, they form a six-cycle with possible cross-identifications only at equal indices. With no identification this contradicts girth. An identification $B_i(q)=B_i(r)$ gives a triangle by choosing the two other distinct indices on opposite sides; thus it too is impossible. If one triple has three distinct entries and its neighbor has exactly two, the repeated value is adjacent to all three entries of the first triple. The other value is adjacent to the two entries with indices different from its own. These four vertices form a four-cycle: the distinctness within each side and the adjacency across the selected pair ensure all four are distinct. This is also impossible. Hence every triple with three distinct entries has only constant triples as neighbors.
+
+Choose the repeated value of every triple with a repeat, and an arbitrary entry of every all-distinct triple. This defines a homomorphism $Q\to Q$: two repeated values occur on at least two indices each, so distinct indices witnessing their adjacency can be selected; an all-distinct triple has a constant neighbor and all its entries are adjacent to that constant. It is an automorphism since $Q$ is a core. Changing the choice at one all-distinct triple would still give an automorphism, contradicting bijectivity because two bijections cannot differ at exactly one argument. Thus no all-distinct triple occurs. Finally, if a triple has a minority value distinct from its majority, replacing the chosen majority by this minority at that vertex alone still yields a homomorphism: each neighboring majority occurs at two indices, one different from the minority's index. The same bijectivity contradiction excludes minorities. All triples are constant, and the constants form an automorphism of $Q$.
+
+The endomorphism is therefore a product of automorphisms. Both connected factors have odd cycles; between any prescribed vertices of each, walks of a common sufficiently large length exist, giving connectedness of the product. The same argument using closed odd walks gives nonbipartiteness.
+\end{proof}
+
+\begin{corollary}
+There are nonprojective connected graph cores of arbitrarily large odd girth with the near-quadratic compression lower bound, including cores of chromatic number three.
+\end{corollary}
+\begin{proof}
+For any prescribed girth bound at least seven, the classical high-girth high-chromatic graph theorem of Erdos gives a graph with that girth and chromatic number at least four. Choose a connected component of chromatic number at least four and its core $Q$; the core is a subgraph, preserves the chromatic number, and is connected. Lemma~\ref{core} applies. The product projects to $K_3$ and is nonbipartite, so it has chromatic number three; its projection to $Q$ sends odd cycles to odd closed walks, hence its odd girth is no smaller than that of $Q$. The mixed-coordinate map proves nonprojectivity. Apply Theorem~\ref{mult} with $F=K_3$.
+\end{proof}
+
+\section{Scope and connected components}
+\begin{corollary}
+The lower bound holds for any target core $D$ with a connected nonbipartite component $C$ satisfying the lower bound above (including the connected projective case of Berkman--Haviv).
+\end{corollary}
+\begin{proof}
+Given a $C$-Coloring instance $G$, add a single anchor copy of $C$. For each nonempty connected component of $G$, connect one of its vertices to a fixed anchor vertex by a private path of fixed length $\ell$, chosen so that every pair of vertices of $C$ has a walk of length $\ell$. Such an $\ell$ exists for a finite connected nonbipartite graph by connecting to an odd cycle and padding by backtracks. The new graph is connected; each map $G\to C$ extends along these paths. Conversely a homomorphism of the new graph to $D$ has its image in one connected component. That component must be $C$, since the anchor is a copy of $C$ and components of a core cannot map to different components of that core: doing so would give a noninjective endomorphism of $D$ by leaving the other components fixed. Restriction to $G$ completes the reduction. The blow-up is linear.
+\end{proof}
+
+Theorem~\ref{main} covers all connected nonbipartite product cores having a truly projective factor. In particular the classes of strongly projective cores treated by Larose~\cite{L} and Okrasa--Rzazewski~\cite{OR}, Theorems 25--26, supply examples. If every connected nonbipartite directly indecomposable core were truly projective (as follows from Conjectures 1--2 of Okrasa--Rzazewski), then factorizing any connected nonbipartite core would put it under Theorem~\ref{main} or the projective case of Berkman--Haviv. This is a conditional observation, not a solution of that structural conjecture. Theorem~\ref{mult} instead uses classical multiplicativity. Neither transfer asserts the lower bound for every nonprojective core unconditionally.
+
+The earlier work of Jansen--Pieterse~\cite{JP,P} includes lower bounds for targets with triangles and targets with the no-overlap property for shortest odd cycles, and the generic use of anchors and definable subdomains. Our first transfer uses the true-projectivity gadget of Okrasa--Rzazewski, whose treewidth reduction attaches gadgets per input edge, in conjunction with the bipartite list lower bound to obtain linear vertex size. No new generic anchor principle or multiplicativity theorem is needed.
+
+\begin{thebibliography}{9}
+\bibitem{BH} Y. Berkman and I. Haviv. Kernelization for $H$-Coloring. IPEC 2025, 5:1--5:17. \href{https://doi.org/10.4230/LIPIcs.IPEC.2025.5}{doi:10.4230/LIPIcs.IPEC.2025.5}.
+\bibitem{CJOPR} H. Chen, B. M. P. Jansen, K. Okrasa, A. Pieterse, and P. Rzazewski. Sparsification Lower Bounds for List $H$-Coloring. ISAAC 2020, 58:1--58:17. \href{https://arxiv.org/abs/2009.08353}{arXiv:2009.08353}.
+\bibitem{OR} K. Okrasa and P. Rzazewski. Fine-Grained Complexity of the Graph Homomorphism Problem for Bounded-Treewidth Graphs. SIAM J. Comput. (2021). \href{https://arxiv.org/abs/1906.08371}{arXiv:1906.08371}.
+\bibitem{JP} B. M. P. Jansen and A. Pieterse. Optimal Data Reduction for Graph Coloring Using Low-Degree Polynomials. Algorithmica (2019). \href{https://doi.org/10.1007/s00453-019-00578-5}{doi:10.1007/s00453-019-00578-5}.
+\bibitem{P} A. Pieterse. Tight Parameterized Preprocessing Bounds. PhD thesis, Eindhoven University of Technology (2019), Section 5.3.
+\bibitem{ES} M. El-Zahar and N. Sauer. The chromatic number of the product of two 4-chromatic graphs is 4. Combinatorica 5 (1985), 121--126. \href{https://doi.org/10.1007/BF02579374}{doi:10.1007/BF02579374}.
+\bibitem{L} B. Larose. Strongly Projective Graphs. Canad. J. Math. 54 (2002), 757--768. \href{https://doi.org/10.4153/CJM-2002-029-7}{doi:10.4153/CJM-2002-029-7}.
+\end{thebibliography}
+\end{document}

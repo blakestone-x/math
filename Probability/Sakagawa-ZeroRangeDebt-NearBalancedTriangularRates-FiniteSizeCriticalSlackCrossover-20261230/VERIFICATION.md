@@ -1,0 +1,3 @@
+# Verification
+
+Two independent mathematical cold reviews gave hard passes to the frozen theorem. They reconstructed the exact finite-row weight exponent, conditional Gaussian tightness from the scalar normalizer and central local limit, the variance-Schur-complement derivative of the mean debt, Gaussian truncation at the finite-row threshold, the active geometric tail bound without any growth restriction, and the tagged TV comparisons. Exact source, prior repository and registry checks and focused historical search found no corresponding triangular-rate theorem; classical tilt, fixed-rate and local-limit results are credited. This is an analytic proof, not a Lean formalization.
