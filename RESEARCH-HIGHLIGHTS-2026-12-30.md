@@ -273,4 +273,7 @@
 | Information theory | [Exact less-noisy vertex comparator](Information-Theory/Kelvin-HanWang-Less-Noisy-Exact-Vertex-Tests-Gaussian-Comparator-20261230/README.md): finite vertex PSD tests for arbitrary-output channel comparisons and exact binary/Gaussian comparators, building on credited Makur–Polyanskiy and Han–Wang results. |
 | Topology | [Weighted anchored triangle-filtered metric graph nerves](Topology/Kelvin-Komendarczyk-Weighted-Graph-Nerve-Anchored-Triangle-Criterion-20261230/README.md): pair-dependent radius extension and exact nerve test, with ordinary small-scale Virk result credited. |
 
+| Number theory | [Five degree-two jumps in Abel's sextic continued fractions](Number-Theory/Abel-ForgottenQuestionsII-Q3-FiveJumpsPeriodicAndNonperiodicSextics-ExactPellCertificates-20261230/README.md): explicit periodic and nonperiodic squarefree monic sextics, exact Pell and reduction certificates; answers the five-or-more question affirmatively. |
+| Analysis | [Hausdorff-essential gradient and Sobolev differentiability](Analysis/Ng-EssentialGradientBounds-ExactCodimensionThreshold-SobolevDifferentiabilityClosure-20261230/README.md): simultaneous counterexamples above codimension one, and genuine weak W¹∞ differentiability closure for every Hausdorff exponent. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
