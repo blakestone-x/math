@@ -1,0 +1,9 @@
+# A characterization of strong hyper Markov table densities and reversible super-lumping
+
+[Manuscript (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex)
+
+Consider a random positive probability table and suppose its row margin is independent of the entire row-conditional matrix, and its column margin independent of the entire column-conditional matrix. For any rectangular size, if the density is positive almost everywhere and its logarithm is locally integrable, the paper proves that both margins are Dirichlet and that the full density is exactly a Dirichlet table density multiplied by an arbitrary integrable function of the odds ratios.
+
+This proves, under the stated log-density condition, the converse left open in [Simon Byrne's 2011 Cambridge thesis](https://api.repository.cam.ac.uk/server/api/core/bitstreams/5a9d9e74-51bf-4972-9c69-a2e3f63b983f/content), Theorem 1.7.1 and subsequent discussion (printed p. 16). The binary converse is classical (Geiger–Heckerman); general odds-ratio reweighting and conditioning are known (Byrne–Dawid 2014). The new result is the arbitrary-size converse, not the construction.
+
+Applied to [Andrew Lin's super-lumping chains](https://arxiv.org/abs/2612.39704v1), the result characterizes reversible families on every finite alphabet for positive mixing densities with locally integrable logarithm. No regularity on the unknown stationary directing law is needed. The paper further gives an exact conditional odds-fiber classification for positive stochastic matrices when the stationary directing law is known to be Dirichlet, including arbitrary singular odds distributions. It does not classify arbitrary singular stationary laws or boundary matrices. [He's transpose-table criterion](https://worldresearchstate.com/research/papers/WRS-P013972/v/1/) is credited.

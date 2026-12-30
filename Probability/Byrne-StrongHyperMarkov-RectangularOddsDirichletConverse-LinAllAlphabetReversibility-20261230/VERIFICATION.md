@@ -1,0 +1,7 @@
+# Verification record
+
+The three frozen arguments (rectangular strong hyper Markov converse, 14,260 bytes; intrinsic mixing-density regularity, 4,653 bytes; conditional odds-fiber uniqueness, 7,028 bytes) were independently reconstructed by the coordinating reviewer and the literature/audit worker. Both returned hard mathematical passes. Checks included distributional pullbacks in affine margin/fiber coordinates, rectangle coefficient comparison, homogeneity and log-coordinate invariances, Dirichlet parameter positivity, exact stochastic directing-table equivalence, uniform Jensen lower-log bounds, and conditional fiber uniqueness by two density factorizations.
+
+The actual 2011 Byrne thesis Theorem 1.7.1 and Corollary 1.7.2, printed p. 16, were read, including the explicit unresolved converse. The actual Byrne–Dawid 2014 Theorems 4–5 and Example 9 give the prior odds conditioning/reweighting construction and attribute necessity only for 2×2 tables to Geiger–Heckerman. The current He WRS-P013972-v1 actual body proves the transpose-table criterion, not the explicit odds classification. Existing own Lin work is spectral only. Focused historical and current searches located no matching arbitrary rectangular converse in the stated log-density class; priority remains provisional.
+
+The integrated proof compiled twice cleanly with no warnings or overfull/underfull boxes on the final pass. All six rendered pages were visually inspected. No external peer review or Lean formalization is claimed.
