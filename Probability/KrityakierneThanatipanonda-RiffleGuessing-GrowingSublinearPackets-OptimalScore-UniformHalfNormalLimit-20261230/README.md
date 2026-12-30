@@ -15,3 +15,6 @@ The exact fixed-k law is prior He WRS-P006014-v1, Dec 10, 2026, expressly credit
 
 
 [Superlinear packet-count companion](../KrityakierneThanatipanonda-RiffleGuessing-SuperlinearPackets-UniformMarginalExpansion-BinomialScoreAllMoments-20261230/README.md): uniform first-order marginal expansion and Binomial(2,1/2) optimum-score convergence when m/n→∞.
+
+
+[All optimal score moments and global endpoint localization](AllOptimalMoments/README.md). [Unified growing-riffle regime summary](AllOptimalMoments/REGIMES.md) links complete sublinear, critical and superlinear score laws with all positive integer moments.

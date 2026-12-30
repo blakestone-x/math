@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Growing sublinear-packet riffles: all optimal score moments and uniform endpoint localization}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When the packet count $m$ and average occupancy $a=n/m$ both diverge, all maximizing no-feedback guesses lie near one of the two endpoint packet modes. Outside an arbitrarily small central band the corresponding endpoint is determined. We use this uniform localization to prove convergence of every positive integer moment of the optimal score scaled by $\sqrt a$ to those of $(|G_1|+|G_2|)/\sqrt2$, for independent standard normal variables. This strengthens the companion weak and Wasserstein-1 limit by controlling all omitted-row and competing-packet contributions.
+\end{abstract}
+\section{Main result}
+Consider an ordered deck of $n$ distinct cards and an $m$-packet Gilbert--Shannon--Reeds shuffle. After $k$ ordinary riffles, $m=2^k$. The guesser receives no feedback and may repeat labels. A score counts correct guesses. A deterministic optimal strategy chooses a maximizing marginal label at every position.
+
+\begin{theorem} Suppose $m\to\infty$ and $a=n/m\to\infty$. For the score $X_n$ of every marginal-optimal strategy,
+\[
+ X_n/\sqrt a\Rightarrow (|G_1|+|G_2|)/\sqrt2,\qquad
+ \E(X_n/\sqrt a)^r\to \E[((|G_1|+|G_2|)/\sqrt2)^r]
+ \quad(r=1,2,\ldots),
+\]
+where $G_1,G_2$ are independent standard normals.
+For sufficiently large $n$, every maximizing guess at row $i$ lies within one of either endpoint mode
+\[
+1+\lfloor i/m\rfloor,\qquad n-\lfloor (n+1-i)/m\rfloor.
+\]
+For any fixed $0<\delta<1/4$, the first endpoint is forced on $i\le(1/2-\delta)n$, and the last on $i\ge(1/2+\delta)n$ apart from harmless integer-boundary rows. Within the endpoint window, no exact tie rule is asserted. All convergence is uniform over choices of optimal labels and includes random mixtures of these strategies independent of the shuffle.
+\end{theorem}
+Our earlier growing-packet paper proved weak and first-moment convergence. The present stronger argument controls all moments for actual optimizing strategies, without requiring uniformity in the source's fixed-$k$ exact strategy. The fixed-packet score law and all its moments are prior work of He~\cite{HeFixed}. The source~\cite{KT}, Section 6, discusses the challenge of growing numbers of riffles.
+
+\section{Packet-word estimates}
+By the classical representation~\cite{BD}, let the marks $U_i$ be independent uniform on $\{1,\ldots,m\}$. The card label at position $i$ is its rank in stable sorting by $(U_i,i)$. Put $N=i-1$, $M=n-i$, $p=1/m$. Conditional on $U_i=t+1$, $0\le t<m$, the card label has law
+\[
+ 1+\operatorname{Bin}(N,(t+1)p)+\operatorname{Bin}(M,tp)
+\]
+with independent summands. Write its mass at $j$ as $p_t(j)$, mean $\mu_t=1+Np+a't$ with $a'=(n-1)/m$, and variance $v_t$. The marginal is $m^{-1}\sum_t p_t(j)$. Reflection exchanges positions $i,n+1-i$, labels $j,n+1-j$, and packet endpoints.
+
+For a sum of Bernoulli variables of variance $v$, Fourier inversion bounds maximum mass by $C/\sqrt{1+v}$: the characteristic modulus is bounded by $\exp[-2v\sin^2(\theta/2)]$. The integral also gives $(1+o(1))/\sqrt{2\pi v}$ as $v\to\infty$, uniformly over arrays, by rescaling. For $v\ge4$, partition the variables into independent sets each with variance at least $v/3$ (a variance summand is at most $1/4$). At least one set deviates by at least $d/2$ if the full sum equals an integer at distance $d$ from its mean. The Bernstein bound for that deviation and the maximum mass of the other independent set give
+\[
+ p_Z(j)\le C v^{-1/2}\exp[-cd^2/(v+d)].
+\]
+For top rows $i\le(n+1)/2$, $t\ge1$ and $w_t=\min(t,m-t)$, the exact variance formula gives $caw_t\le v_t\le2aw_t$. The upper bound holds at every row. Thus with $x=(j-1-Np)/a'$,
+\[
+ p_t(j)\le \frac{C}{\sqrt{aw_t}}
+ \exp\left[-ca\frac{|t-x|^2}{w_t+|t-x|}\right].
+\]
+For each $R\ge1$ this implies
+\begin{equation}\label{bulk}
+ \sum_{t\ge1:w_t\ge R}p_t(j)\le C/\sqrt{aR}+C/a.
+\end{equation}
+Indeed take a nearest integer $t_0$ to $x$ in $[1,m-1]$ and put $w_0=w_{t_0}$, $\rho=|t-t_0|$. Then $|t-x|\ge\rho/2$ when $\rho\ge1$. For $\rho\le w_0/2$, $w_t$ is comparable to $w_0$, and if $w_t\ge R$, then $w_0\ge2R/3$. Summation of the Gaussian bound $C(aw_0)^{-1/2}e^{-ca\rho^2/w_0}$ gives the right side of \eqref{bulk}. For $\rho>w_0/2$, $w_t<3\rho$; summation of $C(aR)^{-1/2}e^{-ca\rho}$ completes the estimate. Constants are independent of $R,n,m,i,j$.
+
+\section{Global endpoint localization}
+Let $B_t=\max_j p_t(j)$ and $B_*=\max(B_0,B_{m-1})$. Write $u=i/n$ on top rows. Chebyshev gives $B_0\ge c/\sqrt{1+i/m}$: an interval of radius $2\sqrt{1+Np}$ around the mean contains at least $3/4$ of the binomial mass and contains $O(\sqrt{1+Np})$ integers. In particular $B_0\ge c'/\sqrt a$. For any fixed $\epsilon>0$ and $u\ge\epsilon$, Stirling gives
+\[
+ B_0=(1+o(1))/\sqrt{2\pi au}
+\]
+uniformly up to the center. If $u\le\epsilon$, all $t\ge1$ have $v_t\ge ca$ and $B_t\le C/\sqrt a$. Choose $\epsilon$ so small that the Chebyshev lower bound exceeds $(C+2)/\sqrt a$ for large $a$.
+
+For $u\ge\epsilon$ and fixed $R$, the finite left edge indices $t=1,\ldots,R-1$ have $v_t/a=t+u+o(1)$; finite right edge indices $t=m-s$, $s=2,\ldots,R-1$, have $v_t/a=s-u+o(1)$. These exceed $u$ by at least $1/2$ eventually, uniformly up to the center. The sharp Fourier bound gives $B_t\le B_0-\gamma/\sqrt a$ for each such finite nonendpoint component, for some $\gamma>0$ independent of $R$ (the threshold can depend on $R$). Reduce $\gamma$ if necessary so $B_0\ge2\gamma/\sqrt a$, and use the early-row case above. On the stricter range $u\le1/2-\delta$, the last endpoint also satisfies $B_{m-1}\le B_0-\gamma_\delta/\sqrt a$ for some $\gamma_\delta>0$: use the early-row gap or reflected Stirling $B_{m-1}\sim1/\sqrt{2\pi a(1-u)}$. Hence all finite nonendpoint components have a uniform peak gap, and away from the center every finite nonfirst component does.
+
+Choose $R$ large so the bound \eqref{bulk} is less than half the desired gap for large $n$. At most one of the finite edge indices $t=0,\ldots,R-1,m-R+1,\ldots,m-1$ has $|j-\mu_t|\le a'/3$. For all other finite edge indices, since $v_t\le C_Ra$, Bernstein bounds $p_t(j)\le2e^{-c_Ra}$. Therefore if $j$ is outside both endpoint neighborhoods, the total finite edge sum is at most $B_*-\gamma/\sqrt a+O_R(e^{-c_Ra})$ (if none is near, only the exponential term is needed). Adding \eqref{bulk} shows the sum is strictly less than $B_*$ and cannot maximize. On the noncentral top range, the gap including $B_{m-1}$ proves that only the first endpoint neighborhood can contain a maximizer. Reflection handles the bottom half.
+
+If $j$ lies in the first neighborhood, then for $t\ge1$, $|j-\mu_t|\ge a'(t-1/3)$ and $v_t\le2at$. Bernstein gives
+\begin{equation}\label{rare}
+ \sum_{t\ge1}p_t(j)\le C e^{-ca}.
+\end{equation}
+Reflection gives the same competing-packet bound in the last neighborhood, because the variance upper bound used here held for all rows.
+
+The first endpoint conditional count is $\operatorname{Bin}(N,p)$ with a mode $K_0=\lfloor ip\rfloor$. If $B(k)$ denotes its mass, consecutive ratios within support are
+\[
+ \frac{B(k+1)}{B(k)}=1-\frac{k+1-ip}{(k+1)(1-p)},\quad
+ \frac{B(k-1)}{B(k)}=1-\frac{ip-k}{(N-k+1)p}.
+\]
+For $k\ge K_0+2$, if in support, use the first ratio at $K_0+1$: the numerator is at least 1, denominator at most $a+2$. Monotonicity of binomial masses beyond the mode then yields a deficit at least $B_0/(a+2)$. For $k\le K_0-2$, if in support, the second ratio at $K_0-1$ yields deficit at least $B_0/(a+1)$. Counts outside support have zero mass. Thus every count outside the mode's unit window has deficit at least $ca^{-3/2}$, even in the early rows by Chebyshev. This exceeds the competing-packet bound \eqref{rare}, so such labels cannot maximize even compared with their own endpoint mode. Reflection gives the last endpoint mode. This proves the localization assertion. In particular the strategy uses only the first and last $O(a+1)$ labels. Its score is deterministically at most $C(a+1)$ because each card can match at most one position.
+
+\section{Endpoint-only moments}
+Set $L=\lfloor n/2\rfloor$ and fix $0<\delta<1/4$. Construct score $Z_n$ on the top $L$ rows using actual maximizing guesses on $i\le(1/2-\delta)n$ and the count target $\lfloor i/m\rfloor$ otherwise; only count hits from the first packet. Similarly construct on the reflected bottom $L$ rows using last packet hits. Ignore the possible odd middle row. Count targets in each orientation satisfy $|s_i-ip|\le2$.
+
+For completeness let $T_L=\sum_{i\le L}D_i1_{\{S_{i-1}=s_i\}}$ for independent Bernoulli($p$) variables $D_i$, $S_b=\sum_{i\le b}D_i$. This is the first packet's score. At specified ordered matches $i_1<\cdots<i_r$, write $i_0=0$, $g_l=i_l-i_{l-1}$. Their joint probability is the product of
+\[
+ p\,\Pp(\operatorname{Bin}(g_l-1,p)=z_l),
+\]
+where $z_1=s_{i_1}$ and $z_l=s_{i_l}-s_{i_{l-1}}-1$ for $l>1$. All displacements $|z_l-(g_l-1)p|$ are uniformly bounded. For $g_l\ge\eta L$ each factor is $(1+o(1))/\sqrt{2\pi m g_l}$ by binomial Stirling, uniformly for fixed $\eta>0$. For all positive gaps, the Fourier bound gives a factor at most $C/\sqrt{m g_l}$. Therefore in the normalized falling factorial moment, short gaps contribute at most $C_r\sqrt\eta$ by independent summation. Riemann summation on the remaining simplex and then $\eta\downarrow0$ gives
+\[
+ \lim \frac{\E(T_L)_r}{(L/m)^{r/2}}
+ =\frac{r!}{(2\pi)^{r/2}}
+ \int_{\substack{x_l>0\\\sum x_l\le1}}\prod_l x_l^{-1/2}\,dx
+ =\frac{r!}{2^{r/2}\Gamma(1+r/2)}=\E|G|^r .
+\]
+Lower factorial degrees vanish under the higher normalization, giving ordinary moments. The half-normal law is moment-determinate (finite moment generating function). The two half-scores use disjoint marks and deterministic targets, so $Z_n/\sqrt a$ has the asserted half-normal-sum limit in distribution and all integer moments. All bounds were uniform in bounded-offset targets.
+
+\section{Transfer of every moment to the actual optimum}
+Assign each actual guess to its endpoint neighborhood, disjoint for large $m$. Let $X_n^*$ count only matches in the assigned packet. By \eqref{rare}, the probability of any off-packet correct guess is at most $Ca e^{-ca}$ after union over $n$ rows. Since $X_n\le C(a+1)$ deterministically,
+\[
+ \E(|X_n-X_n^*|/\sqrt a)^r\le C_r a^{r/2+1}e^{-ca}\to0.
+\]
+The difference between $X_n^*$ and $Z_n$ is confined to a central strip of length $H\le2\delta n+5$ including any odd center and the harmless integer-boundary rows. Their difference in absolute value is bounded by the sum of at most four endpoint-only strip scores, one for each strategy and endpoint. For partial assignments extend targets on unassigned strip rows by the default $\lfloor i/m\rfloor$. Such extension can only increase the endpoint-only score and preserves the bounded-offset condition. In either reflected orientation the strip starts at $i\ge n/4$ eventually.
+
+For a strip score $T$, the first specified success probability in the product formula of Section 4 is at most $C/(m\sqrt a)$ since $(i_1-1)p(1-p)\ge ca$. All later success factors with gap $g$ are at most $C/\sqrt{mg}$. Summing over at most $H$ first positions, and independently over each subsequent gap $1,\ldots,H$ (discarding the total-gap restriction), yields
+\[
+ \E(T)_r\le C_r\frac{H}{m\sqrt a}
+ \left(\sum_{g=1}^H\frac1{\sqrt{mg}}\right)^{r-1}
+ \le C_r\frac{H}{m\sqrt a}(H/m)^{(r-1)/2}.
+\]
+Since $H/m\le2\delta a+o(1)$, the normalized $r$th falling factorial moment has limit superior at most $C_r\delta^{(r+1)/2}$. Lower factorial moments contribute zero after normalization by $a^{r/2}$. Summing up to four strip scores and applying convexity gives
+\[
+ \limsup_n \E (|X_n^*-Z_n|/\sqrt a)^r\le C_r\delta^{(r+1)/2}.
+\]
+By Minkowski, for every positive integer $r$,
+\[
+ \limsup_n\left|\|X_n/\sqrt a\|_r-\|Z_n/\sqrt a\|_r\right|
+ \le C_r\delta^{(r+1)/(2r)}.
+\]
+The limit of the second norm is known and independent of $\delta$. Letting $\delta\downarrow0$ proves all moment assertions. The same estimate for $r=1$ transfers weak convergence by bounded Lipschitz tests. This completes the proof.
+
+\section{Prior work and exact scope}
+The source~\cite{KT} treats fixed $k$ and discusses the lack of uniform growing-$k$ analysis. The earlier generating functions~\cite{KT2}, classical packet representation~\cite{BD}, and fixed-packet limit~\cite{HeFixed} are credited. The direct WRS catalog of 13,749 papers also contains biased two-packet and complete-feedback results, distinct from the present equal-packet triangular setting. Ciucu~\cite{Ciucu} analyzes the high-shuffle exact split and its intermediate logarithmic failures. The proof here concerns $m\to\infty$ with $n/m\to\infty$ only. It makes no claim about an exact central tie rule or novelty of the fixed-$k$ result. The source-linked Maple supplement was inaccessible. Priority remains provisional after direct and historical/rolling 90-day searches. The proof received two independent adversarial mathematical checks, not external peer review or full Lean formalization.
+\begin{thebibliography}{9}
+\bibitem{KT} T. Krityakierne and T. A. Thanatipanonda, Optimal no-feedback card guessing after a fixed number of riffle shuffles, \href{https://arxiv.org/abs/2611.04339v1}{arXiv:2611.04339v1}, Section 6 (2026).
+\bibitem{HeFixed} Z. He, The full score law after a fixed number of riffles without feedback, \href{https://worldresearchstate.com/research/papers/WRS-P006014/v/1/}{WRS-P006014-v1}, December 10, 2026.
+\bibitem{BD} D. Bayer and P. Diaconis, Trailing the dovetail shuffle to its lair, \emph{Ann. Appl. Probab.} 2 (1992), 294--313.
+\bibitem{Ciucu} M. Ciucu, No-feedback card guessing for dovetail shuffles, \emph{Ann. Appl. Probab.} 8 (1998), 1251--1269.
+\bibitem{KT2} T. Krityakierne and T. A. Thanatipanonda, A generating function framework for the no-feedback card guessing game after riffle shuffles, \emph{AIMS Math.} 10 (2025), 24257--24269.
+\end{thebibliography}
+\end{document}
