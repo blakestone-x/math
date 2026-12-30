@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact above-optimum and gap-Pareto algorithms for projected linear delta-matroid intersection}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain randomized exact algorithms above the unconstrained optimum for the weighted intersection of two projected linear delta-matroids with arbitrary signed binary integer costs and a fixed number of bounded label conditions. The ordinary optimization algorithm and terminal certificate of Matoya (2026) supply a nonnegative additive deficit for every support matching of a terminal principal test. By adding independent mate-edge variables to the terminal alternating matrix and summing the compressed Pfaffian coefficients in their decoded gap buckets, we preserve all cancellations from singular principal restrictions. This gives polynomial dependence on the numerical gap rather than the original weight magnitudes, including projection witnesses. Original-weight rounding and a sum-objective residue reduction yield a fully polynomial approximation scheme for the constrained gap and fixed-dimensional approximate Pareto sets relative to the separate unconstrained optima, preserving their zero coordinates exactly. The results hold over effective finite fields and the rationals.
+\end{abstract}
+
+\section{Problem and result}
+Let $E$ be the public ground set and $X_1,X_2$ tagged, disjoint private index sets. Matrices $A_i$ on $E\sqcup X_i$ are alternating over a common explicitly effective finite field or $\mathbb Q$, with twists $T_i$. A feasible triple $(X,Z_1,Z_2)$ consists of $X\subseteq E$, $Z_i\subseteq X_i$, satisfying
+\[
+ \det A_i[(X\sqcup Z_i)\triangle T_i]\ne0\quad(i=1,2).
+\]
+Public element weights $w_e$ are arbitrary signed binary integers and the objective is to maximize $w(X)$. Let $w_*$ be the ordinary optimum and $g(X)=w_*-w(X)\ge0$ the gap. Additional conditions specify a fixed number of additive public-label totals, intervals, or residues. Exact label magnitudes are polynomially bounded or given in unary; a residue condition may first reduce arbitrary binary labels modulo its polynomially bounded modulus. The ordinary optimum ignores these additional constraints.
+
+\begin{theorem}\label{t:exact}
+For every integer $K\ge0$ there is a randomized algorithm polynomial in the binary input size, $K+1$ and the bounded label parameters, which decides or returns a feasible triple with the prescribed labels and public gap exactly $K$ (or at most $K$). Returned witnesses are verified. Failure probability is reducible to $\eta$ with polynomial dependence on $\log(1/\eta)$.
+\end{theorem}
+\begin{theorem}\label{t:approx}
+There is a randomized FPTAS for the minimum label-feasible gap, with exact treatment of zero gap. More generally for $k$ fixed public signed rational objectives (individually maximized or minimized), let $g_j(X)$ be the nonnegative gap from each separate unconstrained optimum. A polynomial-size list of actual label-feasible triples can be computed so that for every such triple with public set $X$ some listed public set $Y$ satisfies
+\[
+ g_j(Y)\le(1+\epsilon)g_j(X)\quad(j=1,\ldots,k).
+\]
+All zero gap coordinates are preserved exactly. Time is polynomial in binary input size, bounded label parameters, $1/\epsilon$, and log inverse failure probability.
+\end{theorem}
+
+We use the ordinary weighted projected-intersection algorithm and its terminal-state certificate from Matoya~\cite{matoya}, not a new ordinary optimizer. This source establishes a deterministic strongly polynomial arithmetic bound, including private witnesses, following the weighted questions in Koana--Wahlstr\"om~\cite{kw}. The latter's small-weight randomized algorithms are also antecedents. The present contribution is the above-optimum gap normalization with arbitrary binary weights, preserving principal-test cancellation, followed by gap approximation. It generalizes the preceding gap algorithms for matching, common bases and linear matroid parity~\cite{parity,matroid}. We do not assert analogous algorithms for arbitrary nonrepresented delta-matroids or deterministic exact binary-weight labeled optimization.
+
+\section{Prior pair reduction and terminal certificate}
+We recall the precise source data needed. In Matoya~\cite[Section 2.2, pp. 4--5]{matoya}, put
+\[
+ P_+=\{e:w_e>0\},\qquad Y=X\triangle P_+,
+ \quad R_i=Z_i\triangle(T_i\cap X_i),\quad
+ U_i=(T_i\cap E)\triangle P_+ .
+\]
+For each index in $U_i$ make its original vertex mandatory and add a private leaf as its choice vertex; other public original indices are their own choice vertices. A nonsingular principal test containing the chosen leaf and its mandatory neighbor reduces to a test with both removed. Pair the two public choices of each $e$, at cost $|w_e|$ per endpoint. Pair private choices with their own dummy vertices at zero cost, assigning all dummy-dummy upper triangular entries one and adding one mandatory dummy if needed for even total parity. The resulting single alternating matrix $M$ has mandatory set $S_0$ and real vertices $V$ partitioned into pairs $\Pi$. The source's leaf identity and nonsingularity of each even principal submatrix of the dummy block yield a bijection between feasible triples and pair sets $G$ (unions of real pairs) with $\det M[S_0\cup G]\ne0$. Public membership in $G$ is $Y$, private pair choices give $R_i$. As there are two charged endpoints per selected public pair,
+\begin{equation}\label{eq:twocost}
+ c(G)=\sum_{v\in G}c_v
+     =2\sum_{e\in Y}|w_e|=2(w(P_+)-w(X)).
+\end{equation}
+If $F$ minimizes this cost, then pair gap $c(G)-c(F)=2g(X)$. No private choices enter the objective.
+
+Retain the final ordinary state of Matoya's Algorithm 1 (p. 8): line 2 goes to line 5 once the remaining mandatory set $S$ is empty; line 5 decodes $F$. Keeping the state before decoding takes polynomial extra space. The source's Section 3.2 equations (3.2)--(3.4), with $S=\varnothing$, provide an alternating matrix $C$ on $V\sqcup T$, where $T$ consists of auxiliary bud/tip pairs, and an optimal real pair set $F$. For every $Z\subseteq V$,
+\begin{equation}\label{eq:principal}
+ \det C[T\cup Z]\ne0
+ \iff \det M[S_0\cup (F\triangle Z)]\ne0.
+\end{equation}
+The equivalence includes singular tests. There is a laminar family of blossoms $H$; each consists of whole real pairs, its own tip and both auxiliary vertices of every strict descendant. Thus for $Z$ a union of real pairs, $H\cap(T\cup Z)$ has odd size. The source's normality conditions imply $C[T]$ nonsingular.
+
+Vertex potentials $a_v$ and blossom prices $q_H\ge0$ obey the following identities. For a real pair $\{u,v\}\in\Pi$, $a_u+a_v$ is $2c_u$ if the pair is outside $F$ and $-2c_u$ otherwise. The sum at each auxiliary bud/tip pair is its blossom price $q_H$. Every support edge $e=uv$ of $C$ has nonnegative slack
+\[
+ s_e=a_u+a_v-\sum_{H:e\in\delta(H)}q_H.
+\]
+For any support perfect matching $N$ on $T\cup Z$, with $Z$ a union of real pairs, let $k_H(N)$ be the number of edges crossing $H$. This number is odd and at least one. The source's equation (3.5) and Proposition 3.2 give the exact identity
+\begin{equation}\label{eq:gap}
+ c(F\triangle Z)-c(F)=
+ \sum_{e\in N}s_e+\sum_H q_H(k_H(N)-1).
+\end{equation}
+For clarity, sum the edge slacks: the vertex sum on $T$ equals $\sum_H q_H$, while that on $Z$ equals $c(F\triangle Z)-c(F)$ by the real-pair equalities. Rearranging yields \eqref{eq:gap}. It holds even if the principal matrix $C[T\cup Z]$ is singular but has support matchings. Every term on its right is nonnegative. This is the crucial property, stronger than just knowing an ordinary optimum.
+
+The source theorem bounds the number of arithmetic operations polynomially and specifies that the ordered weight operations are additions, subtractions, halvings and comparisons. With original integer weights these give dyadic rational potentials and prices of polynomial bit length: in polynomially many such operations the numerator bit length and denominator-power exponent each grow by at most a polynomial amount. Representation arithmetic over the effective finite field is polynomial bit time per operation. We rely on the source's ordinary-state theorem rather than proving it again; rational representation fields are handled below by finite-field reduction.
+
+\section{A principal-test Pfaffian and exact gap buckets}
+On $V\sqcup T$, add to $C$ an alternating matrix $D(\boldsymbol X)$ which is zero except on mate edges of real pairs $\pi\in\Pi$, where it has independent variable $X_\pi$ (upper entry, with opposite lower entry). If a constant entry of $C$ already occupies a mate edge, keep its sum with the new variable, treating these as distinct term choices in the same entry. For a subset $Q\subseteq\Pi$ of selected variable edges, the remaining indices are $T\cup Z$, where $Z$ is the union of the pairs not in $Q$. Expanding the Pfaffian, the coefficient of $\prod_{\pi\in Q}X_\pi$ in $\operatorname{Pf}(C+D)$ is
+\[
+ \pm\operatorname{Pf} C[T\cup Z].
+\]
+This follows by removing the forced disjoint variable edges and retaining the remaining Pfaffian expansion. The coefficient is nonzero exactly when $F\triangle Z$ is feasible, by \eqref{eq:principal} and $\det=\operatorname{Pf}^2$ for alternating matrices in any characteristic. Distinct variable sets give distinct monomials. Invalid principal sets may have many constant support matching terms that cancel; this must be respected.
+
+For desired public gap $\le K$ set $K_p=2K$ by \eqref{eq:twocost}. Let $b=(|V|+|T|)(1+\#\{H\})$ bound the total number of atom occurrences, with multiplicity, in \eqref{eq:gap}, and $L=b+1$. Clip every nonnegative atom at $K_p+1$ and floor after multiplying by $L$:
+\[
+ S_e=\lfloor L\min(s_e,K_p+1)\rfloor,\qquad
+ Q_H=\lfloor L\min(q_H,K_p+1)\rfloor .
+\]
+For each constant $C$ edge assign compressed cost $c'_e=S_e+\sum_{H:e\in\delta(H)}Q_H$; each variable mate-edge contribution has cost zero. Set baseline $C_0=\sum_H Q_H$. For every expansion term with constant support matching $N$ on $T\cup Z$ its compressed cost minus baseline is
+\[
+ D=\sum_{e\in N}S_e+\sum_H Q_H(k_H(N)-1)\ge0.
+\]
+All compressed edge costs are bounded by $L(K_p+1)(1+\#\{H\})$. Let $d_p=c(F\triangle Z)-c(F)$ be its true pair gap. If $d_p\le K_p$, no clipped atom occurs with positive multiplicity, and $0\le Ld_p-D\le b<L$. Thus $\lceil D/L\rceil=d_p$. If $d_p>K_p$, either a clipped atom occurs and $D\ge L(K_p+1)$, or the same rounding estimate gives $D>LK_p$ by integrality. In short,
+\begin{equation}\label{eq:window}
+ d_p\le K_p\iff D\le LK_p,\qquad
+ d_p=\lceil D/L\rceil \quad\text{in the window}.
+\end{equation}
+
+Make a weighted alternating matrix by multiplying every constant $C$ entry on edge $e$ by $t^{c'_e}$ and leaving variable mate entries as independent $X_\pi$ (signed below the diagonal). Where the two entries coincide use their sum, not a replacement. Let $P(t,\boldsymbol X)$ be its Pfaffian. For the desired integer pair gap $d\in[0,K_p]$, compute
+\begin{equation}\label{eq:bucket}
+ \sum_{\substack{0\le D\le LK_p\\\lceil D/L\rceil=d}}
+       [t^{C_0+D}]P(t,\boldsymbol X).
+\end{equation}
+This sum reunites exactly all original support matching terms of pair gap $d$, by \eqref{eq:window}. For a fixed variable set $Q$, its original gap $c(F\triangle Z)-c(F)$ is the same for every constant support matching on $T\cup Z$. Thus every term that was required to cancel remains in the same decoded bucket. For $Q$ of correct gap, the resulting coefficient is precisely $\pm\operatorname{Pf} C[T\cup Z]$, and all other monomials are absent. This proves that the bucket is nonzero exactly when a feasible pair set of that gap exists. Public gap $g$ is the bucket $d=2g$.
+
+\paragraph{Illustration.}
+Take four real vertices in pairs $12,34$, $T=F=\varnothing$, all endpoint costs one, and $C_{12}=C_{34}=C_{13}=C_{24}=1$ as the only nonzero upper entries. Then $\operatorname{Pf} C=1-1=0$. Choose potentials $a_1=1+1/7,a_2=1-1/7,a_3=1+1/11,a_4=1-1/11$, with no blossoms. Each slack is nonnegative. For compression scale $L=3$ (the tighter two-edge multiplicity bound suffices here), the original terms $12,34$ and $13,24$ have rounded gaps $12$ and $11$ respectively, opposite signs, both decoding to original pair gap four. Individually testing compressed coefficients would falsely accept that pair set. The decoded bucket cancels exactly. The unweighted polynomial is $\operatorname{Pf}(C+D)=X_{12}+X_{34}+X_{12}X_{34}$, despite the two constant-plus-variable mate entries.
+
+\section{Public labels and the randomized search oracle}
+For a public pair $e$, let $f_e$ indicate membership in $F$, $p_e$ membership in $P_+$, and $q_e$ selection of its variable edge in $Q$. Since $G=F\triangle Z$ and $Y=X\triangle P_+$, public membership satisfies
+\[
+ 1_{e\in X}=q_e\mathbin{\mathrm{xor}}(1\mathbin{\mathrm{xor}}f_e\mathbin{\mathrm{xor}}p_e).
+\]
+Hence each public additive label is a known constant plus a signed sum of its original coefficients over selected public variable edges. Private variable edges contribute zero. To encode exact bounded labels replace each corresponding variable contribution $X_\pi$ by $X_\pi\prod_j u_j^{\pm l_{j,e}}$. Negative exponents cause no obstacle: multiply the entire Pfaffian polynomial by fixed powers of the label variables bounding all negative exponents, and interpolate at nonzero points, then decode the constant shifts. For residues reduce signed contributions modulo the modulus and account for the fixed constant. Labels use only variable edges, not constant support edges. All terms with the same $Q$ have identical label exponents, so cancellation preservation in \eqref{eq:bucket} is unchanged.
+
+Sample random values of the independent mate-edge variables only. Over the representation field or a sufficiently large extension, evaluate the Pfaffian and interpolate the polynomial in $t$ and the fixed number of label variables. The degree in $t$ is bounded polynomially in input size and $K+1$, and the label degrees by the bounded label totals. For Laurent shifts evaluate at distinct nonzero field points. Alternating-matrix Pfaffian elimination by $2\times2$ pivots is valid in characteristic two. Select an extension of polynomially bounded order if the field is too small by taking the smallest degree reaching the necessary order; finding an irreducible polynomial by enumeration and irreducibility checks is polynomial in this numerical bound. For each gap and label tuple, sum the entire decoded bucket in the field. Distinct feasible pair sets give distinct variable monomials; an identically zero coefficient can never give a false positive, and a nonzero coefficient is missed with probability at most $|\Pi|$ divided by the sample size. Polynomially many coefficients and calls are handled by a polynomial-size field and logarithmic amplification.
+
+To obtain a witness, restrict mate variables successively using fresh amplified evaluations of the decoded-bucket oracle. Test zeroing a variable (forbidding it in $Q$); delete it if feasibility of the chosen gap and labels remains. On the event that all tests are correct, every remaining variable is required by every surviving feasible set, since any such monomial missing a kept variable would have survived its earlier deletion test. Thus the final remaining variable set is an actual feasible $Q$. Recover $Z$, $G=F\triangle Z$, and decode $X,Z_1,Z_2$ via the source bijection. Verify original principal tests, gap and labels; a failed check is a failed run rather than a feasible solution. This argument uses fresh oracles after restriction, not arbitrary fixed evaluations in which cancellations could change. Complexity and failure bound are polynomial as claimed.
+
+For rational representation matrices, clear denominators to integer alternating matrices without changing principal nonsingularity. Hadamard's inequality gives a polynomial bit bound $J$ on every nonzero principal determinant of either input matrix. Each nonzero integer determinant is divisible by at most $J$ distinct primes. Enumerate the first $4J+1$ primes (polynomial numerical bound on the prime index), and reduce both matrices modulo each. Every modular feasible triple is a true rational feasible triple, and for any two fixed rational feasible triples some prime preserves all four of their required nonzero determinants. Compute ordinary modular optima, retaining the primes attaining their greatest value, which equals the rational optimum because an optimal triple survives somewhere. If any desired rational target triple exists, at least one retained prime preserves both it and a true rational optimum. Run the above-gap oracle at those primes and verify over the rationals. Failure to find any feasible modular instance implies true infeasibility. This polynomial-size reduction avoids assuming polynomial bit growth of the ordinary algorithm's intermediate rational representation matrices. The cost arithmetic remains exact. Theorem~\ref{t:exact} follows.
+
+\section{Gap approximation and simultaneous objectives}
+For completeness we state the general lifting argument from~\cite{parity}. It needs only the exact above-gap oracle on arbitrary binary costs and bounded labels, not a special form of the ordinary optimizer. To minimize rather than maximize, negate the public weights. Write $d(X)=w(X)-\mu$ in minimization notation. Every $X$ has size at most $q=|E|$, and the extra-label optimum gap is $d_*$. Solve the zero-gap case exactly. For positive integer $d_*$ try powers $H=1,2,4,\ldots$ up to $2q\max(1,\max |w_e|)$ or greater. With $0<\epsilon\le1$ put $a=\epsilon H/[4(q+1)]$, round the ORIGINAL public weights to $\tilde w_e=\lfloor w_e/a\rfloor$, and compute their ordinary optimum $\tilde\mu$. Both $w(X)-a\tilde w(X)$ and $\mu-a\tilde\mu$ lie between zero and $qa$ (for the latter compare the two ordinary optimizers). Thus
+\[
+ |d(X)-a\tilde d(X)|\le qa .
+\]
+Use the exact oracle on the rounded binary weights to minimize the label-feasible rounded gap up to $K'=\lceil H/a\rceil+q$. The new weights may still be numerically huge; only $K'$ matters, and we use a fresh ordinary-state certificate for them. If $d_*\le H$ there is such a base, so the first accepted guess has $H\le2d_*$. Any accepted witness has $d\le aK'+qa\le(1+\epsilon/2)H$. This suffices when $H\le d_*$; otherwise rounded minimization compared to a true constrained optimum gives $d\le d_*+2qa\le(1+\epsilon)d_*$. The number of guesses is polynomial in binary input length and $K'$ is polynomial in $q/\epsilon$. Clearing rational denominators first preserves gap ratios. This is an original-weight scaling argument; coarse rounding of auxiliary terms without exact gap buckets is not justified.
+
+For fixed multiple integer objectives in minimization notation, ordinary minima $\mu_j$ and thresholds $K_j$, let $T'=\sum_jK_j$, $w_+=\sum_j w_j$, and $\Delta=\min_X w_+(X)-\sum_j\mu_j\ge0$. If $\Delta>T'$ simultaneous feasibility fails. Otherwise impose one gap window $T'-\Delta$ above the ordinary minimum of the sum objective. Every individual gap in this window is nonnegative and at most $T'$. Attach bounded residue labels $w_j(e)\bmod(T'+1)$; their total residues minus $\mu_j$ decode each individual gap uniquely in $[0,T']$. Scan the prescribed individual conditions. The modulus one when $T'=0$ is trivial. Thus one scalar above-gap oracle plus fixed bounded residue labels solves simultaneous bounded-gap constraints, without needing a single ordinary state tight for all individual objectives.
+
+For approximate Pareto sets, clear rational denominators separately. For each objective enumerate zero and powers $(1+\epsilon/4)^h$ starting at one up to an elementary upper gap bound. For a tuple $H_j$, retain original weights and $K_j=0$ for zero guesses. For positive guesses put $a_j=\epsilon H_j/[8(q+1)]$, round original weights down in units $a_j$, and set $K_j=\lceil H_j/a_j\rceil+q$. Solve simultaneous bounded-gap feasibility on these integer objectives and output one actual triple for each successful tuple. All positive thresholds and residue sizes are polynomial in input and $1/\epsilon$; the guess grid has polynomial size in fixed dimension. For any original feasible labeled $X$, choose zero guesses at its zero gaps and otherwise the least power at least its gap. The triple satisfies the corresponding rounded tests, so on simultaneous oracle success this tuple returns some triple with public set $Y$. Zero coordinates are exact; at any positive coordinate,
+\[
+ g_j(Y)\le a_jK_j+qa_j
+    \le(1+\epsilon/4)H_j
+    \le(1+\epsilon/4)^2g_j(X)\le(1+\epsilon)g_j(X).
+\]
+The probability guarantee is over the polynomial number of tuple calls, not an exponential collection of feasible triples. Private witnesses are included for every listed public set. This completes Theorem~\ref{t:approx}.
+
+\section*{Conclusion and attribution}
+Projected linear delta-matroid intersection contains the perfect parity special case (one matrix enforcing prescribed pairs), and linear matroid independence via the usual alternating block matrix projection, as noted by Matoya~\cite{matoya}. We obtain the gap guarantees at that generality, using the prior ordinary algorithm's actual terminal certificate. The mathematical novelty is the exact Pfaffian gap-bucket step and its application to arbitrary signed binary-weight gaps with bounded labels, not the ordinary projected optimizer, the classical matrix representations, or ordinary objective approximation. All conclusions are for explicit linear representations under the stated source dependency.
+
+\begin{thebibliography}{99}
+\bibitem{matoya} KazukiMatoya, Weighted linear delta-matroid intersection in Lean, Hexagon \href{https://hexagonmath.org/pdf/2612.04675v1}{2612.04675v1}, 20 December 2026, Theorem 1.1, Sections 2.2--3.3, Algorithm 1.
+\bibitem{kw} T. Koana and M. Wahlstr\"om, Faster algorithms on linear delta-matroids, STACS 2025, LIPIcs 327, article 62; \href{https://arxiv.org/abs/2402.11596}{arXiv:2402.11596}.
+\bibitem{parity} B. Stone, Gap algorithms for weighted linear matroid parity: cancellation-preserving Pfaffian buckets and multiobjective lifting, manuscript, 2026.
+\bibitem{matroid} B. Stone, Uniform gap compression and approximate gap-Pareto sets for matroid intersection, manuscript, 2026.
+\bibitem{ik} S. Iwata and Y. Kobayashi, A weighted linear matroid parity algorithm, \emph{SIAM J. Comput.}, DOI 10.1137/17M1141709.
+\bibitem{py} C. H. Papadimitriou and M. Yannakakis, On the approximability of trade-offs and optimal access of web sources, FOCS 2000, 86--92.
+\end{thebibliography}
+\end{document}
