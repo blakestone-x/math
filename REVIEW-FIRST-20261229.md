@@ -4,6 +4,16 @@
 
 
 
+## Current highest-priority review (30 December, 00:51 CST)
+
+- [Yankovskiy §12.4: exact minimum derived length three for every nonsquarefree exponent](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/README.md). **Complete named question**, internal independent mathematical audit; general construction via a truncated polynomial semidirect product, exact norm and probability, combined with uniform metabelian gap. Size optimization and squarefree exponents are separate.
+- [Schoenberg radii for all ℓq balls](Geometry/CarandoGalicerPinasco-SchoenbergRadius-AllLqBalls-SharpMissingOrders-20261230/README.md) and [signed energy's exact Gamma constant](Geometry/CarandoGalicerPinasco-SignedPowerEnergy-ExactGammaAndCompactRigidity-20261230/README.md). Both questions on the 2015 workshop slide addressed at stated scope; past middle-range and positive equilibrium credited.
+- [Pinwheel critical horizon](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md). Explicit superexponential lower and improved double-exponential upper in the same integer-time model; 188 declarations and 376 matching axiom reports. Sharp growth open.
+- [Transcendental valuation-shift densities](Number-Theory/Korolev-ValuationShiftMultiplicity-TranscendentalDensities-AndPrimeProgressionLaws-20261230/README.md). All integer bases, prime AP distribution and rational-span theorem; independent exact replay of combinatorial core.
+- [Sharp sublinear elephant-walk threshold](Probability/HuXue-RecentMemoryElephantWalk-SharpSublinearFunctionalThreshold-20261230/README.md). Universal Brownian limit below p=3/4, matching counterexamples at and above, and all-reinforcement locally slow subclass.
+
+All publication-priority claims provisional. Internal audits and kernel checks are not external peer review.
+
 ## Latest review shortlist (30 December, 00:02 CST)
 
 Selected substantive results since the previous shortlist. All are internally audited, not externally peer reviewed. Priority is provisional.
@@ -301,6 +311,8 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Uniform word-equation probability gaps in metabelian groups](Algebra/Yankovskiy-MetabelianGroups-UniformWordGap-AndSyndeticFailure-20261230/README.md) — arbitrary fixed word equations with constants, syndetic failure in all abstract metabelian groups, finite-index bound, and exact derived-length minimum when v2(n)=2 or v3(n)=2. General higher derived lengths open.
 
 ## Recent dated release ledger
+
+- **30 December, 06:51 UTC:** [Yankovskiy §12.4 exact derived-length minimum](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/README.md), every nonsquarefree n, independent mathematical audit and norm-identity diagnostic; exact source minimum closed.
 
 - **30 December, 06:49 UTC:** [Fully integrated two-sided Lean pinwheel bounds](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md), 188 declarations / 376 matching axiom reports, both actual schedule bounds and periodic cover bridge. Sharp growth open.
 
