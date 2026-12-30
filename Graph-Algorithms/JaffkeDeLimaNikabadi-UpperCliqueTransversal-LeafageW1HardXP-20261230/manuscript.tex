@@ -1,0 +1,106 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\baselinestretch}{0.94}
+\title{Upper Clique Transversal Parameterized by Leafage: \\ Hardness and an Exact Algorithm}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the qualitative parameterized complexity of Upper Clique Transversal on chordal graphs with respect to leafage. It is W[1]-hard even on connected graphs supplied with a subdivided-star representation in which every vertex subtree has at most five leaves. The reduction uses paired prefix lengths to implement exact equality by a cardinality penalty. Conversely, an optimum can be found in $n^{O(\lambda+1)}$ time for leafage $\lambda$, using a private-witness decomposition into interval-cover problems. Thus the problem is in XP by leafage, but the analogous fixed-parameter tractability known for several other chordal-graph domination problems does not extend to Upper Clique Transversal unless FPT=W[1].
+\end{abstract}
+\section{Introduction}
+A clique transversal of a graph $G$ is a vertex set intersecting every maximal clique. It is minimal if no proper subset is also a clique transversal. Upper Clique Transversal (UCT) asks whether there is a minimal clique transversal with at least $K$ vertices, or, in its optimization form, for the maximum cardinality of one.
+
+Milani\v{c} and Uno \cite{mil} established hardness on chordal graphs and algorithms on several restricted graph classes. Recent work of Jaffke et al.\ \cite{jaf} establishes polynomial-time algorithms for interval and rooted directed path graphs, with questions about further structural parameterizations. Gollin et al.\ \cite{gol} establish W[1]-hardness by the requested cardinality $K$ on general graphs. In contrast, we consider the leafage of a chordal graph, the least number of leaves of a host tree admitting a subtree intersection representation. Vertex leafage is the minimum, over representations, of the maximum number of leaves of an individual vertex subtree. Our parameter is leafage, not the cardinality $K$ or the simultaneous interval number in \cite{jaf}.
+\begin{theorem}
+UCT is W[1]-hard parameterized by leafage, even on connected chordal graphs supplied with a subdivided-star intersection model of vertex leafage at most five.
+\end{theorem}
+\begin{theorem}
+An optimum upper clique transversal of a connected chordal graph with $n$ vertices and leafage $\lambda$ can be computed in time $n^{O(\lambda+1)}$.
+\end{theorem}
+
+\section{Hardness by leafage}
+Reduce from Multicolored Clique with $p\ge2$ color classes. Pad each class with isolated vertices so each has size $N+1\ge2$, and label its vertices bijectively by $0,\ldots,N$. No multicolored clique can use an isolated vertex. For every color class introduce a \emph{vertex group} containing a candidate for each of its vertices; for every unordered pair of classes introduce an \emph{edge group} containing a candidate for each edge between them, carrying its two endpoint labels. If any class or pair has no candidates, return a fixed no-instance. Put
+\[
+ g=p+\binom p2,\qquad b=p,
+\]
+where $g$ is the number of groups and $b$ the number of comparisons below. Let $C$ be the number of candidates. Set
+\[
+ M=C+2,\qquad L=bMN+C+5,\qquad
+ K=g(L-1)+bMN+g.
+\]
+Use a subdivided star with center $o$. For every group create a separate private arm of length $L$, with positive nodes $p_1,\ldots,p_L$. For each color $i$, create a pair of comparison arms of length $MN$ each (positive nodes numbered outward from $o$). This comparison involves the vertex group $i$ and all edge groups incident to color $i$, using their corresponding endpoint labels. Thus there are $b$ such comparisons.
+
+\paragraph{Tree models.}
+Every candidate subtree contains $o$ and the first private-arm node of its group. In every comparison involving its group, if its relevant label is $a$, it contains the first $Ma$ nodes on the plus arm and the first $M(N-a)$ on the minus arm. It contains no other nodes. Add a singleton subtree at $o$ and at each positive comparison-arm node. On each private arm add a fallback subtree $z$ covering exactly $p_1,\ldots,p_L$, and add a singleton subtree at each $p_j$ for $j\ge2$ (not at $p_1$).
+
+The intersection graph is chordal and connected. All candidates and the center singleton meet $o$. The fallback meets candidates of its group and every private suffix singleton meets the fallback. Each comparison includes the vertex group with all labels $0,\ldots,N$, so some candidate reaches the entire plus arm and some reaches the entire minus arm; every comparison singleton is adjacent to a candidate.
+
+The host tree has $g+2b$ leaves. A vertex candidate uses its private arm and two comparison prefixes. An edge candidate uses its private arm and four comparison prefixes (one comparison for each endpoint color). Each candidate subtree thus has at most five leaves, including the degenerate path case. All other vertex subtrees are points or paths. The supplied model satisfies both parameter bounds. The construction and explicit intersection graph have polynomial size.
+
+\paragraph{Maximal cliques.}
+For each host node $x$, its clique $Q_x$ consists of vertices whose subtrees contain $x$. By the Helly property of subtrees of a tree every clique is contained in some $Q_x$. Every node with a singleton vertex gives a distinct maximal clique because that vertex belongs to no other node clique. For the first private-arm node $p_1$, its clique is the group candidates together with $z$. A candidate from this nonempty group meets $z$ only at $p_1$, so this clique is also maximal and distinct. Hence hitting maximal cliques is exactly covering all host nodes with chosen subtrees. Minimality means that every chosen subtree has a private host node, covered by it alone.
+
+\paragraph{Counting a minimal cover.}
+Let $S$ be any minimal cover, and $A$ its selected candidate vertices, with $|A|\le C$. The center singleton contributes at most one vertex, and is absent if $A\ne\varnothing$.
+
+Every comparison singleton must be chosen exactly when its node is not covered by a chosen candidate: it is forced at an uncovered node and redundant at a covered node. If any candidates participating in comparison $i$ have been selected, let $\ell_i,u_i$ be the smallest and largest of their relevant labels. The two covered prefixes have lengths $Mu_i$ and $M(N-\ell_i)$. The total number of chosen comparison singletons on the paired arms is therefore
+\[
+ 2MN-Mu_i-M(N-\ell_i)=MN-M(u_i-\ell_i).
+\]
+If no participating candidate is chosen, a crude bound is $2MN$.
+
+On the private arm of an unrepresented group, the first node forces the fallback $z$; no suffix singleton can then be chosen minimally, so exactly one local vertex is chosen. On any private arm, at most $L-1$ local vertices are chosen: if $z$ is selected, all suffix singletons are redundant, and otherwise all $L-1$ suffix singletons must be selected. Candidates are not counted among these local vertices.
+
+If some group is missing from $A$, we obtain
+\begin{align*}
+ |S|&\le C+1+2bMN+g(L-1)-(L-2)\\
+ &=g(L-1)+bMN-2<K.
+\end{align*}
+Hence, for $|S|\ge K$, every group is represented, each comparison is nonempty, and the center singleton is absent. If any comparison has $u_i>\ell_i$, the penalty is at least $M$, giving
+\[
+ |S|\le C+g(L-1)+bMN-M<K.
+\]
+All comparison ranges must therefore vanish. Each vertex group has exactly one selected candidate, since its labels are distinct. Every edge group has its two endpoint labels fixed by its comparisons, and hence exactly one candidate (the original graph is simple). They form a multicolored clique.
+
+Conversely, given such a clique, select the corresponding $g$ candidates, no center singleton and no fallback. Select every private suffix singleton and every comparison singleton whose node is still uncovered. All nodes are covered. Each candidate has the first node of its group's private arm as private witness, and every selected singleton has its own node private. The cover is minimal, and comparison labels agree, so its cardinality is exactly $K$. This proves Theorem 1, including the stated parameter bound.
+
+\section{An exact leafage-XP algorithm}
+For a connected chordal graph, compute a clique tree $T$ with the least possible number of leaves using Habib and Stacho \cite{hab}, whose algorithm runs in polynomial time. Its nodes are precisely the maximal cliques, and the nodes containing each graph vertex form a subtree. A clique transversal is again a tree-node cover, minimal precisely when each chosen subtree has a private node. A single-node clique tree is trivial.
+
+Assume $T$ has at least two nodes. Let $X$ be the set of its leaves and nodes of degree at least three. Then $|X|\le2\lambda-2$, and suppressing degree-two nodes produces a skeleton tree with $|X|-1$ edges. The \emph{open segment} of each skeleton edge consists of the degree-two nodes strictly between its endpoints, possibly empty. These segments partition $V(T)\setminus X$.
+
+\paragraph{Global and local choices.}
+Call a chosen subtree global if it meets $X$, and local otherwise. A local subtree is wholly contained in one open segment. In a minimal cover every chosen global subtree has a private node. At most $|X|$ of them can have a designated witness in $X$. A global subtree's intersection with an open segment, when nonempty, must be a prefix from one end, a suffix from the other end, or the whole segment, because it is connected and meets $X$. Among selected prefixes only one can have a private point there (they are nested), and the same holds for suffixes. A whole segment can be assigned either category. Thus at most two global subtrees can have designated witnesses within each segment. The total number of selected global subtrees is at most
+\[
+ |X|+2(|X|-1)\le6\lambda-8.
+\]
+Enumerate a set $A$ of at most this many distinct global subtrees and, for each, one of its private witness nodes. Check that each witness belongs to no other subtree in $A$ and that all nodes of $X$ are covered by $A$. Disallow every local subtree that intersects any designated witness.
+
+On each open segment list the nodes not covered by $A$ in their path order. The intersection of any remaining local subtree with this list is an interval of consecutive indices, possibly empty, even if the list has holes in the original segment. Discard empty intersections. The local selected intervals must cover this list and each must have a private position in it. These conditions are necessary and sufficient for the union of all segment covers with $A$ to be minimal: local witnesses lie outside the global cover, the segments are disjoint, and the designated global witnesses cannot be covered by allowed local choices.
+
+\paragraph{The interval subproblem.}
+We give the short point-cover algorithm used here because the compressed positions need not themselves be maximal cliques of a graph. The ordinary interval-graph UCT algorithm and the use of private maximal cliques are antecedents in \cite{jaf}. Consider points $1,\ldots,m$ and an explicit list of intervals with integer endpoints in this range. In a minimal cover no chosen interval can be contained in another. The chosen intervals can therefore be ordered with strictly increasing left and right endpoints $[l_i,r_i]$. Coverage is equivalent to
+\[
+ l_1=1,\quad r_h=m,\quad l_{i+1}\le r_i+1.
+\]
+Set $r_0=0$ and $l_{h+1}=m+1$. A chosen interval $i$ has a private point exactly when
+\[
+ \max\{l_i,r_{i-1}+1\}\le\min\{r_i,l_{i+1}-1\}.
+\]
+Indeed, for points in this interval the immediate predecessor covers all positions up to its right endpoint that any earlier interval covers, and the immediate successor analogously accounts for later coverage. Thus the displayed inequality says there is at least one integer point outside both of these regions.
+
+Use a dynamic program storing the last two intervals and maximizing the number of intervals chosen, with endpoint sentinels. Append an interval with strictly larger endpoints and no gap, checking the private-position inequality for the preceding last interval. Initialize with left endpoint one; finalize only at right endpoint $m$, checking the last private position with the final sentinel. This is polynomial (cubic in the number of intervals), returns an exact maximum and witness, and also detects impossibility. For $m=0$ the empty cover is optimal.
+
+For each enumeration of global choices and witnesses, solve all segment subproblems and sum their optima with $|A|$. Every actual minimal cover is represented by some enumeration and its local covers are feasible there, and every successful enumeration constructs an actual minimal clique transversal by the witness argument. Hence the maximum output is exact. There are $n^{O(\lambda)}$ enumerations because a clique tree has at most $n$ nodes, and the remaining work is polynomial. This establishes Theorem 2.
+
+\begin{thebibliography}{9}
+\bibitem{mil} M. Milani\v{c} and Y. Uno, The Upper Clique Transversal Problem: Hardness and Algorithms. \href{https://arxiv.org/abs/2309.14103}{arXiv:2309.14103v4} (2026).
+\bibitem{jaf} L. Jaffke, P. de Lima and M. Nikabadi, Upper Clique Transversal on Interval Graphs and Beyond. MFCS 2026, LIPIcs 386, 99:1--99:15. \href{https://doi.org/10.4230/LIPIcs.MFCS.2026.99}{DOI}.
+\bibitem{gol} J. P. Gollin, T. Hanaka, E. K\"ohler, M. Milani\v{c} and Y. Uno, W[1]-Hardness of Upper Clique Transversal. \href{https://arxiv.org/abs/2610.04917}{arXiv:2610.04917v2} (2026).
+\bibitem{hab} M. Habib and J. Stacho, Polynomial-Time Algorithm for the Leafage of Chordal Graphs. ESA 2009, LNCS 5757, 290--300. \href{https://www.cs.toronto.edu/~stacho/public/leafage-esa1.pdf}{Author version}.
+\end{thebibliography}
+\end{document}
