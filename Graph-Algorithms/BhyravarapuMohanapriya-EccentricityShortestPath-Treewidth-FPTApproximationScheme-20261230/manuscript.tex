@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ecc}{\operatorname{ecc}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\poly}{\operatorname{poly}}
+\title{An FPT Approximation Scheme for Eccentricity Shortest Path Parameterized by Treewidth}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic $(1+\varepsilon)$-approximation for minimum eccentricity shortest path in time $2^{O((w+1)\log((w+1)/\varepsilon+1))}\poly(N)$, where $w$ is treewidth and $N$ is input encoding length. The output remains an exact geodesic. This answers the treewidth-approximation direction raised by Bhyravarapu and Mohanapriya (IPEC 2026). The algorithm combines exact geodesic degree constraints with two-sided nearest-path summaries on a logarithmic-depth tree decomposition. Upward rounding accumulates only along decomposition paths, and a local bipartite matching removes the need to enumerate all owned edges. The result holds for binary rational positive edge lengths.
+\end{abstract}
+\section{Problem and theorem}
+Let $G=(V,E)$ be a finite connected simple undirected graph, endowed with positive rational edge lengths. Distances $d$ are shortest-path distances in $G$. A geodesic is a path that is shortest between its own endpoints, allowing a path consisting of one vertex. Its eccentricity is
+\[
+\ecc(P)=\max_{x\in V}\min_{v\in V(P)}d(x,v).
+\]
+The goal is to minimize this quantity over geodesics. In the unweighted problem this is Eccentricity Shortest Path (ESP). Bhyravarapu et al.~\cite{b23} gave an FPT approximation scheme parameterized by feedback vertex number. Bhyravarapu and Mohanapriya~\cite{bm26} established hardness for treewidth and asked in their conclusion about FPT approximation under treewidth. Babu et al.~\cite{landscape} subsequently proved the stronger $\mathsf{W}[3]$-hardness for exact treewidth-parameterized ESP, and obtained XP algorithms including for fixed treewidth. Our approximation algorithm retains the exact shortest-path condition.
+
+\begin{theorem}
+For every rational $0<\varepsilon\le1$ there is a deterministic algorithm returning a geodesic of eccentricity at most $(1+\varepsilon)$ times optimum, in time
+\[
+2^{O((w+1)\log(1+(w+1)/\varepsilon))}\poly(N),
+\]
+where $w=\tw(G)$ and $N$ is the binary input encoding length. The bound includes computing a decomposition. The algorithm also applies to the problem with prescribed endpoints.
+\end{theorem}
+
+The rounding of numerical summaries on balanced decompositions is an established approach to parameterized approximation (see Lampis~\cite{lampis}). The two-sided exact distance descriptions of Babu et al.~\cite{landscape}, in particular for deletion distance to chordal graphs, are another antecedent. Here we combine such profiles with exact geodesic selection and control additive rounding error in both directions.
+\section{Exact path selection and metric separators}
+Fix endpoints $s,t$. If $s=t$, test the singleton directly. Otherwise, form the directed graph $D$ with arc $u\to v$ for each original edge of length $l$ satisfying
+\[
+d(s,u)+l=d(s,v),\qquad d(s,u)+l+d(v,t)=d(s,t).
+\]
+All arcs strictly increase the distance from $s$, so $D$ is acyclic. Its directed $s$--$t$ paths are precisely the geodesics from $s$ to $t$. The exact degree conditions for a selection of vertices and arcs are:
+\begin{enumerate}
+\item $s,t$ selected, with respective indegree/outdegree $(0,1),(1,0)$;
+\item every other selected vertex has $(1,1)$;
+\item every unselected vertex has $(0,0)$.
+\end{enumerate}
+These conditions suffice: following successors from $s$ must end at $t$ since there is no cycle. Any remaining selected vertex would have to enter this path (violating an indegree condition) or lie in a directed cycle. Thus the selection is exactly one directed geodesic.
+
+Compute a width-$O(w)$ decomposition using the 2-approximation of Korhonen~\cite{korhonen}, trying increasing width guesses if needed. Balance it using Bodlaender--Hagerup~\cite{bh} into a rooted binary tree decomposition of width $O(w)$ and depth $H=O(\log(n+1))$. The balancing method gives width at most $3k+2$ from an input decomposition of width $k$. Its tree contraction and bag unions provide a deterministic polynomial-time sequential implementation. We use $X_a$ for the bag at node $a$ and $Y_c=X_a\cap X_c$ for a child $c$ of $a$. For each vertex choose its highest bag as owner; similarly each edge has a unique highest bag containing both endpoints, since the intersection of the two occurrence subtrees is connected. Let $V_a,E_a$ be the respective vertex and edge owner sets. They partition the vertices and edges, and $V_a\subseteq X_a$, with both ends of every edge in $E_a$ in $X_a$.
+
+\begin{lemma}[Global metric separation]\label{lem:separator}
+For $x\in X_a$ and $y$ owned in the subtree rooted at child $c$, or for $x\in X_c$ and $y$ owned outside that subtree,
+\[
+d(x,y)=\min_{z\in Y_c}\bigl(d(x,z)+d(z,y)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Any vertex occurring on both sides of the decomposition-tree edge $ac$ lies in $Y_c$. The two sides of this separator, minus $Y_c$, have no edge between them: an edge must occur in a common bag. A vertex owned inside the child subtree has all its occurrences there. A vertex owned outside but occurring inside must belong to $Y_c$. Thus a shortest route between the specified $x,y$ crosses $Y_c$ (or has an endpoint there). Splitting at a crossing yields the upper bound for the displayed minimum, and the triangle inequality yields the reverse bound. An empty minimum is interpreted as infinity.
+\end{proof}
+
+For an arbitrary globally selected set $P$, let $L_a=P\cap V_a$ and $P_a$ be the selected vertices owned in the subtree at $a$. The set of selected vertices is partitioned into the local set $L_a$, its child-subtree sets, and its exterior. All distances below remain in the original graph; we never replace them with distances in a partial graph.
+\section{Rounded internal and external summaries}
+Fix a radius threshold $q>0$. Set
+\[
+\gamma=\frac{\varepsilon q}{2H+3},\qquad T=(1+\varepsilon)q.
+\]
+For a nonnegative rational $r$, let $R(r)=\gamma\lceil r/\gamma\rceil$ if the rounded quantity is at most $T$, and let $R(r)=\infty$ otherwise; $R(\infty)=\infty$. All minima of empty sets are infinity. This is an upward monotone rounding with $O((H+1)/\varepsilon)$ possible resulting values. For $q=0$ use the domain $\{0,\infty\}$ and $R(0)=0$, $R(r)=\infty$ for $r>0$.
+
+For $x\in X_a$, define the internal summary by
+\begin{equation}
+I_a(x)=R\left(\min\left\{\min_{v\in L_a}d(x,v),\ 
+\min_{c\text{ child of }a}\min_{z\in Y_c}(d(x,z)+I_c(z))\right\}\right).
+\label{eq:inside}
+\end{equation}
+Set the exterior summary $O_{\rm root}$ to infinity identically. For child $c$ of $a$ and $x\in X_c$, define
+\begin{align}
+O_c(x)=R\bigg(\min_{z\in Y_c}\bigg[d(x,z)+\min\bigg\{ &O_a(z),\ \min_{v\in L_a}d(z,v), \notag\\
+&\min_{b\text{ child of }a,\ b\ne c}\min_{z'\in Y_b}\bigl(d(z,z')+I_b(z')\bigr)
+\bigg\}\bigg]\bigg).
+\label{eq:outside}
+\end{align}
+These expressions with rounding deleted give the exact distances to $P_a$ and $P\setminus P_a$, respectively, by Lemma~\ref{lem:separator}. For a fixed selected set, equations~\eqref{eq:inside}--\eqref{eq:outside} uniquely determine all summaries: evaluate internal ones bottom-up and exterior ones top-down, after fixing the root exterior.
+
+\begin{lemma}[Soundness and accumulated error]\label{lem:error}
+The summaries are never below the corresponding true distances. Furthermore, if $r=d(x,P_a)\le q$, then $I_a(x)\le r+(h_a+1)\gamma$, where $h_a$ is the height of the subtree at $a$. If $r=d(x,P\setminus P_a)\le q$, then $O_a(x)\le r+(H+\operatorname{depth}(a)+1)\gamma$. For $q=0$, the analogous statements hold with zero error whenever the true distance is zero.
+\end{lemma}
+\begin{proof}
+The upper-estimate property follows first bottom-up for $I$ and then top-down for $O$, because all exact metric distances are nonnegative and rounding is upward.
+
+For the error bound assume first $q>0$. Take a nearest selected vertex $y$ in the internal set for $x$. If it is local, one rounding adds less than $\gamma$. Otherwise $y$ lies in a child subtree and a separator vertex $z$ occurs on a shortest $x$--$y$ route. The exact subordinate distance $d(z,P_c)$ is at most $d(z,y)\le r$, and $d(x,z)+d(z,P_c)=r$ by minimality of $y$. Induction on height in~\eqref{eq:inside} bounds the rounded candidate by $r+(h_a+1)\gamma$. This is less than $T$ since $r\le q$ and $h_a\le H$, so clipping does not lose this candidate.
+
+For the exterior claim use induction on depth. The root exterior is empty. For child $c$, a shortest route to a nearest exterior selected vertex crosses $Y_c$ at some $z$. The selected vertex is owned either outside the parent subtree, locally at the parent, or in a sibling subtree. In the first case use the induction bound for $O_a(z)$; in the second use the exact local metric; in the third choose a crossing $z'$ of the sibling separator on a shortest route and use the internal bound for that sibling. The exact subordinate distances are in each case at most $r\le q$, and their sum with the preceding metric lengths is exactly $r$ by the separator identity. Thus the expression in~\eqref{eq:outside}, with only one rounding at output, adds at most $(H+\operatorname{depth}(c)+1)\gamma$. This is at most $(2H+1)\gamma$, and the rounded candidate is below $T$. No clipping interferes. At $q=0$ all terms along an exact zero-distance route are zero, so all applicable recurrences preserve them.
+\end{proof}
+
+Consequently, if an owned vertex $x\in V_a$ is within true distance $q$ of $P$, then
+\begin{equation}
+\min\{I_a(x),O_a(x)\}\le T. \label{eq:test}
+\end{equation}
+Conversely, this test implies that its true distance is at most $T$. Testing only the owned vertices checks all vertices exactly once.
+\section{Dynamic program and running time}
+A table state at node $a$ contains the selected bit for each $x\in X_a$, its partial indegree and outdegree from arcs owned in the subtree of $a$ (each in $\{0,1\}$), and the summaries $I_a,O_a$ on $X_a$. The exterior values are guessed and will be checked by the parent. The root must have its exterior identically infinite.
+
+For a proposed state and one state for each child, check agreement of selected bits on intersections. Force the bits of $s,t$ to one, and reject nonzero partial degrees at any unselected vertex. For a vertex in $X_c\setminus X_a$, all incident edge owners lie within the child subtree; check its final required degree pair there. For each $x\in X_a$, subtract its child partial degrees (zero from a child not containing $x$) from its parent partial degrees. A valid nonnegative residual degree pair in $\{0,1\}^2$ is precisely what the locally owned arcs must realize. Reject if an unselected vertex has a nonzero residual. To check realization, form a bipartite graph whose left side consists of vertices requiring one outgoing arc, and whose right side consists of vertices requiring one incoming arc. Join the corresponding copies precisely for usable directed arcs owned at $a$. A perfect matching of these two sides realizes exactly the residual degrees; conversely any local arc choice realizing the degrees is such a matching. Test this in polynomial time, including the empty matching.
+
+Finally, check~\eqref{eq:inside} for the parent,~\eqref{eq:outside} for every child (using the guessed parent exterior and sibling internal summaries), and~\eqref{eq:test} for each $x\in V_a$. At a leaf there are no child states; apply the same conditions with empty child minima. At the root check the final required degree pairs at every root-bag vertex as well. Store witnesses by backpointers and the local matching.
+
+These local tests are sufficient. Shared bit agreement yields a globally well-defined selected vertex set, and the disjoint edge ownership gives a globally well-defined chosen arc set. All vertices' final degree checks are performed at their highest occurrence, so the global degree conditions hold. The path is therefore a genuine geodesic. The internal and exterior recurrences enforced by every transition are the unique rounded profiles of this chosen set; the tests at owned vertices certify eccentricity at most $T$. Conversely an actual geodesic of eccentricity at most $q$ defines its bits, exact partial degrees, and the unique rounded profiles. Lemma~\ref{lem:error} ensures all owner tests hold. Every local choice passes the matching test, so such a path yields an accepted derivation.
+
+Writing $b=O(w+1)$ for the largest bag size, the number of states is at most
+\[
+8^b\left(O((H+1)/\varepsilon)\right)^{2b}.
+\]
+Enumerating triples of parent and child states costs $2^{O(b)}(O((H+1)/\varepsilon))^{O(b)}$ per node up to polynomial factors; the local matching and all remaining tests are polynomial. Since $H=O(\log(n+1))$ and $(\log x)^A\le (A/e)^Ax$ for $x\ge1,A\ge1$, this becomes the running time of Theorem 1. Distances are computed exactly and have polynomial bit length: positive rational edge weights admit shortest simple paths, using at most $n-1$ edges. Rounded values are stored as integer multiples of the rational $\gamma$, and their arithmetic likewise has polynomial bit complexity.
+
+For optimization, all geodesic eccentricities belong to the list of $O(n^2)$ pairwise distances, including zero. Enumerate both endpoints and every such radius threshold, running the gap algorithm. Return the recovered geodesic with smallest actual eccentricity. The enumeration includes the optimum endpoints and optimum radius, where completeness guarantees a returned geodesic of eccentricity at most $(1+\varepsilon)\mathrm{OPT}$. There is no reliance on monotonicity of the rounded tests as the threshold changes.
+\section{Prescribed multiple geodesics and count bounds}
+The same construction works for a given family of $k$ prescribed endpoint pairs: use one independent shortest-path DAG, selected bits, and local degree counts per pair, and use the union of all selected vertices for the distance summaries. A prescribed pair with coincident endpoints contributes its fixed singleton. The objective is now maximum distance to the union. With overlapping paths allowed, the local matchings are independent and the running time is
+\[
+2^{O(k(w+1)+(w+1)\log(1+(w+1)/\varepsilon))}\poly(N).
+\]
+Vertex-disjoint paths can also be enforced by a local bit check (including singleton paths). Edge-disjoint paths, if desired, can instead be handled by enumerating owned local arc choices jointly; this remains FPT in $k,w,1/\varepsilon$ without the sharper displayed dependence. For unspecified multiple endpoint pairs this method would enumerate $n^{2k}$ choices and does not establish an FPT scheme in the combined parameter.
+
+For a prescribed single pair and threshold, the tables can count accepted paths rather than just find one: use the number of local matchings as multiplicity, obtainable by elementary subset dynamic programming, and combine counts by sums and products. A given actual path determines all selected bits, local arc choices, partial degrees, and rounded profiles uniquely. Hence the count is between the number of geodesics of eccentricity at most $q$ and the number at most $(1+\varepsilon)q$. This is a threshold sandwich, not a multiplicative approximation to the number of paths.
+\begin{thebibliography}{9}
+\bibitem{bm26} S. Bhyravarapu and A. Mohanapriya. Eccentricity Shortest Path Is W[1]-Hard Parameterized by Distance to Spider Graphs. IPEC 2026, 16:1--16:16, \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.16}{doi:10.4230/LIPIcs.IPEC.2026.16}.
+\bibitem{b23} S. Bhyravarapu, S. Jana, L. Kanesh, S. Saurabh, and S. Verma. Parameterized algorithms for eccentricity shortest path problem. IWOCA 2023, pp. 74--86; \href{https://arxiv.org/abs/2304.03233}{arXiv:2304.03233}.
+\bibitem{landscape} A. Babu, A. Jacob, H. Kumar, and R. B. Sandeep. Eccentricity Shortest Path: the structural parameter landscape. \href{https://arxiv.org/abs/2610.20769v1}{arXiv:2610.20769v1}, 2026.
+\bibitem{lampis} M. Lampis. Parameterized Approximation Schemes Using Graph Widths. ICALP 2014, pp. 775--786; \href{https://arxiv.org/abs/1311.2466}{arXiv:1311.2466}.
+\bibitem{bh} H. L. Bodlaender and T. Hagerup. Parallel Algorithms with Optimal Speedup for Bounded Treewidth. SIAM J. Comput. 27 (1998); \href{https://doi.org/10.1137/S0097539795289859}{doi:10.1137/S0097539795289859}. See Lemma 2.2 of the \href{https://ics-archive.science.uu.nl/research/techreps/repo/CS-1995/1995-25.pdf}{1995 technical report}.
+\bibitem{korhonen} T. Korhonen. A Single-Exponential Time 2-Approximation Algorithm for Treewidth. FOCS 2021, pp. 184--192; SIAM J. Comput., \href{https://doi.org/10.1137/22M147551X}{doi:10.1137/22M147551X}.
+\end{thebibliography}
+\end{document}

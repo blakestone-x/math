@@ -1,0 +1,3 @@
+# Verification
+
+Two independent cold mathematical hard passes covered sparse conditional equivalence and finite-mean-degree partition constant, including relative high-degree removal, downward star/codegree truncations, uniform triangle mean bound, absolute partition correction and fine center, exact configuration enumeration, Poisson-Chernoff weighted saddle uniform integrability, parity local limit and simplicity factor. Source triangle mean and degree underdispersion are exact antecedents; Janson simplicity is classical. The historical finite-degree leading sparse theory (Annibale–Courtney; Akara-Pipattana–Evnin §5) and source were checked, with no matching order-one formula in the focused gate. This is an analytic proof, not a Lean formalization.
