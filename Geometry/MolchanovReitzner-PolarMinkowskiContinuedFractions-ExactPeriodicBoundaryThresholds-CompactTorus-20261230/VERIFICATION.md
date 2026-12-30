@@ -1,0 +1,5 @@
+# Verification
+
+Two independent mathematical audits reconstructed the periodic reduction and ray/line formula (frozen 8,810-byte proof), and the transverse-subspace/compact-torus extension (frozen 10,052-byte proof). Both passed. Checks included the parity bounds, summable errors, phase-shift compactness, signed recurrence gains, radial-limit attainment, singleton-face condition, center eigenspace projection, torus closure, effective multiplicative relations and the irrational complex-line example.
+
+Primary source: arXiv:2612.09650v2 (December 15), Theorem 5.3, Corollary 5.7, and examples 5.8, 6.7 and 6.8. The general criterion and source examples are previous work. Historical Molchanov continued-fraction theory and the algebraic orbit-closure mechanism of Ouaknine–Sousa Pinto–Worrell are credited. A focused historical search, the direct current WRS index, and both project-repository exact source searches found no matching periodic boundary-normal threshold or compact-torus/irrational-witness theorem. The claims are limited to the stated parity and normal-cone assumptions, not arbitrary periodic normal cones. No Lean formalization is claimed.

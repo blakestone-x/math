@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{\vspace{-1.4em}Corrected reductions for Min-Sum-Radii on graph metrics}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We identify three failures in the literal reductions used by Kumar, Müller, Ordyniak and Schmidt for Min-Sum-Radii: a zero sentinel in the weighted vertex-cover construction, and uncovered interior vertices in both subdivisions used for unweighted Allowed-Centers-MSR. We give corrected reductions establishing the three originally stated hardness results. These use balanced integer radius offsets, shared ports and pendant demand vertices. No conclusion about the unresolved unrestricted unweighted problem is asserted.
+\end{abstract}
+\section{Model and scope}
+In Min-Sum-Radii (MSR), the points are all vertices of a finite connected undirected graph, with shortest-path distance. The question is whether at most $K$ balls cover all vertices, with sum of radii at most $\Delta$. In Allowed-Centers-MSR, centers must belong to a specified set $A$. All edge weights in our weighted construction are positive integers; thus radii can always be rounded down to integers. Multiple balls with the same center can be replaced by their largest ball.
+
+Kumar, Müller, Ordyniak and Schmidt \cite{source} state weighted hardness parameterized by vertex cover plus $K$ (Theorem~2), and unweighted Allowed-Centers-MSR hardness parameterized by $K+\Delta$ and by $K+|A|+\mathrm{fvs}$ (Theorems~13--14 in the proceedings, 15--16 in the full version). We retain their Multicolored Clique and large-radius forcing strategy, but repair the encoding and subdivision steps. The following failures concern the reductions as written, not the truth of the hardness statements.
+\section{Three failures in the original constructions}
+\paragraph{First subdivision.}
+Take two colors $V_1=\{a,b\}$ and $V_2=\{c,d\}$, with all cross edges except $\{b,d\}$. This is a yes-instance of Multicolored Clique. In the weighted graph of Section~3.1 of \cite{source}, $x_i$ is joined to every vertex of its color by edges of weight $2^{i-1}$, each of three private vertices in $W^i$ is joined to all candidates of color $i$ by edges of weight $2^i$, and the one nonedge demand $w_e$ is joined to $a,c$ by weights $2,4$. Balls centered at $a,c$ of radii $2,4$ cover all original vertices. The proposed subdivision turns each weighted edge into a unit-edge path, retains the candidates as allowed centers, and keeps budget $6$ and cap $2$.
+
+In any such solution, a private vertex of group 1 requires a center in $V_1$ of radius at least $2$: its distance from $V_2$ is at least $8$. Likewise a private vertex of group 2 requires a center in $V_2$ of radius at least $4$: its distance from $V_1$ is at least $10$. Thus there must be one center per group with radii exactly $2,4$. But the interior vertex of the length-two path between the nonchosen candidate of group 1 and any vertex of $W^1$ has distance $3$ from the chosen candidate (both entrances to this path are at distance $2$). The other center cannot reach it either, since even reaching $w_e$ costs at least $4$. The resulting connected unweighted graph is a no-instance.
+\paragraph{Weighted zero sentinel.}
+In Section~3.2 of \cite{source}, group labels are $h=1,\ldots,n$. The two anchors of each group have bases $\omega_i^+=2^{2i}in$ and $\omega_i^-=2^{2i+1}in$. Private leaves are at distance equal to the anchor's base. An ordinary client $v_h^i$ is adjacent to its minus anchor by an edge of weight $\omega_i^-+n-h+1$; a forbidden-pair demand with label $h$ in group $i$ has the same minus-edge weight. The budget is $\Delta=\sum_i(\omega_i^++\omega_i^-)+pn$ for $p$ colors and $K=2p$.
+
+Choose all anchors as centers with radii
+\[
+                   r_i^+=\omega_i^+,\qquad r_i^-=\omega_i^-+n.
+\]
+All private leaves, ordinary clients, and forbidden-pair demands are covered, because $n-h+1\le n$ for every label. These radii use exactly the allowed budget. Thus the weighted reduction as written produces a yes-instance even for an input with no cross edges (two nonempty colors suffice). In particular the restriction $h_i\in[n]$ in its Claim~8 does not follow.
+\paragraph{Second subdivision.}
+Now take two colors of size $n=2$, with only the cross edge between their label-1 vertices. The original bases in the second construction are $8,16,64,128$, the total base sum is $216$, and the slack is $4$. Under the proposed subdivision, every anchor's private tip is at distance at least its base $\omega_j$ from itself and at least $\omega_l+2\omega_j$ from another anchor $l$. Suppose the largest index $j$ missing its own radius $\omega_j$ is covered there by another anchor. Its radius adds at least $2\omega_j$ to the compulsory bases for larger indices (either as extra above a larger anchor's base or separately). Since $2\omega_j>\sum_{l\le j}\omega_l+4$ for all four actual bases, this is impossible. Hence all four anchors must have their own base radii, and their total excess is at most $4$. Every indirect route through another anchor costs more than this excess. The ordinary clients force the two excesses of each group to sum to at least $2$, so they are exactly $(a_i,2-a_i)$ for some integer $a_i\in[0,2]$.
+
+For a nonedge demand $w$ with forbidden label $h$ in group $i$, that group's two paths through $w$ have lengths $\omega_i^++h+1,\omega_i^-+2-h+1$. Their length sum exceeds the sum of their two radii by $2$. Put $d_i=a_i-h$. The unique path vertex missed directly by the two anchor balls is at distance $|d_i|$ from $w$ (on the minus arm if $d_i>0$, the plus arm if $d_i<0$, and $w$ if $d_i=0$). If $d_i\ne0$, the longer-reaching ball reaches $w$ with slack $|d_i|-1$; if $d_i=0$, neither reaches $w$. A ball from the other group can enter the missing interior only via $w$, because reaching another anchor exceeds its radius. Thus, if both differences are nonzero, covering both gaps would require $|d_i|\le |d_j|-1$ and $|d_j|\le |d_i|-1$. If one difference is zero, it cannot help cover the other's missing interior; if both are zero then $w$ is uncovered. This yes-instance of Multicolored Clique therefore produces a no-instance under the second subdivision as well.
+\section{Shared tails: unweighted $K+\Delta$}
+\begin{theorem}
+Allowed-Centers-MSR on connected unweighted graphs is W[1]-hard parameterized by $K+\Delta$.
+\end{theorem}
+\begin{proof}
+Start from Multicolored Clique with $p\ge2$ nonempty colors $V_i$. Duplicate any singleton color's vertex into two identical cross-neighbourhood copies, so every color has at least two candidates. Make each $V_i$ a clique in the output graph. The allowed set consists exactly of these candidates, $K=p$, and
+\[
+                R_i=2^i,\qquad \Delta=\sum_{i=1}^p R_i.
+\]
+Add a private port adjacent to all candidates of color $i$, and append a private pendant path of length $R_i-1$ to this port.
+
+For each nonedge $\{u,v\}$ of different colors $i,j$, add a demand $w$, and two new ports $q_i,q_j$; $q_i$ is adjacent to all candidates in $V_i$ except $u$, and $q_j$ to all in $V_j$ except $v$. Connect $q_i$ to $w$ by a fresh path of length $R_i-1$, and $q_j$ similarly by length $R_j-1$. Also place a dummy such demand between every consecutive pair of colors, with no excluded candidate at either port, to make the graph connected. All paths have fresh interiors.
+
+Any candidate of color $i$ is at distance $R_i$ from its own private tip. A path between candidates of distinct colors $i,j$ must first leave color $i$ via a shared demand and last enter color $j$ via a shared demand, costing at least $R_i+R_j$. Hence a candidate in color $j\ne i$ needs radius at least $R_j+2R_i$ to cover color $i$'s private tip.
+
+Suppose $i$ is the largest color with no center in $V_i$ of radius at least $R_i$. Its private tip is covered by a center of color $j\ne i$ with radius at least $R_j+2R_i$. If $j>i$ this adds at least $2R_i$ above its compulsory larger-color base; otherwise its cost is separate. Thus the total is at least $\sum_{h>i} R_h+2R_i>\Delta$, a contradiction. With the center cap, there must be exactly one candidate per color, each of radius exactly $R_i$.
+
+The selected candidate of color $i$ reaches an incident nonedge demand precisely when adjacent to its associated port. A permitted candidate reaches the port in one edge and the demand in $R_i$ edges. A forbidden candidate reaches its port in two edges; attempting another route cannot save distance, since the first demand encountered on exiting its color costs at least $R_i$, and any different first demand requires further travel. A candidate from another, nonincident color cannot reach this demand within its own radius for the same reason. Thus each nonedge demand is covered if and only if at least one selected candidate differs from the forbidden label. Coverage forces a multicolored clique.
+
+Conversely, take a clique and these radii. Every private path is covered. Every demand port is within distance at most two of its candidate; along the corresponding tail, even a forbidden candidate covers all vertices except the shared demand tip, since the final path has length $R_i-1$ and the port is at distance two. Each demand tip is covered on at least one permitted side, and dummy tips are always covered. Hence all new interior vertices are covered as well. Size and parameter are bounded by a function of $p$ times a polynomial in the input size.
+\end{proof}
+\section{Balanced anchors: weighted vertex cover}
+\begin{theorem}
+MSR on connected positive-integer-weighted bipartite graphs is W[1]-hard parameterized by vertex cover plus $K$, and is NP-hard with binary-encoded weights.
+\end{theorem}
+\begin{proof}
+Equalize the nonempty color-class sizes $n$ by duplicating candidates with identical cross neighbourhoods. Use labels $h=0,\ldots,n-1$. For each of $p$ colors create two anchors $x_i^+,x_i^-$. There are $K=2p$ anchors; number them $j=1,\ldots,2p$ and set
+\[
+ \Omega_j=2^{j+2}(pn+1),\qquad
+ S=p(n-1),\qquad \Delta=\sum_j\Omega_j+S.
+\]
+In particular $2\Omega_j>\sum_{l\le j}\Omega_l+S$ and $\min_j\Omega_j>S$.
+
+For each anchor $x$ attach $K+1$ private leaves, all edges of weight $\Omega_x$. For each color $i$ and label $h$, add ordinary client $v_h^i$ joined to its two anchors by weights
+\[
+                  \Omega_++h,\qquad \Omega_-+n-h .
+\]
+For a forbidden pair of labels $h,l$ in colors $i,j$, add demand $w_e$ adjacent to the four relevant anchors, with lengths at group $i$
+\[
+                  \Omega_++h+1,\qquad \Omega_-+n-h ,
+\]
+and analogously for $j$. Add dummy demands linking consecutive colors, with all four lengths equal to the respective bases. The graph is connected and bipartite; the $2p$ anchors form a vertex cover. Weights have polynomial binary encoding length.
+
+Any path from a distinct vertex to anchor $j$ costs at least $\Omega_j$, and a path between distinct anchors costs at least the sum of their bases. Suppose $j$ is the largest index with no ball centered at anchor $j$ of radius at least $\Omega_j$. Some private leaf of that anchor is not a center, since there are $K+1$ leaves. To cover it from any other center requires at least $2\Omega_j$, or at least $\Omega_l+2\Omega_j$ if that center is another anchor $l$. If $l>j$, this adds $2\Omega_j$ above its compulsory base; otherwise the cost is separate from those larger anchors. The resulting total exceeds $\Delta$ by the displayed strict inequality. Hence every anchor must have its own base-radius ball, even though arbitrary vertices are permitted as centers. The cap forces all centers to be precisely the anchors. Their nonnegative integer excesses sum to at most $S$.
+
+An indirect route from an anchor to a client must pass through a different anchor, because the nonanchors are independent. Its length exceeds the radius by $\min_j\Omega_j>S$. Thus only the direct edges can cover clients. Let $a_i,b_i$ be the excesses at the two anchors of group $i$. Ordinary label $h$ is covered iff $h\le a_i$ or $h\ge n-b_i$; covering every label forces $a_i+b_i\ge n-1$. Summing forces equality for every group. In particular $a_i$ is a valid label, including zero. A nonedge demand at label $h$ is covered by group $i$ iff $a_i\ge h+1$ or $b_i\ge n-h$, equivalently $a_i\ne h$. Hence covering all forbidden-pair demands is equivalent to choosing a clique. Conversely, a clique supplies exactly these excesses, covering all ordinary, private, and dummy vertices at cost $\Delta$. This is a polynomial-time parameterized reduction, with $K+\mathrm{vc}\le4p$.
+\end{proof}
+\section{Pendant demands: unweighted feedback vertex number}
+\begin{theorem}
+Allowed-Centers-MSR on connected unweighted graphs is W[1]-hard parameterized by $K+|A|+\mathrm{fvs}$.
+\end{theorem}
+\begin{proof}
+Use the same anchors, bases, slack and budget as in the preceding proof, but let $A$ be exactly the anchors. Replace each private leaf by a pendant path of length $\Omega_x$ (one per anchor suffices), and each ordinary client's two weighted edges by internally disjoint unit-edge paths of the specified lengths. For each forbidden pair demand, instead of the two weighted lengths used above, give each involved group the two paths
+\[
+                 \Omega_++h,\qquad \Omega_-+(n-1-h).
+\]
+Append one pendant edge from the shared demand $w_e$ to a new tip $z_e$. Add dummy demands between consecutive groups with the same four paths at labels zero but no pendant tip. All interiors are fresh. On deleting the anchors, every remaining component is a tree (a client and its incident path interiors, or a private path). Thus $\mathrm{fvs}\le 2p$.
+
+Distances between anchors and to private tips satisfy the same bounds as before, so the largest missing-radius argument forces exactly the anchor centers and their base radii. Total excess is at most $S$. No indirect route through another anchor can reach a client or its pendant tip within radius. Ordinary clients again force $a_i+b_i=n-1$. The pendant tip $z_e$ is covered by group $i$ precisely if $a_i\ge h+1$ or $b_i\ge n-h$, i.e., $a_i\ne h$. Hence feasibility implies a multicolored clique.
+
+Conversely, for clique labels select the same anchor radii. Along the two paths through any ordinary client, the total length between its anchors is $\Omega_++\Omega_-+n$, whereas their two radii sum to one less. Integer-radius endpoint balls with radius sum at least path length minus one cover every vertex of a unit-edge path. Along the two paths of either group through a forbidden or dummy demand, the length sum is exactly the two radii's sum; hence all these path vertices are covered as well, even if a forbidden label agrees. The appended tip is covered if some involved group differs, as it must for a clique. All graph vertices, not just the original clients, are therefore covered. Output size is a function of $p$ times a polynomial in $n$, and $K+|A|+\mathrm{fvs}\le6p$.
+\end{proof}
+
+These repairs establish the original three hardness statements without assuming that endpoint coverage implies interior coverage. The unrestricted unweighted MSR decision problem and ordinary NP-hardness of the unweighted allowed-center variant remain outside these results.
+
+\begin{thebibliography}{9}
+\bibitem{source} P. Kumar, H. Müller, S. Ordyniak, M. Schmidt, \emph{On the Parameterized Complexity of Min-Sum-Radii}, SWAT 2026, LIPIcs 370, 26:1--26:18, DOI 10.4230/LIPIcs.SWAT.2026.26; full version arXiv:2605.22804v1 (21 May 2026), Sections 3.1, 3.2 and 4.2.
+\end{thebibliography}
+\end{document}

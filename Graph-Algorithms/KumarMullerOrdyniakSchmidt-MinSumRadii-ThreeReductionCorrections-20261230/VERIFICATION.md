@@ -1,0 +1,7 @@
+# Verification and source scope
+
+Two independent mathematical cold reconstructions passed the explicit counterexamples and all three repaired reductions. The actual primary source was checked in arXiv:2605.22804v1 (the current version as checked December 30, 2026) and SWAT2026.26; the weighted source construction is in full-version §3.2 (HTML lines 229–270), Claim 8 (lines 322–324) and its conclusion (356–359). The unweighted subdivision assertions occur in full-version §4.2 (lines 424–442), Theorems 15–16 (proceedings 13–14). The counterexamples use exactly those constructions. The corrected theorem statements retain the source attribution and large-radius/anchor methodology. They are not claimed as first hardness results.
+
+Direct own repository and live WRS registry (14,045 entries) exact source queries gave no matching repair. Current source version and historical targeted searches were checked. No unrestricted unweighted or unweighted classical NP-hardness claim, no ETH bound asserted.
+
+Run `python verify.py` for exact weighted shortest-path and unweighted BFS checks of the source counterexamples and repaired examples. The first source counterexample enumerates all allowed center choices and integral radii within budget; the second source subdivision checks all nine possibilities after the proven radius forcing. Repaired examples check actual balls including all subdivided interior vertices. These finite diagnostics supplement, not replace, the mathematical proof.
