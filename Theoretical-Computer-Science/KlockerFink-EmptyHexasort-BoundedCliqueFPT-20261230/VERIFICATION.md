@@ -1,0 +1,8 @@
+# Verification
+
+- Complete frozen note 16,255 bytes independently HARD-passed by root and prior lane. Both reconstructed local elimination-group support and replay, rare maximal separated packing and core-growth bound, abundant reservation conflicts, per-position integer batching in original sequence order, induced-star mass criterion, and constructive unknown-clique Ramsey lift. No proof depends on a guessed play or group assignment in the reduction algorithm.
+- Primary [Klocker–Fink FUN2026](https://drops.dagstuhl.de/storage/00lipics/lipics-vol366-fun2026/html/LIPIcs.FUN.2026.26/LIPIcs.FUN.2026.26.html) §4 explicitly leaves Empty with bounded threshold and colors open. Source Theorem 10 configuration DP, Observation 13 necessary mass and Lemma 14 dedicated-spider motivation are credited; Fitting FPT source Theorem 15 already known.
+- Provisional direct priority check against own repository before these Hexasort results, current public WRS catalogue (13,749 entries), exact source/topic and focused historical/recent search: no matching bounded-clique or induced-board result found. No absolute priority claim.
+- Run `python3 verify.py` (standard library). 6,894 induced-star prescription checks with exact stack simulation (6,465 positive by per-color mass test), and 560 repeated-template position-batching checks with 114,140 exact input placements under arbitrary fixed-seed interleavings. These test the local constructive components, not the entire general compression claim; proof is prose.
+- PDF compiled twice successfully with no unresolved references or layout warnings; all five pages visually inspected.
+- No formal Lean coverage, external peer review, or assertion of unrestricted graph tractability. Substantial AI assistance disclosed.

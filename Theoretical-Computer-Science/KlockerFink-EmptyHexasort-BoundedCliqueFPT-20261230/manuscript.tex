@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Empty Hexasort is Fixed-Parameter Tractable on\\Graphs of Bounded Clique Number\\\large Exact induced-board reduction by elimination templates}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Klocker and Fink (FUN 2026) ask whether Empty Hexasort becomes tractable when its threshold and number of colors are bounded. We prove fixed-parameter tractability in these two quantities on every class of bounded clique number, including all planar and bipartite graphs, without a degree bound. First, a graph of bounded degree admits an exact feasibility-preserving induced subboard of parameter-bounded size. Its construction uses local templates for the groups of input stacks consumed at a common elimination event, a bounded rare-type region, and simultaneous rerouting of arbitrarily many repeated templates by modular batching. Second, a constructive Ramsey argument either reduces to bounded degree or supplies an induced star that supports every feasible single-color mass pattern simultaneously. The unrestricted graph problem is not claimed.
+\end{abstract}
+
+\section{Setting}
+An instance $(G,S,t)$ of Empty Hexasort \cite{kf} has a finite simple graph $G$, initially empty, an ordered sequence $S$ of monochromatic stacks with positive integral heights, and positive integer threshold $t$. To place an item, choose an empty vertex $x$. All currently occupied neighbors of $x$ of the item's color merge onto $x$ and become empty. The resultant stack on $x$ disappears if its height reaches or exceeds $t$, and stays otherwise. Every input item must be placed in the given order, and the final board must be empty. Let $q$ be the number of colors appearing in $S$ and let $\omega$ be the clique number of $G$. Heights may be capped at $t$ without changing the game. The variant requiring only that every placement be legal, Fitting Hexasort, is already FPT in $q+t$ on arbitrary graphs by \cite[Theorem~15]{kf}.
+
+The authors explicitly leave the analogous Empty question open in their concluding section. Here we settle it on every bounded-clique-number graph class.
+
+\begin{theorem}\label{main}
+Empty Hexasort is fixed-parameter tractable in $t+q+\omega$, also for constructing a winning placement sequence. The clique number need not be given. In particular, on every fixed class of bounded clique number it is FPT in $t+q$ alone.
+
+More precisely, if $G$ has maximum degree $\Delta$, one can compute a vertex set $Y$ of size bounded by a computable function of $t,q,\Delta$, such that the original instance is feasible if and only if it is feasible on the induced board $G[Y]$. This computation does not depend on the order or heights of the input stacks (only the threshold and colors).
+\end{theorem}
+
+The induced-board reduction is a bound on the board size, not a polynomial kernel for the entire input sequence. The unrestricted case of parameterization by $t+q$ alone is not claimed. We can disregard trivial cases: an empty sequence always succeeds; an empty board cannot accept a nonempty sequence; at $t=1$ a nonempty board always succeeds. Assume below $q\ge1$, $t\ge2$, and $|V(G)|\ge1$.
+
+\section{An induced star with many leaves}
+A necessary condition for Empty Hexasort is that, for every color whose final input item has height less than $t$, the total height of that color's items strictly below $t$ is at least $t$. This is the original authors' Observation~13 \cite{kf}: tall items ($h=t$ after capping) disappear on arrival, so cannot contribute to the final smaller item.
+
+\begin{lemma}\label{star}
+If $G$ has an induced star with at least $2tq$ leaves, the stated per-color condition is sufficient as well as necessary. The resulting strategy is constructive.
+\end{lemma}
+\begin{proof}
+Use only this star. Reserve $2t$ leaves per color, disjoint between colors. All leaves are pairwise nonadjacent. Write $x$ for the center; every placement at $x$ in our strategy clears immediately, along with precisely the designated same-color leaves.
+
+For a color ending with a tall item, store small items on distinct reserved leaves until the next item's addition meets the threshold, then place that next item at $x$. Place any tall item at $x$, clearing all currently stored items of its color. A live prefix of a batch has total less than $t$ and contains fewer than $t$ items. The last tall item clears any remainder.
+
+For a color ending with a small item, disregard its tall items temporarily. Divide its subsequence of small items into consecutive minimal batches of total height at least $t$, greedily from the beginning. At least one complete batch exists by the necessary condition. If at the end there is an incomplete remainder, append it to the last complete batch. A minimal complete batch has at most $t$ items; the incomplete remainder has at most $t-1$. Each resulting batch therefore has at most $2t-1$ items and total at least $t$. In each batch, place all but its last item on distinct reserved leaves, and place the last at $x$, clearing the batch. Any intervening tall item of this color is placed on another of its empty leaves (at most $2t-2$ leaves are in use). Because the leaves are independent and $x$ is empty before every move, this tall item disappears alone.
+
+Process these per-color prescriptions in the actual global input order. Other colors do not interfere; the center never stays occupied. Every color is eventually cleared.
+\end{proof}
+
+The lemma is an independent induced-star construction; it does not assume that several noninduced spiders can be used without interference. The necessary condition and dedicated-spider approach in \cite[Lemma~14]{kf} are antecedents.
+
+\section{Groups consumed at a common elimination event}
+Suppose $G$ has maximum degree $\Delta$, and define
+\[
+s=1+\Delta(t-1).
+\]
+In any winning play, label each original input item by the elimination event in which its mass is finally removed. Every item has exactly one such label, because merges do not split mass and elimination removes the entire resultant stack. Items with a common label form an \emph{elimination group}, all of the same color.
+
+Each group contains at most $s$ items: at the eliminating move, the incoming stack joins at most $\Delta$ live neighboring stacks of heights at most $t-1$. Since original heights are positive integers, each neighboring stack contains at most $t-1$ original items. This proves the bound even when the final item is tall.
+
+The \emph{support} of a group is the set of vertices at which any item of that group was originally placed. It has at most $s$ vertices and induces a connected graph. Indeed, at a merge the two involved placement vertices are adjacent; following the genealogy of the merge events back from the group's last move gives a connected graph on its support.
+
+\begin{lemma}\label{replay}
+Any one elimination group can be replayed alone, with its original order and positions, on its induced support, starting and ending empty. No elimination occurs before its last move. The same is true of retaining any collection of whole groups and deleting all other input items, preserving their original order and positions.
+\end{lemma}
+\begin{proof}
+No stack ever contains mass from two distinct elimination groups: such mass would be removed in the same eventual elimination, contrary to the definition of the groups. Thus removing other groups' moves does not change any retained group's own mass, placement vertices, or same-color mergers: a deleted group's stack would never merge into a retained one. At a retained move, the intended target was empty originally and is still empty with other groups deleted. Induction over the retained moves gives the same remaining stack and merging locations at every step. The endpoint is empty since all retained groups are complete.
+\end{proof}
+
+A \emph{template} consists of a connected labeled simple graph $J$ on at most $s$ vertices, one color, and an ordered list of at most $s$ pairs (vertex, height in $\{1,\ldots,t\}$), using every vertex of $J$, which is a valid single-elimination replay on $J$. We may enumerate all such templates in finite time depending only on $s,q,t$ by brute force. Let $L$ be their number. By Lemma~\ref{replay} every actual group has a template. A singleton support is a single tall input item; every other support contains an edge.
+
+Every induced embedding of $J$ into $G$ supports replay of its template. All embeddings can be enumerated in FPT time in $s,\Delta$: a connected set of size at most $s$ has a spanning tree with a traversal walk of length at most $2s-2$, visiting exactly those vertices. Enumerate walks of bounded length from each vertex (at most $n(\Delta+1)^{O(s)}$ times a function of $s$), enumerate bijections to the label set of $J$ and check induced adjacency. Enumerating templates and their lists therefore takes a parameter function times a polynomial in the board size. Repeated embeddings or supports can be deduplicated.
+
+\section{A bounded rare region and separated resources}
+Call two vertex sets separated if disjoint and with no edge between them. For a set $U$ denote its closed graph-distance-$b$ neighborhood by $N^b(U)$. Define positive integers
+\[
+Q=\operatorname{lcm}_{1\le h<t}\left\lceil\frac th\right\rceil,
+\qquad D=L(Q-1+s),\qquad R=1+Ds(\Delta+1).
+\tag{1}
+\]
+We construct a bounded vertex set $C$, initially empty, and classify templates as rare or abundant. Initially none is marked rare. With the current $C$, examine each unmarked template's embedding list. Greedily select a maximal family of supports pairwise separated and separated from $N^s(C)$, stopping early if $R$ have been selected. If some template yields fewer than $R$ supports, mark it rare and enlarge $C$ to
+\[
+N^{2s+1}(C\cup U),
+\tag{2}
+\]
+where $U$ is the union of the selected supports for this template. Restart all unmarked-template examinations after each enlargement. Otherwise stop and mark the remaining types abundant, retaining their $R$-support families from this final examination.
+
+Every support of a newly marked type lies in the enlarged $C$. To see this, a support not separated from $N^s(C)$ has a vertex within distance $s+1$ of the old $C$, hence all vertices within distance $2s$ by its connectedness and size bound. Any other support conflicts with some selected support by maximality, so all its vertices are within distance $s$ of $U$. Both cases are inside (2). Already marked types stay inside larger cores. At most $L$ enlargements occur, each adding at most $Rs$ vertices before taking a bounded-radius neighborhood. Since the degree is bounded, the final size of $C$ is bounded by a computable function of $t,q,\Delta$. Put $K=N^s(C)$, also bounded. All supports meeting $C$ are contained in $K$, by connectedness.
+
+For each abundant type reserve $Q-1+s$ embeddings from its final $R$-support family, maintaining pairwise separation among all reserved supports, including across types. They are already separated from $K$. Greedy selection succeeds: each previously reserved support has at most $s$ vertices and conflicts with at most $s(\Delta+1)$ members of a family's pairwise vertex-disjoint support list, since a conflicting support touches the closed neighborhood of the previously selected set. Fewer than $D$ reservations have been made at any intermediate stage. By (1) at least one of the $R$ choices is still available. Thus the required reservations are possible.
+
+Let $Y$ consist of $K$ together with every reserved support. This set is computed without any actual successful play, using only $G$ and the parameters, and satisfies
+\[
+ |Y|\le |K|+Ds,
+\]
+a parameter-only bound. All steps take FPT time, including sequential rescanning of at most $L$ lists after at most $L$ enlargements. For $\Delta=0$, neighborhoods simply leave their argument unchanged.
+
+\section{Exact compression by modular batching}
+We now prove the bounded-degree assertion in Theorem~\ref{main}. Suppose a successful play exists on $G$. Keep all elimination groups whose support meets $C$, at their original positions and times: these are inside $K$, and include every rare type's groups. The other groups are abundant types. Their original placements are discarded, but all their input items will be placed at their original arrival times on the reserved resources.
+
+Fix an abundant type $\tau$ and consider $b$ groups of that type not kept in $K$. Write $b=Q a+r$ with $0\le r<Q$. Choose any $r$ of these groups and assign each to its own one of the $Q-1$ reserved full supports for that type. Replay that group's template at original arrival times on its dedicated support. Separate supports guarantee no other group can interfere.
+
+For the remaining $Qa$ groups, use one additional reserved support per position $j$ in the template list (there are at most $s$ positions). If the support has an edge, select any one edge of this private support. At every original arrival of the $j$th item of any of the $Qa$ groups, place it on this private edge, alternating endpoints while a stack stays live, restarting on an arbitrary endpoint after each clearance. Every such arrival has the same color and height $h_j$. If $h_j<t$, the private edge therefore clears precisely every $\lceil t/h_j\rceil$ arrivals. The number $Qa$ is a multiple of this integer by (1), so the edge ends empty. If $h_j=t$, each item clears immediately. A singleton support has only one tall item; use its dedicated singleton vertex instead.
+
+The ordering of arrivals on each such edge is inherited from the global input. It is irrelevant that the original groups' items may be interleaved arbitrarily: every item at a fixed template position has identical height and color, and the total count is an appropriate multiple. This is the sole batching step; it creates no changes in input order or extra input items.
+
+Apply this routing independently for each abundant type. All reserved supports are separated from one another and from $K$. The groups retained inside $K$ replay without the deleted groups by Lemma~\ref{replay}. All replayed residual groups and new private-edge accumulators have valid placements and end empty. Thus every original item is placed, at its prescribed arrival time, and the induced board $G[Y]$ empties.
+
+Conversely a successful play on $G[Y]$ is successful on $G$ using the same placements and leaving all vertices outside $Y$ empty throughout. Induced adjacency ensures every merge is identical. This proves exact equivalence of feasible instances.
+
+Finally apply the source's configuration DP \cite[Theorem~10]{kf} to $G[Y]$. Each vertex is empty or has one of $q(t-1)$ possible color-height types. Process the input sequence step by step, trying each empty vertex from every reachable configuration, and accept exactly when the empty terminal configuration is reached. Its running time is
+\[
+ |S|\,\operatorname{poly}(|Y|)\big(1+q(t-1)\big)^{|Y|},
+\]
+up to polynomial input bit complexity. One may keep backpointers to reconstruct a winning placement. Together with the bounded-core construction this is FPT in $t+q+\Delta$.
+
+\section{From bounded degree to bounded clique number}
+Set $d=2tq$. For positive integers $a,b$, the standard Ramsey recursion supplies a computable bound
+\[
+R_0(a,b)=\binom{a+b-2}{a-1}
+\]
+such that any graph on at least $R_0(a,b)$ vertices contains a clique of size $a$ or an independent set of size $b$. It is constructive: partition the other vertices into neighbors and nonneighbors of a chosen vertex, and recurse using $R_0(a,b)=R_0(a-1,b)+R_0(a,b-1)$, with the size-one base cases. At least one required branch is large enough; a clique or independent set from that branch either suffices or extends by the chosen vertex. This takes a parameter-only function times polynomial input time.
+
+Choose a maximum-degree vertex $x$ of $G$. For $a=2,3,\ldots$, compare its degree $\Delta$ with $R_0(a,d)$. If $\Delta<R_0(a,d)$, fall back to the bounded-degree algorithm just proved. Otherwise run the constructive Ramsey recursion on the graph induced by its neighbors. If the recursion returns an independent set of size $d$, these neighbors with $x$ give the induced star of Lemma~\ref{star}; decide by the per-color condition and construct its play when positive. If instead it returns a clique of size $a$, it certifies that $G$ contains a clique of size $a+1$ (include $x$); increment $a$.
+
+This loop terminates with $a\le\max(2,\omega)$: for $a=\omega$ no clique of that size can exist in the neighborhood of $x$, so either the degree is below the bound or the independent set is found. For $\omega=1$ the board is edgeless and the initial degree test stops. Thus the degree on fallback, all search bounds and the number of examinations are bounded by functions of $t,q,\omega$. This proves the first assertion of Theorem~\ref{main}, without computing maximum clique or taking its size as an additional input.
+
+\paragraph{Scope and verification.}
+This result does not establish fixed-parameter tractability in $t+q$ on all graphs of unbounded clique number. It does give it for all graphs with a fixed clique-number bound, including triangle-free, bipartite and planar boards. The ordinary configuration DP, necessary per-color mass condition and dedicated-resource motivation are prior \cite{kf}; the distinction is elimination-template compression and the Ramsey lift. Two mathematical cold reviews of the frozen proof and focused source/prior checks were performed. The accompanying checker tests repeated-template arithmetic and induced-star placement strategies on finite instances; the general proof is independent of those tests. This work has not been externally peer-reviewed and absolute priority is not claimed. Substantial AI assistance was used in discovery, proof preparation and review.
+\begin{thebibliography}{9}
+\bibitem{kf}
+L. Klocker and S. D. Fink.
+Hexasort --- the Complexity of Stacking Colors on Graphs.
+\emph{FUN 2026}, LIPIcs 366, 26:1--26:12.
+\href{https://doi.org/10.4230/LIPIcs.FUN.2026.26}{doi:10.4230/LIPIcs.FUN.2026.26};
+\href{https://arxiv.org/abs/2603.01244}{arXiv:2603.01244}.
+\end{thebibliography}
+\end{document}
