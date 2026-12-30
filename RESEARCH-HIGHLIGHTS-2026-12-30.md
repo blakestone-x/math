@@ -398,4 +398,7 @@
 | Statistics | [Sharp compact grouped Gaussian inverse rates](Probability/GaussianMixtures-GroupedReplicates-SharpCompactInverse-WassersteinOrlicz-MinimaxRates-20261230/README.md): matching Wasserstein and Orlicz/minimax rates, covariance-only faster, quantitative separated feature recovery. |
 | Formal mathematics | [Lucas exponent-one arithmetic exclusion](Number-Theory/IbrahimovMahmudov-LucasThreeDistinctPowers-AllNonnegativeExponents-FullClassification-20261230/Lean/LucasPowers/README.md): 50 declarations and actual final exclusion under the certified exponent caps. |
 
+| Analytic number theory | [Galois-parametrized Dedekind extremes for rational maps](Number-Theory/ElBazStrombergssonWu-DedekindSums-RationalMaps-GaloisProductExtremeMeasures-20261230/README.md): all fixed numbers of squarefree prime factors, quantitative matching, product-Haar Frobenius limits and orbital covariance; repeated-prime obstruction. |
+| Algorithms | [Graph edit distance base-two algorithms](Graph-Algorithms/BulteMayerMullerMutzel-GraphEditDistance-BaseTwoExactAlgorithms-SeparatorFrontierAndPolynomialSpaceSieve-20261230/README.md): arbitrary rational costs exact base (2+ε) with exponential space; polynomially bounded integer costs achieve base (2+ε) and polynomial space across strictly sublinear separator classes. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

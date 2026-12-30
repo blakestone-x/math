@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Base-two exact graph edit distance algorithms on graphs with sublinear separators}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the graph edit distance model of B\"ulte, Mayer, M\"uller and Mutzel (ISAAC 2026), we obtain exact $O^*((2+\varepsilon)^n)$ algorithms whenever one graph belongs to a hereditary class with strictly sublinear balanced separators. Arbitrary binary rational costs are supported with exponential space. With polynomially bounded integer costs, including unit costs, the same time bound holds in polynomial space; for fixed treewidth it becomes $O^*(2^n)$. Subtracting the total target insertion cost makes the assignment objective sparse in the source graph. This permits a subset-frontier dynamic program and a polynomial-space inclusion--exclusion algorithm built on noninjective separator counting. Both methods recover an optimal edit map.
+\end{abstract}
+
+\section{Setting and results}
+Consider simple undirected graphs $G=(V,E)$ and $H=(W,F)$ of equal order $n$. In the bijective formulation of graph edit distance (GED) of \cite{BMMM}, let $a(v,w)$ be the node edit cost and $b(e,f)$ the edge edit cost on unordered source and target vertex pairs. For a bijection $\phi:V\to W$, write
+\[
+ \operatorname{cost}(\phi)=\sum_{v\in V}a(v,\phi(v))+
+ \sum_{e\in\binom V2} b(e,\phi[e]).
+\]
+The absent-source/real-target cost is the insertion cost of the target edge, independent of the source nonedge; costs for two nonedges are zero. The objective is the minimum of this expression. This is precisely Definitions 2--4 of \cite{BMMM}; it permits nonuniform edge and node costs.
+
+Assume a hereditary graph class containing $G$ has $\alpha$-balanced separators of size $O(m^{1-\delta})$ in its $m$-vertex members, where $1/2\le\alpha<1$ and $0<\delta\le1$ are fixed. A balanced separator splits into two nonadjacent regions of order at most $\alpha m$, as in \cite{BMMM}. Define
+\[
+ h(n)=(n^{1-\delta}+\log(n+2))\log(n+2).
+\]
+In particular $h(n)=o(n)$. Let $N$ denote the full binary input length.
+
+\begin{theorem}\label{thm:rational}
+For arbitrary binary rational edit costs, GED and an optimal map can be computed in time and space $2^{n+O(h(n))}N^{O(1)}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:integer}
+For integer edit costs of magnitude at most $C$, GED and an optimal map can be computed in time $2^{n+O(h(n))}\operatorname{poly}(N,n,C)$ and space $\operatorname{poly}(N,n,C)$. If the source graph has treewidth at most a fixed constant, this improves to $O^*(2^n)$ time and polynomial space for $C=\operatorname{poly}(n)$.
+\end{theorem}
+
+Thus both theorems give base two up to arbitrary constant slack when their polynomial factors are suppressed. The second retains polynomial space for bounded integer costs across the same separator classes as the $O^*((4+\varepsilon)^n)$ polynomial-space algorithm of \cite{BMMM}. The first handles unrestricted binary rational magnitudes at the expense of space. Swapping the two roles with reversed edit costs also applies.
+
+The proofs use standard sparse-interaction dynamic programming and inclusion--exclusion for injective mappings. In particular Amini, Fomin and Saurabh \cite{AFS} developed the latter approach for subgraph counting and obtained related base-two bounds for bandwidth permutations. Our contribution is the direct GED reduction to a sparse objective and the resulting cost and space bounds.
+
+\section{The sparse assignment objective}
+For a potential target pair $f$, put $I(f)=b(\varnothing,f)$ if it is an edge and $I(f)=0$ otherwise. Let $I_0=\sum_{f\in\binom W2} I(f)$. Since $\phi$ is bijective, $\sum_{e\in\binom V2} I(\phi[e])=I_0$. By the source cost conventions the summands on source nonedges are exactly $I(\phi[e])$. Consequently
+\begin{equation}\label{eq:sparse}
+ \operatorname{cost}(\phi)=I_0+
+ \sum_{v\in V}a(v,\phi(v))+
+ \sum_{e\in E}\bigl(b(e,\phi[e])-I(\phi[e])\bigr).
+\end{equation}
+The variable objective now has pair terms only on source edges. These pair tables may be signed. For the general counting procedure below define their values on a pair of equal target images arbitrarily, for example zero: such entries are never used by a bijection.
+
+The same reduction works for a restricted partial map by assigning each source vertex its allowed target set. More generally the bracket in \eqref{eq:sparse} is a sparse quadratic assignment objective with arbitrary unary and pair terms.
+
+\section{Frontier ordering and arbitrary costs}
+For a vertex order define its frontier after a prefix to be the processed vertices with unprocessed neighbors. Recursively choose a balanced separator of each source region, emit the separator vertices, and then recurse on the two nonadjacent regions. A frontier consists only of vertices on the current recursion path's separators and possibly the bounded-size base region. Completed siblings have no edges to unprocessed siblings and their ancestor separator vertices have already been processed. The maximum frontier size is thus
+\[
+ p=O\left(\sum_{j=0}^{O(\log n)}(\alpha^j n)^{1-\delta}\right)
+ =O(n^{1-\delta}+\log(n+2)).
+\]
+The logarithmic term handles constant-size separators. One can find the decomposition by enumerating candidate separators and checking a balanced partition of the resulting components using integer subset-sum on their sizes. The subexponential enumeration time is within $2^{O(h(n))}\operatorname{poly}(N)$.
+
+Fix such an order $v_1,\ldots,v_n$. After prefix $P_i$ with frontier $B_i$, use a dynamic programming state $(i,U,\sigma)$, where $U\subseteq W$ has size $i$ and $\sigma:B_i\to U$ is injective. Its value is the minimum sparse objective restricted to $P_i$, over injections onto $U$ having the specified frontier images. Count only unary terms on the prefix and pair terms with both endpoints in it.
+
+The empty state has value zero. At the next vertex $v$, try each allowed $w\notin U$, adding its unary term and the pair terms with every already processed source neighbor. All such neighbors are in $B_i$ and their images are known. Update the used set to $U\cup\{w\}$ and restrict the new partial map to $B_{i+1}$. Keep the smallest value of each resulting state. These transitions are exact: every prefix extension is represented, and the used set and frontier record all its effects on future feasibility and pair costs. At the end $U=W$ and the frontier is empty. Adding $I_0$ gives GED, and traceback returns an optimal map.
+
+There are at most $(n+1)2^n n^p$ states with at most $n$ transitions each. The rational values are sums of polynomially many input numbers and have polynomial bit length. This proves Theorem~\ref{thm:rational}.
+
+\section{Bounded integer costs in polynomial space}
+Assume now integer costs with magnitude at most $C$. Shift each local unary and source-edge pair table by subtracting its own minimum over its possible arguments, including the defined equal-image pair entries. Every resulting term is a nonnegative integer at most $4C$, and this changes every full map's objective by the same known constant. Its shifted cost $Z(\phi)$ lies between zero and
+\[
+ M=4C(n+|E|).
+\]
+Restrictions on allowed targets are enforced separately, not by infinite numerical costs.
+
+For a target subset $A\subseteq W$, consider the partition polynomial
+\[
+ Q_A(z)=\sum_{\phi:V\to A\text{ allowed}} z^{Z(\phi)},
+\]
+where maps are not required to be injective. We compute it by a separator recursion without storing used target sets.
+
+At a source region $R$, retain unary tables that include pair contributions from already fixed ancestor-separator images. Enumerate every allowed map $\psi:S_R\to A$ on its separator, with repeated images permitted. Compute the monomial for the unary and internal pair costs of the separator. For every source edge from the separator into a child region, absorb its pair term into the child's unary table with the separator image fixed. The two children have no source edges between them. Thus compute their partition polynomials separately with the same target set $A$, multiply these polynomials by the separator monomial, and sum over all separator maps. Empty regions contribute one; constant-size regions can be enumerated directly.
+
+Every allowed map has a unique separator restriction and two child restrictions. Conversely every such combination yields a map; injectivity is not imposed here. Each original cost term is paid exactly once, either as a separator term or after being absorbed into a descendant unary table. This proves the counting recursion. In particular no target-set partition or target cross-edge cost remains.
+
+For a separator of an $m$-vertex region there are at most $n^{O(m^{1-\delta})}$ choices, with two recursive calls per choice. Along a path the products of these bounds yield at most
+\[
+ 2^{O((n^{1-\delta}+\log(n+2))\log(n+2))}
+\]
+times polynomial arithmetic, by the same geometric sum as before. A depth-first implementation stores only the current local tables, separator-map enumerator, running polynomial sum, and one child polynomial while computing the other, at each of $O(\log n)$ levels. All degrees are at most $M$, and all coefficient magnitudes are at most $n^n$ because they count maps of subsets of the source. Thus time per target subset is $2^{O(h(n))}\operatorname{poly}(N,n,C)$ and space polynomial in $N,n,C$.
+
+Now accumulate the polynomials sequentially:
+\[
+ Q(z)=\sum_{A\subseteq W}(-1)^{n-|A|}Q_A(z).
+\]
+A given allowed map $\phi$ contributes $z^{Z(\phi)}$ multiplied by
+\[
+ \sum_{A\supseteq\operatorname{im}(\phi)}(-1)^{n-|A|},
+\]
+which equals one when the image is $W$, and zero otherwise. Equal graph orders imply that surjective maps are bijections. Therefore $Q(z)$ counts exactly the allowed bijections by shifted cost. Intermediate signed coefficients have absolute values at most $2^n n^n$, still polynomial bit length. The smallest nonzero exponent gives the optimum, after undoing shifts and adding $I_0$. If $Q=0$, no allowed bijection exists.
+
+For constant treewidth one can instead compute $Q_A$ using a nice tree decomposition, storing a map from each bag into $A$, assigning unary and pair factors once at bags containing their scopes, summing on forgotten vertices and multiplying at joins. All maps remain noninjective, so the usual factorization is exact; each subset takes $n^{O(t+1)}\operatorname{poly}(N,n,C)$ time and space for width $t$. A fixed-width decomposition can be obtained in polynomial time.
+
+An optimum map is recovered by progressively fixing one vertex image, choosing an allowed target whose restricted optimum remains equal to the optimum already computed. At most $n^2$ calls are required, with the same time and space class. This proves Theorem~\ref{thm:integer}.
+
+\section{Scope and specializations}
+Theorems apply to the source's equal-order bijective model and to its isolated-dummy padding for unequal orders with reasonable edit costs, using $n$ equal to the larger graph order. Appending isolated source vertices does not enlarge frontier width; they can be processed or counted independently. The source's other preprocessing operations may be used with the resulting cost tables and interaction graph. For Theorem~\ref{thm:integer}, the stated cost bound must hold after any preprocessing (or after a common scaling to integers). Unrestricted binary rational costs are covered only by Theorem~\ref{thm:rational} here.
+
+The same sparse assignment algorithms apply directly to symmetric-distance quadratic assignment (QAP), where nonzero interaction terms form the source graph, as in Appendix B of \cite{BMMM}. Neither method claims a polynomial-space base-two algorithm for arbitrary binary QAP costs. The bounded-integer result includes polynomially bounded signed integer local QAP terms after shifting.
+
+\begin{thebibliography}{9}
+\bibitem{BMMM} L. B\"ulte, P. Mayer, L. M\"uller, P. Mutzel, A Separator-based Algorithm for the Graph Edit Distance Problem, ISAAC 2026, LIPIcs 399, 14:1--14:16. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2026.14}{DOI}; \href{https://arxiv.org/abs/2608.04583v1}{arXiv:2608.04583v1}, Definition 2, Section 6, Appendix A and B.
+\bibitem{AFS} O. Amini, F. V. Fomin, S. Saurabh, Counting subgraphs via homomorphisms, SIAM Journal on Discrete Mathematics 26 (2012), 695--717. \href{https://doi.org/10.1137/100789403}{DOI}, especially Section 5.2.
+\end{thebibliography}
+\end{document}
