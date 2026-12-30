@@ -1,20 +1,20 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 08:26 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual latest main, primary version, rolling 90-day and older literature before proof/release.
+Updated 30 December 2026, 08:28 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual latest main, primary version, rolling 90-day and older literature before proof/release.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
 | Logic | He–Ma–Peng 2612.46543 | Unrestricted finite-width basis obstruction, ZFC core; separate AD extension | Core published; conditional companion independently auditing |
 | Analysis | Rodriguez–Rodriguez 2612.45592 | Coordinate dilation multiparameter log-convexity companion | Published companion |
 | Probability | Nikeghbali 2612.45702 | Arbitrary finite measures and nonsmooth repulsion companion | Audited companion |
-| Dynamics | Yayama 2402.10199 / ETDS | General singleton-marker spectral trichotomy, includes weak Gibbs residue reachability | Dual-audited; manuscript assembly |
+| Dynamics | Yayama 2402.10199 / ETDS | General singleton-marker spectral trichotomy, includes weak Gibbs residue reachability | Published pooled core/weak companion |
 | Probability | Basu–Dhar–Kozma–Velusamy 2612.47168 | Return law via BPRE and reversible quenched chain | Exact gamma constant and all fixed differences published |
 | Optimization | Chaudhary–Khandelwal 2612.44057 | Finite polyhedral threshold reduction; 2609.28128v2 strong prior | Modest technical result, low priority |
 
 Recently published 276–279: Fock intervals, log-concave repulsive gas strict regime, Sun exponential-polynomial coefficient extremals, one-sided renewal-gap Bowen criterion. UQ118 prior parity renewal law credited; no duplicate novelty. Qi explicit Conj12.1 disproof entry275. Botler degree question work stopped at documented obstruction. No external acceptance claim.
 
 
-Fresh source reservations: van de Ven 2612.46152 joint semiclassical tower limits; Frisch–Vigdorovich 2612.45462 stationary measures (fresh screening). New published entries 280–283. Other lanes are screening distinct fresh targets.
+Fresh source reservations: van de Ven 2612.46152 joint semiclassical tower limits; Frisch–Vigdorovich 2612.45462 stationary stiffness over countable Noetherian rings (candidate frozen, dual audit ongoing). New published entries 280–283. Lin–Liu Q5.3 stopped after exact Fathom duplicate; Alexandroff duplicate suitable-set question fresh screening. van de Ven core and moving circular orbit separately dual-audited, publication preparation. Borel conditional finite-width classification dual-audited; publication preparation.
 
 ## Previous snapshot (historical)
 
