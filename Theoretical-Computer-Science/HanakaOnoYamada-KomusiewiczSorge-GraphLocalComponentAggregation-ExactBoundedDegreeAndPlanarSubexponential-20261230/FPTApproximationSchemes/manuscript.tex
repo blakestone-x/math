@@ -1,0 +1,62 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Approximation schemes for graph-local objectives with mixed marginal interactions}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a short application of the exact component-packing algorithm to the fixed-cardinality graph-local optimization model of Hanaka, Ono and Yamada (IPEC 2026). Under their quantitative singleton and marginal-interaction hypotheses, arbitrary mixtures of increasing and decreasing marginals admit deterministic parameterized approximation schemes for maximum and minimum, without submodularity or supermodularity. This is a source-derived threshold argument; it is not an unconditional approximation scheme.
+\end{abstract}
+\section{Setting and exact subroutine}
+For a finite simple graph $G=(V,E)$, a function $f:2^V\to\mathbb R$ is graph-local if the marginal $f(S\cup\{v\})-f(S)$, $v\notin S$, depends on $S$ only through $S\cap N_G(v)$. We suppose exact value-oracle access and count arithmetic/comparison and oracle operations; bit costs and oracle evaluation overhead are separate. Integers $k$ are feasible cardinalities, $0\le k\le |V|$. A marginal-increase bound $U_+$ and a marginal-decrease bound $U_-$ mean that for distinct adjacent $u,v$ not in $S$, with $|S\cup\{u\}|<k$, the difference of the marginal at $v$ between $S\cup\{u\}$ and $S$ belongs to $[-U_-,U_+]$. No bound on non-neighbor changes is required, since these changes vanish by locality.
+\begin{theorem}[Exact subroutine from \cite{stone}]\label{degree}
+For any graph-local objective on a graph of maximum degree $\Delta$, deterministic exact cardinality-$k$ minimization or maximization takes $2^{O(k)}(\Delta+1)^k n^{O(1)}$ arithmetic/comparison and value-oracle operations.
+\end{theorem}
+The subroutine depends on additivity along anticomplete components after normalization: enumerate the component-size partition of $k$, take the smallest remaining size and branch either on the highest-scoring available connected candidate of that size or on an optimal connected set that would conflict with it. Rooted connected-set counting gives the exact degree exponent. See \cite{stone} for its full proof. The older random-separation theorem of Cai, Chan and Chan \cite[Theorem 4]{ccc} already yields qualitative exact fixed-parameter tractability for graph-local objectives; our claims concern the explicit scope and degree dependence of the source-specific approximation application, not first generic FPT or a new approximation paradigm.
+\section{A source-derived approximation scheme for mixed marginals}
+The exact bounded-degree algorithm also removes the submodularity/supermodularity restriction in the disconnected approximation schemes of \cite[Section 6, Theorems 29--30]{hoy}. We use their same interaction-bound and singleton-threshold method (which itself credits earlier fixed-cardinality graph partitioning work \cite{fgik,yh}). The extension is conditional on their quantitative hypotheses, not an FPT approximation scheme for arbitrary Maximum Coverage.
+\begin{theorem}\label{as}
+Let $f$ be normalized, nonnegative and graph-local. For all nonisolated vertices suppose
+\[
+ b=\min_{v:\deg(v)>0}\frac{f(\{v\})}{\deg(v)}>0.
+\]
+Suppose upper bounds $U_+,U_-\ge0$ are supplied on the increase and decrease, respectively, of a marginal at $v$ when one additional neighbor is placed in the selected set of size less than $k$ (the interaction bounds of \cite[Section 6]{hoy}). Then for exact cardinality $k$ and $0<\varepsilon<1$ there are deterministic $(1-\varepsilon)$-approximation for maximization and $(1+\varepsilon)$-approximation for minimization in time
+\[
+ 2^{O(k)}\left(1+\frac{\binom{k}{2}(U_++U_-)}{\varepsilon b}\right)^k n^{O(1)}
+\]
+with oracle evaluation costs as above. In particular this is an FPT-AS when the ratio $(U_++U_-)/b$ is bounded by a constant (or included as a parameter). Isolated vertices with nonnegative singleton values are permitted. Edgeless graphs and $k\le1$ are solved exactly.
+\end{theorem}
+\begin{proof}
+Write $G_+=\binom{k}{2}U_+$, $G_-=\binom{k}{2}U_-$ and $T=G_++G_-$. By locality, build a size-$k$ set by adding its vertices in any order and telescope. Each successive neighbor in the prefix can change a marginal from its singleton value by at most the corresponding supplied bound. Since there are at most $\binom{k}{2}$ such incidences, this gives the source's Observation 28:
+\begin{equation}\label{gap}
+ \sum_{v\in S}f(\{v\})-G_-\le f(S)\le\sum_{v\in S}f(\{v\})+G_+.
+\end{equation}
+If $T=0$, optimize the singleton sum exactly. Otherwise, for maximization let $A$ have the $k$ largest singleton values and $M=\sum_A f(\{v\})$. If $M\ge T/\varepsilon$, then $M-G_->0$ and
+\[
+ \frac{f(A)}{\mathrm{OPT}}\ge\frac{M-G_-}{M+G_+}\ge1-\varepsilon.
+\]
+If not, $M<T/\varepsilon$, while nonnegative singleton values imply $M\ge\max_v f(\{v\})\ge b\Delta$. Apply Theorem~\ref{degree} to solve the instance exactly, since $\Delta<T/(\varepsilon b)$.
+
+For minimization let $A$ have the $k$ smallest singleton values and $m=\sum_A f(\{v\})$. If $m\ge G_-+T/\varepsilon$, then $\mathrm{OPT}\ge m-G_->0$ and
+\[
+ \frac{f(A)}{\mathrm{OPT}}\le\frac{m+G_+}{m-G_-}\le1+\varepsilon.
+\]
+Otherwise discard every vertex $v$ with $f(\{v\})>m+T$. Any feasible set containing such a vertex has by nonnegative singleton values and \eqref{gap} value strictly larger than $m+T-G_-=m+G_+\ge f(A)\ge\mathrm{OPT}$. Thus no optimum is removed. The remaining graph has maximum degree at most $(m+T)/b<T(1/\varepsilon+2)/b$ (isolates have degree zero). Restrict the objective by retaining its original values on surviving subsets, and solve exactly by Theorem~\ref{degree}. This includes $\mathrm{OPT}=0$, which necessarily falls in this exact branch. Both degree bounds give the displayed time: the additive factor $2$ in the second degree bound costs only $2^{O(k)}$ since $\varepsilon<1$. Supplied upper bounds, rather than exact maximal interaction values, suffice throughout.
+\end{proof}
+
+
+\paragraph{Scope.} No first generic approximation method is claimed. The argument deliberately uses the source approximation strategy and does not resolve the case of unbounded interaction-to-singleton ratio, unsigned objectives after arbitrary normalization, or unconditional approximation in $k$ alone. The author used AI-assisted mathematical derivation and computational drafting; two independent internal mathematical checks were performed. No external peer review or full formalization is claimed.
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{hoy} T. Hanaka, H. Ono and S. Yamada, Set Function Maximization with Locality over Graphs, IPEC 2026, LIPIcs 398, Article 23. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.23}{DOI:10.4230/LIPIcs.IPEC.2026.23}.
+\bibitem{ccc} L. Cai, S. M. Chan and S. O. Chan, Random Separation: A New Method for Solving Fixed-Cardinality Optimization Problems, IWPEC 2006, LNCS 4169, 239--250. \href{https://www.cse.cuhk.edu.hk/~lcai/papers/rndspr.pdf}{Author PDF}.
+\bibitem{stone} B. Stone, Exact optimization of graph-local and component-decomposable objectives, Dec. 30, 2026, \href{https://github.com/blakestone-x/math/tree/08c656cac6ab8dc79624afbd2f86014161238054/Theoretical-Computer-Science/HanakaOnoYamada-KomusiewiczSorge-GraphLocalComponentAggregation-ExactBoundedDegreeAndPlanarSubexponential-20261230}{immutable companion}.
+\bibitem{fgik} F. V. Fomin, P. A. Golovach, T. Inamdar and T. Koana, FPT approximation and subexponential algorithms for covering few or many edges, MFCS 2023, LIPIcs 272, Article 46. \href{https://doi.org/10.4230/LIPIcs.MFCS.2023.46}{DOI:10.4230/LIPIcs.MFCS.2023.46}.
+\bibitem{yh} S. Yamada and T. Hanaka, Fixed-parameter algorithms for cardinality-constrained graph partitioning problems on sparse graphs, Discrete Applied Mathematics 373 (2025), 343--354. \href{https://doi.org/10.1016/J.DAM.2025.05.012}{DOI:10.1016/J.DAM.2025.05.012}.
+\end{thebibliography}
+\end{document}
