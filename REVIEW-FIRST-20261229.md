@@ -140,7 +140,20 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - **[Restless temporal path finite lower construction Lean core](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-RestlessTemporalPath-SharpFeedbackConnectionThreshold-20261230/lean/README.md).** 38 declarations, 76 matching reports in clean root replay: exact Boolean grid CSP equivalence, collision compatibility, diagonal ordering, macrocycle obstruction under stated local certificates, reverse seam and collision-time guard. Full footprint realization, complexity inference and upper algorithm remain prose, not a fully Lean-verified NP-completeness theorem.
 
 
+### Historical quad-torus rank problem and conditional scheduler proof (30 December 2026)
+
+- **[Steinitz–Fontené quad-torus Legendre independence Q19.1](Geometry/SteinitzFontene-QuadTorus-LegendreIndependence-AllSizesExceptThreeByThree-20261230/README.md).** Full row-rank planar-face realization for every p×q grid torus p,q≥3 except the known 3×3 closure dependence. Exact embedded, convex-faced base with reproducible determinant 641 modulo 1009; band insertion preserves rank and a tangent perturbation removes flat seams. This gives existential full rank and a nonempty relatively Zariski-open locus, not density on every realization component. Fontené 1904 and Steinitz 1922 antecedents credited; higher genus part 2 remains open.
+- **[Restless temporal path upper two-token scheduler Lean core](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-RestlessTemporalPath-SharpFeedbackConnectionThreshold-20261230/lean-upper/README.md).** Full finite scheduler equivalence under explicit reverse-prefix bridge premise, 23 declarations and 46 matching source/import reports in fresh local replay. Combined with lower package gives 61 declarations, 122 reports. Temporal bridge derivation, footprint and complexity proof remain prose.
+
+
+### Arbitrary hypergraph branchwidth below base four
+
+- **[Exact hypergraph branchwidth in O*((1+2√2)^n)](Graph-Algorithms/KanedaKobayashiTamaki-HypergraphBranchwidth-Exact3829Exponential-20261230/README.md).** Deterministic exact width for arbitrary explicitly listed hypergraphs, improving source base four via connected incident-star states, balanced root, and complementary no-rainbow omission enumerations with component subset sum. Polynomial factors in full explicit input size, including number of hyperedges. Exact root replay 125 graph/hypergraph widths and 840 separator tests; two independent mathematical audits.
+
+
 ## Recent dated release ledger
+- **30 December, 04:12 UTC:** [Hypergraph branchwidth base 1+2√2](Graph-Algorithms/KanedaKobayashiTamaki-HypergraphBranchwidth-Exact3829Exponential-20261230/README.md).
+- **30 December, 04:12 UTC:** [Exact quad-torus rank construction](Geometry/SteinitzFontene-QuadTorus-LegendreIndependence-AllSizesExceptThreeByThree-20261230/README.md) and [23-declaration RTP upper Lean core](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-RestlessTemporalPath-SharpFeedbackConnectionThreshold-20261230/lean-upper/README.md).
 - **30 December, 04:06 UTC:** [Elsholtz full finite-simple-group Q9.8](Algebra/Elsholtz-GMR-Q98-AllFiniteSimpleGroups-FiveDoubleCosets-20261230/README.md) and [38-declaration RTP lower Lean core](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-RestlessTemporalPath-SharpFeedbackConnectionThreshold-20261230/lean/README.md).
 - **30 December, 04:03 UTC:** [Branchwidth exact 2.892 base](Graph-Algorithms/KanedaKobayashiTamaki-Branchwidth-Algorithm2-Exact2892Exponential-20261230/README.md) and [Hermite principal basin](Probability/DominguezIglesia-He-ExceptionalHermiteQSD-CompletePrincipalBasin-AllBorelInitialLaws-20261230/README.md).
 - **30 December, 04:01 UTC:** [Convex billiard completion and Hofer injection](Geometry/BerezovikKliakhandlerOstroverPolterovich-Billiards-Q67Q61-ExactConvexCompletion-HoferInjectivity-FiniteTimeDynamics-20261230/README.md), both named questions and a finite-time dynamical companion.

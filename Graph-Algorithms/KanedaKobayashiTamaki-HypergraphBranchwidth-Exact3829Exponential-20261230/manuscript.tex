@@ -1,0 +1,153 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bw}{\operatorname{bw}}
+\title{A sub-four-exponential algorithm for hypergraph branchwidth}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic exact algorithm for the branchwidth of an explicitly listed hypergraph on $n$ vertices in time $O^*((1+2\sqrt2)^n)$, improving the $O^*(4^n)$ algorithm of Kaneda, Kobayashi and Tamaki (IPEC 2026). Our states consist of all hyperedges touching a connected normalized core, rather than saturated subhypergraphs. We use balanced three-way branching and a separator condition that explicitly covers every residual hyperedge, including those with more than two vertices. The condition is equivalent to a three-color omission problem with no rainbow set. Two complementary enumeration methods solve it in $O^*((2\sqrt2)^s)$ on a separator of size $s$. A connected-neighborhood count and a small-side inequality give the desired global base $1+2\sqrt2<3.829$. Polynomial factors are in the full explicit hypergraph input size.
+\end{abstract}
+\section{Introduction and theorem}
+Kaneda, Kobayashi and Tamaki \cite{kkt} prove the first exact algorithm for arbitrary hypergraph branchwidth that is single-exponential in the vertex count, with running time $O^*(4^n)$ (Theorem 1). Their improved graph algorithms use block derivations, but their graph-specific mid-triple coverage of separator edges uses that every edge has two endpoints. We give a different recursive state family and an explicit covering condition for arbitrary hyperedges, yielding a smaller exponential base. This builds on their partial-branch-decomposition lemmas, connected-neighborhood counting, and graph balanced-root idea, rather than claiming the first single-exponential algorithm.
+\begin{theorem}\label{main}
+Let $H$ be an explicitly listed finite hypergraph on $n$ vertices. Its branchwidth is computable exactly in deterministic time
+\[
+ O^*((1+2\sqrt2)^n),
+\]
+where $O^*$ hides a polynomial in the full input length, including the number and sizes of hyperedges.
+\end{theorem}
+The exponential base is approximately $3.828427$, strictly less than four. The polynomial factor in hyperedge count remains explicit; that count may be exponential in $n$. No graph-only algorithmic bound is claimed for general hypergraphs, and no practical benchmark or polynomial-space bound is asserted.
+\section{Partial width and normalized star states}
+Use the same partial branchwidth as the source \cite[Section 2]{kkt}. Let $E$ be the hyperedge set, $V(F)=\bigcup_{e\in F}e$ for $F\subseteq E$, and
+\[
+ \partial F=V(F)\cap V(E\setminus F),\qquad
+ \kappa(F)=V(F)\setminus\partial F.
+\]
+A rooted branch decomposition of $F$ has binary branching and leaves mapped to $F$. A node's middle set consists of vertices incident to a lower leaf edge and to an upper leaf edge or an edge outside $F$. Width is maximum middle-set size, and $\bw_H(F)$ is its optimum. For $F=E$ this agrees with standard branchwidth $\bw(H)$. By source Proposition 3 we may choose full injective decompositions for completeness. The source's Propositions 4 and 5 allow exact polynomial-time preprocessing (components, isolated vertices, contained hyperedges and single-incidence vertices), with their stated width correction formulas. We thereby assume a connected hypergraph with every vertex incident to at least two hyperedges and at least three hyperedges overall (tiny cases trivial). The vertex count does not increase.
+
+We use two source facts: the restriction to a subtree of an injective decomposition preserves its partial-width bound (Lemma 7); and if $F'\subseteq F$, with every edge in $F\setminus F'$ meeting $V(F')$ only in $\partial F$, then
+\begin{equation}\label{delete}
+\bw_H(F')\le\bw_H(F).
+\end{equation}
+This is Lemma 8, which applies to hypergraphs: on deleting leaves for $F\setminus F'$, the vertices newly incident to the exterior of $F'$ already belonged to the exterior incidence of $F$ wherever they matter. In addition, whenever disjoint partial decompositions are composed, the middle set at a node in a child is unchanged, since its exterior relative to the original hypergraph was already included.
+
+Write $G$ for the primal graph of $H$, with adjacency between distinct vertices sharing a hyperedge; neighborhoods and connectivity of vertex sets henceforth refer to $G$. For $K\subseteq V=V(H)$ define its incident-star edge set
+\[
+ F(K)=\{e\in E:e\cap K\ne\varnothing\}.
+\]
+Every vertex of $K$ is in the core of $F(K)$, since all its incident edges are included. If $K$ is nonempty and connected in $G$, its normalized core $J=\kappa(F(K))$ is also connected: each $v\in J\setminus K$ shares a hyperedge with a vertex of $K$. Moreover $F(J)=F(K)$, because every edge incident to a vertex of $J$ already belongs to $F(K)$ and $K\subseteq J$. Consequently we can enumerate states as connected normalized $K=\kappa(F(K))$ with
+\[
+ X=V(F(K))=N[K],\qquad P=\partial F(K)=X\setminus K=N(K).
+\]
+Such an edge set is not necessarily saturated: a hyperedge entirely in $P$ need not belong to $F(K)$. This difference will be useful.
+
+Call an edge set $F$ small if $|\kappa(F)|\le n-|V(F)|$, as in the source's alternative graph algorithm. Smallness is inherited under taking subsets of $F$, since the core only shrinks and the outside vertex set only grows. We will compute partial branchwidth only for small normalized star states. Every normalized state is represented once by its exact core. Processing by increasing edge-set cardinality will ensure recursion is acyclic.
+\section{An exact recurrence for partial star states}
+Fix a small normalized $K$ and its $F=F(K)$, $X=N[K]$, $P=N(K)$. Choose a separator $S$ with $P\subseteq S\subseteq X$, and let $D_1,\ldots,D_q$ be the connected components of $G[K\setminus S]$. The following observations use the primal graph, not an assumption of two-vertex hyperedges.
+\begin{enumerate}
+\item Every child star $F(D_i)$ is a subset of $F$; distinct child stars are disjoint, since an edge meeting two distinct $D_i$ would join those components in the primal graph.
+\item Every remaining hyperedge of $F$ is contained in $S$. Also $N(D_i)\subseteq S$: a neighbor in $K\setminus S$ would lie in the same component, and a neighbor outside $X$ of a parent-core vertex is impossible.
+\item Normalize each child to $J_i=\kappa(F(D_i))$, with $F(J_i)=F(D_i)$ and $J_i$ connected. Smallness is inherited. The normalized core may acquire some separator vertices; we do not assume $J_i=D_i$.
+\end{enumerate}
+Require all child edge sets to be proper subsets of $F$ and already feasible at width $k$. The separator condition is existence of $M_1,M_2,M_3\subseteq S$, each of size at most $k$, such that
+\begin{align}
+ M_1\cup M_2=M_2\cup M_3=M_3\cup M_1&=S,\label{mid}\\
+ P&\subseteq M_3,\label{pb}\\
+ \text{for every child }D_i,\quad N(D_i)&\subseteq M_j\text{ for some }j\in\{1,2,3\},\label{child}\\
+ \text{for every }e\in F\text{ with }e\subseteq S,\quad e&\subseteq M_j\text{ for some }j\in\{1,2,3\}.\label{residual}
+\end{align}
+Condition \eqref{residual} is explicit: unlike an ordinary graph edge, a general hyperedge in a separator need not be contained in one of three sets solely because each vertex lies in at least two of them. From \eqref{mid}, every vertex of $S$ appears at least twice, so $|S|\le3k/2$ in any feasible test.
+\begin{lemma}\label{rec}
+A normalized small star $F$ with at least two hyperedges satisfies $\bw_H(F)\le k$ if and only if it has a separator with the child feasibility and properness conditions above and satisfying \eqref{mid}--\eqref{residual}.
+\end{lemma}
+\begin{proof}
+First suppose these conditions hold. Assign each child star in its entirety to one group $j$ with $N(D_i)\subseteq M_j$, and each residual hyperedge in $S$ to one group $j$ containing it. This partitions $F$ into three disjoint edge sets $G_1,G_2,G_3$ (the same symbol $G_j$ here denotes an edge set, not the primal graph $G$). For each group $j$, combine feasible partial child decompositions together with single-edge leaves for residual hyperedges assigned to that group. Internal nodes of child decompositions preserve their middle sets by disjointness and the original exterior convention. At each new combining node within group $j$, the lower set is a union of complete child stars and some residual edges. Every lower vertex outside $M_j$ belongs to a selected $D_i$: a star edge lies in $D_i\cup N(D_i)$, while residual edges are contained in $M_j$. All hyperedges incident to such a vertex belong to the selected $F(D_i)$, hence the vertex is not in the middle set. Thus the boundary at each of these combinations is contained in $M_j$, and residual leaf widths are also at most $k$.
+
+Compose the decompositions of groups 1 and 2 and then group 3 (omitting empty groups). At the cut $G_1\cup G_2$, vertices meeting an edge outside the parent $F$ lie in $P\subseteq M_3$. Vertices meeting a group-3 residual edge lie in $M_3$. If a vertex meeting a group-3 child edge is outside $M_3$, it lies in that child's $D_i$; every hyperedge incident to it belongs to that same group-3 star, so it cannot meet $G_1\cup G_2$. Thus $\partial(G_1\cup G_2)\subseteq M_3$. The final root boundary $P$ is also in $M_3$. All orders are at most $k$, proving sufficiency. This also justifies using child group 3 for a partial state; not only the first two groups are allowed.
+
+For necessity, take an optimal full injective rooted decomposition of $F$ of width at most $k$. Its root splits into two nonempty proper edge sets $F_1,F_2$. Put
+\[
+ M_1=\partial F_1,\quad M_2=\partial F_2,\quad
+ M_3=\partial F=P,\quad S=M_1\cup M_2\cup M_3.
+\]
+Every separator vertex is incident to at least two among edge groups $F_1,F_2,E\setminus F$, and is in their corresponding boundary sets. Hence $S\subseteq X$ and every pair of middle sets has union $S$. All three widths are at most $k$. Each vertex of $K\setminus S$ is incident exclusively to one of $F_1,F_2$. Primal adjacency between two such vertices forces their groups to agree, so every component $D_i$ has all incident edges in one group, say $F_j$. Every vertex of $N(D_i)$ is in $S$ and incident to $F_j$, hence lies in $M_j$. Any edge removed from $F_j$ to $F(D_i)$ meets $V(F(D_i))$ only in $N(D_i)\subseteq\partial F_j$, so \eqref{delete} gives $\bw_H(F(D_i))\le\bw_H(F_j)\le k$. Its strict properness follows from $F(D_i)\subseteq F_j\subsetneq F$, and smallness is inherited. Finally a residual edge $e\subseteq S$ belongs to one $F_j$; each of its vertices is in $S$ and incident to $F_j$, so lies in $M_j$. All conditions hold.
+\end{proof}
+The lemma supplies the precise partial-state recurrence, using the source's hypergraph partial-width lemma, but not relying on the graph block derivation theorem. For a trivial parent with zero or one edge the partial width is given directly by its middle set. Under the preprocessed nonempty-core assumptions there are at least two incident hyperedges anyway.
+\section{Balanced global root for hypergraphs}
+At the global root enumerate $S\subseteq V$. Use all components of $G[V\setminus S]$, require their normalized stars small and feasible, and use the same separator conditions \eqref{mid}--\eqref{residual} with $P=\varnothing$ and $F=E$. Sufficiency is the composition argument of Lemma~\ref{rec}, now with no external edge set. To prove necessity we extend the source's graph balanced-root orientation argument \cite[Proposition 28 in the full preprint]{kktold} to hypergraphs.
+
+Given an optimal injective decomposition of $E$, view its tree as unrooted ternary by suppressing the degree-two root; there are at least three leaves. Each edge divides $E=F\sqcup F'$. With no isolated vertices,
+\[
+ \kappa(F)=V\setminus V(F'),\qquad \kappa(F')=V\setminus V(F),
+\]
+so at least one side is small. Orient the tree edge away from a small side, breaking ties arbitrarily, but orient every leaf edge away from its leaf: the single hyperedge on its side has empty core by minimum incidence two. A finite oriented tree has a sink (follow outgoing edges until they terminate), necessarily a degree-three internal node. Its three branch edge sets $F_1,F_2,F_3$ are all small, and their partial widths are no greater than the original width by the same branch-decomposition cuts. Put $M_i=\partial F_i$ and $S=\bigcup_i M_i$. Every vertex of $S$ belongs to at least two group boundaries, so \eqref{mid} holds.
+
+Components $D_i$ of $G[V\setminus S]$ have all incident edges in one group $F_j$, by primal connectivity. Their neighborhoods lie in $M_j$, so deleting from $F_j$ to $F(D_i)$ satisfies \eqref{delete}, exactly as in Lemma~\ref{rec}. They are small as subsets of $F_j$ and feasible. Every residual hyperedge contained in $S$ belongs to some $F_j$ and all its vertices are incident to that group and in $S$, hence are in $M_j$. Thus this separator passes. The exact root equivalence follows for arbitrary hypergraphs.
+\section{Testing the separator by balanced omission colors}
+For a fixed separator $S$, the tests \eqref{child} and \eqref{residual} give an explicitly listed family $\mathcal W$ of subsets of $S$ (child neighborhoods and residual hyperedges). The test asks whether each $W\in\mathcal W$ is contained in at least one middle set. If $s=|S|\le k$, take all $M_i=S$; if $2s>3k$, reject. Otherwise put
+\[
+ d=s-k>0,\qquad u=s-3d\ge0.
+\]
+Equivalently choose three pairwise disjoint omission sets $U_i=S\setminus M_i$, each of size exactly $d$, with uncolored remainder $U_0$ of size $u$, satisfying
+\begin{equation}\label{omit}
+ P\cap U_3=\varnothing,\qquad
+ \text{every }W\in\mathcal W\text{ misses at least one of }U_1,U_2,U_3.
+\end{equation}
+Pairwise disjointness is exactly \eqref{mid}. Originally each omission set would need size at least $d$; shrinking to size exactly $d$ enlarges the middle sets up to size $k$, preserving all conditions. Thus \eqref{omit} is exact. We give two complementary methods.
+\subsection{When the omission sets are small}
+Assume $4d\le s$. Enumerate disjoint $U_1,U_2$ of size $d$ each. Build an auxiliary graph $Q$ on $S\setminus U_1$, adding a clique on $W\setminus U_1$ for every $W\in\mathcal W$ touching $U_1$. A set $W$ not touching $U_1$ already meets the second condition of \eqref{omit}; a set touching $U_1$ must not touch both $U_2$ and $U_3$, exactly when there is no edge of $Q$ between $U_2$ and $U_3$. Therefore an eligible last omission set is any $d$-element subset of
+\[
+ S\setminus\bigl(U_1\cup U_2\cup N_Q(U_2)\cup P\bigr).
+\]
+If this pool has fewer than $d$ vertices, reject the guess. Otherwise select any $d$ of them. The leftover set is $U_0$. This is sufficient and necessary, since any feasible coloring has the enumerated first two omission sets and its third set in exactly this pool. Here $N_Q$ is the union of neighbors, whether or not it also contains some vertices of $U_2$ (these are already excluded). Only direct adjacency across the colors matters; uncolored vertices may separate them.
+
+The number of guesses is the multinomial coefficient with parts $(d,d,s-2d)$. Weighting these parts by $(1/2,1/2,1)$ in the expansion of $(1/2+1/2+1)^s=2^s$ gives
+\[
+ \binom{s}{d,d,s-2d}\le 2^{s+2d}\le 2^{3s/2}.
+\]
+Each test polynomial in the explicit input size, since construction of clique edges and neighborhood computation is polynomial.
+\subsection{When the omission sets are large}
+Assume $4d\ge s$. Enumerate $U_1$ of size $d$ and $U_0$ of size $u$, disjoint. Put $R=S\setminus(U_1\cup U_0)$, of size $2d$. The remaining problem is a partition of $R$ into colors $U_2,U_3$ of size $d$ each. On $R$ add a clique on $W\cap R$ for each $W\in\mathcal W$ touching $U_1$. Since all vertices of $R$ must receive color 2 or 3, every component of this graph must be monochromatic; this condition exactly prevents any $W$ touching all three omitted sets. Sets not touching $U_1$ impose no constraint. Vertices of $P\cap R$ must have color 2, so force every component containing one of them to color 2. After subtracting the sizes of all forced components from $d$, a classical exact subset-sum over the remaining component sizes decides whether exactly $d$ vertices can be colored 2. The remainder is then color 3 with size $d$. Sizes are bounded by $s$, so this test is polynomial, including the case in which forced components alone exceed $d$.
+ 
+The enumeration count is the multinomial with parts $(d,2d,s-3d)$. Weighting by $(1/2,1,1/2)$ in the same expansion of $2^s$ yields
+\[
+ \binom{s}{d,2d,s-3d}\le 2^{2s-2d}\le2^{3s/2}.
+\]
+Thus in both cases the complete exact test takes
+\begin{equation}\label{alpha}
+ O^*(\alpha^s),\qquad\alpha=2^{3/2}=2\sqrt2 .
+\end{equation}
+No exponential parameter depending on the number of listed hyperedges or children is hidden: all clique constraints are formed by direct polynomial scans of the explicit family.
+\section{Running time and conclusion}
+For the small-state stage write $z=|K|$, $b=|N(K)|$, $a=z+b=|N[K]|$, and $x=n-a$. Smallness is $z\le x$. The connected-set enumeration lemma of Fomin and Villanger \cite{fv}, also source Lemma 21 of \cite{kkt}, applied to the primal graph lists connected subsets with these core and neighborhood sizes in
+\[
+ O^*\left(\binom{a-1}{b}\right)
+ \subseteq O^*\left(\binom az\right)
+\]
+time. Computing their incident edge sets and checking exact normalized core equality are polynomial. There are polynomially many size pairs. Process the resulting states in increasing $|F(K)|$ as required by Lemma~\ref{rec}.
+
+For each state enumerate $S=P\cup T$ with $T\subseteq K$; verify all proper small child states, extract their neighborhood sets and the residual hyperedges, and apply the test \eqref{alpha}. Time summed per state is at most $O^*(\alpha^b(1+\alpha)^z)$. Multiplying by the bound on connected subsets with these sizes, we obtain for each size pair
+\begin{align*}
+ \binom az\,\alpha^b(1+\alpha)^z
+ &\le (1+1/\alpha)^a\alpha^z\alpha^b(1+\alpha)^z\\
+ &=(1+\alpha)^{b+2z}\le(1+\alpha)^n.
+\end{align*}
+The first inequality is a binomial-expansion term, $\binom az\alpha^{-z}\le(1+1/\alpha)^a$. The last uses $z\le x$, so $b+2z\le n$. State listing and polynomial bookkeeping fit the same bound. 
+
+At the global root enumerate all $S\subseteq V$ and check its child states and separator order. By \eqref{alpha}, the total time is $O^*((1+\alpha)^n)$ since $\sum_{S\subseteq V}\alpha^{|S|}=(1+\alpha)^n$. This proves Theorem~\ref{main} for each decision threshold $k$; searching $0\le k\le n$ adds a polynomial factor. Every component-size calculation and subset-sum is exact integer arithmetic, and all scans of hyperedges have polynomial complexity in the full explicit input. The base is $1+2\sqrt2<3.829$, since $2829^2>8\cdot1000^2$.
+
+\paragraph{Scope and checks.} The graph source's balanced-root idea and partial-decomposition lemmas underlie this new hypergraph star-state recurrence. We do not claim the first single-exponential algorithm for hypergraphs; the published $4^n$ result is prior. The separator's residual-edge coverage is explicit and is essential for hyperedges. The supplied exact diagnostic checks 125 hypergraph branchwidth values against independent brute edge-set partial decomposition DP (86 mixed-rank cases), and 840 separator omission-color tests against exhaustive four-color assignments, with the rational base inequality. These finite checks are supplementary. The author used substantial AI assistance in derivation and drafting. Independent internal mathematical checks have been performed on the recurrence and order test. No external peer review or full Lean formalization is claimed.
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{kkt} T. Kaneda, Y. Kobayashi and H. Tamaki, Fast and Practical Single-Exponential Algorithms for Branchwidth, IPEC 2026, LIPIcs 398, Article 24. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.24}{DOI:10.4230/LIPIcs.IPEC.2026.24}.
+\bibitem{kktold} T. Kaneda, Y. Kobayashi and H. Tamaki, earlier full preprint, \href{https://arxiv.org/abs/2605.17396}{arXiv:2605.17396v1}, May 17, 2026.
+\bibitem{fv} F. V. Fomin and Y. Villanger, Treewidth computation and extremal combinatorics, Combinatorica 32 (2012), 289--308. The connected vertex-set counting lemma used in \cite[Lemma 21]{kkt}.
+\end{thebibliography}
+\end{document}
