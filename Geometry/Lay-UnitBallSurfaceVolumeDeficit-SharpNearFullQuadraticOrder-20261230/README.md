@@ -10,3 +10,6 @@ The exact second-order coefficient and optimizing shapes remain undetermined. Th
 
 - [Paper](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
+
+
+[All dimensions and simultaneous intrinsic-volume deficit slopes](../Lay-UnitBallFixedVolume-AllIntrinsicVolumes-ExactCoupledDeficitSlopes-SimultaneousSharpQuadraticOrder-20261230/README.md).

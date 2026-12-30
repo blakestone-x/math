@@ -342,4 +342,7 @@
 
 | Formal mathematics | [Pathwidth five constructive schema](Graph-Theory/KimLidickyMasarikPfender-PackingColoring-Q14-PathwidthFive-FialaGolovachReduction-20261230/Lean/SpineSchema/README.md): actual indexed path decomposition, recursive spine/handle assembly and the width sequence 2–5 in 47 checked Lean declarations. |
 
+| Additive number theory | [Number-field polynomial difference power bounds](Number-Theory/PandeySaha-NumberFieldFurstenbergSarkozy-LogPowerAndRationalLocalizedPower-GammaTriangularIdealKernel-20261230/README.md): inverse power of log N over every number field, and power of physical N in rational-prime localizations; [arbitrary finite prime-ideal S-integer natural-grid extension](Number-Theory/PandeySaha-ArbitraryPrimeIdealSIntegerFurstenbergSarkozy-NaturalGridPowerSaving-BalancedDenominators-20261230/README.md) via balanced denominators and split-prime congruences. |
+| Convex geometry | [Sharp simultaneous intrinsic-volume deficit slopes](Geometry/Lay-UnitBallFixedVolume-AllIntrinsicVolumes-ExactCoupledDeficitSlopes-SimultaneousSharpQuadraticOrder-20261230/README.md): in every dimension all intrinsic-volume deficits have exact first-order slopes and sharp quadratic correction near full volume; one cap-packing family realizes every order simultaneously. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

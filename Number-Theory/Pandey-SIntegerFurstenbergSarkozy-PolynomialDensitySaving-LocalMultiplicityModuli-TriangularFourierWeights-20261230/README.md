@@ -7,3 +7,6 @@ This improves Pandey's inverse-power-of-log-log bound and our [preceding recipro
 - [Paper (PDF)](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
 - [Verification and source notes](VERIFICATION.md)
+
+
+**Generalizations:** [all number fields](../PandeySaha-NumberFieldFurstenbergSarkozy-LogPowerAndRationalLocalizedPower-GammaTriangularIdealKernel-20261230/README.md) and [arbitrary prime-ideal S-integer localization](../PandeySaha-ArbitraryPrimeIdealSIntegerFurstenbergSarkozy-NaturalGridPowerSaving-BalancedDenominators-20261230/README.md).

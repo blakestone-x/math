@@ -1,0 +1,5 @@
+# Mathematical verification and priority
+
+Independent mathematical reconstructions passed the 6,661-byte mixed-volume recurrence proof and the 5,303-byte all-intrinsic-volume profile addendum. Checks include normalized mixed area density, Codazzi Newton divergence, signs and eigenvalue bound, recurrence products and weighted prefix, positive correction, all-dimensional cap counts, support-rim survival, and uniform Taylor estimates for the simultaneous upper construction.
+
+Classical mixed-volume formulas and intrinsic-volume normalization are credited; planar fixed-volume perimeter optimization is prior (Bogosel 2024). The project's preceding 3D proof is independently audited and supplies a stronger dimension-specific constant. Focused historical and exact own/current searches distinguished Besau–Hoehner–Kur (IMRN 2021, 17456–17513, DOI10.1093/imrn/rnz277) and ordinary intrinsic-volume approximation by inscribed polytopes from this fixed-volume universal coupled profile. No exact second coefficient or higher-dimensional maximizer asserted.
