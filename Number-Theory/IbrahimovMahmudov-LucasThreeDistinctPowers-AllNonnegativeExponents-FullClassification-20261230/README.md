@@ -7,3 +7,5 @@ The new step is an elementary trace-polynomial congruence restoring a missing bo
 For Lucas base two, the five solutions are already classified by [Bugeaud–Cipu–Mignotte, Theorem 2.2](https://irma.math.unistra.fr/~bugeaud/travaux/Ribfinal1.pdf). Base one is trivial. Thus the classification covers every Lucas base.
 
 Run `python check.py` for the smallest positive exponent and `python check_zero.py` for exponent zero (which reruns the first certificate automatically). Both use Python's standard library and exact integer/Fraction arithmetic. The logs give the certified bounds and zero-solution counts.
+
+- [Lean formalization of the exponent-one arithmetic exclusion](Lean/LucasPowers/README.md)

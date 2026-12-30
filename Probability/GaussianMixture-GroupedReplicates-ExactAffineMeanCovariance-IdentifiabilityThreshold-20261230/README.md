@@ -7,3 +7,5 @@ For arbitrary Borel mixing laws with mean in an affine space parallel to U and c
 The proof uses Gaussian scatter factorization, a projected rank condition, analytic Fourier–Laplace uniqueness, and local differential annihilators. Finite-component grouped-mixture results and classical Gaussian scatter theory are separately credited.
 
 [Manuscript PDF](manuscript.pdf) · [TeX source](manuscript.tex)
+
+- [Sharp compact inverse and minimax stability](../GaussianMixtures-GroupedReplicates-SharpCompactInverse-WassersteinOrlicz-MinimaxRates-20261230/README.md)

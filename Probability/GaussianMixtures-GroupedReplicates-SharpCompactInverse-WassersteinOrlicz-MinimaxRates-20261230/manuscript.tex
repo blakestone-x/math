@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\title{Sharp compact inverse rates for grouped Gaussian mixtures\\with affine mean and covariance constraints}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider arbitrary compactly supported mixing laws on an affine family of Gaussian means and positive definite covariances, observed through independent groups with a common latent parameter in each group. At every identifiable group size, we prove sharp inverse moduli for all fixed finite Wasserstein orders and for sub-Gaussian Orlicz--Wasserstein distance. If means can vary, the finite-order modulus is of order $\log\log(1/\delta)/\log(1/\delta)$ for density discrepancy $\delta$; for covariance-only families it is of order $1/\log(1/\delta)$. The Orlicz moduli are the square roots of these orders. Sharpness holds on every parameter neighborhood, even for smooth mixing alternatives. Corresponding minimax estimation rates follow, together with exponentially accurate recovery of separated polynomial features on the appropriate logarithmic scale. The main ingredient is a weighted-degree moment bound from one bounded open observation box, supplied exactly by the affine identifiability criterion.
+\end{abstract}
+
+\section{Model and statements}
+
+Let $U$ be a $d\times a$ matrix with orthonormal columns and let $E_1,\ldots,E_b$ be an orthonormal basis of a subspace $V$ of real symmetric $d\times d$ matrices. Fix $\mu_*\in\R^d$ and symmetric $\Sigma_*$. Write
+\[
+ \mu(u)=\mu_*+Uu,\qquad
+ \Sigma(h)=\Sigma_*+\sum_{j=1}^b h_j E_j,\qquad
+ \Omega=\{(u,h):\Sigma(h)>0\}.
+\]
+Assume $\Omega$ is nonempty and $D=a+b>0$. Let $K\subset\Omega$ be nonempty compact. For a probability $G$ on $K$, let $P_G$ denote the joint law of $m$ observations $(X_1,\ldots,X_m)$ which, conditional on one parameter $(u,h)$ drawn from $G$, are independent $N_d(\mu(u),\Sigma(h))$. We use Euclidean distance on these parameter coordinates, and $\TV(P,Q)=|P-Q|(\R^{dm})/2$.
+
+The companion identifiability theorem \cite{companion} characterizes all group sizes by the full-rank condition for the polynomial observation map
+\[
+ T(t_1,\ldots,t_m)=(\eta,\ell),\qquad
+ \eta=U^T\sum_i t_i,\quad
+ \ell_j=\tfrac12\sum_i t_i^T E_j t_i.
+ \tag{1}
+\]
+Specifically, its differential has rank $D$ somewhere if and only if there are $s\in\R^d$ and $Y\in\R^{d\times(m-1)}$ such that
+\[
+ H\in V,\quad HY=0,\quad Hs\in\operatorname{range} U
+ \quad\Longrightarrow\quad H=0.
+ \tag{2}
+\]
+The equivalence follows by decomposing the $t_i$ along their sum $s$ and the orthogonal residual coordinates, so that $\sum_i t_it_i^T=ss^T/m+YY^T$. It characterizes injectivity of $G\mapsto P_G$ for arbitrary Borel mixing laws on $\Omega$. This includes $m\ge d+1$ for unrestricted mean and full unknown covariance, and $m\ge d$ for any proper affine mean restriction with full unknown covariance. For the rest of the paper impose (1)--(2), except where noted.
+
+For $0<\delta<e^{-e}$ define
+\[
+ L=\log(1/\delta),\qquad
+ J(\delta)=
+ \begin{cases}L/\log L,&a>0,\\ L,&a=0.\end{cases}
+ \tag{3}
+\]
+For $1\le p<\infty$ use the usual $p$-Wasserstein metric. Also let
+\[
+ W_{\psi_2}(G,H)=\inf_{\gamma\in\Gamma(G,H)}
+ \inf\{\lambda>0:\int e^{|x-y|^2/\lambda^2}\,d\gamma(x,y)\le2\}.
+ \tag{4}
+\]
+This is an Orlicz--Wasserstein metric (see, e.g., \cite{sturm,nguyenle}).
+
+\begin{theorem}[Sharp inverse moduli]\label{main}
+For every compact $K\subset\Omega$ there are constants such that, uniformly for probabilities $G,H$ on $K$ with $\TV(P_G,P_H)\le\delta$,
+\[
+ W_p(G,H)\le C_p J(\delta)^{-1}\quad(1\le p<\infty),\qquad
+ W_{\psi_2}(G,H)\le C J(\delta)^{-1/2}.
+ \tag{5}
+\]
+The respective orders are sharp whenever $K$ contains a relative open ball in $\Omega$. More generally the lower bounds require only a positive-length mean-only segment when $a>0$, or a covariance segment when $a=0$. In a relative open ball the lower alternatives can be chosen to have smooth densities in all $D$ coordinates. All assertions remain true with Hellinger discrepancy in place of total variation. If (2) fails and $K$ contains a relative open ball, even exact equality of group laws need not identify the mixing law.
+\end{theorem}
+
+\begin{theorem}[Separated features]\label{features}
+Suppose $G_0$ is supported on disjoint nonempty compact sets $A,B\subset K$, with $\dist(A,B)>0$, and let $Q=\{x:\dist(x,A)\le\dist(x,B)\}$. For every fixed polynomial $f$ in parameter coordinates,
+\[
+ \left|\int_Q f\,dG-\int_A f\,dG_0\right|
+ \le C_f \exp\{-c_f J(\delta)\},
+ \qquad \TV(P_G,P_{G_0})\le\delta.
+ \tag{6}
+\]
+Also, with $S_0=\supp G_0$,
+\[
+ G\{x:\dist(x,S_0)\ge t\}\le2e^{-cJ(\delta)t^2},\quad t>0.
+ \tag{7}
+\]
+In particular, the mass, center and root mean squared spread of the fitted cell of an isolated atom of mass bounded below are recovered with errors of order $\exp(-cJ(\delta))$.
+\end{theorem}
+
+\begin{theorem}[Minimax estimation]\label{minimax}
+For $N$ independent groups and any fixed $p\in[1,\infty)$, the minimax expected $W_p$ error over mixing probabilities on $K$ is at most $C_p/J(1/N)$, and the corresponding $W_{\psi_2}$ error is at most $C/\sqrt{J(1/N)}$. These orders are sharp under the segment hypotheses of Theorem~\ref{main}. The same estimator admits expected error $C_f e^{-c_f J(1/N)}$ for the fixed separated features in Theorem~\ref{features}.
+\end{theorem}
+
+Constants throughout may depend on the fixed dimension, group size, affine family, compact set and (where used) the fixed order or feature. No uniformity as these parameters grow is asserted. The covariance-only phase is substantively different: its separated-feature errors are polynomial in the observed density error or the number of groups. Theorem~\ref{features} treats fixed comparison cells, not an algorithm for discovering unknown isolated atoms.
+
+For known common covariance, Gaussian location-mixture inverse problems have a substantial literature, including \cite{nguyen,dedecker,wuyang}. In particular Nguyen, Le, Bariletto and Ho \cite[Theorems 1--2]{nguyenle} establish the sharp sub-Gaussian Orlicz modulus and local feature bounds on the location scale in (3) using binomial smoothing and localized moments. We use their binomial method explicitly below. Our setting allows the covariance to vary across the latent distribution, with identification supplied by the grouped observations and affine rank criterion; the central estimate simultaneously resolves mixed mean and covariance moments. This differs also from an unknown covariance shared by the entire latent distribution. Prior results about finite-component mixture estimation and moment matching are not claims of novelty here.
+
+\section{Weighted moment recovery}
+
+\begin{lemma}[Moment bound]\label{mom}
+Let $\nu=G-H$ and $\TV(P_G,P_H)\le\delta$. For multi-indices $\alpha,\beta$ with $n=|\alpha|+2|\beta|\ge1$,
+\[
+ \left|\int u^\alpha h^\beta\,d\nu\right|
+ \le\sqrt\delta\, C^n n^{|\alpha|/2}.
+ \tag{8}
+\]
+\end{lemma}
+\begin{proof}
+By full rank and the inverse function theorem (fix the unused input coordinates), a fixed open rectangular box $B_0\subset\R^D$ is contained in the image of a bounded neighborhood of $t=(t_i)_{i=1}^m$. Write $|t|\le M$ for its bound. Let $P=P_G-P_H$, $Z=\sum_i t_i\cdot(X_i-\mu_*)$, and $c(t)=\frac12\sum_i t_i^T\Sigma_*t_i$. Consider the entire function of $z\in\mathbb C$
+\[
+ F_t(z)=e^{-z^2c(t)}\int e^{zZ}\,dP
+ =\int e^{z u\cdot\eta+z^2 h\cdot\ell}\,d\nu .
+\]
+Conditional on any parameter in $K$, $Z$ is Gaussian with uniformly bounded mean and variance for $|t|\le M$. Since $|P|\le P_G+P_H$ and $|P|(\R^{dm})\le2\delta$, Cauchy--Schwarz yields, using the Gaussian moment generating function,
+\[
+ |F_t(z)|\le C\sqrt\delta\exp\{C(|z|+|z|^2)\}.
+\]
+The same bound without $\sqrt\delta$ on either group measure provides holomorphic domination on compact disks. Cauchy's estimate on $|z|=\sqrt n$ bounds the coefficient $[z^n]F_t$ by $\sqrt\delta C^n n^{-n/2}$. It is the polynomial
+\[
+ Q_n(\eta,\ell)=
+ \sum_{|\alpha|+2|\beta|=n}
+ \frac{\eta^\alpha\ell^\beta}{\alpha!\beta!}\int u^\alpha h^\beta\,d\nu .
+ \tag{9}
+\]
+Thus this bound holds on $B_0$. Any polynomial of total degree at most $n$ bounded by $M_0$ on that box has every coefficient bounded by $M_0 C_{B_0}^{n}$: rescale a smaller closed rectangle to $[-1,1]^D$ and expand in products of the Chebyshev polynomials $T_j$. Cosine orthogonality bounds the coefficients of that expansion by $2^D M_0$. The recurrence $T_{j+1}=2xT_j-T_{j-1}$ bounds its ordinary coefficient sum after fixed affine rescaling by $C^{j+1}$. Summation over at most $(n+1)^D$ terms absorbs the remaining factors into $C_{B_0}^n$ for $n\ge1$.
+
+Apply this to (9). Since $\alpha!\beta!\le n^{|\alpha|+|\beta|}$ and $n=|\alpha|+2|\beta|$, the resulting exponent is $|\alpha|/2$, proving (8).
+\end{proof}
+
+Consequently, for any family of polynomials $p_k$ of total degrees $\le C_0 k$ and ordinary coefficient sums $\le e^{C_0 k}$,
+\[
+ \left|\int p_k\,d\nu\right|\le
+ \begin{cases}
+ \sqrt\delta\,e^{C_1 k\log(k+1)},&a>0,\\
+ \sqrt\delta\,e^{C_1 k},&a=0.
+ \end{cases}
+ \tag{10}
+\]
+The coefficient of degree zero integrates to zero. The constant $C_1$ depends on fixed $C_0$; in each use below we take $k$ a sufficiently small fixed multiple of $J$ (integer part), so that (10) is $\le e^{-L/4}$. A fixed affine change of parameter coordinates does not change the form of (10).
+
+\section{Positive polynomial transport kernels}
+
+\subsection{Every fixed finite Wasserstein order}
+
+Rescale a containing coordinate box to $[-1,1]^D$ and fix $p<\infty$. Choose integer $r\ge2$ with $2r>p+1$. For $q\ge2$, let $j_{q,r}$ be the normalized, even, nonnegative density on the circle proportional to
+\[
+ \left(\frac{\sin(qt/2)}{\sin(t/2)}\right)^{2r}.
+\]
+Its trigonometric degree is $r(q-1)$. The normalization integral is comparable to $q^{2r-1}$: the integrand is at least a constant times $q^{2r}$ on $|t|\le 1/q$ and is bounded by $C\min(q^{2r},|t|^{-2r})$ everywhere on $[-\pi,\pi]$. Splitting there also proves
+\[
+ \int_{-\pi}^{\pi}|t|^p j_{q,r}(t)\,dt\le C_p q^{-p}.
+ \tag{11}
+\]
+
+Given a parameter $x$, let $\theta_i=\arccos(x_i)$. Independently in each coordinate draw a uniform sign $\sigma_i$ and an angle $T_i$ with density $j_{q,r}$. Set $\phi_i=\sigma_i\theta_i+T_i$ modulo $2\pi$ and $x'_i=\cos\phi_i$. The random output law of $x'$ given input $G$ is denoted $S_qG$. Since $\cos(\sigma_i\theta_i)=x_i$, (11) gives via this coupling
+\[
+ W_p(G,S_qG)\le C_p q^{-1}.
+ \tag{12}
+\]
+The conditional angle density in coordinate $i$ is
+\[
+ \tfrac12\{j_{q,r}(\phi_i-\theta_i)+j_{q,r}(\phi_i+\theta_i)\}.
+\]
+Expanding the even density in cosines, this is a polynomial in $x_i$ because $\cos(j\theta_i)=T_j(x_i)$. Fourier coefficients of a probability density have bounded magnitudes; the Chebyshev recurrence therefore gives ordinary coefficient sum at most $\exp(C_rq)$ uniformly in $\phi_i$. The product angle density is a polynomial of total degree at most $Dr(q-1)$ and coefficient sum at most $\exp(C_{r,D}q)$, uniformly on the angle torus. By (10) with $q=\lfloor cJ\rfloor$ for small enough $c$, the two angle densities under $G,H$ differ by at most $\exp(-L/4)$ pointwise. Their total variation, and hence that of $S_qG,S_qH$, is bounded by $C\exp(-L/4)$. On a bounded box maximal coupling bounds $W_p$ by the box diameter times total variation to power $1/p$. Apply the triangle inequality with (12) on both sides to get the first bound of (5). The intermediate measures need only lie in the ambient box.
+
+\subsection{Sub-Gaussian Orlicz transport}
+
+We now adapt the binomial smoothing argument of Nguyen et al.\ \cite[Theorem 1]{nguyenle}. Rescale to $[0,1]^D$ and for a parameter $x$ independently draw $Z_i=\mathrm{Binomial}(k,x_i)/k$. Denote the rounded law by $B_kG$. Hoeffding's inequality and the union bound give
+\[
+ \Pr(|Z-x|>t\mid x)\le 2D e^{-2kt^2/D}.
+\]
+Integrating this tail for sufficiently large fixed $A$ gives
+\[
+ \E\exp(k|Z-x|^2/A)\le2.
+\]
+Thus $W_{\psi_2}(G,B_kG)\le C/\sqrt k$. Every grid mass of $B_kG$ is the integral of a polynomial
+\[
+ \prod_i {k\choose j_i}x_i^{j_i}(1-x_i)^{k-j_i},
+\]
+with degree at most $Dk$ and coefficient sum bounded by $4^{Dk}$. Applying (10) and summing over the $(k+1)^D$ grid nodes, for $k=\lfloor cJ\rfloor$ with small enough $c$ we get
+\[
+ \TV(B_kG,B_kH)\le e^{-L/8}.
+\]
+On a bounded box of diameter $M$, maximal coupling with failure probability $\eps$ gives an Orlicz coupling cost at most $M/\sqrt{\log(1+1/\eps)}$ (zero if $\eps=0$). Indeed its exponential moment is at most $1+\eps(e^{M^2/\lambda^2}-1)$. The Orlicz triangle inequality follows by gluing couplings, the ordinary distance triangle inequality and convexity of $\psi_2(t)=e^{t^2}-1$ with weights proportional to the two feasible norms. It now gives
+\[
+ W_{\psi_2}(G,H)\le C k^{-1/2}+C L^{-1/2}\le C'J^{-1/2}.
+\]
+By doubling this bound if necessary to obtain a feasible coupling, Markov's inequality provides one coupling $\gamma$ with
+\[
+ \gamma\{|x-y|\ge t\}\le 2e^{-cJt^2},\qquad t>0.
+ \tag{13}
+\]
+
+\section{Sharp lower bounds}
+
+Let a segment $\vartheta_0+[0,l]v$ of length $l>0$ and unit parameter direction $v$ lie in $K$, choosing a mean direction when $a>0$ and a covariance direction otherwise. We may shorten it to a fixed smaller positive length. Let $f_s$ be the group density at $\vartheta_0+sv$. The following derivative bounds hold uniformly on the segment:
+\[
+ \|\partial_s^k f_s\|_1\le
+ \begin{cases}C_0^k\sqrt{k!},&\text{mean segment},\\
+ C_1 k! r_0^{-k},&\text{covariance segment},
+ \end{cases}
+ \tag{14}
+\]
+for some $r_0>0$.
+
+For the mean segment, whitening and rotation transform the derivative into that of a one-dimensional shift of a standard Gaussian, with scale the norm of the whitened mean displacement in the joint observation. The factor in the density is the probabilists' Hermite polynomial $\mathrm{He}_k$. The identity $\E[\mathrm{He}_k(Z)^2]=k!$ for standard normal $Z$ follows by comparing coefficients in $\E[e^{tZ-t^2/2}e^{rZ-r^2/2}]=e^{tr}$. Cauchy--Schwarz proves the first bound.
+
+For a covariance segment, the joint covariance varies as $C_s=C_0+sA$. Write its complex extension as $C_{s+z}=C_s^{1/2}(I+zB_s)C_s^{1/2}$, with $B_s=C_s^{-1/2}AC_s^{-1/2}$ uniformly bounded and real symmetric. Choose $r_0$ small enough that $|z\lambda|\le1/4$ for each eigenvalue $\lambda$ of every $B_s$ and $|z|\le r_0$. Then $\Re(1+z\lambda)^{-1}\ge 1/2$ and $|1+z\lambda|\ge 3/4$. The holomorphic Gaussian density (with the local determinant branch) is bounded in absolute value by an integrable Gaussian envelope with uniform integral, using whitening at $s$. Cauchy's formula pointwise and integration prove the second bound. These same estimates justify differentiation and Taylor remainders in $L^1$.
+
+\subsection{Finite-order transport}
+
+For integer $k\ge2$ let $G_k-H_k$ be the signed measure
+\[
+ 2^{1-k}\sum_{j=0}^k(-1)^j {k\choose j}\delta_{\vartheta_0+(jl/k)v},
+\]
+whose positive and negative parts are probabilities. Cumulative signed mass on the $j$-th interval is $2^{1-k}(-1)^j{k-1\choose j}$ by Pascal's identity. Collinearity and the one-dimensional transport formula give $W_1(G_k,H_k)=l/k$, hence the same lower bound for every $W_p$, $p\ge1$. The observed density difference is a $k$-fold finite difference of step $l/k$. Repeated integration of the derivative and (14) show
+\[
+ \TV(P_{G_k},P_{H_k})\le
+ \begin{cases}(C/\sqrt k)^k,&\text{mean},\\
+ C2^{-k},&\text{covariance}.
+ \end{cases}
+ \tag{15}
+\]
+For the second bound shorten $l$ so that $l\le r_0$; the signed normalization contributes $2^{1-k}$ and $k!\le k^k$. For the first use $\sqrt{k!}\le k^{k/2}$. Choosing $k$ a sufficiently large multiple of $J$ enforces distance $\le\delta$ and proves the finite-order lower.
+
+\subsection{Orlicz transport}
+
+Remote moment-matching weights give a stronger Orlicz lower (cf.\ \cite[Proposition 5]{nguyenle} in the location-mixture setting). Set $x_j=jl/[2(k-1)]$ for $j=0,\ldots,k-1$ and $x_k=l$. Define
+\[
+ w_j=\left(\prod_{i\ne j}(x_j-x_i)\right)^{-1}.
+\]
+By the leading coefficient of Lagrange interpolation, these weights annihilate every polynomial of degree $<k$. Let $S$ be their common positive and absolute negative sum, and set $G_k-H_k=S^{-1}\sum_j w_j\delta_{\vartheta_0+x_jv}$. The remote weight $w_k$ is positive and at least $l^{-k}$. For $j<k$,
+\[
+ |w_j|\le (2/l)\left(\frac{2(k-1)}l\right)^{k-1}\frac1{j!(k-1-j)!},
+ \qquad |w_k|\le(2/l)^k.
+\]
+Sum these bounds and use $(k-1)!\ge((k-1)/e)^{k-1}$ to see that $S\le(C/l)^k$. Thus the remote atom of $G_k$ has mass at least $C^{-k}$ and lies at distance at least $l/2$ from all of $H_k$. Every coupling in (4) has at least this mass traveling at least $l/2$, giving $W_{\psi_2}(G_k,H_k)\ge c/\sqrt k$.
+
+Taylor expand the density $f_s$ at $s=0$ through degree $k-1$. Its integrated remainder has norm at most $l^k/k!\sup_s\|\partial_s^k f_s\|_1$. The polynomial terms vanish against the signed weights, whose total absolute mass after normalization is two. Thus (14) bounds observed total variation by $(C/\sqrt k)^k$ in the mean case (using $k!\ge(k/e)^k$) and $C(l/r_0)^k$ in the covariance case. Shorten the segment to $l<r_0/2$ and choose a sufficiently large multiple $k$ of $J$ as above. This proves sharpness of the second order in (5).
+
+If $K$ contains a relative open ball, the finite-order pair may be convolved in parameter coordinates with a common smooth probability bump of radius $l/(10k)$, losing at most $2l/(10k)$ in $W_1$. The Orlicz pair can instead be convolved with a fixed bump of radius less than $l/16$, preserving remote mass with a fixed positive transport gap. Choose the segment inside the ball and all bumps sufficiently small to remain there. The derivative estimates (14) are uniform on the shifted segments, and cancellation still applies on each shifted segment. The total variation bounds are unchanged up to constants. This proves smooth sharpness. Finally, the standard comparisons $H^2\le C\TV$ and $\TV\le C H$ between total variation and Hellinger distance preserve all the orders in (3)--(5). The failure of identification when (2) fails is the local smooth counterexample of \cite{companion}, which can be placed inside any parameter ball.
+
+\section{Separated features}
+
+Write $\Delta=\dist(A,B)>0$ and $Q=\{x:\dist(x,A)\le\dist(x,B)\}$. Formula (13), applied to $G,G_0$, immediately implies (7). For (6), retain the binomial rounding $Z$ in a containing box (with fixed rescaling) and put
+\[
+ a_k(x)=\Pr(Z\in Q\mid x).
+\]
+It is a polynomial by summation of binomial grid masses, of degree $\le Dk$ and coefficient sum $\le e^{Ck}$, with $0\le a_k\le1$. The conditional displacement tail from the binomial construction holds also in the original coordinates with adjusted constants.
+
+If $x$ lies within $\Delta/8$ of $A$ or of $B$, the corresponding side of the partition is determined and a displacement of less than $\Delta/4$ stays on that side. Hence
+\[
+ |a_k(x)-1_Q(x)|\le C e^{-ck\Delta^2}
+\]
+for such $x$. The remaining set in $K$ lies at distance at least $\Delta/8$ from $A\cup B$. It has $G_0$ mass zero and, by (13), $G$ mass at most $2e^{-cJ\Delta^2}$. Replacing $1_Q$ by $a_k$ in the bounded integrands $f1_Q$ thus costs at most $C_f e^{-c'J}$ for each of $G,G_0$, when $k=\lfloor cJ\rfloor$. The polynomial $fa_k$ itself obeys (10), and its integral difference is at most $e^{-L/4}$. On $G_0$, $1_Q=1_A$. This proves (6).
+
+If $A$ is an isolated atom $x_0$ of mass $\ge w>0$, choose $f=1$, coordinate functions and $|x-x_0|^2$. The fitted cell mass is within the indicated error and hence $\ge w/2$ for sufficiently small $\delta$. Dividing by this mass controls the conditional center and mean squared spread, and taking a square root for root mean squared spread only changes the exponential constant. These are direct extensions of the separated-feature setting in \cite[Theorem 2]{nguyenle} to the grouped affine model.
+
+\section{Statistical consequences}
+
+Let $N$ independent groups be observed. Since $K$ is compact and all covariances are positive definite, all observed group densities are uniformly Lipschitz on $\R^{dm}$ and have common Gaussian tail bounds (their means and covariance eigenvalues are uniformly bounded, with eigenvalues bounded away from zero). Set $p_0=dm$, choose $R_N=C\sqrt{\log N}$ with $C$ sufficiently large that the total outside $[-R_N,R_N]^{p_0}$ is $O(N^{-2})$, and partition this cube into equal small cubes of side comparable to $N^{-1/(p_0+2)}$. Form a histogram with empirical cell masses and constant density in each cell; assign the empirical outside mass to any fixed probability density supported outside the cube.
+
+With $w$ the small-cell side and $M_N=O((R_N/w)^{p_0})$ their number, the expected total variation error is at most
+\[
+ C\{R_N^{p_0}w+\sqrt{M_N/N}+N^{-2}\}\le N^{-c_0}
+ \tag{16}
+\]
+for some $c_0>0$ and all large $N$. Indeed the approximation error inside is bounded by Lipschitz continuity, the sum of absolute cell frequency deviations has expectation at most $\sqrt{M_N/N}$ by their individual binomial variances and Cauchy--Schwarz, and the omitted tail contribution is bounded in expectation by twice its true mass.
+
+The mixing probabilities on $K$ form a weakly compact metric space. The Gaussian parameter-to-density map is continuous in $L^1$, uniformly on $K$, by dominated convergence and a common Gaussian envelope. It follows that weak convergence of mixing measures implies total variation convergence of their group densities (for example, couple the parameters in Wasserstein distance on $K$ and use uniform continuity). Choose a countable dense set of candidates on $K$ and take the first whose group density is within $N^{-1}$ of the infimum of total variation distances to the histogram. This estimator is measurable, since the distance functions are measurable and the infimum is countable. Denote it by $\widehat G_N$. Approximating the true law by candidates and using the triangle inequality shows
+\[
+ \TV(P_{\widehat G_N},P_G)\le 2\TV(\text{histogram},P_G)+N^{-1}.
+\]
+By (16) and Markov's inequality, this is at most a fixed multiple of $N^{-c_0/2}$ except on an event of probability $O(N^{-c_0/2})$. Apply (5) or (6) on the good event and the uniform compact diameter (or bounded feature loss) on the bad event. Since $J(N^{-c})$ is comparable to $J(1/N)$ for fixed $c>0$, this proves the upper assertions of Theorem~\ref{minimax}. For conditional cell centers/spreads, arbitrary bounded conventions may be used when the fitted cell is empty; it is nonempty on the good event for large $N$.
+
+For the lower assertions, select the pairs above with single-group total variation $\le1/(4N)$. Their product laws have total variation at most $1/4$ by independently coupling the observations. For either metric, any estimator has sum of its two losses pointwise at least the distance between the two mixing alternatives. Integrating this inequality against the common part of the two product measures gives maximal expected risk at least $3/8$ times that distance. This yields the stated sharp orders. The local separated-feature assertion is an upper rate only.
+
+\begin{thebibliography}{99}
+\bibitem{companion} B. Stone, \emph{Sharp group sizes for identifying Gaussian mixtures with affine mean and covariance constraints}, companion manuscript, December 30, 2026.
+\bibitem{nguyenle} T. Nguyen, D. Le, N. Bariletto and N. Ho, \emph{Local latent recovery in infinite Gaussian mixtures: sharp near-polynomial rates}, arXiv:\href{https://arxiv.org/abs/2612.13478}{2612.13478}, 2026.
+\bibitem{nguyen} X. Nguyen, \emph{Convergence of latent mixing measures in finite and infinite mixture models}, Ann. Statist. \textbf{41} (2013), 370--400.
+\bibitem{dedecker} J. Dedecker and B. Michel, \emph{Minimax rates of convergence for Wasserstein deconvolution with supersmooth errors in any dimension}, J. Multivariate Anal. \textbf{122} (2013), 278--291.
+\bibitem{wuyang} Y. Wu and P. Yang, \emph{Optimal estimation of Gaussian mixtures via denoised method of moments}, Ann. Statist. \textbf{48} (2020), 1981--2007.
+\bibitem{sturm} K.-T. Sturm, \emph{Generalized Orlicz spaces and Wasserstein distances for convex-concave scale functions}, Bull. Sci. Math. \textbf{135} (2011), 795--802.
+\end{thebibliography}
+\end{document}
+

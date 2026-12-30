@@ -394,4 +394,8 @@
 
 | Algorithms | [All common rational edge-weight alphabets](Graph-Algorithms/AutePanolanPhilip-VertexColoringEdgeWeighting-AllCommonRationalAlphabets-QuadraticDirectAndPolynomialBitKernels-20261230/README.md): quadratic direct vertex-cover kernels, including mixed signs, and polynomial bit kernel when the common rational alphabet is part of the input. |
 
+| Topology | [Entire Hausdorff group-topology orders](Topology/YangZhang-HausdorffGroupTopologyOrders-ExactFiniteModuleLattices-Nondistributive-20261230/README.md): realizes every finite module submodule lattice, including nondistributive examples, with least Zariski/Markov topology. |
+| Statistics | [Sharp compact grouped Gaussian inverse rates](Probability/GaussianMixtures-GroupedReplicates-SharpCompactInverse-WassersteinOrlicz-MinimaxRates-20261230/README.md): matching Wasserstein and Orlicz/minimax rates, covariance-only faster, quantitative separated feature recovery. |
+| Formal mathematics | [Lucas exponent-one arithmetic exclusion](Number-Theory/IbrahimovMahmudov-LucasThreeDistinctPowers-AllNonnegativeExponents-FullClassification-20261230/Lean/LucasPowers/README.md): 50 declarations and actual final exclusion under the certified exponent caps. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
