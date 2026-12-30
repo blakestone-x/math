@@ -283,7 +283,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 - **[Rota–Baxter operators: complete class-two extension and classification](Algebra/BardakovSangare-RotaBaxter-ClassTwo-CompleteClassification-20261230/README.md).** Answers source Q8.2/Q8.3, all prescribed quotient-basis images in finitely generated torsion-free class≤2, integer linear Smith normal form existence criterion, explicit all noncentral parameters and rank-three spectral criterion. Literal printed Thm5.9 sign error gives a counterexample, verified independently. Class-two graded lifting only; no higher nilpotence or automorphism-orbit claim.
 
+
+- **[Prime positions in generalized arithmetic numerical semigroups](Number-Theory/KomatsuSong-NumericalSemigroups-GeneralizedAP-BoundedVariationApery-PrimeDistribution-20261230/README.md).** Exact uniform full position CDF for arbitrary generalized progression parameters; prime and integer position CDFs agree under bounded-variation truncated Apéry thresholds with large multiplicity and Frobenius/multiplicity. Explicit counterexample without regularity. Source special AP and two-generator results, Apéry and analytic number theory prior credited.
+- **[Moving convex projection diffusions: exact three speed regimes](Probability/Darapaneni-MovingConvexProjectionDiffusions-ThreeSpeedRegimes-20261230/README.md).** Source Q2 under fixed full-dimensional compact Hausdorff-Lipschitz shape path of uniform inradius and diameter, v_T→0: slow uniform equilibrium tracking, critical moving normal reflection, fast deterministic sweeping. Classical moving-domain penalization/sweeping credited, no general moving lower-dimensional result.
+
 ## Recent dated release ledger
+
+- **30 December, 06:32 UTC:** [Generalized arithmetic semigroup prime distribution](Number-Theory/KomatsuSong-NumericalSemigroups-GeneralizedAP-BoundedVariationApery-PrimeDistribution-20261230/README.md), [moving convex diffusion regimes](Probability/Darapaneni-MovingConvexProjectionDiffusions-ThreeSpeedRegimes-20261230/README.md).
 
 - **30 December, 06:30 UTC:** [Rota–Baxter complete classification and extension decision](Algebra/BardakovSangare-RotaBaxter-ClassTwo-CompleteClassification-20261230/README.md).
 
