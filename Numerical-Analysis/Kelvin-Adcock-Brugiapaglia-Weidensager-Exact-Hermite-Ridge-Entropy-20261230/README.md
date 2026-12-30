@@ -1,0 +1,5 @@
+# Exact best-s Hermite ridge approximation via infinite-occupancy information
+
+For an infinite-dimensional Gaussian ridge function, the tensor Hermite coefficient energies are multinomial histogram probabilities times one-dimensional Hermite energies. Exponential concentration of histogram information gives the exact best-s error from an explicit entropy cutoff. Regularly varying direction counts yield an exact tail asymptotic and leading constant; logarithmically varying counts yield a sharp stretched-log decay constant, including a factor sqrt(2) improvement of the source exponent in the exponential-direction setting. The results allow Hilbert-valued ridge profiles and regularly varying Hermite energy tails, including parity-constrained profiles. One-sided envelope results remove the arbitrary exponent loss in the source upper bound.
+
+Source: [Adcock–Brugiapaglia–Weidensager, arXiv:2612.45505v1](https://arxiv.org/abs/2612.45505), Eq. (4.7), Corollary 4.8. Classical infinite occupancy and regular variation methods are credited. Scope is ridge functions, not arbitrary operators, sums, or joint finite-dimensional transition.

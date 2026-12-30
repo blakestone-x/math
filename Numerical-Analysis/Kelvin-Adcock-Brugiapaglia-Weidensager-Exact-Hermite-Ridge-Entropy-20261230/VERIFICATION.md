@@ -1,0 +1,3 @@
+# Verification
+
+Two independent analytic reviews reconstructed the multinomial energy identity and Hilbert-valued extension, Poisson power sum bounds, regular-variation dyadic domination and derivative at one, logarithmic layer-cake asymptotics, exact Poisson-total conditioning bound, exponential upper/lower information tails, uniform cutoff over included and excluded degrees, and the exact error-tail constants. The one-sided polynomial and exponential upper-envelope results were also checked. All passed. No numerical experiment is necessary or claimed. Internal verification is not external peer acceptance.

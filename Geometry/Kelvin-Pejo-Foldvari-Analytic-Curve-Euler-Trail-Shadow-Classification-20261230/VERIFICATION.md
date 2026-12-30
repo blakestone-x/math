@@ -1,0 +1,10 @@
+# Verification and scope
+
+The manuscript's three clauses were independently reconstructed and passed by two nonauthor analytical reviewers on December 30, 2026. This is internal mathematical review, not external peer review or formal theorem-prover verification.
+
+- **Analytic image necessity.** Reviewers checked finite preimages, local normalization with a common linear functional, coprime exponents and the parity argument, folds and interval endpoints, finite-star neighborhoods and the compact one-manifold remainder, the continuous lift onto the split graph, edge-wise surjectivity and the Euler conclusion.
+- **Polynomial converse.** Reviewers checked the degree M+2, marked coincidences, mixed marked/unmarked pairs, the collision submersion on the open locus excluding jointly marked pairs, the derivative submersion even at each mark, countable-chart dimension arguments, and the compact quotient homeomorphism for loops and parallel edges. Both checked that the fourth scalar coordinate separates prescribed repeat values by more than the possible sine variation and that the derivative is nonzero at each cosine extremum.
+- **Shadow consequence.** Reviewers checked the exact earlier Dobbins–Kim–Montejano–Roldán-Pensado theorem and the Pejó–Földvári source theorem, the nonconstant projection condition, equivalence of contractibility and acyclicity for finite connected graphs, and the sharp coordinate-plane circle.
+- **Prior and limitations.** Classical analytic arc normalization and semialgebraic necessity are credited, particularly Fernando–Gamboa (2012), Fernando (2025), Kurdyka (2017), Ghomi–Howard, and Santos. The result concerns abstract graph realizations, not a prescribed embedded graph, and makes no claim for the unrestricted Dobbins question, higher-dimensional spheres, or planar realization of every Euler-trailable graph. Source/version, recent-literature and exact older-overlap searches support a distinct scoped contribution but do not certify absolute novelty.
+
+There were no claimed numerical tests, code executions, or formal proof checks; the argument is analytical.
