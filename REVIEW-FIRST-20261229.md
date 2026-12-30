@@ -244,7 +244,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - **[Brownian occupation phase transition: exact critical interface window](Probability/BudwaySasadaShkolnikov-BrownianOccupationPhaseTransition-CriticalInterfaceWindow-20261230/README.md).** Fluctuating Gaussian crossing at square-root time scale, uniform random profile and joint local path mixtures, endpoint trace-Palm law and critical truncation. Source inverse-time CLT and strict-side results credited, no general potential theorem.
 - **[Factorial conjugacy arithmetic core in Lean](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/lean/README.md).** Actual 28 declarations and 56 matching standard-or-fewer axiom reports: sparse modular shift matching, factorial compatibility, maximal-gap wedge support bound; group construction, decision runtime and undecidability prose.
 
+
+- **[Self-generated resource branching: sharp survival under diffusion, decay and bounded mortality](Probability/GluchowskiMenz-ResourceBranchingBrownian-DiffusionDecayBoundedMortality-20261230/README.md).** Full source predicted robustness for all finite resource diffusivity and decay, plus uniformly positive bounded state-dependent death rate (starvation-dependent subclass). Localized Feynman–Kac consumption, mortality-mark partition and colony growth. No unrestricted starvation, crowding or empirical claim.
+- **[Rational-function matrix specialization obstruction](Algebra/BodartDong-RationalFunctionMatrices-FiniteSpecializationObstruction-20261230/README.md).** A six-generator semigroup over Q(X) is not a group yet every finite-dimensional algebraic specialization, including finite jets, is a group; a rational loop automaton reverses its identity answer under every such specialization. Source-derived Remark 5.8 and Theorem 3.3 credited; not a Q(X) decidability solution.
+
 ## Recent dated release ledger
+
+- **30 December, 06:00 UTC:** [Sharp resource branching threshold](Probability/GluchowskiMenz-ResourceBranchingBrownian-DiffusionDecayBoundedMortality-20261230/README.md), [rational-function specialization obstruction](Algebra/BodartDong-RationalFunctionMatrices-FiniteSpecializationObstruction-20261230/README.md).
 
 - **30 December, 05:56 UTC:** [Positive-characteristic matrix group decision](Algebra/BodartDong-PositiveCharacteristic-IdentityGroupProblem-ComputableFieldBoundary-20261230/README.md), [Brownian interface law](Probability/BudwaySasadaShkolnikov-BrownianOccupationPhaseTransition-CriticalInterfaceWindow-20261230/README.md), [factorial conjugacy Lean core](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/lean/README.md).
 

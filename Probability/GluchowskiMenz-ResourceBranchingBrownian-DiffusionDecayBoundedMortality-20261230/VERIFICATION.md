@@ -1,0 +1,9 @@
+# Verification
+
+- Two frozen complete proof notes: 17,068-byte constant-mortality transport/decay theorem and 10,979-byte bounded state-dependent mortality theorem.
+- Independent root cold pass: HARD for both exact frozen proofs. Reconstructed localized Feynman–Kac consumption and discarded loss, mass balance and nonexplosion, adaptive newborn marks, source-style reserve/corral argument without future conditioning, accessibility, mandatory lower/upper mortality proposal partition, random corpse-count compensator bound and simultaneous newborn concentration. Clarified that the natural history reveals only elapsed driving increments.
+- Independent prior/audit worker: HARD for both exact frozen proofs. Independently re-derived localized consumed-resource lower bound, all threshold and accessibility arguments, and mortality partition with κ margin; explicitly verified the random-size good-child bound without conditioning on birth count.
+- Current source v2, introduction and exact theorem hypotheses directly inspected. Source explicitly predicts diffusion/decay robustness and leaves starvation-dependent mortality question open; original constant-mortality model credited.
+- Exact source/title/author and topic screening of live WRS catalog (14,045 entries), both own repositories, and focused current/historical literature searches found no matching exact extension. This is not a definitive absence proof.
+- Final manuscript integrates stronger theorem with constant case included. Two consecutive clean pdfLaTeX passes, no warnings or overfull/underfull boxes; all six final rendered pages visually inspected. Rebuild with pdflatex twice and standard AMS/geometry/hyperref packages.
+- Prose mathematical proof, not a Lean formalization or an external peer review; no announcement or submission performed.
