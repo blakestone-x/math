@@ -231,4 +231,6 @@
 
 | Random matrix theory | [Sharp exponential all-corank bounds for random band matrices](Probability/Kelvin-Han-Random-Band-Matrices-Sharp-Exponential-All-Corank-Transfer-20261230/README.md): exact rank-safe block transfer extends Han’s conjectured linear-bandwidth exponent to all coranks, real independent/symmetric entry models and logarithmic bandwidth; known dense theorems and December 10 Schur-method prior credited. Dual internal reviews; external priority provisional. |
 
+| Metric geometry | [All one-way polyhedral geodesic-equality metrics](Geometry/AlvarezPaiva-PolyhedralGeodesicEquality-PolynomialRidgeClassification-Dodecahedron-20261230/README.md): exact canonical polynomial-ridge classification without continuity, with an explicit nonlinear metric sharing every triangle equality of the regular dodecahedral norm. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
