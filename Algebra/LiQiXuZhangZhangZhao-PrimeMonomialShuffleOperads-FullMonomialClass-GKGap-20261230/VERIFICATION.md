@@ -1,0 +1,3 @@
+# Verification
+
+Two independently reconstructed mathematical audits passed both frozen arguments: the general comb classification (13,936 bytes) and bounded-branching reduction to the full monomial class (8,673 bytes). The actual source prime/just-infinite definition and ordered composition convention, Qi–Xu–Zhang–Zhao's shape estimates, and Fon-Der-Flaass–Frid's bi-infinite permutation theorem were checked; source prior gate found no exact matching monomial shuffle GK-gap theorem. The monomial hypothesis is essential to the proof and is not dropped. Coordinator compiled the integrated 15,718-byte LaTeX twice and visually inspected all seven pages. No undefined references; one negligible 0.23-point overfull box.

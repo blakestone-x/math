@@ -7,3 +7,5 @@ The method combines gamma-sector probability weights at real embeddings, triangu
 - [Paper (PDF)](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
 - [Verification and source notes](VERIFICATION.md)
+
+- [Multivariate scalar polynomial extension](../PandeySaha-MultivariateIntersectiveScalarPolynomials-AllNumberFields-SIntegerGrids-SmoothMultiplicityStrata-20261230/README.md)

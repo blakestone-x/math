@@ -355,4 +355,7 @@
 | Probability | [Two-fractional-exponent Gaussian rigidity](Probability/LaraBenitez-GaussianAbsoluteSum-NonID-MomentRigidity-TwoFractionalExponents-20261230/README.md): finite fourth moment and cumulant inequality for exact matching, all moments under Cramér, and Gaussian uniqueness for two distinct moment exponents under Cramér. Single-exponent AC question remains open. |
 | Formal mathematics | [S-integer arithmetic absorption in Lean](Number-Theory/Pandey-SIntegerFurstenbergSarkozy-PolynomialDensitySaving-LocalMultiplicityModuli-TriangularFourierWeights-20261230/Lean/Absorption/README.md): actual polynomial denominator clearing, exact progression coefficient divisibility, reduced rational phase absorption, 47 checked declarations. |
 
+| Additive number theory | [Multivariate intersective scalar polynomial differences](Number-Theory/PandeySaha-MultivariateIntersectiveScalarPolynomials-AllNumberFields-SIntegerGrids-SmoothMultiplicityStrata-20261230/README.md): all number fields and arbitrary finite prime-ideal localizations, with inverse-log-power and physical-range power savings respectively. |
+| Algebra | [Prime monomial shuffle-operad growth gap](Algebra/LiQiXuZhangZhangZhao-PrimeMonomialShuffleOperads-FullMonomialClass-GKGap-20261230/README.md): arbitrary finite arities, no Gelfand–Kirillov dimension strictly between one and two in the prime/just-infinite monomial classes. Nonmonomial case remains open. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
