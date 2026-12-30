@@ -18,6 +18,10 @@ The remaining dated entries below are a running research ledger, with exact sour
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 19:10 CST — joint Hausdorff dimension zero for Goldbach limit laws
+
+**[Anderson Q32.11 type-of-law](Number-Theory/Anderson-GoldbachSingularSeries-Q3210-Q3218-SharpBinaryTail-AndQuaternaryEdge-20261230/JointHausdorffDimensionZero/README.md).** Every finite vector of binary or quaternary log singular-series variables, including mixed types and finite convolutions, is carried by a Borel set of Hausdorff dimension zero. With source's prior absence of atoms, joint laws are singular continuous. Classical scalar singularity and Garcia's dimension-zero method credited; novel claimed scope is general sparse finite categorical vector entropy lemma and the source's exact joint models. No arithmetic Kolmogorov rate in this packet. Dual hard internal audits; priority provisional.
+
 ### 19:07 CST — all-radii formal-ball counterexample and canonical prime-centered inverse
 
 **[Zhao–Xu Q8.1](Topology/ZhaoXu-DiscreteFormalBalls-Q81-AllRadii-CompleteZeroDimensional-TwoPointSpheres-20261230/README.md).** For every prescribed strictly decreasing positive radius sequence converging to zero, construct a complete separable zero-dimensional metric base with every admissible sphere exactly two points, yet the discrete formal-ball model is quasicontinuous and not quasialgebraic. No nonempty finite F with F≪F; arbitrary small bi-Lipschitz perturbation to an algebraic ultrametric model. Source criteria and earlier scaling examples credited, dual hard audits.

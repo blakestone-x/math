@@ -12,3 +12,6 @@ The latest author's v15 already proves exact eight-interval support at h=±2^a a
 The proofs use source-specific Mertens/PNT and Laplace/Chernoff estimates, with Weingartner's ordinary-integer Euler-product tail methods credited. No individual Goldbach counts, finite-prime Kolmogorov rate, or unrestricted Chowla claim.
 
 AI-assisted proofs and independent mathematical review, not external peer review or formal Lean verification. Priority provisional.
+
+
+[Joint dimension-zero and singular continuous limit laws (Q32.11 type)](JointHausdorffDimensionZero/README.md): exact finite-dimensional categorical entropy method, prior scalar results credited.
