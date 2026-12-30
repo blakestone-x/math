@@ -1,0 +1,9 @@
+# Verification
+
+- Primary source: Yirong Yang, arXiv:2612.45827v1, Examples 3.8 and 3.9, Eq. (8), Theorem 3.11. The front, central tetrahedron, both back relabelings and ordinary nonpartitionability are prior. Both source examples are PL balls.
+- Author exact integer doubled-weight certificate: each ball has 31 tetrahedra, f-vector (1,12,52,72,31), 61 nonzero intervals with 60 doubled weights 1 and one doubled weight 2. Every one of 168 faces (including empty) has exact doubled coverage 2. No solver needed to verify; the candidate was initially generated with LP and reconstructed exactly.
+- Independent nonauthor review A: full PASS. Independently transcribed front and back relabelings; face-first bitmask replay verifies all 336 faces and 122 distinct valid intervals. Independently checked shelling orders and both PL boundary-disk attachments. Code: independent-checker.py.
+- Independent nonauthor review B: full PASS. Separately transcribed front, back-A and back-B facet lists directly rather than using author relabeling code. Face-first independent exact replay checked 20,496 face/interval incidence tests, all 336 faces, and 122 distinct nonzero intervals, along with topology/attachments. Code: independent-replay.js.
+- All three solver-free replays executed and passed; they verify the same two witnesses, so face/interval counts are not added across replays. No claim of a separate LP discovery.
+- Standalone manuscript: two PDFTeX passes, one page, no warnings/overfull, visual inspection. No formal proof assistant or external peer review.
+- Prior and scope: source ordinary nonpartitionability and ball topology are credited; the new contribution is exact positive fractional feasibility for these particular balls. Shared same-source rolling-90-day/older priority review accompanies the negative result; no broad equivalence or all-small-balls claim, no minimum-size or sphere claim.

@@ -1,0 +1,9 @@
+# Sharp CAT curvature of convex polyhedral quasihyperbolic metrics
+
+**Scope:** finite full-dimensional proper open convex intersections of halfspaces in Euclidean dimension at least two. The theorem treats both bounded and unbounded polyhedra.
+
+The sharp global CAT upper bound is exactly the largest of the intrinsic curvatures (-|g_I|^2) over balanced realized medial strata of dimension at least two (where (g_I) is the projection of each active unit inward normal onto the common tangent). A positive-dimensional stratum is locally geodesically convex precisely when its projected normal belongs to the convex hull of its active normals; otherwise no nonconstant geodesic subarc lies in it. The same formula for exposed active subfaces gives the sharp local CAT germ. Zero global bound occurs exactly when the maximum-inball center set has affine dimension at least two.
+
+The argument uses the soft minimum of affine boundary distances, its covariance Hessian, a compactness and face-exposure argument for curvature limits, and exact geodesic convexity for sharpness. This addresses the medial-axis geometry question raised by Gao, Hakanen, Rasila and Vuorinen (arXiv:2612.46265v1, sec. 4.1) in the finite polyhedral setting. The general convex CAT(0) theorem of Ikonen–Pandey (arXiv:2609.24610v1, Thm. 1.7) is prior and a dependency; the present exact negative bound and local germ are the additional claims. No assertion of priority over all literature, external peer acceptance, or general nonpolyhedral resolution is made.
+
+See the standalone manuscript for statements, derivations, and references. The two independent mathematical audits are summarized in VERIFICATION.md.

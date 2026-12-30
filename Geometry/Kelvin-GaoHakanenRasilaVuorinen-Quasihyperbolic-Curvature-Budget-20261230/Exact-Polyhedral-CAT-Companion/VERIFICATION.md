@@ -1,0 +1,11 @@
+# Verification status
+
+**Internally independently audited prose theorem; external review pending.** Two nonauthor analytical reviews found the complete core, sharp local germ, and maximum-inball-center characterization correct. Neither supplied a formal Lean kernel proof; no numerical evidence is used as a substitute for mathematics.
+
+Independent audit 1 (fresh second reviewer): PASS on the softmin curvature sign and covariance Hessian, compact limit support and realizability, dimensional and balanced-stratum extraction, uniform metric convergence and CAT comparison passage, exact equality and sharpness, local exposed-subface maximum and global incenter characterization.
+
+Independent audit 2 (independent referee): PASS, verifying the intrinsic stratum metric, normal first variation, softmin completeness and smooth comparison, localization, face realization and balance, sharpness, local germ and endpoint classification. Reviewed scope includes noncompact domains through compact local comparison and global Cartan–Hadamard.
+
+The exact original source is Gao–Hakanen–Rasila–Vuorinen, arXiv:2612.46265v1, sec. 4.1. Before proof, overlap was checked against the canonical repository at revision 3c748715cc45ee11790c654835dbbcd59394ecd5, exact source ID/title, rolling 90-day search and older equivalent-terminology literature. Prior results explicitly credited include Ikonen–Pandey, arXiv:2609.24610v1, Thm. 1.7 and secs. 4.2, 5.3, 7.1, Lindén's elementary-domain geodesics and conformal planar curvature literature. No matching all-dimensional finite-polyhedral sharp CAT bound/local germ was found in these checks; novelty remains provisional. The separate curvature-budget characterization from the same Gao et al. source is a companion result, not a second source discovery.
+
+Reproducibility: all definitions and proofs appear in the standalone TeX. Compile with a standard LaTeX distribution (amsmath, amsthm, amssymb, hyperref). A later compile record, if available, records actual artifact generation. No exact illustrative examples introduced after the independent audits are included in this packet.
