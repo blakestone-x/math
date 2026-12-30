@@ -1,0 +1,25 @@
+import OddTerminal
+#print axioms OddSwitchGraph.terminal_count_k
+#print axioms OddSwitchGraph.terminal_count_kminus
+#print axioms OddSwitchGraph.terminal_count_middle
+#print axioms OddSwitchGraph.terminal_count_bound
+#print axioms OddSwitchGraph.actual_count_positive
+#print axioms OddSwitchGraph.terminal_degree_bound
+#print axioms OddSwitchGraph.terminal_none_repeated
+#print axioms OddSwitchGraph.terminal_edge_fixed
+#print axioms OddSwitchGraph.annotate_up_get
+#print axioms OddSwitchGraph.annotate_down_get
+#print axioms OddSwitchGraph.annotate_length_local
+#print axioms OddSwitchGraph.word_block_up_at
+#print axioms OddSwitchGraph.word_block_down_at
+#print axioms OddSwitchGraph.VWord_length
+#print axioms OddSwitchGraph.word_length_local
+#print axioms OddSwitchGraph.terminal_m_eq
+#print axioms OddSwitchGraph.terminal_tail_at
+#print axioms OddSwitchGraph.terminal_tail_degree
+#print axioms OddSwitchGraph.terminal_unique_a_count
+#print axioms OddSwitchGraph.terminal_unique_b_count
+#print axioms OddSwitchGraph.terminal_unique_one
+#print axioms OddSwitchGraph.terminal_unique_two
+#print axioms OddSwitchGraph.terminal_step_one
+#print axioms OddSwitchGraph.terminal_step_two

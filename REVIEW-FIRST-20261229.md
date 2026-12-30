@@ -17,6 +17,10 @@
 - **[Uniform affine prime-factor covariance correction and full shift interval](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/README.md).** Unconditional difference between multiplicity and distinct-count covariance, uniformly in linear-size shifts and on fixed arithmetic progressions. Exact p-adic formula, full interval closure and fixed two-adic strata, not limits of each raw covariance. Historical same-site constants credited; dual cold audits and exact tail rational checks.
 - **[Balanced versus chain multiplication at every positive input mean](Mathematical-Physics/AndersonMoon-StochasticArithmetic-BalancedVsChain-AllInputMeans-ExactExponentialVarianceSeparation-20261230/README.md).** Strict exponential separation of stationary variance, covariance and fixed nonnegative sampling/long-run coefficients on complete balanced powers of two; extends known small-mean comparison. Independently replayed rational certificate, not a finite-size universal or hardware result.
 
+### 19:46 CST — COMPLETE all-order graph dynamics in Lean
+
+- **[Gervacio repeated-degree Seidel switching, full theorem](Graph-Theory/Gervacio-Antiregular-SeidelSwitching-RepeatedDegreeQ-AllOrders-ExactDynamics-20261230/README.md).** Exact labelled and arbitrary graph-isomorphism preperiod/period for every order of the connected antiregular initial graph, Q selector only. 406 actual formal theorem declarations, 812 matching source/importer standard-or-fewer axiom reports, independently replayed. [Formal theorem statements, formulas and replay](Graph-Theory/Gervacio-Antiregular-SeidelSwitching-RepeatedDegreeQ-AllOrders-ExactDynamics-20261230/lean/README.md). Source's distinct R selector not claimed; human peer review remains separate.
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.

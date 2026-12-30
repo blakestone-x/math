@@ -7,13 +7,11 @@ Exact formulas for every order, answering the repeated-degree selector Q questio
 - `check.py`: exact finite base and independent adjacency-bitset replay; Python 3 standard library only. Run `python3 check.py` from this directory.
 - `check.log`: replay output: all 499 orders 2 through 500 checked, including isomorphism witnesses.
 
-Two independent internal mathematical reviews reconstructed the proof, and a separate JavaScript replay tested orders through 800. These checks are not a formal Lean proof or independent human peer review. Source examples and the earlier general equivariance observation are credited. AI assistance disclosed.
+Two independent internal mathematical reviews reconstructed the proof, and a separate JavaScript replay tested orders through 800. These finite checks supplement the all-order formal proof described below; they do not constitute independent human peer review. Source examples and the earlier general equivariance observation are credited. AI assistance disclosed.
 
 
-[Actual Lean signed switching-walk core](lean/README.md): 102 declarations, root 204 reports; all residual lengths have exact least preperiod, least period and half-period last-step flip in Lean. The Graph supplement below now proves the complete even labelled graph reduction; odd and isomorphism-period statements remain prose.
+## Complete Lean formalization (30 December 2026)
 
+[**All-order actual labelled and graph-isomorphism classification**](lean/README.md): every even and odd order, exact least preperiod and period, and the singleton. Six even and ten odd source modules contain 406 reported theorems; independent pinned root compilation and distinct importers produce matching 812 standard-or-fewer axiom reports. No admissions or new axioms. [Verification details](lean/VERIFICATION.md), [odd root replay](lean/odd-root-axiom-replay.txt), [portable build](lean/build.sh). This does not claim a hosted clean-checkout CI run, external peer review, or classification for unrelated selectors.
 
-[Lean actual even labelled graph theorem](lean/README.md): complete canonical even graph orbit, exact least preperiod and period, 205 declarations and 410 clean pinned module/importer reports. Odd and isomorphism dynamics remain prose.
-
-
-[Full even-order labelled and isomorphism classification Lean](lean/README.md): 238 actual theorems, pinned module/importer replay476 reports, exact preperiod and period in both senses. Odd-order graph theorem remains prose.
+The earlier signed-walk, actual-even, and even-isomorphism releases are now subsumed by the full formal package. The prose proof and exact finite replay remain available above.

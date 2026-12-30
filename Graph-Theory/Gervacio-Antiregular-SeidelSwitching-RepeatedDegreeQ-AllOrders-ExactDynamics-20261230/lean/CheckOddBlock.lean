@@ -1,0 +1,19 @@
+import OddBlock
+#print axioms OddSwitchGraph.degreeVals_append
+#print axioms OddSwitchGraph.degreeVals_down_count
+#print axioms OddSwitchGraph.degreeVals_up_count
+#print axioms OddSwitchGraph.final_negative_block_counts
+#print axioms OddSwitchGraph.final_positive_block_counts
+#print axioms OddSwitchGraph.VWord_succ
+#print axioms OddSwitchGraph.VWord_sum
+#print axioms OddSwitchGraph.VWord_repeated
+#print axioms OddSwitchGraph.degreeVals_annotate
+#print axioms OddSwitchGraph.actual_pair_count
+#print axioms OddSwitchGraph.actual_total_count
+#print axioms OddSwitchGraph.actual_repeated_iff_count
+#print axioms OddSwitchGraph.W_degree_bound
+#print axioms OddSwitchGraph.VWord_degree_bound
+#print axioms OddSwitchGraph.degreeTotal_early_formula
+#print axioms OddSwitchGraph.early_count_small
+#print axioms OddSwitchGraph.early_count_large
+#print axioms OddSwitchGraph.early_universal_unique
