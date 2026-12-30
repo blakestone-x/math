@@ -1,0 +1,7 @@
+# Verification (30 December 2026)
+
+Two independent mathematical reconstructions passed the frozen 7,405-byte proof. Both checked the latest actual arXiv:2507.22395v2 Lemmas 3.1, 3.2, 3.4, 3.5, 3.7, Lemma 3.8 branch-set claims, Theorem 4.1 and Corollary 4.3. The new argument applies a single global orientation of indegree at most 4(k+1); at each dummy vertex the relevant crossing edges form a bipartite graph with matching number at most k, so a cover of size k suffices. Their dominant tails either belong to the cover or are tails of edges directed into the cover, at most k(d+1) in total. The fixed dominant endpoint along each original edge walk preserves the source disjoint connected branch-set model and edge adjacency. This gives the product-width estimate with no new planarization or coloring theorem.
+
+The exact bound is O(k³ log(k+1)) rather than the old O(k³ log²k). We do not assert the optimal Q4 answer or a universal factor-two triangulation theorem. Capoyleas–Pach, Davies, Bodlaender and the existing Hendrey–Karol–Wood framework are credited. Source-specific direct current/historical screening and own repository lookup found no exact overlap; priority remains provisional. No full Lean formalization or external expert acceptance is asserted.
+
+The manuscript compiled twice cleanly and all three pages were rendered and visually checked. The proof is elementary relative to the cited planarization lemmas, with no computational dependency.

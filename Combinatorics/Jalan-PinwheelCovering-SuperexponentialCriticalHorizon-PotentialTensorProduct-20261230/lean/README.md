@@ -1,0 +1,22 @@
+# Lean formalization of the pinwheel-covering potential tensor and amplification construction
+
+Standalone kernel-checked mathematical construction corresponding to the manuscript on superexponential critical horizons. This module is independent of the finite seed certificate.
+
+## Exact scope
+
+`Legal` describes a schedule on all integer time slots by a set of occupied slots for each agent, with disjoint sets and the prescribed minimum separation between repeated uses. `Hole` is the complement of their union. `UpperProperty` requires, for every legal schedule, a strictly increasing integer-indexed enumeration of all holes and one simultaneous finite-alphabet assignment of potentials satisfying consecutive-gap inequalities. `ExactProperty` realizes every integer-indexed potential sequence by a legal schedule with exact consecutive gap equality.
+
+* `tensor_upper_property` and `tensor_exact_property`: actual concrete construction of compressed and lifted schedules and equality of the surviving hole set, not an assumption about abstract gap sequences. The potential alphabet has cardinality the product of the two input cardinalities, and the period transformation is L*(period-1)+R+1.
+* `amplify_upper_property` and `amplify_exact_property`: actual one-agent amplification with minimum spacing L+1. The upper proof bounds the number of consecutive eliminated holes by injectivity into the finite potential alphabet, and proves that surviving holes are unbounded in both directions. The exact proof gives a cyclic assignment of the sorted alphabet on eliminated holes, allowing arbitrary remaining boundary potentials. The new length is (|P|+1)*L.
+* `localUpper_implies_enumerated`: converts the local consecutive-hole property to the enumerated one, including existence of holes and unboundedness, by restricting schedules to intervals.
+* `template_to_exact_property`: converts legal finite concatenation of relative-offset templates into a literal bi-infinite legal schedule realizing arbitrary potential sequences. The finite-template statement is formulated using sets of integer offsets, not the finite seed word representation in the separate seed module.
+* `base_family_properties` and `family_properties`: recursive actual finite families of agents and periods, under seed upper/exact hypotheses. They establish the simultaneous abstract properties of every t-fold tensor family and every m-fold amplification.
+* `exact_family_lifetime`: proves the exact finite covered-window bound and attainment L(t,m)+R(t)-1. Here L(t,m)=34^t*(2^t+1)^m and R(t)=(34^t-1)/33.
+* `familyPeriods_injective` and `familyPeriods_bound`: periods are distinct, positive, and bounded by L(t,m), if the seed period map is injective into [3,7].
+* `family_superexponential_witness`: for each k>=10 and an arbitrary type with exactly five seed agents satisfying the explicit UpperProperty and ExactProperty hypotheses for length34 and alphabet {0,1}, constructs a literal k-agent family with no full integer cover and a finite covered window of length at least 2^(tm)-1, for t=(k+5)/10, m=k-5t, with 20tm+25>=k^2. Integer powers and subtraction are exact. No asymptotic limiting argument or continuous approximation is used.
+
+The seed assumptions are substantive premises. The separate kernel-checked finite 5-agent certificate verifies the finite-word combinatorics; the translation of its finite cooldown and chain certificates into the literal UpperProperty and ExactProperty premises here is still prose. Thus the abstract construction and the conditional family theorem are verified in Lean; no unconditional combined global lower theorem or sorted suffix upper proof is claimed here. The original paper conventions, source/priority discussion, and interpretation of the finite-window theorem are documented separately.
+
+## Reproduction
+
+Use Lean 4.30.0-rc1 (714601baf118066cbf3f282361339c6d06665b2a) and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2 with its pinned dependencies, prepared by the normal Mathlib Lake workflow. Set MATHLIB_ROOT, optionally LEAN_BIN and MATHLIB_DEPS, and run build.sh from this directory. The script checks pins, uses a fresh temporary directory, compiles Full.lean and fresh-import checks Check.lean, then validates the 70+70 matching reports. The executable proof uses neither sorry nor native_decide. Source-only pinned stdin replay has already passed with all 70 reports standard-only; independent clean file/importer build is reserved for the release replay.

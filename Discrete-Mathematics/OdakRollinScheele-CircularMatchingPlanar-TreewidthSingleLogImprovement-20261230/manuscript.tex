@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A single-log improvement for circular matching-planar treewidth}
+\author{Independent research note}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The known treewidth bound for circular $k$-matching-planar graphs is $O(k^3\log^2 k)$. Reusing Hendrey, Karol and Wood's colored planarization, we improve it to $O(k^3\log(k+1))$. The change is to select a dominant endpoint of each original edge through a single bounded-indegree orientation, rather than a separate star-forest decomposition for every crossing color. This estimates the congestion of the same minor model by a vertex cover of the entire crossing set at each contracted section.
+\end{abstract}
+
+\section{Statement}
+
+A circular drawing places the vertices of a simple graph on a circle and draws straight chord edges. It is $k$-matching-planar if the matching number of the edges crossing any one edge is at most $k$. Hendrey, Karol and Wood \cite[Corollary 4.3]{HKW} prove an upper treewidth bound $O(k^3\log^2 k)$, and Odak, Rollin and Scheele \cite[Question 4]{ORS} ask for the optimal bound. We give a logarithmic improvement, not an optimality theorem.
+
+\begin{theorem}\label{main}
+Let $G$ have a circular $k$-matching-planar drawing with $k\ge1$. Set $r=k+1$ and
+\[
+ c_k=\left\lceil 2r\log_2r+2r\log_2(\log_2r)+10r\right\rceil.
+\]
+Then
+\[
+ \operatorname{tw}(G)\le3c_k\bigl[1+k(4r+1)\bigr]-1
+ =O(k^3\log(k+1)).
+\]
+More generally, if the drawing has a transparent coloring with $c$ colors, and the abstract graph has an orientation of maximum indegree $d$, then
+\[
+ \operatorname{tw}(G)\le 3c[1+k(d+1)]-1.
+\]
+Here a transparent coloring means that no two monochromatic edges cross.
+\end{theorem}
+
+\section{One orientation and the colored planarization}
+
+No $r+1$ edges pairwise cross: such edges have independent endpoints, and any one would be crossed by $k+1$ of the others. Therefore Capoyleas and Pach's convex geometric crossing bound \cite{CP} gives at most $2r|V|$ edges in every induced subgraph. This implies $4r$-degeneracy, and thus an orientation of maximum indegree $4r$: remove a vertex of degree at most $4r$ repeatedly, and orient each edge toward the endpoint removed earlier. Davies' circle graph coloring bound \cite{Davies}, applied exactly as in \cite[Corollary 4.3]{HKW}, gives a transparent coloring with $c\le c_k$. These two ingredients are classical.
+
+Fix such a coloring $\varphi$ using $c$ ordered colors and any orientation with indegree at most $d$. Call the \emph{tail} of an oriented edge its dominant endpoint. This is just an assignment of a distinguished endpoint and does not change the drawing or the coloring.
+
+Use the colored planarization $G^\varphi$ defined by Hendrey, Karol and Wood \cite[Section 3]{HKW}, in which the dummy vertices of certain monochromatic sections of the ordinary planarization are contracted. We need the following already-proved properties from their Lemmas 3.1--3.7:
+\begin{enumerate}
+\item Each original edge $e=uv$ corresponds to a walk $W_e$ in $G^\varphi$ from $u$ to $v$, with only dummy vertices in its interior. Original vertices remain distinct.
+\item Every dummy vertex $x$ belongs to a unique such walk $W_{e_x}$ whose edge has color equal to the level of $x$. Any other edge $g$ with $x\in W_g$ has greater color and crosses a fragment of $e_x$ corresponding to the section contracted to $x$.
+\item For a circular drawing the planarization $G^\varphi$ is $c$-outerplanar (as used in the proof of \cite[Theorem 4.1]{HKW}).
+\end{enumerate}
+
+For an original vertex $v$ put $B_v=\{v\}$. For a dummy vertex $x$, let $B_x$ consist of the dominant endpoints of all original edges $e$ with $x\in W_e$. The walk of $e_x$ contributes one endpoint. All the other relevant edges cross $e_x$. The graph formed by these crossing edges is bipartite: one endpoint of each crossing edge lies in each of the two open arcs determined by $e_x$. Since their matching number is at most $k$, K\H{o}nig's theorem supplies a vertex cover $C_x$ of size at most $k$.
+
+Count distinct dominant endpoints of the other relevant edges. Those in $C_x$ contribute at most $k$. Each dominant endpoint outside $C_x$ is the tail of an edge whose head is in $C_x$, so these outside tails contribute at most $d|C_x|$. Thus
+\begin{equation}\label{bound}
+ |B_x|\le 1+k(d+1).
+\end{equation}
+This is the new estimate. The earlier colored planarization lemma counts a separate star-forest decomposition for each of the higher colors; the single orientation lets us count the entire cover at once.
+
+\section{The same minor model with new congestion}
+
+Set $t=1+k(d+1)$. At each planarization vertex $x$, assign the members of $B_x$ to distinct labels in $\{1,\ldots,t\}$, possible by \eqref{bound}. At an original vertex use label 1. In the strong product $G^\varphi\boxtimes K_t$, give each original vertex $v$ the branch set consisting of all pairs $(x,j)$ such that $j$ is the label of $v$ in $B_x$.
+
+Each branch set contains $(v,1)$ and distinct branch sets are disjoint by the labels. If a dummy vertex belongs to the branch set for $v$, then it lies on the walk of some original edge for which $v$ is the dominant endpoint. Along the walk from $v$ to that dummy vertex, each interior dummy vertex includes $v$ in its own label set. The walk lifts to a walk in the branch set, proving connectivity. Finally, for each edge $vw$ with dominant endpoint $v$, the last interior dummy vertex along $W_{vw}$ lies in the branch set of $v$ and is adjacent along that walk to $w$; their lifted vertices are adjacent in the strong product. If there is no interior dummy vertex, the original endpoints are already adjacent. Thus this is a minor model of $G$.
+
+This branch-set construction is the existing one in \cite[Lemma 3.8, Claims 0.1 and 0.2]{HKW}, with a different method of selecting the dominant endpoints. It does not require the dominant edges themselves to form stars: the walk argument needs only one fixed dominant endpoint per original edge.
+
+By the $c$-outerplanarity property, Bodlaender's bound gives $\operatorname{tw}(G^\varphi)\le3c-1$. Replace each vertex in a tree decomposition bag by all its $t$ product copies to obtain a decomposition of $G^\varphi\boxtimes K_t$ of width at most $3ct-1$. Treewidth minor-monotonicity and the branch model prove the general estimate in Theorem~\ref{main}. Substituting $d=4r$ and $c\le c_k$ gives the first estimate and the single-log asymptotic improvement.
+
+\section{Scope}
+
+The colored planarization, geometric extremal estimate and circle graph coloring are prior results. The contribution here is the global indegree-based congestion bound in the existing minor model. The optimal bound asked in Question 4 remains unknown; in particular we do not prove a linear universal upper bound or the existence of a bounded-piercing triangulation with factor two. The argument has been independently reconstructed; outside expert review remains welcome.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{HKW} K. Hendrey, N. Karol, and D. R. Wood. Structure of $k$-Matching-Planar Graphs.
+\href{https://arxiv.org/abs/2507.22395}{arXiv:2507.22395v2}, 2025.
+\bibitem{ORS} S. Odak, J. Rollin, and T. Scheele. On 2-Layer $k$-Matching-Planar Graphs.
+\emph{GD 2026}, LIPIcs 396, 15:1--15:16.
+\href{https://doi.org/10.4230/LIPIcs.GD.2026.15}{doi:10.4230/LIPIcs.GD.2026.15}.
+\bibitem{CP} V. Capoyleas and J. Pach. A Tur\'an-type theorem on chords of a convex polygon.
+\emph{J. Combin. Theory B} 56 (1992), 9--15.
+\href{https://doi.org/10.1016/0095-8956(92)90003-G}{doi:10.1016/0095-8956(92)90003-G}.
+\bibitem{Davies} J. Davies. Improved bounds for colouring circle graphs.
+\emph{Proc. Amer. Math. Soc.} 150 (2022), 5121--5135.
+\end{thebibliography}
+\end{document}

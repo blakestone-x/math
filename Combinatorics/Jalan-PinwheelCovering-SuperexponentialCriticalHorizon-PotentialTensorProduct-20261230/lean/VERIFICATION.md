@@ -1,0 +1,3 @@
+Pinned source stdin kernel replay EXIT0; 70 theorem declarations, all depend only on propext, Classical.choice, Quot.sound. No warnings/errors. Fresh file/importer replay requested of root; not yet claimed. Source proof: full abstract schedule tensor/amplification, recursive conditional family and exact lifetime. Concrete seed U/T bridge and suffix upper theorem remain prose. 
+
+Independent root replay: fresh pinned source compilation and independent importer EXIT 0, 70 matching reports in each, standard axioms only. Recursive actual family and superexponential witnesses conditional on concrete seed U/Exact; concrete finite lifetime already separately verified; the link from that finite seed to bi-infinite hypotheses is not yet formalized.
