@@ -287,3 +287,6 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 
 | Combinatorics | [Sanyal 2612.45590v1](https://arxiv.org/abs/2612.45590v1) | Exact Q7.2 negative answer all d≥4; Q7.1 remains open | [Audited](Combinatorics/Kelvin-Sanyal-Unconditional-Lattice-Full-Support-Top-Homology-20261230/Question72-Counterexample/README.md) |
 | Probability | [Chen–Sun–Xie–Zhang 2612.46692v1](https://arxiv.org/abs/2612.46692v1) | Sharp Sobolev arithmetic centering and fixed-sampling CLT | [Audited](Probability/Kelvin-ChenSunXieZhang-Sharp-Sobolev-Arithmetic-Centering-20261230/README.md) |
+
+| Combinatorics | [Sanyal 2612.45590v1](https://arxiv.org/abs/2612.45590v1) | Arbitrary and simultaneous fixed-sectional top homology failures | [Audited](Combinatorics/Kelvin-Sanyal-Unconditional-Lattice-Full-Support-Top-Homology-20261230/Sectional-Homology-Obstructions/README.md) |
+| Algebraic combinatorics | [Gil–Lapointe–Weiner 2612.46957v1](https://arxiv.org/abs/2612.46957v1) | Full-arrow cyclic rank monotonicity and cubic path cutoff | [Audited](Combinatorics/Kelvin-GilLapointeWeiner-Full-Charge-Cocharge-DAG-Cyclic-Rank-20261230/README.md) |

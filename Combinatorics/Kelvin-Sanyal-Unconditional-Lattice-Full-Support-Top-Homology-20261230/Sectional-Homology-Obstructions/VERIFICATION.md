@@ -1,0 +1,9 @@
+# Verification
+
+Both construction theorems passed two independent nonauthor analytic reviews. The arguments were checked for all d≥3 and arbitrary fields. Checks include the augmented face lattice property and intrinsic ranks of fixed sections, exact product-fixed-set equality without inversions, multi-support inflation, all-stage attachment purity and retraction, the join and skeleton proof of ambient Cohen–Macaulayness, and the all-support scope.
+
+An independent exact d=3 diagnostic constructs the simultaneous zero-top-homology example and checks every nonempty face/group-element image, including preservation of the complex and absence of inversions. The exact f-vector is (54,936,6848). The two GF(2) boundary ranks are 53 and 883, giving reduced Betti numbers (0,0,5965). All 62,704 face/group-image checks pass. Single-coordinate fixed subcomplexes have 12 vertices and 8 edges; double-coordinate fixed sections are two isolated vertices; the full-coordinate product fixes no nonempty face. No claim that this diagnostic proves CM over all fields: the general analytic proof supplies that conclusion.
+
+The primary Sanyal source was checked directly, including Definition 1.3, Theorem 2.1, §6 and Questions 7.1–7.2. Older Björner–Wachs–Welker Corollary 6.4 explicitly gives inflation preservation/reflection of CM; Theorem 6.2 and Corollary 6.3 give inflation topology/homology. Neither classical inflation nor earlier singleton-labelled octahedralization is claimed as new. Targeted rolling-90-day and older searches did not locate these exact unconditional sectional obstruction constructions; priority is provisional.
+
+No external referee report or formal proof-assistant certification. These examples contain every support and are not by themselves counterexamples to either question.
