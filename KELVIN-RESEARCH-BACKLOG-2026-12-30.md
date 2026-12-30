@@ -4,7 +4,26 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
-### Live routing refresh — 12:25 UTC, December 30
+### Live routing refresh — 13:45 UTC, December 30
+
+New audited work has substantially changed the previous routing. Seven-vertex geometry and the fixed-class Frattini rank–order bound are completed in scope; eight-vertex C exterior remains open. Hamming prime-power injective all-length, Lin three-way judicious partition, and Guyon positive-surjectivity have exact internally audited answers in their stated scopes. Do not repeat. General nonsymmetric ULA, fixed composite Hamming and higher binary inverse-power classification remain open candidates; source/priority recheck is essential before each new assignment.
+
+**Ten provisional priorities** (score components significance/tractability/approach/novelty/prestige/generalization/verification/publication). These are research targets only, not verified current open-status claims:
+
+1. Eight-vertex C exterior, Hoehner–Ledford 2205.09096v4, 93 (20,16,15,13,10,9,5,5): global shared geometry and stationary branch exclusion; robust ten-edge region verified, not full.
+2. General deterministic-start ULA cutoff (2612.45645v1 Conj5.1 beyond attractive block-radial), 89 (20,12,13,14,10,10,5,5).
+3. Fixed composite alphabet unrestricted injective Hamming (1404.6278), 88 (20,12,12,15,10,9,5,5): nonadditive mechanisms only; additive actual palette barrier restricted.
+4. Rank-three zero-sum matching-deficient residual compensation (2609.17127), 86 (20,12,14,12,10,8,5,5): latest versions and flag-free mechanism.
+5. Binary inverse-power intermediate-rank spaces (2612.46533/2110.15582), 86 (18,13,14,13,9,9,5,5): avoid completed rank2/large-base and high-rank obstruction.
+6. Homogeneous polynomial Lq/Lp (2612.45837), 85 (19,13,13,12,9,9,5,5): non-even exponents, failed scalar interpolation does not settle.
+7. Unrestricted countable Borel compatibility bases (2612.46543), 84 (20,11,13,12,9,9,5,5), exact scope beyond former finite-width and conditional versions.
+8. Crossing sums/realizable great-circle thrackles (2612.45921), 85 (20,10,13,13,10,9,5,5), actual geometry.
+9. Width-three Young diagram rowmotion (MO519995), 82 (18,13,13,11,8,9,5,5), structural not expanded grids.
+10. Finishing-matrix graph collisions (MO519774), 81 (18,13,14,12,7,7,5,5): arbitrary graphs, known cycles and cut rows credited.
+
+Fresh screening lanes remain separate. Public coordination records scope reservations only; prior-discovered or exact overlap targets should be stopped. The earlier ranked 50 + reserve 64 below remain historical and must be re-screened before action.
+
+### Historical routing refresh — 12:25 UTC, December 30
 
 The Bayasgalan class-two uniform density question has an internally audited complete proof and matching worst-group parameterwise order ([package](Algebra/Bayasgalan-FrattiniClassTwoGroups-SharpDiameterAndOptimalExistence-20261230/Kelvin-Full-Uniform-Threshold/README.md)). Do not repeat free, minimum-existence, partial uniform threshold or full uniform threshold work. Seven-vertex area is also complete internally; eight-vertex area reduced to C and two subdivisions with an exact local maximality region, exterior remains open. These are research candidates and audited scopes, not external endorsements. Keep earlier routing historical.
 

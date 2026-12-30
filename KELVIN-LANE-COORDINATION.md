@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 13:00 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
+Updated 30 December 2026, 13:45 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
@@ -353,3 +353,17 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Random matrices | Han 2507.05417v3 | Band matrix singularity and rank-tail transfer | Reserved for independent verification |
 | Matrix completion | Hariri 2612.47139v1 | Imperfect-score rank-one Bernoulli rare-success problem | Reserved for independent verification |
 | Optimization | Omiya–Poirion–Takeda 2612.46709v1 | Haar block minimization and average projection map | Reserved for prior check and independent verification |
+
+## Current scope reservations, 13:45 UTC
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Geometry | Hoehner–Ledford 2205.09096v4 | Eight-vertex C exterior; two-block assemblies and stationary classification | Active research; unrestricted maximum open |
+| Probability | Papagiannouli–Romito–Settecasi 2612.45645v1 | Attractive block-radial deterministic-start cutoff | Audited; arbitrary nonsymmetric extension unresolved |
+| Coding theory | Chen–Kim–Tait–Verstraete 1404.6278 | Prime-power injective all-length and restricted additive barriers | Audited scopes; fixed composite unrestricted open |
+| Algebra | Chen 2612.46533v1 and 2110.15582 | Inverse-power subspaces large base, binary plane, proper high-rank obstruction | Audited scopes; binary intermediate ranks open |
+| Approximation | Damelin–Werman 2204.07949v5 | Central envelope and exact robust sampled multiple-extrema local stability | Audited |
+| Functional analysis | Guyon–Jeannin–Jourdain 2508.02416v3 | Remark7 positive-surjectivity and contractive linear section | Audited |
+| Random polytopes | Pafis–Tziotziou 2612.45548v1 | Uniform vertex-increment order | Reserved; proof work underway |
+| Group theory | Golan 2612.47178v1 | Tarski numbers, characteristic-general transfer | Reserved for source check |
+| Operator theory | Müller–Tomilov 2612.00340v1 | Prescribed nonsingular dynamical systems and shift invariant structure | Reserved for prior and proof checks |

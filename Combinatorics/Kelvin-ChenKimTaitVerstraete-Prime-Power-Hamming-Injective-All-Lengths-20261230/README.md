@@ -16,3 +16,7 @@ The theorem also gives convergence for varying prime powers satisfying log q=o(s
 Primary source: [Chen–Kim–Tait–Verstraete, On Coupon Colorings of Graphs](https://mathweb.ucsd.edu/~jverstra/coupon.pdf), Discrete Applied Mathematics 193 (2015), 94–101. Further review and priority checks are welcome.
 
 A direct companion corollary gives the acyclic chromatic number asymptotic to half the degree, χ_a(H(n,q))∼(q−1)n/2, with the same quantitative relative errors and alphabet regimes, using Jamison–Matthews' product theorem and prime bound. The binary asymptotic is independently prior (Kırtışoğlu, arXiv:2612.31272v1); no star-coloring result is claimed.
+
+## Structural companion
+
+[Sharp additive actual-image obstruction and rigidity](Additive-Actual-Image-Obstruction-and-Rigidity/README.md) explains the limitations of separable additive colorings, without asserting an unrestricted fixed-composite obstruction.

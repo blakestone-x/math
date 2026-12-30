@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Central polynomial envelopes and robust local stability of sampled minimax approximation}
+\author{Kelvin Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer two questions posed by Damelin and Werman concerning discrete best uniform approximation. Their unit-reference polynomial envelope on its mesh-ratio domain is attained by the central two-level polynomial in every degree; we also determine the complete threshold order outside that domain. For any continuous Chebyshev system on an interval and any function of positive best-approximation error, regardless of the size of its extremal set, we identify the robust local Lipschitz limit of sampled approximation. It equals the maximum of the levelled-map norms over all continuous alternating references. A four-extremum example shows that taking the local limit before grid refinement gives a strictly different answer. A residual-level estimate gives an explicit sufficient local radius in terms of grid errors.
+\end{abstract}
+
+\section{Introduction}
+Damelin and Werman \cite{dw}, Section 6, ask whether the central two-level polynomial attains their envelope in every degree, and how the local stability of sampled uniform approximation behaves when the continuous residual has more than the minimum number of extremal points. Their finite computations establish the central assertion in low degrees, and their Theorem 5.1 proves robust sampled stability for a single continuous alternant. We address the all-degree envelope and arbitrary extremal multiplicities; we do not address their separate questions about a computation-free interior mesh proof or sharp second-gap bounds.
+
+The general theory of uniform approximation from a Chebyshev space, including alternation and continuity, is classical \cite{cheney,kp}. Finite-dimensional piecewise linearity is due to Finzel \cite{finzel}; we use the exact reference-map formulas in \cite{dw}, Section 2. Continuous local Lipschitz characterization and derivative theory have a substantial earlier literature \cite{ahl,bs,kroo,kolushov}. In particular, Bartelt and Swetits characterize local constants for Haar approximation via Kolushov's formula. Our primary local result concerns the finite-sample robust limit and the strict failure of the opposite order of limits, not novelty of a continuous local constant formula.
+
+\section{The unit-reference envelope}
+Fix an integer \(m\ge2\). Use the notation of \cite{dw}, Lemma 2.1: the reference is \((0,1,\ldots,m)\), the polynomial space has degree at most \(m-1\), \(s_k=(-1)^{m-k}\), and \(\beta_k=\binom{m}{k}\). For \(1\le j\le m\) the polynomial \(p_{m,j}\) is defined by
+\[
+ s_kp_{m,j}(k)=-\frac{2}{2^m}\sum_{\ell=j}^m\beta_\ell
+                      +2\,\mathbf1_{\{k\ge j\}},\qquad 0\le k\le m.
+\]
+This signed-value vector has zero binomial-weighted mean, which ensures its interpolating polynomial has degree at most \(m-1\). The source envelope is \(R_m(t)=\max_j p_{m,j}(t)\) for \(t>m\).
+
+\begin{theorem}[All-degree central threshold]\label{th:central}
+For every \(m\ge2\) and \(t\ge m+1\),
+\[
+ \boxed{R_m(t)=p_{m,\lfloor m/2\rfloor+1}(t),}
+\]
+and this threshold is unique. On the full range \(t>m\), there are exactly \(m-1-\lfloor m/2\rfloor\) transitions, all in \((m,m+1)\). At each transition precisely two consecutive thresholds tie.
+\end{theorem}
+\begin{proof}
+Let \(B\) have the binomial law with parameters \(m,1/2\), and set
+\[
+ \mu(t)=\E[(t-B)^{-1}],\qquad h(t)=t-\frac1{\mu(t)}.
+\]
+The row-sum formula of \cite{dw}, Lemma 2.1, shows that the maximizing signed values choose the upper set \(\{k:(t-k)^{-1}>\mu(t)\}\). To see the strictness as well, the levelled coefficient of the \(k\)-th datum equals \(w_k\omega(t)((t-k)^{-1}-\mu(t))\), where \(w_k=s_k\binom mk/m!\) and \(\omega(t)=\prod_{\ell=0}^m(t-\ell)>0\). Its maximizing sign is thus forced whenever the coefficient is nonzero. The upper set is exactly \(\{k:k>h(t)\}\). If \(h(t)\notin\mathbb Z\), the threshold \(j=\lfloor h(t)\rfloor+1\) is uniquely optimal. If \(h(t)=k\) is an integer strictly between 0 and \(m\), precisely thresholds \(k,k+1\) are optimal.
+
+Differentiation gives
+\[
+ h'(t)=1-\frac{\E[(t-B)^{-2}]}{(\E[(t-B)^{-1}])^2}<0
+\]
+by strict Cauchy--Schwarz. At \(t\downarrow m\), \(\mu(t)\to\infty\), so \(h(t)\to m\). At infinity, expanding \(\mu(t)=t^{-1}+(m/2)t^{-2}+O(t^{-3})\) yields \(h(t)\to m/2\). In particular \(h(t)>m/2\) throughout.
+
+At the mesh cutoff, the binomial identity
+\[
+ \mu(m+1)=2^{-m}\sum_{k=0}^m\frac{\binom mk}{m+1-k}
+ =\frac{2^{m+1}-1}{(m+1)2^m}<\frac2{m+1}
+\]
+gives \(h(m+1)<(m+1)/2\). Hence for all \(t\ge m+1\),
+\[
+ \lfloor m/2\rfloor<h(t)<\lfloor m/2\rfloor+1.
+\]
+This gives the central threshold. On \((m,\infty)\), strict monotonicity and the endpoint limits show that each integer \(k\) with \(m/2<k<m\) occurs once, all before the cutoff. There are the asserted number of integers. Equivalently, each transition is the unique root of \(\mu(t)=1/(t-k)\), for which all denominators may be cleared on \(t>m\).
+\end{proof}
+
+The source verifies central threshold comparisons through degree parameter \(m=30\); the theorem supplies the all-degree proof and complete transition order, not a replacement for their separate interior estimate.
+
+\section{Robust sampled stability}
+Let \(I=[a,b]\) with \(a<b\), and let \(V\subset C(I;\R)\) be a real \(m\)-dimensional Chebyshev space, \(m\ge1\), meaning a nonzero element has at most \(m-1\) distinct zeros. Write \(P\) for its continuous best uniform approximation operator. Let
+\[
+ p^*=Pf,\qquad E=\norm{f-p^*}_I>0,\qquad r=f-p^*.
+\]
+An alternating reference for \(f\) is an ordered tuple \(z=(z_0,\ldots,z_m)\) with \(a\le z_0<\cdots<z_m\le b\) and \(r(z_i)=s(-1)^iE\) for one sign \(s\). Denote the set of all such tuples by \(\A(f)\). The alternation theorem ensures it is nonempty. It is compact: by continuity, adjacent coordinates carrying opposite nonzero signs have a uniform positive separation, so no collisions occur in limits.
+
+For a distinct ordered tuple \(z\), define the levelled map \(T_z:\R^{m+1}\to V\) by solving
+\[
+ (T_zv)(z_i)+(-1)^i\theta=v_i,\qquad 0\le i\le m.
+\]
+The square system is invertible by the Chebyshev property: if \(\theta\ne0\), a nonzero homogeneous solution would alternate signs at \(m+1\) nodes and have \(m\) zeros, and if \(\theta=0\), it would vanish on those nodes. Changing the sign convention for \(\theta\) does not change \(T_z\). Let
+\[
+ H(z,x)=\sup_{\norm v_\infty\le1}|(T_zv)(x)|,\qquad
+ \Lambda(z)=\max_{x\in I}H(z,x),\qquad
+ M=\max_{z\in\A(f)}\Lambda(z).
+\]
+The first two functions are continuous on separated reference tuples (and \(x\in I\)); hence \(M\) is finite.
+
+Let \(X_n\subset I\) be arbitrary finite grids whose fill distance \(\sup_{x\in I}\min_{u\in X_n}|x-u|\) tends to zero. Eventually they contain at least \(m+1\) distinct nodes. Set \(y_n=f|_{X_n}\), and use \(P_{X_n}\) for the unique discrete approximation projection. For \(\varepsilon>0\), denote by \(L^I_{\varepsilon,n}\) its largest two-data Lipschitz quotient on the closed \(\varepsilon\)-ball centered at \(y_n\), with the fitted norm on \(I\), and by \(L^X_{\varepsilon,n}\) the same quotient using the fitted norm on \(X_n\). Both use the sup norm on data.
+
+Recall the finite reference formulas \cite{dw}, equations (1)--(2). The projection is piecewise linear with pieces given by the levelled maps. Its two-sided local constant at any data vector equals the largest map norm of an active reference there, with the corresponding node or interval output norm. A segment of data traverses finitely many pieces, so a common upper bound on their active map norms bounds the full quotient on that segment.
+
+\begin{theorem}[Multiple-extremum robustness]\label{th:robust}
+For every \(\eta>0\) there exists \(\varepsilon_0>0\) such that for each fixed \(0<\varepsilon\le\varepsilon_0\) and all sufficiently large \(n\) (which may depend on \(\varepsilon\)),
+\[
+ M-\eta\le L^X_{\varepsilon,n}\le L^I_{\varepsilon,n}\le M+\eta. \tag{1}
+\]
+Thus for both output norms, the iterated lower and upper limits, first \(n\to\infty\) and then \(\varepsilon\downarrow0\), equal \(M\).
+
+Moreover, for every \(\delta>0\) there exist \(\varepsilon_0>0,N\) such that all active references throughout the \(\varepsilon_0\)-ball, for \(n\ge N\), lie within product distance \(\delta\) of \(\A(f)\). In particular, the exact-center local constants have limsup at most \(M\).
+\end{theorem}
+\begin{proof}
+Consider any sequence \(n_j\to\infty\) and data \(y^{(j)}\) with \(\norm{y^{(j)}-y_{n_j}}_\infty\to0\). Their best fits \(p_j\) have bounded coefficients in a fixed basis of \(V\). Indeed the fitted values are bounded by twice the data norm using the zero competitor. Choose \(m\) fixed distinct points of the interval and distinct approaching grid nodes; the corresponding evaluation matrices converge to an invertible matrix. Thus a subsequence of the fits converges uniformly to some \(p\in V\).
+
+The discrete errors converge along this subsequence to \(\norm{f-p}_I\), since the data perturbations vanish, the fits converge uniformly, and the grids become dense. The competitor \(p^*\) gives limiting error at most \(E\), so uniqueness of the continuous approximation shows \(p=p^*\). Consequently the whole sequence of fits converges uniformly to \(p^*\), and the discrete errors to \(E\).
+
+For sufficiently large \(j\), any active reference consists of alternating nonzero residuals of that discrete fit. Extract limits of the ordered coordinates and a fixed alternating sign on a subsequence. By convergence of fits and data, the limit residuals are exactly \(s(-1)^iE\). Adjacent limits cannot coincide, since their signs are opposite and \(E>0\). Hence every such limit tuple belongs to \(\A(f)\). This proves the claimed uniform localization by contradiction, since a counterexample would yield a sequence of perturbations tending to zero and grid indices tending to infinity. Continuity and compactness now give a uniform bound \(\Lambda(z)\le M+\eta\) for active references in some fixed data ball for all sufficiently large grids. The finite piecewise-linear segment argument yields the upper bounds in (1).
+
+For the lower bound choose \(z^*\in\A(f)\) with \(\Lambda(z^*)=M\). Pick distinct nearest grid nodes \(z_i^{(n)}\to z_i^*\). Modify \(y_n\) at just these nodes to
+\[
+ \widetilde y_n(z_i^{(n)})=p^*(z_i^{(n)})+s(-1)^iE,
+\]
+leaving other data unchanged. The perturbation tends to zero. The residual of the modified data relative to \(p^*\) has modulus at most \(E\), with alternation on the chosen reference; hence \(p^*\) is the best fit and that reference is active. For any fixed \(\varepsilon>0\), these modified data are strictly inside the ball eventually. By the finite local reference formula its local node-norm constant is at least
+\[
+ \max_{x\in X_n}H(z^{(n)},x)\longrightarrow\Lambda(z^*)=M.
+\]
+The ball quotient dominates that local constant. This proves (1) and the prescribed order of limits.
+\end{proof}
+
+\begin{proposition}[Continuous local norm]
+The continuous two-sided local Lipschitz constant at \(f\) is \(M\).
+\end{proposition}
+\begin{proof}
+For the upper bound, restrict two functions in the continuous \(\varepsilon_0\)-ball to each grid and apply the uniform upper bound of Theorem~\ref{th:robust}. Their discrete best approximants converge uniformly to their continuous best approximants by the compactness argument above applied to each fixed function. Passage to the limit yields the continuous upper bound \(M+\eta\).
+
+For the lower bound, fix a maximizing alternating reference \(z^*\). Put \(d(x)=\operatorname{dist}(x,\{z_i^*\})\) and
+\[
+ f_\alpha=p^*+\left(1-\alpha\frac{d}{1+d}\right)(f-p^*),
+ \qquad 0<\alpha<1.
+\]
+Its error relative to \(p^*\) is precisely \(E\), with exactly the extremal points of \(z^*\). Alternation implies that \(p^*\) remains the best approximation. Moreover \(f_\alpha\to f\) uniformly. The single-alternant continuous local theorem \cite{dw}, Theorem 5.1(iv), gives local constant \(\Lambda(z^*)=M\) at each \(f_\alpha\). Every sufficiently small local data ball about \(f_\alpha\) lies in any given ball about \(f\) for small enough \(\alpha\). Hence its local constant gives the required lower bound.
+\end{proof}
+
+This continuous consequence is consistent with and may be implicit in classical continuous local approximation theory. The robust finite-grid limit in Theorem~\ref{th:robust} is the stated extension.
+
+\section{The order of limits is essential}
+Take \(I=[0,1]\), \(V\) the affine functions, and \(f\) piecewise linear through the following six points:
+\[
+ (0,0),\quad(1/10,1),\quad(1/5,-1),\quad(3/10,1),
+ \quad(9/10,-1),\quad(1,0).
+\]
+Then \(p^*=0\) and \(E=1\). Let \(X_n=\{j/(10n):0\le j\le10n\}\setminus\{1/10\}\). These grids become dense and contain both endpoints, but only the three residual extrema \((1/5,3/10,9/10)\). Thus \(p_n=0\) and that tuple is the sole active reference at the unmodified sample.
+
+For an affine reference \(a_0<a_1<a_2\), write \(u=a_1-a_0\), \(v=a_2-a_1\), \(L=u+v\). Solving the three levelled equations gives
+\[
+ H(z,x)=\left|\frac{a_2-x-v/2}{L}\right|+\frac12
+          +\left|\frac{x-a_0-u/2}{L}\right|.
+\]
+It is convex in \(x\), so on \([0,1]\) the maximum occurs at an endpoint. For the unique sampled reference, direct substitution gives \(H(z,0)=12/7\) and \(H(z,1)=15/7\). Both exact-center local constants are therefore \(15/7\) for every \(n\).
+
+But the continuous reference \((1/10,1/5,3/10)\) has \(H(z,1)=17/2\); hence \(M\ge17/2>15/7\). This refutes the general assertion that exact-center local constants must converge to the robust limit. No arbitrary simultaneous shrinking law \(\varepsilon_n\downarrow0\) is asserted in Theorem~\ref{th:robust}. The proof of its lower bound applies along any law for which the constructed perturbation lies strictly inside the corresponding data ball.
+
+\section{A residual-level radius}
+For \(0<q<E\), let \(\A_q(f)\) consist of ordered tuples satisfying
+\[
+ s(-1)^i r(z_i)\ge E-q\quad(0\le i\le m)
+\]
+for one sign \(s\). These nonempty sets are compact and uniformly separated for each fixed \(q<E\). Set \(B_q=\max_{z\in\A_q(f)}\Lambda(z)\). They decrease to \(\A(f)\) as \(q\downarrow0\), and by compactness \(B_q\downarrow M\).
+
+\begin{theorem}[Explicit sufficient radius]
+Let \(p_n=P_{X_n}y_n\), \(E_n=\norm{y_n-p_n}_{X_n}\), \(e_n=E-E_n\ge0\), and \(d_n=\norm{p_n-p^*}_{X_n}\). If
+\[
+ e_n+d_n+(2+B_q)\varepsilon<q, \tag{2}
+\]
+then every active reference on the closed \(\varepsilon\)-ball is in \(\A_q(f)\), and \(L^I_{\varepsilon,n}\le B_q\) for \(\varepsilon>0\).
+\end{theorem}
+\begin{proof}
+At the center, every signed active residual of \(f-p^*\) is at least \(E_n-d_n>E-q\). Move along a radial segment to arbitrary data in the ball. As long as all active references remain in \(\A_q(f)\), the finite map slopes are bounded by \(B_q\), so the fitted change in node norm is at most \(B_q\varepsilon\). The optimal error changes by at most \(\varepsilon\). At each active reference point, writing its sign as \(\tau\), the true residual satisfies
+\[
+ \tau r(z_i)\ge E_n-(2+B_q)\varepsilon-d_n>E-q.
+\]
+In particular errors stay positive. At a first possible exit the fit is continuous and the same strict inequality holds. The finite collection of dual vertices has positive slack at every inactive vertex there, so no new active vertex can enter arbitrarily near that point. All active references are strictly within the residual-level condition, contradicting a first exit. Thus the bound holds throughout the ball. Any segment joining two data vectors in the ball stays inside it, and summing its finite slopes proves the quotient bound.
+\end{proof}
+
+The mechanism extends the single-alternant first-exit method in \cite{dw}, Theorem 5.2, to arbitrary extremal sets without a quantitative falloff assumption. Condition (2) is explicit in the residual-level norm and grid errors; no uniform rate for the latter is assumed.
+
+\begin{thebibliography}{9}
+\bibitem{dw} S. B. Damelin and M. Werman, \emph{Sharp Lipschitz Constants for Discrete Minimax Approximation: Mesh Extremals and Sampled Data}, arXiv:2204.07949v5, 29 December 2026. \url{https://arxiv.org/abs/2204.07949}.
+\bibitem{finzel} M. Finzel, Linear approximation in $\ell_\infty^n$, J. Approx. Theory 76 (1994), 326--350.
+\bibitem{cheney} E. W. Cheney, \emph{Introduction to Approximation Theory}, second edition, Chelsea, 1982.
+\bibitem{kp} A. Kro\H{o} and A. Pinkus, Strong uniqueness, Surv. Approx. Theory 5 (2010), 1--91.
+\bibitem{ahl} J. R. Angelos, M. S. Henry, E. H. Kaufman Jr., and T. D. Lenker, Local Lipschitz constants, J. Approx. Theory 43 (1985), 53--63.
+\bibitem{bs} M. W. Bartelt and J. J. Swetits, Characterization of the local Lipschitz constant, J. Approx. Theory 77 (1994), 249--265, \href{https://doi.org/10.1006/jath.1994.1048}{doi:10.1006/jath.1994.1048}.
+\bibitem{kroo} A. Kro\H{o}, Differential properties of the operator of best approximation, Acta Math. Acad. Sci. Hungar. 30 (1977), 319--331.
+\bibitem{kolushov} A. V. Kolushov, Differentiability of the best approximation operator, Math. Notes 29 (1981), 295--306.
+\end{thebibliography}
+\end{document}
