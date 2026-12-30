@@ -2,6 +2,11 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Convex geometry | [Affine simplex moment conjectures](Geometry/BilykEtAl-AffineSimplexMoments-UniformMaximizerConjecture-SharpInverseLogPhase-20261230/README.md): unique spherical maximizer at 0<p<2; [all p>2 optimizers finite, eventually exact regular simplex](Geometry/BilykEtAl-AffineSimplexMoments-FullDiscreteMaximizerConjecture-ExactEventuallyRegularSimplexPhase-20261230/README.md). |
+| Group theory | [Exact third harmonic-mean minimum](Algebra/Mehmood-HarmonicMean-NonsolvableGroups-ExactThirdSmallest-PSL27-20261230/README.md): all finite nonsolvable groups, unique PSL₂(7), exact value 1764/499. |
+| Number theory / dynamics | [Universal sparse optimizing seeds](Number-Theory/Kalmynin-Klarner-AffineSemigroups-MaximalOrbitDensity-UniversalSparseSeeds-NullAttractors-20261230/README.md): exact maximal density via profinite attractor, simultaneous natural density for all expanding affine systems. |
+| Probability | [Hunt hypothesis under near-symmetry](Probability/Sun-HuntHypothesis-SharpAsymptoticSymmetry-BGIndexThreshold-20261230/README.md): sharp BG-index threshold and arbitrary subpower relative asymmetry, including critical endpoints as stated. |
+| Complexity | [Subexponential parameterized equivalences](Theoretical-Computer-Science/KoanaKumabe-SubexponentialEquivalences-ExactCoverSetPackingRainbowPathsCycles-20261230/README.md): exact-cover, set-packing and rainbow path/cycle equivalences to FPT=W[1]. |
 | PDE | [Direct all-orders Kmit–Recke v1 theorem counterexample](PDE/Kelvin-KmitRecke-Wave-Nonresonance-All-Orders-Counterexample-20261230/README.md): smooth periodic linear wave problem with zero boundaries and strictly satisfied stated nonresonance, yet claimed regularity fails; three internal analytical reviews. |
 | Probability | [Critical Pareto marked degree process](Probability/Kelvin-IlienkoJin-Second-Pareto-Threshold-Joint-Marked-Poisson-Process-20261230/README.md): joint independent Poisson marked centers degree≥2, Beta projections, star forest and matching limit, both models. |
 | Optimization | [Inexact BFGS convergence spectrum](Optimization/Kelvin-KumadaMarumoTakeda-BFGS-Fixed-Tolerance-Adaptive-Doubly-Exponential-20261230/README.md): fixed-tolerance lower example, gradient adaptive restoration, exact predetermined rate classification. |
