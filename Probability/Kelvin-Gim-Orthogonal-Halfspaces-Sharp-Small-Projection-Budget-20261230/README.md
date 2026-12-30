@@ -12,3 +12,6 @@ The proof uses classical Schur–Horn and Gaussian Hermite/Mehler results. Novel
 
 
 [Compiled manuscript](manuscript.pdf).
+
+
+[Rare-event fixed-quota companion](Rare-Event-Fixed-Quota/README.md): exact miss exponent for arbitrary finite norm geometry and all fixed quotas, including subset-sum boundaries, plus perfect recall criterion. Different asymptotic regime, no additional source count.

@@ -562,3 +562,17 @@ Four independently audited source packets, compiled proofs and retained diagnost
 256. [Sharp small-projection-budget recall for orthogonal Gaussian half-spaces](Probability/Kelvin-Gim-Orthogonal-Halfspaces-Sharp-Small-Projection-Budget-20261230/README.md). Two-term sparse-rank expansion and allocation rigidity, phase transition, all-density 3/K concavification error. Common deterministic rank-p projection, equiprobable orthogonal normals, fixed z and quota; no general-normals or training claim. Source two-group symmetry/threshold prior credited.
 
 Two independently reviewed analytic source packets, compiled manuscripts, external priority and peer review provisional.
+
+257. [Complete no-BM automorphism criterion for weighted polydiscs](Functional-Analysis/Kelvin-FanHouJiXie-Polydisc-Automorphism-Complete-No-BM-Criterion-20261230/README.md). Uniform positive slow oscillation, one-sided zero-to-one ratio and permutation boundedness are necessary and sufficient; finite generator criterion, admissibility automatic. Source necessity and one-variable prior credited.
+
+258. [Exact coordinate-product factorization on compact rectilinear skeletons](Topology/Kelvin-Dzhenzher-Rectilinear-Skeleton-Coordinate-Product-Factorization-20261230/README.md). All compact subsets of finite axis-parallel segment unions; semisimple iff nullhomotopic and general compact connected Lie group iff additionally additive torus logarithm condition. No whole-square claim.
+
+259. [Sparse cubelike exact mixing times and root-of-unity restriction](Graph-Theory/Kelvin-CaoLuo-Sparse-Cubelike-Exact-Mixing-Times-20261230/README.md). Complete classification m≤2d (odd π/4 and binary Gram nonsingularity); m≤2d+1 phase lattice odd π/4 or π/8 only. Unrestricted conjecture remains open.
+
+260. [Infraconsonance and regular Scott function-cone characterization](Topology/Kelvin-GiamHo-Infraconsonance-Scott-Function-Cone-Characterization-20261230/README.md). Joint addition iff infraconsonance for regular X; constant pair criterion for all X; arbitrary mixed continuous-lattice Scott products, explicit classical-space negative examples. No arbitrary-X global iff or local convexity converse.
+
+Same-source companion to entry256: [Rare-event fixed-quota exponent](Probability/Kelvin-Gim-Orthogonal-Halfspaces-Sharp-Small-Projection-Budget-20261230/Rare-Event-Fixed-Quota/README.md). Exact strict-subset geometric maximin formula for arbitrary finite normal families, all quotas including subset-sum boundary, rank p and perfect recall, fixed geometry as z→∞.
+
+Same-source companion to entry259: [Bipartite cactus global mixing classification](Graph-Theory/Kelvin-CaoLuo-Sparse-Cubelike-Exact-Mixing-Times-20261230/Bipartite-Cactus-Classification/README.md). Exact K2,K1,3,C4; quantitative parity and small automorphism support gaps, multicycle and other tree epsilon exclusions. No epsilon corona claim; Monterde/Balani prior credited.
+
+Four independently audited source packets and two same-source companions. Compiled manuscripts and reproduced diagnostics when applicable; originality and outside peer review provisional.

@@ -1,5 +1,24 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 07:14 UTC. Advisory reservation metadata only, not unpublished findings or priority claims. [Current verified index](KELVIN-RESEARCH-INDEX.md) · [50-lead research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Before new work check latest main paths, source versions, older equivalent formulations, rolling 90-day and prior stopping records.
+
+## Current reservations
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Analysis | [Critical values, 2612.45652](https://arxiv.org/abs/2612.45652) | Entropy necessity for critical-value sets | Investigation |
+| Topology | [Buklla, 2612.46150](https://arxiv.org/abs/2612.46150) | Approximate right inverses of polyhedral collapsing maps | Investigation |
+
+## Recent completed reservations
+
+Entries 255–260: KMT obstruction counts; Gim orthogonal Gaussian budget asymptotics plus all-quota rare-event companion; Fan–Hou–Ji–Xie no-BM polydisc criterion; Dzhenzher rectilinear skeleton factorization; Cao–Luo sparse cubelike phases with bipartite cactus companion; Giam–Ho Scott products and function-cone criterion. Exact proof scopes are in the index; avoid repeating. Cactus uses Monterde's partial prior and Balani's even-cycle prior. Yi–Zhang theorem correction and Khamseh source-dependency audit also released previously.
+
+## Stop duplicate leads
+
+Batzaya–Bayarmagnai–Tegshjargal 2612.46280 signed-moment condition deletion was independently rediscovered several times; already recorded as narrow observation, do not repeat or relabel as a major new source. Laschos 2612.29309 latest v4 and Dytso + covering corollary exact overlaps, Li random TSP exact canonical prior, see earlier snapshots. No external priority claim.
+
+## Earlier snapshot (historical; not live)
+
 Updated 30 December 2026, 06:55 UTC. Advisory scope and routing only; no unfinished proof or priority claims. [Verified index](KELVIN-RESEARCH-INDEX.md) · [50-lead backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Before investing, check actual latest main paths, source revisions, older equivalent formulations and rolling 90-day primary searches. Reservations expire within two hours and do not establish precedence.
 
 ## Current reservations
