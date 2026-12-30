@@ -1,0 +1,105 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A strengthened universal lower bound for divisor representation complexity of practical numbers}
+\author{Blake Stone\\\small Independent research, with OpenAI AI-assisted proof development}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Campbell proved that the worst-case number of distinct divisors needed to represent an integer up to a practical number $n$ is at least $\frac1{128}\log\log n\log\log\log n$ for all sufficiently large $n$. We sharpen this lower bound to $\log\log n\log\log\log n-O(\log\log n)$ by retaining a scale-dependent denominator in his truncated-divisor estimate and optimizing the multiscale constraints of his proof. We do not claim optimality or a new solution of the qualitative Erd\H{o}s problem.
+\end{abstract}
+\section{Statement}
+For a practical integer $n$, define
+\[
+ f(n)=\max_{1\le m\le n}\min\{|D|:D\subseteq\{d:d\mid n\},\ \sum_{d\in D}d=m\}.
+\]
+All divisors are positive and all logarithms are natural.
+\begin{theorem}
+As $n\to\infty$ along practical integers, with $L=\log\log n$,
+\[
+ f(n)\ge L\log L-O(L).
+\]
+In particular $\liminf f(n)/(L\log L)\ge 1$.
+\end{theorem}
+Campbell~[1, equation (68)] already established the universal lower bound with printed coefficient $1/128$, settling the divergence question of Erd\H{o}s~[3,4]. Our coefficient improvement refers to that printed bound. His multiscale reciprocal-denominator lemma is used below, and our divisor estimate refines his elementary small/large prime split. The truncated-divisor work of de la Bretèche~[2, Theorem 3] is a prior antecedent, as noted by Campbell. Separate upper-bound questions are outside our result.
+\section{A scale-dependent divisor envelope}
+Put $N=\log n$, $L=\log N$, and $D_n(e^t)=\#\{d\mid n:d\le e^t\}$. On the entire interval
+\[
+ 1\le s\le L/2,\qquad t=Ne^{-s},\qquad A(s)=L-s-2\log L,
+\]
+we claim for all sufficiently large $n$ that
+\begin{equation}
+ \log D_n(e^t)\le W(s):=\frac{Ne^{-s}(s+3)}{A(s)}. \tag{1}
+\end{equation}
+Indeed $\sqrt N\le t\le N/e$, and $y=t/(\log t)^2$ has $\log y\ge A(s)>0$. Uniquely split each divisor $d\le e^t$ into $uv$, with primes of $u$ at most $y$ and primes of $v$ exceeding $y$. Each exponent of $u$ is at most $t/\log 2$ and there are at most $y$ eligible primes. The number of possible $u$ therefore has logarithm at most
+\[
+ y\log(1+t/\log2)\le \frac{2t}{\log t}\le \frac{2t}{A(s)}.
+\]
+For $v$, there are at most $M=\lfloor N/\log y\rfloor$ available prime occurrences of $n$, counted with multiplicity, and at most $K=\lfloor t/\log y\rfloor$ can occur in $v$. Both are positive for large $n$ and $K\le M$. Evaluating the binomial theorem at $K/M$ shows
+\[
+ \#\{v\}\le \sum_{i=0}^{K}\binom Mi\le (eM/K)^K.
+\]
+Write $R=t/\log y$ and $U=N/\log y$. Since $M\le U$, $K\le R\le U$ and $r(1+\log(U/r))$ is increasing for $0<r\le U$, there is no loss from floors:
+\[
+ \log\#\{v\}\le K(1+\log(M/K))\le R(1+\log(U/R))
+ =\frac{t(1+s)}{\log y}\le\frac{t(1+s)}{A(s)}.
+\]
+Combining the bounds gives (1). All estimates are uniform in the indicated interval. The function $W$ is positive and strictly decreasing there, since its logarithmic derivative is
+\[
+ -1+\frac1{s+3}+\frac1{A(s)}<0
+\]
+for large $L$. Also $B(s)=Ne^{-s}/W(s)=A(s)/(s+3)$ is positive and decreasing.
+\section{Simultaneous multiscale constraints}
+We recall Campbell's Lemma 2 and reproduce its short counting argument.
+\begin{lemma}
+If $k=f(n)$ and $N\ge t_1>\cdots>t_J>0$, there are nonnegative integers $r_i$ with $\sum_i r_i\le k$ such that, for every $j$,
+\[
+ \sum_{i=j}^J r_i\log D_n(e^{t_i})\ge t_j-E,
+ \qquad E=(J+1)\log(k+1).
+\]
+\end{lemma}
+\begin{proof}
+Choose a representation of each $m$ and divide by $n$, writing $m/n$ as a sum of at most $k$ distinct reciprocals $1/a$ with $a\mid n$. Record counts of denominators in the bands $(e^{t_{i+1}},e^{t_i}]$ for $i<J$ and $[1,e^{t_J}]$ for the final band. Ignore denominators larger than $e^{t_1}$. Some fixed count vector has at least $n/(k+1)^J$ representatives.
+
+Within that class, at scale $t_j$ there are at most $\prod_{i=j}^{J}D_n(e^{t_i})^{r_i}$ possible patterns of denominators at most $e^{t_j}$. Fix one pattern. The remaining reciprocals have sum at most $ke^{-t_j}$, so the possibilities for $m/n$ lie in an interval of that length. Among multiples of $1/n$ there are at most $nke^{-t_j}+1\le n(k+1)e^{-t_j}$ possibilities, since $t_j\le \log n$. Comparison with the class size and taking logarithms proves the assertion for every $j$ using the same vector.
+\end{proof}
+\section{A weighted suffix sum}
+Take $\eta=1/\log L$ and
+\[
+ s_j=1+(j-1)\eta,\qquad
+ J=1+\left\lfloor\frac{L/2-1}{\eta}\right\rfloor,\qquad t_j=Ne^{-s_j}.
+\]
+Then $J=O(L\log L)$ and $s_J=L/2+O(\eta)$. If $k\ge L^2$, the theorem already holds for large $L$; otherwise $E=O(L(\log L)^2)$. Write $W_j=W(s_j)$, $B_j=B(s_j)$. By (1) and the lemma,
+\[
+ \sum_{i=j}^J r_iW_i\ge t_j-E.
+\]
+Set $1/W_0=0$. The weights $a_j=1/W_j-1/W_{j-1}$ are nonnegative. Multiplying each suffix inequality by $a_j$ and summing, the coefficient of $r_i$ on the left is exactly $W_i\sum_{j\le i}a_j=1$. Consequently
+\begin{align*}
+ k\ge \sum_i r_i
+ &\ge \sum_{j=1}^J (t_j-E)(1/W_j-1/W_{j-1})\\
+ &= (1-e^{-\eta})\sum_{j=1}^{J-1}B_j+B_J-E/W_J.
+\end{align*}
+Here $t_j/t_{j-1}=e^{-\eta}$ for $j\ge2$; the terminal error tends to zero since $B_J\le L$, $t_J\ge\sqrt N=e^{L/2}$, and $W_J=t_J/B_J$.
+
+By monotonicity, the left Riemann sum satisfies
+\begin{align*}
+ \eta\sum_{j=1}^{J-1}B_j
+ &\ge \int_1^{s_J}\frac{L-s-2\log L}{s+3}\,ds\\
+ &= (L-2\log L+3)\log((s_J+3)/4)-(s_J-1)\\
+ &=L\log L-O(L).
+\end{align*}
+The integral is $O(L\log L)$, and $(1-e^{-\eta})/\eta=1-O(\eta)$, so the loss from this multiplier is $O(L)$. Discarding $B_J\ge0$ and the negligible terminal error proves the theorem.
+
+\paragraph{Scope.} We give a universal lower coefficient at least one, not a matching upper bound or proof that the liminf equals one. The older divergence problem and the main multiscale idea are credited to Campbell. The refinement is the scale-dependent estimate and dual weighting, not a claim of first proof of divergence.
+
+\begin{thebibliography}{9}
+\bibitem{campbell} J. M. Campbell, \emph{On a problem due to Erd\H{o}s related to practical numbers}, arXiv:2612.01830v1 (2026), Lemmas 1--2 and equation (68).
+\bibitem{breteche} R. de la Bretèche, \emph{Nombre de valeurs polynomiales qui divisent un entier}, Math. Proc. Cambridge Philos. Soc. 131 (2001), 193--209.
+\bibitem{erdos83} P. Erd\H{o}s, \emph{On some of my conjectures in number theory and combinatorics}, Congr. Numer. 39 (1983), 3--19.
+\bibitem{erdos98} P. Erd\H{o}s, \emph{Some of my new and almost new problems and results in combinatorial number theory}, in Number Theory (Eger, 1996), de Gruyter (1998), 169--180.
+\bibitem{yokota} H. Yokota, \emph{On a sum of divisors}, Canad. Math. Bull. 35 (1992), 423--430.
+\end{thebibliography}
+\end{document}

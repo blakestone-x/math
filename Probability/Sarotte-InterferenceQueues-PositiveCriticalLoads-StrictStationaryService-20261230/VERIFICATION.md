@@ -1,0 +1,5 @@
+# Verification
+
+- Exact 9,493-byte strictness proof independently passed research-director and prior/proof reviewer adversarial reconstructions. Checks included extended path monotonicity, future arrival rectangle erasure and independence, finite-box positive saturate forced unused mark, zero-load case, and no finite queue-mean assumption.
+- Sarotte et al. actual §3.2.1 Remark3.30 and Defs2.2–2.3 verified. Direct exact He WRS-P006348-v1 prior Theorem2 and Eq1 spare-service identity credited, including positive-critical counterexamples. His Theorem1/3 finite-start and attraction results excluded. Prior's general theorem does not explicitly state own-global-decrease or positive-saturated finite-state strictness; exact direct and historical targeted check found no matching restricted explicit statement. Priority provisional; no first general claim.
+- Two standalone pdfTeX passes and second clean of warnings/overfull/underfull boxes; all four pages visually checked. Analytical internal verification, not Lean or independent human peer review.
