@@ -33,3 +33,5 @@ Earlier ten-dimensional examples by Demarche and Borovoi–de Graaf–Guralnick,
 ## Important distinction: the arbitrary solvable threshold differs
 
 [Explicit eight-dimensional solvable counterexample](../../Algebra/Kelvin-De-Medts-Borovoi-Eight-Dimensional-Solvable-Conjugate-No-Real-Form-Counterexample-20261230/README.md). The broader tentative assertion in Borovoi's MathOverflow 504334 comment is false: a nonnilpotent, self-conjugate complex solvable algebra of dimension eight can lack a real form. This does not contradict the sharp minimum nine proved here for nilpotent algebras. Three independent internal mathematical audits passed; no claim of the minimum among arbitrary Lie algebras.
+
+The [exact arbitrary and solvable minimum eight](../../Algebra/Kelvin-De-Medts-Borovoi-Eight-Dimensional-Solvable-Conjugate-No-Real-Form-Counterexample-20261230/Exact-Minimum-Eight-All-Complex-Lie-Algebras/README.md) is now separately proved: all self-conjugate Lie algebras of dimension at most seven have real forms, and the explicit nonnilpotent dimension-eight example attains the bound. This is compatible with the sharp nilpotent minimum nine.
