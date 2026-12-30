@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathsf R}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\tr}{\operatorname{Tr}}
+\title{Two refinement scales for Gaussian entropic trajectory reconstruction}
+\author{}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a stationary Hilbert-valued Ornstein--Uhlenbeck reference, we determine the joint mesh and regularization limits of Gaussian entropic trajectory reconstruction. There are two different scales: regularization proportional to the mesh changes the limiting Ornstein--Uhlenbeck dynamics, whereas regularization proportional to the square root of the mesh produces a nontrivial Gaussian likelihood limit and an explicit total variation profile. In the intervening regime the reconstructed paths converge weakly to the original reference but their total variation distance tends to one.
+\end{abstract}
+
+\section{Setting and results}
+Let $H$ be a real separable Hilbert space and $A$ a nonzero positive trace-class covariance operator. We restrict to the closed support of $A$, with its positive eigenvalues $a_i$ and orthonormal eigenvectors $e_i$. Finite rank is allowed. Fix $\alpha>0$. Let $\R$ be the centered stationary Ornstein--Uhlenbeck path law on $C([0,1];H)$ with covariance $e^{-\alpha|t-s|}A$. For the uniform grid of spacing $h=1/N$, prescribe the marginal $N(0,A)$ at each grid point and use regularization $\varepsilon_h>0$ in the Gaussian entropic trajectory reconstruction of Georgakis and Panaretos \cite{GP}. We use their coefficient convention, namely the one for which the normalized edge correlation is
+\[
+ r=e^{-\alpha h},\qquad
+ v_i=\psi\bigl(\varphi(r)+a_i/\varepsilon_h\bigr),
+ \qquad \varphi(x)=\frac{x}{1-x^2},\quad \psi=\varphi^{-1}.
+ \tag{1}
+\]
+The optimizer $\Pp_h$ has independent stationary Gaussian autoregressive modes on the grid and uses the reference conditional OU bridges between consecutive grid times. These facts and finite-grid equivalence $\Pp_h\sim\R$ are the results of \cite{GP}, not new assertions here.
+
+For probability measures $\mu,\nu$, write $\TV(\mu,\nu)=\sup_E|\mu(E)-\nu(E)|$. Let $\Phi$ denote the standard normal distribution function.
+
+\begin{theorem}
+Suppose $h\downarrow0$ through reciprocal integers.
+\begin{enumerate}
+\item If $h/\varepsilon_h\to\lambda\in[0,\infty]$, then $\Pp_h$ converges weakly on $C([0,1];H)$ to the law with independent stationary Gaussian OU modes of covariance
+\[
+ a_i e^{-\beta_i(\lambda)|t-s|},\qquad
+ \beta_i(\lambda)=\frac{\alpha}{1+2\alpha a_i\lambda},
+ \quad \beta_i(\infty)=0.
+ \tag{2}
+\]
+There is a coupling for which expected squared uniform path distance tends to zero. In particular $\lambda=0$ gives $\R$, and $\lambda=\infty$ gives a random constant path.
+\item If $\varepsilon_h/\sqrt h\to c\in(0,\infty)$, put
+\[
+ I_c=\frac{2\alpha^2\tr(A^2)}{c^2}.
+\]
+Under $\R$ the log likelihood $\log(d\Pp_h/d\R)$ converges in law to $N(-I_c/2,I_c)$; under $\Pp_h$ it converges to $N(I_c/2,I_c)$. Both relative entropies tend to $I_c/2$, and
+\[
+ \TV(\Pp_h,\R)\longrightarrow
+ 2\Phi\left(\frac{\sqrt{I_c}}2\right)-1.
+ \tag{3}
+\]
+\item If $\varepsilon_h/\sqrt h\to\infty$, then $\TV(\Pp_h,\R)\to0$. If $\varepsilon_h/\sqrt h\to0$, then $\TV(\Pp_h,\R)\to1$.
+\end{enumerate}
+\end{theorem}
+The first conclusion describes all subsequential weak limits by compactifying $h/\varepsilon_h$. Distinct $\lambda$ give distinct weak limits because $A\ne0$. The last two conclusions likewise identify the asymptotic total variation distance for arbitrary sequences by subsequencing $\varepsilon_h/\sqrt h$ in $[0,\infty]$ with the continuous endpoint values in (3). In particular $h\ll\varepsilon_h\ll\sqrt h$ yields weak convergence to $\R$ while total variation tends to one.
+
+\section{Mode algebra and the weak path limit}
+Define, for every positive mode,
+\[
+ \Delta_i=v_i-r,\quad q_i=\frac{1-v_i^2}{1-r^2},\quad
+ \delta_i=1-q_i,\quad B_i=\frac{a_i(1-r^2)}{r\varepsilon_h}.
+\]
+Since $r\le v_i<1$, these quantities satisfy $0\le\Delta_i\le1-r$, $0<q_i\le1$, and the exact precision equation (1) implies
+\begin{equation}
+ q_i=\frac{v_i/r}{1+B_i},\qquad
+ \delta_i=\frac{B_i-\Delta_i/r}{1+B_i}.
+ \tag{4}
+\end{equation}
+If $h/\varepsilon_h\to\lambda$, then for each $i$, $B_i\to2\alpha a_i\lambda$ and $v_i/r\to1$. It follows that
+\[
+ \beta_i^h=\frac{-\log v_i}{h}
+ =\frac{-\log v_i}{1-v_i^2}\,q_i\,\frac{1-r^2}{h}
+ \longrightarrow\beta_i(\lambda),
+ \qquad 0<\beta_i^h\le\alpha.
+\]
+On a common probability space take independent standard normals $\xi_i$ and standard Brownian motions $W_i$. Define
+\[
+ Y_i^h(t)=\sqrt{a_i}
+ \left(e^{-\beta_i^ht}\xi_i+
+ \sqrt{2\beta_i^h}\int_0^t e^{-\beta_i^h(t-u)}\,dW_i(u)\right).
+\]
+The limit $Y_i$ uses $\beta_i(\lambda)$ in this expression, with the second term zero at rate zero. The sampled grid of $Y^h=\sum_iY_i^he_i$ has exactly the fitted joint law on the grid. For $0\le b\le\alpha$ the stochastic convolution can be written
+\[
+ \int_0^t e^{-b(t-u)}dW_i(u)
+ =W_i(t)-b\int_0^t e^{-b(t-u)}W_i(u)\,du.
+\]
+This depends continuously on $b$ in the uniform norm for every continuous driving path, and its supremum is at most twice that of $W_i$. Consequently the finite-mode sums converge in squared mean uniform norm, by dominated convergence. Also
+$\E\sup_{t}|Y_i^h(t)|^2\le C_\alpha a_i$, uniformly in $h$, and the same bound holds for $Y_i$. Summability of the $a_i$ gives convergence of the orthogonal tails in squared mean uniform norm. This proves
+\begin{equation}
+ \E\|Y^h-Y\|_\infty^2\to0.
+ \tag{5}
+\end{equation}
+In particular these Hilbert-valued path series exist as continuous random paths.
+
+We must check that filling with reference bridges does not change the limit. For $0\le u\le h$ the original OU conditional mean between endpoints $x,y$ is
+\[
+ l_h(u)x+m_h(u)y,\quad
+ l_h(u)=\frac{\sinh(\alpha(h-u))}{\sinh(\alpha h)},\quad
+ m_h(u)=\frac{\sinh(\alpha u)}{\sinh(\alpha h)}.
+\]
+These nonnegative coefficients are at most one and differ uniformly from $1-u/h,u/h$ by $O(h^2)$. Take an independent path $Z$ with law $\R$. Remove its conditional grid mean on each interval to obtain the Gaussian residual $D_h$. By the OU Markov property, the interval residuals are independent and have precisely the conditional bridge residual laws; they are independent of the grid of $Z$. If $\omega_f(h)=\sup_{|u-v|\le h}\|f(u)-f(v)\|$, then
+\[
+ \|D_h\|_\infty\le 2\omega_Z(h)+Ch^2\|Z\|_\infty.
+\]
+This tends to zero in squared mean by continuity and the preceding summability bound for rate $\alpha$. Fill the grid of $Y^h$ with the bridge means and the independent residuals $D_h$. The resulting path has law $\Pp_h$ by the source reconstruction. Its difference from $Y^h$ in uniform norm is at most
+$2\omega_{Y^h}(h)+Ch^2\|Y^h\|_\infty+\|D_h\|_\infty$, tending to zero in squared mean by (5). This proves the first assertion.
+
+\section{The Gaussian likelihood scale}
+Assume for now that $h/\varepsilon_h\to0$. The derivative
+\[
+ \varphi'(x)=\frac{1+x^2}{(1-x^2)^2}
+\]
+is increasing on $(0,1)$. Writing $b_i=a_i/\varepsilon_h$, equation (1) gives
+\[
+ \Delta_i\le b_i\frac{(1-r^2)^2}{1+r^2}\le C b_i h^2.
+\]
+Since $\sup_i a_i<\infty$, the ratio $\Delta_i/(1-r)$ tends uniformly to zero. For $z\in[r,v_i]$ the ratio $\varphi'(z)/\varphi'(r)$ therefore tends uniformly to one. By the mean-value theorem,
+\[
+ \Delta_i=b_i\frac{(1-r^2)^2}{1+r^2}(1+o(1)),\qquad
+ \delta_i=\frac{(v_i+r)\Delta_i}{1-r^2}
+ = 2\alpha a_i\frac{h}{\varepsilon_h}(1+o(1)),
+ \tag{6}
+\]
+where the errors are uniform over the positive modes. In the critical case $\varepsilon_h/\sqrt h\to c>0$,
+\begin{align}
+ \max_i\delta_i&=O(\sqrt h),&
+ N\sum_i\delta_i^2&\to 2I_c,\notag\\
+ N\sum_i\delta_i^3&\to0,&
+ N\sum_i\frac{\Delta_i^2}{1-r^2}
+ &\le C\frac{h^2}{\varepsilon_h^2}\tr(A^2)\to0.
+ \tag{7}
+\end{align}
+
+By the identical conditional bridge laws the full path likelihood is its grid likelihood. Under $\R$ let $X_{j,i}$ be the normalized, variance-one coordinate of mode $i$ at time $jh$. Then
+\[
+ Z_{j,i}=\frac{X_{j+1,i}-rX_{j,i}}{\sqrt{1-r^2}}
+\]
+are independent standard normals over all modes and increments, independent of the past in their respective mode. The conditional variance ratio of the fitted and reference transitions is $q_i$. Expanding the elementary normal log density ratio gives the transition contribution
+\begin{equation}
+ -\frac12\log q_i-\frac{\delta_i}{2q_i}Z_{j,i}^2
+ +\frac{\Delta_i}{q_i\sqrt{1-r^2}}X_{j,i}Z_{j,i}
+ -\frac{\Delta_i^2}{2q_i(1-r^2)}X_{j,i}^2 .
+ \tag{8}
+\end{equation}
+The initial law agrees. For finitely many modes, summing (8) is exactly the log likelihood. For infinitely many modes, the finite-mode likelihoods are the conditional expectations of the full grid likelihood on their respective grid coordinates, by factorization. The conditional expectations converge almost surely and in $L^1$ to the full likelihood, since these coordinates generate the grid sigma field. Equivalence $\Pp_h\sim\R$ allows taking logs in the almost sure limit.
+
+At the critical scale sum (8) as $C_h+S_h+M_h+Q_h$ with
+\begin{align*}
+ C_h&=N\sum_i\left(-\frac12\log q_i-\frac{\delta_i}{2q_i}\right),\\
+ S_h&=-\sum_{j,i}\frac{\delta_i}{2q_i}(Z_{j,i}^2-1),\\
+ M_h&=\sum_{j,i}\frac{\Delta_i}{q_i\sqrt{1-r^2}}X_{j,i}Z_{j,i},\\
+ Q_h&=-\sum_{j,i}\frac{\Delta_i^2}{2q_i(1-r^2)}X_{j,i}^2.
+\end{align*}
+These sums converge respectively absolutely, in $L^2$, in $L^2$, and in $L^1$ by (7) and orthogonality of innovations. In particular the infinite-mode decomposition agrees with the actual log likelihood. By Taylor expansion at $\delta=0$,
+\[
+ -\tfrac12\log(1-\delta)-\tfrac{\delta}{2(1-\delta)}
+ =-\tfrac14\delta^2+O(\delta^3).
+\]
+Thus $C_h\to-I_c/2$. The independent centered sum $S_h$ has variance
+$N\sum_i\delta_i^2/(2q_i^2)\to I_c$ and sum of absolute third moments $O(N\sum_i\delta_i^3)\to0$. Lyapunov's triangular-array theorem (or the corresponding characteristic-function argument for countably many $L^2$ summands) gives $S_h\Rightarrow N(0,I_c)$. Orthogonality of the martingale differences in $M_h$ yields
+\[
+ \E M_h^2=\sum_i\frac{N\Delta_i^2}{q_i^2(1-r^2)}\to0.
+\]
+Also $\E|Q_h|=\sum_i N\Delta_i^2/[2q_i(1-r^2)]\to0$. Therefore the log likelihood under $\R$ converges to $G\sim N(-I_c/2,I_c)$. The same decomposition gives convergence of its mean, so $\KL(\R\|\Pp_h)\to I_c/2$.
+
+For the other direction the exact scalar edge entropy from \cite{GP} is
+\[
+ D_r(v_i)=-\frac{r\Delta_i}{1-r^2}-\frac12\log q_i
+ = -\frac{\delta_i}{2}
+ +\frac{\Delta_i^2}{2(1-r^2)}-\frac12\log(1-\delta_i).
+\]
+The source entropy chain rule and (7) give
+$\KL(\Pp_h\|\R)=N\sum_iD_r(v_i)\to I_c/2$.
+The likelihood itself has mean one under $\R$ and converges in distribution to $e^G$, also of mean one. Hence the likelihoods are uniformly integrable: for a bounded truncation, convergence of the truncated means and equality of the full means bound the tails uniformly along the sequence. The change of measure thus gives, under $\Pp_h$, the exponential tilt of $G$, which is $N(I_c/2,I_c)$. Finally,
+\[
+ \TV(\Pp_h,\R)=\E_{\R}(1-e^{\log(d\Pp_h/d\R)})_+
+ \longrightarrow \E(1-e^G)_+
+ =2\Phi(\sqrt{I_c}/2)-1.
+\]
+Here the function of the log likelihood is bounded and continuous; the last identity follows by integrating the two normal tails. This proves the second assertion.
+
+\section{The two extremes in total variation}
+When $\varepsilon_h/\sqrt h\to\infty$, the source Corollary 7.4 provides the bound
+\[
+ \KL(\Pp_h\|\R)\le
+ \alpha^2\tr(A^2)h/\varepsilon_h^2,
+\]
+valid for each positive $\varepsilon_h$. Pinsker's inequality gives convergence to zero in total variation.
+
+For the opposite extreme choose a single positive eigenvalue $a$ and omit its mode index. If $\varepsilon_h/\sqrt h\to0$, then $B/\sqrt h\to\infty$, whereas $\Delta/r=O(h)$. Equation (4) implies $\delta/\sqrt h\to\infty$ (when $B$ is bounded use its ratio to $\sqrt h$, and when it tends to infinity use $\delta\to1$).
+
+Use the variance-one mode coordinate $X_j$ on the grid and the statistic
+\[
+ T_h=\frac1N\sum_{j=0}^{N-1}\frac{(X_{j+1}-rX_j)^2}{1-r^2}.
+\]
+Under $\R$, its mean is one and its variance is $2/N$. Under $\Pp_h$ the normalized grid is stationary AR with correlation $v$. Its residuals $E_j=(X_{j+1}-rX_j)/\sqrt{1-r^2}$ have variance $1-s_h$, where
+\[
+ s_h=\frac{2r\Delta}{1-r^2}=\delta\frac{2r}{v+r},
+ \qquad s_h/\sqrt h\to\infty.
+\]
+For $k\ge1$, direct expansion using covariance $v^{|k|}$ gives
+\[
+ \operatorname{Cov}(E_j,E_{j+k})=
+ \frac{v^{k-1}(v-r)(1-rv)}{1-r^2}.
+\]
+Since $v\ge r$, this is bounded in magnitude by $v-r\le1-r=O(h)$, uniformly even for arbitrarily small regularization. Wick's formula for centered Gaussian squares yields
+$\operatorname{Var}_{\Pp_h}T_h\le 2/N+Ch^2=O(h)$.
+Chebyshev's inequality applied to the test $T_h>1-s_h/2$ now gives reference probability tending to one and fitted probability tending to zero. Hence total variation tends to one. This completes the proof.
+
+\section*{Scope and antecedents}
+The pairwise solution, exact Markov assembly and conditional bridge formulas, and the fixed-positive-regularization bound are due to Georgakis and Panaretos \cite{GP}. The earlier finite-graph Hilbert covariance formulation \cite{Kelvin} addresses arbitrary fixed finite graph structure, not the temporal limits here. The present result specializes to the stationary OU reference with a common base rate and analyzes the joint regularization and temporal refinement. Gaussian likelihood expansions and asymptotic normality of independent triangular arrays are classical; the explicit two-scale phase diagram is the object of the calculation.
+
+\begin{thebibliography}{9}
+\bibitem{GP} N. Georgakis and V. M. Panaretos, Gaussian entropic transport and trajectory reconstruction in Hilbert space, arXiv:2612.46966v1 (2026), especially Section 7 and Corollary 7.4.
+\bibitem{Kelvin} Stone Mathematical Research, Gaussian entropic transport on arbitrary finite graphs in Hilbert space, repository manuscript (2026), immutable revision \texttt{a005e68f}.
+\bibitem{vdV} A. W. van der Vaart, \emph{Asymptotic Statistics}, Cambridge University Press, 1998, Chapter 7.
+\end{thebibliography}
+\end{document}
+
