@@ -1,0 +1,7 @@
+# Verification and scope
+
+Two independent internal mathematical hard reconstructions of exact 11,057-byte frozen proof (research director and prior/review lane) passed. Both independently checked non-even power derivative and strict conditional negative type density, mixed center exponential differences and uniform weight tails, even-power entire convolution and Fourier uniqueness, generic clipped-interval radius periodicity including exceptional half-period alignments, iterated elimination and finite-dimensional clipped-box dominated convergence at boundary points. No mathematical defect found. Not Lean formalized and not external peer review.
+
+Primary Anne van Delft, arXiv:2610.25698v1, 19 October 2026, Example 5.1 (HTML lines 504–514) credits p≤2 via Hilbert subsets and suggests possible vulnerability at p>2 and supremum. Actual finite metric on the full cube requires summable positive weights for finite p. Prior Schoenberg conditional negative type and Hilbert-subset determination are credited. Direct actual He WRS-P010800-v1 (20 Dec 2026) explicitly states it does not decide the weighted-cube cases of that example; it considers a different nonrigid graph product and outer-measure statement. Cite as adjacent prior, not rediscovered result. Focused historical and current exact queries, own repository exact source ID search and direct WRS search found no matching theorem for the missing cube cases. This is a provisional scope screen, not absolute priority proof.
+
+Final PDF five pages, two clean TeX passes, all pages visually inspected.

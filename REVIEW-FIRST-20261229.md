@@ -314,7 +314,11 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Corrected two-sex branching survival and female dichotomy](Probability/GordeevMotaYarovaya-TwoSexBranching-CorrectedSurvival-FemaleDichotomy-20261230/README.md) — bilateral PF drift with accessibility, sharp equality assumptions, source lower hypothesis vacuity and explicit separate trichotomy counterexample.
 - [Order polytopes and bipartite SymISR](Theoretical-Computer-Science/CardinalMannSuzukiTamuraZhou-SymISR-OrderPolytopes-TwoMoves-AndExactExtremalDistances-20261230/README.md) — polynomial two-flip recognition and exact full-layer distances; general arbitrary endpoints remain open.
 
+- [Weighted Hilbert cube ball determination](Geometry/VanDelft-BallProperty-WeightedHilbertCubes-AllExponents-20261230/README.md) — positive determination for all finite positive powers and weighted supremum, including missing p>2/∞ cases of Example 5.1 under finite-metric assumptions; prior p≤2 credited.
+
 ## Recent dated release ledger
+
+- **30 December, 06:58 UTC:** all weighted Hilbert cubes have the ball property (fixed summable weights for finite powers, vanishing weights for supremum), resolving the suggested missing regimes of Example 5.1. Internally audited, not externally peer-reviewed.
 
 - **30 December, 06:53 UTC:** valuation-shift affine-vs-transcendental functional law, exact 40-declaration Lean discrete core, corrected two-sex branching and partial order-polytope/SymISR distance classification. Internal audits and exact replay; external peer review unconfirmed.
 
