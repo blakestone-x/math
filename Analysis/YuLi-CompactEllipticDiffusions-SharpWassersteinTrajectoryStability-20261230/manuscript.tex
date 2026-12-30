@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\operatorname{div}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Sharp Wasserstein stability for joint drift and diffusion recovery from marginal trajectories}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive sharp conditional inverse stability estimates for an autonomous uniformly elliptic diffusion on a flat torus from its time-marginal laws. Given a full-rank reference family of spatial second jets, uniform trajectory Wasserstein error $\varepsilon$ controls a covariance in a bounded $C^s$ class and a drift in $C^{s-1}$ with respective sup-norm powers $s/(s+d+3)$ and $(s-1)/(s+d+3)$ for $d\ge2$. On the circle, conservation improves the denominator to $s+3$. Local coefficient perturbations give matching lower obstructions for both parameters in every dimension. The result concerns deterministic observation discrepancy, not a sample-complexity estimate.
+\end{abstract}
+\section{Problem and theorem}
+Yu and Li \cite{yuli} show that variation of time-marginal spatial jets provides enough information to identify an autonomous drift--diffusion pair, and in Section~5 ask about robustness for Wasserstein fitting of observed distributions. The earlier compact extension \cite{rank} gives the generic full-rank condition at preassigned times. We assume this rank condition here and study its quantitative inverse stability. The classical Kantorovich--Rubinstein duality, smoothing and local perturbation tools are used for a source-specific sharp estimate.
+
+Consider a conservative SDE on the flat torus $\T^d$, with smooth drift $f$ and covariance $H=\sigma\sigma^T$,
+\[
+ dX_t=f(X_t)\,dt+\sigma(X_t)\,dB_t .
+\]
+Fix integer $s\ge8$, positive observation horizon $T$, and a uniformly elliptic coefficient class with bounded $\|H\|_{C^s}$ and $\|f\|_{C^{s-1}}$. Reference and comparison coefficients lie in this class. Write $p,\widetilde p$ for their marginal laws (even their initial probability laws may differ). The reference density is smooth at positive times by elliptic parabolic smoothing. Suppose there are $m$ fixed distinct positive times $t_j\in(0,T)$ such that the matrix with rows
+\[
+ J^2p(t_j,x)=(p(t_j,x),\nabla p(t_j,x),D^2p(t_j,x))
+\]
+has full column rank for every $x$. Use only distinct symmetric Hessian entries, with dual coefficient factors two off the diagonal. The column dimension is $D=1+d+d(d+1)/2$. This is the source jet rank, not a claim of recovery from the bare finite snapshots. Let
+\[
+ \varepsilon=\sup_{0\le t\le T} W_1(p(t),\widetilde p(t)),\qquad
+ k_d=\begin{cases}3,&d=1,\\d+3,&d\ge2.\end{cases}
+\]
+\begin{theorem}
+For $0<\varepsilon\le1$ there are reference-conditioned constants, uniform over comparison coefficients in the bounded class, such that
+\[
+ \|H-\widetilde H\|_\infty\le C\varepsilon^{s/(s+k_d)},\qquad
+ \|f-\widetilde f\|_\infty\le C\varepsilon^{(s-1)/(s+k_d)}.
+\]
+The same estimates hold with $\varepsilon$ replaced by the maximum grid-time $W_1$ discrepancy plus $C\sqrt\Delta$, where the observation grid covers $[0,T]$ with maximum distance $\Delta$ to its points. At fixed nonzero mesh this does not imply exact identification.
+
+Both exponents are sharp in the stated bounded classes in every $d\ge1$. For a fixed Brownian reference $(f,H)=(0,I)$ and a common smooth strictly positive initial density satisfying the rank condition, smooth comparison families can have parameter gaps $c_H h^s$, $c_f h^{s-1}$ with positive constants while $\sup_t W_1(p_h(t),p(t))\le C h^{s+k_d}$ as $h\downarrow0$. No larger uniform power holds even at this reference.
+\end{theorem}
+The conditioning constants depend on the reference rank margin, chosen times and windows, coefficient bounds, $d,s,T$. There is no claimed uniformity over stationary or nearly uninformative initial laws.
+
+\section{A weak inverse equation without time differentiation of data}
+The forward generator expands as
+\[
+ \mathcal Fp=a p+b\cdot\nabla p+C:D^2p,\quad
+ C=H/2,\quad b=\dd H-f,\quad
+ a=\tfrac12\dd\dd H-\dd f.
+\]
+Let $w$ be the $D$-vector of effective coefficient differences $(\Delta a,\Delta b,\Delta C)$, in the Hessian coordinate convention. Our sign convention for every difference is reference minus comparison.
+
+Compactness yields a positive minimum singular value of the reference jet matrix. Choose fixed smooth nonnegative functions $\chi_j$ of time, supported in small disjoint windows compactly inside $(0,T)$ around $t_j$, with integral one. Put $q_j=\int\chi_j(t)p(t)\,dt$. For sufficiently small windows the matrix $A_q$ of second jets of $q_j$ still has uniform full rank by positive-time smoothness. Fix these windows and the smooth left inverse $B=(A_q^T A_q)^{-1}A_q^T$.
+
+Subtract the weak forward equations and integrate against $\chi_j$. The residuals satisfy
+\begin{equation}
+ r_j=(\mathcal F-\widetilde{\mathcal F})q_j
+ =-\int\chi'_j(p-\widetilde p)\,dt
+ -\widetilde{\mathcal F}\int\chi_j(p-\widetilde p)\,dt.\label{res}
+\end{equation}
+No derivative of noisy observations is taken. The backward operator is
+$\widetilde L\phi=\widetilde f\cdot\nabla\phi+(\widetilde H/2):D^2\phi$.
+By Kantorovich--Rubinstein duality and the bounded coefficient $C^1$ norms, for smooth tests
+\[
+ |\langle r_j,\phi\rangle|\le\varepsilon
+ \big(\|\chi'_j\|_1\Lip\phi+\|\chi_j\|_1\Lip(\widetilde L\phi)\big)
+ \le C\varepsilon\|\phi\|_{C^3}.
+\]
+The measures compared have equal mass one, so the dual Lipschitz bound is applicable. Since $r=A_qw$, multiplication of these test functions by the fixed smooth matrix entries of $B$ gives
+\begin{equation}
+ |\langle w_\alpha,\phi\rangle|\le C\varepsilon\|\phi\|_{C^3}.
+ \label{weak}
+\end{equation}
+
+\section{The conservation gain in dimension one}
+For $d=1$ use instead scalar $C=H/2$ and the flux coefficient $D_0=C'-f$, so that $\mathcal Fp=(Cp'+D_0p)'$. With the same $q_j,r_j$, each $r_j$ has zero mean. Its mean-zero periodic primitive $R_j$ satisfies
+\[
+ \langle R_j,\phi\rangle=-\langle r_j,\partial_x^{-1}(\phi-\bar\phi)\rangle .
+\]
+The mean-zero primitive of a test has $C^3$ norm at most a fixed multiple of the test's $C^2$ norm; its derivatives of orders one through three are $\phi-\bar\phi,\phi',\phi''$, and its zeroth norm is controlled by integration on the circle. Thus $R_j$ has the improved bound $C\varepsilon\|\phi\|_{C^2}$.
+
+The actual flux differences $\zeta_j=\Delta D_0 q_j+\Delta C q'_j$ obey $\zeta'=r$, hence $\zeta=R+c$ for a constant vector $c\in\mathbb R^m$. It would be incorrect to assume that this unknown mean flux vanishes. Let $A_1$ have rows $(q_j,q'_j)$, full rank by the three-column rank of $A_q$. Set
+\[
+ B_1=(A_1^TA_1)^{-1}A_1^T,\quad Q=I-A_1B_1,\quad M=\int_{\T}Q(x)\,dx.
+\]
+Here $Q$ is an orthogonal projection and $M$ is positive definite. Indeed, if $c^TMc=0$, continuity yields $Q(x)c=0$ everywhere. Then $u=B_1c$ is smooth and $A_1u=c$ constant. Differentiating gives
+\[
+ q_j u_1'+q_j'(u_1+u_2')+q_j''u_2=0
+\]
+for all $j$. Full three-jet rank implies $u_2=0$, $u_1+u_2'=0$, and $u_1'=0$, whence $c=0$.
+
+Now $Q(R+c)=0$ and thus $c=-M^{-1}\int Q R$. The weak test bounds for $R$ with fixed smooth $Q$ entries imply $|c|\le C\varepsilon$. The desired flux coefficients $(\Delta D_0,\Delta C)=B_1(R+c)$ therefore satisfy
+\begin{equation}
+ |\langle (\Delta D_0,\Delta C)_i,\phi\rangle|
+ \le C\varepsilon\|\phi\|_{C^2}.\label{flux}
+\end{equation}
+This gains one test derivative, using conservation and full jet rank to remove the constant-flux ambiguity.
+
+\section{From weak discrepancy to coefficient errors}
+Choose a compactly supported smooth signed unit-mass kernel $K$ on $\mathbb R^d$ with all multivariate moments of degrees one through $s-1$ zero. For existence take any smooth unit-mass bump and a linear combination of $s$ distinct positive dilations with coefficients solving the Vandermonde moment equations; moments of total degree $k$ scale by the $k$th power of dilation. Let its periodized rescaling be $K_h=h^{-d}K(\cdot/h)$. Taylor's formula gives
+\[
+ \|u-K_h*u\|_\infty\le Ch^r\|u\|_{C^r},\qquad 1\le r\le s
+\]
+for integer $r$. If $u$ has a weak bound $C\varepsilon\|\phi\|_{C^j}$, testing translated kernel and its derivatives gives
+$\|K_h*u\|_\infty\le C\varepsilon h^{-d-j}$ and
+$\|\nabla K_h*u\|_\infty\le C\varepsilon h^{-d-j-1}$.
+
+For $d\ge2$ use \eqref{weak} with $j=3$ and uniform coefficient smoothness:
+\begin{align*}
+ \|\Delta H\|_\infty&\le C(h^s+\varepsilon h^{-d-3}),\\
+ \|\nabla\Delta H\|_\infty&\le C(h^{s-1}+\varepsilon h^{-d-4}),\\
+ \|\Delta b\|_\infty&\le C(h^{s-1}+\varepsilon h^{-d-3}).
+\end{align*}
+Here differentiation commutes with convolution. With $h=\varepsilon^{1/(s+d+3)}$ and $\Delta f=\dd\Delta H-\Delta b$, we obtain the announced powers. In $d=1$, \eqref{flux} instead uses $j=2$ and weak bounds for $C,D_0$. Their smoothness is respectively $C^s,C^{s-1}$. Choose $h=\varepsilon^{1/(s+3)}$ and use $\Delta f=(\Delta C)'-\Delta D_0$. These estimates hold for small errors; larger errors in the specified range are absorbed by the class bounds. Zero error follows by sending $h\to0$.
+
+For the grid consequence, the same diffusion trajectory supplies a coupling of its marginals at times $t,u$:
+\[
+ W_1(p(t),p(u))\le\mathbb E\operatorname{dist}(X_t,X_u)
+ \le C(|t-u|+\sqrt{|t-u|}).
+\]
+The last inequality follows from the bounded drift and martingale second moment, using a lift to Euclidean increments. This applies uniformly to every comparison trajectory. Triangle inequality with the closest observed time gives the stated bound (absorb the linear mesh term for fixed $T$). If both laws are compared to noisy grid observations, the triangle inequality supplies their grid discrepancies. No sample-size bound is asserted.
+
+\section{Sharpness in dimension two and higher}
+Fix the Brownian reference and a strictly positive smooth initial density with the stipulated rank, whose existence is given by \cite{rank}. Choose a small coordinate ball centered at $x_0$. Let $\psi\in C_c^\infty$ in the unit Euclidean ball satisfy $\int\psi=0$, $\int y\psi(y)\,dy=0$ and $\partial_{111}\psi\not\equiv0$; for example a second derivative in the first coordinate of a suitable bump. Use the symmetric tensor with only the following potentially nonzero entries,
+\[
+ K_{11}=2\partial_{12}\psi,\qquad K_{12}=K_{21}=-\partial_{11}\psi.
+\]
+All other entries vanish. Then $\dd\dd K=0$ while
+$\dd K=(\partial_{112}\psi,-\partial_{111}\psi,0,\ldots,0)$ is nonzero. For small $h>0$ define
+\[
+ D_h(x)=h^sK((x-x_0)/h),\qquad H_h=I+D_h,\qquad f_h=\dd D_h
+\]
+by smooth extension by zero of the perturbation. Uniform ellipticity holds for small $h$ and the required $C^s,C^{s-1}$ bounds follow by derivative scaling. The coefficient differences have exact sup sizes $h^s\|K\|_\infty$ and $h^{s-1}\|\dd K\|_\infty$.
+
+The effective first- and zeroth-order coefficients of the forward equation are both zero, so
+\[
+ \partial_tp_h=\tfrac12(I+D_h):D^2p_h,\qquad p_h(0)=\rho.
+\]
+This is also the classical backward equation for the zero-drift covariance $H_h$. Thus its solution is the zero-drift function semigroup applied to the common initial density; forward uniqueness identifies the actual marginal. Mass is preserved since $\dd\dd D_h=0$.
+
+We need a uniform spatial $C^6$ bound for $p_h$ on $[0,T]$. The positive square root of $H_h$ has uniformly bounded derivatives through order seven by smoothness of the square-root map on matrices with spectra in a fixed positive interval. For its zero-drift stochastic flow, the first variational SDE is linear with bounded coefficients. Higher derivatives recursively satisfy linear equations with inhomogeneous terms polynomial in lower derivatives and bounded coefficient derivatives. It\^o/BDG estimates, Gronwall and induction in derivative and moment orders give uniform moments through order six on finite time intervals; smooth-flow differentiation is justified by the extra bounded derivative. Differentiation of the expectation of smooth $\rho$ gives the desired uniform $C^6$ bound. In particular no ill-conditioned high-derivative estimate depending on shrinking support is assumed.
+
+Let $P_u$ denote ordinary heat semigroup on functions. Duhamel's formula gives
+\[
+ \langle p_h(t)-p(t),\phi\rangle=
+ \tfrac12\int_0^t\!\int D_h:D^2p_h(r,x)\,P_{t-r}\phi(x)\,dx\,dr.
+\]
+Use smooth Lip-one tests, normalize $\phi(x_0)=0$, and approximate arbitrary Lipschitz tests. Then $\|P_u\phi\|_\infty\le\operatorname{diam}(\T^d)$, $\Lip P_u\phi\le1$ and for $k=1,\ldots,4$,
+\begin{equation}
+ \|D^kP_u\phi\|_\infty\le C_T(1+u^{-(k-1)/2}).\label{heat}
+\end{equation}
+This follows by convolution of a weak first derivative of the Lipschitz test with remaining heat-kernel derivatives (their periodic $L^1$ norms have the stated short-time order).
+
+Write $u=t-r$. The spatial forcing has zero integral since $\dd\dd D_h=0$. For $u\le h^2$ subtract $P_u\phi(x_0)$; support diameter $O(h)$, uniform Hessian and the Lipschitz bound give spatial integral at most $Ch^{s+d+1}$. The short-time segment contributes $Ch^{s+d+3}$.
+
+For $u\ge h^2$, each $D_h$ entry is $h^{s+2}$ times second spatial derivative combinations of $\psi_h(x)=\psi((x-x_0)/h)$. Integrate twice by parts onto $G_{ij}=(\partial_{ij}p_h)(r,x)P_u\phi(x)$. Vanishing zeroth and first moments of $\psi_h$ let us subtract the linear Taylor polynomial at $x_0$ of the resulting second derivative of $G_{ij}$. The remainder is bounded by $Ch^2\sup|D^4G_{ij}|$. The uniform $C^6$ density bound and \eqref{heat} give $\sup|D^4G_{ij}|\le C_T(1+u^{-3/2})$. As $\|\psi_h\|_1=O(h^d)$, the spatial integral is at most $Ch^{s+d+4}(1+u^{-3/2})$. Integrating over $h^2\le u\le T$ costs at most $C_T/h$, giving the same $Ch^{s+d+3}$. Hence the claimed uniform $W_1$ bound follows by duality for every time.
+
+\section{Sharpness on the circle}
+Use the same type of Brownian reference, but choose nonzero smooth compactly supported $\psi$ in $(-1,1)$ and define
+\[
+ D_h(x)=h^s\psi'''((x-x_0)/h),\qquad H_h=1+D_h,\qquad f_h=D_h'/2 .
+\]
+The coefficient bounds hold and gaps equal $h^s\|\psi'''\|_\infty$ and $h^{s-1}\|\psi''''\|_\infty/2$. The forward and backward generators are both $(H_h p')'/2$, so the common-initial-density marginal $p_h$ equals its function semigroup applied to $\rho$. Uniform $C^4$ follows by the same smooth-flow argument using the bounded drift derivatives and covariance square root ($s\ge8$). Mass is conserved.
+
+Duhamel against ordinary heat and integration by parts once give
+\[
+ \langle p_h(t)-p(t),\phi\rangle=
+ -\tfrac12\int_0^t\!\int D_h(x)p'_h(r,x)(P_{t-r}\phi)'(x)\,dx\,dr .
+\]
+For $u=t-r\le h^2$ the spatial bound is $Ch^{s+1}$, using uniform first density derivative and heat test Lipschitz bound. This contributes $Ch^{s+3}$. For $u\ge h^2$, use $D_h=h^{s+3}\partial_x^3\psi_h$ and integrate three times by parts onto $p_h'(P_u\phi)'$. By uniform $C^4$ density and \eqref{heat}, the spatial integral is at most $Ch^{s+4}(1+u^{-3/2})$; integrate as above to get $Ch^{s+3}$. Thus the sharper circle rate is attained in both parameter gaps.
+
+\paragraph{Interpretation.}
+The pairs in the lower constructions show that larger uniform exponents are impossible. They also give deterministic observation-noise lower bounds: the pointwise midpoint of the two probability trajectories has Wasserstein error at most half their discrepancy from either truth (convexity of transport cost). Any reconstruction then incurs at least half the relevant coefficient gap for at least one truth. This is not a statistical minimax claim.
+
+\paragraph{Scope and verification.}
+The result answers a quantitative form of the Wasserstein robustness direction of Yu--Li, within the stipulated compact smooth elliptic bounded classes and fixed informative reference. The exact generic rank theorem is prior work in \cite{rank}. Forward Wasserstein stability, classical duality, smooth-flow estimates, and mollification are not claimed as new. No arbitrary noncompact or growth model, bare finite-snapshot identifiability, sample complexity or numerical algorithm is asserted. Two independent internal mathematical reconstructions passed for the proof packets. Not Lean-formalized or externally peer-reviewed; priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{yuli} P. Yu and Q. Li, \emph{On the identifiability of autonomous stochastic differential equations from time marginals}, arXiv:2612.19814v1, Section 5.
+\bibitem{rank} B. Stone, \emph{Open dense identifiability of compact elliptic diffusions by time-marginal jets at preassigned times}, 29 Dec. 2026, \href{https://github.com/blakestone-x/math/tree/c9193b415a5b558d8e1f3e98f006499e136e4a20/Analysis/Yu-Li-CompactEllipticDiffusion-OpenDense-PreassignedJets-SharpTimeCount-20261229}{immutable repository revision}.
+\bibitem{cv} J. A. Carrillo and U. Vaes, \emph{Wasserstein stability estimates for covariance-preconditioned Fokker--Planck equations}, arXiv:1910.07555 (related forward stability, not inverse coefficient recovery).
+\end{thebibliography}
+\end{document}

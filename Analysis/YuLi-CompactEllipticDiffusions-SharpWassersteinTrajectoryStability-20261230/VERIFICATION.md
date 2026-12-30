@@ -1,0 +1,7 @@
+# Verification
+
+- Exact higher-dimensional sharp proof 13,782 bytes passed independent research-director and prior/proof adversarial mathematical reconstructions. Both checked temporal-window weak residual, smooth rank inverse, signed kernel interpolation, double-divergence-free perturbation, uniform backward stochastic-flow derivative control, and near/far-time Duhamel cancellations.
+- Exact circle companion 6,053 bytes independently passed research-director and prior/proof reconstruction, including positive definiteness of constant-flux matrix by differentiated full jet rank, primitive test norm, selfadjoint divergence lower construction and three integrations by parts.
+- Source Yu–Li arXiv:2612.19814v1 actual §5 asks Wasserstein robustness. Own exact prior compact everywhere rank theorem (revision c9193b4) is explicitly credited; no observation-error estimates in that previous manuscript. Live WRS exact source and topics zero. Focused historical and rolling-current inverse-coefficient searches identified related forward Wasserstein stability and linear/gradient identifiability but no matching arbitrary coefficient inverse powers with sharp local lower obstructions. Priority remains provisional.
+- Two standalone pdfTeX passes, second without warnings/overfull/underfull boxes; all six rendered pages visually checked.
+- Analytical internal checks; not Lean formalization or independent human peer review.
