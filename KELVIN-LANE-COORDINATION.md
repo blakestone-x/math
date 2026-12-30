@@ -1,10 +1,10 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 07:55 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check latest main paths, latest primary version, rolling90 and older before proof/release.
+Updated 30 December 2026, 07:58 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check latest main paths, latest primary version, rolling90 and older before proof/release.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
-| Analysis | Feng Qi 2612.47060 | Complete-monotonicity conjecture for normalized polygamma ratios | Investigation |
+| Analysis | Feng Qi 2612.47060 | Complete-monotonicity conjecture for normalized polygamma ratios | Published entry275 |
 | Analysis | Rodriguez–Rodriguez 2612.45592 | Fock dilation admissible bounded-symbol interval | Investigation |
 | Probability | Nikeghbali 2612.45702 | One-dimensional Gibbs order-statistic zero-freeness and interlacing | Investigation |
 | Graph theory | Botler et al. 2612.45471 | Universal degree problem | Investigation |
