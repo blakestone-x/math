@@ -21,13 +21,21 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 10. **[Strong ball-covering of chordal circle and convex boundaries](Analysis/LangemetsMottusSaealle-StrongBallCovering-Q55-ConvexBoundaries-UniformChartObstruction-20261230/README.md).** Source Q5.5 affirmative and general geometric criterion; strict separation from UBCP on smooth full boundaries.
 
-11. **[Unconditional subset partition zeta natural boundaries](Number-Theory/Hunt-SubsetPartitionZeta-KFreeSquareful-UnconditionalNaturalBoundary-20261230/README.md).** Removes RH from the natural-boundary part of Hunt Theorem 1.4; not RH itself or all-candidate singularities.
+11. **[Unconditional subset partition zeta natural boundaries](Number-Theory/Hunt-SubsetPartitionZeta-KFreeSquareful-UnconditionalNaturalBoundary-20261230/README.md).** Removes RH from the natural-boundary part of Hunt Theorem 1.4; [also answers the final AP question for all eventually periodic sets](Number-Theory/Hunt-SubsetPartitionZeta-KFreeSquareful-UnconditionalNaturalBoundary-20261230/AllArithmeticProgressionsAndEventuallyPeriodicSets/README.md). Not RH itself or all-candidate singularities.
 
 12. **[Petrunin normed-plane Pent(4) rigidity](Geometry/Petrunin-FivePointAlexandrov-NormedPlane-ExactPent4-InnerProductRigidity-20261230/README.md).** Exact complete affirmative 2014/2018 question, stronger single-type criterion in all norms; arbitrary length-space questions remain separate.
 
 13. **[Minimal finite measurement and sharp Prony inversion](Analysis/JiangKurokawaLinNakamura-Rheometer-MinimalFiniteTransientMeasurements-SharpPronyInverseStability-20261230/README.md).** Exact dimensional sample count, joint conditioning, all-time curve stability at rate collisions in the source mathematical model.
 
+14. **[Canonical normal Hilbert-space extension](Analysis/EvansGohmKostler-SemiCosimplicialHilbertSpaces-CanonicalMinimalNormalExtension-20261230/README.md).** Full source §8 affirmative and universal minimality, using prior Tsankov classification.
+
 ## Recent dated release ledger
+
+### 20:26 CST — Full progression partition-zeta natural boundary and canonical Hilbert normal extension
+
+- **[Hunt final Remark: every arithmetic progression and eventually periodic set](Number-Theory/Hunt-SubsetPartitionZeta-KFreeSquareful-UnconditionalNaturalBoundary-20261230/AllArithmeticProgressionsAndEventuallyPeriodicSets/README.md).** Unconditional imaginary-axis natural boundary for logarithm and product in every residue class including nonunits, even finite modifications of nonempty periodic sets. Moving resonance and uniform oscillatory averaging via classical Heath-Brown; classical all-integer and continuation prior credited. Dual cold audits.
+- **[Evans–Gohm–Köstler §8 normal extension question](Analysis/EvansGohmKostler-SemiCosimplicialHilbertSpaces-CanonicalMinimalNormalExtension-20261230/README.md).** Every semi-cosimplicial Hilbert space has normal extension; unique canonical universal minimal one via rational direct limit and existing Tsankov unitary representation classification. All complex Hilbert spaces incl nonseparable. Dual cold audits, no new representation classification.
+
 
 ### 20:24 CST — Three independent Lean portable replays
 
