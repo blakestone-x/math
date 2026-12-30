@@ -141,4 +141,6 @@
 
 | Formal algorithms | [ATSP simultaneous swap gain](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/Lean/ATSPSwap/README.md): 16 further Lean declarations for actual cyclic relabeling, independent selection and one-fifth positive gain; 125 total structural declarations. |
 
+| Analytic number theory | [Power-free and bounded divisor-filter Legendre sums](Number-Theory/Nosal-PowerFree-DivisibilityFilteredLegendreSums-UniversalLongMean-20261230/README.md): universal smooth long-range mean for all k-free restrictions and bounded divisor filters, with an exact squarefree critical sign distinction. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

@@ -9,3 +9,5 @@ The main tools are the Möbius squarefree decomposition, Poisson summation, [Hea
 - [Manuscript PDF](manuscript.pdf)
 - [TeX source](manuscript.tex)
 - [Verification record](VERIFICATION.md)
+
+[Companion: general power-free and divisibility-filtered Legendre sums](../Nosal-PowerFree-DivisibilityFilteredLegendreSums-UniversalLongMean-20261230/README.md)
