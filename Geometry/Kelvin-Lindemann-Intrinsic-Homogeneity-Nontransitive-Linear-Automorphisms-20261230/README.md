@@ -8,3 +8,5 @@ For every (n\ge2), (1\le r\le\lfloor(n+1)/2\rfloor), (k\ge n+1+r), explicit clos
 Original source: [Lindemann thesis](https://ediss.sub.uni-hamburg.de/handle/ediss/7761), Open Problem 3.37, p. 57, updated author version 2020. The earlier binary-curve example and logarithmic Hessian/Calabi product geometry are credited. No cubic classification, Problem 3.38 solution, or formal Lean verification is asserted.
 
 Build: `pdflatex -interaction=nonstopmode -halt-on-error manuscript.tex` twice.
+
+**Restricted curvature classification (Problem 3.38):** the separately audited [one-dependence companion](Split-Product-Flag-Curvature-One-Dependence-Classification/README.md) gives a converse to the binary block construction for completely split products with exactly one relation, and a zero-curvature flag limit for all essential split chambers. It does not resolve the general 3.38 classification.
