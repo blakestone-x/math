@@ -1,0 +1,13 @@
+# Verification
+
+The analytic arguments were independently reconstructed and reviewed, including the root and a separate referee, for both the regular-simplex/cut theorem and the arbitrary weighted graph theorem. Checks include: the unnormalized normal substitution in both capacity formulas (ordinary factor 1/2), all facet support and cut support heights, orientations and zero weights, conditional ordering maximum and attainment, endpoint reduction for bad variables, weighted orientation quadratic and total-order maximizer, exact equality in both graph ratio bounds, planar minimal dimension, and smoothing by monotonicity/conformality. No external review or formal proof assistant certification is asserted.
+
+Author exact finite diagnostics:
+- `node regular-checker.js`: 438,804 integer permutation-weight cases for m=2,3,4, including ordinary and symmetric grid optimizations, plus two exact invariant-cut witness tests. The grids contain the analytic maximizing weights. The discrete grid alone does not prove continuous optimality.
+- `node weighted-graph-checker.js`: 1,374 connected graphs with all weights in {0,1,2} for m≤4 and unweighted m=5, 70,468 orientations, and 102,460 total orders. Exact agreement of unrestricted and total-order maxima and both equality classifications (385 bipartite graphs, seven uniform complete graphs).
+
+Primary sources: Shi arXiv:2612.46715v1 Theorem 1.2/Corollary 1.4 (dimension six), Theorem 2.2 (symmetric formula); Haim-Kislev arXiv:1712.03494v3 Theorem 1.1 (ordinary formula); Shi–Lu arXiv:1911.09566 Theorem 1.2 (coisotropic formula) and Remark 1.4 (older planar non-invariant-cut example); Kim–Kim–Kwon arXiv:2005.12046v2 Theorem 1.3 and smooth convex ratio question; earlier equality preprint arXiv:2004.12933 explicitly withdrawn. Targeted recent and older literature and canonical repository screening found no exact all-family orientation classification or four-dimensional invariant-cut result, not an exhaustive priority certification.
+
+The complete theorem is analytic. The stated tests are author checks, not claims of independently reproduced numerical counts unless noted separately by a reviewer.
+
+Additional exact independent audits: referee regular permutation replay and separate integer recurrence; weighted 646 connected labeled graphs, 15,220 orientations, 15,100 orders, 190 bipartite and 6 uniform cliques; independent full permutation audit 28 graphs, 15,598,176 permutation/orientation evaluations, 256,368 ordinary permutations. See included independent checkers. These independent test sets overlap with author fixtures in part, so counts are not summed. All analytical scopes independently passed; no numerical criterion substituted for the proof.

@@ -1,0 +1,4 @@
+function* perms(a){if(!a.length){yield [];return;}for(let i=0;i<a.length;i++)for(const p of perms(a.slice(0,i).concat(a.slice(i+1))))yield [a[i],...p];}
+function* tuples(m,D,a=[]){if(a.length===m){yield a;return;}for(let x=0;x<=D;x++)yield*tuples(m,D,[...a,x]);}
+function obj(m,D,order,x){let acc=0;for(let k=0;k<order.length;k++)for(let j=0;j<k;j++){let A=order[k],B=order[j],i=A>>1,l=B>>1,s=A%2===0?1:-1,t=B%2===0?1:-1;acc+=(t-s)*(i===l?m-1:-1)*(s===1?x[i]:D-x[i])*(t===1?x[l]:D-x[l]);}return acc;}
+for(let m=2;m<=4;m++){let counts=[0,0],max=[0,0],D=m-1;for(let p of perms(Array.from({length:2*m},(_,i)=>i))){let seen=[];for(let i of p)if(!seen.includes(i>>1))seen.push(i>>1);if(seen.some((i,j)=>i!==j))continue;for(let x of tuples(m,D)){counts[0]++;max[0]=Math.max(max[0],obj(m,D,p,x));}for(let x of [0,1,2]){counts[1]++;max[1]=Math.max(max[1],obj(m,2,p,Array(m).fill(x)));}}console.log(JSON.stringify({m,counts,max}));}
