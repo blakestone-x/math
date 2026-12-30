@@ -1,5 +1,9 @@
 # Ranked research programs worth reading first
 
+### Kelvin: diffusion identifiability under minimal admissibility and singular initial laws (30 December)
+
+- **[Full-admissibility generic joint diffusion identification](Analysis/Kelvin-Yu-Li-Full-Admissibility-Generic-Diffusion-Identification-Singular-Initial-Laws-20261230/README.md)** — answers Yu–Li's lower-regularity question at all original assumptions, including unbounded Lipschitz drift. Residual initial probabilities in the weak topology identify entire marginal trajectories for every positive observation horizon, including generic singular-continuous laws and positive weights on arbitrary prescribed countable dense atom sets. [Five-page proof](Analysis/Kelvin-Yu-Li-Full-Admissibility-Generic-Diffusion-Identification-Singular-Initial-Laws-20261230/manuscript.pdf), two independent reviews of each major component. Not bare finite snapshots.
+
 ### Kelvin: no local geodesic neighborhood in the full Gromov–Hausdorff class (30 December)
 
 - **[Full Gromov–Hausdorff class nowhere locally geodesic](Metric-Geometry/Kelvin-Vikhrov-Full-Gromov-Hausdorff-Class-Nowhere-Locally-Geodesic-20261230/README.md)** — arbitrarily close strictly indecomposable pairs in every neighborhood of every nonempty metric space, preserving boundedness and separability. Exact intermediate-reflecting transplantation of Vikhrov’s prior bounded pair; compact-only GH remains geodesic. [Three-page proof](Metric-Geometry/Kelvin-Vikhrov-Full-Gromov-Hausdorff-Class-Nowhere-Locally-Geodesic-20261230/manuscript.pdf), two independent internal checks.
