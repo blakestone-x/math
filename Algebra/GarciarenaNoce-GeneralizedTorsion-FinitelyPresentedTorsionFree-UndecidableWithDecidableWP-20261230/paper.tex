@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title{A finitely presented torsion-free group with decidable word problem and undecidable generalized torsion}
+\author{Blake Stone (independent research note; AI assisted)}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We transform every finitely presented group with decidable word problem
+into a finitely presented torsion-free group, also with decidable word
+problem, in which ordinary orders of the original elements are represented
+exactly by generalized torsion orders. The construction uses a Rips
+extension and a centralizing stable letter; a free-basis normal form gives
+the word algorithm and its abelianization gives the sharp lower bound on
+positive conjugate relations. Applying the ordinary torsion
+undecidability theorem of Belk--Bleak gives undecidable generalized
+torsion in one fixed finitely presented torsion-free group. Using the
+construction of Arzhantseva--Lafont--Minasyan gives the stronger
+computably enumerable completeness assertion.
+\end{abstract}
+
+\section{Order transfer}
+For $v\in E$ define
+\[
+ \mathcal L_E(v)=\{n\ge1:\exists x_1,\ldots,x_n\in E,          \prod_{i=1}^n x_i v x_i^{-1}=1\}.
+\]
+Generalized torsion means that this set is nonempty; for the identity
+it is all positive integers. Garciarena and Noce \cite{GN}
+recently studied structural criteria for generalized torsion.
+Here we investigate its algorithmic complexity.
+
+\begin{theorem}
+Let $Q$ be finitely presented with decidable word problem.
+There is a finitely presented torsion-free group $E$ with decidable
+word problem and a computable word transformation $q\mapsto v_q$
+such that
+\[
+  \mathcal L_E(v_q)=\{n\ge1:q^n=1\},
+  \qquad v_q=1\Longleftrightarrow q=1 .
+\]
+In particular the minimal positive generalized relation length
+is exactly the ordinary order whenever the latter is finite.
+\end{theorem}
+\begin{proof}
+Use the classical Rips construction \cite{Rips}, in its torsion-free
+form. For example, Arenas \cite[Theorems 1.1 and 4.1]{Arenas}
+gives a torsion-free hyperbolic group $\Gamma$ with a surjection
+$\pi:\Gamma\to Q$ whose kernel $K$ is a quotient of the fundamental
+group of a chosen compact special hyperbolic cube complex. Taking
+that complex to be a rose of two circles makes $K$ finitely generated.
+The construction gives a finite presentation of $\Gamma$ and
+the images of its generators. Hyperbolic groups have decidable
+word problem. Let $k_1,\ldots,k_r$ be generators of $K$ given as
+$\Gamma$-words.
+
+Add a stable letter $t$ centralizing the kernel:
+\[
+ E=\langle\Gamma,t\mid [t,k_j]=1,\quad 1\le j\le r\rangle
+   =\Gamma*_K(K\times\Z).
+\]
+This is an ordinary finite presentation, regardless of whether
+$K$ itself is finitely presented. The stated relations make $t$
+commute with every element of $K$.
+
+Let $F(Q)$ be the free group on the basis $\{t_x:x\in Q\}$,
+and let $\Gamma$ act by permutation of this basis,
+$\gamma t_x\gamma^{-1}=t_{\pi(\gamma)x}$.
+We claim that $E$ is precisely $F(Q)\rtimes\Gamma$.
+There is a homomorphism from $E$ to this semidirect product sending
+$t$ to $t_1$ and $\Gamma$ into the second factor. It respects the
+relations since $K$ acts trivially, and is surjective since
+each $t_x$ is a conjugate of $t_1$.
+For the inverse, choose a lift $\gamma_x\in\Gamma$ of $x$ and send
+$t_x$ to $\gamma_x t\gamma_x^{-1}$, using the defining copy of
+$\Gamma$ in $E$. This is independent of the lift, because two
+lifts differ on the right by an element of $K$, which commutes
+with $t$. It extends freely on $F(Q)$ and is equivariant under
+$\Gamma$ because $\gamma\gamma_x$ is a lift of $\pi(\gamma)x$.
+The resulting homomorphism fixes the generator images in both
+composites, proving the claim.
+
+A finite-order element in this semidirect product has trivial
+projection to torsion-free $\Gamma$, so lies in torsion-free
+$F(Q)$ and is trivial. The word algorithm is equally explicit.
+Process a word while maintaining its trailing $\Gamma$-word
+$\gamma$ and a stack of free-basis letters $t_x^{\pm1}$.
+A $\Gamma$-letter updates $\gamma$; a letter $t^\varepsilon$
+appends $t_{\pi(\gamma)}^\varepsilon$ to the stack. Reduce
+adjacent inverse basis letters using equality of their index
+words in $Q$, which is decidable. At the end the input word
+is trivial exactly when the stack is empty and $\gamma=1$ in
+$\Gamma$. Both tests halt. This is a direct semidirect product
+normal-form algorithm.
+
+Choose lifts in $\Gamma$ of the finitely many generators of $Q$.
+Given a word representing $q\in Q$, substitute these lifts to
+obtain a word $\gamma$ with $\pi(\gamma)=q$. Set
+\[
+  v_q=t\gamma t^{-1}\gamma^{-1}=t_1t_q^{-1}.
+\]
+If $q=1$ this is the identity; otherwise it is a nonempty
+reduced free-basis word. When $q^n=1$, the ordered product
+of $n$ conjugates telescopes in the free group:
+\[
+ \prod_{i=0}^{n-1}\gamma^i v_q\gamma^{-i}
+   =\prod_{i=0}^{n-1}(t_{q^i}t_{q^{i+1}}^{-1})
+   =t_1t_{q^n}^{-1}=1 .
+\]
+For the converse quotient by the commutator subgroup of the
+free base to obtain $\Z^{(Q)}\rtimes\Gamma$, where $\delta_x$
+denotes the additive basis symbol indexed by $x\in Q$.
+The image of $v_q$ is $\delta_1-\delta_q$.
+Every conjugate of this vector in the quotient is exactly
+$\delta_x-\delta_{xq}$ for some $x\in Q$, since the abelian
+base acts trivially on itself and the action of $\Gamma$ is
+left translation.
+
+Suppose a product of $n$ conjugates of $v_q$ is $1$ in $E$.
+The image in the quotient gives a finitely supported function
+$f:Q\to\Z_{\ge0}$ counting the occurrences of each translate,
+with $\sum_x f(x)=n$ and
+\[
+  0=\sum_{x\in Q} f(x)(\delta_x-\delta_{xq}),\qquad
+  f(x)=f(xq^{-1})\quad(x\in Q).
+\]
+Thus $f$ is constant on each orbit of right multiplication by
+$q$. If $q$ has infinite order, all these orbits are infinite,
+so finite support forces $f=0$, contrary to $n\ge1$.
+If $q$ has finite order $m$, every orbit has size exactly $m$;
+each occupied orbit contributes an integer multiple of $m$
+to $n$. Therefore $m$ divides $n$, or equivalently $q^n=1$.
+This argument uses every possible conjugator in $E$, not merely
+the telescoping sequence. Together with the upper construction
+it proves the exact length statement.
+\end{proof}
+
+\section{Undecidability and completeness}
+\begin{corollary}
+There exists a fixed finitely presented torsion-free group with
+decidable word problem and undecidable generalized torsion.
+In that group the minimum relation length on generalized torsion
+elements has no computable upper bound in terms of word length.
+\end{corollary}
+\begin{proof}
+Take $Q=2V$, the Brin--Thompson group. Belk and Bleak
+\cite[Theorem 1.1 and Proposition 3.3]{BB} show that it has
+undecidable ordinary torsion problem and decidable word
+problem; it is finitely presented. Applying the theorem,
+a generalized torsion algorithm for the resulting fixed $E$
+would decide ordinary torsion in $2V$. If the definition
+excludes the identity, decide $q=1$ separately using its
+word problem. For the second assertion, a computable bound
+$B$ on minimum relation length would permit testing the
+finitely many powers $q^j$ for $1\le j\le B(|v_q|)$ using the
+word problem in $Q$. Here $|v_q|$ is the length of the actual
+constructed generator word, or use the nondecreasing envelope
+of $B$ if the bound is given in shortest-word length.
+The theorem guarantees this finite search detects all finite
+orders. This would again decide ordinary torsion.
+\end{proof}
+
+\begin{corollary}
+The fixed finitely presented torsion-free group can moreover be
+chosen to have a computably enumerable complete generalized
+torsion problem under computable many-one reductions.
+\end{corollary}
+\begin{proof}
+Use a slight specialization of the existing ordinary torsion
+construction of Arzhantseva, Lafont and Minasyan
+\cite[Proposition 3.2]{ALM}. We recall the relevant details
+to specify the complexity claim. Let $H_0$ be their Hall
+center-by-metabelian group, having center freely generated
+as an abelian group by $d_1,d_2,\ldots$. Choose a computable
+one-to-one enumeration $f:\{2,3,\ldots\}\to K_0$ of an infinite
+computably enumerable complete set $K_0\subset\mathbb N$.
+Their quotient construction imposes the central relations
+$d_{f(n)}^n=1$. Because $f$ is injective each $d_r$ has
+exactly order $n$ if $r=f(n)$, and infinite order if $r\notin K_0$.
+None is the identity. Their word algorithm is unchanged:
+after the shift and abelian-base coordinates vanish, collect
+in the central basis and, for each nonzero coefficient $a$
+on $d_r$, test $f(n)=r$ for the finitely many positive divisors
+$n\ge2$ of $|a|$. The coefficient vanishes precisely when
+such a divisor exists. Thus the quotient has decidable
+word problem and is recursively presented.
+
+As in their proof, Clapham's embedding theorem (their reference
+[10], Theorem 6) embeds this quotient in a fixed finitely
+presented group $Q$ with decidable word problem. The embedding
+preserves ordinary orders and permits effective word substitution
+using the fixed images of generators. Hence $r\mapsto d_r$ in
+$Q$ reduces membership in $K_0$ to ordinary torsion.
+Apply the main theorem to this $Q$, and map $r$ to $v_{d_r}$.
+The exact length correspondence gives the required many-one
+reduction. The generalized torsion set is computably enumerable
+by enumerating nonempty finite lists of conjugating words and
+checking their products with the word algorithm. This proves
+completeness.
+\end{proof}
+
+\paragraph{Scope.}
+The construction transfers the existing ordinary torsion
+undecidability results, not a new simulation of Turing machines.
+The new conclusion concerns products of conjugates of
+infinite-order elements in an ordinarily torsion-free group.
+It does not assert that the resulting group is solvable,
+hyperbolic or residually finite, nor that its word algorithm
+runs in polynomial time.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{GN} M. E. Garciarena and M. Noce, Generalized torsion in amenable groups, arXiv:2612.45372v1 (2026).
+\bibitem{Rips} E. Rips, Subgroups of small cancellation groups, Bull. Lond. Math. Soc. 14 (1982), 45--47.
+\bibitem{Arenas} M. Arenas, A cubical Rips construction, arXiv:2202.01048v2; Algebr. Geom. Topol. 24 (2024), doi:10.2140/agt.2024.24.4353..
+\bibitem{BB} J. Belk and C. Bleak, Some undecidability results for asynchronous transducers and the Brin--Thompson group 2V, arXiv:1405.0982; Trans. Amer. Math. Soc. 369 (2017).
+\bibitem{ALM} G. Arzhantseva, J.-F. Lafont and A. Minasyan, Isomorphism versus commensurability for a class of finitely presented groups, arXiv:1109.2225v2; J. Group Theory 17 (2014), 361--378.
+\end{thebibliography}
+\end{document}
