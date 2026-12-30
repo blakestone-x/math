@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exponential Support Compression for Emergency Vertex Cover by Entropy Pruning}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the uniform support bound for the previously established polynomial-time approximation scheme for ordinary Emergency Vertex Cover. Every feasible budget vector can be replaced by one using at most $\exp(80/\varepsilon)$ stations and costing at most $(1+\varepsilon)$ times its total budget. The previous support estimate was $\exp(O(\varepsilon^{-2}))$. In particular, the worst-case relative error of an optimal solution using at most $\ell$ stations is $O(1/\log\ell)$, improving the earlier $O(1/\sqrt{\log\ell})$ bound. The new mechanism ranks residual components, absorbs balanced tails without excess cost, and uses a mass-weighted entropy estimate to prune the recursive decomposition before increasing the approximation tolerance.
+\end{abstract}
+\section{Model and result}
+Let $G=(V,E)$ be a finite connected simple undirected graph with positive edge lengths $w(e)$. A budget $p_v\ge0$ at an original vertex $v$ covers an edge $e=ab$ if
+\[
+p_v\ge c_v(e):=\min\{d_G(v,a),d_G(v,b)\}+w(e).
+\]
+A feasible vector covers every edge, and its cost is $\sum_v p_v$. Let $\mathrm{OPT}$ be the minimum cost and $A_\ell$ the minimum cost with at most $\ell$ nonzero budgets. Assume $E\ne\varnothing$; the empty-edge case has cost zero.
+
+Angel et al.~\cite{Angel} introduced the problem, gave a $4/3$-approximation using one station, and obtained an exact continuous-center algorithm. Niu and Jia~\cite{NJ} improved the two-station guarantee to $5/4$ and provided a recurrence whose upper bound tends to $\sqrt5-1$. Our earlier PTAS~\cite{old} used simultaneous exclusive-edge decomposition and a harmonic budget-gap estimate, proving a support bound of $\exp(O(\varepsilon^{-2}))$ and uniform relative error $O(1/\sqrt{\log\ell})$. Here we improve those quantitative bounds using a different recursive argument. In particular this is not a first PTAS claim.
+
+\begin{theorem}\label{thm:main}
+For every $0<\varepsilon\le1$, any feasible budget vector of total cost $S$ has a feasible replacement of cost at most $(1+\varepsilon)S$ using at most $\exp(80/\varepsilon)$ stations. Thus, for all sufficiently large $\ell$,
+\[
+\sup_G\frac{A_\ell(G)}{\mathrm{OPT}(G)}\le 1+\frac{81}{\log\ell}.
+\]
+The supremum ranges over the connected positive-edge-length graphs with at least one edge. Combined with the known exact fixed-support enumeration, this gives a PTAS for binary rational lengths with improved support dependence.
+\end{theorem}
+
+\section{Two local ingredients}
+We recall the one-station and exclusive-edge properties of Angel et al. and Niu--Jia, in a form applying to any feasible inherited budgets (not necessarily optimal). Their proofs are included to make the recursive application precise.
+
+\begin{lemma}\label{lem:local}
+Given a connected instance with feasible budget sum $R$ and largest budget $P$, there is a one-station solution of cost at most $R+P/2$, and also one of cost at most $4R/3$. Its expanded metric graph has diameter at most $2R$.
+\end{lemma}
+\begin{proof}
+Replace an original edge $ab$ of length $w$ by two core segments $a-h_e-b$ of length $w/2$ and a pendant $h_e-t_e$ of length $w/2$. Continuous path distances in the resulting graph $X$ satisfy $d_X(v,t_e)=c_v(e)$ for every original vertex $v$. A station covering $e$ covers the entire three-segment gadget: from the nearer endpoint every gadget point is reachable within distance $w$. Thus feasible station balls cover $X$.
+
+The intersection of a ball of radius $r$ with a shortest path has arc-parameter diameter at most $2r$, by the triangle inequality and shortest-subpath property. Summing over all balls proves the diameter bound. If the path starts at a station of radius $P$, that ball contributes at most $P$ instead of $2P$; hence this station alone can cover $X$ using budget at most $2R-P$.
+
+The intersection graph of finitely many closed covering balls of connected $X$ is connected. Two intersecting balls of radii $a,b$ can be contained in a ball of radius at most $a+b$: use the containing ball if one contains the other, and otherwise balance both distance bounds along a shortest path between centers. Iterated merging gives a continuous center of radius at most $R$. A minimum-radius center is not in a pendant-segment interior or its far endpoint: at the attachment point the original endpoints are already at distance at least the pendant length, so moving back to the attachment strictly decreases the maximum distance. Rounding a center in a core edge to its nearer original endpoint increases the radius by at most $w/2\le P/2$, since every original edge is covered. We obtain the first bound. Combining it with $2R-P$ in weights $2:1$ gives $4R/3$. This is the estimate of \cite[Lemmas 4--5 and Corollary 1]{NJ}.
+\end{proof}
+
+\begin{lemma}\label{lem:residual}
+Choose a largest-budget station $u$ of budget $P$ in a connected feasible instance of total budget $R$. Delete the edges covered by $u$ and no other station. Each nontrivial residual connected component $H_j$ inherits a feasible local solution using the original budgets other than $u$, of sum $R_j$. The sums over all residual components satisfy $\sum_j R_j=R-P$. Moreover $u$, with budget increased to $P+2R_j$, can cover every edge of $H_j$ in the parent graph.
+\end{lemma}
+\begin{proof}
+Every residual edge $e$ has a covering station $v\ne u$. Its service walk (a shortest path to the nearer endpoint, followed by full traversal of $e$) cannot traverse a deleted edge: the prefix ending with such traversal would certify coverage of that deleted edge by $v$, contradicting exclusivity. The service walk is therefore entirely within the residual component of $e$. This proves local feasibility with the inherited budgets, and the stated sum follows from the vertex partition.
+
+If $u$ lies in $H_j$, use it as access point. Otherwise connectivity of the parent graph gives an incident deleted edge, whose endpoint $z$ in $H_j$ is at distance at most $P$ from $u$, because $u$ covered the edge. Lemma~\ref{lem:local} gives local expanded diameter at most $2R_j$, so every target leaf in that component is reached from $u$ within $P+2R_j$. An internal path is also a path in the parent graph. This is the decomposition of \cite[Lemma 6]{NJ}; its proof does not require the inherited vector to be optimal.
+\end{proof}
+
+Every subsequent recursive subinstance uses its own shortest-path metric. Any solution produced there remains feasible on its edges when transported into an ancestor graph. When several selected stations coincide at an original vertex, take the maximum of their budgets. This operation never increases total cost or the number of stations, and preserves all coverage.
+
+\section{Ranked residual absorption}
+Consider a phase with tolerance $e\in(0,1/3)$, initial budget mass $S$, and define
+\[
+\delta=e/2,\qquad \eta=e/4,\qquad
+\tau=2^{-\lceil24/\delta\rceil}.
+\]
+We construct a recursive tree of connected subinstances with inherited feasible masses $R$. Empty-edge components need no station and are discarded. At a node with $R<\tau S$, defer the instance to a later phase at tolerance $2e$. At a node with $R\ge\tau S$ and largest budget $P\le\delta R$, terminate using Lemma~\ref{lem:local}, at cost at most $(1+\delta/2)R$.
+
+At every other node (called internal), $P>\delta R$. Apply Lemma~\ref{lem:residual} and discard the isolated residual components. Sort the positive residual masses as $R_1\ge R_2\ge\cdots\ge R_q$. Select recursive children starting from the largest residual mass, but stop as soon as either:
+\begin{enumerate}
+\item the sum of the remaining tail is at least twice its maximum, or
+\item the maximum remaining mass is at most $\eta P$.
+\end{enumerate}
+An empty tail also stops the procedure. Absorb the entire remaining tail into station $u$. If its total mass is $A$ and its maximum is $M$ (zero for an empty tail), budget $P+2M$ covers the tail and the deleted edges. If the tail is balanced, $2M\le A$, so its absorption has no excess cost. Otherwise $M\le\eta P$, so the excess is at most $2\eta P$. In either case this node's output station has budget at most
+\[
+P+A+2\eta P.
+\]
+Only the selected children recurse; all inherit their previous budgets, not the new output budget at $u$.
+
+Let $r_j$ be the mass of the $j$-th selected child divided by $R$. Before selecting this child, the remaining mass is less than twice its maximum (otherwise stop), and the maximum is greater than $\eta P$. Removing the child therefore reduces the remaining tail by more than half. In particular
+\begin{equation}\label{eq:geometric}
+0<\eta\delta<r_j\le 2^{-(j-1)}.
+\end{equation}
+Also $R\ge P+A+\sum_j R_j$ for the selected children: any remaining mass in discarded isolated components only increases the difference. This ensures the internal $P$ charges, absorbed masses and eventual leaf masses are disjoint budget charges within the initial $S$.
+
+\section{Entropy pruning and tolerance doubling}
+\begin{lemma}\label{lem:entropy}
+The total inherited mass at the deferred frontier of a phase is at most $S/4$. The number of internal nodes is at most $(\delta\tau)^{-1}$, the number of early one-station terminal nodes at most $\tau^{-1}$, and the number of deferred nodes at most $(\eta\delta\tau)^{-1}$.
+\end{lemma}
+\begin{proof}
+For $0<x\le1$ one has $x\log(1/x)\le\sqrt{x}$, since the maximum of $\sqrt{x}\log(1/x)$ is $2/\exp(1)<1$. By \eqref{eq:geometric} the local entropy of selected children at any internal node is bounded by
+\[
+\sum_j r_j\log(1/r_j)\le \sum_{j\ge1}2^{-(j-1)/2}<4.
+\]
+The sum of the internal-node charges $P$ is at most the initial mass $S$, and each exceeds $\delta R$. Hence the sum of internal-node masses is at most $S/\delta$. Summing the local entropy weighted by node mass yields
+\begin{equation}\label{eq:entropytotal}
+\sum_{\text{parent}\to\text{child}} R_{\rm child}\log\frac{R_{\rm parent}}{R_{\rm child}}
+\le \frac{4S}{\delta}.
+\end{equation}
+The phase tree is finite because every internal step removes a positive original budget (or because child masses decrease by a factor at most $1-\delta$ until the fixed threshold). For any deferred node $t$ the logarithmic loss $\log(S/R_t)$ is the sum of the logarithmic mass ratios along its root-to-$t$ path. The sum of mass of deferred descendants of any child is at most that child's mass. Therefore, interchanging these finite sums,
+\[
+\sum_{t\ \text{deferred}}R_t\log(S/R_t)
+\le \sum_{\text{parent}\to\text{child}}R_{\rm child}\log\frac{R_{\rm parent}}{R_{\rm child}}
+\le\frac{4S}{\delta}.
+\]
+But $R_t<\tau S$ for each deferred node, and $\log(1/\tau)=\lceil24/\delta\rceil\log 2\ge16/\delta$. Thus their total mass is at most $S/4$.
+
+Each processed internal node has mass at least $\tau S$ and charge $P>\delta\tau S$, with disjoint charges of total at most $S$. This proves the first count. Early terminal masses are disjoint and at least $\tau S$, giving the second. A deferred node is a selected child of an internal node and has mass greater than $\eta P>\eta\delta\tau S$ by \eqref{eq:geometric}. Their masses are disjoint, giving the third count.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We induct by doubling the requested tolerance $e$. If $e\ge1/3$, Lemma~\ref{lem:local} gives one station of cost at most $4S/3\le(1+e)S$. For $e<1/3$ execute the above phase, and independently solve each deferred connected component at tolerance $2e$ using the inductive guarantee. The induction terminates after finitely many doublings.
+
+Each internal output station costs at most $P+A+2\eta P$, and each early terminal at most $(1+\delta/2)R$. The baseline charges $P+A$, terminal masses $R$, and deferred masses $R_t$ together sum to at most $S$ by telescoping the inherited-mass inequality; the omitted isolated components only reduce this total. Consequently the phase's excess before any deferred approximation is at most
+\[
+\max(2\eta,\delta/2)S=eS/2.
+\]
+The deferred overrun is at most $2e\sum_t R_t\le eS/2$ by Lemma~\ref{lem:entropy}. Thus the total cost is at most $(1+e)S$. All coverage follows recursively: the retained station covers its exclusive edges and absorbed tail, the early terminal station covers its instance, and the deferred and other children cover their own edges. Station coincidences are handled by taking maxima as above.
+
+For the station count, let $F(e)$ be a uniform support upper bound, with $F(e)=1$ for $e\ge1/3$. From Lemma~\ref{lem:entropy} we may take, for $e<1/3$,
+\[
+F(e)\le \tau^{-1}\left(\frac1\delta+1+
+\frac{F(2e)}{\eta\delta}\right)
+\le \frac{12}{e^2}\tau^{-1} F(2e),
+\]
+using $F(2e)\ge1$, $\delta=e/2$, $\eta=e/4$. Since $e\le1/3$,
+\[
+\log(1/\tau)\le(48/e+1)\log2\le35/e,
+\qquad \log(12/e^2)\le3/e.
+\]
+Thus $\log F(e)\le38/e+\log F(2e)$. Inducting from the base case gives $\log F(e)\le80/e$: indeed $38/e+80/(2e)<80/e$. This proves the claimed support bound.
+
+For sufficiently large $\ell$ choose $e=81/\log\ell\le1/3$. The support bound is then $\ell^{80/81}<\ell$, uniformly for all input graphs. Applying the result to optimal budgets yields the displayed ratio bound.
+\end{proof}
+
+\section{Algorithmic consequence and scope}
+Every feasible budget vector can be lowered without changing coverage so that each budget at $v$ belongs to $\{0\}\cup\{c_v(e): e\in E\}$. Thus an optimum exists, and the best solution on at most a given number of stations can be found exactly by enumerating their original vertices and response thresholds, as established in \cite[Section 5.4]{NJ}. With the support bound of Theorem~\ref{thm:main}, this requires at most $\exp(O(1/\varepsilon))$ stations; the resulting algorithm is polynomial in input size for every fixed $\varepsilon$. For a rational accuracy parameter one may choose the integer upper bound $2^{\lceil120/\varepsilon\rceil}$ for the support size. Rational shortest-path distances and threshold sums have polynomial bit length, so the enumeration is polynomial in bit complexity for fixed accuracy. The algorithm need not know the optimal budgets; the compression theorem guarantees a good solution among the enumerated supports. This improves the support dependence of \cite{old}, not its basic PTAS conclusion. It does not establish an EPTAS, exact finite-support factors, or the fault-tolerant extension.
+
+\begin{thebibliography}{9}
+\bibitem{Angel} E. Angel, E. Bampas, E. Bampis, V. Chau, J. Cohen, A. Kononov, and Y. Zhang. Emergency Vertex Cover. ISAAC 2026, 7:1--7:14. \href{https://arxiv.org/abs/2609.20061}{arXiv:2609.20061}.
+\bibitem{NJ} Q. Niu and R. Jia. Approximation Algorithms for Emergency Vertex Cover with Few Stations and Fault-Tolerant Coverage. \href{https://arxiv.org/abs/2610.19537}{arXiv:2610.19537v1}, 2026.
+\bibitem{old} B. Stone. A polynomial-time approximation scheme for Emergency Vertex Cover: Uniform convergence of finite-support optima. December 30, 2026. \href{https://github.com/blakestone-x/math/tree/21ccc318/Theoretical-Computer-Science/NiuJia-EmergencyVertexCover-PTAS-UniformFiniteSupportCompression-20261230}{Earlier manuscript}.
+\end{thebibliography}
+\end{document}
