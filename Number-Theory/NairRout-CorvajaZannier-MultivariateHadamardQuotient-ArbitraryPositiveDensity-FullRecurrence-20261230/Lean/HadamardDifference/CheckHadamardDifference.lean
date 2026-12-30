@@ -1,0 +1,25 @@
+import HadamardDifference
+#print axioms HadamardDifference.pairs_card
+#print axioms HadamardDifference.firsts_card
+#print axioms HadamardDifference.firsts_subset
+#print axioms HadamardDifference.firsts_pair
+#print axioms HadamardDifference.difference_budget
+#print axioms HadamardDifference.difference_budget_weighted
+#print axioms HadamardDifference.shift_degree
+#print axioms HadamardDifference.shift_top
+#print axioms HadamardDifference.diff_degree_le
+#print axioms HadamardDifference.diff_top
+#print axioms HadamardDifference.diff_unequal
+#print axioms HadamardDifference.diff_equal_weight
+#print axioms HadamardDifference.diff_weight_le
+#print axioms HadamardDifference.diff_series
+#print axioms HadamardDifference.diff_order_drop
+#print axioms HadamardDifference.diff_survival
+#print axioms HadamardDifference.diff_zero_firsts
+#print axioms HadamardDifference.order_positive
+#print axioms HadamardDifference.single_active_series
+#print axioms HadamardDifference.polynomial_zero_bound
+#print axioms HadamardDifference.single_active_bound
+#print axioms HadamardDifference.uniform_zero_bound
+#print axioms HadamardDifference.uniform_zero_density
+#print axioms HadamardDifference.exp_poly_independence
