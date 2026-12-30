@@ -7,3 +7,5 @@ The one-sided limiting bodies are explicit finite rational polygons. At 1/k the 
 The source already gives the right limits at complementary reciprocals and the extrema on (1/2,1). The theorem is for this explicit rotation-set family, not arbitrary torus homeomorphisms.
 
 [Manuscript (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex)
+
+[Companion: purely atomic area growth and exact total rational-jump series](PureAtomicArea/README.md).
