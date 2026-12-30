@@ -1,0 +1,21 @@
+import CutFree
+#print axioms CutFree.required_mem
+#print axioms CutFree.required_mono
+#print axioms CutFree.free_mono
+#print axioms CutFree.free_characterization
+#print axioms CutFree.retain_requirements
+#print axioms CutFree.conflicting_witness
+#print axioms CutFree.capacity_witness
+#print axioms CutFree.small_obstruction
+#print axioms CutFree.degree_side
+#print axioms CutFree.degree_cap_iff
+#print axioms CutFree.freeLabel_iff
+#print axioms CutFree.small_free_label_obstruction
+#print axioms CutFree.nonfree_consumes
+#print axioms CutFree.marked_capacity_bound
+#print axioms CutFree.large_clique_uniform
+#print axioms CutFree.large_opposite_consume
+#print axioms CutFree.retained_tail_no_cross
+#print axioms CutFree.prefix_completion
+#print axioms CutFree.marked_small_free
+#print axioms CutFree.marked_large_free_pair
