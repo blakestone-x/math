@@ -162,4 +162,6 @@
 
 | Graph algorithms | [Vertex Cover above treewidth and treedepth](Graph-Algorithms/KellerhalsKoanaKunz-VertexCoverAboveTreewidth-PolynomialExpansion-AndBoundedExpansionGap-20261230/README.md): linear induced kernel and subexponential target-gap algorithm on polynomial-expansion classes; broader bounded-expansion structural separation and actual optimum-gap tractability. |
 
+| Group theory | [Dimitrov mixed powerful condition](Algebra/Dimitrov-OrderedDavenport-OddClassTwoMixedPowerCondition-20261230/README.md): ordered Davenport equals Loewy length for odd class-two groups with p[A,A]⊂p²A, allowing higher derived exponent beyond the elementary-derived theorem. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
