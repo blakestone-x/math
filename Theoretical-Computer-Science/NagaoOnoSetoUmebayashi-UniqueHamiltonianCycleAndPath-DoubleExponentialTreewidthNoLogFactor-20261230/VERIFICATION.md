@@ -1,0 +1,7 @@
+# Verification
+
+- Source checked: arXiv:2612.18364v1, Theorem 7, §4.1, and literal §5 open question on removing the inner logarithm. The path transfer uses §3.1 Figure 1 required-edge gadget and the source's three planar bipartite cubic hardness reductions; the source's underlying gadgets and cycle-state method are credited.
+- Independent mathematical audits: two independent reconstructions passed the full core proof and the separate path companion. Checks included distinct physical tokens, the cut factorization, capped multiplicity, literal external edge-set compatibility, two-child replacement, exceptional states, min-cost deduplication and the profile count. For the companion, the designated edge and pendant leaf bijection, redundant/forbidden clues, and free-only universal-vertex extension were checked separately.
+- Exact finite diagnostic: `python verify.py` gives 95,200 clipped matching-row compatibility comparisons over multiset tokens and one through four layers. This is not exhaustive verification of full graphs or a formalized proof.
+- Priority screen: current source v1, own exact source search, complete WRS catalog, focused historical/recent queries, source ancillary TeX archive (no code/solution supplement), classical rank-based antecedents. No equivalent source-specific result found in that screen; external priority remains provisional. The path reduction is explicitly source-derived.
+- PDF built with two clean pdfTeX passes and rendered for visual inspection. No complete Lean formalization or outside expert acceptance is claimed.

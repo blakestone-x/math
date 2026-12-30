@@ -17,7 +17,14 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 7. **[Universal parabolic rare-innovation laws](Probability/Khomidov-ParabolicBinaryAR1-AllNeutralOrders-RareInnovationDimensionScalingAndMomentTrichotomy-20261230/README.md).** Dimension limit, all-moment scaling and small-level tails for explicit regularity/neutral order. No all-bias arbitrary-overlap classification.
 8. **[Stochastic multiplication architecture comparison](Mathematical-Physics/AndersonMoon-StochasticArithmetic-BalancedVsChain-AllInputMeans-ExactExponentialVarianceSeparation-20261230/README.md).** Strict exponential balanced-versus-chain covariance/variance separation at every common positive mean, rational certificate; not hardware or finite-n universal claim.
 
+9. **[Unique Hamiltonian cycle and path preassignment](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/README.md).** Entire inner-log treewidth upper question answered for all models; exact path hardness transfer from source. ETH lower still open.
+
 ## Recent dated release ledger
+
+### 20:06 CST — Exact Hamiltonian preassignment treewidth upper and path transfer
+
+- **[Nagao–Ono–Seto–Umebayashi §5 inner-log open question](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/README.md).** All three preassignment models exact optimization in 2^{2^{O(w)}} poly(n), removing log w factor from inner exponent using two successive row bases and clipped completion-count congruence. Explicit source-derived path hardness/algorithm companion. No ETH tightness claim. Dual hard independent proofs and finite checker 95,200 comparisons root replay.
+
 
 ### 20:04 CST — Exact asymmetric endpoint laws; clean-source full Lean replay
 

@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=0.92in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\capcount}{\operatorname{cap}_2}
+\title{Removing the inner logarithmic factor for pre-assignment of a unique Hamiltonian cycle}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nagao, Ono, Seto and Umebayashi gave a \(2^{2^{O(w\log w)}}n\)-time algorithm for the Include, Exclude and Mixed models of Pre-assignment for a Unique Hamiltonian Cycle, with a supplied tree decomposition of width \(w\). They asked whether the inner \(\log w\) factor could be removed. We answer affirmatively, with running time \(2^{2^{O(w)}}n^{O(1)}\). The classical matching-connectivity cut factorization is used twice: a row basis preserves existence of a completion, and a second basis of the remaining tokens preserves whether there are at least two completions. Retaining the resulting multiset of partial-solution signatures for each common pre-assignment yields a compressed dynamic program. A companion answers the source's Hamiltonian-path question by transferring its designated-edge hardness and using the same dynamic program. We prove semantic completeness of the compression under edge introductions and joins, not equality of all individual structural-state counts.
+\end{abstract}
+\section{Problem and result}
+A pre-assignment on a finite simple undirected graph \(G=(V,E)\) consists of disjoint sets \(F_{\mathrm{in}},F_{\mathrm{ex}}\subseteq E\). A Hamiltonian cycle is compatible when its edge set contains \(F_{\mathrm{in}}\) and avoids \(F_{\mathrm{ex}}\). The cost is \(|F_{\mathrm{in}}|+|F_{\mathrm{ex}}|\); the aim is to leave exactly one compatible Hamiltonian cycle, minimizing cost. The Include model requires \(F_{\mathrm{ex}}=\varnothing\); the Exclude model requires \(F_{\mathrm{in}}=\varnothing\); the Mixed model permits both.
+
+Nagao et al.~\cite{source}, Theorem 7, developed a dynamic program in time \(2^{2^{O(w\log w)}}n\), using structural states at a nice tree decomposition and survival profiles recording counts truncated at two under a common pre-assignment. Their Section 5 explicitly asks whether the logarithmic factor of the inner exponent can be removed. Ordinary rank-based existence representations alone cannot immediately answer this question, since a set of partial cycles with a unique completion must be distinguished from one with two completions.
+
+\begin{theorem}
+On a graph of treewidth \(w\), a minimum pre-assignment for a unique Hamiltonian cycle can be found in any of the Include, Exclude or Mixed models in time \(2^{2^{O(w)}}n^{O(1)}\), or infeasibility reported. The algorithm can return the pre-assignment itself.
+\end{theorem}
+We use the source's structural states and the classical cut factorization for matching connectivity \cite{ckn,bckn}. The new step is to retain enough distinct tokens for truncated multiplicity rather than just existence, and to prove that this suffices for the source optimization.
+
+\section{Partial solutions and completions}
+Assume \(n\geq3\); smaller graphs are answered directly. Fix a rooted nice tree decomposition with empty root and leaf bags and a unique introduction node for each edge. At node \(t\) let \(B_t\) be its bag, \(V_t\) the vertices in its subtree, and \(E_t\) the edges introduced in its subtree. Edges outside \(E_t\) cannot touch vertices in \(V_t\setminus B_t\). At a join, the child edge sets are disjoint and their vertex sets intersect exactly at the bag.
+
+We follow the source's partial-solution convention. A partial edge set \(P\subseteq E_t\) is valid if all vertices in \(V_t\setminus B_t\) have degree two, all bag vertices have degree at most two, and there is no cycle unless \(P\) itself is a Hamiltonian cycle of \(G\). A valid partial solution not already a full cycle is a disjoint family of paths, including isolated bag vertices. Every nontrivial path has two distinct endpoints in the bag at degree one.
+
+We can record the full structural signature of the source, consisting of the ordered bag vertices along each path and a flag between successive bag vertices indicating the presence of forgotten internal vertices. Paths are considered up to reversal and components up to permutation; a full cycle is recorded separately, with its cyclic bag order and the analogous flags. Standard introduce, forget, edge-introduce and join transitions act on these signatures exactly as in \cite[Section 4.1]{source}. The number \(U(w)\) of such signatures at a bag of size at most \(w+1\) satisfies
+\[
+ U(w)=2^{O((w+1)\log(w+2))}.
+\]
+For example, permute the bag vertices, specify breaks between paths, and record binary flags for the intervening segments. We keep these full signatures for transitions, even though a coarser record suffices for compatibility with a full outside completion.
+
+For a family \(\mathcal F\) of distinct valid partial edge sets and a fixed outside edge set \(Q\subseteq E\setminus E_t\), define
+\[
+ C_Q(\mathcal F)=\capcount\bigl(
+ |\{P\in\mathcal F:P\cup Q\text{ is a Hamiltonian cycle of }G\}|
+ \bigr),\qquad \capcount(x)=\min(2,x).
+\]
+A subfamily \(\mathcal R\subseteq\mathcal F\) is representative if these values agree for every outside \(Q\). We treat each distinct edge set as a distinct token; tokens with identical structural signatures may have multiplicity greater than one.
+
+\section{Two successive row bases}
+Fix a degree vector \(f:B_t\to\{0,1,2\}\). Put \(S=f^{-1}(1)\) and assume \(S\ne\varnothing\). Each non-cycle partial solution with degree vector \(f\) induces a perfect matching \(M\) of \(S\), pairing the endpoints of its paths.
+
+For a perfect matching \(M\), let \(r_M\) be a vector over \(\mathbb F_2\) indexed by cuts of \(S\) with a specified vertex fixed on the first side. The coordinate is one if the cut does not separate either endpoint of any edge of \(M\). There are \(2^{|S|-1}\) coordinates. For any perfect matchings \(M,N\) of \(S\),
+\[
+ r_M\cdot r_N=1 \quad\Longleftrightarrow\quad M\cup N
+ \text{ is connected}.
+\]
+Indeed, if their union (with repeated edges counted twice) has \(c\) connected components then the number of cuts consistent with both is \(2^{c-1}\), which is odd exactly when \(c=1\). This is the familiar matching-connectivity cut factorization underlying rank-based dynamic programs.
+
+For a fixed actual outside edge set \(Q\), compatibility of partial solutions with degree vector \(f\) is either identically zero or exactly the dot product against \(r_N\) for an outside matching \(N\) on \(S\). To see this, the outside degrees must be two at vertices outside \(V_t\) and \(2-f(v)\) on the bag. Since \(S\ne\varnothing\), a cycle wholly in the outside fragment would rule out a full Hamiltonian cycle. Otherwise its nontrivial path components have endpoints precisely \(S\) and induce \(N\). Contracting the paths of both fragments to their paired endpoints, the full union is connected exactly when \(M\cup N\) is connected. All original vertices have total degree two, so connectivity is sufficient. Contracted parallel edges do not cause a problem: inside and outside use disjoint original edge sets.
+
+\begin{lemma}[Clipped multiplicity representatives]
+Let \(\mathcal F\) be any finite multiset of row tokens in a vector space over \(\mathbb F_2\) of dimension \(D\). Choose a basis \(B_1\) of the span consisting of tokens from \(\mathcal F\), and then a basis \(B_2\) of the span of the remaining tokens, disjoint from \(B_1\). For every query vector \(z\), the number of tokens with dot product one against \(z\), clipped at two, is unchanged by retaining only \(B_1\cup B_2\). At most \(2D\) distinct tokens are retained.
+\end{lemma}
+\begin{proof}
+If no token has dot product one there is nothing to show. If at least one does, some token in \(B_1\) must have dot product one, since otherwise the whole span would have dot product zero. If at least two do and \(B_1\) has only one, at least one compatible token remains outside \(B_1\). Its row lies in the span of \(B_2\), so some token in \(B_2\) is compatible. Retention only removes tokens and therefore cannot inflate any count.
+\end{proof}
+
+Apply the lemma to each nonempty-endpoint degree class, retaining the full structural signatures of its chosen tokens. The basis extraction is ordinary Gaussian elimination over \(\mathbb F_2\). Duplicated rows can correspond to distinct tokens, and a duplicate of a chosen row may properly appear in the second basis.
+
+If \(S=\varnothing\), a cycle-free valid partial solution has no edges; keep its one token if present. The other exceptional class is a full Hamiltonian cycle already formed; keep at most two distinct tokens of that class. Such a cycle can complete only with empty outside edge set. These exceptional classes require no basis computation.
+
+Summing the clipped counts over the disjoint degree classes and exceptions preserves every \(C_Q\). The number of retained tokens is at most
+\[
+ L(w)=6^{w+1}+3=2^{O(w)}.
+\]
+Indeed there are at most \(3^{w+1}\) degree vectors and at most \(2^{w+1}\) tokens per nonempty-endpoint class. A compressed profile is the multiset of full source structural signatures of these retained tokens, sorted in a fixed order. There are at most
+\begin{equation}
+ (U(w)+1)^{L(w)+1}=2^{2^{O(w)}}
+ \label{eq:states}
+\end{equation}
+such profiles.
+
+\section{Composition preserves completion counts}
+\begin{lemma}
+Replacing a child family by any family with the same clipped completion counts for every individual outside edge set leaves the clipped completion counts of the parent family unchanged, for any fixed admissible edge status and fixed other child family. The same holds for a sequence of such replacements.
+\end{lemma}
+\begin{proof}
+We use
+\[
+ \capcount\left(\sum_i a_i\right)=
+ \capcount\left(\sum_i\capcount(a_i)\right)
+\]
+for nonnegative integers \(a_i\). Fix any parent outside edge set \(Q\).
+
+At a unary introduce or forget vertex node, a child's completion to a full Hamiltonian cycle with \(Q\) is exactly a valid parent completion. At an edge-introduction node introducing \(e\), consider separately \(b=0,1\) according to the allowed edge status. For \(b=0\) the child outside context is \(Q\); for \(b=1\) it is \(Q\cup\{e\}\). The resulting parent edge sets are distinct for the two choices, so counts add. The clipped sum agrees under replacement.
+
+At a join, hold fixed an edge set \(P_2\) from the second child. Then \(P_2\cup Q\) is an outside edge set for the first child, because the introduced child edge sets are disjoint. The number of first-child partial solutions completing with \(P_2\cup Q\), clipped at two, is unchanged. Sum over \(P_2\) and clip. This preserves the count after the first replacement. Now hold each retained first-child token fixed and replace the second child in the same manner. Each parent edge set has a unique decomposition into its two child edge sets; hence the sums count distinct edge sets, not possible derivations.
+
+Invalid parent transitions may be discarded: if the union with \(Q\) is a full Hamiltonian cycle, its restriction to the parent introduced edges is automatically valid. In particular a proper subset of a Hamiltonian cycle cannot form a cycle. The degree requirements at forgotten vertices are guaranteed by the separator property of the decomposition. Thus no compatible token has been lost by the validity filter.
+\end{proof}
+
+This establishes the requisite equivalence for future completions; it does not assert that two compressed profiles preserve all per-structural-state multiplicities. That stronger property is unnecessary.
+
+\section{Optimization over compressed profiles}
+Fix one of the three pre-assignment models. At every node keep a table \(D_t[\mu]\) indexed by compressed profiles, recording the minimum encountered cost of a common local pre-assignment represented by the profile. The leaf table has just the empty partial edge set with cost zero.
+
+At a vertex introduction or forget node, apply the valid structural transition to each retained signature token. At an edge-introduction node, branch on exactly the admissible statuses:
+\[
+\begin{array}{c|c|c}
+\text{status}&\text{allowed use of edge}&\text{cost}\\ \hline
+\text{free}&0,1&0\\
+\text{in}&1&1\\
+\text{ex}&0&1
+\end{array}
+\]
+The Include model allows free/in, the Exclude model free/ex, and the Mixed model all three. For each chosen status, create all valid signature images of the retained tokens. At a join, form the multiset product of the two retained token lists, apply the source's valid join transitions to each pair, and add the costs. Recompress the resulting multiset each time using the two successive bases, and update the table entry for the resulting compressed profile by minimum cost.
+
+These operations keep token multiplicities. Two equal signatures may describe different edge sets. Unary transitions preserving an edge set are injective on distinct compatible tokens; the two use choices at an edge introduction differ on that edge; at a join the disjoint edge sets make union injective on pairs. Thus multiplicities correspond to distinct physical partial solutions. Standard backpointers record the chosen child profiles and edge statuses.
+
+We prove two invariants. First, every finite entry has an actual local pre-assignment of its stored cost and a literal representative subset of its compatible partial solutions whose signature multiset equals the recorded profile. This is true at the leaf. Combining actual witnesses through a valid operation yields a subset of genuine parent partial solutions. The composition lemma proves it representative, and a further basis compression preserves that property. Retaining a minimum-cost witness among identical profiles cannot introduce a fictitious token. Notice that compatibility counts for any outside \(Q\) depend only on the multiset of signatures: degrees, matching of endpoints, and the exceptional types. Therefore equal profiles have identical completion-count functions even if their underlying edge sets or pre-assignments differ.
+
+Second, for every actual local pre-assignment \(A\), some table entry costs no more than \(A\) and has the same clipped completion-count function as all partial solutions compatible with \(A\). Induct on the decomposition. Restrict \(A\) to each child, use the inductive entries, and extend by the same edge status at an introduced edge. At a join combine the two substitute entries. By the composition lemma, the parent completion counts agree with those of \(A\). Recompression and taking minimum cost for identical profiles preserve agreement. Costs have only decreased. We emphasize that it is not necessary for the table to contain the particular deterministic compressed profile that would be obtained by compressing all partial solutions of \(A\) directly.
+
+At the empty root, outside edges are absent and the only valid partial solutions are completed Hamiltonian cycles. By the two invariants, the minimum cost of a profile with exactly one full-cycle token equals the desired optimum, or no such entry exists. Backtracking yields the witnessing pre-assignment.
+
+\section{Running time}
+A profile has at most \(2^{O(w)}\) tokens, each signature encoded in \(O((w+1)\log(w+2))\) bits. A unary transition generates at most twice as many tokens; a join generates at most \(L(w)^2\). Thus the work per candidate combination, including Gaussian elimination on vectors with at most \(2^w\) coordinates, is \(2^{O(w)}n^{O(1)}\). The number of table entries is bounded by \eqref{eq:states}, and its square at joins is still \(2^{2^{O(w)}}\). The decomposition can be normalized in polynomial size, and costs have polynomial bit size (at most \(|E|\) clues). This proves the claimed running time with a supplied decomposition.
+
+Without one, use a standard fixed-parameter constant-factor approximation to treewidth \cite{tw}, trying increasing width bounds until successful. The resulting width is \(O(w+1)\) and the preprocessing time is fixed-parameter singly exponential times a polynomial in \(n\); the same doubly exponential bound follows.
+
+\begin{corollary}
+For a fixed positive integer \(q\), the same bound holds if exactly \(q\) Hamiltonian cycles must survive. More generally, with \(q\) an additional parameter the time is \(2^{(q+1)2^{O(w)}}n^{O(1)}\).
+\end{corollary}
+\begin{proof}
+Clip at \(q+1\) rather than two, and take \(q+1\) successive bases, each of the remaining tokens. If there is still a compatible token when choosing a basis, that basis contains one. Thus by the same spanning argument the clipped multiplicity is preserved. The composition proof works with the new clipping level. The profile length bound is multiplied by \(O(q+1)\), giving the stated bound. This is parameterized in \(q\), not polynomial in its binary length.
+\end{proof}
+
+\section{Hamiltonian paths: a source-specific companion}
+The source also asks in Section 5 for the corresponding pre-assignment problem for Hamiltonian paths. Here paths are undirected edge sets, so reversal does not give a second solution.
+\begin{theorem}
+For each of the Include, Exclude and Mixed models, the decision version for a unique Hamiltonian path is \(\Sigma_2^P\)-complete even on planar bipartite subcubic graphs with exactly two leaves and every other vertex of degree three. On arbitrary graphs of treewidth \(w\), the corresponding minimum-cost optimization is solvable in \(2^{2^{O(w)}}n^{O(1)}\) time.
+\end{theorem}
+\begin{proof}
+The decision problem is in \(\Sigma_2^P\): existentially choose the clues and a surviving Hamiltonian path, and universally exclude any distinct compatible Hamiltonian path. For hardness use the source's planar bipartite cubic reductions in Section 3. Their required-edge gadget (Figure 1 and the construction in Section 3.1) supplies a designated edge \(e=uv\) which belongs to every Hamiltonian cycle. This gadget remains in the planarized hard instances. Remove \(e\) and add fresh leaves \(u',v'\) adjacent to \(u,v\) respectively. The transformation preserves planarity, bipartiteness and the degree of every old vertex. Every Hamiltonian path has endpoints precisely the two leaves, and removing its two pendant edges and restoring \(e\) is a bijection onto the original Hamiltonian cycles. Every surviving cycle uses \(e\), and every surviving path uses both pendant edges. Including such an edge is redundant; excluding it makes uniqueness impossible. Thus any feasible clue set can omit those edges without increasing cost, and all other clues transfer unchanged. The optimum is exactly preserved in each model, including infeasible instances. The hardness of the three cycle models in this designated-edge family follows from the source's reduction, not from a generic claim about mandatory edges in arbitrary cubic graphs.
+
+For the algorithm add one universal vertex \(s\) and forbid clues on all new edges incident with \(s\), leaving their edge-use status free. Hamiltonian cycles of the enlarged graph correspond bijectively to undirected Hamiltonian path edge sets of the original graph (remove \(s\) and its two incident cycle edges). If the original graph has fewer than three vertices handle directly. The width increases by at most one by adjoining \(s\) to every bag. The dynamic program already permits any edge to have just the free status, and the semantic proof is unchanged. Hence the optimal path clue set has exactly the desired running time. This is a source-derived reduction; no new planar Hamiltonicity gadget is asserted.
+\end{proof}
+
+\section{Scope and verification}
+The source's survival-profile method, exact Hamiltonian cycle transitions, and original FPT result are credited. The rank-based matching cut factorization and Gaussian basis reduction are classical. The contribution is the successive distinct-token bases preserving clipped multiplicity and their composition in the common-pre-assignment optimization. We do not claim a new general existence representation, a double-exponential lower bound under ETH, or optimality of the new exponent.
+
+This manuscript was developed with AI assistance; two independent mathematical reconstructions checked the core argument. The accompanying finite checker illustrates the rank lemma over matching-row multisets. The proof is combinatorial and not contingent on the checker. Recent direct and historical priority screening remains provisional. No full proof-assistant formalization or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{source} A. Nagao, H. Ono, K. Seto and K. Umebayashi, \emph{Pre-assignment Problem for a Unique Hamiltonian Cycle}, arXiv:\href{https://arxiv.org/abs/2612.18364}{2612.18364}, 2026, accepted AAAI 2027.
+\bibitem{ckn} M. Cygan, S. Kratsch and J. Nederlof, Fast Hamiltonicity checking via bases of perfect matchings, STOC 2013, arXiv:\href{https://arxiv.org/abs/1211.1506}{1211.1506}.
+\bibitem{bckn} H. L. Bodlaender, M. Cygan, S. Kratsch and J. Nederlof, Deterministic single exponential time algorithms for connectivity problems parameterized by treewidth, \emph{Information and Computation} 243 (2015), 86--111, arXiv:\href{https://arxiv.org/abs/1305.4049}{1305.4049}.
+\bibitem{tw} H. L. Bodlaender, P. G. Drange, M. S. Dregi, F. V. Fomin, D. Lokshtanov and M. Pilipczuk, A \(c^k n\) 5-approximation algorithm for treewidth, \emph{SIAM J. Comput.} 45 (2016), 317--378.
+\end{thebibliography}
+\end{document}
+
