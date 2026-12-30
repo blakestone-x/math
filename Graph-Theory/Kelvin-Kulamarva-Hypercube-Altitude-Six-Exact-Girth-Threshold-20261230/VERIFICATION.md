@@ -1,0 +1,8 @@
+# Verification record
+
+- Source: [Kulamarva, arXiv:2612.43876v1](https://arxiv.org/abs/2612.43876), latest version as checked on 30 December 2026. Table 1 explicitly leaves the six-dimensional case unresolved.
+- Core case internally passed two independent analytic reviews on 29 December and was later unified with the general theorem; the general theorem received two independent fresh analytical checks on 30 December. Reviews checked repeated-vertex gaps, central cycle, opposite-step splice chronology, both excluded paired second-step cases, and the source upper-bound corollary.
+- Root checked the general proof, refreshed canonical main and recent changed paths, and recursively checked earlier Kelvin scopes; the earlier private cube theorem is pooled here, not counted again. The previous generalization is included once.
+- Prior-art search: 1 October–30 December 2026, plus older exact and equivalent formulations. Queries included hypercube altitude Q6, increasing paths in edge-ordered graphs, girth plus two average degree, and no next cycle length. [De Silva et al. (2016)](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v23i2p15), [Mynhardt et al. (2005)](https://doi.org/10.1016/j.disc.2005.02.007), Graham–Kleitman, and [Milans–West's open problem record](https://www.dwest.web.illinois.edu/regs/increasing.html) are credited. No matching general result was found in consulted sources; this is not a priority certification.
+- All mathematics is analytic; restricted ordering searches are not used as proof. No external refereeing or formalization in Lean is asserted.
+
