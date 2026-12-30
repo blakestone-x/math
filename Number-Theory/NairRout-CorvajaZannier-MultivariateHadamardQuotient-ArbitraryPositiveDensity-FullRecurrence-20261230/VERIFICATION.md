@@ -1,0 +1,7 @@
+# Verification
+
+Two fresh independent mathematical reviews passed the exact frozen arbitrary-density theorem. Both reconstructed the uniform zero-density lemma, thin cone slab counting, saturated valuation-zero tuple subgroup, linear-form pivot independence, CZ height/S-unit product estimate and density identity. Both also reviewed absolute irreducible factor good reduction, Lang–Weil/degree-bound counting, primitive exponent direction, large multiplicative-order exclusions, summable exceptions, and CRT product bound without independence of the numerator exceptional events. Complex specialization preserves a specific finite-rank obstruction and group injection; the dead-class caveat is explicit.
+
+The prior reviewer independently verified the actual Corvaja–Zannier 2002 primary, including the S-integer Subspace Theorem form, Theorem 2, Corollary 2, Lemma 3.1, Proposition A.1 and Lemma A.2. Nair–Rout 2612.11408v1 and its earlier MathAudit repair are credited; the authors' earlier separate-index 2605.05784 polynomial-clearing result is cited as adjacent. Necer 1997's actual product-denominator and polynomial-denominator cases were verified. Current own exact source search and raw WRS registry (14,045 entries) source/author/title searches returned no overlapping result. Targeted recent and historical search found no matching arbitrary positive-density multi-recurrence quotient theorem beyond the credited prior work; this is a scoped novelty assessment, not a guarantee.
+
+TeX compiled twice; all six PDF pages visually inspected.
