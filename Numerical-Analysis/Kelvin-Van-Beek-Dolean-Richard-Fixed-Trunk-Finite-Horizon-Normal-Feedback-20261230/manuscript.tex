@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Exact finite-horizon fixed-trunk correction for hybrid two-grid solvers}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a fixed-trunk hybrid solver, the smallest possible terminal error after $H$ cycles is exactly the orthogonal projection of the uncorrected error onto the complement of the reachable subspace. For a normal smoothing block we obtain the sharp worst-case ratio, including eigenvalue multiplicities, and show that a single stationary linear branch attains it. For positive semidefinite self-adjoint blocks, fixed orthogonal Galerkin correction can be strictly worse at finite horizons. These results apply classical reachability, deadbeat feedback and interlacing to the hybrid architecture of Van Beek, Dolean and Richard; no gain, transient stability or computational-efficiency bound is claimed.
+\end{abstract}
+
+\section{The fixed range and the terminal optimum}
+Let $E$ be a finite-dimensional real or complex Hilbert space with its specified positive-definite inner product. Let $A:E\to E$ be invertible, $M:E\to E$ a linear smoothing block, and $T:\mathbb F^p\to E$ a fixed trunk with range $V$. A cycle takes an error $e$ to $Me-Tc$, where the branch coefficient $c$ may depend upon the residual $AMe$ and even the entire history. This is the architecture of \cite{vdr}, with $M=S^\nu$. Define
+\[
+W_j=\sum_{k=0}^{j-1}M^kV,\qquad W_0=\{0\},\qquad
+Q_j=\Pi_{W_j^\perp}.
+\]
+Orthogonal projections and norms throughout are in the specified Hilbert geometry.
+
+\begin{theorem}\label{thm:fixed}
+For every initial error $e_0$ and integer $H\ge1$, the smallest possible terminal norm is $\|Q_HM^He_0\|$. There is one sequence of time-dependent linear residual branches attaining this simultaneously for every $e_0$. The exact minimax terminal ratio is therefore $\|Q_HM^H\|$. Randomized or nonlinear corrections constrained to the same range cannot improve the pathwise lower bound.
+\end{theorem}
+\begin{proof}
+After $H$ cycles,
+\[
+e_H=M^He_0-\sum_{i=0}^{H-1}M^{H-1-i}Tc_i.
+\]
+The correction sum belongs to $W_H$, so $Q_He_H=Q_HM^He_0$, proving the lower bound. For $j$ cycles remaining, put $B_j=Q_{j-1}M^{j-1}T$. For the actual smoothed residual $r=AMe$, choose
+$c=B_j^\dagger Q_{j-1}M^{j-1}A^{-1}r$,
+where the dagger denotes the least-squares pseudoinverse. Then
+\[
+Q_{j-1}M^{j-1}(Me-Tc)
+=(I-\Pi_{\im B_j})Q_{j-1}M^je=Q_jM^je.
+\]
+The last equality follows from the orthogonal decomposition $W_j=W_{j-1}\oplus\im B_j$. Inductively applying this feedback on the remaining cycles gives the final vector exactly $Q_jM^je$. The base case $j=1$ is ordinary projection. No invertibility of $M$ or full rank of $B_j$ is required.
+\end{proof}
+
+\section{Sharp normal-smoother minimax}
+Suppose now that $M$ is normal in the specified geometry, with singular values $s_1\ge\cdots\ge s_n$ and $s_k=0$ for $k>n$. For each eigenvalue $\lambda$ let $m_\lambda$ be its multiplicity, using complexification for a real matrix. For $0\le p\le n$, put
+\[
+R=\max\{s_{pH+1},\,\max_{m_\lambda>p}|\lambda|\},
+\]
+where an empty maximum is zero.
+
+\begin{theorem}\label{thm:normal}
+Among all fixed $p$-dimensional trunk ranges and all branch strategies for $H$ cycles, the exact optimal worst-case terminal ratio is $R^H$. It is attained by one fixed full-rank trunk and one stationary linear branch, with iteration matrix $U=(I-TGA)M$ satisfying $\|U^H\|=R^H$.
+\end{theorem}
+\begin{proof}
+The reachability dimension is at most $pH$. The singular-value minimax principle applied to $Q_HM^H$ gives a lower bound $s_{pH+1}^H$, since $M$ is normal. More explicitly, on the span of the first $pH+1$ right singular vectors of $M^H$, projection of $M^H$ to $W_H$ has a nonzero kernel. This argument is needed only if $pH<n$.
+For any eigenspace of dimension $m_\lambda>p$, the projection of $W_H$ onto that eigenspace lies in the projection of $V$, because $M^k$ acts there by $\lambda^k$. There is a unit eigenvector orthogonal to $W_H$, giving lower bound $|\lambda|^H$. For real $M$ the real operator $Q_HM^H$ has identical norm on its complexification, because the squared norms of real and imaginary parts sum. Thus the lower bound also applies to arbitrary real nonlinear strategies via Theorem~\ref{thm:fixed}.
+
+For attainment, let $E_>$ be the orthogonal invariant spectral subspace associated with $|\lambda|>R$, and $E_\le$ its complement. On $E_>$, $M$ is invertible, its dimension $m\le pH$, and each eigenvalue has multiplicity at most $p$. If $E_>=0$, take zero branch and any trunk. Otherwise, in a complex eigenbasis of $E_>$ group equal eigenvalues consecutively, and deal the eigenvectors cyclically into $p$ bins. Each bin contains at most $H$ vectors, with distinct eigenvalues. For each bin take one column of an input matrix $P$ equal to the sum of its eigenvectors. Vandermonde invertibility gives
+\[
+\im[P,MP,\dots,M^{H-1}P]=E_>.
+\]
+In a real space, existence of such a complex $P$ implies that an $m$-row rank minor of this matrix in a real basis is a nonzero polynomial with real coefficients. It therefore does not vanish on all real choices of $P$, yielding actual real input columns.
+
+For the stationary feedback construction work on $E_>$, with $W_j=\sum_{k=0}^{j-1}M^k\im P$ and $N_j=M^{-j}W_j$. These are nested, with $N_0=0$, $N_H=E_>$ and
+\[
+MN_j=N_{j-1}+\im P.
+\]
+Choose a basis adapted to the flag $N_0\subseteq \cdots\subseteq N_H$. For each basis element $v$ added in stage $j$, choose $Fv$ so that $Mv-PFv\in N_{j-1}$; extend linearly. Then $U_>=M-PF$ lowers the flag and $U_>^H=0$. Extend the feedback by zero on $E_\le$ and implement the correction from the actual residual via
+\[
+G=F(M|_{E_>})^{-1}\Pi_>A^{-1},
+\]
+so that $P G A M=PF\Pi_>$. If necessary, factor the input columns through a basis of their range and extend to $p$ independent trunk columns with the extra branch rows zero. Then $U^H=0\oplus M^H|_{E_\le}$ has norm at most $R^H$. The lower bound proves equality.
+\end{proof}
+
+\begin{corollary}
+Exact termination in $H$ cycles is possible if and only if the number of nonzero eigenvalues counted with multiplicity is at most $pH$, and each nonzero eigenvalue has multiplicity at most $p$. Strict terminal norm contraction is possible if and only if the number of eigenvalues of modulus at least one, counted with multiplicity, is at most $pH$, and each such eigenvalue has multiplicity at most $p$.
+\end{corollary}
+These are finite-horizon assertions only. In particular a rank-one trunk can terminate an invertible simple-spectrum $n$-dimensional normal block after $n$ cycles, but intermediate errors and gains may be large.
+
+\section{Comparison with fixed orthogonal Galerkin correction}
+\begin{theorem}
+If $M$ is positive semidefinite and self-adjoint, and every cycle is restricted to the same orthogonal correction $U=(I-\Pi_V)M$, the optimal $H$-cycle norm over fixed $p$-dimensional ranges is $s_{p+1}^H$.
+\end{theorem}
+\begin{proof}
+The restriction of $U$ to $V^\perp$ is the self-adjoint positive semidefinite compression of $M$ there. When $p<n$, its largest eigenvalue is at least $s_{p+1}$ by Courant--Fischer, so its corresponding eigenvector gives the lower bound for $\|U^H\|$. Equality is attained by taking $V$ spanned by the leading $p$ eigenvectors. The case $p=n$ gives zero directly.
+\end{proof}
+For SPD $A$, in the $A$-inner product this orthogonal projection is the usual Galerkin correction. Thus the unrestricted nonorthogonal terminal feedback can obtain a rank-times-horizon advantage that repeated fixed orthogonal correction cannot achieve. The PSD hypothesis is essential to the stated compression argument; no corresponding indefinite claim is made.
+
+\section{Relation to prior work}
+Van Beek, Dolean and Richard \cite{vdr}, Definition~3 and Eq.~(2), give the fixed-trunk hybrid architecture, and their Theorem~9 gives the one-cycle rank obstruction even for nonlinear correctors. Their nonlinear bound is explicitly phrased for one cycle. The finite-horizon reachability mechanism, orthogonal distance to a reachable subspace, and deadbeat state feedback are classical \cite{kalman,wonham}; the Vandermonde and real polynomial rank arguments are standard. The scope here is an exact terminal-norm formulation for the specific hybrid residual architecture, the all-normal rank/horizon expression including multiplicity, stationary attainment, and the precise Galerkin contrast. This is an application of classical control theory, not a new pole-placement theorem. No bounded-gain, conditioning, practical speed, monotone per-cycle, or external-priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{vdr} J. W. van Beek, V. Dolean and F. Richard, Train the trunk, solve for the branch: a two-grid theory of deep-learning hybrid solvers for diffusion and wave problems, arXiv:2612.46403v1 (2026).
+\bibitem{kalman} R. E. Kalman, On the general theory of control systems, Proceedings of the First IFAC Congress (1960), 491--502.
+\bibitem{wonham} W. M. Wonham, On pole assignment in multi-input controllable linear systems, \emph{IEEE Trans. Automatic Control} 12 (1967), 660--665. DOI 10.1109/TAC.1967.1098739.
+\end{thebibliography}
+\end{document}

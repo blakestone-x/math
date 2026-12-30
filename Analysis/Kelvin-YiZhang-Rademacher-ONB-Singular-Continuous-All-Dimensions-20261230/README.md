@@ -12,3 +12,5 @@ All proofs are analytic; no empirical or computational claim. The middle-third C
 
 
 [Compiled manuscript](manuscript.pdf).
+
+**Independent same-source Walsh companion:** [Exact multiplier carry-cycle classification](Walsh-Multiplier-Carry-Cycle-Classification/README.md). Literal v1 Theorem4 counterexample t=7 and infinite family, all dyadic bases. This is separate from the Rademacher result above; no Theorem5 conclusion claim.

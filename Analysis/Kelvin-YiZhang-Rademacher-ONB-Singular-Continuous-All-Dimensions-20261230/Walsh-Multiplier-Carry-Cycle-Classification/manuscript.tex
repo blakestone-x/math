@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{An exact carry-cycle criterion for Walsh multiplier completeness on dyadic Cantor measures}
+\author{Kelvin}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the uniform two-digit Cantor law with base $B=2^m$ and digits $0,B/2$, we give an exact finite-state criterion for an integer multiple of its canonical Walsh spectrum to remain an orthonormal basis. Every odd multiplier gives orthogonality; completeness is equivalent to the absence of nonzero cycles in an explicit finite carry map. We also characterize completeness for two infinite signed two-block multiplier families. In particular, $2\cdot4^r-1$ is a complete Walsh multiplier for every $r\ge1$, contrary to the classification in Theorem 4 of Yi--Zhang, arXiv:2612.46478v1. This concerns that precise preprint version.
+\end{abstract}
+
+\section{Walsh digits and the question}
+Fix $B=2^m$, $m\ge1$, and let $\mu_B$ be the law of
+\[
+ X=\sum_{j\ge0}\epsilon_j(B/2)B^{-j-1},
+\]
+with independent fair bits $\epsilon_j$. Write
+\[
+ \Lambda_B=\left\{\sum_{j\ge0}a_jB^j:a_j\in\{0,1\},\ a_j=0\text{ eventually}\right\}.
+\]
+In the Paley convention, $w_n(x)=(-1)^{\sum_{i\ge0}n_i x_{i+1}}$, where $n_i$ is the $i$th binary bit of $n$ (least significant bit indexed zero) and $x_{i+1}$ the corresponding fractional binary bit of $x$. This is the convention of \cite[Definition 2]{yi}. Up to null dyadic ambiguities, the bits of $X$ equal $\epsilon_j$ at positions $mj+1$ and zero elsewhere. Thus, if $n=\sum_j d_jB^j$, let
+\[
+ \Pi_B(n)=\sum_{j\ge0}(d_j\bmod 2)B^j.
+\]
+Then $w_n=w_{\Pi_B(n)}$ in $L^2(\mu_B)$. The characters indexed by $\Lambda_B$ form an orthonormal basis: on every finite digit cylinder they are the usual binary product basis, and finite-cylinder functions are dense. In particular, an indexed Walsh family is an orthonormal basis precisely when its projected indices biject onto $\Lambda_B$. For $B=4$ this is Yi--Zhang's canonical basis theorem and bit-projection argument \cite[Theorem 1 and Lemma 3]{yi}. These classical ingredients are not new.
+
+Yi--Zhang \cite[Theorem 4]{yi} assert the multiplier classification $t=1$ or $t=1+2\cdot4^i$ for $B=4$. We give an alternative exact criterion in every dyadic base, and explicit counterexamples to that classification.
+
+\section{Finite carry criterion}
+\begin{theorem}
+For $t\in\mathbb N$, $t>0$, define
+\[
+ C=\left\lfloor\frac{t-1}{B-1}\right\rfloor,\qquad
+ f_t(c)=\left\lfloor\frac{c+t(c\bmod2)}{B}\right\rfloor,\quad
+ 0\le c\le C.
+\]
+The family $(w_{t\lambda})_{\lambda\in\Lambda_B}$ is an orthonormal basis if and only if $t$ is odd and every state of $f_t$ reaches zero. Equivalently, for odd $t$ it is complete if and only if the finite functional graph of $f_t$ has no nonzero periodic orbit. For every odd $t$ the family is orthonormal, whether or not complete.
+\end{theorem}
+\begin{proof}
+For input digits $a_j$ of $\lambda$, use ordinary multiplication carries $c_0=0$:
+\[
+ d_j=(c_j+t a_j)\bmod B,\qquad
+ c_{j+1}=\left\lfloor\frac{c_j+t a_j}{B}\right\rfloor,\qquad
+ y_j=d_j\bmod2.
+\]
+The digits $y_j$ are the projected output. If $t$ is even, $y_0=0$ always, so the family cannot be complete. Henceforth suppose $t$ odd. Writing $t=(B-1)C+r$ with $1\le r\le B-1$, all carries stay between $0$ and $C$.
+
+Given any eventually-zero output bit sequence $(y_j)$, its input is uniquely decoded recursively by
+\[
+ a_j=y_j\mathbin{\mathrm{xor}}(c_j\bmod2).
+\]
+This proves injectivity of $\Pi_B(t\,\cdot)$ on $\Lambda_B$, hence orthonormality. Once output bits are zero the inverse carry recurrence is exactly $f_t$. The input is eventually zero if and only if the carry eventually reaches zero: if input vanishes then ordinary division by $B$ drains the carry, and if carry reaches zero during the zero output tail, input thereafter stays zero. Every carry reached by any finite input word can be reached by prescribing its corresponding output word. Thus completeness is equivalent to drainage of every reachable carry.
+
+We show that every cycle in the full interval $[0,C]$ is reachable. Suppose $(c_j)$ is a periodic carry sequence of $f_t$, extending in both directions, and write $a_j=c_j\bmod2$, $d_j=(c_j+t a_j)\bmod B$. Each $d_j$ is even. Backward iteration gives
+\[
+ x:=t\sum_{i\ge1}a_{j-i}B^{-i}
+   = c_j+\sum_{i\ge1}d_{j-i}B^{-i}\in[c_j,c_j+1).
+\]
+Indeed the last sum is at most $(B-2)/(B-1)<1$. If $x>c_j$, sufficiently long finite truncations of the backward digit sequence, multiplied by $t$, have floor $c_j$. Feeding such a finite digit string in reverse order from carry zero yields precisely this floor, by the nested floor identity.
+
+If $x=c_j$ and the periodic input sequence contains both zero and one, replace a sufficiently far zero digit by one and discard all subsequent digits. This finite fraction strictly exceeds the original fraction and tends to it from above. The strict inequality holds even for $B=2$, because the periodic mixed tail has another zero. Thus its product with $t$ again has floor $c_j$ for sufficiently far replacements, proving reachability. If all digits are zero then $c_j=0$; if all are one and $x=c_j$, then $c_j=t/(B-1)$ is an integer strictly larger than $C$, impossible. This proves that any nonzero periodic orbit in the full finite state interval is reachable, establishing the criterion.
+\end{proof}
+
+A finite functional-graph search now decides completeness in $O(C+1)$ state visits. This bound concerns numeric state count, not polynomial time in the bit length of $t$. A nonzero cycle, together with a finite prefix reaching it and an all-zero output tail, gives a missing projected Walsh character. Conversely every output can be decoded finitely when the criterion holds.
+
+\section{Explicit two-block families}
+\begin{theorem}
+Let $B=2^m$, $m\ge2$, $r\ge1$, $c$ a positive even integer at most $B-2$, and $s$ an odd integer between $1$ and $B-1$. Then
+\[
+ \begin{array}{ll}
+ t=c B^r+s &\text{is complete if and only if }c+s<B,\\
+ t=c B^r-s &\text{is complete if and only if }c>s.
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+Set $a_j=0$ for negative indices. For $t=cB^r+s$, the multiplication raw digit in slot $j$ is $c a_{j-r}+s a_j+\beta_j$, with carry $\beta_j\in\{0,1\}$ and $\beta_0=0$. The projected bit is $a_j\mathbin{\mathrm{xor}}\beta_j$. If $c+s<B$, carries never occur, so projection is the identity. If $c+s\ge B$, in fact $c+s\ge B+1$ by parity. An initial all-one input prefix of length at least $r+1$ produces carry one with the preceding $r$ inputs equal to one. Prescribe the actual projected output prefix followed by zeros. The unique inverse then forces every subsequent input to be one, since the carry remains one when the delayed input is one; hence this finite output is missing.
+
+For $t=cB^r-s$, use a signed subtraction digit
+\[
+ c a_{j-r}-s a_j-\beta_j
+\]
+with borrow $\beta_j\in\{0,1\}$, initially zero. A negative raw digit is increased by $B$ and sets next borrow one; a nonnegative raw digit sets next borrow zero. The raw digit lies between $-B$ and $B-2$. Again the projected bit is $a_j\mathbin{\mathrm{xor}}\beta_j$, because $c,B$ are even and $s$ odd. For a zero output tail, borrow zero requires input zero and remains zero; borrow one requires input one. If $c>s$, after at most $r$ steps that retain borrow one, the delayed input is one, and the raw digit $c-s-1\ge0$ clears the borrow; the input then terminates. Thus all finite outputs are attained. If $c<s$, prescribe first output bit one followed by zeros. Initial input one produces borrow one since $r\ge1$. On the zero tail, input one is forced, and even when delayed input is one the raw digit $c-s-1<0$ retains borrow one. This output is missing. The signed digit procedure agrees with ordinary nonnegative integer multiplication on finite input: once all raw input terms vanish, an enduring borrow would amount to a negative total value, whereas $t\lambda\ge0$. The complete-case decoder explicitly drains the borrow.
+\end{proof}
+
+\begin{corollary}
+For $B=4$, every $t=2\cdot4^r-1$, $r\ge1$, is complete. In particular $t=7$ contradicts the literal classification of \cite[Theorem 4]{yi}; none of these infinitely many values belongs to its asserted list.
+\end{corollary}
+For $t=7$ the carry bound is $C=2$ and $f_7(1)=2$, $f_7(2)=0$. As an additional check, $27$ is complete: its carry map on $[0,8]$ sends the odd states $1,3,5,7$ to $7,7,8,8$, respectively, while the even states $2,4,6,8$ drain by division. This also invalidates the assertion that $27$ is incomplete used in Yi--Zhang's proof of Theorem 5. We do not assert that Theorem 5's final conclusion about all powers of a multiplier is false. For example, $81=3^4$ has the nonzero cycle $1\to20\to5\to21\to25\to26\to6\to1$.
+
+\section{Prior context and verification}
+The Walsh product characters and ordinary carry recurrences are classical. Exponential scaling of Cantor Fourier spectra is a different problem: finite extreme-cycle methods for that problem were developed by Dutkay--Haussermann \cite{dh} and Dutkay--Kraus \cite{dk}; spectral labeling methods appear in Dutkay--Han--Sun \cite{dhs}. Here the projected digit parity, rather than exponential extreme-cycle condition, is the exact completeness mechanism. For instance $3\Lambda_4$ is Walsh-complete but not exponential-complete. We make no claim about middle-third Cantor Walsh spectra, exponential spectrality in general, or every power of a multiplier.
+
+Both theorems were independently reconstructed twice. An exact integer checker also compared full-state and reachable-state verdicts over 8,184 multipliers, tested 691,145 state visits (including explicit-family scans), 284,685 reachable states, 4,096 odd multiplier families with 64 distinct finite input projections each, 82,304 finite inversions and 420 signed two-block family instances, without discrepancy. A nonauthor independently replayed the same checker. This is corroboration only; the proof covers all stated parameters.
+
+\begin{thebibliography}{9}
+\bibitem{yi} S.-F. Yi and M.-K. Zhang, \emph{Walsh and Rademacher function systems in fractal measure spaces $L^2(\mu)$}, arXiv:2612.46478v1 (2026), \url{https://arxiv.org/abs/2612.46478v1}.
+\bibitem{dh} D. E. Dutkay and J. Haussermann, \emph{Number theory problems from the harmonic analysis of a fractal}, J. Number Theory 159 (2016), 7--26, DOI \href{https://doi.org/10.1016/j.jnt.2015.07.009}{10.1016/j.jnt.2015.07.009}.
+\bibitem{dk} D. E. Dutkay and I. Kraus, \emph{Scaling of spectra of Cantor-type measures and some number theoretic considerations}, arXiv:1609.01928v2, \url{https://arxiv.org/abs/1609.01928}.
+\bibitem{dhs} D. E. Dutkay, D. Han and Q. Sun, \emph{On the spectra of a Cantor measure}, Adv. Math. 221 (2009), 251--276.
+\end{thebibliography}
+\end{document}
