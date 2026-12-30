@@ -1,0 +1,3 @@
+# Verification
+
+Two independent analytic reviews passed all five equivalences, diagonal concurrence, and explicit geometric constants. In particular, the reviewers checked the projectivity and unique tangent neighbors, both individual-step rigidity arguments independently, the centroid-modulus necessity, completing-square calculations, and strict nesting. Direct primary-source searches verified the exact December question and the substantial older centroid/total/focal prior. The novelty assertion is limited to individual C1 and C2 necessity. No numerical experiment or formal proof-assistant verification is claimed.
