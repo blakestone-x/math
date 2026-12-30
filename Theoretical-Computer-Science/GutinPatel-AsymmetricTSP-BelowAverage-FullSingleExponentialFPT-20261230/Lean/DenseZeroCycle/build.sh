@@ -16,7 +16,7 @@ done
 BUILD="$(mktemp -d)"
 trap 'rm -rf "$BUILD"' EXIT
 export LEAN_PATH="$BUILD:$MATHLIB_LIB$DEPS"
-for spec in 'DenseZeroCycle Check 18'; do
+for spec in 'DenseZeroCycle Check 18' 'ATSPForest CheckForest 51' 'ATSPCompletion CheckCompletion 2'; do
   read -r module check count <<< "$spec"
   "$LEAN_BIN" -j1 -o "$BUILD/$module.olean" "$module.lean" > "$BUILD/$module.log" 2>&1
   "$LEAN_BIN" -j1 "$check.lean" > "$BUILD/$check.log" 2>&1
@@ -34,4 +34,4 @@ for block in re.findall(r'depends on axioms: \[(.*?)\]',s,re.S):
 PY
   printf '%s: %s checked source/import declarations\n' "$module" "$count"
 done
-printf 'PASS: 18 declarations, 36 matching source/import reports\n'
+printf 'PASS: 71 declarations, 142 matching source/import reports\n'

@@ -125,4 +125,6 @@
 
 | Extremal combinatorics | [Weighted judicious hypergraph partitions](Combinatorics/LinZeng-BollobasThomason-JudiciousPartitions-FullEquality-ExplicitUniformGap-20261230/README.md): complete equality classification for Lin–Zeng’s weighted Bollobás–Thomason lower bound, and explicit uniform strict improvement for diffuse weights and bounded edge sizes. |
 
+| Formal algorithms | [Directed TSP path forests and zero-cost rejoining](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/Lean/DenseZeroCycle/README.md): 71 total Lean declarations (53 additional), actual extraction, exact cost and path partition, dense completion and integrated rejoining. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
