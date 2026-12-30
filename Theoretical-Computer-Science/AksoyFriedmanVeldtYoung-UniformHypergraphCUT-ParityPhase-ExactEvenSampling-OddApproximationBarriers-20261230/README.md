@@ -8,4 +8,4 @@ For odd uniformity, the picture reverses even for simple hypergraphs. On orders 
 
 The paper credits the weighted sampling transfer and mixed-rank barriers of Aksoy–Friedman–Veldt–Young, and Chakrabarty–Liao's parity-trade and even-rank learnability results.
 
-[Lean proof of the exact even-rank CUT sampling law (35 declarations)](Lean/UniformCut/README.md).
+[Lean proof of even-rank exact sampling and odd-rank finite minimax (64 declarations)](Lean/UniformCut/README.md).

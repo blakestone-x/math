@@ -9,13 +9,16 @@ test "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = a090f46da78e9af11fee348cd7ee47
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 export LEAN_PATH="$tmp:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
-"$LEAN_BIN" -j1 -o "$tmp/UniformCut.olean" UniformCut.lean | tee "$tmp/source.log"
-"$LEAN_BIN" -j1 CheckUniformCut.lean | tee "$tmp/check.log"
-for type in source check; do
-  log="$tmp/$type.log"
-  test "$(grep -Ec '^.UniformCut\..*(depends on axioms:|does not depend on any axioms)' "$log")" = 35
-  if grep -E 'warning:|error:|sorryAx|native_decide' "$log"; then exit 1; fi
-  sed -n 's/.*depends on axioms: \[\(.*\)\]/\1/p' "$log" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -vE '^(propext|Classical.choice|choice|Quot.sound)$' && exit 1 || true
+for module in UniformCut OddCut; do
+  case "$module" in UniformCut) expected=35;; OddCut) expected=29;; esac
+  "$LEAN_BIN" -j1 -o "$tmp/$module.olean" "$module.lean" | tee "$tmp/$module-source.log"
+  "$LEAN_BIN" -j1 "Check$module.lean" | tee "$tmp/$module-check.log"
+  for type in source check; do
+    log="$tmp/$module-$type.log"
+    test "$(grep -Ec "^.$module\..*(depends on axioms:|does not depend on any axioms)" "$log")" = "$expected"
+    if grep -E 'warning:|error:|sorryAx|native_decide' "$log"; then exit 1; fi
+    sed -n 's/.*depends on axioms: \[\(.*\)\]/\1/p' "$log" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | grep -vE '^(propext|Classical.choice|choice|Quot.sound)$' && exit 1 || true
+  done
+  diff -u "$tmp/$module-source.log" "$tmp/$module-check.log"
 done
-diff -u "$tmp/source.log" "$tmp/check.log"
-echo 'PASS: 35 UniformCut declarations, matching source/import axiom reports'
+echo 'PASS: 64 declarations, matching source/import axiom reports'

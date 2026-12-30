@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Minimum Sum Vertex Cover on trees is NP-complete:\\
+The exact diameter threshold is six}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the complexity of unweighted Minimum Sum Vertex Cover on trees. It is NP-complete even on trees of diameter at most six, and polynomial-time solvable on trees of diameter at most five. Hardness persists when the unique minimum ordinary vertex cover is supplied and is promised to support an optimal minimum-sum ordering. The reduction uses a load-distribution reformulation and star-of-stars gadgets whose optimal assignments can be normalized to two extreme states. Their exact histogram shifts implement Exact Cover by 3-Sets.
+\end{abstract}
+
+\section{Introduction}
+For a finite simple graph $G=(V,E)$ and a vertex ordering $\sigma$, the Minimum Sum Vertex Cover (MSVC) objective is
+\[
+ C_G(\sigma)=\sum_{uv\in E}\min\{\sigma^{-1}(u),\sigma^{-1}(v)\}.
+\]
+The problem is to minimize this sum. While ordinary minimum vertex cover is easy on trees, the complexity of MSVC on trees has remained open: Aute and Panolan~\cite{aute} discuss the parameterized problem, and Biniaz et al.~\cite{biniaz}, Section 1, explicitly identify the unresolved tree case and establish approximation and planar exact results. We give the following classification.
+
+\begin{theorem}\label{thm:main}
+For every fixed nonnegative integer $D$, unweighted MSVC on trees of diameter at most $D$ is polynomial-time solvable if $D\le5$, and NP-complete if $D\ge6$.
+Moreover, hardness holds at diameter six even when the unique minimum ordinary vertex cover is specified and it is promised that some MSVC-optimal ordering uses exactly those vertices to first cover its edges.
+\end{theorem}
+The last assertion is a tree-specific strengthening of general ordering hardness studied by Cao, Gai, Liu and Wang~\cite{cao}, Theorem 1.2.
+
+\section{Endpoint assignments and extreme gadgets}
+Assign each edge to one of its two endpoints; let $a_v$ count edges assigned to $v$. Write the loads in nonincreasing order $a_1\ge\cdots\ge a_n\ge0$. Also let
+\[
+ H_j=|\{v:a_v\ge j\}|\quad(j\ge1),\qquad
+ F(a)=\sum_{i=1}^n i a_i=\sum_{j\ge1}\frac{H_j(H_j+1)}2.
+\]
+The second identity counts one unit of load per threshold. The total $\sum_jH_j=\sum_v a_v=|E|$ is independent of the assignment.
+
+\begin{lemma}\label{lem:assign}
+The MSVC optimum is exactly $\min_a F(a)$ over endpoint assignments. Sorting the vertices by nonincreasing loads of a minimizing assignment gives an optimal ordering.
+\end{lemma}
+\begin{proof}
+For a fixed assignment, sorting minimizes the positional weighted sum by rearrangement. The actual cover time of an edge is no later than the position of its assigned endpoint, including when that endpoint happens to be later in the sorted order. Thus the sorted ordering has cost at most $F(a)$. Conversely, an optimal ordering assigns every edge to its first endpoint. The resulting positional weighted sum is the optimum, and sorting cannot increase that sum. Both inequalities follow.
+\end{proof}
+This is the star-decomposition viewpoint of the right-degree approach~\cite{biniaz}. No acyclicity condition on the assignment is needed.
+
+Suppose a unit is transferred from a vertex of load $b\ge1$ to a distinct vertex of load $a$. If $a\ge b$, then $H_b$ decreases by one and $H_{a+1}$ increases by one. Before the transfer $H_b\ge H_{a+1}+2$, because both affected vertices count toward the first threshold but not the second. Consequently
+\begin{equation}\label{transfer}
+ \Delta F=-H_b+H_{a+1}+1\le-1.
+\end{equation}
+If $a=b-1$ the transfer simply exchanges the loads, and if $a\le b-2$ it strictly increases $F$, by applying~\eqref{transfer} to the reverse transfer. These statements hold in the presence of arbitrary other loads.
+
+Consider a star-of-stars with a central vertex $c$ having $a$ private pendant leaves, and $t$ child centers $x_i$ adjacent to $c$, each having $b_i$ private pendant leaves. The edges $cx_i$ will be called its skeleton edges. Ordinary stars will also be used as detached components. Every pendant edge can be assigned to its nonpendant endpoint without increasing $F$: when the edge is assigned to its pendant endpoint, that endpoint has load exactly one, and~\eqref{transfer} applies or the loads are merely swapped.
+
+For a fixed number $j$ of skeleton edges assigned to $c$, one may assume that they are the edges to the $j$ smallest bases $b_i$. Indeed, if an edge to a higher base $b_h$ is assigned to $c$ while an edge to a smaller base $b_l$ is assigned to its child center, swapping those assignments leaves $c$'s load fixed and transfers a unit from load $b_l+1$ to load $b_h$. It improves $F$ if $b_h>b_l$, and is neutral if the bases are equal.
+
+\begin{lemma}\label{lem:extreme}
+Suppose the bases are sorted and satisfy $b_{i+1}-b_i\le1$. For any fixed loads outside the gadget, the minimum can be attained by assigning either all skeleton edges to $c$ or all skeleton edges to their child centers.
+\end{lemma}
+\begin{proof}
+Normalize pendant edges and, for each $j$, use the first $j$ child bases as above. The transition from $j$ to $j+1$ transfers one unit from load $b_{j+1}+1$ to central load $a+j$. It strictly increases $F$ if $a+j<b_{j+1}$, is neutral at equality, and strictly decreases $F$ when $a+j>b_{j+1}$. The quantity $a+j-b_{j+1}$ is nondecreasing in $j$. The objective along the resulting chain therefore first weakly increases and then weakly decreases. A minimum lies at one of the two endpoints.
+\end{proof}
+In a disjoint union of such gadgets and stars we can normalize the pendant edges, then apply Lemma~\ref{lem:extreme} one gadget at a time without increasing $F$. Previously normalized extreme choices stay extreme.
+
+\section{Reduction from Exact Cover by 3-Sets}
+Let the universe have $s=3q\ge3$ elements, labeled $1,\ldots,s$, and let $S_1,\ldots,S_M$ be the input triples. We seek $q$ triples that cover each element exactly once, the classical NP-complete problem~\cite{x3c}. We construct an unweighted forest, then connect it to form one tree. Trivial cases (including fewer than two triples) can be decided directly and mapped to a seven-vertex path with threshold 12 or 0. That path has optimum 12 (three degree-two alternating cover vertices suffice, and no load exceeds two), with unique minimum cover consisting of its even-positioned vertices. Thus even the strengthened promise and diameter six hold for the fixed instances.
+
+For each triple $S_i$ build a star-of-stars whose central base is $a=2$ and which has $t=4s$ child centers. For element $e$ define adjacent threshold indices
+\[
+ p_e=s+3+2(e-1),\qquad r_e=p_e+1.
+\]
+They form disjoint pairs covering the entire interval $[s+3,3s+2]$. Begin with two child centers of base $j-1$ for every integer $j$ in this interval. For each element $e\in S_i$, move one child center from base $p_e-1$ to base $r_e-1$. The resulting $4s$ bases are still represented at every level, so consecutive sorted bases differ by at most one. Each gadget has $O(s^2)$ vertices.
+
+After pendant normalization, state 0 assigns all skeleton edges to child centers: the central load is 2 and child loads are $b_i+1$. State 1 assigns them all to the central vertex: the central load is $4s+2$ and child loads are $b_i$. In threshold histogram coordinates, switching this triple from state 0 to state 1 gives the change
+\begin{equation}\label{switch}
+ D_i=D+\sum_{e\in S_i}v_e,
+ \qquad v_e=\mathbf e_{p_e}-\mathbf e_{r_e},
+\end{equation}
+where $\mathbf e_j$ is a coordinate unit vector, and $D$ is the fixed vector
+\[
+ D_j=\begin{cases}
+ +1 & 3\le j\le s+2,\\
+ -1 & s+3\le j\le3s+2,\\
+ +1 & 3s+3\le j\le4s+2,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\]
+In fact the increased central load adds one at every threshold from 3 through $4s+2$. Each child loses one at its previous load threshold, initially two losses per middle threshold. The shift for element $e$ changes its loss from $p_e$ to $r_e$, giving~\eqref{switch}. In particular,
+\begin{equation}\label{orth}
+ \|D\|^2=4s,\qquad D\cdot v_e=0,\qquad
+ v_e\cdot v_f=2\mathbf1_{e=f}.
+\end{equation}
+
+\subsection{Tuning the baseline with ordinary stars}
+A detached star with $j$ edges, assigned to its center, adds the prefix vector $\mathbf1_{[1,j]}$ to the threshold histogram. We now choose a polynomial number of detached stars of suitable degrees.
+
+Let $A_0$ be the histogram when all the triple gadgets are in state 0. For every $e$, the inner product $A_0\cdot v_e=A_{0,p_e}-A_{0,r_e}$ is the number of vertices with load exactly $p_e$. Choose $L=\max_e A_0\cdot v_e$. Add $L-A_0\cdot v_e$ stars of degree $p_e$ for each $e$. Such a star changes this pair difference by one and all other pair differences by zero.
+
+After these equalizations, let $A$ denote the baseline histogram so far. We further arrange
+\begin{equation}\label{tune}
+ A\cdot v_e=L\quad(1\le e\le s),
+ \qquad A\cdot D+3L=-4sq.
+\end{equation}
+A star of degree 3 adds one to $A\cdot D$ and a star of degree $4s+1$ subtracts one, because the respective prefix sums of $D$ are $+1$ and $-1$. Neither degree is any $p_e$, so neither changes a pair difference. Add the required number of one of these types to reach the second equality exactly. This defines the final baseline $A$.
+
+All sizes are polynomial in the X3C input: each initial gadget has $O(s^2)$ vertices, every pair difference is bounded by the initial vertex count, and there are $s$ pairs. Even after equalization, $|A\cdot D|$ is bounded by $(4s+2)$ times the augmented vertex count. Each tuning star has degree at most $4s+1$. No encoded edge weights are used.
+
+\subsection{Exact objective}
+In extreme states, suppose $z$ triples are switched and $c_e$ is the number of switched triples containing $e$. The histogram is
+\[
+ H=A+zD+\sum_e c_e v_e,
+ \qquad \sum_e c_e=3z.
+\]
+Each assignment has the same total load. Using~\eqref{orth} and~\eqref{tune}, obtain
+\begin{align*}
+ F(H)&=\tfrac12(\|H\|^2+\textstyle\sum_j H_j)\\
+ &=F(A)+z(A\cdot D+3L)+2s z^2+\sum_e c_e^2\\
+ &=F(A)-2sq^2+2s(z-q)^2+\sum_e c_e^2.
+\end{align*}
+Set the forest threshold
+\[
+ B_f=F(A)-2sq^2+s.
+\]
+If $z\ne q$ then $2s(z-q)^2\ge2s>s$, so the threshold fails. If $z=q$, then $\sum_e c_e=s$, and $\sum_e c_e^2\ge s$, with equality precisely when all the nonnegative integers $c_e$ equal 1. Consequently an extreme-state assignment meets the threshold if and only if the switched triples form an exact cover. By Lemma~\ref{lem:extreme}, at least one extreme assignment is no worse than any given non-extreme assignment. Lemma~\ref{lem:assign} now gives the exact reduction for the forest.
+
+\subsection{Connecting the forest and unique cover}
+Add a hub $h$ adjacent to the central vertex of every forest component. Give $h$ $R=2+\max_v d_f(v)$ private pendant leaves, where $d_f$ is degree in the forest; choose $R=2$ if the forest is empty. The resulting graph is a tree. Every vertex is at distance at most three from $h$: the centers of the triple gadgets are at distance one, their child centers at distance two, and the private leaves of these children at distance three.
+
+Normalize the pendant edges of $h$ first. Its load is at least $R$, strictly greater than the total degree of any other vertex in the enlarged tree. By~\eqref{transfer}, assigning each connector edge to $h$ cannot increase $F$. Once these edges have been assigned to $h$, the original loads have precisely the same feasible configurations as in the forest. If there are $g$ forest components and $m_f$ forest edges, the load $R+g$ of $h$ is fixed and largest. It adds $R+g$ to the objective and shifts every nonzero forest load one position later, adding $m_f$ more. The tree optimum is therefore exactly the forest optimum plus $R+g+m_f$. Take the tree threshold $B_f+R+g+m_f$. This construction is polynomial and proves NP-hardness on trees of diameter at most six. With at least two triple gadgets, leaves at depth three in distinct gadgets have distance six, so these nontrivial instances in fact have diameter exactly six. Membership in NP follows by checking a proposed ordering.
+
+The translation of the star bases was chosen so that every nonpendant vertex in the final tree has at least two private pendant neighbors. Let $C$ be the set of all nonpendant vertices, which is a vertex cover. For any ordinary cover $K$, omitting a center $v\in C$ forces at least two of its own pendant neighbors into $K$. These private leaf sets are disjoint. Hence
+\[
+ |K|\ge |K\cap C|+2|C\setminus K|
+ =|C|+|C\setminus K|.
+\]
+A cover missing any center is strictly larger than $C$, as is a cover containing all centers and an extra leaf. Thus $C$ is the unique minimum ordinary vertex cover.
+
+Moreover, a normalized minimum endpoint assignment places every pendant edge at its center; all vertices of $C$ have positive load, and all leaves have load zero. Its sorted optimal ordering places exactly $C$ first, each member first covering its private leaf edges. Thus $C$ is also the set of first-cover vertices in some optimal MSVC ordering. Supplying this set explicitly does not change the reduction.
+
+\section{Polynomial boundary: diameter at most five}
+A tree with at most two vertices is immediate. For all larger trees, pendant edges can be normalized as before.
+
+If the diameter is at most four, there is a central vertex of eccentricity at most two. The tree is a star-of-stars: the direct leaf neighbors give the central base, and each nonpendant child has only leaf children. For each $j$ from zero to the number of nonpendant children, take the $j$ smallest child bases for the skeleton edges assigned centrally. The swap argument preceding Lemma~\ref{lem:extreme} proves this choice is sufficient for fixed $j$, without requiring any gaps condition. Computing $F$ on each such candidate and choosing the minimum gives a polynomial-time exact algorithm and an optimal ordering.
+
+If the diameter is five, the two central vertices $c_1,c_2$ are adjacent. Removing their edge leaves two components, each of height at most two rooted at its center. Enumerate either assignment of the central edge, which contributes one fixed extra unit to the selected center. On each side, enumerate the number of skeleton edges assigned to the corresponding center, taking the smallest bases for that number by the same swap argument. Each candidate now defines a global load vector; sort and evaluate it. There are at most $2(n+1)^2$ candidates, each taking $O(n\log n)$ time. Every arbitrary assignment can be normalized to one of these candidates without increasing cost, so this finds an exact minimum.
+
+These algorithms prove polynomial-time solvability for diameter at most five, and the construction proves hardness for any larger fixed diameter bound. This establishes Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{aute} S. Aute, F. Panolan, Parameterized algorithms for minimum sum vertex cover, \emph{Theoretical Computer Science}, 2025. \href{https://doi.org/10.1016/j.tcs.2024.115032}{DOI:10.1016/j.tcs.2024.115032}.
+\bibitem{biniaz} A. Biniaz, J.-L. De Carufel, A. Maheshwari, S. Odak, M. Smid, Minimum Sum Vertex Cover via Minimum Vertex Cover, ISAAC 2026, LIPIcs 399, Article 11, pp. 11:1--11:15. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2026.11}{DOI:10.4230/LIPIcs.ISAAC.2026.11}; arXiv:2609.27117v1.
+\bibitem{cao} Y. Cao, L. Gai, J. Liu, J. Wang, Minimum sum vertex cover: Difficulty of ordering, \emph{Theoretical Computer Science} 1049 (2025), 115371. \href{https://doi.org/10.1016/j.tcs.2025.115371}{DOI:10.1016/j.tcs.2025.115371}.
+\bibitem{x3c} M. R. Garey, D. S. Johnson, \emph{Computers and Intractability: A Guide to the Theory of NP-Completeness}, Freeman, 1979, problem SP2.
+\end{thebibliography}
+\end{document}
