@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Conditional corollary}
+\newcommand{\Prb}{\mathbb P}
+\title{Mixed prime-factor residue frequencies as a consequence of the asserted all-order corrected Elliott theorem}
+\author{Blake Stone\\\small Independent research with substantial AI assistance}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We record a consequence of Pouly's stated all-order affine
+corrected Elliott theorem, using the known Fourier-phase distance
+bound of Wang--Yi. Subject to that theorem, all fixed prime-factor
+residue words for $\Omega$ are product-uniform on any fixed
+arithmetic progression, jointly independent of the entire
+integer-valued vector $\Omega-\omega$; the latter has an explicit
+local-prime law from the Chinese remainder theorem. This determines
+mixed $\Omega,\omega$ residue frequencies including the nontrivial
+same-site dependence. This is a deduction from prior results,
+not a first unconditional solution or a theorem on the full
+unreduced counts. The upstream proof status is made explicit.
+\end{abstract}
+\section{Input and scope}
+Pouly's preprint \cite[Corollary~1.3]{Pouly} states that if one
+fixed multiplicative function $g$ in the closed unit disk satisfies
+\[
+ \inf_{|t|\leq T}\mathbb D(g,\chi n^{it};T)\longrightarrow\infty
+ \qquad(T\to\infty)
+\]
+for each fixed Dirichlet character $\chi$, then the ordinary
+correlation along any fixed pairwise nonproportional affine forms
+of that function and arbitrary other multiplicative functions
+bounded by one tends to zero, also with a periodic weight of fixed
+period. The source states the moving harmonic analogue as well.
+Its prose proof explicitly invokes Dirichlet GRH. The authors'
+linked \href{https://github.com/Vulkin-prog/affine-elliott-lean/blob/0ab1014590b54c25ad1ccee5bb29ad43281ac785/ElliottUnconditional.lean}{pinned Lean wrapper}
+contains the declaration
+\texttt{AffineElliott.nonvanishing} supplied by \texttt{New.grh},
+and invokes it in \texttt{elliott\_ordinary\_unconditional}.
+We neither replay nor independently certify that dependency.
+The conclusions below are conditional on the correctness of the
+stated corrected Elliott theorem (in particular under the
+hypotheses of its prose theorem). They should not be represented
+as an independent unconditional proof of that input.
+
+For $f_\theta(n)=\exp(i\theta\Omega(n))$, the required distance
+hypothesis for fixed $\theta\notin2\pi\mathbb Z$ follows directly
+from Wang--Yi \cite[Lemma~3.1]{WY}, itself citing Wang's earlier
+lemma. In fact, with
+\[
+ \mathbb D(f,g;Y)^2=\sum_{p\leq Y}
+       \frac{1-\operatorname{Re}(f(p)\overline{g(p)})}{p},
+\]
+they record absolute constants $c,C>0$ such that
+\begin{equation}\label{eq:distance}
+ \inf_{\substack{q\leq Q,\ \chi\bmod q\\|t|\leq Y}}
+ \mathbb D(f_\theta,\chi n^{it};Y)^2
+ \geq c\theta^2\log\log Y-C
+\end{equation}
+for $|\theta|\leq\pi$, $1\leq Q\leq(\log Y)^{1/125}$, and
+large $Y$. Principal and imprimitive characters are included.
+Wang--Yi also prove a stronger two-point result for the actual
+unreduced $\Omega$ counts; neither their distance bound nor the
+binary theorem is a contribution of the present note.
+
+\section{The fixed-modulus law}
+Fix affine forms $L_i(n)=a_i n+b_i$, with $a_i>0$ integral,
+$b_i\in\mathbb Z$, pairwise nonproportional, $1\leq i\leq k$.
+Ignore the finitely many indices with a nonpositive argument.
+Fix integers $q_i\geq2$, $M\geq1$, and a residue $r\bmod M$.
+For each prime $p$, independently sample $U_p$ from the normalized
+Haar measure on $r+p^{v_p(M)}\mathbb Z_p$.
+Define the joint defect vector
+\[
+ D_i^*=\sum_p\bigl(v_p(L_i(U_p))-1\bigr)_+,\qquad 1\leq i\leq k.
+\]
+This is almost surely finite: outside the finite set of primes
+dividing $M\prod_i a_i$, the probability that a site has valuation
+at least two is $p^{-2}$. Every local valuation is finite almost
+surely since any individual root has Haar measure zero.
+Let $R_i^*$ be independent uniform elements of $\mathbb Z/q_i$,
+jointly independent of the entire vector $D^*$.
+
+\begin{theorem}\label{thm}
+Assuming the stated corrected Elliott theorem, choose $n$ uniformly
+from $1\leq n\leq X$ with $n\equiv r\pmod M$. With
+\[
+ R_i(n)=\Omega(L_i(n))\bmod q_i,\qquad
+ D_i(n)=\Omega(L_i(n))-\omega(L_i(n)),
+\]
+the law of $(R(n),D(n))$ tends in total variation to the law of
+$(R^*,D^*)$. In particular, for any residues $u_i,v_i\bmod q_i$,
+the probability of
+$\Omega(L_i(n))\equiv u_i$ and $\omega(L_i(n))\equiv v_i$
+at all sites tends to
+\begin{equation}\label{eq:mixed}
+ \left(\prod_i q_i^{-1}\right)
+ \Prb(D_i^*\equiv u_i-v_i\pmod{q_i}\text{ for all }i).
+\end{equation}
+The corresponding pure $\Omega$ and pure $\omega$ word
+frequencies are both $\prod_i q_i^{-1}$.
+\end{theorem}
+\begin{proof}
+For fixed $Y,K$, keep only primes $p\leq Y$ and cap each valuation
+at $K$ in the expression for $D_i(n)$. Denote this vector by
+$D^{Y,K}(n)$. Any event in this finite-valued vector, combined
+with the arithmetic progression indicator, is a periodic
+weight $w(n)$ of fixed period, since capped valuations are
+decided by residues modulo $p^K$.
+
+Take any character of $\prod_i\mathbb Z/q_i$, represented by
+integers $e_i\bmod q_i$, and put $z_i=\exp(2\pi i e_i/q_i)$.
+Its correlation with this event is
+\[
+ \frac1X\sum_{n\leq X}w(n)\prod_i z_i^{\Omega(L_i(n))}.
+\]
+If a character component is nontrivial, the corresponding
+fixed completely multiplicative function satisfies the strong
+distance hypothesis by \eqref{eq:distance}; hence the sum tends
+to zero by the assumed corrected Elliott theorem. If all
+components are trivial, the limit is just the periodic density.
+The Chinese remainder theorem identifies this density, after
+normalization by the progression density $1/M$, with the local
+Haar law of the corresponding capped defect. Finite Fourier
+inversion proves convergence in total variation to the
+product-uniform residue vector independent of that capped defect.
+For $k=1$, if needed, append a nonproportional dummy form with
+multiplicative function identically one.
+
+We justify removal of both cutoffs. Write $n=r+Mm$, so each form
+is $A_i m+B_i$ with $A_i=a_iM>0$. For $p>Y$ not dividing any
+$A_i$, the condition $p^2\mid A_i m+B_i$ cuts out just one
+residue modulo $p^2$. Its relative progression density is at most
+$p^{-2}+O(M/X)$. Only $p\leq\sqrt{C_i X}$ can occur, for a
+fixed constant $C_i$. Thus the limiting upper probability that
+any omitted prime changes the defect is
+$O(\sum_{p>Y}p^{-2})$, once the finite exceptional prime set
+has been included. The sum of rounding errors tends to zero.
+
+For a fixed retained prime $p$, when $K>v_p(A_i)$, the
+congruence $p^K\mid A_i m+B_i$ is either impossible or a single
+residue modulo $p^{K-v_p(A_i)}$. Its limiting probability is at
+most $p^{v_p(A_i)-K}$. Summing over the finite retained set
+makes the capping error tend to zero as $K\to\infty$.
+The identical bounds hold on the limiting Haar space. Coupling
+each true defect with its own truncated version bounds their
+total variation difference by these exceptional probabilities.
+First send $X\to\infty$, then $K\to\infty$, then $Y\to\infty$.
+This proves the joint assertion.
+
+Finally $\omega(L_i(n))\equiv R_i(n)-D_i(n)\pmod{q_i}$.
+The formula \eqref{eq:mixed} follows, and shifting an independent
+uniform vector by any fixed defect vector preserves the uniform
+law.
+\end{proof}
+
+\paragraph{Moving harmonic averages.}
+The same result holds conditional on the source moving harmonic
+theorem for windows $(U,V]$ whose harmonic mass tends to infinity.
+For fixed truncations, use that theorem for the nontrivial Fourier
+modes; periodic events have their ordinary periodic means also
+under harmonic averages with an $O(1)$ unnormalized error, by
+Abel summation. The discarded-tail event has ordinary upper
+density at most $\varepsilon_{Y,K}\to0$ in the iterated limit.
+For a bounded indicator with prefix count at most
+$(\varepsilon_{Y,K}+\eta)t$ for $t\geq t_0$, summation by parts
+bounds its harmonic count on any such window by
+$(\varepsilon_{Y,K}+\eta)$ times the total harmonic mass plus
+$O_{t_0}(1)$. The harmonic weight of the progression is
+$1/M$ times that mass plus $O_M(1)$. Thus truncation errors also
+vanish for these normalized progression-weighted windows.
+
+\section{Shrinking angles and limits of the reduction}
+The known bound \eqref{eq:distance} also gives a conditional
+uniform mode estimate from Pouly's varying-function
+Corollary~1.2. If one phase at each scale satisfies
+$|\theta_i(X)|\sqrt{\log\log X}\to\infty$, the corresponding
+weighted correlations vanish uniformly over the other phases.
+Indeed for any fixed $A$ in that corollary take $Y=AX^{k-1}$
+and $Q=A$ in \eqref{eq:distance}; the lower bound eventually
+exceeds $A$. Given any prescribed correlation tolerance,
+choose $A$ as required by the source, then take $X$ sufficiently
+large. The case $k=1$ can again use a dummy form. In particular,
+if $\max_iq_i(X)=o(\sqrt{\log\log X})$,
+every nonzero residue Fourier mode vanishes uniformly.
+This is a mode estimate, not a total variation bound for all
+moduli in this range: the number of modes increases.
+
+A qualitative diagonal argument does give pure-word total
+variation convergence uniformly for moduli bounded by
+\emph{some} sufficiently slowly increasing function. For every
+fixed integer cap $J$, there are finitely many modulus tuples,
+and their TV errors tend to zero by Theorem~\ref{thm}. Choose an
+increasing threshold $X_J$ after which the maximal error for
+tuples bounded by $J$ is at most $1/J$, with $X_J\to\infty$,
+and use the largest $J$ for which $X\geq X_J$. This makes no
+explicit rate claim.
+
+None of these deductions establishes raw integer-valued
+joint $\Omega$ or $\omega$ frequencies for $k\geq3$.
+In particular, same-site $\Omega$ and $\omega$ residues
+need not be independent: the exact dependence is
+\eqref{eq:mixed}. The arithmetic content beyond periodic
+Fourier inversion and local truncation is the cited external
+theorem. This note makes no first-solution claim, and its
+conditional conclusions must not be described as a new
+unconditional proof of Chowla or corrected Elliott.
+
+\begin{thebibliography}{9}
+\bibitem{Pouly} B. Pouly, An inverse theorem for affine correlations
+of multiplicative functions, Hexagon 2612.02133v2 (December 2026).
+\href{https://hexagonmath.org/2612.02133v2}{Preprint and formalization links};
+\href{https://hexagonmath.org/pdf/2612.02133v2}{PDF}.
+\bibitem{WY} B. Wang and S. Yi, Dynamical generalizations of the
+two-point Chowla conjecture, October 2026,
+\href{https://arxiv.org/abs/2610.16394}{arXiv:2610.16394v1}.
+\end{thebibliography}
+\end{document}
