@@ -16,6 +16,7 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Dynamical geometry | [Rotation-set roundness](Geometry/PerrotBoronskiClark-RotationRoundness-Conjecture1-AllRationalStrictJumps-ExactOneSidedPolygons-20261230/README.md) | Resolves Perrot–Boroński–Clark Conjecture 1 for their explicit family: every rational has a strict upward jump, with exact limiting polygons and sharp interval extrema. |
 | Graph algorithms | [Telephone Broadcast on split graphs](Graph-Algorithms/EgamiEtAl-TelephoneBroadcast-AllSplitGraphs-PolynomialExactRecognition-MinCostOptimalLoadFaces-20261230/README.md) | Exact polynomial-time solution of the single-originator question attributed to Jansen–Müller (1995), including independent-side originators. |
 | Probability | [Full strong hyper Markov converse](Probability/Byrne-StrongHyperMarkov-FullRectangularPositiveDensityConverse-NoLogRegularity-20261230/README.md) | Resolves the arbitrary rectangular positive-density converse left open in Byrne's 2011 thesis, without smoothness or log-integrability assumptions. |
 | Measure geometry | [Universal hyperspace dimension jump](Geometry/LutzLutzMayordomo-HyperspaceHausdorffDimensions-AnalyticLowerBound-CompactCounterexample-20261230/UniversalGaugePairAndFamilyCriterion/README.md) | Exact necessary and sufficient gauge-series criterion for the Hausdorff dimension analogue over all analytic metric spaces with doubling original gauge families. |
