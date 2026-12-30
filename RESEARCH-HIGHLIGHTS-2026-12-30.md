@@ -2,6 +2,9 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Combinatorics | [Fair rounding beyond bipartite matching](Combinatorics/BalasubramanianKalyanasundaramVelauthapillai-FairRounding-GeneralBMatching-ThreeMatroidSharpBoundary-20261230/README.md): logarithmic algorithm, constant existence and sharp linear obstruction for three partition matroids even at true hull. |
+| Graph algorithms | [Offensive alliance deletion distances](Graph-Algorithms/Reddy-OffensiveAlliance-W1Hardness-LinearForestStarForestCoCluster-20261230/README.md): W[1]-hardness for three source open structural parameters, linear forests, star forests and co-cluster graphs. |
+| Formal mathematics | [Tripod tangential Minty failure](Geometry/ChaipunyaPischke-TangentialMinty-Negative-ProperCAT0-AndExplicitHadamardManifold-20261230/Lean/TripodMinty/README.md): 56 checked theorems for a complete proper metric space, tangent germs, CAT(0) midpoint inequality and maximal monotone obstruction. |
 | Mathematical physics | [Finite spectral triples: exact Schatten spectrum and approximation](Mathematical-Physics/LinWang-FiniteSpectralTriples-PolyhedralRigidity-ExactSchattenDistanceSpectrum-20261230/README.md): all-dimension realization classification, polyhedral rigidity, approximation for p ≤ 2 and dimension-sharp distortion for p > 2. |
 | Number theory | [Quadratic rotation walks](Number-Theory/Fokkink-RotationWalks-RationalOffsetObstruction-AllFieldRecords-20261230/README.md): negative rational-offset answer, exact finite-branching one-sided phase and affirmative all-field strict record automaticity. |
 | Geometric analysis | [Optimal irrigation exponential tails and uniform planar detour bounds](Geometry/Prouff-OptimalSingleSourceIrrigation-ExponentialTails-AlphaUniformPlanarDetour-20261230/README.md): all moments and exponential control for general compact single-source targets above the threshold; α-independent local detour on convex boundaries. |

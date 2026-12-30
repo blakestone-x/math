@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Fair rounding beyond bipartite matching and the linear obstruction for three matroids}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Balasubramanian, Kalyanasundaram and Velauthapillai obtained deterministic logarithmic additive rounding for weighted, colored bipartite $b$-matchings and intersections of two matroids, and asked how far these guarantees extend. We prove the same logarithmic algorithmic bound for general loopless multigraph $b$-matchings when the fractional point lies in the integral hull. Moreover a matching with per-color loss at most six always exists, giving an exact polynomial promise-gap decision. The midpoint aggregation argument also gives constant existential loss for two strongly base-orderable matroids. In sharp contrast, for three partition matroids there are instances with two unit-weight colors and a fractional point explicitly in the common-independent-set convex hull, for which every feasible set has linear loss in one color. Thus even the true integral hull cannot give sublinear additive guarantees in general for three or more matroids.
+\end{abstract}
+
+\section{Results and scope}
+Let $E$ be a finite ground set of size $N\ge1$, partitioned into color classes $E_c$. Each element has rational weight $w_e\in[0,1]$. For $x\in[0,1]^E$ and a set $F\subseteq E$ put
+\[
+ W_c(x)=\sum_{e\in E_c}w_e x_e,\qquad
+ W_c(F)=\sum_{e\in E_c\cap F}w_e .
+\]
+Balasubramanian, Kalyanasundaram and Velauthapillai \cite{bkv}, Theorems 2 and 3, prove deterministic polynomial-time rounding with $O(\log N)$ one-sided per-color loss, respectively for bipartite $b$-matchings and common independent sets of two matroids. Their Section 1.3 asks about general graphs, promise-gap decision extensions, and intersections of three or more matroids.
+
+\begin{theorem}
+Let $G=(V,E)$ be any finite loopless undirected multigraph, with distinguishable edges and integer capacities $b_v\ge0$. Let $P$ be the convex hull of incidence vectors of $b$-matchings, i.e. edge subsets $F$ satisfying $\deg_F(v)\le b_v$ for all $v$. Given rational $x\in P$:
+\begin{enumerate}
+\item There is a deterministic polynomial-time algorithm finding a $b$-matching $F$ with
+\[
+ 0\le W_c(x)-W_c(F)\le O(\log(N+1))
+ \qquad\text{for all }c.
+\]
+\item A $b$-matching $F$ exists with $0\le W_c(x)-W_c(F)\le6$ for all $c$.
+\item Given rational thresholds $C_c$, under the promise that either all thresholds are attained by some $b$-matching, or every $b$-matching has a deficit at least seven in some color, the two cases can be distinguished in polynomial time.
+\end{enumerate}
+\end{theorem}
+Part 2 is existential. No polynomial-time constant-error search is claimed. Unlike the bipartite case, the degree inequalities alone do not suffice for part 1: even a disjoint union of triangles has a linear additive integrality gap.
+
+\begin{theorem}
+For two strongly base-orderable matroids on $E$, every $x$ in the convex hull of their common independent sets admits a common independent set $F$ with
+\[
+ 0\le W_c(x)-W_c(F)\le6
+\]
+for all colors. The promise-gap decision of Theorem 1 also holds for this class with rank oracles.
+\end{theorem}
+In particular if each matroid is $q$-coverable, in the unweighted case the guarantee is $|E_c|/q-6$ for all colors. This is a constant-error weakening for a restricted class of the Aharoni--Berger--Kotlar--Ziv conjecture \cite{abkz}, not its target error one.
+
+\begin{theorem}
+For three partition matroids, the worst-case existential additive error is $\Theta(N)$, even with two unweighted colors and $x$ in the true convex hull of common independent sets, explicitly the average of two such sets. The same holds for any fixed number of matroids at least three.
+\end{theorem}
+Theorem 3 rules out a sublinear guarantee even without computational constraints, in contrast with the logarithmic two-matroid theorem of \cite{bkv}. See also \cite{ch} for related fairness-constrained approximation problems, and \cite{ak} for equitable matroid partitions and partial fair-representation results.
+
+\section{Two midpoint lemmas on paths and cycles}
+We use the following consequences of the fair-independent-set results in \cite{bkv}.
+
+\begin{lemma}
+Let $H$ be a disjoint union of paths, singleton vertices, and even cycles on $M$ vertices, with vertex colors and weights in $[0,1]$. There is a deterministic polynomial-time algorithm selecting an independent set $I$ satisfying
+\[
+ 0\le\tfrac12 W_c(V(H))-W_c(I)\le O(\log(M+1))
+\]
+for all colors simultaneously.
+\end{lemma}
+\begin{proof}
+Appendix A, Lemma 12 of \cite{bkv} proves this for disjoint even cycles with arbitrary repeated colors, including zero weights. Complete each path to a simple even cycle by a chain of at most three zero-weight dummy vertices, retaining all original edges. For a singleton use a four-cycle with three dummies. A path of at least two vertices is completed using one dummy when its length in vertices is odd and at least three, or two when even. Assign dummies a new zero-weight color. Apply that lemma to the resulting cycles and restrict to original vertices. The total number of vertices increased by at most a factor four.
+\end{proof}
+
+For the existential result, we first recall the weighted path statement of \cite[Lemma 13]{bkv}, based on Alishahi--Meunier's fair-path theorem \cite{am}. Its weighted extension follows directly from their Tucker proof, as follows.
+
+\begin{lemma}
+For a disjoint union of paths with colored vertices of weights in $[0,1]$, an independent set $I$ exists with $0\le \tfrac12 W_c(V)-W_c(I)\le1$ for all colors.
+\end{lemma}
+\begin{proof}
+Join the paths end to end, discard zero-weight vertices, and join their neighbors to form a single path of positive-weight vertices, omitting zero-total colors. This imposes only additional restrictions among retained vertices. If there are no positive-weight vertices use the empty set. Let $m$ be the number of remaining colors and $n$ the number of vertices. For a signed vector $z\in\{0,+,-\}^n$, let $\operatorname{alt}(z)$ be the maximum length of an alternating nonzero subsequence. Let $J(z)$ be the colors for which the plus or minus total exceeds half the full color weight, or both totals equal that half.
+
+Set $t=\max\{\operatorname{alt}(z):J(z)=\emptyset\}$. Label each nonzero signed vector with $J(z)=\emptyset$ by $\pm\operatorname{alt}(z)$, giving the sign of its first nonzero entry. For $J(z)\ne\emptyset$ label it $\pm(t+j)$ where $j=\max J(z)$, with sign determined by the side exceeding half or, in the exact equality case, the first vertex of that color with nonzero sign. This is the labelling of \cite[proof of Theorem 1]{am} with weights in place of counts. It is antipodal. Comparable signed vectors with the same absolute label have the same sign: for a large label, a side exceeding half cannot reverse under inclusion, and equality at half on both sides leaves no positive-weight vertex of that color unassigned; for a small label, equal alternating lengths imply the same first nonzero sign. Thus the octahedral Tucker lemma gives $t+m\ge n$.
+
+Choose an alternating signed subsequence of length $n-m$ from a vector with $J=\emptyset$, setting other entries to zero. This cannot create membership in $J$ since both signed weights for each color were strictly below half or one was equal to half and the other strictly below. Both its signed sets are independent in the path. Every positive color has an omitted vertex, for otherwise one side exceeds half or both equal half. As exactly $m$ vertices were omitted, there is one per color. Each side's weight is at most half, and its deficit is at most the omitted weight by the upper bound on the other side. This proves the claim.
+\end{proof}
+
+\begin{lemma}
+Under the hypotheses of Lemma 1 there exists an independent set $I$ with
+\[0\le\tfrac12 W_c(V(H))-W_c(I)\le3\]
+for every color.
+\end{lemma}
+\begin{proof}
+For each bipartite component give one side fractional value $\lambda_i$ and the other value $1-\lambda_i$, starting with all $\lambda_i=1/2$. A singleton can use an empty second side. Take an extreme point of the cube of $\lambda_i\in[0,1]$ with all aggregate weighted color sums fixed at their initial half totals. This is the color-preserving variable adjustment used in \cite[Appendix A]{bkv}. The columns of the color-difference matrix belonging to fractional $\lambda_i$ are linearly independent, since otherwise a small perturbation in both directions is possible. By a nonsingular minor, assign each such component a distinct color with a nonzero entry in its column. This color occurs in that component.
+
+When $\lambda_i$ is zero or one, take the fully selected side permanently. For each active cycle delete one vertex of its assigned color; no deletion is needed in active paths. Since the assigned colors are distinct, the total loss from these cuts is at most one in each color. The remaining fractional values $y_v$ lie on disjoint paths and satisfy $0\le y_v\le1$ and $y_v+y_u\le1$ at adjacent vertices.
+
+Choose a dyadic $Q$ and replace $y_v$ by the integer $\lfloor Qy_v\rfloor$ at capacity $Q$. At each successive halving of a current even capacity $q$, divide every integer by two, keeping even entries exact. The odd entries induce disjoint paths. Use Lemma 2 to choose the rounding-up set on these odd entries. This loses at most one unit per color relative to the half total, never gaining weight. No adjacent odd entries both round up. Consequently each adjacency inequality survives: two even entries are exact, a mixed pair previously had sum at most $q-1$, and an odd pair cannot both be rounded upward. The individual bound also survives. At capacity one we obtain an independent set.
+
+The accumulated loss from halving is less than $1+1/2+1/4+\cdots=2$ per color in final units, plus the initial flooring loss, which tends to zero as $Q$ tends to infinity. There are finitely many independent sets, so a subsequence with the same final set gives loss at most two relative to the residual fractional values, with no overshoot. Including the deleted vertices' loss and the fixed components proves the stated bound.
+\end{proof}
+
+\section{A general graph b-matching merge}
+Take two $b$-matchings $R,B$ in the same graph. Keep their common edges $C=R\cap B$, and color their remaining edges red ($R'=R\setminus C$) and blue ($B'=B\setminus C$) for the purpose of the construction. At each original vertex $v$, pair as many red and blue incidences as possible, leaving only incidences of the more numerous side unpaired. Construct a conflict graph on $R'\cup B'$, with an edge for every such pair. Collapse parallel conflicts if necessary. Each original edge has two endpoints, so the conflict graph is bipartite of maximum degree two, a disjoint union of paths and even cycles.
+
+Any independent set $I$ in the conflict graph gives the $b$-matching $C\cup I$. Indeed let $r_v,s_v$ be the numbers of residual red and blue edges incident to $v$. At most one incidence from each pair and all unpaired incidences may be included, so
+\[
+ \deg_{I}(v)\le \min(r_v,s_v)+|r_v-s_v|
+ =\max(r_v,s_v)\le b_v-\deg_C(v).
+\]
+This argument does not require equal degrees and applies to parallel original edges. The vertex weights and colors of the conflict graph are the original weights and colors, not the red-blue labels.
+
+For several pairs $(R_i,B_i)$, take the disjoint union of their conflict graphs, using distinct copies even if an original edge occurs in more than one pair. Apply one instance of Lemma 1 or Lemma 3 to the entire union. Including the fixed common edges of each pair gives one feasible output $F_i$ per pair and
+\[
+ 0\le \tfrac12\sum_i\bigl[W_c(R_i)+W_c(B_i)\bigr]
+       -\sum_i W_c(F_i)\le D
+\]
+for all colors, where $D=O(\log(M+1))$ algorithmically, $M$ the total number of conflict vertices, and $D=3$ existentially. The same guarantee holds if every conflict graph is empty, in which case the loss is zero. The aggregate loss is global, not multiplied by the number of pairs.
+
+\section{From midpoint merging to global rounding}
+For rational $x$ in the true $b$-matching polytope, we can compute in polynomial time a decomposition
+\[
+ x=\sum_{j=1}^J\lambda_j\mathbf1_{F_j},
+ \qquad \lambda_j\ge0,\quad\sum_j\lambda_j=1,\quad J\le N+1.
+\]
+This is the constructive Carath\'eodory theorem of Gr\"otschel--Lov\'asz--Schrijver \cite[Theorem 3.9]{gls}, applied with polynomial linear optimization over this $0/1$ polytope, whose facet encoding lengths are polynomially bounded. For clarity, linear optimization over it reduces to weighted ordinary matching: truncate $b_v$ at $\deg_G(v)$, create $b_v$ distinct slots at each vertex, and for each original edge $e=uv$ create two gadget vertices $a_e,b_e$. Join them by an internal edge of weight $2L$. Join $a_e$ to all slots of $u$ and $b_e$ to all slots of $v$, each edge of weight $L+\omega_e/2$, for objective coefficient $\omega_e$ and rational $L>1+\max|\omega_e|$. In a maximum-weight matching both gadget vertices are either matched internally or both externally: if only one is externally matched, replacing it by the internal edge increases weight, and if both are unmatched we can add the internal edge. External pairs select original edges, with the correct incremental weight $\omega_e$, and slots enforce capacity. The gadget has polynomial size, so the usual weighted matching algorithm \cite{edmonds} supplies the needed optimization oracle.
+
+Take a power of two $Q\ge2N(N+1)$, with $Q<4N(N+1)$. Use $\lfloor Q\lambda_j\rfloor$ copies of $F_j$, padding to exactly $Q$ matchings by empty sets. Their average $x'$ satisfies $x'\le x$ coordinatewise and
+\[
+ 0\le W_c(x)-W_c(x')\le JN/Q\le1/2.
+\]
+At a level with $q$ matchings, pair them arbitrarily and use a \emph{single} global midpoint merge, producing $q/2$ matchings. If $A_q(c)$ denotes the average color weight at that level, Lemma 1 and the conflict construction give
+\[
+ 0\le A_q(c)-A_{q/2}(c)
+ \le\frac{2C_0}{q}\log(qN+1).
+\]
+Since $\sum_{q=2,4,\ldots,Q}2/q<2$ and $Q$ is polynomial in $N$, the total loss is $O(\log(N+1))$ for each color. All auxiliary graphs have polynomial size and all calls to Lemma 1 are polynomial. At the last level one matching remains. This proves part 1 of Theorem 1.
+
+For existence, replace Lemma 1 by Lemma 3 at every global merge. Each normalized level loses at most $6/q$; the sum is less than six. Now let the initial power of two $Q$ tend to infinity, so the initial flooring loss tends to zero. A finite set of possible final matchings permits a constant subsequence and yields a matching of deficit at most six simultaneously, with no overshoot. The same conclusion holds for real points by taking rational approximants in the rational polytope and another finite subsequence.
+
+For the promise problem, test feasibility of $x\in P$ with $W_c(x)\ge C_c$ for all colors, by optimization--separation and rational linear programming \cite{gls}. An attainable threshold vector is feasible. A feasible threshold vector, by the existential conclusion, gives a matching with no threshold deficit exceeding six, so the case of promised deficit at least seven is impossible. This proves part 3.
+
+The true-hull hypothesis is essential: on $t$ disjoint triangles with unit capacities, a single color of unit weights, and $x_e=1/2$, the degree inequalities hold, the fractional weight is $3t/2$, and every matching has weight at most $t$. The gap is $N/6$. Thus degree feasibility by itself gives no sublinear guarantee on general graphs.
+
+\section{Two strongly base-orderable matroids}
+The classical strong base-ordering argument underlies Davies and McDiarmid's simultaneous partitioning theorem \cite{dm}. Use the defining property: for any bases $X,Y$ of a strongly base-orderable matroid, there exists a bijection $\phi:X\to Y$ such that $(X\setminus D)\cup\phi(D)$ is a basis for every $D\subseteq X$. The bijection fixes their intersection, as otherwise a singleton exchange would reduce cardinality.
+
+Given common independent sets $A,B$ of two such matroids, keep $C=A\cap B$. For each matroid $i$ independently extend $A,B$ to bases $X_i,Y_i$ and choose a strong bijection $\phi_i$. On red vertices $A\setminus B$ and blue vertices $B\setminus A$, add conflicts between matched pairs of the bijections, whenever both vertices are represented on those two sides. Each bijection supplies only a partial matching, so the union conflict graph is bipartite of maximum degree two, exactly as above.
+
+For any independent selection $J$ in this graph, $C\cup J$ belongs to an exchanged basis in each matroid. To verify this, consider one matroid. For each pair $u,\phi_i(u)$ of distinct basis elements, both endpoints cannot be selected. If both endpoints were selected, the first would necessarily belong to $A\setminus B$ (since membership in $B\subseteq Y_i$ would make it a fixed intersection element), and the second to $B\setminus A$ by the same reasoning. This would be a conflict. Every selected element lies in the union of basis pairs; choose one endpoint per pair to include any selected one, and arbitrary endpoints for pairs not required. The strong exchange property makes these choices a basis. This proves common independence of $C\cup J$.
+
+Use exactly the aggregate midpoint and dyadic construction of the previous section, now for common independent sets. In particular the constant existence bound needs no efficient strong-exchange routine. The common-independent-set polytope for two matroids is the intersection of their independent-set polytopes by Edmonds's matroid intersection theorem; the source also uses its polynomial rank-oracle separation. Thus threshold feasibility gives the promise-gap decision by the same argument. This proves Theorem 2. If strong bijections can be computed in polynomial time, the conflict construction also directly gives logarithmic rounding, although the source achieves that algorithmic bound for arbitrary pairs without this condition.
+
+If both matroids are $q$-coverable, each rank inequality is satisfied by $x_e=1/q$, since any $q$-set cover by independent sets implies $|S|\le q r_i(S)$ for every $S$. In the unweighted case the constant bound implies $W_c(F)\ge |E_c|/q-6$. The stronger conjectured error of one in \cite{abkz} for arbitrary pairs is not claimed.
+
+\section{Three matroids: a linear gap inside the true hull}
+We now prove Theorem 3. This is more than the usual nonintegrality obstruction for three-matroid rank relaxations.
+
+Let $n$ be a positive multiple of 100 and $U,V$ disjoint sets each of size $n$. Choose three independent uniformly random bijections $\pi_i:U\to V$ and define partition matroid $i$ by the $n$ disjoint capacity-one blocks $\{u,\pi_i(u)\}$. Let $H$ be the union of their three perfect matchings. Repeated edges between matchings cause no issue. Common independent sets are precisely independent vertex sets in $H$.
+
+Both entire sides $U$ and $V$ are common independent sets, so $x=(\mathbf1_U+\mathbf1_V)/2$ is explicitly a point of their true convex hull. Give the two sides different colors, with unit weights on every element. Each color target is $n/2$.
+
+Set $a=49n/100$. For fixed subsets $A\subset U,B\subset V$ of size $a$, a uniform perfect matching has no edge joining them with probability $\binom{n-a}{a}/\binom na$. By independence, the expected number of such subset pairs having no connecting edge in all three matchings is
+\[
+ \binom na^2 \left(\frac{\binom{n-a}{a}}{\binom na}\right)^3
+ =\frac{\binom{n-a}{a}^3}{\binom na}.
+\]
+The numerator satisfies
+\[
+ \binom{n-a}{a}
+ =\binom{51n/100}{2n/100}
+ \le (25.5e)^{.02n}<2^{.14n}.
+\]
+Moreover $\binom na\ge\binom{2a}{a}\ge 2^{.98n}/(2a+1)$. The expected count is consequently less than $(n+1)2^{-.56n}<1$. Some realization has no such pair. Every common independent set then contains fewer than $a$ elements of some side, and its deficit in that color is greater than $.01n=N/200$, where $N=2n$ is the ground-set size. 
+
+This proves the linear lower bound for arbitrarily large $N$, and padding with zero-weight elements extends it to all sufficiently large sizes up to an absolute constant. Selecting empty always gives $O(N)$ loss. Extra free matroids extend the obstruction to every fixed number of matroids at least three. The example uses fractional points in the genuine hull, not just individual ranks, and directly answers the worst-case additive-error question for three or more matroids.
+
+For comparison, a single-color obstruction already exists for the weaker individual-rank relaxation: take disjoint copies of four triples $000,011,101,110$, with the three partition matroids enforcing distinct coordinate values within each copy. Any pair of triples shares a coordinate, so the common set has at most one element per copy; the half-vector satisfies the individual rank inequalities and has weight two per copy. The genuine-hull construction above is stronger, as it does not depend on a relaxation gap.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{bkv} S. Balasubramanian, B. Kalyanasundaram and M. Velauthapillai, Achieving fairness with hard constraints in scheduling, matching, and matroid intersection, arXiv:\href{https://arxiv.org/abs/2612.47190}{2612.47190v1}, 2026.
+\bibitem{am} M. Alishahi and F. Meunier, Fair splitting of colored paths, \emph{Electron. J. Combin.} 24(3) (2017), P3.41, arXiv:\href{https://arxiv.org/abs/1704.02921}{1704.02921}.
+\bibitem{abkz} R. Aharoni, E. Berger, D. Kotlar and R. Ziv, Fair representation in the intersection of two matroids, \emph{Electron. J. Combin.} 24(4) (2017), P4.10.
+\bibitem{dm} J. Davies and C. McDiarmid, Disjoint common transversals and exchange structures, \emph{J. London Math. Soc.} (2) 14 (1976), 55--62.
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver, The ellipsoid method and its consequences in combinatorial optimization, \emph{Combinatorica} 1 (1981), 169--197.
+\bibitem{edmonds} J. Edmonds, Maximum matching and a polyhedron with 0,1-vertices, \emph{J. Res. Nat. Bur. Standards Sect. B} 69B (1965), 125--130.
+\bibitem{ch} F. Chierichetti, R. Kumar, S. Lattanzi and S. Vassilvitskii, Matroids, matchings, and fairness, \emph{AISTATS}, 2019, PMLR 89, 2212--2220.
+\bibitem{ak} H. Akrami, S. Liu, R. Raj et al., Matroids are equitable, \emph{Combinatorica} 46 (2026), Article 22.
+\end{thebibliography}
+\end{document}

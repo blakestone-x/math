@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\renewcommand\labelitemi{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title{Offensive alliance is hard at bounded deletion distance to paths, stars, and co-cluster graphs}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Reddy asked for the parameterized complexity of Offensive Alliance with respect to the deletion distance to star forests, disjoint unions of paths, and co-cluster graphs. We show W[1]-hardness for each of these three parameters, even with the indicated deletion set given. For the first two families a shared construction forces the selection of a baseline and excludes auxiliary vertices, while path and star gadgets encode the unary multidimensional relaxed subset sum problem. A separate multipartite construction forces an exact selection of whole parts, encoding balanced multidimensional subset sum. Both constructions apply to every fixed positive offensive alliance threshold.
+\end{abstract}
+
+\section{Statement}
+For a simple undirected graph $G=(V,E)$ and $A\subseteq V$ write $\partial A=N(A)\setminus A$ for the unselected vertices adjacent to $A$. For a positive integer $r$, a nonempty $A$ is an \emph{offensive $r$-alliance} if every $u\in\partial A$ satisfies
+\[
+  \abs{N(u)\cap A}\geq \abs{N(u)\setminus A}+r,
+\]
+equivalently, $\abs{N(u)\cap A}\geq \lceil(\deg(u)+r)/2\rceil$. The decision problem asks if such $A$ exists with $1\leq\abs A\leq K$. Offensive Alliance in the sense of Reddy~\cite{reddy} is $r=1$.
+
+The deletion distance to a graph class is the minimum cardinality of a vertex set whose deletion leaves a graph in that class. A linear forest is a disjoint union of paths, a star forest is a disjoint union of stars, and a co-cluster graph is a complete multipartite graph. We allow singleton components and parts. Gaikwad and Maity~\cite{gm} established hardness for the deletion distance to trees of height at most seven; Reddy~\cite{reddy}, Section~3, established hardness for the deletion distance to cluster graphs. The conclusion of~\cite{reddy} asks about, among other parameters, the following three deletion distances.
+
+\begin{theorem}\label{thm:main}
+For each fixed integer $r\geq1$, Offensive $r$-Alliance is W[1]-hard for each of the deletion distances to linear forests, star forests, and co-cluster graphs, even for connected graphs supplied with the respective deletion set.
+\end{theorem}
+
+Thus, unless FPT=W[1], none of the three parameters yields a fixed-parameter algorithm. These are separate parameterizations. We do not settle the source questions on modular-width or single-exponential dependence on twin cover.
+
+\section{Deletion to linear forests and star forests}
+
+We reduce from unary Multidimensional Relaxed Subset Sum (MRSS), W[1]-hard in $\ell+m$ by Ganian, Klute and Ordyniak~\cite[Lemma~4]{gko}. Given indexed nonnegative integer vectors $s_i\in\N^\ell$, $i\in[n]$, and target $t$, the task is to select at most $m$ vectors whose sum is componentwise at least $t$. Write $w_j=\sum_i s_i(j)$. We may assume $1\leq m\leq n$, $\ell\geq1$, and $t_j\leq w_j$ for all $j$, disposing of immediate cases separately. Throughout $r$ is fixed.
+
+The two reductions share the degree-balancing scaffold of~\cite[Section~3]{reddy}. Set
+\[
+p=\max\{r+2,3,\max_i\textstyle\sum_j s_i(j)\}.
+\]
+For the linear-forest reduction, let $C_i$ be a path on $p$ vertices. For the star-forest reduction, let $C_i$ be a star on $h=2p-r-2$ leaves and a center; $h\geq p$. Put
+\[
+ C=\sum_i\abs{V(C_i)},\quad b=C+r+1,\qquad K=b+mp.
+\]
+Introduce an independent set $X=\{g,g',z,x_1,\ldots,x_\ell\}$ and an independent set $U$ of size $b$, making all edges between $X$ and $U$. Join every vector-gadget vertex to $g$ and $g'$. In each $C_i$ reserve pairwise disjoint sets $D_{ij}$ of size $s_i(j)$, all of them leaves in the star case, and join them to $x_j$. The size bounds ensure these sets exist.
+
+Introduce $y$ adjacent to every member of $X$. Add $C$ private padding vertices each adjacent exactly to $z$ and $y$. For each $j$, add $f_j=C+2t_j-w_j$ private padding vertices each adjacent exactly to $x_j$ and $y$. These counts are nonnegative because $w_j\leq C$ and are at most $2C$. Finally add $2K+1$ vertex-disjoint edges $a_l b_l$ and the edges $ya_l$; each $a_l$ has degree two and $b_l$ degree one. There are no further edges. All new vertices are distinct.
+
+The graph is connected. Deleting $X\cup\{y\}$, of size $\ell+4$, leaves the vector gadgets, isolated vertices and disjoint edges. It is respectively a linear forest or a star forest. The construction has polynomial size in the unary input.
+
+The relevant degrees are
+\begin{align*}
+\deg(g)=\deg(g')=\deg(z)&=b+C+1=2b-r,\\
+\deg(x_j)&=b+w_j+1+f_j=2(b+t_j)-r.
+\end{align*}
+Thus the boundary thresholds are $b$ for $g,g',z$, and $b+t_j$ for $x_j$.
+
+\begin{lemma}[Lock and baseline]\label{lem:lock}
+Every offensive $r$-alliance of size at most $K$ is contained in $U\cup\bigcup_i V(C_i)$ and contains all of $U$.
+\end{lemma}
+\begin{proof}
+If $y\in A$, each private pair $a_l,b_l$ must contain a selected vertex: otherwise $a_l$ has exactly one selected neighbor, less than its threshold $\lceil(2+r)/2\rceil\geq2$. This contradicts the budget. Therefore $y\notin A$. Since $\deg(y)\geq2K+1$, it cannot be on the boundary of a size-$K$ alliance. Consequently all of $X$, all padding and all $a_l$ are unselected. No $b_l$ can be selected either, as this would put $a_l$ on the boundary with just one selected neighbor.
+
+Now if $A\cap U=\varnothing$, nonemptiness requires selecting a vector-gadget vertex. Then $g$ is on the boundary but has at most $C<b$ selected neighbors. Hence $A\cap U\ne\varnothing$. This puts $z$ on the boundary; its only possible selected neighbors are the $b$ vertices of $U$, so it forces all of them selected.
+\end{proof}
+
+Once $U$ is selected, $g,g',z$ meet their thresholds, and the remaining constraints at $X$ ask for at least $t_j$ selected vector vertices adjacent to $x_j$. All lock and padding vertices are outside the boundary for any selection contained in the set of Lemma~\ref{lem:lock}. At most $mp$ vector vertices may be selected.
+
+\subsection{Linear forests}
+Let $v$ be a path vertex of internal degree $d\in\{1,2\}$. Its degree is at least $d+2$, and its boundary threshold is at least $\lceil(d+2+r)/2\rceil>d$. If a path is partially selected, connectedness supplies an unselected path vertex adjacent to a selected one. By Lemma~\ref{lem:lock}, this vertex has at most $d$ selected neighbors, a contradiction. Every path is therefore either wholly selected or empty.
+
+Given a feasible MRSS index set $I$, select $U$ and the whole paths with indices in $I$. Every unselected path is outside the boundary, and all testing vertices meet their thresholds by the vector sums. The size is at most $K$. Conversely any alliance with size at most $K$ selects all of $U$ and at most $m$ whole paths. The constraints at $x_j$ show that their vectors reach all targets.
+
+\subsection{Star forests}
+If a touched star has an unselected center, that center is on the boundary, has degree $h+2$, and threshold
+\[
+ \left\lceil\frac{h+2+r}{2}\right\rceil=p.
+\]
+Hence at least $p$ leaves are selected. If the center is selected, every unselected leaf sees only one selected neighbor (the center), fewer than its threshold, since it has total degree at least three. In this case all leaves must be selected, again costing at least $p$ vertices.
+
+Given a feasible MRSS index set $I$, in each star with index in $I$ select exactly $p$ leaves including all of the reserved sets $D_{ij}$. Leave every center unselected and add all of $U$. Each touched center meets its threshold; all unselected leaves, and all vertices of untouched stars, have no selected neighbors. The constraints at $X$ hold by the vector sums and the size is at most $K$.
+
+Conversely each touched star costs at least $p$ vertices, so at most $m$ can be touched. Its contribution to $x_j$ is at most $s_i(j)$. The constraints at each $x_j$ and Lemma~\ref{lem:lock} therefore give an MRSS solution. This finishes the first two reductions.
+
+\section{Deletion to co-cluster graphs}
+
+The third reduction uses unary Restricted Multidimensional Subset Sum (RMSS), W[1]-hard in $\ell+m$ by~\cite[Corollary~1]{gko}. Its input is the same as above, but asks for exactly $m$ vectors summing \emph{exactly} to the target. We first pass to a balanced instance.
+
+\begin{lemma}[Balanced selection]\label{lem:balance}
+It is W[1]-hard, parameterized by the dimension, to choose exactly $q$ of $2q+1$ indexed nonnegative unary integer vectors such that their sum is at least half the total vector sum in every coordinate, even when all total coordinate sums are even.
+\end{lemma}
+\begin{proof}
+From the RMSS input, construct a pool of $2q=2n+2$ indexed vectors, $q=n+1$, of dimension $d=\ell+2$. Give each of the $n$ real vectors two extra coordinates $(1,0)$, and add $n$ zero blanks. Add two balancing vectors $a,b$. In original coordinate $j$, write $W_j=\sum_i s_i(j)$ and take $M_j\geq\max(W_j,t_j)$; put
+\[
+ a_j=M_j-t_j,\qquad b_j=M_j+t_j-W_j.
+\]
+The coordinate total is $2M_j$. In the count coordinate take $L=n$ and put $a_{\rm count}=L-m$, $b_{\rm count}=L+m-n$. The total is $2L$. In the flag coordinate both balancing entries are 1; total 2. All entries are nonnegative and have polynomial unary length.
+
+Selecting exactly $q$ vectors summing to half the pool total forces one balancing vector by the flag. Taking complements if necessary, assume it is $a$. Then the original-coordinate equalities require sum $t$, and the count equality requires exactly $m$ originals. Conversely $a$, a feasible RMSS selection and $n-m$ blanks realize the half total with $q$ vectors.
+
+For every coordinate $j$ of this pool, take a positive integer $B_j\geq\max(1,\max_i v_i(j))$, and append the complementary coordinate $B_j-v_i(j)$ to each vector. All coordinate totals are even, since the pool has even size and the original totals were even. Next append one new all-zero vector, not one of the original blanks (which now have complementary entries). In a selection of $q$ new items satisfying the half-sum inequalities, the inequalities for every original/complement pair together require a sum at least $qB_j$. The extra zero item cannot be selected because at most $q-1$ other items would contribute, giving less than $qB_j$. The selected real items contribute precisely $qB_j$ across the paired coordinates, forcing equality in both. Consequently they form a balanced exact-half selection from the old pool. The reverse implication is immediate. The dimension $2(\ell+2)$ is bounded by a function of the RMSS parameter.
+\end{proof}
+
+Let $v_i$, $i\in[2q+1]$, be the vectors from Lemma~\ref{lem:balance}. Write $J$ for their dimension, $W_j=\sum_i v_i(j)$ for their even coordinate totals, and $a=r+1$. Choose
+\[
+ p=\max\{4a,r+3,8,4\max_i\textstyle\sum_j v_i(j)\},
+ \qquad K=qp+a.
+\]
+Construct a complete multipartite graph with $2q+1$ ordinary independent parts $C_i$ of size $p$ and one special independent part $C_*$ of size $a$. Its total size is $N=(2q+1)p+a$. Add independent test vertices $X=\{x_1,\ldots,x_J\}$. For every $C_i$, designate disjoint subsets $D_{ij}$ of sizes $v_i(j)$, and join each to $x_j$. Every ordinary vertex has at most one test neighbor; all undesignated vertices (dummies) have none. Choose $r$ of the special vertices and join each to every test vertex. There are no other edges.
+
+The graph is connected, and deleting the $J=2(\ell+2)$ test vertices leaves a co-cluster graph. Construction size is polynomial in the original unary input.
+
+An ordinary vertex has degree $N-p=2K-r-1$ or $2K-r$, so threshold exactly $K$. Special vertices have degree at least
+\[
+ N-a=(2q+1)p=2K+p-2a\geq2K-r+1,
+\]
+so threshold at least $K+1$. There are at least $(2q+1)3p/4>K$ ordinary dummies (since $q\geq1$ and $p\geq4a$); every ordinary part has at least one. Each test has degree $W_j+r$.
+
+\begin{lemma}
+Every offensive $r$-alliance of size at most $K$ in this graph consists of the entire special part and exactly $q$ whole ordinary parts.
+\end{lemma}
+\begin{proof}
+A nonempty alliance contained in $X$ is impossible, since any selected test makes an unselected special neighbor a boundary vertex with threshold greater than $K$. Let $s$ be the number of selected outside vertices, thus $s\geq1$. If selected outside vertices occupy at least two parts, every unselected dummy is on the boundary, and at least one exists by the count above. If selected outside vertices occupy just one part, choose a dummy in another ordinary part, which is unselected and on the boundary. In both cases such a dummy has no test neighbors and threshold $K$, so $s\geq K$. The budget forces $s=K$ and no test is selected.
+
+If an ordinary part were partially selected, an unselected vertex in it would see strictly between zero and $K$ selected neighbors outside its part ($K>p$), a contradiction. If a special vertex were unselected it would see at least $K-a=qp>0$ selected outside neighbors but at most $K$, insufficient. Thus the whole special part is selected and $K-a=qp$ ordinary vertices are selected, in whole parts.
+\end{proof}
+
+For an alliance of the described form, the only constraints not already satisfied are those at test vertices. Every $x_j$ is on the boundary via the selected special neighbors. Its selected-neighbor count is $r+\sum_{i\,\text{chosen}}v_i(j)$ and its threshold is
+\[
+ \left\lceil\frac{W_j+2r}{2}\right\rceil=r+W_j/2.
+\]
+Hence the selected $q$ ordinary parts give precisely a feasible selection for Lemma~\ref{lem:balance}. Conversely any such selection, combined with the whole special part, has size $K$ and satisfies all tests as well as every unselected ordinary vertex (which sees all $K$ selected outside vertices). This proves the third hardness result and completes Theorem~\ref{thm:main}.
+
+\section*{Acknowledgment}
+OpenAI AI assistance was used in mathematical exploration, proof development, and independent mathematical checking.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{reddy} S. B. Reddy. Revisiting the Parameterized Complexity of Offensive Alliance. arXiv:2612.45405v1, 2026. \url{https://arxiv.org/abs/2612.45405v1}.
+\bibitem{gm} A. Gaikwad and S. Maity. Offensive alliances in graphs. \emph{Theoretical Computer Science}, 989:114401, 2024. DOI: 10.1016/j.tcs.2024.114401.
+\bibitem{gko} R. Ganian, F. Klute, and S. Ordyniak. On Structural Parameterizations of the Bounded-Degree Vertex Deletion Problem. \emph{Algorithmica}, 83:297--336, 2021. Corollary 1 and Lemma 4.
+\end{thebibliography}
+\endgroup
+\end{document}
