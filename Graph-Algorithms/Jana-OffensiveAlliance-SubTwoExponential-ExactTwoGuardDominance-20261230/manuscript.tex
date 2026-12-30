@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Breaking the $2^n$ barrier for offensive and powerful alliances by directional guards}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Jana (FSTTCS 2026) asked whether the split-and-list and geometric range searching method for defensive and global offensive alliances could extend to nonglobal offensive alliances. We give an exact dominance encoding with two coordinates per vertex, resolving this question. The key observation is that offense activates whenever either of the two partial neighbor counts is positive, so its apparent disjunction is equivalent to two separately guarded threshold implications. This yields deterministic $(2-\varepsilon)^n$-time algorithms for decision, counting and optimization, for some constant $\varepsilon>0$. The encoding also handles vertex-dependent thresholds, weighted instances, powerful alliances, and a class of noninterval local neighborhood constraints with bounded lower-prefix length.
+\end{abstract}
+
+\section{Introduction}
+Let $G=(V,E)$ be a finite simple undirected graph, $n=|V|$, and $N(v)$ the open neighborhood of vertex $v$. A nonempty subset $S\subseteq V$ is an \emph{offensive alliance} if every vertex $v\in V\setminus S$ adjacent to some vertex of $S$ satisfies
+\[
+ |N(v)\cap S|\ge |N[v]\setminus S|.
+\]
+An outside vertex with no neighbor in $S$ has no constraint. The objective is to find a minimum-cardinality such set. Earlier parameterized complexity results for offensive alliances include Gaikwad and Maity~\cite{GM}.
+
+Jana~\cite{Jana} obtained algorithms of running time $(2-\varepsilon)^n n^{O(1)}$ for defensive, exact defensive, global defensive and global offensive alliances, building on the geometric approach of Kozma and Tan~\cite{KT}. The conclusion of~\cite[Section 6]{Jana} explicitly leaves nonglobal offensive alliances open because the appropriate dominance encoding was unknown. We give such an encoding.
+
+\begin{theorem}\label{thm:main}
+For some constant $\varepsilon>0$, Offensive Alliance on an $n$-vertex graph admits a deterministic algorithm of running time $(2-\varepsilon)^n n^{O(1)}$. This holds for feasibility with a cardinality bound or exact size, exact counting, finding a witness, and minimization.
+\end{theorem}
+
+The same method will give weighted and powerful variants and an extension to particular noninterval neighborhood constraints. We use the established dominance algorithms as a black box; our contribution is the encoding.
+
+\section{Two directional guards}
+Choose a balanced partition $V=A\mathbin{\dot\cup}B$, with $|A|=\lfloor n/2\rfloor$ and $|B|=\lceil n/2\rceil$. For any $X\subseteq A$ and $Y\subseteq B$, put $S=X\cup Y$. For a vertex $v$, write
+\[
+ a=a_v(X)=|N(v)\cap X|,\qquad b=b_v(Y)=|N(v)\cap Y|,
+ \qquad t=t_v=\left\lceil\frac{\deg(v)+1}{2}\right\rceil.
+\]
+The local constraint is
+\begin{equation}\label{eq:disj}
+ v\in S\quad\text{or}\quad a+b=0\quad\text{or}\quad a+b\ge t.
+\end{equation}
+The useful reformulation is the conjunction
+\begin{align}
+ (v\notin S\ \,\text{and}\,\, a>0)&\Longrightarrow b\ge t-a,\label{eq:i}\\
+ (v\notin S\ \,\text{and}\,\, b>0)&\Longrightarrow a\ge t-b.\label{eq:ii}
+\end{align}
+Indeed, if $v$ is outside and $a+b>0$, at least one guard is active; either active implication enforces the same threshold $a+b\ge t$. If $v\in S$ or both counts are zero, both implications are vacuous.
+
+\begin{lemma}\label{lem:encoding}
+For each vertex there are two dominance coordinates, with query coordinates depending only on $X$ and data coordinates only on $Y$, which exactly express~\eqref{eq:disj}.
+\end{lemma}
+\begin{proof}
+Let $M=n+2$. We require coordinatewise $q(X)\ge p(Y)$. Use the following table, with the stated default whenever a condition in parentheses is not met:
+\[
+\begin{array}{c|c|l|l}
+ & i & q_i(X) & p_i(Y)\\ \hline
+ v\in A &1& a-t\ (v\notin X,\ a>0);\ M\text{ otherwise} & -b\\
+ &2& a\ (v\notin X);\ M\text{ otherwise} & t-b\ (b>0);\ -M\text{ otherwise}\\ \hline
+ v\in B &1& a & t-b\ (v\notin Y,\ b>0);\ -M\text{ otherwise}\\
+ &2& a-t\ (a>0);\ M\text{ otherwise} & -b\ (v\notin Y);\ -M\text{ otherwise}
+\end{array}
+\]
+All ordinary coordinate values lie strictly between $-M$ and $M$.
+
+For $v\in A$, coordinate 1 enforces~\eqref{eq:i}: if its guard is active, $a-t\ge-b$ is exactly the required inequality, and otherwise $M$ makes the comparison vacuous. Coordinate 2 enforces~\eqref{eq:ii}: if both conditions $v\notin X$ and $b>0$ hold, the comparison is $a\ge t-b$; if either fails, the corresponding sentinel removes the constraint. For $v\in B$, coordinate 1 similarly enforces~\eqref{eq:ii}, and coordinate 2 enforces~\eqref{eq:i}. Taking both coordinates therefore gives exactly the conjunction.
+\end{proof}
+
+Concatenate the two coordinates for each $v\in V$ and append
+\[
+ q_{\rm size}=k-|X|,\quad p_{\rm size}=|Y|,
+ \qquad q_{\rm nonempty}=|X|,\quad p_{\rm nonempty}=1-|Y|.
+\]
+The resulting vectors have $2n+2$ coordinates and
+\begin{equation}\label{eq:equiv}
+ q(X)\ge p(Y)\quad\Longleftrightarrow\quad
+ X\cup Y\text{ is a nonempty offensive alliance of size at most }k.
+\end{equation}
+For exact size $k>0$, the second appended comparison may instead be $|X|\ge k-|Y|$. Isolated outside vertices have $a=b=0$ and hence are correctly unconstrained. The case $V=\varnothing$ and invalid size bounds are handled directly.
+
+The use of two local comparisons is natural: for fixed $v$ outside and $t\ge2$, the permitted values of $b$ at $a=0$ and $a=t-1$ are incomparable sets (the former permits $0$ but not $1$, the latter permits $1$ but not $0$). A single scalar threshold dominance coordinate with arbitrary separate embeddings of the full count domains would yield nested permitted sets. This observation concerns the local encoding only, not a lower bound on the dimension of any global algorithm.
+
+\section{Deterministic dominance search}
+We use Chan's offline dominance counting algorithm~\cite[Theorem 3.1]{Chan}. For each fixed constant $c$ and for dimension at most $c\log N$, $N$ queries on $N$ data points can be processed deterministically in $O(N^{2-\eta_c})$ time, for a constant $\eta_c>0$ (padding constant coordinates if necessary). Chan's proof uses the deterministic Boolean counting algorithm of Chan and Williams. Alternatively his Section 2.3 derandomizes the combinatorial counting method of Theorem 2.2 in the offline setting. These are counting results; there is no need to list all dominated pairs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $N=2^{\lceil n/2\rceil}$. Construct all $N$ data vectors $p(Y)$ and all query vectors $q(X)$, padding the query list to $N$ if necessary. Append a data identity coordinate in $[N]$ and give every query the value $N$ there, so even identical original vectors encode distinct data points. If needed, distinct query identities are handled with the dual harmless coordinate whose data value is zero. These comparisons do not change~\eqref{eq:equiv}. Ignore counts from padding queries.
+
+The dimension is $2n+O(1)=O(\log N)$, and constructing the lists costs $N n^{O(1)}$ time. Offline dominance counting determines for each original query the number of dominated points. The sum of these counts, at most $2^n$, is exactly the number of feasible sets: each set has a unique pair $(X,Y)$. A positive count is precisely a positive decision. To recover a witness, choose a query with positive count and scan the $N$ data points for a dominated point. This costs $N n^{O(1)}$ additional time, not a quadratic enumeration.
+
+Size-minimization follows by binary search on the at-most bound $k$, and exact-size counting at the resulting minimum counts all minimizers. Each operation requires only a polynomial number of calls. Taking $0<\eta_c<1$ if needed, the total time is
+\[
+ N^{2-\eta_c}n^{O(1)}
+ =2^{(1-\eta_c/2)n+O(1)}n^{O(1)}
+ =(2-\varepsilon)^n n^{O(1)}
+\]
+for a constant $\varepsilon>0$. All coordinates are polynomial-bit integers; rank-transforming each dimension jointly preserves comparisons, and identity coordinates use $O(\log N)$ bits. The stated algorithm is deterministic.
+\end{proof}
+
+\section{Threshold, weighted, and powerful variants}
+The proof of Lemma~\ref{lem:encoding} did not require any particular formula for $t_v$. Its only essential assumptions were nonnegative counts and separate knowledge of the two membership and positive-count guards.
+
+\begin{theorem}\label{thm:weighted}
+Fix arbitrary vertex-dependent thresholds $t_v$. The same sub-$2^n$ decision, exact counting, and optimization time holds when each outside vertex with a selected neighbor must satisfy a selected-neighbor lower bound $t_v$. It also holds with nonnegative binary rational edge weights, nonnegative binary rational vertex costs and a rational budget, with polynomial overhead in the full input length.
+\end{theorem}
+\begin{proof}
+For unweighted graphs choose the sentinel $M>\max_v(|t_v|+\deg(v))$. The table and proof are unchanged, using the given $t_v$. This includes offensive $r$-alliances, given in the convention
+\[
+ |N(v)\cap S|\ge |N(v)\setminus S|+r\qquad(v\in N(S)),
+\]
+by setting $t_v=\lceil(\deg(v)+r)/2\rceil$. Thresholds below zero or above the total count may be clamped without changing the condition; the value of $r$ is not required to be fixed.
+
+For nonnegative rational edge weights, let $a,b$ be the two sums of selected incident weights. Replace the sentinel by a rational larger than every $|t_v|$ plus the total incident weight. If the outside constraint is activated by positive selected incident weight, the guards $a>0,b>0$ are unchanged. If the outside constraint is instead activated by any selected neighbor, including a zero-weight edge, compute the corresponding unweighted neighbor counts $a_0,b_0$ and use the guards $a_0>0,b_0>0$ in the same table, leaving weighted values $a,b$ in the inequalities. These are both exact by the same directional implication argument.
+
+For nonnegative vertex costs, replace the size comparison by the two partial cost sums, with the query side subtracting its cost from the budget; nonemptiness is still a separate cardinality comparison. Exact cost and minimization follow as before, or by clearing denominators and binary search on the resulting integer bounds. Coordinate sums and products of input denominators have polynomial input bit length. Sorting all query and data values jointly within each dimension replaces them by order-preserving $O(\log N)$-bit ranks, treating equal values equally. Thus the same dominance bound holds with polynomial input-length overhead.
+\end{proof}
+
+The formulas also work for directed in- or out-neighborhoods and vertex-specific nonnegative incidence lists, since the two contributions always sum and their guards remain separate.
+
+For a powerful alliance impose the defensive condition in addition: selected vertices must satisfy $a+b\ge u_v$, where $u_v=\lceil(\deg(v)-1)/2\rceil$ in the ordinary unweighted convention. The source defensive threshold encoding uses one coordinate per vertex. In our notation, for $v\in A$ take $q=a-u_v$ if $v\in X$ and $M$ otherwise, with $p=-b$; for $v\in B$ take $q=a$ and $p=u_v-b$ if $v\in Y$ and $-M$ otherwise. Concatenate with the offensive vectors. Global powerful alliances additionally require domination, that is, $a_0+b_0\ge1$ at outside vertices. This is one more masked threshold coordinate per vertex. The dimensions remain constant multiples of $n$. Consequently sub-$2^n$ algorithms hold for powerful and global powerful alliances and their threshold variants, with separate constants in the running-time bases. The source's already established global offensive and defensive cases are not new here.
+
+\section{A bounded noninterval extension}
+Kozma and Tan~\cite{KT} handle conditional local neighbor counts in intervals. The same guard principle extends this to certain noninterval sets.
+
+\begin{theorem}\label{thm:gap}
+Fix $H\ge0$. Suppose, independently for each vertex and each membership state in the selected set, the allowed integer number of selected neighbors is an ordinary interval or a set of the form
+\[
+ [0,h]\cup[t,u],\qquad 0\le h\le H,\quad h<t-1,\quad t\le u.
+\]
+Then exact feasibility, counting and optimization with a cardinality constraint have deterministic running time $(2-\varepsilon_H)^n n^{O(1)}$ for some $\varepsilon_H>0$.
+\end{theorem}
+\begin{proof}
+Fix a vertex and one of the membership states; the membership guard belongs to the side containing the vertex. First impose $a+b\le u$ under that guard, a single masked threshold comparison. The forbidden gap $h+1,\ldots,t-1$ can be excluded by the following $h+2$ implications, for $i=0,\ldots,h+1$:
+\begin{equation}\label{eq:gap}
+ [a\ge i,\ b\ge h+1-i,\ \text{membership guard}]
+ \Longrightarrow a+b\ge t.
+\end{equation}
+For nonnegative integers $a,b$, some index $i$ satisfies both count conditions if and only if $a+b\ge h+1$. Indeed, in that case take $i=\max(0,h+1-b)\le\min(a,h+1)$. Thus all implications are exactly the lower-prefix-or-upper-interval condition.
+
+For a membership guard on the $A$ side, set the query coordinate to $a-t$ if $a\ge i$ and the guard holds, and to $M$ otherwise; set the data coordinate to $-b$ if $b\ge h+1-i$, and to $-M$ otherwise. For a membership guard on the $B$ side, use the same comparisons except put that membership guard on the data coordinate. Each inequality expresses exactly~\eqref{eq:gap}. If the allowed set is an ordinary interval, two masked threshold coordinates suffice. Empty upper intervals reduce to a single upper bound, and an empty lower prefix reduces to an ordinary interval.
+
+Repeat for both membership states and all vertices. The dimension is at most $2(H+3)n+O(1)$ after appending size coordinates. Apply the previous dominance-counting algorithm.
+\end{proof}
+
+Any fixed number of these local clauses per vertex may be concatenated, also with the selected/unselected counts exchanged. The gap lower endpoint must remain bounded for this argument to retain a constant exponential saving. We do not claim an algorithm for arbitrary noninterval count sets. In particular, the integer split used in~\eqref{eq:gap} is not asserted for arbitrary rational counts; the weighted offensive positivity guards of Theorem~\ref{thm:weighted} are independent of it.
+
+\section{Conclusion}
+The two directional guards express the nonglobal offensive condition in constant dimension per vertex, using exactly the split-and-list dominance framework whose extension was asked for in~\cite{Jana}. The result is deterministic, supports exact counting and witnesses, and also unifies several threshold variants. The numerical improvement over base two is not asserted uniform over different dimension ratios, and we make no polynomial-space claim.
+
+\begin{thebibliography}{9}
+\bibitem{Jana} S. Jana. Breaking the $2^n$ Barrier for Defensive Alliance. FSTTCS 2026, LIPIcs 400, 36:1--36:16. doi:10.4230/LIPIcs.FSTTCS.2026.36.
+\bibitem{GM} A. Gaikwad, S. Maity. Offensive alliances in graphs. Theoretical Computer Science 989 (2024), 114401. doi:10.1016/j.tcs.2024.114401.
+\bibitem{KT} L. Kozma, J. Tan. Faster Exponential Algorithms for Cut Problems via Geometric Data Structures. ESA 2025, LIPIcs 351, 110:1--110:12. doi:10.4230/LIPIcs.ESA.2025.110.
+\bibitem{Chan} T. M. Chan. Orthogonal Range Searching in Moderate Dimensions: k-d Trees and Range Trees Strike Back. Discrete \& Computational Geometry 61(4) (2019), 899--922. doi:10.1007/S00454-019-00062-5. Author preprint \texttt{https://tmc.web.engr.illinois.edu/high\_ors3\_17.pdf}, Sections 2.3, 3.
+\end{thebibliography}
+\end{document}
