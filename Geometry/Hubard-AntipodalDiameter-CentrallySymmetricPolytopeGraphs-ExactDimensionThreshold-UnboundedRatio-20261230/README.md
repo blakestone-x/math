@@ -9,3 +9,5 @@ A layered convex hull of products of two squares produces the exact graph. The p
 The result is for the literal unweighted discrete metric, not the Euclidean intrinsic surface metric or Euclidean-weighted edges. The three-dimensional intrinsic result of Vîlcu is credited.
 
 [Companion: unbounded ratio for simplicial and simple centrally symmetric polytopes](../Hubard-AntipodalGraphDiameter-UnboundedRatio-SimplicialAndSimple-20261230/README.md)
+
+[Lean formalization](Lean/LayeredGraph/README.md)

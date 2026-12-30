@@ -170,4 +170,7 @@
 | Number theory | [Congruence-restricted Farey gaps](Number-Theory/Korolev-FareyCongruenceGaps-AllResidues-ExactTail-QuasiRationalLaw-20261230/README.md): exact all-residue tail constants, eventual quasi-rational local probabilities and uniform finite-order error; largest gaps and complete monotonicity. |
 | Quantum probability | [Conditional design error amplification](Mathematical-Physics/Oh-HaarConditionalDesigns-SharpAdditiveErrorAmplification-AllDimensions-20261230/README.md): sharp pooled additive error powers in all sufficiently large dimensions; shared-latent global design obstruction with dimension-independent local gap. |
 
+| Formal algebra | [Rank-one perturbation and full matrix generation](Algebra/Fox-UniversalLocalizations-FiniteFields-AllSufficientlyLargeSimpleMatrixQuotients-RankOnePerturbation-20261230/Lean/RankOne/README.md): 22 Lean declarations for simultaneous affine pencil invertibility and endomorphism generation. |
+| Formal discrete geometry | [Exact layered graph distances](Geometry/Hubard-AntipodalDiameter-CentrallySymmetricPolytopeGraphs-ExactDimensionThreshold-UnboundedRatio-20261230/Lean/LayeredGraph/README.md): 58 Lean declarations for diameter N+2 and antipodal distance 4, with attainments and antipodal isometry. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
