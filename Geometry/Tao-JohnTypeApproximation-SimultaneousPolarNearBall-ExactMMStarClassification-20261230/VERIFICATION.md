@@ -1,0 +1,5 @@
+# Verification
+
+Two independent mathematical audits reconstructed the symmetric proof (frozen exact9440B) and the nonsymmetric extension (6926B). Checked: polar containment rather than a distributive identity; Santaló symmetrized overlaps; Gaussian radial norm-tail and Poincaré mean comparison; affine witness re-centering and zero spherical mean of translations; quantile-product comparison (symmetric converse only); polytope vertex triangulation bounds; simplex asymmetry obstruction. Both audits passed.
+
+Actual source Tao MO454541 and Bizeul arXiv2607.29458v3 reviewed. Earlier LTS Dec7 @evstki PR220709 exact raw proof lines 2622–2793 checked: same symmetric cut/polar-hull construction, eighth-moment mean-support bound and qualitative primal target; credited explicitly. Prior exact own and current registry gate found no matching simultaneous primal/polar invariant equivalence. Classical estimates cited as ingredients, not new achievements. Manuscript is a mathematical proof, not a complete Lean formalization. No solution claimed for the symmetric MM* conjecture.
