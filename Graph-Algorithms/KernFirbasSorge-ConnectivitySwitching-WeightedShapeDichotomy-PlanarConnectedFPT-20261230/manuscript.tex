@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Weighted local connectivity switching: a shape dichotomy and fixed-parameter algorithms for connected switches}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer three questions of Kern, Firbas and Sorge (arXiv:2611.32927v2). For single-edge switch positions, the weighted local connectivity problem is polynomial-time solvable precisely on the families of switch shapes having matching number at most one, that is, stars and triangles. Every other fixed shape gives NP-completeness even with binary position weights and budget zero. In particular the connected two-position single-edge on-off problem is polynomial-time solvable, while the weighted complete multipartite extension of their unweighted dichotomy is false. For connected switches of bounded size on bounded-degree minor-free support graphs, we also obtain fixed-parameter tractability by the number of on switches. This result holds for local and global connectivity, disconnection, and more generally any fixed property expressible in first-order logic with vertex-deletion connectivity predicates. The first algorithm uses perfect matching; the second uses the sub-connectivity logic meta-theorem of Mählmann et al.
+\end{abstract}
+
+\section{Model and results}
+A switch graph has a finite set $V$ of original vertices and a collection $\mathcal S$ of switches. Each switch offers finitely many positions, each supplying a set of edges on $V$. Its shape is the graph formed by the union of these edge sets, on their incident vertices. A configuration chooses one position for each switch; the realized graph is the simple graph on $V$ with the union of all supplied edges. Local connectivity asks whether two distinct marked terminals $a,b$ can be connected. In the weighted problem the sum of the chosen position weights must not exceed a given budget. All numerical weights here are binary-encoded rationals. A single-edge position supplies at most one edge, and may be empty. An on-off switch has at most two positions, off and on, with weights zero and one; a single-position switch is static and always off.
+
+Kern, Firbas and Sorge \cite{kern} prove an unweighted shape dichotomy for single-edge positions (Theorem 12), with complete multipartite shapes tractable. Their conclusion asks whether weighted local connectivity remains polynomial-time on these shapes and whether connected two-position single-edge on-off switches admit a polynomial-time or fixed-parameter algorithm. It further asks whether bounded-size connected switches in planar graphs of bounded degree give fixed-parameter tractability by the on-switch budget. We establish the following.
+
+\begin{theorem}\label{thm:dich}
+Let $\Pi$ be a family of finite simple graphs without isolated vertices. Weighted Local-Con Switching with single-edge positions and $\Pi$-shaped switches is solvable in polynomial time if every shape has matching number at most one. Otherwise it is NP-complete, even with all switches having the same fixed shape $H\in\Pi$ with matching number at least two, all weights in $\{0,1\}$, and budget zero.
+\end{theorem}
+The first case comprises stars and triangles (and vacuous empty shapes). In particular connected switches with at most two single-edge positions are polynomial-time solvable even with arbitrary rational weights. The negative case includes $C_4=K_{2,2}$, answering the complete multipartite question.
+
+For the remaining question, let $H$ be the simple support graph, the union of all switch positions on $V$. Write $s$ for the maximum number of edges in a switch shape, $\Delta$ for the maximum degree of $H$, and $h(H)$ for its Hadwiger number (the largest order of a clique minor).
+\begin{theorem}\label{thm:logic}
+Suppose that every nonempty switch shape is connected. On-off Local and Global-Con Switching are fixed-parameter tractable in
+\[
+ k+s+\Delta+h(H),
+\]
+where $k$ is the on-switch budget. The same holds for local and global disconnection. More generally, given a sentence $\varphi$ of first-order logic with vertex-deletion connectivity predicates, deciding whether some configuration using at most $k$ on switches realizes a graph satisfying $\varphi$ is fixed-parameter tractable in the displayed parameter plus $|\varphi|$. Original-vertex unary predicates may be included.
+\end{theorem}
+For any fixed excluded-minor class with bounded maximum degree and fixed switch size, this is FPT in $k$ for each of the four stated connectivity problems. Both theorems yield witnesses.
+
+\section{The weighted shape dichotomy}
+\subsection{An exact path objective}
+For each switch $s$ let $b_s$ be the minimum weight of any position and $B=\sum_s b_s$. For an edge $uv$ of its shape let
+\[
+ d_s(uv)=\min_{i:s[i]=\{uv\}}w(s,i)-b_s\geq0.
+\]
+Use the incidence graph of \cite[Construction 6, Lemma 7]{kern}: replace each nonempty switch by a vertex $x_s$ joined to every vertex of its shape. An allowed transition at $x_s$ between edges $ux_s,vx_s$ corresponds to $uv$ in the shape, and has cost $d_s(uv)$. At original vertices all pairs of distinct incident edges are allowed, with zero cost.
+
+The optimum configuration weight equals $B$ plus the minimum cost of a compatible simple $a$--$b$ path in the incidence graph. Indeed, choose a simple path in a realized graph and attribute each of its edges to a switch supplying it. These switches are distinct, since each supplies at most one edge. Subdividing the path through their switch vertices gives a compatible simple path of cost at most the configuration's weight minus $B$. Conversely, along such a compatible path select a minimum-weight position supplying its corresponding edge at each traversed switch, and take a baseline position elsewhere. The projected path exists and the weight is exactly $B$ plus the path cost. This includes repeated positions and edges appearing in several switches. An empty shape contributes only its baseline.
+
+\subsection{A weighted matching construction}
+We use the classical matching approach to compatible and properly colored paths of Szeider \cite{szeider} and Gutin--Kim \cite{gutin}. The following incidence version makes precise the signed charges needed here.
+
+\begin{lemma}\label{lem:matching}
+Suppose that at each nonterminal vertex $v$ the incident edges are partitioned into classes, transitions are allowed exactly between different classes, and the cost of an allowed pair $(e,f)$ is $c_{v,e}+c_{v,f}\geq0$. Individual rational charges may have either sign. At each of two distinct terminals any single incidence is permitted with zero charge. A minimum-cost compatible simple path between the terminals can be found in polynomial time.
+\end{lemma}
+\begin{proof}
+Construct an ordinary weighted matching graph. At each vertex $v$ create a pair $P_{v,e},Q_{v,e}$ for each incident edge $e$, joined by a zero-weight edge. For each incidence class $j$, create a pair $A_{v,j},B_{v,j}$, also joined by a zero-weight edge, and join each $Q_{v,e}$ to its class vertex $A_{v,j}$. At a nonterminal create two hubs $h_v^1,h_v^2$, joined to each other and each joined to every $B_{v,j}$. At a terminal instead create a single hub joined to all its class vertices $B_{v,j}$. All these internal edges have weight zero. Finally each input edge $e=uv$ becomes a link $P_{u,e}P_{v,e}$ of weight $c_{u,e}+c_{v,e}$, using zero terminal charges. The class-and-hub part is the SP-gadget of \cite[Section 3]{gutin}, with incidence pairs retaining the individual charges.
+
+In a perfect matching, call an input edge selected if its link is used. An unselected $P_{v,e}$ is paired with $Q_{v,e}$; a selected one forces $Q_{v,e}$ to match $A_{v,j}$. Thus at most one incidence per class can be selected. Precisely when a $Q$ occupies its class $A$, the class $B$ must be paired with a hub. The two nonterminal hubs either pair to each other (no selected incidence) or each pair with a different class (exactly two selected incidences from different classes). A terminal's sole hub forces exactly one selected incidence. Conversely each such pattern extends to a perfect matching by the same local pairings.
+
+The selected input edges therefore have degree one at the two terminals and degree zero or two elsewhere. They consist of a simple compatible terminal path and possibly disjoint compatible cycles. Their total charge is the matching weight, and every cycle has nonnegative cost by the transition hypothesis. Removing the cycles cannot increase cost. Conversely a compatible simple path gives a matching of exactly its cost. This proves equality of the two optima, including infeasibility. The matching graph has order and size linear in the incidence count. General minimum-weight perfect matching is polynomial-time computable; rational weights may be scaled to integers using a common denominator of polynomial bit length. Extracting the path also gives a witness.
+\end{proof}
+
+If a nonempty shape has matching number one, all its edges intersect pairwise. Either they share a common vertex, giving a star, or two incident edges $uv,uw$ admit an edge not containing $u$, necessarily $vw$. Every edge must then meet all three triangle edges, and must be one of them. Thus the only alternative is a triangle.
+
+For a star with center $u$, use incidence classes consisting of the center and the set of leaves. Charge zero for the center incidence and charge $d_s(uv)$ for the leaf incidence $v$. This realizes the required transition costs. For a triangle with vertices $u,v,w$ use singleton classes and charges
+\[
+ c_u=\tfrac12(d_s(uv)+d_s(uw)-d_s(vw)),
+\]
+with cyclic analogues for $c_v,c_w$. The pair sums give exactly the three desired costs, all nonnegative. At every original vertex use singleton classes and zero charges. Lemma \ref{lem:matching} and the path objective prove the algorithmic half of Theorem \ref{thm:dich}. Empty shapes and empty positions are harmless. A connected shape with two or fewer edges is a star, so the connected on-off question follows.
+
+\subsection{Hardness}
+By \cite[Lemma 11, the $2K_2$ case]{kern}, unweighted Local-Con Switching with single-edge positions is NP-complete even if every shape is $2K_2$. Let $H\in\Pi$ contain two disjoint edges. For each hard-instance switch identify its four endpoints with the endpoints of these two distinguished edges in a copy of $H$; all other vertices of the copy are fresh and private to that switch. Replace the switch by one singleton position for every copied edge of $H$, giving weight zero to the two distinguished edges and one to all other edges. Set the budget to zero.
+
+Any solution of the original instance can be assumed to choose nonempty positions: replacing an empty position by an edge can only help connectivity. It therefore extends by choosing the corresponding zero-weight positions. Conversely a budget-zero configuration chooses only distinguished edges, so projecting back to the original vertices gives precisely a feasible original configuration. This reduction has constant overhead per switch for fixed $H$, and connectivity and weight can be checked in polynomial time. Theorem \ref{thm:dich} follows. The reduction uses the cited unweighted hardness, rather than a new hardness theorem for unweighted switching.
+
+\section{Connected switches on minor-free supports}
+\subsection{Preprocessing and unary encoding}
+We may discard switches with both positions empty, and cap $k$ by the number of two-position switches. If there are no nonempty positions, the property is checked on the edgeless graph (an immediate case of the logic theorem used below). Otherwise take $s\ge1$. Group identical two-position switches by their ordered pair of off and on edge sets and keep at most $k+1$ copies of each type; also keep only one copy of each identical static position. This preserves \emph{exactly} the family of realized simple graphs with at most $k$ on switches: if a group is truncated, every admissible configuration leaves an off copy, and the presence of its on edge set depends only on whether at least one member is chosen. The same number of chosen members can be retained or lifted. Static duplicates contribute the same edges.
+
+Any connected switch shape with at most $s$ edges containing a vertex $v$ lies in the radius-$s$ ball of $v$ in $H$. This ball has at most $D=1+\Delta+\cdots+\Delta^s$ vertices, hence at most $M=\binom{D}{2}$ possible edges. After the truncation the number of incident switch-edge occurrences at a vertex is bounded by
+\[
+ D'=s((k+1)4^M+2^M).
+\]
+Consequently the intersection graph of the remaining switch supports, joining two that share an original vertex, has maximum degree at most $(s+1)D'$. Greedily color it with $L=(s+1)D'+1$ colors. Two different switches of the same color have disjoint vertex sets. These bounds depend only on parameters, not input order. If degree is measured by occurrences in the first place, the truncation is not needed.
+
+Build a simple graph $J$ with all original vertices and one occurrence vertex $e_s$ for each edge $e$ of each remaining shape. Join $e_s$ to the two original endpoints of $e$. Parallel occurrences have separate degree-two vertices. Use unary predicates $\mathrm{Original},\mathrm{Off},\mathrm{On}$, and $\mathrm{Col}_i$ to identify original vertices, the two edge-position memberships, and the switch color of each occurrence. An occurrence may have both position flags. Choose one arbitrary representative occurrence per nonstatic switch and label it $\mathrm{Selectable}$. Static occurrences have no On flag. Original-vertex predicates are copied. Define a fixed symmetric irreflexive binary relation $Z$ consisting of both incidence edges at each Off occurrence. Thus $Z$ encodes exactly the baseline configuration, with on-only nodes isolated.
+
+If $H$ is planar then $J$ is planar, by replacing each edge by finitely many parallel length-two paths. More generally
+\[
+ h(J)\le \max(3,h(H)).
+\]
+Indeed in a clique minor model of order at least four each branch set contains an original vertex: otherwise it is a single degree-two occurrence vertex and cannot touch three other branch sets. The original vertices within a branch set form a connected set in $H$, by contracting its length-two paths. Adjacent branch sets have an original vertex in one adjacent to an occurrence in the other. That occurrence has an original neighbor in its own branch set by connectedness, hence its other endpoint; these endpoints are adjacent in $H$. Projecting yields the same clique minor in $H$. All labels are unary except adjacency and $Z$, so the Gaifman graph of the structure is precisely $J$.
+
+Define $\mathrm{Same}(p,q)$ to hold for same-colored occurrence vertices linked by a chain of at most $s-1$ same-colored occurrence steps, each step sharing an original endpoint. This is an explicit FO formula (finite disjunction over colors and chain lengths, including zero). It expresses membership in precisely the same switch: a step cannot cross between distinct same-color switches, and each connected switch shape has a connected line graph on at most $s$ vertices. Empty supports were discarded.
+
+\subsection{Exact configuration and connectivity formulas}
+The external algorithmic tool is the sub-connectivity logic theorem of Mählmann et al. \cite[Theorem 6.3]{maehlmann}: on any finite binary structure with distinguished symmetric irreflexive relation $Z$, sentences of FO+$\mathrm{subconn}$ admit model checking in $f(|\psi|,h(\mathrm{Gaif}))N^c$ time for absolute $c$. Here $\mathrm{subconn}(x,y;\bar z)$ tests whether $x,y$ are undeleted and connected using only the fixed relation $Z$ after deleting the listed vertices. Unary labels are allowed. We keep $Z$ fixed throughout.
+
+For $0\le t\le k$, guess pairwise distinct selectable representatives $p_1,\ldots,p_t$ and write
+\[
+ \mathrm{Sel}(e)=\bigvee_{i=1}^t\mathrm{Same}(e,p_i).
+\]
+Guess $r\le ts$ distinct vertices $d_1,\ldots,d_r$, imposing
+\[
+ \forall e\;[(\mathrm{Off}(e)\wedge\mathrm{Sel}(e))\leftrightarrow
+               \bigvee_{j=1}^r e=d_j].
+\]
+These are exactly all off occurrences of selected switches, with no others. Deleting them from $Z$ leaves the incidence paths supplied by the unselected baseline positions. If an occurrence is also in the on position, it is restored by the following jump relation:
+\[
+\begin{split}
+ \mathrm{Jump}(u,v):={}&\mathrm{Original}(u)\wedge\mathrm{Original}(v)\wedge u\ne v\\
+ &\wedge\exists e\,[\mathrm{On}(e)\wedge\mathrm{Sel}(e)\wedge E(u,e)\wedge E(v,e)].
+\end{split}
+\]
+This is exactly the edge relation supplied by selected on positions. There are at most $ts$ distinct such edges. Realized adjacency is similarly FO-definable using an occurrence adjacent to both endpoints and membership in either an unselected off position or a selected on position.
+
+For original vertices $u,v$ and a list $\bar z$ of forbidden original vertices, require that $u,v$ avoid $\bar z$. Their realized connectivity avoiding $\bar z$ is expressed by a disjunction over $q=0,\ldots,ts$. For $q=0$ use $\mathrm{subconn}(u,v;\bar d,\bar z)$. For $q\ge1$, existentially choose oriented pairs $(x_i,y_i)$ satisfying $\mathrm{Jump}(x_i,y_i)$ and avoiding $\bar z$, and require
+\[
+ \mathrm{subconn}(u,x_1;\bar d,\bar z)\ \wedge\!
+ \bigwedge_{i=1}^{q-1}\mathrm{subconn}(y_i,x_{i+1};\bar d,\bar z)
+ \ \wedge\ \mathrm{subconn}(y_q,v;\bar d,\bar z).
+\]
+Every simple path in the realized graph can be split into baseline stretches and at most $ts$ selected on edges. Baseline stretches lift to $Z$-paths avoiding the listed occurrence and original vertices. Conversely each subconn stretch projects to a baseline walk, and each jump is a realized edge; concatenation gives the desired walk avoiding $\bar z$. This proves the formula exactly, including zero-length stretches and repeated edge supplies. The baseline deletion affects only the selected occurrence, not other switches supplying the same original edge.
+
+Translate any FO+conn sentence $\varphi$ on the configured graph: replace adjacency and connectivity-under-deletions atoms by the formulas just given; leave equality and original unary predicates unchanged, preserve Boolean operations and restrict quantifiers to original vertices. The exact atomic semantics prove correctness inductively for all assignments to original vertices, including under negation and universal quantification. Thus local and global connectivity, and their negations, are all covered.
+
+Take the disjunction over $t\le k$ and $r\le ts$ of the existentially quantified selections and exact deletion constraints followed by the translated sentence. Its length depends only on $k,s,\Delta,|\varphi|$. All structures and preprocessing have polynomial encoding size, their Gaifman Hadwiger number is at most $\max(3,h(H))$, and Theorem 6.3 of \cite{maehlmann} applies. Witness reconstruction fixes the selectable representatives one by one using fresh singleton unary marks and repeats the decision test; at most $O(kN)$ checks suffice. Lift any truncated duplicate group as before. This proves Theorem \ref{thm:logic}, and in particular answers the planar bounded-degree connected-switch question.
+
+\begin{thebibliography}{9}
+\bibitem{kern} C. Kern, A. Firbas, M. Sorge, \emph{Algorithms and Complexity of Connectivity Switching in Graphs}, arXiv:2611.32927v2, December 2, 2026. \url{https://arxiv.org/abs/2611.32927v2}
+\bibitem{szeider} S. Szeider, Finding paths in graphs avoiding forbidden transitions, \emph{Discrete Applied Mathematics} 126 (2003), 239--251. \url{https://doi.org/10.1016/S0166-218X(02)00251-0}
+\bibitem{gutin} G. Gutin, E. J. Kim, \emph{Properly Coloured Cycles and Paths: Results and Open Problems}, arXiv:0805.3901, 2008, Sections 3--4. \url{https://arxiv.org/abs/0805.3901}
+\bibitem{maehlmann} N. Mählmann, P. Ossona de Mendez, N. Schirrmacher, S. Siebertz, G. Stamoulis, D. M. Thilikos, A. Vigny, \emph{A Logic for Minor-Free Graph Classes: Model Checking, Dependence, and Combinatorial Reconfiguration}, arXiv:2610.05263v1, October 4, 2026, Theorem 6.3. \url{https://arxiv.org/abs/2610.05263}
+\end{thebibliography}
+\end{document}
