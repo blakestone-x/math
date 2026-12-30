@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The Quadratic Community Exponent for Unweighted Stars Network Sparsification Is ETH-Tight}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Herrendorf, Komusiewicz, Morawietz and Sommer asked whether the gap between the linear ETH lower exponent and the quadratic upper exponent for Unweighted Stars Network Sparsification, parameterized by the number of communities, could be closed. We prove that a running time of $2^{o(c^2)}|I|^{O(1)}$ would violate ETH, matching their $2^{O(c^2)}|I|^{O(1)}$ algorithm. A balanced harmonious packing of a bounded-degree Boolean edge-CSP gives $O(\sqrt N)$ groups. Two copies of each group and a linear number of forced stars convert the edge-sparsification budget into an exact nonreciprocity penalty for group assignments.
+\end{abstract}
+
+\section{Introduction}
+In Unweighted Stars Network Sparsification, an instance $I$ consists of a finite simple graph $G=(V,E)$, a collection $\mathcal C$ of $c$ vertex subsets, and an integer budget $\ell$. We ask for $E'\subseteq E$ with $|E'|\le\ell$ such that every $C\in\mathcal C$ contains a vertex adjacent in $(V,E')$ to every other vertex of $C$. Thus the induced subgraph contains a spanning star; extra edges are permitted.
+
+Herrendorf et al.\ \cite{hkms}, preprint Proposition 5 and Theorem 25, established an ETH lower exponent linear in $c$ and a quadratic-exponential upper bound. Their conclusion (Section 6) explicitly asks to close this gap. Their distinct lower bound $2^{o(n^2+c)}$ for algorithms in both the number of vertices and the number of communities does not exclude $2^{o(c^2)}$ times a polynomial in the input length.
+
+\begin{theorem}
+Assuming the Exponential Time Hypothesis, Unweighted Stars Network Sparsification has no algorithm running in $2^{o(c^2)}|I|^{O(1)}$ time. In particular, the known $2^{O(c^2)}|I|^{O(1)}$ algorithm is exponent-order optimal.
+\end{theorem}
+
+Our bound is for arbitrary simple hosts with unit edge costs. It does not assert the same lower bound with clique hosts or bounded community sizes.
+
+\section{Compressing a bounded-degree edge-CSP}
+A Boolean edge-CSP has a simple graph $H$ and, at each vertex, a relation on the Boolean values of its incident edges. A solution assigns a bit to each edge satisfying all vertex relations. Sparse 3-SAT reduces to this problem with maximum degree three and linear size: introduce a node for every literal occurrence and a node for every clause, joining each occurrence to its clause. Join the occurrence nodes of a variable by a cycle if it occurs at least three times, by an edge if it occurs twice, and by nothing if it occurs once. At an occurrence node require all incident bits equal. At a clause node require the disjunction of the signed incident bits. This graph is simple even with repeated literals, because occurrence nodes are distinct. Satisfiability is preserved in both directions. Empty clauses or trivial instances can be settled directly. We use the consequence of ETH and sparsification \cite{ipz} that sparse 3-SAT of length $N$ admits no $2^{o(N)}$ algorithm.
+
+\begin{lemma}
+A graph $H$ on $h\ge1$ vertices of maximum degree $\Delta$ can be partitioned, constructively, into $q=O_\Delta(\sqrt h)$ independent sets of size at most $L=\lceil\sqrt h\rceil$, with at most one edge between any two parts.
+\end{lemma}
+\begin{proof}
+Reserve $(\Delta^2+2)L+\Delta^2+1$ colors, each with capacity $L$. Process vertices one at a time and forbid the following colors for the next vertex $v$:
+\begin{enumerate}
+\item colors of previously assigned vertices at distance at most two from $v$ (at most $\Delta^2$);
+\item full colors (at most $h/L\le L$);
+\item for each previously assigned neighbor $w$, every color $b$ such that some previously completed edge has color pair $\{\operatorname{col}(w),b\}$ (at most $\Delta L$ per neighbor).
+\end{enumerate}
+At most $\Delta^2+L+\Delta^2L$ colors are forbidden, so some color remains. The first restriction makes previously assigned neighbors of $v$ have distinct colors and forbids a monochromatic edge. Hence the new edges completed at $v$ have distinct color pairs. The third restriction avoids all earlier pairs. Induction proves the claim; delete empty colors.
+\end{proof}
+
+Apply this packing to the edge-CSP above. Denote the nonempty parts by $1,\ldots,q$ and let $B$ be their simple quotient graph, with edge $ij$ representing the unique original edge between parts $i,j$. Each part has at most $3L$ incident edges. Enumerate the set $\mathcal P_i$ of assignments of bits to its incident quotient edges that satisfy every original relation in part $i$. This is possible in $2^{O(L)}N^{O(1)}$ total time. If some $\mathcal P_i$ is empty, reject. Otherwise the original edge-CSP is feasible precisely when patterns $P_i\in\mathcal P_i$ can be chosen so that the two copies of each edge bit agree at its endpoints. Here $q=O(\sqrt N)$ and $|\mathcal P_i|\le2^{O(\sqrt N)}$.
+
+\section{Reciprocity by exact star-edge accounting}
+For each part $i$ make two labels $(i,0),(i,1)$. Let $J$ be the set of these $m=2q$ labels. For $a=(i,s)\in J$ introduce a disjoint set $V_a$ with one candidate vertex $v_{a,P}$ per pattern $P\in\mathcal P_i$. For each such vertex define a label set $T(v_{a,P})$: for every neighbor $j$ of $i$ in $B$ whose edge bit is one in $P$, include both $(j,0)$ and $(j,1)$. Write $d(v)=|T(v)|$. This is even and at most $2(q-1)$; $T(v)$ contains neither label of the candidate's own part.
+
+Let $D=q$. Introduce a separate main guard $g_a$ for each label, and hub vertices $z_1,\ldots,z_D$ and hub guards $h_1,\ldots,h_D$, all distinct from the candidates and from one another. The main and forced communities are
+\begin{align*}
+C_a&=V_a\cup\{v:a\in T(v)\}\cup\{z_1,\ldots,z_D\}\cup\{g_a\},\\
+F_j&=\{z_j,h_j\}\cup\{v:j\le D-d(v)/2\}
+\qquad (1\le j\le D),
+\end{align*}
+where $v$ ranges over the candidates. The host contains all candidate--candidate edges, all candidate--hub edges, $g_a v$ for all $v\in V_a$, and $h_jz_j$ for all $j$. It has no other edges. All edge costs are one.
+
+Exactly the vertices in $V_a$ can be centers of spanning stars of $C_a$: they are adjacent to every other member; a foreign candidate or hub misses $g_a$, and $g_a$ misses all hubs. The only possible spanning-star edge set on $F_j$ is the star at $z_j$, since its guard $h_j$ is adjacent only to $z_j$; the two-vertex case forces the same edge. Let $E_0$ be the union of these mandatory stars.
+
+Set the budget
+\[
+\ell=|E_0|+\sum_{a\in J}(|C_a|-1)-mD .
+\]
+It is nonnegative since $D$ hubs, a guard and nonempty $V_a$ belong to every main community.
+
+Suppose a center $v_a\in V_a$ is specified for every main community. Let $U$ be the union of $E_0$ and the resulting main stars. Regard these choices as defining a directed graph on $J$, with arc $a\to b$ if $b\in T(v_a)$. Let $A$ denote its arc set and $M$ the number of unordered pairs supporting both opposite arcs. Then exactly
+\begin{equation}\label{eq:exact}
+|U|=\ell+\frac{|A|}{2}-M
+=\ell+\frac{\#\{(a,b)\in A:(b,a)\notin A\}}{2}.
+\end{equation}
+Indeed, two distinct main stars overlap only in the edge between their distinct centers, and that edge is shared precisely if the corresponding arcs are mutual. No edge belongs to three main stars. Star $a$ overlaps $E_0$ in precisely the $D-d(v_a)/2$ forced edges from its center to hubs. An edge of $E_0$ cannot belong to two main stars because their common edge would connect two candidates. Inclusion-exclusion thus gives
+\[
+|U|=|E_0|+\sum_a(|C_a|-1)-\sum_a(D-d(v_a)/2)-M,
+\]
+and $\sum_a d(v_a)=|A|$. The doubled label construction makes each $d(v_a)$ even, so all quantities are integers.
+
+If the edge-CSP has a solution, choose its pattern at both labels of each part. Each arc is reciprocated, giving $|U|=\ell$ by \eqref{eq:exact}, hence a feasible subgraph.
+
+Conversely, a feasible subgraph contains $E_0$ and a spanning star at some $v_a\in V_a$ for every main community. Its edge count is at least $|U|$. Thus \eqref{eq:exact} forces every arc to have a reverse. For any quotient edge $ij$ and any $s,t\in\{0,1\}$, the arc $(i,s)\to(j,t)$ exists exactly when the bit for $ij$ in the selected pattern of $(i,s)$ is one. Its reverse exists exactly when that bit in the pattern of $(j,t)$ is one. Reciprocity imposes equality of these bits for all four pairs $s,t$. Taking the patterns in copy zero yields consistent bits on every original edge satisfying all local relations. This gives a satisfying assignment of the original formula.
+
+\section{Running time}
+There are $c=m+D=3q=O(\sqrt N)$ communities. The host has at most $m2^{3L}+m+2D$ vertices, and the edge list and community incidences have size polynomial in this bound and $N$. Thus the explicitly encoded instance and its deterministic construction cost are $2^{O(\sqrt N)}N^{O(1)}$.
+
+If a $2^{o(c^2)}|I|^{O(1)}$ algorithm existed, this reduction would solve sparse 3-SAT in $2^{o(N)}$ time: the first factor is $2^{o(N)}$ since $c^2=O(N)$ (and is bounded whenever $c$ is bounded), and the polynomial input factor and construction each cost only $2^{O(\sqrt N)}N^{O(1)}$. This contradicts ETH and proves Theorem 1.
+
+The use of subexponential, rather than polynomial, construction is intentional. The two-copy mechanism and $q$ forced stars implement the exact unary half-degree correction without one forced community per candidate edge.
+
+\begin{thebibliography}{9}
+\bibitem{hkms} E. Herrendorf, C. Komusiewicz, N. Morawietz and F. Sommer.
+On the Complexity of Community-Aware Network Sparsification.
+MFCS 2024, LIPIcs 306, 60:1--60:18.
+\href{https://doi.org/10.4230/LIPIcs.MFCS.2024.60}{doi:10.4230/LIPIcs.MFCS.2024.60}.
+Full version \href{https://arxiv.org/abs/2402.15494}{arXiv:2402.15494v1}.
+\bibitem{ipz} R. Impagliazzo, R. Paturi and F. Zane.
+Which Problems Have Strongly Exponential Complexity?
+Journal of Computer and System Sciences 63(4), 512--530, 2001.
+\end{thebibliography}
+\end{document}

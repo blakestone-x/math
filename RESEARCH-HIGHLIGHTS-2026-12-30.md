@@ -166,4 +166,8 @@
 
 | Convex analysis | [Matrix logarithm convexity](Analysis/Solberg-MatrixLogarithmConvexity-MO478522-ExactFinitePSDClassification-SupportGraphTrichotomy-20261230/README.md): exact finite PSD characterization for symmetric nonnegative positive-diagonal matrices, rational dimension-three counterexample, and complete support-graph trichotomy. |
 
+| Complexity theory | [Stars Network Sparsification](Theoretical-Computer-Science/HerrendorfKomusiewiczMorawietzSommer-StarsNetworkSparsification-QuadraticCommunityETHExponentTight-20261230/README.md): ETH-tight quadratic community exponent; matching lower bound for the established 2^{O(c²)} algorithm. |
+| Number theory | [Congruence-restricted Farey gaps](Number-Theory/Korolev-FareyCongruenceGaps-AllResidues-ExactTail-QuasiRationalLaw-20261230/README.md): exact all-residue tail constants, eventual quasi-rational local probabilities and uniform finite-order error; largest gaps and complete monotonicity. |
+| Quantum probability | [Conditional design error amplification](Mathematical-Physics/Oh-HaarConditionalDesigns-SharpAdditiveErrorAmplification-AllDimensions-20261230/README.md): sharp pooled additive error powers in all sufficiently large dimensions; shared-latent global design obstruction with dimension-independent local gap. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
