@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Polynomial-Delay Enumeration Kernels for Bounded-Degree Cuts Parameterized by Cluster Vertex Deletion}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed integer $d\ge 1$, we give an induced-subgraph polynomial-delay enumeration kernel for all $d$-cuts with $O_d((k+1)^{d+2})$ vertices, where $k$ is the cluster vertex deletion number. In particular, the matching-cut case has a cubic vertex bound. This extends the previously obtained matching-cut case to all fixed crossing-degree bounds and answers the cluster-deletion question in the bounded-degree setting of Komusiewicz and Majumdar. The core is a marking rule that guarantees every overlooked clique has a placement consuming no crossing-degree capacity at the modulator. This permits polynomial-delay lifting by a simple backtracking algorithm, with nonempty and pairwise disjoint lifting families even for disconnected graphs and cuts whose restriction is empty.
+\end{abstract}
+\section{Introduction}
+For a finite simple graph $G$ and fixed positive integer $d$, a $d$-cut is the set of edges crossing a bipartition $(A,B)$ into two nonempty sides, with at most $d$ crossing edges incident to each vertex. A matching cut is a $1$-cut. We enumerate the crossing edge sets, not the possibly different vertex bipartitions representing the same edge set. Thus the empty edge set is a solution exactly when there are at least two nonempty connected components.
+
+Given an enumeration problem with parameter $k$, a polynomial-delay enumeration kernel (PDE kernel) consists of a polynomial-time compressor to an instance of size polynomial in $k$, and a lifting algorithm. For each compressed solution the lifting algorithm enumerates, with polynomial delay in the sizes and parameters of both instances, a nonempty family of original solutions. The families partition the full original solution set. We follow the model of Golovach et al.~\cite{GKKK} and Komusiewicz--Majumdar~\cite{KM}, which in particular requires every compressed solution to have a lift.
+
+Gomes et al.~\cite{GJMS} identify the existence of a polynomial-size PDE kernel for Enum Matching Cut parameterized by distance to cluster as their main open question. Their lower bound for matching multicuts does not settle this case. Komusiewicz and Majumdar~\cite{KM}, in their concluding discussion, explicitly list cluster vertex deletion and feedback vertex set as open parameterizations even for $d=1$. The matching-cut case $d=1$ of the enumeration kernel was already obtained in our earlier note~\cite{prior}, which gives the cubic bound by pair marking and free completion. Here the new scope is every fixed $d\ge2$, requiring larger obstruction witnesses. Polynomial decision kernels for distance to cluster were already known~\cite{KKL,GS}; the obstruction here is to preserve and efficiently lift all solutions rather than mere existence.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $d\ge1$, Enum $d$-Cut parameterized by the cluster vertex deletion number $k$ admits a PDE kernel on $O_d((k+1)^{d+2})$ vertices. The compressed graph is an induced subgraph of the input graph, and its adjacency encoding has $O_d((k+1)^{2d+4})$ bits. For $d=1$ this recovers the previously proved cubic vertex kernel~\cite{prior}.
+\end{theorem}
+
+\section{Local placements and marking}
+Let $S\subseteq V(G)$ be a modulator whose deletion leaves a disjoint union of cliques. We can obtain $s=|S|\le3k$ in polynomial time by greedily finding vertex-disjoint induced three-vertex paths, then deleting their union. Otherwise $S$ may be supplied. Write $\mathcal C$ for the components of $G-S$. A clique of size at least $2d+1$ is called large and every other clique small. Every large clique is monochromatic in any labeling by two sides with crossing degree at most $d$: if both labels occur, one side has more than $d$ vertices. This observation is also valid for labelings that are globally uniform, which will be useful as intermediate objects.
+
+Fix a labeling of $S$ by $0,1$. A placement of $C\in\mathcal C$ is a labeling of its vertices; it is locally admissible if every vertex of $C$ has at most $d$ crossing neighbors in $C\cup S$. Its consumption at $x\in S$ is the number of crossing edges from $x$ to $C$. A placement is \emph{free} if it is locally admissible and consumes zero at every $x$. A free placement relative to a labeled set $W\subseteq S$ is defined in the same way with all edges to $S\setminus W$ ignored. Every large clique has at most two locally admissible placements, and every small clique at most $2^{2d}$. For fixed $d$, these lists can be computed in polynomial time.
+
+The compressor marks the following components in $\mathcal C$. All arbitrary choices are deterministic, for example according to an ordering of the input vertices.
+\begin{enumerate}
+\item For each unordered pair $\{x,y\}\subseteq S$, mark up to $2d+1$ distinct large components adjacent to both $x$ and $y$; mark all if fewer exist. Here the neighbors of $x$ and $y$ within the clique may be different vertices.
+\item For each $W\subseteq S$ with $1\le|W|\le d+2$ and each binary labeling of $W$, mark up to $d|W|+1$ small components that have no free placement relative to this labeled $W$; again mark all if fewer exist.
+\item For each unordered pair $\{x,y\}\subseteq S$ for which some component is adjacent to both, mark one such component (of either size). This preserves connectivity.
+\item Mark up to two components with no neighbor in $S$.
+\item If $G$ is connected and $S$ is nonempty, label all of $S$ by $0$. If some component $C_0$ admits a locally admissible placement having a nonempty crossing edge set and consumption at most $d$ at every $x\in S$, mark one such $C_0$ and remember one such placement. This placement can be used while all other components are labeled by $0$.
+\end{enumerate}
+The compressed graph $H$ is induced by $S$ and a subset of the marked components. Retain every marked small component entirely. In every marked large component $C$, retain, for each $x\in S$, an arbitrary set of $\min(d+1,|N_G(x)\cap C|)$ neighbors of $x$ in $C$, and then pad the union to size at least $2d+1$ if necessary. The graph $H$ keeps the original vertex identities. Empty input may be returned unchanged. A supplied modulator in the output can be $S$.
+
+There are $O_d((s+1)^2)$ marked large components, including the extra markings from steps 3--5, and each contributes $O_d(s+1)$ vertices. The number of marked small components is $O_d((s+1)^{d+2})$, each with at most $2d$ vertices. Therefore $|V(H)|=O_d((s+1)^{d+2})$, and the compressor runs in polynomial time for fixed $d$. For the kernel encoding the retained vertices can be renumbered consecutively; the lifting algorithm can recompute their original identities from the original input and the deterministic marking procedure.
+
+\section{Properties of the compressed graph}
+\begin{lemma}\label{lem:conn}
+The connectivity relation between retained vertices is identical in $H$ and $G$. Moreover, if $G$ is connected, so is $H$, and if $G$ has at least two nonempty components, then so does $H$.
+\end{lemma}
+\begin{proof}
+Every path between vertices of $S$ in $G$ can be represented as a sequence of $S$-edges and pairs of $S$-vertices sharing a neighboring component of $G-S$. Marking step 3 retains a connection for every such pair, since truncation preserves each nonempty adjacency to $S$ and retains a connected clique. Thus connectivity on $S$ is unchanged. A retained component touching $S$ connects to the same original connected component of $G$, and every retained component not touching $S$ remains separate. If at least two original connected components intersect $S$, both are represented. Otherwise marking step 4 retains enough additional components to preserve disconnectedness. If $S$ is empty, step 4 retains the unique component in the connected case and two in the disconnected case. This proves the assertions.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+Every labeling of $H$ with crossing degree at most $d$ extends to all vertices of the marked components without introducing any new crossing edge.
+\end{lemma}
+\begin{proof}
+A retained large clique contains at least $2d+1$ vertices and therefore has one common label. Assign this label to every omitted vertex of that clique. All internal edges are uncut. For $x\in S$, either $x$ has at most $d$ original neighbors in $C$, in which case all are retained, or it has more than $d$, in which case at least $d+1$ are retained and force $x$ to have the clique's label. Consequently no omitted vertex can have a crossing edge to $S$. Small cliques were retained in full.
+\end{proof}
+
+\begin{lemma}\label{lem:free}
+For every labeling of $H$ with crossing degree at most $d$, each unmarked component admits a free placement relative to the labeling of $S$.
+\end{lemma}
+\begin{proof}
+Consider an unmarked large component $C$. If no free placement exists, two oppositely labeled vertices $x,y\in S$ are adjacent to $C$. By step 1, at least $2d+1$ other large marked components are adjacent to both. Each of their retained cliques is monochromatic, so each contributes a crossing edge incident to $x$ or $y$. The edges from distinct components are distinct. This contradicts the total crossing-degree capacity $2d$ of $\{x,y\}$.
+
+Now consider an unmarked small component $C$ with no free placement. We show that $W\subseteq S$ of size at most $d+2$, with its actual labels, already certifies this. If some vertex of $C$ is adjacent to oppositely labeled vertices of $S$, choose those two as $W$. Otherwise a vertex with neighbors in $S$ has a prescribed label, and every remaining vertex has no restriction. If all prescriptions have the same label, a uniform placement is free. If both prescribed labels occur, the internal degree constraint is exactly that each side contain at most $d$ vertices. Since $|C|\le 2d$, it can be satisfied if and only if at most $d$ vertices are prescribed to each side: the unprescribed vertices can be distributed to fill the two capacities. Therefore one side has at least $d+1$ prescribed vertices, and the other at least one. Choose one neighbor in $S$ for each of these $d+2$ vertices and take their union as $W$. The restricted prescriptions still forbid a free placement. Repeated choices of a neighbor only reduce $|W|$.
+
+Since $C$ is unmarked, step 2 retained at least $d|W|+1$ other small components with no free placement relative to the same labeled $W$. Each is retained entirely in $H$. Every such component must therefore consume at least one crossing edge at $W$ in the given labeling: its internal crossing-degree constraint holds, so absence of crossing edges to $W$ would be a free placement relative to $W$. The distinct components consume distinct edges, contradicting the total crossing-degree capacity $d|W|$ of $W$. This concludes the proof.
+\end{proof}
+
+\section{Lifting and exact partition of solutions}
+\subsection{Normal lifting families}
+Given a kernel crossing edge set $F'$, decode a binary labeling of $H$ in polynomial time. Along every edge of $H$, the labels differ if and only if that edge is in $F'$. Choose a fixed representative of each connected component of $H$ to have label $0$ and propagate the labels along a spanning tree. The consistency of this labeling is guaranteed because $F'$ is a cut. It is unique with these representative choices.
+
+By Lemma~\ref{lem:conn}, each connected component of $G$ intersects at most one connected component of $H$. Any original cut edge set restricting to $F'$ therefore has a representing labeling agreeing with the chosen labeling on $H$, after possibly complementing its labels separately in each original connected component. In particular an unmarked component touching $S$ attaches to just one of these represented components. Extend the labeling to the omitted vertices of the marked large cliques using Lemma~\ref{lem:tail}.
+
+For each unmarked component compute all its locally admissible placements given the fixed labels on $S$. In a component not touching $S$, require its least vertex to have label $0$ to prevent duplication by complementation. Distinct allowed placements of a component give distinct local crossing edge sets: if it touches $S$, its labels are determined by the edge set and the label of an attached $S$ vertex, by propagation through the connected clique. If it does not touch $S$, the same holds using the chosen representative label. The choices for distinct components affect disjoint sets of edges.
+
+Initialize the residual capacity of each $x\in S$ to $d$ minus its degree in $F'$. Process the unmarked components by depth-first traversal in a fixed order. At a component, try each locally admissible placement whose consumption vector fits the remaining capacities, subtract that vector, and recurse. Every prefix has a valid completion because all remaining components have a free placement by Lemma~\ref{lem:free}. There is no dead subtree to explore. Each node has at most $2^{2d}$ children, with polynomial work per node, and depth at most $|V(G)|$. Hence the delay, including time to first output and time from last output to termination, is polynomial. At each leaf output the union of $F'$ and all newly chosen crossing edges.
+
+These are exactly the original cut edge sets restricting to $F'$. The capacity test accounts for every edge incident to the modulator, and local admissibility accounts for all other vertices. If $F'\ne\varnothing$, the output bipartition is proper because a crossing edge exists. If $F'=\varnothing$ is an actual kernel solution, $H$ and $G$ are disconnected, by Lemma~\ref{lem:conn}; the empty output is then also a valid cut edge set, represented by any separation of original connected components. Conversely every original solution restricting to $F'$ can be put into the canonical labeling as above and follows a unique enumeration branch. As every prefix extends, the normal lifting family is nonempty.
+
+\subsection{The connected case with empty restriction}
+It remains to handle original solutions whose restriction is empty when the graph is connected, since in that case the empty edge set is not a solution of $H$. If $S=\varnothing$, the original graph is a clique. The only possible nonempty cuts are in small cliques, which were retained entirely. Thus suppose $S\ne\varnothing$.
+
+An original nonempty cut whose restriction is empty has a labeling uniform on $H$, hence on $S$; take this common label to be $0$. No crossing edge can come from omitted vertices in marked cliques, by Lemma~\ref{lem:tail} and the crossing-degree bound. Therefore at least one unmarked component has a locally admissible placement with nonempty local crossing set and consumption at most $d$ at every $x\in S$. Marking step 5 necessarily found a component $C_0$ with such a placement, although the chosen $C_0$ need not be the component from this cut.
+
+The chosen placement of $C_0$, with all other retained vertices uniformly labeled $0$, defines a fixed nonempty kernel solution $F_0$. Indeed the placement was admissible in the original graph. If $C_0$ is large, any neighbor $x\in S$ opposite its label has at most $d$ original neighbors in $C_0$, so all its crossing edges have been retained. There is no loss of a crossing edge in the truncation. For small $C_0$ this is immediate.
+
+Assign every original solution with empty restriction to this one kernel solution $F_0$. The lifting algorithm for $F_0$ first enumerates its ordinary fiber, then runs the same depth-first traversal with a uniform labeling of $H$ (zero crossing edges and initial capacity $d$ at every $S$ vertex). In the second traversal discard the single leaf, if present, yielding an empty crossing edge set. Uniqueness of local placements and connectedness ensure that at most one such leaf occurs. Discarding one leaf preserves polynomial delay, even if it is the first or last leaf. All other outputs of this auxiliary traversal are exactly the nonempty original solutions whose restriction to $H$ is empty. If step 5 did not find a component, no such missing solution exists; if it did, but the auxiliary traversal has no nonempty outputs, the normal fiber of $F_0$ is still nonempty.
+
+\subsection{Conclusion}
+The compressor and the lifting procedure require polynomial computation for fixed $d$ and make the same deterministic marking choices. Normal fibers for distinct kernel solutions are disjoint by their restrictions, and the sole additional family has empty restriction in the connected case, so it is disjoint from all normal ones. Every original solution is included and every kernel solution has a nonempty normal fiber. The size bound and these lifting guarantees prove Theorem~\ref{thm:main}.
+
+\section{Discussion}
+The key feature of the marking rule is that it need not preserve the exact set of placements of every unmarked clique. Instead, it guarantees at least one capacity-free continuation for each unmarked clique under any valid reduced labeling. A local obstruction to such a continuation has a modulator witness of bounded cardinality. This yields the polynomial compression and avoids an exponential unsuccessful search during lifting.
+
+The result concerns all $d$-cut edge sets for fixed $d$. It does not follow for inclusion-minimal or inclusion-maximal $d$-cuts from this lifting argument: freely completing partial choices need not preserve extremality. Nor does the argument extend to arbitrary numbers of parts in a matching multicut. The earlier decision kernels, marking techniques, and enumeration kernel framework remain important antecedents.
+
+\begin{thebibliography}{9}
+\bibitem{prior} B. Stone. Enum Matching Cut: A Polynomial-Delay Enumeration Kernel for Cluster Deletion (December 24, 2026). \href{https://github.com/blakestone-x/math/blob/81aab2118eb4d0891b5f925a9873f64cb477250b/Graph-Theory/Gomes-Juliano-Martins-dos-Santos-Enum-Matching-Cut-Cluster-Kernel-20261224/paper.tex}{Earlier manuscript}.
+\bibitem{GJMS} G. C. M. Gomes, E. Juliano, G. Martins, and V. F. dos Santos. Matching (Multi)Cut: Algorithms, Complexity, and Enumeration. IPEC 2024, 25:1--25:15. \href{https://arxiv.org/abs/2407.02898}{arXiv:2407.02898}.
+\bibitem{KM} C. Komusiewicz and D. Majumdar. Enumeration Kernels of Polynomial Size for Cuts of Bounded Degree. SOFSEM 2026, pp. 172--186. \href{https://arxiv.org/abs/2308.01286}{arXiv:2308.01286v6}.
+\bibitem{GKKK} P. A. Golovach, C. Komusiewicz, D. Kratsch, and V. B. Le. Refined Notions of Parameterized Enumeration Kernels with Applications to Matching Cut Enumeration. STACS 2021, 37:1--37:18. \href{https://doi.org/10.4230/LIPIcs.STACS.2021.37}{doi:10.4230/LIPIcs.STACS.2021.37}.
+\bibitem{KKL} C. Komusiewicz, D. Kratsch, and V. B. Le. Matching Cut: Kernelization, Single-Exponential Time FPT, and Exact Exponential Algorithms. IPEC 2018, 19:1--19:13. \href{https://doi.org/10.4230/LIPIcs.IPEC.2018.19}{doi:10.4230/LIPIcs.IPEC.2018.19}.
+\bibitem{GS} G. C. M. Gomes and I. Sau. Finding Cuts of Bounded Degree: Complexity, FPT and Exact Algorithms, and Kernelization. IPEC 2019 / Algorithmica (2021). \href{https://arxiv.org/abs/1905.03134}{arXiv:1905.03134}.
+\end{thebibliography}
+\end{document}
