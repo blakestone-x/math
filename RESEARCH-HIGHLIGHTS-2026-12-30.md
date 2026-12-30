@@ -298,4 +298,7 @@
 | Probability | [Joint averaging and freezing fluctuations](Probability/CruzSuarez-AveragingFreezingSwitchingReinforcement-CompleteJointFluctuationScales-20261230/README.md): dual contraction thresholds and exact joint environmental/intrinsic fluctuations across slow, critical and fast phases; eventual frozen-environment offset. |
 | Convex geometry | [Sharp minimum cubically symmetric support-polynomial degree](Geometry/KP-OsculatingEllipsoids-ExactMinimumPolynomialDegree-HyperoctahedralSymmetry-20261230/README.md): exact degrees 8 in dimension three, 6 in dimension four and 4 in every higher dimension, ruling out all lower degrees at arbitrary amplitude. He’s prior dimension threshold credited. |
 
+| Probability | [Finite symmetric reinforcement networks](Probability/CruzSuarez-FiniteSymmetricReinforcementNetworks-FiniteStateCriticalSwitching-CompleteModalFluctuationLaw-20261230/README.md): joint modal fluctuation laws with finite-state critical switching, full matrix covariance and independent scale blocks. |
+| Algorithms | [Temporal reachability hardness with one feedback arc](Graph-Algorithms/EnrightMeeksSkerman-SingletonTemporalReachability-DirectedFeedbackArcVertexOne-ParaNPHard-20261230/README.md): resolves the directed feedback-number question; sharp P at zero versus NP-complete at one, even distinguishing maximum outdegree plus one from plus two. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Singleton Temporal Reachability Ordering Is NP-Complete\\at Directed Feedback Arc and Vertex Number One}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Enright, Meeks and Skerman give a polynomial algorithm for Singleton Min-Max Reachability Temporal Ordering on directed acyclic graphs and ask about bounded directed feedback vertex or edge set size. We prove NP-completeness even on weakly connected oriented graphs admitting both a one-arc feedback set and a one-vertex feedback set. The reduction is from Vertex Cover and uses only singleton time labels. In fact, distinguishing optimum \(\Delta^++1\) from optimum \(\Delta^++2\) is NP-hard in this class. This gives the sharp parameterized complexity boundary between directed feedback number zero and one.
+\end{abstract}
+
+\section{Problem and result}
+Let \(G\) be a finite digraph. Each arc is assigned a distinct time from \(\{1,\dots,|A(G)|\}\). A directed path is temporal if its arc times strictly increase. Write \(R_t(u)\) for the set of vertices reachable from \(u\) by temporal paths, including \(u\). Singleton Min-Max Reachability Temporal Ordering asks whether a time assignment \(t\) exists with \(|R_t(u)|\le K\) for every vertex \(u\). The objective version minimizes \(\max_u |R_t(u)|\).
+
+Enright, Meeks and Skerman \cite{EMS} give a polynomial-time algorithm on directed acyclic graphs (Theorem 3). In the paragraph following that theorem they explicitly leave open the complexity parameterized by directed feedback vertex or edge set size; their conclusion repeats the question for bounded directed feedback vertex sets. A directed feedback arc set is a set of arcs whose deletion leaves a DAG; a directed feedback vertex set is defined analogously.
+
+\begin{theorem}\label{thm}
+Singleton Min-Max Reachability Temporal Ordering is NP-complete even on weakly connected oriented simple graphs whose directed feedback arc number and directed feedback vertex number are both exactly one. The corresponding feedback arc and vertex may be supplied. In fact, distinguishing optimal maximum reachability \(\Delta^+(G)+1\) from \(\Delta^+(G)+2\) is NP-hard on this class, where \(\Delta^+(G)\) denotes the maximum outdegree.
+\end{theorem}
+
+An oriented simple graph has no loops, parallel arcs, or oppositely oriented pair of arcs. The theorem is about arbitrary \(K\), not a fixed reachability bound. It yields para-NP-hardness, and hence rules out even XP algorithms under either directed feedback-number parameter unless \(P=NP\). The case of directed feedback number zero is the DAG algorithm of \cite{EMS}, giving an exact zero-versus-one threshold.
+
+\section{Construction}
+Reduce from Vertex Cover. Given a simple graph on \([n]=\{1,\dots,n\}\), let its \(m\) edges be \(C_1,\dots,C_m\), each a two-element subset of \([n]\), and let \(h\) be the requested cover bound. It suffices to consider \(n\ge2\), \(m\ge1\), \(0\le h\le n\), since all excluded cases are trivial. Put
+\[
+K=2n+m+h+3.
+\]
+Introduce distinct vertices \(a,b,v\), a vertex \(c_i\) for each \(C_i\), and vertices \(w_j,z_j\) for each \(j\in[n]\). The base arcs are exactly:
+\begin{align*}
+& f=a\to b,\\
+& b\to c_i \quad(i\in[m]),\qquad b\to w_j,\ b\to z_j\quad(j\in[n]),\\
+& c_i\to v\quad(i\in[m]),\qquad c_i\to w_j\quad(j\notin C_i),\\
+& v\to w_j,\quad w_j\to z_j,\quad z_j\to a\qquad(j\in[n]).
+\end{align*}
+Pad the outdegrees by attaching new distinct private sink vertices to each listed vertex with arcs directed from that vertex to its private sinks, until the degrees are as follows:
+\[
+\begin{array}{c|cccccc}
+u&a&b&c_i&v&w_j&z_j\\ \hline
+d^+(u)&K-1&K-2&K-2&K-1-h&K-1&K-1
+\end{array}
+\]
+All padding targets exceed or equal the original outdegrees: those of \(a,w_j,z_j\) are one, that of \(b\) is \(m+2n\), that of \(c_i\) is \(n-1\), and that of \(v\) is \(n\). Thus construction size is polynomial, and the maximum outdegree is \(K-1\).
+
+The graph is weakly connected and oriented simple. Deleting \(f\) leaves a DAG \(D\) whose non-sink vertices have a topological order in the successive layers
+\[
+b,\quad \{c_i\},\quad v,\quad \{w_j\},\quad \{z_j\},\quad a;
+\]
+private sinks can be placed last. But \(a\to b\to z_j\to a\) is a directed cycle. Thus both directed feedback numbers equal one, with the witnesses \(f\) and \(a\).
+
+Every vertex reaches itself and every direct out-neighbor for every time assignment. We call \(K-1-d^+(u)\) the slack of \(u\): the number of additional vertices that may be reached in a feasible assignment. A vertex with slack zero is saturated. In our graph \(a,w_j,z_j\) are saturated, \(b,c_i\) have slack one, and \(v\) has slack \(h\).
+
+\section{Necessity}
+Suppose a feasible assignment exists. Call an arc pre if its time is before the time of \(f\), and post if its time is after the time of \(f\).
+
+First, all outgoing arcs of \(b\) are pre. If \(b\to y\) were post, then \(a\) would reach \(y\) through \(f\) and that arc. No such \(y\) is \(a\) itself or its direct out-neighbor: \(a\)'s only non-private out-neighbor is \(b\), and private sinks are distinct. This contradicts saturation of \(a\).
+
+Second, every \(z_j\to a\) is post. Otherwise \(z_j\) reaches \(b\) via \(a\), contradicting saturation of \(z_j\). Consequently every \(w_j\to z_j\) is post as well: if it were pre, \(w_j\) would reach \(a\) through the post arc \(z_j\to a\), contradicting saturation of \(w_j\).
+
+Third, \(b\) inevitably reaches \(a\), by a pre arc \(b\to z_j\) followed by the post arc \(z_j\to a\). This uses its entire one-unit slack. If \(c_i\to v\) were post, \(b\) would also reach \(v\) via the pre arc \(b\to c_i\). Vertex \(v\) is distinct from \(a\) and not a direct out-neighbor of \(b\). This would exceed its slack. Hence every \(c_i\to v\) is pre.
+
+Define
+\[
+S=\{j\in[n]: v\to w_j\text{ is pre}\}.
+\]
+For each \(j\in S\), the pre arc \(v\to w_j\) followed by the post arc \(w_j\to z_j\) makes \(z_j\) reachable from \(v\). These are distinct extra vertices beyond its closed out-neighborhood, so \(|S|\le h\).
+
+Finally, if neither of the two elements \(p,q\) of \(C_i\) belongs to \(S\), both arcs \(v\to w_p\) and \(v\to w_q\) are post. Then \(c_i\) reaches both \(w_p,w_q\) via the pre arc \(c_i\to v\). These are distinct extra vertices, since its direct arcs to \(w_j\) were included only for \(j\notin C_i\). This violates the one-unit slack of \(c_i\). Thus \(S\) meets all edges \(C_i\), and is a vertex cover of size at most \(h\).
+
+\section{Sufficiency}
+Let \(S\subseteq[n]\) be a vertex cover with \(|S|\le h\). Assign the following arcs to the pre gap:
+\begin{itemize}
+\item all outgoing arcs of \(b\);
+\item every \(c_i\to v\);
+\item \(v\to w_j\) for \(j\in S\);
+\item every private padding arc.
+\end{itemize}
+All remaining DAG arcs are post: \(c_i\to w_j\) for \(j\notin C_i\), \(v\to w_j\) for \(j\notin S\), and every \(w_j\to z_j\), \(z_j\to a\).
+
+Order each gap by decreasing topological order of the tail in \(D=G-f\), breaking ties arbitrarily. Give all pre arcs earlier times than \(f\), and all post arcs later times. Within a gap, no directed two-arc path is temporally increasing: on consecutive arcs \(u\to u'\to u''\) the second tail \(u'\) occurs later in topological order, so its outgoing arc occurs earlier in the chosen time order. A temporal path avoiding \(f\) has at most two arcs, and if two, one pre followed by one post. No incoming arc of \(a\) is pre, and no outgoing arc of \(b\) is post. Thus \(f\) itself cannot be extended on either side in a temporal path.
+
+We enumerate the possible two-arc paths:
+\begin{itemize}
+\item From \(b\), the first arc can go to \(c_i,w_j,z_j\), or a private sink. The sink cannot continue. The subsequent post arc from \(c_i\) can go only to a \(w_j\), and from \(w_j\) it goes to \(z_j\), all already out-neighbors of \(b\). From \(z_j\) it goes to \(a\), its only extra vertex. This fits its slack one.
+\item From \(c_i\), the only pre arc that can continue is \(c_i\to v\). A subsequent post arc from \(v\) reaches a \(w_j\) with \(j\notin S\). Such a vertex is an extra only if \(j\in C_i\). There is at most one because \(S\) is a vertex cover.
+\item From \(v\), a pre variable arc \(v\to w_j\), \(j\in S\), can be followed by \(w_j\to z_j\), giving the only possible extras. There are at most \(|S|\le h\).
+\item From \(a,w_j,z_j\), all pre outgoing arcs are padding arcs to sinks. None can continue. A private sink has no outgoing arc.
+\end{itemize}
+All vertices reach at most their closed out-neighborhood plus their permitted slack, giving maximum reachability at most \(K\). This proves equivalence to the Vertex Cover instance.
+
+For the stated additive-gap strengthening, use precisely the sufficient order with \(S=\varnothing\), whether or not there is a cover of size \(h\). The computation still gives at most \(K\) reachable vertices at every vertex except possibly \(c_i\), where there can now be two extra vertices instead of one. Thus all instances of the constructed graph admit maximum reachability at most \(K+1\). Conversely the universal lower bound is \(K=\Delta^+(G)+1\). Combining this with the reduction equivalence, the optimum is exactly \(K\) in yes-instances and exactly \(K+1\) in no-instances.
+
+\section{Complexity}
+Membership in \(\mathrm{NP}\) follows by guessing an arc permutation and scanning its arcs in time order for each source, marking an arc's head whenever its tail is marked. This computes increasing-walk reachability; deleting a repeated-vertex segment gives a temporal path with the same endpoints, so it also computes the required path reachability. All size bounds can therefore be verified in polynomial time.
+
+Vertex Cover is NP-complete, proving Theorem~\ref{thm}. The zero-feedback-number case is the prior DAG theorem of Enright, Meeks and Skerman: reverse topological-tail ordering eliminates all temporal paths of length two, leaving optimum \(\Delta^++1\). The hardness boundary at one is consequently sharp, including instances with a supplied single feedback arc and vertex. In the hard construction, the DAG after deletion has at most six arcs on any directed path. No fixed-\(K\) or bounded-degree hardness is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{EMS} J. Enright, K. Meeks and F. Skerman, Assigning times to minimise reachability in temporal graphs, \emph{Journal of Computer and System Sciences} 115 (2021), 169--186. \href{https://doi.org/10.1016/j.jcss.2020.08.001}{doi:10.1016/j.jcss.2020.08.001}. Author final version \href{https://arxiv.org/abs/1802.05905v4}{arXiv:1802.05905v4}, Theorem 3, Section 2.3.1 and concluding Section 4.
+\end{thebibliography}
+\end{document}
+
