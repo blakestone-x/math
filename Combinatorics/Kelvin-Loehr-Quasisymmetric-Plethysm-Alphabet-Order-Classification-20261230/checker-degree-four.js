@@ -1,0 +1,5 @@
+function perms(a){return a.length?a.flatMap((x,i)=>perms(a.filter((_,j)=>i!==j)).map(y=>[x,...y])):[[]]}
+function coeff(order,comp,counts){let ans=0;function rec(i,last,left,prod){if(i===comp.length){if(left.every(x=>x===0))ans+=prod;return}
+for(let j=Math.max(0,last);j<order.length;j++){let a=order[j],ix=Math.abs(a)-1;if(j===last&&a>0||left[ix]<comp[i])continue;let l=left.slice();l[ix]-=comp[i];rec(i+1,j,l,prod*Math.sign(a));}}rec(0,-1,counts,1);return ans}
+let result=perms([1,-1,2,-2]).map(o=>({o,T:[coeff(o,[1,2],[1,2]),coeff(o,[1,1,2],[2,2]),coeff(o,[1,1,2],[1,3])],rev:coeff(o,[1,2],[2,1])}));console.log(JSON.stringify(result));
+let tri=[];for(let p of perms([1,2,3]))for(let s of [1,-1])for(let d=1;d<=3;d++){let o=p.map(x=>s*x).concat(p.map(x=>-s*x));let a=[1,1,1];a[d-1]=2;let c=coeff(o,[1,1,2],a);if((Math.abs(c)%2)!==Number(p[1]!==d))throw Error("mismatch");tri.push({p,s,d,c});}console.log(JSON.stringify({pairs:result.length,triples:tri.length}));

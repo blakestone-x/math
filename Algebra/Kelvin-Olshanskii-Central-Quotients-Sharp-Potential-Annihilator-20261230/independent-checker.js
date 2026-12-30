@@ -1,0 +1,5 @@
+function calc(n,kind){let d=kind==="quotient"?2:3,N=2**(d*n),M=(1n<<BigInt(N))-1n;let basis=[], piv=new Map(),products=0;function add(v){while(v){let k=v.toString(2).length-1;let b=piv.get(k);if(b!==undefined){v^=b;continue}piv.set(k,v);basis.push(v);return} }function unpack(v){return Array.from({length:d},(_,i)=>(v>>BigInt(i*N))&M)}function pack(v){return v.reduce((a,x,i)=>a|(x<<BigInt(i*N)),0n)}
+for(let j=0;j<n;j++){let v=new Array(d).fill(0n);for(let x=0;x<N;x++)for(let i=0;i<d;i++)if((x>>(d*j+i))&1)v[i]|=1n<<BigInt(x);add(pack(v))}
+for(let i=0;i<basis.length;i++){for(let j=0;j<=i;j++){let x=unpack(basis[i]),y=unpack(basis[j]);let v=[x[0]&y[0],x[1]&y[1]],w=[...v];if(d===3){v.push(kind==="twist"?x[0]&y[1]:0n);w.push(kind==="twist"?y[0]&x[1]:0n)}add(pack(v));products++;if(j!==i){add(pack(w));products++}}}
+let D=2**n-1,expected=kind==="twist"?D*D+n:kind==="split"?D+n:D;if(basis.length!==expected)throw Error("dim");return {n,kind,dimension:basis.length,tuples:N,products}}
+let results=[];for(let n=1;n<=3;n++)for(let kind of ["twist","quotient","split"])results.push(calc(n,kind));text(results);

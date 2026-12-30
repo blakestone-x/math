@@ -417,3 +417,23 @@ These seven releases include editable proofs, PDFs, scoped independent review an
 199. [Kendall renewal degenerate Blackwell threshold](Probability/Kelvin-Cadena-Kendall-Renewal-Sharp-Degenerate-Blackwell-Threshold-20261230/README.md). Resolves source Section 7 relative threshold with atoms, singular laws, tiny windows and h→0; source absolute error, prior derivative and finite-moment case credited.
 
 Eight source packets plus one same-source companion include complete editable proofs, PDFs, independently audited scope and bounded current priority screens; external review and first priority remain provisional.
+
+200. [Northcott Kummer complements under sparse ramification](Number-Theory/Kelvin-Kala-Northcott-Kummer-Complements-Quartic-Two-Primary-20261230/README.md). General radical-complement theorem and quartic two-primary application; existing cubic construction prior, not full quartic question.
+
+201. [Sharp cubic inverse moduli for finite logistic mixtures](Statistics/Kelvin-Shi-Logistic-Mixture-Sharp-Cubic-Inverse-20261230/README.md). Optimal pointed exponent 1/3 at isolated adjacent-shape singularities; local minimax lower and pointed upper rates, no uniform two-point theorem.
+
+202. [Strict modality and log-concavity defects for graph coronas](Graph-Theory/Kelvin-PhamVu-Corona-Strict-Modality-Logconcavity-Defects-20261230/README.md). Arbitrarily many strict modes except universal-unimodal class, and arbitrarily many log-concavity deficits for every H; prior K1 strict modes/minima credited.
+
+203. [Polynomial-time decoder from random graph principal moments](Graph-Theory/Kelvin-Lu-Principal-Moment-Random-Graph-Polynomial-Decoder-20261230/README.md). Resolves source algorithmic question for the specific existing bounded-diameter caterpillar count profile with high probability, not worst-case or a smaller profile.
+
+204. [Commutativity preservers over finite fields of arbitrary size](Linear-Algebra/Kelvin-DolinarGutermanKuzmaOblak-Finite-Field-Commutativity-Preservers-20261230/README.md). Removes original 2014 field-size restriction for the rank-one and diagonalizable structure-theorem scope.
+
+205. [Central quotients and annihilator potential](Algebra/Kelvin-Olshanskii-Central-Quotients-Sharp-Potential-Annihilator-20261230/README.md). Positive Q4 for finite groups/associative/Lie rings, negative general nonassociative ring Q4/Q5 and sharp square bound; no full other-scope Q5 claim.
+
+206. [Countable resolvable group without expansive sequences](Topology/Kelvin-Protasov-Kourovka-21-107-Countable-Expansive-Counterexample-20261230/README.md). ZFC counterexample to Kourovka 21.107, filter block criterion, no integer-specific result.
+
+207. [Sharp local Hausdorff stability for even-denominator Barker–Larman](Convex-Geometry/Kelvin-Haddad-Even-Denominator-Local-Hausdorff-Stability-20261230/README.md). Exact local square-root exponent at fixed parameter for symmetric convex bodies of revolution, including nonsmooth; source linear injectivity prior, no global/odd claim.
+
+208. [Complete alphabet-order classification for quasisymmetric plethysm](Combinatorics/Kelvin-Loehr-Quasisymmetric-Plethysm-Alphabet-Order-Classification-20261230/README.md). Exact formal, scalar and colored order classifications; exceptional z=1 over all fields with sharp degree-four test for the infinite alphabet.
+
+Nine packets include editable proofs, PDFs, scoped independent verification and bounded recent/older literature checks. No external adjudication or certified first priority.

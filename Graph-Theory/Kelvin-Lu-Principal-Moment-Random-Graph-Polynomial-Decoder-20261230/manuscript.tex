@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\homc}{\operatorname{hom}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Polynomial-time reconstruction of a random graph\\
+from its bounded-diameter caterpillar counts}
+\author{Stone Mathematical Research --- Kelvin lane\\Independently audited research manuscript}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Lu proved that homomorphism counts from a fixed family of small caterpillars identify almost every graph, and left polynomial-time decoding of this profile as an algorithmic question. We give a deterministic polynomial-time decoder for the same family, with success probability tending to one on $G(n,1/2)$. The main step is a rational linear system for the diagonal algebra on each degree eigenspace, using the Boolean quadratic features of its adjacency patterns to already recovered vertices. A robust rank estimate and a sequence of overlapping degree tails make these systems determine every coordinate axis with high probability. The decoder also works with polynomially many adaptive principal-moment queries of length at most $2n-1$. On promised exact graph profiles, a successful decoder always reconstructs the graph up to isomorphism.
+\end{abstract}
+
+\section{Statement and antecedents}
+Let $G$ be a finite simple undirected graph with adjacency matrix $A$, degree diagonal $D$, and all-ones vector $e$. For a word $w$ in $A,D$, write $w^*$ for its reversal and $\mu_G(w)=e^{\mathsf T}w(A,D)e$ for the principal moment. The empty moment is $n=|V(G)|$. The caterpillar with $k$ spine edges and $a_i$ leaves at its $i$th spine vertex has homomorphism count
+\[
+ \mu_G(D^{a_0}AD^{a_1}\cdots AD^{a_k}).
+\]
+This correspondence is prior \cite{LL,Lu}. A word of length $l$ containing $k$ letters $A$ gives a caterpillar with $l+1$ vertices and diameter at most $k+2$.
+
+Set
+\[
+ m_n=\left\lceil12\sqrt{n\log n}+6\right\rceil,\qquad
+ \mathcal F_n=\{T:T\text{ is a caterpillar},\
+ \operatorname{diam}(T)\leq7,\ |V(T)|\leq m_n\},
+\]
+where the trees are unlabelled and $K_1$ is included. Lu \cite[Corollary C.2]{Lu} proved that this fixed family, with polynomially many isomorphism types, identifies $G(n,1/2)$ with probability $1-o(1)$. His discussion following Proposition A.7 explicitly leaves the polynomial-time decoder from the count profile open. Here neither the family nor the identification result is claimed new.
+
+\begin{theorem}\label{th:main}
+Given exact integer values $(\homc(T,G):T\in\mathcal F_n)$ for an unknown $n$-vertex simple graph, there is a deterministic algorithm of polynomial bit complexity in $n$ that either returns failure or returns a graph isomorphic to $G$. If $G\sim G(n,1/2)$, it returns such a graph with probability $1-o(1)$.
+
+The algorithm has an alternative implementation given an exact adaptive oracle for $\mu_G(w)$. It uses $O(n^2)$ queries, each of length at most $2n-1$, with the same guarantee. Both assertions concern supplied counts, not the computational cost of obtaining counts from the hidden graph.
+\end{theorem}
+
+\section{Abstract rational representation}
+We use Lu's rational reconstruction \cite[Theorem A.8, Theorem B.1 and Corollary C.2]{Lu}. Suppose $B$ has columns $w_i(A,D)e$ forming a basis, including $e$ as first column. The Gram and insertion matrices are
+\[
+ \Gamma_{ij}=\mu_G(w_i^*w_j),\qquad
+ (H_X)_{ij}=\mu_G(w_i^*Xw_j),\quad X=A,D.
+\]
+Thus the coordinate space $\Q^n$ with inner product $\langle u,v\rangle=u^{\mathsf T}\Gamma v$, together with $\Gamma^{-1}H_A,\Gamma^{-1}H_D$ and the first basis vector, is isometric to the true pointed representation under $v\mapsto Bv$. Henceforth we use $A,D,e$ also for these abstract operators and vector.
+
+For the fixed profile, take $L=\lfloor m_n/6\rfloor$ and use all words
+\[
+ D^i,\quad D^iAD^j,\quad D^iAD^jAD^h,\qquad
+ 0\leq i,j,h<L.
+\]
+Their lengths are at most $3L-1$ and they contain at most two $A$'s. Thus Gram and insertion moments have length at most $6L-1$ and contain at most five $A$'s; their counts belong to $\mathcal F_n$. There are polynomially many candidates. Exact rational rank tests either find $n$ independent words including the empty word, or return failure. Isomorphic caterpillars may be identified by ordinary canonical encoding of trees. By Lu's Theorem B.1 and the argument in Corollary C.2, with probability $1-o(1)$ the above words with exponents below the number $q$ of distinct degrees span the whole space. Hoeffding's inequality gives $q\leq2\sqrt{n\log n}+1$ with probability $1-o(1)$; on this event $q\leq L$.
+
+In oracle mode, start with the empty word and examine children obtained by prepending $A$ or $D$, in breadth-first order, only from accepted independent words. A discarded word is in the span of the earlier accepted words, so its children need not be explored separately. The filtration by words of length at most $j$ increases strictly until it stabilizes, since a stabilized span is invariant under both operators. Full rank therefore implies an independent basis of words of length at most $n-1$. Test only candidates up to that length; if full rank has not been found, return failure. There are at most $2n+1$ tested words, and their Gram and insertion queries have length at most $2n-1$. This gives $O(n^2)$ moment queries. The same full-span event guarantees success in the first step in both modes.
+
+\section{Exact diagonal-algebra recovery}
+For each integer degree $d\in\{0,\ldots,n-1\}$, let $V_d=\ker(D-dI)$ and let $P_d$ be its orthogonal projector in the given rational inner product. In the hidden true coordinates $V_d$ corresponds exactly to its degree class $C$. If $\dim V_d=1$, then $P_de$ is the true positive coordinate unit vector on this class. We recover all such singleton classes initially.
+
+Suppose a set of full degree classes has been recovered, and denote their individual unit vectors by $e_s$. For an unrecovered class $C$ of size $m>0$ form
+\[
+ v_s=P_d A e_s.
+\]
+In the unknown true coordinate basis of $V_d$, these are Boolean vectors. Solve the rational linear system in a self-adjoint endomorphism $Q$ of $V_d$ and a vector $x\in V_d$:
+\begin{equation}\label{eq:quad}
+ \langle v_s,Qv_s\rangle=\langle v_s,x\rangle
+ \qquad\text{for every recovered vertex }s.
+\end{equation}
+Self-adjointness is itself a system of rational linear equations in the abstract Gram coordinates.
+
+\begin{lemma}\label{lem:axis}
+On promised graph data the solution space of \eqref{eq:quad} has dimension at least $m$. If its dimension is $m$, the individual positive vertex unit vectors of $C$ can be recovered deterministically in polynomial bit complexity. A sufficient condition for that dimension is full column rank over $\F_2$ of the matrix with rows
+\[
+ (v_{s,i}:1\leq i\leq m;\ v_{s,i}v_{s,j}:1\leq i<j\leq m)
+\]
+in the true Boolean coordinates.
+\end{lemma}
+\begin{proof}
+In the true coordinates every pair $(\operatorname{diag}(x),x)$ solves \eqref{eq:quad}. This is an $m$-dimensional rational subspace. If the total dimension is $m$, it equals that subspace. The stated feature rank is sufficient: a nonzero full minor over $\F_2$ is an odd integer, so the same feature matrix has full column rank over $\Q$. The equations in true coordinates have coefficients $Q_{ii}-x_i$ and $2Q_{ij}$ on these monomials, forcing $Q=\operatorname{diag}(x)$.
+
+The projection of the exact solution space onto the $Q$ variables is then the entire diagonal algebra in the hidden coordinates. Compute a rational basis of it and split $V_d$ into simultaneous eigenspaces of its members, successively taking intersections of kernels. The eigenvalues are rational because each operator is conjugate by the rational basis matrix to a rational diagonal matrix. They are computable by rational polynomial factorization \cite{LLL}. The simultaneous eigenspaces are the individual coordinate lines: any two distinct coordinates are separated by some diagonal operator. Orthogonally projecting $e$ onto each line yields the true positive unit vector, with no sign or scaling choice.
+
+All operations are exact rational linear algebra and rational polynomial factorization; the bit bounds are supplied below.
+\end{proof}
+
+The decoder repeatedly tests dimension $m$ on each unrecovered class using all recovered vertices. It recovers that class upon success. If a full pass yields no new class, return failure. If all classes are recovered, return the adjacency entries $\langle e_u,Ae_v\rangle$ in any fixed deterministic order of the recovered vectors. Under the exact-graph promise every recovered vector is the true unit vector by induction, so success is correct even for an atypical graph. It also forces uniqueness among all graphs with the same promised input; no guarantee is made on malformed count tables.
+
+For bit complexity, true $B$ has integral entries bounded by $n^{O(n)}$, since its words have length $O(n)$. The determinant and the entries of $B^{-1}$ have polynomial bit lengths by Hadamard bounds. Every recovered vector is a column of $B^{-1}$, so its bit-length bound is uniform in the number of iterations. The Gram and insertion entries likewise have polynomial bit lengths. All linear systems have polynomial dimensions and rational coefficient bit lengths. Characteristic polynomials and their rational roots have polynomial size. To avoid accumulating coordinate-change sizes, keep equations of simultaneous eigenspaces as kernels in the initial coordinates and recompute their intersections by exact elimination. Rational bases and projections then have polynomial size by determinant bounds. There are at most $n$ successful classes and polynomially many tests. This establishes the claimed bit complexity.
+
+\section{A robust Boolean quadratic rank bound}
+Write $D_m=m(m+1)/2$ and $\delta=0.005$.
+\begin{lemma}\label{lem:robust}
+Let $N\geq1.2D_m$ and let $N$ independent uniform vectors of $\F_2^m$ give the rows of a degree-one and squarefree degree-two feature matrix. The probability that it fails to have full column rank after some deletion of at most $\lfloor\delta N\rfloor$ rows is at most
+\[
+ 2^{-N/10}+16\cdot 2^{33m-N/3}.
+\]
+In particular this probability is $\exp(-\Omega(N))$ when $N/m\to\infty$.
+\end{lemma}
+\begin{proof}
+A rank failure means that a nonzero multilinear polynomial $f$ of degree at most two, with zero constant coefficient, vanishes on all but at most $\delta N$ sampled inputs. Such a polynomial has support at least $1/4$: take a variable in a maximal-degree term, differentiate in that variable, and use induction on degree, since at any nonzero derivative assignment exactly one of its two values is nonzero.
+
+Its polarization $B_f(x,h)=f(x+h)+f(x)+f(h)$ is an alternating bilinear form. If it has rank $r$, differencing gives
+\[
+ |\E_x(-1)^{f(x)}|^2
+ =\E_h(-1)^{f(h)}\E_x(-1)^{B_f(x,h)}
+ \leq 2^{-r}.
+\]
+The inner expectation vanishes outside the radical and equals one inside. For $r\geq16$ the probability of a zero is at most $(1+2^{-8})/2<0.502$. For $r<16$, factor the polar matrix through its rank-$r$ image; there are at most $2^{2mr}$ choices of the factor matrices. Summing over $r<16$ and adding the $m$ linear coefficients bounds the number of such polynomials by $16\cdot2^{31m}\leq16\cdot2^{33m}$.
+
+For a fixed polynomial with zero probability $p$, a union bound over deleted positions gives probability at most
+\[
+ 2^{NH_2(\delta)}p^{(1-\delta)N},
+\]
+where $H_2$ is binary entropy. Since $H_2(0.005)<0.046$, the union bound over high-rank forms has exponent
+\[
+ D_m+N(0.046+0.995\log_2(0.502))<-N/10.
+\]
+For low-rank nonzero forms use $p\leq3/4$ and
+$0.046+0.995\log_2(3/4)<-1/3$. This gives the asserted bound, simultaneously for all deletions.
+\end{proof}
+
+\section{Degree-class and tail counts}
+For the rest of the proof $G\sim G(n,1/2)$. Put $\mu=(n-1)/2$ and $u(d)=2|d-\mu|/\sqrt n$. Define a descending sequence by
+\[
+ u_j^2=\max(0,0.98\log n-j/20),\qquad j=0,\ldots,J,
+\]
+where $J$ is the first index with $u_J=0$. Put
+\[
+ M_j=n e^{-u_j^2},\quad k_j=\lceil0.82\sqrt{M_j}\rceil,\quad
+ N_j=\lfloor0.43 M_j\rfloor.
+\]
+Uniformly in $j$, $M_j\geq n^{0.02}$; $N_j\gg k_j\log n$ (indeed their ratio tends to infinity), and $N_j\geq1.2D_{k_j}$ for sufficiently large $n$, since $0.43>1.2(0.82)^2/2$.
+
+\begin{lemma}\label{lem:tails}
+With probability $1-o(1)$, simultaneously for all $j$:
+\begin{enumerate}
+\item Every degree class $d$ with $u(d)\geq u_j$ has size at most $k_j$.
+\item At least $0.49M_j$ vertices have
+\[
+ |d(v)-\mu|\geq u_j\sqrt n/2+2n^{0.3}.
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion let $l=\lceil(\log n)^2\rceil$. On any fixed $l$ vertices, condition on all edges internal to that set. Their exterior degree contributions are independent $\operatorname{Bin}(n-l,1/2)$ variables. The required deviation from the exterior mean for a fixed degree $d$ in the specified tail is at least $\max(0,u_j\sqrt n/2-l/2)$. Uniform Stirling estimates for these binomial point masses and monotonicity further out in the tails give the conditional upper bound
+\[
+ p_j=0.805 n^{-1/2}e^{-u_j^2/2}
+\]
+for large $n$. Indeed the ordinary central prefactor is $\sqrt{2/\pi}<0.805$, the standardized shift $O(l/\sqrt n)$ times $1+u_j$ tends uniformly to zero, and the relative error of the normal point-mass approximation on deviations $O(\sqrt{n\log n})$ tends to zero. This last statement follows by expanding the binomial log mass by Stirling's formula: the fourth-order entropy error is $O((\log n)^2/n)$ and the prefactor error is $o(1)$. If $Y_d$ is the degree-class size, then $\E\binom{Y_d}{l}\leq\binom nl p_j^l$. Hence
+\[
+ \Prb(Y_d\geq k_j)
+ \leq (np_j/(k_j-l))^l\leq0.995^l
+\]
+eventually, uniformly, since $k_j\gg l$ and $0.805/0.82<0.995$. Union over all $n$ possible degrees and $O(\log n)$ stages proves the first claim.
+
+For the second assertion let $\pi_j$ be the single-vertex probability of the displayed more distant tail. The standardized shift of its boundary is $O(n^{-0.2})$, including integer rounding and replacement of $n$ by $n-1$. Uniform Stirling approximation for standardized deviations up to $\sqrt{4\log n}$, summation of the point masses by comparison with the Gaussian tail integral, and Hoeffding's bound $O(n^{-2})$ beyond that range give
+\[
+ \pi_j=(1+o(1))\Prb(|Z|\geq u_j)
+ \quad (Z\sim N(0,1))
+\]
+uniformly. For clarity, the error of the tail integral approximation relative to the integral is at most a constant times $(1+u_j)/\sqrt n$, by the relation of the boundary density to the Gaussian tail (Mills bounds). The shift also gives relative error $O((1+u_j)n^{-0.2})=o(1)$, and the smallest Gaussian tail here is $n^{-0.49+o(1)}$, so the discarded far tail is negligible.
+
+For all $u\geq0$,
+\[
+ \Prb(|Z|\geq u)\geq\tfrac12 e^{-u^2}.
+\]
+Indeed the difference has derivative
+$e^{-u^2/2}[-\sqrt{2/\pi}+u e^{-u^2/2}]<0$, and tends to zero at infinity. In particular $\pi_j\geq (0.5-o(1)) M_j/n$.
+
+For the count $Z_j$ of vertices in this tail, condition on the common edge of any two distinct vertices. Their remaining degree sums are independent, so the covariance is one quarter the square of the difference of the two conditional tail probabilities. This difference is bounded by the sum of at most two boundary $\operatorname{Bin}(n-2,1/2)$ point masses; the same approximation and Mills bounds bound their ratio to $\pi_j$ by $O((1+u_j)/\sqrt n)$. Thus
+\[
+ \frac{\operatorname{Var} Z_j}{(n\pi_j)^2}
+ \leq \frac{1}{n\pi_j}+O(\log n/n)
+ \leq n^{-0.51+o(1)}+O(\log n/n).
+\]
+Chebyshev's inequality with a fixed one-percent relative loss and union over $O(\log n)$ stages give $Z_j\geq0.49M_j$ eventually with probability $1-o(1)$.
+\end{proof}
+
+\section{Progressive recovery from conditionally independent cuts}
+We show all necessary rank tests succeed on one event of probability $1-o(1)$. The proof selects graph vertices only for probability estimates: the actual decoder uses its already recovered unit vectors without knowing these selections or their labels.
+
+\subsection{Initial tail}
+Use Lu's Lemma B.6 \cite{Lu}, which implies that with probability $1-o(1)$ the top $r=\lfloor n^{0.14}\rfloor$ vertices by degree are singleton degree classes, and that deleting any set $C$ of at most $\lfloor n^{0.02}\rfloor$ vertices disjoint from this set preserves these top $r$ vertices. Let $S$ denote that set, already recovered by singleton projections. Since $k_0=O(n^{0.01})$, the deletion bound is applicable.
+
+For each fixed nonempty $C$ with $|C|\leq k_0$, condition only on $G[V\setminus C]$ and let $S_C$ be the top $r$ vertices of that induced graph, breaking ties by fixed vertex labels. The adjacency cut from $S_C$ to $C$ has independent fair bits conditional on the exposed graph because no cut edge was exposed. Since $r\gg D_{k_0}$ and $r\gg k_0\log n$, Lemma~\ref{lem:robust} and a union bound over at most $(k_0+1)n^{k_0}$ sets give full quadratic feature rank for all such cuts with probability $1-o(1)$. On the simultaneous good events, each actual degree class with $u(d)\geq u_0$ has size at most $k_0$. If it meets $S$ it is already a singleton; otherwise $S_C=S$ by Lu's lemma, and Lemma~\ref{lem:axis} recovers the class. Thus every vertex in the initial tail can be recovered.
+
+\subsection{The next tail}
+Fix $j\geq1$. For each fixed set $C$ of size $1\leq c\leq k_j$, call a vertex outside $C$ bad if its number of neighbors in $C$ differs from $c/2$ by more than $n^{0.3}$. For fixed $C$ these counts are independent $\operatorname{Bin}(c,1/2)$ random variables. If $c\leq2n^{0.3}$ no vertex is bad; otherwise the probability is at most $2\exp(-2n^{0.6}/k_j)$ by Hoeffding. A union bound at the threshold $a_j=\lfloor\delta N_j\rfloor+1$ gives probability at most
+\[
+ \binom{n}{a_j}\left(2e^{-2n^{0.6}/k_j}\right)^{a_j}
+\]
+of too many bad vertices for that fixed $C$. Since $k_j\leq0.83\sqrt n$ eventually, $n^{0.6}/k_j\gg\log n$. The negative exponent $\Omega(N_j n^{0.6}/k_j)$ dominates the union cost $O(k_j\log n)$ over at most $(k_j+1)n^{k_j}$ sets. Union over all stages shows that, with probability $1-o(1)$, every such $C$ has at most $\lfloor\delta N_j\rfloor$ bad exterior vertices.
+
+Separately condition only on $G[V\setminus C]$ for each fixed $C$, and put $\mu_C=(n-c-1)/2$. Define
+\[
+ R_C=\{v\notin C: |d_{G[V\setminus C]}(v)-\mu_C|
+       \geq u_{j-1}\sqrt n/2+n^{0.3}\}.
+\]
+If $|R_C|\geq N_j$, let $T_C$ be its first $N_j$ vertices in fixed label order, and require the cut from $T_C$ to $C$ to have full quadratic feature rank even after deletion of any $\lfloor\delta N_j\rfloor$ rows. Otherwise impose no rank assertion. Conditional on the exposed graph the choice is deterministic and all cut entries remain independent fair bits. Lemma~\ref{lem:robust} gives failure probability $\exp(-\Omega(N_j))$ since $N_j\geq1.2D_{k_j}$ and $N_j/k_j\to\infty$. The union cost over sets $C$ is dominated since $N_j\gg k_j\log n$. Union over stages gives simultaneous robust rank with probability $1-o(1)$.
+
+On these events and Lemma~\ref{lem:tails}, each $R_C$ actually has enough vertices: a vertex in the more distant previous tail counted in Lemma~\ref{lem:tails}, not in $C$ and not bad, belongs to $R_C$. This follows because the difference of full and exterior centered degrees is exactly its cut degree minus $c/2$. Hence
+\[
+ |R_C|\geq0.49M_{j-1}-k_j-\delta N_j
+ \geq\bigl(0.49e^{-1/20}-0.005(0.43)-o(1)\bigr)M_j
+ >0.43M_j\geq N_j.
+\]
+Here $M_{j-1}/M_j\geq e^{-1/20}$ also at the final shortened step. Every nonbad vertex in $T_C$ has full degree deviation at least $u_{j-1}\sqrt n/2$, and is therefore already recovered if the previous tail has been recovered. Deleting the at most $\lfloor\delta N_j\rfloor$ bad vertices leaves a full-rank quadratic feature matrix. Their rows are among all the recovered vertices' rows.
+
+Any actual degree class in the next tail has size at most $k_j$ by Lemma~\ref{lem:tails}. If not yet recovered, the preceding argument applied to that class and Lemma~\ref{lem:axis} show it can be recovered. This argument uses simultaneous events over all fixed sets before selecting the actual degree class; it does not condition on the adaptive class selection. Induction from the initial tail to $u_J=0$ proves that all classes pass dimension tests when sufficiently many earlier classes have been recovered. Additional recovered vertices cannot increase the solution dimension, which is always at least the class dimension. Thus the deterministic greedy decoder succeeds. Intersecting with the initial rational spanning event proves Theorem~\ref{th:main}. 
+
+\section{Limits and computational diagnostics}
+The new step is the constructive rational diagonal-algebra extraction and robust quadratic-feature bootstrap. Lu's identification theorem, extreme degree seed lemma, exact moment representation and initial spanning family are used as antecedents. The decoder is not asserted to reconstruct every graph, nor to compute the supplied homomorphism counts, to reduce the diameter bound, or to work at other edge probabilities without further analysis.
+
+Supplementary exact diagnostics check the local algebra and Boolean rank estimates: 320 hidden unimodular-coordinate fixtures of dimensions 1--8 (160 full feature rank and 160 deficient), 6,886 rows, 42,068 diagonal-solution equations and 8,160 inverse-matrix-entry checks; exhaustive Boolean polynomials without constant of degree at most two in 1--5 variables give 33,861 polynomials and polar-rank and bias/support comparisons, with 1,065,446 truth values. These are exact integer computations, not end-to-end random-graph reconstruction tests or numerical evidence for the asymptotic probability bound. The proof was independently reconstructed in two internal analytic reviews. External peer review and comprehensive priority certification remain open.
+
+\begin{thebibliography}{9}
+\bibitem{Lu} Z.~Lu, Integral saturation of adjacency--degree lattices,
+  arXiv:2611.01838v1, November 2026,
+  \url{https://arxiv.org/abs/2611.01838v1}.
+\bibitem{LL} Z.~Lu and P.~Li, Adjacency-degree algebras and spectral determination of graphs,
+  arXiv:2607.21494v2, November 2026 (first version July 2026),
+  \url{https://arxiv.org/abs/2607.21494v2}.
+\bibitem{LLL} A.~K.~Lenstra, H.~W.~Lenstra Jr. and L.~Lov\'asz,
+  Factoring polynomials with rational coefficients,
+  Math. Ann. \textbf{261} (1982), 515--534.
+\bibitem{BES} L.~Babai, P.~Erd\H{o}s and S.~M.~Selkow,
+  Random graph isomorphism, SIAM J. Comput. \textbf{9} (1980), 628--635.
+\end{thebibliography}
+\end{document}
