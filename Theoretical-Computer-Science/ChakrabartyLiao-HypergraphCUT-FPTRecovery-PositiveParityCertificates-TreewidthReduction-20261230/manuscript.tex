@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Fixed-Parameter Recovery of Small Hypergraph Cuts from Parity Certificates}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Deterministic near-linear CUT-query parity certificates preserve all cuts below a given threshold, but the direct recovery algorithm enumerates small sets of violated parity constraints. We replace that enumeration. A clique support graph converts every small original cut to a bounded-size graph cut. Such a cut can be made inclusion-minimal with no increase in parity cost. Applying treewidth reduction to subdivided support edges permits contraction of all irrelevant edges; on the resulting bounded-treewidth quotient, every parity term is a clique-local constraint. For bounded-rank hypergraphs with nonnegative integer weights, exact global or terminal minimum-cut threshold testing therefore has both deterministic near-linear query complexity and fixed-parameter computation time in rank plus threshold.
+\end{abstract}
+\section{Statement}
+Let $H$ be a hypergraph on a known set $V$ of $n$ vertices, with rank at most $r$ and nonnegative integer edge weights. A CUT query returns the total weight $f(x)$ of hyperedges crossing the cut $x\subseteq V$. Our deterministic parity certificate theorem~\cite{base} gives, for an integer threshold $k\ge0$, a certificate $g$ with at most $(2^{r-1}k+1)n$ terms, using $O(4^r r(k+1)n\log(2n))$ CUT queries. Its terms are distinct nonempty even sets $T$ of size at most $r$ with positive coefficients $p_T$. Every such $T$ is contained in a positive-weight original hyperedge, since the actual coefficient in the positive parity expansion is
+\[
+ p_T=\sum_{e\supseteq T}2^{2-|e|}w_e.
+\]
+The certificate satisfies, for all cuts simultaneously,
+\[
+ g(x)=\sum_T p_T\mathbf1[|T\cap x|\text{ odd}],\quad
+ 0\le g(x)\le f(x),\quad
+ g(x)\le k\Longrightarrow g(x)=f(x).
+\]
+The previous direct recovery used enumeration of small subsets of parity constraints. Here we give fixed-parameter recovery.
+\begin{theorem}\label{main}
+The exact global nontrivial or $s$--$t$ minimum-cut threshold problem for rank-$r$ hypergraphs with nonnegative integer edge weights has a deterministic algorithm with
+\[
+ O(4^r r(k+1)n\log(2n))\text{ CUT queries}
+\]
+and total computation time $F(r+k)\operatorname{poly}(n,B)$ for a computable function $F$, where $B$ bounds the bit lengths of the oracle responses. If a cut of value at most $k$ exists, the algorithm returns a cut of minimum value; otherwise it reports that the minimum exceeds $k$.
+\end{theorem}
+Chakrabarty and Liao~\cite{cl} obtain the near-linear query order for small cuts in bounded even-rank hypergraphs and a subquadratic bound for linear hypergraphs. Their reconstruction barriers for odd-sized hyperedges remain unchanged. The present theorem uses the parity certificate rather than an ordinary subhypergraph, and a bounded-width reduction of Marx, O'Sullivan and Razgon~\cite{mor}. No new ordinary edge recovery or single-exponential dependence in $r+k$ is claimed.
+\section{Bounded ordinary cut size}
+Form a simple graph $G$ on $V$ by adding a clique on each extracted parity set $T$. Let
+\[
+ h=k 2^{r-1}\binom r2.
+\]
+\begin{lemma}\label{bound}
+If $g(x)\le k$, then the number of edges of $G$ crossing $x$ is at most $h$.
+\end{lemma}
+\begin{proof}
+In this case $f(x)=g(x)\le k$, so at most $k$ positive-weight original hyperedges cross $x$. Every extracted set $T$ crossing $x$, whether or not its parity penalty is nonzero, is contained in some crossing positive-weight original edge. Each such edge contains at most $2^{r-1}$ nonempty even subsets, and all extracted terms are distinct. Hence at most $k2^{r-1}$ extracted sets cross. Each yields at most $\binom r2$ graph edges. Every crossing graph edge belongs to at least one such crossing set. This proves the bound.
+\end{proof}
+For the global problem, if $G$ is disconnected, any component gives a nontrivial cut with $g=0$, hence $f=0$. Similarly terminal pairs in different components admit a cut of value zero. For a pair in one component, set all other components uniformly to one side. No parity term meets different components, so this costs zero on the other components and never raises $g$; any cut of true cost at most $k$ remains eligible. Thus we may work in a connected component containing both terminals. When $k=0$, Lemma~\ref{bound} then proves that no terminal cut is eligible. Rank below two or absent global nontrivial cuts can be handled directly.
+
+For a cut separating $s,t$ in a connected $G$, call its two sides $X,Y$ with $s\in X$ and $t\in Y$. If $A$ is a connected component of $G[X]$ not containing $s$, move $A$ to $Y$. Every parity set touching $A$ has all its $X$-vertices in $A$, since it is a clique. After the move it is wholly in $Y$ and its parity cost vanishes (its size is even). Other costs do not change. Thus $g$ cannot increase; neither can the number of crossing graph edges. The total number of connected components induced by the two sides strictly decreases: $A$ has a neighbor in $Y$ since $G$ is connected, and the move attaches it to one or more components there. Apply the symmetric rule on the other side until both sides induce connected subgraphs.
+
+If the original cut was eligible ($f\le k$), all cuts obtained this way have $g\le k$ and true cost $f=g$. In particular, starting from a minimum eligible cut produces a minimum eligible cut whose crossing graph edges constitute an inclusion-minimal $s$--$t$ edge separator. Restoring any single crossing edge reconnects the two connected sides. By Lemma~\ref{bound} this separator has cardinality at most $h$.
+\section{Treewidth reduction for edge cuts}
+Subdivide every edge $e=uv$ of $G$ once, forming $B_G$ with paths $u-z_e-v$. Inclusion-minimal $s$--$t$ edge separators of $G$ correspond to inclusion-minimal vertex separators using the corresponding subdivision vertices in $B_G$: both feasibility and single restorations are equivalent by projection and lifting of paths. We need only a superset of these special separators, so other possible minimal vertex separators in $B_G$ do not cause difficulty.
+
+Apply the small-separator treewidth reduction of Marx, O'Sullivan and Razgon~\cite[Lemma 2.11]{mor} with size bound $h$, obtaining a candidate set $C_0$ containing all vertices of all minimal terminal separators of size at most $h$, with $\operatorname{torso}(B_G,C_0)$ of treewidth bounded by a function of $h$. The construction runs in FPT time in $h$. If no such separator can exist, we may return NO. Add $s,t$ to $C=C_0\cup\{s,t\}$; this increases the torso width by at most two, since adding vertices can only remove old torso shortcuts.
+
+Call an edge $e$ of $G$ a candidate when $z_e\in C$. Let $Q$ be the quotient of $G$ contracting all noncandidate edges, deleting loops and merging parallel edges. Any minimal terminal cut of size at most $h$ crosses only candidate edges, so both its sides are unions of quotient classes. In particular a minimum eligible cut, when one exists, descends to $Q$. If $s,t$ lie in the same quotient class, no eligible cut exists.
+\begin{lemma}
+The graph $Q$ has treewidth bounded by a computable function of $h$.
+\end{lemma}
+\begin{proof}
+Contract each connected component $D$ of $B_G-C$ to a vertex $a_D$, retaining vertices of $C$ and the edges within $C$. The resulting graph $J$ has $a_D$ adjacent to its boundary in $C$. This boundary is a clique in the torso of $B_G$ on $C$, by the definition of a torso. Attach a bag $N(D)\cup\{a_D\}$ at a torso bag containing $N(D)$ (an empty boundary can attach anywhere). Retaining the torso bags gives a decomposition of $J$ of width at most one more than the torso width.
+
+Every noncandidate original edge has its subdivision vertex outside $C$. Its subdivided path maps to a walk of length at most two in $J$. Contract all edges of such walks, merging precisely the original-vertex classes joined by noncandidate edges. To see that this identifies no unintended original vertices, note that any component of $B_G-C$ connects its original vertices using only subdivision vertices outside $C$ and hence noncandidate edges. A component with no original vertex is a single subdivision node, which joins its intended original endpoints when its path is contracted. Candidate subdivision nodes lie in $C$, are distinct from all these nodes, and are not on any noncandidate path.
+
+Each remaining candidate subdivision vertex is adjacent to one or two original-vertex classes. Contract one incident edge to make its original edge direct, deleting loops and duplicates. No two distinct endpoint classes are merged by this last step. The result is exactly $Q$, so $Q$ is a minor of $J$ and its treewidth has the claimed bound.
+\end{proof}
+All constructed graphs have polynomial size. A bounded-width decomposition of $Q$ can be obtained by contracting in the preceding decomposition or by standard fixed-parameter treewidth algorithms.
+\section{Clique-local parity optimization}
+Each extracted parity set $T$ maps to a clique of quotient classes: distinct classes represented in $T$ were joined by edges of the support clique, and an edge between distinct classes cannot have been contracted. Let $T'$ be the subset of classes occurring with odd multiplicity in that image. Then $T'$ is itself an even set contained in a clique, and for every binary labeling of the quotient, the lifted cut has parity cost on $T$ equal to
+\[
+ p_T\mathbf1[|T'\cap x_Q|\text{ odd}].
+\]
+If $T'$ is empty, the term is zero. Thus every cost term can be assigned to one tree decomposition bag of $Q$ containing its entire support; all such cliques have a containing bag. Repeated projected supports can be kept as separate charges or aggregated by summing their weights.
+
+Optimize this sum by the ordinary tree decomposition assignment dynamic program. A bag state is a binary label for each of its vertices, with the two terminal classes fixed to opposite labels. Charge each assigned parity term exactly once at its assigned bag. For each child minimize over compatible labels on the bag intersection; different child regions interact only through the parent labels by the running-intersection property. Summing the minima and local charges gives the exact optimum, with a witnessing labeling recovered by backtracking. This takes $2^{O(\operatorname{tw}(Q))}$ times a polynomial in the represented graph size and coefficient bit lengths.
+
+If the quotient optimum is at most $k$, its lift has that exact true cost by certificate equality. If the optimum exceeds $k$, no original eligible cut exists: otherwise a normalized minimum eligible cut would descend to the quotient with cost at most $k$. If an original minimum is eligible, the quotient optimum agrees with it by the same two inequalities. For a global minimum, fix an arbitrary root vertex as $s$ and test all $t\ne s$ (the disconnected case was handled earlier). Every nontrivial cut separates some such pair, so the least eligible answer is the exact global minimum.
+
+The parameter $h$ depends only on $r+k$. Candidate reduction, decomposition, and parity optimization use no CUT queries beyond the original certificate. This proves Theorem~\ref{main}. For positive rational edge weights with a known lower positive bound $w_{\min}$, the crossing-count proof uses $\lfloor k/w_{\min}\rfloor$ in place of $k$, and the corresponding parameterization and certificate query bound follow by rescaling. The proof needs neither an explicit original hyperedge list nor a reconstructible hypergraph.
+\begin{thebibliography}{9}
+\bibitem{base} B. Stone, Deterministic Near-Linear Small-Cut Queries for Bounded-Rank Hypergraphs, December 30, 2026. \href{https://github.com/blakestone-x/math/tree/9c2b7c6b8f46437869f0faf803a02c3f88e63f4b/Theoretical-Computer-Science/ChakrabartyLiao-HypergraphCUT-AllBoundedRanks-DeterministicNearLinearSmallCutQueries-20261230}{Manuscript and certificate proof}.
+\bibitem{cl} D. Chakrabarty and H. Liao, Query Complexity of Hypergraph Connectivity and Learnability Using CUT Oracles, ESA 2026, Article 150. \href{https://doi.org/10.4230/LIPIcs.ESA.2026.150}{doi:10.4230/LIPIcs.ESA.2026.150}.
+\bibitem{mor} D. Marx, B. O'Sullivan and I. Razgon, Finding small separators in linear time via treewidth reduction, ACM Trans. Algorithms 9(4), 2013. \href{https://doi.org/10.1145/2500119}{doi:10.1145/2500119}.
+\end{thebibliography}
+\end{document}
