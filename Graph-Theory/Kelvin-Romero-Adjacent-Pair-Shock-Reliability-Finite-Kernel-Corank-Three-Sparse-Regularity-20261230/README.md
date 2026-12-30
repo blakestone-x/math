@@ -1,0 +1,17 @@
+# Adjacent-pair-shock reliability: strict tree removal, finite kernel stabilization, exact corank three, and sparse almost regularity
+
+We study Romero's model: every unordered pair of adjacent edges independently occurs as a shock with probability (1-p), deleting both edges. All comparisons use connected simple graphs of fixed order and size, and (0<p<1).
+
+Four results:
+
+1. Every graph of positive corank with vertices outside its 2-core is strictly dominated at every survival probability by a leafless graph of the same order and size.
+2. At each fixed corank (c\ge2), the normalized pointwise optimal reliability stabilizes for (n\ge8(c-1)+1). A finite list of marked kernels gives an exact envelope and decides eventual uniform-optimum existence.
+3. At corank three, for every (n\ge5), all pointwise and uniform optimizers are exactly the single-edge subdivisions of (K_4), with reliability (p^{n+8}(1+12q+20q^2+2q^3)), (q=(1-p)/p). The (n=4) case is (K_4).
+4. Romero's almost-regularity conjecture holds for the whole average-degree-at-most-three range. For corank (c\ge2), the exact minimum first-order failure coefficient is (n-2(c-1)), and its minimizers are the leafless cubic-kernel realizations with every branch shock admissible. Actual near-one optimizers belong to this class.
+
+The source, arXiv:2612.20479v1, already settles coranks zero, one and two (path, cycle and theta); those results are credited. The present work does not resolve the unrestricted dense conjecture, assert a uniform optimum exists in all sparse classes, or imply that all first-order minimizers are global optimizers. It is specific to the adjacent-pair-shock model, not independent edge failures.
+
+See manuscript.tex, VERIFICATION.md, and the two exact diagnostic scripts.
+
+## Companion
+[Near-complete exact matching-complement optimum](Near-Complete-Matching-Complement/README.md): independently audited separate theorem, valid near survival probability one. It does not assert a full conjecture resolution.

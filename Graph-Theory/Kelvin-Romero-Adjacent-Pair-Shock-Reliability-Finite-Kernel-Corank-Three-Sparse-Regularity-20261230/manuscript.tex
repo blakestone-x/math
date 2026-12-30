@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Adjacent-pair-shock reliability: finite kernel stabilization, sharp corank three, and sparse almost regularity}
+\author{}
+\date{December 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+For Romero's adjacent-edge-pair-shock model, every connected simple graph of positive cyclomatic number with a pendant tree is strictly dominated, at every survival probability, by a graph of the same order and size with minimum degree at least two. For each fixed cyclomatic number, the normalized pointwise optimal reliability and the existence of a uniformly most reliable graph stabilize above an explicit order threshold, with a finite exact kernel test. At cyclomatic number three we determine every optimizer and its reliability polynomial. Finally, Romero's almost-regularity conjecture holds throughout the range of average degree at most three; indeed all sufficiently near-one pointwise optimizers in this range have an exact characterization at first order. The unrestricted dense conjecture is not addressed.
+\end{abstract}
+
+\section{Model and notation}
+Throughout, $G$ is a connected simple graph on $n$ vertices and $m$ edges, with corank (cyclomatic number) $c=m-n+1$. A shock is an unordered pair of distinct incident edges. Each shock occurs independently with probability $1-p$, $0<p<1$, and deletes both edges. Edges involved in any occurred shock are deleted. Write $R_G(p)$ for the probability that the remaining graph stays connected. For fixed $n,m$, uniform optimality means maximizing $R_G(p)$ for \emph{every} $p\in(0,1)$ among connected simple graphs.
+
+These definitions are due to Romero \cite[Sections 2--4]{Romero}. Put
+\[
+ N(G)=\sum_{v\in V(G)}\binom{d_G(v)}2,\qquad q=\frac{1-p}{p}.
+\]
+Writing $Q_G(q)=\sum_{j\ge0}c_j(G)q^j$, where $c_j(G)$ counts the $j$-element sets of shocks whose total edge deletion preserves connectivity, the source reliability expression becomes
+\begin{equation}\label{eq:rel}
+ R_G(p)=p^{N(G)}Q_G(q).
+\end{equation}
+Every admissible shock set deletes at most $c$ distinct edges, so $\deg Q_G\le\binom c2$. A shock involving a bridge is necessarily fatal. A shock at a degree-two vertex is also fatal, because deleting its two incident edges isolates that vertex.
+
+The source already identifies the path and cycle as the unique uniform optima for coranks zero and one, respectively, and every theta graph as a uniform optimum at corank two \cite[Theorems 8 and 11]{Romero}. The present work is specific to the adjacent-pair-shock model. Classical fixed-corank methods and uniform reliability under independent edge failures \cite{RS,R} are prior but concern a different polynomial.
+
+\section{Strict elimination of pendant trees}
+\begin{theorem}\label{thm:tree}
+If $c\ge1$ and $G$ has a vertex outside its $2$-core, there exists a connected simple graph $G'$ with the same $n,m$, minimum degree at least two, and
+\[
+ R_{G'}(p)>R_G(p)\qquad(0<p<1).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $C$ be the nonempty connected $2$-core, with $n_C$ vertices. All edges outside $C$ are bridges: the removed vertices form trees attached individually to core vertices. A shock involving such an edge is fatal. A successful shock set in $G$ therefore uses only core edges, and its admissibility is exactly connectivity after the same deletions in $C$. In particular $Q_G=Q_C$.
+
+Orient the attached trees away from $C$. Let $a_v$ count the children of core vertex $v$ of core degree $d_v\ge2$, and $b_w$ count the children of external vertex $w$. Set $L=n-n_C>0$. Then $\sum a_v+\sum b_w=L$. Expanding binomial coefficients gives
+\begin{align}
+ \Delta&:=N(G)-n-(N(C)-n_C)\notag\\
+ &=\sum_{v\in C}\left[(d_v-1)a_v+\binom{a_v}{2}\right]
+  +\sum_{w\notin C}\binom{b_w}{2}\ge d_{\min}(C)-1\ge1.\label{eq:delta}
+\end{align}
+For $c=1$ the core is a cycle; replace it by the cycle on $n$ vertices. All shocks are fatal in either graph, and \eqref{eq:delta} gives strict improvement.
+
+Now $c\ge2$. Suppress all degree-two vertices of $C$, producing a connected multigraph $K$ of minimum degree at least three. Each edge of $K$ is a link, representing a path in $C$ between branch vertices (possibly a loop). Every successful shock is centered at a branch vertex. On a subdivided link, its endpoint physical edges are distinct and at most one such edge can be deleted in a successful shock set, or an interior segment would be isolated. Admissibility thus depends only on the kernel and on which links are direct or subdivided, not on the lengths of the subdivided links.
+
+If some link is subdivided, move all $L$ extra vertices onto that link. This preserves $Q_C$ and adds $L$ to $N(C)$, as each added degree-two vertex contributes one. Then $N(G')=N(G)-\Delta$, proving strict improvement.
+
+Otherwise $C=K$ is simple, with minimum degree $d\ge3$. Choose a vertex $u$ of degree $d$ and one incident edge $e=uv$. Subdivide $e$ by $L$ vertices, giving $G'$. Let $B$ be the $d-1$ shocks of $C$ centered at $u$ and containing $e$. The incidences at each branch vertex naturally correspond before and after subdivision. Given a successful shock set $A$ in $C$, remove $A\cap B$. Its remaining shocks, identified in $G'$, can delete at most the $v$-end edge of the new link; all interior vertices remain attached. The affected links correspond to the old deleted edges, and their removal leaves the branch graph connected.
+
+Thus $A\mapsto(A\setminus B,A\cap B)$ is an injective cardinality-preserving encoding by a successful set in $G'$ and an arbitrary subset of $B$. The pair $(\varnothing,B)$ cannot be in the image: occurring shocks $B$ would delete every edge incident to $u$. Therefore, for $q>0$,
+\[
+ Q_C(q)<(1+q)^{d-1}Q_{G'}(q).
+\]
+Since $N(G)=N(G')+\Delta$ and $\Delta\ge d-1$, using $p(1+q)=1$ yields
+\[
+ R_G(p)<p^{N(G')+\Delta}(1+q)^{d-1}Q_{G'}(q)\le R_{G'}(p).
+\]
+All replacements preserve $n,m$ and simplicity.
+\end{proof}
+
+\section{Finite marked kernels and stabilization}
+Fix $c\ge2$. Consider connected multigraph kernels $K$ of corank $c$ with minimum degree at least three, allowing loops. Mark each link either direct or subdivided. No loop is direct, at most one link in each nonloop parallel class is direct, and at least one link is subdivided. A realization uses path length one for a direct link, at least two for a subdivided nonloop link, and at least three for a loop. All interior vertices are disjoint. This is exactly the simplicity requirement for such a realization.
+
+Let $v_K,e_K$ be the kernel vertex and edge counts. With $x_u=d_K(u)-2$ (a loop contributes two to degree),
+\[
+ \sum_{u}x_u=2(c-1),\qquad
+ v_K\le2(c-1),\qquad e_K=v_K+c-1\le3(c-1).
+\]
+Thus there are finitely many such marked kernels up to isomorphism.
+
+Define $Q_K$ by labeling the physical endpoint edges at each branch incidence: a direct link uses the same edge at its two endpoints, a subdivided link uses distinct physical edges at its two incidences. Each pair of distinct incidence edges at a branch vertex is a candidate shock. A shock set is accepted if each link loses at most one distinct physical edge and the kernel with all affected links removed remains connected on its branch vertices (one vertex is declared connected). This is precisely the admissibility rule: two physical deletions on one subdivided link isolate a nonempty interior path segment, whereas a single deletion leaves the residual pieces attached to their branch endpoints. For loops, both pieces attach to the same vertex. Degree-two shocks are fatal. Thus $Q_G=Q_K$ for every realization of the marked kernel.
+
+In a realization with $n$ vertices,
+\begin{equation}\label{eq:ak}
+ N(G)-n=\sum_{u\in V(K)}\left(\binom{d_K(u)}2-1\right)
+ =4(c-1)+\sum_u\binom{x_u}2=:a_K.
+\end{equation}
+
+\begin{theorem}\label{thm:stabilize}
+For $c\ge2$ and $n\ge8(c-1)+1$, the normalized pointwise optimal reliability equals
+\[
+ p^{-n}\max_{G\in\mathcal C_{n,n+c-1}}R_G(p)
+ =\max_{K} f_K(p),\qquad
+ f_K(p)=p^{a_K}Q_K((1-p)/p),
+\]
+where the maximum ranges over the fixed finite set of marked kernels above. The maximizing graphs are precisely the leafless realizations of maximizing marked kernels. The existence of a uniform optimum, and the list of its kernel types, are independent of $n$ throughout this range and decidable by a finite exact test.
+\end{theorem}
+\begin{proof}
+A marked kernel has a minimal realization with at most $v_K+2e_K\le8(c-1)$ vertices, and any larger order can be achieved by increasing the length of one subdivided link. Conversely any graph of minimum degree two in the indicated class has a kernel with at least one subdivided link, since its order exceeds the maximum possible branch count. Its reliability is $p^n f_K(p)$ by \eqref{eq:rel} and \eqref{eq:ak}. Theorem~\ref{thm:tree} eliminates all other pointwise optimizers. This proves the formula and exact equality description.
+
+Uniform optimality is equivalent to one $f_K$ dominating each of the finitely many others on $(0,1)$. Enumerate the kernel multigraphs and marks, then enumerate their finite candidate shock sets. Each comparison reduces to polynomial nonnegativity on $(0,1)$ by clearing a common positive power of $p$; exact real root isolation and sign testing decide it. The same finite list works at every $n$ above the threshold. For any smaller feasible order direct finite enumeration suffices.
+\end{proof}
+
+This is stabilization of the \emph{optimal envelope}, not of the normalized spectrum of all graphs including unrestricted pendant trees. Within a marked type, all extra subdivision vertices may always be placed on a single chosen subdivided link without changing the reliability. Also, shrinking a subdivided link to direct, when this preserves simplicity and another subdivided link can absorb the released vertices, cannot decrease $Q_K$ coefficientwise. Indeed every old successful shock set remains successful after identifying the two endpoint edges, and distinct shocks remain distinct: at each branch their incidences are unchanged, and shocks at different vertices cannot coincide in a simple realization. The exponent \eqref{eq:ak} remains unchanged.
+
+\section{The exact corank-three theorem}
+\begin{theorem}\label{thm:c3}
+For $n=4$, corank three forces $G=K_4$, with reliability
+\[
+ R_G(p)=p^{12}(1+12q+24q^2+4q^3).
+\]
+For every $n\ge5$, all pointwise optimizers at any $p\in(0,1)$ are exactly the graphs obtained by replacing one edge of $K_4$ by a path of length $n-3$. Their common reliability is
+\[
+ R_G(p)=p^{n+8}(1+12q+20q^2+2q^3).
+\]
+In particular, these are precisely the uniform optima.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:tree} only leafless graphs need be considered. We have $\sum x_u=4$, so the branch-degree excess partitions are
+\[
+ (1,1,1,1),\quad(2,1,1),\quad(2,2),\quad(3,1),\quad(4).
+\]
+Write $Q=1+c_1q+c_2q^2+c_3q^3$. The maximum degree follows since a successful shock set deletes at most three edges. The exponent is $N=n+8+s$ with $s=\sum\binom{x_u}2$.
+
+For the four noncubic cases, upper bounds are
+\[
+ \begin{array}{c|r|rrr}
+ \text{branch degrees}&s&c_1&c_2&c_3\\\hline
+ (4,3,3)&1&12&28&5\\
+ (4,4)&2&12&33&8\\
+ (5,3)&3&13&38&10\\
+ (6)&6&15&60&20
+ \end{array}
+\]
+To see this, $c_1$ is at most the total number of branch pairs. Two successful distinct shocks must share a physical edge. If centered at the same branch of degree $d\ge4$, there are at most $3\binom d3$ such pairs; a degree-three branch cannot support two shocks deleting all its incident edges. If centered at different branches, the shared edge is direct and gives at most $(d_u-1)(d_v-1)$ pairs. There is at most one direct edge between each branch pair, giving the table. Three distinct shocks must consist of all pairs of three mutually adjacent physical edges. They form either a three-edge star at a branch of degree at least four, or a triangle all of whose vertices are branches. The table follows from $\sum_{d\ge4}\binom d3$ plus the maximum possible number of such direct triangles.
+
+Let $P(q)=1+12q+20q^2+2q^3$. For $s=1$, the first four coefficients of $(1+q)^sP$ are $(1,13,32,22)$, and for $s=2$ they are $(1,14,45,54)$. For $s=3$ and $6$ the corresponding coefficients strictly dominate the listed bounds as well, directly by multiplication. All higher coefficients are nonnegative. Hence every noncubic case is strictly inferior at every $q>0$ to a graph with polynomial $p^{n+8}P(q)$, using $p(1+q)=1$.
+
+It remains to show that this polynomial is attained and is optimal among cubic kernels. A cubic kernel has four branches and six links. Let $D$ be the number of direct links. For $n\ge5$, $D\le5$. We have $c_1\le12$, $c_2\le4D$ (same-center double shocks are fatal), and $c_3$ at most the number of triangles in the direct graph. With $D\le4$, there are at most two such triangles (indeed at most one), so $Q<P$ for every $q>0$.
+
+If $D=5$, the direct graph on four branches is $K_4$ with one edge missing, and the two degree-deficient vertices must be joined by the single remaining subdivided link. This is exactly the asserted family. Every single branch shock removes two distinct kernel edges, retaining connectivity of $K_4$, so $c_1=12$. For each direct edge $uv$, choose one of the two other links incident to $u$ and one of the two other links incident to $v$. The corresponding shock pair removes three distinct kernel edges forming a path or triangle, not a star; their complement in $K_4$ is connected. Each such shock pair has a unique shared edge and there are $4D=20$ of them. The two direct triangles give exactly two admissible triple shock sets. Hence $Q=P$. For $n=4$ the graph is $K_4$, where the analogous counts give $D=6,c_2=24,c_3=4$.
+\end{proof}
+
+For an independent finite check, the labelled equality count for $n\ge5$ in this theorem is
+\[
+ 6\binom n4(n-4)!.
+\]
+Indeed choose four branch vertices, their subdivided pair, and the ordered interior vertices along that path (orient the path by a fixed ordering of its endpoints). This formula concerns labelled graphs, not additional isomorphism types.
+
+\section{The almost-regularity conjecture in the sparse range}
+Romero \cite[Section 5]{Romero} conjectured that all uniformly most $2$-reliable connected simple graphs are almost regular, meaning maximum degree minus minimum degree is at most one.
+\begin{theorem}\label{thm:sparse}
+For every feasible class with average degree $2m/n\le3$, any uniform optimum is almost regular. More precisely, if $c\ge2$, the smallest possible first-order failure coefficient at $p=1$ is
+\[
+ \min_{G\in\mathcal C_{n,m}}(N(G)-c_1(G))=n-2(c-1).
+\]
+Its exact minimizers are the leafless cubic-kernel realizations in which every branch shock is admissible (equivalently, hits two distinct links whose removal leaves the kernel connected). Every pointwise optimizer for $p$ sufficiently close to one lies in this first-order minimizing class.
+\end{theorem}
+\begin{proof}
+Expanding \eqref{eq:rel} gives
+\[
+ R_G(p)=1-(N(G)-c_1(G))(1-p)+O((1-p)^2).
+\]
+Here $N-c_1$ counts the fatal single shocks. If $G$ is leafless, it has $b\le2(c-1)$ branch vertices. The $n-b$ degree-two vertices yield distinct fatal shocks. Consequently
+\[
+ N-c_1\ge n-b\ge n-2(c-1),
+\]
+with equality if and only if all branches have degree three and all branch shocks are admissible. If $G$ has pendant trees, applying the same argument to its core and \eqref{eq:delta}, together with $c_1(G)=c_1(C)$, yields
+\[
+ N(G)-c_1(G)=(N(C)-c_1(C))+L+\Delta
+ \ge n-2(c-1)+\Delta,
+\]
+and $\Delta\ge1$. This establishes the lower bound and the equality condition for every graph.
+
+For attainment note that $2m/n\le3$ is equivalent to $n\ge2(c-1)$. When $c=2$, simplicity requires $n\ge4$; the theta graph with three path lengths $1,2,n-2$ has precisely two cubic branches and every branch shock preserves connectivity (as already reflected in the source theorem). When $c=3$, $K_4$ is cubic and three-edge-connected. For $c\ge4$, the prism graph $C_{c-1}\mathbin{\square}K_2$ has $2(c-1)$ vertices and is cubic and three-edge-connected. Indeed any nontrivial cut either is partial in both cycle layers (at least four crossing cycle edges), partial in just one (at least two crossing cycle edges and a crossing rung), or consists of an entire layer (at least three crossing rungs). Subdivide one edge by all $n-2(c-1)$ extra vertices. Every branch shock deletes physical edges on two different kernel links, leaving the branch graph connected by three-edge-connectivity. Thus equality is attained.
+
+Any graph with a strictly larger linear failure coefficient is strictly worse than a fixed attaining graph for all sufficiently near-one $p$. Since the labelled class is finite there is one common near-one interval excluding every nonminimizer. In particular every uniform optimum must be a first-order minimizer, hence have degrees two and three only (or be cubic at equality of the average-degree bound). For $c=0,1$ the result follows from the source path and cycle theorem, with orders one and two immediate. This proves the sparse conjecture.
+\end{proof}
+The theorem does not assert that every first-order minimizer globally maximizes the polynomial, nor that an optimizer of average degree greater than three is almost regular.
+
+\begin{thebibliography}{9}
+\bibitem{Romero} P. Romero, \emph{Uniform reliability under dependent failures}, arXiv:2612.20479v1, 13 December 2026. \url{https://arxiv.org/abs/2612.20479v1}.
+\bibitem{RS} P. Romero and M. Safe, Nonexistence of uniformly most reliable graphs of least corank, \emph{Discrete Applied Mathematics} 380 (2026), 407--419. \url{https://arxiv.org/abs/2303.00813}.
+\bibitem{R} P. Romero, Most reliable graphs with reduced corank, \emph{Discrete Applied Mathematics} 379 (2026), 855--871. \url{https://doi.org/10.1016/j.dam.2025.10.057}.
+\bibitem{BCM} J. Barrera, H. Cancela and E. Moreno, Topological optimization of reliable networks under dependent failures, \emph{Operations Research Letters} 43 (2015), 132--136.
+\end{thebibliography}
+\end{document}
