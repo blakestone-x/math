@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Uniform subgroup membership in metabelian groups with bounded-exponent derived subgroup}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed finitely generated metabelian group whose derived subgroup has finite exponent, subgroup membership with a variable finite list of subgroup generators belongs to modular logarithmic space, specifically $\mathsf{coMod}_m\mathsf L$ if the derived exponent divides $m\ge2$. For lamplighter groups with nontrivial finite abelian lamps of exponent $m$, this bound is complete under logarithmic-space reductions. The proof reduces the problem to mixed polynomial linear equations over a finite residue ring, with some unknowns restricted to a polynomial subring. We give polynomial algorithms for these equations when the number of variables and modulus are fixed.
+\end{abstract}
+\section{Introduction}
+Romanovski\u\i's decidability theorem for subgroup membership in finitely generated metabelian groups is classical, as are the module methods of Baumslag, Cannonito and Robinson \cite{BCR}. Miasnikov and Ushakov \cite{MU} establish uniform $\mathsf{TC}^0$ membership when both the ambient metabelian group and the finitely generated subgroup are fixed (Theorem 1.1). We address a different input regime: the ambient group remains fixed and the subgroup generators are supplied as part of the input.
+
+\begin{theorem}
+Let $G$ be a fixed finitely generated metabelian group with derived subgroup $M=G'$ of finite exponent. Given ordinary words $w,g_1,\ldots,g_k$ over a fixed generating set of $G$, whether $w\in\langle g_1,\ldots,g_k\rangle$ belongs to $\mathsf{coMod}_m\mathsf L$ whenever $m\ge2$ is an annihilating exponent of $M$. In particular it is decidable in deterministic polynomial time.
+\end{theorem}
+\begin{theorem}
+Let $A$ be a fixed nontrivial finite abelian group of exponent $m$, and $r\ge1$ fixed. The uniform ordinary-word subgroup membership problem in $A\wr\mathbb Z^r$ is $\mathsf{coMod}_m\mathsf L$-complete under deterministic logarithmic-space many-one reductions. For a prime-power exponent $m=p^e$, this class equals $\mathsf{Mod}_p\mathsf L$.
+\end{theorem}
+No finite presentation of $G$ as a group is required. The polynomial may depend on the fixed group. In particular the result applies when $M$ is torsion, because a finite list of module generators, consisting of commutators of fixed group generators, then has a finite common annihilating exponent.
+
+\section{Mixed polynomial linear algebra}
+\begin{lemma}
+Fix $m\ge2$, and the number of variables in
+\[
+ P=(\mathbb Z/m\mathbb Z)[x_1,\ldots,x_t,y_1,\ldots,y_s],
+ \qquad S=(\mathbb Z/m\mathbb Z)[y_1,\ldots,y_s].
+\]
+Given a linear polynomial system
+\[
+ Ac+Nd=b,\qquad c\in S^h,\ d\in P^l,
+\]
+one can decide solvability and construct a solution in polynomial time in the matrix dimensions, maximum total degree, and explicit coefficient input size.
+\end{lemma}
+\begin{proof}
+First take $m=p$ prime. Two classical inputs are Hermann's degree bounds for polynomial linear equations and syzygies (see Aschenbrenner \cite{Asch}), and Liang's degree bound for a reduced Gr\"obner basis of a submodule of a free polynomial module \cite{Liang}. For fixed variable count, both are polynomial in the entry degrees and matrix or module dimensions. Liang's bound applies to any monomial order and to nonhomogeneous modules. We explain why these degree bounds suffice for a polynomial algorithm, without relying on the runtime of a particular implementation of Buchberger's algorithm.
+
+Given generators of a polynomial module, choose a polynomial degree bound $B$ for a Gr\"obner basis. For every element of degree at most $B$, Hermann's bound gives a polynomial degree bound $D$ on a certificate as a combination of these generators. The vector space of all module elements of degree at most $B$ is therefore the intersection of the span of the generators' monomial multiples (up to multiplier degree $D$) with the space of degree-at-most-$B$ vectors. This is an ordinary finite-dimensional linear algebra computation. There are polynomially many monomials at fixed variable count. Echelonizing with the specified monomial-position order gives all possible leading monomials in this space. The nonzero echelon rows form a Gr\"obner basis because the space contains a Gr\"obner basis of the entire module. Bounded-degree homogeneous kernels and particular polynomial-system solutions are likewise computed by ordinary coefficient linear algebra using Hermann's bounds.
+
+For the homogeneous mixed equation take the full $P$-syzygy module of $[A\ N]$, and project it onto the $c$ coordinates. This gives a computable submodule $U$ of $P^h$. Choose a block-elimination order placing every term containing an $x$ variable above every term in the $y$ variables alone. The $y$-only vectors in the resulting Gr\"obner basis generate $U\cap S^h$ over $S$, by the elimination property. For each such generator $c_i$, obtain a lift $d_i$ by solving $N d_i=-Ac_i$ using the ordinary coefficient method. Separately compute generators $d_j'$ of $\ker_P N$. Every mixed homogeneous solution is the sum of $S$-multiples of $(c_i,d_i)$ and $P$-multiples of $(0,d_j')$. Indeed subtract the combination giving its first coordinate; the remaining second coordinate is in $\ker N$. All lists and degrees are polynomially bounded.
+
+For an inhomogeneous equation append a new restricted variable $c_0$ with column $-b$ and compute the same homogeneous generators. A solution exists with $c_0=1$ if and only if their $c_0$ coordinates generate the unit ideal of $S$. This is another bounded polynomial linear solve, and a witnessing combination gives a particular solution.
+
+Now let $m=p^e$, with $e$ fixed, and reduce modulo $p$. If the reduced problem has no solution, neither does the original. Otherwise find a particular solution $v_0$ and the two types of homogeneous generators $v_j$, where $v=(c,d)$ and the coefficient multipliers $\xi_j$ belong to $S$ or $P$ as appropriate. Lift all coefficient entries arbitrarily to residues modulo $p^e$, retaining the two types. Write $T(v)=Ac+Nd$. Any solution of the original system must have the form
+\[
+ v=v_0+\sum_j\xi_jv_j+pz,
+\]
+where $z$ has the original coefficient restrictions, because this representation holds modulo $p$. Substitution and division by $p$ give the new mixed equation
+\[
+ \sum_j\xi_j(Tv_j/p)+Tz=(b-Tv_0)/p\pmod {p^{e-1}} .
+\]
+All divisions are coefficientwise, and well-defined modulo $p^{e-1}$. The two problems are equivalent: any solution of the new system lifts and reconstructs one of the original system. The depth $e$ is fixed, so polynomial growth at each step gives polynomial total complexity. Finally use the Chinese remainder theorem for arbitrary fixed $m$.
+\end{proof}
+
+\section{Uniform subgroup kernel}
+Let $Q=G/M\cong\mathbb Z^r\oplus T$ with $T$ finite, all fixed ambient data. Let $n$ denote total input length, $q_i\in Q$ the images of $g_i$, $H=\langle g_i\rangle$, and $L$ the image of $H$ in $Q$. Choose a maximal linearly independent sublist of the free parts of $q_i$. Denote the corresponding group elements by $t_1,\ldots,t_d$, their images by $q(t_j)$, and the subgroup of $L$ they generate by $L_0$. Independence makes $L_0$ free of rank $d\le r$.
+
+The index $[L:L_0]$ is polynomially bounded. Project onto $d$ coordinate rows of the chosen basis matrix with a nonzero determinant. This projection is injective on the rational span of the free parts. The free-part index is bounded by the absolute determinant of this minor, which is polynomial in $n$ because $d$ is fixed and every coordinate is $O(n)$. The torsion part contributes at most $|T|$. If $d=0$, the index is at most $|T|$ directly.
+
+Enumerate $L/L_0$ by breadth-first search on adding the signed input generators. Equality modulo $L_0$ is tested by solving for the unique rational coordinates in the chosen minor, checking integrality, remaining rows and torsion. Store for each coset $c$ a representative word $w_c$ of polynomial length in the original generators and its image $q_c$. Take $w_0=1$. For each coset and each signed generator $g_i^{\pm1}$ let $c'$ be the next coset. Compute the unique integer vector $a$ such that
+\[
+ q_c\pm q_i-q_{c'}=\sum_j a_jq(t_j).
+\]
+Its coordinates have polynomial magnitudes by Cramer's rule in fixed dimension. Write $t^a=t_1^{a_1}\cdots t_d^{a_d}$ and form
+\[
+ r_{c,i,\pm}=w_cg_i^{\pm1}w_{c'}^{-1}(t^a)^{-1}.
+\]
+Also include all $[t_j,t_l]$. These are polynomially many words of polynomial ordinary length, belonging to $H\cap M$.
+
+Their normal closure in $H$ equals $H\cap M$. Modulo that normal closure the $t_j$ commute, and every relation says $w_cg_i^{\pm1}=t^aw_{c'}$. Reading a word in the subgroup generators from left to right therefore gives an ordered expression $t^bw_c$. If its image in $Q$ is zero, then $c=0$, and independence forces every coordinate of $b$ to be zero. The normal closure is thus exactly the projection kernel.
+
+Conjugation on the abelian group $M$ factors through $Q$. Write its action additively in $M$, and fix an annihilating exponent $m$ of $M$ (take $m\ge2$ even for $M=0$). The normal closure just obtained is the span of the relation values over $(\mathbb Z/m\mathbb Z)[L]$. Since $L$ is the union of the cosets $q_c+L_0$, this is equivalently the span over $(\mathbb Z/m\mathbb Z)[L_0]$ of all the coset translates of those relation values, a polynomial-size list $v_1,\ldots,v_J$.
+
+For the target word $w$, first check its image belongs to some enumerated coset. If not, reject. Otherwise find the corresponding coset $c$ and integer vector $b$ such that $q(w)=q_c+\sum b_jq(t_j)$. The word
+\[
+ u=w(t^bw_c)^{-1}
+\]
+belongs to $M$ and has polynomial ordinary length. Now $w\in H$ if and only if $u$ lies in the indicated span.
+
+\section{Fixed ambient module and final reduction}
+The derived subgroup $M$ is finitely generated over $(\mathbb Z/m\mathbb Z)[Q]$, by commutators of fixed generators of $G$. This is a Noetherian ring and $M$ has a fixed finite module presentation. Use a fixed polynomial ring
+\[
+ P=(\mathbb Z/m\mathbb Z)[X_1,\ldots,X_v]
+\]
+surjecting onto the group ring, with generators for positive and negative free directions and the finite torsion part. Include its defining relations in each module coordinate, so $M=P^a/N'$, where $N'$ has a finite fixed generating list.
+
+Module representatives of ordinary words of polynomial length which lie in $M$ can be computed in polynomial time. Fix lifts of the abelian quotient basis, express each original generator as a fixed module contribution followed by a word in these lifts, and collect the latter into ordered form. Moving module contributions to the left uses conjugation determined by the quotient prefix. Swapping adjacent lift letters uses a fixed table of commutators in $M$, and reducing torsion powers uses a fixed table of lift powers in $M$. All these table entries have fixed polynomial module representatives. At most quadratically many swaps are needed in the number of lift letters. The conjugating quotient prefixes have polynomial lengths; the corresponding Laurent actions are polynomially bounded-degree monomials in the fixed variables encoding directions and inverses. Thus the sum of module contributions is a polynomial-size representative. This works without a presentation of $G$ as a group.
+
+Compute in this way $u,v_1,\ldots,v_J$ of the preceding section. Introduce $2d$ new variables $Y_j,Z_j$ representing respectively the monomials for $q(t_j)$ and $-q(t_j)$. Let $P^*=P[Y,Z]$ and $S^*=(\mathbb Z/m\mathbb Z)[Y,Z]$. Add to $N'$ the graph relations $Y_j-X^{q(t_j)}$ and $Z_j-X^{-q(t_j)}$, times each coordinate basis vector; here each monomial uses the appropriate positive and inverse symbols of the fixed polynomial presentation. Their quotient is exactly the original module, because the graph substitution is monic linear in each new variable. The image of $S^*$ acts via the full group ring of $L_0$.
+
+Thus the final membership criterion is solvability in the free polynomial module of
+\[
+  \sum_i C_i v_i+\sum_j D_j n_j=u,
+  \qquad C_i\in S^*,\quad D_j\in P^*,
+\]
+where $n_j$ generate the enlarged relation module. Both generator counts and degrees are polynomially bounded, and the total number of variables is at most $v+2r$, fixed by $G$. The mixed equation lemma decides this in polynomial time, proving the polynomial-time assertion.
+
+\section{The modular logarithmic-space bound}
+For a fixed prime $p$, finite-field linear feasibility is in $\mathsf{Mod}_p\mathsf L$. Solution and nullspace spanning-list functions have polynomially long outputs with bit predicates in the corresponding modular class, by Buntrock et al. and de Beaudrap \cite{BDHM,deB}. We use the functional class $\mathsf{FUL}_p$: correct outputs occur on $1$ modulo $p$ accepting branches, each incorrect output on $0$ modulo $p$ branches. Such functions are low for $\mathsf{Mod}_p\mathsf L$ and themselves (de Beaudrap, Definition IV and Lemma 8). A fixed-depth tower of these coefficient-access subroutines uses logarithmic space, as in the explicit stack construction in de Beaudrap, Section 4. We explain how to implement the earlier algorithms in this form.
+
+\subsection{Polynomial equations}
+All coefficient-matrix dimensions in the mixed equation proof are polynomially bounded. With fixed variable count, monomial exponents, row indices and coefficient positions can be enumerated using logarithmic-size counters. Matrix products and summations over a fixed finite field are logspace coefficient operations. Ordinary bounded polynomial solves and homogeneous generators need only the indicated modular linear-system and nullspace primitives.
+
+In particular, no sequential Gaussian elimination needs to be simulated in the Gr\"obner basis step. Take the coefficient matrix of the generator multiples bounded by Hermann's certificate degree. Compute the nullspace of its high-degree rows, and multiply its low-degree block by this nullspace spanning list. This produces a spanning list of the truncated vector space in degree at most $B$. For each monomial-position index $j$ in descending term order, solve independently for a combination of these spanning vectors with all coordinates before $j$ zero and its $j$th coordinate equal to one. If feasible, output that vector; otherwise output a zero vector. The nonzero outputs contain a vector for every possible leading monomial of the truncated module space. Since that space contains a Gr\"obner basis by the degree bound, these outputs are themselves a Gr\"obner basis. Each row is accessible via a fixed-depth tower of linear algebra oracles. For elimination, retain only the $y$-polynomial outputs, testing their coefficients by a scan. The remaining witness-lifting and unit-ideal steps are a fixed number of further bounded solves. Lists can be padded with zero entries to make all index ranges polynomially bounded.
+
+The reduction modulo $p$ and the prime-power lifting recurse only to fixed depth $e$. Lifting, multiplying and dividing coefficients by $p$ in this recursion are logarithmic-space coefficient operations over the fixed residue ring. The mixed system over $\mathbb Z/p^e\mathbb Z$ thus has feasibility in $\mathsf{Mod}_p\mathsf L$.
+
+\subsection{Group preprocessing}
+We next show the group-to-module reduction is a deterministic logspace transduction. Free quotient coordinates of all input words have logarithmic bit length. The independent sublist can be selected in logarithmic space by storing at most the fixed number $r$ of indices and checking minors of constant size.
+
+Let $W$ be the rational span of the free parts of the chosen vectors. For $q=(v,\tau)$ with $v\in W$, write $v=\sum_j\alpha_j v_j$ in this independent basis and subtract $\sum_j\lfloor\alpha_j\rfloor q(t_j)$ from the entire vector $q$, including its torsion component. The resulting representative is canonical modulo $L_0$, with free coordinates in the half-open parallelepiped $0\le\alpha_j<1$. Rational coordinates are computed with a fixed-size minor of polynomially bounded integer magnitude, and all representative coordinates have magnitude $O(n)$.
+
+Enumerate these canonical representatives in $((W\cap\mathbb Z^r)\oplus T)/L_0$ with logarithmic-size counters. There are polynomially many, and they form an implicit undirected graph by adding signed input quotient generators and reducing canonically. The component of zero is precisely $L/L_0$. Reingold's logarithmic-space undirected path-search theorem \cite{Reingold} gives a polynomial-length deterministic representative word $w_c$ for each reachable vertex. It is possible to use this path search on the implicit graph since the polynomial-size graph itself is logspace-accessible. The actual image $q_c$ of the representative word is obtained by summation while producing the path; it need not equal the canonical representative. The kernel relation words, all coset translates and the target correction word are now logspace-accessible, as their integer exponents are computed from fixed-size minors. Recompute paths as necessary rather than storing them.
+
+To produce module coordinates, process a word one letter at a time using the fixed commutator and lift-power tables. Store only the current ordered exponents of the fixed quotient basis lifts and finite torsion state. Inserting a quotient letter requires swaps past letters in later basis blocks, with the prefix quotient at each swap obtained from these counters. Each correction in $M$ is a fixed polynomial vector acted on by that prefix monomial. The corrections can be streamed and summed because $M$ is abelian and its conjugation action depends only on $Q$. To access a requested coefficient of the module representative, replay the stream and sum the corresponding contribution modulo $m$. There are polynomially many operations and all counters use logarithmic space. The graph substitutions and final mixed-system construction are therefore also logspace-accessible.
+
+Combining with the prime-power mixed-system bound gives $\mathsf{Mod}_p\mathsf L$ membership whenever the annihilating exponent is $p^e$. For general fixed $m=\prod_p p^{e_p}$ the group quotient check is common, and the mixed equations have a solution modulo $m$ exactly when each prime-power equation has a solution. The normal-form theorem for modular logspace classes (de Beaudrap, Propositions 3 and 5) identifies the intersection of these respective prime classes with $\mathsf{coMod}_m\mathsf L$. This is the claimed upper bound. It uses no oracle closure assertion for composite moduli.
+
+\subsection{Lamplighter completeness}
+For fixed $m$, feasibility of linear congruences modulo $m$ is $\mathsf{coMod}_m\mathsf L$-complete \cite{deB}. Let $A$ be a nontrivial finite abelian group of exponent $m$, and choose an element $a$ of order $m$. In $A\wr\mathbb Z^r$, take $t$ to be the unit translation in one coordinate direction. For a matrix over $\mathbb Z/m\mathbb Z$ with entries $b_{ji}$, encode column $i$ by the word
+\[
+ \prod_{j=1}^d t^j a^{b_{ji}}t^{-j}.
+\]
+Encode the right-hand vector in the same way. Every word has zero translation and lies in the direct sum of $d$ cyclic lamp groups of order $m$ at distinct sites. Consequently the subgroup generated by the column words contains the right-hand word exactly when the linear congruence is solvable. This is a logspace many-one reduction, with polynomial ordinary-word length. The derived subgroup of the lamplighter group has exponent dividing $m$, so the upper bound already proved applies. This completes the second theorem.
+
+\section{Scope}
+The result allows a variable number of subgroup generators, in every fixed finitely generated metabelian group of finite derived exponent. Examples include finite-abelian-lamp lamplighter groups over any fixed free abelian group. We do not claim the same algorithm for arbitrary torsion-free derived subgroups or compressed binary-power words.
+
+\begin{thebibliography}{9}
+\bibitem{MU} A. Miasnikov and A. Ushakov, Subgroup membership in metabelian groups and relative module membership, arXiv:2612.43962v1 (2026).
+\bibitem{BCR} G. Baumslag, F. B. Cannonito and D. J. S. Robinson, The algorithmic theory of finitely generated metabelian groups, especially Theorems 2.2 and 2.5 (Romanovski\u\i's generalized word problem and submodule computability).
+\bibitem{Asch} M. Aschenbrenner, Ideal membership in polynomial rings over the integers, \emph{J. Amer. Math. Soc.} 17 (2004), 407--441, arXiv:math/0305172, Section 3.
+\bibitem{Liang} Y. Liang, Degree bounds for Gr\"obner bases of modules, \emph{J. Symbolic Comput.} 111 (2022), 27--43. DOI: 10.1016/j.jsc.2021.11.003; arXiv:1905.07517.
+\bibitem{BDHM} G. Buntrock, C. Damm, U. Hertrampf and C. Meinel, Structure and importance of logspace-MOD class, \emph{Math. Systems Theory} 25 (1992), 223--237.
+\bibitem{deB} N. de Beaudrap, On the complexity of solving linear congruences and computing nullspaces modulo a constant, \emph{Chicago J. Theoret. Comput. Sci.} (2013), Article 10, arXiv:1202.3949.
+\bibitem{Reingold} O. Reingold, Undirected connectivity in log-space, \emph{J. ACM} 55 (2008), Article 17.
+\end{thebibliography}
+\end{document}
