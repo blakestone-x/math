@@ -26,3 +26,6 @@ Earlier ten-dimensional examples by Demarche and Borovoi–de Graaf–Guralnick,
 - [Anti-square rigidity transfer and filiform nilradicals](Solvable-Anti-Square-Rigidity-Filiform-Transfer/README.md): arbitrary solvable dimension and codimension whenever the nilradical satisfies the stated sufficient criteria, notably every filiform nilradical of dimension at least four. Dual analytic reviews passed. These are restricted progress, not arbitrary solvable or nonnilpotent classification.
 
 [Small two-generator nilradical descendant](Solvable-Two-Generated-Small-Nilradical-Descent/README.md): all solvable extensions of a nilradical with at most two minimal generators and dimension ≤7, including filtered degree-four kernels and nonsplit complementary lifts. This is a separate dual-audited theorem, not unrestricted solvable descent.
+
+- [One-dimensional derived nilradical through total dimension eight](Solvable-Derived-Line-Degenerate-Heisenberg-Descent/README.md), including degenerate Heisenberg central extras.
+- [Three-generated two-step nilradicals with derived dimensions two or three](Solvable-Three-Generated-Step-Two-Descent/README.md), all allowable solvable codimensions. Both separately dual-audited. The unrestricted solvable problem remains outside these statements.
