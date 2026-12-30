@@ -1,0 +1,7 @@
+# Verification
+
+Frozen 17,499-byte global mode/curvature proof and 5,862-byte endpoint/fold companion, dated December 30, each received two independent adversarial HARD mathematical checks (root and prior-literature reviewer, both distinct from the proof author). Reviewers independently reconstructed the capped-BV Laplace/Rolle argument, heat pitchfork, hazard and residual-life extrema, overlap derivative, strict threshold monotonicity, endpoint beta limits, layer-cake singular endpoint and cutoff asymptotics, essential and logarithmic endpoints, and fold opening. No unresolved reconstruction step was reported.
+
+Actual primary source arXiv:2612.33912v1, equations 37–39, section III/Figure 4 and Appendix A equation 60 inspected: source's Gaussian central threshold and qualitative trapped-ion/reentry observations are explicitly credited. Classical Wintner/Schoenberg convolution tools are credited. Recent and historical exact searches and direct own-repository/current WRS (14,044 entries) gate found no exact duplicate; this is provisional priority, not an absolute novelty claim.
+
+The final integrated seven-page PDF compiled twice cleanly and all seven rendered pages were visually inspected. No Lean formalization or external peer review is claimed. The negative-exponent dichotomous theorem is about central curvature, not global mode counts. The results concern the source limiting profiles, not finite-particle data.
