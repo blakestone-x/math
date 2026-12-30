@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\B}{\mathcal B}
+\title{Uniform gap compression and approximate gap-Pareto sets for matroid intersection}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compress arbitrary signed integer costs relative to the minimum common-base cost of two matroids, preserving every gap up to a numerical threshold and distinguishing all larger gaps. The compression uses rank oracles and retains the same common-base family. For linear representations over a common effective field, a bounded-cost determinant sieve then gives randomized exact above-gap algorithms and a fully polynomial approximation scheme for the gap under a fixed number of bounded exact or modular label constraints. Sign-coherent rational representations and rooted arborescences give deterministic variants. In fixed objective dimension we obtain polynomial-size approximate Pareto sets for the gaps relative to the separate unconstrained minima, preserving zero coordinates exactly. The latter extends also to matchings and conservative odd cycles, using the corresponding matching dual and parity-gadget reduction.
+\end{abstract}
+
+\section{Statements}
+Let two rank-$r$ matroids on the same ground set $E$, $|E|=m$, have nonempty common-base family $\B$. For binary encoded integer costs $w$, set $\mu=\min_{S\in\B}w(S)$ and $d(S)=w(S)-\mu$. The case $r=0$ is immediate.
+\begin{theorem}\label{t:compression}
+Given rank oracles, for every integer $K\ge0$ there is a polynomial-time transformation of the costs to nonnegative integers $c_e\le\operatorname{poly}(m)(K+1)$, with a computed baseline $C_0\ge0$ and integer $L>0$, such that for every common base
+\[
+ D(S):=c(S)-C_0\ge0,\quad d(S)\le K\iff D(S)\le LK,
+\]
+and in that window $d(S)=\lceil D(S)/L\rceil$. The minimum new cost is $C_0$. All original elements, matroids and independent labels are unchanged.
+\end{theorem}
+
+An exact-label condition here specifies a fixed number of additive label totals, intervals, or residue classes. Each exact label coordinate has unary or polynomially bounded magnitude; for a residue condition its original binary labels can first be reduced modulo the modulus, assumed polynomially bounded. A fixed number of these conditions may be combined. The weights being optimized, by contrast, can have arbitrary binary magnitude.
+\begin{theorem}\label{t:fptas}
+For two linear matroids represented over an explicitly effective common finite field or over $\mathbb Q$, exact-gap and at-most-gap common-base problems with these label conditions have randomized algorithms polynomial in the binary input, $K+1$, and label bounds. Moreover for every $\epsilon>0$ a randomized algorithm polynomial in input bit length, label bounds, and $1/\epsilon$ finds a label-feasible common base of gap at most $(1+\epsilon)d_*$, where $d_*$ is the minimum feasible gap, including exact zero-gap handling. Failure probability $\eta$ costs polynomial additional time in $\log(1/\eta)$. Both statements are deterministic for sign-coherent rational representations (the nonzero products of corresponding maximal minors have the same sign), and for rooted directed spanning arborescences.
+\end{theorem}
+\begin{theorem}\label{t:pareto}
+In any of the algorithmic settings of Theorem~\ref{t:fptas}, take a fixed number $k$ of signed rational cost objectives and write $d_j(S)=w_j(S)-\min_{R\in\B}w_j(R)$, the individual gaps above their unconstrained minima. In polynomial time in input bit size, label bounds, and $1/\epsilon$, produce a polynomial-size set of actual feasible labeled common bases such that for every feasible labeled base $S$ some listed $S'$ satisfies
+\[
+ d_j(S')\le(1+\epsilon)d_j(S)\quad(1\le j\le k).
+\]
+In particular every zero gap coordinate is preserved exactly. The randomness and deterministic classes are as in Theorem~\ref{t:fptas}. The same multiobjective theorem holds for perfect matchings (deterministic on planar or supplied Pfaffian-oriented graphs), and for odd-label cycles with all objectives conservative (deterministic planar), with zero cycle baseline.
+\end{theorem}
+
+Ordinary exact linear matroid intersection has randomized algorithms~\cite{nsv}; the rank-oracle model even has an exponential query lower bound for determining parity feasibility~\cite{h}. Sign-coherent cases and arborescence algorithms are also established precedents; see the discussion in~\cite{equitable}. We do not assert a general oracle polynomial-time label algorithm or a new determinant sieve. The contribution is the uniform gap normalization with signed binary costs and its exact and multiplicative consequences, using the gap mechanism for perfect matchings in~\cite{parent}. Ordinary multiobjective FPTAS for representable matroid intersection is already discussed by Chekuri--Vondrak--Zenklusen~\cite{cvz}. The multiobjective construction follows the approximate Pareto methodology of~\cite{py}, but approximates gaps from the separate unconstrained optima, not unrecentered costs.
+
+\section{Dual deficits for common bases}
+The ordinary common-base polytope of two matroids is integral by Edmonds' intersection theorem~\cite{schrijver}, and is given by
+\[
+ x\ge0,\qquad x(E)=r,\qquad x(A)\le r_i(A)
+ \quad(i=1,2,\ A\subseteq E).
+\]
+There is polynomial-time strong separation using rank queries: for each $i$ minimize the submodular function $r_i(A)-x(A)$ by polynomial-time submodular minimization~\cite{iff}. Return a violated rank row if the minimum is negative. We need only a rational optimal dual with polynomial support.
+
+Here is an explicit extraction. Compute the integer optimum $\mu$ by weighted matroid intersection. Use exact rational LP feasibility~\cite{gls} on the system above and $w\cdot x\le\mu-1/(2m^m)$, recording every actual rank row returned by the separation oracle. The restricted system with these polynomially many rank rows, with the explicit constraints and singleton rank rows retained, and with the extra objective inequality, is infeasible as well. To see this replay the same valid separation answers at all queried points for the restricted system. The facet-complexity bound used by the exact feasibility algorithm is unchanged. Upon removing the objective inequality, the restricted system is bounded (singleton rows give $0\le x_e\le1$) and contains a true minimum base. Every vertex has denominator at most $m^m$ by the determinant bound for a full-rank collection of active $0,\pm1$ rows. Therefore its optimum cannot be strictly between $\mu-1/(2m^m)$ and $\mu$ and must equal $\mu$. Solve this explicit restricted LP to obtain the desired rational dual of polynomial encoding length. This argument uses the exact strong separation/feasibility theorem, including lower-dimensional systems.
+
+Write the rank-row dual coefficients $z_{i,A}\ge0$ using the rows $-x(A)\ge -r_i(A)$, and $y$ free for $x(E)=r$. The edge slacks and objective satisfy
+\[
+ s_e=w_e-y+\sum_{i,A:e\in A}z_{i,A}\ge0,
+ \qquad \mu=ry-\sum_{i,A}z_{i,A}r_i(A).
+\]
+For every common base $S$,
+\begin{equation}\label{eq:gap}
+ d(S)=\sum_{e\in S}s_e+
+ \sum_{i,A}z_{i,A}\bigl(r_i(A)-|S\cap A|\bigr).
+\end{equation}
+Every coefficient and multiplicity is nonnegative. With $q$ positive rank-row coefficients, their total multiplicity is bounded by $b=r(1+q)$. A minimum base makes all positive terms vanish.
+
+Take $L=b+1$, and define
+\[
+ S_e=\lfloor L\min(s_e,K+1)\rfloor,\qquad
+ Z_{i,A}=\lfloor L\min(z_{i,A},K+1)\rfloor.
+\]
+Set $c_e=S_e+\sum_{i,A:e\notin A}Z_{i,A}$ and
+$C_0=\sum_{i,A}Z_{i,A}(r-r_i(A))$. Since $|S|=r$,
+$D(S)=c(S)-C_0$ equals the right side of \eqref{eq:gap} with atoms replaced by $S_e,Z_{i,A}$. Thus $D\ge0$ with minimum zero, and $c_e\le L(K+1)(q+1)$. If $d(S)\le K$ no clipped atom occurs with positive multiplicity and $0\le Ld(S)-D(S)\le b<L$. If $d(S)>K$ either a clipped term contributes at least $L(K+1)$, or the same bound gives $D>LK$. This proves Theorem~\ref{t:compression}, including $K=0$ and all independent labels.
+
+\section{Bounded-cost and bounded-label oracle}
+Let $A,B$ be full-row-rank $r\times m$ representations in the same field. Given small nonnegative integer costs $c_e$ and label coordinates $l_{j,e}$, use independent variables $X_e$ and form
+\[
+ P(t,\boldsymbol u,\boldsymbol X)
+ =\det\bigl(A\,\mathrm{diag}(X_e t^{c_e}\prod_j u_j^{l_{j,e}})\,B^T\bigr).
+\]
+Cauchy--Binet expands this as a sum over $r$-subsets. The term indexed by $S$ is
+\[ (\det A_S\det B_S) X^S t^{c(S)}\prod_j u_j^{l_j(S)}.\] Exactly the common bases have nonzero minor product. Each cost/label tuple coefficient is a nonzero polynomial in $X$ precisely when the tuple occurs, since the monomials $X^S$ are distinct. This works in every characteristic; parity is tested by scanning ordinary label degrees, not by division by two.
+
+Sample the $X_e$ independently from a sufficiently large set of nonzero field elements and interpolate the coefficients of $t,\boldsymbol u$ by determinant evaluation on a Cartesian grid. Its dimensions are fixed, each degree at most $r$ times the largest per-element coordinate. Thus its size is polynomial in the bounded coordinates. The Schwartz--Zippel bound for missing a nonzero coefficient is at most $r$ divided by sample size. Use polynomially large sample size for simultaneous constant high success over all coefficients and planned calls; repeat independently logarithmically for smaller failure. A zero symbolic coefficient cannot produce a false positive. Over $\mathbb Q$, integer sample and interpolation points give rational arithmetic of polynomial bit length, as follows from determinant minor and Vandermonde bounds. For a finite field too small, enlarge it to an extension of degree $a$ with field size at least the requisite grid/sample size, taking the least such $a$. If enlargement is needed the original field size is below that polynomial bound and the extension field size is at most its square. Enumerating degree-$a$ monic polynomials and testing irreducibility therefore constructs an extension in polynomial time in the bounded-degree algorithm's parameters. Field arithmetic uses the explicit field representation. This justifies the oracle with no restriction on field characteristic.
+
+For a nonzero evaluated tuple coefficient, extract a witness using the same evaluation. At each element compare absence and presence subfamilies. Absence deletes the column contribution. Presence forces the element, contracts it in both matroids and subtracts its cost and labels from the chosen tuple. For clarity, suppose $F$ is a set of forced common-independent columns. Row-reduce each representation to make the $F$ columns a pivot block and delete those columns and their pivot rows. For every remaining set $R$ of size $r-|F|$, the determinant of the original columns $F\cup R$ is a fixed nonzero scalar times the determinant of the reduced columns $R$, up to the sign of the permutation placing $F$ first. This permutation sign cancels between the two determinant products, so the scalar is independent of $R$. Thus the evaluated coefficient for the inclusion family is a fixed nonzero scalar times $\prod_{e\in F}X_e$ times the corresponding contracted coefficient. Nonzero $X$ samples and independence ensure this factor is nonzero. If forcing makes either matroid dependent, that family is empty. Since the two original evaluated families sum to the current one, at least one retains a nonzero coefficient. Following it yields a common base with the chosen tuple in polynomial time; verify on original data. We never need a fresh random evaluation for the restriction steps.
+
+For sign-coherent rational representations set all $X_e=1$ and interpolate exactly. Products of maximal minors of common bases have one sign, so coefficient cancellation is impossible in a nonempty family. Rooted out-arborescences are common bases in the graphic matroid on underlying arcs and the partition matroid with indegree capacities one outside the root and zero at the root. Use the directed Matrix Tree theorem with edge monomials: its polynomial counts arborescences with positive unit coefficients before collection, providing the deterministic tuple oracle. For a nonnegative (or common-sign) coefficient oracle, deletion self-reduction also suffices: delete an edge whenever the specified tuple remains feasible. Every retained edge was required at its test and remains so when later edges are removed, hence the final support is a witness. These constructions are classical; our use of them concerns normalized gaps.
+
+By scanning the compressed costs in the window of Theorem~\ref{t:compression} and imposing the decoded gap and additional labels, the exact algorithms follow.
+
+\section{Approximation of one gap}
+Use the exact window $K=0$ first. If it contains a feasible labeled base, it solves the problem. Otherwise the positive optimum $d_*\ge1$. Let $0<\epsilon\le1$. Try powers $H=1,2,4,\ldots$ up to at least $2r\max(1,\max|w_e|)$, which bounds all gaps. Put $a=\epsilon H/(2b)$ and clip each atom of \eqref{eq:gap} at $4H$, then floor it in units of $a$. Define new costs and baseline using the same complement formula as above. Each rounded atom is at most $8b/\epsilon$. Use the bounded oracle to minimize rounded gap among label-feasible bases, accepting a guess if its minimum $D$ is at most $\lfloor H/a\rfloor$.
+
+Every base of true gap at most $H$ meets this threshold. Conversely no clipped atom occurs with positive multiplicity in an accepted witness: its contribution would be at least $\lfloor4H/a\rfloor>H/a$. Hence $aD\le d\le aD+ba\le H+\epsilon H/2$. The first successful $H$ is at most $2d_*$. If $H\le d_*$ the last bound proves the ratio; otherwise the true best base has rounded gap at most $d_*/a$, so choosing the rounded minimum gives $d\le d_*+\epsilon H/2\le(1+\epsilon)d_*$. There are only polynomially many guesses in binary input length. All returned bases are verified; randomness and amplification use the coefficient oracle. For rational costs clearing denominators preserves gap ratios and increases bit length polynomially. This proves Theorem~\ref{t:fptas}.
+
+\section{Approximate Pareto sets of gaps}
+For each original cost objective $j$ obtain its own dual gap expression and multiplicity bound $b_j$. Clear rational denominators separately, so positive gaps are at least one. For each coordinate enumerate zero and powers $(1+\epsilon/4)^h$ starting at one up to the smallest such power above an elementary binary-integer upper bound on that objective's gaps. The number and encoding length of these rational guesses are polynomial in input and $1/\epsilon$.
+
+For each tuple $\boldsymbol H$, process each zero coordinate by exact $K=0$ compression and require $D_j=0$. At each positive coordinate put $a_j=\epsilon H_j/(4b_j)$, clip atoms at $4H_j$ and floor in units $a_j$, requiring $D_j\le\lfloor H_j/a_j\rfloor$. All resulting costs are polynomially bounded in input and $1/\epsilon$. Use the multivariate oracle with these $k$ cost coordinates and the fixed original label coordinates to find a base satisfying every requirement. Output one actual witness per successful tuple.
+
+For any feasible base $S$, select zero guesses at its zero gaps and the least power at least $d_j(S)$ at each positive gap. The base itself passes every rounded test. On the simultaneous oracle success event some witness $S'$ is output at that tuple. Zero coordinates are exact; other accepted coordinates have no clipped positive term and satisfy, for $0<\epsilon\le1$,
+\[
+ d_j(S')\le H_j+b_ja_j
+   =(1+\epsilon/4)H_j
+   \le (1+\epsilon/4)^2 d_j(S)\le (1+\epsilon)d_j(S).
+\]
+This proves covering of all feasible bases, not merely one fixed optimum. The tuple and interpolation grids are polynomial size since the number of coordinates is fixed. Simultaneous success requires only a union bound over those polynomially many coefficient computations, regardless of the number of feasible bases.
+
+The same proof uses the nonnegative odd-cut dual deficits for perfect matching in~\cite{parent}, with multiple rounded cost variables in its Pfaffian sieve and ordinary label-degree interpolation. In the planar or supplied Pfaffian-oriented case all matching signs agree, giving deterministic coefficient tests. The parity-chain reduction in~\cite{parent} then extends to even-degree joins with odd label parity. If every original cycle cost coordinate is conservative, every constituent cycle in a decomposition has nonnegative cost in every coordinate. The unconstrained even-join minima all equal zero. For each odd-parity join witness choose an odd-parity constituent cycle; its cost in every coordinate is no greater than that of the join. Every feasible cycle was itself an eligible join, so the same approximate Pareto guarantee holds for conservative odd cycles. This completes Theorem~\ref{t:pareto}.
+
+\section*{Scope}
+The compression theorem is a rank-oracle statement even without representations. The labeled exact and approximation algorithms require the stated bounded-coefficient polynomial oracle, and therefore do not imply a general independence-oracle parity algorithm. Exact binary-magnitude label equalities, unbounded objective dimension, and full binary-weight exact parity optimization remain outside the algorithmic claims. The determinant and Pareto ingredients are standard; the weight normalization relative to each individual optimum makes the approximation meaningful even with severe cancellation between positive and negative input weights.
+
+\begin{thebibliography}{99}
+\bibitem{parent} B. Stone, Above-optimum weight compression and gap approximation for parity matching and conservative odd cycles, manuscript, 2026.
+\bibitem{schrijver} A. Schrijver, \emph{Combinatorial Optimization: Polyhedra and Efficiency}, vol. B, Springer, 2003, matroid intersection.
+\bibitem{iff} S. Iwata, L. Fleischer and S. Fujishige, A combinatorial strongly polynomial algorithm for minimizing submodular functions, \emph{J. ACM} 48 (2001), 761--777.
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver, \emph{Geometric Algorithms and Combinatorial Optimization}, Springer, 1988.
+\bibitem{nsv} H. Narayanan, H. Saran and V. V. Vazirani, Randomized parallel algorithms for matroid union and intersection, with applications to arborescences and edge-disjoint spanning trees, \emph{SIAM J. Comput.} 23 (1994), 387--397.
+\bibitem{h} F. H\"orsch, A. Imolay, R. Mizutani, T. Oki and T. Schwarcz, Problems on group-labeled matroid bases, ICALP 2024, LIPIcs 297, article 86.
+\bibitem{equitable} H. Akrami, S. Liu, R. Raj and L. A. V\'egh, Matroids are equitable, \emph{Combinatorica} 46 (2026), article 22, Section 1.2, DOI \href{https://doi.org/10.1007/s00493-026-00217-y}{10.1007/s00493-026-00217-y}.
+\bibitem{webb} K. Webb, \emph{Counting Bases}, PhD thesis, University of Waterloo, 2004 (Pfaffian pairs).
+\bibitem{cvz} C. Chekuri, J. Vondrak and R. Zenklusen, Dependent randomized rounding via exchange properties of combinatorial structures, FOCS 2010, 575--584.
+\bibitem{py} C. H. Papadimitriou and M. Yannakakis, On the approximability of trade-offs and optimal access of web sources, FOCS 2000, 86--92.
+\end{thebibliography}
+\end{document}
