@@ -1,0 +1,9 @@
+# Verification and scope
+
+Two independent analytic reviews passed the base thermal theorem, including elliptic bootstrapping at rough potentials, Schatten factorization, contour analyticity, diagonal in the two-derivative Sobolev algebra, the strict response quadratic form, the exponentially weighted smooth-reference remainder, fixed expected mass, and the weaker-norm countersequence. Two independent reviews also passed the extension of the inverse to every rough H^s reference by operator-norm closure of compact remainders, and the corresponding constrained derivative.
+
+The smooth-reference remainder is bounded from H^r to H^(r+3) for each real r. At rough references only compactness as an operator from H^s to H^(s+2) is asserted. The inverse is analytic onto its open image; surjectivity onto arbitrary positive densities is not claimed. The expected-mass condition does not refer to the canonical fixed-particle-number many-body ensemble.
+
+Su–Liu version 1, Theorems 2.1–2.3, were checked directly. Their projection map is zero-temperature and gapped. Mermin's fixed-temperature, fixed-chemical-potential injectivity is classical. Earlier Méhats–Pinaud and Duboscq–Pinaud work on quantum statistical free-energy constraints and thermal inverse problems is explicitly credited. Targeted recent and older literature searches found relevant prior but no identical closed-manifold thermal H^s-to-H^(s+2) local inverse theorem. Priority remains provisional.
+
+All reviews are analytic. No numerical experiment, formal verification or external expert acceptance is asserted. The standalone TeX compiled twice locally to six pages without reported warnings. Public scope is s>d/2 only, real potentials, smooth connected closed manifolds, positive finite temperature, fixed chemical potential or fixed expected mass.
