@@ -17,7 +17,7 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 7. **[Universal parabolic rare-innovation laws](Probability/Khomidov-ParabolicBinaryAR1-AllNeutralOrders-RareInnovationDimensionScalingAndMomentTrichotomy-20261230/README.md).** Dimension limit, all-moment scaling and small-level tails for explicit regularity/neutral order. No all-bias arbitrary-overlap classification.
 8. **[Stochastic multiplication architecture comparison](Mathematical-Physics/AndersonMoon-StochasticArithmetic-BalancedVsChain-AllInputMeans-ExactExponentialVarianceSeparation-20261230/README.md).** Strict exponential balanced-versus-chain covariance/variance separation at every common positive mean, rational certificate; not hardware or finite-n universal claim.
 
-9. **[Unique Hamiltonian cycle and path preassignment](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/README.md).** Entire inner-log treewidth upper question answered for all models; [matching ETH-conditional lower bound](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/ETHTightLowerBound/README.md) and exact path extension. Both source questions answered; no planar lower.
+9. **[Unique Hamiltonian cycle and path preassignment](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/README.md).** Entire inner-log treewidth upper question answered for all models; [matching ETH-conditional lower bound](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/ETHTightLowerBound/README.md) and exact path extension. Both source treewidth questions answered; [line graphs](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/LineGraphsExactClueTransfer/README.md) and [general induced grid graphs](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/InducedGridGraphsExactMixedClueTransfer/README.md) complexity also resolved; no planar or grid ETH lower.
 
 10. **[Strong ball-covering of chordal circle and convex boundaries](Analysis/LangemetsMottusSaealle-StrongBallCovering-Q55-ConvexBoundaries-UniformChartObstruction-20261230/README.md).** Source Q5.5 affirmative and general geometric criterion; strict separation from UBCP on smooth full boundaries.
 
@@ -30,6 +30,11 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 14. **[Canonical normal Hilbert-space extension](Analysis/EvansGohmKostler-SemiCosimplicialHilbertSpaces-CanonicalMinimalNormalExtension-20261230/README.md).** Full source §8 affirmative and universal minimality, using prior Tsankov classification.
 
 ## Recent dated release ledger
+
+### 20:27 CST — Exact induced-grid Hamiltonian clue complexity
+
+- **[PAU-HC grid source question](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/InducedGridGraphsExactMixedClueTransfer/README.md).** All three models Σ₂ᴾ-complete on induced square-lattice graphs, via unique-path repair of classical IPS cluster/tentacle construction and same-count clue transfer from mixed source. Two independent mathematical audits, exact six cluster paths and attachment verifier root replay. Classical ordinary grid HC/parsimonious HC credited. No grid ETH-width/solid/rectangular/degree3 claim.
+
 
 ### 20:26 CST — Full progression partition-zeta natural boundary and canonical Hilbert normal extension
 

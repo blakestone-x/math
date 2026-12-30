@@ -12,3 +12,6 @@ See `manuscript.pdf` or `manuscript.tex`. Run `python verify.py` for an exact fi
 
 
 **[PAU finite rank-compression and compatibility component in Lean](lean/README.md).** Arbitrary-level clipped distinct-token row bases, exact F2 cut parity connectivity, literal disjoint edge-set join and filter. 28 declarations, 56 matching source/importer reports, root portable local build EXIT0. Hamiltonian contraction premise, full structural compiler and complexity remain prose; not full PAU theorem formalization.
+
+
+**[Induced grid-graph source question](InducedGridGraphsExactMixedClueTransfer/README.md).** All three PAU-HC models Σ₂ᴾ-complete on finite induced square-lattice graphs. Exact mixed source clue cost maps to either pure polarity in target via repaired IPS clusters and unique tentacles. Classical ordinary grid HC and parsimonious reductions credited. Positive surviving counts only; no solid/rectangular/degree-three or grid ETH lower claimed.

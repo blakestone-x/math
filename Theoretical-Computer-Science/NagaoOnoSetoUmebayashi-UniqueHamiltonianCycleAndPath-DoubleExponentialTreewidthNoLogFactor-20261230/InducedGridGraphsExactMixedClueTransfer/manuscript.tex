@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=0.9in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Pre-assignment for a unique Hamiltonian cycle on induced grid graphs: an exact clue-preserving reduction}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nagao, Ono, Seto and Umebayashi ask about pre-assignment for a unique Hamiltonian cycle on grid graphs. We prove that all three of their clue models are \(\Sigma_2^P\)-complete on finite induced subgraphs of the square lattice. We adapt the classical cross/return tentacle construction of Itai, Papadimitriou and Szwarcfiter by using two explicitly specified vertex clusters with unique local Hamiltonian paths. The resulting cycle bijection has a further property: every target edge-membership predicate is either constant or a single original edge literal, and both polarities of source clues can be represented by either permitted polarity of target clues. This gives an exact reduction from the Mixed clue optimum on planar cubic bipartite graphs to each of the three grid-graph clue optima. No maximum-degree-three, rectangular or solid-grid restriction is asserted.
+\end{abstract}
+
+\section{Problem and result}
+The Pre-assignment Problem for a Unique Hamiltonian Cycle (PAU-HC) asks for a set of at most a given number of edge clues leaving exactly one compatible Hamiltonian cycle. Each clue requires that its edge be used or avoided. The Include model only permits the former, the Exclude model only the latter, and the Mixed model permits both. Hamiltonian cycles are identified by their undirected edge sets. Nagao et al.~\cite{source}, Theorem 4, establish \(\Sigma_2^P\)-completeness for all three models even on planar cubic bipartite graphs; their Section 5 raises grid graphs as a restricted class. Here a grid graph means a finite \emph{induced} subgraph of the square lattice, with an edge between every pair of included lattice points at unit distance.
+
+\begin{theorem}\label{main}
+There is a polynomial-time transformation from any finite simple planar cubic bipartite graph \(B\) to a grid graph \(G\) such that, for every positive integer \(r\), the minimum Mixed-mode clue cost in \(B\) leaving precisely \(r\) Hamiltonian cycles equals the minimum clue cost in \(G\) leaving precisely \(r\) cycles in each of the Include, Exclude and Mixed models. Infeasibility corresponds to infinite cost. In particular, all three models of PAU-HC are \(\Sigma_2^P\)-complete on grid graphs.
+\end{theorem}
+
+Our construction uses the classical grid-Hamiltonicity reduction of Itai, Papadimitriou and Szwarcfiter (IPS)~\cite{ips}, Section 2, in particular its orthogonal embedding, vertex clusters and cross/return tentacles. An ordinary Hamiltonicity reduction is insufficient, since multiple local traversals may require additional clues and a clue within a gadget might constrain several original edges jointly. More recent work of the MIT Hardness Group et al.~\cite{asp} gives parsimonious ordinary Hamiltonicity hardness even for maximum-degree-three grid graphs (Theorem 4.10). We do not claim a first parsimonious grid Hamiltonicity reduction. We prove the stronger edge-clue correspondence needed here using explicit modified IPS clusters.
+
+\section{Two finite vertex clusters}
+Let \(B\) have a given bipartition, called even and odd type. The clusters replacing its vertices are induced lattice graphs. Each has three ports in directions down, right, up respectively; rotations and reflections allow any three distinct cardinal directions. A port vertex is denoted \(p_i\) with \(i=0,1,2\); a neighboring lattice position is denoted \(q_i\). The respective outward vectors are \(d_0=(0,-1)\), \(d_1=(1,0)\), \(d_2=(0,1)\).
+
+The even-type cluster \(E\) is \(\{0,1,2,3\}^2\setminus\{(2,2)\}\) (15 vertices). The odd-type cluster \(O\) is
+\[
+ (\{0,\ldots,5\}\times\{0,\ldots,4\})\setminus
+ \{(0,0),(3,0),(1,2),(4,2),(5,4)\}
+\]
+(25 vertices). The ports and neighboring positions are given in the table.
+\[
+\begin{array}{c|cc|cc}
+i&p_i(E)&q_i(E)&p_i(O)&q_i(O)\\\hline
+0&(1,0)&(0,0)&(2,0)&(3,0)\\
+1&(3,0)&(3,1)&(5,3)&(5,4)\\
+2&(2,3)&(1,3)&(4,4)&(5,4)
+\end{array}
+\]
+Here \(q_i(E)\) is present and adjacent to \(p_i(E)\); \(q_i(O)\) is absent. For orientation, the following matrices list lattice positions by rows from highest to lowest \(y\), with columns increasing in \(x\). A dot denotes a present ordinary vertex, a dash an absent vertex; \(p_i,q_i\) mark the distinguished positions (superscript \(*\) means absent).
+\[
+\begin{array}{c@{\qquad\qquad}c}
+E&O\\[2pt]
+\begin{array}{cccc}
+\bullet&q_2&p_2&\bullet\\
+\bullet&\bullet&-&\bullet\\
+\bullet&\bullet&\bullet&q_1\\
+q_0&p_0&\bullet&p_1
+\end{array}&
+\begin{array}{cccccc}
+\bullet&\bullet&\bullet&\bullet&p_2&q_1^*=q_2^*\\
+\bullet&\bullet&\bullet&\bullet&\bullet&p_1\\
+\bullet&-&\bullet&\bullet&-&\bullet\\
+\bullet&\bullet&\bullet&\bullet&\bullet&\bullet\\
+-&\bullet&p_0&q_0^*&\bullet&\bullet
+\end{array}
+\end{array}
+\]
+At an even port, the pair of exterior vertices \(p_i+d_i,q_i+d_i\) is adjacent to the cluster by exactly two edges, to \(p_i,q_i\) respectively. At an odd port the analogous exterior pair has only one attachment, to \(p_i\). At each port the first unit square of the tentacle consists of that exterior pair and \(p_i+2d_i,q_i+2d_i\). Extending these initial squares straight outward creates no accidental edges: for \(E\), the down strip has columns 0 and 1 below row 0, the right strip rows 0 and 1 to the right of column 3, and the up strip columns 1 and 2 above row 3. For \(O\), the corresponding strips have columns 2 and 3 below row 0, rows 3 and 4 to the right of column 5, and columns 4 and 5 above row 4. The shared missing position \(q_1=q_2\) in \(O\) creates no shared exterior vertex or edge; the closest vertices of those two strips are diagonally separated.
+
+All three \(p_i\) of each cluster have identical checkerboard parity. Translate the even-type cluster to make its ports globally even, and the odd-type cluster to make its ports globally odd. Thus the two exterior even-type terminals have parities odd and even respectively, while the only attached exterior odd-type terminal is globally even.
+
+\begin{lemma}\label{clusters}
+In either cluster, each pair \(p_i,p_j\) with \(i\ne j\) admits precisely one Hamilton path with these endpoints. In the even-type cluster that path contains the edge \(p_kq_k\) for the remaining index \(k\).
+\end{lemma}
+\begin{proof}
+The following finite table gives all six unique paths. Coordinates \((x,y)\) are indicated by the two-digit word \(xy\). The longer rows wrap for display only.
+\begin{center}\small
+\begin{tabular}{ccl}
+cluster & endpoints & path word\\\hline
+\(E\)&0,1&10 00 01 11 12 02 03 13 23 33 32 31 21 20 30\\
+\(E\)&0,2&10 00 01 02 03 13 12 11 21 20 30 31 32 33 23\\
+\(E\)&1,2&30 20 10 00 01 02 03 13 12 11 21 31 32 33 23\\[2pt]
+\(O\)&0,1&20 10 11 01 02 03 04 14 13 23 24 34 44\\
+&&43 33 32 22 21 31 41 40 50 51 52 53\\
+\(O\)&0,2&20 10 11 01 02 03 04 14 13 23 24 34 33\\
+&&32 22 21 31 41 40 50 51 52 53 43 44\\
+\(O\)&1,2&53 52 51 50 40 41 31 32 22 21 20 10 11\\
+&&01 02 03 04 14 13 23 24 34 33 43 44\\\hline
+\end{tabular}
+\end{center}
+For a fixed target \(t=p_j\), let \(F(v,A)\) count simple paths from the current vertex \(v\), with visited set \(A\), to \(t\) that visit every remaining vertex. Its exhaustive integer recurrence is
+\[
+ F(v,A)=\begin{cases}
+ 1 & v=t,\ A=V,\\
+ 0 & v=t,\ A\ne V,\\
+ \displaystyle\sum_{u\sim v,\ u\notin A}F(u,A\cup\{u\})&v\ne t.
+ \end{cases}
+\]
+The adjacency test is Manhattan distance one, and \(V\) is the cluster vertex set. Each next vertex defines a disjoint branch, and reaching the target early cannot contribute a spanning path. Thus the recurrence counts every candidate exactly once. Evaluating \(F(p_i,\{p_i\})\) gives 1 in each of the six cases, with respectively 231, 164, 215, 2301, 3258 and 2927 recursive calls without memoization. The accompanying dependency-free exact Python verifier implements this recurrence, returns the path words, and checks the return-edge condition. The table also exhibits this edge for each \(E\) row. This is an exhaustive finite certificate, not a statistical test.
+\end{proof}
+
+\section{Width-two tentacles}
+A tentacle is a chain of unit square cells, joined along edges, each next cell adding exactly two vertices and no extra adjacency beyond the cell edges. Straight runs and isolated right-angle turns give the usual 2-wide strips in IPS~\cite[Lemma 2.4 and Figure 2.5]{ips}; consecutive strips meet at their corner square. In our arrangement a chain can be built or stripped from either end. Its two extreme terminal edges consist of the two corner vertices at the respective end of the first and last straight runs. It is checkerboard balanced: the initial square has two vertices of each color and each new cell adds one of each.
+
+\begin{lemma}\label{tentacle}
+In a tentacle of this form a spanning Hamilton path joining two extreme terminal corner vertices exists precisely when they have opposite checkerboard parity, and is unique when it exists.
+\end{lemma}
+\begin{proof}
+Existence for compatible extreme corners is IPS Lemma 2.4; incompatible endpoints are impossible by balance. We give a uniqueness argument which works for any prescribed endpoints. Strip a terminal square, whose two free vertices \(a,b\) are each of degree two and adjacent, with respective neighbors \(c,d\) in the remaining graph at the glued edge \(cd\). If neither free vertex is an endpoint, the path must use \(c,a,b,d\); contract this subpath to edge \(cd\). The edge \(cd\) could not also have been present in the original path since that would create a cycle. If just \(a\) is an endpoint, \(b\) must use both of its incident edges, forcing \(a,b,d\); deleting the free vertices moves the endpoint to \(d\). If \(d\) was the other endpoint, that path already joined both endpoints without visiting \(c\), impossible. The case of endpoint \(b\) is symmetric. If both \(a,b\) are endpoints, then the edge \(ab\) cannot be used when other vertices remain; deletion moves the endpoints to \(c,d\). In every possible case a spanning Hamilton path restricts to one in the remaining chain, with endpoint pair determined by the original pair, and the deleted part reinserts uniquely. This proves at most one by induction from a single square. The stripping step may move an endpoint into an arbitrary position in the next square, which poses no issue for this at-most-one assertion; parity sufficiency was invoked only for extreme corners via the IPS lemma.
+\end{proof}
+
+For each macroedge of \(B\), put a tentacle between the corresponding ports of its even and odd clusters. The two attachments at its even end and the one at its odd end are the only three cut edges. A spanning cycle uses a positive even number of these, hence exactly two. Its restriction to the tentacle must be a spanning path (a detached cycle component is impossible). The parity assignments give precisely two allowed choices: the two even-end terminals, called \emph{return}; or the even-end \(p\)-terminal and odd-end \(p\)-terminal, called \emph{cross}. The even-end \(q\)-terminal and odd-end terminal have the same parity and cannot be paired. Lemma~\ref{tentacle} gives unique paths in the two permitted states. In particular the odd-end attachment is used only for cross, and the even-end \(q\)-attachment only for return.
+
+\section{Induced geometric realization}
+We justify that the abstract assembly above can be realized in polynomial size as an induced lattice graph. IPS Lemma 2.2 gives a polynomial-time parity-preserving orthogonal lattice embedding of a planar bipartite subcubic graph into a polynomial-size rectangular grid, with edge paths vertex-disjoint except at common endpoints. Coalesce collinear steps into maximal straight runs, and scale every coordinate by 1000. Each maximal run now has length at least 1000, and nonincident grid paths or nonincident portions of a simple path that did not meet have separation at least 1000. At each vertex the three departing directions are distinct.
+
+Place the prescribed cluster close to each scaled vertex (all its vertices within distance 10), rotated or reflected to match the three cyclically ordered departing directions, and translated by an extra unit if needed for the port parity. Disjoint vertex boxes of radius 100 surround these clusters. Start the tentacle at each port with the prescribed two exterior vertices and extend its first straight strip outward to distance 100 along the departing axis. The exact coordinate checks in Section 2 establish no accidental cluster or interstrip adjacency. The three outgoing strips have separated corridors before making any adjustments.
+
+For clarity, we describe a concrete way to join these end strips along each scaled edge path. Use a sequence of unit cells, represented by their integer lower-left coordinates. Along a maximal horizontal or vertical run of the scaled path, use the cell row or column with perpendicular offset 25 from its supporting axis, taking the positive coordinate direction on that axis. At a bend connect the two perpendicular cell-center lines at their intersection, using the single shared turn cell. The half-unit convention of cell centers is equivalent to using the integer lower-left coordinates; it changes displacements by at most one. Near either endpoint the prescribed initial/final strip offset has magnitude at most 10. At distance 100 from the endpoint use two right-angle turns, shifting laterally to the chosen main offset and then resuming the main direction. At the final endpoint reverse this operation. Such a shift has length at least 14, so the two turns are well separated. The endpoint adjustments are separated by hundreds of units from the next bend, or from each other when the path is a single run. Two incident outgoing directions retain disjoint corridors at the adjustment distance. Every run lies within 50 units of its scaled axis, apart from the explicitly described local vertex placement. Distinct nonincident scaled paths or nonincident runs have much larger separation. Thus the cells form a single unit-cell chain along each edge, in polynomial space, and no different edge chains accidentally touch.
+
+We verify inducedness also along the same chain. A straight run adds successive cells along a shared edge and introduces two new vertices at every step. At an isolated right-angle turn the consecutive cells form a one-cell-wide L band; locally the three cells around the turn form an L triomino. The possible shared vertex of the first and third cells is already on their glued boundary. The missing fourth cell of the local \(2\times2\) block has its exterior corner absent, so the unit edges among present vertices are precisely the cell edges. The same check applies to rotations and reflections. Consecutive turns are separated by long straight runs, including the short lane shifts of length at least 14; nonincident runs have large separation. Hence there can be no other overlapping vertices or additional unit-distance edges. The chain and its reverse satisfy the attachment property of Lemma~\ref{tentacle}. Grouping consecutive cells into straight strips gives the IPS tentacle with corner-square overlaps. At cluster ends the adjacency is exactly the specified two or one links, since the initial outward strips were explicitly checked. Taking the union of the cluster and tentacle vertex sets with \emph{all} unit-distance edges therefore gives precisely the assembly used in the proof. No edge deletion is required. The number of cells per path is polynomial in the IPS drawing size, since the scaling is constant and only bounded detours per bend or endpoint were introduced.
+
+\section{The global cycle bijection}
+Let \(P\) be a Hamiltonian cycle in the resulting grid graph. Every tentacle must be cross or return as above. Consider a cluster together with all tentacles returning to it (returns only occur at even-type clusters). The cycle edges leaving this region consist of one attachment for each cross tentacle at the cluster. The count is even and positive, since another cluster lies outside the region (simple cubic graphs have at least four vertices) and the spanning cycle is connected. Thus exactly two of the three incident macroedges are cross.
+
+Contract each return path with its two attachment edges to the original port edge \(p_kq_k\). This edge cannot simultaneously have been used directly by the cycle, since the direct edge and return path would form a detached cycle. The local segment after contraction is a spanning path of the cluster between the two cross ports: the original region had two used cut edges and no detached cycle. Lemma~\ref{clusters} gives precisely one such path. At an odd cluster no return contraction is needed. Contract all cluster paths to their corresponding vertices and all cross tentacles to original edges. The result is a connected spanning 2-regular subgraph of \(B\), hence a Hamiltonian cycle \(C\).
+
+Conversely each Hamiltonian cycle \(C\) of \(B\) selects two cross ports per cluster and assigns every unselected macroedge a return to its even end. Take the unique cluster path between the selected ports. At each even cluster the path contains the unused port's edge \(p_kq_k\) by Lemma~\ref{clusters}; replace it by the unique return path and attachments. Insert all cross paths and attachments. Every cluster vertex and every tentacle vertex is visited, with degree two everywhere, and the resulting subgraph is connected because \(C\) is connected. It is a Hamiltonian cycle. These operations are inverse, giving an exact bijection on cycle edge sets.
+
+\section{Every clue transfers at unit cost}
+Fix corresponding cycles \(P\) and \(C\). For any edge in a tentacle or one of its attachments, the indicator of its membership in \(P\) depends only on whether the corresponding macroedge \(e\) belongs to \(C\); the two states have unique internal traversals. It is therefore constant, \(\mathbf{1}_{e\in C}\), or \(\mathbf{1}_{e\notin C}\). An internal cluster edge has membership determined by which of the three incident macroedges is omitted in \(C\). The unique cluster paths and the specified return replacement ensure this, including the deleted port edge of an even cluster. On a set of three possibilities every Boolean function is constant, the indicator of a singleton, or its complement. The singleton corresponding to omitted macroedge \(e\) is exactly \(\mathbf{1}_{e\notin C}\). Thus every edge in the target has a membership predicate that is constant or a single literal of an original edge.
+
+Map any target clue set that has a positive survivor count to Mixed-mode clues in \(B\) according to these predicates. True constant conditions can be dropped. A false constant or opposite-polarity conflict is impossible if some cycle survives. Repeated identical clues collapse. The mapped set has cost at most the original and has exactly the same survivor count, by the cycle bijection and the predicates just established.
+
+Conversely take a feasible Mixed set of clues in \(B\). For macroedge \(e\), let \(c_e\) be its cross-only attachment (at the odd end) and \(r_e\) its return-only attachment (the even-end \(q\)-link). In every corresponding cycle precisely one of these links is used. Hence an original inclusion or exclusion clue can be enforced with a single target clue, in any of the three models:
+\[
+\begin{array}{c|cc}
+\text{source requirement} &\text{target Include}&\text{target Exclude}\\\hline
+e\text{ used}&c_e\text{ used}&r_e\text{ avoided}\\
+e\text{ avoided}&r_e\text{ used}&c_e\text{ avoided}
+\end{array}
+\]
+Target Mixed may use either column. Distinct macroedges have distinct attachments, so the lifting preserves cost exactly. These two directions prove equality of minimum costs for each positive prescribed number of survivors, including infeasibility; no claim is made for zero survivors.
+
+By Nagao et al.~\cite[Theorem 4]{source}, Mixed PAU-HC is \(\Sigma_2^P\)-hard for planar cubic bipartite graphs. The constructed grid graph has the same decision at the source clue budget in each of the three target models. Membership in \(\Sigma_2^P\) holds as in the source: existentially choose legal clues and a compatible cycle, universally rule out a distinct compatible cycle. This proves Theorem~\ref{main}.
+
+\section*{Scope and verification}
+The exact optimization reduction is from the Mixed source optimum, not necessarily from the separate source Include or Exclude optima. The graph is an induced square grid graph; no degree-three, solid-grid, full rectangular grid, or ETH-width lower bound is asserted. The classical grid drawing, cross/return framework, and existence of tentacle paths are credited to IPS. The more recent parsimonious grid HC results are credited; our distinct ingredients are the two explicit unique-path clusters and the edgewise clue conversion. The six local counts and prescribed return attachments were independently reproduced by exact enumeration. Two independent mathematical reconstructions checked the global bijection, geometric inducedness, and both clue polarities. This manuscript was developed with AI assistance. Priority screening is provisional; no complete Lean formalization or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{source} A. Nagao, H. Ono, K. Seto and K. Umebayashi, Pre-assignment Problem for a Unique Hamiltonian Cycle, arXiv:\href{https://arxiv.org/abs/2612.18364}{2612.18364}, 2026.
+\bibitem{ips} A. Itai, C. H. Papadimitriou and J. L. Szwarcfiter, Hamilton paths in grid graphs, \emph{SIAM Journal on Computing} 11 (1982), 676--686. \href{https://doi.org/10.1137/0211056}{DOI:10.1137/0211056}.
+\bibitem{asp} MIT Hardness Group, J. Brunner, L. Chung, E. D. Demaine, D. Hendrickson and A. Tockman, ASP-Completeness of Hamiltonicity in Grid Graphs, with Applications to Loop Puzzles, FUN 2024. \href{https://doi.org/10.4230/LIPIcs.FUN.2024.23}{DOI:10.4230/LIPIcs.FUN.2024.23}; arXiv:\href{https://arxiv.org/abs/2405.08377}{2405.08377v2}.
+\end{thebibliography}
+\end{document}
