@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\vol}{\operatorname{vol}}
+\title{High-order Gaussian cluster anti-concentration without regression sign conditions}
+\author{}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a dimension-uniform finite-margin bound for the probability that at least $k$ Gaussian scores are within $\eta$ of their maximum. The only nondegeneracy assumption is a lower singular-value bound on zero-sum contrasts of every $k$ scores; covariance singularity, arbitrary means and arbitrary signs of regression coefficients are allowed. The bound has power $k-1$ and grows as at most $(\sqrt{\log p})^{k-1}$, where $p$ is the number of coordinates. We combine a weighted Gaussian face estimate obtained by an elementary proximal change of variables with a uniform-jitter comparison that transfers infinitesimal gap probabilities to arbitrary margins.
+\end{abstract}
+
+\section{Main result}
+Write the scores as
+\[
+ X_i=\mu_i+a_i^TZ,\qquad i=1,\ldots,p,
+\]
+with $Z$ standard normal in $\mathbb R^d$. No invertibility of the Gaussian covariance is assumed. Order the scores decreasingly. For $p\ge k\ge2$ define the contrast lower bound
+\[
+ \sigma=\min_{\substack{S\subset\{1,\ldots,p\}\\|S|=k}}
+ \inf_{\substack{\sum_{i\in S}u_i=0\\\sum_{i\in S}u_i^2=1}}
+       \left\|\sum_{i\in S}u_i a_i\right\|.
+\]
+We assume $\sigma>0$. It suffices that every $k$ by $k$ principal covariance submatrix have minimum eigenvalue at least $\sigma^2$, but the contrast condition is weaker. Put
+\[
+ K=\conv\{a_1,\ldots,a_p\},\qquad
+ M=\max_i\|a_i\|,\qquad W=\E\max_i a_i^TZ.
+\]
+We may subtract any common slope from all scores; it does not change their gaps or the contrast bound. In particular one may center the slope set to minimize $M$. Its width $W$ is unchanged by this translation.
+
+Shen \cite{Shen} proves high-order anti-concentration bounds, including under singular covariances, with further conditions on covariance signs, regressions, or Gaussian comparison. The theorem below does not impose those additional conditions. It concerns the probability of a near-top cluster, at gap zero, rather than a uniform translated interval estimate.
+
+\begin{theorem}
+For every fixed $k\ge2$ there is a constant $A_k<\infty$ such that for every $p\ge k$, all score laws as above with $\sigma>0$, and all $\eta>0$,
+\begin{align}
+ \Pp(X_{(1)}-X_{(k)}\le\eta)
+ &\le\min\left\{1,A_k
+       \left(\frac{\eta(W+M)}{\sigma^2}\right)^{k-1}\right\} \tag{1}\\
+ &\le\min\left\{1,A_k'
+       \left(\frac{\eta M\sqrt{\log(p+1)}}{\sigma^2}\right)^{k-1}\right\}. \tag{2}
+\end{align}
+Both constants are independent of the means, the dimension and the other covariance parameters. Writing $r=k-1$ and $\kappa_r$ for the Euclidean unit-ball volume, one possible choice in (1) is
+\[
+ A_k=4^r e^{3/2}\kappa_r\left(\frac{\sqrt{k}}2\right)^r
+                  \frac{r!}{\sqrt k}.
+\]
+\end{theorem}
+The power of $\eta$ is exact at fixed finite dimension: the companion face theorem \cite{Face} shows that under this contrast condition the small-gap exponent is always $k-1$, regardless of the means. We do not optimize the constants or the dependence on $k$.
+
+\section{Infinitesimal coefficient}
+We recall the relevant formula from \cite{Face}. Let the lifted polytope be
+\[
+ P=\conv\{(a_i,\mu_i):1\le i\le p\}.
+\]
+A face $F$ is upper if it is exposed by a vector $(z,1)$ for some $z\in\mathbb R^d$. Count all labels on it, including repetitions and points that are not vertices; let $I_F$ be its set of labels and
+\[
+ F_a=\conv\{a_i:i\in I_F\},\qquad E_F=\operatorname{span}\{a_i-a_j:i,j\in I_F\}.
+\]
+The closed normal slice
+\[
+ N_F=\{z:(z,1)\text{ exposes a face containing }F\}
+\]
+has affine direction $E_F^\perp$, and $\dim E_F=\dim F$. Its relative interior exposes precisely $F$. For $|I_F|\ge k$ define
+\[
+ Q_{F,k}=\left\{v\in E_F:
+   \max_{i\in I_F}a_i^Tv-
+   \big(k\text{-th largest of }a_i^Tv,\ i\in I_F\big)\le1\right\}.
+\]
+Every set of $k$ slopes is affinely independent by the contrast assumption. The smallest dimension of an upper face carrying $k$ labels is therefore $r=k-1$, including arbitrary means. For these minimal faces $Q_{F,k}$ is bounded. The exact infinitesimal coefficient is
+\begin{equation}
+ L(\mu):=\lim_{\delta\downarrow0}
+ \delta^{-r}\Pp(X_{(1)}-X_{(k)}\le\delta)
+   =\sum_{\substack{F\text{ upper}\\\dim F=r,\ |I_F|\ge k}}
+      \vol_r(Q_{F,k})\int_{N_F}\varphi_d(z)d\mathcal H^{d-r}(z). \tag{3}
+\end{equation}
+The formula is a positive sum over faces, and the transverse factor is the volume of the full near-top set, not a sum over its subsets. The independent standard Gaussian case of the infinitesimal coefficient is classical; see Kabluchko and Zaporozhets \cite{KZ}, Proposition 4.1.
+
+We next bound the ratio of the transverse factor to the slope-face volume. Given $v\in Q_{F,k}$ there are $k$ labels $S$ in $F$ whose projected scores all lie within an interval of length one. Their centered vector of scores has Euclidean norm at most $\sqrt k/2$, since the variance of any numbers in an interval of length one is at most $1/4$. The linear map
+\[
+ T:\{u\in\mathbb R^S:\sum u_i=0\}\longrightarrow E_F,\qquad
+ Tu=\sum_{i\in S}u_i a_i
+\]
+has domain and range of dimension $r$ and minimum singular value at least $\sigma$. Its transpose sends $v$ into the centered vector of scores $(a_i^Tv)_{i\in S}$. Hence $\|v\|\le\sqrt k/(2\sigma)$. In particular this bound holds for the entire transverse set, without a penalty for its possible union structure:
+\[
+ \vol_r(Q_{F,k})\le\kappa_r\left(\frac{\sqrt k}{2\sigma}\right)^r.
+\]
+On the other hand the simplex with these $k$ slope vertices has volume at least $\sigma^r\sqrt k/r!$: the standard simplex in the hyperplane $\sum u_i=1$ has volume $\sqrt k/r!$, as is seen from the determinant $k$ of its edge Gram matrix, and the map into the slopes multiplies $r$-volumes by at least $\sigma^r$. Thus
+\begin{equation}
+ \vol_r(Q_{F,k})
+ \le D_k\sigma^{-2r}\vol_r(F_a),\qquad
+ D_k=\kappa_r(\sqrt k/2)^r r!/\sqrt k. \tag{4}
+\end{equation}
+
+\section{A weighted Gaussian face estimate}
+We give an elementary weighted estimate for the particular normal slices that arise here. It is related to the more general weighted Gaussian polyhedral-skeleton and Hessian measure problem \cite{Zhang}; the argument below only needs convex subgradient monotonicity and a Gaussian moment bound.
+
+Set $f(z)=\max_i(\mu_i+a_i^Tz)$. For $z\in\relint N_F$ its convex subdifferential is exactly $F_a$. For a fixed $t>0$, consider the map
+\[
+ (z,a)\longmapsto x=z+t a,
+ \qquad z\in\relint N_F,\quad a\in\relint F_a.
+\]
+This map is injective, even when the pairs range over different upper faces. Indeed, if $z+t a=z'+t a'$, monotonicity of the subdifferential gives
+\[
+ 0\le(z-z')^T(a-a')=-t\|a-a'\|^2.
+\]
+So $a=a'$ and $z=z'$, and the two relative interiors expose the same face. The tangent directions of $N_F$ and $F_a$ are orthogonal complements. On the displayed product for a face of dimension $r$ the full-dimensional Jacobian is therefore $t^r$. Boundaries can be omitted since they have the corresponding surface measure zero. Images for different faces are disjoint.
+
+Let $h_K$ be the support function of $K$. Under this change of variables,
+\[
+ \varphi_d(z)=\varphi_d(x)\exp(t x^Ta-t^2\|a\|^2/2)
+            \le \varphi_d(x)e^{t h_K(x)}.
+\]
+For any collection of upper faces of dimension $r$, summing the integrals over the disjoint images yields
+\begin{equation}
+ t^r \sum_F\vol_r(F_a)\int_{N_F}\varphi_d(z)d\mathcal H^{d-r}(z)
+ \le \E e^{t h_K(Z)}. \tag{5}
+\end{equation}
+This argument does not require a bounded normal slice, or even the surjectivity of the change of variables.
+
+The support function is $M$-Lipschitz, so the standard Gaussian concentration moment inequality \cite{Ledoux} gives
+\[
+ \E e^{t h_K(Z)}\le \exp(t W+t^2 M^2/2).
+\]
+Here $W\ge0$ since the support function dominates any one slope's linear functional in expectation. The contrast assumption implies $M>0$. Choosing $t=(W+M)^{-1}$ in (5), then combining with (3)--(4), gives
+\begin{equation}
+ L(\mu)\le e^{3/2}D_k\left(\frac{W+M}{\sigma^2}\right)^r. \tag{6}
+\end{equation}
+In particular this bound holds for every possible mean vector with the same slope vectors.
+
+\section{From infinitesimal gaps to finite margins}
+The following comparison is the key to passing from the uniform-in-means coefficient bound to an all-margin probability estimate. It concerns deterministic scores and independent uniform perturbations, without any Gaussian assumption.
+
+\begin{lemma}[Uniform-jitter comparison]
+Let $x_1,\ldots,x_p$ be fixed reals such that their largest and $k$-th largest values differ by at most $\eta>0$. Let $U_i$ be independent uniforms on $[0,2\eta]$, and write $Y_i=x_i+U_i$. Then
+\begin{equation}
+ \lim_{\delta\downarrow0}\delta^{1-k}
+ \Pp(Y_{(1)}-Y_{(k)}\le\delta)\ge(4\eta)^{1-k}. \tag{7}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $\ell=2\eta$. Denote the distribution function of $Y_i$ by $F_i$ and its density by $f_i$, which equals $1/\ell$ inside its supporting interval and zero outside. First, for arbitrary fixed scores, the exact leading coefficient of this independent continuous gap is
+\begin{equation}
+ L_U(x)=
+ k\sum_{S:|S|=k}\int_{\mathbb R}
+       \prod_{s\in S} f_s(t)\prod_{i\notin S}F_i(t)\,dt . \tag{8}
+\end{equation}
+To verify (8), partition by the unique maximum label and its value $t$. For an event with exactly $k-1$ additional observations in $[t-\delta,t]$, select those labels and put all remaining observations below $t-\delta$. Divide by $\delta^{k-1}$ and use
+\[
+ \frac{F_i(t)-F_i(t-\delta)}{\delta}\longrightarrow f_i(t)
+ \quad\text{for almost every }t.
+\]
+The quotients are bounded by $1/\ell$, so dominated convergence applies to the integral against the maximum label's density. The probability of at least $k$ additional nearby observations is $O_p((\delta/\ell)^k)$ by the same conditioning and a union bound; it does not contribute to the coefficient. Grouping the terms by the $k$ chosen labels gives factor $k$ in (8).
+
+Subtract the largest original score from all scores so that $x_{(1)}=0$. Put $t_k=x_{(k)}+\ell\ge\eta$, and $H(t)=\prod_i F_i(t)$. For $t\in(0,t_k)$ all the distribution function values are positive, and at least $k$ of the supporting intervals are active. For the active indices put $q_i=1/F_i(t)\ge1$ and denote by $e_s(q)$ the elementary symmetric polynomial of order $s$ in these quantities. Almost everywhere in that interval,
+\[
+ H'(t)=H(t)\ell^{-1}e_1(q),\qquad
+ \text{coefficient integrand in (8)}
+       =k\ell^{-k}H(t)e_k(q).
+\]
+Because at least $k$ indices are active and every $q_i\ge1$,
+\[
+ k e_k(q)=\sum_i q_i e_{k-1}(q_{\ne i})\ge e_1(q).
+\]
+Therefore the integrand of (8) is at least $\ell^{1-k}H'(t)$ on this interval.
+
+Now $H(0)=0$ since some original score is zero. At $t_k$, at most $k-1$ indices have upper support endpoint strictly above $t_k$; every other CDF is one. For the partial CDFs,
+$F_i(t_k)=(t_k-x_i)/\ell\ge\eta/\ell=1/2$. Thus
+$H(t_k)\ge2^{-(k-1)}$. Integrating the bound for the coefficient integrand proves
+\[
+ L_U(x)\ge\ell^{1-k}(H(t_k)-H(0))\ge(4\eta)^{1-k}.
+\]
+All endpoint equalities affect sets of integration measure zero only.
+\end{proof}
+
+\section{Proof of the finite-margin bound}
+Take the original Gaussian scores $X$ and, independently, the uniforms $U_i$ on $[0,2\eta]$. Conditional on $X$, the preceding lemma applies on the event that the original gap is at most $\eta$. Fatou's lemma gives
+\begin{equation}
+ (4\eta)^{1-k}\Pp(X_{(1)}-X_{(k)}\le\eta)
+ \le\liminf_{\delta\downarrow0}\delta^{1-k}
+       \Pp((X+U)_{(1)}-(X+U)_{(k)}\le\delta). \tag{9}
+\end{equation}
+Conditional on $U=u$, the scores $X+u$ are Gaussian with exactly the same slope vectors and contrast lower bound, and mean vector $\mu+u$. Their infinitesimal coefficient is bounded by (6), uniformly in $u$. We justify passage through the expectation over $U$ using a crude finite-$p$ bound, used here only for domination.
+
+For each set $S$ of $k$ labels, fix $s_0\in S$ and form the $r$-vector of contrasts $D_S=(X_i-X_{s_0})_{i\in S\setminus\{s_0\}}$. For any vector $\theta\in\mathbb R^r$, the corresponding zero-sum coefficient vector on the $k$ labels has squared norm
+$\theta^T(I_r+{\bf1}{\bf1}^T)\theta$. Hence
+\[
+ \Cov(D_S)\succeq \sigma^2(I_r+{\bf1}{\bf1}^T).
+\]
+Its Gaussian density is bounded by $(2\pi)^{-r/2}\sigma^{-r}/\sqrt k$, independently of its mean. If $S$ is the set of $k$ near-top labels, its contrasts all have absolute value at most $\delta$. A union bound therefore gives
+\[
+ \delta^{-r}\Pp(X_{(1)}-X_{(k)}\le\delta)
+ \le \binom pk 2^r (2\pi)^{-r/2}\sigma^{-r}/\sqrt k.
+\]
+This bound also holds after any deterministic shift of the means. It is finite for fixed $p$ and therefore supplies an integrable dominating constant for the averaging over the independent uniform shifts. Consequently the limit on the right of (9) is $\E_U L(\mu+U)$, bounded uniformly by (6). This yields (1) with $A_k=4^r e^{3/2}D_k$, and the elementary Gaussian exponential-moment bound
+\[
+ W=\E\max_i a_i^TZ\le M\sqrt{2\log p}
+\]
+gives (2).
+
+Although the proof used the crude finite-$p$ domination to justify passing a limit through the mean perturbations, the resulting constant does not involve this domination bound. Thus (1)--(2) hold simultaneously for every finite $p$, including arbitrarily varying dimensions and covariance matrices under the stated contrast condition. There is no hidden restriction relating the margin to the dimension.
+
+\begin{thebibliography}{9}
+\bibitem{Shen} S. Shen, Near-optimal clusters in dependent Gaussian vectors, arXiv:2612.44832v1, 2026.
+\bibitem{Face} The exact small-gap law for Gaussian near-maximizers: upper faces and conditional tie geometry, companion manuscript, 30 December 2026.
+\bibitem{KZ} Z. Kabluchko and D. Zaporozhets, Expected volumes of Gaussian polytopes, external angles, and multiple order statistics, arXiv:1706.08092, Proposition 4.1.
+\bibitem{Zhang} S. Zhang, Gaussian averages of Hessian measures and Nazarov-type bounds for skeleta of polyhedra, Hexagon Mathematics 2612.04319v1, 2026.
+\bibitem{Ledoux} M. Ledoux, \emph{The Concentration of Measure Phenomenon}, Mathematical Surveys and Monographs 89, American Mathematical Society, 2001.
+\end{thebibliography}
+\end{document}

@@ -198,4 +198,6 @@
 | Probability | [Gaussian near-optimal clusters](Probability/Shen-GaussianNearOptimalClusters-ExactFaceExponent-ConditionalTieGeometry-20261230/README.md): exact small-gap exponent from upper-face dimension, positive leading constant, and limiting conditional tie geometry for arbitrary singular/noncentral Gaussian vectors. |
 | Combinatorics | [Ahrens quarter-turn queens](Combinatorics/Ahrens-QuarterTurnQueens-ForgottenQuestionsIIQ18-EventuallyAllAdmissibleOrders-UniformCompletion-20261230/README.md): eventual even existence, classical odd Huff solution, uniform small partial matching completion and logarithmic count Θ(n log n); finite even gap remains. |
 
+| Probability | [Gaussian cluster finite-margin anticoncentration](Probability/Shen-GaussianNearOptimalClusters-ContrastOnly-FiniteMargin-Anticoncentration-20261230/README.md): contrast-only singular-value condition gives uniform all-margin order η^{k−1} with Gaussian width, no regression or covariance-sign restriction. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
