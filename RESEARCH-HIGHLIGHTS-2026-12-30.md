@@ -49,5 +49,6 @@
 | Probability | [Random Fibonacci tiling limit laws](Probability/AmitGebreHousholderEtAl-RandomFibonacciTilings-AllCenteredLimitLaws-CantorScalingField-20261230/README.md): complete centered subsequential-law space, phase-dependent Cantor field, and exponential total variation. |
 | Number theory and probability | [Random polynomial LCM with copying](Number-Theory/WangYangZhou-RandomPolynomialLCM-Memory-AllFixedDensityAndRareBoundaryLaws-20261230/README.md): all fixed-density memory phase distributions and both rare boundary laws via a universal marked birth process. |
 | Formal geometry | [Exact exponent-two lattice phase](Geometry/WangZhang-AdmissibleLpLatticeBalls-ExactSparsePhases-PrescribedAbelianQuotients-20261230/Lean/BinaryLatticeExactPhase/README.md): actual Construction-A subgroup/quotient equivalence, closed-ball admissibility and exact Griesmer feasibility. |
+| Mathematical physics | [Complete lattice threshold energy hierarchy](Mathematical-Physics/RecurrentNetworks-SpectralThreshold-ExactConductanceCrossingMultiplicity-TwoBosonApplication-20261230/AllMultiplicityEnergyHierarchy/README.md): exact exponential, logarithmically corrected and linear gap scales for arbitrary bounded threshold multiplicity, with all generalized-eigenvalue coefficients. |
 
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

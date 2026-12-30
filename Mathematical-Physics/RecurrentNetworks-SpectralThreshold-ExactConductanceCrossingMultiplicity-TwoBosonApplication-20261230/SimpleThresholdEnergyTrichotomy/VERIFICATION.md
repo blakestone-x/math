@@ -1,0 +1,7 @@
+# Verification record
+
+* Frozen simple-threshold proof exact14736 bytes, 2026-12-30. Root and independent priority worker passed cold proof reconstructions: massive trace inverse and pointwise limit; normalized Green constant 1/(4π sqrt κ1κ2); block inverse and constant at infinity; dipole and square-integrability dichotomy; exact angular/radial factor 1/(8π sqrt κ1κ2); first variation and joint anisotropic error estimates; PSD Schur correction and scale squeeze. Uniform arbitrary-direction corollary follows the same analytic first variation and estimates, as checked by root.
+* Direct source arXiv:2612.33005v1 exact Theorem 6.1 comparison count credited; no larger-sector simplicity assumed. Recurrent trace derivation linked by immutable main PDF. Source primary and direct own/live WRS (14,045 entries) exact gate clear.
+* Focused historical/current exact anisotropic coefficient search found no matching theorem. Mandatory adjacent prior Simon 1976 weak coupling, Lakaev–Bach–de Siqueira Pedra arXiv:2004.08813 threshold birth under coupling/quasi-momentum, Kholmatov–Lakaev–Almuratov arXiv:2201.02800 special lattice threshold cases, and Nomura–Taira arXiv:1909.10014 threshold multipole expansion are explicitly credited. Provisional priority findings, not external review.
+* Two clean final pdfLaTeX passes; no warnings, overfull/underfull boxes or errors. Six rendered pages visually inspected.
+* No Lean formalization or external peer review asserted.
