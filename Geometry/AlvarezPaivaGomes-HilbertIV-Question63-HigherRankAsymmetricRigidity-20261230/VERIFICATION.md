@@ -1,0 +1,9 @@
+# Verification and priority scope
+
+- Exact frozen theorem proof independently reconstructed by the root, discovery and proof lanes, all HARD. Compact restricted-root decomposition and maximal-flat compactness additionally derived directly by simultaneous skew-ad diagonalization and involution (no classification by type).
+- Original primary arXiv:1809.02783v1 §6.3 lines455–466 read directly: rank>1 Theorem III reversible prior and explicit odd-part obstacle. The manuscript resolves the higher-rank branch; source literal rank-one wording not claimed. Published metadata J Topol Anal16(2024), DOI10.1142/S1793525321500552 verified; publisher body inaccessible, exact quotation scoped to v1.
+- Prior source Cor5.4/ThmIII compact-flat mechanism, classical Hamel/Euler variational equation, Entov–Polterovich arXiv0906.4901 and Ben Simon–Hartnick1411.1357 Lie quasi-states credited, including stronger classical Gleason special case. Helgason compact symmetric-space structure credited, with root details proved directly.
+- Focused historical and rolling recent source/author searches found no matching higher-rank asymmetric theorem or C¹-off-origin general compact Cartan-quasilinear result. Author 2021 arXiv2106.10095v2 and slides treat different reversible/Zoll/smooth settings; 2608.08387 Gomes recent no Hilbert discussion. Own exact source/author checks zero before this family's publication. Fresh direct raw WRS 14,045 entries: exact arXiv:1809.02783, DOI, Álvarez Paiva, Lie quasi-state, Cartan-quasilinear, higher-rank projective all zero (proof lane). No absolute novelty warranty.
+- No rank-one or continuous nondifferentiable higher-rank rigidity claim; no external researcher contact.
+
+- Root restored exact TeX and rendered four pages; only macro name and hyperlink presentation changed, with no theorem or proof edits. Final PDF compiled cleanly and visually inspected.
