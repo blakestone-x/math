@@ -1,0 +1,8 @@
+# Verification and source scope
+
+- Exact theorem note: 11,375 bytes, frozen Dec 30, 2026. Two independent mathematical audits passed; one verifier reconstructed the theorem from the statement before reading the proof.
+- Checked: central radical commutator annihilation, relative alternating differential factorization, Frobenius degree divisibility, all dimension realizations, Ore quotient ideal intersection via polynomial syzygy, radical and center, fixed-basis isomorphism uniqueness.
+- Source directly checked: A. N. Abyzov, O. V. Lyubimtsev, A. A. Tuganbaev, arXiv:2612.43398v1, Example 1.4 (characteristic 2, F=F2(s,t), u=v=0), Lemma 2.2 and introduction. Their general minimal dimension six concerns the class without the central-radical hypothesis.
+- Mandatory earlier proof: J. Jelisiejew, On commutativity of ideal extensions, Comm. Algebra 44 (2016), 1931–1940; actual arXiv:1305.3024v1 Theorem B, Proposition 9/Corollary 10, Proposition 12. The central-by-field derivation criterion and triangular square-zero construction are known; the relative finite-dimensional formulation and dimension consequences are applications, with new exact minimum-dimensional parameterization.
+- Historical exact searches for the source and parameter classification produced no matching result beyond the source example and known central ideal extension theory. Own repository exact source/title search clear. Direct WRS index, 14,045 entries, exact source/title/topic clear Dec 30, 2026. These are bounded priority checks.
+- Twice compiled successfully; 4 pages rendered and visually inspected; no TeX warnings/overfull/underfull lines.

@@ -11,3 +11,5 @@ Exact marked Poisson extremes and one-stable sums for products of k regular cont
 The main distinction from prior work is the nonconventional product limit law for dependent Gauss digits and arbitrary diverging rows. Classical single-digit extreme-value theory, consecutive-product laws, independent-variable polynomial stable laws of Kifer–Varadhan, nonconventional rare-cylinder Poisson results, and Hussain–Shulga metrical work on arithmetic progression products are credited. No fixed-adjacent-product or full Skorohod process theorem is claimed.
 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
+
+[General heavy-tailed ψ-mixing product theorem](../../Probability/KiferVaradhanHussain-PsiMixingHeavyTailProducts-MarkedDirichletPoissonJointStableLimits-20261230/README.md).
