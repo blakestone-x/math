@@ -1,0 +1,9 @@
+import YankMinimum
+
+#print axioms YankovskiyMinimum.positive_failure_witness
+#print axioms YankovskiyMinimum.noGap_bound_mono
+#print axioms YankovskiyMinimum.nonsquarefree_noGap_three
+#print axioms YankovskiyMinimum.metabelian_noGap_exclusion
+#print axioms YankovskiyMinimum.exact_minimum_derived_length
+#print axioms YankovskiyMinimum.exact_three_examples
+#print axioms YankovskiyMinimum.exact_three_pgroup_examples

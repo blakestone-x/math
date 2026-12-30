@@ -52,8 +52,8 @@ EXTRA_LIB="${MATHLIB_EXTRA_LIB:-$MATHLIB_LIB}"
 LEAN_PATH="$BUILD:$EXTRA_LIB:$MATHLIB_LIB${DEPS_PATHS:+:$DEPS_PATHS}"
 export LEAN_PATH
 
-modules=(YankBase YankGroup YankCentral YankLift YankNorm YankFinal)
-checkers=(YankBaseCheck YankGroupCheck YankCentralCheck YankLiftCheck CheckNorm CheckFinal)
+modules=(YankBase YankGroup YankCentral YankLift YankNorm YankFinal YankGap YankMinimum)
+checkers=(YankBaseCheck YankGroupCheck YankCentralCheck YankLiftCheck CheckNorm CheckFinal CheckGap CheckMinimum)
 
 cd "$ROOT"
 for mod in "${modules[@]}"; do
@@ -73,9 +73,9 @@ from pathlib import Path
 import re, sys
 
 logdir = Path(sys.argv[1])
-modules = ["YankBase", "YankGroup", "YankCentral", "YankLift", "YankNorm", "YankFinal"]
-checks = ["YankBaseCheck", "YankGroupCheck", "YankCentralCheck", "YankLiftCheck", "CheckNorm", "CheckFinal"]
-counts = [78, 78, 41, 36, 36, 6]
+modules = ["YankBase", "YankGroup", "YankCentral", "YankLift", "YankNorm", "YankFinal", "YankGap", "YankMinimum"]
+checks = ["YankBaseCheck", "YankGroupCheck", "YankCentralCheck", "YankLiftCheck", "CheckNorm", "CheckFinal", "CheckGap", "CheckMinimum"]
+counts = [78, 78, 41, 36, 36, 6, 25, 7]
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 
 def check(name, expected):
@@ -108,8 +108,8 @@ for mod, imp, count in zip(modules, checks, counts):
         raise SystemExit(f"{mod}/{imp}: source and importer reports differ")
     print(f"{mod:14} {count:3} declarations; same {count:3} independent import reports")
 
-assert sum(counts) == 275
-print("PASS: 275 declarations, 550 matching standard-or-fewer axiom reports.")
+assert sum(counts) == 307
+print("PASS: 307 declarations, 614 matching standard-or-fewer axiom reports.")
 PY
 
 printf 'Fresh build and logs: %s\n' "$BUILD"
