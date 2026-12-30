@@ -219,4 +219,6 @@
 
 | Analysis | [Generic full conditional-law simplex](Analysis/WangEtAl-StrongSweeping-GenericPrescribedLaw-FullConditionalProbabilitySimplex-20261230/README.md): at fixed global probability law, tiny sweeping implies residual functions whose weak local conditional-law cluster set is every probability law on the support. |
 
+| Harmonic analysis | [Révész negative feasibility endpoint](Analysis/Revesz-NegativeFeasibilityEndpoint-SharpDegreeAndHeightRates-20261230/README.md): common positive endpoint atom and support gap give matching quadratic finite-degree convergence and sharp inverse-square-root height divergence, with Kim's earlier endpoint and upper bound credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
