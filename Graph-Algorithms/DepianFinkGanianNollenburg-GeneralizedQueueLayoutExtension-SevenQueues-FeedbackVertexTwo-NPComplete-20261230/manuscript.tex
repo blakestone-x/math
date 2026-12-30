@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Independent spine and queue prescriptions are NP-complete\\on graphs of feedback vertex number two}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that generalized Queue Layout Extension is NP-complete even with seven fixed queues, every edge assignment prescribed, and a connected underlying graph of feedback vertex number at most two (hence treewidth at most three). The prescribed spine order is a total order on a subset of vertices, not an arbitrary precedence relation. The reduction from Betweenness forces synchronized copies of an unknown total order across successive blocks, then realizes each betweenness restriction by two nesting tests. This answers the classical complexity part of the independent-prescription question posed by Depian, Fink, Ganian and N\"ollenburg (WG 2025), and implies para-NP-hardness when the number of queues and feedback vertex number are parameters.
+\end{abstract}
+
+\section{Problem and result}
+An $\ell$-queue layout consists of a total order of the vertices of a simple graph and a partition of its edges into $\ell$ queues. No two edges in one queue may be strictly nested: for four distinct vertices $u<v<w<x$, the edges $ux$ and $vw$ cannot have the same queue. Edges sharing a vertex are therefore not nested.
+
+In the generalized extension problem the input is a graph $G$, a total order on a subset $W\subseteq V(G)$, and prescribed queue assignments for a subset of its edges. The task is to extend both prescriptions to an $\ell$-queue layout of $G$. In contrast, ordinary Queue Layout Extension starts with a completely laid-out subgraph. Depian et al.~\cite{queue}, Section 7, explicitly propose independent partial prescriptions; the independent model is also listed as an open complexity question in Pupyrev's survey~\cite{survey}. An algorithm parameterized by the numbers of omitted spine vertices and unassigned edges together with the page count is recorded in~\cite{prior}; the number of omitted spine vertices is unbounded below.
+
+\begin{theorem}
+Generalized Queue Layout Extension is NP-complete with $\ell=7$, even when every edge queue is prescribed and $G$ is connected and has feedback vertex number at most two and treewidth at most three.
+\end{theorem}
+
+We reduce from Betweenness, the classical NP-complete problem of Opatrn\'y~\cite{bet}: given a finite variable set and triples $(a,b,c)$ of distinct variables, choose a total order in which $b$ lies strictly between $a$ and $c$ for every triple.
+
+\section{Synchronizing the unknown orders}
+Let $m$ be twice the number of triples. We may assume $m\ge2$; an empty system maps to a fixed feasible instance. Introduce anchors $t_0,t_1,\ldots,t_{m+2}$ prescribed in this order. The consecutive edges $t_it_{i+1}$ are all in queue 1. In addition, for each variable $z$, make a strand
+\[
+ t_0,v^z_1,v^z_2,\ldots,v^z_m,t_{m+2},
+\]
+a path whose edges are all in queue 1. Distinct strands share only the two terminal anchors. We also make three private strands $A_i,C_i,D_i$ for each $i\in[m]$, with the same length and endpoints. Their roles will be specified below. All internal strand vertices are omitted from the prescribed order.
+
+Call the open interval between $t_j$ and $t_{j+1}$ gap $j$, for $0\le j\le m+1$. The external intervals before $t_0$ and after $t_{m+2}$ are gaps $-1$ and $m+2$. A queue-1 edge between internal strand vertices cannot connect two gaps whose indices differ by at least two, because it would strictly enclose a gate edge: for gaps $i<j$ with $j-i\ge2$, this is $t_{i+1}t_{i+2}$. This includes the external intervals.
+
+In any feasible layout, the gap index of $v^z_1$ is at most 1, since otherwise $t_0v^z_1$ encloses $t_1t_2$. The index of $v^z_m$ is at least $m$, since otherwise $v^z_mt_{m+2}$ encloses $t_mt_{m+1}$. There are exactly $m-1$ internal strand edges, each changing the gap index by at most one. Thus the gap index of $v^z_i$ is exactly $i$, for every $i\in[m]$. We call this gap block $i$.
+
+For any two strands $z,w$, the same-queue edges $v^z_iv^z_{i+1}$ and $v^w_iv^w_{i+1}$ cannot nest. Consequently the relative order of $z,w$ is the same in consecutive blocks. Every block therefore carries a common total order of all strands.
+
+Conversely, every total order of strands, repeated in every block, is feasible in queue 1. Two gate edges are disjoint or meet at an endpoint. An internal strand edge connects consecutive gaps and encloses exactly one gate anchor, so has no nesting with a gate edge. The first and last strand edges can enclose a gate edge only if it shares their terminal anchor. Strand edges connecting the same pair of blocks have their endpoint orders aligned, while edges connecting different pairs have both endpoints in increasing block order or share a terminal. Neither case permits strict nesting. This also proves feasibility for the terminal edges, whose remote endpoints all lie in the first or last block, respectively.
+
+\section{The two betweenness tests}
+For each triple $(a,b,c)$, use two consecutive blocks, one excluding $b$ as earliest and one excluding $b$ as latest. In block $i$, use $a',b',c'$ for the copies of the three variables, and $A',C',D'$ for the block-$i$ copies of the private auxiliary strands $A_i,C_i,D_i$. Add edges $A'C'$ and $b'D'$ in queue 2.
+
+In the not-earliest block impose the five comparisons
+\[
+ a'<A',\qquad c'<C',\qquad b'<D',\qquad A'<D',\qquad C'<D'.
+\]
+We will implement these with queues 3 through 7. If $b$ precedes both $a$ and $c$, the comparisons force both $A'$ and $C'$ strictly inside the interval from $b'$ to $D'$. Queue 2 then has a forbidden nest. Conversely, suppose one of $a,c$ precedes $b$. Place its corresponding auxiliary vertex strictly between that variable and $b'$; put the other auxiliary after its own variable, and put $D'$ after all variables and both auxiliaries. Now $A'C'$ is not inside $b'D'$, and the opposite nesting is impossible because $D'$ is last.
+
+In the not-latest block instead impose
+\[
+ A'<a',\qquad C'<c',\qquad D'<b',\qquad D'<A',\qquad D'<C'.
+\]
+If $b$ follows both $a$ and $c$, then the edge $D'b'$ strictly encloses $A'C'$. Conversely, when $b$ precedes one of $a,c$, put its corresponding auxiliary vertex between $b'$ and that variable; put the other auxiliary before its own variable and put $D'$ first. The queue-2 edges do not nest. Thus the two tests together impose Betweenness.
+
+These are the only queue-2 edges. Edges of different blocks occupy disjoint intervals, so the tests do not interfere.
+
+\section{Implementing comparisons by a prescribed total order}
+To impose a comparison $u<v$ between two vertices in block $i$, add two new private leaf anchors $P,Q$ whose positions are prescribed relative to one another and to the previous anchors: $t_{m+2}<P<Q$. Assign edges $uP,vQ$ to a common queue. The four vertices are distinct, and $u,v$ are before $P,Q$. If $u<v$, the edges cross but do not nest; if $v<u$, the edge $vQ$ strictly encloses $uP$. Hence the comparison is necessary and sufficient for this pair.
+
+Use one distinct queue in $\{3,4,5,6,7\}$ for each of the five comparisons in every block. All comparison anchors lie in one prescribed suffix, sorted first by the test block and then by comparison number, with $P$ preceding $Q$ for each pair. For any fixed queue, comparison edges in earlier blocks have both their block endpoints and their leaf endpoints earlier than the respective endpoints of edges in later blocks. They therefore do not nest. The set $W$ of prescribed vertices consists precisely of all gate and comparison anchors, with the single total order just described.
+
+\section{Equivalence and the graph parameters}
+Suppose the constructed instance admits a layout. By synchronization, all blocks carry the same relative order of the original variables. The fixed queues enforce every comparison and both tests of each triple, so this common order satisfies Betweenness.
+
+For the reverse direction, take a satisfying order of the variables. In each block choose the three private auxiliary positions in an extension of the variable order as described in Section 3. Every private strand is used in just its own test, so the local choices can be merged into a single total order of all strands: put each auxiliary in its chosen gap of the variable order, respecting within-test comparisons when several are in the same gap. Distinct tests have disjoint auxiliaries and hence no further precedence restrictions. Replicate the common total strand order in each block. Keep the gate anchors in their prescribed order and the comparison anchors in their prescribed suffix. Synchronization is feasible by Section 2, queue 2 is feasible by Section 3, and queues 3 through 7 are feasible by Section 4. This is the required layout.
+
+The graph has $O(m(|V|+m))$ vertices and edges, where $|V|$ denotes the number of original variables. It is connected and simple. After deleting $t_0,t_{m+2}$, the gate path becomes a component and every strand becomes a path. Each queue-2 edge $A'C'$ joins two private auxiliary paths once; $b'D'$ attaches a private path to an original variable path once. Distinct test blocks use disjoint auxiliary paths. Every other new edge attaches a private leaf. The resulting graph is a forest. Adding both deleted vertices to every bag of a width-one decomposition yields a decomposition of width at most three. Membership in NP follows by verifying a proposed vertex order, its agreement with the specified subset order, and all equal-queue pairs. This proves the theorem.\qed
+
+The theorem yields para-NP-hardness for the combined parameter of the number of queues and feedback vertex number, and also for the number of queues and treewidth. It does not concern ordinary extension of a completely laid-out subgraph or queue-number recognition without prescriptions.
+
+\begin{thebibliography}{9}
+\bibitem{bet}
+J. Opatrn\'y, Total ordering problem, \emph{SIAM Journal on Computing} 8 (1979), 111--114. \href{https://doi.org/10.1137/0208008}{doi:10.1137/0208008}.
+\bibitem{queue}
+T. Depian, S. D. Fink, R. Ganian and M. N\"ollenburg, The peculiarities of extending queue layouts, WG 2025, \href{https://arxiv.org/abs/2506.05156}{arXiv:2506.05156v1}, Section 7.
+\bibitem{survey}
+S. Pupyrev, Open problems in linear graph layouts, \href{https://spupyrev.github.io/layoutproblems.html}{online survey}, entry Queue Layout Extension.
+\bibitem{prior}
+B. Stone, Generalized mixed layout extension: independent spine and page prescriptions, 24 December 2026. \href{https://github.com/blakestone-x/math/tree/main/Optimization/Generalized-Mixed-Layout-Independent-Spine-Page-FPT-20261224}{Research note}.
+\end{thebibliography}
+\end{document}

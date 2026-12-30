@@ -1,0 +1,35 @@
+import Zhou
+
+#print axioms Zhou.rep_add
+#print axioms Zhou.frob_not_rep
+#print axioms Zhou.rep_of_crt_le
+#print axioms Zhou.above_frob_rep
+#print axioms Zhou.crt_bound
+#print axioms Zhou.frob_symmetry
+#print axioms Zhou.gaps_mem
+#print axioms Zhou.represented_mem
+#print axioms Zhou.all_gaps_finite
+#print axioms Zhou.gap_rep_card_equal
+#print axioms Zhou.gap_rep_card_sum
+#print axioms Zhou.genus_formula
+#print axioms Zhou.mem_shape
+#print axioms Zhou.shape_card
+#print axioms Zhou.shape_reduce
+#print axioms Zhou.rep3_iff_shape
+#print axioms Zhou.shape_residue_surjective
+#print axioms Zhou.shape_residue_bijective
+#print axioms Zhou.aper_residue
+#print axioms Zhou.aper_minimum
+#print axioms Zhou.gap3_mem
+#print axioms Zhou.genus3_count
+#print axioms Zhou.aper_sum
+#print axioms Zhou.aper_genus_formula
+#print axioms Zhou.sum_range_double
+#print axioms Zhou.sum_Ico_double
+#print axioms Zhou.corner_subset
+#print axioms Zhou.shape_sum_first
+#print axioms Zhou.shape_swap
+#print axioms Zhou.shape_sum_second
+#print axioms Zhou.genus3_shape_formula
+#print axioms Zhou.farey_parameters
+#print axioms Zhou.farey_genus
