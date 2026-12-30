@@ -1,0 +1,37 @@
+import UniformCut
+
+#print axioms UniformCut.sign_insert
+#print axioms UniformCut.alternating_cancel
+#print axioms UniformCut.sign_sum
+#print axioms UniformCut.edgeCut_missing
+#print axioms UniformCut.all_hit_rainbow
+#print axioms UniformCut.rainbow_hit
+#print axioms UniformCut.full_cells_crosses
+#print axioms UniformCut.sign_univ_even
+#print axioms UniformCut.alternating_edge
+#print axioms UniformCut.even_uniform_cut_mass
+#print axioms UniformCut.colorCells_separated
+#print axioms UniformCut.rainbow_color_iff
+#print axioms UniformCut.rainbow_color_count
+#print axioms UniformCut.average_rainbow_indicator
+#print axioms UniformCut.rainbowMass_nonneg
+#print axioms UniformCut.rainbowMass_le_total
+#print axioms UniformCut.rainbow_edge_le_mass
+#print axioms UniformCut.trial_edge_pointwise
+#print axioms UniformCut.average_trial_edge
+#print axioms UniformCut.rainbowMass_sum
+#print axioms UniformCut.average_acceptance
+#print axioms UniformCut.conditional_edge_law
+#print axioms UniformCut.rainbow_split
+#print axioms UniformCut.rainbow_mass_split
+#print axioms UniformCut.separated_update_subset
+#print axioms UniformCut.rainbow_singleton_iff
+#print axioms UniformCut.runRefinement_exact
+#print axioms UniformCut.refinement_measure_lt
+#print axioms UniformCut.exists_refinement
+#print axioms UniformCut.oracleMass_eq
+#print axioms UniformCut.oracleRefinement_eq
+#print axioms UniformCut.cut_only_sampler
+#print axioms UniformCut.singleton_edge_cut
+#print axioms UniformCut.singleton_cut_total
+#print axioms UniformCut.exact_even_cut_sampling

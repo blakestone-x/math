@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Hedge Cluster Deletion is W[1]-hard by the\\neighborhood diversity of its intersection graph}
+\author{}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hedge Cluster Deletion is W[1]-hard parameterized by the neighborhood diversity, and therefore by the clique-width and modular-width, of the hedge intersection graph. This holds even for underlying graphs whose connected components are isolated edges, three-vertex paths, or triangles covered by at most two hedges. The reduction supplies the structural representation. This gives a negative answer to the clique-width direction of the structural parameter question posed by Konstantinidis, Papadopoulos and Velissaris at ISAAC 2026.
+\end{abstract}
+\section{Introduction}
+A hedge graph is a finite simple graph whose edges are partitioned into nonempty groups called hedges. In Hedge Cluster Deletion, one seeks a minimum number of hedges to remove so that the remaining graph is a cluster graph (a disjoint union of cliques). The \emph{hedge intersection graph} has a vertex for each hedge and two such vertices are adjacent if edges of the two hedges share an endpoint in the underlying graph.
+
+Konstantinidis, Papadopoulos and Velissaris~\cite{source}, Section 7, explicitly propose investigating the treewidth and clique-width of the hedge intersection graph. Their local obstruction characterization and an earlier note~\cite{tw} give fixed-parameter tractability by treewidth: each Boolean obstruction scope is a clique of the intersection graph and can be checked in one bag of a tree decomposition. We resolve the clique-width direction negatively at the level of parameterized complexity. A neighborhood diversity partition is a partition into types, each of which is a clique or an independent set and has constant adjacency to each other type.
+\begin{theorem}
+Hedge Cluster Deletion is W[1]-hard with respect to the neighborhood diversity of the hedge intersection graph, even when the underlying graph is a disjoint union of $K_2$, $P_3$, and $K_3$, and every triangle uses at most two hedges. The reduction supplies a neighborhood diversity partition and a clique-width expression of width bounded by the parameter of the source problem.
+\end{theorem}
+
+\section{Proof}
+Represent a retained hedge by Boolean value 1, a deleted hedge by 0. A feasible solution maximizes the number retained subject to the cluster-graph condition. We will use two local components for distinct hedge labels $x,y$, each on three fresh vertices.
+\begin{enumerate}
+\item \emph{Conflict $C(x,y)$:} a $P_3$ with one edge of hedge $x$ and one of hedge $y$. This permits precisely the assignments satisfying $\neg(x\wedge y)$.
+\item \emph{Implication $I(x,y)$:} a $K_3$ with two edges of hedge $x$ and the remaining edge of hedge $y$. This permits precisely the assignments satisfying $x\Rightarrow y$.
+\end{enumerate}
+For the implication, the only forbidden case is $(x,y)=(1,0)$, which leaves a $P_3$. In the other cases the triangle has zero, one, or three retained edges. These are instances of the prior Boolean constraint language in~\cite[Lemmas 2 and 8]{source}. Each component gives exactly one intersection adjacency $xy$. An isolated $K_2$ labeled $x$ can guarantee that a hedge is nonempty without imposing any additional restriction.
+
+We reduce from Multicolored Clique, which is W[1]-hard parameterized by the number $k$ of color classes (see~\cite{df}). For the standard reduction from Clique, make $k$ copies of the vertex set as color classes, and place cross-class edges exactly when their original distinct vertices are adjacent. Its input is thus a simple $k$-partite graph $G$ with classes $V_1,\ldots,V_k$; the question is whether there exists a clique containing one vertex of each class. We may handle $k\le1$, an empty class, or a color pair with no edges directly, returning a constant yes- or no-instance as appropriate. Thus assume $k\ge2$, that every class is nonempty, and that every pair of classes has at least one edge between them.
+
+For each vertex $v\in V_i$, create a distinct hedge $X_v$. Let $X_i$ denote the group of all such hedges. For every edge $e$ between classes $i<j$, create a distinct hedge $Y_e$, and let $Y_{ij}$ be the corresponding group. Set
+\[
+ q=k+\binom{k}{2},
+ \qquad
+ L=|V(G)|+|E(G)|.
+\]
+There are $q$ nonempty groups and $L$ hedges.
+
+Construct the underlying graph on disjoint fresh components as follows.
+\begin{enumerate}
+\item For every hedge label add an isolated edge with that label.
+\item For every two distinct labels in the same group add a conflict component.
+\item For every edge $e=uv$ with $u\in V_i$ and $v\in V_j$, add implications
+\[
+ I(Y_e,X_u),\qquad I(Y_e,X_v).
+\]
+For every $z\in(V_i\cup V_j)\setminus\{u,v\}$ add a conflict $C(Y_e,X_z)$.
+\end{enumerate}
+There are no other constraints. Set the number of permitted hedge deletions to $L-q$.
+
+The construction is polynomial in the size of $G$ and uses at most $O(L^2)$ components. All groups are nonempty, so $L-q\ge0$. Intra-group conflicts ensure that at most one hedge may be retained in any group.
+
+If $G$ admits a multicolored clique with vertices $v_1,\ldots,v_k$, retain $X_{v_i}$ for each color and $Y_{v_i v_j}$ for each pair $i<j$. Every group has exactly one retained hedge. The active implications require the actual selected endpoints, so they hold. The edge-choice hedge conflicts only with incorrect endpoint choices. All inactive implications hold automatically. Thus each component remains a cluster graph and exactly $q$ hedges are retained.
+
+Conversely, a solution deleting at most $L-q$ hedges retains at least $q$. By the intra-group conflicts it retains precisely one in each group. Let $X_{v_i}$ be the choice in $X_i$. For each $i<j$, the retained $Y_e$ implies retention of both its endpoint hedges. As each endpoint group has a unique retained hedge, necessarily $e=v_i v_j$. Hence those $k$ selected vertices form a clique. This establishes the exact equivalence.
+
+\section{Structural parameters}
+The intersection graph has a particularly simple structure.
+\begin{enumerate}
+\item Each group $X_i$ or $Y_{ij}$ induces a clique, because of its intra-group conflicts.
+\item Group $Y_{ij}$ is completely joined to $X_i$ and $X_j$. Every corresponding pair of labels occurs together in exactly one implication or conflict component.
+\item There are no other edges between groups, because all components use fresh vertices.
+\end{enumerate}
+The type partition into these $q$ groups therefore witnesses neighborhood diversity at most $q$. In particular, the distinction between implications and conflicts encodes the source instance without changing the unlabelled pattern of joins between the groups.
+
+For completeness, a clique-width expression with at most $q+1$ labels is obtained explicitly. Use one permanent label for each group and one spare label. Build each group clique separately by adding one new vertex with spare label, joining it to the permanent group label, and relabeling the spare to the group label. Take the disjoint union of the cliques and perform precisely the complete joins specified above. This expression is part of the reduction. The graph is also a substitution of cliques into $q$ quotient vertices, so its modular-width is bounded by $q$ under the standard convention that disjoint unions and complete joins are unrestricted operations.
+
+Moreover, the intersection graph is perfect. In every induced subgraph restrict each group to its remaining vertices, ignoring empty groups. Let $M$ be the maximum of the group sizes and the sums of sizes over joined group pairs. Each clique contains vertices from at most two groups because the quotient graph is bipartite; hence its maximum clique size is $M$. Give each $X$-group the first $|X|$ colors of $[M]$ and each $Y$-group the last $|Y|$ colors, using distinct colors within a group. Any joined pair has total size at most $M$, so the color sets are disjoint. This is a proper $M$-coloring. The equality of clique and chromatic numbers holds for every induced subgraph, proving perfectness. Since Multicolored Clique with unrestricted $k$ is NP-complete, the same reduction also proves NP-completeness on perfect hedge intersection graphs.
+
+All these parameters are bounded solely by $k$. The reduction therefore establishes the stated W[1]-hardness and also hardness parameterized directly by clique-width or modular-width. The underlying graph has only the three specified component types, and each triangle contains two hedge labels. In particular, existing approximation guarantees for the bi-hedge case do not imply fixed-parameter tractability by the clique-width of the unlabelled intersection graph.
+\begin{thebibliography}{9}
+\bibitem{source} A. L. Konstantinidis, C. Papadopoulos, G. Velissaris, \emph{Algorithms and Lower Bounds for Hedge Cluster Deletion Problems}, ISAAC 2026, LIPIcs 399, Article 47, pp. 47:1--47:15. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2026.47}{DOI:10.4230/LIPIcs.ISAAC.2026.47}. See also arXiv:2511.10202v1.
+\bibitem{tw} \emph{Two-edge hedges and intersection width}, December 28, 2026, prior repository note. \href{https://github.com/blakestone-x/math/blob/3042ed97cc393386a3c16beb518d9f49309ab14b/Graph-Theory/Konstantinidis-Papadopoulos-Velissaris-Hedge-Cluster-Deletion-Hardness-and-Width-20261228/Two-Edge-Hedges-and-Intersection-Width.md}{Source note and treewidth algorithm}.
+\bibitem{df} R. G. Downey and M. R. Fellows, \emph{Fundamentals of Parameterized Complexity}, Springer, 2013.
+\end{thebibliography}
+\end{document}
