@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Exact causal channel realizations at the maximal row entropy rate}
+\author{Kelvin research notes}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite memoryless channel, a deterministic prefix-causal response tree is drawn from a single random seed before the inputs arrive. We prove that the minimum entropy of an exact horizon-$T$ realization is $T$ times the maximum row entropy plus at most a channel-dependent $O(\sqrt T)$ error. If the channel has a uniform row on its output alphabet, the error is at most $\log_2 e$. This answers the asymptotic question in Maniches, arXiv:2612.27484v2, including its desired bounded-excess case for the channel studied there. The proof uses finite residual peeling, an adaptive backward minimax recursion, and a conditional surprise estimate; the realization is exact at every horizon.
+\end{abstract}
+
+\section{Statement}
+Let $W(y\mid x)$ be a stochastic matrix on finite nonempty alphabets $\mathcal X,\mathcal Y$. Following Maniches \cite[Definition 1]{maniches}, a deterministic strategy is a tuple of functions $s_t:\mathcal X^t\to\mathcal Y$, $1\le t\le T$. A random strategy $S$ exactly realizes $T$ uses of $W$ if, for every fixed $x^T,y^T$,
+\[
+ \Pr[S_t(x^t)=y_t\text{ for }1\le t\le T]=\prod_{t=1}^T W(y_t\mid x_t).
+\]
+Let $C_T(W)$ be the least entropy of such a strategy. All entropy and information quantities use base two. Write
+\[
+ h_*=\max_x H(W(\cdot\mid x)),\qquad
+ L_*=\max_{x,y:W(y\mid x)>0}\log_2\frac1{W(y\mid x)}.
+\]
+Natural logarithms are denoted by $\ln$.
+
+\begin{theorem}\label{thm}
+For every $T\ge1$,
+\[
+ T h_*\le C_T(W)\le
+ T h_*+L_*\sqrt{\frac{T(1+\ln2)}2}+1+\log_2e.
+\]
+Moreover
+\[
+ C_T(W)\le T\log_2|\mathcal Y|+\log_2e.
+\]
+In particular $\lim_{T\to\infty} C_T(W)/T=h_*$. The upper bounds are achieved by a finite exact construction; if every row is deterministic then $C_T(W)=0$.
+\end{theorem}
+
+The second upper bound is stronger when the maximum row entropy equals $\log_2|\mathcal Y|$. Maniches \cite[Section 10]{maniches} asks whether the excess $C_T(W_0)-T$ is sublinear or linear for
+\[
+ W_0=\begin{pmatrix}1/4&3/4\\1/2&1/2\end{pmatrix}.
+\]
+We obtain a bounded excess at every horizon, with convergence as detailed below.
+
+\section{Residual response trees}
+A history $h=(x_1,y_1,\ldots,x_t,y_t)$ has original mass $P(h)=\prod_{j=1}^tW(y_j\mid x_j)$, with $P(\varnothing)=1$. For every next input $x$ at depth $t<T$,
+\[
+ P(h)=\sum_y P(hxy).
+\]
+For a deterministic strategy $s$, let $I_s(h)$ be the indicator that its responses agree with all entries in $h$. This indicator satisfies the same consistency identity for each possible next input. We peel atoms of positive weights $p_j$ from $P$, retaining a nonnegative residual $r=P-\sum_j p_j I_{s_j}$ at every history. Denote its empty-history mass by $R=r(\varnothing)$.
+
+\begin{lemma}\label{minmax}
+Define the maximum feasible weight of one deterministic tree by
+\[
+ b(r)=\max_s\min_{x^T} r(x^T,s(x^T)),
+\]
+where $s(x^T)$ denotes the sequence of its responses. Then $b(r)$ is the root value of the backward recursion
+\[
+ B(h)=
+ \begin{cases}r(h),&|h|=T,\\
+ \min_{x\in\mathcal X}\max_{y\in\mathcal Y}B(hxy),&|h|<T.
+ \end{cases}
+\]
+There is a deterministic adaptive input policy $\pi$ such that every terminal history reached under $\pi$ has residual at most $b(r)$. For every such policy, the total residual mass and total original mass on its terminal histories are respectively $R$ and $1$. Consequently $b(r)\ge R/|\mathcal Y|^T$.
+\end{lemma}
+
+\begin{proof}
+At a reachable history of a deterministic strategy, the next input branches lead to disjoint input-prefix subtrees. For each possible next input, choose an output and continuation maximizing that branch's minimum terminal weight. Combining these choices gives the indicated minimum over next inputs. Induction proves the recursion and constructs one maximizing strategy. Only one output history is reached for each input prefix, so this construction remains a strategy of the prescribed form $s_t(x^t)$, not a randomized or history-dependent extension of the model.
+
+At every nonterminal history let $\pi$ choose an input minimizing the maximum child value $B(hxy)$. Every subsequent output then leads to a child whose $B$ value is at most its parent's. Thus every terminal residual under $\pi$ is at most $B(\varnothing)=b(r)$. Expanding the consistency equations along the selected inputs gives the two mass identities, since each expansion sums only over outputs. There are $|\mathcal Y|^T$ terminal histories under a deterministic policy, one for every output word. The last inequality follows.
+\end{proof}
+
+If $R>0$, Lemma~\ref{minmax} gives $b(r)>0$. Pick a maximizing strategy and subtract $b(r)I_s$ from the residual. Terminal residuals are nonnegative by construction. A compatible shorter prefix has at least one compatible terminal extension for any fixed suffix of inputs, so its residual is at least $b(r)$ by consistency. The other prefixes are unchanged. At least one positive terminal residual becomes zero and never becomes positive again. After at most $(|\mathcal X||\mathcal Y|)^T$ steps the procedure terminates with $R=0$, and all prefixes then have zero residual. The peeled trees and their weights constitute a finite exact realization. For real channel probabilities the recursion is an exact mathematical construction; rational probabilities permit exact rational arithmetic.
+
+\section{Entropy of the peeled atoms}
+Fix any deterministic adaptive input policy $\pi$. Under the original channel, define the surprise of its random output $Y_t$ given its selected input $X_t$ by
+\[
+ Z_t=\log_2(1/W(Y_t\mid X_t)).
+\]
+Null events are omitted. Conditional on the past, $X_t$ is determined and $Z_t$ lies in $[0,L_*]$ almost surely, with expectation at most $h_*$. For $L_*>0$, conditional Hoeffding's lemma \cite{hoeffding}, iteration of the exponential-moment estimate, and Markov's inequality give
+\begin{equation}\label{tail}
+ \Pr_\pi\left[\sum_{t=1}^T Z_t>T h_*+u\right]
+ \le \exp\left(-\frac{2u^2}{T L_*^2}\right),\qquad u\ge0.
+\end{equation}
+Indeed the moment bound for each $Z_t-h_*$ is $\exp(\lambda^2L_*^2/8)$ for $\lambda\ge0$; optimizing the resulting bound yields \eqref{tail}. The estimate holds uniformly for every deterministic adaptive policy.
+
+Apply this to the policy furnished by Lemma~\ref{minmax} for a residual of mass $R\in(0,1]$. Put
+\[
+ K_R=T h_*+L_*\sqrt{\frac T2\ln(2/R)}.
+\]
+Call a terminal history typical if $P(h)\ge2^{-K_R}$. The original mass of atypical leaves is at most $R/2$ by \eqref{tail}, and their residual mass is at most this as $r\le P$. The typical leaves number at most $2^{K_R}$, since their original masses sum to at most $1$. Each has residual at most $b(r)$ by choice of the policy. Thus
+\[
+ R\le 2^{K_R}b(r)+R/2,\qquad
+ \log_2\frac{R}{b(r)}\le K_R+1.
+\]
+This use of an adaptive policy avoids any union bound over input sequences or policies.
+
+Let $p_j$ be the successive positive weights and $R_j=\sum_{k\ge j}p_k$. They sum to one and
+\[
+ H(p)=\sum_j p_j\log_2(1/R_j)+\sum_j p_j\log_2(R_j/p_j).
+\]
+The first sum is bounded by the integral of the decreasing function $\log_2(1/x)$ on $(0,1]$, namely $\log_2e$, because $R_j$ is the right endpoint of the interval of length $p_j$. The same right-endpoint comparison and Jensen's inequality give
+\[
+ \sum_j p_j\sqrt{\ln(2/R_j)}
+ \le\int_0^1\sqrt{\ln(2/x)}\,dx
+ \le\sqrt{1+\ln2}.
+\]
+The bound on $\log_2(R_j/p_j)$ proves the first upper bound in Theorem~\ref{thm}. The simpler estimate $p_j\ge R_j/|\mathcal Y|^T$ from Lemma~\ref{minmax} proves the second upper bound by the same entropy decomposition. If $L_*=0$, each row is deterministic and one tree suffices. Finally, a fixed input maximizing row entropy produces independent outputs of total entropy $Th_*$, a deterministic function of the strategy, proving the lower bound and the limiting rate.
+
+\section{Bounded excess for the source channel}
+\begin{corollary}
+If $h_*=\log_2|\mathcal Y|$, then
+\[
+ 0\le C_T(W)-T h_*\le\log_2e
+\]
+for all $T$, and the excess converges to a finite limit. In particular
+\[
+ C_T(W_0)=T+D_*+o(1),\qquad
+ \frac54-\frac38\log_2 3\le D_*\le\log_2 e.
+\]
+\end{corollary}
+\begin{proof}
+The upper bound follows from Theorem~\ref{thm}. Maniches \cite[Proposition 12]{maniches} proves $C_T(W)\ge(T-k)h_*+C_k(W)$ for $k\le T$, hence the excess is nondecreasing and has a finite limit. Its stated lower bound for $W_0$ at $T\ge2$ gives the interval.
+\end{proof}
+
+No assertion is made about the exact limit $D_*$, the optimal finite-horizon strategy, or universal bounded excess for channels without a uniform row. The greedy procedure is not necessarily entropy-optimal; for example on $W_0$ a tie-breaking choice gives $2.75$ bits at $T=2$ while the source optimum is $2.655639\ldots$.
+
+\section{Relation to earlier work}
+For one use, the problem is minimum-entropy coupling. Greedy residual atom construction in ordinary fixed-marginal coupling is due to earlier work including Kocaoglu et al. \cite{kocaoglu}; Compton \cite{compton} proves a $\log_2 e$ additive guarantee relative to the majorization meet, and Compton et al. \cite{profile} develop remaining-mass profile bounds. These are methodological antecedents of the entropy argument, not claims of novelty here. Kuhn's classical mixed-versus-behavioral equivalence \cite{kuhn} precedes this setup; Koller--Megiddo \cite{koller} give finite support compression for realization-equivalent mixed strategies in extensive-form games. The present result combines residual peeling with a backward minimax over causal input-output histories and a uniform adaptive concentration estimate. This preserves the prefix constraints of the single irrevocably drawn seed, rather than merely coupling the distributions of separate input paths. The source \cite[Section 2]{maniches} also distinguishes standard channel synthesis and input-dependent randomness models from its exact input-oblivious formulation.
+
+\begin{thebibliography}{9}
+\bibitem{maniches} S. Maniches, \emph{The seed entropy of exact causal channel realizations: an exact two-use value and a three-use construction}, arXiv:2612.27484v2, \url{https://arxiv.org/abs/2612.27484}.
+\bibitem{hoeffding} W. Hoeffding, Probability inequalities for sums of bounded random variables, \emph{J. Amer. Statist. Assoc.} 58 (1963), 13--30.
+\bibitem{kuhn} H. W. Kuhn, Extensive games and the problem of information, in \emph{Contributions to the Theory of Games II} (1953), 193--216.
+\bibitem{koller} D. Koller and N. Megiddo, Finding mixed strategies with small supports in extensive form games, \emph{Int. J. Game Theory} 25 (1996), 73--92.
+\bibitem{kocaoglu} M. Kocaoglu et al., \emph{Entropic causality and greedy minimum entropy coupling}, arXiv:1701.08254.
+\bibitem{compton} S. Compton, \emph{A tighter approximation guarantee for greedy minimum entropy coupling}, arXiv:2203.05108.
+\bibitem{profile} S. Compton, D. Katz, B. Qi, K. Greenewald, and M. Kocaoglu, Minimum-entropy coupling approximation guarantees beyond the majorization barrier, \emph{Proc. AISTATS}, PMLR 206 (2023), 10445--10469.
+\end{thebibliography}
+\end{document}

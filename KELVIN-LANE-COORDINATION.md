@@ -304,3 +304,9 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 
 | Flagship geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | One-quad exclusion, all nonsimplicial origin-containing hulls below regular PB; strict T4/T5 open | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/One-Quad-Conditional-Height-Certificate/README.md) |
 | Combinatorics | [Sanyal 2612.45590v1](https://arxiv.org/abs/2612.45590v1) | Exact rank-only minima d3/d4 and bipartite missing-triple links; Q7.1 not resolved | [Audited](Combinatorics/Kelvin-Sanyal-Unconditional-Lattice-Full-Support-Top-Homology-20261230/Rank-Only-Cardinality-Minima/README.md) |
+
+| Differential topology | [Ibort–Miranda 2612.46384v1](https://arxiv.org/abs/2612.46384v1) | Naive b-Morse count nonzero square, every closed n≥2 | [Audited](Topology/Kelvin-IbortMiranda-Naive-b-Morse-Differential-Counterexamples-20261230/README.md) |
+| Information theory | [Maniches 2612.27484v2](https://arxiv.org/abs/2612.27484v2) | Exact universal causal channel seed entropy rate | [Audited](Information-Theory/Kelvin-Maniches-Exact-Causal-Channel-Seed-Entropy-Rate-20261230/README.md) |
+| Knot theory/arithmetic | [Oh 2612.44694v1](https://arxiv.org/abs/2612.44694v1) | Finite decision for squarefree polynomial universal norms | [Audited](Topology/Kelvin-Oh-Squarefree-Complete-Alexander-Neighbor-Ray-Class-Decision-20261230/README.md) |
+| Probability | [Cheng 2612.45449v1](https://arxiv.org/abs/2612.45449v1) | Osculating hard-edge crossover and lowest-gap sharp rates | [Audited](Probability/Kelvin-Cheng-Osculating-Hard-Edge-Moving-Tail-Crossover-20261230/README.md) |
+| Flagship geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Single-point surface increment, stronger high-area localization | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Single-Point-Increment-Localization/README.md) |
