@@ -23,6 +23,9 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 ## Recent dated release ledger
 
+**Proof correction, 20:10 CST:** [Exact projected endpoint law](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/ExactAsymmetricEndpointPhaseDiagram/CORRECTION.md): mixed-sign uncontrolled large-prime tail receives an independent Markov event with negligible deficit/log probability. Scalar and theorem constants unchanged. Latest manuscript supersedes the earlier version.
+
+
 ### 20:08 CST — Affirmative strong ball-covering question and general separation
 
 - **[Langemets–Mõttus–Saealle Q5.5](Analysis/LangemetsMottusSaealle-StrongBallCovering-Q55-ConvexBoundaries-UniformChartObstruction-20261230/README.md).** Chordal circle Lip₀ has SBCP. Macroscopic concavity criterion gives SBCP for all subsets of compact strictly convex boundaries in strictly convex ambient finite-dimensional norms, without smoothness. Arbitrarily small-distortion open normed charts fail UBCP; smooth full boundaries separate properties. Prior circle BCP positive/UBCP negative credited. Three dual hard audits, no universal classification.
