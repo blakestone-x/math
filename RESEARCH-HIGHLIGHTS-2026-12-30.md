@@ -243,4 +243,8 @@
 | Probability | [Pareto polygon avoidance in every fixed order](Probability/BarczyLovas-ParetoNoFixedPolygon-AllOrders-SharpConstant-ConditionalGapProcesses-20261230/README.md): sharp equivalent including positive constant and conditional gap processes, with an exact renewal-variance identity. |
 | Formal mathematics | [Zhou's finite Farey genus formula](Number-Theory/Zhou-FrobeniusGenus-AdjoiningGap-JointFareyLaw-ExactDensitySupportAndAllMixedMoments-20261230/Lean/FareyGenus/README.md): actual numerical semigroup and Apéry gap counts, 33 Lean declarations. |
 
+| Convex geometry | [Central-section valuation radial bodies](Geometry/AlvarezPaiva-Mazur-CentralSectionRadialBodies-MO147322-ExactUniversalValuationPowerClassification-AndDimensionFreePositive-20261230/README.md): exact universal convexity classification and a dimension-free near-round positive condition, addressing the Mazur variation. |
+| Metric geometry | [Finite cubic rigidity criterion](Geometry/AlvarezPaiva-PolyhedralGeodesicEquality-PolynomialRidgeClassification-Dodecahedron-20261230/appendix.pdf): a finite linear program decides nonlinear one-way geodesic rigidity, and every centrally symmetric simplicial dual polytope in dimension at least three is scalar-rigid. |
+| Formal mathematics | [Complete finite discriminator-chain iff](Number-Theory/BasicSanna-DiscriminatorSequences-DivisibleChains-ExactFiniteAndInfinitePhase-UniversalPrimeReservoir-20261230/Lean/FiniteChain/README.md): Lean proof of necessity and constructive sufficiency for actual integer sequences. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

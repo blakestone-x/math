@@ -9,3 +9,7 @@ The regular dodecahedron has no segment summand, yet an explicit cubic edge cons
 - [Verification](VERIFICATION.md)
 
 Source: [Álvarez Paiva, MathOverflow 162901 (2014)](https://mathoverflow.net/questions/162901/geometry-of-the-metric-cone), which asks specifically for the Thompson component of the maximum norm and credits taxicab/hypermetric results. This companion concerns the larger one-way-geodesic-equality class; the related-metric question is treated separately. Classical Hilbert fourth, support functions and polyhedral normal-fan methods are antecedents. No minimality of the polynomial degree bound is claimed.
+
+## Rigidity criterion and algorithm
+
+[Appendix (PDF)](appendix.pdf) · [LaTeX source](appendix.tex): exact two-way equality iff every edge ridge is strictly increasing; a finite cubic linear program decides translation rigidity and an additional finite cone decides scalar rigidity. Every centrally symmetric simplicial dual polytope in dimension at least three is scalar-rigid.

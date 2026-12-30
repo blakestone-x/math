@@ -11,3 +11,7 @@ Extends the discriminator results of [Bašić–Sanna, arXiv:2612.43382v1](https
 The prior finite primorial construction, primorial forest obstruction, Haque's divisible-sequence sufficient condition and the source's prime hypotheses are credited. Neither unrestricted prime-valued discriminator sequences nor a general infinite divisible-chain characterization is claimed.
 
 [Paper (PDF)](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md)
+
+## Complete formal finite-chain characterization
+
+[Lean 4 necessity and constructive sufficiency](Lean/FiniteChain/README.md).

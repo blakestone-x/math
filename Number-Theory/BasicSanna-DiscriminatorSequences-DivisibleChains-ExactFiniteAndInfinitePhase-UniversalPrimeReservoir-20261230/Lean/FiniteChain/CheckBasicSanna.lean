@@ -1,0 +1,30 @@
+import BasicSanna
+
+#print axioms BasicSanna.dvd_gap_iff
+#print axioms BasicSanna.dvd_gap_iff_cast
+#print axioms BasicSanna.good_mono_mod
+#print axioms BasicSanna.good_mono_prefix
+#print axioms BasicSanna.failure_new_pair
+#print axioms BasicSanna.new_endpoint_unique
+#print axioms BasicSanna.jump_witness
+#print axioms BasicSanna.proper_prime_power_of_not_power
+#print axioms BasicSanna.jump_prime_power_necessary
+#print axioms BasicSanna.increment_pos
+#print axioms BasicSanna.increment_factorization
+#print axioms BasicSanna.factorization_jump
+#print axioms BasicSanna.increment_old_and_new
+#print axioms BasicSanna.append_old
+#print axioms BasicSanna.append_new
+#print axioms BasicSanna.append_gap_old
+#print axioms BasicSanna.append_good_old
+#print axioms BasicSanna.append_disc_old
+#print axioms BasicSanna.append_increasing
+#print axioms BasicSanna.plateau_extension
+#print axioms BasicSanna.strict_extension
+#print axioms BasicSanna.cert_minimal
+#print axioms BasicSanna.cert_append_plateau
+#print axioms BasicSanna.cert_append_jump
+#print axioms BasicSanna.chain_dvd
+#print axioms BasicSanna.finite_chain_construct
+#print axioms BasicSanna.finite_chain_iff
+#print axioms BasicSanna.finite_chain_unordered_iff
