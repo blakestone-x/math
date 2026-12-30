@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The sharp maximum-degree threshold for color-line recognition}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ordinary and proper color-line recognition admit polynomial algorithms for graphs of maximum degree at most three. Both are NP-complete at maximum degree four, even on planar bridgeless graphs of minimum degree three. We prove an exact minimum-color formula on every subcubic graph, in which the ordinary and proper color-line numbers coincide. The formula expresses the optimum using a matching among the isolated triangles, diamonds and remaining vertices of the graph. Although recognition is polynomial on subcubic graphs, minimizing the number of colors is NP-hard even on planar bridgeless cubic graphs. We also determine the sharp connected and disconnected extremal minimum and maximum at every admissible order. These results sharpen the unrestricted recognition theorem and answer the related cubic question of Le and Pfender (2020).
+\end{abstract}
+
+\section{Introduction}
+A color-line graph $CL(H)$ is the graph with one vertex for each edge of a simple loopless edge-colored graph $H$, with adjacency when two root edges are incident or have the same color. When the root coloring is proper, the graph is called proper color-line. Let $c_{\rm CL}(G)$ and $c_{\rm PL}(G)$ denote the minimum number of used colors in any ordinary or proper color-line representation, respectively; an unavailable representation has value $\infty$. The empty graph uses zero colors.
+
+Le and Pfender~\cite{lp}, Section 6, ask for the complexity of unrestricted ordinary and proper recognition (Question 1), and the minimum number of colors on line graphs (Question 4), with a related question about bridgeless cubic graphs. The companion paper~\cite{companion} proves NP-completeness of unrestricted recognition at maximum degree 93 and addresses all four of the paper's numbered questions. Here we determine the exact degree threshold and address the separate cubic question, including both computational and extremal interpretations.
+
+We use Le and Pfender's proper-color-line characterization (their Theorem 7): the graph $G$ admits a proper representation with at most $k$ colors exactly when it admits a partition into at most $k$ vertex cliques whose intra-clique edge deletion leaves a line graph. We also use Krausz's characterization of a line graph by an edge clique partition in which every vertex belongs to at most two cliques. These give a simple root and proper coloring via the clique partition. Le and Pfender's Corollary 1 already establishes proper color-line representability of bridgeless cubic graphs by Petersen's perfect matching theorem, and the upper bound $n/2$ for that class.
+
+\section{Exact formula and recognition on subcubic graphs}
+In a simple graph of maximum degree three, two distinct triangles intersecting at a vertex must share an edge, since each uses two of at most three neighbors. If they share edge $ab$ with other vertices $c,d$, the vertices $a,b$ have all three incident edges within the union. If $c,d$ are adjacent, the four vertices form a $K_4$ component. Otherwise they form a diamond $K_4-e$ with cores $a,b$ and tips $c,d$. No further triangle can intersect the diamond: the cores are saturated, and a triangle through a tip and an outside neighbor would require an additional adjacency to one of the cores. Thus the vertices partition into $K_4$ components, diamonds, triangles not intersecting any other triangle, and singleton blocks of vertices in no triangle. We call an edge external when its endpoints lie in distinct blocks; equivalently, the edge belongs to no triangle. Every clique spanning distinct blocks is an external edge.
+
+Let $r_4$ be the number of $K_4$ components. A matching $F$ of external edges is \emph{admissible} when it saturates all singleton block vertices whose original degree is three. Write $u(F)$ for the number of singleton vertices not incident to $F$. For a triangle block $T$, let $d_F(T)$ be its number of vertices incident to $F$; for a diamond $D$, $d_F(D)$ counts its externally matched tips.
+\begin{theorem}
+\label{thm:formula}
+For every simple subcubic graph $G$,
+\[
+\begin{split}
+ c_{\rm CL}(G)=c_{\rm PL}(G)
+ &=r_4+\min_{F\ \text{admissible}}
+ \left(|F|+u(F)+\sum_T\mathbf 1_{d_F(T)<3}\right.\\
+ &\hspace{3.5cm}\left.+\sum_D\bigl(1+\mathbf 1_{d_F(D)=0}\bigr)\right).
+\end{split}
+\]
+The minimum over an empty family is $\infty$. In particular both unrestricted recognition problems are polynomial-time solvable on subcubic graphs.
+\end{theorem}
+\begin{proof}
+Any ordinary color-line representation partitions $V(G)$ into equal-color cliques, whether or not the representation is proper. The cliques that span distinct blocks are external pairs and form a matching $F$.
+
+Suppose a singleton vertex $v$ has degree three. Its three neighbors are pairwise nonadjacent. In any ordinary color-line root, $v$ carries three distinct typed labels, namely two endpoint IDs and one color ID. Each label can be shared with at most one of these neighbors, since shared-label vertices are adjacent. All three neighbors of $v$ must share at least one of $v$'s labels. Hence the color label of $v$ is shared with a neighbor. This forces $v$ into an external color pair. It follows that $F$ is admissible, even for an improper representation.
+
+Each uncovered singleton consumes one class. A triangle block with $d_F(T)<3$ has at least one remaining vertex to be covered, consuming at least one class. A diamond with $d_F(D)=0$ is not a clique, requiring at least two classes, and with one or two externally covered tips it requires at least one. Every $K_4$ component requires at least one class. These local lower bounds and $|F|$ give the right-hand side as a lower bound for $c_{\rm CL}(G)$.
+
+For the upper bound, take any admissible $F$ and use its external pairs as clique classes. Give every uncovered singleton a singleton class, and give each $K_4$ component one class. Use the following partitions on the remaining vertices.
+\begin{enumerate}
+\item Triangle with $d_F=0$: one triangle class; with $d_F=1$: the two remaining vertices as a pair; with $d_F=2$: one singleton; with $d_F=3$: nothing.
+\item Diamond with cores $a,b$, tips $c,d$: when $d_F=0$, take pairs $\{a,c\},\{b,d\}$; when $d_F=1$, take the remaining three vertices as a triangle; when $d_F=2$, pair the two cores.
+\end{enumerate}
+This achieves the stated number of classes. Delete intra-class edges. Every singleton block vertex has residual degree at most two: those originally of degree three were paired. A triangle with no external pair loses its internal edges; one with one external pair becomes an internal path centered at the externally paired vertex, and all its residual degrees are at most two. A triangle with two or three external pairs retains an intact triangle, each vertex having at most one surviving external edge. A diamond with no external pair loses the two chosen core--tip edges and has a residual four-vertex path; one with one external pair leaves the paired tip adjacent to both cores and no other internal edges; one with two external pairs leaves a four-cycle. In every diamond case the residual degrees are at most two. The $K_4$ components become edgeless.
+
+Now cover the residual edges by a clique on every intact isolated triangle and a two-vertex clique on every other residual edge. This partitions residual edges, and each vertex belongs to at most two of the cliques (for a vertex of an intact triangle, at most one additional external edge clique). By Krausz the residual graph is a line graph. The source characterization shows the partition yields a proper color-line representation, establishing equality in the formula, including when the admissible family is empty.
+
+Finally, the existence of an admissible $F$ is a polynomial-time weighted matching problem in the external graph. Give each external edge a weight equal to its number of endpoints among the required degree-three singletons. The weight of a matching is the number of required vertices it saturates, so test whether the optimum is equal to the size of the required set. If so, the local construction above recovers a proper root. This proves the recognition assertion.
+\end{proof}
+
+\section{Hardness at maximum degree four}
+We first give a general criterion for the hardness construction. A system of triples of distinct variables is \emph{linear} when any two distinct variables occur together in at most one triple. A Berge triangle is a system of three distinct clauses with pairwise intersections given by three distinct variables. Recognition of linear 3-uniform hypergraph intersection graphs is a related, distinct problem studied by Skums, Suzdal and Tyshkevich~\cite{skums}. The clause intersection graph has one vertex per clause and adjacency when clauses share a variable.
+
+\begin{lemma}
+\label{lem:rigid}
+For a linear triple system with no Berge triangle, in which every variable occurs at least twice, the following are equivalent: its clause intersection graph is color-line; it is proper color-line; and the triple system has an exact-one Boolean assignment.
+\end{lemma}
+\begin{proof}
+For a variable $x$ let $Q_x$ be its clique of clauses. At any clause vertex $v$ with variables $x,y,z$, the neighbors are partitioned into the three nonempty cliques $Q_x-v,Q_y-v,Q_z-v$ by linearity. These groups are pairwise anticomplete: an edge joining two different groups would produce a Berge triangle together with $v$, with distinct variables on its three intersections.
+
+Suppose an ordinary color-line representation exists. Each vertex has three typed labels (two distinct root endpoints and its color), and adjacency means sharing at least one label. No label at $v$ can cover neighbors from two different groups because those groups are anticomplete. Each nonempty group needs a label, so the three labels are exhausted, one per group. Every vertex in a group must share that group's label, and no vertex outside the group and $v$ can share it. Consequently each intended clique $Q_x$ is exactly one unique label class. These classes are consistent globally, since the actual label class is determined and there is only one label for each group. The true variables are those whose class is color-type: each clause has precisely one such label.
+
+Conversely, from an exact-one assignment create a root vertex for each false variable, an edge between the two false variables of each clause, and color it by the true variable. Linearity and distinct clause entries imply simple edges and proper coloring: repeated endpoint pairs, or incident edges of common color, would give a variable pair repeated in two clauses. Adjacency in the clause graph is exactly adjacency or equal color of root edges. This yields a proper color-line representation.
+\end{proof}
+
+\begin{theorem}
+\label{thm:hard}
+Both ordinary and proper color-line recognition are NP-complete on simple planar bridgeless graphs all of whose vertex degrees are three or four.
+\end{theorem}
+\begin{proof}
+We reduce from cubic planar positive one-in-three satisfiability, proved NP-complete by Moore and Robson~\cite{mr}, Section 3. Its incidence graph $B$ is a simple planar cubic bipartite graph, with each clause containing three distinct variables and each variable occurring in exactly three clauses.
+
+We require an equality gadget with internal variables of occurrence two. Let $K$ be the three-dimensional cube graph $Q_3$ minus the edge $uv$ between $000$ and $001$. Make an exact-one clause for each of its eight vertices and a private variable for each remaining graph edge, appearing in the two endpoint clauses. At the two port clauses $u,v$, append the input labels $x,w$, respectively, to obtain three entries at every clause. All internal variables are distinct and private; the two port labels are distinct.
+
+In a satisfying assignment the true internal edge variables form a perfect matching on the vertices with false ports (all nonports and any false port). A true port consumes its clause, with no selected internal edge incident. Unequal port values leave an odd number of vertices, impossible. If both ports are false, the matching in the first-coordinate direction of the cube avoids the deleted edge and covers all vertices. If both are true, use the matching in the last-coordinate direction minus $uv$, covering the six nonport vertices. Thus the gadget is satisfiable exactly when its two port values are equal.
+
+For each original variable create a private copy for each of its three occurrences and one central label $w$. Replace occurrences in original clauses by their copies; these copied clauses are disjoint. Attach a fresh cube equality gadget between each occurrence copy (at $u$) and its variable's central label (at $v$). All internal variables of different gadgets are private. The resulting triple system is equivalent to the original: each occurrence agrees with the central value, and every consistent assignment extends through the equality gadgets. Each occurrence copy appears twice, each central label three times, and every internal edge variable twice.
+
+The system is linear. Within one gadget internal labels are edges of a simple graph, and the two boundary labels are different and each appears only once in the gadget. Two distinct gadgets can share a central label in one clause each; an original clause shares at most its one occurrence copy with any gadget clause, and copied original clauses are disjoint.
+
+There is no Berge triangle. Classify its intersections as internal (cube-edge variables) or boundary. Three internal intersections would be a triangle of $K$, which is bipartite. Two internal intersections put all three clauses in one gadget, where no two distinct clauses carry the same boundary label. One internal intersection with two boundary intersections would require its two endpoint clauses to be the ports $u,v$, but their edge was deleted. With zero internal intersections, all three clauses would have to contain two distinct boundary labels, so all would be copied original clauses; these are disjoint. The three central-port clauses carrying a common central label do not constitute a Berge triangle.
+
+Every clause has three distinct variables occurring two or three times. Every original clause and every noncentral gadget clause has only two-occurrence variables, giving degree three in the clause graph. A central-port clause has two two-occurrence variables and one three-occurrence central label, giving degree four. Here degree equals the sum of the three occurrence counts minus three by linearity. By Lemma~\ref{lem:rigid}, the clause graph is ordinary color-line exactly when it is proper color-line and exactly when the original SAT instance is satisfiable.
+
+To see planarity, describe this clause graph directly. Start from $B$, replace each variable vertex by a triangle of its three central-port clauses, and replace each incidence edge by its private copy of $K$ whose central port is the corresponding triangle vertex, connecting the other port by a single edge to the original clause vertex. Internal variables give exactly the cube-minus-edge edges, occurrence copies give exactly the connecting edges, and central labels give the triangles. In a planar embedding of $B$, expand each variable within a small disk, respecting cyclic order; embed each planar cube gadget in a disjoint incidence corridor, since the two ports of $K$ are on the same face. This provides a planar drawing.
+
+The resulting graph also has no bridges. The cubic bipartite graph $B$ decomposes into three perfect matchings, by Hall's theorem and repeated removal, so every incidence edge lies on a cycle. Every internal edge of $K$ belongs to an intact coordinate square: in the cube each edge has two coordinate squares sharing only that edge, so deleting the different edge $uv$ cannot destroy both. The graph $K$ remains connected, since $uv$ itself belonged to a cycle before deletion. Every connecting edge to a clause therefore lies in a lifted cycle of $B$, obtained by joining the two ports through the private cube gadgets and using triangle edges at the expanded variables. Triangle edges themselves lie in triangles. Hence all edges lie on cycles. This argument applies componentwise without a connectivity promise.
+
+The construction is polynomial. Membership in NP follows by certifying the two distinct root endpoint IDs and the color ID of every graph vertex, checking simple edges and pairwise adjacency and, for proper recognition, properness.
+\end{proof}
+Together with Theorem~\ref{thm:formula} this establishes the sharp maximum-degree threshold: degree at most three is tractable, while degree at most four is NP-complete for both recognition variants.
+
+\section{Computing the number of colors on cubic graphs}
+For cubic graphs all singleton block vertices are required, so $u(F)=0$ in Theorem~\ref{thm:formula}. For bridgeless cubic graphs an admissible external matching always exists, by restricting a perfect matching to the external edges.
+
+\begin{theorem}
+Minimizing either ordinary or proper color-line number is NP-hard even for planar bridgeless cubic graphs. The corresponding decision problem with a variable color bound is NP-complete on this class.
+\end{theorem}
+\begin{proof}
+Let $B$ be a simple cubic bipartite graph with side sizes $m$. Expand every vertex on one side into a triangle, attaching each old incident edge to a distinct port, and call the resulting graph $G$. This is simple cubic, planar when $B$ is planar, and bridgeless: every base edge lies on a cycle by the perfect matching decomposition, which lifts through the triangles; triangle edges lie in their own cycles. The triangles are disjoint and are precisely the nontrivial blocks of $G$, because every unexpanded vertex has neighbors in three distinct triangles.
+
+Let $\nu(B)$ be the maximum number of vertices on the expanded side with pairwise disjoint neighborhoods in $B$. In the formula of Theorem~\ref{thm:formula}, an admissible external matching chooses exactly one edge incident to each of the $m$ unexpanded clause-side vertices. These choices can be made independently because distinct edges attach distinct triangle ports. Thus $|F|=m$, and the formula reduces to
+\[
+ c_{\rm CL}(G)=c_{\rm PL}(G)=2m-\nu(B).
+\]
+Indeed a triangle contributes zero extra classes exactly when all three ports are chosen, and these fully chosen triangles have disjoint clause neighborhoods. Conversely for any disjoint set of neighborhoods, assign their incident clauses accordingly and all other clauses arbitrarily, achieving at least that many fully chosen triangles. Taking the maximum gives the identity.
+
+Apply the same Moore--Robson cubic planar positive SAT source. The expanded side consists of variable nodes and the other side of clause nodes. An exact-one assignment is precisely a family of pairwise disjoint variable neighborhoods covering all clauses, i.e. $\nu(B)=m/3$. As $\nu(B)\le m/3$, the constructed graph satisfies $c_{\rm PL}(G)\le\lfloor5m/3\rfloor$ exactly when the SAT instance is satisfiable, including the impossible divisibility case. The identity also gives the same statement for $c_{\rm CL}$. Membership in NP is immediate from the corresponding representation certificate.
+\end{proof}
+The hardness is optimization, not unrestricted recognition on this class: bridgeless cubic graphs all admit a proper representation, as already established in~\cite{lp}.
+
+\section{Sharp cubic extrema}
+\begin{theorem}
+On connected simple bridgeless cubic graphs of even order $n\ge6$, the minimum and maximum proper color-line numbers over this class are $\lceil n/3\rceil$ and $n/2$. On possibly disconnected simple bridgeless cubic graphs of even order $n\ge4$, the minimum is $\lceil n/4\rceil$; the maximum is $n/2$ for $n\ge6$ and one for $n=4$. For connected order four both extrema are one. These statements also hold for the ordinary color-line number.
+\end{theorem}
+\begin{proof}
+Use equality of the numbers from Theorem~\ref{thm:formula}. A connected cubic graph of order at least six has clique number at most three (a $K_4$ would be a component), hence the lower bound $\lceil n/3\rceil$. The upper bound $n/2$ follows from a perfect matching by the source argument. To attain it, use a triangle-free cubic graph: every vertex has three independent neighbors and must have a color partner, so the color classes are all pairs. Such a connected bridgeless graph exists on each even order $2m\ge6$, for example the bipartite graph with sides $L_i,R_i$ ($i\in\mathbb Z/m\mathbb Z$) and edges from $L_i$ to $R_i,R_{i+1},R_{i+2}$. It is simple, connected, and cubic bipartite, hence bridgeless.
+
+For the lower bound write $n=3t+r$ with $r\in\{0,2,4\}$ and even $t$ (so $r=n\bmod6$). Choose a connected bridgeless cubic base graph on $t+r$ vertices: if this is at least four use $K_4$ at order four or the preceding bipartite graph at higher even orders. Choose $r/2$ disjoint edges of a perfect matching and leave these $r$ vertices unexpanded. Expand every other vertex to a triangle. The resulting connected cubic graph is simple and bridgeless by lifting cycles, has order $n$, and admits the clique partition consisting of the $t$ whole triangles and $r/2$ remaining matching pairs. The residual graph has maximum degree two, hence is a line graph. The number of classes is $t+r/2=\lceil n/3\rceil$. The exceptional base order two corresponds to $n=6$; take the triangular prism directly, with its two triangle classes, which is simple and bridgeless. This proves all connected bounds, except order four where the only graph is $K_4$ and one color suffices.
+
+In the disconnected case all cliques have at most four vertices, giving lower bound $\lceil n/4\rceil$. Attain it with disjoint $K_4$ components if $n$ is divisible by four, or with one triangular prism plus $K_4$ components if $n\equiv2\pmod4$. No color class can span graph components, so the minima add. The maximum follows from the same perfect matching bound and connected triangle-free examples for $n\ge6$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{lp} V. B. Le and F. Pfender, Color-line and proper color-line graphs, \emph{Discrete Applied Mathematics} 278 (2020), 73--82. \href{https://doi.org/10.1016/j.dam.2019.06.002}{DOI:10.1016/j.dam.2019.06.002}; \href{https://arxiv.org/abs/1511.01025}{arXiv:1511.01025v2}.
+\bibitem{companion} B. Stone, Recognition and obstruction theory for color-line graphs, 30 December 2026, \href{https://github.com/blakestone-x/math/tree/476c032b9db41e68a16755d8517dbadcc320114e/Graph-Theory/LePfender-ColorLineGraphs-Q1-Q2-Q3-Q4-RecognitionAndObstructionTheory-20261230}{companion research manuscript}.
+\bibitem{mr} C. Moore and J. M. Robson, Hard tiling problems with simple tiles, \emph{Discrete \& Computational Geometry} 26 (2001), 573--590. \href{https://doi.org/10.1007/S00454-001-0047-6}{DOI:10.1007/S00454-001-0047-6}; \href{https://arxiv.org/abs/math/0003039}{arXiv:math/0003039}.
+\bibitem{skums} P. V. Skums, S. V. Suzdal and R. I. Tyshkevich, Edge intersection graphs of linear 3-uniform hypergraphs, \emph{Discrete Mathematics} 309 (2009), 3500--3517. \href{https://doi.org/10.1016/j.disc.2007.12.082}{DOI:10.1016/j.disc.2007.12.082}.
+\end{thebibliography}
+\end{document}

@@ -16,3 +16,7 @@ The characterization in Question 3 is an effective finite enumeration with an ex
 ## Formal rigidity and lift
 
 [Lean 4 exact-one characterization, actual proper-root construction and Latin lift](Lean/ExactOneRigidity/README.md).
+
+## Sharp degree boundary and cubic graphs
+
+[Companion theorem](../LePfender-ColorLine-SharpDegreeThreshold-SubcubicFormula-PlanarBridgelessCubicOptimum-20261230/README.md): polynomial unrestricted recognition up to maximum degree three, NP-complete at degree four even for planar bridgeless graphs, and exact common subcubic color count with sharp cubic extrema.

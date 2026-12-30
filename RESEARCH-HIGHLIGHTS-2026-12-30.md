@@ -284,4 +284,6 @@
 | Approximation theory | [Central envelope and robust multiple-extrema stability](Analysis/Kelvin-DamelinWerman-Central-Envelope-Robust-Sampled-Minimax-Stability-20261230/README.md): all-degree central proof, exact robust local constant and counterexample to reversing the limits. |
 | Hamming coloring | [Sharp actual-image obstruction for additive separable colorings](Combinatorics/Kelvin-ChenKimTaitVerstraete-Prime-Power-Hamming-Injective-All-Lengths-20261230/Additive-Actual-Image-Obstruction-and-Rigidity/README.md): exact restricted liminf and p-power near-optimal rigidity explain why nonadditive composition matters, without refuting unrestricted composite case. |
 
+| Graph theory | [Sharp color-line degree threshold](Graph-Theory/LePfender-ColorLine-SharpDegreeThreshold-SubcubicFormula-PlanarBridgelessCubicOptimum-20261230/README.md): ordinary and proper recognition in P for Δ≤3 and NP-complete for planar bridgeless Δ≤4; exact subcubic common minimum-color formula, planar cubic optimization hardness and sharp extrema. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

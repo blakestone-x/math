@@ -1,0 +1,9 @@
+# Verification record
+
+All three frozen proofs (13,546-byte cubic formula/extrema, 5,071-byte subcubic ordinary/proper coincidence, and 12,589-byte sharp degree-four threshold) received two independent mathematical HARD audits. They checked the full triangle/diamond decomposition, the typed-label necessary saturation condition even for improper roots, all local residual Krausz cases, the weighted matching test, exact triangle expansion packing identity, planar bridgeless conditions and small-order extrema. The cube equality gadget, occurrence counts, linearity and absence of Berge triangles, exact three anticomplete neighbor groups, planarity and cycle lifting were independently reconstructed.
+
+Actual primary sources: Le–Pfender DAM278(2020) §6 Q1 and the related cubic question, Theorem 7 and prior bridgeless upper bound; Moore–Robson DCG26(2001) §3 explicitly cubic planar positive 1-in-3 SAT; classical linear-hypergraph intersection recognition by Skums et al. Targeted current/historical searches, own repository and live WRS found no exact prior to the sharpened degree threshold, subcubic coincidence/formula or cubic minimum hard result in these scopes. No first cube/triangle-expansion or general matching method is claimed.
+
+Run `python verify.py` with Python 3. Exact diagnostics: 12,911 labelled subcubic graphs through six vertices, 79,746 admissible external matchings with explicit local Krausz checks, 843 exhaustive proper clique-partition comparisons through five vertices; the cube port assignments have 6,0,0,3 satisfying extensions respectively; six complete clause graphs (825 vertices) pass 1,287 nonbridge edge checks and the three anticomplete group conditions. These supplement the general proofs.
+
+Six-page manuscript, two clean TeX passes, all pages visually checked.
