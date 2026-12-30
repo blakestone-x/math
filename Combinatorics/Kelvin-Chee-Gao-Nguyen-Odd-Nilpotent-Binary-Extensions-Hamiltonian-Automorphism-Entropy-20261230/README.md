@@ -13,3 +13,4 @@ The proof generalizes source constructions and uses the prior Glebov–Luria–S
 - [Manuscript](manuscript.pdf) ([TeX](manuscript.tex))
 - [Verification](VERIFICATION.md)
 
+[Full Klein four companion, all admissible large orders (even)](../Kelvin-Chee-Gao-Nguyen-Klein-Four-All-Even-Hamiltonian-Entropy-20261230/README.md). This settles the smallest explicit open group in the source separately.
