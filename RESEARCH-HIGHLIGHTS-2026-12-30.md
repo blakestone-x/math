@@ -307,4 +307,6 @@
 | Probability | [Finite symmetric reinforcement networks](Probability/CruzSuarez-FiniteSymmetricReinforcementNetworks-FiniteStateCriticalSwitching-CompleteModalFluctuationLaw-20261230/README.md): joint modal fluctuation laws with finite-state critical switching, full matrix covariance and independent scale blocks. |
 | Algorithms | [Temporal reachability hardness with one feedback arc](Graph-Algorithms/EnrightMeeksSkerman-SingletonTemporalReachability-DirectedFeedbackArcVertexOne-ParaNPHard-20261230/README.md): resolves the directed feedback-number question; sharp P at zero versus NP-complete at one, even distinguishing maximum outdegree plus one from plus two. |
 
+| Formal mathematics | [Cyclic reflection bound for Abel jump counting](Number-Theory/Abel-ForgottenQuestionsII-Q3-SharpMinimumPellDegree27-FiveJumps-UniqueCurveAndAllThreeWords-20261230/Lean/Orbit/README.md): general finite-set difference bound in ZMod n under its explicit symmetry and collision hypotheses, seven checked Lean declarations. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

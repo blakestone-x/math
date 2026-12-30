@@ -1,0 +1,3 @@
+# Verification
+
+2026-12-30: the pinned Lean 4.30.0-rc1 (commit 714601baf118066cbf3f282361339c6d06665b2a) and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2 compiled the exact AbelOrbit.lean source to a new named module, exit 0. Independent import and seven axiom reports also completed, exit 0, with identical output. Standard axioms only (propext, Classical.choice, Quot.sound); no sorryAx or untrusted reduction. Source SHA-256 30ff023042e4564392645bb2696bcd5db9ede2b1bdbf822c107bd654d4e4db76. The scope is the finite cyclic reflection and difference count, under the explicitly stated symmetry and collision assumptions.

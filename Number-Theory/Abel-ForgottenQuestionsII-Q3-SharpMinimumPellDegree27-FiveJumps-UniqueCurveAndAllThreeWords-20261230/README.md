@@ -15,3 +15,6 @@ The proof combines the classical jump/curve-hit correspondence and symmetric Sid
 Earlier companion: [five jumps in periodic and nonperiodic sextics](https://github.com/blakestone-x/math/tree/f36d09bd134f58dca82d066378c2bd7f7535955c/Number-Theory/Abel-ForgottenQuestionsII-Q3-FiveJumpsPeriodicAndNonperiodicSextics-ExactPellCertificates-20261230).
 
 Run the checker with Python 3 and SymPy: `python check_sharp.py`.
+
+
+[Lean: cyclic reflection and difference bound](Lean/Orbit/README.md) (finite combinatorial component).
