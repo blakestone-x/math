@@ -1,5 +1,10 @@
 # Ranked research programs worth reading first
 
+### Kelvin: two sharp Turán conjecture corrections (30 December)
+
+- **[Conjectures 5.1 and 5.2 of Wu–Li–Zhang–Ren resolved](Combinatorics/Kelvin-Wu-Li-Zhang-Ren-Two-Sharp-Linear-Turan-Conjecture-Corrections-20261230/README.md)** — corrected sharp bounds 2n/r for every r≥4 in the five-path family and n for the 3-uniform hammer family, with all equality cases. [Six-page proof](Combinatorics/Kelvin-Wu-Li-Zhang-Ren-Two-Sharp-Linear-Turan-Conjecture-Corrections-20261230/manuscript.pdf), two independent finite template enumerations and independent doily check. Classical graph structure and generalized quadrangles credited; external review pending.
+
+
 ### Kelvin: exact boundary of a determinant-invariant conjecture (30 December)
 
 - **[Ha–Hai Remark 6.5 completely resolved](Algebra/Kelvin-Ha-Hai-Remark65-Exact-Determinant-Character-Basis-Threshold-20261230/README.md)** — valid basis exactly when h≤q−1−q/p, and explicit counterexamples for every higher character in every proper prime-power field and all ranks n≥2, truncations m≥n. The source's parabolic method and Chen–Pan–Ren's generic deformation are credited. [Four-page proof](Algebra/Kelvin-Ha-Hai-Remark65-Exact-Determinant-Character-Basis-Threshold-20261230/manuscript.pdf); independent analytic checks and exact rank-two replay, external review pending.
