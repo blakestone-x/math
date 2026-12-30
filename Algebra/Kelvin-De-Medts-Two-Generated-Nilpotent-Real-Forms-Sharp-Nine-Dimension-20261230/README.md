@@ -24,3 +24,5 @@ Earlier ten-dimensional examples by Demarche and Borovoi–de Graaf–Guralnick,
 
 - [Heisenberg nilradical](Solvable-Heisenberg-Nilradical-Descent/README.md): arbitrary-dimensional codimension one and all total dimension at most eight, central cocycles included. Dual analytic reviews passed; prior classification credited.
 - [Anti-square rigidity transfer and filiform nilradicals](Solvable-Anti-Square-Rigidity-Filiform-Transfer/README.md): arbitrary solvable dimension and codimension whenever the nilradical satisfies the stated sufficient criteria, notably every filiform nilradical of dimension at least four. Dual analytic reviews passed. These are restricted progress, not arbitrary solvable or nonnilpotent classification.
+
+[Small two-generator nilradical descendant](Solvable-Two-Generated-Small-Nilradical-Descent/README.md): all solvable extensions of a nilradical with at most two minimal generators and dimension ≤7, including filtered degree-four kernels and nonsplit complementary lifts. This is a separate dual-audited theorem, not unrestricted solvable descent.
