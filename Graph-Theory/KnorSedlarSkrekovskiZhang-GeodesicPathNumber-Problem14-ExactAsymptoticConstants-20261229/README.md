@@ -9,3 +9,6 @@ Complete answer to both alternatives of Knor–Sedlar–Škrekovski–Zhang Prob
 Leading coefficients: 121/36, 529/(4·3^(10/3)), 253/(12·3^(5/3)). The explicit path blow-ups attain each coefficient, surpassing the source equal-triple coefficient 9/4. The error is exponentially smaller than the leading term. Exact finite-order extremizers and the full Problem 15 classification are not asserted here.
 
 Two independent internal mathematical reviews passed both the threshold and sharp-constant proofs. Source's latest version and earlier fixed-pair bounds credited. No external review or formal Lean verification claimed.
+
+
+[Actual Lean composition optimization](lean/README.md): 35 declarations, independent module/importer70 reports; arbitrary finite positive compositions and exact optimal products. Graph argument remains prose.

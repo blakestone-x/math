@@ -11,3 +11,6 @@ Prior uniform positive smooth SF results and Ren–He–Ouyang graded cutoff gri
 
 
 [Universal regularity-agnostic grid under logarithmic Hellinger regularity](UniversalGridLogHellinger/README.md): much broader finite-second-moment targets and log³ Fourier square-root moment, same upper rate without exponent input or compact support.
+
+
+[Exact Fisher constants on Lipschitz domains](ExactFisherConstantsLipschitzDomains/README.md): same source constants under uniform distance/gradient boundary assumptions, classical Minkowski content credited.

@@ -1,0 +1,5 @@
+# Verification
+
+The exact frozen 9652-byte proof received two independent internal hard mathematical audits (research director and prior-art lane). Both reconstructed weighted inner Minkowski content via graph differentiation, uniform vertical bounds and dominated convergence; weak collar measure convergence; zero-extension weak derivative; energy reduction and dyadic tails; exact beta integral; and the linear-order Stieltjes argument. The prior-art lane checked the actual current source Eq. (17) and Theorem 1.4: their constants are correct and are credited. No obsolete commentary about the integral is reproduced.
+
+Primary source arXiv:2611.02542v1 explicitly suggests piecewise smooth extension in Section 5. Classical one-sided Minkowski content: Ambrosio–Colesanti–Villa, Math. Ann. 342 (2008), 473–507. The precise source-specific Lipschitz energy extension was not located in the targeted prior check. Novelty remains provisional; no generic tube-formula or first constants claim. The proof is internal mathematical review, not formal verification or external peer review.
