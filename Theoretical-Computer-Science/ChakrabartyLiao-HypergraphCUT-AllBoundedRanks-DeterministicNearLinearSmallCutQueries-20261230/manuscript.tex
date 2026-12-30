@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=0.9in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\title{Deterministic Near-Linear Small-Cut Queries for Bounded-Rank Hypergraphs}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cut queries cannot in general reconstruct odd-cardinality hyperedges. We avoid reconstruction by representing the cut profile as a positive sum of even parity constraints. A deterministic bounded-size parity extractor and an amortized dual-space search recover a basis of the residual support, and repeated basis peeling produces a sparse certificate that preserves every cut below a given threshold exactly. For all hypergraphs of rank at most $r$ with nonnegative integer edge weights, the construction uses $O(4^r r(k+1)n\log(2n))$ cut queries for threshold $k$. For fixed $r,k$, exact global or terminal minimum cuts of value at most $k$ can then be found in polynomial time without further queries. The certificate is a positive parity-cost representation rather than a subhypergraph.
+\end{abstract}
+\section{Introduction}
+Chakrabarty and Liao~\cite{cl} study hypergraph learning and connectivity using CUT queries. They establish near-linear query bounds for small-cut certificates on bounded-rank hypergraphs with all edges of even size, and show that exact edge recovery is impossible in general for odd sizes. Their Section 3, Theorems 17--18, constructs conventional sparse hypergraph certificates for even edges and for linear hypergraphs. Immediately before their references they discuss extending the near-linear bounds to all bounded-rank hypergraphs, potentially by replacing odd edges with cut-equivalent even hyperedges.
+
+We obtain the small-cut consequence by changing the certificate rather than attempting to reconstruct individual odd edges. The certificate consists of positive parity penalties on bounded-size sets. These differ from hyperedge cuts: even a split parity set may contribute zero. Nevertheless, the sum can be made exact on all cuts of value at most a fixed threshold.
+
+Let $H=(V,\mathcal E)$ be a hypergraph on known vertex set $V=[n]$, with nonnegative integer edge weights (parallel edges allowed), rank at most $r$. A CUT query at $x\in\F_2^n$ gives
+\[
+ f(x)=\sum_{e\in\mathcal E} w_e\,\mathbf 1[e\cap x\ne\varnothing,\ e\setminus x\ne\varnothing],
+\]
+where we identify $x$ with its support. All weights, including multiplicities, are encoded exactly in oracle responses. For an even nonempty set $T$ write $\langle x,T\rangle$ for the binary dot product. A positive parity certificate is a list of pairs $(T,p_T)$ with $p_T>0$ whose cost is $g(x)=\sum_T p_T\,\mathbf 1[\langle x,T\rangle=1]$.
+\begin{theorem}\label{main}
+For $r\ge2$ and integer $k\ge0$, a deterministic algorithm constructs a positive parity certificate of at most $(2^{r-1}k+1)n$ terms with $|T|\le r$, satisfying simultaneously for every $x$
+\[
+ 0\le g(x)\le f(x),\qquad g(x)\le k\Longrightarrow g(x)=f(x).
+\]
+Its CUT query complexity is $O(4^r r(k+1)n\log(2n))$. Each certificate weight is a positive multiple of $2^{1-r}$. For every fixed $r,k$, an exact global nontrivial minimum cut or an exact $s$--$t$ minimum cut of value at most $k$, if one exists, can be returned in polynomial computation time, without additional CUT queries.
+\end{theorem}
+This extends the near-linear small-cut query bound beyond even and linear hypergraphs, in a deterministic certificate model allowing parity terms. It does not assert that the returned certificate is a hypergraph or that odd hyperedges themselves are identifiable. Rank zero or one is trivial, as such edges never cross. We take $n\ge2$ below.
+\section{Positive parity expansion}
+For $T\subseteq V$ let $\chi_T(x)=(-1)^{\langle x,T\rangle}$. The indicator of an edge $e$ of size $s\ge1$ crossing a cut is
+\[
+ 1-2^{1-s}\sum_{T\subseteq e,\ |T|\text{ even}}\chi_T(x)
+ =2^{1-s}\sum_{\substack{\varnothing\ne T\subseteq e\\|T|\text{ even}}}
+ (1-\chi_T(x)).
+\]
+This follows by expanding the two products for $e\subseteq x$ and $e\cap x=\varnothing$; empty edges contribute nothing. Hence
+\begin{equation}\label{expansion}
+ f(x)=\sum_{\substack{\varnothing\ne T\subseteq V\\ |T|\le r,\ |T|\text{ even}}}
+ p_T\mathbf1[\langle x,T\rangle=1],\qquad
+ p_T=\sum_{e\supseteq T}2^{2-|e|}w_e.
+\end{equation}
+The coefficients are uniquely determined by the Fourier expansion and are all nonnegative. In particular every positive coefficient is at least $\lambda=2^{1-r}$ and is an integer multiple of $\lambda$. (The slightly larger lower bound $2^{2-r}$ is also valid.)
+
+The algorithm accesses a residual function $F$ obtained by subtracting already learned parity terms from $f$. A residual evaluation needs one CUT query and direct arithmetic. Each subtraction removes a full coefficient, so the residual continues to have the nonnegative parity expansion on its remaining support. Denote its coefficients again by $p_T$ in the following local procedure.
+\section{Exact parity support extraction}
+For $a\in\F_2^n$ let $\Delta_a F(x)=F(x)-F(x+a)$. The differences commute. For masks $a_1,\ldots,a_\ell$, $\ell\ge1$, the expansion gives
+\begin{equation}\label{difference}
+ \Delta_{a_1}\cdots\Delta_{a_\ell}F(0)
+ =-2^{\ell-1}\sum_{\substack{T:\\ \langle a_i,T\rangle=1\ \forall i}}p_T.
+\end{equation}
+Indeed, each character is an eigenfunction of $\Delta_a$ with multiplier $1-\chi_T(a)$. Every term surviving the differences has the same sign. A strict negative value is therefore an exact support-existence test. Computing the difference uses at most $2^\ell$ residual evaluations.
+
+We need a small deterministic family of masks that detects any nonempty support subset of size at most $r$.
+\begin{lemma}
+There is a deterministically constructible family of at most $r\lceil\log_2n\rceil$ masks such that every nonempty $W\subseteq V$ of size at most $r$ has odd intersection with some mask.
+\end{lemma}
+\begin{proof}
+Put $m=\lceil\log_2n\rceil$ and assign distinct elements $\alpha_v$ of $\F_{2^m}$ to vertices. Fix a binary coordinate basis of that field. For each $j=0,\ldots,r-1$ and each coordinate $i=1,\ldots,m$, take the mask of vertices whose coordinate $i$ of $\alpha_v^j$ is one, interpreting $\alpha_v^0=1$ also when $\alpha_v=0$. If every mask had even intersection with $W$ of size $h\in[1,r]$, then $\sum_{v\in W}\alpha_v^j=0$ for $j=0,\ldots,h-1$. The square Vandermonde matrix on its distinct $h$ field elements is invertible, so it cannot annihilate the nonzero all-ones vector. The field can be constructed in polynomial time in $n$ by searching the at most $2^m$ monic binary degree-$m$ polynomials with a standard irreducibility gcd test.
+\end{proof}
+
+Fix a mask $b$ with $F(b)>0$. We extract a support vector $T$ satisfying $\langle b,T\rangle=1$ and its exact coefficient. Maintain a set $S$, initially empty, such that there is some residual positive support $T$ with $S\subseteq T$ and $\langle b,T\rangle=1$. For any mask $a$ disjoint from $S$, test
+\[
+ D_S(a)=\Delta_b\prod_{v\in S}\Delta_{e_v}\,\Delta_a F(0),
+\]
+where $e_v$ is the unit vector. Test the mask family restricted to $V\setminus S$. If some eligible support $T$ properly contains $S$, the lemma applied to $T\setminus S$ guarantees a negative test by \eqref{difference}. If there is no such extension, all tests vanish. Thus termination is exact.
+
+For a negative test with mask $a$, split its support into two nearly equal parts. At least one half has a negative test: an eligible vector with odd intersection with the union has odd intersection with at least one half. Test the first half and keep it if negative; otherwise keep the second. Continue until a singleton $v$ remains, and enlarge $S$ by $v$. The invariant persists. There are at most $r$ such enlargements. Upon termination (including automatically at $|S|=r$), all eligible support equals $S$. In particular $S$ is nonempty and even and $\langle b,S\rangle=1$. Its coefficient is exactly
+\[
+ p_S=-2^{-|S|}\Delta_b\prod_{v\in S}\Delta_{e_v}F(0).
+\]
+We can subtract this term from the residual. This operation does not affect any other coefficient. No randomized evaluation or cancellation argument is involved.
+
+At size $s$ there are $O(r\log(2n))$ mask and split tests, each of cost $O(2^{s+2})$ queries. Summing over $s=0,\ldots,r$ gives $O(2^r r\log(2n))$ CUT queries for the full extraction.
+\section{Amortized basis peeling}
+We now find a basis of the support that is present at the beginning of a residual layer. Write $U$ for the span over $\F_2$ of vectors extracted in this layer, initially zero, and maintain a basis of $U^\perp$ partitioned into a zero-probed set $Z$ and an active list $A$. Initially $Z=\varnothing$ and $A$ is the standard basis. Every vector of $Z$ will annihilate the whole initial layer support, not just its current residual.
+
+Repeatedly choose $b\in A$ and query $F(b)$.
+\begin{enumerate}
+\item If $F(b)=0$, every residual support vector annihilates $b$ by positivity. All extracted vectors also annihilate it since $b\in U^\perp$. Move $b$ to $Z$.
+\item If $F(b)>0$, extract $T$ with $\langle b,T\rangle=1$ by the preceding procedure and peel its full coefficient. Enlarge $U$ by $T$. As $b\in U^\perp$ before enlargement, $T$ is independent of the previous vectors. Each $z\in Z$ annihilates $T$. For every other active vector $a$, replace it by $a+\langle a,T\rangle b$, and discard $b$.
+\end{enumerate}
+In the second case the updated $Z\cup A$ is a basis of the new $U^\perp$. Indeed, intersecting the old perpendicular space with $T^\perp$ reduces its dimension by one, and the displayed elementary elimination preserves independence of the remaining basis and makes it orthogonal to $T$.
+
+Every step removes one active vector. After at most $n$ steps the active list is empty, and $U^\perp$ has basis $Z$ that annihilates the initial support. By double orthogonality that support lies in $U$. The extracted vectors thus form a basis of the initial layer support. The layer costs at most $n$ direct probes and at most $n$ parity extractions, not $n$ probes per extraction.
+
+Run $L=\lfloor k/\lambda\rfloor+1=2^{r-1}k+1$ layers, storing every peeled term in $g$. We always have $g\le f$, because it is a sum of distinct extracted positive terms. Suppose a cut $x$ has positive residual cost after the last layer. A parity vector with positive residual coefficient and $\langle x,T\rangle=1$ was present at the beginning of every layer. Since that layer's extracted basis spans its initial support, some vector in the basis has odd dot product with $x$. Its weight is at least $\lambda$. Therefore $g(x)\ge L\lambda>k$. This proves the exact threshold property simultaneously for all cuts, and the number of extracted terms is at most $Ln$.
+
+The query count is
+\[
+ O(Ln2^r r\log(2n))=O(4^r r(k+1)n\log(2n)).
+\]
+Arithmetic may be carried out after scaling by $2^{r-1}$, so residual quantities are integers. Each difference sums at most $2^{r+2}$ oracle answers and stored-cost corrections, and the extracted coefficients have polynomial bit length in the oracle answers and input parameters. All operations other than enumerations explicitly bounded by the parameters are polynomial-time elementary operations and binary linear algebra.
+\section{Computing an exact small cut}
+Let the certificate consist of $M\le Ln$ terms. A certificate cut of weight at most $k$ violates at most $q=\lfloor k/\lambda\rfloor$ parity constraints. Enumerate all subsets $J\subseteq[M]$ of size at most $q$ whose weight sum is at most $k$. For each, impose the homogeneous binary linear equations
+\[
+ \langle x,T_j\rangle=0\quad(j\notin J).
+\]
+For an $s$--$t$ cut also impose $x_s+x_t=1$. Feasibility and a witness are obtained by Gaussian elimination. For a global nontrivial cut, the homogeneous solution space contains both zero and the all-ones vector since every $T_j$ is even. It contains a nontrivial cut if and only if its dimension is at least two, in which case a witness outside the all-ones span is returned.
+
+Every such witness has $g(x)\le\sum_{j\in J}p_{T_j}\le k$, and its true cost agrees with $g(x)$. Conversely any cut of true weight at most $k$ is considered via the set of its violated certificate terms. Minimizing the sum of weights of a feasible $J$ therefore gives the exact minimum whenever it is at most $k$, and supplies a corresponding cut. If no feasible $J$ exists, all relevant cuts exceed $k$. The enumeration costs $(M+1)^{O(q)}$ times a polynomial in the data size, polynomial for fixed $r,k$.
+
+This completes Theorem~\ref{main}. More generally, with positive rational edge weights having known positive lower bound $w_{\min}$, one can take $\lambda=2^{1-r}w_{\min}$ and $L=\lfloor k/\lambda\rfloor+1$ for a rational threshold. The same certificate and exact postprocessing then apply, with the complexity expressed in $L$ and $r$.
+
+The construction uses the same general peeling principle as sparse connectivity certificates (see the source's Lemma 16 and Nagamochi--Ibaraki~\cite{ni}), replacing graph connectivity by spanning the binary Fourier support. The parity certificate is deliberately not a conventional sparse subhypergraph. Its postprocessing is polynomial for fixed threshold and rank; no fixed-parameter running-time claim in those parameters is made here.
+\begin{thebibliography}{9}
+\bibitem{cl} D. Chakrabarty and H. Liao, Query Complexity of Hypergraph Connectivity and Learnability Using CUT Oracles, ESA 2026, Article 150. \href{https://doi.org/10.4230/LIPIcs.ESA.2026.150}{doi:10.4230/LIPIcs.ESA.2026.150}.
+\bibitem{ni} H. Nagamochi and T. Ibaraki, A linear-time algorithm for finding a sparse $k$-connected spanning subgraph of a $k$-connected graph, Algorithmica 7 (1992), 583--596.
+\end{thebibliography}
+\end{document}
