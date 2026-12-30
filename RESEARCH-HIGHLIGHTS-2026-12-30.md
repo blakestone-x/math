@@ -2,6 +2,10 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Topological graph theory | [Maximum orientable directed genus in polynomial time](Graph-Algorithms/Kelvin-ChenBabenko-Maximum-Orientable-Directed-Genus-Polynomial-20261230/README.md): parity-efficient joint routing reduction, exact optimal tour pair/rotation, two independent analytical reviews and exact diagnostics. |
+| Algebraic geometry | [Complete graphical configuration dimensions](Algebraic-Geometry/Kelvin-ChenGounelasOttem-Graphical-Configuration-Complete-Subvariety-Exact-Dimension-20261230/README.md): exact dimensions through prescribed points under strict pair condition; K3 nonbipartite global criterion. |
+| Variational analysis | [Wasserstein order-radius crossover](Optimization/Kelvin-WangChenYe-Wasserstein-Order-One-Small-Radius-Critical-Crossover-20261230/README.md): exact local/remote phase and mean-constraint dual law. |
+| PDE | [Continuous nonmonotone Euler energy profiles](PDE/Kelvin-Armegioiu-Euler-Nonmonotone-Continuous-Energy-Profile-Duality-20261230/README.md): sharp dual threshold, strict-profile realization with first-loss caveat. |
 | Dynamical systems | [Exact non-Borel distribution-measure construction](Dynamical-Systems/Kelvin-SanhuezaPacifico-NonBorel-Distribution-Measures-Analytic-Boundary-Spectrum-20261230/README.md): binary two-sided and onto one-sided, arbitrary analytic boundary and exactly three generated measures. Q1 answered; dual internal analytic review. |
 | Complex analysis | [Exact powered Bohr constants](Analysis/Kelvin-AlluBiswas-Exact-Powered-Bohr-Constants-Critical-Crossover-20261230/README.md) and [general Banach crossover](Analysis/Kelvin-AlluBiswas-Exact-Powered-Bohr-Constants-Critical-Crossover-20261230/General-Banach-Critical-Endpoint-Minimum/README.md): sharp fixed-power constants, Hilbert joint asymptotics, general ordinary/mixed endpoint-minimum law. |
 | Convex geometry | [Seven-vertex inscribed area](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem/README.md): complete maximum and equality, exact-certified internally reviewed proof. |

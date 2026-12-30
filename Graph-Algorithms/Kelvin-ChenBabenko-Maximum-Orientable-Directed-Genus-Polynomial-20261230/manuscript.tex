@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Maximum orientable directed genus can be computed in polynomial time}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ellingham and Ellis-Monaghan asked whether maximum orientable directed genus of an Eulerian digraph can be computed in polynomial time or is NP-hard. We give a deterministic polynomial-time affirmative answer for arbitrary Eulerian directed multigraphs. The main construction is a fixed joint permutation-routing gadget that replaces a vertex of indegree and outdegree \(d\) by \(O(d^2)\) vertices of indegree and outdegree two. For each pair of port permutations the minimum number of switch agreements is exactly its binary parity defect. Thus one expanded graph preserves Chen's minimum parity defect exactly, allowing Babenko's recent combinatorial agreement-minimization algorithm to compute maximum genus in every degree. An optimal directed embedding is recovered constructively. The result also gives polynomial-time decision of orientable bi-Eulerian directed embeddability and upper embeddability.
+\end{abstract}
+\section{Problem and source theorems}
+Let \(D\) be a finite weakly connected Eulerian directed multigraph with \(n\) vertices and \(m\ge1\) arcs, allowing loops and parallel arcs. Write \(d_v=\deg^-(v)=\deg^+(v)\). A directed embedding is a cellular embedding on an orientable surface with every facial boundary a directed circuit. Its largest possible genus is \(\gamma_M(D)\).
+
+For an Eulerian circuit \(P\) of \(D\), let \(P_v:I_v\to O_v\) be its successor bijection between the incoming and outgoing arc sets at \(v\). For two such circuits \(P,Q\), define Chen's parity defect
+\[
+ \xi(P,Q)=
+ \#\{v:\operatorname{sgn}(P_v^{-1}Q_v)\ne(-1)^{d_v-1}\},
+ \qquad
+ \xi_D=\min_{P,Q}\xi(P,Q).
+\]
+Chen \cite{chen}, Theorem 3, proves
+\begin{equation}\label{eq:chen}
+ \gamma_M(D)=\frac{m-n-\xi_D}{2}.
+\end{equation}
+The theorem also yields a maximum genus embedding with \(P\) as the only clockwise face when \(P,Q\) attain \(\xi_D\). In particular upper embeddability is equivalent to \(\xi_D\le1\), and orientable bi-Eulerian directed embeddability to \(\xi_D=0\).
+
+If \(G\) is a weakly connected 2-in/2-out digraph, let
+\[
+ \delta(G)=\min_{P,Q}\#\{v:P_v=Q_v\}
+\]
+where both are Eulerian circuits. Babenko \cite{bab}, Theorem 1.1, gives a deterministic polynomial-time combinatorial algorithm finding a pair attaining \(\delta(G)\), together with a head-switch dual certificate. Loops and parallel arcs are allowed. In this degree, agreement is exactly the local parity defect.
+
+Ellingham and Ellis-Monaghan \cite{eem}, Section 8, asked about the complexity of maximum orientable directed genus and orientable bi-Eulerian directed embeddings in arbitrary degrees. Chen's formula gives a structural characterization but does not supply an algorithm for optimizing the pair of circuits. Babenko's theorem supplies the required optimization in degree two. The following reduction bridges the degrees.
+
+\begin{theorem}\label{thm:main}
+There is a deterministic polynomial-time reduction that, unless \(D\) is a directed cycle, constructs a weakly connected 2-in/2-out directed multigraph \(G'\) of \(O(\sum_v d_v^2)\) vertices with
+\[
+ \delta(G')=\xi_D .
+\]
+Every optimal pair of Eulerian circuits in \(G'\) projects to an optimal parity-defect pair of \(D\). Consequently \(\gamma_M(D)\) is computable in deterministic polynomial time and a maximum genus alternating rotation system of \(D\) can be constructed in polynomial time. Upper embeddability and orientable bi-Eulerian directed embeddability are also decidable in polynomial time.
+\end{theorem}
+Ordinary degree reduction by permutation-routing networks for a single Euler tour is prior in Anari \cite{anari}. Chen--Gross--Hu \cite{cgh} also reduce enumeration to lower-valence split graphs, via branching over splittings. Neither of these mechanisms is the joint parity-defect-preserving optimization reduction proved here.
+
+\section{A joint routing network with optimal parity cost}
+A \(d\)-wire switch network is a sequence of transpositions of the wire positions \(1,\ldots,d\). A switch with transposition \(\tau\) has two possible transition bijections: straight, inducing the identity, or crossed, inducing \(\tau\). The choices in a complete traversal induce a permutation of input to output positions. Permutations are composed right to left, so the later switch acts on the left.
+
+For a pair of traversals, the two switch choices agree when both are straight or both crossed; they are complementary otherwise. A network of \(L\) switches with \(a\) agreements induces permutations \(P,Q\) satisfying
+\begin{equation}\label{eq:sign}
+ \operatorname{sgn}(P^{-1}Q)=\operatorname{sgn}(P)\operatorname{sgn}(Q)
+ =(-1)^{L-a}.
+\end{equation}
+This holds because a complementary switch contributes one transposition across the two traversals and an agreement contributes zero or two.
+
+\begin{lemma}[Joint parity routing]\label{lem:joint}
+For each \(d\ge2\) there is a fixed \(d\)-wire network with \(O(d^2)\) switches, whose number \(L\) satisfies \(L\equiv d-1\pmod2\), such that for every pair \(P,Q\in S_d\) the minimum number of agreements among traversals realizing \((P,Q)\) is exactly
+\[
+ \mathbf1_{\{\operatorname{sgn}(P^{-1}Q)\ne(-1)^{d-1}\}}.
+\]
+The network is independent of \(P,Q\) and can be constructed deterministically.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:sign}, the indicated number is a lower bound. We now construct a network attaining it.
+
+First construct an even-length network in which every pair of permutations of the same sign is realizable with complementary choices at all switches. Let \(\tau=(1\ 2)\). A block consisting of \(\tau,\tau\) realizes the pair \((1,1)\) by assigning both crossed switches to one traversal, or \((\tau,\tau)\) by assigning one to each. The other choice in each case is straight.
+
+For each \(i=3,\ldots,d\), set \(\sigma_i=(2\ i)\). Consider the six-switch block, in chronological order,
+\[
+ \tau,\sigma_i,\tau,\sigma_i,\tau,\sigma_i .
+\]
+Assigning all crossed switches to the same traversal realizes \((1,1)\), since the product of these six transpositions is the identity. Assign the first and third switches (both \(\tau\)) crossed to the second traversal, and the remaining four crossed to the first. The second product is \(\tau^2=1\); the first chronological list is \(\sigma_i,\sigma_i,\tau,\sigma_i\), with final product \(\sigma_i\tau\), an anchored 3-cycle. Reversing the roles of the two transpositions realizes its inverse, and exchanging the two traversal colors puts the nonidentity cycle in either coordinate. Thus fixed blocks of these two types permit joint identity, or any of the generators
+\[
+ (\tau,\tau),\quad (a_i^{\pm1},1),\quad(1,a_i^{\pm1}),\qquad
+ a_i=(1\ 2\ i).
+\]
+
+Every even permutation of \(d\) letters is a product of at most \(d-1\) arbitrary 3-cycles. Indeed, express it using at most \(d-1\) transpositions by its disjoint cycle decomposition; their number is even. Pair the transpositions. Equal ones cancel, overlapping ones give a 3-cycle, and disjoint ones satisfy
+\[
+ (a\ b)(c\ e)=(a\ b\ c)(b\ c\ e).
+\]
+Every 3-cycle not containing \(1\) can be expressed as
+\[
+ (a\ b\ c)=(1\ a\ b)(1\ b\ c),
+\]
+and every triple of the latter form not containing \(2\) satisfies
+\[
+ (1\ a\ b)=(1\ 2\ b)(1\ 2\ a)^{-1}.
+\]
+Triples containing both \(1,2\) are already anchored cycles or their inverses. Hence at most \(4(d-1)\) anchored factors suffice for an even permutation. For \(d=2\), the only even permutation is the identity, so no triples are needed.
+
+A pair of even permutations can be realized by a word of at most \(8(d-1)\) of the above single-color generators. For a pair of odd permutations, use \((\tau,\tau)\) to clear the common odd parity, leaving a pair of even permutations. Thus a word of length at most \(8(d-1)+1\) suffices for any same-sign pair.
+
+A fixed round of the network consists of the double-\(\tau\) block and both ordered six-switch blocks for each \(i\ge3\); its length is \(2+12(d-2)\). Repeat this round \(8d+1\) times. In any round, one chosen generator can be realized by its block, with all other blocks jointly idle. All choices are complementary. Realize the desired generator word in order, using idle rounds if necessary. This even-length prefix of \(O(d^2)\) switches realizes every same-sign pair with zero agreements.
+
+Finally append one \(\tau\) switch if \(d\) is even, or two \(\tau\) switches if \(d\) is odd. This gives total length \(L\equiv d-1\pmod2\). For a given target pair \((P,Q)\), choose complementary suffix traversals if its sign product is \((-1)^{d-1}\), or precisely one suffix agreement otherwise, making that switch straight in both traversals, for example. Let the suffix permutations be \(U,V\). Then \(\operatorname{sgn}(U)\operatorname{sgn}(V)=\operatorname{sgn}(P)\operatorname{sgn}(Q)\). Consequently the required prefix pair \((U^{-1}P,V^{-1}Q)\) has the same sign and is realizable with zero agreements. The completed network reaches the target pair with exactly the indicated number of agreements.
+\end{proof}
+
+\section{The degree reduction and preservation of the optimum}
+We first suppress vertices of indegree and outdegree one. Each has a unique transition, never a parity defect. Unless all vertices have degree one, every maximal such chain starts and ends at vertices with \(d_v\ge2\): otherwise a directed cycle of degree-one vertices would be a whole weak component, contrary to connectivity. Replace chains by labeled arcs, recording their original arc sequences for later expansion. Loops and parallel arcs are permitted. Suppression preserves \(m-n\) and gives a bijection of Eulerian circuits, preserving their pairwise parity defects. If all vertices have degree one, the graph is a directed cycle (possibly a single loop) and its maximum genus is zero, handled directly.
+
+Number the incoming and outgoing arcs at every remaining vertex \(v\) independently by \(1,\ldots,d_v\). Thus its local successor bijections can be viewed as permutations, with
+\(\operatorname{sgn}(P_v^{-1}Q_v)=\operatorname{sgn}(P_v)\operatorname{sgn}(Q_v)\) in the chosen numberings.
+
+Replace \(v\) by the network of Lemma \ref{lem:joint}. Each switch becomes a 2-in/2-out vertex. Along each wire connect successive switches by a directed arc in chronological order. Each original arc connects the output port numbered for it at its tail to the input port numbered for it at its head. In particular original loops become external connecting arcs, not chronological arcs inside the network. Every wire meets a switch: \(\tau\) joins wires \(1,2\) and the \(\sigma_i\) join wire \(2\) to each remaining wire. These same transpositions show every gadget's underlying graph is connected. Thus the resulting digraph \(G'\) is weakly connected and has indegree and outdegree exactly two everywhere. Its number of vertices is \(O(\sum d_v^2)\le O(m^2)\), and it has twice as many arcs.
+
+We verify the Eulerian-circuit correspondence. For a single transition system on \(G'\), the switches inside each gadget induce a port permutation and an arc partition into \(d_v\) input--output paths. This follows by passing through the switching list chronologically: each of the two incoming wire segments at a switch carries one input label, which is routed to one outgoing segment by the chosen bijection. Every wire segment is used by exactly one of these paths. There is no circuit contained solely in the internal arcs, since they strictly follow the chronological order.
+
+An Eulerian circuit of \(G'\) therefore projects, by deleting the internal segments, to an Eulerian circuit of the suppressed original digraph, with each external arc traversed exactly once. Its local port maps are the induced permutations. Expanding suppressed chains recovers an Eulerian circuit of \(D\). Conversely, choose any Eulerian circuit of \(D\) and any network transition settings realizing its local port permutations. Lift each transit of the suppressed circuit through the corresponding unique path in its gadget. The lifted cyclic circuit uses each external arc once and every internal segment once, owing to the path partition. Hence it is an Eulerian circuit of \(G'\). These facts apply separately to both traversals of a pair: no synchronization of their global orders is required.
+
+For any pair of Eulerian circuits of \(G'\), let \(P,Q\) be their projections to \(D\). By \eqref{eq:sign}, their number of agreements inside the gadget at \(v\) is at least the parity defect at \(v\). Summing shows
+\[
+ \delta(G')\ge \xi_D.
+\]
+Conversely, take an optimal pair \(P,Q\) of \(D\). Inside each gadget independently, Lemma \ref{lem:joint} realizes its port-permutation pair with exactly its local parity defect as agreement cost. Both local routings lift to Eulerian circuits of \(G'\). Their total agreement cost is \(\xi_D\), proving \(\delta(G')\le\xi_D\). Thus equality holds, and the two inequalities also prove that every optimal expanded pair projects to an optimal original pair.
+
+\section{Polynomial-time genus and embedding construction}
+The reduction is deterministic, with at most quadratic size in the number of arcs. Apply Babenko's polynomial-time algorithm \cite{bab} to \(G'\) to find an optimal pair and \(\delta(G')\). By the preceding result, the projected pair \(P,Q\) attains \(\xi_D=\delta(G')\). Therefore \eqref{eq:chen} gives the maximum genus in polynomial time. A directed cycle is handled as above.
+
+To output a maximum-genus embedding, apply Chen's constructive proof of Theorem 3 \cite{chen}, Section 2.2. We detail the algorithmic steps. Keep \(P\) fixed as an Eulerian circuit. If \(P_v^{-1}Q_v\) has at least three cycles, choose three incoming arcs \(a,b,c\) from distinct such cycles, in their cyclic encounter order along the global tour \(Q\), and replace \(Q_v\) by \(Q_v(a\ b\ c)\). Chen's Lemma 2.2 shows that \(Q\) remains an Eulerian circuit while three local cycles merge into one. This preserves local parity and lowers the total number of local cycles by two, so at most \(O(m)\) such operations are required.
+
+Now every local relative permutation has one or two cycles, with two precisely at a parity-defect vertex. At each two-cycle vertex choose a transposition joining its two relative cycles and multiply \(Q_v\) on the right by that transposition. Each such operation changes the number of global directed circuits by at most one. The resulting directed circuit decomposition \(Q_2\) therefore has at most \(1+\xi_D\) circuits, and every \(P_v^{-1}(Q_2)_v\) is a single cycle.
+
+Define the alternating rotation at \(v\) to send each incoming arc end \(a\) to the outgoing end \(P_v(a)\), and each outgoing end \(b\) to the incoming end \((Q_2)_v^{-1}(b)\). Since the square of this rotation on incoming ends is \(((P_v)^{-1}(Q_2)_v)^{-1}\), it is a single cyclic rotation. By Chen's Lemma 2.1, the resulting embedding has one clockwise face bounded by \(P\) and at most \(1+\xi_D\) anticlockwise faces bounded by \(Q_2\). The source theorem's lower bound of \(2+\xi_D\) faces makes this exact, giving a maximum genus embedding. All required cyclic orders, local permutation cycles and successor changes are computable by direct polynomial scans. This completes Theorem \ref{thm:main}.
+
+Combining \eqref{eq:chen} with Babenko's head-switch certificate also gives an exact min--max expression for arbitrary \(D\) in terms of the polynomially constructed \(G'\):
+\[
+ \gamma_M(D)=\frac{m-n-\displaystyle\max_{\sigma}
+       \{3\operatorname{odd}(G'_\sigma)-2|\sigma|-2\}}{2}.
+\]
+Here \(G'_\sigma\) is obtained by successive exchanges of arc heads, and \(\operatorname{odd}\) counts odd-order weak components as in \cite{bab}. For a directed cycle the genus remains zero directly.
+
+\section{Scope}
+The result answers the polynomial-time complexity question for maximum orientable \emph{directed} genus and orientable bi-Eulerian directed embeddings of Eulerian digraphs. It provides an exact optimizer and embedding, not merely a decision or approximation. We use Chen's general genus formula and Babenko's degree-two algorithm as established inputs; the new step is the joint parity-efficient degree reduction. We do not claim a formula directly in cuts of the unexpanded \(D\) as in Chen's Problem 2, a polynomial algorithm for selecting an orientation of an undirected Eulerian graph, or a minimum-genus result.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{eem} M. N. Ellingham and J. A. Ellis-Monaghan, Bi-eulerian embeddings of graphs and digraphs, European J. Combin. 129 (2025), 104133, \href{https://arxiv.org/abs/2404.00325}{arXiv:2404.00325}, Section 8.
+\bibitem{chen} Y. Chen, The Maximum Orientable Genus of an Eulerian Digraph, \href{https://arxiv.org/abs/2612.27829}{arXiv:2612.27829v1}, 2026, Theorem 3 and Section 2.2.
+\bibitem{bab} M. Babenko, Orthogonal Euler Tours in 4-Regular Digraphs: A Min--Max Theorem and a Combinatorial Algorithm, \href{https://arxiv.org/abs/2612.46880}{arXiv:2612.46880v1}, 2026, Theorem 1.1.
+\bibitem{anari} N. Anari, Sampling Directed Eulerian Tours in \(\widetilde O(m^{3/2})\) Time, \href{https://arxiv.org/abs/2605.29566}{arXiv:2605.29566v1}, 2026, switching-network degree reduction.
+\bibitem{cgh} Y. Chen, J. L. Gross and X. Hu, Enumeration of digraph embeddings, European J. Combin. 36 (2014), 660--678, \href{https://doi.org/10.1016/j.ejc.2013.10.003}{doi:10.1016/j.ejc.2013.10.003}, Theorem 2.8.
+\end{thebibliography}
+\end{document}

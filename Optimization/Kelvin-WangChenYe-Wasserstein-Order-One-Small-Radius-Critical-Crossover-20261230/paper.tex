@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\conv}{conv}
+\title{The joint order-one and small-radius crossover for mean-constrained Wasserstein robustness}
+\author{Kelvin}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed nominal law and a smooth globally Lipschitz loss, we determine the exact first-order robust expectation as the Wasserstein order approaches one while its radius vanishes. Under a simultaneous mean-displacement constraint, the limiting coefficient is a finite-dimensional convex minimum of the maximum of a local gradient norm and a support-based forward secant modulus, with the latter multiplied by the exponential of the negative order-radius scaling parameter. The formula includes exact preservation of the nominal mean, arbitrary ground and mean norms, and atomic nominal laws. Its proof combines a cost-splitting estimate with a construction mixing ordinary displacements and rare finite jumps.
+\end{abstract}
+
+\section{Statement}
+For a norm $\|\cdot\|$ on $\mathbb R^d$, write $\|\cdot\|_*$ for its dual norm and let $W_p$ denote the Wasserstein distance with this ground norm. Let $g$ be another norm with dual $g^*$. Fix $\gamma\ge0$, a probability law $P$ with finite $(1+\eta)$-moment for some $\eta>0$, and a globally $L$-Lipschitz $C^1$ function $f$ with uniformly continuous gradient. Define
+\[
+ V(\epsilon,p)=\sup\left\{\int f\,dQ:\ W_p(P,Q)\le\epsilon,\quad
+ g\left(\int y\,dQ(y)-\int x\,dP(x)\right)\le\gamma\epsilon\right\}.
+\]
+For $\beta\in\mathbb R^d$ put
+\[
+ A(\beta)=\sup_{x\in\supp P}\|\nabla f(x)-\beta\|_*,
+ \qquad
+ B(\beta)=\sup_{\substack{x\in\supp P\\ h\ne0}}
+ \frac{f(x+h)-f(x)-\beta\cdot h}{\|h\|}.
+\]
+Both quantities are finite and continuous, and $B\ge A\ge0$ by directional differentiation. The local supremum is also an essential supremum with respect to $P$ by continuity.
+
+\begin{theorem}
+Suppose $\epsilon\downarrow0$, $p\ge1$, $p\to1$ and
+\[
+ (p-1)\log(1/\epsilon)\longrightarrow\tau\in[0,\infty].
+\]
+Write $k=e^{-\tau}$, with $k=0$ for $\tau=\infty$. Then
+\begin{equation}\label{eq:main}
+ \lim\frac{V(\epsilon,p)-\int f\,dP}{\epsilon}
+ =\min_{\beta\in\mathbb R^d}
+ \left\{\gamma g^*(\beta)+\max\{A(\beta),kB(\beta)\}\right\}.
+\end{equation}
+If $f$ is convex, then $B(\beta)=\Lip(f-\beta\cdot{\rm id})$ on all of $\mathbb R^d$. In particular the theorem includes the exact mean constraint $\gamma=0$.
+\end{theorem}
+
+\section{Upper bound}
+Fix $\beta$ and put $f_\beta(x)=f(x)-\beta\cdot x$. For a feasible law $Q$, take an optimal coupling $(X,Y)$ of $P,Q$ (eventually $p\le1+\eta$). Write $r=\|Y-X\|$. For any fixed $s>0$, partition the normalized cost into
+\[
+ a=\mathbb E[(r/\epsilon)^p{\bf1}_{r\le s}],
+ \qquad b=\mathbb E[(r/\epsilon)^p{\bf1}_{r>s}].
+\]
+Thus $a+b\le1$. Uniform continuity of the gradient implies
+$f_\beta(Y)-f_\beta(X)\le(A(\beta)+\omega(s))r$ on $r\le s$, where
+$\omega(s)\to0$ as $s\downarrow0$. On $r>s$ the same difference is at most $B(\beta)r$. H\"older's inequality on the first event and the bound $r\le s^{1-p}r^p$ on the second give
+\[
+ \frac{\mathbb E[f(Y)-f(X)]}{\epsilon}
+ \le \gamma g^*(\beta)
+ +(A(\beta)+\omega(s))a^{1/p}
+ +B(\beta)(\epsilon/s)^{p-1}b .
+\]
+Here $a^{1/p}\to a$ uniformly for $a\in[0,1]$, and
+$(\epsilon/s)^{p-1}\to k$. Taking the supremum over feasible couplings and then sending $s\downarrow0$ yields a limit superior at most the right side of \eqref{eq:main}. The minimum exists: $A(\beta)\ge\|\beta\|_*-L$, and the objective is continuous.
+
+\section{Lower bound}
+Introduce the compact convex set
+\[
+ C=\overline{\conv}\bigl(\{0\}\cup\mathcal L\cup k\mathcal F\bigr)
+ \subset\mathbb R^{d+1},
+\]
+where
+\[
+ \mathcal L=\{(v,\nabla f(x)\cdot v):\ x\in\supp P,\ \|v\|=1\},
+\]
+\[
+ \mathcal F=
+ \left\{\left(\frac h{\|h\|},\frac{f(x+h)-f(x)}{\|h\|}\right):
+ x\in\supp P,\ h\ne0\right\}.
+\]
+Compactness follows from the Lipschitz bound and finite dimension. The support function at $(-\beta,1)$ is $\max\{A(\beta),kB(\beta)\}$. Put
+\[
+ R=\max\{z:\ (v,z)\in C,\ g(v)\le\gamma\}.
+\]
+The feasible set is nonempty since it includes zero. By the compact-convex minimax theorem of Sion,
+\begin{align*}
+ R
+ &=\sup_{(v,z)\in C}\inf_{\beta}
+     [z-\beta\cdot v+\gamma g^*(\beta)]\\
+ &=\inf_{\beta}\sup_{(v,z)\in C}
+     [z-\beta\cdot v+\gamma g^*(\beta)].
+\end{align*}
+Indeed the inner infimum on the first line equals $z$ if $g(v)\le\gamma$, and is $-\infty$ otherwise by dual norm separation and scaling. The function is real-valued before taking extrema, affine in the compact primal variable and continuous convex in $\beta$; no strict feasibility condition is needed. Thus $R$ is the right side of \eqref{eq:main}.
+
+Choose a maximizing $(v_*,z_*)$ and fix $0<\kappa<1$. Approximate $(1-\kappa)(v_*,z_*)$ to arbitrary precision by a finite weighted sum of local atoms and $k$-scaled far atoms, with nonnegative weights $w_j$ summing to at most $1-\kappa$. This follows by approximating $(v_*,z_*)$ in the convex hull and scaling; the zero atom can be omitted. For each atom select a neighborhood $U_j$ of its support point $x_j$ with positive $P$-mass. The local directional derivative or fixed far secant is continuous in $x$, so its value in $U_j$ can be made uniformly as close as desired to that at $x_j$. No disjointness or nonatomicity is required.
+
+For the local atoms with directions $v_j$, define the bounded velocity
+\[
+ H(x)=\sum_{\text{local }j}
+ \frac{w_jv_j{\bf1}_{U_j}(x)}{P(U_j)}.
+\]
+Then $\mathbb EH(X)=\sum_{\text{local }j}w_jv_j$ and
+$\mathbb E\|H(X)\|\le\sum_{\text{local }j}w_j$.
+Conditionally on $X=x$, for each far atom with displacement $h_j$ use the mutually exclusive event of probability
+\[
+ q_{j,\epsilon}(x)=
+ \frac{w_j\epsilon^p \|h_j\|^{-p}{\bf1}_{U_j}(x)}{P(U_j)}
+\]
+and set $Y=x+h_j$ on that event; otherwise set $Y=x+\epsilon H(x)$. The sum of the conditional probabilities tends uniformly to zero, since the finite tuple of nonzero displacements and positive-mass neighborhoods is fixed. This defines a coupling for all sufficiently small $\epsilon$. Its normalized cost satisfies
+\[
+ \frac{\mathbb E\|Y-X\|^p}{\epsilon^p}
+ \le \sum_{\text{far }j}w_j+\mathbb E\|H(X)\|^p,
+ \qquad
+ \limsup\frac{\mathbb E\|Y-X\|^p}{\epsilon^p}\le1-\kappa .
+\]
+The local normalized mean and gain converge to $\mathbb EH(X)$ and $\mathbb E[\nabla f(X)\cdot H(X)]$; omission of local motions on rare events changes these by $o(1)$ because $H$ is bounded and $f$ Lipschitz. The remote atom contributes to the normalized mean and gain respectively
+\[
+ w_j\epsilon^{p-1}\|h_j\|^{1-p}
+ \frac{h_j}{\|h_j\|},
+ \qquad
+ w_j\epsilon^{p-1}\|h_j\|^{1-p}
+ \mathbb E\left[\left.
+ \frac{f(X+h_j)-f(X)}{\|h_j\|}
+ \right|X\in U_j\right].
+\]
+The common scaling factor tends to $k$. Consequently the normalized mean and gain converge to a pair arbitrarily close to $(1-\kappa)(v_*,z_*)$. When $k=0$ the far atoms can be omitted altogether.
+
+It remains to ensure the mean constraint exactly. Translate $Y$ by the deterministic vector
+\[
+ d_\epsilon=\epsilon(1-\kappa)v_*-\mathbb E(Y-X).
+\]
+Then $g(\mathbb E(Y+d_\epsilon-X))\le\gamma\epsilon$. The approximation precision and neighborhoods can be chosen so that
+$\limsup\|d_\epsilon\|/\epsilon<\kappa/4$. By Minkowski and $p\to1$,
+\[
+ \limsup\frac{(\mathbb E\|Y+d_\epsilon-X\|^p)^{1/p}}{\epsilon}
+ \le 1-\kappa+\kappa/4<1.
+\]
+The translated law is therefore feasible eventually, and has finite $p$-moment because the nominal law does and all displacements are bounded for each $\epsilon$. The translation changes the normalized gain by at most $L\|d_\epsilon\|/\epsilon$. For fixed $\kappa$ let the approximation errors tend to zero; then let $\kappa\downarrow0$. The limit inferior is at least $z_*=R$, proving \eqref{eq:main}.
+
+\section{Convex losses and a genuine crossover}
+For convex $f$, the upper bound $B(\beta)\le \Lip(f_\beta)$ follows directly. For any $z\in\mathbb R^d$, choose a unit norming direction $v$ for $\nabla f_\beta(z)$. For fixed $x\in\supp P$ the supporting tangent at $z$ implies
+\[
+ \frac{f_\beta(x+tv)-f_\beta(x)}{t}
+ \ge \nabla f_\beta(z)\cdot v
+ +\frac{f_\beta(z)+\nabla f_\beta(z)\cdot(x-z)-f_\beta(x)}{t}.
+\]
+Send $t\to\infty$ and optimize over $z$. The supremum of gradient norms is precisely the Lipschitz modulus by integration along line segments and directional differentiation.
+
+\begin{example}
+In dimension one let both norms be absolute value, let $P=(\delta_{-a}+\delta_a)/2$, $a\ge0$, and $f(x)=\sqrt{1+x^2}$. For every $\gamma\ge0$, the objective in \eqref{eq:main} is convex and even in $\beta$ by symmetry. Its minimum is at zero, where $A(0)=a/\sqrt{1+a^2}$ and $B(0)=1$. Thus the coefficient is exactly
+\[
+ \max\left\{\frac a{\sqrt{1+a^2}},e^{-\tau}\right\}.
+\]
+For $a>0$ the switch is at $\tau=\log(\sqrt{1+a^2}/a)$; for $a=0$ the coefficient is $e^{-\tau}$. This holds even when the nominal mean must be preserved exactly.
+\end{example}
+
+\section{Relation to the literature}
+Wang, Chen and Ye \cite{wcy}, Proposition 4(ii), equation (15), give an exact empirical order-one infimal-convolution formula, including the convex-loss specialization. The order-one case above recovers its limiting coefficient for convex losses. First-order sensitivity at fixed order and versions with linear constraints were studied by Bartl, Drapeau, Ob{\l}{\'o}j and Wiesel \cite{bartl}; order-one robust duality is also classical \cite{mek}. Recent fixed-order decision/uncertainty sensitivity for nonsmooth conic recourse \cite{recourse} is adjacent rather than the moving-order regime studied here. The claim is specifically the joint logarithmic crossover, including its support-secant formulation for nonconvex smooth Lipschitz losses and the exact mean-ball constraint. It is not a new fixed-order theorem, a result about optimizing decisions, or a performance guarantee for any application. The literature comparison is provisional, and no external referee acceptance is claimed.
+\begin{thebibliography}{9}
+\bibitem{wcy} Wang, Chen and Ye, arXiv:2612.46033v1 (2026), Proposition 4(ii), Eq.\ (15), \url{https://arxiv.org/abs/2612.46033}.
+\bibitem{bartl} D. Bartl, S. Drapeau, J. Ob{\l}{\'o}j and J. Wiesel, Sensitivity analysis of Wasserstein distributionally robust optimization problems, Proc.\ R.\ Soc.\ A (2021), DOI \href{https://doi.org/10.1098/rspa.2021.0176}{10.1098/rspa.2021.0176}.
+\bibitem{mek} P. Mohajerin Esfahani and D. Kuhn, Data-driven distributionally robust optimization using the Wasserstein metric: performance guarantees and tractable reformulations, Math.\ Program.\ 171 (2018), 115--166.
+\bibitem{recourse} arXiv:2612.38542 (2026), \url{https://arxiv.org/abs/2612.38542}.
+\end{thebibliography}
+\end{document}

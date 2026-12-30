@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 14:00 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
+Updated 30 December 2026, 14:40 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
@@ -381,3 +381,17 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Analysis | Kalmykov–Shukla 2612.47150v1 §8 | Leading recurrence/zero/Hankel asymptotics for Macdonald products | Reserved for independent review |
 | Algebra | Shchastnyi 2612.46292v1 | Boundary n=2L−2 field-dependent nilindex, not n−2 classification | Reserved for independent review; exact source-classification duplicate stopped |
 | Graph geometry | Bald 2612.47140v1 §8 | Bipartite maximum rectilinear crossing, two-layer conjecture | Screened; no rigorous resolution, pause heuristic search |
+
+## Current scope reservations, 14:40 UTC
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 | Common symmetric modules, remaining relative rotations | Active; restricted shape already audited, unrestricted maximum unresolved |
+| Dynamical systems | Sanhueza–Pacifico 2612.45717v1 Q1 | Distribution-measure Borelness, binary analytic boundary | Audited; not Q2 |
+| Complex analysis | Allu–Biswas 2612.46122v1 | Powered constants, Hilbert and general Banach critical ordinary/mixed radii | Audited scopes |
+| Topological graph theory | Ellingham–Ellis-Monaghan 2404.00325 §8, Chen 2612.27829, Babenko 2612.46880 | Arbitrary Eulerian directed genus polynomial complexity, parity gadget | [Audited](Graph-Algorithms/Kelvin-ChenBabenko-Maximum-Orientable-Directed-Genus-Polynomial-20261230/README.md) |
+| Algebraic geometry | Chen–Gounelas–Ottem 2612.46231v1 | Graphical strict-pair and K3 nonbipartite dimensions; optional products | A/B audited; product extension reserved for review |
+| Analysis | Wang–Chen–Ye 2612.46033v1 | Joint order/radius and mean-constraint crossover | Audited |
+| PDE | Armegioiu 2612.45491v1 | Arbitrary continuous energy profiles | Audited exact scope |
+| Mathematical physics | Su–Liu 2612.46419v1 | Thermal Sobolev inverse, all high-s references; lower regularity | High-s reserved for packet; lower range reserved for review |
+| Probability | Collin–Popov 2612.46298v1 | Optimal discrete b-net gap and high-time no-covered-disk coefficient | Reserved for independent verification |
+| Probability | Basu–Dhar–Kozma–Velusamy 2612.47168v1 | Rooted volume-adaptive return tail beyond 1D prior | Reserved for packet; old v1 correction scoped |
