@@ -18,3 +18,6 @@ The necessity proof gives two subgroup collapses: escaping conductor-image subgr
 Klurman's general pretentious local products, Frantzikinakis–Lemańczyk–de la Rue's fixed-system structure, KMT Bernoulli constructions, and classical Weil character sums are explicitly credited. No unrestricted nonpretentious closure, all-prime Chowla resolution, or uniform frequencies of Ω is claimed.
 
 Both main closure and canonical inverse independently passed dual internal hard audits. Direct recent/historical priority screens were clear provisionally; external peer review and absolute priority are not established. Substantially AI-assisted; no Lean verification claimed.
+
+
+[Ordinary and strongly multiplicative extension](../OrdinaryAndStrongMultiplicativity/README.md) allows arbitrary prime powers, but does not claim the complete-class inverse rigidity for this wider class.

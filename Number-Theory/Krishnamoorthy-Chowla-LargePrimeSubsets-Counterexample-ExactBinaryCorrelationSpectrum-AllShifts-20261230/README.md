@@ -17,3 +17,6 @@ Two independent internal mathematical audits passed. Primary-source and recent/h
 
 
 [Finite-abelian compactification and canonical inverse](FiniteAbelianCompactificationAndCanonicalLaw/README.md): all character-pretentious finite-group weak limits, compound-Poisson quotient noise and uniform subgroup lifts, unique quotient base and noise distribution (not unique rates).
+
+
+[Arbitrary prime-power and strong multiplicativity closure](OrdinaryAndStrongMultiplicativity/README.md): extend the same exact noise/subgroup compactification beyond complete multiplicativity (character-pretentious prime discrepancy still required).

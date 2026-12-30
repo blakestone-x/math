@@ -11,3 +11,6 @@ Two independent internal mathematical reviews reconstructed the proof, and a sep
 
 
 [Actual Lean signed switching-walk core](lean/README.md): 102 declarations, root 204 reports; all residual lengths have exact least preperiod, least period and half-period last-step flip in Lean. Graph-specific full reduction remains prose.
+
+
+[Lean actual even labelled graph theorem](lean/README.md): complete canonical even graph orbit, exact least preperiod and period, 205 declarations and 410 clean pinned module/importer reports. Odd and isomorphism dynamics remain prose.

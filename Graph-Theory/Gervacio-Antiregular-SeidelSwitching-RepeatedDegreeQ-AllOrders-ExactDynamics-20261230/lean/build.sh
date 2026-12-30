@@ -26,7 +26,7 @@ for spec in "${packages[@]}"; do
  [[ -d "$lib" ]] && lp="$lp:$lib"
 done
 export LEAN_PATH="$lp"
-cp "$here/Full.lean" "$here/Check.lean" "$here/Peak.lean" "$here/CheckPeak.lean" "$obj/"
+cp "$here/Full.lean" "$here/Check.lean" "$here/Peak.lean" "$here/CheckPeak.lean" "$here/Graph.lean" "$here/CheckGraph.lean" "$obj/"
 cd "$obj"
 "$lean_bin" -j1 --root="$obj" -o Full.olean Full.lean 2>&1 | tee Full.log
 echo EXIT0 Full
@@ -34,4 +34,7 @@ echo EXIT0 Full
 "$lean_bin" -j1 --root="$obj" -o Peak.olean Peak.lean 2>&1 | tee Peak.log
 echo EXIT0 Peak
 "$lean_bin" -j1 --root="$obj" CheckPeak.lean 2>&1 | tee CheckPeak.log
+"$lean_bin" -j1 --root="$obj" -o Graph.olean Graph.lean 2>&1 | tee Graph.log
+"$lean_bin" -j1 --root="$obj" CheckGraph.lean 2>&1 | tee CheckGraph.log
+echo "PASS actual even labelled graph and independent importer"
 echo "PASS Full and Peak proof modules and standalone importers; logs and objects $obj"
