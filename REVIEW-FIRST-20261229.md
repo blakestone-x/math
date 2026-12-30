@@ -4,6 +4,19 @@
 
 
 
+## Latest review shortlist (30 December, 00:02 CST)
+
+Selected substantive results since the previous shortlist. All are internally audited, not externally peer reviewed. Priority is provisional.
+
+1. [Pinwheel covering](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/README.md): exact tripling family, critical horizon grows at least as 3^k, named conjecture and ratio-boundedness question answered, finite horizons through six agents certified.
+2. [Pisot power-base periods](Number-Theory/AkiyamaHichri-PisotPowerBase-FixedOrderPeriodClassification-20261230/README.md): exact classification of the literal conjecture and corrected moving-order version.
+3. [Matrix semigroup decision in positive characteristic](Algebra/BodartDong-PositiveCharacteristic-IdentityGroupProblem-ComputableFieldBoundary-20261230/README.md): full named F_p(X) portion, broad effective-basis extension and computable-field boundary.
+4. [Generalized torsion versus polynomial conjugacy](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/README.md): explicit solvable group separating problems, [28 Lean declarations](Algebra/GarciarenaNoceHall-GeneralizedTorsion-PolynomialConjugacyWordProblem-FactorialPeriods-20261230/lean/README.md) verify arithmetic core only.
+5. [Complete fractal splitting-dimension profiles](Fractal-Geometry/Orponen-SplittingDimension-ExactJointRange-CompleteMonotoneProductProfiles-20261230/README.md): joint five-dimension range and every monotone finite-subset product profile; [31 Lean declarations](Fractal-Geometry/Orponen-SplittingDimension-ExactJointRange-CompleteMonotoneProductProfiles-20261230/lean/README.md) verify finite-tree core.
+6. [Resource-branching survival threshold](Probability/GluchowskiMenz-ResourceBranchingBrownian-DiffusionDecayBoundedMortality-20261230/README.md): proof of diffusion/decay robustness and the bounded positive mortality subclass of the starvation question.
+
+Earlier shortlist and full detailed release ledger follow.
+
 ## Latest high-priority review shortlist (29 December, 21:53 CST)
 
 Current editorial recommendation based on breadth and exact source-question scope, not confirmed priority:
@@ -248,7 +261,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - **[Self-generated resource branching: sharp survival under diffusion, decay and bounded mortality](Probability/GluchowskiMenz-ResourceBranchingBrownian-DiffusionDecayBoundedMortality-20261230/README.md).** Full source predicted robustness for all finite resource diffusivity and decay, plus uniformly positive bounded state-dependent death rate (starvation-dependent subclass). Localized Feynman–Kac consumption, mortality-mark partition and colony growth. No unrestricted starvation, crowding or empirical claim.
 - **[Rational-function matrix specialization obstruction](Algebra/BodartDong-RationalFunctionMatrices-FiniteSpecializationObstruction-20261230/README.md).** A six-generator semigroup over Q(X) is not a group yet every finite-dimensional algebraic specialization, including finite jets, is a group; a rational loop automaton reverses its identity answer under every such specialization. Source-derived Remark 5.8 and Theorem 3.3 credited; not a Q(X) decidability solution.
 
+
+- **[Pinwheel covering: exact tripling family and critical horizons](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/README.md).** Resolves Conjecture 3.8 and the boundedness part of Problem 2: exact unschedulable lifetimes 34·3^m, so f(k)≥34·3^(k−5)+1. Exact f(4)=16, f(5)=35, f(6)=103; unique extremizers at 5 and 6 agents. Source computational observations credited, strengthened proof and exact certificates supplied, no exact asymptotic upper claim.
+
 ## Recent dated release ledger
+
+- **30 December, 06:02 UTC:** [Pinwheel exact tripling and finite horizons](Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/README.md).
 
 - **30 December, 06:00 UTC:** [Sharp resource branching threshold](Probability/GluchowskiMenz-ResourceBranchingBrownian-DiffusionDecayBoundedMortality-20261230/README.md), [rational-function specialization obstruction](Algebra/BodartDong-RationalFunctionMatrices-FiniteSpecializationObstruction-20261230/README.md).
 

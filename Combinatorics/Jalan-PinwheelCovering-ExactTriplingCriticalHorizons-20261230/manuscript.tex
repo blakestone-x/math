@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Pinwheel covering: a tripling family and critical horizons beyond the dyadic scale}
+\author{Blake Stone\\\small Independent research; AI-assisted mathematical development and verification}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the boundedness question in Jalan's finite-horizon pinwheel covering problem negatively. The five-agent instance $(3,4,5,6,7)$ has exact finite lifetime 34, as conjectured by Jalan. We find an integer potential for gaps between uncovered slots of this instance, together with four freely concatenable optimal partial schedules. These produce a recursive family of failing instances with exact lifetimes $34\cdot3^m$ using $m+5$ agents. Consequently the critical horizon satisfies $f(k)\ge34\cdot3^{k-5}+1$ for $k\ge5$, and $f(k)/2^k$ diverges exponentially. A separate composition inequality gives $f(k+5)\ge34f(k)$. Exact exhaustive finite-state certificates also establish $f(4)=16$, $f(5)=35$, and $f(6)=103$, with unique sorted extremizers at five and six agents.
+\end{abstract}
+
+\section{Definitions and statements}
+An instance $A=(p_1,\ldots,p_k)$ is a finite list of positive integer periods. A cover assigns each slot in a finite interval one agent, such that two successive uses of agent $i$ are separated by at least $p_i$. A schedule covers all of $\mathbb Z$. Its lifetime $\lambda(A)$ is the largest length of a cover, or infinity if there are arbitrarily long covers. As shown by Jalan \cite[Lemma 2.3]{J}, the latter condition is equivalent to the existence of a periodic schedule. Let $g(k)$ be the largest finite lifetime of an unschedulable $k$-agent instance, and $f(k)=g(k)+1$. Jalan proves finiteness and $f(k)\ge2^k$, with $f(k+1)\ge2f(k)$ \cite[Theorem 3.5]{J}.
+
+Problem 2 of \cite[Section 8]{J} asks, in particular, whether $f(k)/2^k$ is bounded. Jalan's Conjecture 3.8 states that $(3,4,5,6,7)$ is unschedulable; the source supplies a cover of length 34 and computational evidence for failure, but does not give a proof. Section 7 also reports computational evidence for $f(4)=16$, $f(5)=35$, $f(6)=103$. We credit these prior observations, the source's rest-state method, exact compression identity for identical-period teams, and doubling principle. The new structural ingredient is a potential controlling the cumulative gap between holes, along with freely concatenable tight templates.
+
+\begin{theorem}\label{thm:triple}
+For $m\ge0$ put $L_m=34\cdot3^m$ and
+\[
+ A_m=(3,4,5,6,7,L_0+1,L_1+1,\ldots,L_{m-1}+1).
+\]
+Then $\lambda(A_m)=L_m$ exactly. In particular, for every $k\ge5$,
+\[
+ f(k)\ge34\cdot3^{k-5}+1,
+ \qquad\liminf_{k\to\infty} f(k)^{1/k}\ge3.
+\]
+Thus the boundedness question in Problem 2 is answered negatively. The exact growth of $f(k)$ is not determined.
+\end{theorem}
+\begin{theorem}\label{thm:amp}
+For every $k\ge1$, $f(k+5)\ge34f(k)$.
+\end{theorem}
+\begin{theorem}\label{thm:small}
+The critical horizons for four, five and six agents are $16,35,103$, respectively. The unique extremal sorted period lists at five and six agents are $(3,4,5,6,7)$ and $(3,4,5,6,7,35)$, respectively.
+\end{theorem}
+
+\section{A finite potential certificate}
+In a partial schedule, any unassigned slot is called a \emph{hole}. Consider the distinguished five base agents with period vector $P=(3,4,5,6,7)$. Their rest state $s$ immediately after a slot has coordinates $0\le s_i<p_i$. A busy transition using agent $i$ is permitted when $s_i=0$; it sets that entry to $p_i-1$ and decrements each other entry, with floor at zero. A hole transition decrements every entry with floor at zero. This is the source's rest-state representation, with an additional hole operation.
+
+Let $S$ be the set of states reachable from the all-zero state by busy transitions and holes, and let $H$ be the set of states immediately after a hole reached in this way. In any finite partial schedule starting with no earlier uses, every observed state belongs to $S$ and every post-hole state belongs to $H$. For a two-sided schedule the same assertion follows by replaying the preceding seven slots from zero: validity of this finite word is preserved, and its endpoint state depends only on that recent history.
+
+For $s,t\in H$, let $E_s(t)$ be the maximum length of a path from $s$ to $t$ using zero or more busy transitions followed by exactly one hole, when such a path exists. The length includes the final hole. Define
+\[
+ \phi(s)=\begin{cases}
+ 1,&s=(1,0,2,0,0)\text{ or }s=(1,1,1,0,0),\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+The following is an exact finite certificate, reproduced by the accompanying \texttt{verify.py} using only integer state operations:
+\begin{lemma}\label{lem:potential}
+The busy-only directed graph on $S$ is acyclic, its longest path from zero is 34, and every defined $E_s(t)$ for $s\in H$ satisfies
+\[
+ E_s(t)\le34+\phi(t)-\phi(s).
+\]
+The enumeration has $|S|=674$, $|H|=203$, and 23,069 such ordered pairs.
+\end{lemma}
+\begin{proof}[Finite certificate verification]
+Enumerate $S$ by starting from zero and repeatedly appending every permitted busy or hole successor not already seen; form $H$ using all hole successors. Topologically sort the busy-only graph; all 674 vertices are emitted, certifying acyclicity. In reverse topological order compute the longest busy path length, assigning zero to terminal states. The maximum length from zero and the maximum over $S$ are both 34.
+
+For every state $s$ compute its endpoint map by first assigning length 1 to its immediate hole successor. For each eligible busy successor $u$, and each previously computed endpoint $t$ of $u$, update the length for $t$ by the maximum of its current value (if present) and $1+E_u(t)$. This recurrence is exact because every nonempty path before the final hole begins with one of the busy successors and the busy graph is acyclic. Thus all possible one-hole-ending paths are included and every defined maximum is attained. Restrict to $s\in H$ and test the displayed inequality against the supplied binary potential, without fitting or optimizing it. All 23,069 inequalities pass, including 228 entries with length 35. The full finite enumeration, recurrence, and assertions are supplied in \texttt{verify.py}.
+\end{proof}
+
+For any $r$ consecutive hole intervals in any legal partial base schedule, the potential bound telescopes. In particular if holes are $h_j$ in order, then
+\begin{equation}\label{eq:telescoping}
+ h_{j+r}-h_j\le34r+\phi(s(h_{j+r}))-\phi(s(h_j))\le34r+1.
+\end{equation}
+Also, the busy graph certificate alone proves $\lambda(A_0)=34$, settling Conjecture 3.8. The point of the potential is that it controls cumulative gaps more tightly than simply bounding each individual gap by 35.
+
+\section{Four tight templates}
+Choose the original base states
+\[
+ a=(0,0,0,4,0),\qquad b=(1,0,2,0,0);
+ \qquad \phi(a)=0,\quad\phi(b)=1.
+\]
+The following four words use digits as agent labels (their periods), with a final dot denoting a hole. Each word starts immediately after a hole with the indicated state, and ends immediately after a hole with its target state.
+\begin{center}
+\begin{tabular}{ccr l}
+start&end&length&word\\\hline
+$a$&$a$&34&\texttt{345367345364375346357346534735436.}\\
+$a$&$b$&35&\texttt{3453673453643753463573463543763453.}\\
+$b$&$a$&33&\texttt{43563743563475346357346534735436.}\\
+$b$&$b$&34&\texttt{435637435634753463573463543763453.}
+\end{tabular}
+\end{center}
+Each transition is checked by direct simulation from its stated initial state, verifying availability at every busy slot and the exact final state, and all words have no other hole. Thus every finite chain of words with matching consecutive states is a legal partial schedule. The state check is supplied in \texttt{tripling\_template.py}. This four-template freedom will allow the recursive construction; the gap potential alone does not imply it.
+
+\section{Proof of the exact tripling family}
+We prove two inductive assertions simultaneously. In both, the state at a hole refers \emph{only} to the original five agents; the same potential $\phi$ is used at all levels.
+
+\textbf{Upper assertion.} In any valid partial schedule of $A_m$, finite or infinite, two consecutive holes $h<h'$ have
+\begin{equation}\label{eq:upper}
+ h'-h\le L_m+\phi(s(h'))-\phi(s(h)).
+\end{equation}
+
+\textbf{Template assertion.} For every ordered pair $s,t\in\{a,b\}$ there is a word $W_m(s,t)$ of length
+\[
+ L_m+\phi(t)-\phi(s)
+\]
+whose only hole is its final slot. It takes original base state $s$ after its starting hole (outside the word) to state $t$ after its final hole. Importantly, any finite chain of words with matching consecutive endpoint states is a valid partial schedule of $A_m$, including all agents adjoined at earlier levels.
+
+The upper assertion for $m=0$ is Lemma~\ref{lem:potential}; the template assertion is the four seed words verified above.
+
+\subsection*{Upper induction}
+Write $L=L_m$. Adjoin a single agent of period $L+1$. Erase that new agent from an arbitrary valid partial schedule of $A_{m+1}$ to obtain a valid partial schedule of $A_m$. Its holes consist of the actual unassigned slots together with the erased uses. If two consecutive old holes were filled by the new agent, their distance is at least $L+1$. By \eqref{eq:upper} equality must hold, and the potential must jump from 0 to 1 across the pair. Therefore three consecutive old holes cannot all be filled, because that would require two successive jumps from 0 to 1.
+
+Between two consecutive surviving holes, there are at most two filled old holes and hence at most three consecutive old hole intervals. Summing \eqref{eq:upper} over these intervals gives a distance at most
+\[
+ 3L+\phi(s(h'))-\phi(s(h)).
+\]
+The endpoint states are computed from the same original five agents before and after erasure. This proves the upper assertion at $m+1$, for arbitrary valid partial schedules.
+
+An arbitrary finite cover of $N$ consecutive slots by $A_m$ can be extended by placing a hole immediately before and immediately after it, with no other assigned slots outside the cover. Their gap $N+1$ is at most $L_m+1$ by \eqref{eq:upper}. Hence $\lambda(A_m)\le L_m$. This checks both finite-window boundaries as well as excluding all infinite schedules.
+
+\subsection*{Template induction}
+For $s,t\in\{a,b\}$ concatenate
+\[
+ W_m(s,a)\quad W_m(a,b)\quad W_m(b,t).
+\]
+Fill the final holes of the first and second component words using the newly adjoined agent of period $L+1$; keep the third final hole unassigned. The two new-agent uses in this word have separation exactly $|W_m(a,b)|=L+1$. Total length is $3L+\phi(t)-\phi(s)$ and the original base state transitions from $s$ to $t$.
+
+For any chain of these new templates with matching endpoints, deleting new-agent uses gives literally a chain of old templates with matching endpoints; all old agents therefore remain valid across every boundary by induction. For successive new-agent uses across a boundary between words with endpoints $(s,t)$ and $(t,u)$ the separation is
+\[
+ |W_m(b,t)|+|W_m(t,a)|\ge2(L-1)\ge L+1,
+\]
+since $L\ge34$. This proves the required arbitrary concatenability at the new level, not just validity of a single word. The new template assertion follows.
+
+Finally $W_m(a,b)$ has length $L_m+1$ and its only unassigned slot is the last. Removing that last slot gives a cover of length $L_m$, matching the upper bound. Thus $\lambda(A_m)=L_m$. Since there are $m+5$ agents, $f(m+5)\ge L_m+1$, proving Theorem~\ref{thm:triple}.
+
+\section{A composition inequality for arbitrary failing instances}
+The concatenation of the four seed templates along the chain $b,a,b,a,b$ (or directly the four-block word in \texttt{verify.py}) gives a periodic partial base schedule with successive hole gaps alternating 33 and 35. Thus in that schedule any $r$ consecutive hole intervals have distance at least $34r-1$, and for each $r\ge1$ some $r$-interval distance is at least $34r$.
+
+Given any instance $B=(b_1,\ldots,b_k)$, lift its periods to
+\[
+ c_i=34(b_i-1)+2
+\]
+and adjoin these $k$ lifted agents to the five distinguished base agents to obtain $C$. Suppose $B$ is unschedulable. If $C$ had a full schedule on $\mathbb Z$, declare the slots not used by the original five agents holes. Since $A_0$ cannot cover 35 consecutive slots, the holes are infinite in both directions. Compress them to consecutive slots indexed by $\mathbb Z$, retaining their lifted agent labels. If lifted agent $i$ appeared twice within $r\le b_i-1$ hole intervals, \eqref{eq:telescoping} would bound the separation by $34r+1<c_i$, which is forbidden. The compressed labels would thus supply a full $B$ schedule, contradiction.
+
+Conversely, let $g=\lambda(B)<\infty$. In the periodic partial base template, choose two endpoint holes separated by $g+1$ hole intervals with distance at least $34(g+1)$. The $g$ interior holes can be assigned the lifted labels of a longest $B$ cover, whose existence follows from the integer-valued lifetime definition. Successive uses of the same lifted label $i$ are at least $b_i$ hole intervals apart. Their true separation is at least
+\[
+ 34b_i-1\ge34(b_i-1)+2=c_i.
+\]
+All slots strictly between the endpoint holes are now covered, a length at least $34(g+1)-1$. It follows that $\lambda(C)+1\ge34(\lambda(B)+1)$. Choose a failing $k$-agent $B$ attaining $g(k)$, whose finiteness is the source's Theorem 3.5, and obtain Theorem~\ref{thm:amp}.
+
+\section{Exact finite critical horizons}
+Here we give an independent finite certificate of the values reported computationally in the source. If a failing $k$-agent instance has a period larger than $f(k-1)$, then its lifetime is at most $2f(k-1)-1$ \cite[Lemma 6.1]{J}: deleting that agent leaves a failing $(k-1)$-agent instance, so at most $g(k-1)$ other-agent slots can occur between consecutive uses of the deleted agent; it follows that the agent cannot be used twice. Period 1 is always schedulable.
+
+For $k=4$, use the prior $f(3)=8$ and enumerate all sorted period lists from 2 through 8. For $k=5$, after $f(4)$ is established, enumerate periods 2 through 16. For $k=6$, cap periods at 35. Three additional exact pruning rules are applied for the six-agent enumeration: if a period-2 agent is present, a failing instance has lifetime at most $2g(5)+1=69$ by the source compression identity \cite[Theorem 3.1]{J}; if two period-3 agents are present, lifetime is at most $3g(4)+2=47$ by the same identity. Among the remaining instances, if $\sum_i\lceil102/p_i\rceil<102$ then lifetime is at most 101 by counting uses in a 102-slot window. Pruned instances need not all be failing, but none can be a failing instance attaining lifetime 102.
+
+For each remaining tuple, start at the all-zero rest state and perform exact depth-first search on busy transitions with a fresh per-instance state dictionary. Reaching a state on the current recursion stack certifies a reachable cycle. Such a cycle is equivalent to schedulability by the source finite-state argument. When a state has only finite-valued successors, memoize the maximum of zero and one plus each successor's longest busy length. Thus a finite return value at zero is the exact lifetime. The C++17 standard-library checker \texttt{horizon\_unique.cpp} packs each coordinate in six bits (all rest counts below 35) and compares full integer keys exactly. All sorted tuples are enumerated once and no state cache is shared across tuples.
+
+\begin{center}
+\begin{tabular}{r|r r r r}
+$k$&capped tuples&DFS tested&finite tested&max finite\\\hline
+4&210&210&128&12\\
+5&11,628&11,628&9,689&34\\
+6&3,262,623&16,150&12,628&102
+\end{tabular}
+\end{center}
+For $k=6$, the exact pruning counters are 501,942 by period 2, 58,905 by a period-3 team, and 2,685,626 by capacity, leaving 16,150 tested tuples. In each row the maximum among finite tested lifetimes has multiplicity one. The full output is supplied with the checker.
+
+At $k=4$, the uncapped upper bound 15 and the source ruler lower bound 15 show $f(4)=16$. At $k=5$, the uncapped upper bound 31 is strictly less than the attained 34; Lemma~\ref{lem:potential} gives that attaining tuple, and the unique tested maximum proves uniqueness globally. At $k=6$, the uncapped upper bound 69 and all pruning bounds are strictly less than 102; Theorem~\ref{thm:triple} establishes that $A_1$ attains 102, and the unique tested maximum gives global uniqueness. This proves Theorem~\ref{thm:small}. The exact tripling family and the main growth result do not depend on these latter finite enumerations.
+
+\begin{thebibliography}{9}
+\bibitem{J} A. Jalan, \emph{Finite horizons in pinwheel covering: how long can a failing team keep going?}, \href{https://arxiv.org/abs/2612.45509v1}{arXiv:2612.45509v1}, submitted 24 December 2026.
+\end{thebibliography}
+\end{document}
