@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pois}{\operatorname{Pois}}
+\title{Asymptotic singularity of Bernoulli group matrices on all finite abelian groups}
+\author{Blake Stone\\\small Independent research, with substantial AI assistance}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Miller's Question 2.6.1 asks for the asymptotic singularity probability of Bernoulli group matrices for finite abelian groups as their order diverges. We give an explicit relative asymptotic for every such sequence, for both ordinary and signed Bernoulli entries at any fixed parameter in $(0,1)$. For odd order the least prime divisor and its possible twin prime determine the answer, and a growing least prime is governed by all its corresponding character orbits. In even order only character orders two, three, four, and six matter. The limit laws include shared modular activations, conditional Poisson mixtures, and parity concentration, not simply independent rare events. The cyclic case was fully solved by Miller and is credited throughout.
+\end{abstract}
+\section{Complete answer and context}
+Fix $0<a<1$. For any finite abelian group $G$ of order $N$, let $Y_g$ be iid Bernoulli$(a)$ and take ordinary and signed group matrices $A_{x,y}=Y_{x-y}$ and $B_{x,y}=2Y_{x-y}-1$.
+Niklas Miller \cite[Question 2.6.1, p.45]{miller} explicitly asks for their asymptotic singularity probability as $|G|\to\infty$. His 2024 paper \cite{cyclic} and thesis already completely determine the cyclic case, including varying least prime and the signed variant. Meckes' earlier circulant bounds and question are in \cite{meckes}. Our contribution is the noncyclic extension: the number of Galois character orbits, their modular compatibility constraints, and their intersection probabilities matter jointly.
+
+\begin{theorem}[Complete answer]\label{thm:full}
+For any sequence of finite abelian groups with $N\to\infty$, the singularity probability of either matrix is asymptotic to the following explicit quantity, using the branch appropriate to each $N$.
+\begin{enumerate}
+\item If $N$ is odd, let $p$ be its least prime divisor. For a prime $q\mid N$ put
+\[
+ \lambda_q=\frac{|G[q]|-1}{q-1}
+ \sum_{j=0}^{N/q}\left[\binom{N/q}{j}a^j(1-a)^{N/q-j}\right]^q ,
+\]
+with $\lambda_q=0$ for all other $q$. The answer is
+\[
+ \frac{1-e^{-p\lambda_p}}p+\lambda_{p+2}.
+\]
+\item If $N$ is even, put $m_d=|G[d]|$, $v=a(1-a)$, $L_3=(m_3-1)/2$ and
+\[
+ \mu_2=\frac{m_2-1}{\sqrt{2\pi vN}},\quad
+ \mu_3=\frac{\sqrt3 L_3}{2\pi vN},\quad
+ \mu_4=\frac{m_4-m_2}{2\pi vN},\quad
+ \eta=\frac{\sqrt3(m_2-1)}{2\pi vN},\quad\mu_6=L_3\eta .
+\]
+Define $F_N$ by
+\[
+ F_N=\begin{cases}
+ ((2+e^{-3\mu_3})/3)^{m_2},&m_2\le m_3,\\
+ e^{-\mu_3}((3+e^{-4\eta})/4)^{L_3},&m_2>m_3.
+ \end{cases}
+\]
+The answer is
+\[
+ 1-\tfrac12(1+e^{-2(\mu_2+\mu_4)})F_N+\tau_N,
+\]
+where $\tau_N=0$ for ordinary matrices and
+$\tau_N=\binom{N}{N/2}[a(1-a)]^{N/2}$ for signed matrices.
+\end{enumerate}
+All asymptotics are relative, including vanishing probabilities.
+\end{theorem}
+
+The following sections provide the self-contained proofs, with additional distributional results. We handle odd fixed least prime, odd growing least prime, then all even groups. Alternating parities cause no problem: a failing subsequence would have a further subsequence of one parity, contradicting its relative asymptotic. No result is asserted for nonabelian groups or a Bernoulli parameter that varies with $N$.
+
+\section{Odd groups with fixed least prime}
+Fix $a\in(0,1)$ and let $G$ be a finite additive abelian group of order $N$. Take independent Bernoulli variables $Y_g$ of parameter $a$. Consider
+\[
+ A_{x,y}=Y_{x-y},\qquad B_{x,y}=2Y_{x-y}-1.
+\]
+We first prove the fixed least-odd-prime result and record the elementary two-group consequence. The growing odd prime case is addressed subsequently.
+
+For each prime $q$ define
+\[
+ m_q=|G[q]|,\quad L_q=\frac{m_q-1}{q-1},\quad
+ c_q=\frac{1}{\sqrt q}\left(\frac{q}{2\pi a(1-a)}\right)^{(q-1)/2},
+ \qquad \mu_q=c_q L_q N^{-(q-1)/2}.
+\]
+For nonprime $q$ set $\mu_q=0$. Let $X_q$ count the vanishing Galois orbits of characters of exact order $q$.
+\begin{theorem}\label{thm:odd}
+Let $N\to\infty$ through arbitrary finite abelian groups of odd order with a fixed smallest prime divisor $p$. For either ensemble,
+\[
+ \Pp(\mathrm{singular})\sim \frac{1-e^{-p\mu_p}}{p}+\mu_{p+2}.
+\]
+If $\mu_p\to u>0$, then necessarily $p=3$, and the nullity converges in distribution to twice a variable with law
+\[
+ \left(1-\frac1p\right)\delta_0+\frac1p\Pois(pu).
+\]
+If $\mu_p\to0$, conditional on singularity there is with probability tending to one exactly one vanishing Galois orbit, of order $p$ or $p+2$. The conditional probabilities of the two alternatives are respectively $\mu_p/(\mu_p+\mu_{p+2})+o(1)$ and $\mu_{p+2}/(\mu_p+\mu_{p+2})+o(1)$.
+\end{theorem}
+For each fixed odd $p$-group only the first summand appears. In an elementary abelian $3$-group, $\mu_3\to c_3/2$ and the limit probability is $(1-e^{-3c_3/2})/3$. For elementary abelian $p$-groups with $p\ge5$ it is asymptotic to $c_p N^{1-(p-1)/2}/(p-1)$.
+\begin{theorem}\label{thm:two}
+For $G=(\Z/2\Z)^r$, $r\to\infty$, the singularity probability of either ensemble tends to $1/2$. Given $S=\sum_gY_g$ even,
+\[
+ \frac{X_2}{2c_2(N-1)N^{-1/2}}\longrightarrow1\quad\text{in }L^2.
+\]
+On $S$ odd there are no nontrivial vanishing characters. Consequently nullity divided by $\sqrt N$ converges in law to $\tfrac12\delta_0+\tfrac12\delta_{2c_2}$.
+\end{theorem}
+The fixed-prime result permits arbitrary rank and exponents. Its proof also develops the basic Fourier tools for the remaining regimes.
+
+\subsection{Fourier reduction and rank bound}
+The standard character basis diagonalizes group convolution. Write a character of order $d>1$ as $\chi(g)=\zeta^{\ell(g)}$ where $\zeta$ is primitive of order $d$ and $\ell:G\to\Z/d\Z$ is surjective. The corresponding eigenvalue of $A$ (up to conjugation) is
+\[
+ \sum_{j=0}^{d-1} Z_j\zeta^j,\qquad
+ Z_j=\sum_{\ell(g)=j}Y_g\stackrel{\rm iid}{\sim}\operatorname{Bin}(N/d,a).
+\]
+For $B$ the nontrivial eigenvalue is twice this. Vanishing is equivalent to divisibility of $\sum_j Z_j t^j$ by the cyclotomic polynomial $\Phi_d(t)$ over $\mathbb Q$. This imposes precisely $\varphi(d)$ independent rational linear constraints, since the powers of $\zeta$ span its number field. Characters generating the same cyclic subgroup of the dual have the same zero event; its orbit has size $\varphi(d)$. In particular there are $L_q$ order-$q$ orbits, indexed by the lines of $\operatorname{Hom}(G,\F_q)$. For prime $q$ a zero is precisely equality of the $q$ residue-class counts, and therefore implies $S\equiv0\pmod q$.
+
+A linear system of rank $R$ in independent integer-valued variables whose maximal atom is at most $b$ has probability at most $b^R$: condition all variables except $R$ pivot coordinates, which are then uniquely determined if consistent. For $\operatorname{Bin}(M,a)$ its maximal atom is at most $\min(b_*,C_a/\sqrt M)$, where $b_*=\max(a,1-a)<1$. The first bound follows by convolution, and the second by integrating
+$|1-a+ae^{it}|^M=(1-4a(1-a)\sin^2(t/2))^{M/2}$ on the Fourier circle.
+Thus any order-$d$ orbit event has probability at most
+\begin{equation}\label{eq:rank}
+ \min\{b_*,C_a\sqrt{d/N}\}^{\varphi(d)}.
+\end{equation}
+We use $\varphi(d)\ge\sqrt{d/2}$: for a prime power $h^j$, the ratio $\varphi(h^j)/\sqrt{h^j}=h^{j/2-1}(h-1)$ is at least one if $h\ge3$ and at least $1/\sqrt2$ when $h=2$, and the totient is multiplicative.
+
+The trivial eigenvalue is $S$ for $A$ (zero with probability $(1-a)^N$) and $2S-N$ for $B$ (impossible to vanish for odd $N$, and probability $O(N^{-1/2})$ for even $N$).
+
+\subsection{Simultaneous prime-order zeros}
+\begin{lemma}\label{lem:joint}
+For any fixed prime $q$ and integer $k\ge1$, the joint zero probability for $k$ independent character lines is
+\[
+ (1+o(1))q^{k-1}\left(c_q N^{-(q-1)/2}\right)^k.
+\]
+For any $k$ distinct lines, even dependent, it is at most $C_{a,q,k}N^{-k(q-1)/2}$. If $m_q\to\infty$, the falling factorial moments satisfy
+\begin{equation}\label{eq:mom}
+ \E(X_q)_k\sim q^{k-1}\mu_q^k.
+\end{equation}
+For all $m_q\ge q$ the upper bound $\E(X_q)_k\le C_{a,q,k}\mu_q^k$ holds, and the single-orbit probability is asymptotic to $c_qN^{-(q-1)/2}$.
+\end{lemma}
+\begin{proof}
+Represent the lines by surjective linear characters $\ell_i:G\to\F_q$. Independence means the joint map onto $\F_q^k$ is surjective. Its cell counts $Z_x$, $x\in\F_q^k$, are independent binomials with $M=N/q^k$ trials. Write $v(0)=-\mathbf1\in\Z^{q-1}$ and $v(j)=e_j$ for $1\le j<q$. Set $W_x=(v(x_1),\dots,v(x_k))\in\Z^R$, $R=k(q-1)$. The joint zero event is $\sum_x Z_x W_x=0$.
+
+The lattice $\Lambda$ generated by all $W_x$ has index $q^{k-1}$ in $\Z^R$: every block sum is congruent to one modulo $q$. Differences obtained by varying a single coordinate generate $D=\langle e_j+\mathbf1:1\le j<q\rangle$ in that block. The matrix $I+\mathbf1\mathbf1^T$ has determinant $q$, so $D$ is exactly the sublattice of block sum divisible by $q$. Modulo $D^k$, each $W_x$ has the same class $(1,\dots,1)$ in $(\Z/q)^k$. This proves the index assertion, including its factor shared across all zero events.
+
+For completeness a direct fixed-dimensional lattice local limit calculation gives the coefficient. Put
+\[
+ \psi(t)=\prod_{x\in\F_q^k}(1-a+ae^{i\langle t,W_x\rangle}),
+ \qquad t\in(\R/2\pi\Z)^R .
+\]
+Fourier orthogonality expresses the probability as $(2\pi)^{-R}\int\psi(t)^M\,dt$. The points where $|\psi|=1$ are the dual lattice points on this torus, numbering $q^{k-1}$; $\psi=1$ there and translation by any such point preserves $\psi$. Because $\sum_x W_x=0$ and independent uniform coordinates in $\F_q^k$ have zero-mean $v$, the normalized covariance matrix is
+\[
+ V=\frac{a(1-a)}q\,
+ \operatorname{diag}_{i=1}^k(I+\mathbf1\mathbf1^T).
+\]
+Near zero, Taylor expansion gives $M\log\psi(t)=-Nt^TVt/2+O(N|t|^3)$. Positive definiteness bounds the modulus by $e^{-cN|t|^2}$ on a sufficiently small fixed neighborhood. On the compact region outside the neighborhoods of dual points the modulus is exponentially small in $M$. Rescaling each neighborhood by $\sqrt N$ and applying dominated convergence to the Gaussian integral proves
+\[
+ \Pp(\text{all zero})\sim q^{k-1}(2\pi N)^{-R/2}(\det V)^{-1/2}
+ =q^{k-1}(c_q N^{-(q-1)/2})^k .
+\]
+
+For distinct but dependent lines the image $H$ of the joint map is a subspace of $\F_q^k$ of dimension $j\le k$. Each of its cell counts has law $\operatorname{Bin}(N/q^j,a)$ independently. Distinct pairs of lines are linearly independent, hence uniform coordinates on $H$ are individually uniform and pairwise independent. The same positive definite normalized covariance of the concatenated columns follows; these columns have full real rank $R$. Condition on all but $R$ pivot cell counts and apply the maximal-atom bound to give $C_{a,q,k}N^{-R/2}$. There are only $O_{q,k}(m_q^{k-1})$ ordered dependent tuples: the first dependent line belongs to the span of at most $k-1$ previous representatives, giving only a bounded number of choices. Thus when $m_q\to\infty$, the independent tuple count is $(1+o(1))L_q^k$, and the dependent contribution is $O(\mu_q^k/m_q)$. All other claims follow, using $m_q$ comparable to $L_q$ for $m_q\ge q$.
+\end{proof}
+
+For distinct fixed primes $q,r$, any order-$q$ and order-$r$ line maps jointly onto $\F_q\times\F_r$: their image is a subgroup of order divisible by both primes. Their cell counts are $\operatorname{Bin}(N/(qr),a)$, and the concatenated columns have full rank $(q-1)+(r-1)$ by the same independent-coordinate covariance argument. Hence for a constant depending only on $a,q,r$,
+\begin{equation}\label{eq:mixed}
+ \E[X_qX_r]\le C\mu_q\mu_r.
+\end{equation}
+The same-prime second factorial moment is bounded by $C\mu_q^2$ by Lemma~\ref{lem:joint}.
+
+\subsection{Uniform remainder for odd groups}
+Fix the least odd prime $p$. For any order $d>1$ other than $p$ and the possible prime $p+2$, one has $\varphi(d)\ge p+3$. For a prime $d$ this follows from $d\ge p+4$; for a nontrivial prime power use $\varphi(d)\ge p(p-1)$, and for at least two prime factors use $\varphi(d)\ge(p-1)(p+1)$. All these bounds hold including $p=3$.
+
+We prove that the probability of any zero in these other orders is $o(N^{-(p-1)/2})$ uniformly. There are at most $N$ character orbits. If $d>\sqrt N$, then $\varphi(d)\ge N^{1/4}/\sqrt2$ and \eqref{eq:rank} gives an exponentially small total bound. If $d\le\sqrt N$, its binomial maximal atom is at most $C_aN^{-1/4}\le N^{-1/5}$ for sufficiently large $N$. Choose a fixed integer $K>5(1+(p-1)/2)$. Orders in this range with $\varphi(d)>K$ give total probability at most $N^{1-K/5}=o(N^{-(p-1)/2})$. All remaining orders satisfy $d\le2K^2$, so there are finitely many fixed choices. For each, \eqref{eq:rank} is at most $C_{a,K}N^{-(p+3)/2}$; the total is $O(N^{-(p+1)/2})$. This argument does not restrict the group's exponents. Since $p\mid N$, $L_p\ge1$ and $\mu_p\ge c_pN^{-(p-1)/2}$.
+
+\subsection{Probability and nullity}
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+The sequence $\mu_p$ is bounded above by $c_pN^{1-(p-1)/2}/(p-1)$, and $\mu_{p+2}\to0$. If $\mu_p\to0$, put $X=X_p+X_{p+2}$ with the latter count zero when the prime is absent. Lemma~\ref{lem:joint} and \eqref{eq:mixed} give
+\[
+ \E X\sim\mu_p+\mu_{p+2},\quad
+ \E(X)_2=O((\mu_p+\mu_{p+2})^2).
+\]
+Since $0\le\E X-\Pp(X\ge1)\le\E(X)_2/2$, and the remaining events have probability $o(\mu_p)$, the asserted relative asymptotic holds. Also $\Pp(X\ge2)=o(\mu_p+\mu_{p+2})$. In the single-orbit cases the conditional type probabilities follow from the corresponding means, with error bounded by the second factorial moment and the discarded-event probability divided by $\Pp(\mathrm{singular})$.
+
+If $\mu_p\to u>0$ then $p=3$ and $m_p\to\infty$. A zero implies $S\equiv0\pmod p$. The probability of this congruence is $1/p+O(\rho^N)$ for some $\rho<1$, by the finite Fourier filter
+\[
+ \Pp(S\equiv0\pmod p)=\frac1p\sum_{j=0}^{p-1}
+ (1-a+ae^{2\pi ij/p})^N.
+\]
+For each fixed $k\ge1$, \eqref{eq:mom} gives the conditional factorial moment $\E[(X_p)_k\mid S\equiv0]\to(pu)^k$. These imply the conditional Poisson limit: bounded first moment ensures tightness; bounded higher moments ensure uniform integrability of each polynomial moment along any weakly convergent subsequence. Poisson moments uniquely determine a law because the Poisson exponential moment is finite. Thus the unconditional mixture is as stated. Integer-valued convergence gives convergence of the atom at zero (evaluate the distribution function at $1/2$). The other orders vanish in probability, and the nullity equals $p-1=2$ times $X_p$ when no other orbit vanishes, by Fourier diagonalization. This proves the claimed law and probability in the positive-limit case. Finally every bounded sequence $\mu_p$ has convergent subsequences, and the preceding two cases apply to every such subsequence. The relative asymptotic therefore holds without assuming a limit of $\mu_p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+All nontrivial characters have order two and $m_2=N$. Lemma~\ref{lem:joint} gives $\E X_2\sim\mu_2$ and $\E(X_2)_2\sim2\mu_2^2$, with $\mu_2=c_2(N-1)/\sqrt N\to\infty$. A zero implies $S$ even, whose probability $(1+(1-2a)^N)/2$ tends to $1/2$. The conditional first moment is asymptotic to $2\mu_2$ and the conditional second factorial moment to $4\mu_2^2$. Expanding the square and using $X^2=(X)_2+X$ proves $L^2$ convergence after division by $2\mu_2$. Thus on even $S$ the probability of at least one nontrivial zero tends to one, whereas on odd $S$ it is exactly zero. The trivial character has probability $o(1)$ of vanishing, and contributes at most one to nullity. This proves both conclusions.
+\end{proof}
+
+
+\section{Growing least odd prime}
+We complete the odd-order classification by allowing its smallest prime to tend to infinity. For primes $q\mid N$, put
+\[
+ \pi_q(N)=\sum_{j=0}^{N/q}
+ \left[\binom{N/q}{j}a^j(1-a)^{N/q-j}\right]^q,\qquad
+ \lambda_q=L_q\pi_q(N),
+\]
+and put $\lambda_q=0$ if $q$ is not a prime divisor. The exact single-orbit event is equality of $q$ independent binomial counts, so $\pi_q(N)$ is precisely its probability.
+
+\begin{theorem}\label{thm:growing}
+For odd-order finite abelian group sequences with least prime $p\to\infty$,
+\[
+ \Pp(\mathrm{singular})\sim \lambda_p .
+\]
+Conditional on singularity, with probability tending to one exactly one nontrivial orbit of order $p$ vanishes. Its nullity is $p-1$ with that conditional probability for composite $N$ or the signed ensemble. For ordinary prime $N$, the all-zero and all-one matrices are the two exact singular configurations, with nullity $N$ and $N-1$, respectively.
+\end{theorem}
+The cyclic special case is Miller's theorem \cite{cyclic}. We use his approach of comparing cyclotomic divisor events, strengthening it to control their multiplicities and intersections across the dual group.
+
+\subsection{Near-prime comparison with orbit multiplicity}
+Write $b_M(j)=\Pp(\operatorname{Bin}(M,a)=j)$, $B_M=\max_j b_M(j)$, and $K=2\pi a(1-a)$. By Stirling at a mode, $B_M=(KM)^{-1/2}(1+O_a(M^{-1}))$. We will use the following uniform binomial-power estimate for integers $t\ge1$ with $t/M\le100$:
+\begin{equation}\label{eq:binpower}
+ \sum_j b_M(j)^t\asymp_a B_M^t(1+\sqrt{M/t}).
+\end{equation}
+To establish it, let $j_0$ be a mode, within a bounded distance of $aM$. The logarithm of the consecutive probability ratio,
+\[
+ \log\frac{b_M(j+1)}{b_M(j)}
+ =\log\frac{a}{1-a}+\log(M-j)-\log(j+1),
+\]
+has derivative at most $-4/(M+1)$ on its interval of definition. The ratio to the right of a mode is at most one, and to the mode from the left at least one. Therefore
+$b_M(j_0\pm k)/B_M\le e^{-2k(k-1)/(M+1)}$ for $k\ge1$ within range. Summing powers bounds the ratio of the left side of \eqref{eq:binpower} to $B_M^t$ by $C(1+\sqrt{M/t})$ using a Gaussian integral. Conversely all indices $j_0\le j\le j_0+\lfloor\sqrt{M/t}\rfloor$ remain a fixed fraction away from the endpoints for large $M$. On that interval the derivative of the log ratio has magnitude at most $C_a/M$ and its value near the mode is $O_a(M^{-1})$. Thus $\log[b_M(j_0+k)/B_M]\ge-C_a(k+1)^2/M$. Raising to $t$ leaves a uniform positive lower factor for those indices, since $t/M\le100$. The number of indices is comparable to $1+\sqrt{M/t}$, proving \eqref{eq:binpower}.
+
+For composite odd $N$, $p\le\sqrt N$. A prime divisor $q\in[p,10p]$ has $M=N/q\to\infty$ and $q/M\le100$. Equation \eqref{eq:binpower} and the mode expansion raised to $q$ give, with uniform constants,
+\[
+ \pi_q(N)\asymp_a (KN/q)^{-q/2}\sqrt N/q .
+\]
+In particular $\pi_p\ge c_a(KN/p)^{-p/2}$. For $p<q<10p$,
+\begin{align*}
+ \frac{\pi_q}{\pi_p}
+ &\le C_a\frac pq(q/p)^{p/2}(q/(KN))^{(q-p)/2}\\
+ &\le C_a(C'_a p/N)^{(q-p)/2},
+\end{align*}
+using $\log(q/p)\le(q-p)/p$. Coprime torsion subgroups imply $m_pm_q\le N$, and $m_p\ge p$, so $L_q\le N/[p(q-1)]$. Since $q-p$ is positive and even, summing all such prime orders with multiplicity gives
+\[
+ \frac{\sum_{p<q<10p}L_q\pi_q}{\pi_p}
+ \le C_a\frac{N}{p^2}\sum_{s\ge1}(C'_a p/N)^s=O_a(p^{-1})=o(1).
+\]
+This multiplicity-weighted comparison is needed even for a twin prime, whereas in the cyclic case there is only one orbit per prime order.
+
+\subsection{Uniform suppression of larger orders}
+For completeness we adapt the rest of Miller's divisor comparison \cite[Section 5]{cyclic}. Equation \eqref{eq:rank} bounds an orbit of order $d$. When $p$ is large, every composite order is at least $p^2>10p$. Hence it remains to bound $d\ge10p$, with at most $N$ orbits in total.
+
+Fix $\delta=1/100$. For $d>N^{1/2+\delta}$, all prime divisors of $d$ are at least $p$; if $\omega(d)$ counts distinct primes, then
+\[
+ \varphi(d)/d\ge\exp(-2\omega(d)/p)
+ \ge d^{-2/(p\log p)} .
+\]
+For sufficiently large $p$ this gives $\varphi(d)\ge N^{1/2+\delta/2}$. The total event probability is at most $N b_*^{N^{1/2+\delta/2}}=o(\pi_p)$, since $-\log\pi_p=O(\sqrt N\log N)$. For $10p\le d\le N^{1/2+\delta}$, one has $\varphi(d)\ge3p$ for large $p$: for prime $d$ this follows from $d-1$, for a higher prime power from $p(p-1)$, and for multiple distinct primes from $(p-1)^2$. For large $N$ the binomial atom base $C_a^2d/N$ is below one. Hence dividing the rank bound by the lower peak bound for $\pi_p$ gives
+\[
+ \frac{\Pp(\text{an orbit of order }d\text{ vanishes})}{\pi_p}
+ \le C_a\left(\frac{K C_a^6d^3}{pN^2}\right)^{p/2}
+ \le C_a\left(\frac{C'_a N^{-1/2+3\delta}}p\right)^{p/2}.
+\]
+Multiplying by $N$ still yields $o(1)$ as $p\to\infty$. Thus the probability of a nontrivial zero in any order other than $p$ is $o(\pi_p)$, uniformly.
+
+\subsection{Intersections of smallest-prime orbits}
+For two distinct order-$p$ lines, their joint projection onto $\F_p^2$ is surjective. If there are at least two lines, write $m=N/p^2\ge1$ and $M=pm=N/p$. The coefficients are arranged in $p$ rows and $p$ columns of cells, with $m$ independent Bernoulli slots in each cell. The joint zero event requires all row totals and all column totals equal; their common count must be the same $k$ for rows and columns. The common-row event has probability $\pi_p$; conditioned on every row total $k$, the rows are independent uniform $k$-subsets of $M$ labelled slots.
+
+Restrict first to central $k\in[aM/2,(1+a)M/2]$. By a Chernoff bound the total conditional mass of other $k$ given common rows is at most
+\[
+ \frac{(M+1)e^{-c_apM}}{B_M^p}\le e^{-c'_aN}
+\]
+for large composite $N$, because $B_M\ge c_a/\sqrt M$, $p\le\sqrt N$, and $p\log M=o(N)$.
+
+Take fixed $0<\epsilon\le\min(a,1-a)/8$, and reveal complete columns in succession up to $J=\lfloor\epsilon p\rfloor$. Before each column, conditional on the full past entries and the row totals, remaining row selections are independent uniform subsets, with success and failure fractions uniformly bounded away from zero. Even after revealing $m-1$ slots in each row of the next column, at most $(\epsilon+1/p)M\le2\epsilon M$ slots per row have been exposed. Both residual fractions remain bounded away from zero for central $k$.
+
+We obtain two conditional atom bounds for the next column sum. First reveal all but one slot in each row of that column. The remaining $p$ bits are independent Bernoullis with parameters in a fixed compact subinterval of $(0,1)$, conditional on the full entries so far. Their sum's maximal atom is at most $C_a/\sqrt p$, by the Fourier product bound $e^{-c_ap\sin^2(t/2)}$. Requiring the full column total to equal $k$ therefore has conditional probability at most $C_a/\sqrt p$, after averaging the exposed slots.
+
+For a second bound, start before revealing the column. Each row count in it is an independent hypergeometric variable with population $M'\ge(1-\epsilon)M$, sample size $m\le M'/2$, and success count $K'$ with $r=K'/M'$ in a fixed compact subinterval of $(0,1)$. Its mass at $j$ equals
+\[
+ \frac{\Pp(\operatorname{Bin}(m,r)=j)
+       \Pp(\operatorname{Bin}(M'-m,r)=K'-j)}
+ {\Pp(\operatorname{Bin}(M',r)=K')}.
+\]
+The numerator atom bounds and the uniform lower Stirling estimate at the denominator's integer mean give $C_a/\sqrt m$. Convolution over rows cannot increase maximal atom, so this bound also applies to the full column total.
+
+Both estimates hold conditioned on arbitrary previous complete column entries consistent with the central row totals. Their minimum is at most $C_a(pm)^{-1/4}=C_aM^{-1/4}$. Successive conditional expectation over histories in which each previous target was met therefore bounds the probability all first $J$ column totals equal $k$ by $(C_aM^{-1/4})^J$. With $M\ge\sqrt N$ and $p\to\infty$, this is at most $N^{-\epsilon p/18}$ for large $N$. Combining central and far $k$ gives the uniform pair estimate
+\[
+ \Pp(\text{both orbit zeros})
+ \le\pi_p(e^{-c'_aN}+N^{-\epsilon p/18})
+ =\pi_p,o(1/N).
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:growing}]
+There are $L_p\le N$ orbit events of order $p$. Bonferroni and the pair bound give their union probability $(1+o(1))L_p\pi_p$, with two or more zeros having probability $o(L_p\pi_p)$. The other orders were suppressed above. The ordinary trivial zero is the all-zero array, which is included in the union and negligible relative to $\pi_p$ for composite $N$ since $-\log\pi_p=O(\sqrt N\log N)$. The signed trivial zero is impossible for odd order. For prime $N=p$ there is exactly one nontrivial orbit and its event is that all coefficients agree, giving the asserted exact cases and probability $\pi_p=a^p+(1-a)^p$. This proves the result including the nullity statement.
+\end{proof}
+
+\subsection{All odd sequences}
+For composite $N$ with $p\to\infty$, $\pi_p\le B_{N/p}^{p-1}\le(C_a\sqrt{p/N})^{p-1}$, so $p\lambda_p\to0$; for prime $N=p$ the same follows from the exact probability. The near-prime comparison gives $\lambda_{p+2}=o(\lambda_p)$. Consequently the growing-prime result can be written as
+\begin{equation}\label{eq:allodd}
+ \Pp(\mathrm{singular})\sim \frac{1-e^{-p\lambda_p}}p+\lambda_{p+2}.
+\end{equation}
+For fixed $p$, Lemma~\ref{lem:joint} gives $\lambda_q\sim\mu_q$ for each relevant prime. Substituting exact $\lambda_q$ in Theorem~\ref{thm:odd} preserves relative asymptotics, either by linearization in the rare case or continuity in the positive-limit case. Thus \eqref{eq:allodd} holds for every odd-order sequence: any subsequence contains a further one with least prime fixed or tending to infinity, and a violating ratio would survive on such a subsequence.
+
+\section{All even-order groups}
+Fix $a\in(0,1)$ and let the finite abelian group $G$ have even order $N$. Take independent Bernoulli$(a)$ variables $Y_g$ and form $A_{x,y}=Y_{x-y}$ and $B_{x,y}=2Y_{x-y}-1$. Write $S=\sum_gY_g$.
+
+We now prove the formula for arbitrary even groups. The extra character orders four and six allow two further kinds of congruence activation.
+
+Put $v=a(1-a)$ and $m_d=|G[d]|$, the cardinality of $d$-torsion. Define
+\[
+ C_2=\frac1{\sqrt{2\pi v}},\qquad C_3=\frac{\sqrt3}{2\pi v},\qquad
+ C_4=\frac1{\pi v},\qquad L_3=\frac{m_3-1}{2}.
+\]
+The four expected zero-orbit scales are
+\[
+ \mu_2=C_2\frac{m_2-1}{\sqrt N},\quad
+ \mu_3=C_3\frac{L_3}{N},\quad
+ \mu_4=C_4\frac{m_4-m_2}{2N},\quad
+ \eta=C_3\frac{m_2-1}{N},\quad \mu_6=L_3\eta .
+\]
+Define
+\begin{equation}\label{even:eq:F}
+ F_N=\begin{cases}
+ \left((2+e^{-3\mu_3})/3\right)^{m_2},&m_2\le m_3,\\
+ e^{-\mu_3}\left((3+e^{-4\eta})/4\right)^{L_3},&m_2>m_3.
+ \end{cases}
+\end{equation}
+If $m_3=1$, then $L_3=\mu_3=\mu_6=0$. For $A$ put $\tau_N=0$; for $B$ put
+\[
+ \tau_N=\Pp(S=N/2)=\binom{N}{N/2}[a(1-a)]^{N/2}.
+\]
+\begin{theorem}\label{even:thm:main}
+Along every sequence of even-order finite abelian groups with $N\to\infty$,
+\begin{equation}\label{even:eq:main}
+ \Pp(\mathrm{singular})\sim
+ 1-\frac{1+e^{-2(\mu_2+\mu_4)}}2 F_N+\tau_N .
+\end{equation}
+This is a relative asymptotic, including when the right-hand side tends to zero. If $\mu_2+\mu_3+\mu_4+\mu_6\to0$, it reduces to the sum of those four means and $\tau_N$; conditional on singularity, with probability tending to one exactly one nontrivial Galois character orbit or the signed trivial character vanishes.
+\end{theorem}
+The notation $\sim$ is asymptotic ratio one. As a check, if $G=(\Z/2)^j$ then $\mu_2\to\infty$ and $\mu_3=\mu_4=\mu_6=0$, giving probability $1/2$. For general groups, neither a simple union of independent rare events nor ordinary Poisson statistics need hold.
+
+\subsection{Character ranks and the rare case}
+Fourier diagonalization identifies the eigenvalues with group character transforms, with the nontrivial transforms of $B$ twice those of $A$. A character of order $d>1$ has transform $\sum_{j<d}Z_j\zeta_d^j$, where $\zeta_d$ is primitive and $Z_j$ are independent $\operatorname{Bin}(N/d,a)$ counts. Its zero imposes $\varphi(d)$ rational linear constraints because the powers of $\zeta_d$ span the cyclotomic number field. Characters in the same primitive Galois orbit have exactly the same zero event.
+
+As in the preceding sections, if independent integer variables have maximal atom $b$, rank $R$ linear constraints have probability at most $b^R$ by conditioning on nonpivot coordinates. A binomial with $M$ trials has maximal atom at most $\min(b_*,C_a/\sqrt M)$, $b_*=\max(a,1-a)<1$, by convolution and its Fourier integral. Thus each order-$d$ orbit event is bounded by
+\begin{equation}\label{even:eq:rank}
+ \min(b_*,C_a\sqrt{d/N})^{\varphi(d)} .
+\end{equation}
+Using $\varphi(d)\ge\sqrt{d/2}$, all orders other than $2,3,4,6$ have aggregate probability $O(N^{-1})$. Indeed these are exactly the $d>1$ with $\varphi(d)\le2$ (by the prime-power product formula). If $d>\sqrt N$, then $\varphi(d)\ge N^{1/4}/\sqrt2$ and there are at most $N$ orbits. If $d\le\sqrt N$, the atom bound is at most $N^{-1/5}$ for large $N$. Orders with $\varphi(d)>K$ for a fixed $K>10$ have total bound $o(N^{-1})$, and the rest have $d\le2K^2$, hence each orbit bound $O(N^{-2})$. Since $m_2\ge2$, the whole discarded contribution is $o(\mu_2)$.
+
+Write $X_d$ for the count of vanishing Galois orbits of order $d$ in $\{2,3,4,6\}$. Their vector representations are as follows:
+\begin{enumerate}
+ \item Order two: a nontrivial sign character $\chi:G\to\{\pm1\}$ with vector $\chi(g)$.
+ \item Order three: a nonzero line of $\operatorname{Hom}(G,\F_3)$, represented by $\ell$ up to sign, with vector $w(\ell(g))$, where $w(0)=-(1,1)$ and $w(1)=e_1,w(2)=e_2$.
+ \item Order four: a map to $\Z/4$ of full order, up to sign, with vector $w_4(r)=(e_1,e_2,-e_1,-e_2)_r$ for $r=0,1,2,3$.
+ \item Order six: a pair $(\chi,\ell)$ of nontrivial sign and cubic line, with vector $\chi(g)w(\ell(g))$.
+\end{enumerate}
+Each event is that the sum of the corresponding vectors weighted by $Y_g$ vanishes. The orbit counts are $m_2-1,L_3,(m_4-m_2)/2,(m_2-1)L_3$, respectively. All vector functions have zero uniform mean; their covariance blocks under uniform $g$ are $1,(I+J)/3,I/2,(I+J)/3$, respectively, with $J$ the $2\times2$ all-one matrix. For any distinct orbits the cross covariance blocks are zero: each component is a real linear combination of characters in that orbit, and the orbits are disjoint and closed under conjugation. Thus the full vector column rank for a selection of $k$ distinct orbits is the sum $R$ of block dimensions, regardless of dependencies among representatives. Their joint coordinate map has image of size at most $6^k$, each cell containing equally many independent Bernoullis. The pivot bound therefore gives
+\begin{equation}\label{even:eq:pivot}
+ \Pp(\text{all selected zeros})\le C_{a,k}N^{-R/2}.
+\end{equation}
+An additional signed trivial-zero event $S=N/2$ adds an orthogonal constant column, increasing rank by one and giving an extra factor $N^{-1/2}$ in this bound.
+
+The single-event local limit calculation below, with no auxiliary residue, gives probabilities asymptotic to $C_2N^{-1/2},C_3N^{-1},C_4N^{-1},C_3N^{-1}$ respectively: the single-block column lattices are full integer lattices, and the covariance determinants give the constants. These laws depend only on $N$ and the order. Hence $\E X_d\sim\mu_d$ whenever the corresponding orbit count is nonzero. Set $M_N=\sum_{d\in\{2,3,4,6\}}\mu_d$. By \eqref{even:eq:pivot}, $\E(\sum X_d)_2=O(M_N^2)$, where $(x)_k$ denotes a falling factorial, and intersection with the signed trivial event is at most $C N^{-1/2}M_N$. Ordinary trivial zero is exponentially unlikely. If $M_N\to0$, the union bound and its second Bonferroni term show
+\[
+ \Pp(\mathrm{singular})\sim M_N+\tau_N.
+\]
+There is only one vanishing orbit (or signed trivial zero) with high conditional probability. The expansion of \eqref{even:eq:F} gives $\log F_N=-(\mu_3+\mu_6)+O((\mu_3+\mu_6)^2)$ in either branch. In the second branch use $\eta\le\mu_6$ if $L_3\ge1$; otherwise the power is one. The parity factor in \eqref{even:eq:main} is $1-(\mu_2+\mu_4)+O((\mu_2+\mu_4)^2)$. This proves agreement with the claimed relative formula in the rare case.
+
+\subsection{Lattice calculation with an auxiliary residue}
+\begin{lemma}\label{even:lem:ll}
+Suppose a fixed finite pattern set $H$ occurs uniformly, each pattern repeated $N/|H|$ times. For each $h$ let $W(h)\in\Z^R$ and $u(h)\in D$, a fixed finite abelian group. Assume the uniform mean of $W$ is zero and its covariance $V_0$ is positive definite. With independent Bernoulli$(a)$ weights, define $T=\sum Y W$ and $U=\sum Y u$. Let $\Lambda\le\Z^R\times D$ be generated by the $(W(h),u(h))$. If $(0,r)\in\Lambda$, then
+\[
+ \Pp(T=0,U=r)\sim
+ \frac{[\Z^R\times D:\Lambda]}{|D|}
+ (2\pi N)^{-R/2}\det(vV_0)^{-1/2}.
+\]
+Otherwise the event is impossible. If the $u$ columns generate $D$, then $U$ is asymptotically uniform on $D$.
+\end{lemma}
+\begin{proof}
+Fourier inversion over the real torus and character average over $D$ yield the product integrand
+\[
+ \prod_{h\in H}(1-a+ae^{i\langle t,W(h)\rangle}\gamma(u(h)))^{N/|H|} .
+\]
+The coefficient for $T=0,U=r$ is obtained by multiplying by $\overline{\gamma(r)}$ and integrating with normalized Haar measure, then averaging over $\gamma\in\widehat D$. The modulus equals one exactly at annihilator points of $\Lambda$, numbering its finite index. At each such point every phase is one; translating the continuous coordinate to the point produces exactly the same local expansion
+$-Nt^T(vV_0)t/2+O(N|t|^3)$ in the logarithm. Strictly positive covariance and compactness give Gaussian domination near each point and exponential suppression away from them. Rescaling by $\sqrt N$ proves the integral asymptotic by dominated convergence. If the target belongs to $\Lambda$, all annihilator phases $\overline{\gamma(r)}$ equal one, so the contributions add; otherwise the target is impossible. Uniformity of the residue follows by the finite Fourier filter because every nontrivial character is nontrivial on some generator column.
+\end{proof}
+
+We repeatedly apply this lemma to fixed-size selected tuples. A generic tuple has independent sign or cubic representatives, or appropriate independent order-four squares. The non-generic fraction tends to zero when the corresponding rank grows, since the first dependent representative lies in a span of bounded size. Even for non-generic tuples of distinct orbits \eqref{even:eq:pivot} applies. Conditioning on a residue of asymptotically positive probability changes that upper bound by only a constant. In each case below conditional factorial moments identify independent Poisson variables: the generic contribution has the explicit local limit coefficient, and the non-generic contribution is negligible by its fraction and the same upper order bound. Bounded first moments ensure tightness; higher bounds ensure convergence of every polynomial moment in subsequential laws. The sum has Poisson moments and hence a finite exponential moment; mixed moments determine the joint law through its moment-generating function near zero. In particular zero-count probabilities converge.
+
+\subsection{The nonrare regimes}
+All limits below are along subsequences on which the displayed bounded parameters converge, and the potentially unbounded $\mu_2$ converges in $[0,\infty]$. The inequalities $m_2m_3\le N$, $m_4m_3\le N$ follow by coprime subgroup orders, and $m_4\le m_2^2$ by the doubling map on $G[4]$ with kernel $G[2]$. They will separate the possible regimes.
+
+\subsubsection{Both $m_2,m_3$ grow}
+Here $\mu_3,\mu_4,\eta\to0$, and only order two and order six can contribute a nonzero limiting probability. Consider $k$ order-two and $l$ order-six orbit selections. For generic tuples their $k+l$ sign representatives and the $l$ cubic representatives are independent over $\F_2$ and $\F_3$, respectively. The projection onto $\F_2^{k+l}\times\F_3^l$ is onto by coprime orders. The tuple count is asymptotic to
+$(m_2-1)^k[(m_2-1)L_3]^l$, with relative exceptional fraction $O_{k,l}(1/m_2+1/m_3)$.
+
+Adjoin the residue $S\bmod2$, so $D=\F_2$ and $u=1$. Varying a coordinate of an order-two block gives differences generating $2\Z$. For an order-six block one can independently vary its sign and cubic coordinate; differences generate all $\Z^2$, since they include $2e_1,2e_2,(2,1),(1,2)$. All these block differences have zero residue. Modulo these sublattices, every order-two block parity equals the auxiliary parity, and these are the only constraints. The augmented index is $2^k$. Lemma~\ref{even:lem:ll} gives, conditional on even $S$, joint generic zero probability asymptotic to
+\[
+ 2^k(C_2/\sqrt N)^k(C_3/N)^l.
+\]
+On odd $S$ it is zero if $k>0$, and has the same formula for $k=0$. Since parity is asymptotically fair, the conditional laws, for finite limit $u=\lim\mu_2$ and $z=\lim\mu_6$, are independent $\Pois(2u),\Pois(z)$ on even $S$ and $0,\Pois(z)$ on odd $S$. If $u=\infty$, the cases $k=1,2$ and $l=0$ give conditional $L^2$ concentration $X_2/(2\mu_2)\to1$, so even parity is singular with high probability, while the odd order-six conclusion is unchanged. Consequently
+\[
+ \Pp(\text{no zeros})-\tfrac12(1+e^{-2\mu_2})e^{-\mu_6}\longrightarrow0 .
+\]
+This matches \eqref{even:eq:main}, because both branches of $\log F_N$ equal $-\mu_6+o(1)$ in this regime.
+
+\subsubsection{Bounded $m_2$, growing $m_3$}
+Take $m_2=h$ fixed, $K=G/2G$ of order $h$. Combine order-three and order-six orbits into categories indexed by all sign characters $c\in\widehat K$, including the trivial sign: each category has $L_3$ cubic lines. Let its count be $X_c$. Introduce the vector of residues
+\[
+ R_c=\sum_g\chi_c(g)Y_g\pmod3,\qquad c\in\widehat K.
+\]
+A zero in category $c$ implies $R_c=0$, since each coordinate block sum of $w(r)$ is one modulo three.
+
+For $k$ selected distinct orbits with fixed category labels $c_i$, generic cubic representatives are independent; their combined projection with $K$ is onto $K\times\F_3^k$. The exceptional fraction is $O_k(1/m_3)$. Use $D=(\F_3)^h$ and auxiliary $u(k_0)=(\chi_c(k_0))_c$. Varying the cubic coordinate in one block generates the sublattice of coordinate sum divisible by three (differences $e_j+\mathbf1$, determinant three). Modulo these sublattices each block sum agrees with $u_{c_i}$ modulo three. The $u(k_0)$ span all $D$ since the sign-character matrix satisfies Hadamard orthogonality with $hI$, invertible over $\F_3$. Thus these are the only constraints; the augmented index is $3^k$.
+
+Lemma~\ref{even:lem:ll} gives independent uniform limiting residues. Given the full residue vector, the joint generic zero probability is asymptotic to $(3C_3/N)^k$ if each selected category is active ($R_{c_i}=0$), and zero otherwise. Conditional factorial moments, counting $L_3^k(1+o(1))$ generic cubic selections in fixed categories, give independent Poisson counts of mean $3z$ in active categories and zero in others, for $z=\lim\mu_3$. Averaging over residues gives independent mixtures $\frac23\delta_0+\frac13\Pois(3z)$ for the $h$ categories. Here $\mu_2,\mu_4\to0$; no-zero probability tends to $((2+e^{-3z})/3)^h$, exactly the first branch of \eqref{even:eq:F}.
+
+\subsubsection{Bounded $m_3$, growing $m_2$, with positive order-six scale}
+Take $m_3=h$ fixed and suppose $\mu_6\to z>0$. Then $L_3=(h-1)/2>0$, $m_2/N$ bounded away from zero, and $\mu_2\to\infty$. Even parity is singular with high probability by the conditional order-two second-moment concentration. On odd $S$, order two and four cannot vanish (order four needs equal opposite residue counts); order three has mean $O(N^{-1})$. Only order-six zeros on odd parity matter.
+
+Let $H=G/3G$ of order $h$. Index categories by cubic lines $\ell$ on $H$, each having $m_2-1$ nontrivial signs. Define
+\[
+ R=(S\bmod2,(R_\ell)_\ell),\qquad
+ R_\ell=\sum_gY_g w(\ell(g))\pmod2\quad\in\F_2^2.
+\]
+A zero in category $\ell$ implies $R_\ell=0$ because sign is one modulo two. For $k$ selected orbits, generic independent sign representatives give projection onto $\F_2^k\times H$ and exceptional fraction $O_k(1/m_2)$. Adjoin $D=\F_2^{1+2L_3}$ and $u(h_0)=(1,(w(\ell(h_0))\bmod2)_\ell)$.
+
+Changing one sign generates $2\Z^2$ in its own block, independently of other blocks and residue. Modulo two each block agrees with its auxiliary category residue. To see that there are no further constraints, the columns $u(h_0)$ span $D$: their Gram matrix over $\F_2$ is block diagonal. The constant block has squared norm $h=1$ modulo two. Its cross blocks vanish, as do those of different cubic lines by pairwise uniform projections and zero sums. Each diagonal cubic block is $(h/3)(I+J)$, invertible modulo two since $h/3$ is odd and $\det(I+J)=3$. Thus the augmented index is $4^k$.
+
+Residues, including parity, become independent uniform. Given the full vector, selected active categories have joint event probability asymptotic to $(4C_3/N)^k$ by Lemma~\ref{even:lem:ll}; inactive ones give zero. The generic independent sign count is $(m_2-1)^k(1+o(1))$, yielding conditional independent Poisson variables of mean $4\lim\eta=4z/L_3$ in active categories, zero in others. Each category is active with probability $1/4$, independent of parity. Therefore
+\[
+ \Pp(\text{no zeros})\longrightarrow
+ \tfrac12\left((3+e^{-4z/L_3})/4\right)^{L_3}.
+\]
+The second branch of \eqref{even:eq:F} gives this limit with the parity factor tending to $1/2$. Order-four zeros on even parity do not change this result.
+
+\subsubsection{Bounded $m_3$, growing $m_2$, with vanishing order-six scale}
+Now $\mu_3,\mu_6\to0$ and $F_N\to1$. If $\mu_2\to\infty$, even parity is singular with high probability, and odd parity cannot have order-two or four zeros, giving the result. Otherwise take finite limits $u=\lim\mu_2$, $z=\lim\mu_4$. If $z=0$, the conditional order-two Poisson result gives the formula. It remains to consider $z>0$.
+
+The subgroup of squares of dual order-at-most-four characters has cardinal $m_4/m_2$ (kernel of doubling of size $m_2$), tending to infinity because $m_4/N$ stays positive and $m_2=O(\sqrt N)$. Each nonzero square has $m_2$ lifts of order four, or $m_2/2$ Galois orbits. For $k$ order-two and $l$ order-four orbit selections, generic tuples have their chosen signs and their chosen order-four squares jointly independent over $\F_2$; exceptional fraction $O_{k,l}(1/m_2+m_2/m_4)$ by first dependent span and constant lift multiplicity.
+
+Such independence implies that the projection to $\F_2^k\times(\Z/4)^l$ is onto: a nontrivial annihilating character relation in the dual would, on doubling, force all order-four coefficients to be even, and then independent squares and signs force every coefficient to be zero. Adjoin parity $D=\F_2$. Order-two differences generate $2\Z$, order-four differences generate the block sum-even sublattice ($2e_1,2e_2,e_1-e_2$), with residue unchanged. Modulo these block sublattices all block sums equal extra parity. Therefore the augmented index is $2^{k+l}$. Conditional even-$S$ joint generic probability is asymptotic to
+$2^{k+l}(C_2/\sqrt N)^k(C_4/N)^l$; on odd $S$ no such zeros occur. With the full orbit counts, conditional factorial moments identify independent $\Pois(2u),\Pois(2z)$ counts on even $S$. Thus no-zero probability tends to $(1+e^{-2(u+z)})/2$, matching the formula.
+
+\subsection{Completion of the relative result}
+\begin{proof}[Proof of Theorem~\ref{even:thm:main}]
+The quantities $\mu_3,\mu_4,\mu_6$ are bounded and $\mu_2$ can grow. From any subsequence, extract a further one on which these parameters converge (allowing $\mu_2=\infty$ in the limit), and each of $m_2,m_3$ is either fixed or tends to infinity. If $M_N\to0$ then the relative asymptotic was proved in the rare-case subsection. Otherwise choose a further subsequence of positive limiting $M_N$ or infinite limit. Both $m_2,m_3$ bounded is impossible in this case, because $m_4\le m_2^2$. The four nonrare alternatives exhaust the possibilities. They show that the actual probability and the proposed right-hand side converge to the same strictly positive value: a positive order-two or order-four scale reduces the parity factor below one, and a positive order-three or order-six scale activates a Poisson mixture with positive chance of a zero. The discarded higher orders and trivial probability tend to zero in these nonrare limits. Thus the asymptotic ratio is one on every such subsubsequence, proving the result on the full sequence.
+\end{proof}
+
+
+
+\paragraph{Scope and verification.}
+Equations \eqref{eq:allodd} and \eqref{even:eq:main} establish Theorem~\ref{thm:full}, answering the stated finite abelian question. The prior cyclic solution is explicitly credited, and its divisor-comparison method is used in the growing-prime section. The new ingredients are the orbit multiplicity-weighted comparison and row-column intersection suppression for growing prime, and the exact congruence-induced conditional joint laws for bounded prime orders. Three component proofs were independently reconstructed in two internal adversarial reviews each, with direct historical and recent priority checks. No absolute priority, external peer review, or Lean formal-proof certification is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{miller} N. Miller, \emph{Lattices and packings of convex bodies}, doctoral thesis, Aalto University, 2025, pp.~44--45, Theorem 2.6.2, Corollary 2.6.5 and Question 2.6.1. \href{https://urn.fi/URN:ISBN:978-952-64-2664-8}{URN:ISBN:978-952-64-2664-8}.
+\bibitem{cyclic} N. Miller, \emph{On the singularity probability of random circulant Bernoulli matrices}, arXiv:2411.17577v1, 2024. Especially Theorem 1, Lemma 4 and Section 5.
+\bibitem{meckes} M. W. Meckes, \emph{Some results on random circulant matrices}, High Dimensional Probability V, IMS Collections 5 (2009), 213--223, arXiv:0902.2472.
+\end{thebibliography}
+\end{document}
