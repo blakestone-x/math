@@ -1,0 +1,7 @@
+# Verification and priority
+
+- Frozen proof 10494 B independently reconstructed by root and proof lane (HARD). Geometry independently verified Chi/Karcher curvature and smooth Zoll limit. Direct proof uses Hilbert form, Jacobi fundamental matrices, antipodal mixed Hessian constancy, lower-eigenvalue great circles; no unsupported octonion action.
+- Primary Burns–Matveev 1308.5417v3 p25 lines1223–27 exact CP(n) question; Chi PJM150 (1991) p31 and Karcher 1988 §§1.9–1.10 curvature facts directly verified. Prior Álvarez Paiva 1301.2524v1 explicitly smooth Zoll exact odd part credited, smoothing avoids extending its hypotheses silently. Classical real-sphere examples excluded.
+- Direct own latest67437181 exact 1308.5417 and Burns Matveev zero; broad terms unrelated. Targeted historical and recent author searches only original question, higher-rank reversible 1809.02783, earlier odd Zoll 1301.2524, unrelated holomorphic projectivity and CROSS Riemannian curvature extension; Foulon 2002 treats negative parallel Finsler curvature and positive sphere partials, not this claim. Fresh direct raw WRS 14,045 entries exact 1308.5417, 1301.2524, Burns–Matveev, non-real CROSS projective Finsler, CP/Cayley all zero (proof lane). No absolute novelty claim.
+
+- Root restored the exact source, changed only hyperlink and section-reference typography, compiled four pages without warnings, and visually inspected the final PDF.

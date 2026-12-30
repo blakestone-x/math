@@ -1,0 +1,6 @@
+# Verification
+
+- Two independent full mathematical cold audits (root and prior research lane) passed the exact noncentral mode proof and finite spectral rotation gain addendum. Both independently checked the shifted rapid small-ball estimate, logconcave conditional radius variance by score integration, conditional Gaussian/interlacing and Cameron–Martin estimates, exact top finite-angle stochastic dominance, finite-dimensional rotation density change and exhaustion, rough-mean tail bounds, and integrable separated posterior spikes.
+- Latest primary source arXiv:2611.04781v2 (November 16, 2026) checked directly: Theorem 3.1, Lemmas 3.5, 3.6, 3.8, Corollary 4.4, Equation (4.4), literal open unbounded-below question and Section 5. All centered antecedents explicitly credited. Exact own source and direct live World Research State 14,045 records returned zero corresponding result; focused recent and historical noncentral/strong-MAP queries found no matching angular-specific theorem.
+- Five-page PDF compiled twice, no unresolved references or overfull boxes, all pages visually inspected.
+- Mathematical proof, not Lean formalization or external peer review. No full rough-mean weak-mode classification or equality claim for the spectral gain bound.
