@@ -7,3 +7,5 @@ The quantale is commutative exactly when the ring is commutative, or its product
 The earlier Trure counterexample in nonunital semirings is credited; this result does not classify general semirings or repeat Questions 33 and 36.
 
 [Manuscript](manuscript.pdf) · [LaTeX](manuscript.tex) · [Proof scope](VERIFICATION.md)
+
+[Extension to every additively cancellative semiring](../Mesyan-SubmonoidQuantales-Question34-AllAdditivelyCancellativeSemirings-GrothendieckCompletion-20261230/README.md).
