@@ -1,0 +1,3 @@
+# Mathematical verification
+
+Independent mathematical reconstructions passed frozen proof 4,928 bytes: projection translation and smooth support approximation, integrated Bochner identity, support first variation, cofactor divergence and weighted determinant formula, exact pointwise inequalities, cap packing and uniform coefficient bounds. Focused historical/current queries found no exact matching quadratic deficit-order theorem; adjacent quantitative perimeter monotonicity and standard support-function methods are distinguished. The theorem is not an exact quadratic coefficient or global maximizing-shape classification.

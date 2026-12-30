@@ -321,4 +321,8 @@
 
 | Formal mathematics | [Directed temporal reachability reduction necessity](Graph-Algorithms/EnrightMeeksSkerman-SingletonTemporalReachability-DirectedFeedbackArcVertexOne-ParaNPHard-20261230/Lean/Necessity/README.md): literal padded graph, degree saturation, feedback layer structure, forced timing and vertex-cover extraction in 30 Lean declarations. |
 
+| Convex geometry | [No local surface maximum among finite ball truncations](Geometry/Lay-FixedVolumeSurfaceArea-UnitBall-MO59514-AllFiniteTruncationsWithFreeSpherePatch-20261230/README.md): disproves the proposed three-dimensional centered slab at every nontrivial volume, even symmetrically, and excludes all finite flat truncations retaining a free spherical patch. Planar prior credited. |
+| Convex geometry | [Sharp near-full ball deficit order](Geometry/Lay-UnitBallSurfaceVolumeDeficit-SharpNearFullQuadraticOrder-20261230/README.md): in three dimensions maximum surface area is 4π−Δ−Θ(Δ²), with explicit lower and constructive upper deficit constants. |
+| Additive number theory | [Reciprocal-log S-integer Sárközy density](Number-Theory/Pandey-SIntegerFurstenbergSarkozy-ReciprocalLogDensity-NestedModulusFourierKernel-20261230/README.md): improves the source log-log density bound to O(1/log N) at identical hypotheses, by nested progression Fourier averaging and a uniform geometric oscillatory tail. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
