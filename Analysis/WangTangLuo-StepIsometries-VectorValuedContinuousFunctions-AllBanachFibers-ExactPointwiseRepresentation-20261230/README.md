@@ -1,0 +1,7 @@
+# Pointwise classification of step-isometries on vector-valued continuous function spaces
+
+A representation theorem, not a claim to resolve an open question already solved by Wang–Tang–Luo. After unique affine normalization, every bijective whole-space step-isometry of C0(K,E) is pointwise, for arbitrary locally compact Hausdorff K and Banach fiber E. The normalized fiber maps and their inverses are jointly continuous, uniformly small near zero and of bounded displacement. The proof does not require smoothness, separability or reflexivity. Scalar structure follows by Banach–Stone, and rigidity is equivalent to fiber rigidity for nonempty K.
+
+Source antecedents: Wang–Tang–Luo, arXiv:2611.09463v1, Lemma 2.3 and Theorem 6.6 provide normalization and homeomorphism; Proposition 2.6 uses smooth functional information. Classical near-isometry stability, scalar Banach–Stone, finite-dimensional and sequence-space step-isometry results are credited. New content is the nonsmooth locality argument and resulting classification, not earlier continuity results or finite-dimensional classifications.
+
+Internal dual independent hard mathematical reviews passed. Exact source-linked, own-repository, recent and historical, and registry screening found no matching general C0(K,E) representation; priority remains provisional. No external peer review or Lean formalization is claimed. AI-assisted research manuscript, December 30, 2026.

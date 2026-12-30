@@ -6,6 +6,12 @@
 
 **Priority correction (29 December):** [Allagan deficit-two asymptotics](Combinatorics/Allagan-Deficit-Two-Choice-Thresholds-0337-0344/README.md) are an independent certificate-based rediscovery of Yoon-Jong Lee's December 4–5 result; the eventual and exact finite threshold theorems remain distinct from that earlier work. The unrestricted sharp-adjunction conjecture was already refuted by [ElonSG/trureturing, PR #38249](https://github.com/the-omega-institute/trureturing/pull/38249) on December 2. Corrected PDFs, LaTeX and attribution are in the packet. No new claim on either earlier result.
 
+### 18:33 CST — exact pointwise structure of vector-valued step-isometries
+
+**[Step-isometry structure](Analysis/WangTangLuo-StepIsometries-VectorValuedContinuousFunctions-AllBanachFibers-ExactPointwiseRepresentation-20261230/README.md).** For all locally compact Hausdorff bases and real or complex Banach fibers, a bijective step-isometry of the corresponding whole C₀ spaces decomposes after affine normalization into a pointwise family over the induced homeomorphism, with necessary and sufficient conditions. The source near-isometry/continuity results are credited; this is a structural theorem, not a claimed solution of a named conjecture. Dual hard internal audits and direct priority gate; external priority provisional.
+
+**Attribution update:** [Prime-subset spectrum](Number-Theory/Krishnamoorthy-Chowla-LargePrimeSubsets-Counterexample-ExactBinaryCorrelationSpectrum-AllShifts-20261230/README.md) now also credits KMT Theorem 2.1 for the stronger established deterministic zero construction; the exact correlation range is unchanged.
+
 ### 18:32 CST — complete invariant-law classification for finite total rank-deletion rate
 
 **[Full classification](Probability/VargheseGrahamStarr-MultirankThinning-StationaryTransforms-RegularVariationAttraction-20261230/SummableRatesFullInvariantClassification/README.md) and [adjacent-ratio phase](Probability/VargheseGrahamStarr-MultirankThinning-StationaryTransforms-RegularVariationAttraction-20261230/SummableRatesAdjacentRatioPhase/README.md).** For all strictly positive summable rank rates, exactly the invariant mass partitions arise by a stationary positive log-increment environment independent of the explicit product of geometric index gaps. Exact recovery and mixture classification; sharp adjacent-ratio attraction. Not the independent unit-rate thinning conjecture. Two hard internal audits; prior geometric special case credited; external priority provisional.
