@@ -1,0 +1,9 @@
+# Probe matching Lean verification report
+
+Source Full.lean exact SHA256 2bba77818748ea88995f0e5d6cfb01e9d882604237760c581246c266931fed46; independent importer Check.lean SHA256 72bb10907670f55aeae673935f439586dcdcc5663c30331669f39fb49bd2031b.
+
+Exact source normal Lean stdin EXIT0 no warnings, and independent fresh pinned Full.lean compiled to .olean plus standalone Check.lean replay EXIT0, no warnings/errors. Both 36 matching axiom reports. Source distribution: 17 use all three standard foundational axioms (propext, Classical.choice, Quot.sound), 2 use propext and Quot.sound only, 17 use propext only. Both replays standard/fewer; no extra axiom, sorry, admit or native_decide. Combined 72 reports.
+
+Pinned Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib commit a090f46da78e9af11fee348cd7ee47bf8dd219d2. Source imports Mathlib.Tactic. Build.sh checks pinned Mathlib Lake dependency manifest, compiles a fresh source .olean and standalone importer, compares report names and axiom sets. Bash syntax checked; script adapted from the validated Gervacio replay builder. The coordinating agent subsequently ran the exact portable wrapper against prepared pinned dependencies in a fresh local build; exit 0, 36 declarations and 72 matching axiom reports. This is a local reproduction, not a public GitHub Actions run.
+
+The actual formal theorem is the complete finite mathematical reduction: arbitrary finite symmetric irreflexive input H, precisely one orientation per undirected edge, ordinary Fin K-colouring equivalence for K≥3, exact vertex count and degrees, reference clique and isolated terminals, perfect non-probe matching, exact completion edges, and completed induced-2P2/induced-P5 exclusion. Ordinary fixed-K Colouring NP-completeness, polynomial-time algorithmic encoding and the complexity-theory consequence remain the manuscript's prose argument. No unresolved independent-N result for K≥4 is claimed.

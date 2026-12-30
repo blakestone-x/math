@@ -30,6 +30,10 @@
 - **[Prime covariance correction law: full-dimensional support, zero measure dimension](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/SingularJointLawsAndFullDimensionalSupport/README.md).** Every fixed affine/AP joint law is carried by a Hausdorff-dimension-zero Borel set. Pairwise nonproportional forms imply every nonzero projection atomless and support containing an open box on every fixed AP. Classical sparse-digit and singularity methods credited. No raw covariance convergence; dual hard audits.
 - **[Parabolic AR(1) rare innovations, all neutral orders](Probability/Khomidov-ParabolicBinaryAR1-AllNeutralOrders-RareInnovationDimensionScalingAndMomentTrichotomy-20261230/README.md).** Under explicit map regularity, both Hausdorff dimensions approach α/(1+α) including full interval overlap, critical touching singular at every bias, exact distribution scaling and all positive moment trichotomy and small-level tail. Source α=1 included, classical inducing and renewal antecedents credited. No full arbitrary-bias overlap classification or exact-dimensional overlap claim. Dual hard audits.
 
+### 19:54 CST — Full generalized-probe coloring graph reduction in Lean
+
+- **[Matching-threshold mathematical construction Lean-verified](Graph-Theory/PaulusmaRauchVanLeeuwen-GeneralizedProbeP5FreeColoring-MatchingThreshold-AllFixedK-20261230/lean/README.md).** Actual arbitrary finite input graph and ordinary fixed K≥3 coloring equivalence, exact degrees and matching structure, explicit 2P2/P5-free completion; 36 theorems, 72 matching source/importer standard-or-fewer axiom reports, including fresh local portable build. Complexity-theory conclusion and polynomial encoding remain prose. No hosted CI claim.
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.
