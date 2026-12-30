@@ -7,3 +7,5 @@ The upper bound uses spherical caps and the vertex count; the construction uses 
 This answers [Tomer Milo's MathOverflow question 484890](https://mathoverflow.net/questions/484890) about polynomial and subexponential facet budgets. The statement is about the nth root of relative volume, not relative-volume or symmetric-difference approximation itself. The optimal quantitative rate remains open.
 
 [Read the paper (PDF)](manuscript.pdf) · [TeX source](manuscript.tex)
+
+[Lean finite geometry: actual vertex bound and block construction](Lean/FiniteGeometry/README.md)

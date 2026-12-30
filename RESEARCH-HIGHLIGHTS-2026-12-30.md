@@ -210,4 +210,7 @@
 | Formal algebra | [Weber finite image reconstruction](Algebra/Weber-SelfBezoutiant-ExactRealImage-NinePolynomialSignTests-20261230/Lean/ImageReconstruction/README.md): 31 Lean declarations verify literal degree coefficient chart, Pfaffian/wedge reconstruction and positivity normalization; sign-test compression and full fibers prose. |
 | Analytic number theory | [Saffari–Vaughan all-alpha logarithmic-power nonconvergence](Number-Theory/SaffariVaughan-ForgottenQuestionsIIQ7-ExactDickmanMixtures-NecessaryThreshold-20261230/README.md): exact ordinary and harmonic Dickman mixture limits and a necessary superpolylogarithmic threshold for monotone cutoffs. |
 
+| Harmonic analysis | [Landau and Révész cosine-series sparsity](Analysis/LandauRevesz-ExtremalCosineSeries-AllFeasibleSignedParameters-ExactSparsityPhase-20261230/README.md): all feasible prescribed coefficients \(|a|>4/3\) have at least two-thirds zero-index lower density, exact rational-lattice envelope phase and lower-range optimizer classification. |
+| Formal convex geometry | [Milo finite geometric core](Geometry/Milo-InscribedPolytopeFacetBudget-MO484890-ExactVolumeRadiusThreshold-20261230/Lean/FiniteGeometry/README.md): 21 Lean declarations prove actual halfspace vertex bound, active basis uniqueness, block unit containment and annular cap inclusion. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
