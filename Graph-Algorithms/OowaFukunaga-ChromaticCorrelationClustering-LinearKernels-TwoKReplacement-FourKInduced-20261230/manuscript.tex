@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Linear Kernels for Chromatic Correlation Clustering:\\Two-$k$ Vertices and an Induced-Subgraph Alternative}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Chromatic correlation clustering transforms an edge-colored graph into disjoint monochromatic cliques by edge additions, deletions, and recolorings. We give polynomial-time kernels with at most $2k$ vertices and $O(k^2\log(k+2))$ bits for the unweighted problem and the variant with arbitrary positive integer pair weights, where $k$ is the edit budget. These are colored extensions of the classical one-color neighborhood-cut kernel, answering the kernelization direction of Oowa and Fukunaga (IPEC 2026). We also give a distinct $4k$-vertex reduction that uses only induced subgraphs and exact budget decrements; it applies to normalized rational weights and to unique-zero-label cost vectors at the vertex level. All reductions permit reconstruction of solutions.
+\end{abstract}
+\section{Problem and results}
+An instance of unweighted chromatic correlation clustering (CCC) consists of a vertex set $V$, a palette $[L]=\{1,\ldots,L\}$, a pair label function $\phi:\binom{V}{2}\to\{0,\ldots,L\}$, and an edit budget $k\ge0$. Label $0$ denotes an absent edge. The target is a vertex partition into cliques, each assigned one positive color; pairs within a part have its color, and pairs in different parts have label zero. Singletons have no internal edge, and their color is immaterial. The objective is the minimum number of changed pair labels. This is exactly the formulation of Oowa and Fukunaga~\cite{of}, Section 2.5. Their conclusion, Section 5, raises the kernelization question.
+
+We also consider \emph{pair-weighted Hamming CCC}: pair $e$ has weight $w_e\ge1$ and any change of its label costs $w_e$, independently of the new label. We write $\operatorname{OPT}(G)$ for the minimum total edit cost of a labeled instance. In the unweighted case $w_e=1$. The pair-weighted model differs from the more general weighted formulation of~\cite{of}, which uses arbitrary cost vectors, vertex costs, and permits particular zero-cost ties; we do not claim a kernel for that full formulation.
+
+\begin{theorem}\label{thm:two}
+Unweighted CCC and pair-weighted Hamming CCC with positive integer weights admit deterministic polynomial-time kernels of at most $2k$ vertices and $O(k^2\log(k+2))$ bits, for $k\ge2$. The unweighted output remains unweighted. The cases $k\le1$ are decidable directly; fixed verdict instances contribute only an additive constant to the bound.
+\end{theorem}
+
+\begin{theorem}\label{thm:four}
+There is an optimum-preserving induced-subgraph reduction with exact budget decrements for pair-weighted Hamming CCC with arbitrary weights at least one, leaving at most $\lfloor4k\rfloor$ vertices unless infeasibility has already been certified. For positive integer weights the output has $O(k^2\log(k+2))$ bits. For binary rational weights at least one it gives a polynomial-bit compression. The vertex bound also holds for explicit pair-label cost vectors in which the original label is the only zero-cost choice and every other cost is at least one.
+\end{theorem}
+
+The one-color case is ordinary Cluster Editing. In particular, Chen--Meng~\cite{cm} and Cao--Chen~\cite{cc} already established the $2k$ vertex kernel there. Theorem~\ref{thm:two} adapts the neighborhood-cut, two-choice replacement and endpoint-charge method of Cao--Chen to arbitrary edge colors. Theorem~\ref{thm:four} has the distinct induced-subgraph property and a direct local charge proof even with unequal pair weights. Neither result is a new bound for one-color Cluster Editing.
+
+\section{Color twins and isolated components}
+Call distinct $u,v$ true colored twins if $\phi(uv)>0$ and
+$\phi(ux)=\phi(vx)$ for every $x\notin\{u,v\}$. Together with equality this is an equivalence relation: if distinct $u,v,z$ have the two successive twin relations, the equalities on the third vertices force
+$\phi(uv)=\phi(uz)=\phi(vz)>0$, and all other labels agree. Every nontrivial class is thus a monochromatic clique with identical label patterns to external vertices. This definition does not require equal weights.
+
+\begin{lemma}[Unweighted unsplitting]\label{lem:unsplit}
+Let $C$ be any monochromatic positive-color clique of true colored twins in an unweighted CCC instance, not necessarily maximal. From any target partition one can obtain a target of no higher cost in which $C$ lies wholly in one part, without changing the target on pairs disjoint from $C$.
+\end{lemma}
+\begin{proof}
+Fix the memberships and colors of all parts outside $C$. Let $c$ be the clique color of $C$, $s=|C|$, and $x_i$ the number of vertices of $C$ in part $i$ of color $d_i$. As a baseline delete every original edge. A pair within part $i$ saves one edit when its input label is $d_i$, saves zero for another positive input color, and saves minus one for an absent input edge. For pairs touching $C$ the total savings have form
+\[
+\sum_i \bigl(a_i x_i+\mathbf{1}_{d_i=c}\tbinom{x_i}{2}\bigr),
+\qquad \sum_i x_i=s,
+\]
+where $a_i$ is the sum of savings from one vertex of $C$ to the outside-$C$ vertices of part $i$. The twin property makes this independent of which vertex of $C$ is considered. Since $0\le x_i\le s$, each summand is at most $x_i/s$ times its value at $s$. Hence at least one part earns at least as much savings by receiving all of $C$. Make this move and discard empty parts. It leaves all pairs disjoint from $C$ unchanged.
+\end{proof}
+
+In both algorithms, remove any connected component of the input nonzero-label graph that is already a monochromatic clique (including a singleton). This preserves optimum: restrict any target to the remaining graph, and extend any target by retaining the removed component. We apply this rule throughout.
+
+\section{The two-$k$ kernel: a colored neighborhood-cut rule}
+Choose a vertex $v$ of positive degree for which all positive incident labels are equal, say $c$. Let $W=N[v]$ and $m=|W|\ge2$. Define
+\[
+\delta=\sum_{e\in\binom W2:\,\phi(e)\ne c}w_e,
+\qquad
+\gamma=\sum_{u\in W,\,z\notin W:\,\phi(uz)>0}w_{uz}.
+\]
+These are the cost to make $W$ a $c$-clique and the cost to delete its cut, respectively. Adapt Cao--Chen's reducibility condition to this colored deficiency:
+\begin{equation}
+2\delta+\gamma\le m-1.\label{eq:reducible}
+\end{equation}
+Only vertices satisfying this condition will be reduced. In the integer-weight case it is equivalent to $2\delta+\gamma<m$.
+
+\subsection{Normalization to one clique}
+Given any target where $W$ meets more than one target part, partition $W=X\sqcup Y$ with both nonempty, where $Y$ is its intersection with one target part. All pairs between $X$ and $Y$ originally of color $c$ have to be deleted. There are at least $|X||Y|-\delta\ge m-1-\delta$ such pairs, since each mismatched input pair has weight at least one and is counted in $\delta$. Consequently the edits touching $W$ cost at least $m-1-\delta\ge\delta+\gamma$. Instead use the isolated $c$-clique $W$ and restrict all previous target parts to the outside of $W$; the new cost on pairs touching $W$ is exactly $\delta+\gamma$, and no other target label changes.
+
+If $W$ is wholly contained in one target part but its color is different from $c$, all $m-1$ edges from $v$ to the other vertices of $W$ have to be recolored, so the same replacement does not increase cost. Thus there always exists an optimum in which $W$ is wholly contained in a target part of color $c$.
+
+\subsection{At most one possible attachment}
+For every $x\notin W$ let
+\[
+D_x=\sum_{u\in W:\,\phi(ux)>0} w_{ux},\qquad
+A_x=\sum_{u\in W:\,\phi(ux)\ne c} w_{ux}.
+\]
+The former is the cost of separating $x$ from $W$, and the latter is the cost of joining it in color $c$. Each pair from $W$ to $x$ contributes to at least one sum, so $A_x+D_x\ge m$, while $\sum_{x\notin W}D_x=\gamma<m$.
+
+In an optimum with $W$ together in color $c$, if two or more outside vertices join it, the cross cost on those joined vertices alone is at least $2m-\gamma>\gamma$. Isolating $W$ and restricting the target outside it would strictly improve the solution. Hence at most one outside vertex joins. If the sole joined vertex $x$ has $A_x\ge D_x$, isolating $W$ cannot worsen the solution. Moreover at most one outside vertex can satisfy $A_x<D_x$: this inequality and $A_x+D_x\ge m$ force $D_x>m/2$, and the sum of all $D_x$ is less than $m$.
+
+We therefore have at most two normal choices: isolate $W$ as a $c$-clique; or, when a unique beneficial vertex $x$ with $A_x<D_x$ exists, join precisely $W\cup\{x\}$ as a $c$-clique. For the second choice $x$ cannot belong to any other part. The normalization retains the old target on pairs wholly outside $W$ when simply isolating $W$.
+\subsection{Exact replacement}
+If there is no beneficial vertex, remove $W$ and decrease the budget by $\delta+\gamma$. This is safe by the established normal form and the direct extension. Otherwise write
+\[
+r=D_x-A_x>0,\qquad h=\delta+\gamma-r\ge0.
+\]
+Here $r\le\gamma<m$. A normal target incurs cost $h$ on pairs touching $W$ if $x$ joins it, and cost $h+r$ if $W$ is isolated.
+
+For the integer-weighted variant, replace $W$ by one vertex $z$ with edge $zx$ of color $c$ and weight $r$, and with all other pairs incident to $z$ absent and of forbidden-change weight (infinity). Decrease the budget by $h$. Keep all original labels and weights outside $W$. In any finite-cost target, $z$ is alone or forms a two-vertex part with $x$. If the latter part has wrong color, separating the two vertices costs the same weight $r$ as recoloring their edge. Thus we may normalize it to a singleton $z$ or a $c$-colored pair $z,x$. These are exactly the two original normal choices. Every normal target extends or projects with cost difference $h$. Forbidden nonedges can be kept as an intermediate representation; they are clipped above the final budget when encoding the kernel.
+
+For the ordinary unweighted problem we must stay unweighted. Instead replace $W$ by an $r$-vertex clique $R$ whose edges have color $c$, join every vertex of $R$ to $x$ in color $c$, and give it no further external edges. Again decrease the budget by $h$. Each of the two original normal targets maps directly to a target on the resulting instance, paying zero or $r$ on pairs touching $R$. Conversely, Lemma~\ref{lem:unsplit} allows all of $R$ to stay together without altering the target outside $R$ or increasing cost. If its part excludes $x$ but includes another outside vertex, detaching $R$ only avoids additions. If it includes $x$ but has the wrong color, detaching $R$ in its original color costs $r$ on the $R$--$x$ pairs, just as recoloring did, and avoids other additions and internal recolorings. If its part includes $x$ in the right color but also includes another outside vertex, detaching $R$ deletes $r$ edges to $x$ but avoids at least $r$ additions to that other vertex. In all cases normalize without increase to either $R$ alone in color $c$, or $R\cup\{x\}$ alone in color $c$. Replacing $R$ by $W$ in a normal solution costs exactly the fixed offset $h$. Since $r<m$, this gadget strictly reduces the vertex count.
+
+Both variants therefore preserve optimum up to the stated decrement. Every budget-feasible reduced solution can be normalized and lifted. Rules may be applied repeatedly; reconstruct by reversing the sequence and normalizing the local replacement before expanding it. All comparisons are polynomial time and each reduction removes at least one vertex. In the weighted version, any intermediate eligible neighborhood has finite $\delta,\gamma$; a potentially infinite joining cost $A_x$ is never beneficial, and the resulting positive weight $r$ is finite.
+\subsection{The size bound}
+Apply the isolated-component rule and the closed-neighborhood rule exhaustively; let $k'$ be the remaining budget, rejecting if negative. Suppose there is a target of cost at most $k'$. Assign half the cost of every changed pair to each of its endpoints. Call a vertex untouched if no pair incident with it is changed. If a target clique $S$ contains an untouched vertex $v$, it is exactly $N[v]$, and all original positive edges incident with $v$ have its target color $c$. The singleton case has already been removed. Hence the neighborhood rule for $v$ was considered and failed. By integrality we have $2\delta+\gamma\ge |S|$. All changed pairs within $S$ have total cost $\delta$; all changed pairs crossing $S$ have total cost $\gamma$. Their charge to vertices of $S$ is therefore
+\[
+\delta+\gamma/2\ge |S|/2.
+\]
+Different such target cliques are disjoint. Every remaining vertex is touched and contributes at least $1/2$ to the cost. Summing charges gives $k'\ge |V'|/2$. Reject if $|V'|>2k'$. This proves the asserted vertex count of the reduced instance.
+
+\section{A four-$k$ induced-subgraph reduction}
+The alternative rules in this section never introduce any vertex or modify surviving labels or weights. They also work for noninteger weights at least one. A nontrivial true colored twin class $C$ with common internal color $c$ is called pure here if every positive label incident with its vertices is $c$. Let $W=C\cup N(C)$. After removal of already good components, $W\setminus C$ is nonempty and the canonical cost $B=\delta_c(W)+\gamma(W)$ of isolating $W$ as a $c$-clique is strictly positive. All pairs incident with $C$ would remain unchanged. If $|C|\ge B$, fix the isolated $c$-clique $W$, remove it, and decrease the budget by $B$.
+
+\begin{lemma}\label{lem:pure}
+This rule preserves optimum up to its decrement for arbitrary pair weights at least one, even when weights within and outside the twin class are all different.
+\end{lemma}
+\begin{proof}
+Take any target and fix $x\in W\setminus C$. Write $s=|C|$ and $a$ for the number of vertices of $C$ in the target part containing $x$. If that part has a color different from $c$, all $s$ pairs between $C$ and $x$ are modified, including deletions for those outside the part. If the color is $c$ and $a<s$, then $s-a$ pairs between $x$ and the excluded vertices must be deleted, and $a(s-a)$ additional distinct pairs between included and excluded class vertices must also be deleted. Their number is
+\[
+(s-a)(a+1)=s+a(s-a-1)\ge s.
+\]
+If instead $a=s$ and the part color is $c$, every member of $C$ belongs to that part. If the part differs from $W$, any vertex in its symmetric difference with $W$ accounts for all $s$ changed pairs to $C$ (deletions or additions). If the part equals $W$, the canonical target is already present.
+
+Thus either the canonical isolated $c$-clique occurs, or edits touching $W$ cost at least $s\ge B$. Replacing by the canonical target and restricting previous parts to the outside of $W$ cannot increase cost. The converse extension costs exactly $B$ on those pairs.
+\end{proof}
+
+Exhaust the rule, recomputing maximal true colored twin classes each time as well as removing good components. Consider any target of cost at most $k'$. At most $2\lfloor k'\rfloor$ vertices are touched, since at least one is paid per changed pair. All untouched vertices of a target clique $S$ must be true colored twins: they retain identical label patterns to every other vertex (the clique color within, zero outside). A singleton target with an untouched vertex would already be isolated in the input and removed. Let $C$ be the maximal true colored twin class of one untouched vertex in $S$. If nontrivial, it is pure in color $c$, contained in $S$, and its canonical $C\cup N(C)$ is exactly $S$. The rule was exhausted, so $|C|<B(S,c)$, the canonical cost on pairs touching $S$. If $C$ is a singleton there is one untouched vertex in this target clique, and $B(S,c)\ge1$ because otherwise the clique was already an isolated good component. In either case the number of untouched vertices of $S$ is at most $B(S,c)$.
+
+Sum over all distinct target cliques with untouched vertices. An edited internal pair contributes once, an edited crossing pair at most twice. Thus the number of untouched vertices is at most $2k'$. Adding the touched bound yields $|V'|\le4k'$; in particular $|V'|\le\lfloor4k'\rfloor$. For an integer budget this is $4k'$. If more vertices remain reject. The reduction preserves induced-subgraph structure, as in Lemma~\ref{lem:pure}, and every iteration deletes vertices.
+
+For explicit pair-label cost vectors with unique zero at the original label and all other entries at least one, the identical direct charge proof works: define the canonical cost as the sum of exact prescribed final-label costs on pairs touching $W$, and count changed pairs for the lower bound. The size proof uses only this canonical cost and the one-unit minimum. The palette-dependent encoding of such vectors is not claimed to be bounded polynomially in $k$ alone.
+\section{Encoding and scope}
+In integer pair-weighted instances clip every residual pair weight above the remaining budget $k'$ to $k'+1$, including forbidden weights. This preserves exactly the budget-feasible changed-pair sets. For weighted Hamming cost and its unweighted case, any target part colored by a color absent from the remaining input may be recolored to a present color (or one allowed color if there is none) without increasing cost. Indeed every absent input pair still needs an insertion, and every present input pair still needs a change or now agrees. Thus renumber occurring colors, retaining at most $\binom{|V'|}{2}$ (or one). An inverse map permits reconstruction via the recorded removed cliques and replacements. The label matrix, weights and budget have encoding size $O(k^2\log(k+2))$ in both integer kernel bounds. Directly decide $k=0,1$ by testing the original instance and, for $k=1$, individual changed pairs and the reduced palette; the fixed no-instance on three vertices is a monochrome $P_3$ with budget zero. Thus if fixed verdict instances are counted as actual outputs the bound is $\max(2k,3)$, rather than falsely claiming that an unweighted no-instance can have two vertices.
+
+For binary rational Hamming weights at least one, the induced reduction operates with exact rational arithmetic, and leaves $O(k^2)$ pair weights. Apply the Frank--Tardos number compression~\cite{ft,weighted} to their vector together with the remaining rational budget. For each candidate target the difference between cost and budget is its dot product with the changed-pair indicators and a final coefficient $-1$, whose $\ell_1$ norm is at most the number of pairs plus one. Polynomial-bit integer coefficients preserving these signs give a polynomial-bit compression into the integer weighted Hamming decision problem; positive weights remain positive by the same sign guarantee on coordinate vectors. The compressed integer budget need not remain numerically polynomial in the original rational budget, so we state a bit compression with the retained vertex bound, not an integer-parameter-preserving induced kernel from this step.
+
+The main $2k$ result uses integral weights to ensure positive replacement weight $r$ is at least one and to obtain the exact endpoint-charge bound. The rational and arbitrary unique-zero cost-vector extensions belong to the $4k$ induced reduction only. No claim is made for arbitrary nonnormalized weights or the general merged weighted CCC formulation.
+\begin{thebibliography}{9}
+\bibitem{of} K. Oowa and T. Fukunaga. Weighted Chromatic Correlation Clustering and a Parameterized Algorithm. IPEC 2026, 17:1--17:15. \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.17}{doi:10.4230/LIPIcs.IPEC.2026.17}.
+\bibitem{cc} Y. Cao and J. Chen. Cluster Editing: Kernelization Based on Edge Cuts. Algorithmica 64 (2012), 152--169. \href{https://doi.org/10.1007/s00453-011-9595-1}{doi:10.1007/s00453-011-9595-1}; \href{https://arxiv.org/abs/1008.4250v3}{arXiv:1008.4250v3}, Section 3 and Step 3(U).
+\bibitem{cm} J. Chen and J. Meng. A $2k$ kernel for the cluster editing problem. J. Comput. Syst. Sci. 78 (2012), 211--220.
+\bibitem{ft} A. Frank and E. Tardos. An application of simultaneous diophantine approximation in combinatorial optimization. Combinatorica 7 (1987), 49--65. \href{https://doi.org/10.1007/BF02579200}{doi:10.1007/BF02579200}.
+\bibitem{weighted} M. Etscheid, S. Kratsch, M. Mnich, and H. R\"oglin. Polynomial kernels for weighted problems. J. Comput. Syst. Sci. 84 (2017), 1--10. \href{https://arxiv.org/abs/1507.03439}{arXiv:1507.03439}.
+\end{thebibliography}
+\end{document}
