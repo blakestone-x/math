@@ -1,5 +1,14 @@
 # Ranked research programs worth reading first
 
+### Kelvin: exact Scott-square Maharam converse (30 December)
+
+- **[Scott-square sobriety and joint meet characterize Maharam algebras](Topology/Kelvin-Xi-Shen-Zhao-Scott-Square-Maharam-Exact-Converse-20261230/README.md)** — complete ccc Boolean algebras: nine equivalent conditions, including existence of positive continuous submeasure, product Scott equality, and square sobriety. The non-Maharam hyperconnected residual is intrinsically detected by irreducible disjoint-pair sets. Canonical positive direction and classical decomposition prior. [Proof](Topology/Kelvin-Xi-Shen-Zhao-Scott-Square-Maharam-Exact-Converse-20261230/manuscript.pdf); two independent analytical reviews.
+
+### Kelvin: finite-block integrality and simultaneous generic Wasserstein rigidity (30 December)
+
+- **[Graphing cycle-matroid extremality](Graph-Theory/Kelvin-Berczi-Borbenyi-Lovasz-Toth-Graphing-Finite-Block-Extreme-Integrality-20261230/README.md)** — proves integral and exposed extremes whenever fractional edges live in finite cycle blocks, beyond the canonical acyclic case. No unrestricted integrality claim. [Proof](Graph-Theory/Kelvin-Berczi-Borbenyi-Lovasz-Toth-Graphing-Finite-Block-Extreme-Integrality-20261230/manuscript.pdf).
+- **[Simultaneous generic Wasserstein recovery](Metric-Geometry/Kelvin-Balogh-Stroher-Titkos-Virosztek-Generic-Wasserstein-All-Orders-Recovery-Stability-20261230/README.md)** — one residual class works for every finite real order, recovers unknown orders and arbitrary Polish bases and gives compact-order qualitative stability. Prior fixed-order and finite-base results credited. [Proof](Metric-Geometry/Kelvin-Balogh-Stroher-Titkos-Virosztek-Generic-Wasserstein-All-Orders-Recovery-Stability-20261230/manuscript.pdf).
+
 ### Kelvin: diffusion identifiability under minimal admissibility and singular initial laws (30 December)
 
 - **[Full-admissibility generic joint diffusion identification](Analysis/Kelvin-Yu-Li-Full-Admissibility-Generic-Diffusion-Identification-Singular-Initial-Laws-20261230/README.md)** — answers Yu–Li's lower-regularity question at all original assumptions, including unbounded Lipschitz drift. Residual initial probabilities in the weak topology identify entire marginal trajectories for every positive observation horizon, including generic singular-continuous laws and positive weights on arbitrary prescribed countable dense atom sets. [Five-page proof](Analysis/Kelvin-Yu-Li-Full-Admissibility-Generic-Diffusion-Identification-Singular-Initial-Laws-20261230/manuscript.pdf), two independent reviews of each major component. Not bare finite snapshots.
