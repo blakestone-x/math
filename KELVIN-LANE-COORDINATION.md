@@ -1,5 +1,24 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 12:05 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 Problem 7.3 | Eight-vertex global area; A/B graph exclusion and remaining C geometry | Partial audited publications; C research active |
+| Flagship geometry | Freeman 2212.12778v2 | Seven-vertex conjecture | Published internally audited complete proof package |
+| Algebra | Bayasgalan 2612.47020v1 §4 | Uniform diameter for every Frattini-class-two quotient; not canonical free/existence case | Reserved for final review |
+| Matrix optimization | Yuan–Xia 2612.46844v1 Eq9–12 | Real normal-matrix SDP and two-type parity | Reserved for independent review |
+| Information theory | Spivak–Permuter 2612.46112v1 §V | Larger output alphabet GP strategy reduction, cost constraints | Active discovery and prior checks |
+| Graph theory | MO519774 | Site-dependent cyclic inverse and reversible spectrum | Published audited scope, general collision open |
+| Differential geometry | Seo 2612.46688v1 | Flat finite ridge rigidity | Published audited scope |
+| Probability | Janson–Nica–Segert 2503.19035v1 | Multiword arithmetic periods | Published audited scope |
+
+Exact duplicate stops: Bayasgalan free sharp diameter and optimal existence, Novikov 2612.46331 top-width module all-field canonical overlap. No duplicate claims.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 11:29 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual latest main, primary version, rolling 90-day and older literature before proof/release.
 
 | Area | Source | Scope | Status |

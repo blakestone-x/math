@@ -1,0 +1,17 @@
+const result=(function(){const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;const R=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(!d)throw Error("zero denominator");if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]};const Z=R(0),O=R(1);const add=(a,b)=>R(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),sub=(a,b)=>R(a[0]*b[1]-b[0]*a[1],a[1]*b[1]),mul=(a,b)=>R(a[0]*b[0],a[1]*b[1]),div=(a,b)=>R(a[0]*b[1],a[1]*b[0]),cmp=(a,b)=>a[0]*b[1]<b[0]*a[1]?-1:a[0]*b[1]>b[0]*a[1]?1:0;
+function solve(A){const n=A.length;for(let k=0;k<n;k++){let p=k;while(p<n&&!A[p][k][0])p++;if(p===n)throw Error("singular");[A[k],A[p]]=[A[p],A[k]];const q=A[k][k];for(let j=k;j<=n;j++)A[k][j]=div(A[k][j],q);for(let i=0;i<n;i++)if(i!==k&&A[i][k][0]){let q=A[i][k];for(let j=k;j<=n;j++)A[i][j]=sub(A[i][j],mul(q,A[k][j]))}}return A.map(x=>x[n])}
+let systems=0;
+function finish(K){let n=K.length,P=Array.from({length:n},()=>Array(n).fill(Z));for(let y=0;y<n;y++){let full=((1<<n)-1)^(1<<y),d=new Map();d.set(full,Array(n).fill(O));for(let mask=full-1;mask>0;mask--){if(mask&(1<<y))continue;let xs=Array.from({length:n},(_,i)=>i).filter(i=>mask&(1<<i)),m=xs.length;if(!m)continue;let A=xs.map((x,i)=>{let row=xs.map((z,j)=>sub(i===j?O:Z,K[x][z]));let rhs=Z;for(let z=0;z<n;z++)if(z!==y&&!(mask&(1<<z))&&K[x][z][0])rhs=add(rhs,mul(K[x][z],d.get(mask|(1<<z))[z]));return [...row,rhs]});let sol=solve(A),vals=Array(n).fill(Z);xs.forEach((x,i)=>vals[x]=sol[i]);d.set(mask,vals);systems++;}for(let x=0;x<n;x++)if(x!==y)P[x][y]=d.get(1<<x)[x];}return P}
+function transition(p){let n=p.length,K=Array.from({length:n},()=>Array(n).fill(Z));for(let i=0;i<n;i++){K[i][(i+1)%n]=p[i];K[i][(i+n-1)%n]=sub(O,p[i])}return K}
+function recover(P){let n=P.length,y=-1,order;for(let j=0;j<n;j++){let xs=Array.from({length:n},(_,i)=>i).filter(i=>i!==j).sort((a,b)=>cmp(P[a][j],P[b][j]));if(cmp(P[xs[0]][j],P[xs.at(-1)][j])){y=j;order=[j,...xs];break}}if(y<0)return null;
+let f=order.map(x=>P[x][y]),A=f[1],B=f[n-1],p=Array(n).fill(Z);
+for(let i=2;i<=n-2;i++)p[i]=div(sub(f[i],f[i-1]),sub(f[i+1],f[i-1]));
+let H=add(A,mul(sub(O,A),div(sub(f[2],A),sub(B,A))));p[1]=div(A,H);
+let Hp=add(B,mul(sub(O,B),div(sub(B,f[n-2]),sub(B,A))));p[n-1]=sub(O,div(B,Hp));
+let A0=P[y][order[1]],prod=O,total=O;for(let i=n-1;i>=3;i--){prod=mul(prod,div(p[i],sub(O,p[i])));total=add(total,prod)}
+let Hnext=add(A0,div(sub(O,A0),total));p[0]=sub(O,div(A0,Hnext));
+let K=Array.from({length:n},()=>Array(n).fill(Z));for(let i=0;i<n;i++){K[order[i]][order[(i+1)%n]]=p[i];K[order[i]][order[(i+n-1)%n]]=sub(O,p[i])}return K}
+let fixtures=0,checks=0,uniform=0,symchecks=0;
+for(let n=3;n<=8;n++){let ps=[Array(n).fill(R(1,2)),Array(n).fill(R(1,3)),Array.from({length:n},(_,i)=>R(i%3+1,5)),Array.from({length:n},(_,i)=>R(i+1,i+3))];for(let p of ps){let K=transition(p),F=finish(K),G=recover(F);if(!G){uniform++;for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(cmp(F[i][j],i===j?Z:R(1,n-1)))throw Error("uniform");}else for(let i=0;i<n;i++)for(let j=0;j<n;j++){checks++;if(cmp(K[i][j],G[i][j]))throw Error("recovery n="+n+" "+i+" "+j)}fixtures++;}
+let c=Array.from({length:n},(_,i)=>R(i+1)),d=c.map((x,i)=>add(x,c[(i+n-1)%n])),p=c.map((x,i)=>div(x,d[i])),K=transition(p),P=finish(K),G=recover(P);for(let i=0;i<n;i++)for(let j=0;j<n;j++){checks++;if(cmp(K[i][j],G[i][j]))throw Error("rev recovery");let lp=(i,j)=>mul(d[i],sub(P[i][j],K[i].reduce((v,k,z)=>add(v,mul(k,P[z][j])),Z)));if(cmp(lp(i,j),lp(j,i)))throw Error("rev symmetry");symchecks++;}fixtures++}
+return {fixtures,uniform,transitionChecks:checks,symmetryChecks:symchecks,systems};})(); console.log(result);

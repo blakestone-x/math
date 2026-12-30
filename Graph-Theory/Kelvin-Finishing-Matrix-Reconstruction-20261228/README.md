@@ -14,3 +14,5 @@ A separate coupling rules out preserving the finishing matrix by adding only new
 - [Standalone exact-rational regression verifier](verify.js) and [actual output](verification.txt)
 
 The last-new-vertex uniformity theorem of Lovász and Winkler and standard stochastic complementation/Kron reduction are credited. No claim of formal verification, exhaustive priority or external peer review.
+
+[Weighted-cycle inverse and reversible spectral signature](Weighted-Cycle-Inverse-and-Reversible-Spectrum/README.md): complete reconstruction within positive bidirected cycles and exact reversible eigenvalue inertia.

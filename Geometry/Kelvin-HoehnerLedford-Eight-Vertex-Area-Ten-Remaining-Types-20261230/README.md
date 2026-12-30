@@ -19,3 +19,5 @@ All certificate comparisons use exact integer or rational arithmetic. Floating-p
 [Independent deletion checker](independent-deletion.py) · [Exact replay log](replay.log).
 
 **Further result:** [Exact global optimum within the two-parameter D2d symmetric family](D2d-Symmetric-Optimizer/README.md). The unrestricted problem remains open.
+
+[Strict triangulation A exclusion](Triangulation-A-Exclusion/README.md): excludes A and three nonsimplicial skeletons. At most six graph types remain in this certified reduction.

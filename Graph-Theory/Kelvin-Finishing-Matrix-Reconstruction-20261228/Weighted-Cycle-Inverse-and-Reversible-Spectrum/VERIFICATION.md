@@ -1,0 +1,9 @@
+# Verification
+
+Two independent analytic reviews passed both complete weighted-cycle inverse and reversible spectral signature, including n=3, uniform classification, nonreversible cycle rows, detailed-balance reversal and quotient spectral ranks. Direct source checks confirm that the homogeneous biased-cycle forward law (Idnani–Salem), unweighted uniform collision (Lovász–Winkler), first-step inequality (Buchanan–Horn–Rombach), co-leaf graph connectivity (preceding canonical proof), and LP=PᵀL (McKay comment attributing Astra) are prior. No unrestricted graph collision result.
+
+Author exact checker uses BigInt fraction visited-subset recursion solving actual finishing probabilities, 30 fixtures n=3..8, six uniform, 796 transition-entry comparisons, 199 reversible Laplacian symmetry comparisons, 8,610 exact linear systems. All passed. Run `node checker.js`.
+
+Independent cold checker derives direct rational path ruin increments (different from author actual visited-subset DP), all p-grid assignments {1/3,1/2,2/3}^n for n=3..7, 3,267 exact matrices, 21,278 recovered rows and orientation checks, five uniform cases. All passed. Run `python3 independent-checker.py` without third-party dependencies. Finite diagnostics corroborate the analytic proofs; no formal verification or external referee acceptance claimed.
+
+A second independent exact replay used inclusion-exclusion with Dirichlet linear systems: 16 shuffled weighted cycle fixtures n=3..6, four uniform, 258 inverse transition-entry checks; another 16 reversible graph fixtures including paths, stars, complete and chorded graphs gave 136 exact off-diagonal symmetry/sign/support comparisons; 2,384 rational linear systems. All passed. Run `python3 independent-inclusion-exclusion-checker.py`.
