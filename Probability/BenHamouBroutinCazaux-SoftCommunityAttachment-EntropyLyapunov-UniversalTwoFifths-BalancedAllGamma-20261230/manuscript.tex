@@ -1,0 +1,205 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{An entropy Lyapunov function for soft-choice\\community preferential attachment}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The soft-choice community preferential-attachment model of Ben-Hamou--Broutin--Cazaux has a conjectured deterministic type-degree limit throughout the sublinear range. We prove convergence almost surely in total variation for every attachment exponent $0\leq\gamma\leq2/5$, with arbitrary finite type set, positive birth probabilities and arbitrary nonnegative affinities. In particular no lower bound on the smallest birth probability enters this exponent interval. We also prove convergence for all $0\leq\gamma<1$ under balanced affinities, including the source's two-community symmetric case, without assuming symmetric initial conditions. The method is a weighted relative entropy in degree-tail coordinates. Its nonlinear clock term has the sign of a gradient difference of a concave log-affinity potential. Compactness and a backward-limit argument handle the logarithmic singularity of the entropy.
+\end{abstract}
+
+\section{Setup and results}
+Let there be $d<\infty$ types, with birth probabilities $p_i>0$, $\sum_i p_i=1$. Fix an affinity matrix $Q=(q_{bi})$ with nonnegative entries and each row nonzero; normalize row sums to one without loss. At each addition draw a new type $b$ with probability $p_b$, and connect the new vertex to an existing type-$i$ vertex of degree $k$ with probability proportional to $q_{bi}w(k)$, where $w(k)=k^\gamma$. The starting graph is finite connected and every accessible target type (nonzero column of $Q$) has at least one positive-degree vertex. A zero target column is permitted.
+
+This is the source's soft-choice Model 2 \cite[Definition 1]{bhbc}, generalized to finite types and arbitrary affinities. The source establishes convergence in a restricted exponent range and conjectures it for all $0\leq\gamma\leq1$ \cite[Theorem 1, Remark 2]{bhbc}. The endpoints in its setting have previous proofs. Its symmetric example admits a sufficient bound $\gamma_0=1/7$. The following theorem enlarges the interval uniformly and covers all sublinear exponents in a balanced regime.
+
+For $a>0$ let $D_a$ be the degree of a pure birth chain, started at one with rates $aw(k)$, observed at an independent $\operatorname{Exp}(1)$ time. For each accessible $i$ define $M_i(a)=p_i\E w(D_a)$ and let $A_i:[p_i,\infty)\to[0,\infty)$ be its inverse, with $A_i(p_i)=0$. We will prove this inverse exists for $0<\gamma<1$. On the domain $M_i\geq p_i$, with inaccessible coordinates fixed at $p_i$, define
+\begin{equation}
+ F(M)=\sum_b p_b\log\left(\sum_jq_{bj}M_j\right),\qquad
+ a_i(M)=\partial_i F(M)=\sum_b\frac{p_bq_{bi}}{\sum_jq_{bj}M_j}.
+ \label{eq:F}
+\end{equation}
+Write $M^*$ for the unique maximizer of
+\begin{equation}
+ F(M)-\sum_{i\text{ accessible}}\int_{p_i}^{M_i}A_i(s)\,ds ,
+ \label{eq:opt}
+\end{equation}
+and $a_i^*=a_i(M^*)$. Let $\Delta_k=w(k+1)-w(k)$ and
+\begin{equation}
+ u^*_{i,0}=p_i,\qquad
+ u^*_{i,k}=p_i\prod_{j=1}^k
+       \frac{a_i^*w(j)}{1+a_i^*w(j)},\quad k\geq1.
+ \label{eq:tails}
+\end{equation}
+The tail is zero for $k\geq1$ if the type has zero target column.
+
+\begin{theorem}\label{thm:main}
+For $0<\gamma<1$ the maximizer in \eqref{eq:opt} exists uniquely, is interior in every accessible coordinate, and \eqref{eq:tails} gives the unique stationary tail profile. If for every accessible $i$ the sequence
+\begin{equation}
+ c_{i,k}=\Delta_k w(k)u^*_{i,k-1},\quad k\geq1,
+ \label{eq:c}
+\end{equation}
+is strictly decreasing, the normalized empirical type-degree distribution converges almost surely in total variation to
+\[
+ \mu^*(i,k)=u^*_{i,k-1}-u^*_{i,k}.
+\]
+The sufficient condition holds for all $0<\gamma\leq2/5$ without further restrictions on $p,Q$. It holds for all $0<\gamma<1$ whenever $1/a_i^*\geq 2^\gamma-1$ at each accessible type. In particular, it holds at every sublinear exponent for uniform $p$ and doubly stochastic $Q$. More generally the same balanced conclusion holds if
+\[
+ \sum_b\frac{p_bq_{bi}}{\sum_jq_{bj}p_j}=1\quad\text{for each }i.
+\]
+For $\gamma=0$ convergence holds for arbitrary $p,Q$, with constant limiting rates $a_i(p)$ and tails \eqref{eq:tails} using these rates.
+\end{theorem}
+
+In particular the two-community symmetric case with equal birth probabilities and equal cross-community probabilities is covered up to $\gamma=1$ (excluded here, as it is an earlier result in the source). There is no unrestricted claim for larger $\gamma$ in unbalanced models.
+
+\section{Tail dynamics and stationary solution}
+Let $u_{i,k}(n)$ be the fraction of vertices of type $i$ and degree at least $k+1$ after $n$ additions, with $u_{i,0}$ the type fraction. The total weight in type $i$, divided by the population size, is
+\begin{equation}
+ M_i(n)=u_{i,0}(n)+\sum_{k\geq1}\Delta_k u_{i,k}(n).
+ \label{eq:weight}
+\end{equation}
+Since one edge is added per vertex, the mean degree stays bounded: $\sum_{i,k\geq1}u_{i,k}(n)$ is bounded uniformly in $n$. The same is true of any product-coordinate limit. The birth fractions converge almost surely to $p$. Notice that $F$ is concave and $\sum_i a_i(M)M_i=1$.
+
+The limiting logarithmic-time dynamics are
+\begin{equation}
+ \dot u_{i,k}=a_i(M)w(k)(u_{i,k-1}-u_{i,k})-u_{i,k},
+ \quad k\geq1,\qquad u_{i,0}=p_i.
+ \label{eq:ode}
+\end{equation}
+We justify this limit directly in Section \ref{sec:discrete}, without assuming the existence of a nonlinear Markov generator in a larger state space. For inaccessible $i$, $a_i=0$, and every bounded complete trajectory of \eqref{eq:ode} has zero tail.
+
+For accessible $i$ and fixed $a>0$, the stationary recursion of \eqref{eq:ode} is the product \eqref{eq:tails} with $a_i^*$ replaced by $a$. Indeed, it is $p_i$ times the pure-birth degree tail at an exponential age, as follows from the Laplace transforms of successive exponential holding times. The function $M_i(a)$ is continuous strictly increasing from $p_i$ to infinity, since the strictly increasing unbounded weight is observed at a larger time with larger $a$. To justify continuity and finiteness on any bounded range of $a$, use $w(k)=o(k)$: for any small $\varepsilon>0$ the birth rates are bounded by $\varepsilon(k+C_\varepsilon)$, uniformly on that range. Polynomial moments at deterministic age then have arbitrarily small exponential growth by domination by a linear birth process. The exponential age gives finite moments and dominated convergence; the pure birth trajectory is continuous in distribution at deterministic ages. Divergence as $a\to\infty$ follows by monotone convergence with an infinite, nonexplosive degree trajectory. Thus $A_i$ is continuous strictly increasing and diverges at infinity.
+
+The expression \eqref{eq:opt} is strictly concave and coercive: the integrals of the increasing inverses grow superlinearly, while $F$ grows at most logarithmically in the sum of the weights. It attains a unique maximum; each accessible coordinate is interior because the derivative of $F$ there is strictly positive and $A_i(p_i)=0$. The first-order equations are $a_i(M^*)=A_i(M_i^*)$, giving \eqref{eq:tails}. Every stationary profile must obey this same recursion and these first-order equations, so uniqueness follows. The weights are consistent with \eqref{eq:weight}. By the pure-birth compensator up to an exponential age,
+\[
+ \sum_{i,k\geq1}u^*_{i,k}
+ =\sum_i a_i^*p_i\E w(D_{a_i^*})=\sum_i a_i^*M_i^*=1 ,
+\]
+with zero-column terms omitted.
+
+\section{Entropy dissipation}
+Consider a bounded complete trajectory $u(t)$, $-\infty<t<\infty$, obeying \eqref{eq:ode} and the tail constraints $0\leq u_{i,k}\leq u_{i,k-1}$, $u_{i,0}=p_i$, $\sum u_{i,k}\leq C$ (sum over $k\geq1$). The weights lie in a fixed compact positive region. Each accessible $a_i(M)$ therefore has a strictly positive lower bound $a_{\min}$ and a finite upper bound. All the accessible tails are positive along this trajectory, with a uniform lower estimate
+\begin{equation}
+ -\log u_{i,k}(t)\leq C_1 k\log(k+1)+C_1 .
+ \label{eq:lower}
+\end{equation}
+Indeed, from time $t-1$ compare the differential inequalities
+\[
+ \dot u_{i,k}\geq a_{\min}w(k)(u_{i,k-1}-u_{i,k})-u_{i,k}
+\]
+to the constant-clock process started with zero excess tails. Variation of constants and induction on $k$ give at time $t$ at least
+\[
+ p_i\int_0^1 e^{-s}\PP(D(s;a_{\min})\geq k+1)\,ds.
+\]
+Here $D(s;a_{\min})$ is the same pure birth process at deterministic age $s$. On $s\in[1/2,1]$, forcing each of its first $k$ holding times to be at most $1/(2k)$ has probability at least $(1-e^{-a_{\min}/(2k)})^k\geq(C_2/k)^k$, because $w(j)\geq1$. This proves \eqref{eq:lower}. It applies also to the stationary trajectory.
+
+Put $z_{i,k}=u_{i,k}/u^*_{i,k}$ on accessible types, $z_{i,0}=1$, and
+\[
+ \Psi(z)=z-1-\log z,\quad z>0,\qquad
+ V(u)=\sum_{i\text{ accessible}}a_i^*
+       \sum_{k\geq1}\Delta_k u^*_{i,k}\Psi(z_{i,k}).
+\]
+This entropy is nonnegative, and vanishes only at stationarity (inaccessible tails on a bounded complete orbit are zero). It is finite with uniform truncation control on the class of complete trajectories: for the linear part of $\Psi$, the tail sum is bounded by $C\sup_{k>K}\Delta_k\to0$ as $\gamma<1$; for the constant term use summability of $u^*$; and the absolute logarithmic terms are bounded by
+\[
+ C\sum_{k>K}\Delta_k u^*_{i,k}(1+k\log(k+1))\longrightarrow0,
+\]
+by \eqref{eq:lower} and the stretched-exponential stationary product tail. Thus $V$ is also continuous under coordinatewise convergence in this class, uniformly approximated by its finite truncations.
+
+The stationary recursion gives an exact ratio equation, suppressing the type index:
+\[
+ \dot z_k=a(w(k)+1/a^*)(z_{k-1}-z_k)+(a/a^*-1)z_k .
+\]
+Convexity gives $\Psi'(z_k)(z_{k-1}-z_k)\leq
+\Psi(z_{k-1})-\Psi(z_k)$, while $z\Psi'(z)=z-1$.
+For the truncation $V_K$ to $k\leq K$ this yields
+\begin{align*}
+ \dot V_K
+ &\leq\sum_i a_i a_i^*\sum_{k=1}^K
+        c_{i,k}(\Psi(z_{i,k-1})-\Psi(z_{i,k}))\\
+ &\quad+\sum_i(a_i-a_i^*)\sum_{k=1}^K
+         \Delta_k(u_{i,k}-u^*_{i,k}).
+\end{align*}
+This is the key cancellation: the perturbation term in the limit is the weight difference paired with the gradient difference. Explicitly,
+\[
+ \sum_i(a_i-a_i^*)(M_i-M_i^*)
+ =-\sum_b p_b\frac{(q_b\cdot(M-M^*))^2}{(q_b\cdot M)(q_b\cdot M^*)}\leq0
+\]
+because $a=\nabla F$ and $F$ is concave. The first term telescopes as
+\[
+ -\sum_i a_i a_i^*
+ \left(\sum_{k=1}^{K-1}(c_{i,k}-c_{i,k+1})\Psi(z_{i,k})
+      +c_{i,K}\Psi(z_{i,K})\right).
+\]
+When the $c_{i,k}$ are strictly decreasing, all summands are nonpositive. Integrate over any $[s,t]$, keep an arbitrary finite collection $L$ of the dissipation terms and let $K\to\infty$, using the uniform truncation controls in $V$ and \eqref{eq:weight}. This proves
+\begin{equation}
+ V(u(t))-V(u(s))\leq
+ -\int_s^t\sum_{(i,k)\in L}a_i(v)a_i^*
+       (c_{i,k}-c_{i,k+1})\Psi(z_{i,k}(v))\,dv .
+ \label{eq:diss}
+\end{equation}
+No differentiation of an infinite series is needed. In particular $V$ decreases, and constancy on an interval forces every coordinate to agree with stationarity there.
+
+\section{Uniform and balanced exponent ranges}
+There are two ways to check strict decrease of \eqref{eq:c}. First,
+\[
+ \frac{c_{i,k+1}}{c_{i,k}}=
+ \frac{w(k+1)\Delta_{k+1}}{w(k)\Delta_k}\,
+ \frac{u^*_{i,k}}{u^*_{i,k-1}} .
+\]
+The last factor is strictly below one. For $w(x)=x^\gamma$, put
+\[
+ f(x)=x^\gamma((x+1)^\gamma-x^\gamma)
+     =\gamma\int_0^1 x^\gamma(x+s)^{\gamma-1}\,ds .
+\]
+The sign of $f'(x)$ is the sign of the integral
+\[
+ \int_0^1(x+s)^{\gamma-2}((2\gamma-1)x+\gamma s)\,ds .
+\]
+The weight is decreasing in $s$, so its weighted mean of $s$ is at most $1/2$ (pair $s$ with $1-s$). For $x\geq1$ and $\gamma\leq2/5$ the weighted mean of the bracket is at most $(2\gamma-1)x+\gamma/2\leq0$. Hence $w(k)\Delta_k$ is nonincreasing, giving strict $c$ decrease for all accessible types independently of birth probabilities or affinities.
+
+Second, the stationary product gives
+\[
+ \frac{c_{i,k+1}}{c_{i,k}}=
+ \frac{\Delta_{k+1}}{\Delta_k}\,
+ \frac{w(k+1)}{w(k)+1/a_i^*}.
+\]
+As $\Delta_k\leq\Delta_1=2^\gamma-1$ and $\Delta_{k+1}<\Delta_k$, strict decrease follows whenever $1/a_i^*\geq\Delta_1$.
+
+For balanced affinities satisfying the theorem's displayed condition, let $\lambda_\gamma$ solve the usual one-community product-tail normalization
+\[
+ \sum_{k\geq1}\prod_{j=1}^k\frac{w(j)}{\lambda_\gamma+w(j)}=1.
+\]
+The Malthusian or pure-birth moment identity from Section 2 gives $\lambda_\gamma=\E w(D_{1/\lambda_\gamma})\geq1$.
+Thus $M_i^*=p_i\lambda_\gamma$, $a_i^*=1/\lambda_\gamma$ satisfy the fixed-point equations: inserting these weights into \eqref{eq:F} gives $a_i=1/\lambda_\gamma$ by the balance condition. Uniqueness confirms the asserted stationary profile, and $1/a_i^*\geq1>2^\gamma-1$. Uniform birth probabilities and doubly stochastic affinities satisfy the balance condition. The argument does not impose symmetry on the trajectories or initial graph.
+
+\section{Discrete convergence}\label{sec:discrete}
+For each $k\geq1$, the unnormalized tail count in type $i$ increases by one precisely when a vertex of old degree $k$ in that type is targeted, with conditional probability
+\[
+ a_i(M(n))w(k)(u_{i,k-1}(n)-u_{i,k}(n)).
+\]
+The new vertex has degree one and does not affect this excess tail. Thus the normalized tail recursion is exactly \eqref{eq:ode}'s right-hand side times $1/(n+n_0+1)$, plus a centered martingale difference bounded in absolute value by one times that same step. For each coordinate the weighted martingale series converges almost surely by square summability. Take the countable intersection for all coordinates, with the birth-law strong law.
+
+In the clock $t_n=\sum_{\ell<n}1/(\ell+n_0+1)$ linearly interpolate all tails. Each coordinate is uniformly Lipschitz since its count increment is at most one. From any sequence of shifts tending to infinity, a diagonal Arzel\`a--Ascoli argument gives a subsequence converging locally uniformly in each coordinate on all of $\mathbb R$. The limit has $u_{i,0}=p_i$, monotone nonnegative tails in each type, and bounded $\sum_{i,k\geq1}u_{i,k}$ by Fatou. Weight convergence \eqref{eq:weight} is locally uniform because the tail past $K$ is bounded by $C\sup_{k>K}\Delta_k$; denominators in \eqref{eq:F} are bounded away from zero by the limiting type fractions and nonzero rows. Integral passage of the coordinate recursions now gives \eqref{eq:ode}: the martingale tail tends uniformly to zero on shifted compact intervals by convergence of the weighted series, and the mesh error vanishes by coordinate equicontinuity, uniform weight convergence and continuity of the drift.
+
+Every such limit curve is therefore a bounded complete trajectory with the positivity and continuity properties used above. On any such trajectory $V$ is bounded and nonincreasing, so its limit $\ell_-$ as $t\to-\infty$ exists. Shift this trajectory by times tending to minus infinity and apply the same compactness argument to the differential equations. The limit is another bounded complete trajectory with $V$ constant equal to $\ell_-$, by uniform truncation control. Strict dissipation \eqref{eq:diss} forces that trajectory to be stationary, hence $\ell_-=0$. Nonnegativity and monotonicity then force the original complete trajectory to be stationary as well.
+
+All subsequential shifted limits of the empirical tails are thus stationary. In particular every tail coordinate converges almost surely to its stationary value. Subtracting consecutive tails gives pointwise convergence of the type-degree masses. Their stationary total mass is one, so Scheff\'e's lemma gives total variation convergence.
+
+At $\gamma=0$, the weights equal $u_{i,0}(n)$ and converge to $p_i$. The identical compactness passage yields \eqref{eq:ode} with fixed $a_i(p)$ and $w(k)=1$. The complete bounded solution is uniquely given by the geometric recursion \eqref{eq:tails}, by solving $\dot u_{i,k}=a_i u_{i,k-1}-(1+a_i)u_{i,k}$ inductively starting at $u_{i,0}=p_i$. The same conclusion follows without using the entropy.
+
+\section*{Scope}
+This argument is distinct from the marginal branching construction for hard-choice attachment in \cite{hard}, which uses the state independence of the target type and is not directly available here. It does not use the source's one-community series inequality (22), which was already established by He \cite{he}. The entropy criterion is sufficient; it does not decide the remaining general unbalanced soft-choice problem above exponent $2/5$. No polynomially weighted convergence claim is made for the soft model.
+
+\begin{thebibliography}{9}
+\bibitem{bhbc} A. Ben-Hamou, N. Broutin, C. Cazaux. \emph{Sublinear multi-type preferential attachment}. arXiv:2611.06904v1, 2026. \url{https://arxiv.org/abs/2611.06904}.
+\bibitem{he} He. An endpoint comparison for a sublinear preferential attachment series. WRS-P011949-v1, December 21, 2026. \url{https://worldresearchstate.com/research/papers/WRS-P011949/v/1/}.
+\bibitem{hard} B. Stone. Hard-choice community preferential attachment: all sublinear kernels by marginal branching. Companion manuscript, December 30, 2026.
+\end{thebibliography}
+\end{document}
+
