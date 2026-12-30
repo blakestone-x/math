@@ -11,3 +11,5 @@ Read paper.tex for the full proof.
 [Proof PDF](paper.pdf) · [TeX](paper.tex) · [Verification](VERIFICATION.md). Two independent internal analytic reviews passed.
 
 [Four-element nonmedial companion](Four-Point-Nonmedial-Spectrum/README.md) demonstrates a fine spectrum outside the linear classification.
+
+[Exact cyclic-quotient minimum medial quasigroup size](Cyclic-Quotient-Exact-Minimum/README.md): finite arithmetic optimization with sharp local costs and dyadic exception, for all cyclic quotients only.
