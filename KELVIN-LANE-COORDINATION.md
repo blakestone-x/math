@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 12:05 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
+Updated 30 December 2026, 13:00 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
@@ -342,3 +342,14 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Lie groups | Dzhenzher 2612.46776v1 | Connected perfectness classification; optional noncompact skeleton extension separate | Core published; companion research reserved |
 | Complex dynamics | Trappmann 1008.1409v3 | Off-unit affine classification, unit-irrational small-divisors and nonreal nonlinear extensions | Core under assembly; companions under review |
 | Combinatorics | Damnjanović–Gupta–Maccarello 2612.45604v1 | Colored nested matching extrema in long circulant hosts | Reserved for independent review |
+
+## Current scope reservations, 13:00 UTC
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 | Eight-vertex C configuration central Gram coupling, local/exterior geometry | Active; global problem unresolved |
+| Symplectic geometry | Shi 2612.46715v1 | Obtuse-normal simplex symmetric capacity and computational complexity | Audited companion |
+| Functional analysis | Plato–Plato 2612.46946v1 | Fractional bounded filter and general scaled-filter criteria | Audited companion |
+| Random matrices | Han 2507.05417v3 | Band matrix singularity and rank-tail transfer | Reserved for independent verification |
+| Matrix completion | Hariri 2612.47139v1 | Imperfect-score rank-one Bernoulli rare-success problem | Reserved for independent verification |
+| Optimization | Omiya–Poirion–Takeda 2612.46709v1 | Haar block minimization and average projection map | Reserved for prior check and independent verification |

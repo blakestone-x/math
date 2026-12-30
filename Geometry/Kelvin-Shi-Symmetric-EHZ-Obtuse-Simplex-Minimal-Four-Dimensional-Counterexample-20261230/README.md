@@ -9,3 +9,7 @@ The exact ratio bound is for obtuse-normal simplex products, not arbitrary conve
 Files: `manuscript.tex`, `VERIFICATION.md`, `regular-checker.js`, `weighted-graph-checker.js`. Both checkers can be run using Node.js without dependencies.
 
 [Compiled proof](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md).
+
+## Further result
+
+[Computational complexity of the symmetric capacity](Computational-Complexity-Companion/README.md): independently audited same-source companion.

@@ -14,3 +14,7 @@ The work does not claim first all-angle regularization: Huang–Zheng's unbounde
 
 - [Compiled proof](manuscript.pdf) · [TeX](manuscript.tex)
 - [Verification and scope](VERIFICATION.md)
+
+## Further result
+
+[Exact universal criterion for general scaled filters](General-Scaled-Filter-Stability-Companion/README.md): independently audited same-source companion.

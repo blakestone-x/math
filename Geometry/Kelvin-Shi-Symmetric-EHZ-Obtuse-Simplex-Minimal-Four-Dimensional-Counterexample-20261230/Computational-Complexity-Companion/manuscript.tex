@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\NP}{\mathsf{NP}}
+\newcommand{\cut}{\operatorname{MaxCut}}
+\newcommand{\EHZ}{c_{\mathrm{EHZ}}}
+\newcommand{\SEHZ}{c_{\mathrm{EHZ},\tau}}
+\title{Computational hardness of symmetric Ekeland--Hofer--Zehnder capacity on obtuse-simplex products}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a connected weighted graph on $m$ vertices, factor its Laplacian as the Gram matrix of $m$ vectors in $\R^{m-1}$ whose sum is zero, and define the real-invariant simplex product by the inequalities $a_i\cdot q\pm a_i\cdot p\leq1$. The symmetric Ekeland--Hofer--Zehnder capacity of this body equals $m^2/(2M)$, where $M$ is the maximum of the sum of squared weighted indegrees divided by weighted degrees, over orientations. We show that its exact computation is NP-hard, and its rational-threshold decision problem is NP-complete even for rational normals with strictly negative pairwise inner products. In contrast, the ordinary capacity of the same bodies is given by the total edge weight alone. We give a direct cubic-graph formula using a known maximum-source-sink orientation identity and a separate heavy-leaf reduction, and show that rational-coordinate encoding preserves the decision gap.
+\end{abstract}
+
+\section{Scope and prior work}
+Shi \cite{Shi} studies the failure of subadditivity of symmetric Ekeland--Hofer--Zehnder capacity under real-invariant cuts, and gives an explicit formula for real-invariant polytopes. His formula and the classical formula of Haim-Kislev \cite{HK} are the starting points for this companion. Leipold and Vallentin \cite{LV} already proved NP-completeness of the decision problem for the ordinary Ekeland--Hofer--Zehnder capacity of rational polytopes, even simplices, by a reduction from a feedback arc set problem. We prove hardness for the symmetric capacity on a particular real-invariant family for which the ordinary capacity is explicitly easy. The graph identity used for cubic graphs is also prior: Kelk, Pardi, Scornavacca and van Iersel \cite[Appendix, Lemma 1 and Corollary 1]{KPSI} give the maximum-source-sink orientation formula and its complexity consequences, crediting an earlier sketch by McQuillan. The present contribution is the symplectic transfer, the rational strictly obtuse realization, and the resulting contrast between these two capacities, not a new hardness theorem for ordinary capacity or for the cubic graph identity.
+
+\section{The capacity formula}
+Let $G$ be a connected undirected graph on $m\geq2$ vertices with nonnegative edge weights $w_{ij}=w_{ji}$, $w_{ii}=0$ (zero denotes absence of the edge). Put
+\[
+ d_i=\sum_j w_{ij},\qquad B=\sum_{i<j}w_{ij}.
+\]
+The graph Laplacian with diagonal $d_i$ and off-diagonal entries $-w_{ij}$ is positive semidefinite of rank $m-1$. Choose vectors $a_i\in\R^{m-1}$ having this Gram matrix and hence $\sum_i a_i=0$. Define
+\[
+ K(a)=\{(q,p):a_i\cdot q+a_i\cdot p\leq1,\ 
+                 a_i\cdot q-a_i\cdot p\leq1\quad (1\leq i\leq m)\},
+ \qquad \tau(q,p)=(q,-p).
+\]
+This is a full-dimensional bounded convex body: under $x=q+p,y=q-p$, it is the product of two copies of the simplex $a_i\cdot x\leq1$. Boundedness follows since a recession direction $u$ would have all $a_i\cdot u\leq0$, and their sum zero then forces every pairing zero. Each displayed inequality is a facet: take $x=a_i/d_i,y=0$ for the plus inequality and vice versa for the minus inequality. All the other pairings with $x$ are nonpositive.
+
+For an orientation $O$, write $b_i(O)$ for its weighted indegree and put
+\[
+ M=\max_O\sum_i\frac{b_i(O)^2}{d_i}.
+\]
+\begin{lemma}\label{lem:capacity}
+For the above body,
+\[
+ \EHZ(K(a))=\frac{m^2}{2B},\qquad
+ \SEHZ(K(a))=\frac{m^2}{2M}.
+\]
+The maximum defining $M$ can be achieved by an acyclic orientation.
+\end{lemma}
+\begin{proof}
+Use the unnormalized normals $v_i^\pm=(a_i,\pm a_i)$ of support height one. The polytope formulas of \cite[Theorem 1.1]{HK} and \cite[Theorem 2.2]{Shi} are unchanged upon rescaling unit normals and inversely rescaling their nonnegative coefficients. Both require support sum one. The symmetric formula requires the sum of the $q$ components to vanish, while the ordinary formula requires the entire normal sum to vanish. Because the unique relation among the $a_i$ is their sum, the symmetric coefficients can be written as $x_i/m,(1-x_i)/m$ on $v_i^+,v_i^-$, with $0\leq x_i\leq1$. For the ordinary formula all $x_i$ are equal. Write $Z$ for the pairing objective multiplied by $m^2$; then the symmetric capacity is $m^2/\max Z$, the ordinary capacity $m^2/(2\max Z)$.
+
+The symplectic pairing is $\omega(v_i^s,v_j^t)=(t-s)a_i\cdot a_j$, for signs $s,t\in\{+1,-1\}$. In the later-earlier pairing sum, each same-index pair prefers plus before minus, and each cross pair prefers minus before plus. If $I$ is the set of indices whose plus precedes their minus, the minus-before-plus baseline gives $Z_0=2\sum_{i<j}w_{ij}(x_i-x_j)^2$. Each $i\in I$ adds $4d_i x_i(1-x_i)$. For distinct $i,j\in I$ the two cross preferences cannot both hold, so the penalty is at least $4w_{ij}\min(x_i(1-x_j),x_j(1-x_i))$. These bounds are attained simultaneously: put all minus labels outside $I$ first, then the contiguous plus-minus pairs in $I$ in increasing $x_i$ order, then the remaining plus labels. For a bad index outside $I$, its variable appears only in the convex baseline and can be replaced by an endpoint without decreasing the maximum; reclassifying that endpoint as good adds no penalty. Thus all indices may be good for the symmetric maximum. Its objective simplifies to
+\[
+ Z=2\left[-\sum_i d_i x_i^2+2\sum_{i<j}w_{ij}\max(x_i,x_j)\right].
+\]
+Selecting the head on each edge interchanges the finite orientation maximum with the maximum over $[0,1]^m$. For a fixed orientation each quadratic is optimized at $x_i=b_i/d_i$, yielding $\max Z=2M$. From a maximizing $x$ one can orient toward later vertices in increasing $x$ order, breaking ties arbitrarily; this acyclic orientation attains the same maximum. For common $x$, the baseline vanishes and the conditional optimum is
+\[
+ 4x(1-x)\left(B-\sum_{i<j,\ i,j\notin I}w_{ij}\right),
+\]
+whose maximum is $B$. This proves both formulas.
+\end{proof}
+
+\section{Exact graph reductions}
+\begin{theorem}\label{thm:weighted}
+Computing $M$ is NP-hard for connected simple unweighted graphs. The rational-threshold problem $M\geq t$ is NP-complete both for connected simple unweighted graphs and for connected graphs of positive rational edge weights.
+\end{theorem}
+\begin{proof}
+Let $H$ be a connected simple unweighted graph, with $n$ vertices, $e$ edges and degrees $r_i$. Simple maximum cut is NP-complete \cite{GJS}; connectedness can be imposed by joining components by a tree of bridges, increasing the maximum cut by exactly the number of bridges. Set
+\[
+ W=1+8\sum_i r_i^2.
+\]
+Attach to each core vertex one private leaf of weight $W$, retaining original edges of weight one. For this graph $G$ let $D_i=W+r_i$ be each core weighted degree. An orientation of the heavy edge defines a source type (outward) or sink type (inward) at its core vertex. Let $k_i$ count original incoming arcs at a source type and original outgoing arcs at a sink type. The weighted indegree is $k_i$ or $D_i-k_i$, respectively; leaves contribute zero to the loss. Thus
+\[
+ B-\sum_i\frac{b_i^2}{d_i}
+ =\sum_i\frac{b_i(d_i-b_i)}{d_i}
+ =\sum_i\left(k_i-\frac{k_i^2}{D_i}\right).
+\]
+Write $K=\sum_i k_i$. An original same-type edge contributes one to $K$, a crossing edge directed from source to sink contributes zero, and a crossing edge directed oppositely contributes two. Hence $K$ is at least $u=e-\cut(H)$, and some orientation achieves $K=u$. The correction is less than $1/8$, since $k_i\leq r_i$. Minimizing the loss gives
+\[
+ u-\frac18<B-M\leq u.
+\]
+In particular $u=\lceil B-M\rceil$. The construction is polynomial, since $W=O(n^3)$.
+
+To obtain unweighted simple graphs, replace each private weighted leaf by $W$ distinct unweighted private leaves. Holding original-edge directions fixed, if $t$ of the private leaves are directed into a core with original indegree $b$, the sum of its objective and its leaves' objectives is
+\[
+ \frac{(b+t)^2}{W+r_i}+W-t.
+\]
+As a convex function of $t\in[0,W]$ it attains its maximum at an endpoint. Thus the same value $M$ is achieved with all private leaves at each core directed alike, reproducing the weighted instance. This unweighted construction has polynomial size. Both versions have a many-one decision reduction: for a cut threshold $k$, $\cut(H)\geq k$ iff $B-M\leq e-k+1/2$. Membership in NP follows by supplying an orientation and evaluating the rational objective.
+\end{proof}
+
+\begin{theorem}[Cubic formula]\label{thm:cubic}
+If $G$ is an unweighted cubic graph on $m$ vertices with $B=|E(G)|$, then
+\[
+ M=B-\frac23(B-\cut(G)).
+\]
+In particular the symmetric capacity threshold is NP-complete already in the Laplacian representation for connected cubic graphs.
+\end{theorem}
+\begin{proof}
+The loss $b_i(3-b_i)/3$ equals $2/3$ at a vertex having both an incoming and an outgoing edge, and zero at all sources and sinks. The minimum possible number of mixed vertices is the minimum number of vertices whose deletion leaves a bipartite graph: the pure vertices in any orientation induce a bipartite graph, and conversely orient the two parts of any surviving bipartite induced graph as sources and sinks, with edges among deleted vertices arbitrary. For maximum degree at most three, the minimum vertex deletion number equals the minimum edge deletion number to bipartiteness, $B-\cut(G)$. Indeed, deleting one endpoint of each uncut edge of a maximum cut proves one inequality. For the other, fix a proper coloring of the complement of an optimal vertex deletion set and extend it to the set minimizing the number of uncut edges. At each deleted vertex at most one incident edge is uncut, or flipping its color improves the extension. All uncut edges touch the deleted set. This proves the formula. Equivalently, it is the capacity consequence of the already known identity $\operatorname{msso}(G)=\cut(G)-m/2$ of Kelk et al. \cite[Appendix, Lemma 1]{KPSI}.
+
+For completeness, the standard cubic maximum cut hardness \cite[Theorem 4.2]{AK} can be restricted to connected cubic simple graphs by elementary gadgets. If starting with maximum degree at most three, attach one copy of $K_4$ with an edge subdivided once to every missing degree, using a bridge to its degree-two port. Its internal maximum cut is six, and each bridge can be cut by flipping the gadget, so the cut optimum increases by seven per missing degree. To join $c$ cubic connected components, first replace one edge of each by a length-three path, increasing its optimum by two and leaving two degree-two ports. Chain the components through $c-1$ bridges between ports; attach the two remaining ports to the above one-port gadgets. The resulting graph is connected cubic and simple. The bridge tree allows all $c+1$ bridges to be cut simultaneously by component flips, giving exact optimum shift $3c+13$. This yields the claimed connected restriction and the decision reduction.
+\end{proof}
+
+\section{Rational normals with strict negative inner products}
+\begin{theorem}\label{thm:rational}
+Given rational vectors $a_1,\ldots,a_m\in\Q^{m-1}$ spanning $\R^{m-1}$, with $\sum_i a_i=0$ and $a_i\cdot a_j<0$ for $i\ne j$, and a rational $\gamma>0$, deciding whether $\SEHZ(K(a))\leq\gamma$ is NP-complete. Exact symmetric capacity computation is NP-hard on this family, while the ordinary capacity is computable by rational arithmetic in polynomial time.
+\end{theorem}
+\begin{proof}
+Use the weighted graph $G$ on $m=2n$ vertices from Theorem~\ref{thm:weighted}. We do not require its Laplacian to have an exact rational Gram factor. Let $L_0$ be that Laplacian, and add $\varepsilon=1/(100m^2)$ to each unordered-pair weight, giving $L_+=L_0+\varepsilon(mI-\mathbf1\mathbf1^T)$. Its leading $(m-1)$-by-$(m-1)$ principal block $A$ is positive definite: padding a vector with zero gives
+\[
+ z^T(mI-\mathbf1\mathbf1^T)z\geq\|z\|^2.
+\]
+Compute the rational factorization $A=TDT^T$ with $T$ unit lower triangular and positive diagonal $D$. This is polynomial-time rational elimination, with polynomial bit length by the usual minor formulas and determinant magnitude bounds. A real Gram factor is $C=T\sqrt D$. Taking the first $m-1$ rows of $C$ and their negative sum gives a Gram representation of $L_+$, since its row sums vanish. All row norms are at most $R=D_{\max}+2$, with $D_{\max}$ the maximum weighted degree in the original $G$.
+
+Set $\eta=\varepsilon/[16m^2(R+1)]$. By rational bisection approximate each positive $\sqrt{D_{jj}}$ by a positive rational within $\eta/(1+\max|T_{ij}|)$, and use these in $C'=T\operatorname{diag}(r_j)$. The desired accuracy and all intermediate numbers have polynomial bit complexity. The first $m-1$ rows change entrywise by at most $\eta$; append their exact negative sum as the last row. All row errors have Euclidean norm at most $m^2\eta$. Thus the Gram entries change from those of $L_+$ by at most
+\[
+ 2Rm^2\eta+m^4\eta^2<\varepsilon/4.
+\]
+The new vectors span since the triangular factor has positive diagonal. Their sum is exactly zero, and every off-diagonal Gram entry is strictly negative. Writing the induced new positive rational weights as $w'_{ij}$, their total absolute change from the original graph weights is less than
+\[
+ \frac54\varepsilon\binom m2<\frac1{160}.
+\]
+
+For every fixed orientation, the objective $\sum b_i^2/d_i$ changes by at most four times the total absolute edge-weight change: along linear interpolation of weights, $0\leq b_i\leq d_i$, so the derivative in $b_i$ has magnitude at most two and that in $d_i$ magnitude at most one. Each edge affects one indegree and two degrees. The maximum $M$ satisfies the same bound, while $B$ is Lipschitz with constant one. Thus
+\[
+ |(B'-M')-(B-M)|<1/32,\qquad
+ |B'-M'-(e-\cut(H))|<5/32.
+\]
+By Lemma~\ref{lem:capacity}, the rational body determined by the new normals satisfies $\SEHZ=m^2/(2M')$. For the original cut threshold $k$ with $0\leq k\leq e$, choose
+\[
+ \gamma=\frac{m^2}{2\big(B'-(e-k+1/2)\big)}.
+\]
+Its denominator is positive (the original $B=e+nW$, and all weight changes are small). Then $\SEHZ\leq\gamma$ iff $\cut(H)\geq k$. All coordinates and the threshold are exactly rational and polynomial-size. In fact the same perturbation can start from the cubic formula of Theorem~\ref{thm:cubic}, with loss thresholds at $(2/3)(e-k)+1/3$ and a gap of $1/3$.
+
+An orientation certifies the symmetric decision inequality in polynomial-time rational arithmetic through Lemma~\ref{lem:capacity}. The input-family conditions can themselves be checked by rational linear algebra. The ordinary capacity is $m^2/(2B')$, requiring only Gram entries and addition. This proves the claim.
+\end{proof}
+
+\section{Limitations}
+The complexity claims refer to variable dimension, and to the explicitly specified simplex-product family and its rational or Laplacian encoding. They do not assert hardness for a fixed dimension, membership in NP for arbitrary symmetric convex-body input, an approximation hardness factor, or a rational exact Gram factor for every prescribed graph. The finite diagnostics accompanying this manuscript are exact arithmetic checks of selected instances; the theorems are analytic.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{Shi} K. Shi, \emph{A counterexample to subadditivity for the symmetric Ekeland--Hofer--Zehnder capacity}, arXiv:2612.46715v1, 2026, \href{https://arxiv.org/html/2612.46715v1}{primary preprint}.
+\bibitem{HK} P. Haim-Kislev, \emph{On the symplectic size of convex polytopes}, Geom. Funct. Anal. 29 (2019), 440--463, \href{https://arxiv.org/abs/1712.03494v3}{arXiv:1712.03494v3}.
+\bibitem{LV} K. Leipold and F. Vallentin, \emph{Computing the EHZ capacity is NP-hard}, Proc. Amer. Math. Soc. Ser. B 11 (2024), 603--611, \href{https://doi.org/10.1090/bproc/250}{DOI}.
+\bibitem{GJS} M. R. Garey, D. S. Johnson and L. Stockmeyer, \emph{Some simplified NP-complete graph problems}, Theoret. Comput. Sci. 1 (1976), 237--267, \href{https://doi.org/10.1016/0304-3975(76)90059-1}{DOI}.
+\bibitem{AK} P. Alimonti and V. Kann, \emph{Some APX-completeness results for cubic graphs}, Theoret. Comput. Sci. 237 (2000), 123--134, \href{https://doi.org/10.1016/S0304-3975(98)00158-3}{DOI}.
+\bibitem{KPSI} S. Kelk, F. Pardi, C. Scornavacca and L. van Iersel, \emph{Finding a most parsimonious or likely tree in a network with respect to an alignment}, J. Math. Biol. 78 (2019), 527--547, \href{https://doi.org/10.1007/s00285-018-1282-2}{DOI}.
+\end{thebibliography}
+\end{document}
