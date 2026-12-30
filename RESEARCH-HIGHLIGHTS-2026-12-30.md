@@ -227,4 +227,6 @@
 | Geometry | [The metric cone of every polyhedral norm](Geometry/AlvarezPaiva-MetricCone-MO162901-AllPolyhedralNorms-ExactThompsonComponent-20261230/README.md): canonical segment-summand classification of its entire Thompson component, answering the 2014 Álvarez Paiva question. [Max-norm rigidity](Geometry/AlvarezPaiva-MetricCone-MO162901-MaxNormExactRigidity-20261230/README.md) also holds with one-way equality preservation in dimensions at least three. |
 | Formal mathematics | [Saffari–Vaughan finite averaging](Number-Theory/SaffariVaughan-ForgottenQuestionsIIQ7-ExactDickmanMixtures-NecessaryThreshold-20261230/Lean/ResidueAveraging/README.md): 30 Lean declarations for exact shifted residues, CRT covariance and weighted variance control. |
 
+| Probability | [Pareto sticks: sharp probability of no triangle](Probability/BarczyLovas-ParetoNoTriangle-SharpAsymptoticConstant-ConditionalGapProcess-20261230/README.md): exact ratio asymptotic with a positive convergent constant and stationary alternating conditional gap fluctuations for every Pareto exponent. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
