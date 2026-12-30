@@ -215,4 +215,6 @@
 
 | Probability | [Bayesian best choice with unknown uniform endpoint](Probability/Ano-UnknownUniformEndpoint-BayesianBestChoice-SingularPrior-CompleteClusterIntervals-20261230/README.md): complete possible asymptotic cluster intervals, explicit fixed singular priors giving rank/full or oscillation for all fixed budgets, and exact AC/atomic convergence phases. |
 
+| Analysis | [Bad-spectrum Gaussian differentiation](Analysis/WangEtAl-GaussianDifferentiation-BadSpectrum-PrescribedLawFullOscillation-20261230/README.md): explicit arbitrary prescribed real law with full local-average cluster interval, prescribed partitions and signed two-sided sweeping for all finite Orlicz integrability; Wang et al. small sweeping prior credited. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
