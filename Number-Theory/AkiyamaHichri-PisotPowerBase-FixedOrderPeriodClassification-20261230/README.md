@@ -1,0 +1,9 @@
+# Pisot power bases: exact fixed-order classification and moving-order repair
+
+Akiyama–Hichri arXiv:2612.46249v1 (29 Dec 2026), literal Conjecture 1 concerns all inputs in q⁻¹ Z[β] for bases βⁿ; Corollary 1 claims the quadratic case. The source uses integer coordinates of the moving order Z[βⁿ] for arbitrary fixed-order inputs, which need not be valid. We prove the literal uniform-period property iff β is an integer or quadratic algebraic unit. In every other Pisot degree/norm regime, every fixed irrational input y∈Q(β)∩(0,1) has minimal eventual period tending to infinity. Classical Corvaja–Zannier S-unit gcd estimates, Baker bounds and Bertrand–Schmidt eventual periodicity are explicitly credited.
+
+The natural moving-order version is affirmative in every degree: for q fixed, period ≤(q+1)^d for q⁻¹ Z[βⁿ]∩[0,1) at all sufficiently large n. More generally the actual period lies between its quotient-orbit period J and (q+1)^d J, with J dividing the actual period. The quadratic-unit bound improves to 4(q+1)^2. No uniform preperiod, effective divergent rate, arbitrary drifting irrational input or new rational-input result is claimed; source Theorems 2–3 on 1 and rational inputs are prior.
+
+Verification: all three integrated mathematical notes independently reconstructed by two hard reviewers. Primary source exact literal quantifiers, classical theorem and final direct current/historical/own repository and live 14,045-entry proof registry gates checked; no matching result found. Exact illustrative ten greedy cycles independently replayed in integer-pair arithmetic; finite testing is not the divergence proof. No external expert review or Lean formalization claimed. Priority remains provisional.
+
+Run python3 verify.py to reproduce verification.txt (stdlib only). Build manuscript.tex with pdflatex twice.

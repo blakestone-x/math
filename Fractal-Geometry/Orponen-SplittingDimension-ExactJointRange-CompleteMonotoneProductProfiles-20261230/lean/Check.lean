@@ -1,0 +1,33 @@
+import Full
+
+#print axioms SplittingFiniteTree.occupied_node
+#print axioms SplittingFiniteTree.mass_nonneg
+#print axioms SplittingFiniteTree.empty_mass_zero
+#print axioms SplittingFiniteTree.child_splits_le
+#print axioms SplittingFiniteTree.split_tree_bound
+#print axioms SplittingFiniteTree.selected_fromPredicate
+#print axioms SplittingFiniteTree.occupied_iff_path
+#print axioms SplittingFiniteTree.pathSplits_le
+#print axioms SplittingFiniteTree.empty_splits_zero
+#print axioms SplittingFiniteTree.exists_max_path
+#print axioms SplittingFiniteTree.splits_le_active
+#print axioms SplittingFiniteTree.countLeaves_exact
+#print axioms SplittingFiniteTree.path_card
+#print axioms SplittingFiniteTree.mass_exact
+#print axioms SplittingFiniteTree.countLeaves_card
+#print axioms SplittingFiniteTree.treeOfSubset_exact
+#print axioms SplittingFiniteTree.subset_uniform_mass
+#print axioms SplittingFiniteTree.subset_mass_bound
+#print axioms SplittingFiniteTree.cylinder_card
+#print axioms SplittingFiniteTree.cylinder_ratio
+#print axioms SplittingFiniteTree.fractional_mass_bound
+#print axioms SplittingFiniteTree.subset_cost_bound
+#print axioms SplittingFiniteTree.finite_uniform_fractional_cover
+#print axioms SplittingFiniteTree.cylinderAt_ratio
+#print axioms SplittingFiniteTree.finite_varying_depth_cover
+#print axioms SplittingFiniteTree.path_nonempty
+#print axioms SplittingFiniteTree.full_tree_occupied
+#print axioms SplittingFiniteTree.full_tree_splits
+#print axioms SplittingFiniteTree.digitBranches_pos
+#print axioms SplittingFiniteTree.digit_active
+#print axioms SplittingFiniteTree.digit_full_splits

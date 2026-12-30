@@ -1,0 +1,3 @@
+Exact pinned Full.lean stdin build EXIT 0, 31 standard-or-fewer axiom reports, no warnings/errors. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Complete finite adaptive subtree mass, occupied-path maximum, cylinder fractions, mixed-depth finite fractional covers and grouped digit split counts. Continuum formula/feasible region prose.
+
+Independent root replay: fresh pinned build EXIT 0, 31 source and 31 importer axiom reports, no placeholders or nonstandard axioms. Scope is finite tree and mixed-depth fractional covers, not full continuum dimension results.
