@@ -13,3 +13,5 @@ For every positive shift the answer is c+3 on the full range c+3≤n≤3c+3. Wri
 For all shifts and interval lengths, the displayed max formula approximates the true answer with additive error O(log log(c+3)). This follows from the first-occurrence reflection dichotomy and a signed-sum argument forcing distinct subset sums, followed by the classical Erdős–Moser variance bound.
 
 The exact all-shift formula beyond the stated ranges remains open here. The separate source results for m≥4 and weakened rainbow numbers are not addressed.
+
+[Lean 4: exact plateau, pioneer bounds and finite subset-sum dissociation](Lean/MounBudden/README.md).
