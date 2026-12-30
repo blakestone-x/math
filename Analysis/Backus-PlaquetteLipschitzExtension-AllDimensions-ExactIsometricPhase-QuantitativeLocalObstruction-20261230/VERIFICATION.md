@@ -1,0 +1,7 @@
+# Verification and scope
+
+- Frozen exact8391-byte two-block proof, independently reconstructed by root and prior workers, all mathematical checks passed: scalar Gaussian score and linear extension, anchored closure, one-line measurable derivative/McShane, finite oscillation-simplex lower, shrinking compact local obstruction.
+- Actual source MO503629 Backus Nov2025 asks any finite factor, actual Pinelis answer treats one-dimensional norm-preserving interpolation. No first abstract mixed extension claim: William Leeb ACHA44(2018)584–610 online2016 Thm4 (actual proof pp15–16) uses same sequential mixed Lipschitz function-space mechanism for tree metrics; Elhadj Dahia AGT25(2024)47–56 Thm3.3 exact injective Lipschitz-dual extension, Hamidi et al. 2020 bilinearization. Classical Euclidean linear Lipschitz extension implies original affirmative immediately; direct Gaussian construction is self-contained, not a priority claim for known classical bounds.
+- Own exact title search and live LTS solved-registry/profile/tracker exact search no matching record found. Fresh direct raw WRS 14,045-entry index exact ID/plaquette/Backus mixed extension zero. Focused historical direct mixed norm-one phase and compact shrinking-simplex local obstruction no exact match found beyond the credited prior methods.
+- Scope: real scalar functions; two Euclidean metric factors (arbitrary original separable data in remaining factor for line-case argument). Nonlinear norm-one threshold only, exact optimal loss above one open. Prose proof, no Lean formalization claimed.
+
