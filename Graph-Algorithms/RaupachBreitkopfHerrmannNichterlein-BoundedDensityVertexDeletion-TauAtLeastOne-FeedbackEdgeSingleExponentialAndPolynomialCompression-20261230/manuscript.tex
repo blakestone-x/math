@@ -1,0 +1,59 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Bounded-density vertex deletion above the forest threshold:\\single-exponential feedback-edge algorithms and polynomial compression}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For rational target density $\tau\ge 1$, we give a constructive $2^{O(t)}\operatorname{poly}(|I|)$-time algorithm for Bounded-Density Vertex Deletion, where $t$ is the feedback edge number. A polynomial compression of $O(t^4)$ bits follows by reducing the graph to a weighted multigraph on its branch vertices. This resolves the above-threshold part of the feedback-edge question in Raupach et al.; the regime $\tau<1$ is not addressed.
+\end{abstract}
+\section{Problem and result}
+Given a finite simple graph $G$, a nonnegative integer $k$, and a rational $\tau$, the problem is to delete at most $k$ vertices so that any nonempty remaining subgraph $H$ satisfies $|E(H)|\le\tau |V(H)|$. The feedback edge number $t=|E(G)|-|V(G)|+c(G)$, where $c(G)$ counts components, is the minimum number of edges whose removal gives a forest. Raupach et al.~\cite{rbhn} ask in their conclusion about this parameter, specifically noting the difficulty of the below-one regime.
+\begin{theorem}
+If $\tau\ge 1$, Bounded-Density Vertex Deletion is solvable in $2^{O(t)}\operatorname{poly}(|I|)$ time, with a deletion-set witness, and has a polynomial-time compression to a fixed language in NP using $O((t+1)^4)$ bits.
+\end{theorem}
+\begin{proof}
+For a subgraph $H$, define its surplus as $\sigma(H)=|E(H)|-\tau|V(H)|$. Removing a vertex of degree at most one changes surplus by $\tau-d\ge0$. Consequently a positive-surplus subgraph has a nonempty subgraph of minimum degree at least two and positive surplus. Such a subgraph lies in the original 2-core $C$, obtainable by repeatedly deleting vertices of degree at most one. Deletion outside $C$ is thus irrelevant. Components of $C$ that are simple cycles can also be ignored, since no subgraph of a cycle violates the threshold.
+
+In each remaining connected component $C_i$, call the vertices of degree at least three branches. Each maximal path of degree-two internal vertices has branch endpoints (possibly the same branch), and these paths partition the edges. Write $b_i$ for the number of branches, $p_i$ for the number of paths, and $t_i$ for the component's feedback edge number. Suppressing internal vertices preserves $t_i$ and yields a multigraph with loops permitted. The degree excess identity and connectedness give
+\[
+ b_i\le\sum_{v\in V(C_i)}(\deg(v)-2)=2(t_i-1),
+ \qquad p_i=b_i+t_i-1\le3(t_i-1).
+\]
+Thus, summing over components, there are $b\le2t$ branches and $p\le3t$ paths.
+
+In a subgraph of minimum degree at least two, including an edge of a path forces the whole path: each internal vertex has degree two in the original core. This includes a path returning to its starting branch. Therefore, if any internal vertex is deleted, the entire path is unavailable to a positive-surplus minimum-degree-two witness; the same is true if an endpoint is deleted. All remaining candidate witnesses are unchanged if every nonempty internal deletion set on a path is replaced by a single fixed representative of that path. It follows that some optimum uses only branches and one representative from each path containing an internal vertex. Enumerate the at most $2^{5t}$ subsets of these candidates and discard those larger than $k$. For each, use the polynomial-time maximum-closure test below. This also returns an optimal deletion set using the representatives. If no branches exist, the original graph already satisfies the threshold.
+
+For compression, retain the suppressed multigraph and a flag on each path $P$ indicating whether it has an internal vertex. Let $\ell_P$ denote its original edge length and set
+\[
+ s_P=\ell_P-\tau(\ell_P-1).
+\]
+After deleting branches and breaking eligible paths, any surviving branch set $U$ and any set $J$ of intact paths with endpoints in $U$ give an actual subgraph of surplus
+\begin{equation}
+ \sum_{P\in J}s_P-\tau|U|. \label{surplus}
+\end{equation}
+Conversely any surviving minimum-degree-two subgraph is of this form. Existence of a positive-surplus subgraph is exactly existence of a positive value in (\ref{surplus}). The maximum includes zero from the empty choice.
+
+Apply the Frank--Tardos sign-preserving compression theorem~\cite{ft,ekmr} to $w=(\tau,s_1,\ldots,s_p)\in\mathbb Q^r$, $r=p+1$, with $N=b+p+2$. It returns in polynomial time $\bar w\in\mathbb Z^r$ with
+\[
+ \|\bar w\|_\infty\le 2^{4r^3}N^{r(r+2)},
+ \qquad \operatorname{sign}(w\cdot c)=\operatorname{sign}(\bar w\cdot c)
+ \quad(\|c\|_1<N,\ c\in\mathbb Z^r).
+\]
+Every choice in (\ref{surplus}) has coefficient vector $(-|U|,\mathbf1_J)$ of norm at most $b+p$. Thus the compressed weights preserve all violation tests exactly, including equality. The bit length of all integers is $O((t+1)^4)$, and the skeleton, flags, and capped budget $\min(k,b+p)$ fit within the same bound.
+
+The target language takes this weighted multigraph with flags and budget. It guesses deleted branches and broken flagged paths, removes all incident or broken paths, and tests whether the maximum compressed surplus is zero. For this last test, give each branch weight $-\bar w_0$ and each path weight $\bar w_P$; impose the implications that selecting a path requires both its endpoints. The maximum-weight closed subset is computed by a minimum cut: attach positive weights to a source and absolute negative weights to a sink, with implication arcs of capacity exceeding the sum of all absolute weights. This is polynomial in the encoded size and works equally with the original rational weights. Hence the fixed target language belongs to NP and the compression is exact.
+\end{proof}
+
+\paragraph{Scope.}
+The proof uses the inequality $\tau\ge1$ precisely when pruning low-degree vertices. For $\tau<1$, every feasible residual component is a tree of bounded order, and partial strands left after vertex deletion can affect feasibility. The present suppression argument does not cover that regime. The compression is to a weighted closure language, not a same-problem unweighted kernel.
+\begin{thebibliography}{9}
+\bibitem{rbhn} J. Raupach, T.-L. Breitkopf, A. Herrmann, A. Nichterlein. On the Parameterized Complexity of Bounded-Density Vertex Deletion. MFCS 2026, LIPIcs 386, 67:1--67:16. \href{https://doi.org/10.4230/LIPIcs.MFCS.2026.67}{DOI:10.4230/LIPIcs.MFCS.2026.67}; arXiv:2606.26012.
+\bibitem{ft} A. Frank and E. Tardos. An application of simultaneous Diophantine approximation in combinatorial optimization. Combinatorica 7 (1987), 49--65.
+\bibitem{ekmr} M. Etscheid, S. Kratsch, M. Mnich, H. R\"oglin. Polynomial kernels for weighted problems. Journal of Computer and System Sciences 84 (2017), 1--10. arXiv:1507.03439.
+\end{thebibliography}
+\end{document}
