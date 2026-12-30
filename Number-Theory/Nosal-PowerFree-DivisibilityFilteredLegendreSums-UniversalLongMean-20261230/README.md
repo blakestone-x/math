@@ -9,3 +9,5 @@ The source and the earlier squarefree/character and power-free exponential-sum l
 - [Manuscript PDF](manuscript.pdf)
 - [TeX source](manuscript.tex)
 - [Verification record](VERIFICATION.md)
+
+[Companion: local nonvanishing for every nonzero bounded divisor filter, both parities](../Nosal-DivisorFilteredLegendreSums-LocalNonvanishing-AllFilters-BothParities-FabryTheta-20261230/README.md)

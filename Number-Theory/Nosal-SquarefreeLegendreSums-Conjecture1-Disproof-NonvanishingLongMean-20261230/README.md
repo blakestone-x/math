@@ -11,3 +11,5 @@ The main tools are the Möbius squarefree decomposition, Poisson summation, [Hea
 - [Verification record](VERIFICATION.md)
 
 [Companion: general power-free and divisibility-filtered Legendre sums](../Nosal-PowerFree-DivisibilityFilteredLegendreSums-UniversalLongMean-20261230/README.md)
+
+[Companion: local nonvanishing for every nonzero bounded divisor filter, both parities](../Nosal-DivisorFilteredLegendreSums-LocalNonvanishing-AllFilters-BothParities-FabryTheta-20261230/README.md)

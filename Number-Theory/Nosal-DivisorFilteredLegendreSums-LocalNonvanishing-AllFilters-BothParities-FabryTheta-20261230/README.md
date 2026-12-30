@@ -1,0 +1,7 @@
+# Local nonvanishing of long filtered Legendre means
+
+Every nonzero bounded real divisor filter in the stated class has a square-root lower bound for the prime average of its absolute Legendre sums, separately for each prime parity and in every fixed proportional window of lengths. In particular, this strengthens the earlier squarefree counterexample to Nosal's Conjecture 1 and covers every power-free indicator. For each sufficiently large scale the length can be chosen common to all primes in the specified class; it can depend on the scale. The theorem does not assert a lower bound at every individual length, a short-sum result or an optimal moment law.
+
+[Manuscript (PDF)](manuscript.pdf) · [TeX source](manuscript.tex) · [Verification](VERIFICATION.md)
+
+The analytic mean estimates come from the two [squarefree](https://github.com/blakestone-x/math/blob/26180c056c7a5427a04a3af859499a91e6989b20/Number-Theory/Nosal-SquarefreeLegendreSums-Conjecture1-Disproof-NonvanishingLongMean-20261230/manuscript.tex) and [general-filter](https://github.com/blakestone-x/math/blob/70eb67f9495f10a39ab3ee645af82c4da33ef598/Number-Theory/Nosal-PowerFree-DivisibilityFilteredLegendreSums-UniversalLongMean-20261230/manuscript.tex) papers. The present step uses reciprocal theta coefficients, classical Fabry gaps and reflection of a continuous analytic primitive to show that neither signed smooth mean can vanish on an open interval.

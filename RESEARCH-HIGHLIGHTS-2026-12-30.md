@@ -152,4 +152,6 @@
 
 | Formal graph algorithms | [Exact weighted seed integral recurrence](Graph-Algorithms/ChenHsiehLeLePeng-MatchingCut-AllLinearMinimumDegree-SingleExponentialInverseDegree-WeightedAllowances-20261230/Lean/WeightedIntegral/README.md): 24 additional Lean declarations for rational polynomial integral and deterministic weighted order; 51 total. |
 
+| Analytic number theory | [Local nonvanishing for every nonzero bounded Legendre filter](Number-Theory/Nosal-DivisorFilteredLegendreSums-LocalNonvanishing-AllFilters-BothParities-FabryTheta-20261230/README.md): unconditional square-root lower bound in every fixed proportional long window and separately both prime residue parities; Fabry-gap natural boundary of reciprocal theta functional. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
