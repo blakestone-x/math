@@ -29,3 +29,7 @@ Earlier ten-dimensional examples by Demarche and Borovoi–de Graaf–Guralnick,
 
 - [One-dimensional derived nilradical through total dimension eight](Solvable-Derived-Line-Degenerate-Heisenberg-Descent/README.md), including degenerate Heisenberg central extras.
 - [Three-generated two-step nilradicals with derived dimensions two or three](Solvable-Three-Generated-Step-Two-Descent/README.md), all allowable solvable codimensions. Both separately dual-audited. The unrestricted solvable problem remains outside these statements.
+
+## Important distinction: the arbitrary solvable threshold differs
+
+[Explicit eight-dimensional solvable counterexample](../../Algebra/Kelvin-De-Medts-Borovoi-Eight-Dimensional-Solvable-Conjugate-No-Real-Form-Counterexample-20261230/README.md). The broader tentative assertion in Borovoi's MathOverflow 504334 comment is false: a nonnilpotent, self-conjugate complex solvable algebra of dimension eight can lack a real form. This does not contradict the sharp minimum nine proved here for nilpotent algebras. Three independent internal mathematical audits passed; no claim of the minimum among arbitrary Lie algebras.
