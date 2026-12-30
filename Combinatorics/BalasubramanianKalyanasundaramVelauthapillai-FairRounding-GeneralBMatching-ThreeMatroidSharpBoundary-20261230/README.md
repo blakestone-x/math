@@ -10,3 +10,5 @@ The midpoint method uses the source's fair independent set results and the Alish
 - [Manuscript](manuscript.pdf)
 - [TeX source](manuscript.tex)
 - [Supporting records](VERIFICATION.md)
+
+[Three-partition true-hull lower theorem in Lean](Lean/ThreeMatchings/README.md): actual Mathlib matroids, exact counting and convex-hull counterexample, with all 51 declarations replayed.

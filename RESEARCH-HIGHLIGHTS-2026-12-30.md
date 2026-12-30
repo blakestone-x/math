@@ -2,6 +2,9 @@
 
 | Area | Finding |
 | :--- | :--- |
+| Group theory | [Prime-power branch groups](Algebra/Sukkumnoed-BranchGroups-AllPrimePowerDegrees-ExactFixedPointProportions-20261230/README.md): extends the ternary theorem to every prime-power arity above two with exact fixed-point proportions. |
+| Probability | [Inverse Lévy equilibrium distributions](Probability/Zhao-Levy-ThreePointEquilibrium-CompleteInverseClockClassification-20261230/README.md): complete three-point inverse classification modulo clock, two endpoint-degenerate classes and one-Robin-constant refinement. |
+| Formal mathematics | [Three-partition true-hull fairness obstruction](Combinatorics/BalasubramanianKalyanasundaramVelauthapillai-FairRounding-GeneralBMatching-ThreeMatroidSharpBoundary-20261230/Lean/ThreeMatchings/README.md): actual Mathlib matroids and true convex hull, rigorous exact permutation counting for every positive multiple of 100. |
 | Combinatorics | [Fair rounding beyond bipartite matching](Combinatorics/BalasubramanianKalyanasundaramVelauthapillai-FairRounding-GeneralBMatching-ThreeMatroidSharpBoundary-20261230/README.md): logarithmic algorithm, constant existence and sharp linear obstruction for three partition matroids even at true hull. |
 | Graph algorithms | [Offensive alliance deletion distances](Graph-Algorithms/Reddy-OffensiveAlliance-W1Hardness-LinearForestStarForestCoCluster-20261230/README.md): W[1]-hardness for three source open structural parameters, linear forests, star forests and co-cluster graphs. |
 | Formal mathematics | [Tripod tangential Minty failure](Geometry/ChaipunyaPischke-TangentialMinty-Negative-ProperCAT0-AndExplicitHadamardManifold-20261230/Lean/TripodMinty/README.md): 56 checked theorems for a complete proper metric space, tangent germs, CAT(0) midpoint inequality and maximal monotone obstruction. |
