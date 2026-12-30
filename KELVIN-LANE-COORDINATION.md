@@ -310,3 +310,5 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Knot theory/arithmetic | [Oh 2612.44694v1](https://arxiv.org/abs/2612.44694v1) | Finite decision for squarefree polynomial universal norms | [Audited](Topology/Kelvin-Oh-Squarefree-Complete-Alexander-Neighbor-Ray-Class-Decision-20261230/README.md) |
 | Probability | [Cheng 2612.45449v1](https://arxiv.org/abs/2612.45449v1) | Osculating hard-edge crossover and lowest-gap sharp rates | [Audited](Probability/Kelvin-Cheng-Osculating-Hard-Edge-Moving-Tail-Crossover-20261230/README.md) |
 | Flagship geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Single-point surface increment, stronger high-area localization | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Single-Point-Increment-Localization/README.md) |
+
+| Flagship geometry | [Freeman 2212.12778v2](https://arxiv.org/abs/2212.12778v2) | Strict T4 excluded by mixed edge/triangle certificate; only strict T5 remains | [Audited](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Strict-T4-Mixed-Edge-Face-Certificate/README.md) |
