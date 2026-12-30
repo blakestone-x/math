@@ -1,0 +1,8 @@
+# Verification
+
+- Frozen proof: AlvarezPaivaBarbosaGomes-PeriodicHilbertFourthProblem-C1Rigidity-AllDimensions-Asymmetric-20261230.md, 7,200 bytes.
+- Root and proof lane separately HARD, including claim-only independent reconstruction by proof lane. Checked joint gradient continuity from convex pointwise differentiability, positive base convolution preserves minimization, Fourier first variation and halfspace ratio, nonzero perpendicular differentiability, uniqueness of continuous Fourier series, closed periodic potential and holonomy.
+- Exact original arXiv:1809.02783v1, Theorems I/I'/I'' assume C²; actual introduction after Busemann example explicitly notes possible C¹ counterexamples. Earlier C² theorem credited. Published metadata DOI10.1142/S1793525321500552. Own exact source/authors zero; current direct raw WRS 14,045 entries exact source/pair/topic zero. Focused historical and current Fourier/Hamel lower regularity searches found no exact matching result. Direct recent primary checks: Shen arXiv2611.26859 analytic in base, no periodic treatment; Li–Zhao arXiv2510.25171v4 smooth constant flag curvature, no periodic treatment; Álvarez Paiva arXiv2106.10095v2 smooth contact/geodesic reversibility, cites earlier C² periodic theorem. All remain distinct.
+- Literal assumptions: n≥2, global straight-segment minimization in the lift, periodic x, continuous convex positive homogeneous integrand, pointwise nonzero velocity differentiability. No unrestricted Hilbert IV claim or claim about merely stationary nonminimizing trajectories. Proofs in prose.
+- Four-page PDF compiled; visual inspection performed.
+
