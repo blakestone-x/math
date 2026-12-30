@@ -157,7 +157,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - **[Graph/hypergraph branchwidth finite combinatorial Lean core](Graph-Algorithms/KanedaKobayashiTamaki-Branchwidth-Algorithm2-Exact2892Exponential-20261230/lean/README.md).** 19 actual declarations, 38 matching pinned fresh source/import axiom reports. Exact omission/triple equivalence, no-rainbow path/component coloring, component subset-sum, cloned Hall capacity reduction under explicit finite Hall premise, pair/triple compression and weighted enumeration. Full algorithms and runtime analyses remain prose.
 
 
+### Exact Weisfeiler–Leman transfer for clique-overlap graphs
+
+- **[Kunisky–Sawczuk all singleton overlaps and broader path-sign criterion](Theoretical-Computer-Science/KuniskySawczuk-WLTransfer-AllSingletonOverlaps-ExactPathSignWitness-20261230/README.md).** Exact transfer τ=rk+r−1 for all k≥2 and every singleton overlap, complements, and full original coefficient sign-condition family. All nontrivial S for r≤6 certified by a 57-case exact sign DP. New path witness fixes coefficient sign through connected quotient labels and monotone endpoint swaps; original gadget algebra and upper bound credited. No arbitrary r≥7 all-S claim.
+
+
 ## Recent dated release ledger
+- **30 December, 04:17 UTC:** [Kunisky–Sawczuk exact WL transfer](Theoretical-Computer-Science/KuniskySawczuk-WLTransfer-AllSingletonOverlaps-ExactPathSignWitness-20261230/README.md).
 - **30 December, 04:15 UTC:** [General Hermite classification and all basins](Probability/DominguezIglesia-ExceptionalHermite-AllAdmissibleSets-CompleteQSDClassificationAndBasins-20261230/README.md) and [branchwidth finite Lean core](Graph-Algorithms/KanedaKobayashiTamaki-Branchwidth-Algorithm2-Exact2892Exponential-20261230/lean/README.md).
 - **30 December, 04:12 UTC:** [Hypergraph branchwidth base 1+2√2](Graph-Algorithms/KanedaKobayashiTamaki-HypergraphBranchwidth-Exact3829Exponential-20261230/README.md).
 - **30 December, 04:12 UTC:** [Exact quad-torus rank construction](Geometry/SteinitzFontene-QuadTorus-LegendreIndependence-AllSizesExceptThreeByThree-20261230/README.md) and [23-declaration RTP upper Lean core](Graph-Algorithms/Komusiewicz-Majumdar-Morawietz-Sommer-RestlessTemporalPath-SharpFeedbackConnectionThreshold-20261230/lean-upper/README.md).
