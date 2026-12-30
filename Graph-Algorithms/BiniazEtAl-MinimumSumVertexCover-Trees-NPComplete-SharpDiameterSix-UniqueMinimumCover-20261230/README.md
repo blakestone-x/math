@@ -10,4 +10,4 @@ The proof uses star-of-stars gadgets with exactly two sufficient extreme endpoin
 
 Source: Biniaz–De Carufel–Maheshwari–Odak–Smid, ISAAC 2026, [arXiv:2609.27117](https://arxiv.org/abs/2609.27117), Section 1.
 
-[Lean proof of the reduction core (73 declarations)](Lean/MSVC/README.md), including the exact endpoint-assignment objective, gadget extremes, histogram tuning, and exact-cover budget equivalence. The full graph-complexity reduction remains the separate paper above.
+[Lean proof of the reduction core and literal graph gadgets (101 declarations)](Lean/MSVC/README.md), including the endpoint-assignment objective, exact-cover budget equivalence, literal star-of-stars and hub graph gadgets, and private-pair unique cover criterion. The full graph-complexity reduction remains the separate paper above.
