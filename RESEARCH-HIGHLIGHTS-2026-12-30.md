@@ -217,4 +217,6 @@
 
 | Analysis | [Bad-spectrum Gaussian differentiation](Analysis/WangEtAl-GaussianDifferentiation-BadSpectrum-PrescribedLawFullOscillation-20261230/README.md): explicit arbitrary prescribed real law with full local-average cluster interval, prescribed partitions and signed two-sided sweeping for all finite Orlicz integrability; Wang et al. small sweeping prior credited. |
 
+| Analysis | [Generic full conditional-law simplex](Analysis/WangEtAl-StrongSweeping-GenericPrescribedLaw-FullConditionalProbabilitySimplex-20261230/README.md): at fixed global probability law, tiny sweeping implies residual functions whose weak local conditional-law cluster set is every probability law on the support. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

@@ -12,3 +12,5 @@ A general category theorem also proves residual full oscillation in fixed-mass p
 The separated-block proof strengthens the negative-phase argument of Wang et al., [arXiv:2612.15441v4](https://arxiv.org/abs/2612.15441v4), Lemmas 6.4–6.5. Classical strong sweeping-out and earlier Gaussian differentiation counterexamples are credited. The source's positive endpoint and maximal-operator claims are not needed.
 
 [Paper (PDF)](manuscript.pdf) · [TeX](manuscript.tex)
+
+[Companion: generic full conditional-law simplex](../WangEtAl-StrongSweeping-GenericPrescribedLaw-FullConditionalProbabilitySimplex-20261230/README.md)
