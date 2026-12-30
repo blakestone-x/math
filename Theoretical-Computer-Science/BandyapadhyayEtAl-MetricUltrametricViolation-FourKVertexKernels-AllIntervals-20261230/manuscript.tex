@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\OPT}{\operatorname{OPT}}
+\title{Four-$k$ Vertex Kernels for Metric and Ultrametric Violation Distance}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bandyapadhyay et al. obtained solution-lifting kernels with $6k$ and $7k$ vertices for metric violation distance and its interval generalization, respectively, and asked whether these constants could be improved. We answer this question affirmatively: the same matching reduction, with a simultaneous packing estimate, gives $4k$ vertices in both settings. The bound applies also when some observations are outside their admissible intervals, and improves to $4k-2t$ when $t$ entries must be changed a priori. An order-preserving transformation gives the same vertex bound and $O(k^2\log(k+2))$-bit kernels for constrained and unconstrained ultrametric violation distance.
+\end{abstract}
+
+\section{Model and results}
+
+Let $G$ be the complete graph on a finite ground set $V$ of size $n$. For every unordered pair $e$, let $M_e$ be the observed nonnegative rational distance, and let $[A_e,B_e]$ be its prescribed nonnegative rational interval. The objective is to modify at most $k$ observations to meet all intervals and form a metric, or an ultrametric. We allow the nonnegative pseudometric convention, or require strictly positive distances between distinct points, as specified by the instance.
+
+Bandyapadhyay, Lochet, Lokshtanov, Saurabh, Sonar, Surianarayanan and Xue~\cite{B} established induced, solution-lifting kernels of at most $6k$ points for metric violation distance and $7k$ for interval metric violation in their model $M_e\in[A_e,B_e]$. Their Section~8 explicitly asks whether these constants can be improved. Their construction is based on packing bad triangles and matching core edges to outside witnesses. We use precisely their reduction, but count its matched witnesses and mandatory outside witnesses simultaneously. We also allow forced changes when an observed value is outside its interval.
+
+\begin{theorem}\label{main}
+Metric and interval metric violation distance admit a polynomial-time induced, solution-lifting reduction to at most $4k$ points, or a decision that the instance is infeasible within budget. More precisely, if $t$ observations must be changed merely to meet their individual intervals or positivity requirement, the bound is $4k-2t$.
+
+For the optimization problem, without knowing $\OPT$ in advance, the same reduction retains at most $4\OPT-2t$ points whenever a feasible repair exists. Every feasible support on the reduced instance lifts without increase in size. The vertex reduction uses $O(n^3)$ arithmetic operations.
+\end{theorem}
+
+Here and below a support is a set of pairs allowed to change; pairs of a support may in fact retain their values. This convention preserves the decision and optimization problems.
+
+\section{Feasibility and the matching reduction}
+
+If an interval is empty, reject. For positive distances, reject if an upper endpoint is zero, and increase all lower endpoints to at least a common rational $\epsilon>0$ not exceeding every positive observed value and every upper endpoint. This does not change feasibility for positive metrics: any solution can be floored at $\epsilon$ off the diagonal, preserving triangle inequalities, fixed positive observations, and all upper bounds. It also preserves ultrametric inequalities. Zero observations must then be changed. For the nonnegative convention take $\epsilon=0$ and leave the lower endpoints unchanged.
+
+Let $J$ consist of all edges whose observed values lie outside their resulting intervals, and let $t=|J|$. These are mandatory support edges. Reject when $t>k$. The remaining budget is $k-t$, and we consider only optional supports $S\subseteq E(G)\setminus J$. Let
+\[
+ [a_S(e),b_S(e)]=
+ \begin{cases}
+ [A_e,B_e],&e\in J\cup S,\\
+ [M_e,M_e],&e\notin J\cup S.
+ \end{cases}
+\]
+Call a simple cycle bad for $S$ if it has an edge $h$ satisfying
+\[
+ a_S(h)>\sum_{e\in E(C)\setminus\{h\}}b_S(e).
+\]
+The metric feasibility criterion of~\cite[Lemma 2.4]{B} is that a support is feasible if and only if there is no bad cycle. Indeed, a bad cycle violates a necessary path inequality. Conversely, shortest-path distances in the complete graph with weights $b_S$ are at most $b_S$ on every pair and at least $a_S$, the latter because a shorter path would give a bad cycle. They are positive when all upper endpoints and all fixed distances are positive. Increasing an optional support only widens its intervals.
+
+We recall the source's key certificate lemma, with mandatory edges included in the allowed support.
+\begin{lemma}\label{chord}
+A bad cycle of minimum length in number of edges is a triangle if one of its vertices is incident with no edge of $J\cup S$.
+\end{lemma}
+\begin{proof}
+Otherwise a chord from such a vertex splits the cycle into paths $P_1,P_2$, with the heavy edge in $P_1$. The chord has equal lower and upper bounds $M$. If $M\le\sum_{e\in P_2}b_S(e)$, replacing $P_2$ by the chord gives a shorter bad cycle. If not, the chord and $P_2$ form a shorter bad cycle with the chord heavy. Both contradict minimality.
+\end{proof}
+
+Call a triangle initially bad if bad for the empty optional support. An initially bad triangle with no optional edges makes the instance infeasible. Otherwise greedily select a maximal family $\mathcal T$ of initially bad triangles with pairwise disjoint optional edge sets. Put $p=|\mathcal T|$, let $F$ be the union of their optional edge sets, and let $U$ contain the endpoints of $J$ and all vertices of these triangles. Necessarily
+\[
+ p\le k-t,\qquad |U|\le 2t+3p,
+\]
+and every initially bad triangle has an edge in $F$. Reject if the packing bound fails.
+
+For $z\notin U$ and $f=ab\in F$, call $z$ a witness for $f$ if $abz$ is initially bad. Call that witness incidence dominated if $abz$ ceases to be bad when the optional support is $\{f\}$. Let $\mathcal B$ be the set of outside vertices having at least one non-dominated witness incidence. For every $z\in\mathcal B$, fix such an incidence $zf$, $f=ab$. Any feasible optional support must contain $az$ or $bz$: neither selecting no edge of that triangle nor selecting only $f$ fixes it.
+
+Write $W=V\setminus(U\cup\mathcal B)$. Construct the bipartite graph $H$ between $W$ and $F$, with $zf$ an edge precisely when $z$ is a witness for $f$; every incidence of $H$ is dominated. Compute a maximum matching $M$ in $H$, and let $W_M$ be the matched vertices of $W$. The reduced instance, as in~\cite[Claim 4.4]{B}, is induced on
+\[
+ Y=U\cup\mathcal B\cup W_M.
+\]
+
+\section{The simultaneous packing estimate}
+
+The additional estimate is simple but useful. For each matching edge $zf\in M$, with $f=ab$, consider the initially bad triangle $abz$. All these triangles have disjoint edge sets: their core edges $f$ are different, and their other two edges each join $U$ to the distinct matched vertex $z\in W$. Every edge of such a triangle is optional, and every feasible optional support meets every one of the $|M|$ disjoint triangles.
+
+Independently, the side-edge requirement for every $z\in\mathcal B$ forces another optional support edge incident with that vertex and with the core. These edges are pairwise distinct, and disjoint from the matched witness triangles, because $\mathcal B$, $W$ and $U$ are disjoint. Therefore every feasible optional support satisfies the \emph{simultaneous} lower bound
+\[
+ |S|\ge |M|+|\mathcal B|.
+\]
+Reject if $|M|+|\mathcal B|>k-t$. Otherwise
+\[
+ |Y|=|U|+|\mathcal B|+|M|
+ \le 2t+3p+(k-t)
+ \le 4k-2t.
+\]
+The corresponding optimization bound follows by substituting $\OPT$ for $k$ in the two lower bounds, without needing its value to construct $Y$.
+
+\section{Solution lifting}
+
+For clarity we include the lifting argument of Bandyapadhyay et al.~\cite[Claim 4.4]{B}, which is unchanged except for the mandatory-edge bookkeeping. Restricting any feasible support to any induced instance cannot create a bad cycle. Conversely let $S$ be feasible on the induced instance on $Y$. All mandatory edges have both endpoints in $U$.
+
+Orient the nonmatching edges of $H$ from $W$ to $F$ and the matching edges from $F$ to $W$. Let $R=W\setminus W_M$, and let $A\subseteq W$ and $P\subseteq F$ be the sets reachable from $R$ on their respective sides. Then $P=N_H(A)$. The matching gives a bijection between $P$ and $A\setminus R$, since an unmatched vertex of $F$ reached from $R$ would yield an augmenting path.
+
+Delete from $S$ the set $D$ of optional edges incident with any vertex of $A\setminus R$, and put
+\[
+ S'=(S\setminus D)\cup P.
+\]
+For every $f\in P\setminus S$, its matching partner is a vertex $m(f)\in A\setminus R$. The initially bad triangle $f+m(f)$ lies entirely in $Y$, and must contain an edge of $S$ incident to $m(f)$, since $f\notin S$. Such side edges are distinct over the different $f$, so $|D|\ge |P\setminus S|$ and $|S'|\le |S|$. In addition, no vertex of $A$ is incident to an edge of $J\cup S'$.
+
+Suppose that a shortest bad cycle exists for $S'$ in the original instance. If it avoids $A$, it is contained in $Y$ (because $R\subseteq A$), and its intervals are only widened relative to $S$, which is impossible. If it contains $z\in A$, Lemma~\ref{chord} makes it a triangle. It is initially bad, so it contains an edge of $F$. Since $z$ is outside the core, that edge is its opposite edge $f$. Thus $zf\in E(H)$ and $f\in P\subseteq S'$. This witness incidence is dominated, contradicting badness of the triangle. Hence $S'$ admits a completion.
+
+All tests used to construct the reduction are triangle tests or matching computations. After the packing step, if $n\le 2t+4p$, keep the original instance: it already meets the asserted bound since $t+p\le\OPT$ (or $k$ in the decision case after the packing test). Otherwise $p<n/4$, so $|F|\le3p=O(n)$; the bipartite graph has $O(n)$ vertices and $O(n^2)$ edges, and augmenting-path matching takes $O(n^3)$ operations. Triangle enumeration and witness construction therefore give total $O(n^3)$ arithmetic operations. The support lift uses only alternating reachability and set operations. A distance completion is computed by an all-pairs shortest-path computation. This completes Theorem~\ref{main}. If no initially bad triangle exists but mandatory edges do, the construction still retains their endpoints. If there are no mandatory edges either, the observations already satisfy the triangle inequalities.
+
+\section{Constrained ultrametrics}
+
+Fomin, Golovach and More~\cite{F} gave an $O(k^2)$-point kernel for constrained ultrametric violation distance and asked about a linear-point kernel in the conclusion. Bandyapadhyay et al.~\cite[Corollary 6.1]{B} transferred their $6k$ result to the unconstrained ultrametric case by an order-preserving blow-up. The interval extension requires only the endpoints of the admissible intervals as additional ranks.
+
+\begin{theorem}
+Constrained and unconstrained ultrametric violation distance, including observations outside their prescribed intervals, admit solution-lifting induced reductions to at most $4k-2t$ points and a kernel of total encoding length $O(k^2\log(k+2))$ bits. The optimization version has at most $4\OPT-2t$ points.
+\end{theorem}
+\begin{proof}
+For any fixed support, ultrametric feasibility is equivalent to the absence of a simple cycle with
+\[
+ a_S(h)>\max_{e\in E(C)\setminus\{h\}} b_S(e).
+\]
+Necessity follows from the ultrametric path inequality and sufficiency from taking minimax path distances.
+
+Take the strictly increasing list $\lambda_1<\cdots<\lambda_L$ of all distinct initial observations and interval endpoints. Put $N=n+1$. Replace every occurrence of $\lambda_i$ by $N^i$. This preserves membership in each interval and hence the mandatory edges. On any cycle, the transformed heavy lower endpoint exceeds the sum of all other transformed upper endpoints if and only if its rank exceeds every other rank. In one direction, the largest other term is at most $N^{i-1}$ and there are at most $n-1$ terms. In the other, a rank at least $i$ alone contributes at least $N^i$. Thus every support has exactly the same feasibility in the transformed metric instance and in the original ultrametric instance.
+
+Apply Theorem~\ref{main} to the transformed instance. The induced vertex set and support lift transfer exactly, including to the original unscaled intervals. The blow-up uses polynomial-length integers. For the output, rank-compress the remaining observed values and interval endpoints directly, since only their order and equality affect the ultrametric cycle test. There are $O(k^2)$ values on the retained set, giving the encoding bound. The strict positive convention is handled by the initial floor before ranking.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{B}
+S. Bandyapadhyay, W. Lochet, D. Lokshtanov, S. Saurabh, C. Sonar, V. Surianarayanan, and J. Xue.
+\newblock How to fix a broken metric: A linear kernel, tight bounds, and tree metrics.
+\newblock \href{https://arxiv.org/abs/2610.07690}{arXiv:2610.07690v1}, 2026, especially Section~4, Claim~4.4, Corollary~6.1, and Section~8.
+
+\bibitem{F}
+F. V. Fomin, P. A. Golovach, and Y. H. More.
+\newblock Ultrametric violation distance: Polynomial kernel and FPT algorithm.
+\newblock IPEC 2026, article~29.
+\newblock \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.29}{doi:10.4230/LIPIcs.IPEC.2026.29}.
+\end{thebibliography}
+\end{document}
