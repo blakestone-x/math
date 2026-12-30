@@ -9,3 +9,6 @@ Singleton Min-Max Reachability Temporal Ordering is NP-complete even on weakly c
 The reduction gives an additive-one gap: distinguishing optimum equal to the trivial lower bound (maximum outdegree + 1) from optimum equal to that lower bound + 1 is NP-hard.
 
 This answers the directed structural parameter question raised immediately after Theorem 3 and in §4 of Enright–Meeks–Skerman, [arXiv:1802.05905v4](https://arxiv.org/html/1802.05905v4), [JCSS 2021](https://doi.org/10.1016/j.jcss.2020.08.001). Their DAG algorithm is the zero-feedback-number side of the dichotomy. This is a directed singleton-label result with the reachability bound part of the input, not a fixed-bound or undirected-tree hardness assertion.
+
+
+[Lean: actual padded graph and necessity direction](Lean/Necessity/README.md).

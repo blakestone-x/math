@@ -319,4 +319,6 @@
 
 | Probability | [Global strict sign and log-convex Bessel slope](Probability/Pemmasani-OccupationFacetBesselRemainder-GlobalStrictSign-LogConvexSlope-20261230/README.md): negative rate remainder at every positive parameter for unequal laws, with a global differential inequality and explicit upper bound; exact sharp cubic companion linked. |
 
+| Formal mathematics | [Directed temporal reachability reduction necessity](Graph-Algorithms/EnrightMeeksSkerman-SingletonTemporalReachability-DirectedFeedbackArcVertexOne-ParaNPHard-20261230/Lean/Necessity/README.md): literal padded graph, degree saturation, feedback layer structure, forced timing and vertex-cover extraction in 30 Lean declarations. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

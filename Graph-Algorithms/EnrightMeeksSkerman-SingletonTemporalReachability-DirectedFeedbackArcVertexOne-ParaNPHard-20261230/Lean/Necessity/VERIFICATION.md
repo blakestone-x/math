@@ -1,0 +1,3 @@
+# Verification
+
+2026-12-30: pinned Lean 4.30.0-rc1 (commit 714601baf118066cbf3f282361339c6d06665b2a), Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. The exact 18,168-byte module and independent importing checker both compiled from a fresh temporary build directory with matching outputs: 30 declarations, 60 matching source/import axiom reports, exit 0. No sorry/admit or new axioms. SHA-256 of EnrightFAS.lean: bfab69ba0353eca40a831428eafaa4e26ac2aab7d7835e47996e6c30cb22b1eb. The checked result is an actual finite graph and time-order necessity reduction; sufficiency and computational-complexity conclusion remain in the paper.
