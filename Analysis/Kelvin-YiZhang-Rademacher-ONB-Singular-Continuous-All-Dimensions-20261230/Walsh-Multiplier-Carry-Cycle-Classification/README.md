@@ -12,3 +12,5 @@ The paper identifies another false intermediate assertion (27 incomplete) in the
 Classical Walsh product basis and source Theorem1/Lemma3 bit projection are credited. Exponential scaling prior by Dutkay–Haussermann, Dutkay–Kraus and Dutkay–Han–Sun is distinct. This is a companion to the earlier same-source Rademacher result, not another source count.
 
 Both theorems received two independent analytic reviews. See VERIFICATION.md and run `node check.js` for the finite diagnostic. Priority remains provisional and the work has not been externally refereed.
+
+**General alphabet companion:** [Exact decidability of Walsh digit multipliers](General-Dyadic-Rational-Alphabet-Decidability/README.md), via rational finite-state reachability, Parseval linear programs and span tests; nonuniform product weights cannot support a Walsh ONB.

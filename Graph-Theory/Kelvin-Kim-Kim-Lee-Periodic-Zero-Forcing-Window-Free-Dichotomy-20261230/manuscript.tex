@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\width}{\operatorname{width}}
+\title{Zero forcing on periodic graph strips: window-free stabilization,\protect\\ finite forts and rational linear growth}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every connected locally finite graph with a translation acting on finite columns indexed by the integers, we prove that a finite zero-forcing seed has either finite closure or the entire infinite graph as its closure. The infinite zero-forcing number is finite exactly when the graph has no nonempty finite fort. In that case all sufficiently long cyclic quotients, including twisted quotients, have the same zero-forcing number as the cover; an explicit sufficient threshold needs no window hypothesis. Otherwise their zero-forcing numbers grow linearly. For untwisted quotients the exact sequence is eventually affine with a common rational slope and periodic intercept. We also construct a finite-state decision procedure for finite forts and a rational bivariate generating series counting all labelled zero-forcing sets in the quotients. The proofs combine a finite reversal of forcing chains, a connected-closure gap bound, and a local fort-mask automaton.
+\end{abstract}
+
+\section{Setting and prior results}
+Let $G$ be a connected, locally finite, simple undirected graph whose nonempty finite columns $V_i$, $i\in\Z$, partition its vertices. Let $\sigma$ be an automorphism carrying $V_i$ onto $V_{i+1}$. Put $m=|V_0|$ and let $h\ge1$ be the maximum absolute column difference across an edge. The span $h$ is finite by periodicity and local finiteness. We write $V[a,b]$ for the union of the columns in an integer interval. If $\tau$ is any shift by $n>2h$ (an automorphism carrying $V_i$ onto $V_{i+n}$), put $G_{n,\tau}=G/\langle\tau\rangle$; $G_n$ denotes $\tau=\sigma^n$. The quotient map is a local bijection of neighbor sets, since distinct translates move by more than $2h$ columns.
+
+From an initial black set $S$, a black vertex with exactly one white neighbor may force that neighbor black. The closure $\cl(S)$ is the union of the successive parallel-round black sets. The zero-forcing number $Z(G)$ is the minimum size of a forcing set, interpreted as infinity if no finite forcing set exists. A stalled set is its own closure. A fort is a nonempty set $F$ such that every vertex outside $F$ has either zero or at least two neighbors in $F$. Thus the complement of a fort is stalled, and a forcing set is exactly a set intersecting every fort. Indeed a missed fort remains white, whereas the nonempty complement of a proper closure is itself a fort.
+
+Kim, Kim and Lee \cite{KKL}, Theorem~4.8, prove eventual equality $Z(G_{n,\tau})=Z(G)$ assuming finite $Z(G)$ and a window property: every window of a specified length meeting a finite stalled set also meets its internal boundary. Their boundary monotonicity, covering closure identity, sheet-merging mechanism and first part of the full-tail argument (Proposition~2.7, Lemma~3.2, Theorem~3.6 and Lemma~4.4) are used below. We remove the window hypothesis, characterize the finite regime, and obtain the exact eventual affine-periodic law in the infinite regime. The subsequent numerical Petersen improvement of Krishnan, Ma and Zhang \cite{KMZ} is prior and is not sharpened here. The fort-hitting characterization is classical \cite{FH,BFH}; forcing-chain reversal in finite graphs and regular-language/transfer-matrix techniques are also classical ingredients.
+
+\section{Infinite closures and finite forts}
+Choose an integer $r\ge1$ so that any two vertices in $V_0\cup V_1$ are joined by a path within $V[-r,r]$. Such an $r$ exists by connectivity and finiteness. Translations and concatenation imply that any two vertices in $V[a,b]$ are joined within $V[a-r,b+r]$.
+
+For a vertex set $B$ write $\partial B=\{v\in B:N(v)\nsubseteq B\}$. From a finite seed, each finite round has finitely many black vertices. In a round every forcer leaves the boundary, and each new black vertex has a forcer, so the internal boundary never increases. Thus $|\partial\cl(S)|\le |S|$: any finite subset of the final boundary occurs in one finite round and lies in that round's boundary. The closure is stalled by local finiteness. If $X=\cl(S)$ is infinite, it is unbounded on one side. Beyond the finite boundary, propagation along the paths just described shows that $X$ contains a complete halfline of columns. This part is the argument of \cite[Lemma~4.4]{KKL}, without using its assumption of finite $Z(G)$.
+
+\begin{theorem}\label{thm:closure}
+Every finite seed has either finite closure or closure equal to $G$. Moreover $Z(G)<\infty$ if and only if $G$ has no nonempty finite fort; in that case $Z(G)\le2hm$.
+\end{theorem}
+\begin{proof}
+First suppose $X=\cl(S)$ is infinite and, reversing the column indexing if necessary, contains a complete right halfline. Any finite fort could be translated arbitrarily far within that halfline and away from $S$, which is impossible since a missed fort remains white. If $X$ is also unbounded to the left, it contains both complete tails. Its complement is then finite, and if nonempty is a fort, also impossible. Thus, unless $X=G$, it is bounded below in columns.
+
+Serialize the finite rounds of forces, choosing exactly one forcer per newly black vertex and discarding redundant forces. Each vertex forces at most once, and each vertex outside $S$ in $X$ has exactly one chosen incoming force. Strict time order therefore partitions $X$ into at most $|S|$ disjoint finite or one-way infinite forcing chains rooted in $S$. At most $|S|$ vertices are terminal, i.e., never perform a force.
+
+Choose $a$ far enough to the right that every column strictly greater than $a-2h$ lies entirely in $X$ and beyond every terminal vertex. Since $X$ is bounded below, there are only finitely many original force sources at columns $\le a$. Let $t_0$ be after all their force times. Consider an original force $u\to v$ at time $t>t_0$. Its source has column $>a$. The vertex $v$ and every neighbor $w\ne u$ of $v$ lie in $X$, beyond terminal vertices, and have outgoing forces later than $t$. For $v$ this follows from its activation at $t$. For $w$, any earlier outgoing force would have occurred while its neighbor $v$ was white, so would necessarily have targeted $v$, contradicting the unique activation of $v$ at $t$.
+
+For any integer $b>a$, start with the entire halfline $V[b,\infty)$ black. Reverse, in decreasing original time, the finite list of original events with time $>t_0$ and source column $<b$. At a reversed event $v\to u$, $v$ and every neighbor of $v$ other than $u$ are black: their columns are either $\ge b$ or their later outgoing events have already been reversed. Thus the reverse force is legal unless $u$ is already black, in which case skip it. Every selected source becomes black. Choose $a'>a$ beyond all early force sources, terminal vertices and the beginning of the full tail. Every vertex in columns $\ge a'$ is a late source, so this reversal colors $V[a',\infty)$ for all $b>a'$. Translating by $\sigma^{-b}$ shows that starting from $V[0,\infty)$, arbitrary negative columns can be forced.
+
+All targets of a finite forcing chronology from this right halfline are negative-column vertices. Their forcers have columns $\le h-1$ and all neighbors of those forcers have columns $\le2h-1$. All initially black vertices needed in such a chronology therefore belong to the finite collar $V[0,2h-1]$. Replay the chronology starting only from that collar. It forces every prescribed negative vertex. A translate of this collar lies within the original right tail of $X$, so stalled $X$ contains all columns to its left as well. Hence $X=G$, proving the first assertion.
+
+If a finite fort exists, a translate misses any given finite seed, so $Z(G)=\infty$. Conversely suppose no finite fort exists and let $S=V[0,2h-1]$. If $X=\cl(S)$ is finite, choose $L$ sufficiently large so that $X$ and $\sigma^L X$ do not touch (have no common vertex or connecting edge) and leave a nonempty gap. Their union $U$ is stalled, since a black vertex's white-neighbor count is its count within its own non-touching component. Set
+\[
+ F=(V(G)\setminus U)\cap V[2h,L-1].
+\]
+It is nonempty and finite. Other white vertices have columns $\le-1$ or $\ge L+2h$, because both complete collar bands are black. Their distance in columns from $F$ is at least $2h+1$, so no vertex neighbors both $F$ and another white vertex. Any vertex outside $F$ with a neighbor in $F$ belongs to $U$, and its count of neighbors in $F$ equals its count outside $U$, which is not one. Hence $F$ is a finite fort, a contradiction. Therefore the collar closure is infinite, hence all of $G$ by the first assertion.
+\end{proof}
+
+\section{Window-free stabilization}
+\begin{theorem}\label{thm:stabilize}
+Suppose $k=Z(G)<\infty$. Let $w$ be the column width of any minimum forcing seed, and put $g=2r+h+w+1$. For every shift by $n$ satisfying
+\[
+ n>2h,\qquad n\ge gk+h+1,
+\]
+one has $Z(G_{n,\tau})=k$. In fact $Z(G_{n,\tau})\le k$ for all $n>2h$. If a finite fort has width $w_F$, then for every $n>2h$,
+\[
+ Z(G_{n,\tau})\ge \left\lfloor\frac{n}{w_F}\right\rfloor .
+\]
+These assertions are uniform over shifts $\tau$ by $n$.
+\end{theorem}
+\begin{proof}
+The local covering bijection implies $\cl(\pi^{-1}(S))=\pi^{-1}(\cl(S))$ by induction on the parallel rounds. Consequently the image of a forcing set in $G$ forces the quotient. This gives the upper bound.
+
+We prove a width estimate without the window assumption of \cite{KKL}. Translate a minimum seed so its columns lie in $[0,w-1]$. If a finite stalled set $X$ meets the core $[a+r,b-r]$ of a boundary-free interval $[a,b]$ of $g$ consecutive columns, local connecting paths within $[a,b]$ show that every vertex of the core lies in $X$. The core contains $w$ consecutive columns, hence a translate of the forcing seed, a contradiction to finiteness. In particular a connected $X$ cannot cross a boundary-free interval of length $g$: a connecting path whose edges span at most $h$ columns must meet the core, whose length exceeds $h$.
+
+Let $X$ be nonempty, finite, connected and stalled, with boundary size at most $s$. Its leftmost and rightmost columns are $L,R$. Its boundary has distinct columns $d_1<\cdots<d_l$, where $1\le l\le s$ (connected infinite $G$ has an edge from any nonempty finite proper set to its complement). Consecutive $d_i$ differ by at most $g$, by the preceding crossing argument. Also $d_1-L\le g$, since otherwise the interval starting at $L-r$ of length $g$ is boundary-free and has $L$ in its core, a contradiction. The symmetric argument gives $R-d_l\le g$. Thus
+\[
+ \width(X)=R-L+1\le g(l+1)+1\le g(s+1)+1.
+\]
+By Theorem~\ref{thm:closure}, a seed of size $s<k$ has finite closure, and its boundary has size at most $s$. If connected, its closure therefore has width at most $gk+1$.
+
+For completeness we apply the sheet-merging argument of \cite[Theorem~3.6]{KKL}. Lift each of the at most $k-1$ distinct quotient seeds to a representative, initially forming singleton seed clusters. The closure of each cluster is finite and connected. Distinct translates of the same cluster closure cannot touch: their column ranges are separated by at least $n-(gk+1)+1\ge h+1$. Whenever closures of two different cluster translates touch, shift one cluster by a power of $\tau$ and merge. The total seed count stays at most $k-1$ because the images of the seed clusters are disjoint. The merged closure stays connected because it is the closure of the union of the touching connected closures. After finitely many merges, all translates of all remaining cluster closures are pairwise non-touching. Their union is stalled, and by monotonicity equals the closure of the full preimage of the quotient seeds. It is a disjoint union of finite non-touching connected sets, so cannot be all of connected infinite $G$. The covering identity shows that the quotient seeds were not forcing. This proves the lower bound for finite $k$ (the case $k=1$ is immediate).
+
+If a finite fort $F$ exists, its quotient image is a fort: its full preimage is a union of translates of $F$, itself a fort, and the local covering bijection carries the neighbor-count condition down. Place $\lfloor n/w_F\rfloor$ translated copies of $F$ in disjoint column windows inside a fundamental interval of $n$ columns. Their images remain disjoint even for a twisted shift. A forcing seed intersects each fort, proving the stated lower bound.
+\end{proof}
+
+\section{Effective decision for finite forts}
+\begin{theorem}\label{thm:decide}
+Put $Q=2^{2hm}$. The existence of a nonempty finite fort in $G$ is decidable by reachability in a directed graph on $Q$ states. When there is such a fort, there is one of width at most $Q$. Hence in the infinite-$Z(G)$ regime every quotient satisfies $Z(G_{n,\tau})\ge\lfloor n/Q\rfloor$ for $n>2h$.
+\end{theorem}
+\begin{proof}
+Identify every column with $V_0$ via $\sigma^i$. The graph prototype is a finite table of neighbor types and integer offsets in $[-h,h]$. A putative fort is encoded by a sequence of masks (subsets of $V_0$). Whether each outside vertex in a column satisfies the fort condition depends only on the $2h+1$ neighboring column masks.
+
+Construct a directed de Bruijn graph on words of $2h$ masks. A transition shifts the word left and appends one mask, permitted precisely when the local fort predicate holds at the central column of the resulting length-$2h+1$ window. Let $0$ be the all-empty state. A finite fort, padded by empty masks on both sides, gives a closed walk based at $0$ visiting a nonzero state. Conversely reading such a walk and padding by empty masks gives a nonempty finite fort: the tested windows satisfy the predicate and every other window is entirely empty. Thus a finite fort exists exactly when the strongly connected component of $0$ contains another state.
+
+A shortest closed walk based at $0$ visiting a nonzero state has no internal $0$ (otherwise split it) or repeated internal vertex (otherwise remove a repeated segment retaining its endpoint). Its length is at most $Q$. The appended mask sequence therefore has support width at most $Q$; indeed its final $2h$ masks are empty. Apply Theorem~\ref{thm:stabilize}.
+\end{proof}
+
+The exact finite value of $Z(G)$ is also computable in the no-fort regime. For each seed size below the first infinite closure, there are finitely many translation types of seeds with nonempty connected closure. This follows inductively: singleton seeds have finitely many types; for a larger connected closure, merge touching closures starting from singleton clusters. If the process stops before all clusters merge, their non-touching stalled union equals the whole closure, contradicting its connectedness. Thus the last merge combines two smaller seed clusters; for each pair of finite closure types only finitely many relative translations make them touch. Enumerate these merges and run their closures. When no finite fort exists, a closure is either finite and terminates, or contains a full $2h$-column collar at a finite time, certifying it is infinite and hence all of $G$. The enumeration stops by size $2hm$ by Theorem~\ref{thm:closure}, giving a minimum seed and the explicit bound of Theorem~\ref{thm:stabilize}. No efficiency claim in $h,m$ is made.
+
+\section{Rational generating series and exact eventual law}
+\begin{theorem}\label{thm:affine}
+For untwisted quotients $G_n$, there exist computable rational $\alpha\ge0$, integer period $p\ge1$, rationals $b_0,\dots,b_{p-1}$ and threshold $N$ such that
+\[
+ Z(G_n)=\alpha n+b_{n\bmod p}\qquad(n\ge N).
+\]
+If $Z(G)<\infty$, then $\alpha=0$ and all $b_j=Z(G)$. Otherwise $1/Q\le\alpha\le m$. Furthermore, with $P_n(x)=\sum_{S\text{ forcing in }G_n}x^{|S|}$ the labelled zero-forcing polynomial, the series $\sum_{n>2h}P_n(x)t^n$ is rational.
+\end{theorem}
+\begin{proof}
+Encode any initial seed by its length-$n$ word $S_0\cdots S_{n-1}$ of masks. It fails to force exactly when a nonempty cyclic fort word $F_0\cdots F_{n-1}$ exists, disjoint from the seed masks columnwise. The fort test is the local length-$2h+1$ window predicate above. A finite machine over paired seed and fort masks recognizes exactly these witnesses: store the initial and most recent $2h$ letters, check each completed window as it arrives, check the remaining wrapping windows at the end, and record whether a nonempty fort mask appeared. A truncated length counter excludes $n\le2h$. For $n>2h$ the different offsets give distinct neighbor positions, so the window test counts actual neighbors correctly. Forgetting fort masks yields a nondeterministic finite machine; determinization and complement within lengths $n>2h$ gives a deterministic machine recognizing exactly the forcing seed words.
+
+For its finite state set, let $T(x)_{uv}$ be the sum of $x^{|a|}$ over mask letters $a$ carrying state $u$ to $v$, and let $i,f$ be the start and acceptance indicator vectors. Then the rational series
+\[
+ i^{\mathsf T}(I-tT(x))^{-1}f
+\]
+counts the accepted words by length and seed size, each exactly once. This proves the generating-series assertion using the polynomial of \cite{Boyer}.
+
+The length--cost image of this regular language is a finite union of linear sets in $\N^2$. Here is the elementary semilinearity argument. Map a letter to $(1,|a|)$ and construct a regular expression by state elimination. Finite unions and coordinatewise sums preserve finite unions of sets of form $c+\sum_j\N b_j$. Star also preserves this class: for each subset of component indices used at least once, take the sum of their base vectors, then allow arbitrary additional copies of these base vectors and all their period generators. Include zero for the empty subset. This proves the assertion constructively.
+
+Each linear set lies in $0\le\text{cost}\le m\cdot\text{length}$, so nonzero period vectors $(l_j,w_j)$ have positive length. For a component with at least one such vector, choose $(l_*,w_*)$ of least density $\rho=w_*/l_*$. On each feasible length residue modulo $l_*$, cost minus $\rho$ times length has a minimum: it is a fixed base excess plus a sum of nonnegative rational multiples of $1/l_*$. Choose a representation attaining that minimum; adding copies of $(l_*,w_*)$ realizes it at all sufficiently large matching lengths. Thus that component has an exact eventual affine minimum on each feasible residue. The minimum excess and a smallest witness length can be found using shortest paths on the $l_*$ residues with edges of increment $l_j$ and nonnegative weight $w_j-\rho l_j$, retaining a witnessing path. Singleton components affect only finitely many lengths. Taking a common multiple of the finitely many periods, the minimum over components eventually selects the least slope and then least intercept on each residue. Every sufficiently large length is feasible (the all-black word is accepted). This yields computable eventual residuewise affine expressions.
+
+It remains to prove that their slopes agree. Identify the $n$ shared columns of $G_n$ and $G_{n+1}$, and mark the first and last $h$ shared columns, together with the new column in $G_{n+1}$. All adjacency changes in shared columns have both endpoints in the marked set, and the added column has no neighbor in an unmarked column. Starting from a forcing seed in either graph, transfer its shared vertices and make all marked vertices of the target graph black. Replay its forces: if a target outside the marked region is still white, its forcer was not deleted and any changed neighbors are marked black (or deleted), so the force remains valid. Forces by a deleted vertex can only have marked targets and need not be replayed. Hence
+\[
+ |Z(G_{n+1})-Z(G_n)|\le(2h+1)m
+\]
+for sufficiently large $n$. Unequal slopes on adjacent residues would make this difference unbounded; traversing all residues proves that their slopes coincide. The finite case follows from Theorems~\ref{thm:closure}--\ref{thm:stabilize}; the infinite case has the lower bound of Theorem~\ref{thm:decide} and the trivial upper bound $mn$. This completes the proof.
+\end{proof}
+
+For arbitrary twists, a similar marking argument gives $|Z(G_{n,\tau})-Z(G_n)|\le2hm$, since twists affect only adjacency across the seam. Thus the common linear slope persists with bounded error, although deliberately varying twists need not have a periodic intercept. All results concern one-dimensional periodic strips, not general multidimensional quotients.
+
+\begin{thebibliography}{9}
+\bibitem{KKL} Y. H. Kim, Y. Kim and B. Lee, \emph{Stabilization of zero forcing numbers of finite quotients of periodic graphs}, arXiv:2611.13244v2, 25 Nov. 2026.
+\bibitem{KMZ} A. Krishnan, H. Ma and W. Zhang, \emph{Zero forcing in generalized Petersen graphs: improved stabilization and sharp small-step thresholds}, arXiv:2610.24059v2, 2 Dec. 2026.
+\bibitem{AIM} AIM Minimum Rank--Special Graphs Work Group, \emph{Zero forcing sets and the minimum rank of graphs}, Linear Algebra Appl. 428 (2008), 1628--1648.
+\bibitem{FH} C. C. Fast and I. V. Hicks, \emph{Effects of vertex degrees on the zero-forcing number and propagation time of a graph}, Discrete Appl. Math. 250 (2018), 215--226. DOI: 10.1016/j.dam.2018.05.002.
+\bibitem{BFH} B. Brimkov, C. C. Fast and I. V. Hicks, \emph{Computational approaches for zero forcing and related problems}, European J. Oper. Res. 273 (2019), 889--903. DOI: 10.1016/j.ejor.2018.09.030.
+\bibitem{Boyer} K. Boyer et al., \emph{The zero forcing polynomial of a graph}, Discrete Appl. Math. 258 (2019), 35--48. DOI: 10.1016/j.dam.2018.11.033.
+\end{thebibliography}
+\end{document}

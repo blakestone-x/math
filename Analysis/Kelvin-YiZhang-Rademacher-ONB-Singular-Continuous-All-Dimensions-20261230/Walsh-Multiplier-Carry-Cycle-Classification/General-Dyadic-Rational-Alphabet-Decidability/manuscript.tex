@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{A finite exact decision procedure for Walsh digit multipliers with rational Bernoulli weights}
+\author{Blake Stone\\Kelvin mathematical research project}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For arbitrary dyadic digit alphabets with strictly positive rational Bernoulli weights, and arbitrary finite input digit alphabets containing zero, we give an exact decision procedure for orthogonality and completeness of integer-multiplied Walsh families. The method combines finite carry reachability, a rational fixed-point linear program justified by Bessel's inequality, and finite-dimensional linear span. A negative decision produces explicit finite witnesses. No local spectral assumption is required.
+\end{abstract}
+\begin{theorem}
+Let $B=2^m$, $m\ge1$, and let $D\subseteq\{0,\ldots,B-1\}$ have at least two elements, with positive rational weights $p_d$ summing to one. Let $\mu$ be the law of $\sum_{j\ge0}d_j B^{-j-1}$ for independent digits with law $p$. For $A\subseteq\{0,\ldots,B-1\}$ containing zero, define
+\[
+\Lambda_A=\left\{\sum_{j\ge0}a_jB^j:a_j\in A,\ a_j=0\text{ eventually}\right\}.
+\]
+For every positive integer $t$, a finite rational algorithm decides whether $(w_{t\lambda})_{\lambda\in\Lambda_A}$ is orthonormal in $L^2(\mu)$ and, if so, whether it is complete. In the two negative cases it respectively produces distinct finite input strings with nonzero inner product or a finite tensor-product Parseval witness.
+\end{theorem}
+\section*{Digit coordinates}
+Write $a_i,d_i$ for the binary digits in increasing significance of $a,d\in[0,B)$. With the Paley convention of Yi and Zhang \cite{YZ}, put $\chi_a(d)=(-1)^{\sum_{i=0}^{m-1}a_i d_{m-1-i}}$. The ambiguity of positional expansions occurs on a null set, since at least two digit probabilities are positive. Thus digit coding identifies the probability space modulo null sets with the iid digit product, and $w_n=\prod_j\chi_{n_j}(d_j)$, using the base-$B$ digits of $n$.
+
+Let $\psi_0=1,\psi_1,\ldots,\psi_{L-1}$, $L=|D|$, be a real orthonormal basis of the local $L^2(D,p)$. Rational Gram--Schmidt before normalization gives each $\psi_b$ as a rational vector divided by the square root of a positive rational. Hence
+\[
+|\langle\chi_z,\psi_b\rangle|^2\in\mathbb Q,\qquad
+\langle\chi_z,\chi_{z'}\rangle\in\mathbb Q .
+\]
+The finite tensor products $\Psi_w=\prod_j\psi_{b_j}(d_j)$, where $w$ is a finite word $(b_j)$ continued by zeros, form an orthonormal basis (identifying trailing-zero repetitions), by density of finite-cylinder functions.
+
+\section*{Orthogonality}
+For input digit $a$ and carry $c$, set
+\[
+ z(c,a)=(c+ta)\bmod B,\qquad F(c,a)=\lfloor(c+ta)/B\rfloor.
+\]
+Starting at zero, the reachable carry set $C$ is finite: all states lie between zero and $\lfloor t\max A/(B-1)\rfloor$, an invariant interval. A finite input word continued by zeros drains its carry to zero and outputs precisely the digits of its multiplier.
+
+Use a paired state $(c,c',\delta)$, where $\delta$ records whether the two input strings have differed. Retain a transition on $(a,a')$ only if $\langle\chi_{z(c,a)},\chi_{z(c',a')}\rangle\ne0$, update both carries and replace $\delta$ by $\delta\lor(a\ne a')$. Call a state accepting if $\delta=1$ and the forced simultaneous zero-input drain has no zero local inner-product factor. Orthogonality fails exactly when an accepting state is reachable from $(0,0,0)$. Indeed, pad the finite strings to the same length; the inner product is the product of their local overlaps through the common drain. The flag detects distinct integers, and a unit Walsh function always has norm one. Reachability gives a finite witness if orthogonality fails.
+
+\section*{Completeness}
+Assume orthogonality. For each local target index $b$, form the nonnegative rational matrix indexed by $C$,
+\[
+ T_b(c,c')=\sum_{\substack{a\in A\\F(c,a)=c'}}
+ |\langle\chi_{z(c,a)},\psi_b\rangle|^2.
+\]
+Let $v(c)$ be the product of squared overlaps with $\psi_0$ during the forced zero-input drain from $c$; $v(0)=1$. The zero-input summand gives $T_0v\ge v$. For a target word $w=b_0\cdots b_{\ell-1}$ write $T_w=T_{b_0}\cdots T_{b_{\ell-1}}$. For each $j\ge0$,
+\[
+ e_0^\top T_w T_0^j v
+ =\sum_{\substack{\lambda\in\Lambda_A\\ a_i=0\, (i\ge \ell+j)}}
+ |\langle w_{t\lambda},\Psi_w\rangle|^2\le1.
+\]
+The equality follows by expanding each slot independently and then draining; a unique length-$\ell+j$ padded representation counts every such integer exactly once. The bound is Bessel's inequality.
+
+For each reachable $c$, choose a reaching input prefix. At every output slot one may select a local target basis element with nonzero overlap. The corresponding row $r=e_0^\top T_w$ has $r(c)>0$. Thus $r(c)(T_0^jv)(c)\le1$ for every $j$. As $T_0$ is nonnegative, the iterates increase componentwise and are bounded in every reachable coordinate. Their limit $x$ satisfies $x\ge v$, $T_0x=x$. Any other solution $y\ge v$ of $T_0y=y$ dominates $T_0^jv$ by positivity, hence dominates $x$. Therefore $x$ is the unique minimizer of the rational linear program
+\[
+ \min\sum_{c\in C}y(c)\quad\text{subject to}\quad
+ y\ge v,\quad T_0y=y.
+\]
+It is computable exactly by rational linear programming. No rate of convergence of the iterates is needed.
+
+By monotone summation over input length, the full Parseval sum of $\Psi_w$ is $e_0^\top T_w x$. To test equality to one for every finite $w$, augment $T_b$ to $\widetilde T_b=\operatorname{diag}(T_b,1)$, start with $(e_0^\top,1)$ and close its row span under right multiplication by all $\widetilde T_b$. The span has dimension at most $|C|+1$. Retaining a word label with each newly independent row gives a finite basis consisting of actual word-generated rows. All target words have Parseval sum one exactly when every basis row annihilates $(x,-1)^\top$. Otherwise its recorded word is an explicit strictly deficient Parseval witness. The target functions span a dense subspace, so this condition is equivalent to completeness. Trailing target zeros are harmless since $T_0x=x$. This proves the theorem.
+
+\section*{A necessary condition for any Walsh basis}
+The completeness decision has an immediate preliminary obstruction, valid even for arbitrary positive real weights. If any indexed Walsh family is an orthonormal basis on this iid digit space, then the weights $p_d$ are uniform. Indeed fix any unit tail function $g$ independent of the first digit and, for each $d\in D$, take the unit vector $f_d=1_{\{d_0=d\}}g/\sqrt{p_d}$. Every Walsh function factors as $\chi_z(d_0)\chi_{\rm tail}$ with $|\chi_z(d)|=1$. Parseval therefore gives
+\[
+ 1=\sum_\lambda |\langle f_d,w_\lambda\rangle|^2
+ =p_d\sum_\lambda|\langle g,\chi_{{\rm tail},\lambda}\rangle|^2.
+\]
+The sum is independent of $d$ and is finite by this equality for any one $d$. Thus all $p_d$ coincide. This elementary Parseval obstruction applies to every choice of Walsh indices, not only digit multipliers. We use it as a prior-independent elementary observation rather than a separate novelty claim. Nonuniform rational weights remain within the exact orthogonality decision, but can never pass completeness.
+
+\section*{Scope and prior work}
+The source's Paley convention, finite product Walsh structure and special multiplier setting are prior \cite{YZ}. Our companion extends the special two-digit carry-cycle analysis to arbitrary dyadic digit and input alphabets with rational positive weights, including orthogonality for nonuniform weights and alphabets without a local spectrum. Finite automata reachability, rational linear programming, Bessel--Parseval, and the finite-span equivalence of linear representations of rational series \cite{BR} are classical tools, not new results here. Related cycle criteria for exponential spectra on Cantor measures \cite{DH,DK} concern a different basis problem. The number of carry states is bounded in terms of numerical $B,t$; we make no polynomial-time claim in their bit lengths, nor claims for irrational weights, nondyadic bases or exponential spectra.
+
+\begin{thebibliography}{9}
+\bibitem{YZ} S.-F. Yi and M.-K. Zhang, arXiv:2612.46478v1, Definition 2, Theorem 1 and Lemma 3, \url{https://arxiv.org/abs/2612.46478}.
+\bibitem{BR} J. Berstel and C. Reutenauer, \emph{Noncommutative Rational Series with Applications}, Cambridge University Press, 2011.
+\bibitem{DH} D. Dutkay and J. Haussermann, \emph{Number theory problems from the harmonic analysis of a fractal}, J. Number Theory (2016), DOI:10.1016/j.jnt.2015.07.009.
+\bibitem{DK} D. Dutkay and I. Kraus, \emph{Scaling of spectra of Cantor-type measures and some number theoretic considerations}, arXiv:1609.01928v2.
+\end{thebibliography}
+\end{document}
