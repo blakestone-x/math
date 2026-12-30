@@ -1,0 +1,26 @@
+# Jalan pinwheel covering: exact base certificate and ternary induction ingredients
+
+Pinned Lean 4.30.0-rc1 and Mathlib. This checks the complete finite base lifetime theorem for periods (3,4,5,6,7), the exact cumulative potential bound on reachable base partial schedules, and the ternary upper induction algebra plus four tight seed words. It is not a full Lean formalization of the infinite schedule theorem or all recursively tripled lower templates.
+
+## Literal finite state machine and kernel certificate
+A state stores five cooldown counters in mixed-radix code with radices (3,4,5,6,7), range 0..2519. `cd` decodes, `encode` encodes, and `step` acts on a chosen base label 0..4 or hole action 5. The actual coordinate correspondence, bounded state update, reset to period−1 and decrement of all other counters are proved. `safe` is the set of valid codes with positive supplied rank. The two tables store rank = one plus a busy-only longest-path upper rank, and value = a potential-adjusted upper distance to next hole. Packed base-64 digits, in groups of 36, are only a compact encoding. Each digit is decoded exactly by integer division and remainder. Table generator (optional) independently constructs them by finite reachability and dynamic programming; the Lean proof does not trust that generator or a Python assertion. 
+
+`checked_all` uses **kernel decide +kernel** on a Boolean scan of all 2,520 state codes. The checked local conditions are:
+- each safe state has rank ≤35;
+- its hole successor is safe, and value(s)+φ(hole(s))≥1;
+- every hole successor has value(hole(s))+φ(hole(s))≤34;
+- each eligible busy successor is safe, has strictly smaller rank and value at least one smaller than at predecessor.
+Here φ=1 at the literal states (1,0,2,0,0) and (1,1,1,0,0), encoded respectively 924 and 1092. The all-state Boolean reflection is linked to the actual propositions by `checkB_correct`. Zero state is safe, and its rank is exactly 35. No claim that every safe state is reachable is needed: the closure certificate is sufficient for all states reached from zero.
+
+## Complete actual base finite-schedule upper and lower
+`BusyRun` is the inductive legal cooldown transition relation for any whole word of busy actions. Rank decreases on every legal step; `busy_maximum` proves at most 34 steps from any safe state. Actual word of length 34 from zero is checked (runBusy) and converted to BusyRun. More explicitly, `GapGood` defines the real finite word separation requirement: for every label occurrence at head, all later occurrences of that label in the tail have index difference at least its actual period (index+3), recursively. This is the standard all-pair separation formulation equivalent to the consecutive-occurrence formulation. `good_gaps_run` proves an arbitrary such finite word from zero is a legal cooldown run using a genuine waiting-time invariant for all its remaining occurrences. `exact_base_upper` proves every GapGood word has length at most 34; `exact_base_lower` proves a literal GapGood word of length 34. This is the full finite-schedule base lifetime theorem, not merely an isolated numerical checksum.
+
+## Hole potentials and tripling
+`hole_interval` proves for a post-hole safe state s, every legal busy segment through t followed by a hole has length+φ(s)≤34+φ(hole(t)). `hole_telescoping` proves the actual finite chain bound duration+φ(start)≤34*numberOfIntervals+φ(end). These are valid on all finite reachable histories by checked closure; the source's bi-infinite finite-memory replay bridge is prose.
+
+`GapChain` and `FilledInteriors` encode the literal arbitrary-level distance upper hypothesis and the requirement that consecutive erased interior holes are filled by the new period-(L+1) agent. `tight_new_gap` proves any such consecutive pair requires potential jump 0→1 and distance L+1; `at_most_two_filled` excludes three consecutive filled interior holes; `ternary_upper` proves the abstract factor-3 upper with endpoint potentials. The finite length and cross-boundary gap algebra for the new template is also checked (`tripling_lengths`, `tripling_boundary_gap`).
+
+The actual four designated seed words from states a=(0,0,0,4,0) and b=(1,0,2,0,0) are checked by kernel decide to give legal BusyRun, matching exact target after final hole, and correct length+potential identity. `seedWord_run`, `seedChain_run` prove every arbitrary finite matching chain of base templates is a legal run with the specified final state. The full recursive lower-template construction for earlier agents and the all-m result are not mechanized here, nor source f(k) maximization or infinite histories.
+
+## Reproduce
+Set MATHLIB_ROOT, LEAN_BIN and optionally MATHLIB_DEPS to exact pinned checkouts and executable, then run ./build.sh. Kernel checking the full 2,520-state certificate may take around one to two minutes depending on resources; no native_decide. The portable script checks revisions, compiles Full.lean in a fresh directory and independently imports via Check.lean. Exactly 36 source and 36 importer theorem axiom reports, only standard propext, Classical.choice, Quot.sound or fewer. Exact frozen source local stdin build exited zero, no warnings/errors. Independent root fresh replay required for release.
