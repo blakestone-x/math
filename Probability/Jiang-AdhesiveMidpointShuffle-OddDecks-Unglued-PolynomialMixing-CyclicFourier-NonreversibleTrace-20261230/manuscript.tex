@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Polynomial mixing of the unglued midpoint shuffle\\on every odd deck}
+\author{Blake Stone\\Independent research, with substantial AI assistance}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Jiang's unglued midpoint shuffle uses a binomial cut and merges its two packets according to midpoint keys. On an odd deck there are no tied keys, so the cut is the only randomness; Jiang explicitly leaves the odd-deck upper mixing bound untreated. We show irreducibility and aperiodicity for every odd deck, a squared-operator spectral gap of order at least \(n^{-9/2}\), and total-variation mixing time \(O(n^{9/2}(\log n+\log(1/\varepsilon)))\). The proof makes local three-cycles from near-central cuts, controls all cyclic translations by a binomial-window Fourier bound, and transfers the full classical random-transposition spectrum via a nonnormal trace comparison. No sharp polynomial exponent or cutoff is claimed.
+\end{abstract}
+
+\section{Model and theorem}
+Jiang \cite{jiang} defines the midpoint-interpolation shuffle \(\mathsf I_p\); we treat only its unglued case \(p=0\) on odd decks. At each step choose cut \(K\sim\operatorname{Bin}(n,1/2)\), and merge the two packets by sorting their midpoint keys. The source's Section 13.3 explicitly states that no upper theorem is claimed for odd-deck \(\mathsf I_0\); its elementary support-count argument gives a linear lower bound. The present upper bound closes the polynomial-mixing question, not the sharp order.
+
+Use \(n=2m+1\), with positions \(1,\ldots,n\) interpreted modulo \(n\). At cut \(k\) the first packet keys are \((i-1/2)/k\), \(1\le i\le k\); the second keys are \((j-1/2)/(n-k)\), \(1\le j\le n-k\). Let \(g_k\) send each old position to its rank in the sorted keys; \(g_0=g_n=\mathrm{id}\). Keys cannot tie when \(n\) is odd: the putative equality \((2i-1)(n-k)=(2j-1)k\) has opposite parity on its two sides. Put \(\pi_k=2^{-n}\binom nk\).
+
+For functions on \(S_n\) with the uniform norm, write \(R_gF(x)=F(xg)\), \(PF=\sum_k\pi_k R_{g_k}F\), \(Q=P^*P\), and let \(\mathcal E_Q(F)=\langle F,(I-Q)F\rangle\). Composition is right-to-left. Depending on the deck convention, the shuffle may be expressed as inverse increments or left convolution; inversion gives the corresponding right convention and \(P^*\) has the same singular values as \(P\). Our bounds cover these conventions.
+
+\begin{theorem}
+There are absolute positive constants \(c,C\) such that for every odd \(n\ge3\), the unglued midpoint shuffle is irreducible and aperiodic, and \(Q\) has a gap at least \(c n^{-9/2}\) on the zero-mean subspace. For every \(0<\varepsilon<1\),
+\[
+ t_{\mathrm{mix}}(\varepsilon)\le C n^{9/2}(\log n+\log(1/\varepsilon)).
+\]
+The one-card deck is trivial. The result concerns total variation from any deterministic start.
+\end{theorem}
+
+\section{Near-central cuts and three-cycles}
+Let \(\tau_t(i)=i+t\bmod n\). Complementary cuts merely exchange the roles of the two key sets, so for every cut
+\begin{equation}
+ g_k^{-1}g_{n-k}=\tau_k .
+ \label{eq:rot}
+\end{equation}
+For example, a card in the first packet of the complementary cut corresponds to that card's position plus \(k\) in the second packet of the original cut, with wraparound for the other packet. Hence \(Q\), the relative-increment convolution, has each rotation \(\tau_k\) with mass at least \(\pi_k^2\).
+
+At cut \(m\), the longer packet's keys alternate with the shorter packet's keys, starting with the longer packet. Thus
+\[
+ g_m(i)=2i\ (1\le i\le m),\qquad
+ g_m(m+j)=2j-1\ (1\le j\le m+1).
+\]
+Consequently \(R=g_m^{-1}g_{m+1}=\tau_m\), and \(U=\tau_1=R^{-2}\). Let \(C=g_m^{-1}g_{m-1}\).
+This relative permutation is odd. Inversions of \(g_k\) count comparisons where a second-packet key precedes a first-packet key. Simultaneously reflecting the packet indices swaps each strict comparison, hence exactly half the \(k(n-k)\) pairs are inversions. The two inversion counts for \(m,m-1\) differ by one.
+
+Set \(a=\lceil n/6\rceil\), \(b=\lceil n/3-1/2\rceil\), \(s=b+1-a\). For \(n\ge13\), straightforward midpoint arithmetic gives
+\begin{equation}
+ C(i)=
+ \begin{cases}
+ i,&1\le i<a,\\
+ i+m+1,&a\le i<b,\\
+ i+1,&b\le i<m+a,\\
+ i-m,&m+a\le i<m+b+1,\\
+ i,&m+b+1\le i\le n .
+ \end{cases}
+ \label{eq:piece}
+\end{equation}
+Here are the details. At cut \(m-1\), first-packet item \(i\) has \(i+\lfloor3(i-1/2)/(m-1)\rfloor\) second-packet items ahead, hence rank \(2i+\lfloor3(i-1/2)/(m-1)\rfloor\). The floor is \(0,1,2\) at thresholds \(a,b\). Second-packet item \(j\) has rank \(2j-\lceil3(j-1/2)/(m+2)\rceil\), where the ceiling is 1 for \(j\le a\), 2 for \(a+1\le j\le b+1\) and 3 thereafter. Its old position is \(m-1+j\). Apply \(g_m^{-1}\), sending even ranks \(2r\) to \(r\), odd ranks \(2r-1\) to \(m+r\), to obtain (2).
+
+Write \([A,B]=ABA^{-1}B^{-1}\). By (2),
+\[
+ H=[C,U]=(a,\ a+m+1)(b+1,\ m+b+1).
+\]
+Indeed \(H\) sends \(C(i-1)+1\) to \(C(i)\); except at the four translation breakpoints this fixes the input, including the seam. At the four breakpoints the displayed transpositions result.
+
+Translate the support of \(H\) by \(-a\); it becomes \(S=\{0,m+1,s,m+s\}\). We have \(2\le s\) and \(2s<m+1\) for \(n\ge13\). The ceiling bounds give \(s\le n/6+3/2\), \(s>n/6-1/2\), sufficient for \(n>15\); for 13 and 15 use \(s=2,3\), respectively. Thus \(S\cap(S+s)=\{s\}\): the four translated points are \(s,m+1+s,2s,m+2s\) without modular wraparound, and only \(s\) belongs to \(S\). The involutions \(H\) and \(H'=\tau_s H\tau_s^{-1}\) therefore share one support point. Their commutator is a three-cycle on that point and its two partners, since the two other disjoint transpositions cancel. These three positions are
+\[
+ \{b+1,b+1+m,b+1-m\}\pmod n .
+\]
+They are consecutive in the cyclic order of step \(m\) (coprime to \(n\)). Translation conjugacy gives every adjacent three-cycle of that order, in either orientation by taking inverses.
+
+\paragraph{Irreducibility, including small decks.}
+The extreme cuts \(g_1,g_{n-1}\) move the lone first or last card to the center \(x=m+1\). They give two cycles \(L_0,R_0\) of length \(m+1\) meeting only at the center. Their commutator is the three-cycle \((x,L_0(x),R_0(x))\). Conjugating by successive powers of \(L_0\) gives three-cycles on successive adjacent pairs in its orbit with common anchor \(R_0(x)\). They generate the alternating group on the left orbit together with that anchor: starting with one triple, each successive triple shares two old points and introduces a new point. The group generated by \(A_k\) and any three-cycle containing two old points and one new point is \(A_{k+1}\), by conjugating and inverting to get all triples of that form (\(A_k\) is two-transitive for \(k\ge4\), and the elementary \(k=3\) case follows using its cyclic group and inverses). Conjugations by successive powers of \(R_0\) then add the remaining right-side positions. Thus the generated group contains \(A_n\). For odd \(m\), \(g_1\) is odd; for even \(m\), \(g_2\) has \(n-2\) inversions in parity and is odd. Hence the group is \(S_n\). The identity cut occurs with positive probability, giving aperiodicity. This applies to every odd \(n\ge3\); finite small cases in the estimates below can be absorbed into an absolute constant by finite exponential convergence.
+
+\section{A Fourier comparison controlling arbitrary rotations}
+Take \(w=\lfloor\sqrt n\rfloor\). The binomial weights \(\pi_{m+j}\) for \(|j|\le w\) are at least \(c_0/\sqrt n\), by Stirling's bounds or by comparing to the central mass using the product of at most \(\sqrt n\) successive ratios, each at least \(1-C/\sqrt n\) for sufficiently large \(n\). Equation (1) implies that \(Q\) gives mass at least \(c_1/n\) to each \(\tau_{m+j}\). It also gives mass at least \(c_1/n\) to \(C\) and \(C^{-1}\) from the central cuts and symmetry. The Dirichlet form is one half the average of squared translation differences.
+
+Let \(\Pi\) be the orthogonal projection averaging all cyclic right translations. Decompose \(L^2\) by eigencharacters of \(\tau_1\), with angles \(\theta\in[-\pi,\pi]\) of the form \(2\pi k/n\) modulo \(2\pi\). On a character the sum of rotation deficits satisfies
+\[
+ \sum_{j=-w}^w(1-\cos((m+j)\theta))
+ \ge (2w+1)(1-|A_w(\theta)|),\qquad
+ A_w(\theta)=\frac{1}{2w+1}\sum_{j=-w}^w e^{ij\theta}.
+\]
+For sufficiently large \(w\),
+\[
+ 1-|A_w(\theta)|\ge c_2\min\{1,w^2\theta^2\}.
+\]
+To see this, when \(|\theta|\ge4\pi/w\), the sine quotient bound is
+\(|A_w|\le ((2w+1)|\sin(\theta/2)|)^{-1}\le1/8\).
+When \(|\theta|\le4\pi/w\), take two independent uniform integers \(J,J'\) from \([-w,w]\). Then \(1-|A_w|^2=\mathbb E(1-\cos((J-J')\theta))\). Restrict the positive difference \(d\) to \(1\le d\le w/(4\pi)\), where its probability is at least \(c/w\) and \(|d\theta|\le1\). Using \(1-\cos z\ge c z^2\) on \([-1,1]\) gives a lower bound \(c'w^2\theta^2\). Dividing by \(1+|A_w|\le2\) proves the claim. The finitely many smaller \(w\) have already been accounted for.
+
+For every nontrivial character \(|\theta|\ge2\pi/n\), so multiplying by the \(c_1/n\) rotation weights proves
+\[
+ \mathcal E_Q(F)\ge c_3 n^{-3/2}\|F-\Pi F\|_2^2.
+\]
+An arbitrary rotation fixes \(\Pi F\), and is unitary. Consequently, uniformly in \(t\),
+\begin{equation}
+ \|F-R_{\tau_t}F\|_2^2\le C n^{3/2}\mathcal E_Q(F),\qquad
+ \|F-R_{C^{\pm1}}F\|_2^2\le C n\mathcal E_Q(F).
+ \label{eq:cost}
+\end{equation}
+The second inequality uses the direct mass \(c_1/n\).
+
+\section{Compare to random transpositions squared}
+For a word of group elements, the norm of its translation difference is at most the sum of the individual translation difference norms, by telescoping and unitarity. The commutator construction and (3) therefore give a squared-difference cost at most \(C n^{3/2}\mathcal E_Q(F)\) for every adjacent three-cycle in the step-\(m\) cyclic order. The construction has bounded word length in arbitrary rotations and \(C^{\pm1}\).
+
+An arbitrary three-cycle is a word of \(O(n)\) adjacent three-cycles: relabel the step-\(m\) order as linear \(1,\ldots,n\), move the three selected labels successively to positions \(1,2,3\), freezing the earlier placed labels. Each move shifts the desired label left by two via the appropriate adjacent triple; if one step remains use a triple in the unfrozen suffix to move by one. There are always at least three positions in the suffix at these stages for \(n\ge5\). Conjugate the triple on the first three positions by this sorting permutation and its inverse. It follows that every arbitrary three-cycle has squared cost at most \(C n^{7/2}\mathcal E_Q(F)\). A pair of transpositions is an identity, a three-cycle, or a product of two three-cycles, using \((a b)(c d)=(a c b)(a c d)\) for distinct letters. It has the same cost bound up to the absolute constant.
+
+Let \(W\) be the uniform nonlazy random-transposition operator (no identity), and \(W^2\) its two-step operator. Averaging the pair comparison gives
+\begin{equation}
+ \mathcal E_{W^2}(F)\le C n^{7/2}\mathcal E_Q(F).
+ \label{eq:compare}
+\end{equation}
+The classical spectrum \cite{ds} is indexed by partitions \(\lambda\) of \(n\), with eigenvalues
+\[
+ r_\lambda=\frac{\sum_i\binom{\lambda_i}{2}
+             -\sum_j\binom{\lambda'_j}{2}}{\binom n2},
+\]
+and multiplicity \(d_\lambda^2\), where \(d_\lambda\) is the dimension of the corresponding irreducible representation. The trivial and sign characters give \(+1,-1\); others have \(|r_\lambda|\le(n-3)/(n-1)\). Indeed the row binomial sum is at most \(\binom{n-1}{2}\) and the column sum at least one outside the trivial partition; transpose exchanges signs. Thus \(W^2\) has gap of order \(1/n\) on the subspace of functions with zero conditional mean on each parity. Let \(M(F)\) be the conditional parity mean. Since \(W^2\) preserves parity, (4) yields
+\[
+ \|F-M(F)\|_2^2\le C n\mathcal E_{W^2}(F)\le C n^{9/2}\mathcal E_Q(F).
+\]
+The odd \(C\) swaps parity cosets, and Jensen's inequality gives
+\(\|M(F)-\mathbb EF\|_2^2\le\frac14\|F-R_C F\|_2^2\le Cn\mathcal E_Q(F)\).
+Adding the two orthogonal variances gives the claimed gap of \(Q\).
+
+\section{Full-spectrum trace and nonreversible mixing}
+A direct gap estimate from a point mass includes an unnecessary \(\sqrt{n!}\) factor. We instead retain the full character spectrum in (4).
+
+The constants and sign are both one-dimensional invariant spaces under \(P,P^*,Q,W^2\), and so is their orthogonal complement \(V\). On sign, \(Q\) has an eigenvalue in \([0,1-c/n]\) because the odd \(C\) has mass at least \(c_1/n\). On \(V\), the quadratic form comparison (4) means
+\(I-Q\ge a_0(I-W^2)\) with \(a_0=c' n^{-7/2}\le1\). Courant--Fischer minmax bounds the increasing eigenvalues of \(I-Q\) below by \(a_0\) times those of \(I-W^2\), including multiplicities. Since \(Q\) is positive semidefinite, for every positive integer \(t\), writing \(z=a_0t\),
+\[
+ \operatorname{Tr}(Q^t|_V)\le
+ \sum_{\lambda\ne(n),(1^n)} d_\lambda^2 e^{-z(1-r_\lambda^2)}.
+\]
+
+For each nontrivial non-sign partition set \(j=n-\max(\lambda_1,\lambda'_1)\ge1\). Each row or column binomial sum is at most \(n(n-j-1)/2\), so \(|r_\lambda|\le1-j/(n-1)\), implying \(1-r_\lambda^2\ge j/(n-1)\). Transpose if necessary to make the first row length \(n-j\). A standard tableau is determined by the choice and filling of the \(j\) entries outside that row; the row itself is forced in increasing order. Thus \(d_\lambda\le\binom nj j!\le n^j\), and there are at most \(2p(j)\le2^{j+1}\) partitions with this \(j\), by choosing the remaining partition of \(j\) and the orientation. It follows that
+\[
+ \operatorname{Tr}(Q^t|_V)\le
+  \sum_{j\ge1} 2^{j+1} n^{2j}e^{-zj/(n-1)}
+ =\frac{2x}{1-x},\quad x=2n^2e^{-z/(n-1)}<1.
+\]
+In particular if \(z\ge(n-1)(2\log n+\log(16/\varepsilon^2))\), then \(x\le\varepsilon^2/8\). With the sign contribution \(e^{-ct/n}\), the trace of \(Q^t\) on the constants' orthogonal complement is at most \(4\varepsilon^2\) when \(t\ge C n^{9/2}(\log n+\log(1/\varepsilon))\).
+
+For completeness the trace argument does not assume \(P\) normal. Let \(P_0\) restrict \(P\) to the constants' orthogonal complement. Finite-dimensional Schatten H\"older gives
+\[
+ \|P_0^t\|_{S_2}\le\|P_0\|_{S_{2t}}^t,\qquad
+ \|P_0^t\|_{\rm HS}^2\le\operatorname{Tr}((P_0^*P_0)^t).
+\]
+The squared Hilbert--Schmidt norm is precisely the sum of squared matrix entries of \(P^t-\Pi_{\rm const}\) in the normalized point-mass basis. Because \(P^t\) is convolution, its rows after subtracting uniform have identical squared norm. Thus the Hilbert--Schmidt square is \(|S_n|\sum_y(P^t(x,y)-1/|S_n|)^2\) for every fixed start \(x\), the exact chi-square distance from uniform. Total variation is at most half its square root. The trace bound proves the asserted mixing upper bound even for this nonnormal walk.
+
+\paragraph{Scope and verification.}
+The explicit odd unglued case of the source is addressed; no interpolation with positive adhesion, even-deck improvement, sharp exponent, or cutoff is established. The classical random-transposition spectrum, Fourier comparison and Schatten inequality are credited. Two independent internal mathematical audits of the full group and Fourier argument and the trace argument passed. Exact-rational midpoint diagnostics on odd \(n=3,\ldots,401\) independently checked the central formulas and commutators; the proof uses no finite-size extrapolation. The source archive contains its TeX and README, but not the verification scripts mentioned in its Section 12. Direct current source and targeted recent/historical priority screening found no exact matching odd-deck bound, but priority remains provisional. This is not peer review or a full Lean proof.
+
+\begin{thebibliography}{9}
+\bibitem{jiang} Y. Jiang, Adhesive riffle shuffles: simple one-parameter models, interpolation, and parameter-dependent mixing bounds, \href{https://arxiv.org/abs/2611.02092v1}{arXiv:2611.02092v1}, Nov.\ 1, 2026, Secs.\ 3 and 13.3.
+\bibitem{ds} P. Diaconis and M. Shahshahani, Generating a random permutation with random transpositions, \emph{Z. Wahrscheinlichkeitstheorie verw. Gebiete} 57 (1981), 159--179, Eq.\ (2.8), \href{https://doi.org/10.1007/BF00535487}{DOI}. Their with-replacement convention's eigenvalue is converted to the no-identity convention by \(r=(n r_{\rm with}-1)/(n-1)\).
+\end{thebibliography}
+\end{document}

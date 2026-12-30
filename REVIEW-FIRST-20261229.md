@@ -38,6 +38,10 @@
 
 - **[Uniform Rajchman law, every convolution power singular](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/RajchmanAndAllConvolutionPowers/README.md).** Every nonproportional fixed affine/AP joint correction law has Fourier transform vanishing in all directions at infinity, while every finite convolution power remains carried by a Hausdorff-dimension-zero set with open-box support. Vaughan and Heath-Brown prime oscillatory estimate, classical sparse singularity and Garcia scalar convolution prior credited. No polynomial decay or raw count correlation claim; dual hard independent audits.
 
+### 20:01 CST — Polynomial mixing of the unglued odd-deck midpoint shuffle
+
+- **[Jiang §13.3 odd case: first polynomial upper in the screened literature](Probability/Jiang-AdhesiveMidpointShuffle-OddDecks-Unglued-PolynomialMixing-CyclicFourier-NonreversibleTrace-20261230/README.md).** Every odd n, p=0, irreducible/aperiodic; squared-operator gap Ω(n^-9/2) and TV upper O(n^(9/2)(log n+log(1/ε))) via near-central commutators, cyclic Fourier comparison, full transposition spectrum and nonnormal trace inequality. Two independent cold audits plus exact diagnostics n=3..401; no cutoff/sharp exponent or positive-adhesion claim. [Paper](Probability/Jiang-AdhesiveMidpointShuffle-OddDecks-Unglued-PolynomialMixing-CyclicFourier-NonreversibleTrace-20261230/manuscript.pdf).
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.
