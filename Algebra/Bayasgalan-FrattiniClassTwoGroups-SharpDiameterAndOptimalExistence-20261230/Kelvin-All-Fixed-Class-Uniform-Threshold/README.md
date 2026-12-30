@@ -25,3 +25,5 @@ The new proof uses low-rank spanning dictionaries and cheap synthesis in the pre
 [Bayasgalan's primary source](https://arxiv.org/html/2612.47020v1) poses the rank/dimension threshold question in class two. The [full class-two threshold and parameterwise maximum theorem](../Kelvin-Full-Uniform-Threshold/README.md) and [earlier higher-class rank-order bounds and sharp dense families](../Kelvin-Higher-Class-Diameter/README.md) are credited. This is a same-source companion extending the exact uniform threshold to higher classes.
 
 Constants depend on the fixed parameters p,c (or fixed nilpotency class and exponent bound). No optimal iterated-logarithm rate, varying-class or varying-exponent result, efficient synthesis algorithm, external peer review, or absolute priority claim is made.
+
+[Quantitatively stronger single-log upper and matching maximum](../Kelvin-All-Fixed-Class-Sharp-Single-Log/README.md) supersedes the iterated-log rate, retaining the exact threshold and prior layer argument.

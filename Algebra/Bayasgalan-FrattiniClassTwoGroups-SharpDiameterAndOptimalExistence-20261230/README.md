@@ -15,3 +15,5 @@ Fixed prime p. No universal coefficient 2 claim or uniform sufficiency for every
 [Uniform all-groups density improvement](Kelvin-Uniform-Density-Threshold/README.md): subsequent independently audited partial sufficient condition n/d^(3/2)→∞ for worst-generating-set sublog diameter; distinct from the optimal-existence and free-group results above.
 
 [Further extension to every fixed Frattini class and bounded-class/bounded-exponent nilpotent groups](Kelvin-All-Fixed-Class-Uniform-Threshold/README.md) gives the exact uniform rank/order separation criterion with a higher-class iterated-log upper bound.
+
+**[Sharp higher-class single-log rank–order bounds](Kelvin-All-Fixed-Class-Sharp-Single-Log/README.md):** a subsequent projected-layer theorem removes the iterated logarithms and gives matching worst-group order for every feasible parameter pair in every fixed Frattini class. This is the strongest quantitative result in the sequence.

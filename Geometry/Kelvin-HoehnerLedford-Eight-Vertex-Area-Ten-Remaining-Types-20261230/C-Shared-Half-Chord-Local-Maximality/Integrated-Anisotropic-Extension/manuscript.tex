@@ -1,0 +1,158 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A larger anisotropic shared-half-chord neighborhood for the eight-vertex C triangulation}
+\author{Stone Mathematical Research}
+\date{December 30, 2026}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+We enlarge the conditional local area certificate of our preceding C-triangulation note from a uniform squared-half-chord radius $.004$ to radii $.016$ for the four outer--outer edges and $.010$ for the remaining fourteen edges. The argument uses integrated interval Hessian envelopes and a coordinate-weighted second-order bound on spherical angle constraints. It also yields a quadratic area deficit in the enlarged neighborhood. Separately, we prove exact outer-edge rigidity when all the non-outer-edge Gram entries are pinned to the anchor. No global high-area localization is asserted.
+\end{abstract}
+\section{Setting and main theorem}
+We use the same exact $D_{2d}$ anchor and labels as the preceding certificate \cite{Local}, which includes the anchor isolation, exact shared-coordinate stationarity and congruence argument. Recall that the outer vertices are $0,3,4,7$, inner vertices $1,2,5,6$, and C has triangle list
+\[
+014,017,045,056,067,124,127,234,237,345,356,367 .
+\]
+The four outer--outer (OO) edges are $04,07,34,37$. An edge coordinate is its squared half-chord $d_e=(1-p_i\cdot p_j)/2$; let $d^*$ denote the exact anchor data. The anchor surface area is $S_*$. A valid triangulation may include nondegenerate coplanar subdivisions of actual facets.
+
+\begin{theorem}\label{main}
+For a convex eight-vertex inscribed hull with the origin strictly interior and valid labeled C triangulation, suppose
+\[
+ |d_e-d_e^*|\le
+ \begin{cases}.016,&e\text{ OO},\\ .010,&e\text{ otherwise}.\end{cases}
+\]
+Then
+\[
+ S\le S_*-.001\|d-d^*\|_2^2,
+\]
+with $S=S_*$ only for a configuration orthogonally congruent to the anchor. In edge Gram entries the sufficient errors are $.032$ and $.020$, respectively.
+\end{theorem}
+
+\section{Integrated Hessian envelopes}
+For each face let $A_f$ be its Euclidean area and $\alpha_{fv}$ its spherical angle at vertex $v$. As in \cite{Local}, let $a_v=a_I$ for inner vertices and $a_O$ for outer vertices, where the two exact weights are determined by the stationary anchor equations. Define
+\[
+ F(d)=\tfrac12\sum_f\left(A_f-\sum_{v\in f}a_v\alpha_{fv}\right),\qquad
+ \Gamma_v(d)=\sum_{f\ni v}\alpha_{fv}.
+\]
+The preceding note proves $\nabla F(d^*)=0$ exactly in all eighteen variables. For geometric endpoints the radial spherical triangulation gives $\Gamma_v=2\pi$ and
+$F=S/2-\pi\sum_v a_v$.
+
+The included \texttt{checker.js} uses the same face derivative formulas, exact rational root enclosure and directed interval arithmetic as \cite{Local}. For an individual triangle, number its three half-chord coordinates opposite its vertices, and put
+\[
+ c_i=1-2d_i,\quad
+ T=2\sum_{i<j}d_i d_j-\sum_i d_i^2,\quad
+ \Delta=1+2c_1c_2c_3-\sum_i c_i^2.
+\]
+Then $A=\sqrt T$, $\alpha_i=\operatorname{atan2}(\sqrt\Delta,c_i-c_jc_k)$ for the other indices $j,k$. The verifier uses algebraic derivative formulas from \cite{Local}; $T,\Delta$ and required denominators are checked positive on the boxes.
+
+Let $H_*=\nabla^2 F(d^*)$. For face $f$, write $H_f$ for the Hessian of its contribution to $F$, including the factor $1/2$. Choose exact dyadic radii $r_e$ rounded outward from the rational radii of Theorem~\ref{main}. For each $k=1,\ldots,8$, on the enlarged three-coordinate box of radii $(k/8)r_e$ certify
+\[
+ H_f(d^*+u)-H_f(d^*)\preceq c_{f,k} I .
+\]
+There are two face types, mixed (one inner vertex) and inner (two inner vertices), related within each type by anchor symmetry. The scalar bounds for the mixed face are
+\[
+ (17,34,51,69,88,108,128,148)/1000
+\]
+and for the inner face $55k/10000$, rounded upward internally. The checker bisects until all interval LDL pivots of the corresponding three-dimensional matrix are positive. It covers all cells without a global-feasibility filter.
+
+For $z=d-d^*$, the segment $d^*+tz$ lies in the full box (no physical feasibility along the segment is required). Exact stationarity and the integral Taylor formula give
+\[
+ 2(F(d)-F(d^*))=2\int_0^1(1-t)
+ z^{\mathsf T}\nabla^2F(d^*+tz)z\,dt.
+\]
+On the $k$th eighth, use $c_{f,k}$ and integrate $2(1-t)$, whose weights are $(15,13,11,9,7,5,3,1)/64$. The effective per-face bounds before outward rounding are $.055734375$ for mixed faces and $.01753125$ for inner faces. Put $C_e=\sum_{f\ni e} c_{f,\mathrm{eff}}$, sum of the two incident face bounds. This gives the integrated inequality
+\begin{equation}\label{integral}
+ 2(F(d)-F(d^*))\le z^{\mathsf T}(H_*+\operatorname{diag} C)z .
+\end{equation}
+The effective diagonals for OO and same-plane mixed edges are $.11146875$, for cross-plane mixed edges $.073265625$, and for inner--inner edges $.0350625$, all rounded upward in the checker.
+
+\section{Coordinate-weighted nonlinear constraint remainder}
+Write $J_*=\nabla\Gamma(d^*)$ (eight by eighteen). On the full anisotropic cube, define
+\[
+ m_{vi}=\sum_j \sup |\partial_{ij}\Gamma_v|\,r_j,\qquad
+ M_v=\sum_i m_{vi}r_i,
+\]
+with all supremum terms bounded outward by the interval Hessian of the corresponding spherical angle sum. For the geometric endpoints, $\Gamma_v(d)=\Gamma_v(d^*)=2\pi$, so Taylor's formula implies
+\[
+ |(J_*z)_v|\le\tfrac12\sum_{ij}\sup|\partial_{ij}\Gamma_v|\,|z_i z_j|
+ \le\tfrac12\sum_i m_{vi}|z_i|.
+\]
+Weighted Cauchy--Schwarz gives
+\[
+ |(J_*z)_v|^2\le \frac{M_v}{4}\sum_i\frac{m_{vi}}{r_i}z_i^2.
+\]
+For $K=.008$, put
+\[
+ \mathrm{loss}_i=\frac K4\sum_v \frac{M_v m_{vi}}{r_i}.
+\]
+The checker computes the bounds with the fixed enlarged dyadic radii throughout, including the denominators, so
+\[
+ K\|J_*z\|^2\le\sum_i\mathrm{loss}_i z_i^2.
+\]
+Its maximum upper loss is $.0017526937937814302$.
+
+The global interval LDL calculation certifies positive definiteness of
+\[
+ -H_*+KJ_*^{\mathsf T}J_*-\operatorname{diag}(C+\mathrm{loss}+\epsilon),
+\]
+where $\epsilon$ is the outward lower rounding of $.002$. The replay certifies $\epsilon>.0019$ and least lower pivot $>.0015$ (exact recorded values in the verification log). Combining the matrix inequality with \eqref{integral} and the constraint bound gives
+\[
+ 2(F(d)-F(d^*))\le-\epsilon\|z\|^2 .
+\]
+For geometric endpoints the left side is exactly $S-S_*$. Since $\epsilon>.001$, this proves the stated quantitative bound. If $z=0$, fix one triangle by an orthogonal transformation and propagate through adjacent faces as in \cite{Local}; the positive Gram determinants and opposite-side radial orientations fix the third vertex across each edge uniquely. Thus equality implies congruence and excludes genuine nonsimplicial equality.
+
+\section{Exact outer-edge rigidity on the anchored slice}
+The following complementary exact statement is not an approximate localization assertion.
+\begin{theorem}
+If an origin-interior hull with valid labeled C triangulation has the exact anchor Gram values on all fourteen non-OO edges, then its four OO values also equal the anchor, and it is congruent to the anchor.
+\end{theorem}
+\begin{proof}
+Every mixed triangle contains one OO edge opposite an inner vertex. Its other spherical side lengths $s,c$ are fixed by hypothesis (their cosines are the same-plane and cross-plane mixed anchor values, both positive). For included angle $\alpha$ at the inner vertex and OO squared half-chord $d$,
+\[
+ \cos\alpha=\frac{1-2d-\cos s\cos c}{\sin s\sin c}.
+\]
+Thus $\alpha=\alpha(d)$ strictly increases on the nondegenerate triangle domain. Let $\alpha_*$ be its anchor value. At each inner vertex the other two incident triangles have all three edges fixed. Comparing its spherical angle sum to the anchor, at inner vertices $1,2,5,6$ respectively, gives
+\[
+ \alpha_{04}+\alpha_{07}=2\alpha_*,
+ \quad \alpha_{34}+\alpha_{37}=2\alpha_*,
+ \quad \alpha_{04}+\alpha_{34}=2\alpha_*,
+ \quad \alpha_{07}+\alpha_{37}=2\alpha_* .
+\]
+Consequently $\alpha_{04}=\alpha_{37}=A$,
+$\alpha_{07}=\alpha_{34}=B$, and $A+B=2\alpha_*$.
+
+For a spherical triangle with the fixed adjacent sides $s,c$ and included angle $\alpha$, put $q=\tan(s/2)\tan(c/2)\in(0,1)$. The solid-angle determinant formula gives its spherical excess
+\[
+ E(\alpha)=2\arctan\frac{q\sin\alpha}{1+q\cos\alpha}.
+\]
+Indeed the Gram determinant root is $\sin s\sin c\sin\alpha$, and the denominator
+$1+\cos s+\cos c+\cos(\mathrm{OO})=
+(1+\cos s)(1+\cos c)+\sin s\sin c\cos\alpha$
+is positive as $q<1$. Direct differentiation yields
+\[
+ E''(\alpha)=
+ -\frac{2q(1-q^2)\sin\alpha}{(1+2q\cos\alpha+q^2)^2}<0 .
+\]
+Hence the sum $B_0(\alpha)=\pi-\alpha+E(\alpha)$ of its two outer angles is strictly concave.
+
+At outer vertex 0, the pair of faces $014,045$ contributes these two different outer angles for $\alpha_{04}$, because the roles of the two fixed sides are exchanged. Faces $017,067$ similarly contribute both angles for $\alpha_{07}$. Face $056$ is fixed. Comparing the spherical angle sum at outer 0 with the anchor gives
+\[
+ B_0(A)+B_0(B)=2B_0(\alpha_*).
+\]
+Strict concavity and $A+B=2\alpha_*$ force $A=B=\alpha_*$. Strict monotonicity fixes all four OO coordinates and the preceding congruence argument applies.
+\end{proof}
+This proof uses only actual edges of C; nonedge Gram values are not assumed fixed. The exact slice statement by itself gives no explicit approximate outer-edge localization from small non-OO errors.
+
+\section{Verification and remaining scope}
+The included raw interval checker and replay record sixteen complete subdivision trees: mixed eight trees totaling 88,456 nodes, inner eight totaling 1,963,154 nodes, in total 2,051,610 nodes and 1,025,813 successful leaves. All global and face pivots pass. The earlier stationary-anchor proof and physical-coordinate alternatives remain intact in \cite{Local}. This is a strictly enlarged sufficient local region, not a proof that every high-area C configuration lies in it. The unrestricted eight-vertex area problem remains open in this research program.
+
+\enlargethispage{6\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{HL} Hoehner and Ledford, \href{https://arxiv.org/abs/2205.09096v4}{arXiv:2205.09096v4}, Problem 7.3.
+\bibitem{Local} Stone Mathematical Research, \emph{A shared-half-chord local maximality certificate and complementary physical-coordinate bounds for the eight-vertex inscribed candidate}, \href{https://github.com/blakestone-x/math/tree/b2dfec6ac258301c65f1093a78fef8ecaffa2fb0/Geometry/Kelvin-HoehnerLedford-Eight-Vertex-Area-Ten-Remaining-Types-20261230/C-Shared-Half-Chord-Local-Maximality}{immutable preceding certificate}, December 30, 2026.
+\end{thebibliography}
+\end{document}

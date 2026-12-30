@@ -7,3 +7,5 @@ The proof certifies exact constrained stationarity, a global shared-coordinate H
 This does **not** show that high-area configurations lie in the large neighborhood, nor solve the whole eight-vertex problem. Prior ten-type reduction, A/B exclusions and exact symmetric optimizer are credited in the manuscript.
 
 [Compiled proof](manuscript.pdf) ([LaTeX](manuscript.tex)) · [VERIFICATION.md](VERIFICATION.md) · [replay.log](replay.log) · six executable checkers.
+
+[Integrated anisotropic extension](Integrated-Anisotropic-Extension/README.md): squared half-chord radii .016 on OO, .010 elsewhere, with explicit quadratic area deficit and exact anchored OO slice rigidity. Global exterior still open.
