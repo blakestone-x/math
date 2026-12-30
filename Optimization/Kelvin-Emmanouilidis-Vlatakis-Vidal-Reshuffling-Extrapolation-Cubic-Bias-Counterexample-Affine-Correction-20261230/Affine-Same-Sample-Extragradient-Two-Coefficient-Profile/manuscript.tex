@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact stationary bias coefficients for affine same-sample extragradient under random reshuffling}
+\author{Kelvin Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the first two stationary-mean bias coefficients of same-sample extragradient with random reshuffling for arbitrary affine component matrices whose average is strongly monotone. The update step is $\gamma$ and the extrapolation step is $\theta\gamma$ for fixed $\theta\geq0$. The special choice $\theta=1/2$ cancels the first-order bias identically throughout this affine class, but the second-order coefficient can grow linearly in the number of components. We establish a uniform $O(n^2\gamma^3)$ remainder for small $n\gamma$, an exact two-level cubic-bias criterion, and sharp dataset-size dependence. This addresses the affine part of Open Problem 9 in the recent reshuffling survey, without asserting a general nonlinear or merely monotone result.
+\end{abstract}
+\section{Setting and prior work}
+Shift the solution to zero. Consider affine operators $F_i(x)=A_ix+b_i$ on $\mathbb R^d$, $1\leq i\leq n$, satisfying
+\[
+ \sum_i b_i=0,\qquad S=\sum_i A_i,\qquad
+ \operatorname{sym}(S)\succeq n\mu I,\quad\mu>0.
+\]
+The component matrices need not commute or be individually monotone. At each epoch use an independent uniform permutation and the same-sample extragradient update
+\[
+ x\longmapsto x-\gamma F_i(x-\theta\gamma F_i(x)),
+ \qquad \theta\geq0\ \text{fixed}.
+\]
+Independent centered additive epoch noise with finite moments is permitted, and the conclusions concerning means require only the corresponding conditional centering. No arbitrary coupled inner-noise claim is made.
+
+The algorithm itself is established prior \cite{EVL}, including its two distinct stepsizes and closed-form affine inner operator (equations (13)--(14), (64), and Section B.2 of the extended preprint). Other convergence bounds for related reshuffling schemes are known \cite{CYK}. Our result concerns the exact stationary mean coefficients and their sharp sample-size dependence, not the introduction of the algorithm, a nonlinear convergence theorem, or a refutation of an existing extragradient result. Open Problem 9 of \cite{Survey} asks how constant-step reshuffling bias depends on dataset size and whether its expansion extends to extragradient-type methods. The related ordinary SGD cubic-bias correction concerns \cite{EVV}; the present theorem is a separate affine extragradient extension.
+
+\section{Exact formula}
+Define the ordered distinct-index sums
+\begin{align*}
+ P_2&=\frac12\sum_{i\ne j}A_j A_i,&
+ B_2&=\frac12\sum_{i\ne j} A_j b_i,\\
+ B_3&=\frac16\sum_{i,j,k\ {\rm distinct}} A_k A_j b_i,&
+ U_2&=\sum_i A_i^2,\\
+ M_1&=\sum_i A_i b_i,& M_2&=\sum_i A_i^2 b_i .
+\end{align*}
+An empty distinct-index sum is zero.
+
+\begin{theorem}\label{main}
+For sufficiently small $\gamma>0$, the limiting epoch mean $m_\theta(\gamma)$ exists and is analytic at $\gamma=0$. Let
+\[
+ C_2=(\theta-\tfrac12)M_1,\qquad
+ C_3=B_3+\frac\theta2(SM_1-2M_2).
+\]
+Then
+\[
+ m_\theta(\gamma)=\gamma u_\theta+\gamma^2 v_\theta+O(\gamma^3),
+ \quad u_\theta=S^{-1}C_2,\quad
+ v_\theta=S^{-1}\big[(P_2+\theta U_2)u_\theta-C_3\big].
+\]
+In particular $\theta=1/2$ cancels the first-order bias for every such affine instance. The two-level Richardson mean residual is
+$-2\gamma^2v_\theta+O(\gamma^3)$ and is $O(\gamma^3)$ if and only if $v_\theta=0$. The classical three-level combination is $O(\gamma^3)$.
+\end{theorem}
+\begin{proof}
+The single-step affine maps have matrix and intercept
+\[
+ P_i(\gamma)=I-\gamma A_i+\theta\gamma^2 A_i^2,\qquad
+ q_i(\gamma)=-\gamma b_i+\theta\gamma^2 A_i b_i.
+\]
+Write the epoch map as $P_\pi(\gamma)x+c_\pi(\gamma)$, where
+$P_\pi=P_{\pi(n)}\cdots P_{\pi(1)}$ and
+\[
+ c_\pi=\sum_{r=1}^n P_{\pi(n)}\cdots P_{\pi(r+1)}q_{\pi(r)}.
+\]
+Each product has $P_\pi=I-\gamma S+O(\gamma^2)$, uniformly over the finitely many permutations. Thus $\|P_\pi\|^2\leq1-2n\mu\gamma+O(\gamma^2)<1$ for sufficiently small positive $\gamma$. The affine mean recursion contracts and its limit is
+\[
+ m_\theta=(I-\mathbb E P_\pi)^{-1}\mathbb E c_\pi.
+\]
+The expressions in this equation are polynomial in $\gamma$, with
+$(I-\mathbb E P_\pi)/\gamma\to S$ invertible and $\mathbb E c_\pi=O(\gamma^2)$. This gives analyticity with removable singularity.
+
+For each ordered list of $r$ distinct indices, its relative order in the uniform permutation has probability $1/r!$. Therefore
+\[
+ \mathbb E P_\pi=I-\gamma S+\gamma^2(P_2+\theta U_2)+O(\gamma^3).
+\]
+The degree-two intercept contributions come from one second-order intercept and the first-order intercept followed by a distinct first-order multiplier. Their sum is $\theta M_1+B_2=(\theta-1/2)M_1$, as the offsets sum to zero.
+
+The degree-three contributions are, with signs displayed,
+\[
+ -B_3-\frac{\theta}{2}\sum_{i\ne j}
+       (A_j A_i b_i+A_j^2 b_i).
+\]
+Here $B_3$ arises from two later first-order multipliers and the first-order intercept, in that order. The two remaining terms arise from one first-order multiplier followed in the product by a second-order intercept, or one second-order multiplier followed by a first-order intercept; each has probability $1/2$ for the specified relative order. No matrices are interchanged. The ordered sums simplify to
+$\sum_{i\ne j}A_jA_ib_i=SM_1-M_2$ and
+$\sum_{i\ne j}A_j^2b_i=-M_2$. Thus
+\[
+ \mathbb E c_\pi=\gamma^2 C_2-\gamma^3 C_3+O(\gamma^4).
+\]
+Comparing powers in the stationary-mean equation proves the formulas. The extrapolation conclusions follow by substitution: $2m_\theta(\gamma)-m_\theta(2\gamma)=-2\gamma^2v_\theta+O(\gamma^3)$ and the coefficients $(3,-3,1)$ on steps $(\gamma,2\gamma,3\gamma)$ cancel the first two powers. The latter is classical Richardson extrapolation.
+\end{proof}
+
+\section{Uniform sample-size dependence}
+\begin{theorem}\label{uniform}
+Assume $\|A_i\|\leq L$, $\|b_i\|\leq B$ and $\mu,L,B,\theta$ are independent of $n$. There is $t_0>0$ depending only on $\mu,L,\theta$ such that for $0<\gamma\leq t_0/n$,
+\[
+ m_\theta(\gamma)=\gamma u_\theta+\gamma^2v_\theta+O(n^2\gamma^3)
+\]
+uniformly in $n$ and the data. Moreover $\|u_\theta\|=O(1)$ and $\|v_\theta\|=O(n)$. Consequently the two-level residual is $O(n\gamma^2)$ when $2\gamma\leq t_0/n$, and the three-level residual is $O(n^2\gamma^3)$ when $3\gamma\leq t_0/n$. The coefficient order $n$ is sharp for every fixed $\theta$, including $\theta=1/2$.
+\end{theorem}
+\begin{proof}
+Write $t=n\gamma$, allowing complex $t$ for the uniform Taylor bounds. For $|t|\leq1$, the deviations $D_i=P_i-I$ satisfy $\|D_i\|\leq C|\gamma|$ with $C=L+\theta L^2$. The norm majorant for the product is $(1+L|\gamma|+\theta L^2|\gamma|^2)^n\leq \exp(L|t|+\theta L^2|t|^2)$. Moreover
+\[
+ \|\mathbb E P_\pi-I\|\leq (1+C|\gamma|)^n-1
+ \leq e^{C|t|}-1.
+\]
+Thus $(I-\mathbb E P_\pi)/(n\gamma)$ is analytic, with a removable singularity at zero, and uniformly bounded on a fixed complex disk.
+
+For the intercept, expand each later product in the deviations $D_i$. Fix an ordered list of $r$ distinct later indices; the remaining possible initial index $i$ is summed over its complement, and each fixed list including that initial index has relative-order probability $1/(r+1)!$. The sum of first-order intercepts over remaining indices is $\gamma\sum_{\rm later}b_i$, of norm at most $|\gamma|rB$, by $\sum_i b_i=0$. The sum of their second-order intercepts has norm at most $\theta|\gamma|^2 nLB$. The common later product left-multiplies this sum; no change of order is needed. Hence
+\begin{align*}
+ \|\mathbb E c_\pi\|
+ &\leq\sum_{r=0}^{n-1}
+  \frac{n^r(C|\gamma|)^r}{(r+1)!}
+  \left(|\gamma|rB+\theta|\gamma|^2nLB\right)\\
+ &=O(|\gamma|\,|t|)
+\end{align*}
+uniformly on the fixed disk, since the first summand with $r=0$ vanishes in the first-order part. Therefore $\mathbb E c_\pi/(n\gamma^2)$ is also analytic with removable singularity and uniformly bounded. Cauchy's coefficient estimates on a smaller fixed disk give the uniform Taylor expansions
+\begin{align*}
+ \frac{I-\mathbb E P_\pi}{n\gamma}
+ &=S/n-t(P_2+\theta U_2)/n^2+O(t^2),\\
+ \frac{\mathbb E c_\pi}{n\gamma^2}
+ &=C_2/n-tC_3/n^2+O(t^2).
+\end{align*}
+The constant matrix $S/n$ has inverse norm at most $1/\mu$. On a sufficiently small fixed disk, the first normalized expression has a uniform Neumann inverse through linear order in $t$. Multiplying the expansions yields the formulas from Theorem~\ref{main} with uniform remainder $O(\gamma t^2)$ for real positive $t$. The same coefficient bounds give $u_\theta=O(1)$ and $v_\theta=O(n)$, either directly or by the uniform Taylor coefficients. Also, for each permutation, the product expansion $P_\pi=I-\gamma S+O(t^2)$ is uniform, giving the contraction $\|P_\pi\|^2\leq1-2\mu t+O(t^2)$ on a sufficiently small positive range. This completes the uniform assertions.
+
+For sharpness, take $n=2h$ components: $h$ copies each of $F_1(x)=x+1$ and $F_2(x)=2x-1$. Directly
+\[
+ S=3h,\quad M_1=-h,\quad M_2=-3h,\quad U_2=5h,\quad
+ P_2=(9h^2-5h)/2 .
+\]
+The ordered sum $B_3$ can be written
+$\frac13\sum_i b_i e_2(a_j:j\ne i)$ for the scalar slopes $a_i$ and the second elementary symmetric polynomial $e_2$. This equals
+$\frac13(-S\sum_i a_i b_i+\sum_i a_i^2b_i)=h^2-h$.
+Consequently
+\[
+ C_3=(1-3\theta/2)h^2+(3\theta-1)h,\quad
+ u_\theta=\frac{1-2\theta}{6},\qquad
+ v_\theta=-\frac h{12}+\frac{7-16\theta-20\theta^2}{36}.
+\]
+For every fixed $\theta$ the last coefficient has magnitude $\Theta(n)$ as $n=2h\to\infty$. For $\theta=1/2$ the first coefficient vanishes, but $v_{1/2}=-h/12-1/6$ is nonzero and grows linearly. The orders in the statement are thus sharp in the second-order coefficient sense.
+\end{proof}
+
+\section{Scope}
+The theorem treats a fixed finite ratio $\theta$ and strongly monotone average affine operators. It includes ordinary SGD when $\theta=0$, and equal-step same-sample SEG when $\theta=1$. In the two-component example at $\theta=1$, $u=-1/6$ and $v=-8/9$, reproducing the elementary quadratic two-level residual. No assertion is made about arbitrary nonlinear operators, a ratio growing with $n$, merely monotone averages, temporal convergence rates, or mean-square errors. In particular this is not a refutation of the earlier SEG-RR convergence theory. The proof answers the explicit affine bias question and gives a universal first-order cancellation within this class.
+
+\begin{thebibliography}{9}
+\bibitem{EVL} Emmanouilidis--Vidal--Loizou, AISTATS 2024, arXiv:2403.07148v2, equations (13)--(14), (64), Section B.2. \url{https://proceedings.mlr.press/v238/emmanouilidis24a.html}; \url{https://arxiv.org/abs/2403.07148v2}.
+\bibitem{CYK} Chae--Yun--Kim, arXiv:2501.00511. \url{https://arxiv.org/abs/2501.00511}.
+\bibitem{Survey} Emmanouilidis, \emph{Random Reshuffling: General Analysis \& Improved Rates}, arXiv:2612.42798v1, Open Problem 9. \url{https://arxiv.org/abs/2612.42798v1}.
+\bibitem{EVV} Emmanouilidis--Vlatakis-Gkaragkounis--Vidal, arXiv:2604.10373v1. \url{https://arxiv.org/abs/2604.10373v1}.
+\end{thebibliography}
+\end{document}

@@ -10,3 +10,7 @@ The proof received two independent nonauthor analytical PASS reviews. No externa
 
 The matching official [ICLR 2026 proceedings PDF](https://proceedings.iclr.cc/paper_files/paper/2026/file/e725d6cfdd3c1adda95d5f2c5a797154-Paper-Conference.pdf), p. 8 and pp. 44–45, contains the same bias assertions. A separate exact BigInt symbolic enumeration verifies the scalar coefficient formulas over 41,066 labeled permutations plus two extragradient polynomial identities.
 
+## Further audited stationary-law results
+
+- [Affine same-sample extragradient two-coefficient profile](Affine-Same-Sample-Extragradient-Two-Coefficient-Profile/README.md): exact noncommuting coefficients and sharp dataset-size scaling; half-step cancels first-order affine bias.
+- [Smooth nonlinear unperturbed stationary bias and centered Gaussian law](Smooth-Nonlinear-Unperturbed-Stationary-Bias-Gaussian-Law/README.md): fixed n,d exact second-order mean and γ^(3/2) small-step centered limit, no Gaussian perturbation or temporal CLT claim.

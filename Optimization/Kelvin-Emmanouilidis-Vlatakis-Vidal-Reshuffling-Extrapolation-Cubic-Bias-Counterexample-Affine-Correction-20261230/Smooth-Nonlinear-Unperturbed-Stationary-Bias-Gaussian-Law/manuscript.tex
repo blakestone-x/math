@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Exact stationary bias and centered small-step Gaussian fluctuations of smooth random reshuffling}
+\author{Kelvin Mathematical Research}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For ordinary unperturbed random reshuffling with a fixed finite dataset, globally Lipschitz components that are $C^3$ near the solution, and a quasi-strongly monotone average at that solution, we prove existence and uniqueness of a stationary law at small constant stepsize $\gamma$. The law is supported in an $O(\gamma)$ ball, its mean admits an exact second-order expansion with $O(\gamma^3)$ remainder, and its centered fluctuations at scale $\gamma^{3/2}$ converge to a possibly degenerate Gaussian law. We give an exact finite permutation covariance formula determining the limiting covariance by a Lyapunov equation. These are invariant-law small-stepsize results, not a temporal averaging CLT or results for Gaussian-perturbed reshuffling.
+\end{abstract}
+\section{Setting and prior work}
+Fix $n,d<\infty$. After translation take the solution to be $0$. Suppose the maps $F_i:\mathbb R^d\to\mathbb R^d$ are globally Lipschitz and $C^3$ on a neighborhood of $0$. Their average $F=n^{-1}\sum_i F_i$ satisfies
+\[
+ F(0)=0,\qquad \langle F(x),x\rangle\geq\mu\|x\|^2
+ \quad\text{for every }x,\qquad \mu>0.
+\]
+Individual components need not be monotone and the average need not be strongly monotone between arbitrary pairs of points. Each epoch uses an independent uniform permutation $\omega$ of $[n]$ and the updates $x\leftarrow x-\gamma F_i(x)$. There is no additive Gaussian perturbation or other stochastic noise.
+
+Prior constant-step random-reshuffling analysis by Ying--Yuan--Vlaski--Sayed \cite{YYVS} obtains steady-state mean-square deviation and covariance formulas for an approximate long-term model (Section IV, equations (28), (41), (43)); in its common-Hessian least-squares example in Section V-A the model is exact. This exact special-case prior is not claimed as new. For iid (with-replacement) SGD, \cite[Theorem 7]{IID} gives a stationary second-order bias expansion with $O(\gamma^{5/2})$ remainder and three-level extrapolation; earlier with-replacement work \cite{DDB} and linear Markovian stochastic-approximation work \cite{HCX} also establish relevant bias and extrapolation mechanisms. Our result treats without-replacement nonlinear epochs and their centered invariant-law fluctuation scale, not the first stationary expansion or covariance study of a stochastic algorithm. The temporal CLT at fixed stepsize in \cite{EVV} is different from the small-step limit below. The survey \cite[Open Problem 9]{Survey} asks about constant-stepsize reshuffling bias. The present smooth, unperturbed theorem is a separate companion to the affine correction of the cubic bias claim in \cite{EVV}; it does not analyze that source's perturbed nonlinear chain.
+
+\section{The theorem}
+Write
+\[
+ b_i=F_i(0),\quad A_i=DF_i(0),\quad H_i=D^2F_i(0),\quad
+ S=\sum_i A_i,\quad H_Section~igma=\sum_i H_i .
+\]
+Here each $H_i$ is a vector-valued symmetric bilinear form and $\sum_i b_i=0$. Define
+\begin{align*}
+ B_2&=\frac12\sum_{i\ne j}A_j b_i,\\
+ B_3&=\frac16\sum_{i,j,k\ {\rm distinct}}A_kA_j b_i,\\
+ L_2[x]&=\frac12\sum_{i\ne j}(A_jA_i x+H_j[x,b_i]),\\
+ D_3&=\frac1{12}\sum_{k,i}H_k[b_i,b_i]
+                    +\frac1{12}\sum_k H_k[b_k,b_k].
+\end{align*}
+For a permutation $\omega$ let $B_\omega=\sum_{a<b}A_{\omega_b}b_{\omega_a}$, and let $C_{\rm perm}=\operatorname{Cov}(B_\omega)$.
+
+\begin{theorem}\label{thm}
+For all sufficiently small $\gamma>0$:
+\begin{enumerate}
+\item The epoch chain has a unique invariant probability $\pi_\gamma$, supported on a ball of radius $O(\gamma)$. From every deterministic starting point it converges in Wasserstein distance and in mean.
+\item The stationary mean is
+\[
+ m_\gamma=\gamma u+\gamma^2v+O(\gamma^3),\qquad
+ u=S^{-1}B_2,\quad
+ v=S^{-1}\left(L_2[u]-\frac12H_Section~igma[u,u]-B_3-D_3\right).
+\]
+Hence the two-level mean residual is $-2\gamma^2v+O(\gamma^3)$ and is $O(\gamma^3)$ if and only if $v=0$. The classical three-level mean residual is $O(\gamma^3)$.
+\item If $X\sim\pi_\gamma$, then
+\[
+ \gamma^{-3}\operatorname{Cov}(X)\longrightarrow Section~igma_0,\qquad
+ \gamma^{-3/2}(X-m_\gamma)\ \Rightarrow\ \mathcal N(0,Section~igma_0)
+\]
+as $\gamma\downarrow0$, where $Section~igma_0$ is the unique solution of
+$SSection~igma_0+Section~igma_0 S^{\mathsf T}=C_{\rm perm}$. It is positive semidefinite, possibly singular or zero. Writing $d_{ij}=A_jb_i-A_i b_j$,
+\[
+ C_{\rm perm}=\frac1{12}\left(
+    \sum_{i<j}d_{ij}d_{ij}^{\mathsf T}
+   +\sum_i (Sb_i)(Sb_i)^{\mathsf T}\right).
+\]
+In particular if some $b_i\ne0$ then $Section~igma_0\ne0$.
+\end{enumerate}
+The constants in the theorem may depend on the fixed dataset and dimension.
+\end{theorem}
+
+\section{Global entry and local contraction}
+Let $T_{\omega,\gamma}(x)$ be the epoch endpoint starting from $x$. Global Lipschitz continuity and fixed $n$ give, uniformly over permutations, an inner displacement bound
+\[
+ \|x^j-x\|\leq C\gamma(1+\|x\|),\quad 0\leq j\leq n,\quad \gamma\leq1.
+\]
+Indeed $\|F_i(y)\|\leq L\|y\|+\max_i\|b_i\|$ and induction over the finitely many steps proves the estimate. It implies
+\[
+ \|T_{\omega,\gamma}(x)-(x-\gamma nF(x))\|
+ \leq C\gamma^2(1+\|x\|).
+\]
+The quasi-strong condition and Lipschitz continuity of $F$ give
+\[
+ \|x-\gamma nF(x)\|^2
+ \leq (1-2n\mu\gamma+n^2L^2\gamma^2)\|x\|^2 .
+\]
+For sufficiently small $\gamma$ these inequalities yield fixed $a,b>0$ with
+\begin{equation}\label{radial}
+ \|T_{\omega,\gamma}(x)\|\leq(1-a\gamma)\|x\|+b\gamma^2
+\end{equation}
+uniformly for all $x$ and orders. We may take $b>0$ even if all offsets vanish.
+
+The ball $\mathcal B_\gamma=\{x:\|x\|\leq 2b\gamma/a\}$ is forward invariant. Iteration of \eqref{radial} shows that every deterministic starting point enters it within finitely many epochs, with a deterministic bound on the entry time for that starting point and $\gamma$. Moreover any invariant probability, without assuming moments, is supported inside radius $b\gamma/a$. In fact, its probability of radius larger than $R\gamma$, for $R>b/a$, is at most its own probability of radius larger than $(R-b/a)\gamma/(1-a\gamma)^k$ for every $k$, which tends to zero.
+
+Differentiating the quasi-strong condition by considering $tx$ as $t\to0$ gives $\langle Sx,x\rangle\geq n\mu\|x\|^2$. Within $\mathcal B_\gamma$ all inner iterates are $O(\gamma)$, and the chain rule gives
+\[
+ DT_{\omega,\gamma}(x)
+ =\prod_{j=n,\ldots,1}(I-\gamma DF_{\omega_j}(x^{j-1}))
+ =I-\gamma S+O(\gamma^2).
+\]
+The estimate is uniform in the ball and permutation, using local $C^2$ regularity. Strong accretivity gives $\|DT_{\omega,\gamma}\|\leq1-a'\gamma$ for some $a'>0$ and all small $\gamma$. The ball is convex, so the maps have this common Lipschitz constant on it. Synchronous coupling of permutation choices contracts the Markov operator in $W_1$ on probability laws supported in the compact ball; completeness gives a unique invariant law there and geometric convergence. Global entry and the invariant-support argument establish claim (1) of Theorem~\ref{thm}. No convergence in total variation is claimed.
+
+We will also use the sharper centered second-moment estimate
+\begin{equation}\label{variance}
+ V=\mathbb E\|X-m_\gamma\|^2=O(\gamma^3),\qquad X\sim\pi_\gamma.
+\end{equation}
+Conditioned on a permutation, the variance of $T_{\omega,\gamma}(X)$ is at most $(1-a'\gamma)^2V$: express variance as half the expected squared distance of independent copies. Its conditional mean differs from the common vector $\mathbb E[X-\gamma nF(X)]$ by $O(\gamma^2)$ uniformly in the permutation, by the global endpoint estimate on the invariant ball. The law of total variance and stationarity give
+\[
+ V\leq(1-a'\gamma)^2V+C\gamma^4,
+\]
+which proves \eqref{variance}.
+
+\section{Exact second-order mean}
+We derive the epoch expansion uniformly for $x\in\mathcal B_\gamma$. All derivatives in the next display are evaluated at $x$:
+\begin{align*}
+ T_{\omega,\gamma}(x)
+ ={}&x-\gamma\sum_iF_i
+ +\gamma^2\sum_{a<b}DF_{\omega_b}F_{\omega_a}\\
+ &-\gamma^3\sum_{a<b<c}DF_{\omega_c}DF_{\omega_b}F_{\omega_a}\\
+ &-\frac{\gamma^3}{2}\sum_cD^2F_{\omega_c}
+       \left[\sum_{a<c}F_{\omega_a},\sum_{b<c}F_{\omega_b}\right]
+ +O(\gamma^4).
+\end{align*}
+To verify it, track the displacement before step $c$ through order two:
+\[
+ -\gamma\sum_{a<c}F_{\omega_a}(x)
+ +\gamma^2\sum_{a<b<c}DF_{\omega_b}(x)F_{\omega_a}(x)
+ +O(\gamma^3).
+\]
+Taylor expansion of $F_{\omega_c}$ to second order in this displacement, followed by multiplication by $-\gamma$ and summation over the fixed number of steps, gives the display. Local $C^3$ regularity bounds the third-order Taylor remainder uniformly; all intermediate values remain in the local neighborhood.
+
+Expand the displayed coefficients around $0$, using $x=O(\gamma)$. The first term is $-\gamma(Sx+H_Section~igma[x,x]/2)+O(\gamma^4)$. Averaging the second-order term over uniform permutations gives $\gamma^2(B_2+L_2[x])+O(\gamma^4)$, because any ordered pair has probability $1/2$. The ordered triple linear product has probability $1/6$, yielding $-\gamma^3 B_3+O(\gamma^4)$.
+
+For the Hessian contribution, when the two earlier indices coincide the probability of preceding the Hessian index $k$ is $1/2$; when they are distinct the probability that both precede $k$ is $1/3$. The prefactor $1/2$ therefore gives the expected Hessian sum
+\[
+ \frac14\sum_{k\ne i}H_k[b_i,b_i]
+ +\frac16\sum_{i,j,k\ {\rm distinct}}H_k[b_i,b_j]=D_3.
+\]
+For the equality, use $\sum_{i\ne k}b_i=-b_k$ to replace the cross sum at $k$ by $H_k[b_k,b_k]-\sum_{i\ne k}H_k[b_i,b_i]$.
+
+We have established
+\begin{align*}
+ \mathbb E_\omega T_{\omega,\gamma}(x)-x
+ ={}&-\gamma Sx-\frac\gamma2 H_Section~igma[x,x]
+ +\gamma^2(B_2+L_2[x])\\
+ &-\gamma^3(B_3+D_3)+O(\gamma^4).
+\end{align*}
+At stationarity its expectation in $X$ is zero. Bilinearity and \eqref{variance} give
+$\mathbb E H_Section~igma[X,X]=H_Section~igma[m_\gamma,m_\gamma]+O(\gamma^3)$.
+Divide by $\gamma$ and rearrange:
+\[
+ S m_\gamma=\gamma B_2+\gamma L_2[m_\gamma]
+ -\frac12H_Section~igma[m_\gamma,m_\gamma]-\gamma^2(B_3+D_3)+O(\gamma^3).
+\]
+The matrix $S$ is invertible by strong accretivity. Since $m_\gamma=O(\gamma)$, this first yields $m_\gamma=\gamma u+O(\gamma^2)$, $u=S^{-1}B_2$. Substituting this estimate into the right side proves claim (2). The two-level statement follows by comparison of coefficients; three-level cancellation with weights $(3,-3,1)$ at steps $(\gamma,2\gamma,3\gamma)$ is classical Richardson extrapolation.
+
+The quadratic leading residual is genuinely possible already in the affine two-component example $F_1(x)=x+1$, $F_2(x)=2x-1$. Its exact mean $\gamma/[2(3-2\gamma)]$ has quadratic coefficient $1/9$, and its three-level residual has nonzero cubic coefficient $4/9$. No uniform dataset-size remainder is asserted for the nonlinear theorem.
+
+\section{Centered invariant-law Gaussian limit}
+Uniformly on the invariant ball the second-order expansion also gives
+\[
+ T_{\omega,\gamma}(x)=x-\gamma Sx+\gamma^2 B_\omega+O(\gamma^3).
+\]
+Write $Y=X-m_\gamma$ and $A_\gamma=I-\gamma S$. Since $Sm_\gamma=\gamma B_2+O(\gamma^2)$ and $\mathbb E_\omega B_\omega=B_2$, its stationary recursion is
+\begin{equation}\label{center}
+ Y_{\rm next}=A_\gamma Y+\gamma^2\xi_\omega+R_\omega(Y),
+ \quad \xi_\omega=B_\omega-B_2,\quad
+ \|R_\omega(Y)\|\leq C\gamma^3 .
+\end{equation}
+The $\xi_\omega$ are iid bounded centered vectors, and $\|A_\gamma\|\leq1-c\gamma$ for fixed $c>0$.
+
+On a bilateral iid sequence of permutations, construct the nonlinear stationary chain by backward iteration from any point in $\mathcal B_\gamma$, using its uniform contraction. The same permutations generate the absolutely convergent linear stationary chain
+\[
+ Y_{\rm lin}=\gamma^2\sum_{j\geq0}A_\gamma^j\xi_{-j-1}.
+\]
+Equation \eqref{center} and geometric summation give
+\[
+ \|Y-Y_{\rm lin}\|\leq C\gamma^3\sum_{j\geq0}\|A_\gamma\|^j=O(\gamma^2)
+\]
+almost surely, by letting the backward starting time tend to minus infinity so that initial differences vanish. After normalization by $\gamma^{3/2}$ the coupling error tends to zero in $L^2$.
+
+For the linear series, the normalized covariance equals
+\[
+ \gamma\sum_{j\geq0} A_\gamma^j C_{\rm perm}(A_\gamma^j)^{\mathsf T}.
+\]
+Euler approximation to the matrix exponential on bounded time intervals, and a uniform exponential tail bound, give its limit
+\[
+ Section~igma_0=\int_0^\infty e^{-tS} C_{\rm perm}e^{-tS^{\mathsf T}}\,dt.
+\]
+The integral is positive semidefinite and differentiation of the integrand gives the Lyapunov equation. Uniqueness follows from exponential stability: a solution $D$ of the homogeneous equation would satisfy $e^{-tS}De^{-tS^{\mathsf T}}=D$ for every $t$, tending to zero.
+
+For any fixed test vector $z$, write the characteristic function of $\gamma^{-3/2}Y_{\rm lin}$ as the product of the independent factors from its series. The individual projected summands are bounded by $C_z\sqrt\gamma e^{-c\gamma j}$. Taylor expansion of the characteristic function of the bounded centered vector $\xi$ and of the logarithm near one gives
+\[
+ \log\mathbb E e^{i z^{\mathsf T}\gamma^{-3/2}Y_{\rm lin}}
+ =-\frac\gamma2\sum_{j\geq0}
+ z^{\mathsf T}A_\gamma^j C_{\rm perm}(A_\gamma^j)^{\mathsf T}z
+ +O\left(\gamma^{3/2}\sum_{j\geq0}e^{-3c\gamma j}\right).
+\]
+All these sums converge absolutely for each small positive $\gamma$, and the last error is $O(\sqrt\gamma)$. The limiting characteristic function is that of $\mathcal N(0,Section~igma_0)$, also when $Section~igma_0$ is singular. By the continuity theorem and the vanishing coupling error, the same limit holds for $\gamma^{-3/2}Y$. The $L^2$ coupling and uniformly bounded normalized linear second moment also give convergence of normalized covariance.
+
+\section{Exact finite permutation covariance}
+For $i<j$ let $\epsilon_{ij}$ equal one if $i$ precedes $j$, and minus one otherwise. Extend both $\epsilon_{ij}$ and $d_{ij}=A_jb_i-A_ib_j$ antisymmetrically to reversed pairs. Then
+\[
+ \xi_\omega=\frac12\sum_{i<j}\epsilon_{ij}d_{ij}.
+\]
+Disjoint comparison pairs are uncorrelated by the symmetry of relative order; equal pairs have sign variance one. For two pairs oriented with a shared initial index, $\mathbb E\epsilon_{ij}\epsilon_{ik}=1/3$: over the six possible orders the signs agree four times. Reversing a pair flips both its sign and its vector, so this orientation convention loses no information.
+
+Let $t_i=\sum_{j\ne i}d_{ij}$ and $Q=\sum_{i<j}d_{ij}d_{ij}^{\mathsf T}$. The matrix $\sum_i t_i t_i^{\mathsf T}$ contains twice the diagonal sum $Q$ and each ordered cross term of pairs sharing a vertex once. Thus
+\[
+ C_{\rm perm}=\frac14\left[Q+\frac13
+   \left(\sum_i t_i t_i^{\mathsf T}-2Q\right)\right]
+ =\frac1{12}\left[Q+\sum_i t_i t_i^{\mathsf T}\right].
+\]
+Because $t_i=S b_i-A_i\sum_j b_j=S b_i$, this is exactly the asserted formula. If some $b_i\ne0$, invertibility of $S$ implies $C_{\rm perm}\ne0$; its positive semidefinite integral defining $Section~igma_0$ is then nonzero as well. This completes Theorem~\ref{thm}.
+
+As a sample-size illustration, take $n=2h$ with $h$ copies each of the two scalar affine maps above. Then $S=3h$, the $h^2$ cross-type pairs have $|d_{ij}|=3$, and $\sum_i(Sb_i)^2=18h^3$. Thus $C_{\rm perm}=(9h^2+18h^3)/12$, and the scalar Lyapunov equation gives $Section~igma_0=h^2/4+h/8$. This is a sharp quadratic-order example for the leading covariance across these datasets, not a uniform joint $n,\gamma$ limit or a universal $O(n^2)$ ceiling for all data.
+
+\section{Limitations}
+The proof uses fixed finite $n,d$, local $C^3$ regularity and global Lipschitz continuity with quasi-strong monotonicity at the root. It is a result for unperturbed ordinary epoch reshuffling and its invariant distribution as $\gamma\downarrow0$. It neither analyzes the nonlinear Gaussian-preprocessed method in \cite{EVV} nor contradicts its separate temporal CLT, convergence or mean-square-error claims. The affine cubic-bias counterexample is a distinct result. The classical extrapolation, matrix Lyapunov and independent-array Gaussian mechanisms are prior; the new scope is the exact nonlinear reshuffling coefficients and general permutation covariance at the centered scale.
+
+\begin{thebibliography}{9}
+\bibitem{YYVS} Ying--Yuan--Vlaski--Sayed, \emph{Stochastic Learning under Random Reshuffling with Constant Step-sizes}, arXiv:1803.07964, Sections IV--V. \url{https://arxiv.org/abs/1803.07964}.
+\bibitem{IID} \emph{Stochastic Gradient Descent: A Nonlinear Time Series Perspective}, arXiv:2610.20894v1, Theorem 7 and Section 5.1. \url{https://arxiv.org/abs/2610.20894v1}.
+\bibitem{DDB} Dieuleveut--Durmus--Bach, \emph{Bridging the gap between constant step size stochastic gradient descent and Markov chains}, 2020.
+\bibitem{HCX} Huo--Chen--Xie, arXiv:2210.00953. \url{https://arxiv.org/abs/2210.00953}.
+\bibitem{EVV} Emmanouilidis--Vlatakis-Gkaragkounis--Vidal, \emph{Shuffling the Data, Stretching the Step-Size: Sharper Bias in Constant Step-Size SGD}, arXiv:2604.10373v1. \url{https://arxiv.org/abs/2604.10373v1}.
+\bibitem{Survey} Emmanouilidis, \emph{Random Reshuffling: General Analysis \& Improved Rates}, arXiv:2612.42798v1, Open Problem 9. \url{https://arxiv.org/abs/2612.42798v1}.
+\end{thebibliography}
+\end{document}
