@@ -1,0 +1,3 @@
+# Verification
+
+2026-12-30, clean coordinator replay with pinned Lean 4.30.0-rc1 (commit 714601baf118066cbf3f282361339c6d06665b2a) and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. The exact integrated source and independent import checkers compiled in a fresh temporary directory: 30 necessity declarations, 37 completion declarations, 134 matching source/import axiom reports; exit 0. Standard axioms only, no sorry/admit or untrusted reductions. SHA-256 EnrightFAS.lean bfab69ba0353eca40a831428eafaa4e26ac2aab7d7835e47996e6c30cb22b1eb; EnrightComplete.lean fca560a2206cec7d5ed9042879843c2870a94a702b9ca5d7aef929df959749d5. Complexity-language form is not claimed.
