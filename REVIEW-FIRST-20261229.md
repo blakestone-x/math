@@ -337,7 +337,11 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 - [Tangential Minty positive subclasses](Geometry/Chaipunya-TangentialMinty-CompleteRTrees-AndProperHilbertHadamard-20261230/README.md) — full resolvent for arbitrary maximal domains on every complete R-tree, and all proper Hilbert-Hadamard spaces with finite-barycenter-stable domain without the half-space assumption. No unrestricted CAT(0) claim.
 - [Yankovskiy indexed central quotient in Lean](Algebra/Yankovskiy-PowerProbabilityGaps-AllNonsquarefree-ExactMinimumDerivedLengthThree-20261230/lean-central/README.md) — actual central product and commuting actions, 197 declarations / 394 matching axiom reports. Wrap and global minimum theorem not yet fully formalized.
 
+- [Near-linear size of reversible power-symmetry counterexamples and Arf spectra](Algebra/GrauRibas-ReversiblePowerSymmetry-NearLinearOrder-AndArfSpectra-20261230/README.md) — improves source §11(2) quadratic log-order upper to O(k log log(k+3)) arbitrary characteristic and O(k log k) characteristic two; exact finite/local Arf spectrum realization builds on Kelvin graph rule. Uniform linear and exact minimum remain open.
+
 ## Recent dated release ledger
+
+- **30 December, 07:32 UTC:** reversible ring near-linear logarithmic size bounds and exact Arf spectra, prior Kelvin graph implication credited. Partial source size question, three dual-audited components.
 
 - **30 December, 07:29 UTC:** [Full negative unrestricted tangential Minty answer and smooth domain-omission counterexample](Geometry/ChaipunyaPischke-TangentialMinty-Negative-ProperCAT0-AndExplicitHadamardManifold-20261230/README.md), dual audited named theorem scope and exact arithmetic diagnostic. Full-domain positive prior credited.
 
