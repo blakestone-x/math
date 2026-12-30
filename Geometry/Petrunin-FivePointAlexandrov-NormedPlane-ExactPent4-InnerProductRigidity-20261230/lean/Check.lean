@@ -1,0 +1,20 @@
+import Full
+#print axioms PentFour.form_z
+#print axioms PentFour.form_xi
+#print axioms PentFour.form_cross
+#print axioms PentFour.combo_sum
+#print axioms PentFour.combo_injective
+#print axioms PentFour.form_combo
+#print axioms PentFour.delta_exists
+#print axioms PentFour.negative_plane
+#print axioms PentFour.sole_negative_only_two
+#print axioms PentFour.two_nonextreme
+#print axioms PentFour.sqDist_eq
+#print axioms PentFour.kernel_iff_combo
+#print axioms PentFour.nonextreme_iff_sign
+#print axioms PentFour.precise_nonextreme
+#print axioms PentFour.points_injective
+#print axioms PentFour.repeated_positive_witness
+#print axioms PentFour.projected_noncollinear_ordered
+#print axioms PentFour.positive_defect_distinct
+#print axioms PentFour.exact_pent_four_witness

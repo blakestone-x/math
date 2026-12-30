@@ -1,0 +1,7 @@
+# Verification
+
+- Exact frozen proof 17597 bytes, December 30, 2026. Independently reconstructed and HARD PASS by both root and prior-review agents.
+- Both audited finite algebraically closed category directedness/intersection, arbitrary embedding functoriality via homogeneity, strong continuity in the direct limit, induced finite-support fibers and their fixed spaces, normal projection identity, Neumann disjointness argument, universal minimality, quasi-regular open subgroup necessity and the explicit equivalence relation obstruction. For the weaker homogeneity variant morphisms are explicitly restricted to embeddings with algebraically closed images.
+- Primary classical dependencies: Tsankov [arXiv:1101.2194](https://arxiv.org/abs/1101.2194) Theorem 4.2, Lemma 5.1 and Corollary 5.2, its stated converse to Lemma 5.1 (Hodges Exercise 7.3.16), Bodirsky Automorphism Groups Section 6.6 finite algebraically closed support criterion, and B. H. Neumann (1954) Lemma 4.1. All credited; no claim to a new representation or subgroup classification.
+- Exact focused historical/current search for the universal Hilbert-functor extension equivalence, live World Research State catalog and own repositories yielded no matching result. Adjacent classical criteria and the separate source SCH problem are distinguished. Priority provisional, not exhaustive.
+- Five-page PDF produced by two clean passes, with no second-pass warning or overfull/underfull boxes. Every rendered page visually checked. No Lean formalization or external human review asserted.

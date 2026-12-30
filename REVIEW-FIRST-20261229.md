@@ -30,6 +30,9 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 14. **[Canonical normal Hilbert-space extension](Analysis/EvansGohmKostler-SemiCosimplicialHilbertSpaces-CanonicalMinimalNormalExtension-20261230/README.md).** Full source §8 affirmative and universal minimality, using prior Tsankov classification.
 
 ## Recent dated release ledger
+- **30 December, 02:34 UTC:** [Weak elimination of imaginaries precisely characterizes universal normal Hilbert-functor extensions](Analysis/WeakEliminationImaginaries-UniversalIntersectionNormalHilbertFunctors-20261230/README.md). Iff, canonical minimality and quasi-regular counterexamples; exact finite-algebraic-closure category, Tsankov and Neumann credited; dual independent mathematical audit, not Lean or externally reviewed.
+
+- **30 December, 02:33 UTC:** [Petrunin finite Pent(4) Lean construction](Geometry/Petrunin-FivePointAlexandrov-NormedPlane-ExactPent4-InnerProductRigidity-20261230/lean/README.md): fresh pinned local checkout, 19 declarations and 38 matching source/importer axiom reports. Exact negative affine kernel, five distinct points, noncollinear projected triples and exactly four extreme vertices; analytic positive-defect existence remains prose. No claim of full formalization.
 
 ### 20:27 CST — Exact induced-grid Hamiltonian clue complexity
 
