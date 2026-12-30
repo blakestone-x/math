@@ -1,0 +1,3 @@
+Exact pinned Full.lean stdin compile EXIT 0, 42 standard-or-fewer axiom reports, no warnings/errors. Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Actual conditional witness algebra, rank/span and sparse Gram including diagonalization consequences, checked retained-class inequality. Class trimming/design construction and spectral existence remain prose.
+
+Independent root fresh pinned build EXIT0: 42 declarations and 42 independent importer reports (84 matching standard-or-fewer). Literal retained-class inequality inspected under explicit row/degree/co-occurrence/orthogonal diagonalization hypotheses. Actual trimming and complete relation matrix construction remain prose.
