@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\DSP}{\textnormal{\textsc{Disjoint Shortest Paths}}}
+\title{Disjoint shortest paths are NP-complete on chordal graphs of diameter three}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Menashe and Zehavi asked whether the disjoint shortest paths problem is NP-hard on chordal graphs. We answer affirmatively, even for connected simple chordal graphs of diameter exactly three, with distinct simplicial terminals and demanded distances only two and three. The reduction uses a pair of cliques with nested cross neighborhoods. A cyclic permutation of occurrence vertices encodes a Boolean value, while the nested neighborhoods make a private literal vertex compulsory exactly when the corresponding literal is unsatisfied. The construction also proves hardness of the minimum-sum variant when the target is the sum of the individual distances.
+\end{abstract}
+\section{Problem and result}
+In \DSP, the input is an undirected graph and a collection of pairs $(s_i,t_i)$. We ask for shortest $s_i$--$t_i$ paths with pairwise disjoint interiors, with no terminal occurring internally. We use only distinct terminals, so this is equivalent to pairwise vertex disjointness.
+
+Menashe and Zehavi \cite{mz} give polynomial-time algorithms for \DSP{} on split and well-partitioned chordal graphs. Their concluding section asks whether \DSP{} is NP-hard on chordal graphs. Ordinary disjoint paths on split graphs is already NP-hard \cite{h}; the restriction to paths attaining the individual graph distances is crucial here.
+
+\begin{theorem}\label{main}
+\DSP{} is NP-complete on connected simple chordal graphs of diameter exactly three. Hardness holds when every terminal is distinct and simplicial, every demanded distance belongs to $\{2,3\}$, and the induced graph on the nonterminals consists of two cliques with nested cross neighborhoods.
+\end{theorem}
+
+\section{Construction}
+Start with a CNF formula whose clauses have at most three literals, are nonempty, and whose variables all occur with both signs. This restriction preserves NP-hardness: iteratively assign each pure variable to satisfy its occurrences and delete the clauses so satisfied; remove tautologies and repeated literals first. A formula reduced to the empty conjunction, or containing an empty clause, can instead be mapped to a fixed satisfiable or unsatisfiable formula with both signs, respectively. We may therefore suppose the remaining formula is nontrivial. For the fixed formulas one can use $(x\lor y)\land(\neg x\lor\neg y)$ and $(x)\land(\neg x)$.
+
+Let $M$ be the number of literal occurrences, and $c$ the number of clauses. For each variable independently, arrange its $m\ge2$ occurrences in any cyclic order indexed by $j$ modulo $m$. Distinct occurrences, including occurrences of different variables, have distinct vertex names.
+
+\paragraph{Ranks and cliques.}
+Create one vertex $b_j$ per occurrence, and let all these vertices form a clique $B$. Assign distinct positive integer ranks $\beta_j$ to them so that
+\[
+ \beta_j<\beta_{j+1}\quad\text{for a positive occurrence }j,\qquad
+ \beta_j>\beta_{j+1}\quad\text{for a negative occurrence }j.
+\]
+These strict inequalities define an acyclic directed graph: for $m\ge3$, the underlying graph is a cycle, and a directed cycle would require every sign to agree. For $m=2$, the two inequalities coincide because there is one occurrence of each sign. Different variables have disjoint sets of inequalities. A topological ordering therefore supplies integer ranks from $1$ through $M$.
+
+Create two vertices $\ell_j,d_j$ per occurrence, with all such vertices forming a disjoint clique $A$. Assign ranks
+\[
+ \alpha(\ell_j)=0,\qquad
+ \alpha(d_j)=\tfrac12(\beta_j+\beta_{j+1}).
+\]
+The cross edges between the cliques are exactly
+\[
+ ab\in E \quad\Longleftrightarrow\quad
+ \alpha(a)\le\beta(b),\qquad a\in A,\ b\in B.
+\]
+In particular every literal vertex $\ell_j$ is adjacent to every vertex of $B$.
+
+\paragraph{Terminals.}
+For each occurrence $j$, introduce distinct terminals $s_j,t_j$ with neighborhoods
+\[
+ N(s_j)=\{\ell_j,d_j\},\qquad
+ N(t_j)=\{b_j,b_{j+1}\},
+\]
+and demand $(s_j,t_j)$. For each clause $C$, introduce a pair of distinct terminals $p_C,q_C$ with the identical neighborhood consisting of the literal vertices $\ell_j$ for occurrences in $C$, and demand $(p_C,q_C)$. All terminal vertices are new and independent. The graph has $5M+2c$ vertices and at most quadratic many edges, and the construction is polynomial.
+
+\section{Graph structure and demanded distances}
+Each terminal is simplicial because its neighborhood lies entirely within one clique. A simplicial vertex cannot belong to an induced cycle of length at least four. The core $A\cup B$ is chordal: a cycle of length at least five contains three vertices of one clique, yielding a chord. An induced $4$-cycle would have exactly two consecutive vertices of each clique. The two cross edges and two cross nonedges then contradict the nesting of the cross neighborhoods. Thus the whole graph is chordal.
+
+Each occurrence pair has distance three, since the terminal neighborhoods are disjoint and the path $s_j,\ell_j,b_j,t_j$ exists. Each clause pair has distance two, since its terminals are nonadjacent and have a nonempty common neighborhood.
+
+The graph has diameter at most three. Two terminals on the same side are within three steps along their side's clique. For opposite sides, every $A$-side terminal has a literal neighbor, and every literal vertex is adjacent to every vertex of $B$. This again gives a path of length at most three. Terminals and core vertices on the same side have distance at most two. An $A$-side terminal reaches any $B$-vertex in two steps through a literal neighbor. A $B$-side terminal reaches any $A$-vertex in at most three steps through a $B$-neighbor and a literal vertex. Finally the two core cliques have all distances at most two, again by the literal vertices. An occurrence pair attains distance three, proving the diameter is exactly three.
+
+\section{Equivalence}
+Every shortest path for an occurrence pair has the form
+\[
+ s_j,a_j,b'_j,t_j,\qquad
+ a_j\in\{\ell_j,d_j\},\quad b'_j\in\{b_j,b_{j+1}\},\quad
+ \alpha(a_j)\le\beta(b'_j).
+\]
+Each shortest path for a clause is exactly $p_C,\ell_j,q_C$ for an occurrence $j$ in that clause.
+
+For each variable the $m$ occurrence paths must use distinct vertices among its $m$ vertices of $B$. The choices are consequently either all $b'_j=b_j$ or all $b'_j=b_{j+1}$. Indeed, if any occurrence chooses its successor, the next occurrence cannot choose its own vertex and must also choose its successor. Iterating around the cycle proves the assertion.
+
+Interpret choosing own vertices uniformly as false and choosing successors uniformly as true. For a positive occurrence, the successor rank is higher; for a negative occurrence, the own rank is higher. In both cases the selected $B$-rank is the higher of the two available ranks precisely when the literal is satisfied. If the lower rank is chosen, the cross edge from $d_j$ is absent by construction, so the occurrence path is forced to use $\ell_j$. If the higher rank is chosen, $d_j$ is available.
+
+Suppose a solution of disjoint shortest paths exists. Every clause path must use a literal vertex unoccupied by its occurrence path. That occurrence cannot have chosen the lower $B$-rank, so its literal is true under the assignment just defined. Every clause is therefore satisfied.
+
+Conversely, given a satisfying truth assignment, choose the uniform cyclic $B$-vertices for each variable according to the assignment. Use dummy $d_j$ for every satisfied literal and literal vertex $\ell_j$ for every unsatisfied literal. All needed cross edges exist. These shortest occurrence paths are mutually disjoint: each has private terminals and a private pair of possible $A$-vertices, and the choices in $B$ are injective. For each clause choose any satisfied occurrence $j$ and take the path $p_C,\ell_j,q_C$. Its literal vertex is unoccupied, and literal occurrences belonging to different clauses are distinct. These paths are thus all disjoint and shortest.
+
+This proves the reduction. Membership in NP follows by verifying disjointness and computing the individual shortest-path distances by breadth-first search, completing the proof of Theorem~\ref{main}.
+
+\begin{theorem}
+The decision version of minimum-sum disjoint paths is NP-complete on the same graph class, even when the target sum is the sum of individual distances.
+\end{theorem}
+\begin{proof}
+The individual distances in the construction sum to $3M+2c$. No path can be shorter than its individual distance; hence a solution with total length at most $3M+2c$ exists if and only if there is a disjoint shortest-path solution. Certificate verification is polynomial.
+\end{proof}
+\section{Scope}
+The SAT occurrence and clause routing paradigm is classical; Lynch's construction is recalled in \cite[Section 3]{h}, which also obtains ordinary disjoint-path hardness on split graphs. The cyclic choice and rank construction here ensures the stronger demand that all routes be individually shortest. Our proof answers the chordal hardness question in \cite[Section 6]{mz}. It does not settle fixed-parameter tractability by the number of pairs on all chordal graphs, nor the interval-graph restriction.
+
+\begin{thebibliography}{9}
+\bibitem{mz} B.~Menashe and M.~Zehavi, Min-Sum disjoint paths on subclasses of chordal graphs, \emph{Theoretical Computer Science} 1064 (2026), 115723. \href{https://doi.org/10.1016/j.tcs.2025.115723}{doi:10.1016/j.tcs.2025.115723}.
+\bibitem{h} P.~Heggernes, P.~van 't Hof, E.~J.~van Leeuwen and R.~Saei, Finding Disjoint Paths in Split Graphs, Section 3, Theorems 2--3. \href{https://pimvanthof.github.io/disjointpathssplit.pdf}{Author manuscript}.
+\end{thebibliography}
+\end{document}
+

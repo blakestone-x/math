@@ -1,0 +1,13 @@
+import BroadcastNormalization
+
+#print axioms BroadcastNormalization.child_times
+#print axioms BroadcastNormalization.swap_local
+#print axioms BroadcastNormalization.swap_reduces_bad
+#print axioms BroadcastNormalization.normal_protocol_exists
+#print axioms BroadcastNormalization.swap_leaf_earlier
+#print axioms BroadcastNormalization.cliqueTime_decreases
+#print axioms BroadcastNormalization.clique_first_exists
+#print axioms BroadcastNormalization.leaf_count_after
+#print axioms BroadcastNormalization.activation_deadline
+#print axioms BroadcastNormalization.clique_child_deadline
+#print axioms BroadcastNormalization.normalized_deadline_protocol

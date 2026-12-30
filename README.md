@@ -16,6 +16,7 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Graph algorithms | [Disjoint Shortest Paths on chordal graphs](Graph-Algorithms/MenasheZehavi-DisjointShortestPaths-Chordal-DiameterThree-NPComplete-20261230/README.md) | NP-completeness on diameter-three chordal graphs with distinct simplicial terminals, answering Menashe–Zehavi’s hardness question. |
 | Algebra and cohomology | [Nonsingular reductive word systems](Algebra/JacobRani-GerstenhaberRothaus-NonsingularSystems-ArbitraryConstants-ReductiveGroups-AllCharacteristics-EtaleDominance-20261230/README.md) | Étale-cohomological exponent-rank dominance for arbitrary constants and every characteristic, extending the single-constant complex setting. |
 | Algebra | [Cofinite simple matrix quotients](Algebra/Fox-UniversalLocalizations-AllFullMatrices-FiniteFields-CofiniteSimpleQuotients-SimultaneousInvertibleSeparation-20261230/README.md) | Every sufficiently large finite-field matrix dimension for finite full-matrix localizations, simultaneous invertible separation and near-linear sufficient dimension threshold. |
 | Ramsey theory | [Complete path-matching Ramsey classification](Combinatorics/HuWang-DeBiasioGyarfasSarkozy-PathMatchingRamsey-FullOffDiagonal-MixedResidues-ExactUniversalFormula-20261230/README.md) | Exact formula for every multicolor target list p_i≥2, including all off-diagonal mixed residues; four precisely characterized exceptional configurations. |
