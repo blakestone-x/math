@@ -257,4 +257,7 @@
 | Probability | [Real infinitely divisible chains](Probability/BarLevLetac-RealIDChainability-AllMeanVarianceItineraries-Cycles-CharacteristicAndLaplace-20261230/README.md): arbitrary mass, mean and variance itineraries, periodic classification, full symbolic shift and characteristic-function extension. |
 | Formal mathematics | [Cubic feasibility metric construction](Geometry/AlvarezPaiva-PolyhedralGeodesicEquality-PolynomialRidgeClassification-Dodecahedron-20261230/Lean/CubicPotential/README.md): 46 Lean declarations for actual metric axioms, exact triangle equality and nontranslation invariance under the stated finite geometric hypotheses. |
 
+| Extremal graph theory | [All three sharp judicious partition bounds simultaneously](Combinatorics/Kelvin-Lin-Judicious-Partitions-All-Three-Sharp-Simultaneous-Bounds-20261230/README.md): exact affirmative answer to Lin §5.2 for all finite simple graphs and every k, using the source’s separate sharp theorems; earlier Bollobás–Scott problem resolution credited. |
+| Probability / sampling | [Attractive block-radial deterministic-start ULA cutoff](Probability/Kelvin-PapagiannouliRomitoSettecasi-Attractive-Block-Radial-ULA-Cutoff-20261230/README.md): proves nonlinear interacting radial subclass of source Conjecture5.1 for arbitrary deterministic starts, with uniform quantitative lower bound and source window theorem. General nonsymmetric case remains open. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
