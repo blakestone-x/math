@@ -19,3 +19,5 @@ The distinction here is the strong-domain spectral obstruction and the exact alg
 - `paper.tex`: full standalone manuscript.
 - `paper.pdf`: compiled manuscript.
 - `VERIFICATION.md`: independent analytic verification scope.
+
+**Sharp companion:** [universal four-factor optimality and exact periodic length boundaries](Sharp-Universal-Four-Factor-Length/README.md). Four is optimal in the full strong-domain class, not just a subcritical subclass.

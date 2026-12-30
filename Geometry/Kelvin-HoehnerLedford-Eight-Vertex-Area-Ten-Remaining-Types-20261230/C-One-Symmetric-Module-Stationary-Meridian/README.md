@@ -17,3 +17,5 @@ Pinned dependencies:
 - [Exact seven-vertex theorem](https://github.com/blakestone-x/math/tree/af59450ec46b46a0520821887cf11b858aed8bb7/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem)
 - [All non-C triangulations excluded (B exclusion proof with earlier dependencies)](https://github.com/blakestone-x/math/tree/af59450ec46b46a0520821887cf11b858aed8bb7/Geometry/Kelvin-HoehnerLedford-Eight-Vertex-Area-Ten-Remaining-Types-20261230/Triangulation-B-Exclusion)
 - [Sharp hull area regularity / common first jets](https://github.com/blakestone-x/math/tree/8a6e0b11944cfccfe1e89ca7e31097d238bcf548/Geometry/Kelvin-Inscribed-Convex-Hull-Surface-Area-Sharp-C21-20261230)
+
+**Stronger companion:** [signed outer heights and equal cross-length formulation](Signed-Mirrored-Module-Extension/README.md). The positive outer-height assumption is unnecessary: one module with four equal cross lengths suffices. No unrestricted C symmetry claim.

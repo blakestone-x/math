@@ -1,0 +1,3 @@
+# Verification
+
+Actual author Node v24.24.0 checker SHA 08ca5fd28f12f681614859df3d75988ef8971c4f7e5a55ee216aa6d38c44d7b6 -> 42189 nodes/21095 accepted, min 0.036000129713545284 exceeding upward-rounded .03600000000000012. Complete tree. Two independent nonauthor analytical audits passed the corrected fixed-frame proof, including the global maximum virtual-diagonal extension, after repairing an orientation sign issue before release. Both exact independent replays and root Node replay reproduce all terminal counts and strict bound; root verified exact SHA. The earlier signed-height proof remains unchanged. The equal-cross-length equivalence is analytic. No unrestricted global claim.
