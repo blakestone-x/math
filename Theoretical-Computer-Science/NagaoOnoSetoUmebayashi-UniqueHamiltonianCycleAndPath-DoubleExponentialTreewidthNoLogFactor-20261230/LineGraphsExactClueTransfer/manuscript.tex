@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact pre-assignment cost under cubic triangle expansion: unique Hamiltonian cycles in line graphs}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nagao, Ono, Seto and Umebayashi ask about Pre-assignment for a Unique Hamiltonian Cycle on line graphs. The classical triangle expansion of a cubic graph induces a bijection on Hamiltonian cycles, but an arbitrary clue may refer to an internal triangle edge instead of an original edge. We show that inclusion of that internal edge is exactly inclusion of the opposite external link in every Hamiltonian cycle. The expansion consequently preserves the minimum clue cost in each of the Include, Exclude and Mixed models. All three are therefore \(\Sigma_2^P\)-complete even on planar cubic line graphs of bipartite graphs. The same transfer preserves treewidth up to a constant factor, so the independent double-exponential ETH lower bound also applies to cubic line graphs.
+\end{abstract}
+
+\section{Problem and prior construction}
+Pre-assignment for a Unique Hamiltonian Cycle, or PAU-HC, asks whether a graph admits a set of at most \(k\) edge clues leaving exactly one compatible Hamiltonian cycle (identified by its edge set). Each clue requires an edge to belong to or not belong to the surviving cycle. The Include and Exclude models permit only the respective polarity; the Mixed model allows both. Nagao et al.~\cite{source}, Theorem 4, prove that all three are \(\Sigma_2^P\)-complete even on cubic planar bipartite graphs, and Section 5 of their paper explicitly raises the restricted class of line graphs.
+
+A classical construction called triangle expansion or \(Y\)-extension is used by Munaro~\cite{munaro}, Corollary 29 and Theorem 30, to transfer Hamiltonicity to the line graph of a 1-subdivision. The same bijection of Hamiltonian cycles is explicitly established for cubic truncation in \cite[Lemma 32]{sym}. It does not on its own transfer minimum clue cost, since a clue may target a new internal edge. The point of this note is the exact same-polarity edge identity establishing this stronger transfer.
+
+\section{Exact preservation of clues}
+For a finite simple cubic graph \(G\), let \(S(G)\) be its 1-subdivision, replacing every edge \(uv\) by the path \(u,s_{uv},v\) with a fresh vertex \(s_{uv}\). Let \(T(G)=L(S(G))\) denote the line graph of that subdivision. Write \(n=|V(G)|\).
+
+\begin{theorem}\label{t}
+For every finite simple cubic graph \(G\), the graphs \(G\) and \(T(G)\) have identical minimum clue costs for exactly one surviving Hamiltonian cycle in each of the three models, allowing infinite cost if infeasible. The same holds for any prescribed positive survivor count. Moreover \(T(G)\) is simple, cubic, the line graph of a bipartite subcubic graph, and planar whenever \(G\) is planar. It has \(3n\) vertices and \(9n/2\) edges. Its treewidth is at most \(3(\operatorname{tw}(G)+1)-1\), with the same bound for pathwidth or a supplied decomposition.
+\end{theorem}
+\begin{proof}
+The graph \(T(G)\) is explicitly one triangle \(Q_v\) per original vertex \(v\). Its vertices \(h_{v,e}\) are indexed by the three incident edges \(e\) of \(v\). In addition to these triangle edges, for each original edge \(e=uv\) there is one external edge \(h_{u,e}h_{v,e}\). These are exactly the incidences of half-edges in \(S(G)\), so this construction is indeed its line graph. Each new vertex has two internal neighbors and one external neighbor. The root graph \(S(G)\) is bipartite between old and subdivision vertices and has maximum degree three. Counting the three vertices and three internal edges per triangle, plus one external edge per original edge, gives the stated sizes. Planarity follows by placing each triangle in a small vertex disk, in the order of its incident ports, and drawing external edges along the original embedding.
+
+We recall the cycle bijection for completeness. Let \(P\) be a Hamiltonian cycle of \(T(G)\). Because \(G\) is simple cubic, it has at least four vertices. Every triangle cut consisting of its three external links is crossed by \(P\) an even, nonzero number of times: the former follows from the degree-two cycle condition and the latter from connectedness and the existence of vertices outside the triangle. Therefore exactly two external links are used at each triangle. If these have indices \(i,j\), with \(k\) the third incident index, the unique internal path is \(h_{v,i},h_{v,k},h_{v,j}\), which visits the third vertex. Contract these paths. The chosen external links yield a connected spanning 2-regular subgraph of \(G\), hence a Hamiltonian cycle \(C\). Conversely each Hamiltonian cycle of \(G\) selects two ports at every original vertex; expand that vertex into the unique triangle path between those ports and keep the corresponding external links. The result is Hamiltonian in \(T(G)\), and this is inverse to contraction. All cycles are undirected edge sets, not orientations or cyclic starting positions.
+
+Define a map \(f:E(T(G))\to E(G)\) by mapping each external link to its corresponding original edge and each internal edge \(h_{v,i}h_{v,j}\) to the third original edge \(k\) incident with \(v\). We claim for every edge \(d\) of \(T(G)\) and each corresponding pair of cycles \((P,C)\) that
+\[
+ \mathbf 1_{d\in P}=\mathbf 1_{f(d)\in C}.
+\]
+This is immediate for external links. For an internal edge \(h_{v,i}h_{v,j}\), it is omitted exactly when the two selected external ports are \(i,j\): only then does the unique triangle path avoid that edge. This is also precisely when external port \(k\) is omitted. Thus the equality holds, with the same polarity.
+
+A clue set for \(T(G)\) with a positive number of surviving cycles maps via \(f\) to clues of the same polarity in \(G\). Opposite-polarity conflicts in the image would make survival impossible, which is excluded. Repeated identical clues collapse. The mapped set has no larger cost and the same number of survivors because the identity holds on every corresponding pair. Conversely every clue in \(G\) can be put on its external link in \(T(G)\), with the identical polarity and cost. The bijection and two cost inequalities prove optimum equality for every positive target count, including feasibility equivalence. We make no claim for a zero target, where incompatible mapped clues could be an issue.
+
+Finally replace each bag vertex \(v\) of a decomposition of \(G\) by all three vertices of \(Q_v\). Internal edges occur in every such bag, and external links occur in bags containing the corresponding endpoints in \(G\). Each new vertex occurs in exactly the connected bag set of its original vertex. This gives a decomposition with bag size at most three times the original, and preserves the property of being a path decomposition.
+\end{proof}
+
+\section{Complexity consequences}
+\begin{corollary}
+Each of the Include, Exclude and Mixed models of PAU-HC is \(\Sigma_2^P\)-complete on the class of line graphs of 1-subdivisions of planar cubic bipartite graphs. In particular it is complete on planar cubic line graphs of bipartite graphs.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{t} to the hard instances of Nagao et al.~\cite[Theorem 4]{source}, with the same clue budget. The graph size increases by a constant factor and the transformation is polynomial time. Each restricted decision problem belongs to \(\Sigma_2^P\) by existentially selecting the permitted clues and a cycle and universally ruling out any other compatible cycle, as in the source. The restricted hardness holds even with the construction's original graph and embedding supplied.
+\end{proof}
+The line graphs themselves need not be bipartite; indeed they contain triangles. The bipartiteness statement concerns their line-graph preimages.
+
+\begin{corollary}
+Assuming ETH, none of the three models admits a \(2^{2^{o(w)}}N^{O(1)}\)-time algorithm even on cubic line graphs of one-subdivisions of cubic bipartite graphs. Here \(w\) is treewidth and \(N\) is input size, and a path decomposition may be supplied.
+\end{corollary}
+\begin{proof}
+The independent companion lower bound \cite{lower} constructs cubic bipartite PAU-HC instances of polynomial size and pathwidth \(O(\log n_0)\) from \(n_0\)-variable 3SAT instances. Apply Theorem~\ref{t}. Its size and decomposition-width transformations preserve these bounds. The hypothetical algorithm therefore gives a \(2^{n_0^{o(1)}}n_0^{O(1)}\)-time 3SAT algorithm contrary to ETH.
+\end{proof}
+
+The existing doubly exponential treewidth upper bound \cite{upper} works on all graphs and therefore also here. The present lower-bound family is not asserted to be planar. We do not claim the analogous result for grid graphs or for paths on line graphs; the triangle-path bijection here uses the cycle cut condition.
+
+\section*{Scope and verification}
+The triangle expansion, cycle bijection and ordinary Hamiltonicity hardness are prior results. The new contribution is the edgewise clue pullback and exact optimization equivalence, and their source-specific complexity consequences. This manuscript was developed with AI assistance; two independent mathematical reconstructions checked the proof, restricted class and prior. The priority screen is provisional. No full Lean formalization or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{source} A. Nagao, H. Ono, K. Seto and K. Umebayashi, Pre-assignment Problem for a Unique Hamiltonian Cycle, arXiv:\href{https://arxiv.org/abs/2612.18364}{2612.18364}, 2026.
+\bibitem{munaro} A. Munaro, On line graphs of subcubic triangle-free graphs, \emph{Discrete Mathematics} 340 (2017), 1210--1226. \href{https://pure.qub.ac.uk/files/186487120/dmline.pdf}{Author manuscript}.
+\bibitem{sym} J. Balig\'acs, S. Brenner, A. Lutz and L. Volk, Symmetry Classes of Hamiltonian Cycles, MFCS 2025, Lemma 32. \href{https://doi.org/10.4230/LIPIcs.MFCS.2025.15}{DOI:10.4230/LIPIcs.MFCS.2025.15}.
+\bibitem{upper} B. Stone, Removing the inner logarithmic factor for pre-assignment of a unique Hamiltonian cycle, December 30, 2026. \href{https://github.com/blakestone-x/math/tree/d5273e3bb3d1d2943db5bd38d56c7e296f19a95c}{Immutable version}.
+\bibitem{lower} B. Stone, An ETH-tight treewidth bound for pre-assignment of a unique Hamiltonian cycle, December 30, 2026. \href{https://github.com/blakestone-x/math/tree/18f48b833e3e3ebe74325d28cebfe4cd2d5597c9}{Immutable version}.
+\end{thebibliography}
+\end{document}

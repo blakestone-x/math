@@ -20,3 +20,6 @@ Scope: no assertion about convergence of either individual raw covariance, raw i
 
 
 **[Exact asymmetric endpoint phase diagram](ExactAsymmetricEndpointPhaseDiagram/README.md).** Exact logarithmic lower and sharply exponential upper small deviations for every fixed scalar affine/AP law. All nonzero fixed real projections of nonproportional forms: mixed-sign both extremes with explicit coefficient scaling; same-sign one logarithmic-power extreme with Euler prefactor. No joint vector endpoint or shrinking-ε sample-size claim.
+
+
+**[All proportional cancellations: complete scalar projection classification](ProportionalAffineCompleteClassification/README.md).** Purely atomic iff all rational-root coefficient group sums vanish, otherwise atomless singular continuous and Rajchman. Exact endpoint phase and exceptional p-adic powers/log-periodic local laws; corrected mixed-sign far-tail event included. No exact global constant in zero-atom exceptional cases.

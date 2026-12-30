@@ -6,3 +6,6 @@ See `manuscript.pdf` or `manuscript.tex`. Run `python verify.py` for an exact fi
 
 
 **[ETH-tight lower bound](ETHTightLowerBound/README.md).** Under ETH none of the three cycle models admits 2^{2^{o(w)}} poly(n), even cubic bipartite graphs with supplied logarithmic-width path decompositions. Exact source-derived path transfer yields same lower. Together with this upper theorem, both source §5 treewidth-dependence questions are answered, with matching exponent order under ETH. No planar lower or Lean complexity claim.
+
+
+**[Line-graph source question](LineGraphsExactClueTransfer/README.md).** Classical triangle expansion preserves all-model exact clue optima for positive survivor counts. Sigma2P-complete even planar cubic line graphs of bipartite subdivisions; ETH-tight bound transfers to cubic line graphs (not planar ETH). Classical cycle bijection and graph construction credited.

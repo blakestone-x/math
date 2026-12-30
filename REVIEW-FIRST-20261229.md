@@ -27,6 +27,12 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 ## Recent dated release ledger
 
+### 20:20 CST — Exact affine cancellation classification and line-graph clue transfer
+
+- **[Full proportional-affine projection dichotomy](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/ProportionalAffineCompleteClassification/README.md).** Exact atomic versus singular continuous Rajchman classification by coefficient sums, all fixed progressions, sharp endpoint constants/powers with actual exceptional p-adic extrema. Corrected mixed-sign far-tail event included. Dual independent audits.
+- **[PAU-HC line-graph source question](Theoretical-Computer-Science/NagaoOnoSetoUmebayashi-UniqueHamiltonianCycleAndPath-DoubleExponentialTreewidthNoLogFactor-20261230/LineGraphsExactClueTransfer/README.md).** Exact same-polarity clue cost preservation via classical cubic triangle expansion. All models Sigma2P-complete even planar cubic line graphs and matching ETH-conditional treewidth dependence on cubic line graphs; not planar ETH lower. Dual audits and classical cycle bijection credits.
+
+
 ### 20:17 CST — Petrunin five-point Alexandrov normed-plane question resolved
 
 - **[Exact Pent(4)-only rigidity](Geometry/Petrunin-FivePointAlexandrov-NormedPlane-ExactPent4-InnerProductRigidity-20261230/README.md).** Every real non-inner-product norm contains a literal Pent(4), via a repeated positive second-difference lemma and strictly negative Gram plane. Thus Pent(4) avoidance alone classifies inner-product norms in any dimension; source asked simultaneous Pent(3)/Pent(4) avoidance for planes. Dual independent cold audits and exact historical/current priority screen. No arbitrary length-space claim.

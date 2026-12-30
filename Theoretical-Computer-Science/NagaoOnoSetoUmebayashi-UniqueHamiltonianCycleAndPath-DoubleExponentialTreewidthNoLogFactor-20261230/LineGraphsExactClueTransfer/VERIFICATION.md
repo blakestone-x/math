@@ -1,0 +1,6 @@
+# Verification and scope
+
+- Primary source arXiv:2612.18364v1 §5 explicitly raises line graphs; Theorem 4 proves all three PAU-HC models complete on planar cubic bipartite graphs. Munaro (2017) Corollary 29/Theorem 30 and Y-extension, and Baligács–Brenner–Lutz–Volk MFCS2025 Lemma 32 provide the classical ordinary Hamiltonicity construction and exact cycle bijection. The present claim is the same-polarity edge-clue identity and exact optimum preservation, not a new Hamiltonicity reduction.
+- Two independent mathematical audits passed the cycle cut/unique internal path, all edge-clue polarities, clash and duplicate handling, positive survivor counts, planarity, line-graph preimage and decomposition width bound. The separate upper and ETH lower bound papers are cited by immutable repository version.
+- Direct focused current/historical source query and registry search found no same scoped pre-assignment result. External priority remains provisional. We do not claim a planar ETH lower bound, bipartiteness of the line graphs, grid or Hamiltonian path solution, or preservation of zero-survivor optima.
+- Two clean TeX passes and all pages rendered and visually checked. The proof is elementary; no full Lean mechanization or external expert acceptance is claimed.
