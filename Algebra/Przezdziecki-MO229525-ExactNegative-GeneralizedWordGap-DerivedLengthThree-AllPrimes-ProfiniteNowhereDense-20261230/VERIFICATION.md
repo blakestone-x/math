@@ -6,7 +6,7 @@ The bounded-nilpotency-class section is a credited direct consequence of actual 
 
 ## Primary source and priority
 
-Actual MathOverflow 229525 https://mathoverflow.net/questions/229525/finite-groups-equations-with-many-solutions lines 32–33 includes all arbitrary constants, line40 gives profinite motivation; the only displayed answer, Sean Eberhard January 31 2016, identifies constant-free Dixon and says he knows no reason for arbitrary-constant negative. The original Dixon source Section1.2 is constant-free, not refuted.
+Actual MathOverflow 229525 https://mathoverflow.net/questions/229525/finite-groups-equations-with-many-solutions lines 32–33 includes all arbitrary constants, line40 gives profinite motivation; the only displayed answer, Sean Eberhard January 31 2016, identifies constant-free Dixon and says he knows no reason for arbitrary-constant negative. The original Dixon source Section 1.2 is constant-free; this mixed-word construction does not itself refute it, whereas Yankovskiy's earlier paper does.
 
 Schneider–Thom2206.11956v4 (Math Nachr297(2024)165–173 DOI10.1002/mana.202300152) uses product of small-support transpositions and exact [x,τ]^6 mixed identity. Bradford–Schneider–Thom2306.14532v1 actual Section1 gives genuine [x,3-cycle]^30 alternating identity; Alekseev–Schneider–Thom2507.13928v1 Theorem1.2 concerns regular words with fixed-point-free critical constants and asymptotic Kantorovich–Rubinstein equidistribution. Current Bradford–Ersoy–Schneider–Thom2608.14537 exact mixed identity classification, distinct. All such adjacencies acknowledged. Our word is singular and nonidentical, with explicitly near-one solution probabilities; no contradiction or first mixed-identity claim.
 
@@ -14,4 +14,5 @@ Own code search found no exact matching pre-existing MO result (apart from separ
 
 No Lean verification claimed. No unrestricted constant-free result. No assertion all bounded nilpotency classes attain 2^(-c), only powers of two, nor finite generation for bounded exponent fixed-p profinite example.
 
-Root production: two successful pdfLaTeX passes; all five pages visually inspected.
+
+Priority clarification: [Yankovskiy, arXiv:2612.39889v1 (December 23, 2026)](https://arxiv.org/abs/2612.39889) already gives constant-free counterexamples for every nonsquarefree positive exponent, among finite nilpotent groups of bounded derived length. The present theorem concerns a different restricted class or a specific arbitrary-constant construction. Actual arXiv abstract and submission date verified from the primary page. This attribution correction makes no changes to any proof or theorem statement.

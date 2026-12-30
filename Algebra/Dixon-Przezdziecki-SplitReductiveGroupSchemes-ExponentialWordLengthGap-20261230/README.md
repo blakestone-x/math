@@ -7,3 +7,6 @@ The proof uses standard split big cells and an elementary nonzero-function suppo
 - [Paper](manuscript.pdf)
 - [Source](manuscript.tex)
 - [Verification](VERIFICATION.md)
+
+
+Priority clarification: [Yankovskiy, arXiv:2612.39889v1 (December 23, 2026)](https://arxiv.org/abs/2612.39889) already gives constant-free counterexamples for every nonsquarefree positive exponent, among finite nilpotent groups of bounded derived length. The present theorem concerns a different restricted class or a specific arbitrary-constant construction.

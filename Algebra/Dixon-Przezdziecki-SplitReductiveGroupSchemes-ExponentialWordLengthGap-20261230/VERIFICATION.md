@@ -12,4 +12,5 @@ Frozen mathematical notes: split reductive main 12,302 UTF-8 bytes and exponenti
 
 The repository packet supplies a full written proof. Compilation and PDF inspection are recorded by the publisher.
 
-Root production: two successful pdfLaTeX passes; five pages visually inspected.
+
+Priority clarification: [Yankovskiy, arXiv:2612.39889v1 (December 23, 2026)](https://arxiv.org/abs/2612.39889) already gives constant-free counterexamples for every nonsquarefree positive exponent, among finite nilpotent groups of bounded derived length. The present theorem concerns a different restricted class or a specific arbitrary-constant construction. Actual arXiv abstract and submission date verified from the primary page. This attribution correction makes no changes to any proof or theorem statement.

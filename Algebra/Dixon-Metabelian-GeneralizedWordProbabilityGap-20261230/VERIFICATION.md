@@ -12,4 +12,5 @@ Priority screening: own repository exact 2304.09144 and targeted Dixon+word+gap 
 
 Claimed scope: all finite and profinite metabelian groups, not unrestricted finite groups, with arbitrary coefficient letters and explicit nonoptimal gap (2^{-2L}).
 
-Root production: two successful pdfLaTeX passes, four pages visually inspected; margin change only.
+
+Priority clarification: [Yankovskiy, arXiv:2612.39889v1 (December 23, 2026)](https://arxiv.org/abs/2612.39889) already gives constant-free counterexamples for every nonsquarefree positive exponent, among finite nilpotent groups of bounded derived length. The present theorem concerns a different restricted class or a specific arbitrary-constant construction. Actual arXiv abstract and submission date verified from the primary page. This attribution correction makes no changes to any proof or theorem statement.
