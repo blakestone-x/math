@@ -1,0 +1,176 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\bw}{\operatorname{bw}}
+\title{An $O(2.892^n)$-time algorithm for graph branchwidth}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the running-time conjecture for Algorithm 2 of Kaneda, Kobayashi and Tamaki (IPEC 2026): branchwidth of an $n$-vertex graph can be computed in deterministic time $O(2.892^n)$, improving their $O(3.265^n)$ bound. The algorithm retains their small-block and root-derivation framework. Small-block dynamic programming costs $O^*((\sqrt7)^n)$ by a constrained multinomial bound. The root-derivation test is reduced via Hall's theorem to an exact disjoint subset convolution over components, giving a simple $O^*(3^n)$ bound. A maximal matching then gives a dichotomy: in the large-matching case the sum of component costs is exponentially reduced, and in the small-matching case the endpoints provide a vertex cover for enumerating omissions and checking residual feasibility by a capacity matching. The resulting base is $(3^{24}7^5)^{1/34}<2.892$.
+\end{abstract}
+\section{Introduction and result}
+We use the graph branchwidth algorithm of Kaneda, Kobayashi and Tamaki \cite{kkt} rather than a new structural characterization. Their latest published IPEC 2026 paper gives an $O(3.265^n)$-time algorithm for graphs and $O^*(4^n)$ for hypergraphs. Section 4.3 explicitly conjectures that their alternative Algorithm 2 can be implemented with an exponential base smaller than $3.265$. Their earlier full preprint \cite{kktold} gives a partial analysis, including an $O^*(2.88^n)$ estimate for the small-block stage and a root bound involving $\min\{4^{|S|},3^{q(S)}\}$ for separator $S$ and component count $q(S)$. We prove a stronger bound for both stages of the actual Algorithm 2 using exact combinatorial counting and matching.
+\begin{theorem}\label{main}
+The branchwidth of every finite simple $n$-vertex graph can be computed exactly in deterministic time
+\[
+O^*(C^n),\qquad
+C=\max\left\{\sqrt7,\ 3(7/9)^{5/34},\ 2(49/4)^{5/34}\right\}
+=(3^{24}7^5)^{1/34}<2.892.
+\]
+Consequently the running time is $O(2.892^n)$ in ordinary big-$O$ notation.
+\end{theorem}
+Here $O^*$ hides factors polynomial in graph input size. All arithmetic and comparisons are exact and use polynomial-bit integers. The improvement is for graphs, not arbitrary hypergraphs, and no practical speedup is claimed without implementation benchmarks.
+
+\section{The source framework}
+We recall definitions from the latest published source \cite[Sections 2, 4]{kkt}. For $F\subseteq E(G)$, $V(F)$ is the set of its endpoints. The partial branchwidth $\bw_G(F)$ is the minimum of the maximum middle-set size in a rooted binary branch-decomposition of $F$, including $E(G)\setminus F$ on the exterior side of every cut. With $F=E(G)$ this gives ordinary branchwidth $\bw(G)$. We use their structural equivalences and dynamic program as stated, and analyze their implementation. As in the source's Section 2, it suffices to consider connected graphs without vertices of degree less than two: taking maxima over connected components and applying their Propositions 4 and 5 (contained edges and single-incidence vertices) reduces arbitrary simple graphs in polynomial time, preserving exact width via their formulas. In a simple graph shrinking a lone incident edge yields a singleton edge, which can be eliminated if included in another remaining edge, or handled in a trivial component. The vertex count never increases.
+
+For $X\subseteq V=V(G)$, let $E(X)$ denote edges contained in $X$, $\partial X$ the vertices in $X$ with a neighbor outside $X$, and $\kappa(X)=X\setminus\partial X$ its core. A \emph{block} $B$ has a nonempty connected core $\kappa(B)$ and is the closed neighborhood $N[\kappa(B)]$. A block is \emph{small} in the sense of Section 4.3 if
+\begin{equation}\label{small}
+|\kappa(B)|\le n-|B|.
+\end{equation}
+Indeed, the source defines smallness for $E(B)$ by its edge-set core and outside vertex count. Since every boundary vertex of a block is adjacent to a core vertex, and all neighbors of every nonisolated core vertex lie in the block, $V(E(B))=B$. Hence $E(B)$ is saturated and its boundary and core coincide with the vertex-set boundary and core. Thus \eqref{small} gives exactly source smallness, not an additional restriction.
+
+A block derivation of $B$ consists of child blocks $A\subsetneq B$ with $\kappa(A)\cap A'=\varnothing$ for distinct child blocks $A,A'$. Put $S=B\setminus\bigcup_A\kappa(A)$. A mid-triple is $M_1,M_2,M_3\subseteq S$ such that every pair has union $S$, $\partial B\subseteq M_3$, and each child boundary $\partial A$ lies in at least one of $M_1,M_2$. The order is the minimum possible $\max_i|M_i|$. The source's Theorem 15 states that $\bw_G(E(B))\le k$ exactly when there is such a block derivation with order at most $k$ and every child satisfying $\bw_G(E(A))\le k$. Its Lemma 16 evaluates this recurrence in increasing core size.
+
+The latest version defines a \emph{root derivation} as a set $\mathcal B$ of blocks with $\kappa(A)\cap A'=\varnothing$ for distinct $A,A'\in\mathcal B$. Let $S=V\setminus\bigcup_{A\in\mathcal B}\kappa(A)$. Here a mid-triple has every pair union $S$, and conforms to a tripartition into groups $\mathcal B_i$ if $\bigcup_{A\in\mathcal B_i}\partial A\subseteq M_i$. Empty groups are allowed. The source's Lemma 25 is the exact equivalence
+\begin{equation}\label{root}
+\bw(G)\le k\quad\Longleftrightarrow\quad
+\text{an admissible root derivation exists}.
+\end{equation}
+Here admissible means order at most $k$, with all member blocks small and satisfying $\bw_G(E(A))\le k$.
+Such a root derivation necessarily has $|S|\le3k/2$ because every vertex of $S$ lies in at least two middle sets. Algorithm 2 computes all feasible small blocks $\mathcal F_k$ and then tests the root derivations with members in $\mathcal F_k$. The two accelerated stages below leave these correctness conditions unchanged.
+\section{Small-block dynamic programming}
+If $A\subsetneq B$ are blocks then $\kappa(A)\subsetneq\kappa(B)$, since inclusion of cores follows from inclusion of blocks, and equality of cores would force equality of closed neighborhoods. Moreover smallness is inherited from $B$:
+\[
+ |\kappa(A)|\le|\kappa(B)|\le n-|B|\le n-|A|.
+\]
+Thus the source recurrence is closed on small blocks, and the dynamic program in increasing core size only needs to compute these blocks. Discard any block with $|\partial B|>k$ (the block boundary occurs at the root of its partial branch decomposition).
+
+Fix $a=|B|$, $b=|\partial B|$, $z=a-b=|\kappa(B)|$, and $x=n-a$; the small condition is $z\le x$. By \cite[Lemma 22]{kkt}, using the connected-set counting and enumeration lemma of Fomin and Villanger \cite{fv}, the number of blocks with these sizes and their enumeration cost are bounded by
+\[
+ O^*\left(\min\left\{\binom{a-1}{b},\binom{n}{a}\right\}\right).
+\]
+ 
+For a given block, enumerate separators $S=\partial B\cup T$ with $T\subseteq\kappa(B)$. Indeed if a vertex lies in a child core then it is in the parent core. The child cores of a valid derivation are exactly the connected components of $G[B\setminus S]$: they partition this set, are connected, and no edge joins two different cores, for otherwise one core would intersect the other's block closure. Thus for each component $D$, take $A=N[D]$ and check $\kappa(A)=D$, $A\subsetneq B$, block conditions and all the required cross-core conditions. In particular the core-equality check rejects closures that would acquire additional core vertices. Every source-valid derivation appears under its actual separator, and the checked derivations satisfy the exact definition. All children are smaller-core small blocks, so check their already-computed feasibility in $\mathcal F_k$.
+
+For $|T|=t$, there are at most $z-t$ child cores. Enumerate all bipartitions of these children (at most $2^{z-t}$) and test for a conforming triple of order at most $k$ with $\partial B\subseteq M_3$ by source Lemma 19. We may also do this test by the elementary Hall criterion in Section~\ref{hall}, using forced sets $\bigcup_{A\in\mathcal B_1}\partial A$, $\bigcup_{A\in\mathcal B_2}\partial A$, and $\partial B$. The total per block is at most
+\[
+ \sum_{t=0}^z\binom zt2^{z-t}=3^z
+\]
+times a polynomial. This accounts for the separator and partition tests even if they are ultimately unsuccessful; there is no need to generate all unrestricted block derivations.
+
+Put $g=\min\{\binom{a-1}{b},\binom na\}3^z$. The cost for fixed sizes $(a,b)$ is $O^*(g)$. Since $b<a$ and $x+y+z=n$ for $y=b$, we obtain
+\begin{align*}
+g^2&\le\binom na\binom ab\,9^z
+=\binom{n}{x,y,z}9^z
+\le\binom{n}{x,y,z}3^x3^z\le7^n.
+\end{align*}
+The penultimate inequality uses $z\le x$ and the last is a term of the multinomial expansion $(3+1+3)^n$. Enumeration of the polynomially many size pairs, checking child feasibility, and processing in increasing core size add only polynomial factors. This proves the claimed $O^*((\sqrt7)^n)$ first stage. We retain all and only feasible small blocks, as required for \eqref{root}.
+\section{Root test by Hall's theorem}\label{hall}
+For a separator $S\subseteq V$, take the connected components $C_1,\ldots,C_q$ of $G-S$. In an actual root derivation with separator $S$, its cores form exactly these components, by the same no-cross-core adjacency argument as above. Conversely check all closures $A_j=N[C_j]$, exact core equality $\kappa(A_j)=C_j$, block conditions, cross-core conditions, and membership $A_j\in\mathcal F_k$. This enumeration is exact and each valid separator gives one root derivation. Ignore $|S|>3k/2$. Put
+\[
+ W_j=\partial A_j=N(C_j)\subseteq S,\qquad W(I)=\bigcup_{j\in I}W_j\quad(I\subseteq[q]).
+\]
+For a tripartition $[q]=I_1\sqcup I_2\sqcup I_3$ put $B_i=W(I_i)$ and let $s=|S|$. The root order test asks for such a partition with middle sets $M_i\supseteq B_i$ of size at most $k$, every pair union $S$. If $s\le k$ take all $M_i=S$; otherwise put $d=s-k>0$. This condition is equivalent to choosing pairwise disjoint omission sets $U_i=S\setminus M_i$ of size exactly $d$, with $U_i\cap B_i=\varnothing$. Indeed, originally each omission set may have size at least $d$; shrink it to exactly $d$, which only enlarges the containing middle set up to size $k$. Conversely these omission sets yield the desired middle sets.
+
+\begin{lemma}\label{halllemma}
+For fixed forced sets $B_1,B_2,B_3\subseteq S$ and $d=s-k>0$, such omission sets exist if and only if
+\begin{align}
+|B_i|&\le k &&(i=1,2,3),\label{h1}\\
+|B_i\cap B_j|&\le2k-s &&(1\le i<j\le3),\label{h2}\\
+|B_1\cap B_2\cap B_3|&\le3k-2s.\label{h3}
+\end{align}
+\end{lemma}
+\begin{proof}
+Create $d$ identical demand clones per group $i$, each eligible for all vertices in $S\setminus B_i$. Match every clone to a distinct eligible separator vertex. This is equivalent to the required disjoint omission sets. By Hall's theorem it suffices to check the unions of eligible sets for every nonempty subset of the three groups with all their demand clones: any subset of clones touches certain groups, has the same eligible union and has no more demands than those full groups. For singleton, pair and triple subsets of groups, Hall's inequalities use eligible unions of sizes $s-|B_i|$, $s-|B_i\cap B_j|$, and $s-|B_1\cap B_2\cap B_3|$ respectively. The corresponding required sizes are $d,2d,3d$, giving exactly \eqref{h1}--\eqref{h3}.
+\end{proof}
+The lemma also covers the three forced sets in the block-stage bipartition test, with third set $\partial B$. For a root derivation there is no prescribed third boundary. Edges entirely inside $S$ require no extra condition beyond the source mid-triple: any two vertices each in at least two of three middle sets have a common middle set. This uses that the input is a graph.
+\section{An exact subset-convolution root test}
+For each candidate separator, precompute $W(I)$ over subsets of the $q$ components in $O^*(2^q)$ time by unions. For any partition denote
+\[
+ b_i=|W(I_i)|,\qquad c_i=|W([q]\setminus I_i)|,\qquad
+ u=|W([q])|.
+\]
+The pairwise intersections satisfy
+\[
+ |B_j\cap B_\ell|=b_j+b_\ell-c_i\qquad(\{i,j,\ell\}=\{1,2,3\}),
+\]
+and inclusion-exclusion gives
+\[
+ |B_1\cap B_2\cap B_3|=u+\sum_i b_i-\sum_i c_i.
+\]
+Therefore guess the six sizes $b_i,c_i$ from $\{0,\ldots,n\}$ and check the numerical Hall inequalities \eqref{h1}--\eqref{h3} with these expressions. This enumerates polynomially many size guesses. For each passing guess, let
+\[
+ f_i(I)=\mathbf1\{|W(I)|=b_i,\ |W([q]\setminus I)|=c_i\}.
+\]
+The required partition with those sizes exists precisely if $(f_1*f_2*f_3)([q])>0$, where
+\[
+ (f*g)(X)=\sum_{Y\subseteq X} f(Y)g(X\setminus Y)
+\]
+is ordinary integer disjoint subset convolution. Thus we can use the fast subset convolution of Bj\"orklund, Husfeldt, Kaski and Koivisto \cite{bhkk}.
+
+For reproducibility, the ranked zeta transform computes $F_f(r,X)=\sum_{Y\subseteq X,|Y|=r}f(Y)$ for every rank and set in $O(q^2 2^q)$ arithmetic operations, and similarly $F_g$. Form $H_r(X)=\sum_{j=0}^r F_f(j,X)F_g(r-j,X)$ and M\"obius-invert in $X$ at each rank. This gives sums over $Y\cup Z=X$ and $|Y|+|Z|=r$. At $r=|X|$ they are exactly disjoint subset sums, proving the $O(q^2 2^q)$ convolution bound. Apply twice for three groups. Values count at most $3^q$ partitions at the output; intermediate zeta transforms, products and inverse sums are bounded in magnitude by $\operatorname{poly}(q)$ times a fixed exponential in $q$, so all bit lengths are polynomial. The polynomially many size guesses do not alter $O^*(2^q)$.
+
+A positive convolution count gives a genuine partition with the guessed sizes, and the numerical checks are then precisely Hall's criterion; conversely a conforming triple supplies a valid size guess and a partition counted by its convolution. Thus the test is exact. Summing over all root separators gives the simple bound
+\[
+ \sum_{S\subseteq V}2^{q(S)}
+ \le \sum_{S\subseteq V}2^{n-|S|}=3^n.
+\]
+Even this already proves the source conjecture. We accelerate the aggregate root cost further by exploiting a maximal matching.
+\section{A matching--cover split improves the exponential base}
+Choose any maximal matching in $G$ in polynomial time; let its size be $m$, and let $K$ be the set of its $2m$ endpoints. Maximality ensures $K$ is a vertex cover. For every root separator we will choose the test suited to this one global matching size.
+\subsection{The large-matching case}
+Assume $m\ge5n/34$. If $p(S)$ matching edges have both endpoints outside $S$, then
+\[
+ q(S)\le n-|S|-p(S).
+\]
+Indeed, each connected component of $G-S$ of size $r$ contributes $r-1$ to $n-|S|-q(S)$, at least the number of disjoint matching edges contained in it. The time cost of the above convolution test summed over all $S$ consequently satisfies
+\begin{align*}
+ \sum_{S\subseteq V}2^{q(S)}
+ &\le\sum_{S\subseteq V}2^{n-|S|-p(S)}
+ =7^m3^{n-2m}\\
+ &=3^n(7/9)^m\le\bigl[3(7/9)^{5/34}\bigr]^n .
+\end{align*}
+The factorization uses the disjoint matching pairs: both inside the separator has weight 1, either singleton outside weight 2 each, both outside weight $2^{2-1}=2$, totaling 7. An unmatched vertex contributes $1+2=3$. Invalid root separators only lower the cost.
+\subsection{The small-matching case}
+Assume $m<5n/34$. We now give a different exact test using $K$ to avoid convolution over the many possible isolated components. In a valid root separator $S$, every component of $G-S$ is either a large component containing some vertex of $K\setminus S$, or an isolated vertex outside $K$. The latter claim follows because $V\setminus K$ is independent. There are at most $|K\setminus S|$ large components. Every isolated noncover component has all of its neighbors in $S\cap K$.
+
+If $|S|\le k$ the root test is trivial as before. Otherwise write $d=|S|-k$ and use exact omission sets of size $d$. For each separator, enumerate:
+\begin{enumerate}
+\item the assignment of every large component to a group $i\in\{1,2,3\}$, at most $3^{|K\setminus S|}$ possibilities; let $L_i$ be their boundary union for group $i$;
+\item an omission color $1,2,3$ or $0$ (not omitted) for each vertex of $S\cap K$, at most $4^{|S\cap K|}$ possibilities. These prescribe disjoint sets $U_i^K$ of cover vertices omitted from each $M_i$.
+\end{enumerate}
+Reject if any $|U_i^K|>d$ or $U_i^K\cap L_i\ne\varnothing$. For every isolated noncover component with boundary $W_j\subseteq S\cap K$, it can be assigned to group $i$ if and only if $W_j\cap U_i^K=\varnothing$. If no group is eligible, reject the guess. Otherwise assign it arbitrarily to one such group, independently: there is no limit on group membership counts. These isolated components contain no boundary vertex outside the cover, so the later omissions outside the cover cannot affect their eligibility.
+
+It remains only to assign omissions among vertices of $S\setminus K$. A vertex $v$ there is eligible to be omitted from group $i$ exactly when $v\notin L_i$ (no isolated noncover component can have $v$ in its boundary). Fill each residual demand $d-|U_i^K|$ with distinct eligible vertices by ordinary polynomial-time bipartite matching or capacity flow. If all three demands are filled, the combined omissions are disjoint of exactly the required sizes, and avoid every assigned boundary: checked at the large-component and cover decisions and by the independent isolated-component choices. Conversely any conforming mid-triple can use omissions of size exactly $d$, and its assignments and cover omissions appear in our guesses, with its other omitted vertices supplying a feasible residual matching. Hence this test is exact.
+
+Its cost per $S$ is $O^*(3^{|K\setminus S|}4^{|S\cap K|})$, summing over all root separators to
+\begin{align*}
+ \sum_{S\subseteq V}3^{|K\setminus S|}4^{|S\cap K|}
+ &=2^{n-2m} 7^{2m}=2^n(49/4)^m\\
+ &\le\bigl[2(49/4)^{5/34}\bigr]^n .
+\end{align*}
+Again each noncover vertex supplies two possible separator memberships of weight one, and each cover vertex supplies weights three and four. Invalid separators only decrease the cost.
+\section{Conclusion and checks}
+Combining the small-block stage and the two exact root tests gives the bound in Theorem~\ref{main} for deciding $\bw(G)\le k$. Searching integer $k\in\{0,\ldots,n\}$ adds only polynomial overhead and computes the exact graph branchwidth. The maximum base is the large-matching base because
+\[
+ 3^{24}>2^{24}7^5,\qquad
+ 250^{34}3^{24}7^5<723^{34};
+\]
+these integer inequalities also certify $C<723/250=2.892$. Since the graph input has size polynomial in $n$, the strict exponential slack absorbs every polynomial factor in the $O^*$ bound. Root enumeration itself has only $2^n$ separators, dominated by these bounds.
+
+The graph-specific source conjecture is thereby answered without changing its structural lemmas. The generic fast subset convolution and source block framework are prior; the improvements here are the small-block counting restriction and Hall-based root test with the matching--cover split. We claim an exact width algorithm, not a new hypergraph result, measured implementation speedup, or polynomial-space bound. The supplementary diagnostic compares 72 complete graph widths to an independent edge-set partition dynamic program, and compares 640 exact root-order instances using brute component partition, ranked subset convolution, and the small-cover test. It also checks the rational runtime inequality. These computations corroborate the mathematical proof but are not its basis. The author used substantial AI assistance in mathematical derivation and drafting. Two independent internal mathematical reviews were performed; no external peer review or full formalization is claimed.
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{kkt} T. Kaneda, Y. Kobayashi and H. Tamaki, Fast and Practical Single-Exponential Algorithms for Branchwidth, IPEC 2026, LIPIcs 398, Article 24, \href{https://doi.org/10.4230/LIPIcs.IPEC.2026.24}{DOI:10.4230/LIPIcs.IPEC.2026.24}. Author software: \href{https://github.com/twalgor/bw}{twalgor/bw}.
+\bibitem{kktold} T. Kaneda, Y. Kobayashi and H. Tamaki, earlier full preprint, \href{https://arxiv.org/abs/2605.17396}{arXiv:2605.17396v1}, May 17, 2026.
+\bibitem{fv} F. V. Fomin and Y. Villanger, Treewidth computation and extremal combinatorics, Combinatorica 32 (2012), 289--308. The connected vertex-set counting lemma used in \cite[Lemmas 21--22]{kkt}.
+\bibitem{bhkk} A. Bj\"orklund, T. Husfeldt, P. Kaski and M. Koivisto, Fourier meets M\"obius: fast subset convolution, STOC 2007, 67--74. \href{https://doi.org/10.1145/1250790.1250801}{DOI:10.1145/1250790.1250801}.
+\end{thebibliography}
+\end{document}
