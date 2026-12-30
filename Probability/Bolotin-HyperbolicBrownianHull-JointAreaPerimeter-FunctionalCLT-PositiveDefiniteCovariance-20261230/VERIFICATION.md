@@ -1,0 +1,5 @@
+# Verification
+
+Exact frozen joint 19401-byte proof independently reconstructed by root and prior agents. Checked Crofton normalization (additional 2314-byte local-coordinate derivation), uniform all-moment perimeter seam bound by endpoint integration, joint dyadic-prefix block approximation, covariance limit, uniformly rotated deterministic time reversal, half-plane avoidance, protected long-spike bridge comparison and conditional orthogonal variance lower bound. Two clean TeX passes and all seven pages visually checked.
+
+Actual own prior area LLN, scalar CLT and FCLT manuscripts inspected. Actual He WRS-P003071-v1 perimeter paper title and scalar scope verified by prior: separate scalar perimeter LLN/CLT and variance rate, no joint or perimeter FCLT. Bolotin arXiv:2612.09768v1 Theorem 1.3 mean formulas and classical Crofton are credited. Focused current and historical exact joint prior checks located no matching joint positive-definite functional fluctuation result; no external peer review claimed.

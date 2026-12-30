@@ -157,4 +157,7 @@
 | Discrete geometry | [Antipodal polytope graph diameter](Geometry/Hubard-AntipodalDiameter-CentrallySymmetricPolytopeGraphs-ExactDimensionThreshold-UnboundedRatio-20261230/README.md): exact equality in d≤3 and unbounded ordinary/antipodal ratios in every d≥4; explicit integer polytopes with exact diameters. |
 | Group theory | [Ordered Davenport and Loewy length](Algebra/Dimitrov-OrderedDavenport-AllOddClassTwoGroupsWithElementaryDerivedSubgroup-20261230/README.md): proves Dimitrov’s conjecture for all odd-prime groups of class at most two with elementary derived subgroup, arbitrary group exponent; constructive exact extremal sequences. |
 
+| Probability | [Joint hyperbolic Brownian hull fluctuations](Probability/Bolotin-HyperbolicBrownianHull-JointAreaPerimeter-FunctionalCLT-PositiveDefiniteCovariance-20261230/README.md): joint continuous area/perimeter FCLT with positive-definite covariance and all polynomial-growth path moments. |
+| Discrete geometry | [Simplicial and simple antipodal graph counterexamples](Geometry/Hubard-AntipodalGraphDiameter-UnboundedRatio-SimplicialAndSimple-20261230/README.md): the unbounded ratio persists separately for rational centrally symmetric simplicial and simple polytopes in every d≥4. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
