@@ -11,3 +11,5 @@ Consequences:
 - In every intermediate simplex dimension 1 < j < d there is a computable real critical exponent p_* > 2, above which the unique optimizing law is the uniform centered regular j-simplex. Below p_* and above two, all optimizers are finite configurations and the regular j-simplex is strictly suboptimal. At p_* the regular law is optimal; other configurations are not excluded.
 
 This is an effective characterization, not an efficient algorithm, optimized support bound, closed form for p_*, or complete classification of the intermediate-power configurations.
+
+[Lean 4: abstract finite-support theorem from conditional negative type and controlled norms](Lean/BilykCND/README.md).
