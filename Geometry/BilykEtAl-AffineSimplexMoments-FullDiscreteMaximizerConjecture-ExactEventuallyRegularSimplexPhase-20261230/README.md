@@ -9,3 +9,5 @@ For every fixed ambient and simplex dimension, all sufficiently large finite pow
 `(r! / r^r) (r^r / j^j)^(p/2)`.
 
 The proof uses the conditional negative type of the pair kernel on the support of a maximizing law to exclude accumulation points, and a transversal variance comparison to establish exact eventual regularity. It does not identify all intermediate-p configurations or the sharp transition threshold.
+
+[Effective companion: explicit support-size bound and computable exact critical exponent](../BilykEtAl-AffineSimplexMoments-ExplicitUniformSupportBound-ComputableCriticalExponent-20261230/README.md).
