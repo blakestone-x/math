@@ -1,0 +1,10 @@
+import DiversityRepresentation
+open Classical
+
+#print axioms DiversityHypergraph.diversity_insert_mono
+#print axioms DiversityHypergraph.diversity_mono
+#print axioms DiversityHypergraph.diversity_subadditive
+#print axioms DiversityHypergraph.spanVertices_insert
+#print axioms DiversityHypergraph.diversity_cover_lower
+#print axioms DiversityHypergraph.diversity_complete_cover
+#print axioms DiversityHypergraph.finite_diversity_transfer
