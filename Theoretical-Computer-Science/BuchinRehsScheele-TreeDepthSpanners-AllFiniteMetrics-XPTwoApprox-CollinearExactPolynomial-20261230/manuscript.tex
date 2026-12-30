@@ -1,0 +1,119 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Tree-depth constrained spanners: metric approximation and exact line optimization}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Buchin, Rehs and Scheele (ISAAC 2026) obtain a factor-two XP approximation for minimum-dilation bounded-tree-depth geometric spanners in the plane. We obtain a factor-two approximation for arbitrary finite metrics in time $2^{O(k)}n^{k+O(1)}$ for tree-depth bound $k$. The method uses virtual copies of input sites, then contracts disjoint stars to recover a spanner on the input sites. On a line, an interval projection lemma eliminates the need for virtual copies and yields exact optimization in $O(n^6\log n)$ arithmetic operations, even for variable $k$. Both algorithms exploit the two-hop structure of shortest paths in the transitive closure of an elimination tree. For rational metrics and rational line coordinates the algorithms use polynomial-bit arithmetic.
+\end{abstract}
+\section{Introduction and model}
+Let $(X,d)$ be a finite metric with $n=|X|$ distinct sites. Every edge of a graph on $X$ has its metric length. The dilation is the maximum, over distinct $u,v\in X$, of the shortest path distance divided by $d(u,v)$; it is infinite if a pair is disconnected. We seek the least dilation among graphs of tree-depth at most a given integer $k\ge1$. The one-site and empty cases have no pair constraints; we give them dilation one by convention. For $n\ge2,k=1$ no finite-dilation graph exists, so we report infeasibility. Otherwise a star is feasible, and $k$ can be capped at $n$.
+
+Buchin, Rehs and Scheele \cite{source}, Section 5, Theorem 9, prove NP-hardness already for general metric tree-depth three, including hardness of approximation within factors strictly less than $\sqrt2$. Their Theorems 15--16 give an XP algorithm for testing a planar spanner with Steiner sites and a factor-two approximation without Steiner sites, with complexity $O(2^k n^{2^k-1})$ for the stated latter algorithm. Their star-centered failure-component recursion and Lemma 18 (contracting Steiner sites) are the antecedents of our method. We use only copies of input sites as auxiliary nodes, track all ancestor routes and show a general-metric bound with a linear rather than exponential exponent in the parameter. A second result exploits interval order on the line for exact optimization.
+
+Tree-depth is characterized by the minimum height (number of vertices on a root-to-leaf chain) of a rooted forest whose transitive closure contains the graph. Closure here joins every pair of distinct comparable vertices in the ancestor order. This characterization follows directly from the recursive definition of tree-depth in \cite[Section 5]{source}. Adding every closure edge cannot increase dilation or tree-depth. Finite dilation for $n\ge2$ requires connectedness, hence one rooted tree. We also use tree-depth minor monotonicity, as in \cite[Lemma 18]{source}.
+\begin{lemma}\label{closure}
+In an elimination-tree closure with metric edge lengths, comparable vertices have direct shortest paths. Incomparable terminal vertices $u,v$ have shortest path length
+\[
+ \min_{a\text{ common ancestor of }u,v}\bigl(d(u,a)+d(a,v)\bigr).
+\]
+This remains true when internal nodes are distinct abstract copies of sites in $X$, edges have distances of their site coordinates, and shortest paths are measured only between the original terminal vertices. An empty minimum is interpreted as infinity.
+\end{lemma}
+\begin{proof}
+Every path between incomparable vertices meets a common ancestor: removing the chain of common ancestors separates their respective child branches, since edges connect only comparable nodes. Triangle inequality bounds that path below by the two-hop route using the encountered ancestor. Conversely, the two edges of every such route exist. Comparable pairs have a direct edge and triangle inequality gives optimality. The argument uses only triangle inequality and permits zero distances between coincident abstract copies.
+\end{proof}
+It follows that a finite optimum for the original problem belongs to the following list of at most $1+n^3$ values:
+\begin{equation}\label{B}
+ B=\{1\}\cup\left\{\frac{d(u,c)+d(c,v)}{d(u,v)}:u,v,c\in X,\;u\ne v\right\}.
+\end{equation}
+Indeed, among the finitely many possible elimination trees there is an optimal closure by the preceding argument. Every pair's dilation in that closure is either one or a ratio in \eqref{B}. We only claim this for some optimum, not for arbitrary non-closed spanners.
+\section{Approximation on arbitrary finite metrics}
+\begin{theorem}\label{metric}
+For a finite metric given by its distance matrix and a tree-depth bound $k$, a factor-two approximation to the minimum finite dilation, together with a witnessing graph, can be found in $2^{O(k)}n^{k+O(1)}$ arithmetic operations. The algorithm works on arbitrary finite metrics, not only Euclidean metrics. With rational input distances its arithmetic bit complexity is polynomial in the input distance bit lengths per operation.
+\end{theorem}
+\subsection{A relaxed threshold oracle}
+Fix a threshold $t\ge1$. Permit a rooted tree with the original terminal vertices (one for each terminal in $X$) and additional virtual nodes whose site coordinates are copied from $X$. Different nodes are distinct even if their coordinates agree. A distance between nodes means the distance of their coordinates. No other auxiliary sites are permitted. We will decide feasibility for this relaxation and then eliminate the copies.
+
+A state comprises a terminal subset $U$, a list $A$ of site coordinates of already selected external common ancestors, and a residual height budget $m$. Call a pair $u,v\in U$ \emph{failed} if
+\begin{equation}\label{fail}
+ d(u,a)+d(a,v)>t\,d(u,v)\qquad\text{for every }a\in A.
+\end{equation}
+With $A=\varnothing$ every pair fails. The failed graph on $U$ has precisely the failed pairs as its edges. Different components have already satisfied cross-pairs via $A$.
+
+The oracle returns a forest below the already chosen ancestors. An empty subset succeeds without spending height; a nonempty subset at $m=0$ fails. At positive height, a singleton succeeds by putting its terminal alone in a root. If the failed graph is disconnected, solve each component independently at the same budget $m$ and with the same $A$. For a failed-connected nonsingleton subset, try each $c\in X$ as root site, as either a virtual copy or, when $c\in U$, as the original terminal. In the latter case remove $c$ from $U$; in the former remove none. Append $c$ to $A$, partition the remaining terminals into the new failed components, and recurse on them at budget $m-1$. A root choice succeeds exactly when all its child components succeed. Record a successful choice and child witnesses. At the top take $(U,A,m)=(X,\varnothing,k)$.
+
+\begin{lemma}\label{virtual}
+The oracle accepts exactly when the virtual-copy relaxation is feasible.
+\end{lemma}
+\begin{proof}
+For soundness, a pair involving a selected original root has a direct edge to its other endpoint below that root. A pair split into distinct failed components has a route of length at most $t d(u,v)$ through a previously selected common ancestor. Every unresolved pair is in one child, so at termination every original pair has a valid route. Height is bounded, and each original terminal occurs exactly once. For a top input of at least two sites the initially failed-connected set ensures one tree, not a forest of disconnected terminal components.
+
+For completeness use the following restriction operation. In a feasible virtual subtree, keep the minimal rooted subtree containing a desired subset $W$ of its terminals and all their internal ancestors. Any retained original terminal node outside $W$ becomes virtual, with its same site; discard subtrees with no retained terminal. This preserves height bounds and all comparable and common-ancestor routes within $W$, as well as the routes via the external ancestors $A$. The restricted tree remains a valid virtual witness.
+
+Every failed-connected component of a feasible forest lies inside one of its rooted trees, because pairs in separate trees have only the external-ancestor routes. Restrict each tree to each desired component by the preceding operation. For one failed-connected nonsingleton component, take its witness's top node. Its site lies in $X$ and the algorithm enumerates the correct original or virtual choice. Every failed component after this choice lies inside one old child subtree, since a pair across children could have a route only through $A$ or the chosen root. Restrict old children to their respective new components. Height has decreased by one, and every preserved route remains valid. Induction with the empty and singleton cases proves acceptance.
+\end{proof}
+The oracle also accepts whenever an original $t$-spanner exists: complete its elimination tree and regard it as a virtual witness with no extra copies. The restriction argument explains why simply splitting the original terminals into failed components without allowing auxiliary copies would not suffice in an arbitrary metric.
+
+At most $2n$ root choices are tried per component. At depth $i$, for any fixed sequence of $i$ chosen site/option pairs along a branch, the resulting components are disjoint: they are formed by partitions after removing zero or one terminal. Hence there are at most $n(2n)^i$ nonempty states at this depth. Each state uses $O(kn^2)$ comparisons to construct and split its failure graph, and polynomial additional operations. Summing gives $2^{O(k)}n^{k+O(1)}$ arithmetic operations. Singleton branches and empty children require no further search. A recorded successful tree contains at most $kn$ nodes, since each has a terminal descendant and each terminal's ancestor chain has length at most $k$.
+\subsection{Contracting the auxiliary nodes}
+Every virtual node $c$ of the successful tree has at least one terminal descendant; let $r(c)$ be a closest such terminal to its site, breaking ties arbitrarily. The closure contains the edge $c r(c)$. Contract all these chosen edges and discard loops and parallel edges. The contracted edge set is a forest of disjoint stars centered at distinct original terminals: every virtual node chooses one terminal, and no chosen edge connects two virtual nodes or two original terminals. Consequently no two distinct original terminals are identified, and the resulting graph is on $X$. By minor monotonicity its tree-depth is at most $k$. Give each edge its true metric weight.
+
+A closure route directly joining two terminals survives. A two-hop route through an original terminal common ancestor also survives. If a valid two-hop route $u,c,v$ uses a virtual common ancestor, its replacement $u,r(c),v$ is a walk in the resulting graph (omit a zero segment when $r(c)$ is an endpoint). Both $u,v$ are terminal descendants of $c$, so
+\begin{align*}
+ d(u,r(c))+d(r(c),v)
+ &\le d(u,c)+d(c,v)+2d(c,r(c))\\
+ &\le 2\bigl(d(u,c)+d(c,v)\bigr).
+\end{align*}
+Thus every accepted threshold yields an original spanner of dilation at most $2t$. This is the triangle-inequality contraction mechanism of \cite[Lemma 18]{source}, with disjoint stars explicitly ensuring that simultaneous contractions of virtual copies retain the correct vertex set.
+
+By Lemma~\ref{virtual}, oracle acceptance is monotone in $t$. Binary search over the sorted list \eqref{B} finds its least accepted value. The original optimum in that list is accepted. Contraction at the returned threshold yields a factor-two approximation to the original optimum. Generating and sorting $B$ and logarithmically many oracle calls cost $2^{O(k)}n^{k+O(1)}$ arithmetic operations. All comparisons involve sums, products and ratios of finitely many input distances; no irrational auxiliary coordinates or approximate feasibility tests arise for rational inputs. This proves Theorem~\ref{metric}.
+\section{Exact optimization on a line}
+\begin{theorem}\label{line}
+For $n$ distinct sites on a line, minimum finite dilation under any tree-depth bound $k$ can be computed exactly, with a witnessing graph on the sites, using $O(n^6\log n)$ arithmetic operations and polynomial storage. This is a polynomial-time algorithm even when $k$ is part of the input. Rational coordinates give polynomial bit complexity.
+\end{theorem}
+Write $X=\{x_1<\cdots<x_n\}$ with $d(x_i,x_j)=|x_i-x_j|$. Here we will avoid virtual nodes. A subset is an interval of a sorted set if it contains every point of that set between its extreme members.
+\begin{lemma}[Interval projection]\label{projection}
+Given an elimination tree on distinct line sites $V$ and an interval $W$ of $V$, there is an elimination tree on $W$ of no greater height whose closure distances between all $W$ pairs do not exceed the original closure distances. The empty interval needs no nodes. External fixed ancestor sites, if any, can be retained unchanged above the new tree.
+\end{lemma}
+\begin{proof}
+Induct on height. Let $r$ be the old root. If $r\in W$, retain it and recursively restrict each old child subtree to its intersection with $W$. Each intersection is an interval in that child's sorted vertex set. Pairs in different children retain their old root-based route, as do pairs involving the root. Within each child the internal routes do not increase. Lemma~\ref{closure} covers all possibilities.
+
+If $r\notin W$ and $W$ is nonempty, then $r$ is strictly to one side of $W$. Replace the root by the extreme $b$ of $W$ nearest to $r$. For each old child use its intersection with $W\setminus\{b\}$; it is still an interval of that child's sorted sites, because $b$ is an extreme of $W$. Recursively restrict those child subtrees and attach the nonempty results under $b$. The height is no larger. Every pair involving $b$ now has a direct metric edge. For every other pair in $W$, any old route via $r$ has a no-longer route via $b$, since $b$ lies between $r$ and each site of $W$. Internal old child routes are retained or improved by induction; cross-child pairs had only the root as a common internal ancestor. This proves the claim by Lemma~\ref{closure}. Outside routes via fixed ancestors remain available, unchanged, to every retained terminal.
+\end{proof}
+\begin{lemma}[Failure intervals]\label{intervals}
+Suppose a current terminal set $U$ is an interval of $X$ containing no site of the common ancestor list $A$. Let $L,R$ be the nearest such ancestor to its left and right, respectively, with absent-boundary sentinels. The failed graph \eqref{fail} depends only on these two boundary sites, and its connected components are consecutive runs linked by failed adjacent gaps of $U$.
+\end{lemma}
+\begin{proof}
+For $p<q$ in $U$, the length via any exterior point $a$ is
+\[
+ q-p+2\,\operatorname{dist}(a,[p,q]).
+\]
+More distant ancestors to either side cannot improve the route compared with the corresponding nearer boundary. Further, if $p,q$ fail, so does every subpair $u,v$ with $p\le u<v\le q$ in $U$: the detour distance to an exterior ancestor can only increase and the pair's separation can only decrease, so the strict failed inequality persists. This implies each edge of the failed graph joins vertices within the same consecutive run of failed adjacent gaps. The failed gaps themselves are edges, proving the component characterization. With no ancestors every pair fails, which also satisfies the claim.
+\end{proof}
+If a root $r\in U$ is chosen, every pair on different sides of it has a route of exact line distance via $r$. On the left side the nearest ancestor boundaries are now $L,r$, and on the right side they are $r,R$. Thus all new failed components are intervals of $X$, computable by scanning the failed consecutive gaps of the two sides.
+\subsection{Interval dynamic program}
+Fix a threshold $t\ge1$. A state consists of a consecutive interval $[i,j]$ of terminal indices, and boundary ancestor indices $L<i$ and $R>j$ (with sentinels $0,n+1$ when absent). Its value $H(i,j,L,R)$ is the minimum residual height of a forest on those sites, permitting routes via the two boundary sites as fixed common external ancestors. Those are the only exterior sites needed by Lemma~\ref{intervals}. Set the empty state value to zero and singleton value to one. For a disconnected failed graph, partition it into its interval components and take the maximum of their values with the same boundaries.
+
+For a nontrivial failed-connected interval, one rooted tree is necessary, and we try each root $r\in[i,j]$. Let $\mathcal K_r$ consist of the failed components after removing $r$ and appending it to the ancestor list. These are obtained by scanning left and right residual intervals as above. Each component $K=[a,b]$ has its updated boundary indices $L_K,R_K$. Use the recurrence
+\[
+ H(i,j,L,R)=1+\min_{i\le r\le j}\max_{K=[a,b]\in\mathcal K_r}H(a,b,L_K,R_K),
+\]
+where an empty maximum is zero. Record a minimizing root. Every recursive call strictly shrinks the interval.
+
+Soundness is the direct- and common-ancestor-route argument used for the virtual oracle, with every node now an original terminal. For necessity, every failed-connected component of a feasible forest lies in one rooted tree. Restrict that tree to the component using Lemma~\ref{projection}; each component is an interval in the respective subtree's sorted vertices because it is an interval of $X$. This proves the disconnected-state recurrence. For a connected state, use an optimal tree's root $r$. Every failed component after removing $r$ lies in one of its old child subtrees, because the only route between child subtrees uses $r$ or external ancestors. The component is an interval of that old child's sorted sites. Lemma~\ref{projection} permits restricting the old child to the component while keeping the boundary routes. The resulting tree has no larger height and no worse dilation within the component. The recurrence thus cannot exceed the height of an optimal witness. Induction proves exactness.
+
+There are $O(n^4)$ state tuples, including the two sentinels. Each candidate root requires $O(n)$ gap checks for the residual intervals, and at most $n$ roots are tested. The minimum-height DP costs $O(n^6)$ arithmetic and $O(n^4)$ table entries; it does not allocate a dimension for the height budget. The top state is the entire site set with both boundaries absent, connected in its failed graph if $n\ge2$. Its value is exactly the minimum tree-depth bound permitting dilation $t$. Compare it with $k$ and binary search \eqref{B}. By the closure lemma that list contains the optimal finite dilation. Sorting and $O(\log n)$ oracle calls give the claimed time. Backtracking gives the witness elimination tree; its closure attains the optimum. Rational input coordinates require only comparisons of ratios or equivalent cross products of differences, with polynomial-size arithmetic. This proves Theorem~\ref{line}.
+\section*{Scope and verification}
+The general-metric result is a two-approximation, not exact fixed-$k$ optimization; the exact polynomial result is for a line, not the plane. We credit the source star recursion, Steiner contraction and tree-depth closure structure, and do not claim a new general theory of metric spanners or a defect in the original proof. No FPT bound, improved approximation factor, or directed analogue is claimed. Our virtual copies are abstract nodes, not a claim of a distinct Euclidean point location for each copy.
+
+The accompanying Python diagnostic uses exact rational arithmetic and enumerates all rooted parent assignments on small site sets. It checks 40 line instances and 2,993 depth/threshold comparisons, and 40 finite metrics for all nontrivial depth bounds, checking the relaxed optimum against the original optimum and its factor-two bound. These finite tests supplement, but do not replace, the mathematical proof. The manuscript was developed with AI assistance. Internal independent mathematical audits passed; external peer review and full Lean formalization are not claimed. Priority screening is provisional.
+\begin{thebibliography}{9}
+\bibitem{source} K. Buchin, C. Rehs and T. Scheele, On (Directed) Width-Parameters of Geometric Spanners, \emph{ISAAC 2026}, LIPIcs, Article 13, \href{https://doi.org/10.4230/LIPIcs.ISAAC.2026.13}{DOI:10.4230/LIPIcs.ISAAC.2026.13}; \href{https://arxiv.org/abs/2609.22082}{arXiv:2609.22082v1}.
+\end{thebibliography}
+\end{document}

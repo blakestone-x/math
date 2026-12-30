@@ -1,0 +1,6 @@
+# Verification and priority
+
+- Frozen mathematical proof independently reconstructed by root and geometry auditors, both HARD pass. Internal AI checks only, no external peer review or Lean formalization claimed.
+- Exact finite replay performs Gaussian elimination over F2 and F101 for all labelled graphs up to order five, checking the common-neighbor edge-addition invariant; further tests all integer-partition complete multipartite graphs and all sharp degree witnesses for orders two through eight. See verification.txt.
+- Actual source arXiv:2609.34260v3 (Nov 1) Problems 5.2/5.22, Lemma 5.3, Proposition 5.4, Thm5.10, Thm5.13 and Corollary 5.14 checked. Those are expressly credited.
+- Full WRS catalog source/topic search identified He WRS-P006560-v1, “Deletion operators and exact relations for Dunkl matching families” (Dec 10); actual PDF body concerns kernel/deletion algorithms, not this common-neighbor closure, degree thresholds or full multipartite saturation. Credited as adjacent. Own repository exact source search before work returned zero. Focused recent/historical indexed queries and author research page yielded no same rule or sharp thresholds; this is a provisional priority search, not proof of novelty.

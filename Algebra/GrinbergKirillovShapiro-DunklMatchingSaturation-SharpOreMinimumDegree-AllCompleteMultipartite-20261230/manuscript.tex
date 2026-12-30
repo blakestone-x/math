@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Sharp degree thresholds for matching Specht saturation}
+\author{Blake Stone\\\small Independent research, with OpenAI AI-assisted proof development}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the matching-polynomial spaces of Grinberg, Kirillov and Shapiro, we prove that adding an absent edge with at least $k$ common neighbors preserves the entire degree-$k$ space. This gives sharp minimum-degree, degree-sum, and common-neighbor thresholds for saturation in every degree. It also settles saturation for all complete multipartite graphs. The general graph characterization remains open.
+\end{abstract}
+\paragraph{Setup.}
+Let $G$ be a finite simple graph on vertex set $V$, $|V|=n$, and work over any field. Put $p_{ij}=x_i-x_j$ for distinct vertices and $p_M=\prod_{ij\in M}p_{ij}$ for a matching $M$, orienting its edges arbitrarily. Let $P_k(G)$ be the span of these polynomials over all $k$-matchings. In the terminology of Grinberg--Kirillov--Shapiro~\cite{gks}, $G$ is $k$-saturated if $P_k(G)=P_k(K_V)$. We assume $1\le k\le\lfloor n/2\rfloor$ unless stated otherwise. Their Problems 5.2 and 5.22 ask for a characterization of saturation; their Lemma 5.3, Proposition 5.4 and Theorem 5.13 are the key antecedents for the results below.
+
+\begin{theorem}[Edge addition]
+If $ab$ is a nonedge of $G$ and has at least $k$ common neighbors, then $P_k(G+ab)=P_k(G)$.
+\end{theorem}
+\begin{proof}
+It suffices to express the polynomial of every $k$-matching of $G+ab$ that contains $ab$ in $P_k(G)$. Write such a matching as $M=N\cup\{ab\}$. Its other $k-1$ edges belong to $G$. Let $S=N_G(a)\cap N_G(b)$, with $|S|\ge k$.
+
+If some $c\in S$ is unmatched in $N$, use $p_{ab}=p_{ac}+p_{cb}$. Multiplication by $p_N$ gives two polynomials for $k$-matchings in $G$. Otherwise all of $S$ is among the endpoints of $N$. Since $|S|>k-1$, some edge $cd\in N$ has both endpoints in $S$. Use the four-vertex identity
+\[
+p_{ab}p_{cd}=p_{ac}p_{bd}-p_{ad}p_{bc}.
+\]
+Multiplying by $p_{N\setminus\{cd\}}$ again gives two matching polynomials in $G$: all four cross edges exist, and the replaced edges use the same four distinct vertices. Both relations are the elementary Garnir relations in the source and hold in every characteristic. The reverse inclusion follows by monotonicity.
+\end{proof}
+
+Iterating this rule preserves $P_k(G)$ itself, not just its dimension. In particular, completion to $K_V$ by such additions certifies saturation.
+
+\begin{theorem}[Sharp thresholds]
+For $n\ge2k\ge2$, any one of the following conditions ensures $k$-saturation, and each threshold is sharp for these fixed $n,k$:
+\begin{enumerate}
+\item Every nonedge has at least $k$ common neighbors.
+\item Every nonedge $ab$ satisfies $\deg(a)+\deg(b)\ge n+k-2$.
+\item $\delta(G)\ge\lceil(n+k-2)/2\rceil$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The first condition allows all missing edges to be added by the theorem, as common-neighbor counts cannot decrease. The second implies the first because the union of the neighborhoods of a nonadjacent pair has size at most $n-2$. The third implies the second.
+
+To see sharpness simultaneously, take a clique $S$ of size $k-1$ and two nonempty cliques $A,B$ of sizes $\lfloor(n-k+1)/2\rfloor$ and $\lceil(n-k+1)/2\rceil$. Join every vertex of $S$ to both lobes, but put no edge from $A$ to $B$. Each nonedge has exactly $k-1$ common neighbors and degree sum $n+k-3$. The minimum degree is $\lfloor(n+k-3)/2\rfloor=\lceil(n+k-2)/2\rceil-1$. Deleting $S$ disconnects the graph, so the source's connectivity obstruction (Proposition 5.4) already rules out saturation.
+
+Here is a direct polynomial witness, valid over every field. Extract the coefficient of $\prod_{s\in S}x_s$ from the polynomial of a $k$-matching. For this coefficient to be nonzero, every $s$ must be matched, and no edge can join two vertices of $S$ since its factor is linear. The single remaining edge lies wholly in one lobe. Its difference has zero coefficient sum on each lobe separately. In contrast, in $K_V$ match an $a\in A$ to a $b\in B$, and match every $s\in S$ to a distinct other lobe vertex. This is possible because $n\ge 2k$. Extraction gives $\pm(x_a-x_b)$, which has nonzero coefficient sum on $A$. Therefore $P_k(G)\ne P_k(K_V)$, even in characteristic two. For $k=1$ the separator and extraction set are empty, and the same argument works, including $n=2$.
+\end{proof}
+
+\begin{corollary}
+For a complete multipartite graph with largest part size $s$, saturation in degree $k$ holds exactly when $n-s\ge k$, or equivalently when the matching number $\nu(G)$ is at least $k$. Thus every complete multipartite graph is saturated in all its possible matching degrees. Over characteristic zero its Dunkl Hilbert series is
+\[
+\operatorname{Hilb}(\mathcal D(G),t)
+=\sum_{j=0}^{\nu(G)}\left(\binom{n}{j}-\binom{n}{j-1}\right)t^j .
+\]
+\end{corollary}
+\begin{proof}
+Each nonedge in a part $Q$ has $n-|Q|\ge n-s$ common neighbors, so $n-s\ge k$ gives saturation. If $n-s<k$, every matching edge uses one of the fewer than $k$ vertices outside a largest part; no $k$-matching exists. Saturation implies a $k$-matching because $P_k(K_V)$ is nonzero for $2k\le n$. Conversely existence of a $k$-matching implies $n-s\ge k$. The Hilbert series follows from the source's duality (Theorem 3.2) and complete-graph dimension formula (Theorem 4.1), setting $\binom{n}{-1}=0$; degree zero is always one-dimensional.
+\end{proof}
+
+\paragraph{Scope.}
+The results generalize the source's matching-complement saturation theorem and its equal-two-part multipartite corollary; they are not a full graph characterization. The common-neighbor closure is sufficient but not necessary: a cycle of length at least five is $2$-saturated by the source's connectivity theorem, yet has no eligible common-neighbor addition. The degree-one and degree-two connectivity characterizations are prior. He~\cite{he} gives separate exact relation and deletion algorithms. We do not claim that the elementary Garnir identities or the connectivity obstruction are new.
+
+\begin{thebibliography}{9}
+\bibitem{gks} D. Grinberg, A. Kirillov, and B. Shapiro, \emph{Matching algebras and their Dunkl subalgebras}, arXiv:2609.34260v3, November 1, 2026.
+\bibitem{he} Z. He, \emph{Deletion operators and exact relations for Dunkl matching families}, WRS-P006560-v1, December 10, 2026.
+\end{thebibliography}
+\end{document}
