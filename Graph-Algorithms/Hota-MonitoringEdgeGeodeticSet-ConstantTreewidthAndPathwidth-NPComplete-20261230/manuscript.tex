@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Monitoring Edge-Geodetic Set is NP-Complete\\at Constant Treewidth and Pathwidth}
+\author{Blake Stone}
+\date{December 30, 2026}
+\renewcommand\labelitemi{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hota asks whether Monitoring Edge-Geodetic Set and its unit-cost, unit-profit budgeted version are in XP when parameterized by treewidth, or already NP-hard at some fixed treewidth. We prove NP-completeness on connected unweighted simple graphs with treewidth at most \(21\) and pathwidth at most \(30\), even with decompositions supplied. The reduction encodes discrete rectangle hitting set as a terminal-visibility problem using five distance hubs, local selection guards, and a separate forced region. We then apply Hota's existing terminal-visibility to edge-monitoring construction. Thus neither problem admits an XP algorithm in either width parameter unless \(\mathrm P=\mathrm{NP}\).
+\end{abstract}
+
+\section{Introduction}
+A vertex pair monitors an edge if every shortest path between the two vertices uses that edge. A monitoring edge-geodetic set (MEG-set) is a vertex set containing a monitoring pair for every edge. Budgeted Maximum Monitoring Edge-Geodetic Set seeks a vertex set of bounded total cost maximizing the profit of monitored edges. With unit costs and profits and required profit equal to the number of edges, this is precisely the MEG-set decision problem.
+
+Hota \cite{H} proves \(\mathrm{W}[1]\)-hardness by treewidth for classical MEG-set and polynomial-time solvability at treewidth at most two. The Conclusion explicitly asks if the classical and unit-cost, unit-profit budgeted problems are in XP by treewidth or already NP-hard at some fixed width \(t\ge3\). We answer this question by a constant-width reduction. Earlier hardness of ordinary Geodetic Set at constant pathwidth \cite{Tale} concerns existential membership in a shortest path; it does not establish the universal shortest-path condition of MEG-set.
+
+\begin{theorem}\label{thm:main}
+Classical MEG-set is NP-complete on connected unweighted simple graphs of treewidth at most \(21\) and pathwidth at most \(30\), including when decompositions of those widths are supplied. The same is true of Budgeted Maximum Monitoring Edge-Geodetic Set with all costs and profits one.
+\end{theorem}
+The constants are upper bounds for the hardness construction, not minimal thresholds.
+
+\section{Terminal visibility and the geometric input}
+For a connected graph \(H\) and a terminal set \(A\subseteq V(H)\), define \(x\) to \emph{see} \(a\in A\) if no shortest \(x\)--\(a\) path contains any terminal in \(A\setminus\{a\}\). In particular a terminal sees itself and no other terminal. This is exactly Hota's definition \cite[Section 4]{H}.
+\begin{theorem}\label{thm:visibility}
+Deciding whether at most \(s\) vertices collectively see every terminal of a given connected unweighted graph is NP-complete even at treewidth at most \(10\) and pathwidth at most \(13\).
+\end{theorem}
+
+We reduce from discrete geometric hitting set for axis-parallel closed rectangles: given a finite set \(P\) of points, a family \(\mathcal{R}\) of rectangles, and \(k\), decide whether at most \(k\) points of \(P\) meet every rectangle. Madireddy and Mudgal \cite{MM} establish NP-hardness, even under further restrictions on the rectangles. We may assume \(P,\mathcal{R}\) are nonempty and \(1\le k<|P|\), since the remaining cases and rectangles containing no input point can be decided directly.
+
+Replace all distinct coordinate values of points and rectangle endpoints, separately on each axis, by their increasing integer ranks, preserving equalities. Every closed incidence is preserved. All coordinates and bounds are now in \([R]\) for \(R\le |P|+2|\mathcal{R}|\). Set \(M=10R+10\) and \(W=10M\).
+
+\section{The weighted base construction}
+We first describe a graph with positive integral edge lengths and then replace each length-\(\ell\) edge by a path of \(\ell\) unit edges with fresh, disjoint interiors. This preserves distances between original vertices. We analyze all new internal vertices as well.
+
+There are five main hubs \(h_0,\ldots,h_4\), and a separate hub \(b\), all nonterminals. For a point \(p=(x,y)\), use the vector
+\[
+ (d_0(p),\ldots,d_4(p))=(M,M+x,M-x,M+y,M-y).
+\]
+
+\paragraph{Selection slots.}
+For every \(i\in[k]\) create a nonterminal point vertex \(p_i\) for each \(p\in P\), adjacent to every \(h_j\) by an edge of length \(d_j(p)\).
+Create five guard terminals \(g_{ij}\) and five blocker terminals \(z_{ij}\), \(j\in\{0,\ldots,4\}\), for this slot. Add the following edges:
+\begin{itemize}
+\item \(p_i g_{ij}\), length \(d_j(p)+1\), for all \(p\in P\) and all \(j\);
+\item \(z_{ij}h_j\), length \(1\), and \(z_{ij}h_l\), length \(M\), for \(l\ne j\);
+\item \(z_{ij}g_{ij}\), length \(1\).
+\end{itemize}
+
+\paragraph{Rectangle targets.}
+For each \(Q=[l_x,u_x]\times[l_y,u_y]\in\mathcal R\) create target terminal \(a_Q\) and blocker terminal \(z_Q\). Add \(h_0a_Q\) of length \(M\), \(z_Qa_Q\) of length \(1\), and edges from \(z_Q\) to \(h_1,h_2,h_3,h_4\) of respective lengths
+\[
+ M-l_x,\quad M+u_x,\quad M-l_y,\quad M+u_y.
+\]
+
+\paragraph{Special region.}
+Connect \(b\) by an edge of length \(W\) to every blocker \(z_{ij}\) and \(z_Q\). Add a terminal \(z_*\) adjacent only to \(b\) by a unit edge. There are no other edges. The terminal set \(A\) consists of all guards, blockers, rectangle targets and \(z_*\).
+
+All lengths are positive integers of order \(O(R)\). Let \(H\) be the unweighted subdivision of this base graph. It is connected and simple.
+
+\section{Point vertices and exact rectangle incidence}
+\begin{lemma}\label{lem:point}
+For every point vertex \(p_i\):
+\begin{enumerate}
+\item its direct path to \(h_j\) is uniquely shortest, of length \(d_j(p)\);
+\item \(p_i\) sees all its own guards \(g_{ij}\);
+\item \(p_i\) sees \(a_Q\) if and only if \(p\in Q\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We reason in the weighted base graph, which is equivalent to the subdivision for paths between original vertices. Mark edges of length at least \(M-R\) as long. Each component of the subgraph of other edges contains at most one main hub: its only nontrivial pieces consist of the \(h_j\)--\(z_{ij}\)--\(g_{ij}\) connections for fixed \(j\), the pairs \(a_Q,z_Q\), and the edge \(bz_*\). Any path between distinct main hubs therefore uses a long edge.
+
+A simple path from \(p_i\) to \(h_j\) starts along \(p_i h_l\) or \(p_i g_{il}\). For \(l=j\), the direct hub edge has the desired length and the guard edge is already longer. For \(l\ne j\), another long edge is needed to reach \(h_j\), giving length at least \(2(M-R)>M+R\ge d_j(p)\). This proves the first assertion.
+
+The direct path from \(p_i\) to \(g_{ij}\) has length \(d_j(p)+1\). A different simple path entering this guard from another point vertex needs length at least \(3(M-R)+1>d_j(p)+1\): two long edges between distinct points and then a long guard edge. Alternatively it enters from blocker \(z_{ij}\). That blocker must have been reached through \(h_j\), a different hub, or \(b\), giving total length at least \(d_j(p)+2\), \(M-R+M+1\), or \(W+1\), respectively. All are strictly greater than the direct length. Hence the point sees its guard.
+
+The direct route from \(p_i\) through \(h_0\) to \(a_Q\) has length \(2M\), with no other terminal. Every route to \(a_Q\) ends via \(h_0\) or \(z_Q\). For the hub route length is at least \(2M\), and equality requires the unique direct path to \(h_0\). For a route via \(z_Q\), that blocker must be entered through \(b\) (cost at least \(W+1\) through to \(a_Q\)) or one of the other four hubs. The respective minimum route lengths through those hubs and the blocker are realized by the direct paths, and equal
+\[
+ 2M+x-l_x+1,\quad 2M+u_x-x+1,\quad
+ 2M+y-l_y+1,\quad 2M+u_y-y+1.
+\]
+If \(p\in Q\), each is strictly greater than \(2M\), giving visibility. If any inclusive bound fails, integer coordinates make at least one such length at most \(2M\). Every terminal-avoiding path has length at least \(2M\), so either a shortest path strictly beats that value and passes a terminal, or the displayed blocker path ties the shortest length. In either case visibility fails.
+\end{proof}
+
+\section{Selection guards exclude all unintended choices}
+For slot \(i\) define its region \(V_i\) to contain all point vertices \(p_i\), its guard terminals \(g_{ij}\), and the open interiors of point-to-hub and point-to-guard paths. These regions are disjoint and contain neither main hubs nor blockers. Their only boundary connections are through a hub along a point-hub path or through a blocker adjacent to a guard.
+
+\begin{lemma}\label{lem:outside}
+A vertex outside \(V_i\) cannot see any guard \(g_{ij}\) of slot \(i\).
+\end{lemma}
+\begin{proof}
+An outside terminal cannot see a different terminal. Otherwise suppose a shortest path to \(g_{ij}\) avoids all other terminals. It cannot enter the region via a blocker. It also cannot enter via a different guard on a terminal-avoiding path. Thus it must enter via a main hub \(h_l\) and a full point-hub path, and ultimately reach \(g_{ij}\) along a point-guard path. Starting from the hub at its last such entry, the suffix has length at least
+\[
+ 2(M-R)+1.
+\]
+Replace that suffix by the route \(h_l,z_{ij},g_{ij}\), of length \(2\) if \(l=j\), and \(M+1\) otherwise. This is strictly shorter since \(M>2R\). The resulting walk yields a shorter path, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:round}
+If \(v\in V_i\) sees all five guards of its slot, it is a point \(p_i\) or lies in the open interior of a path \(p_i g_{ij}\). In the latter case every rectangle target seen by \(v\) is seen by \(p_i\).
+\end{lemma}
+\begin{proof}
+A guard sees only itself. Suppose \(v\) lies in the interior of \(p_i h_j\), at positive integral distance \(t\) from \(p_i\). Any shortest path from \(v\) to \(g_{ij}\) exits its degree-two path through \(p_i\) or \(h_j\). If it exits via \(p_i\), its length is at least \(t+d_j(p)+1\), by Lemma~\ref{lem:point}. But the route via \(h_j,z_{ij}\) has length \(d_j(p)-t+2\), strictly smaller since \(2t-1>0\). If a shortest path exits via \(h_j\), its suffix is a shortest \(h_j\)--\(g_{ij}\) path. By Lemma~\ref{lem:outside}, some shortest such suffix passes another terminal; substituting it gives a shortest blocked path from \(v\), proving lack of visibility. Thus an internal point on a point-hub path fails the associated guard.
+
+The only remaining case other than \(p_i\) is an internal vertex \(v\) of \(p_i g_{ij}\). Any terminal-avoiding path from \(v\) to a rectangle target must leave the path via \(p_i\), since the other endpoint is the distinct terminal \(g_{ij}\). If \(v\) sees a target, the suffix of a shortest path is a shortest path from \(p_i\) to that target. If \(p_i\) did not see it, a shortest suffix through another terminal could be substituted. The resulting walk has minimum possible length and hence is a shortest path, as all edge lengths are positive. This contradicts visibility from \(v\).
+\end{proof}
+
+\begin{lemma}\label{lem:special}
+The special region \(B_*\), consisting of \(b,z_*\) and the open interiors of all \(b\)-to-blocker paths, has the following properties:
+\begin{enumerate}
+\item only vertices of \(B_*\) can see \(z_*\);
+\item no vertex of \(B_*\) sees a guard or rectangle target;
+\item \(b\) sees every blocker and \(z_*\).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Every path entering or leaving \(B_*\) from the rest of the graph passes through a blocker terminal. Thus any path from outside \(B_*\) to \(z_*\) passes another terminal, and likewise any path from \(B_*\) to a guard or rectangle target. Finally every direct \(b\)-to-blocker path has length \(W\). An alternative simple path from \(b\) to that blocker must first reach a different blocker, also at length \(W\), and then travel farther. The edge to \(z_*\) is a separate leaf edge. Hence \(b\) sees all specified terminals.
+\end{proof}
+
+\section{Exact reduction and decomposition bounds}
+\begin{lemma}
+There is a hitting set of at most \(k\) points of \(P\) if and only if \(H\) has a set of at most \(k+1\) vertices collectively seeing \(A\).
+\end{lemma}
+\begin{proof}
+For a geometric hitting set, choose its points in distinct slots, fill any remaining slots by arbitrary points of \(P\), and select \(b\). Lemma~\ref{lem:point} covers the guards and all rectangle targets; Lemma~\ref{lem:special} covers the blockers and \(z_*\).
+
+Conversely the guards of each slot require a selected vertex in that slot region by Lemma~\ref{lem:outside}, and \(z_*\) requires a selected vertex in the special region. These \(k+1\) regions are disjoint. A set of size at most \(k+1\) must therefore choose exactly one vertex in each. Each slot's one vertex sees all its guards. By Lemma~\ref{lem:round}, round it to a point vertex without losing any rectangle visibility. The special region sees no rectangle targets. Consequently the rounded \(k\) points collectively hit every rectangle by Lemma~\ref{lem:point}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:visibility}]
+The cardinality equivalence establishes NP-hardness. Membership in NP follows by polynomial shortest-path computations.
+
+For the tree decomposition take the central bag \(C=\{h_0,\ldots,h_4,b\}\) of size six. Attach to it one bag \(C\cup\{g_{i0},\ldots,g_{i4}\}\) per slot. Attach to the slot bag a leaf bag \(C\cup\{g_{ij},z_{ij}\}\) for each slot blocker, and one leaf bag \(\{h_0,\ldots,h_4,g_{i0},\ldots,g_{i4},p_i\}\) for each candidate. Attach each rectangle bag \(C\cup\{a_Q,z_Q\}\) and the bag \(\{b,z_*\}\) centrally. Edge coverage and connectedness of the bags containing any vertex hold by construction. The largest bag has size eleven. Subdividing an edge preserves this bound: to a bag containing its endpoints attach the standard width-two path of bags for the subdivision, retaining one endpoint along the path. Thus \(H\) has treewidth at most ten.
+
+A path decomposition of the base graph keeps \(C\) throughout. Process slots in consecutive blocks, keeping the five guards of the current slot and including its candidates and blockers one at a time. Process each rectangle in a separate bag containing its two vertices and \(C\), and use \(C\cup\{z_*\}\) last. Each bag has size at most twelve. For each subdivided edge, choose a bag containing its endpoints and insert a run of copies of that bag augmented by at most two consecutive internal path vertices; all edges and occurrence intervals are preserved. This gives bag size at most fourteen, hence pathwidth at most thirteen.
+
+The number of base vertices and edges is polynomial in the input size, and all lengths are \(O(R)\), so the unweighted subdivision and both decompositions can be constructed in polynomial time.
+\end{proof}
+
+\section{Transfer to edge monitoring}
+Hota's Lemma 2 \cite{H} states that for any connected unweighted graph \(H\) with \(N\ge2\) vertices and a nonempty terminal set \(A\), one can construct a graph \(G\) with
+\[
+ \operatorname{meg}(G)\le3N+s
+ \quad\Longleftrightarrow\quad
+ \text{at most }s\text{ vertices of }H\text{ collectively see }A,
+\]
+and \(\operatorname{tw}(G)\le\max\{2\operatorname{tw}(H)+1,3\}\). We invoke this established reduction with \(s=k+1\). It uses two copies \(H,H'\), a three-edge path \(v,p_v,q_v,v'\) for every \(v\), a direct edge \(aa'\) for every terminal, and a distinct pendant leaf attached to each \(p_v,q_v,v'\). The \(3N\) leaves are forced and monitor all but the direct terminal edges; selected original vertices monitor those edges precisely by terminal visibility.
+
+It follows that \(\operatorname{tw}(G)\le21\). For pathwidth, double each bag of the path decomposition of \(H\) with its primed copy, giving size at most \(28\). In a bag containing \(v,v'\), insert repeated copies of that bag with \(p_v,q_v\) added, and then its three pendant leaves one at a time. Drop these extra vertices before the next such run. This gives bag size at most \(31\), including every new edge and preserving occurrence intervals, so \(\operatorname{pw}(G)\le30\).
+
+The exact MEG-set threshold is \(3N+k+1\). Membership in NP follows by testing edge monitoring using distances before and after an edge deletion. Finally set all vertex costs and edge profits to one, use budget \(3N+k+1\), and require profit \(|E(G)|\); this recovers exactly the same decision condition. Theorem~\ref{thm:main} follows.
+ 
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{H} A. Hota, On the Budgeted Maximum Monitoring Edge-Geodetic Set, arXiv:2612.31946v1 (2026), \url{https://arxiv.org/abs/2612.31946v1}.
+\bibitem{MM} R. R. Madireddy and A. Mudgal, NP-hardness of geometric set cover and hitting set with rectangles containing a common point, \emph{Information Processing Letters} 141 (2019), 1--8, \href{https://doi.org/10.1016/j.ipl.2018.09.002}{doi:10.1016/j.ipl.2018.09.002}.
+\bibitem{Tale} P. Tale, Geodetic Set on Graphs of Constant Pathwidth and Feedback Vertex Set Number, IPEC (2025), 28:1--28:14, \href{https://doi.org/10.4230/LIPIcs.IPEC.2025.28}{doi:10.4230/LIPIcs.IPEC.2025.28}.
+\end{thebibliography}
+\end{document}
+
