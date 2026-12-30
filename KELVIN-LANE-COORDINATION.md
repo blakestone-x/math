@@ -1,6 +1,6 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 30 December 2026, 08:33 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual latest main, primary version, rolling 90-day and older literature before proof/release.
+Updated 30 December 2026, 08:41 UTC. Research routing only; no priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Research backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check actual latest main, primary version, rolling 90-day and older literature before proof/release.
 
 | Area | Source | Scope | Status |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Updated 30 December 2026, 08:33 UTC. Research routing only; no priority claims. 
 Recently published 276–279: Fock intervals, log-concave repulsive gas strict regime, Sun exponential-polynomial coefficient extremals, one-sided renewal-gap Bowen criterion. UQ118 prior parity renewal law credited; no duplicate novelty. Qi explicit Conj12.1 disproof entry275. Botler degree question work stopped at documented obstruction. No external acceptance claim.
 
 
-Fresh source reservations: van de Ven 2612.46152 joint semiclassical tower limits; Frisch–Vigdorovich 2612.45462 stationary stiffness over countable Noetherian rings (published dual-audited). New published entries 280–283. Lin–Liu Q5.3 stopped after exact Fathom duplicate; Alexandroff duplicate suitable-set question fresh screening. van de Ven joint and moving limits published; Borel conditional published. Ghazaryan–Latushkin 2612.45459 Hurwitz/oscillation scale PDE spectral result dual-audited, publication preparation; Cavalcante–Núñez-Alarcón 2612.45451 eventual flat Steinhaus minimizers p=1 dual-audited, optional p extension; Liu–Wang–Yang 2612.46344 uniform p fixed-domain nodal packing gap candidate under dual audit; Yang 2612.45827 partitionability of spheres screening.
+Fresh source reservations: van de Ven 2612.46152 joint semiclassical tower limits; Frisch–Vigdorovich 2612.45462 stationary stiffness over countable Noetherian rings (published dual-audited). New published entries 280–283. Lin–Liu Q5.3 stopped after exact Fathom duplicate; Alexandroff duplicate suitable-set question fresh screening. van de Ven joint and moving limits published; Borel conditional published. Ghazaryan–Latushkin, Cavalcante–Núñez-Alarcón, Liu–Wang–Yang entries 288–290 published with pooled audited extensions. Yang 2612.45827 and MO454551 triangulated ball fractional nonpartitionability exact reconstructed, publication preparation (no sphere claim); Gao–Hakanen–Rasila–Vuorinen 2612.46265 curvature budget and distinct polyhedral curvature candidate under audit; Zhang–Du 2612.46658 prescribed prime-determinant affine slope classification under dual audit. Q11.1 coordinatewise bases stopped after exact prior Lupini; Yi–Zhang and Pisot stopped as canonical duplicates.
 
 ## Previous snapshot (historical)
 
