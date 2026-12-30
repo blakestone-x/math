@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title{Finite-temperature invariant-mean convergence and a uniform minimax obstruction for geometry-aware randomized Kaczmarz}
+\author{Kelvin Research}
+\date{December 30, 2026}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the geometry-aware randomized Kaczmarz method of Castillo et al., we establish geometric convergence of the fixed-refresh chain to a unique invariant law at every finite temperature, and almost-sure and \(O(N^{-1})\) mean-square convergence of tail averages to its periodic stationary mean. The proof uses classical bounded affine projection products and a direct place-dependent iterated-map coupling. The invariant mean need not be a minimax residual solution. For each preassigned positive density regularizer we construct full-column-rank inconsistent systems whose limiting residual approximation ratio is arbitrarily large, simultaneously for every fixed temperature, mixture weight, neighborhood size and refresh period of the original algorithm. Even a two-row scalar system defeats the infinite-temperature minimax endpoint claim for every positive density regularizer.
+\end{abstract}
+\section{The algorithm and scope}
+Castillo, Haddock, Hartsock, Kassab, Needell and Sietsema \cite{geo} introduce geometry-aware randomized Kaczmarz (Geo-RK) for inconsistent systems with nonuniform row geometry. Section II, equation (1), uses a density-adjusted residual softmax, periodically refreshed; Algorithm 1 returns the average over the last half of the row updates. Section IV describes convergence-rate analysis as future work and the temperature parameter as an interpolation toward an \(\ell_\infty\) solution. We analyze the exact stated row-projection method, not the empirical demographic or spatial fairness findings.
+
+Let \(A\) be a real \(m\times n\) matrix of full column rank, all rows \(a_i^T\) nonzero, and \(b\in\R^m\). Define affine orthogonal row projections
+\[
+ P_i x=x+\frac{b_i-a_i^Tx}{\|a_i\|^2}a_i=Q_i x+c_i,\quad
+ Q_i=I-\frac{a_i a_i^T}{\|a_i\|^2},\quad
+ c_i=\frac{b_i}{\|a_i\|^2}a_i.
+\]
+Fix a density regularizer \(\epsilon>0\) and a neighborhood size \(1\le k\le m-1\). Let \(d_i\) be the mean distance from \(a_i\) to its \(k\) nearest other rows, with ties of distance immaterial. For \(0<\alpha<1\), \(0\le\beta<\infty\), and residual \(r(x)=Ax-b\), the sampling probabilities at a refresh point \(x\) are
+\begin{equation}\label{weights}
+ w_i(x)=(1-\alpha)(\epsilon+d_i)\|a_i\|^2
+      \exp\left(\beta\frac{|r_i(x)|}{\|r(x)\|_\infty}\right)+\frac{\alpha}{m},
+ \qquad p_i(x)=\frac{w_i(x)}{\sum_j w_j(x)}.
+\end{equation}
+At zero residual take all residual ratios zero; the point is absorbing regardless of the convention. Each block of \(T\ge1\) row updates uses independent draws with the probability vector frozen at its starting point. All parameters are fixed during one run. We allow any deterministic initial point, or the finite warmup of \cite{geo}. Constants may depend on the finite problem, initial point and algorithm parameters; no uniform rate in temperature, dimension or refresh length is claimed.
+
+\section{Finite-temperature convergence}
+Let \(X_j\) be the row iterates and \(Y_\ell=X_{\ell T}\) the refresh-snapshot chain.
+\begin{theorem}\label{conv}
+For every finite \(\beta\) and fixed \(T\), the following hold.
+\begin{enumerate}
+\item If \(Ax=b\) is consistent, the iterates converge to its unique solution exponentially in mean square.
+\item If it is inconsistent, the chain \(Y_\ell\) has a unique invariant probability \(\pi\). From every fixed initial point its law converges to \(\pi\) geometrically in Euclidean Wasserstein distance \(W_1\).
+\item For a real Lipschitz function \(f\), let \(\pi_j\), \(0\le j<T\), be the marginal law at within-block phase \(j\) when the refresh state has law \(\pi\), and set \(\mu_f=T^{-1}\sum_{j<T}\pi_j f\). The full and last-half averages of \(f(X_j)\) for \(N\) row updates converge almost surely to \(\mu_f\), with mean-square error \(O(N^{-1})\). In particular the returned vector converges to the periodic stationary mean \(\bar x=T^{-1}\sum_{j<T}\int x\,d\pi_j(x)\). For fixed remaining parameters \(\bar x\) is continuous as a function of finite \(\beta\).
+\item At \(\beta=0\) the returned limit is the unique minimizer of
+\[
+ \sum_i\frac{(1-\alpha)(\epsilon+d_i)\|a_i\|^2+\alpha/m}
+                  {\|a_i\|^2}|a_i^Tx-b_i|^2 .
+\]
+\end{enumerate}
+For rank-deficient \(A\) with nonzero rows, these conclusions apply on each affine slice with fixed initial nullspace component, interpreting uniqueness there.
+\end{theorem}
+
+We first recall, with a proof adapted to our row projections, the boundedness theorem for finite affine projection systems of Aharoni et al.\ (1984), as proved by Meshulam \cite{mesh}.
+\begin{lemma}\label{bounded}
+For any finite collection of starting points, all finite row-projection products applied to them lie in a common compact invariant set.
+\end{lemma}
+\begin{proof}
+For nonempty sets \(S\) of row indices put \(V_S=\operatorname{span}\{a_i:i\in S\}\). Every projection preserves \(V_S\) for \(i\in S\); its linear part fixes \(V_S^\perp\). Induct on \(|S|\) to show both: (a) every word using all indices in \(S\) has linear part of norm at most \(q_S<1\) on \(V_S\), uniformly over such words; (b) the translation parts of all words over \(S\) are uniformly bounded. For a singleton, idempotence proves both with \(q_S=0\).
+
+For larger \(S\), consider the shortest prefix containing every index in \(S\), ending with index \(i\). Its preceding prefix uses all of \(S'=S\setminus\{i\}\). By induction its linear part belongs to the compact family of block operators \(\operatorname{diag}(B,I)\) relative to \(V_{S'}\oplus V_{S'}^\perp\), where \(\|B\|\le q_{S'}<1\). For every such operator \(L\), the norm of \(Q_i L\) on \(V_S\) is strictly less than 1: equality at a unit vector would force that vector to lie in \(V_{S'}^\perp\), then also in \(a_i^\perp\), contradicting membership in \(V_S\). Compactness and the finite choices of \(i\) give a uniform strict \(q_S\), and further factors are nonexpansive. This proves (a).
+
+The translation of each shortest complete prefix is bounded in norm by the inductive bound for \(S'\) plus \(\|c_i\|\). Decompose an arbitrary word into successive shortest complete prefixes and one final incomplete word. The complete blocks preserve \(V_S\), contract there by \(q_S\), and have uniformly bounded translations in \(V_S\). Their compositions at zero are bounded by a convergent geometric sum. The final incomplete word has bounded translation by induction on its proper index subset and is nonexpansive. This proves (b). The empty word contributes no translation. Thus for every word \(w\), \(\|P_w x\|\le\|x\|+C\) for a constant independent of the word. The closure of the union of finite-word images of our finite starting collection is compact and invariant by continuity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{conv}, parts 1 and 2]
+The probabilities \eqref{weights} are bounded below by a positive constant \(p_*\) independent of \(x\), as all base weights are positive and all exponential factors lie between 1 and \(e^\beta\). Choose \(L=\lceil m/T\rceil\) and a row word of length \(LT\) containing all indices (pad an ordered list of rows with repetitions). Its linear part has norm \(q<1\) by Lemma~\ref{bounded}(a) and full column rank. Its conditional probability over the next \(L\) refresh blocks is at least \(\eta=p_*^{LT}>0\). For a consistent system every projection fixes the solution; squared distance never increases and the designated word contracts it by \(q^2\). Thus every \(L\) blocks contract the expected squared distance by factor at most \(1-\eta(1-q^2)<1\), proving part 1.
+
+Inconsistency implies \(\inf_x\|Ax-b\|_\infty>0\), since the range of \(A\) is closed. Hence all normalized absolute residual ratios in \eqref{weights} are globally Lipschitz: for \(M=\|r(x)\|_\infty,N=\|r(y)\|_\infty\), \(u=|r_i(x)|,v=|r_i(y)|\),
+\[
+ |u/M-v/N|\le (|u-v|+|N-M|)/M.
+\]
+The resulting probabilities are Lipschitz. Work on a compact invariant set provided by Lemma~\ref{bounded}. A word of length \(T\) has a fixed nonexpansive affine map and probability equal to a product of the starting-point probabilities. Over \(L\) such blocks the word probabilities remain Lipschitz, because intermediate refresh points are nonexpansive functions of the starting point for each fixed word. Denote the \(L\)-block transition kernel by \(K\); its finite label distributions from \(x,y\) have total variation distance at most \(C\|x-y\|\). The designated complete word has probability at least \(\eta\) from either point.
+
+For \(D\ge1\) sufficiently large that \(C/D\le\eta(1-q)/2\), use the bounded metric
+\[
+ d(x,y)=\min(1,D\|x-y\|).
+\]
+It is equivalent to Euclidean distance on our compact set. Couple the two label distributions maximally, with probability \(\min(P_w(x),P_w(y))\) assigned to each matching word \(w\). If \(d(x,y)<1\), matching nonexpansive words cannot increase the distance, the designated matching word contracts it by a factor at most \(q\) with probability at least \(\eta\), and the unmatched labels occur with probability at most \(C\|x-y\|\) and cost at most 1. Thus the expected next distance is at most
+\[
+ (1-\eta(1-q)+C/D)d(x,y)\le a\,d(x,y),
+ \qquad a=1-\eta(1-q)/2<1.
+\]
+For \(d(x,y)=1\), expected distance is trivially at most 1. This coupling is measurable (finite labels) and everywhere nonexpansive in expected distance.
+
+Let \(B\) be the Euclidean diameter of the compact set. Choose an integer \(J\ge1\) so that \(Dq^J B\le1/2\). The iterated coupling has probability at least \(\eta^J\) that both chains follow the designated complete word at each of \(J\) steps. On that event their final distance is at most \(1/2\). For pairs initially at distance 1, expected final distance is at most \(1-\eta^J/2\). For pairs initially at distance \(<1\), the first step contracts by \(a\) and subsequent steps are nonexpansive in expectation. Consequently \(K^J\) contracts Wasserstein distance associated to \(d\) by the strict factor \(\max(a,1-\eta^J/2)\).
+
+The snapshot transition is Feller on the compact set since its finitely many maps and probabilities are continuous. Compactness gives an invariant probability by averaging iterates of a probability measure and taking a weak limit. The strict \(K^J\) coupling forces uniqueness and geometric convergence along \(LJ\)-block times. Each remaining finite number of snapshot steps has a Lipschitz bound on Lipschitz tests on the compact set, by its finite Lipschitz maps and probabilities, so the same geometric convergence holds at all snapshot times. Equivalence of \(d\) with Euclidean distance on a bounded set gives the \(W_1\) assertion. Using the common compact set of images from 0 and any other initial point identifies the same invariant law for every initial point. Finally any invariant probability on all of \(\R^n\) must equal this one, by integrating the pointwise convergence of bounded Lipschitz tests against its initial distribution and using dominated convergence.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{conv}, parts 3 and 4]
+Use a compact invariant set containing both the initial trajectory and the invariant support. If the finite warmup is included, its finitely many possible outcomes are simply added to the initial collection. Define the block reward and its conditional mean
+\[
+ G_\ell=\frac1T\sum_{j=0}^{T-1}f(X_{\ell T+j}),
+ \qquad g(y)=\E[G_\ell\mid Y_\ell=y].
+\]
+The reward is bounded and \(g\) is Lipschitz on the compact set by the finite word representation. Its stationary mean is \(\mu_f=\pi g\). The uniform geometric bound for snapshot laws on this compact set yields
+\[
+ \left|\E[G_{\ell+r}-\mu_f\mid \mathcal F_{(\ell+1)T}]\right|
+ \le C\rho^{r-1},\quad r\ge1,\quad0<\rho<1,
+\]
+where the past includes \(Y_{\ell+1}\). Here future rewards depend on the block past only through \(Y_{\ell+1}\). Multiplying by the bounded past variable \(G_\ell-\mu_f\) gives an absolute bound \(C'\rho^{r-1}\) for their expected product. Diagonal second moments are bounded. Summation of the geometric correlations gives
+\[
+ \E\left|\frac1M\sum_{\ell=\ell_0}^{\ell_0+M-1}(G_\ell-\mu_f)\right|^2
+ \le\frac{C''}{M}
+\]
+uniformly in the starting block \(\ell_0\). Partial end blocks of the full or last-half row window contribute only \(O(T/N)\) in the average. This proves the stated MSE. For full-block averages along \(M=j^2\), Markov's inequality and Borel--Cantelli give almost-sure convergence; bounded rewards interpolate between these indices as the consecutive length ratio tends to 1. The last-half average is a difference of full cumulative sums divided by its length, hence has the same almost-sure limit. Coordinates give the vector assertion.
+
+For continuity in finite \(\beta\), use a fixed compact invariant set of projection words from 0, independent of \(\beta\). The snapshot transition and within-block reward kernels converge uniformly on bounded continuous tests as \(\beta_i\to\beta<\infty\), since the finite probabilities \eqref{weights} converge uniformly. Compactness of the invariant laws, Feller continuity and uniqueness show that every weak subsequential limit of their invariant laws equals \(\pi_\beta\). The coordinate means of the phase distributions therefore converge.
+
+At \(\beta=0\) the probabilities are constant across points. The invariant law of the snapshot kernel is invariant under the single-row kernel, since the latter commutes with its \(T\)-th power and the snapshot invariant law is unique. The stationary row mean \(\bar x\) therefore satisfies \(\sum_i p_i(P_i\bar x-\bar x)=0\), using affine linearity. This is exactly the weighted normal equation for the objective in part 4 with a common denominator removed. Full rank and strict positive weights give its unique minimizer.
+
+If rank is deficient, every projection changes only the component in the row span, and the above proof in that span gives the assertion on the affine slice.
+\end{proof}
+
+\section{A minimax impossibility theorem}
+\begin{theorem}\label{counter}
+Fix any \(\epsilon>0\). For every \(R>1\) there is a full-column-rank inconsistent scalar instance such that, for \emph{every} legal fixed \(k,\alpha,\beta,T\) in \eqref{weights}, the asymptotic returned vector satisfies
+\[
+ \frac{\|A\bar x-b\|_\infty}{\min_x\|Ax-b\|_\infty}\ge\frac{R+1}{2}.
+\]
+The same conclusion holds for the literal greedy limit \(\beta=\infty\) on this instance. In particular even data-dependent selection of the four fixed run parameters cannot produce a finite universal minimax approximation guarantee for this family, with the density regularizer preassigned. Moreover a two-row scalar system already has an unbounded approximation ratio in the endpoint \(\beta\to\infty\), for every \(\epsilon>0\).
+\end{theorem}
+\begin{proof}
+Choose an integer \(M\ge1\) with
+\[
+ M\epsilon\ge(\epsilon+R-1)R^2.
+\]
+Use a single row \(a_0=R,b_0=0\), and \(M\) identical rows \(a_i=1,b_i=1\) for \(1\le i\le M\). All rows are nonzero and the matrix has full column rank. Each projection sends its input to 0 or 1. The density distance for the strong row is \(R-1\) for every legal neighborhood size; the weak-row distances are nonnegative. Write
+\begin{align*}
+ W_0&=(1-\alpha)(\epsilon+R-1)R^2,&
+ W_1&=\sum_{i=1}^M(1-\alpha)(\epsilon+d_i)\ge W_0,\\
+ U_0&=\alpha/(M+1),&
+ U_1&=M\alpha/(M+1)\ge U_0.
+\end{align*}
+At snapshot 0 the strong residual vanishes and the weak residual ratios equal 1. At snapshot 1 the strong residual ratio is 1 and the weak residuals vanish. Each projection within a block is thus a fresh scalar draw whose probability to be 1 or 0 is determined only by the snapshot. The final projection has the same distribution as any preceding one in that block. Consequently the two-state snapshot transition probabilities are
+\[
+ p_{01}=\frac{W_1 e^\beta+U_1}{W_0+W_1e^\beta+U_0+U_1},\qquad
+ p_{10}=\frac{W_0 e^\beta+U_0}{W_0e^\beta+W_1+U_0+U_1}.
+\]
+Their odds obey
+\[
+ \frac{p_{01}}{1-p_{01}}=\frac{W_1e^\beta+U_1}{W_0+U_0}
+ \ \ge\
+ \frac{W_0e^\beta+U_0}{W_1+U_1}
+ =\frac{p_{10}}{1-p_{10}} .
+\]
+Thus \(p_{01}\ge p_{10}\). The unique stationary probability of 1 is \(p_{01}/(p_{01}+p_{10})\ge1/2\). Under a stationary snapshot, every post-update law within the block is the same as the law of its final update, namely the stationary law itself. Theorem~\ref{conv} therefore gives \(\bar x\ge1/2\) for the actual tail average, with no dependence of this lower bound on \(k,\alpha,\beta,T\). Any finite warmup is immaterial.
+
+The residual objective is \(\max(R|x|,|x-1|)\). Projection onto \([0,1]\) does not increase either term. There the unique minimizer occurs at \(Rx=1-x\), so \(x_*=1/(R+1)\) and the optimum equals \(R/(R+1)\). At \(\bar x\ge1/2\) the residual is at least \(R/2\). Their ratio is at least \((R+1)/2\), arbitrarily large.
+
+As \(\beta\to\infty\), both transition probabilities tend to 1, so the stationary mean tends to \(1/2\). The literal limiting greedy snapshot rule alternates 0 and 1 (after each block the opposite row type is selected), giving the same limiting row average. For a two-row instance with just \(M=1\), the finite-temperature ordering of the \(W_i\) is unnecessary for this endpoint argument: all base weights are strictly positive so both switch probabilities still tend to 1 for every \(\epsilon>0\). Its limiting residual ratio is exactly \((R+1)/2\).
+\end{proof}
+
+The counterexample is for any specified positive \(\epsilon\); the large-\(M\) construction is not a single instance defeating simultaneous tuning of \(\epsilon\) itself. The two-row infinite-temperature failure does hold for all \(\epsilon>0\). Duplicate rows are allowed by the stated geometry-aware algorithm, and the \(k\)-nearest construction is well-defined even with those ties because \(\epsilon>0\). We use the literal proportional-to-sum rule \eqref{weights}; we do not claim that adaptive annealing or changed projection steps have the same impossibility.
+
+\section{Prior art and limitations}
+The boundedness of affine projection products is classical (Aharoni et al., as explicitly credited by Meshulam \cite{mesh}); the above proof is provided for completeness. Place-dependent iterated-function-system ergodicity and spectral convergence methods are well developed, including Barnsley--Demko--Elton--Geronimo \cite{ifs} and more recently Oliveira--Souza \cite{oliveira}. Epperly--Goldshlager--Webber \cite{tark} establish tail averaging for ordinary randomized Kaczmarz with fixed probabilities and its least-squares convergence rates. Theorem~\ref{conv} is a concrete application and self-contained synthesis of those established ideas to periodically refreshed adaptive sampling, not a first general IFS convergence theorem. Its target is the actual invariant phase average, not a presumed optimization minimizer. Theorem~\ref{counter} supplies the exact obstruction to unrestricted minimax interpretation of the source's proposed temperature interpolation. No external validation of priority is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{geo} A. Castillo, J. Haddock, I. Hartsock, L. Kassab, D. Needell and A. Sietsema, \emph{Geometry-Aware Randomized Kaczmarz: Fairer Solutions on Non-Uniform Geometries}, arXiv:2612.45591v1 (2026).
+\bibitem{mesh} R. Meshulam, \emph{On products of projections}, Discrete Math. 154 (1996), 307--310, doi:10.1016/0012-365X(95)00055-2.
+\bibitem{ifs} M. F. Barnsley, S. G. Demko, J. H. Elton and J. S. Geronimo, \emph{Invariant measures for Markov processes arising from iterated function systems with place-dependent probabilities}, Ann. Inst. H. Poincar\'e Probab. Statist. 24(3) (1988), 367--394 (with erratum).
+\bibitem{oliveira} E. R. Oliveira and R. R. Souza, \emph{Elton's ergodic theorem for iterated function systems with place-dependent measures}, arXiv:2612.15278v2 (2026).
+\bibitem{tark} E. N. Epperly, G. Goldshlager and R. J. Webber, \emph{Randomized Kaczmarz with tail averaging}, arXiv:2411.19877v3 (2025).
+\end{thebibliography}
+\end{document}

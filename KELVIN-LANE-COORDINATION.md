@@ -290,3 +290,8 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 
 | Combinatorics | [Sanyal 2612.45590v1](https://arxiv.org/abs/2612.45590v1) | Arbitrary and simultaneous fixed-sectional top homology failures | [Audited](Combinatorics/Kelvin-Sanyal-Unconditional-Lattice-Full-Support-Top-Homology-20261230/Sectional-Homology-Obstructions/README.md) |
 | Algebraic combinatorics | [Gil–Lapointe–Weiner 2612.46957v1](https://arxiv.org/abs/2612.46957v1) | Full-arrow cyclic rank monotonicity and cubic path cutoff | [Audited](Combinatorics/Kelvin-GilLapointeWeiner-Full-Charge-Cocharge-DAG-Cyclic-Rank-20261230/README.md) |
+
+| Numerical analysis | [Castillo et al. 2612.45591v1](https://arxiv.org/abs/2612.45591v1) | Geo-RK invariant mean convergence and no uniform minimax ratio | [Audited](Numerical-Analysis/Kelvin-CastilloEtAl-GeoRK-Invariant-Mean-No-Minimax-Approximation-20261230/README.md) |
+| Algebra | [Murphy-Hernandez–Lopez-Alvarado 2612.45679v1](https://arxiv.org/abs/2612.45679v1) | Arbitrary-base finite-projective flags and infinite Hopf obstruction | [Audited](Algebra/Kelvin-MurphyHernandezLopezAlvarado-Quadratic-Supermodule-Flag-Classification-20261230/README.md) |
+| Probability | [Oliveira 2612.45773v1](https://arxiv.org/abs/2612.45773v1) | Conditional atomlessness and universal kernel criterion | [Audited](Probability/Kelvin-Oliveira-Fractal-Fiber-Atomlessness-Universal-Zero-One-20261230/README.md) |
+| Algebraic combinatorics | [Gil–Lapointe–Weiner 2612.46957v1](https://arxiv.org/abs/2612.46957v1) | Sharp full-arrow minimum rank drop3 | [Audited](Combinatorics/Kelvin-GilLapointeWeiner-Full-Charge-Cocharge-DAG-Cyclic-Rank-20261230/Sharp-Minimum-Rank-Drop/README.md) |
