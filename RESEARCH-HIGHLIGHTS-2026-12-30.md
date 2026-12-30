@@ -116,4 +116,6 @@
 | Combinatorial topology | [Cylinder cut complexes](Combinatorics/ChauhanShukla-CylindricalCutComplexes-MaximalShellabilityClassification-BroadNonCMRange-20261230/README.md): maximal-index shellability iff circumference three, with broad nonshellability ranges and exact lower-index certificates. |
 | Probability | [Infinitely divisible central concentration](Probability/ZhangHuSun-InfinitelyDivisible-SharpCentralConcentrationThreshold-OpenClosedEquality-20261230/README.md): open/closed infima coincide at every radius; exact positivity threshold 1/√2, unique support-gap extremizer and threshold rigidity. |
 
+| Algorithms and complexity | [Asymmetric traveling salesman below average](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/README.md): deterministic 2^{O(k)} polynomial-time decision and construction for arbitrary integer directed weights, answering Gutin–Patel Problem 7.1 and Gutin–Mnich Open Problem 8; dense completion formalized separately. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

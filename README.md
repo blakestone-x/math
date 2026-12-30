@@ -16,6 +16,7 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Algorithms and complexity | [Asymmetric traveling salesman below average](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/README.md) | Deterministic single-exponential fixed-parameter algorithm and witness construction, answering Gutin–Patel Problem 7.1 (2016) and Gutin–Mnich Open Problem 8. |
 | Convex geometry | [Floating-body homotheties](Geometry/FishRyaboginSunYaskin-FloatingBodyHomothety-HalfVolumeSequence-AllConvexBodies-20261230/README.md) | In every dimension, a sequence of homothetic floating bodies approaching half volume forces an ellipsoid, without regularity or fixed-center assumptions. |
 | Graph algorithms | [Disjoint Shortest Paths on chordal graphs](Graph-Algorithms/MenasheZehavi-DisjointShortestPaths-Chordal-DiameterThree-NPComplete-20261230/README.md) | NP-completeness on diameter-three chordal graphs with distinct simplicial terminals, answering Menashe–Zehavi’s hardness question. |
 | Algebra and cohomology | [Nonsingular reductive word systems](Algebra/JacobRani-GerstenhaberRothaus-NonsingularSystems-ArbitraryConstants-ReductiveGroups-AllCharacteristics-EtaleDominance-20261230/README.md) | Étale-cohomological exponent-rank dominance for arbitrary constants and every characteristic, extending the single-constant complex setting. |
