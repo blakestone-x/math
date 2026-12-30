@@ -7,3 +7,6 @@ The proof covers the critical logarithmic-shuffle window, distinct from the exac
 - [Manuscript PDF](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
 - [Verification](VERIFICATION.md)
+
+
+Adjacent growing regimes: [sublinear](../KrityakierneThanatipanonda-RiffleGuessing-GrowingSublinearPackets-OptimalScore-UniformHalfNormalLimit-20261230/README.md) and [superlinear](../KrityakierneThanatipanonda-RiffleGuessing-SuperlinearPackets-UniformMarginalExpansion-BinomialScoreAllMoments-20261230/README.md).

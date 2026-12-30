@@ -12,3 +12,6 @@ The exact fixed-k law is prior He WRS-P006014-v1, Dec 10, 2026, expressly credit
 
 
 [Critical linear packet-count companion](../KrityakierneThanatipanonda-RiffleGuessing-CriticalLinearPackets-ExactOptimalProfile-PoissonEdgeScoreLimit-20261230/README.md): exact finite edge-label score law and all moments for n/m tending to a positive finite constant.
+
+
+[Superlinear packet-count companion](../KrityakierneThanatipanonda-RiffleGuessing-SuperlinearPackets-UniformMarginalExpansion-BinomialScoreAllMoments-20261230/README.md): uniform first-order marginal expansion and Binomial(2,1/2) optimum-score convergence when m/n→∞.
