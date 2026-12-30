@@ -1,0 +1,5 @@
+# Copositivity decides attractivity of symmetric signed Hawkes fluids and noncritical stationarity
+
+For symmetric interactions, every fluid trajectory converges exponentially to a finite equilibrium or eventually escapes exponentially. Global attraction to zero is equivalent to strict copositivity of I−A, and this also exactly decides stationary existence outside the critical surface. The rational symmetric fluid problem and the promised noncritical stationary-existence problem are coNP-complete. At the critical value, nonexistence follows for global nonnegative eigenvectors, isolated zero rays (including neutral exterior couplings), and uniformly inhibited kernel faces. These cover all symmetric dimensions at most three and every purely inhibitory off-diagonal symmetric matrix.
+
+The original Baeumer–Kresin undecidability theorem and He's later Dale-column-sign extension concern different, potentially asymmetric classes. No full arbitrary critical symmetric stochastic classification is asserted.
