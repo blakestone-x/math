@@ -7,3 +7,6 @@ In any compact metric space with a polynomial covering bound, the uniform error 
 This rules out Poissonian pair correlations whenever the number of nearest-neighbor distance types stays bounded along an infinite subsequence. The proof uses elementary packing and a jump in the pair-count function. Existing one-dimensional finite-gap obstructions and known Kronecker sequence results are credited.
 
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
+
+
+[Complete indexed metric theorem in Lean](Lean/ExactIndexedMetricObstruction/README.md), including the quantitative bound and actual divergence of nearest-distance types.

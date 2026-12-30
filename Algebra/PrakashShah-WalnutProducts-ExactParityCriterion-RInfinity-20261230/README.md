@@ -9,3 +9,6 @@ The core is a characteristic quotient and bracket argument: every automorphism a
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [Verification and prior-art notes](VERIFICATION.md)
 
 The differential criterion and the original one-factor Walnut theorem are established prior results of Prakash–Shah [arXiv:2508.17927v1](https://arxiv.org/abs/2508.17927v1). The modular-character argument is classical Haar theory. The classification here is for the specific direct product with independent central circle lattices, not arbitrary coupled lattices or all solvable groups.
+
+
+[Coupled central lattices](CoupledCentralLattices/README.md) gives the exact arbitrary-rank arithmetic criterion, including algebraic input recognition and a real-quadratic coupling counterexample to the independent-lattice parity behavior.
