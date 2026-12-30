@@ -365,4 +365,8 @@
 | Number theory | [Weighted matrix-square universality](Number-Theory/LiZhang-WeightedMatrixSquares-ThreeLocalUnits-AllOrders-OrthogonalQuaternaryReduction-20261230/README.md): every matrix order n≥2 for integer tuples with at least three unit coefficients at each prime, even without a pairwise-coprime coordinate quadruple. |
 | Formal mathematics | [Kozma–Tan grid combinatorics in Lean](Graph-Algorithms/KozmaTan-OptimalDiscretization-FullOneThirdBalance-CactusContraction-20261230/Lean/KozmaTan/README.md): actual walks, cut crossing, cycle counts and leaf extremality in 19 declarations. |
 
+| Convex and metric geometry | [All-real-exponent parallelotope phase](Geometry/BrazitikosCarberyMcIntyre-ParallelotopeMoments-ExactAllRealExponentPhase-MixedAF-RealComplexQuaternion-20261230/README.md): sharp mixed inequalities, finite/infinite inverse-moment threshold, log endpoint and extremizers over real, complex and quaternion spaces. |
+| Probability | [Ξ-coalescent diversity and Gibbs rigidity](Probability/AlbuquerqueMacedoOspina-XiCoalescent-GibbsRigidity-UniversalDiversity-PositivePDObstruction-20261230/README.md): universal almost-sure logarithmic and polynomial diversity, full zero-index classification, and exclusion of every positive-index two-parameter Poisson–Dirichlet law with constant mutation. |
+| Formal mathematics | [Actual finite-grid contraction in Lean](Graph-Algorithms/KozmaTan-OptimalDiscretization-FullOneThirdBalance-CactusContraction-20261230/Lean/KozmaTan/README.md): 40 declarations including actual quotient forest and at most four degree-one vertices per component. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
