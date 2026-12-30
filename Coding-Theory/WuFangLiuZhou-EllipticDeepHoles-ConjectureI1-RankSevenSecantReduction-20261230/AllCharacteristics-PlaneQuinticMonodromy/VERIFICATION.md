@@ -1,0 +1,9 @@
+# Verification and scope
+
+Two independent mathematical reviews reconstructed the complete proof in all characteristics, including the small-characteristic pencil arguments, the odd cubic different in characteristic three, the separate Artin–Schreier parameters in characteristic two, and the positive-genus dual degree obstruction. Both passed. Two independent reviews also reconstructed the smooth exceptional case: genus and Gauss degree, pencil trick, polynomial partial identities, geometric A5, and the odd/even split-line count.
+
+Primary inputs: the Hefez–Kleiman generic order of contact theorem (Hefez, Compos. Math. 69 (1989), 3–35, Eq. (2.1)); Entin arXiv:1805.05454v3, Theorem 2 and Section 4 bounded-complexity Lang–Weil; the classical Homma/Hefez smooth-dual/Fermat classification; Kaji's Gauss map results; and Homma, *The Galois Group of a Projection of a Hermitian Curve*, Int. J. Algebra 1 (2007), 563–585, Theorem 5.3 (the exceptional projection group PGL2(F4)=A5 is prior). Cheng's q-bic forms and Brosowsky–Page–Ryan–Smith extremal form geometry are cited. Kadets' general sectional-monodromy results on space curves and certain rational plane curves are adjacent.
+
+The exact current/historical source and live registry/repository gate did not locate the full positive-genus quintic monodromy dichotomy or this all-characteristic elliptic-code missing-redundancy result. The classical exceptional projection group and q-bic characterization are not novelty claims.
+
+Source-specific scope: Wu–Fang–Liu–Zhou arXiv:2612.46270v1 Conjecture I.1, Theorem I.4 and final section leave redundancies 7–10 and small k open. The four missing redundancy cases are settled here; the small k range remains open. No rational (genus zero) quintic classification is asserted. No formal proof assistant implementation is claimed.

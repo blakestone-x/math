@@ -16,6 +16,7 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Coding theory / algebraic geometry | [Elliptic deep holes and plane quintic monodromy](Coding-Theory/WuFangLiuZhou-EllipticDeepHoles-ConjectureI1-RankSevenSecantReduction-20261230/README.md) | All four outstanding redundancy cases in Wu–Fang–Liu–Zhou Conjecture I.1 in every characteristic; exact positive-genus quintic monodromy classification and split-line asymptotics. The remaining small-dimension range stays open. |
 | Convex geometry | [Seven-vertex inscribed area theorem](Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem/README.md) | Complete surface-area maximum and equality via exact certificates; internal audits, external review pending. |
 | Additive number theory | [Sparse set density-pair spectrum](Additive-Combinatorics/Kelvin-FaisantGrekosPandeySomu-Sparse-Sumset-Density-Spectrum-20261230/Complete-All-K-Density-Pair-Spectrum/README.md) | One sparse set has exactly two boundary edges of attainable density pairs for every fixed iterated sumset. |
 | Group theory | [Even Tarski spectrum at every prime](Group-Theory/Kelvin-Golan-Prescribed-Prime-Even-Tarski-Spectrum-20261230/README.md) | Exact even numbers ≥6 at prescribed prime with sharp local finiteness; Golan spectrum credited. |
@@ -95,6 +96,8 @@ flowchart LR
     E --> F[Generalizations and new questions]
     F --> A
 ```
+
+**Research reuse:** [Valentin Strach’s Franel-sums project](https://github.com/ValentinStrach/franel-twelve-bits#prior-work-and-what-is-new) credits the exact 2-adic order classification and incorporates 36 Lean modules from this repository to develop its own finer congruences.
 
 ## Explore the body of work
 

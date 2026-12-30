@@ -315,4 +315,6 @@
 
 | Graph theory | [Packing coloring hardness at pathwidth five](Graph-Theory/KimLidickyMasarikPfender-PackingColoring-Q14-PathwidthFive-FialaGolovachReduction-20261230/README.md): answers 2018 Question 14 by proving the original Fiala–Golovach NP-hardness tree construction has pathwidth at most five; original reduction explicitly credited. |
 
+| Coding theory / algebraic geometry | [Elliptic deep holes in every characteristic](Coding-Theory/WuFangLiuZhou-EllipticDeepHoles-ConjectureI1-RankSevenSecantReduction-20261230/README.md): settles all four outstanding redundancy cases 7–10, uniformly extends to near-full-length codes, and [classifies positive-genus plane quintic sectional monodromy](Coding-Theory/WuFangLiuZhou-EllipticDeepHoles-ConjectureI1-RankSevenSecantReduction-20261230/AllCharacteristics-PlaneQuinticMonodromy/README.md) including the classical A5 exception and exact split-line parity. The small-dimension range remains open. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
