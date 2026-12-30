@@ -9,3 +9,8 @@ A lattice containing the integer lattice is admissible if its closed unit ℓp-b
 3. **All real p ≥ 1 for fixed 2-groups.** A dyadic Fourier recurrence gives the exact fractional dimension optimum. The true integer minimum is strictly above that value and at most |G| − 1 above it.
 
 This studies the large-exponent and prescribed-quotient regimes of [Wang–Zhang, arXiv:2612.41649v1](https://arxiv.org/abs/2612.41649v1), not their separate fixed-p large-dimension limit question. The coding arguments credit Griesmer and Solomon–Stiffler, and the lattice reduction uses the standard Construction A and extension-lattice viewpoint.
+
+
+## Complete sparse-phase formalization
+
+[Lean: all-p finite quotient classification and actual attained uniform large-p maximum index](Lean/BinaryLatticeExactPhase/README.md). The fixed-p normalized limit and general prescribed-quotient asymptotics remain separate.

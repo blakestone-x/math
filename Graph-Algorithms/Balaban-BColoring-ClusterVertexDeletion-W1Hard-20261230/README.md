@@ -9,3 +9,6 @@ The proof reduces Exact Unary Bin Packing using witness saturation and exact nei
 - [Paper (PDF)](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
 - [Verification and source checks](VERIFICATION.md)
+
+
+[Companion: feedback vertex number and deletion to radius-two forests](../Balaban-BColoring-FeedbackVertexNumber-W1Hard-RadiusTwoForestDeletion-20261230/README.md) answers the other open parameter question negatively.

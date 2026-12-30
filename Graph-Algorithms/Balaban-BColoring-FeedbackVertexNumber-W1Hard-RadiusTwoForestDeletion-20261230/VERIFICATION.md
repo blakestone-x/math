@@ -1,0 +1,7 @@
+# Verification
+
+The complete frozen proof (12,150 UTF-8 bytes) was independently reconstructed and passed by two internal mathematical reviewers (root and prior-art lane). Both checked the relevant-color witness count (distinct from bounding all witnesses), the selector forcing condition, both exact outside-neighborhood counts, bin-capacity recovery, every type of vertex in the constructive coloring, the radius-two forest after deletion, and the exclusion of all larger numbers of colors. This is audited mathematical prose, not a formal Lean certificate.
+
+The primary arXiv:2512.14390v1 §5 (lines 1244–1245) and published MFCS2026.36 §1 (lines 70–72) explicitly ask the feedback vertex number question. The source's positive feedback-edge-number result and earlier pathwidth/treedepth hardness are credited, as are the classical Exact Unary Bin Packing hardness source and the companion cluster-modulator theorem. Targeted historical/current literature searches and direct live WRS 14,045-record index checks found no exact prior feedback-vertex-number result; own repository exact searches before the two companion papers likewise found no overlap. This is a scoped priority screen.
+
+The proof does not assert hardness for feedback edge number, distance to star forest or modular width, or W[1]-membership. The final four-page PDF was compiled twice from the final source with no reported warnings and all pages visually inspected.

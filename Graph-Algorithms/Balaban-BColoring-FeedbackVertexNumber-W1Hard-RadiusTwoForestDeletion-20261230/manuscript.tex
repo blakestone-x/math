@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Wone}{\ensuremath{\mathsf{W[1]}}}
+\title{The Hardness of \(b\)-Coloring Parameterized by\\Feedback Vertex Number}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Balab\'an asks whether \(b\)-Coloring is fixed-parameter tractable or \Wone-hard parameterized by feedback vertex number. We prove \Wone-hardness, even when a clique deletion set is supplied whose removal leaves a forest with every component of radius at most two. The same result holds for the decision problem of whether the \(b\)-chromatic number is at least a given integer. The reduction from Exact Unary Bin Packing uses selective witnesses in trees of height two: the color of an item selector determines which group of vertices can witness a non-control color.
+\end{abstract}
+
+\section{Introduction}
+A \emph{\(b\)-coloring} is a proper vertex coloring such that for each color there is a vertex of that color adjacent to vertices of every other color. We call such a vertex a \(b\)-vertex. The decision problem \(b\)-Coloring asks whether a graph admits a \(b\)-coloring with exactly \(k\) colors; \(b\)-Chromatic Number asks whether the maximum possible number of colors, denoted by \(\chi_b(G)\), is at least \(k\) \cite{irving,balaban}.
+
+The feedback vertex number of a graph is the minimum cardinality of a vertex set whose deletion results in a forest. Balab\'an \cite[Section 5]{balaban} asks explicitly whether \(b\)-Coloring is fixed-parameter tractable or \Wone-hard in this parameter, having established fixed-parameter tractability for feedback \emph{edge} number. He also notes earlier hardness for pathwidth and treedepth, obtained from the construction of Jaffke, Lima, and Sharma \cite{jaffke}. Neither hardness result answers the feedback-vertex-number question.
+
+We answer the question in the negative unless \(\mathsf{FPT}=\Wone\). This complements our earlier answer for the deletion distance to cluster graphs \cite{companion}; the parameters are incomparable.
+
+\begin{theorem}
+Both \(b\)-Coloring and \(b\)-Chromatic Number are \Wone-hard when parameterized by feedback vertex number, even on connected simple graphs supplied with a deletion set inducing a clique whose removal leaves a forest of trees of radius at most two.
+\end{theorem}
+
+\section{The reduction}
+Unary Bin Packing is \Wone-hard parameterized by number of bins \cite{bin}. We use its exact version, with \(p\ge2\) bins of positive integer capacity \(B\), positive unary item weights \(w_1,\ldots,w_m\), and
+\[
+W:=\sum_i w_i=pB.
+\]
+This restriction preserves hardness: after directly handling oversized items, excessive total weight and trivial cases, add unit items until the total is \(pB\). If \(B\) is provided in binary and exceeds the original total, cap it at that total before padding; if \(p\) exceeds the number of original items, the original instance is trivial. Thus padding is polynomial in the unary input size and \(p\). Trivial yes/no cases can be mapped to the two-vertex graph with requested color count two/three.
+
+Let
+\[
+a=p(W+1),\qquad r=2p+1,\qquad K=a+r.
+\]
+The constructed graph has a clique \(S\) of order \(r\) consisting of \emph{bin vertices} \(b_1,\ldots,b_p\), \emph{control vertices} \(q_1,\ldots,q_p\), and a vertex \(h\). Every other vertex and edge is given below.
+
+\paragraph{Base tokens.}
+Introduce \(a\) vertices partitioned into groups \(T_j\), \(j\in[p]\), each of size \(W+1\). Every token in \(T_j\) is adjacent to \(h\) and to the \(p-1\) bin vertices \(b_l\), \(l\ne j\). Divide \(T_j\) into \(T_j^+\) of size \(W+1-B\) and \(T_j^-\) of size \(B\). Each token in \(T_j^+\) receives \(K-1-p\) private leaves, adjacent solely to that token. Tokens in \(T_j^-\) receive no leaves.
+
+\paragraph{Item trees.}
+For each item \(i\), introduce a selector \(x_i\) and groups \(U_{ij}\), \(j\in[p]\), each of \(w_i\) tokens. Each token \(t\in U_{ij}\) has neighbors \(x_i\) and \(b_j\), and \(K-3\) fresh private vertices, each adjacent to precisely \(t\) and \(q_j\). There are no other item edges. In particular the selector has no neighbor in \(S\) and the tokens have no edges among themselves.
+
+\paragraph{Dummies and control leaves.}
+For every \(j\), add a singleton \(d_j\) adjacent only to \(b_j\), and \(a\) private leaves adjacent only to \(q_j\).
+
+All vertices and edges are distinct as specified, with no additional edges. Deleting \(S\) leaves stars at base tokens, isolated vertices, and rooted trees of height two at item selectors (the item tokens are children, their private vertices are grandchildren). The graph is connected since each base or item token attaches to the clique \(S\), and every other vertex is joined to a token or directly to \(S\). The supplied deletion set has order \(2p+1\). The number of vertices and edges is polynomial in \(W,p,m\): there are \(a+pW\) tokens, each with at most \(K-1\) private vertices, \(m\) selectors, \(pa\) control leaves and \(O(p)\) additional vertices. The requested number of colors is \(K\).
+
+\section{Selective witnesses and saturation}
+Fix any proper coloring using \(K\) colors. The clique \(S\) uses \(r\) distinct colors; refer to them as \emph{named}, and to the other \(a\) colors as \emph{anonymous}. A color is \emph{relevant} if it is not one of the \(p\) colors on the control vertices. There are
+\[
+K-p=a+p+1
+\]
+relevant colors, including the anonymous colors, the bin colors and the color of \(h\). This distinction allows us to count witnesses without needing to restrict the number of witnesses of control colors.
+
+\begin{lemma}
+At most \(a\) vertices outside \(S\) can be \(b\)-vertices of relevant colors.
+\end{lemma}
+\begin{proof}
+A \(b\)-vertex must have degree at least \(K-1\). Outside \(S\) the only candidates of sufficient degree are the base tokens in \(\bigcup_jT_j^+\) and item tokens. Each of these has degree exactly \(K-1\). The degrees of the remaining types are strictly less: a token in \(T_j^-\) has degree \(p\), selector \(x_i\) has degree \(pw_i\le pW<a\), every private item vertex has degree two, and dummies and other private leaves have degree one. There are \(p(W+1-B)=a-W\) possible base witnesses.
+
+Suppose \(t\in U_{ij}\) is a \(b\)-vertex of a relevant color. Then \(t\) must see the color of \(q_j\), which is different from its own color. Its neighbor \(b_j\) has a different color from \(q_j\) since both are in \(S\). Each of its private vertices is adjacent to \(q_j\), hence cannot have the color of \(q_j\). Its sole remaining neighbor is \(x_i\). Consequently \(x_i\) must have the color of \(q_j\).
+
+Since the \(q_j\) have distinct colors, only one group in item \(i\) can contain witnesses of relevant colors, for a maximum of \(w_i\) such witnesses. The total bound is \((a-W)+\sum_iw_i=a\).
+\end{proof}
+
+\begin{lemma}
+In a \(b\)-coloring with \(K\) colors, all bin vertices and \(h\) are \(b\)-vertices. Exactly \(a\) vertices outside \(S\) witness relevant colors, their colors are the distinct anonymous colors, and for each item \(i\) these include exactly the \(w_i\) tokens of some group \(U_{i,j(i)}\).
+\end{lemma}
+\begin{proof}
+All \(a+p+1\) relevant colors must be witnessed. By the preceding lemma, at most \(a\) relevant witnesses occur outside \(S\). Within \(S\) only \(p+1\) vertices have relevant colors, namely \(h\) and the bin vertices. Thus all these bounds are attained. The \(a\) anonymous colors must be witnessed outside \(S\); they exhaust the supply of relevant outside witnesses. Attainment of the item upper bounds gives the specified groups, according to the selector color.
+\end{proof}
+
+\section{Exact bin capacity}
+Suppose a \(b\)-coloring with \(K\) colors exists. The vertex \(h\) has exactly \(a\) outside neighbors, namely all base tokens. Since \(h\) is a \(b\)-vertex and no anonymous color occurs in \(S\), the base tokens receive each anonymous color exactly once. Let \(A_j\) denote the colors on \(T_j\). The \(A_j\) form a partition of all anonymous colors into sets of size \(W+1\).
+
+Likewise \(b_j\) has exactly
+\[
+(a-W-1)+W+1=a
+\]
+neighbors outside \(S\): base tokens outside \(T_j\), all item tokens in \(\bigcup_iU_{ij}\), and \(d_j\). There are no private vertices attached to a bin vertex. Since \(b_j\) too is a \(b\)-vertex, these neighbors must receive each anonymous color exactly once. In particular the colors on the \(W\) item tokens of group \(j\) and on \(d_j\) form a bijection onto \(A_j\), since all other anonymous colors already appear at its base neighbors.
+
+The \(B\) colors on \(T_j^-\) cannot have base witnesses: those tokens have low degree, and all base tokens have distinct colors. The only possible witnesses for these anonymous colors are item tokens in groups \(U_{ij}\). By the saturation lemma, relevant witnesses occur precisely in the groups chosen by selector colors. Therefore
+\[
+\sum_{i:j(i)=j}w_i\ge B.
+\]
+Summing over \(j\) shows equality in every bin, since \(W=pB\). The choices \(i\mapsto j(i)\) thus give an exact packing.
+
+\section{Constructive converse}
+Suppose an exact packing \(i\mapsto j(i)\) is given. Give \(S\) distinct named colors and partition the anonymous colors into sets \(A_j\) of size \(W+1\), each assigned bijectively to \(T_j\).
+
+For each \(j\), assign the \(B\) vertices in \(\bigcup_{i:j(i)=j}U_{ij}\) bijectively to the colors on \(T_j^-\). Assign the remaining vertices of \(\bigcup_iU_{ij}\), together with \(d_j\), bijectively to the remaining \(W+1-B\) colors of \(A_j\). These assignments are possible by exact packing. Give \(x_i\) the color of \(q_{j(i)}\). Since all tokens are anonymous, the edges to selectors and \(S\) are properly colored.
+
+For each base token in \(T^+\), color its private leaves by exactly the colors other than its own color that are not among the \(p\) colors on its neighbors in \(S\). Its leaf count \(K-1-p\) is exactly the number of such colors, and makes it a \(b\)-vertex.
+
+An active item token \(t\in U_{i,j(i)}\) sees the distinct named colors of \(b_{j(i)}\) and \(q_{j(i)}\). Color its \(K-3\) private vertices by all colors other than its own and those two named colors, distinctly. This is proper, including the edges to \(q_{j(i)}\), and makes \(t\) a \(b\)-vertex. For any inactive token \(t\in U_{ij}\), its private vertices may receive any color other than the colors of \(t\) and \(q_j\), because they have no other neighbors. These choices need not make the inactive token a witness. The base and active item witnesses already witness every anonymous color.
+
+The palette bijections ensure that \(h\) and every \(b_j\) see all the anonymous colors, while the clique \(S\) makes them see all other named colors. Color each set of private control leaves by all the anonymous colors, distinctly. Thus every \(q_j\) also sees the other colors. The resulting coloring is proper and witnesses every color, proving the reduction for exact \(b\)-Coloring.
+
+Finally, no coloring with \(K'>K\) colors can be a \(b\)-coloring on the constructed graph. Every vertex outside \(S\) has degree at most \(K-1<K'-1\), so only the \(r\) vertices of \(S\) could be witnesses, fewer than \(K'\). Thus \(\chi_b(G)\ge K\) is equivalent to a \(b\)-coloring with exactly \(K\) colors in these instances. This proves the theorem for both decision problems. \qed
+
+\begin{thebibliography}{9}
+\bibitem{balaban} J. Balab\'an. Finding \(b\)-Colorings Using Feedback Edges. \emph{MFCS 2026}, LIPIcs 386, Art. 36. \href{https://doi.org/10.4230/LIPIcs.MFCS.2026.36}{doi:10.4230/LIPIcs.MFCS.2026.36}; \url{https://arxiv.org/abs/2512.14390}.
+\bibitem{irving} R. W. Irving and D. F. Manlove. The \(b\)-chromatic number of a graph. \emph{Discrete Applied Mathematics} 91 (1999), 127--141.
+\bibitem{jaffke} L. Jaffke, P. T. Lima, and R. Sharma. Structural parameterizations of \(b\)-coloring. \emph{ISAAC 2023}, LIPIcs 283, Art. 40. \href{https://doi.org/10.4230/LIPIcs.ISAAC.2023.40}{doi:10.4230/LIPIcs.ISAAC.2023.40}.
+\bibitem{bin} K. Jansen, S. Kratsch, D. Marx, and I. Schlotter. Bin packing with fixed number of bins revisited. \emph{Journal of Computer and System Sciences} 79 (2013), 39--49. \href{https://doi.org/10.1016/j.jcss.2012.04.004}{doi:10.1016/j.jcss.2012.04.004}.
+\bibitem{companion} B. Stone. The Hardness of \(b\)-Coloring Parameterized by Distance to Cluster Graphs. December 30, 2026. \href{https://github.com/blakestone-x/math/tree/1772962135c0f208b5830d594a4ac2815ab1c1b8/Graph-Algorithms/Balaban-BColoring-ClusterVertexDeletion-W1Hard-20261230}{Immutable repository version}.
+\end{thebibliography}
+\end{document}

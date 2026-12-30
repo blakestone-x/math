@@ -1,0 +1,7 @@
+# Verification and scope
+
+The theorem and effective positive-exponent certificate were independently reconstructed mathematically in two internal cold reviews. Checks included the exact source hypotheses and canonical zero-padded terminal expansion; fixed-block-count partition and torus coding; regular closedness and the forbidden-subword boundary cover; algebraic norm bounds with rational shifts; uniform prime exponential-sum and box discrepancy constants; exceptional boundary sets; the Bombieri–Vinogradov and short-interval deductions; and the finite approximation and neighbor separation certificate.
+
+The current primary version Chang–Verwee v2, §9.2 Problem 1, Propositions 5.8–5.9 and 6.6–6.8, and Lemma 6.9 were checked directly. Prior-art checks covered the public problem registry, the existing research repository, the recent literature and targeted historical work. Ringer's actual v2 text explicitly confines the relevant Pisot rates to fixed cylinders (p. 21, and the dependence on fixed outputs on p. 109); Corollary C.54 uses Dirichlet GRH for fixed-cylinder power estimates. The present proof concerns growing widths under the original Chang–Verwee hypotheses, unconditionally. All priority conclusions remain provisional.
+
+This is a mathematical proof, not a finite computational verification or a Lean formalization. The reviews are internal independent reconstructions, not external peer review. The LaTeX/PDF were built in two passes, with no warnings in the final pass and all pages inspected.
