@@ -1,0 +1,5 @@
+# Sharp relaxed triangle constants for endpoint-minimal transport trace kernels
+
+For θ>1/2, we prove a lower bound from three compatible rank-one boundary states. When the quadratic comparison ratio has both endpoint limits equal to its infimum, the source's comparison upper bound is sharp: K=2^(2θ−1)(b/a)^θ, on real trace-one qubits, trace-one matrices and the full cone in every dimension at least two. More generally compatible product sequences suffice.
+
+This is a restricted contribution to Section 8 of Dinh–Huang–Ibrahim–Vuong, [arXiv:2612.10856v2](https://arxiv.org/abs/2612.10856). The source's comparison and rank-one degeneration and its θ≤1/2 theorem are explicitly credited. No exact constant for arbitrary H is asserted. The harmonic and paired-harmonic scalar metric families are applications.

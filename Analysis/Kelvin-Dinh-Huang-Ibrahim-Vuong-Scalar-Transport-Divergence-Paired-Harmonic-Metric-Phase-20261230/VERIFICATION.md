@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytical reviews passed: the first independently checked the symmetric harmonic representation, ordered and unordered triangle inequalities, infinitesimal obstruction, all parameter boundaries, anchored Gram criterion, and Fourier sign; the second independently checked the same exact classification and rational witness. The source was refreshed to version 2, dated December 10, 2026, where Section 8 retains the question. The ordinary harmonic result and Fuglede's general Hilbertian representation are credited as prior.
+
+The explicit rational obstruction uses the measure (2/5)δ₀+(3/5)δ₁₇/₂₀: Φ′(0)=−871/10000 but Φ(81/100)−Φ(0)=6505677/485161250>0. All proofs are analytical; no numerical or formal-proof-assistant validation is asserted. There is no unrestricted classification claim.
