@@ -8,3 +8,8 @@ This answers the two algorithmic questions in Scheffler (EJC 32(4), 2025, #P4.5)
 - [LaTeX source](manuscript.tex)
 - [Verification](VERIFICATION.md)
 - [Exact diagnostic](verify.py)
+
+
+## Graph search-tree recognition companion
+
+[All six BFS/DFS variants in XP by the number of leaves](TREE-RECOGNITION.md), answering the corresponding parameter question of Krowiorz–Scheffler. [Reproducible diagnostic](verify-trees.py) checks 40,533 rooted small cases.

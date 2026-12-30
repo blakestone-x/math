@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=0.96in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exceptional shifts of binomial rays:\\
+a fixed arithmetic digit criterion, power sparsity, and nonperiodicity}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li, Yuan and Zhang ask for an arithmetic characterization of shifted binomial rays that eventually vanish modulo a prime when the primitive-root hypothesis fails. We give an exact digit-matrix condition of fixed size for each choice of slopes and prime, valid for arbitrary integral shifts, even with noncoprime slopes. We prove that the exceptional lower shifts in any interval of length $X$ are $O(X^{1-\epsilon})$, uniformly in the upper shift. For coprime slopes the exceptional classes have a computable logarithmic growth exponent. In the coefficient-divisible cases their set is either the single normalized exceptional value already known, or is infinite. We determine the complete exceptional set for $(a,b,p)=(7,3,2)$ explicitly; its infinite, zero-density nature proves that a finite list of congruence classes cannot describe all cases.
+\end{abstract}
+
+\section{Statements and arithmetic reduction}
+Fix integers $a>b>0$ and a prime $p\nmid a$. Put $A=a-b$. For integral $c,d$, call $n\ge0$ proper if $0\le bn+d\le an+c$, and call $(c,d)$ exceptional if
+\[
+ \binom{an+c}{bn+d}\equiv0\pmod p
+\]
+for all sufficiently large $n$. All sufficiently large indices are proper.
+
+Li, Yuan and Zhang \cite[Problem 6.8]{lyz} ask for an arithmetic description of exceptional shifts when $a,p$ are distinct primes and $p$ is not a primitive root modulo $a$, and also raise the composite-slope question. Their Proposition 6.7 gives a finite offset-pair reachability test whose state box depends on the shifts. Here we provide a fixed digit-matrix condition and structural consequences. The earlier unit-coefficient theorem \cite{stone} eliminates all exceptional shifts when $\gcd(a,b)=1$ and $p\nmid ab(a-b)$, using a signed-digit reduction; we recall and extend that reduction to noncoprime slopes. No first decision procedure or first signed-digit reduction is claimed. The relevant earlier binomial distribution results include Guo--Krattenthaler \cite{gk}, He--Yuan \cite{he} and Moshe \cite{moshe}.
+
+Write $\delta=ad-bc$. By Lucas' theorem \cite{lucas}, a proper binomial is nonzero modulo $p$ precisely when $U=bn+d$ and $V=An+c-d$ are nonnegative and add without carries in base $p$. In particular they satisfy
+\begin{equation}
+ AU-bV=\delta,\qquad V\equiv c-d\pmod A. \tag{1}
+\end{equation}
+Conversely, any nonnegative integers $U,V$ satisfying (1) and having carry-free addition give an integral index $n=(V-c+d)/A$ with $U=bn+d$ and $U+V=an+c$. Though this index may be negative, it can be made arbitrarily large while preserving (1) and carry-free addition. Choose a sufficiently large $K$ with $p^K\equiv1\pmod a$, and write $n_0=(p^K-1)/a>0$. Then $bn_0$ and $An_0$ add without carries, since their sum is $p^K-1$. Append the digit pair $p^h(bn_0,An_0)$ above the existing digit expansions for arbitrarily large $h$. The identity and congruence in (1) are preserved and $n$ increases by $p^h n_0$. Thus a shift is nonexceptional if and only if (1) has a carry-free nonnegative solution. This also proves that nonzero values, when present, recur arbitrarily far out.
+
+When $\gcd(a,b)=1$, the congruence in (1) follows from the identity, because $\gcd(A,b)=1$. In this case exceptional status is determined by the single integer $\delta$: it is exceptional precisely when $\delta$ is not a finite signed-digit sum using the digit alphabet
+\[
+ \mathcal D=\{Au-bv:u,v\in\mathbb Z_{\ge0},\ u+v\le p-1\}
+\]
+in base $p$. This is the signed-digit reduction of \cite{stone}. Moreover, in the coprime case every nonexceptional shift attains every residue modulo $p$ at arbitrarily large proper indices: the unshifted ray has the full nonzero residue group by \cite[Corollary 1.2]{lyz} (coprimality excludes $(4m,2m)$), and the source Proposition 5.1 propagates nonzero shifted values and gives infinitely many zeros. This last implication is due to the source. Normalizing $0\le c<a$ gives a bijection between integral $\delta$ and shifts modulo the simultaneous translation $(c,d)\mapsto(c+at,d+bt)$, since $-bc\equiv\delta\pmod a$ determines $c$ uniquely and $d=(\delta+bc)/a$.
+
+\section{A fixed arithmetic digit test}
+
+\begin{theorem}\label{digit}
+For each $a,b,p$ as above there are fixed finite $0$--$1$ matrices $B_0,\ldots,B_{p-1}$, a start vector $s$, and fixed terminal vectors $f_h$ for $h\in\mathbb Z/A\mathbb Z$, with the following property. Suppose $\delta\ge0$ has base-$p$ digits $e_0,\ldots,e_{L-1}$ starting at the least significant end. Then $(c,d)$ is exceptional if and only if
+\begin{equation}
+ s^T B_{e_0}B_{e_1}\cdots B_{e_{L-1}} f_{c-d}=0, \tag{2}
+\end{equation}
+where the subscript of $f$ is reduced modulo $A$. For $\delta<0$ apply the analogous test with the lower and complementary arguments exchanged, replacing $(b,d)$ by $(A,c-d)$ and $\delta$ by $-\delta$. In the coprime case the matrices and terminal vectors can use only scalar carry states.
+\end{theorem}
+\begin{proof}
+Put $M=\max(A,b)$. Use states $(t,w,z)$ with $|t|\le M+1$ integral and $w,z\in\mathbb Z/A\mathbb Z$. The start state is $(0,0,1\bmod A)$. For an input digit $e$ declare an edge to $(t',w',z')$ whenever some $u,v\ge0$, $u+v\le p-1$, satisfy
+\[
+ t'\ =\frac{t+Au-bv-e}{p}\in\mathbb Z,\qquad
+ w'=w+zv\pmod A,\qquad z'=pz\pmod A.
+\]
+The carry always stays in the state bound, since $|Au-bv|\le(p-1)M$ and $0\le e<p$. Use the corresponding adjacency matrix $B_e$. After processing $j$ input digits, the state records exactly
+\[
+ t=p^{-j}\sum_{i<j}(Au_i-bv_i-e_i)p^i,\qquad
+ w=\sum_{i<j}v_i p^i\pmod A,\qquad z=p^j\bmod A.
+\]
+This follows by induction, and any path of states yields the corresponding digit pairs.
+
+For each residue $h$ let $f_h$ indicate the set of states from which a possibly empty path of zero-input edges reaches $(0,h,z)$ for some $z$. This is a fixed finite precomputation: a shortest path uses no repeated states, so lengths at most the number of states minus one suffice. The zero-input continuation corresponds to adding leading zeros to the expansion of $\delta$. By the carry and congruence identities, a positive product in (2) is exactly the existence of a finite carry-free solution of (1). This proves (2) and invariance under zero padding. In the coprime case the congruence is automatic, so omit $w,z$ and take the terminal set to be the zero-input predecessors of carry zero. Symmetry of the binomial exchanges the lower and complementary arguments when $\delta<0$.
+\end{proof}
+
+The matrices are independent of the magnitudes of the shifts. With precomputed Boolean transitions the test takes $O(\log(2+|\delta|))$ state-update steps on base-$p$ digits for fixed slopes and prime. It is a digit-congruence condition, not a finite union of fixed-modulus congruence classes; such a stronger form is impossible in general, as Section 5 shows.
+
+\section{Power sparsity of exceptional lower shifts}
+\begin{theorem}\label{sparse}
+There exists $\epsilon>0$, depending only on $a,b,p$, such that uniformly for every integer $c$ and every interval $I$ of length $X\ge2$,
+\[
+ \#\{d\in I\cap\mathbb Z:(c,d)\text{ is exceptional}\}
+ \ll_{a,b,p} X^{1-\epsilon}. \tag{3}
+\]
+This includes all $a,b$ with $p\nmid a$, without a coprimality assumption.
+\end{theorem}
+\begin{proof}
+We first count only exceptional $d$ with $\delta\ge0$. The other sign will follow by binomial symmetry. Since $p\nmid a$, at least one of $b,A$ is a unit modulo $p$.
+
+\medskip\noindent\textbf{Case $p\nmid b$.}
+For each $j\ge0$ let $n_j$ be the residue modulo $p^j$ satisfying $bn_j+d\equiv0\pmod {p^j}$. Write $r_j$ for the representative in $[0,Ap^j)$ congruent to $c-d+An_j$ modulo $Ap^j$. The residues are compatible, so
+\[
+ r_j=r_0+A\sum_{i<j}\varepsilon_i p^i,\qquad
+ r_0\in[0,A),\quad 0\le\varepsilon_i<p.
+\]
+If $r_j<p^j$, set $V=r_j$ and $n=(V-c+d)/A$. Then $n\equiv n_j\pmod{p^j}$ and
+\[
+ U=bn+d=(\delta+bV)/A
+\]
+is a nonnegative multiple of $p^j$, since $\delta\ge0$. Thus $V<p^j$ and $U$ have disjoint digit supports, and (1) holds. This certifies a nonexceptional shift.
+
+Choose $s\ge1$ with $p^s>A$. Whenever $s$ consecutive lift digits ending at position $j-1$ vanish, one has $r_j=r_{j-s}<Ap^{j-s}<p^j$. We will test disjoint blocks of such digits.
+
+For each $J$, take $d$ uniform modulo $Ap^J$. Conditional on $d\bmod A$, write $d=d_0+Ah$ with $h$ uniform modulo $p^J$. The congruence defining $r_J$ becomes
+\[
+ r_J\equiv c-d_0+A(n_J-h)\pmod{Ap^J},\qquad
+ n_J-h\equiv-b^{-1}d_0-a b^{-1}h\pmod{p^J}.
+\]
+The second expression is uniform modulo $p^J$ because $p\nmid ab$. Thus the $J$ lift digits are independent uniform base-$p$ digits, conditional on $d\bmod A$. The probability that none of $\lfloor J/s\rfloor$ disjoint blocks is entirely zero equals $(1-p^{-s})^{\lfloor J/s\rfloor}$. These certificate conditions depend only on $d\bmod Ap^J$.
+
+Choose $J$ minimal so that $Ap^J$ is at least the number of integers in $I$ (if necessary enlarge the interval by one point). This modulus is $O_{a,b,p}(X)$ and $I$ injects into its residues. The number failing the certificate is consequently
+\[
+ \ll X^{1-\epsilon_1},\qquad
+ \epsilon_1=\frac{-\log(1-p^{-s})}{s\log p}>0.
+\]
+This bounds the exceptional shifts in the nonnegative-sign part of $I$.
+
+\medskip\noindent\textbf{Case $p\nmid A$.}
+This handles the remaining possibility $p\mid b$. If $A=1$, every $\delta\ge0$ has the trivial carry-free representation $U=\delta,V=0$. Otherwise choose $m\ge1$ with $p^m>A$, let $e$ be the multiplicative order of $p$ modulo $A$, and put $B=e\lceil m/e\rceil\ge m$. Let $v_0\in[0,A)$ be the representative of $c-d$ modulo $A$.
+
+For any nonnegative multiple $j$ of $B$, take $V=p^j v_0$. Then $V\equiv c-d\pmod A$, and $U=(\delta+bV)/A$ is a nonnegative integer. The digits of $V$ are supported in the positions $j,\ldots,j+m-1$. It suffices for nonexceptionality that all those digits of $U$ vanish.
+
+Use finite congruences modulo powers of $p$ to write
+\[
+ U=\delta/A+p^j b v_0/A,
+\]
+where division by $A$ is legitimate modulo every $p^J$. Adding the second term shifts the $m$-digit block at $j$ modulo $p^m$ by the fixed residue $b v_0/A$, without affecting lower digits. Hence exactly one value of the corresponding block of $\delta/A$ forces the desired all-zero block.
+
+For $d$ uniform modulo $Ap^J$, conditional on $d=d_0+Ah$, the value of $v_0$ is fixed. Meanwhile
+\[
+ \delta/A\equiv (ad_0-bc)/A+a h\pmod{p^J}
+\]
+is uniform, since $p\nmid a$. The all-zero conditions in disjoint length-$m$ blocks beginning at multiples of $B$ are therefore independent and each has probability $p^{-m}$. There are at least $\lfloor J/B\rfloor$ such blocks within the $J$ digits. Failure probability is at most $(1-p^{-m})^{\lfloor J/B\rfloor}$. Using the same residue-count argument as in the first case gives a bound $\ll X^{1-\epsilon_2}$ with
+\[
+ \epsilon_2=\frac{-\log(1-p^{-m})}{B\log p}>0.
+\]
+
+Finally, for $\delta<0$ exchange $(b,d)$ with $(A,c-d)$. The new signed integer is $-\delta>0$, and the new lower shifts range over an interval of exactly the same length. One of the two cases again applies. All constants are independent of $c$ and of the position of the interval. Taking the smaller of the applicable positive savings proves (3).
+\end{proof}
+
+In particular, the exceptional normalized classes $\delta$ in the coprime case have power-saving density zero in the integers: normalize $0\le c<a$ and count $|d|\ll X$ for $|\delta|\le X$ using (3).
+
+\section{The finite-versus-infinite dichotomy}
+Suppose now $\gcd(a,b)=1$. Write $E$ for the missing signed-digit integers $\delta$. The unit-coefficient theorem \cite{stone} says $E=\varnothing$ when $p\nmid bA$. The nonunit cases have a different structure.
+
+\begin{theorem}\label{dichotomy}
+If $p\mid A$, then $b\in E$ and
+\[
+ y\in E\quad\Longrightarrow\quad b+p^j(y-b)\in E\quad(j\ge0).
+\]
+In this case $E=\{b\}$ if and only if $E\cap[-A,b]=\{b\}$; otherwise $E$ is infinite. If $p\mid b$, replace $b$ by $-A$ in the affine progression formula and in the singleton condition. In particular no nonunit case has a finite exceptional set with more than one element.
+\end{theorem}
+\begin{proof}
+We treat $p\mid A$, so $b$ is a unit modulo $p$. For $x=b$ the inverse digit condition forces $v=p-1$, $u=0$, and the only successor $(x-Au+bv)/p$ equals $b$ itself. No finite representation can reach zero, proving $b\in E$, also the normalized exceptional branch of \cite[Proposition 5.3]{lyz}. More generally for $y\in E$ put $x=py-b(p-1)$. The same forced digit gives unique successor $y$, so $x\in E$. Iterating gives $b+p^j(y-b)$; these are all distinct for $y\ne b$.
+
+For the converse, reverse digit steps preserve the core $[-A,b]$, since $Au-bv\in[-b(p-1),A(p-1)]$. Outside the core, every inverse successor lying outside it has strictly smaller integer distance to the core: for $x>b$ all successors are greater than $-A$ and at most $b+(x-b)/p$, and the other side follows symmetrically. Assume the sole hole in the core is $b$. Induct on this distance. For $x$ outside the core, $v$ is uniquely determined modulo $p$. If $v=p-1$, there is only one successor, and it is not $b$ since $x\ne b$. If $v\le p-2$, both choices $u=0,1$ are legal and yield distinct successors, so at least one is not $b$. The induction represents that successor and hence represents $x$. This proves there are no other holes. For $p\mid b$ interchange $b,A$ and negate the signed integer.
+\end{proof}
+
+The core holes are exactly the states of $[-A,b]$ with no path to zero under inverse signed-digit transitions. Thus the singleton-versus-infinite criterion requires only a finite graph fixed by the slopes and prime. In the infinite case Theorem \ref{sparse} rules out eventual periodicity, since an eventually periodic set of zero density must be finite on each half-line.
+
+\section{A complete nonperiodic example}
+\begin{theorem}
+For $(a,b,p)=(7,3,2)$ the full exceptional set is
+\begin{equation}
+ E=\{2,3\}\ \cup\ \{3-2^j:j\ge1\}\ \cup\ \{3+3\cdot2^j:j\ge0\}. \tag{4}
+\end{equation}
+Equivalently, $\binom{7n+c}{3n+d}$ eventually vanishes modulo $2$ if and only if $7d-3c$ belongs to (4). In particular $|E\cap[-X,X]|=\Theta(\log X)$.
+\end{theorem}
+\begin{proof}
+Here the signed-digit alphabet is $\{0,4,-3\}$. An odd integer $x$ is missing precisely when $(x+3)/2$ is missing. An even nonzero integer $x$ is missing precisely when both $x/2$ and $(x-4)/2$ are missing. These equivalences follow by removing the first digit. Zero is represented.
+
+Inverse successors stay in the core $[-4,4]$. Its represented integers are $\{-4,-3,-2,0,4\}$: the values $4,-3$ are single digits, $-2=4-3\cdot2$, and $-4=2(-2)$. The four other integers $\{-1,1,2,3\}$ have their inverse successors entirely within this four-element set:
+\[
+ -1\mapsto1,\quad 1\mapsto2,\quad 2\mapsto1,-1,\quad 3\mapsto3.
+\]
+They cannot reach zero.
+
+The set in (4) agrees with this core classification. Its odd elements are exactly $2y-3$ for its own elements $y$: the two singletons give $1,3$ and the affine map advances each of the two geometric progressions. The only pairs of elements with difference $2$ are $(-1,1)$ and $(1,3)$: the negative progression has consecutive gaps doubling after the first gap of $2$, and the positive progression has gaps at least $3$, with the remaining central values checked directly. Hence its even elements are exactly $2y$ for which both $y,y-2$ occur, namely $2,6$. This proves that (4) satisfies the two inverse-recursion clauses everywhere. Outside $[-4,4]$ all inverse successors strictly decrease absolute value, so induction proves (4).
+\end{proof}
+
+Li--Yuan--Zhang \cite[Proposition 6.5]{lyz} already exhibited three vanishing pairs $(c,d)=(2,1)$, $(4,2)$ and $(5,2)$, which correspond to $\delta=1,2,-1$. Formula (4) includes and completes those examples. An infinite, zero-density set is not a finite union of congruence classes, or even eventually periodic. This shows why a fixed-size digit test as in Theorem \ref{digit}, rather than a finite fixed-modulus list, is needed in general. The same obstruction can occur at a single fixed upper shift; for example $c=2$ contains infinitely many members of the negative progression in the residue $\delta\equiv-6\pmod7$.
+
+\section{The exact logarithmic counting exponent}
+For completeness the digit condition yields a computable growth exponent for every coprime case. It does not require optimizing the savings in Theorem \ref{sparse}.
+
+\begin{theorem}
+Suppose $\gcd(a,b)=1$ and $E\cap\mathbb Z_{\ge0}\ne\varnothing$. There exists a computable algebraic number $\rho$ with $1\le\rho<p$ such that
+\[
+ \lim_{X\to\infty}
+ \frac{\log\#(E\cap[0,X])}{\log X}=\log_p\rho.
+\]
+The corresponding result holds for the negative half-line by symmetry. If the one-sided set is finite nonempty, its exponent is zero.
+\end{theorem}
+\begin{proof}
+Use only the scalar carry states of Theorem \ref{digit} and determinize the digit transitions by the standard subset construction \cite{as}, taking subsets of these states: each digit maps a subset to the union of all its possible successors. A terminal subset is bad if it does not intersect the zero-tail acceptance set. Let $T$ denote the finite nonnegative integral matrix counting digits taking one subset state to another.
+
+Every word of length $L$ represents a unique integer in $[0,p^L)$; allowing high zero padding is valid by Theorem \ref{digit}. Thus the number $N_L$ of missing integers in this interval equals $s_0^T T^L b_0$, where $s_0$ indicates the initial subset and $b_0$ indicates bad subsets. Restrict to states on some path from the start to a bad subset. Let $\rho$ be the largest spectral radius of a strongly connected component of the restricted transition graph. This is computable from a finite integer matrix. The count $N_L$ is nondecreasing and positive eventually, so there is a relevant directed cycle and $\rho\ge1$.
+
+The standard finite-matrix power bound gives $N_L\ll L^C\rho^L$ for some constant $C$. In a component attaining $\rho$, choose fixed entrance and exit paths connecting that component to the start and a bad subset. Perron--Frobenius theory, applied to the cyclic classes if the component is periodic, gives $N_L\gg\rho^L$ on an arithmetic progression of lengths with bounded gaps. Monotonicity of $N_L$ extends this lower bound to all large $L$, with a fixed factor loss. Theorem \ref{sparse} applied to the finite set of normalized upper shifts forces $\rho<p$. Consequently $\log N_L/(L\log p)\to\log_p\rho$, and sandwiching $X$ between consecutive powers of $p$ gives the result.
+\end{proof}
+
+The number $\rho$ gives an exact logarithmic exponent, rather than an asymptotic leading constant. No claim of a universal constant or of absence of periodic fluctuations is made.
+
+\begin{thebibliography}{9}
+\bibitem{lyz} H. Li, P. Yuan and W. Zhang, Binomial rays modulo 3 and 5, and shifted vanishing under a primitive-root hypothesis, \href{https://arxiv.org/abs/2612.43690v1}{arXiv:2612.43690v1}, 27 December 2026.
+\bibitem{stone} B. Stone, Shifted binomial rays with invertible slope coefficients: nonvanishing without a primitive-root condition, 29 December 2026, \href{https://github.com/blakestone-x/math/tree/main/Number-Theory/Li-Yuan-Zhang-Shifted-Binomial-Rays-Unit-Coefficients-No-Vanishing-20261229}{manuscript and verification}.
+\bibitem{gk} V. J. W. Guo and C. Krattenthaler, Some divisibility properties of binomial and $q$-binomial coefficients, \emph{J. Number Theory} 135 (2014), 167--184.
+\bibitem{he} Y. He and P. Yuan, Results on some conjectures about binomial coefficients, \emph{Bull. Math. Soc. Sci. Math. Roumanie} 67 (115), no. 4 (2024), 429--448.
+\bibitem{moshe} Y. Moshe, On the distribution of $\binom{Cn}{Dn}$ modulo $p$, \emph{Acta Arith.} 127 (2007), 249--271.
+\bibitem{lucas} E. Lucas, Sur les congruences des nombres eul\'eriens et des coefficients diff\'erentiels des fonctions trigonom\'etriques suivant un module premier, \emph{Bull. Soc. Math. France} 6 (1878), 49--54.
+\bibitem{as} J.-P. Allouche and J. Shallit, \emph{Automatic Sequences: Theory, Applications, Generalizations}, Cambridge University Press, 2003.
+\end{thebibliography}
+\end{document}

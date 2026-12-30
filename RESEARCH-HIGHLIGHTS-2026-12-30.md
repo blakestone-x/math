@@ -63,5 +63,7 @@
 | Probability | [Running-maximum relocation clusters](Probability/Fang-MaximumRelocation-ExactGapClusterLaw-ExtremalIndex-IndependentMaxFluctuations-20261230/README.md): full geometric marked cluster process, exact stationary gap tail and extremal index, independent of normalized maximum. |
 | Group theory | [Walnut products and parity](Algebra/PrakashShah-WalnutProducts-ExactParityCriterion-RInfinity-20261230/README.md): exact odd/even obstruction, resolving all named square examples from Prakash–Shah. |
 | Formal graph theory | [Complete radius-two b-coloring reduction](Graph-Algorithms/Balaban-BColoring-FeedbackVertexNumber-W1Hard-RadiusTwoForestDeletion-20261230/Lean/ExactFiniteReduction/README.md): actual graph decision equivalence for exact and at-least colors, connectedness and radius-two forest modulator in Lean. |
+| Number theory | [Exceptional shifts of binomial rays](Number-Theory/LiYuanZhang-ShiftedBinomialRays-FixedDigitMatrix-SparseExceptionalShifts-20261230/README.md): fixed-state digit criterion for arbitrary slopes, uniform power-sparse exceptions, singleton-or-infinite dichotomy and exact nonperiodic example. |
+| Graph algorithms | [Six BFS/DFS tree recognition variants](Graph-Algorithms/Scheffler-PartialSearchOrder-BFSDFS-XPBoundedPosetWidth-20261230/TREE-RECOGNITION.md): XP in leaf count, including guarded BFS last-in tree recognition. |
 
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
