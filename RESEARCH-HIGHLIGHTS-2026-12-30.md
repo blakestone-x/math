@@ -139,4 +139,6 @@
 
 | Analytic number theory | [Squarefree Legendre sums: a Fourier-flip obstruction](Number-Theory/Nosal-SquarefreeLegendreSums-Conjecture1-Disproof-NonvanishingLongMean-20261230/README.md): unconditional nonzero smooth long-range mean, a proportional-window square-root first-moment lower bound, and disproof of Nosal Conjecture 1 at q=1/2. |
 
+| Formal algorithms | [ATSP simultaneous swap gain](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/Lean/ATSPSwap/README.md): 16 further Lean declarations for actual cyclic relabeling, independent selection and one-fifth positive gain; 125 total structural declarations. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
