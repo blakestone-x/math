@@ -184,4 +184,6 @@
 
 | Probability | [Conditional functional CLT for local multinomial statistics](Probability/Elezovic-MultinomialLocalStatistics-AllOccupancyRegimes-ConditionalFunctionalCLT-20261230/README.md): all fixed window radii, comparable nonuniform cell probabilities and sparse interaction orders, arbitrary occupancy rates; exact Gaussian projection and rare adjacency point process. |
 
+| Algebra | [Weber self-Bézoutiant image](Algebra/Weber-SelfBezoutiant-ExactRealImage-NinePolynomialSignTests-20261230/README.md): exact quantifier-free real image criterion by nine polynomial sign tests independent of degree, complete real fibers and exact inertia; minimizing the test count remains open. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
