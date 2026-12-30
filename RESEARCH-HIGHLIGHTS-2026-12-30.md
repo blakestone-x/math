@@ -229,4 +229,6 @@
 
 | Probability | [Pareto sticks: sharp probability of no triangle](Probability/BarczyLovas-ParetoNoTriangle-SharpAsymptoticConstant-ConditionalGapProcess-20261230/README.md): exact ratio asymptotic with a positive convergent constant and stationary alternating conditional gap fluctuations for every Pareto exponent. |
 
+| Metric geometry | [All one-way polyhedral geodesic-equality metrics](Geometry/AlvarezPaiva-PolyhedralGeodesicEquality-PolynomialRidgeClassification-Dodecahedron-20261230/README.md): exact canonical polynomial-ridge classification without continuity, with an explicit nonlinear metric sharing every triangle equality of the regular dodecahedral norm. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
