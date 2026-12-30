@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\XNLP}{\mathsf{XNLP}}
+\newcommand{\XP}{\mathsf{XP}}
+\title{Two-sided matching-planarity belongs to XNLP:\\ an XP answer to Odak--Rollin--Scheele's Question 1}
+\author{Blake Stone Research Project}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A two-layer drawing of a bipartite graph is \emph{$k$-matching-planar} if the edges crossing any one edge have matching number at most $k$. Odak, Rollin and Scheele ask whether recognition when both layer orders are free is in XP parameterized by $k$, and whether it is XNLP-hard. We give an XNLP membership algorithm, in particular answering the XP part affirmatively. Their twin-reduction and locality lemmas are combined with a canonical one-pass reduction and a small sliding window. A bounded-degree half-square graph encodes the past by its components outside the window; a single order marker suffices for all forgotten vertices on the opposite layer. We do not establish XNLP-hardness or fixed-parameter tractability.
+\end{abstract}
+
+\section{Problem and result}
+Let $G=(X,Y,E)$ be a finite simple bipartite graph. A two-layer drawing is specified by total orders of $X$ and $Y$, drawn on parallel lines. Edges $xy$ and $x'y'$ cross precisely when their endpoints are distinct and the two comparisons are opposite. For every fixed edge, the subgraph of its crossing edges must have matching number at most $k$. Both orders are unknown in the two-sided recognition problem.
+
+Odak--Rollin--Scheele~\cite{ORS} establish one-sided FPT and ask in Question 1 of Section 7 whether the two-sided problem is in XP, and whether it is XNLP-hard. Their Lemmas 8 and 9 and Corollary 10 are the structural starting point; ordinary 2-layer $k$-planarity already has an XP algorithm and is XNLP-complete~\cite{KOW}, but bounds all crossing edges rather than the maximum crossing matching.
+
+\begin{theorem}
+TwoSided-$k$-MatchingPlanarity belongs to $\XNLP$ parameterized by $k$. In particular, it is in $\XP$ with deterministic running time $f(k)n^{O(\ell)}$, where
+\[
+ \ell=1+2k+(4k+2)2^{2k+1}
+\]
+and $f$ is computable. A supplied bipartition is not essential: a bipartition can be found in logarithmic space, and each connected component can have its layers exchanged without changing the answer.
+\end{theorem}
+Here XNLP means nondeterministic time $f(k)n^{O(1)}$ and space $f(k)\log n$ (for standard explicit graph encodings). Trivial inputs with $k\ge n$ can be accepted first. The theorem makes no claim of deterministic FPT.
+
+\section{Canonical twin reduction}
+Delete isolates. Within each layer group equal neighborhoods into classes $C$. Distinct classes interact by complete bipartite joins or not at all. Write $N_C=|C|$ and $s_C=\sum_{D\sim C}N_D$, the original degree of each member. Call $C$ oversized when $N_C>2s_C$.
+By Lemma 8 of~\cite{ORS}, a member of a class of total size at least $2s_C+1$ can be removed, preserving recognition. Crucially we can exhaust this rule in one canonical pass.
+
+Adjacent classes cannot both be oversized, since their degrees are at least each other's sizes. Retain in each oversized class the first $2s_C$ vertices in original identifier order; retain all in other classes. Oversized classes have unchanged neighborhoods throughout these deletions, so each deletion separately satisfies Lemma 8. Every class is nonempty afterward and hence original distinct neighborhoods remain distinct: a distinguishing neighbor's entire class cannot disappear. If a nonoversized class $C$ has an oversized neighbor $D$, its new degree is at least $2s_D\ge2N_C$; otherwise its degree is unchanged. The reduced graph therefore satisfies
+\[
+ |\{x':N(x')=N(x),\ x'\text{ in the same layer}\}|\le2\deg(x)
+ \tag{1}
+\]
+for every vertex. This reduction is computable in deterministic logarithmic space by repeated scans, neighborhood comparisons, degree counts and rank counts, with no stored deletion list.
+For a disconnected graph, a valid drawing restricts to each component; conversely concatenate valid drawings in matching component order on both layers. Consequently we work on one connected reduced component containing an edge. Isolates and deleted twins can be restored using the source reduction.
+
+\section{Locality and the half-square}
+For clarity we rederive the locality bound of~\cite[Lemma 9]{ORS}. Suppose $x<x'$ in the top layer, $xy,x'y'\in E$ and $y'\le y$ in the bottom layer. For any intermediate top vertex $a$, every incident edge $az$ crosses at least one of $xy,x'y'$ unless $z=y=y'$. By K\H{o}nig's theorem each crossing set has a vertex cover of size at most $k$. Take their union, adding $y$ if $y=y'$; call it $C_*$. Then $|C_*|\le2k+1$, and at most $2k$ intermediate top vertices themselves belong to $C_*$. Every intermediate $a\notin C_*$ has its whole nonempty neighborhood within $C_*$. By (1) each such neighborhood type occurs at most $4k+2$ times, and there are at most $2^{2k+1}$ types. Thus at most $\ell-1$ vertices intervene.
+It follows that if top row indices differ by more than $\ell$, \emph{every} neighbor of the earlier row strictly precedes every neighbor of the later row. Symmetry also bounds the maximum degree $\Delta\le\ell+1$: common-neighbor rows span at most $\ell$. Reject if this degree bound fails.
+
+Define the half-square $H$ on $X$ by joining two different vertices if they have a common neighbor in $G$. It is connected, by projection of bipartite paths, and has maximum degree at most $\Delta^2$. Every successful top order has bandwidth at most $\ell$ in $H$. We enforce this necessary bandwidth condition explicitly, as well as the strict distant-row condition and crossing tests.
+
+\section{State and transition}
+Put $w=2\ell+1$. After placing $i$ top rows, a state contains the following data.
+\begin{enumerate}
+\item $W$: the ordered last $\min(i,w)$ top vertices.
+\item $D$: all earlier placed vertices, represented by the subset of connected components of $H-W$ that they occupy. In any bandwidth-$\ell$ prefix there is no edge between $D$ and the unplaced vertices, so each such component is entirely in or outside $D$. Conversely our transitions enforce this representation. For nonempty $W$, connectedness gives at most $|W|\Delta^2$ components of $H-W$, by an incident edge to $W$ for each component.
+\item $L=N_G(W)$: the live bottom vertices, with a total order $\tau$. The full seen set is $S=N_G(D\cup W)$. The order of forgotten vertices $S\setminus L$ is not stored.
+\item A marker $b$: the greatest bottom vertex among neighbors of all aged rows (indices $\le i-\ell$). If no such row exists, it is an initial sentinel. Otherwise it is either a named live vertex or, when forgotten, a gap after exactly $c$ of the live vertices, $0\le c\le|L|$. All forgotten vertices have an aged neighbor and so occur at or before this marker.
+\end{enumerate}
+Initially all sets are empty and the marker is absent. The state semantics are the existence of a full order of the seen bottom vertices extending $\tau$, with exactly this maximal aged marker and its indicated position.
+
+\paragraph{Adding a row.}
+Choose an unprocessed $x$ to occupy position $i+1$. Require every processed $H$-neighbor to be in the previous $\ell$ rows of $W$. This ensures bandwidth for all edges to the prefix. In particular a neighbor of $x$ cannot be forgotten, since it would be shared with a row too far in the past.
+Form $L^*=L\cup N(x)$ and choose a total order $\tau^*$ extending $\tau$. Every member of $N(x)$ must be strictly after the old aged marker. For a named marker this is ordinary comparison; for a gap after $c$ old live vertices, existing neighbors must have old rank greater than $c$, and new neighbors must be inserted after the first $c$ old live vertices. In the marker's own gap place the newcomers after the actual marker.
+
+\begin{lemma}
+Every concrete full seen order consistent with the old state extends to a full order realizing the proposed $\tau^*$ and all the stated marker comparisons.
+\end{lemma}
+\begin{proof}
+The new vertices are precisely $N(x)\setminus S$ and all must follow the old marker. Keep every old position and comparison. In each gap of the old live order, insert the newcomers in their proposed relative order after the forgotten vertices of the gap. In the marker gap insert them strictly after the actual marker, which dominates every forgotten vertex. No newcomer is required before the marker. In the case of a named marker use the same insertion in the permitted later gaps. If no marker exists there are no forgotten vertices. Thus no information about the internal forgotten order is needed.
+\end{proof}
+
+\paragraph{Aging and forgetting.}
+The new aged row, if its index $i+1-\ell\ge1$, is still in $W\cup\{x\}$. Update the marker as the maximum of the old marker and all neighbors of this row, using $\tau^*$ and the stipulated gap position. Append $x$ to $W$ and drop its first row if its length exceeds $w$, transferring that row to $D$. Require the new $D'$ to be a union of components of $H-W'$ and exactly the old $D$ plus the dropped row. This holds for every bandwidth-valid prefix.
+Restrict $\tau^*$ to $L'=N(W')$. A named marker no longer live becomes a gap after the remaining live vertices preceding it; update an old gap by the number of removed live vertices it formerly followed. All removed live vertices are aged. So every forgotten vertex still lies at or before the new marker. No actual positions in a full order are changed by forgetting.
+
+\paragraph{Matching test.}
+On the edges with top endpoint in $W'$ and bottom order restricted to $L'$, check for each such edge that the bipartite subgraph of crossing edges has matching number at most $k$. This is an exact test, not just a count of crossings. All the relevant vertices and edges in the window number at most a computable function of $k$. Accept when all top vertices have been placed.
+
+\section{Correctness}
+A valid drawing gives an accepting sequence: its half-square bandwidth and strict distant-row property were proved above, its unions of past components are well defined, its actual bottom order realizes the marker requirements and all local matching tests hold.
+Conversely, inductively construct a full seen bottom order following any accepting sequence. The extension lemma supplies each insertion without altering an old comparison, and aging and forgetting preserve the semantic invariant. The final order is on all bottom vertices since none are isolated. At insertion of a row, every one of its neighbors is strictly later than the maximal aged neighbor; therefore no edges in rows at distance $>\ell$ cross or share a bottom vertex. If a final edge in row $j$ were crossed by a matching of size $k+1$, every crossing edge of that matching would lie in rows $[j-\ell,j+\ell]$. These participating rows and row $j$ span at most $2\ell+1$ consecutive rows. At the instant the latest participating row was inserted, the entire witness was in the checked window, with exactly its final bottom comparisons. The local test would reject. This contradiction proves soundness. The larger window, rather than just $\ell+1$ rows, is what permits checking one crossing matching using both earlier and later rows.
+
+\section{Complexity}
+For each $W$ there are at most $2^{w\Delta^2}$ past component choices. There are at most $n^w$ choices of ordered $W$, and at most $w\Delta$ live vertices; their permutations and marker possibilities are bounded in terms of $k$. Each transition chooses one of $n$ row identifiers and one of a bounded number of permutations, with all other checks feasible in polynomial input time times $f(k)$. The acyclic state graph can thus be searched explicitly in $f(k)n^{O(\ell)}$ time.
+
+For XNLP, instead guess a single transition at a time. Store $W$, the component choices by their least identifier representatives, the live order, marker, and row count. This needs $f(k)\log n$ bits. Adjacency and degrees of the canonical reduced graph are implicit logarithmic-space computations; adjacency in $H$ is decidable by scanning common neighbors. Component queries in $H-W$ use Reingold's deterministic logarithmic-space undirected connectivity algorithm~\cite{Reingold}, with the implicit adjacency oracle evaluated from the input and stored window. Guess the next list of component representatives and check canonicality, distinctness, and exact equality of the new represented set with the old $D$ plus the dropped row, by scanning all vertices. This takes a polynomial number of connectivity queries times a function of $k$, and uses the same workspace. The live orders, marker updates and all local matching tests fit in $f(k)\log n$ space and $f(k)n^{O(1)}$ time. There are exactly $|X|$ steps. Enumerate connected components by their least identifiers in logarithmic space and run these computations serially, reusing workspace. Existence of a joint accepting computation is equivalent to every component admitting a valid drawing.
+
+The same logspace connectivity algorithms find a bipartition when needed: reject if the parity double cover connects the two copies of a vertex; otherwise the parity of a path to the component's least vertex specifies a layer.
+
+\section{Scope and attribution}
+The twin deletion, locality bound, and bounded degree are from the original source~\cite{ORS}; this proof supplies canonical logspace preprocessing, half-square past compression, and the marker invariant for matching-valued crossing constraints. It is a complete affirmative answer to the XP part of Question 1, with XNLP membership. It does not establish XNLP-hardness, XNLP-completeness, FPT, or an optimal window size.
+
+\begin{thebibliography}{9}
+\bibitem{ORS} S. Odak, J. Rollin and T. Scheele. On 2-Layer $k$-Matching-Planar Graphs. GD 2026, article 15. \url{https://arxiv.org/abs/2607.19981v1}.
+\bibitem{KOW} Y. Kobayashi, Y. Okada and A. Wolff. Recognizing 2-Layer and Outer $k$-Planar Graphs. SoCG 2025, article 65. \url{https://doi.org/10.4230/LIPIcs.SoCG.2025.65}.
+\bibitem{Reingold} O. Reingold. Undirected connectivity in log-space. Journal of the ACM 55(4), article 17, 2008. \url{https://doi.org/10.1145/1391289.1391291}.
+\end{thebibliography}
+\end{document}

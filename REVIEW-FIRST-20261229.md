@@ -290,7 +290,13 @@ Provisional editorial selection of breadth, exact open-question relevance and ch
 
 - **[Unconditional pinwheel superexponential construction in Lean](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md).** Full concrete seed-to-abstract tensor bridge, actual legal schedules on integer time, positive distinct periods, exact lifetime and nonexistence of full cover; theorem constructs k-agent unschedulable family with 20tm+25≥k² and legal finite window≥2^(tm)−1, k≥10. Fresh full three-module and three-importer replay: 135 declarations, 270 matching standard-or-fewer axiom reports. Independent global upper bound remains prose.
 
+- [Signed power-distance energy: exact Gamma constant](Geometry/CarandoGalicerPinasco-SignedPowerEnergy-ExactGammaAndCompactRigidity-20261230/README.md) — all powers 0<p<2, finite-measure nonattainment for p>1, signed equilibrium distribution and compact equality rigidity. Earlier p<1 equilibrium and planar work credited; priority for p>1 remains provisional.
+- [Signed distance-energy compact rigidity and exact shell gap](Geometry/Finch-SignedDistanceEnergy-ParityRigidity-ExactShellGap-20261230/README.md) — all even dimensions, odd radial shells and sharp isolated-shell deficit; no arbitrary odd-dimensional compact sufficiency.
+- [Two-sided matching planarity, Question 1](Theoretical-Computer-Science/OdakRollinScheele-TwoSidedMatchingPlanarity-Q1-XP-XNLP-Membership-20261230/README.md) — XP algorithm and XNLP membership, with 1,637 independently replayed finite cases; hardness and FPT status remain open.
+
 ## Recent dated release ledger
+
+- **30 December, 06:41 UTC:** exact signed energy constant and rigidity, sharp shell deficit, and XP/XNLP upper classification for two-sided matching planarity (Q1). Internally audited; no external peer review.
 
 - **30 December, 06:36 UTC:** [Unconditional Lean superexponential lower construction](Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/lean-complete/README.md).
 
