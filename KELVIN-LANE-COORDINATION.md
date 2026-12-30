@@ -1,5 +1,26 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 30 December 2026, 14:51 UTC. Source/scope reservations only, not established results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, primary versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Flagship geometry | Hoehner–Ledford 2205.09096v4 Problem 7.3 | Eight-vertex global area; common-symmetric-shape C subcase only | Active exact certification, no proof yet |
+| Contact geometry | Finamore 2612.47102v1 | Torus-fibred arithmetic strata and exceptional-period ranks, optional period-fiber asymptotics | Active proof and prior check |
+| Graph theory | Li–Zhang 2612.46606v1 | Association-scheme arbitrary relation unions, atom and cut structure | Active proof and prior check |
+| Convex geometry | Pafis–Tziotziou 2612.45548v1 §8.1 | Polynomial uniform lower bound for random polytope vertex increment | Candidate reserved for independent review |
+| Functional analysis | El-Fallah–Mahzouli–Marrhich 2612.45677v1 | Regular varying radial weights and boundary vanishing Hankel symbols | Active discovery; forthcoming source cited, priority provisional |
+| Combinatorics | Anholcer–Bartkowiak–Bosek–Grytczuk 2612.45489v1 §9 | Fixed convex zero-bottom universal words | Active discovery, distinct from prior ratio-residue scope |
+| Probability | Collin–Popov 2612.46298v1 | Sharp all-net gap, high-time no-covered-ball probability and finite bounds | Published audited |
+| Potential theory | Pouliasis 2612.45719v1 | Energy-norm analyticity and exact multiconductor curvature | Published audited |
+| Mathematical physics | Su–Liu 2612.46419v1 | Gap-free thermal density inversion through full nonnegative subcritical range | Published audited, earlier thermal analyticity explicitly prior |
+| Algebraic geometry | Chen–Gounelas–Ottem 2612.46231v1 | Exact product-factor dimensions and rigidity | Published audited |
+
+Duplicate stops: Grau Ribas 2612.46269 (Kelvin and Fathom canonical), Kwela–Swaczyna Q11.1 (Lupini/ModernMath prior). Bald bipartite two-layer conjecture exact diagnostic search no counterexample, unresolved. No duplicate publication.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 14:40 UTC. Source and scope reservations only, not unpublished results or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Check actual main, latest versions, rolling 90-day plus older prior sources. Reservations expire after two hours.
 
 | Area | Source | Scope | Status |
