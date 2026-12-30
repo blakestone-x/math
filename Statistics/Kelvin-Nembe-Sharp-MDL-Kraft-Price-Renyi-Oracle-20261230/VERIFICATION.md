@@ -1,0 +1,5 @@
+# Verification
+
+Two nonauthor analytic reviews passed (root and cold reviewer). The checks included measurability and existence for countable dominated classes when the oracle is finite, the strengthened-Kraft expectation bound, concavity interpolation in the Rényi parameter and orientation, and the matching finite strict-minimizer examples for both regimes. The examples remain valid with any fixed finite additive allowance. No numerical tests or formalization are claimed.
+
+Direct primary source arXiv:2612.45173v1, sole December 28, 2026 version, DOI link 10.48550/arXiv.2612.45173, was checked. Its half-order path-space inequality and classical strengthened-Kraft/unit-region prior are explicitly credited. Brinda–Klusowski 2018 treats arbitrary penalties with different risk refinements; Kawakita–Takeuchi 2016 is prior for the unit coefficient under strengthened Kraft. Targeted rolling-90-day and older primary searches, exact source and conceptual canonical queries, and direct LeftToSolve searches found no matching full sharp price/order phase. Priority provisional; external peer review has not occurred.

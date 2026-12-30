@@ -463,3 +463,25 @@ Six unconditional source packets, one explicitly conditional complexity packet a
 219. [Second-order edge count of finite-covariance planar lattice hulls](Probability/Kelvin-MysliukLoevseth-Finite-Variance-Lattice-Hull-Edge-Expansion-20261230/README.md). Same constants known for finite support; removes all higher-moment and finite-support assumptions for positive n^-1/2 correction, not log/n term.
 
 Four internally independently audited research packets, with editable and compiled proofs. External reviews and novelty remain provisional.
+
+220. [Compact CAT(0) finite-metric embeddability undecidability](Geometry/Kelvin-LebedevaPetrunin-Compact-CAT0-Embeddability-Undecidability-20261230/README.md). Compact dimension≤3 and same fixed metric alphabet; a single fixed compact host for rational squared distances, no computable presentation or general Conj10.3.
+
+221. [Binary tensor gauge rigidity and grid obstruction](Combinatorics/Kelvin-FoxTkachev-Binary-Tensor-Gauge-Rigidity-Grid-Obstruction-20261230/README.md). All grid-complete quadrangles preserve homogeneous gauge quotient; universal seven-configuration obstruction for fibre dim≥2, complete regular-base high-fibre classification.
+
+222. [Descended quadratic codes: index scaling, radical and rank-two weights](Coding-Theory/Kelvin-Li-Descended-Quadratic-Codes-Radical-Exact-Rank-Two-20261230/README.md). Exact full unprimed positive essential rank≤2 hierarchy for all admissible indices/radicals, broader transfer and tails; no general higher-rank hierarchy.
+
+223. [Sharp weak essential norm beyond metrizable compact domains](Functional-Analysis/Kelvin-CaroMontoyaCastanoMarinNunezAlarcon-Sharp-Weak-Essential-Norm-20261230/README.md). Factor two for arbitrary compact domains with weak-star separable representing family, or domains of countable Maharam-type Radon measures; source metric result prior.
+
+224. [Spectral design curves in every smooth link isotopy class](Geometry/Kelvin-Ehler-Spectral-Design-Curves-Prescribed-Link-Isotopy-20261230/README.md). Closed connected d≥3, independent prescribed component lengths ≥C t^(d−1); spherical links in S³; no surface/thickness claim.
+
+225. [Sharp Kraft-price phase for Rényi-risk MDL](Statistics/Kelvin-Nembe-Sharp-MDL-Kraft-Price-Renyi-Oracle-20261230/README.md). Optimal universal coefficient for fixed Kraft lengths c>1 and no finite universal factor+additive below threshold; source/strengthened Kraft prior.
+
+226. [Finite-ring categorical self-injectivity of Hausdorff ample groupoid algebras](Algebra/Kelvin-BuhphangClarkGoswamiSteinberg-Finite-Ring-Categorical-Self-Injectivity-20261230/README.md). Exact three-condition classification without second-countability for finite unital rings, including noncommutative; infinite-ring and second-countable cases prior.
+
+227. [Global exposed faces and topology of Banach Sobolev extremizers](Analysis/Kelvin-XuZhangDuanWangLiu-Banach-Sobolev-Exposed-Face-Extremizers-20261230/README.md). Common-face equality and fibre classification, deformation retraction and finite-dimensional value compactness; no new sharp constants or gradient stability.
+
+228. [Spectral infinite divisibility for Brownian exit from an interval](Probability/Kelvin-DiNardoDOnofrioLanteri-Brownian-Exit-Spectral-Infinite-Divisibility-20261230/README.md). Exact all-location spectral criterion and directional drift regimes, moving-boundary Bernoulli scaling. No finite positivity algorithm or intermediate cutoff.
+
+229. [Exact Gagliardo-closure defect with both Schur endpoints](Functional-Analysis/Kelvin-EgertKosmalaLauterbach-Both-Schur-Gagliardo-Defect-20261230/README.md). Regular isometric separable dual Schur/RNP endpoints, explicit product and isometric ℓ∞/c₀ quotient every θ; source original negative answer prior.
+
+Ten internally independently audited source packets, compiled editable proofs and retained diagnostics where available. External review and original priority remain provisional.
