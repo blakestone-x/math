@@ -1,0 +1,9 @@
+# Complete quasi-stationary classification and attraction for admissible exceptional Hermite killed diffusions
+
+[Manuscript (PDF)](manuscript.pdf) | [TeX](manuscript.tex) | [Verification](VERIFICATION.md)
+
+A general classification for arbitrary finite admissible Hermite deletion sets, including nonconsecutive even blocks and an initial ordinary-Hermite deletion cluster, with any admissible constant killing shift. The theorem determines all quasi-stationary probability laws, their absorption rates, their moments, and every full-time probability weak-limit basin for arbitrary Borel initial laws. Weak convergence and total variation are equivalent in each attraction basin; survival asymptotics are explicit. Slowly varying index-zero tails instead give conditional escape when the exceptional degree is positive.
+
+Domínguez de la Iglesia's arXiv:2612.07276v1 studies the consecutive-pair model and explicitly asks about extensions. The pair nonprincipal basin theorem of Z. He (WRS-P006551-v1), his consecutive-block killing-shift result (WRS-P006092-v1), and the conservative eigenfunctions and generalized Mehler formula of Kuznetsov–Yuan (arXiv:2611.31075 and SIGMA 22 (2026) 111, arXiv:2606.02405) are important antecedents. The new scope here is arbitrary admissible deletion sets in the killed model: the complete QSD classification, positivity-forced Mehler degree cancellation and leading-coefficient identity, and exact general attraction and escape laws. The manuscript does not claim the already-known pair-specific nonprincipal basin or conservative kernel as new.
+
+No optimal killing-shift theorem for nonconsecutive sets, nonadmissible singular Wronskians, or arbitrary subsequential-limit classification is asserted. The proofs are independently internally audited; external peer review is pending.

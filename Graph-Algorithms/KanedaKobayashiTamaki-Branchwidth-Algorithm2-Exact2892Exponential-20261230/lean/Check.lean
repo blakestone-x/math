@@ -1,0 +1,21 @@
+import Full
+
+#print axioms BranchwidthOmission.mid_omit_iff
+#print axioms BranchwidthOmission.noRainbow_iff_monochromatic
+#print axioms BranchwidthOmission.cooccur_path_mono
+#print axioms BranchwidthOmission.noRainbow_iff_components
+#print axioms BranchwidthOmission.component_subsetSum_iff
+#print axioms BranchwidthOmission.groupHallNecessary
+#print axioms BranchwidthOmission.pairHallCard
+#print axioms BranchwidthOmission.tripleHallCard
+#print axioms BranchwidthOmission.exactBaseCheck
+#print axioms BranchwidthOmission.hypergraphBaseCheck
+#print axioms BranchwidthOmission.cloneHall
+#print axioms BranchwidthOmission.cloneMatchingToOmissions
+#print axioms BranchwidthOmission.groupHall_iff
+#print axioms BranchwidthOmission.pairCardCompression
+#print axioms BranchwidthOmission.tripleCardCompression
+#print axioms BranchwidthOmission.pairWeightSum
+#print axioms BranchwidthOmission.singletonWeightSum
+#print axioms BranchwidthOmission.matchingFactor
+#print axioms BranchwidthOmission.smallCoverFactor
