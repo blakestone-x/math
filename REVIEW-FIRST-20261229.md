@@ -4,6 +4,10 @@
 
 
 
+### 19:42 CST — Uniform quantitative solution for convex monohedral facets
+
+- **[Sharp-order scalar triangle bound and general polygon finite enumeration](Geometry/Georgiou-MonohedralConvexPolygonFacets-UniformSharpInverseAngleBound-ExactEnumeration-20261230/README.md).** Uniform face/vertex count (O(1/\alpha_{min})) for congruent triangular, quadrilateral and pentagonal maximal facets. Scalene lower-order construction and stronger isosceles prior credited; exact finite algebraic shape tests, not a closed-form classification. Two independent internal cold checks; [manuscript](Geometry/Georgiou-MonohedralConvexPolygonFacets-UniformSharpInverseAngleBound-ExactEnumeration-20261230/manuscript.pdf).
+
 ## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.

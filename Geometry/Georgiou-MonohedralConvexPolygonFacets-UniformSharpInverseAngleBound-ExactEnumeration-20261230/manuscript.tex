@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\one}{\mathbf 1}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Uniform Face-Count Bounds for Convex Monohedra:\\ Integer Angle Separation and Exact Shape Tests}
+\author{Blake Stone\\Independent research, with AI assistance}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a three-dimensional convex polytope with mutually congruent maximal polygonal facets of smallest interior angle $\alpha>0$ has $O(1/\alpha)$ facets, uniformly over all facet shapes, including arbitrarily close to angle-sum resonances. This extends the fixed-shape finiteness argument in Georgiou's discussion of Problem B22. For scalene triangular facets the order is sharp, by the classical scalenohedron family; our bound is explicit, at most $2304\lceil2\pi/\alpha\rceil-4$ facets. The uniform bound also applies to quadrilateral and pentagonal facets, the only remaining possible sizes. The proof replaces actual angles with bounded integer separating weights and uses a global angle-count identity. We obtain exact, terminating real-algebraic tests enumerating all possible face counts and arrangements for a prescribed algebraic polygon, without claiming a closed-form classification. Eppstein's earlier, stronger isosceles estimate and the classical construction underlying the lower bound are credited.
+\end{abstract}
+
+\section{Problem and scope}
+Problem B22 in Croft, Falconer and Guy \cite{CFG} asks which planar triangles can occur as all the congruent facets of a convex polyhedron, how many copies are possible, and how they may be arranged, with or without reflections. It also asks the analogous question for polygons. Georgiou \cite[Sections 1 and 6]{G} determines the minimum number of triangular facets, classifies the minimizers, and completely treats direct copies of scalene triangles. For reflected copies, the attainable counts and arrangements are left open. The same paper establishes finiteness for a fixed triangular shape by bounding the smallest positive vertex angular defect away from zero. The latter bound is sensitive to near-resonances among the angles.
+
+We establish a uniform quantitative bound, independent of that resonance, and give finite exact shape tests for arbitrary convex polygonal facets. In the isosceles case, Eppstein \cite[Theorem 13]{E} already proves the stronger statement that the number of faces is $O(1/\theta)$, where $\theta$ is the apex angle. Thus the new triangular upper-bound scope is \emph{scalene} triangles. The lower example we use is the standard scalenohedron construction \cite{KGS}, which we verify to be strictly convex in the required regime. The order bound is sharp for scalene triangles, not asserted sharp for quadrilaterals or pentagons. The classical Euler restriction on the possible number of sides (see, e.g., \cite[Theorem 3.4]{HHP}) is not new.
+
+Here a convex polyhedron is a bounded, full-dimensional convex polytope in $\mathbb R^3$, and a facet is a maximal two-dimensional face, not a subdivision of one. All polygon vertices are genuine extreme points. Congruence permits reflections unless specified otherwise.
+
+\begin{theorem}\label{main}
+Let $Q$ be a convex $n$-gon with $n$ genuine extreme vertices, $n\geq3$, and smallest interior angle $\alpha>0$. Suppose a convex polyhedron $P$ has all facets congruent to $Q$. If $F,V$ are its facet and vertex counts, then $n\leq5$ and
+\[
+ F=O_n(1/\alpha),\qquad V=O_n(1/\alpha),
+\]
+uniformly over $P,Q$. In particular there is an absolute uniform constant for all convex monohedra. When $n=3$, an explicit bound is
+\[
+ F\leq2304\left\lceil\frac{2\pi}{\alpha}\right\rceil-4.
+\]
+The order in $\alpha$ cannot be improved even for scalene triangular facets with reflections allowed.
+\end{theorem}
+
+\section{An integer substitute for angular defects}
+Write the angles of $Q$ as $0<\theta_1\leq\cdots\leq\theta_n<\pi$, with $\theta_1=\alpha$. Let $M=\lceil2\pi/\alpha\rceil$. At a vertex $x$ of $P$, put $v_i(x)$ equal to the number of incident polygon angles labeled $i$. Even when some angles have equal values, one may assign labels independently to each congruent facet using its chosen congruence with $Q$. Every label then occurs exactly once in each facet. There is no edge-coloring assumption.
+
+The strict vertex angle inequality gives
+\[
+ \sum_i v_i(x)\theta_i<2\pi,\qquad
+ v_i(x)\leq 2\pi/\theta_i.
+\]
+Euler's formula and double counting of facet edges yield
+\[
+ V=\frac{n-2}{2}F+2.
+\]
+Since all vertices have degree at least three, $nF=2E\geq3V$, implying $(6-n)F\geq12$ and hence $n\leq5$.
+
+Set $q(v)=(n-2)v-2\one$, where $\one$ is the all-ones vector. Because $\sum_i\theta_i=(n-2)\pi$, the actual angles strictly separate every vertex imbalance from the origin:
+\[
+ \theta\cdot q(v(x))<0.
+\]
+The total imbalance has a particularly simple value, independent of the size of the polyhedron:
+\begin{equation}\label{global}
+ \sum_x q(v(x))=((n-2)F-2V)\one=-4\one.
+\end{equation}
+Consider the finite set of \emph{candidate} types $v\in\N^n$ satisfying $\theta\cdot v<2\pi$ and $v_i\leq M$, including all actual types and possibly many impossible ones. The proof seeks a positive integer weight vector $w$ such that
+\begin{equation}\label{weight}
+ w\cdot q(v)\leq-1\quad\text{for every candidate type},
+ \qquad \sum_i w_i=O_n(M).
+\end{equation}
+Then \eqref{global} immediately gives
+\begin{equation}\label{vertex}
+ V\leq-\sum_x w\cdot q(v(x))=4\sum_i w_i.
+\end{equation}
+Unlike the actual angular deficits, the integer deficits in \eqref{weight} cannot be arbitrarily small positive numbers.
+
+\begin{lemma}[Integer ray separation]\label{ray}
+Let a homogeneous cone in $\mathbb R^n_{\geq0}$ be given by finitely many inequalities with integer row normals, with at most one further homogeneous integer-row equality. Suppose there is a point with all coordinates positive and all inequalities strict, satisfying the equality if any. Suppose also that the equality row, when present, is independent of $\one$.
+
+If all entries of the constraint rows are bounded by $B$ except entries in their first column, which are bounded by $B M$, then the cone contains a positive integer vector satisfying all the inequalities strictly, with first coordinate $O_n(B^{n-1})$ and all coordinates $O_n(B^{n-1}M)$.
+\end{lemma}
+\begin{proof}
+Intersect with $\sum_i x_i=1$. The resulting compact rational polytope has relative dimension $n-1$ without the equality or $n-2$ with it. Choose respectively $n$ or $n-1$ affinely independent extreme points.
+
+At an extreme point, one can choose active inequality rows whose restrictions to the tangent space of the affine plane have rank equal to its dimension. Otherwise a nonzero vector in that tangent space annihilates every active row; small steps in both directions would preserve all inactive inequalities, contradicting extremality. The chosen active rows, together with the equality row when present, form $n-1$ linearly independent homogeneous rows annihilating the extreme point. The signed determinants obtained by deleting each column give a nonzero integer vector spanning their common kernel. Choose the overall sign so it is a positive multiple of the extreme point.
+
+Each determinant uses at most one first-column entry, so it is at most $(n-1)! B^{n-1} M$ in absolute value, or $(n-1)! B^{n-1}$ when the first column is deleted. Summing the integer vectors belonging to the chosen independent extreme points yields a positive integer vector satisfying all inequalities strictly. Indeed, an original inequality vanishing on the sum would vanish on each summand, and hence on the entire affine hull of the normalized polytope, contradicting the strictly feasible point. The same observation proves positivity of each coordinate. The equality, if any, is preserved by the sum.
+\end{proof}
+
+\section{Uniform separation for all possible polygon sizes}
+There cannot be three angles smaller than $\pi/6$: each would contribute an exterior turn larger than $5\pi/6$, whereas the sum of exterior turns is $2\pi$. We distinguish two cases.
+
+\subsection{At most one small angle}
+If $\theta_2\geq\pi/6$, all candidate types have $v_i\leq12$ for $i\geq2$. Thus the row entries of $q(v)$ are bounded by $12n$ apart from the first column, which is bounded by $(n+1)M$. Apply Lemma \ref{ray}, without an equality, to the cone
+\[
+ x_i\geq0,\qquad q(v)\cdot x\leq0
+ \quad\text{for every candidate }v.
+\]
+The actual angle vector is strictly feasible. The lemma gives a positive integer $w$ with \eqref{weight}, proving $V=O_n(M)$ by \eqref{vertex}.
+
+For an explicit triangular constant, the row bounds sharpen to $|q_1|\leq M$, $|q_2|,|q_3|\leq12$ (and the nonnegativity rows obey the same bounds). A cross product of two active rows then has first coordinate at most $288$ and each remaining coordinate at most $24M$ in absolute value. Because $M\geq6$ for triangles, the sum of the coordinates of each signed nonnegative ray is at most $288+48M\leq96M$. Sum the rays of three noncollinear extreme points as in the lemma. Then $\sum_i w_i\leq288M$, giving $V\leq1152M$.
+
+\subsection{Two small angles}
+Otherwise put $\beta=\theta_2<\pi/6$ and write
+\[
+ d_j=\pi-\theta_j>0\quad(j\geq3),\qquad
+ \sum_{j\geq3}d_j=\alpha+\beta<\pi/3.
+\]
+Hence every remaining angle exceeds $2\pi/3$. Each candidate type has at most two occurrences of large angles:
+\[
+ m=\sum_{j\geq3}v_j\leq2.
+\]
+Write $p=v_1$, $q=v_2$ in this subsection, and call a type regular if $m=2$. For a regular type the strict angular inequality becomes
+\begin{equation}\label{regineq}
+ p\alpha+q\beta<\sum_{j\geq3}v_jd_j.
+\end{equation}
+The right side is at most $2(\alpha+\beta)$, giving $q<2+2\alpha/\beta\leq4$, hence $q\leq3$.
+
+Let $R=\beta/\alpha\geq1$ and $K=\lceil R\rceil+1\leq3R$. In auxiliary variables $(u_1,u_2,z_3,\ldots,z_n)$ impose positivity, the equality
+\[
+ u_1+u_2=\sum_{j\geq3}z_j,
+\]
+and the following inequalities:
+\[
+ p u_1+q u_2-\sum_{j\geq3}v_jz_j\leq0
+ \quad\text{for all regular types},\qquad u_2-Ku_1\leq0 .
+\]
+Their homogeneous integer row normals have entries bounded by $3$ except column 1, bounded by $O(M)$ since $K=O(M)$. The actual $(\alpha,\beta,d_3,\ldots,d_n)$ satisfies equality and all inequalities strictly. Lemma \ref{ray} with one equality applies. Its cofactor first-coordinate bound gives, for example,
+\[
+ A_n=(n-1)(n-1)!3^{n-1},\quad
+ 0<u_1\leq A_n,\quad u_2\leq K u_1\leq3R A_n.
+\]
+All variables are positive integers. The equality gives $z_j\leq(1+3R)A_n\leq4M A_n$.
+
+Choose the integer $H=4M A_n+1$ and define
+\[
+ w=(u_1,u_2,H-z_3,\ldots,H-z_n).
+\]
+Then $w$ is positive and $\sum_i w_i=(n-2)H$ exactly. For any type,
+\begin{equation}\label{aux}
+ w\cdot q(v)=(n-2)\left[
+ p u_1+q u_2-\sum_{j\geq3}v_jz_j+(m-2)H
+ \right].
+\end{equation}
+Regular types make this strictly negative by the auxiliary inequalities. For any exceptional type $m\leq1$, use $p\leq M$ and $q\leq M/R$ to see
+\[
+ p u_1+q u_2\leq M A_n+(M/R)3R A_n=4M A_n.
+\]
+Since its other terms in the brackets of \eqref{aux} sum to at most $-H$, this type also yields a strictly negative integer. Thus \eqref{weight} holds. In particular
+\[
+ V\leq4(n-2)(4M A_n+1)=O_n(M).
+\]
+
+For triangles, a simpler explicit separator sharpens the constant in this second case. Here $m=v_3$ and $q(v)=v-2\one$. For regular types $v_3=2$, the inequality is
+\[
+ (v_1-2)+R(v_2-2)<0,\qquad v_2\leq3.
+\]
+When $v_2\ne2$, its threshold for $R$ is a half-integer. Choose $R'=R$ if $R$ is a half-integer; otherwise choose the midpoint of the consecutive half-integer interval containing $R$. All strict inequalities persist, $4R'$ is an integer, and $|R'-R|\leq1/4$. Take
+\[
+ w_1=4,\quad w_2=4R',\quad w_3=9M+1 .
+\]
+Regular types give $w\cdot q(v)<0$. For exceptional $v_3\leq1$,
+\[
+ w_1v_1+w_2v_2\leq4M+(4R+1)M/R\leq9M,
+\]
+ensuring again $w\cdot q(v)\leq-1$. Since $R<M/12$, the sum of weights is at most $11M$, far below $288M$. In both triangular cases \eqref{vertex} gives $V\leq1152M$, and $F=2V-4$ proves the explicit triangular bound in Theorem \ref{main}.
+
+\section{Sharp order for scalene triangles}
+The skinny isosceles bipyramid family in \cite[Section 6]{G} already gives unbounded counts as the apex angle tends to zero, with order inverse angle. We give the matching-order construction with strictly scalene faces to distinguish our new upper-bound scope. It is the classical di-gonal scalenohedron \cite{KGS}; the tetragonal construction is analyzed in \cite[Section 2]{G}. We use only its elementary geometry and strict facet inequalities, not a new construction claim.
+
+For sufficiently small $\varepsilon>0$, let $k$ be the largest even integer strictly less than $2\pi/\varepsilon$. Thus $k\geq2\pi/\varepsilon-2$. Choose $h>0$ small enough that
+\[
+ 2\arcsin\left(\frac{\sin(\pi/k)}{\sqrt{1+h^2}}\right)>\varepsilon .
+\]
+Such $h$ exists by continuity at $h=0$. Begin with the regular $k$-gonal bipyramid of equatorial circumradius $1$ and apices $(0,0,\pm h)$. The displayed angle is its facet apex angle, also its smallest for sufficiently large $k$. All $2k$ facets have strict supporting-plane inequalities. In fact, for a planar outward unit normal $n_j$ to an equator edge and $r_0=\cos(\pi/k)>0$, the upper supporting plane is $n_j\cdot(x,y)+(r_0/h)z=r_0$. Every other equatorial vertex has smaller value, and the opposite apex gives $-r_0$.
+
+Replace the equator vertices by
+\[
+ v_j(t)=(\cos(2\pi j/k),\sin(2\pi j/k),(-1)^j t),
+ \quad j=0,\ldots,k-1 ,
+\]
+keeping the two apices. For $0<t<h$, every triangle from an apex and adjacent equator vertices has squared side lengths
+\[
+ a^2=4\sin^2(\pi/k)+4t^2,\qquad
+ b^2=1+(h-t)^2,\qquad c^2=1+(h+t)^2.
+\]
+Even $k$ ensures the alternation also at the wrap edge. For sufficiently small positive $t$, $a<b<c$ and the smallest angle remains larger than $\varepsilon$. All finitely many strict supporting inequalities at $t=0$ persist by continuity of their determinants. Thus the perturbed hull still has those $2k$ distinct maximal facets, and has no others by the Euler bound on the number of faces of a convex polytope with $k+2$ vertices. The triangles are strictly scalene and congruent, allowing reflections. Therefore
+\[
+ F=2k\geq4\pi/\varepsilon-4 .
+\]
+In combination with the upper bound, the supremum over scalene triangular facets with smallest angle at least $\varepsilon$ has order $\Theta(\varepsilon^{-1})$ as $\varepsilon\downarrow0$. We do not claim an optimal leading constant or a matching lower order for quadrilateral or pentagonal shapes.
+
+\section{Exact face and arrangement tests}
+The uniform bound also provides effective finite tests for the remaining shape questions in Problem B22. This is not an efficient algorithm or a closed-form list of the attainable counts.
+
+\begin{theorem}\label{alg}
+For a prescribed convex polygon $Q$ with algebraic vertex coordinates, one can enumerate exactly all face counts and facet-congruence arrangements of convex monohedra having $Q$ as their maximal facet shape, in either reflection convention, up to congruence after finite duplicate checking. For a family with a fixed positive lower bound on the smallest angle, the feasibility predicates for the finitely many possible arrangements are semialgebraic in the polygon coordinates.
+\end{theorem}
+
+\begin{proof}
+The case $n\geq6$ is empty. Otherwise a rational positive lower bound $\delta$ for all interior-angle sines of $Q$ is computable from the adjacent-edge vectors and algebraic comparisons. As $\theta_i\geq\sin\theta_i$, we have $\alpha>\delta$. Hence the integer $M'=\lceil8/\delta\rceil$ satisfies $M'\geq 2\pi/\alpha$, without any exact transcendental comparison. The proof of Theorem \ref{main} applies with $M'$ in place of $M$ and supplies an explicit finite upper bound for $F$.
+
+For each candidate $F$, use $V=(n-2)F/2+2$, requiring a positive integer $V>n$, $F\geq4$, and $nF$ even. Enumerate the finite lists of $F$ distinct $n$-subsets of the labels $\{1,\ldots,V\}$ covering every label; for each subset choose a bijection to the specified vertices of $Q$. Introduce distinct unknown points $x_i\in\mathbb R^3$.
+
+For each listed facet impose all its pairwise squared distances, as specified by its bijection with $Q$. This guarantees a planar polygon congruent to $Q$, because the complete distance data determine the Gram matrix of differences from any one vertex. They also determine its strict convexity and boundary edges. Take three prescribed noncollinear vertices of this facet and require every label not in the facet to be strictly on one side of their plane. This is a finite disjunction of uniform strict determinant signs. These tests imply that each listed facet is a genuine maximal facet of the convex hull, each label is a genuine vertex of that hull, and the hull is three-dimensional.
+
+There must be no other facets. For every label triple not contained in a listed facet, impose the following Boolean polynomial condition: the triple is collinear, or some remaining label gives a strictly positive oriented determinant with that triple and some remaining label gives a strictly negative determinant. If there were an unlisted facet, any three of its noncollinear vertices could not be contained in a listed facet, since three noncollinear points determine its plane and each listed facet has strict support. But their plane would support the hull, violating this both-side determinant test. Conversely, a hull with exactly the listed facets satisfies these conditions. This excludes every extra facet even for $n>3$ and establishes genuine geometric realization, not merely abstract gluing or angle-count compatibility.
+
+For the direct-copy convention, choose an orientation of the reference polygon and the corresponding cyclic order. Require that the orientation of each matched noncollinear ordered triple relative to the outward facet normal be the same (up to simultaneous reversal, if whole reflection is allowed). The strict determinant signs with the other labels encode this Boolean condition. When the polygon itself has a reflection symmetry, the two conventions coincide. The enumeration of bijections allows every possible symmetry.
+
+All these conditions are existential real-algebraic conditions over the field generated by the algebraic coordinates of $Q$. Quantifier elimination over real closed fields \cite{BPR} decides them exactly and can furnish algebraic sample coordinates for each feasible pattern. Every arrangement of a convex monohedron appears among these candidates by labeling its vertices and choosing the actual facet congruences. Conversely, every accepted candidate is such a convex monohedron.
+
+By classical Cauchy rigidity, used also in \cite[Section 6]{G}, each feasible incidence and congruence pattern determines a convex realization up to congruence. Finite vertex permutation checks of the complete distance matrices of the sample realizations identify duplicates. Hence exact counts and arrangements can be returned.
+
+If the smallest angle has a fixed positive lower bound $\varepsilon$, a single $M'$ and finite list of candidates work for all such shapes. Use variable coordinates for $Q$ in the same polynomial systems, and eliminate the spatial realization variables. The projections are semialgebraic feasibility predicates whose finite Boolean combinations describe the possible counts and arrangements on that family. Arbitrary real input coordinates need not be effectively comparable; the algebraic-input decision claim makes no such assumption.
+\end{proof}
+
+\section*{Scope and acknowledgments}
+The novel quantitative point is a shape-uniform inverse-smallest-angle upper bound for scalene triangular, quadrilateral, and pentagonal monohedral facets, including near angular resonances. The isosceles asymptotic upper bound is prior, the sharp-order scalene example uses a known scalenohedron family, and the restriction $n\leq5$ and fixed-shape finiteness mechanisms are classical. Our finite decision tests do not constitute an explicit closed-form classification of all attainable counts (or a first generic real-algebraic algorithm). This work was developed with AI assistance and independently checked within an AI-assisted research workflow; it has not received independent external human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BPR} S. Basu, R. Pollack, M.-F. Roy, \emph{Algorithms in Real Algebraic Geometry}, 2nd ed., Springer, 2006.
+\bibitem{CFG} H. T. Croft, K. J. Falconer, R. K. Guy, \emph{Unsolved Problems in Geometry}, Springer-Verlag, 1991, Problem B22.
+\bibitem{E} D. Eppstein, On polyhedral realization with isosceles triangles, \emph{Graphs and Combinatorics} 37 (2021), 1247--1269. \href{https://arxiv.org/abs/2009.00116}{arXiv:2009.00116}.
+\bibitem{G} G. M. Georgiou, Convex polyhedra with congruent triangular faces: the minimum face count, with and without reflections, \href{https://arxiv.org/abs/2608.01109v2}{arXiv:2608.01109v2}, 6 December 2026.
+\bibitem{HHP} N. Hungerb\"uhler, N. Hungerb\"uhler, M. Pirron, New families of monohedral polyhedra, \emph{J. Mathematics and the Arts} 19 (2025), 1--23. \href{https://doi.org/10.1080/17513472.2025.2492807}{doi:10.1080/17513472.2025.2492807}.
+\bibitem{KGS} S. Kabai, G. G\'evay, L. Szilassi, Scalenohedron, Wolfram Demonstrations Project, 24 July 2008. \href{https://demonstrations.wolfram.com/Scalenohedron/}{demonstrations.wolfram.com/Scalenohedron/}.
+\end{thebibliography}
+\end{document}
+
