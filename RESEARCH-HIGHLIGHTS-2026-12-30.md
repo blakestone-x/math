@@ -193,4 +193,8 @@
 
 | Metric geometry | [Hilbert cube Busemann ball volumes](Geometry/HilbertGeometry-CubeBusemannBalls-ExactIntegral-SharpHighDimensionAsymptotic-20261230/README.md): exact all-dimension integral, sharp fixed-radius high-dimensional prefactor, comparison phase with hyperbolic volume, and unit failure for n≥26. |
 
+| Number theory | [Rational spherical-angle classification](Number-Theory/AlBattani-RationalSphericalAngles-ForgottenQuestionsIIQ1-CompleteClassification-20261230/README.md): exact finite reduction and 1,419,168,300 candidate checks give precisely twelve nontrivial solutions, all in known slices; no genuine seven-cosine solution. |
+| Probability | [Gaussian near-optimal clusters](Probability/Shen-GaussianNearOptimalClusters-ExactFaceExponent-ConditionalTieGeometry-20261230/README.md): exact small-gap exponent from upper-face dimension, positive leading constant, and limiting conditional tie geometry for arbitrary singular/noncentral Gaussian vectors. |
+| Combinatorics | [Ahrens quarter-turn queens](Combinatorics/Ahrens-QuarterTurnQueens-ForgottenQuestionsIIQ18-EventuallyAllAdmissibleOrders-UniformCompletion-20261230/README.md): eventual even existence, classical odd Huff solution, uniform small partial matching completion and logarithmic count Θ(n log n); finite even gap remains. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
