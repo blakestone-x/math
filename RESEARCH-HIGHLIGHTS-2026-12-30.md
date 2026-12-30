@@ -97,5 +97,6 @@
 | Algebra and cohomology | [Nonsingular word systems](Algebra/JacobRani-GerstenhaberRothaus-NonsingularSystems-ArbitraryConstants-ReductiveGroups-AllCharacteristics-EtaleDominance-20261230/README.md): arbitrary constants and connected reductive groups in every characteristic; exponent-matrix rank forces image dimension ≥r dim G. |
 | Probability | [Arbitrary partition likelihood shapes](Probability/GeorgakisPanaretos-HilbertOU-EntropicTrajectory-ArbitraryPartition-LikelihoodShapes-20261230/README.md): exact TV thresholds, atom-plus-Gaussian-dust likelihood limits and all weak clocks. |
 | Formal graph algorithms | [Independent-originator count DP](Graph-Algorithms/EgamiEtAl-TelephoneBroadcast-AllSplitGraphs-PolynomialExactRecognition-MinCostOptimalLoadFaces-20261230/Lean/IndependentBroadcast/README.md): actual fixed-histogram schedule and finite reachability equivalence, plus flexible DP given explicit histogram realizability. |
+| Ramsey theory | [Full off-diagonal path-matching Ramsey formula](Combinatorics/HuWang-DeBiasioGyarfasSarkozy-PathMatchingRamsey-FullOffDiagonal-MixedResidues-ExactUniversalFormula-20261230/README.md): all target lists p_i≥2, all mixed residues, exact formula with four exceptional configurations. |
 
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
