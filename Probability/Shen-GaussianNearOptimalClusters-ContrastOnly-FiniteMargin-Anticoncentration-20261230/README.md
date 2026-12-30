@@ -9,3 +9,5 @@ where W is the Gaussian width of the score slopes and M their enclosing radius. 
 The proof combines the [exact face coefficient](../Shen-GaussianNearOptimalClusters-ExactFaceExponent-ConditionalTieGeometry-20261230/manuscript.pdf), an elementary proximal weighted Gaussian face estimate, and a new independent-uniform-jitter comparison. Constants may depend on k, and are not claimed optimal.
 
 [Manuscript (PDF)](manuscript.pdf) · [TeX](manuscript.tex)
+
+[Companion: lower contrast rank and complete exponent spectra](../Shen-GaussianNearOptimalClusters-GoodSubsetContrastRanks-CompleteExponentSpectrum-20261230/README.md)

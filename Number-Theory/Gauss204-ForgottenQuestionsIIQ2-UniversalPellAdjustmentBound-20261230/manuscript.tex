@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A universal Pell-adjustment bound for Gauss's algorithm for indefinite binary quadratic forms}
+\author{Blake Stone}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Gauss proposed examining nearby Pell automorphs to simplify the equivalence transformation between indefinite binary quadratic forms given by his reduction algorithm. In the norm-minimization formulation of Question~2 in \emph{Forgotten open questions II}, we prove that a finite universal search interval suffices. Every minimizing exponent has absolute value at most $14$ for each of the Frobenius, maximum-entry and entrywise $\ell^1$ norms; for the Frobenius norm alone, $13$ suffices. The argument controls the distortion during the nonperiodic reduction prefix by simultaneous monotonicity of two real embeddings. The sharp universal value remains undetermined.
+\end{abstract}
+\section{Statement and conventions}
+Let $f=(a,b,c)$ denote $aX^2+2bXY+cY^2$ with integral coefficients $a,b,c$ in Gauss's convention, positive nonsquare determinant $D=b^2-ac$, and content $m=\gcd(a,2b,c)$. Let $f,F$ be properly equivalent. Following the formulation and accompanying program in \cite{forgotten,code}, let $M_0=M_1PM_2^{-1}$ be Gauss's transformation from $f$ to $F$: reduce both forms by article~183, then walk forward along the reduced period from the first reduced output to the second by article~196 \cite{gauss}. The convention is to leave an initially reduced form unchanged; otherwise take right neighbors until the first $|c'|\ge |a'|$. A right neighbor has
+\[
+ a'=c,\quad b'\equiv-b\pmod{|c|},\quad
+ \sqrt D-|c|<b'<\sqrt D,\quad c'=(b'^2-D)/a',
+\]
+with change of basis $\left(\begin{smallmatrix}0&-1\\1&(b+b')/c\end{smallmatrix}\right)$.
+Let $(t',u')$ be the least positive integral Pell solution $t'^2-Du'^2=m^2$, and put
+\[
+ U=\frac1m
+ \begin{pmatrix}
+ t'-bu'&-cu'\\au'&t'+bu'
+ \end{pmatrix},\qquad
+ \epsilon=(t'+\sqrt D\,u')/m.
+\]
+This is the fundamental automorph in the question.
+
+\begin{theorem}
+For each of the three norms $\|\cdot\|_F,\ \|\cdot\|_\infty,\ \|\cdot\|_1$, where the latter two respectively mean the maximum absolute entry and the sum of absolute entries, every integer minimizing $\|U^eM_0\|$ over $e\in\mathbb Z$ satisfies $|e|\le14$. For the Frobenius norm, every minimizing integer satisfies $|e|\le13$.
+\end{theorem}
+The bound is not asserted sharp. The source exhibits strict minimizers $e=-2$ in all three norms and asks whether $2$ always suffices. Our theorem answers its first question (existence of a finite universal bound); the sharp value and the classification of cases admitting exponent $2$ remain open.
+
+\section{The two real embeddings}
+Divide the forms by $m$ and write $\delta=\sqrt D/m$. Henceforth $a,c$ are integers, $b$ is half-integral, and $4\delta^2$ is a positive nonsquare discriminant congruent to $0$ or $1$ modulo $4$. In particular $\delta\ge\sqrt5/2$ and $\epsilon>2\delta$.
+
+Factor the normalized form on an oriented lattice into real covectors $x,y$, ordered so that $xy=f/m$ and the determinant of their evaluation rows on an oriented lattice basis is $2\delta$. For a reduction sequence, write its bases $(v_i,v_{i+1})$, so
+\[
+ v_{i+2}=-v_i+k_i v_{i+1},\qquad k_i\in\mathbb Z.
+\]
+Write $x_i=x(v_i)$, $y_i=y(v_i)$ and $X_i=|x_i|$, $Y_i=|y_i|$. These magnitudes are nonzero by nonsquareness of the determinant. The form coefficients in that basis satisfy
+\[
+ a_i=x_i y_i,\quad c_i=x_{i+1}y_{i+1},\quad
+ x_i y_{i+1}=b_i+\delta,\quad y_i x_{i+1}=b_i-\delta.
+\]
+After the first step, the defining asymmetric interval for $b_i$ implies, for every $i\ge1$,
+\begin{equation}
+ X_{i+1}<X_i,\qquad y_i x_{i+1}<0. \label{asym}
+\end{equation}
+Indeed $X_{i+1}/X_i=(\delta-b_i)/|a_i|<1$.
+
+For a basis satisfying \eqref{asym}, the form is reduced if and only if $a_i,a_{i+1}$ have opposite signs and $Y_{i+1}\ge Y_i$. Opposite signs are equivalent to $x_i y_{i+1}>0$. In that case $Y_{i+1}/Y_i=(\delta+b_i)/|a_i|$. The conditions give precisely $\delta-b_i<|a_i|\le\delta+b_i$ and $0<b_i<\delta$ (positivity of $b_i$ follows from $X_iY_{i+1}>Y_iX_{i+1}$). Conversely these are the reduced conditions and imply the stated embedding inequalities.
+
+We use the classical facts proved by Gauss: article~183 gives a reduced output, articles~187 and~193 give reduced periodicity and a common period for properly equivalent reduced forms, and article~198 identifies a full reduced period matrix with a fundamental Pell automorph, up to sign and inversion. In our embedding order, along a full forward reduced period the magnitudes $X$ are multiplied by $\epsilon^{-1}$ and the magnitudes $Y$ by $\epsilon$. The order follows from \eqref{asym} and the two reciprocal eigenvalues.
+
+For reference put
+\[
+ R_i=\frac{\sqrt{Y_i^2+Y_{i+1}^2}}{\sqrt{X_i^2+X_{i+1}^2}}.
+\]
+Along the reduced path, $R_i$ increases and one full period multiplies it by $\epsilon^2$. Thus any forward arc of length less than a period increases $R_i$ by at most that factor.
+
+\section{Controlling the nonperiodic prefix}
+Let $t$ be the first reduced index. If $t=0$, the reduction convention stops immediately. Otherwise let $r\ge t$ be the index actually returned by the algorithm. The inequalities $|a_{i+1}|<|a_i|$ hold for $1\le i<r$, by the stopping rule. Strict decrease cannot persist throughout a whole reduced period, so $r-t$ is less than a period. Consequently
+\begin{equation}
+ 1\le R_r/R_t\le\epsilon^2. \label{overshoot}
+\end{equation}
+
+\begin{lemma}
+For $1\le i<t$ both magnitudes decrease strictly in the forward direction: $X_i>X_{i+1}$ and $Y_i>Y_{i+1}$.
+\end{lemma}
+\begin{proof}
+The assertion for $X$ is \eqref{asym}. If $a_i,a_{i+1}$ have opposite signs, then $Y_{i+1}\ge Y_i$ would imply that the form at $i$ was already reduced. Otherwise set $s_i=y_i/x_i$. The determinant identity yields
+\[
+ s_{i+1}-s_i=\frac{2\delta}{x_i x_{i+1}}.
+\]
+The increment has sign opposite to $s_i$ by \eqref{asym}, while $s_{i+1},s_i$ have the same sign because $a_{i+1},a_i$ do. Therefore $|s_i|>|s_{i+1}|$, and $X_i>X_{i+1}$ gives $Y_i>Y_{i+1}$.
+\end{proof}
+
+At the first reduced index $t$, write
+\[
+ u=\frac{X_{t+1}}{X_t}=\frac{\delta-b_t}{|a_t|}\in(0,1),
+ \quad
+ v=\frac{Y_{t+1}}{Y_t}=\frac{\delta+b_t}{|a_t|}\in[1,2\delta].
+\]
+Set $\kappa=1/(32\delta^2)$. We claim
+\begin{equation}
+ \min\{u,1-u,\operatorname{dist}(v,\mathbb Z)\}\ge\kappa. \label{gaps}
+\end{equation}
+The product $(\delta-b_t)(\delta+b_t)=|a_ta_{t+1}|$ gives $u\ge1/(2\delta)$. For $1-u$, rationalize $|a_t|+b_t-\delta$: its numerator after rationalization is a nonzero multiple of $1/4$, and the denominator including $|a_t|$ is at most $(4\delta)(2\delta)$. Similarly for the distance from $v$ to an integer $j$ nearest to it, $|b_t-j|a_t||\le\delta+|a_t|/2\le2\delta$. Rationalizing $|\delta+b_t-j|a_t||$ gives numerator at least $1/4$ and denominator at most $3\delta$, then dividing by $|a_t|\le2\delta$ gives an even stronger bound. This proves \eqref{gaps}.
+
+Suppose $t\ge2$. In the first backward step, $v_{t-1}=k_{t-1}'v_t-v_{t+1}$ for an integer $k_{t-1}'$. By the lemma, each of $X_{t-1},Y_{t-1}$ exceeds its corresponding magnitude at $t$. By \eqref{gaps} their increments are at least $\kappa X_t,\kappa Y_t$. For subsequent backward steps, use the elementary fact that if $A>B>0$ and $|jA\pm B|>A$, with integer $j$, the increment is at least $\min(B,A-B)$: in the additive case it is at least $B$, and in the subtractive case $|j|\ge2$. Induction using the lemma gives
+\[
+ X_i-X_{i+1}\ge\kappa X_t,\quad Y_i-Y_{i+1}\ge\kappa Y_t
+ \qquad(1\le i<t).
+\]
+The determinant identity now telescopes:
+\begin{align*}
+ |s_i-s_t|
+ &\le 2\delta\sum_{j=i}^{t-1}\frac1{X_jX_{j+1}}\\
+ &\le \frac{2\delta}{\kappa X_t}
+       \sum_{j=i}^{t-1}(X_{j+1}^{-1}-X_j^{-1})
+ \le\frac{2\delta}{\kappa X_t^2}.
+\end{align*}
+Since $X_tY_t=|a_t|\ge1$, dividing by $|s_t|$ shows
+$|s_i|/|s_t|\le1+64\delta^3$. Applying the same argument to reciprocal slopes (whose signed difference has numerator $-2\delta$ and denominator $y_jy_{j+1}$) gives
+\begin{equation}
+ \max\{|s_i|/|s_t|,|s_t|/|s_i|\}\le1+64\delta^3
+ \qquad(1\le i\le t). \label{slopes}
+\end{equation}
+This holds also for $t=1$, where no telescoping is needed.
+
+\begin{lemma}
+One full source reduction from an arbitrary initial form to its reduced output satisfies
+\[
+ |\log(R_0/R_r)|<12\log\epsilon.
+\]
+\end{lemma}
+\begin{proof}
+The case $t=0$ is immediate, so assume $t\ge1$. The first inverse step $v_0=k_0v_1-v_2$ may not be monotonically increasing. For either covector, the Euclidean norm of its evaluations on $(v_0,v_1)$ equals its magnitude at $v_1$ times $G(k_0,w)=\sqrt{(k_0-w)^2+1}$, where $w$ is its signed ratio at $v_2$ and $v_1$. We have $|w_x|<1$ by \eqref{asym} and $|w_y|\le2\delta$ by the first lemma if $t>1$, or by reducedness if $t=1$. The triangle inequality in both directions gives
+\[
+ (1+|w|)^{-1}\le G(k,w)/G(k,0)\le1+|w|.
+\]
+It follows that $R_0/|s_1|$ and its reciprocal are bounded by $2(1+2\delta)$. At $t$ the ratio $R_t/|s_t|=\sqrt{1+v^2}/\sqrt{1+u^2}$ lies between $1$ and $\sqrt{1+4\delta^2}$. Combine this with \eqref{slopes} to get
+\[
+ \max(R_0/R_t,R_t/R_0)
+ \le 2(1+2\delta)(1+64\delta^3)\sqrt{1+4\delta^2}
+ \le1170\delta^5<\epsilon^{10}.
+\]
+Here $\delta\ge\sqrt5/2$, $\epsilon>2\delta$, and $1024\delta^5>1170$. Finally apply \eqref{overshoot}.
+\end{proof}
+
+\section{Minimization in all three norms}
+Realize both original bases in a common oriented lattice, so the second is the first changed by $M_0=M_1PM_2^{-1}$. Their reduced output bases are then related by the forward reduced walk $P$. If $R_A,R_B$ denote the $R$ ratios of the two original bases, the last lemma bounds each reduction distortion by $\epsilon^{12}$, and the intervening forward arc contributes at most $\epsilon^2$. Thus
+\begin{equation}
+ |\log(R_A/R_B)|<26\log\epsilon. \label{total}
+\end{equation}
+
+Let the two coordinate matrices be $A$ and $B$, whose rows are the covector evaluations $x_A,y_A$ and $x_B,y_B$. We have $M_0=A^{-1}B$ and $\det A=\det B=2\delta$. The fundamental automorph on the first basis is conjugate by $A$ to $\operatorname{diag}(\epsilon,\epsilon^{-1})$ or its inverse. Direct multiplication gives
+\[
+ \|U^eM_0\|_F^2=A_0\epsilon^{\pm2e}+B_0\epsilon^{\mp2e}+C_0,
+\]
+where
+\begin{align*}
+ A_0&=\|y_A\|^2\|x_B\|^2/(2\delta)^2,&
+ B_0&=\|x_A\|^2\|y_B\|^2/(2\delta)^2,\\
+ C_0&=-2(x_A\cdot y_A)(x_B\cdot y_B)/(2\delta)^2.
+\end{align*}
+Here both leading coefficients are positive and $|C_0|\le2\sqrt{A_0B_0}$. The real minimizer $e_*$ of the displayed function has
+\[
+ |e_*|=\frac{|\log(R_A/R_B)|}{2\log\epsilon}<13.
+\]
+The squared norm is exactly
+\[
+ F^2(e)=2\sqrt{A_0B_0}\cosh(2\log\epsilon(e-e_*))+C_0 .
+\]
+Hence every Frobenius-minimizing integer is nearest to $e_*$, proving the bound $13$.
+
+Choose any integer $e_0$ nearest to $e_*$. For $|e-e_*|\ge2$, we have
+\[
+ F^2(e)\ge2\sqrt{A_0B_0}(\cosh(4\log\epsilon)-1)
+ >4F^2(e_0).
+\]
+Indeed $F^2(e_0)\le2\sqrt{A_0B_0}(\cosh(\log\epsilon)+1)$, and for $c_*=\cosh(\log\epsilon)>3/\sqrt5$,
+\[
+ \frac{\cosh(4\log\epsilon)-1}{\cosh(\log\epsilon)+1}
+ =8c_*^2(c_*-1)>4 .
+\]
+Since $F/2\le\|\cdot\|_\infty\le F$ and $F\le\|\cdot\|_1\le2F$, any such $e$ gives a strictly worse value in either of these other norms than $e_0$. All three norms tend to infinity in both directions, and therefore attain their integer minima. Every minimizing integer satisfies $|e-e_*|<2$, and by \eqref{total} this implies $|e|<15$, or $|e|\le14$. This proves the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{gauss} C. F. Gauss, \emph{Disquisitiones arithmeticae} (1801), articles 162, 183, 187, 193, 196 and 198, especially the fundamental-unit derivation in article 198. Collected works reproduction: \href{https://hexagonmath.org/pdf/2612.00714v3}{Hexagon 2612.00714v3}.
+\bibitem{forgotten} \emph{Forgotten open questions II: Twenty more problems from classical works, al-Battani to Ernst Steinitz}, coordinated by F. Alderliefste, \href{https://hexagonmath.org/pdf/2612.08091v1}{Hexagon 2612.08091v1}, December 26, 2026, Question 2.
+\bibitem{code} Accompanying source program \href{https://github.com/KokunoYumeto/forgotten-open-questions/blob/main/volume2/code/02_gauss204.py}{02\_gauss204.py}, with exact article 183 and article 196 conventions.
+\end{thebibliography}
+\end{document}
+

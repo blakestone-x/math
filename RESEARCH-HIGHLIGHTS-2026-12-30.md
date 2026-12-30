@@ -200,4 +200,9 @@
 
 | Probability | [Gaussian cluster finite-margin anticoncentration](Probability/Shen-GaussianNearOptimalClusters-ContrastOnly-FiniteMargin-Anticoncentration-20261230/README.md): contrast-only singular-value condition gives uniform all-margin order η^{k−1} with Gaussian width, no regression or covariance-sign restriction. |
 
+| Formal metric geometry | [Hilbert square exact integral in Lean](Geometry/AlvarezPaiva-VernicosYang-HilbertBallVolume-ExactUnitSquare-AndSmoothCovarianceExpansion-20261230/Lean/UnitSquare/README.md): 52 declarations establish literal real iterated-integral comparison and tangent slice-area identity; geometric identification remains in the paper. |
+| Probability | [Partial contrast-rank Gaussian cluster bound](Probability/Shen-GaussianNearOptimalClusters-GoodSubsetContrastRanks-CompleteExponentSpectrum-20261230/README.md): good-subset covering gives all-margin exponent r, and complete possible fixed-dimension upper-face exponent spectra. |
+| Convex geometry | [Inscribed polytope facet threshold](Geometry/Milo-InscribedPolytopeFacetBudget-MO484890-ExactVolumeRadiusThreshold-20261230/README.md): near-unit optimal volume radius if and only if m/n→∞, resolving the qualitative question even for arbitrarily slowly superlinear facets. |
+| Number theory | [Gauss simplest equivalence exponent](Number-Theory/Gauss204-ForgottenQuestionsIIQ2-UniversalPellAdjustmentBound-20261230/README.md): universal |e|≤14 for all integer minimizers of three norms, |e|≤13 Frobenius; sharp bound remains open. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

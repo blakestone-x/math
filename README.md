@@ -16,6 +16,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Convex geometry | [Inscribed polytope facet-budget threshold](Geometry/Milo-InscribedPolytopeFacetBudget-MO484890-ExactVolumeRadiusThreshold-20261230/README.md) | Optimal volume radius approaches one exactly when facets per dimension diverge, even at arbitrarily slowly superlinear budgets. |
+| Number theory | [Gauss's simplest equivalence exponent](Number-Theory/Gauss204-ForgottenQuestionsIIQ2-UniversalPellAdjustmentBound-20261230/README.md) | Uniform bound on all integer minimizing Pell adjustment exponents, answering Question 2(1) in Forgotten Open Questions II; exact best bound remains open. |
 | Number theory | [Rational spherical-angle classification](Number-Theory/AlBattani-RationalSphericalAngles-ForgottenQuestionsIIQ1-CompleteClassification-20261230/README.md) | Complete answer to Forgotten Open Questions II Question 1: exactly twelve nontrivial rational solutions; no solution with both latitudes nonzero and longitude difference other than 90°. |
 | Algebra | [Weber self-Bézoutiant image](Algebra/Weber-SelfBezoutiant-ExactRealImage-NinePolynomialSignTests-20261230/README.md) | Nine polynomial sign tests independent of degree characterize the exact real image and all fibers; minimal test count remains open. |
 | Metric geometry | [Hilbert cube volume asymptotics](Geometry/HilbertGeometry-CubeBusemannBalls-ExactIntegral-SharpHighDimensionAsymptotic-20261230/README.md) | Explicit unit-radius square comparison and sharp high-dimensional cube volume phase, including exponential departure from hyperbolic volume below a critical radius. |
