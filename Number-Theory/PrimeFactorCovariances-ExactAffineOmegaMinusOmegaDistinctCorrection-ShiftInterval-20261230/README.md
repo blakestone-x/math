@@ -17,3 +17,6 @@ Scope: no assertion about convergence of either individual raw covariance, raw i
 
 
 **[Rajchman and every finite convolution power](RajchmanAndAllConvolutionPowers/README.md).** Ambient Fourier transform vanishes uniformly at infinity under nonproportional forms, yet every finite convolution power is still carried by a set of Hausdorff dimension zero. No positive Fourier L^s integrability or polynomial decay; scalar prior for distinct ratio process credited. New concrete rational phase estimate uses classical Vaughan/Heath-Brown methods.
+
+
+**[Exact asymmetric endpoint phase diagram](ExactAsymmetricEndpointPhaseDiagram/README.md).** Exact logarithmic lower and sharply exponential upper small deviations for every fixed scalar affine/AP law. All nonzero fixed real projections of nonproportional forms: mixed-sign both extremes with explicit coefficient scaling; same-sign one logarithmic-power extreme with Euler prefactor. No joint vector endpoint or shrinking-ε sample-size claim.

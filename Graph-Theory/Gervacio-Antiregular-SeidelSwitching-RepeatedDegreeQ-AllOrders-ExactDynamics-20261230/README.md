@@ -15,3 +15,6 @@ Two independent internal mathematical reviews reconstructed the proof, and a sep
 [**All-order actual labelled and graph-isomorphism classification**](lean/README.md): every even and odd order, exact least preperiod and period, and the singleton. Six even and ten odd source modules contain 406 reported theorems; independent pinned root compilation and distinct importers produce matching 812 standard-or-fewer axiom reports. No admissions or new axioms. [Verification details](lean/VERIFICATION.md), [odd root replay](lean/odd-root-axiom-replay.txt), [portable build](lean/build.sh). This does not claim a hosted clean-checkout CI run, external peer review, or classification for unrelated selectors.
 
 The earlier signed-walk, actual-even, and even-isomorphism releases are now subsumed by the full formal package. The prose proof and exact finite replay remain available above.
+
+
+**Independent clean-source portable replay:** the coordinating verifier then checked all 33 source, importer and build-script Git blob IDs against immutable commit `cc33e14bea49420e6e3c38674086ccc475d05cfb` and ran the exact portable wrapper in a fresh local source/build directory using prepared pinned dependencies. Exit 0, 406 declarations and 812 matching axiom reports. [Full receipt](lean/clean-source-portable-replay.txt). No hosted CI run is claimed.

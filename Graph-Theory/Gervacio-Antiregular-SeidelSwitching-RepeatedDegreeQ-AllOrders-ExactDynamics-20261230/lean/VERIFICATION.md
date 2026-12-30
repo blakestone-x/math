@@ -37,3 +37,6 @@ The Mathlib manifest dependency revisions were checked directly:
 Portable build.sh syntax checked with bash -n; its report validator was independently executed against all actual root replay logs and passed exact per-module report counts and equality. The script itself was not rerun end-to-end by this read-only worker; root's separate fresh replay is the actual compile evidence. No network operations in build.sh; requires prepared Mathlib cache and package dependencies.
 
 Complete mathematical scope: actual canonical graph initial condition and Q selector, labelled T/P all orders n>=2, arbitrary graph isomorphism T/P all orders n>=2, fixed singleton. No proof of unrelated selector R or arbitrary initial graphs; human review and novelty remain separate.
+
+
+Subsequent independent verifier replay: fresh local source directory with all 33 Git blob IDs matched against immutable public commit `cc33e14bea49420e6e3c38674086ccc475d05cfb`. The exact portable wrapper exited 0 using locally prepared pinned dependencies. Its validator passed all 406 theorem declarations and 812 matching source/importer reports. [Full receipt](clean-source-portable-replay.txt). This is a local clean-source reproduction, not hosted CI.

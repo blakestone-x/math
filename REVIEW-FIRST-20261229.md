@@ -4,6 +4,26 @@
 
 
 
+## Selected current highlights, ranked for outside review (29 December, 20:04 CST)
+
+Provisional editorial selection of breadth, exact open-question relevance and checking strength. This is not human peer review or a claim of global priority. Each link explains the exact scope and prior credit.
+
+1. **[Prime-factor covariance program](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/README.md).** Uniform unconditional covariance correction, affine/AP joint laws of dimension zero but full-dimensional support, Fourier vanishing yet no convolution smoothing, exact asymmetric endpoint laws. Not raw correlation convergence or Chowla. [Endpoint constants](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/ExactAsymmetricEndpointPhaseDiagram/README.md).
+2. **[All-order Seidel-switching classification](Graph-Theory/Gervacio-Antiregular-SeidelSwitching-RepeatedDegreeQ-AllOrders-ExactDynamics-20261230/README.md).** Complete Q-selector labelled and isomorphism dynamics, 406 mathematical Lean declarations and 812 matching reports. Fresh local portable reproduction of all 33 GitHub source/check/build files verified.
+3. **[Prime-subset correlation spectra and inverse compactification](Number-Theory/Krishnamoorthy-Chowla-LargePrimeSubsets-Counterexample-ExactBinaryCorrelationSpectrum-AllShifts-20261230/JointProfilesAndInverseLaw/README.md).** Exact counterexample to the proposed large-prime subset Chowla extension, character-pretentious weak laws. Ordinary all-prime Chowla remains open.
+4. **[Every finite prime-factor residue word occurs frequently](Number-Theory/Caolin-PrimePowerAdditiveFunctions-AllFiniteAbelianPatterns-PositiveNaturalLowerDensity-20261229/README.md).** Positive lower density, not equidistribution; see [credited conditional fixed-residue consequence](Number-Theory/ConditionalCorollaries/Pouly-WangYi-MixedPrimeFactorResidues-SquareDefectLaw-20261230/README.md) for more recent priority correction.
+5. **[Norin high-dimensional brambles](Topology/Norin-HighDimensionalBramble-Q61-AllFixedDimensions-SharpOrder-DenseConeCleaning-20261230/README.md).** Matching polynomial order every fixed dimension, new scope d≥4; exact coefficient open.
+6. **[Odd-deck midpoint shuffle](Probability/Jiang-AdhesiveMidpointShuffle-OddDecks-Unglued-PolynomialMixing-CyclicFourier-NonreversibleTrace-20261230/README.md).** Source's untreated odd p=0 upper now polynomial, no sharp cutoff claim.
+7. **[Universal parabolic rare-innovation laws](Probability/Khomidov-ParabolicBinaryAR1-AllNeutralOrders-RareInnovationDimensionScalingAndMomentTrichotomy-20261230/README.md).** Dimension limit, all-moment scaling and small-level tails for explicit regularity/neutral order. No all-bias arbitrary-overlap classification.
+8. **[Stochastic multiplication architecture comparison](Mathematical-Physics/AndersonMoon-StochasticArithmetic-BalancedVsChain-AllInputMeans-ExactExponentialVarianceSeparation-20261230/README.md).** Strict exponential balanced-versus-chain covariance/variance separation at every common positive mean, rational certificate; not hardware or finite-n universal claim.
+
+## Recent dated release ledger
+
+### 20:04 CST — Exact asymmetric endpoint laws; clean-source full Lean replay
+
+- **[Prime-factor correction projection endpoints](Number-Theory/PrimeFactorCovariances-ExactAffineOmegaMinusOmegaDistinctCorrection-ShiftInterval-20261230/ExactAsymmetricEndpointPhaseDiagram/README.md).** Unrestricted scalar lower probability ~2 exp(−γ)/log(1/ε), upper negative log probability ~(3+2√2)/(ε log(1/ε)). All nonproportional fixed affine-projection signs give exact phase and constants, with actual local AP endpoints. Dual mathematical reviews, classical Weingartner/Garcia adjacent credits.
+- **[Full Seidel exact portable clean-source replay](Graph-Theory/Gervacio-Antiregular-SeidelSwitching-RepeatedDegreeQ-AllOrders-ExactDynamics-20261230/lean/clean-source-portable-replay.txt).** 33 immutable Git blobs matched; local fresh wrapper EXIT0, 406/812, no hosted CI.
+
 ### 19:42 CST — Uniform quantitative solution for convex monohedral facets
 
 - **[Sharp-order scalar triangle bound and general polygon finite enumeration](Geometry/Georgiou-MonohedralConvexPolygonFacets-UniformSharpInverseAngleBound-ExactEnumeration-20261230/README.md).** Uniform face/vertex count (O(1/\alpha_{min})) for congruent triangular, quadrilateral and pentagonal maximal facets. Scalene lower-order construction and stronger isosceles prior credited; exact finite algebraic shape tests, not a closed-form classification. Two independent internal cold checks; [manuscript](Geometry/Georgiou-MonohedralConvexPolygonFacets-UniformSharpInverseAngleBound-ExactEnumeration-20261230/manuscript.pdf).
@@ -42,7 +62,7 @@
 
 - **[Jiang §13.3 odd case: first polynomial upper in the screened literature](Probability/Jiang-AdhesiveMidpointShuffle-OddDecks-Unglued-PolynomialMixing-CyclicFourier-NonreversibleTrace-20261230/README.md).** Every odd n, p=0, irreducible/aperiodic; squared-operator gap Ω(n^-9/2) and TV upper O(n^(9/2)(log n+log(1/ε))) via near-central commutators, cyclic Fourier comparison, full transposition spectrum and nonnormal trace inequality. Two independent cold audits plus exact diagnostics n=3..401; no cutoff/sharp exponent or positive-adhesion claim. [Paper](Probability/Jiang-AdhesiveMidpointShuffle-OddDecks-Unglued-PolynomialMixing-CyclicFourier-NonreversibleTrace-20261230/manuscript.pdf).
 
-## Selected current highlights, ranked for outside review (29 December, 18:46 CST)
+### Earlier ranked shortlist snapshot (29 December, 18:46 CST)
 
 This is a provisional editorial shortlist from today's work, not a claim of most important work across all mathematics. All are internally audited research candidates, not external peer review. The exact theorem and prior scope are in each linked packet.
 
@@ -51,6 +71,7 @@ This is a provisional editorial shortlist from today's work, not a claim of most
 3. **[Universal phase-boundedness recognition](Computer-Science/DelpyMuschollSutre-UniversalPhaseBoundedness-ExactSpaceComplexity-MonitoredFirstOverflowAndTriggeredOscillator-20261230/README.md).** Exact complexity of the CONCUR 2026 open recognition question, fixed and variable phase bounds.
 4. **[Stationary laws under all summable rank-deletion rates](Probability/VargheseGrahamStarr-MultirankThinning-StationaryTransforms-RegularVariationAttraction-20261230/SummableRatesFullInvariantClassification/README.md).** Explicit classification, arbitrary underlying stationary increment environments; distinct from independent unit-rate thinning.
 5. **[Growing-riffle optimal score law](Probability/KrityakierneThanatipanonda-RiffleGuessing-GrowingSublinearPackets-OptimalScore-UniformHalfNormalLimit-20261230/README.md).** Uniform growing sublinear regime, not the fixed-shuffle solution already in prior work.
+
 
 The remaining dated entries below are a running research ledger, with exact source, status and limitations.
 

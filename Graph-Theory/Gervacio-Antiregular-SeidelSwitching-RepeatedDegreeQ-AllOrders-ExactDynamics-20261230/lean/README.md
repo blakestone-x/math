@@ -84,3 +84,6 @@ MATHLIB_ROOT=/absolute/path/to/mathlib LEAN_BIN=/absolute/path/to/lean bash buil
 ```
 
 The build verifies the toolchain and all Mathlib manifest dependency revisions, uses a fresh output directory, compiles all sixteen source modules in dependency order and then separately re-imports each using its matching Check module. It asserts every per-module report count, rejects warnings and nonstandard axiom names, and leaves logs and fresh .olean files for inspection. The expensive exact small odd trace certificate is checked by ordinary kernel reduction; allow several minutes. No network is accessed by the script, and no existing source or pinned dependency tree is modified.
+
+
+**Clean-source replay (30 December):** All 33 source, importer and build files matched immutable GitHub commit `cc33e14bea49420e6e3c38674086ccc475d05cfb`. The exact portable wrapper ran in a fresh local directory with the prepared pinned dependency tree, exit 0 and 812 matched reports. [Full replay receipt](clean-source-portable-replay.txt); no hosted CI claim.
