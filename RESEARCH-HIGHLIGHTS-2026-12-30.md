@@ -123,4 +123,6 @@
 
 | Geometric analysis | [Nondegenerate DC aura sums](Geometry/PokornyRataj-WDC-AuraSum-Problem102-ExactDimensionThreshold-20261230/README.md): exact ambient dimension threshold for the same-set sum question from Pokorný–Rataj Problem 10.2 (2013); positive in d≤2, explicit convex-polytope counterexamples in d≥3. |
 
+| Extremal combinatorics | [Weighted judicious hypergraph partitions](Combinatorics/LinZeng-BollobasThomason-JudiciousPartitions-FullEquality-ExplicitUniformGap-20261230/README.md): complete equality classification for Lin–Zeng’s weighted Bollobás–Thomason lower bound, and explicit uniform strict improvement for diffuse weights and bounded edge sizes. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)
