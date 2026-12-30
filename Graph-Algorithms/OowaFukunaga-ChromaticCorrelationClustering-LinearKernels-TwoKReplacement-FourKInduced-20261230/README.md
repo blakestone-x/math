@@ -7,3 +7,5 @@ The proof develops a colored version of the closed-neighborhood replacement rule
 [Read the manuscript](manuscript.pdf) · [Verification and sources](VERIFICATION.md)
 
 For fixed no-instances one may use a three-vertex monochrome path at budget zero; the literal output bound including that convention is max(2k,3). The positive-integer version has polynomial bits, while binary rational weights in the induced version admit a separate polynomial-bit compression.
+
+[Lean: literal 2k replacement and 4k induced reduction rules (96 declarations)](Lean/CCC/README.md). Both weighted leaf and unweighted clique replacement graphs, budget equivalence and size charge are formalized; iteration runtime and bit compression remain in the manuscript.
