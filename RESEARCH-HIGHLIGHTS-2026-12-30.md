@@ -137,4 +137,6 @@
 | Probability/statistics | [Star-chain hitting-CDF bootstrap](Probability/AthreyaFuh-StarChain-HittingCDFBootstrap-ExactNormalShiftCriterion-UnbiasedCorrection-20261230/README.md): exact normal-shift criterion for arbitrary heterogeneous fixed complete-cycle star chains and all finite threshold vectors, universal observable unbiased correction. |
 | Metric geometry | [Arbitrary inverse Lipschitz current systems](Geometry/PeralesSormani-ArbitraryInverseLipschitzCurrentSystems-VolumePreservingIntrinsicFlatConvergence-20261230/README.md): full volume-preserving intrinsic-flat convergence under compatible 1-Lipschitz exact current pushforwards, canonical supremum-metric inverse-limit current. |
 
+| Analytic number theory | [Squarefree Legendre sums: a Fourier-flip obstruction](Number-Theory/Nosal-SquarefreeLegendreSums-Conjecture1-Disproof-NonvanishingLongMean-20261230/README.md): unconditional nonzero smooth long-range mean, a proportional-window square-root first-moment lower bound, and disproof of Nosal Conjecture 1 at q=1/2. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

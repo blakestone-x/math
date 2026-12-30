@@ -16,6 +16,7 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
+| Analytic number theory | [Squarefree Legendre sums: a Fourier-flip obstruction](Number-Theory/Nosal-SquarefreeLegendreSums-Conjecture1-Disproof-NonvanishingLongMean-20261230/README.md) | Disproves Nosal Conjecture 1 in the long range by an unconditional nonzero smooth average and a proportional-window square-root lower bound. |
 | Algorithms and complexity | [Asymmetric traveling salesman below average](Theoretical-Computer-Science/GutinPatel-AsymmetricTSP-BelowAverage-FullSingleExponentialFPT-20261230/README.md) | Deterministic single-exponential fixed-parameter algorithm and witness construction, answering Gutin–Patel Problem 7.1 (2016) and Gutin–Mnich Open Problem 8. |
 | Convex geometry | [Floating-body homotheties](Geometry/FishRyaboginSunYaskin-FloatingBodyHomothety-HalfVolumeSequence-AllConvexBodies-20261230/README.md) | In every dimension, a sequence of homothetic floating bodies approaching half volume forces an ellipsoid, without regularity or fixed-center assumptions. |
 | Graph algorithms | [Disjoint Shortest Paths on chordal graphs](Graph-Algorithms/MenasheZehavi-DisjointShortestPaths-Chordal-DiameterThree-NPComplete-20261230/README.md) | NP-completeness on diameter-three chordal graphs with distinct simplicial terminals, answering Menashe–Zehavi’s hardness question. |
