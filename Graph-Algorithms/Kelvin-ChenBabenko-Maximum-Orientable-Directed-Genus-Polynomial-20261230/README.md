@@ -16,3 +16,5 @@ The two diagnostics check the routing algebra separately from the proof; they ar
 [Proof PDF](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md). Two independent analytic reviews passed.
 
 **Size-optimal routing refinement:** the independently audited [compact joint routing companion](Order-Optimal-Compact-Joint-Routing/README.md) replaces the quadratic switch gadget with Θ(d log d) switches at each degree d, preserving the exact 0/1 local optimum and reducing the expanded graph size to O(m log m). The matching lower bound is only for the universal binary-switch model, not all genus algorithms. No new end-to-end runtime claim.
+
+**Direct degree-two partition formula:** a separate independently audited [quotient-cycle companion](Degree-Two-Direct-Partition-Cycle-Quotient/README.md) gives the static original-graph cut/partition expression asked for by Chen in the indegree/outdegree-two case, using an exact head-separation cost valid for arbitrary balanced digraphs. It does not assert the formula for arbitrary degrees.
