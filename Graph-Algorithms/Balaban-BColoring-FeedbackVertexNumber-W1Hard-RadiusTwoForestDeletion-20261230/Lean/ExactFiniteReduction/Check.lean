@@ -1,0 +1,33 @@
+import BalabanForest
+
+#print axioms BalabanForest.adj_symm
+#print axioms BalabanForest.adj_irrefl
+#print axioms BalabanForest.anchor_distinct
+#print axioms BalabanForest.ctrl_injective
+#print axioms BalabanForest.relevant_item_selector
+#print axioms BalabanForest.witness_cover_bound
+#print axioms BalabanForest.witness_two_neighbors
+#print axioms BalabanForest.K_large
+#print axioms BalabanForest.weight_le_total
+#print axioms BalabanForest.selector_not_witness
+#print axioms BalabanForest.base_minus_not_witness
+#print axioms BalabanForest.leaf_not_witness
+#print axioms BalabanForest.pickBin_eq
+#print axioms BalabanForest.relevant_candidate_cover
+#print axioms BalabanForest.relevant_card
+#print axioms BalabanForest.candidate_card
+#print axioms BalabanForest.all_candidates_witness
+#print axioms BalabanForest.named_injective
+#print axioms BalabanForest.named_anchor
+#print axioms BalabanForest.anchor_range
+#print axioms BalabanForest.anon_card
+#print axioms BalabanForest.anonymous_not_anchor
+#print axioms BalabanForest.anon_neighbor_saturation
+#print axioms BalabanForest.base_card
+#print axioms BalabanForest.base_palette
+#print axioms BalabanForest.other_card
+#print axioms BalabanForest.bin_outside_card
+#print axioms BalabanForest.bin_palette
+#print axioms BalabanForest.missing_color_item
+#print axioms BalabanForest.bin_weight_ge
+#print axioms BalabanForest.exact_packing_sound

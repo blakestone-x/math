@@ -1,0 +1,29 @@
+import BalabanComplete
+
+#print axioms BalabanComplete.active_card
+#print axioms BalabanComplete.inactive_card
+#print axioms BalabanComplete.item_anon
+#print axioms BalabanComplete.item_col_active
+#print axioms BalabanComplete.item_col_inactive
+#print axioms BalabanComplete.active_surj
+#print axioms BalabanComplete.inactive_surj
+#print axioms BalabanComplete.pack_BW
+#print axioms BalabanComplete.pal_card
+#print axioms BalabanComplete.baseForbidden_inj
+#print axioms BalabanComplete.itemForbidden_inj
+#print axioms BalabanComplete.pal_named
+#print axioms BalabanComplete.pal_anchor_proper
+#print axioms BalabanComplete.base_leaf_ne_own
+#print axioms BalabanComplete.item_leaf_ne_own
+#print axioms BalabanComplete.item_leaf_ne_ctrl
+#print axioms BalabanComplete.pal_link_proper
+#print axioms BalabanComplete.pal_proper
+#print axioms BalabanComplete.named_neighbor
+#print axioms BalabanComplete.star_witness
+#print axioms BalabanComplete.ctrl_witness
+#print axioms BalabanComplete.bin_witness
+#print axioms BalabanComplete.base_plus_witness
+#print axioms BalabanComplete.active_item_witness
+#print axioms BalabanComplete.every_palette_witness
+#print axioms BalabanComplete.exact_packing_complete
+#print axioms BalabanComplete.exact_packing_iff
