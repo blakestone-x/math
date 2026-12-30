@@ -253,4 +253,8 @@
 | Number theory | [Euler–Ramanujan quadratic identities](Number-Theory/Vorobtsov-EulerRamanujan-QuadraticIdentities-ExactConicEndpointClassification-And172System-20261230/README.md): complete rank-three endpoint criterion, exact equivalence of known conics, and positive-base w=172 system with sharp max coefficient 268. |
 | Probability | [Positive infinitely divisible chains](Probability/Grabchak-PositiveIDChainability-ArbitraryMassSequences-AllCycles-SymbolicDynamics-20261230/README.md): realizes arbitrary positive mass and mean itineraries, classifies finite cycles, and conjugates compact mean alphabets to the full one-sided shift. |
 
+| Convex geometry | [Haar volume of approximate linear symmetries](Geometry/AlvarezPaiva-NearSymmetryHaarVolume-MO160754-ExactAffineAsymptotic-AndSimplexMinimizerCounterexamples-20261230/README.md): exact general near-identity asymptotic, negative barycentered simplex minimizer, and vanishing at every boundary basepoint, addressing the 2014 questions. |
+| Probability | [Real infinitely divisible chains](Probability/BarLevLetac-RealIDChainability-AllMeanVarianceItineraries-Cycles-CharacteristicAndLaplace-20261230/README.md): arbitrary mass, mean and variance itineraries, periodic classification, full symbolic shift and characteristic-function extension. |
+| Formal mathematics | [Cubic feasibility metric construction](Geometry/AlvarezPaiva-PolyhedralGeodesicEquality-PolynomialRidgeClassification-Dodecahedron-20261230/Lean/CubicPotential/README.md): 46 Lean declarations for actual metric axioms, exact triangle equality and nontranslation invariance under the stated finite geometric hypotheses. |
+
 [Research portfolio](README.md) · [Catalog](RESEARCH-CATALOG.md)

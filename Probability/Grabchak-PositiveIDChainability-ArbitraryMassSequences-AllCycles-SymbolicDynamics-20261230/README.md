@@ -8,3 +8,6 @@ An intrinsic formal-moment criterion characterizes infinite chainability for mom
 
 [Paper (PDF)](manuscript.pdf) · [LaTeX](manuscript.tex)
 
+## Second-order real-line companion
+
+[Characteristic and Laplace chains with arbitrary mean/variance itineraries](../BarLevLetac-RealIDChainability-AllMeanVarianceItineraries-Cycles-CharacteristicAndLaplace-20261230/README.md).

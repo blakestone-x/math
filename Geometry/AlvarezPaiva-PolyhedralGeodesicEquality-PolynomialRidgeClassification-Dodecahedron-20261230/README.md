@@ -13,3 +13,5 @@ Source: [Álvarez Paiva, MathOverflow 162901 (2014)](https://mathoverflow.net/qu
 ## Rigidity criterion and algorithm
 
 [Appendix (PDF)](appendix.pdf) · [LaTeX source](appendix.tex): exact two-way equality iff every edge ridge is strictly increasing; a finite cubic linear program decides translation rigidity and an additional finite cone decides scalar rigidity. Every centrally symmetric simplicial dual polytope in dimension at least three is scalar-rigid.
+
+[Lean 4 cubic metric construction](Lean/CubicPotential/README.md): actual metric and nontranslation theorem under the explicit finite graph conditions.
