@@ -7,3 +7,5 @@ The theorem supplies all intermediate distances in this range for Question 5.1 o
 The proof is elementary: split shared and exclusive agreements, bound forbidden injections via a rook board, and compare using a strict union bound and Vandermonde's identity.
 
 Includes standalone TeX and two exact diagnostics (original JS and independent Python). See VERIFICATION.md for scope and numerical counts. Two independent analytical reviews passed.
+
+**Improved alphabet threshold:** [strict distance-one reconstruction at n≥k−r+min(k,2r)+3](Improved-Alphabet-Threshold/README.md), used together with the original range; no full small-alphabet assertion.
