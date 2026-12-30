@@ -1,0 +1,30 @@
+import BarthLocalTable
+
+#print axioms Barth.vStar_residual_twice
+#print axioms Barth.halfD_twice
+#print axioms Barth.odd_power_cancel_two
+#print axioms Barth.indexD_of_two_dvd
+#print axioms Barth.actual_pair_from_dvd
+#print axioms Barth.class_val_drop_one
+#print axioms Barth.class_val_no_drop
+#print axioms Barth.oddprime_two_unit
+#print axioms Barth.power_dvd_pt
+#print axioms Barth.indexD_dvd_factor
+#print axioms Barth.residual_dvd_odd
+#print axioms Barth.prime_unit_tail_two
+#print axioms Barth.class_type_prime_pair
+#print axioms Barth.class_type_prime_single
+#print axioms Barth.actual_pair_odd_remainder
+#print axioms Barth.odd_case_one
+#print axioms Barth.odd_case_two
+#print axioms Barth.odd_case_three
+#print axioms Barth.odd_case_zero_large
+#print axioms Barth.class_val_drop_two
+#print axioms Barth.class_val_drop_two_factorial
+#print axioms Barth.power_dvd_consecutive_pt
+#print axioms Barth.odd_case_zero_three
+#print axioms Barth.two_case_even
+#print axioms Barth.two_case_odd
+#print axioms Barth.all_actual_local_certificates
+#print axioms Barth.actual_moment_lattice_contains
+#print axioms Barth.barth_vw_membership

@@ -14,8 +14,12 @@ export LEAN_PATH="$tmp:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/
 "$LEAN_BIN" -j1 CheckBarthLattice.lean | tee "$tmp/check.log"
 "$LEAN_BIN" -j1 -o "$tmp/BarthClasses.olean" BarthClasses.lean | tee "$tmp/classes-source.log"
 "$LEAN_BIN" -j1 CheckBarthClasses.lean | tee "$tmp/classes-check.log"
-for log in "$tmp/source.log" "$tmp/check.log" "$tmp/classes-source.log" "$tmp/classes-check.log"; do
-  case "$log" in *classes-*) expected=17;; *) expected=29;; esac
+"$LEAN_BIN" -j1 -o "$tmp/BarthLocalTable.olean" BarthLocalTable.lean | tee "$tmp/local-source.log"
+"$LEAN_BIN" -j1 CheckBarthLocalTable.lean | tee "$tmp/local-check.log"
+"$LEAN_BIN" -j1 -o "$tmp/BarthGamma.olean" BarthGamma.lean | tee "$tmp/gamma-source.log"
+"$LEAN_BIN" -j1 CheckBarthGamma.lean | tee "$tmp/gamma-check.log"
+for log in "$tmp/source.log" "$tmp/check.log" "$tmp/classes-source.log" "$tmp/classes-check.log" "$tmp/local-source.log" "$tmp/local-check.log" "$tmp/gamma-source.log" "$tmp/gamma-check.log"; do
+  case "$log" in *classes-*) expected=17;; *local-*) expected=28;; *gamma-*) expected=5;; *) expected=29;; esac
   test "$(grep -Ec '^.Barth\..*(depends on axioms:|does not depend on any axioms)' "$log")" = "$expected"
   if grep -E 'warning:|error:|sorryAx|native_decide' "$log"; then exit 1; fi
   sed -n 's/.*depends on axioms: \[\(.*\)\]/\1/p' "$log" |
@@ -24,4 +28,6 @@ for log in "$tmp/source.log" "$tmp/check.log" "$tmp/classes-source.log" "$tmp/cl
 done
 diff -u "$tmp/source.log" "$tmp/check.log"
 diff -u "$tmp/classes-source.log" "$tmp/classes-check.log"
-echo 'PASS: 46 declarations, matching source/import axiom reports'
+diff -u "$tmp/local-source.log" "$tmp/local-check.log"
+diff -u "$tmp/gamma-source.log" "$tmp/gamma-check.log"
+echo 'PASS: 79 declarations, matching source/import axiom reports'
