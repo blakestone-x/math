@@ -538,3 +538,9 @@ Three independently audited source packets and two same-source companions. Compi
 Same-source companion to entry 233: [Exact four-point zonoid approximation](Geometry/Kelvin-CriadoSantos-Alcoved-Zonotope-Optimal-Tree-Weights-20261230/Four-Point-Zonoid-Distance/README.md). Sharp arbitrary vs alcoved distance Δ/8 vs Δ/4 for four sites; arbitrary n lower bound and classical approximate-tree credit.
 
 Four independently audited source packets plus one same-source companion. External novelty and review provisional; compiled proofs and retained checkers where applicable.
+
+248. [Structural barrier for uniform forward parallel lifts of planar thrackles](Graph-Theory/Kelvin-Fey-Uniform-Parallel-Lift-Thrackle-Obstruction-20261230/README.md). Order reversal monodromy and at most one odd-to-even amplification even after component selection. Strict locality model only, no unrestricted crossing-sum or Conway claim.
+
+249. [Exact Ohba blocker endpoint of every clique join of K(3,b)](Graph-Theory/Kelvin-KhamsehSalmaniSafarpour-Exact-Ohba-Blocker-Endpoints-20261230/README.md). κ_{k−2}=1+k ceil(k/2) for all k≥2; exact integral choosability and Ohba threshold. Even fractional equality; odd k≥5 strict lower bound only; k3 exact exhaustive certificate. Source dense packing and upper construction credited.
+
+Two independently audited source packets; general conjecture outside Fey model remains open, full Khamseh integral endpoint established subject to cited priors. External novelty and peer review remain provisional.
