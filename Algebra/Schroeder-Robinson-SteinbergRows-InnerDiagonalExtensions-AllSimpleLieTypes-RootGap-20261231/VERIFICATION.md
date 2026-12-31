@@ -1,0 +1,7 @@
+# Verification and priority
+
+Root and discovery independent mathematical audits HARD on the exact 8922-byte proof note; both reconstructed ordinary type root gaps, adjoint rational class bounds, and small restriction cases. Primary actual GMT arXiv:1202.2627v3 Section 4 and FG arXiv:0902.2238 Sections 2–3; Tits CTblLib class/maximum subgroup sizes and 2A,2B,8C distinct even class data inspected, Clifford split and defect-zero argument checked. Type A and simply connected cases depend on preceding verified research companions. Fresh direct raw WRS 14,045 exact source2609.26464/local conjugating/inner-diagonal Steinberg zero; own existing preceding companions explicitly credited. Focused historical searches found the classical ingredients but no matching filtered-row theorem. No first generic semisimple class enumeration or full Robinson conjecture claim.
+
+## Lean companion
+
+43 declarations, author and independent root replay EXIT0, standard-only axioms. `InnerDiagonal.lean` SHA256 `25ad237f9b0540b0711401a268c2c3181a183975531a56ad7e1f30bd95501553`; importer SHA256 `4e2771777caa465a1d697583aa01d5b924c94b90369627fd5a2c491918e21362`. Formal scope: finite integer part root gaps C/B/D including C2 and exceptional B case, finite class count × ratio inequalities, ADE rank component counts E6≤21/E7≤42 and determinant obstruction, normalized bounds, conditional small A6/Tits weights. Algebraic group structural/class count, Steinberg formula and character table data remain primary inputs in the mathematical proof.

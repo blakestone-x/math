@@ -11,3 +11,5 @@ The proof constructs a concave time-changed Gaussian-translate trajectory, exten
 - [Optional numerical expansion diagnostic](diagnostic.py), [output](diagnostic.txt) (not used as proof).
 
 No finite-dimensional, constant-curvature, or smoothness-of-semigroup-maps claim is made.
+
+- [Lean monotone-extension core](Lean/MonotoneExtension)
