@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact entropy dimension of constant-length random substitution subshifts}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\maketitle
+\begin{abstract}
+For every finite constant-length random substitution, without primitivity, compatibility or recognizability assumptions, the entropy dimension of the two-sided subshift is the logarithm of an explicitly defined maximal Perron root. The root is computed from reproduction matrices restricted to letters that can reach a branching rule. If the root exceeds one, the complexity is bounded above and below by stretched exponentials with exactly the same power, up to a polylogarithmic multiplier in the logarithm of the upper bound. At root one we obtain a quasipolynomial upper bound, and at root zero a linear bound. The proof combines active-population estimates for max-row nonnegative matrices with a legal-root argument converting independent final-stage choices into actual bi-infinite subshift factors.
+\end{abstract}
+
+\section{Statement}
+Let $A$ be a finite nonempty alphabet. A constant-length random substitution $\vartheta$ assigns to each $a\in A$ a finite nonempty set of distinct words of a fixed length $k\ge2$. Each occurrence is expanded independently, so $\vartheta(u_1\ldots u_l)$ is the set of all concatenations of individual image choices. Let $\vartheta^m$ denote the iterates and $\vartheta^0(a)=\{a\}$. Let $\mathcal L$ be the factorial language of all factors of all inflation words in $\vartheta^m(a)$, and $X$ the bi-infinite subshift of sequences whose every finite factor lies in $\mathcal L$. This subshift is nonempty by compactness, centering long inflation words. Let $p_X(n)$ count length-$n$ factors of actual points of $X$. It is nondecreasing because such factors have right extensions.
+
+Mitchell \cite[Section 5]{Mitchell} obtains a partial classification of complexity for nonprimitive constant-length random substitutions, including sufficient conditions and examples of intermediate growth. The prior companion \cite{Stone} gives entropy computability, a finite zero-entropy decision and periodic asymptotics for normalized log inflation counts. Here we obtain the precise stretched-exponential power, including below the positive-entropy regime.
+
+Let $S=\{a:|\vartheta(a)|\ge2\}$ be the branching letters and $U$ the set of letters from which $S$ is reachable, including paths of length zero, in the directed graph with edge $a\to b$ whenever $b$ occurs in some image of $a$. Outside $U$, every subsequent expansion has only one choice, and no descendant can be in $U$. Write $d=|U|$. Select one production independently for each $a\in U$, and form the $d\times d$ nonnegative integer matrix $P$ with entry $P_{ab}$ the number of occurrences of $b\in U$ in that chosen image of $a$. Define
+\[
+\rho=\max_{P}r(P),
+\]
+where $r(P)$ is spectral radius and the maximum ranges over these finitely many row selections. If $U$ is empty put $\rho=0$. All row sums are at most $k$.
+\begin{theorem}\label{main}
+Either $\rho=0$ or $1\le\rho\le k$. If $\rho>1$ and $\gamma=\log_k\rho$, there are constants $c,C>0$ depending only on the rule such that, for all sufficiently large $n$,
+\begin{equation}\label{growth}
+\exp(c n^\gamma)\le p_X(n)\le\exp\big(C n^\gamma(\log n)^{d-1}\big).
+\end{equation}
+If $\rho=1$, then $p_X(n)\le\exp(C(1+\log n)^d)$. If $\rho=0$, then $p_X(n)=O(n)$. In particular the entropy dimension
+\[
+\lim_{n\to\infty}\frac{\log(1+\log p_X(n))}{\log n}
+\]
+exists and equals $\log_k\max(1,\rho)$, uniformly computable from the finite rule. Moreover $h_{\rm top}(X)>0$ if and only if $\rho=k$.
+\end{theorem}
+For $1<\rho<k$ this is intermediate growth with an exact stretched-exponential power. At $\rho=1$ we obtain a dimension-zero conclusion and a quasipolynomial upper bound only, not a decision distinguishing polynomial and subpower intermediate growth. The last entropy assertion is a consequence of the stronger complexity estimate, not a first qualitative positivity criterion.
+
+\section{Active-population growth}
+For $v\in\mathbb R_+^U$ put
+\[
+(Tv)_a=\max_{u\in\vartheta(a)}\sum_{b\in U}|u|_b v_b.
+\]
+This map is monotone, positively homogeneous and subadditive. By independent row choice $Tv=P_vv$ for some maximizing matrix $P_v$. By backward induction and independence of choices, $T^t\mathbf1$ gives the maximum number of $U$ letters in depth-$t$ inflations for each root; this is a population count, not a distinct-word count.
+
+The spectral radius theory for independent row uncertainty sets is classical \cite{Blondel,Kozyakin}, as is growth theory for products of nonnegative integer matrices \cite{Jungers}. We give a direct proof of the estimate needed here and apply it to actual subshift complexity.
+\begin{lemma}\label{pop}
+If $\rho\ge1$, there exists $K$ with
+\[
+\|T^t\mathbf1\|_\infty\le K(t+1)^{d-1}\rho^t\quad(t\ge0).
+\]
+If $\rho=0$ and $U\ne\varnothing$, then $T^d=0$. If $\rho>0$, some irreducible block of a selected matrix attains $\rho$; iteration of those deterministic images from any root in that block produces at least $c\rho^t$ occurrences of block letters at depth $t$.
+\end{lemma}
+\begin{proof}
+Consider a strongly connected component $J$ of the union occurrence graph restricted to $U$. Let $T_J$ be its internal max-row map and $\rho_J$ the maximum spectral radius of its internal row selections. If there is no directed cycle, $J$ is a singleton without loop and $T_J=0,\rho_J=0$. Otherwise choosing rows along a cycle of positive integer weights gives a matrix of spectral radius at least one.
+
+For a cyclic component, set
+\[
+T_{J,\epsilon}(v)=T_J(v)+\epsilon\left(\sum_{a\in J}v_a\right)\mathbf1
+\]
+for $\epsilon>0$. Normalize this map to the simplex of coordinate sum one. By Brouwer it has a positive fixed simplex vector $w_\epsilon$, so $T_{J,\epsilon}(w_\epsilon)=\lambda_\epsilon w_\epsilon$. Selecting maximizing rows yields $(P_\epsilon+\epsilon\mathbf1\mathbf1^T)w_\epsilon=\lambda_\epsilon w_\epsilon$, with $\lambda_\epsilon$ its Perron root. For any other internal row matrix $P$, its perturbed matrix has product with $w_\epsilon$ at most $\lambda_\epsilon w_\epsilon$ coordinatewise, bounding its spectral radius by $\lambda_\epsilon$ using the weighted sup norm. Thus
+\[
+\lambda_\epsilon=\max_P r(P+\epsilon\mathbf1\mathbf1^T)\to\rho_J
+\]
+by finiteness of selections and continuity of spectral radius. Compactness of the simplex gives a limiting vector $w_J\ge0$ of sum one satisfying $T_J(w_J)=\rho_J w_J$. It is strictly positive: a zero coordinate makes every possible internal outgoing neighbor zero, since the row expressions are nonnegative, and strong connectivity would force every coordinate zero. Hence all internal rows applied to $w_J$ are at most $\rho_J w_{J,a}$ at their corresponding coordinate $a$.
+
+All selection matrices are simultaneously block triangular in the component DAG, so $\rho=\max_J\rho_J$. If $\rho=0$, there is no directed cycle in the union active graph, hence no path of length $d$ and $T^d=0$. Otherwise $\rho\ge1$. Set $w_J=1$ for a loopless singleton, with internal factor zero. Let $u(t)=T^t\mathbf1$ and $y_J(t)=\max_{a\in J}u_a(t)/w_{J,a}$. By the internal row estimate and bounded total offspring,
+\[
+y_J(t+1)\le\rho_J y_J(t)+K_J\max_{D:J\to D}y_D(t),
+\]
+where the maximum over outgoing successor components is zero if none. Induct on $r_J$, the maximum length of a path in the component DAG leaving $J$. For terminal components $y_J(t)=O(\rho^t)$. For $r_J\ge1$, the successors satisfy $O((t+1)^{r_J-1}\rho^t)$. Iterate the recurrence using $\rho_J\le\rho$: the resulting sum after extracting $\rho^{t-1}$ is $O(\sum_{j<t}(j+1)^{r_J-1})=O((t+1)^{r_J})$. Thus $y_J(t)=O((t+1)^{r_J}\rho^t)$ and $r_J\le d-1$.
+
+For the last assertion choose a global selected matrix attaining $\rho$ and an irreducible block $Q$ in its own component decomposition of spectral radius $\rho>0$. A positive right Perron vector $z$ gives
+\[
+(Q^t\mathbf1)_a\ge\frac{z_a}{\max_b z_b}\rho^t .
+\]
+Choose arbitrary deterministic images also outside $U$ to extend this selection to a marginal. Its words rooted at $a$ have at least those many descendants in the selected block.
+\end{proof}
+
+\section{Upper complexity estimates}
+Write $N_m(a)=|\vartheta^m(a)|$, $B_m(a)=\log N_m(a)$ for $a\in U$, and $C_0=\max_a|\vartheta(a)|$. Outside $U$, all $N_m(a)=1$. The equal length $k^m$ makes concatenation injective on ordered tuples of level-$m$ words. Thus the union over first images is bounded above by $C_0$ times the largest product of counts, giving
+\[
+B_0=0,\qquad B_{m+1}\le T(B_m)+(\log C_0)\mathbf1.
+\]
+By monotonicity, subadditivity and homogeneity,
+\[
+B_m\le(\log C_0)\sum_{t=0}^{m-1}T^t\mathbf1.
+\]
+Lemma~\ref{pop} yields
+\[
+\max_{a\in A}\log N_m(a)=
+\begin{cases}
+O(1)&(\rho=0),\\
+O((m+1)^d)&(\rho=1),\\
+O((m+1)^{d-1}\rho^m)&(\rho>1).
+\end{cases}
+\]
+The case of empty $U$ is immediate. In the last case we have used geometric summation with $\rho>1$.
+
+For $n\ge k$ put $m=\lfloor\log_k n\rfloor$. A length-$n$ factor in $X$ is a factor of some inflation word at level $r\ge m$. Split the latter into blocks of length $k^m$. The factor is determined by its offset modulo $k^m$ and at most $\lceil n/k^m\rceil+1\le k+1$ consecutive blocks from the union of all $\vartheta^m(a)$. For an upper count we may append arbitrary blocks if the list is shorter. Hence
+\[
+p_X(n)\le k^m\left(\sum_{a\in A}N_m(a)\right)^{k+1},
+\quad
+\log p_X(n)\le\log n+(k+1)(\log|A|+\max_a\log N_m(a)).
+\]
+Substituting the bounds gives $O(n)$ complexity for $\rho=0$, the stated quasipolynomial upper for $\rho=1$, and the upper side of \eqref{growth} for $\rho>1$.
+
+\section{A legal root and a matching lower power}
+Assume $\rho>1$. Choose a root $a$ in the irreducible maximizing block of the selected deterministic marginal from Lemma~\ref{pop}. Its level-$t$ word contains at least $c\rho^t$ occurrences of letters in that block, so some one such letter $b_t$ occurs at least $c\rho^t/d$ times.
+
+First we prove $a$ actually occurs in the bi-infinite subshift. Every block letter $b$ has a directed path back to $a$ in the graph of the selected matrix of length at most $d-1$ (length zero allowed). Iterating the same deterministic marginal for the additional path length from $b_t$ produces at least one $a$ from each occurrence of $b_t$. Thus inflation words contain an unbounded number of $a$ occurrences. For every $R$ some $a$ occurs at distance at least $R$ from both ends, since at most $2R$ positions fail this condition. Center these occurrences and take a diagonal limit to obtain a bi-infinite point of $X$ containing $a$.
+
+Every word in $\vartheta^j(a)$ therefore appears in $X$. Indeed take a point of $X$ containing $a$ and expand all its letters independently, choosing the specified image at that occurrence. Every finite factor of the output is contained in the expansion of a finite factor of the parent. That parent factor is itself a factor of an original inflation word, which can be expanded with the same choices; hence the output factor is legal. This proves the assertion and avoids assuming extendibility of arbitrary source letters for nonprimitive substitutions.
+
+Now return to the level-$t$ deterministic word rooted at $a$, with at least $c\rho^t/d$ occurrences of $b_t\in U$. There exists a path from $b_t$ to $S$ in the full occurrence graph of length $r_t\le d-1$, potentially zero: every vertex on the path to $S$ stays in $U$, and we may take a shortest path. It yields some depth-$r_t$ realization of $b_t$ containing a branching letter. Expand every occurrence of $b_t$ by this realization and all other letters arbitrarily for $r_t$ levels. The resulting word rooted at $a$ has at least $c\rho^t/d$ branching occurrences. At the next inflation, independent choices of two distinct images at each such occurrence yield at least $2^{c\rho^t/d}$ distinct words by equal-length block injectivity. Every one lies in $X$ by legality of $a$. Therefore
+\[
+p_X(k^{t+r_t+1})\ge 2^{c\rho^t/d}.
+\]
+For sufficiently large arbitrary $n$, choose $t=\lfloor\log_k n\rfloor-d\ge0$. Then $t+r_t+1\le\lfloor\log_k n\rfloor$, and monotonicity of $p_X$ yields
+$\log p_X(n)\ge c'\rho^t\ge c''n^\gamma$. This completes the lower side of \eqref{growth}.
+
+The entropy dimension follows by taking $\log(1+\log p_X(n))/\log n$. If $\rho=k$, the lower bound gives positive entropy; if $\rho<k$, the upper bounds give zero. Each selected matrix has a real nonnegative eigenvalue equal to its spectral radius, obtainable by real-root isolation of its characteristic polynomial. Thus the finite maximum is an exactly computable algebraic number, and its logarithm to any precision is also computable. No efficiency claim for enumerating row selections is made. This proves Theorem~\ref{main}.
+
+\paragraph{Example.}
+For Mitchell's intermediate-growth example \cite[Example 5.4]{Mitchell}, $\vartheta(a)=\{aaa\}$, $\vartheta(b)=\{abb,bba\}$, one has $U=\{b\}$, $k=3$, $\rho=2$. The theorem recovers the sharp power $\log_3 2$ with no polylogarithmic multiplier in the upper logarithm because $d=1$. In general the maximal active Perron root need not be an integer; multitype components give a spectral rather than a single-letter branching exponent.
+
+\begin{thebibliography}{9}
+\bibitem{Mitchell} A. Mitchell, On word complexity and topological entropy of random substitution subshifts, \href{https://arxiv.org/abs/2305.04817}{arXiv:2305.04817}, Sections 4--5.
+\bibitem{Blondel} V. Blondel, Y. Nesterov, Polynomial-time computation of the joint spectral radius for some sets of nonnegative matrices, SIAM J. Matrix Anal. Appl. 31 (2009), \href{https://doi.org/10.1137/080723764}{doi:10.1137/080723764}.
+\bibitem{Kozyakin} V. Kozyakin, Hourglass alternative and the finiteness conjecture for the spectral characteristics of sets of non-negative matrices, \href{https://arxiv.org/abs/1507.00492}{arXiv:1507.00492}, Corollary 1.
+\bibitem{Jungers} R. Jungers, V. Protasov, V. Blondel, Efficient algorithms for deciding the type of growth of products of nonnegative integer matrices, \href{https://arxiv.org/abs/cs/0604047}{arXiv:cs/0604047}.
+\bibitem{Stone} B. Stone, Nonprimitive constant-length random substitution entropy computability, \href{https://github.com/blakestone-x/math/tree/144a39bc28c1fb13a9256e9b0a32e53fea00a786/Dynamical-Systems/Mitchell-Nonprimitive-Random-Substitution-Entropy-Computability-20261227}{immutable manuscript and phase companion} (27 December 2026).
+\end{thebibliography}
+\end{document}
