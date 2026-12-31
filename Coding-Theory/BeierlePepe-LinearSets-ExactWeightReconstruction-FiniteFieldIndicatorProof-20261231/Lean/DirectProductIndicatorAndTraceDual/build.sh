@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${MATHLIB_ROOT:?Set pinned Mathlib checkout with built import dependencies}"
+: "${LEAN_BIN:?Set pinned Lean binary}"
+cd "$(dirname "$0")"
+MATHLIB_ROOT="$(realpath "$MATHLIB_ROOT")"
+LEAN_BIN="$(realpath "$LEAN_BIN")"
+test "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = a090f46da78e9af11fee348cd7ee47bf8dd219d2
+"$LEAN_BIN" --version | tee /dev/stderr | grep -q 'version 4.30.0-rc1'
+sha256sum -c SOURCE-SHA256.txt
+build="$(mktemp -d)"
+trap 'rm -rf "$build"' EXIT
+mkdir -p "$build/oleans/Weights"
+export LEAN_PATH="$build/oleans:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
+# Ensure the exact pinned bilinear orthogonal-complement import is compiled even in reduced Mathlib caches.
+(cd "$MATHLIB_ROOT"; sha256sum -c "$OLDPWD/DEPENDENCY-SHA256.txt" >/dev/null)
+mkdir -p "$build/overlay/Mathlib"
+cp -as "$MATHLIB_ROOT/.lake/build/lib/lean/Mathlib/." "$build/overlay/Mathlib/"
+out="$build/overlay/Mathlib/LinearAlgebra/BilinearForm/Orthogonal.olean"
+mkdir -p "$(dirname "$out")"
+rm -f "$out" "$out.private" "$out.server"
+(cd "$MATHLIB_ROOT"; "$LEAN_BIN" -j1 -o "$out" Mathlib/LinearAlgebra/BilinearForm/Orthogonal.lean)
+export LEAN_PATH="$build/overlay:$LEAN_PATH"
+for module in $(cat modules.txt); do
+  "$LEAN_BIN" -j1 -o "$build/oleans/$module.olean" "$module.lean" | tee -a "$build/source.log"
+done
+"$LEAN_BIN" -j1 Check.lean | tee "$build/check.log"
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 119
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 119
+diff -u "$build/source.log" "$build/check.log"
+if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/source.log" "$build/check.log"; then exit 1; fi
+python3 - "$build/source.log" <<'PY'
+import sys,re
+allowed={'propext','Classical.choice','Quot.sound'}
+log=open(sys.argv[1]).read()
+reports=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+none=re.findall(r"'([^']+)' does not depend on any axioms",log)
+assert len(reports)+len(none)==119,(len(reports),len(none))
+assert len({x for x,_ in reports}.union(none))==119
+for decl,names in reports:
+    assert set(x.strip() for x in names.split(',') if x.strip()) <= allowed, (decl,names)
+print('PASS: 119 source reports and 119 matching fresh-import reports; standard axioms only.')
+PY

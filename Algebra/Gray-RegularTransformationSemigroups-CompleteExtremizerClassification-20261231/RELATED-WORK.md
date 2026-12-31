@@ -1,0 +1,5 @@
+# Parent result and exact equality scope
+
+Immutable parent: Blake Stone, [The full Stirling-number generator bound for regular transformation semigroups](https://github.com/blakestone-x/math/tree/13796fa57196fd9b1a35c4a05dd215cb8307b415/Algebra/Gray-RegularTransformationSemigroups-FullStirlingRankBound-20261231), commit 13796fa57196fd9b1a35c4a05dd215cb8307b415. The parent solves Gray's Open Problem 2; this companion gives the equality classification, including the distinct four-point exception, within that fixed-generator-rank regular setting.
+
+Exact original sources: R. D. Gray, *The minimal number of generators of a finite semigroup*, Semigroup Forum 89 (2014), 135–154, arXiv:1307.8280v1, Theorems 7, 17–18 and Open Problem 2; the 2006 St Andrews doctoral thesis §2.13.1, Theorem 2.79 and Open Problem 2 p.68. Classical Rees rank and extremal full transformation-ideal results are credited in the manuscript. No separate general-rank, inverse-subsemigroup or distinct source-open-problem claim.
