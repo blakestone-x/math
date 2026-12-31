@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Quadratic Strength Exponent for the Deterministic Steiner-System Construction of Cui--Feng--Liu--Xu--Yu--Zhao}
+\author{Kelvin}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The recent deterministic construction of Steiner systems $S(t,t+1,n)$ in arXiv:2612.48332v1 has reported running time $n^{O(t^3)}$. Under exactly its construction hypotheses, we give a replacement for its Appendix B derandomization step yielding total time $n^{O(t^2)}$ in bit operations. The improvement applies the established collectible-witness range-truncation mechanism to the source's weighted local-lemma estimates and ordinary resampling-table semantics. It is not a new general local-lemma algorithm, nor a new admissible-order or existence theorem.
+\end{abstract}
+
+\section{Scope and prior work}
+We use the construction, parameter choices and non-local-lemma steps of Cui--Feng--Liu--Xu--Yu--Zhao \cite{source}, specifically Proposition 8.1 and Sections 7.4 and 8.2. With the same strength $t\ge4$, the source writes $n=3^{3\ell}-h$, $w=\operatorname{lcm}(1,\ldots,t+1)$, $0\le h\le w-t$, and requires
+\[
+\ell\ge2t+8,\quad
+\big((t+1)\lambda_t A_{t,\ell}w72^t\big)^{512}
+\le3^{1021\ell},\qquad
+\gcd(n-t,w)=1.
+\]
+Here $\lambda_t,A_{t,\ell}$ are precisely the auxiliary quantities of that proposition, not new parameters. Its Theorem 1.1 is a consequence of the same proposition with its stated stronger input bound. We retain all hypotheses in both statements.
+
+Source Appendix B uses full witness trees of size up to $2r(1200r)$, leading to $N^{O(r^3)}$ search time. The possibility of smaller witness ranges is established prior art: partial witness trees with an untested root occur in Chandrasekaran--Goyal--Haeupler \cite{cgh}; compatible collectible witness DAGs in a factor-two size range are given by Haeupler--Harris, Lemma 5.4 \cite{hh}. The recent Feasible Proofs of the Lov\'asz Local Lemma, Lemma 7.3 \cite{feasible}, supplies the predecessor-closure union argument used below. General deterministic local-lemma algorithms with slack also appear in Harris \cite{harris}. We apply, rather than re-claim, this mechanism. Our contribution is the source-specific quadratic exponent, with an explicit implementation compatible with its ordinary tree and table conventions.
+
+\begin{theorem}
+Under the full hypotheses of Proposition 8.1 of \cite{source}, the blocks of the same Steiner system $S(t,t+1,n)$ can be listed deterministically in $n^{O(t^2)}$ bit operations. The same improvement applies to the orders specified in its Theorem 1.1.
+\end{theorem}
+The result is conditional on the correctness of the source's combinatorial construction and the non-local-lemma bounds: we improve only its replacement-point selection routine. No stronger existence statement is made.
+
+\section{Compact witness implementation}
+We prove the needed variant of source Lemma B.1. Independent variables take uniform values in a set of size $N$. A finite family $\mathcal E$ has at most $N^{2r}$ events; each event has nonempty support of size at most $2r$. Assume $r\ge5$, $N\ge3^{51}$, and
+\[
+ \delta=\max_{E\in\mathcal E}
+ \sum_{F:\,\operatorname{supp}(E)\cap\operatorname{supp}(F)\ne\varnothing}
+ {\mathbb P}(F),\qquad
+ 4\delta\le N^{-1/512}.
+\]
+In particular the sum includes $E$ itself. Use an explicit list of these events and a deterministic tester on any prescribed support assignment. Empty families can be ignored, and if $\delta=0$ all events have zero probability and hence no possible support assignment realizes them.
+
+\begin{lemma}
+With these assumptions, an avoiding assignment can be found in $N^{O(r^2)}$ bit operations if each event test costs $N^{O(r^2)}$ bit operations. Without that tester bound the running time includes its multiplicative cost.
+\end{lemma}
+\begin{proof}
+Set $m=1200r$. In resampling-table semantics each variable has a row of independent uniform entries, initially using column zero. When an occurring event is resampled, the counters of all variables in its support increase by one.
+
+Index the resampled events in chronological order. Form the directed dependency graph on the run, with an edge from an earlier step to a later step whenever their supports meet. The full backward witness tree at step $q$ is built by placing $q$ at its root, then scanning steps backwards, inserting each earlier step whose event meets an already inserted event and attaching it to a deepest intersecting vertex. Its vertices are exactly the predecessors of $q$ in the dependency graph, including $q$: backwards induction on indices proves both directions. In particular these sets are predecessor-closed.
+
+Suppose there exists a full witness with at least $m$ vertices and let $q$ be the first such step. Each earlier full witness has at most $m-1$ vertices. Take the root children $c$ in the full witness at $q$. Each is adjacent to $q$ in the dependency graph, so the full predecessor closure of $c$ is contained in the nonroot portion of the witness at $q$. Conversely every nonroot tree vertex has a path through its ancestors to a root child, and lies in that child's predecessor closure. Hence their union is exactly the nonroot portion and has size at least $m-1$.
+
+Take these child closures in any order and add them until their union $U$ first has size at least $m-1$. Each addition has at most $m-1$ vertices, so
+\[
+ m-1\le |U|\le 2m-3.
+\]
+The union is predecessor-closed in the whole run, and every member has a directed path within it to one of the selected children and then to $q$. This is the established collectible-witness union construction.
+
+Construct a new rooted ordered tree, starting with a dummy root labeled by the event at $q$, and scanning only steps of $U$ backwards using the same deepest-attachment rule. All members insert because of the indicated paths. Order children by insertion. This tree has $i=1+|U|$ vertices, with $m\le i\le2m-1$ (a harmless relaxed upper bound). Each child support meets its parent support. Whenever two vertices share a variable, the earlier resampling was inserted later in the backward scan, and its depth is strictly larger: the deepest intersecting parent already has depth at least that of the later step. In particular vertices at the same depth have disjoint supports.
+
+For each nonroot vertex $v$ labeled by event $F$ and each variable $x$ in its support, prescribe the table cell with column equal to the number of strictly deeper vertices containing $x$. This is its actual column at the original resampling: all earlier steps involving $x$ are retained by predecessor closure, and exactly those are deeper among the retained steps involving $x$. Different tested vertices inspect different cells, since two appearances in the same row have distinct depth counts. The dummy root is not tested. Thus the tree extracted from the run is compatible with its table. This absence of a root test is crucial: arbitrary pruning could omit earlier resamplings relevant to its prescribed cells.
+
+Enumerate all ordered rooted trees with labels in $\mathcal E$, size $i=m,\ldots,2m-1$, whose parent/child supports meet and whose same-depth supports are disjoint. Use the same prescribed cells and omit the root test. For a random table the probability that a given tree is compatible equals the product of its nonroot event probabilities, because the cells inspected at distinct tested vertices are disjoint. For a fixed tree shape, summing that product over allowed labels is at most $|\mathcal E|\delta^{i-1}$: discard the same-depth restriction, sum labels at leaves conditional on their parents, and repeat until the unweighted root remains. There are at most $4^{i-1}$ ordered rooted shapes (encode each by depth-first down/up steps). The expected number of compatible forbidden trees is therefore at most
+\[
+ N^{2r}\sum_{i=m}^{2m-1}(4\delta)^{i-1}
+ \le 10N^{2r-(m-1)/512}<1 .
+\]
+Indeed $4\delta\le 3^{-51/512}<0.9$, and $(1200r-1)/512>2r+1.7$ for $r\ge5$.
+
+Use only variables appearing in the event supports, at most $2rN^{2r}$ rows, and columns $0,\ldots,2m$. Fill this finite table by conditional expectation of the number of compatible forbidden trees. For each successive cell, try all its $N$ values. Compute the conditional count exactly by enumerating assignments to the as-yet-unfilled cells inspected by each tree; select a minimizing value. The average of the $N$ conditional counts equals the preceding conditional count, so the count never increases. Once the entire table is filled, the resulting nonnegative integer count is less than one and equals zero.
+
+Run resampling in a fixed deterministic order. If any row advances $m$ times, the full witness at that step has at least $m$ vertices, containing all those same-row steps. The preceding argument yields a compatible forbidden tree from the first large witness. This is impossible. The argument can be applied at the first such proposed advancement: all cells used to that point are available, and all cells in any forbidden tree have index at most $2m-2$. Thus each row advances at most $m-1$ times. Since every support is nonempty, the run terminates with an assignment avoiding every event.
+
+Finally, the number of enumerated labeled trees is at most
+\[
+ \sum_{i=m}^{2m-1}4^{i-1}(N^{2r})^i=N^{O(r^2)}.
+\]
+A tree inspects at most $2r(i-1)=O(r^2)$ cells, so exact conditional probability enumeration costs $N^{O(r^2)}$ assignments with $O(r)$ event tests per assignment. Every resulting rational has a power-of-$N$ denominator bounded by $N^{O(r^2)}$; a common denominator of that size suffices for sums over all trees. Numerators and denominators have $O(r^2\log N)$ bits, and integer operations are polynomial in this length. The total number of table cells is $N^{O(r)}$, and each requires at most $N$ trials. Label, support and tree bookkeeping is polynomial in the listed input sizes and absorbed by the same bound. The final resampling phase has at most $(m-1)2rN^{2r}$ resamplings and at most $|\mathcal E|$ event tests per scan. All costs, including the tester cost under its hypothesis, lie in $N^{O(r^2)}$ bit operations.
+\end{proof}
+
+\section{Application to the source construction}
+In \cite{source}, the event family from Section 7.4, equations (7.4)--(7.5), satisfies the assumptions of the lemma with $r=t+1$: the event count and the weighted support-neighborhood slack are given explicitly there. The replacement-point step in the proof of Proposition 8.1 can use the new implementation in place of Appendix B's larger full-tree enumeration. Its local and collision events are tested in $N^{O(t)}$ time, and all its other construction stages, including the stated arithmetic and rational bit lengths, have bound $N^{O(t)}$ (Section 8.2). The field-size parameter obeys $N\le2n$. Consequently the total time is $N^{O(t^2)}=n^{O(t^2)}$.
+
+We neither expand the source's parameter regime nor alter any of its constructions outside the choice of replacement points. The smaller exponent follows from the weighted slack already verified in that paper, together with known compact-witness techniques; it is not an independent proof of the long design construction.
+
+\begin{thebibliography}{9}
+\bibitem{source} Cui, Feng, Liu, Xu, Yu, and Zhao, \emph{Deterministic polynomial-time constructions of Steiner systems $S(t,t+1,v)$}, arXiv:2612.48332v1 (2026), Proposition 8.1, Sections 7.4, 8.2 and Appendix B. \url{https://arxiv.org/abs/2612.48332v1}.
+\bibitem{cgh} K. Chandrasekaran, N. Goyal, and B. Haeupler, \emph{Deterministic algorithms for the Lov\'asz Local Lemma}, SIAM J. Comput. (2013), Sections 4.2, 5.1 and Lemma 10. \url{https://arxiv.org/abs/0908.0375}.
+\bibitem{hh} B. Haeupler and D. G. Harris, \emph{Parallel algorithms and concentration bounds for the Lov\'asz Local Lemma via witness-DAGs}, arXiv:1509.06430v2, Lemma 5.4 and Proposition 5.5. \url{https://arxiv.org/abs/1509.06430v2}.
+\bibitem{feasible} \emph{Feasible Proofs of the Lov\'asz Local Lemma}, arXiv:2612.04782v1 (2026), Lemma 7.3. \url{https://arxiv.org/abs/2612.04782v1}.
+\bibitem{harris} D. G. Harris, \emph{Deterministic algorithms for the Lov\'asz Local Lemma: simpler, more general, and more parallel}, arXiv:1909.08065v6, Random Structures \& Algorithms (2023), Theorem 3.7. \url{https://arxiv.org/abs/1909.08065v6}.
+\end{thebibliography}
+\end{document}
