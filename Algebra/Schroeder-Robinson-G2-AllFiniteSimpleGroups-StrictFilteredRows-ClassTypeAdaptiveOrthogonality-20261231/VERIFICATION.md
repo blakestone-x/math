@@ -1,0 +1,10 @@
+# Verification and sources
+
+- Primary Robinson–Schroeder question arXiv:2609.26464v2 Conjecture 3.5, direct current text checked. General conjecture not asserted.
+- Classical Chang–Ree 1974, Enomoto 1976, Enomoto–Yamada 1986 complete ordinary generic character tables credited. Actual eight generic files in GenericCharacterTables.jl read in full and pinned to immutable commit 7b4e6e01d00786141c33dd44b4b195c7f937d322. Corrected electronic data used. Blobs .01 adcdb304a8644371ed125b8c26f3a4f30f8db05d; .02 dc6f0d856a71d77e4833beef47faf52743adb8b3; .101 9dec03dd0a41c1b3f6a7a74eda46465edad17025; .103 60a483ad2f916b68416b45cefb0124d825ce3da6; .111 b2f0b233c9f0090d497c04c22e63827331c0a2e6; .113 7d82c9e76a32d96b2867cc3f5880b51398a9a8dc; .121 75592f79e5d1199b9dd8bb9e55c77652a44179e8; .123 65559a7d808b2e3ce3a3893151eb2e9d3d9192ce.
+- Frozen proof 5,441 bytes, compact generic checker 1,306 bytes plus data A 26,380 and B 31,821 bytes. Root independent proof audit and exact replay PASS. Independent discovery-lane raw source parser reconciled all eight complete selected-polynomial cell matrices, unknown-cell classifications, degrees, class lengths, and class-sum counts exactly against the two JSON files, and separately replayed every check: PASS.
+- Exact symbolic checks: eight complete generic table class-mass identities, class counts, every row sign and shifted polynomial D,D²−S coefficient check, strictly positive minimum D at valid minimum base q in each case. All PASS with rational arithmetic.
+- Tiny G2(2)=U3(3).2 actual CTblLib1.3.11-1 ctounit2.tbl data and alias, exact independent discovery and root replays of 16 rows ×16 divisor filters PASS, exact zeros (row4,84) and (row4,168), no strict claim.
+- Direct raw WRS index 14,045 exact source/triality/G2 local conjugating zero, current own exact search zero; focused historical query no competing same-scope proof located. Classical character tables and orthogonality are inputs.
+- Two clean pdflatex builds, 2 pages, both visually inspected, no overfull or missing-reference warnings.
+- Reproduce: `python check.py` (Sympy; reads supplied two JSON files), `python check-tiny.py` (standard library).
