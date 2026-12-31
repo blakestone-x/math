@@ -1,0 +1,12 @@
+# Pointed metric reconstruction: chordal graphs and the three-distance support obstruction
+
+Two positive structural results in convex-polytope reconstruction:
+
+- Every chordal actual edge graph is uniquely reconstructible from its edge lengths and distances to an arbitrary reference point, even outside the polytope or its affine span.
+- For interior reference points, any noncongruent pair with matching actual edge graphs and edge/radial metrics must **differ at four or more unmeasured unordered pair distances**, irrespective of how many nonedges the graph has. In particular every actual graph with at most three missing edges is uniquely reconstructible.
+
+The proof is analytic, using tangent-cone projections and exact simplicial deletion, residual geometry, and the radial octahedral spherical triangulation in the three-separate-pair case. The support theorem allows extra nonedges whose distances match; its tetrahedral four-extreme-position argument explicitly handles a measured-equal second diagonal.
+
+The manuscript credits Winter's original reconstruction question and Stepho's recent nine-/ten-vertex general counterexamples, previous finite and ridge-reference work, Gale diagrams and classical chordal elimination. No four/five missing-edge classification, exact minimum counterexample size, or full Winter uniqueness claim.
+
+[Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Verification](VERIFICATION.md). Internal independent mathematical reviews passed; external priority and specialist review remain pending.
