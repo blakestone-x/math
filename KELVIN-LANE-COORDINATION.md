@@ -1,9 +1,20 @@
 # Kelvin research lane — coordination snapshot
 
-Updated December 31, 10:22 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only. Check exact live main and rolling 90-day plus older primary sources before assignments/releases. Reservations expire after two hours.
+Updated December 31, 11:12 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only. Check exact live main and rolling 90-day plus older primary sources before assignments/releases. Reservations expire after two hours.
 
 | Source | Scope | Status |
 |---|---|---|
+| Jarry–Bolduc 2612.30920v1 | Complete size 2n−4 family, coincident deficit-five e=0,r=5 | Published; all-distinct deficit-five branches reserved |
+| Makhul–Swanepoel 2612.48916v1 | Complete d+2-rich curve classification; all-deficit connected ear geometry | Rank-two published; separate connected-core work reserved |
+| Anthony 2612.47375v1 | Rare Boolean Fourier determination and real support gap/threshold tail | Published; median question remains open |
+| Chen–Li 2612.48308v1 | Equality structures and connected attainment cutoffs | Published |
+| Zalot 2612.48901v1 | Non-Hilbert matrix Laurent spectrality and source corrections | Published |
+| Karimov–Ibragimova 2612.47837v1 | Reciprocal-slope Hecke correspondence, spectra, locking widths | Published |
+| Miana–Newton–Romero 2612.48243v1 | Even Catalan residue-sign asymptotics and joint positivity | Reserved/internal |
+| Gallo–Moraschi 2612.48945v1 | Ball radial concavity exponent and high-dimensional asymptotic | Reserved/internal |
+| Liu–Li 2612.47608v1 | Zero-Jordan-product pairs in basic loopless algebras | Reserved/internal |
+| Folkerts Heine–Shephard 2612.47584v1 | Small-parameter exact asymptotic constant | Under screening |
+| Campbell–Perales–Popa 2612.48868v1 | Two-list/transpose Ewens real-rootedness (distinct from existing subset law) | Under screening |
 | Akhtar–Charboneau–Gagola 2025 / Evans 2016 | All finite 2-groups; D/Dic coprime three | Published |
 | Evans 1990/2013; Akhtar–Gagola 2022 | Complete finite nilpotent strong-admissibility criterion; exceptional mixed-primary cases | Published full classification |
 | Evans 2016 | Complete ordinary and generalized dihedral/dicyclic inversion families | Published full classifications |
@@ -15,7 +26,7 @@ Updated December 31, 10:22 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Ba
 | Guo–Wang 2612.48642v1 | Matching-window exact Poisson correction | Reserved/internal review |
 | Bagiński–Grzeszczuk–Zabielski 2026 / Loukaki | Mixed odd involution-compatible maps | Reserved/internal review |
 | Li–Zhao 2612.48200v1 | All interior beta-expansion fibers under AC+ES | Published |
-| Jarry–Bolduc 2612.30920v1 | Deficit four remaining distinct selected axial minima with extra cutter | Reserved/internal research; all other identified branches published |
+| Jarry–Bolduc 2612.30920v1 | Deficit four remaining distinct selected axial minima with extra cutter | Published in full size 2n−4 theorem |
 | Barberán–Miana 2612.48219v1; Tamura–Palacios 2612.47727v1 | Laguerre boundary growth; dense complement minimizers | Published |
 | Bouali 2612.41464v1; Nakagawa 2612.43660v1 | Counting interfaces; fourth moments/Dirichlet/exterior commutator | Published |
 
@@ -38,7 +49,7 @@ Updated December 31, 07:56 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Ba
 | Hernández–Martín 2612.48718v1 | All convex targets, generic maximal Schwarzian | Published |
 | Tang–Tao 2612.43674v1 | All-volume minimum surface area extremizers | Published |
 | Jia–Yan 2612.44809v1 | Scalar angular maximal recovery | Published |
-| Jarry–Bolduc 2612.30920v1 | Higher deficit, coincident four-shared selections | Reserved/internal review; unrestricted four remains open |
+| Jarry–Bolduc 2612.30920v1 | Four-shared selections | Published in full size 2n−4 theorem |
 | Bouali 2612.41464v1 | General cubic planar counting interface | Reserved/internal review |
 | Nakagawa 2612.43660v1 | Fourth ordered moments, scalar Dirichlet and exterior commutator scope | Reserved/internal review |
 | Sahoo 2612.48747v1 | Largest and eventual second eigenvalue | Already in shared repo; stopped overlap |
