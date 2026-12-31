@@ -1,0 +1,9 @@
+# Finite joint quadrature measurements and multimode pure-state nonuniqueness
+
+Given any finite pairwise transverse family of Lagrangian subspaces of real phase space, in any number of modes, there are two orthogonal pure states related by total spatial reflection that have identical full joint quadrature laws in every family member. The proof also gives quantitative simultaneous symmetrization and density of either prescribed parity component separately. Pairwise disjoint isotropic families of lower ranks follow by Lagrangian completion and marginalization.
+
+This extends the exact one-dimensional theorem and oscillatory repair of [Fang–Hou, arXiv:2612.01046v1](https://arxiv.org/abs/2612.01046v1) to coupled multimode joint measurements. Metaplectic relative coordinates reduce every transverse pair to a Fourier transform after a symmetric matrix chirp, and signed multivariate Fresnel scaling implements the original repair. The exact method is credited to Fang–Hou; classical metaplectic transformation and transverse-frame results are also explicitly cited.
+
+The pairwise transverse condition is generic (open dense for finite tuples), not universal. The proof does not handle arbitrary intersecting joint Lagrangian spaces, energy-bounded/smooth exact partners, or finite-dimensional tomography. The quantitative defect estimate refers to the full completed measurements, not the partial marginal defects alone. One-mode and coordinate-separated tensor consequences are prior.
+
+The manuscript is self-contained apart from standard metaplectic facts and explicitly cited prior results. See VERIFICATION.md for the independent analytical reviews and scope checks. No external peer review or formal-verifier compilation is claimed.
