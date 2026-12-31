@@ -10,6 +10,8 @@ All multiplier freedom is explicit; the uniquely determined Jordan extension and
 
 Scope: general idempotent-generated reduction is an established-ingredients synthesis (An–Li–He 2015, Benkovič–Grašič 2022/2025); classic triangular same-extension distinction (Kong–Zhang 2020), singular/anti derivations in two-block algebras, path/poset derivations and incidence Hochschild cohomology are all credited. The contribution is the exact multivertex normalized reverse-arrow–socle theorem. No claim for characteristic two or arbitrary diagonal radicals.
 
-Two independent internal mathematical audits passed; exact F3 checker all seven test algebras, 7,302 exhaustive Jordan-kernel basis pairs, 47,490 scalar equations, all dimensions agree. External expert review and priority confirmation remain pending.
+Two independent internal mathematical audits passed; exact F3 checker all seven test algebras, 7,302 exhaustive Jordan-kernel basis pairs, 47,490 scalar equations, all dimensions agree.
 
 [Manuscript PDF](paper.pdf) · [TeX](paper.tex) · [Verification](VERIFICATION.md)
+
+[Complete Lean proof of the radical-square-zero loopless quiver criterion](Lean/SquareZeroQuiver/README.md), over every field of characteristic not two and all finite vertex/arrow sets; exact normalized Jordan-zero condition and arbitrary extension function.
