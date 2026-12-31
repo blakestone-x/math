@@ -1,0 +1,4 @@
+# Exact binary-pencil real rank on the full-middle-rank smooth apolar-conic class
+
+For d≥3 the ternary rank agrees with the associated binary rank R up through 4d−1. At R=4d it shortens by one exactly when the real middle apolar pencil contains a divisor with 2d−1 simple real roots and either a conjugate pair or a double real root. All shortest shortened representations have 2d collinear off-conic nodes and 2d−1 conic nodes; signs follow the middle inertia. Any signature is allowed. The lower binary-rank agreement also works in degree four. Prior conic theorem pinned at [150f8a8](https://github.com/blakestone-x/math/tree/150f8a8ad673e52d21e8bd3bf2f43f8aa79898ca/Algebraic-Geometry/Kelvin-BBO-All-Even-Ternary-Apolar-Conic-Hyperbolic-Binary-Exact-Real-Rank-Four-D-Minus-One-20261231). No claim about unrestricted ternary rank.
+
