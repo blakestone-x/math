@@ -1,0 +1,3 @@
+Run `python check.py` for exact finite algebra checks: reference-link seam flux, central-difference even coefficients, cubical Hodge/closure identity, and rational Richardson cancellation. The proof uses continuum Taylor remainders, periodic discrete Sobolev estimates, and a global curvature error bootstrap; finite checks establish the indicated algebraic identities, not the analytic estimates.
+
+The source Wilson action normalization and gradient Eq. (2.23), (2.25)–(2.30) are used directly. The torus-reducible scope and the known higher-dimensional failure of a general plaquette maximum principle are kept explicit.
