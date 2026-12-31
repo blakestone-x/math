@@ -1,0 +1,9 @@
+# Verification and prior-art record
+
+Date: 2026-12-31 UTC.
+
+- The complete frozen strong Tauberian derivation (10,159 UTF-8 bytes) received HARD mathematical checks from the research director and independent prior-art lane. They reconstructed the metric p-mean triangle/Minkowski estimate, discrete weighted variation and continuous integral bounds, explicit nonlinear tripod sharpness, equal branch moment and bounded-variation discrete transfer, and bounded uniform midpoint gap and prefix/block defect criterion.
+- Actual preprint arXiv:1906.06988v1 p. 14 asks the uniformly convex extension and continuous analogue of Theorem 3.5. The published 2020 journal metadata and DOI 10.1007/s00025-020-1169-6 were verified, but the final journal full text was not available in the search. The precise question reference is to the public preprint.
+- Own repository exact source search at main 2a634523 and live WRS registry (14,045 entries) exact source/author query yielded zero matches. Focused current/historical search returned the source and adjacent strong mean stability, linear Tauberian and nonlinear ergodic results, but did not find the exact all-exponent metric weighted variation result combined with the compact tripod sharp bounded-order counterexample or the stated uniformly convex defect criterion. Scoped evidence only, not exhaustive historical priority.
+- Classical Hardy linear Tauberian results, the source's discrete CAT(0) theorem/strong almost criterion, and Kell's uniform convexity and barycenter energy-gap results are credited. No first elementary metric estimate or first linear Tauberian theorem is claimed.
+- The final LaTeX was compiled twice without warnings and the four-page PDF rendered for visual inspection. This is complete independently checked prose, not full Lean formalization.

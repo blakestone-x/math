@@ -8,3 +8,5 @@ All Steinberg determinant-twist rows in finite general linear and unitary groups
 - [Immutable low-degree companion collection](https://github.com/blakestone-x/math/tree/9218424472455c001f1aed6f997f26ba473d19ed/Algebra)
 
 - [Independent q=2, n=4 class-count check](verify_small.py) · [Results](verification-small.log)
+
+- [Lean class-dominance arithmetic](Lean/SteinbergBound)
