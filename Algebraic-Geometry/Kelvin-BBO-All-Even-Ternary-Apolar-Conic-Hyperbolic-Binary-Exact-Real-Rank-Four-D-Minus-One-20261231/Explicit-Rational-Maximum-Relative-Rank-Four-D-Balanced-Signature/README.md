@@ -1,0 +1,4 @@
+# Explicit rank-4d rational ternary conic forms
+
+For every d≥3, rational degree-2d ternary examples have complex rank 2d+1, real rank 4d and middle inertia (d+1,d,zeros). The paper gives a strictly positive explicit rational epsilon threshold by uniform Rouché estimates ensuring the binary apolar pencil has d conjugate pairs everywhere. This attains the upper branch of the [previous exact criterion](https://github.com/blakestone-x/math/tree/b7d7375785a9b9ecc330d9cf7ad65075d2499e82/Algebraic-Geometry/Kelvin-BBO-All-Even-Ternary-Apolar-Conic-Hyperbolic-Binary-Exact-Real-Rank-Four-D-Minus-One-20261231/All-Signatures-Exact-Binary-Pencil-Rank-and-Shortest-Support-Signs). The rank-4d and rank-(4d−1) cases have nonempty relative-open regions in the fixed conic-supported space. No maximum/typical-rank claim for all ternary forms.
+
