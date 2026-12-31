@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ch}{\operatorname{ch}}
+\title{Exact finite criteria for choosability of graph products with paths, cycles and bounded-degree trees}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an arbitrary finite graph $G$ on $m$ vertices, we construct explicit finite automata deciding whether $G\square P_n$ is $k$-choosable for every $n$. If a failure occurs, it occurs by length $B_{mk}2^{k^m}$, with $B_s$ the Bell number. This gives a finite algorithmic answer to the all-path-length chromatic-choosability question of Kaul--Mudrock and Dunham. Retaining the first boundary layer gives an exact automaton for $G\square C_n$: for each $k$, the set of bad cycle lengths is ultimately periodic, and so is the full sequence of list chromatic numbers. A bottom-up version gives a finite all-family criterion for products with all trees of any prescribed maximum degree, including explicit witness height and size bounds. All counterexamples may use a palette independent of the size of the second factor.
+\end{abstract}
+\section{Introduction and conventions}
+Write $\ch(G)$ for the list chromatic number, and $\chi(G)$ for the ordinary chromatic number. A $k$-list assignment gives each vertex a set of $k$ colors. A graph is $k$-choosable when every such assignment has a proper coloring from the lists. It suffices to consider exactly $k$ colors at each vertex, since larger lists can be truncated. A graph is chromatic-choosable when $\ch(G)=\chi(G)$.
+
+Kaul--Mudrock \cite[Section 1.5]{km} and Dunham \cite[Question 1]{dunham} ask for which graphs $G$ the Cartesian product $G\square P_n$ is chromatic-choosable for every $n$. Here we give an exact finite algorithmic criterion, rather than a closed structural classification. This is distinct from the earlier algorithm of Fellows et al. \cite[Section 3]{fellows} for list chromatic number of arbitrary bounded-treewidth inputs, which uses bounded-palette compression and monadic second order logic. The palette mechanism below is a direct specialization of their color-run idea. Marx--Mitsou \cite{mm} and Bliznets--Nederlof \cite{bn} give further bounded-width complexity results. Our contribution is the explicit finite boundary descriptions for these entire infinite product families, the resulting uniform pumping horizons, and the cycle periodicity theorem, not the first decision algorithm on a given bounded-width graph.
+
+Fix a finite nonempty simple graph $G$ on vertices $[m]=\{1,\ldots,m\}$, an integer $k\ge1$, and put $w=mk$. An ordered list of $k$ distinct slots at each vertex is allowed, independently of list ordering at any other vertex. A \emph{layer pattern} $P$ is a partition of the $w$ slots $(v,j)$, $v\in[m]$, $j\in[k]$, describing which slots carry equal colors. No two slots of a single vertex may lie in the same block. Write $C(P)\subseteq[k]^m$ for its proper choice vectors, namely those $f$ for which the slots $(u,f_u)$ and $(v,f_v)$ belong to distinct blocks whenever $uv\in E(G)$. There are at most $k^m$ such vectors. Encode a partition canonically by numbering its blocks in the order of their first slot.
+
+An interface between two adjacent copies of $G$ is specified by a joint partition of their $2w$ slots restricting to the two given patterns. It records a partial bijection between their color blocks. Choice vectors $f,g$ on the two layers are \emph{compatible} if their slots $(v,f_v),(v,g_v)$ are in distinct blocks of the joint partition for every $v$. Compatibility is exactly properness on the vertical edges of the Cartesian product.
+\begin{lemma}[Realizing interfaces]\label{lem:palette}
+Every collection of layer patterns on the vertices of a tree, or path, and valid joint partitions on its edges is realizable by actual lists using a common palette of at most $2w$ colors. Every sequence of valid anchored joints between first, current and new layers of a cyclic traversal is realizable using at most $3w$ colors, retaining the first-layer colors throughout. In both statements the actual equalities on the stated interfaces are exactly the prescribed ones.
+\end{lemma}
+\begin{proof}
+Root the tree and choose distinct palette colors for all blocks of its root pattern, at most $w$ colors. At a child, use the prescribed colors for all blocks identified with the parent, then assign the child's unmatched blocks distinct colors absent from the parent. There are at least $w$ such palette colors, enough for any child. Process all descendants recursively; siblings share no edges, so colors can be recycled without constraints. On a path this is the same procedure in its natural order.
+
+For an anchored traversal, keep actual colors of the first and current layers, which together occupy at most $2w$ palette colors. The joint partition with the next layer prescribes each block which agrees with either active layer consistently, and leaves at most $w$ other blocks needing distinct colors absent from both. This is possible in a palette of $3w$. Discard the previous current layer but retain the first layer. A color absent from both active layers may be reused, since its equality to older forgotten layers is irrelevant to future interfaces and to wrap-around compatibility. Conversely an actual list assignment induces exactly such valid joint partitions.
+\end{proof}
+\section{The path automaton and exact cutoff}
+\begin{theorem}\label{thm:path}
+Let $B_s$ be the Bell number and $N_P=B_{mk}2^{k^m}$. An exact finite directed state graph decides whether $G\square P_n$ is $k$-choosable for every $n$. Equivalently, it is enough to test every length $1\le n\le N_P$. If any length fails, a shortest failure and its actual list assignment can be recovered by finite breadth-first search, with a palette of at most $2mk$ colors.
+\end{theorem}
+\begin{proof}
+A state is a pair $(P,S)$, where $P$ is a layer pattern and $S\subseteq C(P)$. The initial states are $(P,C(P))$ for all patterns $P$, including those with $C(P)=\varnothing$. The interpretation of $S$ is the exact set of last-layer choice vectors extending to a coloring of the path prefix.
+
+For every extension of the old pattern $P$ to a valid joint partition with the slots of a new layer, let $P'$ be its restriction to the new slots, canonically relabelled. Add the directed transition to $(P',S')$ defined by
+\[
+S'=\{g\in C(P'): \text{there is }f\in S\text{ compatible with }g\}.
+\]
+The definition of compatibility and the fact that only consecutive layers interact prove the state interpretation by induction, for any actual list assignment. Conversely any state walk from an initial state is realized by actual lists: retain a witness joint partition for each edge of the walk and apply Lemma~\ref{lem:palette}. Renumbering blocks does not change the list-slot indices used in the choice vectors, so all transitions keep their meaning under this realization. Thus a length-$n$ bad assignment exists exactly when there is a walk through $n$ states from an initial state to a state with $S=\varnothing$.
+
+There are at most $B_w$ patterns and at most $2^{k^m}$ vector subsets per pattern. If an empty-set state is reachable, a shortest walk to it cannot repeat any state: delete the intervening closed subwalk in that case, preserving the initial and terminal states. A shortest bad length is therefore at most $N_P$. The witnessing lists can be reconstructed from predecessor transitions by palette recycling. If no empty-set state is reachable, the reached finite set of nonempty states is closed under all transitions and certifies all lengths. Explicit enumeration of joint partitions and all old vector subsets, with pairwise compatibility tests, gives a running time at most $B_{2w}2^{k^m}\operatorname{poly}(k^m,w,m)$ to construct and search the state graph; no optimal complexity is asserted.
+\end{proof}
+\begin{corollary}\label{cor:path}
+Let $h=\ch(G)$. The sequence $\ch(G\square P_n)$ is either identically $h$, or equals $h$ before a finite threshold and $h+1$ thereafter. The threshold is computable and, when finite, at most $B_{mh}2^{h^m}$. In particular all-path chromatic-choosability is algorithmically decidable for every finite $G$.
+\end{corollary}
+\begin{proof}
+Each path prefix occurs as an induced subgraph in later lengths, so failures at fixed list size persist. The lower bound $h$ follows from any layer. For the upper bound $h+1$, color the first layer and each successive layer greedily in this order, removing the preceding vertical neighbor's color from each vertex list, leaving at least $h$ colors so the next copy of $G$ is list colorable. Use Theorem~\ref{thm:path} with $k=h$. The ordinary chromatic number is $\max\{\chi(G),\chi(P_n)\}$; for $\chi(G)\ge2$ it is constant, so use the same state graph with $k=\chi(G)$. If $\chi(G)=1$ the graph is edgeless and all products are disjoint paths, establishing equality directly.
+\end{proof}
+There is a particularly small obstruction when $\chi(G)=2$. Any edge yields an induced $K_2\square P_3$, a three-rung ladder. Assign the ordered two-vertex layers the lists
+\[
+(\{0,1\},\{0,2\}),\qquad(\{1,2\},\{1,2\}),\qquad(\{2,3\},\{1,3\}).
+\]
+The first two layers force the middle colors $(2,1)$; the final layer would then require both vertices to have color $3$, impossible. Thus no graph with chromatic number two satisfies the all-path property. This small observation is consistent with the classical characterization of $2$-choosable graphs.
+\section{Cyclic strips and ultimate periodicity}
+\begin{theorem}\label{thm:cycle}
+Let $N_C=B_{2mk}2^{k^{2m}}$. There is an explicit finite algorithm deciding whether $G\square C_n$ is $k$-choosable for every $n\ge3$. If some cycle fails, a shortest such length is at most $3N_C$; a witnessing assignment uses at most $3mk$ colors. The set of bad lengths $n\ge3$ is ultimately periodic, with computable preperiod at most $\max\{3,2^{N_C}\}$ and period at most $2^{N_C}$.
+\end{theorem}
+\begin{proof}
+Retain both the first layer (the anchor) and the current layer. A state now consists of a joint equality partition $P$ on their $2w$ slots, together with a relation $R\subseteq[k]^m\times[k]^m$. The intended relation is all pairs $(a,f)$ that occur as the first and current choice vectors of some coloring of the path prefix. For initialization, the current and first layer are identical: duplicate the first layer's block labels, and set $R=\{(f,f):f\in C(P_{\rm first})\}$.
+
+For every valid extension of the joint partition to the $3w$ slots of first, current and new layers, update by
+\[
+R'=\{(a,g):g\in C(P_{\rm new}),\ (a,f)\in R\text{ for some }f,
+\ f,g\text{ compatible}\}.
+\]
+Project the equality partition onto first/new slots, canonicalize it, and discard the old current slots. Induction proves the exact relation interpretation. By the anchored part of Lemma~\ref{lem:palette}, every directed state walk is realizable with actual lists while preserving exactly the needed equality information, including the persistent anchor.
+
+At the end, closing the cycle adds only the interface between current and first. Reject exactly when no $(a,f)\in R$ is compatible across that interface, computed from the retained joint partition. For lengths $n\ge3$ this is equivalent to the existence of a bad $k$-list assignment on $G\square C_n$. There are at most $B_{2w}$ patterns and at most $2^{k^{2m}}$ relations, giving $N_C$ states. To enforce the condition $n\ge3$, augment each state with a length flag $\min\{n,3\}$. The augmented graph has at most $3N_C$ states, and shortest-witness pumping as in Theorem~\ref{thm:path} gives the stated shortest valid cycle length. This also proves the finite test for all cycles.
+
+For the complete set of bad lengths, let $X_n$ be the subset of the original $N_C$ states reachable at length $n$. The initial set $X_1$ consists of the diagonal initial states, and $X_{n+1}$ is the directed successor set of $X_n$. This is a deterministic map on at most $2^{N_C}$ subsets. Consequently some $X_a=X_b$ for $1\le a<b\le2^{N_C}+1$, and $X_{n+b-a}=X_n$ for every $n\ge a$. Whether a reachable state meets the rejecting condition determines exactly the bad lengths for $n\ge3$. Reading the transient and first repeated state gives the claimed period and preperiod. All these bounds are explicit rather than optimized.
+\end{proof}
+\begin{corollary}
+For every fixed finite nonempty $G$, the sequence $\ch(G\square C_n)$, $n\ge3$, is ultimately periodic, with effective preperiod and period. In particular chromatic-choosability along all cycle lengths is algorithmically decidable.
+\end{corollary}
+\begin{proof}
+Writing $h=\ch(G)$, the list chromatic number is at least $h$ and at most $h+2$. For the upper bound color the layers in cyclic order, deleting the preceding vertical neighbor color at intermediate layers and the preceding and first-layer colors at the last layer, leaving at least $h$ choices. Thus the two bad-length indicators for $k=h,h+1$ determine the entire sequence. Each is ultimately periodic by Theorem~\ref{thm:cycle}, so take the maximum of their preperiods and the least common multiple of their periods. The ordinary chromatic number is $\max\{\chi(G),\chi(C_n)\}$, itself periodic since cycles are $2$-colorable exactly at even length and otherwise have chromatic number three. Comparing the finite transient and periodic tails gives the decision.
+\end{proof}
+The same anchored automaton handles a fixed twisted wrap-around, replacing the final compatibility check at $v$ by the appropriate fixed permutation of the first-layer vertices. This gives the same finite bounds and periodicity of the list-size failure sets for that family, without any condition on the chromatic number of the twisted graph.
+\section{Products with bounded-degree trees}
+\begin{theorem}\label{thm:tree}
+Fix $\Delta\ge2$. Whether $G\square T$ is $k$-choosable for every finite tree $T$ of maximum degree at most $\Delta$ is decidable by an exact least-fixed-point calculation on at most $N_P$ boundary states. If there is a failure, one occurs for a tree with a rooted height of at most $N_P+1$ vertices (on a longest root--leaf chain) and at most
+\[
+1+\Delta\sum_{j=0}^{N_P-1}(\Delta-1)^j
+\]
+vertices, with a bad list assignment using at most $2mk$ colors.
+\end{theorem}
+\begin{proof}
+Use the path states $(P,S)$ but let $S$ denote the exact attainable color choices of the root layer of a whole rooted subtree. Leaf states are $(P,C(P))$. For a root layer with child states $(P_i,S_i)$, choose any valid joint partition with each child. The next parent state is given by
+\[
+S=\{f\in C(P):\text{ for each }i\text{ there exists }g_i\in S_i
+\text{ compatible with }f\}.
+\]
+With the parent choices fixed, the child subtrees have no edges between their layers, so their colorings are conditionally independent existence conditions. The recurrence therefore computes the exact attainable root set. Every such abstract gluing is realizable as actual lists by Lemma~\ref{lem:palette}, processing the rooted tree outward, and every actual assignment induces such gluing data.
+
+Start from the leaf state family and repeatedly adjoin every parent state obtainable using between zero and $\Delta-1$ children from the currently accumulated states. This is a finite monotone iteration, stabilizing within $N_P$ rounds counting the initial leaf family as the first round. Each reached state has a realizing subtree of rooted height at most its first round. Thus the stable family is exactly the attainable root states of rooted trees in which every vertex has at most $\Delta-1$ children. Finally allow an arbitrary root with between zero and $\Delta$ children, combining states of the stable family once by the displayed recurrence. This represents exactly all finite trees of maximum degree at most $\Delta$, rooted arbitrarily. There is a failure if and only if some final state has empty $S$. Such a state has a witness height at most $N_P+1$ by the construction. A root with at most $\Delta$ children and other vertices with at most $\Delta-1$ children has the stated geometric bound at that height. Store choices of children and interfaces when each state first arises, so the bound is constructive.
+\end{proof}
+For maximum degree zero or one only a singleton or a single edge is needed. The greedy bound $\ch(G\square T)\le\ch(G)+1$ for trees follows by coloring outward from a root. We make no novelty claim for the unrestricted star obstruction at list size $\ch(G)$, as the main theorem concerns fixed branching degree and all sizes.
+\section{Exact diagnostic checks}
+The accompanying Python checker implements restricted-growth partition enumeration, the path state graph with shortest bad witness reconstruction, anchored cycle transfer, palette compression and the tree fixed point. It finds that $K_1$ at list size two has one reachable nonempty path state; for $K_2$ at size two the first bad path length is three, with the ladder assignment displayed above. The anchor cycle check reproduces the odd-length failures for $K_1$ at size two and no failures at size three through length eight. The tree checker gives one state for $K_1$ on degree-three trees and finds a failure for $K_2$ on degree-two trees. Finally 1000 exact comparisons of transfer and palette compression against direct exhaustive coloring on small path and cycle instances pass. The proofs above are not restricted to these checks.
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{bn} I. Bliznets and J. Nederlof, Exact and parameterized algorithms for choosability, \emph{Acta Informatica} 62 (2025), 24, \href{https://doi.org/10.1007/s00236-025-00492-0}{doi:10.1007/s00236-025-00492-0}.
+\bibitem{dunham} J. Dunham, Chromatic-Choosability of the Cartesian Products of Graphs, GRWC 2024 research proposal, \href{https://drive.google.com/file/d/17yZKlJnjDj5LPQi4nndm03RfzvgJ6kL3/view}{Question 1}.
+\bibitem{fellows} M. R. Fellows, F. V. Fomin, D. Lokshtanov, F. Rosamond, S. Saurabh, S. Szeider and C. Thomassen, On the complexity of some colorful problems parameterized by treewidth, \emph{Information and Computation} 209 (2011), 143--153, \href{https://doi.org/10.1016/j.ic.2010.11.026}{doi:10.1016/j.ic.2010.11.026}.
+\bibitem{km} H. Kaul and J. A. Mudrock, Criticality, the list color function, and list coloring the Cartesian product of graphs, \emph{J. Combin.} 12 (2021), 479--514, \href{https://arxiv.org/abs/1805.02147}{arXiv:1805.02147}.
+\bibitem{mm} D. Marx and V. Mitsou, Double-Exponential and Triple-Exponential Bounds for Choosability Problems Parameterized by Treewidth, \emph{ICALP 2016}, LIPIcs 55, 28:1--28:15, \href{https://doi.org/10.4230/LIPIcs.ICALP.2016.28}{doi:10.4230/LIPIcs.ICALP.2016.28}.
+\end{thebibliography}
+\end{document}

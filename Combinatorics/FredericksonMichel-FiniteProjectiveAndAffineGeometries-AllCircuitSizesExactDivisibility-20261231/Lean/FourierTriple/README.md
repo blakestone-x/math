@@ -18,3 +18,11 @@ The source reports every named theorem/definition and the fresh-import checking 
 ```bash
 MATHLIB_ROOT=/path/to/pinned/built/mathlib LEAN_BIN=/path/to/lean bash build.sh
 ```
+
+## Gauss magnitudes and actual coset Fourier coefficients
+
+The second module `GaussBounds.lean` proves the exact complex Gauss magnitude from Mathlib's classical Gauss product identity, including the nontriviality-to-primitivity conversion for additive characters on a field and the conjugation identity for multiplicative and additive characters. It handles the exceptional trivial-multiplicative and trivial-additive cases explicitly.
+
+For a multiplicative character χ with χ^k=1, a nonzero representative c, an additive quotient π:F→Q and an affine label b∈Q, the theorem `coset_weight_expansion` proves the exact double character expansion of the Fourier coefficient of {x≠0:χ(x)=χ(c),π(x)=b}. If an additive query character is nontrivial on ker π, every character in the affine indicator expansion remains nontrivial after multiplication by that query. The theorem `coset_fourier_bound` then derives norm ≤√|F| by the triangle inequality. The additive quotient dual may be instantiated by `primeDual` in the first module.
+
+This supplies the nontrivial-Fourier-coefficient estimate in the projective construction. The density main-term estimate, proof of character extension across the chosen subspace, finite-field multiplicative character existence, rainbow-basis glue and finite witnesses are not asserted in this package.

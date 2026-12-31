@@ -1,0 +1,25 @@
+import GaussBounds
+#print axioms GaussBounds.mulChar_norm_unit
+#print axioms GaussBounds.mulChar_inv_conj
+#print axioms GaussBounds.addChar_inv_conj
+#print axioms GaussBounds.gauss_conj
+#print axioms GaussBounds.gauss_normSq
+#print axioms GaussBounds.gauss_one_mulChar
+#print axioms GaussBounds.gauss_one_addChar
+#print axioms GaussBounds.gauss_normSq_bound
+#print axioms GaussBounds.gauss_norm_bound
+#print axioms GaussBounds.mulCoeff
+#print axioms GaussBounds.mulIndicator
+#print axioms GaussBounds.mulChar_power_at_unit
+#print axioms GaussBounds.multiplicative_indicator_expansion
+#print axioms GaussBounds.dual_zero
+#print axioms GaussBounds.pullChar
+#print axioms GaussBounds.addCoeff
+#print axioms GaussBounds.affIndicator
+#print axioms GaussBounds.affine_indicator_expansion
+#print axioms GaussBounds.cosetWeight
+#print axioms GaussBounds.coset_weight_expansion
+#print axioms GaussBounds.card_dual
+#print axioms GaussBounds.pull_nontrivial_of_kernel
+#print axioms GaussBounds.mulCoeff_norm
+#print axioms GaussBounds.coset_fourier_bound
