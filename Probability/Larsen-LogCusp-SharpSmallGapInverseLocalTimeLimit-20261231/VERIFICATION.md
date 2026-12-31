@@ -1,0 +1,7 @@
+# Verification and scope
+
+- Two independent cold mathematical reviews accepted the frozen 6,324-byte sharp collision-time proof, conditional on the independently audited companion integral criterion and upper timescale. Reconstructed uniform logarithmic gap envelope, geometric stage kernel masses with uniform regular variation, negligible core and far errors, summable rescaled Brownian spatial local-time modulus, accumulated gap-clock integral 2H, midpoint/physical clock equivalence, and inverse-local-time squeeze. Constants 8 for one-sided and 4 for symmetric cusp checked.
+- Primary Larsen arXiv:2609.19389 (pure-power threshold) and the companion critical logarithmic integral theorem explicitly credited. Classical Brownian inverse local-time normalization and scaling credited to standard Brownian local-time theory.
+- Current exact source/author/topic repository queries and direct WRS raw registry queries zero. Focused historical searches found the source and unrelated coalescence models but no corresponding critical logarithmic cusp sharp meeting-time law.
+- Scope: smooth regularly varying factor in convergent-integral critical cusp regime, bounded monotone extension, symmetric initial gaps, no claim for arbitrary rough elliptic coefficients or arbitrary initial positions.
+- Four-page PDF compiled twice and each page visually checked. No undefined references or overfull warnings.
