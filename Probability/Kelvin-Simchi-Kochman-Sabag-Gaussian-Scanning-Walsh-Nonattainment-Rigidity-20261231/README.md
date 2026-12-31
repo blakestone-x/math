@@ -1,0 +1,5 @@
+# Gaussian scanning: nonattainment and weak-limit rigidity
+
+For the optimal sequential Gaussian scanning model of Simchi–Kochman–Sabag (arXiv:2612.45534v1), with three or more channels and a uniform or one-leader prior, no admissible observation-adapted policy attains the source's nontrivial optimal mean-time infimum. Two channels do attain it. Yet every minimizing sequence converges jointly in law in stopped posterior paths, stopping time, and channel occupation clocks to the unique weak FTL process. We give explicit terminal-confidence and integrated drift-deficit estimates.
+
+The source's value formula is not new here. Ernst–Rogers–Zhou (arXiv:1804.05479v1, Theorem 1 and Appendix A) already establishes the weak FTL equation and excursion-marking mechanism. The new scoped conclusions use the strict equality statements in the recent optimality theorem and a compactness argument for arbitrary minimizing sequences. No signed action-set, arbitrary prior, fixed-deadline, total variation, or pathwise convergence claim.
