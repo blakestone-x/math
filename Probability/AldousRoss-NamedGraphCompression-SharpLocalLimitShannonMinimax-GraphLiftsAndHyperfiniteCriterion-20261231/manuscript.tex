@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Sharp universal Shannon compression for sparse named graphs:\\
+local limits, graph lifts, and fragmentation}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aldous and Ross proposed a local theory of Shannon entropy and universal compression for sparse graphs with distinct vertex names. We give an exact minimax answer for exchangeable relabelings of bounded-degree graphs tending locally to any realizable law supported on finite components or infinite trees. If $a$ is the probability of a finite component, $\kappa$ the mean reciprocal finite-component size, and $d_\infty$ the mean degree contributed by infinite components, the ordinary Shannon entropy coefficient is $1-\kappa$, whereas the sharp universal redundancy coefficient is $d_\infty/2-(1-a)$. The latter also equals the asymptotic edge-fragmentation density. An elementary construction by arbitrary finite graph lifts proves the lower bound. A general positive universal-compression theorem holds for hyperfinite sequences. Even connected regular graph laws can agree in local distribution at mesoscopic radii but differ in Shannon entropy by order $n\log n$. We also give a corrected, sharp local-star entropy upper bound and exact finite minimax codes for exchangeable edge-feature classes, without independence of edges.
+\end{abstract}
+
+\section{Framework and an elementary minimax principle}
+Aldous--Ross \cite{AR}, Section~6, asks for a local upper bound for global Shannon entropy and a natural framework for universal compression of sparse graphs with names. The paper already notes that unrestricted model universality cannot hold. We work in their regime of order-$\log n$ distinct names, use base-two logarithms, and consider ordinary Shannon entropy. This is different from the objective entropy of a local weak limit introduced by Bordenave--Caputo \cite{BC}, and subsequent universal compression criteria of Delgosha--Anantharam \cite{DA}. The latter measure sizes of graph-sequence classes and are not contradicted by our lower bounds for the entropy of individual exchangeable source laws.
+
+Initially take the fixed name set $[n]$, with arbitrary distinct strings interpreted by their sorted indices. For an unlabeled shape $T$ on $n$ vertices let $P_T$ be the uniform law on its labelings. Its entropy is
+\[
+ h(T)=\log\frac{n!}{|\Aut(T)|}.
+\]
+Codes are lossless binary prefix codes; parameters known to the decoder, such as $n$, need not be transmitted. All finite enumerations below are existence constructions without a general running-time guarantee.
+
+\begin{proposition}\label{orbitminimax}
+Let $\mathcal C$ be a nonempty finite set of unlabeled shapes on $n$ vertices. For the family $\{P_T:T\in\mathcal C\}$, the minimax expected redundancy relative to ordinary Shannon entropy lies in
+\[
+ [\log|\mathcal C|,\ \log|\mathcal C|+1].
+\]
+The same bound holds if arbitrary mixtures of the laws are allowed.
+\end{proposition}
+\begin{proof}
+The orbits have disjoint supports. The uniform mixture $Q=|\mathcal C|^{-1}\sum_TP_T$ satisfies
+$H(Q)=\log|\mathcal C|+|\mathcal C|^{-1}\sum_T h(T)$.
+For any prefix code, the expected length under $Q$ is at least $H(Q)$, so some $T$ has redundancy at least $\log|\mathcal C|$. Conversely the Shannon code for $Q$ has length $\lceil\log|\mathcal C|-\log P_T(g)\rceil$ on orbit $T$, giving the upper bound. For a mixture with weights $\pi_T$, entropy increases by $H(\pi)$ relative to its average orbit entropy, so the same code obeys the upper bound.
+\end{proof}
+This is the usual disjoint-support entropy argument. It gives an exact first-order criterion: for arbitrary sequences chosen from known shape classes $\mathcal C_n$, universal $o(n\log n)$ redundancy exists if and only if $\log|\mathcal C_n|=o(n\log n)$. The same argument applies with a uniform random name set, independent of shape: all orbit entropies gain the common term $\log\binom{M_n}{n}$ for a universe of size $M_n$.
+
+\section{A sharp minimax theorem for local weak limits}
+Fix a degree bound $\Delta\ge1$. Suppose a rooted local weak limit $\mu$ is realizable by finite simple graphs of degrees at most $\Delta$ and increasing sizes. Assume that $\mu$ is supported on finite rooted components (arbitrary finite graphs) and infinite rooted trees. With $C$ the root component, put
+\[
+ a=\Pp_\mu(|C|<\infty),\qquad
+ \kappa=\E_\mu[|C|^{-1};\,|C|<\infty],\qquad
+ d_\infty=\E_\mu[\deg(o);\,|C|=\infty].
+\]
+Define $R(\mu)=d_\infty/2-(1-a)$.
+
+\begin{theorem}\label{main}
+For every deterministic sequence of shapes $T_n$ on $n$ vertices with degree bound $\Delta$ and local weak limit $\mu$,
+\[
+ \frac{H(P_{T_n})}{n\log n}\longrightarrow1-\kappa.
+\]
+There is a universal prefix code sequence, independent of $\mu$ and $T_n$, for which
+\begin{equation}\label{upper}
+ \limsup_n\frac{\E_{T_n}\ell_n-H(P_{T_n})}{n\log n}\le R(\mu).
+\end{equation}
+Conversely, for every prefix code sequence there is such an approximating shape sequence with
+\begin{equation}\label{lower}
+ \liminf_n\frac{\E_{T_n}\ell_n-H(P_{T_n})}{n\log n}\ge R(\mu).
+\end{equation}
+In particular $R(\mu)\ge0$; universal first-order Shannon optimality across all these sequences holds precisely when $R(\mu)=0$.
+\end{theorem}
+The proof separates orbit entropy, the universal upper code, and the counting obstruction.
+
+\subsection{Orbit entropy from component multiplicities}
+For each connected component type $J$ of a graph $G$, let $m_J$ be its multiplicity. Then
+\[
+ |\Aut(G)|=\prod_J |\Aut(J)|^{m_J}m_J!.
+\]
+A connected $t$-vertex graph of degree at most $\Delta$ has at most $t(\Delta!)^t$ automorphisms: choose the image of one root, then a permutation of the neighbors of each explored vertex. Connectivity makes these choices determine the map. Therefore $\sum_Jm_J\log|\Aut(J)|=O_\Delta(n)$.
+
+For fixed $K$, only finitely many component types have size at most $K$. Local weak convergence determines their frequencies, since a component on at most $K$ vertices is detected by a radius-$K$ ball. In particular
+\[
+\frac{m_J|J|}{n}\to\mu(C\text{ has unrooted type }J).
+\]
+By Stirling's formula (including the case $m_J/n\to0$),
+\[
+\frac1{n\log n}\sum_{|J|\le K}\log(m_J!)\to
+ \kappa_K:=\E_\mu[|C|^{-1};\,|C|\le K].
+\]
+The other factorials contribute at most $n\log n/(K+1)$, since there are at most $n/(K+1)$ such components. Sending $K\to\infty$ gives
+\[
+ \frac{\log|\Aut(G_n)|}{n\log n}\to\kappa.
+\]
+This proves the entropy assertion using $\log n!\sim n\log n$. All estimates hold uniformly over graph families whose empirical neighborhood laws converge uniformly to $\mu$. The assertion about orbit entropy alone requires no tree assumption.
+
+\subsection{A universal upper code}
+For each cutoff $K\in\{1,\ldots,n\}$, encode the subset of names in components of size at most $K$ using $n$ bits. Transmit the multiplicities of all the finitely many connected types of size at most $K$, each in fixed-width $O(\log n)$ bits. Then the small-component union is known as an unlabeled graph; encode its labeling by an orbit rank, as above. Encode the remaining graph by its edge count and a subset rank over all potential pairs. There are no edges between the two vertex sets. Include the cutoff index in $O(\log n)$ bits and choose the shortest of these valid codes. This is a prefix code because all subsequent rank lengths are determined by the preceding fields. It does not depend on any convergence rate.
+
+For each fixed $K$, let $b_n$ count small vertices, and $e_n$ count edges in the remaining large components. Local weak convergence and bounded degree imply
+\[
+ b_n/n\to a_K:=\Pp_\mu(|C|\le K),\qquad
+ 2e_n/n\to d_{>K}:=\E_\mu[\deg(o);\,|C|>K].
+\]
+The small-union orbit length has coefficient $a_K-\kappa_K$ by the preceding factorial argument. The remainder takes at most
+$\log\binom{\binom{n-b_n}{2}}{e_n}\le e_n\log n+O_\Delta(n)$ bits, uniformly also for $e_n=o(n)$; here use $\binom{M}{r}\le(eM/r)^r$ for $r>0$. The subset and count headers contribute $o(n\log n)$ for each fixed $K$. Hence
+\[
+ \limsup_n\frac{\ell_n}{n\log n}\le a_K-\kappa_K+d_{>K}/2.
+\]
+This holds for every fixed $K$; dominated convergence as $K\to\infty$ gives $a-\kappa+d_\infty/2$. Subtracting the actual entropy coefficient proves \eqref{upper}. In particular the Shannon lower bound implies $R(\mu)\ge0$.
+
+\subsection{Matching lower bound by copies and lifts}
+Take base graphs $B_j$ with increasing sizes $m_j$ and local limit $\mu$. For each large $n$ choose an index $j=j(n)\to\infty$ slowly so that $m=m_j\le\log n$. Put $q=\lfloor n/m\rfloor$ and $r=n-qm<m$. Thus $qm/n\to1$ and $\log q/\log n\to1$.
+
+Choose size cutoffs $K_j\to\infty$ sufficiently slowly that the base small-component vertex fraction converges to $a$, the count of those components divided by $m_j$ converges to $\kappa$, and their mean degree contribution converges to $\E_\mu[\deg(o);|C|<\infty]$. This is a diagonal choice using the fixed-$K$ convergence just proved. Write $b$ for the number of base small vertices and $e$ for the number of edges in base large components. Then $b/m\to a$ and $2e/m\to d_\infty$.
+
+Reserve disjoint labeled blocks of sizes $qb$, $q(m-b)$ and $r$.
+On the first, take $q$ copies of every base small component, and allow all their relabelings. The same automorphism argument gives a count with logarithm
+$(a-\kappa+o(1))n\log n$: for any fixed component type, its multiplicity is now $q m_J(B_j)$, and larger types again contribute at most $n\log n/(K+1)$ for each fixed cutoff $K$.
+
+On the second block, fix a fiber of $q$ labels above each remaining base vertex. For every base edge independently choose a permutation matching the two corresponding fibers. All these graph lifts are simple, have degree bound $\Delta$, and are distinct labeled graphs as the matchings can be recovered separately. Their number is $(q!)^e$, with logarithm $(d_\infty/2+o(1))n\log n$. On the last block put isolated vertices. The resulting family contains
+\begin{equation}\label{liftcount}
+ 2^{(a-\kappa+d_\infty/2+o(1))n\log n}
+\end{equation}
+distinct labeled graphs.
+
+Every such graph converges locally to $\mu$, uniformly in all choices. For each fixed radius $s$, exact copies preserve the small-component rooted ball distributions. A base vertex with tree radius-$s$ ball has the same ball above each of its lift vertices: its tree paths have unique lifts and there can be no collisions or additional edges inside that ball. In the large part the fraction of base roots with nontree radius-$s$ ball tends to zero. Indeed for every fixed $K$ we may bound that fraction by the proportion of base roots with component size greater than $K$ and nontree radius-$s$ ball, using $K_j\ge K$ eventually. Its limit is at most $\mu(K<|C|<\infty)$ because the infinite components in $\mu$ are trees. Let $K\to\infty$. Isolated padding has vanishing proportion. This establishes uniform local convergence even when some finite base components have cycles.
+
+Each shape in the resulting family has at most $2^{(1-\kappa+o(1))n\log n}$ distinct labelings, uniformly, by the orbit entropy assertion. Dividing \eqref{liftcount} by this upper bound gives at least
+$2^{(R(\mu)+o(1))n\log n}$ distinct shapes. Apply Proposition~\ref{orbitminimax} to these shapes, selecting one at each $n$ with maximal expected redundancy under the given code. They share the required local limit, and give \eqref{lower}. Conversely the family of all relabelings of these shapes has no more than $2^{(a-\kappa+d_\infty/2+o(1))n\log n}$ members: the upper code bound is uniform over the family and Kraft's inequality applies. The lower orbit-size bound then gives the same exponent $R(\mu)$ for the shape count. This proves sharpness of the minimax coefficient.
+
+The proof extends to arbitrary exchangeable mixtures of shapes whose empirical local laws converge to $\mu$ in probability: lengths normalized by $n\log n$ are uniformly bounded (choose cutoff 1), and the orbit entropy assertion holds in probability with the same boundedness. The full entropy of a mixture is its average orbit entropy plus the nonnegative shape entropy. Thus \eqref{upper} remains true in expectation; the fixed-shape laws already give sharp lower examples. If independently a uniform set of names from a universe of size $M_n\ge n$, $\log M_n=O(\log n)$, is used, encode that set by a binomial rank first. The common entropy term $\log\binom{M_n}{n}$ cancels in redundancy; if $\log M_n/\log n\to\beta$, the full entropy coefficient is $\beta-\kappa$.
+
+\section{Fragmentation and hyperfinite sequences}
+For any graph $G$, let $b_K(G)$ be the minimum number of edges deleted to leave components each of size at most $K$.
+
+\begin{theorem}\label{fragment}
+For arbitrary bounded-degree graph sequences, without a tree or local limit assumption, a universal prefix code for uniform labelings has
+\[
+ \limsup_n\frac{\E\ell_n-H(P_{T_n})}{n\log n}
+ \le\lim_{K\to\infty}\limsup_n b_K(T_n)/n.
+\]
+Under the assumptions of Theorem~\ref{main}, the fragmentation density exists in the following iterated sense:
+\[
+ \lim_{K\to\infty}\limsup_n b_K(T_n)/n
+ =\lim_{K\to\infty}\liminf_n b_K(T_n)/n=R(\mu).
+\]
+In particular Shannon universality holds in the first-order sense for every hyperfinite graph sequence, and in the support class of Theorem~\ref{main} its sharp frontier coincides with zero fragmentation density.
+\end{theorem}
+\begin{proof}
+For fixed $n,K,r$, the class of shapes with degree bound $\Delta$ and $b_K\le r$ has at most
+\[
+ (n+1)^{O_{\Delta,K}(1)}
+ \sum_{j\le r}\binom{\binom n2}{j}
+\]
+members. Indeed the component multiplicities specify the unlabeled cut graph; fix a canonical labeling of that graph, on which at most $r$ removed edges may be reinserted. For $r\le\Delta n/2$ the logarithm is at most $r\log n+O_\Delta(n)+O_{\Delta,K}(\log n)$. Transmit $K,r$ with $O(\log n)$ bits, rank the shape in this known finite class, and rank its labeling in its orbit. Minimize over valid $K,r$; for each fixed $K$ take $r=b_K$. Subtracting the orbit entropy gives the first assertion. This construction is uniform even if the hyperfinite parameters are unknown.
+
+For the exact density, fix a positive integer $L$ and choose $K=\Delta L$. Keep original components of size at most $K$. In larger components delete all non-tree edges of spanning trees. This costs $e_{>K}-n_{>K}+c_{>K}$, where $c_{>K}\le n/(K+1)$ counts large components. A finite degree-$\Delta$ tree can be split into pieces of size at most $\Delta L$ with at most its vertex count divided by $L$ cuts: root the tree, choose a deepest vertex whose subtree has size at least $L$, and cut off that subtree unless it is already the whole remaining tree. Its children have subtrees of size less than $L$, so the piece has between $L$ and $\Delta L$ vertices. Repeat. Consequently
+\[
+ b_K/n\le e_{>K}/n-n_{>K}/n+c_{>K}/n+1/L.
+\]
+Take $n\to\infty$, then $L\to\infty$, to obtain the upper density bound $R(\mu)$.
+
+For the lower bound fix $K$ and an original component cutoff $S$. Restrict to original components of size greater than $S$. After any feasible deletion, every cyclic remaining component has at most $K$ vertices, all of which have a nontree radius-$K$ ball in the original graph. Write $Z$ for the number of vertices of the original large components with such a ball. The retained edges within original large components number at most $n_{>S}+(\Delta/2)Z$: acyclic pieces have at most their vertex count in edges, and cyclic pieces have at most $\Delta/2$ times their vertex count and total at most $Z$ vertices. Thus
+$b_K\ge e_{>S}-n_{>S}-(\Delta/2)Z$.
+Local weak convergence for fixed $K,S$ gives $\lim Z/n\le\mu(S<|C|<\infty)$, by the tree support of infinite components. Sending $S\to\infty$ proves $\liminf_n b_K/n\ge R(\mu)$ for every $K$. Together these bounds prove the equality.
+\end{proof}
+Schramm's hyperfinite-limit theorem \cite{Schramm} consequently also gives zero first-order redundancy for any sequence converging to a hyperfinite local weak limit (with the bounded-degree hypotheses of that theorem), including cyclic infinite limits. No converse is asserted for arbitrary cyclic infinite limits.
+
+\section{Local entropy obstruction and a corrected star bound}
+For clarity we give a stronger explicit obstruction for the natural named-neighborhood interpretation of the local entropy bound proposed in Aldous--Ross \cite[Section~6]{AR}. Fix $d\ge3$ and $n$ with $dn$ even, and let $s_n=\lfloor c\log_{d-1}n\rfloor$ for fixed $0<c<1/2$. A radius-$s_n$ tree ball has $K_n=1+d\sum_{j=0}^{s_n-1}(d-1)^j=O_d(n^c)$ vertices.
+
+The configuration model has $(dn-1)!!$ pairings, with each simple labeled graph represented $(d!)^n$ times. The classical fixed-degree simplicity probability is bounded away from zero \cite{Bollobas,WormaldSurvey} and conditional connectedness tends to one \cite{Wormald}. Exploring a ball including its boundary edges exposes $O_d(K_n)$ half-edges, with collision probability $O_d(K_n^2/n)$ by the union bound. Consequently there is a relabeling-invariant class $\mathcal L_n$ of connected simple $d$-regular graphs, with at most $\epsilon_n=o(1)$ fraction of nontree radius-$s_n$ balls in each member, and
+\[
+ \log|\mathcal L_n|=(d/2)n\log n+O_d(n).
+\]
+For example take $\epsilon_n=n^{c-1/2}$ and apply Markov's inequality to the bad-root fraction under the pairing model before intersecting simplicity and connectedness.
+
+The law uniform over $\mathcal L_n$ has entropy coefficient $d/2$, whereas uniform relabeling of any one shape from it has coefficient $1$ by connectivity and the automorphism bound. Nevertheless their named radius-$s_n$ ball distributions have total variation distance at most $2\epsilon_n$. Conditional on a tree ball, both laws are exchangeable and give exactly the same uniform injective assignment of names to the fixed rooted tree shape modulo its rooted automorphisms. This good event has probability at least $1-\epsilon_n$ under both. Its conditional entropy is $\log(n)_{K_n}-\log|\Aut_{\rm root}(\mathrm{tree})|=K_n\log n+o(K_n\log n)$ by bounded degree and $K_n=o(n)$. Bad balls have at most $K_n$ vertices and degree bound $d$, so their entropy is $O_d(K_n\log n)$; the bad contribution is $o(K_n\log n)$. Both local entropy coefficients are therefore $1$, despite the distinct global coefficients. Uniform distinct random names from a universe with $\log M_n/\log n\to\beta$ give local coefficient $\beta$ and global coefficients $\beta$ and $\beta-1+d/2$, respectively.
+
+More simply, for any rooted restriction containing at most $k$ vertices and no external adjacency information, the number of such local named observations with canonical $n$ names is at most $\sum_{j\le k}n^j2^{\binom j2}\max(1,j)$, and its entropy is at most $k\log n+O_k(1)$, regardless of the choice of neighborhood. Thus the natural interpretation of the proposed upper bound by the double limit of $H(\text{size-}k\text{ restriction})/(k\log n)$ is false for $d\ge3$. The source explicitly leaves the neighborhood formulation open; this does not preclude other definitions including external incident data.
+
+There is a corrected local bound using all root incidences. Let $N$ be the unordered name set, and conditionally sort it so $E=(E_{ij})$ are adjacency indicators and $A_i=(E_{ij}:j\ne i)$ are stars. If $U$ is an independent uniform index, the classical Shearer entropy inequality gives
+\begin{equation}\label{star}
+ H(G)\le H(N)+\tfrac n2 H(A_U\mid U,N).
+\end{equation}
+Each edge indicator is in exactly two stars, so this follows also by the chain rule with any common edge ordering. Equality holds exactly when edge indicators are independent conditional on the names. To see necessity, for any conditional law with dependence, take an inclusion-minimal dependent set of edge variables and order these first, with one edge $e$ last among them. Both stars containing $e$ share no other edge. In at least one star its earlier edges form a proper subset of the dependent set minus $e$, and are jointly independent of $e$ by minimality. Thus its chain-rule conditional entropy is strictly greater than that conditioning on all earlier edges. All other differences are nonnegative. Sufficiency is immediate. The bound \eqref{star} is valid for arbitrary dependence and exactly sharp on the conditional-independent models of Aldous--Ross, rather than relying on a restriction to a fixed number of vertices.
+
+The source also asks for measures of dependence between names and structure. A simple exact choice is relative entropy to an unassociated baseline: draw the unlabeled shape $T$ and name set $N$ independently from their original marginals, then label uniformly. Denote this baseline law by $Q$ and original law by $P$. The chain rule gives
+\[
+ D(P\Vert Q)=I_P(T;N)+\E_P\!\left[\log\frac{n!}{|\Aut(T)|}
+                      -H_P(G\mid T,N)\right],
+\]
+where the conditional entropy inside the expectation is evaluated at realized $(T,N)$. The two summands quantify shape/name-set association and nonuniform placement. The expression is exactly the ideal code-length saving relative to the independent uniform-assignment baseline, since $H(P)+D(P\Vert Q)$ equals $H_P(T)+H_P(N)+\E_P\log(n!/|\Aut(T)|)$. It vanishes precisely when the shape/name-set law is independent and placement is conditionally uniform. These are standard entropy identities used to give a concrete interpretation of the source dependence question.
+
+\section{Positive universal coding of edge-feature laws}
+Another broad positive result applies to the structure/name dependence at the level of pair features. Suppose the known distinct name set $N$ determines a partition of all candidate pairs into $B$ bins of capacities $L_b$. Assume only that conditionally on $N$ the joint edge law is invariant under arbitrary independent permutations of pairs within each bin. This is equivalent to uniformity conditional on the vector of edge counts $M_b$ per bin; the counts may be arbitrarily dependent. Let the edge count be at most $m$ and
+\[
+\mathcal V_N=\{u\in\mathbb Z_{\ge0}^B:u_b\le L_b,\ \sum_bu_b\le m\}.
+\]
+Then
+\[
+ H(E\mid N)=H(M\mid N)+\E\sum_b\log\binom{L_b}{M_b}.
+\]
+For a fixed $N$, a universal enumerative prefix code is the Shannon code for the uniform count vector in $\mathcal V_N$ followed by uniform subsets in the bins. Its expected regret is at most $\log|\mathcal V_N|-H(M\mid N)+1$ under the conditioned law. Conversely, choosing the count vector deterministically defines a disjoint-support class, so the minimax regret lies between $\log|\mathcal V_N|$ and $\log|\mathcal V_N|+1$, by the same mixture argument as Proposition~\ref{orbitminimax}.
+
+For $m\le Cn$ and $B\le n^{1+o(1)}$, the bound
+$\log|\mathcal V_N|\le\log\binom{m+B}{B}=o(n\log n)$
+follows from stars and bars and the binomial estimate; when $B=O(n)$ it is $O(n)$. If no hard cap is known but $\E m=O(n)$, transmit total count first in $O(\log n)$ bits and apply the same bound for that realized count, using concavity of $m\log(e(1+B/m))$. Finite or growing known feature families of size $2^{o(n\log n)}$ can be combined by transmitting the code-choice index. Encode the name set separately by its binomial rank when uniform from a known universe, or use the known canonical set; these two modes can be selected by a fixed flag. Arbitrary nonuniform name-set laws require their own coding assumption.
+
+This gives a single first-order optimal code for arbitrary profiles and even correlated count vectors in sparse named graphs with Hamming-distance bins ($O(\log n)$), torus displacement bins ($O(n)$), radial grid bins, and other feature systems of the indicated size. It includes the corresponding independent-edge examples in \cite{AR} without knowing their profile parameters. Enumerative coding itself is classical; the model-class guarantee and exact minimax criterion specify a broad positive scope complementary to the local-limit obstruction above.
+
+\begin{thebibliography}{99}
+\bibitem{AR} D. J. Aldous and N. Ross, Entropy of some models of sparse random graphs with vertex-names, Prob. Eng. Inform. Sci. 28 (2014), 145--168. \href{https://doi.org/10.1017/S0269964813000399}{doi:10.1017/S0269964813000399}. See also \href{https://www.stat.berkeley.edu/~aldous/Research/OP/graph_compression.html}{author's open problem page}.
+\bibitem{BC} C. Bordenave and P. Caputo, Large deviations of empirical neighborhood distribution in sparse random graphs, Probab. Theory Related Fields 163 (2015), 149--222. \href{https://doi.org/10.1007/s00440-014-0590-8}{doi:10.1007/s00440-014-0590-8}.
+\bibitem{DA} P. Delgosha and V. Anantharam, Universal lossless compression of graphical data, \href{https://arxiv.org/abs/1909.09844}{arXiv:1909.09844}; A universal low complexity compression algorithm for sparse marked graphs, \href{https://arxiv.org/abs/2301.05742}{arXiv:2301.05742}.
+\bibitem{Schramm} O. Schramm, Hyperfinite graph limits, Electron. Res. Announc. Math. Sci. 15 (2008), 17--23. \href{https://doi.org/10.3934/era.2008.15.17}{doi:10.3934/era.2008.15.17}.
+\bibitem{Bollobas} B. Bollob\'as, A probabilistic proof of an asymptotic formula for the number of labelled regular graphs, European J. Combin. 1 (1980), 311--316. \href{https://doi.org/10.1016/S0195-6698(80)80030-8}{doi:10.1016/S0195-6698(80)80030-8}.
+\bibitem{Wormald} N. C. Wormald, The asymptotic connectivity of labelled regular graphs, J. Combin. Theory Ser. B 31 (1981), 156--167. \href{https://doi.org/10.1016/S0095-8956(81)80021-4}{doi:10.1016/S0095-8956(81)80021-4}.
+\bibitem{WormaldSurvey} N. C. Wormald, Models of random regular graphs, Surveys in Combinatorics 1999, London Math. Soc. Lecture Note Ser. 267, 239--298. \href{https://users.monash.edu.au/~nwormald/papers/regsurveyfull.pdf}{Author's version}, Eq.~(3).
+\end{thebibliography}
+\end{document}
