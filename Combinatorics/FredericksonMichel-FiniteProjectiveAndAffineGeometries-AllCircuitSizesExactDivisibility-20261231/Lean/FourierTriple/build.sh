@@ -15,15 +15,17 @@ test "$(sha256sum CosetDensity.lean | cut -d' ' -f1)" = b0c10ad760f8e11fc64c2257
 test "$(sha256sum CheckCosetDensity.lean | cut -d' ' -f1)" = f41917830969d54b11dcb13ce53c5f6550ccd3018bbcbbc87ea73148888da4c9
 test "$(sha256sum AffineCompletion.lean | cut -d' ' -f1)" = 4da3111c9c6c69d2ba6f0adcb15d060e82cba514645e059a631abeeed79a83e7
 test "$(sha256sum CheckAffineCompletion.lean | cut -d' ' -f1)" = ffa6bca838ca35c00a8e4835f746ac5038e0ed7f996292b5d8635d4b45c64e47
+test "$(sha256sum Rainbow.lean | cut -d' ' -f1)" = 645a591e875008d51f1766e01c46397104b78cf9d11f5e973a3c5eb16be23a6f
+test "$(sha256sum CheckRainbow.lean | cut -d' ' -f1)" = e11a90ce6bd5b11224b5601c2e8a80c5a542f756bafa49bce7d92c8df8abd0ee
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
-for module in FourierTriple GaussBounds CosetDensity AffineCompletion; do
+for module in FourierTriple GaussBounds CosetDensity AffineCompletion Rainbow; do
     "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean" | tee -a "$build/source.log"
     "$LEAN_BIN" -j1 "Check$module.lean" | tee -a "$build/check.log"
 done
-test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 81
-test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 81
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 89
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 89
 diff -u "$build/source.log" "$build/check.log"
 if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/source.log" "$build/check.log"; then exit 1; fi
 python3 - "$build/source.log" <<'PY'
@@ -33,5 +35,5 @@ for line in open(sys.argv[1]):
     if 'depends on axioms:' in line:
         names=re.search(r'\[(.*?)\]',line).group(1)
         assert set(x.strip() for x in names.split(',') if x.strip()) <= allowed, line
-print('PASS: 81 source reports and 81 matching fresh-import reports; standard axioms only.')
+print('PASS: 89 source reports and 89 matching fresh-import reports; standard axioms only.')
 PY

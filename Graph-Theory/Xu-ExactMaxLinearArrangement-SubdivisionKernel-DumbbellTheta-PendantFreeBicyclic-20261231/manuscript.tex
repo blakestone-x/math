@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\MaxLA}{\operatorname{MaxLA}}
+\title{Exact maximum linear arrangements of subdivided cores:\\ all dumbbell and theta graphs}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the maximum linear arrangement of every dumbbell graph, answering Xu's Open Problem 9.3, and of every simple theta graph. More generally, for any fixed multigraph core with $e$ edges, the maximum linear arrangement of any simple subdivision is exactly computable by at most $4^e$ endpoint-sign assignments and elementary histograms, independently of the subdivision lengths. For each fixed length parity and unit-length pattern the answer is eventually quadratic in the order. This gives a fixed-parameter algorithm in the cyclomatic number for connected graphs without leaves. The formulas prove Eriksson's bicyclic minimality conjecture for all pendant-free bicyclic graphs, including the exact all-order value of his proposed extremal dumbbell, and characterize all ties in that class. The argument does not extend the lower bound to arbitrary attached trees.
+\end{abstract}
+\section{Problem and scope}
+For a finite simple graph $G=(V,E)$ of order $n$, write
+\[
+ S(G)=\MaxLA(G)=\max_{\sigma:V\overset{\sim}{\to}[n]}\sum_{uv\in E}|\sigma(u)-\sigma(v)|.
+\]
+Xu \cite{xu} studies the maximum and minimum values of this invariant on connected graphs of cyclomatic number two. His Open Problem 9.3 asks for $S(D(a,b,L))$, where $D(a,b,L)$ consists of two disjoint cycles of lengths $a,b\ge3$ joined by a path of $L\ge1$ edges with fresh interior vertices. His Propositions 7.6--7.7 compute only $D(3,3,1)$ and $D(3,4,1)$. His Theorem 6.4 computes the special theta graph $\Theta(1,2,n-2)$; Proposition 7.2 determines all figure-eight graphs.
+We give the full dumbbell and theta formulas. The general approach exploits the imbalance of orientations; the level-signature concept and monotone order are antecedents in DeVos--Nurse and Alemany-Puig--Esteban--Ferrer-i-Cancho \cite{aef}. Our contribution is the exact compression of subdivision paths and the resulting closed formulas, not the introduction of level signatures.
+
+Eriksson \cite{eriksson} gives a different global extremal result for graphs of fixed order and cyclomatic number; his Proposition 10 supplies lower-bound labelings for the two-triangle dumbbell and checks equality through order 12. His Conjecture 11 posits the minimum over \emph{all} connected bicyclic graphs. We obtain the complete pendant-free portion; the unrestricted conjecture remains outside our proof.
+\section{The orientation envelope}
+For an arbitrary orientation $D$ of $E$ (not necessarily acyclic), define $b(v)=d_D^-(v)-d_D^+(v)$ and its histogram $H_i=|\{v:b(v)=i\}|$. Thus $\sum_i iH_i=0$. Put
+\[
+ \mathcal L(H)=\frac12\sum_{i<j}(j-i)H_iH_j.
+\]
+Equivalently, this is half the sum of absolute imbalance differences over all unordered vertex pairs, not merely edges.
+\begin{lemma}
+For every finite graph, $S(G)=\max_D\mathcal L(H(D))$.
+\end{lemma}
+\begin{proof}
+The signed sum for orientation $D$ and labeling $\sigma$ is $\sum_{u\to v}(\sigma(v)-\sigma(u))=\sum_v b(v)\sigma(v)$. Rearrangement maximizes this expression by increasing order of $b$. For the sorted values $b_1\le\cdots\le b_n$,
+\[
+ \sum_{p<q}(b_q-b_p)=\sum_{i=1}^n(2i-n-1)b_i=2\sum_i i b_i.
+\]
+The signed sum never exceeds the absolute edge sum, so $\mathcal L(H(D))\le S(G)$. Conversely an optimal labeling induces an orientation from smaller to larger label, whose signed sum equals $S(G)$ and is at most $\mathcal L(H(D))$. This also shows that sorting the imbalance of any orientation attaining the envelope recovers an optimal labeling.
+\end{proof}
+
+\begin{lemma}[Endpoint signs]
+Let a path of $\ell\ge1$ edges have a chosen traversal from $u$ to $v$, and let $s,t\in\{-1,+1\}$ be the first and last orientation signs relative to that traversal. For a subdivided loop we allow $u=v$ with distinct interior vertices and distinct edges. The endpoint contributions are $-s$ at $u$ and $t$ at $v$. Fix these signs. Let $R$ be the largest integer at most $\ell-1$ that is even iff $s=t$. Negative $R$ means infeasible. There exists an orientation with $R$ switches between consecutive signs, and its interior histogram is
+\[
+ H_{2s}=\left\lceil R/2\right\rceil,\qquad
+ H_{-2s}=\left\lfloor R/2\right\rfloor,\qquad H_0=\ell-1-R.
+\]
+Every other feasible switch count differs from $R$ by an even integer.
+\end{lemma}
+\begin{proof}
+If the successive signs are $s_1,\ldots,s_\ell$, the internal imbalance at position $i$ is $s_i-s_{i+1}$. It vanishes on equal signs and alternates between $2s$ and $-2s$ at switches, the first switch producing $2s$. The switch parity fixes the last sign. Alternating for $R$ switches and then holding the sign constant attains the largest count. The endpoint contributions follow by counting the incoming and outgoing traversal edges, also for a loop.
+\end{proof}
+\begin{lemma}[Spread]
+Replacing two zero entries of an imbalance list by $+2,-2$ strictly increases $\mathcal L$.
+\end{lemma}
+\begin{proof}
+Their mutual absolute difference increases from zero to four. For any other entry $z$, the sum of differences with the pair increases weakly by the triangle inequality $|z-2|+|z+2|\ge2|z|$.
+\end{proof}
+\section{Exact subdivision kernel}
+\begin{theorem}
+Let a finite multigraph core $K$ have $e$ edges, loops and parallel edges permitted. Replace each edge $f$ by a path of length $\ell_f\ge1$, using mutually disjoint interiors and no other core vertices. Assume the resulting graph $G$ is simple. Then $S(G)$ equals the maximum of the following values over at most $4^e$ endpoint-sign choices:
+\begin{enumerate}
+ \item Fix a traversal of each core edge independently. Choose its first and last orientation signs $(s_f,t_f)$, requiring $s_f=t_f$ if $\ell_f=1$.
+ \item For each core vertex accumulate the sum of $t_f$ over traversals ending there minus the sum of $s_f$ over traversals starting there. A loop contributes to both.
+ \item Add these core imbalances and the maximal-switch interior histograms of Lemma 2 into one histogram $H$ and evaluate $\mathcal L(H)$.
+\end{enumerate}
+An optimal labeling is recovered by constructing the maximizing path orientations and sorting all vertices by imbalance.
+\end{theorem}
+\begin{proof}
+Every orientation has one feasible endpoint-sign choice. For fixed endpoints any deficit from the maximal switch count on a path changes pairs $+2,-2$ to $0,0$, while leaving other levels unchanged. By Lemma 3, maximizing switches independently can only improve the envelope. Conversely each feasible sign choice and associated maximal switch patterns is realized by an actual orientation, since the interiors are disjoint. Apply Lemma 1.
+\end{proof}
+Only $O(e+1)$ different levels can arise, since core maximum degree is at most $2e$ and internal degrees are two. Given lengths in binary, the value is computable in $4^e\operatorname{poly}(|V(K)|+e+\log n)$ time; isolated vertices just contribute zero. The explicit witness can be generated in linear time in the subdivision order, plus polynomial core work and bucket sorting.
+
+For a fixed core and fixed length parity and unit-length pattern, adding two to a non-unit edge length adds one entry at $+2$ and one at $-2$ and leaves the other histogram entries unchanged. For each sign choice the value is thus a quadratic in $n$ of leading coefficient $1/2$, since the product $2H_{-2}H_2$ is the only quadratic term. The maximum differs from $n^2/2$ by the maximum of finitely many affine functions; it eventually agrees with one of them, with computable transition points.
+
+\begin{corollary}
+On connected graphs of minimum degree at least two the maximum linear arrangement is fixed-parameter tractable in cyclomatic number $k=|E|-|V|+1$. For $k\ge2$, an explicit running time is $O(n+m)+4^{3(k-1)}\operatorname{poly}(k,\log n)$ for the value.
+\end{corollary}
+\begin{proof}
+Suppress the vertices of degree two into maximal chains between branch vertices. Since a connected graph with $k\ge2$ has a branch vertex, there is no separate degree-two component. The core has minimum degree three, possibly loops and parallel edges. From $\sum_v(d(v)-2)=2(k-1)$ it has at most $2(k-1)$ vertices and hence at most $3(k-1)$ edges. Apply Theorem 4. For $k=1$ the graph is a cycle, whose classical value is $\lfloor n^2/2\rfloor$.
+\end{proof}
+\section{All dumbbells and theta graphs}
+\begin{theorem}
+Let $D(a,b,L)$ be the dumbbell defined above and $n=a+b+L-1$. Let $o$ be the number of odd cycle lengths among $a,b$. Then
+\[
+ S(D(a,b,L))=\left\lfloor\frac{n^2}{2}\right\rfloor+n-c,\qquad
+ \begin{array}{c|rrr} &o=0&o=1&o=2\\\hline
+ n\text{ even}&1&3&3\\
+ n\text{ odd}&1&1&4
+ \end{array}
+\]
+\end{theorem}
+\begin{theorem}
+Let $\Theta(a,b,c)$ be two vertices joined by internally disjoint paths of lengths $a,b,c\ge1$, with at most one length one, and $n=a+b+c-1$. If $r$ is the number of odd lengths, then
+\[
+ S(\Theta(a,b,c))=\left\lfloor\frac{n^2}{2}\right\rfloor+n-c_0,\quad
+ \begin{array}{c|rrrr}r&0&1&2&3\\\hline c_0&2&3&1&1\end{array}.
+\]
+For a figure-eight graph $F(a,b)$ consisting of cycles of lengths $a,b\ge3$ sharing one vertex, $n=a+b-1$, the same formula has $c_0=1+o$, reproducing Xu's Proposition 7.2.
+\end{theorem}
+\begin{proof}[Proof of Theorems 6 and 7]
+Use Theorem 4 with the ordered traversal edges $(0,0),(1,1),(0,1)$ for a dumbbell, three copies of $(0,1)$ for a theta, and two copies of $(0,0)$ for a figure-eight. The vertex labels 0 and 1 here mean the core endpoints, not arrangement labels. The core degrees are respectively $3,3$; $3,3$; and $4$.
+The finite arithmetic below evaluates the at most 64 endpoint strings; it includes the unit-connector cases separately. In a given parity and unit-length pattern, the value of each string differs from $n^2/2$ by an affine function (Theorem 4). Thus to prove an upper bound $B(n)=\lfloor n^2/2\rfloor+n-c_0$ for all sizes of that pattern, it suffices to prove for each string that its deficit from $B$ is nonnegative at minimum order $N$, and that its deficit at $N+2$ is no smaller. To prove equality it suffices to exhibit a string with zero deficit at both points.
+
+Table 1 records all minimal representatives, feasible string counts and equality witnesses. To evaluate a string, apply Lemma 2 to each path, add the endpoints, and use $\mathcal L$. This requires only integer arithmetic. The certificate \texttt{check.py} explicitly enumerates all feasible strings for every row, evaluates $B(N)-\mathcal L_N$ and $B(N+2)-\mathcal L_{N+2}$ (increase any non-unit edge by two), asserts both required inequalities and verifies an equality witness. All 880 strings across 19 patterns pass. No numerical error or search cutoff is involved; the reduction of each infinite family to the two affine evaluations proves exhaustiveness. The signs displayed provide exact optimal orders via Lemma 1.
+\begin{table}[h!]
+\centering\small
+\begin{tabular}{c c r r r l}
+\toprule
+Core & Minimal lengths & Strings & $N$ & $c_0$ & Optimal string\\\midrule
+$D$&(3,3,1)&32&6&3&$-++---$\\
+$D$&(3,3,2)&64&7&4&$-+-+-+$\\
+$D$&(3,3,3)&64&8&3&$-++---$\\
+$D$&(3,4,1)&32&7&1&$-++---$\\
+$D$&(3,4,2)&64&8&3&$-+-+-+$\\
+$D$&(3,4,3)&64&9&1&$-++---$\\
+$D$&(4,4,1)&32&8&1&$-++---$\\
+$D$&(4,4,2)&64&9&1&$-++---$\\
+$D$&(4,4,3)&64&10&1&$-++---$\\\midrule
+$\Theta$&(1,2,2)&32&4&3&$------$\\
+$\Theta$&(1,2,3)&32&5&1&$------$\\
+$\Theta$&(1,3,3)&32&6&1&$------$\\
+$\Theta$&(2,2,2)&64&5&2&$-+-+-+$\\
+$\Theta$&(2,2,3)&64&6&3&$------$\\
+$\Theta$&(2,3,3)&64&7&1&$------$\\
+$\Theta$&(3,3,3)&64&8&1&$------$\\\midrule
+$F$&(3,3)&16&5&3&$-+-+$\\
+$F$&(3,4)&16&6&2&$-+-+$\\
+$F$&(4,4)&16&7&1&$-+-+$\\
+\bottomrule
+\end{tabular}
+\caption{Complete parity/unit patterns and witnesses. A sign string lists first and last signs of each traversal consecutively.}
+\end{table}
+Every admissible length tuple is obtained, up to permuting cycles or paths, by adding even increments to non-unit minimal representatives. The table gives the stated formulas.
+\end{proof}
+\begin{corollary}[Pendant-free case of Eriksson's Conjecture 11]
+For every connected bicyclic simple graph of minimum degree two and order $n\ge6$,
+\[
+S(G)\ge\begin{cases}(n^2+2n-6)/2&n\text{ even},\\(n^2+2n-9)/2&n\text{ odd}.\end{cases}
+\]
+Both bounds are sharp, realized by $D(3,3,n-5)$ for every $n\ge6$. For even $n$, equality within this class holds exactly for dumbbells with at least one odd cycle and theta graphs with exactly one odd path; for odd $n$, exactly for dumbbells with two odd cycles.
+\end{corollary}
+\begin{proof}
+The suppressed core has $\sum(d-2)=2$, so either one degree-four vertex with two loops, or two degree-three vertices joined by three parallel edges or joined by one edge and a loop at each. These are the figure-eight, theta and dumbbell. The claimed minimum and equality conditions now follow from Theorems 6 and 7. The particular two-triangle dumbbell has two odd cycles and the connector length $n-5\ge1$, giving equality at both parities.
+\end{proof}
+\section{Prior-art clarification: biregular bipartite graphs}
+Xu's Proposition 4.6 correctly shows that every bipartite block arrangement of a biregular graph has score $mn/2$, but infers global equality from a lower bound alone. Eriksson's Theorem 8 already gives a counterexample and the necessity of semiregularity when $S=mn/2$. For explicit reproduction, start with disjoint $K_{2,3}$ on parts $\{1,2\}\mid\{6,7,8\}$ and $\{9,10\}\mid\{3,4,5\}$; delete edges $1$--$6$ and $9$--$5$, insert $1$--$5$ and $9$--$6$. This connected simple graph is Eriksson's subdivision of a 4-cycle with two opposite edges doubled. The identity labeling scores $64>mn/2=60$. Exact subset DP confirms it is optimal; no new counterexample claim is made.
+
+For the rounded equality in Xu's Open Problem 9.1, sorting degrees to maximize a block arrangement gives its maximum as $mn/2$ plus half the sum of unordered degree differences within each part. If $mn$ is even, any nonconstant part yields strict inequality. If $mn$ is odd, equality with its ceiling requires this difference sum to be at most one, hence the sole nonconstant part to have exactly two vertices (a nonconstant integer sequence of length $s$ has total pairwise differences at least $s-1$). The other part has odd cardinality and constant degree at most two; odd $m$ forces degree one, contradicting connectivity across both vertices of the size-two part. Thus equality with the ceiling forces biregularity and $mn$ even. This rounding clarification is not a full structural characterization.
+
+\section{Reproduction}
+The supplied integer-only Python script checks the finite affine certificate and independently evaluates 146 actual dumbbell, theta and figure-eight graphs through order 13, plus the known biregular example, via the prefix-cut recurrence
+\[
+ F(X)=|\delta(X)|+\max_{v\in X}F(X\setminus\{v\}),\qquad F(\varnothing)=0.
+\]
+All 147 explicit graph DPs agree. The main theorem depends only on the proved orientation and finite affine reductions and the explicit arithmetic enumeration; the independent graph checks are additional diagnostics.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{aef} L. Alemany-Puig, J. L. Esteban and R. Ferrer-i-Cancho, Maximum linear arrangement: exact algorithms for specific classes of graphs and approximation algorithms for wide classes of graphs, \emph{J. Combin. Optim.} 52:16 (2026), \href{https://doi.org/10.1007/s10878-026-01454-z}{doi:10.1007/s10878-026-01454-z}.
+\bibitem{eriksson} L. Eriksson, Exact maximum linear arrangement of connected graphs by cyclomatic number: universal greedy-Ferrers formula, Burnside classification, and bipartite bounds, AIRR working paper ARR-2026-2X34NPTE6Q8M0A5S-v1, 23 December 2026, \href{https://airr.science/papers/ARR-2026-2X34NPTE6Q8M0A5S/}{record and manuscript}.
+\bibitem{xu} M. Xu, Tight bounds and extremal structures for the maximum linear arrangement of bicyclic graphs, \href{https://arxiv.org/abs/2612.47754v1}{arXiv:2612.47754v1}, 30 December 2026.
+\end{thebibliography}
+\end{document}

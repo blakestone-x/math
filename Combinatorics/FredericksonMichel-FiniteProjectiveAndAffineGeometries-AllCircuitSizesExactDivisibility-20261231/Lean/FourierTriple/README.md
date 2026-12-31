@@ -44,3 +44,14 @@ The theorem `coset_dense_threshold` deduces the exact density condition |A|>|ker
 The fourth module `AffineCompletion.lean` proves `triple_coset_completion`: given a split additive quotient π of a finite field with prime-coordinate kernel, three prescribed nonzero quotient fibers whose base vectors sum to zero, exact-order multiplicative character χ, and the quantitative large-field threshold, it constructs actual representatives of the three prescribed multiplicative cosets with sum any designated kernel vector. It derives the Fourier query extension from the additive retraction, proves nontriviality on kernel, and identifies the translated finite sets and their Fourier coefficients with the physical coset intersections. No size, character or Fourier estimates remain assumed.
 
 For actual prime-field subspaces, `exists_prime_split` constructs the requisite split quotient, kernel embedding and retraction using Mathlib's vector-space bases and a left inverse for the subspace inclusion. `exists_mulChar_exact` constructs an exact-order complex multiplicative character from finite-field cyclicity and a primitive root of unity for every admissible order dividing |F|−1. The full projective theorem remains separate because the greedy rainbow basis, projective translation and finite certificates are not yet formalized here.
+
+## Rainbow representatives, circuit relations and group tiling
+
+The fifth module `Rainbow.lean` supplies the generic algebraic glue:
+
+* For any finite-dimensional vector space, every list of spanning subsets of length at most the dimension has independent representatives (`exists_independent_representatives`).
+* In a finite field extension, a multiplication-closed subset H containing 1 and satisfying |H|²>|F| spans the field over its base field. The proof constructs inverses in the additive span by finite injective multiplication, and embeds S×S into F if the span S is proper. Every nonzero multiplicative translate also spans; `coset_rainbow` applies greedy selection to all specified translates. 
+* Extending independent representatives by two vectors whose quotient images are independent preserves linear independence; adjoining their total negative sum gives exactly the constant-coefficient dependence space. These are `extend_two_independent` and `circuit_dependence`.
+* A complete transversal of a group homomorphism's target gives a tiling of the group by multiplying the transversal by the kernel (`transversalTiling`). 
+
+The field-character kernel's precise cardinality, descent to projective points, assembling these individual modules into one complete projective theorem, the Jacobi alternative and finite exception certificates are not yet formalized. The 89 reports cover the exact individual modules listed here, not a single complete projective theorem.
