@@ -1,0 +1,7 @@
+# Mathematical checks and provenance
+
+December 31, 2026. Independent mathematical reconstructions checked the symmetrized Fourier L2-density difference, exact support reduction under variation equality, finite Volterra expansion, normalized Hadamard factorization in the spectral parameter, separation of exponential-polynomial degrees, noncollision of selected second-order frequencies, and rank-one Gram recovery. The first-order coefficient identity also recovers pair sums and the midpoint mass within a common reflected support.
+
+Sources: Zhao–Qi–Chen arXiv:2612.05406v1 Section 9(i) (attainment and reflection nonuniqueness antecedents; Lemmas 2.10 and 2.11); Zixuan He WRS-P004754-v1 actual pp. 1–8 (Theorem 1 grid-limit optimizer characterization, Eq. (13) singular Jordan lower bound/equality, Proposition 3 one atom/midpoint and constant density); Manafov–Zincir 2021 actual text Theorems 3.1–3.3 (different inverse data: Weyl, norming constants, or two spectra). Current 90-day and historical finite-delta single-spectrum/atomic reflection/TV minimizer searches, own-repository screening, and the current WRS 14,045 and AIRR 5,021 records identified these antecedents but no matching explicit generic multi-pair analytic result. This scope is not a new general answer to all of Section 9(i).
+
+Reproduction: compile manuscript.tex twice with pdflatex -halt-on-error. Four-page PDF visually checked, no warnings.
