@@ -1,5 +1,28 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 13:42 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Brenner–Hubička 2612.48195v1 | Coherent closure, arbitrary module/group relations, alternating witnesses, expanded group/module APA and dynamics | Published |
+| Hubička–Konečný–Nešetřil 1902.03855v4 Q13.2 / HK 2501.17293v5 Q8.14 | Coherent EPPA for arbitrary functions, closure expansions, quasigroups and loops | Reserved for final audit/release; Otto ordinary prior credited |
+| Sather–Wagstaff–Totushek 2612.48791v1 | Dimension-free amplitude and conditional Foxby | Published |
+| Sharma–Trivedi 2612.41183v1 | Finite Fourier Dirichlet Cauchy dual | Published |
+| Nakamura–Thompson 1907.04671v2 A.10 | Arbitrary associative-ring existence | Published prior synthesis only; not originality count |
+| Xu 2612.47754v1 | Prescribed degree MaxLA and degree-two equality | Published in this release |
+| Chen–Wei 2612.48723v1 | Exact syzygy and Proposition4.3 repair | Published in this release |
+| Lee–Lee–Seo 2612.48913v1 | Isolation cost, critical blocks, sharp threshold, local law | Published |
+| Cheng 2612.47780v1 | Quotient common spherical family population rigidity | Published |
+| Dung–Hien 2612.48170v1 | All ordinary power first-threshold and defect fixed-variable degree bounds | Reserved/final review |
+| Ridley 2612.00093v2 / Eriksson AIRR Dec7 | Uniform all-order large-digit entropy, Diophantine spectrum, moving order | Reserved/final review; golden/silver retired due prior |
+| Brauner–Ortega-Moreno 2612.48972v1 | Area moment spectrum and zonal profiles | Reserved/internal screening |
+
+Observed parent d53c608a876803d4aca17e754a78186b619f19a2; audited index through 816 upon release. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 12:51 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact live main, rolling 90-day and older literature before assignments/releases. Reservations expire after two hours.
 
 | Source | Scope | Status |
