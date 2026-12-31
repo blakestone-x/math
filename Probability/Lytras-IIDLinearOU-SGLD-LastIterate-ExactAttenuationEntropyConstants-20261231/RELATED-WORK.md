@@ -1,0 +1,5 @@
+# Prior source and scope
+
+Iosif Lytras, [arXiv:2612.48437v1](https://arxiv.org/abs/2612.48437v1), Lemma 5.1 (Eq. 3), Corollary 8.1 and §8: fourth-moment Gaussian convolution and SGLD. Das–Nagaraj–Raj, COLT 2023 [PMLR195](https://proceedings.mlr.press/v195/das23b.html): CLT and last-iterate Gaussian-structure analysis. Nemeth–Fearnhead, [DOI 10.1080/01621459.2020.1847120](https://doi.org/10.1080/01621459.2020.1847120): classical linear SGLD covariance inflation.
+
+The direct companion papers have immutable frozen proof SHA-256 8781b50de0102ff327249417f2272cc69d0ce3a4cba1bd51e7090a1a8e13ad5c (single-shift fractional moment information law) and ffb55ce1ce528d88421c375a07be4ac626f1702451c1f3488d1daf57d403dd2b (independent-array third-moment transition). The additional result is the exact iid fractional attenuation function for the actual last Euler marginal with nonzero scalar linear drift, under one common iid oracle law. No nonlinear or state-dependent result, no stationary limit, and no continuous-Langevin comparison are asserted.
