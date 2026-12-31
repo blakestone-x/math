@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\title{Strong Bernoulli and categorical factories at degenerate inputs}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A strong factory uses only its unknown-bias input streams, with no independent source of randomness. We answer Occil's endpoint-envelope question: on any subset of the closed unit interval, the ordinary Bernoulli-factory conditions suffice for a strong factory exactly when included endpoints have deterministic outputs and the target approaches its endpoint values at most linearly. More generally, on every compact subset of a finite product of Bernoulli parameter spaces, the ordinary face-polynomial condition together with deterministic vertex values and this same one-sided linear control characterizes strong factories with arbitrary countable discrete output. The result includes finite categorical input streams and, as a consequence, combinatorial sampling on affine slices of the cube without external randomness. The construction uses finite deterministic screening and ordinary factories for unnormalized residual probabilities on the original compact domain.
+\end{abstract}
+
+\section{One input, arbitrary domains}
+We use the mathematical stopping-tree model. A deterministic adaptive tree has internal nodes that request input flips and leaves labeled by outputs. At each permitted parameter the tree reaches a leaf almost surely. In particular, general existence statements here do not assert Turing-effective construction for arbitrary noneffective target functions.
+
+For $D\subseteq[0,1]$ set $D^\circ=D\cap(0,1)$ and $m(p)=\min(p,1-p)$. We use the classical Keane--O'Brien interior theorem \cite{KO}: for any $S\subseteq(0,1)$, a binary probability $f$ is simulable using the input coin and independent fair bits precisely when it is constant or continuous on $S$ and satisfies $\min(f,1-f)\ge m^k$ on $S$ for some integer $k\ge1$. Fair bits can be extracted from the input in the interior by the von Neumann procedure. Thus the same characterization applies there without external randomness. Occil \cite{Occil1,Occil2} asks about the additional necessary conditions when degenerate input biases are present; his Proposition 2 gives a polynomial-envelope approach to sufficiency.
+
+\begin{theorem}\label{binary}
+Let $D\subseteq[0,1]$ be nonempty. A binary target $f:D\to[0,1]$ has a strong factory if and only if:
+\begin{enumerate}
+\item $f$ is constant, or continuous on $D$ and $\min(f(p),1-f(p))\ge m(p)^k$ for all $p\in D^\circ$ and some integer $k\ge1$;
+\item each $e\in D\cap\{0,1\}$ has $f(e)\in\{0,1\}$;
+\item at each such endpoint $e$,
+\[
+|f(p)-f(e)|=O(|p-e|)\quad(p\to e,\ p\in D).
+\]
+\end{enumerate}
+Given the first two conditions, the last is equivalent to Occil's upper and lower strict polynomial-envelope conditions. The required envelopes may be chosen with integer monomial coefficients and degree-$N$ Bernstein coefficients in $\{0,1\}$.
+\end{theorem}
+\begin{proof}
+At any finite depth, the probabilities of stopping with each of the two outputs are continuous polynomials. They increase to $f$ and $1-f$, so both limits are relatively lower semicontinuous and $f$ is continuous. If $f$ is nonconstant, both outputs have a leaf and the probability of either chosen finite leaf word of length $j$ is at least $m(p)^j$ on $D^\circ$. At an included vertex $e$, the sole infinite input word must reach a leaf in, say, $n_e\ge1$ steps (a redundant step may be added). Its label is $f(e)\in\{0,1\}$. The same prefix at $p$ has probability $(1-|p-e|)^{n_e}$, hence
+\[
+|f(p)-f(e)|\le1-(1-|p-e|)^{n_e}\le n_e|p-e|.
+\]
+This proves necessity.
+
+For sufficiency, deterministic constants are immediate. Other constants cannot have included endpoints and use fair-bit extraction. If $D^\circ$ is empty, the first input flip suffices. Otherwise assume $f$ is nonconstant. Write $E=D\cap\{0,1\}$ and $b_0(p)=1-p$, $b_1(p)=p$. Toss $N\ge2$ bits, return $f(e)$ if all $N$ equal an included endpoint $e$, and continue otherwise. Define
+\[
+ A=\sum_{e\in E:f(e)=1}b_e^N,\qquad B=\sum_{e\in E:f(e)=0}b_e^N,\qquad H=1-A-B.
+\]
+These disjoint endpoint-word events have total probability $A+B$, and $H>0$ on $(0,1)$.
+
+We show that for a single sufficiently large $N$,
+\begin{equation}\label{residual}
+ f-A,\ 1-f-B\ \ge \tfrac12m^k\quad\text{on }D^\circ.
+\end{equation}
+Let $C_e$ be endpoint loss constants. Choose $N_0\ge\max(2,k+1)$ with $N_0/2>C_e+2$ for included $e$. Choose $\delta\in(0,1/2)$ small enough for the endpoint controls and
+$1-(1-u)^{N_0}\ge(N_0/2)u$ for $0\le u\le\delta$. Near $0$, put $u=p$. If $0$ is excluded, both $A,B$ are at most $u^N$, so both residuals are at least $u^k-u^N\ge u^k/2$. If $f(0)=0$, the first residual obeys the same bound, whereas
+\[
+1-f-B\ge1-C_0u-(1-u)^N-u^N
+\ge(N_0/2-C_0-1)u\ge u^k .
+\]
+If $f(0)=1$, interchange outputs. Near $1$ the argument is identical with $u=1-p$. All bounds hold for every $N\ge N_0$. Finally on $[\delta,1-\delta]$, both $A,B\le2(1-\delta)^N$; enlarge $N$ so this is at most $\delta^k/2$. This proves \eqref{residual}. It also covers isolated endpoints, where the nearby inequalities are vacuous.
+
+The continuous residual $r=(f-A)/H$ has $r,1-r\ge m^k/2\ge m^{k+1}$ on $D^\circ$, since $H\le1$. Use an interior strong factory for $r$ with fresh bits on continuation. Its total success probability is $A+Hr=f$, it halts almost surely in the interior, and it halts at step $N$ at included endpoints.
+
+For the envelope claim, put $h=A$ and $g=1-B$. These are probability polynomials with $0/1$ Bernstein coefficients in degree $N$, and integer monomial coefficients. They agree with $f$ at included endpoints, and \eqref{residual} gives $h<f<g$ in $D^\circ$. For deterministic constants, the appropriate requested strict envelope also follows from the same endpoint sums when $N\ge2$. Conversely, a matching differentiable upper envelope at an included zero endpoint bounds $f(p)$ by its derivative bound times $|p-e|$; the matching lower envelope at a one endpoint bounds $1-f(p)$ in the same way. Thus the original required envelope conditions and the pointwise linear criterion are equivalent.
+\end{proof}
+The criterion does not require Lipschitz continuity between neighboring interior points. For example $f(0)=0$ and
+$f(p)=p(1/2+\sin(1/p^2)/4)$ on $(0,1/4]$ satisfy the theorem with $k=2$, but $f'$ is unbounded near $0$. No Lipschitz function on a neighborhood of $0$ agrees with this $f$ on its domain.
+
+\section{Several inputs on compact domains}
+Let $K\subseteq[0,1]^d$ be nonempty and compact. The $d$ input streams are independent with respective unknown biases $p_1,\ldots,p_d$. For a relative open cube face $F$, put
+\[
+M_F(p)=\prod_{i:F_i=0}(1-p_i)
+       \prod_{i:F_i=1}p_i
+       \prod_{i:F_i=(0,1)}p_i(1-p_i).
+\]
+A nonnegative function $g$ is face-polynomial-bounded when for each face $F$ on which $g$ is positive at some point of $K\cap F$, there are $c>0$, integer $m\ge1$ with $g(p)\ge cM_F(p)^m$ on all $K$. Constants can be made uniform across the finitely many active faces of a fixed $g$.
+
+We use Paes Leme--Schneider \cite{PLS}, Theorem 5.2: a binary target $g:K\to[0,1]$ has an ordinary factory (allowing external randomization) exactly when $g$ is continuous and $g,1-g$ are face-polynomial-bounded. Their Theorem 3.2 treats the whole cube. Nonnegative sums preserve the lower face-bound property; even for a countable sum, if it is positive at a point on a face, one positive summand there supplies the bound, and there are only finitely many faces.
+
+\begin{theorem}\label{multi}
+Let $Y$ be a nonempty finite or countably infinite discrete alphabet, and $f_y:K\to[0,1]$ with $\sum_y f_y=1$. A strong factory returning $y$ with probability $f_y(p)$ exists if and only if:
+\begin{enumerate}
+\item each $f_y$ is continuous on $K$;
+\item each $f_y$ is face-polynomial-bounded;
+\item at every included cube vertex $v\in E=K\cap\{0,1\}^d$, there is a label $y_v$ with $f_{y_v}(v)=1$;
+\item at every such vertex,
+\[
+1-f_{y_v}(p)=O(\|p-v\|_1)\quad(p\to v,\ p\in K).
+\]
+\end{enumerate}
+No additional linear condition is imposed on nonvertex boundary faces.
+\end{theorem}
+\begin{proof}
+Necessity of continuity follows as before by lower semicontinuity of each output probability and of the sum of the other outputs. If output $y$ is positive at $q\in K\cap F$, a finite leaf reaching $y$ has positive probability there. Only the compatible symbols at fixed coordinates can occur in that leaf; at free coordinates both are possible. Hence its probability at every $p\in K$ is at least $M_F(p)^m$ for $m$ the total number of flips (replace zero by one if needed). This gives a face bound. At a vertex a single deterministic path ends almost surely in finitely many, say $n$, flips. The probability of deviating from that path at a nearby parameter is at most $n\|p-v\|_1$ by the union bound. This proves the last two conditions.
+
+For sufficiency, if $K$ consists only of vertices, sample every coin once and return the designated label. Otherwise use the following finite screen. Set $V=|E|$,
+\[
+ b_w(p)=\prod_{i:w_i=0}(1-p_i)\prod_{i:w_i=1}p_i,
+ \quad A_y=\sum_{w\in E:y_w=y}b_w^N,
+ \quad G_y=f_y-A_y,\quad H=\sum_yG_y.
+\]
+Read $N\ge2$ blocks each containing one flip of every coin. If every block equals an included vertex $w$, return $y_w$. Disjoint screen events have probabilities $b_w^N$. If $E$ is empty simply let $A_y=0$, $G_y=f_y$, $H=1$ and skip the screen. Otherwise $H=1-\sum_{w\in E}b_w^N$, positive at every nonvertex: $\sum_{w\in\{0,1\}^d}b_w=1$ and at least two terms are positive. At included vertices all $G_y=0$.
+
+Only finitely many labels occur as $y_w$. Choose $c>0,m\ge1$ uniformly from their face bounds, and $C\ge1$ from the local loss constants. Choose $N_0\ge\max(2,m+1)$ with $N_0/(2d)>C+V+1$. Fix $\delta\in(0,1/2)$ small enough for those local loss estimates and
+$1-(1-u/d)^{N_0}\ge N_0u/(2d)$ for $0\le u\le\delta$.
+If $p$ has distance at least $\delta$ from every included vertex labeled $y$, then $b_w\le1-\delta/d$ for all those vertices. The original face bound at singleton $w$ gives $f_y\ge c b_w^m$. Thus
+\[
+ A_y\le (V/c)(1-\delta/d)^{N-m} f_y\le f_y/2
+\]
+by enlarging $N\ge N_0$ once. This case includes any $y$ with no matching included vertex, for which $A_y=0$.
+
+If instead $u=\|p-v\|_1\le\delta$ for a matching vertex, then $b_v\le1-u/d$ and $b_w\le u$ for every $w\ne v$. Decreasing the powers as $N$ increases yields
+\[
+ G_y\ge1-Cu-(1-u/d)^N-Vu^N
+ \ge(N_0/(2d)-C-V)u\ge u .
+\]
+In particular every $G_y\ge0$. Suppose $G_y$ is positive somewhere on a face $F$. Then $f_y$ is positive there, and $F$ cannot be an included singleton vertex. Away from matching vertices $G_y\ge f_y/2$ supplies the required face bound. Near a matching vertex $v$, since $F\ne\{v\}$, at least one coordinate is free or fixed opposite to $v$; a factor of $M_F$ is therefore at most $u$, giving $M_F^m\le u\le G_y$ (use the component's exponent if needed). This gives a face bound everywhere. Also
+$1-G_y=\sum_{z\ne y}f_z+A_y$ is face-polynomial-bounded: each summand $b_w^N$ in $A_y$ is face-bounded since positivity on a face requires compatibility with every fixed coordinate, and there $M_F(p)\le b_w(p)$ holds throughout the cube. The other summands have the original face bounds. As each $G_y$ is continuous on the original compact $K$, the ordinary theorem realizes each $G_y$ there.
+
+On continuation $p$ is not a cube vertex. Fair bits can now be obtained from fresh pairs of flips of every coin: repeat blocks until any pair differs, choose the first differing pair in a fixed order, and use its orientation. A block has positive success probability, and the orientation is symmetric conditional on any selected index. Repeating produces independent fair bits. They supply all auxiliary randomization of the ordinary factories.
+
+If $Y$ is finite, propose a uniform $y$ and run its ordinary $G_y$ factory, accepting on success and retrying otherwise. Each trial accepts with probability $H/|Y|>0$ and the accepted label has conditional law $G_y/H$. If $Y$ is countably infinite, enumerate it as $y_1,y_2,\ldots$. Since the nonnegative partial sums of $G_y$ increase to the continuous $H$ on compact $K$, Dini's theorem gives uniform convergence. Choose increasing cutoffs $n_b$ with $\sup_K\sum_{i>n_b}G_{y_i}\le2^{-b-2}$. Set $B_0=\{y_1,\ldots,y_{n_0}\}$, $B_b=\{y_{n_{b-1}+1},\ldots,y_{n_b}\}$ for $b\ge1$, and caps $u_0=2$, $u_b=2^{-b}$. Writing $G_B=\sum_{y\in B}G_y$, we have $G_{B_b}\le u_b/2$. Each $G_{B_b}/u_b$ is continuous and face-polynomial-bounded with complement at least $1/2$, so has an ordinary factory on $K$. Propose a band with probability $u_b/3$ and accept via its factory. The distribution on accepted bands is $G_B/H$ and the trial success probability is $H/3>0$. The proposal is a known rational-geometric distribution generated by fair bits. Within the accepted finite band, use a finite race over its labels, whose total $G_B$ is positive. The conditional output is again $G_y/H$.
+
+In all cases the original screening and continuation produce $A_y+H(G_y/H)=f_y$, almost surely in finite time. At included vertices the screen alone terminates.
+\end{proof}
+The use of unnormalized residuals $G_y$ is essential for invoking the existing compact-domain theorem: the ratio $G_y/H$ may fail to extend continuously to a removed vertex.
+
+\begin{corollary}
+For an arbitrary $D\subseteq[0,1]$ and one input coin, the analogous countable-output characterization holds with componentwise interior bounds $f_y(p)\ge m(p)^{k_y}$ for every component positive somewhere in $D$; other conditions are continuity, deterministic included endpoints, and the linear total loss of the designated label.
+\end{corollary}
+\begin{proof}
+Necessity follows from a chosen leaf for each active label and the deterministic endpoint argument. If no interior exists, one flip suffices. Otherwise the single-coin screen uses the bound constants for just the finitely many endpoint labels. Exactly the estimates in Theorem~\ref{binary} show that each active residual $G_y=f_y-A_y$ is positive on the interior with its own polynomial lower bound (other labels are unmodified). For each successive active label $y_j$, apply the interior binary theorem to
+$G_{y_j}/\sum_{i\ge j}G_{y_i}$, unless it is the final label and should be returned directly. The ratio is continuous, and both it and its complement have polynomial lower bounds because the denominator is at most one and any later active label supplies a lower bound for the complement. Fresh randomness runs each stage. The probability of reaching stage $j$ is $\sum_{i\ge j}G_{y_i}/H$, tending to zero in the infinite case. Endpoint screening completes the argument.
+\end{proof}
+
+\begin{corollary}
+Theorem~\ref{multi} extends to independent finite categorical input streams with compact parameter domain in a product of simplexes. On a relative open support face specified by active-symbol sets $S_j$, the lower monomial is $\prod_j\prod_{i\in S_j}p_{ji}$. The vertex conditions are imposed at included combinations of deterministic streams.
+\end{corollary}
+\begin{proof}
+A finite categorical leaf gives the necessary monomial bound, and the deterministic-path arguments are unchanged. Embed the product of simplexes into a cube of $D$ coordinates. Every indicator request for $p_{ji}$ can use a fresh sample from stream $j$. The cube face monomial equals the support monomial $C_F$ times at most $D$ extra factors $1-p_{ji}$. Each extra factor is at least $C_F$: choose any active symbol different from $i$ if $i$ is free, or any active symbol if it is outside the support. Thus $C_F^{D+1}\le M_F\le C_F$. The hypotheses of Theorem~\ref{multi} hold and its implementation requires only the categorical streams.
+\end{proof}
+
+\begin{corollary}
+Every polytope $P=[0,1]^d\cap L$ for an affine subspace $L$ admits exact combinatorial vertex sampling with mean $p$ at all $p\in P$, almost-sure termination, and no external randomization.
+\end{corollary}
+\begin{proof}
+Paes Leme--Schneider \cite{PLS}, Eq.~(16), Lemma 7.2 and Theorem 7.3, give the ordinary vertex-probability law as the average of finitely many fan-triangulation barycentric laws. It is continuous piecewise affine on $P$ and hence Lipschitz, and their Lemma 7.2 gives the face bounds. Any included cube vertex $v$ must be its own unique convex combination of points of $P$, coordinate by coordinate. Thus the output law there is deterministic. Apply Theorem~\ref{multi}. The barycentric law and ordinary boundary sampling are due to the cited authors; the conclusion here removes the external randomness.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{KO} M. S. Keane and G. L. O'Brien, A Bernoulli factory, ACM Trans. Modeling Comput. Simulation 4 (1994), 213--219. \href{https://doi.org/10.1145/175007.175019}{doi:10.1145/175007.175019}.
+\bibitem{Occil1} P. Occil, Open Questions on the Bernoulli Factory Problem, version dated December 30, 2026, endpoint strong-simulability question. \url{https://peteroupc.github.io/bernreq.html}.
+\bibitem{Occil2} P. Occil, Supplemental Notes for Bernoulli Factory Algorithms, version dated December 30, 2026, Proposition 2 and Conjecture 1. \url{https://peteroupc.github.io/bernsupp.html}.
+\bibitem{PLS} R. Paes Leme and J. Schneider, Multiparameter Bernoulli Factories, Ann. Appl. Probab. 33 (2023), 3987--4007. \href{https://doi.org/10.1214/22-aap1913}{doi:10.1214/22-aap1913}. Theorem references use \href{https://arxiv.org/abs/2202.07216}{arXiv:2202.07216}.
+\end{thebibliography}
+\end{document}
