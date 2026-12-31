@@ -14,6 +14,17 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 <sub>[Progress data](RESEARCH-PROGRESS.md) · through December 30, 2026.</sub>
 
+
+## Recent Kelvin research (05:00 UTC, 31 December)
+
+- **[Karasev–Lin two-Euclidean-factor equilateral-set question](Metric-Geometry/Kelvin-Karasev-Lin-Petty-Two-Euclidean-Summands-All-Dimensions-20261231/README.md)** — all dimensions, at least (a+b+1) equidistant points for (E^a\oplus_1E^b); two separately audited proof mechanisms. The full Petty conjecture for arbitrary norms remains open.
+- **[Complete binary 4×4 Hadamard factorization](Linear-Algebra/Kelvin-Rivin-Dense-Binary-All-Field-Maximum-Density-Classification-20261231/All-Full-Rank-Binary-Rational-Factorization/README.md)** — all full-rank binary matrices over the rationals/reals; 61 exact certificate classes, 22,560 labeled matrices, all 5,304 F₂ failures do factor over Q/R. This refutes a suggested numerical real transfer, not the finite-field or integer theorem.
+- **[General Artinian relative-rank classification](Algebra/Kelvin-Aird-Square-Zero-Local-Rings-Relative-Matrix-Monoid-Rank-20261231/All-Artinian-Prime-Double-Coset-Relative-Rank/README.md)** — all two-sided Artinian rings and finite projective modules, mandatory prime double cosets and zero-radical-corner projections; [explicit multivertex species criterion](Algebra/Kelvin-Aird-Square-Zero-Local-Rings-Relative-Matrix-Monoid-Rank-20261231/All-Finite-Square-Zero-Radical-Species-Compression/README.md) for square-zero radicals. Prior integer and finite commutative results credited.
+- **[Complete fixed-longest ordinary three-row separation](Combinatorics/Kelvin-Rowmotion-Pell-Gate-Structure-20261229/Complete-Fixed-Longest-Row-Empty-Orbit-Separation/README.md)** — all equal-global-polynomial ordinary three-row families with common longest row, except transpose; [positive Pell fixed-middle branch](Combinatorics/Kelvin-Rowmotion-Pell-Gate-Structure-20261229/Complete-Positive-Pell-Fixed-Middle-Empty-Orbit-Separation/README.md) fully separated. Not unrestricted width three.
+- **[Dimension-reduced Ferrers rowmotion](Combinatorics/Kelvin-Rowmotion-Pell-Gate-Structure-20261229/All-Ferrers-Top-Full-Return-Histograms-Affine-Growth/README.md)** — exact all-width forward orbit histograms including empty orbit, fixed-tail affine progression and equality of fixed-tail families. The original inverse reconstruction remains unresolved.
+
+Internally independently audited; external peer review and absolute priority remain provisional.
+
 ## Recent Kelvin research (04:17 UTC, 31 December)
 
 - **[Uniform Fröberg thresholds](Algebra/Kelvin-Boij-Lundqvist-Froberg-Global-Sign-Hermite-Thresholds-20261231/Uniform-Arbitrary-Growing-Generator-Degree/README.md)** — global exact signs for all generator degrees simultaneously at fixed excess count, and a uniform eventual Iarrobino–Fröberg failure theorem; literal earlier actual-degree notation repaired.

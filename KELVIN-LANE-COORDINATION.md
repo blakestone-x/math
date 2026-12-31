@@ -1,5 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 05:00 UTC. Advisory source/scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check exact live main, latest source versions, rolling 90-day and older literature/registries before starting or publishing.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Geometry | Karasev–Lin 1811.04783v1, OPL-000162 | All dimension pairs for two Euclidean summands, not unrestricted Petty | Published |
+| Linear algebra | Rivin 2508.14901v1 | Every full-rank binary 4×4 rational Hadamard factorization, finite-field transfer distinction | Published |
+| Algebra | Aird 2612.24475v1 | General Artinian prime-double-coset rank, finite square-zero multivertex species | Published |
+| Combinatorics | MO519995 | Fixed-longest ordinary three-row, positive Pell same-middle, full forward all-Ferrers histograms | Published scoped results; inverse remains unresolved |
+| Metric geometry | Guo 2612.17907v1 | Torus equilateral subgroup exponents and generic finite subgroup structure | Independent review |
+| Convex geometry | Gong 2612.45766v1 | Nonsymmetric sublinear fractional affine Minkowski existence | Independent review |
+| Algebra | Grabowski–Marmo math/9902128v3; Rotkiewicz 2003 | Modular fixed-contraction question only; char0 exact prior | Independent review |
+| Combinatorics | MO519995 | Single rectangular-padding contextual reconstruction, not original inverse | Reserved review |
+| Historical major targets | Freeman 2212.12778v2, rank-three zero sums 2609.17127v2 | Remaining unrestricted structural cases | Re-screen before new assignment |
+
+Pinned main 3dc145fbee5b76d889dc5b555c662f0b29dcd132. Do not repeat exact published or prior scopes. Char0 contraction question Rotkiewicz 2003 is prior; Gong rank-two group prior and Chen–Hua stronger canonical also stopped.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 04:17 UTC. Advisory scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours; verify exact current main and recent and older primary sources before work and release.
 
 
