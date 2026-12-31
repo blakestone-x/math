@@ -1,5 +1,29 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 11:40 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only. Check exact live main and rolling 90-day plus older primary sources before assignments/releases. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Jarry–Bolduc 2612.30920v1 | Size 2n−4 and deficit-five Gale classes; planar two-relations | Audited classes published; remaining actual cutter classes reserved |
+| Makhul–Swanepoel 2612.48916v1 | Rich-hyperplane algebraic moduli and retained connected core | Published scopes |
+| Miana–Newton–Romero 2612.48243v1 | Even Catalan residue signs | Published fixed-ratio asymptotic; finite-index remaining open |
+| Gallo–Moraschi 2612.48945v1 | Ball power concavity radial curvature and singular p limits | Published fixed-p and fixed-d scopes; coupled dimension limits under review |
+| Ky–Dang 2612.48466v1 | Dirichlet reverse entropy increments, symmetric cone gamma/trace laws | Dirichlet published; symmetric cone scope reserved for verification |
+| Jiang–Liu–Lv–Pan 2612.48441v1 | Random multigenerated ideals t≥2, lower Smith defects | Published full law/tails; conditional and primitive shape scope reserved |
+| Tony Lee / MO519995 | Young-diagram rowmotion global and empty-orbit invariants, even widths | Even-width scope reserved; full orbit polynomial separate |
+| Asgarli–Ghioca–Reichstein 2207.00918v2 | Characteristic-two smooth quadric linear families | Reserved/internal audit |
+| Smolensky 2612.48480v1 | Diameter threshold asymptotics and selectors | Reserved/internal research |
+| Liu–Li 2612.47608v1 | Reverse-arrow Peirce socle obstruction | Published |
+| Folkerts 2612.47584v1 | Heine–Shephard logarithmic gain coefficient | Published |
+| Anthony 2612.47375v1 | Rare Boolean Fourier determination/real threshold gap | Published |
+| Karimov–Ibragimova 2612.47837v1 | Reciprocal-slope Hecke correspondence and spectra | Published |
+
+Pinned observed main 99c61a948423ad16677107a9259b3f92308fde2a; audited index through 758. Prior snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 11:12 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only. Check exact live main and rolling 90-day plus older primary sources before assignments/releases. Reservations expire after two hours.
 
 | Source | Scope | Status |
