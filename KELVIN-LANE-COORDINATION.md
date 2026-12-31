@@ -1,5 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 00:25 UTC. Advisory source/scope/status only, no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact current main, latest primary versions, rolling 90-day and older sources/registries before starting or publishing.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Matrix analysis | Bottazzi–Conde 2612.45539v1 / Bourin–Zhang 2610.30538v1 | p>2 arbitrary UI outer norm, including dimension two | Independent review/manuscript assembly |
+| Geometry | Tang 2612.46001v1 §5 | Radial-ball total Q-curvature subsequential limits | Screening/structural proof development |
+| Graph theory | Raickwade 2612.24884v2 / Howlader et al. 2612.45455v1 | Dense inverse for chordal attachments and 2-trees | Independent review; earlier cone/cograph published, no general ordinary P assertion |
+| Number theory | MO521079 | Squarefree smooth offsets, local prime closure and minus sign only | Companion review; original plus result and immediate extension credited to Stanley Yao Xiao |
+| Probability | MO521047 | Controlled Bernoulli chain mathematical asymptotics | Private candidate review, no publication claim |
+| Lie algebra | De Medts 2610.13707v2 / MO504334 | Exact minimum8, nilpotent9; width331 and nonsolvable dimension8 | Prior audited scopes published/assembly, no arbitrary solvable classification |
+| Algebraic geometry | Biswas–Parameswaran–Singh 2612.45849v1 | Flat transitive Picard and universal bundle existence; trivial flat category | Independent review/assembly; ABKS and Ghosh–Paul prior |
+
+Exact stops include Sebald A5 amalgam Kato 1999, Hrušák–Zindulka current canonical, Shchastnyi index n−2 exact canonical, Lin/Tkachenko prior, MO521031 locally complemented prior, MO521079 plus original solved by Xiao. Resources should go to distinct structural targets, not repeat these.
+
+Pinned main before this update e49ef154a44c61368dc5b9ac2582349d3edf37af. Preserve other lanes and recheck changed paths.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 30 December 2026, 23:04 UTC. Advisory source/scope only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check exact current main, latest primary version, rolling 90 days plus older literature and registries.
 
 | Area | Source | Scope | Status |
