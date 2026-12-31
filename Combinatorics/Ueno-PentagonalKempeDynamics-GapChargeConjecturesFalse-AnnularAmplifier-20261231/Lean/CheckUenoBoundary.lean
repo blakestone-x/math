@@ -1,0 +1,19 @@
+import UenoBoundary
+#print axioms UenoBoundary.full_transform
+#print axioms UenoBoundary.valid_transform
+#print axioms UenoBoundary.eqCount_transform
+#print axioms UenoBoundary.neCount_transform
+#print axioms UenoBoundary.cost_transform
+#print axioms UenoBoundary.bound_transform
+#print axioms UenoBoundary.repeat_position
+#print axioms UenoBoundary.base_cases
+#print axioms UenoBoundary.base_normalization
+#print axioms UenoBoundary.bound_uniform
+#print axioms UenoBoundary.base_bound9
+#print axioms UenoBoundary.all_bound9
+#print axioms UenoBoundary.nonfull_total_bound
+#print axioms UenoBoundary.exact111_ratio
+#print axioms UenoBoundary.boundaryTypes_exact
+#print axioms UenoBoundary.boundaryTypes_counts
+#print axioms UenoBoundary.base_bound_formula
+#print axioms UenoBoundary.uniform_bound_formula
