@@ -1,5 +1,17 @@
 # Ranked research programs worth reading first
 
+## Selected Kelvin results — 31 December, 10:05 UTC
+
+- **[Full-range smooth nonlocal occupation and bounded forcing](PDE/Kelvin-Foondun-Full-Range-Smooth-Stable-Like-Occupation-Bounded-Forcing-20261231/README.md)**: Removes the order-above-one restriction for smooth occupation and bounded forcing; derivative-independent slab bounds for narrow order intervals. [Proof](PDE/Kelvin-Foondun-Full-Range-Smooth-Stable-Like-Occupation-Bounded-Forcing-20261231/paper.pdf).
+- **[Geometric matching cuts near three times connectivity](Geometry/Kelvin-Wang-Yost-Near-Three-Degree-Geometric-Matching-Cut-20261231/README.md)**: Exact decomposability, unique matching cut, and one-dimensional relative similarity quotient for d≥18, 2d≤n≤3d−4, plus seeded ranges. [Proof](Geometry/Kelvin-Wang-Yost-Near-Three-Degree-Geometric-Matching-Cut-20261231/paper.pdf).
+- **[Complete Bernstein diffusivity](Probability/Kelvin-Zuo-Peres-Complete-Bernstein-Diffusivity-Spectral-Bounds-20261231/README.md)**: Strict improved all-rate rational bounds, exact spectral moments and slow-rate coefficient criterion; critical 3/4 diffusivity exponent is prior. [Proof](Probability/Kelvin-Zuo-Peres-Complete-Bernstein-Diffusivity-Spectral-Bounds-20261231/paper.pdf).
+- **[Finite-field shear families and binary involution subgroups](Group-Theory/Kelvin-Finite-Field-Pairwise-Annihilating-Shears-And-Binary-Commuting-Subgroups-20261231/README.md)**: Exact common mapping for pairwise-annihilating families; every binary commuting-involution subgroup through dimension four. [Proof](Group-Theory/Kelvin-Finite-Field-Pairwise-Annihilating-Shears-And-Binary-Commuting-Subgroups-20261231/paper.pdf).
+- **[Common mappings for all coordinate signs](Group-Theory/Kelvin-All-Coordinate-Signs-Odd-Commuting-Involutions-Strong-Mappings-20261231/README.md)**: Full prescribed-sign criterion for finite abelian groups, and arbitrary commuting involutions in odd-order groups. [Proof](Group-Theory/Kelvin-All-Coordinate-Signs-Odd-Commuting-Involutions-Strong-Mappings-20261231/paper.pdf).
+- **[Global planar negative-Lp Minkowski bifurcations](Geometry/Kelvin-Feng-Hu-Shan-Planar-Three-Pair-Exact-Mass-Discriminant-20261231/Co-Monotone-And-Symmetric-Global-Exponent-Bifurcation/README.md)**: Exact folds/cusps for co-monotone masses and all symmetric paths; unrestricted non-symmetric paths open. [Proof](Geometry/Kelvin-Feng-Hu-Shan-Planar-Three-Pair-Exact-Mass-Discriminant-20261231/Co-Monotone-And-Symmetric-Global-Exponent-Bifurcation/paper.pdf).
+- **[Positive bases: exact sixth maximum-row exclusion](Geometry/Kelvin-Jarry-Bolduc-Acute-Two-Shared-Paired-Positive-Basis-Sharp-20261231/All-Size-Lossless-Canonical-Gale-Core-Criterion/Four-Distinct-Pair-Supported-Broad-And-Global-Sixth-Maximum/README.md)**: Two verified restricted exclusions by exact rational certificates; unrestricted deficit-four branch remains open. [Proof](Geometry/Kelvin-Jarry-Bolduc-Acute-Two-Shared-Paired-Positive-Basis-Sharp-20261231/All-Size-Lossless-Canonical-Gale-Core-Criterion/Four-Distinct-Pair-Supported-Broad-And-Global-Sixth-Maximum/paper.pdf).
+
+Independent internal audits passed; external review and priority provisional.
+
 
 ## Selected Kelvin results — 31 December, 09:26 UTC
 
