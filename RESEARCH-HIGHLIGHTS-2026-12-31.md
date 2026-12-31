@@ -1,5 +1,20 @@
 # Research highlights — December 31, 2026
 
+## New open-problem solutions and frontier consequences — 31 December, 23:36 UTC
+
+- **[Sibling–tuft explicit involution (qtBench 26)](Combinatorics/FurnsinnGanglRubey-SiblingTuftSymmetry-ExplicitSplitTreeBijection-20261231/paper.md):** All-size structural solution preserving reduction; direct graph maps, no rank matching; 996 atlas graphs checked.
+- **[Binary subword and superword interiors (2016)](Theoretical-Computer-Science/KarandikarNiewerthSchnoebelen-BinaryInteriors-SharpDoubleExponentialNondeterministicStateComplexity-20261231/paper.md):** Both fixed-alphabet lower-bound questions: binary NFAs already force doubly exponential nondeterministic state complexity.
+- **[Saturated sorting networks (2017 conjecture)](Theoretical-Computer-Science/BundalaCodishCruzFilipe-SchneiderKampZavodny-SaturatedSortingNetworks-FullImplicationAntichainConjecture-20261231/paper.md):** Proof of the all-size implication antichain conjecture via a stronger universal relation.
+- **[Exact tournament collision processes](Probability/Malinovsky-RoundRobinTournament-CompleteArithmeticRankExtremeCollisionPointProcesses-20261231/paper.md):** All finite scoring supports: exact extreme collision thresholds and joint Poisson rank processes in arithmetic ranks one through four.
+- **[Newtonian lifetime distributions](Mathematical-Physics/OpenAI-NewtonianGravity-GaussianLifetime-HolomorphicLaw-LocalDensityHaltingDegree-20261231/paper.md):** Analytic survival and density law; conditional halting-degree encoding from the Dec. 31 OpenAI gravitational construction.
+- **[Remote Navier–Stokes breakdown observations](Mathematical-Physics/OpenAI-NavierStokes-RemoteRapidBreakdown-ExactInitialObservationNonidentifiability-20261231/paper.md):** Conditional exact finite-initial-observation nonidentifiability from the new stable-blowup inputs.
+- **[Vacuum-collapse waveform recovery](Mathematical-Physics/OpenAI-VacuumCollapse-FiniteCurvatureRecord-FundamentalPeriodFullWaveformRecovery-20261231/paper.md):** Conditional full normalized scalar waveform and fundamental-period recovery from finite records.
+- **[Negative-power dual Minkowski transfer](Geometry/Shan-GroupInvariantDualMinkowski-NegativePowerTransfer-AndNonsymmetricUniqueness-20261231/paper.md):** Weighted negative-power inequality and equality-derived nonsymmetric group-invariant uniqueness in the specified range.
+- **[Riemannian attention separation rank](Computer-Science/Song-RiemannianAttention-ExactSeparableRanks-DirectionalCollapse-20261231/paper.md):** Exact feature rank, counterexamples to directional noncollapse and sharp pure-stack cubic contraction.
+- **[Divisibility-graph agreement complexity](Algebra/YangShaoZeng-DivisibilityGraphAgreement-CoGIComplete-CommutativeThreeNilpotentSemigroups-20261231/paper.md):** Exact coGI completeness even for commutative three-nilpotent semigroups.
+- **[Multimode Gaussian Bures displacement](Mathematical-Physics/FalcoAlbarelli-GaussianUhlmann-IntrinsicBuresDisplacementDistance-StrictTriangle-20261231/paper.md):** Exact common-covariance intrinsic distance and strict triangle.
+- **[Logarithmic dual Brunn–Minkowski](Geometry/XiongYang-DualLogBrunnMinkowski-NormAndRadialWeights-StrictnessFromVolumeInequalityAlone-20261231/paper.md):** Conditional radial-weight and arbitrary-norm extension, strictness from the volume inequality alone.
+
 ## Selected Kelvin research — 31 December, 22:45 UTC
 
 - **[All-even real rank and exact conic-pencil classification](Algebraic-Geometry/Kelvin-BBO-All-Even-Ternary-Apolar-Conic-Hyperbolic-Binary-Exact-Real-Rank-Four-D-Minus-One-20261231/All-Signatures-Exact-Binary-Pencil-Rank-and-Shortest-Support-Signs/README.md):** explicit rational degree-(2d) examples with real rank (4d-1), complex rank (2d+1); exact binary-pencil criterion in the full-middle-rank smooth conic class for (d\ge3), shortest support and signs in the shortening case. No general maximal-rank claim.
