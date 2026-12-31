@@ -1,0 +1,9 @@
+# Verification
+
+Main theorem: two independently reconstructed analytic cold reviews passed (pure-mathematics and independent stitching workers). The reviews checked the dense-sphere sandwich with correct source Rips edge convention, near-collinear empty-bar endpoint, continuous ratios including diagonal appearance/disappearance, irreducible rank-2D quadrics and nonproportionality, codimension-two bad-set avoidance, independent edge perturbations, fixed edge-index barcode multiplicities, off-diagonal finite differences and diagonal scale jumps. Both source sample schemes follow the previously proved Čech local variance argument with identical fixed-cardinality conditioning.
+
+The optional next-degree result and general implicit ratio criterion also passed independent stitch and root analytic reviews, including the exact Jung factor, antipodal simplex pair-distance calculation and the strict endpoint inequality for zero ranks. No CLT beyond the source range is asserted.
+
+Primary Krebs–Polonik Adv. Appl. Probab. 57 (2025), 492–523 DOI 10.1017/apr.2024.61, source §3 explicit strict-positivity question, Theorems 2–3 covariance convergence. Hiraoka–Shirai–Trinh sphere-hole and realizability prior, Adamaszek–Adams circle prior, Attali–Lieutier–Salinas Jung inclusion, Gómez–Mémoli crosspolytope/minimal cardinality prior explicitly credited. Analytic proof, no finite computational cutoff or formal certification, no external review or absolute priority claim.
+
+Pure final exact fidelity PASS for all fixed source degrees and optional q≥D ratio threshold. Root independently checked next-degree Jung bound, precise source edge convention, and final scope; layout-only shortened pinned Čech reference, compiled and visually checked six pages. Exact current main 2d54811b changed-path gate no relevant new VR claim.

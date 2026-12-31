@@ -1,0 +1,10 @@
+# Verification
+
+- Primary: Huang arXiv:2612.47929v1, Thm1.1/(1.3), decomposition (2.19), Table 1, canonical support Prop3.3 and local recovery, Lem3.2/3.4, rank/genus estimate (4.12–4.18), explicit loop-volume coefficient (4.20–4.22), local measure (6.8).
+- Two independent analytic cold reviews passed the full fixed-order proof and the original small-window cubic/≥4 vanishing corollary. Reviewers reconstructed support finiteness and rank truncation from fixed-order geometry and factorial sums; independently classified activating local labels, including self-glued pants and simplicial cuff-only cases; checked rank-zero decomposition and factorial partition inversion. No simulation dependency. No new stronger positivity threshold included.
+- Prior mechanisms explicitly credited: Mirzakhani–Petri 1710.09727v2 leading Poisson arbitrary fixed factorial-order geometry; Mirzakhani–Zograf and Anantharaman–Monk fixed-valence WP asymptotics and local/rank expansions; Le Guilloux 2605.23626v2 geometric integration; Gatignol–Thomas 2610.41002v1 varying-cusp Poisson; Wang et al. arXiv2610.35492v6 (28 Dec 2026), Appendix I Lemma I.4, independent nonseparating/pants waist processes and local spectra in the many-cusp phase. The latter is related cluster methodology but not a closed-surface first-order cumulant formula.
+- Exact current repository category, archive, indexes and rolling 90-day/older primary search found no exact overlap with the closed all-fixed-order first-genus theorem. This is not exhaustive novelty certification.
+- Scope fixed B, fixed r. `L_r` positive measure, not finite-genus cumulant necessarily nonnegative. Higher short-window vanishing is only leading coefficient, not exact zero for finite g.
+
+
+Pure exact final manuscript fidelity PASS, root independently checked scope and all cited primary distinctions. Compiled and visually inspected seven pages. Exact live 2d54811b changed-path check and recent/older source search find no matching all-order correction beyond Huang pair cumulant and Wang et al. adjacent prior.
