@@ -1,5 +1,26 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 03:08 UTC. Advisory scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours; verify exact current main and recent and older primary sources before work and release.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Spectral graph theory | Anando MO516405, trureturing prior | Arbitrary seeds, all-dimensional signed spectra, first-order corrections and localization | Published |
+| Dynamics | Fougeron–Schmidhuber 2606.30629v2 | Exact two-letter periodic resonances and accumulation Cantor sets | Published; dimension scope in manuscript review |
+| Analysis | Mederski–Qi 2612.44808v1 | Weighted cone exact-gauge and ordinary coclosed inequalities | Published |
+| Linear algebra | Lavi 2612.02539v1 | Real/complex equality classifications of three bounds | Published |
+| Algebraic geometry | Duarte et al 2612.13481v1 | Transverse infinity residual scheme and generic smooth contacts | Base published; contact-order extension in manuscript review |
+| Geometry | Ayala Hoffmann–Henry Vilaxa | Fixed affine-deficit moment asymptotics and matching structure | Manuscript review; rank-one prior credited |
+| Geometry | Ognissanti 2612.07404v3 Q5.3 | Slender endpoint Sobolev graph variational limit | Independent review |
+| Optimal transport | Laschos 2611.40057v1 item2 | Higher-dimensional scalar matrix criterion and slope branches | Independent review; other lane item4 distinct |
+| Analysis | Sun 2612.46316v1 | Exact coefficient asymptotic and extremizer uniqueness | Independent review |
+| Analysis | Chen–Lian–Wu–Xue 2612.46396 | Quantitative large-p entropy gap | Exploratory; existing all-scale obstruction credited |
+
+Exact stops: Kominers planar case, Kato/Sebald amalgam, Caro–Montoya Maharam case, Ströher Wasserstein p1 canonical. Current own commit 417268aa8382d66d54d4901fb5e6ef02ff85ebf1.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 02:53 UTC. Advisory source/scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact main, latest primary source, rolling 90 days plus older/equivalent terms and current registries before committing.
 
 | Area | Source | Scope | Status |

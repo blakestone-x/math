@@ -4,6 +4,25 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing refresh — 03:08 UTC, December 31
+
+Pinned main 417268aa8382d66d54d4901fb5e6ef02ff85ebf1. Ten current scope-level priorities, not assertions of openness or new results. Scores reflect significance/tractability/approach/novelty/prestige/generalization/verification/publication; each result requires exact latest-version, rolling 90-day, older prior and repository checks. Retain historical reserve inventory.
+
+| Priority | Scope | Score (significance/tractability/approach/novelty/prestige/generalization/verification/publication) |
+|---|---|---|
+| 1 | Ayala Hoffmann–Henry Vilaxa fixed affine-deficit sphere packing, primary fixed-r moment asymptotics and geometric rigidity; r=1 canonical prior | 94 (19,19,15,13,9,9,5,5) |
+| 2 | Ognissanti 2612.07404v3 fixed-chord Moser worm Q5.3 endpoint asymptotic and variational coefficient; exact numerical value separate | 91 (19,17,15,13,9,8,5,5) |
+| 3 | Laschos 2611.40057v1 §9 item2 admissible scalar HK matrix criterion in d≥3; item4 previously published by other lane | 92 (19,18,15,13,9,8,5,5) |
+| 4 | Duarte–Fagundes–Martins–da Mota 2612.13481v1 exact residual infinity scheme and broader generic smooth contacts; classical star algebra prior | 89 (18,17,14,13,8,9,5,5) |
+| 5 | Sun 2612.46316v1 exact higher-order coefficient asymptotic and extremizer uniqueness beyond leading source | 87 (18,16,14,12,8,9,5,5) |
+| 6 | Freeman 2212.12778v2 Conjecture1.2 unrestricted seven-vertex area, cap/base deficit relationship | 88 (20,11,14,14,10,9,5,5) |
+| 7 | Rank-three zero-sum 2609.17127v2 arbitrary matching-deficient residuals, exact known restricted cases credited | 86 (20,12,14,12,10,8,5,5) |
+| 8 | Aliaga 2612.39652v1 Lipschitz-free spaces over positive Lebesgue measure, complement direction beyond density blowup | 86 (19,12,13,14,10,8,5,5) |
+| 9 | MO519995 unmodified Young-diagram histogram reconstruction, width three structural separation; contextual probe published | 85 (18,13,14,12,9,9,5,5) |
+| 10 | Chen–Lian–Wu–Xue 2612.46396 quantitative large-p near-extremal entropy, existing all-scale obstruction credited | 83 (18,12,13,12,8,10,5,5) |
+
+Recent stops: Kominers Hexagon2612.01485 already covers nonsymmetric planar all positive q radial mean bodies; Sebald A5 amalgam Kato 1999; Caro–Montoya weak essential norm exact stronger canonical Maharam result; Ströher p=1 Wasserstein exact canonical all-p; McCarthy odd minimum order exact stronger prior. Do not repeat. Preserve full failed hypotheses and source records privately.
+
 ### Live routing refresh — 02:35 UTC, December 31
 
 Pinned main a996095a20ad9c83f2c8ca9613d0df103690c7ba. Ten current source-level priorities, not assertions of open status or new results. Scores are routing estimates only; every scope requires latest primary version, 90-day/older registries and exact live repository checks. Preserve older reserve inventory.

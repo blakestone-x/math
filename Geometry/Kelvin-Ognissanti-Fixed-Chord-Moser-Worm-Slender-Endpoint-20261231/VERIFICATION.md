@@ -1,0 +1,8 @@
+# Verification
+
+- Primary source: Ognissanti, arXiv:2612.07404v3, latest revision 19 December 2026. Directly inspected Definition 1.1, Propositions 2.1–2.3, Corollary 2.4, Theorem 4.1, and Questions 5.1–5.4. The source asks whether the limit in Question 5.3 exists and for its value; the present result establishes existence and an exact variational representation with improved bounds, not an explicit numerical value.
+- Two independent nonauthor mathematical reviews passed the full proof, including exact-length retracing, all-dimensional nondegenerate witness normalization, quantitative stretched orthogonal-block approximation and converse, uniform padding and both error directions, explicit planar coefficients and rectangle bracket.
+- The rectangle cutoff uses the exact rational comparison (647502559/25600000000<49/1936), with cross-product margin (835045776). This is the only numerical comparison needed.
+- Rolling 90-day and earlier searches compared the fixed-chord source and proof registries, including unrestricted Moser worm-cover advances, and found no equivalent slender-endpoint variational limit plus quantitative rate. This is a scoped literature check, not absolute priority certification.
+- Classical compactness and arc-length tools credited. No external acceptance, Lean formalization is asserted.
+ The five-page LaTeX manuscript compiled twice and all pages were visually inspected.
