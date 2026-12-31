@@ -1,0 +1,3 @@
+Run `python check.py` for exact integer/rational diagnostics of the contiguous truncated-valuation estimates, nearest-residue bound, digit subsequences, Lucas congruences and uniform multiplicity formula. The proof supplies the infinite Banach-space arguments and sharp resolvent growth independently of these finite checks.
+
+Approximate point spectrum is defined by relative residual, exactly as in source p.4, so the norm need not have a value-group-valued normalization. The original quadratic oscillator application at the prime two is restricted to the Gaussian-conjugatable regime; no intermediate or full strong original oscillator claim is made in this paper.
