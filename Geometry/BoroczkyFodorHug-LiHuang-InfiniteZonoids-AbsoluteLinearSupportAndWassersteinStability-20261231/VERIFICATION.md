@@ -1,0 +1,4 @@
+# Verification
+Independent full root and prior cold reads reconstructed the uniform triangular-array random-sum lemma, visible-facet pyramid increment, Paley–Zygmund support refinement, conditional slab intersection and cut-union second moment, and isotropic covariance residual. Both separately cold-checked the appended primal proof: exact Laplace gauge volume integral, row multipliers, own-exponential independence, quadratic off-axis error, subset budget, and final squared transport with absolute constants.
+
+Historical/current prior checks found the original BFH and adjacent 2025 mean-width/ell norm stability rather than absolute relative-volume endpoint W2. Own fixed-dimensional and absolute angular-rounding companions are explicitly credited. Fresh exact live AIRR (5,012 records) and WRS (14,045 records) searches found no matching absolute endpoint support/W2 claim. Scoped evidence, not exhaustive priority or external review. Prose proof.
