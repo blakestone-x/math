@@ -1,0 +1,27 @@
+import SylowSync
+#print axioms SylowSync.T_implies_D
+#print axioms SylowSync.mem_smul_iff
+#print axioms SylowSync.exists_kernel_sylow
+#print axioms SylowSync.kernelSylow_coe
+#print axioms SylowSync.mem_kernelSylow
+#print axioms SylowSync.quotientSylow_coe
+#print axioms SylowSync.mem_quotientSylow
+#print axioms SylowSync.quotient_of_conjugate
+#print axioms SylowSync.inside_kernel
+#print axioms SylowSync.kernel_conjugate_mem
+#print axioms SylowSync.quotient_setup
+#print axioms SylowSync.D_normal_extension
+#print axioms SylowSync.T_normal_extension
+#print axioms SylowSync.T_subsingleton
+#print axioms SylowSync.T_of_series
+#print axioms SylowSync.D_normal_series
+#print axioms SylowSync.transportSylow_coe
+#print axioms SylowSync.transport_mem
+#print axioms SylowSync.transport_smul_mem
+#print axioms SylowSync.T_of_equiv
+#print axioms SylowSync.D_of_equiv
+#print axioms SylowSync.T_equiv
+#print axioms SylowSync.D_equiv
+#print axioms SylowSync.mem_badSet
+#print axioms SylowSync.badSet_card_self
+#print axioms SylowSync.T_of_self_risk
