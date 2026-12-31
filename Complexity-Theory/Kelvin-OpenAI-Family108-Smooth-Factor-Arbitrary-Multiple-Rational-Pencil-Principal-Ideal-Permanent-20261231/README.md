@@ -1,0 +1,4 @@
+ # Arbitrary-multiple and rational affine-pencil complexity lower bounds
+
+A proof of the smooth-polar lower bound for every nonzero multiple, irrespective of factor multiplicity, yielding cubic ordinary/symmetric border determinant and affine ABP size lower bounds for every nonzero member of the complex principal ideal of the permanent. Quotient representations with bounded-degree denominators and coefficientwise Taylor limits inherit the lower bound. A separate denominator-avoiding generic-level argument strengthens the bound for one affine inverse linear pencil with arbitrary determinant denominator, including batch independent permanents sharing a common input vector or output row. Earlier smooth-polar, ideal and factorization work is credited; no claim arbitrary circuit lower bounds, factor conjecture or new higher permanent exponent.
+

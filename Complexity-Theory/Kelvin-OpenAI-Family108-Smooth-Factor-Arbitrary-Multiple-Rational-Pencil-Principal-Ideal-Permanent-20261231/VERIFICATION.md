@@ -1,0 +1,4 @@
+ # Verification
+
+Independent mathematical reviews passed the repeated-factor discriminant normalization, holomorphic sheets and geometric polar persistence, kernel count, arbitrary restriction and initial-term transfer, bounded-degree rational Taylor envelope and denominator-avoiding affine-level proof, and shared-batch reduction. The permanent restriction is exactly OpenAI family 108 Proposition 7.3, pinned official transfer proof. Sheshadri's existing smooth-polar bounds and multiplicity-one conormal method, classical conormal degeneration, Kumar–Volk multiple result, standard ABP factor closure, and Andrews–Forbes ideal theory are credited. All claims are over C; no general arbitrary-field or general circuit theorem. The proof is mathematical, not based on numerical experiments or independent Lean compilation.
+
