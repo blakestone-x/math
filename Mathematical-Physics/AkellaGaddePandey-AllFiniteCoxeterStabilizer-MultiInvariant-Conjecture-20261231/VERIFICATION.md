@@ -1,0 +1,6 @@
+# Technical checks
+
+- Actual Akella–Gadde–Pandey arXiv:2601.16258v1 Section V.B–C, Eqs. 47–48 and normalization Eq. 49 checked. Inversion exchanges left and right Cayley graph conventions.
+- Independent mathematical checks of integral parabolic basis over arbitrary abelian groups, doubled network transpose, exact ordered local operator products and their inverse phases, trace normalization, fixed-mirror boundary and nonnegative weighted purity product.
+- Exact diagnostic constructs type A and B Cayley graphs and directly computes unsquared qubit graph-state Gauss sums. All 292 instances match exact exponent and sign; separate from analytic assignment-count proof. A mixed (2,4,6) explicit stabilizer is also checked in the manuscript.
+- Davis–Dymara–Januszkiewicz–Okun 2006 Lemma 3.1 is the classical basis antecedent. Eriksson AIRR ARR-2026-38CFT2ZFBJ8PB80Q v2 Dec 27 gives the all-prime, all-party hypercube case; its actual 31-page body concerns that case, not the general finite Coxeter conjecture. Ruba–Yang 2024 is an antecedent for arbitrary mixed-dimension Pauli codes. Scope: full finite Coxeter systems and arbitrary mixed/composite local dimensions with pure scalar-free generalized Pauli stabilizer group; no arbitrary mixed-state tensor network, general replica graph, or n>2 cyclic collapse claim.
