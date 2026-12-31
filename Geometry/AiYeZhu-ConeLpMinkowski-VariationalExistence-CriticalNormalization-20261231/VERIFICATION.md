@@ -1,0 +1,3 @@
+# Source and replay record
+
+The proof freeze is the attribution-revised 22673-byte version of the independently reconstructed 21775-byte proof (SHA256 0757d83b4b3668cef763ea40f4e2c193afd80b6367185ed65d8db989d5d24a7d). The revision adds explicit Ai–Yang–Ye arXiv:2404.09804 Definition 3.3, Theorem 1.2 and Corollary 4.10 distinctions; it does not change the arguments. The mathematical reconstruction checked the compact-support source hypotheses, positive and negative exponent inequalities, compatible truncation compactness, local surface-measure continuity, critical scalar normalization, and the negative-p rim obstruction. See the paper and freeze for the exact antecedents and limitations.
