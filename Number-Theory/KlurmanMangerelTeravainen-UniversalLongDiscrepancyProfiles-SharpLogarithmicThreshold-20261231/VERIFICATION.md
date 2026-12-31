@@ -1,0 +1,10 @@
+# Verification and provenance
+
+Primary source: actual published Klurman–Mangerel–Teräväinen, Mathematische Annalen 389 (2024), 2959–3008, DOI 10.1007/s00208-023-02700-z, §1.3 general spectrum question, Proposition 1.1 and Eq. (58). Earlier Polymath5 degree-capacity recursion and bounded construction in T. Gowers et al., [EDP4 (2010)](https://gowers.wordpress.com/2010/01/30/edp4-focusing-on-multiplicative-functions/), explicitly credited. No novelty claim for degree induction, Euler recurrence, bounded base targets, or same-degree sign swaps alone.
+
+Exact mathematical cold checks: root, proof and prior lane independently reconstructed the 6263-byte subcritical trajectory proof, including the all-plus parity identity, all-q capacity inequality and exact assignment at each degree. The near-maximal Wiener improvement was independently identified by both proof and prior lanes, then frozen and audited by the root; its proof is the weighted ℓ¹ inverse, ℓ∞ derivative bound and convolution estimate. The negative divergence obstruction follows directly from the nonnegative real Euler factors and absolute convergence in |z|<1/q.
+
+Priority search (31 December 2026): direct live own exact source zero; raw WRS 14,045 entries exact source ID/DOI/author and long-discrepancy topic zero. Focused independent historical search found original Polymath5 degree recursion and bounded examples, and KMT same-degree swaps, but no matching arbitrary eventual profile theorem. Current exact scope includes the weighted summable near-maximal regime and obstruction, not all maximal profiles. These are nonexhaustive search findings.
+
+Artifact: four-page TeX manuscript compiled twice, all pages visually examined, no overfull boxes or unresolved references. Entire theorem uses exact elementary induction and analytic norm inequalities, no finite numerical inference.
+- Fresh independent proof-lane audit of the exact 5129-byte Wiener companion also reported HARD, including the weighted ℓ¹ inverse, uniform ℓ∞ logarithmic-derivative capacity and weighted c0 convolution, signed negative boundary obstruction and sharp logarithmic envelope threshold.
