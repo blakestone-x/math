@@ -1,0 +1,32 @@
+import DeterminantLabels
+
+#print axioms DeterminantLabels.linear_power_mod
+#print axioms DeterminantLabels.geom_linear_mod
+#print axioms DeterminantLabels.triangular_dvd
+#print axioms DeterminantLabels.geom_mod_of_triangular
+#print axioms DeterminantLabels.geom_norm_mod
+#print axioms DeterminantLabels.geom_power_mod
+#print axioms DeterminantLabels.geom_norm_dvd
+#print axioms DeterminantLabels.geom_norm_quotient_mod
+#print axioms DeterminantLabels.geometric_identity
+#print axioms DeterminantLabels.determinant_power_exponent
+#print axioms DeterminantLabels.geom_add
+#print axioms DeterminantLabels.geom_mod_base
+#print axioms DeterminantLabels.norm_modulus_dvd
+#print axioms DeterminantLabels.correction_add
+#print axioms DeterminantLabels.correction_F_label
+#print axioms DeterminantLabels.correction_scalar_label
+#print axioms DeterminantLabels.correction_period_j
+#print axioms DeterminantLabels.correction_period_x
+#print axioms DeterminantLabels.split_phase
+#print axioms DeterminantLabels.nonsplit_phase
+#print axioms DeterminantLabels.determinant_scalar_shift
+#print axioms DeterminantLabels.determinant_inner_shift
+#print axioms DeterminantLabels.norm_kernel
+#print axioms DeterminantLabels.labelFiber_card
+#print axioms DeterminantLabels.norm_label_power
+#print axioms DeterminantLabels.inverse_power_mod
+#print axioms DeterminantLabels.labelPowerMap_val
+#print axioms DeterminantLabels.norm_kernel_image
+#print axioms DeterminantLabels.labelFiberEquiv
+#print axioms DeterminantLabels.labelPowerEquiv
