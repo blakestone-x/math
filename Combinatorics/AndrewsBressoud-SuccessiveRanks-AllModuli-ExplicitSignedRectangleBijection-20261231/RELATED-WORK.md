@@ -1,0 +1,5 @@
+# Exact scope and primary sources
+
+This all-modulus structural, weight-preserving bijection addresses the classical Andrews–Bressoud successive-rank identity. The manuscript gives full citations including Andrews 1972, Bressoud 1980, Burstein–Corteel–Postnikov–Savage 2002 (p. 32 explicitly poses the general bijection), Corteel–Elizalde–Savage 2023, and the actual qtBench Problem 29 and Cainelli et al. arXiv:2610.16555v1 Appendix B Table 2. The Rogers–Ramanujan cases and earlier sieve correspondences are credited; the result is not a claim of first generic partition correspondence.
+
+The mathematical structural maps are independent of rankings, enumerations of equal-weight fibers, or their counts. DIAGNOSTIC.md is the exact independent replay note documenting both directions and both round trips on 14,812 objects each (as well as the smaller replay). diagnostic.js is its extracted executable V8 implementation; this is not a benchmark resource certification or claim of a public checker score.
