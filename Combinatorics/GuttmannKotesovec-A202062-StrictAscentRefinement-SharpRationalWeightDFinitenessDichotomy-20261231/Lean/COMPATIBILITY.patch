@@ -1,0 +1,53 @@
+--- UPSTREAM-CountingTree.lean.txt	2026-12-31 05:10:06.616803384 -0600
++++ Counting/Tree.lean	2026-12-31 05:10:30.250371441 -0600
+@@ -226,13 +226,14 @@
+         intro x hx
+         have := ha x hx
+         simp; omega
+-      simp [he]
++      simpa using ha
+     | succ k =>
+       have hk' : k < l.length := by simpa using hk
+       have hklt := ha _ (List.getElem_mem hk')
+-      simp only [List.getElem_cons_succ, List.filter_cons,
+-        decide_eq_true (Nat.le_of_lt hklt), if_true, List.length_cons]
+-      rw [ih hl k hk']
++      simp only [List.getElem_cons_succ, List.filter_cons]
++      split
++      · simp only [List.length_cons]; exact congrArg (· + 1) (ih hl k hk')
++      · rename_i h; exact (h (decide_eq_true (Nat.le_of_lt hklt))).elim
+ 
+ /-- All three transition rules, proved as an ordered list equality (multiplicities retained). -/
+ def step (q : Nat × Nat × Bool) : List (Nat × Nat × Bool) :=
+@@ -359,11 +360,11 @@
+       · exact ⟨lo,hi,h₁,h₂,h.cons b⟩
+       · have hp : List.Sublist [peak w] w := List.singleton_sublist.mpr (peak_mem (by
+           intro he; simp [he, peak] at h₂))
+-        exact ⟨b,peak w,h₁,h₂,hp.cons₂ b⟩
++        exact ⟨b,peak w,h₁,h₂,hp.cons_cons b⟩
+     · rintro ⟨lo,hi,h₁,h₂,h⟩
+       cases h with
+       | cons _ h => exact Or.inl ⟨lo,hi,h₁,h₂,h⟩
+-      | cons₂ _ h =>
++      | cons_cons _ h =>
+         exact Or.inr ⟨h₁, Nat.lt_of_lt_of_le h₂ (le_peak_of_mem (List.singleton_sublist.mp h))⟩
+ 
+ /-- Reversing the word puts the occurrence's middle, small, large entries in that order. -/
+@@ -377,10 +378,10 @@
+     · rintro ⟨hw, hb⟩ ⟨mid,lo,hi,h₁,h₂,h⟩
+       cases h with
+       | cons _ h => exact hw ⟨mid,lo,hi,h₁,h₂,h⟩
+-      | cons₂ _ h => exact hb ⟨lo,hi,h₁,h₂,h⟩
++      | cons_cons _ h => exact hb ⟨lo,hi,h₁,h₂,h⟩
+     · intro h
+       exact ⟨fun ⟨mid,lo,hi,h₁,h₂,hs⟩ => h ⟨mid,lo,hi,h₁,h₂,hs.cons b⟩,
+-        fun ⟨lo,hi,h₁,h₂,hs⟩ => h ⟨b,lo,hi,h₁,h₂,hs.cons₂ b⟩⟩
++        fun ⟨lo,hi,h₁,h₂,hs⟩ => h ⟨b,lo,hi,h₁,h₂,hs.cons_cons b⟩⟩
+ 
+ private theorem children_nodup (w : Word) : (children w).Nodup := by
+   unfold children List.Nodup
+@@ -459,3 +460,4 @@
+ #print axioms initial_counts
+ 
+ end A202062.Counting
++
