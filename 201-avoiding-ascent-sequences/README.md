@@ -48,3 +48,5 @@ The full generating series is 1+F(1,1). The [proof manuscript](full-proof.md) id
 ## Exact checks
 
 Run `node check.js`. The state enumerator matches direct enumeration of all relevant words through length 9. With BigInt arithmetic it satisfies the paper's conjectured six-term scalar recurrence at each index 0–100, using lengths up to 105. These checks do not replace an all-index proof.
+
+**Strict-ascent refinement:** [Exact rational-weight D-finiteness dichotomy](../Combinatorics/GuttmannKotesovec-A202062-StrictAscentRefinement-SharpRationalWeightDFinitenessDichotomy-20261231/README.md). The length series is algebraic at q=0 and q=1, and not D-finite at every other positive rational ascent weight. Every positive rational length specialization gives a non-D-finite ascent series; the bivariate function is not D-finite.
