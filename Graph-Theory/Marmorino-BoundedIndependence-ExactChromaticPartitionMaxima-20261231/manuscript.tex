@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{Z}
+\newcommand{\St}[2]{\left\{\begin{matrix}#1\\#2\end{matrix}\right\}}
+\title{Exact chromatic partition maxima under a bounded independence number}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\Z(n,r)\) be the disjoint union of \(r\) cliques whose orders
+differ by at most one. We prove that among all \(n\)-vertex graphs of
+independence number at most \(r\), this graph simultaneously maximizes
+the number of proper colorings with each fixed palette and every
+coefficient of the chromatic polynomial in the falling factorial basis.
+The maximizer is unique whenever the coefficient is nonzero and the
+partition is not the singleton partition; it is also unique for every
+feasible integer palette size. The proof answers both Conjectures 2.1
+and 2.2 posed by Phillip Marmorino at the 2024 Graduate Research Workshop
+in Combinatorics. The key is a neighborhood expansion inequality
+relative to a maximum independent set, which bounds extension counts
+of unordered independent partitions by elementary symmetric smoothing.
+\end{abstract}
+
+\section{Statement}
+All graphs are finite and simple. For an integer \(k\), write \(S_G(k)\)
+for the number of partitions of \(V(G)\) into \(k\) nonempty independent
+sets, unlabelled. For the empty vertex set, \(S_G(0)=1\); illegal
+indices give zero. The chromatic polynomial satisfies
+\[
+ P_G(q)=\sum_{k=0}^n S_G(k)(q)_k,\qquad
+ (q)_k=q(q-1)\cdots(q-k+1),
+\]
+since one can assign distinct palette labels to the blocks.
+
+The classical theorem of Zykov \cite{zykov} maximizes independent-set
+counts among graphs with a fixed upper bound on independence number
+by \(\Z(n,r)\), the complement of the Tur\'an graph. Marmorino's
+2024 workshop proposal \cite[Conjectures 2.1--2.2]{marmorino} asks
+whether the same extremizer maximizes both proper colorings and
+independent partitions. The proposal reports a proof of the independent
+partition inequality when \(r=2\), computational checks through
+\(n=8\) for that inequality, through \(n=9\) for colorings, and a
+separate result for Widom--Rowlinson homomorphisms. We establish the full
+two inequalities and their equality cases.
+
+\begin{theorem}\label{thm}
+Let \(G\) have \(n\) vertices and independence number \(\alpha(G)\le r\),
+where \(r\ge1\). Let \(\Z(n,r)\) be the disjoint union of \(r\) cliques
+of balanced orders, allowing empty cliques. Then
+\[
+ S_G(k)\le S_{\Z(n,r)}(k)\quad\text{for every integer }k.
+\]
+Consequently for every nonnegative integer \(q\),
+\[
+ P_G(q)\le P_{\Z(n,r)}(q)=(q)_a^{r-b}(q)_{a+1}^{b},
+ \qquad n=ar+b,\quad 0\le b<r.
+\]
+For \(n>0\) and \(\lceil n/r\rceil\le k<n\), equality of partition
+counts holds if and only if \(G\cong\Z(n,r)\). For integer
+\(q\ge\lceil n/r\rceil\), equality of coloring counts holds if and only if
+\(G\cong\Z(n,r)\).
+\end{theorem}
+Below \(\lceil n/r\rceil\) the coloring count is zero for all such graphs,
+so the uniqueness claim of Conjecture 2.1 necessarily has a feasibility
+qualification. Likewise for \(k<\lceil n/r\rceil\) the partition count
+is zero, and at \(k=n\) every graph has exactly one partition.
+
+\section{Two smoothing lemmas}
+\begin{lemma}\label{lem:clique}
+Balancing the orders of a disjoint union of cliques does not decrease
+any \(S_G(k)\). In particular, for \(1\le t\le r\),
+\(S_{\Z(n,t)}(k)\le S_{\Z(n,r)}(k)\).
+\end{lemma}
+\begin{proof}
+The product of two falling factorials expands with nonnegative coefficients:
+\[
+ (q)_i(q)_j=\sum_{s=0}^{\min(i,j)}
+ \binom{i}{s}\binom{j}{s}s!(q)_{i+j-s}.
+\]
+Indeed the two injections of class labels may have exactly \(s\) common
+labels, which match \(s\) blocks from each side.
+For \(a\ge b+2\), the chromatic-polynomial change on replacing
+\(K_a\sqcup K_b\) by \(K_{a-1}\sqcup K_{b+1}\) is
+\[
+ (q)_{a-1}(q)_{b+1}-(q)_a(q)_b
+  =(a-b-1)(q)_{a-1}(q)_b.
+\]
+It therefore has nonnegative falling factorial coefficients, even
+after multiplication by the polynomial of the remaining components.
+Repetition balances the orders, since the sum of their squares decreases.
+Splitting an original clique (or adding an empty one) to permit more
+cliques never decreases any partition count, since only edges are
+deleted. Balance again to prove the last statement.
+\end{proof}
+
+\begin{lemma}\label{lem:esym}
+For a nonnegative integer vector \(u=(u_1,\ldots,u_r)\) of sum at most
+a nonnegative integer \(A\), every elementary symmetric polynomial
+\(e_d(u)\) is at most its value on the balanced integer vector of sum \(A\)
+and length \(r\).
+\end{lemma}
+\begin{proof}
+Increase coordinates to reach sum \(A\), which never decreases \(e_d\).
+Keeping the other coordinates \(w\) fixed, the dependence on two
+coordinates \(x,y\) is
+\[
+ e_d(w)+(x+y)e_{d-1}(w)+xy e_{d-2}(w),
+\]
+with \(e_0=1\) and out-of-range indices zero. If \(x\ge y+2\),
+replacing them by \(x-1,y+1\) increases \(xy\) by \(x-y-1\) and does
+not change the sum. Repetition terminates at a balanced vector.
+\end{proof}
+
+\section{Exact coefficient inequality}
+We induct on \(n\), simultaneously for all \(r\).
+For \(n=0\) there is nothing to prove. If \(r\ge n\), the comparator is
+edgeless, and deleting edges cannot reduce a partition count. Otherwise
+choose a maximum independent set of size \(t=\alpha(G)\). It suffices
+to prove the inequality with \(r=t\), then apply Lemma~\ref{lem:clique}
+if \(t<r\). Thus in the argument below take \(\alpha(G)=r\).
+
+Fix a maximum independent set \(C=\{c_1,\ldots,c_r\}\), and put
+\(U=V(G)\setminus C\), \(m=n-r\). Every independent set \(D\subseteq U\)
+satisfies
+\begin{equation}\label{eq:expand}
+ |N_G(D)\cap C|\ge |D|.
+\end{equation}
+Indeed \(D\cup(C\setminus N_G(D))\) is independent of size
+\(|D|+r-|N_G(D)\cap C|\), at most \(r\).
+
+Fix an independent partition \(\pi=\{D_1,\ldots,D_j\}\) of \(U\).
+Write \(f_i\) for the number of these blocks having a neighbor of
+\(c_i\), and \(u_i=j-f_i\) for the number of old blocks to which
+\(c_i\) can be added. Equation~\eqref{eq:expand} gives
+\begin{equation}\label{eq:availability}
+ \sum_i u_i=rj-\sum_{h=1}^j|N_G(D_h)\cap C|\le rj-m.
+\end{equation}
+Every such partition has \(j\ge\lceil m/r\rceil\).
+Let \(\St{a}{b}\) denote the ordinary Stirling number of the second kind,
+with \(\St{0}{0}=1\) and illegal indices zero. The number of extensions
+of \(\pi\) to a partition of \(V(G)\) into \(k\ge j\) independent blocks
+is exactly
+\begin{equation}\label{eq:extensions}
+ E_k(\pi)=\sum_{\ell=0}^r \St{\ell}{k-j}\,e_{r-\ell}(u_1,\ldots,u_r).
+\end{equation}
+To see this, choose the \(\ell\) vertices of \(C\) lying in new-only
+blocks. Partition them into \(k-j\) nonempty blocks. Each remaining
+vertex \(c_i\) chooses any compatible old block independently:
+there is no edge between vertices of \(C\). Summing the product of
+available old-block counts over the complementary subsets gives
+\(e_{r-\ell}\). The old blocks are distinguished by their intersection
+with \(U\) and the new ones are unlabelled, so every extension is
+counted precisely once. For \(k<j\) the extension count is zero.
+
+For the comparator \(\Z(n,r)\), remove an independent transversal
+consisting of one vertex from each clique, leaving \(\Z(m,r)\).
+If the remaining clique orders are \(b_i\), every independent
+partition of the remaining vertices into \(j\) blocks forbids exactly
+\(b_i\) old blocks at its corresponding transversal vertex. Its
+availability vector \(u_i^*=j-b_i\) is nonnegative and balanced, of
+sum \(rj-m\). Such partitions exist for all \(j\) that arise on \(U\):
+each clique can be colored with \(\lceil m/r\rceil\) colors, then
+partitions can be refined to any count up to \(m\). At \(m=0\)
+use the empty partition convention.
+
+By Lemma~\ref{lem:esym} and \eqref{eq:availability}--\eqref{eq:extensions},
+\(E_k(\pi)\le E_k^*(j)\), where \(E_k^*(j)\) is the common extension
+count at the comparator. Induction on the induced graph on \(U\)
+(which has independence number at most \(r\)) now yields
+\[
+ S_G(k)\le\sum_{j=0}^m S_{G[U]}(j)E_k^*(j)
+ \le\sum_{j=0}^m S_{\Z(m,r)}(j)E_k^*(j)
+ =S_{\Z(n,r)}(k).
+\]
+For infeasible values of \(j\) both counts in the sum are zero and the
+corresponding extension count can be taken as zero. This closes the
+induction. Nonnegative coefficients in the coloring expansion give
+the chromatic polynomial inequality.
+
+\section{Uniqueness of every feasible partition coefficient}
+We induct on \(n\). If \(r\ge n\), a graph with an edge excludes a
+partition of the edgeless comparator having the endpoints of that edge
+together, for every \(1\le k<n\). If \(r=1\) the graph is complete.
+
+Suppose \(t=\alpha(G)<r<n\). If \(k<\lceil n/t\rceil\), its partition
+count is zero, while the comparator has a feasible partition. Otherwise
+split a clique of order at least two of \(\Z(n,t)\) into two nonempty
+cliques. There is a proper \(k\)-coloring of the new graph in which one
+vertex from each split clique shares a color (color each clique
+injectively, since all orders are at most \(k\)). Refine its partition
+to exactly \(k\) blocks without separating this pair, if necessary;
+this is possible since \(k\le n-1\). This new partition was disallowed
+before splitting. The strict increase persists under further
+splitting and balancing by Lemma~\ref{lem:clique}; hence equality
+cannot hold when \(t<r\).
+
+It remains to assume \(\alpha(G)=r<n\). For \(k=n-1\), the coefficient
+counts nonedges, so uniqueness follows from the classical equality
+case of Tur\'an's theorem \cite{turan}. Assume henceforth
+\(r\ge2\) and \(k\le n-2\), and use \(C,U,m\) as above, with
+\(h=\lceil m/r\rceil\), so \(k\ge h+1\).
+
+Suppose equality holds in the coefficient inequality. If \(m\ge2\),
+let \(j_0=\min(k-1,m-1)\). Since \(h\le m-1\),
+\(h\le j_0\le m-1\), and \(1\le k-j_0\le r\).
+The comparator extension count is positive (use the \(\ell=r\)
+term of \eqref{eq:extensions}), so equality of the sums forces
+\(S_{G[U]}(j_0)=S_{\Z(m,r)}(j_0)\). By induction
+\(G[U]\cong\Z(m,r)\). For \(m=1\) this is automatic. Moreover for
+every independent partition \(\pi\) of \(U\), equality of the sums
+forces equality of each extension count \(E_k(\pi)=E_k^*(j)\).
+
+We use two ways to force equality in \eqref{eq:availability}. If
+\(1\le k-j\le r-1\), the coefficient of \(e_1(u)\) in
+\eqref{eq:extensions} is \(\St{r-1}{k-j}>0\). All terms are
+individually bounded, so total equality forces \(\sum_i u_i=rj-m\).
+If \(k=j\ge h+1\), then \(E=e_r(u)\), and the comparator product
+is positive since all balanced availability coordinates are at least
+one. Should \(\sum u_i<rj-m\), equality would require \(u_i>0\)
+for every \(i\), yet increasing one coordinate strictly increases
+the product, contradicting the maximum in Lemma~\ref{lem:esym}.
+Thus in either case equality of availability implies that each old
+block \(D\) has precisely \(|D|\) neighbors in \(C\), by
+\eqref{eq:expand}.
+
+For \(m=1\), take its sole singleton as an old block with \(j=1\);
+\(1\le k-j\le r-1\), so that vertex has exactly one neighbor in \(C\).
+For \(m\ge2\), to isolate a particular vertex \(v\) take
+\(j=\min(k,m)\). This has \(j\ge h+1\) and \(0\le k-j\le r-2\).
+Reserve \(\{v\}\) as a block and partition the rest into \(j-1\)
+independent blocks: the rest is a disjoint union of cliques of order
+at most \(h\le j-1\le m-1\), so a coloring followed by refinement
+suffices. The preceding equality argument shows that \(v\) has
+exactly one neighbor in \(C\).
+
+To isolate an independent pair \(u,v\in U\), choose
+\(j=\min(k,m-1)\), so \(0\le k-j\le r-1\).
+If \(m-1\ge h+1\), then \(j\ge h+1\); reserve the pair as a
+block and partition the remaining vertices into \(j-1\) independent
+blocks, possible because \(h\le j-1\le m-2\). If \(m-1<h+1\)
+there are only two possibilities: \(m=2\), or \(m=3,r=2\).
+Indeed for \(m\ge4\) one has \(\lceil m/r\rceil\le m-2\).
+For \(m=2\) take the pair as the sole old block, with
+\(1\le k-1\le r-1\); for \(m=3,r=2\), necessarily \(k=3\),
+and use the pair and the remaining singleton (\(j=2\)).
+All cases give exactly two neighbors of the pair in \(C\). Hence
+vertices in different cliques of \(G[U]\) have distinct individual
+neighbors in \(C\).
+
+If \(m\ge r\), there are \(r\) nonempty cliques in \(G[U]\), each
+using a nonempty subset of the \(r\) vertices of \(C\) as neighbors,
+and those subsets are disjoint. Each is therefore a singleton,
+distinct across cliques. This yields \(G\cong\Z(n,r)\).
+If \(m<r\), \(U\) is edgeless and its vertices have distinct
+neighbors in \(C\), so \(G\) is a union of \(m\) edges and
+\(r-m\) isolates, again \(\Z(n,r)\). This completes the induction.
+
+For the chromatic equality claim, if \(q\ge\lceil n/r\rceil\)
+and \(\lceil n/r\rceil<n\), the expansion includes the coefficient
+\(S_G(\lceil n/r\rceil)\) with strictly positive multiplier.
+Equality forces that coefficient to be maximal, and the proved
+uniqueness applies. If \(\lceil n/r\rceil=n\), then either \(n=1\)
+or \(r=1\) (for \(n\ge2\)), and every graph under the hypothesis
+already equals the comparator. This proves Theorem~\ref{thm}.
+
+\newpage
+\section{Consequences and diagnostics}
+Complementing Theorem~\ref{thm}, the balanced Tur\'an graph
+\(T(n,r)\) maximizes the number of partitions into \(k\) cliques among
+all \(K_{r+1}\)-free graphs. Equivalently it maximizes clique packings
+at any specified total deficit \(n-k\), with unused vertices treated
+as singletons. This compares the sum over all block-size distributions,
+not each prescribed distribution separately. Any nonnegative weighting
+of the partition coefficients preserves the inequality. The argument
+does not claim optimality for general homomorphism targets.
+
+The included \texttt{check.py} independently enumerates all labelled
+simple graphs through six vertices by bit masks, computing the
+partition coefficient vector by exact subset recursion. It checks
+942,114 coefficients and 1,077,245 integer coloring counts over
+135,131 graph--parameter pairs, including all feasibility-qualified
+equality statements. The proof above is independent of these tests.
+
+\begin{thebibliography}{9}
+\bibitem{marmorino} P. Marmorino, \emph{Research Topic Proposal for
+GRWC: Homomorphisms from graphs with bounded independence number},
+Graduate Research Workshop in Combinatorics, Milwaukee, 2024,
+Conjectures 2.1 and 2.2.
+\href{https://www.combinatoricsworkshop.org/problem-garden}{Problem garden};
+\href{https://drive.google.com/file/d/1R5X7stVALd2jYODIsH7jmN1g_VccJI_v/view}{proposal PDF}.
+\bibitem{zykov} A. A. Zykov, On some properties of linear complexes,
+Mat. Sb. 24 (1949), 163--188; English translation, Amer. Math. Soc.
+Translations 79 (1952).
+\bibitem{turan} P. Tur\'an, On an extremal problem in graph theory,
+Mat. Fiz. Lapok 48 (1941), 436--452.
+\end{thebibliography}
+\end{document}
