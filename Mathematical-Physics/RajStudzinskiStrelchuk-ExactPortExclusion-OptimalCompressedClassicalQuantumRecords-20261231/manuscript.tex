@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Optimal Compressed Records for Exact Reuse\\of Sampled Port Exclusion}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+After an exact symmetric L\"uders exclusion measurement on a uniformly sampled $m$-port subset, a record of only $m$ possible values is sufficient and necessary for a second exact exclusion whenever $N-1\ge3m$. Thus a sampled triple requires only a trit of auxiliary information, regardless of the number of ports. The same optimal cardinality enables $r$ further rounds when $N-1\ge3rm$. The lower bound allows arbitrary stochastic classical encoding and arbitrary subsequent joint measurements in the port-selection model. If a quantum memory encodes only the sampled subset, with the physical retained state unchanged conditional on that subset, its minimum dimension is likewise $m$. For fixed $m,r$ the optimal average stored-state entropy, classical or quantum, has order $(\log N)/N$. These bounds answer the compressed-record question in Raj, Studzi\'nski and Strelchuk's recent work, and quantify the scope in which nonorthogonal quantum encodings offer no dimension advantage.
+\end{abstract}
+\section{Protocol and conditional obstruction}
+We use the sampled exclusion protocol of Raj, Studzi\'nski and Strelchuk \cite{RSS}, including their notation for the fresh input and reference and the maximally entangled resource. There are $N$ maximally entangled port pairs $A_jB_j$, each of local dimension $d\ge2$. Alice selects a uniformly random $m$-subset $D$ of ports, $N\ge m\ge3$, implements a fixed symmetric exact $m$-port exclusion POVM by the L\"uders instrument, and reports the selected label $i\in D$. Symmetry here includes port-permutation covariance and the simultaneous unitary symmetry of the source. The first selected pair and the input and reference are discarded. Conditional on $i$, the hidden subset $S=D\setminus\{i\}$ is uniform over the $(m-1)$-subsets of the remaining $N-1$ labels.
+
+We allow an auxiliary record of $i,S$ only, either a randomized classical encoding or a quantum memory state on a fixed space $Q$. In the latter case the encoding is in product with the actual retained-pair state conditional on $i,S$. The record does not modify that physical state; no additional quantum workspace correlated with it conditional on $i,S$ is retained. In the next round Alice has a fresh maximally entangled input-reference pair and measures all her remaining ports, the new input, and the auxiliary memory if quantum. Bob simply selects the announced remaining port. Exactness means zero mean Bell overlap after the selection. The second measurement may depend on $i$ and the classical record, and we require exactness for every first label of positive probability.
+
+The proof uses the following branchwise common component, established in the proof of Corollary 11.1 of \cite{RSS}. Let $\theta_{j|i,S}$ be the retained marginal on Alice's remaining ports and Bob's proposed port $B_j$, relabeling $B_j$ as the second input. Then for $j\in S$,
+\[
+ \theta_{j|i,S}\succeq \frac{c_m}{d^{N-m}}|w\rangle\langle w|,
+ \qquad
+ |w\rangle=|0\rangle^{\otimes(N-1)}|1\rangle,
+ \qquad c_m=\frac{m |\eta_2^{(m)}|^2}{d^{m+1}}>0.
+ \tag{1}
+\]
+Here $\eta_2^{(m)}$ is the nonzero matrix element in their Proposition 11. The factor $d^{-(N-m)}$ results from the untouched ports' maximally mixed Alice marginals; crucially the vector $w$ is the same for every possible $S$ and $j$. Their Equation (46) expresses the second conditional Bell overlap for effects $M_j$ as
+\[
+ f_{2|i}=\frac{1}{d^2}\sum_{j\ne i}\Tr(M_j\theta_j).
+ \tag{2}
+\]
+Both identities are source results, not new claims. In the presence of a record, (2) holds conditional on that record, or with the augmented marginal and POVM including a quantum record, by the same Bell contraction. The source discussion in Section VIII asks how much classical information about $D$ must be retained for a second exact exclusion, and whether quantum memory can help. The following theorems address those questions in the specified record-only model.
+
+\section{Optimal classical alphabet}
+\begin{lemma}\label{lem:necessary}
+For any classical record value $r$ of positive probability conditional on $i$, exact second exclusion requires at least one remaining label $j_r$ that is absent from $S$ with probability one conditional on $(i,r)$.
+\end{lemma}
+\begin{proof}
+A randomized classical encoding of $(i,S)$ gives conditional marginal $\theta_{j|i,r}=\EE(\theta_{j|i,S}\mid i,r)$. By (1),
+\[
+ \theta_{j|i,r}\succeq
+ c_m d^{-(N-m)}\PP(j\in S\mid i,r)|w\rangle\langle w|.
+\]
+Equation (2) and completeness of the second POVM imply
+\[
+ f_{2|i,r}\ge c_m d^{-(N-m+2)}
+ \min_{j\ne i}\PP(j\in S\mid i,r).
+ \tag{3}
+\]
+If all labels can be in $S$, the minimum of the finitely many positive probabilities is positive, contradicting exactness.
+\end{proof}
+
+\begin{theorem}[Minimum record size]\label{thm:classical}
+Every exact second exclusion requires at least $m$ possible classical record values for each first label $i$. If $N-1\ge3m$, this is sufficient, so the optimal fixed-length auxiliary record uses $\lceil\log_2 m\rceil$ bits.
+More generally, requiring $r\ge1$ later exact exclusions has the same optimal cardinality $m$ if $N-1\ge3rm$.
+\end{theorem}
+\begin{proof}
+Suppose there are $K\le m-1$ positive-probability record values for a fixed $i$. By Lemma \ref{lem:necessary}, choose a never-sampled label $j_r$ for each value $r$. There is an $(m-1)$-subset $S$ containing the union of all these labels. It has positive conditional probability, and the stochastic encoder must give at least one value $r$ with positive probability on this $S$, a contradiction to $j_r\notin S$.
+
+For sufficiency, fix, as a deterministic function of $i$, $m$ disjoint triples of remaining labels. At most $m-1$ of these triples can intersect a hidden set of $m-1$ labels, so select the first disjoint one and store its index. For every branch compatible with that record, all its three ports are untouched maximally entangled pairs in product with the remaining resource; hence this tensor factor is also pristine in the conditional mixture. Apply the exact three-port measurement of Theorem 1 of \cite{RSS} on these ports and the fresh input. For $r$ future rounds use $m$ disjoint blocks of $3r$ labels and reserve the first block avoiding $S$. Its $r$ triples are pristine, and one can be used in each future round without affecting the others. The lower bound for even one future round still applies.
+\end{proof}
+Thus a sampled triple in any dimension requires exactly three record values when $N\ge10$ for one future exclusion, irrespective of $N$. The label $i$ is already retained by the source protocol and is not counted as an auxiliary record value. The theorem does not assert sufficiency at every smaller $N$.
+
+\section{Quantum encodings of the sampled subset}
+\begin{theorem}[Quantum dimension]\label{thm:quantum}
+In the conditional-product record-only model, an exact second exclusion requires memory dimension at least $m$, allowing arbitrary nonorthogonal or mixed subset encodings and an arbitrary joint second POVM on the physical registers and memory. If $N-1\ge3rm$, dimension $m$ is sufficient for $r\ge1$ future exact exclusions. The conclusion also applies to a hybrid classical/quantum record with dimension counted as the sum of dimensions of its classical sectors.
+\end{theorem}
+\begin{proof}
+Fix $i$ and let $\sigma_S$ be the memory density encoding $S$ on $Q$, of dimension $q$. The augmented marginal is
+\[
+ \theta_j^Q=\EE_S(\theta_{j|i,S}\otimes\sigma_S)
+ \succeq c_m d^{-(N-m)}|w\rangle\langle w|
+ \otimes\EE_S[\mathbf 1_{\{j\in S\}}\sigma_S].
+\]
+For any exact joint second POVM, compress $M_j$ onto the common vector:
+\[
+ E_j=(\langle w|\otimes I_Q) M_j (|w\rangle\otimes I_Q).
+\]
+The $E_j$ are positive and sum to $I_Q$. By (2), exactness and positivity of all summands force
+\[
+ \Tr(E_j\sigma_S)=0\qquad (j\in S)
+ \tag{4}
+\]
+for every $S$, since every such subset has positive probability. If $q\le m-1$, select at most $q$ labels whose effects have ranges spanning $Q$: greedily enlarge the span, which is possible because the effects sum to the identity. Extend these labels to a hidden set $S$ of size $m-1$. The sum of effects over $S$ is positive definite, contradicting (4) for the density $\sigma_S$. Hence $q\ge m$. For the upper bound encode the record of Theorem \ref{thm:classical} in $m$ orthogonal states. A hybrid record is the same model on the direct sum of the quantum spaces indexed by the classical values.
+\end{proof}
+The conclusion concerns quantum encodings of the sampled subset. A coherent first-instrument workspace may remain correlated with the retained pairs even conditional on the subset; it need not satisfy the product marginal above.
+
+\section{Entropy of the stored record}
+All entropy in this section is measured in bits. Define
+\[
+ p=\frac{m-1}{N-1},\qquad
+ h_2(x)=-x\log_2x-(1-x)\log_2(1-x).
+\]
+\begin{theorem}[Entropy order]\label{thm:entropy}
+For any exact second exclusion the entropy of the auxiliary classical record conditional on $i$, or the von Neumann entropy of the average encoded quantum state conditional on $i$ in Theorem \ref{thm:quantum}, is at least $h_2(p)$. If $N-1\ge3rm$, a record supporting $r$ future exact exclusions has entropy at most
+\[
+ h_2(u)+u\log_2(m-1),\qquad
+ u=1-\frac{\binom{N-1-3r}{m-1}}{\binom{N-1}{m-1}}
+ \le3rp.
+\]
+Consequently both optimal entropies are of order $(\log N)/N$ for fixed $m,r$ and growing $N$.
+\end{theorem}
+\begin{proof}
+For a classical record, Lemma \ref{lem:necessary} implies every atom has probability at most $1-p$ since its chosen label is absent. If $p\le1/2$, any probability vector with this cap is majorized by $(1-p,p,0,\dots)$ and has entropy at least $h_2(p)$. If $p>1/2$, min-entropy already gives $-\log_2(1-p)\ge h_2(p)$.
+
+For the quantum record, set $T_S=\sum_{j\in S}E_j$. By (4), the support of $\sigma_S$ is in the kernel of $T_S$. Also $0\preceq T_S\preceq I_Q$. Thus $\sigma_S\preceq I_Q-T_S$: on the kernel this follows from $\sigma_S\preceq I_Q$, and on its complement the right side is positive. Taking the uniform average and using $\PP(j\in S)=p$ gives
+\[
+ \overline\sigma=\EE_S\sigma_S\preceq I_Q-p\sum_j E_j=(1-p)I_Q.
+\]
+Apply the same entropy argument to the eigenvalues of $\overline\sigma$. This bounds entropy of the stored average state, not the Holevo mutual information of its ensemble.
+
+For the common classical and orthogonal-encoding upper bound, use the first disjoint block in Theorem \ref{thm:classical}. Conditional on $i$, the probability that the first block is hit is exactly $u$, bounded by a union bound over its $3r$ labels. Split the entropy into whether the first block is safe and, otherwise, the at most $m-1$ alternatives. The claimed upper bound follows, and the matching order holds since $p\asymp1/N$ for fixed $m$.
+\end{proof}
+
+The classical lower bound can be strengthened. Write $(x)_t=x(x-1)\cdots(x-t+1)$, with $(x)_0=1$. For $N\ge m+1$ define
+\[
+ b_t=(m-1)_{t-1}/(N-1)_{t-1}-(m-1)_t/(N-1)_t,
+ \quad 1\le t\le m.
+\]
+This decreasing probability vector is the distribution of the first missing label from an ordered list of $m$ distinct remaining labels. For the $t$ most probable record classes, choose a never-sampled label per class. Any $S$ containing all those at most $t$ labels is incompatible with those classes, and has probability at least $(m-1)_t/(N-1)_t$. Hence the sum of the $t$ largest class probabilities is bounded by $\sum_{s=1}^t b_s$ for $t<m$. Thus $b$ majorizes the record distribution and its entropy is a further lower bound. It is attained for the relaxed classical task of knowing one absent port, but that is not claimed sufficient for actual quantum exclusion.
+
+\section{Insufficient record values: positive error}
+For completeness, equation (3) gives a quantitative obstruction even when approximate exclusion is permitted. Suppose at most $K\le m-1$ classical values occur conditional on $i$, and choose for each record $r$ a label $j_r$ minimizing $\PP(j\in S\mid i,r)$. Averaging (3) gives
+\[
+ f_{2|i}\ge c_m d^{-(N-m+2)}\PP(j_R\in S\mid i)
+ \ge c_m d^{-(N-m+2)}\frac{(m-1)_K}{(N-1)_K}.
+\]
+The last step restricts to hidden sets containing the union of all chosen labels, which has at most $K$ elements. Conversely, if $N-1\ge3K$, choose $K$ disjoint triples, record an untouched one if possible and otherwise use a default value. Failure to find a pristine triple requires that all $K$ triples are hit. By a union bound over one selected label from each triple, this has probability at most $3^K(m-1)_K/(N-1)_K$. The mean Bell overlap is at most this probability (and at most one). These approximate bounds are not claimed sharp; in particular the lower bound carries the dimension factor inherited from the common-vector estimate.
+
+\begin{thebibliography}{9}
+\bibitem{RSS} C. Raj, M. Studzi\'nski and S. Strelchuk, Exact state exclusion and entanglement reuse in port-based teleportation, arXiv:2612.48981v1 (30 December 2026), Theorem 1, Proposition 11, Corollary 11.1, Equation (46), Section VIII. \url{https://arxiv.org/abs/2612.48981v1}.
+\end{thebibliography}
+\end{document}
