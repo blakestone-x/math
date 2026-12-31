@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Undecidable language decisions for two oblivious one-way heads}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the sharp two-head threshold for undecidability of nonemptiness, emptiness, universality, inclusion and equivalence in data-independent multihead finite automata. Nonemptiness is computably enumerable complete and the other four problems are co-computably enumerable complete, already for deterministic one-way machines over a fixed binary alphabet, all following the same head schedule for each length. Finiteness, infiniteness, regularity and context-freeness are also undecidable. The construction answers the decision-problem direction posed by Holzer, Kutrib and Malcher in their 2009 survey. It encodes a computation in exponentially expanding dyadic rows, with active tape cells transported by the map $i\mapsto 2i$, permitting a fixed-speed pair of heads to verify both horizontal and vertical constraints.
+\end{abstract}
+
+\section{Statement and model}
+Holzer, Kutrib and Malcher~\cite{HKM}, Definition 23 and the final open-problem paragraph of Section 4.2, ask for decidability and complexity results for data-independent multihead automata. Their model has a finite control, several heads on one read-only tape with endmarkers, and unit moves or stays. Data independence means the position of each head at each time is determined by input length, head index and time alone. One-way heads cannot move left. Our devices run to a common terminal time for all words of a given length, regardless of errors encountered; thus they are oblivious on rejected as well as accepted inputs. The separate question about the one-way head hierarchy was answered by \v{D}uri\v{s}, Kr\'alovi\v{c} and Pardubsk\'a~\cite{DKP}; we concern only language decisions.
+
+\begin{theorem}
+For deterministic one-way data-independent two-head finite automata over a binary alphabet, nonemptiness is $\Sigma^0_1$-complete, and emptiness, universality, language inclusion and language equivalence are $\Pi^0_1$-complete under computable many-one reductions on promised inputs. Finiteness, infiniteness, regularity and context-freeness are undecidable. These results hold even in a family sharing one fixed head schedule for each word length. The threshold is sharp: with one head all the named problems are decidable, even for two-way automata.
+\end{theorem}
+
+The negative statements extend to each fixed number of heads at least two, and to nondeterministic or two-way devices that contain this subclass. Appending stationary dummy heads preserves obliviousness. Recognizing whether an arbitrary input device is oblivious is a different question and is not assumed decidable or part of the claims.
+
+\section{Local verification on expanding rows}
+Fix a deterministic universal single-tape machine $U$ with a semi-infinite tape, finite tape alphabet $\Gamma$ containing a blank, finite state set $Q$, start state $q_0$ and halting state $h\ne q_0$. Its halting set on binary inputs is $\Sigma^0_1$-complete, and no computation on a legal input attempts to leave the left end. Standard one-sided universal simulation with a left marker suffices. Include an initial dummy step, so halting takes at least one step. A configuration of finite width $W$ is a string in
+\[
+  \mathcal C^W,\qquad \mathcal C=\Gamma\sqcup(Q\times\Gamma),
+\]
+with exactly one marked cell (the head), with the rest of the tape blank. The fixed initial tape template for input $x$ followed by blanks can be checked by a finite automaton effectively constructed from $x$. We require width sufficient for that template.
+
+For a nonhalting configuration with one head, the next symbol at a cell is a local function of the current symbols at the cell and its two neighbors. At the marked center, write the new symbol, retaining the new state only if the head stays. At an unmarked center, acquire the new state exactly if a marked neighbor moves into it, otherwise keep the symbol. Use a sentinel outside the represented tape and reject a move out of either boundary. The actual left-end convention is included in the finite transition rule. Since the head is unique, the local predictions together give exactly the deterministic step, with no wraparound or spurious head. Every genuine halting computation fits some finite width $W$ without leaving its right boundary; conversely every valid such finite computation agrees with the infinite tape computation.
+
+We first work over a fixed finite alphabet $\Delta$ depending only on $U$. A letter consists of two boundary bits $L,R$, a phase $\mathsf P,\mathsf B,\mathsf C,\mathsf T,\mathsf D$, and either a filler tag or an active payload $(c,p)$, where $c\in\mathcal C$ is the current symbol and $p\in\mathcal C\cup\{\mathrm{dummy}\}$ is a prediction. The phase sequence represents pre-computation, bottom, middle, top and post-computation rows, respectively.
+
+\paragraph{Exact row boundaries.}
+For each word position $i\ge1$ define the intended level intervals
+\[
+ I_j=\{2^j,\ldots,2^{j+1}-1\}\quad(j\ge0).
+\]
+Require root bits $L(1)=R(1)=1$, and for each child actually present require
+\begin{align*}
+ L(2i)&=L(i),& R(2i)&=0,\\
+ L(2i+1)&=0,& R(2i+1)&=R(i).
+\end{align*}
+Induction on position shows $L=1$ precisely at powers of two and $R=1$ precisely one before powers of two. Require a nonempty word and $R(n)=1$ at its last letter. Its length is therefore exactly $n=2^k-1$ for some $k\ge1$, so every row is complete. No check is imposed on the bits of nonexistent children.
+
+\paragraph{Horizontal scan.}
+A sequential finite-state scan of all letters checks each row has a constant phase, and that the sequence of complete row phases belongs to
+\[
+  \mathsf P^*\mathsf B\mathsf C^*\mathsf T\mathsf D^*.
+\]
+The scan starts a row on its $L$ bit and closes it on its $R$ bit, requiring all opens and closes to match, including the singleton root. Rows $\mathsf P,\mathsf D$ contain only filler. In each computation row $\mathsf B,\mathsf C,\mathsf T$, read its active subsequence in increasing position order, ignoring filler. Require nonempty active subsequence and exactly one marked cell, whose state is nonhalting in $\mathsf B,\mathsf C$ and halting in $\mathsf T$. In $\mathsf B$ require precisely the initial tape template for $x$ and sufficient trailing space. In $\mathsf B,\mathsf C$, predictions $p$ must equal the next-symbol local rule just described on the active subsequence, using the sentinel at each end of that subsequence. In $\mathsf T$ all predictions are dummy.
+
+All these checks require finite control. The phase expression is regular. The initial tape template is a fixed finite string followed by blanks. The unique-head check uses a finite flag and head-state test. For predictions, store the previous two active current symbols and the pending middle prediction, check on the next active symbol and shift, flush with sentinel at row close, and initialize with sentinel at row opening. A singleton active subsequence uses both sentinels. Filler does not advance this three-symbol window. Finally the scan verifies it is between complete rows and in a successful phase state at the right endmarker.
+
+\paragraph{Vertical checks.}
+For $i$ and its children in consecutive computation rows, require the following:
+\[
+\begin{array}{ll}
+\text{even child }2i:&\text{active exactly when }i\text{ is active, and if active,}\\
+ &c(2i)=p(i);\\
+\text{odd child }2i+1:&\text{filler.}
+\end{array}
+\]
+The prediction comparison occurs only for a $\mathsf B$ or $\mathsf C$ parent, because no computation row follows $\mathsf T$. Other parent/child phase pairs need no payload compatibility beyond the per-row constraints. Checks of nonexistent children are skipped. In particular, the pre-computation to bottom transition can choose an arbitrary nonempty active subsequence.
+
+\section{A fixed head schedule}
+The horizontal scanner runs on the first head. It must also compare each letter with its two children, which is possible with just one further head. At macroiteration $i$ the first head is on $i$, and the second is on $\min(2i,n+1)$, with $n+1$ the right endmarker. Initially advance the second head by one, saturating at the right endmarker, from the model's common initial position 1; the first stays.
+
+In each iteration with first head on a letter: read and cache the parent, update the horizontal scan, check the even child if present from the second head, advance the second by one (saturating), check the odd child if present, then advance both heads by one (saturating). All comparisons and stationary steps can be assigned a fixed number of microsteps, the same on valid and invalid inputs. The inductive macroposition relation then holds at the next iteration. The two-bit boundary tests and all payload checks are finite-control comparisons. In particular, the machine has no tape-position arithmetic register; the schedule itself performs the required multiplication by two.
+
+Failures only set a rejection flag, without changing motion, macro-phase or terminal time. When the first head reaches the right endmarker after iteration $n$, finalize the horizontal scan in fixed terminal microsteps and enter an accepting state exactly if every check passed. Both terminal verdict states have undefined transitions, as in Definition 1. No earlier state is accepting. Empty input is rejected on a common length-zero schedule. Movement decisions depend on macro-phase and the heads seeing the endmarker only. This is a deterministic one-way two-head machine and satisfies Definition 23 of~\cite{HKM} literally.
+
+\section{Correctness of the reduction}
+Let $A_x$ be the machine built from input $x$ of $U$. If it accepts, its row-phase expression contains one bottom row, zero or more middle rows, and one top row, all consecutive. Each active cell in a computation row has precisely its even child active and no active odd child. Every next-row cell has exactly one parent in the preceding row. Thus the active subsequences in consecutive computation rows have the same width $W$ and order, with a bijection $i\mapsto2i$ between their active positions. The horizontal scanner gives one legal initial configuration and exactly one marked cell per row. The local predictions and vertical constraints give one valid Turing-machine transition between each successive pair. The top row is halting. Therefore $U$ halts on $x$.
+
+Conversely, suppose $U$ halts on $x$ after $s\ge1$ steps. Choose $W$ large enough for the entire computation and its initial tape template, and $j_0$ with $2^{j_0}\ge W$. Use complete pre-computation rows for $j<j_0$, all filler. In row $I_{j_0}$ choose any $W$ active positions and encode the initial configuration and next-symbol predictions in their increasing order. For each of $s$ successive rows double every active position, label all remaining positions filler, and encode the genuine successor configuration there. Use phase $\mathsf C$ for intermediate rows and $\mathsf T$ for the final row with dummy predictions. Set the correct boundary bits. This gives an accepted word of length $2^{j_0+s+1}-1$. Any number of subsequent complete filler $\mathsf D$ rows can be appended, so the language is infinite. In particular,
+\[
+ U(x)\text{ halts}\iff L(A_x)\ne\varnothing,
+\]
+and all accepted lengths belong to $\{2^k-1:k\ge1\}$.
+
+\section{Binary input and uniformity}
+Choose once an injective encoding of $\Delta$ by binary blocks of fixed length $b$. This is possible with a common $b$ for all $x$, since the configuration alphabet and local rule belong to the fixed machine $U$. Both heads start on the first bit of the first block. Initialize the second to the start of block 2 by exactly $b$ single-bit advances, saturating at the endmarker, with the first held still. At macroiteration $i$ first reads and caches the $b$ bits of block $i$ by $b$ single-bit advances with the second held. Then second reads its blocks $2i,2i+1$ by $2b$ single-bit advances with the first held. Decode and compare cached blocks in fixed stationary microsteps. A completely absent child block is skipped, an incomplete or invalid block sets rejection. The first scan eventually checks every input bit. Endmarker saturation makes the macroiteration count depend only on total length; no failure changes motion or stopping time. The first head's endmarker triggers finalization after the current macroiteration. The start and end conventions also handle lengths not divisible by $b$ (which are rejected) and the empty input. The resulting machine recognizes exactly the fixed-length encoding of $L(A_x)$, because full blocks reproduce every prior check. Hence it is empty or infinite according as $U(x)$ does not halt or halts, and its accepted lengths belong to $\{b(2^k-1):k\ge1\}$. In particular the binary head schedule is identical for every $x$.
+
+\section{Decision consequences}
+On a finite word, membership of any finite-head automaton is decidable by reachability of an accepting halting configuration in its finite configuration graph. Enumerating words therefore proves nonemptiness computably enumerable; emptiness, universality, inclusion and equivalence are co-computably enumerable by enumeration of finite counterexamples. The reduction above proves nonemptiness $\Sigma^0_1$-complete and emptiness $\Pi^0_1$-complete. Comparing with an empty device proves inclusion and equivalence hardness (the empty comparator runs the same schedule and always rejects). Flipping the final verdict of our deterministic construction preserves the schedule and gives the complementary language, so universality is $\Pi^0_1$-hard. These are reductions to promised machines and do not require deciding the promise.
+
+The same halting reduction proves finiteness and infiniteness undecidable. In the nonhalting case the language is empty, hence regular and context-free. In the halting case it has infinitely many lengths in $\{b(2^k-1):k\ge1\}$. The homomorphism sending both bits to a single letter gives a unary language with that length set. An infinite ultimately periodic subset of the nonnegative integers contains an infinite arithmetic progression of fixed positive step; no such progression is contained in this dyadic set, whose successive gaps tend to infinity. Every unary context-free language has an ultimately periodic length set by Parikh's theorem~\cite{Parikh}. Since context-free languages are closed under homomorphism, the encoded language is not context-free (and hence not regular). This proves both undecidabilities. No stronger arithmetic-hierarchy upper or lower assertion for these four properties is needed here.
+
+For one head, the one-way case is regular and effectively so even with stationary moves; classical effective two-way to one-way conversion~\cite{RS,Shepherdson} also gives regularity in the two-way case. All the named decisions are then effective finite automata decisions. Appending unused heads extends the negative results to every fixed $k\ge2$. This settles the sharp head threshold for the decision problems, without conflating it with the already established hierarchy of language families or the separate problem of deciding whether a machine is oblivious.
+
+\begin{thebibliography}{9}
+\bibitem{HKM} M. Holzer, M. Kutrib and A. Malcher, Multi-Head Finite Automata: Characterizations, Concepts and Open Problems, \emph{EPTCS} 1 (2009), 93--107. \href{https://doi.org/10.4204/EPTCS.1.9}{DOI:10.4204/EPTCS.1.9}; \href{https://arxiv.org/abs/0906.3051}{arXiv:0906.3051}.
+\bibitem{DKP} P. \v{D}uri\v{s}, R. Kr\'alovi\v{c} and D. Pardubsk\'a, Tight hierarchy of data-independent multi-head automata, \emph{J. Comput. Syst. Sci.} 114 (2020), 126--136. \href{https://doi.org/10.1016/j.jcss.2020.06.005}{DOI:10.1016/j.jcss.2020.06.005}.
+\bibitem{Parikh} R. J. Parikh, On context-free languages, \emph{J. ACM} 13 (1966), 570--581.
+\bibitem{RS} M. O. Rabin and D. Scott, Finite automata and their decision problems, \emph{IBM J. Res. Dev.} 3 (1959), 114--125.
+\bibitem{Shepherdson} J. C. Shepherdson, The reduction of two-way automata to one-way automata, \emph{IBM J. Res. Dev.} 3 (1959), 198--200.
+\end{thebibliography}
+\end{document}

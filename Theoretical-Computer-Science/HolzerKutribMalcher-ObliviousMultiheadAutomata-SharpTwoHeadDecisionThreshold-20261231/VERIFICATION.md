@@ -1,0 +1,7 @@
+# Technical and source record
+
+- Primary problem: M. Holzer, M. Kutrib, A. Malcher, *Multi-Head Finite Automata: Characterizations, Concepts and Open Problems*, EPTCS 1 (2009), 93–107, DOI 10.4204/EPTCS.1.9, arXiv:0906.3051v1, Definition 1 and Definition 23, §4.2 p.102 final item (2). The exact source asks about decision questions such as equivalence and nonemptiness.
+- Ďuriš, Královič, Pardubská, JCSS 114 (2020), 126–136, DOI 10.1016/j.jcss.2020.06.005 solves the separate one-way head-power hierarchy, not the decision problem here.
+- Kutrib, Malcher, Pighizzini, Information and Computation (2014), DOI 10.1016/j.ic.2014.04.001 concerns checking obliviousness of single-head two-way devices; no such recognition problem is asserted here. A later predefined-order model, TCS (2023), DOI 10.1016/j.tcs.2023.114155, allows data-dependent dwell times, unlike the exact fixed schedule used here.
+- Independent mathematical reconstruction of the frozen proof (17,669 bytes SHA-256 cbfab91eebee8690155115c25b38bf963b928ae6c0fa8b7d9529d28a8ef3f0c6) checked the row flags, horizontal next-cell predictions, vertical active bijection, binary simulation, terminal motion invariance, and complement reductions.
+- Own repository and raw WRS/AIRR source-ID/author/title checks returned no exact overlap; targeted recent and historical source checks found the distinct antecedents above. The hierarchy of expressive power and recognition of the obliviousness promise are not claims of this note.
