@@ -5,3 +5,4 @@ No all-middle-cost formula, finite-order extremizer classification, simultaneous
 
 See paper.tex; two source companion preprints were listed in preparation and remain unavailable for direct comparison. No external peer-review acceptance claim.
 
+[Exact first split transition, diffuse extremizer stability and spherical-simplex reduction](Exact-First-Transition-Diffuse-Extremizers-Spherical-Simplex/README.md). The original exact formula holds through c*=(3+√97)/12 and strictly fails beyond. The next branch is not classified.
