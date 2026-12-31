@@ -1,0 +1,14 @@
+import ProjectiveTiling
+#print axioms ProjectiveTiling.point_eq_iff
+#print axioms ProjectiveTiling.point_card
+#print axioms ProjectiveTiling.shifted_relation
+#print axioms ProjectiveTiling.high_rank_projective_partition
+#print axioms ProjectiveTiling.partition_necessary
+#print axioms ProjectiveTiling.high_rank_projective_iff
+#print axioms ProjectiveTiling.exponential_threshold
+#print axioms ProjectiveTiling.dimension28_threshold
+#print axioms ProjectiveTiling.dimension28_projective_iff
+#print axioms ProjectiveTiling.scalarSubgroup
+#print axioms ProjectiveTiling.ProjectivePoint
+#print axioms ProjectiveTiling.point
+#print axioms ProjectiveTiling.hasProjectiveCircuitPartition

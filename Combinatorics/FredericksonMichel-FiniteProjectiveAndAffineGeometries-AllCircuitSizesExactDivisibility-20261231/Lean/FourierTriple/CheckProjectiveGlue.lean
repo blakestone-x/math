@@ -1,0 +1,6 @@
+import ProjectiveGlue
+#print axioms ProjectiveGlue.characterKernel_card
+#print axioms ProjectiveGlue.exists_codim_two_map
+#print axioms ProjectiveGlue.high_rank_rainbow_circuit
+#print axioms ProjectiveGlue.quotient_character
+#print axioms ProjectiveGlue.characterKernel
