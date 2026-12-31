@@ -1,0 +1,7 @@
+# Parent result and source credits
+
+This is the moment and normalized-law companion to the exact joint mean/variance inverse theorem (parent manuscript SHA-256 fa361eacfe7bb258850ee9d8b881fca6c2ed4d073c614144d5aab885b9657459). Immutable parent: https://github.com/blakestone-x/math/blob/611a236b4bb7a4604ff7464d1d9aa9da423939dd/Probability/KeidarReuveniSokolov-InverseFirstPassage-JointMeanVarianceExactCompatibility-20261231/paper.md . The parent identifies unknown generator coefficients from exact smooth first two moment profiles.
+
+The paper credits Keidar–Reuveni–Sokolov, arXiv:2611.03831v1 for the original constant-diffusivity inverse mean problem, Fitzsimmons–Pitman (1999), Loukianov–Loukianova–Song DOI10.1214/10-AIHP380, and Löcherbach–Loukianova–Loukianov DOI10.1214/10-AIHP359 Theorem 4.1 for classical Green and generalized Kac formulas, and Stone (1963)/Criens DOI10.1007/s10959-023-01247-8 for classical speed-measure convergence. Related generalized-diffusion conditional Bessel excursion limits (DOI10.1215/kjm/1250283695) use divergent speed at infinity and condition on survival, distinct from this unconditioned mean-coordinate law.
+
+Scope: moment phase and critical integral expressed in observed variance/mean profiles, and inverse-gamma universal normalized law in positive finite quadratic ratio, without assuming a limit of the reconstructed diffusivity divided by mean position. Classical square-root hitting law and scale-speed limiting method are not claimed as new.
