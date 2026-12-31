@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{Chernoff exponents for inhomogeneous products\\and a dominant-coordinate reduction for arbitrary arrays}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Chernoff coefficient is exponentially sharp for i.i.d.\ hypothesis tests, but can lose a factor two in its exponent for arbitrary inhomogeneous products. We establish a dimension-free converse controlled only by the coordinate Bhattacharyya informations. If their sum diverges and no single coordinate contributes a nonvanishing fraction, the Chernoff exponent is asymptotically exact, with no log-likelihood moment, common-support or nonlattice assumptions. For arbitrary arrays, keep a finite number of dominant coordinates explicitly and apply a scalar conditional Chernoff envelope to the rest. This hybrid provides a uniformly sharp leading logarithmic approximation: any diverging number of retained coordinates is sufficient, however slowly it grows. A quantized one-dimensional convolution implements the heavy-coordinate average for finite alphabets. The method thus addresses the high-separation inhomogeneous asymptotic question while retaining the data that cannot be summarized by a single Chernoff scalar.
+\end{abstract}
+
+\section{Introduction}
+Let $P=\bigotimes_iP_i$ and $Q=\bigotimes_iQ_i$ be finite products of probability measures. Their overlap
+\[
+ O(P,Q)=1-\TV(P,Q)
+\]
+equals twice the optimal equal-prior Bayesian error. Classical Chernoff theory \cite{Chernoff,PW} establishes its leading exponent in the i.i.d.\ setting. Strong lower estimates for independent nonidentical observations under likelihood moment assumptions are available, for example in Zhou and Li \cite{ZL}; earlier tilted-variance converses go back to Shannon, Gallager and Berlekamp \cite{SGB}. Kontorovich \cite[Section 1]{K} raises the question of an analytically tractable analogue of the homogeneous Chernoff asymptotic for inhomogeneous products. The subsequent arbitrary-product TV proxy of Avital, Kontorovich, Vershynin and Zou \cite{AKVZ} gives constant-factor bounds for TV, including precise tools in the weak-detection regime. The high-separation problem is different: even a very accurate additive or factor estimate of TV may tell little about the exponentially small overlap.
+
+We prove a general information-only sufficient condition for the Chernoff exponent, and then a hybrid approximation valid without that condition. In the latter, only the coordinates with the largest Bhattacharyya information are retained in an expectation. Everything else enters through a one-parameter optimization. We do not claim a new classical Chernoff bound or a first result for independent nonidentical samples, and we do not claim a new approximation algorithm for TV itself.
+
+\section{Definitions and results}
+For each pair take densities $p_i,q_i$ with respect to $P_i+Q_i$. Write
+\[
+ b_i=-\log\int\sqrt{p_iq_i},\qquad B=\sum_i b_i,\qquad
+ R=\sum_i(b_i+b_i^2).
+\]
+If any $b_i=\infty$, the products are mutually singular and $O=0$; if $B=0$, the products are identical. Thus suppose $0<B<\infty$. For $0<t<1$, let
+\[
+ c_i(t)=-\log\int p_i^{1-t}q_i^t,\quad
+ C(t)=\sum_i c_i(t),\quad C=\max_{0\le t\le1} C(t).
+\]
+Endpoint values are understood as the one-sided limits, namely $c_i(0)=-\log P_i(E_i)$ and $c_i(1)=-\log Q_i(E_i)$ for $E_i=\{p_iq_i>0\}$. These are finite under $b_i<\infty$ and coincide with the usual endpoint convention on mutually absolutely continuous pairs.
+
+\begin{theorem}[Information-only Chernoff accuracy]\label{thm:main}
+There is an absolute constant $K_0$ such that for every $0<\eta\le1/2$,
+\[
+ 0\le -\log O-C
+ \le \frac{\eta}{1-\eta}C+K_0\eta^{-1}\sqrt R.
+\]
+If a maximizer of $C(t)$ belongs to $[\eta,1-\eta]$, the first term on the right may be omitted. In particular, for any triangular array with $B\to\infty$ and $b_{\max}=\max_i b_i=o(B)$,
+\[
+ -\log O
+ =C\left[1+O\left(\left(\frac{1+b_{\max}}B\right)^{1/4}\right)\right]
+ =C(1+o(1)).
+\]
+With the maximizer bounded away from $0$ and $1$, the relative error is $O(\sqrt{(1+b_{\max})/B})$.
+\end{theorem}
+
+For the general approximation split the coordinates into a retained set $H$ and its complement $L$. Put $B_H=\sum_{i\in H}b_i$, $C_L(t)=\sum_{i\in L} c_i(t)$ and $R_L=\sum_{i\in L}(b_i+b_i^2)$. On each retained coordinate take the probability measure of density $e^{b_i}\sqrt{p_iq_i}$, and let $\ell_H$ be the sum of their independent log-likelihood ratios $\log(p_i/q_i)$. Define the conditional Chernoff envelope
+\begin{equation}\label{eq:envelope}
+ F_L(l)=\max_{0\le t\le1}\{C_L(t)+(t-1/2)l\},\qquad
+ \widetilde O_H=e^{-B_H}\E_H e^{-F_L(\ell_H)}.
+\end{equation}
+
+\begin{theorem}[Arbitrary-array hybrid]\label{thm:hybrid}
+For every choice of $H$ and $0<\eta\le1/2$,
+\[
+ \begin{split}
+ 0\le\log(\widetilde O_H/O)
+ &\le \frac{\eta}{1-\eta}(8B+2)+K_0\eta^{-1}\sqrt{R_L}\\
+ &\hspace{1cm}+\log(1+2e^{-B-1}).
+ \end{split}
+\]
+In particular, if $H$ consists of the $k$ largest $b_i$ (or all coordinates when fewer than $k$ exist), for $B\ge1$,
+\[
+ \frac{\log(\widetilde O_H/O)}B
+ \le K_1\left(\frac1B+\frac1{k+1}\right)^{1/4}
+\]
+with an absolute constant. For every array with $B\to\infty$, retaining any number $k\to\infty$ gives $-\log O=-\log\widetilde O_H+o(B)$. For any prescribed relative exponent accuracy $\delta>0$, retaining $O(\delta^{-4})$ coordinates suffices once $B$ is sufficiently large.
+\end{theorem}
+
+Theorem~\ref{thm:hybrid} retains genuine distributional information from the dominant coordinates. It is impossible to replace this information universally by the single scalar $C$; we show that the leading ratio $(-\log O)/C$ can attain any value in $[1,2]$. The hybrid addresses arbitrary high-separation arrays at leading logarithmic accuracy; it does not assert an asymptotic prefactor or a criterion necessary for every individual array.
+
+\section{The tilt and a uniform variance estimate}
+The function $c_i$ is concave and nonnegative on $[0,1]$ by H\"older, with the endpoint continuity following from dominated convergence on mutual support. Since the value at $1/2$ is at least half the value at any point (by concavity and nonnegative endpoints), we have $c_i(t)\le2b_i$, hence
+\begin{equation}\label{eq:CB}
+ B\le C\le2B.
+\end{equation}
+For the interior tilt $T_{i,t}$ of density $e^{c_i(t)}p_i^{1-t}q_i^t$ on $E_i$, write $L_i=\log(p_i/q_i)$ and $L_{\rm all}=\sum_iL_i$. These variables are independent under the product tilt $T_t$. All tilted moments are finite for fixed interior $t$; indeed $|\log(p_i/q_i)|^j p_i^{1-t}q_i^t$ is bounded by a constant depending on $j,t$ times $p_i+q_i$, uniformly on compact interior intervals. Differentiation in the integral gives
+\[
+ C'(t)=\E_t L_{\rm all},\qquad C''(t)=-\sum_i\operatorname{Var}_t L_i .
+\]
+Define the nonnegative, 1-Lipschitz function
+\[
+ f_t(l)=(1-t)l_++t(-l)_+.
+\]
+The elementary overlap identity is
+\begin{equation}\label{eq:tilt}
+ O=e^{-C(t)}\E_t e^{-f_t(L_{\rm all})}.
+\end{equation}
+Indeed the smaller product density is the tilted density times $e^{-C(t)}$ and the specified minimum of the two likelihood factors. In particular $O\le e^{-C}$, and Jensen gives
+\begin{equation}\label{eq:Jensen}
+ -\log O\le C(t)+f_t(C'(t))+
+                  \sqrt{\sum_i\operatorname{Var}_t L_i}.
+\end{equation}
+
+\begin{lemma}[Uniform variance from affinities]\label{lem:variance}
+For $t\in[\eta,1-\eta]$,
+\[
+ \E_t L_i^2\le K_0^2\eta^{-2}(b_i+b_i^2).
+\]
+\end{lemma}
+\begin{proof}
+First suppose $b_i\le1$. Abbreviating $x=\log(p_i/q_i)$ on mutual support, we have pointwise
+\[
+ x^2 p_i^{1-t}q_i^t
+ \le K\eta^{-2}(\sqrt{p_i}-\sqrt{q_i})^2.
+\]
+To see this, the ratio of the left side to the squared difference is
+$x^2 e^{(1-t)x}/(e^{x/2}-1)^2$. It is bounded for $|x|\le1$ by Taylor expansion, and for $|x|\ge1$ it is at most $K x^2e^{-\eta|x|}\le K'\eta^{-2}$. The integrand is zero outside mutual support. Integrating, multiplying by $e^{c_i(t)}\le e^{2b_i}\le e^2$, and using $1-e^{-b_i}\le b_i$ yields the claim in this case.
+
+For $b_i\ge1$, the tilt tails follow directly from its density:
+\[
+ \Pr_t(L_i>u)\le e^{2b_i-\eta u},\qquad
+ \Pr_t(L_i<-u)\le e^{2b_i-\eta u},\qquad u\ge0.
+\]
+Use $p_i e^{-tL_i}$ for the positive tail and $q_i e^{(1-t)L_i}$ for the negative tail. Integrating $\min(1,2e^{2b_i-\eta u})$ against $2u\,du$ gives the squared-moment bound $K\eta^{-2}(1+b_i^2)$ and completes the proof.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:main}.}
+Clamp any maximizer $t_*$ of $C(t)$ to the interval $[\eta,1-\eta]$, obtaining $t$. If it is unchanged, $C'(t)=0$. If $t_*<\eta$, concavity implies $C'(\eta)\le0$ and
+\[
+ C'(\eta)\ge \frac{C(1)-C(\eta)}{1-\eta}\ge-\frac C{1-\eta}.
+\]
+Thus $f_\eta(C'(\eta))\le\eta C/(1-\eta)$. The case $t_*>1-\eta$ follows by symmetry from the tangent inequality at zero. The same argument covers endpoint maximizers without tilting at an endpoint. Substituting Lemma~\ref{lem:variance} in \eqref{eq:Jensen} proves the claimed bound, including the improved interior case.
+
+Since $R\le B(1+b_{\max})$, divide the bound by $C\ge B$ and take $\eta=((1+b_{\max})/B)^{1/4}$ whenever this is sufficiently small. This proves both asymptotic assertions. \hfill$\square$
+
+\section{Why the ordinary exponent is insufficient}
+For arbitrary probability laws the Hellinger--TV inequality gives
+\[
+ O\ge 1-\sqrt{1-e^{-2B}}\ge \tfrac12 e^{-2B}.
+\]
+Together with Chernoff and \eqref{eq:CB}, this implies that all leading ratios $(-\log O)/C$ belong to $[1,2]$ if $C\to\infty$. All values in this interval occur even for everywhere positive binary distributions.
+
+Indeed, let $1\le\gamma\le2$, take $a\to\infty$, set $x_1=\gamma a$, $x_2=(2-\gamma)a$, and let
+\[
+ P_i(+)=\frac1{1+e^{-x_i}},\qquad Q_i(+)=\frac1{1+e^{x_i}} .
+\]
+By symmetry of each Chernoff function around $1/2$,
+$C=B=\sum_{i=1}^2\log\cosh(x_i/2)=a+O(1)$. Under the half-tilt the two log ratios are independent symmetric $\pm x_i$. The overlap identity is exactly
+\[
+ O=\frac{e^{-B}}2\bigl(e^{-(x_1+x_2)/2}+e^{-|x_1-x_2|/2}\bigr),
+\]
+which gives $(-\log O)/C\to\gamma$. One may append arbitrarily many indistinguishable coordinates. In particular a no-dominance hypothesis cannot be removed from a uniform guarantee for the scalar exponent. It is not necessary for any particular array: in this construction $\gamma=1$ has two equally dominant coordinates but exact leading Chernoff exponent.
+
+\section{Conditional Chernoff and the hybrid bound}
+Using the heavy half-tilt in \eqref{eq:envelope}, factor the product overlap on the mutual support of the retained coordinates:
+\[
+ O=e^{-B_H}\E_H O_L(\ell_H),\qquad
+ O_L(l)=\int\min(e^{l/2}p_L,e^{-l/2}q_L),
+\]
+where $p_L,q_L$ are the product densities on the light coordinates. For any interior $t$, the weighted Chernoff bound gives
+\[
+ O_L(l)\le e^{-C_L(t)-(t-1/2)l}.
+\]
+Maximizing including the one-sided endpoints gives $O_L(l)\le e^{-F_L(l)}$ and so $O\le\widetilde O_H$. More precisely the exact tilted identity, with $L_{\rm light}$ denoting the sum of the light log ratios, is
+\[
+ O_L(l)=e^{-C_L(t)-(t-1/2)l}\,
+        \E_{L,t}e^{-f_t(L_{\rm light}+l)}.
+\]
+For each fixed $l$, the function $F_l(t)=C_L(t)+(t-1/2)l$ is concave and continuous, with $F_l'(t)=\E_{L,t}(L_{\rm light}+l)$. Clamp a maximizer of $F_l$ as in the previous proof. If clamped below, the relevant tangent inequality controls $-F_l'$ by
+$(C_L^{\max}+|l|)/(1-\eta)$, because all $C_L$ endpoint values are nonnegative; the reflected bound holds when clamped above. Applying the Lipschitz estimate for $f_t$ and Lemma~\ref{lem:variance} yields, uniformly for every $l\in\R$,
+\begin{equation}\label{eq:weighted}
+ \begin{split}
+ 0&\le-\log O_L(l)-F_L(l)\\
+ &\le \frac{\eta}{1-\eta}(C_L^{\max}+|l|)
+       +K_0\eta^{-1}\sqrt{R_L}.
+ \end{split}
+\end{equation}
+This includes arbitrary relative weights $e^{l/2},e^{-l/2}$, not just equal priors.
+
+On $|l|\le6B+2$, use $C_L^{\max}\le2B$ in \eqref{eq:weighted} to bound the pointwise gap by
+$D=\eta(8B+2)/(1-\eta)+K_0\eta^{-1}\sqrt{R_L}$. Averaging the good part shows that its contribution to $\widetilde O_H$ is at most $e^D O$. On the complementary part, the definition of $F_L$ and the nonnegative endpoint values imply $F_L(l)\ge |l|/2$, so its contribution is at most $e^{-B_H-3B-1}$. Because $O\ge e^{-2B}/2$, the latter contributes at most $2e^{-B-1} O$. This gives the first assertion in Theorem~\ref{thm:hybrid}.
+
+If the $k$ largest coefficients are retained, each remaining coefficient is at most $B/(k+1)$. Consequently $R_L\le B+B^2/(k+1)$. Write $\xi=1/B+1/(k+1)$; when this is small take $\eta=\xi^{1/4}$, yielding the asserted bound with larger absolute constant. When $\xi$ is not small, the elementary estimate $\widetilde O_H\le1$ and $O\ge e^{-2B}/2$ give the same order trivially for $B\ge1$. If all coordinates are retained, $F_L(l)=|l|/2$ and the expression is exactly the half-tilt overlap, with zero error. This proves the second theorem.
+
+\section{Quantizing the retained coordinates}
+For finite-alphabet marginal tables, the expectation in \eqref{eq:envelope} need not explicitly enumerate all tuples of retained symbols. We give a real-arithmetic finite-grid implementation, with controlled logarithmic error. It is used in the high-separation domain; it is not a new relative approximation algorithm for ordinary TV (for those see \cite{FGJW,FLL,ABG}).
+
+Take $0<\delta<1$, retain the $k$ largest coefficients with $k=O(\delta^{-4})$ and $B$ at least a sufficiently large constant times $\delta^{-4}$, choosing constants so the hybrid error is $O(\delta B)$. For each retained coordinate the half-tilt tail satisfies $\Pr(|L_i|>u)\le2e^{b_i-u/2}$. Use the cutoff
+\[
+ A_i=2b_i+8B+2\log(2k).
+\]
+The union of discarded tails has half-tilt probability at most $e^{-4B}$. Retain subprobability masses, without renormalization. Since $F_L\ge0$, the removed expectation costs at most $e^{-4B-B_H}$ in $\widetilde O_H$. By $O\ge e^{-2B}/2$, this has relative size at most $2e^{-2B}$.
+
+Now round the retained log ratios to multiples of mesh $\Delta=\delta B/k$. The sum's rounding error is at most $\delta B/2$. The envelope \eqref{eq:envelope} is $1/2$-Lipschitz in $l$, being a supremum of affine functions with slopes of absolute value at most $1/2$. The rounded expectation differs multiplicatively by at most $e^{\delta B/4}$ in either direction. The distribution of the rounded sum is computed by discrete convolution; the number of grid bins is bounded by
+\[
+ 1+2\sum_{i\in H}\lceil A_i/\Delta\rceil
+ = O\bigl((k/\delta)(1+k(1+\log(2k)/B))\bigr)
+ =O(k^2/\delta).
+\]
+The last inequality holds in the indicated high-separation regime. Ordinary finite convolution thus uses a number of arithmetic operations polynomial in $k,\delta^{-1}$, after evaluating the half-tilt masses and rounded log ratios of the retained marginal tables.
+
+At each retained grid point $l$, compute $F_L(l)$ to absolute precision $\delta B/4$. For finite tables, $C_L$ is the sum of logs of finite Chernoff sums on mutual support. The objective is continuous and concave on $[0,1]$, with Lipschitz constant at most
+$\sum_{i\in L}\max_{x\in E_i}|\log(p_i(x)/q_i(x))|+|l|$.
+A scalar concave search therefore obtains the stated precision in a logarithmic number of narrowing steps in the ratio of that bound to the required precision, including endpoint evaluation. Each evaluation uses one pass through the light tables. Perturbing $F_L(l)$ within the tolerance changes the output weighted sum by at most another factor $e^{\delta B/4}$. Combining rounding, truncation, and the hybrid bound yields error $O(\delta B)$ in $-\log O$, hence $O(\delta)$ relative exponent error. A desired absolute constant in the relative accuracy is obtained by shrinking the internal tolerance by a universal factor.
+
+This procedure counts real arithmetic with log and exponential evaluations and scalar optimization to the specified tolerance. It does not assert bit complexity or a uniform algorithm for all small-separation inputs. If every coordinate is retained there is no hybrid approximation error, and the same one-dimensional quantization applies. If an input pair is mutually singular, the overlap is exactly zero and no tilt algorithm is needed; zero mass outside mutual support is excluded from the tilted lists.
+
+\section*{Scope}
+The two theorems concern the leading logarithm of the overlap, not the small-distance constant-factor TV estimate already established in \cite{AKVZ}. The no-dominance theorem has no extra moment conditions, and the hybrid applies to arbitrary arrays at high separation by retaining the largest-information coordinates. Neither claims a general sharp subexponential prefactor. In particular we explicitly credit the stronger prefactor results under additional regularity in \cite{ZL}.
+
+\begin{thebibliography}{9}
+\bibitem{Chernoff} H. Chernoff, \emph{A measure of asymptotic efficiency for tests of a hypothesis based on the sum of observations}, Ann. Math. Statist. 23 (1952), 493--507.
+\bibitem{SGB} C. E. Shannon, R. G. Gallager and E. R. Berlekamp, \emph{Lower bounds to error probability for coding on discrete memoryless channels. I}, Inf. Control 10 (1967), 65--103, Theorem 5.
+\bibitem{ZL} Z. Zhou and P. Li, \emph{Rate optimal Chernoff bound and application to community detection in the stochastic block models}, Electron. J. Stat. 14 (2020), 1302--1347, DOI 10.1214/20-EJS1686; arXiv:1812.11269.
+\bibitem{PW} Y. Polyanskiy and Y. Wu, \emph{Information Theory: From Coding to Learning}, Cambridge University Press; Corollary 16.2 and Remark 16.2 (2024 prepublication edition).
+\bibitem{K} A. Kontorovich, \emph{A homogenization principle for total variation}, arXiv:2604.03882v1 (2026), Section 1.
+\bibitem{AKVZ} A. Avital, A. Kontorovich, R. Vershynin and G. Zou, \emph{Total variation distance between product distributions: an analytic proxy}, arXiv:2609.21049v1 (2026).
+\bibitem{FGJW} W. Feng, H. Guo, M. Jerrum and J. Wang, \emph{A simple polynomial-time approximation algorithm for the total variation distance between two product distributions}, TheoretiCS 2 (2023).
+\bibitem{FLL} W. Feng, L. Liu and T. Liu, \emph{On deterministically approximating total variation distance}, SODA (2024), 1766--1791.
+\bibitem{ABG} K. Anand, A. Benford and H. Guo, \emph{Linear time approximation of the TV distance between product distributions}, arXiv:2607.27088 (2026).
+\end{thebibliography}
+\end{document}
+
