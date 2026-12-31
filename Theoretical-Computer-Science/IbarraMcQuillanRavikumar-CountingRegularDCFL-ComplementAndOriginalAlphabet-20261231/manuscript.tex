@@ -1,0 +1,74 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Counting-regular deterministic context-free languages are closed under complement}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give affirmative answers to the equivalent complement and original-alphabet questions posed by Ibarra, McQuillan and Ravikumar (2019) for counting-regular deterministic context-free languages. The proof is a direct deduction from Banderier--Drmota's strong periodicity theorem, Soittola's positive realization criterion, and the B\'eal--Perrin alphabet-size criterion. We also specify effective decision and witness procedures under an unambiguity promise. No new analytic periodicity theorem is asserted.
+\end{abstract}
+\section{The source questions}
+For a language $L\subseteq\Sigma^*$, put
+\[
+ f_L(z)=\sum_{n\ge0}|L\cap\Sigma^n|z^n.
+\]
+A language is \emph{counting-regular} if a regular language has the same coefficient sequence, possibly over a larger alphabet. Ibarra--McQuillan--Ravikumar \cite{IMR}, pp.~15--16 of arXiv:1903.03504v1, explicitly ask whether counting-regular deterministic context-free languages (DCFLs) are closed under complement; their Theorem~26 establishes equivalence with the existence of a counting-equivalent regular language on the original alphabet. We answer both using existing positive algebraic series theorems. The broader arbitrary context-free question is not addressed by this deduction.
+
+\begin{lemma}\label{lem:rat}
+An unambiguous context-free language $L$ is counting-regular if and only if $f_L$ is rational.
+\end{lemma}
+\begin{proof}
+The forward implication follows by counting paths in a finite automaton. Conversely, temporarily remove the possible empty word and choose an unambiguous grammar in Chomsky normal form. This standard normalization preserves unambiguity: first delete useless symbols, then expand unique successful epsilon and unit derivations, and binarize long productions by private auxiliary symbols. Every remaining useful nonterminal is itself unambiguous, since two different parses for a word could otherwise be inserted into a successful parse from the start symbol.
+
+If $y_A$ is the length series at nonterminal $A$ and $t_A$ counts its terminal productions, its positive Chomsky--Sch\"utzenberger system is
+\[
+ y_A=z t_A+\sum_{A\to BC}y_B y_C.
+\]
+Writing this system as $y=P(z,y)$, we have $P(0,0)=0$, zero constant terms for $y_A$, and $P_y(0,0)=0$. If a solution coordinate is zero or polynomial, substitute its series into the other equations and delete its equation. Substitution preserves positivity and the zero Jacobian at the origin. The remaining coordinates are neither zero nor polynomial, and the analytic implicit-function theorem gives the unique analytic solution with zero constant terms. Hence the system satisfies Banderier--Drmota's Definition~5 (author preprint p.~18) \cite{BD}. If the target series itself is polynomial, it is already $\mathbb N$-rational.
+
+By their Theorem~5 (p.~27), every coordinate is strongly aperiodic or strongly periodic. Their Definition~6 gives either a single singularity on the convergence circle or a residue decomposition
+\[
+ f(z)=\sum_{r=0}^{p-1} z^r f_r(z^p),
+\]
+where every residue series is polynomial or has a single singularity on its own convergence circle. This is a complete peripheral-singularity statement, not merely a leading coefficient asymptotic. Restoring the possible empty-word coefficient does not alter the singularities.
+
+The rationality of $f_L$ implies rationality of each residue series: arithmetic subsequences of a constant-coefficient linear recurrence are rational sequences, for example by taking powers of a finite matrix representation. Each nonnegative integral residue series is thus a polynomial or a rational series with a unique minimum-modulus pole. By the one-variable Fatou lemma the integral rational series are $\mathbb Z$-rational. Soittola's criterion, in Berstel--Reutenauer \cite{BR}, Theorem~2.1 and Corollary~2.2, implies $\mathbb N$-rationality of their merge. In particular the pole need not be simple.
+
+To see the resulting length-language realization explicitly, write the nonnegative integer sequence as $a_n=uM^nv$ with nonnegative integer matrix and vectors. Interpret $M$ as a finite directed multigraph with globally distinguished edges. Decorate the first edge of each length-$n$ path ($n\ge2$) with one of $u_i$ initial tags at its initial vertex $i$, and its last edge with one of $v_j$ terminal tags at its terminal vertex $j$. These are distinct words of length $n$ in a finite alphabet, and a finite automaton checks valid adjacency, first and last decorations, and their positions. For $n=1$ use a separate set of $a_1$ letters; include the empty word exactly when $a_0=1$. The language is regular and its length counts are exactly $a_n$.
+\end{proof}
+
+\begin{theorem}
+If a counting-regular language has an unambiguous context-free complement, then its complement is counting-regular and it admits a counting-equivalent regular language over its original alphabet. In particular both conclusions hold for every counting-regular DCFL.
+\end{theorem}
+\begin{proof}
+For $k=|\Sigma|$,
+\[
+ f_{\Sigma^*\setminus L}(z)=\frac1{1-kz}-f_L(z).
+\]
+This is rational, so Lemma~\ref{lem:rat} gives counting-regularity when the complement is unambiguous context-free. DCFLs are closed under complement and are unambiguous.
+
+The generating-sequence characterization of B\'eal--Perrin \cite{BP} (Theorem~4 in \cite{IMR}) says that a nonnegative sequence $a_n\le k^n$ is the length-counting sequence of a regular language over $k$ symbols precisely when both $a_n$ and $k^n-a_n$ are regular counting sequences. We have both. Relabel the resulting $k$-letter alphabet bijectively onto $\Sigma$.
+\end{proof}
+
+\section{Effective consequences}
+Under the promise that a supplied context-free grammar is unambiguous, counting-regularity is decidable. We make the algebraic rationality test precise. Use the proper polynomial system from the proof with variables $y$ (without the possible empty word) and $D=\det(I-P_y)$. Over $\mathbb Q(z)$ adjoin the equation $tD=1$ with a new auxiliary variable $t$. All geometric points of this saturated system are isolated: the $y$-equation Jacobian is nonsingular, and the extra equation determines $t$ uniquely with nonzero derivative $D$. Hence its algebraic set is zero-dimensional. It is nonempty since the desired formal branch has $D(0)=1$, and $t=1/D$ on that branch. Gr\"obner elimination computes a nonzero univariate annihilating polynomial in the target coordinate with coefficients in $\mathbb Q(z)$.
+
+Factor this polynomial into distinct irreducible factors over $\mathbb Q(z)$. Exactly one vanishes at the target formal series, since distinct irreducible factors are coprime. Compute the target series coefficients by the proper system. Clearing coefficient denominators, eliminate every factor that has a nonzero coefficient after formal substitution. Each incorrect factor fails at some finite order, so the process terminates with the unique minimal factor. Its degree is one precisely when the series is rational. Restore the possible empty-word count, which does not affect rationality. Lemma~\ref{lem:rat} now decides counting-regularity. In the affirmative case, a regular witness can be found by enumeration of finite automata and equality tests of rational length series.
+
+For a promised unambiguous grammar over $k$ symbols one can also decide the existence of a counting-equivalent regular language on that alphabet. First test rationality. If rational, the original series is $\mathbb N$-rational by the lemma. Apply the effective Soittola test to $1/(1-kz)-f_L(z)$, whose coefficients are nonnegative integers. Its positive realization is equivalent to the desired witness by B\'eal--Perrin; if positive, enumeration restricted to automata on the original alphabet terminates. For DCFLs a positive counting-regularity test already ensures that this same-alphabet enumeration terminates. These are promise algorithms, not algorithms to detect unambiguity in arbitrary grammars.
+
+\section{Scope}
+The affirmative answers to the 2019 deterministic-language questions are deductions from the cited antecedents. The principal observation is that strong peripheral periodicity of positive polynomial systems is exactly the hypothesis needed for Soittola on rational length series. The general arbitrary context-free same-alphabet question, and closure under complement for ambiguous counting-regular context-free languages, are not settled by this argument.
+
+\begin{thebibliography}{9}
+\bibitem{IMR} O.~H. Ibarra, I. McQuillan and B. Ravikumar, \emph{On counting functions and slenderness of languages}, Theor. Comput. Sci. 777 (2019), \href{https://doi.org/10.1016/j.tcs.2018.11.021}{doi:10.1016/j.tcs.2018.11.021}; \href{https://arxiv.org/abs/1903.03504}{arXiv:1903.03504}.
+\bibitem{BD} C. Banderier and M. Drmota, \emph{Formulae and asymptotics for coefficients of algebraic functions}, Combin. Probab. Comput. 24(1) (2015), 1--53, \href{https://doi.org/10.1017/S0963548314000728}{doi:10.1017/S0963548314000728}; \href{https://dmg.tuwien.ac.at/drmota/Alg.pdf}{author preprint}, Defs.~5--6, Thm.~5.
+\bibitem{BR} J. Berstel and C. Reutenauer, \emph{Another proof of Soittola's theorem}, Theor. Comput. Sci. 393 (2008), 196--203, \href{https://doi.org/10.1016/j.tcs.2007.11.020}{doi:10.1016/j.tcs.2007.11.020}; Thm.~2.1, Cor.~2.2.
+\bibitem{BP} M.-P. B\'eal and D. Perrin, \emph{On the generating sequences of regular languages on $k$ symbols}, J. ACM 50 (2003), 955--980.
+\end{thebibliography}
+\end{document}
