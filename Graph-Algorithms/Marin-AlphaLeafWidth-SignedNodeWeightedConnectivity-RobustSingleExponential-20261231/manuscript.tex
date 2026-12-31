@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\alw}{\alpha\text{-}\mathrm{lw}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\one}{\mathbf{1}}
+\title{Signed node-weighted connectivity in single-exponential time under independence-leaf width}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Marin's recent independence-leaf-width framework yields an unweighted Steiner tree algorithm in time $2^{O(k\log(k+2))}n^{O(1)}$ without a supplied decomposition. We obtain deterministic time $2^{O(k)}\operatorname{poly}(L)$ for the minimum-weight connected induced vertex set containing prescribed vertices, where $k$ is the independence-leaf width and $L$ the total binary input length. Vertex weights may be arbitrary signed rationals. This includes node-weighted Steiner tree, node-cost prize-collecting Steiner tree, and maximum-weight connected subgraph. The main step is a terminal-subset leaf oracle whose rank-compressed partitions represent exact exterior-connectivity optima; overlap between local Steiner trees is handled without double-counting signed rewards. Together with the known geometric width bound, this gives a robust graph-only $2^{O(n^{1-1/(d+1)})}\operatorname{poly}(L)$ algorithm for similarly sized fat-object intersection graphs in fixed dimension $d\ge2$.
+\end{abstract}
+
+\section{Setting and result}
+All graphs are finite, simple and undirected. For a graph $G$, let $\alpha(G)$ be its independence number, and use the independence-leaf width $\alw(G)$ of Marin~\cite{Marin}: a tree decomposition with internal bags of size at most $k$ and leaf bags of independence number at most $k$. We use the precise decomposition convention of that paper. In particular, its induced-minor monotonicity (Proposition 3.3) and its structural separator lemmas apply throughout.
+
+Given rational $c:V(G)\to\mathbb Q$ and a mandatory set $K$, our objective is
+\[
+ \min\left\{\sum_{v\in U}c(v):\quad K\subseteq U\subseteq V(G),\quad U\ne\varnothing,\quad G[U]\text{ connected}\right\}.
+\]
+Infeasibility has value $+\infty$. When the empty solution is allowed and $K=\varnothing$, compare also with zero. For nonnegative node costs and nonempty $K$ this is the edge-free-cost version of node-weighted Steiner tree: a selected connected set has a spanning tree on exactly the same vertices.
+
+\begin{theorem}
+The above problem has a deterministic exact algorithm taking time
+$2^{O(\alw(G))}\operatorname{poly}(L)$, where $L$ is the bit length of the input. No decomposition or value of $\alw(G)$ need be supplied. The algorithm returns an optimum set and hence a spanning tree of it.
+\end{theorem}
+
+This improves the unweighted result in Marin's Theorem 6.9, both in exponent and objective. Important antecedents are the node-weighted terminal-subset Steiner algorithm and the contraction of positive-reward components of Buchanan, Wang and Butenko~\cite{BWB}, Theorem 1 and Corollary 3 (the latter gives $O(4^{\alpha(G)}n^3)$ for maximum-weight connected subgraph); the rank-based partition method of Bodlaender et al.~\cite{BCKN}; and Marin's robust decompose-and-solve framework, Lemmas 6.1--6.3. The parameter here is leaf width rather than global independence number, which can be arbitrarily large even on trees. We combine these ingredients through a smaller leaf oracle.
+
+\section{Signed exceptional components}
+If $K$ is empty, try each vertex as a mandatory root, and keep the best result. This only multiplies time by $n$; assume henceforth that $K$ is nonempty. Set
+\[
+ E_0=K\cup\{v:c(v)<0\}.
+\]
+Contract each connected component $C$ of $G[E_0]$ to a single exceptional vertex $e_C$ of cost $\sum_{v\in C}c(v)$, marked mandatory if $C\cap K\ne\varnothing$. Remove duplicate edges and loops. The exceptional set $E$ in the contracted graph is independent; all nonexceptional costs are nonnegative, and every optional exceptional vertex has negative cost.
+
+Any feasible connected set that intersects $C$ can be enlarged by all of $C$: connectivity persists and each added vertex has negative cost, because every mandatory vertex was already selected. Consequently an optimum can be normalized to include all of or none of every $C$. Quotient and expansion give exact optimum equivalence, with costs preserved. As in Marin's Lemma 6.7 for terminal-only components, the width cannot increase by induced-minor monotonicity. This generalizes the positive-reward contraction in~\cite[Corollary 3]{BWB} to mandatory vertices. Work on the contracted graph, denoted again by $G$, with mandatory set $K\subseteq E$. Fix $r\in K$.
+
+\section{Exterior queries and rank compression}
+In a region $H$ with boundary $T$ containing $r$, an admissible selection $X\subseteq T$ contains $r$ and $K\cap T$. A partial solution $U\subseteq V(H)$ contains $K\cap V(H)$, satisfies $U\cap T=X$, and every component of $H[U]$ meets $X$. Its price is $c(U\setminus T)$. Denote by $p_U$ its connectivity partition on $X$. For each exterior partition $q$ on $X$, define the exact query value as the minimum price over partial solutions with $p_U\vee q=\one_X$, where join is equivalence closure and $\one_X$ is the one-block partition.
+
+Instead of storing one row for each partition, we store a family of triples $(p,b,U)$, with formal partition $p$ refining $p_U$ and price $b\ge c(U\setminus T)$. Such a row is sound for every query compatible with $p$. Our invariant is that the minimum compatible row price equals the exact query value, with infinity when no row is compatible. A formal refinement is allowed because the eventual objective requires connectivity, never separation of vertices.
+
+We recall the rank method~\cite{BCKN}. Index columns by the $2^{|X|-1}$ cuts of $X$ (orient the side containing $r$; allow an empty opposite side); row $C[p]$ indicates cuts not splitting any block of $p$. Over $\mathbb F_2$,
+\[
+ C[p]\cdot C[q]=2^{\#\mathrm{blocks}(p\vee q)-1}\pmod 2
+ =\mathbf 1[p\vee q=\one_X].
+\]
+Greedily retain a basis of rows in nondecreasing price order. A discarded row is a linear combination of retained rows of no larger price. If its dot product against $C[q]$ is one, at least one of these retained rows has dot product one. Thus all minimum query prices are preserved, with at most $2^{|X|-1}$ rows. This works also for signed prices and formal partitions. Gaussian elimination and all witnesses take single-exponential size and time in $|X|$, times a polynomial input factor.
+
+\section{A terminal-subset oracle for large leaf regions}
+\begin{lemma}
+Given a candidate region $J=G[A]$, boundary $T_0\subseteq A$, and threshold $a$, one can in time $2^{O(a+|T_0|)}\operatorname{poly}(L)$ either return an actual independent set of size $a+1$ in $J$, or return a complete exterior-query representation for $H=G[A\cup\{r\}]$ with boundary $T=T_0\cup\{r\}$.
+\end{lemma}
+\begin{proof}
+If $|E\cap A|>a$, any $a+1$ of those independent exceptional vertices are a certificate in $J$. Otherwise at most $a+1$ exceptional vertices are in $H$. Process each admissible $X\subseteq T$ separately.
+
+Enumerate which exceptional interior vertices are selected; all mandatory vertices are forced, and the selected exceptional boundary vertices are exactly $X\cap E$. For one choice let $E'$ be the exceptional vertices selected in $H$. Delete the other exceptional vertices and $T\setminus X$. Put auxiliary costs zero on $E'\cup X$, leaving other costs unchanged and hence nonnegative. Require all vertices in
+\[
+ R=E'\cup X,\qquad |R|\le a+1+|T|,
+\]
+and fix the signed offset $\gamma=c(E'\setminus T)$, to be added once at the end. All remaining optimization on this branch uses the nonnegative auxiliary costs.
+
+For each nonempty $B\subseteq R$ meeting $X$, compute a minimum auxiliary-cost connected set $U_B$ containing $B$, with value $t_B$ (infinite if impossible). Extra vertices of $R$ are permitted. This is exactly the node-weighted terminal-subset algorithm in~\cite[Theorem 1]{BWB}: using the Dreyfus--Wagner~\cite{DW} merge of two terminal subsets at a vertex, subtract its cost once, then close by shortest paths charging entry-node costs. It computes all such values and witnesses in $3^{O(|R|)}\operatorname{poly}(L)$ time (even separate calls suffice). It also applies to zero weights.
+
+We now need groupings of $R$ into nonempty disjoint groups, each meeting $X$. Listing all partitions would cost a Bell number. Instead use a subset dynamic program. For each covered mask $M\subseteq R$, maintain a rank-compressed family on the \emph{whole} $X$. A row represents a partition of $M$ into permitted groups, the formal partition on $X$ given by their intersections with $X$ and singleton placeholders on unprocessed boundary vertices, price $\sum_B t_B$, and witness union of their $U_B$. Initialize $M=\varnothing$ with the discrete partition, zero price and empty union. From $M$, append any nonempty $B\subseteq R\setminus M$ meeting $X$ with finite $t_B$; join with the partition having block $B\cap X$ and singleton remaining vertices, add $t_B$, and union the witness with $U_B$. Process masks in increasing size, compressing the incoming rows at each mask. This uses at most $3^{|R|}2^{|X|-1}$ row-extension operations before the single-exponential rank cost.
+
+Compression is safe: against an eventual query $q$, any sequence of later groups merely joins the current partition with a fixed further partition and adds a fixed cost. The rank identity therefore preserves the best compatible row against that further partition joined with $q$. This argument is literal on the full $X$, including the placeholders.
+
+At full $R$, every group has a boundary vertex, every witness tree meets $X$, and their union includes all $R$, excludes forbidden vertices and meets the boundary exactly in $X$. Every real component meets $X$. Its connectivity coarsens the formal partition. The true auxiliary cost is at most $\sum_B t_B$ because overlaps only reduce sums of nonnegative costs. Add the signed offset $\gamma$ to each price \emph{once}; this accounts for all exceptional interior costs exactly, without charging a negative cost several times. These rows satisfy soundness.
+
+For completeness, take any optimal partial solution for any fixed query. Its exact exceptional selection is enumerated. Its components partition $R$ into groups $B$ meeting $X$, with formal partition exactly the solution's connectivity on $X$. Each $t_B$ is bounded by that component's auxiliary cost, so the sum of group prices plus $\gamma$ is at most the optimum. The uncompressed subset sequence realizes this grouping, and compression preserves a compatible row of no larger price. Soundness gives the opposite inequality. Thus query minima are exact. This also handles possible overlaps and additional required vertices in a minimum group tree: neither invalidates connectivity or cost. Finally rank-compress across all exceptional choices for this $X$. The $2^{a+1}$ exceptional choices and $2^{|T|}$ boundary selections preserve the stated bound.
+\end{proof}
+
+\section{Gluing without enumerating partitions}
+Suppose a parent bag $Q$ contains its output boundary $T$. Child regions have attachments $T_i\subseteq Q$, and pairwise disjoint interiors outside $Q$ with no interedges; all their outside neighbors lie in their attachment. The root $r$ is present in each interface. All edges within $Q$ may be used at the parent. Boundary costs are not charged by children.
+
+Enumerate $X\subseteq Q$ containing $r$ and every mandatory vertex in $Q$. Child $i$ uses exactly $X_i=X\cap T_i$. Extend its partitions to $X$ by adding singleton placeholders. Start with the connectivity partition of $G[X]$, witness $X$, and price zero. Process children sequentially by joining the partitions, adding prices and taking the witness union. Rank-compress after every join, preserving minima against all exterior partitions on $X$. At the end put $Y=X\cap T$. Discard rows with a formal block missing $Y$, restrict surviving partitions to $Y$, add $c(X\setminus T)$ once, and rank-compress the union of all rows with the same $Y$.
+
+Here is correctness, including the forget step. Every child witness has all components meeting its selected boundary, and its actual partition coarsens the formal one. Consequently every resulting actual component meets $Y$ if the retained formal blocks do, and real parent connectivity coarsens the restricted formal partition. Sound price inequalities add: child interiors are disjoint and $Q$ is charged once. This does not require nonnegative prices.
+
+Conversely, fix an optimal partial set for a parent query $q$ on $Y$. Each child restriction has every component meeting $X_i$: an interior-only component could not reach $Y\subseteq Q$. The restrictions' exact partitions, together with that of $G[X]$, join to its actual connectivity on $X$. Lift $q$ to $X$ with singleton placeholders for $X\setminus Y$. Their full join with the lift is one block. Replace each prescribed child row using its exact query family: the join of the other partitions and the lifted $q$ has every block meeting $X_i$, because otherwise that block could not connect via the child. Its restriction to $X_i$ is precisely the exterior query determining compatibility with the child. Replacement thus costs no more and keeps the full join one block. The same rank argument permits intermediate compression on $X$. Any resulting compatible row must have every block meeting $Y$ (otherwise the lifted query cannot connect that block), and its restriction is compatible with $q$. The parent price is no larger than the original optimal price, proving exactness by soundness. Final compression on $Y$ preserves it. All choices and arithmetic take $2^{O(|Q|)}\operatorname{poly}(L)$ per merge, not a product over arbitrarily many children.
+
+\section{Robust decomposition and running time}
+We implement Marin's actual Lemmas 6.2--6.3 and Theorem 6.9 recursion~\cite{Marin}, on the contracted graph before adjoining the distinguished root. For trial width $k$, maintain regions with boundary $S$ of size at most $3k$ and no interior neighbors outside the region. Small regions (at most $3k$ vertices) are handled by direct selected-subset enumeration and rank compression; otherwise enlarge the boundary one vertex at a time until size $3k$. Lemma 6.2 finds a separator $Z$ of size at most $k$ balancing the boundary, or certifies none exists, in single-exponential time. On success, use $Q=S\cup Z$ and recurse on each component outside $Q$ with its neighborhood in $Q$ as boundary. Each new boundary has size at most $k+3k/2<3k$.
+
+If no balanced separator exists, Lemma 6.3 uses universal red--blue colorings and polynomial vertex cuts to extract a leaf region. Its proof tests only whether the table oracle succeeds or returns a correct independence obstruction, and returns the successful table as payload. It never enumerates or inspects entries of that payload. Our complete exterior-query representation can therefore be substituted directly. The oracle is invoked with $a=2k$ and attachment size at most $|S|+k$. If every candidate fails, the lemma correctly concludes the width exceeds $k$; otherwise take the returned region table, recurse on the remaining side with its new boundary of size less than $3k$, and glue using $Q=S\cup Z$. The oracle is guaranteed to succeed on any candidate whose independence number is at most $2k$, as required by Marin's proof, because $E$ is independent. It may also succeed on other candidates, which is harmless.
+
+As in Theorem 6.9 of~\cite{Marin}, adjoin $r$ to every bag, region and attachment; it raises sizes by at most one and is consistently treated as shared boundary. Removing it from any original interior does not create duplicated ordinary interiors or new interedges. Original edges to $r$ can be used in the induced region containing their other endpoint. The preceding gluing conditions are exactly the separator recursion's disjoint-interior conditions. Boundary-enlargement steps can simply forget the extra boundary vertex by the same compatibility/charging argument. The source recursion has polynomially many calls (strict region progress at separator steps, bounded boundary enlargements, and disjoint child interiors). All bags used for merging have size at most $4k+1$ and leaf oracles run in $2^{O(k)}\operatorname{poly}(L)$. At root boundary $\{r\}$ there is one query, and compatibility means the whole selected set is connected. Its minimum price plus $c(r)$ is the desired exact optimum. Expand contractions and return the stored witness.
+
+Try successive $k\ge1$ until a table is produced; any produced table is correct, even if $k$ was smaller than the width. By Marin's structural guarantees the algorithm succeeds no later than the true width. The sum of single-exponential running times is single-exponential. A common-denominator scaling of all rational weights has polynomial bit length, as do all summed prices (each is a sum of polynomially many input vertex prices, with possible repetitions in a group union). Thus this is a bit-complexity bound. This proves Theorem 1.
+
+\section{Applications and boundary of the result}
+\begin{corollary}
+Node-cost prize-collecting Steiner tree, with arbitrary nonnegative rational node-selection costs $a(v)$ and omission penalties $p(v)$, and optional mandatory vertices, has the same deterministic running time. So does maximum-weight connected induced subgraph with arbitrary signed vertex rewards.
+\end{corollary}
+Indeed the prize-collecting objective equals $\sum_v p(v)+\sum_{v\in U}(a(v)-p(v))$; for maximizing rewards $g(v)$ minimize $-g(v)$. As usual the choice of whether the empty set is legal is handled explicitly.
+
+Marin and Watrigant~\cite{MW}, Theorem 1, show that similarly sized fat-object intersection graphs in $\mathbb R^d$ have a modulator of order $O(n^{1-1/(d+1)})$ leaving components with independence number of that order; Marin's leaf-width bound follows. At that trial width, the algorithm either solves the problem exactly or correctly certifies width too large and hence nonmembership in the geometric class. No representation is needed, giving the robust bound in the abstract.
+
+Arbitrary edge costs are different: the classical metric Steiner problem with distances $1,2$ is already APX-hard~\cite{BP}, even on complete graphs (width one). In particular an FPT generalization to arbitrary edge prices would imply P=NP. We do not treat arbitrary edge weights or assert a single-exponential Hamiltonicity algorithm.
+
+\begin{thebibliography}{9}
+\bibitem{Marin} M. Marin. Small Independent Sets versus Small Separators: $\alpha$-leaf width. arXiv:2612.28312v1, 2026. \url{https://arxiv.org/abs/2612.28312}.
+\bibitem{MW} M. Marin and R. Watrigant. Small Independent Sets Versus Small Separator in Geometric Intersection Graphs. ESA 2026, LIPIcs 388:137. \url{https://doi.org/10.4230/LIPIcs.ESA.2026.137}.
+\bibitem{BWB} A. Buchanan, Y. Wang, and S. Butenko. Algorithms for node-weighted Steiner tree and maximum-weight connected subgraph. Networks 72(2):238--248, 2018. \url{https://doi.org/10.1002/net.21825}.
+\bibitem{BCKN} H. L. Bodlaender, M. Cygan, S. Kratsch, and J. Nederlof. Deterministic single exponential time algorithms for connectivity problems parameterized by treewidth. Information and Computation 243:86--111, 2015.
+\bibitem{DW} S. E. Dreyfus and R. A. Wagner. The Steiner problem in graphs. Networks 1:195--207, 1971.
+\bibitem{BP} M. Bern and P. Plassmann. The Steiner problem with edge lengths 1 and 2. Information Processing Letters 32(4):171--176, 1989.
+\end{thebibliography}
+\end{document}
