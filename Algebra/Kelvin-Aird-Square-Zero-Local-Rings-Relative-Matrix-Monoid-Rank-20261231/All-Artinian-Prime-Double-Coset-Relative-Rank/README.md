@@ -1,0 +1,3 @@
+# Artinian endomorphism monoid relative rank
+Exact cardinal relative rank and all irredundant relative generators via prime nonunit unit-double cosets and zero radical corners for finite projective modules over arbitrary two-sided Artinian rings. The result includes all finite ring multiplicative monoids and finite module endomorphism rings. Prior finite commutative and integer matrix results credited; no general explicit prime-orbit count.
+Analytic theorem in paper.tex. Diagnostic checker commands: c++ -std=c++17 -O2 checker.cpp -o checker && ./checker; node independent-quiver-checker.js. Exact tests supplement, not replace, the general proof.
