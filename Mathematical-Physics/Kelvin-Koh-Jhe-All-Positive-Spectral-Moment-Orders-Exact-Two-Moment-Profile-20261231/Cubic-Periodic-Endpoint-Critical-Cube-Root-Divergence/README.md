@@ -1,0 +1,10 @@
+# Cubic periodic spectral moment endpoint and critical corner
+This companion improves the previously published [high-order endpoint and exact coefficient](https://github.com/blakestone-x/math/tree/8ae98abc2f9c0db028de2df5994badba384372ba). Primary source: Hankyul Koh and Wonho Jhe, [Spectral moment constraints and optimal bounds on correlation times](https://arxiv.org/abs/2612.48498v1), submitted December 28, 2026.
+
+For symmetric probability laws with nonnegative characteristic function, a cubic periodic Fourier-positive test now proves the exact discrete endpoint M_q ≥ 2^(q/p−1) M_p^(q/p) for p≥√6, q>p, or p≥2, q≥3p/2. Equality is the unique symmetric three-point distribution up to scale. In the integrable class the endpoint is approached but not attained. Except at the critical pair (2,3), the earlier exact inverse-square-root asymptotic coefficient extends to these regions. At (2,3), sharp divergence is instead inverse cube root; the coefficient is not determined.
+
+Gaussian smoothing proves that the discrete endpoint fails for every p<2 and every q>p, and for p=2, 2<q<3. Thus p≤2 has a complete phase classification for sharpness of this candidate, not the actual value in failure regimes. A three-atom perturbation of a convolution root gives an additional necessary inequality and a nontrivial excluded near-diagonal region for p>2.
+
+Prior credit: Dreier (1998), DOI 10.1080/02331889808802661, already proved the p=2,q=4 inequality and cosine-squared equality law; interpolation covers p=2,q≥4. Koh–Jhe's C2 and regularization are credited. The first/second moment plateau-width question of the source is not resolved. We make no claim of absolute priority, a full p>2 phase diagram, or a sharp critical-corner prefactor.
+
+The manuscript is self-contained; see VERIFICATION.md for independent analytical review and exact scope.
