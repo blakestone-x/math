@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\title{The full Weibull mesoscopic communication crossover in dense first-passage percolation}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed Weibull exponent, we derive the direct-crossing law in dense finite-block first-passage percolation when the total communication grows to infinity at any subpolynomial rate. The logarithmic passage-time correction is exact. The per-block distance deficits divide uniformly on the mesoscopic scale, the crossing weight has a Gamma law, and each internal normalized hopcount is independently Gaussian. A refined pruning estimate for mean-field exploration, controlling the expected discarded population without a maximum-generation factor, permits arbitrarily slow growth of the communication rate. An exact conditional convolution of independently explored internal balls yields the joint marked law. A corollary unifies all divergent direct total-communication regimes with $\varepsilon_N\log N\to0$, recovering and strengthening the polynomial-scale split law.
+\end{abstract}
+\section{Model and result}
+Use the finite-block model of \cite{parent}: finitely many blocks $A_c$ of sizes $n_c$, $n_c/N\to\pi_c>0$, with reversible stochastic type matrix $R_N=I+\eps_N Q+o(\eps_N)$ and generator $Q$. For $u\in A_c$, $v\in A_d$, the kernel is $P_N(u,v)=R_N(c,d)/n_d$ for $c\ne d$, and $R_N(c,c)/(n_c-1)$ for distinct vertices of a common block. The diagonal is zero. Independent edge weights have survival $\exp(-P_N(u,v)t^\theta/\Gamma(\theta+1))$, for fixed $\theta>0$. Fix source in $A_a$, target in $A_b$, $a\ne b$, $Q_{ab}>0$. By type symmetry either fix labels or independently sample them. Assume
+\[
+\Lambda_N=n_a R_N(a,b)\longrightarrow\infty,\qquad B=\log\Lambda_N=o(\log N).
+\]
+Equivalently $N\eps_N$ grows to infinity subpolynomially. Write $\ell_c=\log n_c$ and $t_* = \ell_a+\ell_b-B-\log B$. Let $M_a,M_b$ be independent positive limits of the homogeneous CMJ process in \cite{DK}, with offspring intensity $s^{\theta-1}ds/\Gamma(\theta)$ and mean $1/\theta$.
+\begin{theorem}\label{main}
+With probability tending one, the true geodesic has a single crossing, directly $a\to b$. Denote its two internal distances and hopcounts by $D_a,D_b,H_a,H_b$, and crossing weight by $W$. Jointly,
+\[
+\begin{split}
+ &\left(T-t_*,\frac{\ell_a-D_a}{B},\frac{\ell_b-D_b}{B},W,
+ \frac{\theta H_a-D_a}{\sqrt{D_a}},\frac{\theta H_b-D_b}{\sqrt{D_b}}\right)\\
+ &\qquad\Longrightarrow(-\log M_a-\log M_b-G,U,1-U,V,Z_a,Z_b),
+\end{split}
+\]
+where $G$ is standard Gumbel, $U$ uniform on $[0,1]$, $V$ Gamma with shape $\theta$ and rate one, and $Z_a,Z_b$ standard normal. The five variables $G,U,V,Z_a,Z_b$ are mutually independent and independent of the two CMJ limits. Marks on exceptional paths, or with zero internal distances, may be set arbitrarily. In particular $(\theta H-t_*)/\sqrt{t_*}$ tends to a standard normal independently of passage time, crossing weight and split. No assertion for indirect-only communication is made.
+\end{theorem}
+The $\theta=1$ law is the previously derived exponential mesoscopic crossover \cite{exp}. The theorem extends it to every fixed $\theta>0$ and retains the full split, crossing weight and hop marks. Alongside the polynomial direct phase \cite{rare} and finite-total crossover laws, this gives the arbitrarily slowly growing direct regime.
+\section{Exact reduction to independent internal explorations}
+The rank-entropy bound of \cite{rank}, which does not depend on vanishing total intensity, applies uniformly to all distinct internal endpoint occurrences at crossing-edge ranks $i,j$, designating roots rank zero:
+\[
+D\ge \log n_c-A\log(i+1)-A\log(j+1)-O_P(1)
+\]
+for fixed $A>1$ under homogeneous within-block scaling. Actual within-block times have the additional factor $R_N(c,c)^{-1/\theta}=1+O(\eps_N)$, and in this regime $\eps_N\log N=o(1)$. The cheapest direct crossing is $O_P(1)$ by its exact Weibull survival, independent of its uniform endpoints and internal graphs. The homogeneous passage-time theorem \cite{DK} gives a reference path of cost $\ell_a+\ell_b+O_P(1)$. Cross edges of weight at most $C\log N$ have expected count $O(\Lambda_N(\log N)^\theta)=N^{o(1)}$ summed over all block pairs. Conditional on counts, their locations are uniform subsets of the corresponding edge sets, so all endpoints are distinct within blocks and distinct from the designated roots with probability tending one, by the union bound $O((k+1)^2/N)$ when total count $k\le N^{1/3}$. All their ranks are at most $N^{o_P(1)}$. Every competitive simple path using at least two crossings would have at least three internal segments with distinct endpoints, each costing $(1-o_P(1))\log N$ uniformly by rank entropy, a contradiction to the reference path. A competitive path therefore uses exactly one crossing, necessarily direct.
+
+Write $d_a(u),h_a(u)$ for the internal distance and hopcount to vertex $u$ from the root of block $a$, similarly for $b$. Condition on the two independent internal graphs. Candidate direct path scores are $d_a(u)+d_b(v)+w_{uv}$ where the crossing weights $w_{uv}$ are independent of these graphs and mutually independent, with coefficient $p=\Lambda_N/(n_an_b)$. Their minimum has exact conditional survival $\exp(-K_N(T))$ with
+\begin{equation}\label{hazard}
+K_N(T)=\frac{p}{\Gamma(\theta+1)}
+\sum_{u,v}(T-d_a(u)-d_b(v))_+^\theta .
+\end{equation}
+The conditional winning marked measure is the sum over pairs of edge hazards $p w^{\theta-1}dw/\Gamma(\theta)$, multiplied by survival at total score $d_a(u)+d_b(v)+w$. This follows by differentiating the independent continuous survival laws, or by multiplying the prospective winning density of each edge by survival of all other candidates. Ties have probability zero.
+\section{A refined mean-field pruning bound}
+\begin{lemma}\label{prune}
+In homogeneous complete-graph exploration with kernel $1/(n-1)$ on distinct labels, couple the one-root distance tree to the full unmarked CMJ population $Z(t)$ as in \cite[Section 5]{DK}. If $L(t)$ counts discarded individuals by time $t$, then
+\[
+\E L(t)\le C e^{2t}/n.
+\]
+Here $C$ depends on $\theta$, and the bound is uniform in $t$.
+\end{lemma}
+\begin{proof}
+Enumerate births chronologically, each individual receiving a fresh independent Poisson offspring process at its birth and a uniform label excluding its parent's. At a birth of $z$ at time $s$, conditional on prior birth history and labels, its label collides with a previous full-tree label with probability at most $Z(s-)/(n-1)$. Use all full-tree labels rather than just retained labels; every discarded individual belongs to the descendant subtree of some such collision newborn. The future unmarked subtree of that newborn is independent of the birth history and label choice at the birth; its expected population through $t$ is at most $Ce^{t-s}$ by the CMJ first moment. Truncation to finitely many chronological births and monotone convergence justify this conditional sum. Hence
+\[
+\E L(t)\le \frac Cn\E\sum_{z:\,\sigma_z\le t} e^{t-\sigma_z} Z(\sigma_z-),
+\]
+where the root is excluded. For $\sigma_z\in[j,j+1)$, the sum of $e^{-\sigma_z}Z(\sigma_z-)$ is bounded by $e^{-j}Z(j+1)^2$. The CMJ second moment from \cite{DK} bounds its expectation by $Ce^j$. Summing integer intervals ending at $t$ yields the result. In particular no maximum-generation factor is necessary.
+\end{proof}
+\begin{lemma}\label{bins}
+Let $F_n(t,z)$ count retained vertices with distance $d\le t$ and normalized generation $(\theta h-t)/\sqrt t\le z$. Couple to the unmarked CMJ limit $M$. For $t\ge s_N\to\infty$ and $t\le\log n-r_N$ with $r_N\to\infty$,
+\[
+ e^{-t}F_n(t,z)\longrightarrow M\Phi(z)
+\]
+uniformly in $L^1$ over this range, for each fixed $z$; $\Phi$ is the standard normal CDF. The same holds for unmarked counts with $\Phi(z)$ replaced by one. For fixed mesh $\delta>0$, a distance bin $(s,s+\delta]$ in this range has
+\[
+e^{-s}\#\left\{v:s<d(v)\le s+\delta,\ 
+ (\theta h(v)-d(v))/\sqrt{d(v)}\le z\right\}
+\longrightarrow M(e^\delta-1)\Phi(z)
+\]
+uniformly in $L^1$. These conclusions also hold with the actual within-block scale in our model. The unmarked count at time $t\ge0$ has expectation at most $C\min(e^t,n)$.
+\end{lemma}
+\begin{proof}
+The full CMJ limits of \cite[Lemmas 3.4--3.5]{DK} give the normalized total and generation-restricted count limits in $L^1$ as $t\to\infty$. Uniformity for $t\ge s_N$ means supremum of the $L^1$ errors on this range, directly from convergence as $t\to\infty$; it is not a simultaneous supremum inside expectation. Lemma~\ref{prune} bounds normalized deletions by $Ce^t/n$ in expectation, negligible uniformly in the prescribed range. For bin counts, squeeze the varying normalized generation cutoff by fixed endpoint cutoffs $z\pm\eta$ at times $s$ and $s+\delta$: their discrepancies are $O(\delta/\sqrt{s}+|z|\delta/s)$, uniformly as $s\to\infty$. Apply the cumulative limits, subtract the endpoint counts, then let $\eta\downarrow0$ using continuity of $\Phi$. The actual internal time scale changes times by $o(1)$ for times $O(\log N)$; squeezing time endpoints and normal cutoffs proves the same conclusions. The full CMJ first moment bounds the count expectation by $Ce^t$ on this range under the scale change; the deterministic bound $n$ always holds and suffices for larger times.
+\end{proof}
+Couple the two blocks independently to their unmarked CMJs. Products of the normalized bin counts from the two blocks converge uniformly in $L^1$ to products of their corresponding limits, by independence of the two block/CMJ couplings and uniform mean bounds. There is no assumption of independence between bins within one block.
+\section{Convolution estimates and the middle distance strip}
+For $T=t_*+x$, put $L_0=T-w$, $w\ge0$. For bounded $x$ and large $N$, $L_0\le\ell_a+\ell_b$. Partition $d_a$ into unit bins $[k,k+1)$; the expected number of pairs with $d_a+d_b\le L_0$ is at most
+\[
+ C\sum_{k\in\mathbb Z}\min(e^k,n_a)\min(e^{L_0-k},n_b)
+ \le C e^{L_0}(1+\ell_a+\ell_b-L_0).
+\]
+Here independence gives the product bound, extension to negative bins is harmless, the central band $L_0-\ell_b\le k\le\ell_a$ has constant product $e^{L_0}$, and outside it the sum is geometric. Thus
+\begin{equation}\label{count}
+p\E\#\{u,v:d_a+d_b\le t_*+x-w\}
+ \le C e^{x-w}\left(1+\frac{1+|x|+w+\log B}{B}\right).
+\end{equation}
+By Fubini, $K_N(T)$ is the integral of $p$ times this count against $w^{\theta-1}dw/\Gamma(\theta)$. The expected contribution from $w>W_0$ before $T=t_*+x$ is bounded uniformly by
+\[
+ C_x\int_{W_0}^\infty (1+w)w^{\theta-1}e^{-w}\,dw,
+\]
+which tends to zero. Small $w<\eta$ contributes at most $C_x\eta^\theta$. Also the bound at $x=-A$ shows that $\limsup_N\E K_N(t_*-A)\le Ce^{-A}$.
+
+For compact score and weight intervals, restrict to $d_a$ in the middle strip
+\[
+\ell_a-B+r\le d_a\le\ell_a-r,\qquad r=\sqrt B .
+\]
+Indeed, outside this strip the number of central integer bins contributing to the preceding count estimate is at most $C(r+\log B+1)$ and the geometric tails remain bounded. Thus the omitted expected count is at most $Ce^{T-w}(r+\log B+1)$; after multiplication by $p$ and integration over bounded $w$, this is $o(1)$. For actual score $t_*+x=d_a+d_b+w$, with bounded $x,w$ and $d_a$ in the middle strip, $d_b$ is in $[\ell_b-B,\ell_b-r/2]$ for large $N$: use $\log B+O(1)=o(r)$. Both distances tend to infinity and are uniformly below saturation, so Lemma~\ref{bins} applies.
+\section{The marked hazard and winner}
+Consider the random measure putting the hazard $p w^{\theta-1}dw/\Gamma(\theta)$ for every pair of internal endpoints at the marks
+\[
+ x=d_a+d_b+w-t_*,\quad u=(\ell_a-d_a)/B,\quad
+ w,\quad g_c=(\theta h_c-d_c)/\sqrt{d_c}\quad(c=a,b).
+\]
+The arbitrary mark convention at zero distance affects only omitted bins. On bounded score intervals and rectangular mark tests, this measure converges in $L^1$ to
+\begin{equation}\label{intensity}
+ M_a M_b e^x\,dx\;\ind_{[0,1]}(u)\,du\;
+ \frac{w^{\theta-1}e^{-w}}{\Gamma(\theta)}\,dw\;
+ d\Phi(g_a)\,d\Phi(g_b).
+\end{equation}
+We give the details to avoid requiring any uniform simultaneous ball convergence. First restrict $w$ to a compact subinterval of $(0,\infty)$ and to the middle strip. For mesh $\delta>0$, replace distances by their lower bin endpoints $s=i\delta,t=j\delta$ in the score and split tests, while retaining the exact $w$ and the generation cutoff tests $g_c\le z_c$. By Lemma~\ref{bins} a bin pair has marked count
+\[
+e^{s+t}\big((e^\delta-1)^2 M_aM_b\Phi(z_a)\Phi(z_b)+o_{L^1}(1)\big)
+\]
+uniformly over interior bin pairs. There are $O_\delta(B)$ possibilities for $i$, and for each only $O_\delta(1)$ values of $j$ can contribute to a bounded score and weight interval. On these bins, $p e^{s+t}=O(1/B)$. So the summed error, including integration over the compact weight interval, is $o_{L^1}(1)$ for fixed $\delta$.
+
+For the leading term replace $(e^\delta-1)^2e^{s+t}$ exactly by the integral of $e^{d+e}\,dd\,de$ over the distance bin pair. Squeeze rectangular score endpoints by $2\delta$, split endpoints by $\delta/B$, and strip endpoints by $\delta$; measure limits on boundaries are continuous. In this integral change variables
+\[
+d=\ell_a-Bu,\quad e=t_*+x-w-d ;
+\]
+the Jacobian is $B$ and $pBe^{d+e}=e^{x-w}$ exactly. The middle strip tends to $0<u<1$, with the other block automatically interior on the compact score/weight region. This yields the product law \eqref{intensity} up to the squeezing displacement, which vanishes as $\delta\downarrow0$. The tail estimates from \eqref{count} remove the restrictions on $w$ and on scores far to the left. In particular
+\[
+K_N(t_*+x)\longrightarrow M_aM_b e^x \quad\text{in }L^1 .
+\]
+By monotonicity and finite grids this convergence is uniform in probability on compact score intervals. The candidate score is tight by its exact conditional survival, since the CMJ limits are positive and finite.
+
+The exact conditional winning measure multiplies the marked hazard by $e^{-K_N(t_*+x)}$. On a compact $x$ interval, replace it by $e^{-M_aM_b e^x}$ using uniform convergence in probability and uniform integrability of cumulative hazard mass (by its $L^1$ convergence). Approximate this last random function by step functions in score on successively finer grids; continuity and boundedness, and integrability of the limiting measure, justify the approximation in expectation. The $L^1$ convergence on rectangles then gives convergence of expected winner probabilities, also jointly against any bounded measurable function of the two coupled unmarked CMJ limits. Tightness in score removes compact score restrictions, and the weight tail and product split/normal probabilities give tightness of all remaining marks. Conditional on $M_a,M_b$, the limiting score has density
+\[
+M_aM_b e^x\exp(-M_aM_b e^x),
+\]
+namely $-\log M_a-\log M_b-G$. All remaining marks factor into the independent uniform, Gamma and normal laws of \eqref{intensity}.
+
+Since $D_a+D_b=T-W=t_*+O_P(1)$, the second distance deficit is $1+(\log B)/B-(T-t_*-W)/B-u$, tending to $1-U$. Also $D_c/\log N\to1$ in probability for each block; the additional crossing hop and bounded $T-t_*-W$ are negligible after normalization. The total hop fluctuation thus tends to $(Z_a+Z_b)/\sqrt2$. Transfer to the true geodesic by the one-crossing event. This proves Theorem~\ref{main}.
+\section{A unified divergent-total direct law}
+\begin{corollary}\label{allrates}
+The complete six-coordinate joint limit in Theorem~\ref{main} also holds under the more general assumptions
+\[
+ \eps_N\log N\to0,\qquad \Lambda_N\to\infty.
+\]
+The normalized total hopcount remains standard normal jointly independently of the passage time, split and crossing weight. If $B/\log N\to\beta\in[0,1]$, the jump index divided by total hopcount tends jointly to $(1-\beta U)/(2-\beta)$.
+\end{corollary}
+\begin{proof}
+On every subsequence choose a further subsequence with $B/\log N\to\beta\in[0,1]$, possible since $\Lambda_N\sim N\eps_N\pi_a Q_{ab}$. If $\beta=0$, the one-crossing reduction in Section~2 applies. If $\beta>0$, then $\log(1/\eps_N)/\log N\to1-\beta\in[0,1)$; the earlier polynomial rare-communication theorem \cite{rare} establishes that the actual path has one direct crossing under $\eps_N\log N\to0$. The same one-crossing event therefore holds on the full sequence by the subsequence criterion.
+
+The remaining proof of Theorem~\ref{main}, before the final total-hop normalization, uses only $\eps_N\log N\to0$, $B\to\infty$ and $\ell_c-B\to\infty$, the latter following from $\Lambda_N/n_c=O(\eps_N)\to0$. In particular both distances in the middle strip still tend to infinity, the discarded population estimate and normalized bin limits apply, and the exact convolution calculation and Jacobian are unchanged. The full six-coordinate limit follows.
+
+Along a subsequence with the specified $\beta$, the normalized internal distances $D_a/\log N,D_b/\log N$ tend jointly to $1-\beta U,1-\beta(1-U)$, while $t_*/\log N\to2-\beta$. The total hop fluctuation tends to
+\[
+\frac{\sqrt{1-\beta U}\,Z_a+\sqrt{1-\beta(1-U)}\,Z_b}
+ {\sqrt{2-\beta}}.
+\]
+Conditional on $U$, this is standard normal, as its squared coefficients sum to one. Thus its joint law with time, split and crossing weight is the same independent normal law on every such subsequence. The jump index is $H_a+1$, while $\theta H_c=D_c+O_P(\sqrt{\log N})$, proving the stated jump-fraction limit. For $\beta=1-\alpha$ its law is uniform on $[\alpha/(1+\alpha),1/(1+\alpha)]$, recovering the earlier polynomial jump-window law of \cite{rare} with continuous passage-time and crossing-weight marks. No additional path total-variation claim is made.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{DK} P. S. Dey and D. Kim, \emph{Mean-field Fluctuations for First-Passage Percolation with Symmetric Kernels}, arXiv:2611.17234v1 (2026), \url{https://arxiv.org/abs/2611.17234}.
+\bibitem{parent} B. Stone, \emph{First-passage percolation with a closing spectral gap: finite-block critical mixing and type bridges}, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/db812106b8f6e37c46566aaeb8a7d034a8eeecd1/Probability/DeyKim-FPP-ClosingSpectralGap-FiniteBlock-CriticalTypeBridge-20261231}{Immutable proof}.
+\bibitem{rank} B. Stone, \emph{Exact crossing-edge selection at all vanishing total communication rates}, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/fb5c392453bf0f2038e37481d2d9e36388984d91/Probability/DeyKim-FPP-AllVanishingTotalCommunication-ExactQuotient-RankEntropy-20261231}{Immutable proof}.
+\bibitem{rare} B. Stone, \emph{Rare crossings in dense first-passage percolation: the logarithmic delay and a strictly interior jump window}, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/e00236c83bfc3a143ca91daec39830921daf0354/Probability/DeyKim-FPP-VanishingCommunication-PolynomialRareTypeJump-20261231}{Immutable proof}.
+\bibitem{exp} B. Stone, \emph{Exponential first-passage percolation with growing subpolynomial total communication: the mesoscopic split}, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/d66aa2ec8101e1ae9aa8313e889746e9fd7eab37/Probability/DeyKim-FPP-ExponentialSubpolynomialHighTotalCommunication-ExactMesoscopicSplit-20261231}{Proof}.
+\end{thebibliography}
+\end{document}
