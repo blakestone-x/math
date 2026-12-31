@@ -1,0 +1,60 @@
+# Polynomial-time containment of arbitrary context-free grammars in unambiguous finite automata
+
+## Source and exact scope
+
+Lorenzo Clemente, On the Complexity of the Universality and Inclusion Problems for Unambiguous Context-Free Grammars, EPTCS 320 (2020), 29–43, arXiv:2008.04667, https://arxiv.org/pdf/2008.04667, Fig.1 p.30 and Theorem9 reduce CFG ⊆ UFA to UCFG universality. Section 5 (Discussion), printed pp.40–41, explicitly singles out CFG ⊆ UFA and asks for a better upper bound, pointing to PTIME as a possible outcome of a probabilistic grammar approach. The subsequent paper N. Balaji, L. Clemente, K. Nosan, M. Shirmohammadi, J. Worrell, Multiplicity Problems on Algebraic Series and Context-Free Grammars, arXiv:2304.14145, https://arxiv.org/pdf/2304.14145, p.2 following Corollary4, improves the upper bound for arbitrary CFG ⊆ UFA to coRP^PP by their algebraic-series approach. Here a finite-dimensional matrix method gives deterministic polynomial time, even with polynomially compressed counterexamples. The arbitrary CFG need not be unambiguous. The direction of inclusion is important, and we make no assertion about universality of unambiguous CFGs or CFG regularity.
+
+The matrix closure principle is an application of classical weighted-tree-automata equivalence over a field, not a new general algorithm for such automata. Credit Helmut Seidl, Deciding equivalence of finite tree automata, SIAM J. Comput.19 (1990), DOI10.1137/0219027, Theorem4.2, as explicitly recalled in I. Marušić and J. Worrell, Equivalence and Learning for Multiplicity Tree Automata, JMLR16 (2015), Proposition11, https://jmlr.org/papers/volume16/marusic15a/marusic15a.pdf. We give a direct proof avoiding reliance on an external algorithm and its algebraic unit-cost assumptions. Our specific application to the source inclusion problem uses the field with two elements, so all arithmetic is literal bit arithmetic.
+
+## Main result
+
+Theorem 1. Given an arbitrary finite CFG G and a promised unambiguous finite automaton A over the same finite alphabet, deciding L(G) ⊆ L(A) is P-complete under deterministic logspace many-one reductions. If containment fails, one can output in deterministic polynomial time a straight-line program (compressed derivation) for a word in L(G) \ L(A). The promise applies only to A, not to G. The algorithm includes grammars generating the empty language or empty word.
+
+We establish a stronger linear-algebraic lemma first.
+
+## 1. Finite-dimensional saturation on grammar yields
+
+Let F be a fixed finite field, d≥1, and M_a∈F^{d×d} for each terminal a. Define M(w)=M_{a1}⋯M_{aℓ} for w=a1⋯aℓ, with M(ε)=I. Let λ∈F^{1×d} and ρ∈F^{d×1} and c∈F.
+
+Lemma 2. Given G, these matrices, λ,ρ,c, one can decide whether λM(w)ρ=c for EVERY w∈L(G) in deterministic polynomial time, outputting a polynomial-size straight-line program for a failing word if one exists.
+
+Proof. First binarize the grammar in polynomial time: replace terminals in long productions by individual nonterminals T_a→a, and split each right-hand side of length greater than two into a chain of fresh binary production rules. Leave unary rules U→V, terminal rules U→a and empty rules U→ε intact. Thus language is unchanged, and all productions are in these four forms (possibly multiple alternatives). Let N be the number of nonterminals after binarization and P the number of rules.
+
+Use the algebra B=Mat_d(F)⊕F with componentwise addition and bilinear multiplication (X,x)(Y,y)=(XY,xy). Its dimension is D=d²+1. Map a word to m(w)=(M(w),1), so concatenation satisfies m(uv)=m(u)m(v) and m(ε)=(I,1).
+
+For each nonterminal U maintain a list B_U of linearly independent elements of B, initially empty, with each stored element equal to m(w) for some actual word derived from U. Process all grammar rules repeatedly until a full pass causes no insertion:
+* U→a or U→ε: try inserting respectively m(a) or m(ε) into B_U.
+* U→V: try each stored element of B_V into B_U.
+* U→VW: try the product of every pair of stored elements of B_V and B_W into B_U.
+
+Insert a candidate if and only if it lies outside the F-linear span of the current list. During each rule processing, take finite snapshots of the current lists, so the procedure remains well-defined even for recursive rules. Each insertion maintains independence and the actual-word property: concatenate the two child words for a binary production; use the child word for a unary production. One may retain an echelon form separately to implement span testing, but the stored lists themselves contain genuine word images, not linear combinations.
+
+Each list has length at most D. There are at most ND successful insertions and at most ND+1 full passes. Each pass tests at most PD² candidates, and each matrix multiplication and span-membership check takes polynomially many operations in fixed F and D by Gaussian elimination. This is polynomial bit complexity because the field is fixed and every stored entry is a finite-field element.
+
+At termination, write S_U=span B_U. By construction S_U is contained in span{m(w):U⇒*w}. Conversely, for every derivation tree rooted at U, m(yield)∈S_U: prove by tree-height induction. A terminal or empty rule is covered by the insertion test; a unary rule gives S_V⊆S_U; for binary U→VW, all B_VB_W products lie in S_U, and bilinearity implies every product of an element of S_V with an element of S_W lies there. Therefore S_U is exactly the span of all actual word images generated by U, even if U has no terminal derivation (the span is zero in that case).
+
+The functional ℓ(X,x)=λXρ−cx is linear. All actual word images of the start symbol have ℓ=0 if and only if all its stored basis elements have ℓ=0. An empty start basis vacuously passes. This proves the decision algorithm.
+
+For certificates keep a pointer with every inserted candidate to its successful grammar rule and, in a unary or binary insertion, to the older list entries used to construct it. Number insertions chronologically; all such child entries exist strictly before the new entry (including for recursive rules), so pointers form an acyclic labelled grammar-derivation DAG with at most ND nodes, each with at most two children. A failing start basis element has ℓ≠0, and unfolding its pointer DAG gives an actual derivation tree. Its yield can be represented by a straight-line program using that same DAG and terminal/empty concatenation expressions. Output sizes and all pointers are polynomial, without expanding the potentially exponential-length word. A verifier can check the chosen grammar rules and pointer ordering, compute m(w) bottom-up, and check ℓ≠0 in polynomial time. ∎
+
+## 2. Applying the lemma to an unambiguous automaton
+
+For an epsilon-free finite automaton A, take F=F₂, set (M_a)_{ij} equal to the number modulo two of a-labelled transitions from state i to j, and let λ,ρ be the indicator row/column of initial/final states. Then λM(w)ρ is the number of accepting runs modulo two, by the usual product identity. Unambiguity means this integer is either zero or one, hence it equals one in F₂ exactly when w is accepted. Take c=1 in Lemma2, proving the upper bound and witness of Theorem1. Multiple initial states and the empty word are included. If the automaton admits epsilon transitions, trim states not on any accepting run and handle the empty trimmed automaton directly as the empty language. The epsilon-edge subgraph is then acyclic: a directed epsilon-cycle would yield two distinct successful paths for the same word by going around it an extra time. Its path-count matrix E is nilpotent (E^d=0), and over F₂ use E*=I+E+⋯+E^{d−1}, initial row λE*, matrices M_a=E_a E* where E_a counts a-edges, final column ρ. Every accepting run is uniquely an initial epsilon path and then an a-edge followed by an epsilon path for each input symbol, giving exactly the same modulo-two count. Thus no ambiguous epsilon-elimination assumption is needed.
+
+The proof uses the 0/1 accepting-run promise only at the final equivalence: no restriction on the number of derivations of G. No conversion into a deterministic word automaton, no complement language construction, and no algebraic series evaluation is required. Lemma2 may alternatively be seen as applying Seidl's weighted-tree zeroness method to the binary production derivation alphabet and the finite-dimensional yield algebra, with zero value for ill-formed derivation trees.
+
+For hardness, reduce monotone Boolean circuit value (P-complete under deterministic logspace reductions) to CFG nonemptiness by assigning one nonterminal to each gate: for true inputs use U→a (a fixed terminal), for false inputs give U no production; OR gates use one unary production per incoming gate; AND gates use one binary production concatenating the two incoming gate nonterminals. Fan-in two suffices, and induction on the acyclic circuit shows a nonterminal derives a finite terminal word iff its gate value is true. Hence CFG emptiness is P-complete using the complement of monotone circuit value (P closed under complement and its complete problem's complement is again P-complete). Pair this grammar with the constant-size empty-language DFA, an unambiguous finite automaton. Containment holds exactly for an empty grammar language. The reduction is logspace, proving P-completeness even for fixed unary alphabet. ∎
+
+## 3. Fixed bounded ambiguity on the right
+
+Corollary 3. For each fixed positive integer k, containment L(G)⊆L(A) of an arbitrary context-free grammar in a promised k-ambiguous finite automaton (at most k accepting runs per word) is P-complete, with polynomially compressed counterexamples. The exponent in the polynomial may depend on k; no fixed-parameter tractability or variable-k polynomial-time claim is made.
+
+Proof. Choose a fixed prime p>k and use F_p path-count matrices and row/column as above. The argument that the trimmed epsilon-edge subgraph is acyclic also works for finite ambiguity: pumping an epsilon-cycle would allow unboundedly many accepting runs for one word. Put b(w)=λM(w)ρ∈F_p. The polynomial P(X)=∏_{j=1}^k(X−j)=Σ_{s=0}^k a_s X^s vanishes on b(w) precisely when w is accepted, since the true count lies in {0,…,k}, embedded injectively in F_p. Its value at zero is nonzero.
+
+Tensor powers give a finite matrix representation of this polynomial in the count: for each terminal let N_a=⊕_{s=0}^k M_a^{⊗s} (zero-fold tensor is the 1×1 scalar1), use row L=(a_s λ^{⊗s})_s and column R=(ρ^{⊗s})_s as direct-sum block vectors. Then for every word including the empty word, LN(w)R=Σ a_s b(w)^s=P(b(w)). The block dimension Σ d^s is polynomial for fixed k. Apply Lemma2 over the fixed field F_p with c=0; unaccepted words give nonzero value, hence correctly identified. P-hardness uses the same empty DFA. ∎
+
+The application can also test arbitrary prescribed finite-field acceptance residues of a weighted word automaton on all CFG yields, using a fixed-field polynomial vanishing precisely on the specified residues. It does not test unrestricted path-count positivity when the ambiguity bound is absent; modular cancellation would then be erroneous.
+
+## Priority and limitations
+
+Clemente 2020 §5 and Balaji et al. 2023 p.2 directly checked. Historical and rolling recent exact searches for arbitrary CFG inclusion in UFA, polynomial-time inclusion via weighted tree automata/matrix span, and source author names returned the 2020/2023 results and generic weighted automata antecedents, not an exact later resolution. Own main source query 2008.04667 returned zero before work. WRS raw index returned zero exact source IDs and only two unambiguous finite automata titles, Threshold resolvability and State budgets/partition rules, distinct; AIRR exact queries returned zero. The classical Seidl field-linear technique is explicitly credited; this is a new application to a specific published open upper bound subject to further prior checking, not a first general tree-automata equivalence or matrix closure algorithm. No claim about equivalence of arbitrary UCFGs, UCFG universality, or reverse-direction UFA⊆CFG. No external outreach.

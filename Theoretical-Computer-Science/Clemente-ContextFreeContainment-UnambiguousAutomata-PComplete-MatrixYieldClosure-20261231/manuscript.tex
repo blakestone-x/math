@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Ptime}{\mathsf P}
+\newcommand{\EXPTIME}{\mathsf{EXPTIME}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\spn}{\operatorname{span}}
+\title{Polynomial-time containment of context-free grammars\\in unambiguous finite automata}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic polynomial-time algorithm for deciding whether the language of an arbitrary context-free grammar is contained in the language of an unambiguous finite automaton. The problem is \(\Ptime\)-complete and a failing instance admits a polynomial-size, constructible compressed word witness. The algorithm uses a finite-dimensional algebra of word transition matrices over the two-element field, with independent word images attached to grammar nonterminals. This applies classical weighted-tree-automata equivalence to the containment question raised by Clemente (2020), whose later reported upper bound was \(\mathsf{coRP}^{\mathsf{PP}}\). The same method covers any fixed ambiguity bound on the finite automaton.
+\end{abstract}
+
+\section{Source and scope}
+Clemente \cite[Theorem 9, Fig.~1 and Section 5]{cle} reduces containment of arbitrary context-free grammars in unambiguous finite automata to universality of unambiguous context-free grammars. In the discussion on printed pp.~40--41 he singles out the containment problem and motivates seeking a polynomial-time algorithm. Subsequently Balaji, Clemente, Nosan, Shirmohammadi and Worrell \cite[p.~2, following Corollary 4]{bal} put this problem in \(\mathsf{coRP}^{\mathsf{PP}}\).
+
+We resolve this containment problem using the classical finite-field linear closure principle for weighted tree automata due to Seidl \cite[Theorem 4.2]{sei}, recalled in Maru\v{s}i\'{c} and Worrell \cite[Proposition 11]{mw}. The new application is to language inclusion in the specified direction, not the general tree-automata equivalence method. The direct proof below has genuine polynomial bit complexity over a fixed finite field. It makes no assumption on the ambiguity of the context-free grammar and no claim about universality or equivalence of arbitrary unambiguous context-free grammars.
+
+\begin{theorem}
+Given an arbitrary finite context-free grammar \(G\) and a promised unambiguous finite automaton \(A\) over the same finite alphabet, deciding \(L(G)\subseteq L(A)\) is \(\Ptime\)-complete under deterministic logspace many-one reductions. Upon failure one can output a polynomial-size straight-line program for a word in \(L(G)\setminus L(A)\) in deterministic polynomial time.
+\end{theorem}
+
+\section{Finite-dimensional closure on grammar yields}
+
+\begin{lemma}
+Let \(F\) be a fixed finite field, and let each terminal \(a\) have a matrix \(M_a\in \Mat_d(F)\). For \(w=a_1\cdots a_\ell\), put \(M(w)=M_{a_1}\cdots M_{a_\ell}\), with \(M(\varepsilon)=I\). Given an arbitrary context-free grammar \(G\), a row \(\lambda\), a column \(\rho\), and \(c\in F\), one can decide whether
+\[
+ \lambda M(w)\rho=c\qquad\text{for every }w\in L(G)
+\]
+in deterministic polynomial time, with a polynomial-size compressed witness upon failure.
+\end{lemma}
+
+\begin{proof}
+Binarize \(G\) by replacing terminals in long rules by auxiliary nonterminals and splitting right-hand sides longer than two into chains of binary rules. Retain unary, terminal, and empty rules. Thus rules have forms
+\[
+ U\to VW,\qquad U\to V,\qquad U\to a,\qquad U\to\varepsilon.
+\]
+Let \(N\) and \(P\) be the numbers of nonterminals and productions in this polynomial-size grammar.
+
+Use the algebra \(B=\Mat_d(F)\oplus F\), with componentwise addition and bilinear product\[ (X,x)(Y,y)=(XY,xy). \] Its dimension is \(D=d^2+1\). The map \(m(w)=(M(w),1)\) satisfies \(m(uv)=m(u)m(v)\).
+
+For each nonterminal \(U\), maintain a list \(B_U\) of independent elements of \(B\), initially empty. Repeatedly scan all productions, attempting the following insertions into \(B_U\):
+\begin{itemize}
+\item[$\bullet$] for \(U\to a\) or \(U\to\varepsilon\), the image of the corresponding terminal or empty word;
+\item[$\bullet$] for \(U\to V\), each entry of \(B_V\);
+\item[$\bullet$] for \(U\to VW\), the product of each pair of entries of \(B_V,B_W\).
+\end{itemize}
+Take finite snapshots of child lists for each rule.\newline Insert a candidate only if it is outside the current span, using Gaussian elimination; keep the genuine candidate, not its row-reduced replacement. Every stored entry is the image of a word derived from its associated nonterminal. Each list has at most \(D\) entries, so there are at most \(ND\) insertions, and at most \(ND+1\) full scans before a scan makes no insertion. A scan checks at most \(PD^2\) candidates. Matrix products and independence tests cost polynomially many bit operations because \(F\) is fixed.
+
+At termination write \(S_U=\spn B_U\). The actual-word invariant gives
+\[
+ S_U\subseteq \spn\{m(w):U\Rightarrow^*w\}.
+\]
+For the reverse containment, induct on the height of an arbitrary finite derivation tree. In the terminal and empty rule cases the corresponding image belongs to \(S_U\). Unary rules give \(S_V\subseteq S_U\). For a binary rule, every product of basis entries from \(B_V,B_W\) belongs to \(S_U\); bilinearity implies \(xy\in S_U\) for all \(x\in S_V,y\in S_W\). Thus the image of every derived word is in \(S_U\), proving equality.
+
+The functional \((X,x)\mapsto\lambda X\rho-cx\) is linear. It vanishes on every generated word image exactly when it vanishes on the start list. This also handles the empty language, whose start list is empty.
+
+For each inserted element record its rule and pointers to the previously stored child entries used to obtain it. The pointers decrease strictly in chronological insertion order, including when grammar rules are recursive. A failing start entry yields an acyclic derivation DAG with at most \(ND\) nodes and at most two child pointers per node. Unfolding gives an actual derivation tree, whose word yield is represented by a straight-line program with the same DAG. A verifier checks the rule labels and computes word images bottom-up, never expanding the potentially exponential-length witness.
+\end{proof}
+
+\section{From word counts modulo two to language containment}
+
+\begin{proof}[Proof of Theorem 1]
+First suppose \(A\) has no \(\varepsilon\)-transitions. Work over \(F=\F_2\). Let \((M_a)_{ij}\) count the \(a\)-labelled transitions from \(i\) to \(j\) modulo two, and take the initial-state indicator row \(\lambda\) and final-state indicator column \(\rho\). By matrix multiplication \(\lambda M(w)\rho\) counts accepting runs modulo two. In an unambiguous automaton the integer count is either zero or one, so acceptance is equivalent to \(\lambda M(w)\rho=1\). Apply Lemma 2 with \(c=1\).
+
+If there are \(\varepsilon\)-transitions, remove states not on any successful run. An empty trimmed automaton accepts no word. Otherwise its epsilon-edge subgraph is acyclic: traversing an epsilon-cycle one extra time on a successful run would produce another successful run for the same word. Let \(E\) be its epsilon path adjacency matrix, so \(E^d=0\). Set \(E^*=I+E+\cdots+E^{d-1}\) and use initial row \(\lambda E^*\), letter matrices \(M_a=E_aE^*\), final column \(\rho\), where \(E_a\) counts \(a\)-edges. Each accepting run has a unique decomposition into an initial epsilon path followed by one letter edge and an epsilon path for each input letter. This counts exactly the same accepting runs modulo two, including on empty input. The polynomial algorithm and compressed witness now apply without computing a complement or a deterministic automaton.
+
+For hardness, reduce from the complement of monotone Boolean circuit value, which is \(\Ptime\)-complete under logspace reductions. For a fan-in-two monotone circuit, use one nonterminal per gate. True inputs have rule \(U\to a\) for a single fixed terminal and false inputs have no production. OR gates have one unary rule for each predecessor; AND gates have a binary rule concatenating the two predecessor nonterminals. By induction a nonterminal generates a word precisely when the corresponding gate is true. The grammar is empty precisely when the circuit output is false. Pair it with the constant-size empty-language DFA, which is unambiguous. This is a logspace reduction, even over a unary alphabet.
+\end{proof}
+
+\section{Fixed bounded ambiguity and the growing-bound contrast}
+
+\begin{corollary}
+For every fixed positive integer \(k\), containment of an arbitrary context-free grammar in a promised \(k\)-ambiguous finite automaton is \(\Ptime\)-complete, with polynomial-size constructible compressed counterexamples.
+\end{corollary}
+\begin{proof}
+Use a fixed prime \(p>k\) and work in \(\F_p\). The same path-count construction applies, including epsilon transitions (a productive epsilon-cycle contradicts finite ambiguity). The count \(b(w)=\lambda M(w)\rho\) is an integer in \(\{0,\ldots,k\}\) read in \(\F_p\). The polynomial
+\[
+ Q(X)=\prod_{j=1}^k(X-j)=\sum_{s=0}^k q_sX^s
+\]
+vanishes on \(b(w)\) exactly when the word is accepted. Set
+\[
+ N_a=\bigoplus_{s=0}^k M_a^{\otimes s},
+ \quad L=(q_s\lambda^{\otimes s})_{s=0}^k,
+ \quad R=(\rho^{\otimes s})_{s=0}^k,
+\]
+using block rows and columns and the zero-fold tensor equal to scalar one. Then \(LN(w)R=Q(b(w))\), also for empty words. The block dimension \(\sum_{s=0}^kd^s\) is polynomial for fixed \(k\). Apply Lemma 2 with target value zero. Hardness again uses the empty DFA.
+\end{proof}
+
+\paragraph{Growing ambiguity.}
+For comparison, a classical consequence of Swernofsky and Wehar's intersection theorem \cite{sw}, as explicitly stated in Lohrey, Rosowski and Zetzsche \cite[p.~4]{lr}, is \(\EXPTIME\)-completeness without a fixed ambiguity bound, even when the right automaton is a disjoint union of input DFAs. Indeed, for a list of complete DFAs \(D_i\), form the disjoint union of their final-state complements. Each word has at most the number of components many accepting runs, and inclusion of \(L(G)\) in the union holds exactly when \(L(G)\cap\bigcap_i L(D_i)\) is empty. The cited theorem gives the hardness even for a fixed CFG. The upper bound is ordinary subset complementation followed by CFG--DFA intersection and emptiness. This comparison is a direct consequence of the cited prior work, not a new hardness theorem for unrestricted automata.
+
+The fixed-bound polynomial exponent may depend on \(k\). In particular, the tensor argument alone does not give fixed-parameter tractability in the ambiguity bound. Nor can one infer positivity of unrestricted accepting-run counts from a fixed modular residue: those counts may cancel modulo the chosen prime.
+
+\begin{thebibliography}{9}
+\bibitem{cle} L. Clemente, On the complexity of the universality and inclusion problems for unambiguous context-free grammars, EPTCS 320 (2020), 29--43. \href{https://arxiv.org/abs/2008.04667}{arXiv:2008.04667}.
+\bibitem{bal} N. Balaji, L. Clemente, K. Nosan, M. Shirmohammadi and J. Worrell, Multiplicity problems on algebraic series and context-free grammars, 2023. \href{https://arxiv.org/abs/2304.14145}{arXiv:2304.14145}.
+\bibitem{sei} H. Seidl, Deciding equivalence of finite tree automata, SIAM J. Comput. 19(3) (1990), 424--437. \href{https://doi.org/10.1137/0219027}{doi:10.1137/0219027}.
+\bibitem{mw} I. Maru\v{s}i\'{c} and J. Worrell, Complexity of equivalence and learning for multiplicity tree automata, JMLR 16 (2015), 2465--2500. \href{https://jmlr.org/papers/volume16/marusic15a/marusic15a.pdf}{Author manuscript}.
+\bibitem{sw} J. Swernofsky and M. Wehar, On the complexity of intersecting regular, context-free, and tree languages, ICALP 2015, Part II, LNCS 9135, 414--426. \href{https://doi.org/10.1007/978-3-662-47666-6_33}{doi:10.1007/978-3-662-47666-6\_33}.
+\bibitem{lr} M. Lohrey, A. Rosowski and G. Zetzsche, Membership problems in finite groups. \href{https://arxiv.org/abs/2206.11756}{arXiv:2206.11756}; J. Algebra (2025), \href{https://doi.org/10.1016/j.jalgebra.2025.03.011}{doi:10.1016/j.jalgebra.2025.03.011}.
+\end{thebibliography}
+\end{document}
