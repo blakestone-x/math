@@ -38,7 +38,7 @@ For completeness this Galton–Watson total progeny T has an exponential-tail bo
 $$\sum_{j=1}^{m-1}Y_j\ge m-1.$$
 For λ>0,
 $$\mathbb{E} e^{\lambda Y_j}=(1+p(e^\lambda-1))^n\le e^{c(e^\lambda-1)}.$$
-Since c<1, choose λ>0 small enough that a_0=λ−c(e^\lambda−1)>0. Markov's inequality gives P(T≥m)≤e^−a_0(m−1). All total-progeny moments are uniformly finite, proving the lemma. No independence of two component sizes is needed later.
+Since c<1, choose λ>0 small enough that $a_0=\lambda-c(e^\lambda-1)>0$. Markov's inequality gives P(T≥m)≤e^−a_0(m−1). All total-progeny moments are uniformly finite, proving the lemma. No independence of two component sizes is needed later.
 
 ## 3. Edge martingale and higher moments
 
