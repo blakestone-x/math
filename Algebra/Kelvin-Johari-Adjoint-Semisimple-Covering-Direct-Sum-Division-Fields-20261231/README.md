@@ -14,3 +14,5 @@ Analytical proof, no computational or formalization claim. External priority and
 ## Verification
 
 The core A–C results passed independent analytical review (complete cold review and root reconstruction; Theorem C also separately reviewed). The six-page PDF compiled in two passes with all cross-references resolved. No optional Hilbertian extension is included.
+
+[Stronger all-Dynkin-type classification over every characteristic-zero Hilbertian field](All-Hilbertian-All-Dynkin-Types/README.md). Uses the full generic Weyl group obstruction; no arbitrary non-Hilbertian classification.

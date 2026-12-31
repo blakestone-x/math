@@ -1,0 +1,8 @@
+# All-interval Gaussian functional limit at a moving temporal boundary
+
+As A→0 and δ/A→0, the conditional explained fields for all normalized strips [A+δu,A+δv], after normalization A^(1/3) δ^(-2/3), converge jointly in C of the compact interval triangle. The continuous Gaussian limit has covariance Γ_jk |I∩J|^(4/3), where Γ is the exact boundary density-square grouped-derivative Gram matrix. This is the joint vanishing-onset and diverging-ratio regime; finite-ratio Gaussianity is not asserted.
+
+The main joint central limit step uses an exact common spatial normalization for every substrip and the mixing of the actual common ambient landscape, including overlapping strips. The existing commuting-projection tightness proof then applies, and the [separately audited continuous-modification theorem](https://github.com/blakestone-x/math/tree/7b53b5b4836faae4d8fc16a6a55a9a24dad2b82d/Probability/Kelvin-Himwich-Directed-Landscape-Exact-Temporal-Boundary-Variance-Scaling-20261231/Finite-Boundary-All-Interval-Continuous-Functional-Limit) yields convergence of actual continuously modified fields.
+
+[Exact moving-boundary single-strip parent](https://github.com/blakestone-x/math/tree/e39146ce0a0fff48568b88caf6d6d32bb341fd91/Probability/Kelvin-Himwich-Directed-Landscape-Exact-Temporal-Boundary-Variance-Scaling-20261231/Exact-Moving-Boundary-Grouped-Density-Gaussian-Limit) · [Fixed-interior all-interval parent](https://github.com/blakestone-x/math/tree/e83eefb60996c9e74d0cf16203dbdbcf97bd1cd3/Probability/Kelvin-Himwich-Directed-Landscape-Exact-Temporal-Boundary-Variance-Scaling-20261231/Uniform-All-Interval-Functional-Gaussian-Limit)
+

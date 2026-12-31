@@ -40,3 +40,7 @@ Source: [Zoe Himwich, arXiv:2612.49129v1](https://arxiv.org/abs/2612.49129v1), T
 [Exact all-interior multigeodesic resampling variance and coalescence clusters](Exact-All-Interior-Multigeodesic-Random-Cluster-Resampling/README.md).
 
 [Continuous all-interval functional limit at the finite temporal boundary scale](Finite-Boundary-All-Interval-Continuous-Functional-Limit/README.md).
+
+[Continuous all-interval Gaussian limit at a moving diverging-ratio boundary](Moving-Boundary-All-Interval-Continuous-Gaussian-Limit/README.md).
+
+[All-endpoint joint local-group resampling and Gaussian limit at a moving boundary](Moving-Boundary-All-Endpoints-Joint-Local-Groups-Gaussian/README.md).
