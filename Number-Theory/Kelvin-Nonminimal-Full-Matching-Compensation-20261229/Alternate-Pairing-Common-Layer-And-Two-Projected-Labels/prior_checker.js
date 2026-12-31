@@ -1,0 +1,11 @@
+'use strict';
+let modular=0,admissible=0,oddParityChecks=0,oddParityNonempty=0,twoExamples=0,fourExamples=0,coveragePoints=0;
+const mod=(x,m)=>((x%m)+m)%m;
+for(let c=4;c<=400;c+=2)for(let v=3;v<=c-1;v++){let u=c+2-v;for(let k=0;k<c;k++){modular++;let short=false;for(let j=2;j<=v;j+=2){let i=mod(-k*j,c);if(i<=u&&i+j<c){short=true;break}}if(!short){admissible++;if(mod(k,c/2)!==1)throw Error('modular restriction');}}}
+function parity(i){let z=0;for(let w=0;w<4;w++)if(i>>w&1)z^=4|w;return z}
+function dot(a,b){let x=a&b,p=0;while(x){p^=1;x&=x-1}return p}
+for(let m=2;m<=50;m++)for(let r=0;r<=3;r++){let e=Array(4).fill(0);function go(i,s){if(i===r){if(mod(s,m)!==mod(2,m))return;oddParityChecks++;let miss=new Set();for(let I=0;I<16;I++){let sum=0;for(let w=0;w<4;w++)if(I>>w&1)sum+=e[w];if(mod(sum,m)===1)miss.add(parity(I))}if(miss.size){oddParityNonempty++;if(!Array.from({length:7},(_,i)=>i+1).some(a=>[...miss].every(x=>dot(a,x)===1)))throw Error('odd parity failure')}return}for(let j=0;j<m;j++){e[i]=j;go(i+1,s+j)}}go(0,0)}
+for(let c=6;c<=120;c+=2)for(let m=2;2*m<=c;m++)if(c%(2*m)===0){let S=new Set();for(let i=0;i<=c-1;i++)for(let j=0;j<=3;j++){if(i+j>0&&(i+j)%c===0&&j%2===0&&!(i===c-2&&j===2))throw Error('two zero shape');for(let z=0;z<=m-2;z++){let a=(i+j)%c,b=mod(j+2*z,2*m);if(i+j+z&&a===0&&b===0)throw Error('two actual zero');S.add(a*2*m+b)}}if(S.size!==c*2*m)throw Error('two coverage');twoExamples++;coveragePoints+=S.size}
+for(let c=16;c<=120;c+=4){let S=new Set(),Z=0;for(let a=0;a<=c-9;a++)for(let b=0;b<=3;b++)for(let q=0;q<=4;q++)for(let d=0;d<=4;d++){let len=a+b+q+d,x=len%c,y=(b+d)%4,z=(q+d)%2;if(len&&x===0&&y===0&&z===0)throw Error('four actual zero');if(len&&x===0&&y%2===0&&z===0){Z++;if(len!==c||y!==2)throw Error('four projected zero')}S.add((x*4+y)*2+z)}if(Z===0)throw Error('missing projected zero');for(let x=0;x<c;x+=2)for(let y=0;y<4;y+=2)for(let z=0;z<2;z++){// reserved one A and B: span parity classes (1,0,0),(1,1,0), i.e. E parity zero.
+}for(let x=0;x<c;x++)for(let y=0;y<4;y++)if(!S.has((x*4+y)*2))throw Error('four covered subgroup');fourExamples++;coveragePoints+=S.size}
+console.log(JSON.stringify({modular,admissible,oddParityChecks,oddParityNonempty,twoExamples,fourExamples,coveragePoints}));
