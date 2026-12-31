@@ -14,3 +14,5 @@ The manuscript credits Winter's original reconstruction question and Stepho's re
 **Sharp small-vertex theorem:** [Reconstruction through d+3 vertices, with an arbitrary-dimensional competitor](Sharp-Vertex-Excess-Three-Arbitrary-Competitor-Dimension/) proves every counterexample requires at least max(dim P, dim Q)+4 vertices. Sharp for dimensions at least five by Stepho's prior explicit examples.
 
 **Universal structural restrictions:** [Signed inertia and rank-four rook graphs](Universal-Gram-Discrepancy-Inertia-Rank-Four-Rook-Structure/) classifies necessary Gram discrepancy signs and exact rank-four support structure, across arbitrary dimensions.
+
+**Sharp support obstruction:** [Two moved vertices cannot produce a collision](Universal-Sharp-Discrepancy-Vertex-Cover-Three/) proves every nonzero discrepancy support has vertex cover at least three, across arbitrary dimensions. Stepho's original construction shows sharpness.
