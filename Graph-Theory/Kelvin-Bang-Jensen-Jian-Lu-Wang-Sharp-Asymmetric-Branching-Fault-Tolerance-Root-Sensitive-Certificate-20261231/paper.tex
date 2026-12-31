@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Sharp asymmetric fault tolerance for mixed spanning branchings\\and root-sensitive cut certificates}
+\author{Kelvin Math Research}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bang--Jensen, Jian, Lu and Wang established a sufficient cut criterion for packing arc-disjoint in- and out-branchings and a sharp deletion tolerance for equal numbers of the two types. We extend the sharp deletion tolerance to arbitrary positive numbers $p,q$: at connectivity $p+q+\max(p,q)$, any $\max(p,q)$ arc failures can be tolerated with arbitrary prescribed roots. This follows from a root- and orientation-sensitive characterization of the auxiliary-vertex certificate in their spanning-forest lemma. We also handle arbitrary prescribed root sets, including some fixed auxiliary choices, and give a min-cut implementation for producing the certificate. The auxiliary covering min--max principle is classical; we do not claim a necessary cut characterization of the mixed branching packing problem itself.
+\end{abstract}
+\section{The source lemma}
+All digraphs are finite and nonempty, with parallel arcs permitted and counted with multiplicity. Write $d^-(X),d^+(X)$ for the entering and leaving cut degrees. For $p,q>0$, choose nonempty prescribed root sets $O_i$ and $I_j$, respectively for $p$ out-forests and $q$ in-forests. Put
+\[
+ a(X)=\#\{i:O_i\cap X=\varnothing\},\qquad
+ b(X)=\#\{j:I_j\cap X=\varnothing\}.
+\]
+Bang--Jensen--Jian--Lu--Wang \cite[Lemma 3.1]{source} assign auxiliary sets $W_i^+,W_j^-$: a nonsingleton root set must use itself as auxiliary, while a singleton root set can use any singleton auxiliary. If $c(X)$ counts auxiliary sets disjoint from $X$, their lemma states that
+\begin{equation}\label{sourcecut}
+ d^-(X)\ge a(X)+c(X),\qquad
+ d^+(X)\ge b(X)+c(X)
+\quad(\varnothing\ne X\subseteq V)
+\end{equation}
+suffices for all the prescribed spanning forests to be pairwise arc-disjoint. Singletons as roots yield branchings. The lemma and its packing proof are source results, not proved here.
+\section{A root-sensitive auxiliary covering criterion}
+Some singleton auxiliaries may already be fixed. Let $F$ be the number of remaining free singleton auxiliary choices, and $c_0(X)$ count all fixed auxiliary sets disjoint from $X$ (including the mandatory nonsingleton sets). Define for nonempty $X\subseteq V$
+\[
+ \begin{aligned} h^-(X)&=F+a(X)+c_0(X)-d^-(X),\\
+ h^+(X)&=F+b(X)+c_0(X)-d^+(X),\\
+ h(X)&=\max(0,h^-(X),h^+(X)).\end{aligned}
+\]
+In particular $h(V)=F$. Set $h(\varnothing)=0$.
+\begin{theorem}\label{forest}
+The free singleton auxiliaries can be chosen to satisfy \eqref{sourcecut} if and only if
+\begin{equation}\label{packcut}
+ \sum_{X\in\mathcal X}h(X)\le F
+\end{equation}
+for every family $\mathcal X$ of pairwise disjoint nonempty proper subsets of $V$. Whenever this holds, the prescribed rooted forests have the arc-disjoint packing guaranteed by the source lemma. This is an exact characterization of the auxiliary certificate, not of packing existence.
+\end{theorem}
+Here is a direct proof, also establishing the following slightly more general covering calculation. The abstract skew-supermodular degree-cover min--max and greedy principle are classical: see Bang-Jensen--Frank--Jackson \cite{bfj} and Bern\'ath--Kobayashi \cite[Theorem 5 and Corollary 6]{bk}. We include the elementary specialization to make the exact directional and root-dependent inequalities transparent.
+\begin{lemma}\label{cover}
+The minimum cardinality of a vertex multiset $M$ satisfying $m(X)\ge h(X)$ for all nonempty $X\subseteq V$, where $m(X)$ is its multiplicity in $X$, equals
+\[
+ \max_{\mathcal X}\sum_{X\in\mathcal X}h(X),
+\]
+where the maximum is over all pairwise disjoint nonempty subsets, including the possibility $\{V\}$. Every inclusion-minimal covering multiset attains this minimum. The same minimum is attained over nonnegative real vertex weights.
+\end{lemma}
+\begin{proof}
+The sum over any disjoint family is a lower bound even for real weights. Start from a feasible integer multiset, which exists by taking sufficiently many copies of every vertex, and remove copies until inclusion-minimal. Each positive-multiplicity vertex then belongs to a nonempty tight set $X$ with $m(X)=h(X)$; otherwise one copy could be deleted. Choose a family of tight sets covering all positive-multiplicity vertices with minimum sum of set cardinalities. Nested distinct sets cannot occur, because the smaller set could be omitted.
+
+Suppose distinct tight sets $X,Y$ intersect. They are not nested. They may be assumed to have positive demand, since zero-multiplicity sets can be omitted. Select a maximizing direction for each. The functions counting root and auxiliary sets disjoint from a set are nonincreasing and intersecting-supermodular. If both maximizing directions agree, the corresponding $h^-$ or $h^+$ is intersecting-supermodular by cut submodularity. Consequently
+\[
+ h(X)+h(Y)\le h(X\cap Y)+h(X\cup Y)
+ \le m(X\cap Y)+m(X\cup Y)=m(X)+m(Y).
+\]
+Both inequalities are equalities, and the union is tight (including when it is $V$). Replacing the two sets by their union reduces the sum of cardinalities.
+
+If their directions differ, without loss of generality $h^-$ maximizes on $X$ and $h^+$ on $Y$. Cut submodularity applied to $X,V\setminus Y$ gives
+\[
+ d^-(X)+d^+(Y)\ge d^-(X\setminus Y)+d^+(Y\setminus X).
+\]
+The root-set and fixed-auxiliary disjointness counts cannot decrease upon shrinking sets. Thus
+\[
+ h(X)+h(Y)\le h(X\setminus Y)+h(Y\setminus X)
+ \le m(X\setminus Y)+m(Y\setminus X)\le m(X)+m(Y).
+\]
+Again equality holds throughout. In particular $m(X\cap Y)=0$ and both differences are tight; replacing the original two sets by their differences, discarding zero-multiplicity ones, preserves coverage and strictly reduces total cardinality. This is also impossible. Hence the chosen cover is disjoint and its tight demand sum equals the cardinality of $M$. This proves the minimum formula and all claims.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{forest}]
+Represent the free singleton choices by a multiset of size $F$. Then $c(X)=c_0(X)+F-m(X)$, so \eqref{sourcecut} is precisely $m(X)\ge h(X)$. By Lemma~\ref{cover}, \eqref{packcut} and $h(V)=F$ are equivalent to a covering multiset of size $F$ (if needed add copies). Apply the source lemma.
+\end{proof}
+The criterion is effectively checkable in polynomial time in the explicit input sizes. For example the $h^-$ feasibility test is
+\[
+ d^-(X)+m(X)+\#\{O_i:O_i\cap X\ne\varnothing\}
+ +\#\{\text{fixed auxiliaries intersecting }X\}\ge F+p+f_0,
+\]
+where $f_0$ counts the fixed auxiliaries. Add a super-source with arcs of capacity $m(v)$ to each original vertex $v$. For each of the counted root or auxiliary sets $S$, add a new node $r_S$ with a source arc of capacity one and arcs $r_S\to v$ for $v\in S$ of capacity larger than the sum of all finite capacities. A sink side $X$ of original vertices then pays exactly one for every such set intersecting $X$ after minimizing over the new nodes. Original arcs carry their multiplicities. Taking each original vertex in turn as sink tests all nonempty $X$ by minimum cuts; reverse original arcs and use the in-root sets for $h^+$. The prohibitively large capacities can be any integer exceeding the sum of the other capacities, so they introduce no approximation. A feasible initial multiset with at most $F+\max(p,q)+f_0$ copies per vertex suffices. Greedily delete feasible copies until minimal, using polynomially many cut tests, and Lemma~\ref{cover} proves optimality. This constructs the auxiliary certificate; the forest-packing theorem itself is the source lemma.
+\section{Prescribed branchings and freely chosen paired roots}
+Let $p,q>0$ and $0\le r\le \min(p,q)$. Prescribe $p-r$ out-roots and $q-r$ in-roots, and allow $r$ further pairs of corresponding in/out roots to be jointly chosen. Put $P=p+q$, and let $R_o(X),R_i(X)$ count the respective prescribed roots in $X$, with multiplicity. Set
+\begin{equation}\label{rootdemand}
+ h(X)=\max\{0,P+p-R_o(X)-d^-(X),
+                   P+q-R_i(X)-d^+(X)\}.
+\end{equation}
+\begin{corollary}\label{paired}
+There is a choice of all free paired roots and all singleton auxiliaries satisfying \eqref{sourcecut} if and only if every disjoint family of nonempty proper subsets satisfies
+\[
+ \sum_{X\in\mathcal X}h(X)\le P+r.
+\]
+Such a certificate yields the desired mixed branching pack.
+\end{corollary}
+\begin{proof}
+A multiset of $P+r$ vertex tokens can be divided into $r$ freely chosen paired roots and $P$ auxiliary singleton vertices. The sum of the out-root and auxiliary cut counts is $P+p-R_o(X)-m(X)$; the corresponding in-root sum is $P+q-R_i(X)-m(X)$. Hence \eqref{sourcecut} is equivalent to this covering demand. The previous uncrossing argument applies without change, now using modular prescribed-root counts; $h(V)=P+r$. Conversely any such root and auxiliary choices combine into a covering multiset of this size.
+\end{proof}
+The source Theorem 4.2 follows by using the weaker root-blind bound $h(X)\le \max(0,\ell-\min(d^-(X),d^+(X)))$ on proper sets, where $\ell=P+\max(p,q)$. The difference between the two directions matters in the next result.
+\section{Sharp asymmetric deletion tolerance}
+\begin{theorem}\label{fault}
+Let $p,q>0$, $P=p+q$, $L=\max(p,q)$ and $\ell=P+L$. If a digraph is $\ell$-arc-strong, then deleting any at most $L$ arcs still leaves $p$ out-branchings and $q$ in-branchings with any prescribed roots, all pairwise arc-disjoint. The deletion bound $L$ is best possible, already for simple bidirected digraphs.
+
+If $r$ paired roots are instead freely chosen as in Corollary~\ref{paired}, at least $L+\lfloor r/2\rfloor$ arbitrary deletions can be tolerated. No sharpness is asserted in this free-root variant.
+\end{theorem}
+\begin{proof}
+Reverse all arcs if necessary, so $p\ge q$ and $L=p$. Let $D'$ be the residual digraph after deleting $t$ arcs. Define the demand \eqref{rootdemand} in $D'$. For any proper nonempty $X$, the original entering and leaving degrees were at least $\ell=P+p$. Consequently the two directional demands are bounded by
+\[
+ h^-(X)\le \#\{\text{deleted arcs entering }X\},\qquad
+ h^+(X)\le \#\{\text{deleted arcs leaving }X\}-(p-q),
+\]
+where the root counts only decrease the right sides. For any disjoint family discard zero demands and select a maximizing orientation. If only one orientation is selected, each deleted arc is counted at most once, and the demand sum is at most $t$. If both orientations occur, each deleted arc is counted at most twice and at least one $h^+$ demand pays the imbalance $p-q$. Hence the sum is at most $2t-(p-q)$. For $t\le p+\lfloor r/2\rfloor$, both bounds are at most $P+r$. Corollary~\ref{paired} proves the claimed packs, in particular the all-prescribed assertion for $r=0$.
+
+For sharpness of the latter assertion take the complete bidirected digraph on $\ell+1$ vertices. Its cut degree is $|X|(\ell+1-|X|)\ge\ell$ for every nonempty proper $X$. Fix distinct vertices $u,v$ and delete $p+1$ arcs leaving $u$, leaving outdegree $P-1$. Prescribe all out-roots at $u$ and all in-roots at $v$. Each branching would then contain a directed $u$--$v$ path, and the $P$ paths would be pairwise arc-disjoint. This is impossible with only $P-1$ arcs leaving $u$.
+\end{proof}
+The balanced case $p=q$ is exactly the prior source Corollary 4.3, including its sharpness construction. The asymmetric proof exploits the orientation-dependent loss $p-q$, which the root-blind undirected cut minimum does not record. The free-root statement includes the balanced free-pair consequence of the source Theorem 4.2.
+\section{A strict root-sensitive family}
+For each $k\ge1$ let $p=q=k$, $r=0$ and prescribe all roots at the same vertex $u$. Take the complete bidirected multigraph on $2k+1$ vertices and add $k-1$ additional copies of a directed Hamilton cycle. All singleton and complement cut degrees equal $3k-1$. For $2\le |X|\le 2k-1$ both cut degrees are at least $|X|(2k+1-|X|)\ge4k-2\ge3k$ when $k\ge2$; for $k=1$ no such set exists. Thus the root-sensitive demand in \eqref{rootdemand} is at most one, and vanishes on every set containing $u$. Any disjoint family of positive-demand sets has at most $2k$ members, so Corollary~\ref{paired} applies. In contrast the source root-blind Theorem 4.2 hypothesis fails on the family of all $2k+1$ singletons, whose sum of deficits is $2k+1>2k$. This gives strict improvement for arbitrarily many branchings.
+\section*{Scope}
+The result refines the exact auxiliary-set feasibility certificate in the source spanning-forest lemma and extends its balanced sharp deletion tolerance to arbitrary asymmetric prescribed packs. It does not determine the optimal unconditional arc-connectivity threshold in the source Conjecture 5.1, prove a general necessary condition for pack existence, or claim the free-root deletion bound optimal. The classical skew-supermodular covering theorem is prior work. No external review or exhaustive priority claim is asserted.
+\begin{thebibliography}{9}
+\bibitem{source} J. Bang-Jensen, Y. Jian, Y. Lu and Y. Wang, Arc-disjoint in- and out-branchings with prescribed roots, arXiv:2612.48751v1 (2026), \url{https://arxiv.org/html/2612.48751v1}.
+\bibitem{bfj} J. Bang-Jensen, A. Frank and B. Jackson, Preserving and increasing local edge-connectivity in mixed graphs, SIAM J. Discrete Math. 8 (1995), 155--178.
+\bibitem{bk} A. Bern\'ath and Y. Kobayashi, The generalized terminal backup problem, METR 2013--25, University of Tokyo, \S2.2, Theorem 5 and Corollary 6, \url{https://www.keisu.t.u-tokyo.ac.jp/data/2013/METR13-25.pdf}.
+\end{thebibliography}
+\end{document}
