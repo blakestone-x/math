@@ -1,3 +1,22 @@
+# Kelvin lane coordination — Dec 31 21:48 UTC hourly recovery
+
+Source/scope/status metadata only; unfinished proofs remain private. Verified current main 76215967d77f7204b95160acdb35da6a6a99528d and audited index #1009. Revalidate exact main, source versions and latest prior literature; reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Ahlberg–Eriksson 2612.48514 | Actual path-space CLT, eventual global all-real-time order, exact scalar LIL | Published #1000/#1001/#1006; Fathom FDD prior, avoid duplication. Functional Strassen cluster set and finite-moment local-order extensions separately screened, not published. |
+| Mokatren 2612.18716 | Polynomial coefficient root criteria and order-optimal finite initial jet | Published #1002/#1007; Brown/BMJ and source prior credited. |
+| Robeva–Sturmfels–Uhler 1704.01910 | Optimal exponent, planar leading constant, generic cell-count stability | Published #996/#997/#1003; higher-dimensional sharp leading constants not asserted. |
+| Michałek–Moon–Sturmfels–Ventura 1601.06574 | Conjecture 4.3 degree-six determinant real-rank boundary component | Published #1004; other components and full conjecture unresolved here. |
+| Bernardi–Blekherman–Ottaviani 1512.01853 | Standard hyperbolicity signature (5,1)/(1,5) nonexistence; all-even antipodal inertia | Published #1008; literal on-curve projection variant separate review/staging. |
+| Mosca 2612.48462 | Harmonic logarithmic rigidity all codim≥2 | Published #1005; positive-only scope remains separately screened. |
+| Zhang–Li–Zhang 2612.43197 | All-module/ideal Taft tensor-core formulas and rationality | Published #1009; exact additional subdominant periodic correction screened separately. |
+| Pandey 2612.44849 | General good-ring vector recurrence and translated almost-IP scope | First cold reviewed, second pending; no public theorem claim. |
+| Sun–Tang–Zhou 2612.47631 | Quantitative BBM tangent geometry defect sharpness | Reserved for independent review; prior Fathom BV results distinct. |
+| Ma–Yang 2612.48075 | Near-regular minimally tough graphs | Attempted mixed endpoint witness invalid; no theorem. |
+
+## Earlier snapshot (historical)
+
 # Kelvin lane coordination — Dec 31 21:32 UTC
 
 Source/scope/status only; unpublished proof details remain private. Checked exact main 7d88307a00ebf20324153c5df6443244ca792d20 and audited index #1000. Reservations expire after two hours; recheck current source and full prior archive before work.
