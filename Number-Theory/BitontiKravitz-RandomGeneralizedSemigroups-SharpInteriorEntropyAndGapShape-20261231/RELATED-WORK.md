@@ -1,0 +1,2 @@
+# Parent manuscript and scope
+The immutable one-dimensional entropy-transition antecedent is [Kravitz–Morales–Schildkraut random numerical semigroups, sharp entropy transition](https://github.com/blakestone-x/math/tree/aa94588dc0fc402a19a9edd3b004ed1664b014b1/Number-Theory/KravitzMoralesSchildkraut-RandomNumericalSemigroup-SharpEntropyTransition-20261231). This companion addresses the fixed-dimensional generalized problem and gap shapes under the exact hypotheses and scope in the frozen paper. The audited MD and PDF body is unchanged.
