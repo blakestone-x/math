@@ -9,3 +9,5 @@ The Mpemba effect is a reversal in the order of relaxation of two systems. For t
 - Every realizable exponential-polynomial distance-difference shape is characterized by a rank-two Schur–Horn coefficient budget, up to a common exponential damping factor.
 
 The construction uses strictly positive reversible rates and is compatible with symmetric Arrhenius barriers when the common prefactor is freely chosen. The result is specific to the weighted Hilbert metric; it does not claim experimental water-freezing behavior or universality across other distance measures.
+
+[Lean 4: exact rank-two orthonormal-basis diagonal realization](Lean/RankTwoDiagonal/README.md). The classical rank-two diagonal budget is proved constructively; the generator construction and prescribed-root theorem are given in the paper.

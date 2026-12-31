@@ -1,0 +1,263 @@
+import Lee.Core
+namespace Lee
+set_option maxHeartbeats 0
+set_option maxRecDepth 4096
+set_option linter.unusedSimpArgs false
+set_option linter.unnecessarySeqFocus false
+
+theorem Ishift_step (r b h j : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (hj : j < b-r+1) :
+    row (2*r) (cap r b h) (Ishift r j) = Ishift r (j+1) := by
+  apply row_eq
+  · intro i hi; simp [Ishift,shift,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem I_end (r b : ℕ) (hr : 2≤r) (hb : 3*r≤b) :
+    Ishift r (b-r+1) = II r b 0 := by
+  funext i
+  simp only [Ishift,II,shift,initRamp,block,clip,D,Ramp,U]
+  split_ifs <;> omega
+
+theorem I_begin (r : ℕ) : initRamp r (2*r-1) = Ishift r 0 := by
+  funext i
+  simp [Ishift,shift,initRamp,clip] <;> omega
+
+theorem II_step (r b h j : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (hj : j < r-1-h) :
+    row (2*r) (cap r b h) (II r b j) = II r b (j+1) := by
+  apply row_eq
+  · intro i hi; simp [II,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem II_end (r b h : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1) :
+    row (2*r) (cap r b h) (II r b (r-1-h)) = IIIramp r b h 0 := by
+  apply row_eq
+  · intro i hi; simp [IIIramp,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem IIIramp_step (r b h t : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (ht : t < r-1) :
+    row (2*r) (cap r b h) (IIIramp r b h t) = IIIramp r b h (t+1) := by
+  apply row_eq
+  · intro i hi; simp [IIIramp,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem IIIshift_begin (r b h : ℕ) :
+    IIIramp r b h (r-1) = IIIshift r b h 0 := by
+  funext i
+  simp [IIIshift,IIIramp,shift,block,clip] <;> omega
+
+theorem IIIshift_step (r b h j : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (hj : j < b-3*r+1+h) :
+    row (2*r) (cap r b h) (IIIshift r b h j) = IIIshift r b h (j+1) := by
+  apply row_eq
+  · intro i hi; simp [IIIshift,shift,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem III_end (r b h : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1) :
+    IIIshift r b h (b-3*r+1+h) = IV r b h 0 := by
+  funext i
+  simp only [IIIshift,IIIramp,IV,shift,block,clip,D,Ramp,U]
+  split_ifs <;> omega
+
+theorem IV_step (r b h j : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (hj : j < r-2+h) :
+    row (2*r) (cap r b h) (IV r b h j) = IV r b h (j+1) := by
+  apply row_eq
+  · intro i hi; simp [IV,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem IV_end (r b h : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1) :
+    row (2*r) (cap r b h) (IV r b h (r-2+h)) = V r b h 0 := by
+  apply row_eq
+  · intro i hi; simp [V,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem V_step (r b h s : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (hs : s < r-1) :
+    row (2*r) (cap r b h) (V r b h s) = V r b h (s+1) := by
+  apply row_eq
+  · intro i hi; simp [V,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem V_end (r b h : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1) :
+    row (2*r) (cap r b h) (V r b h (r-1)) = VIramp r b h 0 := by
+  apply row_eq
+  · intro i hi; simp [VIramp,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem VIramp_step (r b h t : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (ht : t < r-1) :
+    row (2*r) (cap r b h) (VIramp r b h t) = VIramp r b h (t+1) := by
+  apply row_eq
+  · intro i hi; simp [VIramp,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem VIshift_begin (r b h : ℕ) :
+    VIramp r b h (r-1) = VIshift r b h 0 := by
+  funext i
+  simp [VIshift,VIramp,shift,block,clip] <;> omega
+
+theorem VIshift_step (r b h j : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (hj : j < b-r+1-h) :
+    row (2*r) (cap r b h) (VIshift r b h j) = VIshift r b h (j+1) := by
+  apply row_eq
+  · intro i hi; simp [VIshift,shift,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem VI_end (r b h : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1) :
+    VIshift r b h (b-r+1-h) = VII r b h 0 := by
+  funext i
+  simp only [VIshift,VIramp,VII,shift,block,clip,D,Ramp]
+  split_ifs <;> omega
+
+theorem VII_step (r b h j : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1)
+    (hj : j < r-1) :
+    row (2*r) (cap r b h) (VII r b h j) = VII r b h (j+1) := by
+  apply row_eq
+  · intro i hi; simp [VII,block,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+
+theorem VII_end (r b h : ℕ) (hr : 2≤r) (hb : 3*r≤b) (hh : h≤1) :
+    row (2*r) (cap r b h) (VII r b h (r-1)) = initRamp r 0 := by
+  apply row_eq
+  · intro i hi; simp [initRamp,clip,show ¬i<2*r by omega]
+  · intro i hi
+    simp only [Ishift,II,IIIramp,IIIshift,IV,V,VIramp,VIshift,VII,initRamp,
+      shift,block,clip,D,Ramp,U,crowded,cand,cap,Nat.max_def]
+    by_cases hi0 : i=0
+    · subst i
+      simp only [Nat.zero_sub, Nat.sub_zero, Nat.add_zero, Nat.zero_add, true_or, and_true]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+    · have hip : i-1<2*r := by omega
+      simp only [hi,hip,if_true,hi0,false_or,true_and]
+      split_ifs <;> (try simp_all only [true_and,false_or,and_false,or_false]) <;> omega
+#print axioms Lee.Ishift_step
+#print axioms Lee.I_end
+#print axioms Lee.I_begin
+#print axioms Lee.II_step
+#print axioms Lee.II_end
+#print axioms Lee.IIIramp_step
+#print axioms Lee.IIIshift_begin
+#print axioms Lee.IIIshift_step
+#print axioms Lee.III_end
+#print axioms Lee.IV_step
+#print axioms Lee.IV_end
+#print axioms Lee.V_step
+#print axioms Lee.V_end
+#print axioms Lee.VIramp_step
+#print axioms Lee.VIshift_begin
+#print axioms Lee.VIshift_step
+#print axioms Lee.VI_end
+#print axioms Lee.VII_step
+#print axioms Lee.VII_end
+
+end Lee

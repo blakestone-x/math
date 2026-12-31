@@ -15,5 +15,5 @@ This extends Tony Lee's [MO519995](https://mathoverflow.net/questions/519995/can
 - [Exact author phase checker](checker.js)
 - [Independent literal-cell/DP checker](cold-checker.py)
 
-Two independent nonauthor internal analytical reviews passed. External peer review and first-priority certification are not claimed.
+- [Lean 4: complete all-even-width theorem and actual first-return orbits](Lean/AllEvenWidth/README.md). The exact `Lee.source_lee_collision` theorem covers the arbitrary parameters above; 121 source and fresh-import checks match.
 
