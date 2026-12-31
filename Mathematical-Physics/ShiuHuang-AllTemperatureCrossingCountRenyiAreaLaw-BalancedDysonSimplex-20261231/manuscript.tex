@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vecc}{\operatorname{vec}}
+\title{All-Temperature Crossing-Term-Count R\'enyi Area Laws for Canonical Gibbs Purifications}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Shiu and Huang proved that the canonical Gibbs purification obeys a strength-controlled R\'enyi area law exactly at orders \(\alpha\geq1/2\). For lower orders they obtained crossing-term-count bounds in commuting and high-temperature bounded-degree models, leaving the general case open. We prove a crossing-term-count-controlled bound for every finite inverse temperature and every \(\alpha>0\), with arbitrary internal Hamiltonians and no conditions on graph topology or degree. The proof uses a Dyson simplex with independent beta variables on a balanced binary tree, and controls complex-time expansions by normalized Schatten H\"older estimates. The balanced depth is logarithmic, so the resulting rank-one coefficient expansion has summable Schatten \(2\alpha\)-weights even for \(2\alpha<1\). This establishes the stated general term-count area law without altering the sharp threshold for strength-only laws.
+\end{abstract}
+
+\section{Statement}
+Let \(\mathcal H_L\), \(\mathcal H_R\) be finite-dimensional Hilbert spaces. Write a Hermitian Hamiltonian across their tensor product as
+\[
+ H=H_0+V,\qquad H_0=H_L\otimes I+I\otimes H_R,
+ \qquad V=\sum_{j=1}^R A_j\otimes B_j.
+\]
+Here \(H_L,H_R\) are Hermitian and the crossing decomposition is finite; individual factors need not be Hermitian. At inverse temperature \(\beta\geq0\), put \(t=\beta/2\), \(Z=\Tr e^{-2tH}\), \(Z_0=\Tr e^{-2tH_0}\). The normalized canonical purification is
+\[
+ \Psi_\beta=\frac{\vecc(e^{-tH})}{\sqrt Z}.
+\]
+Group the two copies of the left subsystem together and likewise the right; write \(\rho_{LL'}=\Tr_{RR'}|\Psi_\beta\rangle\langle\Psi_\beta|\). Its R\'enyi entanglement entropy is \(S_\alpha=(1-\alpha)^{-1}\log\Tr\rho_{LL'}^\alpha\), with the usual continuous limits.
+
+Shiu and Huang~\cite{shiu}, Definition~1, use the canonical purification above. Their Theorem~4 shows failure of a bound depending only on total crossing strength at orders \(0<\alpha<1/2\). Proposition~2 establishes term-count-controlled bounds in two restricted regimes. Section~VIII asks for general crossing-term-count bounds at these orders. We prove such a bound for arbitrary internal Hamiltonians.
+
+\begin{theorem}\label{main}
+Let \(0<\alpha<1/2\), \(p=2\alpha\), and
+\[
+ W_p=\sum_{j=1}^R(\|A_j\|_\infty\|B_j\|_\infty)^p.
+\]
+With, for example, \(C_p=1000(1-2^{-p})^{-3}\), one has
+\begin{equation}\label{bound}
+ \Tr\rho_{LL'}^\alpha\leq e^{pt\|V\|_\infty}
+ \left[1+\sum_{n=1}^\infty
+ \frac{\big(C_p t^p W_p [1+\log(n+1)]^2\big)^n}{(n!)^p}\right].
+\end{equation}
+The series converges for every finite \(t,W_p\), independently of both subsystem dimensions and the internal Hamiltonian norms.
+\end{theorem}
+
+The root test follows from \((n!)^{1/n}\sim n/e\). In particular the right-hand side is finite for any fixed parameters. For orders \(\alpha\geq1/2\) one may use monotonicity of the R\'enyi entropy or the stronger results already proved in~\cite{shiu}.
+
+\begin{corollary}[General crossing-term-count area law]\label{count}
+For any \(k\)-local Hamiltonian in the model of~\cite{shiu} with local dimension at most \(d\), let \(B=|C(L)|\) be its number of crossing terms and \(\lambda=\sum_{\ell\in C(L)}\|h_\ell\|_\infty\) its crossing strength. For every fixed \(\alpha>0\) and finite \(\beta\), its canonical Gibbs purification has R\'enyi entropy bounded by a finite function of \((\alpha,\beta,B,\lambda,d,k)\) alone. In particular no restrictions on internal term strength, degree or topology are required.
+\end{corollary}
+\begin{proof}
+For \(0<p<1\), expand each crossing term in matrix units on the smaller of its two support factors. There are at most \(d^{2\lfloor k/2\rfloor}\) terms per expansion, each a product of a matrix unit of norm one and an operator of norm at most \(\|h_\ell\|_\infty\), because the latter is a matrix block of \(h_\ell\). Consequently for \(B\geq1\),
+\begin{equation}\label{Wp}
+ W_p\leq d^{2\lfloor k/2\rfloor}\sum_{\ell\in C(L)}\|h_\ell\|_\infty^p
+ \leq d^{2\lfloor k/2\rfloor} B^{1-p}\lambda^p,
+\end{equation}
+by scalar concavity, and \(\|V\|_\infty\leq\lambda\). Apply Theorem~\ref{main} and take \((1-\alpha)^{-1}\) times the logarithm. When \(B=0\) or \(\beta=0\) the purification is a product across the cut. Monotonicity covers larger orders.
+\end{proof}
+
+This corollary addresses the source's general term-count question. It does not assert linear dependence on \(B\), a strength-only bound for low orders, or a bound uniform as \(\beta\to\infty\) or \(\alpha\downarrow0\). The distinction from the entanglement of purification, which minimizes over purifications, is also important.
+
+\section{Complex-time Hilbert--Schmidt control}
+The mechanism does not use a bound on \(\|H_0\|_\infty\). We start with a dimension-free normalized estimate valid on an appropriate complex domain.
+
+\begin{lemma}\label{holder}
+Let \(s_0,\ldots,s_n\) be complex gaps with \(\Re s_i\geq0\) and \(\sum_i s_i=t>0\). Fix a crossing-factor word \((j_1,\ldots,j_n)\) and define
+\[
+ L(s)=e^{-s_0H_L}A_{j_1}e^{-s_1H_L}\cdots A_{j_n}e^{-s_nH_L},
+\]
+and \(R(s)\) similarly with \(H_R,B_j\). Write \(Z_L=\Tr e^{-2tH_L}\) and \(Z_R=\Tr e^{-2tH_R}\). Then
+\[
+ \|L(s)\|_2\leq\sqrt{Z_L}\prod_{i=1}^n\|A_{j_i}\|_\infty,
+ \qquad
+ \|R(s)\|_2\leq\sqrt{Z_R}\prod_{i=1}^n\|B_{j_i}\|_\infty .
+\]
+\end{lemma}
+\begin{proof}
+For each exponential choose Schatten exponent \(r_i=2t/\Re s_i\), interpreted as \(\infty\) if \(\Re s_i=0\). By normality and the spectral theorem,
+\(\|e^{-s_iH_L}\|_{r_i}=Z_L^{1/r_i}\) when \(r_i\) is finite; for a purely imaginary gap the exponential is unitary. The exponents obey \(\sum_i1/r_i=1/2\). Multi-factor Schatten H\"older, with exponent \(\infty\) for the crossing factors, gives the result. The same argument works on the right. No sign assumption on the internal energies is needed.
+\end{proof}
+
+\section{Balanced coordinates for the Dyson simplex}
+In finite dimensions, the Duhamel expansion yields
+\begin{equation}\label{dyson}
+ e^{-tH}=\sum_{n=0}^\infty\frac{(-t)^n}{n!}
+ \int_{\Delta_n}e^{-tg_0H_0}V e^{-tg_1H_0}\cdots V e^{-tg_nH_0}\,d\mu_n(g),
+\end{equation}
+where \(\Delta_n=\{g_i\geq0:\sum_{i=0}^n g_i=1\}\), and \(\mu_n\) is its uniform probability measure. This follows by iterating the Duhamel integral equation and using ordered-time gaps; the ordered integration simplex has volume \(t^n/n!\). In finite dimensions the expansion is norm convergent. The order-zero term is the uncoupled Gibbs operator. For each positive order expand all \(V\)'s into their tensor decomposition. Each crossing-factor word gives an integral of \(L(tg)\otimes R(tg)\).
+
+\begin{lemma}[Balanced simplex variables]\label{beta}
+For every \(n\geq1\), uniform simplex gaps \((g_0,\ldots,g_n)\) can be represented by independent variables \(U_v\sim\operatorname{Beta}(a_v,b_v)\), one for each of the \(n\) internal nodes of a binary tree of depth \(h\leq\lceil\log_2(n+1)\rceil\). Here \(a_v,b_v\) are the leaf counts in the two child subtrees. Each gap is a product of factors \(U_v\) or \(1-U_v\) along a root-to-leaf path. For any real center \(u\in(0,1)^n\), the complex polydisc
+\begin{equation}\label{polydisc}
+ |z_v-u_v|\leq r_v:=\frac{\min(u_v,1-u_v)}{8h}
+\end{equation}
+has \(\Re g_i(z)>0\) for every leaf, and \(\sum_i g_i(z)=1\).
+\end{lemma}
+\begin{proof}
+Recursively split the ordered list of \(n+1\) leaves into child lists of sizes differing by at most one. At each node split its mass into fractions \(U_v\) and \(1-U_v\). To see the distribution, take independent exponential random variables of mean one on the leaves and normalize by their total. The elementary sum-and-proportions change of variables gives the uniform simplex law independent of the total, which has gamma shape \(n+1\). At each subtree the two child totals have independent gamma laws with their respective leaf counts as shape. The sum-and-ratio change of variables gives independent gamma total and beta ratio. Induction on the tree proves that all ratios are independent, and reconstructing the proportions by their successive splits gives the claimed representation.
+
+Extend the leaf weights polynomially in the complex variables. Each factor \(z_v\) or \(1-z_v\) belongs to a disc of relative radius at most \(1/(8h)\) about its positive center. Its argument has magnitude at most \(\arcsin(1/(8h))\leq1/(4h)\). Every leaf weight is the product of at most \(h\) such factors, giving argument at most \(1/4<\pi/2\), so its real part is positive. Summing leaf weights gives one identically, because every split preserves its parent mass, also for complex variables.
+\end{proof}
+
+For any fixed crossing-factor word the matrix-valued functions \(L(tg(z)),R(tg(z))\) are holomorphic in all these variables. On every closed polydisc~\eqref{polydisc}, Lemma~\ref{holder} applies. The matrix-valued analytic bounds are normalized precisely by \(\sqrt{Z_L},\sqrt{Z_R}\), without requiring any control of imaginary-time growth in operator norm.
+
+\section{A summable rank-one expansion of each integral}
+We now establish the integrability estimate responsible for the small-order bound.
+
+\begin{lemma}\label{expansion}
+Let \(0<p<1\). For a fixed word \(j_1,\ldots,j_n\), \(n\geq1\), the normalized Dyson integral
+\[
+ \frac1{\sqrt{Z_0}}\int_{\Delta_n}L(tg)\otimes R(tg)\,d\mu_n(g)
+\]
+has an absolutely Hilbert--Schmidt-convergent expansion in rank-one operator tensors, whose sum of \(p\)-th powers of Hilbert--Schmidt norms is at most
+\begin{equation}\label{wordbound}
+ \left(C_p[1+\log(n+1)]^2\right)^n
+ \prod_{i=1}^n(\|A_{j_i}\|_\infty\|B_{j_i}\|_\infty)^p.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In each beta coordinate partition \((0,1/2]\) into dyadic shells \([2^{-l-1},2^{-l}]\), \(l\geq1\), and subdivide each into \(K=32h\) equal intervals. Mirror the partition about \(1/2\), ignoring boundaries of measure zero. If a cell interval has center \(c\), halfwidth \(\delta\), and lower endpoint of its shell \(a_0=2^{-l-1}\) before mirroring, then \(\delta=a_0/(2K)\) and \(\min(c,1-c)\geq a_0\). Thus \(\delta/r\leq 4h/K=1/8\) for the radius in~\eqref{polydisc}.
+
+At any node, the integer-shape beta density is
+\[
+ (a+b-1)\binom{a+b-2}{a-1} u^{a-1}(1-u)^{b-1}\leq a+b-1\leq n.
+\]
+The first inequality uses the binomial probability bound. Therefore each interval in shell \(l\) has beta mass at most \(\min(1,n2^{-l-1}/K)\). Set \(J=\lceil\log_2(n+1)\rceil\). For every node's law \(P_v\),
+\begin{align}
+ \sum_I P_v(I)^p
+ &\leq 2K\left[J+\sum_{l>J}(n2^{-l-1}/K)^p\right]\notag\\
+ &\leq 2K\left[J+(1-2^{-p})^{-1}\right]\notag\\
+ &\leq 384(1-2^{-p})^{-1}[1+\log(n+1)]^2.\label{mass}
+\end{align}
+Here \(h,J\leq2[1+\log(n+1)]\). The constants are deliberately conservative.
+
+Use the product partition on all beta coordinates. On each rectangular cell \(C\) with centers \(c_v\), halfwidths \(\delta_v\) and complex radii \(r_v\), expand separately:
+\[
+ L(tg(z))=\sum_{\nu\in\mathbb N^n} L_\nu(z-c)^\nu,\qquad
+ R(tg(z))=\sum_{\eta\in\mathbb N^n} R_\eta(z-c)^\eta.
+\]
+The iterated Cauchy coefficient formula, taking norms in the Hilbert--Schmidt spaces and using Lemmas~\ref{holder}--\ref{beta}, gives
+\[
+ \|L_\nu\|_2\leq \sqrt{Z_L}\prod_{i=1}^n\|A_{j_i}\|_\infty
+ \prod_v r_v^{-\nu_v},
+ \qquad
+ \|R_\eta\|_2\leq \sqrt{Z_R}\prod_{i=1}^n\|B_{j_i}\|_\infty
+ \prod_v r_v^{-\eta_v}.
+\]
+These Taylor series converge absolutely and uniformly in Hilbert--Schmidt norm on the cell closure, since \(\delta_v/r_v\leq1/8\). Integrating their product tensor termwise yields rank-one tensors
+\[
+ \frac{m_{\nu,\eta}(C)}{\sqrt{Z_0}} L_\nu\otimes R_\eta,\qquad
+ m_{\nu,\eta}(C)=\int_C (u-c)^{\nu+\eta}\,dP(u),
+\]
+where \(P=\bigotimes_v P_v\) is the product beta law. The moment satisfies
+\[
+ |m_{\nu,\eta}(C)|\leq P(C)\prod_v\delta_v^{\nu_v+\eta_v}.
+\]
+Because \(Z_0=Z_L Z_R\), the \(p\)-th power of the Hilbert--Schmidt norm of each normalized rank-one coefficient is at most
+\[
+ P(C)^p\prod_{i=1}^n(\|A_{j_i}\|_\infty\|B_{j_i}\|_\infty)^p
+ \prod_v(\delta_v/r_v)^{p(\nu_v+\eta_v)}.
+\]
+Summing the two multi-indices costs at most \((1-2^{-p})^{-2n}\). Independence and Tonelli give \(\sum_C P(C)^p=\prod_v\sum_I P_v(I)^p\); apply~\eqref{mass} to every factor. This proves~\eqref{wordbound} with the stated \(C_p\).
+
+For \(0<p<1\) finiteness of the sum of \(p\)-th powers of nonnegative norms implies finiteness of the sum of norms. Thus the expansion converges absolutely in Hilbert--Schmidt norm. It equals the original integral by absolute uniform Taylor convergence on every cell, the integrability bound in Lemma~\ref{holder}, and countable additivity. This also justifies the countable endpoint partition without an unproved interchange of infinite sums.
+\end{proof}
+
+\section{Summation over all Dyson orders}
+Multiply the coefficients in Lemma~\ref{expansion} by \((-t)^n/n!\), and sum the \(p\)-weights over all \(R^n\) crossing words. The product of their factor weights sums to \(W_p^n\). Thus the normalized Gibbs operator \(e^{-tH}/\sqrt{Z_0}\) has a rank-one tensor expansion with total \(p\)-weight at most
+\begin{equation}\label{Fp}
+ F_p=1+\sum_{n=1}^\infty\frac{\big(C_p t^p W_p[1+\log(n+1)]^2\big)^n}{(n!)^p}.
+\end{equation}
+The initial term is the normalized uncoupled Gibbs operator, a rank-one tensor of Hilbert--Schmidt norm one. Stirling's formula gives convergence, since the nth root of the summand is \(O((1+\log n)^2/n^p)\). Finiteness of the total \(p\)-weight implies absolute Hilbert--Schmidt convergence of the resulting expanded series; by~\eqref{dyson} and Lemma~\ref{expansion} the sum is the desired Gibbs operator.
+
+Represent \(\vecc(e^{-tH})/\sqrt{Z_0}\) as a coefficient matrix across the orthonormal Hilbert--Schmidt bases of the two operator spaces. Its Schmidt singular values equal the matrix singular values. Every product tensor in our expansion is a rank-one coefficient matrix, whose sole nonzero singular value is its Hilbert--Schmidt norm. The Schatten \(p\) quasi-triangle inequality \(\|X+Y\|_p^p\leq\|X\|_p^p+\|Y\|_p^p\) for \(0<p\leq1\) (Rotfel'd~\cite{rotfeld}; see Thompson~\cite{thompson}) applies to finite partial sums, then continuity in fixed finite dimension passes to the limit. The coefficient matrix therefore has sum of singular values to the power \(p\) at most \(F_p\).
+
+By the eigenvalue min--max principle, each ordered eigenvalue of \(H\) differs from that of \(H_0\) by at most \(\|V\|_\infty\). Hence \(Z_0/Z\leq e^{2t\|V\|_\infty}\). Replacing the normalization \(\sqrt{Z_0}\) by \(\sqrt Z\) multiplies the sum of \(p\)-th powers by at most \(e^{pt\|V\|_\infty}\). The squared singular values of this normalized coefficient matrix are precisely the eigenvalues of \(\rho_{LL'}\). Substituting \(p=2\alpha\) proves Theorem~\ref{main} and Corollary~\ref{count}.
+
+\section{Discussion}
+The balanced tree is the important structural ingredient. A sequential parametrization of the Dyson simplex can have linear depth in the order \(n\). To keep every complex time gap in the right half-plane would then require a relative analytic radius of order \(1/n\). The ensuing cell overhead can compete with \((n!)^p\) when \(p\) is small. Balanced splitting restricts the depth to \(O(\log n)\); the dyadic beta mass estimate and Cauchy expansion introduce only a polylogarithmic factor per variable, which the Dyson factorial beats for every positive \(p\).
+
+The result concerns the canonical Gibbs purification in finite dimensions, not a ground-state area law at arbitrarily large inverse temperature. Earlier spatially constrained and high-temperature purification bounds, for example Kuwahara, Alhambra and Anshu~\cite{kaa} and the source's Proposition~2, are antecedents. Here the internal Hamiltonians can be arbitrary, with only a finite product decomposition of the crossing interaction. The bound may grow superlinearly in the crossing count. We do not claim an efficient numerical tensor-network algorithm or an optimized dependence on \(\alpha,\beta,B\).
+
+\enlargethispage{2\baselineskip}
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{shiu} C. H. M. Shiu and Y. Huang, \emph{R\'enyi entanglement area laws for purified Gibbs states: sharp threshold and upper bounds}, arXiv:2612.48681v1, 2026. Definition~1, Proposition~2 and Section~VIII. \url{https://arxiv.org/abs/2612.48681v1}.
+\bibitem{kaa} T. Kuwahara, A. M. Alhambra and A. Anshu, \emph{Improved thermal area law and quasilinear time algorithm for quantum Gibbs states}, Phys. Rev. X \textbf{11}, 011047 (2021). \url{https://doi.org/10.1103/PhysRevX.11.011047}.
+\bibitem{rotfeld} S. Yu. Rotfel'd, \emph{The singular values of the sum of completely continuous operators}, Topics in Mathematical Physics, vol. 3 (1969).
+\bibitem{thompson} R. C. Thompson, \emph{Convex and concave functions of singular values of matrix sums}, Pacific J. Math. \textbf{66}(1), 285--290 (1976), Eq.~(1). \url{https://msp.org/pjm/1976/66-1/pjm-v66-n1-p30-s.pdf}.
+\end{thebibliography}
+\end{document}
