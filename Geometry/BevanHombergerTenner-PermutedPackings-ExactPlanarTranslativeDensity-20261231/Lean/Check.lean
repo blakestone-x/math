@@ -1,0 +1,35 @@
+import BHT.SourceTheorem
+
+#print axioms BHT.vec_norm_sq
+#print axioms BHT.vec_add
+#print axioms BHT.vec_smul
+#print axioms BHT.vec_sub
+#print axioms BHT.ideal_norm
+#print axioms BHT.Q_ge_one
+#print axioms BHT.error_norm_le
+#print axioms BHT.lattice_decomp
+#print axioms BHT.lattice_min
+#print axioms BHT.bezout
+#print axioms BHT.inv_mod
+#print axioms BHT.finEquiv_val
+#print axioms BHT.perm_congruence
+#print axioms BHT.plot_bounds
+#print axioms BHT.perm_difference_lattice
+#print axioms BHT.plot_min_dist
+#print axioms BHT.sqrt3_bounds
+#print axioms BHT.m_bounds
+#print axioms BHT.h_error
+#print axioms BHT.det_ge_two
+#print axioms BHT.size_cast
+#print axioms BHT.size_ge_two
+#print axioms BHT.size_bound
+#print axioms BHT.chosen_distance
+#print axioms BHT.chosen_disjoint
+#print axioms BHT.chosen_packing
+#print axioms BHT.circle_upper
+#print axioms BHT.minimumSize_spec
+#print axioms BHT.minimumSize_upper
+#print axioms BHT.disks_disjoint_iff
+#print axioms BHT.hasPacking_iff_disks
+#print axioms BHT.minimumSize_minimal
+#print axioms BHT.minimum_permuted_disk_upper
