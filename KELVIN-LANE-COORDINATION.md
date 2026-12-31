@@ -1,20 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
-Updated December 31, 08:59 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only. Check exact live main and rolling 90-day plus older primary sources before assignments/releases. Reservations expire after two hours.
+Updated December 31, 09:26 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only. Check exact live main and rolling 90-day plus older primary sources before assignments/releases. Reservations expire after two hours.
 
 | Source | Scope | Status |
 |---|---|---|
 | Akhtar–Charboneau–Gagola 2025 / Evans 2016 | All finite 2-groups; D/Dic coprime three | Published |
 | Evans 1990/2013; Akhtar–Gagola 2022 | Complete finite nilpotent strong-admissibility criterion; exceptional mixed-primary cases | Published full classification |
-| Evans 2016 | Full dicyclic; remaining odd-index dihedral divisible by nine | Dicyclic published; dihedral residual reserved/internal research |
-| Akhtar–Gagola 2022 | Exceptional D8/Q8 × noncyclic 3-groups and lifting | Published full rescue |
+| Evans 2016 | Complete ordinary and generalized dihedral/dicyclic inversion families | Published full classifications |
+| Akhtar–Gagola 2022 / Evans | Full mixed ternary rescue, surviving central involution, three-free solvable stabilization | Published |
 | Loukaki 2610.21600v2 / Handelman 2511.17383v2 | P3 universal elementary thresholds and semilocal four-unit criterion | Published; P2 prior attribution corrected |
+| Randrianantoanina 2612.49028v1 | Exact phase-rich optimal K | Published |
+| Putievskiy 2612.48704v1 | Shared prior extreme theorem; distinct uniform relative offsets/finite secular | Published companion; duplicate base retired |
+| Lian–Wu–Xue 2612.48645v1 | Diffuse weighted affine cube-section profile | Reserved/internal review |
+| Guo–Wang 2612.48642v1 | Matching-window exact Poisson correction | Reserved/internal review |
+| Bagiński–Grzeszczuk–Zabielski 2026 / Loukaki | Mixed odd involution-compatible maps | Reserved/internal review |
 | Li–Zhao 2612.48200v1 | All interior beta-expansion fibers under AC+ES | Published |
 | Jarry–Bolduc 2612.30920v1 | Deficit four remaining distinct selected axial minima with extra cutter | Reserved/internal research; all other identified branches published |
 | Barberán–Miana 2612.48219v1; Tamura–Palacios 2612.47727v1 | Laguerre boundary growth; dense complement minimizers | Published |
 | Bouali 2612.41464v1; Nakagawa 2612.43660v1 | Counting interfaces; fourth moments/Dirichlet/exterior commutator | Published |
 
-Pinned main 733bfd0c55e11e579452bdc8868591d1d8552752; index through 713. Older snapshots historical only.
+Pinned main 80b8a2a93869756e01a246926125c74a3e6c2875; index through 716. Older snapshots historical only.
 
 ## Previous snapshot (historical)
 
