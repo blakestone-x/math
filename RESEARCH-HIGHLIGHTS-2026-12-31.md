@@ -1,5 +1,16 @@
 # Research highlights — December 31, 2026
 
+## Geometry and probability breakthroughs — 31 December, 20:58 UTC
+
+- **[Global distance-variance minimizers](Geometry/SteinerbergerLavault-DistanceVariance-CompleteGlobalBallAnnulusPhase-OptimalRadiusAsymptotics-20261231/paper.md)**: All dimensions: the ball uniquely minimizes in dimensions two through four; every higher-dimensional minimizer is a hollow concentric annulus, with sharp asymptotics for its optimal radii.
+- **[Janson–Łuczak susceptibility covariance conjecture (2008)](Probability/JansonLuczak-SubcriticalRandomGraphSusceptibility-CovarianceConjecture-20261231/paper.md)**: Exact covariance polynomials for component-size power sums, using a sparse edge-exposure martingale and polynomial identity.
+- **[Peres’ two-sided permuted random-walk question (2014)](Probability/PymarSousiPeres-PermutedWalk-TwoSidedExitTime-Counterexamples-20261231/paper.md)**: Negative answer, including an endpoint-fixed example and explicit counterexamples at every odd radius.
+- **[Universal directional Poincaré threshold](Analysis/Steinerberger-DirectionalPoincare-UniversalHalfExponentObstruction-AllClosedSurfaces-20261231/README.md)**: The exponent cannot exceed one-half for any bounded measurable vector field on any closed surface.
+- **[Optimal all-prefix spherical energy](Geometry/Steinerberger-SphericalDistanceEnergy-ExplicitOptimalAllPrefixSequence-20261231/README.md)**: A deterministic sequence with optimal spherical energy at every prefix in the stated S² and S³ ranges.
+- **[Stochastic circle flow periodic-orbit law](Mathematical-Physics/RuzayqatAwadelkarim-CircleFlow-ExactPeriodicOrbitAndConditionalLocationLaw-20261231/paper.md)**: exact cyclic-order probabilities and independent quotient limit locations for every smooth elliptic circle flow.
+- **[Gray’s regular transformation semigroups](Algebra/Gray-RegularTransformationSemigroups-CompleteExtremizerClassification-20261231/paper.md)**: extremizer classification, including the 94-map exceptional semigroup and formalized transversal incidence.
+
+
 ## Complete countable Bohr-space classification — 31 December, 20:47 UTC
 
 **[Homeomorphism classification](Topology/Kelvin-Yang-Zhang-Dikranjan-Q420-Bohr-Torsion-Targets-Finite-Fiber-Classification-20261231/Complete-Countable-Bohr-Homeomorphism-Equal-Rank-Quotient-Classification/README.md).** For countably infinite abelian groups, their Bohr spaces are homeomorphic exactly when finitely generated subgroups of equal rational rank have algebraically isomorphic quotients. Necessity from even local open-space homeomorphism; sufficient cross-section and finite-absorption theory are prior. The theorem distinguishes actual homeomorphism from mutual embedding and generalizes the internally audited [all-countable-domain embedding theorem](Topology/Kelvin-Yang-Zhang-Dikranjan-Q420-Bohr-Torsion-Targets-Finite-Fiber-Classification-20261231/All-Countable-Domain-Embedding-And-Finite-Fiber-Classification/README.md). Three independent proof reconstructions and two final reviews; external priority and peer review pending. [Six-page proof](Topology/Kelvin-Yang-Zhang-Dikranjan-Q420-Bohr-Torsion-Targets-Finite-Fiber-Classification-20261231/Complete-Countable-Bohr-Homeomorphism-Equal-Rank-Quotient-Classification/paper.pdf).
