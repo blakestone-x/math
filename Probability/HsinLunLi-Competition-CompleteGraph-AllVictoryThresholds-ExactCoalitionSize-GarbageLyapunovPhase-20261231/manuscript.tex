@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\FF}{\mathcal F}
+\title{Exact winner coalitions and garbage decay\\for every complete-graph competition threshold}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We analyze Li's proposed threshold version of reinforced garbage-disposal competition on complete graphs. Requiring a challenger to defeat at least $k$ of $n-1$ opponents yields exactly $n-k$ infinite winners almost surely under a summable negative comparison tail, with every coalition of that size possible. This condition is sharp for every threshold. For the Fermi rule we obtain exponential tails for the last outsider victory and exact influence velocities. Unlike the all-opponents rule, full disposal generally does not stabilize in finite time when several eventual winners coexist. Its remaining winner mass decays exponentially, with a deterministic Lyapunov exponent for each coalition and a closed formula when exactly two winners coexist.
+\end{abstract}
+
+\section{Model and statement}
+
+Li \cite{li} proves a unique eventual winner for the complete-graph competition where a challenger must defeat every opponent. Section~5 explicitly proposes the threshold alternative of defeating at least a prescribed number of opponents. We determine the complete-graph uniform threshold case. Li's earlier pairwise rule \cite{pair} is a distinct model, and the all-opponents rule on arbitrary finite networks is treated in the companion \cite{parent}.
+
+Fix $n\ge2$, $1\le k\le n-1$ and $m=n-k$. At each independent round a challenger $i$ is chosen with probability $c_i>0$, where $\sum_i c_i=1$. It independently defeats each other vertex $j$ with probability $F(P_i-P_j)$ given current influences, and wins the round when at least $k$ comparisons succeed. Victory increases $P_i$ by $a>0$ and decreases all other influences by $a/(n-1)$, as in Li's rule. A failed challenge changes nothing. Let $N_i(t)$ be the count of victories of $i$ in the first $t$ rounds, and put $S=\{i:N_i(t)\to\infty\}$.
+
+Allow any nondecreasing $F:\mathbb R\to(0,1)$ with
+\begin{equation}\label{tail}
+ \sum_{r=0}^\infty F(-Hr)<\infty\qquad(H>0).
+\end{equation}
+Convergence for one positive $H$ is equivalent to convergence for all by monotonicity. The Fermi function $F(x)=(1+e^{-\beta x})^{-1}$, $\beta>0$, satisfies \eqref{tail}. Take deterministic finite initial influences.
+
+\begin{theorem}\label{coalition}
+Under \eqref{tail}, almost surely $|S|=n-k$. Every coalition of size $n-k$ has positive probability of equaling $S$, for every initial state. If \eqref{tail} fails, then almost surely $|S|\ge n-k+1$. Thus the condition is sharp for every $n,k$.
+\end{theorem}
+
+\section{Uniform coalition traps}
+
+Write $H=an/(n-1)$, $c_0=\min_i c_i F(0)^k>0$ and $\FF_t$ for the observed history. At any observed state choose the current top $m$ influences $A$, with ties resolved deterministically. Each $i\in A$ dominates each outsider $j\notin A$. Until any outsider wins, all these gaps are nondecreasing: the gap $P_i-P_j$ increases by $H$ at an own victory of $i$, and is unchanged at any other insider victory. Thus every insider wins with conditional probability at least $c_0$ per round by beating the $k$ outsiders.
+
+Every outsider needs at least one insider comparison victory, since it has only $k-1$ other outsiders. As long as outsiders have never won, after $r_i$ wins by each insider $i$, the conditional probability of any outsider victory next is bounded by
+\[
+ \sum_{j\notin A}c_j\sum_{i\in A} F(-Hr_i)
+ \le\sum_{i\in A}F(-Hr_i).
+\]
+Here and in this section $r_i$ denotes a temporary count only.
+
+Force each insider to win $L$ times in a fixed order of $mL$ rounds, an event with conditional probability at least $c_0^{mL}$. After this seed, each insider-outside gap is at least $HL$. Let $\tau$ be the first subsequent outsider victory. Each insider wins with probability at least $c_0$ while $\tau$ has not occurred. For each insider, its expected residence time before $\tau$ at any count $r$ of subsequent victories is at most $1/c_0$, because the count is nondecreasing and exits that state at its next own victory or when killed by $\tau$. Summing per-round hazards therefore gives
+\[
+ \Prob(\tau<\infty\mid\text{seed state})
+ \le \frac m{c_0}\sum_{r\ge L}F(-Hr).
+\]
+Choose $L$ large enough so the bound is at most $1/2$. If no outsider wins, each insider wins infinitely almost surely, since the conditional probability of no own victory and no killing over the next $t$ rounds is at most $(1-c_0)^t$.
+
+Consequently, from any observed state there is a uniform positive conditional probability
+\[
+ c_*:=c_0^{mL}/2
+\]
+that the current top coalition is permanent, in the sense of no future outside victory and infinitely many insider victories. The bounded martingale $\Prob(|S|=m\mid\FF_t)$ is at least $c_*$ at every time and converges to $\mathbf1_{|S|=m}$ by the upward conditional-expectation theorem. This proves $|S|=m$ almost surely. For any prescribed $m$-subset, even if not currently top, force each of its vertices to win sufficiently many times to make all its gaps to its complement at least $HL$. All such finite forced histories have positive probability, and their other insider victories do not reduce a given gap. The same summed hazard then proves positive probability of realizing that subset. This establishes the first part of Theorem~\ref{coalition}.
+
+\section{Sharpness for every threshold}
+
+We now prove the second part and a more general obstruction. Without assuming \eqref{tail}, at every round a current global maximum has probability at least $c_0$ of winning, so almost surely victories continue infinitely. In particular $S\ne\varnothing$. Let $\ell=|V\setminus S|$. After the last outsider victory, all influence differences between outsiders are fixed, because every insider victory decreases them by the same amount.
+
+If $\ell\ge k+1$, any fixed outsider can win by beating $k$ other outsiders, an event with fixed positive comparison probability after that last victory. Thus its conditional victory probabilities sum to infinity on this event, forcing infinitely many victories by conditional Borel--Cantelli, a contradiction. This application is to the adapted individual victory indicators on the original probability space: the conditional Borel--Cantelli implication holds on every path where the sum diverges, so there is no conditioning on the future-determined outsider set. It follows that $\ell\le k$ almost surely.
+
+If $1\le\ell\le k$, an outsider $j$ can win by beating all other $\ell-1$ outsiders and $r=k-\ell+1$ selected insiders, with no restriction on other comparison outcomes. The outside comparison product is fixed and positive. By the exact count identity
+\[
+ P_j(t)-P_i(t)=P_j(0)-P_i(0)+H(N_j(t)-N_i(t)),
+\]
+each selected insider comparison probability is bounded below by $F(-C-Ht)$ for a finite initial-state constant $C\ge0$. Hence if $\sum_t F(-Ht)^r$ diverges, the conditional victory probability sum of $j$ diverges on that event (a constant shift does not affect divergence by monotonicity). Again this is impossible by conditional Borel--Cantelli. Therefore such an outsider count $\ell$ is excluded. In particular if \eqref{tail} fails then $\ell=k$ is impossible, so $|S|\ge n-k+1$, as desired. This obstruction does not assert a converse for intermediate outsider counts.
+
+\section{Fermi comparison: exponential time and exact rates}
+
+\begin{theorem}\label{rates}
+For the Fermi comparison rule, the last victory outside the final coalition has an exponential tail with constants uniform over all finite initial influence states. Almost surely, on the eventual coalition $S$,
+\[
+ \frac{N_i(t)}t\to\begin{cases}c_i&i\in S,\\0&i\notin S,\end{cases}
+ \qquad
+ \frac{P_i(t)}t\to\begin{cases}
+ Hc_i-\dfrac a{n-1}\sum_{j\in S}c_j&i\in S,\\[2pt]
+ -\dfrac a{n-1}\sum_{j\in S}c_j&i\notin S.
+ \end{cases}
+\]
+After a finite random time, every insider challenge succeeds and no outsider challenge succeeds.
+\end{theorem}
+\begin{proof}
+From any observed state start a trial with the current top $m$ vertices. Its duration $\tau$ is the time until the first outsider victory, or infinity. The uniform permanent probability is at least $c_*$ by the preceding trap. Before failure, gaps of each insider to all outsiders are at least $H N_i(t)$, where $N_i$ now counts from trial start. Put $\gamma=\beta H$ and $\rho=1-c_0(1-e^{-\gamma})<1$. The chance of an individual insider victory is at least $c_0$, so the killed count estimate
+\[
+ \Exp[\mathbf1_{\tau>t}e^{-\gamma N_i(t)}\mid\FF_{\rm start}]\le\rho^t
+\]
+follows by one-step conditioning, multiplying by $e^{-\gamma}$ on own victories and by zero on failure. The outsider hazard is at most the sum of $e^{-\gamma N_i}$ over all insiders. Thus
+\[
+ \Prob(\tau=t+1\mid\FF_{\rm start})\le m\rho^t.
+\]
+Choose $\lambda>0$ sufficiently small that $\rho e^\lambda<1$ and
+\[
+ m\left(\frac{e^\lambda}{1-\rho e^\lambda}-\frac1{1-\rho}\right)\le c_*/2.
+\]
+Then $\Exp[e^{\lambda\tau};\tau<\infty\mid\FF_{\rm start}]\le\theta:=1-c_*/2<1$. Restart after each finite failure with a new current top coalition. The finite trial start times $S_j$ are stopping times; iterating the bound yields $\Exp[e^{\lambda S_j};S_j<\infty]\le\theta^j$ from start zero. If no permanent trial starts by time $t$, some finite subsequent trial must start at or after $t$, since each finite duration is at least one and a next trial always exists after failure. The union bound gives probability at most $\theta e^{-\lambda t}/(1-\theta)$. The last outsider victory occurs no later than the permanent trial start, proving the stated tail.
+
+After the last outside victory, each insider's gap to each outsider increases by $H$ at each own victory and is otherwise unchanged. It tends to $+\infty$ because insiders win infinitely often. Under Fermi comparison its conditional victory probability therefore tends to $c_i$, since beating all outsiders suffices. For outsiders the empirical count is already eventually constant. The bounded martingale difference strong law (Azuma--Hoeffding and Borel--Cantelli) gives the count limits, and the influence formula follows from
+\[
+ P_i(t)=P_i(0)+H N_i(t)-\frac a{n-1}\sum_j N_j(t).
+\]
+In particular the insider-outside gap grows with slope $Hc_i>0$.
+
+For each deterministic $m$-subset $A$ and $i\in A$, consider the adapted event that $i$ is chosen but fails and all its gaps to $V\setminus A$ are at least $Hc_i t/2$ at time $t$. Its probability is at most $c_i k e^{-\beta Hc_i t/2}$, because defeating every outsider suffices. These probabilities are summable. By Borel--Cantelli simultaneously over the finitely many $A,i$, only finitely many such events occur. Taking $A=S$, the gap condition eventually holds, proving that every insider challenge eventually succeeds. No conditioning on the final random set was used.
+\end{proof}
+
+For uniform challenger probabilities the influence limits are positive $ak/[n(n-1)]$ for insiders and negative $-am/[n(n-1)]$ for outsiders. Heterogeneous challenger probabilities can give some insiders negative absolute slopes, despite their increasing relative gaps to every outsider.
+
+\section{Garbage convergence and the change in stabilization}
+
+Assume the Fermi rule and the original equal redistribution among all $n-1$ opponents, with a fixed fraction $r_i\in(0,1]$ of the winning agent's own mass transferred at each win. Let $M_S(t)=\sum_{i\in S}x_i(t)$. After the last outsider victory, a victory by $i\in S$ removes exactly $(k/(n-1))r_i x_i$ from $M_S$ and adds the same share to each of the $k$ outsiders. Thus $M_S$ is nonincreasing from that time.
+
+After the finite time in Theorem~\ref{rates}, divide rounds into disjoint blocks of length $m$. A block listing the vertices of $S$ once in a fixed order consists of $m$ insider victories. Before each vertex's win in that block its mass is at least its mass at block start, since other wins only add. The net insider mass loss is therefore at least $\epsilon M_S$ where
+\[
+ \epsilon=\frac{k}{n-1}\min_{i\in S}r_i>0.
+\]
+Such blocks have limiting frequency $p_S=\prod_{i\in S}c_i>0$ by the iid challenger strong law, applied simultaneously to every deterministic coalition and deterministic time shift. Thus, if $\epsilon<1$,
+\[
+ \limsup_{t\to\infty}t^{-1}\log M_S(t)\le\frac{p_S}{m}\log(1-\epsilon)<0
+\]
+when mass is positive; if $\epsilon=1$, the first such block clears it completely. Every insider's mass tends to zero, and the exact outside limit, at any time $T$ after the last outsider victory, is
+\[
+ x_j(\infty)=x_j(T)+M_S(T)/k\quad(j\notin S).
+\]
+
+When $m>1$, a victory by an insider never transfers all positive insider mass out of the coalition: it removes at most $k/(n-1)<1$ of its mass. An outsider victory can only increase insider mass. Therefore if $M_S(0)>0$ (for example every initial load is positive), insider mass stays positive at all finite times. It tends to zero, so the garbage vector cannot stabilize in finite time, even under full disposal. This contrasts with the unique-winner case $m=1$ already proved by Li for full disposal. The conclusion of convergence does not require strictly positive initial loads.
+
+\section{An exact logarithmic rate}
+
+\begin{theorem}\label{lyap}
+For each coalition $A$ of size $m>1$, there is a deterministic $\Lambda_A<0$, finite, such that almost surely on $S=A$, if the insider mass remains positive,
+\[
+ \lim_{t\to\infty}t^{-1}\log M_A(t)=\Lambda_A.
+\]
+For a two-vertex coalition $A=\{i,j\}$ with full disposal,
+\[
+ \Lambda_A=-\frac{2c_ic_j}{c_i+c_j}\log(n-1).
+\]
+\end{theorem}
+\begin{proof}
+For fixed $A$, let $B_i$ be the nonnegative $m\times m$ matrix of the insider mass update at a victory of $i\in A$, and identity for $i\notin A$. Its own coordinate is multiplied by $1-r_i$ and each other insider receives $r_i x_i/(n-1)$. All these matrices are substochastic in column sums, and every update retains at least $\eta=(m-1)/(n-1)>0$ of any nonnegative mass.
+
+Let $J_1,J_2,\ldots$ be the iid challenger labels and $Q_t=B_{J_t}\cdots B_{J_1}$. Then $\eta^t\le\|Q_t\|_1\le1$ for the induced $\ell^1$ operator norm. Kingman's subadditive ergodic theorem \cite{kingman}, applied to the stationary iid subadditive logarithmic norm process, yields a deterministic limit
+\[
+ \Lambda_A=\inf_{t\ge1}t^{-1}\Exp\log\|Q_t\|_1
+ =\lim_{t\to\infty}t^{-1}\log\|Q_t\|_1\quad\text{a.s.}
+\]
+The preceding covering-block contraction is uniform over all nonnegative mass vectors, hence bounds this exponent above by $(p_A/m)\log(1-\epsilon)<0$; the lower bound is $\log\eta$.
+
+To show that every nonzero nonnegative starting vector has this same exponent, wait until the first block listing all vertices of $A$ once in a fixed order. It occurs almost surely. Applying that block to any nonzero nonnegative vector makes all coordinates positive except possibly the final visited coordinate, which is zero exactly when its disposal is full: the last center has positive mass before its win, either from its own initial mass or from an earlier winner, and then transfers a positive amount to every other center. Before the block, each column of the preceding matrix product has positive total mass by the bound $\eta>0$. Therefore at the end of the block the evolved starting vector and all columns of the full product have the same support and are componentwise comparable by positive finite constants. Subsequent nonnegative matrix products preserve those comparisons. The norm of the evolved vector and the maximum column sum of the product are then comparable by constants independent of future time. They have the same logarithmic exponent.
+
+This argument holds for every nonzero nonnegative starting vector on the probability-one iid event of norm convergence and covering-block occurrence. Take its countable intersection over all deterministic start times and finite choices of $A$. It applies to the actual future-dependent final coalition and finite time after which every insider challenge succeeds; no extra independence at that time is assumed.
+
+Finally let $m=2$ and both disposal fractions equal one. After the first insider victory, any subsequent victory by the same insider has no effect, whereas a switch to the other insider moves the remaining mass and multiplies it by $1/(n-1)$. Among iid challenger labels in $A$, the two probabilities are $c_i/(c_i+c_j)$ and $c_j/(c_i+c_j)$. The relative switch frequency tends to $2c_ic_j/(c_i+c_j)^2$ by the strong law on even and odd adjacent pairs, and insider challenger frequency among all rounds tends to $c_i+c_j$. The formula follows. For uniform challenger probabilities it simplifies to $-\log(n-1)/n$.
+\end{proof}
+
+For one persistent insider with partial disposal $r_i<1$, the direct logarithmic limit is $c_i\log(1-r_i)$ if its mass remains positive. No closed Lyapunov formula for general $m>2$ or assertion about threshold rules on noncomplete graphs is made.
+
+\begin{thebibliography}{9}
+\bibitem{li} H.-L. Li, Social influence polarization and garbage stabilization in a stochastic competition model, \href{https://arxiv.org/abs/2612.48548}{arXiv:2612.48548v1}, 2026, Section~5.
+\bibitem{pair} H.-L. Li, Payoff polarization and garbage concentration in a stochastic garbage disposal game, \href{https://arxiv.org/abs/2610.27842}{arXiv:2610.27842v1}, 2026.
+\bibitem{parent} B. Stone, Maximal independent sets as the eventual winners of reinforced network competition, \href{https://github.com/blakestone-x/math/tree/8ed3beaff43562526fc78bfdfe2ba774a03e437d/Probability/HsinLunLi-Competition-AllFiniteGraphs-MaximalIndependentWinners-ExactSupport-PartialDisposal-20261231}{companion manuscript}, 31 December 2026.
+\bibitem{kingman} J. F. C. Kingman, The ergodic theory of subadditive stochastic processes, \emph{J. Roy. Statist. Soc. B} 30 (1968), 499--510, \href{https://doi.org/10.1111/j.2517-6161.1968.tb00749.x}{DOI}.
+\end{thebibliography}
+\end{document}
