@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\cut}{\delta^+}
+\newcommand{\one}{\mathbf 1}
+\title{Bi-causal graphical tests: twisted cylinders, weighted facets and a polynomial extended formulation}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Baumeler, Tselentis and Wolf ask for the family behind a four-party twisted-cylinder facet of the not-strong digraph polytope, and for its remaining bi-causal inequalities. We give an exact weighted minimum-cut rank criterion for all facets and apply it to two-track cylinders: the unweighted cylinder inequality is a facet precisely when the column parity and twist have opposite signs. This includes the four-party example and yields a family for every even number of parties at least four. Vertex splitting gives genuinely mixed-weight facets at every number of parties at least five, proving that unweighted graphical tests cannot characterize bi-causality. A fractional cut-packing dual gives a polynomial-size extended formulation for the digraph polytope and actual single-output bi-causal correlations.
+\end{abstract}
+\section{Setting and attribution}
+Baumeler, Tselentis and Wolf \cite{btw} identify the digraph polytope of single-output bi-causal correlations as the hull of all digraphs that are not strongly connected (Theorem 5 and Definition 11). Their Theorem 6 derives minimally strong facets. Section 4.3.3 presents a four-party twisted-cylinder facet found computationally (Fig.~8), asks for its family, and Section 6 asks for the remaining facets. We give a weighted cut-rank criterion, an exact parity family containing Fig.~8, and a polynomial extended formulation. The characterization is a finite rule generating every facet, not a small list of named graph families.
+
+Blocking polyhedra are classical \cite{fulkerson,chopra}, as are directed cut flow formulations and LP duality \cite{ccz}. Our results concern the specific causal hull and cylinder families. Trureturing has separately formalized the source-digraph equality and the weak/definite correlation lifting issue \cite{tru1,tru2}; neither is claimed here. We use actual bi-causal Definition 10, not the literal lower-facet lift in Definition 14.
+
+Let $n\ge2$, $V=[n]$, $E=\{(u,v):u,v\in V,\ u\ne v\}$ and $d=|E|$. Let $Q$ be the hull of incidence vectors of all not-strong digraphs on $V$. For nonempty proper $U\subset V$, write $\cut(U)=\{(u,v):u\in U,\ v\notin U\}$. A graph is not strong iff it omits such an outgoing cut: take a sink component of its condensation, or a reachability set from a vertex unable to reach another vertex. Conversely no path can leave a set without crossing its outgoing cut. Hence $Q$ is the hull of the union of boxes
+\[
+ C_U=\{q\in[0,1]^E:q_e=0\text{ for }e\in\cut(U)\}.
+\]
+Each box is the hull of its binary points. Zero and the $d$ unit vectors are not-strong, giving full dimension. The hull is downward closed: if a random not-strong graph has mean $q\ge z\ge0$, retain each present arc independently with probability $z_e/q_e$ if $q_e>0$, and not otherwise. Removing arcs preserves nonstrongness, and the resulting mean is $z$.
+
+\section{All weighted facets from minimum-cut rank}
+For nonzero $w\in\mathbb R_+^E$ put $S=\{e:w_e>0\}$ and
+\[
+ \lambda(w)=\min_{\varnothing\ne U\subsetneq V}w(\cut(U)),
+ \qquad w(F)=\sum_{e\in F}w_e .
+\]
+The sharp inequality is
+\begin{equation}\label{eq:support}
+ w\cdot q\le w(E)-\lambda(w).
+\end{equation}
+Every not-strong graph omits a cut; the full graph minus a minimum cut realizes equality.
+A facet with a negative coefficient $w_e$ must be the lower coordinate facet $q_e\ge0$: downward closure requires every maximizer to have $q_e=0$, and full dimension forces coincidence of facet hyperplanes. Each lower coordinate face is a facet by zero and the other units. If $w\ge0$ and $\lambda=0$, the tight face fixes every positive coordinate at one, so a facet requires $|S|=1$. Upper coordinate faces are facets for $n\ge3$ by the vector with that arc alone and each vector with one further arc; two arcs cannot strongly connect $n\ge3$ vertices. For $n=2$ the hull is the triangle $q_{12},q_{21}\ge0$, $q_{12}+q_{21}\le1$, and upper coordinate bounds are not facets.
+
+\begin{theorem}[Weighted facet criterion]\label{thm:rank}
+For $w\ge0$ and $\lambda(w)>0$, let $\mathcal M$ be the minimum outgoing cuts (indexed by their nonempty proper vertex sets $U$), and let $r_U=\one_{\cut(U)\cap S}$ be the restricted cut row. Inequality \eqref{eq:support} is a facet if and only if:
+\begin{enumerate}
+\item the rows $r_U$ for $U\in\mathcal M$ span $\mathbb R^S$;
+\item for every $e\notin S$, some $U\in\mathcal M$ has $e\notin\cut(U)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+A tight binary graph omits a cut, and equality forces that cut to be minimum and all its omitted positive-weight arcs to belong to that cut. Its restriction to $S$ is exactly $\one_S-r_U$ for some $U\in\mathcal M$. Every such restriction occurs by taking all arcs outside the cut. Zero-weight arcs outside the cut may be toggled, whereas arcs crossing it must remain absent.
+
+The tight face projects to the hull of $\one_S-r_U$. Since $w|_S\cdot r_U=\lambda>0$, this has affine dimension the linear rank of the rows minus one (their differences from a fixed row lie in the homogeneous hyperplane, while the fixed row does not). Thus the total dimension is at most $\operatorname{rank}\{r_U\}-1+|E\setminus S|$, giving necessity of condition 1. If condition 2 fails, some outside coordinate is zero on every tight graph, losing another dimension. Conversely condition 1 provides $|S|-1$ projected dimensions; under condition 2, toggling each outside arc in a graph complementary to a suitable minimum cut gives its unit coordinate direction. These span the outside-coordinate subspace independently of projected directions. Hence the total dimension is $d-1$.
+\end{proof}
+This gives a complete finite generation rule: enumerate nonempty supports $S\subseteq E$ and choices of $|S|$ independent restricted cut rows. Solve their nonsingular $0/1$ system $Cw_S=\one$, retain strictly positive solutions, extend by zeros, check all cuts have weight at least one, and test condition 2 on the equality cuts. Every retained inequality is a facet, and every nontrivial facet occurs after normalizing $\lambda=1$. Add the coordinate facets above and discard duplicates. This is exact facet generation by cut matrices, not enumeration of not-strong digraphs, and no polynomial-time listing or small named-family description is claimed.
+
+\section{Exact two-track cylinder parity}
+For $m\ge2$ and $\varepsilon\in\{+1,-1\}$, let $G_{m,\varepsilon}$ have vertices $(j,b)$, $0\le j<m$, $b\in\{0,1\}$. Write $\bar v=(j,1-b)$ for the other vertex of a column. Each vertex has a vertical arc $v\to\bar v$ and a horizontal arc $v\to s(v)$. The successor sends $(j,b)$ to $(j+1,b)$ except at the last column, which maps to $(0,b)$ for $\varepsilon=+1$ (untwisted) and $(0,1-b)$ for $\varepsilon=-1$ (twisted). It commutes with the other-vertex operation. The horizontal arcs form two directed $m$-cycles or one directed $2m$-cycle, respectively. There are $4m$ distinct arcs. The graph $G_{2,-1}$ is exactly Fig.~8 of \cite{btw}: two vertical bidirected pairs, straight horizontal arcs in one direction and crossed returns.
+
+\begin{theorem}[Cylinder parity]\label{thm:cyl}
+The sharp inequality
+\begin{equation}\label{eq:cyl}
+ \sum_{e\in A(G_{m,\varepsilon})} q_e\le4m-2
+\end{equation}
+is a facet of $Q_{2m}$ iff $(-1)^m\ne\varepsilon$. In particular twisted even $m$ and untwisted odd $m$ give a family for every even party number at least four. Its graphical winning bound is $1-1/(4m)$.
+\end{theorem}
+\begin{proof}
+For a nonempty proper vertex set $U$, let $r$ count columns split by $U$, and $h$ count horizontal arcs leaving it. Its outgoing cut has size $r+h$. If $r\ge2$, this is at least two. If $r=1$, then $h\ge1$: a single horizontal cycle cannot have a proper nonempty invariant subset, and for two cycles a union of whole tracks has $r=0$ or $r=m$. If $r=0$, $U$ is a nonempty proper union of columns, with at least one outgoing column boundary contributing two horizontal arcs. Singletons have cut size two, so the minimum is two.
+
+We classify tight cuts. For $(r,h)=(0,2)$, $U$ is a single cyclic interval of full columns (one outgoing column boundary). For $(r,h)=(1,1)$ in the twisted case, one horizontal exit means $U$ is a contiguous interval along the $2m$-cycle. An interval of length $\ell\le m$ meets distinct columns, giving $r=\ell$; for $\ell>m$ its complementary interval has the same $r$. Thus $r=1$ forces a singleton or its complement. In the untwisted case, one horizontal exit means one track has a nontrivial interval and the other is empty or full. One split column again forces a singleton or its complement. Finally $(r,h)=(2,0)$ is possible only for untwisted $m=2$, with $U$ one entire track. This exhausts tight cuts.
+
+Let $z$ be a real support perturbation orthogonal to all tight cut rows. Denote its horizontal and vertical outgoing coordinates by $H(v)$ and $D(v)$. Singleton, complementary singleton, and single-full-column cuts respectively imply
+\[
+ H(v)+D(v)=0,\quad H(s^{-1}(v))+D(\bar v)=0,\quad
+ H(v)+H(\bar v)=0 .
+\]
+Consequently $D=-H$, $H(\bar v)=-H(v)$ and $H(s(v))=-H(v)$. After $m$ horizontal steps the vertex is $v$ or $\bar v$ according to $\varepsilon$, so $(-1)^m H(v)=\varepsilon H(v)$. If $(-1)^m\ne\varepsilon$, this forces $H=D=0$ and full restricted rank.
+
+If $(-1)^m=\varepsilon$, choose $H(0,0)=1$, $H(0,1)=-1$, alternate signs in successive columns and set $D=-H$. The final transition is consistent by parity. This nonzero vector annihilates singleton and complementary cuts as above; a full-column interval has one outgoing horizontal boundary with opposite values; the exceptional untwisted $m=2$ track cut has two vertical values with opposite signs. It annihilates every tight cut, so full rank fails.
+
+For any outside arc, a singleton cut at a vertex other than its tail is tight and does not cross that arc. Theorem~\ref{thm:rank} now proves the facet iff. Source lifting Lemmas 1--2 give corresponding bi-causal facets, and the graphical winning probability bound by source Eq.~24 is $1/2+(4m-2)/(8m)=1-1/(4m)$, equal to $7/8$ at $m=2$.
+\end{proof}
+
+\section{Weighted tests are necessary at every $n\ge5$}
+Normalize the four-party twisted cylinder to $1/2$ on its eight arcs. Its minimum cut is one, every singleton is tight, and the restricted tight-cut rows span the support.
+
+\begin{lemma}[Vertex splitting]\label{lem:split}
+Suppose a weighted digraph has minimum outgoing cut one, all outgoing singleton cuts weight one, and restricted minimum-cut rows spanning its support. Replace a vertex $v$ by $v_{\rm in},v_{\rm out}$, redirect incoming arcs to the former and outgoing arcs from the latter, preserving old weights. Add bridge $v_{\rm in}\to v_{\rm out}$ of weight one. The three properties persist.
+\end{lemma}
+\begin{proof}
+For any nonempty proper set $U$, if both split vertices are on the same side, merge them: the corresponding old cut has identical weight. If $v_{\rm in}\in U$ but $v_{\rm out}\notin U$, the bridge crosses and contributes one. Otherwise $v_{\rm out}\in U$ and $v_{\rm in}\notin U$. Put $T=U\setminus\{v_{\rm out}\}$. If nonempty, the old cut on $T$ excluding $v$ contributes at least one, since all its outgoing arcs still cross the split cut, including arcs into $v_{\rm in}$. If empty, the outgoing singleton at $v_{\rm out}$ has old outgoing sum one.
+
+Every nonsplit vertex retains its outgoing total; $v_{\rm in}$ has only the bridge and $v_{\rm out}$ has old outgoing arcs. Hence all singletons remain tight. Lift every old tight cut by putting both split vertices on the same side as old $v$. Its support row is the old row extended by zero on the bridge. These span the old coordinates. The singleton $v_{\rm in}$ supplies the bridge unit row, giving full rank.
+\end{proof}
+
+\begin{corollary}
+For every $n\ge5$ the graph hull and actual bi-causal correlation polytope have facets with genuinely mixed positive weights. All unweighted graphical tests combined are insufficient.
+\end{corollary}
+\begin{proof}
+Split vertices of the normalized four-party cylinder until $n$ vertices are reached. Every singleton stays tight, so any outside arc avoids some minimum cut by choosing a singleton not at its tail. Thus Theorem~\ref{thm:rank} gives a facet after every split. The eight original arc weights remain $1/2$, and each of $n-4$ added arcs has weight one. In integer weights the inequality is
+\[
+ \sum_{e\text{ old arc}} q_e+2\sum_{e\text{ added arc}}q_e\le2n-2.
+\]
+A facet of a full-dimensional polytope has a unique normal direction up to positive scaling; this normal does not scale to a $0/1$ vector. Every finite exact inequality description must support every facet, and all unweighted graphical games on fixed $n$ constitute a finite family. Their exact bounds cannot describe this hull. Source Lemmas 1--2 lift the mixed-weight facet to correlations; neither a signed $0/1$ normal nor a probability box normal has that direction.
+\end{proof}
+No claim is made that every weighted facet arises by splitting.
+
+\section{Polynomial extended formulation}
+For $q\in[0,1]^E$ write $c=\one-q$. By the cut-box hull,
+\begin{equation}\label{eq:pack}
+ q\in Q\iff\exists p_U\ge0:\quad \sum_U p_U=1,\qquad
+ \sum_{U:e\in\cut(U)}p_U\le c_e\quad(e\in E),
+\end{equation}
+over nonempty proper $U$. Forward, group mixture weights by a missing cut in each graph. Reverse, sample $U$, omit that cut and include each allowed arc independently with probability $q_e/(1-\sum_{U:e\in\cut(U)}p_U)$. A zero denominator forces $q_e=0$ and the arc is always forbidden. The resulting mean is $q$.
+
+Equivalently a fractional packing of outgoing cuts under capacities $c$ has total weight at least one (rescale if needed). It is feasible at zero and bounded since each cut is nonempty. Its covering dual is
+\begin{equation}\label{eq:cover}
+ \min_{w\ge0} c\cdot w\quad\text{such that}\quad
+ w(\cut(U))\ge1\quad(\varnothing\ne U\subsetneq V).
+\end{equation}
+By strong LP duality this optimum must be at least one. This is classical directed-cut covering duality, used here for the causal hull.
+
+Use a fixed root $r$ and commodities $K=\{(r,v),(v,r):v\ne r\}$. Each commodity $k=(s_k,t_k)$ requires its own nonnegative unit flow $f^k$ with $f_e^k\le w_e$; capacities are not shared across commodities. Such flows exist exactly when every outgoing cut has capacity at least one, by max-flow/min-cut: every proper nonempty cut separates the root from some vertex and has one of those commodities leaving it. Conversely every relevant source-target cut has capacity at least one. Thus \eqref{eq:cover} is the polynomial LP
+\[
+ \min c\cdot w,\qquad w\ge0,\quad f^k\ge0,\quad
+ Bf^k=b^k,\quad w_e-f_e^k\ge0,
+\]
+where $B$ is tail-positive/head-negative incidence and $b^k$ the unit demand vector. Feasibility holds with capacities one, and the objective is finite and nonnegative.
+
+Dualize with nonnegative $y_e^k$ for $w-f^k\ge0$ and free potentials $\pi_v^k$ for the flow equations. The dual objective is $\sum_k(\pi_{s_k}^k-\pi_{t_k}^k)$, with constraints $\sum_k y_e^k\le c_e$ and $\pi_{\mathrm{tail}(e)}^k-\pi_{\mathrm{head}(e)}^k\le y_e^k$. Duality and attainment give the explicit extended formulation:
+\begin{equation}\label{eq:ef}
+\begin{gathered}
+ 0\le q\le1,\quad y_e^k\ge0,\quad\sum_k y_e^k\le1-q_e,\\
+ \pi_{\mathrm{tail}(e)}^k-\pi_{\mathrm{head}(e)}^k\le y_e^k,\qquad
+ \sum_k(\pi_{s_k}^k-\pi_{t_k}^k)\ge1.
+\end{gathered}
+\end{equation}
+There are $O(n^3)$ variables and constraints. Thus rational membership is polynomial via ordinary LP; no strongly polynomial claim. General flow extended formulations are established, e.g. \cite[Section 4.2]{ccz}.
+
+\section{Actual bi-causal correlations and all lifted facets}
+Write $p^i_e=p(0\mid s,r,i)$ for $e=(s,r)$ and $i=0,1$. The source's Definition 10 mixes over nonempty proper bipartitions, with input-independent receiver laws on the forbidden oriented cut and arbitrary conditional binary laws for other pairs. The complement of its set $\mathcal F$ yields our outgoing cut.
+
+\begin{theorem}
+A table $p\in[0,1]^{2E}$ is bi-causal iff $q_e=|p^0_e-p^1_e|$ belongs to $Q$. Hence actual bi-causal correlations admit a polynomial-size extended formulation and polynomial rational membership. Their facets are the probability box facets and the nontrivial weighted graph facet lifts with independent signs.
+\end{theorem}
+\begin{proof}
+In a bi-causal mixture let $a_e$ be the mass on cuts crossing $e$. Conditional probabilities agree on the forbidden part and differ by at most one otherwise, so $|p^0_e-p^1_e|\le1-a_e$ and \eqref{eq:pack} holds.
+
+Conversely choose weights from \eqref{eq:pack} and let $a_e=\sum_{U:e\in\cut(U)}p_U$, $u_i=p_e^i$. Choose
+\[
+ t_e\in[\max(0,u_0-(1-a_e),u_1-(1-a_e)),\ \,\min(a_e,u_0,u_1)] .
+\]
+This interval is nonempty by $0\le u_i\le1$ and $|u_0-u_1|\le1-a_e$. Use common forbidden output-zero probability $t_e/a_e$ when $a_e>0$, and allowed probabilities $(u_i-t_e)/(1-a_e)$ when $a_e<1$. Zero-mass terms are arbitrary. These laws are probabilities in $[0,1]$ and mix exactly to $u_i$. Use the same pair-specific laws in every bipartition of the corresponding forbidden or allowed kind, giving the actual source Eq.~46 decomposition.
+
+For the extended formulation, use \eqref{eq:ef} and impose $q_e\ge p^0_e-p^1_e$, $q_e\ge p^1_e-p^0_e$. Downward closure ensures equivalence to membership of the absolute vector.
+
+For every nontrivial weighted graph facet \eqref{eq:support} with $\lambda>0$ include, for independent signs $\sigma_e\in\{-1,1\}$, the lift
+\begin{equation}\label{eq:lift}
+ \sum_e \sigma_e w_e(p^0_e-p^1_e)\le w(E)-\lambda.
+\end{equation}
+Together with probability box inequalities, this is a complete finite representation: signs maximize the absolute-difference sum, and graph coordinate bounds hold automatically. The probability polytope is full-dimensional by zero and all one-coordinate probability vectors, since at most one signaling arc cannot create a strong graph. Each probability lower coordinate face is a facet using these units, and upper faces follow by flipping both bits of that pair.
+
+Nontrivial graph facets are nonnegative, so source Lemmas 1--2 imply their signed lifts are facets. A direct check is also possible: the tight graph face maps affinely via $p^0=(\one+\sigma q)/2$, $p^1=(\one-\sigma q)/2$, giving $d-1$ projected dimensions. For each positive-support arc, full rank supplies some tight cut containing it, so a tight graph has $q_e=0$; any outside arc can simply be removed without affecting tightness. At its midpoint lift, varying both probabilities at that pair together supplies an independent direction in the kernel of the difference projection. These $d$ directions give lifted dimension $2d-1$. Finally any facet in a finite exact inequality description must coincide with a defining hyperplane, by examining a relative interior point of the facet. The listed facets are thus exhaustive.
+\end{proof}
+This is a characterization of actual bi-causal correlations, independent of the literal lower-coordinate lift in the separate weak-causal Definition 14.
+
+\begin{thebibliography}{9}
+\bibitem{btw} \"A. Baumeler, E.-E. Tselentis, S. Wolf, Graphical tests of causality, \emph{J. Logical and Algebraic Methods in Programming} 151 (2026), 101133, DOI:10.1016/j.jlamp.2026.101133. \url{https://arxiv.org/abs/2511.22552v1}.
+\bibitem{fulkerson} D. R. Fulkerson, Blocking and anti-blocking pairs of polyhedra, \emph{Math. Programming} 1 (1971), 168--194.
+\bibitem{chopra} S. Chopra, The equivalent subgraph and directed cut polyhedra on series-parallel graphs, \emph{SIAM J. Discrete Math.} 5 (1992), DOI:10.1137/0405038.
+\bibitem{ccz} M. Conforti, G. Cornu\'ejols, G. Zambelli, Extended formulations in combinatorial optimization, \emph{Ann. Oper. Res.} 204 (2013), 97--143, Section 4.2.
+\bibitem{tru1} Trureturing, The source-digraph polytope, formalization and source dossier. \url{https://www.trureturing.org/research/baumeler-tselentis-wolf-2025-source-digraph-polytope/}.
+\bibitem{tru2} Trureturing, Weak and definite causal correlations, formalization and source dossier. \url{https://www.trureturing.org/research/baumeler-tselentis-wolf-2025-correlation-lift/}.
+\end{thebibliography}
+\end{document}
