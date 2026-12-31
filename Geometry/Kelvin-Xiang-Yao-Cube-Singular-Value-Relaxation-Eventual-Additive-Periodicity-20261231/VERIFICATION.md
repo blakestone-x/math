@@ -1,0 +1,8 @@
+# Verification record
+
+- Source: Xiang–Yao, [arXiv:2612.43497v1](https://arxiv.org/html/2612.43497v1), Section 3, particularly Proposition 3.21 and Theorem 3.22. Their codimension-one equality and triangular-support perturbation argument are prior and explicitly credited.
+- Two independent nonauthor mathematical reviews confirmed the trace-maximizing optimizer, saturated-column argument, direct-sum within-face tangent dimension, nonzero-kernel/surjectivity alternative, Gram increase and trace tie-break, and axis-column deletion/addition recurrence.
+- Both confirmed the sharper cutoff $\lfloor n/m\rfloor\ge D_m$: every saturated mixed column has all coordinate absolute values strictly below one, so a row with no signed-axis column has diagonal Gram entry strictly below $D_m$. Iteration reduces to bases at quotient $D_m-1$.
+- The algebraic finite reduction follows by real quantifier elimination on the finite linear column constraints and polynomial principal-minor conditions. No polynomial-time claim. Ordinary exact cube fitting additionally requires a tight-frame Gram condition; none of the proof asserts the two problems agree in arbitrary codimension.
+- Older Shultz/Huber 1996–2013 notes, Huber–Shultz–Wetzel 2018, and source codimension-one theorem credited. [OEIS A398182](https://oeis.org/A398182) lists Huber–Ligocki's unpublished 2026 work on generalized Rupert scaling; its full text was not available for comparison. No absolute priority claim. Rolling-90-day and older targeted searches did not locate the same finite reduction for the singular-value relaxation.
+- Analytical proof only. No numerical sample claimed as proof, no formal Lean verification or external acceptance, no compilation in author's environment.

@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Exact eventual residue reduction for the higher-codimension cube singular-value relaxation}
+\author{Kelvin}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The codimension-one cube problem of Xiang and Yao is governed by a least-singular-value maximization over matrices whose columns lie in the unit cross-polytope. We consider that relaxation for an arbitrary fixed row dimension. A trace tie-break produces an optimizer having only a bounded total number of non-axis column degrees of freedom. This yields an exact eventual additive periodicity of the squared relaxation under increasing the number of columns by the row dimension, with an explicit finite algebraic reduction. The general cube-in-cube tight-frame equality is not claimed.
+\end{abstract}
+
+\section{Definition and statement}
+For integers $n\ge m\ge1$, let
+\[
+ H_m(n)=\max\left\{\lambda_{\min}(XX^\top):
+        X\in\mathbb R^{m\times n},\ \|x_j\|_1\le1\quad(1\le j\le n)
+        \right\},
+ \tag{1}
+\]
+where $x_j$ is column $j$. Equivalently this is the square of the largest attainable smallest singular value. The feasible set is compact and the objective continuous, so the maximum is attained. Xiang and Yao \cite{XiangYao} use the case $m=n-1$ to resolve the codimension-one cube and Nieuwland conjecture, where they prove equality of that relaxation with the actual contained-cube optimum.
+
+In general, a centered $m$-cube of side $c$ contained in the unit $n$-cube is the image of the centered unit $m$-cube under $X^\top$, where $XX^\top=c^2I_m$ and $\|x_j\|_1\le1$. Indeed, the maximum absolute value of its $j$-th coordinate is $\|x_j\|_1/2$. Centering costs nothing because the containing cube is centrally symmetric: average a fit and its reflection. Therefore $H_m(n)$ is an upper bound on the squared maximal side of a contained $m$-cube. Unless independently shown, a least-singular-value optimizer need not supply a tight frame.
+
+\begin{theorem}
+Let $m\ge2$ and put $D_m=m(m+1)/2-1$.
+\begin{enumerate}
+\item There exists an optimizer $X$ in (1) whose columns all have $\ell_1$-norm one and
+\[
+ \sum_{j=1}^n\bigl(|\operatorname{supp}x_j|-1\bigr)\le D_m.
+ \tag{2}
+\]
+In particular, at most $D_m$ columns are not signed standard basis vectors.
+\item For every $n$ with $\lfloor n/m\rfloor\ge D_m$,
+\[
+ H_m(n)=1+H_m(n-m). \tag{3}
+\]
+Equivalently for $0\le r<m$ and every $q\ge D_m-1$,
+\[
+ H_m(qm+r)=q-(D_m-1)+H_m((D_m-1)m+r).
+ \tag{4}
+\]
+For each fixed $m$, all values of the squared relaxation can thus be reduced to finitely many base dimensions $n\le mD_m-1$.
+\end{enumerate}
+\end{theorem}
+
+All the finite base values are real algebraic and can be determined by real closed field quantifier elimination. This is an exact finite reduction for fixed $m$, not a claim of an efficient algorithm.
+
+\section{A sparse optimizer via a trace tie-break}
+Among the matrices attaining $H_m(n)$, select one with largest $\operatorname{tr}(XX^\top)$. Such a matrix exists by compactness.
+
+Every column has $\ell_1$-norm one. Otherwise, if the column is nonzero, increase it by a positive scalar to have unit $\ell_1$-norm; if zero, replace it by a standard basis vector. In either case the Gram matrix $XX^\top$ increases by a nonzero positive semidefinite matrix. Its least eigenvalue cannot decrease and is at most $H_m(n)$ by definition. Hence the modified matrix is another optimizer with larger trace, a contradiction.
+
+Let $S_j$ be the support of the $j$-th column. Consider the vector space $\mathcal E$ of matrices $E$ with columns $e_j$ satisfying
+\[
+ (e_j)_i=0\quad(i\notin S_j),\qquad
+ \sum_{i\in S_j}\operatorname{sgn}((x_j)_i)(e_j)_i=0.
+\]
+For any $E\in\mathcal E$, the columns of $X+tE$ remain in their original cross-polytope faces for sufficiently small signed real $t$, so this perturbation is feasible. Moreover,
+\[
+ \dim\mathcal E=\sum_j(|S_j|-1).
+\]
+Consider the linear map
+\[
+ E\longmapsto XE^\top+EX^\top
+ \quad\text{from }\mathcal E\text{ to }\operatorname{Sym}_m.
+\]
+If $\dim\mathcal E\ge m(m+1)/2$, either this map has a nonzero kernel or it is surjective. In the first case choose $E\ne0$ in the kernel. The identity
+\[
+ (X+tE)(X+tE)^\top=XX^\top+t^2EE^\top
+\]
+strictly increases the trace by a nonzero positive semidefinite increment while preserving optimality, contradicting the trace tie-break. In the surjective case choose $E$ whose linear image is $I_m$. For small positive $t$,
+\[
+ (X+tE)(X+tE)^\top=XX^\top+tI_m+t^2EE^\top
+\]
+strictly increases its least eigenvalue, contradicting the original optimum. Thus (2) follows. A saturated column of support size one is a signed basis vector; every other column contributes at least one to the left side of (2).
+
+The within-face perturbation mechanism is explicitly present in \cite[Proposition 3.21]{XiangYao}, where triangular sign structure and equality of the singular values lead to the codimension-one classification. The added trace tie-break above removes those hypotheses to yield existence of a sparse optimizer for any row and column dimensions. It does not assert that every optimizer is sparse.
+
+\section{Deletion and exact periodicity}
+Write $n=qm+r$, $0\le r<m$. Taking $q$ copies of each standard basis vector and any $r$ extra columns proves the elementary lower bound
+\[
+ H_m(n)\ge q.
+\]
+The trace bound gives $H_m(n)\le n/m$.
+
+Let $X$ be the sparse optimizer from part 1, and suppose a row $i$ has no column equal to either sign of the corresponding basis vector. Every other signed basis column has coordinate $i$ equal to zero. Each of the at most $D_m$ mixed columns has every coordinate strictly smaller than one in absolute value, since it has $\ell_1$-norm one and at least two nonzero entries. Therefore
+\[
+ q\le H_m(n)\le (XX^\top)_{ii}<D_m
+\]
+if that row has no signed basis column. When $q\ge D_m$, this is impossible. Select one signed basis column for each row and delete those $m$ columns. The remaining matrix has Gram matrix exactly $XX^\top-I_m$, so
+\[
+ H_m(n-m)\ge H_m(n)-1.
+\]
+Conversely append the $m$ standard basis columns to an optimizer with $n-m$ columns; this proves $H_m(n)\ge H_m(n-m)+1$. These inequalities establish (3). Iterating stops at $q=D_m-1$, giving (4).
+
+The feasible set determining each base value is semialgebraic over the rationals: the column $\ell_1$ inequalities are finite sign inequalities, and $XX^\top-hI_m\succeq0$ is expressible using principal minors. Real closed field quantifier elimination therefore computes the attained algebraic maximum exactly. This yields the claimed finite reduction.
+
+\section{Scope and older special cases}
+For $m=1$, clearly $H_1(n)=n$. When $m$ divides $n$, the elementary trace upper bound is attained by repeating each standard basis column equally often; this is classical also for the actual cube optimum. For $m=2$, $D_2=2$. The base values are $H_2(2)=1$ and $H_2(3)=9/8$ by the codimension-one formula in \cite{XiangYao}; (4) gives $H_2(2q)=q$ and $H_2(2q+1)=q+1/8$, consistent with the classical exact square-in-cube result reported by Shultz and Huber \cite{Shultz} and Huber, Shultz and Wetzel \cite{HSW}. These familiar cases are not claimed as new.
+
+For $m\ge3$ the result provides exact eventual finite residue reduction for the singular-value relaxation. The actual cube condition $XX^\top=c^2I_m$ is stronger than a lower singular-value bound. We do not assert that all relaxation optimizers satisfy it, or that (3)--(4) hold for the actual cube problem.
+
+\begin{thebibliography}{9}
+\bibitem{XiangYao} Z. Xiang and R. Yao,
+Polytope skeletons and Nieuwland constants,
+\href{https://arxiv.org/abs/2612.43497}{arXiv:2612.43497v1}, 2026,
+Section 3, especially Proposition 3.21 and Theorem 3.22.
+\bibitem{Shultz} K. R. Pechenick DeVicci Shultz,
+Largest $m$-Cube in an $n$-Cube: Partial Solution,
+notes 1996, with preface by G. Huber, KITP preprint NSF-ITP-13-142 (2013);
+\href{https://web.archive.org/web/20231019095801/https://www.kitp.ucsb.edu/sites/default/files/preprints/2013/13-142.pdf}{archived bibliographic link}.
+\bibitem{HSW} G. Huber, K. Pechenick Shultz and J. E. Wetzel,
+The $n$-Cube is Rupert, Amer. Math. Monthly 125 (2018), 505--512.
+\end{thebibliography}
+\paragraph{Priority caveat.}
+OEIS \href{https://oeis.org/A398182}{A398182} additionally lists an unpublished 2026 work of G. Huber and T. J. Ligocki entitled \emph{Self-similarity, commensurability, and scaling in the generalized Rupert problem}. Its full text was not available for comparison; no absolute priority assertion is made.
+\end{document}
