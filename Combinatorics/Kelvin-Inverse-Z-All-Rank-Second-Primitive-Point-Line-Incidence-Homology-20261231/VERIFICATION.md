@@ -1,0 +1,10 @@
+# Verification record (2026-12-31)
+
+Status: internally independently audited research manuscript. Not external refereeing or formal Lean verification.
+
+- A nonauthor review reconstructed the point-line localization and rank 4/5 character identity, using the actual induced-representation definition, inherited ranks and Möbius recursion. It independently implemented a fixed-lattice KLS recursion; all 169 exact character comparisons passed.
+- Two additional nonauthor mathematical reviews reconstructed the all-rank proof from the rank-selected point/line complexes, restored rank-three level, cone-pair relative chains, top-cycle lifts via the rank-three incidence map and augmented long exact sequence. Both passed, including rank 4 and reduced-degree-zero rank 5.
+- The coordinating review independently checked the source equation (1), palindromicity Proposition 2.2, fixed-flat Möbius signs, the character calculation, locality and the all-rank Euler sign. It reproduced 391 scalar checks, 600 character comparisons, 169 independently authored character comparisons and 10 exact rank 5–7 top homology surjectivity/dimension checks. The eight-page TeX manuscript was compiled twice and every page rendered and visually inspected.
+- The result is invariant under isomorphisms and equivariant under automorphisms. No functoriality for arbitrary matroid maps is asserted.
+
+Priority: scalar and equivariant unimodality already have public candidate proofs (Rethlas, Evidence Press). Coron already constructs canonical operadic models of inverse KLS polynomials; combined with the known primitive formula these give alternative approaches. The contribution is only the specific elementary point–line incidence-kernel chain complex and its exact homology concentration and second-increment representation; no general log-concavity, all-degree realization, or first canonical categorification claim. Recent rank-selection work of Hersh–Sundaram and classical Björner/Baclawski results are credited. External priority remains provisional.
