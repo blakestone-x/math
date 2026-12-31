@@ -11,3 +11,5 @@ A twisted projected Voronoi facet provides a constructive certificate for the no
 - [Manuscript PDF](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
 - [Technical review](VERIFICATION.md)
+
+**Formal proof:** [Lean 4 exact rational three-point torus witness](Lean/README.md): the actual ordinary hull, closed-strip closure, failure of strong convexity and entire closed strong hull, with unique original minimizing lifts. Scope is the projected minimizing-lift formulation, not the full intrinsic metric or all-dimensional classification.

@@ -1,0 +1,6 @@
+# Mathematical and source checks
+
+- Root mathematical review and independent cold review of the 7,103-byte exact proof (SHA256 2cf9d71cf59ef9ac494552a3cd75fab322e2e345aadf82c829bde3986dc21ebe): passed. Direct Wang–Yi Theorem 1.2 uses positive coefficients and nonzero determinant, no primitive assumption; their §2 and equation (3.22) were checked. The proof's AP partition, scale and unit-shift TV smoothness, prime-power truncation, local Haar law, pushforward, and converse were reconstructed.
+- Dec31 current and historical sources checked: actual Wang–Yi arXiv2610.16394v1; Wang JNT271 (2025)423–437 single-site invariant-average defect disjointness; Deng–Wang BAMS114 (2026) invariant-average orbit extension; Caolin unitary Möbius proof. Repository's Dec30 Pouly–WangYi note explicitly only fixed-modulus and conditional, not raw vectors. WRS 14,045 and AIRR 5,021 current records searched for source ID/prime-factor defects: no matching exact scope found. No first-solution claim.
+- Higher-order theorem requires the raw TV affine hypothesis, which is not obtained merely from fixed-modulus laws. No direct new proof of the Wang–Yi arithmetic input or higher-order Chowla.
+- PDF compiled twice with pdfLaTeX; all four pages visually inspected. No Lean formalization claimed.

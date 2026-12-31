@@ -1,0 +1,10 @@
+# Proof checks and scope
+
+The frozen mathematical argument `freeze.md` (9706 bytes, SHA-256 `fdda9382923b471fbacfd2749342caa219a8e0f818452611da0bdb486a1f5d5a`) was separately reconstructed by three mathematical checks, all passing. In particular: nontrivial n≥2 avoids an extraneous small root of the periodic-packing inequality; the primitive-row quotient has exactly n elements and both projections bijective; inclusion–exclusion and factorial bounds give a uniformly available coprime approximation; the difference-body norm controls admissibility after rounding; the explicit triangular basis has bounded entry error; and the relative-density boundary loss follows from the permutation property. The final paper adds the elementary lattice determinant proof for circles and explicit modular slope, without changing the main argument.
+
+## Literature and exact scope (December 31, 2026)
+
+- Bevan, Homberger and Tenner, arXiv:1608.06931v3, Definition 3.2 and Question 5.5; Corollary 4.4 clarifies the nontrivial convention. Section 5 explicitly proposes regular hexagons too. The result gives the actual density limit, not just a favorable subsequence.
+- Fejes Tóth 1983, DOI 10.1112/S0025579300010354, primary extract explicitly establishes the optimal planar translative density via optimal lattices for all convex disks and credits Rogers 1951 / Fejes Tóth 1950. These classical packing results are essential prior inputs, not claimed here as new.
+- Searches included current and historical formulations of permuted circle packings, packing density, Euclidean maximum spread, own repository, and current WRS/AIRR registry indexes. No matching exact resolution was located in the searched scope. Existing own cylindrical/ordinary Manhattan breadth and greedy score packets, and Boutillon–Gnaedig's turbo interleaver Lee-metric spread constructions, are not the Euclidean or arbitrary convex-tile problem. External priority remains subject to literature completeness.
+- No finite exact minimizer classification, greedy A371823 solve, or higher-dimensional lattice approximation claim.

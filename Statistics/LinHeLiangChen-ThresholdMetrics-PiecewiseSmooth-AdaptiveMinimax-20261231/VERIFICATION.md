@@ -1,0 +1,7 @@
+# Verification and source comparison
+
+- Actual source Lin–He–Liang–Chen arXiv:2612.48663v1, Theorem 3.3, conclusion, Appendix K.2 equations (34)–(36) plus the subsequent Bias and Variance paragraphs, and Remark K.6. The source proves the per-question integrated absolute conditional bias and noncentered second moment bounds used here, and the matching lower bound for local smooth expansions under its slack condition.
+- Three independent mathematical passes reconstructed the cutoff decomposition, pilot/group-product moment bounds, slow degree selection (including the remainder order), conditional independence before count-only averaging, cap and all sample-size regimes, and finite-regularity jet subtraction. All passed.
+- The source threshold estimation, adaptive polynomial and lower bounds are antecedents, not new claims here. The contribution is the exact smooth-piece extension and superpolynomial-bias smooth-factor estimator.
+- PDF compiled twice with no warnings or overflowing boxes and visually inspected.
+- Current/historical searches through December 31, 2026, own repository/Kelvin checks and WRS/AIRR title search found no prior matching smooth-piece threshold theorem. Direct WRS-P013090 concerns smooth mixing-density pointwise and Wasserstein estimation for another source, not this expectation problem. Generic smooth/nonsmooth Taylor bias correction is credited to Jiao et al., arXiv:1406.6956 (2014). The open extension is explicitly posed in Section 8 (Discussion) and Remark K.6, not a new claim for the original piecewise-polynomial rate.

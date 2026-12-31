@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Sharp adaptive minimax rates for piecewise smooth\\threshold metrics in binomial mixtures}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lin, He, Liang and Chen determine sharp minimax rates for threshold
+metrics that are piecewise polynomial in the latent binomial
+parameter. They ask whether the upper bound extends to smooth,
+nonpolynomial pieces; their lower bound already does.
+We prove the extension for arbitrary piecewise smooth functions
+with finite-order derivative jumps. A smooth multiplier decomposition
+and a split-sample Taylor estimator with unbiased products of
+centered group averages transfer the sharp rates without knowing
+the margin exponents. The smooth estimator has uniformly bounded
+conditional second moment and superpolynomially small conditional
+bias, using a single sequence of degrees selected from derivative
+norms. A finite-smoothness variant is also proved. These results
+retain both the sample-size transition and the information limit
+at fixed answers per question.
+\end{abstract}
+
+\section{Model and the open extension}
+Let $Z_j\in[-1,1]$, $1\le j\le Q$, be independent with common law $G$.
+Given $Z_j=z$, the $n$ binary answers $X_{ji}\in\{-1,1\}$ are
+independent with conditional mean $z$. Only the counts of positive
+answers are observed. For a known bounded function $f$, our target is
+$\Theta_f(G)=\int f\,dG$. This is the model of Lin et al. \cite{LHLC},
+where the corresponding success probability is $(1+z)/2$.
+
+Let $f$ be smooth on each of finitely many pieces, with internal
+breakpoints $c_1,\ldots,c_M$ and $M\ge1$.
+Precisely, the restrictions to the open pieces extend smoothly
+to neighborhoods of the closed pieces. At each breakpoint let
+$a_i\ge0$ be the first order at which the one-sided derivatives
+differ, assumed finite. For $a_i\ge1$ assume $f$ is continuous
+at $c_i$. At a jump $a_i=0$, the assigned value will not matter
+under the margin condition below.
+Smooth junctions without any derivative difference can be omitted
+from the breakpoint set.
+
+For $L\ge1$, $\beta_i\ge0$, and $a_i+\beta_i>0$, consider the class
+$\mathcal G_f$ of laws satisfying
+\[
+ G([c_i-t,c_i+t])\le L t^{\beta_i},\qquad 0<t<1,
+\]
+with no restriction at a breakpoint having $\beta_i=0$.
+In particular an actual jump has $\beta_i>0$ and $G(\{c_i\})=0$.
+Write
+\[
+ \alpha=\min_i(a_i+\beta_i),\qquad
+ h_{Q,n}=\bigl(n\min\{\log(eQ),n\}\bigr)^{-1/2},\quad
+ R_{Q,n,\alpha}=\max\{Q^{-1/2},h_{Q,n}^{\alpha}\}.
+\]
+
+Theorem 3.3 of \cite{LHLC} gives this rate for piecewise polynomial
+$f$. Its Section 8 (Discussion) and Remark K.6 ask for the corresponding
+upper bound with smooth but nonpolynomial pieces.
+The conditional absolute bias and second moment estimates in
+their Appendix K.2 will be used as exact inputs, and their
+Remark K.6 supplies the matching local lower bound.
+Bias correction for smooth functional estimation has earlier antecedents,
+including Jiao et al. \cite{Jiao}. The new ingredient here is the
+uniformly controlled smooth factor that transfers the precise binomial
+mixture threshold rate.
+
+\begin{theorem}[Adaptive piecewise smooth extension]\label{th:main}
+There exists one estimator depending only on $f,n,Q$ and the
+observed counts, not on any $\beta_i$ or $L$, such that for
+all $n,Q\ge1$,
+\[
+ \sup_{G\in\mathcal G_f}
+ \E_G|\widehat\Theta_f-\Theta_f(G)|
+ \le C_{f,(\beta_i),L} R_{Q,n,\alpha}.
+\]
+Under the same slack condition as \cite[Theorem K.1(b)]{LHLC}
+there is a matching minimax lower bound. Namely, suppose there
+is a law satisfying all positive-exponent margin restrictions with
+a single constant $L_0<L$ for $0<t<1$.
+For one breakpoint the slack condition is automatic by taking the
+point mass at a farther endpoint.
+\end{theorem}
+
+\section{A uniformly bounded smooth estimator}
+
+\begin{lemma}[Adaptive Taylor estimation]\label{lem:smooth}
+For every smooth $H$ on $[-1,1]$, there is a sequence of statistics
+$B_N$ based on $N$ binary answers such that
+\[
+ \sup_{N\ge1}\sup_{z\in[-1,1]}\E_z B_N^2<\infty,\qquad
+ \sup_{z\in[-1,1]}|\E_z B_N-H(z)|\le C_{H,A}N^{-A}
+\]
+for every $A>0$, using the same sequence independent of $A$.
+The conditional expectation $\E_z$ here is over the whole
+sample, including the pilot. The statistic can be averaged over
+all orderings conditional on the count to make it count-only.
+\end{lemma}
+
+\begin{proof}
+For $N$ sufficiently large, take a pilot sample of size
+$\lfloor N/2\rfloor$ with average $Y$ and let
+$N_2=N-\lfloor N/2\rfloor$ be the remaining sample size.
+For $1\le k\le\lfloor N_2/2\rfloor$, partition the remainder
+into $k$ disjoint groups of size $\lfloor N_2/k\rfloor$,
+discarding leftover answers, and let $U_k$ be the product
+of their respective averages minus $Y$. Set $U_0=1$.
+Conditional on $Y,z$, the groups are independent,
+so
+\[
+ \E[U_k\mid Y,z]=(z-Y)^k,\qquad
+ \E[U_k^2\mid Y,z]\le ((z-Y)^2+Ck/N)^k
+\]
+because each group average has conditional variance at most
+the reciprocal of its group size.
+The partitions used for different $k$ may overlap; no independence
+between the different $U_k$ is required.
+
+Hoeffding's inequality for the pilot mean, followed by integration
+of its Gaussian tail, yields uniformly in $z$ for all $k\ge1$
+\[
+ (\E_z|Y-z|^{2k})^{1/k}\le Ck/N.
+\]
+For example, integration of a tail bounded by
+$2e^{-cNt^2}$ gives a $2k$-th moment bounded by
+$2k!(cN)^{-k}$, and $k!\le k^k$.
+Minkowski's inequality in $L^k$ now gives
+\[
+ (\E_z U_k^2)^{1/2}\le(Ck/N)^{k/2},
+\]
+enlarging the absolute constant $C$ if necessary.
+The same bound holds for $\E_z|Y-z|^k$.
+
+Put $M_k=\|H^{(k)}\|_\infty/k!$ with $M_0=\|H\|_\infty$.
+Select the largest integer $J_N\le\lfloor N_2/2\rfloor$ for which
+\[
+ M_k(Ck)^{k/2}\le N^{k/4}\quad\text{for every }1\le k\le J_N+1.
+\]
+If no nonnegative $J_N$ meets the condition, use $B_N=H(Y)$;
+for the finitely many very small $N$ also use any bounded statistic.
+The selection depends only on $H,N$, not on $z$ or an accuracy
+exponent. Every finite list of derivative bounds is eventually
+admissible, hence $J_N\to\infty$.
+Set
+\[
+ B_N=\sum_{k=0}^{J_N}\frac{H^{(k)}(Y)}{k!}U_k.
+\]
+Minkowski's inequality in $L^2$, and the uniform moment bounds,
+give
+\[
+ (\E_z B_N^2)^{1/2}
+ \le M_0+\sum_{k=1}^{J_N}M_k(Ck/N)^{k/2}
+ \le M_0+\sum_{k=1}^{\infty}N^{-k/4}.
+\]
+This is uniformly bounded for $N\ge2$; initial exceptions are
+bounded by construction.
+
+Condition on $Y,z$ for the first moment. The expected statistic
+is the degree-$J_N$ Taylor polynomial of $H(z)$ about $Y$.
+The Taylor remainder and the pilot moment bound therefore give
+\begin{align*}
+ |\E_z B_N-H(z)|
+ &\le M_{J_N+1}
+ (C(J_N+1)/N)^{(J_N+1)/2}\\
+ &\le N^{-(J_N+1)/4}.
+\end{align*}
+Since $J_N$ tends to infinity, each desired power $N^{-A}$
+follows eventually, with a larger constant covering the finitely
+many initial indices. This proves the superpolynomial upper bound.
+
+Finally, conditional on the number of positive answers, all labeled
+orderings have equal probability independent of $z$.
+Averaging the statistic over these orderings leaves its conditional
+bias unchanged and cannot increase its conditional second moment.
+Thus the same conclusion holds from counts alone.
+\end{proof}
+
+For later use we also record a finite-regularity variant: if $H$ is
+$C^{s-1,1}$ on the interval for an integer $s\ge1$, choose the fixed
+degree $s-1$ (for sufficiently large $N$). The Taylor remainder
+with Lipschitz highest derivative has order $|z-Y|^s$,
+and the same proof gives bounded conditional second moment and
+uniform conditional bias $O_H(N^{-s/2})$.
+
+\section{Decomposing the singularities without polynomial pieces}
+
+For each breakpoint choose disjoint small neighborhoods on which
+the left and right smooth extensions $F_i^-,F_i^+$ are defined.
+Their difference vanishes to order $a_i$ by the definition of
+the first derivative jump. Hence
+\[
+ H_i^{\mathrm{loc}}(z)
+ =\frac{F_i^+(z)-F_i^-(z)}{2(z-c_i)^{a_i}}
+\]
+extends smoothly across $c_i$, by the integral Taylor formula
+(or directly if $a_i=0$).
+Take a smooth cutoff $\chi_i$ compactly supported in that
+neighborhood, identically one near $c_i$, and extend
+$H_i=\chi_iH_i^{\mathrm{loc}}$ by zero outside.
+Write $S_i(z)=(z-c_i)^{a_i}\operatorname{sgn}(z-c_i)$.
+Then
+\[
+ f(z)=g(z)+\sum_{i=1}^M H_i(z)S_i(z),\qquad
+ g=f-\sum_i H_iS_i,
+\]
+where $g$ is smooth on the entire interval:
+near each breakpoint it is $(F_i^++F_i^-)/2$ on both sides.
+At a continuous breakpoint equality extends by continuity.
+At a jump, the equality may differ at the assigned value at the
+breakpoint; this is immaterial since the margin condition eliminates
+its atom. Choose the smooth value for $g$ there.
+Both the decomposition and the functions used by
+Lemma~\ref{lem:smooth} depend on $f$ alone.
+This finite decomposition needs no truncation of the potentially
+infinite sequence of one-sided derivative differences.
+
+\section{Transferring the singular estimator and rates}
+
+The proof of \cite[Theorem K.1(a), Appendix K.2]{LHLC} constructs
+for each fixed $(a,c)$ a per-question statistic $T$ for
+$S(z)=(z-c)^a\operatorname{sgn}(z-c)$, using split samples
+and the margin-adaptive polynomial of their Lemma B.8.
+In the nontrivial range of sample sizes used there, the actual
+bounds proved in the Bias and Variance paragraphs of Appendix
+K.2 (following equations (34)--(36)) are
+\begin{align}
+ \int|\E[T\mid z]-S(z)|\,dG(z)&\le C R_{Q',n',a+\beta},
+ \label{eq:bias}\\
+ \frac{\E_G T^2}{Q'}&\le C R_{Q',n',a+\beta}^2.
+ \label{eq:second}
+\end{align}
+Here $T$ uses $n'$ answers per question, the polynomial and gate
+depend on $Q'$, and the constants are allowed to depend on
+$(a,c,\beta,L)$. These are the integrated absolute conditional
+bias and the noncentered second moment, not only a bound on
+the final expectation risk. For clarity, the source bounds the
+absolute conditional bias pointwise by a decaying polynomial
+approximation error inside its gate window and $O(Q'^{-1/2})$
+outside. Integrating its absolute value over dyadic annuli using
+the margin condition yields \eqref{eq:bias};
+its explicit second moment bound is
+$C+C\delta^{2a+\beta}(Q')^\gamma$ for
+$\delta$ of order $\sqrt{\log Q'/n'}$ and $\gamma<1/2$.
+The two regimes compared there yield \eqref{eq:second}.
+The construction does not require $\beta,L$.
+In the finitely bounded small-$n'$ or small-$Q'$ regimes
+the zero statistic gives both inequalities upon changing constants,
+and the source caps the number of questions at $\lfloor e^{n'}\rfloor$.
+
+Split each question's labeled answers into a singular block
+$n_s=\lfloor n/2\rfloor$ and a smooth block $n_h=n-n_s$.
+For $n\ge2$, take the first
+$Q'=\min(Q,\lfloor e^{n_s}\rfloor)$ questions.
+The trivial $n=1$ or initial small-size instances are handled by
+a zero estimator with a class-dependent bound. For each $i$ use
+the source statistic $T_i$ on the singular block with parameters
+$n_s,Q'$, and use Lemma~\ref{lem:smooth} on the smooth block to
+obtain $B_{H_i}$, as well as $B_g$.
+For each question average the per-question contribution
+\[
+ W=B_g+\sum_{i=1}^M T_iB_{H_i}
+\]
+over the selected $Q'$ questions.
+The same blocks can be used for different $i$,
+since no between-term independence is needed.
+For a fixed $i$, the smooth and singular blocks are independent
+conditional on $z$. Keep the splits as labeled samples until
+the final averaging over orderings conditional on the observed
+counts. This final conditional expectation preserves the mean
+and by Jensen's inequality cannot increase the absolute-error risk.
+
+For one multiplier term set $t_i(z)=\E[T_i\mid z]$ and
+$b_i(z)=\E[B_{H_i}\mid z]$. Independence conditional on $z$
+and a triangle inequality bound its integrated absolute bias by
+\[
+ \|H_i\|_\infty\int|t_i-S_i|\,dG+
+ \sup_z|b_i(z)-H_i(z)|\int|t_i|\,dG.
+\]
+The first term is bounded by \eqref{eq:bias}.
+The integral in the second is uniformly bounded because $S_i$
+is bounded and \eqref{eq:bias} controls the $L^1$ error.
+The other factor has superpolynomial decay for every fixed power
+of $n_h$ by Lemma~\ref{lem:smooth}.
+Conditional independence and bounded conditional second moment
+give
+\[
+ \E_G(T_i B_{H_i})^2 \le C_{H_i}\E_G T_i^2.
+\]
+Thus the standard deviation of its average is bounded by
+\eqref{eq:second}. The residual $B_g$ has superpolynomial
+bias and standard deviation of order $(Q')^{-1/2}$.
+Summing the finitely many terms, using
+$a_i+\beta_i\ge\alpha$, proves a bound by
+$C R_{Q',n_s,\alpha}$ plus a superpolynomially small term.
+In the proof choose the bias power at least $\alpha$, which
+does not affect the estimator.
+
+Because $n_s$ and $n$ are comparable and
+$\log(eQ')$ is comparable to $\min(\log(eQ),n_s)$,
+$h_{Q',n_s}\le C h_{Q,n}$.
+When the cap is active, $(Q')^{-1/2}\le C e^{-n_s/2}$
+is bounded by $C_\alpha n^{-\alpha}$, while otherwise $Q'=Q$.
+Finally $h_{Q,n}\ge 1/n$.
+These inequalities prove the asserted upper bound for every
+$n,Q$, with constants allowed to depend on the margin parameters
+but an estimator independent of them.
+
+\section{Matching lower bound and finite-regularity extension}
+
+At a breakpoint attaining $\alpha$, the one-sided Taylor
+expansions give
+\[
+ f(c+x)=p_0(c+x)+b x^a\operatorname{sgn}x+O(|x|^{a+1}),
+ \qquad b\ne0,
+\]
+with $p_0$ a polynomial matching the averaged jets.
+This is exactly the hypothesis of \cite[Remark K.6]{LHLC},
+which extends the lower proof of their Theorem K.1(b) to
+bounded Borel functions with this local expansion.
+Under the stated slack condition it gives the matching
+$h_{Q,n}^{\alpha}$ lower bound.
+Their $Q^{-1/2}$ lower bound uses two off-breakpoint atoms with
+different function values and a small weight perturbation mixed
+into the slack law; such atoms exist because there is a finite-order
+derivative jump. Thus their lower bound also applies, proving
+Theorem~\ref{th:main}.
+
+\begin{corollary}[Sufficient finite smoothness]
+Suppose the pieces instead have regularity $C^{s-1,1}$ up to
+their boundaries, for an integer $s\ge1$.
+All first derivative jump orders are finite and at most $s-1$.
+If $s\ge2\alpha$, the same minimax rate and margin adaptation hold,
+with the same lower-bound slack condition.
+\end{corollary}
+
+\begin{proof}
+For each breakpoint subtract all truncated powers
+$(z-c_i)^k\operatorname{sgn}(z-c_i)$ for $0\le k\le s-1$,
+with coefficients equal to the corresponding one-sided derivative
+jump divided by $2k!$. These functions have their only derivative
+jump through order $s-1$ at their own breakpoint and at order $k$.
+The residual is globally $C^{s-1,1}$ since derivatives through
+order $s-1$ match and the piecewise highest derivatives are
+Lipschitz. At a discontinuity its value can again be changed at
+that point without affecting the expectation. Estimate the
+piecewise polynomial sum by the source Theorem K.1(a), whose
+nonzero powers have orders no lower than the original $a_i$.
+Estimate the smooth residual by the fixed-degree version of
+Lemma~\ref{lem:smooth}, with bias $O(n^{-s/2})$ and standard
+deviation $O(Q^{-1/2})$. The sum of the risks has the required
+order because $s/2\ge\alpha$ and $h_{Q,n}\ge1/n$.
+The estimator depends only on $f,s,n,Q$ and is adaptive to
+all margin exponents meeting the stated regularity inequality.
+The local expansion for the source lower bound still has
+$O(|x|^{a+1})$ remainder by the piecewise Lipschitz condition.
+\end{proof}
+
+\section{Scope}
+This answers the nonpolynomial-piece extension in
+\cite[conclusion and Remark K.6]{LHLC} for ordinary piecewise smooth
+functions, retaining unknown-margin adaptation and the exact pooled
+resolution. The threshold singularity and its lower proof are
+essential antecedents, explicitly credited. We do not claim sharp
+minimax rates for globally smooth functions with no derivative
+jump: fixed-$n$ nonidentifiability may obstruct a purely parametric
+rate as $Q\to\infty$. Nor do we claim optimal finite-smoothness
+requirements or sharp numerical constants.
+
+\begin{thebibliography}{9}
+\bibitem{LHLC} W. Lin, R. He, P. Liang, and J. Chen,
+\emph{Estimating Majority-Vote Accuracy and Other Threshold Metrics
+from Few Answers: Minimax Rates},
+arXiv:2612.48663v1 (2026), Theorem 3.3, Theorem K.1,
+Appendix K.2 and Remark K.6.
+\bibitem{Jiao} J. Jiao, K. Venkat, Y. Han, and T. Weissman,
+\emph{Minimax Estimation of Functionals of Discrete Distributions},
+arXiv:1406.6956 (2014).
+\end{thebibliography}
+\end{document}
