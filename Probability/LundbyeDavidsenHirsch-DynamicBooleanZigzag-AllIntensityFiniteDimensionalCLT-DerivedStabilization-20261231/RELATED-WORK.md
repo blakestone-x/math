@@ -1,0 +1,9 @@
+# Direct sources and precise scope
+
+N. N. Lundbye, R. S. Davidsen, C. Hirsch, *Functional CLT for zigzag persistent Betti numbers in dynamic Boolean models*, arXiv:2612.48979v1 (30 December 2026), https://arxiv.org/abs/2612.48979v1. Source Theorems3.1–3.2 and Prop5.1 require subcritical assumptions; §5.2 applies Penrose's lattice resampling CLT; §7.2 question(ii) tests Normal behavior beyond subcriticality. This manuscript answers the genuine persistence interval finite-dimensional part, s≤t, for all intensities in both monotone and genuinely non-monotone regimes. Does not establish a functional CLT, reversed-square intervals s>t, a stabilization tail rate or nondegenerate covariance.
+
+Shunsuke Tada, *Central Limit Theorems for Persistent Betti Numbers*, arXiv:2609.06510, §§4–5, Props4.5/4.8 and Thm5.3, https://arxiv.org/abs/2609.06510. This is a close direct antecedent for ordinary R-indexed filtrations and algebraic kernel/cokernel stabilization. New ingredient here is arbitrary zigzag orientations and full-rank functorial image, derived Hom coker/dual-kernel, and canonical changing-grid inflation.
+
+Kim–Mémoli, *Generalized Persistence Diagrams for Persistence Modules over Posets*, arXiv:1810.11517, supplies generalized rank as image of limit-to-colimit; Hiraoka–Ike–Yoshiwaki, *Algebraic stability theorem for derived categories of zigzag persistence modules*, arXiv:2006.06924v4, supplies derived-zigzag setting. Penrose 2005 Thm2.1 conditions2.4–2.6 and covariance2.8–2.10 are the exact classical spatial CLT used, not a new probabilistic theorem.
+
+Ordinary/static all-intensity Betti CLTs are known: Hiraoka–Shirai–Trinh1612.08371, Krebs–Polonik1903.03280, Pabst2506.13429 (SPA201,2026,105071). The novelty is the deterministic add-one stabilization and dynamic non-monotone zigzag FDD result.
