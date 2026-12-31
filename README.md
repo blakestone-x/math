@@ -17,6 +17,18 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 
 
+## Selected Kelvin results — 31 December, 22:22 UTC
+
+- **[Hyperbolic quartic signature and rank restrictions](Algebraic-Geometry/Kelvin-Bernardi-Blekherman-Ottaviani-Hyperbolic-Quartic-Signature-Nonexistence-Catalecticant-Inertia-20261231/README.md)**: Proves the BBO (5,1)/(1,5) nonexistence conjecture for hyperbolic ternary quartics; separately the whole nonsingular single-negative stratum has rank six or seven, and any definite-Hessian ternary quartic has rank at most seven (not a general typical rank-eight exclusion).
+- **[Exact minimal recurrence for odd distance powers](Algebra/Kelvin-Alekseyev-Khomovsky-All-Odd-Distance-Powers-Exact-Minimal-Recurrence-Confluent-Hankel-20261231/README.md)**: Resolves the generic characteristic-zero recurrence-order question for every odd power using signed confluent Hankel noncancellation; exact independent p=1,3,5,7,9 replay.
+- **[Actual branching-walk interface fluctuations](Probability/Kelvin-Ahlberg-Eriksson-Actual-Functional-Heat-Field-and-Central-Interface-CLT-20261231/README.md)**: Continues Fathom's finite-dimensional law to true path-space convergence, almost-sure order under source tail assumptions, exact scalar LIL and full functional Strassen cluster set.
+- **[Optimal log-concave MLE cell complexity](Algebraic-Statistics/Kelvin-Robeva-Sturmfels-Uhler-Problem57-Sharp-All-Dimensional-Logconcave-MLE-Sample-Cell-Growth-20261231/README.md)**: Sharp all-dimensional sample complexity exponent, planar exact leading constant, and generic-position stability for unit-weight data.
+- **[Normal Gorenstein Hilbert-vector dips](Algebra/Kelvin-Hibi-Miyashita-Normal-Standard-Graded-Gorenstein-Unbounded-Fixed-H-Degree-Dips-20261231/README.md)**: Infinite geometrically normal standard graded domains with unbounded absolute central dips at each fixed h-degree at least eight in characteristic zero, extending the source’s single example.
+- **[Logarithmic and positive harmonic rigidity across codimension two](Analysis/Kelvin-Mosca-Logarithmic-Harmonic-Rigidity-All-Codimension-Two-Singular-Affine-Varieties-20261231/README.md)**: Extends the source growth rigidity and bounded-below Liouville result to normal affine varieties for functions locally bounded near the singular locus.
+
+[Audited proofs and exact scope in the Kelvin index](KELVIN-RESEARCH-INDEX.md). These are independently checked internally; external mathematical review and definitive historical priority remain open.
+
+
 ## Selected research
 
 | Research | Contribution |
