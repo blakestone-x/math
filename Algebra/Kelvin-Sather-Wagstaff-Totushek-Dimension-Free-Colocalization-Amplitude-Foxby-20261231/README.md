@@ -1,0 +1,6 @@
+# Dimension-free colocalization amplitude and Foxby descent
+
+**Independently internally audited; external review pending.** [Sather–Wagstaff–Totushek arXiv:2612.48791v1](https://arxiv.org/html/2612.48791v1), §§3–4 and Question 4.7. The lower bound has zero loss in every Krull dimension. The upper bound is the supremum of prime-colocalization bounds plus individual prime heights (finite-dimension loss d instead of d²). With local projective dimensions at most one, uniform upper loss is only one, sharp, even in infinite dimension. Both Foxby class equivalences follow for all countable Noetherian rings via this criterion, and Bass alone follows under uniform finite local projective dimension, including cardinality below aleph-omega.
+
+The transfinite maximal-slice indexing is exact prior Nakamura–Yoshino 2018 Remark 7.15; compatible boundary lifting through its coordinate-product quotient tower is the new global homology argument. Derived diagonal identities, finite filtration and local completion bounds are explicitly credited. The pd-one universal-coefficient sequence is classical. No arbitrary dimension-independent uniform upper bound or complete Question4.7 beyond stated regimes; no Q2.8/Q2.9 claim.
+
