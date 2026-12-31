@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\List}{\operatorname{List}}
+\title{Parse-tree-size DSL synthesis is undecidable\\with fixed finite regular semantics}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Krogmeier and Madhusudan (OOPSLA 2025, Section~6.3) ask whether their decidability theorem for domain-specific language synthesis with parse-tree-depth concept ordering extends to parse-tree size. We give a negative answer: size-ordered synthesis is recursively enumerable complete, even when the base language, finite alphabet, nonterminals, and learning instances are fixed, and all candidate object grammars are acyclic with a fixed number of production slots and finite generated languages. Only the regular meta-grammar varies. Right-hand-side multiplicities encode addition and multiplication of positive integers, with finite regular example semantics selecting modes of a shared production. A fixed acyclic rule schema also has a nonregular solution set. The argument covers size counted by production occurrences, terminal vertices, or all parse vertices.
+\end{abstract}
+\section{Problem and result}
+Krogmeier and Madhusudan~\cite{KM} formalize a domain-specific language (DSL) as a tree grammar extending a base grammar, with a regular meta-grammar constraining the grammar-tree encoding. Theorem~6.1 proves decidability and regularity of the solution set when expression complexity is minimum parse-tree depth. Their final open problem in Section~6.3 asks about size instead, including whether existence remains decidable.
+
+We use their ordinary tree grammar setting, not macro grammars. The parameters are a finite ranked terminal alphabet $\Delta$, a finite nonterminal set $N$, and base grammar $G'$. The synthesized grammar $G$ supplies rules for new nonterminals; the DSL is the extension $G\cup G'$ with synthesized start $S$ (Definition~4.3.1). An instance $(X,Y)$ consists of training and test examples. Call expressions consistent with all $X\cup Y$ \emph{good}, and those consistent with $X$ but not all $Y$ \emph{bad}. Under Definition~4.3.9, generalization means that the least complexity of a generated good expression is finite and at most the least complexity of a generated bad expression, with $\min\varnothing=\infty$. Ties are allowed. By Definition~4.5.1, all example consistency and inconsistency languages over the base language are effectively regular.
+\begin{theorem}\label{thm:main}
+Existence of a generalizing DSL for parse-tree-size ordering is recursively enumerable complete. Undecidability holds even for a fixed finite ranked alphabet, fixed finite nonterminal set, fixed regular base language and fixed finite collection of learning instances with regular semantics, when only the regular meta-grammar varies. The permitted synthesized object grammars can all be acyclic, with a fixed finite number of rule slots and finite generated languages.
+\end{theorem}
+\begin{corollary}\label{cor:nonreg}
+There is a fixed regular schema of such acyclic object grammars and fixed learning instances whose solution set, represented in the source grammar alphabet, is not a regular tree language.
+\end{corollary}
+The source specifies depth by counting nonterminal occurrences but leaves size implicit. We cover all three natural additive node counts. Let $\alpha,\beta\in\{0,1\}$, not both zero, be weights on nonterminal/production occurrences and terminal vertices respectively. A parse using a rule $A\to t$ has local cost $\alpha+\beta\,\#\{\text{terminal vertices of }t\}$, plus the costs of subparses at nonterminal leaves. Expression complexity is the minimum over all parses. Omitting the initial start node merely subtracts the same constant in every comparison. Fix one of these conventions throughout.
+
+\section{A fixed arithmetic system}
+By the Davis--Putnam--Robinson--Matiyasevich theorem~\cite{Matiyasevich,Jones}, a fixed polynomial $P$ with integer coefficients represents a fixed computably enumerable complete set $E$ of positive integers:
+\[
+ k\in E\quad\Longleftrightarrow\quad
+ \exists x_1,\ldots,x_r\in\mathbb Z_{>0}:P(k,x_1,\ldots,x_r)=0.
+\]
+The positive-variable version follows from the nonnegative version by a shift. Move negative terms to the opposite side and add one to both sides, yielding equality of two nonempty positive-coefficient polynomial expressions. Introduce variables for the gates of a fixed arithmetic circuit evaluating these expressions and equate the outputs. The resulting fixed finite system uses equations
+\[
+ z=x+y,\qquad z=xy,\qquad x=y,\qquad x=c_0
+\]
+over positive integers, with distinguished input $k$ and fixed positive constants $c_0$. Its solvability for specified $k$ is equivalent to $k\in E$. All variables, gates and constants are fixed independently of $k$.
+
+\section{Shared grammar multiplicities}
+Set
+\[
+ c=\alpha+\beta>0,\qquad d=\alpha+2\beta>0.
+\]
+The finite ranked alphabet includes a nullary atom $u$, a nullary $\mathrm{nil}$, a binary $\mathrm{cons}$ and a unary tag $\mathrm{exp}$. Write $\List_j(B)$ for the tree containing $j$ cons vertices, each with one leaf labeled $B$, and a terminal nil. For example $\List_2(B)=\mathrm{cons}(B,\mathrm{cons}(B,\mathrm{nil}))$. This is a \emph{single right-hand side}, not a recursive object-grammar rule. All multiplicities are positive.
+Introduce $U\to u$ of cost $c$. For each arithmetic variable $x$ introduce a distinct nonterminal $A_x$ with its sole rule
+\[
+ A_x\to\List_x(U).
+\]
+The right-hand-side length is chosen by the meta-grammar, and is fixed in any given object grammar. Its generated expression and parse are unique, with cost
+\begin{equation}\label{eq:var}
+ a_x=c+dx.
+\end{equation}
+Indeed the nonterminal root and nil contribute $\alpha+\beta=c$, and each cons plus unit child contributes $\beta+c=d$. Prescribed constant variables have their length constrained to their constant values. The designated parameter variable has length exactly the input integer $k$. All other variable lengths are arbitrary positive integers.
+
+For every multiplication equation $z=xy$, introduce distinct nonterminals $M,B$ used for that equation only, with
+\[
+ M\to\List_m(B),\qquad B\to u\mid\mathrm{exp}(A_y),
+\]
+where $m$ is an additional freely chosen positive multiplicity. When all $B$ occurrences use the cheap rule $B\to u$, the cost at $M$ is $c+dm$. When all use the expensive rule $B\to\mathrm{exp}(A_y)$, each $B$ costs $c+a_y=2c+dy$. The resulting $M$ cost is
+\begin{equation}\label{eq:prod}
+ b_M=c+m(\beta+2c+dy)=c+(d+c)m+dmy.
+\end{equation}
+Mixed choices are allowed by the grammar, but excluded by the semantic examples in a comparison requiring one of the two homogeneous modes. Homogeneity is a regular term-language property.
+
+The gadgets are acyclic: the only possible dependency chain is $M\to B\to A_y\to U$. No variable nonterminal depends on another variable nonterminal. Repeated variables in the arithmetic system therefore cause no grammar cycles.
+
+\section{Regular semantic equality tests}
+A comparison $e$ specifies two finite ordered lists of nonterminal children, with a homogeneous mode for every $M$ child. Introduce distinct terminal root tags $L_e,R_e$ with arities given by the respective list lengths, and two start productions
+\[
+ S\to L_e(\text{children})\mid R_e(\text{children}).
+\]
+Tags are fresh for each comparison. A root-tagged expression costs $c$ plus the sum of its child costs, independently of its tag arity.
+
+Use three formal example labels: $X_e$ consistent exactly with expressions having root $L_e$ or $R_e$ and valid required child types and modes; $Y_e^L$ consistent exactly with valid $L_e$ expressions; and $Y_e^R$ consistent exactly with valid $R_e$ expressions. The paired learning instances are
+\[
+ (\{X_e\},\{Y_e^L\}),\qquad (\{X_e\},\{Y_e^R\}).
+\]
+These are regular consistency languages:
+a unit child is $u$; an $A_x$ child or cheap $M$ child is a nonempty list of $u$; an expensive $M$ child is a nonempty list with each element of the form $\mathrm{exp}(\text{nonempty list of }u)$. A fixed finite bottom-up automaton checks these types at the specified root-tag child positions. Complements are regular too. The predicates never test a list's length or compare lengths. Equivalently, the product of the deterministic example automata gives one fixed finite algebra evaluating every example predicate.
+
+Take base grammar $G'$ with a separate start $T$ and just one nonterminal $T$, with production $T\to f(T,\ldots,T)$ for each $f\in\Delta$, including nullary cases. Its language is all finite $\Delta$ terms, so the semantics are defined on the complete base domain. The synthesized rules use new nonterminals and none mentions $T$. The recursive base rules are therefore unreachable from $S$; they do not change the DSL or its parse sizes. The synthesized grammar and all extended-grammar rules reachable from $S$ are acyclic.
+
+For each selected object grammar, both required sides exist: use unique $U,A_x$ terms and the chosen homogeneous $B$ alternative. Each valid side has exactly one generated expression and parse, since root tags are distinct and the two $B$ alternatives have distinct top symbols. Other tags and mixed modes are training-inconsistent. Therefore the $L$-good instance requires left cost at most right cost, and the $R$-good instance the converse. Together they enforce equality. Adequacy is automatic. This is precisely the source's tie-permitting rule, not strict ordering or uniqueness of the optimum. Identifying concepts extensionally by consistency sets cannot change these two minima: expressions with identical concepts agree on the given training and test examples.
+
+\section{Encoding arithmetic equations}
+For $x=y$, compare a single $A_x$ with a single $A_y$. By~\eqref{eq:var}, costs are equal exactly when $x=y$.
+
+For $z=x+y$, take left children $(A_x,A_y)$ and right children $(A_z,U)$. Their respective costs, including the common root, are
+\[
+ 3c+d(x+y),\qquad 3c+dz.
+\]
+Equality enforces addition.
+
+For $z=xy$, first compare one cheap $M$ against one $A_x$; this forces $m=x$. A second comparison has left children $d$ copies of $M$ in expensive mode and $d+c$ copies of $U$; right children $d+c$ copies of $A_x$ and $d$ copies of $A_z$. These list lengths are fixed small integers determined by the size convention. By~\eqref{eq:prod}, the respective total costs are
+\begin{align*}
+ c+(2d+c)c+d(d+c)m+d^2my,\\
+ c+(2d+c)c+d(d+c)x+d^2z.
+\end{align*}
+After enforcing $m=x$, costs are equal exactly when $xy=z$. The regular selector requires every expensive $M$ child to be homogeneous, so no independent choice of cheap leaves can reduce the valid cost. The same calculation holds with repeated variable names since all occurrences of that variable nonterminal share its fixed list length.
+
+A grammar satisfying every paired learning instance thus yields a positive integer solution by reading its right-hand-side multiplicities. Conversely a positive integer solution determines the variable lengths and sets $m=x$ in each multiplication gadget. Every comparison then holds as an equality, making the grammar a solution.
+
+\section{Regular meta-grammar and nonregularity}
+Use the source's grammar-tree encoding (Definition~3.2.1, Figure~1, Appendix~A.2): a root symbol, a right-going spine of binary lhs symbols for productions, their RHS trees as left children using nullary rhs symbols for ordinary nonterminal occurrences, and a final end leaf. Arrange all finitely many rule slots in a fixed order, beginning with one comparison start production so decoding chooses $S$.
+
+For each fixed slot prescribe its sole RHS. For a variable or multiplication slot prescribe a nonempty list of the indicated fixed RHS nonterminal leaf, with arbitrary positive length except where fixed lengths are required. This is a regular tree language, for example given by
+\[
+ R\to\mathrm{cons}(\mathrm{rhs}_U,R_0),\qquad
+ R_0\to\mathrm{nil}\mid\mathrm{cons}(\mathrm{rhs}_U,R_0).
+\]
+Use the appropriate $\mathrm{rhs}_B$ for a multiplication slot. For constants or the specified parameter $k$, prescribe the exact finite list tree of that length. A fixed spine of lhs slots with these independent regular RHS languages is a regular tree language in the source grammar alphabet. It permits no other productions or starts.
+
+All slots, root tags, example semantics, $\Delta,N,G'$ and learning instances are fixed by the fixed arithmetic system and node-count convention. The only varying input is the regular meta-grammar $\mathcal M_k$ requiring length $k$ in its distinguished parameter slot. This grammar is effectively constructible from $k$. By Section~5, a generalizing DSL in $\mathcal M_k$ exists if and only if $k\in E$, proving the undecidability assertion of Theorem~\ref{thm:main}.
+
+For Corollary~\ref{cor:nonreg}, let $\mathcal M_*$ be the fixed schema leaving the distinguished length unrestricted positive. If its solution subset were regular, one finite automaton recognizing it could be hard-coded into a decision algorithm, regardless of whether that automaton is uniformly constructible. Intersect it with $\mathcal M_k$ and decide emptiness. This would decide membership in $E$, a contradiction. Hence that fixed solution language is nonregular.
+
+\section{Recursive enumerability}
+For any fixed candidate ordinary tree grammar and learning instance, the least good and bad parse sizes are computable. Construct deterministic bottom-up automata for good and bad term languages by Boolean operations on the example automata. For each, decorate grammar nonterminals with automaton states. Decorated rules are obtained by assigning states to nonterminal leaves of each finite RHS skeleton and evaluating its terminal transitions to obtain the root state. This finite product grammar preserves derivation costs: rule cost is $\alpha+\beta\,\#\{\text{terminal vertices of the RHS}\}$, and child costs add. State decorations add no cost.
+
+If a valid accepted derivation exists, choose one of minimum cost and, within that class, fewest production applications. No root-to-leaf path can repeat a decorated nonterminal: replacing the upper derivation subtree by the lower preserves its root symbol and automaton state, giving a valid accepted derivation with no greater cost and fewer applications. This contradicts the choice. Hence some optimum has height at most the number of decorated nonterminals; finite enumeration up to that height computes the optimum or proves absence of a derivation. This also handles zero-cost unit productions under terminal-only counting.
+
+Comparison of the finite good optimum with the bad optimum (possibly infinity) decides each generalization requirement. Enumerating grammar trees of the regular meta-grammar and testing each yields a semidecision procedure. Combined with the reduction from the fixed computably enumerable complete set $E$, this proves Theorem~\ref{thm:main}.
+
+\section{Scope}
+The source's depth theorem remains intact: counting depth does not register sibling multiplicity. The obstruction is the nonlinear arithmetic produced by such multiplicities interacting with additive parse size. The theorem does not assert undecidability for every particular practical base language, nor does it require macro grammars, recursive candidate grammars, numerical consistency predicates, or growing example sets. All base and example semantics in the hardness construction are fixed and regular; the changing integer appears only in one regular constraint on object-grammar syntax.
+
+\begin{thebibliography}{9}
+\bibitem{KM}
+P. Krogmeier and P. Madhusudan,
+Synthesizing DSLs for Few-Shot Learning,
+\emph{Proc. ACM Program. Lang.} 9 (OOPSLA2), Article 295 (2025).
+\href{https://doi.org/10.1145/3763073}{doi:10.1145/3763073};
+\href{https://arxiv.org/abs/2508.16063}{arXiv:2508.16063}.
+Open problem at end of Section 6.3.
+\bibitem{Matiyasevich}
+Yu. V. Matiyasevich,
+Diophantine representation of enumerable predicates,
+\emph{Math. USSR Izv.} 5 (1971), 1--28.
+\href{https://doi.org/10.1070/IM1971v005n01ABEH001004}{doi:10.1070/IM1971v005n01ABEH001004}.
+\bibitem{Jones}
+J. P. Jones,
+Universal diophantine equation,
+\emph{J. Symbolic Logic} 47 (1982), 549--571.
+\href{https://doi.org/10.2307/2273588}{doi:10.2307/2273588}.
+\end{thebibliography}
+\end{document}
