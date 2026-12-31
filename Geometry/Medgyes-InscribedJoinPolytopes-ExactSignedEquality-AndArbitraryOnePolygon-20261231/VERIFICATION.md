@@ -1,0 +1,8 @@
+# Verification record
+
+- The complete mathematical proof was frozen and independently cold-read by root and the prior-art lane. Both reconstructed the simultaneous signed sphere/ball equality induction, nonzero affine coefficients, hex Fourier orientation and single-frequency conclusion, simplex covariance equality, positive normal dependence for the convex projection, projected-facet dimensions and incidence, ridge-graph exhaustion, exact determinant factorization, and all-length planar regular polygon maximum.
+- Direct primary: [Medgyes arXiv:2612.48661v1](https://arxiv.org/html/2612.48661v1), line 69 expressly leaves uniqueness open; Theorem 5.4 gives the signed product bound, Remark 5.5 distinguishes its failure at long cycles, Remark 5.7 credits earlier conditional Horváth–Lángi local-max arguments for one polygon. Earlier special global cases (cross-polytope, 4D 4+5 and 5+5 joins, equal simplex dimensions, d+2 and some d+3 simplex configurations) are not asserted as new. The general signed equality classification and geometric projection theorem are the distinct scope.
+- Targeted historical/author search found no competing exact general equality classification or unconditional arbitrary-single-polygon projection theorem. Direct own repository exact source ID zero; live AIRR 5,017 and WRS 14,045 entries had no exact matching source/result. This is a scoped prior-art check, not exhaustive priority.
+- Two clean PDF compilations, all four pages rendered and visually inspected; no errors or warnings. No formalization or external referee review claimed.
+- Scope excludes the signed arbitrary-long-cycle bound (known false), several arbitrary-long-polygon factors, and global maximization over all types with a prescribed number of vertices.
+
