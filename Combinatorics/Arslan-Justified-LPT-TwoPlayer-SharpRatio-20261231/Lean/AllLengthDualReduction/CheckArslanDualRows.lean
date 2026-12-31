@@ -1,0 +1,26 @@
+import ArslanDualRows
+#print axioms ArslanDualRows.loadCoeff_eval
+#print axioms ArslanDualRows.deltaCoeff_eval
+#print axioms ArslanDualRows.compCoeff_eval
+#print axioms ArslanDualRows.base_feasible
+#print axioms ArslanDualRows.make_feasible
+#print axioms ArslanDualRows.min_feasible
+#print axioms ArslanDualRows.min_objective
+#print axioms ArslanDualRows.makespan_dual_sound
+#print axioms ArslanDualRows.minload_dual_sound
+#print axioms ArslanDualRows.all_makespan_duals
+#print axioms ArslanDualRows.all_minload_duals
+#print axioms ArslanDualRows.wordExtend_restrict
+#print axioms ArslanDualRows.loadCoeff_congr
+#print axioms ArslanDualRows.compCoeff_congr
+#print axioms ArslanDualRows.baseA_congr
+#print axioms ArslanDualRows.makeA_congr
+#print axioms ArslanDualRows.makeC_congr
+#print axioms ArslanDualRows.minA_congr
+#print axioms ArslanDualRows.finite_makespan_family
+#print axioms ArslanDualRows.finite_minload_family
+#print axioms ArslanDualRows.all_makespan_finite_duals
+#print axioms ArslanDualRows.all_minload_finite_duals
+#print axioms ArslanDualRows.first_word_count
+#print axioms ArslanDualRows.balanced_word_count
+#print axioms ArslanDualRows.certificate_case_count
