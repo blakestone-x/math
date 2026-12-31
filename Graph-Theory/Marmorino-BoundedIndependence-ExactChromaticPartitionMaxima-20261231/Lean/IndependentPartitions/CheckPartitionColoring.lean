@@ -1,0 +1,17 @@
+import PartitionColoring
+
+#print axioms IndependentPartitions.colorBlocks_card_le
+#print axioms IndependentPartitions.colorBlocks_partition
+#print axioms IndependentPartitions.colorBlocks_independent
+#print axioms IndependentPartitions.labelColor_blocks
+#print axioms IndependentPartitions.coloringFromParts_inj
+#print axioms IndependentPartitions.coloringFromParts_surj
+#print axioms IndependentPartitions.label_injections_card
+#print axioms IndependentPartitions.properColoring_count
+#print axioms IndependentPartitions.all_finite_coloring_inequality
+#print axioms IndependentPartitions.clique_coloring_formula
+#print axioms IndependentPartitions.clique_coloring_positive
+#print axioms IndependentPartitions.balanced_clique_feasible
+#print axioms IndependentPartitions.coloring_necessary_capacity
+#print axioms IndependentPartitions.coloring_under_capacity_zero
+#print axioms IndependentPartitions.exact_coloring_maximum
