@@ -1,0 +1,234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\dc}{\operatorname{dc}}
+\newcommand{\bdc}{\underline{\operatorname{dc}}}
+\newcommand{\C}{\mathbb C}
+\title{Sharp determinantal and branching-program complexity of elementary, complete and weighted generating forms}
+\author{Kelvin}
+\date{December 31, 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Using the smooth-initial-form lower bound in OpenAI Math Release family 108, we obtain uniform sharp-order bounds on affine determinantal complexity and general affine algebraic branching program complexity for elementary symmetric polynomials \(e_k\) and complete homogeneous symmetric polynomials \(h_k\). The former have complexity \(\Theta(k(n-k+1))\) for \(2\le k\le n\), and the latter \(\Theta(nk)\) for all \(n,k\ge2\), in both exact and border models. We give an independent mathematical reconstruction of the already published smooth bound from generic polar sections, simple-zero persistence and multihomogeneous B\'ezout, identify the exact elementary singular locus and complete homogeneous smoothness by a generating recurrence, and give matching standard dynamic-programming DAGs. We also obtain the exact singular locus for arbitrary complex weighted generating forms, and uniform sharp complexity for all positive weights, including the symmetric determinant model. A broader symmetric-polynomial criterion follows from the coefficient of the highest power sum. We attribute the pre-existing lower-bound mechanism and singular geometry; the contribution is the explicit sharp complexity transfer.
+\end{abstract}
+
+\section{Models and main theorem}
+Let \(n\) be the number of variables. The determinant size of a polynomial \(f\in\C[x_1,\ldots,x_n]\) is the least \(s\) for which \(f\) is the determinant of an \(s\)-by-\(s\) matrix of affine-linear forms; denote it by \(\dc(f)\). Its border size \(\bdc(f)\) is the least \(s\) such that \(f\) is a coefficientwise limit of determinants of affine-linear matrices of that fixed size. A general affine algebraic branching program (ABP) is a finite directed acyclic graph with a source and a sink, and with affine-linear edge labels; its polynomial is the sum over source-to-sink paths of the products of labels. We count vertices or edges, separately. The border ABP size uses coefficientwise limits with a fixed budget of the indicated kind, not only homogeneous or oblivious programs, and the underlying graph may vary along the sequence.
+
+Write
+\[
+ e_k=\sum_{1\le i_1<\cdots<i_k\le n}x_{i_1}\cdots x_{i_k},
+ \qquad
+ h_k=\sum_{a_1+\cdots+a_n=k}x_1^{a_1}\cdots x_n^{a_n}.
+\]
+All statements are over \(\C\); the ordinary lower bounds apply over \(\mathbb R\) as well by inclusion, and the ordinary unweighted upper constructions below have real integer labels. We do not make a positive-characteristic assertion.
+\begin{theorem}\label{main}
+For all \(n\ge2\), \(2\le k\le n\),
+\[
+ \frac{(k-1)(n-k+1)}{4e}\ \le\ \bdc(e_k)\ \le\ \dc(e_k)\
+ \le (k+1)(n-k+1)-1.
+\]
+In particular the two determinantal complexities, and the exact and border affine ABP vertex and edge complexities, are all \(\Theta(k(n-k+1))\), with absolute constants.
+
+For all \(n,k\ge2\), without restriction \(k\le n\),
+\[
+ \frac{(k-1)(n-1)}{4e}\ \le\ \bdc(h_k)\ \le\ \dc(h_k)\
+ \le n(k+1)-1 .
+\]
+All these complexity measures for \(h_k\) are \(\Theta(nk)\), with absolute constants.
+\end{theorem}
+The degree-one cases are excluded because a linear polynomial has determinant size one.
+
+\begin{theorem}\label{general}
+Let \(2\le r\le n-1\) and \(f\) be a symmetric homogeneous polynomial of degree \(r\) in \(n\) variables. Express \(f\) in the independent power sums \(p_1,\ldots,p_r\), where \(p_j=\sum_i x_i^j\). If the coefficient of \(p_r\) is nonzero, then
+\[
+ \bdc(f)\ge \frac{(r-1)(n-r)}{4e}.
+\]
+In particular the same lower bound up to the harmless vertex additive constant applies to exact determinant and general exact/border affine ABP costs. For \(r\) comparable to \(n\) but bounded away from \(n\), this is a quadratic lower bound in the number of variables.
+\end{theorem}
+
+\section{The smooth homogeneous polar bound}
+The following lower bound is a prior result in the OpenAI Math Release \cite{OAI}, specifically the smooth-initial-form theorem formalized in family 108. The method is closely related to Sheshadri's conormal and polar-degree bounds \cite{Sheshadri1,Sheshadri2,Sheshadri3} and the simpler exact power-sum lower bound of Kumar and Volk \cite{KV}. We supply a direct mathematical reconstruction using only the smooth homogeneous situation needed here. Sheshadri's October smooth-slice theorem gives precisely the ordinary and symmetric bounds below, and his later report extends the smooth method to all characteristics \cite{Sheshadri4,Sheshadri5}. We do not claim to have first discovered this mechanism, and do not assert independent Lean compilation of the upstream formal proof.
+
+\begin{lemma}\label{smooth}
+Let \(F\) be a nonzero homogeneous polynomial of degree \(r\ge2\) in \(d\ge2\) complex variables. Suppose its projective zero hypersurface \(X\subset\mathbb P^{d-1}\) is smooth. Then
+\[
+ \bdc(F)\ge \frac{(r-1)(d-1)}{4e}.
+\]
+The same lower bound applies to the determinant border size of any polynomial whose first nonzero homogeneous Taylor term at a point is such an \(F\).
+\end{lemma}
+\begin{proof}
+The gradient coordinates of \(F\) are sections of \(\mathcal O_X(r-1)\) without common zero. Choose \(d-2\) general linear combinations of these directional first derivatives. The resulting intersections on \(X\) are transverse and zero-dimensional, with
+\[
+ L=r(r-1)^{d-2}
+\]
+distinct points. Indeed the gradient linear system is basepoint free and its pullback hyperplane bundle is ample, so its projective morphism has no positive-dimensional fiber: a curve in such a fiber would have degree zero for that ample bundle. The image has the same dimension as \(X\); generic hyperplanes give transverse zero-dimensional intersections on the smooth variety \(X\) by Bertini in characteristic zero, and ordinary projective B\'ezout computes the count. When \(d=2\), no derivatives are chosen and smoothness already gives \(L=r\) distinct zeros. A generic affine projective chart contains all these finitely many points. In that chart they are simple zeros of the square system consisting of \(F\) and the \(d-2\) chosen directional derivatives. Write \(D=d-1\) for the number of affine variables in this chart.
+
+Suppose \(\bdc(F)\le s\). The defining approximants have degree at most \(s\). The coefficients of their polar systems therefore converge to those of the displayed square system. The complex implicit function theorem with the finite coefficient vector as parameter, applied in disjoint neighborhoods of all \(L\) simple zeros, gives at least \(L\) distinct corresponding simple solutions for one sufficiently close size-\(s\) affine determinant \(\det A(x)\). This only requires the selected local solutions to persist, not smoothness of the entire approximating hypersurface.
+
+At any selected simple polar solution, the determinant vanishes and has a nonzero affine gradient (the square-system Jacobian is invertible). The matrix \(A\) must have rank exactly \(s-1\), because rank at most \(s-2\) would make every cofactor and every directional first derivative vanish. Its left and right kernel lines are unique, and the adjugate has the form \(cvu^{\mathsf T}\) for some nonzero scalar \(c\) and generators \(u,v\) of those kernel lines. Choose affine normalizations for \(u\) and \(v\) containing all the finitely many selected kernel lines. These leave \(s-1\) variables each. Choose also a vector \(q\) with \(u^{\mathsf T}q\ne0\) at every selected lift and a linear map \(\Gamma\) with kernel \(\C q\), of rank \(s-1\). If \(A_{w_i}\) is the constant directional derivative of the original affine pencil in direction \(w_i\), then the following square system lifts each selected polar solution:
+\[
+ u^{\mathsf T} A(y)=0,\qquad
+ \Gamma A(y)v=0,\qquad
+ u^{\mathsf T}A_{w_i}v=0\quad(1\le i\le d-2).
+\]
+The first two groups have respectively \(s\) and \(s-1\) scalar equations. Total variables and equations both equal \(D+2(s-1)\). Each selected lift is isolated, even if other components of the entire system are positive-dimensional. In a neighborhood where \(u^{\mathsf T}q\ne0\) and the fixed nonzero \((s-1)\)-minor persists, the first two groups imply \(Av=0\): \(\Gamma Av=0\) implies \(Av=\alpha q\), and left multiplication gives \(\alpha u^{\mathsf T}q=0\). Thus the kernel vectors are unique with their normalizations; the last equations are equivalent, by the rank-one adjugate formula, to the original polar equations. The projected polar point is isolated, hence so is its normalized lift.
+
+The multihomogeneous B\'ezout bound for isolated solutions \cite{MS,KV} in the three affine variable groups \((y,u,v)\) now bounds the number of selected lifts by the coefficient
+\begin{align*}
+ L&\le [X^D U^{s-1}V^{s-1}]
+ (X+U)^s(X+V)^{s-1}(U+V)^{D-1}\\
+ &=\sum_j\binom{s}{j}\binom{s-1}{D-j}\binom{D-1}{j-1}\\
+ &\le 2^{D-1}\binom{2s-1}{D}
+ \le 2^{D-1}\left(\frac{e(2s-1)}D\right)^D\\
+ &\le \left(\frac{4es}{D}\right)^D.
+\end{align*}
+Binomial coefficients outside their natural ranges are zero. The isolated-solution bound follows by homogenizing separately in the variable groups, so extraneous positive-dimensional components do not invalidate it. On the other hand \(L=r(r-1)^{D-1}\ge(r-1)^D\). Taking \(D\)th roots proves the first assertion. This is precisely the general smooth-bound mechanism of \cite{OAI} in the homogeneous case, with border persistence as also used for the power-sum family in \cite{Sheshadri3}.
+
+For the Taylor-initial statement, translate to the point and rescale variables by \(t\), multiply by \(t^{-r}\) and let \(t\to0\). Affine substitutions preserve fixed border determinant size, as does multiplication by a nonzero constant (scale one matrix row); the class of fixed-size border determinants is closed in the bounded-degree coefficient space by the definition of closure (or a diagonal sequence). Thus the first homogeneous term inherits the size bound, giving the second assertion.
+\end{proof}
+
+\section{The singular loci of the two symmetric families}
+\begin{lemma}\label{egeom}
+For \(2\le k\le n\), the affine singular locus of the homogeneous hypersurface \(e_k=0\) is exactly the set of coordinate vectors having at most \(k-2\) nonzero entries.
+\end{lemma}
+\begin{proof}
+The recurrence
+\[
+ \partial_i e_{j+1}= e_j-x_i\partial_i e_j
+\]
+follows by separating subsets containing \(i\). If all first derivatives of \(e_k\) vanish at a point, Euler's homogeneous identity gives \(e_k=0\); the recurrence propagates both assertions to the following degrees. Let \(s\) be the number of nonzero coordinates. If \(s\ge k\), restrict first to those \(s\) coordinates: the relevant derivatives are unchanged since all other coordinates vanish. Propagation in those \(s\) variables up to \(e_s\) would force their nonzero coordinate product to vanish, a contradiction. If \(s=k-1\), differentiation in any zero coordinate gives the nonzero product of the \(k-1\) nonzero coordinates, again a contradiction. Conversely, if \(s\le k-2\), each derivative is a sum of squarefree monomials of degree \(k-1\), hence zero. This establishes the asserted locus. The singular-locus fact has earlier public proofs \cite{MOe}; we record the short recurrence argument for completeness.
+\end{proof}
+The projective singular locus thus has dimension \(k-3\), with empty locus for \(k=2\). A general projective linear subspace \(\mathbb P^{n-k+1}\subset\mathbb P^{n-1}\) avoids it by the strict dimension inequality, since the sum of these dimensions is \(n-2\). By Bertini a general such subspace meets the smooth locus transversely, giving a smooth degree-\(k\) hypersurface in \(\mathbb P^{n-k+1}\) and a nonzero homogeneous restriction of \(e_k\) in \(d=n-k+2\) variables. A linear substitution preserves any fixed determinant border size. Lemma~\ref{smooth} yields \(\bdc(e_k)\ge(k-1)(n-k+1)/(4e)\), including \(k=n\) where the degree bound itself is stronger.
+
+\begin{lemma}\label{hgeom}
+For every \(n,k\ge2\), \(h_k=0\) is a smooth projective hypersurface over \(\C\).
+\end{lemma}
+\begin{proof}
+Use the formal generating function
+\[
+ H(t)=\sum_{j\ge0}h_j t^j=\prod_{i=1}^n(1-x_i t)^{-1}.
+\]
+Differentiating in \(x_i\) gives \(\partial_i h_{j+1}=h_j+x_i\partial_i h_j\). Suppose all derivatives of \(h_k\) vanish at a point. Euler's identity and the recurrence show inductively that \(h_j=0\) and all its derivatives vanish there for every \(j\ge k\). Thus the evaluated generating function is polynomial in \(t\), with constant term one, whose product with \(\prod_i(1-x_it)\) equals one. Over \(\C[t]\) both factors must be constant, so every \(x_i=0\). The projective hypersurface has no singular point. This smoothness fact is also known in the literature on Schur hypersurfaces \cite{Ferme,MOh}; again our use of it is not a first smoothness claim.
+\end{proof}
+Applying Lemma~\ref{smooth} directly with \(d=n\) and \(r=k\) gives \(\bdc(h_k)\ge(k-1)(n-1)/(4e)\), for all \(k\), including \(k>n\).
+
+\section{Upper bounds and the branching-program transfer}
+The upper bounds are elementary standard dynamic-programming ABPs. For \(e_k\) use the grid of vertices \((a,b)\) with \(0\le a\le k,\ 0\le b\le n-k\), starting at \((0,0)\) and ending at \((k,n-k)\). Incrementing \(a\) selects the next variable and the edge label is \(x_{a+b+1}\); incrementing \(b\) skips that variable with label one. Every path selects exactly \(k\) distinct indices and every such set gives one path. The vertex and edge counts are
+\[
+ V=(k+1)(n-k+1),\qquad E=k(n-k+1)+(k+1)(n-k).
+\]
+The usual \(O(nk)\) ABP upper is standard in prior work \cite{ABP}.
+
+For \(h_k\), use vertices \((i,a)\) for \(1\le i\le n,\ 0\le a\le k\), starting at \((1,0)\) and ending at \((n,k)\). Increasing \(a\) has label \(x_i\); increasing \(i\) has label one. Paths encode precisely weak compositions of \(k\) into \(n\) variable multiplicities. The counts are
+\[
+ V=n(k+1),\qquad E=nk+(n-1)(k+1).
+\]
+
+For completeness, an affine ABP with \(V\) vertices has an affine determinant of size \(V-1\). Let \(A\) be its strictly triangular adjacency matrix in a topological ordering, summing parallel edge labels. Then \(\det(I-A)=1\); the \((\text{source},\text{sink})\) entry of \((I-A)^{-1}\) is the path polynomial. Its cofactor is a determinant of size \(V-1\), with an overall sign removable by a row sign. This classical Valiant-style conversion also works under border limits with vertex budget \(V\): varying smaller determinants can be padded by identity blocks to a common size. If an ABP has edge budget \(E\), prune everything not on a source-to-sink path, so every remaining vertex other than source has an incoming edge and \(V-1\le E\). A zero path polynomial can be represented separately by the zero matrix of size one. Thus the determinant lower bounds imply all stated ABP lower bounds with no homogeneous, oblivious, monotone or layered restriction. The grid programs give matching upper bounds (and the displayed determinant sizes). Finally \(k-1\ge k/2\) for \(k\ge2\), \(n-1\ge n/2\) for \(n\ge2\); counts and inequalities prove all uniform \(\Theta\)-statements in Theorem~\ref{main}.
+
+\section{A general symmetric-polynomial sufficient criterion}
+The fundamental theorem of symmetric functions over a characteristic-zero field allows a unique expression in independent power sums \(p_1,\ldots,p_r\) for symmetric homogeneous \(f\) of degree \(r\le n\), with \(p_j\) assigned weight \(j\). If the coefficient of \(p_r\) is a nonzero scalar \(a\), then at any fixed point \(x\),
+\[
+ \partial_i f(x)=\sum_{j=1}^r j
+ \frac{\partial f}{\partial p_j}(x)\,x_i^{j-1}.
+\]
+This is the same univariate polynomial, evaluated at each \(x_i\), of degree exactly \(r-1\) and leading coefficient \(ra\ne0\). Consequently if all partials vanish, the vector has at most \(r-1\) distinct coordinates. The locus of such vectors is contained in the finite union of subspaces obtained by equating coordinates within the blocks of each partition into at most \(r-1\) parts. Its affine dimension is at most \(r-1\) and projective dimension at most \(r-2\). A general projective subspace \(\mathbb P^{n-r}\) avoids this singular locus and gives a smooth nonzero degree-\(r\) section by Bertini. It has \(d=n-r+1\ge2\) variables, so Lemma~\ref{smooth} proves Theorem~\ref{general}. We do not assert matching upper bounds for all symmetric forms under this criterion.
+
+
+\subsection{The symmetric determinant model}
+Denote by \(\dc_{\rm sym}\) and \(\underline{\dc}_{\rm sym}\) the analogous complexities with symmetric affine pencils. The corresponding prior smooth-section bound \cite{Sheshadri4} has denominator \(2e\) instead of \(4e\). For clarity, at each simple polar point of a symmetric size-\(s\) approximation, the unique kernel line has a generator \(u\); normalize it in an affine chart containing the selected lines. The isolated lifted system is
+\[
+ A(y)u=0,\qquad u^{\mathsf T}A_{w_i}u=0\quad(1\le i\le d-2).
+\]
+The same rank and local-isolation proof as above applies. Its multihomogeneous bound is
+\[
+ [X^{d-1}U^{s-1}](X+U)^s(2U)^{d-2}
+ =2^{d-2}\binom{s}{d-1}
+ \le \left(\frac{2es}{d-1}\right)^{d-1}.
+\]
+Therefore \(\underline{\dc}_{\rm sym}(F)\ge (r-1)(d-1)/(2e)\), and linear sections transfer this bound exactly as in the ordinary model.
+
+Conversely any affine ABP with \(V\) vertices has a symmetric affine determinant of size \(2V+1\). Let \(C=I-A\) for its triangular adjacency matrix, with source \(a\) and sink \(b\), and put
+\[
+ B=\begin{pmatrix}0&C\\C^{\mathsf T}&0\end{pmatrix},
+ \qquad z=\binom{e_b}{(-1)^{V+1}e_a/2}.
+\]
+We have \(\det B=(-1)^V\) and \(B^{-1}=\left(\begin{smallmatrix}0&C^{-\mathsf T}\\C^{-1}&0\end{smallmatrix}\right)\). The block determinant formula gives
+\[
+ \det\begin{pmatrix}B&z\\z^{\mathsf T}&0\end{pmatrix}
+ =-\det B\,z^{\mathsf T}B^{-1}z=(C^{-1})_{ab}.
+\]
+All entries are affine-linear and the matrix is symmetric. Hence the exact and border symmetric determinant complexities have the same sharp orders in Theorem~\ref{main}, with the lower constants doubled and upper bounds \(2(k+1)(n-k+1)+1\) and \(2n(k+1)+1\), respectively. Theorem~\ref{general} likewise has the doubled symmetric lower constant.
+
+\section{Weighted generating forms: exact singular loci and sharp orders}
+Let \(a_1,\ldots,a_n\in\C\setminus\{0\}\), \(n,k\ge2\), and define
+\[
+ H_k^a=[t^k]\prod_{i=1}^n(1-x_i t)^{-a_i}
+\]
+by formal binomial expansion. Zero weights correspond to entirely absent variables and may be deleted. The form can vanish identically for certain weights; the determinant statements below concern nonzero forms.
+
+\begin{theorem}\label{weighted}
+For \(x\in\C^n\), partition the indices with nonzero coordinates into blocks \(B\) of equal coordinate values. Then \(\nabla H_k^a(x)=0\) if and only if every block sum \(\sum_{i\in B}a_i\) is a strictly negative integer \(-r_B\), with
+\[
+ \sum_B r_B\le k-1,
+ \qquad\text{strengthened to }\sum_Br_B\le k-2\text{ if some coordinate is zero}.
+\]
+Consequently the affine singular locus is the union of the linear equality subspaces associated with exactly these feasible block patterns, imposing zero on indices outside the blocks. Its dimension \(s_0\) equals the largest number of blocks in such a pattern (zero if no nonempty pattern exists). For nonzero \(H_k^a\),
+\[
+ \bdc(H_k^a)\ge\frac{(k-1)(n-s_0-1)}{4e},
+ \qquad
+ \underline{\dc}_{\rm sym}(H_k^a)\ge\frac{(k-1)(n-s_0-1)}{2e}.
+\]
+The ordinary and symmetric exact determinant upper bounds are \(nk+k\) and \(2(nk+k+1)+1\); an affine ABP has at most \(nk+k+1\) vertices and \(3nk\) edges. In particular if no nonempty feasible pattern exists, all exact and border determinant (ordinary or symmetric) and general affine ABP complexities have sharp order \(\Theta(nk)\), with absolute constants. This includes every strictly positive real weight vector, without any boundedness or integrality hypothesis.
+\end{theorem}
+\begin{proof}
+Write \(H_j=H_j^a\). Differentiation of the series gives
+\[
+ \partial_iH_{j+1}=a_iH_j+x_i\partial_iH_j.
+\]
+Euler's homogeneous identity shows that if all derivatives vanish at degree \(k\), then \(H_k=0\); the recurrence inductively propagates both vanishings to every degree \(j\ge k\). Thus the evaluated generating function \(H(t)\) is polynomial of degree at most \(k-1\), with constant term one. For each distinct nonzero coordinate value \(v\), let \(A_v=\sum_{i:x_i=v}a_i\). Logarithmic differentiation gives the rational identity
+\[
+ \frac{H'(t)}{H(t)}=\sum_{v\ne0}\frac{A_vv}{1-vt}.
+\]
+A polynomial logarithmic derivative has positive integral residues at roots, and no other poles. Thus \(A_v=-r_v\) with \(r_v\) nonnegative integral (zero initially allowed), and \(H(t)=\prod_v(1-vt)^{r_v}\), of degree \(D=\sum r_v\le k-1\). If \(r_v=0\), then \(H(1/v)\ne0\) by distinctness of the other values. Since \(D\le k-1\), for any index in this block
+\[
+ \partial_iH_k=a_i[t^{k-1}]\frac{H(t)}{1-vt}=a_i v^{k-1}H(1/v)\ne0,
+\]
+a contradiction. Hence \(r_v\ge1\). At a zero coordinate the derivative is \(a_iH_{k-1}(x)\), zero exactly when \(D\le k-2\) because the top coefficient of the evaluated polynomial is nonzero. This proves necessity. Conversely under these conditions the \(i\)-derivative generating function is \(a_itH(t)/(1-x_it)\); for a nonzero coordinate it is polynomial of degree \(D\), and for zero coordinate it has degree \(D+1\le k-1\). Therefore its degree-\(k\) coefficient vanishes, proving sufficiency.
+
+Each feasible pattern gives a linear subspace of dimension its block number, and the locus where its block values are distinct and nonzero is dense in that subspace. The singular locus is closed, so includes the whole subspace; the converse is the pointwise characterization. If the form is nonzero, the affine singular dimension is at most \(n-1\) in characteristic zero. For \(s_0\le n-2\), a general projective \(\mathbb P^{n-s_0-1}\) avoids the projective singular locus (dimension \(s_0-1\), with empty locus when \(s_0=0\)). Bertini gives a smooth nonzero section in \(n-s_0\) variables, so the ordinary and symmetric smooth bounds apply. For \(s_0=n-1\) the displayed inequalities assert only the trivial nonnegative bound.
+
+For the upper bounds, the Newton generating derivative yields
+\[
+ jH_j=\sum_i a_i\sum_{\ell=1}^{j}x_i^\ell H_{j-\ell}.
+\]
+With \(G_{i,0}=0\), set \(G_{i,j}=x_i(H_{j-1}+G_{i,j-1})\), \(H_j=\sum_i(a_i/j)G_{i,j}\). Starting from \(H_0=1\), these are precisely affine-labelled DAG edges, omitting the second incoming edge to \(G_{i,1}\). The \(nk\) auxiliary nodes and \(k+1\) nodes \(H_j\) give the asserted counts and determinant conversions. If no feasible nonempty pattern exists, \(s_0=0\); the lower and upper bounds prove the uniform sharp orders. Positive weights guarantee this condition and nonzero form.
+\end{proof}
+For integer positive weights this generating family is the complete homogeneous polynomial with repeated variables, a classical specialization with recent explicit identities \cite{Repeated}. Here arbitrary complex weights are allowed and their block sums give the full singular-locus condition. With weights all \(-1\) and \(k\le n\) the result recovers Lemma~\ref{egeom}; with weights all \(1\) it recovers Lemma~\ref{hgeom}. More generally negative integral weights \(-m_i\) give, when \(k\le\sum_i m_i\), the singular support criterion \(\sum_{i:x_i\ne0}m_i\le k-2\). We do not assert a matching sharp order for arbitrary mixed weights beyond the stated bounds, or bit complexity for arbitrary coefficients.
+
+\section{Prior and scope}
+The smooth-initial complexity bound is from OpenAI Math Release family 108, and the polar incidence methods for exact and border complexity have substantial prior in Sheshadri's and Kumar--Volk's work. The October 20 human exposition \cite{Sheshadri3} gives the same persistence and kernel-count route for diagonal power sums, including their exact-order border bounds; those are not a claimed consequence new to this work. The ordinary elementary degree-two lower bound and standard ABP dynamic programming also predate this article. Our contribution is the uniform sharp exact/border determinant and general ABP complexity transfer for the elementary and complete homogeneous families, with a broader power-sum criterion, weighted exact singular loci and sharp weighted smooth complexity orders, and explicit symmetric model bounds. The complex smooth-slice theorem and its symmetric model constants are already in Sheshadri's October work \cite{Sheshadri4}; the later all-characteristic result \cite{Sheshadri5} is stronger in field scope. The December framework of Ju \cite{Ju} treats different affine-subspace and Hessian-locus complexity lower bounds. Recent and older searches have not identified these exact symmetric-family complexity orders, but this is not a priority or external-peer-review claim. All field statements use characteristic zero as specified, and no bit complexity, arithmetic circuit general lower bound, or supercubic permanent claim is made.
+
+\begin{thebibliography}{99}
+\bibitem{OAI} OpenAI, \emph{A cubic lower bound for border determinantal complexity of the permanent}, Math Release family 108 (2026), smooth initial form, Corollary 9.3; actual proof source \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/Algebra/Determinantal/InitialForm.lean}{InitialForm.lean} and \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/Algebra/Determinantal/BorderPolars.lean}{BorderPolars.lean}, immutable release.
+\bibitem{Sheshadri1} K. Sheshadri, \emph{A near-quadratic lower bound on the border determinantal complexity of the sum of powers via conormal specialization}, \href{https://arxiv.org/abs/2606.13628}{arXiv:2606.13628}, 2026.
+\bibitem{Sheshadri2} K. Sheshadri, \emph{Conormal lower bounds for determinantal complexity: Fermat slices, tight bounds, and a ceiling}, \href{https://arxiv.org/abs/2606.15970}{arXiv:2606.15970v2}, 2026.
+\bibitem{Sheshadri3} K. Sheshadri, \emph{A short proof of a quadratic lower bound on the border determinantal complexity of the power sum polynomial over C: A simple human exposition}, ECCC \href{https://eccc.weizmann.ac.il/report/2026/263/}{TR26-263}, October 20, 2026.
+\bibitem{Sheshadri4} K. Sheshadri, \emph{Smooth slices and the limits of determinantal lower bounds}, ECCC \href{https://eccc.weizmann.ac.il/report/2026/275/}{TR26-275}, October 2026.
+\bibitem{Sheshadri5} K. Sheshadri, \emph{Extending OpenAI's cubic lower bound for the permanent to odd characteristic, Pfaffian representations, and polynomial entries}, ECCC \href{https://eccc.weizmann.ac.il/report/2026/287/}{TR26-287}, October 29, 2026.
+\bibitem{Repeated} L. A. Gonz\'alez-Serrano and E. A. Maximenko, \emph{Complete homogeneous symmetric polynomials with repeating variables}, Mathematics 13(1) (2025), 34, \href{https://doi.org/10.3390/math13010034}{doi:10.3390/math13010034}.
+\bibitem{KV} M. Kumar and B. L. Volk, \emph{A quadratic lower bound on determinantal complexity}, \href{https://arxiv.org/abs/2609.34462}{arXiv:2609.34462v1}, September 28, 2026.
+\bibitem{MS} A. Morgan and A. Sommese, \emph{A homotopy for solving general polynomial systems that respects \(m\)-homogeneous structures}, Applied Math. Comput. 24(2) (1987), 101--113.
+\bibitem{MOe} \emph{Singular locus of zero set of elementary symmetric polynomial}, MathOverflow question 264226, \href{https://mathoverflow.net/questions/264226/singular-locus-of-zero-set-of-elementary-symmetric-polynomial}{2017 discussion}.
+\bibitem{MOh} \emph{Is a complete homogeneous symmetric polynomial irreducible?}, MathOverflow question 98043, \href{https://mathoverflow.net/questions/98043/is-a-complete-homogeneous-symmetric-polynomial-irreducible}{2012 discussion}.
+\bibitem{Ferme} E. Ferme, \emph{Singular loci of Schur hypersurfaces}, University of California, Berkeley, 2018 thesis, \href{https://digicoll.lib.berkeley.edu/record/140273}{library record}.
+\bibitem{ABP} \emph{On explicit branching programs for the rectangular determinant and permanent polynomials}, \href{https://arxiv.org/abs/1908.08347}{arXiv:1908.08347}; ISAAC 2019, \href{https://doi.org/10.4230/LIPIcs.ISAAC.2019.38}{doi:10.4230/LIPIcs.ISAAC.2019.38}.
+\bibitem{Ju} J.-H. Ju, \emph{Lower bounds for determinantal complexity via affine linear subspaces and Hessian rank loci}, \href{https://arxiv.org/abs/2612.16495}{arXiv:2612.16495v1}, December 10, 2026.
+\end{thebibliography}
+\end{document}
+
