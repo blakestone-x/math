@@ -1,0 +1,6 @@
+# Verification
+Two independent nonauthor analytical reconstructions passed the heterogeneous-caterpillar theorem, including the observable nested-flag counting factor, marked tight-extension sign cancellation, backward saturation induction, heterogeneous normalization, endpoint-peeling reconstruction and exact recovery of local masses.
+
+The included author checker was actually run using JavaScript. It compares all signed marked nested-flag contributions against independently enumerated direct saturated interval-growth records on five fixtures (group-size sequences [2,2], [2,3,2], [3,2,4], [2,2,2,2], [2,3,2,2]). All record counts agree exactly: 1,011 candidate nested-set chains, 32,528 signed contributions including 15,944 negative terms, and 208 distinct unnormalized record counts summed across the fixtures. This finite diagnostic is not the proof of the theorem.
+
+Primary version inspected: arXiv:2612.02091v1 (December 1, 2026), Conjecture 4.4, Corollary 4.6, Theorem G.4 and Section 6.1. Exact recent prior credited: AFTD December 5, 6 and 19, including equal-group reconstruction, noisy endpoint peeling and tight-extension cancellation. The new scope is arbitrary heterogeneous terminal group sizes m_i≥2. No absolute priority, proof-assistant certification, external peer-review status or full general conjecture claim is asserted.
