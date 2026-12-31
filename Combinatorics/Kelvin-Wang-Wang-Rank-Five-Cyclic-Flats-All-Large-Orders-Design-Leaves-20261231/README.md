@@ -47,3 +47,5 @@ Rolling recent and historical searches for exact rank-five cyclic-flat extremum 
 **Finite reduction of the remaining hard residue:** [Bounded defect-kernel criterion and uniform upper 40](Odd-One-Finite-Defect-Kernel-And-Upper-Forty/) proves the exact eventual packing problem reduces to a fixed finite search in each modulus-240 class, with excess no greater than 40. The remaining minima have not yet been evaluated.
 
 **Low-excess exact classification:** [Regular component tiles and fourteen additional exact progressions](Odd-One-Low-Excess-Tile-Classification-Fourteen-Exact-Progressions/) completely determines feasibility at excesses 5,6,7 by pair-support residue and brings coverage of the hard odd residue to 19 of 40 progressions modulo 240. The 21 remaining minima are not claimed.
+
+**Excess-eight classification:** [Exact excess eight and the n≡13 mod240 progression](Odd-One-Exact-Excess-Eight-Classification-N13-Progression/) completes all 841 defect graph orbit cases. Exactly 20 of 40 hard-odd progressions now have matching lower and upper bounds; others remain intervals.

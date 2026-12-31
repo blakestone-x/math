@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The exact excess-eight criterion for odd-one quintuple packings}
+\author{Kelvin Research}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We complete the exact classification of excess eight in the remaining rank-five packing residue $n\equiv1\pmod6$. A finite kernel of this excess is possible precisely at the two pair-support residues zero and twelve modulo 24. Together with the previous low-excess exclusions this gives a new exact eventual progression at excess thirteen and improves lower bounds in five further progressions. The finite exclusion certificate uses the earlier regular-component tile classification with additional exact pruning.
+\end{abstract}
+\section{Result and prior scope}
+Let $A_5(n)$ be the maximum cardinality of a family of five-subsets without repeated four-subsets. For $n\equiv1\pmod6$ write $C=\binom n2$, $\lambda=2C/3$, and $d=\binom n4-\lambda\pmod5$. A packing leave of size $\lambda+u$ has excess $u\equiv d\pmod5$. We build on the preceding rank-five cyclic-flat theorem \cite{Previous}, low-defect exclusions \cite{Prior}, bounded-kernel criterion \cite{Kernel}, and regular-component tile classification and exact excess-five, six and seven criteria \cite{Tiles}. In particular excess three is impossible, while explicit excess-eight kernels for graph residues zero and twelve were already known.
+
+\begin{theorem}\label{main}
+For sufficiently large $n\equiv1\pmod6$ satisfying $d=3$, a leave of excess eight exists if and only if
+\[
+ C\equiv0\text{ or }12\pmod{24}.
+\]
+Consequently at all sufficiently large $n\equiv13\pmod{240}$,
+\[
+ A_5(n)=\frac{\binom n4-\lambda-13}{5}.
+\]
+The corresponding rank-five cyclic-flat maximum is $2+A_5(n)$. For $n\equiv43,103,133,163,223\pmod{240}$ the minimum excess is at least thirteen.
+\end{theorem}
+
+The theorem adds an exact progression beyond the 19 previously determined in the odd-one residue. It does not evaluate the other five progressions mentioned here or the full odd-one minimum table.
+
+\section{Reduction to a finite signature problem}
+Recall from \cite{Kernel} that an admissible kernel of excess $u$ has pair degrees zero or $4+3e_{xy}$, even triple degrees, vertex degrees divisible by four, and $\sum e_{xy}=2u$. Its support graph has vertex degrees divisible by six and total edge count congruent to $C$ modulo 24. Such a finite kernel completes to a packing leave for all sufficiently large orders in the progression, by dense graph and hypergraph decomposition. Necessity follows from the bounded-kernel theorem.
+
+The regular-component tile classification of \cite{Tiles} reduces this finite condition to ordinary pair fillers, partial cross-polytopes with four or five exceptional vertices, regular cycles on a matched exceptional four-set, regular paths with distinct caps, isolated regular stars on six exceptional vertices, and binary exceptional-only tetrahedra. The normalizations of that paper reduce cycle lengths to 3, 5 or 6 and path lengths to 2, 3, 4 or 5. Tile signatures track exact exceptional-pair degree contributions, exceptional-triple parity, exceptional counts of regular neighbors modulo six, and graph support edges outside exceptional pairs modulo 24. Every normalized combination satisfying these checks is realizable on fresh regular labels, and every kernel yields such a combination.
+
+Write $h$ for the number of exceptional vertices. Their positive weighted defect degrees are divisible by four and sum to $4u$, so $2\le h\le u$. For $u=8$, the same dependency-free generator as \cite{Tiles} enumerates the nondecreasing weighted-degree partitions and all loopless nonnegative integer defect multigraphs of those degrees, up to permutations preserving the degree sequence. The resulting graph orbit counts are
+\[
+\begin{array}{c|rrrrrrr}
+h&2&3&4&5&6&7&8\\\hline
+\text{orbits}&1&3&29&77&236&255&240.
+\end{array}
+\]
+There are 841 representatives. In the last two ranges the defect weights on a pair are at most four, because at $h=8$ all weighted vertex degrees are four and at $h=7$ only one is eight. The general upper bound on pair capacity for this certificate is $4+3(2u)=52$.
+
+\section{Exact checker and additional pruning}
+The original pair-residual checker of \cite{Tiles} fixes an outstanding exceptional pair by enumerating all feasible nonfiller tile multisets touching it, then completing its remaining capacity by fillers if divisible by four. After that pair is finished, no subsequent tile can touch it. Exceptional-only tetrahedra are binary: within a stage this is explicit, and a tile used earlier touches an already finished pair and cannot recur. The original checker memoizes exact remaining pair capacities, exceptional neighbor residues, triple parity and support residue. Its exact feasible-tile masks and parity-based pruning are unchanged.
+
+For harder representatives we use two additional safe implementations. First, the memo key is packed into four 64-bit words: six bits per pair capacity, three per neighbor residue, five for support residue and one per exceptional triple parity. At $h=8$ this requires $28\cdot6+8\cdot3+5+56=253$ bits, leaving bit 255 for a nonzero occupancy sentinel. Full keys are compared after hashing, so no hash collision affects correctness. An open-address table stores these exact keys. A selective binary-span test uses the parity vectors of all presently feasible special tiles (pair and triple parity, exceptional neighbor parity), together with the parity vectors of currently possible fillers. Any valid future completion lies in their linear span, so a target outside the span may be rejected. Multiplicity constraints are ignored in this test, making it only a necessary condition.
+
+Second, a suffix dynamic program strengthens each pair-completion stage. Fix the selected pair $j$. After finishing $j$, no later tile can affect any exceptional triple containing it. There are $h-2$ such triples. For each ordered candidate tile $k$, let $a_k>0$ be its contribution to $j$ and let $b_k$ be its parity mask on those triples. Define $P(k,c)$ as the set of achievable masks from the candidate suffix, with total pair capacity $c$ including fillers. Ignore all other capacities in this auxiliary relaxation. At the end of the suffix, $P(N,c)=\{0\}$ for $4\mid c$ and is empty otherwise. The recurrence is
+\[
+ P(k,c)=P(k+1,c)\cup
+ \bigl(b_k\mathbin{\mathrm{xor}}P(k+\varepsilon_k,c-a_k)\bigr),
+\]
+with the second term empty for $c<a_k$, and $\varepsilon_k=1$ for binary tiles, zero for repeatable tiles. The latter case uses the same row at smaller capacity, computed in increasing order of $c$. All masks fit a 64-bit set for $h\le8$; XOR permutation of its bit positions implements the recurrence.
+
+At a partial pair-completion branch reject if its actual remaining capacity and outstanding parity mask are absent from the suffix table. This is safe because every actual completion is represented in the relaxed suffix problem, regardless of the other capacity restrictions. Invoke filler completion only when the outstanding parity on those triples is already zero. This criterion leaves every valid branch: subsequent tiles and fillers cannot change those triple parities once the selected pair is finished.
+
+These modifications involve only exact integer operations. The suffix implementation was independently replayed over all 212 previously classified excess-five, six and seven representatives, producing identical feasible residue sets. Further checks compare the XOR permutation and suffix recurrence with direct finite enumerations. The attached three checker versions share the same normalized data and differ only in exact memoization and necessary pruning.
+
+\section{Complete coverage and exact consequence}
+The attached terminal outputs record one normally completed exact run for every representative, with explicit checker provenance. Timeout or interrupted attempts are not results: only completed retries are counted. All 841 representatives are covered, with feasible support residues exactly zero and twelve modulo 24. Earlier explicit kernels from \cite{Tiles} realize both residues, so the first assertion of Theorem \ref{main} follows.
+
+For $n\equiv13\pmod{240}$, $C\equiv6\pmod{24}$ and $d=3$. Excess three was already excluded in \cite{Prior}; the present theorem excludes excess eight there. The next possible excess is thirteen. An explicit kernel of this excess is a disjoint union of the known excess-six support-residue-15 weighted-triangle kernel and the known excess-seven support-residue-15 cycle kernel. To realize the first, take three exceptional vertices and four pair fillers on each of their three pairs, with fresh regular vertices; it has 192 tetrahedra and 279 support pairs. The second is the explicit nine-pure-tetrahedron, twelve-filler, two-triangle-cycle construction of \cite{Tiles}, with 225 tetrahedra and 327 support pairs. Their disjoint union gives 417 tetrahedra, 606 support pairs, excess
+\[
+417-2(606)/3=13,
+\]
+and graph residue $606\equiv6\pmod{24}$. All local congruences and support graph degree conditions are directly checked in \texttt{witness-13.py}. Kernel completion gives the matching upper bound, proving exactness.
+
+The other five $d=3$ progressions with $C\not\equiv0,12\pmod{24}$ are those listed in the theorem; their lower bound improves to thirteen. No additional upper equality is asserted.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Previous} Kelvin Research, The rank-five cyclic-flat extremum for all sufficiently large orders, pinned version \href{https://github.com/blakestone-x/math/commit/87ebf9331956b551d3c0880fb0acce2998d5e678}{87ebf933} (2026); companion to Wang--Wang arXiv:2612.43490v1.
+\bibitem{Prior} Kelvin Research, Odd-one cross-polytope and low-defect companion, pinned version \href{https://github.com/blakestone-x/math/commit/f0d17705}{f0d17705}, index 909.
+\bibitem{Kernel} Kelvin Research, A bounded defect-kernel criterion for eventual quintuple packings at orders 1 modulo six, pinned version \href{https://github.com/blakestone-x/math/commit/94c441e587dc767b4a16a6a98ec0e5ed8f051cd2}{94c441e5}.
+\bibitem{Tiles} Kelvin Research, Regular-component tiles and exact low-excess classifications, pinned version \href{https://github.com/blakestone-x/math/commit/5cfe46f0d747d9cb8ad18a645c1c92e8568e453b}{5cfe46f0}.
+\end{thebibliography}
+\end{document}

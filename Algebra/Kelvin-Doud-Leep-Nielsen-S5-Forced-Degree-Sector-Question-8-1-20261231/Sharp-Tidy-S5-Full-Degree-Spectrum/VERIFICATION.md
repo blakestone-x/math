@@ -1,0 +1,17 @@
+# Verification and provenance
+
+## Source and priority
+
+D. Doud, D. Leep, P. P. Nielsen, *Degree sets for fields with small extensions*, arXiv:2612.48911v1 (30 December 2026), https://arxiv.org/pdf/2612.48911v1. Exact source facts: Whaples/Wenzel Thm3.4; Pinnock Lem4.12; cubic persistence Lem5.1; quadratic tower Prop3.3; tidy existence Lem4.9/Thm4.10 (lines508–534) and kernel Frattini/prime support; A5 lower exclusions Lem7.6; A5 optimal Theorem7.10, directly giving even mixed-five degrees via the quadratic fixed field of A5 except 50,250; Euclidean S5 Example7.11 (degree4 not universally forced); S5 pure5 inclusion Lem7.12 and source universal5 top S4 restriction (lines1195–1197); source §8 Question8.1. The companion all-field Q8.1 proof supplies the exact mixed 2–3 lower sector.
+
+D. Semmen, *Modular representations for modular towers*, primary preprint https://www.math.uci.edu/~mfried/othlist-mt/lum-semmen04.pdf, Section1 lines85–97 (projective full and universal p-covers, pronilpotent kernel), Example3.6 lines511–524 (F3[A5] simple dimensions1,4,6, universal3 top U4), Example3.7 lines525–543 (F5[A5] simple dims1,3,5, universal5 top extension of two 3-dim simples). Published Semmen *The group theory behind modular towers*, Séminaires et Congrès13 (2006),343–366, Examples5.4–5.5, as cited by DLN. These established computations explicitly credited; restriction to A4 and outer involution extension are proved directly.
+
+The rolling 90-day prior searches (2026-10-01 to 2026-12-31) plus older primary literature found the source, related A5 degree-set results and Frattini-module mechanisms but no complete tidy S5 spectrum. Exact canonical index/source-ID/category/archive checks were clear before work; root rechecks before publication. Search cannot prove novelty. No external review or acceptance claimed.
+
+## Independent proof and scope
+
+Formal and fresh independently passed the sharp 2–3 sector and all mixed-five/pure-five exclusions. The result depends on the separately dual-audited and published Q8.1 (immutable commit acba185dc55dbd71e4a6131115dea433168b7eea) all-field solution for the 6-sector lower bound. The sharp exclusions are for separable degrees of any tidy S5 field; characteristic zero makes all finite degrees separable. Non-Euclidean plus degree2 gives pure2 towers. The exact degree set is asserted specifically for characteristic-zero non-Euclidean tidy S5 fields, and the universal necessity result excludes pure two-powers. DLN Example7.11 only excludes degree4 in a Euclidean field; higher pure2 powers not determined. No general Q8.2 or real Frattini-cover claim.
+
+The included exact finite checker exhausts all 156 subgroups of S5 and validates every possible 2,3-smooth index image and 5-power index image, plus the finite representation-line calculations. It supplements the analytical proof, which establishes the universal claims without computational conjectures. Full raw proof notes and cold receipts are preserved privately.
+Exact checker replay PASS (read-only cloud via stdin): all 156 S5 subgroups, order counts {1:1,2:25,3:10,4:35,5:6,6:30,8:15,10:6,12:15,20:6,24:5,60:1,120:1}; 2,3-smooth index subgroup orders [5,10,20,60,120]; 5-power index subgroup orders [24,120]; D8 lines, A4 Klein-four characters, F5 odd intertwiner determinant all PASS; exact even mixed-five source A5 gap list [50,250]. The coordinator independently replayed the final exact checker with identical output and compiled/rendered the final TeX. No external peer review claimed.
+

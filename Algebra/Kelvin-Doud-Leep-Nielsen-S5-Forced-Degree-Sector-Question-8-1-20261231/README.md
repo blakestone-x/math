@@ -7,3 +7,5 @@ The proof first adjoins the third roots of unity to the given S5-extension. One-
 The result holds in all characteristics. It does not assert sharpness of lower exponents, the entire degree set for S5 extensions, or an answer to general Question 8.2. Classical Gaschütz relation modules, the source's Lemmas 6.1, 7.5, 7.8 and universal-cover observation, and the Quadrelli–Weigel cyclotomic theorem are credited. Independent proof auditing is tracked in VERIFICATION.md; no external peer review or acceptance is claimed.
 
 [Standalone proof PDF](paper.pdf) · [Verification record](VERIFICATION.md) · [Exact checker output](checker-output.txt)
+
+**Sharp companion:** [Full tidy S5 degree spectrum](Sharp-Tidy-S5-Full-Degree-Spectrum/) gives exact non-Euclidean tidy characteristic-zero spectra and all universally forced degrees outside pure powers of two; higher pure-two degrees remain open.
