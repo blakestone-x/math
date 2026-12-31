@@ -1,0 +1,6 @@
+# Verification
+
+Two independent reviewers both reconstructed the full frozen 15,609-byte theorem note, including the correlated tuple alphabet, fixed-generator prefix, noncentral named operators, evaluation-kernel CRT and bounded-incidence lower bound; the six operator identities, all arbitrary noncommuting and noninvertible difference-differential maps via finite composition monoid, named actual elements, genuine term injection and exact primary index spectra. No gap reported. The earlier associative alphabet theorem and Lie/Leibniz transfer are cited separately.
+
+Source gate: Olshanskii arXiv:2606.04577v3 and Bahturin–Olshanskii arXiv:2603.09655v1, classical characteristic-zero PI codimension results, and established differential/difference operator constructions are credited. Focused historical searches on finite Poisson rings and finite differential ring term-function growth found no exact correlated radical-path formula. Direct own repository search at aa857804f02be43fe8a61950cba9c64aa7df08a4 found only unrelated results. Live raw AIRR catalogue (5,012) and WRS index (14,045) exact source and focused Poisson/difference-differential free-spectrum queries had zero matches. No general nonassociative/unary claim, exact polynomial prefactor, external validation, or absolute priority assertion.
+
