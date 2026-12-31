@@ -1,0 +1,9 @@
+# Source and scope
+
+Primary: Yun Zou, *Aubry--André critical value in the interparticle distance with quasiperiodic long-range interaction*, arXiv:2612.47736v1, December 30, 2026, https://arxiv.org/html/2612.47736v1 . Actual Eq.(5)--(8), particularly Eq.(8)'s single-exponential envelope approximation, motivate the return-deficit asymptotic. The center-of-mass separation and momentum-dependent critical coupling are antecedents, not claims here.
+
+The classical two-level avoided crossing and resonant-pair mechanism are credited. Adjacent primary precedent in a distinct random-matrix setting: O. Yevtushenko, V. E. Kravtsov, *Virial expansion for almost diagonal random matrices*, J. Phys. A 36 (2003) 8265, arXiv:cond-mat/0301395, https://arxiv.org/abs/cond-mat/0301395, spectral form-factor virial coefficients.
+
+The exact finite-dimensional transverse-crossing integration theorem gives phase-ensemble linear strong-coupling return deficit, all positive moments and rare-threshold law, and finite observation-time crossover. For the explicit phase-averaged finite open Aubry–André relative chain it gives coefficient (R−1)/(R|sin πβ|) times |Jκ|/Δ. This is a leading-deficit correction to the source's quadratic envelope approximation, with both probabilities tending to one. A fixed-phase finite-site ensemble is not identified with the explicit phase ensemble. No infinite-volume-first, critical coupling, hardware or experimental validation claim.
+
+Appendix A supplies a uniform growing-chain estimate under a Diophantine frequency and the explicit sufficient separation λR^(9τ+12)→0, including momentum averaging and all scaled times in compact intervals. This is not an infinite-volume-first result or an optimal exponent. The exact separately reviewed finite proof and growing-size proof are retained as finite-proof.md and growing-proof.md; paper.md mechanically integrates them with an abstract and hierarchy adjustment.
