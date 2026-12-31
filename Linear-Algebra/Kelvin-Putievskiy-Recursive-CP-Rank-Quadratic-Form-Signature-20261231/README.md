@@ -16,3 +16,5 @@ Not claimed: arbitrary CP rank, nonsymmetric S, singular pair matrices, nonzero 
 
 
 [Proof PDF](paper.pdf) · [Verification](VERIFICATION.md)
+
+**Forest pair interactions (all fields):** [Exact ordinary CP rank and recursive formula](Forest-Pair-Interactions-Exact-CP-Rank/) treats arbitrary rectangular and singular edge blocks, all singleton and central terms, and forest pair support. The formula is exact even in positive characteristic with the scalar/geometric-sum correction. This is distinct from the preceding triangle theorem.

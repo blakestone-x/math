@@ -28,3 +28,5 @@ The manuscript credits Winter's original reconstruction question and Stepho's re
 **Sharp lower tradeoff:** [Dimension versus additional measured-equal nonedges](Sharp-Star-Discrepancy-Dimension-Nonedge-Tradeoff/) proves exact complement k≥4 requires d≥k+2, sharp for k4 and k5; more general bound with unaffected labels. Not a universal support-only dimension bound.
 
 **Sharp exact-complement classification:** [Sharp dimension k+2 for every k≥4](Sharp-Dimension-Exact-Complement-All-K/) gives actual graph exactly complete minus k disjoint two-edge stars for every k≥3. The new odd/even analytic constructions match the lower tradeoff for k≥4, improving the earlier efficient family where additional measured-equal missing edges occurred. The k3 dimension-four question and general support-only lower bound remain distinct.
+
+**Scalar-tail support-only refinement:** [Dimension k+1 for every k≥5 except 6 and 8](Scalar-Tail-Dimension-K-Plus-One-Support-Only/) constructs exact opposite-sign star discrepancy support with k−2 extra measured-equal nonedges, sharp in that sign class. It does not contradict the exact-complement dimension bound.

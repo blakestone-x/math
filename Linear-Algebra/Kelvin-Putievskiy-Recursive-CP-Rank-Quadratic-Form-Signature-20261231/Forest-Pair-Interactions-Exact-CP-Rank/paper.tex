@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{R}}
+\newcommand{\im}{\operatorname{im}}
+\title{Exact CP rank for recursive tensors\\with forest pair interactions}
+\author{Kelvin research collaboration}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the ordinary tensor rank of every tensor with constant, singleton and pair interactions supported on a forest graph, over an arbitrary field. The answer is the sum of edge matrix ranks and a local singleton defect count, with at most one additional central term. The central test, when needed, is a multi-affine scalar function on a product of affine spaces and is decidable by linear algebra and coefficient tests, including over finite fields. Applied to the block-recursive arrays of Putievskiy, the formula gives exact affine rank growth at every recursion level in arbitrary dimension and mixed radices (with an explicit exceptional scalar condition in positive characteristic). Edge matrices may be rectangular and singular. This is a restricted exact CP-rank theorem, not a general tensor rank formula.
+\end{abstract}
+
+\section{Pair-interaction tensors}
+Let $K$ be any field and $D\geq 2$. Each mode is $K e_{i0}\oplus V_i$.
+Write $[v_i]_i$ for $v_i$ in mode $i$ and the anchors $e_{j0}$ in all other modes; similarly $[A_{ij}]_{ij}$ denotes a matrix in modes $i,j$ and anchors elsewhere. Let $F$ be a forest on $\{1,\ldots,D\}$, and consider
+\[
+ T=c_0\bigotimes_i e_{i0}+\sum_i[a_i]_i+\sum_{e=\{i,j\}\in F}[A_{ij}]_{ij},
+\]
+where $a_i\in V_i$, $A_{ij}\in V_i\otimes V_j$ is a nonzero matrix (with $A_{ji}=A_{ij}^T$). There are no higher interactions. 
+For each edge $e=\{i,j\}$ put $r_e=\operatorname{rank}A_{ij}$, $V_{i,e}=\im A_{ij}$ and $V_{j,e}=\im A_{ij}^T$. Define
+\[
+ W_i=\sum_{e\ni i}V_{i,e},\qquad d=\#\{i:a_i\notin W_i\},\qquad b=\sum_e r_e.
+\]
+To describe a scalar test, factor an edge matrix $A_{ij}=LR^T$, where $L,R$ have full column rank $r_e$. The bilinear pairing
+\[
+ \beta_e(Lu,Rv)=u^Tv
+\]
+on the two edge images is canonical: changing factorization by $L'=LM$, $R'=RM^{-T}$ sends $u$ to $M^{-1}u$ and $v$ to $M^Tv$. In particular
+$\beta_e(A_{ij}x,A_{ij}^Ty)=y^TA_{ij}x$.
+For any endpoint shares $u_i=Lu$, $u_j=Rv$, the rank-$r_e$ extension
+\[
+ \sum_{\ell=1}^{r_e}(L_\ell+v_\ell e_{i0})
+                  \otimes (R_\ell+u_\ell e_{j0})
+\]
+realizes the original pair matrix, those two singleton shares, and the central scalar $\beta_e(u_i,u_j)$, with other modes anchored.
+
+When $d=0$ there exist distributions $u_{i,e}\in V_{i,e}$ such that $\sum_{e\ni i}u_{i,e}=a_i$. Set
+\[
+ \mathcal C=\left\{\sum_{e=\{i,j\}}\beta_e(u_{i,e},u_{j,e}):
+             \text{all such distributions}\right\}\subset K .
+\]
+For forests we obtain the following exact characterization.
+
+\begin{theorem}[Forest pair-interaction rank]\label{thm:forest}
+The ordinary CP rank is
+\[
+ \boxed{\qquad
+ \rk_K(T)=
+ \begin{cases}
+ b+d,&d>0,\\
+ b+\mathbf1_{c_0\notin\mathcal C},&d=0 .
+ \end{cases}\qquad}
+\]
+\end{theorem}
+\begin{proof}
+For the upper bound, if $d=0$ choose distributions and sum the edge extensions. This costs $b$ terms, and if the resulting scalar differs from $c_0$ add one pure anchor term. If $d>0$ write each $a_i=a_i^{\rm good}+a_i^{\rm bad}$ with $a_i^{\rm good}\in W_i$ and the residual nonzero at exactly the $d$ bad vertices. Distribute the good portions and use the edge extensions. Add one pure term per bad singleton, absorbing the remaining scalar into the anchor component of one of these $d$ residual vectors. This costs $b+d$.
+
+For the lower bound root every component and eliminate leaves towards roots. At a leaf $i$ whose remaining neighbor is $j$, write $a_i'$ for its current singleton. This differs from its original singleton by shifts in the images of edges from its already eliminated children. The active slices along mode $i$ are vectors in $K e_{j0}\oplus V_j$, tensored with the other anchors, and have dimension
+\[
+ \operatorname{rank}\begin{pmatrix} (a_i')^T\\ A_{ji}\end{pmatrix}
+ =r_{ij}+\epsilon_i,\qquad
+ \epsilon_i=\mathbf1_{a_i'\notin\im A_{ji}^T}.
+\]
+An active-only basis change makes that many slices independent and the others zero. The usual substitution argument \cite[Prop.~3.1]{LM} applies: in any rank decomposition choose an invertible coefficient submatrix on independent slices, and add a linear combination of them to the anchor slice eliminating those terms. Dropping the active coordinates leaves a tensor of rank at most the previous rank minus $r_{ij}+\epsilon_i$. This operation changes only the central scalar and singleton at $j$, by $ (a_i')^T x_i$ and $A_{ji}x_i$ respectively for some vector $x_i$. Thus all other edges remain unchanged. If the original $a_i$ is outside $W_i$, then $\epsilon_i=1$ regardless of child shifts. At an isolated root, the active slices are multiples of the pure other-anchor tensor, contributing at least one to the lower bound when its original singleton was outside $W_i$. Eliminate isolated roots in the same way, stopping at the last vector (rank either zero or one). Therefore rank is at least $b+d$.
+
+It remains to prove the extra scalar term when $d=0$. If rank is exactly $b$, every leaf step above necessarily has $\epsilon_i=0$, every isolated root singleton after its children has to vanish, and the final residual vector is zero. At each elimination we may reconstruct the deleted leaf and its edge from the residual: the edge matrix is $A_{ji}$, leaf share $a_i'\in\im A_{ji}^T$, parent share $-A_{ji}x_i$, and central share $-(a_i')^T x_i$. Writing $a_i'=A_{ji}^Tt$ proves that this scalar equals $\beta_e(-A_{ji}x_i,a_i')$. The edge extension above realizes precisely these coefficients at rank $r_{ij}$; lifting the residual by putting back the deleted anchor restores the original tensor coefficientwise. At an isolated root with zero singleton there is no additional term or scalar shift. Summing over the reversed eliminations, since the last residual is zero, gives edge shares with the original singleton sums and scalar $c_0$. Therefore $c_0\in\mathcal C$. This proves necessity and the extra lower bound when membership fails.
+\end{proof}
+
+\section{The scalar test}
+\begin{theorem}[Linear-algebraic scalar classification]\label{thm:scalar}
+When $d=0$, the set $\mathcal C$ is either a singleton $\{\kappa\}$ or all of $K$. Which case occurs is determined by finitely many linear and bilinear coefficient tests.
+\end{theorem}
+\begin{proof}
+For each vertex, solve the linear equations for a base distribution of $a_i$ over its incident image spaces and a basis of the kernel of the sum map. Parameterize all distributions using independent affine coordinates $t_{i,\alpha}$. The function
+\[
+ F(t)=\sum_e\beta_e(u_{i,e},u_{j,e})
+\]
+has constant term $\kappa$, linear terms, and bilinear terms only between parameters at distinct endpoints of an edge. In particular it is multi-affine. If all nonconstant coefficients vanish, its range is $\{\kappa\}$. Otherwise choose a variable whose coefficient polynomial in the other variables is nonzero. A nonzero multi-affine polynomial over any field cannot vanish on all $0,1$ assignments: this follows by induction, evaluating on the two possible values of one variable. Fix other variables at a $0,1$ assignment giving a nonzero coefficient. Varying the chosen variable then realizes every value of $K$. This proves the dichotomy, even over the two-element field.
+\end{proof}
+In particular, no general quadratic equation solving is needed. The nonconstant coefficients can be computed directly from a basis of each affine distribution space and the edge pairings.
+
+\section{Recursive arrays: exact formula in arbitrary dimension}
+Let $G$ have shape $b_1\times\cdots\times b_D$ with each $b_i\geq2$ and put $N=\prod_i b_i$. Assume $N$ is nonzero as an element of $K$. Define the recursive tensor as in Putievskiy \cite{Putievskiy}:
+\[
+ T_r[G](n_1,\ldots,n_D)=\sum_{s=0}^{r-1}N^sG_{u_{s,1},\ldots,u_{s,D}},
+\]
+where $u_{s,i}$ is the $s$th base-$b_i$ digit of $n_i\in\{0,\ldots,b_i^r-1\}$. Put $\lambda_s=N^s$ and $\sigma_r=\sum_s\lambda_s$. In each mode of $G$ use the invertible contrast matrix whose rows are $e_0^T$ followed by $e_i^T-e_0^T$. The resulting contrasts are determined by their active modes: constant $c_0$, singletons $a_i$, pair matrices $A_{ij}$, and higher interactions.
+
+Assume the higher interactions vanish and the nonzero pair graph is a forest. Compute $b,d$ and, if $d=0$, $\mathcal C$ from these contrasts as in Theorems~\ref{thm:forest}--\ref{thm:scalar}.
+\begin{theorem}[Exact recursive CP rank]\label{thm:recursive}
+For all $r\geq1$,
+\[
+ \boxed{
+ \rk_K(T_r[G])=
+ \begin{cases}
+ rb+d,& d>0,\\
+ rb,&d=0,\ \mathcal C=K,\\
+ rb+\mathbf1_{\sigma_r(c_0-\kappa)\ne0},
+       &d=0,\ \mathcal C=\{\kappa\}.
+ \end{cases}}
+\]
+Over characteristic zero this is exactly affine in $r$. In positive characteristic it gives the precise additional scalar condition, including levels for which $\sigma_r=0$.
+\end{theorem}
+\begin{proof}
+Tensor-power contrast transforms in each mode carry the all-ones vector to its anchor. Thus each significance term has support only on the shared anchor and its own digit block per mode; deleting zero coordinates preserves CP rank by inclusion and projection. The compressed tensor remains pair-only on the same forest. Its singleton at $i$ is $(\lambda_s a_i)_s$, its edge matrix is block diagonal $\operatorname{diag}_s(\lambda_s A_e)$, and its scalar is $\sigma_r c_0$. Since every $\lambda_s\ne0$, the edge ranks multiply by $r$ and the local bad count $d$ is unchanged.
+
+If $d>0$, Theorem~\ref{thm:forest} immediately gives $rb+d$. Otherwise, endpoint distribution equations separate independently by digit. Divide each endpoint share in digit $s$ by $\lambda_s$ to obtain precisely an original generator distribution. The canonical pairing for the matrix $\lambda_s A_e$ on shares $\lambda_s u,\lambda_s v$ is $\lambda_s\beta_e(u,v)$ (factor it as $(\lambda_s L)R^T$). Hence the compressed attainable central set is the Minkowski sum $\sum_s\lambda_s\mathcal C$, which is $K$ if $\mathcal C=K$, and $\{\sigma_r\kappa\}$ otherwise. Theorem~\ref{thm:forest} gives the formula.
+\end{proof}
+
+\section{Star-interaction corollaries and scope}
+A star centered at mode one is a special forest. Its pair matrices $A_{1j}$ may be any rectangular matrices, including singular and zero. It is also possible to express the result directly as an arm rank formula, which makes a useful check. In arbitrary auxiliary modes with fixed anchors, an arm tensor has a central vector $v$ plus one rank-one-sliced arm $P_j$ in each mode. Its rank is $\sum_j\operatorname{rank}P_j+\mathbf1_{v\notin\sum_j\im P_j}$, by successively substituting independent active slices and using a final matrix. The upper bound splits $v$ in the sum of images when possible. In the recursive star case, $P_j$ has diagonal blocks $\lambda_s A_{1j}$ and top row $(\lambda_s a_j^T)_s$, so its rank is $r\operatorname{rank}A_{1j}+\mathbf1_{a_j^T\notin\operatorname{row}A_{1j}}$. This is consistent with Theorem~\ref{thm:recursive} and includes the classical Strassen two-pair tensor, whose rank $2q$ was already stated in \cite[\S7.3, Eq.~(10)]{LM}. It also includes purely additive generators, for which nonconstant singleton axes yield the familiar W-type rank. Neither of those special classical ranks is claimed as a new result.
+
+We give a complete CP-rank formula for the forest pair-interaction class in the higher-dimensional question of Putievskiy \cite[Remark 7.10 and Conclusion]{Putievskiy}; the result is not an assertion for cyclic pair graphs or arbitrary nonzero higher contrasts. The earlier triangle companion \cite{Predecessor} treats a different cyclic class. The proof uses the classical substitution technique; the exact forest reduction and affine recursive formula are the contribution here. The accompanying exact finite-field checker tests the scalar criterion, leaf substitution minima in small cases, and constructive decompositions in mixed-radix examples, including characteristic two and levels with $\sigma_r=0$. An independent exhaustive rank-one-generator BFS on five small $\mathbb F_2/\mathbb F_3$ ambient tensor spaces also agrees in all 11,347 forest cases (338,593 ambient states). A third independent binary BFS agreed in all 1,344 forest cases. The lower bounds are analytic, not fitted ranks.
+
+\begin{thebibliography}{9}
+\bibitem{Putievskiy} B. Putievskiy, \emph{Additive Separability, Smirnov-Word Enumeration, and Matrix Rank of Block-Recursive Mappings}, arXiv:2612.48704v1 (2026), Remark 7.10 and Conclusion. \url{https://arxiv.org/abs/2612.48704}.
+\bibitem{LM} J. M. Landsberg, M. Micha\l ek, \emph{Abelian tensors}, arXiv:1504.03732v2, Proposition 3.1 and \S7.3 Eq.~(10). \url{https://arxiv.org/abs/1504.03732}.
+\bibitem{Predecessor} Kelvin research collaboration, \emph{Exact CP rank of block-recursive tensors with symmetrizable pair interactions}, immutable predecessor. \href{https://github.com/blakestone-x/math/commit/4c9b7b4068682764ba11293220a6602894c4b950}{commit 4c9b7b4068682764ba11293220a6602894c4b950}.
+\end{thebibliography}
+\end{document}
