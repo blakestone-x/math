@@ -1,0 +1,7 @@
+# Mathematical and source checks
+
+- Exact source: Rodrigo Barberán and Pedro J. Miana, arXiv:2612.48219v1, Proposition 3.2 and Remark 3.9; the latter asks the unshifted all-p right-half-plane bound. Proposition 3.8 establishes the shifted estimate only.
+- Proof independently reconstructed from the frozen argument by the root mathematical reviewer and the science lane. Both accepted the ordinary Weyl kernel, Carleman generator identification, analytic continuation and row sums; the weighted all-real d>=1 extension; and the d<1/2 obstruction via centered row generating functions and Gaussian scaling. No claim of external review or Lean formalization.
+- Primary antecedents reviewed: Kostenko arXiv:2007.14963v2, generalized spectral kernel and Eq. (4.14)/Section 4.3 Meixner generating function; Gaussian Weyl heat channels in De Palma–Trevisan (2018), DOI 10.1063/1.5027495. No novelty claim for these classical facts.
+- Prior search dated 2026-12-31: exact source and broad title queries in the existing research repository; direct WRS (14,045 titles) and AIRR (5,021 titles) snapshot screening for Laguerre/Weyl displacement/quantum heat/birth-death semigroup; recent and historical searches for discrete Laguerre complex-time norm bounds, Gaussian displacement links and beta–gamma mixture. No matching unshifted sharp norm theorem surfaced. This is a scoped search, not a priority guarantee.
+- Manuscript compiled twice with pdfTeX; five pages visually inspected, no overfull-box or unresolved-reference warning. Pure proof, no numerical evidence needed.
