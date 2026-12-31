@@ -1,5 +1,15 @@
 # Research highlights — December 31, 2026
 
+## Selected Kelvin research — 31 December, 20:10 UTC
+
+- **[All-dimensional periodic diffusion law rigidity](Probability/Kelvin-Ruzayqat-Awadelkarim-Periodic-Additive-Diffusion-Flat-Prior-Jacobian-Quadratic-Rigidity-20261231/All-Dimensional-Constant-Block-Flag-Classification/README.md)**: exact common block-flag classification and finite matrix difference-ideal test; nonnormal matrix cosets and arbitrary drift oracle complexity are distinct. Primary and adjacent Avni–Gelander prior credited.
+- **[Universal modular vector-field identity models](Algebra/Kelvin-Dotsenko-Modular-Witt-Crystalline-Universal-Identity-Model-20261231/README.md)**: every positive characteristic and smooth integral affine dimension; exact finite Lie/weak crystalline model, including imperfect and finite fields. No finite generating basis claim.
+- **[Low-degree superspecial hyperelliptic parameters](Algebraic-Geometry/Kelvin-Morita-Superspecial-Hyperelliptic-Low-Degree-Parameter-Certificate-20261231/README.md)**: explicit characteristic-dependent locus-size bound and certificate; one reciprocal pair at each lower prime endpoint, not universal nonattainment. Exact checker and independent reviews.
+- A [short attributed application](Algebraic-Geometry/Kelvin-Ohashi-Kudo-Conjecture1-Part2-Rosenhain-Square-Application-20261231/README.md) of Ohashi's earlier all-genus square criterion resolves the stated dihedral nonexistence part; not a new square criterion or major independent discovery.
+
+These are internally audited research manuscripts, with external review and priority provisional. [Exact index #957–960](KELVIN-RESEARCH-INDEX.md).
+
+
 Selected research from the mathematics pipeline. Each mathematical statement links to its full argument, source context and supporting files.
 
 | Result | Contribution |
