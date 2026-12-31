@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Uniform GMRES convergence under noncompact skew perturbations of weakly \(T\)-coercive systems}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+For weakly \(T\)-coercive operator equations, uniform strict accretivity of the principal operator suffices in place of positivity and selfadjointness, even with a noncompact skew part. A fixed polynomial of finite degree, constructed by holomorphic approximation and an invertible truncated exponential, transfers compact-perturbation GMRES estimates to the original operator. We obtain uniform geometric convergence for discretizations and a finite-step asymptotic contraction in the continuous problem. Two-step contraction from every residual is in general false.
+\end{abstract}
+\begin{theorem}
+Let \(L_j,P_j,B_j\) act on complex Hilbert spaces, with \(L_j,P_j\) invertible and their norms and inverse norms, and \(\|B_j\|\), uniformly bounded. Suppose \(\operatorname{Re}B_j\ge bI\), \(b>0\), and the approximation numbers of both \(P_j-P_j^*\) and \(L_j^2-(P_jB_j)^2\) tend to zero uniformly in \(j\). There exist \(m\in\mathbb N,\rho<1,C<\infty\) and \(\epsilon_i\downarrow0\) such that unrestarted GMRES obeys
+\[
+\|r_{mn}\|\le\|r_0\|\prod_{i=1}^n(\rho+C\epsilon_i).
+\]
+In particular its uniform root convergence factor is at most \(\rho^{1/m}<1\). For a fixed operator, unless exact termination occurs, \(\limsup_k\|r_{k+m}\|/\|r_k\|\le\rho\).
+\end{theorem}
+\begin{proof}
+Write \(X\equiv Y\) when the difference is a uniformly compact family, meaning its approximation numbers have uniformly vanishing tails. Finite-rank approximation shows that these families form a closed two-sided ideal among the bounded families.
+
+Let \(a=(\sup_j\|P_j^{-1}\|)^{-1}\), \(S_j=(P_j+P_j^*)/2\). Approximate \(P_j-S_j\) within \(a/4\) by rank at most \(N\) operators \(C_j\). On \(\ker C_j\), \(\|S_jx\|\ge3a\|x\|/4\). The spectral subspace of \(S_j\) for \((-a/2,a/2)\) consequently has dimension at most \(N\). Replace its eigenvalues by \(a/2\) there, retaining \(S_j\) on the complement, to obtain selfadjoint \(P_j^0\equiv P_j\) with inverse norm at most \(2/a\). Put \(G_j=P_j^0B_j\). Then \(L_j^2\equiv G_j^2\).
+
+For \(|\operatorname{Re}z|\le\delta=ab/4\), \(B_j-z(P_j^0)^{-1}\) and its adjoint are accretive with lower bound \(b/2\), hence invertible with inverse norm at most \(2/b\). Thus \(G_j-zI\) has inverse norm at most \(4/(ab)\). Choose \(R>\max(\delta,1+\sup_j\|G_j\|)\). The positively oriented boundaries \(\Gamma\) of the two rectangles \(\delta\le\pm\operatorname{Re}z\le R,\ |\operatorname{Im}z|\le R\) enclose the spectrum with uniform resolvent bound. Cauchy's formula gives \(\|w(G_j)\|\le C_\Gamma\sup_\Gamma|w|\) for polynomials \(w\), with fixed \(C_\Gamma\).
+
+The common squared image \(K\) of the rectangles is a compact Jordan region avoiding the nonpositive real axis, with connected complement, since squaring is univalent in the right half-plane. Approximate \(-\log s\) on \(K\) by a polynomial \(u\), sufficiently well that \(\sup_K|1-s\exp u(s)|<1/(4C_\Gamma)\). Let \(r(s)=\sum_{\ell=0}^N u(s)^\ell/\ell!\) and \(q(s)=sr(s)\). For sufficiently large \(N\), \(\sup_K|1-q(s)|<1/(2C_\Gamma)\). Independently, a uniform bound \(\|u(L_j^2)\|\le M\) permits choosing the same \(N\) so that \(\|r(L_j^2)-\exp u(L_j^2)\|<e^{-M}/2\). Since the exponential has inverse norm at most \(e^M\), the truncated exponential is uniformly invertible. Hence \(Q_j=q(L_j^2)\) is uniformly invertible, \(F_j=q(G_j^2)\) satisfies \(\|I-F_j\|<1/2\), and \(Q_j\equiv F_j\) by telescoping polynomial differences.
+
+Apply Blechta's compact-perturbation GMRES product bound \cite{blechta} with \(\rho=1/2,\epsilon_i=\sup_j s_i(Q_j-F_j)\), \(C=(1+\rho)\sup_j\|Q_j^{-1}\|\). In a nonseparable Hilbert space restrict to the closed separable subspace generated from the residual by all finite words in \(Q_j,F_j\), their adjoints and inverses; it reduces both operators and their inverses, retains the residual and the same polynomial minimization, and restriction of the compact difference has no larger approximation numbers. This supplies precisely the same estimate. Each trial residual polynomial \(p(q(z^2))\), \(p(0)=1\), has degree at most \(2n\deg q=mn\), giving the claimed estimate by actual GMRES minimization. The geometric mean of the factors tends to \(\rho\), and residual monotonicity gives the root bound at intermediate indices.
+
+For a fixed operator, residuals tend to zero; their normalized nonzero vectors are weakly null. Indeed the residuals lie in the closure of \(L\bigcup_k\mathcal K_k(L,r_0)\), since \(r_0\) is a limit of its projection approximants there, and are orthogonal to each finite such image eventually. Compactness gives \((Q-F)r_k=o(\|r_k\|)\). The degree-\(m\) trial multiplier \(1-q(z^2)\) now yields \(\|r_{k+m}\|\le \|(I-Q)r_k\|\le\rho\|r_k\|+o(\|r_k\|)\).
+\end{proof}
+
+\section*{Weak \(T\)-coercivity and Galerkin discretization}
+Use a fixed Hilbert Riesz identification of anti-duals. Retain the assumptions of Nguyen--Cools--Le \cite{ncl}, but replace Assumption B by uniform strict accretivity, without skew compactness. Thus \(T^*A=B-K\), \(T,P\) invertible, \(A\) injective, \(K\) compact, \(P-P^*\), \(PT^*-TP\), and \(BT-T^{-*}B\) compact. Fredholm index zero gives invertibility of \(A\), since strict accretivity implies invertibility of \(B\).
+
+For the source Galerkin spaces use isometric inclusions \(J_h\), compressions \(A_h,B_h,K_h\), density V.1 and dimension bound V.2. By T.3, \(\|J_hT_h-TJ_h\|\to0\), \(T_h\) is uniformly invertible for sufficiently fine \(h\), and \(T_h^*A_h=B_h-K_h+o(1)\). If \(A_h\) were not uniformly bounded below, a sequence of unit vectors with \(A_hx_h\to0\) would admit a weakly convergent subsequence \(J_hx_h\rightharpoonup x\). Density implies \(Ax=0\), hence \(x=0\); compactness of \(K\) and accretivity of \(B_h\) contradict the displayed equality. Finite dimensionality then gives uniform inverse bounds.
+
+In the compact-family ideal, fixed compact compressions and norm \(o(1)\) errors belong to the ideal (the latter by V.2 away from \(h=0\)). T.2 and T.3 give \(T_h^*B_hT_h\equiv B_h\). Retain the source P.1--P.3 and P.6, the latter being the whole-bracket convergence
+\[
+P_h[(P_h^{-1}T_h^{-1}-T_h^{-*}P_h^{-1})
+-J_h^*(P^{-1}T^{-1}-T^{-*}P^{-1})J_h]\to0 .
+\]
+The fixed difference is compact by T.1. Consequently \(P_hT_h^{-*}\equiv T_h^{-1}P_h\).
+Writing \(G_h=P_h B_h,\ L_h=P_hA_h\), we have
+\[
+G_hT_h\equiv T_h^{-1}G_h,\qquad L_h\equiv T_h^{-1}G_h,
+\qquad L_h^2\equiv G_h^2.
+\]
+The same algebra holds on the continuous space. All hypotheses of the theorem follow. The other source assumptions P.4--P.5 may be retained; this argument does not require them. The argument works with the original Hilbert structure or with the equivalent norm from the positive Hermitian part, provided the stated adjoint and preconditioning assumptions are expressed in that structure.
+
+\section*{Why two steps need not suffice}
+On an infinite Hilbert direct sum of identical four-dimensional blocks, take \(T=I,K=0\), \(P=\operatorname{diag}(1,1,-1,-1)\), \(B=A=\operatorname{diag}(1+i,1-i,1+i,1-i)\) on each block. All relaxed assumptions hold. The spectrum of \(L=PA\) consists of \(\pm(1\pm i)\). For a residual with equal squared mass on the four eigenspaces, both first and second complex moments vanish, so \(r_0\perp Lr_0,L^2r_0\). Actual GMRES therefore stagnates for the first two steps. Here \(L^2\) has infinitely repeated antipodal eigenvalues \(\pm2i\); for every \(F=L^2+\text{compact}\) and scalar \(\tau\), orthogonal approximate eigenvectors show \(\|I-\tau F\|\ge1\). Thus the original degree-two comparison route cannot yield a strict scalar contraction in this generality. This does not disprove an asymptotic two-step factor for a fixed operator (the example terminates by four steps).
+
+\section*{Relation to prior results}
+Nguyen--Cools--Le explicitly ask in section 8 to relax Assumption B to a coercive Hermitian part and noncompact skew part. Their Theorems 3.3 and 4.3 already establish the selfadjoint positive case, the modulo-compact square comparison and use of Blechta's estimate; we credit those mechanisms. Polynomial preconditioning for indefinite systems, e.g. \cite{poly}, and holomorphic polynomial approximation are prior tools. The additional step here is the uniform invertible truncated-exponential polynomial and resulting compact-family transfer under the stated accretivity hypotheses. We make no particular Maxwell discretization claim or assertion of asymptotic two-step contraction.
+\begin{thebibliography}{9}
+\bibitem{ncl} H. Q. Nguyen, K. Cools, C. V. Le, \emph{Convergence of GMRES for preconditioned weakly T-coercive operator equations with an application to operator preconditioning}, arXiv:2612.08715v1 (2026), especially section 8.
+\bibitem{blechta} J. Blechta, \emph{Stability of linear GMRES convergence with respect to compact perturbations}, SIAM J. Matrix Anal. Appl. (2021), DOI:10.1137/20M1340848, Theorem 1.1, arXiv:2005.12960.
+\bibitem{poly} \emph{Polynomial Preconditioning for Indefinite Matrices}, arXiv:2510.14816 (2025).
+\end{thebibliography}
+\end{document}
+

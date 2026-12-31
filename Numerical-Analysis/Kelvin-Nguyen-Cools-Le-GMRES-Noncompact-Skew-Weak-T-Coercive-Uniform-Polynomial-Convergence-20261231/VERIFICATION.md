@@ -1,0 +1,4 @@
+# Verification
+
+Two independent analytical PASS reviews, 2026-12-31: near-term and referee each reconstructed the compact-family ideal, selfadjoint finite-rank repair, uniform contour, truncated-exponential nonvanishing, Blechta transfer, source P.6 whole-bracket algebra, continuous normalized-residual argument, and four-eigenvalue two-step obstruction. Nonseparable case explicitly reduced to a common separable reducing subspace in the final paper. No numerical certification is needed or claimed. Source checked directly arXiv:2612.08715v1 §8, Theorems 3.3/4.3 and assumptions; prior Blechta Theorem 1.1 directly credited. Author prior screen rolling 90 days and older primary/registries, canonical main 0d23caddfa0c7d41299fae033de76b5dd015c90d, no exact matching relaxation found; priority provisional, no external acceptance claimed.
+
