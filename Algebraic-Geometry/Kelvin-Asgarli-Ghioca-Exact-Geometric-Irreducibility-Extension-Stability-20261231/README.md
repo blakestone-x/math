@@ -12,3 +12,5 @@ A research companion to Asgarli–Ghioca, arXiv:2612.47648v1. The source establi
 The theorem does not classify all maximal spaces or assert global sharpness for m with small prime factors. General point constructions for plane cubics and quartics at the source point degree are already impossible, as noted by the source; alternative source constructions are not covered here.
 
 See [proof PDF](paper.pdf), paper.tex and VERIFICATION.md. The Python verifier is an exact integer corroboration only; the proof is analytic. External priority and expert validation remain provisional.
+
+**Mixed-orbit companion:** [Exact shortened-orbit stability and CRT lifetime improvement](Mixed-Orbit-Stability-CRT-Lifetime/) proves the higher-degree mixed threshold and infinite two-orbit families that beat every single-orbit system of the same point count, with explicit plane exceptions. No global arbitrary-linear-system optimum is claimed.
