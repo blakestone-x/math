@@ -1,0 +1,10 @@
+# Verification record
+
+- Primary sources inspected: Matthews, *Hedgehog reconstruction of polygons: Non-central sections and slabs*, CMB First View (2026), DOI 10.4153/S0008439526102355, specifically the exact statement after Theorem 1.2 (perimeter, and wider questions); Yaskin, *Unique determination of convex polytopes by non-central sections*, Math. Ann. 349 (2011), 647–655, author manuscript Theorem 2.1 (spherical reference); Yaskin–Yaskina, *Thick sections of convex bodies*, DOI 10.1016/j.aam.2015.09.010, abstract (spherical symmetric slab volumes). Credit both exact spherical precedents and the classical simplex projection formula.
+- Independent mathematical cold checks: root, proof lane and prior lane each reconstructed the frozen argument in full. In particular all verified the generic cutting locus and great-sphere avoidance, analytic identity continuation with cleared denominators, intrinsic boundary-simplex measure, coefficient exposure, and strict flux inequality. All verified the positive-width analytic hedgehog extension.
+- Own repository current search: exact Matthews source and Matthews–Yaskin queries yielded no matching prior all-dimensional theorem. Live WRS registry direct raw query by proof lane over 14,045 entries: exact Matthews/Yaskin analytic-reference reconstruction topic found no matching entry.
+- Focused literature search located the cited spherical results and Matthews's planar paper but no matching theorem for all-dimensional analytic positive-width references and full slab surface area. These checks are targeted, not an exhaustive priority certification.
+- Scope: n≥3, full-dimensional convex polytopes, real-analytic positive-width h with envelope in both interiors; symmetry and evenness for slab data. No unrestricted body or higher-dimensional sign-changing-reference claim.
+- Manuscript: twice compiled with pdfLaTeX, no final warning/overfull/underfull output; all four pages raster-rendered and visually inspected. No Lean formalization claimed.
+- Source SHA-256: d13e08f81020b1ea649a900500c3d26e5a1b30074ae9d6f0df6e8335e34bbada
+- PDF SHA-256: 4f7e2abfdda34fdb275f89d227973d273107b9ee4a2aab241d20276978ba0795
