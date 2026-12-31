@@ -1,0 +1,6 @@
+# Verification and exact scope
+
+- Exact frozen proof: 8179 bytes, SHA-256 5a8fda4f792de7c7d6d79591e7ce65a1f011bf25ebcd8ee544a245a1ce03da16. Root, combinatorics, geometry and prior-art independent cold reconstructions passed.
+- Direct primary source arXiv:2511.06461, https://arxiv.org/pdf/2511.06461, §2.2 p.7 Question 11, Theorem 2, and oracle definition §1.1; actual NeurIPS published PDF https://papers.neurips.cc/paper_files/paper/2025/file/5f546165b2dd37cb82f96e7c0e042168-Paper-Conference.pdf corroborates exact question. The original radius formula and finite-space direction are antecedents, not novelty claims.
+- Own exact ID query returned zero; raw WRS14,045 and AIRR5,021 checks of source ID and pseudo-finiteness/approximate-distance-query phrases found no match; independent direct live WRS latest/versions and exact historical/current web searches returned only the primary paper and derivative summaries.
+- Scope: a compact counterexample to the all-noise characterization and finite attainment in all totally bounded ultrametric spaces when δ>0, deterministic game and finite nonadaptive queries. No general all-noise ultrametric classification, randomized-model, or Euclidean convex-space claim.
