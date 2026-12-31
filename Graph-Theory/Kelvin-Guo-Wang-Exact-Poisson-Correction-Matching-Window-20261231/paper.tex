@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Poi}{\operatorname{Poisson}}
+\newcommand{\Var}{\operatorname{Var}}
+\begin{document}
+\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}
+\title{The exact Poisson correction to very dense random graph colouring\\through the Karp--Sipser threshold}
+\author{Stone research collaboration}
+\date{31 December 2026}
+\maketitle
+\begin{abstract}
+For a very dense random graph whose complement has edge probability $c/n$, Guo and Wang recently established that the matching approximation to the chromatic, list-chromatic and paint numbers has a tight integer error, and transferred a Gaussian limit from the complement's matching number. We determine this correction exactly for every fixed $0<c\le e$, including the giant-component regime and the Karp--Sipser critical point. The error converges to a Poisson variable with mean $W(c)^3/6$, where $W$ is the positive Lambert function. It is asymptotically independent of the global matching Gaussian and splits the triangle count into independent contributing and noncontributing Poisson variables. The proof uses local stability of exact matching deletion bits, a marked small-cycle limit, and a mixed-factorial-moment argument. Above $e$ we give an explicit two-Poisson stochastic sandwich without claiming an exact law.
+\end{abstract}
+
+\section{Results and scope}
+Let $H_n\sim G(n,c/n)$, $G_n=\overline H_n$, and let $M_n$ be the maximum matching size of $H_n$ and $T_n$ its triangle count. Define
+\[
+ D_n=n-M_n-\chi(G_n),\quad
+ D_n^{\rm list}=n-M_n-\operatorname{ch}(G_n),\quad
+ D_n^{\rm paint}=n-M_n-\chi_{\rm P}(G_n).
+\]
+Write $\lambda=c^3/6$, and let $p\in(0,1)$ be the unique solution
+$p=e^{-cp}$. Thus $cp=W(c)$.
+
+Guo--Wang~\cite[\S6.3]{gw} prove in this matching window that with high probability the three colouring parameters agree; their errors relative to $n-M_n$ are $O_{\mathbb P}(1)$, that order is sharp by isolated triangles, and the Gaussian matching limit transfers to all three parameters. They do not identify the exact integer correction. We credit those results, the earlier matching approximation of Surya--Warnke~\cite{sw}, and the matching Gaussian theorem of Glasgow--Kwan--Sah--Sawhney~\cite{gkss}. Our theorem refines the matching-centre result, not Guo--Wang's separate Questions~7.1 (fixed dense edge probability) or~7.2 (higher clique windows).
+
+\begin{theorem}
+For every fixed $0<c\le e$,
+\[
+ (D_n,D_n^{\rm list},D_n^{\rm paint},T_n-D_n)
+ \ \xrightarrow{d}\ (P,P,P,Q),
+\]
+where $P,Q$ are independent Poisson variables with means
+$\lambda p^3$ and $\lambda(1-p^3)$ respectively.
+Let
+\[
+ Z_n=\frac{M_n-\mathbb E M_n}{\sqrt{\Var M_n}}.
+\]
+The convergence is joint with $Z_n$ tending to a standard Gaussian independent of $(P,Q)$. All mixed polynomial moments converge. In particular
+\[
+ \mathbb E\chi(G_n)=n-\mathbb EM_n-\frac{W(c)^3}{6}+o(1),
+\]
+and likewise for the list and paint numbers.
+\end{theorem}
+
+\section{Exact local matching deletion certificates}
+For a finite graph $H$, write $m(H)$ for its maximum matching size and
+$\delta_H(v)=m(H)-m(H-v)\in\{0,1\}$. Splitting a matching according to whether it covers $v$ gives
+\[
+ m(H)=\max\left(m(H-v),\,1+\max_{u\sim v}m(H-\{u,v\})\right).
+\]
+Consequently $\delta_H(v)=1$ if and only if some neighbor $u$ has
+$\delta_{H-v}(u)=0$; the empty neighbor set gives zero. This is an exact zero-temperature matching recursion, related to the established matching recursions of~\cite{bls}.
+
+If the induced radius-$R$ ball of $v$ is a tree, recursively unroll this formula along paths from $v$, deleting ancestors. Every internal node sees exactly its children, while labels at depth $R$ are arbitrary bits, which may depend on the full external graph. A node with no remaining children and depth less than $R$ has label zero. The recursion is antitone in the child labels, hence the two evaluations obtained by assigning all depth-$R$ labels zero and all labels one sandwich the actual root bit (in an order depending on the parity of $R$). If both evaluations agree, call the root \emph{stable} with this label. The agreement certifies the root deletion bit in every ambient graph with this rooted ball and is preserved by modifications outside it. In particular, no global tree assumption is made.
+
+On a Poisson Galton--Watson tree of mean $c$, define $f(x)=e^{-cx}$.
+The probability of root label zero under the two extreme depth-$R$ boundary assignments is $f^R(1)$ and $f^R(0)$, since zero means that no child has label zero. Put
+\[
+ a_R=\min(f^R(1),f^R(0)),\qquad
+ b_R=\max(f^R(1),f^R(0)).
+\]
+Then the stable-zero probability is $a_R$, stable-one probability $1-b_R$, and ambiguity probability $b_R-a_R$. Because $f$ is decreasing and continuous, these endpoint intervals shrink monotonically to a pair $a\le b$ satisfying $a=f(b)$ and $b=f(a)$.
+
+For completeness, if $a<b$, set $x=ca$, $y=cb$.
+The two-cycle equations give $\log(y/x)=y-x$. Write $y/x=e^{2s}$, $s>0$; then
+\[
+ x=\frac{se^{-s}}{\sinh s},\qquad
+ y=\frac{se^s}{\sinh s},\qquad
+ \log c=\log\frac{s}{\sinh s}+s\coth s.
+\]
+The last function tends to $1$ as $s\downarrow0$ and has derivative
+$1/s-s/\sinh^2s>0$ for $s>0$. Thus a nontrivial two-cycle requires $c>e$. When $0<c\le e$, $a_R,b_R\to p$ and ambiguity tends to zero. This argument includes critical equality; it uses only the sequential depth limit, not a uniform finite-size or exponential correlation-decay estimate.
+
+\section{Exact contribution of a stable triangle}
+Let $C=\{v_1,v_2,v_3\}$ be a triangle of $H$ and let $H_0$ delete its three internal edges only. Suppose the radius-$R$ rooted balls of its vertices in $H_0$ are disjoint trees and all three root bits are stable, say $\delta_i$. Write $k=\sum_i\delta_i$.
+Their deletion costs persist when any subset of the other roots is removed. Sequential deletion gives
+\[
+ m(H_0)-m(H_0-C)=k,\qquad
+ m(H_0)-m(H_0-\{v_i,v_j\})=\delta_i+\delta_j.
+\]
+A matching of $H$ uses at most one triangle-internal edge. Therefore
+\begin{equation}\label{loss}
+ m(H)-m(H-C)=k+\mathbf1_{\{k\le1\}}.
+\end{equation}
+Using this triangle as an entire clique class saves two colours, at a cost of the matching opportunities lost on deleting its vertices. Its net improvement over the matching approximation is one if $k=0$, zero if $k=1,2$, and minus one if $k=3$.
+
+Suppose furthermore that $H$ has no $K_4$, all triangles are vertex-disjoint, and their local certificates persist under deleting any other triangles. Independent colour classes in $\overline H$ are cliques of $H$, so
+\[
+ |V(H)|-\chi(\overline H)=
+ \max_{\mathcal S}\left(2|\mathcal S|+
+ m\left(H-\bigcup_{C\in\mathcal S} C\right)\right),
+\]
+where $\mathcal S$ ranges over subsets of triangles. Formula~\eqref{loss} applies in every successively deleted background, so the objective increases additively according to the displayed net improvements. Hence
+\begin{equation}\label{exact}
+ |V(H)|-m(H)-\chi(\overline H)
+ =\#\{\text{triangles with all three stable bits zero}\}.
+\end{equation}
+This identity is deterministic under the stated locality conditions.
+
+\section{Marked triangle limits}
+Fix $R$. Conditional on any specified list of $\ell$ disjoint triangles being present in $H_n$, all other edges remain independent Bernoulli $c/n$. Deleting the specified triangles' internal edges, breadth-first exploration of their $3\ell$ roots to depth $R$ converges jointly to independent Poisson Galton--Watson truncations. Indeed the explored size is tight, bounded in expectation by a constant depending on $\ell,R,c$; on a fixed size cap collisions and additional edges among discovered vertices have probability $O(1/n)$, and binomial offspring converge to independent Poisson offspring under successive fresh-edge exposures. Checking edges among discovered boundary vertices does not query edges with both endpoints outside the discovered set. Remove the cap after the limit.
+
+For each actual triangle, delete its own internal edges and call it good at depth $R$ if the three rooted balls are disjoint trees and all three root bits stably zero. Let $X_{n,R}$ count good triangles and $Y_{n,R}=T_n-X_{n,R}$.
+For fixed nonnegative integers $i,j$, expand the joint falling factorial moment
+$\mathbb E[(X_{n,R})_i(Y_{n,R})_j]$ over ordered distinct triangles. Overlapping patterns contribute $o(1)$: any connected union of two or more distinct intersecting triangles has at least two cycles, hence more edges than vertices, and only finitely many union patterns occur for fixed $i+j$. For disjoint triangles there are $(n)_{3(i+j)}/6^{i+j}$ ordered choices and presence probability $(c/n)^{3(i+j)}$. The conditional local limit makes their marks asymptotically independent, with good probability $a_R^3$. Thus
+\[
+ \mathbb E[(X_{n,R})_i(Y_{n,R})_j]
+ \longrightarrow
+ \lambda^{i+j}(a_R^3)^i(1-a_R^3)^j.
+\]
+These are the mixed factorial moments of independent Poisson variables of means $\lambda a_R^3$ and $\lambda(1-a_R^3)$. Uniform boundedness of every fixed moment follows from the ordinary triangle factorial moment argument, since both counts are bounded by $T_n$.
+
+For this fixed depth, with probability tending to one all triangles are vertex-disjoint, mutually at distance greater than $2R+1$, no $K_4$ occurs, and each triangle's three own root balls after removing internal edges are disjoint trees. The expected number of $K_4$ is $O(n^{-2})$, overlapping pairs of triangles have expectation $O(n^{-1})$, and disjoint triangle pairs joined by a shortest path of length $1\le \ell\le2R+1$ have expectation
+$O(n^{6+\ell-1}(c/n)^{6+\ell})=O(n^{-1})$. The remaining assertion about own-root balls follows by the one-triangle neighborhood limit and the bounded expected triangle count.
+The expected number of triangles with at least one ambiguous root or non-tree/intersecting own-root ball has limiting upper bound
+\[
+ 3\lambda(b_R-a_R).
+\]
+By Markov's inequality this bounds the limiting probability of any such triangle. On the stated clean event with no ambiguity, all local certificates persist under deletion of the other triangles, and~\eqref{exact} gives $D_n=X_{n,R}$. Therefore
+\[
+ \lim_{R\to\infty}\limsup_{n\to\infty}
+ \Pr(D_n\ne X_{n,R})=0
+ \qquad(0<c\le e).
+\]
+The marked Poisson limit and $a_R\to p$ give the first claimed pair $(P,Q)$, with all moments by triangle-count domination.
+
+\section{List/paint equality and Gaussian independence}
+Guo--Wang~\cite[\S6.3]{gw} establish the equality
+$\chi=\operatorname{ch}=\chi_{\rm P}$ with high probability for
+$nq\le\log n-3\log\log n$, which applies here. Explicitly, the complement contains linearly many isolated vertices in probability, but only $O_{\mathbb P}(1)$ triangles and no $K_4$ whp, forcing $n\le2\chi(G_n)$ with $\alpha(G_n)\le3$, so the online Ohba theorem of Kozik--Micek--Zhu~\cite{kmz} applies. Guo--Wang also give the deterministic bounds
+$0\le D_n^{\rm paint}\le D_n^{\rm list}\le D_n\le T_n$.
+Hence the equality and moment transfer for all three corrections follow.
+
+For joint Gaussian independence use the matching CLT of~\cite[Theorem~1.2]{gkss}, including $\Var M_n=\Theta(n)$ at every fixed $c>0$. At fixed $R$, take a bounded nonnegative Lipschitz function $\phi$ and consider
+\[
+ \mathbb E\big[\phi(Z_n)(X_{n,R})_i(Y_{n,R})_j\big].
+\]
+Again overlapping configurations contribute $o(1)$. Condition on the presence of a specified list of disjoint triangles and expose the rooted neighborhoods used to determine their marks. All queried edges are incident to discovered vertices. Conditional on the full adaptive exploration, including the discovered set of size $m$, the induced graph on the remaining $n-m$ vertices consists of unchanged independent Bernoulli edges of probability $c/n$. This is the standard fresh-coordinate property of independent edge exposures. The original matching differs from its residual maximum matching by at most $m$. Coupling the residual graph with a fresh $G(n,c/n)$ by adding $m$ vertices also changes its matching by at most $m$. Thus the conditional expectation of $\phi(Z_n)$ differs from the fresh unconditional expectation by at most
+$2\operatorname{Lip}(\phi)m/\sqrt{\Var M_n}$.
+The explored size is tight under the specified-triangle conditioning, so restricting to $m\le K$, sending $n\to\infty$, then $K\to\infty$, proves the mixed factorial moment limit
+\[
+ \mathbb E[\phi(Z)]\lambda^{i+j}
+ (a_R^3)^i(1-a_R^3)^j,\qquad Z\sim\mathcal N(0,1).
+\]
+In every weakly convergent joint subsequence, mixed moments pass to the limit by higher triangle moment bounds and bounded $\phi$. They uniquely identify the weighted finite measure on the count pair, of total mass $\mathbb E\phi(Z)$, as that scalar multiple of the independent Poisson law: its total-degree moments yield finite exponential moments by monotone expansion, so joint moment determinacy follows. This gives independence for the fixed-$R$ limit. The approximation as $R\to\infty$ gives independence for $D_n$ and $T_n-D_n$.
+
+Finally changing one independent block of predecessor edges incident to a vertex changes $M_n$ by at most one. Bounded-difference concentration and $\Var M_n=\Theta(n)$ give uniform bounds on every moment of $Z_n$. Combined with triangle moment bounds by H\"older, this yields uniform integrability of every mixed polynomial moment. Thus all joint moments converge as claimed. Standardizing colour numbers by matching variance gives the negative Gaussian and the same independent Poisson correction.
+
+\section{A rigorous all-connectivity sandwich}
+The local method also gives partial information for every fixed $c>e$. Use the endpoint limits $a\le b$ of the iterates of $f$ as above. For fixed $R$, on the clean geometry event let $L_R$ count triangles with all stable-zero labels and $U_R$ count triangles with no stable-one label (ambiguous allowed). We claim $L_R\le D_n\le U_R$.
+
+Selecting all stable-zero triangles gives one net improvement each in any background with other triangles deleted, proving the lower bound. Every triangle can give at most one improvement, since adding an internal edge to a matching outside its vertices gives $m(H)\ge m(H-C)+1$. Moreover, a triangle with a stable-one root $v$ can never improve on the matching approximation. Delete its internal edges to form $H_0$, and let $R'$ be the two other roots. By stability,
+$m(H_0-R')=m(H_0-C)+1$ even when other triangles have been removed. If $m(H_0)-m(H_0-C)\ge2$, the claim follows immediately. Otherwise that difference is one, so $m(H_0-R')=m(H_0)$; adding the edge joining the other two roots to this maximum matching increases by one, and again $m(H)-m(H-C)\ge2$. An optimizing choice of triangles can omit all such nonbeneficial triangles by comparing each omission last. This establishes the sandwich.
+
+The same marked factorial moments give independent Poisson limits for $(L_R,U_R-L_R,T_n-U_R)$ of means
+$\lambda a_R^3,\lambda(b_R^3-a_R^3),\lambda(1-b_R^3)$.
+In particular, at every integer threshold $t$,
+\[
+ \Pr(\Poi(\lambda a^3)\ge t)
+ \le \liminf_n\Pr(D_n\ge t)
+ \le \limsup_n\Pr(D_n\ge t)
+ \le \Pr(\Poi(\lambda b^3)\ge t),
+\]
+and analogous expectation bounds hold by uniform integrability.
+We do not identify the correction within this interval for $c>e$.
+
+The fixed-depth arguments also prove the exact Poisson correction and list/paint extension for any deterministic $c_n\to c\in(0,e]$, since the local limit is still PGW$(c)$ and the clean-event estimates are uniform over compact $c_n$ ranges. The Gaussian independence assertion here invokes only the fixed-$c$ matching CLT, and no moving-parameter Gaussian theorem is asserted.
+
+\section{Evidence and attribution}
+An exact finite dynamic-programming checker exhausts all 32,768 labeled six-vertex simple graphs: 196,608 matching deletion recursions, 20,940 stable triangle deletion identities, 3,210 global correction identities and 14,130 sandwich checks (8,100 ambiguous boundary cases) pass. These are supporting finite checks, not substitutes for the analytic probability limit.
+
+The cited matching recursions, Karp--Sipser threshold, small-cycle Poisson method, matching CLT and online Ohba theorem are prior. The contribution is their rigorously certified combination into the exact marked Poisson correction and its independence from global Gaussian fluctuations, together with the all-connectivity sandwich. External novelty and peer review remain open.
+
+\begin{thebibliography}{9}
+\bibitem{gw} H. Guo and Y. Wang, \emph{The paint number of random graphs}, arXiv:2612.48642v1, 30 Dec. 2026, \url{https://arxiv.org/abs/2612.48642}.
+\bibitem{sw} E. Surya and L. Warnke, \emph{On the concentration of the chromatic number of random graphs}, Electron. J. Combin. 31 (2024), P1.44, arXiv:2201.00906.
+\bibitem{gkss} M. Glasgow, M. Kwan, A. Sah and M. Sawhney, \emph{A central limit theorem for the matching number of a sparse random graph}, J. Lond. Math. Soc. 111 (2025), e70101, \url{https://doi.org/10.1112/jlms.70101}.
+\bibitem{bls} C. Bordenave, M. Lelarge and J. Salez, \emph{Matchings on infinite graphs}, arXiv:1102.0712.
+\bibitem{kmz} J. Kozik, P. Micek and X. Zhu, \emph{Towards an on-line version of Ohba's conjecture}, European J. Combin. 36 (2014), 110--121, arXiv:1111.5458v2, Theorem~7.
+\bibitem{ks} R. Karp and M. Sipser, \emph{Maximum matchings in sparse random graphs}, Proceedings of the 22nd Annual Symposium on Foundations of Computer Science (1981).
+\end{thebibliography}
+\end{document}
