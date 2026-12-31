@@ -81,3 +81,18 @@ The ninth module `JacobiProjective.lean` uses r+1 greedy independent representat
 > Q−2−k²w > k²√Q, or Q−2−kw > 2k²√Q.
 
 The theorem `jacobi_projective_iff` discharges the large-kernel condition automatically from either inequality and gives divisibility plus the rank bound as necessary and sufficient. Combined with the preceding high-dimension branch, all analytic arguments for the non-Hamilton projective cases are now formalized. The remaining work is the finite arithmetic screening of dimensions below 28 and its exceptional certificate construction, and the separate Hamilton endpoint.
+
+## Exact arithmetic screening of all non-Hamilton sizes
+
+Modules `ArithmeticDefs`, `FastScreen`, `LargeQ`, `Conversion`, `ArithmeticGlue` and `ScreenedTheorem` close the complete arithmetic reduction for all dimensions and fields with circuit size k≤n. The finite screen is checked by ordinary Lean kernel `decide` over every integer n<28, q<54, k<28, not just prime powers. The exact twelve triples (n,q,k) requiring independent finite certificates are
+
+```
+(3,4,3), (4,2,3), (4,3,4), (4,5,4), (6,2,3), (8,2,5),
+(8,3,8), (9,2,7), (12,2,7), (12,2,9), (16,2,15), (16,3,16).
+```
+
+The theorem `nonHamilton_outside_exceptions_iff` is the actual geometric partition iff outside precisely this list, including the unbounded dimension and unbounded field-size regimes. It also proves that field size q≥2n always satisfies the Jacobi inequality (for 3≤k≤n). The exceptional witness construction remains separate; the twelve triples are not classified by this statement.
+
+## Hamilton endpoint via coordinate hyperplane avoidance
+
+`HamiltonLarge` proves the zero-fiber Gauss bound for arbitrary K-linear maps F→K and, by a genuine finite union count over the basis coordinates, constructs a full-rank rainbow circuit under the sufficient threshold Q−1>n q^(n−1)+n(n+1)√Q. The construction chooses an independent rainbow basis, selects a final coset representative with every basis coordinate nonzero, rescales the basis by those coordinates (which preserves the multiplicative labels), and translates the resulting circuit by the projective character kernel. The theorem `hamilton_large_q_iff` proves the full Hamilton divisibility iff for n≥4 and q≥2n. Together with the high-dimension branch, this covers both unbounded regimes. The remaining bounded Hamilton cases and the twelve non-Hamilton witness certificates are not asserted as formally verified.

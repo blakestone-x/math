@@ -1,0 +1,2 @@
+import ScreenedTheorem
+#print axioms ProjectiveArithmetic.nonHamilton_outside_exceptions_iff

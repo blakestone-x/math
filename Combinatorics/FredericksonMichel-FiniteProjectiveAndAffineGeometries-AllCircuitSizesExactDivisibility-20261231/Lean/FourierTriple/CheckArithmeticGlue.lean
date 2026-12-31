@@ -1,0 +1,3 @@
+import ArithmeticGlue
+#print axioms ProjectiveArithmetic.partition_of_analyticCover
+#print axioms ProjectiveArithmetic.partition_large_q
