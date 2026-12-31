@@ -1,0 +1,5 @@
+# Precise scope and attribution
+
+Parthasarathy, *Extremal quantum states in coupled systems*, Ann. Inst. H. Poincaré 41 (2005), 257–268, DOI10.1016/j.anihpb.2003.10.009: the classical two-qubit extreme-state classification and rank bound. Kanmani–Satyanarayana, Phys. Lett. A 385 (2021), 126978, DOI10.1016/j.physleta.2020.126978: the rank-two qubit-qutrit tracial state is a prior orbit. Khan–Mitra, arXiv:2603.03887 supplement: the d=3 maximal purity value is a direct antecedent. Dey–Jana–Nayak, Hexagon 2610.00489v2 Theorems 5.10/5.15 and Corollary4.3: minimum rank and extremal rank attainment are credited. The Pauli universal-NOT channel is classical. All exact references are included in the manuscript.
+
+The precise contribution is the sharp odd-dimensional parity-dependent global tracial-coupling purity bound and complete local-unitary equality classification for purity and negativity. The even case, d=2, d=3 value and known rank constructions are not claimed as new. This is restricted to maximally mixed marginals and does not solve unrestricted high-purity MEMS.
