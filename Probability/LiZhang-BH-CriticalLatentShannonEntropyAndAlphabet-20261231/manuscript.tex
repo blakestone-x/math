@@ -1,0 +1,102 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.65in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Joint Entropy and Alphabet Constraints\\on Critical Benjamini--Hochberg Inflation}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Benjamini--Hochberg with conditionally IID uniform-marginal true-null $p$-values, we determine the exact critical worst-case false discovery rate under simultaneous restrictions on the size and Shannon entropy of the shared latent state. If $\alpha=qM/m$, $\alpha\log m\to c$, the allowed alphabet size $K$ satisfies $K/\log m\to\gamma$, and the entropy budget $L$ satisfies $L/\log\log m\to h$, the limiting worst FDR is $\min\{c\gamma(1-e^{-1/\gamma}),h,1\}$ with continuous endpoint conventions. The result holds for arbitrary null counts and nominal levels in the critical regime.
+\end{abstract}
+
+Let $m$ be the number of hypotheses, $M$ the number of true nulls, and $0<q<1$ the nominal BH level. As in Li--Zhang \cite{LZ}, conditional on a discrete shared variable $Z$, all $p$-values are independent, true-null conditional laws are identical, each true-null marginal is exactly $\operatorname{Unif}[0,1]$, and nonnull conditional distributions may be arbitrary. Write $w_z=\PP(Z=z)$ and use natural logarithms. Define $B^{(K,L)}_{m,M}(q)$ as the supremum false discovery rate among this class of models subject to
+\[
+ \#\{z:w_z>0\}\le K,\qquad
+ H(Z)=-\sum_{z:w_z>0}w_z\log w_z\le L.
+\]
+The alphabet constraint may be infinite, in which case countably discrete latent variables are allowed. The entropy is Shannon entropy of the shared variable itself, not differential entropy or mutual information with the $p$-values.
+
+\begin{theorem}[Joint sharp complexity curve]\label{thm:main}
+Let $\alpha_m=q_m M_m/m$ satisfy $\alpha_m\log m\to c\in(0,\infty)$. Suppose the allowed alphabet and entropy budgets satisfy
+\[
+ K_m/\log m\to\gamma\in[0,\infty],\qquad
+ L_m/\log\log m\to h\in[0,\infty].
+\]
+Then
+\[
+ B^{(K_m,L_m)}_{m,M_m}(q_m)\longrightarrow
+ \min\{c g(\gamma),h,1\},\qquad
+ g(\gamma)=\begin{cases}
+ 0,&\gamma=0,\\
+ \gamma(1-e^{-1/\gamma}),&0<\gamma<\infty,\\
+ 1,&\gamma=\infty.
+ \end{cases}
+\]
+\end{theorem}
+
+This extends our companion exact alphabet curve \cite{Stone}. In particular, without an alphabet restriction, an entropy budget of $h\log\log m$ caps the critical asymptotic worst FDR exactly at $\min(c,h,1)$. Thus the entropy necessary for a positive limiting FDR is logarithmic in the logarithm of the number of tests. We do not claim a corresponding result about mutual information or off-critical regimes.
+
+\section*{Upper bound}
+The alphabet curve of \cite{Stone} bounds the limit superior by $\min\{c g(\gamma),1\}$; for an infinite alphabet and $\gamma=\infty$ this also follows directly from the classical harmonic bound. We recall the key estimate in its proof to impose the additional entropy restriction.
+
+Set $k_0=\lceil(\log m)^3\rceil$ and $\epsilon=(\log m)^{-1/4}$. For each state $z$ denote its common conditional null CDF by $F_z$, and choose a maximizing rank $k_z$ for
+\[
+ r_z=\max_{k_0\le k\le m} \frac{M F_z(qk/m)}{k},
+ \qquad v_z=w_z\min(1,r_z).
+\]
+The proof of the alphabet theorem gives
+\[
+ \mathrm{FDR}\le\sum_z v_z+o(1).
+ \tag{1}
+\]
+For clarity, the contribution from actual BH ranks $R<k_0$ is at most $\alpha H_{k_0-1}=o(1)$ by the truncated harmonic per-null inequality. Conditional on state $z$, each null count at threshold $qk/m$ is binomial of mean $M F_z(qk/m)$. If $r_z<1$, then for all $k\ge k_0$ the mean is below $k$, and Bernstein's inequality bounds the probability of exceeding the mean by $\epsilon k$ by $\exp[-\epsilon^2 k/(2(1+\epsilon/3))]$. Summing over these ranks gives a uniformly vanishing error. Otherwise the FDR is bounded by one. Thus at the actual large rank the conditional FDP is at most $\min(1,r_z)+\epsilon$ except for negligible probability. This proves (1), including for countably many states, because all errors are uniform.
+
+At its maximizing rank the exact uniform marginal gives
+\[
+ v_z\le w_z r_z=\frac{w_z M F_z(qk_z/m)}{k_z}
+ \le \frac{M(qk_z/m)}{k_z}=\alpha.
+\]
+We also have $v_z\le w_z$. Fix $\beta\in(0,1)$. There are at most $\alpha^{-\beta}$ states with $w_z\ge\alpha^\beta$, contributing at most $\alpha^{1-\beta}$ to $\sum_zv_z$. For all other states,
+\[
+ w_z\log(1/w_z)\ge\beta\log(1/\alpha)\,v_z.
+\]
+Consequently
+\[
+ \mathrm{FDR}\le \alpha^{1-\beta}+
+ \frac{H(Z)}{\beta\log(1/\alpha)}+o(1).
+\]
+Since $\alpha\log m\to c\in(0,\infty)$, the ratio $\log(1/\alpha)/\log\log m$ tends to one. If $h<\infty$, this bounds the limit superior by $h/\beta$ for every $\beta<1$, hence by $h$. For $h=\infty$ it imposes no further restriction. This proves the claimed joint upper bound, including $h=0$ and $\gamma=0$.
+
+\section*{Lower bound}
+Let $D=\min\{c g(\gamma),h,1\}$. If $D=0$, the lower bound is trivial. Otherwise fix any $0<\lambda<D$. Set every nonnull $p$-value to one. Above-threshold nonnulls cannot be rejected because $q<1$, so the procedure is precisely Simes on the $M$ true nulls at effective level $\alpha$. Critical scaling implies $M\ge(c/2)m/\log m$ eventually, and therefore $\log M/\log m\to1$.
+
+Use the geometric interval construction of \cite{Stone} on those $M$ nulls. For finite $\gamma>0$, take $J=K-1$ intervals with thresholds from $\lceil\log^3 M\rceil$ to $M$ in geometric progression (integer-rounded). If $\gamma=\infty$, choose a finite $\gamma'>0$ large enough $c g(\gamma')>\lambda$ and use $J=\lfloor\gamma'\log M\rfloor-1\le K-1$. In either case the thresholds $k_i$, $1\le i\le J$, are distinct for large $M$. The $i$th selected state places null mixture mass
+\[
+ s_i=\min(1,(1+\epsilon')k_i/M),
+ \qquad \epsilon'=(\log M)^{-1/4},
+\]
+uniformly on the interval $(\alpha k_{i-1}/M,\alpha k_i/M]$. Its raw state weight is
+\[
+ a_i=\frac{\alpha(k_i-k_{i-1})}{Ms_i}
+ \ge\frac{\alpha}{1+\epsilon'}(1-k_{i-1}/k_i).
+\]
+The sum $W=\sum_i a_i$ satisfies $\liminf W\ge c g(\gamma)$ in the finite case and $c g(\gamma')$ in the chosen infinite case, by geometric spacing and the vanishing floor error. Thus $W>\lambda$ for large $m$. Use actual selected state weights $\lambda a_i/W$ and one default state of weight $1-\lambda$. Subtract the selected uniform-component measures from the uniform marginal and normalize the positive residual to a common filler law, used for the remaining mixture mass in each selected state and for the entire default state. This is possible because intervals are disjoint and scaling is $\lambda/W<1$; the resulting marginals are exactly uniform. There are at most $J+1\le K$ states.
+
+For each selected state the binomial count of nulls drawn from its uniform component reaches $k_i$ with probability $1-o(1)$ uniformly: if $s_i=1$ it occurs certainly, otherwise use the lower-tail Chernoff inequality with mean $(1+\epsilon')k_i$ and $k_i\ge\log^3 M$. This gives a Simes rejection. Thus the FDR is at least $\lambda(1-o(1))$.
+
+The total selected weight is exactly $\lambda$, so the entropy is at most
+\[
+ -\lambda\log\lambda-(1-\lambda)\log(1-\lambda)+\lambda\log J.
+\]
+This follows by conditioning on whether the default or a selected state occurs and using that the entropy of $J$ states is at most $\log J$. Since $\log J/\log\log m\to1$, the upper entropy divided by $\log\log m$ tends to at most $\lambda<h$ (or is finite when $h=\infty$). Hence the actual finite entropy budget $L_m$ is met for all sufficiently large $m$. The constructed model is admissible and proves the lower limit at least $\lambda$. Letting $\lambda\uparrow D$ completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{LZ} Z. Li and Z. Zhang, Sharp false discovery rate bounds for the Benjamini--Hochberg procedure under conditional independence, arXiv:2612.48850v1 (30 December 2026), Assumption 1 and Theorem 4. \url{https://arxiv.org/abs/2612.48850v1}.
+\bibitem{Stone} B. Stone, Exact latent-state complexity of Benjamini--Hochberg at the critical harmonic scale (31 December 2026), companion manuscript. \url{https://github.com/blakestone-x/math/tree/4d2a73dcae23b6dfe69ab9d3f8be9d38b3aebdd9/Probability/LiZhang-BH-CriticalLatentStateComplexity-AllNullCounts-20261231}.
+\end{thebibliography}
+\end{document}
