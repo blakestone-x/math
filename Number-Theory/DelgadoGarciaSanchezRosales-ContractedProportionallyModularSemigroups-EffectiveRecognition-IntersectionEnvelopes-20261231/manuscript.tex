@@ -1,0 +1,122 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Effective recognition and intersection envelopes for contracted proportionally modular numerical semigroups}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the algorithmic recognition question posed by Delgado, Garc\'ia-S\'anchez and Rosales in their 2013 numerical semigroups problem list. A finite rational polyhedral decomposition decides whether a given numerical semigroup is the positive solution set of a contracted proportionally modular inequality, with zero adjoined. For a nonordinary semigroup of multiplicity $m$ and Frobenius number $F$, whenever a representation exists it has modulus at most $16(F+m)^4$. The same procedure yields the smallest intersection of contracted proportionally modular semigroups containing a given numerical semigroup and decides finite-intersection representability.
+\end{abstract}
+
+\section{Recognition problem}
+In their problem list \cite{DGR}, Delgado, Garc\'ia-S\'anchez and Rosales ask for an algorithm deciding whether a numerical semigroup has the form
+\begin{equation}\label{representation}
+S=\{0\}\cup\{x\in\mathbb Z_{>0}:(ax\bmod b)\le cx-d\},
+\end{equation}
+for nonnegative integers $a,b,c,d$ with $bc\ne0$. Here $ax\bmod b$ denotes the least nonnegative residue. This is the general contracted proportionally modular class, as distinct from the uncontracted proportionally modular class and the contracted modular case $c=1$ studied in \cite{RU}.
+
+\begin{theorem}\label{thm}
+Given a numerical semigroup $S$ by a finite list of positive generators of greatest common divisor one, one can decide whether \eqref{representation} holds, and construct an integer representation whenever it exists. More precisely, the normalized rational representation space is given by a finite union of rational polyhedra with strict boundary inequalities allowed.
+
+If $S$ is nonordinary, let $m=\min(S\setminus\{0\})$, let $F$ denote its Frobenius number, and put $H=F+m$. If a representation exists, there is one satisfying
+\[
+1\le b\le16H^4,\qquad 0\le a<b,\qquad
+1\le c\le b,\qquad 0\le d\le mb.
+\]
+The algorithm has complexity polynomial in $H$ and the explicit input length (not necessarily polynomial in binary input length alone).
+\end{theorem}
+
+\section{Proof of Theorem \ref{thm}}
+\paragraph{Finite recognition tests.}
+The ordinary semigroup $\{0\}\cup\{m,m+1,\ldots\}$ immediately has the representation $a=0,b=1,c=1,d=m$. This includes $\mathbb N_0$, for which $m=1$ and by convention $F=-1$.
+
+For nonordinary $S$ we have $F>m$: otherwise every integer at least $m$ belongs to $S$. Any element $x>H$ satisfies $x-m>F$, hence is a sum of $m$ and a positive integer belonging to $S$. Thus
+\[
+G=S\cap[1,H],\qquad E=[1,F]\setminus S
+\]
+are respectively a finite generating set and the complete set of gaps (intervals here denote their integer points). They can be computed by Boolean dynamic programming for membership, stopping at the first $m$ consecutive members, beyond which all integers belong to $S$ by adding $m$. In particular only $O(H+1)$ entries are needed.
+
+Every allowed parameter choice in \eqref{representation} gives a numerical semigroup. Indeed the least-residue function $r_b$ satisfies
+\[
+r_b(a(x+y))\le r_b(ax)+r_b(ay)\le c(x+y)-2d\le c(x+y)-d
+\]
+when $x,y$ are positive solutions; moreover $r_b\le b-1$ and $c>0$ imply cofiniteness. Therefore equality to $S$ holds if and only if every $x\in G$ is included and every $h\in E$ is excluded. Equivalently one can exclude only the fundamental gaps: every gap divides its largest positive multiple still a gap, whose larger integer multiples belong to $S$.
+
+\paragraph{Normalization and cells.}
+Replace $a$ by its least residue modulo $b$. Set
+\[
+\alpha=a/b,\qquad \delta=(a-c)/b,\qquad \gamma=d/b.
+\]
+The sign and normalization constraints are exactly
+\[
+0\le\alpha<1,\quad \delta<\alpha,\quad \gamma\ge0.
+\]
+Conversely every rational triple satisfying these conditions yields integral parameters by a common positive denominator $b$, via $a=b\alpha$, $c=b(\alpha-\delta)$ and $d=b\gamma$. For positive integers $x$,
+\begin{equation}\label{floor}
+(ax\bmod b)\le cx-d\quad\Longleftrightarrow\quad
+\delta x+\gamma\le\lfloor\alpha x\rfloor.
+\end{equation}
+
+List the distinct fractions $k/x$ with $1\le x\le H$ and $0\le k\le x$, in increasing order. This list includes $0,1$, has $O(H^2)$ entries, and all reduced denominators are at most $H$. On every half-open cell $[l,r)$ between successive entries the value $k_x=\lfloor l x\rfloor$ equals $\lfloor\alpha x\rfloor$ for every $1\le x\le H$ and $\alpha\in[l,r)$. This includes the left endpoint: the floor function takes its right-hand value there.
+
+By \eqref{floor} the full recognition region on the cell is therefore the rational linear system
+\begin{align}
+l\le\alpha<r,\quad \delta<\alpha,\quad \gamma&\ge0,\nonumber\\
+\delta x+\gamma&\le k_x\qquad (x\in G),\label{cell}\\
+\delta h+\gamma&> k_h\qquad (h\in E).\nonumber
+\end{align}
+Its union over all cells, restricted to rational points, is precisely the normalized representation space. The same cell description applies to ordinary semigroups by taking $H=\max(m,F+m)$ and the corresponding $G,E$, without any extra restriction on $\delta$.
+
+\paragraph{A bounded positive-slack linear program.}
+For nonordinary $S$, combining the exclusion at $F$ and inclusion at $m$ yields
+\[
+\delta(F-m)>\lfloor\alpha F\rfloor-\lfloor\alpha m\rfloor\ge0.
+\]
+In particular $\delta>0$, and thus $0<\delta<\alpha<1$. The inclusion at $m$ also implies $0\le\gamma\le m$. Introduce a fourth variable $\varepsilon$ and maximize it over the compact polytope
+\begin{align*}
+0\le\varepsilon\le1,\quad l\le\alpha,\quad \alpha+\varepsilon&\le r,\\
+0\le\delta,\quad \delta+\varepsilon\le\alpha,\quad 0\le\gamma&\le m,\\
+\delta x+\gamma&\le k_x\qquad(x\in G),\\
+\delta h+\gamma&\ge k_h+\varepsilon\qquad(h\in E).
+\end{align*}
+An original feasible real triple yields $\varepsilon>0$ by taking the minimum of all its finitely many strict slacks and one. In reverse, any positive-slack point yields all conditions in \eqref{cell}. The extra weak constraints are necessary for any original feasible point, as just shown.
+
+If the optimum is positive it is attained at a vertex, including the case where the compact polytope has lower affine dimension. Four linearly independent active normal rows exist at any vertex: otherwise a sufficiently small displacement in both directions along a common nonzero null vector preserves every inequality, contrary to extremality. Clearing each breakpoint's denominator, these rows have integer entries and right sides and Euclidean lengths at most $2H$. Their determinant is a nonzero integer with absolute value $b\le(2H)^4$ by Hadamard's inequality. Cramer's rule therefore supplies a common denominator $b$ for all four coordinates. Taking $a=b\alpha$, $c=b(\alpha-\delta)$ and $d=b\gamma$ gives the required integer inequalities and the explicit parameter bound. It follows in particular that feasibility over the reals implies rational feasibility.
+
+There are $O(H^2)$ cells and $O(H)$ inequalities in each. Enumerating quadruples of active constraints, solving the four-dimensional systems exactly, and checking feasibility and positivity of $\varepsilon$ gives a constructive polynomial algorithm in $H$ and explicit input length; the integer coefficients have $O(\log H)$ bits. No polynomial complexity in the binary generator encoding alone is asserted. This proves Theorem~\ref{thm}.
+
+\section{Finite intersection envelopes}
+\begin{corollary}
+One can compute the intersection of all contracted proportionally modular numerical semigroups containing a given numerical semigroup $S$, and decide whether $S$ is itself a finite intersection of semigroups in this class. One can construct an explicit finite family with that smallest intersection. For a nonordinary $S$, each witness may be chosen with modulus at most $16(F+m)^4$, and the family need have at most $\max(1,|E|)$ members.
+\end{corollary}
+\begin{proof}
+The ordinary case is immediate. For nonordinary $S$, call a gap $h$ separable if some semigroup in the contracted class contains $S$ and omits $h$. In the preceding cell systems keep every inclusion in $G$, but retain only the strict exclusion for $h$. These conditions are exactly those for separation, by closure under addition.
+
+For $h<m$, the ordinary semigroup of multiplicity $m$ is already a separating witness (with modulus one). For $h>m$, the same comparison with the constraint at $m$ gives
+\[
+\delta(h-m)>\lfloor\alpha h\rfloor-\lfloor\alpha m\rfloor\ge0.
+\]
+Consequently the same bounded positive-slack procedure applies verbatim and decides separability with the same explicit bound on the parameters. No gap is equal to $m$.
+
+Select one successful witness for each separable gap. Their intersection contains $S$ and every inseparable gap; it excludes every separable gap. It therefore equals the intersection of all containing semigroups in the class. If no gap is separable, choose the single semigroup $\mathbb N_0$, which is in the class. The resulting intersection is $S$ if and only if every gap is separable.
+\end{proof}
+This is a recognition and envelope algorithm for the contracted class; it does not settle the distinct intersection problems for the uncontracted proportionally modular class.
+
+\begin{thebibliography}{9}
+\bibitem{DGR}
+M. Delgado, P. A. Garc\'ia-S\'anchez and J. C. Rosales,
+Numerical semigroups problem list,
+\emph{CIM Bulletin} 33 (2013), 14--26, Section 2.
+\href{https://arxiv.org/abs/1304.6552}{arXiv:1304.6552};
+\href{https://www.cim.pt/magazines/bulletin/7/article/65/pdf}{original bulletin PDF}.
+\bibitem{RU}
+J. C. Rosales and J. M. Urbano-Blanco,
+Contracted modular Diophantine inequalities and numerical semigroups,
+\emph{Mathematical Inequalities \& Applications} 10 (2007), 491--498.
+\end{thebibliography}
+\end{document}
