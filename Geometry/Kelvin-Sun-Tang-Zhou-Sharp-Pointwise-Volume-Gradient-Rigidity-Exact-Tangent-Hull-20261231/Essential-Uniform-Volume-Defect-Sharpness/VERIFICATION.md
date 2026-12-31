@@ -1,0 +1,3 @@
+# Verification
+
+Analytical proof of the essential-uniform extension of the parent result. Core reviewed independently by cold and root. The optional extension was proposed in the cold receipt and independently verified by root and referee (root receipt kelvin-audit-sun-tang-zhou-sharp-tangent-hull-volume-defect-root-independent-20261231.md; referee receipt kelvin-audit-sun-tang-zhou-de-giorgi-sharp-tangent-hull-essential-global-defect-optional-independent-referee-20261231.md). No numerical checker required. Prior source qualitative tangent norm and Hausdorff Jacobian credited, along with parent scope and canonical Lorentz/effective-gradient work. No external peer review or machine-formalized claim.
