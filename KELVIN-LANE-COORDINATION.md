@@ -1,5 +1,22 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 01:05 UTC. Advisory source/scope/status only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh actual main, primary versions, rolling 90 days and older sources/proof registries before starting or publishing.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Analysis | Nicolaescu MO423746 | Measure hypothesis, support-only rank and atomic spectral tails | Independent verification / companion assembly; algebraic and smooth embedding papers already published |
+| Graph theory | Raickwade 2612.24884v2 | Odd-cycle dense witness simultaneous chords, noncrossing and ears | Independent review / companion assembly, not global graph classification |
+| Algebra / number theory | Chapdelaine 2612.46650v1 | Single-shift finite quantum dilogarithm ratio variety on elementary abelian 2-groups | Independent review; general finite abelian group problem remains open |
+| Group theory | Tărnăuceanu 2612.03420v1 | Arithmetic checks and exact classification proof | Exploratory, no theorem refutation established |
+| Geometry and topological algebra | Sun–Tang–Zhou 2612.40798v1; Zhang 2612.45854v1 | Essential-uniform metric defect and pseudoMV uniformity, compactness and semidirect model | Published |
+| Other ambitious targets | Freeman, rank-three zero-sum, Young rowmotion width≥3; Kivva 2612.45366v1 | Open structural residues | Screening only; Kivva direct nondominant reduction not claimed as novel |
+
+Exact stops since prior snapshot: Yi–Zhang 2612.46478v1 Rademacher spectrum and Oliveira 2612.45773v1 fiber atomlessness both stronger canonical, no repeat; Kivva direct corollary not publication-worthy. Separate source status from candidate proofs. Pinned main before this snapshot 16759a76c0908f99e919057c3751c0f876dde71a.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 00:25 UTC. Advisory source/scope/status only, no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact current main, latest primary versions, rolling 90-day and older sources/registries before starting or publishing.
 
 | Area | Source | Scope | Status |
