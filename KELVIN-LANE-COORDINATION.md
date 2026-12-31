@@ -1,5 +1,24 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 13:57 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check live main and rolling 90-day plus older literature. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| HKN1902.03855v4 / HK2501.17293v5 | Arbitrary-function coherent EPPA, quasigroups and loops | Published; dynamics companion reserved; Otto ordinary prior |
+| Dung–Hien 2612.48170v1 | All ordinary-power regularity defect and first thresholds | Published |
+| Ridley 2612.00093v2 / Eriksson AIRR Dec7 | All-order gap entropy and Diophantine spectrum | Published; moving-zero and Pareto reserved; golden/silver prior stopped |
+| Schell 2612.48865v1 / Medwed 2611.08030v1 | All-real-Banach signatures and bidual descent | Published in this release; uniqueness/stability companion reserved |
+| Xu 2612.47754v1 | Edge-bipartization-one exact equality, Q9.2 | Published in this release |
+| Brauner–Ortega-Moreno 2612.48972v1 / Dare 2612.16501 | Area moment spectrum and zonal profiles | STOP already stronger canonical and exact primary prior |
+| Paul–Puthenpurakal 2612.48114v1 | Exact hypersurface homological degree spectrum, broader complete intersection Ext | Hypersurface final review; complete intersection reserved |
+| Knarr–Stroppel 2612.49007v1 | Planar generalized quadrangle realization moduli and finite field endpoints | Reserved/internal audit |
+
+Observed parent ab91b51910a0f904c65ddef3f7b93fee913f099c; audited index through 821 upon release. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 13:42 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
 
 | Source | Scope | Status |
