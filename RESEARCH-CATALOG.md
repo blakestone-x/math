@@ -1,5 +1,16 @@
 # Research catalog — Blake Stone
 
+## Selected Kelvin results — 31 December, 04:17 UTC
+
+- **[Uniform Fröberg thresholds](Algebra/Kelvin-Boij-Lundqvist-Froberg-Global-Sign-Hermite-Thresholds-20261231/Uniform-Arbitrary-Growing-Generator-Degree/README.md)** — global exact signs for all generator degrees simultaneously at fixed excess count, and a uniform eventual Iarrobino–Fröberg failure theorem; literal earlier actual-degree notation repaired.
+- **[All-integral-rank affine groups](Algebra/Kelvin-Gong-Regular-Free-Affine-Actions-All-Integral-Ranks-20261231/README.md)** — regular countably free actions in every rank ≥2, trivial socle; Gong's plane result credited, odd-rank cyclic stabilizer lift.
+- **[Positive-measure Banach stabilization](Functional-Analysis/Kelvin-Aliaga-Positive-Measure-Lipschitz-Free-Bochner-Stabilization-20261231/README.md)** — every finite Bochner Lᵖ exponent on nontrivial Carnot groups, near-isometric complemented local copies; original unamplified question open.
+- **[Vector balancing equality](Geometry/Kelvin-Zhao-Li-First-Dependent-Vector-Balancing-Equality-20261231/README.md)** — dependent-unit-vector sharp equality and hollow-matrix equivalence; [all-target zonotope rounding](Geometry/Kelvin-Zhao-Li-First-Dependent-Vector-Balancing-Equality-20261231/All-Target-Euclidean-Zonotope-Rounding-Extremizers/README.md) complete equality structure. Prior sharp bounds and earlier quantitative rigidity credited.
+- **[Unknown-reference network limit inverse](Probability/Kelvin-Dey-Maitra-Manthripragada-Terlov-Uniform-Duplication-Divergence-Empirical-Phase-Diagram-20261231/All-Triangular-Copying-Subsequential-Graphon-Limits/Unknown-Reference-Inverse/README.md)** — recover unknown binary reference weak class and latent mark/residual law from nonzero limiting graphon; no schedule recovery.
+- **[Young diagram active-corner orbit invariant](Combinatorics/Kelvin-Rowmotion-Width-Three-Lists-20261229/Particle-Cap-Orbit-Monoid/Active-Corner-Coupled-Transpose-Filter/README.md)** — necessary coupled transpose counts, all genuine bounded width-three collisions through 180 separated by prior units plus exact cap filter; not all-N or E-only.
+
+Internally independently audited; external review and absolute priority remain provisional.
+
 ## Selected Kelvin results — 31 December, 03:53 UTC
 
 - **[Seshadri dimension monotonicity](Algebraic-Geometry/Kelvin-Roe-Ross-Remark14-Higher-Seshadri-Dimension-Monotonicity-20261231/README.md)** — affirmative all-dimensional comparison asked by Roé–Ross (2008), arbitrary fixed configurations, singular points, radius weights and nef real classes. Classical boundary comparisons credited; not a maximality result.
@@ -260,7 +271,7 @@ Six scoped research groupings, internally independently audited; related extensi
 
 - [Gaussian spin-chain DOS: exact quenched Edgeworth law](Mathematical-Physics/Keating-Linden-Wells-Gaussian-JordanWigner-Exact-Quenched-Edgeworth-DOS-20261226/README.md): Uniform almost-sure n(F_n−Φ)→(11/60)(x³−3x)φ(x); sample-specific remainder O(n^(-5/4)). Exact original Gaussian ensemble, no deterministic generic claim.
 - [Volume product of combinatorial simplex free sums](Geometry/Alexander-Fradelizi-Zvavitch-Volume-Product-Combinatorial-FreeSum-Simplex-Chambers-20261226/README.md): All arbitrary realizations of each chamber, exact maximum/equality and strict local improving motion. Not the global conjecture across arbitrary combinatorial types; prior k=2 credited.
-- [Absolute-record statistics of symmetric walks](Probability/Majumdar-Krug-Absolute-Records-Finite-Variance-Functional-Count-Ranked-Ages-20261226/README.md): Full finite-variance functional count and age-partition law, exact mean, variance and individual record-rate constant; infinite-variance regime remains open.
+- [Absolute-record statistics of symmetric walks](Probability/Majumdar-Krug-Absolute-Records-Finite-Variance-Functional-Count-Ranked-Ages-20261226/README.md): Full finite-variance functional count and age-partition law, exact mean, variance and individual record-rate constant; the subsequent item on all symmetric stable domains covers the infinite-variance symmetric case.
 - [Run-and-tumble calendar-time extremum gap](Probability/Mori-LeDoussal-Majumdar-Schehr-RunTumble-Exact-Calendar-Extremum-Gap-20261226/README.md): Exact all-dimensional law, speed dependence, atom and Poisson series; separate follow-on to concurrent signed-deletion mechanism.
 - [Brownian motion with constant drift: exact extrema-time gap](Probability/Mori-Majumdar-Schehr-ConstantDrift-Brownian-Exact-Extremum-Gap-20261226/README.md): Signed density, Laplace transform, strong-drift joint endpoint limits; historical drift-zero and RSRG/heat-kernel methods credited.
 - [Isotropic random-walk hull area: full finite fourth moment](Geometry/Grebenkov-Lanoiselee-Majumdar-Isotropic-Random-Walk-Hull-Finite-Fourth-Moment-Constant-20261226/README.md): Exact constant-order correction in the non-Schwartz dependent-coordinate isotropic setting, as requested following Eq. (24).
