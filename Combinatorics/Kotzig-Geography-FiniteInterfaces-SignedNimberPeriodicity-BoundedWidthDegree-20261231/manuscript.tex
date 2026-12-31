@@ -1,0 +1,364 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\mex}{mex}
+\title{Finite interfaces for geography nimbers\\and periodicity of signed Kotzig Nim}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a finite, effective boundary signature for the full normal-play
+Sprague--Grundy value of directed vertex geography on bounded-outdegree
+graphs. The signature records residual interfaces reached after an
+excursion, including the possible subsequent returns. This proves eventual
+periodicity of the entire starting nimber sequence for Kotzig Nim with any
+fixed finite signed move set, and yields exact fixed-parameter tractability
+of geography nimbers jointly in treewidth and maximum outdegree. The latter
+includes undirected geography with bounded degree, a restricted affirmative
+answer to the treewidth question of Burke--Ferland--Teng (2021). A truncation
+variant removes degree dependence for any prescribed nimber threshold,
+yielding exact fixed-parameter computation in treewidth and the actual
+nimber.
+\end{abstract}
+\section{Results and context}
+In directed vertex geography a token starts at a marked vertex $s$ of a
+finite directed graph. A move follows an arc to an unmarked vertex and
+marks the arrival vertex. Normal play means the first player unable to
+move loses. A position has nimber equal to the minimum excluded
+nonnegative integer (mex) of the nimbers of all its legal options.
+In particular, if maximum outdegree is $D$, every position's nimber lies
+in $A=\{0,\ldots,D\}$. Loops are illegal moves; duplicate arcs are irrelevant.
+
+\begin{theorem}\label{period}
+For every fixed finite set $S\subset\mathbb Z$, let $g_S(n)$ be the
+starting nimber of the circular geography game on $\mathbb Z/n\mathbb Z$
+with moves $x\mapsto x+s$ for $s\in S$ and marked initial vertex $0$.
+There are effectively computable $n_0,p$ with $p>0$ such that
+$g_S(n+p)=g_S(n)$ for every $n\ge n_0$. Explicit bounds in terms of
+$\max_{s\in S}|s|$ and $|S|$ are given below.
+\end{theorem}
+\begin{theorem}\label{algorithm}
+Given a finite directed graph of maximum outdegree $D$ and a nice
+width-$w$ tree decomposition of its underlying undirected graph,
+the exact starting nimber of directed vertex geography can be computed
+in time $f(w,D)N$, where $N$ is the normalized decomposition length
+and $f$ is a computable function. The bound uses the ordinary word-RAM
+model with vertex indices; bit complexity allows the usual polynomial
+encoding overhead. In particular, computing the full nimber is
+fixed-parameter tractable jointly in treewidth and maximum outdegree.
+\end{theorem}
+The outcome periodicity question for Kotzig Nim appears as Problem A6
+in the Games of No Chance open-problem list. Arun's 2023 author manuscript
+\cite[Theorem 1 and Section 3]{Arun23} gives an outcome-periodicity
+argument by bounded-width reduction, initially for positive move sets;
+its use of the maximum absolute step suggests wider scope. Liang
+\cite[Theorem 4.3]{Liang} subsequently constructs outcome or SG-value
+DFAs for positive fixed moves, under a broader finite-automaton game model.
+His definition and finite-lap argument use the positivity of clockwise
+steps. Thus positive-move SG periodicity is prior and we make no first
+winner-periodicity claim. Our distinction is the signed SG theorem using
+an interface independent of move direction. Bodlaender's classical
+linear-time bounded-treewidth decision algorithm for winning strategy
+\cite{Bod} is the main complexity antecedent. Theorem~\ref{algorithm}
+addresses exact nimbers under the additional degree bound.
+
+\section{Finite residual interfaces}
+Fix a finite label set $B$ of $b\ge1$ \emph{ports}, and $D\ge1$. A piece
+$H$ is a finite graph of outdegree at most $D$ with one distinguished
+vertex for each label in $B$; other vertices are private. A residual
+piece has a set $V$ of unused private vertices (all other private vertices
+are discarded) and a nonempty set $U\subseteq B$ of marked ports. A query
+starts at any $e\in U$, with the other marked ports inaccessible.
+The same tuple can describe formal residual states not reached by actual play.
+
+We define finite formal signature universes $\mathcal T_U$ by induction
+on $r=b-|U|$. The realized signature is denoted $\tau(H,V,U)$.
+A signature contains:
+\begin{itemize}
+\item For each $c\in B\setminus U$, the \emph{plain restriction}
+$\tau(H,V,U\cup\{c\})$, with private set $V$ unchanged.
+\item For every $e\in U$, a function $F_e:A^{I_U}\to 2^A$, where
+\[
+ I_U=\bigsqcup_{c\in B\setminus U}\{c\}\times\mathcal T_{U\cup\{c\}}.
+\]
+\end{itemize}
+Here powers denote functions to the indicated finite set. For $r=0$
+there are no plain restrictions, $I_U$ is empty, and every such function
+has a singleton domain. The universe consists of all tuples of the
+specified form, realized or not. Finiteness follows inductively. For
+explicit cardinal bounds, put
+\begin{align*}
+ L_0&=2^{b(D+1)},\\
+ L_r&=L_{r-1}^{\,r}\,2^{b(D+1)(D+1)^{rL_{r-1}}}\quad(r\ge1).
+\end{align*}
+The number of plain restriction tuples is at most $L_{r-1}^r$;
+$|I_U|\le rL_{r-1}$, and there are at most $b$ functions each with
+at most $(D+1)^{rL_{r-1}}$ arguments and $2^{D+1}$ possible outputs.
+Thus $|\mathcal T_U|\le L_r$.
+
+To compute the realized function $F_e(x)$ for assignment
+$x:I_U\to A$, explore the finite game tree starting at $e$ and using
+only piece $H$. A move to an unused private vertex marks it, as usual.
+A move to an unused port $c$ marks it and stops that branch immediately.
+At this stopping leaf assign the value $x_{c,T}$, where
+\[
+ T=\tau(H,V',U\cup\{c\})
+\]
+and $V'$ is the set of unused private vertices remaining when the leaf is
+reached. In particular, for a direct step from $e$ to $c$ one has $V'=V$.
+We never enter an already marked vertex. A terminal private node without
+a move receives value zero. Every internal node other than the root
+receives the mex of its children's values. The root returns the \emph{set}
+of its children's values, rather than their mex. This set is $F_e(x)$.
+
+The tree is finite, since vertices are never revisited. Every exit
+signature involves a smaller number of unused ports and hence is
+already defined; no recursive signature computation at the same $r$
+is needed. Every non-root internal node has at most $D$ options,
+so even artificially assigned stopping values yield mex in $A$.
+This defines the realized tuple and an exact finite algorithm for it.
+Coordinates corresponding to impossible exits do not affect the function;
+retaining them gives a canonical common domain for all pieces.
+
+\section{Exact gluing}
+\begin{lemma}\label{compose}
+Suppose pieces $H,K$ intersect exactly in their equally labeled ports
+and their union has maximum outdegree at most $D$. At current port
+$e\in U$, with unused private sets $V_H,V_K$ and marked ports $U$, the
+nimber of the union depends only on $U,e$ and the two signatures
+$\tau(H,V_H,U)$, $\tau(K,V_K,U)$.
+\end{lemma}
+\begin{proof}
+Induct on $r=b-|U|$. If $r=0$, any legal first move belongs to a private
+region and the token cannot subsequently visit another port. Since the
+private regions have no cross arcs, the full first-option set is the
+union of the two constant functions $F_e$. Its mex is the true nimber.
+
+For $r>0$, write $t_H,t_K$ for the signatures. Consider play initiating
+an excursion in $H$ from $e$ until it reaches another port $c$ or stops.
+At such an exit, no private vertex of $K$ has been visited in the excursion.
+The complete new signature of $H$ is the exit coordinate $T$, while the
+complete new signature of $K$ is its recorded plain restriction
+$t_K[c]$. By induction, the true nimber from $c$ depends only on
+$(U\cup\{c\},c,T,t_K[c])$. Assign this value to $x^H_{c,T}$;
+for excursions in $K$ use the symmetric assignment $x^K_{c,T}$ computed
+from $t_H[c]$ and $T$.
+
+For clarity the composition recursion may be defined on the entire
+formal universes, including impossible pairs, by using capped mex
+$\min\{D,\mex(\cdot)\}$ in the final combination. Thus all assignments
+always lie in $A$. The physically reachable exit pairs are realized
+residual states with degree bound intact, so the inductive claim applies
+to them; artificial exit coordinates have no effect.
+
+With these assignments, backward evaluation of each stopped excursion
+tree agrees with the original game's true option values until the first
+new port is reached. The exact full first-option set is
+\[
+ F_e^H(x^H)\ \cup\ F_e^K(x^K).
+\]
+An arc between ports might appear in both pieces; since the resulting
+position is the same, duplication in the set changes nothing. The union
+has at most $D$ legal first moves, so its mex already lies in $A$ and
+capping makes no change. This proves the induction.
+\end{proof}
+In particular, replacing one piece by a piece with identical signature
+preserves the nimber in \emph{every} compatible bounded-degree context.
+The exit coordinate contains the full residual signature after the
+excursion, not just the exit port or the path length. This is what preserves
+all later returns, choices, and previously used vertices.
+
+\section{Proof of Theorem~\ref{period}}
+Discard $0\in S$ if present; if $S$ is empty then all nimbers are zero.
+Otherwise put $D=|S|$ and $M=\max_{s\in S}|s|$. For $n\ge2M+1$ form an
+ordinary (noncyclic) interval graph $P_n$ on $0,\ldots,n-1$ with arc
+$i\to j$ precisely when $j-i\in S$. Label $b=2M$ ports by
+\[
+ L_i=i\ (0\le i<M),\qquad R_j=n-M+j\ (0\le j<M).
+\]
+They are distinct, the sole marked port is $L_0$, and all private
+vertices are unused. All $P_n$ have degree bound $D$.
+Their signatures lie in a single finite universe of size at most
+$L_{2M-1}$, computed with $b=2M$ above. Consequently there exist
+\[
+ 2M+1\le n_1<n_2\le 2M+1+L_{2M-1}
+\]
+with identical signature.
+
+For every integer $t\ge0$, construct a common piece $C_t$ with these
+ports, and $t$ private vertices $X_i=n+i$ ($0\le i<t$). Add all ordinary
+step arcs having a new private endpoint, plus all wraparound arcs of
+the circle of length $n+t$. This defines the same labeled piece for each
+$n\ge2M+1$: an ordinary arc between the new and old vertices can only
+touch a right port, and the right/new coordinates relative to $n$ are
+$-M+j$ and $i$, independent of $n$. A wraparound arc must join the first
+$M$ and last $M$ slots of the full interval, because every absolute step
+is at most $M$. The first $M$ are the left ports; the last $M$ are right
+ports or appended slots selected solely by $t$. For a positive step
+from right slot $a$ to left slot $c$, its size is $(n+t-a)+c$;
+the first summand is $t+M-j$ for $R_j$ or $t-i$ for $X_i$.
+The negative direction follows by reversal. Thus each relevant wrap
+condition is independent of $n$, including $t=0$ or $t<M$.
+
+The union $P_n\cup C_t$ is exactly the circular directed graph indexed by
+$n+t$: old ordinary arcs are supplied by $P_n$, new ordinary arcs and all
+wrap arcs by $C_t$. The step residues are distinct since $n+t>2M$,
+and the union has outdegree $D$. This establishes the degree hypotheses
+of Lemma~\ref{compose}. Applying it to equal-signature pieces $P_{n_1}$
+and $P_{n_2}$ with the same context $C_t$ gives
+\[
+ g_S(n_1+t)=g_S(n_2+t)\qquad(t\ge0).
+\]
+Hence period $p=n_2-n_1$ works from $n_1$ onward. The explicit bound is
+$p\le L_{2M-1}$ and $n_0\le2M+1+L_{2M-1}$. These huge but finite bounds
+are constructive: enumerate actual signatures to the first repeat,
+then compute the finite prefix and one period by exhaustive mex.
+All fixed signed sets, with either or both directions, are covered.
+
+\section{Proof of Theorem~\ref{algorithm}}
+We use actual finite representative pieces, not a symbolic formula for
+updating signatures. Keep starting vertex $s$ in every bag of the
+supplied tree decomposition, increasing the width by at most one.
+Normalize it to a nice decomposition with leaf, introduce/forget vertex,
+introduce directed arc, and join nodes. Each arc is introduced once at a
+bag containing its endpoints. Let $N$ denote the resulting decomposition
+length. Each bag has at most $w+2$ vertices. Label it consistently by
+standard port labels $1,\ldots,b$ with $s$ label 1; remember the label
+identifications between adjacent bags.
+
+A subtree represents the piece containing its bag and all its private
+vertices, with precisely the arcs assigned to that subtree. The
+running-intersection property ensures that its overlap with the rest
+of the graph is exactly the bag, and its private vertices have no
+outside adjacency. Its residual query has $U=\{1\}$ and all private
+vertices unused. To maintain the degree condition augment its signature
+by the exact directed adjacency on the ports and, for each port, the
+number of outgoing private neighbors. There are at most
+\[
+ T=\sum_{b=1}^{w+2}L_{b-1}\,2^{b^2}(D+1)^b
+\]
+augmented types, using $L$ with its corresponding $b,D$ for each term.
+The augmented signature ensures that replacement preserves the union's
+maximum outdegree: private successors from the two pieces are disjoint,
+while the union of port-port adjacency sets is determined exactly.
+Interior vertices have no outside neighbors and retain their bound.
+Lemma~\ref{compose} then ensures preservation of the full game's nimber.
+
+Process nodes bottom-up, storing the first representative of each
+augmented type. A leaf produces a small edgeless piece. An introduce
+vertex node adds an isolated port; an introduce arc node adds the
+specified arc; a forget node retains the forgotten port as a private
+vertex. A join node glues the two representatives along the common
+bag, renaming private vertices to keep them disjoint. At each such
+operation compute the actual fresh augmented signature of the resulting
+candidate using the finite enumeration of Section 2. If it is a
+previously seen type, replace this piece by the stored representative;
+otherwise store it. This avoids any need for raw signatures to update
+symbolically when a boundary port is forgotten.
+
+Correctness follows by sequential replacement within the entire input
+graph. At each operation, the candidate's only intersection with the
+outside graph is the labeled bag including $s$. Any new private vertices
+introduced by previous replacements have no outside adjacency, so this
+separator property persists. At a join, the child bags agree and the
+private interiors of the children are disjoint. A replacement preserves
+the degree bound and the full initial nimber by the preceding argument.
+After the final root operation, all that remains is its small
+representative, whose nimber can be computed directly; it agrees with the
+input's exact nimber.
+
+For the runtime, let $Z$ be the largest representative size stored so
+far. The next candidate has size at most $\max\{w+2,2Z+1\}$: only a leaf,
+introduction of one vertex, or a binary join can increase size. A new
+maximum can be stored only if a new type is encountered. There are at
+most $T$ first-seen types. Thus every stored or candidate graph has at
+most $(w+3)2^{T+1}$ vertices. Its signature computation by exhaustive
+finite enumeration, port relabeling, and dictionary lookup are all
+bounded by computable functions of $w,D$ alone. The total time is
+$f(w,D)N$ up to input encoding overhead. A standard FPT algorithm to
+find a tree decomposition yields the joint FPT assertion without a
+supplied decomposition as well. No reasonable bound on the parameter
+function is claimed.
+
+\section{Degree-free truncation and output-sensitive exactness}
+\begin{corollary}\label{trunc}
+For an arbitrary finite directed (or undirected) geography graph, a
+nonnegative integer $K$, and a supplied nice width-$w$ decomposition,
+the truncated nimber $\nu_K=\min\{K,g\}$ can be computed in time
+$f(w,K)N$. The exact nimber $g$ can therefore be computed in time
+$F(w,g)N$ without knowing $g$ in advance and without any degree bound.
+\end{corollary}
+\begin{proof}
+Write $\mex_K(X)=\min\{K,\mex(X)\}$. For any position, truncation
+satisfies the exact recursion
+\[
+ \nu_K(P)=\mex_K\{\nu_K(Q): Q\text{ a legal option of }P\}.
+\]
+If a value less than $K$ is missing from the original child nimbers,
+its smallest missing such value is unchanged by truncation. If none
+is missing, both capped mex values equal $K$. This proves the identity
+for all option sets, including the empty set. The case $K=0$ is trivial.
+
+Now use $A=\{0,\ldots,K\}$ in the signature construction, and replace
+all interior-node and composition mex operations by $\mex_K$. These
+values belong to $A$ regardless of degree, so all finite universes and
+bounds continue to hold with $D$ replaced by $K$. The gluing proof is
+unchanged using the exact truncated recursion; all graph contexts are
+now permitted without a degree bound. Likewise, in the representative
+algorithm one no longer needs the extra degree data or the port-adjacency
+guard (retaining the latter as redundant data is harmless). The same
+finite representative bound gives the stated running time for $\nu_K$.
+In particular, the exact predicate $g=j$ is decided by taking $K=j+1$.
+
+For exact computation without knowing $g$, call the truncated algorithm
+at $K=1,2,4,\ldots$ until the returned value is strictly below $K$;
+that value equals $g$. The first successful threshold is at most
+$2(g+1)$, the number of calls at most $1+\lceil\log_2(g+1)\rceil$.
+A monotone computable parameter bound therefore gives $F(w,g)N$.
+This is output-sensitive fixed-parameter tractability, not a uniform
+fixed-parameter bound in treewidth alone.
+\end{proof}
+
+\section{Scope and independent diagnostic}
+The same algorithm applies to undirected geography by replacing each
+undirected edge with two opposite directed arcs. Burke, Ferland and Teng
+\cite[Open Question 7, p. 20]{BFT} ask whether exact undirected geography
+nimbers are fixed-parameter tractable in treewidth alone. Theorem~\ref{algorithm}
+answers the bounded-degree case affirmatively, including degree-four
+instances, for which the cited work proves hardness without a width bound.
+Corollary~\ref{trunc} additionally covers arbitrary degree with the
+nimber itself as a parameter. Treewidth alone remains open here.
+Indeed even rooted trees have
+unbounded nimbers: recursively a root with child trees
+of nimbers $0,\ldots,k-1$ has nimber $k$. Thus the finite universe
+above needs some value bound or threshold beyond treewidth.
+
+The attached independent Python diagnostic constructs actual finite
+option-set functions using realized exit keys and drops functionally
+irrelevant variables. It compares the resulting gluing value with a direct
+bitmask recursion for 902 small compatible piece pairs with one to three
+ports and degree at most two. It also independently checks 688
+substitutions by equal augmented signatures. All passed. These tests
+are diagnostics; the unbounded statements follow from the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{Bod} H. L. Bodlaender, Complexity of path-forming games,
+Theoret. Comput. Sci. 110 (1993), 215--245,
+\href{https://doi.org/10.1016/0304-3975(93)90357-Y}{doi:10.1016/0304-3975(93)90357-Y}.
+\bibitem{Arun23} S. Arun, Geography, Kotzig's Nim, and variants,
+2023 author manuscript,
+\url{https://math.mit.edu/documents/rsi/2023Arun.pdf}.
+\bibitem{Liang} K. Liang, A finite automaton approach to combinatorial
+games, \href{https://arxiv.org/abs/2608.13273v2}{arXiv:2608.13273v2}, 2026.
+\bibitem{BFT} K. W. Burke, M. T. Ferland, S.-H. Teng, Winning the war
+by (strategically) losing battles: Settling the complexity of
+Grundy-values in undirected geography, FOCS 2021,
+\href{https://arxiv.org/abs/2106.02114}{arXiv:2106.02114v1}.
+\end{thebibliography}
+\end{document}

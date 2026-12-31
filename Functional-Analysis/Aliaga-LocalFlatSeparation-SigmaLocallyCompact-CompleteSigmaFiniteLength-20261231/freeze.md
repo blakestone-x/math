@@ -1,0 +1,56 @@
+# Uniform local-flat separation for all σ-locally compact purely 1-unrectifiable metric spaces
+
+31 December 2026. Source Aliaga, *Lipschitz-free spaces and purely 1-unrectifiable metric spaces*, arXiv:2606.02918v2 (1 September 2026), actual PDF §2 Question 2.7 (printed p6): whether pure 1-unrectifiability implies lip(M) separates points uniformly. Definition 2.1: local flatness means Lip(f|B(x,r))→0 at every x; Definition 2.4: uniform separation means for each x,y and ε>0 there is 1-Lipschitz locally flat f with f(y)-f(x)>d(x,y)−ε. Source Proposition 2.6 gives necessity, Proposition 2.8 null H¹ case, Proposition 2.9 snowflakes, Theorem 2.10 compact case from AGPP. Source Theorem 2.2 states exact Di Marino–Gigli–Pratelli extension: any f∈lip(N) for subset N⊂M extends F∈Lip(M) with Lip(F)≤Lip(f)+ε and F locally flat at every point of N. DMP *Global Lipschitz extension preserving local constants*, Rend. Lincei Mat. Appl.31(2020),757–765. Classical positive PROPER case already AGPP *Purely 1-unrectifiable metric spaces and locally flat Lipschitz functions*, Trans. AMS375(2022),3529–3567, arXiv2103.09370 actual Theorem 3.2 includes proper flat-at-infinity functions. We go beyond proper and σ-compact to every countable union of locally compact metric subspaces, without separability or completeness (and more general compact-family condition below). No full unrestricted Q2.7 claim, no new DMP/AGPP extension claim. Direct historical/current exact σ-compact, σ-locally compact, countable union plus Q2.7 searches only compact/proper prior and related map differentiability; own/Kelvin exact scope no hits, raw WRS/AIRR exact ID/name no matching. Independent scope gate requested.
+
+## Theorem
+
+Let (M,d) be purely 1-unrectifiable (actual source definition H¹(φ(A))=0 for every A⊂R and Lipschitz φ:A→M; proof also works with no-curve-fragment convention). Suppose M is a countable union of families of compact subsets, each family having a positive uniform pairwise separation between distinct members. Explicitly M=∪_{j≥1}∪_{K∈𝒦_j} K, where every K∈𝒦_j is d-compact, and there exists s_j>0 with dist_d(K,L)≥s_j for distinct K,L∈𝒦_j. A singleton family can take any s_j>0. Then lip(M) separates points uniformly with constant one. In fact, for every α,β>0 there is a pseudometric D on M satisfying
+
+ (1−α)d(x,y)−β ≤ D(x,y)≤d(x,y)   (all x,y∈M),
+
+and at each z∈M, lim_{r↓0} sup_{p≠q∈B_d(z,r)} D(p,q)/d(p,q)=0.
+
+In particular for fixed x,y and tolerance ε, choose α d(x,y)+β<ε, and f(p)=D(x,p) is 1-Lipschitz in d and locally flat everywhere with f(y)−f(x)>d(x,y)−ε.
+
+Every countable union of locally compact metric subspaces (with the inherited metric) satisfies the compact-family covering hypothesis. This includes all σ-compact metric spaces and all locally compact spaces, including nonseparable and nonproper ones. For these spaces the answer to Aliaga Q2.7 is affirmative; conversely uniform separation implies pure 1-unrectifiability by source Prop2.6, so on this class the equivalence holds.
+
+## 1. Compact-neighborhood short-edge discount lemma
+
+Let (M,ρ) be purely 1-unrectifiable; K⊂M nonempty compact. Given 0<e<1, η>0 and any upper bound h>0, we construct 0<δ<h with the following property. Define a symmetric edge cost w_K(p,q)=e ρ(p,q) if both dist_ρ(p,K),dist_ρ(q,K)<δ and ρ(p,q)<δ; otherwise w_K=ρ. Let ρ_K(p,q) be the infimum of total edge cost over all finite chains p=p_0,...,p_m=q. It is a metric with eρ≤ρ_K≤ρ: upper via one-edge chain, lower via triangle inequality and w_K≥eρ, triangle via concatenating chains. We claim
+
+ ρ_K(p,q) ≥ρ(p,q)−η   for all p,q within ρ-distance <δ of K.
+
+In particular K itself. The stronger global single-compact bound ρ_K≥ρ−η follows as a special case of §2 below or by first/last discounted segment.
+
+Proof: take a finite η/16-net a_1,...,a_N in K. By AGPP compact flat separation (Aliaga Theorem 2.10), for each ordered net pair (a_i,a_j) choose 1-Lipschitz g_{ij}∈lip(K) with g_{ij}(a_j)−g_{ij}(a_i)≥ρ(a_i,a_j)−η/8. If the RHS is negative, g=0 is fine. By exact DMP extension (Aliaga Theorem 2.2), extend each g to F_{ij} on M, locally flat at every point of K, and Lip_ρ(F_{ij})≤1+ζ, where choose ζ>0 so ζ·diam_ρ(K)≤η/8 (e.g. ζ=min(1,η/[8(1+diam K)])). Replace F by F/(1+ζ); then all global constants ≤1, local flatness at K remains, and F_{ij}(a_j)−F_{ij}(a_i)≥ρ(a_i,a_j)−η/4 (divide inequality by positive 1+ζ; loss at most ζ·diamK+η/8).
+
+There are finitely many F. For each a∈K choose r_a>0 so every F has Lip_ρ(F|B_ρ(a,4r_a))≤e. Since K compact, take finite subcover of K by open balls B^o_ρ(a_l,r_{a_l}). Pick δ>0 smaller than h, η/8 and min_l(r_{a_l})/3. If (p,q) is a discounted edge, choose k∈K with ρ(k,p)<δ and l with ρ(k,a_l)<r_{a_l}. Then ρ(p,a_l)<r_{a_l}+δ and ρ(q,a_l)<r_{a_l}+2δ<4r_{a_l}. Thus every F satisfies |F(p)−F(q)|≤eρ(p,q) on discounted edges, and ≤ρ on ordinary edges. Telescoping along any finite chain and taking infimum gives |F(p)−F(q)|≤ρ_K(p,q).
+
+In particular ρ_K(a_i,a_j)≥ρ(a_i,a_j)−η/4. For k,l∈K choose net points within η/16; since ρ_K≤ρ, triangle yields ρ_K(k,l)≥ρ(k,l)−η/4−4η/16=ρ(k,l)−η/2. For p,q within δ of K choose k,l nearest within δ, apply same triangle comparison: ρ_K(p,q)≥ρ(p,q)−η/2−4δ≥ρ(p,q)−η. All strict-radius choices leave equality/nonmembership edges undiscounted; no issue. This proves lemma. Only short edges are discounted, not arbitrary long edges whose endpoints happen to be near K.
+
+## 2. Simultaneous compact-family discount and global loss
+
+Let 𝒦 be a family of nonempty compact subsets of (M,ρ), with pairwise dist_ρ≥g>0. Given 0<e<1 and η>0, apply §1 separately to each K, with upper bound h=g/8, obtaining δ_K≤g/8 and single-family metric ρ_K. Allow choices independently even if uncountably many members. Let N_K={p:dist_ρ(p,K)<δ_K}. Distinct neighborhoods are separated by ≥g−δ_K−δ_L≥3g/4, in particular ≥g/2. Define simultaneous symmetric edges w=eρ whenever for some K both endpoints are in N_K and ρ(p,q)<δ_K, otherwise w=ρ. The discount label K is unique because neighborhoods disjoint. Let σ be path metric from these weights. Again eρ≤σ≤ρ.
+
+We claim the uniform global comparison
+
+ ρ(p,q) ≤ (1+2η/g) σ(p,q)+η    (all p,q∈M).       (*)
+
+Take any finite chain with global cost S. If no discounted edges, S≥ρ(p,q), so claim holds. Otherwise list discounted edges in order, ignoring ordinary edges. Split this list into maximal consecutive sublists of the same label. For each sublist, take the contiguous chain block from its first discounted edge's starting vertex to its last discounted edge's end vertex, including intervening ordinary edges. There are N≥1 blocks; each block contains only discounted edges of its own label K and ordinary edges. Its endpoints are in N_K, and its global cost equals cost when using only w_K (ordinary edges cannot qualify for discount in w_K but not global w). This cost is ≥ρ_K between endpoints ≥ρ between endpoints minus η by §1. Between blocks are ordinary edges only, and consecutive blocks have different labels, so each such transition has cost at least g/2 by the triangle inequality for ρ and neighborhood separation. There are N−1 transitions, hence N≤1+2S/g. Outer prefix and suffix, if any, are ordinary and cost at least their ρ endpoint distances. The original ρ triangle inequality, summing all blocks/transitions/prefix/suffix gives ρ(p,q)≤S+Nη≤(1+2η/g)S+η. Taking infimum over chains proves (*). This does not require shortest chains attained, compactness of the union, or finite family cardinality; the finite chain has finitely many blocks.
+
+## 3. Countably many stages and local-flat pseudometric
+
+Given α,β>0 (may assume α<1), choose positive θ_n,b_n with Σθ_n<α and Σb_n<β. Pick a sequence j(n) in which every positive integer occurs infinitely often, e_n∈(0,1) tending to zero, and set d_0=d. Inductively, d_{n−1} is bilipschitz to d: indeed d_{n−1}≥(∏_{i<n}e_i)d and d_{n−1}≤d. Hence pure 1-unrectifiability (composition with bilipschitz identities preserves null H¹ images) and compactness of all family members persist. Family 𝒦_{j(n)} has separation at least g_n=(∏_{i<n}e_i)s_{j(n)}>0 in metric d_{n−1}. For empty families skip that stage; no point depends on empty family. Select η_n>0 so η_n≤b_n and 2η_n/g_n≤θ_n. Apply §2 with ρ=d_{n−1}, family 𝒦_{j(n)}, e=e_n, η=η_n; let d_n=σ. Then e_n d_{n−1}≤d_n≤d_{n−1}, so induction valid. Comparison (*) yields
+
+ d_n ≥ (d_{n−1}−η_n)/(1+2η_n/g_n)
+      ≥ d_{n−1}−η_n−θ_n d,
+
+where use d_{n−1}≤d, 1/(1+c)≥1−c and direct subtraction; all pairwise. Iterating and taking monotone pointwise limit D=lim_n d_n≥0 gives a symmetric pseudometric with D(x,x)=0, triangle by pointwise limits, and (1−α)d−β≤D≤d as asserted. D may identify some nearby points, not asserted a metric.
+
+For any z∈M choose compact K in a family 𝒦_j containing it. Let λ>0 arbitrary. Pick a stage n with j(n)=j and e_n<λ; exists by infinite repetition. That stage selected radius δ_K>0 measured in d_{n−1}. For p,q in closed original d-ball of radius δ_K/3 about z, their distances from K in d_{n−1} are ≤δ_K/3 because d_{n−1}≤d and z∈K. Also d_{n−1}(p,q)≤2δ_K/3<δ_K, so their edge is discounted at stage n. Thus D(p,q)≤d_n(p,q)≤e_n d_{n−1}(p,q)≤λ d(p,q). This proves desired local-flat property; no claim uniform in z or n. f=D(x,·) has |f(p)−f(q)|≤D(p,q) by pseudometric triangle, so it is locally flat, globally 1-Lipschitz, and separates designated x,y as stated.
+
+## 4. All locally compact and σ-locally compact spaces satisfy the covering hypothesis
+
+Let X be a locally compact metric space (no separability). For each r=1/n, consider X_r={x∈X: closed X-ball B̄_X(x,4r) is compact}. Local compactness means every point has a compact neighborhood; choose r small enough that the closed 4r ball lies inside that neighborhood, hence compact (closed subset of compact in X). Thus X=∪_n X_{1/n}.
+
+Choose a maximal r-separated set S_r⊂X_r by Zorn (any inclusion chain union remains r-separated). Then the closed radius-r balls in X centered in S_r cover X_r by maximality; every such ball is compact, lying in its center's compact closed 4r ball. Color the graph on S_r joining distinct centers with distance ≤3r. It is locally finite: neighbors of s∈S_r are an r-separated subset of its compact closed 4r ball, so finite by total boundedness. A countable coloring exists even for uncountable S_r: well-order vertices, greedily assign a natural-number color not used among finitely many earlier neighbors. In each color family, distinct centers have distance >3r, so their closed r-balls have mutual distance ≥r. Each (n,color) is one uniformly separated family of compact subsets. These countably many families cover X. If M is a countable union of locally compact metric subspaces X_j, perform this construction in each X_j. Each compact subset remains compact in M via inclusion (inherited metric), and distances between subsets unchanged. Reindex all families by one countable list. This proves theorem for all σ-locally compact spaces. Conversely source Prop2.6 gives necessity; also a countable union of purely 1-unrectifiable subspaces is purely 1-unrectifiable by restricting a Lipschitz map φ:A→M to the preimages of those subspaces and using countable subadditivity of H¹. Thus the theorem applies whenever the locally compact subspaces themselves are pure.
