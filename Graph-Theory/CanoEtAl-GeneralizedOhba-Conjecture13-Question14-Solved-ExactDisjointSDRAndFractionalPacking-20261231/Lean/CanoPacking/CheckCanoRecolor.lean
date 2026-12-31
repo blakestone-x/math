@@ -1,0 +1,20 @@
+import CanoRecolor
+#print axioms CanoRecolor.image_disjoint_of_avoid
+#print axioms CanoRecolor.greedy
+#print axioms CanoRecolor.greedy_univ
+#print axioms CanoRecolor.initial_clique_card
+#print axioms CanoRecolor.reassign_clique
+#print axioms CanoRecolor.sdiff_card_compare
+#print axioms CanoRecolor.sdiff_card_lower
+#print axioms CanoRecolor.sdiff_union_lower
+#print axioms CanoRecolor.construct_packing
+#print axioms CanoRecolor.full_fractional_bound
+#print axioms CanoRecolor.full_unblocked_range
+#print axioms CanoRecolor.small_core_unblocked
+#print axioms CanoRecolor.actual_join_coloring
+#print axioms CanoRecolor.choiceT_bound
+#print axioms CanoRecolor.uniform_threshold_upper
+#print axioms CanoRecolor.source_Q14_upper
+#print axioms CanoRecolor.tauQ14_minimum
+#print axioms CanoRecolor.source_Q14_growth
+#print axioms CanoRecolor.full_probability_packing
