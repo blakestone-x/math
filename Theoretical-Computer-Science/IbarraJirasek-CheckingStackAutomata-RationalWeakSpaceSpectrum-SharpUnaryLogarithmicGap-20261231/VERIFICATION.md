@@ -1,0 +1,12 @@
+# Mathematical and source checks
+
+Frozen proof reviewed: 15,035 bytes, SHA-256 fec3404df4ae0b33485b1101085d73cb857eca9e445f40d1c198a913541e8241.
+Independent reconstruction by coordinator and prior-review lane passed the modular head protocol, regular list grammar, exact-marker count, arbitrary-input upper bound and padding lower bound, numerical semigroup/gcd argument, common unary-NFA period, fixed-stack NFA union, and regular-language shortest-difference proof. The manuscript presents the same arguments with source clarifications.
+
+Source: Ibarra, Jirásek, McQuillan, Prigioniero, IJFCS 32(6) (2021) 801–823, DOI 10.1142/S0129054121420090, arXiv:2212.00891v1. The actual PDF was examined: Definition 1 and §2.1 use one-way input, epsilon transitions, stack endmarkers, partitioned states, and irreversible write-to-read phase for CSA. §3 distinguishes exact-length and nondecreasing measures. Their Example 2 explicitly uses a stack-rewind divisor test, which is the antecedent to our modular mechanism. §7, pp.22–23, asks about weak-space gaps on either side of square-root growth.
+
+Additional direct priority check: Jozef Jirásek, *Complexity Aspects of Stack Automata* (University of Saskatchewan, 2026), [repository](https://harvest.usask.ca/items/c167a5cb-6802-4434-8a29-da3cf78a0351), [full text](https://harvest.usask.ca/server/api/core/bitstreams/8cc24274-9187-49e0-be43-406b9b6c4a23/content). Primary text indexed and checked by independent source reviewer: Definition 4.1.2 (pp.44–45) uses nondecreasing weak-space envelope; §4.9 p.88 explicitly conjectures that nonconstant weak space cannot be sub-square-root, then proposes only constant, square-root, linear, or unbounded space orders. There is no regular-language exclusion. Theorem 4.5.1 already proves arbitrary stack automata have linear weak-space upper bound; not a new claim here.
+
+Historical and rolling-90-day searches of exact source ID, title, checking-stack weak-space gaps, logarithmic and rational-power rates found the original conference/journal articles, thesis and adjacent auxiliary-space models, but no matching result. Own repository exact source query and raw WRS/AIRR title/ID/subject checks returned no exact match. This is scoped priority screening, not universal priority certification.
+
+Compilation: two clean pdfLaTeX passes, 6 pages, no undefined references or overfull/underfull boxes in final log; visual montage inspected. Proof is self-contained apart from classical Chebyshev estimates; no computation needed for theorem.

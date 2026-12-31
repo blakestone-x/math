@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Logarithmic and rational-power weak space for checking stack automata}
+\author{Blake Stone \\ \small Independent research}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct one-way nondeterministic checking stack automata whose exact-length weak space complexity is $\Theta(n^\alpha)$ for every rational $0<\alpha<1$, and another with complexity $\Theta(\log n)$. All these machines accept every input word. Thus there is no missing interval of power exponents between constant and linear weak space, and the proposed constant-or-at-least-square-root gap fails. For unary input we further show that every checking stack automaton accepting a regular language with unbounded weak space has nondecreasing weak-space envelope $\Omega(\log n)$, attained by a machine accepting all unary words. The proof uses a modular-discrepancy witness and a uniform eventual periodicity bound for all bounded-height final stacks. The results concern machine-level weak space, not the minimum over all machines recognizing a language.
+\end{abstract}
+
+\section{Introduction and model}
+Ibarra, Jir\'asek, McQuillan and Prigioniero \cite{IJMP}, Section 7, ask about gaps in weak-space complexity for checking stack automata between constant and square-root space, and between square-root and linear space. Their results distinguish three measures: the minimum height of an accepting computation (weak), the maximum height of an accepting computation (accept), and the maximum height of any partial computation (strong). The latter two measures have a substantial gap for checking stack automata. The weak measure behaves differently. Recent work by Jir\'asek \cite{thesis}, Section 4.9 (p. 88), conjectures a square-root lower gap for nonconstant weak space and a discrete collection of possible space orders. We give counterexamples to these proposed weak-space restrictions and determine the sharp smallest unbounded envelope in the unary regular-language setting.
+
+We use exactly the one-way nondeterministic model of \cite[Definition 1 and Section 2.1]{IJMP}. The stack has bottom and top endmarkers, each transition consumes one input letter or none, and the read head may move left or right. A checking stack automaton (CSA) has one write phase, in which it may push at the top, and a subsequent read phase, during which it never modifies its stack. The data-cell count is the space used; endmarkers do not count. Acceptance requires all input to be consumed and the control to be in a final state. For a machine $M$, let $s_M(w)$ be the minimum peak number of data cells over accepting computations on $w$, or zero on a rejected word. Following \cite[Section 3]{IJMP}, define
+\[
+\sigma_M(n)=\max_{|w|=n}s_M(w),\qquad
+\overline\sigma_M(n)=\max_{|w|\le n}s_M(w).
+\]
+The former is the exact-length measure, the latter its nondecreasing envelope. Ibarra et al. prove the general CSA upper bound $O(n)$; Jir\'asek \cite[Theorem 4.5.1]{thesis} extends the linear weak-space upper bound to arbitrary stack automata. We do not revisit those upper bounds.
+
+Our main construction accepts the universal language but has an expensive accepting path on a prescribed family of syntactically consistent words. An inconsistency is witnessed by a small modulus. This feature makes every other word cheap and permits exact control of the maximum over a fixed input length.
+
+\section{Modular and exact-count tests}
+A CSA can guess an integer $d\ge 2$ before reading its input, push $d$ data cells (marking the first), and switch irreversibly into read mode. The position of its stack head among these cells stores a residue modulo $d$. Incrementing moves the head one position right, resetting from the right endmarker to the first cell by epsilon transitions; decrementing moves left with the opposite reset. The finite control records whether a reset is in progress and consumes no input during the reset. Testing residue zero means testing the first data cell. Hence any selected finite-control input events can be counted with signs $+1$ or $-1$ modulo $d$, at stack height exactly $d$. The divisor test in \cite[Example 2]{IJMP} uses the same stack-rewind mechanism.
+
+A second branch guesses $d\ge1$ and writes $d$ cells, then tests whether exactly $d$ selected input events occur. Start at the first data cell, move one position right per event, and finish on the right endmarker. A subsequent selected event while at that marker rejects. Non-selected letters leave the head position unchanged. The branch accepts precisely at exact count $d$ after all input is consumed. Any regular-language syntax check can be performed simultaneously by a DFA in product with the control; DFA state is unchanged under epsilon moves.
+
+For $t\ge1$ write
+\[
+m(t)=\min\{d\ge2:d\nmid t\},\qquad L(r)=\operatorname{lcm}(1,\ldots,r).
+\]
+Chebyshev's estimates (or the prime number theorem applied to the second Chebyshev function) give $\log L(r)=\Theta(r)$ for $r\ge2$, since $\log L(r)=\sum_{p^j\le r}\log p$. If $m(t)>r$, then $L(r)\mid t$. Consequently
+\begin{equation}
+m(t)=O(\log(t+2)),\qquad m(L(r))\ge r+1,
+\qquad \log L(r)\le C r\quad(r\ge2).
+\label{lcm}
+\end{equation}
+All constants here are absolute. No prime distribution finer than these classical estimates is used.
+
+\section{Every rational power occurs}
+\begin{theorem}
+For any integers $1\le p<q$, there is a one-way nondeterministic CSA $M_{p,q}$ accepting every word over its finite input alphabet and satisfying
+\[
+\sigma_{M_{p,q}}(n)=\Theta(n^{p/q}),\qquad
+\overline\sigma_{M_{p,q}}(n)=\Theta(n^{p/q}).
+\]
+\end{theorem}
+\begin{proof}
+Fix $p,q$ and use distinct alphabet symbols $a,\#,\$,z,x,o_j,c_j$ for $1\le j\le q$. Put $R_0=\{x\}$ and
+\[
+R_j=\{o_j\}(R_{j-1})^+\{c_j\},\qquad
+U_q=a^+\#R_q\$z^*.
+\]
+Here $R_j$ is the regular language of a nonempty level-$j$ list with opening and closing markers $o_j,c_j$; its children are level-$(j-1)$ items. Since depth $q$ is fixed, $U_q$ is regular, and has a unique parse. A word of $U_q$ has a header of $k\ge1$ letters $a$, a root list, then a separator and optional padding. The direct-child count of a level-$j$ list is the number of $o_{j-1}$ symbols in its interior for $j\ge2$, or $x$ symbols if $j=1$. In either case these are precisely its direct-child starts because levels strictly decrease along nesting.
+
+Call a word of $U_q$ consistent when every list contains exactly $k$ direct child items. Define
+\[
+W_0(k)=x,\qquad W_j(k)=o_j W_{j-1}(k)^k c_j .
+\]
+By induction the consistent words are exactly $a^k\# W_q(k)\$ z^\ell$, for $k\ge1$ and $\ell\ge0$. Their unpadded length is
+\[
+N_q(k)=k+2+2\sum_{i=0}^{q-1}k^i+k^q=\Theta_q(k^q).
+\]
+This is strictly increasing in $k$, with bounded successive ratios. The number of occurrences of $o_{q-p}$ in $W_q(k)$ is exactly $k^p$, since they mark the items at depth $p$ and $q-p\ge1$.
+
+The CSA chooses one of three branches before consuming input.
+\begin{enumerate}
+\item A DFA for the complement of $U_q$ accepts syntactically malformed words with empty stack.
+\item The exact-count test of Section 2, combined with a DFA for $U_q$, counts all occurrences of $o_{q-p}$. It accepts every word of $U_q$, with the only possible accepting stack height equal to the total number of these markers, which is always positive.
+\item The modular test guesses $d\ge2$ and a level $j\in\{1,\ldots,q\}$. It checks $U_q$ in the finite control and increments its residue for each header letter $a$. It then leaves the residue unchanged until nondeterministically selecting a level-$j$ list at its opening marker $o_j$. Inside this list it decrements for each direct-child marker and stops decrementing at its closing marker $c_j$. It requires the residue to be nonzero at that point, a list to have been selected and completed, and the full input syntax to be valid.
+\end{enumerate}
+
+All three branches use the required one-write-phase then read-phase discipline. In particular the third branch selects the list on the one-way input without rereading; the initial residue is retained at the fixed stack-head position until the selection, and all changes occur by moves on an unmodified stack.
+
+Branches 1 and 2 ensure universal acceptance. On any consistent word only branch 2 can accept and every accepting run has height exactly $k^p$. If a word of $U_q$ is inconsistent, some list has direct-child count $b\ne k$, so branch 3 succeeds with $d=m(|k-b|)$. Both counts are bounded by input length $n$, so by \eqref{lcm} this uses $O(\log(n+2))$ cells. Malformed words have height zero. For consistent words $k^p=O(n^{p/q})$, and logarithmic space is also $O(n^{p/q})$. This proves the upper bound.
+
+For every sufficiently large $n$, choose the largest $k$ with $N_q(k)\le n$ and set $\ell=n-N_q(k)$. The consistent word $a^k\#W_q(k)\$z^\ell$ has exact length $n$ and minimum height $k^p$. Since $n<N_q(k+1)=O_q((k+1)^q)$, this is $\Omega(n^{p/q})$. The exact-length and envelope bounds follow.
+\end{proof}
+
+Every open interval in $(0,1)$ contains a rational $p/q$, so there is no missing interval of power exponents. This does not assert that every real exponent or every growth function can occur.
+
+\section{Logarithmic examples}
+\begin{theorem}
+There is a unary CSA accepting $a^*$ with $\overline\sigma_M(n)=\Theta(\log(n+2))$. There is a two-letter universal-language CSA with $\sigma_M(n)$ and $\overline\sigma_M(n)$ both $\Theta(\log(n+2))$ as $n\to\infty$.
+\end{theorem}
+\begin{proof}
+On nonempty unary input $a^n$, the first machine guesses a modulus $d\ge2$, writes $d$ cells and accepts iff $n\not\equiv0\pmod d$. A separate empty-input branch accepts with zero stack. This accepts every word, and minimum height on $a^n$ is $m(n)$ for $n\ge1$. The upper bound follows from \eqref{lcm}. For large $N$, choose $r=\lfloor\log N/C\rfloor\ge2$, so $L(r)\le N$ and $m(L(r))\ge r+1$. This proves the lower envelope. The pointwise lower bound is false for this unary example, as odd lengths have height 2.
+
+For the two-letter example, the syntax is $a^+b^*$. A separate empty-stack DFA accepts malformed words; on the syntax language the same modular branch counts only the initial letters $a$, ignoring padding. Each accepted syntax word $a^t b^\ell$ has minimum height $m(t)$. The upper bound again follows from \eqref{lcm}, and at every sufficiently large length $N$ the padded word $a^{L(r)}b^{N-L(r)}$ gives the lower bound.
+\end{proof}
+
+\section{Sharp lower bound in the unary regular case}
+We next show that the logarithmic envelope is the smallest unbounded one for a unary CSA whose accepted language is regular. The key is a uniform unary-NFA length period, independent of the number of bounded-height stack words.
+
+\begin{lemma}\label{period}
+Every unary epsilon-NFA with at most $D$ states has a length set periodic beyond
+\[
+B(D)=D(4D^2+2D+P(D)+2),\qquad
+P(D)=\operatorname{lcm}(1,\ldots,D),
+\]
+with period $P(D)$. In particular $B(D)+P(D)=\exp(O(D))$.
+\end{lemma}
+\begin{proof}
+Eliminate epsilon transitions by epsilon closures without increasing states and consider the resulting directed graph, each edge consuming one letter. For a cyclic strongly connected component (SCC) with $m\le D$ vertices, fix a root $r$ and paths $r\to u$, $u\to r$ of length at most $m-1$ for every vertex $u$. Let $H$ be the set of positive lengths of closed root walks formed by concatenating these two paths, or by concatenating the path $r\to u$, one edge $u\to v$, and the path $v\to r$. All these lengths are at most $2m-1$. Let $g$ be the gcd of directed cycle lengths in the SCC. Every closed walk decomposes into cycles, so $g$ divides all members of $H$. Conversely $\gcd(H)$ divides
+\[
+\operatorname{len}(r\to u)+1-\operatorname{len}(r\to v)
+\]
+for every internal edge, by subtracting the length of $r\to v\to r$ from the edge-based root walk, allowing zero. Summation around any cycle yields its length. Thus $\gcd(H)=g$, and $g\le m$ by existence of a simple cycle.
+
+Every sufficiently large multiple of $g$ is a nonnegative sum of $H$. To see this, divide the generators by $g$ and choose one of them $b$. The generated residues mod $b$ form a subgroup of the finite cyclic group and equal the whole group by the gcd condition. Every residue is reached by at most $b-1$ generator additions (a shortest path cannot repeat a residue). Each generator is at most $(2m-1)/g$. Hence every integer at least $((2m-1)/g)^2$ can be written as its nonnegative representative plus a nonnegative multiple of $b$. Multiplying by $g$ gives a threshold at most $4D^2$ for multiples of $g$. Such sums are realized by concatenating the corresponding root walks.
+
+For vertices $u,v$ in this SCC, concatenate a fixed path $u\to r$, a closed root walk, and a fixed path $r\to v$. All $u$-to-$v$ walks have the same residue mod $g$, as appending a fixed $v$-to-$u$ path produces closed walks. Thus beyond $T=4D^2+2D$ their possible lengths are exactly one residue class modulo $g$. The integer $P(D)$ is divisible by $g$.
+
+Any directed walk visits at most $D$ SCCs without returning to one it left, with at most $D-1$ intercomponent edges and at most $D$ internal segments. Acyclic singleton SCCs have zero-length internal segments. If a walk has length $n\ge B(D)$, at least one segment in a cyclic SCC has length at least $T+P(D)$ by the pigeonhole principle. It can be lengthened by $P(D)$ within its eventual residue class. Similarly, from a walk of length $n+P(D)$ we can shorten a segment of length at least $T+P(D)$ by $P(D)$. Endpoints are unchanged. This proves equivalence of acceptance at $n$ and $n+P(D)$ beyond $B(D)$. For an acyclic graph there are no walks of such lengths, so the statement is immediate. Equation \eqref{lcm} gives the exponential bound.
+\end{proof}
+
+\begin{theorem}\label{unary}
+If $M$ is a unary CSA, $L(M)$ is regular, and its weak space is unbounded, then $\overline\sigma_M(n)=\Omega(\log n)$. The order is sharp.
+\end{theorem}
+\begin{proof}
+For a height cap $s\ge0$, let $L_s$ be the words having an accepting computation of height at most $s$. For each fixed pure stack word $w$ of length $j\le s$, build an epsilon-NFA recognizing precisely the inputs with an accepting computation ending with stack $w$. Its write-phase states are $(q,i)$ for the machine control $q$ and prefix length $0\le i\le j$. The top symbol is determined by this prefix of $w$, each push must match its next symbol, and stay moves preserve the prefix length. Transition labels reproduce the CSA's original input or epsilon transitions. The machine may switch to read phase only when $i=j$. Its accepting write-phase states likewise require $i=j$ and final control.
+
+The read-phase states are $(q,h)$ for the control and the head position $0\le h\le j+1$, including endmarkers. All read moves reproduce the machine's moves on fixed stack $w$; entering the read phase uses the current top position as in the machine (and reproduces the transition's stack operation if it has one). If the initial state is a read state then only $j=0$ is possible. Accepting read states use the original final controls. This is exact because, with no pops or any writes after read phase, every computation ending with $w$ first builds successive prefixes of $w$, then merely traverses that word. The number of states is at most $C_M(j+1)$ for a constant depending only on $M$.
+
+The union over all $w$ of length at most $s$ equals $L_s$. Use Lemma \ref{period} with $D_s=\lceil C_M(s+1)\rceil$ separately for every NFA. All have the same eventual period $P(D_s)$ and threshold $B(D_s)$, regardless of how many stack words there are. Their finite union has these same bounds.
+
+The unary regular language $L(M)$ has fixed eventual period $P_0$ and threshold $B_0$. Since the weak space is unbounded, $L(M)\setminus L_s$ is nonempty for every $s$. Its length set is periodic after $\max(B_0,B(D_s))$ with period $P_0P(D_s)$. It therefore contains a length
+\[
+n_s\le \max(B_0,B(D_s))+P_0P(D_s)\le \exp(C(s+1))
+\]
+for a fixed constant $C$. The word $a^{n_s}$ is accepted but requires more than $s$ cells. For every large $N$, let $s=\lfloor\log N/C\rfloor-1\ge1$. Then $n_s\le N$ and $\overline\sigma_M(N)>s$. This proves the logarithmic lower bound, attained by the unary example of Section 4.
+\end{proof}
+
+The regular-language assumption is substantive; no such lower bound is asserted here for unary CSAs accepting arbitrary (possibly nonregular) languages.
+
+\section{A general comparison}
+For any fixed one-way stack automaton $M$, including those that may erase or resume writing, simulate the height-capped computations by an epsilon-NFA. Its states specify the control, stack content and head position, so the number of states for cap $s$ is at most
+\[
+|Q|(s+2)\sum_{j=0}^{s}|\Gamma_0|^j=\exp(O_M(s+1)).
+\]
+Only transitions staying within cap are included, and the NFA recognizes $L_s$ exactly. If $L(M)$ is regular and weak space is unbounded, determinize this NFA and intersect its complement with the fixed DFA for $L(M)$. The resulting difference is nonempty, so its shortest accepted word has length less than the state count, at most $\exp(\exp(C(s+1)))$ for a constant $C$. Taking $s=\lfloor\log\log N/C\rfloor-1$ proves that $\overline\sigma_M(N)=\Omega(\log\log N)$. This weaker lower bound works with arbitrary finite input alphabets, but is not claimed sharp.
+
+The results give a dense family of genuinely intermediate weak-space orders and an exact unary regular-language lower gap. They do not classify all growth functions, address the accept or strong measures, or give a language-level lower bound for all recognizers. Indeed the examples accept universal regular languages, which also have constant-height recognizers.
+
+\begin{thebibliography}{9}
+\bibitem{IJMP}
+O. H. Ibarra, J. Jir\'asek, Jr., I. McQuillan, L. Prigioniero,
+Space Complexity of Stack Automata Models,
+\emph{International Journal of Foundations of Computer Science} 32(6) (2021), 801--823.
+\href{https://doi.org/10.1142/S0129054121420090}{DOI 10.1142/S0129054121420090};
+\href{https://arxiv.org/abs/2212.00891}{arXiv:2212.00891}.
+\bibitem{thesis}
+J. Jir\'asek, \emph{Complexity Aspects of Stack Automata},
+Ph.D. thesis, University of Saskatchewan, 2026.
+\href{https://harvest.usask.ca/items/c167a5cb-6802-4434-8a29-da3cf78a0351}{Repository record}; \href{https://harvest.usask.ca/server/api/core/bitstreams/8cc24274-9187-49e0-be43-406b9b6c4a23/content}{Full thesis}; Theorem 4.5.1 and Section 4.9 (p. 88).
+\end{thebibliography}
+\end{document}
