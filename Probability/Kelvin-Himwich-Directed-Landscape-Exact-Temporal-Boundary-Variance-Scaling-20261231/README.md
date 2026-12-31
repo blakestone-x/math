@@ -6,3 +6,4 @@ Source: [Zoe Himwich, arXiv:2612.49129v1](https://arxiv.org/abs/2612.49129v1), T
 
 [Standalone manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md).
 
+[Global uniform crossover all the way to the boundary](Global-Uniform-Crossover/README.md).

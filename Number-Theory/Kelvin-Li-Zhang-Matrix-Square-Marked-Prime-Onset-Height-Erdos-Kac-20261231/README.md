@@ -13,3 +13,5 @@ For a fixed number of independently sampled positive integer weights, Li–Zhang
 Two independent analytic audits passed; 1,204,479 exact residue tuples and 1,092,608 box tuples checked. Earlier Kelvin linear weighted-universality threshold consequence is superseded by the later Li–Zhang exact threshold; the earlier proof's general odd scalar-valuation scope is separately distinguished.
 
 [Compiled manuscript (PDF)](paper.pdf)
+
+[Rare-count saddlepoint, selected-prime geometry and Fréchet extremes](Rare-Count-Saddlepoint-Extremes/README.md).

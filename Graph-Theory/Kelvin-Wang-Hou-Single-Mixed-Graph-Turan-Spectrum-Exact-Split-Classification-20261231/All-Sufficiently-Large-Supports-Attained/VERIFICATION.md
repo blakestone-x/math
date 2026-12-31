@@ -1,0 +1,3 @@
+# Verification
+Two independent nonauthor analytic reviews reconstructed the trace bound and exceptional-degree classification, simultaneous random orientation events, uniform bound on moved labels, spectral block elimination (including zero coupling), all degree cases and exact low-low Rayleigh identity. The integer inequality was checked exhaustively over 42 unordered pairs of nonnegative degrees with sum at most 11; the only exceptions are (0,0),(0,1),(1,1), handled analytically in the paper. The proof is asymptotic and uniform over graph supports; it does not assert an explicit threshold or depend on numerical eigenvalues. No proof-assistant certification is claimed.
+

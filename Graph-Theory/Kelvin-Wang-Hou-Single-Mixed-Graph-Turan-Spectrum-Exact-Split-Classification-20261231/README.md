@@ -18,3 +18,8 @@ Run `node checker.js` and compare output to `checker-output.json`. Compile twice
 
 [Standalone manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md).
 
+## Further verified companions
+
+- [Complete six-vertex gap](Six-Vertex-Gap/README.md)
+- [Dispersed-complement attainment](Dispersed-Complement-Attainment/README.md)
+- [General eventual attainment for all large supports](All-Sufficiently-Large-Supports-Attained/README.md) (stronger asymptotic theorem).
