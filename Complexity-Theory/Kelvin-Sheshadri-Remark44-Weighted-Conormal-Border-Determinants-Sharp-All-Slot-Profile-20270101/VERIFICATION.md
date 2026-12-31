@@ -1,0 +1,8 @@
+# Verification
+
+Two independent nonauthor mathematical reconstructions accepted the weighted conormal specialization, all-slot coefficient bounds, and sharp generic-incidence profile. In particular the direct parameter-space basepoint count is essential: at a fixed primal point and two kernel lines, the kernel equations impose 2m−1 conditions on the corresponding pencil coefficient and n further independent contractions on the remaining coefficients, exceeding the projective triple-base dimension by one. The symmetric count similarly uses m+n conditions. Higher-corank strata have strictly smaller incidence dimension. This verifies the pullback of the tangent class without assuming that a small-dimensional base locus is avoided by equations that vanish on it.
+
+The multiplicity transfer uses a single affine chart and vertical direction, normalization of discriminants, Rouché root counts, local unramified covers, derivative convergence, and persistence of transverse primal and projective dual flag intersections on every sheet. All multiplicities, arbitrary repeated factors, ordinary and symmetric pencils, and every slot including the two endpoints are included. No positive-characteristic or full-cycle equality claim is made.
+
+The direct source open problem, ordinary generic class and symmetric prior formula were checked against primary versions. Classical Sabbah/Kleiman specialization and Borovik–Briand's explicit presentation are credited; novelty is limited to the explicit determinant application and direct proof. No formal proof-assistant verification or external refereeing of this paper is claimed. Final manuscript fidelity is reviewed separately from the mathematical proof.
+
