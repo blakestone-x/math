@@ -1,0 +1,9 @@
+# Direct source, antecedents and scope
+
+Davide Lonigro, *Rank-one quantum control in infinite dimensions with application to closed waveguides*, arXiv:2612.48969v1 (30 December 2026), https://arxiv.org/abs/2612.48969v1. Direct source Prop. 2 and Eq. (42)–(43) give individual field speed bounds; Lemma 6 and Eq. (46) give a general field-test deviation estimate and are direct antecedents to the aggregate upper estimate as well. The source's Lemma 5 form construction, Eq. (35) closed massive model, and Theorem 2 dark-mode geometry and eventual approximate controllability are credited. The present result is uniform norm compactness for all amplitudes at each bounded horizon (and strong-star propagator compactness), sharp cutoff exponent, and simultaneous asymptotic sharp mode-pair transfer singular values. The matching construction requires mathematically unrestricted detuning; no physical large-detuning validity or hardware claim.
+
+Closed massive model antecedent: D. Lonigro, P. Facchi, A. D. Greentree, S. Pascazio, F. V. Pepe, D. Pomarico, *Photon-emitter dressed states in a closed waveguide*, Phys. Rev. A 104 (2021) 053702, https://arxiv.org/abs/2103.10926; primary Eqs. (1)–(4), rotating-wave and stable-state spectral framework.
+
+Classical BMS meagreness and bounded-time-plus-bounded-L1 compact pieces: Ball–Marsden–Slemrod, SIAM J. Control Optim. 20 (1982), 575–597; Boussaïd–Caponigro–Chambrion arXiv1903.05846, Theorem 2 proof and Lemma 12. No novelty asserted for the generic BMS obstruction or classical Bessel inequality.
+
+Distinct earlier own infinite-waveguide embedded-bound-state theorem: [immutable companion](https://github.com/blakestone-x/math/tree/b023b9b62c2091dd66bc29cfb9a09375f1738dfa/Mathematical-Physics/Lonigro-InfiniteWaveguide-EmbeddedBoundStateControl-UniformSpectralConfinement-20261231).
