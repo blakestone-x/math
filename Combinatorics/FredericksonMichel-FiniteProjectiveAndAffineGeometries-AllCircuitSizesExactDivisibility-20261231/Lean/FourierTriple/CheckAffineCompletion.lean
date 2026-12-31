@@ -1,0 +1,19 @@
+import AffineCompletion
+#print axioms GaussBounds.PSpace
+#print axioms GaussBounds.QSpace
+#print axioms GaussBounds.embed_injective
+#print axioms GaussBounds.embed_kernel
+#print axioms GaussBounds.kernelEquiv
+#print axioms GaussBounds.liftEmb
+#print axioms GaussBounds.sectionSet
+#print axioms GaussBounds.section_image
+#print axioms GaussBounds.section_card
+#print axioms GaussBounds.extensionChar
+#print axioms GaussBounds.extension_at_embed
+#print axioms GaussBounds.extension_nontrivial_kernel
+#print axioms GaussBounds.section_fourier
+#print axioms GaussBounds.section_fourier_bound
+#print axioms GaussBounds.section_dense
+#print axioms GaussBounds.triple_coset_completion
+#print axioms GaussBounds.exists_prime_split
+#print axioms GaussBounds.exists_mulChar_exact

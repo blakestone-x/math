@@ -25,7 +25,7 @@ The second module `GaussBounds.lean` proves the exact complex Gauss magnitude fr
 
 For a multiplicative character χ with χ^k=1, a nonzero representative c, an additive quotient π:F→Q and an affine label b∈Q, the theorem `coset_weight_expansion` proves the exact double character expansion of the Fourier coefficient of {x≠0:χ(x)=χ(c),π(x)=b}. If an additive query character is nontrivial on ker π, every character in the affine indicator expansion remains nontrivial after multiplication by that query. The theorem `coset_fourier_bound` then derives norm ≤√|F| by the triangle inequality. The additive quotient dual may be instantiated by `primeDual` in the first module.
 
-This supplies the nontrivial-Fourier-coefficient estimate in the projective construction. The proof of character extension across the chosen subspace, finite-field multiplicative character existence, rainbow-basis glue and finite witnesses are not asserted in this package. The density estimate is now separately proved below.
+This supplies the nontrivial-Fourier-coefficient estimate in the projective construction. The character extension and finite-field character existence are proved in the fourth module; the rainbow-basis glue and finite witnesses remain separate. The density estimate is proved below.
 
 ## Exact coset density main term
 
@@ -38,3 +38,9 @@ For a surjective additive quotient π, the affine fiber is exactly a translate o
 ```
 
 The theorem `coset_dense_threshold` deduces the exact density condition |A|>|ker π|/(2k) when √|F|<|ker π|/(2k). The theorem `cosetWeight_eq_sum` also identifies the analytic coset weight with the sum of the query character over the actual intersection finite set. This supplies both the size and nontrivial-Fourier estimates, as well as the actual covering criterion, used in the projective proof.
+
+## Actual affine-coset completion and existence of characters
+
+The fourth module `AffineCompletion.lean` proves `triple_coset_completion`: given a split additive quotient π of a finite field with prime-coordinate kernel, three prescribed nonzero quotient fibers whose base vectors sum to zero, exact-order multiplicative character χ, and the quantitative large-field threshold, it constructs actual representatives of the three prescribed multiplicative cosets with sum any designated kernel vector. It derives the Fourier query extension from the additive retraction, proves nontriviality on kernel, and identifies the translated finite sets and their Fourier coefficients with the physical coset intersections. No size, character or Fourier estimates remain assumed.
+
+For actual prime-field subspaces, `exists_prime_split` constructs the requisite split quotient, kernel embedding and retraction using Mathlib's vector-space bases and a left inverse for the subspace inclusion. `exists_mulChar_exact` constructs an exact-order complex multiplicative character from finite-field cyclicity and a primitive root of unity for every admissible order dividing |F|−1. The full projective theorem remains separate because the greedy rainbow basis, projective translation and finite certificates are not yet formalized here.

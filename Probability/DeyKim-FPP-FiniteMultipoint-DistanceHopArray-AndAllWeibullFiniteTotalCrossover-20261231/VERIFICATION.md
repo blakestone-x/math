@@ -1,0 +1,7 @@
+# Technical audit record
+
+Frozen proof: DeyKim-FPP-FiniteMultipoint-DistanceHopArray-AndAllWeibullFiniteTotalCrossover-20261231 (16,708-byte draft). Two separate mathematical audits reconstructed the forest density with triangular parent Jacobian, independent residual pair-clock and marked hazards, the fourth CMJ moment and third-root avoidance, midpoint bridge identification, finite-prefix and rank tightness, all-Weibull Poisson survival and hopcount selection. Manuscript compiles twice; six pages inspected. No numerical experiment is used as proof.
+
+Historical/current scope screen, 31 December 2026: Dey–Kim arXiv:2611.17234v1 §3–5, Bhamidi 2008 Theorem 18 and Proposition 20 (homogeneous exponential joint distances and pruning), Salez 2013 (regular graph distance arrays), recent 90-day source search, WRS and AIRR exact-topic screens, own repository and linked parent manuscripts. No matched statement for the joint arbitrary-Weibull dense closing-gap distance/hop array or all-Weibull direct finite-total crossover was identified. This is a scope screen, not an absolute claim of priority.
+
+Limitations: fixed number of roots, fixed Weibull exponent, positive limiting pair communication in the array; finite-total crossover requires Q_ab>0. No assertion for growing root counts, zero communicating pair in Part A, or indirect-only crossings in Part B. Technical dependencies are cited at immutable commits.
