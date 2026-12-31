@@ -10,9 +10,9 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 ## Research momentum
 
-![Weekly research output index: December 21–27, 280; December 28–31, 2136 (partial week).](assets/research-progress.svg)
+![Weekly research output index: December 21–27, 280; December 28–31, 2316 (partial week).](assets/research-progress.svg)
 
-<sub>[Progress data](RESEARCH-PROGRESS.md) · snapshot December 31, 2026, 15:14 UTC.</sub>
+<sub>[Progress data](RESEARCH-PROGRESS.md) · snapshot December 31, 2026, 23:54 UTC.</sub>
 
 
 
@@ -43,6 +43,9 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Research | Contribution |
 | :--- | :--- |
+| **[Andrews–Bressoud partition bijection (qtBench 29)](Combinatorics/AndrewsBressoud-SuccessiveRanks-AllModuli-ExplicitSignedRectangleBijection-20261231/paper.md)** | All-modulus structural bijection behind the 1972/1980 identity; two affine reflections, recursive signed cancellation, and explicit diagram inverse. |
+| **[All-power section conjecture (Nayar–Tkocz)](Geometry/NayarTkocz-StrongBSections-AllP-BlockSeminorms-MatroidEqualityAndHessian-20261231/paper.md)** | Conditional on all-dimensional log-Brunn–Minkowski: every finite positive power, arbitrary seminorm blocks and exact equality/Hessian rigidity. |
+| **[Sorting-network antichain conjecture](Theoretical-Computer-Science/BundalaCodishCruzFilipe-SchneiderKampZavodny-SaturatedSortingNetworks-FullImplicationAntichainConjecture-20261231/paper.md)** | Universal implication antichain; [kernel-checked implication-relation theorem](Theoretical-Computer-Science/BundalaCodishCruzFilipe-SchneiderKampZavodny-SaturatedSortingNetworks-FullImplicationAntichainConjecture-20261231/LeanFullImplicationRelation/README.md). |
 | **[Sibling–tuft explicit involution (qtBench 26)](Combinatorics/FurnsinnGanglRubey-SiblingTuftSymmetry-ExplicitSplitTreeBijection-20261231/paper.md)** | All-size structural solution preserving reduction; direct graph maps, no rank matching; 996 atlas graphs checked. |
 | **[Binary subword and superword interiors (2016)](Theoretical-Computer-Science/KarandikarNiewerthSchnoebelen-BinaryInteriors-SharpDoubleExponentialNondeterministicStateComplexity-20261231/paper.md)** | Both fixed-alphabet lower-bound questions: binary NFAs already force doubly exponential nondeterministic state complexity. |
 | **[Pak’s inverse Kostka complexity conjectures](Algebraic-Combinatorics/Pak-InverseKostka-UnaryGapPComplete-ZeroTest-GraphPolynomialBlocks-20261231/paper.md)** | Resolves both §13.4(7) conjectures with an exact graph-polynomial/Jacobi–Trudi encoding: unary evaluation is GapP-hard, zero testing C_=P-complete. [Lean: full integer permanent-to-partition coefficient reduction](Algebraic-Combinatorics/Pak-InverseKostka-UnaryGapPComplete-ZeroTest-GraphPolynomialBlocks-20261231/LeanIntegerPermanent/README.md), including polynomial unary-size bounds; [sign-controlled companion](Algebraic-Combinatorics/Pak-InverseKostka-UnaryStrongCountingHardness-SignedDeterminantBins-20261231/paper.md). |
