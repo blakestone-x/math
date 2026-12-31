@@ -1,0 +1,1 @@
+Related worst-case counterexample: https://github.com/blakestone-x/math/tree/52bd317b6a4b1561374a5104ef6e09f6cdc418bd/Probability/PymarSousiPeres-PermutedWalk-TwoSidedExitTime-Counterexamples-20261231
