@@ -1,0 +1,4 @@
+## General uniform sublinear scaling and regular variation criterion
+Standalone same-source companion to the earlier exact logarithmic low-amplitude threshold. Gives a sharp all-data local solvability iff under the uniform lower dilation f(ms)≥c m^βf(s), β<1, equivalently bounded Osgood ratio A(s)f(s)/s where A=∫₀^s1/f. All positive regularly varying f at zero then have the exact critical integral criterion, including arbitrary slowly varying factors and finite iterated-log chains. A fixed exponential datum fails when the low integral diverges. The high-amplitude conditions and strict power range are explicitly credited to Carhuas-Torre et al. arXiv:2612.46730v1. No claim arbitrary oscillatory scaling outside this subclass, uniqueness, or global existence. Pure analytical proof, no computation/Lean. Two independent analytical PASS reviews. TeX prepared, not compiled on this lane.
+
+[Manuscript PDF](manuscript.pdf) | [LaTeX source](manuscript.tex).

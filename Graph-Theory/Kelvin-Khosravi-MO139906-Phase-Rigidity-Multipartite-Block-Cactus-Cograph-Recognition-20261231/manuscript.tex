@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Imi}{Im}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\title{Nonvanishing local order and phase rigidity on multipartite, block, and cograph networks}
+\author{Stone Mathematical Research}
+\date{}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study Khosravi's question on unit complex vertex phases whose closed-neighborhood sums are nonzero real multiples of the corresponding phases. We give exact structural classifications for complete multipartite graphs and for graphs whose blocks are cliques or cycles. Moreover we give an exact recursive recognition criterion for every cograph, reducing the question to a finite family of rational linear feasibility problems rather than polynomial equations in complex phases. The criterion yields a polynomial-size certificate of nonrigidity for cographs.
+\end{abstract}
+
+\section{The phase rigidity property}
+Let \(G\) be a finite simple connected graph. Say \(G\) is \emph{rigid} if whenever unit complex numbers \(z_v\) and nonzero real numbers \(a_v\) satisfy
+\[
+z_v+\sum_{u\sim v}z_u=a_v z_v \quad (v\in V(G)),
+\tag{1}
+\]
+the phases \(z_v\) all lie on a single real line through \(0\), equivalently in a pair \(\{\zeta,-\zeta\}\) for some \(|\zeta|=1\). The nonvanishing requirement on the coefficients is essential. Equation (1) implies the homogeneous Kuramoto equilibrium equations
+\[
+\sum_{u\sim v}\Imi(\overline{z_v}z_u)=0,
+\]
+but we additionally forbid zero local closed-neighborhood sums. We make no claim about dynamical stability of these equilibria.
+
+Khosravi asks for structural conditions implying rigidity in MathOverflow question 139906 \cite{K}; the complete-graph example and the case of trees are already supplied in the original post and comments. A later Lean-checked existential result \cite{Lean} uses the three-vertex path. Here the contribution is exact classifications for two broad classes and a complete recursive recognition criterion for a third. Classical balanced and aligned Kuramoto configurations, equilibrium analyses on complete and complete bipartite graphs, and the block decomposition principle are prior \cite{S,Algebraic,Blocks}.
+
+\section{Complete multipartite graphs}
+\begin{theorem}
+A finite connected complete multipartite graph is rigid if and only if either it is complete, or there is exactly one nonsingleton independent part and the number of singleton parts is odd.
+\end{theorem}
+\begin{proof}
+Let \(P_j\) be the independent parts and put
+\[
+S_j=\sum_{v\in P_j}z_v,\quad Z=\sum_j S_j,\quad T_j=Z-S_j.
+\]
+For \(v\in P_j\), (1) is \((a_v-1)z_v=T_j\). If \(T_j\ne0\), the phases in this part and their sum \(S_j\) lie on the real line spanned by \(T_j\). If \(Z\ne0\), this is also the line spanned by \(Z\), since \(Z=S_j+T_j\). If \(T_j=0\), all its coefficients are one. For a singleton part \(v\), (1) gives \(a_vz_v=Z\); thus if any singleton exists, \(Z\ne0\) and every singleton phase is parallel to \(Z\).
+
+If the graph is complete this proves rigidity. If there is exactly one nonsingleton part and an odd number of singleton parts, the sum of singleton phases is a nonzero odd integer multiple of \(Z/|Z|\). The nonsingleton part therefore has \(T_j\ne0\) and aligns as well, proving rigidity.
+
+For the converse, the following elementary observation will be useful. For any \(m\ge2\) and any real \(0<R<m\), there exist \(m\) unit phases summing to \(R\) which are not all collinear. For even \(m\) take \(m/2\) conjugate pairs with cosine \(R/m\). For odd \(m\) take one phase \(1\) and \((m-1)/2\) conjugate pairs with cosine \((R-1)/(m-1)\); even when that cosine is zero, the singleton \(1\) and the two purely imaginary phases are noncollinear. Also, \(m\) roots of unity provide a zero sum.
+
+If there are no singleton parts, choose each part to have zero sum. Then every coefficient is one. To ensure noncollinearity use roots of unity in a part of size at least three, or distinct antipodal lines in two size-two parts. Such two parts exist if all parts have size two since the graph is connected.
+
+If some nonsingleton part has an even number of vertices outside it, give those outside vertices phases \(1,-1\) with equal multiplicities, so their total is zero. Give the selected part a noncollinear collection summing to \(R=1/2\). It has \(T_j=0\) and all its coefficients are one. All remaining part sums are integers and all remaining \(T_j\) are noninteger reals; the coefficients \(1\pm T_j\) are nonzero. This is a nonrigid configuration.
+
+The remaining cases have \(c\ge1\) singleton parts and \(q\ge2\) nonsingleton parts, and the complement of every nonsingleton part has odd size. Let \(n\) be the total order. If \(n\) is odd, all nonsingleton sizes are even and \(c\) is odd. Assign singleton phases with sum \(-1\), and each nonsingleton part a noncollinear collection with sum \(R=1/(q-1)\). Then \(0<R<|P_j|\) and \(Z=qR-1=R\). All nonsingleton coefficients are one and singleton coefficients \(Z/z_v\) are nonzero. If \(n\) is even, each nonsingleton part has odd size at least three, and \(c\) has the parity of \(q\). For odd \(c\) the same construction works. For even \(c\ge2\) assign singleton phases summing to \(-2\) and each nonsingleton part sum \(R=2/(q-1)\); again \(0<R<|P_j|\), \(Z=R\), and all coefficients are nonzero. This exhausts the possibilities.
+\end{proof}
+
+\section{Blocks and phase circulation}
+Blocks are the maximal two-connected subgraphs, with bridges counted as \(K_2\). We use the elementary block-cut tree decomposition.
+
+\begin{lemma}
+If phases satisfy (1), the induced phases on every block \(H\) satisfy the imaginary equilibrium equations on that block.
+\end{lemma}
+\begin{proof}
+Put \(F_{uv}=\Imi(\overline{z_u}z_v)\) for an oriented edge; then \(F_{vu}=-F_{uv}\), and the total outgoing flow at every vertex is zero. In the block-cut tree, all components attached to a given block attach at single vertices. Summing the zero-divergence condition over a component outside the block cancels all internal flows and gives zero aggregate flow between its attachment vertex and that component. Subtracting these zero terms from the divergence at a block vertex proves the assertion. For a bridge this means the two phases are collinear.
+\end{proof}
+
+\begin{theorem}
+Suppose every block of a finite connected graph is a clique or a cycle. Then the graph is rigid if and only if it has no cycle block of length at least four and every clique block of size at least three contains a vertex that is not a cut vertex of the whole graph.
+
+Moreover, in an arbitrary connected graph, either an induced cycle block of length at least four or a clique block of size at least three whose vertices are all cut vertices suffices for nonrigidity, without restrictions on its other blocks.
+\end{theorem}
+\begin{proof}
+For a clique block \(H\), write \(Z_H=\sum_{v\in H}z_v\). The lemma gives \(\Imi(\overline{z_v}Z_H)=0\) for every \(v\in H\). If \(Z_H\ne0\), every phase in the block is parallel to \(Z_H\). If \(H\) has a vertex \(v\) that is not a cut vertex of the whole graph, its closed neighborhood is precisely \(H\); consequently \(Z_H=a_vz_v\ne0\). Hence any such clique block must align. Bridges align by the lemma. If every block aligns, connectedness propagates alignment throughout the graph.
+
+For the converse, choose one specified block \(H\) of either forbidden kind. Give its \(r\) vertices, in cyclic order in the cycle case, the \(r\) regular roots of unity. In a cycle block of length \(r\ge4\), the closed-neighborhood coefficient computed in that block equals \(1+2\cos(2\pi/r)>0\). In a clique block of size \(r\ge3\) the local closed-neighborhood sum in the block is zero. By the block-cut tree, every component outside \(H\) attaches at exactly one vertex of \(H\); give all its vertices the same phase as that attachment vertex. Outside \(H\) each vertex has all its neighbors of the same phase as itself, yielding \(a_v=1+\deg(v)>0\). At a vertex of \(H\) each outside neighbor adds one to its local coefficient. Thus the cycle coefficients remain positive, and in the all-cut-vertex clique case every vertex has at least one outside neighbor, so the zero block coefficient is repaired. All resulting coefficients are nonzero and the phases of \(H\) are not collinear. This proof does not restrict any other blocks.
+\end{proof}
+
+In particular a block graph is rigid exactly when each clique block of size at least three has a private (non-cut) vertex. This is not true of all block graphs: a triangle with a pendant edge at each vertex is a counterexample.
+
+\section{An exact recursive recognition criterion for cographs}
+A cograph is obtained from single vertices by recursive disjoint union and complete join. Fix any binary cotree representation. We now give a complete criterion for rigidity on this entire class. It is useful to retain the full feasibility data of each module.
+
+For a nonempty graph \(H\) and a common external complex field \(E\), say its phases are feasible if
+\[
+z_v+\sum_{u\sim_H v}z_u+E=a_vz_v,\qquad
+|z_v|=1,\quad a_v\in\RR\setminus\{0\}.
+\tag{2}
+\]
+Let \(S=\sum_{v\in H}z_v\). Taking imaginary parts after multiplication of (2) by \(\overline{z_v}\), and summing over vertices, gives
+\[
+\Imi(\overline S E)=0.
+\tag{3}
+\]
+Thus the total and external field are collinear (possibly zero). Simultaneously rotating all phases and \(E\) lets us use real scalars \(e,s\) for both. Let \(X_H^b\subset\RR^2\), \(b\in\{0,1\}\), denote the set of pairs \((e,s)\) for which feasible phases exist with total \(s\) under external field \(e\), and with the following intrinsic alignment bit:
+\(b=0\) means all phases lie on one real line through the complex origin; \(b=1\) means they do not. In a bit-zero state, if at least one of \(e,s\) is nonzero, that line is the real axis: for nonzero \(s\) it must contain the total, and for nonzero \(e\) equation (2) itself forces \(e\) to lie on it. If both are zero one may rotate any aligned phases to lie on the real axis. Global rotation preserves the bit and all real coefficients.
+
+\begin{theorem}
+The following binary cotree transitions give exactly the sets \(X_H^0,X_H^1\), including for disconnected modules.
+
+\smallskip
+\noindent\emph{Leaf.} \(X_H^0=\{(e,s):s\in\{-1,1\},\ e\ne-s\}\), and \(X_H^1=\varnothing\).
+
+\smallskip
+\noindent\emph{Locked union.} If \(H=H_1\sqcup H_2\) and \(e\ne0\), then \((e,s)\in X_H^b\) if and only if there exist real \(s_1+s_2=s\) and bits \(b_i\) such that
+\[
+(e,s_i)\in X_{H_i}^{b_i},\quad b=b_1\vee b_2 .
+\tag{4}
+\]
+
+\smallskip
+\noindent\emph{Locked join.} If \(H=H_1\vee H_2\) and \(W=e+s\ne0\), then \((e,s)\in X_H^b\) if and only if there exist real \(s_1+s_2=s\) and bits \(b_i\) with
+\[
+(W-s_i,s_i)\in X_{H_i}^{b_i},\quad b=b_1\vee b_2 .
+\tag{5}
+\]
+
+\smallskip
+\noindent\emph{Free transitions.}
+The remaining cases are a union with \(e=0\), or a join with \(W=e+s=0\). Choose nonnegative real lengths \(r_i\) and bits \(b_i\), with child states
+\[
+(e_i,r_i)\in X_{H_i}^{b_i},\qquad
+e_i=\begin{cases}0 & \text{union},\\-r_i & \text{join}.\end{cases}
+\tag{6}
+\]
+Write \(R=|s|\). For \(b=0\), the necessary and sufficient additional conditions are \(b_1=b_2=0\) and the existence of signs \(\sigma_i\in\{-1,1\}\) with
+\[
+s=\sigma_1r_1+\sigma_2r_2 .
+\tag{7}
+\]
+For \(b=1\), the necessary and sufficient conditions are the weak triangle inequalities
+\[
+|r_1-r_2|\le R\le r_1+r_2
+\tag{8}
+\]
+and at least one of:
+\[
+\begin{array}{ll}
+\text{(i)} & b_1\vee b_2=1;\\
+\text{(ii)} & b_1=b_2=0,\quad r_1=0\ \text{or}\ r_2=0;\\
+\text{(iii)} & b_1=b_2=0,\quad r_1,r_2>0,\quad
+          |r_1-r_2|<R<r_1+r_2 .
+\end{array}
+\tag{9}
+\]
+In all transitions the existence of the stated child states and scalars is part of the criterion.
+
+Consequently a connected cograph \(G\) is nonrigid exactly when there exists real \(s\) with \((0,s)\in X_G^1\). Each \(X_H^b\) is a finite union of regions specified by rational linear equalities and weak or strict linear inequalities, and nonrigidity is recognizable by at most \(2^{O(n)}\) rational linear feasibility problems of \(O(n)\) variables and constraints each. In particular nonrigidity on cographs is in NP and rigidity is in coNP.
+\end{theorem}
+\begin{proof}
+The leaf statement follows from (2) with \(z_v=s\) real and \(a_v=1+e/s\).
+
+For a locked union, the external field is the same for both children and (3) forces each child sum to be real. A bit-zero child must align on the real line because its field is nonzero. Thus the total is the scalar sum, and the parent is noncollinear if and only if a child is, giving (4).
+
+For a join, denote the child complex sums by \(S_i\). The external field of child \(i\) is \(E+S-S_i=W-S_i\). Applying (3) to that child gives \(\Imi(\overline{S_i}(W-S_i))=0\), hence \(\Imi(\overline{S_i}W)=0\). In the locked case \(W\ne0\), both child sums are real, as are their fields \(W-s_i\). Neither child has both its field and sum zero, so aligned children again lie on the real line. Conversely, gluing such child phases with sums \(s_1+s_2=s\) produces exactly their required external fields. This proves (5).
+
+In a free union or free join, each child field is respectively \(0\) or \(-S_i\). Thus a child state with nonnegative total \(r_i\) as in (6) may be rotated independently to any total vector \(S_i\) of length \(r_i\). When \(r_i=0\), its field is also zero, and rotations are completely free. The only remaining aggregate condition is \(S_1+S_2=s\). Such a sum exists exactly under the weak triangle inequalities (8).
+
+For intrinsic alignment, a collinear parent cannot contain a noncollinear child. Its common line can be made the real axis (if \(s\ne0\) it is already that axis; if \(s=0\) the free case also has \(e=0\)). Thus alignment is equivalent to (7). Conversely, given (7), choose each aligned child's phases on the real axis and rotate to the specified signed total, as permitted even when its total is zero.
+
+A noncollinear child makes the whole parent noncollinear irrespective of the orientation used to realize (8), giving (i). If both children are aligned and some child total is zero, that child's common line may be rotated independently of the other nonempty child (which itself may also have zero total). This gives a noncollinear parent without changing either total, proving (ii). Finally, if both totals have positive length and both children are aligned, their common lines are the respective lines of their total vectors. These lines are different exactly when the triangle with side lengths \(r_1,r_2,R\) is nondegenerate, which is equivalent to the strict inequalities in (iii). At a weak-triangle equality, the lines coincide, including the case \(R=0,r_1=r_2\). This proves the exact exhaustive classification (9). All local equations are preserved by the specified rotations, since the external fields rotate together with the child sums in a free join, or are zero in a free union.
+
+These exact transitions establish the state recursion inductively. At the root the external field is zero, and any phase collection may be rotated so its total is real, giving the criterion for nonrigidity.
+
+For the computational assertion, choose one branch of the rules at each node, including the case of positive or negative value of a nonzero scalar, the alignment bits, sign choices in (7), the sign relating \(s\) and \(R=|s|\), and one permitted alternative of (9). Binary nodes have an absolute constant number of such choices. Each resulting conjunction of conditions is a rational linear system: replace \(|r_1-r_2|\le R\) with \(r_1-r_2\le R,r_2-r_1\le R\) and similarly for the strict inequalities; zero or positive lengths are linear conditions. A leaf disjunction and \(e\ne-s\) are split into their sign alternatives. There are \(O(1)\) variables and constraints per node and \(O(n)\) nodes. Projecting each system to \((e,s)\) gives a region specified by rational weak or strict linear inequalities, by Fourier--Motzkin elimination with the appropriate strictness. The finite union proves the stated representation.
+
+Each system can be tested in polynomial time by rational linear programming. To handle strict inequalities, introduce one common slack \(0\le t\le1\) and replace strict \(Ax<b\) by \(Ax\le b-t\), requiring a positive possible \(t\); ordinary weak systems need no slack. A feasible rational linear system has a polynomial-bit-size rational witness, by standard bounds for rational linear programming. Thus nonrigidity has a polynomial-size certificate consisting of branch choices and rational scalar states, or equivalently one may guess branches and run linear programming. The actual complex phases may require irrational coordinates; their exact existence is already guaranteed by the proven transition rules, so the certificate need not encode them. A binary cotree is constructible in polynomial time for a cograph by recursively disconnecting the graph or its complement. Enumerating all branch choices yields the stated deterministic \(2^{O(n)}\operatorname{poly}(n)\) recognition bound.
+\end{proof}
+
+\section{Scope}
+These results give explicit isomorphism-type classifications for all complete multipartite graphs and for clique/cycle-block graphs, and a finite linear-feasibility recognition theorem for all cographs. The general graph characterization remains open here; we make no claim of optimal computational complexity or of hardness for the cograph recognition problem. We do not assert stability or attraction of any Kuramoto equilibrium, and do not claim priority for the source's complete-graph or tree observations or its existential question. The proofs are analytic and combinatorial; no numerical search or formal verification is used. External priority remains provisional.
+
+\begin{thebibliography}{9}
+\bibitem{K} M. Khosravi, \emph{A problem on graph theory and complex numbers!}, MathOverflow 139906 (2013). \url{https://mathoverflow.net/questions/139906/a-problem-on-graph-theory-and-complex-numbers}.
+\bibitem{Lean} DanielZagaynov, Lean proof of the existential statement of MO139906 by the three-vertex path, Left to Solve (2026). \url{https://github.com/lefttosolve2/open-math-agents/pull/203299}.
+\bibitem{S} D. Sclosa, \emph{Kuramoto networks with infinitely many stable equilibria}, SIAM J. Appl. Dyn. Syst. (2023). \url{https://doi.org/10.1137/23M155400X}.
+\bibitem{Algebraic} \emph{Equilibria in Kuramoto oscillator networks: An algebraic approach}, arXiv:2111.02568. \url{https://arxiv.org/abs/2111.02568}.
+\bibitem{Blocks} \emph{On the characterization of families of synchronizing graphs for Kuramoto coupled oscillators}, particularly the block decomposition. \url{https://www.colibri.udelar.edu.uy/jspui/bitstream/20.500.12008/38656/1/CM09a.pdf}.
+\end{thebibliography}
+\end{document}
