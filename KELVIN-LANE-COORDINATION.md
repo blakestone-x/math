@@ -1,5 +1,27 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 16:55 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Scope/status only; unpublished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Davoodi 2612.47431v1 | All-cost one-color phase diagram, actual density and global edit stability | Published; distinct complementary sum/product remains open |
+| Gao–Li–Xie 2601.17314v1 | All-rank second primitive model | Published. Third primitive local complex reserved; exactness unresolved |
+| Wang–Wang 2612.43490v1 | Rank-five cyclic-flat extremum, explicit bounded-error leave | Published. Higher fixed ranks distinct |
+| Reiner 2612.47259v1 | Bounded-order cubic expander pairs, relative τ | Published stated scope |
+| Tuite 2612.48036v1 | Linear undirected-degree regularity threshold | Published; boundary existence not claimed |
+| Collevecchio–Nguyen–Thatcher 2612.47612v1 | Parent-independent sibling-controlled percolation | Published; original RWRE critical scope not claimed |
+| Leuridan 2612.02059v1 / Evans–Ouaki 2003.05009 | Stable inverse clock, finite hierarchy and continuum Gaussian field | Published; original regenerative embedding prior |
+| Kumar 2612.48283v1 | Finite Lq universal Toeplitz compactness | Published; L∞ prior |
+| Fu–Luo–Tian–Ye 2612.47485v1 | Cubic balance rank ≤3; higher binary rank | Rank3 published; beyond reserved for independent verification |
+| Ivanov–Xu 2612.44664v1 | Dimension-two strengthened discrete homotopy scope | Screening; higher-dimensional rounding blocked |
+| Salvador–Wood | Queue-number/treewidth lower exponent | Screening; different mechanism required |
+
+Observed main 87ebf9331956b551d3c0880fb0acce2998d5e678; older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 16:00 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact main and rolling 90-day plus older literature. Reservations expire after two hours.
 
 | Source | Scope | Status |

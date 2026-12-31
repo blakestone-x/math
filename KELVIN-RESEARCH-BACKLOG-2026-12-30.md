@@ -1,5 +1,24 @@
 # Kelvin research opportunity backlog — December 30, 2026
 
+### Live routing — 16:55 UTC, December 31
+
+Provisional source-level rankings, not proof of open status. Recheck exact current main, recent commits, last 90 days plus older primary sources before work and publication.
+
+| Priority | Distinct scope | Score |
+|---|---|---|
+| 1 | Davoodi 2612.47431v1: new genuinely coupled complementary two-color mechanism; all one-color fixed costs and global stability published | 96 |
+| 2 | Wang–Wang 2612.43490v1: fixed rank ≥6 and all-order packings; rank5 complete published | 94 |
+| 3 | Himwich 2612.49129v1: full higher-degree product explained variance (beyond established laws) | 94 |
+| 4 | Fu–Luo–Tian–Ye 2612.47485v1: stronger binary balance rank beyond 3; exact nontrivial boundary | 93 |
+| 5 | Inverse-Z 2601.17314v1: rank-five local middle exactness for third primitive all-rank model | 92 |
+| 6 | Chen–Su–Wu–Xiao 2612.48643v1: quantitative uniform higher Witt homology, collision jets | 92 |
+| 7 | Rank-three Emde–Boas: remaining matching-deficient and no-flag structural residuals | 90 |
+| 8 | Rowmotion MO519995: width-three reconstruction; check exact live overlap before reuse | 89 |
+| 9 | Aliaga 2612.39652v1: positive-measure Lipschitz-free space isomorphism; natural fiberwise route obstructed | 89 |
+| 10 | Salvador–Wood queue-number exponential treewidth lower bound; new method required | 88 |
+
+Duplicate stops: Freeman global seven-vertex theorem and Wang–Xu–Zhang L1 endpoint already on canonical main; Grünbaum rational (n3) claim by Ziegler dated Dec 29, no duplicate proof claim. Higher-dimensional Ivanov–Xu rounding not established; investigate only distinct rigorous mechanism. Current audited proofs are linked from the index and selected catalog. Older entries are historical, not renewed reservations.
+
 ### Live routing — 16:00 UTC, December 31
 
 Provisional routing estimates (not probabilities or declarations of open status); recheck exact current main, latest primary and rolling 90 days plus earlier literature before research and release. Existing strong prior and duplicate results are not to be rediscovered.

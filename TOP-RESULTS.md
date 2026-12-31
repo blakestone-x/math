@@ -1,5 +1,17 @@
 # Ranked research programs worth reading first
 
+## Selected Kelvin results — 31 December, 16:55 UTC
+
+- **[Complete clique-partition penalty phase diagram and global stability](Graph-Theory/Kelvin-Davoodi-One-Color-Clique-Partition-Critical-Cubic-Exact-Split-Envelope-20261231/Global-Fixed-Cost-Graphon-Edit-Stability-Strict-Density-Chords/README.md)**: Every fixed positive cost below 2: exact phases and global o(n²) edit rigidity; every open density chord lies strictly below its exact least concave majorant. Full all-cost scalar curve and two independent exact certificates are in the linked predecessor. Complementary sum/product limits remain open.
+- **[Canonical all-rank second inverse-Z primitive homology](Combinatorics/Kelvin-Inverse-Z-All-Rank-Second-Primitive-Point-Line-Incidence-Homology-20261231/README.md)**: For any rank r≥4 matroid and finite automorphism group, an elementary rank-selected point-line incidence-kernel complex concentrates in degree r−5, realizing the second primitive increment. Three independent audits; prior unimodality and operadic categorification credited.
+- **[Uniform bounded-order cubic expanders](Algebra/Kelvin-Reiner-Alternating-Symmetric-Cubic-Expanders-Bounded-Generator-Orders-20261231/README.md)**: Every A_n and S_n admits uniformly expanding cubic pairs with one involution and the other generator of uniformly bounded order. Fixed free product with relative property τ for the selected quotients; strengthens Reiner's new cubic construction.
+- **[Critical capacity criterion for sibling dependence](Probability/Kelvin-Collevecchio-Nguyen-Thatcher-Parent-Independent-Tree-Percolation-Critical-Capacity-Comparison-20261231/README.md)**: Parent-independent sibling-dependent percolation with explicit co-opening controls has uniform marginal-preserving survival comparisons and an exact electrical capacity criterion, even at criticality.
+- **[Uniform mixed-graph regularity threshold](Graph-Theory/Kelvin-Tuite-Linear-Undirected-Degree-Threshold-Total-Regularity-20261231/README.md)**: Every 2-geodetic mixed graph of excess ε and undirected degree r≥2ε is totally regular, independent of directed degree; necessary boundary conditions.
+- **[Wang–Wang rank-five cyclic-flat extremum](Combinatorics/Kelvin-Wang-Wang-Rank-Five-Cyclic-Flats-All-Large-Orders-Design-Leaves-20261231/README.md)**: All sufficiently large rank-five orders attain exactly 2+A5(n) cyclic flats; all maximizers paving. All-residue quintuple packing leave asymptotic with bounded remainder; higher ranks still open.
+- **[Finite-Lq composite Toeplitz compactness](Analysis/Kelvin-Kumar-Finite-Lq-Universal-Composite-Toeplitz-Critical-Compactness-20261231/README.md)**: For each finite q>1, universal boundedness is equivalent to individual compactness; stronger uniform compactness has a sharp vanishing-window criterion and distinct critical maps. Prior L∞ case credited.
+
+All are internally independently audited; external review and definitive historical priority remain pending.
+
 ## Selected Kelvin results — 31 December, 16:00 UTC
 
 - **[Hilbertian Lie covering classification — all Dynkin types](Algebra/Kelvin-Johari-Adjoint-Semisimple-Covering-Direct-Sum-Division-Fields-20261231/All-Hilbertian-All-Dynkin-Types/README.md)**: Over every char-0 Hilbertian field, proper adjoint-semisimple coverings exist exactly for reductive all-adjoint-semisimple algebras with center dimension at least two; all covers split and minimum is exact. Generic-torus prior credited, three cold audits.
