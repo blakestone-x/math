@@ -45,3 +45,5 @@ Rolling recent and historical searches for exact rank-five cyclic-flat extremum 
 **Odd orders n ≡ 3,5 (mod 6):** [Exact exceptional 36-edge correction](Exact-Odd-Steiner-Local-Quintuple-Packing-36-Edge-Correction/) determines the packing number for every sufficiently large order in both residues. Together with the all-even and five hard-odd progressions, this covers five full mod6 classes and five additional mod240 classes.
 
 **Finite reduction of the remaining hard residue:** [Bounded defect-kernel criterion and uniform upper 40](Odd-One-Finite-Defect-Kernel-And-Upper-Forty/) proves the exact eventual packing problem reduces to a fixed finite search in each modulus-240 class, with excess no greater than 40. The remaining minima have not yet been evaluated.
+
+**Low-excess exact classification:** [Regular component tiles and fourteen additional exact progressions](Odd-One-Low-Excess-Tile-Classification-Fourteen-Exact-Progressions/) completely determines feasibility at excesses 5,6,7 by pair-support residue and brings coverage of the hard odd residue to 19 of 40 progressions modulo 240. The 21 remaining minima are not claimed.

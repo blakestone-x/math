@@ -1,0 +1,10 @@
+# Verification
+
+- Prior canonical rank-five proof 87ebf9331956b551d3c0880fb0acce2998d5e678; low-defect proof f0d17705 (index 909); odd-good exact companion (index 911) and bounded-kernel upper40 companion credited.
+- Regular-component tile classification and u5 specialization independently cold reviewed by pure and fresh, FULL PASS; both independently reproduced the exact normalized incidence search. Pure directly enumerated all 158 labelled five-vertex defect graphs without symmetry reduction.
+- Full u5/u6/u7 checker and both explicit witnesses independently cold reviewed by pure and fresh, FULL PASS; fresh independently reconstructed all 212 orbits and exact witness counts. Root compiled and replayed the entire 242-line exact stdout with identical terminal counts (normalized final blank line only), and both witnesses PASS.
+- Complete exact integer tile checker covers 212 weighted defect graph orbit representatives: u5: h2..5 counts 0,1,2,7; u6: h2..6 counts 1,2,10,11,24; u7: h2..7 counts 0,2,8,36,48,60. Complete stdout included. The 60 h7 u7 cases represent 93,708 labeled weighted graphs. Every case ended normally.
+- Only u5 support residue 0, u6 residues 15 and 21, u7 residue 15 occur. Exact checker uses no optimization solver, floating arithmetic or time-limit inference.
+- Direct exact witness-139 counts: 225 distinct tetrahedra, 85 vertices, 327 positive support pairs, all local congruences and graph degrees divisible6. Direct witness-193 counts: 232,87,336 respectively. Witnesses are independent of low-excess exclusion checker.
+- Fourteen exact residue deductions independently checked by root: seven previous upper-table constructions, two explicit cycle witnesses, and five by disjoint addition of local kernels. Arithmetic and incidence checkers reproduce them; none overlap the five prior #909 progressions.
+- Scope explicitly excludes a complete u8 classification or evaluated minimum table; no numerical first valid order. No external peer-review or theorem-prover verification claim.
