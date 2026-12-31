@@ -1,0 +1,7 @@
+# Research record
+
+Date: 2026-12-31.
+
+Both frozen extreme (9,966 bytes) and critical penalized (7,547 bytes) arguments were independently reconstructed and audited by the research coordinator and a separate research reviewer. The checks covered independent scaled pair minima and second spacings, exact crossing-location uniformity, finite-route gap/cycle erasure, the tight finite set of competitive cross edges at the critical ratio, uniform fixed-endpoint homogeneous distances, and joint fluctuation/endpoint-path conditioning. No independence is asserted after conditioning on successful selection; the proof couples a reference independent path to the actual path with vanishing error.
+
+The source Dey–Kim arXiv:2611.17234v1 Theorem 1.4 is used only for the fixed-gap homogeneous internal result and is directly credited. Classical exponential order statistics and finite quotient shortest paths are standard. Historical and last-90-day focused searches for weakly coupled finite-block first passage, quotient edge minima and internal fluctuations identified no exact result; direct AIRR (5,021 entries) and WRS (14,045 entries) checks included the unrelated spatial interface acceleration title. The two earlier immutable companion results are cited. Five-page manuscript compiled twice without warnings, visually inspected. This packet does not assert kappa=0 or disconnected limiting endpoint types.
