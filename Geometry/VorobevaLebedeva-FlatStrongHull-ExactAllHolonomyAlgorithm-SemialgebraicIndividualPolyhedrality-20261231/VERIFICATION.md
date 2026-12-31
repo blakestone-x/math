@@ -1,0 +1,8 @@
+# Research record
+
+- Primary: Vorobeva and Lebedeva, *Convex hulls in polyhedral spaces*, [arXiv:2612.48072v1](https://arxiv.org/html/2612.48072v1), dated 2026-12-30; direct Theorem 2 and Section 5 (lines 188–230). This earlier work proves finite-holonomy equivalence/structure with an unknown stabilizer and gives special infinite-holonomy counterexamples. We do not claim those earlier results.
+- Mirzaie–Rezaie 2022, [DOI 10.36890/iejg.1046707](https://doi.org/10.36890/iejg.1046707), Theorem 3.1, supplies earlier convex-component lifting in compact flat manifolds. Ge 1993 supplies the standard effective multiplicative-relation lattice algorithm.
+- Two independent mathematical reconstructions and a direct source audit covered the orbit hull, stabilizer-growth invariant, exact finite nearest-lift test, torus closure and semialgebraicity, recovery of an algebraic soul splitting, individual polyhedrality and finite-holonomy bound.
+- Search date 2026-12-31: ongoing exact author/source/topic searches against AIRR live catalog (5,021 entries), WRS (14,045), own repository, plus focused recent and historical literature. No equivalent terminating algorithm or individual criterion located; predecessor results as above credited.
+- The theorem concerns closed strong hulls of finite sets in free properly discontinuous Euclidean quotients. Real-data characterization is structural; the effective algorithm assumes algebraic deck matrices/lifts and promised manifold action. It is not a complexity-time bound and not a claim for curved or nonclosed hulls.
+- Five-page TeX compiled twice with no warnings. All five pages inspected. No numerical or software implementation is claimed; the mathematical algorithms are exact.

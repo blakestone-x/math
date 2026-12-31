@@ -1,0 +1,8 @@
+# Research record
+
+- Primary source: Gopinath Sahoo, arXiv:2612.48747v1 (31 December 2026), exact Conjecture 9.3 and global kernel relaxation discussion in Section 9, lines 444–468 of the source HTML. The source's Theorem 3.1, Proposition 3.2 and Proposition 9.2 are credited. Its Remark 9.4 already distinguishes the directed triangle for the spectral radius.
+- Historical priority: Gregory–Kirkland–Shader, DOI 10.1016/0024-3795(93)90281-R; Deng–Li–Shader–So 2017 draft explicitly proves the unweighted skew maximum and switching rigidity. Bojan Mohar, arXiv:2611.10862v1, Eq. (6.3), gives deterministic transitive spectrum at the sixth-root normalization. No claim of novelty on those antecedents.
+- 31 December 2026 prior gate: focused exact title/author/arXiv and broader positive weighted Hermitian tournament extremum, Pick/skew endpoint searches; own live GitHub exact source zero, raw AIRR 5,021 and WRS 14,045 exact source/keyword records zero. No matching positive-real-part extremal theorem located.
+- Independent mathematical audit: root reviewer and separate prior lane checked the complete weighted proof, including sign-flip inequality, phase sorting with zeros, exact implicit root and top-vector simplicity, equality and zero-real-parameter switching, signed-amplitudes kernel inequality. No proof gaps identified. No formal Lean claim.
+- Reproduction: `python check.py` runs deterministic numerical diagnostics and checks the predicted equality counts for positive a. The paper is self-contained and computation is not part of its proof. Exact formulas follow algebraically.
+- PDF compiled twice with pdfLaTeX, final source rendered on all four pages and visually checked.
