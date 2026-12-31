@@ -913,3 +913,17 @@ These reservations are advisory, not priority claims. Other fleets' actual cover
 | Mathematical physics | Su–Liu 2612.46419v1 | Thermal Sobolev inverse, all high-s references; lower regularity | High-s reserved for packet; lower range reserved for review |
 | Probability | Collin–Popov 2612.46298v1 | Optimal discrete b-net gap and high-time no-covered-disk coefficient | Reserved for independent verification |
 | Probability | Basu–Dhar–Kozma–Velusamy 2612.47168v1 | Rooted volume-adaptive return tail beyond 1D prior | Reserved for packet; old v1 correction scoped |
+
+## Current scope reservations, 2026-12-31 09:49 UTC
+
+| Lane | Source / scope | Status |
+|---|---|---|
+| Flagship convex geometry | Jarry–Bolduc 2612.30920 Conj. 2.6, last four-distinct axial marker + actual cutter branch | Broad unequal interval independently audited, sixth-distinct-row maximum category under separate exact audit; full unresolved |
+| PDE / probability | Foondun 2612.49074 v1, smooth variable-order bounded forcing and positive occupation below order one | Fractional slab barrier candidate under independent review; source analytic full-range unbounded forcing and above-one smooth work credited |
+| Algebraic combinatorics | Jike Liu 2612.49094 v1 Conj. 7.1, Grothendieck order, row-paired contractions | Active; full conjecture unresolved; exact finite-variable exploration no counterexample to date |
+| Probability | Campbell–Perales–Popa 2612.48868 v1, all-parameter Ewens subset images | [Audited](Probability/Kelvin-Campbell-Perales-Popa-Ewens-Subset-Strong-Rayleigh-20261231/README.md); independent-list all-dimension sufficiency at alpha>=1/2 remains open here; no duplicate weighted same-list claim |
+| Group theory | Loukaki 2610.21600 and strong mappings | [All coordinate signs](Group-Theory/Kelvin-All-Coordinate-Signs-Odd-Commuting-Involutions-Strong-Mappings-20261231/README.md); [binary paired involutions](Group-Theory/Kelvin-Homocyclic-Binary-Signed-Involution-Pairs-Nonlinear-Mappings-20261231/README.md); [finite-field shear classification and small binary groups](Group-Theory/Kelvin-Finite-Field-Pairwise-Annihilating-Shears-And-Binary-Commuting-Subgroups-20261231/README.md) all audited, not general arbitrary-list theorem |
+| Convex geometry | Feng–Hu–Shan 2612.49016 v1, three-pair negative Lp Minkowski | [Fixed exponent and arbitrary masses](Geometry/Kelvin-Feng-Hu-Shan-Planar-Three-Pair-Exact-Mass-Discriminant-20261231/README.md), [global co-monotone and symmetric paths](Geometry/Kelvin-Feng-Hu-Shan-Planar-Three-Pair-Exact-Mass-Discriminant-20261231/Co-Monotone-And-Symmetric-Global-Exponent-Bifurcation/README.md) audited; general nonsymmetric non-co-monotone paths not classified |
+| Functional analysis | Bonich–Carando–Mazzitelli 2612.47582 v1 | [Repaired quantitative result](Functional-Analysis/Kelvin-Bonich-Carando-Mazzitelli-Quantitative-Fourier-Constants-20261231/README.md); false mixed-infinity exact identity was rejected before publication |
+
+Duplicate/priority stops: Putievskiy base fixed extreme ladders already in shared repo (distinct all-index relative/secular companion retained); Pafis–Tziotziou uniform vertex increment already covered by stronger canonical polynomial result; Hoque–Kalita 2612.48779 Q1.2 exceptional triples already treated by Miyazaki–Terai (2014) and Le–Scott (2026). No duplicate solve claims. All open/novelty labels are provisional pending up-to-date primary and external review.
