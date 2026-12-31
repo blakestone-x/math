@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A bounded-error probabilistic real-time one-counter recognizer for the Say--Yakaryilmaz labelled language $L_2$}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the labelled language $L_2$ described by Say and Yakaryilmaz in their discussion of an earlier quantum-versus-probabilistic separation, we construct a probabilistic real-time one-counter automaton with perfect completeness and nonmember acceptance at most $1/2$. A final-state randomization gives two-sided error $1/3$. The key is that a successful check of either projected component leaves the counter exactly zero, so each block can be tested with a fresh random choice.
+\end{abstract}
+
+\section{The language}
+We use the language of \cite[Fig.~2, Sect.~3]{sy}, attributed there to Bonner, Freivalds and Kravtsev \cite{bfk}. Let $\Sigma=\{a,b,0,1,2,3,4,5\}$. For $w\in\Sigma^*$ define
+\[
+ d_A=|w|_0-|w|_1,\quad e_A=|w|_2,\qquad
+ d_B=|w|_3-|w|_4,\quad e_B=|w|_5.
+\]
+The $A$-projection erases all letters other than $0,1,2,a$; call it valid if it belongs to $\{0,1\}^*a\{2\}^*$. Type $A_1$ means valid with $d_A=0$; type $A_2$ means valid with $e_A>0$ and $d_A=e_A$. Type $A_3$ comprises all other words. Define the $B$-types by relabelling $0,1,2,a$ to $3,4,5,b$. In particular, each word has exactly one type on each side.
+
+The labelled language $L_2$ is the set of strings
+\[
+ w_1cu_1\cdots w_ncu_n,\qquad
+ n\ge1,\quad w_i\in\Sigma^*,\quad u_i\in\{d,e\},
+\]
+subject to the following requirements for every block:
+\[
+\begin{array}{c|cc}
+\text{label}&A\text{-type}&B\text{-type}\\ \hline
+ d&1&2\\
+ e&2&1
+\end{array}
+\]
+The table ensures that each $w_i$ lies in the source's $L_1=(A_1\cap B_2)\cup(A_2\cap B_1)$. In \cite[Sect.~3]{sy}, the authors identify a gap in the earlier claimed unrecognizability of this language by bounded-error probabilistic real-time one-counter automata. We give an explicit recognizer for exactly the displayed labelled language. This distinction matters: Kravcevs's 2006 thesis \cite[Eq.~4.8]{thesis} uses a variant whose final block has no label. The original SOFSEM paper was not available in full for comparison; no refutation of its exact formulation or of the thesis variant is asserted here.
+
+\begin{theorem}
+A probabilistic real-time one-counter automaton accepts every member of $L_2$ with probability one, and every nonmember with probability at most $1/2$. Consequently, $L_2$ is recognized by an automaton of that model with two-sided error at most $1/3$.
+\end{theorem}
+
+\section{Construction and proof}
+The source's probabilistic model \cite[Sect.~2]{sy} has finite control and a signed integer counter initialized to zero. Each transition consumes one input symbol (including endmarkers), tests zero/nonzero status, and increments the counter by an element of $\{-1,0,1\}$. Acceptance depends on the state reached after the right endmarker. Our construction fits even the simple version of this model by the source's Fact~1; no stationary movement or counter reset is needed.
+
+\paragraph{Control.}
+Enforce the regular format $(\Sigma^*c\{d,e\})^+$ with a finite-state phase tracker. Every malformed use of $c,d,e$ goes to a permanent rejecting state. Track whether at least one complete label has been read and whether any symbol has occurred since the most recent label, including letters of an ignored projection. The right endmarker is admissible only just after a completed label. In particular, an unfinished trailing block is rejected even if its letters were all ignored by the selected projection.
+
+On the left endmarker, choose side $A$ or $B$ with equal probabilities. The counter is initially zero.
+
+\paragraph{Side tester.}
+In mode $A$, ignore letters outside the $A$-projection in the block, and enforce its projected syntax with finite control. Increment on $0$ and decrement on $1$ before the unique delimiter $a$. On the delimiter, test whether the counter is zero. If so, enter the type-1 candidate state; every legal suffix $2$ leaves the counter zero. If not, enter the type-2 candidate state; decrement on each legal $2$ and set a suffix-nonempty flag.
+
+At the block delimiter $c$, accept the selected projection as type 1 if its type-1 state and syntax are valid, or as type 2 if its type-2 state and syntax are valid, its suffix flag is true and the counter is zero. Otherwise go to the permanent rejecting state. These checks exactly decide the selected projection's type. In either successful case the counter is now zero. Record the selected type in the state, with no counter update. The side-$B$ tester is identical after relabelling.
+
+\paragraph{Label and next block.}
+At the symbol following $c$, check that the stored selected type matches the corresponding table entry. On mismatch reject permanently. On a match, use this very transition to choose the next side with equal probabilities and initialize its finite-control phase. The counter is already zero, and no increment is needed. The global format tracker records that a label has been completed. If the next symbol is the right endmarker, accept; otherwise begin processing the next block. Every branch in the rejecting state consumes the rest of the input without leaving that state.
+
+\paragraph{Correctness.}
+On a member, the global format is valid and every block has both prescribed types. Every side choice therefore succeeds, the counter is zero at each label, and every computational branch accepts.
+
+On a nonmember with malformed global format, every branch rejects. Otherwise take the first block with a wrong type pair relative to its label. All preceding blocks have the right pair, so every branch reaches this block and the new fair side choice has the specified distribution. At least one side is incorrect and, if chosen, is guaranteed to reject by the exact tester and label comparison. Therefore rejection occurs with probability at least $1/2$. Later blocks cannot rescue rejected branches.
+
+This proves perfect completeness and nonmember acceptance at most $1/2$. Finally, for paths that would accept at the right endmarker, replace their terminal acceptance by acceptance with probability $2/3$. Members now have acceptance $2/3$, while nonmembers have acceptance at most $(2/3)(1/2)=1/3$, as claimed. All transition probabilities sum to one.\hfill$\square$
+
+\section{Scope}
+The construction directly answers the issue raised in \cite[Sect.~3]{sy} concerning the reported impossibility for their particular labelled $L_2$. The unlabelled-final-block variant in \cite[Eq.~4.8]{thesis} is outside this theorem. It relies on the visible labels and perfect-completeness checks to avoid accumulation of errors over arbitrarily many blocks. It does not assert a general simulation of quantum real-time one-counter automata. In particular, the distinct perfect-soundness quantum result for $L_3$ in \cite[Theorem~2]{sy} is untouched.
+
+\begin{thebibliography}{9}
+\bibitem{sy} A. C. Cem Say and A. Yakaryilmaz, \emph{Quantum counter automata}, International Journal of Foundations of Computer Science (2012), DOI \href{https://doi.org/10.1142/S012905411250013X}{10.1142/S012905411250013X}; arXiv:1105.0165v2 (2011), \url{https://arxiv.org/abs/1105.0165v2}.
+\bibitem{bfk} R. Bonner, R. Freivalds and M. Kravtsev, \emph{Quantum versus probabilistic one-way finite automata with counter}, SOFSEM 2001: Theory and Practice of Computer Science, LNCS 2234, 181--190 (2001), \href{https://doi.org/10.1007/3-540-45627-9_15}{DOI 10.1007/3-540-45627-9\_15}.
+\bibitem{thesis} M. Kravcevs, doctoral thesis (2006), Eq.~4.8, pp.~72--73, University of Latvia repository, \url{https://dspace.lu.lv/server/api/core/bitstreams/e826c1ea-cc3d-469e-9d67-6a4f3db16c62/content}.
+\end{thebibliography}
+\end{document}
