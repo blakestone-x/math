@@ -1,0 +1,9 @@
+# Verification and scope
+
+Two nonauthor reviewers (an independent referee and root reviewer) independently gave analytical PASS on December 31, 2026. Both verified the exact rank-sum formula for rectangular cross blocks, including indefinite retained matrices; defect support counting; deletion-neighbor marks ensuring the unmarked retained component is an entire original block; and all rank/constant inequalities. The earlier strict-rank and radius-three graph closure lemmas had separately passed two independent reviews.
+
+The original source is [Das–Sudakov–Vieira, arXiv:1408.3496v2](https://arxiv.org/pdf/1408.3496v2), Section 6, with the disjoint-family bound Theorem 1.4 and common-core deletion prior credited. The all-block rank≥half assertion is taken from the pinned earlier [unrestricted sharp leading coefficient theorem](https://github.com/blakestone-x/math/tree/8637b5187a24d9b34b8b9bd32d30bb1c463bbdd6/Combinatorics/Das-Sudakov-Vieira-ThreeAlmostFisher-AsymptoticallySharp-Coefficient-20261229); both reviewers directly verified its scope. The bipartite companion supplies the strict positive semidefinite binary rank lemma and local graph closure. No false range-inheritance assumption about an indefinite retained principal submatrix is used: deletion-neighbor marking guarantees the isolated block is a block of the original matrix.
+
+The proof is analytic. No numerical certificate, formalization, external acceptance or priority claim. The constants are explicit sufficient bounds, not optimal. The theorem covers arbitrary sublinear odd-cycle transversal classes and does not prove the full unrestricted historical question.
+
+Integration root: direct primary and current/older overlap checks refreshed 31 December 2026; standalone manuscript compiled twice and all rendered pages inspected. No external peer-review assertion.

@@ -1,0 +1,5 @@
+# Verification
+
+Two independent analytical reviews reconstructed the theorem and passed the endpoint arguments, including strong continuity of translations, simple approximation on the joint product, a.e. section integrability by the Bochner L¹ Fubini theorem, invariance under product-null modifications, the exact identity KJ=I, atomless probability-space transport, pointwise reverse complementability, and countable ℓ∞ absorption. No numerical experiment or formal proof-assistant verification is claimed. The prior subset projection and ball isomorphism are explicitly cited (Aliaga arXiv:2507.12119v2, Proposition 3.6 and Lemma 3.9). This is an endpoint extension of the finite-exponent companion, not a separate source-question resolution or an unamplified result. No unconditional priority claim is made.
+
+Integration root: direct primary and current/older overlap checks refreshed 31 December 2026; standalone manuscript compiled twice and all rendered pages inspected. No external peer-review assertion.
