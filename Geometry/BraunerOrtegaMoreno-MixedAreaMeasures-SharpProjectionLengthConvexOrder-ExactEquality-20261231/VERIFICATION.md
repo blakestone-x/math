@@ -1,0 +1,8 @@
+# Research record
+
+- This is the mixed/length companion to the immutable ordinary squared-projection beta paper at commit d786aa58b99127a1d7f15dbbe1a3b5b5e7275e3b.
+- Primary sources: Brauner–Ortega-Moreno [arXiv:2612.48972v1](https://arxiv.org/html/2612.48972v1), especially Section 1.1 face formula and Section 4.6 nonsharp cap/quadratic examples, and Dare [arXiv:2612.16501v1](https://arxiv.org/html/2612.16501v1) Theorems 2.1/2.2 and Proposition 2.5, ordinary covariance characterization and strictness. Those results are prior.
+- Independent mathematical reconstructions checked all polarized positive semidefinite identities by coefficientwise Cauchy–Binet, the quantitative Stein residual, polynomial equality of laws, radial ratio monotonicity on both sides of the zero of drift, endpoint expansions and derivative signs, C¹ field at zero, strict affine/hinge deficit and Stieltjes decomposition, and ordinary affine-span normal-cone Gaussian factorization.
+- Search date 2026-12-31: focused historical/recent mixed area measure, beta moment, radial increasing-convex comparison and projection moment result searches; raw AIRR and WRS current source/author/topic checks and own repository. No exact mixed/radial comparison located. Ordinary rank-two covariance is not a new claim.
+- Scope: arbitrary j mixed convex arguments and the remaining ball factors, positive mixed measure mass. Projection-length increasing convex order, not first-order stochastic dominance. Exact equality by covariance deficit for arbitrary mixed arguments; geometric affine-span characterization only for repeated ordinary K.
+- Five pages, two-pass TeX compile warning-free, all pages visually inspected. No numerical assumptions.
