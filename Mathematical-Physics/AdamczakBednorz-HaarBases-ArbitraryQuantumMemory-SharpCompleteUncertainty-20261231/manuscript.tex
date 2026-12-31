@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\KL}{\mathrm D}
+\title{Sharp First-Order Entropy Uncertainty for Independent Haar Bases\\
+with Arbitrary Quantum Memory}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Adamczak, Adam Bednorz, Witold Bednorz, and Godlewski ask for a matching lower bound on the complete relative-entropy uncertainty coefficient of independent Haar bases. For every fixed number $L\ge2$ of bases we prove that this coefficient converges in probability to $L/2$ as the dimension tends to infinity. The bound is uniform over all finite-dimensional quantum memories and all mixed bipartite inputs. It matches their maximally entangled upper bound and resolves the first-order mixed-memory question. The proof transfers independent Gaussian matrix estimates through the polar decomposition, clips the Gaussian tail before conditioning, and uses two relative-reference trace exponential inequalities to handle the clipped part and the small centered excess separately. In the process we prove an $O(N^{-1/2})$ expectation bound for the centered Haar unistochastic matrix. We obtain a non-sharp uncertainty deficit rate and an analogous sharp limit for sparsely perturbed mutually unbiased bases.
+\end{abstract}
+\section{The uncertainty problem}
+Let $A=\mathbb C^N$ with $N\ge2$. For an orthonormal basis $U_i$ of $A$, let $E_i$ denote the dephasing (pinching) in that basis, tensored with the identity on a finite-dimensional memory system $B$. Put
+\[
+ E_0(\rho)=u=\frac{I_A}{N}\otimes\rho_B,
+ \qquad d=\KL(\rho\|u),\qquad F_i=\KL(\rho\|E_i\rho),
+\]
+where $\KL$ is Umegaki relative entropy with natural logarithms. The complete coefficient of Adamczak--Bednorz--Bednorz--Godlewski \cite[Section 8.1, equations (8.1)--(8.2)]{ABBG} is
+\[
+ q_{\rm c}(\mathcal U)=
+ \inf_{B,\rho:\,d>0}\frac{\sum_{i=1}^L F_i}{d}.
+\]
+The dimension of $B$ is unrestricted among finite integers, and $\rho$ can be mixed. The source obtains the universal upper bound $q_{\rm c}(\mathcal U)\le L/2$, by evaluating the ratio on a maximally entangled pure state \cite[Proposition 8.1]{ABBG}. It notes that a matching lower bound for general mixed memories remains open (Sections 8 and 9).
+
+\begin{theorem}[Complete Haar uncertainty]\label{thm:main}
+For fixed $L\ge2$, let $\mathcal U$ consist of $L$ independent Haar bases in $\mathbb C^N$. Then
+\[
+ q_{\rm c}(\mathcal U)\xrightarrow{\PP}\frac L2.
+\]
+More quantitatively, for sufficiently large $N$,
+\[
+ 0\le \frac L2-q_{\rm c}(\mathcal U)
+   =O_{\PP}\!\left(\frac{\log\log\log N}{\log\log N}\right).
+\]
+The estimate is simultaneous for all finite memory dimensions and all joint density matrices.
+\end{theorem}
+Here $O_{\PP}(a_N)$ denotes stochastic boundedness after division by $a_N$. The displayed rate is an upper bound on the deficit, not an optimal higher-order correction. Our probability statements do not assert almost-sure convergence.
+
+The proof differs from one-system or pure-input arguments: it controls the error in the noncommuting relative-entropy chain uniformly even for arbitrarily small positive $d$. This is essential for the infimum defining $q_{\rm c}$. We use the complete approximate-tensorization framework of Gao--Rouz\'e \cite{GR} and the related approaches of Bardet--Capel--Rouz\'e \cite{BCR} and LaRacuente \cite{LaR}; our new step is a Gaussian polar clipping construction combined with two reference-dependent entropy inequalities.
+
+\section{A trace-exponential bound with an arbitrary reference}
+For a positive definite density $v$ and a Hermitian matrix $W$, write
+\[
+ \|W\|_v^2=\int_0^\infty\Tr W(v+sI)^{-1} W(v+sI)^{-1}\,ds.
+\]
+This is the square of the inverse Bogoliubov--Kubo--Mori weighted norm, with our subscript convention. The useful order comparison is
+\[
+ v\ge c u\quad\Longrightarrow\quad
+ \|W\|_v^2\le c^{-1}\|W\|_u^2,\qquad c>0.
+ \tag{1}\label{eq:order}
+\]
+Indeed, resolvent order gives $(v+sI)^{-1}\le(cu+sI)^{-1}$. The integrands are quadratic forms in $\operatorname{vec}(W)$ of the corresponding positive tensor products of the resolvents and their transposes. Positive tensor products preserve this order. Integrating and substituting $s=ct$ gives \eqref{eq:order}; see also \cite[Lemma 2.1]{GR}.
+
+For density matrices $z,u$ with $z\le m u$, $m>1$, Gao--Rouz\'e's weighted norm inequality \cite[Lemma 2.2]{GR} is
+\[
+ k(m)\|z-u\|_u^2\le\KL(z\|u),
+ \qquad k(m)=\frac{m\log m-m+1}{(m-1)^2}.
+ \tag{2}\label{eq:k}
+\]
+One may obtain it directly by twice differentiating the relative entropy on the segment $u+t(z-u)$: its second derivative is $\|z-u\|_{u+t(z-u)}^2$. Since this reference is bounded above by $(1+t(m-1))u$, resolvent comparison in the opposite direction gives a lower bound $(1+t(m-1))^{-1}\|z-u\|_u^2$. Integrating against $(1-t)$ on $[0,1]$ proves \eqref{eq:k}. In particular $k(N)\sim (\log N)/N$.
+
+\begin{lemma}[Two-reference estimate]\label{lem:bmv}
+Let $v,w$ be positive definite densities satisfying $w\le Mv$ with $M\ge1$. For every density $x$ and every real $p\ge2$,
+\[
+ \Tr x(\log w-\log v)
+ \le\frac{\KL(x\|v)+C_p M^{p-2}\|w-v\|_v^2}{p},
+ \qquad C_p=\frac{p(p-1)}2.
+ \tag{3}\label{eq:tworef}
+\]
+\end{lemma}
+\begin{proof}
+Put $H=\log w-\log v$, $Z(t)=\Tr\exp(\log v+tH)$. Thus $H\le(\log M)I$, and $Z(0)=Z(1)=1$. Lieb's triple-matrix trace inequality \cite[Theorem 7]{Lieb}, in the same form employed in the proof of \cite[Theorem 5.4]{GR}, gives
+\[
+ Z(2)=\Tr\exp(\log w-\log v+\log w)
+ \le\int_0^\infty\Tr w(v+sI)^{-1}w(v+sI)^{-1}\,ds
+ =1+\|w-v\|_v^2.
+ \tag{4}\label{eq:lieb}
+\]
+For the equality on the right, expand $w=v+(w-v)$, use $\Tr(w-v)=0$, and use $\int_0^\infty v(v+sI)^{-2}\,ds=I$.
+
+Stahl's theorem for the Bessis--Moussa--Villani conjecture \cite{BMV}, applied to the Hermitian matrices $\log v$ and $(\log M)I-H\ge0$, represents $Z(t)$ as
+\[
+ Z(t)=\int e^{th}\,d\mu(h),\qquad t\ge0,
+\]
+with $\mu$ a positive probability measure supported on $h\le\log M$. Indeed, translate the nonnegative Laplace variable of the BMV representation by $h=\log M-b$. The mass is $Z(0)=1$. Writing $r=e^h$, we have $0\le r\le M$, $\int r\,d\mu=1$, and
+\[
+ \int(r-1)^2\,d\mu=Z(2)-1.
+\]
+For real $p\ge2$ the scalar Taylor remainder on $[0,M]$ gives
+\[
+ r^p-1-p(r-1)\le C_p M^{p-2}(r-1)^2.
+\]
+Integration, \eqref{eq:lieb}, and $\log(1+a)\le a$ for $a\ge0$ yield
+\[
+ \log Z(p)\le C_p M^{p-2}\|w-v\|_v^2.
+\]
+Finally the Gibbs relative-entropy variational inequality
+$\Tr x(pH)\le\KL(x\|v)+\log Z(p)$
+proves \eqref{eq:tworef}. All constants are independent of dimension and depend on $p$ only as displayed.
+\end{proof}
+
+\section{Gaussian polar comparison and clipping}
+Let $Q_{ab}=|U_{ab}|^2$ for an $N\times N$ Haar unitary $U$. Write $J$ for the $N\times N$ matrix with every entry $1/N$, the orthogonal projection onto the constant vectors. Norms of real matrices below are Euclidean operator norms, also denoted $\|\cdot\|_{\op}$.
+
+\begin{lemma}[Polar comparison]\label{lem:polar}
+There is an absolute $c>0$ such that for all sufficiently large $N$, one can couple $U$ to an independent positive polar factor $P$ with $G=UP$ a matrix of independent standard circular complex Gaussian entries, in such a way that
+\[
+ S:=\frac1N\EE[|G|^2\mid U]=J+c_N(Q-J),
+ \qquad c\le c_N\le1.
+ \tag{5}\label{eq:polar}
+\]
+Here $|G|^2$ is entrywise squared modulus, and $c_N$ is deterministic. Consequently
+\[
+ \EE\|Q-J\|_{\op}=O(N^{-1/2}),
+ \qquad N\max_{a,b}Q_{ab}=O_{\PP}(\log N).
+ \tag{6}\label{eq:haar-norm}
+\]
+\end{lemma}
+\begin{proof}
+Start with the independent Gaussian matrix $G$. Its almost surely unique right polar decomposition has $P=(G^*G)^{1/2}$ and $U$ Haar independent of $P$: conditional on $P$ the law of $U$ is left invariant by left-unitary invariance of $G$. The law of $P$ is conjugation invariant by right-unitary invariance of $G$.
+
+Set $a=\EE |P_{jj}|^2$ and $b=\EE |P_{kj}|^2$ for $k\ne j$, independent of the chosen indices by permutation symmetry. Diagonal unitary conjugation gives $\EE[P_{kj}\overline{P_{\ell j}}]=0$ for $k\ne\ell$. Also $a+(N-1)b=\EE(P^2)_{jj}=N$. Therefore
+\[
+ \EE[|G_{ij}|^2\mid U]=aQ_{ij}+b(1-Q_{ij}),
+ \quad S-J=\frac{a-b}{N}(Q-J).
+\]
+
+We verify that $a-b$ is bounded below by a constant times $N$. The Gaussian moments satisfy
+\[
+ \EE\Tr P^2=N^2,\quad
+ \operatorname{Var}(\Tr P^2)=N^2,\quad
+ \EE\Tr P^4=2N^3.
+\]
+The last identity sums squared inner products of columns: each diagonal squared column norm has expectation $N(N+1)$ and each off-diagonal squared inner product has expectation $N$. By Chebyshev's and Markov's inequalities the event
+$\Tr P^2\ge N^2/2$, $\Tr P^4\le 8N^3$ has probability at least $1/2$ for sufficiently large $N$. Schatten norm interpolation gives
+\[
+ \Tr P\ge\frac{(\Tr P^2)^{3/2}}{(\Tr P^4)^{1/2}}.
+\]
+Thus $\EE\Tr P\ge c_1N^{3/2}$ for an absolute $c_1>0$. Jensen and symmetry imply
+$a\ge(\EE\Tr P/N)^2\ge c_1^2N$, while $0\le b\le N/(N-1)\le2$. It follows that $c_N=(a-b)/N$ is bounded below by a positive constant for large $N$, and above by one.
+
+Lata\l{}a's independent-entry norm theorem \cite{Latala} states that for a matrix $X$ with independent centered real entries,
+\[
+ \EE\|X\|_{\op}\le C\left[
+ \max_i\sqrt{\sum_j\EE X_{ij}^2}
+ +\max_j\sqrt{\sum_i\EE X_{ij}^2}
+ +\Big(\sum_{ij}\EE X_{ij}^4\Big)^{1/4}
+ \right].
+ \tag{7}\label{eq:latala}
+\]
+In our Gaussian model the independent centered entries $|G_{ij}|^2-1$ are centered mean-one exponentials, and have fixed second and fourth moments. Hence
+$\EE\||G|^2-1\|_{\op}=O(\sqrt N)$, where the subtraction here is entrywise. Conditional Jensen in \eqref{eq:polar} yields
+\[
+ \EE\|Q-J\|_{\op}
+ \le\frac{\EE\||G|^2-1\|_{\op}}{N c_N}=O(N^{-1/2}).
+\]
+Finally each $Q_{ij}$ has the Beta$(1,N-1)$ law by the Gaussian construction of a uniform complex unit vector. For $0\le v\le N$,
+$\PP(NQ_{ij}>v)=(1-v/N)^{N-1}\le e^{-v/2}$.
+A union bound over $N^2$ entries proves the second estimate, including $N\max Q_{ij}\le C\log N$ with probability tending to one for an absolute constant $C$.
+\end{proof}
+The first estimate of \eqref{eq:haar-norm} alone is not sufficient for arbitrarily high moment parameters in Lemma~\ref{lem:bmv}, because the maximum overlap factor grows like $\log N$. We therefore clip in the independent Gaussian model before taking the conditional expectation.
+
+\begin{lemma}[Clipped overlap matrices]\label{lem:clip}
+For sufficiently large $N$, set $K=(\log\log N)^2$. From $S$ in \eqref{eq:polar}, one can construct two doubly stochastic matrices $A,A'$ and a centered matrix $D$ with
+\[
+\begin{gathered}
+ A\ge J/2,\qquad A'\ge 3J/4,\qquad
+ A'=J+\beta_N(Q-J),\quad \beta_N=c_N/4,\qquad A'-A=D/4,\\
+ M_g:=N\max A_{ij}=O(K),\quad M':=N\max A'_{ij}=O_{\PP}(\log N),\\
+ \|A-J\|_{\op}=O_{\PP}(N^{-1/2}),\qquad
+ \|D\|_{\op}=O_{\PP}(e^{-K/4}N^{-1/2}).
+\end{gathered}
+\tag{8}\label{eq:clip}
+\]
+The inequalities involving $J$ are entrywise. $D$ has zero row and column sums. In particular, $\beta_N$ is bounded below by an absolute $\beta_0>0$.
+\end{lemma}
+\begin{proof}
+Split $S=T+B_1$ with
+\[
+ T_{ij}=N^{-1}\EE[\min(|G_{ij}|^2,K)\mid U],
+ \quad (B_1)_{ij}=N^{-1}\EE[(|G_{ij}|^2-K)_+\mid U].
+\]
+Center the two pieces by
+\[
+ C=(I-J)T(I-J),\qquad D=(I-J)B_1(I-J).
+\]
+Then $C+D=S-J$ because $S$ is doubly stochastic. Since $0\le T\le S$ entrywise, its row and column sums are at most one, and each entry is at most $K/N$. Hence
+\[
+ -2/N\le C_{ij}\le(K+1)/N.
+\]
+Take $A=J+C/4$, $A'=J+(S-J)/4$. These are doubly stochastic; the stated entrywise lower bounds follow, and $M_g=O(K)$ and $M'=O_{\PP}(\log N)$ follow from the entry bound and Lemma~\ref{lem:polar}.
+
+For a mean-one exponential $X$, $\EE[(X-K)_+^r]=r!e^{-K}$ for positive integers $r$, by integration of its density. Thus the centered excess has second and fourth moments bounded by constants times $e^{-K}$. Applying \eqref{eq:latala} to the independent array of centered Gaussian excesses and then Jensen gives
+\[
+ \EE\|D\|_{\op}
+ \le \EE\|B_1-e^{-K}J\|_{\op}
+ \le C N^{-1/2} e^{-K/4}.
+\]
+The first inequality uses the orthogonal projection $I-J$ on both sides. Markov's inequality yields the asserted stochastic bound for $D$. Finally $A-J=(S-J-D)/4$, and Lemma~\ref{lem:polar} gives the claimed bound for $A-J$.
+\end{proof}
+Every estimate in \eqref{eq:clip} holds equally for the transposed matrices, using precisely the same construction transposed; this does not require a second coupling.
+
+\section{The complete pair inequality}
+Let two bases have transition unitary $U$, with overlap matrix $Q$ in one orientation. Represent the cq states $x=E_i\rho$ and $z=E_j\rho$ by their diagonal blocks in the respective bases. In the basis of $x$, the state $y_0=E_i z$ has block vector $Qz$. The reference $u$ consists of $N$ copies of $\rho_B/N$ in either block representation. Define $d_x=\KL(x\|u)$, $d_z=\KL(z\|u)$.
+
+We may restrict $B$ to the support of its marginal and assume that $\rho$ is positive definite, by replacing it initially by $(1-s)\rho+su$ with $s>0$ and at the end letting $s\downarrow0$. Relative entropies to the pinched states and to $u$ are differences of finite von Neumann entropies, so they are continuous in this limit. All intermediate estimates are applied to full-rank states.
+
+Since every classical block of $z$ is positive and bounded by its sum $\rho_B$, we have $z\le Nu$. Moreover, the inverse BKM norm on these block vectors is a sum of identical Hilbert norms on their memory blocks. Therefore for an ordinary scalar matrix $R$ acting on classical indices, its operator norm is also its norm on this Hilbert-valued direct sum; this follows by tensoring the scalar operator with the identity on the Hilbert space of blocks. For $R$ with zero row sums, $Ru=0$. In particular,
+\[
+ \|Rz\|_u^2\le\|R\|_{\op}^2\|z-u\|_u^2
+ \le\frac{\|R\|_{\op}^2}{k(N)}d_z,
+ \tag{9}\label{eq:block}
+\]
+by \eqref{eq:k}. The dimension of the memory does not appear.
+
+Use the random matrices of Lemma~\ref{lem:clip}, and put
+\[
+ Y=A'z,\qquad Y_g=Az,\qquad \Delta=Y-Y_g=Dz/4.
+\]
+These are densities (except for the Hermitian difference $\Delta$), with the same marginal as $z$. The entrywise bounds translate to operator inequalities
+\[
+ Y_g\ge u/2,\quad Y\ge 3u/4,\quad
+ Y_g\le M_g u,\quad Y\le M'u\le2M'Y_g.
+\]
+Using \eqref{eq:block} for $A-J$ and $D$ gives
+\[
+ \|Y_g-u\|_u^2\le\frac{\|A-J\|_{\op}^2}{k(N)}d_z,
+ \qquad
+ \|\Delta\|_{Y_g}^2\le\frac{\|D\|_{\op}^2}{8k(N)}d_z,
+ \tag{10}\label{eq:two-norms}
+\]
+where the latter uses \eqref{eq:order} and $Y_g\ge u/2$.
+
+Apply Lemma~\ref{lem:bmv} twice, with reference/output pairs $(u,Y_g)$ and $(Y_g,Y)$, respectively. Set
+\[
+ \epsilon_g=C_p M_g^{p-2}\frac{\|A-J\|_{\op}^2}{k(N)},
+ \qquad
+ \epsilon_t=C_p(2M')^{p-2}\frac{\|D\|_{\op}^2}{8k(N)}.
+ \tag{11}\label{eq:eps}
+\]
+Let $h_g=\Tr x(\log Y_g-\log u)$ and $h_t=\Tr x(\log Y-\log Y_g)$. The two estimates give
+\[
+ h_g\le\frac{d_x+\epsilon_g d_z}{p},\qquad
+ h_t\le\frac{\KL(x\|Y_g)+\epsilon_t d_z}{p}
+ =\frac{d_x-h_g+\epsilon_t d_z}{p}.
+\]
+Adding these and substituting the first estimate with its positive coefficient yields
+\[
+ \Tr x(\log Y-\log u)
+ \le\left(\frac2p-\frac1{p^2}\right)d_x
+ +\frac{(1-1/p)\epsilon_g+\epsilon_t}{p}\,d_z.
+ \tag{12}\label{eq:combine}
+\]
+This second reference is the key to controlling clipped excesses. No truncation of the joint density, or estimate of its noncommutative relative density by a scalar density, has been used.
+
+Since $Y=(1-\beta_N)u+\beta_N y_0$ with $\beta_N\ge\beta_0>0$, operator concavity of the logarithm gives
+$\log Y-\log u\ge\beta_N(\log y_0-\log u)$. From \eqref{eq:combine} we conclude
+\[
+ h_0:=\Tr x(\log y_0-\log u)\le a_p d_x+b_{N,p}d_z,
+ \quad
+ a_p=\frac{2/p-1/p^2}{\beta_0},\quad
+ b_{N,p}=\frac{(1-1/p)\epsilon_g+\epsilon_t}{p\beta_0}.
+ \tag{13}\label{eq:unmix}
+\]
+For fixed $p\ge2$ the bounds \eqref{eq:clip} and $k(N)\sim(\log N)/N$ ensure
+\[
+ \epsilon_g=O_{\PP}(K^{p-2}/\log N)=o_{\PP}(1),\qquad
+ \epsilon_t=O_{\PP}((\log N)^{p-2}e^{-K/2}/\log N)=o_{\PP}(1).
+\]
+Here $K=(\log\log N)^2$. Crucially, these errors are independent of the state $\rho$ and of the memory dimension. The same estimates in the reverse orientation hold with the same norm bounds (or their maximum).
+
+By the dephasing chain rule, $d_x=d-F_i$ and $d_z=d-F_j$. Data processing under $E_i$ gives
+\[
+ F_j=\KL(\rho\|z)\ge\KL(x\|y_0)=d_x-h_0
+ \ge(1-a_p)d_x-b_{N,p}d_z.
+\]
+Similarly $F_i\ge(1-a_p)d_z-b'_{N,p}d_x$. Adding, with $b=\max(b_{N,p},b'_{N,p})$, and writing $a=1-a_p-b$, gives
+\[
+ F_i+F_j\ge a(2d-F_i-F_j).
+\]
+Whenever $a>0$ this implies
+\[
+ \frac{F_i+F_j}{d}\ge\frac{2a}{1+a}\qquad(d>0).
+ \tag{14}\label{eq:pair}
+\]
+For every desired accuracy first choose a sufficiently large fixed $p$ so that $a_p$ is small. Then take $N\to\infty$; $b=o_{\PP}(1)$. This proves that with probability tending to one, every joint state of every finite memory satisfies the desired pair lower bound $(1-o(1))d$. The argument also justifies taking the infimum over these states without interchanging an input-dependent probabilistic estimate.
+
+For fixed $L$, each relative unitary of independent Haar bases is Haar; independence among the $\binom L2$ pairs is unnecessary. The finite union of the high-probability events proves the pair inequality simultaneously for all pairs. Summing \eqref{eq:pair} over pairs counts each $F_i$ precisely $L-1$ times, and yields
+\[
+ \sum_{i=1}^L F_i\ge (L/2-o_{\PP}(1))d
+\]
+uniformly in the input and memory. The maximally entangled input of the source attains ratio $L/2$ (its reference-relative entropy is $2\log N$ and each of its $L$ dephasing losses equals $\log N$). This proves the first claim of Theorem~\ref{thm:main}.
+
+\section{A non-sharp quantitative rate}
+For $N$ sufficiently large put $t=\log\log N$, and now choose
+\[
+ K=t^2,\qquad p=p_N=\frac{t}{10\log t}\ge2.
+\]
+Lemma~\ref{lem:bmv} holds for every real $p\ge2$ with the explicit quadratic constant $C_p$. The random norm estimates of Lemma~\ref{lem:clip} do not depend on $p$, and $M'\le C\log N$ for an absolute constant $C$ on events of probability tending to one. It follows from \eqref{eq:eps} that
+\[
+ \epsilon_g=O_{\PP}\left(p_N^2(C' t^2)^{p_N-2}e^{-t}\right)
+           =O_{\PP}(e^{-0.7t}),
+\]
+because $p_N\log(C't^2)=t/5+o(t)$ and $\log p_N=o(t)$. Similarly,
+\[
+ \epsilon_t=O_{\PP}\left(p_N^2(2C e^t)^{p_N-2}e^{-t^2/2-t}\right)
+           =O_{\PP}(e^{-0.4t^2}).
+\]
+These bounds imply $b_{N,p_N}=o_{\PP}(1/p_N)$ and $a_{p_N}=O(1/p_N)$. The same pair and finite union argument, together with the exact upper bound, gives
+$0\le L/2-q_{\rm c}=O_{\PP}(1/p_N)$, proving the quantitative assertion.
+
+\section{Deterministic perturbations of mutually unbiased bases}
+For completeness, a simpler consequence of Lemma~\ref{lem:bmv} applies without the Gaussian construction. For two arbitrary bases define
+\[
+ \lambda=\|Q-J\|_{\op},\qquad M=N\max Q_{ij}.
+\]
+With $y_0=Qz$, one has $y_0\le M u$ and by \eqref{eq:block},
+$\|y_0-u\|_u^2\le\lambda^2 d_z/k(N)$. Thus the single-reference bound yields
+\[
+ F_j\ge(1-1/p)d_x-\frac{C_p M^{p-2}\lambda^2}{p k(N)}d_z.
+\]
+With the symmetric reverse estimate, the complete pair bound is $2a/(1+a)$ where
+$a=1-(1+C_p M^{p-2}\lambda^2/k(N))/p>0$. In particular if $M=O(1)$ and $\lambda^2=o((\log N)/N)$, the complete pair coefficient tends to one by taking arbitrary large fixed $p$.
+
+\begin{corollary}
+Fix $L\ge2$ and a fixed integer $K_0$. In odd prime dimensions tending to infinity, start with $L$ mutually unbiased bases. In each basis mix disjoint blocks of at most $K_0$ basis vectors by arbitrary unitaries, affecting a total of at most $r_N=o(\log N)$ vectors per basis. The resulting bases satisfy $q_{\rm c}\to L/2$, uniformly over all such block modifications.
+\end{corollary}
+\begin{proof}
+The unperturbed overlap matrices have every entry in modulus $1/\sqrt N$. Such collections exist for fixed $L$ in odd prime dimensions: besides the computational basis, take quadratic chirp bases $N^{-1/2}(e^{2\pi i(ax^2+bx)/N})_{x\in\mathbb F_N}$ for distinct $a$, indexed by $b\in\mathbb F_N$. The orthonormality and the modulus of the cross inner products follow from the additive character sum; for distinct quadratic coefficients, square the absolute Gauss sum and write $x=y+h$, then sum over $y$, leaving exactly $N$ when $h=0$ and zero otherwise.
+
+A perturbed pair overlap is obtained from the unperturbed overlap unitary by multiplying on the left and right by the specified block unitaries. Each affected row or column of the modifying unitary has at most $K_0$ entries and Euclidean norm one, hence its $\ell_1$ norm is at most $\sqrt{K_0}$. Each resulting overlap amplitude is therefore bounded by $K_0/\sqrt N$, and untouched rows and columns preserve the unperturbed entries when both coordinates are untouched. Consequently $M\le K_0^2$, and at most $2r_N N$ entries of $Q-J$ are nonzero, each bounded in modulus by $(K_0^2+1)/N$. Thus
+\[
+ \lambda^2\le\|Q-J\|_F^2\le\frac{2r_N(K_0^2+1)^2}{N}
+ =o((\log N)/N).
+\]
+Apply the preceding deterministic bound and sum all pairs. The upper $L/2$ still holds by maximally entangled input.
+\end{proof}
+Exact unbiasedness already gives the pair constant one by the standard commuting-square or entropic uncertainty identity. The corollary permits nonvanishing individual overlap deviations on a sparse set. It is distinct from the random Haar statement.
+
+\section{Scope and prior results}
+The primary source \cite{ABBG} proves the sharp one-system uncertainty, pure-input rank profile and the complete upper bound, and explicitly leaves the matching lower bound for general mixed memories open. We address only that last first-order question. We do not change their pure-input results or claim a sharp correction in the mixed case. The BKM entropy comparison, triple-matrix method and complete approximate tensorization precede this work \cite{GR,BCR,LaR,Lieb}, and the BMV theorem is due to Stahl \cite{BMV}. Lata\l{}a's independent-entry theorem supplies the random matrix estimates \cite{Latala}. Berkolaiko \cite{Berkolaiko} previously studied the spectral gap of the Haar unistochastic matrix, including a fourth-trace estimate; the Gaussian polar conditional comparison above gives the norm estimate needed here. The clipped two-reference combination is the additional ingredient making all memory sizes and all mixed states simultaneous.
+
+\begin{thebibliography}{9}
+\bibitem{ABBG} R. Adamczak, A. Bednorz, W. Bednorz, and P. Godlewski, \emph{Sharp entropy uncertainty for Haar bases}, \href{https://arxiv.org/abs/2612.47349}{arXiv:2612.47349v1} (29 December 2026), Section 8.1, Proposition 8.1 and Section 9.
+\bibitem{GR} L. Gao and C. Rouz\'e, \emph{Complete entropic inequalities for quantum Markov chains}, Arch. Ration. Mech. Anal. \textbf{245} (2022), 183--238. \href{https://arxiv.org/abs/2102.04146}{arXiv:2102.04146}, Lemmas 2.1--2.2, Theorems 5.3--5.4.
+\bibitem{BCR} I. Bardet, A. Capel, and C. Rouz\'e, \emph{Approximate tensorization of the relative entropy for noncommuting conditional expectations}, Ann. Henri Poincar\'e \textbf{23} (2022), 101--140. \href{https://arxiv.org/abs/2001.07981}{arXiv:2001.07981}.
+\bibitem{LaR} N. LaRacuente, \emph{Quasi-factorization and multiplicative comparison of subalgebra-relative entropy}, \href{https://arxiv.org/abs/1912.00983}{arXiv:1912.00983}.
+\bibitem{Lieb} E. H. Lieb, \emph{Convex trace functions and the Wigner--Yanase--Dyson conjecture}, Adv. Math. \textbf{11} (1973), 267--288, Theorem 7.
+\bibitem{BMV} H. Stahl, \emph{Proof of the BMV conjecture}, Acta Math. \textbf{211} (2013), 255--290. \href{https://doi.org/10.1007/s11511-013-0104-z}{doi:10.1007/s11511-013-0104-z}.
+\bibitem{Latala} R. Lata\l{}a, \emph{Some estimates of norms of random matrices}, Proc. Amer. Math. Soc. \textbf{133} (2005), 1273--1282. \href{https://doi.org/10.1090/S0002-9939-04-07800-1}{doi:10.1090/S0002-9939-04-07800-1}.
+\bibitem{Berkolaiko} G. Berkolaiko, \emph{Spectral gap of doubly stochastic matrices generated from equidistributed unitary matrices}, J. Phys. A \textbf{34} (2001), L319--L326. \href{https://arxiv.org/abs/nlin/0104009}{arXiv:nlin/0104009}.
+\end{thebibliography}
+\end{document}
