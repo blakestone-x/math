@@ -1,0 +1,9 @@
+# Verification record
+
+- Actual source Andrew Lin arXiv:2612.39704v1: mixture-of-tensors Theorem 1.2, binary reversible characterization Theorem 1.4 and table equation (4.1), and §5.2 explicit higher-alphabet question.
+- Current own exact positive-table predecessors checked in full at immutable commit 9a02863a163c52aec943223dbe44b8fc819ea2db, in folders linked in README: both assume strictly positive tables and equal total concentrations, no structural-zero or Hall classification. These positive equal-total results are credited and not claimed as new.
+- Direct WRS 14,045-entry source check found He WRS-P013972-v1, actual full Theorem 4 and Proposition 5 general transpose-invariant table criterion (credited), no Dirichlet/Hall or rectangular scaling-fiber classification. Companion P013973 is oriented paintbox mixing, a different question.
+- Byrne–Dawid, Biometrika 2014 DOI 10.1093/biomet/ast050, actual §5 Theorems 4 and 5 and Remark 1: odds reweighting and conditioning preserve strong hyper-Markov margins; credited as antecedent. Dirichlet table construction and Geiger–Heckerman parameter-independence results are also credited.
+- Root and fresh independent prior-lane mathematical cold audits: HARD PASS, including Borel scaling-class gauge, connected component Dirichlet mass identification, strict Hall necessity and density integrability, projective Jacobian, joint pairing normalizers, positive-kernel uniqueness, unequal-total rank-one exclusion, and transpose-invariant super-lumping equivalence.
+- Two-pass pdfLaTeX compilation, five pages, no overfull boxes or undefined references; rendered and visually inspected all pages.
+- Focused current/historical priority review: structural-zero contingency-table literature on fixed-margin integer connectivity is a different problem. No exact strong hyper-Markov all-support Hall scaling-fiber or unequal-total obstruction located beyond the credited positive-table work and odds-conditioning antecedents.
