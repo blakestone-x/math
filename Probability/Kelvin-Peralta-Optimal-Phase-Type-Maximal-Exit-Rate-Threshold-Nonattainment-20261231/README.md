@@ -5,3 +5,5 @@ An exact Taylor-coefficient threshold, spectral lower bound, classical Soittola 
 Source: [Peralta arXiv:2612.46869v1](https://arxiv.org/html/2612.46869v1), Theorem 1 and Lemma 1. Classical O'Cinneide, Maier, Soittola and Berstel–Reutenauer credited. No general spectral-tie positivity decision claimed. Two independent nonauthor analytic reviews passed; external peer review not claimed.
 
 Files: paper.tex, [proof PDF](paper.pdf), VERIFICATION.md.
+
+**Rational single-pole companion:** [Exact algebraic largest-conjugate spectrum](Rational-Single-Pole-Algebraic-Largest-Conjugate-Spectrum/) classifies every optimal rate at a fixed positive rational pole magnitude, proves all are attained, and gives sharp transform order d+2 for radical offsets of arbitrary algebraic degree.
