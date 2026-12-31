@@ -4,6 +4,6 @@
 
 The established augmented Graver/proximity and matching reduction give a polynomial-size residual problem (reproved in the specialized setting for completeness). A second proximity argument discards zero-cost moves from a constrained integer optimizer to handle exact cost gaps. The established signed-incidence reduction covers directed and bidirected flows, including single incidences and loops.
 
-[PDF](manuscript.pdf) · [TeX](manuscript.tex) · [Diagnostics](verify.py) · [Log](verification.log) · [Verification](VERIFICATION.md)
+[PDF](manuscript.pdf) · [TeX](manuscript.tex) · [Diagnostics](verify.py) · [Log](verification.log) · [Verification](VERIFICATION.md) · [Lean Graver compression and gap core](Lean/GraverCompression)
 
 No binary-primary exact optimization claim, arbitrary binary-label-coefficient claim, or general unbounded-dimensional Pareto theorem.

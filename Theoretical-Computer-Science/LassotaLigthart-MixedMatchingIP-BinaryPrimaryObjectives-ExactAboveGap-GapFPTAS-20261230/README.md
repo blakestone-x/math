@@ -4,4 +4,4 @@
 
 The source's exact binary-objective optimization question is not claimed solved without a gap bound or approximation. Its circuit proximity, ordinary optimizer and matching reduction are prior and used explicitly.
 
-[Paper](manuscript.pdf) · [Source](manuscript.tex) · [Exact diagnostic](verify.py) · [Log](verification.log) · [Verification](VERIFICATION.md)
+[Paper](manuscript.pdf) · [Source](manuscript.tex) · [Exact diagnostic](verify.py) · [Log](verification.log) · [Verification](VERIFICATION.md) · [Lean Graver compression and gap core](../CapacitatedBFactors-BidirectedIntegerFlows-BinaryCapacityGraverProximity-ExactGap-GapFPTAS-20261230/Lean/GraverCompression)
