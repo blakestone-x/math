@@ -18,3 +18,5 @@ Not claimed: arbitrary CP rank, nonsymmetric S, singular pair matrices, nonzero 
 [Proof PDF](paper.pdf) · [Verification](VERIFICATION.md)
 
 **Forest pair interactions (all fields):** [Exact ordinary CP rank and recursive formula](Forest-Pair-Interactions-Exact-CP-Rank/) treats arbitrary rectangular and singular edge blocks, all singleton and central terms, and forest pair support. The formula is exact even in positive characteristic with the scalar/geometric-sum correction. This is distinct from the preceding triangle theorem.
+
+**Nonsymmetric pair stars:** [Alternating-defect theorem](Nonsymmetric-Pair-Star-Alternating-Defect/) gives exact base CP rank 2m+1 for alternating rank two and general bounded rank in terms of higher alternating defect, with recursive bounds. Classical determinant case and substitution are credited.
