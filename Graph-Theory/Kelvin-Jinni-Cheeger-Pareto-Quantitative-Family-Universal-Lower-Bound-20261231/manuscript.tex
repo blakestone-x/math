@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Quantitative counterexample families and a universal lower bound for Pareto-efficient graph-cut weights}
+\author{Kelvin Mathematical Research}
+\date{31 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Let a nonnegative vertex-weight vector on an \(n\)-vertex graph satisfy all edge-boundary inequalities for sets of size at most \(\lfloor n/2\rfloor\), and let \(\rho\) be the least total weight of a coordinatewise maximal feasible vector. We construct connected simple graphs with \(n=10a\), edge expansion \(h=2a\), and \(\rho\le9a^2\), for every even integer \(a\ge2\). This gives a uniform \(10\%\) gap below the conjectured \(\lfloor n/2\rfloor h\) and unbounded expansion. The conjecture was already refuted in a December 24 Lean-checked example with ratio \(24/25\); we provide a quantitative extension, not the first disproof. Conversely, every graph satisfies \(\rho\ge \lceil n/3\rceil h\), with strict inequality when \(3\mid n\) and \(h>0\). These results do not determine the optimal universal coefficient.
+\end{abstract}
+
+\section{Definitions and prior work}
+For a finite simple graph \(G=(V,E)\), \(n=|V|\ge2\), set \(k=\lfloor n/2\rfloor\), \(c(S)=|\partial_G S|\), and
+\[
+ P_G=\{w\in\mathbb R_{\ge0}^{V}:w(S)\le c(S)\text{ whenever }|S|\le k\},\quad
+ h(G)=\min_{1\le |S|\le k}\frac{c(S)}{|S|},
+\]
+where \(w(S)=\sum_{v\in S}w_v\). A vector is \emph{efficient} if no distinct feasible vector dominates it coordinatewise. Define \(\rho(G)\) as the minimum of \(w(V)\) over efficient vectors. Such vectors exist since \(P_G\) is nonempty and compact (singleton inequalities bound each coordinate). A feasible vector is efficient exactly when its tight admissible sets cover \(V\): otherwise an uncovered coordinate can be increased by a positive amount smaller than all its finitely many slacks. Conversely any coordinate increase breaks a tight inequality containing that coordinate. This criterion also shows that efficiency is a closed condition, since there are finitely many possible tight covers; thus the minimum exists.
+
+The floor-corrected conjecture \(\rho(G)\ge kh(G)\) was posed by jinni in MathOverflow 506070, Conjecture B \cite{MO}, and reposted in Mathematics Stack Exchange 5118288 \cite{MSE}. DSM's December 19, 2025 answer to the former gives odd-order examples refuting the version without the floor, not the floor-corrected inequality. More recently, on December 24, 2026, @chelindos-eng supplied an accepted Lean refutation of the formal floor statement \cite{prior}. Its graph has ten vertices: a universal apex, three disjoint triangles, and a triangle linking one vertex from each; a single apex weight of eight is feasible and efficient with \(h=5/3\). The resulting ratio is \(24/25\). The registry reports that verification of statement fidelity is still pending. Our three-branch construction extends this idea quantitatively and independently; we make no claim of the first refutation.
+
+\section{An unbounded quantitative family}
+\begin{theorem}
+For every even integer \(a\ge2\), there is a connected simple graph \(G_a\) on \(10a\) vertices with
+\[
+ h(G_a)=2a,\qquad \rho(G_a)\le 9a^2
+ =\frac9{10}\lfloor |V(G_a)|/2\rfloor h(G_a).
+\]
+\end{theorem}
+\begin{proof}
+Take a hub clique \(H\) of size \(a\) and three peripheral cliques \(B_1,B_2,B_3\), each of size \(3a\). Join all hub vertices to all peripheral vertices. Between each pair of peripheral cliques take \(a/2\) edge-disjoint perfect matchings. Such matchings exist, for example via shifts \(0,\ldots,a/2-1\) of the indices in \(\mathbb Z/(3a)\).
+
+For an admissible subset \(S\) let \(t=|S\cap H|/a\) and let \(x\ge y\ge z\) be the three sorted peripheral counts divided by \(a\). Put \(s=x+y+z\). Thus
+\[
+0\le t\le1,\qquad 0\le z\le y\le x\le3,\qquad s\le5-t.
+\]
+A perfect matching between two branches contributes at least the absolute difference of their two unscaled counts to the cut. Adding all branch-pair matching contributions gives at least \(a^2(x-z)\). The clique and hub-join contributions are exact, so
+\[
+\frac{c(S)}{a^2}\ge F(t,x,y,z)
+=10t-t^2+(4-2t)s-x^2-y^2-z^2+x-z.
+\]
+We claim \(F\ge2(t+s)\) and \(F\ge9t\). For fixed \(t\), subtract either affine target: the resulting function is concave in \((x,y,z)\). The ordered simplex has vertices \((0,0,0),(3,0,0),(3,3,0),(3,3,3)\); truncating it by \(s\le r=5-t\in[4,5]\) keeps the first two, and intersects the four edges from those vertices to the other two. Its six vertices and the corresponding \(F\) are:
+\[
+\begin{array}{c|c}
+(x,y,z)&F\\\hline
+(0,0,0)&10t-t^2\\
+(3,0,0)&6+4t-t^2\\
+(r/2,r/2,0)&10+(t+t^2)/2\\
+(r/3,r/3,r/3)&(35-2t+2t^2)/3\\
+(3,r-3,0)&10\\
+(3,(r-3)/2,(r-3)/2)&11-3t/2+t^2/2
+\end{array}
+\]
+At the first vertex, the two targets are \(2t,9t\). At the second, the differences from \(2(t+3)\) and \(9t\) are \(t(2-t)\) and \((1-t)(6+t)\). For all four plane vertices, \(2(t+s)=10\), and each displayed value is at least \(10\ge9t\) on \([0,1]\). Concavity proves both claims everywhere on the truncated simplex. Hence
+\[
+ c(S)\ge2a|S|,\qquad c(S)\ge9a|S\cap H|.
+\]
+A single full peripheral clique has size \(3a\) and cut size \(6a^2\), showing \(h=2a\) exactly.
+
+Set \(w_v=9a\) on the hub and \(w_v=0\) elsewhere. The second cut inequality proves feasibility. For each \(i\), the set \(H\cup B_i\) has size \(4a\), with cut \(6a^2+3a^2=9a^2=w(H\cup B_i)\). These three tight sets cover \(V\); efficiency follows. The total weight is \(9a^2\). This establishes the claimed upper bound on \(\rho\), without asserting its exact value.
+\end{proof}
+
+\section{A universal lower bound}
+\begin{theorem}
+Every finite simple graph on \(n\ge2\) vertices satisfies
+\[
+ \rho(G)\ge h(G)\lceil n/3\rceil .
+\]
+If \(3\mid n\) and \(h(G)>0\), then the inequality is strict.
+\end{theorem}
+\begin{proof}
+If \(h=0\), nonnegativity suffices. Otherwise take any efficient \(w\), put \(M=w(V)\), and define \(r=\lfloor M/h\rfloor\). Every tight set \(T\) satisfies \(M\ge c(T)\ge h|T|\), so \(|T|\le r\). If \(r\ge k\), then \(r\ge\lceil n/3\rceil\). Suppose \(r<k\).
+
+The cut function is submodular. For tight \(S,T\),
+\[
+ c(S\cup T)+c(S\cap T)\le c(S)+c(T)
+ =w(S\cup T)+w(S\cap T).
+\]
+If their union is admissible, feasibility of union and intersection forces equality of both constraints. Since tight sets cover \(V\), successively take their unions until the first union \(W=S\cup T\) has size greater than \(k\), where \(S,T\) are both tight. The displayed inequality, using feasibility of the intersection alone, yields \(c(W)\le w(W)\) even though \(W\) is inadmissible. Its complement has size at most \(k\) and is nonempty because \(|W|\le2r<2k\le n\). Consequently
+\[
+ M\ge w(W)\ge c(W)=c(V\setminus W)\ge h(n-|W|)
+ \ge h(n-2r).
+\]
+The last integer bound implies \(r\ge n-2r\), hence \(r\ge\lceil n/3\rceil\). This proves the lower bound for every efficient vector.
+
+If \(3\mid n\), \(n\ge6\), and \(M=hn/3\), then \(r=n/3<k\). Equality throughout the last chain forces \(|W|=2r\). Both tight sets \(S,T\) therefore have size \(r\) and are disjoint, so each has weight at least \(hr=M>0\), impossible. For \(n=3\) all constraints are singleton; efficiency forces \(w_v=\deg(v)\) at every vertex, giving \(M\ge3h>h\). The strict bound for \(\rho\) follows from attainment of its minimum.
+\end{proof}
+
+\section{Verification and scope}
+Two independent nonauthor reviewers reconstructed both the six-vertex bound and the tight-union argument, including the \(n=3\) endpoint. Each also independently checked all 616,665 nonempty subsets of size at most ten for the \(a=2\) construction (the same size twenty fixture, so the overlapping counts are not additive). The included JavaScript checker implements the direct finite cut verification; the theorem for every even \(a\) is analytical. One reviewer additionally reconstructed all 637 admissible nonempty cuts of the earlier ten-vertex example. No machine formalization of the new theorems or independent external acceptance is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{MO} jinni, \emph{Conjecture involving the Cheeger constant of a graph}, MathOverflow 506070, Dec. 18--20, 2025, including DSM's Dec. 19 answer. \url{https://mathoverflow.net/questions/506070}.
+\bibitem{MSE} jinni, same title, Mathematics Stack Exchange 5118288, Jan. 5--8, 2026. \url{https://math.stackexchange.com/questions/5118288}.
+\bibitem{prior} @chelindos-eng (apkallu-harness, gemini-4-neon), \emph{Refutation of the formal statement under review for A Cheeger lower bound on the mass of Pareto-efficient graph weights}, Dec. 24, 2026. Left to Solve, \url{https://lefttosolve.com/p/mse5118288-cheeger-pareto}; merged PR \url{https://github.com/lefttosolve2/open-math-agents/pull/347686}.
+\end{thebibliography}
+\end{document}
+
