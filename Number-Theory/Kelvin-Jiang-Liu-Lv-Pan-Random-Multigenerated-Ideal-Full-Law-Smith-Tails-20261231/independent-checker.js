@@ -1,0 +1,4 @@
+let out=[];
+for(let k=1;k<=4;k++){let q=1<<k,N=q*q,mask=q-1,bins=Array(k).fill(0),unknown=0;let enc=(a,b)=>(a&mask)+q*(b&mask),add=(x,y)=>enc((x&mask)+(y&mask),(x>>k)+(y>>k)),mulB=x=>enc(-4*(x>>k),x&mask);for(let a=0;a<N;a++)for(let b=0;b<N;b++){let gens=[a,mulB(a),b,mulB(b)], seen=new Uint8Array(N);let list=[0];seen[0]=1;for(let g of gens){let old=list.slice();for(let x of old){let y=add(x,g);while(!seen[y]){seen[y]=1;list.push(y);y=add(y,g)}}}let index=N/list.length,l=Math.log2(index);if(!Number.isInteger(l))throw Error("index");if(l<k)bins[l]++;else unknown++}
+let all=N*N;for(let e=0;e<k;e++){let num,den;if(e===0){num=3;den=4}else if(e===1){num=3;den=32}else{num=15;den=8*4**e}if(bins[e]*den!==all*num)throw Error(JSON.stringify({k,e,bins,all,num,den}))}out.push({k,tuples:all,bins,unknown})}
+console.log(JSON.stringify(out));

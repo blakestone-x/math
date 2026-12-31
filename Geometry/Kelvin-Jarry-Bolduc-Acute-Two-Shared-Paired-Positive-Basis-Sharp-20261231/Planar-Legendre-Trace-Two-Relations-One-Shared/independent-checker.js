@@ -1,0 +1,11 @@
+const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;
+class Q{constructor(n,d=1){n=BigInt(n);d=BigInt(d);if(d<0n){n=-n;d=-d}let g=gcd(n,d);this.n=n/g;this.d=d/g}
+a(y){y=q(y);return new Q(this.n*y.d+y.n*this.d,this.d*y.d)} s(y){y=q(y);return new Q(this.n*y.d-y.n*this.d,this.d*y.d)} m(y){y=q(y);return new Q(this.n*y.n,this.d*y.d)} v(y){y=q(y);return new Q(this.n*y.d,this.d*y.n)} c(y){y=q(y);let t=this.n*y.d-this.d*y.n;return t<0n?-1:t>0n?1:0} p(k){return new Q(this.n**BigInt(k),this.d**BigInt(k))}}
+const q=x=>x instanceof Q?x:new Q(x), min=(x,y)=>x.c(y)<=0?x:y,max=(x,y)=>x.c(y)>=0?x:y, fac=n=>n<2?1:fac(n-1)*n;
+let pairs=[[2,5,21,10],[1,2,1,1],[3,5,1,2],[7,10,1,5],[4,5,1,12],[9,10,1,60]].map(([a,b,c,d])=>[new Q(a,b),new Q(c,d)]);
+let results=[];
+for(const [z,C] of pairs){let todo=[[z,q(2),0]],N=0,L=0,D=0;function ok(u,e){let c=C.m(e),v=u.s(z).s(c);return v.c(0)<=0||v.p(2).c(z.m(c).m(4))<=0}if(!ok(q(1),new Q(1,3)))throw Error("tail");while(todo.length){let [l,h,d]=todo.pop();N++;D=Math.max(D,d);let m=l.a(h).v(2),s=q(0);for(let i=0;i<5;i++)s=s.a(m.p(2*i+1).m((-1)**i).v(fac(2*i+1)));let u=min(q(1),s.a(h.s(l).v(2)));let e=l.p(3).v(24).a(l.p(5).v(240)).a(l.p(7).m(17).v(40320)).a(l.p(9).m(31).v(725760));if(ok(u,e)){L++;continue}if(d>=25)throw Error("unresolved");todo.push([l,m,d+1],[m,h,d+1])}results.push([N,L,D])}
+let pi=new Q(333,106),cap=new Q(23,2),hi=new Q(27,2),todo=[[q(1),q(1),hi,hi,0]],N=0,L=0,D=0,why=[0,0,0,0,0];
+function prune(a,b,c,d){if(a.c(d)>0)return 1;c=min(c,d);b=max(a,b);let B=cap.s(a).s(b).a(2),W=q(2).s(q(1).v(c)).s(q(1).v(d));if(B.c(0)<=0||W.c(0)<=0)return 2;let lo=pi,h=B.m(W).v(2);if(lo.c(h)>0)return 3;for(let [z,C] of pairs){let k=C.v(a),s=q(2).s(B.m(k)),r=B.m(z.m(W).s(k.m(pi)));if(s.c(0)>0)h=min(h,r.v(s));else if(s.c(0)<0)lo=max(lo,r.v(s));else if(r.c(0)<0)return 4;if(lo.c(h)>0)return 4}return 0}
+while(todo.length){let [a,b,c,d,k]=todo.pop();N++;D=Math.max(D,k);let w=prune(a,b,c,d);if(w){L++;why[w]++;continue}if(k>=80)throw Error("unresolved");if(c.s(a).v(a.a(1)).c(d.s(b).v(b.a(1)))>=0){let m=a.a(c).v(2);todo.push([m,b,c,d,k+1],[a,b,m,d,k+1])}else{let m=b.a(d).v(2);todo.push([a,m,c,d,k+1],[a,b,c,m,k+1])}}
+console.log(JSON.stringify({trig:results,trace:[N,L,D,why]}));
