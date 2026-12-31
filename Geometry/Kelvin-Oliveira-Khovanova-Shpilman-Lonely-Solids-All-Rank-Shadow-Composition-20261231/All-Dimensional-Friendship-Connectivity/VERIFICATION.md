@@ -1,0 +1,8 @@
+# Verification record
+
+- Primary source Oliveira–Khovanova–Shpilman, [*Lonely Solids*](https://doi.org/10.1007/s00283-026-10584-5), December 9, 2026, Theorem 3 and Corollary 4: three-dimensional nonlonely convex bodies form one component of diameter three. This connectivity statement in dimension three is prior; the present generalization treats every ambient dimension and rank.
+- Two independent nonauthor mathematical reviews checked the strict shadow witness, the partial isometry's absence of unit-circle eigenvalues via invariant real subspaces and uniform width increase, the convergence and sign of the discrete Lyapunov series, the positive-definite ellipsoid support inequality, preservation under Minkowski interpolation, and the final compact path/common-friend argument.
+- The ellipsoid path argument uses the ordered semiaxis gap condition from the separately verified exact shadow comparison; a direct proof of the comparison is reproduced. Orientation paths use proper rotations after translating centers; translation preserves the relation.
+- Standard discrete Lyapunov series, support-function properties, min-max eigenvalue compression, and the three-dimensional source proofs are classical ingredients. No first-priority claim for them. Targeted recent and older searches found no equivalent all-rank full-body connectivity theorem; no absolute priority asserted.
+- Scope: abstract shadow containment, including $d=2$ only in that formal sense; no general physical tunnel claim for lower ranks. No uniform diameter assertion for higher-dimensional arbitrary bodies, nor exact arbitrary-body distances.
+- Pure analytical proof. No numerical certificate, formal Lean verification, external acceptance or author-environment compilation is claimed.
