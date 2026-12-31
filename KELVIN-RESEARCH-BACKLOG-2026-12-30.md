@@ -4,6 +4,25 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing — 07:56 UTC, December 31
+
+Provisional current high-value targets; score reflects routing estimate only, not probability/open status. Recheck exact source, last 90 days, earlier primary literature and current repository before claiming novelty.
+
+| Priority | Target | Score |
+|---|---|---|
+| 1 | Jarry–Bolduc unrestricted higher-deficit exact optimum (distinct selections and other residual branch) | 93 |
+| 2 | Finite 2-group maximal cyclic-index-two dihedral, quaternion, semidihedral strong complete mapping families | 92 |
+| 3 | Unrestricted arbitrary-group power monoids beyond published reduced-group scope | 91 |
+| 4 | Bouali general multivariate transverse counting-interface rate | 90 |
+| 5 | Loukaki full nonlinear P2 for mixed abelian 2-groups beyond published criterion | 89 |
+| 6 | Rank-three Emde–Boas arbitrary residuals | 89 |
+| 7 | Payne unrestricted convex moderate/multi-narrow regimes | 89 |
+| 8 | Young-diagram width-three inverse | 87 |
+| 9 | Hofmann exact threshold constant beyond sharp scale | 87 |
+| 10 | Nontransverse coupled joint quadrature ambiguity | 86 |
+
+C2, modular C1, all noncyclic 3-groups, Pinasco strict gap, all Holm-es–Peres phases, scalar angular maximal, harmonic Schwarzian genericity and Tang–Tao surface-area classification are published with prior scope credited. Avoid Sahoo duplicate. Unpublished candidates remain subject to review. Historical 50+ leads retained.
+
 ### Live routing — 06:55 UTC, December 31
 
 Provisional current shortlist, all subject to live and rolling-90-day/older prior gates. No unpublished results claimed.

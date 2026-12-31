@@ -1,5 +1,29 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 07:56 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older sources before work/release; reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Akhtar–Gagola 2022; Grzeszczuk 2603.20084v4 | All noncyclic 3-groups, odd nilpotent criterion | Published |
+| Akhtar–Charboneau–Gagola 2025 | Full C2 cyclic-index-four; modular C1 | Published; C1 D/Q/S remain under study |
+| Loukaki 2610.21600v2 | Simultaneous P2 and exact automorphism-only criterion | Published; nonlinear mixed rank2 reserved |
+| Pinasco 2611.39059v1 | Fixed-cardinality strict gap and variational limit | Published; exact noncentral values open |
+| Holmes–Peres 2612.04666v1 | CTMC high speed and discrete triangular phases | Published |
+| Mohades 2611.29403v2 | Fixed-scale inverse, quotient blindness, flat-torus dichotomy | Published restricted scopes |
+| Hernández–Martín 2612.48718v1 | All convex targets, generic maximal Schwarzian | Published |
+| Tang–Tao 2612.43674v1 | All-volume minimum surface area extremizers | Published |
+| Jia–Yan 2612.44809v1 | Scalar angular maximal recovery | Published |
+| Jarry–Bolduc 2612.30920v1 | Higher deficit, coincident four-shared selections | Reserved/internal review; unrestricted four remains open |
+| Bouali 2612.41464v1 | General cubic planar counting interface | Reserved/internal review |
+| Nakagawa 2612.43660v1 | Fourth ordered moments, scalar Dirichlet and exterior commutator scope | Reserved/internal review |
+| Sahoo 2612.48747v1 | Largest and eventual second eigenvalue | Already in shared repo; stopped overlap |
+
+Pinned 7e0c75d3beee251f3f44ef796fa6bf4d0c70127d; audited index through 705 as part of this publication. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 06:55 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unpublished proofs remain private. Check exact live main and rolling 90-day plus older primary sources before assignment/release. Reservations expire after two hours.
 
 | Source | Scope | Status |

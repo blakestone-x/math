@@ -1,0 +1,6 @@
+# Verification
+
+- Two independent mathematical audits passed the arbitrary-matrix classification, unipotent companion construction, both Schur-complement glues, mixed-group automorphism-only criterion, and sufficient condition for arbitrary permutations.
+- Independent exact rank-elimination diagnostics examined invertible binary matrices in dimensions 1 through 4. For dimensions 1,2,3,4 the GL counts were respectively 1,6,168,20160 and the numbers with the required simultaneous solution were 0,3,168,20160. A total of 728887 candidate B+T lookup checks passed the predicted classification. The finite diagnostic is supplemental to the unbounded proof.
+- Source scope: Loukaki arXiv:2610.21600v2 (Oct. 22, 2026), Definition 1, Proposition 1 and Theorems A, 1, 2; the elementary rank-two counterpair and characteristic extension are prior. Hillar–Rhea endomorphism matrix criterion credited.
+- No general nonlinear mixed-rank classification is asserted. Mathematical reviews and exact diagnostics are not proof-assistant certification or external peer review.
