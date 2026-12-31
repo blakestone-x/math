@@ -1,6 +1,16 @@
 # Research catalog — Blake Stone
 
 
+## Selected Kelvin results — 31 December, 08:48 UTC
+
+- **[Every finite 2-group classified](Group-Theory/Kelvin-Semidihedral-Two-Groups-Full-Strong-Admissibility-Finite-Two-Group-Classification-20261231/README.md)** and **[nilpotent groups with a prime divisor ≥5 classified](Group-Theory/Kelvin-Nilpotent-Strong-Complete-Mappings-Nontrivial-Five-Part-20261231/Universal-Odd-Cyclic-Rescue-All-Prime-At-Least-Five-Nilpotent-Classification/README.md)** for strong complete mappings. The finite2 theorem excludes nontrivial cyclic groups and D8/Q8, while the general nilpotent theorem captures their restoration by odd coprime-six factors. Only exceptional Sylow-2 paired with noncyclic 3-groups remains in the nilpotent characterization.
+- **[Four common invertible translates and semilocal rings](Group-Theory/Kelvin-Loukaki-Simultaneous-P2-Elementary-Abelian-Two-Arbitrary-Automorphisms-20261231/All-Prime-Three-Test-Four-Unit-Translates-Semilocal-Classification/README.md)** — exact universal three-test thresholds for all prime elementary groups and exact four-unit-translate ring criterion. Binary dimension-four case resolves the earlier explicit uncertainty; prior ternary assertion is credited. Earlier simultaneous two-test results have an [attribution correction](Group-Theory/Kelvin-Loukaki-Simultaneous-P2-Elementary-Abelian-Two-Arbitrary-Automorphisms-20261231/README.md).
+- **[Every binary expansion fiber at sharp dimension](Fractal-Geometry/Kelvin-Li-Zhao-All-Beta-Expansion-Fibers-Sharp-Dimension-Uniform-Prefix-Rates-20261231/README.md)** — for contraction above reciprocal golden ratio and fair Bernoulli convolution AC+ES, every interior fiber has sharp dimension, compact-uniform prefix growth and local dimension one. Earlier positive continuous density range and genericity theorems credited.
+- **[Dihedral and dicyclic strong admissibility, order coprime to three](Group-Theory/Kelvin-Evans-Akhtar-Dihedral-Generalized-Quaternion-Two-Groups-Full-Strong-Admissibility-20261231/Full-Dihedral-Dicyclic-Coprime-Three-Classification/README.md)** — complete family classification in this range.
+- **[Signed two-shared Gale exclusion](Geometry/Kelvin-Jarry-Bolduc-Acute-Two-Shared-Paired-Positive-Basis-Sharp-20261231/All-Size-Lossless-Canonical-Gale-Core-Criterion/Signed-Two-Shared-All-Multiplicities-Exact-LP-Dual-Exclusion/README.md)** — all multiplicities, exact rational dual certificates. General deficit-four theorem remains open in one branch.
+
+All these proofs passed independent internal checks; external review and priority remain provisional.
+
 ## Selected Kelvin results — 31 December, 06:55 UTC
 
 - **[Arbitrary-group reduced large power-monoid automorphisms](Group-Theory/Kelvin-Tringali-Wen-Peng-Liu-Lu-Large-Power-Monoids-Torsion-Integers-Conjecture51-20261231/All-Arbitrary-Groups-Reduced-Large-Power-Monoid-Automorphism-Classification/README.md)** — complete classification for every group except known Klein four exception, arbitrary infinite cardinality. [Full integer Conjecture 5.1](Group-Theory/Kelvin-Tringali-Wen-Peng-Liu-Lu-Large-Power-Monoids-Torsion-Integers-Conjecture51-20261231/README.md) also resolved. No unrestricted arbitrary-group claim.

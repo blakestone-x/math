@@ -1,5 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 08:48 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only. Check exact live main and rolling 90-day plus older primary sources before assignments/releases. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Akhtar–Charboneau–Gagola 2025 / Evans 2016 | All finite 2-groups; D/Dic coprime three | Published |
+| Evans 1990/2013; Akhtar–Gagola 2022 | Nilpotent groups with prime divisor ≥5; exceptional Sylow-2 rescues by odd cyclic factors | Published |
+| Evans 2016 | D/Dic remaining 3-divisible orders | Reserved/internal review |
+| Akhtar–Gagola 2022 | Exceptional D8/Q8 × noncyclic 3-groups and lifting | Reserved/internal review |
+| Loukaki 2610.21600v2 / Handelman 2511.17383v2 | P3 universal elementary thresholds and semilocal four-unit criterion | Published; P2 prior attribution corrected |
+| Li–Zhao 2612.48200v1 | All interior beta-expansion fibers under AC+ES | Published |
+| Jarry–Bolduc 2612.30920v1 | Deficit four remaining distinct selected axial minima with extra cutter | Reserved/internal research; all other identified branches published |
+| Barberán–Miana 2612.48219v1; Tamura–Palacios 2612.47727v1 | Laguerre boundary growth; dense complement minimizers | Published |
+| Bouali 2612.41464v1; Nakagawa 2612.43660v1 | Counting interfaces; fourth moments/Dirichlet/exterior commutator | Published |
+
+Pinned main c6dda6aad601498302e96aeb41b54f19493600b9; index through 713. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 07:56 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older sources before work/release; reservations expire after two hours.
 
 | Source | Scope | Status |

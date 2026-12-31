@@ -8,6 +8,14 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 **Research reuse:** [Valentin Strach’s Franel-sums project](https://github.com/ValentinStrach/franel-twelve-bits#prior-work-and-what-is-new) credits the exact 2-adic order classification and incorporates 36 Lean modules from this repository to develop its own finer congruences.
 
+## Recent independently audited Kelvin results
+
+- [Full finite 2-group strong-admissibility classification](Group-Theory/Kelvin-Semidihedral-Two-Groups-Full-Strong-Admissibility-Finite-Two-Group-Classification-20261231/README.md) and [nilpotent classification when the order has a prime divisor ≥5](Group-Theory/Kelvin-Nilpotent-Strong-Complete-Mappings-Nontrivial-Five-Part-20261231/Universal-Odd-Cyclic-Rescue-All-Prime-At-Least-Five-Nilpotent-Classification/README.md).
+- [Four-unit translates and exact semilocal-ring classification](Group-Theory/Kelvin-Loukaki-Simultaneous-P2-Elementary-Abelian-Two-Arbitrary-Automorphisms-20261231/All-Prime-Three-Test-Four-Unit-Translates-Semilocal-Classification/README.md).
+- [Sharp beta-expansion fiber dimension and uniform prefix growth](Fractal-Geometry/Kelvin-Li-Zhao-All-Beta-Expansion-Fibers-Sharp-Dimension-Uniform-Prefix-Rates-20261231/README.md).
+
+Internal independent proof review passed; external review pending. See [ranked catalog](TOP-RESULTS.md) for context and attribution.
+
 ## Research momentum
 
 ![Weekly research output index: December 21–27, 279; December 28–30, 1479 (partial week).](assets/research-progress.svg)
