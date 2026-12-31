@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Var}{Var}
+\newcommand{\Pp}{\mathbb P}
+\title{Rooted density determines isolation cost: critical blocks and sharp relative Tur\'an thresholds}
+\author{Stone Mathematical Research --- Kelvin lane}
+\date{December 31, 2026}
+\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}\pdfmapfile{+euler.map}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed forbidden uniform hypergraph, we identify the order of the minimum number of other edges whose deletion isolates a present root edge from every forbidden copy in a binomial random hypergraph, uniformly over every edge probability. At the critical relative Tur\'an scale the average isolation cost is bounded exactly when every forbidden edge lies in a densest subgraph. We characterize these hypergraphs by a canonical collection of balanced blocks with precise overlap constraints and give an exact polynomial-time recognition and exponent algorithm. This identifies a substantially larger class than the balanced templates in Lee--Lee--Seo's sharp-threshold theorem. At critical scale the local isolation cost agrees asymptotically with the hitting number of its canonical rooted blocks, and is exactly asymptotically Poisson when those blocks are strictly balanced. A separate pruning reduction extends sharp thresholds, with a polynomial relative window, to unbalanced rooted hyperedge extensions even when their own average isolation cost diverges.
+\end{abstract}
+\section{Isolation at every density}
+Fix $r\ge2$ and a simple $r$-uniform hypergraph $F$ with at least two edges; isolated vertices may be omitted. All subgraphs below have just their incident vertices. Its maximum $r$-density is
+\[
+m=m_r(F)=\max\left\{\frac1r,\max_{\substack{J\subseteq F\\e(J)\ge2}}\frac{e(J)-1}{v(J)-r}\right\}.
+\]
+Let $G=G^{(r)}(n,p)$, condition on a fixed host edge $f$ being present, and let $I_G(f)$ be the smallest number of \emph{other} edges whose deletion makes $f$ belong to no copy of $F$. This is the isolation cost of Lee--Lee--Seo~\cite{lls} for the hereditary collection of $F$-free edge sets: if an $F$-copy contains $f$, its other edges form a feasible set to which $f$ cannot be added, whereas absence of any such copy makes addition of $f$ universally feasible. For template edge $e\in E(F)$ set
+\[
+\mu_e(n,p)=\min_{\substack{J\subseteq F,\ e\in E(J)\\e(J)\ge2}} n^{v(J)-r}p^{e(J)-1},
+\qquad \mu(n,p)=\max_{e\in E(F)}\mu_e(n,p).
+\]
+\begin{theorem}
+Uniformly for $0<p\le1$ and all sufficiently large $n$, with constants depending only on $F$,
+\[
+\E(I_G(f)\mid f\in G)\asymp_F \mu(n,p),\qquad
+\Pp(I_G(f)>0\mid f\in G)\asymp_F\min(1,\mu(n,p)).
+\]
+If $\mu\to\infty$, for every sequence $L_n\to\infty$, conditional on $f\in G$ one has $c_F\mu/L_n\le I_G(f)\le C_F\mu L_n$ with probability tending to one.
+\end{theorem}
+\begin{proof}
+For each template edge $e$, choose $J_e$ achieving the minimum. Delete one other edge from every image of a rooted $J_e$ embedding sending $e$ onto $f$. Every forbidden copy containing $f$ is destroyed since its preimage of $f$ is one such $e$. Conditional on $f$ present, the expected number of rooted $J_e$ embeddings is $r!(n-r)_{v(J_e)-r}p^{e(J_e)-1}=O_F(\mu_e)$. Summing gives the upper bound for the expected isolation, the probability upper bound by Markov, and the asserted high-probability upper bound.
+
+For the lower bound choose $e$ maximizing $\mu_e$. Fix one bijection of $e$ onto $f$ and let $X$ count all labeled $F$ embeddings completing this fixed root. Then
+\[
+\E X=(n-r)_{v(F)-r}p^{e(F)-1}\ge c_F\mu.
+\]
+Make a conflict graph on these embeddings, two adjacent when their images share an edge other than $f$, and let $Y$ count unordered adjacent pairs. Any independent set of embeddings gives copies mutually edge-disjoint outside $f$, so the isolation cost is at least
+\[
+\alpha\ge\frac{X^2}{X+2Y},
+\]
+with quotient zero at $X=0$. The inequality follows, for example, by retaining vertices preceding all their neighbors in a uniformly random vertex ordering and applying Cauchy--Schwarz.
+
+To estimate $Y$, use the finitely many intersection patterns of two template injections. Let $J$ be their common image-edge set pulled back to the first template; it contains $e$ and another edge. If $w$ vertices are common, $w\ge v(J)$. The number of injection pairs is $O_F(n^{2(v(F)-r)-(w-r)})$ and their conditional joint probability is $p^{2(e(F)-1)-(e(J)-1)}$. Relative to $(\E X)^2$ their contribution is
+\[
+O_F(n^{-(w-r)}p^{-(e(J)-1)})=O_F(1/\mu_e).
+\]
+Thus $\E Y\le C_F(\E X)^2/\mu$, including overlaps with identical image edge sets under different embeddings. Cauchy--Schwarz now gives
+\[
+\E I_G(f)\ge\frac{(\E X)^2}{\E(X+2Y)}\ge c_F\mu.
+\]
+All expectations in this proof are conditional on $f\in G$. Since pairs with disjoint other-edge sets are independent under this conditioning, $\Var X\le\E X+2\E Y$. Consequently
+$\Pp(X>0)\ge(\E X)^2/\E X^2\ge c_F\min(1,\mu)$, and $X>0$ implies $I>0$. When $\mu\to\infty$, $X/\E X\to1$ in probability and Markov bounds $Y$ by $L_n(\E X)^2/\mu$ with high probability. The independent-set lower bound then gives the asserted lower scale.
+\end{proof}
+
+For $p=\Theta(n^{-x})$ define
+\[
+\kappa(x)=\max_e\min_{\substack{e\in E(J)\\e(J)\ge2}}
+\left[v(J)-r-x(e(J)-1)\right].
+\]
+This piecewise-linear function, possibly negative, gives the exact exponent of the mean cost at every power density. At the critical scale $x=1/m$, write $\kappa_e=\min_{J\ni e}[v(J)-r-(e(J)-1)/m]$ with the same edge-count restriction, and $\kappa=\max_e\kappa_e\ge0$. A subgraph is called \emph{critical} if it has at least two edges and $(e(J)-1)/(v(J)-r)=m$. Write that $F$ is \emph{critical-edge-covered} if each of its edges belongs to a critical subgraph.
+\begin{corollary}
+At $p=\Theta(n^{-1/m})$, $\E I_G(f)\mid f\in G\asymp n^\kappa$. Moreover $\log(1+I_G(f))/\log n\to\kappa$ in conditional probability. By symmetry,
+\[
+\frac{\E\sum_{f\in E(G)}I_G(f)}{\E e(G)}\asymp_F n^\kappa.
+\]
+Thus the bounded average isolation-cost hypothesis of Lee--Lee--Seo's critical-scale method holds if and only if $F$ is critical-edge-covered.
+\end{corollary}
+This equivalence concerns the hypothesis of the method, not a necessary condition for a sharp threshold.
+
+\section{Canonical balanced blocks and recognition}
+\begin{theorem}
+Let $C_1,\ldots,C_h$ be all inclusion-maximal critical subgraphs of $F$. Distinct such blocks have fewer than $r$ common vertices and no common edges. Every subfamily of $t\ge2$ satisfies
+\[
+D:=\sum_{i\ {\rm selected}}v(C_i)-v\Big(\bigcup_{i\ {\rm selected}}C_i\Big)<(t-1)(r-1/m).
+\tag{1}
+\]
+Conversely, take any family of balanced $r$-uniform blocks of the same density $m\ge1/r$, each with at least two edges. Identify vertices injectively within each block, subject to (1) for every subfamily of size at least two. The assembled hypergraph has maximum density $m$, is critical-edge-covered, and these are exactly its maximal critical blocks.
+\end{theorem}
+\begin{proof}
+For two critical subgraphs sharing $w\ge r$ vertices and $h_0$ edges, the global density bound on their union gives
+$h_0\ge 1+m(w-r)$. If $h_0=1$ then $w=r$ and the union is critical. If $h_0\ge2$, the common edge graph has at most $w$ vertices, and hence $h_0-1\le m(w-r)$. Equality follows, so again the union is critical. Distinct maximal blocks therefore share fewer than $r$ vertices and no edges.
+
+For an edge-disjoint subfamily of $t$ critical blocks,
+\[
+e\Big(\bigcup_iC_i\Big)-1=m\sum_i(v(C_i)-r)+(t-1).
+\]
+Comparing with the maximum-density inequality for the union yields (1) weakly; equality would make the union critical, contradicting maximality.
+
+Conversely (1) first ensures pairwise shared vertices fewer than $r$, hence no shared edges. A selected edge-subgraph $J$ meets $t$ blocks in nonempty subgraphs $J_i$. Their redundancy $D'=\sum_i v(J_i)-v(J)$ is at most the redundancy $D$ of the full corresponding blocks (enlarging each vertex set cannot decrease redundancy). Balance gives
+\[
+e(J)-1\le m\sum_i(v(J_i)-r)+(t-1)
+=m(v(J)-r)+mD'-(t-1)(mr-1).
+\]
+This is strictly below $m(v(J)-r)$ for $t\ge2$, and at most it for $t=1$. The original blocks attain $m$; no critical subgraph spans two blocks. This proves all assertions.
+\end{proof}
+In particular a critical-edge-covered hypergraph is exactly a sparse assembly of its maximal balanced blocks. Examples include a tree of identical balanced cyclic graph blocks glued at single vertices (when $m_2>1$), or the bowtie formed by two triangles meeting at one vertex ($m=2$, whole ratio $5/3$). No claim is made that all unbalanced hypergraphs admit this decomposition without uncovered edges.
+
+The exponent and blocks can be recognized in deterministic polynomial time using classical maximum closure~\cite{picard,goldberg}. For rational $d>0$ and distinct forced template edges $e,g$, assign an incidence directed graph edge-nodes weight $+1$ and vertex-nodes weight $-d$, with dependency arcs from each edge-node to its endpoints. Force $e,g$ selected. A maximum-weight closed set has value
+\[
+\max_{J\supseteq\{e,g\}}(e(J)-d v(J)),
+\]
+because unused vertices can be dropped and all positive-weight edges within selected vertices can be included. To compute it, connect source to positive nodes and negative nodes to sink with capacities equal to absolute weights; give dependency arcs and arcs from source to forced edges a capacity strictly greater than the total finite capacities. Every minimum cut avoids these large arcs. Scaling by the denominator of $d$ makes this an integral-capacity max-flow problem.
+Testing whether some forced-pair optimum plus $dr-1$ is nonnegative detects $m_r(F)\ge d$ for $d>1/r$. Sort the polynomially many candidate fractions $(a/b)$ with $1\le a\le |E(F)|-1$, $1\le b\le |V(F)|-r$, and $1/r$, and binary-search. At $d=m$ let
+\[
+s(e,g)=\max_{J\supseteq\{e,g\}}\{e(J)-1-m(v(J)-r)\}\le0.
+\]
+Then $\kappa_e=-\max_{g\ne e}s(e,g)/m$. On covered edges, $s(e,g)=0$ if and only if they are in the same maximal critical block; transitivity follows from the union property proved above. Hence all blocks, cover status, and exponent follow from $O(|E(F)|^2\log(|E(F)||V(F)|))$ min-cut calls on incidence networks of polynomial size. This is an application of classical closure machinery, not a new max-flow algorithm.
+
+\section{Sharp relative Tur\'an thresholds and quantitative windows}
+We now give both a direct criterion and an unbalanced extension. Let $C_1,\ldots,C_h$ be a fixed family of critical-edge-covered $r$-graphs (or nonempty matchings), with no isolated vertices. Let $m=\max_i m_r(C_i)>1/r$. Begin with their vertex-disjoint union $C$. Append finitely many edges, each introducing $t_j\ge1$ new vertices with $mt_j>1$. Its remaining $r-t_j$ vertices must be empty as a set or lie in a single previously present edge. Denote the resulting graph by $F$. Isolated vertices can be omitted. Let $\pi(F)$ be the ordinary Tur\'an density.
+\begin{theorem}
+For this class, $m_r(F)=m$ and $\pi(F)=\max_i\pi(C_i)$. For every fixed $\pi(F)<a<1$, the relative property
+\[
+\operatorname{ex}(G^{(r)}(n,p),F)< a e(G^{(r)}(n,p))
+\]
+has a sharp threshold at $p_n^*=\Theta(n^{-1/m})$, with a polynomial relative window: for some fixed $\gamma>0$ the probabilities at $(1-n^{-\gamma})p_n^*$ and $(1+n^{-\gamma})p_n^*$ tend to zero and one, respectively.
+\end{theorem}
+The direct single-core case includes all critical-edge-covered hypergraphs, beyond balanced ones. The extension case includes all forest attachments to such graph cores with $m_2>1$, and hypergraph edge trees with the stated root containment. The graph $F$ itself need not be covered: its isolation cost may grow as a positive power of $n$.
+
+\begin{proof}
+\textbf{Density and reduction.}
+For a selected subgraph of the disjoint core union, summing $e_i-1\le m(v_i-r)$ and using $mr\ge1$ gives $e-1\le m(v-r)$. Each selected appended edge introduces at least its original $t_j$ vertices relative to earlier selected edges, preserving this inequality as $mt_j>1$. If no core edge was selected, start with the first selected appended edge of size $r$. A maximal-density core attains $m$, proving the invariant.
+
+Let $p_0=n^{-1/m}$ and restrict $p$ to any fixed positive constant-factor interval about $p_0$. Put $M_p=p\binom nr$. Write $\Delta_\ell(G)$ for the maximum $\ell$-set codegree. Union bound with binomial tails gives, with high probability, simultaneously
+$\Delta_\ell(G)\le K(p n^{r-\ell}+\log n)$ for $1\le\ell\le r$; $\Delta_r\le1$ directly. For each appended root size $j=r-t$ let $L_j=(v(F)+1)\Delta_{j+1}(G)$. Given any $F$-free subgraph $H\subseteq G$, iteratively delete all edges through a $j$-set having positive degree at most $L_j$, for any such $j$. Each set charged at most once; total cost at most $\sum_j\binom nj L_j$. For $j=0$, the same rule deletes the whole graph if it has small positive edge count; otherwise it does nothing.
+
+If the surviving graph contains the disjoint core union, greedily extend. The next root is contained in an earlier embedded edge (or empty), hence has positive codegree, now greater than $L_j$. At most $v(F)\Delta_{j+1}(G)$ edges through it intersect an already used vertex outside that root. A fresh extension exists. This contradicts $F$-freeness. Thus the pruned graph is $C$-free. Trying to embed disjoint cores one after another must fail at some $C_i$, after deleting at most $\sum_i v(C_i)$ vertices. Consequently, uniformly over all subgraphs,
+\[
+\max_i\operatorname{ex}(G,C_i)\le \operatorname{ex}(G,F)
+\le \max_i\operatorname{ex}(G,C_i)+\sum_j\binom nj L_j+
+\Big(\sum_i v(C_i)\Big)\Delta_1(G).
+\tag{2}
+\]
+The lower bound holds by containment. At $p=1$ the error is $o(n^r)$, proving the Tur\'an density identity. At critical $p$ it is $O(M_p n^{-\beta}\log n)$ with
+$\beta=\min(1,r-1/m,\min_j(t_j-1/m))>0$, omitting the last minimum when no edges appended.
+
+\textbf{Mean threshold and quantitative margin.}
+For core indices $i$ with $m_i=m$, let $f_i(p)=\E\operatorname{ex}(G_p,C_i)/M_p$. Thinning a largest feasible set shows this is continuous and nonincreasing on $p>0$. Schacht's all-template scale theorem~\cite{schacht}, applied with density slightly above and slightly below $a$, and normalized edge-count concentration, supplies constants $c,C$ with $\max_{m_i=m} f_i(cp_0)>a$ and $\max_{m_i=m}f_i(Cp_0)<a$. Lower density core means are uniformly $\le a-\epsilon_0$ throughout any fixed positive critical interval: their own scale is asymptotically smaller, so Schacht gives the needed upper statement; a matching core has $\operatorname{ex}(G,C_i)\le v(C_i)\Delta_1(G)=o(M_p)$ by the same maximal-disjoint-copy argument. Thus choose $p_n^*\in[cp_0,Cp_0]$ solving $\max_{m_i=m} f_i(p_n^*)=a$.
+
+For high cores the exact isolation theorem gives expected total cost $\le B M_q$ throughout a fixed larger critical interval, for $B\ge1$ independent of $n$. Lee--Lee--Seo Lemma 3.3~\cite{lls} applied to thinning from $q$ to $p$ gives, whenever $f_i(q)\le a$,
+\[
+f_i(p)\ge f_i(q)+(1-a)(1-p/q)^D,\qquad D=B/(1-a).
+\tag{3}
+\]
+For precision, this follows by choosing an optimum feasible edge set at $q$, observing that an omitted edge survives and becomes free with relative probability $(1-p/q)^{I}$, and applying Jensen using omitted mass at least $(1-a)M_q$ and expected total isolation $\le BM_q$. At $(1-\epsilon)p_n^*$ use a maximizing core at the root in (3); it gains at least $(1-a)\epsilon^D$. At $(1+\epsilon)p_n^*$ every high core has mean $\le a$, and use (3) backwards from it to the root to obtain a gap below $a$ of at least $(1-a)(\epsilon/(1+\epsilon))^D$.
+
+The random objectives $\operatorname{ex}(G,C_i)-a e(G)$ have variance $\le M_p$ by the source concentration lemma or Efron--Stein (one edge flip changes the objective by at most one). There are finitely many cores. For $\epsilon_n=n^{-\gamma}$ choose any $\gamma>0$ satisfying
+\[
+\gamma D<\min(\beta,(r-1/m)/2).
+\]
+Then concentration errors are $o_{\mathbb P}(M_p\epsilon_n^D)$ by Chebyshev, and the comparison error in (2) is of smaller order as well. At the lower window endpoint one core has positive margin; at the upper endpoint every core has negative margin. This proves the respective probability limits. By monotonicity of mean ratios, the same margins hold beyond the window within fixed constant-factor intervals; Schacht's scale theorem covers the outside intervals. No monotonicity of the random relative event was presumed.
+\end{proof}
+
+\section{Exact local law for critical-edge-covered hypergraphs}
+Let $F$ be critical-edge-covered, $m=m_r(F)>1/r$, and $p\sim c n^{-1/m}$ for $c>0$. For a present root edge $f$, let $\mathcal T_f$ be the collection of distinct edge sets of copies of any maximal critical block of $F$ containing $f$; repeated isomorphism types count only once. Let $H_G(f)$ be the minimum number of other edges hitting every member of $\mathcal T_f$.
+\begin{theorem}
+Conditional on $f\in G$,
+\[
+\Pp(I_G(f)=H_G(f))\longrightarrow1,\qquad
+\E|I_G(f)-H_G(f)|\longrightarrow0.
+\]
+If every maximal critical block is strictly $r$-balanced (every proper subgraph with at least two edges has smaller density), and $K_1,\ldots,K_s$ are their distinct isomorphism types, then
+\[
+I_G(f)\ \Rightarrow\ \mathrm{Pois}(\Lambda),\qquad
+\E I_G(f)\longrightarrow\Lambda,\qquad
+\Lambda=\sum_{j=1}^s\frac{r!\,e(K_j)}{|\operatorname{Aut}(K_j)|}\,c^{e(K_j)-1}.
+\]
+\end{theorem}
+\begin{proof}
+Every rooted $F$-copy contains a maximal critical block through $f$, so $I\le H$. If there is only one maximal block, critical cover implies $F$ equals that block and equality is exact. Otherwise fix an embedding of one template block $B$ and condition on its edges being present. Every subgraph $J$ containing $B$ and at least one other edge satisfies
+\[
+\delta_J=v(J)-v(B)-\frac{e(J)-e(B)}{m}>0
+\]
+by maximality and the global density bound. Let $\delta$ be the minimum over these finitely many subgraphs, including $F$. Count extensions $X$ of the fixed injection to all of $F$; $\E X\asymp n^{\delta_F}\ge c_F n^\delta$. Let $Y$ count conflicting pairs sharing an edge outside $B$. If the common edge set is $J$ and $w$ vertices are common, their contribution relative to $(\E X)^2$ is $O(n^{-(w-v(B))}p^{-(e(J)-e(B))})=O(n^{-\delta})$. By the same conditional second-moment and independent-set argument as Theorem 1, with probability $1-o(1)$ this fixed block has at least $n^{\delta/3}$ full extensions pairwise edge-disjoint outside $B$. All constants are uniform over embeddings by symmetry. This uses ordinary rooted extension counting~\cite{spencer,warnke}, with the robust outside-edge deletion conclusion supplied by the conflict bound.
+
+Given $f$ present, the expected number of rooted maximal-block images is $O(1)$, since every such block has density $m$. A weighted union bound over images (condition on the whole block present for each, then multiply by its occurrence probability) shows every present rooted block has at least $n^{\delta_0}$ full extensions pairwise edge-disjoint outside it, with high probability, for some fixed $\delta_0>0$. Since $H\le|\mathcal T_f|=O_{\mathbb P}(1)$, a deletion set smaller than $H$ leaves some block intact and cannot destroy all its robust extensions; hence $I=H$ with high probability. The rooted-block count has bounded second moment: in a pair of copies of possibly different maximal block types, the common edge graph is a subgraph of either block containing $f$, so its excess density is at most $m$, and each relative pair contribution is $O(1)$ as in the first theorem. Identical copies are included in the first moment term. Thus $|\mathcal T_f|$ is uniformly integrable, and $0\le H-I\le|\mathcal T_f|$ proves the $L^1$ conclusion.
+
+Now assume the blocks strictly balanced. Let $Z_j$ count distinct images of type $K_j$ containing $f$. Conditional on $f$ present,
+\[
+\E Z_j=\frac{r!\,e(K_j)}{|\operatorname{Aut}(K_j)|}(n-r)_{v(K_j)-r}p^{e(K_j)-1}
+\longrightarrow\lambda_j.
+\]
+We give the joint factorial-moment argument, using the classical rooted Poisson counting mechanism~\cite{rv}. In a sequence of distinct rooted block copies, the incremental exponent of a new copy sharing $w$ vertices and edge subgraph $J$ with the previous union is
+\[
+-(w-r)+(e(J)-1)/m\le0.
+\]
+If $J$ is proper and has at least two edges, the inequality is strict by strict balance; if $J$ is just the root, it is strict for $w>r$. The only remaining possible zero increment in a non-clean step is an entire new block lying in previous union. At the first non-clean step, previous copies have pairwise disjoint vertices outside $f$. If the new entire block uses at least two of those wings, restrict its nonroot edges to each nonempty wing and adjoin $f$ to each fragment. All such fragments are proper subgraphs with strictly positive rooted density deficit, which adds across their vertex-disjoint nonroot sets, contradicting zero deficit of the whole critical block. If it lies in just one wing, strict balance of the previous block forces identical edge set, excluded by factorial moments for distinct copies and types. Thus the first non-clean increment is strictly negative, and no later increment can offset it. There are finitely many intersection patterns for each fixed factorial moment. The clean tuples give the product of powers of the $\lambda_j$ from the count of injections with disjoint nonroot vertices. This proves joint convergence to independent Poisson variables.
+
+The same pair calculation shows distinct rooted block images share no outside-root edge with high probability, so $H=\sum_j Z_j$ then. The $L^1$ coupling above and the second-moment bound transfer the sum's Poisson limit and its expectation to $I$. Multiple identical template block occurrences must not multiply the mean: one image of such a type already extends robustly to the full template.
+\end{proof}
+For blocks that are not strictly balanced we assert the hitting coupling, not a general closed-form limiting distribution. 
+
+\section{Scope and prior work}
+Lee--Lee--Seo~\cite{lls} give a general isolation-cost criterion and the sharp relative Tur\'an theorem for balanced forbidden hypergraphs (Theorem 4.1). We use their quantitative thinning inequality, not claim priority for it. Schacht~\cite{schacht} and Conlon--Gowers~\cite{cg} establish the threshold scale. Standard rooted copy counts, second moments, closure/flow and pruning arguments are prior mechanisms. The exact uniform minimum-deletion cost, its critical-cover equivalence, maximal-block characterization, robust local hitting-law transfer and strict-block Poisson consequence, and extension class with explicit polynomial window are the contributions here. The critical-cover necessity is for bounded isolation cost only; this is not a solution of the general unbalanced sharp-threshold question or an optimal window claim. Rooted-copy existence threshold and classical maximum-density subgraph optimization are not new.
+\begin{thebibliography}{9}
+\bibitem{lls} H. Lee, J. Lee and J. Seo, Combinatorial transference theorems with sharp thresholds, arXiv:2612.48913v1 (2026), \url{https://arxiv.org/abs/2612.48913v1}, Lemma 3.3, Theorem 4.1.
+\bibitem{schacht} M. Schacht, Extremal results for random discrete structures, Ann. Math. 184 (2016), 333--365, DOI 10.4007/annals.2016.184.2.1.
+\bibitem{cg} D. Conlon and W. T. Gowers, Combinatorial theorems in sparse random sets, Ann. Math. 184 (2016), 367--454.
+\bibitem{spencer} J. Spencer, Threshold functions for extension statements, J. Combin. Theory Ser. A 53 (1990), 286--305, DOI 10.1016/0097-3165(90)90061-Z.
+\bibitem{warnke} M. \v{S}ileikis and L. Warnke, Counting extensions revisited, arXiv:1911.03012.
+\bibitem{rv} A. Ruci\'nski and A. Vince, Strongly balanced graphs and random graphs, J. Graph Theory 10 (1986), 251--264, \url{https://people.clas.ufl.edu/avince/files/StronglyBalanced.pdf}.
+\bibitem{picard} J.-C. Picard, Maximal closure of a graph and applications to combinatorial problems, Management Science 22 (1976), 1268--1272.
+\bibitem{goldberg} A. V. Goldberg, Finding a maximum density subgraph, Technical Report CSD-84-171 (1984), \url{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1984/Archive/CSD-84-171.pdf}.
+\end{thebibliography}
+\end{document}
