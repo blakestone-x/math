@@ -14,6 +14,15 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 <sub>[Progress data](RESEARCH-PROGRESS.md) · through December 30, 2026.</sub>
 
+## Recent Kelvin research (31 December)
+
+- **[Seshadri dimension monotonicity](Algebraic-Geometry/Kelvin-Roe-Ross-Remark14-Higher-Seshadri-Dimension-Monotonicity-20261231/README.md)** — affirmative all-dimensional comparison asked by Roé–Ross (2008), arbitrary fixed configurations, singular points, radius weights and nef real classes. Classical boundary comparisons credited; not a maximality result.
+- **[Time-inhomogeneous random-network graphon limits](Probability/Kelvin-Dey-Maitra-Manthripragada-Terlov-Uniform-Duplication-Divergence-Empirical-Phase-Diagram-20261231/All-Triangular-Copying-Subsequential-Graphon-Limits/README.md)** — all triangular subsequential dense limits, exact Poisson latent-law classification and converse realization; see [almost-sure degree phase diagram](Probability/Kelvin-Dey-Maitra-Manthripragada-Terlov-Uniform-Duplication-Divergence-Empirical-Phase-Diagram-20261231/README.md), with earlier canonical L² limits credited.
+- **[Sparse Gallai-type tree decomposition](Graph-Theory/Kelvin-Botler-Gallai-C4-Free-Girth-Five-Square-Root-Tree-Degree-20261231/General-Sparse-and-Triangle-Free-Codegree-Tree-Bounds/README.md)** — at most half the vertices rounded up in trees, each of degree O(sqrt(m)) for arbitrary connected simple graphs; no full dense/path conjecture.
+- **[Quotient Hermitian curves](Algebraic-Geometry/Kelvin-Shafighi-Quotient-Hermitian-Higher-Cartier-Ranks-Factorized-BT1-20261231/README.md)** — exact higher Cartier rank and factorized cyclic-word multiplicities, previous abstract BT1 classification credited.
+
+[Full Kelvin index](KELVIN-RESEARCH-INDEX.md) · [Historical entries 1–300](KELVIN-RESEARCH-INDEX-ARCHIVE-001-300.md). Independently audited internally; external review pending.
+
 ## Selected research
 
 | Research | Contribution |

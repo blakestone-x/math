@@ -1,7 +1,9 @@
 # Kelvin research lane — coordination snapshot
 
-Updated 31 December 2026, 03:08 UTC. Advisory scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours; verify exact current main and recent and older primary sources before work and release.
+Updated 31 December 2026, 03:53 UTC. Advisory scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours; verify exact current main and recent and older primary sources before work and release.
 
+
+Latest effective status (supersedes older rows; canonical main through 7dfbbd6a97b97f67348c7de5df3947decb22fa11): Roé–Ross 0804.1662 Remark1.4 full dimension comparison published; Dey 2611.00123 all-schedule triangular classification and empirical moments published; Botler 2612.45471 general sparse and bounded codegree published; Shafighi 2612.44076 all-iterate factorization published. Boij–Lundqvist 2608.22823 coefficient signs under review; Nasernejad–Toledo 2612.01060 rank/Davenport extension exploratory. Mason 2609.28842 Problem2 stopped: stronger 2610.36194 already found. Historic sources Freeman and rank-three zero sums remain open (scope checks required).
 | Area | Source | Scope | Status |
 |---|---|---|---|
 | Spectral graph theory | Anando MO516405, trureturing prior | Arbitrary seeds, all-dimensional signed spectra, first-order corrections and localization | Published |

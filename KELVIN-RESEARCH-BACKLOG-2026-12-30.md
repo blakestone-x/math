@@ -4,6 +4,10 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Incremental routing — 03:53 UTC, December 31
+
+Current main through 7dfbbd6a97b97f67348c7de5df3947decb22fa11. Roé–Ross 2008 comparison complete and published, Dey full triangular classification and Botler sparse tree bound complete within stated scope. No rework. Current frontier: Freeman global seven-vertex area (historical); Emde–Boas rank-three arbitrary residual matching; Rowmotion width-three reconstruction; Boij–Lundqvist higher Hermite sign correction (under audit); Nasernejad–Toledo finite rank bound (exploratory); Aliaga positive measure free-space remains distinct from Mason Problem2, which is already resolved in 2610.36194. Retain earlier ranked list as provisional and re-screen before assignment.
+
 ### Live routing refresh — 03:08 UTC, December 31
 
 Pinned main 417268aa8382d66d54d4901fb5e6ef02ff85ebf1. Ten current scope-level priorities, not assertions of openness or new results. Scores reflect significance/tractability/approach/novelty/prestige/generalization/verification/publication; each result requires exact latest-version, rolling 90-day, older prior and repository checks. Retain historical reserve inventory.
