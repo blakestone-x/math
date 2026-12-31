@@ -1,0 +1,7 @@
+# Research record
+
+Date: 2026-12-31.
+
+The source is Partha S. Dey and Daecheol Kim, *Mean-field Fluctuations for First-Passage Percolation with Symmetric Kernels*, arXiv:2611.17234v1. Their Theorem 1.4 assumes a fixed absolute spectral gap. Sections 3–5 contain the exact unmarked process, conditional hazard and occupation-pruning statements imported here. The independent source review checked the actual text of Lemmas 3.1/3.2, 3.4/3.5, Propositions 4.1/4.2 and Lemmas 4.3/5.1 (HTML lines 508–768), including the independent residual clocks before the source introduces uniform-root spatial estimates at lines 769ff. Here those latter estimates are replaced by dense pruning, a common-ancestor conditional variance, and target-set restricted path reversal. The unmarked generation integration of Section 7.1 is credited.
+
+The frozen proof was independently reconstructed and adversarially audited by the research coordinator and source/ prior-art reviewer (both accepted). They checked the conditional marked path law, pruning, moment/age cutoff, normalized heat-kernel factor, endpoint conditioning, and occupation martingale variance. Focused prior-art checks against the recent literature, repository, World Research State (14,045 entries) and AIRR (5,021 entries) did not identify the stated finite-block closing-gap theorem. No claim is made for arbitrary closing-gap kernels or q=0. The included source is a human-readable proof, not a Lean formalization.
