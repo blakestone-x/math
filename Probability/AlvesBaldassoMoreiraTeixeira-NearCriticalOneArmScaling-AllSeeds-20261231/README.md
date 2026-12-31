@@ -10,3 +10,5 @@ The proof uses the source's exact count recursion, Perron–Frobenius estimates 
 - [LaTeX source](manuscript.tex)
 - [Exact diamond recurrence check](check.py)
 - [Technical scope and checks](VERIFICATION.md)
+
+[Companion: full near-critical cluster mass law and random measure](../AlvesBaldassoMoreiraTeixeira-NearCriticalHierarchicalPercolation-OneArmScalingAndFullMassMeasure-20261231/README.md).
