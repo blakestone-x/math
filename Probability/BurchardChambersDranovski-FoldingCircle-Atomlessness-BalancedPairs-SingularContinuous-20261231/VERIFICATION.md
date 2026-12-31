@@ -1,0 +1,7 @@
+# Verification
+
+The frozen reflection-orbit argument was independently cold reconstructed by the research director and prior/audit lane; both passed. This includes stationary restriction to saturated countable orbits, exact lifted martingale increments for balanced antipodal pairs, the opposite-sign alias relation, the centered even strictly convex test, and bounded-truncation stationarity contradiction. The equal-pair case additionally has iid lazy symmetric increments and the elementary Fourier point-mass estimate; a target has at most two lifted labels by rational independence.
+
+Source checked directly: Burchard–Chambers–Dranovski arXiv:1509.02454 / DOI 10.3934/dcds.2017049, particularly Theorem 2 and Question 7.3. Classical non-atomicity of forward-minimal circle homeomorphism iterations (Gelfert–Stenflo 2017, Lemma 2) is credited as distinct; folding maps are not invertible. The parent zero-dimensional construction at immutable repository commit 297f80e2f87ce63a3429fc98622b60eb1c2a7ac4 is also credited and used only in the final corollary. Independent focused historical search found no exact balanced-pair folding atomlessness counterpart. Parent source exact own and raw WRS priority checks already cleared.
+
+Four-page PDF compiled twice with pdfLaTeX and rendered/visually inspected. No undefined references or overfull boxes. These are internal mathematical audits, not Lean formalization or journal peer review.
