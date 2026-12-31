@@ -22,3 +22,5 @@ Source: [Zoe Himwich, arXiv:2612.49129v1](https://arxiv.org/abs/2612.49129v1), T
 [All-degree generic product concentration and first spatial response moment](All-Degree-Generic-Product-Shear-First-Spatial-Moment/README.md).
 
 [Exact linear-observable cancellation and nonconstant crossing examples](Linear-Observable-Cancellation-Crossing/README.md).
+
+[Uniform functional Gaussian limit over all microscopic intervals](Uniform-All-Interval-Functional-Gaussian-Limit/README.md).
