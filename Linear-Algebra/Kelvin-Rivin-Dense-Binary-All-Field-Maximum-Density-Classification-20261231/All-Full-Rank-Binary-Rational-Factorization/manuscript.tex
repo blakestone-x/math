@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\title{Every full-rank binary \(4\times4\) matrix admits\\a rational rank-two Hadamard factorization}
+\author{Kelvin Research}
+\date{31 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove, by a complete finite exact certificate, that every binary \(4\times4\) matrix of rank four over the rationals is the entrywise product of two rational matrices of rank two. There are 22,560 labeled matrices in 61 row-and-column permutation classes. In particular, all 5,304 full-rank binary counterexamples to rank-two Hadamard factorization over \(\mathbb F_2\) enumerated by Rivin admit such a factorization over \(\mathbb Q\), and hence over \(\mathbb R\). This resolves the binary full-rank real question addressed by the numerical evidence in that work. It does not assert the same for arbitrary real matrices. The complete table of rational witnesses is included, with independently implemented exact enumeration and verification code.
+\end{abstract}
+
+\section{Statement and context}
+For matrices of the same size, let \(X\circ Y\) denote their entrywise (Hadamard) product. A binary matrix here means a matrix with entries \(0\) and \(1\), with rank taken over the stated field.
+
+Rivin \cite{Rivin}, Theorem 4, gives 5,304 full-rank binary \(4\times4\) matrices that cannot be expressed as the Hadamard product of two rank-at-most-two matrices over \(\mathbb F_2\). His Theorem 6 establishes their nonfactorability over \(\mathbb Z\). Section 4.3 reports numerical evidence for persistence of the finite-field counterexamples over \(\mathbb R\), and Section 7 asks for analytical real results. We establish the opposite conclusion for the entire binary full-rank population. This concerns the numerical suggestion in the source, not a proved theorem about real matrices.
+
+\begin{theorem}\label{main}
+Every binary \(4\times4\) matrix \(M\) of rank four over \(\mathbb Q\) admits a factorization
+\[
+             M=X\circ Y,\qquad
+ X,Y\in M_4(\mathbb Q),\quad \rank X=\rank Y=2.
+\]
+Exactly 22,560 labeled matrices satisfy the hypothesis, in 61 equivalence classes under independent row and column permutations.
+\end{theorem}
+
+\begin{corollary}
+Every real full-rank binary \(4\times4\) matrix admits a rational rank-two Hadamard factorization. In particular, every one of Rivin's 5,304 full-rank binary \(\mathbb F_2\) counterexamples admits a rational and hence real rank-two Hadamard factorization.
+\end{corollary}
+\begin{proof}
+For a binary matrix the determinant is an integer, so full rank over \(\mathbb R\) is equivalent to full rank over \(\mathbb Q\). Full rank over \(\mathbb F_2\) implies odd integer determinant and hence full rank over \(\mathbb Q\). Apply Theorem \ref{main}.
+\end{proof}
+
+\section{Complete orbit enumeration}
+Index the rows and columns by \(\{0,1,2,3\}\). Encode a binary matrix \(M\) by the mask
+\[
+       m(M)=\sum_{i,j=0}^3 2^{4i+j}M_{ij}.
+\]
+Declare two masks equivalent when the corresponding matrices differ by independent row and column permutations. Such permutations preserve both ordinary rank and Hadamard factorability.
+
+We enumerate all \(2^{16}=65,536\) masks in ascending order. Whenever an unvisited mask occurs, mark all masks obtained by the \(24^2=576\) row and column permutation choices. The first mask encountered in a class is necessarily its least mask. Evaluate its determinant by the signed permutation formula
+\[
+       \det M=\sum_{\pi\in S_4}\operatorname{sgn}(\pi)
+                     \prod_{i=0}^3 M_{i,\pi(i)}.
+\]
+Nonzero determinant identifies exactly the rational full-rank classes. This exhaustive calculation yields the 61 rows of Table \ref{tab:cert}; summing their orbit sizes gives 22,560. The sum of class sizes with odd determinant is 20,160, which also independently counts the binary matrices full-rank over \(\mathbb F_2\).
+
+For an independent enumeration not relying on marking orbits, for each full-rank mask one may enumerate its 24 column permutations and sort the four resulting row nibbles into descending order. This minimizes the mask over all row permutations (the highest-significance nibble is then smallest). The minimum among the 24 values is its canonical representative. An independent exact implementation of this method gave the same 61 representatives and counts.
+
+\section{Uniform witness format}
+Of the 61 classes, 59 have the following uniform rational certificate. Let \(A\) be the canonical binary matrix, and let \(p,q\) be row and column permutations such that
+\[
+       M'_{ij}=A_{p_i,q_j},\qquad M'_{33}=1.
+\]
+Write \(M'\) in bordered form
+\[
+       M'=\begin{pmatrix} C & b\\ a^{\mathsf T}&1\end{pmatrix},
+\]
+where \(C\) is \(3\times3\), and \(a,b\) are three-vectors. Let \(\mathbf1\) be the length-three all-one column vector, and \(J_3=\mathbf1\mathbf1^{\mathsf T}\). Each certificate consists of four rational three-vectors \(u,v,s,t\). Define
+\[
+ X'=\begin{pmatrix}J_3+uv^{\mathsf T}&\mathbf1\\
+                     \mathbf1^{\mathsf T}&1\end{pmatrix},\qquad
+ Y'=\begin{pmatrix}ba^{\mathsf T}+st^{\mathsf T}&b\\
+                      a^{\mathsf T}&1\end{pmatrix}.
+\]
+The Schur complements of the bottom-right entry \(1\) are \(uv^{\mathsf T}\) and \(st^{\mathsf T}\). Thus both ranks are at most two. The certificate checks the nine identities
+\[
+       (1+u_iv_j)(b_i a_j+s_i t_j)=C_{ij}\quad(0\le i,j<3).
+\]
+All seven other entries already have the prescribed product. Undoing \(p,q\) gives the desired factors for \(A\).
+
+Table \ref{tab:cert} contains the explicit vectors. The companion \texttt{certificate.tsv} contains the same 61 rows in machine-readable form, with zero-based row and column orders. The accompanying exact checker evaluates every entry of each product using reduced rational arithmetic with arbitrary precision integers. It also independently enumerates the 61 full-rank classes and verifies that the 59 table entries plus the two special cases below cover them without omission. No numerical rank threshold, optimization tolerance, or heuristic search is used in checking the certificate.
+
+\section{Two explicit special cases}\label{sec:special}
+\subsection*{Mask 4680: the reverse permutation matrix}
+Let \(I_2\) be the two-dimensional identity, and \(J_2\) the two-dimensional all-one matrix. Then
+\[
+    I_4=(I_2\otimes J_2)\circ(J_2\otimes I_2).
+\]
+Each factor has rank two. Reversing the four columns of both factors gives the reverse permutation matrix with mask 4680.
+
+\subsection*{Mask 31710: the crown matrix \(J_4-I_4\)}
+The following exact rational factors give the remaining class:
+\[
+ X=\begin{pmatrix}
+ 0&1&1&1\\
+ 1&0&-5/6&1/2\\
+ 6/5&1&0&8/5\\
+ -2&1&8/3&0
+ \end{pmatrix},
+ \qquad
+ Y=\begin{pmatrix}
+ -7/6&1&1&1\\
+ 1&14/5&-6/5&2\\
+ 5/6&1&-7/8&5/8\\
+ -1/2&1&3/8&7/8
+ \end{pmatrix}.
+\]
+Their ranks are at most two because of the following explicit factorizations:
+\[
+ X=\begin{pmatrix}1&0\\0&1\\1&6/5\\1&-2\end{pmatrix}
+ \begin{pmatrix}0&1&1&1\\1&0&-5/6&1/2\end{pmatrix},
+\quad
+ Y=\begin{pmatrix}1&0\\0&4/5\\-5/16&3/8\\9/16&1/8\end{pmatrix}
+ \begin{pmatrix}-7/6&1&1&1\\5/4&7/2&-3/2&5/2\end{pmatrix}.
+\]
+Every off-diagonal entry pair is reciprocal and every diagonal entry of \(X\) vanishes, so \(X\circ Y=J_4-I_4\).
+
+Together with the 59 certificates, these two cases establish factorizability of all 61 representatives, and hence of all 22,560 labeled matrices. Finally, the standard inequality
+\[
+        \rank(X\circ Y)\leq \rank(X)\rank(Y)
+\]
+follows by expanding both matrices as sums of rank-one outer products. A rank-four target with both factor ranks at most two therefore forces both ranks exactly two. This proves Theorem \ref{main}.
+
+\section{Independent finite-field check and source limits}
+For completeness, we independently reproduce the finite-field count. Compute the rank of each binary mask over \(\mathbb F_2\) by exact Gaussian elimination. There are 7,576 matrices of rank at most two and 20,160 of rank four. Form all \(7,576^2=57,395,776\) ordered Hadamard products of low-rank matrices, which are simply bitwise ANDs. Marking their output masks and counting unmarked rank-four masks yields 5,304 failures, reproducing Rivin's Theorem 4. Every one of these has odd integer determinant, and the rational theorem above applies. Integer nonfactorability follows immediately by reducing any hypothetical integer factors modulo two, since vanishing minors remain zero.
+
+The generic Hadamard rank of complex \(4\times4\) matrices was already treated by Friedenberg, Oneto and Williams \cite{FOW}, Table 1. Their Proposition 4.21 and Remark 4.22 give the expected dimension bound and rank-one scaling nonidentifiability. Genericity does not by itself settle all finite binary instances, and we do not claim a new generic dimension statement. Nor do we settle the general full-rank arbitrary-real-matrix problem, or the varying-field classification outside our binary rational setting. The result is an exhaustive exact classification in the stated binary full-rank scope.
+
+\section{Reproducibility}
+Three verification programs accompany the certificate. The standalone JavaScript program embeds the witness data, enumerates all masks and classes, and checks 976 exact product entries, as well as the finite-field count. An independent Python implementation using exact fractions and direct canonicalization checks the same 976 entries and all 1,952 three-by-three minors of the factors; it also checks a nonzero two-by-two minor of each factor. An independent C++ implementation reproduces the finite-field count. All checks passed independently. There is no claim of proof-assistant formalization.
+
+\appendix
+\section{Complete rational certificate table}
+In Table \ref{tab:cert}, \(p,q\) are zero-based row and column orders written as four consecutive digits. The determinant is that of the representative (not of every permutation of it). The two special cases refer to Section \ref{sec:special}. The vector entries are ordinary rational numbers.
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{longtable}{rrrllllll}
+\caption{Complete 61-class certificate.}\label{tab:cert}\\
+\toprule
+Mask&Size&Det&\(p\)&\(q\)&\(u\)&\(v\)&\(s\)&\(t\)\\
+\midrule
+\endfirsthead
+\toprule
+Mask&Size&Det&\(p\)&\(q\)&\(u\)&\(v\)&\(s\)&\(t\)\\
+\midrule
+\endhead
+4680&24&1&\multicolumn{6}{l}{Explicit special case in Section \ref{sec:special}}\\
+4681&288&1&\texttt{1230}&\texttt{1230}&$(1,-1,1)$&$(-1,1,-1)$&$(1,1,0)$&$(1/2,1/2,0)$\\
+4683&288&1&\texttt{1230}&\texttt{0231}&$(1,1,-1)$&$(-1,1,-1)$&$(1,0,1)$&$(1/2,1/2,0)$\\
+4687&96&1&\texttt{1230}&\texttt{0231}&$(1,1,-1)$&$(-1,1,-1)$&$(1,-2,1)$&$(1/2,1/2,0)$\\
+4697&288&1&\texttt{1230}&\texttt{1230}&$(1,-1,1)$&$(-1,1,-1)$&$(1,1,0)$&$(1/2,1/2,0)$\\
+4698&288&1&\texttt{1230}&\texttt{0231}&$(1,1,-1)$&$(0,1,-1)$&$(1,0,1)$&$(1,1/2,0)$\\
+4699&576&1&\texttt{0231}&\texttt{1230}&$(1,-1,1)$&$(0,-1,1)$&$(1,1,0)$&$(1,0,1/2)$\\
+4700&576&1&\texttt{1230}&\texttt{0132}&$(1,-1,1)$&$(1,-1,-1)$&$(1,1,1)$&$(1/2,1/2,0)$\\
+4701&576&1&\texttt{1230}&\texttt{0132}&$(1,-1,1)$&$(1,-1,-1)$&$(1,1,-1)$&$(-1/2,1/2,0)$\\
+4702&576&1&\texttt{1230}&\texttt{0132}&$(1,-1,1)$&$(1,-1,-1)$&$(1,1,1)$&$(1/2,1/2,0)$\\
+4703&576&1&\texttt{1230}&\texttt{0132}&$(1,-1,1)$&$(1,-1,-1)$&$(1,1,-1)$&$(-1/2,1/2,0)$\\
+4731&144&1&\texttt{1230}&\texttt{1230}&$(1,-1,-1)$&$(2,1,1)$&$(1,3/2,3/2)$&$(-2/3,1/2,-1)$\\
+4732&288&1&\texttt{0231}&\texttt{1230}&$(1,-1,-1)$&$(-1,1,1)$&$(1,1,-2)$&$(1/2,1/2,1/2)$\\
+4733&576&1&\texttt{1230}&\texttt{1230}&$(1,-1,-1)$&$(0,1,1)$&$(1,1,0)$&$(1,-1/2,-1)$\\
+4735&288&1&\texttt{1230}&\texttt{1230}&$(1,-1,-1)$&$(2,1,1)$&$(1,3/2,3/2)$&$(-2/3,-1/2,-1)$\\
+4953&96&1&\texttt{1230}&\texttt{1230}&$(1,-1,1)$&$(-1,1,-1)$&$(1,1,0)$&$(1/2,1/2,-1)$\\
+4954&576&1&\texttt{0231}&\texttt{1230}&$(1,-1,1)$&$(0,-1,1)$&$(1,1,0)$&$(1,-1,1/2)$\\
+4955&576&1&\texttt{1230}&\texttt{1230}&$(1,1,-1)$&$(0,1,-1)$&$(1,0,1)$&$(-1,1/2,-1)$\\
+4958&288&1&\texttt{1230}&\texttt{0132}&$(1,0,1)$&$(0,-1,-1)$&$(1,1,1)$&$(1,1,0)$\\
+4959&288&1&\texttt{1230}&\texttt{0132}&$(1,0,1)$&$(0,-1,-1)$&$(0,1,1)$&$(1,1,0)$\\
+4970&288&1&\texttt{1230}&\texttt{0231}&$(1,-1,-1)$&$(-1,1,1)$&$(1,1,1)$&$(1/2,1/2,-1)$\\
+4971&576&1&\texttt{1230}&\texttt{1230}&$(1,1,-1)$&$(0,1,-1)$&$(1,0,-1)$&$(1,1/2,1)$\\
+4972&576&1&\texttt{1230}&\texttt{0132}&$(1,0,-1)$&$(-1,1,-1)$&$(1,2,1)$&$(1/2,1/2,0)$\\
+4973&576&1&\texttt{1230}&\texttt{1230}&$(1,0,-1)$&$(1,-3,-1)$&$(1,2,2)$&$(1/2,-1/2,-1/2)$\\
+4974&576&1&\texttt{1230}&\texttt{0132}&$(1,0,-1)$&$(-1,1,-1)$&$(1,-2,-1)$&$(-1/2,-1/2,0)$\\
+4975&576&1&\texttt{1230}&\texttt{0132}&$(1,0,-1)$&$(-1,1,-1)$&$(1,-2,-1)$&$(-1/2,-1/2,0)$\\
+4987&288&1&\texttt{1230}&\texttt{1230}&$(1,-1,-1)$&$(2,1,1)$&$(1,3,3/2)$&$(-2/3,1/2,-1)$\\
+4988&576&1&\texttt{1230}&\texttt{0132}&$(1,1,-1)$&$(0,1,-1)$&$(1,1,1)$&$(1,1/2,0)$\\
+4989&576&1&\texttt{1230}&\texttt{1230}&$(1,0,-1)$&$(1,1,-1)$&$(1,2,2)$&$(1/2,-1/2,-1/2)$\\
+4990&576&1&\texttt{1230}&\texttt{0132}&$(1,0,-1)$&$(-3,1,-1)$&$(1,-2,-1/2)$&$(-1/2,-1/2,0)$\\
+4991&576&1&\texttt{1230}&\texttt{1230}&$(1,-1,-1)$&$(2,1,1)$&$(1,3,3/2)$&$(-2/3,-1/2,-1)$\\
+5804&96&-2&\texttt{1230}&\texttt{0132}&$(1,1,1/2)$&$(-1,-2,-2)$&$(1,1,1)$&$(2,-1,-1)$\\
+5805&288&-2&\texttt{1230}&\texttt{0132}&$(1,1,1/2)$&$(-1,-2,-2)$&$(1,1,1)$&$(2,-1,-1)$\\
+5806&288&-1&\texttt{1230}&\texttt{0231}&$(1,1,2)$&$(-1,-1/2,-1/2)$&$(1,-1,1)$&$(-1,-1,1)$\\
+5807&288&-1&\texttt{1230}&\texttt{0231}&$(1,0,-1)$&$(-1,-1,1)$&$(1,2,-1)$&$(-1/2,0,-1/2)$\\
+5821&288&-2&\texttt{0132}&\texttt{0231}&$(1,1,1/2)$&$(0,-2,-2)$&$(1,1,1)$&$(1,-1,-1)$\\
+5822&576&-1&\texttt{0231}&\texttt{0231}&$(1,0,-1)$&$(-1,1,1)$&$(1,2,-1)$&$(-1/2,1/2,-1/2)$\\
+5823&576&-1&\texttt{0231}&\texttt{0231}&$(1,-1,-2)$&$(1,1/2,1/2)$&$(1,3,2)$&$(-1/2,2/3,-1/3)$\\
+6077&96&-2&\texttt{0132}&\texttt{1230}&$(1,-1,2)$&$(-1/2,1,-1/2)$&$(1,1/3,2)$&$(-1,-1/2,2)$\\
+6078&288&-1&\texttt{1230}&\texttt{0231}&$(1,0,2)$&$(-2,-1,-1/2)$&$(1,-1,1/3)$&$(-1,0,1)$\\
+6079&288&-1&\texttt{0231}&\texttt{1230}&$(1,-1,-2)$&$(2,1/2,1/2)$&$(1,3,3/2)$&$(-2/3,2/3,-1/3)$\\
+13673&288&-2&\texttt{0132}&\texttt{1230}&$(1,-1,-1)$&$(-1,2,1)$&$(1,1,1)$&$(1/2,-1,1/2)$\\
+13675&288&-2&\texttt{1230}&\texttt{1230}&$(1,0,1)$&$(0,-2,-1)$&$(1,-1,0)$&$(1,-1,1)$\\
+13679&96&-2&\texttt{1230}&\texttt{1230}&$(1,1,-2)$&$(2,3,-1)$&$(1,-3,-4)$&$(1/3,1/4,1/4)$\\
+13689&288&-1&\texttt{0231}&\texttt{0132}&$(1,1,-1)$&$(0,-1,1)$&$(1,0,1)$&$(1,1/2,1/2)$\\
+13690&576&-1&\texttt{1230}&\texttt{0231}&$(1,1,-1)$&$(0,1,-1)$&$(1,1,1)$&$(1,1/2,-1)$\\
+13691&576&-1&\texttt{0231}&\texttt{1230}&$(1,-1,-1)$&$(2,-1,1)$&$(1,3/2,3)$&$(-2/3,-1/3,1/2)$\\
+13694&288&-1&\texttt{1230}&\texttt{0132}&$(1,-1,-3)$&$(0,1,1/3)$&$(1,1,1)$&$(1,-1/2,-1)$\\
+13695&288&-1&\texttt{1230}&\texttt{0231}&$(1,-1,-1)$&$(-3,-2,1)$&$(1,-1/6,1/2)$&$(-3/2,-2,-1)$\\
+13726&96&3&\texttt{1230}&\texttt{0132}&$(1,1,1/2)$&$(0,-1,-2)$&$(1,1,1)$&$(1,2,-1)$\\
+13727&96&2&\texttt{1230}&\texttt{1230}&$(1,1,-1)$&$(-1,1,-2)$&$(1,1/2,1/2)$&$(-1,-1,-2)$\\
+13741&576&-1&\texttt{0231}&\texttt{0123}&$(1,1,-1)$&$(0,-1,1)$&$(1,1,1)$&$(1,1/2,1/2)$\\
+13758&576&2&\texttt{0132}&\texttt{1230}&$(1,1,-1)$&$(0,-2,1)$&$(1,1,1)$&$(1,-1,1/2)$\\
+13759&576&1&\texttt{1230}&\texttt{1230}&$(1,-1,-1)$&$(2,-1,1)$&$(1,3/2,3)$&$(-2/3,-1/3,-1/2)$\\
+13807&288&-1&\texttt{1230}&\texttt{0231}&$(1,2,-2)$&$(-1,1/2,-1/2)$&$(1,-3/2,-1)$&$(2/3,-1/3,1)$\\
+14269&288&-1&\texttt{0231}&\texttt{1230}&$(1,-1,-2)$&$(-1,1/2,1/2)$&$(1,3,4)$&$(-1/6,2/3,-1/3)$\\
+14285&288&-1&\texttt{1230}&\texttt{0123}&$(1,0,-1)$&$(-1,-1,1)$&$(1,-2,-1)$&$(-1/2,-1/2,-1/2)$\\
+14302&288&2&\texttt{0132}&\texttt{0132}&$(1,2,-1)$&$(-1,-3,1)$&$(1,2/3,-1/6)$&$(-3,-3/2,1/2)$\\
+14303&576&1&\texttt{1230}&\texttt{0132}&$(1,-1,3)$&$(1/3,-1,-1/3)$&$(1,-2,-2)$&$(-1/4,1/4,1/2)$\\
+31710&24&-3&\multicolumn{6}{l}{Explicit special case in Section \ref{sec:special}}\\
+31711&96&-1&\texttt{1230}&\texttt{0132}&$(1,-1,2)$&$(-2,-1,-3)$&$(1,-1/6,2/3)$&$(-2,-3,-3/2)$\\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{Rivin}
+I. Rivin, Computational Resolution of Hadamard Product Factorization for \(4\times4\) Matrices,
+arXiv:\href{https://arxiv.org/abs/2508.14901v1}{2508.14901v1}, 2025.
+\bibitem{FOW}
+N. Friedenberg, A. Oneto, and R. L. Williams,
+Minkowski Sums and Hadamard Products of Algebraic Varieties,
+arXiv:\href{https://arxiv.org/abs/1701.03191}{1701.03191}, 2017.
+\end{thebibliography}
+\end{document}
