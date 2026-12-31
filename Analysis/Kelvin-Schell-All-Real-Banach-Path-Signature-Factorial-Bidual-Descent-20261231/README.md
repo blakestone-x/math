@@ -15,3 +15,5 @@ Build: pdflatex manuscript.tex twice.
 [Compiled manuscript (PDF)](paper.pdf)
 
 **Audited companion:** [Minimal bidual path and exact bounded-length compactification](Minimal-Bidual-Compactification/README.md), with classical Banach uniqueness prior explicitly credited.
+
+**Audited companion:** [Exact RNP and denting-sphere boundary for universal variation-stable signature inversion](RNP-Denting-Variation-Stability/README.md), earlier harmonic geometry criterion credited.
