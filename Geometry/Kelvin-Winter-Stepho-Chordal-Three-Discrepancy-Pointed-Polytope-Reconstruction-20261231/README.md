@@ -18,3 +18,5 @@ The manuscript credits Winter's original reconstruction question and Stepho's re
 **Sharp support obstruction:** [Two moved vertices cannot produce a collision](Universal-Sharp-Discrepancy-Vertex-Cover-Three/) proves every nonzero discrepancy support has vertex cover at least three, across arbitrary dimensions. Stepho's original construction shows sharpness.
 
 **Further necessary support restrictions:** [Rank-four independence and six affected labels](Rank-Four-Independence-Three-Six-Active-Labels/) gives a planar winding argument for rank-four support and excludes every collision involving at most five affected labels.
+
+**Exact counterexample families:** [All k disjoint-star discrepancies](All-K-Disjoint-Star-Cyclic-Counterexamples/) constructs nonisometric examples with n=3k, d=2k−1, discrepancy support exactly k disjoint two-edge stars and rank 2k, for every k≥3. Stepho's k=3 mechanism is prior; k≥4 is the new scope.
