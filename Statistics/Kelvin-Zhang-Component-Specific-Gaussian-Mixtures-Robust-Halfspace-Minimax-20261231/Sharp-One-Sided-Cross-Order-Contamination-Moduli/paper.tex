@@ -1,0 +1,153 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref,lmodern}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\W}{W}
+\title{Sharp one-sided Wasserstein moduli across Gaussian mixture orders\\and the unknown-contamination adaptation barrier}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}
+\maketitle
+\begin{abstract}
+For Gaussian mixtures with component-specific covariance, we determine the exact cross-order latent Wasserstein modulus when the larger-order density dominates a fixed fraction of the smaller-order density. Except for singleton versus two-component comparison, the sharp exponent equals that of the ordinary two-sided moment transport bound. The exceptional comparison improves the mean and joint exponents from fourth to second order. Our construction strengthens ordinary moment matching to global density domination without adding an atom. It implies an incompatibility between clean higher-order consistency and robust lower-order oracle rates when both contamination and order are unknown. Known contamination permits order adaptation from order two onward. Results are internally independently audited; external review and originality assessment remain pending.
+\end{abstract}
+\section{Setting and main results}
+Fix dimension $d$, positive $L$, and $0<l<u$. Write $\Theta=\{(a,V):\|a\|\le L,\ lI\le V\le uI\}$, and $\G_k$ for probability measures on $\Theta$ supported on at most $k$ points. Let $P_G$ denote their Gaussian mixture. For targets $T=M,C,J$ take mean marginal, covariance marginal, and joint law, respectively, with Euclidean, Frobenius, and sum ground metrics. Equivalent fixed-dimensional metrics give identical exponents. Let $p\ge1$ be fixed. Define
+\[
+ \Omega_{i,j,T,p}(\epsilon)=\sup\{\W_p(T(G),T(H)):G\in\G_i,H\in\G_j,\ P_H\ge(1-\epsilon)P_G\}.
+\]
+This domination is in the measure sense, not first-order stochastic ordering. It is equivalent to $P_H=(1-\epsilon)P_G+\epsilon R$ for some probability $R$, for $\epsilon>0$.
+
+We use two existing results, explicitly credited: the unequal-order common anisotropic transport estimate of Haocheng Zhang \cite{Hao}, and its halfspace-discrepancy counterpart from the companion \cite{Half}, which also gives control of any fixed finite moment truncation for compact bounded-order classes. In particular for $i+j\ge3$, with $b=2(i+j)-2$, the halfspace discrepancy $K$ bounds the respective transport costs of order $b,b/2$ on mean/joint and covariance. The halfspace comparison uses the differential annihilator method of Liu--Moitra \cite{LM}. All constants below may depend on the fixed model bounds and orders.
+\begin{theorem}
+For every $1\le i<j$ and sufficiently small $\epsilon>0$,
+\[
+ \Omega_{i,j,T,p}(\epsilon)\asymp \epsilon^{1/\max(p,q_{i,j,T})},
+\quad
+\begin{array}{c|cc}
+ & T=M,J&T=C\\ \hline
+(i,j)=(1,2)&2&2\\
+\text{otherwise}&2(i+j)-2&i+j-1.
+\end{array}
+\]
+\end{theorem}
+\begin{theorem}
+Let a law-valued estimator be uniformly consistent on clean $\G_j$, and write $r_n$ for its clean $L^a$ Wasserstein risk radius ($a=1$ or $a=p$). At contaminated order $i$ and contamination $\epsilon$, its worst $a$-power risk is at least
+\[
+ (c\epsilon^{1/\max(p,q_{i,j,T})}-r_n)_+^a
+\]
+for small $\epsilon$. Consequently it cannot simultaneously attain the known-order robust rate on $\G_i$ when $i\ge2$ and $p<q_{i,j,T}$, nor when $i=1$ for any fixed $p$. Fitting over $\G_j$ attains the cross-order upper rate $(\epsilon+n^{-1/2})^{a/\max(p,q_{i,j,T})}$ for $i+j\ge3$ \emph{outside the exceptional mean/joint comparison}; this is sharp in the regime where the clean radius is negligible compared with the contamination modulus. The exceptional sharper modulus concerns exact one-sided dominance and we make no corresponding two-sided fit assertion.
+\end{theorem}
+\begin{theorem}
+For known contamination $\epsilon$ and known order bound $K_0\ge2$, a single estimator independent of $p$ attains the oracle robust Wasserstein power rates simultaneously on all $\G_k$, $2\le k\le K_0$:
+\[
+ C(\epsilon+n^{-1/2})^{a/\max(p,q_T(k))},
+\qquad q_M(k)=q_J(k)=4k-2,\quad q_C(k)=2k-1,\quad a=1,p.
+\]
+An upper bound for $\epsilon$ within a constant factor of $\epsilon+n^{-1/2}$ suffices. No separate singleton parametric adaptation constraint is imposed.
+\end{theorem}
+\section{Multiplicity and positive collision templates}
+For a signed formal Gaussian tuple $(a_h,v_h,w_h)$ write $F(y)=\sum_h w_h\exp(a_hy+v_hy^2/2)$. The formal variances may be negative. We first refine the zero-count argument of \cite[Lemma 3]{Hao}.
+\begin{lemma}
+A nonzero combination of $m$ scalar Gaussian densities with distinct parameter pairs, or of $m$ distinct formal Gaussian exponentials, has at most $2m-2$ real zeros counted with multiplicities.
+\end{lemma}
+\begin{proof}
+Shift the minimum variance to zero. The resulting signed measure is a combination of point masses and Gaussian densities. We show that it admits a real-rooted polynomial $Q$ of degree at most $2m-2$ with $QT$ a nonzero positive measure. If all terms are points, multiply by squared factors at every point but one, choosing the overall sign. Otherwise apply induction to the positive-variance terms after shifting down their minimum, and convolve back. If $Q_0T_0$ is nonzero positive, a convolution with centered Gaussian density $\phi_\tau$ has the form
+\[
+ (T_0*\phi_\tau)(x)=\phi_\tau(x)F_*(x/\tau),\quad
+ Q_0(D_y)F_*(y)=\int e^{yw-w^2/(2\tau)}\,d(Q_0T_0)(w)>0.
+\]
+Differentiation is justified by Gaussian decay. Each factor $D-c=e^{cy}D e^{-cy}$ loses at most one zero from any finite list counted with multiplicity: zeros of order $r$ retain $r-1$, and adjacent zeros give another by Rolle. Thus the convolved combination is nonzero and has at most $\deg Q_0$ zeros counted with multiplicity. Its sign-changing roots produce a sign polynomial of no larger degree. Multiplying by squared factors for the remaining point masses preserves positivity and nonvanishing of the continuous part. This proves the induction; convolve once more to recover the original positive variances. For formal exponentials multiply by $e^{-cy^2/2}$ with $c>\max v_h$: the terms become positive scalar multiples of ordinary Gaussian densities with variance $(c-v_h)^{-1}$ and mean $a_h/(c-v_h)$. The parameter map is injective and the multiplier preserves all multiplicities.
+\end{proof}
+We now construct a normalized signed template $Q-P$ on $i+j$ formal pairs with exactly $j$ positive and $i$ negative coefficients, all means and all variances individually distinct, and
+\[
+ M_0=\cdots=M_{b-1}=0,\qquad M_b>0,\quad
+ M_n=n![y^n]F(y),\qquad b=2(i+j)-2.
+\]
+For $i\ge2$ this follows from the construction, not merely the statement, of \cite[Theorem 5]{Hao}: begin with one positive and two negative weights, then add the prescribed signs via its Hermite-polynomial implicit-function induction which preserves positive first unmatched moment; perturb variances, then normalize by equal positive and negative mass. For a singleton negative side the source reverses signs, which does not suffice here.
+
+For $i=1,j=3$ put $P=\delta_{(0,0)}$ formally and let $s=1/\sqrt3$. For $Q$ take the three triples
+\[
+ (-1,-1-s,1/4),\quad(0,s,1/2),\quad(1,-1-s,1/4).
+\]
+Writing
+\[H_n(a,v)=n!\sum_{r=0}^{\lfloor n/2\rfloor}\frac{a^{n-2r}v^r}{(n-2r)!2^rr!},\]
+direct expansion gives $M_0=\cdots=M_5=0$ and $M_6=8+5\sqrt3$. The six-by-six Jacobian in the positive weight/mean coordinates has paired columns
+\[H_n(a_h,v_h),\quad n w_hH_{n-1}(a_h,v_h),\qquad 0\le n\le5;\]
+ its determinant is $154+88\sqrt3$. If the left variance increases by $\eta$, the implicit-function theorem solves all six moments and the central mean has derivative $(15-8\sqrt3)/33>0$. For sufficiently small positive $\eta$, the four means and four variances are pairwise distinct, weights remain positive and $M_6>0$. These exact identities are independently reproducible with the accompanying script.
+
+For completeness, the extension of this base uses the same positive-atom addition from \cite{Hao}. Suppose the current moment Jacobian in $b$ selected positive coordinates $y$ is invertible. Scale old means/variances by $\delta,\delta^2$, add $(x,-1,\delta^b c)$, and use $P_h(x)=H_h(x,-1)$. Divide the new rows through $b+1$ by $\delta^{\min(h,b)}$; their polynomial extension at zero comprises the old moments for $h<b$, then $M_b+cP_b(x)$ and $cP_{b+1}(x)$. Choose the second largest positive root $x_*$ of $P_{b+1}$; Hermite interlacing gives $P_b(x_*)<0$ and $P_{b+1}'(x_*)=(b+1)P_b(x_*)$. Take $c_*=-M_b/P_b(x_*)>0$. The remaining two-by-two Jacobian determinant is $c_*(b+1)P_b(x_*)^2\ne0$. The next row divided by $\delta^b$ tends to $(b+1)M_b>0$ by the Hermite recurrence. The actual Jacobian for fixed $\delta>0$ differs only by invertible diagonal coordinate and row scalings. Existing pairwise distinctions persist and the new mean and variance separated from all old scaled values. The singleton remains fixed at $(0,0)$ and total positive mass one follows from row zero. Induction proves the claim for every $j\ge3$.
+
+The lemma implies that $F$ has its sole real zero at zero, of exactly order $b$, hence $F(y)>0$ elsewhere. The largest formal variance is unique and its signed weight must be positive by tail dominance.
+\section{One-sided domination on the whole line}
+Fix baseline variance $v_0\in(l,u)$. Replace each pair by $(ta_h,v_0+t^2v_h)$, giving mixtures $P_t,Q_t$ in the prescribed box for small positive $t$. In higher dimension adjoin independent common $N(0,v_0)$ coordinates. In dimension one,
+\[
+ F_t(y)=\frac{(Q_t-P_t)(v_0y/t)}{\phi_{v_0}(v_0y/t)}
+ =\sum_h\frac{w_h}{\sqrt{1+t^2v_h/v_0}}
+ \exp\left(\frac{a_hy+v_hy^2/2}{1+t^2v_h/v_0}
+ -\frac{t^2a_h^2}{2(v_0+t^2v_h)}\right).
+\]
+This is even in $t$ and analytic near the origin, with $F_0=F$. The heat identity (equivalently expand the generating exponential and use Gaussian derivatives) and matched moments imply for every fixed real $x$ that $F_t(tx/v_0)$ has all Taylor coefficients below $b$ equal to zero. Thus each homogeneous polynomial of total degree below $b$ vanishes along all those lines and is zero. The leading pure $y$ term is $c_by^b$, $c_b=M_b/b!>0$. Evenness gives the bound
+\[
+ |F_t(y)-c_by^b|\le C t^2(|t|+|y|)^{b-2}+C(|t|+|y|)^{b+1}.
+\]
+Choose first $A$ large, then $\eta>0$ small, to ensure positivity on $At\le |y|\le\eta$. On $|y|\le At$, $|F_t|\le Ct^b$, while $P_t/\phi_{v_0}\ge1/2$ there by continuity of the same ratio formula at zero. On $\eta\le|y|\le R$, uniform convergence to strictly positive $F$ suffices. On $|y|\ge R$, the unique largest variance gives positive dominant prefactor bounded away from zero and a uniform quadratic exponent gap, because $v/(1+t^2v/v_0)$ is increasing in $v$ with uniform positive gaps on the finite set. Other terms relative to it are bounded by $C\exp(-c y^2+C|y|)$, so a fixed sufficiently large $R$ suffices. Therefore
+\[
+ Q_t\ge(1-Ct^b)P_t.
+\]
+The distinct finite-support coordinates imply, for every $p$,
+\[\begin{aligned}\W_p(M(G_t),M(H_t))&\ge ct,\\ \W_p(J(G_t),J(H_t))&\ge ct,\\ \W_p(C(G_t),C(H_t))&\ge ct^2.\end{aligned}\] The domination directly implies $\TV(P_t,Q_t)\le Ct^b$.
+
+These collision paths give the claimed lower exponents outside $(1,2)$. A separate construction for every pair takes $H=(1-\epsilon)G+\epsilon B$ with $i$ separated original atoms and $j-i$ new separated atoms in both target coordinates. Under any coupling the new target mass travels a fixed positive distance, yielding $\W_p\ge c\epsilon^{1/p}$. The upper bound follows from $K\le\TV\le\epsilon$ and the unequal-order halfspace transport result. This proves the main theorem outside the exception.
+\section{The exceptional singleton versus two-component comparison}
+The covariance bound $\W_2^2\le C\epsilon$ follows from the usual unequal-order transport result. We show the sharper mean bound. Normalize the singleton in one dimension to $N(0,1)$, preserving compactness and positive lower variance. The other mixture has weights $p_0,q_0=1-p_0>0$, means $a,b$ and variance deviations $s,t$. All moments through order four differ by $O(\epsilon)$ from singleton moments by \cite{Half}. Domination gives for every real $z$
+\[
+ p_0e^{az+sz^2/2}+q_0e^{bz+tz^2/2}\ge1-\epsilon.
+\]
+At least one variance deviation is nonnegative, since both negative would force the left side to zero at infinity. Label it $s\ge0$, and reflect if necessary so $h=a-b\ge0$. Set $\mu=p_0a+q_0b=O(\epsilon)$ and $S=p_0q_0h^2$; thus $a=\mu+q_0h,b=\mu-p_0h$. If $h=0$ the conclusion is immediate. Assume towards contradiction a sequence $\epsilon\to0$, $S/\epsilon\to\infty$.
+
+The centered second moment gives $p_0s+q_0t=-S+e$ with $|e|\le C\epsilon$. If $A$ is the centered latent mean and $V$ is the variance deviation with the same weights, the fourth moment gives
+\[
+ \E[A^4+6A^2V+3V^2]=O(\epsilon).
+\]
+Young's inequality yields $\E V^2\le C(\epsilon+\E A^4)\le C(\epsilon+S h^2)$. In particular $p_0q_0(s-t)^2$ has that bound. Put $x=s/(q_0h^2)\ge0,\ D=x+1/2$. Then
+\[
+ t=-p_0h^2(1+x)+e/q_0,\quad s-t=h^2(x+p_0)-e/q_0.
+\]
+Squaring $h^2x\le|s-t|+p_0h^2+|e|/q_0$, multiplying by $p_0q_0$ and dividing by $S$ gives
+\[
+ h^2x^2\le C(\epsilon/S+h^2+p_0\epsilon^2/(q_0S)).
+\]
+The last term equals $p_0^2h^2(\epsilon/S)^2$, hence $h^2D^2\le C$ along the sequence, with no lower bound on either weight.
+
+Evaluate the domination inequality at $z=-2/(hD)$. The two exponents are exactly
+\[
+ -2\mu/(hD)-q_0/D^2,\qquad
+ -2\mu/(hD)-p_0/D^2+2e/(q_0h^2D^2).
+\]
+The last error is eventually at most $p_0/(2D^2)$ in absolute value. Since $D\ge1/2$, the weighted exponential sum after removing the common factor is at most $1-c p_0q_0/D^2$, by $1-e^{-v}\ge c'v$ for $0\le v\le4$. The common exponent $O(\epsilon/(hD))$ is negligible relative to $p_0q_0/D^2$ because their ratio is $O(\epsilon hD/S)\to0$. Thus the original left side is at most $1-c''p_0q_0/D^2\le1-c'''S$, contradicting $S/\epsilon\to\infty$. We conclude $\W_2^2=\mu^2+S\le C\epsilon$.
+
+For $d>1$ project along the difference of the two means, scale by the singleton projected standard deviation, and apply the preceding result; the full mean barycenter residual is $O(\epsilon)$ from first moments. Thus $\W_2^2$ for the full mean is bounded by $C\epsilon$. The joint target has only one coupling to the singleton, so the squared joint distance bound follows by summing the mean and covariance costs with a factor two. For $p\le2$ use monotonicity; for $p>2$ use compact diameter.
+
+For the sharp mean lower take equal weights on means $\pm t$ along the first coordinate, with common covariance $v_0I$, and singleton mean zero. The density ratio is $e^{-t^2/(2v_0)}\cosh(tx_1/v_0)\ge1-Ct^2$ and mean transport is $t$. For covariance take equal symmetric deviations $\pm t^2$ in the first coordinate of variance, same mean zero. The signed formal template is $\cosh(y^2/2)-1$, positive away from zero with leading order four and positive unique broadest term. The analytic domination proof above applies verbatim (the lower covariance example need not have distinct means), giving deficit at most $Ct^4$ and covariance transport $t^2$. The separated-weight lower applies as before. The sharp exceptional modulus is proved.
+\section{Adaptation consequences}
+Under a dominating pair the observed law is the same both as clean $H$ and as contaminated $G$. Minkowski and the Wasserstein triangle inequality give worst contaminated $L^a$ radius at least $(\W_p(T(G),T(H))-r_n)_+$. Choose the collision or separated-weight pair realizing the larger asymptotic modulus. For fixed $i\ge2$, the known-order robust radius exponent denominator is $\max(p,q_T(i))$; its strict gap from $q_{i,j,T}$ occurs when $p<q_{i,j,T}$. For a singleton the robust radius is $O(\epsilon+n^{-1/2})$ for all $p$, by first and second moment control under a singleton-constrained halfspace fit. Choosing $n=n(\epsilon)$ large enough that $r_n$ and $n^{-1/2}$ are negligible gives the asserted incompatibility. For example, if the clean radius is $O(n^{-1/(2\max(p,q_T(j)))})$, the obstruction is quantitative whenever $\epsilon$ exceeds a sufficiently large multiple of $n^{-\max(p,q_{i,j,T})/(2\max(p,q_T(j)))}$. Fitting over the known upper order $j$ gives the asserted generic cross-order upper bound by the ordinary two-sided halfspace comparison. This argument does not determine the intermediate adaptive Pareto curve.
+
+For known $\epsilon$, set $\tau=\epsilon+n^{-1/2}$. Fit a robust halfspace law $\widetilde G\in\G_{K_0}$ to tolerance $1/n$ and take its raw moments through $4K_0-2$ as a pseudo-vector $\widetilde M$. The halfspace VC bound and contamination triangle yield $\E K(P_G,P_{\widetilde G})^2\le C\tau^2$. By the companion bounded-observable moment estimate, projected raw moment differences through that degree are bounded by $C K$. Finite directional interpolation of homogeneous polynomials controls the full raw moment vector; therefore $Z=\|\widetilde M-M(G)\|_\infty$ has $\E Z^2\le C\tau^2$. Apply the deterministic selection, quantile coupling, and support reduction of \cite[Theorem 8, Lemmas 9--11]{Hao}, substituting $\widetilde M$ for the sample moments and $\tau$ for $n^{-1/2}$. The proof is algebraic: fits on each order use tolerance $1/n\le\tau$, residual inflation $\epsilon_i=\tau+\|M(G_i)-\widetilde M\|_\infty$ and $A_i=\epsilon_i^2/\tau$; for truth order $k$, $\E A_k\le C\tau$. The truth-comparison residual is at most $C(\tau+Z)$ and has expectation at most $C\tau$. All coupling and support-reduction steps use just moment inequalities and these residual comparisons. The common power transport bound and Jensen then give the displayed rates simultaneously for all $p$ and $a=1,p$. This preserves the source's restriction to $k\ge2$ and neither asserts a singleton-specific adaptation rate nor a computationally efficient selector.
+\section{Prior work and limitations}
+The ordinary sharp unequal-order transport estimate, signed template construction, heat identity, and deterministic clean-order adaptation are due to Haocheng Zhang \cite{Hao}. The singleton cancellation order $2m$ was already established by Yuyang Zhang and Qihuang Zhang \cite{ZZ}, using positive Gauss--Hermite quadrature and sign-change arguments; that ordinary witness has the opposite first unmatched sign. Their Appendix B also uses exponential-polynomial multiplicity arguments and credits Kalai et al., Moitra--Valiant and Karlin. The sign polynomial refinement above is a direct adaptation of \cite[Lemma 3]{Hao}; the new mathematical scope is the positive-orientation singleton base, the full-line one-sided collision theorem, its exact modulus including the exceptional improvement, and their latent Wasserstein adaptation consequences. General contamination moduli and adaptation incompatibility are prior, notably Chen--Gao--Ren \cite{CGR} and Zhang--Ren \cite{ZR} for unknown smoothness and contamination. We claim neither priority for these general principles nor external validation or a comprehensive literature guarantee.
+\begin{thebibliography}{9}
+\bibitem{Hao} H. Zhang, \emph{Minimax Wasserstein Rates for Gaussian Mixtures with Component-Specific Covariances}, arXiv:2612.49006v1, 2026, \url{https://arxiv.org/abs/2612.49006}.
+\bibitem{Half} Stone mathematical research programme, \emph{Sharp robust Wasserstein rates for component-specific Gaussian mixtures}, companion, 2026, \href{https://github.com/blakestone-x/math/tree/f6977130beb28115c12d882626055a3c30817cc5/Statistics/Kelvin-Zhang-Component-Specific-Gaussian-Mixtures-Robust-Halfspace-Minimax-20261231}{pinned companion}.
+\bibitem{ZZ} Y. Zhang and Q. Zhang, \emph{Solving the Ho--Nguyen Conjecture for Gaussian Mixtures: Applications to Mixtures of Experts}, arXiv:2610.27265v1, October 19, 2026, \url{https://arxiv.org/abs/2610.27265}.
+\bibitem{LM} A. Liu and A. Moitra, COLT 2022, \url{https://proceedings.mlr.press/v178/liu22c/liu22c.pdf}.
+\bibitem{CGR} M. Chen, C. Gao and Z. Ren, \emph{A General Decision Theory for Huber's $\epsilon$-Contamination Model}, arXiv:1511.04144.
+\bibitem{ZR} P. Zhang and Z. Ren, \emph{Adaptive minimax density estimation on $\mathbb R^d$ for Huber's contamination model}, Information and Inference 12(4), 3042--3066, 2023, \href{https://doi.org/10.1093/imaiai/iaad045}{doi:10.1093/imaiai/iaad045}.
+\end{thebibliography}
+\end{document}
