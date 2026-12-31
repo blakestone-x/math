@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Complete fixed-longest-row collision separation by empty-orbit Young diagram rowmotion}
+\author{Kelvin Research}
+\date{December 31, 2026}
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}\maketitle
+\begin{abstract}
+For previously classified same-longest-row equal-antichain-polynomial pairs of three-row Ferrers shapes, we prove that the empty rowmotion orbit distinguishes every pair except the known transpose. The proof combines exact affine symbolic certificates on unbounded domains, polyhedral subdivision, and a small finite calculation.
+\end{abstract}
+\section{Statement and scope}
+In \href{https://mathoverflow.net/questions/519995}{MO519995}, Tony Lee asks about reconstruction from rowmotion orbit statistics. In our earlier \href{https://github.com/blakestone-x/math/tree/ee63ce8d160ba1a2c896a9827bde3ce6de3b6353/Combinatorics/Kelvin-Rowmotion-Pell-Gate-Structure-20261229}{fixed-longest-row collision classification}, the candidate pairs have odd \(w>0\), integer \(n\ge w\), \(n\mid w^2-1\), and
+\[
+h=(w^2-1)/n,\quad A=(42n-6-h)/12\in\mathbb Z,
+\qquad 6n(n-w)\ge w^2-1.
+\]
+Write \(X=(A,(6n-1+w)/2,(4n-1-w)/2)\) and \(Y\) for the shape obtained by reversing the signs of \(w\) in the last two coordinates.
+Let \(E=(e_0,e_1,e_2,e_3)\) count ideals by the cardinality of their maximal antichain in the rowmotion orbit containing the empty ideal.
+\begin{theorem}
+For every such pair with \(w\ge3\) and \(n\ge7w\),
+\[
+ E_X=(1,6,42,(312n-6w-4h-414)/12),\qquad e_2(Y)\ge43 .
+\]
+In particular the empty-orbit polynomials differ.
+\end{theorem}
+There are admissible pairs with arbitrarily large displacement: take odd \(w\ge43\) coprime to 3 and \(n=(w^2-1)/6\). Then \(n\) is a multiple of 4, \(h=6\), \(A=(7n-2)/2\), and all inequalities hold. This theorem handles the high-ratio cone. Sections below complete the remaining parameter domains; the overall result is for ordinary three-row fixed-longest-row pairs only.
+\section{Exact symbolic certificate}
+For a three-row shape \((a,b,c)\), represent an ideal by its row lengths \(i\ge j\ge l\). Its rowmotion update is
+\[
+ (i,j,l)\longmapsto(\max(p,q,r),\max(q,r),r)
+\]
+where \(p=i+1\) if \(i<a\) and zero otherwise; \(q=j+1\) if \(j<b,\ i>j\) and zero otherwise; \(r=l+1\) if \(l<c,\ j>l\) and zero otherwise. This follows by generating the next ideal from the minimal elements of the complement. Its antichain size is \([i>j]+[j>l]+[l>0]\). If both gaps are strict and \(m=\min(a-i,b-j,c-l)>0\), the next \(m\) states increment all coordinates by one at each step. In counting states before the next event, record the starting state's weight and \(m-1\) additional size-three states. The jump maintains strict gaps and cannot hide a return to empty.
+We scale every coordinate and histogram count by 12, using affine integer forms in \(n,w,h,1\). The row caps for \(X\) become
+\[
+(42n-6-h,36n-6+6w,24n-6-6w),
+\]
+and for \(Y\) reverse \(w\) in the last two entries. An actual increment is the affine constant 12. All comparisons are checked on the containing real cone \(n\ge7w,\ w\ge3,\ 0\le h\le w/7\).
+For a form \(f=Pn+Qw+Rh+S\), nonnegativity on this cone is equivalent to
+\begin{gather*}
+P\ge0,\quad 7P+Q\ge0,\quad7(7P+Q)+R\ge0,\\
+3(7P+Q)+S\ge0,\quad3[7(7P+Q)+R]+7S\ge0 .
+\end{gather*}
+Indeed minimize first over \(n\ge7w\), and then over the two endpoints of the interval for \(h\), followed by \(w\ge3\). Strict actual integer comparisons are certified by subtracting 12; equality is accepted only for identical affine forms. Thus every accepted branch covers every admissible point in the cone. The attached checker executes only exact integer affine operations, checking state inequalities, branch decisions and the return condition at every event.
+Its terminal certificate is
+\begin{center}
+\begin{tabular}{lrrl}
+& events & comparisons & scaled histogram\\
+\(X\), complete &70&1294&\((12,72,504,312n-6w-4h-414)\)\\
+\(Y\), prefix &70&1369&\((12,60,516,276n+12w-4h-408)\)
+\end{tabular}
+\end{center}
+The completed \(X\) path returns to the empty ideal, with no missed earlier return. The \(Y\) prefix alone has already accumulated 43 size-two states, so the final \(Y\) histogram has at least that many. This proves the theorem. The coefficient lengths are bounded in this finite symbolic program; actual parameter sizes never enter its arithmetic. The source and independent checks accompany the paper.
+\section{All unit displacements}
+For \(w=1\), admissible \(n=2t+1\) with \(t\ge0\) gives shapes
+\[
+ X=(7t+3,6t+3,4t+1),\qquad Y=(7t+3,6t+2,4t+2).
+\]
+At \(t=0\) these are transposes. For every \(t\ge1\) the empty-orbit histograms differ. For \(t\ge8\) the exact affine certificate gives
+\[
+ E_X=(1,6,42,52t-9),\qquad E_Y=(1,6,35,46t-6).
+\]
+Use the same recurrence and strict-gap jumps, now keeping one-variable affine integer forms \(at+b\). Nonnegativity is checked by \(a\ge0,\ 8a+b\ge0\), strictness subtracting 1; equality requires identical forms. The checker yields 70 events and 1294 comparisons for \(X\), 60 events and 1099 comparisons for \(Y\). Each path is complete.
+The seven remaining positive values of \(t\) yield, by exact integer recurrence,
+\[
+\begin{array}{c|rr|rr}
+ t & \multicolumn{2}{c|}{E_X}&\multicolumn{2}{c}{E_Y}\\
+1 &(1,13,37,53)&& (1,2,5,12)&\\
+2 &(1,3,10,34)&& (1,7,33,87)&\\
+3 &(1,7,40,148)&& (1,6,35,132)&\\
+4 &(1,6,42,199)&& (1,6,35,178)&\\
+5 &(1,6,42,251)&& (1,6,35,224)&\\
+6 &(1,6,42,303)&& (1,6,35,270)&\\
+7 &(1,6,42,355)&& (1,6,35,316)&
+\end{array}
+\]
+All entries are exact. Thus every nontranspose same-longest-row unit-displacement collision is distinguished.
+
+\section{All remaining displacements}
+\begin{theorem}
+For every valid fixed-longest-row pair from Section 1, the empty-orbit polynomials differ, except the transpose pair at \(w=n=1\).
+\end{theorem}
+By the earlier sections it suffices to consider \(w\ge3\), \(w\le n\le7w\). There are exactly 51 admissible pairs with odd \(3\le w<100\) in this range. Direct integer recurrence checks all 51. For \(w\ge100\), introduce normalized parameters \(u=n/w,v=h/w,s=1/w\). Then \(uv=1-s^2,\ 0<s\le1/100\). For each of the 96 subintervals
+\[
+ L=j/16\le u\le U=(j+1)/16,\qquad j=16,\ldots,111,
+\]
+work on the following enlarged rational convex polytope:
+\[
+ 0\le s\le1/100,\quad 1/U-s\le v\le1/L,\quad
+ v\le \frac{L+U-u}{LU},\quad
+ v\ge 2a-a^2u-\frac{s}{100L}\quad(a=1/L,1/U).
+\]
+The actual parameters belong to this polytope: the two affine bounds for \(1/u\) are its secant and supporting tangents, and \(s^2/u\le s/(100L)\). Each vertex is stored in homogeneous integer coordinates \((u_0,v_0,s_0,d)\) with \(d>0\). 
+The recurrence is again symbolic, with affine forms in \((n,w,h,1)\) scaled by 12. A comparison \(Pn+Qw+Rh+S\ge0\) is equivalent, for \(s>0\), to \(Pu+Q+Rv+Ss\ge0\), so a universal inequality is determined by signs at all vertices. When a comparison cannot be decided uniformly, split into the three closed subdomains where the affine difference is at least 12, at most \(-12\), or equal to zero. This covers every actual integral state. The polyhedral routine implements each half-space intersection exactly: retain vertices on the permitted side and intersect crossing edges. It suffices to use pairs of vertices sharing two active defining planes, which include all edges in three-dimensional space (also on lower-dimensional faces). If additional crossing segments are examined, their resulting points are in the true clipped polytope and do not weaken soundness. Redundant constraints can be dropped; domains entirely on \(s=0\) contain no actual parameters. Rational homogeneous arithmetic uses integer products and greatest common divisors. The guarded checker also verifies that every affine coefficient computation is an exact safe integer; its maximum recorded absolute coefficient is 5964.
+
+On each branch, first compute a complete empty orbit for one of the two shapes. If its symbolic event limit is exceeded, try the other shape on the same domain; a second failure is not accepted. Once one path is complete, run the other until its size-two count exceeds the completed count (a separating prefix), or until it returns to empty; in the latter case compare the exact size-one and size-two counts and the affine size-three totals. Reusing a complete symbolic trajectory after further subdivision preserves every certified inequality. The branch queue must empty, with no unresolved leaf, for a successful certificate.
+
+The exact replay uses a maximum of 5000 domain nodes per sector, and a finite event cap of 220 except in sector \(j=18\), which starts with \(Y\) and uses 700. Its terminal result is 96 sectors, 354 visited domain nodes, 204 separating leaves, and no unresolved domain. The maximum attempted event count 701 is a cap trigger, not an accepted incomplete computation. Thus all parameters are covered, together with the 51 bounded pairs and previous unbounded unit and high-ratio results. This proves complete separation within the fixed-longest-row collision class.
+
+\paragraph{Related work.}
+The general rowmotion--promotion toggle conjugacy is classical (Striker--Williams, \href{https://arxiv.org/abs/1108.1172}{arXiv:1108.1172}, Theorem 5.2). The present argument concerns ordinary rowmotion directly and extends the prior fixed-longest collision classification with a uniform, exact empty-orbit separation, without resolving the unrestricted width-three or general histogram question.
+\end{document}
