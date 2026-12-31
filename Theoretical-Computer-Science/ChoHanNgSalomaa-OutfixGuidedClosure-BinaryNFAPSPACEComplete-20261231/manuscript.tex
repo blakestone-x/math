@@ -1,0 +1,57 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Outfix-guided closure for binary NFAs is PSPACE-complete}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cho, Han, Ng and Salomaa (Theoretical Computer Science 701, 2017) give a polynomial-time procedure to decide outfix-guided closure for deterministic finite automata and leave its complexity for nondeterministic automata open. We prove PSPACE-completeness even over the fixed binary alphabet. The reduction also applies to alphabetic site-directed insertion and to the one-sided prefix- and suffix-guided variants.
+\end{abstract}
+\section{The closure problem}
+For words $x,y$, the outfix-guided insertion $x\leftarrow y$ consists of all words $x_1uzvx_2$ with
+\[
+ x=x_1uvx_2,\qquad y=uzv,\qquad u\ne\varepsilon,\quad v\ne\varepsilon,
+\]
+as in Definition~3.2 of Cho et al.~\cite{CHNS}. The inserted middle $z$ may be empty. Extend the operation to languages by ranging over both input words. A language $L$ is outfix-guided closed if $L\leftarrow L\subseteq L$. Source Theorem~6.1 proves polynomial-time decidability when $L$ is given by a deterministic finite automaton (DFA); the immediately following paragraph leaves complexity for nondeterministic finite automata (NFAs) open.
+
+In the alphabetic variant of site-directed insertion, the matched nonempty parts have length one~\cite{CHSS}. In prefix-guided insertion only the prefix match $u$ is required ($v=\varepsilon$ and $u\ne\varepsilon$); suffix-guided insertion uses $u=\varepsilon$ and $v\ne\varepsilon$ (source Definition~3.3). Closure for any of these operations is defined by the corresponding containment.
+\begin{theorem}
+Deciding outfix-guided closure of an NFA language is PSPACE-complete, even over the fixed binary alphabet. This also holds separately for the alphabetic variant and for the prefix- and suffix-guided variants.
+\end{theorem}
+\section{Binary hardness}
+NFA universality is PSPACE-complete~\cite{SM,EB}. Its restriction to the binary alphabet is PSPACE-complete as well: encode a finite input alphabet by distinct fixed-length binary blocks and add the complement of the regular language of well-formed coded words. The encoding and the automaton recognizing malformed blocks have polynomial size; the binary NFA is universal exactly when the original NFA is universal.
+
+Let $\Sigma=\{0,1\}$, and let $K\subseteq\Sigma^*$ be the language of the input binary NFA. Define
+\[
+ K'=\{\varepsilon\}\cup 0\Sigma^*\cup 1K,\qquad
+ L=\bigl(\Sigma^*\setminus(10\Sigma^*10)\bigr)\cup 10K'10.
+\]
+The first component of $L$ is the complement of a \emph{fixed} regular pattern; no complement of the variable NFA is needed. Union and concatenation give an NFA of polynomial size for $L$ over $\Sigma$, indeed with linear many states in the input NFA states.
+
+If $K$ is universal, so are $K'$ and $L$. The full language $\Sigma^*$ is closed under all four indicated operations.
+
+Conversely, if $K$ is not universal, take any $w\notin K'$. In particular $w\ne\varepsilon$. The host word $x=1010$ belongs to $10K'10$, since $\varepsilon\in K'$. The donor $y=0w1$ belongs to the other component of $L$, because it begins in 0 and ends in 1, so it cannot belong to $10\Sigma^*10$. Outfix-guided insertion can match the middle $01$ of $x$ with the initial 0 and final 1 of $y$, giving
+\[
+ \underbrace{1}_{x_1}\underbrace{0}_u
+ \underbrace{w}_z\underbrace{1}_v\underbrace{0}_{x_2}
+ =10w10.
+\]
+This is outside $L$, because the interior word $w$ lies outside $K'$. Both matched parts have length one, and the insertion is nontrivial. Thus the same witness proves failure of both general and alphabetic outfix closure.
+
+For prefix-guided insertion instead take donor $0w$, which belongs to $L$ because it begins in 0; match its prefix 0 at the middle 0 of $1010$. For suffix-guided insertion take donor $w1$, which belongs to $L$ because it ends in 1; match its suffix 1 at the middle 1. In both cases the forbidden result is again $10w10$. This proves PSPACE-hardness for each operation separately.
+\section{Membership in PSPACE}
+Source Lemma~4.1 constructs an NFA for $B\leftarrow C$ with $3mn+2m$ states from NFAs with $m,n$ states, respectively. For completeness, a polynomial construction is obtained by nondeterministically partitioning the result into its five successive parts $x_1,u,z,v,x_2$. Simulate the host NFA alone on $x_1,x_2$, both host and donor on $u,v$, and the donor alone on $z$. Hold the host state unchanged through $z$. Start and end each simulation in its respective initial and accepting states. Finite phase control enforces the nonempty matched parts, or length one for alphabetic insertion. Empty $z$ is permitted. The analogous one-sided constructions omit the unmatched phase. The resulting state space is $O(mn+m)$.
+
+Consequently an explicit polynomial-size NFA recognizes the self-insertion language. Inclusion of its language in the input NFA language is decidable in polynomial space: use reachability in the product of one state of the left NFA and a subset of states of the right NFA, searching for a left accepting state with right subset disjoint from the right accepting set. Each configuration and a counter up to the number of configurations require polynomial space. The nondeterministic search is in NPSPACE, equal to PSPACE, and PSPACE is closed under complement. This decides closure in PSPACE and completes the classification.
+
+\begin{thebibliography}{9}
+\bibitem{CHNS} D.-J. Cho, Y.-S. Han, T. Ng and K. Salomaa, Outfix-guided insertion, \emph{Theor. Comput. Sci.} 701 (2017), 70--84. \href{https://doi.org/10.1016/j.tcs.2017.03.040}{doi:10.1016/j.tcs.2017.03.040}; \href{https://arxiv.org/abs/1707.04651}{arXiv:1707.04651}. Definitions~3.2--3.3, Lemma~4.1, and Section~6.
+\bibitem{CHSS} D.-J. Cho, Y.-S. Han, K. Salomaa and T. J. Smith, Site-Directed Insertion: Decision Problems, Maximality and Minimality, DCFS 2018, \href{https://doi.org/10.1007/978-3-319-94631-3_5}{doi:10.1007/978-3-319-94631-3\_5}; \href{https://arxiv.org/abs/1804.11017}{arXiv:1804.11017}.
+\bibitem{SM} L. J. Stockmeyer and A. R. Meyer, Word problems requiring exponential time (preliminary report), STOC 1973, pp. 1--9. \href{https://people.csail.mit.edu/meyer/meyer-stockmeyer-word-probs.pdf}{Author copy}.
+\bibitem{EB} J. Esparza and M. Blondin, \emph{Automata Theory: An Algorithmic Approach}, MIT Press, 2023, chapter on NFA universality and inclusion.
+\end{thebibliography}
+\end{document}

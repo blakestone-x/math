@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Polynomial-time set distance realization\\on arbitrary weighted graphs}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We resolve the general weighted Set Distance Realization problem posed by Bar-Noy, Peleg, Perry and Rawitz (2022, 2024) for arbitrary explicitly listed finite sets of allowed distances. A predecessor relaxation of the triangle inequalities computes the coordinatewise greatest feasible matrix or certifies infeasibility. With $n$ vertices and $L$ total allowed entries, a worklist implementation requires $O(n^3+nL)$ arithmetic operations and comparisons after sorting, independent of the numerical magnitudes. The construction handles disconnected realizations, infinite allowed distances, rational weights and directed distances. It is a concrete specialization of classical monotone constraint satisfaction.
+\end{abstract}
+
+\section{Introduction}
+In Set Distance Realization (Set-DR) each unordered pair $i,j$ of a prescribed vertex set has a finite list of allowed distances. The problem asks whether a graph on the specified vertices realizes a choice in every list. Bar-Noy, Peleg, Perry and Rawitz \cite{mfcs,tcs} establish many complexity results for restricted families. Both their MFCS 2022 paper and the first item of the open-problems section of the 2024 journal paper leave the case of arbitrary weighted graphs unresolved. We give the polynomial-time algorithm for that case, with no restriction on the number of allowed values per pair.
+
+The required structural fact, that unrestricted weighted distance realization amounts to selecting a metric, is classical (Hakimi and Yau \cite{hy}, cited in \cite{mfcs}). Moreover, general max-closed constraint satisfaction is polynomial-time solvable by Jeavons and Cooper \cite{jc}, and Woeginger's monotone-constraint theorem \cite{w}, Theorem 1(P2), gives the corresponding upper-bound propagation algorithm. We identify Set-DR as an instance of this classical tractable framework and give a direct specialized algorithm operating on its explicit lists.
+
+\section{The result}
+Let $A_{ij}\subseteq\mathbb Q_{>0}\cup\{\infty\}$ be explicit finite nonempty sets for $1\le i<j\le n$, with diagonal fixed at zero. Integer-valued sets, as in \cite{mfcs,tcs}, are included. We use the extended nonnegative line with $a+\infty=\infty+a=\infty$. Write $L=\sum_{i<j}|A_{ij}|$ and let $B$ denote the maximum numerator or denominator bit length of a finite input value.
+
+\begin{theorem}\label{main}
+Set-DR on unrestricted positively weighted graphs is solvable in polynomial bit time for arbitrarily large explicitly listed finite sets. If feasible, the instance has a unique coordinatewise greatest feasible distance matrix, which the algorithm constructs together with a realizing graph. After sorting the lists, the algorithm needs $O(n^3+nL)$ arithmetic operations and comparisons on $O(B)$-bit values, and $O(n^3+L+n^2)$ storage locations.
+\end{theorem}
+
+If zero-weight edges are permitted, the same theorem holds with nonnegative finite values. If they are forbidden, one simply deletes zero from off-diagonal lists and rejects any resulting empty list.
+
+\subsection{The metric criterion}
+A weighted distance matrix is symmetric, has diagonal zero, positive off-diagonal entries or infinity, and satisfies the triangle inequalities
+\begin{equation}\label{triangle}
+ d_{ij}\le d_{ih}+d_{hj}\qquad(i,j,h\in[n]).
+\end{equation}
+The last condition follows by concatenating shortest paths when the two summands are finite; otherwise it is automatic.
+
+Conversely, suppose such a matrix $d$ has $d_{ij}\in A_{ij}$. Add an edge of weight $d_{ij}$ for each distinct pair with finite $d_{ij}$ and no edge for an infinite pair. By \eqref{triangle}, the relation of finite distance is an equivalence relation on the vertices, so this graph has a complete weighted component on each equivalence class. Finite pairs are joined by the direct edge of the selected length. Any walk has length at least the selected distance of its endpoints by repeated applications of \eqref{triangle}; consequently none gives a shorter path. Infinite pairs are in different components. This graph realizes $d$ exactly. The argument for allowed zero weights is identical.
+
+Thus it is enough to find a symmetric matrix satisfying \eqref{triangle} with each off-diagonal entry in its allowed list.
+
+\subsection{Predecessor relaxation}
+Sort each list and initialize $d_{ij}=\max A_{ij}$ symmetrically, with zero diagonal. Repeat the following loop:
+\begin{enumerate}
+ \item If no triangle inequality fails, return the current matrix.
+ \item Otherwise choose a violation $d_{ij}>d_{ih}+d_{hj}$ and set $d_{ij}=d_{ji}$ to the greatest element of $A_{ij}$ not exceeding $d_{ih}+d_{hj}$. Reject if this set of candidates is empty.
+\end{enumerate}
+Only triples of distinct vertices need be checked, since repeated-index inequalities follow from nonnegativity, symmetry and zero diagonal.
+
+The loop preserves allowed-list membership and every successful update strictly decreases one coordinate in its list. There are at most $L-\binom n2$ such updates. The key invariant is that every feasible matrix $e$ is coordinatewise at most the current matrix $d$. It holds initially. If the algorithm updates $d_{ij}$, then every feasible $e$ satisfies
+\[
+ e_{ij}\le e_{ih}+e_{hj}\le d_{ih}+d_{hj}.
+\]
+As $e_{ij}$ is an allowed value, it is no greater than the selected predecessor; all other coordinates retain their previous dominance. If no predecessor exists, this proves no feasible matrix exists, so rejection is correct.
+
+If the loop returns a matrix, it belongs to the allowed lists and satisfies all triangles, hence is realizable by the preceding construction. The invariant shows it dominates every other feasible matrix, so it is the unique greatest one. Conversely if a feasible matrix exists, the invariant prevents rejection and finite termination forces success. In particular the greatest matrix is independent of the order of selected violations.
+
+The maximum-closure explanation is also immediate: if $e,f$ satisfy the triangle inequalities and $m$ is their coordinatewise maximum, both $e_{ij}$ and $f_{ij}$ are at most $m_{ih}+m_{hj}$, and so is $m_{ij}$. Unary list membership is max-closed, as are symmetry and zero diagonal. This is precisely the tractability principle of \cite{jc,w}; our algorithm realizes it by predecessor queries instead of listing the feasible triangle triples.
+
+\subsection{Worklist and bit complexity}
+The simplest implementation rescans all $O(n^3)$ triangles after each decrease, already establishing polynomial time. For the stronger bound, keep a queue of unordered triples of distinct vertices, initially containing all such triples. Upon processing a triple, check its three inequalities using the current entries. After a violating coordinate is decreased, insert every triple containing that unordered pair, including the current triple if appropriate. Recheck remaining inequalities immediately or upon reinsertion. Duplicate pending entries can be suppressed with a flag per triple. A triple that has not been reinserted since it was last checked cannot have developed a violation, because none of its three coordinates has changed. Hence an empty queue certifies feasibility.
+
+There are at most $n-2$ affected triples per update. The queue therefore has $O(n^3+nL)$ insertions and checks, each involving at most three additions and comparisons. To implement predecessor queries, use a pointer into each decreasing sorted list. Move it down until its entry is at most the new right-hand bound, rejecting if it runs out. There are at most $L$ pointer moves in total. The sorted initialization costs $O(L\log L)$ comparisons, and the queue, lists, and flags use $O(n^3+L+n^2)$ storage locations.
+
+All finite stored entries are input rationals. A sum of two such values, and comparisons of that sum with an input value via cross-products, involve $O(B)$ bits, since each combines only a bounded number of $B$-bit numerators and denominators. In the integer case sums require at most one additional bit. Infinity is a sentinel: a violated inequality with infinite left-hand side has two finite summands. Thus the number of operations is independent of the numerical magnitudes; binary encoding does not introduce a pseudopolynomial cost. Constructing the final weighted graph needs at most $\binom n2$ edges. This proves Theorem \ref{main}.
+
+\section{Consequences and example}
+Any coordinatewise nondecreasing objective on the allowed distance matrices can be maximized by the same greatest feasible matrix, wherever the objective is defined on the allowed entries. This is simply a consequence of coordinatewise dominance, not a claim about minimizing the number of graph edges or minimizing distances.
+
+For directed general weighted realization, let each ordered pair have its own finite list. Use the directed triangle inequalities \eqref{triangle}, without symmetry, and maintain ordered coordinates and their lists. The same invariant and operation bound apply; each changed coordinate affects only $O(n)$ inequalities up to constant factors. For a feasible matrix, add the arc of selected weight for every finite off-diagonal entry. Any directed walk has length at least the selected distance by repeated triangle inequalities, so the direct finite arc is shortest and an infinite pair admits no path. Thus the algorithm also constructs the greatest feasible directed distance matrix.
+
+Rechecking earlier triples is important. For example, on four vertices prescribe
+\[
+ A_{01}=A_{12}=A_{23}=\{1\},\quad
+ A_{02}=A_{13}=\{1,4\},\quad A_{03}=\{2,4\}.
+\]
+The maximum initialization has the last three coordinates equal to~4. Checking the triples $\{0,1,3\}$ and $\{0,2,3\}$ first need not decrease $d_{03}$. But the triples $\{0,1,2\}$ and $\{1,2,3\}$ force $d_{02}=d_{13}=1$, and thereafter a triple involving $0,3$ forces $d_{03}=2$. The worklist handles this automatically.
+
+The accompanying exact checker implements the worklist and compares its result against exhaustive metric selection. All 3,375 possible three-vertex undirected instances with nonempty subsets of $\{1,2,3,\infty\}$ pass; so do 2,000 four-vertex undirected and 2,000 three-vertex directed instances with rational/infinite sets generated from a fixed seed. The proof does not depend on these checks.
+
+Realization by prescribed topologies, unweighted graphs, trees, sparse graphs, paths or cycles is a different problem: the metric criterion is insufficient for those families. No hardness result on such classes is contradicted, and implicit exponentially large arbitrary distance lists are outside the explicit input model.
+
+\begin{thebibliography}{9}
+\bibitem{mfcs} A. Bar-Noy, D. Peleg, M. Perry, D. Rawitz, Graph Realization of Distance Sets, \emph{MFCS 2022}, LIPIcs 241, 13:1--13:14. \href{https://doi.org/10.4230/LIPIcs.MFCS.2022.13}{DOI:10.4230/LIPIcs.MFCS.2022.13}.
+\bibitem{tcs} A. Bar-Noy, D. Peleg, M. Perry, D. Rawitz, Graph realization of distance sets, \emph{Theoretical Computer Science} 1019 (2024), 114810. \href{https://doi.org/10.1016/j.tcs.2024.114810}{DOI:10.1016/j.tcs.2024.114810}, Summary and open problems.
+\bibitem{hy} S. L. Hakimi, S. S. Yau, Distance matrix of a graph and its realizability, \emph{Quarterly of Applied Mathematics} 22 (1965), 305--317.
+\bibitem{jc} P. G. Jeavons, M. C. Cooper, Tractable constraints on ordered domains, \emph{Artificial Intelligence} 79 (1995), 327--339. \href{https://doi.org/10.1016/0004-3702(95)00107-7}{DOI:10.1016/0004-3702(95)00107-7}.
+\bibitem{w} G. J. Woeginger, An efficient algorithm for a class of constraint satisfaction problems, \emph{Operations Research Letters} 30 (2002), 9--16. \href{https://doi.org/10.1016/S0167-6377(01)00114-6}{DOI:10.1016/S0167-6377(01)00114-6}, Theorem 1(P2).
+\end{thebibliography}
+\end{document}
