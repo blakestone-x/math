@@ -1,5 +1,26 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 06:55 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unpublished proofs remain private. Check exact live main and rolling 90-day plus older primary sources before assignment/release. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Tringali–Wen 2604.26901; Peng–Liu–Lu 2612.47892v1 | Integer conjecture both statements, arbitrary reduced large group monoids | Published complete scopes; unrestricted arbitrary groups open |
+| Jarry–Bolduc 2612.30920v1 | Complete deficits 1–3, all-size canonical and fixed-deficit decision | Published; actual higher-deficit optimum and further structural cases under study |
+| ABBP 2612.48978v1 | Primal–dual product | Published negative answer no digons; separate dual upper conjecture untouched |
+| Hofmann 2612.47430v1 | Sharp path-energy threshold and excess scales | Published; exact numerical threshold not determined |
+| Fang–Hou 2612.01046 | Transverse and disjoint joint quadratures | Published; general intersecting families open |
+| Berdysheva–Ramabulana–Révész 2612.47422v1 | Product uniqueness/stability | Published; broader finite cone and face scope internal review |
+| Huang 2612.48008v1 | Universal structural dispersion law | Published, source constant/lattice prior |
+| Starovoitov 2612.48430v1 | Faber corner endpoint asymptotics | Published, full profile open |
+| Adiprasito–Korshunov 2612.48811v1 | Toric K1 exact dilation thresholds | Reserved/internal review |
+| Sahoo 2612.48747v1 | Largest eigenvalue | Already published in shared repository; only second-best gap reserved |
+
+Pinned bc7048163447cf66ec2077034471b7555c997328, audited index 301–690 plus archive 1–300. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 06:35 UTC; this snapshot supersedes older rows below. Source/scope/status, not unpublished proofs or originality claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours; before work and release check exact live main, current primary sources, last 90 days plus older/equivalent terms and proof registries.
 
 | Source | Scope | Status |

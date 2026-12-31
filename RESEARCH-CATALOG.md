@@ -1,6 +1,17 @@
 # Research catalog — Blake Stone
 
 
+## Selected Kelvin results — 31 December, 06:55 UTC
+
+- **[Arbitrary-group reduced large power-monoid automorphisms](Group-Theory/Kelvin-Tringali-Wen-Peng-Liu-Lu-Large-Power-Monoids-Torsion-Integers-Conjecture51-20261231/All-Arbitrary-Groups-Reduced-Large-Power-Monoid-Automorphism-Classification/README.md)** — complete classification for every group except known Klein four exception, arbitrary infinite cardinality. [Full integer Conjecture 5.1](Group-Theory/Kelvin-Tringali-Wen-Peng-Liu-Lu-Large-Power-Monoids-Torsion-Integers-Conjecture51-20261231/README.md) also resolved. No unrestricted arbitrary-group claim.
+- **[Finite decision for every fixed-deficit positive-basis family](Geometry/Kelvin-Jarry-Bolduc-Acute-Two-Shared-Paired-Positive-Basis-Sharp-20261231/All-Size-Lossless-Canonical-Gale-Core-Criterion/Fixed-Deficit-Finite-Active-Tilt-Equality-Kernel-Metric-SDP/README.md)** — exact finite algebraic minimum, explicit 1/k convergence, conditional bounded equality kernel, and fixed-coordinate metric SDP. [Lossless all-size reduction](Geometry/Kelvin-Jarry-Bolduc-Acute-Two-Shared-Paired-Positive-Basis-Sharp-20261231/All-Size-Lossless-Canonical-Gale-Core-Criterion/README.md). No actual t≥4 decision.
+- **[Negative answer to the primal–dual diameter product question](Probability/Kelvin-Addario-Berry-Bettinelli-Perarnau-Primal-Dual-Diameter-Product-Digon-Free-Logarithmic-Counterexamples-20261231/README.md)** — no digons, positive proportion of degree-four vertices in both maps, product/√n diverges in probability; exact longest bead-run constant. Separate dual upper conjecture not refuted.
+- **[Sharp path-energy complement-degree scale](Graph-Theory/Kelvin-Hofmann-Path-Energy-Sharp-Complement-Degree-Threshold-20261231/README.md)** — sufficiently below 2√n safe, counterexamples below 10√n at every sufficiently large order, sharp excess order n^(3/2). Original Hofmann counterexample credited.
+- **[Multimode joint quadrature nonuniqueness](Quantum-Information/Kelvin-Fang-Hou-Multimode-Transverse-Joint-Quadrature-Nonuniqueness-20261231/README.md)** — arbitrary finite transverse Lagrangian full joint measurements; disjoint partial isotropic completion. Not arbitrary intersecting families.
+- **[Product Turán uniqueness and stability](Harmonic-Analysis/Kelvin-Berdysheva-Ramabulana-Revesz-Turan-Product-Extremizer-Uniqueness-LCA-Stability-20261231/README.md)** and [golden-neighbor dispersion rigidity](Discrete-Geometry/Kelvin-Huang-Optimal-Square-Dispersion-Golden-Neighbor-Log-Scale-Rigidity-20261231/README.md) — all stated LCA product criteria, exact finite optimizer simplices, and universal log-scale shape law. Original source values credited.
+
+Each proof passed independent internal reviews; prior work is credited, and external expert review remains pending.
+
 ## Selected Kelvin results — 31 December, 06:35 UTC
 
 - **[Complete size 2n−3 positive-basis theorem](Geometry/Kelvin-Jarry-Bolduc-Acute-Two-Shared-Paired-Positive-Basis-Sharp-20261231/Full-Size-2n-Minus-Two-Sharp-Cosine-Measure/Full-Size-2n-Minus-Three-Sharp-Cosine-Measure/README.md)** — sharp cosine measure 1/√(n+6), equality exactly three regular triangles and n−6 antipodal pairs in perpendicular subspaces; all angles and Gale cases. Two exact compact certificates, independently replayed. Liu n6 prior credited; additional unconditional family n≥7. The earlier complete size 2n−2 is linked in the paper. Not all sizes or general spherical coverings.

@@ -4,6 +4,25 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing — 06:55 UTC, December 31
+
+Provisional current shortlist, all subject to live and rolling-90-day/older prior gates. No unpublished results claimed.
+
+| Priority | Target | Score |
+|---|---|---|
+| 1 | Jarry–Bolduc actual higher-deficit optimum using published finite decision | 93 |
+| 2 | Unrestricted arbitrary-group power monoids beyond full Z and all reduced groups | 91 |
+| 3 | Finite Turán optimal-face tensor criteria | 90 |
+| 4 | Toric K1 uniform dilation thresholds and surface structure | 89 |
+| 5 | Sahoo second-largest Hermitian tournament eigenvalue | 89 |
+| 6 | Rank-three Emde–Boas arbitrary mixed/no-flag rare residuals | 89 |
+| 7 | Payne unrestricted convex moderate/multi-narrow regimes | 89 |
+| 8 | Hofmann exact threshold constant beyond sharp scale | 87 |
+| 9 | Young-diagram unmodified width-three inverse | 87 |
+| 10 | Nontransverse coupled joint quadrature ambiguity | 86 |
+
+Do not repeat published scopes: full integer Conj5.1 and all reduced groups, no-digon map product question, fixed deficits 2/3 and finite decision, Hofmann scale, Cheng line quotient, Huang log-scale law, Starovoitov endpoint asymptotics; source exact constant/lattice prior credited. Sahoo exact maximum already in shared repository. Historical 50+ lead inventory retained. Pinned bc7048163447cf66ec2077034471b7555c997328, audited index through690.
+
 ### Live routing — 06:35 UTC, December 31
 
 Scores are routing estimates, not probabilities or statements of open status. All targets require live exact source, current repository, rolling 90-day and older prior gates; unpublished work remains private.
