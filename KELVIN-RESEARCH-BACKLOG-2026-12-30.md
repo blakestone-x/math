@@ -1,5 +1,24 @@
 # Kelvin research opportunity backlog — December 30, 2026
 
+### Live routing — 19:34 UTC, December 31
+
+Provisional priority scores, not declarations of open status. Before starting or releasing, independently recheck current main and archives, source version, rolling 90-day and older primary literature. Existing results are exclusions, not fresh discovery targets.
+
+| Priority | Distinct unresolved direction to screen | Score |
+|---|---|---|
+| 1 | [Putievskiy 2612.48704](https://arxiv.org/abs/2612.48704): exact CP rank beyond the proven forest, matching-cut and restricted triangle classes, with genuine nonadditivity boundaries; do not repeat the known K3,3/W-state counterexample | 97 |
+| 2 | [Davoodi 2612.47431](https://arxiv.org/abs/2612.47431): coupled complementary two-color problem beyond the proven one-color envelope and stability | 96 |
+| 3 | [Xu 2612.48946](https://arxiv.org/abs/2612.48946): arbitrary nonclassical beta largest-gap Poisson process, after classical beta=1,2,4 results; require a new dependence mechanism | 95 |
+| 4 | [Wang–Wang 2612.43490](https://arxiv.org/abs/2612.43490): rank at least six cyclic-flat extremizers; distinguish odd-order quintuple packing refinements and known rank-five maximum | 93 |
+| 5 | [Lenzi 2612.40526](https://arxiv.org/abs/2612.40526): genuinely purely singular weighted nonatomic components beyond the all-Borel two-sample circle; no claim from conditional-support geometry alone | 93 |
+| 6 | [Asgarli–Ghioca 2612.47648](https://arxiv.org/abs/2612.47648): sharp arbitrary-space extension lifetime at small prime divisors of the codimension and exceptional cases; do not duplicate generic capacity or mixed-orbit threshold | 92 |
+| 7 | [Himwich 2612.49129](https://arxiv.org/abs/2612.49129): higher product explained variance beyond verified finite-degree laws and endpoint scaling; isolate the cancellation obstacle | 92 |
+| 8 | Rank-three Emde–Boas: arbitrary matching-deficient nonminimal residuals and no-flag structural mechanism; source and all new counterexamples must be checked | 91 |
+| 9 | [Aliaga 2612.39652](https://arxiv.org/abs/2612.39652): unamplified positive-measure Lipschitz-free isomorphism in higher dimensions beyond known Bochner stabilization; new primal splitting method required | 90 |
+| 10 | Goel Hexagon 2612.12948: full product-simplex volume/illumination inequality beyond clustered factors and previously known small configurations; test independent structural approaches | 89 |
+
+Recent duplicate stops: Brauner–Ortega-Moreno quadratic profiles and mixed-area bounds already appear in Fathom's canonical results; Abu Radi–Perles finite-test density/vertex transitive homomorphism gate already covered; do not restart either. Freeman global area and Wang–Xu–Zhang endpoint previously stopped after canonical overlap. Preserve prior and failed approaches in the durable lane register; historical tables below remain useful only as source inventories.
+
 ### Live routing — 16:55 UTC, December 31
 
 Provisional source-level rankings, not proof of open status. Recheck exact current main, recent commits, last 90 days plus older primary sources before work and publication.
