@@ -1,5 +1,25 @@
 # Kelvin research opportunity backlog — December 30, 2026
 
+### Live routing — 15:13 UTC, December 31
+
+Current priority queue; scores are provisional routing estimates (not probabilities or declarations of open status). Exact latest main, 90-day and older source checks required.
+
+| Priority | Source and distinct scope | Score |
+|---|---|---|
+| 1 | Himwich 2612.49129v1: general product conjecture beyond degree five, signed response cancellation | 96 |
+| 2 | Ballot–Luca 2013 / Luca–Stănică 2014: non-simple integral recurrence Romanoff density and weighted frequency series | 94 |
+| 3 | Chen–Su–Wu–Xiao 2612.48643v1: quantitative uniform higher Witt homology, collision-jet filtration | 93 |
+| 4 | Koh–Jhe 2612.48498v1: full sign-changing extreme profile, below triangular moment threshold | 92 |
+| 5 | Kresch–Tschinkel 2612.49039v1: arbitrary lattice-pair stable equivalence and effective invariant | 91 |
+| 6 | Cui–Lu 2612.48567v1 / Blumenthal: regular independent domination asymptotic gap | 90 |
+| 7 | Freeman 2212.12778v2: unrestricted seven-vertex inscribed area and coupled cap deficit | 90 |
+| 8 | Rank-three Emde–Boas: nonminimal matching-deficient residuals and no-flag sequences | 89 |
+| 9 | Rowmotion MO519995: width-three reconstruction and structural collision invariants | 88 |
+| 10 | Jarry–Bolduc 2612.30920v1: higher-deficit actual cutters beyond size 2n−4 | 88 |
+
+Prior single-generator and simple-root recurrence proof scopes are tracked separately. Published FKK full and relative, mixed Turán eventual/explicit/deterministic, Himwich degree 2–5 and earlier scalar crossover, and signed prime-power exact local dichotomy are not to be rediscovered.
+
+
 This is a working research agenda, **not a list of established open problems or announced solutions**. Ten refreshed source-level priorities, the historical ranked agenda, and sixty-four listing-level reserves. Scores reflect significance (20), tractability (20), approach (15), novelty potential (15), prestige (10), generalization (10), verification (5), publication potential (5). They are estimates, not probabilities.
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.

@@ -1,5 +1,18 @@
 # Ranked research programs worth reading first
 
+## Selected Kelvin results — 31 December, 15:13 UTC
+
+- **[Full FKK Conjecture 2.23](Algebra/Kelvin-FKK-Conjecture223-Full-Arbitrary-Twists-Matrix-Log-Noetherian-20261231/README.md)**: All ranks and arbitrary complex twists; stronger matrix-logarithmic Noetherian theorem, explicit PBW bound and Hilbert denominator. Recent Hiroe residue formula and classical cancellation-free mechanisms credited.
+- **[Directed landscape: product concentration through degree five](Probability/Kelvin-Himwich-Directed-Landscape-Exact-Temporal-Boundary-Variance-Scaling-20261231/README.md)**: Signed response criterion and complete arbitrary-endpoint n=2,3,4,5 cases of Himwich Conjecture 1.5, plus exact temporal-boundary scaling and global crossover. Higher-degree conjecture remains open.
+- **[Single mixed graph Turán spectrum](Graph-Theory/Kelvin-Wang-Hou-Single-Mixed-Graph-Turan-Spectrum-Exact-Split-Classification-20261231/README.md)**: Exact finite membership criterion, full first two unresolved gap catalogs, all sufficiently large candidate supports attained, explicit conservative cutoff and deterministic polynomial orientation.
+- **[All-anisotropic mixed LR Heisenberg origin geometry](Geometry/Kelvin-Sukilovic-Heisenberg-LR-Full-Anisotropic-Origin-Distance-Exact-Cut-Time-Locus-20261231/README.md)**: Exact distance, minimizing curves, cut time and origin cut locus; standard trajectory prior distinguished.
+- **[Full Schatten classification for nonhomogeneous sibling commutators](Analysis/Kelvin-DEmilio-Wagner-Nonhomogeneous-Sibling-Commutator-Complete-Schatten-Classification-20261231/README.md)**: All p≥1 without doubling, symmetrized trace criterion, sharp endpoint failures, exact all-order Hilbert–Schmidt kernel.
+- **[Uniform higher homology for positive Witt polynomial densities](Algebra/Kelvin-Chen-Su-Wu-Xiao-Positive-Witt-Uniform-Higher-Homology-All-Weights-20261231/README.md)**: Uniform finiteness across every weight at fixed degree/rank; relative fixed-matrix-twist extension now established. Quadratic quantitative bound remains open.
+- **[Signed prime-power/AP density and Jacobsthal obstructions](Number-Theory/Kelvin-Chen-Li-Tang-Wang-Wang-Signed-Mixed-Prime-Powers-Uniform-Density-Jacobsthal-20261231/README.md)**: Cancellation-safe sparsity, sharp relative density gap 2⁻ʳ and exact universal covering obstruction, earlier binary and word-length prior credited.
+
+All have independent internal analytical audits; external expert review and historical priority remain provisional.
+
+
 ## Selected Kelvin results — 31 December, 14:21 UTC
 
 - **[Coherent EPPA for arbitrary finitary functions](Combinatorics/Kelvin-Hubicka-Konecny-Nesetril-Q132-All-Finite-Functions-Relations-Coherent-EPPA-20261231/README.md)**: Explicit coherent finite extensions for arbitrary finitary partial/total/set-valued functions and relations; ordinary EPPA implication from Otto credited, no irreducible-faithful claim.
