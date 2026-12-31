@@ -1,0 +1,14 @@
+# Hierarchical percolation — research series
+
+A connected set of results following the open problems in Alves, Baldasso, Moreira and Teixeira, [*Percolation on hierarchical lattices*](https://arxiv.org/abs/2606.11503v1), Section 12. The proofs use the authors' crossing recursion and finite-type structure, with separate developments in critical conditioning, matrix products, probability on trees, and renormalization of stochastic path laws.
+
+| Source question | Result |
+| :--- | :--- |
+| **1(a,b). Incipient infinite cluster** | [Both annealed marked local-limit constructions coincide](AlvesBaldassoMoreiraTeixeira-AnnealedIIC-EquivalentLocalConstructions-20261231/README.md). The finite conditioned law converges for every sequence of densities approaching criticality; the supercritical conditional law tends to the same locally finite IIC with a unique infinite open component. |
+| **2. Exceptional dynamical times** | [Universal dimension upper bound and explicit absence examples](AlvesBaldassoMoreiraTeixeira-HierarchicalPercolation-ExceptionalTimes-UpperBound-DecoratedDiamondCounterexample-20261231/README.md). No exceptional times when the annealed exponent β≥1, including an explicit eleven-edge seed. Existence and sharp dimension for β<1 remain open. |
+| **3. Near-critical one-arm scaling** | [Exact vector profile for all admissible seeds](AlvesBaldassoMoreiraTeixeira-NearCriticalOneArmScaling-AllSeeds-20261231/README.md), every real window parameter, locally uniform geometric convergence; [full cluster-size law and random symbolic mass measure](AlvesBaldassoMoreiraTeixeira-NearCriticalHierarchicalPercolation-OneArmScalingAndFullMassMeasure-20261231/README.md), with convergence of every positive integer moment. |
+| **4. Globally random seeds** | [Exact composition-order distinction](AlvesBaldassoMoreiraTeixeira-RandomGlobalSeeds-CompositionOrder-QuenchedCriticalExponents-20261231/README.md): literal finite-volume thresholds wander; reverse-order coupling has a random threshold; deterministic critical-window Lyapunov exponents and reverse logarithmic decay exponents. This concerns finite-volume crossing, not every infinite-volume cluster exponent. |
+| **5–6. Other models and dependent percolation** | Broader research directions; not addressed by this series. |
+| **7. Continuous persistence scaling** | [Whole finite-time crossing path law in total variation](AlvesBaldassoMoreiraTeixeira-HierarchicalPercolation-PathTVPersistenceScaling-20261231/README.md) for every monotone critical seed, with a geometric error rate. The requested continuous persistence limit exists; its exact large-time asymptotic remains open. |
+
+Each linked paper includes its source context, precise assumptions and proof. The original critical results and classical IIC, branching, random-function and dynamical-percolation antecedents are credited in the respective manuscripts.
