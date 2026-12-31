@@ -1,5 +1,24 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 02:53 UTC. Advisory source/scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact main, latest primary source, rolling 90 days plus older/equivalent terms and current registries before committing.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Algebraic geometry | Bihan–Dickenstein–Forsgård 2402.08410v2 | Moment-curve local multiplicity, bivariate Q1.2, negative Q1.4 primal obstruction | Published audited scopes |
+| Analysis | Hu–Liu 2612.45691v1 | Cauchy ray quantitative norm stability and boundary strata | Published audited scopes |
+| Geometry | Teplitskaya 2611.03403v1 Q3.3 | Circumradius limit and regular simplex/disphenoid/rectangle phase classifications | Published audited vertex and specified body scopes |
+| Dynamics | Fougeron–Schmidhuber 2606.30629v2 Q2.8 | Exact periodic resonances, rational two-letter return families | Published; accumulation structure reserved under independent review |
+| Spectral graph theory | Anando MO516405; trureturing prior | Deterministic Apollonian signed spectra arbitrary seeds and refined rates/projectors | Core published; refinements in independent review |
+| Functional analysis | Enami 2612.43921v1 | Finite-dimensional compatible complex structures up to isometry | Manuscript review; related cardinal question, not original source problem |
+| Optimal transport | Kanoria 2609.13587v1; Juillet; Pegon–Piazzoli–Santambrogio | Concave-cost selection, hypersurface-diffuse source versus Monge stability | Independent review; original MO already solved |
+| Analysis / PDE | Mederski–Qi 2612.44808v1 | Exterior differential weighted Hardy inequalities and cone separation | Candidate screening; prior cone spectral machinery credited |
+
+Exact stops: Endrullis–Ferreira–van Raamsdonk 2612.24581v1 duplicate stronger canonical theorem 453c0224; Smith local compactness already covered by older descriptive-set theory; McCarthy hexagon 2612.01495v1 minimum odd solution-group order stronger exact prior 2612.01595v1. Current own published core pinned c2347dad6f247e2c0e8b6fba50b9eed817ccff4f.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 02:22 UTC. Advisory source/scope/status only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact main, latest primary source, rolling 90 days plus older/equivalent terms and current registries before committing.
 
 | Area | Source | Scope | Status |

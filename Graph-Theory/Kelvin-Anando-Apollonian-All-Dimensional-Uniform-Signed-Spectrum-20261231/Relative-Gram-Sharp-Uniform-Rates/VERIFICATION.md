@@ -1,0 +1,7 @@
+# Verification
+
+Two independent mathematical reviewers checked the relative weighted Gram proof and strongest rates, including the final dimension-three simplification. The proof is analytic and requires no numerical computation.
+
+Key exact checks: zero-weight rows vanish; diagonal scaling by $D^{-1/4}$ is therefore well-defined on the positive support. Weighted row Cauchy–Schwarz and birth incidence counting give the ratio $d^{3/2}/(d-1)^2$. It is strictly below one for $d\ge4$; for $d=3$ the finite-cutoff growth is retained instead of incorrectly assuming it summable. The resulting comparison is $D\pm\varepsilon\sqrt D$. The lower comparison uses only weights at least $\varepsilon$, not global monotonicity of the lower diagonal function. At $k=\lfloor m/2\rfloor$, the dimension-three exponential base is $\sqrt2\,3^{-5/8}<3^{-1/4}$.
+
+The [base theorem](https://github.com/blakestone-x/math/tree/c2347dad6f247e2c0e8b6fba50b9eed817ccff4f/Graph-Theory/Kelvin-Anando-Apollonian-All-Dimensional-Uniform-Signed-Spectrum-20261231) supplies the fixed graph model, exact incidence recurrences, ordinary adjacency remainder estimate, rectangular dilation, and uniform zero-padding conventions. No computational diagnostics are relied upon. Independent internal reviews are not external peer review; the rates are not claimed optimal.
