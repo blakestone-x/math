@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Complete empty-orbit separation for the positive Pell family of fixed-middle-row Young diagram collisions}
+\author{Kelvin Research}
+\date{December 31, 2026}
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{$\bullet$}\maketitle
+\begin{abstract}
+For the positive Pell branch of the previously classified equal-antichain-polynomial ordinary three-row diagrams sharing their middle row, we prove that the empty rowmotion orbit distinguishes every pair. An exact polyhedral affine cover handles all but one parameter slice. That slice has unbounded event count, resolved by a rigorously certified affine loop.
+\end{abstract}
+\section{Statement}
+Let \(F\) be the global antichain polynomial and \(E\) the antichain-size histogram of the rowmotion orbit containing the empty ideal. The question of reconstruction from orbit polynomials is due to Tony Lee (\href{https://mathoverflow.net/questions/519995}{MO519995}). Our earlier \href{https://github.com/blakestone-x/math/tree/ee63ce8d160ba1a2c896a9827bde3ce6de3b6353/Combinatorics/Kelvin-Rowmotion-Pell-Gate-Structure-20261229}{fixed-middle-row collision classification} identifies ordinary three-row equal-\(F\) pairs with the same middle row as
+\[
+ X=(3c+2w+1,\ 2c+w+(1+q)/2,\ c),\qquad
+ Y=(3c+w+1,\ 2c+w+(1+q)/2,\ c+w),
+\]
+where \((2w)^2-3q^2=1\), \(w>0\) is odd, \(q\) is signed odd, and all row lengths are valid. In the positive branch \(q>0\) the condition is \(c\ge1,\ c\ge(q-1)/2\). Positive solutions are odd powers of \(2+\sqrt3\); in particular \(w=1,13,181,2521,\ldots\). The prior manuscript and its \href{https://github.com/blakestone-x/math/tree/63a3893d62789a92f63dbe1574cee3c5fc399708/Combinatorics/Kelvin-Rowmotion-Width-Three-Lists-20261229}{unit predecessor} separate both unit signs and the positive \(w=13\) branch.
+\begin{theorem}
+Every positive Pell pair with \(w\ge181\) as above satisfies \(E_X\ne E_Y\). Thus all positive Pell fixed-middle-row collisions are separated by the empty orbit, using the preceding results for \(w=1,13\).
+\end{theorem}
+The negative Pell branch is not resolved here. This is not unrestricted width-three or general Young diagram reconstruction.
+\section{Exact event recurrence}
+Represent an ideal in \((a,b,c)\) by row lengths \(i\ge j\ge l\). Set \(p=i+1\) if \(i<a\), else zero; \(q_0=j+1\) if \(j<b,i>j\), else zero; \(r=l+1\) if \(l<c,j>l\), else zero. The minimal complement generators yield the update
+\[
+ (i,j,l)\mapsto(\max(p,q_0,r),\max(q_0,r),r).
+\]
+The antichain weight is \([i>j]+[j>l]+[l>0]\). If both gaps are strict and \(m=\min(a-i,b-j,c-l)>0\), jump \(m\) steps, recording the starting state's weight and \(m-1\) further size-three states; every intermediate coordinate increases, so no hidden return to empty is possible.
+We use affine integer forms (scaled by 12 in the first two certificates). For a uniform strict comparison of scaled actual integers, subtract 12 before a nonnegativity test. The supplied exact checkers verify ideal inequalities, state branches, and returns.
+\section{High ratio \(c\ge5w\)}
+On the enlarged cone \(c\ge5w,\ w\ge181,\ 15w/13\le q\le7w/6\), nonnegativity of \(Ac+Bw+Cq+D\) is checked by \(A\ge0\),
+\[
+p=13(5A+B)+15C\ge0,\quad t=6(5A+B)+7C\ge0,
+\quad181p+13D\ge0,\quad181t+6D\ge0.
+\]
+These conditions follow by minimizing over \(c\), the endpoints for \(q\), then \(w\), and are necessary and sufficient. In the affine recurrence the scaled caps are
+\[
+ X:(36c+24w+12,\ 24c+12w+6q+6,\ 12c),\quad
+ Y:(36c+12w+12,\ 24c+12w+6q+6,\ 12c+12w).
+\]
+The exact checker completes \(X\) in 100 events and 1861 comparisons, with
+\[
+ E_X=(1,6,57,24c+10w+q-35).
+\]
+The \(Y\) prefix of 90 events and 1786 comparisons already has \(e_2=58\), which suffices.
+\section{Bounded ratio \(c\le5w\)}
+Put \(u=c/w,v=q/w,s=1/w\). The Pell conditions imply \(u\ge1/2\), \(209/181\le v\le1154701/1000000\), \(0<s\le1/181\). Indeed \(q/w=\sqrt{(4-1/w^2)/3}\) is increasing and its limit is less than the rational upper endpoint; the shape inequality gives the lower bound on \(u\). For each of 72 sectors
+\[
+ j/16\le u\le(j+1)/16,\qquad j=8,\ldots,79,
+\]
+take the rectangular box defined by these bounds and clip by \(2u-v+s\ge0\).
+An affine comparison in \((c,w,q,1)\) becomes a linear half-space in \((u,v,s)\); all true vertices of every domain are retained exactly in homogeneous integer coordinates. Clipping retains vertices on the permitted side and inserts intersections of crossing edges. In three-dimensional space the endpoints of an edge share at least two active defining planes, also for lower-dimensional faces. Considering all pairs with this property may add interior points, but cannot omit real vertices or invalidate universal inequalities.
+If the difference of two scaled integer forms is not uniformly classified, split into the three closed domains where it is at least 12, at most \(-12\), or zero. These include every actual parameter. Discard domains only when they are empty or lie entirely on \(s=0\). Every affine addition and subtraction includes a safe-integer assertion; vertex operations are exact BigInt.
+On each resulting domain complete one symbolic empty trajectory, attempting the opposite orientation if an event cap is reached. For the other shape it suffices to reach a size-two count exceeding the completed trajectory's count, or to return and compare the size-one, size-two and affine size-three totals. A complete symbolic trajectory remains valid on restricted subdomains. The implementation fails closed on any unresolved queue or unsuccessful leaf, except that it may designate an unresolved leaf lying entirely on \(2u-v-s=0\), which is proved separately below.
+The actual replay uses node cap 5000 per sector and event cap 500; terminal counts are 72 sectors, 2348 domain nodes, 932 separating leaves, one empty sector and one exact exceptional leaf. The maximum recorded affine coefficient is 3792. Thus every actual point except \(c=(q+1)/2\) is separated.
+\section{The exceptional slice: an exact unbounded loop}
+Here \(b=3c+w\) is common, \(a_X=3c+2w+1,\ a_Y=3c+w+1,\ c_Y=c+w\). Pell gives \(w^2=3c^2-3c+1\), hence
+\[
+ c\ge105,\qquad 181c/105\le w\le1733c/1000 .
+\]
+The ratio \(w/c\) increases for \(c\ge105\) and is less than \(\sqrt3\). The odd-power Pell recurrence \(w'=7w+6q\) preserves \(w\equiv1\pmod3\). Set \(D=2w-3c-9\), so \(D\ge38,\ D\equiv2\pmod3\) and \(K=(D-5)/3\) is a positive integer.
+Use unscaled integer affine forms in \((c,w,j,1)\). Nonnegativity of \(Ac+Bw+F\) on this cone is equivalent to checking \(105A+181B\ge0,\ 1000A+1733B\ge0\) and the values at \(c=105\) on both rays. To certify a loop across all \(1\le j\le D-7\), first substitute the minimizing endpoint of \(j\), according to its coefficient's sign, and then apply the same cone check. Strict comparisons subtract one.
+The four certified paths are:
+\[
+\begin{array}{c|r|r|l}
+ &\text{events}&\text{comparisons}&\text{histogram}\\ \hline
+ X\ {\rm prefix}&135&2540&(1,3,78,29c+10w-53)\\
+ X\ {\rm loop}&32&607&(0,0,19,7c+2w-11)\\
+ X\ {\rm suffix}&159&3000&(0,1,94,39c+10w-51)\\
+ Y\ {\rm prefix}&20&348&(1,5,9,7c+3w-6)
+\end{array}
+\]
+The \(X\) prefix starts at empty and reaches \((D,1,0)\); the loop carries \((D,j,0)\) to \((D,j+3,0)\), uniformly over the entire stated interval. Repeating exactly \(K\) times is legitimate since the last starting \(j=1+3(K-1)=D-7\). The loop ends at \((D,D-4,0)\), the suffix's starting state; the suffix returns to empty. Every intermediate state is nonempty. Therefore
+\[
+ E_X=(1,4,172+19K,68c+20w-104+K(7c+2w-11)).
+\]
+In contrast the \(Y\) prefix already has \(e_1=5\). This proves separation on the last slice and completes the theorem. The number of loop repeats is unbounded, but the symbolic loop proof is finite and uniform.
+\paragraph{Credit and scope.}
+The earlier manuscripts supply the arithmetic collision classification, unit and \(w=13\) cases, and ordinary rowmotion recurrence. The present contribution is the full positive Pell separation using exact symbolic polyhedral branching and a parameter-dependent repeated affine path. Classical rowmotion--promotion toggle conjugacy appears in Striker--Williams, \href{https://arxiv.org/abs/1108.1172}{arXiv:1108.1172}, Theorem 5.2; the present certificates use rowmotion directly.
+\end{document}
