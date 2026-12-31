@@ -10,5 +10,6 @@ This addresses the possible ergodicity-regime question in Marsan–Sablik–Tör
 - [LaTeX](manuscript.tex)
 - [Full proof checkpoint](freeze.md)
 - [Sources and audit](VERIFICATION.md)
+- [Lean 4: actual three-symbol nilpotency, independent residue indexing, and arbitrary-band finite gate inequalities](Lean/MarkerCA/README.md). The stochastic coupling and classical robustness inputs remain in the paper.
 
 The mechanism: a transient marker activates an otherwise dormant robust data rule; separate spatial residue classes supply fresh and independent markers without feeding a class's own current data history back into its gate.

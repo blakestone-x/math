@@ -6,5 +6,5 @@ The smaller-component orders are obtained by evaluating the edge profile at at m
 
 The numerical BC suffix-minimum formula and sharp saturation threshold are **prior** Zhang–Meng–Yang–Tian 2014 (DOI 10.1016/j.ins.2014.03.125), and the 2026 Ba–Yang–Zhang small-m correction and Ellis–Keller–Lifshitz cube equality theorem are credited. New proposed contributions are the all-order recursive structural characterization, rounded full-argmin algorithm and sharp tie multiplicity.
 
-See paper.tex and the exact integer diagnostic checker (all 262,143 thresholds in dimensions 1–18). This packet is binary only; no mixed alphabet or orbit-count theorem included. External priority and review remain provisional.
+See paper.tex and the exact integer diagnostic checker (all 262,143 thresholds in dimensions 1–18). This packet is binary only; no mixed alphabet or orbit-count theorem included. [Lean 4: actual recursive extremizers, minimum extra cuts and all dyadic minimizing orders](Lean/AllBinaryBC/README.md). Includes complete formal Theorems 1–3 and actual connectivity; sharp tie multiplicity and cube-specific shapes remain in the paper.
 
