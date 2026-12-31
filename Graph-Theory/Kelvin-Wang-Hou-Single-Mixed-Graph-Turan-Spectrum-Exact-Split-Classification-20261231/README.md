@@ -24,3 +24,5 @@ Run `node checker.js` and compare output to `checker-output.json`. Compile twice
 - [Dispersed-complement attainment](Dispersed-Complement-Attainment/README.md)
 - [General eventual attainment for all large supports](All-Sufficiently-Large-Supports-Attained/README.md) (stronger asymptotic theorem).
 - [Explicit conservative eventual threshold](Explicit-Eventual-Attainment-Threshold/README.md).
+
+- [Deterministic polynomial-time orientation algorithm](Deterministic-Orientation-Fourth-Moment/README.md).

@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{A deterministic polynomial-time orientation for eventual mixed Tur\'an spectral attainment}
+\author{Kelvin Research}\date{31 December 2026}
+\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}\pdfmapfile{+euler.map}
+\pdfmapfile{+cm.map}
+\setlength{\emergencystretch}{3em}
+\begin{document}\maketitle
+\begin{abstract}
+The eventual-attainment theorem for the low spectral band of single mixed Tur\'an coefficients uses an orientation satisfying local and cut constraints. We construct such an orientation deterministically in polynomial time on a given sufficiently large promised support, without checking exponentially many cuts. A fourth trace moment controls all large cuts, and exact conditional expectations simultaneously enforce the local constraints.
+\end{abstract}
+
+\begin{theorem}
+There is an absolute $N_0$ such that, given a simple graph $S$ on $n+1$ vertices with $n\ge N_0$ and adjacency spectral radius $\lambda(S)>n-2$, one can deterministically find an orientation for which every one-sided split, in both directions, has spectral radius at most $\lambda(S)$. The algorithm uses $O(n^6)$ exact rational arithmetic operations on numbers of polynomial bit length.
+\end{theorem}
+
+We use the spectral comparison of the published eventual-attainment theorem \cite{parent}, and replace its probabilistic orientation step. In particular, when $n-2<\lambda(S)<n-1$, the exact splitting classification cited there gives attainment of the candidate mixed Tur\'an coefficient $1+1/\lambda(S)$. Our input is the support graph itself; the original question and its high-band treatment are due to Wang and Hou \cite{WH}.
+
+\section{Local conditions}
+As in \cite{parent}, call a vertex exceptional if its undirected degree is at most $n/100$. There are at most two exceptional vertices for all sufficiently large $n$: since $\operatorname{tr}(A_S^2)\ge\lambda(S)^2$, the number of missing edges is less than $(5n-4)/2$, whereas three exceptional vertices would force at least $3(99n/100)-3$ missing edges.
+
+Preorient the incidences between each exceptional vertex and the other vertices so that its two directed degrees into the nonexceptional vertex set differ by at most one. If two exceptional vertices each have precisely one neighbor in that set, give both edges the same direction relative to their exceptional endpoints. Orient their mutual edge arbitrarily, if present. These are the exact exceptional-pair repairs of \cite{parent}. The remaining edges, all on nonexceptional vertices, are initially independently oriented by fair signs.
+
+For distinct vertices $u,w$, let $d_u,d_w$ be their undirected degrees outside the pair and write
+\[
+ H(u,w)=\#\{v\notin\{u,w\}: v\to u\text{ or }w\to v\}.
+\]
+Use the following local conditions in both directions, putting $D=4\lceil n^{3/4}\rceil$:
+\[
+ \deg^+(u),\deg^-(u)\le 2n/3,\qquad
+ H(u,w)\le (d_u+d_w)/2+D,\quad
+ H(u,w)\le 3n/4+D.
+\]
+The last bound guarantees at least $n/8$ vertices outside the pair lack both specified arcs for all sufficiently large $n$. All thresholds are tested exactly (multiply by $2,3,4$ as necessary, and compute the ceiling by integer fourth-root comparison).
+
+For completeness, the sum of the initial probabilities that any of these local inequalities fail is $o(1)$. For a nonexceptional vertex its degree count is a sum of independent Bernoulli variables with mean at most $n/2+2$. For two nonexceptional endpoints the hybrid indicators indexed by third vertices use disjoint independent edge signs, apart from at most two deterministic third vertices. If $c$ is the number of common neighbors outside the pair, the mean is $(d_u+d_w)/2-c/4+O(1)$; $c\ge d_u+d_w-(n-1)$ implies both displayed bounds without $D$, up to $O(1)$. For an exceptional endpoint its fixed arcs outside the pair have count at most half its corresponding undirected degree plus $O(1)$. The other endpoint's expected relevant degree is at most half its corresponding undirected degree plus $O(1)$, and the hybrid count is at most the sum. Hence the expected hybrid count is at most $(d_u+d_w)/2+O(1)$ and at most $.505n+O(1)$. The same argument handles two exceptional endpoints. Hoeffding's inequality gives failure probabilities $\exp(-\Omega(n^{1/2}))$ for the hybrid tests and $\exp(-\Omega(n))$ for the degree tests. There are $O(n^2)$ tests, so their sum tends to zero.
+
+\section{One fourth moment replaces the large-cut search}
+On the $p\le n+1$ nonexceptional vertices let $M$ be the skew-symmetric signed adjacency matrix: $M_{ij}=1$ for arc $i\to j$, $M_{ij}=-1$ for arc $j\to i$, and zero for a nonedge. The identity $M^{\mathsf T}M=-M^2$ gives
+\[
+ T=\operatorname{tr}(M^4)=\operatorname{tr}((M^{\mathsf T}M)^2)
+ \ge\|M\|_{\mathrm{op}}^4.
+\]
+Initially $\mathbb E T\le 2p^3$. Indeed, the trace is a sum over ordered closed walks of length four; a term of nonzero expectation requires each undirected edge sign to occur an even number of times. In a loopless simple graph, such a walk $(i,j,k,\ell,i)$ necessarily has $i=k$ or $j=\ell$: otherwise all four vertices and all four edges are distinct. There are at most $2p^3$ such walks, each term of absolute expectation at most one.
+
+Let $B=(n+1)^3\lceil\sqrt{n+1}\rceil$. If $T<B$, then $\|M\|_{\mathrm{op}}=O(n^{7/8})$. For any disjoint $P,Q$ of sizes at least $n/16,n/4$, write $P',Q'$ for their nonexceptional parts. The number of arcs from $Q'$ to $P'$ is at most
+\[
+ \tfrac12|P'||Q'|+
+ \tfrac12\|M\|_{\mathrm{op}}\sqrt{|P'||Q'|}.
+\]
+This follows by adding the undirected incidence count and the signed indicator-vector bilinear form and dividing by two. At most $O(n)$ additional pairs touch an exceptional vertex. Since $|P||Q|=\Omega(n^2)$, it follows uniformly that at least $(1/2-O(n^{-1/8}))|P||Q|$ ordered pairs lack the specified arc. For large $n$ this exceeds $|P||Q|/5$, in both directions, exactly as needed in \cite{parent}.
+
+\section{Exact conditional expectation}
+Let $\mathcal E$ be the list of failure events for the local inequalities. For a prefix $\sigma$ of fixed orientation signs define
+\[
+ \Psi(\sigma)=\sum_{E\in\mathcal E}\mathbb P(E\mid\sigma)
+             +\frac{\mathbb E[T\mid\sigma]}{B}.
+\]
+The initial value is $o(1)+2/\lceil\sqrt{n+1}\rceil<1$ for all sufficiently large $n$. For each unfixed sign, evaluate $\Psi$ for both extensions and choose the smaller. The current conditional value is their arithmetic mean, so it never increases. At termination every bad-event indicator and the trace contribution are nonnegative; hence $\Psi<1$ forces every local test to pass and $T<B$. The large-cut argument then supplies the remaining orientation condition. The moved-label, spectral-block and exact exceptional-pair arguments in \cite{parent} apply unchanged. This proves the structural assertion of the theorem.
+
+Here is how to compute the conditional potential. With previously fixed signs conditioned upon, all others are still independent fair signs. A degree is a sum of independent Bernoulli variables. For a fixed ordered pair, the hybrid indicators for distinct third vertices involve disjoint edge signs, excluding the edge between the pair. Each individual trial involves at most two free signs, so has exactly computable probability in $\{0,1/4,1/2,3/4,1\}$. The distribution of the sum of $m\le n$ such trials is obtained from the recurrence
+\[
+ a^{(0)}_0=1,\qquad
+ a^{(j+1)}_k=(1-r_j)a^{(j)}_k+r_j a^{(j)}_{k-1}
+\]
+with out-of-range terms zero. Summing its entries above the specified threshold gives the exact bad-event probability; both degree and hybrid tests are treated this way. The recurrence costs $O(n^2)$ arithmetic operations per test. For the trace estimator, enumerate the $O(n^4)$ ordered four-walks. A walk contributes zero if a still-unassigned edge sign occurs oddly; otherwise it contributes the product of fixed signs and direction factors. This is an exact integer sum.
+
+There are $O(n^2)$ local tests, so recomputing both conditional potentials from scratch costs $O(n^4)$ operations per sign and $O(n^6)$ overall. All probabilities have denominator dividing $4^n$, and the trace estimator is integer; normalization by $B$ preserves polynomial bit lengths. Exact rational comparisons can use denominator $4^nB$. Thus the bit complexity is polynomial as well. The method may also check $\Psi(\varnothing)<1$ directly and return no certificate when that check fails; this does not affect the promised eventual guarantee.
+
+\section{Scope and verification}
+No practical cutoff, polynomial-time search for a graph with prescribed radius, or polynomial-size forbidden mixed graph is asserted. The contribution is a deterministic construction of the successful orientation on the supplied support. The existing structural and spectral theorem remains the key dependency. Method of conditional expectations and trace-moment derandomization are classical; for a general modern matrix concentration derandomization, see \cite{WLZ}. The present application requires only the fourth trace moment and elementary probability convolution, not stronger concentration machinery.
+
+The accompanying small exact checker compares the trace estimator and conditional degree/hybrid distributions with exhaustive completions. It tests the estimator identities, not the eventual threshold or end-to-end mixed-graph spectrum classification. Two independent analytical audits verify the proof.
+
+\begin{thebibliography}{9}
+\bibitem{WH} J. Wang and Y. Hou, \emph{Single forbidden mixed graphs whose Tur\'an density coefficients have prescribed algebraic degree}, \href{https://arxiv.org/abs/2612.47663v1}{arXiv:2612.47663v1}, 30 December 2026.
+\bibitem{parent} Kelvin, \emph{Eventual universality of the low spectral gaps for single mixed Tur\'an coefficients}, \href{https://github.com/blakestone-x/math/blob/218c9f18dc15d58ce62d06cd703fba4c44a119a6/Graph-Theory/Kelvin-Wang-Hou-Single-Mixed-Graph-Turan-Spectrum-Exact-Split-Classification-20261231/All-Sufficiently-Large-Supports-Attained/paper.tex}{pinned proof}, 31 December 2026.
+\bibitem{WLZ} R. Wang, L. C. Lau and H. Zhou, \emph{Derandomizing Matrix Concentration Inequalities from Free Probability}, STOC 2026, \href{https://doi.org/10.1145/3798129.3800763}{doi:10.1145/3798129.3800763}.
+\end{thebibliography}
+\end{document}
