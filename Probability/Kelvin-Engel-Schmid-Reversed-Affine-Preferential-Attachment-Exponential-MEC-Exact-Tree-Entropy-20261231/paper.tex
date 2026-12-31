@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Exponential Markov equivalence classes in reversed affine preferential attachment}
+\author{Kelvin}
+\date{31 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Engel and Schmid ask in their study of affine preferential attachment whether reversing the orientation produces exponentially large Markov equivalence classes. We prove this for every admissible parameter and every fixed number \(m\ge1\) of distinct attachment targets, with exponentially small failure probability. Hence the logarithm of the equivalence-class size has linear order almost surely and the expected size has exponential order. The proof constructs linearly many vertex-disjoint reversibly oriented edges using two late blocks of births, uniform conditional selection estimates, and a bounded-increment martingale. It does not require independence of local configurations or a local weak limit. For attachment trees, \(m=1\), we additionally determine the exact logarithmic growth rate, as an explicit series in the affine parameter, and prove exponential concentration around it at every fixed positive tolerance. This sharper conclusion follows from the terminal-path structure of the essential graph and an exact finite fringe-count recursion.
+\end{abstract}
+\section{Model and results}
+A directed acyclic graph (DAG) has a Markov equivalence class consisting of all DAGs on the same labeled vertices with the same undirected skeleton and the same unshielded colliders (the induced pattern \(x\to y\leftarrow z\) with \(x,z\) nonadjacent). This is the Verma--Pearl characterization \cite{vp}, also quoted in Chickering \cite[Theorem 1]{chick} and Engel--Schmid \cite{es}. Write \(M(D)\) for the class cardinality.
+
+We use exactly the simple affine attachment model of Engel and Schmid \cite[Definition 2.1 and Eqs.\ (2.2)--(2.3)]{es}. Fix \(m\ge1\), \(b\ge0\), \(a\in\mathbb R\), with \((a,b)\ne(0,0)\), and \(a/b>-m\) when \(b>0\). Start with the complete graph on labels \(1,\ldots,m+1\), directed from smaller to larger labels. At time \(t+1\), choose an unordered subset \(P_{t+1}\) of \(m\) \emph{distinct} older vertices with conditional probability
+\begin{equation}\label{law}
+ \Pp(P_{t+1}=P\mid\mathcal F_t)=
+ \frac{\prod_{v\in P}w_v(t)}{e_m(w(t))},\qquad
+ w_v(t)=a+b\deg_t(v),
+\end{equation}
+where \(\mathcal F_t\) is the history through time \(t\), \(\deg_t(v)\) is total undirected degree, and \(e_m\) is the elementary symmetric sum over \(m\)-subsets. Add the arrows \(v\to t+1\) for \(v\in P_{t+1}\). Call this DAG \(D_t\). Reverse every arrow of \(D_t\), including the arrows of the initial clique, to obtain \(D_t^\leftarrow\). The skeleton has exactly \(mt-m(m+1)/2\) edges. In the uniform case \(b=0\), every subset in \eqref{law} has the same weight, so \(a<0\) yields the same uniform law as \(|a|>0\). We normalize \(a\) positive in this case in the proof.
+
+Engel--Schmid's main results concern the forward orientation, ordinarily with \(m\ge2\). They explicitly leave exponential growth for the reversed orientation open in Section 2.3 of \cite{es}, suggesting an approach via a linear number of locally independently reversible configurations. The relevant local degree condition for general \(m\) is zero and one \emph{reverse indegree} (equivalently forward outdegree), rather than total degree. We implement this approach directly in the exact sampling law.
+\begin{theorem}\label{core}
+For every admissible \(m,a,b\), there exist constants \(c,c'>0\) such that for all sufficiently large \(n\),
+\[
+ \Pp\bigl(M(D_n^\leftarrow)\ge2^{cn}\bigr)\ge1-2e^{-c'n}.
+\]
+The deterministic bound is \(M(D_n^\leftarrow)\le2^{mn-m(m+1)/2}\). In particular along the coupled infinite attachment process \(\log M(D_n^\leftarrow)=\Theta(n)\) almost surely eventually, and \(\E M(D_n^\leftarrow)=\exp(\Theta(n))\).
+\end{theorem}
+\begin{theorem}\label{tree}
+For \(m=1\), after normalizing a uniform law as above, put
+\[
+ \theta=\frac{a+b}{a+2b}\in(0,1],\qquad
+ h(\theta)=\sum_{k=2}^\infty
+ \frac{\theta^{k-1}\Gamma(1+\theta)}{\Gamma(k+1+\theta)}
+ \log\frac{k}{k-1}.
+\]
+Then
+\[
+ \frac{\log M(D_n^\leftarrow)}{n}\longrightarrow h(\theta)
+\]
+almost surely and in every finite \(L^p\), \(p\ge1\), with the logarithm natural. For each \(\epsilon>0\), there exist \(C_\epsilon,c_\epsilon>0\) such that
+\[
+ \Pp\left(\left|\frac{\log M(D_n^\leftarrow)}n-h(\theta)\right|>\epsilon\right)
+ \le C_\epsilon e^{-c_\epsilon n}
+\]
+for all sufficiently large \(n\). The rate \(h\) is strictly positive and strictly increasing on \((0,1]\), and \(h(\theta)\sim(\log2)\theta/2\) as \(\theta\downarrow0\). In particular the uniform tree has rate
+\(\sum_{k\ge2}\log(k/(k-1))/(k+1)!\).
+\end{theorem}
+We do not claim the exact limit of \(n^{-1}\log M(D_n^\leftarrow)\) for \(m\ge2\), or an exact expected-size exponent even for trees. Theorems~\ref{core} and \ref{tree} concern all arrows reversed, not independent random edge orientations.
+
+\section{Conditional selection estimates}
+Normalize \(a\) in the uniform case as above. Every vertex has total degree at least \(m\). Define
+\[
+ w_0=a+bm>0,\quad w_1=a+b(m+1),\quad L=a+2bm>0,\quad
+ W_t=\sum_{v=1}^t w_v(t)=Lt-bm(m+1)\le Lt.
+\]
+If a vertex \(v\) born after the initial clique has current forward outdegree at most one, it has weight at most \(w_1\). For \(t\ge2m\), its conditional chance of being selected at the next arrival is
+\[
+ \frac{w_v(t)e_{m-1}(w_{-v}(t))}{e_m(w(t))}
+ \le\frac{w_1 (Lt)^{m-1}/(m-1)!}{\binom tm w_0^m}
+ \le \frac Ht,\qquad
+ H=\max\left\{1,\frac{m2^m w_1L^{m-1}}{w_0^m}\right\}.
+\]
+We used \(e_k(w)\le W_t^k/k!\) and \(\binom tm\ge(t/2)^m/m!\); all weights are positive.
+
+For any \(\mathcal F_t\)-measurable set \(S\) of \(s\le t/2\) designated vertices, the probability of choosing exactly one parent from \(S\) is at least, for \(t\ge4m\),
+\[
+ \frac{s\binom{t-s}{m-1}w_0^m}{(Lt)^m/m!}\ge \kappa\,\frac st,
+ \qquad
+ \kappa=\min\{1,m4^{1-m}(w_0/L)^m\}>0.
+\]
+Indeed each term in the denominator is bounded by the total-power inequality and each term in the chosen-event numerator is at least \(w_0^m\). The lower binomial bound follows from \(t-s-(m-2)\ge t/4\); for \(m=1\) the empty product is one. These estimates hold conditional on the entire evolving history. In particular designated vertices may be chosen dynamically.
+
+\section{Two late blocks: creating and protecting the pairs}
+Fix constants
+\[
+ 0<\varepsilon_1\le\min\{1/8,1/(8H)\},\qquad
+ 0<\varepsilon_2\le\min\{\varepsilon_1,\varepsilon_1/(12m),\kappa\varepsilon_1/(32H)\}.
+\]
+For final size \(n\), set \(\ell_i=\lfloor\varepsilon_i n\rfloor\) and \(t_0=n-\ell_1-\ell_2\ge n/2\). For large \(n\), all times considered exceed \(4m\) and the initial clique.
+
+\subsection{First block}
+During the \(\ell_1\) births immediately after \(t_0\), maintain the pool of vertices born in this block whose current forward outdegree is zero. Let \(L_t^{\rm pool}\) be its size. Initially it is zero. Each birth adds one vertex to the pool and removes precisely those selected parents that are currently in it. Thus, using the first selection estimate,
+\[
+ \E[\Delta L_t^{\rm pool}\mid\mathcal F_t]\ge
+ 1-H L_t^{\rm pool}/t\ge 1-2H\varepsilon_1\ge3/4.
+\]
+The increments lie in \([1-m,1]\); the centered martingale increments have absolute value at most \(m+1\). Azuma--Hoeffding gives
+\[
+ \Pp(L_{t_0+\ell_1}^{\rm pool}<\ell_1/2)
+ \le \exp\{-\ell_1/[32(m+1)^2]\}.
+\]
+In fact the cumulative conditional drift is at least \(3\ell_1/4\), so this event requires a downward martingale deviation of at least \(\ell_1/4\). For sufficiently large \(n\), \(\ell_1/2\ge \varepsilon_1n/3\). Let \(\mathcal G\) denote the successful first-block event.
+
+\subsection{Second block}
+At the beginning of the \(\ell_2\)-birth second block, take as the designated candidate set \(S\) the entire surviving pool. Permanently remove every candidate whenever it is selected as a parent, even if it does not become part of a pair. On \(\mathcal G\), at each second-block step,
+\[
+ |S|\ge\varepsilon_1 n/3-m\varepsilon_2 n\ge\varepsilon_1 n/4,
+ \qquad |S|\le\varepsilon_1 n\le t/2.
+\]
+All remaining candidates still have forward outdegree zero.
+
+Whenever exactly one selected parent \(v\) belongs to the current \(S\), mark a pair \((v,u)\) with \(u=t+1\) the newborn vertex. At that time, \(v\) has precisely one outgoing edge \(v\to u\), and \(u\) has forward outdegree zero. A marked pair is active until a later birth selects either endpoint as a parent; then destroy the pair permanently. All pairs have disjoint endpoints, because the older endpoint is a removed first-block candidate and the younger endpoint is the current second-block newborn. Neither is used as an endpoint by any other marked pair.
+
+Let \(P_t\) be the number of active pairs. It starts at zero. On \(\mathcal G\), the conditional formation probability is at least \(\kappa\varepsilon_1/4\). The conditional expected number of destroyed pairs is at most the sum of selection probabilities over all active endpoints. These endpoints have outdegree at most one, so this is bounded by
+\[
+ 2HP_t/t\le4H\varepsilon_2.
+\]
+Here \(P_t\le\ell_2\) deterministically. At most \(m\) pairs can be destroyed at one step since each such destruction uses at least one distinct selected endpoint; at most one new pair is formed. Consequently, for every trajectory starting from a successful first-block history, throughout the second block,
+\[
+ \E[\Delta P_t\mid\mathcal F_t]\ge
+ \kappa\varepsilon_1/4-4H\varepsilon_2\ge\kappa\varepsilon_1/8 .
+\]
+Increments are in \([-m,1]\), hence their centered differences are bounded by \(m+1\). Conditional on any successful first-block history, another one-sided Azuma--Hoeffding inequality yields
+\[
+ \Pp(P_n<\kappa\varepsilon_1\ell_2/16\mid\mathcal F_{t_0+\ell_1})
+ \le \exp\{-\kappa^2\varepsilon_1^2\ell_2/[512(m+1)^2]\}
+\]
+on \(\mathcal G\). These conditional estimates use deterministic bounds on pool depletion and on the potential number of pairs: no independence among pair creation or survival events is assumed. For sufficiently large \(n\), \(\ell_2\ge\varepsilon_2n/2\). Combining the two block failure probabilities shows that \(P_n\ge cn\) with probability at least \(1-2e^{-c'n}\), for \(c=\kappa\varepsilon_1\varepsilon_2/32>0\) and some \(c'>0\).
+
+\section{Independent flips in the reversed graph}
+At time \(n\) each surviving pair \((v,u)\) has \(v\to u\) as the sole forward outgoing edge of \(v\), and no outgoing edge of \(u\). After reversing the graph, the pair edge \(u\to v\) has parent sets
+\[
+ \operatorname{Pa}(u)=\varnothing,\qquad
+ \operatorname{Pa}(v)=\{u\}.
+\]
+It is a covered edge in the sense of Chickering \cite[Lemma 1]{chick}. For completeness the present special case is immediate: after deleting \(u\to v\), no directed path from \(u\) to \(v\) can remain since \(v\) has no incoming edges. Adding \(v\to u\) therefore cannot create a directed cycle. Before and after the flip both endpoints have indegree at most one, so neither can be the center of an unshielded collider. All other parent sets remain unchanged and hence the entire skeleton and collider set are preserved.
+
+Distinct surviving pairs are vertex-disjoint. Reversing an edge of one pair does not modify either parent set of another pair. We may therefore reverse any subset of the \(P_n\) pair edges, sequentially, with every intermediate DAG Markov equivalent to \(D_n^\leftarrow\). Different subsets give distinct orientations, so
+\[
+ M(D_n^\leftarrow)\ge 2^{P_n}.
+\]
+The deterministic upper bound follows from the number of skeleton edges. The exponentially small failure probability is summable over \(n\), proving the almost-sure eventual logarithmic order by Borel--Cantelli, including when the selected two blocks depend on the final \(n\). The same lower event yields
+\(\E M(D_n^\leftarrow)\ge2^{cn}(1-2e^{-c'n})\), proving Theorem~\ref{core}.
+
+\begin{corollary}
+The conclusion of Theorem~\ref{core} holds for any recursive product-weight \(m\)-distinct-parent model having all weights bounded below by a positive constant, total weight at most a constant times the current number of vertices, and uniformly bounded weights on vertices born after the initial clique whose forward outdegree is at most one.
+\end{corollary}
+\begin{proof}
+The proof used the affine formula solely to establish exactly these three inequalities; all drift, concentration and orientation arguments are unchanged.
+\end{proof}
+
+\section{The exact tree entropy rate}
+\subsection{Terminal-path chain components}
+In a finite tree rooted at \(r\), orient each edge from the child towards its parent. Let \(F\) be the vertices with at least two children together with all their ancestors, and let \(P_1,\ldots,P_j\) be the induced connected components of the complement, which are maximal rooted fringe subtrees that are paths. If \(F\) is empty, the entire tree is one path. Singleton paths are allowed. Then
+\begin{equation}\label{treeprod}
+ M(T^\leftarrow)=\prod_{i=1}^j |P_i|.
+\end{equation}
+The general directed-tree formula as a product of essential-graph chain-component sizes is established by Radhakrishnan, Solus and Uhler \cite[Lemma 3.2]{rsu}; our specialization identifies precisely those components in this inward orientation. Here is a direct proof.
+
+Every incoming child edge at a branching vertex is compelled by an unshielded collider, because there are at least two children and any distinct neighbors in a tree are nonadjacent. If an edge into \(v\) is compelled, the original outgoing edge \(v\to\operatorname{parent}(v)\), when present, is compelled as well: reversing it while retaining the compelled incoming edge creates a new unshielded collider at \(v\). Propagate from every branching vertex up to the root. All edges inside \(F\) are thereby compelled. Every edge joining a component path to its parent in \(F\) is also compelled: that parent is branching, since otherwise the unique child of a nonbranching ancestor of a branch lies in \(F\) too. The boundary arrow points outward from the path into \(F\).
+
+Any admissible orientation of the edges of a path \(P_i\) must have indegree at most one at each vertex within the path. Since the path has \(|P_i|-1\) edges, there is precisely one vertex with indegree zero. All edges point away from this vertex, and any choice of such vertex is allowed. All boundary arrows remain outgoing from the path, so no new collider can be created at a path vertex, and all colliders in \(F\) remain unchanged. Any orientation of a tree is acyclic. Thus the choices on different paths are independent, giving \eqref{treeprod}; these paths are the nontrivial chain components when \(|P_i|\ge2\).
+
+Let \(N_k(T)\) count vertices other than \(r\) whose whole rooted fringe subtree (the vertex and all its descendants) is a path of \(k\) vertices. Each maximal terminal path with \(\ell\) vertices has one fringe path of each size \(1,\ldots,\ell\), except for the omitted root when the entire \(T\) is a path. For \(n\ge2\), taking logarithms in \eqref{treeprod} therefore gives
+\begin{equation}\label{pathcount}
+ \log M(T^\leftarrow)=\sum_{k=2}^n N_k(T)\log\frac{k}{k-1}
+ +\boldsymbol1_{\{F=\varnothing\}}\log\frac n{n-1}.
+\end{equation}
+For a truncation at \(k=K\ge2\), the omitted contribution from a maximal path of size \(\ell>K\) is at most \(\log(\ell/K)\), and these maximal paths are disjoint. Since \(\log(x)/x\le1/e\) for \(x\ge1\), we obtain the deterministic uniform truncation estimate
+\begin{equation}\label{truncate}
+ 0\le \log M(T^\leftarrow)-\sum_{k=2}^{\min(K,n)}N_k(T)\log\frac{k}{k-1}
+ \le n/(eK)+\log2.
+\end{equation}
+
+\subsection{Exact fringe-count drifts}
+Consider the attachment model with \(m=1\), root label 1 and initial edge \(1\to2\) in the forward orientation. Write
+\[
+ w=a+b>0,\qquad L=a+2b=w+b>0,\qquad W_n=Ln-2b.
+\]
+Every nonroot vertex with \(j\) children has weight \(w+bj\); a nonroot fringe path of \(k\) vertices has weight sum \(A_k=kw+(k-1)b=kL-b\). We count only nonroot fringe paths to avoid the exceptional root weight. Write \(N_k(n)=N_k(D_n)\) for these counts in the usual rooted skeleton. Their exact conditional drifts are
+\begin{align}
+ \E[\Delta N_1(n)\mid\mathcal F_n]&=1-w N_1(n)/W_n,\\
+ \E[\Delta N_k(n)\mid\mathcal F_n]&=(w N_{k-1}(n)-A_k N_k(n))/W_n,\qquad k\ge2.\label{drift}
+\end{align}
+For the leaf count, a birth adds one leaf and removes a nonroot leaf exactly when a selected parent is such a leaf. For \(k\ge2\), a path fringe of size \(k\) ceases to be such a fringe whenever the new vertex attaches to any vertex of the path. It is newly created exactly when extending the terminal leaf of a path fringe of size \(k-1\); this leaf has weight \(w\). Distinct rooted fringes of equal cardinality are disjoint, since any two rooted fringes that intersect are nested. Therefore for each fixed \(k\), at most one such old fringe is destroyed and at most one created at each step. This proves \eqref{drift} and the bound \(|\Delta N_k(n)|\le1\). The root exclusion ensures the recursions are exact even if the entire tree is a path.
+
+Put \(\theta=w/L\). The equilibrium frequency equations are
+\[
+ p_1=\frac L{L+w}=\frac1{1+\theta},\qquad
+ p_k=\frac{w p_{k-1}}{L+A_k}=\frac{\theta p_{k-1}}{k+\theta},\quad k\ge2.
+\]
+Solving them gives \(p_k=\theta^{k-1}\Gamma(1+\theta)/\Gamma(k+1+\theta)\).
+
+\subsection{Concentration for finite fringe vectors}
+For completeness we show the exponential concentration required to pass to the logarithmic statistic. General multivariate fringe-count limit theory for linear preferential attachment trees is established by Holmgren, Janson and \v{S}ileikis \cite[Theorem 3.9]{hjs}. Our direct finite recursion supplies the following stronger tail estimate for this particular path count statistic and handles the precise root convention.
+
+Fix \(K\ge2\) and write \(e(n)=(N_k(n)-np_k)_{1\le k\le K}\). By \eqref{drift} and the equilibrium equations,
+\[
+ e(n+1)=B_n e(n)+r_n+\eta(n+1),
+\]
+where \(B_n\) is deterministic lower bidiagonal with diagonal entries \(1-A_k/W_n\) (here \(A_1=w\)) and subdiagonal entries \(w/W_n\) for rows \(k\ge2\). The vector \(r_n\) is deterministic \(O_K(1/n)\), since \(Ln/W_n=1+O(1/n)\); the vector \(\eta(n+1)\) is the centered increment of the fringe-count vector with conditional mean zero and componentwise absolute bound two.
+
+Choose a deterministic \(n_0\) large enough for all entries of \(B_n\) to be nonnegative when \(n\ge n_0\). Every row sum is at most one, as \(A_k\ge w\) and the first row has no subdiagonal. Products of such matrices remain row-substochastic. Expand the recursion from \(n_0\) to \(n\). Each coordinate of the initial contribution is uniformly bounded because \(n_0\) is fixed. The accumulated deterministic errors have size \(O_K(\log n)\). For each fixed terminal \(n\), the stochastic contribution to any coordinate is a scalar martingale sum: each increment is a deterministic weighted combination of the entries of \(\eta\) with nonnegative weights summing to at most one. Thus each increment is bounded by two, independent of \(n\). Azuma--Hoeffding and a union bound imply, for every \(\delta>0\),
+\[
+ \Pp\left(\max_{k\le K}|N_k(n)-np_k|>\delta n\right)
+ \le 2K\exp(-c\delta^2 n)
+\]
+for sufficiently large \(n\) (depending on \(K,\delta,a,b\)); some absolute \(c>0\) suffices. Borel--Cantelli gives \(N_k(n)/n\to p_k\) almost surely for each \(k\), simultaneously over the countable set of sizes.
+
+\subsection{Passing to the full logarithmic rate}
+By \eqref{truncate}, every fixed truncation of the logarithmic statistic is within \(1/(eK)+\log2/n\) after normalization by \(n\). The finite fringe-vector convergence therefore gives
+\[
+ \lim_{n\to\infty}\frac{\log M(D_n^\leftarrow)}n
+ =\sum_{k\ge2}p_k\log\frac{k}{k-1}=h(\theta)
+\]
+almost surely; the series converges, for instance \(p_k\le\theta^{k-1}/k!\). Its truncation error inherits the bound \(1/(eK)\) by finite convergence and the deterministic truncated-tail bound. Also \(0\le\log M(D_n^\leftarrow)/n\le\log2\), giving convergence in every finite \(L^p\). For any fixed tolerance \(\epsilon>0\), choose \(K\) large so that both deterministic tail bounds sum to less than \(\epsilon/2\) for large \(n\); the finite-vector concentration for sufficiently small \(\delta>0\) gives the exponential probability bound in Theorem~\ref{tree}.
+
+For \(k\ge2\), \(p_k>0\) and
+\[
+ \frac{d}{d\theta}\log p_k
+ =\frac{k-1}{\theta}-\sum_{j=1}^k\frac1{j+\theta}
+ >\frac{k-1}{\theta}-\frac{k}{1+\theta}\ge0
+ \qquad(0<\theta\le1).
+\]
+Every summand of the rate is strictly increasing, hence so is the rate. Finally \(p_2\sim\theta/2\) as \(\theta\downarrow0\), while \(\sum_{k\ge3}p_k\log(k/(k-1))=O(\theta^2)\) from the factorial upper bound. Thus \(h(\theta)\sim(\log2)\theta/2\), and \(\theta=1\) gives the stated uniform series. This completes the proof of Theorem~\ref{tree}.
+
+\section{Prior work and scope}
+The exact initial model, its forward-direction results, and the reversed-direction question and suggested local reversible configurations are due to Engel--Schmid \cite{es}. The covered-edge reversal criterion is classical Chickering \cite{chick}, and the arbitrary directed-tree product formula is classical Radhakrishnan--Solus--Uhler \cite{rsu}. Fringe shape counts in linear preferential attachment and additive functionals in random recursive trees have a substantial older literature, including \cite{hjs,hj}. We use only elementary bounded-increment concentration and our finite path recursion; there is no novelty claim for those general fringe methods. The substantive results here are the exponentially reliable linear abundance of disjoint covered pairs in the exact product-weight attachment model, and the explicit asymptotic logarithmic rate for the reversed-tree subfamily. We do not modify the source's forward results or resolve its other open problems concerning stronger forward concentration or superlinear attachment. All assertions are internally audited mathematical results, without external referee acceptance or a guarantee of priority.
+
+\begin{thebibliography}{9}
+\bibitem{es} R. Engel and D. Schmid, \emph{Markov equivalence class sizes of affine preferential attachment graphs}, arXiv:2612.04250v1, 2 December 2026, Definition 2.1 and Section 2.3. \url{https://arxiv.org/abs/2612.04250v1}.
+\bibitem{vp} T. Verma and J. Pearl, \emph{Equivalence and synthesis of causal models}, Proceedings of the Sixth Conference on Uncertainty in Artificial Intelligence (1990), 255--270.
+\bibitem{chick} D. M. Chickering, \emph{A transformational characterization of equivalent Bayesian network structures}, Proceedings of the Eleventh Conference on Uncertainty in Artificial Intelligence (1995), 87--98, Lemma 1 and Theorem 2. \url{https://arxiv.org/abs/1302.4938}.
+\bibitem{rsu} A. Radhakrishnan, L. Solus and C. Uhler, \emph{Counting Markov equivalence classes for DAG models on trees}, Discrete Applied Mathematics 244 (2018), 170--185, Lemma 3.2. \url{https://doi.org/10.1016/j.dam.2018.03.015}; \url{https://arxiv.org/abs/1706.06091}.
+\bibitem{hjs} C. Holmgren, S. Janson and M. \v{S}ileikis, \emph{Multivariate normal limit laws for the numbers of fringe subtrees in m-ary search trees and preferential attachment trees}, Electronic Journal of Combinatorics 24(2) (2017), P2.51, Theorem 3.9. \url{https://arxiv.org/abs/1603.08125}.
+\bibitem{hj} C. Holmgren and S. Janson, \emph{Limit laws for functions of fringe trees for binary search trees and recursive trees}, Electronic Journal of Probability 20 (2015), Theorem 1.20. \url{https://arxiv.org/abs/1406.6883}.
+\end{thebibliography}
+\end{document}
+

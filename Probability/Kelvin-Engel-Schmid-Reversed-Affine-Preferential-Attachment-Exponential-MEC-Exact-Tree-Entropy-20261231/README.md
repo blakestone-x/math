@@ -1,0 +1,7 @@
+# Exponential Markov equivalence classes in reversed affine preferential attachment
+
+Engel and Schmid leave exponential MEC growth after reversing all attachment arrows open in Section 2.3 of [arXiv:2612.04250v1](https://arxiv.org/abs/2612.04250v1). We prove exponential growth for the exact simple product-weight model with every admissible affine parameter and every fixed number m of distinct targets, with exponentially small failure probability. The construction makes and protects linearly many vertex-disjoint covered edges in two late blocks; these edges can be flipped independently. For m=1, we determine the exact limit of log(MEC size)/n as an explicit series, with almost-sure convergence and exponential concentration at fixed tolerances. We credit the source's model/question/mechanism, Chickering's covered reversals, Radhakrishnan–Solus–Uhler's general directed-tree chain-component formula, and earlier fringe-subtree theory.
+
+No exact rate for m≥2, no precise expected-size exponent, and no superlinear attachment or forward-orientation claim. These are mathematical proofs, internally reviewed rather than externally refereed. Build paper.tex with pdflatex twice. The supplementary Python checker independently enumerates small recursive trees and compares exact class cardinalities by skeleton/collider equivalence; it is a diagnostic, not needed for the theorem.
+
+[Read manuscript (PDF)](paper.pdf).
