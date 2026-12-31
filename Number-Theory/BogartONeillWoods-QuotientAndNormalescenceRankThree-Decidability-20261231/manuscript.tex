@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\title{Decidability of quotient rank and normalescence rank\\through dimension three}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give terminating algorithms recognizing all numerical semigroups of quotient rank at most three and of normalescence rank at most three. The proof uses the correspondence between quotients and cone projections, planar flatness, and exact mixed linear feasibility on finitely many rational vertical slices. More generally, for a given numerical semigroup and a prescribed finite bound on vertices, one can decide if the semigroup is realized by the integer points of the successive dilates of a rational polygon obeying that bound. We also obtain effective smallest intersection envelopes for both rank-three classes.
+\end{abstract}
+
+\section{Statement and context}
+A numerical semigroup here is a cofinite additive submonoid of the nonnegative integers. A $k$-quotient is a semigroup of the form $\langle a_1,\ldots,a_k\rangle/d$, where the positive integer $d$ denotes the operation $S/d=\{n\in\N:dn\in S\}$. Its quotient rank is the least such $k$. The normalescence rank is the least dimension of a rational polyhedral cone whose lattice points project under an integer linear functional to the semigroup. Bogart, O'Neill and Woods \cite[Problem 1.2, p.~3]{quotient} ask whether quotientability is decidable. Their subsequent paper \cite[Question 1.9, p.~5]{projection} asks for algorithms computing either rank, noting that decidability at $k\ge3$ was unknown. Ojeda and Rosales \cite[Remark following Corollary 3.3]{fixed} reiterate the open general rank-computation problem. We resolve both decision problems at rank three.
+
+\begin{theorem}\label{thm:main}
+There are terminating algorithms deciding whether a numerical semigroup given by positive integer generators has quotient rank at most three, or normalescence rank at most three.
+
+More generally, given such a semigroup $S$ and a positive integer $b$, one can decide whether a compact rational polygon $P\subset\R^2$ with at most $b$ vertices exists such that
+\begin{equation}
+ S=\{n\in\N:nP\cap\Z^2\ne\varnothing\}.\label{eq:polygon}
+\end{equation}
+A singleton or segment counts as having one or two vertices. An affirmative decision yields an exact rational polygon.
+\end{theorem}
+
+No running time polynomial in the input length, or algorithm for higher ranks, is asserted.
+
+\section{The polygon representation}
+It suffices to consider cofinite semigroups. The gcd of a nonzero finitely generated submonoid can be divided out without changing the ranks, as in \cite[Remark 1.3]{quotient} and \cite[Remark 2.2]{projection}. Let $G$ be the finite positive generating set and $E$ the full finite positive gap set. The latter can be found by scanning Boolean membership until $m=\min G$ consecutive members appear, after which adding $m$ shows all subsequent integers are members. When $S=\N$, both ranks are one and $P=\{(0,0)\}$ works. Otherwise $F=\max E\ge1$.
+
+For convex nonempty $P$, the right side of \eqref{eq:polygon} is a monoid: if $u\in nP\cap\Z^2$ and $v\in mP\cap\Z^2$ with $n,m>0$, convexity gives $u+v\in(n+m)P\cap\Z^2$. Thus the equality is equivalent to inclusion of each $n\in G$ and exclusion of every $n\in E$.
+
+Suppose $S=\langle a_1,a_2,a_3\rangle/d$, with generators repeated if needed. The finite-index lattice
+\[
+ L=\{z\in\Z^3:a\cdot z\equiv0\pmod d\}
+\]
+has integral primitive height $h(z)=a\cdot z/d$, because $h(L)$ contains $S$ of gcd one. A height-one vector and a lattice basis of the kernel of $h$ give a basis of $L$. In these coordinates the nonnegative orthant becomes a full-dimensional rational simplicial cone whose three rays have positive first coordinate. Its height-one section is a compact rational triangle $P$, and $h(L\cap\R^3_{\ge0})=S$ is exactly \eqref{eq:polygon}. Conversely, if $P$ has at most three vertices and satisfies \eqref{eq:polygon}, the rational cone
+\[
+ C=\operatorname{cone}\{(1,v):v\in P\}
+\]
+has at most three extreme rays and projects in its first coordinate to $S$. Theorem 1.5 of \cite{projection} identifies $k$-ray-normalescent semigroups with $k$-quotients, giving quotient rank at most three.
+
+For normalescence rank at most three, Proposition 2.1 of \cite{projection} permits first-coordinate projection of lattice points in a rational cone in $\R^r$ with $r\le3$. Append zero coordinates if needed. Its height-one section might not be bounded. For each $g\in G$ choose an integer point $(g,v_g)$ of that cone. Then
+\[
+ P_0=\operatorname{conv}\{v_g/g:g\in G\}
+\]
+is compact rational, gives every generator, and excludes every gap since it is contained in the height-one section. Its dimension might be smaller than two. Choose a rational triangle $T_0$ containing $0$ in its interior. Each gap dilate $nP_0$ has positive distance to $\Z^2$, by compactness and disjointness. For sufficiently small rational $\epsilon>0$, the full-dimensional Minkowski sum $P=P_0+\epsilon T_0$ remains gap-free: choose $n\epsilon\max_{t\in T_0}\|t\|<\operatorname{dist}(nP_0,\Z^2)$ for all $n\in E$. It contains $P_0$ and hence all required generators. As the convex hull of at most $3|G|$ sums of the listed points with triangle vertices, it has at most $3|G|$ vertices. Conversely any rational polygon satisfying \eqref{eq:polygon} gives a rational cone of dimension at most three with integer projection, so normalescence rank at most three. Thus the respective rank questions reduce to polygon recognition with bounds $3$ and $3|G|$.
+
+\section{A flat direction and a finite collection of slices}
+Suppose $P$ is a full-dimensional compact convex polygon realizing $S\ne\N$. Then $FP$ is disjoint from $\Z^2$. Hurkens's planar flatness theorem \cite{hurkens}, as stated explicitly in \cite[Theorem 4.3]{flatness}, supplies a nonzero primitive integer linear functional with width on $FP$ at most $1+2/\sqrt3<3$. Extend that row to a unimodular integer matrix, making the functional the first coordinate. This preserves all dilate tests. Translate by an integer vector, also preserving them. In the new coordinates
+\begin{equation}
+ 0\le x_{\min}<1,\qquad x_{\max}\le x_{\min}+3/F<4.\label{eq:strip}
+\end{equation}
+The translation uses minus the floor of the minimum in the first coordinate.
+
+It suffices in the reverse construction to impose a slightly weaker strip condition: require empty \emph{real} slices at $x=-1$ and $x=5$, and at least one point with first coordinate between them. Convexity then forces the full projection into $(-1,5)$: any point outside this open interval would join the central point by a segment meeting one of the empty slices. An included generator supplies the central point. We will impose vertical boundedness separately. Every normalized solution in \eqref{eq:strip} qualifies.
+
+For a candidate in this strip, lattice points of $nP$ can only have integral first coordinate $p$ with $-n<p<5n$. Thus, for the finitely many tested values $n\in G\cup E$, it suffices to inspect the finitely many rational vertical slices of $P$ at $q=p/n$. All these abscissae are fixed, rather than variables to be determined.
+
+\section{Finite exact mixed linear construction}
+For $b\ge3$, enumerate every number $j$ with $3\le j\le b$ and every choice of $j$ halfplane types among
+\begin{equation}
+ x\ge c,\qquad x\le c,\qquad y\ge ax+c,\qquad y\le ax+c.\label{eq:types}
+\end{equation}
+The rational parameters $a,c$ are initially unknown real numbers and independent across inequalities. At least one of each nonvertical upper and lower type is required. Every compact full-dimensional polygon has a representation of this form with the number of halfplanes equal to its number of edges. The upper and lower types are necessary for boundedness.
+
+For a fixed rational $q$, let $L_i(q)=a_iq+c_i$ and $U_j(q)=a_jq+c_j$ be the lower and upper expressions, respectively. The vertical halfplanes test linear inequalities at $q$. If those tests pass, the section is the interval $[\max_i L_i(q),\min_j U_j(q)]$ if nonempty. Its real emptiness is therefore equivalent to one of the following: a vertical inequality fails strictly; some $L_i(q)>U_j(q)$. Require this disjunction at both $q=-1,5$.
+
+For each generator $g\in G$ impose a disjunction over integers $p$ with $-g<p<5g$: there exists an integer $y_g$ such that at $q=p/g$ every vertical inequality holds and
+\begin{equation}
+ L_i(q)\le y_g/g\le U_j(q)\qquad\text{for every lower $i$ and upper $j$}.\label{eq:include}
+\end{equation}
+This is exactly the presence of an integer point in $gP$ in the chosen slice.
+
+For each gap $n\in E$ and each integer $p$ with $-n<p<5n$, set $q=p/n$. Require either the real section to be empty as above, or
+\begin{equation}
+ \exists t\in\Z,\ i,j:\qquad L_i(q)>t/n,\qquad U_j(q)<(t+1)/n.\label{eq:exclude}
+\end{equation}
+A nonempty closed interval disjoint from $\Z$ lies strictly between consecutive integers; apply this to the section scaled by $n$ and choose the maximizing lower and minimizing upper expressions. Conversely \eqref{eq:exclude} confines any points in that section to the open interval. The inequalities are deliberately strict: boundary lattice points count as membership.
+
+All the conditions are finite disjunctions of conjunctions of rational linear conditions on the halfplane parameters and finitely many integer variables. There are no products of unknowns because the abscissae were explicitly enumerated. For each disjunct choice, Fourier--Motzkin elimination eliminates the real variables, carrying strictness when either summed inequality is strict. The resulting rational linear conditions on integer variables are decidable: clear denominators and replace strict integer inequalities by nonstrict ones with the bound shifted by one. Integer linear feasibility is decidable, for example by Presburger arithmetic. For an affirmative choice, find the integer witness by enumeration if necessary. Fourier--Motzkin back substitution gives a rational witness to the original real variables, choosing a rational point in every nonempty rational interval (including singleton endpoints). This argument is valid with both strict and nonstrict conditions and does not assume bounded parameter magnitudes.
+
+The resulting rational intersection $P$ is nonempty by \eqref{eq:include}, has empty real slices at the two endpoints of the strip, and lies in the strip by convexity. It is bounded in the vertical direction by the required upper and lower line, whose values are bounded on the strip. It is therefore a compact rational polyhedron with at most $j$ vertices if two-dimensional (since it has at most $j$ edges), or at most two vertices if degenerate. The inclusion and exclusion constraints exhaust all possible lattice first coordinates at every tested dilation. Hence \eqref{eq:polygon} holds. Conversely every normalized full-dimensional solution of the desired vertex bound has one of the enumerated type choices and satisfies the appropriate disjunct of each condition. Thus the feasibility decision detects all full-dimensional solutions and introduces no spurious polygon.
+
+For completeness, a rational point $v$ gives only multiples of its least common denominator, so with cofinite $S$ a point can realize only $\N$. A rational segment can be placed on a vertical line by a unimodular integer change of coordinates, choosing a primitive normal to its rational affine span. Its first coordinate $c$ is rational and must satisfy $gc\in\Z$ for every $g\in G$; since $\gcd G=1$, $c\in\Z$. Translate to zero. The segment is $\{(0,y):a\le y\le b_0\}$ for unknown rational $a\le b_0$. At each generator $g$ require integer $y_g$ with $ga\le y_g\le gb_0$ and at each gap $n$ require integer $t_n$ with $t_n<na\le nb_0<t_n+1$. This too is an exact mixed linear system. It handles all lower-dimensional possibilities, including $b=2$; the point case handles $b=1$. Combining these tests proves Theorem \ref{thm:main}.
+
+An explicit quotient representation can also be recovered after a positive quotientability decision: enumerate positive integer $a_1,a_2,a_3,d$, testing the finitely many generator inclusions and gap exclusions by bounded nonnegative Diophantine search for each integer $nd$. The established equivalence guarantees termination for affirmative instances. The main decision procedure works also for negative instances.
+
+\section{Intersection envelopes}
+\begin{corollary}
+For either class $\mathcal C$ of numerical semigroups of quotient rank at most three or normalescence rank at most three, one can compute
+\[
+ E_{\mathcal C}(S)=\bigcap\{T\in\mathcal C:S\subseteq T\},
+\]
+decide whether $S$ is a finite intersection of members of $\mathcal C$, and construct a finite family realizing the envelope.
+\end{corollary}
+For each gap $h\in E$, retain all generator-inclusion tests of the preceding algorithm but only the one exclusion $h$. The proof works unchanged with $hP$ in place of $FP$ in the flatness theorem. In the normalescence case the finite witness hull and thickening need only respect the one exclusion, so the same $3|G|$ vertex bound works. Any additive monoid obtained contains the cofinite semigroup $S$, hence is itself cofinite and gcd-one. Thus we decide whether any $T\in\mathcal C$ contains $S$ and omits $h$, obtaining a witness when yes. Intersect one chosen witness per separable gap. Exactly the inseparable gaps remain, yielding the stated smallest envelope and the decision whether it equals $S$. If none is separable, use $\N$ as the single witness. This complements the nonintersection examples in \cite[Theorem 3.2]{quotient}.
+
+The method uses the planar flatness theorem and the geometric correspondence from \cite{projection}; it does not resolve the general rank problem for $k\ge4$.
+
+\begin{thebibliography}{9}
+\bibitem{quotient} T. Bogart, C. O'Neill and K. Woods, When is a numerical semigroup a quotient?, \emph{Bull. Aust. Math. Soc.} (2023), \href{https://arxiv.org/abs/2212.08285}{arXiv:2212.08285}.
+\bibitem{projection} T. Bogart, C. O'Neill and K. Woods, Numerical semigroups via projections and via quotients, \emph{Discrete Comput. Geom.} (2025), \href{https://doi.org/10.1007/s00454-024-00643-z}{doi:10.1007/s00454-024-00643-z}, \href{https://arxiv.org/abs/2306.11564}{arXiv:2306.11564}.
+\bibitem{fixed} I. Ojeda and J. C. Rosales, On numerical semigroups with fixed quotient, \href{https://arxiv.org/abs/2605.14775}{arXiv:2605.14775} (2026).
+\bibitem{hurkens} C. A. J. Hurkens, Blowing up convex sets in the plane, \emph{Linear Algebra Appl.} 134 (1990), 121--128, \href{https://doi.org/10.1016/0024-3795(90)90010-A}{doi:10.1016/0024-3795(90)90010-A}.
+\bibitem{flatness} G. Averkov and B. Langfeld, Homometry and direct-sum decompositions of lattice-convex sets, \href{https://arxiv.org/abs/1412.7676}{arXiv:1412.7676v2}, Theorem 4.3.
+\end{thebibliography}
+\end{document}
