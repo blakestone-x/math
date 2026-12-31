@@ -1,0 +1,7 @@
+# Verification
+
+Two independent mathematical reviewers passed the full planar signed-shift argument. The proof is analytic; no numerical eigenvalue approximations are used.
+
+Check the exact diagonal length-three walk count: each new neighbor adds exactly two edges inside the fixed hub's neighbor-induced graph, so the diagonal is $4D_v+O(1)$. For two fixed distinct vertices, central ordered edges contribute $D_u+D_v$ when adjacent, up to overlap one. Remaining later edges arise through common neighbors of the fixed vertices, $O(j)$ choices at birth stage $j$ times a bounded active pair-incidence count, hence $O(m^2)$ residual. This yields the normalized star compression on each sign and the additive shift $2I+K/2$. The direct [signed-star projection theorem](https://github.com/blakestone-x/math/tree/df3f131cd4388f3be6ed305bbfaac747f3f01750/Graph-Theory/Kelvin-Anando-Apollonian-All-Dimensional-Uniform-Signed-Spectrum-20261231/Signed-Star-Projector-Localization) makes the compression error quadratic, $O(m2^{-m})$, smaller than $2^{-m/2}$. The [base uniform theory](https://github.com/blakestone-x/math/tree/c2347dad6f247e2c0e8b6fba50b9eed817ccff4f/Graph-Theory/Kelvin-Anando-Apollonian-All-Dimensional-Uniform-Signed-Spectrum-20261231) fixes the spectral cluster sizes and normalization.
+
+Original second normalized limit is prior. Independent internal reviews are not external peer review; no optimality of uniform rate or individual eigenvectors inside repeated clusters is claimed.
