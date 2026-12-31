@@ -1,0 +1,4 @@
+ # Sharp smooth cyclic trace compression and trace-ABP separation
+
+A direct application of existing zero-product rank-stratum geometry and all-characteristic smooth determinant/Pfaffian lower bounds. The full independent-variable cyclic trace, and general smooth restrictions to Θ(n²) variables, have exact and border ordinary determinant, Pfaffian and standard ABP vertex complexities Θ(kn²), versus cyclic trace ABP vertex complexity Θ(kn). The compressed degree-n forms therefore exhibit cubic border determinant size on Θ(n²) variables with quadratic trace ABP size. Explicit scalar-shift separation and polynomial-entry lower bounds are included. Classical full-trace Hessian lower and earlier method/geometry are credited. No general circuit, new permanent, matrix-multiplication exponent, or sharp edge-bound claim.
+

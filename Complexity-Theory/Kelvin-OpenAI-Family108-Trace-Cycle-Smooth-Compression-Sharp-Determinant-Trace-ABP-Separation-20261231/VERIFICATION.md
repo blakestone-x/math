@@ -1,0 +1,4 @@
+ # Verification
+
+Independent mathematical reviews passed the ordinary/Pfaffian/symmetric lower and upper transfers, exact rank-profile dimension argument, generic compression, cyclic-to-standard ABP comparison (including border and variable width patterns), constant shift, and polynomial-entry scope. Direct source Sheshadri arXiv:2610.40484v1 Theorem 3.1 provides the all-characteristic smooth bounds; smooth earlier complex version TR26-275, OpenAI family108 pinned actual Lean source, and existing Koncki–Rimányi zero-product codimension theorem are explicitly credited. Classical Hessian rank also suffices for the uncompressed full trace and is acknowledged. This is a mathematical proof, not a numerical experiment; no independent Lean compilation or external acceptance is asserted. Symmetric upper requires characteristic different from two; the doubled lower constant is asserted over C only. Polynomial-entry and edge statements are lower bounds only.
+
