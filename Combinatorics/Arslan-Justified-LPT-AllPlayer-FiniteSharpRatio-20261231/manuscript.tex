@@ -1,0 +1,64 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\emergencystretch=2em
+\title{A finite exact optimization for the sharp justified--LPT makespan ratio at every player count}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed $n\ge2$, the sharp makespan ratio between longest-processing-time-first and any justified allocation on nonincreasing real job sizes is rational and attained. We give an exact finite linear-programming characterization: it suffices to consider at most $9n$ jobs, with a slightly smaller explicit cutoff for small $n$. Thus Arslan's question on the improvement achievable by justified rules has an effective finite optimization answer for the makespan objective at every player count. A closed formula is not asserted.
+\end{abstract}
+
+\section{Statement}
+In Arslan's model \cite{A}, $n$ players start with zero loads and zero item counts; jobs have nonincreasing nonnegative real sizes. LPT assigns each item to a player of lowest current load. An allocation is justified if, whenever it chooses player $p$, its current load is at most that of every player whose current item count is no greater than that of $p$. For $n\ge2$, define $R_n$ as the supremum of the LPT makespan divided by the justified makespan over finite sequences of nonnegative jobs with positive total and over all runs. This is the makespan objective of Arslan's Question 2 \cite[Section 9]{A}. Put
+\[
+                   q_n=\left\lceil\frac{10(n-1)}n\right\rceil-1.
+\]
+Thus $4\le q_n\le9$.
+
+\begin{theorem}
+For every $n\ge2$, $R_n\ge11/10$ and $R_n$ is a rational maximum attained by some nonincreasing job sequence of length $nq_n$. More precisely, it is the maximum of the rational linear programs described in Section 3. The justified allocation in such a maximizing instance can be chosen to give exactly $q_n$ jobs to each player, allowing zero-size jobs.
+\end{theorem}
+
+\section{Finite cutoff}
+First, for two players the sequence $7,3,3,3,2,2$ gives LPT loads $(11,9)$ and permits a justified allocation ending at $(10,10)$: give the first and fourth jobs to one player and the remaining four to the other. The fourth choice is permitted because the richer player has one job while the poorer has two; the other choices are to poorest players. For any $n>2$, prepend $n-2$ jobs of size ten, one in each of $n-2$ bins in both runs. During the remaining six jobs, the other two bins can realize the same two-player runs. Each selected LPT bin has pre-assignment load at most nine, and each chosen justified bin has pre-assignment load below ten; therefore the high bins cannot invalidate any LPT or justification comparison. This embeds the ratio $11/10$ for every $n$.
+
+Now consider any two runs with final makespans $L,J$ for which $L/J>11/10$. Select a bin of final LPT load $L$ and truncate immediately after its last positive job $p$. Immediately before that job every LPT bin has load at least $L-p$, by the LPT rule. Let $W$ be the sum of job sizes in the prefix. Since every justified prefix load is at most $J$,
+\[
+ n(L-p)+p\le W\le nJ,
+ \qquad L\le J+\frac{n-1}{n}p.
+\]
+It follows that $p>nJ/(10(n-1))$. Because all prefix jobs are at least $p$, each bin of the justified allocation contains strictly fewer than $10(n-1)/n$ such jobs. Thus every justified prefix bin has at most $q_n$ jobs.
+
+Append zero-size jobs until each justified bin has exactly $q_n$ jobs, giving each added job to a bin with the fewest jobs and, among them, minimum load. This is a justified choice: all bins of no greater count are among the minimum-count bins. No bin exceeds $q_n$ before all reach it. Continue the LPT run by minimum-load zero assignments. The padded sequence is nonincreasing and has exactly $nq_n$ jobs; all loads remain unchanged. Normalize all sizes by the original $J>0$. The LPT maximal load is now $L/J$, and every justified bin has load at most one.
+
+\section{The explicit optimization}
+Set $N=nq_n$. Enumerate all words $\ell\in[n]^N$ for LPT, all words $j\in[n]^N$ for justified choices with each symbol occurring $q_n$ times, and every target $r\in[n]$. Relabeling each run independently to fix its first symbol reduces enumeration but is optional. For each triple solve the linear program in real $x_1,\ldots,x_N$:
+\[
+ \begin{array}{ll}
+ \text{maximize}&\displaystyle \sum_{a:\ell_a=r}x_a,\\
+ \text{subject to}&x_1\ge\cdots\ge x_N\ge0,\\
+ &\displaystyle\sum_{a<i:\ell_a=\ell_i}x_a
+      \le\sum_{a<i:\ell_a=s}x_a
+          \quad(i\in[N],\ s\in[n]),\\
+ &\displaystyle\sum_{a<i:j_a=j_i}x_a
+      \le\sum_{a<i:j_a=s}x_a
+          \quad(i\in[N],\ s\in[n]\text{ with }
+               |\{a<i:j_a=s\}|\le |\{a<i:j_a=j_i\}|),\\
+ &\displaystyle\sum_{a:j_a=s}x_a\le1\quad(s\in[n]).
+ \end{array}
+\]
+Every feasible point defines two valid runs: the prefix comparisons are exactly the choice rules. Each LP is nonempty (all zero) and compact because $0\le x_a\le1$: job $a$ belongs to a justified bin whose load is bounded by one. All coefficients are integers, so each optimum is rational and attained at a rational vertex.
+
+Let $R^*$ be the largest of these finitely many optima. The embedded witness from Section 2 pads to $N$ jobs, since $q_n\ge4$, and therefore $R^*\ge11/10$. Suppose a full sequence yields ratio larger than $R^*$. It is above $11/10$, so the critical-job truncation and zero-padding of Section 2 produce a feasible LP point of objective at least this ratio, a contradiction. Hence $R_n\le R^*$. Conversely a maximizing LP point has target load $R^*\ge11/10$, so its justified load maximum is positive and at most one, and its actual ratio is at least $R^*$. Thus $R_n=R^*$, and the LP point attains it.
+
+The theorem gives a finite exact optimization with explicit cutoff $N\le9n$, not an efficient polynomial-time algorithm or a closed expression at arbitrary $n$. It concerns the makespan objective only; smaller-load or general majorization objectives are different questions.
+
+\begin{thebibliography}{1}
+\bibitem{A} B. Arslan, \emph{Balancing a decreasing sequence under a round-robin constraint}, arXiv:2612.46879v1 (29 December 2026). \url{https://arxiv.org/abs/2612.46879}.
+\end{thebibliography}
+\end{document}
