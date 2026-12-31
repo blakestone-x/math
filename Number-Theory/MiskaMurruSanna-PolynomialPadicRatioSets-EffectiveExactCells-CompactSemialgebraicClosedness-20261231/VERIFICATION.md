@@ -1,0 +1,7 @@
+# Technical record
+
+Exact freeze: 20034 bytes, SHA256 c27ca4babc5f2bdf4e9332b63a60c8e5af0512b0a17318d948e8ad33d2dc0865. Coordinating and independent prior-review reconstructions checked root isolation, strong Hensel and contraction, finite exact quotient reduction, all valuation-gap cases, membership coverage test and compact semialgebraic closedness.
+
+Primary Miska–Murru–Sanna arXiv1807.08947v2, Question1.14 p4, J Number Theory197 (2019), DOI10.1016/j.jnt.2018.08.010. Prior classical Macintyre 1976 power-predicate quantifier elimination and Ax–Kochen–Ershov decidability, not a new abstract decision theorem. Contemporary Gajović–Antony–Barman STNB2025 and DRP2025 talks state restricted polynomial classes; Antony–Barman–Gajović–Širola 2308.08907 actual homogeneous forms body distinct. Jan Kotyk thesis (defended 3 September 2026, accession 24 September), “Quotient sets of polynomial-exponential expressions of integers”, abstract concerns polynomial-exponential classes, full text inaccessible; no exact claim about its inaccessible body. Current/historical exact source-title, author and related searches plus own/registry searches found no matching full elementary univariate cell algorithm. Novelty scoped to explicit constructive ratio-specific decomposition and compact semialgebraic quotient closedness, not generic p-adic QE.
+
+No numerical certificate is required or used. The algorithm is fully specified mathematically; no implemented general solver or runtime bound claimed.

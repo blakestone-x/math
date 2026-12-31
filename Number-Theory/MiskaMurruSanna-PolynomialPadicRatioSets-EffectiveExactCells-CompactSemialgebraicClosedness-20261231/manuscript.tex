@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Qp}{\mathbb Q_p}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\U}{\mathcal U}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Effective exact descriptions of $p$-adic ratio sets of polynomial images}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Miska, Murru and Sanna asked for an effective criterion deciding whether a polynomial image has a dense quotient set in the $p$-adic numbers. We give a constructive elementary solution in one variable: an algorithm computes the entire closed quotient set as a finite union of translated angular-residue cells with arithmetic-progression valuations, and tests coverage by finite congruence calculations. The key step is an exact two-variable change of coordinates for quotients of local monomial images, including nonzero critical values and arbitrarily deep cancellation. For multiple variables we show that the quotient of any compact semialgebraic subset of $\Qp$ is closed, so density is equivalent to exact surjectivity of the $p$-adic quotient equation; effective decision then follows directly from classical $p$-adic decidability.
+\end{abstract}
+
+\section{Problem and results}
+For a set $A$ in a field write
+\[
+R(A)=\{a/b:a,b\in A,\ b\ne0\}.
+\]
+Fix a prime $p$. For a polynomial $f\in\Z[X_1,\ldots,X_d]$ let
+\[
+R_p(f)=R(f(\Zp^d)),\qquad R_{\mathrm{int}}(f)=R(f((\Z_{>0})^d)).
+\]
+Miska--Murru--Sanna \cite[Question 1.14]{MMS} explicitly asked for an effective test for density of $R_{\mathrm{int}}(f)$ in $\Qp$, first in one variable and then in several variables. Their sufficient condition using coprime root multiplicities is an antecedent. Recent work of Antony, Barman and Gajovi\'c \cite{ABG} studies particular classes of products of powers and irreducibles and small degrees; the integral-forms study with \v{S}irola \cite{ABGS} concerns related homogeneous problems. Our contribution is a complete explicit elementary procedure for the one-variable case, plus a general closedness consequence of the classical semialgebraic structure. We do not claim a new general quantifier-elimination theorem. The abstract first-order decision procedure in several variables is classical.
+
+Write $v$ for the normalized $p$-adic valuation, $v(p)=1$, and $\U=\Zp^*$. By an \emph{angular-residue cell} centered at $c\in\Qp$ we mean
+\[
+\mathcal C(c,I,K,E)
+=\{c+p^\ell u:\ell\in I,\ u\in\U,\ u\bmod p^K\in E\},
+\]
+where $K\ge1$, $E$ is a subset of the unit residues modulo $p^K$, and $I$ is an arithmetic progression in $\Z$ intersected with an integer interval, either endpoint possibly absent. Singletons may be included separately.
+
+\begin{theorem}\label{thm:elementary}
+For every prime $p$ and univariate $f\in\Z[X]$, there is a terminating algorithm using polynomial algebra, Hensel lifting and finite congruence calculations which outputs an exact finite union of angular-residue cells and singletons for $R_p(f)$. All the centers are algebraic over $\mathbb Q$ in specified $p$-adic embeddings. The resulting set is closed and equals $\overline{R_{\mathrm{int}}(f)}$ in $\Qp$. A finite coverage test decides whether it equals $\Qp$.
+\end{theorem}
+
+\begin{theorem}\label{thm:multi}
+For any compact semialgebraic $A\subseteq\Qp$, its quotient $R(A)$ is closed. In particular, for every multivariate integer polynomial $f$,
+\[
+\overline{R_{\mathrm{int}}(f)}=R_p(f).
+\]
+Density is therefore equivalent to exact surjectivity of the $p$-adic quotient equation. Its decidability is a direct consequence of the classical first-order decidability of $\Qp$.
+\end{theorem}
+No polynomial complexity bound, or elementary multivariate counterpart of the cell construction, is asserted.
+
+\section{Exact local monomial images}
+Suppose first that $f$ is nonconstant of degree $D$. Choose a fixed integer
+\[
+K>2\max_{1\le m\le D}v_p(m),\qquad K\ge1.
+\]
+For a subset of $\Zp$, superscript $m$ will denote the set of $m$-th powers.
+
+\begin{lemma}\label{lem:inverse}
+If $H(t)$ is a polynomial with coefficients in $p^K\Zp$ and $1\le m\le D$, then the distinguished $m$-th root $R(t)$ of $1+H(t)$ near one is defined for all $t\in\Zp$. Both maps $t\mapsto tR(t)$ and $t\mapsto t/R(t)$ are bijections of $\Zp$.
+\end{lemma}
+\begin{proof}
+Strong Hensel lifting from the approximation one gives the unique root in $1+p^{K-v_p(m)}\Zp$. Write $r=K-v_p(m)>v_p(m)$. Factoring
+\[
+R(t)^m-R(s)^m=(R(t)-R(s))
+\sum_{i=0}^{m-1}R(t)^{m-1-i}R(s)^i,
+\]
+the sum is congruent to $m$ modulo $p^r$ and has valuation $v_p(m)$. The polynomial $H$ has
+$|H(t)-H(s)|_p\le p^{-K}|t-s|_p$, so
+$|R(t)-R(s)|_p\le p^{-r}|t-s|_p$. The reciprocal has the same Lipschitz bound because the roots are units. Both root and reciprocal differ from one by at most $p^{-r}$ in norm. Each map in the statement is thus the identity plus a perturbation with Lipschitz constant at most $p^{-r}<1$ on $\Zp$. For each target $z$, solving $t=z-\mathrm{perturbation}(t)$ by contraction gives a unique preimage.
+\end{proof}
+
+\begin{lemma}\label{lem:images}
+One can effectively compute an exact finite union
+\[
+f(\Zp)=\bigcup_i\bigl(c_i+B_i\Zp^{m_i}\bigr),
+\qquad B_i\ne0,\quad 1\le m_i\le D,
+\]
+with $B_i/c_i\in p^K\Zp$ whenever $c_i\ne0$.
+\end{lemma}
+\begin{proof}
+Take all roots $a\in\Zp$ of $f$ or $f'$; they form a finite set. At each such $a$, let $m$ be the smallest positive Taylor degree with nonzero coefficient $b_m$. For sufficiently large $N$,
+\[
+ f(a+p^Nt)=c+B t^m(1+H(t)),\qquad
+ c=f(a),\quad B=b_mp^{Nm},
+\]
+with $H(0)=0$ and all its coefficients in $p^K\Zp$: each coefficient of higher Taylor degree $j$ has valuation $v_p(b_j/b_m)+(j-m)N$. Increase $N$ to make $B/c\in p^K\Zp$ if $c\ne0$. Lemma~\ref{lem:inverse} gives exactly the image $c+B\Zp^m$. Make all these finitely many source balls disjoint by further increasing their depths.
+
+Their complement in $\Zp$ is compact and open, and both $f$ and $f'$ are uniformly bounded away from zero there. Subdivide the complement into sufficiently small ordinary residue balls $b+p^N\Zp$. The same Taylor argument with $m=1$ applies on each, uniformly: the higher coefficients of $f$ are bounded on $\Zp$, and the constant and linear values have uniform lower norms on the complement. Thus their images are exact pieces with $m=1$, completing the union.
+\end{proof}
+
+We detail effectivity to avoid relying on nonconstructive compactness. Clear denominators in the squarefree part $g$ of $ff'$ (ignore constant factors). Extended gcd yields integer polynomials $A,B$ and a nonzero integer $c$ with $Ag+Bg'=c$. Set $C=v_p(c)$ and take $N>2C$. Enumerate the residues $b$ modulo $p^N$ with $g(b)\equiv0\pmod{p^N}$. For each of them $v_p(g'(b))\le C$ by the identity. Strong Hensel lifting gives a root in $b+p^{N-v_p(g'(b))}\Zp$, unique in that ball. Every integral root is in at least one of these balls by taking its residue representative modulo $p^N$. Pairs of balls are nested or disjoint; if nested their unique roots coincide by uniqueness in the larger ball. Merge nested balls. This gives exactly all roots in $\Zp$, each represented by a unique Hensel-isolated algebraic root and computable to any precision.
+
+All needed evaluations and differences of such algebraic $p$-adic numbers are effective. Arithmetic supplies annihilating polynomials over $\mathbb Q$ by standard resultant or finite algebra computations; nonzero inverses do as well. For an exact zero test, factor a known nonzero annihilator as $X^s Q(X)$ with $Q(0)\ne0$. Choose a depth so that on its ball about zero the constant term of $Q$ strictly dominates all others. An annihilated value in this ball must therefore be zero. Approximation distinguishes this from nonzero, and further approximation computes valuations and angular residues of nonzero values. This gives exact Taylor multiplicities, comparisons and residue calculations.
+
+The finitely many root neighborhoods are chosen by coefficient valuation tests. Partition their complement at a common sufficiently large depth and check the coefficient requirements with $m=1$ on all remaining rational residue balls. Increase the depth if necessary; the uniform bounds in the proof show termination. Algebraic-center balls are ordinary residue balls at their specified depth, so the subdivision is explicit. This proves the algorithmic assertion of Lemma~\ref{lem:images}.
+
+\section{Exact reduction of quotients to two power sets}
+A pair of image pieces has ratio
+\[
+\frac{c+A u^m}{d+B w^n},
+\qquad u,w\in\Zp,
+\]
+with its denominator nonzero. The coefficients $A,B$ are nonzero; each nonzero center has coefficient/center in $p^K\Zp$.
+
+\paragraph{Two zero centers.}
+If $c=d=0$, the nonzero ratios form exactly
+\[
+(A/B)p^{g\Z}\U^g,\qquad g=\gcd(m,n),
+\]
+and zero is also attained. Indeed valuations $mr-ns$ with $r,s\ge0$ attain exactly $g\Z$ by B\'ezout and adding a common positive solution of the homogeneous equation. The unit group satisfies $\U^m/\U^n=\U^g$ by B\'ezout, since it is abelian. The group $\U^g$ contains $1+p^K\Zp$ by Hensel lifting; its cosets are explicit finite angular residue data.
+
+\paragraph{One zero center.}
+If $c=0,d\ne0$, put $\delta=B/d\in p^K\Zp$. The ratio is $(A/d)u^m/(1+\delta w^n)$. For every $w$, absorb the near-one factor into $u$ by an $m$-th root unit; multiplication by the unit is a bijection of $\Zp$. The resulting set is precisely $(A/d)\Zp^m$. The opposite case is its reciprocal with zero omitted. These are radial cells with valuation progression bounded below or above, plus zero where appropriate.
+
+\paragraph{Two nonzero centers.}
+When $c,d\ne0$, use the near-one distinguished roots to define
+\[
+w'=w(1+\delta w^n)^{-1/n},\qquad
+u'=u(1+\delta w^n)^{-1/m},\qquad \delta=B/d.
+\]
+The first map is bijective by Lemma~\ref{lem:inverse}, and the second is a unit multiplication bijection for each fixed $w$. Together these give a bijection $\Zp^2\to\Zp^2$. They yield the exact identity
+\begin{equation}\label{eq:transform}
+\frac{c+A u^m}{d+B w^n}
+=\frac cd+\frac Ad(u')^m-\frac{cB}{d^2}(w')^n.
+\end{equation}
+Thus the ratio set of these pieces is an exact translate of a sum of two bounded power sets. The transformation is not an asymptotic linearization; it preserves all attainable values, including non-open behavior near nonzero critical values.
+
+\section{Angular-residue decomposition of bounded power sums}
+Let $a,b\in\Qp^*$ and $m,n\le D$. The set
+\[
+S=a\Zp^m+b\Zp^n
+\]
+contains zero and the two separate power sets. Write $a=p^A\alpha$, $b=p^B\beta$ with $\alpha,\beta\in\U$, and $A,B\in\Z$. For both inputs nonzero, write $u=p^r\xi$, $w=p^s\eta$, $r,s\ge0$, $\xi,\eta\in\U$. The valuations of the summands are $\ell=A+mr$, $t=B+ns$. If $t-\ell\ge K$, the sum differs multiplicatively from the first term by an element of $1+p^K\Zp\subseteq\U^m$, so it is already in $a\Zp^m$. The opposite inequality $\ell-t\ge K$ similarly gives a value in $b\Zp^n$. This large-gap absorption is exact.
+
+It remains to handle finitely many valuation differences $d<K$ and either dominance direction. Suppose $t=\ell+d$ with $0\le d<K$. Solve
+\[
+ A+mr+d=B+ns,\qquad r,s\in\Z_{\ge0}.
+\]
+The solution set is empty or an arithmetic progression
+$(r,s)=(r_0,s_0)+(n/g,m/g)j$ with $j\ge0$, $g=\gcd(m,n)$, where the first feasible pair is obtained by shifting a B\'ezout solution. Thus $\ell=\ell_0+Lj$ with $L=\lcm(m,n)$. For every such pair the normalized sum has exactly the range
+\[
+W=\alpha\U^m+p^d\beta\U^n.
+\]
+Each unit-power subgroup $\U^k$ contains $1+p^K\Zp$ and is the inverse image of the $k$-th powers in $(\Z/p^K\Z)^*$, so its residues are computed by finite enumeration. The set $W$ is exactly a finite union of full residue balls modulo $p^K$, found by adding the possible residues. Indeed, every second-summand residue has an actual representative, and for each first-summand residue its full $p^K$ ball is available; every target with a resulting residue is attained by adjusting that first summand within its ball. This includes equal-valuation cancellation.
+
+The values belonging to this dominance case are precisely the union $\bigcup_{j\ge0}p^{\ell_0+Lj}W$. A nonzero residue class $z+p^K\Zp$ in $W$, with $h=v_p(z)<K$, contributes one angular-residue cell about zero:
+\[
+\ell\in\ell_0+h+L\Z_{\ge0},\qquad
+u\equiv z/p^h\pmod{p^{K-h}}.
+\]
+The zero residue class $p^K\Zp$ contributes precisely the full ball $p^{\ell_0+K}\Zp$ since all the later scaled balls lie within this initial one. A full ball is a singleton at its center together with the cell of all unit residues and valuations at least its depth. This explicitly handles arbitrarily deep cancellation. The other dominance direction is obtained by interchange. Combining all the finite cases with the separate monomial sets and zero gives an exact finite union of the required cells. Translation by $c/d$ in \eqref{eq:transform} supplies the general centers.
+
+\section{Finite coverage and closedness}
+The preceding sections construct the claimed finite representation. We now give a finite test for whether it covers $\Qp$.
+
+Let $C$ be the finite set of all distinct centers, including singleton points. Choose a common angular precision $K_0\ge1$, refining smaller conductors by enumerating the additional residues. Choose a common integer $N$ with $N>v_p(c-d)+K_0$ for each pair of distinct centers $c,d\in C$. The balls $c+p^N\Zp$ are then pairwise disjoint. In such a ball, any cell centered at another $d$ has constant membership: the valuation and angular residue of $x-d$ agree with those of $c-d$ because $v_p(x-c)\ge N$. Other singleton centers are absent. If any other-centered cell covers the ball, it is covered. Otherwise test $c$ itself separately, and for each possible unit residue modulo $p^{K_0}$ test whether the matching $c$-centered valuation progressions cover all integers $\ell\ge N$. For finite unions of integer progressions with endpoints, this is a finite test: use their least common multiple period past every finite endpoint and check the finite initial portion separately.
+
+Next choose $M\le N$ so negative that $v_p(c)-M>K_0$ for each nonzero center $c$. On the region $v_p(x)<M$, for every center $c$ the valuation and angular residue of $x-c$ agree with those of $x$. No singleton centers lie in this region. Hence for each unit residue the matching progressions, regardless of center, must cover all integers $\ell<M$. This is the same finite arithmetic test toward the negative tail.
+
+The remaining set is $p^M\Zp$ with all the center neighborhoods removed. Partition $p^M\Zp$ into residue balls modulo $p^J$ with $J\ge\max(M,N+K_0)$. Each ball lies inside some removed neighborhood or is disjoint from them. On each remaining ball, $v_p(x-c)\le N-1$ for every center $c$, so perturbation by $p^J$ changes neither this valuation nor the angular residue modulo $p^{K_0}$. Thus membership of every cell is constant there. Test one rational representative per remaining ball. This completes the finite coverage algorithm, with no claim that every nonzero critical value has an open image neighborhood.
+
+For closedness, the pair quotients with both centers nonzero are compact, their denominators being bounded away from zero. A zero numerator center and nonzero denominator center yields a compact bounded monomial image. The reverse case gives its nonzero reciprocals: valuations are bounded above, and every nonzero shell is closed under its finite angular constraints, so the set is closed in $\Qp$. Two zero centers give a union of valuation shells with finite angular constraints, together with zero, again closed. A finite union of these quotient pieces is closed.
+
+Every integer-input quotient belongs to $R_p(f)$. Conversely any $x,y\in\Zp$ with $f(y)\ne0$ can be approximated by positive integers; polynomial continuity guarantees eventual nonzero denominators and convergence of their quotients. Thus
+\[
+\overline{R_{\mathrm{int}}(f)}=R_p(f).
+\]
+When $f$ is identically zero the ratio set is empty; every nonzero constant gives $\{1\}$. Together these facts finish Theorem~\ref{thm:elementary}.
+
+\section{Compact semialgebraic quotients and several variables}
+Here we use the classical Macintyre quantifier-elimination theorem \cite{Mac}, not a new elementary multivariate algorithm. In one variable a semialgebraic subset of $\Qp$ is a Boolean combination of polynomial equations and power-predicate conditions $P_n(g(x))$ with $p$-adic coefficients. The property $P_n$ means being an $n$-th power.
+
+For any such set $A$, consider its membership near zero on a punctured ball. Each nonzero polynomial can be written $g(x)=a x^r(1+h(x))$ with $a\ne0$ and $h(x)\to0$. For a sufficiently small punctured ball, each near-one factor in each power-predicate condition is an $n$-th power by strong Hensel lifting. Polynomial equations are eventually false there unless their polynomial is identically zero. Thus membership near zero depends only on the class of $x$ in
+\[
+\Qp^*/(\Qp^*)^N
+\]
+for a common positive integer $N$ divisible by the finitely many exponents in the predicates. This quotient is finite: valuations modulo $N$ and unit residues modulo a sufficiently high fixed power of $p$ suffice, again by Hensel lifting. Consequently there is a finite union $V$ of whole multiplicative power-subgroup cosets such that
+\[
+ A\cap\{0<|x|_p\le r_0\}
+=V\cap\{0<|x|_p\le r_0\}
+\]
+for some $r_0>0$.
+
+Now assume $A$ compact and take a convergent sequence $a_i/b_i\to t$ with $a_i,b_i\in A$, $b_i\ne0$. By compactness take a subsequence with $a_i\to a\in A$ and $b_i\to b\in A$. If $b\ne0$, then $t=a/b$ is attained. If $b=0$, then $a=0$ as the quotients are bounded, so $0\in A$. If $t=0$, it is attained using any nonzero element of $A$ as denominator (the sequence ensures such elements). If $t\ne0$, eventually both $a_i,b_i$ are nonzero and in the small punctured ball, so the quotients belong to $V/V$. This is a finite union of whole power-subgroup cosets, closed in $\Qp^*$. Hence $t\in V/V$. Choose an allowed denominator coset $C_b$ such that $tC_b$ is an allowed numerator coset. Taking $b\in C_b$ of sufficiently large valuation (multiply a representative by $p^{Nk}$) puts both $b$ and $tb$ in the small punctured ball, and thus in $A$. It follows that $t$ is attained. This proves closedness for every compact semialgebraic $A$, including the empty set and $\{0\}$.
+
+For a multivariate polynomial $f$, the image of $\Zp^d$ is compact and first-order definable by an existential image formula, hence semialgebraic by Macintyre. Positive-integer approximation in every coordinate proves the claimed closure identity just as before. Therefore the density problem is precisely the first-order sentence
+\[
+\forall t\in\Qp\ \exists x,y\in\Zp^d:
+\quad f(y)\ne0\ \land\ f(x)=t f(y).
+\]
+Here $\Zp$ is ring-definable: for odd $p$, $z\in\Zp$ if and only if $1+pz^2$ is a square; for $p=2$, use $1+8z^2$. In the odd case nonintegral $z$ gives negative odd valuation; in the even case valuation $-1$ gives residue $3$ modulo eight, and valuation at most $-2$ gives negative odd valuation. Integral $z$ gives a square by Hensel lifting. Thus the displayed sentence has integer coefficients and only first-order field quantifiers. The decidability of this theory (the classical Ax--Kochen--Ershov and Macintyre results \cite{Mac}) supplies a general decision procedure for every specified prime. This is a direct consequence of existing model theory, while the quotient closedness argument above explains why exact surjectivity and density coincide. Theorem~\ref{thm:multi} follows.
+
+\begin{thebibliography}{9}
+\bibitem{MMS} P. Miska, N. Murru and C. Sanna, \emph{On the $p$-adic denseness of the quotient set of a polynomial image}, Journal of Number Theory 197 (2019), 218--227, Question 1.14. \href{https://arxiv.org/abs/1807.08947}{arXiv:1807.08947}; \href{https://doi.org/10.1016/j.jnt.2018.08.010}{DOI:10.1016/j.jnt.2018.08.010}.
+\bibitem{ABG} S. Gajovi\'c, D. Antony and R. Barman, \emph{Images of certain $p$-adic polynomials, their ratio sets, and a conjecture in additive combinatorics}, conference presentation, STNB 2025, \href{https://travesa.cat/fitxers/abstracts/STNB2025-Abstracts.pdf}{abstracts}.
+\bibitem{ABGS} D. Antony, R. Barman, S. Gajovi\'c and D. \v{S}irola, \emph{On $p$-adic denseness of quotients of values of integral forms}, \href{https://arxiv.org/abs/2308.08907}{arXiv:2308.08907}.
+\bibitem{Mac} A. Macintyre, \emph{On definable subsets of $p$-adic fields}, Journal of Symbolic Logic 41 (1976), 605--610, \href{https://doi.org/10.2307/2272038}{DOI:10.2307/2272038}.
+\end{thebibliography}
+\end{document}
