@@ -13,3 +13,5 @@ The invariant is arithmetic in the abelian variety's line bundles, rational tors
 The manuscript credits Zarhin's theta group construction, Bandman–Zarhin's algebraically closed conic-bundle results, and Yasinsky's symmetric finite-lift proposition, normalizer lemma, real conic descent, and Theorems A/B. Both product and conic/threefold proof packages passed two independent analytical cold audits. No external peer review or acceptance is claimed.
 
 [Proof PDF](paper.pdf) · [Verification](VERIFICATION.md)
+
+**Arithmetic companion:** [Finite generators, primary factorization and the fixed-prime Tate vanishing criterion](Finite-Generators-Primary-Tate-Vanishing-Exact-Arithmetic-Criterion/) reduces the invariant to finite NS-generator computations level by level and a Tate module condition for primary boundedness.
