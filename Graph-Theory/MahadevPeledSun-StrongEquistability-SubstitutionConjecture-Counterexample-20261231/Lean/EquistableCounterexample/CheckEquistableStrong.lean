@@ -1,0 +1,33 @@
+import EquistableStrong
+
+#print axioms Equistable.incidence_apply
+#print axioms Equistable.edgeFunctional_apply
+#print axioms Equistable.numerator_lower
+#print axioms Equistable.weight_lower
+#print axioms Equistable.constant_annihilates
+#print axioms Equistable.constant_potential
+#print axioms Equistable.zEdge_ends
+#print axioms Equistable.zChord_ends
+#print axioms Equistable.zDouble_rep
+#print axioms Equistable.zEmpty
+#print axioms Equistable.zSingle
+#print axioms Equistable.zPair
+#print axioms Equistable.zDouble_certificate
+#print axioms Equistable.z_potential_classify
+#print axioms Equistable.zVertex_inj
+#print axioms Equistable.blockNumerator_sum
+#print axioms Equistable.blockWeight_sum
+#print axioms Equistable.blockWeight_nonneg
+#print axioms Equistable.HZ_partition
+#print axioms Equistable.Zset_eq
+#print axioms Equistable.block_potential
+#print axioms Equistable.block_nonnegative
+#print axioms Equistable.block_zero_edges
+#print axioms Equistable.Hset_eq
+#print axioms Equistable.Hsum_explicit
+#print axioms Equistable.H0_zero
+#print axioms Equistable.H0_binary_if_Zzero
+#print axioms Equistable.zVertex_mem
+#print axioms Equistable.all_potential_classify
+#print axioms Equistable.original_strong_equistable
+#print axioms Equistable.actual_counterexample
