@@ -14,3 +14,5 @@ This is a low **balance rank** characterization, not the rank of vector coordina
 [PDF](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](verification.md)
 
 Author proof and two independent cold mathematical audits passed. An independent exact finite support-enumeration supplement found zero failures across all relevant cases. No absolute novelty or external acceptance claim.
+
+**[Arbitrary-norm binary rank-four signed Fano lift](Arbitrary-Norm-Binary-Rank-Four-Signed-Fano-Lift/README.md)** extends the threshold for cubic four-flows from rank three to four, with an elementary classification proof and independent exact checkers. The previously proved exact strict-convex rank thresholds remain valid.

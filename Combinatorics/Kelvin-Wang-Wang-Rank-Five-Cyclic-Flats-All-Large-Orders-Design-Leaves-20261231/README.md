@@ -37,3 +37,5 @@ The finite check confirms congruences and loading-deficit arithmetic, not the as
 - Bao–Ji, [arXiv:1401.2022](https://arxiv.org/abs/1401.2022), exact quadruple packing theorem used by Wang–Wang.
 
 Rolling recent and historical searches for exact rank-five cyclic-flat extremum / all-order near-Johnson 4-(n,5,1) packing did not locate an exact match. Novelty remains provisional. No new design-decomposition theorem, exact bounded packing remainder, or numerical threshold is asserted.
+
+**[Exact quintuple-packing formula for every sufficiently large even order](Exact-Quintuple-Packing-All-Even-Orders/README.md)** removes the bounded remainder in all even residue classes. This yields an explicit numerical cyclic-flat extremum there; odd-order exact remainders remain outside this statement.
