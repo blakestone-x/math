@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\NN}{\mathcal N}
+\title{Exact Gaussian trajectory profiles for density-dependent jump chains:\\
+local lattice smoothing, loss networks, and a rotating cutoff}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Short-time frozen-rate smoothing upgrades weak Gaussian approximations of density-dependent Markov jump populations to total variation on their lattice. Combined with the existing strong fluid-trajectory approximation, this gives the exact equal-covariance Gaussian total variation formula along the approach to equilibrium or local quasi-equilibrium, refining the known constant-width cutoff theorem under additional smoothness. For finite-capacity retrial and power-of-$d$ loss models we obtain the exact worst empirical cutoff profile, with a positive Perron decay rate and a deterministic amplitude; retrials without replacement have the same profile. A rational two-dimensional finite population chain exhibits cutoff but admits no nontrivial limit profile under any deterministic centering and any positive window bounded above and below. Its rotating Gaussian mean explains why an exact trajectory formula need not reduce to a single centered profile.
+\end{abstract}
+
+\section{The local smoothing principle}
+Barbour, Brightwell and Luczak \cite[Theorem 1.2]{BBL} establish constant-width total variation cutoff for density-dependent jump processes approaching a local quasi-equilibrium. Prodhomme \cite[Theorem 1.1]{Pro} gives a long-time strong Gaussian approximation around the deterministic fluid trajectory. The purpose here is to connect the latter approximation with an exact lattice total variation limit. Discrete-normal approximations of equilibrium itself are already well established, including quantitative results of Barbour, Luczak and Xia \cite{BLX1,BLX2}. We do not claim the first cutoff theorem or the first stationary normal approximation. A Gaussian TV profile for the noninteracting parent-independent Moran chain is due to Corujo \cite[Theorem 1.13]{Corujo}; He, Luczak and Ross \cite{HLR} establish cutoff for the logistic SIS population. Earlier small-noise diffusion profile criteria and the role of complex modes in them are described in \cite{BJ,BHP}; the setting here is a finite-jump lattice population.
+
+Let $J\subset\Z^m\setminus\{0\}$ be finite and generate $\Z^m$ as an additive group. The count process $Z_N$ has jumps $j$ at rate $N\beta_j(z/N)$ at least in a fixed open neighborhood of $c\in\R^m$, with locally Lipschitz nonnegative rates and $\beta_j(c)>0$ for $j\in J$. All lattice states in that neighborhood are available for large $N$. Suppose
+\[
+ F(c)=\sum_j j\beta_j(c)=0,\qquad D=\sum_j\beta_j(c)jj^\top .
+\]
+The matrix $D$ is positive definite. Outside the neighborhood we only need a nonexplosive Markov chain. When comparing lattice laws, let $\mathcal J_N(Z)$ denote the law of $(Z-Nc+V)/\sqrt N$, where $V$ is independent uniform on $[0,1)^m$. Jittering preserves total variation exactly because the lattice cubes have disjoint interiors.
+
+\begin{lemma}[Short-time smoothing]\label{lem:smooth}
+Suppose $(Y_N-Nc)/\sqrt N$ is a tight family of starting laws for the count process. For $h>0$ let $P_j$ be independent Poisson variables of means $Nh\beta_j(c)$, also independent of the initial state. Then, for any fixed $R>0$ and small $h>0$,
+\begin{equation}\label{eq:smoothbound}
+ \TV\left(\mathcal L_{Y_N}(Z_N(h)),\,\mathcal L\left(Y_N+\sum_j jP_j\right)\right)
+ \le 2\PP(|Y_N-Nc|>R\sqrt N)+ C R\sqrt h+C h/R^2
+\end{equation}
+for all sufficiently large $N$ (for fixed $R$). If $(Y_N-Nc)/\sqrt N\Rightarrow W$, then for fixed $h>0$ the jittered frozen endpoint converges in TV to $\mathcal L(W)*\NN(0,hD)$.
+\end{lemma}
+\begin{proof}
+First restrict the initial law to the radius $R\sqrt N$ ball. Extend the process temporarily by using its true rates while the count is within $2R\sqrt N$ of $Nc$ and using the constant rates $N\beta_j(c)$ outside. This modified process agrees with the actual process until exit. The modified and frozen path laws have the same initial distribution and positive rates; the standard jump likelihood formula gives their relative entropy on $[0,h]$ as
+\[
+ \E_{\rm mod}\int_0^h \sum_j
+ \bigl[\lambda_j\log(\lambda_j/\lambda_j^0)-\lambda_j+\lambda_j^0\bigr]\,dt,
+ \qquad \lambda_j^0=N\beta_j(c).
+\]
+Inside the ball $|\lambda_j-\lambda_j^0|\le C R\sqrt N$ and the rates have ratios near one, so the displayed expression is at most $C R^2h$. Outside the ball it is zero. Pinsker bounds path TV by $CR\sqrt h$. The centered increment of the frozen process is a martingale of second moment $Nh\,\operatorname{tr}D$. Its chance of exiting the larger ball is at most $Ch/R^2$ by the martingale maximal inequality. The modified exit probability differs by at most the path TV bound. Coupling true and modified chains up to exit, and restoring the discarded initial tail, proves \eqref{eq:smoothbound}.
+
+The frozen increment has characteristic function
+$\exp[Nh\sum_j\beta_j(c)(e^{i\theta\cdot j}-1)]$. Its exponent has zero linear term. The Fourier modulus decays as $e^{-cNh|\theta|^2}$ near zero and exponentially in $Nh$ away from zero on the torus: the only simultaneous zero of all $1-\cos(\theta\cdot j)$ is zero modulo $2\pi\Z^m$, by the lattice generation assumption. Dominated Fourier inversion with $\theta$ scaled by $N^{-1/2}$ gives the uniform lattice local limit
+\[
+ \sup_{k\in\Z^m}
+ \left|N^{m/2}\PP\Bigl(\sum_jjP_j=k\Bigr)-\varphi_{hD}(k/\sqrt N)\right|\longrightarrow0,
+\]
+with $\varphi_{hD}$ the Gaussian density. Summing on bounded scaled cubes and then using second-moment tightness proves TV convergence of the jittered increments to $\NN(0,hD)$. Convolution with an independent starting law does not increase TV. Convolving a weakly convergent sequence of initial laws with the fixed Gaussian gives pointwise convergence of densities (the Gaussian kernel is bounded continuous) and thus TV convergence by Scheff\'e. This proves the second assertion.
+\end{proof}
+
+\begin{corollary}[Gaussian TV upgrade]\label{cor:upgrade}
+Suppose that for each sufficiently small fixed $h\ge0$ and a sequence of times $t_N\to\infty$, the unjittered centered state at $t_N-h$, in units of $\sqrt N$, converges weakly to a Gaussian $\NN(a_h,S_h)$, where $(a_h,S_h)\to(a_0,S_0)$ as $h\downarrow0$ and $S_0$ is positive definite. Then $\mathcal J_N(Z_N(t_N))$ converges in TV to $\NN(a_0,S_0)$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:smooth} to the random starting law at $t_N-h$. The limiting input Gaussians are uniformly tight for sufficiently small $h$. Given a tail tolerance, first choose fixed $R$ large, then fixed $h$ small to make the two errors in \eqref{eq:smoothbound} small. The limsup of the discarded tail is bounded by the corresponding Gaussian tail by weak convergence, with a continuity radius. The frozen endpoint converges TV for fixed $h$ to $\NN(a_h,S_h+hD)$, which converges in TV to $\NN(a_0,S_0)$ as $h\downarrow0$. The successive choices of $R,h,N$ prove the assertion.
+\end{proof}
+
+\section{Exact trajectory formula}
+Assume now the hypotheses (A),(B) of Prodhomme \cite{Pro}: finite jump set, nonexplosive chain, differentiable rates with locally Lipschitz derivatives and locally Lipschitz square roots on an open domain, and a fixed point $c$ with $A=DF(c)$ Hurwitz. Retain the positive equilibrium rates and full lattice generation assumptions above. Let $\varphi_x(t)$ be the ODE flow, and
+\[
+ \Sigma=\int_0^\infty e^{tA}D e^{tA^\top}\,dt .
+\]
+This is positive definite and solves $A\Sigma+\Sigma A^\top+D=0$.
+
+\begin{theorem}[Trajectory formula]\label{thm:profile}
+Let $z_N/N=x_N$ range over a compact subset of the open attraction basin of $c$, and $t_N\to\infty$ with $t_N=O(\log N)$. Put $m_N=\sqrt N[\varphi_{x_N}(t_N)-c]$. If this sequence is bounded, then
+\[
+ \TV\bigl(\mathcal J_N(Z_N(t_N)),\NN(m_N,\Sigma)\bigr)\longrightarrow0.
+\]
+In particular, for any lattice target $\nu_N$ whose jittered law tends in TV to $\NN(0,\Sigma)$, one has, with no boundedness assumption on $m_N$,
+\begin{equation}\label{eq:profile}
+ \TV(\mathcal L_{z_N}(Z_N(t_N)),\nu_N)
+ =2\Phi\left(\frac{|\Sigma^{-1/2}m_N|}{2}\right)-1+o(1).
+\end{equation}
+Here $\Phi$ is the standard normal CDF. The formula holds for the local quasi-equilibrium target $\pi^{N,\delta}$ of \cite[Theorem 1.2]{BBL} under their additional state-space and spanning hypotheses. It also holds for a stationary target whenever its Gaussian approximation as above is verified.
+\end{theorem}
+
+\begin{proof}
+Prodhomme's Theorem 1.1 couples the density process with $\varphi_x+N^{-1/2}U_x$, where $U_x$ is the centered Gaussian variational process along the deterministic trajectory. For compact initial subsets of the basin, the error probability up to $T$ at precision $\epsilon_N\ge C\log N/N$, $\epsilon_N=o(1)$, is bounded by $C'(T+1)e^{-VN\epsilon_N}$. Choosing a large constant in $\epsilon_N=C''\log N/N$ makes the normalized error vanish in probability at all the relevant times. The covariance of $U_x(t)$ converges to $\Sigma$, as in \cite[Proposition 3.3]{Pro}; convergence is uniform over compact starting sets. Indeed the trajectories enter a stable neighborhood of $c$ in uniformly bounded time by compact attraction. There the variational fundamental solutions contract exponentially in a Lyapunov norm, uniformly in the initial trajectory; the early finite segments are uniformly bounded. In the covariance representation by variation of constants, the finite-distance-to-terminal-time integrand converges uniformly to $e^{uA}De^{uA^\top}$ and the tails are uniformly exponentially small, yielding the claimed uniform convergence.
+
+Pass first to a subsequence with $m_N\to m$. For any fixed $h\ge0$, the reverse ODE flow over time $h$ gives
+\[
+ \sqrt N[\varphi_{x_N}(t_N-h)-c]\longrightarrow e^{-hA}m.
+\]
+For justification, the trajectories are near $c$, the reverse flow is Lipschitz on the fixed interval, so the whole deviation there is $O(N^{-1/2})$. The first-order expansion of the flow, or variation of constants, gives the displayed limit. Thus the weak laws at $t_N-h$ are the Gaussians $\NN(e^{-hA}m,\Sigma)$. Corollary~\ref{cor:upgrade} gives the desired TV approximation to $\NN(m,\Sigma)$ at $t_N$. Subsequence compactness gives the assertion for bounded $m_N$. The TV distance between two equal-covariance nonsingular Gaussians with mean difference $m_N$ is exactly $2\Phi(|\Sigma^{-1/2}m_N|/2)-1$ by comparing the densities on the separating half-space. Jittering preserves the lattice TV. If $|m_N|\to\infty$, the centered fluctuation around the deterministic trajectory remains tight by the Gaussian approximation, whereas the target relative to $Nc$ is tight; testing a large fixed ball proves TV tends to one. Every sequence has subsequences of these two types, giving \eqref{eq:profile}.
+
+For the local target, \cite[Theorem 1.2]{BBL} provides $\sqrt N$-scale tightness of the centered stationary laws in the clipped ball of radius $N\delta$ by its explicit exponential concentration estimate. A weak subsequential scaled limit $W$ is invariant for the limiting Ornstein--Uhlenbeck process with drift $A$ and covariance intensity $D$. To see this, run the clipped stationary chain over any fixed time interval. From bounded scaled starts the stopped centered process has drift $AU+o(1)$ uniformly on bounded sets, quadratic variation rate tending to $D$, and jumps $j/\sqrt N$. A martingale maximal bound and Gronwall give compact containment on fixed horizons uniformly for bounded scaled starts, since the original rates are locally bounded and the drift locally Lipschitz; thus the clipping boundary, at scaled distance of order $\sqrt N$, is not reached with appreciable probability. The local finite-time diffusion CLT (or its martingale proof) then yields the OU transition limit, uniformly in the sequential sense for convergent bounded scaled starts. Tight initial mixtures follow by conditioning. Stationarity of the clipped chain makes $W$ OU-invariant. The OU invariant law is unique and equals $\NN(0,\Sigma)$, by the representation $e^{tA}W+\NN(0,\int_0^t e^{uA}De^{uA^\top}du)$ and $t\to\infty$. The stationary version of Corollary~\ref{cor:upgrade} gives jittered TV convergence, since the clipped rates equal the original near $c$. This establishes \eqref{eq:profile} for the local quasi-equilibrium target. This stationary approximation argument is included for completeness; equilibrium discrete-normal approximation in TV has prior quantitative treatments \cite{BLX1,BLX2}. The local target need not be either a true stationary law or a quasi-stationary law of the original chain.
+\end{proof}
+
+Notice that \eqref{eq:profile} depends on the entire deterministic mean in the covariance metric. It does not require simple real leading modes. The next examples give both an ordinary profile and a case in which a single centered profile fails to exist.
+
+\section{Retrial and power-of-d loss systems}\label{sec:loss}
+Consider the model of Cuesta, Jonckheere, Prabhu and Brun \cite{CJPB}: $N$ homogeneous servers of capacity $C\ge1$, arrivals at total rate $N\lambda$, $\lambda>0$, independent unit exponential service per job, and $d\ge1$ random with-replacement probes. A job either takes the first nonfull server (retrial) or the least occupied of the sampled servers (power-of-$d$); it is lost if all are full. The count $Z_k$ records servers with at least $k$ jobs, and $s=Z/N$ lies in
+$\mathcal S=\{1=s_0\ge s_1\ge\cdots\ge s_C\ge s_{C+1}=0\}$.
+The transitions $\pm e_k$ have respective rates $N r_k^\pm(s)$, where
+\begin{align*}
+ r_k^-(s)&=k(s_k-s_{k+1}),\\
+ r_k^+(s)&=
+ \begin{cases}
+ \lambda(s_{k-1}-s_k) \displaystyle\sum_{j=0}^{d-1}s_C^j,&\text{retrial},\\
+ \lambda(s_{k-1}^d-s_k^d),&\text{power}.
+ \end{cases}
+\end{align*}
+This is the source model, including its fluid drift $F=r^+-r^-$. Let $\pi$ be its equilibrium, $A=DF(\pi)$ and $D=\operatorname{diag}(r^+(\pi)+r^-(\pi))$, and define $\Sigma$ by the preceding Lyapunov integral. Below, $0$ and $1$ as initial vectors mean all-empty and all-full, respectively.
+
+\begin{theorem}[Exact worst empirical profile]\label{thm:loss}
+For either policy, the spectral abscissa of $A$ is a simple real eigenvalue $-\kappa$ with $\kappa>1$. Normalize its positive right and left eigenvectors $v,\ell$ by $\sum v_i=1$ and $\ell^\top v=1$. There is a continuous coordinatewise nondecreasing amplitude $a(x)$ on $\mathcal S$, with
+\[
+ e^{\kappa t}(\varphi_x(t)-\pi)\longrightarrow a(x)v
+ \quad\hbox{uniformly in }x\in\mathcal S,\qquad a(0)<0<a(1).
+\]
+If $Z_N(0)/N\to x$ deterministically, then for fixed $s\in\R$, and stationary empirical law $\nu_N$,
+\begin{equation}\label{eq:loss}
+ \TV\left(\mathcal L\left(Z_N\left(\tfrac{\log N}{2\kappa}+s\right)\right),\nu_N\right)
+ \longrightarrow 2\Phi\left(\frac{e^{-\kappa s}|a(x)|\sqrt{v^\top\Sigma^{-1}v}}2\right)-1.
+\end{equation}
+The worst empirical-start profile is the same with $|a(x)|$ replaced by $\max(-a(0),a(1))>0$. Thus the center and constant-order window are exact. The formula also describes the full labeled server process for a deterministic all-empty or all-full start, or for an exchangeable start whose empirical vector converges in probability to $x$. For retrial without replacement the same limiting profile holds with the same parameters. No worst-start assertion is made for arbitrary nonexchangeable labeled starts.
+\end{theorem}
+\begin{proof}
+Both empirical chains are finite irreducible: each occupied class may lose a job at positive rate, and each nonfull class may receive one at positive rate. The fluid equation can be read as the Kolmogorov equation of the single-server occupation distribution with time-dependent rates: retrial uses a per-server birth rate $\lambda\sum s_C^j\in[\lambda,\lambda d]$, and power-of-$d$ has birth at level $k<C$ equal to $\lambda\sum_{j=0}^{d-1}s_k^{d-1-j}s_{k+1}^j$. Both have death rate $k$ at occupancy $k$. Thus the simplex is invariant.
+
+The Jacobian of $F$ has nonnegative offdiagonal entries on the simplex (nearest-neighbor terms and, for retrials, an additional nonnegative derivative through $s_C$). Its column sums equal $-1$ except the last, which equals $-1-\lambda d s_C^{d-1}$, since
+$\sum_k F_k=\lambda(1-s_C^d)-\sum_k s_k$.
+The mean Jacobian along the line segment between two solutions is a Metzler matrix with these column-sum bounds. Its linear differential equation preserves positivity and contracts the $\ell^1$ norm at least at rate 1, giving coordinatewise order preservation and
+$\|\varphi_x(t)-\varphi_y(t)\|_1\le e^{-t}\|x-y\|_1$.
+A unique equilibrium follows from contraction of the time-one map on the complete simplex: its fixed point is also fixed by every time shift by flow commutation.
+
+We need uniform entrance to a compact subset of the interior, to avoid using square-root rate smoothness at the boundary. For either drift
+$\dot s_k\ge \lambda s_{k-1}^d-(\lambda d+k)s_k$.
+Inducting from $s_0=1$ by the scalar integral inequality shows $s_k(t)$ has a strictly positive uniform lower bound over starts on $1\le t\le2$. On this interval, all per-server birth rates at nonfull levels and death rates at positive levels are bounded below by positive constants and above by fixed constants. In the time-inhomogeneous finite birth-death chain, the transition probability from any level to any other in this unit interval is bounded below: prescribe a nearest-neighbor path in at most $C$ disjoint subintervals, each with a specified jump and no other jumps, using the uniform bounds on the required rates and on the total rate. The distribution at time 2 thus has every occupation mass bounded below uniformly. Positive masses remain positive at every later finite time, by the no-jump lower bound, and $\pi$ is interior. At $\pi$ the Jacobian has strictly positive nearest-neighbor offdiagonal entries, hence is irreducible Metzler (the one-dimensional case is scalar). Perron--Frobenius applied to a positive shift or to its exponential gives a simple real eigenvalue strictly dominating the other real parts, with positive eigenvectors. Summing $Av=-\kappa v$ and using the column sums gives
+$\kappa=1+\lambda d\pi_C^{d-1}v_C>1$.
+
+For the uniform deterministic expansion, write $\delta_x=\varphi_x-\pi$, $\delta_x'=A\delta_x+R(\delta_x)$ with $R=O(|\delta_x|^2)$. Choose $\gamma\in(\kappa/2,\kappa)$. Linear exponential stability and variation of constants imply $\sup_x|\delta_x(t)|\le C e^{-\gamma t}$: all starts enter a small neighborhood in uniformly bounded time by the global contraction, and inside it the nonlinear remainder can be absorbed using the exponential bound for $e^{tA}$ with exponent between $\gamma$ and $\kappa$ and Gronwall. Then
+\[
+ a(x)=\ell^\top(x-\pi)+\int_0^\infty e^{\kappa u}\ell^\top R(\delta_x(u))\,du
+\]
+exists uniformly and is continuous, by the integrable rate $2\gamma>\kappa$. Variation of constants on the complementary invariant subspace, whose eigenvalues have real parts strictly less than $-\kappa$, shows its contribution after multiplying by $e^{\kappa t}$ tends uniformly to zero (split the integral at large fixed $u$, with scaled forcing integrable). This gives the uniform expansion. Order preservation gives monotonicity of $a$. For the full extreme $\delta_1(t)\ge0$ is nonzero at every finite time (backward uniqueness excludes finite hitting of the equilibrium), so $p(t)=\ell^\top\delta_1(t)>0$ and $|R(\delta_1(t))|\le Cp(t)^2$ by positivity of $\ell$. Thus $p'\ge-\kappa p-Cp^2$ and integration of $p'/p$ yields a strictly positive lower bound for $e^{\kappa t}p(t)$ since $\int_0^\infty p<\infty$. The same proof for $-\delta_0$ gives $a(0)<0$.
+
+On the compact interior the polynomial rates and their derivatives are smooth and positive, their square roots are locally Lipschitz, and the equilibrium is hyperbolically stable. Prodhomme's conditions thus apply in the open interior basin; the process is nonexplosive and its rates may be defined arbitrarily nonnegative and bounded outside its state space without affecting it. The jump set $\{\pm e_k\}$ generates the full lattice. For arbitrary empirical initial states, on the fixed interval $[0,2]$ the density martingale representation has bounded jumps of order $1/N$ and bracket order $1/N$ on this interval (total rate bounded by $CN$). Doob and Gronwall imply
+$\E\sup_{t\le2}|Z_N(t)/N-\varphi_{x_N}(t)|^2\le C/N$ uniformly. Consequently $Z_N(2)/N$ lies with high probability in a fixed compact subset of the interior. Condition on it and apply Prodhomme at subsequent times. The random initial perturbation at time 2 has no effect on the eventual scaled trajectory mean, because the $\ell^1$ contraction bounds it by
+\[
+ e^{-(t-2)}\sqrt N\,|Z_N(2)/N-\varphi_{x_N}(2)|_1=o_{\PP}(1)
+\]
+for $t\to\infty$. The weak Gaussian limits used by Theorem~\ref{thm:profile} therefore hold uniformly over arbitrary simplex starts even though the source's smoothness is used only in the interior.
+
+For the stationary target, take $t=\log N$, when the deterministic deviation is $O(N^{-1})$ uniformly by global contraction. The conditional-source approximation and smoothing show that the jittered transition laws tend to $\NN(0,\Sigma)$ uniformly over initial states (otherwise take a violating sequence). Mixing over stationary initial states yields the same jittered TV stationary approximation. Apply \eqref{eq:profile} at $t_N=(\log N)/(2\kappa)+s$; its drift mean tends to $e^{-\kappa s}a(x)v$. This proves \eqref{eq:loss}. Compact subsequence selection gives the worst empirical upper bound using monotonicity of $a$, and the empty and full states give the sharp lower bound. For an exchangeable random initial state with empirical convergence in probability to $x$, conditioning on the empirical state and the uniform sequential approximation (or applying the weak Gaussian and smoothing argument to the tight mixture) gives the same limiting law. The full labeled chain is permutation invariant and irreducible, hence its stationary law is exchangeable. An exchangeable time law is uniform within each orbit of the empirical vector; TV for two such laws equals TV of their empirical vectors. This proves the stated labeled conclusions.
+
+Finally consider retrials without replacement. From \cite[Section 2]{CJPB}, the finite-$N$ arrival factor $g(s_C)=\sum_{j=0}^{d-1}s_C^j$ is replaced by
+\[
+ g_N(u)=\sum_{j=0}^{d-1}\frac{(Nu)_j}{(N)_j}\frac{N}{N-j},
+\]
+where falling factorials are evaluated at integer $Nu$. For fixed $d$, uniformly over the lattice, $g_N-g=O(N^{-1})$ and both are at least one. The nonzero birth-rate ratios are therefore $1+O(N^{-1})$, with the zero transitions and death rates unchanged. The jump likelihood relative entropy over a horizon $O(\log N)$ is $O(\log N/N)$, since total birth rate is $O(N)$ and each relative-intensity KL cost is quadratic of order $N^{-2}$. Thus path TV tends to zero uniformly over starts. Starting from the without-replacement stationary law and comparing the endpoint at $\log N$ with uniform mixing for with replacement also gives TV proximity of the two stationary laws. Both processes consequently have the same limiting profile. The unit service rate is only a time convention; for service rate $\mu$, use time $\mu t$ and offered load $\lambda/\mu$.
+\end{proof}
+
+\section{A finite jump chain with no centered constant-order profile}
+The trajectory formula can be strictly more informative than a scalar profile. A concrete example uses the square of count states $[-N,N]^2\cap\Z^2$, density coordinates $(x,y)$, and jumps $\pm e_1,\pm e_2$ of rates $N\beta$ with
+\[
+ \beta_{+1}=(1-x)(2+y),\quad \beta_{-1}=(1+x)(2-y),\qquad
+ \beta_{+2}=(1-y)(2-x/2),\quad \beta_{-2}=(1+y)(2+x/2).
+\]
+All allowed nearest-neighbor transitions have positive rates, and outward boundary rates vanish. The chain is finite irreducible and the ODE is linear with strictly inward drift on the square boundary:
+\[
+ A=\begin{pmatrix}-4&2\\-1&-4\end{pmatrix},\qquad D=4I,\qquad
+ \Sigma=\begin{pmatrix}19/36&1/18\\1/18&35/72\end{pmatrix}.
+\]
+The displayed covariance is checked directly by $A\Sigma+\Sigma A^\top+D=0$. The origin is exponentially stable, the positive smooth rates and full lattice conditions hold in the interior, and we may use Prodhomme there. The stationary scaled law is tight by an elementary Lyapunov argument: with $M>0$ satisfying $A^\top M+MA=-I$, the generator applied to the density quadratic $u^\top Mu$ is $-|u|^2+O(N^{-1})$ uniformly on the square, by exact linear drift and bounded jumps. Stationarity gives $\E N|u|^2\le C$. The same local OU invariance and short-time smoothing argument as in Theorem~\ref{thm:profile} gives stationary jittered TV convergence to $\NN(0,\Sigma)$.
+
+Start deterministically at $(\lfloor N/2\rfloor,0)$ and let $d_N(t)$ be the TV distance to stationarity. Put $\omega=\sqrt2$, $B=A+4I$ and
+$R(\theta)=\cos\theta\,I+\sin\theta\, B/\omega$; then $B^2=-\omega^2 I$ and $e^{tA}=e^{-4t}R(\omega t)$. With $x_*=(1/2,0)$ and $q(\theta)=|\Sigma^{-1/2}R(\theta)x_*|$, \eqref{eq:profile} gives, for any bounded sequence $s_N$,
+\begin{equation}\label{eq:rotate}
+ d_N((\log N)/8+s_N)
+ =2\Phi\left(\frac{e^{-4s_N}q(\omega(\log N)/8+\omega s_N)}2\right)-1+o(1).
+\end{equation}
+The rounding of the initial vector is negligible. The function $q$ is bounded above and away from zero, and $q^2$ is a constant plus sine and cosine of $2\theta$. Since $R(\theta)x_*=(\cos\theta/2,-\sin\theta/(2\omega))$ and $\Sigma^{-1}$ has a nonzero offdiagonal entry, its sine coefficient is nonzero. Thus $q$ has minimal period $\pi$. Formula \eqref{eq:rotate} yields constant-order cutoff at $(\log N)/8$.
+
+\begin{corollary}[No bounded-window profile under any centering]
+For this starting state, there do not exist centers $b_N$ and positive windows $w_N$ with $0<\inf_N w_N\le\sup_N w_N<\infty$ such that $d_N(b_N+s w_N)$ converges for every real $s$ to a function $f$ having $f(-\infty)=1$ and $f(+\infty)=0$.
+\end{corollary}
+\begin{proof}
+Suppose such a profile exists. The offsets $r_N=b_N-(\log N)/8$ must be bounded. Otherwise a subsequence of offsets tending to $+\infty$ or $-\infty$, using monotonicity of distance in time and \eqref{eq:rotate} at fixed large signed offsets, would give the identically zero or one limit for all finite $s$, violating the endpoint conditions. Extract convergent triples $(r_N,w_N,\omega b_N\bmod\pi)\to(r,w,\theta)$. Each limit triple gives the same profile
+$2\Phi(e^{-4(r+sw)}q(\theta+\omega sw)/2)-1$.
+Two equal profiles must have the same $w$: invert $\Phi$ and divide the logarithm of the positive norm argument by $s$ as $s\to+\infty$, using boundedness of $q$. Then integrate the squared argument multiplied by $e^{8sw}$ over one period $\pi/(\omega w)$ to deduce equality of $r$. Equality of the phase modulo $\pi$ follows from the minimal period of $q$. Thus all triples have the same limit. In particular $\omega(\log N)/8\bmod\pi$ would converge, which is impossible, since its unreduced values increase unboundedly with increments tending to zero and hence have every phase subsequential. This proves the assertion.
+\end{proof}
+Analogous rotation criteria for small-noise diffusions are known \cite{BJ,BHP}; this is an explicit rational, finite density-dependent lattice realization. The obstruction concerns only constant-order windows; increasingly coarse windows may yield step-function profiles. It concerns this fixed starting state, not a claim about the maximum over all starts.
+
+\begin{thebibliography}{10}
+\bibitem{Corujo} J. Corujo, \emph{On the spectrum and ergodicity of a neutral multi-allelic Moran model}, ALEA 20 (2023), 505--546, Theorem 1.13 (TV profile for $p=0$). DOI 10.30757/ALEA.v20-18.
+\bibitem{HLR} R. He, M. J. Luczak and N. Ross, \emph{Cutoff for the logistic SIS epidemic model with self-infection}, Adv. Appl. Probab. 57 (2025), 1456--1483; arXiv:2407.18446.
+\bibitem{BBL} A. D. Barbour, G. R. Brightwell and M. J. Luczak, \emph{Convergence to equilibrium for density dependent Markov jump processes}, arXiv:2505.12926 (2025), Theorem 1.2. \url{https://arxiv.org/abs/2505.12926}.
+\bibitem{Pro} A. Prodhomme, \emph{Strong Gaussian approximation of metastable density-dependent Markov chains on large time scales}, Stochastic Processes Appl. 160 (2023), 218--264; arXiv:2010.06861v3, Theorem 1.1 and Proposition 3.3. \url{https://arxiv.org/abs/2010.06861v3}.
+\bibitem{BLX1} A. D. Barbour, M. J. Luczak and A. Xia, \emph{Multivariate approximation in total variation, I: equilibrium distributions of Markov jump processes}, Ann. Probab. 46 (2018), 1351--1404.
+\bibitem{BLX2} A. D. Barbour, M. J. Luczak and A. Xia, \emph{Multivariate approximation in total variation, II: discrete normal approximation}, Ann. Probab. 46 (2018), 1405--1440.
+\bibitem{BJ} G. Barrera and M. Jara, \emph{Thermalisation for small random perturbations of dynamical systems}, Ann. Appl. Probab. 30 (2020), 1164--1208.
+\bibitem{BHP} G. Barrera, M. A. H\"ogele and J. C. Pardo, \emph{The cutoff phenomenon in total variation for nonlinear Langevin systems}, Electron. J. Probab. 26 (2021), DOI 10.1214/21-EJP685.
+\bibitem{CJPB} D. Cuesta, M. Jonckheere, B. Prabhu and O. Brun, \emph{Retrials in Loss Systems: Mean-Field Analysis, Erlang Bounds, and Power-of-d Comparison}, arXiv:2611.06267v1 (2026), Sections 2 and 5. \url{https://arxiv.org/abs/2611.06267v1}.
+\end{thebibliography}
+\end{document}
+
