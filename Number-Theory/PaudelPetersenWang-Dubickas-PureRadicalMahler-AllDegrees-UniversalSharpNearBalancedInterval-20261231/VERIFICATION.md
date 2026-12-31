@@ -1,0 +1,8 @@
+# Verification
+
+- Exact primary Paudel–Petersen–Wang arXiv:2612.23435v1 Theorem 1.1 and Dubickas Rev. Mat. Iberoam. 39 (2023), 269–282 DOI 10.4171/RMI/1331 distinct earlier scopes credited. Earlier all-even and pure cubic results linked immutably.
+- Fresh root and prior reviewer mathematical HARD on exact all-degree proof. Independent checks cover degree including composite, order and discriminant index, tame total ramification, distinct geometric-sum embeddings, even real shift and rotation, Fourier inversion, integer minors, exact reduced rational geometric progression denominator, contradiction and nonreal-product lower, squarefree rectangular density and both exponent endpoints.
+- Even and odd parity handled differently: exact sharp order b h^(d−2) for even degree and b h^(d−1) for odd. The interval [1/(2d−2),1/(d−1)] is NOT asserted to exhaust the possible growth exponents for degrees ≥4.
+- Two-pass LaTeX without warnings and rendered pages visually inspected.
+- Additional fresh independent proof-lane HARD on exact 8160-byte freeze: tame ramification by d|e, index and discriminant, geometric quotient conjugates, even sign automorphism, max nonreal product, DFT positive integer minors and reduced ratio denominator, rectangle and fixed-offset endpoint all independently reconstructed. Root, prior, and proof lane agree.
+- Direct raw WRS index (14,045 records) exact pure-radical/Mahler, Dubickas, and 2612.23435 returned zero. Focused historical/current source gate found the conditional even-degree interval in Paudel–Petersen–Wang and the single exponent 1/d in Dubickas, credited, and no matching all-degree near-balanced interval. Earlier repository even-degree and cubic packets specifically credited, no new claim for those results.
