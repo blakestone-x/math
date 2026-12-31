@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\title{The sharp iterated-logarithm cost of universal prime repair\\
+\large A computable adversarial baseline}
+\author{Blake Stone\\\small Independent research with substantial AI assistance}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A prior ultrathin deletion theorem repairs countably many arbitrary prescribed deterministic baselines in every residue modulus at reciprocal-prime cost \(O(\log^* X\,\tau(\log^*X+O(1)))\) for an arbitrarily slowly divergent nondecreasing multiplier \(\tau\).
+We prove that a divergent multiplier is necessary: one computable integer baseline cannot be repaired simultaneously in all moduli by any prime set of cost \(O(\log^*X)\). In fact its cost divided by \(\log^* X\) must tend to infinity. For a single fixed modulus \(q\), the same baseline forces a lower limit of at least \((1-1/q)/2\). The proof enumerates finite prime prefixes in successively dominating integer intervals and applies the uniform Erd\H{o}s--Ruzsa small sieve. This is a sharp universal-repair threshold, not a lower bound for repairing completely multiplicative baselines or full prime-factor counts.
+\end{abstract}
+
+\section{The threshold}
+For \(Q\) a set of rational primes write
+\[
+ R_Q(X)=\sum_{p\le X,\ p\in Q}\frac1p,\qquad
+ \Omega_Q(n)=\sum_p1_Q(p)v_p(n),\qquad
+ \omega_Q(n)=\sum_{p\mid n}1_Q(p).
+\]
+Use \(\log^* x\) for the number of iterated natural logarithms needed to reach a fixed bounded positive threshold. Fix either count \(A_Q=\Omega_Q\) or \(A_Q=\omega_Q\).
+
+The prior theorem [1] establishes the following upper bound, simultaneously for any countable family of prescribed deterministic baselines (and much more general polynomial and prime-index arguments). For each nondecreasing \(\tau(s)\to\infty\), with \(0<\tau(s)\le s\), there is a single \(Q\) for which adding \(A_Q(n)\) repairs all the prescribed finite cyclic-group sequences to full block normality and
+\[
+ R_Q(X)=O\bigl(\log^*X\,\tau(\log^*X+O(1))\bigr).
+\]
+The expression comes from an Abel coordinate for iterated logarithms. Our result below tests the optimality of this cost for arbitrary prechosen baselines, already on ordinary integer arguments.
+
+\begin{theorem}
+For either count \(A\), there exists one fixed computable integer-valued function \(b(n)\) such that:
+\begin{enumerate}
+\item If \(b(n)+A_Q(n)\) has uniform marginal residue frequencies modulo a fixed \(q\ge2\), then
+\[
+ \liminf_{X\to\infty}\frac{R_Q(X)}{\log^* X}\ge\frac{1-1/q}{2}.
+\]
+\item If \(b(n)+A_Q(n)\) has uniform marginal residue frequencies modulo every integer \(q\ge2\), then
+\[
+ \lim_{X\to\infty}\frac{R_Q(X)}{\log^*X}=+\infty.
+\]
+\end{enumerate}
+The same baseline works for all \(q\) for the chosen count. For subtraction, reverse its sign. The claim only requires one-coordinate uniformity, so applies a fortiori to normality.
+\end{theorem}
+Thus in the simultaneous all-moduli version the reciprocal-cost scale is sharp: any arbitrarily slowly divergent multiplier in the upper theorem suffices, but a bounded multiplier cannot suffice for all prescribed baselines. This is a threshold statement, not an exact asymptotic optimal cost for each individual baseline. It does not prove a divergent multiplier necessary for a single fixed modulus.
+
+\section{Proof}
+Choose an integer \(Y_2\ge10\) and for \(j\ge2\) define
+\[
+ M_j=2^{\pi(Y_j)},\qquad R_j=j^2,\qquad
+ Y_{j+1}=Y_j R_j^{M_j}.
+\]
+Enumerate all \(M_j\) subsets \(T\) of primes up to \(Y_j\) in a fixed order. Partition the integers in \((Y_j,Y_{j+1}]\) into the \(M_j\) intervals with endpoints
+\[
+ Y_j,\quad Y_jR_j,\quad Y_jR_j^2,\quad\ldots,\quad
+ Y_jR_j^{M_j}.
+\]
+On the interval corresponding to \(T\), set \(b(n)=-A_T(n)\). Set \(b(n)=0\) on the finite initial part. This is a fixed computable integer function: finite prime enumeration, endpoint computation, and factorization suffice. No efficiency claim is needed. It is chosen before \(Q\) and encodes every possible prefix, rather than selecting a baseline adaptively from \(Q\).
+
+Fix any prime set \(Q\). In each stage \(j\), consider the interval corresponding to its true prefix \(T_j=Q\cap[2,Y_j]\), and let \(N_j\) be its right endpoint. At most \(N_j/R_j\) of the positive integers up to \(N_j\) are before this interval. For all \(n\) in it,
+\[
+ b(n)+A_Q(n)=A_{Q\cap(Y_j,N_j]}(n).
+\]
+Define the stage reciprocal cost
+\[
+ d_j=\sum_{Y_j<p\le Y_{j+1},\ p\in Q}\frac1p.
+\]
+Any integer up to \(N_j\) avoiding all those primes has zero tail label, irrespective of multiplicities; primes greater than \(N_j\) cannot divide it. By the elementary union bound, the fraction avoiding them is at least \(1-d_j\), since each prime contributes a fraction at most \(\lfloor N_j/p\rfloor/N_j\le1/p\). Subtracting the fraction before the selected interval gives, for every modulus \(q\),
+\[
+ \frac{\#\{n\le N_j:b(n)+A_Q(n)\equiv0\pmod q\}}{N_j}
+ \ \ge\ 1-d_j-\frac1{j^2}.
+\]
+If the residues are uniform modulo \(q\), the left side tends to \(1/q\), because \(N_j\to\infty\). Hence \(d_j\ge1-1/q-o(1)\) for every sufficiently large stage. Summing,
+\[
+ R_Q(Y_j)\ge(1-1/q-o(1))j. \tag{1}
+\]
+
+For stronger simultaneous lower bounds use the uniform small sieve of Erd\H{o}s and Ruzsa [2, Theorem 1, equations (1.1)--(1.4) and (3.1)]: for each finite constant \(K\), there exists \(c(K)>0\) such that any set of primes with reciprocal sum at most \(K\) leaves at least \(c(K)x\) positive integers up to \(x\) avoiding all these primes. The constant is independent of \(x\) and of the prime set. One may take a smaller constant if using strict endpoint conventions. If \(d_j\le K\) along infinitely many stages, apply that theorem to \(Q\cap(Y_j,N_j]\) and \(x=N_j\); its reciprocal sum is at most \(K\). After subtracting the fraction \(1/j^2\) of earlier integers, a fraction at least \(c(K)-1/j^2\) has \emph{integer} value \(b(n)+A_Q(n)=0\). Choose one fixed modulus \(q\) with \(1/q<c(K)/2\). This contradicts marginal uniformity modulo that \(q\) along the corresponding endpoints. Consequently \(d_j\to\infty\) when every modulus is repaired, giving
+\[
+ R_Q(Y_j)/j\to\infty. \tag{2}
+\]
+
+Finally the sequence of endpoints has controlled iterated-logarithm growth. Indeed
+\[
+ \log Y_{j+1}
+ =\log Y_j+2^{\pi(Y_j)}2\log j\le \exp(Y_j)
+\]
+eventually, using \(\pi(Y_j)\le Y_j\), \(\log2<1\), and \(Y_j\gg j\). It follows that \(\log\log Y_{j+1}\le Y_j\), so \(\log^*Y_{j+1}\le2j+O(1)\). For any \(X\in[Y_j,Y_{j+1})\), use \(R_Q(X)\ge R_Q(Y_j)\) and \(\log^*X\le2j+O(1)\) in (1) and (2). Both conclusions of the theorem follow.
+
+\section{Scope and an arbitrary-slow contrast}
+The lower bound exploits arbitrary deterministic baselines; the constructed function is interval dependent. There is no claim it is completely additive, multiplicative, or zero entropy. In particular it does not give a lower on the cost of normalizing the full-prime \(\Omega\) or \(\omega\) counts by deleting primes. Nor does it contradict a priori results about zero-entropy test sequences.
+
+For contrast, when no arbitrary baseline is imposed, the sparse labels themselves can have arbitrarily slowly divergent reciprocal mass in the ordinary-integer and fixed-prime-seed settings. This is a corollary of the earlier prescribed-support random thinning and marked sieve arguments [3,4]. Given any nondecreasing \(B(X)\to\infty\), choose successive disjoint active prime intervals \([a_j,d_j]\) starting beyond the previous endpoint and with \(B(a_j)\ge j^2\). Use retention probability \(1/\log\log p\) only on these intervals; choose \(d_j\) minimally so that the expected reciprocal mass in each is at least 1. It is \(1+o(1)\), since the weight of a single prime tends to zero. Weighted Chebotarev Mertens implies the expected mass of each fixed positive-density class \(C\) on such an interval is \(\delta_C+o(1)\) as \(a_j\to\infty\). Thus each class mass diverges. The centered series has summable variance, giving these divergences simultaneously for all countably many classes and \(R_Q(X)=O(j)+O(1)\) throughout stage \(j\) and its following gap; hence \(R_Q(X)\le B(X)\) eventually.
+
+The global probability profile is bounded by \(1/\log\log p\), so the untruncated tail control of [3,4] applies unchanged (only its supremum beyond the cutoff is used). The deterministic marked local model, applied to the realized sparse \(Q\), uses divergence of the visible class masses up to the growing subpolynomial cutoff, with finite low-prime residue conditioning. This gives the earlier full-rank scalar criteria and multiplicity coset laws at ordinary integers and fixed shifts of one prime seed. It is not a claim of arbitrary-slow repair of full-prime counts, arbitrary baselines, or actual consecutive prime indices. The contrast is specifically a quantifier distinction, not a new generic thinning mechanism.
+
+Pouly [5] proves preservation of existing normality under finite reciprocal-cost surgery, programmable rare words, and optimal adaptive local-run repair. Klurman--Mangerel--Ter\"av\"ainen [6, Theorem 2.1 and Corollary 2.2] prove binary affine cancellation for every relative-density-zero divergent sparse prime set, with orthogonality to all zero-entropy deterministic sequences. Neither result concerns the present arbitrary prechosen adversarial baseline. The full uniform-root ordinary-integer normality results of K\'atai, Fish, and Najnudel [7--9] are also antecedents. The small sieve and finite enumeration mechanisms are classical; the contribution here is their application to the sharp iterated-logarithm cost in the universal repair problem of [1].
+
+\section*{References}
+[1] B. Stone, \emph{Normality by ultrathin prime deletion}, research repository (2026), immutable link in verification notes.
+
+[2] P. Erd\H{o}s and I. Z. Ruzsa, \emph{On the small sieve. I. Sifting by primes}, J. Number Theory 12(3) (1980), 385--394, doi:10.1016/0022-314X(80)90032-3.
+
+[3] B. Stone, \emph{Universal prime thinning and untruncated polynomial normality}, research repository (2026).
+
+[4] B. Stone, \emph{Polynomial prime labels at prime seeds}, research repository (2026).
+
+[5] B. Pouly, \emph{Sparse prime surgery in completely multiplicative sequences}, Hexagon 2610.00336v1 (2026).
+
+[6] O. Klurman, A. P. Mangerel and J. Ter\"av\"ainen, \emph{On Elliott's conjecture and applications}, Proc. London Math. Soc. 133(3), e70205, doi:10.1112/plms.70205; arXiv:2304.05344v2.
+
+[7] I. K\'atai, \emph{On random multiplicative functions}, Acta Sci. Math. (Szeged) 33 (1972), 81--89.
+
+[8] A. Fish, \emph{Random Liouville functions and normal sets}, Acta Arith. 120 (2005), arXiv:math/0509315.
+
+[9] J. Najnudel, \emph{On consecutive values of random completely multiplicative functions}, arXiv:1702.01470v2.
+\end{document}
