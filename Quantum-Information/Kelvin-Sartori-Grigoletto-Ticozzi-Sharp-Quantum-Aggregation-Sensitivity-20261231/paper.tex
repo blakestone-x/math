@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,lmodern}
+\allowdisplaybreaks
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\newcommand{\dn}{\Vert\cdot\Vert_\diamond}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\mathcal L}
+\title{Embedding sensitivity and sharp environment-dimension amplification in quantum aggregation}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}
+\maketitle
+\begin{abstract}
+We establish a noncommutative analogue of embedding sensitivity for finite-dimensional quantum channels reduced by direct sums of partial traces. The diamond-norm aggregation defect is bounded by the sensitivity times the maximum environment dimension, plus a separate coherence term. Explicit measure-and-prepare channels show that the dimension factor is sharp for every fixed reference, while Fourier conjugation shows that coherence cannot be ignored. An alternative sensitivity defined over full reduction fibers yields a dimension-free comparison.
+\end{abstract}
+\section{Setting}
+The classical aggregation analysis of Sartori, Grigoletto and Ticozzi~\cite{sgt} (Corollary 2, Proposition 4, and the question in Section VII) motivates the following finite-dimensional discrete-time problem. Let
+\[
+ H=\bigoplus_{i=1}^r(A_i\otimes B_i),\qquad
+ \mathcal A=\bigoplus_{i=1}^r\End(A_i),
+\]
+with nonzero finite-dimensional factors. Let $P_i$ be the block projections, $D(X)=\sum_iP_iXP_i$, and let
+\[
+ R(X)=\bigoplus_i\Tr_{B_i}(P_iXP_i).
+\]
+Both $D$ and $R$ are completely positive trace preserving (CPTP).
+The factor-state section construction is established in earlier quantum model reduction~\cite[Section IV-A, Eqs.\ (9)--(10), and Theorem 1]{gt}. We use its following exhaustive formulation:
+\[
+ J_\tau(\oplus_i X_i)=\oplus_i(X_i\otimes\tau_i),
+\]
+where $\tau_i$ are arbitrary density matrices on $B_i$. These are all CPTP right inverses of $R$. Indeed, for an input state supported in block $i$, positivity and $RJ=\mathrm{id}$ force the output to be supported in that block. The normalized Choi state of the resulting restriction has pure maximally entangled marginal on its output $A_i$ and input reference. Positivity forces a state with a pure marginal to factor across that marginal and its complement. Thus this Choi state equals the maximally entangled state tensored with some density $\tau_i$; the Choi correspondence gives the displayed section. Linearity and the fact that states span each matrix block complete the proof.
+
+Let $\Phi:\End(H)\to\End(H)$ be CPTP, and write $L=R\Phi$, $F_\tau=LJ_\tau$. We use the diamond norm with unnormalized trace norm (no factor of $1/2$). Define
+\[
+ \Delta=\sup_{\tau,\sigma}\|F_\tau-F_\sigma\|_\diamond,\quad
+ \Xi=\|L(I-D)\|_\diamond,\quad
+ M_\tau=L-F_\tau R,\quad b=\max_i\dim B_i.
+\]
+Thus $\Delta$ is the diameter of the section-induced channels, and $\Xi$ is the contribution of off-block coherence.
+
+\begin{theorem}
+For every reference section,
+\[
+ \tfrac12\max(\Delta,\Xi)\leq\|M_\tau\|_\diamond\leq b\Delta+\Xi.
+\]
+Moreover, if $L_i$ is the restriction of $L$ to block $i$,
+\[
+ \Delta=\max_i\sup_{\rho,\sigma}
+ \|L_i(\cdot\otimes\rho)-L_i(\cdot\otimes\sigma)\|_\diamond .
+\]
+The states in the last supremum may be restricted to pure states. The same supremum results when only faithful states are allowed. In particular, $\Delta=0$ holds exactly when $L=F_\tau R$ on block-diagonal inputs, and full exact aggregation holds exactly when $\Delta=\Xi=0$.
+\end{theorem}
+\begin{proof}
+For a map with direct-sum input, its diamond norm equals the maximum diamond norm of its block restrictions: with any auxiliary system, the trace norm of block-diagonal inputs is the sum of the block trace norms. The triangle inequality proves one direction and inputs supported in a single block prove the other. This proves the diameter identity; convexity gives the pure-state restriction and continuity the faithful-state assertion.
+
+Since $M_\tau J_\sigma=F_\sigma-F_\tau$, contractivity of CPTP sections and the triangle inequality imply $\Delta\leq2\|M_\tau\|_\diamond$. Also $R(I-D)=0$, so
+$\Xi=\|M_\tau(I-D)\|_\diamond\leq2\|M_\tau\|_\diamond$.
+
+For the upper bound fix block $i$, suppress its index, and put
+$N=L_i-L_i(\cdot\otimes\tau_i)\Tr_B$.
+For an orthonormal basis $(e_j)$ of $B$, the maps
+$X\mapsto N(X\otimes E_{jj})$ have diamond norm at most $\Delta$ because they are differences of section-induced maps. For $j\ne k$ let $Q_\pm$ project onto $(e_j\pm e_k)/\sqrt2$ and $Q_{\pm i}$ onto $(e_j\pm i e_k)/\sqrt2$. Then
+\[
+ E_{jk}=\tfrac12(Q_+-Q_-+i(Q_{+i}-Q_{-i})).
+\]
+Each difference of projections is a difference of states. Its trace is zero, hence both corresponding induced maps have diamond norm at most $\Delta$, so the same bound holds for the map with $E_{jk}$.
+For an arbitrary ancilla and matrix $X=\sum_{jk}X_{jk}\otimes E_{jk}$ (grouping the ancilla with $A$),
+\[
+ \|(N\otimes\mathrm{id})(X)\|_1
+ \leq\Delta\sum_{jk}\|X_{jk}\|_1
+ \leq(\dim B)\Delta\|X\|_1 .
+\]
+The last inequality follows first for $X=uv^*$ by Cauchy--Schwarz:
+\[\sum_{jk}\|u_jv_k^*\|_1=(\sum_j\|u_j\|)(\sum_k\|v_k\|)\leq(\dim B)\|u\|\|v\|.\]
+A singular-value decomposition proves it for arbitrary $X$. The direct-sum result and contractivity of $D$ now yield $\|M_\tau D\|_\diamond\leq b\Delta$. Finally $M_\tau=M_\tau D+L(I-D)$, giving the claimed upper bound. Setting the appropriate quantities to zero proves the equivalences.
+\end{proof}
+
+For a fixed channel and section, telescoping gives, for integers $t\geq0$,
+\[
+ \|R\Phi^t-F_\tau^tR\|_\diamond
+ \leq\min\{2,t(b\Delta+\Xi)\}.
+\]
+Indeed the difference is $\sum_{s=0}^{t-1}F_\tau^{t-1-s}M_\tau\Phi^s$, with all exterior factors CPTP. For time-dependent channels with a common $R$ and arbitrary chosen sections, the same product telescoping bounds the error by the sum of individual defects (or 2, whichever is smaller).
+
+\begin{theorem}[Refined coefficient]
+For a reference $\tau_i$ with eigenvalues $\lambda_{ij}$, let
+\[
+ c_i=\left\|{\bf1}{\bf1}^{\mathsf T}-\operatorname{diag}(\lambda_{ij})\right\|_{\mathrm{op}}.
+\]
+Then $\|M_\tau\|_\diamond\leq(\max_i c_i)\Delta+\Xi$.
+In particular choosing every reference maximally mixed gives
+$\|M_\tau\|_\diamond\leq (b-b^{-1})\Delta+\Xi$.
+\end{theorem}
+\begin{proof}
+In the eigenbasis of $\tau_i$, the diagonal matrix-unit map is the weighted sum of section differences with weights $\lambda_{ik}$, of which the term $k=j$ vanishes. Its norm is therefore at most $(1-\lambda_{ij})\Delta$. The off-diagonal estimate remains $\Delta$. For a rank-one input $uv^*$ put $\alpha_j=\|u_j\|$, $\beta_j=\|v_j\|$. The trace-norm bound previously used improves to
+\[
+ \Delta\,\alpha^{\mathsf T}({\bf1}{\bf1}^{\mathsf T}-\operatorname{diag}(\lambda_{ij}))\beta
+ \leq\Delta c_i\|u\|\|v\|.
+\]
+Use singular-value decomposition and the direct-sum argument as before. On a block of dimension $s$ with $\lambda_{ij}=1/s$, the coefficient matrix has eigenvalues $s-1/s$ and $-1/s$ (the latter with multiplicity $s-1$). Its operator norm is $s-1/s$ for $s\geq2$, and zero for $s=1$. The function $s-1/s$ is increasing, giving the global bound.
+\end{proof}
+
+\section{Sharpness and coherence}
+\begin{example}[Linear dimension amplification]
+Take a single block $A=B=\mathbb C^b$ with $b\geq2$. Set
+$\omega=b^{-1/2}\sum_j e_j\otimes e_j$ and $P=\omega\omega^*$.
+Use the POVM $\{P,I-P\}$, followed by preparation of two orthogonal pure states of $A$ and a fixed state of $B$. The success probability on input $X\otimes\tau$ is $\Tr(X\tau^{\mathsf T})/b$. Hence
+\[
+ \|F_\tau-F_\sigma\|_\diamond
+ =\frac{2}{b}\|\tau-\sigma\|_\infty,\qquad \Delta=2/b.
+\]
+For completeness, the diamond norm of the scalar functional $X\mapsto\Tr(HX)$ is $\|H\|_\infty$: with any ancilla, trace-norm duality pairs the extended output with an operator $Y$ of norm at most one, giving a pairing with $H\otimes Y$ of norm at most $\|H\|_\infty$; the opposite inequality follows by a singular-vector input. The fixed output difference has trace norm two, giving the equality above. Orthogonal pure states attain the diameter.
+
+On input $P$ the actual channel succeeds with probability one. Its reduced input is $I/b$, so the reference channel succeeds with probability $1/b^2$, for every $\tau$. Thus
+\[
+ \|M_\tau\|_\diamond\geq 2(1-b^{-2}),\qquad
+ \frac{\|M_\tau\|_\diamond}{\Delta}\geq b-b^{-1}.
+\]
+The refined bound shows equality for the maximally mixed reference in this example, and every other reference has ratio at least as large. Consequently for each $b\geq2$ the exact smallest universal coefficient for a suitably chosen reference, uniformly over single-block channels with environment dimension $b$ and $\Delta>0$, is $b-b^{-1}$. No dimension-independent multiple of section sensitivity suffices, even with no off-block coherence and even after choosing the best section.
+
+In fact the eigenvalue-dependent bound is sharp for every prescribed reference. Choose the paired coordinate bases so that $\tau=\operatorname{diag}(\lambda_j)$ on $B$, and let $\alpha$ be a unit nonnegative Perron eigenvector of $C={\bf1}{\bf1}^{\mathsf T}-\operatorname{diag}(\lambda_j)$. The matrix $C$ is symmetric and entrywise nonnegative, so its Perron eigenvalue equals $\|C\|_{\mathrm{op}}$. On the pure input defined by $u=\sum_j\alpha_j e_j\otimes e_j$, the actual success is $(\sum_j\alpha_j)^2/b$ and the predicted success is $\sum_j\lambda_j\alpha_j^2/b$. Thus the ratio of the trace-norm output error to $\Delta=2/b$ is exactly $\alpha^{\mathsf T}C\alpha=\|C\|_{\mathrm{op}}$. The refined upper bound is attained. This proves exact universal sharpness at each fixed reference when $\dim A=\dim B=b\geq2$ (and hence no better universal bound at that environment dimension).
+
+The unique eigenvalue vector minimizing this sharp coefficient is the uniform one: the Rayleigh quotient at $\boldsymbol{1}/\sqrt b$ equals $b-1/b$ for every probability vector $\lambda$. Equality in the largest-eigenvalue bound implies $\boldsymbol{1}$ is an eigenvector, so the row sums $b-\lambda_j$ must be constant, i.e.\ $\lambda_j=1/b$. Conversely the uniform eigenvalue vector gives equality.
+\end{example}
+
+\begin{example}[Coherence without section sensitivity]
+Take $r\geq2$ one-dimensional blocks $A_i=B_i=\mathbb C$ and conjugation by the discrete Fourier unitary. There is only one section, so $\Delta=0$. The normalized constant superposition is sent to a computational basis vector, whereas its reduction is uniform and the induced reduced channel preserves that uniform state. Consequently
+$\|M_\tau\|_\diamond=\Xi\geq 2(1-1/r)$.
+This independent obstruction survives when the environment dimensions are all one.
+\end{example}
+
+\section{Full-fiber sensitivity}
+A dimension-free replacement must see correlated and coherent states in the same reduction fiber. With the supremum over all finite ancillas $C$, define
+\[
+ \Delta_{\rm fib}=\sup_{\substack{\rho,\sigma\ {\rm states\ on}\ H\otimes C\\
+ (R\otimes\mathrm{id})\rho=(R\otimes\mathrm{id})\sigma}}
+ \|(L\otimes\mathrm{id})(\rho-\sigma)\|_1 .
+\]
+\begin{theorem}
+For every reference section,
+$\Delta_{\rm fib}/2\leq\|M_\tau\|_\diamond\leq\Delta_{\rm fib}$.
+Moreover $\Delta_{\rm fib}\geq\Delta$ and
+\[
+ \Delta_{\rm fib}=2\sup_{\substack{C,\ X=X^*\\(R\otimes\mathrm{id})X=0\\\|X\|_1\leq1}}
+ \|(L\otimes\mathrm{id})X\|_1.
+\]
+\end{theorem}
+\begin{proof}
+For each input state $\rho$, $(J_\tau R\otimes\mathrm{id})\rho$ is a state in the same fiber; applying the usual state-input diamond characterization for a difference of channels gives the upper bound. For a pair in the same fiber, $L(\rho-\sigma)=M_\tau(\rho-\sigma)$ with ancillas understood, and $\|\rho-\sigma\|_1\leq2$ gives the lower bound. Two sections applied to the same reduced ancillary state produce a permitted pair, proving $\Delta_{\rm fib}\geq\Delta$. Finally a Hermitian element of the kernel has trace zero. Its positive and negative Jordan parts have equal reductions and equal trace $\|X\|_1/2$. Normalizing both parts gives an admissible pair when $X\ne0$; conversely half a difference of such states is an admissible kernel element. This proves the identity.
+\end{proof}
+No finite ancilla size bound is asserted for this restricted optimization.
+
+\section{Scope and prior work}
+The direct-sum partial trace and factor-state lift are established model reduction machinery~\cite{gt}. The classical question motivating the present comparison appears in~\cite{sgt}. Controlled quantum model reduction~\cite{controlled} and approximate Lindblad reduction~\cite{lindblad} are related frameworks. The contribution here is the particular discrete-channel embedding diameter comparison, its sharp fixed-reference spectral coefficient and dimension amplification and coherence obstructions, and the full-fiber comparison. We make no priority claim for the underlying section construction, entangled state discrimination, or diamond-norm telescoping.
+
+\begin{thebibliography}{9}
+\bibitem{sgt} F. Sartori, T. Grigoletto and F. Ticozzi, \emph{From Aggregation to Approximate Algebraic Reductions of Finite Markov Chains}, \href{https://arxiv.org/abs/2612.48136v1}{arXiv:2612.48136v1}, Corollary 2, Proposition 4 and Section VII.
+\bibitem{gt} T. Grigoletto and F. Ticozzi, \emph{Model Reduction for Quantum Systems: Discrete-time Quantum Walks and Open Markov Dynamics}, \href{https://arxiv.org/abs/2307.06319v2}{arXiv:2307.06319v2}, Section IV-A, Eqs.\ (9)--(10), and Theorem 1.
+\bibitem{controlled} T. Grigoletto, L. Viola and F. Ticozzi, \emph{Model Reduction for Controlled Quantum Markov Dynamics}, \href{https://arxiv.org/abs/2510.25546}{arXiv:2510.25546}.
+\bibitem{lindblad} T. Grigoletto, A. Sarlette, F. Ticozzi and L. Viola, \emph{Approximate Reduced Lindblad Dynamics via Algebraic and Adiabatic Methods}, \href{https://arxiv.org/abs/2603.11982v2}{arXiv:2603.11982v2}.
+\end{thebibliography}
+\end{document}
