@@ -1,0 +1,8 @@
+# Research evidence
+
+- Király–Lau–Singh, Degree Bounded Matroids and Submodular Flows, IPCO 2008 LNCS 5035, 259–272: actual Theorem 2 and proof checked. For the upper-only problem a feasible fractional base LP is rounded to a matroid basis with additive violation at most Δ−1, where each element belongs to at most Δ upper-degree sets. Expanded Combinatorica 32 (2012), 703–720. This is entirely prior matroid optimization.
+- The coding application uses the projective minimum-weight vector matroid; the average over the inverse-transpose action of monomial code automorphisms is a feasible fractional vector because every orbit image is a basis. Transitivity sets all coordinate loads equal to w(n−k)/n. Incidence frequency equals the word weight w.
+- Rahmati-Asghar arXiv:2612.47795v1 Question 3.8 asks optimum participation, and source Proposition 3.7 gives conditional bound t(d+2). Ballico–Ravagnani Theorem17(1) for min dual weight and the companion complete Q4.3 d=1 spanning theorem are explicit inputs. The Hermitian affine automorphisms preserve total-degree evaluation and act transitively by an explicit translation.
+- Historical/current searches for min-dual-weight parity basis column bounds, transitive-code averaging and degree-bounded matroid methods found the prior rounding theorem but no exact coding formulation. Own repo exact term queries gave no relevant match. Scope is an application of KLS; no claim new matroid rounding, exact column optimum, fixed-direction improvement, or unconditional generation beyond d=1.
+
+The algorithm is polynomial in the explicit list of minimum-weight word representatives; enumeration of all minimum-weight words is not asserted polynomial for general input codes.
