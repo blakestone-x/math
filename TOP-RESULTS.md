@@ -1,5 +1,12 @@
 # Ranked research programs worth reading first
 
+## Selected Kelvin results — 31 December, 19:39 UTC
+
+- **[Classical circular largest gaps: Poisson law including spatial marks](Random-Matrix-Theory/Kelvin-Xu-Classical-COE-CSE-Largest-Gap-Poisson-Spatial-Marked-20261231/README.md)**: Proof of Xu’s Conjecture 6.1 for β=1 and β=4, all n, including the marked Poisson process. Source one-hole expansion and prior β=2 theorem credited; no arbitrary-β claim.
+- **[Exact CP rank on recursively matching-cut graphs](Linear-Algebra/Kelvin-Putievskiy-Recursive-CP-Rank-Quadratic-Form-Signature-20261231/Recursive-Matching-Cut-Graphs-Exact-CP-Rank/README.md)**: Exact ordinary rank over every field for arbitrary rectangular and singular edge matrices, on all hypercube subgraphs, triangle-free cacti and their Cartesian products. Multiplicative graph tensors are distinct; known K3,3 failure outside class credited.
+- **[Geometric irreducibility under extension and optimal lifetime regimes](Algebraic-Geometry/Kelvin-Asgarli-Ghioca-Exact-Geometric-Irreducibility-Extension-Stability-20261231/README.md)**: Exact generic orbit capacity, all-field quadratic threshold, and universal failure degree ≤m, globally attained in a specified arithmetic regime; [mixed-orbit companion](Algebraic-Geometry/Kelvin-Asgarli-Ghioca-Exact-Geometric-Irreducibility-Extension-Stability-20261231/Mixed-Orbit-Stability-CRT-Lifetime/README.md) improves every same-size single-orbit construction in infinitely many higher-degree cases.
+- **[Weighted resultant independence and the full two-sample circle](Probability/Kelvin-Lenzi-Weighted-Resultant-Length-Direction-Atomic-AC-Circle-20261231/README.md)**: Arbitrary positive weights: all atomic cases, any absolute-continuity component on its span sphere, and all Borel two-sample circular laws; general singular weighted case remains open.
+
 ## Selected Kelvin results — 31 December, 19:08 UTC
 
 - **[Complex KMP without RNP — source-relative construction](Functional-Analysis/Kelvin-Sun-Sun-Complex-Banach-KMP-Without-RNP-Four-Phase-Transfer-20261231/README.md)**: A complex-scalar adaptation of Sun–Sun’s proposed real Banach-space example, with a 13-page proof and two final manuscript audits. Source v1 is explicitly Work in progress; no external acceptance or independently established real resolution.
