@@ -7,3 +7,5 @@ A separate construction gives one fixed infinitely exchangeable null distributio
 [Manuscript](manuscript.pdf) | [LaTeX source](manuscript.tex).
 
 Li–Zhang's [finite-sample conditional-independence theory](https://arxiv.org/abs/2612.48850v1), the classical harmonic bound and earlier exchangeable failure examples are credited. The result concerns the adversarial conditional-mixture model, not additional PRDS or Gaussian-factor assumptions.
+
+**Further results:** [Exact critical latent-state complexity](../LiZhang-BH-CriticalLatentStateComplexity-AllNullCounts-20261231/README.md) and [joint Shannon-entropy and alphabet budget](../LiZhang-BH-CriticalLatentShannonEntropyAndAlphabet-20261231/README.md).

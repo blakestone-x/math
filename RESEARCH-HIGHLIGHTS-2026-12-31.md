@@ -4,6 +4,8 @@ Selected research from the mathematics pipeline. Each mathematical statement lin
 
 | Result | Contribution |
 | :--- | :--- |
+| [Topological metric amenability](Functional-Analysis/Megrelishvili-MetricAmenability-TopologicalGroups-BiUniformMeanCriterion-20261231/README.md) | Exact bi-uniform invariant-mean criterion for every Hausdorff topological group; ordinary amenability equivalent for all locally compact and SIN groups. |
+| [Anisotropic space-time quadratic killing](Mathematical-Physics/PaquinLefebvreHolcman-AnisotropicTimeDependentQuadraticKilling-JointExitRateAndFastestTrajectory-20261231/README.md) | Exact joint first-exit time and direction action and normalized fastest trajectory under singular/increasing/decreasing time hazard in an entirely absorbing ball. |
 | [Full-range smooth nonlocal occupation and bounded forcing](PDE/Kelvin-Foondun-Full-Range-Smooth-Stable-Like-Occupation-Bounded-Forcing-20261231/README.md) | Removes the order-above-one restriction for smooth occupation and bounded forcing; derivative-independent slab bounds for narrow order intervals. |
 | [Geometric matching cuts near three times connectivity](Geometry/Kelvin-Wang-Yost-Near-Three-Degree-Geometric-Matching-Cut-20261231/README.md) | Exact decomposability, unique matching cut, and one-dimensional relative similarity quotient for d≥18, 2d≤n≤3d−4, plus seeded ranges. |
 | [Complete Bernstein diffusivity](Probability/Kelvin-Zuo-Peres-Complete-Bernstein-Diffusivity-Spectral-Bounds-20261231/README.md) | Strict improved all-rate rational bounds, exact spectral moments and slow-rate coefficient criterion; critical 3/4 diffusivity exponent is prior. |

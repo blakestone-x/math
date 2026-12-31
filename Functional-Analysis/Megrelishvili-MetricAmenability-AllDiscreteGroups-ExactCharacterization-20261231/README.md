@@ -7,3 +7,5 @@ For every nonamenable discrete group, a universal counterexample uses two regula
 This completely characterizes the groups for which the embedding-sufficiency implication of Megrelishvili's Question 15.66 holds over these actions. Mitchell's classical constant-function characterization is credited.
 
 [Manuscript (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Technical verification](VERIFICATION.md)
+
+**Further generalization:** [Exact bi-uniform-mean characterization for arbitrary Hausdorff topological groups](../Megrelishvili-MetricAmenability-TopologicalGroups-BiUniformMeanCriterion-20261231/README.md), including ordinary amenability for all locally compact and SIN groups.
