@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Top-row first returns compute all Ferrers rowmotion orbit polynomials, with exact affine growth}
+\author{Kelvin research notes}
+\date{December 31, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}\maketitle
+\begin{abstract}
+For every nonempty ordinary Ferrers shape, we reduce rowmotion to a weighted first-return permutation on the ideals of the shape obtained by deleting its longest row. This computes the complete multiset of antichain-cardinality orbit polynomials, including the empty orbit, in a number of arithmetic operations linear in the reduced state count times the row count. For a fixed lower shape, increasing the longest row by the order of its lower rowmotion leaves the reduced permutation unchanged, and each orbit polynomial grows by an explicit affine increment.
+\end{abstract}
+\section{Setup and statement}
+Let \(\lambda=(a,b_1,\ldots,b_{k-1})\) be a nonempty Ferrers shape with \(a\ge b_1\), ordered coordinatewise. Its lower shape \(\lambda'=(b_1,\ldots,b_{k-1})\) deletes the longest, top row. An ideal is represented by its top row length \(i\) and lower ideal tuple \(x\in S=J(\lambda')\), where \(i\ge x_1\). For the empty lower shape put \(x_1=0\). Write \(Q\) for rowmotion on \(S\). Let \(m(x)=|\max x|\), the number of strict drops in its tuple with terminal zero.
+For a rowmotion orbit \(\mathcal O\) write \(F_{\mathcal O}(q)=\sum_{I\in\mathcal O}q^{|\max I|}\). The reconstruction question for the multiset of these polynomials is Tony Lee's \href{https://mathoverflow.net/questions/519995}{MO519995}. We give a forward algorithm, not an inverse theorem.
+\begin{theorem}
+The multiset of all \(F_{\mathcal O}\), with its empty-orbit member distinguished, can be computed using an explicit weighted permutation on \(S\). The algorithm uses \(O(k|S|)\) arithmetic operations and \(O(k|S|)\) storage; integer bit costs are separate.
+\end{theorem}
+\section{Direct top-full section}
+Define \(D:S\to S\) by ordinary rowmotion with the first-row minimal-complement generator suppressed. Explicitly, if \(x=(x_1,\ldots,x_{k-1})\), the lower minimal-complement generators have column
+\[
+ g_j=\begin{cases}
+ x_j+1&x_j<b_j,\quad j=1\text{ or }x_{j-1}>x_j,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+The next row lengths are the suffix maxima of the \(g_j\). For \(D\), set \(g_1=0\) before taking these maxima. This computation uses \(O(k)\) operations. On the empty lower shape, \(Q=D\) is the identity.
+The three full rowmotion cases are
+\[
+ (i,x)\longmapsto
+ \begin{cases}
+ (i+1,Q(x)),& i<a,\ i>x_1,\\
+ (i+1,D(x)),& i<a,\ i=x_1,\\
+ (u_1,u),\quad u=Q(x),&i=a.
+ \end{cases}
+\]
+Indeed the top generator is present and at column \(i+1\) whenever \(i<a\). The lower top generator is available precisely when the top is strictly longer, otherwise it is suppressed. In the first case the gap stays strict since \(Q(x)_1\le x_1+1\le i\). In the second case every remaining generator is at column at most \(x_1\), so \(D(x)_1\le x_1\) and the gap becomes strict. When \(i=a\) the top generator is absent; if \(x_1=a\) then necessarily \(b_1=a\) and the lower top generator is already absent, so the lower update is \(Q\) in all circumstances.
+Every full rowmotion cycle meets the section \(i=a\) because the top increments by one at each nonfull step. Identify this section with \(S\). Starting at \((a,x)\), put \(u=Q(x)\). If \(u_1=a\), the return is at once to \((a,u)\), with duration one. Otherwise put
+\[
+ v=D(u),\qquad d=a-u_1-1\ge0.
+\]
+The first step gives \((u_1,u)\), the second \((u_1+1,v)\), then exactly \(d\) further strict-gap steps bring the top to \(a\) again. Hence the first-return map and duration are
+\[
+ T_a(x)=Q^d(v),\qquad \tau_a(x)=d+2
+\]
+in this case. No earlier return is possible. The first return of a finite permutation on a section meeting every orbit is itself a permutation; its cycles correspond bijectively to full orbits.
+The antichain size of \((i,x)\) is \(m(x)+[i>x_1]\), since lower maximal elements remain maximal and the only possible extra maximal element is the top row end. Writing
+\[
+ H_d(v;q)=\sum_{t=0}^{d-1}q^{m(Q^t v)}
+\]
+for the lower prefix histogram, the exact roof polynomial counting states before the next return is
+\[
+ W_a(x;q)=
+ \begin{cases}
+ q^{m(x)+[a>x_1]},&u_1=a,\\[2pt]
+ q^{m(x)+[a>x_1]}+q^{m(u)}+q H_d(v;q),&u_1<a .
+ \end{cases}
+\]
+The contributions in the second case are respectively the top-full start, the diagonal state, and the \(d\) strict-gap states. Summing \(W_a\) along a cycle of \(T_a\) gives precisely its full \(F_{\mathcal O}\).
+The empty orbit begins at all zeros. Its next state has top length one and empty lower tuple; \(a-1\) strict steps later it reaches the first top-full state with lower tuple \(Q^{a-1}(\varnothing)\). Thus its member of the multiset is exactly identified. For \(k=1\) this yields the chain histogram \(1+aq\), as expected.
+\section{Complexity and deterministic indexing}
+Enumerate \(S\) once, compute the lower permutation \(Q\), its cycles, per-state cycle indices, and cycle prefix counts in the \(k\) possible lower antichain-size bins. For a query \(Q^d(v)\) use the cycle index modulo the cycle length. The polynomial \(H_d(v;q)\) is a quotient number of complete lower cycles plus at most two cyclic partial prefix differences, so it is available in \(O(k)\) operations, regardless of \(d\). Applying the return formula for each \(x\) and summing its polynomials along section cycles therefore uses \(O(k|S|)\) arithmetic operations and storage.
+A deterministic dense indexing scheme avoids any hashing assumption. For lower row lengths \(b_j\), let \(C_j(m)\) count valid suffix tuples starting at row \(j\) with first length at most \(m\); then
+\[
+ C_j(m)=\sum_{t=0}^{\min(m,b_j)}C_{j+1}(t),\qquad C_k(m)=1\quad(m\ge0).
+\]
+Set \(C_j(-1)=0\) and saturate at \(b_j\). Prefix sums tabulate these arrays in \(O(\sum_j b_j+k)\) arithmetic, at most \(O(|S|+k)\) because the lower cells have distinct nonempty principal ideals. The ascending lexicographic rank of a valid tuple \(x\) is \(\sum_j C_j(x_j-1)\): at each fixed prefix, every smaller current row choice admits exactly that number of suffixes. Array indices and return lookups thus cost \(O(k)\). All counts are exact integers; bit complexity and memory in bits additionally depend on their lengths. One can also apply the algorithm to the transpose and choose the smaller section, since transposition preserves the orbit polynomials.
+\section{Affine growth with a fixed lower shape}
+Fix \(\lambda'\), let \(R\) be the order of \(Q\), namely the least common multiple of lower cycle lengths, and take \(a>b_1\) (for the empty lower shape use \(b_1=0\)).
+\begin{theorem}
+The section permutation \(T_a\) is \(R\)-periodic in \(a\). For a residue representative \(a_0>b_1\), every section cycle \(C\) gives a family of full orbit polynomials
+\[
+ F_{C,a_0+nR}(q)=F_{C,a_0}(q)
+ +nq\sum_{x\in C}\frac{R}{\ell(v_x)}
+      F^{\mathrm{lower}}_{\mathcal O(v_x)}(q)
+ \quad(n\ge0),
+\]
+where \(v_x=D(Q(x))\) and \(\ell(v_x)\) is its lower orbit length. The distinguished empty orbit is tracked by the same fixed section cycle on each residue class. In particular the number of orbits is periodic and each labeled orbit length grows by \(nR|C|\).
+\end{theorem}
+\begin{proof}
+The immediate-return case cannot occur once \(a>b_1\). Changing \(a\) to \(a+nR\) increases \(d\) by \(nR\). Since \(Q^R\) is identity, the section map is unchanged at every \(x\). Each lower prefix histogram consequently increases by \(nR/\ell(v_x)\) complete lower orbit polynomials. The two initial roof weights remain \(m(x)+1,m(Q(x))\), giving the displayed formula after summing roofs. The empty index \(Q^{a-1}(\varnothing)\) stays fixed in the residue class. Evaluation at \(q=1\) gives length growth.
+\end{proof}
+This is an explicit coefficientwise affine dependence on the unbounded top-row parameter, with a finite periodic choice of labels. No claim that the order \(R\) is small, or that these spectra determine the shape, is needed.
+\subsection*{Chronological words and finite parameter classification}
+The same construction records chronological size words in compressed form. For each roof, the first two weights are fixed, and the remaining word is a prefix of the periodic lower orbit word of \(v_x\), with every size increased by one. Increasing \(a\) by \(nR\) appends \(nR/\ell(v_x)\) copies of that lower orbit word starting at \(Q^{d(a)}v_x\); the starting phase is unchanged. Concatenating these roofs along the fixed section cycle gives an exact repeated-block description of the full cyclic word, without expanding its repetitions.
+
+A further consequence concerns two fixed lower tails, with tops \(a\) and \(a+\delta\) for a fixed integer offset \(\delta\), once both exceed their respective lower maxima. Use the common period of the two lower permutations. In each residue class every labeled orbit polynomial is an affine coefficient vector in the nonnegative progression parameter \(n\), as is each distinguished empty-orbit polynomial. Equality of the latter is either identical along that class, impossible, or valid at a single \(n\). Equality of the full multisets is either identical along the class or holds at finitely many \(n\). Indeed, if the multiset of affine vectors itself agrees, equality is automatic. Otherwise every hypothetical matching at an equality point contains at least one pair of different affine vectors; each such pair can agree at most at one parameter value. Form the finite list of these pairwise intersection values and test multiset equality at each nonnegative integer candidate. If orbit counts differ, there are no candidates. Thus the exact equality set for these two fixed-tail families is a finite union of complete residue rays and finitely many exceptional parameter values (including the bounded initial range where both tops exist but one is not yet strictly longer). This is a finite procedure, not an assertion of practical complexity in the lower periods or a solution for varying tails.
+\paragraph{Related work and scope.}
+Classical rowmotion and rank/file promotion conjugacy are due to earlier work; see Striker--Williams, \href{https://arxiv.org/abs/1108.1172}{arXiv:1108.1172}, and the explicit recombination of Einstein--Propp, \href{https://doi.org/10.5802/alco.139}{Algebraic Combinatorics}. Our earlier \href{https://github.com/blakestone-x/math/tree/ee63ce8d160ba1a2c896a9827bde3ce6de3b6353/Combinatorics/Kelvin-Rowmotion-Pell-Gate-Structure-20261229}{double-hook gate construction} treats a special product-plus-redirect system. The present direct top-full return works for all ordinary Ferrers shapes, and computes entire antichain histograms, not merely length and first moment. A boundary-particle promotion section also gives reduced aggregate occupancy spectra; the direct construction above is sufficient for the stronger full-histogram algorithm, without a conjugacy or auxiliary marginal assumptions. Tony Lee's stated inverse problem, including the width-three empty-orbit criterion, remains open in general.
+\end{document}
