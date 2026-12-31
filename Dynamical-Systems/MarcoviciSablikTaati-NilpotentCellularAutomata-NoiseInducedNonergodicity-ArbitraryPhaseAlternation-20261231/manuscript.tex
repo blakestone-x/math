@@ -1,0 +1,126 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Pp}{\mathbb P}
+\title{Noise-induced nonergodicity of two-step nilpotent cellular automata:\\ arbitrarily many alternating ergodicity regimes}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer negatively Problem 5 of Marcovici, Sablik and Taati (2019), which asks whether every positive zero-range perturbation of a nilpotent cellular automaton is ergodic. The counterexamples forget every deterministic initial state in two steps, yet have nonergodic uniform memoryless perturbations. An explicit three-symbol example exists on the plane, and a finite-alphabet example exists already on the line. The construction separates robust data dynamics from independent noise-activated gates by spatial residue classes. With an empirical-frequency gate it produces arbitrarily many alternating open noise bands of uniform exponential ergodicity and nonergodicity, while the alphabet and nilpotency time remain fixed. This gives a partial answer to the realizable ergodicity-set question raised by Marsan, Sablik and T\"orm\"a (2026), without asserting exact transition locations or a complete characterization of all phase diagrams.
+\end{abstract}
+\section{Background and statements}
+A deterministic cellular automaton (CA) on $\mathbb Z^d$ with finite alphabet $A$ and finite neighborhood $N$ has a local map $t:A^N\to A$. It is nilpotent if a fixed finite iterate of the global map is constant on the entire configuration space. Uniform replacement noise of rate $\epsilon$ means that independently at every site and step, following the deterministic update the entire output symbol is replaced by a uniform alphabet symbol with probability $\epsilon$, and otherwise retained. On alphabet $S$ its single-site noise matrix is
+\[
+\theta(s,s')=(1-\epsilon)\mathbf1_{s=s'}+\epsilon/|S|.
+\]
+It is positive zero-range memoryless noise for $0<\epsilon\le1$ in the precise definition of \cite[Section 2.3]{MST}. Ergodicity of a probabilistic cellular automaton (PCA) means a unique invariant measure attracting every initial law in the weak topology. Uniform ergodicity is uniform convergence over initial laws on every fixed finite cylinder.
+
+Marcovici, Sablik and Taati \cite[Section 6, Problem 5]{MST} ask whether every positive zero-range perturbation of a nilpotent CA is ergodic. Their Theorem 3.9 proves uniform ergodicity for sufficiently small perturbations of each fixed nilpotent CA.
+\begin{theorem}\label{thm:exist}
+There is a three-symbol CA $F$ on $\mathbb Z^2$ with $F^2$ constant whose uniform replacement perturbation is nonergodic and has at least two invariant measures. There is a finite-alphabet counterexample with $F^2$ constant on $\mathbb Z$ as well. In both cases the same fixed CA can be made uniformly exponentially ergodic for noise near 0 and near 1, and nonergodic on an open intermediate interval.
+\end{theorem}
+Our construction uses classical robust CA as inputs, neither a new proof of Toom's stability theorem nor a new construction of G\'acs's robust CA. We prove Theorem \ref{thm:exist} and then a stronger assertion with arbitrarily many alternating open noise bands.
+
+\section{A residue-class lifting lemma}
+Let $T$ be any deterministic CA with alphabet $A$, neighborhood $N$ and local rule $t$. Choose $a_0\in A$ and one new symbol $\star\notin A$. Put $S=A\cup\{\star\}$ and let $D:S\to A$ decode the marker $\star$ as $a_0$ and act identically on $A$. For an integer $K\ge1$ put $R=K+1$ and $U=\{e_1,2e_1,\ldots,Ke_1\}$, where $e_1$ is the first coordinate vector. Let $G:\{0,1\}^K\to\{0,1\}$ be any Boolean gate satisfying $G(0,\ldots,0)=0$. Define a deterministic CA on $S$ by
+\[
+ F(z)_i=\begin{cases}
+ t((D(z_{i+Rv}))_{v\in N}),&
+ G((\mathbf1_{z_{i+u}=\star})_{u\in U})=1,\\
+ a_0,&\text{otherwise}.
+ \end{cases}
+\]
+This is a finite-radius, translation-invariant map. Every deterministic output is in $A$, so after one step all markers disappear, after a second step all sites equal $a_0$, and this configuration is fixed. Thus $F^2$ is constant for \emph{every} starting configuration. For the nonconstant base automata used below $F$ is nonconstant: its gate and data can be set independently at their disjoint offsets.
+
+After each step apply uniform replacement noise on $S$ at rate $\epsilon$. Let $E_i^s$ be iid Bernoulli($\epsilon$) replacement coins and $V_i^s$ be iid uniform $S$ symbols, independent of the coins, for all sites $i$ and times $s\ge1$. Since deterministic outputs are never markers, a marker at time $s\ge1$ is exactly the event $E_i^s=1,V_i^s=\star$. The marker field is therefore iid Bernoulli($\epsilon/|S|$) over sites and positive times, independent of all preceding randomness. Markers can be correlated with same-site same-time decoded data; our construction avoids this dependence.
+
+Fix any residue class $C=r+R\mathbb Z^d$ and identify its sites with $\mathbb Z^d$ by $i=r+Rk$. Data at $i\in C$ use only decoded data in $C$, but its gate uses sites $i+U$ outside $C$. These gate sites are all distinct as $(i,u)$ ranges over $C\times U$, because the offsets in $U$ have distinct nonzero residues modulo $R$. The array of gate-pass indicators over $C$ at time $s\ge1$ is consequently independent Bernoulli with parameter
+\[
+s_K(\epsilon)=\Pp(G(\xi_1,\ldots,\xi_K)=1),\qquad
+\xi_j\stackrel{\rm iid}{\sim}\operatorname{Bernoulli}(\epsilon/|S|).
+\]
+These arrays are mutually independent in time and independent of the noise variables $(E_i^s,V_i^s)$ for $i\in C$ at every time.
+
+To lift any prescribed initial law of the class data, initialize the sites in $C$ with that $A$-valued data and assign iid markers with probability $\epsilon/|S|$ to sites outside $C$ (assign $a_0$ otherwise), independently of class data and future noise. Thus the gate array at time zero has the same law as at later times. Inductively the whole class decoded-data history through time $s$ is measurable with respect to its initial data, its own noise through $s$, and gate arrays through $s-1$. The gate array at time $s$ and class noise at $s+1$ are fresh independent of that entire field and of each other. After rescaling, the decoded data form exactly the homogeneous PCA with local output probabilities
+\begin{equation}\label{eq:pca}
+(1-\epsilon)s_K(\epsilon)\mathbf1_{a=t(\cdot)}
+ +(1-\epsilon)(1-s_K(\epsilon))\mathbf1_{a=a_0}
+ +\epsilon Q_A(a),
+\end{equation}
+where $Q_A$ is the pushforward of the uniform law on $S$ under $D$ (mass $2/|S|$ at $a_0$ and $1/|S|$ elsewhere). The decoded replacement is not necessarily uniform, but its actual discrepancies from $T$ are contained in the iid defect field in which the gate fails or replacement occurs, of rate
+\begin{equation}\label{eq:rate}
+ q(\epsilon)=1-(1-\epsilon)s_K(\epsilon).
+\end{equation}
+For every finite set $J$ of class sites and every positive-probability event in the class data past, the conditional probability of discrepancy at all sites of $J$ is at most $q(\epsilon)^{|J|}$.
+
+If this induced PCA is nonergodic, the full noisy lift is nonergodic. Indeed, any invariant full law is unchanged after one step. Its resulting class data are independent of the current off-class gate array, since they are generated by previous states and current own-class noise, while foreign markers are driven solely by independent current off-class noise. Its class data projection is therefore invariant for \eqref{eq:pca}. If the full PCA had a unique attracting invariant law, arbitrary class initial laws, lifted as above, would all converge to its same projected invariant law. This would imply ergodicity of the induced PCA, a contradiction.
+
+\section{The nilpotent counterexamples}
+First use the gate accepting if at least one marker is present. Then
+\[
+1-s_K(\epsilon)=(1-\epsilon/|S|)^K.
+\]
+For any base CA robustly nonergodic under perturbations of rate below a positive threshold $\kappa$, choose $0<\epsilon_0<\kappa/2$ and then choose a finite $K$ so large that $(1-\epsilon_0/|S|)^K<\kappa/2$. Equation \eqref{eq:rate} gives $q(\epsilon_0)<\kappa$, and the robustness transfers through the exact induced PCA as above. The inequality is strict and continuous in $\epsilon$, so it persists in an open interval about $\epsilon_0$ for this fixed $K$.
+
+\subsection{Three symbols on the plane with explicit parameters}
+Take $A=\{0,1\}$, $a_0=0$, $N=\{0,e_1,e_2\}$ and let $t$ be majority of these three inputs (NEC voting). By Toom's stability theorem \cite{Toom}, both homogeneous states are stable under sufficiently small perturbations; see also \cite[Example 2.3]{MST}. We give explicit parameters using the published Peierls estimate of Swart, Szab\'o and Toninelli \cite[Lemma 39, Eq.~(5.17), Section 5.7 NEC calculation]{SST}.
+
+For NEC with independent forced-zero defects of probability $p$, write $\overline\rho(p)$ for the upper-invariant density. Their Eq.~(5.17) sums $pN_jp^{j/3}$ for NEC; Lemma 39 gives $N_j\le j3^{7j}$ for $j\ge1$, and the trivial zero-edge contour at the root contributes a separate $p$. Thus
+\[
+1-\overline\rho(p)
+\le p\left[1+\sum_{j\ge1}j(3^7p^{1/3})^j\right].
+\]
+At $p_0=3^{-24}$ the ratio is $1/3$, so the right side equals $7p_0/4<1/4$. For all $p\le p_0$ the same bound holds by monotonicity. Starting from all ones, the one-density at every finite time is at least $\overline\rho(p)>3/4$ by attractiveness and convergence from the top. Bit complement shows that the process with iid forced ones started from all zeros has density below $1/4$ at every time.
+
+Choose
+\[
+\epsilon_0=p_0/4,\qquad K=600\cdot3^{24},\qquad R=K+1.
+\]
+Here $|S|=3$, and $(1-\epsilon_0/3)^K\le e^{-50}<p_0/4$. The latter inequality follows from $e>2$ and $2^{50}=4\cdot4^{24}>4\cdot3^{24}$. Hence the actual iid defect rate in \eqref{eq:rate} is below $p_0/2$. With those same defect bits, bracket induced data by two monotone NEC processes, one forcing 0 on every defective site, the other forcing 1. At all good sites they use NEC; hence the inequalities follow by induction. From full initial laws having class data all ones or all zeros, the induced density at the class origin stays respectively above $3/4$ or below $1/4$ at all times. Thus the two full trajectories remain separated by a cylinder statistic. Compactness and the Feller property give invariant subsequential Cesaro limits, which are distinct by that separation. This proves the explicit three-symbol counterexample. It remains nonergodic on an open interval because $q(\epsilon_0)<p_0$ strictly. We do not assert minimal alphabet size or a binary counterexample.
+
+\subsection{On the line and in higher dimensions}
+For $d=1$, use as $T$ the robust finite-alphabet CA of G\'acs. The precise consequence of G\'acs's work \cite{Gacs} quoted and used in \cite[Theorem 2.1]{Marsan} gives a radius-one CA on finite alphabet $\mathcal G$ and $\epsilon_c>0$ such that the stochastic system is nonergodic if the conditional probability of errors at every site of any finite set $J$, given any event in the data past, is at most $\epsilon_c^{|J|}$. Our exact induced PCA satisfies this condition with $q$ in place of $\epsilon_c$; choose $0<\epsilon_0<\epsilon_c/2$ and $K$ large enough. The full-to-class implication proves the counterexample on the line with $|\mathcal G|+1$ symbols. The same construction works in every dimension by taking the base CA only along first-coordinate lines; the data process on any such rescaled line satisfies the identical error condition. The planar three-symbol construction uses NEC instead.
+
+\section{Uniform exponential ergodicity near the endpoints}
+For any fixed lift, synchronously couple two arbitrary initial full configurations or laws using the same future site noises. Their marker fields agree after the first update. Let $d_s$ be the supremum over sites of the probability of a full-symbol disagreement at time $s$. For $s\ge1$, all parent disagreement indicators at the data sites $i+Rv$ at time $s$ are measurable with respect to the initial states, all noises through time $s-1$, and current noise at sites in the residue class of $i$. The common gate uses current off-class markers generated by independent current noise and is therefore independent of this entire vector. The next replacement coin is also independent. If replacement occurs the outputs agree, as they do if the gate fails. Otherwise any discrepancy requires a decoded disagreement at some parent, which implies full-symbol disagreement there. With $m=|N|$, the union bound proves
+\begin{equation}\label{eq:contract}
+ d_{s+1}\le m(1-\epsilon)s_K(\epsilon)d_s\qquad(s\ge1).
+\end{equation}
+If the coefficient is below one then the probability of disagreement anywhere in a finite cylinder of $r$ sites is at most $r[m(1-\epsilon)s_K(\epsilon)]^{s-1}$, uniformly over initial states. Compactness and the Feller property give existence of an invariant law, and coupling any initial law with one invariant law proves uniqueness and uniform exponential convergence on every cylinder.
+
+As $\epsilon\downarrow0$, $s_K(\epsilon)\to0$ by the all-zero gate condition; as $\epsilon\uparrow1$ the coefficient again tends to zero. Thus both end regimes are uniformly exponentially ergodic for each fixed construction above. At zero noise $F^2$ is constant, and at rate one the full state is uniform iid after one step. This completes Theorem \ref{thm:exist}.
+
+\section{Arbitrarily many alternating bands}
+\begin{theorem}\label{thm:bands}
+For every integer $B\ge1$, there exists a three-symbol two-step nilpotent CA on $\mathbb Z^2$ having $B$ separated open nonergodic noise bands, separated and surrounded by $B+1$ open uniformly exponentially ergodic noise bands under uniform replacement noise. The same holds on $\mathbb Z$ and every $\mathbb Z^d$ with a fixed finite alphabet independent of $B$.
+
+More generally, for a robust base threshold $\kappa$ as above, any two disjoint nonempty compact subsets of $(0,\kappa/2)$ can be prescribed to be nonergodic and uniformly exponentially ergodic respectively, for a single two-step nilpotent lift, with open neighborhoods retaining those properties.
+\end{theorem}
+\begin{proof}
+Take a base robustness threshold $\kappa\in(0,1]$ (for NEC one may use $p_0$ above). Select $2B-1$ increasing rates $\epsilon_j$ inside $(0,\kappa/2)$, specifying odd indices to be nonergodic and even ones ergodic. For example, $\epsilon_j=j\kappa/[4(B+1)]$. Write $\mu_j=\epsilon_j/|S|$. Choose $a>0$ smaller than $\mu_1$ and half the minimum consecutive spacing (omit spacing when $B=1$). Let the deterministic gate accept if the empirical mean of the $K$ foreign marker bits belongs to
+\[
+\bigcup_{j\text{ odd}}(\mu_j-a,\mu_j+a).
+\]
+These intervals exclude zero, so the deterministic rule still has $F^2$ constant. At rate $\epsilon_j$ the empirical mean has mean $\mu_j$ and variance at most $1/(4K)$. At odd $j$, failure implies deviation at least $a$ from that mean; at even $j$, success also implies deviation at least $a$, since the interval centers are spaced by more than $2a$. By Chebyshev's inequality each corresponding error probability is at most $1/(4Ka^2)$. Choose a single finite integer $K$ large enough that
+\[
+\frac1{4Ka^2}<\min\{\kappa/2,1/(2m)\},
+\]
+and let $R=K+1$. At odd $j$ we have $q(\epsilon_j)\le\epsilon_j+1/(4Ka^2)<\kappa$, giving nonergodicity by robustness of the induced process. At even $j$ we have $m(1-\epsilon_j)s_K(\epsilon_j)<1/2$, giving uniform exponential ergodicity by \eqref{eq:contract}. The gate success probability is a polynomial in $\epsilon$, since it is a finite sum of binomial probabilities. Thus the strict inequalities continue to hold on open neighborhoods of the selected rates. The two endpoint contracting ranges already established supply ergodic bands before the first and after the last nonergodic ones. This proves unbounded alternation. The alphabet and nilpotency time do not grow with $B$; only the finite radius and gate complexity do.
+
+For disjoint compact prescription sets inside $(0,\kappa/2)$, divide them by $|S|$, and choose $a$ smaller than half the separation between the resulting sets and smaller than the distance of the nonergodic set from zero. Let the gate accept when the empirical mean lies within distance $a$ of that scaled nonergodic set. At every designated parameter the same Chebyshev bounds hold uniformly, proving the assertion with one finite $K$. The strict inequalities and continuity give neighborhoods of both prescribed sets.
+\end{proof}
+
+Marsan, Sablik and T\"orm\"a \cite[Section 6, Eq.~(11)]{Marsan} ask which sets of ergodic noise parameters can occur and whether their two-regime-change construction has higher-dimensional analogues. Their Theorem 3.1 establishes at least two changes for a one-dimensional rule with a nonnilpotent modulo-counter layer. Theorem \ref{thm:bands} proves that the number of alternating noise regimes is unbounded even for two-step nilpotent CA and fixed alphabet, in each dimension. This is a partial characterization of realizable noise regimes, not an assertion that there are exactly $2B$ transition points, nor a single finite-radius automaton with infinitely many transitions.
+
+\begin{thebibliography}{9}
+\bibitem{MST} I. Marcovici, M. Sablik and S. Taati, \emph{Ergodicity of some classes of cellular automata subject to noise}, Electron. J. Probab. \textbf{24} (2019), no. 41. \url{https://doi.org/10.1214/19-EJP297}.
+\bibitem{Toom} A. L. Toom, \emph{Stable and attractive trajectories in multicomponent systems}, in Multicomponent Random Systems, Adv. Probab. Related Topics \textbf{6} (1980), 549--575.
+\bibitem{SST} J. M. Swart, R. Szab\'o and C. Toninelli, \emph{Peierls Bounds from Toom Contours}, J. Theor. Probab. \textbf{39} (2026), Art. 45. \url{https://doi.org/10.1007/s10959-026-01508-2}.
+\bibitem{Gacs} P. G\'acs, \emph{Reliable cellular automata with self-organization}, J. Stat. Phys. \textbf{103} (2001), 45--267. \url{https://arxiv.org/abs/math/0003117}.
+\bibitem{Marsan} H. Marsan, M. Sablik and I. T\"orm\"a, \emph{A perturbed cellular automaton with two phase transitions for the ergodicity}, J. Stat. Phys. \textbf{193} (2026), Art. 6. \url{https://doi.org/10.1007/s10955-025-03564-0}.
+\end{thebibliography}
+\end{document}
