@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Send-synchronisability on acyclic communication networks}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For finite-state communicating automata with all states accepting, we prove PSPACE-completeness of send-synchronisability under mailbox communication on every directed acyclic topology, and under peer-to-peer FIFO communication on every multitree. The mailbox algorithm does not require independent upstream branches: it processes topological prefixes, using the synchronous trace language of each already-certified prefix to capture all arrival correlations at the next process. A local closure criterion, with an essential append operation for pending messages, corrects the forward-tree criterion of Di Giusto, Laversa and Peters and proves their reversed-tree and multitree conjectures. The regular-language tests run in polynomial space using implicit product automata. Hardness holds on a single directed edge, and the positive topology class is not contained in the previously studied 1-schedulable subclass.
+\end{abstract}
+
+\section{Model, source problem and results}
+A finite network has a finite directed graph of processes, each represented by a finite automaton with labeled send and receive transitions. Every message label identifies its sender, receiver and contents. In mailbox semantics each receiver has one initially empty FIFO queue for all incoming messages; in peer-to-peer (P2P) semantics each ordered pair has its own FIFO. An asynchronous send appends to the respective queue and is nonblocking; a receive requires the expected message at the head of its queue. Under synchronous semantics each send is paired immediately with a matching receive, and the two local state transitions happen together. All local states are accepting, so any finite run is an execution and queues need not be empty when stopping. Send traces are the global chronological sequences of sends, deleting actual receive actions. The system is \emph{send-synchronisable} if its asynchronous and synchronous send trace languages agree. These are Definitions 2.4--2.9 of Di Giusto, Laversa and Peters~\cite{DLP}; in particular their convention explicitly allows pending messages.
+
+The source's Section 5 conjectures decidability of send-synchronisability on reversed trees and multitrees, extending the forward-tree result of Section 4. A multitree here means a finite directed acyclic graph (DAG) with at most one directed path between every ordered pair of distinct vertices. It includes reverse trees and arbitrary orientations of undirected trees. General P2P send-synchronisability is undecidable~\cite{FL}. Delpy, Muscholl and Sutre~\cite[Theorem 3.6]{DMS} settle general mailbox undecidability with all states accepting, and their Theorem 4.16 proves PSPACE-completeness on 1-schedulable mailbox systems. Neither general undecidability claim is new here. Our result gives topological decidable subclasses, including a broader mailbox theorem than the source conjecture.
+
+\begin{theorem}
+For finite networks of nondeterministic communicating automata with all states accepting:
+\begin{enumerate}
+\item mailbox send-synchronisability is PSPACE-complete on the class of all finite DAG topologies;
+\item P2P send-synchronisability is PSPACE-complete on the class of multitree topologies.
+\end{enumerate}
+Both hardness results hold on a single directed edge and a fixed binary message alphabet. PSPACE membership also holds for the complementary non-synchronisability question. The mailbox result does not require unique directed paths, and the P2P result covers all orientations of trees and reversed trees. There is no claim about stable/empty-buffer traces, final-state generalizations, cyclic mailbox networks or arbitrary-DAG P2P communication.
+\end{theorem}
+
+\section{A missing condition in the tree criterion}
+Theorem 4.5 of~\cite{DLP} tests whether each parent's possible sends can be matched in its child's influenced language and whether influenced local languages are closed under moving adjacent inputs to the left across outputs. Under the source's pending-buffer convention those conditions are not sufficient.
+
+Take the three-process directed path $q\to p\to r$, all states accepting. Process $q$ has a single transition sending $a$ to $p$ and stopping. Process $p$ has two alternative transitions from its initial state, receiving $a$ and stopping or sending $b$ to $r$ and stopping. Process $r$ can receive $b$ and stop. The source influenced languages are
+\[
+ L_q=\{\epsilon,!a\},\qquad
+ L_p=\{\epsilon,?a,!b\},\qquad L_r=\{\epsilon,?b\}.
+\]
+All parent sends can be matched by the child, and each language is closed under the source input-left shuffle (none even contains an output followed by an input). Yet the asynchronous send trace $ab$ is possible: send $a$ but leave it pending, then $p$ sends $b$. Under synchronous execution $a$ forces $p$ into its receiving terminal state, where $b$ is unavailable. Therefore the system is not synchronisable although the stated conditions hold. The missing requirement is closure under additional incoming arrivals, even if not consumed in the original asynchronous execution. The corrected criterion below recovers decidability on forward trees and establishes the conjectured extensions.
+
+\section{Local visible words and a closure lemma}
+Fix a vertex $p$. Its local input and output alphabets are $I_p$ and $O_p$ (receive and send labels, respectively). Write $L_p$ for its prefix-closed regular language of finite local paths, all states accepting. For a global send word $\tau$, define $V_p(\tau)$ by deleting sends not incident with $p$, retaining outgoing sends as outputs and relabeling incoming sends as matching input letters. In asynchronous semantics these latter letters are \emph{arrivals}, not actual receives. In synchronous semantics they are actual receives. A global word $\tau$ is synchronous if and only if
+\begin{equation}\label{eq:synch}
+                        V_p(\tau)\in L_p\quad\text{for every }p.
+\end{equation}
+Indeed local paths spelling these projections can be chosen separately and then executed with matching pairs in the global order. Each message identifies both endpoints, and the projections preserve each endpoint's action order.
+
+Suppose that for a particular process $p$ we have a regular prefix-closed language $R_p$ of possible total incoming arrival words, and a regular influenced language
+\begin{equation}\label{eq:J}
+                     J_p=L_p\cap\pi_I^{-1}(R_p)
+\end{equation}
+where $\pi_I$ deletes outputs. We will construct these languages exactly in the appropriate classes. A local closure description will use one additional property, established for each construction: any prescribed word of $R_p$ can be supplied by runs of upstream processes, which can be paused at successive arrivals and resumed while $p$ executes its own sends and receives. No upstream process depends on any action of $p$.
+
+In the mailbox case define two operations on local words:
+\begin{enumerate}
+\item[(A)] append a single input letter at the end if the new input projection remains in $R_p$;
+\item[(B)] replace an adjacent output-input pair $!x?a$ by $?a!x$.
+\end{enumerate}
+In the P2P case where $R_p$ is the shuffle of independent parent languages, add
+\begin{enumerate}
+\item[(C)] swap adjacent input letters from different parent channels (both directions).
+\end{enumerate}
+The swaps preserve membership of the input projection in $R_p$: (B) does not change it, and (C) does not change each parent's projected input sequence. Let $K_p$ be the least closure of $J_p$ under the applicable operations, including zero operations.
+
+\begin{lemma}[Local visible-word characterization]\label{lem:visible}
+Assume actual local paths belong to $J_p$, total incoming arrival words belong to $R_p$, and the above upstream supply property holds for every arrival word in $R_p$. In the P2P case assume additionally that $R_p$ is a shuffle of prefix-closed per-parent languages. Then, for the appropriate semantics, $K_p$ is exactly the set of all $V_p(\tau)$ for asynchronous send traces $\tau$.
+\end{lemma}
+\begin{proof}
+Consider a finite actual run with send trace $\tau$, actual local path $x$ of $p$, and visible word $w=V_p(\tau)$. The outgoing sequences of $x,w$ are equal. By FIFO, the consumed inputs of $x$ match a prefix of the total arrivals of $w$ in mailbox semantics, or a prefix per channel in P2P. Moreover any consumed input preceding a local output in $x$ must have its corresponding arrival before that output in $w$. Here events are distinguished by occurrence number within an output or input sequence, even when labels repeat.
+
+Append to $x$ the unconsumed arrivals, in their original total order for mailbox or in any interleaving of the remaining per-channel suffixes for P2P. Each append is allowed by prefix closure of $R_p$ (in P2P by prefix closure of each shuffled factor). The resulting word $x'$ has the same occurrences of outputs and inputs as $w$; their output orders and relevant FIFO input orders agree. Every input before an output in $x'$ is an originally consumed input before that output in $x$, so it precedes the output in $w$.
+
+We can now transform $x'$ to $w$ by matching the target word left to right. Suppose a prefix already matches. If the next required occurrence is an output, no other output can precede it in the unprocessed part, and no input can precede it either: that input would have originally preceded it in $x'$ (earlier operations only pulled required prefix occurrences left, leaving the remainder in its original order) and would therefore precede it in $w$. So the desired output is already next. If the next occurrence is an input, pull it left over preceding outputs using (B). In P2P, pull it left over inputs of distinct channels using (C); none from its own channel can precede it in the unprocessed word by common FIFO order. In mailbox there are no preceding unprocessed inputs at all. This produces $w$, proving $w\in K_p$.
+
+Conversely suppose $w$ is obtained from $x\in J_p$ by the allowed operations. The outgoing order is unchanged, consumed inputs preserve total order or channel-wise order, and newly appended inputs follow the original consumed inputs in that same relevant FIFO order. An input that precedes an output in $x$ still arrives before that output in $w$, because only inputs move earlier across outputs; cross-channel input swaps do not affect input-output order. Let $u=\pi_I(w)\in R_p$. Choose upstream runs supplying exactly $u$ and pause/resume them as in the supply property. Process the letters of $w$ in order. For each incoming letter run upstream until the next specified arrival at $p$. For each outgoing letter execute the local receives from $x$ prescribed since its previous outgoing letter, and then take that outgoing transition on the chosen path $x$. All these receives have already arrived and are at the required FIFO heads; pending arrivals cannot block them because consumed arrivals form the relevant prefixes. Finish remaining actual receives if desired (all have arrived), and stop. The resulting run has visible local word precisely $w$. All other outputs of the upstream runs have nonincident labels and disappear under $V_p$. Thus $w$ is realized by an asynchronous send trace.
+\end{proof}
+
+If this characterization is established for every vertex, condition~\eqref{eq:synch} says synchronisability is equivalent to $K_p\subseteq L_p$ for every $p$. Since all words of $K_p$ have input projection in $R_p$, this means $K_p=J_p$. Equivalently, $J_p$ is closed under the applicable one-step operations (A), (B), (C): closure under single steps yields closure under their finite compositions, and every violation is itself a visible asynchronous trace forbidden locally in synchronous semantics.
+
+All tests are regular-language inclusions. The image of $J_p$ under a single swap or one append is obtained by a finite transducer: guess one position, buffer one symbol for a swap, and otherwise copy; for append emit one extra incoming symbol at end. Filter the image for (A) by $\pi_I^{-1}(R_p)$; for swaps this is automatic. Compare each filtered image against the original \emph{local} language $L_p$, not against $J_p$ (the transformed input projection already lies in $R_p$). This is important for the space bound.
+
+\section{P2P multitrees: disentangled parents}
+For a vertex $p$ in a multitree, let $\operatorname{Par}(p)$ be its immediate directed parents and $\operatorname{Anc}^+(p)$ its ancestors including itself. If $q,r$ are distinct parents of $p$, the sets $\operatorname{Anc}^+(q)$ and $\operatorname{Anc}^+(r)$ are disjoint, since a common vertex would have two directed paths to $p$ using different last edges. There are no edges between these sets (such an edge would also give a common ancestor), and no incoming edge to an ancestral set from outside. Any edges leaving an ancestral set are harmless for its own execution, because sends are nonblocking and their external receivers need not act. Only the designated parent in each of these sets sends to $p$.
+
+In topological order define
+\begin{equation}\label{eq:Rshuffle}
+ R_p=\mathop{\mathrm{shuffle}}_{q\in \operatorname{Par}(p)}
+       \pi_{q\to p}(J_q),\qquad
+ J_p=L_p\cap\pi_I^{-1}(R_p),
+\end{equation}
+where $\pi_{q\to p}$ projects onto outputs to $p$ and relabels them as matching inputs. Empty shuffle means $\{\epsilon\}$. These are prefix-closed regular languages. In particular $R_p$ is invariant under swapping adjacent inputs from distinct parents.
+
+We prove inductively that every actual local path of any global finite run at $p$ belongs to $J_p$, and every $x\in J_p$ can be realized by a run involving active steps only in $\operatorname{Anc}^+(p)$. For the first statement, each parent path is in $J_q$ by induction. For each parent, the consumed messages at $p$ form a prefix of its outgoing sequence to $p$; the projected parent language is prefix-closed. Interleaving the consumed sequences gives $\pi_I(x)\in R_p$. Similarly every actual total arrival sequence lies in $R_p$ using the full outgoing projections. Roots have no inputs, so the statements start trivially.
+
+For realization, choose each parent's path in $J_q$ supplying exactly its projected portion of $\pi_I(x)$. Induction gives an execution of that path confined to the respective ancestral set. By the disjointness and absence of edges between these sets, these executions can be interleaved arbitrarily preserving their own internal orders. For any prescribed arrival word in $R_p$, interleave them to produce the messages to $p$ in precisely that order, stopping each run at its next needed send. They can be paused between arrivals; their other sends do not interfere, even if they lead to common external receivers, which can remain idle. No send by $p$ goes to an upstream node. This gives the supply property. In particular, for $x\in J_p$ one can produce its entire consumed input sequence first and then execute its own path, establishing the realization induction. This argument works in either FIFO model, since the total incoming ordering can be prescribed even for P2P.
+
+Lemma~\ref{lem:visible} now applies with (A),(B),(C) for P2P, and with (A),(B) for mailbox. The exact closure criterion therefore decides synchronisability for all multitrees in both models. We next give a broader mailbox argument without the independent-parent condition.
+
+\section{Mailbox DAGs: topological prefixes retain all correlations}
+Choose a topological order $p_1,\ldots,p_m$ of an arbitrary finite DAG. Let $P_i=\{p_1,\ldots,p_i\}$. Define the prefix network $N_i$ with the original automata at vertices in $P_i$ and passive receive-all one-state processes elsewhere; retain all sends and original labels from $P_i$, including those to passive receivers. Passive processes have a loop receiving any message from active vertices and never send. Thus a synchronous send to a passive vertex advances only its active sender, and passive asynchronous receives can always be omitted without changing the send trace. There are no sends from later vertices into earlier vertices by the topological order. $N_0$ is vacuously synchronisable and $N_m$ is the original system.
+
+\begin{lemma}[Prefix monotonicity and exact arrival supply]
+If $N_i$ is not synchronisable, then neither is any $N_j$ with $j>i$. If $N_{i-1}$ is synchronisable, the possible total incoming arrival words at $p_i$ in $N_i$ form the regular language $R_{p_i}$ obtained by projecting synchronous send traces of $N_{i-1}$ onto sends addressed to $p_i$ and relabeling them as inputs. Each such word has a single earlier-process realization that can be paused and interleaved with local actions of $p_i$.
+\end{lemma}
+\begin{proof}
+A bad asynchronous send trace of $N_i$ executes in $N_j$ by deleting all passive receives from its witnessing run and leaving later active processes idle. No queue or state of an earlier active process depends on passive receives or later actions. If the same trace had a synchronous execution in $N_j$, its earlier active actions restrict to an execution in $N_i$ because every send to an outside receiver has a passive receiving transition there. This contradicts the badness of the trace. This uses pending-buffer, all-state acceptance.
+
+For the arrival assertion, restrict any asynchronous run in $N_i$ to the active actions of $P_{i-1}$, keeping every send by them including those to outside. Their queues contain only messages of earlier vertices, so this gives an asynchronous prefix execution of $N_{i-1}$; passive receivers can be left idle. Under the certified synchronisability hypothesis its send trace occurs in the synchronous prefix language. Thus the projection of the actual arrivals is in $R_{p_i}$. Conversely take a synchronous prefix execution providing a chosen arrival word $u\in R_{p_i}$. Implement active-active rendezvous pairs by adjacent asynchronous sends and receives, and keep outgoing sends to passive receivers while omitting their passive receives. This is an earlier-process execution in $N_i$ with total arrivals to $p_i$ exactly $u$, and no active actions of $p_i$. It can be paused at consecutive arrivals and resumed, because actions of $p_i$ send only to later vertices and cannot influence the earlier part. Correlations among earlier senders are preserved through this single whole prefix execution. The language $R_{p_i}$ is regular and prefix-closed because the synchronous prefix trace language is the language of a finite product of all earlier automata with every product state accepting, and projection preserves regularity and prefix closure.
+\end{proof}
+
+We now process the prefixes by induction. Suppose $N_{i-1}$ has been certified synchronisable and put $p=p_i$. Use $R_p$ from the lemma and $J_p$ from~\eqref{eq:J}. Every actual local path of $p$ belongs to $J_p$: the mailbox's single FIFO means that actual consumed inputs form a prefix of its total arrivals, and $R_p$ is prefix-closed. Conversely each $x\in J_p$ is realizable by first supplying its entire input word using the earlier-process execution of the lemma, then executing the local path $x$ (all sends nonblocking). The supply property and exact $J_p$ now give Lemma~\ref{lem:visible} with mailbox rules (A),(B). In this use, choose one earlier correlated run supplying the final arrival word, rather than one run for each independent parent.
+
+For an asynchronous trace $\tau$ of $N_i$, all earlier active processes already have legal incident projections: its earlier-origin sends restrict to an asynchronous trace of the certified prefix, hence a synchronous prefix trace. No send from $p$ (or later) can change an earlier vertex's incident projection. Passive receivers are automatically legal. Therefore~\eqref{eq:synch} says that $N_i$ is synchronisable if and only if every visible word at $p$ belongs to $L_p$, in turn equivalent to $J_p$ being closed under (A),(B). Test these two regular inclusions; if one fails, reject the whole original network by prefix monotonicity. If both pass, certify $N_i$ and continue. Completion at $N_m$ exactly decides the original mailbox network. The proof applies to every DAG and does not rely on any independence between the predecessors of $p$.
+
+This induction must not be transferred blindly to P2P arbitrary DAGs: there, even after certification of the earlier prefix, the actual consumed order of different input channels need not belong to the global arrival language $R_p$. The shuffle property of~\eqref{eq:Rshuffle} was what resolved that issue in multitrees. We assert no arbitrary-DAG P2P extension.
+
+\section{Polynomial-space implementation and matching hardness}
+The regular-language constructions can be kept implicit. We detail both cases to avoid exponential automaton construction followed by an exponential-space determinization.
+
+\paragraph{Multitree case.}
+The NFA state for $J_p$ in~\eqref{eq:Rshuffle} can be encoded by one local state of each vertex in $\operatorname{Anc}^+(p)$. Indeed, for a root use its own local automaton. For a parent $q$, project the $J_q$ NFA by relabeling unwanted edges as $\epsilon$. The shuffle product of these projected NFAs uses each parent's state tuple once, because its ancestral set is disjoint from the other factors'. Each shuffle edge moves one factor (including its epsilon edges) while keeping others unchanged. Intersect with $L_p$ using an epsilon-aware product: an $R_p$ epsilon edge may move its tuple alone, a local output moves only $p$, and a local input edge synchronizes with an $R_p$ edge of matching letter. Initial states are products and all states are accepting. This construction is exact for the inverse-projection intersection. The total number of states is at most the product of the local state counts of the ancestors including $p$, and each tuple uses polynomially many bits in the input encoding. Given two states and a label, adjacency can be checked by recursive application of the displayed projection, shuffle and product rules: projection tries the finite alphabet and epsilon preimages of the projected label; shuffle selects the moving factor; intersection checks local edges and matched labels. Recursion depth is at most a constant times the number of DAG levels, each frame storing polynomial-bit tuples and indices. Polynomial space suffices.
+
+\paragraph{DAG mailbox case.}
+For each certified prefix, $R_p$ is the projection of its synchronous trace NFA. Its state tuple has one state for each earlier active process. A labeled synchronous edge changes the sender and its active matching receiver, or just the sender for an outside passive receiver. Project other labels to epsilon. The inverse-projection intersection with the local automaton has the same epsilon-aware product construction as above, with a single earlier tuple in place of the ancestral shuffle. State encodings and edge tests are polynomial-space (directly, without needing recursive independent branches).
+
+\paragraph{Inclusion tests.}
+For either case the nonempty witness product for a one-step closure violation consists of the input $J_p$ NFA, the polynomial-size transducer for one append or adjacent swap, the output filter $\pi_I^{-1}(R_p)$ when needed (an additional tuple), and the complement DFA of the local $L_p$ NFA on emitted letters. Epsilon moves are handled by the ordinary synchronized product with a finite-state transducer, or by splitting transitions producing multiple letters into separate edges with a finite buffer. The \emph{only} determinization is the local $L_p$, needing one subset of the local states, encoded by polynomially many bits. Nonemptiness is reachability of a product accepting state, including an accepting complement state (the local state subset is empty because every local state is final). The graph is at most singly exponential in a polynomial of input length, with polynomial-bit state encodings and polynomial-space adjacency test. Nondeterministically guess a simple witness path with polynomial-bit length counter; by NPSPACE=PSPACE this is decidable in polynomial space, as is its complement. Iterate over all vertices and operation types. The topological-prefix mailbox algorithm performs at most $m$ such iterations. Recognizing the DAG or unique-directed-path DAG conditions is polynomial-time (topological traversal and path counts capped at two). Thus both promised topology classes admit PSPACE tests.
+
+\paragraph{Hardness.}
+By Kao, Rampersad and Shallit~\cite[Lemma 2]{KRS}, universality of a nondeterministic finite automaton with every state final is PSPACE-complete even over a fixed binary alphabet. For completeness the usual extension from ordinary binary NFA universality to a fixed ternary alphabet is also elementary: keep its original transitions, add a fresh letter $\#$ from each original accepting state to a new universal sink, and declare all states accepting. If the original is universal then any word before the first $\#$ can reach an original accepting state, so the new NFA is universal; otherwise $w\#$ is unaccepted for any missing original word $w$. The stronger binary version is the cited result.
+
+Given a binary all-final NFA $B$, create two processes on one directed edge: one-state $q$ sends either letter to $p$ in self-loops, and $p$ has the receive-only finite automaton $B$ on matching symbols. Every word is an asynchronous send trace (no need for $p$ to consume anything). Synchronous traces are exactly $L(B)$. Synchronisability is thus equivalent to universality. This proves PSPACE-hardness in both semantics on the single-edge topology, which is a directed tree, reversed tree, multitree and DAG. Together with the upper bounds this establishes the theorem.
+
+\section{The prior 1-schedulable subclass is not sufficient}
+The positive result of Delpy--Muscholl--Sutre~\cite[Theorem 4.16]{DMS} concerns 1-schedulable mailbox systems, those in which each execution has a causally equivalent one with every matched send immediately followed by its receive (unmatched sends may remain). A multitree need not have this property, so that theorem by itself does not imply our topology result.
+
+Use five vertices with edges $A\to X$, $A\to D$, $B\to D$, $B\to C$, $X\to C$. This is a unique-directed-path DAG. Give each a fixed finite path of actions, with all states accepting:
+\[
+\begin{array}{c|l}
+A&!a\ (\text{to } X),\ !d\ (\text{to } D)\\
+B&!e\ (\text{to } D),\ !b\ (\text{to } C)\\
+X&!c\ (\text{to } C),\ ?a\\
+D&?d,\ ?e\\
+C&?b,\ ?c .
+\end{array}
+\]
+Execute the sends $a,d,e,b,c$ in that order and then all indicated receives. The execution is valid even with mailbox queues, because $D,C$ receive in their arrival orders; all messages are matched. Any causally equivalent 1-scheduling would order its matched pairs as
+\[
+    a<d<e<b<c<a
+\]
+by the local orders at $A,D,B,C,X$ respectively, impossible. This demonstrates that the multitree class contains systems outside the earlier 1-schedulable class. It does not assert disjointness of the two classes. General mailbox undecidability remains the result of~\cite{DMS}; our full DAG theorem relies on acyclicity and all-state, pending-message trace semantics.
+
+\begin{thebibliography}{9}
+\bibitem{DLP} C. Di Giusto, L. Laversa and K. Peters, Synchronisability in Mailbox Communication, EXPRESS/SOS 2024, \href{https://arxiv.org/abs/2411.14580}{arXiv:2411.14580v1}.
+\bibitem{DMS} R. Delpy, A. Muscholl and G. Sutre, On the Send-Synchronizability Problem for Mailbox Communication, CONCUR 2025, LIPIcs 348, Article 15. \href{https://doi.org/10.4230/LIPIcs.CONCUR.2025.15}{DOI:10.4230/LIPIcs.CONCUR.2025.15}.
+\bibitem{FL} A. Finkel and E. Lozes, Synchronizability of Communicating Finite State Machines is not Decidable, ICALP 2017, LIPIcs 80, Article 122; extended journal version, \emph{Logical Methods in Computer Science} (2023).
+\bibitem{KRS} J.-Y. Kao, N. Rampersad and J. Shallit, On NFAs where all states are final, initial, or both, \emph{Theor. Comput. Sci.} 410 (2009), 5010--5021. \href{https://arxiv.org/abs/0808.2417}{arXiv:0808.2417}.
+\end{thebibliography}
+\end{document}
