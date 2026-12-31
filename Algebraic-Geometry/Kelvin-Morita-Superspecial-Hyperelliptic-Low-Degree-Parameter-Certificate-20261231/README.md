@@ -1,0 +1,6 @@
+# Superspecial hyperelliptic parameter bounds via low-degree certificates
+This manuscript strengthens Morita's 2026 characteristic bound for y²=(x^r−1)(x^r−λ). Let p=rs±1 be admissible and let s_min be Morita's lower endpoint (depending on r's parity and the sign). For s≥s_min, there are at most s−s_min+2 nontrivial superspecial parameters; at most s−s_min among those satisfy λ^s=1. The proof produces an explicit nonzero polynomial of degree (s−s_min)/2+1 in w=(1+λ)^2/(4λ) containing every nontrivial parameter value, with a degree-one-lower polynomial for λ^s=1. At each prime lower endpoint, there is at most one reciprocal pair; exact formulas identify the only candidate. 
+This is a locus-size theorem and low-degree candidate reduction, not a resolution of universal endpoint nonattainment, a new congruence theorem, or a new Cartier–Manin criterion. Source: Y. Morita, arXiv:2612.47341v1, Theorem A/B, Lemmas 4.1–4.3, Corollaries 3.5,4.5–4.6. Earlier hypergeometric/Legendre machinery credited.
+Files: paper.tex (standalone article); certificate-checker.py (pure Python exact modular polynomials, all admissible cases p≤600). Run python3 certificate-checker.py. Expected PASS 472 admissible cases; 5014 distinct inverse-pair parameters; max 99. These cases are finite corroboration, not the universal proof.
+
+[Read the five-page manuscript (PDF)](paper.pdf).
