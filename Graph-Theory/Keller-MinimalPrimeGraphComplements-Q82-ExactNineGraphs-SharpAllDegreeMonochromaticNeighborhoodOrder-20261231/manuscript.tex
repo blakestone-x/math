@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\emergencystretch=1em
+\title{Monochromatic neighborhoods in twin-free minimal prime graph complements: sharp order and nine degree-three graphs}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Question 8.2 of Keller's study of minimal prime graph complements. There are precisely nine twin-free examples of minimum degree three having a degree-three vertex whose neighbors are monochromatic in some proper three-coloring; their orders are at most sixteen. A structural argument reduces the problem to twelve possible neighborhood types, and a small exhaustive exact certificate determines all nine isomorphism classes. More generally, for a degree-$d$ vertex with a monochromatic neighborhood, $d\ge3$, the sharp maximum order is $2^{d+1}+d-3$, with a unique attaining graph.
+\end{abstract}
+\section{Definitions and source}
+A minimal prime graph complement (MPGC) is a nonbipartite edge-maximal triangle-free three-colorable graph, using the equivalent characterization in Keller \cite[Lemma 2.2]{K}. For a vertex $x$ let
+\[
+ S(x)=\{z\notin N[x]:N(z)\cap N(x)=\varnothing\}.
+\]
+Two distinct vertices with identical open neighborhoods are false twins. We call a graph twin-free if no such pair exists.
+
+Keller's Question 8.2 asks for the twin-free MPGCs of minimum degree three in which some degree-three vertex has a monochromatic neighborhood in a proper three-coloring. The neighboring Question 8.3 about far counts has already been answered in the Kelvin companion \cite{Kelvin}, with sharp logarithmic overhead; it is not a new claim here.
+
+We will use the elementary consequence of maximality that every nonedge either has a common neighbor or has endpoints forced to have the same color in every proper three-coloring. We also use Keller's Proposition 4.1: far vertices have distance three, and if $x$ has degree three with a far vertex, its neighbors cannot be monochromatic.
+
+\section{Exact classification for Question 8.2}
+\begin{theorem}
+There are exactly nine isomorphism classes of twin-free MPGCs of minimum degree three with a degree-three vertex whose neighborhood is monochromatic in some proper three-coloring. Their orders are $8,9,10,10,12,14,14,15,16$.
+\end{theorem}
+\begin{proof}
+Choose the indicated vertex $x$ and write $N(x)=\{a,b,c\}$. Give these three vertices color 2. Proposition 4.1 of \cite{K} implies $S(x)=\varnothing$. Thus each vertex outside $N[x]$ has a nonempty label $T\subseteq\{a,b,c\}$ recording its neighbors there. Such vertices have colors 0 or 1; let their two parts be $P,Q$. Neither part contains edges. Across $P,Q$, an overlapping label pair cannot be adjacent, by triangle-freeness. Conversely disjoint labels imply no common neighbor: a common neighbor of different-colored endpoints must have color 2, and the only such vertices are $a,b,c$. The edge would therefore be addable, contradicting maximality. Across the parts, adjacency is exactly disjointness of labels.
+
+A full label $\{a,b,c\}$ forces a twin of $x$, and equal labels in the same part force twins. This leaves at most one vertex of each of the six proper nonempty labels in each part, or twelve private vertices. In particular the graph order is at most sixteen.
+
+Conversely each subset of these twelve types specifies a graph: the star $x$ joined to $a,b,c$, each private vertex joined to its label, and across-part private edges exactly for disjoint labels. Every such graph is triangle-free and has the indicated proper coloring. Keep exactly those with minimum degree three, no twins, nonbipartiteness, and for which every nonedge without a common neighbor produces a non-three-colorable graph when added. These conditions are precisely the required MPGC conditions, since a disconnected complement of a triangle-free graph would make the graph complete bipartite.
+
+The accompanying dependency-free certificate enumerates the $2^{12}=4096$ choices, of which 157 pass the degree filter, all 157 pass twin-free and nonbipartite filters, and 44 pass the maximality filter. Each test of three-colorability is exhaustive: choose an unassigned vertex, try all legal previously used colors and the next unused color, and recurse. Renaming colors by order of first use loses no coloring. Exact isomorphism testing is also exhaustive, using adjacency-preserving partial bijections.
+
+Table \ref{tab:classes} gives the resulting nine classes. In the table, labels are bit masks with $a=1,b=2,c=4$. The 44 masks form exactly these nine orbits already under permutation of $a,b,c$ and exchange of $P,Q$ (orbit sizes $6,6,6,1,6,6,6,6,1$ in table order). Distinct orders, edge counts and degree multisets distinguish the nine classes. Thus the classification is exhaustive and has no redundant representatives.
+\end{proof}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{r r l l r l}
+Order & Mask & $P$ & $Q$ & Edges & Degree multiset\\ \hline
+8 & 360 & $4,6$ & $1,3$ &12 &$3^8$\\
+9 & 248 & $4,5,6$ & $1,2$ &14 &$3^8,4$\\
+10 & 504 & $4,5,6$ & $1,2,3$ &17 &$3^6,4^4$\\
+10 & 715 & $1,2,4$ & $1,2,4$ &15 &$3^{10}$\\
+12 & 1530 & $2,4,5,6$ & $1,2,3,5$ &22 &$3^7,4^2,5^3$\\
+14 & 2031 & $1,2,3,4,6$ & $1,2,3,4,5$ &27 &$3^7,4^4,5,6^2$\\
+14 & 2046 & $2,3,4,5,6$ & $1,2,3,4,5$ &27 &$3^8,4^3,6^3$\\
+15 & 2047 & $1,2,3,4,5,6$ & $1,2,3,4,5$ &30 &$3^7,4^5,6^2,7$\\
+16 & 4095 & $1,2,3,4,5,6$ & $1,2,3,4,5,6$ &33 &$3^7,4^6,7^3$
+\end{tabular}
+\caption{Exact type subsets defining the nine graphs. Mask bits list $P$ labels 1 through 6, then $Q$ labels 1 through 6. Superscripts in degree multisets indicate multiplicities. The order-8 graph is Wagner and the cubic order-10 graph is Petersen.}
+\label{tab:classes}
+\end{table}
+
+The separate certificate in \texttt{cold.py} uses a static vertex ordering and set-based coloring recursion, rather than the primary bitmask DSATUR search. It reproduces the same 157 eligible and 44 saturated masks, and the same nine canonical type representatives. The bound sixteen is attained by the final graph in the table. Questions 8.1, 8.3--8.5 are outside this manuscript's new claims.
+
+\section{Arbitrary degree: sharp maximum order}
+\begin{theorem}
+Let $G$ be a twin-free MPGC with a vertex $x$ of degree $d\ge3$ whose neighborhood is monochromatic in some proper three-coloring. Then
+\[
+ |V(G)|\le 2^{d+1}+d-3.
+\]
+Equality determines a unique graph up to isomorphism, and this graph has minimum degree $d$.
+\end{theorem}
+\begin{proof}
+The no-far-vertex assertion extends directly to all degrees. Every far vertex $z$ is forced to have the color of $x$ by maximality. Every neighbor of $z$ is outside $N[x]$ and cannot be far from $x$ (otherwise it would also have the color of $x$); hence it has a neighbor in $N(x)$. If $N(x)$ is monochromatic, all neighbors of $z$ must have the third color, so recoloring $z$ with the neighborhood color contradicts its forced color. Thus $S(x)$ is empty and the exact label reduction in the previous section applies: each of the two private parts has at most one vertex for each nonempty proper subset of $N(x)$. The bound follows, and equality forces the full type graph with all $2(2^d-2)$ private vertices.
+
+It remains to check that the full type graph is an MPGC. It is triangle-free and has the natural coloring as before. In every proper three-coloring, $N(x)$ is monochromatic. Otherwise two distinct vertices $a,b$ of $N(x)$ have one color, and another vertex $c$ has the second color; $x$ has the third. The mixed-label vertices $P_{\{a,c\}}$, $Q_{\{b,c\}}$ are forced to the color of $x$. These are proper labels because $d\ge3$. Their respective neighbors $Q_{\{b\}}$ and $P_{\{a\}}$ must both take the second neighborhood color; yet these singleton vertices are adjacent, a contradiction.
+
+The private bipartite graph is connected: singleton types induce $K_{d,d}$ minus its matching, connected for $d\ge3$, and each remaining label joins an opposite singleton in its nonempty complement. Hence the two private parts are monochromatic in every proper three-coloring. Every missing edge is now blocked: $x$ and a private vertex share a label neighbor, two vertices of $N(x)$ share $x$, a vertex $a\in N(x)$ missing from a private label has the opposite singleton $\{a\}$ as common neighbor, and overlapping labels across the parts have a common label neighbor. Within a private part the endpoints are forced to have equal colors. Thus the graph is maximal. The cycle $x,a,P_{\{a\}},Q_{\{b\}},b,x$ for distinct $a,b$ is odd, so it is an MPGC.
+
+Distinct labels in either part have distinct neighbors in $N(x)$; equal labels in opposite parts have nonempty private neighborhoods in different parts. The vertices of $N(x)$ are distinguished by singleton neighbors and by adjacency to $x$. Finally $x$ is distinct from every private vertex because its neighborhood is exactly $N(x)$. Thus the graph is twin-free. Its degrees are $d$ at $x$, $2^d-1$ at each vertex of $N(x)$, and $t+2^{d-t}-1\ge d$ at every private vertex of label size $t$. This proves the result.
+\end{proof}
+The general type reduction also gives a finite algorithm for the monochromatic-neighborhood class at every fixed $d$. This is a restricted structural result related to Question 8.5, not a classification of every MPGC of minimum degree at least four.
+
+\begin{thebibliography}{9}
+\bibitem{K} T. M. Keller, Vertices of degree three in minimal prime graph complements, \href{https://arxiv.org/abs/2612.46338}{arXiv:2612.46338v1}, 30 December 2026, Question 8.2 and Proposition 4.1.
+\bibitem{Kelvin} Kelvin companion, Arbitrarily many far vertices in twin-free minimal prime graph complements, December 30, 2026, \href{https://github.com/blakestone-x/math/tree/2faed5b1635ae748112a627e2200a87685463213/Graph-Theory/Kelvin-Keller-Twin-Free-Exact-Far-Count-Sharp-Logarithmic-Order-20261230}{immutable repository version} (Question 8.3).
+\end{thebibliography}
+\end{document}
