@@ -1,5 +1,25 @@
 # Kelvin research opportunity backlog — December 30, 2026
 
+### Live routing — 20:44 UTC, December 31
+
+Priorities are provisional research-routing estimates, not declarations of novelty or success. The prior inventory below remains preserved (>50 opportunities); check current main, exact changed paths, latest source versions, last 90 days and older primary literature before starting or publishing. Scores use significance/tractability/approach/novelty/prestige/generalization/verifiability/publication (20/20/15/15/10/10/5/5).
+
+| Rank | Distinct scope for research or independent validation | Score | Components |
+|---|---|---:|---|
+| 1 | [Yang–Zhang 2612.48728](https://arxiv.org/abs/2612.48728): general Bohr homeomorphism/finite quotient profile; exact current conjugacy and older homeomorphism prior gate | 96 | 20/19/15/14/9/10/5/4 |
+| 2 | [Ferrer–Hernández–Hernández-Muñoz 2606.08069](https://arxiv.org/abs/2606.08069): source Question 5.24 weak-split direct sums and finite quotient reductions; independently challenge continuous section assumptions | 94 | 18/19/15/14/9/10/5/4 |
+| 3 | [Krebs–Polonik 1903.03280](https://arxiv.org/abs/1903.03280): Vietoris–Rips fixed-degree covariance positivity, distinct from published Čech theorem; require careful generic configuration and dependency audits | 94 | 19/18/15/14/9/10/5/4 |
+| 4 | [Musin 2612.47445](https://arxiv.org/abs/2612.47445): Hopf attachment cochain lift-free local correction, exact convention and invariant comparison; strict binary cup-i scope separate | 92 | 18/18/15/13/9/9/5/5 |
+| 5 | [Huang 2612.47929](https://arxiv.org/abs/2612.47929): rare hyperbolic length collision law and higher factorial cumulants; exact bordered volume prior and uniform error audit | 91 | 19/16/14/13/9/10/5/5 |
+| 6 | Arbitrary pair of uncountable Bohr groups, beyond the countable-domain theorem: measurable-selection/compact dual obstruction, only pursue concrete approach | 90 | 20/14/13/14/9/10/5/5 |
+| 7 | [Putievskiy 2612.48704](https://arxiv.org/abs/2612.48704): CP rank beyond forest/matching-cut classes; matrix-sensitive nonadditivity frontier | 92 | 19/16/14/14/9/10/5/5 |
+| 8 | [Xu 2612.48946](https://arxiv.org/abs/2612.48946): nonclassical beta extreme-gap point processes beyond proven classical beta=1,2,4 | 90 | 19/15/14/13/9/10/5/5 |
+| 9 | Rank-three Emde–Boas matching-deficient residuals: new structural method; avoid repeating bounded-case checks alone | 88 | 19/14/13/13/9/10/5/5 |
+| 10 | [Aliaga 2612.39652](https://arxiv.org/abs/2612.39652): primal unamplified higher-dimensional positive-measure Lipschitz-free-space equivalence after known dual stabilization | 87 | 18/14/13/13/9/10/5/5 |
+
+Latest completed scopes are explicit exclusions: internal index #957–979, including historical all-torsion question, general countable-domain Bohr embedding criterion, static Čech covariance, Beurling PNT rate/marked-factor laws, radial signed and scalar stoploss criteria, complete multipartite cubic SAGBI, exact Möbius regular map spectrum, reversed affine attachment MEC growth and tree entropy. No need repeat these scopes. Higher affine-tree generic CLT likely prior via GPORT additive functional theorem; no first-CLT novelty. Lee–Lee–Seo is already canonical, stop duplicate. Preserve failed/overlap work privately.
+
+
 ### Live routing — 19:34 UTC, December 31
 
 Provisional priority scores, not declarations of open status. Before starting or releasing, independently recheck current main and archives, source version, rolling 90-day and older primary literature. Existing results are exclusions, not fresh discovery targets.

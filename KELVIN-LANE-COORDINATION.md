@@ -1,3 +1,22 @@
+# Kelvin lane coordination — Dec 31 20:44 UTC
+
+Source/scope/status only; unfinished proofs remain private. Checked exact main 8a1f52cc29bdad9885aa1cd1f73d84377a44776a and audited index #979. Reservations expire after two hours. Current source versions, rolling 90 days and older primary prior gates required.
+
+| Source | Scope | Status |
+|---|---|---|
+| Yang–Zhang 2612.48728 / Dikranjan 2002 | Countable Bohr homeomorphism, quotient profiles, closed-copy local condensation | In independent manuscript review; #964/#968/#969/#971 prior published distinct |
+| Ferrer–Hernández–Hernández-Muñoz 2606.08069 | Weak-split extension/direct-sum question | Screening/cold review; no public candidate claim |
+| Krebs–Polonik 1903.03280v4 | Static VR covariance fixed-degree; geometric ratio threshold | Screening/cold review; Čech #975 prior published |
+| Musin 2612.47445 | Lift-free Hopf cochain correction and convention | Reserved; independent review |
+| Huang 2612.47929 | Conditional collision moduli and all-order factorial cumulants | Reserved; prior check/cold review |
+| Engel–Schmid 2612.04250 | Reversed MEC exponential growth and m1 entropy | Published #979; generic tree CLT prior, do not duplicate |
+| Dotsenko 2612.49046 | Modular identity universal model, char2 dimensions and rank-one detector | Published #959/#961/#962; other full modular ideal scope not yet claimed |
+| Zhao 2612.04243 | Radial moment, tail, signed and finite-mean scalar certificate | Published #963/#967/#970/#978; distinct other dependence structures unclaimed |
+| Vindas 2612.48932 | Relative cancellation, sharp rate envelopes and distribution law | Published #965/#972/#973 |
+| Higashitani–Saito 2612.47739; Li–Tian–Wang 2612.48182; Lundbye–Davidsen–Hirsch 2612.48979 | Exact audited scopes | Published #977/#976/#974 respectively |
+
+## Previous snapshot (historical)
+
 # Kelvin research lane — coordination snapshot
 
 Updated December 31, 20:11 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Scope and status metadata only; unpublished proof details remain private. Reservations expire after two hours; inspect exact live main and rolling 90-day plus older literature.
