@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.86in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\mathrm d}
+\title{A Unique Critical Bond Number for the Ice-Fishing Strip:\\An Exact Rational Transversality Certificate}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We complete the high-spot classification for the translation-invariant infinite parallel strip by proving that the rim curvature has exactly one zero. The critical Bond number lies strictly between $8.97$ and $9.00$, and the curvature derivative at that point exceeds $0.18$. The proof combines the exact spatial classification from our companion paper with an a posteriori rational polynomial residual certificate on a continuous parameter interval. All numerical bounds used in the proof are checked by exact rational arithmetic, including the logarithmic-kernel moment integrals. The numerical critical Bond number previously reported by Willis, Tan, Hohenegger and Osting lies in our certified interval.
+\end{abstract}
+
+\section{Statement and parent theorem}
+The ice-fishing strip model of Willis, Tan, Hohenegger and Osting~\cite[Section 3, Eqs.~(5)--(6)]{willis} has transverse interval $(-1,1)$ and Bond number $B>0$. The source predicts a threshold near $8.98461$. Deng, Hu and Luo~\cite{deng} established the corresponding complete circular-domain result. Our companion strip paper~\cite{parent}, using their Fourier curvature method and a new strict parity-sector comparison, proves that the fundamental mode is odd and simple at every $B\ge0$. Its half-profile is normalized by
+\[
+ -h''+Bh=\lambda K h,\quad h(0)=0,\quad h(1)=1,\quad h'(1)=0,
+ \qquad
+ (Kh)(x)=\frac{1}{\pi}\int_0^1\log\frac{x+y}{|x-y|}h(y)\,\dd y .
+\]
+The eigenvalue and profile are analytic in $B$, and $h(x)\ge x$. The boundary curvature is $C(B)=B-\lambda(B)Kh_B(1)$. The parent establishes the following: if $C\le0$, then $h$ is strictly increasing and strictly concave in the interior, with $h\le1$ and boundary crest. If $C>0$, precisely one interior crest and one interior inflection point occur. It further proves that the zeros of $C$ are finite and all in $(9/2,12)$, with $C<0$ below and $C>0$ above this interval. Its odd polynomial trial yields
+\begin{equation}\label{trial}
+ \lambda(B)\le\frac{8\pi}{5}+\frac{68\pi}{105}B .
+\end{equation}
+Here we complete the remaining parameter uniqueness step.
+
+\begin{theorem}
+There is exactly one critical Bond number $B_*$ and
+\[
+ 8.97 <B_*<9.00,\qquad C'(B_*)>0.18.
+\]
+For $0<B\le B_*$ the highest point is at the rim; for $B>B_*$ it is in the interior. If $r_B$ is its interior location, then as $B\downarrow B_*$,
+\[
+ 1-r_B\sim\frac{2\pi C'(B_*)}{\lambda(B_*)}
+      \frac{B-B_*}{\log(1/(B-B_*))}.
+\]
+All geometric classification and sharp scaled-profile conclusions of the parent continue to hold.
+\end{theorem}
+We will prove $C'(B)>0.18$ at \emph{every} actual zero of $C$. We do not require or claim global monotonicity of the boundary curvature.
+
+\section{Exact residual certificate}
+Write $z=(B-33/4)/(15/4)\in[-1,1]$. The supplementary file \texttt{candidate.json} gives rational arrays with common denominator $10^{14}$. They define
+\[
+ \ell(B)=\sum_{j=0}^{8} L_j z^j,
+ \qquad
+ H(B,x)=\sum_{j=0}^{8}\sum_{m=0}^{16} H_{jm}z^j x^{2m+1}.
+\]
+Before use, for each row of spatial coefficients let $d$ be the discrepancy from the required row sum $\mathbf 1_{\{j=0\}}$, and $e$ the negative of the weighted row sum with weights $2m+1$. Replace the first two entries by adding $(3d-e)/2$ and $(e-d)/2$, respectively. This exactly enforces $H(1)=1,H_x(1)=0$, and $H(0)=0$ is built in. Its parameter derivative $W=\partial_B H$ has $W(0)=W(1)=W_x(1)=0$.
+
+Define
+\[
+ R=(-\partial_x^2+B-\ell K)H,
+ \qquad \overline C(B)=B-\ell(B)KH(B,1).
+\]
+The exact candidate is a certificate, not an assumed solution. Its generation by numerical interpolation is immaterial. The supplementary pure-Python checker \texttt{cert.py}, using rational arithmetic and integer square roots, proves the following bounds simultaneously on the \emph{whole} parameter interval $9/2\le B\le12$:
+\begin{equation}\label{bounds}
+\begin{gathered}
+ \|R\|_2\le0.0005,\quad \|\partial_B R\|_2\le0.00004,
+ \quad H\ge0,\quad \int_0^1 xH\,\dd x\ge0.4,\quad
+ \|H\|_2\le0.75,\quad \|W\|_2\le0.004,\\
+ |\langle R,H\rangle|\le0.00001,\quad
+ |KW(1)|\le0.002,\quad |\ell'|\le2.024,\quad
+ \overline C'>0.187,\\
+ \overline C(8.97)<-0.0022,\qquad \overline C(9)>0.0022 .
+\end{gathered}
+\end{equation}
+Here and below the displayed finite decimals in inequalities are exact rationals. To enable independent auditing of the computation, we describe its full integration and enclosure procedure.
+
+\subsection{Exact logarithmic moments}
+Put $L(x)=\log((1+x)/(1-x))$. The parent kernel identity is
+\begin{equation}\label{kernel}
+ \pi K(y^{2m-1})(x)=\frac{1-x^{2m}}{2m}L(x)
+    +\frac{x}{m}\sum_{i=0}^{m-1}\frac{x^{2i}}{2m-1-2i},\quad m\ge1.
+\end{equation}
+It follows by integrating by parts in the logarithm and polynomial division in the principal-value integral. Every coefficient in $z$ of $R$ thus has form
+\[
+ r_j(x)=p_j(x)+\frac{q_j(x)+s_j(x)L(x)}{\pi},
+\]
+where $p_j,q_j$ are odd polynomials and $s_j$ is even. For $M_n=\int_0^1 x^n L(x)\dd x$, integrate by parts using the antiderivative $(x^{n+1}-1)/(n+1)$, which cancels the endpoint singularity:
+\[
+ M_n=\frac2{n+1}\int_0^1\frac{1-x^{n+1}}{1-x^2}\,\dd x.
+\]
+For $n=2m-1$ this is $m^{-1}\sum_{i=0}^{m-1}(2i+1)^{-1}$. For even $n$ use the exact divisions
+\[
+ \frac{1-x^{n+1}}{1-x^2}
+ =\sum_{i=0}^{n/2-1}x^{2i}+\frac{x^n}{1+x},
+ \qquad
+ \frac{x^n}{1+x}=\sum_{j=0}^{n-1}(-1)^j x^{n-1-j}+\frac1{1+x}.
+\]
+Empty sums vanish. All $M_n$ are therefore rational linear combinations of $1$ and $\log2$.
+
+Similarly for the only square-log powers required, namely even $n$,
+\[
+ N_n=\int_0^1 x^n L(x)^2\,\dd x
+     =\frac4{n+1}\int_0^1\frac{1-x^{n+1}}{1-x^2}L(x)\,\dd x .
+\]
+Use the same divisions and the classical elementary dilogarithm identity
+\[
+ \int_0^1\frac{L(x)}{1+x}\dd x
+ =\frac{\log^2 2}{2}+\operatorname{Li}_2(1/2)=\frac{\pi^2}{12}.
+\]
+The latter follows from reflection for the dilogarithm, proved by differentiation and the Basel value at one. Thus $N_n$ is a rational linear combination of $1,\log2,\pi^2$, and $N_0=\pi^2/3$. All coefficient square integrals are expanded exactly as
+\[
+ \|r_j\|_2^2=\int p_j^2+
+ \frac2\pi\int (p_jq_j+p_js_j L)+
+ \frac1{\pi^2}\int(q_j^2+2q_js_jL+s_j^2 L^2).
+\]
+Every term is integrated using the moments just given (the index of $L^2$ is even). The residual--candidate inner product uses the same polynomial multiplication and first-log integrals.
+
+\subsection{Continuous parameter bounds}
+The checker encloses $\pi$ rationally via Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$, using the alternating series with respectively 80 and 40 terms and first-omitted-term remainder. For $\log2$, it uses the first 100 terms of $2\sum_{k\ge0}3^{-2k-1}/(2k+1)$ and the geometric upper remainder $2\cdot3^{-201}(201)^{-1}\cdot9/8$. Arithmetic on these closed rational intervals uses all endpoint products. Square roots in coefficient norm bounds are rounded upwards with integer square roots at denominator $10^8$. The triangle inequality and $|z|\le1$ give $\|R\|\le\sum_j\|r_j\|$ and $\|R_B\|\le(4/15)\sum_j j\|r_j\|$. The same method applies to $H,W$ and to the sum of absolute coefficient bounds for $\langle R,H\rangle$.
+
+For positivity write $H/x$ as a polynomial in $x^2$. Converting each row of coefficients to its degree-16 Bernstein coefficients,
+\[
+ b_k=\sum_{i=0}^k a_i\frac{\binom{k}{i}}{\binom{16}{i}},
+\]
+the central $z^0$ coefficient minus the sum of absolute other $z$ coefficients is at least $1/2$ at each Bernstein index. Thus $H\ge x/2$. The moment $\int xH$ is computed directly from the coefficients and bounded in $z$ by its constant term minus the sum of absolute remaining terms. Endpoint kernel values follow from \eqref{kernel} at $x=1$, the logarithmic factor vanishing there. This gives $KW(1)$ and $\overline C'$ as parameter polynomials times known factors of $\pi^{-1}$. The latter is bounded below by its constant term minus the other absolute coefficient bounds, rather than by sampling the parameter. Finally evaluate $\overline C$ at the two rational endpoints. All checks in \eqref{bounds} are exact comparisons in the supplied program. The printed floating-point approximations are only a compact description of the rational interval estimates and are not used in any decision.
+
+\section{A posteriori transversality at every possible zero}
+The positive operator $K$ has squared Hilbert--Schmidt norm
+\[
+ 2\int_{0<y<x<1}\frac{\log^2((x+y)/(x-y))}{\pi^2}\dd x\dd y
+ =\frac{N_0}{\pi^2}=\frac13
+\]
+by $y=xt$. Also $\|K(1,\cdot)\|_2^2=N_0/\pi^2=1/3$. Use the common bound $\kappa=0.58>1/\sqrt3$. By \eqref{trial}, $\lambda<30$ and $\lambda\kappa-B<5.1$ on the full parameter interval (verified with $\pi<22/7$). Thus the operator $T=-\partial_x^2+B-\lambda K$ has Dirichlet form on $H_0^1(0,1)$ at least
+\[
+ (\pi^2+B-\lambda\kappa)\|v\|_2^2>4.7\|v\|_2^2.
+\]
+Consequently whenever $Tv=f$ and $v\in H_0^1$, pairing with $v$ yields $\|v\|_2\le\|f\|_2/4.7$.
+
+The derivative of the true eigenvalue obeys
+\[
+ \lambda'=\frac{\|h\|_2^2}{\langle Kh,h\rangle}
+ <2.04
+\]
+by differentiating the eigen-equation, the mixed Dirichlet--Neumann Poincar\'e inequality, and \eqref{trial}. More explicitly, the upper bound is at most $\max(32/(5\pi),68\pi/105)<2.04$. Positivity of $K$ also gives
+\[
+ \|(I-\lambda'K)h\|_2^2\le(\lambda'\kappa-1)\|h\|_2^2,
+\]
+using $\|Kh\|_2^2\le\kappa\langle Kh,h\rangle$.
+
+Now fix any actual zero of $C$. Then $x\le h(x)\le1$ and $\|h\|_2\le1$, so $\|(I-\lambda'K)h\|_2<0.43$. Both $h,H$ satisfy the same mixed boundary conditions exactly; Green's identity gives
+\[
+ \langle R,h\rangle=(\lambda-\ell)D,
+ \qquad D=\langle KH,h\rangle.
+\]
+Since $\log((1+u)/(1-u))\ge2u$ for $0\le u<1$, $K(x,y)\ge2xy/\pi$ on $(0,1)^2$. By $H\ge0$, $h\ge x$ and \eqref{bounds},
+$D\ge (2/\pi)(0.4)(1/3)>0.08$. Hence
+\[
+ |\lambda-\ell|\le 0.0005/0.08=0.00625 .
+\]
+The difference $h-H$ belongs to $H_0^1$ and $T(h-H)=-R+(\lambda-\ell)KH$. Coercivity gives
+\[
+ \|h-H\|_2\le
+ \frac{0.0005+0.00625\cdot0.58\cdot0.75}{4.7}<0.0007 .
+\]
+Refine the eigenvalue estimate by using
+$\langle R,h\rangle=\langle R,H\rangle+\langle R,h-H\rangle$. This yields
+\begin{align*}
+ |\lambda-\ell|&\le(0.00001+0.0005\cdot0.0007)/0.08<0.00013,\\
+ \|h-H\|_2&\le(0.0005+0.00013\cdot0.58\cdot0.75)/4.7<0.00012.
+\end{align*}
+
+Write $w=\partial_B h$, which exists in the energy space by the parent theorem and has zero boundary values. Differentiating the residual and pairing with $h$, using the exact mixed boundary conditions for $W$, gives
+\[
+ \langle R_B,h\rangle=(\lambda-\ell)\langle KW,h\rangle
+     +\langle H-h,(I-\lambda'K)h\rangle+(\lambda'-\ell')D.
+\]
+Therefore
+\[
+ |\lambda'-\ell'|
+ \le\frac{0.00004+0.00013\cdot0.58\cdot0.004+0.00012\cdot0.43}{0.08}
+ <0.0012.
+\]
+The differentiated exact equation is $Tw=-(I-\lambda'K)h$. Subtract the differentiated candidate equation:
+\[
+ T(w-W)=-R_B+(I-\ell'K)(H-h)
+       +(\lambda'-\ell')Kh+(\lambda-\ell)KW .
+\]
+Since $w-W\in H_0^1$,
+\begin{align*}
+ \|w-W\|_2
+ &\le\frac{0.00004+(1+2.024\cdot0.58)0.00012
+             +0.0012\cdot0.58+0.00013\cdot0.58\cdot0.004}{4.7}\\
+ &<0.00022 .
+\end{align*}
+The rim curvature derivative is $C'=1-\lambda'Kh(1)-\lambda Kw(1)$. The corresponding derivative for $\overline C$ replaces the true quantities by $\ell,H,W$. Thus
+\begin{align*}
+ |C'-\overline C'|
+ &\le 0.0012\cdot0.58+2.024\cdot0.58\cdot0.00012
+      +30\cdot0.58\cdot0.00022+0.00013\cdot0.002\\
+ &<0.0047 .
+\end{align*}
+Using \eqref{bounds}, $C'>0.187-0.0047>0.18$ at every zero. All scalar inequalities here are included in the exact rational checker.
+
+\section{Uniqueness, location, and direct Bond-number scaling}
+The parent guarantees at least one zero, finitely many zeros, and opposite signs at the two ends of the parameter interval. Every zero now has positive derivative, and therefore crosses strictly from negative to positive. Two consecutive zeros could not both cross in this direction by continuity. This proves uniqueness.
+
+For any zero, the same estimates give
+\[
+ |\overline C-C|\le0.00013\cdot0.58
+ +(30+0.00013)\cdot0.58\cdot0.00012<0.0022.
+\]
+The strictly increasing $\overline C$ satisfies the two opposite strict bounds in \eqref{bounds}, forcing $8.97<B_*<9$. This interval contains the prior numerical prediction; no greater precision is needed for the proof. Analyticity and transversality imply
+$C(B)\sim C'(B_*)(B-B_*)$ as $B\downarrow B_*$ from the interior-crest side. Substitute this into the parent's departure law
+$d_B\sim2\pi C(B)/(\lambda(B_*)\log(1/C(B)))$ to obtain the theorem's direct Bond-number-scale law. The cubic scaled profile and the limiting inflection and height ratios are unchanged.
+
+\paragraph{Reproduction.}
+Run \texttt{python cert.py} beside \texttt{candidate.json} with a standard Python installation. The expected output is \texttt{certificate.txt}. No floating-point solver, external package, or mesh interpolation error assumption enters the certificate.
+
+\begin{thebibliography}{9}
+\bibitem{willis} N. Willis, C. H. Tan, C. Hohenegger and B. Osting,
+High spots for the ice-fishing problem with surface tension,
+SIAM J. Appl. Math. 82 (2022), 1312--1335.
+\href{https://doi.org/10.1137/21M1458879}{DOI: 10.1137/21M1458879}.
+\href{https://arxiv.org/abs/2111.10727}{arXiv:2111.10727}.
+\bibitem{deng} K. Deng, M. Hu and S. Luo,
+Where is the highest point of a water wave?,
+\href{https://arxiv.org/abs/2612.48562}{arXiv:2612.48562v1}, December 30, 2026.
+\bibitem{parent} B. Stone,
+The fundamental standing wave in an ice-fishing strip: exact high-spot classification and crest departure,
+December 31, 2026. \href{https://github.com/blakestone-x/math/blob/7272ab07846a9886168a634e8d832504e219b83c/Mathematical-Physics/WillisTanHoheneggerOsting-IceFishingStrip-FundamentalHighSpotClassification-20261231/manuscript.pdf}{Companion manuscript}.
+\end{thebibliography}
+\end{document}

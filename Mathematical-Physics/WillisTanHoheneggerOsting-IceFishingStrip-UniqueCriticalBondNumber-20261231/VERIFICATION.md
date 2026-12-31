@@ -1,0 +1,3 @@
+Run `python cert.py` beside `candidate.json` using a standard Python installation. The expected output is `certificate.txt`. All proof inequalities are exact rational comparisons; interval arithmetic uses explicit Taylor remainder bounds for π and log 2, exact logarithmic-kernel moments, and integer square roots. Candidate generation is not a premise of the proof.
+
+The certificate covers the entire continuous Bond interval [4.5,12] via polynomial coefficient bounds, not a parameter grid. The manuscript gives the a posteriori variational argument transferring the exact residual bounds to every possible actual curvature zero.
