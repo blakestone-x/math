@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\facts}{\operatorname{Im}}
+\newcommand{\Vars}{\operatorname{vars}}
+\newcommand{\Const}{\operatorname{const}}
+\title{Recognizing Equality of Homomorphism and Minimal-Support Counts Is coNP-Complete}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bienvenu, Figueira and Lafourcade ask for the complexity of recognizing conjunctive queries whose numbers of homomorphisms and minimal supports agree on every database. We prove coNP-completeness. The hardness holds over a fixed schema of two binary relation symbols when constants are allowed, and also for constant-free queries of maximum arity two with variable vocabulary. In contrast, unary queries have an exact polynomial-time criterion, even with constants and varying vocabulary, and the constant-free problem over any fixed schema is in polynomial time. More generally the recognition problem is fixed-parameter tractable in the number of query constants and the sum of used relation arities. The proof uses a direct certificate consisting of two distinct assignments with comparable fact images.
+\end{abstract}
+
+\section{Introduction and conventions}
+In their extended PODS 2025 paper, Bienvenu, Figueira and Lafourcade \cite[Section 7.2, Open Question 44]{bfl} ask for the complexity of determining whether a given conjunctive query has as many homomorphisms as minimal supports on every database. Their Proposition 42 characterizes this property in terms of quotients, cores and automorphisms and suggests that coNP-hardness is plausible. We give a complete complexity classification of the stated question, using a direct fact-image criterion rather than its quotient characterization.
+
+We use exactly the Boolean conjunctive-query conventions of \cite[Section 2]{bfl}. A schema is a finite set of relation names of positive arities. Constants and variables are disjoint infinite sets. A query $q$ is an existentially quantified conjunction of relational atoms, without negation or inequalities; every variable occurs in an atom. Ground atoms are permitted. Repetitions are immaterial: $\operatorname{atoms}(q)$ is a set. A database $D$ is a finite set of ground facts. A homomorphism from $q$ to $D$ assigns each variable a constant in $D$, fixes each query constant, and sends every atom to a fact in $D$.
+
+Write $\facts(h)=h(\operatorname{atoms}(q))$ for the set of facts produced by an assignment $h$ of query variables to constants (fixing query constants). A support of $q$ is any database satisfying $q$; it is minimal when no proper subset satisfies $q$. Write $\mathrm{MS}_q(D)$ for the collection of minimal supports contained in $D$. We test the property
+\[
+\mathcal P(q):\quad
+\#\operatorname{Hom}(q,D)=|\mathrm{MS}_q(D)|
+\quad\text{for every finite database }D.
+\]
+
+\section{Comparable images as certificates}
+
+\begin{lemma}\label{lem:certificate}
+The property $\mathcal P(q)$ fails if and only if there are distinct assignments $h,g$ with
+\[
+\facts(h)\subseteq\facts(g).
+\]
+Equality of images is allowed, as is proper inclusion.
+\end{lemma}
+\begin{proof}
+Every minimal support $S\subseteq D$ is the image of at least one homomorphism into $S$, hence into $D$: satisfaction means there is such a map, and its image is itself a support, so minimality forces equality. Distinct minimal supports account for disjoint nonempty sets of homomorphisms. Any remaining homomorphism has nonminimal image. Thus equality of the two counts holds exactly when every homomorphism's image is minimal and each minimal support is the image of exactly one homomorphism.
+
+If the counts differ, two distinct maps have equal image, or some map $g$ has nonminimal image. In the latter case a homomorphism $h$ into a proper supporting subset of $\facts(g)$ has strictly smaller image. Conversely, given distinct comparable assignments, take $D=\facts(g)$. Both maps are homomorphisms into $D$ since every variable occurs in an atom. Proper inclusion means $g$ has nonminimal image. If the images are equal, either they are minimal and counted twice, or a nonminimal-image map exists. In all cases the counts differ.
+\end{proof}
+
+A pair of comparable assignments has a representation using only query constants and at most $2|\Vars(q)|$ fresh names: simultaneously relabel every other constant used by the two assignments injectively. This preserves distinction and image inclusion. Such names can be represented with polynomially many bits. A certificate can therefore be guessed and verified in polynomial time by comparing fact lists. Hence recognition of $\mathcal P$ is in coNP, even when arity is unbounded and the atom list is explicit. Queries without variables have no distinct assignments and satisfy the property.
+
+\section{Hardness on a fixed binary schema with constants}
+
+\begin{theorem}\label{thm:fixed}
+Recognition of $\mathcal P$ is coNP-complete on a fixed schema of only two binary relation symbols.
+\end{theorem}
+\begin{proof}
+Reduce two-colorability of a three-uniform hypergraph, equivalently monotone NAE-3SAT, which is NP-complete \cite{schaefer}. Let $H$ be the input hypergraph. Use a schema with two binary symbols $R,B$. Introduce distinct constant labels $c_v$ for every vertex and $d_e^+,d_e^-$ for every hyperedge, all different from one another. The query $q_H$ uses variables $z,w$ and $x_v$ for each vertex, and contains
+\[
+\begin{array}{ll}
+R(c_v,x_v) & (v\in V(H)),\\
+B(z,w),\ B(w,z),&\\
+R(d_e^+,x_i),\ R(d_e^-,x_i) & (e\in E(H),\ i\in e),\\
+R(d_e^+,z),\ R(d_e^-,w) & (e\in E(H)).
+\end{array}
+\]
+Refer to the third line as the edge templates, and the fourth line as the edge tests. All variables are existentially quantified. The construction uses $O(|V|+|E|)$ atoms and polynomially representable labels and is over the fixed schema.
+
+If $H$ has a proper two-coloring, assign each $x_v$ its color $a$ or $b$ identically under $h,g$, with $a\ne b$. Assign $h(z)=a,h(w)=b$ and $g(z)=b,g(w)=a$. All constant labels are fixed. The two $B$-fact images coincide; vertex-label facts and edge templates are identical. Every edge contains both colors, so the test fact at either edge-label is already present among its templates under either map. Therefore $\facts(h)=\facts(g)$, while $h\ne g$.
+
+Conversely suppose distinct $h,g$ have comparable images. The uniquely labeled vertex facts force $h(x_v)=g(x_v)$ for every vertex: no atom with a different constant label can match it. The two $B$-facts form the symmetric pair of switch values. If the first image is a diagonal singleton, inclusion forces both switches to agree under both maps; otherwise the two off-diagonal facts force equality of unordered pairs. Distinction of the maps hence requires distinct swapped switch values
+\[
+(h(z),h(w))=(a,b),\qquad (g(z),g(w))=(b,a),\qquad a\ne b.
+\]
+At label $d_e^+$, the test fact $R(d_e^+,a)$ under $h$ cannot match the other test $R(d_e^+,b)$ under $g$. Inclusion requires it to match one of the templates at that same label, hence some vertex of $e$ carries value $a$. At label $d_e^-$, the test $R(d_e^-,b)$ under $h$ differs from the test $R(d_e^-,a)$ under $g$. Therefore some vertex of $e$ carries value $b$. Assign those vertices their respective colors and assign arbitrary colors to all other vertices; every hyperedge has both colors.
+
+Thus $H$ is properly two-colorable exactly when the query fails $\mathcal P$. Lemma~\ref{lem:certificate} and the polynomial reduction prove coNP-completeness.
+\end{proof}
+
+The number of query constants is unbounded in this reduction, while the relation names and arities are fixed. This is permitted by the source conventions.
+
+\section{Hardness without constants}
+\begin{theorem}\label{thm:noconst}
+Recognition of $\mathcal P$ is coNP-complete even for constant-free queries of maximum arity two, when the vocabulary may vary.
+\end{theorem}
+\begin{proof}
+Reduce two-colorability of a three-uniform hypergraph, equivalently monotone NAE-3SAT, which is NP-complete \cite{schaefer}. Let $H$ be the input hypergraph. Use variables $z,w$, and $x_v$ for each vertex. Introduce a distinct unary relation name $P_v$ for each vertex, a binary relation $B$, and private binary relations $C_e^+,C_e^-$ for each hyperedge $e$. The query includes
+\[
+P_v(x_v)\quad (v\in V(H)),\qquad B(z,w),\ B(w,z).
+\]
+For every hyperedge $e$ include all twelve template atoms
+\[
+C_e^s(z,x_i),\quad C_e^s(w,x_i)
+\qquad(i\in e,\ s\in\{+,-\}),
+\]
+and two test atoms
+\[
+C_e^+(z,z),\qquad C_e^-(z,w).
+\]
+There are no query constants and all variables are existentially quantified. The number of atoms and names is polynomial in the hypergraph size.
+
+If $H$ admits a proper two-coloring, use two distinct constants $a,b$ as color values in the assignments. Assign each $x_v$ its color identically under $h,g$, but assign $(h(z),h(w))=(a,b)$ and $(g(z),g(w))=(b,a)$. The unary and binary images agree. Swapping the switch variables permutes the templates, so their images agree too. Every hyperedge contains both colors. Thus every test atom under either assignment is already a template fact: the first coordinate is a switch value and the second is a color present in the edge. We have $\facts(h)=\facts(g)$ although $h\ne g$.
+
+Conversely suppose distinct $h,g$ have comparable images. Each $P_v$ occurs once, forcing $h(x_v)=g(x_v)$ for every $v$. The set of $B$-facts is the symmetric pair formed from the two switch values. If the first image is a diagonal singleton, inclusion requires both switches to agree in both maps; if it has two off-diagonal facts, inclusion forces equality of the unordered pairs. Since the maps differ, the switch values are distinct and swapped:
+\[
+(h(z),h(w))=(a,b),\qquad (g(z),g(w))=(b,a),\qquad a\ne b.
+\]
+In relation $C_e^+$ the test fact under $h$ is $C_e^+(a,a)$, which differs from the test under $g$, namely $C_e^+(b,b)$. The inclusion of images forces $C_e^+(a,a)$ to arise from one of the six templates under $g$; some vertex of $e$ must carry value $a$. In relation $C_e^-$ the test under $h$ is $C_e^-(a,b)$, distinct from the test $C_e^-(b,a)$ under $g$. Again a template must supply it, so some vertex of $e$ carries value $b$.
+
+Every hyperedge therefore has at least one vertex of value $a$ and one of value $b$. Assign these respective colors to those vertices, and assign either color arbitrarily to other vertices. Every edge remains nonconstant, yielding a proper two-coloring.
+
+This is a polynomial reduction to failure of $\mathcal P$ and concludes the proof.
+\end{proof}
+
+This reduction varies the unary and binary relation names with the input. It does not claim constant-free hardness on a fixed vocabulary.
+
+\section{Exact unary criterion}
+For a query using only unary relation symbols, say that $R$ is \emph{private} to a variable $x$ if the set of variables occurring in its atoms is exactly $\{x\}$; ground atoms of $R$ are still allowed. Let $J_x$ be the set of private relations for $x$, and $G_R$ the set of constants $a$ for which the ground atom $R(a)$ belongs to $q$.
+
+\begin{theorem}\label{thm:unary}
+For arbitrary unary queries, $\mathcal P(q)$ holds exactly when every variable $x$ has a nonempty $J_x$ and
+\[
+\bigcap_{R\in J_x} G_R=\varnothing.
+\]
+This yields a polynomial-time recognition algorithm, even when both the vocabulary and the constants are input.
+\end{theorem}
+\begin{proof}
+Suppose the condition holds. If distinct $h,g$ have comparable images, choose $x$ with $h(x)=a\ne g(x)$. Some private $R\in J_x$ lacks ground atom $R(a)$. This fact appears in $\facts(h)$ via $R(x)$, but cannot appear in $\facts(g)$: the only variable of $R$ is $x$, and the ground fact is absent. This contradicts inclusion.
+
+Conversely suppose some $x$ has no private relation, or its private relations all share a ground value $a$. In the first case choose any fresh constant $a$; in the second choose the common value. Let $h$ assign every variable $a$ and $g$ differ only at $x$, assigned $b\ne a$. Ground facts are fixed. Every relation containing $R(x)$ either contains an atom $R(y)$ with another variable $y$, still producing $R(a)$ under $g$, or is private and contains $R(a)$ as a ground atom. Hence $\facts(h)\subseteq\facts(g)$, proving failure by Lemma~\ref{lem:certificate}.
+
+The condition can be checked by scanning variable lists and intersecting finite ground sets. Without variables it holds vacuously.
+\end{proof}
+
+The binary hardness and this unary criterion give a sharp arity threshold for varying vocabularies, even in the constant-free class.
+
+\section{The anchor condition and tractability for bounded constants and schema}
+
+For a query with $c=|\Const(q)|$, partition its atoms into \emph{templates}: two atoms have the same template if they have the same relation name and ordered list of coordinates when each variable is replaced by a wildcard, retaining the names of constants. For an occurring template $T$, let $A_T$ be the intersection of the variable sets of all its atoms.
+
+\begin{lemma}\label{lem:anchor}
+If $\mathcal P(q)$ holds, then every variable of $q$ belongs to at least one $A_T$.
+\end{lemma}
+\begin{proof}
+Suppose that $x$ belongs to none. Every template has some atom avoiding $x$. Choose fresh distinct constants $a,b$ outside the query constants, assign every variable $a$ under $h$, and change only $x$ to $b$ under $g$. Each atom's fact under $h$ depends only on its template: all wildcards become $a$. The atom of that template avoiding $x$ produces the same fact under $g$. Consequently $\facts(h)\subseteq\facts(g)$, and the maps are distinct. Lemma~\ref{lem:certificate} gives the contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:fpt}
+Let $\Sigma_q$ be the relation symbols used in $q$, with arities $a_R$, and let
+\[
+L=\sum_{R\in\Sigma_q} a_R(c+1)^{a_R}.
+\]
+Recognition of $\mathcal P(q)$ is fixed-parameter tractable in $L$, and therefore in $c+\sum_R a_R$. In particular, on each fixed schema with a bounded number of query constants, it is polynomial-time decidable. For constant-free queries, $L$ is just the sum of used arities.
+\end{theorem}
+\begin{proof}
+For relation $R$ there are at most $(c+1)^{a_R}$ templates, and each $A_T$ contains at most $a_R$ variables. By Lemma~\ref{lem:anchor}, a query satisfying $\mathcal P$ must have at most $L$ variables. Compute the template classes and intersections in polynomial time. Reject if an unanchored variable exists; otherwise the bound $|\Vars(q)|\le L$ holds before any further test.
+
+Now enumerate all pairs of assignments to query constants and $2|\Vars(q)|$ fresh names, checking the criterion in Lemma~\ref{lem:certificate}. There are at most $(c+2L)^{2L}$ pairs, each taking polynomial time to check. The variable-free case is immediate. Since arities are positive, any nonempty query has $c+1\le L$, so the enumeration bound is a function of $L$ alone. The property holds exactly when no certificate is found.
+\end{proof}
+
+If a convention permits nullary relations, their facts are identical in every image and may be discarded for this recognition problem. The source convention requires positive arities. The anchor condition is only necessary; enumeration is what completes the decision algorithm.
+
+Thus both sources of unbounded expressive variation in Theorems~\ref{thm:fixed} and~\ref{thm:noconst} matter: fixing the vocabulary and bounding the number of constants gives tractability, whereas either restriction alone leaves coNP-complete examples. This classifies recognition of count equality, not computation of the Shapley value or support count in arbitrary queries.
+
+\begin{thebibliography}{9}
+\bibitem{bfl} M. Bienvenu, D. Figueira, P. Lafourcade, \emph{Shapley Revisited: Tractable Responsibility Measures for Query Answers}, extended version of PODS 2025, arXiv:2503.22358v3 (2026), Sections 2, 7.2, Proposition 42 and Open Question 44. \url{https://arxiv.org/abs/2503.22358v3}.
+\bibitem{schaefer} T. J. Schaefer, The complexity of satisfiability problems, \emph{Proc. 10th ACM Symposium on Theory of Computing}, 1978, pp. 216--226.
+\end{thebibliography}
+\end{document}
