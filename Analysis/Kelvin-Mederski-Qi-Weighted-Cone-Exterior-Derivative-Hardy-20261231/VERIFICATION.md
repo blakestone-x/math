@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor analytical audits passed the stated full-cone weighted theorem, the sharpness and equality conditions, and the Euclidean specialization, using the cylinder Fourier transform, angular Hodge decomposition and coupled exact/coexact eigenmodes. The weak-domain identity was checked by commuting finite link projections and frequency truncations; no numerical approximation establishes the theorem. The full-space Euclidean gauge identification is restricted to n≥3 and zero power weight. The quotient spectral branches belong to the derivative energy on the weighted exact-form annihilator, not to the cone's standard Hodge Laplacian.
+
+Prior material explicitly credited: Mederski–Qi arXiv:2612.44808v1, Theorem 1.1 (sharp R³ curl result); Cheeger's 1979/1983 cone spectral analysis; Ikeda–Taniguchi 1978 spherical Hodge spectra; Hamamoto JFA 287 (2024), 110461 ordinary solenoidal Hardy–Leray theory. A rolling 90-day and older-literature search, including equivalent formulations and research registries, found no exact match for the full all-link/degree/weight quotient assertion. This search is not proof of priority.
+
+No claim of formal proof assistant verification, external acceptance, ordinary solenoidal remainder polygon, or resolution of the source's Landau question.
