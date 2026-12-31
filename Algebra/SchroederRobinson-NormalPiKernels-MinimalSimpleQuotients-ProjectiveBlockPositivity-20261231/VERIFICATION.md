@@ -1,0 +1,11 @@
+# Verification
+
+Two independent hard mathematical cold audits reconstructed the exact 12,073-byte argument, including the pair-space induction, actual homomorphisms for the mixed character block, partial-decomposition block separation by restriction to the normal π-kernel, invariant projective Clifford factorization, central-splitting trace and ordinary degree-two row bounds after removing involutions. The independent review also directly extracted the Suzuki fusion maps from GAP CTblLib 1.3.11 `ctoatres.tbl` (SHA256 `568034f9d6b81c3a05586dfdcefd16294a61f6af2c6a059ceee618c3369075ef`, lines 711–755 and specifically 747–748). The third proof author independently read those exact fusion data. Fibers above identity/odd orders have size four; those above the three nonidentity 2-primary classes have size one.
+
+Primary multiplier data: Steinberg's 1981 Theorem 1.1 and p.528 directly checked (including the SL2(4) exception), and Arias-de-Reyna–Böckle (2026) Remark 3.15 directly confirms that the printed A2(3) exception is a typo for A3(2); the GAP simple-group catalogue independently lists L3(3) multiplier one. This correction matters for the minimal simple quotient theorem. Thompson classification, projective Clifford theory and Schröder's π-partial duality are prior inputs; the earlier immutable complete quotient proofs are named in the paper. Dawsey–Ono–Wagner's primary author manuscript table is cited by its actual title.
+
+Targeted own/Kelvin repository and public 90-day/current/historical source queries for the normal-π-kernel, projective-central-block and minimal-simple-quotient positivity mechanism found preceding ordinary quotient row theorems but no matching arbitrary-kernel criterion. This is a prose proof; no full Lean formalization or external peer review claimed.
+
+Final manuscript compiled twice with halt-on-error; all three pages visually inspected. No undefined-reference or overfull-box warnings. Scope is ordinary prime-set filters, not arbitrary finite order cutoffs or kernels containing excluded primes.
+
+Latest direct public WRS registry comparison (14,045 entries): exact source arXiv:2609.26464, normal π-kernel, projective central block and α-regular local conjugating terms all zero.
