@@ -1,0 +1,5 @@
+# Verification record
+
+Two independent internal analytic audits passed. Checked dyadic language monotonicity, tree chain rule, singleton alphabet, illegal-parent bound at every leaf site, geometric sum including infinite defect radius, stationarity, entropy limit, pressure plateau and endpoint scope, exact full-subalphabet variation. Lower proof checks sparse mark entropy and disjoint overwrites, occurrence probability, finite-box entropy chain and boundaries, shell truncation, monotonic tail control and δ=R^-d, strict gain for all finite temperatures.
+
+CKQ Theorems A/B, 3.6, 5.1 and §4.1 equations (10)–(11) credited; Proposition 4.2 not extended. Older Hofbauer and one-dimensional SFT construction credited. Singleton all-alphabet treatment not asserted as a new source erratum. Focused rolling-90-day and earlier exact searches found no duplicate of the added log-free all-dimensional estimate or logarithmic-average obstruction; priority provisional. No formal compilation or external review asserted. TeX prepared; PDF compilation not performed here.
