@@ -1,0 +1,5 @@
+# Verification
+
+Two nonauthor analytic reviewers independently reconstructed the exact functional theorem. They checked the integer sample-size coverage under m=ceil(M sqrt(n)), Strassen variance scaling on every finite interval, compatible diagonal limits and exact realization of every global L² energy-ball element, the uniform Abel tail bound, all-real-time transfer from the strong approximation, the time-zero bound and RKHS identification. Both returned FULL PASS. The manuscript incorporates the explicit non-dyadic lower-limit argument and does not assert continuity of actual paths.
+
+Primary source arXiv:2612.48514v1, Eq(2),(3), Theorem 1.3 and classical Strassen 1964 Theorem 3 checked directly. Canonical Fathom finite-dimensional and persistence predecessor and three Kelvin companion commits pinned in the manuscript. Rolling 90-day and older exact theorem searches found no prior actual functional interface LIL on this model; literature check is not exhaustive. No external referee or formal machine proof claimed. The arithmetic and limit transfers are analytic, not simulation evidence. 
