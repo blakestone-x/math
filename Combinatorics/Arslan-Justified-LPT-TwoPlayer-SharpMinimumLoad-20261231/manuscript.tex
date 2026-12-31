@@ -1,0 +1,77 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The sharp minimum-load improvement of justified allocations over LPT for two players}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two players, a justified allocation on any decreasing nonnegative job sequence has smallest load at most $10/9$ times the smallest load produced by longest-processing-time-first (LPT), and the constant is attained. A critical-job argument reduces any violation to eight jobs, after which $8960$ exact rational dual certificates establish the upper bound. This addresses the minimum-load objective of Arslan's open question and complements the separate sharp two-player makespan bound $11/10$.
+\end{abstract}
+
+\section{Theorem}
+We use Arslan's model \cite{A}. Two players start with zero loads and receive nonincreasing nonnegative real job sizes. A choice of player $p$ is justified if its current load is no greater than the load of every player whose current item count is no greater than its own. LPT always chooses a player of minimum current load. Tied loads may be resolved arbitrarily. Write $m_L$ and $m_J$ for the smallest loads at the ends of an LPT and a justified run on the same sequence.
+\begin{theorem}
+Every pair of such runs satisfies $m_J\le (10/9)m_L$. The constant cannot be reduced.
+\end{theorem}
+This is the minimum-load objective of \cite[Section 9, Question 2]{A} for two players. Arslan's Theorem 15 compares BF or LPT to arbitrary round-robin assignments, not to arbitrary justified runs; its two-player minimum-load factor is $7/6$ for that comparator.
+
+\section{Critical-job reduction}
+If $m_L=0$, at most one job size is strictly positive: LPT assigns the first two positive jobs to different players. Consequently $m_J=0$ as well. Assume instead that there is a strict violation with $m_L>0$. Let $L,J$ denote the two runs' respective maximal loads, and $g=L-J$. Equality of the total loads implies
+\[
+                          g=m_J-m_L>\frac{m_L}9>0.
+\]
+Select a bin of final LPT load $L$, and truncate immediately after the last positive job $p$ assigned to it. Its load is already $L$ and no other bin can have a larger truncated load. The justified maximum can only decrease under truncation, so the difference $g$ can only increase; the LPT minimum can only decrease. Therefore the prefix still satisfies $g>m_L/9$. There must be at least two positive jobs in this prefix, because with only one positive job the maxima in both runs agree, giving $g=0$. The first two positive jobs of LPT occupy different bins, so the prefix minimum remains positive.
+
+Rename the prefix quantities $L,J,m_L,m_J,g,W$, with $W$ the total load. Immediately before assigning $p$, the first LPT bin had load $L-p$, no greater than the other bin's prefix load $m_L$. Moreover $J\ge W/2=(L+m_L)/2$. Therefore
+\[
+                  L-m_L\le p,\qquad
+                  g=L-J\le\frac{L-m_L}{2}\le\frac p2.
+\]
+Combining with $g>m_L/9$ gives $m_L<9p/2$. Also
+\[
+                     J=L-g\le m_L+p-g
+                        <\frac89 m_L+p<5p.
+\]
+Each prefix job has size at least $p$, and each justified bin has load at most $J<5p$. Hence each justified bin contains at most four jobs, so the prefix has at most eight jobs.
+
+Append zero-size jobs until the justified players each hold precisely four jobs; choose a player with fewer jobs, breaking count ties by lowest load. Such a choice is justified, and neither bin exceeds four jobs before both reach four. Continue LPT by ordinary greedy zero assignments. Neither run's load changes. The result has exactly eight jobs; dividing all sizes by the positive prefix minimum $m_L$ gives a violation with minimum LPT load one.
+
+\section{Finite exact certificates}
+Exchange the labels of the two players independently for each run so the first choice in both is player 0. Let $j,\ell\in\{0,1\}^8$ be the justified and LPT words, respectively. There are $\binom73=35$ justified words starting at 0 with four occurrences of each player, and $2^7=128$ LPT words starting at 0. For each pair and each choice $r\in\{0,1\}$ of target LPT bin, define a system $A u\le b$, $u\ge0$ on $u=(x_1,\ldots,x_8,t)$:
+\begin{enumerate}
+\item Include the monotonicity inequalities $x_{i+1}\le x_i$ for $i=1,\ldots,7$.
+\item For each LPT choice $\ell_i$, compare loads before this step, requiring
+\[
+        \sum_{a<i:\ell_a=\ell_i}x_a
+             \le \sum_{a<i:\ell_a\ne\ell_i}x_a.
+\]
+\item For each justified choice $j_i$, include the analogous inequality exactly when the chosen bin's previous job count is at least the other's. There is no load inequality otherwise.
+\item Require $t\le\sum_{a:j_a=s}x_a$ for each $s=0,1$, and require $\sum_{a:\ell_a=r}x_a\le1$.
+\end{enumerate}
+All matrix entries are integers in $\{-1,0,1\}$ and all right-hand entries are zero except the last, which is one. The objective is to maximize $t$; denote its coordinate vector by $c$. Each of the $35\cdot128\cdot2=8960$ pairs and targets is accompanied by a nonnegative rational dual certificate $y$ with
+\[
+                 A^Ty\ge c,\qquad b^Ty\le\frac{10}{9}.
+\]
+The independent checker reconstructs every row and checks all indices and both inequalities in exact rational arithmetic. Its output is
+\begin{verbatim}
+PASS 8960 rational dual certificates; largest bound 10/9
+\end{verbatim}
+For each feasible nonnegative $u$, weak duality gives
+\[
+                t=c^Tu\le (A^Ty)^Tu=y^TAu\le y^Tb\le\frac{10}{9}.
+\]
+Every padded violation from Section 2 belongs to one of these systems (choose the actual LPT minimum bin as $r$ and set $t=m_J>10/9$). The exact certificates therefore rule out all violations of the claimed theorem, for arbitrarily long sequences and arbitrary real job sizes. The numerical solver used to discover the dual vectors is not part of the proof's verification.
+
+\section{Equality and reproduction}
+The six-job sequence $7,3,3,3,2,2$ gives LPT final loads $(11,9)$ and has a justified word $(0,1,1,0,1,1)$ ending at $(10,10)$. Every choice of the justified word other than the fourth takes a lowest-load bin; the fourth takes the bin of load seven instead of six, but that bin holds one job while the other holds two, so this choice is justified. Hence $m_J/m_L=10/9$, proving sharpness.
+
+To reproduce the finite certificate, place \texttt{verify.py} and \texttt{certificates.json} in the same directory and run \texttt{python verify.py}. The latter file lists the sparse dual multipliers; the checker uses only the Python standard library and the exact rational \texttt{Fraction} type.
+
+\begin{thebibliography}{1}
+\bibitem{A} B. Arslan, \emph{Balancing a decreasing sequence under a round-robin constraint}, arXiv:2612.46879v1 (29 December 2026). \url{https://arxiv.org/abs/2612.46879}.
+\end{thebibliography}
+\end{document}
