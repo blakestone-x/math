@@ -16,3 +16,5 @@ The manuscript credits Winter's original reconstruction question and Stepho's re
 **Universal structural restrictions:** [Signed inertia and rank-four rook graphs](Universal-Gram-Discrepancy-Inertia-Rank-Four-Rook-Structure/) classifies necessary Gram discrepancy signs and exact rank-four support structure, across arbitrary dimensions.
 
 **Sharp support obstruction:** [Two moved vertices cannot produce a collision](Universal-Sharp-Discrepancy-Vertex-Cover-Three/) proves every nonzero discrepancy support has vertex cover at least three, across arbitrary dimensions. Stepho's original construction shows sharpness.
+
+**Further necessary support restrictions:** [Rank-four independence and six affected labels](Rank-Four-Independence-Three-Six-Active-Labels/) gives a planar winding argument for rank-four support and excludes every collision involving at most five affected labels.
