@@ -7,3 +7,5 @@ The counterexample is a countable bounded complete uniformly discrete metric spa
 The known positive conclusion for amenable groups is included for comparison. This does not classify all metrically amenable actions or affine extreme points.
 
 [Manuscript (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Technical verification](VERIFICATION.md)
+
+**Formal proof:** [Lean 4 counterexample, exact metric and fixed-locus theorem](Lean/README.md). The bundled `q1566_counterexample` proves the original embedding-sufficiency counterexample with the pointwise topology and closed convex hull.

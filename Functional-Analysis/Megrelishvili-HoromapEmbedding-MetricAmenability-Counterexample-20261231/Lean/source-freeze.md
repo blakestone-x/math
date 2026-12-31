@@ -1,0 +1,25 @@
+# A bounded discrete counterexample to metric amenability despite an embedded horomap
+
+Source: Michael Megrelishvili, Topological group actions and Banach representations, arXiv:2612.48855v1, Question 15.66, page 328: for a pointed metric space M with action by isometries fixing basepoint o, form μ_x(y)=d(x,y)−d(x,o), C=closed convex hull of μ(M) in pointwise topology. The action is called metrically amenable if C\μ(M) has a fixed point. The question asks whether M != {o} and μ a topological embedding suffice. Proposition 15.67 gives a positive answer under an additional HNS hypothesis. We disprove the proposed implication in full generality.
+
+Theorem. There is a countable bounded uniformly discrete complete pointed metric space M, a continuous action by isometries of the finitely generated discrete free group F(a,b) fixing its basepoint o, with μ a topological embedding, for which C^G={μ_o}. Consequently Question 15.66's embedding sufficiency is false. In contrast, if G is amenable, the sufficiency does hold.
+
+Proof. Let G=F(a,b), with reduced words in a,a^-1,b,b^-1. For each nonidentity word w let t(first w),t(last w) be 1 for a or a^-1 and 0 for b or b^-1. Define
+d(g,h)=1+[t(first(g^-1 h))+t(last(g^-1 h))]/2 for g≠h, and d(g,g)=0.
+Then d is left invariant; reversing/inverting word swaps first/last types, so d is symmetric. Every positive distance lies in [1,2], hence triangle inequality. Add o outside G with d(o,g)=2 for every g, preserving metric and left action. It is complete and uniformly discrete, and group action continuous.
+
+For g∈G, μ_g(g)=−2, whereas μ_h(g)≥−1 when h∈G\{g}, and μ_o(g)=2. Thus every μ_g is isolated in μ(M) in the pointwise topology. For μ_o, evaluate at any fixed g: μ_h(g)≤0 for all h∈G, whereas μ_o(g)=2. Hence μ_o too is isolated; μ is injective, continuous (M discrete) and its inverse is continuous on the image.
+
+Write H_A for the six reduced length-2 words ending in a or a^-1 and H_B for the six ending b or b^-1. Define a continuous linear functional L(v)=Σ_{h∈H_A} v(h)−Σ_{h∈H_B} v(h) on R^M. Equal cardinalities imply L(μ_g)=Σ_A d(g,h)−Σ_B d(g,h) and L(μ_o)=0. We show L(μ_g)≥1 uniformly for all g∈G.
+
+Case g=identity: first a-type appears twice in H_A and four times in H_B (for each ending letter a±, exactly the same sign a-type first letter allowed, while both b-type first letters allowed; converse for b±). Last type difference is 6, so L=(2−4+6)/2=2.
+
+Case |g|=1: before reducing g^-1 h, assign tentative distance 1+[t(g^-1)+t(last h)]/2. Its signed sum is 3, since constant/first terms cancel. Actual distances match unless first h equals g, exactly three length-2 words among all H_A∪H_B. For those, reduction cancels g^-1 against first h and leaves last letter. Last type unchanged, first type changes by at most 1, so each signed contribution changes by at most 1/2. Therefore L≥3−3/2=3/2.
+
+Case |g|≥2: use tentative distance 1+[t(first(g^-1))+t(last h)]/2 as before, signed sum 3. Reduced g^-1 h retains first of g^-1 and last of h unless all of h cancels, which requires h the length-2 prefix of g, at most one exceptional h. (If |g|=2, all of g^-1 cancels iff same condition; the identity product has distance zero.) Actual distance and tentative distance both in [0,2], so signed sum changes by at most 2. Hence L≥1. This proves the claim.
+
+Every fixed function v for the group action on R^M is constant on the transitive orbit G. Thus L(v)=0. If v∈C is fixed, take a net of finite convex combinations v_i of μ_x converging pointwise to v. Let α_i be the combined weight on x∈G. Then L(v_i)≥α_i≥0, so α_i→0. Each |μ_x(y)|≤d(y,o)≤2 by the triangle inequality. Thus |v_i(y)−μ_o(y)|≤4α_i for every y, implying v=μ_o. Since μ_o is fixed, C^G={μ_o}. There is no fixed point in the affine horofunction boundary C\μ(M). All definitions and assumptions of the question are met, except the additional HNS condition in the positive result, which the question explicitly does not assume.
+
+Amenable positive comparison. Suppose M nontrivial, μ embedding and G amenable. Choose a≠o. The orbit Ga is uniformly at positive distance d(a,o) from o, so μ_o not in K=closure μ(Ga) by continuity of μ^-1 at μ_o. For every x, μ_b(x)≤μ_o(x)=d(x,o). The pointwise closure excluding μ_o gives a finite set F and ε>0 such that Σ_{x∈F}(μ_o(x)−μ_b(x))≥ε for all b∈Ga, hence throughout Q=closed convex hull K. Q is compact convex by coordinate bounds and contains a G-fixed point u by amenability (Day's fixed point theorem), with u≠μ_o. The midpoint (μ_o+u)/2 is G-fixed and everywhere nonnegative because every μ_b(x)≥−μ_o(x), hence u≥−μ_o. It cannot equal μ_z for z≠o since μ_z(z)=−d(z,o)<0, nor μ_o because u≠μ_o. Therefore the midpoint lies in C\μ(M). This recovers the known sufficient condition μ_a amenable from Proposition 15.67 without HNS when the group is amenable.
+
+The counterexample depends only on a finite signed test set of length-two words. It settles the sufficiency question negatively, not the full classification of amenable metric actions or all extreme points also asked in Q15.66. 
