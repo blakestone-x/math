@@ -21,15 +21,19 @@ test "$(sha256sum ProjectiveGlue.lean | cut -d' ' -f1)" = fd27c8d06444c4b2cfe01d
 test "$(sha256sum CheckProjectiveGlue.lean | cut -d' ' -f1)" = 789b98172c394aa5adcb4df89cf4659491b6bf5235b489c046d7821a6f9ffb7a
 test "$(sha256sum ProjectiveTiling.lean | cut -d' ' -f1)" = d6cc03ef4509fb570860d3ef5cada3260f49d36071239626043cba851f0926e5
 test "$(sha256sum CheckProjectiveTiling.lean | cut -d' ' -f1)" = 09dfe2fed5a894b3b1f80432288b03ca9e4313578f8481ef18c786a9e5a5feda
+test "$(sha256sum JacobiBranch.lean | cut -d' ' -f1)" = 103e8a092e069a22cd24b95dd47d20694540b4e0abe40ffc3d7992ddefc27db0
+test "$(sha256sum CheckJacobiBranch.lean | cut -d' ' -f1)" = 916fd38a2b6dc6e62ce6273fd4bd2667313fa2ffb1f71e1d4d275d921cd98d20
+test "$(sha256sum JacobiProjective.lean | cut -d' ' -f1)" = 4bfc0dfe24514c6ccfdeb3b06cc2a06df900653158e02b9d60b2272fe9eae123
+test "$(sha256sum CheckJacobiProjective.lean | cut -d' ' -f1)" = 43f8853e7133dcd6e67d056342727208e3df9148c3872955a7c8753a57d4a396
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
-for module in FourierTriple GaussBounds CosetDensity AffineCompletion Rainbow ProjectiveGlue ProjectiveTiling; do
+for module in FourierTriple GaussBounds CosetDensity AffineCompletion Rainbow ProjectiveGlue ProjectiveTiling JacobiBranch JacobiProjective; do
     "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean" | tee -a "$build/source.log"
     "$LEAN_BIN" -j1 "Check$module.lean" | tee -a "$build/check.log"
 done
-test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 107
-test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 107
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 117
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 117
 diff -u "$build/source.log" "$build/check.log"
 if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/source.log" "$build/check.log"; then exit 1; fi
 python3 - "$build/source.log" <<'PY'
@@ -39,5 +43,5 @@ for line in open(sys.argv[1]):
     if 'depends on axioms:' in line:
         names=re.search(r'\[(.*?)\]',line).group(1)
         assert set(x.strip() for x in names.split(',') if x.strip()) <= allowed, line
-print('PASS: 107 source reports and 107 matching fresh-import reports; standard axioms only.')
+print('PASS: 117 source reports and 117 matching fresh-import reports; standard axioms only.')
 PY

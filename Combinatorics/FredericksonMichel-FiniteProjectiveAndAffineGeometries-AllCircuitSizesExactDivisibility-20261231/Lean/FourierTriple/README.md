@@ -71,3 +71,13 @@ The assembled statement `high_rank_projective_iff` proves the paper's exact iff 
 > For a finite field extension K⊂F with the stated prime-field scalar tower and dim_K F≥28, a partition of all projective points into circuits of size k=r+3 exists iff k divides (|F|−1)/(|K|−1) and k−1≤dim_K F.
 
 This is the complete high-dimension branch, not only an analytic lemma or conditional proof. The lower-dimensional Jacobi alternatives and finite certificates, and the Hamilton endpoint outside this high-dimension branch, remain separate. The affine all-size theorem is formalized in its separate companion.
+
+## Complete Jacobi branch for smaller dimensions
+
+The eighth module `JacobiBranch.lean` proves the exact density deviation in the zero additive fiber after removing its zero element. It uses Mathlib's classical Jacobi sum product formula (from Michael Stoll and Alexander Spahl's Lean development) to derive the complete bound ‖J(α,β)‖≤√Q unless both are trivial, including the trivial and inverse exceptions explicitly. It expands the actual pair count as a double character sum with main term (Q−2)/k² and error at most √Q. The theorem `jacobi_pair_completion` produces y outside a specified additive kernel, with y and s−y in designated multiplicative cosets, under either of the manuscript's exact sufficient strict inequalities.
+
+The ninth module `JacobiProjective.lean` uses r+1 greedy independent representatives (k=r+3), takes their negative sum as the nonzero target, and excludes their complete K-linear span from the next representative. It proves the span's exact cardinality w=q^(r+1), constructs the prime-coordinate quotient and applies the pair completion. It also proves the final full partition and exact iff under either criterion:
+
+> Q−2−k²w > k²√Q, or Q−2−kw > 2k²√Q.
+
+The theorem `jacobi_projective_iff` discharges the large-kernel condition automatically from either inequality and gives divisibility plus the rank bound as necessary and sufficient. Combined with the preceding high-dimension branch, all analytic arguments for the non-Hamilton projective cases are now formalized. The remaining work is the finite arithmetic screening of dimensions below 28 and its exceptional certificate construction, and the separate Hamilton endpoint.

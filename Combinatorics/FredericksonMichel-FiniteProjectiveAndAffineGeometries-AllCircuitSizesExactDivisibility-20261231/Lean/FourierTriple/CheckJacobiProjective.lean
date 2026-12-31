@@ -1,0 +1,4 @@
+import JacobiProjective
+#print axioms JacobiProjective.partition_of_character_circuit
+#print axioms JacobiProjective.jacobi_projective_partition
+#print axioms JacobiProjective.jacobi_projective_iff
