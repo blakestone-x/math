@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Capacitated queue and stack layouts in FPT with unbounded page count}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The fixed-order capacitated queue-layout problem has an unresolved parameterization by edge colors and maximum conflict-component size, without a bound on pages. We resolve it positively using independent-block partitions of component types, a bipartite edge-coloring realization of aggregate block counts, and the recent fixed-parameter algorithms for 4-block integer programming. The method applies to arbitrary conflict graphs, hence also fixed-order stack layouts and bounded multidimensional demands.
+\end{abstract}
+\section{Results}
+Depian, Liotta, Montecchiani and N\"ollenburg \cite{depl} introduced fixed-order capacitated stack and queue layouts. The input graph $G=(V,E)$ has an edge coloring $\delta:E\to[\chi]$, a prescribed vertex order $\prec$, and $\ell$ pages with individual color capacities $b_p(c)$. A page assignment must avoid crossing edge pairs (stack) or nesting edge pairs (queue), and assign at most $b_p(c)$ edges of color $c$ to page $p$. The corresponding conflict graph has vertex set $E$ and adjacency for precisely the forbidden pairs. Its maximum connected component order is denoted by $\gamma$.
+
+The component-type integer programs in \cite[Theorems 14 and 30]{depl} establish FPT in $\ell+\chi+\gamma$. Figure 2(b) and Section 5 leave the dependence on $\chi+\gamma$ without $\ell$ open for queue layouts. We show how to remove $\ell$ from the parameter, even for arbitrary conflict graphs.
+
+\begin{theorem}
+Let $H$ be a finite simple graph with $N$ vertices and maximum component order $\gamma$. Each vertex has a demand vector
+\[
+ d(v)\in\{0,\ldots,W\}^{\chi}.
+\]
+For each of $\ell$ explicitly specified pages let $b_{p,c}$ be a nonnegative integer capacity for coordinate $c$. In time
+\[
+ f(\chi,\gamma,W)\,|I|^{O(1)}
+\]
+one can find a proper page assignment $\sigma:V(H)\to[\ell]$ satisfying
+\[
+ \sum_{v:\sigma(v)=p}d_c(v)\le b_{p,c}\qquad(p\in[\ell],\ c\in[\chi]),
+\]
+or certify infeasibility. Here $|I|$ is the binary input encoding length, with capacities explicitly listed. The same parameterization permits minimizing additive integer costs $a_{p,d(v)}$ for assignment to a page, if these costs are supplied explicitly by page and occurring demand type.
+\end{theorem}
+\begin{corollary}
+Fixed Order Capacitated Queue Layout and Fixed Order Capacitated Stack Layout are FPT in $\chi+\gamma$, with arbitrary page count. The weighted variants with maximum integer edge weight $W$ are FPT in $\chi+\gamma+W$.
+\end{corollary}
+The ordinary unweighted case assigns demand $d(v)=e_{\delta(v)}$, the unit vector of the original edge color. In the weighted version use $w(v)e_{\delta(v)}$. The conflict graph is computed by testing pairs of edges for strict crossing or nesting in the prescribed order, including the original convention that shared endpoints are not conflicting under these strict inequalities. Proper coloring by page is exactly a valid layout. The remainder proves the more general theorem.
+
+\section{Component types and independent-block patterns}
+The empty graph is trivial; otherwise $\gamma\ge1$. Group connected components of $H$ by demand-preserving isomorphism. The number of possible types is at most
+\[
+ T=\sum_{s=1}^{\gamma}2^{\binom s2}(W+1)^{\chi s},
+\]
+and in the unweighted color case replace $(W+1)^\chi$ by $\chi$. A canonical labeled representative is obtained by checking at most $\gamma!$ orderings of component vertices. Fix a representative $H_\tau$ with labeled vertex set $[s_\tau]$ for each occurring type $\tau$, store the isomorphism of every concrete component, and let $N_\tau$ be the number of components of type $\tau$. This initial type compression follows the source approach.
+
+For each type enumerate every partition $P$ of $[s_\tau]$ into nonempty independent blocks. Order its blocks canonically by their least vertex, with indices $j=1,\ldots,r_P$. Include $\tau$ in the pattern identifier $P$; write $\tau(P)$ for its type. There are at most $\operatorname{Bell}(\gamma)$ patterns per type, and $r_P\le\gamma$. Define block demand
+\[
+ D_{P,j}=\sum_{v\text{ in block }j}d(v).
+\]
+Each coordinate is at most $\gamma W$.
+
+A proper page assignment of one component induces such a partition, by grouping vertices assigned to the same page. Conversely an injection of its partition blocks into different pages gives a proper assignment. Unlike page-specific component assignments, the number of these unlabeled patterns does not depend on the number of pages.
+
+\section{An exact integer program}
+Let the nonnegative integer variable $n_P$ count components choosing pattern $P$. For each page $p$, pattern $P$, and block index $j$, let $x_{p,P,j}$ count copies of that block assigned to page $p$. Impose
+\begin{align}
+ \sum_{P:\tau(P)=\tau}n_P&=N_\tau &&\text{for each type }\tau,\tag{A}\\
+ \sum_p x_{p,P,j}-n_P&=0 &&\text{for each }P,j,\tag{B}\\
+ \sum_j x_{p,P,j}&\le n_P &&\text{for each }p,P,\tag{C}\\
+ \sum_{P,j}D_{P,j,c}x_{p,P,j}&\le b_{p,c} &&\text{for each }p,c.\tag{D}
+\end{align}
+Every proper capacitated assignment gives a feasible integer point: the first equation allocates the components, the second counts each block once per component, the third says no one component places two blocks on the same page, and the last expresses capacities.
+
+\paragraph{Realization of the integer point.}
+Conversely, first assign the actual components of every type to patterns in the counts specified by (A). For a pattern $P$, put $h=n_P$. If $h=0$, all corresponding local counts vanish. Otherwise form a bipartite multigraph whose left vertices are block indices $j$, right vertices are pages $p$, and edge multiplicities are $x_{p,P,j}$.
+
+By (B) every left vertex has degree exactly $h$; by (C) every right degree is at most $h$. K\"onig's bipartite edge-coloring theorem gives a proper edge coloring with $h$ colors. For completeness this can be constructed by padding the two sides to equal size, filling deficient degrees with parallel edges between deficient vertices to obtain an $h$-regular bipartite multigraph, and deleting a perfect matching repeatedly. Hall's theorem ensures a perfect matching at each positive degree. Every original left vertex already has degree $h$ and receives no added edges.
+
+Use one edge color for each of the $h$ concrete components assigned to $P$. In that color, each block $j$ has exactly one edge to a page, and no page is used twice. Assign all vertices of that block to the indicated page, transferring back through the stored component isomorphisms. This gives a proper page assignment realizing precisely the original $x$ counts. Applying the construction independently to all patterns gives the required global assignment with capacities (D). There are no edges across components.
+
+This realization is polynomial after expansion: $n_P\le N$, and the total original multigraph edges over all patterns is $\sum_P n_P r_P\le N$. Padding adds at most $N\max(\ell,\gamma)$ edges, since $\sum_P n_P\le N$. The page list is explicit. If an additive assignment objective is specified, use the linear expression
+\[
+ \sum_{p,P,j}\left(\sum_{v\text{ in block }j}a_{p,d(v)}\right)x_{p,P,j}.
+\]
+Realization preserves this objective exactly.
+
+\section{The 4-block structure}
+Introduce nonnegative integer slack variables to turn (C)--(D) into equalities:
+\begin{align*}
+ \sum_j x_{p,P,j}-n_P+s_{p,P}&=0,\\
+ \sum_{P,j}D_{P,j,c}x_{p,P,j}+t_{p,c}&=b_{p,c}.
+\end{align*}
+Write $U$ for the number of patterns and $R=\sum_P r_P$. The global variable vector $n$ has $U$ entries. Its global row block consists of the type equations (A) and all $R$ equations (B), at most $T+R$ rows. For every page $p$, the local variable brick $y^{(p)}$ has $R$ block-count variables, $U$ first slack variables, and $\chi$ capacity slacks; its local equations comprise $U+\chi$ rows. Thus the system is exactly of the form
+\[
+ \begin{split}
+ A^0n+\sum_p B^{(p)}y^{(p)}&=b^0,\\
+ C^{(p)}n+D^{(p)}y^{(p)}&=b^{(p)}\quad(p\in[\ell]).
+ \end{split}
+\]
+In the global equations, $A^0$ has the type-incidence coefficients and one negative coefficient for the relevant pattern in each block-count equation; $B^{(p)}$ selects the relevant local count with coefficient one. In the local equations, $C^{(p)}$ selects the pattern with coefficient minus one. The local block $D^{(p)}$ has the indicated unit count and slack coefficients and the block-demand entries $D_{P,j,c}$. All other entries vanish.
+
+Consequently all four blocks have dimensions bounded by
+\[
+ k_* = \max\{U,T+R,R+U+\chi,U+\chi\},
+\]
+and every entry has absolute value at most $\max(1,\gamma W)$. Bounds $0\le n_P,x_{p,P,j},s_{p,P}\le N$ and $0\le t_{p,c}\le b_{p,c}$ may be imposed without loss. Smaller blocks can be padded with zero rows and columns (added variable bounds fixed at zero). The right-hand sides and objective coefficients are arbitrary binary integers.
+
+Theorem 1.1 of Jansen, Ohnesorge and Wambsganz \cite{jow} gives an FPT algorithm for precisely this 4-block ILP form, with bit-time bound $g(k_*,\overline\Delta)|I'|^{O(1)}$, where $\overline\Delta$ is the largest absolute entry of the local-column blocks $B^{(p)},D^{(p)}$. It permits nonuniform bricks, integral right-hand sides, binary bounds and linear objectives. The independent theorem of Kouteck\'y, Lassota and Ligthart \cite[Theorem 2]{kll} likewise solves this class and even separable convex objectives, in its arithmetic-operation and oracle-query model. Our parameters bound every required block dimension and coefficient; the number of bricks is precisely the number of explicitly specified pages, which is not a parameter. The encoding length is bounded by a parameter-dependent factor times a polynomial in the original input length. The solver therefore returns feasibility or an optimal integer point within the claimed FPT bound, and Section 3 reconstructs the assignment.
+
+The novelty is this exact partition-count formulation and its realization, not a new generic integer programming algorithm. In particular, the result uses the recent resolution of the open 4-block tractability question by \cite{jow,kll}. It does not choose a vertex order, require compact binary encoding of page multiplicities, or impose arbitrary per-individual assignment costs.
+
+\begin{thebibliography}{9}
+\bibitem{depl}
+T. Depian, G. Liotta, F. Montecchiani, M. N\"ollenburg,
+On the Parameterized Complexity of Capacitated Stack and Queue Layouts with Colored Edges,
+arXiv:2610.18071v1 (2026), especially Theorems 14, 30 and Section 5.
+\bibitem{jow}
+K. Jansen, F. Ohnesorge, C. Wambsganz,
+A Fixed-Parameter Algorithm for 4-Block Integer Programming,
+arXiv:2609.23711v2 (3 November 2026), Theorem 1.1.
+\bibitem{kll}
+M. Kouteck\'y, A. Lassota, K. Ligthart,
+4-Block Integer Programming is in FPT,
+arXiv:2609.26746v2 (3 November 2026), Theorem 2.
+\end{thebibliography}
+\end{document}
