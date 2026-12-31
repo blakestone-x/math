@@ -3,6 +3,7 @@
 ## Selected audited research addition — 31 December, 02:12 UTC
 
 - **[Universal one-letter saturation formula](Statistics/Kelvin-Degenne-Serre-Open-Question74-Infinite-Constraint-Entropy-Failures-20261231/Universal-One-Letter-Saturation-Question72/README.md)**: first part of Degenne–Serré Open Question 7.2 for arbitrary measurable spaces, finite-rate attainment and sharp coordinate majorant/product-minorant theorem. Three independent internal analytical audits; no Lean or external review claim. [Five-page proof](Statistics/Kelvin-Degenne-Serre-Open-Question74-Infinite-Constraint-Entropy-Failures-20261231/Universal-One-Letter-Saturation-Question72/manuscript.pdf).
+- **[Universal multi-arm design and robust KL radius](Statistics/Kelvin-Degenne-Serre-Open-Question74-Infinite-Constraint-Entropy-Failures-20261231/Universal-Multiarm-Design-Robust-KL-Radius/README.md)**: every real sampling allocation, all measurable arm spaces, attained robust entropy radius, independent analytical checks; [Five-page proof](Statistics/Kelvin-Degenne-Serre-Open-Question74-Infinite-Constraint-Entropy-Failures-20261231/Universal-Multiarm-Design-Robust-KL-Radius/manuscript.pdf).
 
 
 ## Selected audited research additions — 28 December, 21:55 UTC

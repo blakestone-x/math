@@ -1,5 +1,10 @@
 # Ranked research programs worth reading first
 
+### Universal multi-arm design and attained robust KL radius (31 December)
+
+- **[Universal multi-arm design and robust KL radius](Statistics/Kelvin-Degenne-Serre-Open-Question74-Infinite-Constraint-Entropy-Failures-20261231/Universal-Multiarm-Design-Robust-KL-Radius/README.md)** — extends the universal one-stream formula to every real allocation of finitely many samples from arbitrary measurable arm spaces, via a multi-type fractional-packing majorant. The optimal design rate is the minimum, over a single saturated tuple, of the largest arm relative entropy; finite minimum attained. Source Degenne–Serré 2612.05673v1 Section 6 and Question 7.2 design clause, countable/regularity-based prior credited. Three independent analytical passes for each result. [Five-page proof](Statistics/Kelvin-Degenne-Serre-Open-Question74-Infinite-Constraint-Entropy-Failures-20261231/Universal-Multiarm-Design-Robust-KL-Radius/manuscript.pdf). No original-null minimax or maximizing-allocation attainment claim; external review pending.
+
+
 ### Universal one-letter saturation formula for sequential testing (31 December)
 
 - **[Universal one-letter saturation formula](Statistics/Kelvin-Degenne-Serre-Open-Question74-Infinite-Constraint-Entropy-Failures-20261231/Universal-One-Letter-Saturation-Question72/README.md)** — resolves the first question of Degenne–Serré [Open Question 7.2, arXiv:2612.05673v1](https://arxiv.org/html/2612.05673v1#S7) on arbitrary measurable spaces, with attainment by a countably additive subprobability at every finite rate. New sharp additive coordinate majorant and product-minorant theorem; classical Komlós, Yosida–Hewitt, and earlier ambient exact-dominant and block-law results credited. Three independent internal analytical audits passed. [Five-page proof](Statistics/Kelvin-Degenne-Serre-Open-Question74-Infinite-Constraint-Entropy-Failures-20261231/Universal-One-Letter-Saturation-Question72/manuscript.pdf). No original-KL equality criterion or algorithm assertion; external priority and review remain provisional.
