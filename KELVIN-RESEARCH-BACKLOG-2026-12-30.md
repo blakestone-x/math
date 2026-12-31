@@ -4,6 +4,25 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing refresh — 02:35 UTC, December 31
+
+Pinned main a996095a20ad9c83f2c8ca9613d0df103690c7ba. Ten current source-level priorities, not assertions of open status or new results. Scores are routing estimates only; every scope requires latest primary version, 90-day/older registries and exact live repository checks. Preserve older reserve inventory.
+
+| Priority | Scope | Score (significance/tractability/approach/novelty/prestige/generalization/verification/publication) |
+|---|---|---|
+| 1 | Bihan–Dickenstein–Forsgård 2402.08410v2 explicit moment-curve local multiplicity equality and weighted Hilbert invariant; source lower bound and n=2 prior | 95 (18,20,15,13,9,10,5,5) |
+| 2 | Same source Question 1.2 small real coefficient perturbations, bivariate all codimensions before broader dimensions | 95 (18,20,15,14,9,9,5,5) |
+| 3 | Same source Question 1.4 monomial/row equivalence nondegeneracy; separate from general maximum | 88 (18,14,14,14,9,9,5,5) |
+| 4 | Cherkashin–Teplitskaya 2611.03403v1 minimum-length maximal-distance minimizer near collapse, active support geometry; source degree question independently prior | 88 (19,14,14,13,9,10,4,5) |
+| 5 | Hu–Liu 2612.45691v1 singular integral ray stability beyond exact equality | 87 (17,18,14,11,8,9,5,5) |
+| 6 | Rank-three zero-sum 2609.17127v2 arbitrary deficient residuals, exact known restricted cases credited | 86 (20,12,14,12,10,8,5,5) |
+| 7 | MO519995 remaining unmodified Young-diagram histogram reconstruction, width three and structural separations; contextual probe published | 85 (18,13,14,12,9,9,5,5) |
+| 8 | Aliaga 2612.39652v1 Lipschitz-free spaces over positive Lebesgue measure, complement direction beyond density blowup | 86 (19,12,13,14,10,8,5,5) |
+| 9 | Remaining r≡1 mod3 bounded-degree uniform clique-factor exact threshold | 86 (18,14,14,12,9,9,5,5) |
+| 10 | Jarry–Bolduc 2612.30920 Conj2.6 planar Gale aggregate with two interior rows | 82 (17,13,13,12,8,9,5,5) |
+
+Recent stops: Wang cubic girth-seven shared-heptagon local configuration is compatible with local constraints; no global proof claimed. Cherkashin Q1.2 degree order was already addressed in a recent registry; no duplicate. Yi–Zhang Rademacher spectrum, Meng arbitrary exponent sequence, Dzhenzher connected group criterion, MO519948 and Polishchuk–Ryan characteristic-two prior. Degenne Q7.2 single-stream and multi-arm extensions published, Q7.4 precise counterexamples published; no raw original-KL general criterion claim. Reassess broad source scopes rather than repeat narrow proof production.
+
 ### Live routing refresh — 01:12 UTC, December 31
 
 Pinned main f7a44581d03a93ccbd5acee8fbf4fa28158dcb87. This shortlist supersedes the prior live routing, not the historical reserve inventory. Scores are routing estimates only; no open-status or priority certification. Active proof candidates are private until verification. Latest primary sources, last 90 days including proof registries, older equivalent terminology and exact live tree are mandatory before assignment and release.

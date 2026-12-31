@@ -1,0 +1,7 @@
+# Verification
+
+- Direct primary source checked: Bihan–Dickenstein–Forsgård, [arXiv:2402.08410v2](https://arxiv.org/pdf/2402.08410v2), Introduction, equations (6),(7); explicit multiplicity-equality conjecture; Proposition 7.3 and Theorem 7.4; Proposition 7.6 (dimension two exact). The published DOI is 10.1112/jlms.70106; the full published text was not independently accessible in this review, so the exact conjectural wording is attributed to the identified preprint version.
+- Two separate nonauthor analytical reviews passed the weighted exponential recurrence, common-zero argument, homogeneous regular sequence, filtered Koszul cancellation, finite length and arbitrary-node Vandermonde generalization.
+- No numerical sample or computer search is needed for the theorem. No proof-assistant formalization or external peer-review acceptance is asserted.
+- Earlier finite-difference identities, the lower bound, dimension-two and codimension-one results are credited to the source. Standard Cohen–Macaulay, regular-sequence, Koszul and completion facts are used as established mathematics. The later [arXiv:2612.02674v1](https://arxiv.org/abs/2612.02674v1) constructs different systems with many positive roots and does not provide the exact local weighted algebra result. Recent and older literature/registry checks found no equivalent explicit-family equality proof, but no assertion of absolute first priority is made.
+- Maximum multiplicity over arbitrary supports, broad duality questions, and general positive-root splitting remain outside this manuscript's scope.
