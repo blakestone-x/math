@@ -1,0 +1,7 @@
+# Verification and scope
+
+- Source Svihla, arXiv:2611.00347v1, Theorem 2 occupation and Theorem 3 fixed boundary recursion. Earlier Aldous–Janson III/IV exact potential and occupation formulas, Iksanov arXiv:2412.06826v1 finite exponential-source balls-in-gaps coupling, Gnedin–Pitman regenerative composition theory, and Bertoin–van Harn–Steutel stationary renewal overshoot are credited.
+- Exact own occupation prior inspected: febd7dc8844a442befe443a84f128bbd164f93e8, Probability/Aldous-Janson-Beta-Splitting-Open8-Exact-All-Scale-Ansatz-20261226. Its positive beta expectation/potential and all-regimes estimates are prior dependencies. They are not republished as results.
+- Independent mathematical reviews reconstruct joint entry formula and pointwise histogram convergence plus normalization, near-top harmonic decrement maximal coupling, tagged effective-rate martingale, strict subordinator crossing, order-statistic perturbation, relative empirical grid for arbitrarily slow M, inverse-time area CLT, and independence via late cutoff and total-variation stationary gap convergence.
+- Scope is moving threshold joint states and time, with M→∞ when its starting-size fraction is below one; near-top difference n−M may remain fixed. No generic arbitrary tree, fixed-leaf-depth CLT or new occupation series claim.
+- Exact source registry and current/historical scope screening performed; publication is mathematical, not external peer review or Lean formalization.
