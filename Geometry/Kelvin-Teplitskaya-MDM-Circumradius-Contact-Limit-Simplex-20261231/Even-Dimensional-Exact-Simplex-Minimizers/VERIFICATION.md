@@ -1,0 +1,7 @@
+# Verification
+
+Two independent mathematical readers reconstructed the even-dimensional formula and equality proof, including explicit conservative constants, compatible maximal-cut counting, all force bounds, angle threshold, solid-simplex coverage and separate planar all-radius vertex result. Both reported PASS. The calculations are analytic; no numerical experiment is needed, and no formalized or external peer-reviewed status is claimed.
+
+Source: Teplitskaya, arXiv:2611.03403v1, Question 3.3. Cherkashin–Teplitskaya arXiv:2212.05607 supplies the classical finite-terminal Steiner reduction; ordinary three-terminal Steiner characterization is classical. The related planar horseshoe/opaque-disk literature and contact-limit prior are discussed in the parent manuscript; neither is claimed here. Same-source priority screening checked the canonical repository's relevant trees and recent and older sources, with no identical even-dimensional near-collapse classification located. This is not an exhaustive guarantee of novelty.
+
+Scope: the explicit band is for the vertex target. Solid-simplex and intermediate compact-target coverage is proved after possibly shrinking that band. In dimension two the all-radius formula is only for the vertices. No claim for arbitrary balls at all radii.

@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor analytical reviews passed the global lower bound, separated-gap upper bound, frequency localization and exact directional limit. Checks addressed the uniform Taylor remainder, source compressed derivative, exact distance-to-polytope correction, large-frequency uniform cutoff, interpolation deficit, positive-definiteness of the effective two-dimensional matrix, uniform generalized Rayleigh expansion, optimization over the rescaled frequency and the equal-gap coefficient.
+
+The exact primary source is Hu–Liu arXiv:2612.45691v1, Proposition 2.1, Lemma 3.1, equation (3.3), Proposition 4.1 and Proposition 5.1. The source solves the original Galperin–Krupnik conjecture and its equality classification; these are credited, as are the Krupnik–Spitkovsky 2008 norm bounds (DOI 10.1007/s11785-008-0069-7). Classical finite-matrix perturbation and Schur complements are used, not claimed as new tools.
+
+Current and older literature checks did not locate an exact earlier quantitative stability and directional curvature theorem in this scope. A registry search also surfaced a report of Lean formalization of the source's main equality results; that prior scope is separate. This is a provisional literature assessment, not exhaustive priority certification. No computational experiment, machine-checked proof or external acceptance is claimed. No geometric coincident-ray extension or general odd-ray estimate is included.
