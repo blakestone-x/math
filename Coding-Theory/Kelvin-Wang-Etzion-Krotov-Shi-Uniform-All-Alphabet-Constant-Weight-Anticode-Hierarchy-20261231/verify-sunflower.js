@@ -1,0 +1,3 @@
+function subsets(n,k){let a=[];for(let i=0;i<(1<<n);i++){let c=i.toString(2).replace(/0/g,"").length;if(c===k)a.push(i)}return a}const pop=x=>x.toString(2).replace(/0/g,"").length;
+let tests=0,bad=0,good=0;for(let n=1;n<=9;n++)for(let w=1;w<=Math.min(5,n);w++)for(let D=0;D<=2*w;D++)for(let h=Math.max(0,D-w);h<=Math.floor(D/2);h++){let K=(1<<(w-h))-1,F=(1<<(w-D+h))-1;for(let S of subsets(n,w))for(let J= S;;J=(J-1)&S){let Fp=S^J;for(let P of subsets(n,h)){if(P&(K|S))continue;let dist=pop(S|K|P)-pop(Fp&F),contained=(K&S)===K&&(F&Fp)===F; if((dist<=D)!==contained)throw Error([n,w,D,h,S,J,P,dist,contained]);tests++;if(contained)good++;else bad++;}if(J===0)break}}
+(typeof output==="function"?output:console.log)({tests,contained:good,excluded:bad,status:"PASS"})
