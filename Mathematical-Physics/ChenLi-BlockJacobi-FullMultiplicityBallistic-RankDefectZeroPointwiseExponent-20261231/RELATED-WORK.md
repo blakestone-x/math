@@ -1,0 +1,7 @@
+# Source and scope
+
+Primary: Cong Chen, Yong Li, *Pointwise Ballistic Transport for One-Dimensional Jacobi Operators*, arXiv:2612.48159v1, December 30, 2026, https://arxiv.org/html/2612.48159v1 . Their actual scalar Theorem 1, Proposition 2.1 and Lemma 3 are antecedents; the scalar theorem remains valid. The positive block statement applies their scalar polynomial lemma under full matrix spectral density rank.
+
+David Damanik, Tal Malinovitch, Giorgio Young, *What is ballistic transport?*, arXiv:2403.19618, J. Spectr. Theory DOI 10.4171/JST/532, https://arxiv.org/abs/2403.19618, addresses scalar pure absolutely continuous pointwise ballisticity in Open Question 4. The present construction is block-valued; it does not disprove that scalar statement.
+
+The construction gives every complex width m and rank 1≤r<m, and real width r+2, with bounded positive-definite invertible hopping blocks, pure interval absolutely continuous spectrum of multiplicity r, smooth interior rank-r boundary spectral density, zero lower transport exponents for all positive moments at a block-zero initial state, and maximal averaged and upper transport. It is not a standard strip Schrödinger model with fixed identity hopping, a claim of uniformly bounded inverse hopping, or a counterexample to scalar ballisticity. Classical matrix Favard realization and Plancherel-based averaged transport are credited; the low-degree phase encoding creates the pointwise failure.
