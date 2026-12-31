@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Eight-Vertex Counterexamples to Both Complement Assertions\protect\\
+for Volume-Computable Graphs}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Strinyi and Andai's recent work on volumes of constrained quantum state spaces introduces graph classes defined by endpoint deletion and by recursive graph join and union. Their Conjecture~1 asserts that both classes are invariant under complementation, following exhaustive computations through seven vertices. We give an eight-vertex graph that belongs to both classes while its complement belongs to neither. An exact certificate checks all $8!=40320$ orderings by two independently structured algorithms. Hereditariness extends the construction to every order at least eight. This disproves both assertions of the conjecture under the graph-theoretic reduction rules of their paper.
+\end{abstract}
+\section{The reduction problem}
+For a graph $X$ and an ordered list $p=(p_1,\ldots,p_k)$ of its remaining vertices, a permitted step removes either endpoint $v$. Let $t$ be the remaining list after removal and let $N$ be the neighbors of $v$ in $t$. The step is permitted if either
+\begin{enumerate}
+\item $N$ is the initial segment of $t$ of length $|N|$; or
+\item $N$ is a clique.
+\end{enumerate}
+The empty set and singletons are cliques. Empty and full initial segments are allowed. A graph is \emph{simply computable} if some initial ordering of its vertices admits repeated permitted steps until just one remains. This is exactly the graph form of the four rules following Definition~9 in Strinyi--Andai \cite[Section 5.1]{sa}.
+
+Write $\mathcal A$ for the class of simply computable graphs, and $\mathcal B$ for the decomposition-computable class: the recursive closure of $\mathcal A$ under graph disjoint union and complete join, as described in the discussion after their Conjecture~1. In a disjoint union there are no cross edges, and a complete join includes all cross edges. Their two assertions are equivalently
+\[
+X\in\mathcal A\iff\overline X\in\mathcal A,
+\qquad X\in\mathcal B\iff\overline X\in\mathcal B.
+\]
+They report that both assertions hold through seven vertices.
+
+\begin{theorem}
+There is an eight-vertex graph $H$ with $H\in\mathcal A\subseteq\mathcal B$ and $\overline H\notin\mathcal B$. In particular, both assertions of Strinyi--Andai's Conjecture~1 are false. There are counterexamples with the same properties on every number of vertices at least eight.
+\end{theorem}
+
+\section{The eight-vertex graphs}
+Use the vertex set $\{0,1,2,3,4,5,6,7\}$ and take
+\[
+E(H)=\{02,05,07,15,16,23,25,34,46,47,67\},
+\]
+where $ab$ abbreviates the unordered edge $\{a,b\}$. Let $G=\overline H$. Its edges are
+\[
+E(G)=\{01,03,04,06,12,13,14,17,24,26,27,35,36,37,45,56,57\}.
+\]
+In fact, one explicit successful ordering and step sequence for $H$ is given by Table~\ref{tab:order}. Entries in the neighbor column refer only to the surviving graph after the displayed vertex is selected. The left/right designations refer to its position in the current list.
+\begin{table}[h!]
+\centering
+\begin{tabular}{lllc}
+\toprule
+Current list & Removed vertex & Neighbors after selection & Rule \\
+\midrule
+$(7,5,2,1,6,4,3,0)$ & $0$ (right) & $7,5,2$ & prefix \\
+$(7,5,2,1,6,4,3)$ & $7$ (left) & $6,4$ & clique \\
+$(5,2,1,6,4,3)$ & $5$ (left) & $2,1$ & prefix \\
+$(2,1,6,4,3)$ & $2$ (left) & $3$ & clique \\
+$(1,6,4,3)$ & $1$ (left) & $6$ & prefix \\
+$(6,4,3)$ & $6$ (left) & $4$ & prefix \\
+$(4,3)$ & $4$ (left) & $3$ & prefix \\
+\bottomrule
+\end{tabular}
+\caption{Successful reduction of $H$ to vertex $3$.}\label{tab:order}
+\end{table}
+In the second step $6$ and $4$ are adjacent in $H$; the other clique test is a singleton. Each prefix is immediate from the table. Thus $H\in\mathcal A$.
+
+\section{Exact certificate that the complement is not simply computable}
+For any fixed nonempty list $p$, let $F(p)$ be a Boolean. Define $F(p)=1$ for singleton lists, and for longer lists put
+\[
+ F(p)=\bigvee_{v\in\{p_1,p_{|p|}\}}
+ \left[\operatorname{permitted}(v,p\setminus v)\land F(p\setminus v)\right],
+\]
+where $p\setminus v$ deletes $v$ without otherwise modifying the order and the predicate is the prefix-or-clique test above.
+
+\begin{lemma}
+$F(p)=1$ precisely when the initial ordering $p$ admits a complete sequence of allowed graph deletions.
+\end{lemma}
+\begin{proof}
+For a singleton this is immediate. Otherwise a successful sequence must start at one of the two endpoints and satisfy one of the two local tests. On the resulting list the suffix of the sequence is successful precisely when the recursive Boolean is true, by induction on list length. Conversely each true disjunct provides the first step followed by a successful suffix. This includes both possible endpoints at every step.
+\end{proof}
+
+We enumerate all permutations of the eight vertices. In a second independently structured algorithm, for each ordering $p$ compute Booleans $D_{ij}$ in increasing interval length, with $D_{ii}=1$ and
+\[
+ D_{ij}=\left[D_{i+1,j}\land\operatorname{permitted}(p_i,(p_{i+1},\ldots,p_j))\right]
+ \vee\left[D_{i,j-1}\land\operatorname{permitted}(p_j,(p_i,\ldots,p_{j-1}))\right].
+\]
+All remaining lists reached from a fixed initial ordering are contiguous intervals, so the same induction proves $D_{1,8}=F(p)$. This second checker uses integer bitmasks for neighborhood sets, an exact table of all clique subsets, and the bitmask of the requisite initial segment, rather than the first checker's ordered-list equality and explicit adjacency-pair tests.
+
+The accompanying standard-library Python program \texttt{check\_counterexample.py} implements both algorithms, asserts their agreement on every input ordering, and counts the accepted orderings. Its complete result is
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Graph & Orderings checked & Orderings accepted \\
+\midrule
+$H$ & 40320 & 464 \\
+$G$ & 40320 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $H$, the numbers of successful orderings beginning with labels $0$ through $7$ are 24, 104, 52, 104, 52, 52, 52, 24; every entry for $G$ is zero. The program also asserts that the two supplied edge sets are complementary and that the explicit witness ordering in Table~\ref{tab:order} succeeds. There are exactly $8!$ distinct permutations, all visited, and every successful reduction of a fixed ordering must take only permitted endpoint steps. Thus the zero count is an exhaustive finite decision, not a sampled rejection. It proves $G\notin\mathcal A$.
+
+\section{Decomposition and larger counterexamples}
+Both graphs are connected: in $H$ a spanning path is
+\[
+ 1,5,0,2,3,4,7,6,
+\]
+and in $G$ a spanning path is
+\[
+ 0,1,2,4,5,7,3,6.
+\]
+Thus $G$ cannot be a nontrivial disjoint union (it is connected) or a nontrivial complete join (its complement is connected). If $G$ were in $\mathcal B$ but not in $\mathcal A$, the final operation in a decomposition expression would have to be one of these two operations on nonempty smaller graphs. Neither is possible. Hence $G\notin\mathcal B$, proving the eight-vertex claim.
+
+\begin{lemma}
+Both $\mathcal A$ and $\mathcal B$ are hereditary on nonempty induced subgraphs.
+\end{lemma}
+\begin{proof}
+Given a successful ordering and its deletion sequence for $X\in\mathcal A$, restrict both to any nonempty subset $S$ of vertices. At each surviving deletion, the removed vertex remains an endpoint of the restricted list: prior deletions have removed precisely the earlier vertices of the original deletion sequence that are in $S$. A clique remains a clique upon restriction. An initial segment remains an initial segment after deleting entries of the underlying list. Therefore the restricted sequence satisfies each rule until one vertex of $S$ remains. This proves the claim for $\mathcal A$. Restrict a recursive join/union expression leaf by leaf to prove it for $\mathcal B$: discard empty factors and use the first claim on nonempty leaf subgraphs. Restriction of a join or union of disjoint vertex sets is the same operation on its nonempty restrictions.
+\end{proof}
+
+For any $n\ge8$, take $H_n$ to be $H$ plus $n-8$ isolated vertices. The latter can be placed first in the ordering and removed as empty cliques, so $H_n\in\mathcal A$. The complement of $H_n$ contains the induced subgraph $G$. By the lemma it cannot belong to $\mathcal B$. This completes the theorem.
+
+\section{Scope}
+The counterexamples concern the graph class defined by these four reduction rules and recursive join/union operations. They do not show that the volumes of the complementary constrained state spaces cannot be evaluated by other techniques. In particular, we make no general claim about volume formulas outside these classes. The authors' report of testing all graphs through seven vertices is their result; the present exact certificate independently checks all orderings of the displayed eight-vertex pair, rather than re-enumerating every graph of smaller order.
+\begin{thebibliography}{9}
+\bibitem{sa} P. Strinyi and A. Andai, \emph{Volumes of Constrained Quantum State Spaces}, \href{https://arxiv.org/abs/2612.48703}{arXiv:2612.48703v1}, 30 December 2026. Section 5.1, Definition 9 and Conjecture 1.
+\end{thebibliography}
+\end{document}
