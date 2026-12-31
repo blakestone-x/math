@@ -4,6 +4,25 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing — 06:35 UTC, December 31
+
+Scores are routing estimates, not probabilities or statements of open status. All targets require live exact source, current repository, rolling 90-day and older prior gates; unpublished work remains private.
+
+| Priority | Target | Score |
+|---|---|---|
+| 1 | Jarry–Bolduc arbitrary positive-basis size beyond completed 2n−2 and 2n−3; exploit structural Gale core | 93 |
+| 2 | Addario-Berry–Bettinelli–Perarnau primal-dual diameter product question; verify all face-profile conditions | 91 |
+| 3 | Peng–Liu–Lu / Tringali–Wen reduced large power monoid rigidity | 90 |
+| 4 | Hofmann path energy, exact positive-class and obstruction scaling | 89 |
+| 5 | Rank-three Emde–Boas arbitrary rare and matching-deficient no-flag residuals beyond complete stated O4 branch | 89 |
+| 6 | Payne unrestricted convex sharp ratio, moderate/multiple narrow regimes | 89 |
+| 7 | Young diagram unmodified width-three inverse structural invariants | 87 |
+| 8 | Fang–Hou finite joint quadrature identifiability beyond one dimension | 87 |
+| 9 | Berdysheva–Ramabulana–Révész real/complex product Turán uniqueness | 86 |
+| 10 | Starovoitov Faber corner-constant endpoint asymptotics | 85 |
+
+**Do not repeat published scopes:** complete 2n−2 and 2n−3 positive-basis sizes, Cheng line quotient classification, projective proper balls and stated spectral tomography cases, Koh–Jhe exact stated endpoint/profile families, rank-three stated rare O4 branch, Freeman complete maximum and stability, finite nilpotent/abelian-index-two augmented group-algebra automorphisms, bounded-slab Payne effective sign. Holdridge–Pach 4/3 gap is independently solved in Ben Cresswell's Nov 11 2026 proof (Diderot 8678929f-755f-48c0-9fec-ef552502cb8f); stopped duplicate, no novelty claim. Existing 50+ reserve inventory retained. Pinned proof batch e2f2e4c58ef0a7c3a96c96f617466857c708cbfb, audited index through 683.
+
 ### Live routing — 05:54 UTC, December 31
 
 Latest priorities, subject to exact current-source status and overlap before every assignment. Scores are routing estimates, not probabilities. Previous snapshots below are superseded.

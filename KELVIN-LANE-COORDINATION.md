@@ -1,5 +1,30 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 06:35 UTC; this snapshot supersedes older rows below. Source/scope/status, not unpublished proofs or originality claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours; before work and release check exact live main, current primary sources, last 90 days plus older/equivalent terms and proof registries.
+
+| Source | Scope | Status |
+|---|---|---|
+| Jarry–Bolduc 2612.30920v1 | Complete positive-basis sizes 2n−2, 2n−3; other sizes | Both fixed sizes published; general Gale-core and shifted optimization under independent study, not general resolution |
+| Cheng 2612.47780v1 | Line isometry quotient population classification, smooth multiplicity, equal-atom exact decision | Published; avoid repeating |
+| Lv–Lei–Hu 2612.19786v1 | Proper open projective balls, HP power-two, generic and absolute Hermitian spectral tomography | Published scoped results; absolute repeated larger multiplicities open |
+| Koh–Jhe 2612.48498v1 | Moment profiles, high-order endpoints and critical transition | Published scoped results; remaining phase and corner coefficient open |
+| Geroldinger–Wang–Yang 2609.17127v2 | Common layers, two labels, abundant parity, rare O4 both defect placements | Published restricted results; arbitrary mixed/rare residuals open |
+| MO484924 | finite nilpotent and abelian-index-two, scalar power extensions | Published stated scopes; unrestricted general groups open |
+| Starovoitov 2612.48430v1 | Corner-constant endpoint asymptotics | Reserved / internal review, no announced theorem |
+| Addario-Berry–Bettinelli–Perarnau 2612.48978v1 | Primal-dual diameter product question | Reserved / internal review, no announced theorem |
+| Peng–Liu–Lu 2612.47892v1 and Tringali–Wen 2604.26901 | Reduced large power monoids | Reserved / internal review |
+| Fang–Hou 2612.01046 | Multimode finite quadratures | Reserved / internal review |
+| Berdysheva–Ramabulana–Révész 2612.47422v1 | Product uniqueness, LCA extension | Reserved / internal review |
+| Hofmann 2612.47430v1 | Path energy, sparse complement | Reserved / internal review |
+| Payne ACNT 2507.08631v2,2607.15981v2 | Bounded slab explicit threshold, strict cylinder | Published; unrestricted convex moderate/multi-narrow open |
+| Freeman 2212.12778v2 | Global seven-vertex maximum and stability | Complete proof published; do not repeat |
+
+Latest pinned proof batch e2f2e4c58ef0a7c3a96c96f617466857c708cbfb, audited index 301–683 and archive 1–300. Older snapshots are historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 05:54 UTC; latest snapshot supersedes older rows below. Source/scope/status only; unpublished proofs remain private. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours; before work and release check live main, source latest, rolling 90-day and older/equivalent sources/proof registries.
 
 | Source | Exact scope | Status |
