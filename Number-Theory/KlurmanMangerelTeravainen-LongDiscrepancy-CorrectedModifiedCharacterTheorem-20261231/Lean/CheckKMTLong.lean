@@ -1,0 +1,22 @@
+import KMTLong
+#print axioms KMTLong.chi_mul
+#print axioms KMTLong.chi_zero
+#print axioms KMTLong.chi_one
+#print axioms KMTLong.chi_two
+#print axioms KMTLong.chi_sign
+#print axioms KMTLong.f_mul
+#print axioms KMTLong.f_X
+#print axioms KMTLong.f_one
+#print axioms KMTLong.f_monic_sign
+#print axioms KMTLong.f_constant_nonzero
+#print axioms KMTLong.degree_card
+#print axioms KMTLong.f_extend_zero
+#print axioms KMTLong.f_extend_nonzero
+#print axioms KMTLong.f_extend_sum
+#print axioms KMTLong.degree_sum
+#print axioms KMTLong.cumulative_sum
+#print axioms KMTLong.f_agrees_off_X
+#print axioms KMTLong.conductor_prime
+#print axioms KMTLong.simple_denominator
+#print axioms KMTLong.long_unbounded
+#print axioms KMTLong.actual_counterexample
