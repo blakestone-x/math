@@ -1,0 +1,5 @@
+# Quadratic universal contextual rowmotion probe
+
+One fixed connected probe with O((B+1)(L+1)^2) vertices now suffices to reconstruct chronological cyclic antichain-size words, given target width B and period bound L. This improves the [published cubic-size construction](https://github.com/blakestone-x/math/tree/12e8dca48d8525fc9cbfe10250f724982aa5b0bd/Combinatorics/Kelvin-Tony-Lee-MO519995-Rowmotion-Cyclic-Word-Disjoint-Union-Probe-Reconstruction-20261230/Single-Universal-Cubic-Contextual-Probe), using a linear-size clock and sentinel that isolates the designated orbit even with arbitrary secondary clock periods.
+
+Original [MO 519995](https://mathoverflow.net/questions/519995/can-one-hear-the-shape-of-a-young-diagram-from-rowmotion) unmodified histogram problem is not resolved here. No general optimal-size claim. Two independent internal reviews passed. The proof is analytical, with supporting exact diagnostics in checker.js.
