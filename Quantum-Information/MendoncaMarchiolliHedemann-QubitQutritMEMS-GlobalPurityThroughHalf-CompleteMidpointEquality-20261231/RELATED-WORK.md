@@ -1,0 +1,9 @@
+# Direct antecedents and scope
+
+P. E. M. F. Mendonça, M. A. Marchiolli, S. R. Hedemann, *Maximally entangled mixed states for qubit-qutrit systems*, Phys. Rev. A 95 (2017) 022324, https://arxiv.org/abs/1612.01214, Sec. VI Eqs. (48)–(50) and Theorem 3. Their constrained X-state attaining family and conjectured curve are direct antecedents. This proves unrestricted fixed-purity optimality through P=1/2, with complete equality classification and a second midpoint rank-two orbit; it also proves the all-purity one-negative sector. No unrestricted two-negative claim for P>1/2, or generic first identification of the curve.
+
+L. Gurvits and H. Barnum, *Largest separable balls around the maximally mixed bipartite quantum state*, Phys. Rev. A 66 (2002) 062311, https://arxiv.org/abs/quant-ph/0204159, Corollary 3: the separable ball gives the entire zero branch P≤1/5 in dimension 6. This is classical, not new.
+
+S. Kanmani and S. V. M. Satyanarayana, Phys. Lett. A 385 (2021) 126978, DOI [10.1016/j.physleta.2020.126978](https://doi.org/10.1016/j.physleta.2020.126978): the primary abstract's rank-two state with two maximally mixed marginals is the same local orbit. To see the identification, purify with a two-dimensional R. The B marginal I3/3 implies ρ_AR=(I4−|φ><φ|)/3; A=I2/2 forces φ maximally entangled, also giving R=I2/2. Purification uniqueness identifies the orbit. The midpoint non-X orbit is therefore a prior construction; the present novelty is its unrestricted fixed-purity *optimality* and the classification of all equality states, not discovery of that state or first construction of the orbit.
+
+Rana, Phys. Rev. A 87 (2013) 054301, supplies the general negative-index antecedent. Bužek–Hillery–Werner, Phys. Rev. A 60 (1999) R2626, provides universal-NOT channel context. The exact high-purity inequality displayed as (17) is an open sufficient condition only.
