@@ -34,3 +34,7 @@ Source: [Zoe Himwich, arXiv:2612.49129v1](https://arxiv.org/abs/2612.49129v1), T
 [Stable independence of the all-interval functional Gaussian limit](Stable-All-Interval-Gaussian-Independence/README.md).
 
 [Grouped multivariate finite-ratio boundary crossover](All-Endpoints-Finite-Ratio-Grouped-Crossover/README.md).
+
+[Three-scale joint independence: passages, a local replica pair and explained Gaussian field](Three-Scale-Joint-Independence/README.md).
+
+[Exact all-interior multigeodesic resampling variance and coalescence clusters](Exact-All-Interior-Multigeodesic-Random-Cluster-Resampling/README.md).

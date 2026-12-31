@@ -1,0 +1,11 @@
+# Verification
+
+Two independent cold mathematical reviews gave full PASS for the three-component joint independence theorem, conditional on independently validated predecessor results. No computational or numerical validation used.
+
+1. Macro/local factorization: replace derivative weight by arbitrary bounded continuous function of compressed passage vector. Coupled compressed and full passage vectors converge in probability, and bounded continuous weights converge in every fixed Lp. Strong signed tangent retaining location integrates to the macroscopic weight expectation after removing location cutoff. Include the independent strip replica with the same exterior, then remove localized near-set cutoffs.
+2. Global approximation: the signed-density spatial field and grouped moving-boundary field are actual-sheet L2 approximants with deterministic compact L2 weights. Conditional on actual exterior, the local original/replica pair uses one fixed-radius square about its random maximizer.
+3. Random-center deletion: at physical/moving scaled coordinates the excluded interval length tends to zero as spatial scale × logarithm. Covariance convolution bounds conditional on exterior give uniformly vanishing normalized L2 loss by absolute continuity of the integral of each fixed L2 weight. No assumption that the random location is deterministic or independent from macroscopic weights.
+4. Conditioned remote fields lie on a fixed finite union of enlarged intervals, separated from local square by growing gap. HP mixing for bounded characteristic functions applies uniformly given exterior. Independent resampled sheet integrated out first. Replace conditioned remote characteristic by unconditional constant using uniform deletion estimate. Exact asymptotic characteristic factorization at fixed cutoffs.
+5. Separate local and global cutoff removal, Gaussian covariance and universal local pair from earlier proven results. Joint characteristic functions identify three independent components; the local pair itself can be dependent. No arbitrary full-landscape stable claim or multiple microscopic geodesic response assertion.
+
+Earlier exact interior, Gaussian joint, moving-boundary, and universal local-resampling manuscripts credited by immutable links. Primary HP spatial mixing credited; no first-priority or external acceptance claim.
