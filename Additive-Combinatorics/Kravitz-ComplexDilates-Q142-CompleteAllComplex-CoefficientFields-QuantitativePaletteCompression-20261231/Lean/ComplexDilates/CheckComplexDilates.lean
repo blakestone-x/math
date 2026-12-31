@@ -1,0 +1,31 @@
+import ComplexDilates
+
+#print axioms ComplexDilates.local_role_zero
+#print axioms ComplexDilates.local_role_minor
+#print axioms ComplexDilates.local_role_field
+#print axioms ComplexDilates.lift_source
+#print axioms ComplexDilates.target_zero
+#print axioms ComplexDilates.success_zero
+#print axioms ComplexDilates.simultaneous_success_zero
+#print axioms ComplexDilates.distinctCount_pos
+#print axioms ComplexDilates.distinctCount_le
+#print axioms ComplexDilates.count_mono_factor
+#print axioms ComplexDilates.fiber_stable
+#print axioms ComplexDilates.stagnation
+#print axioms ComplexDilates.source_full
+#print axioms ComplexDilates.target_representation
+#print axioms ComplexDilates.dominance_translate
+#print axioms ComplexDilates.dominance_card
+#print axioms ComplexDilates.dilate_finite
+#print axioms ComplexDilates.dominance_finite_card
+#print axioms ComplexDilates.nondominance_all_roles
+#print axioms ComplexDilates.zeroCoordinates_card
+#print axioms ComplexDilates.zeroCoordinates_card_mul
+#print axioms ComplexDilates.exceptional_count
+#print axioms ComplexDilates.stageExceptional_count
+#print axioms ComplexDilates.prefix_prefix
+#print axioms ComplexDilates.product_source
+#print axioms ComplexDilates.product_target
+#print axioms ComplexDilates.product_target_count
+#print axioms ComplexDilates.product_target_stagewise
+#print axioms ComplexDilates.product_target_stagewise_count
