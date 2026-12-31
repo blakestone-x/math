@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Sharp Near-Unanimity Error for Multipartite Threshold Boxes\\under Arbitrary Svetlichny Bipartitions}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Amer, Gilani, H{\o}yer and Rashid determine optimal worst-case error for simulating threshold XOR boxes with a singleton bipartition, but exhibit a finite improvement using general bipartitions. We determine the sharp asymptotic error for arbitrary mixtures of disjoint bipartitions throughout the near-unanimity window. If the threshold is $t=n-d$ with $d=o(n)$, then the optimal bounded error is asymptotic to $(d+1)/n$, with a uniform relative error of order $((d+1)/n)\log(en/(d+1))$. Complementation gives the analogous entire low-threshold window. The lower bound uses one symmetric input law whose mass is concentrated at one zero count with smaller allocations at dyadic offsets, simultaneously dominating a parity-obstruction rectangle for every bipartition.
+\end{abstract}
+
+\section{Model and main result}
+Let $f_t(x)=1_{\{|x|\ge t\}}$ on binary inputs $x\in\{0,1\}^n$. An XOR box for $f_t$ outputs bits with parity $f_t(x)$. We use the Svetlichny model of Amer et al.~\cite{amer}, Definitions~1--4: in each run a single disjoint nontrivial bipartition of the $n$ players is chosen by shared randomness, and each group's outcomes are independent of the other group's conditional on the shared seed. Within each group arbitrary no-signalling boxes are allowed. The error is the worst-case wrong-output-parity probability over all inputs. We write $\varepsilon_n(t)$ for the infimum of this error over such strategies, including mixtures of all bipartition sizes.
+
+The source's Theorem~1 solves the singleton-separation case, while its Lemma~4 exhibits a strictly better finite five-player protocol mixing singleton and $(3,2)$ bipartitions. Its Section~7 asks for the optimal bounded-error problem with general bipartitions; its Theorem~2 concerns the distinct average game-value objective. We determine the leading asymptotics throughout the windows near either endpoint.
+
+\begin{theorem}\label{thm}
+Put $z=\min(t,n-t+1)$ and $\eta=z/n$. There is a universal constant $C$ such that, for all sufficiently small $\eta$,
+\[
+ \eta\left[1-C\eta\log(e/\eta)\right]
+ \le \varepsilon_n(t)\le\eta.
+\]
+Consequently for every integer sequence $1\le t_n\le n$ with $z_n=\min(t_n,n-t_n+1)=o(n)$,
+\[
+ \varepsilon_n(t_n)=(1+o(1))\frac{z_n}{n}.
+\]
+In particular the unanimous (PR) threshold $t=n$ has optimal bounded error asymptotic to $1/n$, even with mixtures of arbitrary disjoint bipartition sizes.
+\end{theorem}
+
+This result is in the source's single-bipartition-per-run model, not an unrestricted network of overlapping intergroup resources. It gives a sharp leading asymptotic, not the exact finite optimum or the full interior-threshold regime.
+
+\section{Reduction and upper bound}
+For a fixed split $S,L$ and shared seed, each group's output parity is a possibly stochastic function of its own joint input. A random full truth table for each group can be sampled before inputs, independently conditional on the seed, to represent its stochastic parity function as a mixture of deterministic tables. Thus it suffices for a lower bound to treat deterministic group functions $a(x_S)\oplus b(x_L)$. We allow arbitrary parity tables for this lower bound; the source Section~3 also notes that every such table can be realized by a no-signalling XOR box within its group, uniformly over its output strings of prescribed parity.
+
+First take $t=n-d$, $z=d+1$, $\eta=z/n$. Write $D$ for the zero-set of an input, so target parity is $1$ if and only if $|D|\le d$. For an upper bound, uniformly select one omitted player, whose parity is zero, and use the threshold $t-1$ box on the remaining players. The latter output parity is one if and only if the remaining zero count is at most $d$. The strategy is wrong exactly when $|D|=d+1$ and the omitted player lies in $D$. Its worst-case error is $\eta$. A uniformly random even-parity bitstring added to the outputs makes the distribution uniform given parity, so the same error is attainable as total variation distance to the uniform XOR box. Complementing all inputs and flipping parity maps $f_t$ to $f_{n-t+1}$; it suffices to prove the lower bound for small $\eta=(d+1)/n$.
+
+\section{A hard distribution independent of the split}
+Take $n\ge4$, $\eta\le1/32$. Let $\mathcal R$ be the set of powers of two, including one when applicable, in $[z/2,n/4]$. Define the set of zero counts
+\[
+ \mathcal H=
+ \left(\{d,d+2\}\cup\{d+r,d+r+1:r\in\mathcal R\}\right)
+ \setminus\{z\}.
+\]
+This is a set, so coinciding counts are included only once. All counts lie in $[0,n]$. Its cardinality $H$ satisfies
+\[
+ H\le C_0(1+\log(n/z))
+\]
+for a universal $C_0$. Define a symmetric input law $\mathbb P$ by first choosing the zero count according to
+\[
+ w_m=100\eta\quad(m\in\mathcal H),\qquad
+ w_z=1-100\eta H,\qquad w_m=0\quad\text{otherwise},
+\]
+and then uniformly choosing a zero-set of that count. If $w_z\le0$, the eventual numerical lower bound $\eta(1-100\eta H)$ is nonpositive, and is trivial; otherwise this is a probability law. Along $\eta\to0$, one has $w_z\to1$ uniformly. Write $U_m$ for the uniform law of $m$-subsets of $[n]$ and $q_0=w_z\eta$.
+
+We prove that every deterministic strategy of every bipartition has error probability at least $q_0$ under $\mathbb P$. This is sufficient for arbitrary mixtures because the hard input law is independent of the split, the group tables and the seed.
+
+\subsection{The parity rectangle}
+Fix a bipartition $S,L$, with $|S|=k\le n/2$, $|L|=\ell=n-k$ (exchange the names if needed).
+Consider four inputs represented by their zero-sets
+\[
+ D,\qquad X=D\cup\{i\},\qquad
+ Y=D\cup B,\qquad Z'=D\cup\{i\}\cup B,
+\]
+where $|D|=d$, $i\in S\setminus D$, and $\varnothing\ne B\subset L\setminus D$.
+They form a rectangle of independently varied group inputs. For a strategy $a(x_S)\oplus b(x_L)$, its four output parities XOR to zero. The four target parities are $(1,0,0,0)$, so at least one is wrong.
+
+Draw a random rectangle using a law depending on $S,L$. Let $P_D,P_X,P_Y,P_{Z'}$ be its four marginal laws. If the pointwise measure inequality
+\begin{equation}\label{dom}
+ \mathbb P\ \ge\ q_0(P_D+P_X+P_Y+P_{Z'})
+\end{equation}
+holds, then $\mathbb P$-expected error is at least $q_0$ times the sum of expected corner errors, which is at least $q_0$. The sum, rather than separate marginal bounds, is important where corner supports overlap.
+
+Set $p=k/n$ and $\mu=pz$. We construct the rectangle in two regimes.
+
+\section{Small expected zero count in the smaller group}
+Suppose $\mu\le1/4$. Choose a power of two $r\ge1$ with
+\[
+ pr\in[1/8,1/4].
+\]
+The interval $[1/(8p),1/(4p)]$ has ratio two and upper endpoint at least $z\ge1$, so contains such a power. It satisfies $z/2\le r\le n/4$, and $d+r\le\ell$, hence belongs to $\mathcal R$.
+
+Draw $D$ uniformly among the $d$-subsets of $L$, draw $i$ uniformly in $S$ independently, and draw $B$ uniformly among the $r$-subsets of $L\setminus D$. Then $D,Y$ are uniform respectively among $d$- and $(d+r)$-subsets contained in $L$; this follows by permutation symmetry of the selection rule within $L$. The sets $X,Z'$ are uniform among respectively $z$- and $(z+r)$-subsets with exactly one element of $S$, by symmetry within both groups. Relative to the respective $U_m$ laws their densities are reciprocals of those conditioning event probabilities.
+
+If $A$ is the count of elements of $S$ under $U_m$, its hypergeometric moments satisfy
+\[
+ \mathbb E A=pm,\qquad
+ \mathbb E[A(A-1)]=\frac{m(m-1)k(k-1)}{n(n-1)}
+ \le (pm)^2\frac{n}{n-1}.
+\]
+Markov's inequality gives $\Pr(A=0)\ge1-pm$. Also
+$\Pr(A=1)\ge\mathbb EA-\mathbb E[A(A-1)]$, because $A-A(A-1)\le1_{\{A=1\}}$ pointwise. We obtain the following exact bounds.
+\begin{itemize}
+\item For $D$, $pd\le1/4$, hence the zero-small-group event has probability at least $3/4$. Density is at most $4/3$.
+\item For $X$, $\mu=pz\le1/4$, so the probability of one small-group zero is at least $(2/3)\mu$ using $n/(n-1)\le4/3$. When $k\ge2$ this is at least $(4/3)\eta\ge\eta$. When $k=1$ the probability is exactly $z/n=\eta$. Thus density is at most $1/\eta$.
+\item For $Y$, $p(d+r)\le1/2$, hence the zero-small-group event has probability at least $1/2$. Density is at most $2$.
+\item For $Z'$, $p(z+r)\in[1/8,1/2]$. The probability of exactly one small-group zero is at least $(pm)(1-pm\,n/(n-1))\ge1/24$. Density is at most $24$.
+\end{itemize}
+All four count levels differ except when $r=1$, in which case $X,Y$ both have count $z$ but disjoint supports (one versus zero small-group elements). The scaled density $q_0/\eta=w_z$ fits the mass at $z$ for $X$, and in the overlap-count case $2q_0\le w_z$ fits that mass on the disjoint support of $Y$. All other corner counts belong to $\mathcal H$ and their $q_0$-scaled densities are at most $100\eta$. Thus~\eqref{dom} holds.
+
+\section{Large expected zero count in the smaller group}
+Suppose $\mu=kz/n>1/4$. Draw $D$ uniformly among all $d$-subsets conditioned on
+\[
+ G=\{|D\cap S|\le2\mu\}.
+\]
+Because the unconditioned mean of $|D\cap S|$ is $pd\le\mu$, Markov gives $\Pr(G)\ge1/2$. On $G$, writing $a=|D\cap S|$, the bound $a\le2\mu=2\eta k\le k/16$ implies $k-a\ge k/2$. Likewise $\ell-(d-a)\ge\ell-d\ge\ell/2$ because $d<n/32$ and $\ell\ge n/2$. Given $D$ draw $i$ uniformly from $S\setminus D$ and $j$ uniformly from $L\setminus D$ independently, and set $B=\{j\}$. The four corner counts are $d,z,z,d+2$.
+
+We bound all four densities with respect to $U_m$ by counting preimages of a fixed corner.
+\begin{itemize}
+\item For $D$, conditioning on $G$ multiplies density by at most $2$.
+\item For $X$, let $E$ be any fixed $z$-set of positive corner probability and $a_X=|E\cap S|\le2\mu+1\le6\mu$. Each preimage is $D=E\setminus\{i\}$ for a choice of small-group $i$. There are at most $a_X$ options, each of probability at most $2/\binom nd$ for $D$ times $2/k$ for $i$. Multiplying by $\binom nz$ gives density ratio at most
+\[
+ \frac{4a_X}{k}\frac{n-d}{z}\le\frac{4a_X}{\mu}\le24.
+\]
+\item For $Y$ there are at most $z$ choices of the removed large-group element, each of conditional probability at most $2/\ell$ given its base, so the density ratio is at most
+\[
+ \frac{4z}{\ell}\frac{n-d}{z}\le\frac{4n}{\ell}\le8.
+\]
+\item For $Z'$, any fixed $(d+2)$-set $E$ of positive corner probability has $a_Z=|E\cap S|\le2\mu+1\le6\mu$. There are at most $a_Z(z+1)$ pairs of removed small and large elements, each with conditional joint probability at most $(2/k)(2/\ell)$ given its base. Thus the density ratio is at most
+\[
+ \frac{8a_Z(z+1)}{k\ell}\frac{(n-d)(n-d-1)}{z(z+1)}
+ \le\frac{16a_Z}{\mu}\le96.
+\]
+\end{itemize}
+The sum of the $X,Y$ densities on count $z$ is at most $32$, and $32q_0\le w_z$ since $\eta\le1/32$. The $D,Z'$ counts are distinct from $z$ and in $\mathcal H$, and their scaled densities are at most $100\eta$. Hence~\eqref{dom} also holds in this regime. The argument applies to all splits, including the singleton and balanced splits, without asymptotic estimates on individual hypergeometric probabilities in the large-$\mu$ case.
+
+\section{Conclusion}
+For every split, the parity rectangle and~\eqref{dom} give hard-law mean error at least $q_0$. Integrating over the shared seed and partition preserves the lower bound. As a maximum input error is at least its mean under this single input law, every strategy has error at least
+\[
+ q_0=\eta(1-100\eta H)
+ \ge\eta[1-C\eta\log(e/\eta)].
+\]
+Combining with the upper bound and complement symmetry proves Theorem~\ref{thm}. The key difference from a separate per-split adversary is the simultaneous domination by one dyadic hard law, which remains valid after arbitrary convex mixtures of splits.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{amer} H. R. Amer, A. S. Gilani, P. H{\o}yer and J. Rashid,
+\emph{Towards Units of Multipartite Nonlocality},
+arXiv:2612.48802v1, December 30, 2026. Definitions~1--4, Theorems~1--2, Lemma~4 and Section~7.
+\url{https://arxiv.org/abs/2612.48802v1}.
+\end{thebibliography}
+\end{document}
+
