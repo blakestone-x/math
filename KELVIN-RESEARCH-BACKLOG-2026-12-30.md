@@ -1,5 +1,24 @@
 # Kelvin research opportunity backlog — December 30, 2026
 
+### Live routing — 16:00 UTC, December 31
+
+Provisional routing estimates (not probabilities or declarations of open status); recheck exact current main, latest primary and rolling 90 days plus earlier literature before research and release. Existing strong prior and duplicate results are not to be rediscovered.
+
+| Priority | Distinct scope | Score |
+|---|---|---|
+| 1 | Davoodi 2612.47431v1: exact first transition and remaining middle-cost phases; diffuse stability | 96 |
+| 2 | Himwich 2612.49129v1: full arbitrary-endpoint product explained-variance beyond degree five; genuine cancellation obstruction | 95 |
+| 3 | Chen–Su–Wu–Xiao 2612.48643v1: quantitative uniform higher Witt homology, collision jets | 93 |
+| 4 | Freeman 2212.12778v2: unrestricted seven-vertex area, coupled cap deficit | 91 |
+| 5 | Rank-three Emde–Boas: matching-deficient residuals and no-flag sequences | 90 |
+| 6 | Rowmotion MO519995: width-three reconstruction, structural collision invariant | 90 |
+| 7 | Felsner–Joret–Micek–Trotter–Wiechert 1703.07871v3: spaghetti decomposition orthogonal coloring, genuine fork residual | 89 |
+| 8 | Harris–Kalinowski 2007.05656 remaining Problem 2, unit McCormick + triangle classification (other questions prior) | 89 |
+| 9 | Jarry–Bolduc 2612.30920v1: actual cutters beyond size 2n−4 | 88 |
+| 10 | Aliaga 2612.39652v1: positive-measure Lipschitz-free spaces, actual primal splitting | 88 |
+
+Published Hilbertian all-Dynkin covers, all-integer t toughness, exact fixed and moving interval laws, all product resampling, all integral recurrence Romanoff density, Koh–Jhe triangular first/second coefficients and negative Pareto, finite-family lattice equivalence, Cui–Lu gap, and Davoodi critical/nearcritical envelope. No duplicate source count. Full explained-variance product conjecture, arbitrary non-Hilbertian cover classification, noninteger toughness and all-middle-cost phase remain distinct.
+
 ### Live routing — 15:13 UTC, December 31
 
 Current priority queue; scores are provisional routing estimates (not probabilities or declarations of open status). Exact latest main, 90-day and older source checks required.

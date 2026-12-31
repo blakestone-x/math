@@ -1,5 +1,18 @@
 # Research catalog — Blake Stone
 
+## Selected Kelvin results — 31 December, 16:00 UTC
+
+- **[Hilbertian Lie covering classification — all Dynkin types](Algebra/Kelvin-Johari-Adjoint-Semisimple-Covering-Direct-Sum-Division-Fields-20261231/All-Hilbertian-All-Dynkin-Types/README.md)**: Over every char-0 Hilbertian field, proper adjoint-semisimple coverings exist exactly for reductive all-adjoint-semisimple algebras with center dimension at least two; all covers split and minimum is exact. Generic-torus prior credited, three cold audits.
+- **[Exact directed-landscape resampling and Gaussian fields](Probability/Kelvin-Himwich-Directed-Landscape-Exact-Temporal-Boundary-Variance-Scaling-20261231/Exact-All-Interior-Multigeodesic-Random-Cluster-Resampling/README.md)**: All deterministic interior times: exact coalescence-cluster coefficient and positive resampling variance for every product degree. Joint continuous interval-indexed Gaussian fields and exact boundary crossover published separately; full higher-degree explained-variance conjecture remains open.
+- **[Unbounded minimum degree at every integer toughness](Graph-Theory/Kelvin-Ma-Yang-Minimally-All-Positive-Integer-Toughness-Unbounded-Minimum-Degree-20261231/README.md)**: For each fixed positive integer t and degree target, infinitely many minimally t-tough graphs; exact mixed clique/matching lift and over five million independent disconnecting-cut checks. Ma–Yang t=1 prior.
+- **[Romanoff density for every integral linear recurrence](Number-Theory/Kelvin-Ballot-Luca-Romanoff-All-Integral-Linear-Recurrences-Global-Local-20261231/README.md)**: Positive lower density of primes plus recurrence values iff recurrence infinite-valued, including repeated and zero roots. Explicit local arithmetic classification in stated scopes.
+- **[Sharp critical clique-partition penalty](Graph-Theory/Kelvin-Davoodi-One-Color-Clique-Partition-Critical-Cubic-Exact-Split-Envelope-20261231/README.md)**: Exact low-cost and zero phases, cubic near-critical coefficient and exact integer split envelope; EFO classical lower credited. No all-middle-cost claim.
+- **[Koh–Jhe exact triangular endpoint coefficients](Mathematical-Physics/Kelvin-Koh-Jhe-Exact-Triangular-First-Second-Coefficients-Robin-Dual-20261231/README.md)**: First and second coefficients on the full nonnegative cone, O(δ) gap to known constrained root. No finite-deficit exact equality.
+- **[Effective stable lattice and torus equivalence](Algebra/Kelvin-Kresch-Tschinkel-Arbitrary-Order-Lattice-Stable-Equivalence-Torus-Birational-20261231/README.md)**: Arbitrary lattice-pair stable equivalence via marked projective K0 under adequate rational support; finite-family Presburger companion, no ordinary birational claim.
+- **[Sharp independent-domination inverse-degree rate](Graph-Theory/Kelvin-Cui-Lu-Blumenthal-Sharp-Independent-Domination-Inverse-Degree-Gap-20261231/README.md)**: Regular connected graph gap Θ(1/Δ), improved general upper bound and explicit lower constructions; optimal scaled coefficient unresolved.
+
+Independently internally audited; external review and absolute priority remain provisional. Full scope and citations are in [the audited index](KELVIN-RESEARCH-INDEX.md). Historical release counts are unchanged.
+
 ## Selected Kelvin results — 31 December, 15:13 UTC
 
 - **[Full FKK Conjecture 2.23](Algebra/Kelvin-FKK-Conjecture223-Full-Arbitrary-Twists-Matrix-Log-Noetherian-20261231/README.md)**: All ranks and arbitrary complex twists; stronger matrix-logarithmic Noetherian theorem, explicit PBW bound and Hilbert denominator. Recent Hiroe residue formula and classical cancellation-free mechanisms credited.

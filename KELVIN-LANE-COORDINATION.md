@@ -1,5 +1,24 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 16:00 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact main and rolling 90-day plus older literature. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Davoodi 2612.47431v1 | One-color critical and near-critical integer phase, diffuse stability, first transition and later middle costs | Critical published; distinct middle and stability scopes reserved for final review |
+| Johari 2612.48960v1 / Rapinchuk 2611.11631v1 | All-Hilbertian all-Dynkin adjoint-semisimple covering classification | Published; generic torus prior; no ordinary cover or arbitrary-field classification |
+| Himwich 2612.49129v1 | Exact coalescence-cluster resampling, all-interval Gaussian and boundary crossover | Published; full higher-degree product explained variance distinct unresolved |
+| Ma–Yang 2612.48075v1 | Every fixed positive integer toughness unbounded minimum degree | Published; t=1 prior |
+| Ballot–Luca / Luca–Stănică | Every integral recurrence Romanoff density and stated local trichotomies | Published |
+| Koh–Jhe 2612.48498v1 | Full-cone exact triangular coefficients and negative-lobe Pareto frontier | Published |
+| Kresch–Tschinkel 2612.49039v1 | Arbitrary lattice-pair stable equivalence and finite-family Presburger monoïd | Published |
+| Harris–Kalinowski 2007.05656 | Remaining unit-weight Problem 2 | Screening; previous questions prior solutions |
+
+Observed parent d65054e371cdb1d47fb2a2144bccb842e1167912; audited index through 882. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 14:57 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact main and rolling 90-day plus older literature. Reservations expire after two hours.
 
 | Source | Scope | Status |
