@@ -1,0 +1,20 @@
+# Goldbach private CRT incidence: finite coverage, exact prime switches and counting (Lean)
+
+The module formalizes the finite mechanism in the Caolin–Chenxi Goldbach residue extension, whose source paper is arXiv:2611.10499v1.
+
+## Main checked statements
+
+- `good_cover_card` and `universal_cover_exists`: arbitrary finite query, position and alphabet types, with a prescribed desired symbol for every query and position. For a fixed query, the missed tables are in explicit bijection with the dependent product of excluded-symbol alphabets. Their exact cardinality is (|A|−1)^|E|. The bad table count is bounded by |Q|·(|A|−1)^|E| using a sigma-type surjection, without any probabilistic independence premise.
+- `universal_table_count`, `square_table_exists`, `universal_square_table`: for any finite abelian additive group G, Q=|G|, every m,n satisfying Q^(m+n+2)(Q²−1)^(mn)<(Q²)^(mn) admits an actual rectangular table of increment pairs hitting all target pairs for every vertex labeling. In the square case this is exactly the paper's inequality. Existence of a positive square size is proved by geometric convergence, not assumed.
+- `left_private_switch`, `right_private_switch`, `baseline_private_switch`: actual integer exact p-adic exponents from the literal congruence prescriptions, with p∤N for the one-sided switches, and baseline working even if p|N. The prime exponent type is a divisibility-with-unit-quotient witness, and equivalence with divisibility and nondivisibility by the next power is proved.
+- `all_private_switches_crt`: given a finite set of distinct odd primes with explicit endpoint differences and valid baseline/left/right choices, a single integer residue class simultaneously enforces every desired exponent. The finite CRT is proved by induction from Mathlib's two-modulus theorem, including arbitrary integer residues and an explicit product modulus.
+- `label_divisor_shift`: for an actual coprime-additive function f:ℕ→G, positive n,d with d|n, the shift f(n/d)−f(n) is precisely the sum over p|d of f(p^(v_p(n)−v_p(d)))−f(p^v_p(n)). This uses the literal Nat.factorization objects. `prime_division_label_shift` identifies the private defect and `baseline_prime_label_shift` gives baseline −f(p).
+- `crt_modulus_product_bound`: if all switch exponents are at most J on private branches and denominator exponents are positive, the entire congruence modulus product is at most the denominator-prime product to the power J+1.
+- `crt_interval_count`: constructs a finite set of integers in any positive open integer interval, all in a prescribed residue class, of cardinality at least interval-length/P−1.
+- `weighted_crt_count`: given the prime-compatible divisibility and edge-label-shift hypotheses, every target pair has a finite set of actual positive integer weighted solutions ca+db=N, with cardinality at least (gap length/P−1)/(mn) when mn>0. The exact theorem uses the multiplied inequality to avoid any division by zero. Edgewise uniqueness is proved from the explicit quotient formula; the distinct count allows collisions across edges.
+
+The existence of globally separated root denominators from available primes, generator-defect assignment across the entire incidence graph, prime availability from Chebyshev density, and the asymptotic polylogarithmic bound are mathematical prose, not falsely represented as a complete formalization of the number-theory theorem. The module proves the principal finite incidence, valuation, CRT, additive-label, and final weighted counting components.
+
+## Replay
+
+Lean 4.30.0-rc1 commit 714601baf118066cbf3f282361339c6d06665b2a; Mathlib commit a090f46da78e9af11fee348cd7ee47bf8dd219d2. With a built checkout including Mathlib.Tactic, set MATHLIB_ROOT and LEAN_BIN and run `bash build.sh`. The builder verifies hashes, compiles a named module into a temporary directory, compiles the independent importer, compares 47 source/import reports, and rejects warnings, errors or nonstandard axioms. Author source pass exit 0, all 47 declarations depend only on propext, Classical.choice, Quot.sound or fewer. No sorry or native_decide.
