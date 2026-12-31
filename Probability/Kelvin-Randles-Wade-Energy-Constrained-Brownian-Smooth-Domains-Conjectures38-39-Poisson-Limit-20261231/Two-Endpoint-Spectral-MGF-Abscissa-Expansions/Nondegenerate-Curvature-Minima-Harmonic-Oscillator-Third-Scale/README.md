@@ -1,0 +1,7 @@
+# Small-capacity third-scale spectral abscissa and oscillator localization
+
+For a fixed smooth bounded connected domain in dimension d≥2, assuming finitely many isolated nondegenerate global minima of the signed inward-distance boundary Laplacian K, the scaled critical MGF abscissa has an explicit ρ^{3/4} correction after the constant and √ρ terms. The coefficient is the minimum of explicit n-dimensional harmonic oscillator ground energies, and critical boundary mass localizes on scale ρ^{1/8} in the best wells, with full Gaussian convergence if uniquely best. Tied wells have subsequential nonnegative Gaussian multiples of total squared mass one; no tunneling or weight determination. Degenerate/global flat wells not covered.
+
+The [published spectral abscissa theorem](https://github.com/blakestone-x/math/tree/5a5bdfdcb124fab0f514fbebafc042ba503c9fd3/Probability/Kelvin-Randles-Wade-Energy-Constrained-Brownian-Smooth-Domains-Conjectures38-39-Poisson-Limit-20261231/Exact-MGF-Abscissa-and-Survival-Tail) and companion first curvature endpoint theorem are dependencies. Source [Randles–Wade 2611.27594v1](https://arxiv.org/abs/2611.27594), Section 3.3. Savo's normal heat flux, Hsu's trace, classical boundary kernel estimates and nonlocal quadratic form convergence/harmonic approximation are credited. The contribution is this spectral correction and its explicit constants under the stated geometry.
+
+[Paper](paper.pdf) · [TeX](paper.tex) · [Verification](VERIFICATION.md)

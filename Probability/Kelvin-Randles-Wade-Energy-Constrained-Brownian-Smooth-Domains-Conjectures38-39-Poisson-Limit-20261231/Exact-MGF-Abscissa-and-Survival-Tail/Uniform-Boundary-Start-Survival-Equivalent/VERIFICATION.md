@@ -1,0 +1,3 @@
+# Verification
+
+Two independent analytic reviewers checked the finite-horizon tilt, stopped density inversion, threshold inclusion, uniform exponential moments, Markov decomposition, truncation, trace kernel smoothing, dominated convergence and critical eigenfunction normalization. Both passed the uniform two-sided bounds and uniform exact relative survival equivalent. Their independently reconstructed arguments use no uniform Tauberian assumption. The previously reviewed spectral abscissa and pointwise prefactor are prerequisites, not reproduced as new results. No numerical experiment or formal theorem-prover certification claimed.

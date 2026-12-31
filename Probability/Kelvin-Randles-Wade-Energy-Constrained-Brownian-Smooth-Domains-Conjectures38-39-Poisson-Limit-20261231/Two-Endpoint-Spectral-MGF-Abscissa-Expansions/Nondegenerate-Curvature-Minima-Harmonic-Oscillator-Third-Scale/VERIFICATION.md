@@ -1,0 +1,3 @@
+# Verification
+
+Two independent analytic referees reconstructed the mixed derivative boundary scaling, Gaussian upper bound, exact tangential second moments, rescaling powers, smooth trial upper bound, tightness, local difference quotient compactness, lower semicontinuity, oscillator square completion, root bracketing and critical approximate-minimizer selection. Both passed the exact theorem with its finite nondegenerate minimum hypotheses. No numerical finding or formal theorem-prover status is claimed. The earlier spectral abscissa and first curvature flux expansion are credited dependencies, and the standard half-space heat limit and nonlocal-to-local methodology are not claimed as new.
