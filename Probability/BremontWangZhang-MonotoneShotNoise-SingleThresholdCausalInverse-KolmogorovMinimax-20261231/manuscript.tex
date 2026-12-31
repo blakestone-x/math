@@ -1,0 +1,220 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\title{Recovering a renewal law from one threshold\\of monotone shot noise}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the distribution of a single fixed-threshold first-passage time determines the waiting-time law of renewal shot noise, with known nonnegative mark law and known nonincreasing relaxation response. No density, moment, or lower-gap assumption is required for identification. The inverse is locally Lipschitz in Kolmogorov distance on every finite time interval. A causal strip-by-strip contraction reconstructs the waiting-time distribution and extends to noisy input distribution functions. Consequently independent first-passage observations yield adaptive root-sample-size rates on fixed time intervals; for compactly supported waiting times bounded away from zero the global Kolmogorov minimax rate is exactly the inverse square root of sample size. The argument does not require exponential marks or exponential relaxation, and does not use a closed-form forward transform.
+\end{abstract}
+
+\section{Model and statement}
+Let $\tau_1,\tau_2,\ldots$ be independent waiting times with unknown common law $G$ on $(0,\infty)$. Independently, let $E_1,E_2,\ldots$ have a known nonnegative common mark law. Fix a known nonnegative nonincreasing response function $g$ on $[0,\infty)$ with $g(0)=1$. The signal immediately after arrival $j$ is
+\[
+R_j=\sum_{i=1}^j E_i g(\tau_{i+1}+\cdots+\tau_j).
+\]
+The initial signal is empty, and time zero begins a fresh renewal interval. Between arrivals the signal is nonincreasing, so its first upward crossing of a threshold $b>0$ is at an arrival. Define
+\[
+N=\min\{j\ge1:R_j>b\},\qquad T=\sum_{j=1}^N\tau_j,\qquad
+r=\Pp(E_1>b)>0.
+\]
+We use a strict crossing convention, applicable also to atomic marks. The index $N$ is no larger than the first index with $E_j>b$; in particular $\Ee N\le1/r$ uniformly over the waiting law. Denote the distribution function of $T$ by $H_G$.
+
+Recent forward theory for exponential marks and relaxation includes Brémont's high-threshold law \cite{bremont} and the exact finite-threshold transform and Poisson-smoothing correction of Wang--Zhang \cite{wz}. Earlier related matrix-exponential and Markov-renewal forward formulas are also developed in \cite{earlier}. We study the inverse problem: only independent observations of $T$ at one fixed known threshold are available, not the arrival counts, marks, or signal paths. No claim of novelty is made for the forward transform. The inverse argument here applies to more general monotone response and marks.
+
+For a gap law $G$ also write $G(t)=G([0,t])$. For distribution functions define
+\[
+d_t(F_1,F_2)=\sup_{0\le u\le t}|F_1(u)-F_2(u)|,\qquad
+d_\infty(F_1,F_2)=\sup_{t\ge0}|F_1(t)-F_2(t)|.
+\]
+We may extend the model algebraically to gap laws on $[0,\infty]$, allowing simultaneous impulses and placing the missing mass of a truncated gap distribution at infinity. Use $g(\infty)=\lim_{t\to\infty}g(t)$ and sums in the nonnegative extended half-line; if an infinite gap occurs before or at index $N$, take $T=\infty$. The estimates below apply to this extension, which is used to construct estimators. The original statistical model has strictly positive finite gaps.
+
+\begin{theorem}[Single-threshold inverse]
+\label{thm:inverse}
+Choose $p\in(0,1)$ so small that
+\[
+\frac4r A_p\le\frac12,\qquad A_p=\sum_{k\ge2}k p^{k-1}=(1-p)^{-2}-1.
+\]
+For each $\epsilon,t_0>0$ there is a constant $C=C(r,p,\epsilon,t_0)<\infty$ for which any two waiting laws $\mu,\nu$ satisfying $\mu(\epsilon),\nu(\epsilon)\le p$ obey
+\begin{equation}
+d_{t_0}(\mu,\nu)\le C\,d_{t_0}(H_\mu,H_\nu). \label{eq:stability}
+\end{equation}
+In particular one first-passage distribution $H_G$ identifies every strictly positive finite waiting-time law $G$.
+\end{theorem}
+
+\begin{theorem}[Statistical recovery]
+\label{thm:stats}
+There is a single measurable estimator $\widehat G_m$ from $m$ independent observations of $T$, with the following properties.
+\begin{enumerate}
+\item For every strictly positive finite gap law $G$ and each fixed $t_0$, its local Kolmogorov error is $O_{\Pp}(m^{-1/2})$. It is almost surely globally consistent in Kolmogorov distance.
+\item If $G$ is compactly supported, the global Kolmogorov error is $O_{\Pp}(m^{-1/2})$ without its support bound being supplied.
+\item On every fixed class of laws supported in $[a,M]$, $0<a<M<\infty$, the minimax expected global Kolmogorov error is of order $m^{-1/2}$, uniformly over that class.
+\end{enumerate}
+No density assumption on either the gap or mark distribution is imposed.
+\end{theorem}
+
+\section{Causal decomposition and stability}
+Conditional on the first $k$ gaps $u_1,\ldots,u_k$, let
+\[
+C_j(u)=\Pp(N\le j\mid u_1,\ldots,u_k),\qquad
+p_k(u)=C_k(u)-C_{k-1}(u),\quad j\le k.
+\]
+These functions are taken by averaging the known independent marks. Every $C_j$ is nonincreasing in each gap coordinate: increasing a gap can only decrease subsequent signal levels pathwise. Thus in each coordinate $p_k$ is a difference of two nonnegative nonincreasing functions bounded by one. Also $p_1=r$ because the first arriving mark acts on an empty signal.
+
+For a probability law $L$ write
+\[
+H_k(L,t)=\int \mathbf 1_{\{u_1+\cdots+u_k\le t\}}
+p_k(u)\prod_{i=1}^k L(du_i).
+\]
+Disjoint crossing-index events yield the exact identity
+\begin{equation}
+H_L(t)=rL(t)+\sum_{k\ge2}H_k(L,t).\label{eq:causal}
+\end{equation}
+Only this elementary causal identity and monotonicity are needed.
+
+\subsection{Two estimates}
+Put $D=\mu-\nu$ and $d(t)=d_t(\mu,\nu)$. Differences of product integrals in \eqref{eq:causal} telescope into $k$ integrals with $D$ in one coordinate and independent mixed $\mu,\nu$ laws in the remaining coordinates. For fixed other coordinates, the kernel in the differing coordinate is still a difference of two nonnegative nonincreasing functions bounded by one, since multiplication by $\mathbf1_{\{\sum u_i\le t\}}$ preserves those properties for each $C_j$.
+
+For any nonnegative nonincreasing $f\le1$ and $a<v$, layer cake gives
+\[
+\left|\int_{[0,a]}f\,dD\right|\le d(a),\qquad
+\left|\int_{(a,v]}f\,dD\right|\le d(v)+d(a).
+\]
+Indeed, the superlevel sets on either interval are initial intervals, with or without their last endpoint. The corresponding signed masses are controlled by the indicated distribution-function differences and their left limits. Thus the difference kernel has bounds $2d(a)$ and $4d(v)$ respectively.
+
+There is also a summable bound uniform in all mixed other-coordinate laws. Write $\ell=\lfloor t_0/\epsilon\rfloor$. If the sum of $k-1$ other gaps is at most $t_0$, at most $\ell$ of them exceed $\epsilon$. Since the probability of a small gap is at most $p$, the probability is bounded by
+\[
+b_{k-1}=\sum_{j=0}^{\min(\ell,k-1)}
+\binom{k-1}{j}p^{k-1-j}.
+\]
+The bound is allowed to exceed one at small indices. Its tail is geometric times a fixed polynomial, and hence
+\[
+C_{t_0}:=\sum_{k\ge2}k b_{k-1}<\infty.
+\]
+If instead the sum of the other gaps is at most $\epsilon$, its probability is at most $p^{k-1}$. These estimates justify the summation of all telescoped differences, with constants independent of the gap laws.
+
+\subsection{Proof of Theorem \ref{thm:inverse}}
+Set $e=d_{t_0}(H_\mu,H_\nu)$. On the first interval $0\le v\le a_1=\min(\epsilon,t_0)$, all other contributing gaps are at most $\epsilon$. Layer cake over $[0,v]$ gives
+\[
+rd(a_1)\le e+2A_p d(a_1),\qquad
+d(a_1)\le 2e/r.
+\]
+On a subsequent strip $a=j\epsilon<v\le a'=\min(a+\epsilon,t_0)$, split the differing coordinate into $[0,a]$ and $(a,v]$. The first part requires the other gaps to sum to at most $t_0$. The second part requires them to sum to at most $\epsilon$, since the differing gap exceeds $a$. By the two estimates above,
+\[
+\bigg|\sum_{k\ge2}\big(H_k(\mu,v)-H_k(\nu,v)\big)\bigg|
+\le 2C_{t_0}d(a)+4A_pd(a').
+\]
+Taking the supremum and allowing for an earlier maximizer gives
+\[
+d(a')\le
+\max\left\{d(a),\frac{e+2C_{t_0}d(a)+4A_p d(a')}{r}\right\}.
+\]
+Absorption and finite induction prove \eqref{eq:stability}. For two strictly positive laws one can choose $\epsilon$ sufficiently small that both masses below $\epsilon$ are at most $p$. Equality of the first-passage laws thus implies equality on every finite interval, and therefore equality of the waiting laws.
+
+\section{Constructive reconstruction}
+The same argument gives an exact sequential inversion, even without continuity of the mark law or response. We detail this because a forward transform inversion is not required.
+
+For a bounded right-continuous function $V$ on a compact strip $I=[a,a']$, define the projection
+\[
+\mathcal P_M V(t)=\min\{M,\max\{0,\sup_{a\le u\le t}V(u)\}\}.
+\]
+The running supremum of a bounded right-continuous function is right-continuous (at $t$ the values on $[t,t+\delta]$ are controlled by right continuity). The projection is nonexpansive in sup norm and fixes every nondecreasing right-continuous function taking values in $[0,M]$.
+
+Given exact $H=H_G$, choose $\epsilon$ with $H(\epsilon)\le rp$. The inequality $H(\epsilon)\ge rG(\epsilon)$ from \eqref{eq:causal} ensures $G(\epsilon)\le p$. On the first strip $[0,\epsilon]$, interpret a nondecreasing right-continuous function $S$ in $[0,p]$ as a subdistribution function, placing missing mass at infinity to form $L_S$. The space of such functions is complete in sup norm. Iterate
+\begin{equation}
+S\longmapsto\mathcal P_p
+\left(\frac{H(t)-\sum_{k\ge2}H_k(L_S,t)}{r}\right).
+\label{eq:firstiter}
+\end{equation}
+Product telescoping and layer cake give a contraction with coefficient
+\[
+q=2A_p/r<1.
+\]
+Indeed, all partner gaps in any term contributing to this interval must be at most $\epsilon$, and the differing-coordinate integral is bounded by $2\|S-S'\|_\infty$. The true first-strip restriction fixes the map, hence is the unique fixed point.
+
+For subsequent strips $I=[a,a']$ with $a=j\epsilon\ge\epsilon$, let $L_0$ be the recovered measure on $[0,a]$ of total mass $m_a$. Consider unknown strip cumulative functions $S(t)$ on $(a,t]$ with $S(a)=0$ and values in $[0,M]$, where $M=1-m_a$. This is again a complete space. Set
+\[
+L_S=L_0+dS+(M-S(a'))\delta_\infty.
+\]
+With
+\[
+V_S(t)=\frac1r\left[H(t)-\sum_{k\ge2}H_k(L_S,t)
+-H(a)+\sum_{k\ge2}H_k(L_S,a)\right],
+\]
+iterate $S\mapsto\mathcal P_M V_S$. The anchor at $a$ is zero. For two candidates differing only on the latest strip, the signed difference has its cumulative value zero at $a$, and layer cake therefore again costs at most $2\|S-S'\|_\infty$ per coordinate. All other contributing gaps sum to at most $\epsilon$, while differences vanish entirely at $t=a$. The same contraction coefficient $q$ applies. The exact current-strip increment fixes this map, proving sequential reconstruction.
+
+At every finite horizon $t_0$ the series can be truncated with an explicit tail bound: a contributing $k$-tuple has at most $\lfloor t_0/\epsilon\rfloor$ coordinates above $\epsilon$, so the omitted mass is bounded by the summable binomial-geometric expression used above with $k$ coordinates. Alternatively $N$ is geometrically dominated by the first large mark. In later strips use the same truncated sum in both anchored terms. Uniform raw-map error at most $\eta$ gives fixed-point error at most $\eta/(1-q)$ for fixed earlier strips, and finite iteration contributes its usual geometric convergence error. These are guarantees for an integral-kernel reconstruction; no computational complexity bound for evaluating the kernels is asserted.
+
+\section{Noisy inversion and minimax recovery}
+Let $\widetilde H$ be a supplied distribution function with $e=d_\infty(\widetilde H,H_G)$, and suppose $G(\epsilon)\le p$. Run the same projected contractions with $\widetilde H$. For the first strip, comparing fixed points in \eqref{eq:firstiter} gives error at most $e/[r(1-q)]$.
+
+For a later strip let $d(a)$ be the error of the previously recovered cumulative function. The true increment $S_*$ may exceed the estimated remaining capacity $M$ by at most $d(a)$. In comparing the candidate measure $L_S$ to the true measure, the early signed difference has cumulative sup norm $d(a)$, and the late signed increment has cumulative sup norm $\|S-S_*\|_\infty$ on $(a,t]$. Exact same layer-cake estimates show that the tail of \eqref{eq:causal} differs at $t\in[a,a']$ by at most
+\[
+2C_{t_0}d(a)+2A_p\|S-S_*\|_\infty,
+\]
+and at the anchor $a$ by at most $2C_{t_0}d(a)$. Both candidate and true laws have small-gap mass at most $p$ because the earlier first strip has been projected. Nonexpansiveness of the projection, together with its capacity correction at most $d(a)$ on $S_*$, yields at the noisy fixed point
+\[
+\|\widehat S-S_*\|_\infty
+\le\frac{(2e+4C_{t_0}d(a))/r+d(a)}{1-q}.
+\]
+The combined cumulative error increases by at most this increment error. Finite induction therefore bounds the noisy reconstruction error by a constant times $e$ on each fixed horizon. Uniform raw approximation errors, if present, enter the numerator before division by $1-q$ and propagate by the same finite induction.
+
+\subsection{Adaptive estimator}
+For $m$ independent first-passage observations let $\widetilde H_m$ be their empirical distribution function. Choose $\epsilon$ as the largest dyadic $2^{-j}$, $j\ge0$, for which $\widetilde H_m(\epsilon)\le rp/2$. Such a dyadic exists almost surely because every observed time is strictly positive. On the event $e_m=d_\infty(\widetilde H_m,H_G)\le rp/4$, one has
+\[
+G(\epsilon)\le H_G(\epsilon)/r\le 3p/4.
+\]
+Also a deterministic dyadic $\epsilon_0>0$ with $H_G(\epsilon_0)\le rp/4$ exists since $T\ge\tau_1>0$. On the same event, $\epsilon\ge\epsilon_0$. Hence for each fixed horizon the constants of noisy inversion can be bounded by those corresponding to finitely many possible dyadics.
+
+Run the projected contractions on all successive strips, retaining their accumulated masses and placing the remaining mass at infinity. This defines a probability estimator. It is measurable: the countable choice of dyadic, integration against Borel kernels, and running suprema of right-continuous functions (computed at rational points and the endpoint) are measurable; fixed points are limits of countably many such iterations. More explicitly the cumulative functions at rational times are measurable, which determines measurability of the probability measure on $[0,\infty]$. The infinite sums are pointwise limits of finite Borel integrals. This construction uses neither a continuity assumption on $g$ nor an atomless-mark assumption.
+
+The Dvoretzky--Kiefer--Wolfowitz inequality in Massart's sharp form \cite{massart} gives
+\[
+\Pp(e_m>z)\le2e^{-2mz^2}.
+\]
+The local noisy-inversion bound now gives $O_{\Pp}(m^{-1/2})$ and almost sure local convergence (use Borel--Cantelli). Local almost sure convergence implies global Kolmogorov convergence: choose a large fixed horizon where the true CDF is close to one, and use monotonicity beyond it. If the true law is supported on $[0,M]$, the global error is no greater than the error on $[0,M]$, since the true CDF is one beyond $M$. This proves the first two assertions of Theorem \ref{thm:stats}.
+
+\subsection{Uniform upper and lower bounds on a compact class}
+Suppose $G$ is supported on $[a,M]$ with fixed $0<a<M$. Since $T\ge a$, the adaptive dyadic is bounded below deterministically by any dyadic below $a$, where $\widetilde H_m=0$. The preceding local estimates at horizon $M$ therefore have uniform constants on the event $e_m\le rp/4$; the error is at most one on its complement. Integrating the DKW tail gives an expected global error bounded by a constant times $m^{-1/2}$.
+
+For the lower bound take two gap laws $G_\pm$ on two distinct points of $[a,M]$, with respective first-point probabilities $1/2\pm u/\sqrt m$. Their Kolmogorov separation is $2u/\sqrt m$. The Kullback--Leibler divergence of their first-passage laws is at most that of the stopped sequence of gaps and marks up to index $N$. On the stratum $N=k$ the likelihood ratio for that stopped sequence is the product of the $k$ gap likelihood ratios, since the marks and stopping criterion are unchanged. By the elementary stopped-sum identity,
+\[
+\mathrm{KL}(H_+\Vert H_-)
+\le \Ee_+N\,\mathrm{KL}(G_+\Vert G_-)
+\le r^{-1} O(u^2/m).
+\]
+The identity follows by summing over indices $i$, since the event $N\ge i$ is determined before pair $i$ is sampled; log likelihoods are bounded and $\Ee N\le1/r$. For $m$ independent observations the total divergence is $O(u^2/r)$. Choosing $u>0$ sufficiently small depending only on $r$, Pinsker's inequality and the usual two-point testing bound give a worst-case expected Kolmogorov error at least a positive constant times $m^{-1/2}$. This proves the third assertion.
+
+\section*{Scope}
+The method uses a known mark law and known monotone response. It makes no assertion of joint identification of these quantities with the gap law, or of efficient numerical evaluation of the kernels. Its key feature is the nonzero first-arrival contribution at the chosen threshold: a later contribution must have at least two gaps, so uncertainty in the newest time strip is multiplied by small-gap probabilities. Thus the inverse is causal and stable on finite horizons even when no classical forward transform is available.
+
+\begin{thebibliography}{9}
+\bibitem{bremont}
+J. Brémont.
+Beyond Poisson: First-passage asymptotics of renewal shot noise.
+\emph{Phys. Rev. Lett.} 136 (2026), 107101.
+\href{https://doi.org/10.1103/bbh8-n8dt}{doi:10.1103/bbh8-n8dt}.
+\bibitem{wz}
+Y. Wang and J. Zhang.
+Exact mean first-passage time and a Poisson-smoothing crossover in renewal shot noise.
+\href{https://arxiv.org/abs/2611.18675}{arXiv:2611.18675}, 2026, especially Sections II and IV.2 and Appendix F.
+\bibitem{earlier}
+B. Stone.
+Matrix-exponential Markov-renewal shot noise: joint first-passage law.
+Repository manuscript, 2026.
+\href{https://github.com/blakestone-x/math/tree/main/Probability/Bremont-Matrix-Exponential-Markov-Renewal-Shot-Noise-Joint-Law-20261225}{Repository}.
+\bibitem{massart}
+P. Massart.
+The tight constant in the Dvoretzky--Kiefer--Wolfowitz inequality.
+\emph{Ann. Probab.} 18 (1990), 1269--1283.
+\end{thebibliography}
+\end{document}
+

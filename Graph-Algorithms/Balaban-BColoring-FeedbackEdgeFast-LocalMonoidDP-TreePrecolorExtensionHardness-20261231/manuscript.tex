@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Faster feedback-edge algorithms for $b$-coloring and sharp diameter boundaries for list extension on trees}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Balab\'an's feedback-edge algorithm for $b$-coloring has running time $2^{O(p^2)}n^{O(1)}$, with the quadratic exponent arising entirely in its small-palette branch. We replace that branch by an endpoint-color enumeration and a forest dynamic program, obtaining deterministic time $2^{O(p\log(p+2))}n^{O(1)}$ for arbitrary palette size, where $p$ is the feedback edge number. The forest method also gives exact counting and minimum-cost algorithms for a general finite-monoid local coloring problem. For $b$-coloring with a prescribed palette of $k$ colors, it permits lists, precolors and signed node-color costs in time $k^{2p+O(1)}2^{O(k)}\operatorname{poly}(L)$. These extensions cannot all depend on $p$ alone. List and minimum-cost $b$-coloring are polynomial on trees of diameter at most four, but NP-hard at diameter five even with size-two lists or binary costs. Counting is polynomial at diameter three and \#P-hard at diameter four, both with size-two lists and with precolors restricted to leaves. Leaves-only precoloring extension is NP-complete at diameter six, as is binary leaf-cost minimization.
+\end{abstract}
+
+\section{Problem and contribution}
+A $b$-coloring with exactly $k$ colors is a proper map $\chi:V(G)\to[k]$ such that every color $c$ has a vertex of color $c$ whose neighbors use all other $k-1$ colors. Such a vertex is a $b$-vertex. All graphs below are finite, simple and undirected. The $b$-chromatic number is the largest feasible $k$. Ordinary $b$-coloring is polynomial on trees~\cite{IM}.
+
+Let $p$ be the minimum number of edges whose deletion leaves a forest. Balab\'an~\cite{Bal} gives a deterministic $2^{O(p^2)}n^{O(1)}$-time algorithm for ordinary $b$-coloring. His actual arXiv v2, Theorem 4.1 and Algorithm 3 in Section 4.5, distinguishes $k<96p+18$ (tree-width-plus-palette algorithm from Proposition 2.4) and $k\ge96p+18$ (fen-core profiles and color plans). The MFCS version's Theorem 16 gives the same overall bound. The latter branch already runs in $p^{O(p)}n^{O(1)}$ time. Our improvement is entirely in the former branch; we use the large-palette algorithm unchanged. An adjacent result for the different stronger $b^*$-coloring condition is due to Balab\'an and Bukor~\cite{BB}.
+
+\begin{theorem}
+Ordinary $b$-coloring with a prescribed number of colors, and the $b$-chromatic number, can be solved deterministically in $2^{O(p\log(p+2))}n^{O(1)}$ time.
+\end{theorem}
+
+We first describe a useful general form of the replacement dynamic program.
+
+\section{Finite local aggregates and global counting}
+For each vertex $v$, let $A_v$ be a finite commutative monoid with identity. Given a palette $[k]$ and directed incidence $v u$, let $a_{v,u}(c,d)\in A_v$ be a contribution depending on the endpoint colors. Define
+\[
+ s_v(\chi)=\prod_{u\in N_G(v)}a_{v,u}(\chi(v),\chi(u)).
+\]
+Empty products are identities. A local rule $P_v(c,s)$ tests feasibility, a rational cost $w_v(c,s)$ contributes additively, and a feature $f_v(c,s)$ belongs to a common finite commutative monoid $B$. Feasible colorings also satisfy a given test on the global feature
+\[
+ b(\chi)=\prod_{v\in V(G)}f_v(\chi(v),s_v(\chi)).
+\]
+The monoids and rules are input tables or effectively evaluable finite rules of polynomial evaluation cost. Let $L$ be their total input length including the graph and the weights. Properness and lists may be included in the local rules. Set-union aggregates, truncated multiplicities, and modular weighted neighbor sums are examples.
+
+\begin{theorem}
+For every global feature value one can compute the exact number of locally feasible labeled colorings, minimum total cost with witness, and number of minimizers, in time
+\[
+ k^{2p+O(1)}\left(\max_v|A_v|\right)^{O(1)}|B|^{O(1)}\operatorname{poly}(L).
+\]
+An accepted subset of global values can then be enforced directly.
+\end{theorem}
+
+\begin{proof}
+Find a spanning forest $F$ by depth-first search and let $D=E(G)\setminus E(F)$. Since a forest contains at most $n_i-1$ edges within each original connected component of size $n_i$, this is a minimum feedback edge set, with $|D|=p$. Let $U$ be all endpoints of edges in $D$; $|U|\le2p$. Enumerate all assignments $\sigma:U\to[k]$. These branches partition the set of all original labeled colorings. In a branch, all contributions along $D$ are known at both endpoints. Accumulate them at $v$ as a fixed element $s_v^D$ of $A_v$. Endpoints in $U$ must use their assigned colors. No tree-edge contribution has yet been counted.
+
+Root each component of $F$. For a vertex $v$, its own color $c$, and its parent's color $d$ (or an absent-parent sentinel for a root), define a subtree table with one entry for each exact value $b\in B$. It represents all assignments to that rooted subtree satisfying its local constraints with the specified root and parent colors. Removed-edge contributions are fixed, including those whose other endpoint lies outside the current subtree. Each entry stores the count, least price, and number attaining that price; infeasible entries have count zero and price infinity.
+
+To build the table, start the aggregate in $A_v$ at $s_v^D$ multiplied by the contribution of the parent if present; start the feature at the identity of $B$, and the count and price at one and zero. Process the children one at a time. An intermediate state consists of an element $s\in A_v$ and a feature value $b\in B$. For each child $u$, choose its color $e$ and an entry for feature $h$ in its table with parent color $c$. Update the aggregate to $s a_{v,u}(c,e)$ and the feature to $bh$. Multiply counts, add prices and multiply numbers of minimizing assignments. Competing alternatives contributing to the same state have their counts summed; keep the minimum price and sum minimizer counts in price ties. These operations are the ordinary exact counting/minimization recurrences on a tree.
+
+After all children, the aggregate $s$ includes every original neighbor contribution of $v$ exactly once. Test $P_v(c,s)$ and the endpoint-color restriction; for surviving states multiply the feature by $f_v(c,s)$ and add $w_v(c,s)$, then combine equivalent final features. Every local rule is tested only at its vertex, with the true neighbor aggregate. An assignment determines a unique sequence of child colors and feature/aggregate states, so alternative counts are disjoint. Child subtrees are independent once their parent colors and removed-edge endpoints are fixed. Induction establishes exactness. Merge root tables by multiplication in $B$, combining alternative root colors and features, and finally sum counts and minimize costs across the disjoint endpoint-color branches. Store backpointers for an optimal assignment.
+
+For each own/parent pair, at most $|A_v||B|$ intermediate states occur. Each child offers at most $k|B|$ entries, and there are at most $k(k+1)$ own/parent choices. Thus each branch has the claimed polynomial dependence on the finite monoid sizes and a polynomial factor in $L$. There are at most $k^{2p}$ branches. Counts have $O(n\log(k+1))$ bits; rational costs are sums of at most $n$ input-rule values of polynomial bit lengths. Standard exact arithmetic and comparison preserve the bound. The empty graph is handled by the empty assignment.
+\end{proof}
+
+For a local predicate depending on the \emph{set} of distinct neighbor colors, take $A_v=2^{[k]}$ under union and $a_{v,u}(c,d)=\{d\}$. A $q$-bit global union of local features uses $B=2^{[q]}$. The bound is $k^{2p+O(1)}2^{O(k+q)}\operatorname{poly}(L)$. This is a standard forest-state method expressed in a form useful for the feedback-edge parameter; no new generic monoid dynamic programming primitive is required.
+
+\section{The improved ordinary $b$-coloring bound}
+Take the neighbor-set monoid, and
+\[
+ P_v(c,S)=[c\notin S],\qquad
+ f_v(c,S)=
+ \begin{cases}
+ \{c\},&S=[k]\setminus\{c\},\\
+ \varnothing,&\text{otherwise}.
+ \end{cases}
+\]
+Use $B=2^{[k]}$ and accept only its full set. This tests precisely properness and the witnesses for every color; it does not guess which among multiple $b$-vertices is the representative of a color. Consequently the count is the actual number of labeled $b$-colorings, without witness multiplicity. Lists can be imposed by $P_v$, and costs can be arbitrary rational vertex-color costs. The running time is
+\[
+ k^{2p+O(1)}2^{O(k)}\operatorname{poly}(L).
+\]
+The same table computes how many distinct colors have $b$-vertices, or can require every vertex to be a $b$-vertex (fall coloring) using a local test.
+
+If $k>n$, reject for ordinary $b$-coloring. In the branch $k<96p+18$, the displayed bound is $2^{O(p\log(p+2))}n^{O(1)}$. For $k\ge96p+18$ use Balab\'an's Algorithm 3~\cite[Section 4.5]{Bal} after its first branch. The proof of Theorem 4.1 explicitly enumerates at most $s^s2^s$ profiles and $(s+1)^{s-b}$ color plans, with fen-core cardinality $s=O(p)$, and the tests and realization/extension operations are polynomial by Lemmas 4.3, 4.42, 4.48 and 4.49. Thus the existing large-palette branch has the same $2^{O(p\log(p+2))}n^{O(1)}$ bound. This proves Theorem 1 for every $k$, including $p=0$. Testing all $k\le n$ finds the $b$-chromatic number; no monotonicity of the $b$-color spectrum is assumed. We do not claim the new exponent is optimal, or use the large-palette branch for arbitrary lists or costs.
+
+\section{Extension and cost variants are already hard on trees}
+We establish the following separate scope.
+
+\begin{theorem}
+Deciding whether a precoloring extends to a $b$-coloring of a prescribed palette is NP-complete even on connected trees of diameter at most six in which all precolored vertices are leaves. List $b$-coloring is NP-complete on trees of diameter at most six with all lists of size at most two. Minimizing additive $0/1$ vertex-color costs for ordinary $b$-coloring is NP-hard on trees of the same diameter, even when only leaves are charged.
+\end{theorem}
+
+\begin{proof}
+Reduce from 3-CNF satisfiability, with $n\ge1$ variables and $m\ge1$ nonempty clauses. Introduce distinct colors $t_i,f_i$ for every variable $x_i$, colors $c_j$ for every clause $C_j$, and an anchor color $z$. The palette size is $k=2n+m+1\ge4$.
+
+We use the standard pendant precoloring gadget (also used for ordinary list-coloring simulation in~\cite{JLL}): attach a private leaf precolored with each color outside a nonempty allowed set $L$ of an internal vertex. Any proper extension colors the vertex from $L$. When $L$ is a singleton, the vertex is forced and is automatically a $b$-vertex. All such leaves are distinct and pendant.
+
+Build an anchor $h$ with allowed set $\{z\}$ using this gadget. For each nonclause color other than $z$, attach to $h$ a separate child with its allowed set being that singleton; its precolored leaves make it a $b$-vertex. Thus all nonclause colors have permanent witnesses. For each variable $x_i$, attach a further child $v_i$ to $h$, using the pendant gadget to force its allowed set to $\{t_i,f_i\}$. Interpret $t_i$ as true and $f_i$ as false.
+
+For each occurrence of a literal of $x_i$ in clause $C_j$, attach a distinct child $w$ to $v_i$. Let $g=t_i$ for a positive occurrence and $g=f_i$ for a negative occurrence. Thus $v_i$ has color $g$ exactly when the literal is true. Attach one precolored leaf for every color outside $\{c_j,g\}$ to $w$. It has exactly $k-1$ neighbors including its parent, and is forced to the indicated pair.
+
+If the literal is true, the parent color $g$ forces $w$ to color $c_j$, and $w$ sees all other colors (its leaves supply all except $c_j,g$, its parent supplies $g$). If the literal is false, the parent has the opposite truth color, different from both $c_j,g$. Then $w$ may use either color in its allowed pair; if it uses $c_j$, it does not see $g$ and is not a $b$-vertex. In particular a false occurrence cannot witness its clause color.
+
+No other internal vertex can have color $c_j$ except the occurrence vertices of that clause. All precolored leaves have degree one, below $k-1$, so are not $b$-vertices. Hence color $c_j$ has a witness if and only if the clause has a true literal. Each truth assignment has proper extensions by the choices described, and all nonclause colors are already witnessed. Existence of a $b$-extension is therefore equivalent to satisfiability.
+
+The constructed graph is a tree with $h$ as root, height at most three (variable, occurrence, leaf), and diameter at most six. All precolors are leaves and the size is polynomial because each internal vertex gets at most $k$ leaves. For the list restriction, simply prescribe the singleton or pair allowed sets already imposed on all internals, with singleton precolored-leaf lists; this does not change any feasible extension. NP membership is direct.
+
+Finally erase the precolors but retain the graph and palette. On each formerly precolored leaf assign cost zero for its prescribed color and cost one for any other; all other costs are zero. The optimum has cost zero exactly when a $b$-extension exists. This proves the claimed cost hardness.
+\end{proof}
+
+\begin{theorem}
+Counting labeled list $b$-colorings of diameter-six trees with all lists of size at most two is parsimoniously \#P-complete. Counting labeled precoloring extensions to a $b$-coloring is \#P-complete under polynomial-time one-query metric reductions on diameter-six trees with all precolored vertices leaves.
+\end{theorem}
+\begin{proof}
+For the list version, additionally set every occurrence vertex's list to the singleton $\{c_j\}$, retaining its existing leaves. Its parent truth color is distinct from $c_j$, and it is a $b$-vertex if and only if the literal is true, as before. All nonvariable vertex colors are now uniquely determined. Thus each satisfying assignment gives exactly one $b$-coloring, and every $b$-coloring comes from one satisfying assignment. This is parsimonious from counting satisfying assignments of 3-CNF formulae.
+
+For the leaves-only precoloring variant, return instead to the original construction. Replace each original occurrence branch by $t=n+1$ private copies, all attached to the same variable root and using the same palette. Height and diameter are unchanged, and the size remains polynomial. Each true literal forces all its copies to $c_j$; each false literal permits two independent choices at each copy, neither supplying a $b$-witness for $c_j$. The remaining nonvariable vertices are forced. A truth assignment extends to a $b$-coloring exactly if satisfying, and then gives precisely $2^{t F}$ distinct extensions, where $F$ is its number of false original occurrences. The oracle count is
+\[
+ N=\sum_{\tau\text{ satisfying}} (2^t)^{F(\tau)}.
+\]
+Each coefficient in this base-$2^t$ expression is at most $2^n<2^{n+1}$; no carries occur. Sum the base-$2^t$ digits to recover the number of satisfying assignments. The number of digits is at most one plus the number of original occurrences, and the oracle answer has polynomial bit length. Thus one count and polynomial-time integer operations suffice. Both counting problems belong to \#P by checking a unique named-color assignment in polynomial time.
+\end{proof}
+
+The last two theorems distinguish the palette-sensitive list/count/cost algorithm from the ordinary FES-only decision algorithm. They do not assert hardness of ordinary unweighted $b$-coloring on trees.
+
+
+\section{Exact diameter boundaries}
+
+\begin{theorem}
+List $b$-coloring and minimum-cost $b$-coloring on connected trees are solvable in polynomial time for diameter at most four, with arbitrary lists and binary rational additive costs. They are NP-hard for diameter at most five, even if all lists have size at most two or every cost belongs to $\{0,1\}$, respectively.
+\end{theorem}
+\begin{proof}
+For $k\le 2$ a connected tree has at most two possible proper assignments, apart from the trivial impossible cases; directly check the witness rule and lists. Reject $k>n$. Suppose $k\ge3$. At diameter at most four, root at a center $h$ of radius at most two. All $b$-vertices are either $h$ or its children. No child has the color $a$ of $h$, hence $h$ must witness $a$. Every other color has a distinct child witness.
+
+For each allowed center color $a$, each child $v$ and each allowed color $c\ne a$, compute the ordinary minimum cost of this branch by letting each pendant leaf choose its cheapest allowed color different from $c$. Include the cost of $v$; discard infeasible choices. Compute also its minimum $W_{v,c}$ subject to $v$ witnessing $c$: every color in $[k]\setminus\{a,c\}$ must occur on a distinct pendant leaf. Solve a weighted bipartite matching covering these missing colors, with eligible edges to leaves and costs equal to the difference from the ordinary minimum leaf cost. Remaining leaves use their ordinary minimum. Let $B_v$ be the minimum ordinary branch cost over all $c$; discard $a$ if any $B_v$ is infeasible. Match every color $c\ne a$ to a distinct child $v$ with finite $W_{v,c}$ at weight $W_{v,c}-B_v$. Add the resulting minimum matching cost to the center cost and $\sum_v B_v$. Any valid solution yields such a choice of distinct witnesses, while any matching gives a proper coloring whose child witnesses guarantee that $h$ sees every other color. This proves exactness and polynomial bit complexity.
+
+For hardness, reduce from 3-CNF satisfiability with three positions per clause. Duplicate every clause and discard unused variables, so every variable has at least two occurrence positions. Give each occurrence its own distinct color and introduce two additional colors $a,b$. Build a central edge $h_Lh_R$ with singleton lists $\{a\},\{b\}$. For every variable let its occurrence colors be $c_1,\ldots,c_\ell$ in cyclic order. Attach to $h_L$ exactly $\ell$ child centers $v_i$ with lists $\{c_i,c_{i+1}\}$, subscripts modulo $\ell$. These are all the neighbors of $h_L$ other than $h_R$. No internal vertex other than the two centers may be colored $a$ or $b$, respectively; leaves have degree one and cannot witness. Thus $h_L$ must witness $a$. Every occurrence color must appear exactly once among its children. Within each variable this forces either all direct choices $c_i$ or all shifted choices $c_{i+1}$: any shift forces the next shift around the cycle. Interpret direct as false and shifted as true.
+
+Each left child $v_i$ is to be capable of witnessing its direct color precisely when occurrence $i$ is negative, and its shifted color precisely when occurrence $i+1$ is positive. Here is how to realize an arbitrary desired subset of the possible witness colors of a child whose list is $\{c,d\}$. Add singleton-list pendant leaves of every color outside the pair. If neither witness color is desired, add no further leaf. If both are desired add a leaf with list $\{c,d\}$. If only $c$ is desired add a leaf with list $\{d,a\}$. The outside colors are already supplied, and the parent has a color outside the pair. The only missing color when the child uses $c$ is $d$, and vice versa. Hence each desired witness is possible and each undesired witness impossible. Proper choices always exist.
+
+Attach to $h_R$ one singleton leaf of every occurrence color, so $h_R$ witnesses $b$. For each clause with three distinct occurrence colors $x,y,z$ attach two right child centers with lists $\{x,y\},\{y,z\}$, with both choices witness-capable by the preceding gadget. They can witness any two distinct colors of the triple, but not all three. All occurrence witnesses must lie at the left or right child centers. Thus in any feasible coloring every clause has a true occurrence: otherwise none of its colors is witnessed at the left and two right centers cannot supply all three. Conversely, use the left choices of a satisfying assignment, making every true occurrence a witness. For each clause cover the at most two false occurrences by the two right centers, filling remaining choices compatibly. The two central colors are witnessed too.
+
+Every constructed vertex has distance at most two from an endpoint of the central edge on its own side. The tree therefore has diameter at most five, is polynomial-sized, and all lists have size at most two. Assigning costs zero to allowed colors and one to forbidden colors gives the minimum-cost threshold-zero reduction. Membership in NP is direct.
+\end{proof}
+
+\begin{theorem}
+Counting labeled $b$-colorings with lists is polynomial on connected trees of diameter at most three. At diameter at most four it is \#P-complete under polynomial-time Turing reductions, both for lists of size at most two and for extending precolors restricted to leaves. The constructions each use one query from the corresponding source counting problem.
+\end{theorem}
+\begin{proof}
+At diameter at most three there are at most two vertices of degree at least two, so $k\ge3$ is impossible. For $k\le2$ enumerate the at most two proper assignments, checking witnesses and lists.
+
+For the leaves-only claim, reduce from the permanent~\cite{Val} of an $N\times N$ binary matrix, $N\ge2$ (zero rows are trivial), writing $L_i$ for the nonempty allowed columns in row $i$. The palette consists of $z$ and the $N$ column colors. Force the center $h$ to color $z$ with precolored leaves, one of each column color. For each row add a child $v_i$ with precolored leaves of every color outside $L_i$, including $z$, plus exactly $|L_i|-1$ uncolored leaves. All other vertices have degree one and cannot witness. To witness every column, the $N$ row children must choose distinct allowed colors and each be a witness. For a chosen $c\in L_i$, its free leaves must supply each color of $L_i\setminus\{c\}$ exactly once. This gives $(|L_i|-1)!$ permutations independent of $c$. The center is automatically a witness. The count is exactly the permanent multiplied by $\prod_i(|L_i|-1)!$, which is removed by polynomial-time exact division. This is a radius-two tree and every precolored vertex is a leaf.
+
+For the lists of size two claim, reduce from counting independent sets in a simple cubic graph $H$ on $n$ vertices and $m$ edges~\cite[Section 3.2]{Gre}. The palette is $z$ and one color per vertex of $H$. The center $h$ has singleton list $\{z\}$. For every edge $xy$, attach $t=n+2$ copies of a child branch with list $\{x,y\}$ for its center, singleton leaves for all colors outside the pair, and a leaf of list $\{x,y\}$. Either center choice has a unique proper leaf assignment and is automatically a witness. Thus a $b$-coloring corresponds exactly to choosing an endpoint of every copy of every edge such that every vertex is chosen at least once. The center is then automatically a witness.
+Inclusion-exclusion over uncovered vertices gives the oracle count
+\[
+ M=\sum_{I\text{ independent}}(-1)^{|I|}2^{t(m-3|I|)}.
+\]
+Adjacent uncovered vertices are impossible; for an independent set $I$ the $3|I|$ distinct incident edges have forced endpoint choices, and all other choices are free. In particular $3|I|\le m$. With base $B=2^t$, the balanced-radix coefficients at positions $m-3i$ are $(-1)^i$ times the number of size-$i$ independent sets; each magnitude is at most $2^n<B/2$. Decode by taking the centered remainder in $[-B/2,B/2)$, subtracting it, and dividing by $B$, for $m+1$ positions. Sum absolute coefficients to recover the total independent-set count. The oracle answer and all calculations have polynomial bit length, and the constructed tree has radius two and lists of size at most two. Both counting problems belong to \#P.
+\end{proof}
+
+The preceding diameter boundaries concern the indicated decision, additive-cost and counting variants with a prescribed palette. They do not imply NP-hardness of ordinary unweighted tree $b$-coloring or leaves-only precoloring decision at diameter five.
+
+\begin{thebibliography}{9}
+\bibitem{Bal} J. Balab\'an. Finding $b$-colorings using feedback edges. arXiv:2512.14390v2 (2026), Theorem 4.1 and Algorithm 3; MFCS 2026, LIPIcs 386:36. \url{https://arxiv.org/abs/2512.14390}.
+\bibitem{BB} J. Balab\'an and O. Bukor. From b-Coloring to $b^*$-Coloring: Large Girth and Parameterized Complexity. arXiv:2608.03819 (2026). \url{https://arxiv.org/abs/2608.03819}.
+\bibitem{IM} R. W. Irving and D. F. Manlove. The $b$-chromatic number of a graph. Discrete Applied Mathematics 91:127--141, 1999.
+\bibitem{JLL} L. Jaffke, P. T. Lima and D. Lokshtanov. $b$-coloring parameterized by clique-width. Theory of Computing Systems 68:1049--1081, 2024. \url{https://doi.org/10.1007/s00224-023-10132-0}.
+\bibitem{Gre} C. Greenhill. The complexity of counting colourings and independent sets in sparse graphs and hypergraphs. Computational Complexity 9:52--72, 2000. \url{https://web.maths.unsw.edu.au/~csg/papers/complexity.pdf}.
+\bibitem{Val} L. G. Valiant. The complexity of computing the permanent. Theoretical Computer Science 8:189--201, 1979.
+\end{thebibliography}
+\end{document}

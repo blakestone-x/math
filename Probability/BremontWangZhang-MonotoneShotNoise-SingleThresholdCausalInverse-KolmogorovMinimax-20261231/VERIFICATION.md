@@ -1,0 +1,7 @@
+# Verification and scope
+
+- Independently cold-reviewed and accepted: exact 9,987-byte causal inverse note, 2,781-byte general monotone response/mark extension, and 5,827-byte constructive noisy-CDF contraction addendum. Checked monotone conditional crossing kernels, layer-cake endpoints and mixed-product summability, causal strip absorption, projected contraction and anchoring, capacity clipping, measurable adaptive dyadic construction, DKW concentration, and stopped-path KL lower bound.
+- Primary source: J. Brémont, Phys. Rev. Lett. 136 (2026), 107101, DOI 10.1103/bbh8-n8dt. Subsequent exact forward work Y. Wang and J. Zhang, arXiv:2611.18675v1, especially Section IV.2 and Appendix F, already gives finite-threshold transform and corrects deterministic-product asymptotics. Prior repository matrix-exponential/Markov-renewal joint forward work is linked. None is claimed new here.
+- Focused historical and current checks returned those known forward results and general renewal/inverse-passage literature; no matching single-threshold arbitrary waiting-law inverse with finite-horizon Kolmogorov stability and constructive minimax recovery was located.
+- Known response and mark law with positive probability that one mark exceeds the chosen threshold are essential assumptions. Starts empty in a fresh renewal interval; no stationarity or joint calibration claim. No runtime guarantee for evaluating integral kernels.
+- Six pages compiled twice, visually checked, no undefined references or overfull warnings.
