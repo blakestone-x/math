@@ -8,3 +8,4 @@ Two independent internal analytic reviews passed. External review and absolute p
 
 [Standalone manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md).
 
+[Four- and five-factor follow-on](../Associated-Tracy-Widom-Four-Five-Products/README.md) establishes the next two degrees via associated product signs.

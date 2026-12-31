@@ -12,3 +12,5 @@ Source: [Zoe Himwich, arXiv:2612.49129v1](https://arxiv.org/abs/2612.49129v1), T
 - [Global smooth scalar observable crossover and monotone sharpness](Global-Smooth-Observable-Monotone-Sharpness/README.md).
 
 [Interior signed response measures and all two-/three-factor products](Interior-Signed-Response-Two-Three-Products/README.md).
+
+[Associated Tracy–Widom sign theorem and four-/five-factor products](Associated-Tracy-Widom-Four-Five-Products/README.md).

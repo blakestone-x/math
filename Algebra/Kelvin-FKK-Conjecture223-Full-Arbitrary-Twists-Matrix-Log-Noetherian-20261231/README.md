@@ -25,3 +25,4 @@ Two independent internal analytic checks passed. External peer review and Lean f
 
 [Standalone manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md).
 
+[Relative fixed matrix twists and uniform higher homology](Relative-Fixed-Matrix-Twists-Uniform-Homology/README.md).
