@@ -1,0 +1,8 @@
+# Verification record
+
+- Full proof independently cold-read by root and prior-art lane, both HARD on the complete signed and convex quantitative statements. Audits reconstructed compact radial coefficient control, simplex covariance/logdet/polar estimate, nonnegative Fourier deficit decomposition, dominant hex plane and weak mode weighted tilt and orientation, Fourier norm rigidity, tangent-link winding obstruction, arbitrary planar polygon Jensen/normalization, simplex projection induction, and the sharp one-vertex perturbation.
+- Direct primary Medgyes arXiv:2612.48661v1 Theorems 5.1 and 5.4 provide the sharp signed value and convex optimum (without uniqueness). The companion complete equality and projection theorem was independently audited separately and is used explicitly. Earlier special extremal shape theorems Horváth–Lángi and Medgyes dimension-four results, and the recent three-excess-vertices result, are not new claims here.
+- Focused historical and current exact stability searches did not identify a competing sharp sqrt-deficit estimate for these signed and convex join types. Prior exact source ID search in own repository and direct WRS/AIRR registries earlier zero. Scoped result, with no universal priority assertion.
+- Two successful clean compilations of the five-page proof, rendered and visually inspected on all pages; no warnings/overfull boxes. No formalization or external referee review asserted.
+- Scope: fixed type, all cycles at most six in signed/convex case; convex arbitrary single polygon plus simplex factors. No signed bounds for arbitrary long cycles, several long polygons, or dimension-free constants.
+
