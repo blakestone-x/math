@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{How much can a justified rule improve LPT?\\The sharp two-player makespan ratio}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A justified allocation rule gives a job to a player whose current load is at most that of every player holding no more jobs. Arslan asked how much such rules can improve longest-processing-time-first (LPT) on decreasing job sequences. For two players and the makespan objective, we prove the exact ratio $11/10$. A critical-job argument reduces any violating real-valued instance of arbitrary length to eight jobs and balanced cardinalities in the justified allocation. All resulting $8960$ linear inequalities are certified by nonnegative rational dual multipliers, independently replayable using only integer and rational arithmetic. A six-job example attains equality.
+\end{abstract}
+\section{Definitions and result}
+Let $v_1\ge\cdots\ge v_m\ge0$ be real job sizes. Each job is assigned immediately to one of two identical players starting with zero jobs and zero load. A choice of player $p$ is \emph{justified} if
+\[
+ X_p\le X_q\qquad\text{for every player }q\text{ with }k_q\le k_p,
+\]
+where $X_p$ and $k_p$ are the load and job count before the allocation. Thus a strictly higher load is allowed only if the chosen player holds strictly fewer jobs than the other player. LPT always assigns the next job to a player of smallest load, with arbitrary tie-breaking. Write $L$ and $J$ for the final makespans of any LPT and any justified run, respectively. Arslan's Question 2 \cite[Section 9]{A} asks how much a justified rule can improve LPT.
+\begin{theorem}
+For two players, every finite nonincreasing nonnegative job sequence and every pair of LPT and justified runs satisfy
+\[
+                              L\le\frac{11}{10}J.
+\]
+The constant is sharp.
+\end{theorem}
+This is a statement about the makespan for two players; it does not settle other objectives or the corresponding problem for more players. Theorem 15 of \cite{A} compares LPT (or behind-first) to arbitrary round-robin assignments, whereas here the comparison is to the generally different class of justified assignments.
+
+\section{Reduction to eight jobs}
+Suppose there is a violation. Then $J>0$ since all job sizes are nonnegative. Choose an LPT player whose final load is $L$, and let $p>0$ be the last positive job assigned to it. Truncate the job sequence immediately after that job. Its load is already $L$, and immediately before assignment its load was no larger than the other player's. Let $W$ denote the total size of the truncated sequence. Then
+\[
+                 L\le \frac{W+p}{2}\le J+\frac p2.
+\]
+The second inequality holds because in the justified run each truncated load is bounded by its final load, and each final load is at most $J$. Thus $L>11J/10$ entails $p>J/5$.
+
+Every job in the prefix has size at least $p$, and each justified player has accumulated at most $J$ in the prefix. Consequently each justified player holds at most four jobs and the prefix length is at most eight. Append zero-size jobs until the length is eight. Continue LPT by assigning each zero to any minimum-load player. Continue the justified run by assigning each zero to a player with fewer jobs, breaking count ties by minimum load. Every such assignment is justified: when counts differ, only the player with the lower count is subject to comparison with itself; when counts tie, the minimum load meets the requirement. This padding stops precisely with four jobs at each justified player, since neither can be incremented past four before both have reached four. Neither run's load changes. Hence an upper bound for all eight-job sequences with justified cardinalities $(4,4)$ disproves the assumed violation. Scale the job sizes by $J$; both justified final loads are then at most one.
+
+\section{Exact finite certificate}
+Independently exchanging the labels of the two players in either run preserves its rules and makespan, so assume the first assignment in each run is to player 0. Let $j,\ell\in\{0,1\}^8$ be the padded justified and LPT assignment words. There are $\binom73=35$ possibilities for $j$ with $j_1=0$ and exactly four zeros, and $2^7=128$ possibilities for $\ell$ with $\ell_1=0$. Tied loads are allowed in both runs. For each pair and target LPT player $r\in\{0,1\}$, build the linear system $A x\le b$, $x\ge0$, over the eight real job sizes $x=(x_1,\ldots,x_8)$:
+\begin{enumerate}
+\item Include $x_{i+1}-x_i\le0$ for $1\le i<8$.
+\item For each LPT decision $\ell_i$, include
+\[
+ \sum_{a<i:\ell_a=\ell_i}x_a-
+ \sum_{a<i:\ell_a\ne\ell_i}x_a\le0.
+\]
+\item For each justified decision $j_i$, include the analogous inequality exactly when the chosen player's prior job count is at least the other player's prior count. If its prior count is smaller, no inequality is needed.
+\item Include the two bounds $\sum_{a:j_a=s} x_a\le1$ for $s=0,1$.
+\end{enumerate}
+Each matrix entry is $-1$, $0$, or $1$; all entries of $b$ are zero except the final two, which are one. Let $c_a$ be one if $\ell_a=r$ and zero otherwise. The target is $c^Tx$.
+
+For each of the $35\cdot128\cdot2=8960$ possible triples, the accompanying certificate file contains a nonnegative rational vector $y$ satisfying
+\[
+                        A^Ty\ge c,\qquad b^Ty\le\frac{11}{10}.
+\]
+The accompanying checker constructs the matrix and objective from the words, checks the exact rational vector entries and both inequalities, and verifies coverage of all triples. Its replay output is
+\begin{verbatim}
+PASS 8960 rational dual certificates; largest bound 11/10
+\end{verbatim}
+Thus for every nonnegative feasible real $x$, exact weak duality gives
+\[
+                       c^Tx\le (A^Ty)^Tx=y^TAx\le y^Tb\le\frac{11}{10}.
+\]
+All possible eight-job runs are covered, so both LPT player loads are bounded by $11/10$. By Section 2, this proves the general upper bound. This is an exact computer-assisted proof: linear-programming software was used to discover the multipliers, but the independent checker uses only standard-library exact rational arithmetic, not numerical optimization or rounding.
+
+\section{Equality}
+Consider the nonincreasing sequence
+\[
+                           7,3,3,3,2,2.
+\]
+The loads under LPT can be written (with fixed player labels) as
+\[
+ (7,0),(7,3),(7,6),(7,9),(9,9),(11,9).
+\]
+The justified word $(0,1,1,0,1,1)$ yields
+\[
+ (7,0),(7,3),(7,6),(10,6),(10,8),(10,10).
+\]
+Every assignment other than the fourth is to a minimum-load player; at the fourth, player 0 has load seven versus six but has one job versus two, so this richer choice is justified. Hence $L/J=11/10$, establishing sharpness.
+
+\paragraph{Reproduction.} Put \texttt{verify.py} and \texttt{certificates.json} in the same directory and run \texttt{python verify.py}. Every certificate is a list of triples (row index, numerator, positive denominator) giving nonzero dual weights. The exact checker verifies indices, nonnegativity, both dual inequalities, and exhaustive word and target coverage.
+
+\begin{thebibliography}{1}
+\bibitem{A} B. Arslan, \emph{Balancing a decreasing sequence under a round-robin constraint}, arXiv:2612.46879v1 (29 December 2026). \url{https://arxiv.org/abs/2612.46879}.
+\end{thebibliography}
+\end{document}
