@@ -1,0 +1,23 @@
+# Strong leader property for continuous marginal distributions
+
+Blake Stone — 31 December 2026
+
+Complement to the arbitrary-law corner criterion in the main manuscript on Răducan et al. (2022), DOI 10.3390/math10101623. This statement uses continuous (atomless) marginal laws, not necessarily a joint density. For the source's definition, the strong leader property is a_n→1.
+
+**Theorem.** Suppose a finite-dimensional vector law μ has continuous marginal distribution functions. For u_j(t)=F_j^{-1}(1−t) and A(t)={x_j≥u_j(t) for every j}, the strong leader property holds iff μ(A(t))/t→1 as t↓0. The strong anti-leader property is obtained by reflection, and the strong joint-extremes property by requiring both corresponding ratios to converge to one.
+
+Proof. The marginal probability-integral transforms V_j=F_j(Z_j) are uniform on [0,1]. They preserve sample coordinate comparisons almost surely: F_j is nondecreasing and the independent sample ranks have no ties, so for each finite sample their order agrees with that of the original draws. The upper quantile sets likewise agree almost surely with {V_j≥1−t}, and their probabilities are t. Put S_j(t)={V_j≥1−t}. Hence μ(A(t))≤t always.
+
+Necessity: assume there are ε>0 and t_k↓0 with μ(A(t_k))≤(1−ε)t_k. For d=1 this cannot occur; for d≥2,
+μ(S_1\A)≤Σ_{j=2}^d μ(S_1\S_j).
+Consequently some j=j(k) has μ(S_1\S_j)≥ε t_k/(d−1), and μ(S_j\S_1) is the same because the tail masses equal t_k. Let n_k=ceil(1/t_k). In that sample require exactly one observation in S_1\S_j, exactly one in S_j\S_1 and all others outside S_1∪S_j. The probability is
+n_k(n_k−1) μ(S_1\S_j) μ(S_j\S_1) [1−μ(S_1∪S_j)]^{n_k−2}.
+It has strictly positive liminf, at least [ε/(d−1)]² e^{-2}. The two designated observations uniquely maximize coordinates 1 and j respectively, and they differ. Therefore the sample has no leader. This contradicts a_n→1.
+
+Sufficiency: suppose μ(A(t))/t→1. For uniform coordinate ranks, each S_j(t) differs from S_1(t) by symmetric-difference probability at most 2(t−μ(A(t)))=o(t). Choose any fixed positive real T, δ, and let H=ceil(T/δ). For each n sufficiently large, consider the H thresholds t_h=h δ/n, h=1,...,H, and the upper bins of width δ/n in rank space corresponding to those thresholds. A union bound over the n draws, all d−1 other coordinates and all fixed H thresholds shows that with probability 1−o(1), every individual observation has the same membership in every coordinate tail S_j(t_h) as in S_1(t_h). Thus each bin occupancy index set agrees across coordinates. By the uniform first marginal, probability that the top H bins are empty is (1−Hδ/n)^n≤e^{-T}; probability some such bin contains at least two observations is at most H binom(n,2)(δ/n)^2≤H δ²/2. On the complement of these two events and the discrepancy event, the highest occupied bin contains exactly one sample index (the same in every coordinate) and no higher bins are occupied. This point uniquely maximizes every coordinate, so is the leader. Hence liminf a_n≥1−e^{-T}−(T+δ)δ/2. First δ↓0 at fixed T, then T↑∞ yields a_n→1.
+
+Reflection handles the anti-leader property; the joint statement follows from a_n+b_n−1≤c_n≤min(a_n,b_n). ∎
+
+This is a sharp criterion for the source's strong property in the atomless-marginal setting; the previous theorem for the ordinary property allows atoms. No ratio-one assertion is made for arbitrary atoms, where a coordinate tail can carry mass far larger than t.
+
+Classical related work: for continuous marginals the upper-corner ratio is the multivariate upper-tail dependence coefficient if that limit exists. Standard maximum-domain-of-attraction/extremal-concurrence literature studies related concurrence limits; the argument above needs no max-domain-of-attraction or limit of a tail copula. Direct antecedents are C. Dombry, M. Ribatet and S. A. Stoev, *Probabilities of concurrent extremes*, JASA (2018), arXiv:1503.05748, Theorem 1 and Corollary 1: the tail-ratio-one hypothesis itself forces the complete-dependence Fréchet maximum-domain-of-attraction condition (all equal-threshold tail symmetric differences are o(t), so union tails at unequal thresholds are asymptotically determined by the largest); hence their concurrence limit also supplies sufficiency. Hashorva and Hüsler, DOI 10.1016/j.spl.2005.05.014, study multiple maxima and their decay, mentioning Gnedin's criterion for vanishing concurrence under asymptotic independence. The direct proof here is self-contained, in particular proving necessity from the two exclusive-tail events without separately assuming a domain of attraction. Independent mathematical review completed; no first claim is made for sufficiency or general extremal concurrence.
