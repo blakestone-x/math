@@ -1,0 +1,13 @@
+# Verification
+
+**Status:** Two separate nonauthor analytical reconstructions passed the entire uniform-degree theorem and its algebraic consequence. No numerical or formal-assistant certification is claimed or needed.
+
+- The first reconstruction checked the uniform truncated-geometric scale, variance and moment bounds, first-block mixture modulus gap, and the additional inverse-frequency estimate needed to avoid any factor growing with the generator degree. The tilted mean integral and relative sign error, both center branches, uniform Fourier remainder and root shifts, and exact quotient propagation of the Iarrobino–Fröberg discrepancy were independently verified.
+- The second reconstruction independently derived the same extreme-tail counting inequality, geometric-sum characteristic estimates, three-region tail integrals and centered uniform Gaussian transform expansion, including the fourth-cumulant and sinc signs. Simple-root interpolation, exact integer rounding, zero coefficients at integer crossings, and simultaneous all-degree failure were checked. Both reviews passed with the stated restrictions.
+
+Primary source independently checked: [Boij–Lundqvist arXiv:2608.22823v1](https://arxiv.org/html/2608.22823v1), August 24, 2026 version 1. The exact actual degree at two excess generators (Theorem 3.1) and positive first discrepancy (Theorem 3.4) are source results. Theorem 4.3's intended Fröberg-predicted cutoff, classical Petrov approximation, symmetric differences in Remark 4.4, and fixed-degree failure in Theorem 4.5 are explicitly credited.
+
+A rolling 90-day and older literature/registry search found adjacent central Hermite asymptotics and a related but different Miró–Roig–Tran strict-sign result, not this uniform global coefficient theorem; priority is provisional. The contribution is the full global sign proof and uniformity over arbitrarily growing (d), with refined threshold error, and the resulting simultaneous all-degree failure for fixed excess count. The accompanying fixed-degree paper is a same-source result.
+
+Scope: arbitrary integer (d\ge2), fixed integer (k\ge1), sufficiently large (N) depending only on (k). The algebraic application assumes characteristic zero and general linear forms. Neither computational search nor finite numerical checks support the proof; it is analytical.
+Integration root independently compiled the exact public manuscript twice and inspected all four rendered pages, no final warnings. Literature refreshed 31 December 2026, including rolling 90 days, older equivalent searches and current canonical main. No external peer-review or absolute priority claim.
