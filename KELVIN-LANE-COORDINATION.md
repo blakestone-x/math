@@ -1,5 +1,24 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 17:32 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Scope/status only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Wang–Wang 2612.43490v1 | Rank-five cyclic-flat extremum, exact quintuple packings | Five full mod6 residues plus five further progressions published; odd1 finite kernel and correction table reserved |
+| Fu–Luo–Tian–Ye 2612.47485v1 | Sharp cubic unit-flow rank thresholds | Published for arbitrary and strictly convex norms |
+| Winter 2302.14194 / Stepho 2612.12886v1 | Chordal and three-discrepancy reconstruction | Published; small vertex-excess and four-discrepancy scopes reserved |
+| Jike Liu 2612.49094v1 | Grothendieck symmetric convex slices | Three-row and all-height maximal excess published; intermediate excess distinct |
+| Fischer 1990 / kooshi/hadwiger-nelson (302a57356) | Norm-one label rings, ramified dyadic index and conductor | Base local coloring and normalization prior, retired; exact ramified structure under review |
+| Li–Li–Luo–Su 2608.18725v1 / Benda–Perles 2000 | Unit vector flow arithmetic | Base planar scope prior, retired; higher-coordinate field scope screening |
+| Qu 2612.48172v1 | Generalized inverse EGZ for multiples | Reserved, source overlap and proof under review |
+| Abu Radi–Perles 2612.48928v1; Huang–Wang–Feng–Liu 2612.48446v1 | Residual Cayley approximations; skew starters | STOP, exact canonical predecessors #730/#695 |
+
+Observed main 75429657759237a6b51cfd11dcda17310439b8ea; audited index through 911. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 16:55 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Scope/status only; unpublished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
 
 | Source | Scope | Status |
