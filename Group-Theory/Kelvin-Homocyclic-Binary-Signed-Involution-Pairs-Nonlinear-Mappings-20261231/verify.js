@@ -1,0 +1,3 @@
+const cases=[{a:2,B:[13,3,6,1]},{a:3,B:[61,49,48,42,20,52]}];let inputs=0,outputs=0;
+for(let {a,B}of cases){let M=1<<a,N=M*M,mod=(x,m)=>(x%m+m)%m,add=(u,v)=>mod(u%M+v%M,M)+M*mod(Math.floor(u/M)+Math.floor(v/M),M),neg=x=>mod(-(x%M),M)+M*mod(-Math.floor(x/M),M),alpha=x=>Math.floor(x/M)+M*(x%M);let f=new Array(N).fill(0);for(let x=1;x<N;x++){let bit=x&-x;f[x]=f[x-bit]^B[Math.log2(bit)]}for(let map of [f,f.map((y,x)=>add(x,y)),f.map((y,x)=>add(neg(x),y)),f.map((y,x)=>add(x,alpha(y))),f.map((y,x)=>add(x,neg(alpha(y))))])if(map.some(x=>x<0||x>=N)||new Set(map).size!==N)throw Error('not compatible');inputs+=N;outputs+=5*N}
+console.log(JSON.stringify({inputs,outputs}));
