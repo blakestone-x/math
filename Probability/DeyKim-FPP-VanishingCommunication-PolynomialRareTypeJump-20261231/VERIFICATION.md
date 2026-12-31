@@ -1,0 +1,7 @@
+# Research record
+
+Date: 2026-12-31.
+
+The frozen 14,947-byte proof received independent mathematical reconstructions by the research coordinator and an independent discovery lane, both accepting the cutoff coupling, conditional rare-age variance through common post-cutoff edges, ancestral Gamma argument, relative type-conditioned ghost removal, patterned path identity, annealed L1 control, and the deterministic jump window. The five-page paper was compiled twice without warnings and visually inspected.
+
+Prior-art check: Dey and Kim, arXiv:2611.17234v1, is the direct fixed-gap source for exact Cox/pruned CMJ identities and unmarked fluctuation estimates; also cite the immutable earlier finite-block critical-window theorem explicitly. Recent and historical searches on dense weakly coupled blocks, rare intertype communication, closing spectral gap and first-passage geodesics returned the fixed-gap source and unrelated sparse graph, spread-out spatial, and i.i.d. weak-disorder results. Current raw AIRR index (5,021 entries) had no source match: the five first-passage papers concern spatial lattices/hypercubes. WRS direct index (14,045 entries) had no source match; its interface acceleration title WRS-P009048 is tied to a lattice first-passage survey, a different setting. Own repository search identified no distinct prior packet, with the parent result already cited. The scope is fixed finite blocks, distinct directly communicating types, alpha in [0,1), all fixed Weibull exponents; no unrestricted closure of the gap assumption.

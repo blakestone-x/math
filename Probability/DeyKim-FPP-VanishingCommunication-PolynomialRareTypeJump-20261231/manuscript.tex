@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf1}
+\title{Rare crossings in dense first-passage percolation: the logarithmic delay and a strictly interior jump window}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For dense, finitely many reversible blocks with intertype transition rate $\varepsilon_N$ tending to zero, we resolve the previously excluded zero-communication regime at distinct directly communicating endpoint types, provided $\varepsilon_N\log N\to0$ and $\log(1/\varepsilon_N)/\log N\to\alpha<1$. The extra passage-time delay includes the explicit correction $-\log\log(N\varepsilon_N)$. The Gaussian hop limit persists. In total variation the vertex geodesic is asymptotically a single intertype jump, at an index uniform in an explicit interior window. For polynomial coupling this window is strictly smaller than the full path. A mutation cutoff, variance bound through common post-cutoff ancestral edges, and conditional type-tree pruning explain the difference from the naive Markov bridge.
+\end{abstract}
+\section{Statement}
+Use the finite-block model of \cite{parent}, extending the fixed-gap setting of Dey--Kim \cite{DK}. Sets $A_c$ partition $N$ vertices, $n_c=|A_c|$, $\pi_{N,c}=n_c/N\to\pi_c>0$ with finitely many types. The reversible stochastic type matrix satisfies $R_N=I+\eps_NQ+o(\eps_N)$ for a generator $Q$; $\eps_N>0$. Vertex transitions between distinct blocks are $P_N(x,y)=R_N(c,d)/n_d$, and within a block $P_N(x,y)=R_N(c,c)/(n_c-1)$ for $x\ne y$, zero on the diagonal. Edge weights are independent with survival $\exp(-P_N(x,y)s^\theta/\Gamma(\theta+1))$, $\theta>0$. Let $o\in A_a$ and target uniform in $A_b$ with $a\ne b$, $Q_{ab}>0$. Write $T,H,\mathcal P$ for passage time, hopcount and geodesic. Assume
+\[
+\eps_N\log N\to0,\qquad
+\alpha_N=\frac{\log(1/\eps_N)}{\log N}\to \alpha\in[0,1).
+\]
+Set, suppressing the index $N$,
+\[
+ L=\log N,\quad \tau=\log(1/\eps),\quad B=L-\tau,\quad
+ q_N=\frac{\eps BQ_{ab}}{\theta\pi_b},\quad t_N=L-\log q_N,\quad
+ r=\frac{\alpha}{1+\alpha}.
+\]
+We have $B\sim(1-\alpha)L$ and $t_N\sim(1+\alpha)L$.
+Let $M_1,M_2$ be independent positive CMJ limits of \cite{DK} with offspring intensity $s^{\theta-1}ds/\Gamma(\theta)$ and $\E M_i=1/\theta$. Set $Y_\theta=-\log M_1-\log M_2-G-\log\theta$ for independent standard Gumbel $G$.
+\begin{theorem}
+Under these assumptions
+\[
+\left(T-t_N,\frac{\theta H-t_N}{\sqrt{t_N}}\right)\Longrightarrow (Y_\theta,Z)
+\]
+with independent standard normal $Z$. The joint law of $(T-t_N,H,\mathcal P)$ is $o(1)$ in total variation from its own first-two marginal followed by the following conditional path kernel at length $h=H$: choose $j$ uniformly among $1\le j\le h$ with $r\le j/h\le1-r$ (arbitrary if empty); starting at $o$, take $j-1$ steps uniformly within block $a$ excluding the current vertex, at step $j$ jump uniformly to $A_b$, and thereafter take uniform within-block distinct steps.
+Thus the type process at hop fractions converges to a single jump at an independent $\mathrm{Uniform}[r,1-r]$ time (in Skorokhod $J_1$), independently of passage time and hop fluctuations. No conclusion is asserted for $\alpha\ge1$ or $Q_{ab}=0$.
+\end{theorem}
+The factor $q_N$ differs from just the small deterministic matrix-exponential entry: rare early branching mutations must be removed before taking a limit. When $\alpha>0$, this changes the leading factor by a nonvanishing amount and cuts a positive fraction off each end of the jump interval.
+
+\section{Early mutation cutoff and rare age measures}
+Use the exact two-root CMJ coupling and Cox marked bridge identities of \cite[Sections 3--5]{DK}, as in \cite{parent}. For clarity the cumulative hazard is a sum over retained pairs from two trees:
+\[
+\Lambda(s)=\sum_{u,v}\frac{P_N(X_u,X_v)}{\Gamma(\theta+1)}
+\Phi_\theta(s-\sigma_u,s-\sigma_v),\quad
+\Phi_\theta(x,y)=(x+y)^\theta-|x-y|^\theta .
+\]
+A birth is deleted if its parent was deleted or its label was previously retained; the first bridge clock is $T/2$, with exact marked Stieltjes law weighted by $e^{-\Lambda}$. Write $\Lambda^Z$ without deletion, $\bar\Lambda$ without deletion replacing spatial weights by $1/N$. The unmarked CMJ facts are $\E Z_i(s)^2\le Ce^{2s}$ and the joint age/generation limit of \cite[Lemmas 3.4--3.5]{DK}, also recalled in \cite{parent}: normalized age empirical measure tends in $L^1$ to $M_i$ times exponential age, and the centered generation $(\theta |u|-s)/\sqrt{s}$ jointly has standard normal empirical limit independent of age. The marked integrals below use the same exact identities, not any fixed-gap pruning estimate.
+
+Write $s=s_N(x)=(t_N+x)/2$ for fixed $x$ and $u_0=\tau-\tfrac12\log L$, positive eventually. Then $u_0/L\to\alpha$, $s-u_0\sim B/2$, $e^{-u_0}=\eps\sqrt L$. Replace mark transitions on all edges born by $u_0$ by the symmetric kernel $P_N^0$, uniformly within the parent block excluding its label. Its TV difference from $P_N$ per state is $O(\eps)$; after $u_0$ use $P_N$ as before. Couple using shared unmarked trees, root labels and transitions. The chance any mismatch occurs before $u_0$ is $O(\eps\E[Z_1(u_0)+Z_2(u_0)])=O(L^{-1/2})$. If no mismatch, all labels and pruned bridge hazards coincide thereafter and conditional clocks can be shared. This gives $o(1)$ TV comparison; one can work with the modified marks even though no new independent-edge graph model is asserted.
+
+For an individual $u$, denote by $m_u$ the number of ancestral edges born after $u_0$. We first establish ancestral concentration: in each tree the normalized expected count $e^{-s}$ of individuals for which $m_u/L$ differs from $(1-\alpha)/(2\theta)$ by any fixed positive tolerance tends to zero. The same holds with bounded age weights. Indeed the unmarked generation concentration gives $|u|/L\to(1+\alpha)/(2\theta)$ in normalized mean counts. Let $S_j$ be sums of independent Gamma$(\theta,1)$ increments. Iterating offspring intensity and tilting by $e^{-t}$ shows, for generation $g$, that the normalized expected count with a birth-time-sequence event $F$ is
+\[
+\E[e^{S_g-s}\ind_{\{S_g\le s\}}\ind_F(S_1,\ldots,S_g)].
+\]
+The normalized expected count of generation $g>CL$, even multiplied by $1+g$ or $(1+g)^2$, is exponentially small in $L$ for large fixed $C$: use the Laplace-2 offspring transform $2^{-\theta}$ and sum $e^{2s} g^2 2^{-\theta g}$. For typical $g$ the number of edges born by $u_0$ deviating from $u_0/\theta$ by $\delta L$ forces a corresponding $S_j$ above or below $u_0$ with $j$ shifted by $\delta L$ from $u_0/\theta$. If the lower index is negative that deviation is impossible; if the upper exceeds $g$ likewise. On typical $g$ the lower index when positive does not exceed $g$. Gamma Chernoff bounds, from $\E e^{tS_j}=(1-t)^{-\theta j}$ for $t<1$, give $e^{-c_\delta L}$ uniformly for these thresholds and $j\le CL$, including $u_0/L\to0$. Sum over at most $CL$ generations and use $e^{S_g-s}\le1$. This proves ancestral concentration.
+
+For root type $a$ and $c\ne a$, bounded compactly supported age weight $f$, we claim
+\begin{equation}\label{rare}
+\frac{e^{-s}}{\eps B}\sum_u f(s-\sigma_u)\ind_{\{\operatorname{type}(X_u)=c\}}
+\longrightarrow M_1\E f(E)\frac{Q_{ac}}{2\theta}
+\quad\text{in probability},\qquad E\sim\mathrm{Exp}(1).
+\end{equation}
+The common type $a$ measure, normalized only by $e^{-s}$, converges to $M_1\E f(E)$. Given unmarked trees, the rare indicator has conditional mean $(R_N^{m_u})_{ac}=\eps m_uQ_{ac}+o(\eps L)$ uniformly for $m_u\le CL$; expand products since $\eps L\to0$. Outliers on this range have probability at most $C\eps m_u$ and negligible normalized expected count by ancestral concentration. The generation tail with $m_u>CL$ has negligible normalized weighted count, using the bound $C\eps m_u$ globally and the Laplace-2 estimate. Thus conditional expectation after normalization tends to the right hand side by age convergence.
+
+For variance, let $w$ be the most recent common ancestor of an ordered pair $u,v$. Their descendant marks are independent conditional on its type, including the case one is $w$. The type of $w$ differs from the root with probability at most $C\eps m_w$, so covariance absolute is at most $C\eps m_w$ by comparing the two bounded conditional means to their values at the root. The sum of $m_w$ over ordered pairs equals $\sum_{z:\sigma_z>u_0} d_z(s)^2$ where $d_z(s)$ counts descendants of $z$ born by $s$, including itself. Indeed an eligible common ancestor edge is counted once for each such pair. Conditional on its birth time the branching second moment bounds this expectation by
+$Ce^{2s}\E\sum_{\sigma_z>u_0,\sigma_z\le s}e^{-2\sigma_z}\le Ce^{2s-u_0}$,
+using $\E Z(v)\le Ce^v$ and Stieltjes integration by parts. Consequently the expected conditional variance of the sum normalized by $e^{-s}$ is at most $C\|f\|_\infty^2\eps e^{-u_0}$. Dividing by $(\eps B)^2$ gives $O(\sqrt L/B^2)=o(1)$, proving \eqref{rare}. The common measure follows by subtracting rare measures from total. The same statements hold at root type $b$.
+
+\section{Relative hazard and pruning beyond the square-root scale}
+The unmarked age convergence implies
+\[
+q_N\bar\Lambda(s_N(x))\longrightarrow \mathcal L(x)=\theta M_1M_2e^x
+\quad\text{in }L^1,
+\]
+with bounded second moment, since $q_N e^{2s_N(x)}/N=e^x$. In detail, $\ell_i(s)=\sum_u (s-\sigma_u)^\theta$ has $L^2$ norm at most $Ce^s$ by integer age intervals, the population second moment and Minkowski. Bound $\bar\Lambda\le C(\ell_1Z_2+Z_1\ell_2)/N$ and use independent trees. Age cutoffs have normalized expectation error bounded by $C\sum_{j\ge A}(j+1)^\theta e^{-j}$ (the cutoff may be shifted by one interval), as in \cite{parent}. Finally $\E\Phi_\theta(E_1,E_2)=\theta\Gamma(\theta+1)$ for independent exponential ages.
+
+Here an absolute bound on the number of ghosts is insufficient. Define $H^{\rm type}(s)$ by using all pairs and replacing $NP_N(X_u,X_v)$ by
+$(1+C/N)R_N(c,d)/\pi_{N,d}$ for types $c,d$, with fixed $C$ chosen to dominate all possible within-block denominator corrections. It bounds $\Lambda^Z$. On compact age sets, apply the rare and common age limits using continuous product approximations to $\Phi_\theta$. The same-type terms $c=d=a,b$ dominate, with coefficient
+\[
+\left(\frac{Q_{ba}}{2\theta\pi_a}+\frac{Q_{ab}}{2\theta\pi_b}\right)
+\frac{\eps B e^{2s}}{N}
+= e^x
+\]
+by reversibility. The limiting age factor is $M_1M_2\theta$. Other same-type terms contain two rare measures and are $O_P((\eps B)^2 e^{2s}/N)=o_P(1)$; off-diagonal terms have extra $O(\eps)$, and so are $O_P(\eps e^{2s}/N)=o_P(1)$. Errors in product approximations are uniformly bounded by the corresponding weighted rare/common total masses. Thus the cutoff limit agrees with the appropriate truncated version of $\mathcal L(x)$.
+
+To pass to full ages and get uniform integrability, we use the exact annealed path identity with the truncated transition pattern. Given an unmarked pair, define $h=|u|+|v|+1$, $m=m_u+m_v+1$. Along the concatenated path the first $|u|-m_u$ and last $|v|-m_v$ steps are $P_N^0$, and the contiguous middle $m$ steps are $P_N$ (including bridge). Both kernels symmetric, so reversing the second line and averaging the uniform target proves
+\begin{equation}\label{identity}
+\E_{\rm labels}[P_N(X_u,X_v)J(\text{path})\mid\text{trees}]
+=\frac1{n_b}\E_{o,\text{pattern}}[J(S_0,\ldots,S_h)\ind_{\{S_h\in A_b\}}],
+\end{equation}
+for every bounded path test. The annealed spatial factor relative to $1/N$ is $q_{N,m}=(R_N^m)_{ab}/\pi_{N,b}$. It is bounded by $C\eps m$ and by a constant. At $h\le CL$ it is $O(q_N)$; the expectation of the cumulative unmarked pair weight for any $h>CL$ is $o(1)$ even without multiplying by $q_N$, by one tree containing a generation at least $CL/3$, its exponentially small Laplace-2 expectation, independence and the bound $(2s)^\theta/N$. Choose $C$ large. For $h\le CL$ the annealed age-cutoff tail is therefore at most $C q_N e^{2s}/N$ times the convergent age tail sum above. Moreover typical pairs satisfy $m/B\to1/\theta$ in weighted mean counts on compact ages by ancestral concentration and independent trees; off-typical pairs on this range give negligible weighted expectation. Thus $q_{N,m}/q_N\to1$ for typical pairs and $\E\Lambda^Z\to\E\mathcal L(x)$ by \eqref{identity}. The same is true of $H^{\rm type}$, as justified next.
+
+Conditional on the entire type trees, marks are spatial transitions uniform within the block except the parent, or uniform across blocks. Each kernel has maximum $C/N$, and products preserve such a bound; distinct individuals have conditional coincidence probability at most $C/N$ by branching independence given their common ancestor label, or by independence between trees (the two roots distinct; condition on them if necessary). If types differ the probability is zero. Therefore for same-type pairs the actual conditional mean of $NP_N$ is $(1+O(1/N))R_N(c,c)/\pi_{N,c}$, and for cross types exactly $R_N(c,d)/\pi_{N,d}$. This proves the relative annealed equivalence of $H^{\rm type}$ to $\Lambda^Z$, including its age tail. Thus $H^{\rm type}\to\mathcal L(x)$ in probability by cutoff removal; it is nonnegative and its expectation converges to $\E\mathcal L(x)$, giving $L^1$ convergence and uniform integrability (couple using the shared unmarked trees). Likewise $\Lambda^Z$ by the conditional diagonal correction of relative order $O(1/N)$.
+
+For pruning, conditional on the type trees and roots, an individual $u$ can be deleted only if an ancestral birth collides with some earlier individual. By the same conditional coincidence bound and a union bound, its probability of deletion is at most $C(1+|u|)Z_*(s)/N$, where $Z_*=Z_1+Z_2$. Put $G_*(s)=\max_u|u|$. The conditional expected discarded hazard is bounded by
+\[
+\frac{C(1+G_*(s))Z_*(s)}{N}\,H^{\rm type}(s).
+\]
+Indeed the actual pair weight is at most the type-only weight, and deleting either endpoint has the preceding conditional probability. At $s_N(x)$, $G_*=O_P(L)$ and $Z_*=O_P(e^s)$ by unmarked estimates. Since $e^{s_N(x)}/N=N^{-(1-\alpha)/2+o(1)}$, this coefficient tends to zero in probability. The type hazard is tight, so conditional Markov's inequality yields $\Lambda^Z-\Lambda=o_P(1)$. Uniform integrability of $H^{\rm type}$ upgrades to $L^1$. Consequently $\Lambda(s_N(x))\to\mathcal L(x)$ in $L^1$. Monotonicity and a finite grid yield uniform convergence in probability on compact $x$ intervals; survival converges to $\E e^{-\mathcal L(x)}$, giving $Y_\theta$ and tightness.
+\section{Geodesic comparison}
+Use reference unmarked pair clocks of hazards $q_N\Phi_\theta/(N\Gamma(\theta+1))$, total $q_N\bar\Lambda$. The unmarked joint age/generation limits, with generation cutoffs $\lfloor(t_N/2+\sqrt{t_N/2}\,z_i)/\theta\rfloor$, give generation-restricted hazard limit $\mathcal L(x)\Phi(z_1)\Phi(z_2)$, where $\Phi$ is the standard normal CDF. Integrate the corresponding Stieltjes measures against the survival factor on compact $x$ intervals; uniform convergence in probability of survival, monotonicity and uniform integrability justify expectation, and tightness removes the interval. This is the unmarked calculation of \cite[Section 7.1]{DK} at the new center; summing the two independent generation fluctuations gives the reference independent normal hop CLT.
+
+Compare the full marked law uniformly over bounded tests of norm at most one restricted to $x\in[-A,A]$. Extend retained pair hazards to all pairs with error at most the expected discarded hazard at $s_N(A)$, hence $o(1)$. Replace the survival factor by $e^{-q_N\bar\Lambda}$ at cost at most the expectation of its sup error times $H^{\rm type}(s_N(A))$, hence $o(1)$ by uniform convergence and uniform integrability. Average marks by \eqref{identity}; this multiplies each reference pair weight by $q_{N,m}/q_N$ and takes the conditional patterned chain. Replace that ratio by one with error $o(1)$: on $h\le CL$ ratios are bounded, converge to one for typical pairs by ancestral concentration, and reference atypical pair mass vanishes by the same annealed age/gen estimates. For $h>CL$ the expected original weighted integral before $s_N(A)$ is $o(1)$ by the exponential generation bound without $q_N$ scaling, and reference atypical mass tends to zero. In particular the reference selected pair has the claimed typical ancestral cutoffs; to see this directly ignore survival (at most one), first truncate the age tails, then apply bounded product weight and normalized expected atypical count in each independent tree. Both clock laws are tight, so the compact restriction can be removed.
+
+Given a typical pair, the type chain uses $R_N$ on its $m$ eligible steps and identity elsewhere, conditioned to end in $b$. Its endpoint probability is $(R_N^m)_{ab}\sim\eps m Q_{ab}$. The unconditioned probability of at least two type changes is $O((\eps m)^2)$ by per-step hazard $O(\eps)$ and a union bound over ordered pairs of change steps. Therefore conditioned on $b$ the chance of more than one type change is $o(1)$. On exactly one change $a\to b$ its position $k$ among the eligible steps has weight proportional to
+$R_N(a,a)^{k-1}R_N(a,b)R_N(b,b)^{m-k}$,
+uniformly equal to $R_N(a,b)(1+o(1))$ since $m\eps\to0$. This is asymptotically uniform in TV over the eligible interval. Conditional on the type sequence the vertex transitions are exactly the uniform within-block distinct and uniform target-block steps in the statement. The eligible interval starts after $|u|-m_u$ steps and ends before the last $|v|-m_v$ steps. Typical ancestral concentration gives both excluded lengths equal to $\alpha L/\theta+o(L)$ and $h=(1+\alpha)L/\theta+o(L)$. Hence its symmetric difference with the deterministic set of indices $r\le j/h\le1-r$ is $o(h)$, and the latter interval has size $(1-2r)h+o(h)>0$ asymptotically. Uniform laws on those sets differ by $o(1)$ in TV. The comparison now has the reference first-two marginal and deterministic conditional single-jump kernel; projection and TV contraction replace the former by the actual marginal with $o(1)$ error.
+
+Finally, the original and truncated mark processes agree under the early coupling with probability $1-o(1)$ (including the conditional clock), and the modified time is tight. Their full path laws inherit the comparison. A uniform index in the deterministic window converges after dividing by $h$ to the stated uniform continuous time, with no atom at an endpoint even for $r=0$; the one-jump trajectories converge in $J_1$. The conditional kernel at typical $h$ converges to the same law, giving the stated independence. This completes the proof.
+\begin{thebibliography}{9}
+\bibitem{DK} P. S. Dey and D. Kim, \emph{Mean-field Fluctuations for First-Passage Percolation with Symmetric Kernels}, arXiv:2611.17234v1 (2026), \url{https://arxiv.org/abs/2611.17234}.
+\bibitem{parent} B. Stone, \emph{First-passage percolation with a closing spectral gap: finite-block critical mixing and type bridges}, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/db812106b8f6e37c46566aaeb8a7d034a8eeecd1/Probability/DeyKim-FPP-ClosingSpectralGap-FiniteBlock-CriticalTypeBridge-20261231}{Immutable parent proof}.
+\end{thebibliography}
+\end{document}
