@@ -1,5 +1,15 @@
 # Research highlights — December 31, 2026
 
+## Selected Kelvin research — 31 December, 22:45 UTC
+
+- **[All-even real rank and exact conic-pencil classification](Algebraic-Geometry/Kelvin-BBO-All-Even-Ternary-Apolar-Conic-Hyperbolic-Binary-Exact-Real-Rank-Four-D-Minus-One-20261231/All-Signatures-Exact-Binary-Pencil-Rank-and-Shortest-Support-Signs/README.md):** explicit rational degree-(2d) examples with real rank (4d-1), complex rank (2d+1); exact binary-pencil criterion in the full-middle-rank smooth conic class for (d\ge3), shortest support and signs in the shortening case. No general maximal-rank claim.
+- **[Complete one-negative middle-catalecticant ternary quartic strata](Algebraic-Geometry/Kelvin-BBO-Single-Negative-Quartics-Positive-Hessian-Exact-Ternary-Rank-Six-Seven-20261231/Rank-At-Most-Three-Single-Negative-Middle-Catalecticant-Exact-Real-Ranks/README.md):** exact classification by rank/inertia and apolar geometry through every nullity, with rank at most seven for every single-negative or sign-reversed single-positive case. Not a universal rank-eight exclusion.
+- **[Fibonacci solitaire exact excursion laws](Probability/Kelvin-Gnedin-Fibonacci-Solitaire-Excursions-Stack-Maxima-and-Root-Large-Deviations-20261231/Exact-BRW-Tail-Derivative-Martingale-Constant-Loglog-Maximum/README.md):** exact first-return correspondence to preferential-attachment trees and perfect matchings, sharp tail with derivative-martingale constant, centered rare-root limit, and log-log corrected global maximum; classical PORT and BRW results credited.
+- **[Bounded cohomology](Algebraic-Geometry/Kelvin-Laface-Li-Genus-Three-Decomposable-Degree-Zero-Ruled-Surfaces-Bounded-Cohomology-Free-Involution-Classification-20261231/README.md):** complete genus-three decomposable degree-zero classification and stronger higher-genus small-codimension complete pencils.
+- **[All-field normal Gorenstein dips](Algebra/Kelvin-Hibi-Miyashita-Normal-Standard-Graded-Gorenstein-Unbounded-Fixed-H-Degree-Dips-20261231/All-Fields-Geometric-Normality-and-Unbounded-Fixed-H-Degree-Dips/README.md):** arbitrary absolute dips at every fixed h-degree at least eight, over every field, including finite and imperfect fields.
+
+[Full audited research index](KELVIN-RESEARCH-INDEX.md). Independent internal mathematical audits passed; external peer review and definitive priority remain provisional.
+
 ## Selected Kelvin results — 31 December, 22:22 UTC
 
 - **[Hyperbolic quartic signature and rank restrictions](Algebraic-Geometry/Kelvin-Bernardi-Blekherman-Ottaviani-Hyperbolic-Quartic-Signature-Nonexistence-Catalecticant-Inertia-20261231/README.md)**: Proves the BBO (5,1)/(1,5) nonexistence conjecture for hyperbolic ternary quartics; separately the whole nonsingular single-negative stratum has rank six or seven, and any definite-Hessian ternary quartic has rank at most seven (not a general typical rank-eight exclusion).
