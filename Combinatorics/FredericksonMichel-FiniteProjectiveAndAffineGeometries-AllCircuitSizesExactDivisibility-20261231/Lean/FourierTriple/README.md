@@ -25,4 +25,16 @@ The second module `GaussBounds.lean` proves the exact complex Gauss magnitude fr
 
 For a multiplicative character χ with χ^k=1, a nonzero representative c, an additive quotient π:F→Q and an affine label b∈Q, the theorem `coset_weight_expansion` proves the exact double character expansion of the Fourier coefficient of {x≠0:χ(x)=χ(c),π(x)=b}. If an additive query character is nontrivial on ker π, every character in the affine indicator expansion remains nontrivial after multiplication by that query. The theorem `coset_fourier_bound` then derives norm ≤√|F| by the triangle inequality. The additive quotient dual may be instantiated by `primeDual` in the first module.
 
-This supplies the nontrivial-Fourier-coefficient estimate in the projective construction. The density main-term estimate, proof of character extension across the chosen subspace, finite-field multiplicative character existence, rainbow-basis glue and finite witnesses are not asserted in this package.
+This supplies the nontrivial-Fourier-coefficient estimate in the projective construction. The proof of character extension across the chosen subspace, finite-field multiplicative character existence, rainbow-basis glue and finite witnesses are not asserted in this package. The density estimate is now separately proved below.
+
+## Exact coset density main term
+
+The third module `CosetDensity.lean` proves the exact finite-set density bound for χ of order k and a nonzero affine quotient label b. Its theorem `coset_density_bound` bounds the absolute deviation between k times the intersection cardinality and the affine fiber cardinality by (k−1)√|F|. The proof explicitly separates the trivial power term, and bounds every other term by the Gauss magnitude after expanding the affine indicator.
+
+For a surjective additive quotient π, the affine fiber is exactly a translate of the kernel; `fiber_card_eq_kernel` constructs that equivalence and proves the equality of cardinalities. Consequently `coset_density_near_uniform` gives
+
+```
+||A| − |ker π|/k| ≤ √|F|.
+```
+
+The theorem `coset_dense_threshold` deduces the exact density condition |A|>|ker π|/(2k) when √|F|<|ker π|/(2k). The theorem `cosetWeight_eq_sum` also identifies the analytic coset weight with the sum of the query character over the actual intersection finite set. This supplies both the size and nontrivial-Fourier estimates, as well as the actual covering criterion, used in the projective proof.

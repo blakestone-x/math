@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\title{Exponential first-passage percolation at growing subpolynomial total communication: exact crossover and mesoscopic split}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We complete the exponential finite-block direct-crossing regime in which total intertype intensity diverges but remains subpolynomial. Conditional on rooted homogeneous discovery times, the adjusted crossing scores converge to a Poisson process whose marks give the crossing-edge weight and the logarithmic rank allocation between roots. The centered passage limit is an independent sum of two Gumbels minus a third, the winning edge weight converges to a unit exponential, and the mesoscopic division of the logarithmic rank loss is exactly uniform. These variables are independent of the normalized Gaussian hopcount. The proof uses an expanding uniform Dijkstra approximation and exact conditional crossing survival.
+\end{abstract}
+\section{Model and statement}
+Use the reversible dense finite-block model \cite{parent}. There are fixed finitely many types, $n_c/N\to\pi_c>0$ and reversible stochastic $R_N=I+\eps_N Q+o(\eps_N)$. Each undirected edge has independent exponential weight of rate $P_N(x,y)=R_N(c,d)/n_d$ between distinct types, $R_N(c,c)/(n_c-1)$ within distinct vertices of a block. Fix source in $A_a$ and uniform target in $A_b$, with $a\ne b$ and $Q_{ab}>0$. Assume
+\[
+N\eps_N\to\infty,\qquad \frac{\log(N\eps_N)}{\log N}\to0.
+\]
+Write $\Lambda_N=n_aR_N(a,b)$, $\ell=\log\Lambda_N\to\infty$, $L=\log N$, and
+\[
+C_N=\log n_a+\log n_b-\ell-\log\ell.
+\]
+In particular $\Lambda_N=N^{o(1)}$ and $C_N\sim2L$. Let $T,H$ denote passage time and hopcount. For a single direct crossing, write $W$ for its weight and $j_a,j_b$ for its endpoint ranks in the two rooted induced-block Dijkstra orders (root rank one). On events where no such single crossing exists define these variables arbitrarily. For each block let
+$G_{d,N}=\sum_{k\le\lfloor\sqrt{n_d}\rfloor} E_{d,k}/k-\log\lfloor\sqrt{n_d}\rfloor$,
+with the independent unit exponential wait factors $E_{d,k}$ in its discovery process, recalled below.
+\begin{theorem}
+With probability tending one the actual geodesic uses exactly one direct crossing from $a$ to $b$. Jointly,
+\[
+\begin{gathered}
+\left(G_{a,N},G_{b,N},T-C_N-G_{a,N}-G_{b,N},W,
+\frac{-\log(j_a/n_a)}{\ell},\frac{-\log(j_b/n_b)}{\ell},
+\frac{H-C_N}{\sqrt{C_N}}\right)\\
+\Longrightarrow (G_a,G_b,-G,E,U,1-U,Z).
+\end{gathered}
+\]
+Here $G_a,G_b,G$ are independent standard Gumbels, $E$ unit exponential, $U$ uniform on $[0,1]$, and $Z$ standard normal, all independent except for the indicated pair $U,1-U$. No claim is made for arbitrary Weibull exponents or indirect-only communication.
+\end{theorem}
+The result is a simultaneous parameter limit, not merely a successive large-intensity limit of the finite-total crossover in \cite{cross}. The logarithmic rank allocation gives a finer scale than the normalized hop fraction, which converges to one half.
+\section{One crossing and a uniformly accurate discovery profile}
+The rank-entropy estimate of \cite{rank}, derived by simple path counting, is valid here: simultaneous for all distinct crossing endpoint occurrences of ranks $i,j$ in a common block (source and target assigned rank one),
+\[
+D_{\rm internal}\ge \log n_d-A\log(i+1)-A\log(j+1)-E_N
+\]
+for fixed $A>1$ and $E_N=O_P(1)$, by a summable union bound conditional on the crossing arrays. This assertion does not require small total intensity.
+
+A reference direct path using the minimum $a,b$ crossing has cost $\log n_a+\log n_b+O_P(1)$: the minimum has rate $\Lambda_N$ and endpoints uniform independent of internal weights, and the classical homogeneous limit applies within each block. In particular it bounds $T$ from above. All crossing edges of weight $\le CL$ for fixed $C$ have expected count $O(N\eps_N L)=N^{o(1)}$. Thus their number is $\le N^\eta$ with high probability for any fixed $\eta>0$, and by conditional uniform locations within each type pair all their endpoints in a block are distinct, including the designated roots, with probability $1-o(1)$ (take $\eta<1/2$, with collision probability $O(N^{2\eta-1})$). On this event every segment of a competitive simple vertex path is between distinct endpoints whose crossing ranks are bounded by this count. The rank-entropy estimate therefore gives internal segment cost at least $L-o_P(L)$ uniformly, as the log of the count divided by $L$ tends to zero. If a path has at least two crossings it has at least three in-block segments, costing at least $3L-o_P(L)$, incompatible with the direct reference $2L+O_P(1)$. Since every optimum is simple, and taking $C$ large removes the reference cost restriction, the actual path is the best direct one with probability tending one.
+
+Recall the classical homogeneous exponential discovery process \cite{Janson,HV}, in the form used in \cite{cross}. At $k$ infected vertices the independent active-edge residual exponentials have minimum of rate $R_N(d,d)k(n_d-k)/(n_d-1)$; the realizing pair is uniform independent of the wait. By memorylessness, iterating gives independent iid unit waiting factors, uniform label discovery permutation, and recursive-tree parent choices uniform among previous ranks. The rank-$j$ time is exactly
+\[
+T_{d,j}=\frac{n_d-1}{n_dR_N(d,d)}\sum_{k<j} E_{d,k}\left(\frac1k+\frac1{n_d-k}\right).
+\]
+Let $\delta_N=(\Lambda_N^2 L^2)^{-1}$. Because $\Lambda_N=N^{o(1)}$, $n_d\delta_N=N^{1-o(1)}$ and exceeds $\sqrt{n_d}$ eventually. Uniformly on $\delta_N\le j/n_d\le1-\delta_N$,
+\begin{equation}\label{profile}
+T_{d,j}=\log n_d+G_{d,N}+\log\frac{j/n_d}{1-j/n_d}+o_P(1).
+\end{equation}
+In detail, the centered first waiting series after rank $\lfloor\sqrt{n_d}\rfloor$ has maximal squared error $O(n_d^{-1/2})$ by summable variances and the martingale maximal inequality; the harmonic mean difference equals the logarithm of the rank ratio up to a uniform $o(1)$. The second centered series up to $n_d(1-\delta_N)$ has maximal squared error $O((n_d\delta_N)^{-1})$; its mean is $-\log(1-j/n_d)+O((n_d\delta_N)^{-1})$. The factor $(n_d-1)/(n_d R_N(d,d))$ differs from one by $O(\eps_N+1/n_d)$, times $O_P(L)$, negligible. The finite Gumbel approximants converge independently to standard Gumbels by the exponential order-statistic representation of the harmonic waiting sum. This proves \eqref{profile}.
+\section{Exact conditional survival and the marked score process}
+Condition on all internal discovery times and permutations of the two blocks. The direct crossing weights remain independent exponentials of rate $p=\Lambda_N/(n_an_b)$. Thus for an internally measurable time $t$ the survival probability of the direct optimum is exactly
+\begin{equation}\label{surv}
+\exp\left[-p\sum_{x\in A_a,y\in A_b}(t-D_a(x)-D_b(y))_+\right].
+\end{equation}
+Put $A_N=\log n_a+\log n_b+G_{a,N}+G_{b,N}$ and an edge's adjusted score
+$z_e=W_e+D_a(x)+D_b(y)-A_N+\ell+\log\ell$. We first show that the conditional mean count of edges with $z_e\le z$ tends in probability to $e^z$ for every fixed $z$ (and the cumulative hazard in \eqref{surv} does too).
+
+Set $x_N(z)=-\ell-\log\ell+z$. Grid pairs with either rank fraction outside $[\delta_N,1-\delta_N]$ contribute at most $C\Lambda_N(\delta_N+1/\min n_d)L=o_P(1)$ to hazard: bound the positive part by $t_+=O_P(L)$ and count omitted pairs. The expected edge count from them obeys the same bound by $1-e^{-pu}\le pu$. For retained ranks apply \eqref{profile}, squeezing the positive-part sums between those for $(x_N(z\pm\eta)-\operatorname{logit}u-\operatorname{logit}v)_+$ for each fixed $\eta>0$ on an event of probability tending one.
+
+For fixed $z$, the normalized rectangular grid sum of this latter function over the retained square differs from its Lebesgue integral there by $O(L/\min n_d)$: it is nonincreasing in both coordinates, bounded by $O(L)$ on the square, and adjacent rectangle upper and lower sums telescope at boundaries. Multiplication by $\Lambda_N$ leaves an error tending to zero. The omitted continuum strips contribute $O(\delta_N(|x_N|+|\log\delta_N|+1))$ using the finite absolute logistic moment and $\int_0^{\delta_N}|\operatorname{logit}u|\,du=O(\delta_N(1+|\log\delta_N|))$, likewise at the other endpoint; this too is negligible after multiplying by $\Lambda_N$.
+
+The full integral is exactly $h(x_N)=x_N/(1-e^{-x_N})$, the logistic positive-part identity in \cite{cross}, since the Lebesgue variables are independent uniforms. Therefore $\Lambda_N h(x_N(z))\to e^z$. Letting $\eta\downarrow0$ gives the claimed conditional hazard. Because all summand positive parts are at most $O_P(L)$ and $pL\to0$, replacing $pu$ by $1-e^{-pu}$ changes the hazard by a relative $o_P(1)$ on the same event. This proves the conditional expected count assertion as well. In particular the adjusted minimum score has conditional survival tending to $e^{-e^z}$, the negative Gumbel law.
+
+To identify its marks, use $s_d=-\operatorname{logit}(j_d/n_d)$ for retained fractions and split coordinate $v=s_a/\ell$ (define arbitrary marks outside the retained square). The conditional point process of $(z_e,W_e,v)$ converges, for rectangles with bounded score and weight intervals and split compactly inside $(0,1)$, to a Poisson process with intensity
+\begin{equation}\label{intensity}
+e^z\,dz\,e^{-w}\,dw\,dv,qquad w\ge0,\quad0<v<1.
+\end{equation}
+We verify the mean and then the Poisson limit. For a rectangle $z\in(z_1,z_2]$, $w\in(w_1,w_2]\subset[0,\infty)$ bounded, $v\in(v_1,v_2]\subset(0,1)$, uniform profile \eqref{profile} allows score-boundary squeezing by $\eta$, followed by $\eta\downarrow0$. For fixed $w$, the approximate score cumulative indicator is monotone in both rank fractions; the restriction to split interval is a contiguous interval of first ranks. Bounded monotone rectangle comparison gives normalized grid error $O(1/\min n_d)$ uniformly over these $w$, with differences of two cumulative indicators covering score intervals. After integrating $w$ and multiplying $\Lambda_N$ this tends to zero. Exponential density is $p(1+o(1))$ uniformly on the bounded weight interval, so its factor can be replaced by $p$.
+
+In the continuous integral the variables $s_a,s_b$ have standard logistic densities $f(s)=e^s/(1+e^s)^2$. Set $s_a=\ell v$ and
+$s_b=w+\ell+\log\ell-z-s_a$, with Jacobian $\ell\,dv\,dz$. On each such rectangle, both $s$ variables tend uniformly to $+\infty$ and lie in the retained square for large $N$, because its logit cutoff is $2\ell+2\log L+o(1)$. Hence
+\[
+\Lambda_N\ell f(s_a) f(s_b)\longrightarrow e^{z-w}
+\]
+uniformly, using $f(s)\sim e^{-s}$. This proves the rectangle intensity. Errors from the multiplicative replacement of exponential density vanish since the limiting rectangle integrals are finite; score-boundary shifts have continuous limiting means.
+
+For disjoint rectangles each edge produces at most one point, with conditional probability at most $p w_2=o(1)$. Conditional independence of edge weights, convergence in probability of summed rectangle probabilities, and the product Laplace expansion (sum of squared probabilities bounded by largest probability times summed probabilities) give independent Poisson limits jointly, conditionally with deterministic limiting parameters. This establishes \eqref{intensity}, in particular jointly independently of the two Gumbel approximants. No spatial independence of distances was required.
+
+We remove the compact mark restrictions for the minimizing point. For fixed $x$, total conditional expected count of score $\le x$ tends to $e^x$ by the earlier exact hazard. The compact rectangles $z\in[-B,x]$, $w\in[0,W_0]$, $v\in[\delta,1-\delta]$ capture expected mass
+$(e^x-e^{-B})(1-e^{-W_0})(1-2\delta)$ in the limit. The probability of any remaining point below $x$ is bounded by the expectation of the minimum of one and the difference of these two conditional means; this is bounded and converges in probability to the corresponding deterministic difference (capped at one). Let $B,W_0\to\infty$, $\delta\downarrow0$ to make it arbitrarily small. Low scores below $-B$ likewise have small probability by the expected count, and increasing $x$ ensures existence with high probability by the void law. These facts and the diffuse score intensity imply convergence of the minimizing score and its marks to the unique PPP winner. The intensity factors into the score intensity and independent mark laws: the winner score has survival $e^{-e^z}$, its weight is unit exponential and its split uniform, mutually independent. The conditional convergence above makes them jointly independent of limiting root Gumbels.
+
+For the winner on an interior compact split set, $s_a,s_b\to+\infty$; the score identity and tight weight give $s_b/\ell=1-v+(W+\log\ell-z_e)/\ell+o_P(1)\to1-v$. Since $-\log u=-\operatorname{logit}u-\log(1-u)$ and $u\to0$, the actual logarithmic rank-loss fractions have the asserted limits. In particular both rank fractions tend to zero, the winning weight is tight and both winner ranks lie in the retained square with probability tending one.
+\section{Independent Gaussian hopcount}
+For winner rank fractions tending to zero, \eqref{profile} gives $D_d=\log j_d+G_{d,N}+o_P(1)$, since $-\log(1-j_d/n_d)\to0$. Thus
+\[
+\log j_a+\log j_b=T-W-G_{a,N}-G_{b,N}+o_P(1)=C_N+O_P(1),
+\]
+and individually $\log j_d/L\to1$ because the retained cutoff is $N^{-o(1)}$. As in \cite{cross}, the recursive-tree depth of rank $j$ has generating function $\prod_{k<j}(1+(z-1)/k)$, so its law is a sum of independent Bernoulli$(1/k)$ variables. Its mean and variance are $\log j+O(1)$. Parent arrays in the two blocks are independent of all discovery permutations/waiting factors and cross arrays. The direct score winner's selected ranks are measurable in these latter data only, not in parent choices. Thus conditional on them, both chosen depths have the stated independent laws. Bounded-increment Lindeberg (uniform along every typical rank sequence) gives an independent standard normal for their centered sum divided by $\sqrt{C_N}$; its variance ratio tends to one and the center difference $O_P(1)$ and extra crossing hop vanish after normalization. Conditional characteristic functions converge to the deterministic Gaussian function, which proves independence of all limiting score and mark variables. The actual geodesic equals this direct winning path with probability tending one by Section 2, completing the theorem.
+\begin{thebibliography}{9}
+\bibitem{DK} P. S. Dey and D. Kim, \emph{Mean-field Fluctuations for First-Passage Percolation with Symmetric Kernels}, arXiv:2611.17234v1 (2026), \url{https://arxiv.org/abs/2611.17234}.
+\bibitem{Janson} S. Janson, \emph{One, two and three times $\log n/n$ for paths in a complete graph with random weights}, Combin. Probab. Comput. 8(4) (1999), 347--361, \href{https://doi.org/10.1017/S0963548399003892}{doi:10.1017/S0963548399003892}.
+\bibitem{HV} G. Hooghiemstra and P. Van Mieghem, \emph{The weight and hopcount of the shortest path in the complete graph with exponential weights}, Combin. Probab. Comput. 17(4) (2008), 537--548, \href{https://doi.org/10.1017/S0963548308009176}{doi:10.1017/S0963548308009176}.
+\bibitem{parent} B. Stone, \emph{First-passage percolation with a closing spectral gap: finite-block critical mixing and type bridges}, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/db812106b8f6e37c46566aaeb8a7d034a8eeecd1/Probability/DeyKim-FPP-ClosingSpectralGap-FiniteBlock-CriticalTypeBridge-20261231}{Immutable proof}.
+\bibitem{rank} B. Stone, \emph{Exact crossing-edge selection at all vanishing total communication rates}, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/fb5c392453bf0f2038e37481d2d9e36388984d91/Probability/DeyKim-FPP-AllVanishingTotalCommunication-ExactQuotient-RankEntropy-20261231}{Immutable proof}.
+\bibitem{cross} B. Stone, \emph{An explicit logistic--Poisson crossover for exponential first-passage percolation between weakly communicating blocks}, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/f00b76f837b6a92b2041948540af7de04a885487/Probability/DeyKim-FPP-ExponentialCriticalTotalCommunication-ExplicitLogisticPoissonCrossover-20261231}{Immutable proof}.
+\end{thebibliography}
+\end{document}

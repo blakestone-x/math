@@ -11,15 +11,17 @@ test "$(sha256sum FourierTriple.lean | cut -d' ' -f1)" = f1744f338f711c1edfe5059
 test "$(sha256sum CheckFourierTriple.lean | cut -d' ' -f1)" = f8c371688bdac5f310ecf5f5fcd5fe28a2e3751682d7d7907006b1658c620bf9
 test "$(sha256sum GaussBounds.lean | cut -d' ' -f1)" = d0171b2a10e4defa868ecb04bca2b71bc5f08cbf3aa1aa13ecef5414609b14a5
 test "$(sha256sum CheckGaussBounds.lean | cut -d' ' -f1)" = b95fea6fe5c7a9302844bcdec600e5311a613cdac22b3bffc80fdf2370b7c091
+test "$(sha256sum CosetDensity.lean | cut -d' ' -f1)" = b0c10ad760f8e11fc64c22574902e7be5188b2731ef6d0df8c598c882cd3d112
+test "$(sha256sum CheckCosetDensity.lean | cut -d' ' -f1)" = f41917830969d54b11dcb13ce53c5f6550ccd3018bbcbbc87ea73148888da4c9
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
-for module in FourierTriple GaussBounds; do
+for module in FourierTriple GaussBounds CosetDensity; do
     "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean" | tee -a "$build/source.log"
     "$LEAN_BIN" -j1 "Check$module.lean" | tee -a "$build/check.log"
 done
-test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 52
-test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 52
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 63
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 63
 diff -u "$build/source.log" "$build/check.log"
 if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/source.log" "$build/check.log"; then exit 1; fi
 python3 - "$build/source.log" <<'PY'
@@ -29,5 +31,5 @@ for line in open(sys.argv[1]):
     if 'depends on axioms:' in line:
         names=re.search(r'\[(.*?)\]',line).group(1)
         assert set(x.strip() for x in names.split(',') if x.strip()) <= allowed, line
-print('PASS: 52 source reports and 52 matching fresh-import reports; standard axioms only.')
+print('PASS: 63 source reports and 63 matching fresh-import reports; standard axioms only.')
 PY
