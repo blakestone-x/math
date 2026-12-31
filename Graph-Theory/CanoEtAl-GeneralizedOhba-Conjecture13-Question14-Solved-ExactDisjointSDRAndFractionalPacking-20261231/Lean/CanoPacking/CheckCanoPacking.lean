@@ -1,0 +1,24 @@
+import CanoPacking
+#print axioms CanoPacking.assignment_mem
+#print axioms CanoPacking.assignments_card
+#print axioms CanoPacking.collision_bound
+#print axioms CanoPacking.fixed_assignment_bound
+#print axioms CanoPacking.used_card
+#print axioms CanoPacking.hit_distinct_bound
+#print axioms CanoPacking.collision_union_bound
+#print axioms CanoPacking.arithmetic_half
+#print axioms CanoPacking.good_half
+#print axioms CanoPacking.good_nonempty
+#print axioms CanoPacking.conditional_hit_count
+#print axioms CanoPacking.inner_hit_count
+#print axioms CanoPacking.outer_hit_restriction
+#print axioms CanoPacking.two_stage_block_bound
+#print axioms CanoPacking.source_constant
+#print axioms CanoPacking.fractional_average
+#print axioms CanoPacking.fractional_lower
+#print axioms CanoPacking.intersection_budget
+#print axioms CanoPacking.reserve_room
+#print axioms CanoPacking.partial_range_structure
+#print axioms CanoPacking.source_probability_packing
+#print axioms CanoPacking.source_fractional_bound
+#print axioms CanoPacking.source_unblocked_range
