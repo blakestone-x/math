@@ -10,6 +10,7 @@ Two structural results give these conclusions. First, a sharp disjoint-terminal 
 - [Manuscript PDF](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
 - [Verification](VERIFICATION.md)
+- [Lean: complete Q14 indexed upper proof](Lean/CanoPacking/README-RECOLOR.md)
 
 Primary source: [Cano et al., arXiv:2403.06291v3](https://arxiv.org/abs/2403.06291), Conjecture 13 and Question 14, published *Graphs and Combinatorics* 42 (2026), article 44, DOI [10.1007/s00373-026-03039-3](https://doi.org/10.1007/s00373-026-03039-3). The recent a=3, s=0 sharp-up-to-one result and fractional blocker framework in [Khamseh–Salmani Safarpour](https://arxiv.org/abs/2612.46422) and exact endpoint [Kelvin manuscript](https://github.com/blakestone-x/math/tree/0896441dc7e5309636b8ad56dfbdcc451ef5885d/Graph-Theory/Kelvin-KhamsehSalmaniSafarpour-Exact-Ohba-Blocker-Endpoints-20261230) are credited. No exact finite thresholds beyond Conjecture 13's scope are claimed.
 

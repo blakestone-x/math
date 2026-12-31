@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2026-12-30.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md)
 
+**Research reuse:** [Valentin Strach’s Franel-sums project](https://github.com/ValentinStrach/franel-twelve-bits#prior-work-and-what-is-new) credits the exact 2-adic order classification and incorporates 36 Lean modules from this repository to develop its own finer congruences.
+
 ## Research momentum
 
 ![Weekly research output index: December 21–27, 279; December 28–30, 1479 (partial week).](assets/research-progress.svg)
@@ -13,6 +15,18 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 <sub>[Progress data](RESEARCH-PROGRESS.md) · through December 30, 2026.</sub>
 
 ## Selected research
+
+| Research | Contribution |
+| :--- | :--- |
+| **[Mahler measure](Number-Theory/PaudelPetersenWang-GaloisQuarticMahler-CompleteUnconditionalFourSpectra-20261231/README.md)** | A squarefree-strip sieve fills the missing quartic interval and removes abc dependence in all four Galois quartic types; the related approach resolves the [pure cubic spectrum](Number-Theory/EldredgePetersen-CubicMahler-Question13-Solved-CompletePureCubicSpectrum-FareyAvoidance-20261231/README.md) and establishes a [universal interval in higher degree](Number-Theory/PaudelPetersenWang-Dubickas-PureRadicalMahler-AllDegrees-UniversalSharpNearBalancedInterval-20261231/README.md). |
+| **[Maximal sections of convex bodies](Geometry/RyaboginYaskinZvavitch-Q5-CongruentMaximalSections-AllDimensionsAllCodimensions-CentralSymmetry-20261231/README.md)** | Two questions from a 2013 survey: congruent maximal sections force a ball in dimensions 2 ≤ k < d; [constant-width maximal hyperplanes](Geometry/RyaboginYaskinZvavitch-Q6-ConstantWidthMaximalHyperplaneSections-AllConvex-AllDimensions-20261231/README.md) do likewise in d ≥ 3. |
+| **[Generalized Ohba numbers](Graph-Theory/CanoEtAl-GeneralizedOhba-Conjecture13-Question14-Solved-ExactDisjointSDRAndFractionalPacking-20261231/README.md)** | Exact finite thresholds and matching asymptotic order for Conjecture 13 and Question 14; [Lean formalization of the new Q14 upper proof](Graph-Theory/CanoEtAl-GeneralizedOhba-Conjecture13-Question14-Solved-ExactDisjointSDRAndFractionalPacking-20261231/Lean/CanoPacking/README-RECOLOR.md). |
+| **[Robinson character positivity](Algebra/SchroederRobinson-NormalPiKernels-MinimalSimpleQuotients-ProjectiveBlockPositivity-20261231/README.md)** | Every finite group with a normal π-subgroup and minimal nonabelian simple quotient satisfies the π-filtered row-positivity statement, including nonsplit and nonabelian kernels. |
+
+**Separate Erdős #604 program:** Blake's independent research pursues sharp geometric-distance bounds and structural reductions; the unrestricted strong problem remains open. [Related square-grid bridge law](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md).
+
+<details>
+<summary>Browse the selected research portfolio</summary>
 
 | Field | Result | Contribution |
 | :--- | :--- | :--- |
@@ -142,6 +156,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 | Discrete geometry | [Generalized Erdős distances](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md) | Exact bridge-dependent logarithmic law on square grids, as part of the larger strong Erdős #604 program. |
 | Graph theory | [High-order circulant graphs](Discrete-Mathematics/2026-12-23-parity/README.md) | Diameter-two lower coefficient $\sqrt2-1$, plus redundant-path constructions; the optimal coefficient remains open. |
 
+</details>
+
 <details>
 <summary>More selected research (33 results)</summary>
 
@@ -203,8 +219,6 @@ flowchart LR
     E --> F[Generalizations and new questions]
     F --> A
 ```
-
-**Research reuse:** [Valentin Strach’s Franel-sums project](https://github.com/ValentinStrach/franel-twelve-bits#prior-work-and-what-is-new) credits the exact 2-adic order classification and incorporates 36 Lean modules from this repository to develop its own finer congruences.
 
 ## Explore the body of work
 

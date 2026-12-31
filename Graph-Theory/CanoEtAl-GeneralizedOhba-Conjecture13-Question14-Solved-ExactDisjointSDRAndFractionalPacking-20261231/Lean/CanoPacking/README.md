@@ -1,5 +1,7 @@
 # Cano et al. Question 14: finite two-stage blocker packing
 
+**Updated formalization:** The [complete new Q14 upper proof](README-RECOLOR.md) extends this 23-declaration core with the actual finite indexed recoloring construction and growth bound. Run `build-recolor.sh` for all 42 declarations.
+
 Mathematical companion to the all-fixed-terminal-graph fractional blocker theorem, Cano et al. arXiv:2403.06291v2 Question 14. This module formalizes the actual finite probability/counting engine under explicit structural hypotheses; it does not claim that the whole list recoloring construction or source asymptotic theorem is Lean formalized.
 
 * The sample space is the actual finite dependent product Fintype.piFinset of vertex color rows. Collision count times the size of one row is bounded by total assignments via an injective coordinate update. For an injective list of prescribed coordinate indices, fixed-assignment count times q^l is bounded by the product cardinal when every row size≥q. Union over injective assignments of l distinct prescribed colors gives a^l times this bound. Filtering on inequalities for an explicit edge Finset gives a nonempty good product sample space of at least half its initial size when 2|E|≤q.

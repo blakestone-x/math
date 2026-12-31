@@ -1,5 +1,7 @@
 # Rational-element filter: actual finite metabelian group and power-conjugacy structure
 
+**Complete concrete representation companion:** [RationalRep](README-REP.md) integrates the exact group and power filters, matrix representations, norm-one row and negative sums (109 declarations; `build-full.sh`).
+
 Companion to Schroeder, arXiv:2609.26464v2 Example 2.7, rational-element local conjugating filter counterexamples and power-filter intersections. This module proves the actual finite group, orbit, and arithmetic signature part, not the irreducible-character row multiplicity (separate work).
 
 For any finite indexed family of odd finite fields, define H as the actual subgroup of the product of unit groups in which all literal Mathlib quadratic characters have the same value. Affine is the actual semidirect group on the product additive field and H, with verified multiplication, inverse and group axioms. Its actual second subgroup commutator is bottom. There is no wrapper assumption of the metabelian property.
