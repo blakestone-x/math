@@ -1,0 +1,7 @@
+# Proof and source checks
+
+- Primary: [Berkolaiko–Borgnia–Faust, arXiv:2612.49153v1](https://arxiv.org/html/2612.49153v1) (30 December 2026), Definition 1.2 and Theorem B (equation 1.9), scalar Floquet union, source Proposition 1.6 critical-point inertia SOS. The source settles the spectral-containment conjecture and explicitly credits Bordenave–Garza-Vargas private communication for earlier dimension-two reduction. Neither is claimed here.
+- Root and independent prior-review mathematical audits reconstructed the direct Gram distance formulation, rank-deficient edge isometries including loops, scalar nearest magnetic eigenphase, strict primal/dual feasibility, rational gap certificates via perturbation, and rational polytime weak optimization on the relative affine ball.
+- Exact source-ID search in own repo before work: zero. Current and historical alternative-wording searches found prior magnetic gap-bracketing and spectral coverage works, but no exact local residual-distance SDP. Raw WRS (14,045 titles) and AIRR (5,021 titles) checked on 31 December 2026; no matching title. This is a scoped computational consequence of the new source theorem.
+- Exact rational certificate replay via Python Fraction: both supplied examples pass with t=1; t=101/100 is rejected in both, singular positive semidefinite and negative zero-diagonal cases also tested. No numerical SDP solver is required to validate a certificate.
+- Six-page standalone TeX compiled twice without warnings or overfull boxes, all rendered pages inspected.

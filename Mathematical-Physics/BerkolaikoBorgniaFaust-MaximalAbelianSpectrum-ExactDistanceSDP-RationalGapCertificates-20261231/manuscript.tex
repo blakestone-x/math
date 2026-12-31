@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spec}{\operatorname{spec}}
+\title{Exact Semidefinite Distance to the Spectrum\\of a Maximal Abelian Graph Cover}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The recent theorem of Berkolaiko, Borgnia and Faust identifies the spectrum of the maximal abelian cover of a finite weighted graph with the union of spectra of all its unitary lifts. We derive a computational consequence: an explicit polynomial-size real semidefinite program computes the squared distance from any real energy to this entire spectrum. Its feasible set consists of locally compatible Gram matrices, and every feasible point admits a simultaneous orthogonal edge realization, including loops and parallel edges. The dual yields exact rational certificates for closed intervals strictly inside spectral gaps. With rational data, the optimum can be approximated to arbitrary additive precision in polynomial bit complexity, without enumerating magnetic phases. We give a simple exact two-edge certificate illustrating sharp gap detection.
+\end{abstract}
+
+\section{Setup and main result}
+Let $G=(V,E)$ be a finite connected graph, possibly with loops or parallel edges. Use the oriented-half-edge convention of Berkolaiko, Borgnia and Faust \cite{bbf}: every undirected edge has two distinct directions $e,\bar e$ with origin $o(e)$ and terminus $t(e)$, also for loops. Denote the set of directed edges by $\vec E$, and put $I_v=\{e:o(e)=v\}$, $d_v=|I_v|$, $N=|V|$, and $\Delta=\max_v d_v$.
+
+Assign real potential $q_v$ and positive edge coefficient $h_e=h_{\bar e}$. A unitary lift of the weighted Schr\"odinger operator on a Hilbert space $\mathcal H$ has the form
+\[
+ (H_U x)_v=q_vx_v+\sum_{e\in I_v}h_e U_ex_{t(e)},
+ \qquad U_{\bar e}=U_e^* .
+\]
+For scalar unitaries $U_e=e^{i\alpha_e}$ this is the magnetic matrix $H_\alpha$. Write $H^{\rm ab}$ for the lifted operator on the maximal abelian cover, and let $\mathcal S=\spec H^{\rm ab}$.
+
+The source's Floquet decomposition gives
+\[
+ \mathcal S=\bigcup_{\alpha\in\mathbb T^E}\spec H_\alpha .
+\]
+Its Theorem B establishes the much stronger containment $\spec H_U\subseteq\mathcal S$ for arbitrary fiber Hilbert space and edge unitaries. We take that theorem as input; the source resolves the Bordenave--Garza-Vargas conjecture. Its discussion also credits Bordenave--Garza-Vargas with a reduction of the arbitrary-dimensional case to $\CC^2$. Our purpose is distinct: an explicit convex formulation of the spectral distance and its certificates.
+
+For each $v$, introduce a real symmetric positive semidefinite matrix $G_v$ indexed by $\{0\}\cup I_v$, and put $a_v=G_v[0,0]$. Impose the affine constraints
+\begin{align}
+ \sum_{v\in V}a_v&=1,\label{eq:norm}\\
+ G_v[e,e]&=a_{t(e)},\qquad e\in I_v,\label{eq:diag}\\
+ G_v[0,e]&=G_w[0,\bar e],\qquad e=(v,w).\label{eq:cross}
+\end{align}
+In \eqref{eq:cross}, one orientation per undirected edge suffices. For each real energy $\lambda$, set
+\[
+ z_v=(\lambda-q_v,(-h_e)_{e\in I_v})^T.
+\]
+Consider the semidefinite program
+\begin{equation}\label{eq:sdp}
+ D(\lambda)=\min_{\substack{G_v\succeq0\\
+                       \text{\eqref{eq:norm}--\eqref{eq:cross}}}}
+                \sum_{v\in V}z_v^T G_v z_v.
+\end{equation}
+
+\begin{theorem}\label{thm:distance}
+For every real energy $\lambda$,
+\[
+ D(\lambda)=\dist(\lambda,\mathcal S)^2.
+\]
+The program has $\sum_v(d_v+1)(d_v+2)/2$ real matrix coordinates and $O(|V|+|E|)$ affine constraints. Its feasible set is nonempty, compact, and contains a positive definite point relative to the constraints.
+\end{theorem}
+
+\section{Local Gram realization}
+The proof uses a simple simultaneous realization principle, independent of the spectral-containment theorem.
+
+\begin{lemma}\label{lem:gram}
+Every feasible family $(G_v)$ in \eqref{eq:sdp} admits a normalized vector $x=(x_v)$ and real orthogonal edge assignments $U_e$ in dimension at most $\Delta+1$ for which
+\[
+ \|( \lambda-H_U)x\|^2
+       =\sum_{v\in V} z_v^T G_v z_v .
+\]
+The same representation works for all $\lambda$.
+\end{lemma}
+\begin{proof}
+Put $d=\Delta+1$. For each vertex independently, choose real Gram vectors in $\RR^d$: $x_v$ for the coordinate $0$, and $y_{v,e}$ for coordinates $e\in I_v$. This is possible by positive semidefiniteness and the matrix size. The constraints give
+\[
+ \|x_v\|^2=a_v,\quad \|y_{v,e}\|^2=a_{t(e)},\quad
+ \langle x_v,y_{v,e}\rangle=\langle x_{t(e)},y_{t(e),\bar e}\rangle.
+\]
+For an edge $e=(v,w)$, the ordered pair $(x_w,y_{w,\bar e})$ and the ordered pair $(y_{v,e},x_v)$ have the same $2\times2$ Gram matrix. The map sending the former pair to the latter is therefore a well-defined isometry of their spans: any linear dependence has norm zero in both Gram realizations. It extends to an orthogonal operator $U_e$ on $\RR^d$. Set $U_{\bar e}=U_e^T$. Consequently
+\[
+ U_e x_w=y_{v,e},\qquad U_{\bar e}x_v=y_{w,\bar e}.
+\]
+There is no constraint linking distinct edge unitaries, and thus the construction is simultaneous over every edge. A loop still has two directed incidences; the same equal-Gram argument works with $w=v$. Parallel edges are chosen independently. Zero vectors and rank-deficient Gram matrices require no modification.
+
+The vector $x=(x_v)$ is normalized by \eqref{eq:norm}. Its residual at $v$ is
+\[
+ ((\lambda-H_U)x)_v=(\lambda-q_v)x_v-\sum_{e\in I_v}h_e y_{v,e}.
+\]
+The squared norm equals $z_v^TG_vz_v$, by definition of the local Gram matrix. Summing over vertices proves the identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:distance}]
+The family $G_v=N^{-1}I_{d_v+1}$ is strictly positive definite and satisfies all affine constraints. Every diagonal entry is between zero and one, by \eqref{eq:norm} and \eqref{eq:diag}; positive semidefiniteness bounds every off-diagonal entry in magnitude by one. Thus the feasible set is nonempty, closed and bounded, hence compact.
+
+For an arbitrary feasible family, Lemma~\ref{lem:gram} gives a real orthogonal lift, which can also be regarded as a complex unitary lift. By \cite[Theorem B]{bbf}, $\spec H_U\subseteq\mathcal S$. The finite-dimensional spectral theorem therefore gives
+\[
+ \sum_v z_v^TG_vz_v=\|(\lambda-H_U)x\|^2
+ \ge \dist(\lambda,\spec H_U)^2
+ \ge \dist(\lambda,\mathcal S)^2.
+\]
+This proves one inequality.
+
+Conversely $\mathcal S$ is compact, since it is the image of the compact magnetic torus under the finitely many continuous ordered eigenvalue functions. Choose $\mu\in\mathcal S$ nearest to $\lambda$, and a scalar phase assignment $\alpha$ with normalized eigenvector $x$ satisfying $H_\alpha x=\mu x$. Define local complex vectors $x_v\in\CC$ and $y_{v,e}=e^{i\alpha_e}x_{t(e)}\in\CC$, and take real parts of the Hermitian Gram matrices of these local vectors. The result is real positive semidefinite and satisfies \eqref{eq:norm}--\eqref{eq:cross}; in particular reciprocal cross inner products are complex conjugates, so their real parts are equal. Because each $z_v$ is real, evaluation of the objective is unchanged by taking real parts. It is exactly $\|(\lambda-H_\alpha)x\|^2=(\lambda-\mu)^2$. This gives the reverse inequality.
+\end{proof}
+
+The explicit Gram realization uses dimension at most $\Delta+1$ only as a convenient construction; the source's stronger dimension-two reduction is independently credited and is not a novelty claim.
+
+\section{Dual gap certificates}
+Write a tuple of symmetric matrices with block inner product $\langle A,G\rangle=\sum_v\tr(A_vG_v)$. Let $T$ select the sum of center entries in \eqref{eq:norm}; let $A_e$ select the directed-edge difference
+$G_v[e,e]-G_{t(e)}[0,0]$, and $B_e$ the cross difference in \eqref{eq:cross}. Off-diagonal selectors have symmetric entries $1/2$ so trace evaluation is exact. Let $C_\lambda=(z_vz_v^T)_v$.
+
+The dual of \eqref{eq:sdp} is
+\begin{equation}\label{eq:dual}
+ \begin{split}
+ \text{maximize}\quad&t\\
+ \text{subject to}\quad&
+ C_\lambda-tT-\sum_{e\in\vec E}\eta_e A_e
+                     -\sum_{e\in E}\xi_e B_e\succeq0
+ \quad\text{blockwise}.
+ \end{split}
+\end{equation}
+Here $t,\eta_e,\xi_e$ are free real dual scalars. Any feasible point of \eqref{eq:dual} certifies $D(\lambda)\ge t$ by taking trace against every feasible Gram tuple. In particular a certificate with $t>\rho^2$ proves
+\[
+ [\lambda-\rho,\lambda+\rho]\cap\mathcal S=\varnothing .
+\]
+
+\begin{theorem}[Rational gap certificates]\label{thm:rational}
+Suppose $\lambda,q_v,h_e$ are rational. For every rational radius $\rho\ge0$ with $\dist(\lambda,\mathcal S)>\rho$, there is a rational feasible dual tuple in \eqref{eq:dual} with $t>\rho^2$ and all its matrix blocks strictly positive definite. Such a tuple certifies the closed gap interval by exact rational arithmetic.
+\end{theorem}
+\begin{proof}
+The primal is strictly feasible and has finite optimum by Theorem~\ref{thm:distance}; standard semidefinite Slater duality \cite{vb} gives equality with an attained dual optimum. There is also an explicit strictly feasible rational dual point: take $\eta_e=-1$ for every directed edge, $\xi_e=0$, and $t=-(\Delta+1)$. Then its slack matrix at $v$ is
+\[
+ z_vz_v^T+\operatorname{diag}(\Delta+1-d_v,1,\ldots,1)\succ0.
+\]
+The center correction $-d_v$ comes from incoming directed-edge norm constraints; their number is exactly $d_v$, including loops.
+
+Since the optimum exceeds $\rho^2$, mix an optimal dual tuple with a sufficiently small positive fraction of this strictly feasible point. The resulting dual objective remains above $\rho^2$, and all blocks are strictly positive definite. Both properties are open conditions, and rational tuples are dense. A sufficiently close rational tuple has the same two properties. Its strict positive definiteness can be checked by rational Sylvester criteria or symmetric elimination. Weak duality and Theorem~\ref{thm:distance} then prove the certificate assertion.
+\end{proof}
+
+The source's Proposition 1.6 establishes a signed sum-of-squares inertia estimate at magnetic critical points. The certificate in \eqref{eq:dual} instead concerns a squared residual at an arbitrary real energy, directly certifying its distance from the entire spectrum. No computation of spectral critical points is needed for the certificate's definition.
+
+\section{Polynomial weak optimization}
+\begin{theorem}\label{thm:alg}
+For rational input graph data and rational energy $\lambda$, there is an algorithm approximating $D(\lambda)$ to additive tolerance $\varepsilon>0$ in time polynomial in the input bit size and $\log(1/\varepsilon)$. In particular there is a polynomial-time promise decision for $\lambda\in\mathcal S$ versus $\dist(\lambda,\mathcal S)\ge\delta$ for a supplied positive rational $\delta$, with complexity polynomial also in $\log(1/\delta)$.
+\end{theorem}
+\begin{proof}
+Work in the rational affine space of \eqref{eq:norm}--\eqref{eq:cross}. The feasible set lies in an explicit ball of polynomial radius because all its matrix entries have absolute value at most one. The point $G_v^0=I_{d_v+1}/N$ has a relative Frobenius ball of radius $1/(2N)$ entirely inside the feasible set: every block perturbation of total Frobenius norm at most $1/(2N)$ has operator norm at most $1/(2N)$, smaller than the eigenvalue $1/N$.
+
+One may eliminate the rational affine constraints by Gaussian elimination and use independent free matrix coordinates. The resulting linear coordinate map and its inverse on its range have norm at most $2^{\operatorname{poly}(L)}$ for input bit length $L$: the original coefficients are rational of polynomial bit size, and Cramer's rule with the determinant bound gives rational elimination coefficients of polynomial bit size. Thus the logarithm of the inner-to-outer radius ratio in the free coordinates remains polynomial. If the affine space consists of a point, the value is immediate.
+
+A rational candidate is separated from the positive semidefinite cone by a rational vector with negative quadratic form whenever its symmetric matrix is not positive semidefinite. Such a vector can be found by exact rational symmetric elimination. Specifically a negative diagonal entry immediately gives a witness; a zero diagonal with a nonzero off-diagonal entry gives a two-coordinate witness by selecting a sufficiently small rational signed coefficient; otherwise pivot on a positive diagonal, recurse on the Schur complement, and lift a negative vector by the corresponding rational congruence. A suitable elimination can be done with polynomial bit complexity using standard exact rational linear algebra. The separating functional is the negative quadratic form's rank-one matrix coefficient, pulled back to the affine coordinates. This provides an exact rational strong separation oracle. A candidate satisfying all positive semidefinite blocks is feasible.
+
+The objective is linear in the Gram coordinates with rational coefficients of polynomial bit size. The standard ellipsoid weak-optimization theorem for a well-bounded convex set under separation \cite{gls} therefore gives additive approximation with polynomial dependence on $L$ and $\log(1/\varepsilon)$. For the promise problem evaluate the objective with tolerance $\delta^2/4$: the exact values are zero in the membership case and at least $\delta^2$ in the separated case, by Theorem~\ref{thm:distance}.
+\end{proof}
+
+The same argument gives an additive $\varepsilon$ approximation to the actual distance by computing squared distance sufficiently accurately and taking the nonnegative square root. Exact zero-distance decision without a promise is not claimed. Nor do we bound the bit complexity of rational certificates for arbitrarily small gaps without a separation parameter.
+
+\section{Exact example}
+Take two vertices joined by parallel edges of weights $2$ and $1$, with zero potential. The scalar magnetic spectrum is
+\[
+ \mathcal S=[-3,-1]\cup[1,3],
+\]
+since the eigenvalues are $\pm|2e^{i\alpha}+e^{i\beta}|$. At energy $\lambda=0$, order each local block as $(0,\text{heavy},\text{light})$. The dual matrix $C_0$ has zero center and edge block
+$\begin{psmallmatrix}4&2\\2&1\end{psmallmatrix}$.
+Choose $t=1$, $\eta_e=2$ for both heavy-edge directions, $\eta_e=-1$ for both light-edge directions, and all cross multipliers zero. The resulting slack at either vertex is exactly
+\[
+ \begin{pmatrix}
+ 0&0&0\\0&2&2\\0&2&2
+ \end{pmatrix}\succeq0.
+\]
+This rational calculation alone certifies $D(0)\ge1$ and excludes every closed interval $[-\rho,\rho]$ with $\rho<1$. Opposite scalar magnetic phases give an eigenvalue at $1$, so the bound is sharp. It applies uniformly even when the two edge unitaries do not commute. The accompanying exact rational checker and two example certificates also replay the loop case (one vertex, one loop of weight one, energy $3$ and squared distance $1$). Both certificates are checked by symmetric Schur elimination, with singular pivots handled exactly.
+
+\section{Scope}
+The method is a computational corollary of the newly established spectral-containment theorem, not a second proof of it. Its local Gram construction and dual gap certificates apply to graphs with arbitrary loops and parallel edges and to arbitrary real potential and positive conductances. The input is the finite base graph; no phase enumeration or infinite cover truncation is used. The algorithmic statement assumes rational data and gives a weak optimization oracle rather than exact membership in a potentially algebraic band boundary.
+
+\begin{thebibliography}{9}
+\bibitem{bbf} G. Berkolaiko, D. S. Borgnia and M. Faust, \emph{The maximal abelian cover of a graph has the largest spectrum and, often, no gaps}, \href{https://arxiv.org/abs/2612.49153}{arXiv:2612.49153v1} (2026), Theorem B, Proposition 1.6, and Definition 1.2.
+\bibitem{vb} L. Vandenberghe and S. Boyd, Semidefinite programming, SIAM Review 38 (1996), 49--95.
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver, \emph{Geometric Algorithms and Combinatorial Optimization}, Springer (1988).
+\end{thebibliography}
+\end{document}
