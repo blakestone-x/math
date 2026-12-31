@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\FF}{\mathcal F}
+\title{Maximal independent sets as the eventual winners\\of reinforced network competition}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the stochastic competition model introduced by Li on a complete graph, we determine the eventual winners on every finite network without isolated vertices. Almost surely they form a maximal independent set, and every maximal independent set occurs with positive probability. Social influence diverges with explicit linear velocities, and the garbage distribution converges for arbitrary fixed positive disposal fractions. Full disposal stabilizes in finite time, with an exponential tail for the stabilization time under the Fermi comparison rule. More generally, summability of the negative tail of a monotone comparison function is necessary and sufficient for the universal network polarization statement.
+\end{abstract}
+
+\section{Model and results}
+
+Li \cite{li} introduced a stochastic competition and garbage redistribution model on complete graphs, proving almost-sure emergence of a unique eventual winner and finite-time stabilization of the garbage vector. Section~5 asks about noncomplete networks, partial disposal and transient time scales. We address these directions by identifying an exact network-level structure. Li's earlier pairwise-interaction model \cite{pair} already gives network polarization and other garbage concentration results, but uses a different transition rule from the challenger-against-all-neighbors competition considered here.
+
+Let $G=(V,E)$ be a finite simple graph with minimum degree at least one. At each round choose a challenger $i$ with fixed probability $c_i>0$, where $\sum_i c_i=1$. Given current influences $P_i\in\mathbb R$, the challenger independently beats each neighbor $j$ with probability $F(P_i-P_j)$, and wins the round only if it beats all its neighbors. A failed challenge leaves the state unchanged. A victory by $i$ updates
+\[
+ P_i\longmapsto P_i+a_i,\qquad P_j\longmapsto P_j-a_i w_{ij}\quad(j\in N(i)),
+\]
+where $a_i>0$, $w_{ij}>0$, and $\sum_{j\in N(i)}w_{ij}=1$. This is Li's rule when $a_i=a$, $c_i=1/|V|$, $w_{ij}=1/d(i)$; the original comparison function is $F(x)=(1+e^{-\beta x})^{-1}$, $\beta>0$.
+
+We allow any nondecreasing $F:\mathbb R\to(0,1)$ satisfying
+\begin{equation}\label{sum}
+ \sum_{r=0}^\infty F(-Hr)<\infty\qquad (H>0).
+\end{equation}
+By monotonicity, convergence for any positive $H$ is equivalent to convergence for every such $H$. Let $N_i(t)$ count wins of $i$ in the first $t$ rounds, and let
+\[
+ S=\{i:N_i(t)\to\infty\}.
+\]
+
+\begin{theorem}\label{main}
+Under \eqref{sum}, for every fixed finite initial state, almost surely $S$ is a maximal independent set of $G$. Each maximal independent set is realized with strictly positive probability. In particular, there is almost surely a unique infinite winner if and only if $G$ is complete. Moreover, $P_i(t)\to+\infty$ on $i\in S$, and $P_i(t)\to-\infty$ on $i\notin S$.
+\end{theorem}
+
+Here maximality means inclusion maximality, not maximum cardinality. Disconnected graphs without isolated vertices are included. No assertion about winner thresholds requiring fewer than all neighboring comparisons is made.
+
+\section{A uniform local trap}
+
+Write $\FF_t$ for the observed history through round $t$ and let
+\[
+ H=\min_i a_i,\qquad c_0=\min_i c_i F(0)^{d(i)}>0,\qquad \Delta=\max_i d(i).
+\]
+Call $i$ a local maximum at time $t$ if $P_i(t)\ge P_j(t)$ for every $j\in N(i)$.
+
+\begin{lemma}\label{trap}
+From any observed state in which $i$ is a local maximum, the conditional probability that $i$ wins infinitely often and no neighbor wins again is at least
+\[
+ c_* =\prod_{r=0}^\infty\left(1+\frac{\Delta}{c_0}F(-Hr)\right)^{-1}>0.
+\]
+\end{lemma}
+\begin{proof}
+Until the first subsequent neighboring victory, after $r$ wins by $i$ its gap to each neighbor is at least $Hr$. A win by a nonneighbor of $i$ leaves $P_i$ unchanged and can only decrease the influence of any neighbor of $i$. Thus the next-round probability of an $i$ victory is at least $c_0$ and the total probability of any neighbor victory at most $\Delta F(-Hr)$, since that neighbor must beat $i$.
+
+The next victory in $N[i]$ occurs almost surely as long as no neighbor has yet won, because its conditional probability in each round is at least $c_0$. The probability this next victory belongs to $i$, conditional on the history with $r$ such wins, is at least $(1+\Delta F(-Hr)/c_0)^{-1}$. To see this, at each potential first-event round its probability $p$ of an $i$ victory and probability $q$ of a neighbor victory obey $p\ge(p+q)/(1+\Delta F(-Hr)/c_0)$; sum over intervening histories. Iterating this bound at successive victory times and taking the decreasing limit proves the claim. The product is positive by \eqref{sum}.
+\end{proof}
+
+\section{Maximality without conditioning on future traps}
+
+Let $E_i$ be the event that $i$ wins infinitely often and all its neighbors win finitely often. For each deterministic nonempty subset $U\subset V$, put $E_U=\bigcup_{i\in U}E_i$. By the upward conditional-expectation theorem, the bounded martingale
+\[
+ \Prob(E_U\mid\FF_t)\longrightarrow\mathbf 1_{E_U}
+\]
+almost surely, since the event is measurable in the full process. Whenever a vertex of $U$ is currently a full-graph local maximum, Lemma~\ref{trap} gives conditional probability at least $c_*$ for $E_U$. Consequently, on the complement of $E_U$ there are only finitely many times with such a maximum, almost surely. This implication holds simultaneously for every $U$ because $V$ is finite.
+
+Set $I=\{i:E_i\text{ occurs}\}$. It is independent by definition and nonempty almost surely: at every time a global maximum on $V$ is a local maximum, so the preceding implication forces $E_V$.
+
+Every vertex $j\in N(I)$ wins finitely often and tends to influence $-\infty$, because it loses a strictly positive amount at each of infinitely many victories of a neighbor in $I$. Suppose $U=V\setminus N[I]$ is nonempty. There are no edges between $U$ and $I$. After the last victory of a vertex in $N(I)$, the total influence on $U$ does not decrease: victories in $I$ do not affect it, and a victory by $i\in U$ adds
+\[
+ a_i\left(1-\sum_{j\in N(i)\cap U}w_{ij}\right)\ge0.
+\]
+Hence $\max_{i\in U}P_i$ is eventually bounded below by a finite path-dependent constant. Since every outside neighbor of $U$ belongs to $N(I)$ and tends to $-\infty$, eventually a maximizer on $U$ is a full-graph local maximum. The simultaneous martingale implication gives $E_U$, a contradiction to $U\cap I=\varnothing$.
+
+Thus $N[I]=V$, so $I$ is maximal independent and every vertex outside it wins finitely often. Hence $S=I$. Every center's own wins increase its influence infinitely many times, while its neighbors win only finitely often; so $P_i\to+\infty$ there. This proves the almost-sure assertions of Theorem~\ref{main}. The independence argument did not require equal degrees or equal influence updates.
+
+\section{Support of the winner set}
+
+Fix a maximal independent set $S_0$. For any prescribed integer $L$, force a finite deterministic sequence of wins of vertices of $S_0$ alone until each $i\in S_0$ has $P_i-P_j\ge HL$ for every neighbor $j$. This is possible because different centers do not affect each other's influence, and each own win improves a gap by at least $H$. Every such finite sequence has positive probability since all challenge and comparison probabilities are positive.
+
+From this observed state let $\tau$ be the first future win outside $S_0$. Until $\tau$, each center has probability at least $c_0$ of winning each round, and after $r$ wins by that center its gap to every neighbor is at least $H(L+r)$. For each outside vertex $j$, choose an adjacent center $i(j)\in S_0$. The probability of a win by $j$ in the next round before $\tau$ is at most
+\[
+ c_j F\big(-H(L+N_{i(j)})\big),
+\]
+where counts start from the forced state.
+
+For each center, the expected number of rounds spent before $\tau$ at count $r$ is at most $1/c_0$: the count is nondecreasing, and while it equals $r$, an own victory causes it to leave that state with probability at least $c_0$ each round (or $\tau$ may end it earlier). Summing the first-failure hazards yields
+\[
+ \Prob(\tau<\infty\mid\text{state})\le \frac{1}{c_0}\sum_{r\ge L}F(-Hr).
+\]
+For sufficiently large $L$ this is less than $1/2$. On $\tau=\infty$, each center wins infinitely often almost surely, since the probability of no own victory or failure over $m$ future rounds is at most $(1-c_0)^m$. Thus $S=S_0$ has positive probability. Any nonedge lies in some maximal independent set of cardinality at least two; a complete graph has only singleton maximal independent sets. This completes Theorem~\ref{main}.
+
+\section{Sharp negative-tail dichotomy}
+
+\begin{theorem}
+Within the nondecreasing comparison model above, \eqref{sum} is necessary and sufficient for the almost-sure maximal-independent-winner theorem to hold universally on all finite graphs of minimum degree at least one.
+\end{theorem}
+\begin{proof}
+Sufficiency is Theorem~\ref{main}. If the sum diverges, use $K_2$. After a fixed time $s$, suppose all subsequent victories are by $i$. Following its $r$th subsequent victory the gap to the other vertex is $z+2a_i r$, where $z$ is the gap at time $s$. Conditional on that history the chance that the other vertex $j$ wins the next successful round is
+\[
+ \frac{c_j F(-z-2a_i r)}{c_i F(z+2a_i r)+c_j F(-z-2a_i r)}
+ \ge c_j F(-z-2a_i r).
+\]
+The state does not change between victories, and there are infinitely many victories almost surely by the local maximum bound. By monotonicity and failure of \eqref{sum}, the lower bounds sum to infinity. Therefore the probability to avoid all later $j$ victories is zero. Union over the countably many possible $s$ and both vertices. Both vertices win infinitely often almost surely; the universal statement fails.
+\end{proof}
+
+\section{Garbage convergence and exact velocities}
+
+At every victory of $i$ transfer a fixed fraction $0<r_i\le1$ of its current mass to its neighbors, with fixed fractions $v_{ij}\ge0$ summing to one. All masses are nonnegative and their total is conserved. At any time $T$ after the last outside-$S$ victory, centers receive no further mass and each subsequent victory multiplies their mass by $1-r_i$. Every center wins infinitely often; its mass tends to zero. Noncenters only receive mass after $T$, so converge. Explicitly,
+\[
+ x_j(\infty)=x_j(T)+\sum_{i\in S\cap N(j)}v_{ij}x_i(T)\quad(j\notin S).
+\]
+For full disposal, $r_i=1$, stabilization is permanent once each center wins once after $T$. For $r_i<1$ with positive center mass at $T$, convergence is not finite-time stabilization, since infinitely many later transfers are positive.
+
+Put $F_+=\lim_{x\to\infty}F(x)$ and $\lambda_i=c_iF_+^{d(i)}$. By influence divergence, the conditional per-round victory probability tends to $\lambda_i$ if $i\in S$, and to zero otherwise (\eqref{sum} implies $F(-\infty)=0$). A bounded martingale difference strong law follows from Azuma--Hoeffding and Borel--Cantelli. Hence almost surely
+\[
+ \frac{N_i(t)}t\to\begin{cases}\lambda_i&i\in S,\\0&i\notin S,\end{cases}
+ \qquad
+ \frac{P_i(t)}t\to\begin{cases}
+ a_i\lambda_i&i\in S,\\
+ -\displaystyle\sum_{j\in S\cap N(i)}a_j w_{ji}\lambda_j&i\notin S.
+ \end{cases}
+\]
+Under the Fermi rule, $F_+=1$, so the center victory rates equal their challenger probabilities. If a partially disposing center has positive mass at time $T$, then
+\[
+ \lim_{t\to\infty}\frac{\log x_i(t)}t=\lambda_i\log(1-r_i).
+\]
+For any noncenter the remaining mass it will receive after $t\ge T$ is the sum $\sum_{i\in S\cap N(j)}v_{ij}x_i(t)$. Its logarithmic rate is the maximum of the rates of the nonzero persistent summands; if no such term remains, the mass is eventually constant.
+
+\section{Exponential tails under the Fermi rule}
+
+Let $T_{\rm last}$ be the least time after which no vertex outside the final winner set wins. In the full-disposal model, let $T_g$ be the least time after which the garbage vector is permanently unchanged.
+
+\begin{theorem}\label{tail}
+For $F(x)=(1+e^{-\beta x})^{-1}$ and fixed graph and competition parameters, there are constants $C_1,C_2,c>0$ such that, with $R=\max_i|P_i(0)|$ and every integer $L\ge1$,
+\[
+ \Prob(T_{\rm last}>C_1(R+L+1))\le C_2e^{-cL}.
+\]
+The same bound with possibly increased constants holds for $T_g$ under full disposal. In particular both times have finite exponential moments for every fixed finite initial state.
+\end{theorem}
+
+\begin{proof}
+At an observed local maximum $i$ start a trial lasting until the first neighbor victory, of duration $\tau\in\mathbb N\cup\{\infty\}$. Until failure, gaps are at least $HN_m$ where $N_m$ is the count of $i$ victories in the first $m$ rounds of the trial. Put $\gamma=\beta H$ and $\rho=1-c_0(1-e^{-\gamma})<1$. Before failure, an own victory has probability at least $c_0$ and the total neighbor victory probability is at most $e^{-\gamma N_m}$. One-step conditioning yields
+\[
+ \Exp[\mathbf1_{\tau>m}e^{-\gamma N_m}\mid\FF_{\rm start}]\le\rho^m,
+ \qquad \Prob(\tau=m+1\mid\FF_{\rm start})\le\rho^m.
+\]
+Also $\Prob(\tau=\infty\mid\FF_{\rm start})\ge c_*$. Choose $\lambda>0$ small enough that $\rho e^\lambda<1$ and
+\[
+ \frac{e^\lambda}{1-\rho e^\lambda}-\frac1{1-\rho}\le c_*/2.
+\]
+Then the finite-failure exponential moment is bounded uniformly:
+\[
+ \Exp[e^{\lambda\tau};\tau<\infty\mid\FF_{\rm start}]
+ \le 1-c_*+\sum_{m\ge0}(e^{\lambda(m+1)}-1)\rho^m
+ \le\theta:=1-c_*/2<1.
+\]
+
+Fix a deterministic nonempty $U\subset V$ and deterministic start time $s$. Start a trial at a deterministic choice of local maximum in $U$ if one exists; otherwise halt. After any finite failure, restart by the same rule. Trial start times $S_0=s,S_1,\ldots$ (set nonexistent starts to infinity) are stopping times when finite. Iterating the previous bound shows
+\[
+ \Exp[e^{\lambda(S_j-s)};S_j<\infty]\le\theta^j.
+\]
+On the event a full-graph local maximum in $U$ exists at every time $t\ge s$, if no permanent trial starts by $s+L$, there is some finite subsequent start $S_j\ge s+L$: finite failure durations are positive integers, and all failures are followed by another trial on this event. Markov and a union bound give
+\begin{equation}\label{deadline}
+ \Prob(\text{local maxima in }U\text{ at all }t\ge s,\ 
+ \text{no permanent trial starts by }s+L)
+ \le\frac{\theta}{1-\theta}e^{-\lambda L}.
+\end{equation}
+This is an unconditional joint-event bound, not an estimate conditional on permanent future maxima.
+
+We use deterministic deadlines. Define $A=\max_i a_i$, $b_0=\min_{i\sim j}a_iw_{ij}>0$. Take $K\ge1$ such that $b_0c_0K/2>2\max(1,A)$, and put
+\[
+ W(t)=\lceil K(R+t+1)\rceil,\qquad
+ t_1=L,\qquad t_{k+1}=t_k+W(t_k)+L.
+\]
+Writing $n=|V|$, we have $t_n\le C_G(R+L+1)$ by the affine recursion. With $U=V$, \eqref{deadline} shows that except for an exponentially small probability a permanent trial starts by $t_1$.
+
+Suppose $k$ independent permanent trial centers $I_k$ have begun by $t_k$. If they cover $V$ by closed neighborhoods, we are finished; otherwise let $B=N(I_k)$ and $U=V\setminus N[I_k]$. No vertex of $B$ wins again, no center is adjacent to $U$, and all centers are still local maxima at $t_k$. These sets may depend on the entire future; we will use only unconditional estimates for fixed vertices and fixed subsets and take finite unions.
+
+For any currently local-maximal fixed vertex $i$, the same killed count moment as above, now using $e^{-N_m}$ irrespective of the value of $\gamma$, gives
+\[
+ \Prob(\text{no neighbor wins in next }W,\ N_W<c_0W/2\mid\FF_{t_k})
+ \le e^{-c_1W},\quad c_1=c_0(1/2-e^{-1})>0.
+\]
+Thus except probability $ne^{-c_1W(t_k)}$, all the previously chosen permanent centers have at least $c_0W(t_k)/2$ wins in the next interval. Every $j\in B$ has such a center as neighbor and no own wins. Since $|P_i(t_k)|\le R+At_k$ for all vertices, at $s=t_k+W(t_k)$ its influence satisfies
+\[
+ P_j(s)\le R+At_k-b_0c_0W(t_k)/2<-R-At_k.
+\]
+The average influence of $U$ is nondecreasing from $t_k$ onward, by the same conservation calculation as in the maximality proof. It remains at least $-R-At_k$, whereas each blocked influence is nonincreasing. Thus from $s$ onward every maximizer on $U$ is a full-graph local maximum. Apply \eqref{deadline} with this deterministic $s$ and deadline $s+L$ simultaneously for all at most $2^n$ possible nonempty subsets $U$. Except probability at most $2^n\theta(1-\theta)^{-1}e^{-\lambda L}$, a new permanent center starts in the actual $U$ by $t_{k+1}$. It is independent of all previous centers.
+
+There are at most $n$ stages, and $W(t_k)\ge L$. Summing their exponential error bounds proves that by $t_n$ there is a covering independent set of permanent centers except probability at most $C_2e^{-cL}$. On this event they are exactly $S$ and no outside victory occurs after $t_n$. For full disposal, each center still lacking a victory in the next $L$ rounds and having no neighbor victories has probability at most $(1-c_0)^L$, by the local-maximum bound at every such round. Union over the $n$ fixed vertices shows that the full garbage vector stabilizes by $t_n+L$ with the same exponential error type. This proves both assertions.
+\end{proof}
+
+The constants are controlled by $c_*,c_0,\beta H,b_0,A,n$. No sharp dependence on the selection parameter or on graph size is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{li} H.-L. Li, Social influence polarization and garbage stabilization in a stochastic competition model, \href{https://arxiv.org/abs/2612.48548}{arXiv:2612.48548v1}, 2026, Sections 2 and 5.
+\bibitem{pair} H.-L. Li, Payoff polarization and garbage concentration in a stochastic garbage disposal game, \href{https://arxiv.org/abs/2610.27842}{arXiv:2610.27842v1}, 2026.
+\end{thebibliography}
+\end{document}
