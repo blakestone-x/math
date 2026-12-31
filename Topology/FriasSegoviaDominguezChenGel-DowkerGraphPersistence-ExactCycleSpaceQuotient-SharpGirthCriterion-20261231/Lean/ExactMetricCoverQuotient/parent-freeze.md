@@ -1,0 +1,106 @@
+# Exact cycle-space persistence of finite graph Dowker complexes and a sharp genus-recovery criterion
+
+Primary J. Frías, I. Segovia-Dominguez, Y. Chen and Y. R. Gel, Section1 "The Dowker Complex in Metric Graphs", in S. G. Aksoy et al., *Seven open problems in applied combinatorics*, J. Combin.14(4) (2023),559–601, DOI10.4310/JOC.2023.v14.n4.a8, arXiv:2303.11464v1, https://arxiv.org/pdf/2303.11464 . Their actual Definition1.4 p5 is a finite vertex-metric Dowker complex, not an ambient continuous metric-graph Čech complex. Open Problem1.3(i) p7 asks for a choice of ε-net L with witnesses W=V whose degree-one persistence diagram has cardinality the "genus" of the graph, meaning its cycle rank. The source p3 explicitly defines diagrams to count only positive-length intervals with multiplicities. We give an exact weighted all-scale cycle-space quotient describing this persistence, and a complete classification of existence of a genus-preserving landmark sampling for every connected unweighted simple graph: precisely graphs of girth at least five (forests included). In triangle or square graphs **no** choice of landmarks, even without ε-net restrictions, can recover the full number of graph cycles. This gives a negative answer to unrestricted weighted existence, since unweighted graphs are special cases, and a sharp positive/negative criterion in the unweighted class. No full classification of weighted existence as a function only of edge lengths or weighted girth is claimed.
+
+Standard connected-cover nerve surjection and edge lift are known. In particular T. K. Dey and Y. Wang, *Computational Topology for Data Analysis* (Cambridge 2022), direct primary https://www.cs.purdue.edu/homes/tamaldey/book/CTDAbook/CTDAbook.pdf , printed p210 §9.1 states surjectivity of the nerve map on H1 for a path-connected cover; §9.2 Proposition9.11 p216 gives lifting and recovery of nerve 1-cycles and Proposition9.12 gives a sufficient condition killing cycles contained in cover elements. These exact topological antecedents are credited. Here we give the full graph-specific kernel via pairwise path loops (not just the internal-cycle lower bound), its natural filtered quotient, and the all-landmark sharp unweighted genus criterion. We do not claim first nerve-map surjectivity. Prior Kelvin–Komendarczyk own manuscript on continuous metric-graph weighted geodesic triangles and small-scale nerve/Rips reconstruction (Topology/Kelvin-Komendarczyk-Weighted-Graph-Nerve-Anchored-Triangle-Criterion-20261230) is distinct, because the present theorem concerns the finite vertex metric, witnesses only original vertices, exact H1 at every scale, and total positive-length bar counts.
+
+## 1. Setup and exact theorem
+
+Let G=(V,E) be any finite connected simple graph with positive edge lengths and shortest-path distance d on V. For L⊆V nonempty, define the finite vertex Dowker complex D_t on landmark vertices L, t≥0, by
+    σ∈D_t iff ∃v∈V such that d(v,l)≤t for all l∈σ.
+This is exactly the source's W=V. Work over any field F throughout. For each l∈L let B_l(t)={v∈V:d(l,v)≤t} and C_l(t)=G[B_l(t)] be the induced subgraph on that set, retaining every original graph edge whose endpoints belong to the ball, even if that edge is not a shortest route. Each C_l(t) is connected: shortest paths from l to any v∈B_l(t) stay entirely in B_l(t). Define X_t as the union of these subgraphs, viewed as a graph (not a clique complex); it may be disconnected at small t. The D_t nerve is exactly the nerve of the vertex sets of C_l(t): all intersections are nonempty precisely when they have a common vertex. Equivalently as subgraphs, nonempty geometric intersection is also equivalent to common vertex because all cover members are graph subcomplexes.
+
+Fix once and for all oriented graph edges, and identify every graph's first homology H1(X;F) with the subspace Z1(X) of 1-cycles in F^E, by extension with zero coordinates. For each t define K_t⊆Z1(X_t) as the span of the following two families:
+(A) cycles supported in any individual C_l(t);
+(B) the oriented chain P−Q, where distinct l,m∈L share two vertices x,y∈B_l(t)∩B_m(t), P is any path x→y in C_l(t), and Q is any path x→y in C_m(t). Zero generators when paths coincide are allowed.
+
+Theorem 1. There is a natural persistence-module isomorphism
+        H1(D_t;F) ≅ Z1(X_t)/K_t,                (1)
+where the structure maps on the right are induced by inclusion in F^E (both Z1(X_t) and K_t grow with t). Thus for s≤t the rank of the persistence map is exactly
+        dim Z1(X_s)−dim[Z1(X_s)∩K_t].            (2)
+This is a finite polynomial-time cycle-space algorithm for the entire degree-one barcode, using graph paths and linear algebra, without constructing the Dowker simplices of dimension ≥2. No claim of a better asymptotic complexity than all other persistence algorithms is needed.
+
+Let 0=t_0<t_1<...<t_M be all distinct positive landmark-to-vertex distances (with t_0=0). Since the graph is connected and L nonempty, these include the final radius at which every ball contains all vertices. Write Z_j=Z1(X_{t_j}), K_j=K_{t_j}, with Z_{−1}=0. Let g=|E|−|V|+1 be graph cycle rank. The total number N_1 of positive-length bars of H1(D_t), counted with multiplicities, is exactly
+        N_1 = g − Σ_(j=0)^M [dim K_j−dim(K_j∩Z_{j−1})].            (3)
+In particular N_1≤g, and genus recovery holds for the given L if and only if K_j⊆Z_{j−1} at every j. This is an exact weighted criterion for each proposed landmark set and permits an exact existence check by enumerating subsets if necessary; no general optimized landmark selection algorithm is claimed.
+
+Theorem 2. If G is connected unweighted simple (unit edges), then there exists an ε>0 and an ε-net L⊆V whose H1 Dowker persistence diagram has exactly g bars if and only if G contains no simple triangle or simple quadrilateral. This means girth at least five, with acyclic graphs included. If the condition holds, take L=V and any 0<ε<1; at t=1 there are g births and no instantaneous losses. Conversely if there is a triangle or quadrilateral then every nonempty L (whether or not an ε-net) satisfies N_1≤g−1. In particular there need not exist a genus-preserving landmark sampling for weighted graphs in the source. The positive result makes no assertion about a proper subset L⊊V.
+
+## 2. Proof of the graph quotient (1)
+
+We give the elementary oriented chain maps to establish the exact kernel and naturality without requiring contractible intersections or a good cover. Fix t, omit t in notation. Let N=D_t be the nerve. Write [i,j] for its oriented edge when it exists, using [j,i]=−[i,j] and [i,i]=0. Let B1(N) denote its subspace of triangular boundaries in oriented 1-chains. Whenever i,j,k share a vertex in their cover members, the chain identity
+    [i,j]+[j,k] ≡ [i,k] (mod B1(N))
+holds, including repetitions where it is literal.
+
+For each vertex v of X pick a label s(v)∈L satisfying v∈C_{s(v)}. For each graph edge e=(u,v) of X choose one cover member C_l(e) containing both endpoints and this edge (exists by definition of X). Define a linear map q on oriented graph edges by
+    q(e)=[s(u),l(e)]+[l(e),s(v)],
+and use the negative for a reversed edge. Each nerve edge exists by the common endpoint in question. The boundary of q(e) is s(v)−s(u), so q takes graph cycles to nerve cycles.
+
+If an edge e lies in C_i, then the two triples (s(u),l(e),i) and (s(v),l(e),i) have common vertices u,v respectively. The triangular identities give
+    q(e) ≡ [s(u),i]+[i,s(v)] (mod B1(N)).
+Summing along any path P inside C_i from x to y, all interior label terms cancel, and
+    q(P) ≡ [s(x),i]+[i,s(y)].                  (4)
+In particular every cycle inside one C_i is null under q on homology. For paths P,Q as in generator (B), the triples (s(x),i,j) and (s(y),i,j) share x,y respectively. Applying their triangular identities shows q(P)≡q(Q), so q kills K. Consequently q induces a linear map 
+    Φ:Z1(X)/K → H1(N).
+
+For the inverse choose for each label i the basepoint c_i=i∈C_i (any fixed point would do). For each unoriented nerve edge {i,j}, choose a common vertex w∈C_i∩C_j and paths c_i→w inside C_i and w→c_j inside C_j. Their concatenation is a graph 1-chain L_{ij} with boundary c_j−c_i; set L_{ji}=−L_{ij} and L_{ii}=0. Linear extension sends nerve cycles to graph cycles.
+
+Changing either path while keeping endpoints contributes a cycle in a single cover member. Changing w to another common vertex w' changes the lift by a path difference of type (B) modulo cycles of type (A): for example join w to w' inside both covers, and use these to relate the two chosen chains, with the discrepancies internal cycles. Thus the lift of a nerve cycle modulo K is independent of choices. If [i,j]+[j,k]+[k,i] is the boundary of a nerve triangle, choose the *same* common vertex w for all three lifts; by choosing each path c_i→w consistently, all paths cancel after summation. Since other choices change lifts only by K, every triangular boundary maps into K. Consequently the lift descends to
+    Ψ:H1(N)→Z1(X)/K.
+
+For a chosen nerve edge, (4) on the two path pieces gives
+    q(L_{ij}) ≡ [s(c_i),i]+[i,j]+[j,s(c_j)],
+using the common vertex triple (i,s(w),j). Summing around any nerve cycle cancels basepoint-label attachments and yields ΦΨ=id on H1(N).
+
+For a graph edge e=(u,v), let C_i be its chosen cover and use arbitrary but fixed paths A_u from c_{s(u)} to u inside C_{s(u)}, similarly A_v. In the lift of q(e) choose witness u for [s(u),i] and v for [i,s(v)]. Within C_i the two pieces u→c_i→v can be replaced by the edge e modulo an internal cycle (the difference is a graph cycle in C_i). Thus the lift of q(e) differs from A_u+e−A_v by cycles in K. In the degenerate case s(u)=i or s(v)=i the corresponding oriented nerve edge is zero, and the same statement holds because opposite paths within that cover cancel modulo internal cycles. For any graph cycle, the A_u/e/A_v attachments telescope linearly, leaving the original graph cycle modulo K. Hence ΨΦ=id, proving (1).
+
+Finally the homology map q on graph cycles does not depend on choices of labels or covering indices. If an edge is assigned a different covering member, (4)'s triangular identities prove the same modulo boundaries. When vertex labels at u,v change from s to s', the old and new labels and the covering index for that edge are all common at their respective endpoints. The difference of edge images modulo boundaries is 
+    [s'(u),s(u)] + [s(v),s'(v)],
+a difference of vertex attachments that telescopes on cycles. The same argument directly at a larger scale t' applies to all old edges and labels since the old cover memberships still hold there. Thus the isomorphism (1) commutes with inclusions, with K_t⊆K_{t'} obvious from the generator definition. The rank formula (2) follows from the map sending Z1(X_s) into Z1(X_t)/K_t, whose kernel is the intersection with K_t.
+
+## 3. Exact bar count and the polynomial computation
+
+All scales are finite and piecewise constant, with changes only when a vertex enters one of the balls, i.e. among the numbers t_j. At scale zero all vertices in balls are just isolated landmarks because edge lengths are positive. At final scale every cover member equals G and K_M=Z_M=Z1(G), so no infinite 1-bar remains. At each discrete level j the number of new positive-length bars equals the dimension of the cokernel of H1(D_{t_{j−1}})→H1(D_{t_j}) (initial source zero). This is the standard finite-dimensional one-parameter interval decomposition: each interval contributes one at its birth, and simultaneously introduced-and-filled zero-length events never appear as a nonzero space at a t_j. By (1) that dimension is
+    dim[ Z_j/(Z_{j−1}+K_j)]
+      = dim Z_j−dim Z_{j−1}−dim K_j+dim(K_j∩Z_{j−1}).
+Summing over j telescopes dim Z_j−dim Z_{j−1} to g. This proves (3). Each subtracted summand is nonnegative. Hence it is enough to exhibit one index j and one cycle in K_j having a nonzero coefficient on a graph edge absent in X_{t_{j−1}} to prove N_1≤g−1: it cannot belong to Z_{j−1} which is supported on the earlier graph. Conversely zero deficit at every index gives equality, even if old cycles die or arbitrary linear combinations are killed at later scales.
+
+For computational details, compute all distances and sorted t_j, then the connected induced cover subgraphs and their union at each scale. For each C_l and X_t, a spanning forest gives the usual fundamental graph cycle basis. These cycles are computed as vectors in the fixed edge coordinate space F^E. For each intersecting pair C_i,C_j select a reference vertex x in their intersection. For each other y in that intersection include the difference of the two paths x→y in the respective chosen spanning trees. These |C_i∩C_j|−1 vectors together with the individual graph cycle bases span K_t: any path differs from its spanning-tree counterpart by a cycle in the relevant cover; and the difference of paths between arbitrary x',y' reduces to the difference of the two reference-root path differences plus internal tree-cycle terms. This proves a polynomial generator list at each scale, at most |L||E|+O(|L|²|V|) vectors of length |E|. All ranks and intersections in (2) follow by Gaussian elimination. There are at most |L||V| distinct scales and hence quadratically many ordered scale pairs; the rank invariant determines the barcode by finite differences of ranks. For rational lengths, distances and thresholds are exact rational computations; for arbitrary positive real lengths this is a finite arithmetic/rank construction with the distances and comparisons available. A finite field or rational coefficients give ordinary exact polynomial arithmetic complexity, with rational matrix entries initially in {−1,0,1}. No use of exponentially many Dowker simplices or candidate cycles is necessary.
+
+## 4. The sharp unweighted criterion (Theorem 2)
+
+Assume all edges length one. All distance thresholds are nonnegative integers, so the graph union and quotient are constant between integer scales. We can count all integer levels (put zero deficit at repeated scales); in particular if an edge first appears at integer r, then it is missing at all prior thresholds and supports an independent deficit if it has nonzero coefficient in K_r.
+
+### Sufficiency
+
+Suppose G has no triangles or quadrilaterals. Take L=V, which is an ε-net for any 0<ε<1 under the source's Definition1.5 (sample covers V and any distinct vertices have distance at least1>ε). At t=1 every graph edge belongs to the ball of either endpoint, so X_1=G. At t=0 there are only isolated vertices and Z_0=0.
+
+Each C_l(1) is the closed star of l, because any edge between two of its neighbors would create a triangle. Thus it is a tree (or singleton), and (A) gives no nonzero generator. For two distinct centers i,j:
+- if adjacent, their ball intersection consists exactly of i,j because any common neighbor would form a triangle; the two unique paths i→j in the stars coincide as the common edge;
+- if distance two, their ball intersection consists of exactly one common neighbor, because two different common neighbors of nonadjacent vertices form a quadrilateral;
+- if distance greater than two, their balls are disjoint.
+Therefore there are no nonzero generators (B) and K_1=0. All g independent graph cycles are born in the quotient at t=1. The union graph never grows after t=1, so all later deficits in (3) are zero (K⊆Z already at the preceding level). Thus N_1=g. An acyclic graph is included; its cycle rank is zero and (3) gives zero bars.
+
+### A preliminary equal-distance obstruction
+
+Fix any simple triangle or quadrilateral C in G and any nonempty landmark set L. Let s=min{d(l,v):l∈L,v∈V(C)}, a nonnegative integer. No vertex of C occurs in X_t before t=s, so no edge of C occurs then. If an edge uv of C is already in X_s, some landmark l has d(l,u)=d(l,v)=s (both ≤s by coverage and ≥s by the definition of s). Shortest paths l→u and l→v in G stay within C_l(s), and neither uses the edge uv, since that would contradict equal distances of the two endpoints (or repeat a vertex in a positive-length shortest path). Consequently their difference plus the oriented edge uv gives a graph 1-cycle supported in C_l(s) with coefficient ±1 on uv, over any field. This cycle lies in K_s by (A) and uses a newly appearing edge. Hence it produces a positive deficit at that radius by Section3, giving N_1≤g−1. When s=0 an edge cannot already occur. We may therefore assume *no* edge of C appears by t=s.
+
+### Triangle necessity
+
+Choose l_0∈L and v_0∈V(C) with d(l_0,v_0)=s. If C is a triangle, its other two vertices have distance at most s+1 to l_0, so the entire triangle lies in C_{l_0}(s+1). All its edges were absent through s. The oriented cycle C is therefore a K_{s+1} generator of type (A) with nonzero new edge coefficient, proving N_1≤g−1 for every L.
+
+### Quadrilateral necessity
+
+Suppose C is a simple quadrilateral. We are already done if any edge is present at s. Otherwise choose l_0,v_0 as above. The entire quadrilateral lies in the ball of l_0 at radius s+2, since any vertex of a 4-cycle is within graph distance two of v_0. If at least one of its edges is absent from X_{s+1}, the cycle C itself is a K_{s+2} generator of type (A) with a new edge. Again N_1≤g−1.
+
+It remains to consider the case where every edge of C has first appeared at radius s+1. For each edge uv choose a covering landmark l whose ball at that radius contains both endpoints. Their integer distances from l are in {s,s+1}. If these distances are equal, they must both be s+1 (equality at s would yield an edge in X_s). The equal-distance shortest-path argument of the preliminary obstruction works at radius s+1 for this l, again giving a type (A) cycle with new edge uv and a deficit.
+
+Otherwise every chosen edge witness has one endpoint at distance s and the other at s+1. Let Q be the set of vertices of C which are at distance s from some landmark. The preceding fact says Q is a vertex cover of the 4-cycle. Every vertex cover of a 4-cycle contains an opposite pair: if it has no opposite pair, it contains at most two vertices and they must be adjacent if there are two, leaving the complementary edge uncovered.
+
+Let x,y be opposite vertices in Q and let u,v be the remaining pair. Choose landmarks l,m at distance exactly s to x,y respectively (not necessarily distinct). Then C_l(s+1) contains x,u,v and their two edges forming the path u→x→v, whereas C_m(s+1) contains y,u,v and the path u→y→v. If l=m the entire square lies in a single cover member, and C is a type (A) cycle. If l≠m the two paths have the common intersection endpoints u,v, and their difference is the oriented square C, a type (B) generator. In either case C belongs to K_{s+1} and all its edges are newly appearing. Thus (3) gives a strictly positive birth deficit and N_1≤g−1 for every L.
+
+This concludes the existence iff classification, independently of additional chords (if a 4-cycle has a chord it already contains a triangle). For example unit K_{m,n} with m,n≥2 has a quadrilateral, so the source's desired genus recovery cannot be guaranteed. In fact its degree-one Dowker diagram is empty for every L: at t<1 there are isolated vertices only, at t=1 every subset of at most three landmarks has a witness (if both parts occur the minority part contains at most one vertex which can serve as witness; if all in one part choose any vertex of the other part). Hence every 2-simplex of the clique on L is present and H1=0; at t=2 the full simplex occurs. Its graph genus (m−1)(n−1) is arbitrarily high. This checks the distinction between graph cycle rank and vertex-metric persistence.
+
+## 5. Scope and targeted priority
+
+Exact primary source author wording p3 (positive-length intervals), p5 Definition1.4, p6 Definition1.5, p7 Problem1.3(i) checked. The weighted assertion is precisely false in general; the full unweighted criterion is exact, and the weighted case has the cycle-space quotient, bar count and per-L finite test. No claim that every weighted graph of large girth admits a proper ε-net or any complete weighted length-permutation classification. The source's comparison/bottleneck and landmark efficiency subquestions are not resolved here. Dey–Wang book exact connected-cover H1 surjection and nerve cycle lift credited, plus standard graph cycle basis and persistence rank invariant; Chowdhury–Mémoli 2018 functorial Dowker theorem and cycle computation adjacent (direct https://samirchowdhury.github.io/assets/2018-dowker.pdf , Thm33 is directed cyclic networks, not all undirected graphs/all landmark choices). Asymmetrically weighted Dowker2601.04559 has cycle-specific computations, distinct. Own Kelvin Komendarczyk continuous graph samples acknowledged separately. Direct historical/current exact source and Dowker finite graph genus, intervals/girth/triangle/square, graph cycle-space quotient queries returned source and standard nerve facts/directed cycles, no matching all-L unweighted criterion. Raw WRS14,045/AIRR5,021 exact Dowker, Segovia-Dominguez, source ID patterns zero. Own Dowker-complex search only adjacent Kelvin cited above. Independent priority check pending. No external upload/outreach.
