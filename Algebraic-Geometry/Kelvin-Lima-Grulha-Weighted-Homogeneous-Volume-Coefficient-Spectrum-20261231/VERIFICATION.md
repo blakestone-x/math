@@ -1,0 +1,7 @@
+# Verification and scope
+
+Both the low coefficient cone and the all-order angular finite-part companion passed two independent nonauthor analytic reviews (fresh and near-term). Checks covered smooth weighted section and target submersion, radial measure scaling, weighted circle orthogonality, low exponent and log constants, positivity via reduced Nullstellensatz below polynomial degree, exact simultaneous triangular-map Jacobian realization, meromorphic Taylor subtraction, uniform infinite weighted tail estimates to arbitrary finite order, and boundary-domain submersion charts.
+
+Direct source arXiv:2612.43687v1 Propositions 3.2, 3.3, 4.5, 5.1 and Sections 3–5 reviewed; those earlier plane statements and standard weighted radial/Archimedean zeta methods are explicitly credited. Recent 90-day and older primary/registry search and direct recursive canonical overlap screening found no identical coefficient-cone or all-order coordinate-Jacobian decoupling theorem. Priority is provisional, not absolute. No formal proof assistant or external peer acceptance is asserted; numerical verification is unnecessary for the analytic proof.
+
+Theorem scope is a fixed reduced weighted-homogeneous polynomial with positive integer weights, complex dimension at least two, smooth zero hypersurface away from origin, and sufficiently small analytic coordinate maps/admissible domains. The strongest exact joint realization claim is for finite selections, and no general higher-order sign/inertia classification is asserted.
