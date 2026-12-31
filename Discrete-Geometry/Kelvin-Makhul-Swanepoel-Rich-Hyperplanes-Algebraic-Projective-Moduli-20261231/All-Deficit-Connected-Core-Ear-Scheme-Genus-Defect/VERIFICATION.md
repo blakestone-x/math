@@ -1,0 +1,7 @@
+# Verification
+
+Two independent internal analytical audits reconstructed the connected-core theorem, including saturation, minimal ear rank increments, span equality, linearly-normal gluing and the rational-normality conclusion. Separate independent analytical checks reconstructed the scheme-intersection formula and connected overlap refinement. The key equality is vector-span intersection equal to the span of reduced common components; this does not assume equality of scheme intersection. The ensuing kernel length is finite and nonnegative. Concurrent plane-line example independently checks strict genus defect and exact length.
+
+Prior/source gate: direct Makhul–Swanepoel arXiv:2612.48916v1 §§5–6, minimal genus-one classification and union-intersection argument; the preceding all-deficit result is pinned at https://github.com/blakestone-x/math/tree/e57429ec8600fbb0c580e8ab10a77f4ddfd04923/Discrete-Geometry/Kelvin-Makhul-Swanepoel-Rich-Hyperplanes-Algebraic-Projective-Moduli-20261231/Full-Rank-Deficit-Two-Without-Local-General-Position. The standard matroid ear and cohomological identities are credited, not claimed new. Searches of recent and earlier work found no identical connected-core synthesis; novelty is provisional.
+
+No numerical checker is needed for these analytic proofs. No Lean compilation, formal verification, external acceptance, or universal incidence classification is claimed.
