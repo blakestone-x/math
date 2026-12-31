@@ -1,50 +1,31 @@
 # Math — Blake Stone
 
-## Selected Kelvin results — 31 December, 15:13 UTC
-
-- **[Full FKK Conjecture 2.23](Algebra/Kelvin-FKK-Conjecture223-Full-Arbitrary-Twists-Matrix-Log-Noetherian-20261231/README.md)**: All ranks and arbitrary complex twists; stronger matrix-logarithmic Noetherian theorem, explicit PBW bound and Hilbert denominator. Recent Hiroe residue formula and classical cancellation-free mechanisms credited.
-- **[Directed landscape: product concentration through degree five](Probability/Kelvin-Himwich-Directed-Landscape-Exact-Temporal-Boundary-Variance-Scaling-20261231/README.md)**: Signed response criterion and complete arbitrary-endpoint n=2,3,4,5 cases of Himwich Conjecture 1.5, plus exact temporal-boundary scaling and global crossover. Higher-degree conjecture remains open.
-- **[Single mixed graph Turán spectrum](Graph-Theory/Kelvin-Wang-Hou-Single-Mixed-Graph-Turan-Spectrum-Exact-Split-Classification-20261231/README.md)**: Exact finite membership criterion, full first two unresolved gap catalogs, all sufficiently large candidate supports attained, explicit conservative cutoff and deterministic polynomial orientation.
-- **[All-anisotropic mixed LR Heisenberg origin geometry](Geometry/Kelvin-Sukilovic-Heisenberg-LR-Full-Anisotropic-Origin-Distance-Exact-Cut-Time-Locus-20261231/README.md)**: Exact distance, minimizing curves, cut time and origin cut locus; standard trajectory prior distinguished.
-- **[Full Schatten classification for nonhomogeneous sibling commutators](Analysis/Kelvin-DEmilio-Wagner-Nonhomogeneous-Sibling-Commutator-Complete-Schatten-Classification-20261231/README.md)**: All p≥1 without doubling, symmetrized trace criterion, sharp endpoint failures, exact all-order Hilbert–Schmidt kernel.
-- **[Uniform higher homology for positive Witt polynomial densities](Algebra/Kelvin-Chen-Su-Wu-Xiao-Positive-Witt-Uniform-Higher-Homology-All-Weights-20261231/README.md)**: Uniform finiteness across every weight at fixed degree/rank; relative fixed-matrix-twist extension now established. Quadratic quantitative bound remains open.
-- **[Signed prime-power/AP density and Jacobsthal obstructions](Number-Theory/Kelvin-Chen-Li-Tang-Wang-Wang-Signed-Mixed-Prime-Powers-Uniform-Density-Jacobsthal-20261231/README.md)**: Cancellation-safe sparsity, sharp relative density gap 2⁻ʳ and exact universal covering obstruction, earlier binary and word-length prior credited.
-
-All have independent internal analytical audits; external expert review and historical priority remain provisional.
-
-
 **An independent, AI-assisted research and discovery pipeline.**
 
 Open mathematical problems, new theorems, counterexamples, proof mechanisms, and connections across mathematics and mathematical physics. The work combines research exploration, exact computation, adversarial proof checking, and formal mathematics.
 
-[Latest research](RESEARCH-HIGHLIGHTS-2026-12-31.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md)
+[Latest research](RESEARCH-HIGHLIGHTS-2026-12-31.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
 **Research reuse:** [Valentin Strach’s Franel-sums project](https://github.com/ValentinStrach/franel-twelve-bits#prior-work-and-what-is-new) credits the exact 2-adic order classification and incorporates 36 Lean modules from this repository to develop its own finer congruences.
 
 ## Research momentum
 
-![Weekly research output index: December 21–27, 279; December 28–30, 1479 (partial week).](assets/research-progress.svg)
+![Weekly research output index: December 21–27, 280; December 28–31, 2136 (partial week).](assets/research-progress.svg)
 
-<sub>[Progress data](RESEARCH-PROGRESS.md) · through December 30, 2026.</sub>
-
-
+<sub>[Progress data](RESEARCH-PROGRESS.md) · snapshot December 31, 2026, 15:14 UTC.</sub>
 
 
-## Selected Kelvin results — 31 December, 14:21 UTC
 
-- **[Coherent EPPA for arbitrary finitary functions](Combinatorics/Kelvin-Hubicka-Konecny-Nesetril-Q132-All-Finite-Functions-Relations-Coherent-EPPA-20261231/README.md)**: Explicit coherent finite extensions for arbitrary finitary partial/total/set-valued functions and relations; ordinary EPPA implication from Otto credited, no irreducible-faithful claim.
-- **[Planar W(2) realization space and finite fields](Finite-Geometry/Kelvin-Knarr-Stroppel-Planar-Realization-Purity-Projection-Divisor-Dominant-Density-20261231/README.md)**: Pure dimension 15, projection divisor 14 and dense dominant locus; all 44,694,000 normalized F5/F7 candidates excluded with exact checker, earlier existence constructions credited.
-- **[All-real-Banach path signature criterion](Analysis/Kelvin-Schell-All-Real-Banach-Path-Signature-Factorial-Bidual-Descent-20261231/README.md)**: Exact factorial criterion, last-slot descent and bounded-length scalar compactification; classical uniqueness and earlier length theorem credited.
-- **[Hypersurface homological degree spectrum](Algebra/Kelvin-Paul-Puthenpurakal-Hypersurface-Exact-Homological-Degree-Spectrum-20261231/README.md)**: Exact support maximum for arbitrary eligible modules/ideals, explicit baseline and leading coefficient, plus all-codimension covariant Ext companion.
-- **[Ordinary monomial-power regularity defect](Algebra/Kelvin-Dung-Hien-All-Ordinary-Power-Regularity-Defect-First-Threshold-Steinitz-20261231/README.md)**: All syzygies and all powers, polynomial degree n−1 fixed-variable first-threshold and defect bound; narrower associated-prime/integral closure prior credited.
-- **[Gap entropy and irrationality exponent](Number-Theory/Kelvin-Ridley-Eriksson-Gap-Entropy-All-Orders-Diophantine-Spectrum-20261231/README.md)**: Uniform all-order asymptotics and exact count-normalized Diophantine spectrum, earlier golden/silver extrema credited.
-
-Independent internal audits passed; external review and priority provisional. [Complete audited lane index](KELVIN-RESEARCH-INDEX.md).
 
 ## Selected research
 
 | Research | Contribution |
 | :--- | :--- |
+| **[Full FKK Conjecture 2.23](Algebra/Kelvin-FKK-Conjecture223-Full-Arbitrary-Twists-Matrix-Log-Noetherian-20261231/README.md)** | All ranks and arbitrary complex twists; stronger matrix-logarithmic Noetherian theorem, explicit PBW bound and Hilbert denominator. Recent Hiroe residue formula and classical cancellation-free mechanisms credited. |
+| **[Coherent EPPA for arbitrary finitary functions](Combinatorics/Kelvin-Hubicka-Konecny-Nesetril-Q132-All-Finite-Functions-Relations-Coherent-EPPA-20261231/README.md)** | Explicit coherent finite extensions for arbitrary finitary partial/total/set-valued functions and relations; ordinary EPPA implication from Otto credited, no irreducible-faithful claim. |
+| **[Closed-range Hölder profiles and exact multifractal spectra](Analysis/EsserSeuret-HolderLevelProfiles-ClosedRangeBaireOne-AllFourDimensions-20261231/README.md)** | Every Baire-one profile in the closed admissible range is realized pointwise in four fiber dimensions. The [continuous-profile companion](Analysis/EsserSeuret-HolderProfiles-SelfDescribingPointwiseExponent-ExactMultifractalSpectrum-20261231/README.md) couples the same function's pointwise regularity and fiber geometry. |
+| **[Intrinsic stack-automaton weak space](Theoretical-Computer-Science/IbarraJirasek-CheckingStackAutomata-IntrinsicNonregularDoubleLogWeakSpace-20261231/README.md)** | Exact double-logarithmic optimal weak-space envelope for an explicit nonregular language across every one-way stack-automaton recognizer; earlier REI and Iwama work credited. |
+| **[Weighted bi-causal facets and mixed graphical tests](Quantum-Information/BaumelerTselentisWolf-BicausalFacets-TwistedCylinderParity-MixedWeights-ExtendedFormulation-20261231/README.md)** | Exact minimum-cut rank facet criterion, twisted-cylinder parity classification, and mixed-weight tests indispensable for every party count at least five. [Lean cut and parity theorem](Quantum-Information/BaumelerTselentisWolf-BicausalFacets-TwistedCylinderParity-MixedWeights-ExtendedFormulation-20261231/Lean/CylinderAndVertexSplitting/README.md). |
 | **[All-temperature low-order thermal entanglement bounds](Mathematical-Physics/ShiuHuang-AllTemperatureCrossingCountRenyiAreaLaw-BalancedDysonSimplex-20261231/README.md)** | Answers Shiu–Huang’s general crossing-term-count question for canonical Gibbs purification at every finite temperature and every positive Rényi order, without geometry or bounded-degree assumptions. [Sharper temperature bound](Mathematical-Physics/ShiuHuang-AdaptiveSubtreeRadii-LinearInverseTemperatureRenyiAreaLaw-20261231/README.md) removes logarithmic Dyson overhead. |
 | **[Pure-state quantum random access coding](Quantum-Information/LinDeWolf-PureStateQRAC-AllSuccessProbabilities-ParityFlagCancellation-20261231/README.md)** | Disproves the pointwise joint-decoding conjecture at every separate success probability 1/2<p<1, even with linear compression. Establishes the sharp worst-case joint bias asymptotic (2p−1)/√n up to p=3/4. [Lean lower-bound and packing proof](Quantum-Information/LinDeWolf-PureStateQRAC-AllSuccessProbabilities-ParityFlagCancellation-20261231/Lean/POVMLowerAndPacking/README.md). |
 | **[Unbounded optimal irrigation trajectories](Geometry/Prouff-OptimalIrrigation-UnboundedTrajectories-AllNontrivialDimensions-20261231/README.md)** | Negative answer to Bernot–Caselles–Morel Problem 15.13 (2009), restated by Prouff: finite-energy optima can contain essentially unbounded trajectories in every d≥2 and 0<α<1. [Atomless companion](Geometry/Prouff-OptimalIrrigation-UnboundedTrajectories-AtomlessZeroDimensionalTargets-20261231/README.md) gives a compact dimension-zero nonatomic target. |
@@ -68,6 +49,34 @@ Independent internal audits passed; external review and priority provisional. [C
 | **[Strong equistability: 1994 substitution conjecture](Graph-Theory/MahadevPeledSun-StrongEquistability-SubstitutionConjecture-Counterexample-20261231/README.md)** | Disproves closure under substitution: an explicit strongly equistable 44-vertex graph becomes a non-equistable 45-vertex graph after one adjacent-twin replacement. Infinite counterexample family; [complete Lean proof of explicit counterexample](Graph-Theory/MahadevPeledSun-StrongEquistability-SubstitutionConjecture-Counterexample-20261231/Lean/EquistableCounterexample/README.md). |
 | **[Sharp false-discovery-rate worst case under conditional iid nulls](Probability/LiZhang-ConditionalIID-BH-UniformAsymptoticHarmonicSharpness-FixedLawCollapse-20261231/README.md)** | Exact harmonic asymptotics uniform in true-null count and level; one fixed exchangeable null law yields rejection probability tending to one at every fixed positive level. |
 | **[Universal Pearson correlation soft edge](Probability/Hansen-PearsonDetrending-NonGaussianLeftSoftEdgeUniversality-20261231/README.md)** | Centered nonsymmetric non-Gaussian iid correlations and fixed-rank deterministic detrending preserve the left Tracy–Widom edge; sharp Hansen copula-transform critical window. |
+
+<details>
+<summary>Earlier Kelvin highlights — December 31</summary>
+
+## Selected Kelvin results — 31 December, 15:13 UTC
+
+- **[Full FKK Conjecture 2.23](Algebra/Kelvin-FKK-Conjecture223-Full-Arbitrary-Twists-Matrix-Log-Noetherian-20261231/README.md)**: All ranks and arbitrary complex twists; stronger matrix-logarithmic Noetherian theorem, explicit PBW bound and Hilbert denominator. Recent Hiroe residue formula and classical cancellation-free mechanisms credited.
+- **[Directed landscape: product concentration through degree five](Probability/Kelvin-Himwich-Directed-Landscape-Exact-Temporal-Boundary-Variance-Scaling-20261231/README.md)**: Signed response criterion and complete arbitrary-endpoint n=2,3,4,5 cases of Himwich Conjecture 1.5, plus exact temporal-boundary scaling and global crossover. Higher-degree conjecture remains open.
+- **[Single mixed graph Turán spectrum](Graph-Theory/Kelvin-Wang-Hou-Single-Mixed-Graph-Turan-Spectrum-Exact-Split-Classification-20261231/README.md)**: Exact finite membership criterion, full first two unresolved gap catalogs, all sufficiently large candidate supports attained, explicit conservative cutoff and deterministic polynomial orientation.
+- **[All-anisotropic mixed LR Heisenberg origin geometry](Geometry/Kelvin-Sukilovic-Heisenberg-LR-Full-Anisotropic-Origin-Distance-Exact-Cut-Time-Locus-20261231/README.md)**: Exact distance, minimizing curves, cut time and origin cut locus; standard trajectory prior distinguished.
+- **[Full Schatten classification for nonhomogeneous sibling commutators](Analysis/Kelvin-DEmilio-Wagner-Nonhomogeneous-Sibling-Commutator-Complete-Schatten-Classification-20261231/README.md)**: All p≥1 without doubling, symmetrized trace criterion, sharp endpoint failures, exact all-order Hilbert–Schmidt kernel.
+- **[Uniform higher homology for positive Witt polynomial densities](Algebra/Kelvin-Chen-Su-Wu-Xiao-Positive-Witt-Uniform-Higher-Homology-All-Weights-20261231/README.md)**: Uniform finiteness across every weight at fixed degree/rank; relative fixed-matrix-twist extension now established. Quadratic quantitative bound remains open.
+- **[Signed prime-power/AP density and Jacobsthal obstructions](Number-Theory/Kelvin-Chen-Li-Tang-Wang-Wang-Signed-Mixed-Prime-Powers-Uniform-Density-Jacobsthal-20261231/README.md)**: Cancellation-safe sparsity, sharp relative density gap 2⁻ʳ and exact universal covering obstruction, earlier binary and word-length prior credited.
+
+All have independent internal analytical audits; external expert review and historical priority remain provisional.
+
+## Selected Kelvin results — 31 December, 14:21 UTC
+
+- **[Coherent EPPA for arbitrary finitary functions](Combinatorics/Kelvin-Hubicka-Konecny-Nesetril-Q132-All-Finite-Functions-Relations-Coherent-EPPA-20261231/README.md)**: Explicit coherent finite extensions for arbitrary finitary partial/total/set-valued functions and relations; ordinary EPPA implication from Otto credited, no irreducible-faithful claim.
+- **[Planar W(2) realization space and finite fields](Finite-Geometry/Kelvin-Knarr-Stroppel-Planar-Realization-Purity-Projection-Divisor-Dominant-Density-20261231/README.md)**: Pure dimension 15, projection divisor 14 and dense dominant locus; all 44,694,000 normalized F5/F7 candidates excluded with exact checker, earlier existence constructions credited.
+- **[All-real-Banach path signature criterion](Analysis/Kelvin-Schell-All-Real-Banach-Path-Signature-Factorial-Bidual-Descent-20261231/README.md)**: Exact factorial criterion, last-slot descent and bounded-length scalar compactification; classical uniqueness and earlier length theorem credited.
+- **[Hypersurface homological degree spectrum](Algebra/Kelvin-Paul-Puthenpurakal-Hypersurface-Exact-Homological-Degree-Spectrum-20261231/README.md)**: Exact support maximum for arbitrary eligible modules/ideals, explicit baseline and leading coefficient, plus all-codimension covariant Ext companion.
+- **[Ordinary monomial-power regularity defect](Algebra/Kelvin-Dung-Hien-All-Ordinary-Power-Regularity-Defect-First-Threshold-Steinitz-20261231/README.md)**: All syzygies and all powers, polynomial degree n−1 fixed-variable first-threshold and defect bound; narrower associated-prime/integral closure prior credited.
+- **[Gap entropy and irrationality exponent](Number-Theory/Kelvin-Ridley-Eriksson-Gap-Entropy-All-Orders-Diophantine-Spectrum-20261231/README.md)**: Uniform all-order asymptotics and exact count-normalized Diophantine spectrum, earlier golden/silver extrema credited.
+
+Independent internal audits passed; external review and priority provisional. [Complete audited lane index](KELVIN-RESEARCH-INDEX.md).
+
+</details>
 
 <details>
 <summary>Recent Kelvin research</summary>
