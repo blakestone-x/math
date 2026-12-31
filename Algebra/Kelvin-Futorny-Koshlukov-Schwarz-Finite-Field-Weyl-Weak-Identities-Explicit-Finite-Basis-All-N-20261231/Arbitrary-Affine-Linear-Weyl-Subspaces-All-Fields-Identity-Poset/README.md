@@ -1,0 +1,7 @@
+# All affine-linear Weyl subspaces: weak identity bases and exact inclusion order
+
+Every linear subspace S of F·1 plus the canonical Weyl generator space is covered, with arbitrary degeneracy. Over F_q the projected alternating rank 2a, radical dimension d and scalar-inclusion bit ε determine all weak identities, via an explicit a+4 generator basis and all finite-variable fiber quotients by linear or affine Moore arrangements. Exact inclusion: Id(S)⊂Id(T) iff the three invariants (a,a+d,a+d+ε) of T are coordinatewise ≤ those of S. Over infinite fields the invariants collapse to the total order integer 2a+η with η=1 iff d≥1 or scalar included. This includes the finite-field Heisenberg generating space and all pure isotropic or zero/scalar extremes.
+
+The [canonical finite-field parent](../README.md) resolved the explicit source finite-field question of Futorny–Koshlukov–Schwarz [2611.06305v1](https://arxiv.org/abs/2611.06305). The present extension treats all linear subspaces of degree-one elements, not arbitrary nonlinear Lie subalgebras or affine translates not containing zero. Prior infinite-field Heisenberg Drensky 1997 Cor2.6 as cited by FKS §5; characteristic-zero Dotsenko–Lopatin [2610.36638](https://arxiv.org/abs/2610.36638); classical alternating normal form, CRT, PBW, Moore and maximal-minor theory credited. No minimal generating-set or ordinary PI claim.
+
+[Paper](paper.pdf) · [TeX](paper.tex) · [Verification](VERIFICATION.md)
