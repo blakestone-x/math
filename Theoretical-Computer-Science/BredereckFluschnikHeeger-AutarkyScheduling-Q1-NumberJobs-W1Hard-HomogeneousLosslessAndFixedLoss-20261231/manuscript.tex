@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Autarky by scheduling is W[1]-hard in the number of jobs, even for homogeneous jobs and lossless storage}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bredereck, Fluschnik and Heeger ask whether Autarky by Scheduling is fixed-parameter tractable in the number of jobs alone. We answer negatively unless FPT=W[1]. The problem is W[1]-hard even when all jobs have identical duration and constant energy demand, storage is lossless and initially empty, and forecasts are nonnegative integers. A finite charging-speed limit encodes arbitrary sorted choices at the two ends of a job; opposite battery thresholds test an exact sum. A second construction proves hardness when the charging-speed limit is nonbinding and efficiencies are fixed at $1/2$ and $1$, retaining identical job durations but allowing different demands. Both reductions have explicit polynomial-length time horizons.
+\end{abstract}
+
+\section{Model and main results}
+In the model of Bredereck--Fluschnik--Heeger~\cite{BFH}, time is discrete, and each job has a release time, inclusive deadline, integer duration, and positive constant energy demand per slot. We index slots starting at zero, equivalent to their convention by adding one. A job starting at $s$ with duration $D$ is active at slots $s\le t<s+D$. The forecast is $F(t)$ and the total active demand is $E(t)$. For charge/discharge efficiencies $\lambda_{\rm in},\lambda_{\rm out}$, charge-rate limit $b_\ell$ and capacity $b_c$, their equations (1)--(3) are
+\[
+ N(t)=\lambda_{\rm in}\max(0,F(t)-E(t))+
+ \lambda_{\rm out}^{-1}\min(0,F(t)-E(t)),
+ \quad B(t+1)=\min\{b_c,B(t)+\min(b_\ell,N(t))\}.
+\]
+Autarky by Scheduling (AbS) asks whether every job can be scheduled in its window with $B(t)\ge0$ at every boundary, including after the final slot. We set $B(0)=0$. In Section 7.1, following Observation 11, the source asks (Q1) whether AbS is FPT in the number of jobs alone. Theorem 12 proves this without a battery, which our reductions do not contradict.
+
+\begin{theorem}
+AbS is W[1]-hard parameterized by the number of jobs, even with nonnegative integer forecasts, identical positive integer energy demands and identical durations for all jobs, initial level zero, and unit charge and discharge efficiencies. With rational forecasts one can further require that every job demand and the maximum charging rate both equal one.
+\end{theorem}
+
+\begin{theorem}
+AbS is W[1]-hard parameterized by the number of jobs even if all jobs have identical duration, forecasts and job demands are nonnegative integers (demands positive), the efficiencies are fixed at $\lambda_{\rm in}=1/2$, $\lambda_{\rm out}=1$, the initial level is zero, and $b_\ell=b_c$ so the charging-speed bound never binds. This construction allows different job demands.
+\end{theorem}
+
+Neither result conflicts with the source's Theorem 6 for identical jobs with full recharge possible in one step: the first construction uses a smaller charging rate than capacity, and the second has heterogeneous demands. The source already gives XP in the number of jobs alone and FPT in the combined number of jobs and flexibility. We do not claim W[1]-membership.
+
+\section{Grouped exact sums}
+\begin{lemma}
+Given $m$ finite nonempty lists of nonnegative binary integers and a target $Q$, choosing exactly one entry from each list whose sum is $Q$ is W[1]-hard in $m$.
+\end{lemma}
+\begin{proof}
+Use the standard digit encoding from Multicolored Clique, given explicitly. In a $k$-colored graph label vertices within each color by distinct numbers in $[N]$, where $N$ is the largest class size. Allocate a base-$2N+1$ digit position to each ordered pair $(i,j)$ of distinct colors. In the list for vertex class $i$, the entry for vertex $v$ has digit its label at every position $(i,j)$, zero elsewhere. For every unordered class pair $i,j$, give a list of existing edges between the classes, with entry for edge $uv$ having digit $N-\mathrm{label}(u)$ at $(i,j)$ and $N-\mathrm{label}(v)$ at $(j,i)$, zero elsewhere. Empty lists are immediate no-instances. The target has digit $N$ in every position. Each digit gets exactly two contributions, with sum below the base. Equality therefore holds precisely when all chosen edges join the chosen vertices, i.e., they form a multicolored clique. There are $m=k+\binom{k}{2}$ lists, with polynomially many entries and $O(k^2\log(N+1))$ bits per entry.
+\end{proof}
+
+In what follows sort the lists as $a_{i,0}\le\cdots\le a_{i,l_i}$, duplicating singleton entries to ensure $l_i\ge1$. Write
+\[
+ g_{i,j}=a_{i,j+1}-a_{i,j}\ge0,\quad L=\sum_i l_i,\quad G=\sum_{i,j}g_{i,j},\quad
+ q=Q-\sum_i a_{i,0}.
+\]
+If $q\notin[0,G]$, return a fixed impossible instance (one demanded unit with initial level zero and forecast zero). A choice $x_i\in\{0,\dots,l_i\}$ has total increment
+\[
+ Y=\sum_i(a_{i,x_i}-a_{i,0})=\sum_i\sum_{j<x_i}g_{i,j};
+\]
+we will enforce exactly $Y=q$.
+
+\section{Lossless storage and identical jobs}
+\begin{proof}[Proof of Theorem 1]
+Let $M=\max(1,\max_{i,j}g_{i,j})$, $U=L+1$, capacity $C=UM$, maximum charging rate $M$, and common duration $D=L+3U$. The explicit horizon is $2D$ slots. Each list $i$ has a variable job with demand $M$, earliest start $s_i=\sum_{h<i}l_h$, latest start $s_i+l_i$, and duration $D$ (inclusive deadline $s_i+l_i+D-1$). Its offset $x_i$ encodes its chosen entry. Add two fixed-start sentinel jobs of the same duration and demand, starting at $0$ and $D$. Exactly one sentinel is active at every slot. Thus the number of jobs is $m+2$ and every job has identical duration and demand. Both efficiencies equal one.
+
+\paragraph{Start comparisons.}
+For slots $t=s_i+j$ with $0\le j<l_i$, every earlier variable job has started and every later variable job has not; no job has finished. The current job is active precisely when $j\ge x_i$. The known baseline excluding it is $E_i=iM$ (earlier jobs and sentinel). Set
+\[
+ F(s_i+j)=E_i+2M-g_{i,j}.
+\]
+If inactive the net is $2M-g_{i,j}\ge M$, so the actual charge is capped at $M$. If active the net is $M-g_{i,j}\in[0,M]$. All levels are nondecreasing during these $L$ slots and remain below $C$. Their final level is
+\[
+ S_1=LM-\sum_i\sum_{j\ge x_i}g_{i,j}=LM-G+Y.
+\]
+
+\paragraph{First test and reset.}
+On all slots $L\le t<D$ every variable job is active, so the baseline is $(m+1)M$. Divide this interval into three blocks of $U$ slots each. In a block of $U$ slots one can drain an exact quantity $Q'\in[0,C]$ by choosing chunks $d_t\in[0,M]$ summing to $Q'$ and setting the forecast to baseline minus $d_t$. Forecasts are nonnegative and increments are exactly $-d_t$. Feasibility during that block is equivalent to its initial level being at least $Q'$.
+
+First drain $Q_1=LM-G+q\in[0,LM]$, testing $Y\ge q$. Next set the forecast to baseline plus $M$ for all $U$ slots, reaching full capacity $C$ from any nonnegative level. Finally drain $C$, reaching exactly zero. Thus the reset removes all information about the chosen sum from the battery state, but the starting offsets retain that information for the finishing comparisons.
+
+\paragraph{Finish comparisons.}
+At slot $D+s_i+j$ with $0\le j<l_i$, every earlier job has finished, every later job remains active, and the current job is active precisely when $j<x_i$. The baseline is now $(m-i+1)M$ (later jobs and sentinel). Use this baseline plus $2M-g_{i,j}$ as the forecast. The same clipped-increment calculation gives level
+\[
+ S_2=LM-\sum_i\sum_{j<x_i}g_{i,j}=LM-Y
+\]
+after these $L$ slots. All variable jobs are now finished. With sentinel-only baseline $M$, drain $Q_2=LM-q\in[0,LM]$ over the next $U$ slots, testing $Y\le q$. The remaining $2U$ slots have forecast $M$ and net increment zero. Feasibility therefore holds exactly when $Y=q$. On a yes-instance the final battery level is zero.
+
+All inequalities at window boundaries agree with the half-open activity intervals: an earlier job's latest start can equal the next window's first slot, when it is already active; its latest finish can equal the next finish window's first slot, when it is already inactive. The middle interval contains all variable jobs; at $D$ the sentinels switch without changing the baseline.
+
+The number of slots is $O(L)$, and all numbers have polynomial bit length. By the lemma this is a parameterized reduction. Dividing every energy-related quantity (forecast, capacity, speed and demands) by the positive integer $M$ preserves every feasibility inequality and yields the rational-forecast normalization.
+\end{proof}
+
+\section{Loss-only hardness without rate limitation}
+\begin{proof}[Proof of Theorem 2]
+First modify the grouped exact-sum instance so all adjacent gaps in each list have a bounded ratio. Let $A=\sum_i a_{i,l_i}$ and $R=A+1$. Assume $Q\in[0,A]$, as otherwise the instance is trivial. Define
+\[
+ C_i=R\prod_{h<i}(2l_h+1).
+\]
+Replace each original list by two, $b_{i,j}=a_{i,j}+C_i j$ and $d_{i,j'}=C_i j'$ for indices from zero to $l_i$, and replace the target by $Q'=Q+\sum_i C_i l_i$. Equality modulo $R$ forces the original sum to be $Q$ since it is in $[0,R)$. After subtracting it and dividing by $R$, the mixed-radix digits $j+j'\in[0,2l_i]$ are forced to equal $l_i$. Conversely any original solution has exactly the required companion choices $j'=l_i-j$. This transformation doubles the number of lists and has polynomial bit length.
+
+Each transformed list from pair $i$ has adjacent gaps in $[C_i,2C_i]$. Give it energy demand $e=2C_i$. Relabel the transformed lists by $h$, with gaps $g_{h,j}\in[e_h/2,e_h]$, and define $L,G,q,Y$ as above using the transformed instance. Put
+\[
+ P=\sum_h l_h e_h>0,\quad C=2P+1,\quad V=\sum_{h,j}(e_h-g_{h,j}).
+\]
+Charge/discharge efficiencies are $1/2$ and $1$, maximum charging rate equals capacity $C$.
+
+At a comparison slot for current variable demand $e_h$, whose known excluded baseline is $E$, set
+\[
+ F=E+r,\qquad r=2(e_h-g_{h,j})\in[0,e_h].
+\]
+If inactive, effective net is $r/2=e_h-g_{h,j}$; if active, effective net is $r-e_h=e_h-2g_{h,j}\le0$. The difference is exactly $g_{h,j}$. Each absolute increment is at most $e_h$. With an initial buffer $P$ for each comparison phase, all levels remain in $[0,2P]$, so capacity and rate do not clip any comparison. The two phase levels are respectively
+\[
+ S_1=P+V-G+Y,\qquad S_2=P+V-Y.
+\]
+The thresholds $Q_1=P+V-G+q$ and $Q_2=P+V-q$ belong to $[0,2P]$, using $0\le q\le G\le P$ and $0\le V\le P$.
+
+For clarity the whole time grid is as follows. Use common duration $D=L+4$ and $2D$ slots. Each variable job has earliest start $1+s_h$, latest $1+s_h+l_h$, where $s_h$ is its comparison-prefix sum. Add two sentinel jobs with common duration $D$, demand $C$, fixed starts $0$ and $D$; exactly one is active throughout.
+\begin{enumerate}
+\item Slot $0$: only a sentinel is active. Forecast $C+2P$ charges the empty battery to $P$.
+\item Slots $1$ through $L$: start comparisons in the respective windows as above; the current job is active iff $j\ge x_h$. The baseline is the sentinel and earlier variable demands.
+\item Slot $L+1$: all variables and one sentinel active, with known baseline $E_*$. Set forecast $E_*-Q_1$, testing $Y\ge q$.
+\item Slot $L+2$: forecast $E_*+2C$ charges to capacity, and at slot $L+3$ forecast $E_*-(C-P)$ drains back to $P$.
+\item Slot $D$: all variables still active, second sentinel replaces first, forecast $E_*$, net zero.
+\item Slots $D+1$ through $D+L$: finish comparisons, now current job active iff $j<x_h$, baseline from sentinel and later variable demands.
+\item Slot $D+L+1$: only a sentinel active, forecast $C-Q_2$, testing $Y\le q$. Remaining slots use forecast $C$, net zero.
+\end{enumerate}
+All forecasts are nonnegative integers since baselines at the drains are at least $C$. Every effective positive charge is at most $C$, so the maximum charging rate never binds; full charging in one step is possible. All jobs have identical duration $D$ and $2m+2$ jobs suffice for the original $m$ lists. The explicit horizon is $O(L)$ and bit length polynomial. Feasibility is exactly $Y=q$, proving the claimed hardness.
+\end{proof}
+
+The two constructions isolate distinct causes of hardness: the rate limitation is sufficient even without losses and with homogeneous jobs, while the fixed inefficient charging is sufficient without a binding rate limitation and with homogeneous durations. They do not classify ideal lossless storage with an unlimited charge rate.
+
+\begin{thebibliography}{9}
+\bibitem{BFH} R. Bredereck, T. Fluschnik and K. Heeger. Scheduling Tasks towards Energy Autarky: Benefits and Computational Costs of Flexibility. ESA 2026, LIPIcs 388:10; arXiv:2607.03260v1. Section 3, equations (1)--(3), and Section 7.1, question (Q1). \url{https://doi.org/10.4230/LIPIcs.ESA.2026.10}. \url{https://arxiv.org/abs/2607.03260}.
+\end{thebibliography}
+\end{document}
