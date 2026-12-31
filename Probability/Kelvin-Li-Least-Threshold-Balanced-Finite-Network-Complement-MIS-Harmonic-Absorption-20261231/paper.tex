@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{Least-threshold reinforced competition on finite networks: maximal independent failure sets and harmonic garbage absorption}
+\author{Kelvin Research}
+\date{December 31, 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li's reinforced group-competition model raises the questions of noncomplete networks, alternative victory thresholds and partial garbage disposal. We study the least threshold: a challenger succeeds when it defeats at least one neighbor, with the original all-neighbor redistribution upon success. On every finite regular network, and more generally on every finite network with balanced selection and influence-update rates, almost surely the vertices that eventually always lose form a maximal independent set, and every other vertex eventually always wins its challenges. Every maximal independent set has positive probability. We derive exact influence velocities, exponential decay of active garbage and an exact harmonic hitting-probability formula for the final distribution, including a complete finite-stabilization criterion. The previously established complete-graph threshold classification and all-neighbor-win network classification are prior.
+\end{abstract}
+
+\section{Model and statement}
+Let $G=(V,E)$ be a finite simple undirected graph without isolated vertices, not necessarily connected. Write $d_i=|N(i)|$ for the degree of $i$. Each time step independently chooses a challenger $i$ with probability $p_i>0$, $\sum_i p_i=1$. Its comparisons with neighbors $j$ are conditionally independent and have success probabilities
+\[
+ F(P_i-P_j)=\frac{1}{1+\exp[-\beta(P_i-P_j)]},\qquad \beta>0,
+\]
+given current real influences $P_i$. In contrast to the all-opponents-win rule of Li \cite{Li}, the challenger succeeds if and only if it wins at least one comparison. Upon success, the winner's influence increases by a fixed $a_i>0$, and each of its neighbors' influences decreases by $a_i/d_i$. Upon failure all influences are unchanged. Upon success a fixed fraction $\alpha_i\in(0,1]$ of the challenger's nonnegative garbage $x_i$ is redistributed equally among \emph{all} its neighbors; nothing happens upon failure. This retains the original transfer convention regardless of which comparisons were won. Total influence and total garbage are conserved.
+
+We require the balance condition
+\begin{equation}\label{bal}
+ p_i a_i/d_i=\lambda_C>0
+ \quad\text{for every vertex }i\text{ in component }C.
+\end{equation}
+In particular the source's uniform selection $p_i=1/|V|$ and common $a_i=a$ work whenever each component is regular; a single common degree across components is not needed. For arbitrary finite graphs, degree-proportional sampling with common $a$ or uniform sampling with $a_i$ proportional to $d_i$ are examples.
+
+\begin{theorem}\label{thm}
+Under \eqref{bal}, almost surely there is a maximal independent set $S$ and finite time $T$ such that at every time after $T$ any challenge by $S$ fails and any challenge by $A=V\setminus S$ succeeds. Consequently $S$ is exactly the set of vertices winning finitely many challenges and failing infinitely many; each vertex of $A$ wins infinitely many and fails only finitely many. Every maximal independent set has positive probability from any deterministic initial influence vector.
+
+The exact velocities for vertices in a component $C$ are
+\[
+ \lim_{t\to\infty}\frac{P_i(t)}t
+ =\begin{cases}
+ \lambda_C|N(i)\cap S|>0,& i\in A,\\
+ -\lambda_C d_i<0,&i\in S.
+ \end{cases}
+\]
+Active garbage has exponentially decaying total almost surely (allowing finite emptying). Let $h_v(i)$ be the probability that simple random walk from $i$ first hits $S$ at $v$, for $v\in S$, counting a start in $S$ as an immediate hit. For any finite time $T$ after which the phase has begun,
+\[
+ x_i(\infty)=0\quad(i\in A),\qquad
+ x_v(\infty)=\sum_{i\in V}h_v(i)x_i(T)\quad(v\in S).
+\]
+Finite stabilization of the entire garbage vector occurs if and only if every connected component of the induced graph $G[A]$ having positive total garbage at $T$ is a singleton $i$ with $\alpha_i=1$.
+\end{theorem}
+The original all-neighbor-win network theorem \cite{Network} has maximal independent \emph{winner} sets, whereas here maximal independent sets are the \emph{failure} sets. The complete-graph uniform-threshold result \cite{Threshold} is also prior and already covers the current rule on complete graphs. Our scope is the noncomplete balanced-network least threshold.
+
+\section{Uniform trapping at a local minimum}
+Write $p_*=\min_i p_i>0$, $d_*=\max_i d_i$, and $h_*=\min_i a_i(1+1/d_i)>0$.
+\begin{lemma}\label{trap}
+There is a deterministic $\varepsilon>0$, depending only on the finite graph and parameters, such that whenever $v$ is a local minimum of influence, the conditional probability of eventual permanent failure at $v$ and permanent success of every neighbor of $v$ is at least $\varepsilon$.
+\end{lemma}
+\begin{proof}
+Force a finite prefix in which each neighbor of $v$ is selected and wins $K$ times, in a fixed order, with no other challengers. During these wins, any gap $P_i-P_v$ for $i\in N(v)$ cannot decrease: on a victory by a different neighbor $j$ of $v$, vertex $v$ loses $a_j/d_j$, while $i$ loses either the same amount or zero. An own victory of $i$ increases the gap by $a_i(1+1/d_i)$. Initially all gaps are nonnegative by the local minimum hypothesis. Thus each forced win has conditional probability at least $1/2$ when selected, by the comparison with $v$. The prefix has probability at least $(p_*/2)^{Kd_*}$, and all gaps afterwards are at least $Kh_*$.
+
+From that state seek only the following star behavior: $v$ fails on every challenge and every neighbor succeeds on every challenge, without restricting any other vertex's outcomes. Let $C_j(t)$ count the future iid challenger labels in the first $t$ steps. As long as no violation has occurred, for every $i\in N(v)$
+\begin{equation}\label{gap}
+ P_i(t)-P_v(t)\ge Kh_*+a_i C_i(t)
+ +\sum_{j\in N(v)}\frac{a_j}{d_j}C_j(t)
+ -\sum_{j\in N(i)\setminus\{v\}}\frac{a_j}{d_j}C_j(t).
+\end{equation}
+Indeed the decreases at $v$ and own increases at $i$ are exact; the possible other decreases at $i$ are bounded by all selections of its neighbors other than $v$. Time here is measured from the end of the prescribed prefix. The right-hand side is $Kh_*$ plus a sum of bounded iid increments $Z_{i,v}$, whose mean by \eqref{bal} is
+\[
+ p_i a_i+\lambda_C d_v-\lambda_C(d_i-1)
+ =\lambda_C(d_v+1)>0.
+\]
+There are finitely many directed edges. Choose a common $0<\beta'\le\beta$ sufficiently small that
+\[
+ \rho=\max_{i\sim v}\E e^{-\beta'Z_{i,v}}<1.
+\]
+Existence follows by differentiating each finite exponential moment at zero.
+
+A first violation at the next step is bounded conditionally by the sum over $i\in N(v)$ of pair-upset probabilities. If $v$ challenges, success requires defeating some neighbor. If a neighbor $i$ challenges, failure requires losing to $v$. For a real gap $g=P_i-P_v$, the relevant probability is at most $\min(1,e^{-\beta g})\le e^{-\beta'g}$, including when $g<0$. Using \eqref{gap} on the event of no earlier violation, and then dropping that event's indicator against a nonnegative bound depending only on future iid labels, bounds the probability of a first violation at step $t+1$ by $d_*e^{-\beta'Kh_*}\rho^t$. In particular no conditioning on future successful trapping is used. The total probability of any violation is at most
+\[
+ \frac{d_*e^{-\beta'Kh_*}}{1-\rho}.
+\]
+Choose $K$ fixed sufficiently large to make this at most $1/2$. Combining with the prefix yields $\varepsilon=(p_*/2)^{Kd_*}/2>0$. The same argument after a finite stopping time uses the independent future challenger labels and transition randomization.
+\end{proof}
+
+\section{Bootstrap without conditioning on a future fixation time}
+For every fixed independent set $S$, let $E_S$ be the event that eventually each of its challenges fails and each challenge by $A_0=N(S)$ succeeds. Let $R=V\setminus(S\cup N(S))$. In particular $E_\varnothing$ is the whole probability space.
+
+On $E_S$, suppose $R\ne\varnothing$. Its only boundary edges go to $A_0$. Internal influence changes cancel in the total $\sum_{i\in R}P_i$. On an edge from $i\in R$ to $j\in A_0$, a win by $i$ increases this total by $a_i/d_i$ and a win by $j$ decreases it by $a_j/d_j$. After the eventual phase of $A_0$, its win counts equal its challenger counts up to a finite difference, while win counts in $R$ are bounded by their challenger counts. The strong law for iid challenger labels, simultaneously for all vertices, and edgewise balance yield
+\begin{equation}\label{tot}
+ \limsup_{t\to\infty}t^{-1}\sum_{i\in R}P_i(t)
+ \le\sum_{\substack{i\in R,j\in A_0\\i\sim j}}
+      (p_i a_i/d_i-p_j a_j/d_j)=0.
+\end{equation}
+Meanwhile every $j\in A_0$ has at least one neighbor in $S$, whose wins eventually cease, giving
+\begin{equation}\label{pos}
+ \liminf_{t\to\infty}t^{-1}P_j(t)
+ \ge p_j a_j-\sum_{i\in N(j)\setminus S}p_i a_i/d_i
+ =\lambda_{C(j)}|N(j)\cap S|>0.
+\end{equation}
+The least-influence vertex $v_t$ in $R$, with deterministic tie-breaking, therefore is a local minimum in the whole graph at all sufficiently large times on $E_S$: its neighbors are either in $R$ or in $A_0$, and \eqref{tot}--\eqref{pos} ensure it is below every vertex of $A_0$ eventually. If $A_0$ is empty, the least vertex of $R$ is directly a local minimum.
+
+For rigor define the future event
+\[
+ B_S=E_S\cap\bigcap_{v\in R} E_{S\cup\{v\}}^c .
+\]
+For the natural filtration of the process, $\Prob(B_S\mid\mathcal F_t)\to{\bf1}_{B_S}$ almost surely by martingale convergence. At any time at which $v_t$ is a local minimum, Lemma \ref{trap} gives conditional probability at least $\varepsilon$ of a future star trap at $v_t$. That trap is disjoint from $B_S$: if $E_S$ also occurs, it produces exactly $E_{S\cup\{v_t\}}$, because $v_t$ is not adjacent to $S$. Thus $\Prob(B_S\mid\mathcal F_t)\le1-\varepsilon$ at every such time. On $B_S$ this applies to all sufficiently large times, contradicting convergence to one. Hence $B_S$ has probability zero.
+
+There are finitely many independent sets $S$. On the simultaneous probability-one event take a largest-cardinality independent set satisfying $E_S$. Such a set exists since the empty set does. Its residual $R$ must be empty, else one of the extensions satisfies $E_{S\cup\{v\}}$. Therefore $S$ is maximal independent and $A=N(S)$. The finite set of eventual phases has a simultaneous finite start time $T$. Every vertex is selected infinitely often almost surely by the challenger strong law. This gives the asserted finite/infinite characterization and uniqueness of the realized set $S$.
+
+\section{Positive support and velocities}
+Fix any maximal independent $S$, and write $A=V\setminus S$. Force a finite schedule consisting exclusively of successful challenges by $A$; each finite prescribed success and selection has strictly positive probability from any finite influence state. To make this schedule separating, take one fixed round with $c_i=\lceil Lp_i\rceil$ wins per active vertex $i$ for sufficiently large integer $L$. The changes in influence per round are
+\[
+ \begin{split}
+ \Delta P_i&=a_i c_i-\sum_{j\in N(i)\cap A}(a_j/d_j)c_j
+ =L\lambda_C|N(i)\cap S|+O(1)>0,\quad i\in A,\\
+ \Delta P_v&=-\sum_{j\in N(v)}(a_j/d_j)c_j
+ =-L\lambda_C d_v+O(1)<0,\quad v\in S .
+ \end{split}
+\]
+Here maximality guarantees every active vertex has a neighbor in $S$, and every neighbor of $S$ is active by independence. The rounding errors are bounded independently of $L$; choose $L$ fixed large enough and repeat the round enough times to make every adjacent cross-gap $P_i-P_v$ exceed $Kh_*$ with any prescribed $K$.
+
+Now require the full desired phase: $S$ always fails and $A$ always succeeds. As long as no violation occurs, each cross-gap obeys \eqref{gap}; indeed all neighbors of each $v\in S$ are active. A first violation at an inactive challenger requires defeating some neighboring active vertex, and a failure at an active challenger requires losing to a neighboring inactive vertex (there is at least one). The same union bound over cross-edges and iid exponential estimates give total probability of violation at most
+\[
+ |E|e^{-\beta'Kh_*}/(1-\rho).
+\]
+Choose $K$ large enough to make this below $1/2$. Thus the finite prefix followed by the desired permanent phase has positive probability, proving support for every maximal independent set.
+
+For the realized phase let $W_i(t)$ be the number of successes up to time $t$, and $C_i(t)$ be the number of selections. Then $W_i(t)=C_i(t)+O(1)$ on $A$, and $W_i(t)=O(1)$ on $S$. By the exact influence update,
+\[
+ P_i(t)=P_i(0)+a_iW_i(t)-\sum_{j\in N(i)}(a_j/d_j)W_j(t).
+\]
+Divide by $t$, apply the challenger strong law and \eqref{bal}. This gives the velocities of Theorem \ref{thm}.
+
+\section{Exponential drainage and harmonic absorption}
+Fix a realized $S,A,T$ as above. After $T$, only $A$ transfers garbage, so
+$X(t)=\sum_{i\in A}x_i(t)$ is nonincreasing. On success of $i\in A$, its transfer to $S$ equals $\alpha_i x_i(t)|N(i)\cap S|/d_i$. Put
+\[
+ c=\min_{i\in A}\alpha_i |N(i)\cap S|/d_i>0.
+\]
+A block in which each active vertex is selected exactly once in fixed order and no other selections occur reduces the active total by a factor at most $1-c$: before its own selection each vertex's amount can only increase, so its leakage is at least $c$ times its amount at the start of the block. Summing those leakage amounts gives the bound. For each fixed possible nonempty $A$, such a block pattern occurs with almost surely positive asymptotic frequency among disjoint blocks of length $|A|$ by independence of the challenger labels. Intersect these probability-one events over the finitely many possible $A$; this remains valid even though $A,T$ are future-dependent. All sufficiently late occurrences are successful. If $c<1$ this gives exponential decay of $X(t)$, and if $c=1$ it gives finite emptying. Inactive coordinates are nondecreasing after $T$ and total garbage is conserved, so they converge. Active limits vanish.
+
+Every active vertex has an inactive neighbor; hence simple random walk hits $S$ almost surely (from any active vertex the probability of hitting it on the next step is at least $1/d_*$). The hitting probabilities $h_v$ of the theorem satisfy
+\[
+ h_v(w)={\bf1}_{w=v}\quad(w\in S),\qquad
+ h_v(i)=d_i^{-1}\sum_{j\in N(i)}h_v(j)\quad(i\in A).
+\]
+For each $v\in S$ the linear functional $\sum_i h_v(i)x_i(t)$ is invariant after $T$, because a transfer by $i\in A$ changes it by
+\[
+ \alpha_i x_i(t)\left(d_i^{-1}\sum_{j\in N(i)}h_v(j)-h_v(i)\right)=0 .
+\]
+Taking limits proves the harmonic absorption formula. In particular it is independent of the order of post-fixation challenges and of the values of the positive disposal fractions, conditional on the actual state at $T$ and set $S$. That state and set need not be independent of earlier disposal.
+
+To establish the finite-stabilization criterion, partition the induced graph $G[A]$ into connected components. After $T$, no active component receives mass from another such component or from $S$, so a zero component stays zero. If a component is a singleton $i$, all its neighbors belong to $S$, and its positive mass is emptied in one successful challenge exactly if $\alpha_i=1$; otherwise strictly positive mass remains at every finite time. In a component of size at least two, every vertex has some active neighbor, so each transfer leaks strictly less than its own full mass out of the component, even for $\alpha_i=1$. Therefore a positive component total remains strictly positive at every finite time. Positive active mass is incompatible with eventual constant garbage: all active vertices are selected infinitely often, and any positive active mass in a fixed garbage vector would eventually send a strictly positive amount to $S$. Conversely if all positive components are singletons with full disposal, the finite maximum of their next challenge times empties all active mass once and for all. This proves the exact criterion, including the all-zero initial mass case.
+
+\section*{Antecedents and limits}
+Li's original all-opponents rule \cite{Li}, Section 5, asks about threshold victory, noncomplete graphs, partial disposal and transient behavior. Its all-neighbor network extension \cite{Network} and complete-graph uniform-threshold extension \cite{Threshold} already cover those respective settings with stronger transient results. The present contribution is least-threshold phase classification on balanced noncomplete networks and the associated network harmonic absorption. Earlier works of Li on pairwise Fermi garbage competition \cite{Pair}, garbage-level confidence thresholds \cite{Confidence} and multilayer averaging \cite{Multi} concern distinct update rules. The local trapping mechanism, elementary martingale convergence, iid challenger count law and discrete harmonic functions are not claimed new. We make no assertion for arbitrary unbalanced networks, intermediate thresholds on noncomplete graphs, alternative outcome-dependent transfers or a sharp transient fixation tail.
+
+\begin{thebibliography}{9}
+\bibitem{Li} H.-L. Li, \emph{Social Influence Polarization and Garbage Stabilization in a Stochastic Competition Model}, arXiv:2612.48548v1, especially \S\S2,5, \url{https://arxiv.org/html/2612.48548v1}.
+\bibitem{Network} Fathom Research, Eventual network competition winners are maximal independent sets, \href{https://github.com/blakestone-x/math/tree/fe34658f83e9c586f375f5a7aba8fbd07df4ff16/Probability/HsinLunLi-Competition-AllFiniteGraphs-MaximalIndependentWinners-ExactSupport-PartialDisposal-20261231}{Immutable repository manuscript}.
+\bibitem{Threshold} Fathom Research, Complete-graph threshold competition: exact coalition and garbage phase, \href{https://github.com/blakestone-x/math/tree/fe34658f83e9c586f375f5a7aba8fbd07df4ff16/Probability/HsinLunLi-Competition-CompleteGraph-AllVictoryThresholds-ExactCoalitionSize-GarbageLyapunovPhase-20261231}{Immutable repository manuscript}.
+\bibitem{Pair} H.-L. Li, \emph{Payoff Polarization and Garbage Concentration in a Stochastic Garbage Disposal Game}, arXiv:2610.27842v1, \url{https://arxiv.org/abs/2610.27842v1}.
+\bibitem{Confidence} H.-L. Li, \emph{Garbage disposal game on finite graphs}, arXiv:2409.17511v1, \url{https://arxiv.org/abs/2409.17511v1}.
+\bibitem{Multi} H.-L. Li, \emph{The multilayer garbage disposal game}, arXiv:2412.15942v1, \url{https://arxiv.org/abs/2412.15942v1}.
+\end{thebibliography}
+\end{document}
