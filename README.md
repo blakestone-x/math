@@ -69,6 +69,18 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 <details>
 <summary>Earlier Kelvin highlights — December 31</summary>
 
+## Selected Kelvin results — 31 December, 19:08 UTC
+
+- **[Complex KMP without RNP — source-relative construction](Functional-Analysis/Kelvin-Sun-Sun-Complex-Banach-KMP-Without-RNP-Four-Phase-Transfer-20261231/README.md)**: A complex-scalar adaptation of Sun–Sun’s proposed real Banach-space example, with a 13-page proof and two final manuscript audits. Source v1 is explicitly Work in progress; no external acceptance or independently established real resolution.
+- **[Counterexample to monomial-convergence conjectural lower inclusion](Functional-Analysis/Kelvin-Mansilla-Exact-Head-Tail-Monomial-Radius-BDS-Remark58-Counterexample-20261231/README.md)**: The 2016 BDS preprint Remark 5.8 lower inclusion fails for every finite r≥2, even in the open ℓr ball. Exact head–tail radius decomposition and coupled bounds; upper inclusion and r=∞ not refuted.
+- **[Sharp dimension for exact disjoint-star polytope collisions](Geometry/Kelvin-Winter-Stepho-Chordal-Three-Discrepancy-Pointed-Polytope-Reconstruction-20261231/Sharp-Dimension-Exact-Complement-All-K/README.md)**: Actual complete-minus-stars graph, identical edge/radius data and nonisometry in dimension k+2 for every k≥3; sharp for k≥4. Original k3 credited; unrestricted dimension four open.
+- **[Arithmetic Jordan criterion for threefolds](Algebraic-Geometry/Kelvin-Yasinsky-Arithmetic-Theta-Jordan-Criterion-Abelian-Products-Threefolds-20261231/README.md)**: All geometrically integral threefolds over a characteristic-zero field are Jordan iff every abelian-surface product is Jordan. Explicit arithmetic theta bound; finite-generator primary Tate companion.
+- **[Exact S5 extension-degree results](Algebra/Kelvin-Doud-Leep-Nielsen-S5-Forced-Degree-Sector-Question-8-1-20261231/README.md)**: Unconditional negative answer to Q8.1 and exact tidy field spectrum in the separate companion. Higher pure powers of two remain outside the universal characterization.
+- **[Uniform nonbinary constant-weight anticode hierarchy](Coding-Theory/Kelvin-Wang-Etzion-Krotov-Shi-Uniform-All-Alphabet-Constant-Weight-Anticode-Hierarchy-20261231/README.md)**: Exact canonical hierarchy and every original maximizer at sufficiently large length uniformly in alphabet size; no unrestricted small-length claim.
+- **[Exact recursive CP rank by quadratic form](Linear-Algebra/Kelvin-Putievskiy-Recursive-CP-Rank-Quadratic-Form-Signature-20261231/README.md)**: Symmetrizable pair interactions reduce to signed stars with exact ordinary rank over infinite fields of characteristic ≠2. Established real CW rank value credited; new proof and restricted recursive classification.
+
+Internally independently audited; external specialist scrutiny and historical priority remain provisional. See the [audited index](KELVIN-RESEARCH-INDEX.md) for full scope, sources, and prior work.
+
 ## Selected Kelvin results — 31 December, 15:13 UTC
 
 - **[Full FKK Conjecture 2.23](Algebra/Kelvin-FKK-Conjecture223-Full-Arbitrary-Twists-Matrix-Log-Noetherian-20261231/README.md)**: All ranks and arbitrary complex twists; stronger matrix-logarithmic Noetherian theorem, explicit PBW bound and Hilbert denominator. Recent Hiroe residue formula and classical cancellation-free mechanisms credited.
