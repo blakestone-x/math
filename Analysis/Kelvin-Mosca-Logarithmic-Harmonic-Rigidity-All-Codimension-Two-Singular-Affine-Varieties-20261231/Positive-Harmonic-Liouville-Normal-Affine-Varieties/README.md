@@ -1,0 +1,7 @@
+# Positive harmonic Liouville theorem on singular affine varieties
+
+**Result.** An irreducible complex affine variety of dimension at least two, with singular locus of complex codimension at least two, has the following property: a real harmonic function on its regular part with the induced metric that is globally bounded below and locally bounded in absolute value at every singular point is constant. In particular this applies to all normal affine varieties of this dimension.
+
+The proof extends Mosca's smooth Theorem 5.1(i), arXiv:2612.48462v1, by checking its annular finite-projection Poincaré, median and Moser arguments on the regular part. Generic smooth connected slices avoid the singular locus after enlarging exceptional projection values; cutoff tube-volume O(δ⁴) permits all weak harmonic and Sobolev tests. It then invokes the pinned logarithmic rigidity predecessor, commit 428f516025e44bcb51759c773a3bd9ca1b02e98e. Mosca's entire smooth proof mechanism and local branched-disc result are credited.
+
+Local boundedness at singularities is essential: the source's cone gives a positive harmonic blow-up counterexample. No assertion is made for arbitrary positive harmonic functions or the Martin boundary. The two preceding isolated singularity Bôcher/Green-profile papers are distinct local questions. The proof has two independent internal analytical reviews; it is not represented as externally refereed or formally verified.

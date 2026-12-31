@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor reviewers completely reconstructed the peripheral equality condition, Gaussian localization and dominated tail summation, followed by the sine eigenbasis, internal-length (e_l^2) contains (e_3) reduction, exact parity congruence, geometric derivative and period/positivity formula. Both reported full analytic PASS. No formal proof-assistant or external peer review is claimed.
+
+The supplementary exact JavaScript integer checker enumerates all subsets of shift/parity types with shift in −3,…,3 and both signs occurring. It compares the direct phase congruences on (\mathbb Z/(2h)\mathbb Z) against the closed parity compatibility test, and verifies deterministic terminal shift/parity identities through five steps for every compatible support. Output: 15,876 support sets, 392 compatible, 15,484 incompatible, 24,568 endpoint parity checks; all PASS. The mathematical proof is general and does not depend on this finite sweep.
+
+Overlap checked against current canonical #1009 and current category/index/archive at main 7262458f7235d5a32f078349bc830ff05d7fb8b9. The same source's prior result gives the exact core expression and two-sided magnitude of the hidden correction, not its explicit periodic leading constants. Targeted older and rolling-90-day source search found nearby classical tilted local limit and syzygy asymptotic work, but no exact Taft secondary constants formula. Priority remains provisional.
