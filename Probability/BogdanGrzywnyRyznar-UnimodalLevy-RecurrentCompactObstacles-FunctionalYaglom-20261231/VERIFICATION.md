@@ -1,0 +1,6 @@
+# Verification
+
+- Parent and independent prior/research lanes performed fresh full mathematical audits: endpoint Markov transform and signed finite-variance coefficient, initial-segment stopped maximal control, critical conditioning TV, macro-start joint hit-time and path convergence, entrance restrictions and full tightness, exact stable point-meander identification, and extension to accessible arbitrary compact obstacles.
+- Primary source arXiv:2612.46163v1; exact live own-repository and WRS ID preflight clear (14,045-entry live snapshot). Historical searches included Vysotsky arXiv:1312.6491 Thms 2–3 (finite-variance discrete-time signed-meander exact analogue), Uchiyama's killed lattice walks and bridges, Yano–Yano–Yor 2009 Section 4 (known stable excursion meander), and Döring et al.'s fixed-window infinite-horizon h-transforms. No same all-domain recurrent isotropic compact-obstacle rescaled functional theorem located; no claim of first stable meander or discrete-time signed-mixture law.
+- Both companion results used in the proof are published immutable commits. Scope excludes transient and non-regularly-varying functional claims.
+- pdfLaTeX two passes, five pages, no overfull boxes or unresolved citations; rendered montage inspected.
