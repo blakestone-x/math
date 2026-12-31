@@ -9,3 +9,5 @@ The six-job sequence 7, 3, 3, 3, 2, 2 achieves the bound: LPT's smaller load is 
 A critical-job argument reduces every possible violation to eight jobs. The supplied 8,960 rational linear certificates rule out all violations. Run `python verify.py` to replay them with exact arithmetic and no numerical solver.
 
 This answers the minimum-load objective of Arslan's Question 2 for two players, complementing the separate sharp 11/10 makespan result.
+
+[Complete Lean proof of both sharp ratios](../Arslan-Justified-LPT-TwoPlayer-SharpRatio-20261231/Lean/FullSharpRatios/README.md): all 17,920 exact rational dual cases, all-length reduction, and the sharpness witness are checked by the kernel.

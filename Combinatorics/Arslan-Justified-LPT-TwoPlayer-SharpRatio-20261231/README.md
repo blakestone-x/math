@@ -8,4 +8,6 @@ For two players, the exact answer for the largest load is a factor of **11/10**.
 
 Any violation would reduce to eight jobs. A finite family of 8,960 rational linear certificates rules out every such violation. Run `python verify.py` to replay all certificates without a numerical solver.
 
-The many-player and other-objective versions are not covered.
+The arbitrary-player version is not covered. See the [sharp two-player minimum-load companion](../Arslan-Justified-LPT-TwoPlayer-SharpMinimumLoad-20261231/README.md).
+
+[Complete Lean proof of both sharp ratios](Lean/FullSharpRatios/README.md): all 17,920 exact rational dual cases, all-length reduction, and the sharpness witness are checked by the kernel.
