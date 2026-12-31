@@ -1,0 +1,4 @@
+# Verification
+Independent root and prior cold reads reconstructed both angular determinant gaps, contact tuple selection, the rectangular cap and simplex bounds, isotropic frame correction, and sharpness. The additional W2 upgrade was independently cold-checked: squared coordinate isotropy gives cluster mass errors O(deficit²), so the reallocation costs O(deficit²) in squared transport.
+
+Direct source checks include BFH arXiv:1608.07084v2 Corollary 1.5 and Li–Huang arXiv:2612.00606v1 determinant and transport estimates. Their prior mechanisms and planar support exponent are credited. Focused current and historical searches and own-repository screening, including the direct live 14,045-entry WRS registry, found no exact higher-dimensional endpoint linear support/W2 theorem; related mean-width and cone-volume work was distinguished. This is scoped evidence, not exhaustive priority or external review. Prose proof.
