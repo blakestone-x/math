@@ -1,0 +1,7 @@
+# Related work and scope
+
+The underlying inter-sector block equation appears in Fei Liu, Jiahao Zhou and Jiayin Gu, *Open quantum systems with strong symmetries: Multiplicity-space reduction of steady states and spectra*, [arXiv:2612.47812v1](https://arxiv.org/abs/2612.47812v1), Eqs. (3), (12), and Section IV.
+
+The exact scalar/unitary orbit, faithful cross peripheral criterion and quantum Markov metric are antecedent to this package: M. Guţă and J. Kiukas, *Information geometry and local asymptotic normality for multi-parameter estimation of quantum Markov dynamics*, J. Math. Phys. 58, 052201 (2017), [DOI 10.1063/1.4982958](https://doi.org/10.1063/1.4982958), [arXiv:1601.04355](https://arxiv.org/abs/1601.04355), Theorem 1, Lemma 1, Appendix Lemma 2, Eqs. (18), (24), (26), and §5.3. Their quantum Fisher information rate is eight times our quadratic coherence-loss coefficient. Their §7.2 uses the same deformed generator and second-order semigroup perturbation.
+
+The specific claim is strict quartic loss with a positive coefficient for every nontrivial affine tangent to the equivalence orbit, and the impossibility of higher-order positive affine loss, in the specified primitive faithful fixed paired-data model. No general new orbit, Fisher-information or peripheral theorem is claimed. The direct stationary Dirichlet derivation, normal-jet path formulation, and exact examples explain the result. Neither independent jump mixing nor hardware performance is asserted.
