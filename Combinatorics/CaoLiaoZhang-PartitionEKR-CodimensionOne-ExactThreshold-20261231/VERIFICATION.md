@@ -1,0 +1,5 @@
+# Verification and attribution
+
+The proof was independently reconstructed by the director and a second mathematical worker from the frozen statement and proof, 6104 bytes, SHA-256 af6639feb265e0bb14dc35f24baec3ae9a70273cf9edcc170ecd5f49f62189c0. Both confirmed the rank-based star-or-top dichotomy, compatible-split laminar counting and equality, including all ties and the eventual threshold conversion. The source was read at Corollary 6.2 and Problem 6.3 of arXiv:2608.05951v1. The lower construction and resulting necessary threshold are prior; the proof of the reverse bound and complete classification are the new scoped results. The source's rank-two case is not claimed as novel.
+
+The optional pure-Python check.py enumerates all rank layers for ground size 4–8 and uses an exact graph maximum-clique branch-and-bound with proper greedy-coloring upper bounds, computing meet ranks from pairs of restricted-growth strings. Result: 15 layers, 2,630,800 exact pairwise meet tests, all exact clique sizes match. Reproduce with `python3 check.py`. No dependency of the proof on the finite diagnostic.

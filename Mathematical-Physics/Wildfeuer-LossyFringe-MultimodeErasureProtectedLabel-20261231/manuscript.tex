@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathbb F}
+\title{Sharp Lossy Full-Contrast Fringes with\\an Erasure-Protected Optical Label}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sharp asymptotic full-contrast fringe bound for fixed optical losses is attained by an explicit photon-number-labelled probe with a noiseless retained register. Here we remove the retained lossless register when at least one interferometer arm has transmission greater than one half, in a multimode model. Encode the label into $O(\log N)$ extra single-photon dual-rail qubits travelling through that arm, using a stabilizer code correcting typical flagged erasure patterns exactly. Every photon is counted in the sensing budget. On decoder failures the full-contrast outcome is accepted, not discarded, preserving an exact unit-height peak. The sharp width constant survives since both the photon overhead and failure probability vanish in the appropriate scaling. This is an existence result for ideal optical states, encoders and output decoders, not a strict two-mode or laboratory implementation claim.
+\end{abstract}
+
+\section{Setting and result}
+Consider a passive relative-phase interferometer with fixed transmissions $\eta_a,\eta_b\in(0,1)$. Permit each arm to contain finitely many distinguishable optical modes, all with the arm's common phase and independent pure loss of the same transmission. The optical input has fixed total photon number; no external optical phase reference is supplied. There are no controls during exposure, but ideal operations before exposure and arbitrary measurements or decoding afterward are allowed. A full-contrast outcome is a binary effect whose probability at its peak is exactly one. Every prepared optical photon, including auxiliary modes, is counted.
+
+Wildfeuer \cite[Section VI]{wild} asked whether the Fisher-information bound on lossy full-contrast fringe width is attainable. Our companion \cite{loss} shows that its symmetric-loss constant is asymptotically too small, derives a sharper finite-angle bound for possibly unequal losses, and attains the improved asymptotic width with a retained noiseless number-label register. Put
+\[
+ A_a=\frac{1-\eta_a}{\eta_a},\quad
+ A_b=\frac{1-\eta_b}{\eta_b},\quad
+ \kappa=(\sqrt{A_a}+\sqrt{A_b})^{-2}.
+\]
+The sharp asymptotic lower constant is $C_\eta=2\sqrt{\ln2/\kappa}$. The lower bound extends directly to the present multimode setting: in the finite-angle modified-purification argument, choose the same real overlap factor in every mode of each arm, and choose the two arm phase splits to make those factors equal to $r$. Their product over fixed total $N_{\rm tot}$ photons is $r^{N_{\rm tot}}$. The binary fidelity bound is independent of the occupation distribution and of the number of modes. Thus for every such full-contrast peak,
+\begin{equation}\label{eq:lower}
+ \liminf_{N_{\rm tot}\to\infty}
+       \sqrt{N_{\rm tot}}\,\mathrm{FWHM}\ \ge C_\eta.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+If $\eta_*=\max(\eta_a,\eta_b)>1/2$, then there is a sequence of fixed-total-number multimode optical probes, with no retained lossless quantum register during exposure, attaining
+\[
+ \sqrt{N_{\rm tot}}\ \mathrm{FWHM}\longrightarrow C_\eta .
+\]
+The number of auxiliary photons is $O(\log N_{\rm tot})$, all transmitted through the arm of transmission $\eta_*$ and counted in $N_{\rm tot}$. Every finite-budget central peak in the construction has probability one; there is no postselection.
+\end{theorem}
+
+This establishes sharpness in the specified multimode class, and does not assert the corresponding result for a strict two-mode interferometer without an auxiliary mode resource.
+
+\section{Exact recovery on typical flagged erasure sets}
+The qubit erasure channel of erasure probability $q$ maps each qubit either to itself, with probability $1-q$, or to an orthogonal flag. Its capacity threshold $q=1/2$ and rate $1-2q$ for $q<1/2$ are classical \cite{bds}. We need exact recovery on a known family of likely patterns, not merely a small average approximation error, because an approximately valid peak would not be exactly full contrast.
+
+\begin{lemma}\label{lem:code}
+Let $q<1/2$, choose $\delta>0$ with $q+\delta<1/2$, and fix a rate $0<R<1-2(q+\delta)$. For every positive integer $k$, put $m=\lceil k/R\rceil$. There is a stabilizer code encoding $k$ logical qubits into $m$ physical qubits and a family of erasure patterns on which recovery is exact, with bad-pattern probability bounded by
+\[
+ \varepsilon_m\le
+   e^{-2\delta^2m}+2^{-m(1-R-2(q+\delta))}.
+\]
+Good patterns can be recognized from the erased positions alone.
+\end{lemma}
+\begin{proof}
+For completeness use the standard random stabilizer argument. Ignore Pauli phases, identify Pauli operators with the symplectic vector space $\FF_2^{2m}$, and choose a uniform isotropic stabilizer subspace $S$ of dimension $m-k$. Its symplectic orthogonal $S^\perp$ has dimension $m+k$. The symplectic group acts transitively on nonzero vectors, so for any fixed nonzero Pauli vector,
+\[
+ \Pr(v\in S^\perp)=\frac{2^{m+k}-1}{2^{2m}-1}
+ \le 2^{-(m-k)}.
+\]
+If no nonzero Pauli vector supported on a fixed erased set $E$ belongs to $S^\perp$, then distinct Pauli errors supported on $E$ have distinct syndromes. In particular the code satisfies the exact error-correction criterion for erasure of that set: the compression of the product of two distinct Pauli errors to the code space vanishes, whereas identical errors give a scalar identity. This is a sufficient, somewhat stronger condition than the absence of a nontrivial logical Pauli on $E$; it is testable by binary linear algebra (see, e.g., \cite{gullans,dz}).
+
+For $|E|=e$ a union bound gives probability over the code choice of failing this sufficient condition at most $(4^e-1)2^{-(m-k)}$. If $e\le(q+\delta)m$, this is at most $2^{-m(1-R-2(q+\delta))}$. The independent erasure count is binomial with parameters $(m,q)$, and the probability of exceeding $(q+\delta)m$ is at most $e^{-2\delta^2m}$ by Hoeffding's inequality. Averaging over the code and the erasure set proves that a deterministic code exists with the asserted bound. Take as good patterns those satisfying the sufficient condition; exact recovery acts on the entire logical system and preserves its entanglement with an external reference.
+\end{proof}
+
+This lemma is the standard erasure coding mechanism, not a new capacity theorem.
+
+\section{Optical realization of the erasure-protected label}
+Take the signal input from the sharp ancillary theorem in \cite{loss}, with $N$ signal photons and number-label register of dimension $N+1$:
+\[
+ |\Psi_N\rangle=\sum_{n=0}^{N}\sqrt{\pi_N(n)}
+      |n,N-n\rangle_S|n\rangle_R .
+\]
+There is a full-contrast projection on the attenuated signal and retained logical register with peak probability $p_N(0)=1$, and
+\begin{equation}\label{eq:gauss}
+ p_N(u/\sqrt N)\longrightarrow e^{-\kappa u^2}
+\end{equation}
+uniformly for $u$ in compact intervals. Its construction works for both equal and unequal transmissions. The state is an example of the established number-diagonal-signal class \cite{nair}; the companion paper constructs the posterior number laws and proves the sharp profile.
+
+Let $k=\lceil\log_2(N+1)\rceil$, embedding the label in $k$ qubits. In the more transmissive arm, $q=1-\eta_*<1/2$. Rather than retaining the logical register losslessly, encode it into the $m$ physical qubits of the code from Lemma~\ref{lem:code}, with fixed $R,\delta$. Encode each physical qubit in two orthogonal distinguishable optical modes of that arm, with exactly one photon per qubit:
+\[
+ |0_L\rangle=|1,0\rangle,\qquad |1_L\rangle=|0,1\rangle .
+\]
+These modes can be dual rail or polarization modes with the same transmission and phase. On this subspace, independent vacuum pure loss in the two modes is precisely a qubit erasure channel: the surviving one-photon subspace is the original qubit with probability $\eta_*$, while the orthogonal vacuum flag occurs with probability $q$ and the erased qubit is traced out. The flag can be read by a total-number measurement on the pair after exposure without revealing which rail survives. This holds as a quantum channel, including when the qubit is entangled with the signal and other tag qubits.
+
+Every tag photon is in the same arm. The tag has fixed total photon count $m$ at input, so the common phase of that arm acts on it only as a global phase. Equivalently, after loss the fixed erasure pattern determines the surviving tag photon count, and all surviving tag photons have the same arm phase. In either representation the tag does not itself encode the relative phase; it transports the coherent number label. Erasure patterns are independent of the logical state and signal loss.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Send the encoded label in the $m$ extra optical qubits through the more transmissive arm, simultaneously with the $N$ signal photons. The input needs no retained lossless quantum register. The total input optical number is fixed
+\[
+ N_{\rm tot}=N+m,\qquad m=\lceil k/R\rceil=O(\log N).
+\]
+After exposure read the tag erasure positions. On a good pattern, apply the exact recovery channel of Lemma~\ref{lem:code} to obtain the logical register, and perform the companion full-contrast projection on it and the signal. Because recovery is exact for arbitrary entangled states and the signal loss and phase act independently, the probability in this branch is exactly $p_N(\phi)$.
+
+On any bad pattern, accept the full-contrast outcome with probability one. In particular no trial is discarded: this rule is a binary measurement on the entire output (an identity effect on the bad-pattern subspaces). The acceptance probability is
+\begin{equation}\label{eq:composite}
+ \widetilde p_N(\phi)=(1-\varepsilon_m)p_N(\phi)+\varepsilon_m.
+\end{equation}
+Exact full contrast follows immediately since $p_N(0)=1$. Lemma~\ref{lem:code} gives $\varepsilon_m\to0$. Combining \eqref{eq:gauss} and \eqref{eq:composite} shows uniform compact convergence of $\widetilde p_N(u/\sqrt N)$ to $e^{-\kappa u^2}$. Since $N_{\rm tot}/N\to1$, the same statement holds with $\sqrt{N_{\rm tot}}$ normalization.
+
+The Gaussian limiting function exceeds one half strictly on a compact interval below $\sqrt{\ln 2/\kappa}$ and is below one half just above that point. Uniform convergence, continuity and evenness therefore give the first positive and negative half-height crossings at asymptotic distances $\sqrt{\ln 2/\kappa}/\sqrt{N_{\rm tot}}$, proving attainment of \eqref{eq:lower}.
+\end{proof}
+
+The distinction between accepting a failed decode and discarding it is essential. Postselection would change the meaning of the detector probability; the identity effect on failures makes the central peak exactly one while its contribution vanishes asymptotically.
+
+\section{Method-specific threshold limitation}
+\begin{lemma}
+For a quantum encoding of at least one logical qubit, any family of exactly correctable erasure patterns determined solely by erased positions has probability at most $1/2$ at erasure probability $q\ge1/2$.
+\end{lemma}
+\begin{proof}
+An erased set $E$ and its complement $E^c$ cannot both be correctable. Otherwise the two disjoint surviving subsystems would each admit a local perfect recovery of the same arbitrary logical state. Applying both recoveries would clone an unknown pure qubit, in contradiction to no-cloning. At $q=1/2$, all erased sets have equal probability and can be partitioned into complement pairs, so the total probability of exact correctability is at most one half.
+
+The full family of correctable erased sets is downward closed: recovery from a larger erased set can be simulated from a smaller one by discarding more qubits. Coupling the erasure set at probability $q\ge1/2$ with a subset drawn at probability $1/2$ shows that the probability of this family cannot increase. Any chosen subfamily has no larger probability.
+\end{proof}
+Thus the specific exact-recovery-and-accept-failures method cannot make its failure probability vanish on a single arm of transmission at most one half. If every allowed tag rail has transmission at most one half, the same coupling applies to any fixed erasure code on them. This is not a lower bound against all unassisted fringe constructions, nor an assertion that sharpness is impossible in other multimode strategies.
+
+\section{Resource scope}
+The solution uses additional distinguishable optical modes, but it does not use a lossless stored number reference during phase exposure. All auxiliary photons experience the same arm loss and are included in the total sensing energy. The ideal encoder and output decoder can use ordinary measurement apparatus; their engineering cost and gate errors are not modeled. In particular, this theorem does not settle the strict two-mode unassisted optimum. Its new content is the transfer of the sharp ancillary width to a multimode optical protocol at negligible photon overhead, by exact flagged recovery and an unconditional detector.
+
+\begin{thebibliography}{9}
+\bibitem{wild} C. F. Wildfeuer, \emph{Quantum limit on fringe narrowing in interferometry with photon-number-resolving detection}, \href{https://arxiv.org/abs/2612.49108}{arXiv:2612.49108v1} (2026), Section VI.
+\bibitem{loss} B. Stone, \emph{Beyond the Fisher-Information Fringe Limit: Sharp Full-Contrast Width under Optical Loss}, \href{https://github.com/blakestone-x/math/tree/ed6630f36726465e3a6a98992f03c4c084ffe48f/Mathematical-Physics/Wildfeuer-LossyFullContrastFringe-SharpAsymptoticWidth-AncillaAssisted-20261231}{companion manuscript} (2026).
+\bibitem{bds} C. H. Bennett, D. P. DiVincenzo and J. A. Smolin, Capacities of quantum erasure channels, Physical Review Letters 78, 3217 (1997), \href{https://doi.org/10.1103/PhysRevLett.78.3217}{DOI}.
+\bibitem{gullans} M. J. Gullans et al., Quantum coding with low-depth random circuits, Physical Review X 11, 031066 (2021), \href{https://doi.org/10.1103/PhysRevX.11.031066}{DOI}.
+\bibitem{dz} N. Delfosse and G. Z\'emor, Upper bounds on the rate of low density stabilizer codes for the quantum erasure channel, Quantum Information and Computation 13 (2013), 793--826.
+\bibitem{nair} R. Nair, Discriminating quantum-optical beam-splitter channels with number-diagonal signal states, Physical Review A 84, 032312 (2011), \href{https://doi.org/10.1103/PhysRevA.84.032312}{DOI}.
+\end{thebibliography}
+\end{document}
