@@ -1,0 +1,18 @@
+# Verification
+
+**Scope:** Every k≥3, dimension k+2, n=3k, exact discrepancy support k disjoint two-edge stars, rank2k/inertia(k,k). k3/4/5 actual graph complete minus stars; k≥6 actual graph complete multipartite triples (additional measured-equal paired-anchor nonedges). Unpointed nonisometry; ordinary pyramid extension. No minimal dimension or d4 claim.
+
+**Analytic review:** Independently reconstructed common-slice and mixed-block weighted balance, first-factor exposure, strict separation for intrablock edges, all interblock edges and lost paired-anchor edges, generic common tail metric and independent scale support proof. Two nonauthor passes on shared-triangle construction. Pentagonal k5 certificate separately passed by two nonauthor reviewers, with an independent rational Gaussian sign substitution and independent Python/SymPy cofactor normal method.
+
+**Four-star triangular block checker:** exact rational Gram/positive kernel/rank, integer normal (49810205065080757,−17627088510875200,−102399381864189850). V8 PASS 12,553 determinant sign checks; 32/32 facets for full hulls; 24/24 first-factor facets, every label extreme; eight discrepancy spokes plus only paired anchors a2,b2 missing; c2 strict interior to triangle c0,c1,c3 (all four orientation tests −1); 288 graph perms/1 measured preserving/0 full. Independent rational Gaussian replay corroborated.
+
+**Five-star pentagonal block checker:** exact rational Grams with specified tail metric K5; V8 PASS dimension7,n15,90/90 facets,63,297 Bareiss determinant signs,120 unordered pair checks including diagonal, ten spoke discrepancies and no other missing edges, 3840 graph perms/1 measured preserving/0 full. Generic non-diagonal metric is fixed in certificate. Independent fresh Gaussian replay reproduced all counts. Independent broad cofactor method found 5575 independent seven-sets and 83,625 affine sign evaluations in each hull, the same 90/90 facets, exact ranks/inertia and 3840/1/0 permutations.
+
+**Prior:** Winter original conjecture; Stepho k3 prior; all-k cyclic family d2k−1 and earlier k4 d6 exact graph companion credited: https://github.com/blakestone-x/math/tree/c9d649f0e0dce41de48e4ce9e1e62295328f4bff/Geometry/Kelvin-Winter-Stepho-Chordal-Three-Discrepancy-Pointed-Polytope-Reconstruction-20261231/Four-Disjoint-Stars-Dimension-Six-Exact-Compression. No solver dependency for analytic glue. Exact certificates for fixed blocks supplied, not a floating-point search or formal-proof claim.
+
+Reproduce: pdflatex paper.tex twice; node checker-four-triangle.js; node checker-five-pentagon.js.
+
+
+Coordinator independently replayed both original exact JavaScript certificates and the separate SymPy nullspace/facet method for the four-star block (32/32 full facets, 24/24 first-factor facets, 808/808 and 485/485 affine hyperplanes, ranks6/6, permutation counts288/1/0) as well as the independent rational cofactor method for the five-star block (90/90 facets, 5,575 independent seven-label sets per hull, 83,625 sign evaluations each, rank7/7/10, permutations3840/1/0); outputs reproduced. A second cold reviewer independently substituted Gaussian determinant signs for the author's Bareiss algorithm, and separately found identity tail metric gives one full isometry, demonstrating the chosen non-diagonal metric is material. Root direct rolling90 recheck confirms Stepho's 31 December primary example is the k3 predecessor; no competing exact all-k claim found. External specialist review remains pending.
+
+Additional standalone reproduction: python triangular-independent.py; python k5-independent.py (SymPy dependency).

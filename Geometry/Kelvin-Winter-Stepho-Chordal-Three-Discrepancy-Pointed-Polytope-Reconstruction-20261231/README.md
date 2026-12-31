@@ -22,3 +22,5 @@ The manuscript credits Winter's original reconstruction question and Stepho's re
 **Exact counterexample families:** [All k disjoint-star discrepancies](All-K-Disjoint-Star-Cyclic-Counterexamples/) constructs nonisometric examples with n=3k, d=2k−1, discrepancy support exactly k disjoint two-edge stars and rank 2k, for every k≥3. Stepho's k=3 mechanism is prior; k≥4 is the new scope.
 
 **Fixed rank and dimension refinements:** [Every discrepancy-cover size at fixed rank six](Arbitrary-Discrepancy-Cover-Fixed-Rank-Six-Simplex-Wedge/) proves exact cover k with rank six, d=k+2, n=5k−6. [Four exact stars in dimension six](Four-Disjoint-Stars-Dimension-Six-Exact-Compression/) gives the twelve-vertex four-star example one dimension lower than the cyclic construction.
+
+**Dimension-efficient all-k family:** [Dimension k+2 on 3k vertices for every k≥3](All-K-Linear-Dimension-Efficient-Disjoint-Star-Collisions/) retains rank2k and exact k star discrepancies. The new pentagonal five-star block and mixing theorem cover all sizes; for k≥6 the common graph is complete multipartite triples, not merely missing stars. No minimal dimension claim.
