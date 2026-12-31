@@ -1,0 +1,7 @@
+# Completed independent verification
+
+The frozen complete proof is 16,064 bytes, SHA-256 `bd59e068b3745320a6d94fc9f38ee4e60cb080c03f0c427cb5198a741d636ba5`. The final PDF is 225,084 bytes, SHA-256 `74d67bd89c03350b96a9f275323363b4dbbe3460053f069efab583024dacb415`, and the LaTeX source is SHA-256 `73abaea9cee4625afed4eeee995fd142e4b2030ef88656a91d8a8ec08c19db86`.
+
+Four separate mathematical reconstructions completed successfully on December 31, 2026: the coordinating, combinatorics, source-priority, and discovery reviewers (all separate from the original proof author). The checks independently reconstructed the type-B Dunkl dilation, exact density and reset age, Ledoux–Rider and distant tridiagonal bounds, rare-age dominated convergence and logarithmic mixture, the sourced Hermite/Laguerre large-deviation scaling, and the trap-free variational saddle and limits. The final five-page PDF was compiled twice and visually checked. The completed source-priority screen checked the actual Biroli–Majumdar–Schehr Section IV question, Demni’s origin/type-B law, Ledoux–Rider Theorems 1–2, and Wang–Zeng v2 Eq. 2.61, with current/historical and repository source-ID searches. Classical renewal, radial Dunkl, Tracy–Widom, and reset-free large-deviation formulas are credited. The claim is scoped to the specified simultaneous-reset model and stated parameter ranges.
+
+The earlier frozen proof text was preserved verbatim as an immutable proof record; its request for an independent audit has been fulfilled by the completed checks above. It is not a pending candidate.
