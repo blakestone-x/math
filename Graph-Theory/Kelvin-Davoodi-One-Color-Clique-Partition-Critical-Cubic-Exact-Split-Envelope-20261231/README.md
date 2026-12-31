@@ -1,0 +1,7 @@
+# Sharp one-color clique-partition penalty transition
+Starting with the weighted clique dual in Davoodi (arXiv:2612.47431v1, Appendix A), we determine the exact cost formula on 0≤c≤√7/3, the zero threshold c≥2, the sharp cubic coefficient f(2−ε)=ε³/27+O(ε⁴), and an exact integer-parameter split-graph formula for every c sufficiently close to 2 from below. The resulting large-order then near-complete-density law is α−α^(3/2)+O(α²), where α is the missing-edge fraction. Its lower bound is the classical Erdős–Faudree–Ordman split-graph estimate, explicitly credited; the new contribution is the sharp matching universal upper and exact near-critical dual phase.
+
+No all-middle-cost formula, finite-order extremizer classification, simultaneous α_n rate, or solution of the complementary sum/product conjectures is claimed. Two nonauthor analytic audits passed. Primary source: https://arxiv.org/abs/2612.47431v1.
+
+See paper.tex; two source companion preprints were listed in preparation and remain unavailable for direct comparison. No external peer-review acceptance claim.
+
