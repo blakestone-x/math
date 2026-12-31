@@ -1,0 +1,96 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\title{A sharp minimal-separator bound for domination and packing in chordal graphs}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a connected chordal graph $G$, let $s$ be the maximum cardinality of an inclusion-minimal vertex separator, with $s=1$ if no separator exists. We prove that the domination number and closed-neighborhood packing number obey $\gamma(G)\le s\rho(G)$. More generally, the same inequality holds for the relative domination and packing of any prescribed vertex set, and a greedy algorithm constructs the two competing certificates simultaneously. This replaces a bound in terms of treewidth by one in terms of clique-tree adhesion, which can be arbitrarily smaller. The factor $s$ is attained for every $s\ge1$. The maximal outerplanar factor-two inequality is a known corollary of the 2025 work of Bonamy, Csik\'os, Gujgiczer and Yuditsky; the present argument gives a separator-sensitive strengthening for chordal graphs.
+\end{abstract}
+
+\section{Statement and context}
+All graphs are finite and simple. We use $N_G[v]$ for the closed neighborhood of $v$. For a target set $X\subseteq V(G)$ define
+\[
+\begin{aligned}
+\gamma_G(X)&=\min\{|D|:D\subseteq V(G),\ X\subseteq N_G[D]\},\\
+\rho_G(X)&=\max\{|P|:P\subseteq X,\ N_G[u]\cap N_G[v]=\varnothing\ (u\ne v\in P)\}.
+\end{aligned}
+\]
+The packing condition is precisely $\dist_G(u,v)\ge3$. In particular, the distances are in the original graph, and the dominating set may use vertices outside $X$. For $X=V(G)$ these are the ordinary domination and packing numbers $\gamma(G),\rho(G)$.
+
+G\'omez and Guti\'errez \cite{GG} proved a factor-three bound for maximal outerplanar graphs and asked in Conjecture~3 for the factor two. Bonamy, Csik\'os, Gujgiczer and Yuditsky \cite[Theorems~1.9 and~3.1]{BCGY} subsequently proved a factor $k$ bound for graphs of treewidth at most $k\ge1$, including a relative variant; this already settles that conjecture. Their treewidth proof uses a chordal completion with maximal clique size at most $k+1$. We retain this established result and replace the controlling parameter for chordal graphs by the size of their minimal separators, without a bound on their clique number.
+
+A clique tree is a tree $T$ whose bags $B_t$ are all maximal cliques of a chordal graph $G$, with the nodes containing each vertex forming a nonempty connected subtree. This standard characterization is recalled in \cite{BP}. A separator $S$ is called minimal if it is inclusion-minimal among vertex sets separating some pair $u,v\notin S$. It need not be a separator of minimum cardinality.
+
+\begin{theorem}\label{main}
+Let $G$ be a nonempty connected chordal graph and set
+\[
+s(G)=\max\bigl(\{1\}\cup\{|S|: S\text{ is a minimal vertex separator of }G\}\bigr).
+\]
+For every $X\subseteq V(G)$, there is a polynomial-time algorithm constructing a dominating set $D$ for $X$ and a packing $P\subseteq X$ such that $|D|\le s(G)|P|$. In particular,
+\[\gamma_G(X)\le s(G)\rho_G(X).\]
+For each integer $s\ge1$ there is a connected chordal graph of parameter $s(G)=s$ with $\gamma(G)=s\rho(G)$.
+\end{theorem}
+The parameter may be arbitrarily smaller than treewidth. For example, start with the six-vertex three-sun, and attach a clique of arbitrary order by identifying one vertex of that clique with one vertex of the sun. The clique-tree adhesion is at most two, its maximum is two, and the clique number is unbounded. The bound applies also to disconnected chordal graphs by taking the maximum of the component parameters.
+
+\section{Separators and clique trees}
+For each vertex $v$ write $T_v=\{t:v\in B_t\}$. Each edge $vw$ of $G$ is in a maximal clique, so $T_v\cap T_w$ is nonempty.
+\begin{lemma}\label{sep}
+For any clique tree $T$ of a connected chordal graph, its distinct edge labels $B_t\cap B_{t'}$ for $tt'\in E(T)$ are exactly the minimal vertex separators. In particular the maximum label size is independent of the clique tree.
+\end{lemma}
+\begin{proof}
+Delete a tree edge $tt'$ and let $T_1,T_2$ be its two components. Put $A=B_t\cap B_{t'}$. Every vertex whose containing subtree meets both components belongs to $A$, by connectedness, and conversely. The remaining vertices partition into $U,W$ according to which component contains their entire subtree. There are no $G$-edges between $U$ and $W$, because every edge belongs to a bag. Distinct maximal cliques are incomparable, so choose $u\in B_t\setminus A$ and $v\in B_{t'}\setminus A$. They belong to $U,W$, respectively, and each is adjacent to every member of $A$. Therefore $A$ separates them, and keeping even a single member of $A$ gives a $u$--$v$ path of length two. This also shows $A\ne\varnothing$, since $G$ is connected.
+
+Conversely, suppose $S$ minimally separates $u,v$. Choose bags containing $u$ and $v$ and consider the path between them in $T$. If each consecutive bag intersection on the path contains a vertex outside $S$, choose one such vertex from every intersection. Consecutive choices belong to a common clique; together with $u,v$ they give a walk avoiding $S$ (consecutive equal vertices may be suppressed). This is impossible. Some edge label $A$ on the path thus satisfies $A\subseteq S$. Since $u,v\notin A$, their entire containing subtrees lie on opposite sides of that edge. They are separated by $A$, and minimality implies $A=S$.
+\end{proof}
+
+\section{Greedy proof}
+Root a clique tree $T$ at an arbitrary node $r$. For a vertex $v$, define
+\[
+Q_v=\bigcup_{w\in N_G[v]} T_w.
+\]
+This is a nonempty connected subtree since each $T_w$ in the union intersects $T_v$. Let $a(v)$ be its unique node of smallest depth in the rooted tree; it is an ancestor of all nodes of $Q_v$. We need the following simple fact. If $Q_v\cap Q_u\ne\varnothing$ and $a(u)$ has depth at most that of $a(v)$, then $a(v)\in Q_u$. Indeed both tops are ancestors of any common node, so $a(v)$ lies on the tree path from $a(u)$ to that node.
+
+\begin{proof}[Proof of the inequality in Theorem~\ref{main}]
+Start with active set $X'=X$ and empty $D,P$. At each iteration choose $v\in X'$ for which $t=a(v)$ has maximum depth among active vertices.
+
+If $t\ne r$, then $v\notin B_t$: otherwise the nonempty intersection of $B_t$ with its parent bag contains some $w\in N_G[v]$, putting the parent in $Q_v$, a contradiction. If $t=r$, every active vertex has top $r$. If all active vertices belong to $B_r$, put any one of them in both $D$ and $P$ and terminate. It dominates the whole active set, since $B_r$ is a clique. In the remaining root case choose any active vertex outside $B_r$, still with maximum-depth top.
+
+We now have $v\notin B_t$. Its connected subtree $T_v\subseteq Q_v$ lies wholly in a child branch of $t$, entered by an edge $tt'$. Set $A=B_t\cap B_{t'}$ and partition $V(G)=U\dot\cup A\dot\cup W$ as in Lemma~\ref{sep}, with $U$ on the $t'$ side; $v\in U$. We claim that $A$ dominates every active vertex $u$ with $\dist_G(u,v)\le2$.
+
+For such $u$, there is a vertex $w\in N_G[u]\cap N_G[v]$. Hence $Q_u\cap Q_v$ contains $T_w$, and the maximum-depth choice of $t$ gives $t\in Q_u$. Thus $N_G[u]$ intersects $B_t$. If $u\in U$, its closed neighborhood cannot meet the part $B_t\setminus A\subseteq W$, so it intersects $A$. If $u\in A$ the claim is immediate. Finally, if $u\in W$, any $u$--$v$ path of length at most two must meet $A$; as its endpoints lie outside $A$, its middle vertex belongs to $A$, so again $u$ is dominated by $A$.
+
+Put $v$ in $P$ and add $A$ to $D$. Remove from $X'$ every vertex of distance at most two from $v$ in $G$. All removed vertices are dominated, and future selected packing vertices are at distance at least three from $v$. Each iteration removes at least $v$ and adds at most $s(G)$ vertices to $D$ by Lemma~\ref{sep}. The exceptional terminating root step adds exactly one vertex. Upon termination, $D$ dominates $X$, $P\subseteq X$ is a packing, and $|D|\le s(G)|P|$, as desired.
+
+Maximal cliques and a clique tree are computable in polynomial time, for example by a perfect elimination order followed by a maximum-weight spanning tree of the clique intersection graph. The rooted depths, $Q_v$ and all pairwise distances can be precomputed, and the loop performs at most $|X|$ iterations of polynomial work.
+\end{proof}
+
+\section{Sharpness and consequences}
+\begin{proof}[Proof of sharpness in Theorem~\ref{main}]
+For $s\ge2$, take a clique $C$ of size $2s-1$. For every $s$-subset $A\subset C$ introduce a distinct vertex $v_A$ with neighborhood precisely $A$, making all the new vertices independent. The maximal cliques are $C$ and the sets $A\cup\{v_A\}$; a clique tree is the star with central bag $C$ and these other cliques as leaf bags. Every tree-edge intersection has cardinality $s$, so $s(G)=s$. Any two $s$-subsets of $C$ intersect, and $C$ is complete; consequently the graph has diameter two, giving $\rho(G)=1$.
+
+Any leaf-type vertex $v_A$ in a dominating set can be replaced by any $a\in A$, since $N_G[v_A]\subseteq N_G[a]$. Thus a minimum dominating set may be chosen inside $C$. Such a set dominates if and only if it intersects every $s$-subset of $C$, which holds if and only if it has cardinality at least $s$. Hence $\gamma(G)=s$. For $s=1$ the three-vertex path has parameter one and $\gamma=\rho=1$.
+\end{proof}
+
+\begin{corollary}
+Every connected noncomplete chordal graph satisfies $\gamma_G(X)\le(\omega(G)-1)\rho_G(X)$ for every $X$. Every maximal outerplanar graph satisfies $\gamma(G)\le2\rho(G)$, and this constant is sharp.
+\end{corollary}
+\begin{proof}
+Distinct maximal cliques intersect in at most $\omega(G)-1$ vertices. For a maximal outerplanar graph of order at least three, the bounded triangles in a plane triangulation of the polygon are its maximal cliques; their weak dual is a tree and the triangles containing any given vertex form a connected path. Their intersections along tree edges consist of two vertices, hence $s(G)\le2$. Graphs of smaller order are complete connected graphs. The sharpness example for $s=2$ is the three-sun, itself maximal outerplanar and already observed by G\'omez and Guti\'errez \cite{GG}. The factor-two corollary is not a first resolution of their conjecture: it follows from the 2025 treewidth result \cite{BCGY}.
+\end{proof}
+
+\paragraph{Scope.} The new parameter bound uses actual clique bags, not arbitrary tree decomposition bags of a nonchordal graph. The known treewidth bound remains applicable to all graphs. We do not assert any improvement on the unrelated maximum-degree conjecture, nor on the sharp general dependence on treewidth. The relative formulation is included to state the algorithm's full scope, not as a separate priority claim over the general relative treewidth theorem.
+
+\begin{thebibliography}{9}
+\bibitem{GG} R. G\'omez and J. Guti\'errez, Domination and packing in graphs, \emph{Discrete Mathematics} 348 (2025), 114393. \href{https://doi.org/10.1016/j.disc.2025.114393}{doi:10.1016/j.disc.2025.114393}; \href{https://arxiv.org/html/2402.05088v2}{arXiv:2402.05088v2}, Section~5.
+\bibitem{BCGY} M. Bonamy, M. Csik\'os, A. Gujgiczer and Y. Yuditsky, On graph classes with constant domination-packing ratio, \href{https://arxiv.org/html/2503.05562v1}{arXiv:2503.05562v1}, 7 March 2025, Theorems~1.9 and~3.1.
+\bibitem{BP} J. R. S. Blair and B. Peyton, An introduction to chordal graphs and clique trees, in \emph{Graph Theory and Sparse Matrix Computation}, IMA Volumes in Mathematics and its Applications 56, Springer, 1993, pp.~1--29.
+\end{thebibliography}
+\end{document}
