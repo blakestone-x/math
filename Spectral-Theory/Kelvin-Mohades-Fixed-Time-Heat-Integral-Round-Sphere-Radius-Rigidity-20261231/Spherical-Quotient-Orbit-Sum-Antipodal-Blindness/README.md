@@ -1,0 +1,5 @@
+# Spherical space-form geodesic heat integrals and antipodal blindness
+
+Exact orbit-circle sum for primitive geodesics of every finite free round spherical quotient; minimum equals the sphere value iff the group is cyclic, with an explicit minimizing-circle parameterization. More strongly, any odd-order free orthogonal action and its antipodal extension give nonisometric quotients of volume ratio two with identical complete sets of primitive and iterated closed-geodesic heat integrals at every observation time. This negatively answers unrestricted Mohades Open Problem 6.3.
+
+No scale-monotonicity novelty (Hamilton 1993 explicitly credited), no arbitrary parametrized-point multiplicity claim, and no reconstruction of projective deck image. Source [arXiv:2611.29403v2](https://arxiv.org/abs/2611.29403v2). Compile TeX twice with pdflatex.

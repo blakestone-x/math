@@ -1,0 +1,5 @@
+# Pairwise time-collision dichotomy for unmarked flat-torus heat data
+
+For any fixed two lattices, either their multisets of entire directional analytic curves coincide and every time has identical data, or only finitely many collision times occur in each [ε,∞). Thus every nonisospectral pair (in particular every distinct real 3-torus pair by Schiemann) separates at all sufficiently large times and outside a locally finite exceptional set; prescribed countable nonisospectral families simultaneously separate outside a countable set.
+
+Source Mohades Theorem 5.1 already uses analytic nonidentity for Milnor's pair; Gajula separately claims every-positive-time distinction for that pair. New is general profile multiplicity dichotomy with finite-away-from-zero exceptions. No universal fixed time for uncountably many tori. [Source](https://arxiv.org/abs/2611.29403v2). Compile TeX twice using pdflatex.
