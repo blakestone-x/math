@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The complement of the Say--Yakaryilmaz language $L_1$ is context-free}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Open Problem 1 of Say and Yakaryilmaz (2011) affirmatively. The complement of their language $L_1$ is a union of four deterministic real-time one-counter languages. This additionally gives a probabilistic real-time one-counter recognizer of $L_1$ with perfect completeness and nonmember acceptance at most $3/4$, or two-sided error at most $3/7$.
+\end{abstract}
+\section{Definition}
+We use exactly the alphabet and projections of \cite[Fig.~1, Sect.~3]{sy}. Set $\Sigma=\{a,b,0,1,2,3,4,5\}$. For a word $w$, let
+\[
+ d_A=|w|_0-|w|_1,\quad e_A=|w|_2,\qquad
+ d_B=|w|_3-|w|_4,\quad e_B=|w|_5.
+\]
+The $A$-projection erases all letters outside $\{0,1,2,a\}$. Call it valid if it belongs to $\{0,1\}^*a\{2\}^*$. Define $A_1$ by validity and $d_A=0$, and $A_2$ by validity, $e_A>0$ and $d_A=e_A$. Put $A_3=\Sigma^*\setminus(A_1\cup A_2)$. Define $B_1,B_2,B_3$ analogously with $0,1,2,a$ replaced by $3,4,5,b$. The layers in each family partition $\Sigma^*$, including malformed projections. The source language is
+\[
+ L_1=(A_1\cap B_2)\cup(A_2\cap B_1).
+\]
+The question of whether its complement is context-free is Open Problem 1 of \cite{sy}.
+
+\begin{theorem}
+The complement of $L_1$ is a union of four deterministic real-time one-counter languages. In particular, it is context-free.
+\end{theorem}
+\begin{proof}
+Define
+\[
+ D_0=\{w:d_A=d_B\},\qquad
+ D_2=\{w:e_A>0,\ e_B>0,\ d_A-e_A=d_B-e_B\}.
+\]
+We claim the exact identity
+\[
+ \boxed{\Sigma^*\setminus L_1=A_3\cup B_3\cup D_0\cup D_2.}
+\]
+Neither $A_3$ nor $B_3$ can contain a member of $L_1$. In the two allowed type pairs $(1,2)$ and $(2,1)$, the counts $(d_A,d_B)$ are $(0,e_B)$ or $(e_A,0)$, respectively, with the nonzero component positive. Thus $D_0$ misses $L_1$. Subject to the guards $e_A,e_B>0$, the two residual counts on these same type pairs are $(-e_A,0)$ and $(0,-e_B)$, respectively. Hence $D_2$ also misses $L_1$.
+
+Conversely, a nonmember outside $A_3\cup B_3$ must have type pair $(1,1)$ or $(2,2)$. In the first case both difference counts vanish, and in the second both residual counts vanish with positive suffix lengths. This establishes the identity.
+
+We now describe the deterministic real-time one-counter checkers, using the exact signed-counter model in \cite[Sect.~2]{sy}. The counter starts at zero, can be changed by $-1,0,+1$ at a step, and its zero status can be tested before each update. Every transition consumes one symbol, including endmarkers.
+
+For $A_3$, ignore letters in the other projection, verify the projected phase syntax in finite control, and accumulate $d_A$ before the unique delimiter $a$. At that delimiter test whether the counter is zero. If so, enter a type-1 candidate mode and ignore every legal suffix letter $2$. Otherwise enter a type-2 candidate mode, decrement on every legal $2$, and record whether any has occurred. At the right endmarker, a syntactically valid type-1 candidate is type 1. A syntactically valid type-2 candidate is type 2 precisely when its counter is zero and its occurrence flag is true. Any other case is type 3, including missing delimiters, extra delimiters or letters in the wrong phase. Accept exactly type 3. A permanent type-3 state consumes remaining input with zero updates. The $B_3$ checker is identical after relabelling.
+
+For $D_0$, increment on $0,4$, decrement on $1,3$, and use zero updates otherwise. Test zero at the right endmarker. For $D_2$, additionally decrement on $2$, increment on $5$, and maintain two Boolean flags for occurrence of $2$ and $5$. Accept exactly when both flags hold and the final counter is zero.
+
+The nondeterministic union chooses one branch at the left endmarker, with no counter change. A signed counter is simulable by a pushdown stack storing its magnitude together with a finite sign state (a distinguished bottommost data symbol allows zero to be detected after a pop). Thus all four branches, and their union, are context-free.
+\end{proof}
+
+\section{Probabilistic consequence}
+\begin{theorem}
+There is a probabilistic real-time one-counter automaton accepting every member of $L_1$ with probability one and every nonmember with probability at most $3/4$. There is also one recognizing $L_1$ with two-sided error at most $3/7$.
+\end{theorem}
+\begin{proof}
+Choose one of the four deterministic complement checkers uniformly on the left endmarker. Reverse its final outcome. All four checkers reject every member of $L_1$, while at least one accepts every nonmember, by the identity above. The reversed outcomes therefore have the first stated probabilities. At the right endmarker replace a would-be accepting outcome by acceptance with independent probability $4/7$. This makes member acceptance $4/7$, and nonmember acceptance at most $(4/7)(3/4)=3/7$. This is two-sided bounded error under the source definition.
+\end{proof}
+
+The perfect-completeness statement uses negative one-sided error; it does not assert perfect soundness. The result answers the source's complement question without claiming an optimal error bound or disturbing its separate perfect-soundness quantum result for $L_3$.
+
+\begin{thebibliography}{9}
+\bibitem{sy} A. C. Cem Say and A. Yakaryilmaz, \emph{Quantum counter automata}, International Journal of Foundations of Computer Science (2012), DOI \href{https://doi.org/10.1142/S012905411250013X}{10.1142/S012905411250013X}; arXiv:1105.0165v2 (2011), \url{https://arxiv.org/abs/1105.0165v2}.
+\end{thebibliography}
+\end{document}
