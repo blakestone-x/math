@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\NN}{\mathcal N}
+\title{Fluctuations and random occupation phases of vanishing-step stochastic approximation}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study normalized occupation measures of a dissipative stochastic approximation with polynomially decreasing steps. Weighted occupation statistics of finitely many smooth tests have an Ornstein--Uhlenbeck functional fluctuation limit throughout the regular regime; the corresponding unweighted statistics have a different variance clock for subharmonic steps. At harmonic steps the unweighted normalized occupation measure instead converges to a random exponentially weighted past of a stationary Ornstein--Uhlenbeck process. In a symmetric critical class the logarithmic-time Brownian limit gives an integrated Brownian-square iteration-energy law and two distinct random normalized occupation limits. Below the critical harmonic drift a random slow amplitude gives a random Dirac occupation limit and the exact polynomial energy normalization. These identify fluctuation laws and random-measure phases beyond existing quadratic strong laws and upper Wasserstein bounds, under explicit dissipativity and moment conditions.
+\end{abstract}
+
+\section{Setting and prior results}
+Katselis \cite[Theorems 1--2]{K} studies unnormalized stochastic approximation occupation measures, proves convergence to a point in Wasserstein distance and derives expectation upper bounds. Remark 6 identifies a harmonic endpoint at which the regular stepsize estimate fails. The Gaussian marginal limits and the small/critical harmonic spectral regimes of stochastic approximation are classical \cite{Fabian,Duflo}. Pelletier \cite{Pel98,Pel99} establishes a quadratic strong law and almost-sure Gaussian empirical laws under suitable normalizations, and C\'enac \cite{Cenac} extends the moment convergence. We do not claim these laws as new. The Poisson-equation method for invariant-law approximation of decreasing-step Euler schemes also has established precedent \cite{LP}. Here we determine finite-test \emph{fluctuations} of the normalized stochastic approximation occupation statistics on their two different clocks, and the random occupation and integrated-energy limits in the harmonic regimes. Our assumptions below are deliberately stronger than the source's Lyapunov conditions.
+
+Translate the equilibrium to zero and consider
+\[
+ X_{k+1}=X_k+a_k(h(X_k)+\xi_{k+1}),\qquad a_k=a(k+1)^{-\gamma},\quad
+ a>0,\quad 1/2<\gamma\le1.
+\]
+Assume $h(0)=0$, $h$ globally Lipschitz, and $\langle x,h(x)\rangle\le-\lambda|x|^2$ for some $\lambda>0$. Write $A=Dh(0)$, and assume $|h(x)-Ax|\le C|x|^2$ near zero (global Lipschitzness extends the bound to all $x$ with another constant). On an adapted filtration the noise is a martingale difference and
+\[
+ \E(|\xi_{k+1}|^8\mid\mathcal F_k)\le C,\qquad
+ Q_k=\E(\xi_{k+1}\xi_{k+1}^\top\mid\mathcal F_k),\qquad
+ |Q_k-Q|\le C|X_k|
+\]
+for a deterministic positive semidefinite $Q$, and $\E |X_0|^8<\infty$. The covariance bound need only be assumed locally because the uniform moment assumption controls it outside a fixed neighborhood. No independence of noise increments is required. Set
+\[
+ T_n=\sum_{k<n}a_k,\qquad B_n=\sum_{k<n}a_k^{-1}.
+\]
+The count occupation is $\mu_n=n^{-1}\sum_{k<n}\delta_{X_k}$; the weighted law is $\widetilde\mu_n=T_n^{-1}\sum_{k<n}a_k\delta_{X_k}$. In particular $n W_2^2(\mu_n,\delta_0)=\sum_{k<n}|X_k|^2$. We also use these same two clocks for appropriately normalized iterates. All claims of random measure convergence below concern the $W_2$ topology on probability measures with finite second moment.
+
+\section{The regular regime and the two occupation clocks}
+In this section suppose either $\gamma<1$, or $\gamma=1$ with $2a\lambda>1$. Define $Y_k=X_k/\sqrt{a_k}$ and
+\[
+ H=A+\frac{\mathbf 1_{\{\gamma=1\}}}{2a}I,\qquad
+ \Sigma=\int_0^\infty e^{tH}Qe^{tH^\top}dt,\qquad
+ \nu=\NN(0,\Sigma).
+\]
+The matrix $H$ is Hurwitz by the dissipativity hypothesis. Let $U$ be the stationary centered Ornstein--Uhlenbeck process with drift matrix $H$ and covariance intensity $Q$. For a test $f$ in $C_b^4(\R^d)$ (bounded function and derivatives through order four) or a quadratic form $f(y)=y^\top R y$, $R=R^\top$, let $u_f$ solve
+\[
+ \mathcal L u_f=f-\nu(f),\qquad
+ \mathcal L u=\nabla u^\top H y+\tfrac12\operatorname{tr}(Q\nabla^2u).
+\]
+For example $u_f=-\int_0^\infty(P_t f-\nu(f))dt$ using the OU semigroup, and for a quadratic test $u_f(y)=-y^\top P_f y$ with $H^\top P_f+P_f H=-R$, since $\operatorname{tr}(P_f Q)=\nu(f)$. Define
+\[
+ \mathcal C_{fg}=\int \nabla u_f(y)^\top Q\nabla u_g(y)\,d\nu(y).
+\]
+A joint finite collection of such tests has a positive semidefinite covariance matrix $\mathcal C$, possibly singular.
+
+\begin{theorem}[Weighted fluctuation limit]\label{thm:weighted}
+The weighted normalized law $T_n^{-1}\sum_{k<n}a_k\delta_{Y_k}$ converges in probability to $\nu$ in $W_2$. For any finite collection of the indicated tests, let $j_n(t)=\max\{j\le n:T_j\le tT_n\}$, $0\le t\le1$. Then the vector processes
+\[
+ \frac1{\sqrt{T_n}}\sum_{k<j_n(t)}a_k[f(Y_k)-\nu(f)]
+\]
+converge to a Brownian vector with covariance $\mathcal C\min(s,t)$. In particular with $P$ solving $H^\top P+P H=-I$,
+\begin{equation}\label{eq:energy}
+ \frac{\sum_{k<n}|X_k|^2-T_n\operatorname{tr}\Sigma}{\sqrt{T_n}}
+ \ \Rightarrow\ \NN(0,4\operatorname{tr}(PQP\Sigma)).
+\end{equation}
+Thus $n W_2^2(\mu_n,\delta_0)/T_n\to\operatorname{tr}\Sigma$ in probability. Also the algorithmic-time integrated unnormalized energy $\sum_k a_k |X_k|^2$ is finite almost surely and in $L^1$; the continuous interpolation has finite total integrated energy as well. These are random total energies, not universal positive constants.
+\end{theorem}
+
+\begin{theorem}[Unweighted normalized phase]\label{thm:unweighted}
+If $\gamma<1$, the unweighted normalized empirical measure $n^{-1}\sum_{k<n}\delta_{Y_k}$ converges in probability to $\nu$ in $W_2$. With $b_n(t)=\max\{j\le n:B_j\le tB_n\}$, its test fluctuation processes
+\[
+ B_n^{-1/2}\sum_{k<b_n(t)}[f(Y_k)-\nu(f)]
+\]
+converge to the same Brownian vector as above. Equivalently the ordinary iteration-fraction time $s$ gives Brownian time $s^{1+\gamma}$ for these unweighted sums, and $s^{1-\gamma}$ for the weighted sums in Theorem~\ref{thm:weighted}.
+
+If $\gamma=1$ and $2a\lambda>1$, instead
+\begin{equation}\label{eq:randomOU}
+ \frac1n\sum_{k<n}\delta_{Y_k}\ \Rightarrow\
+ \int_0^\infty e^{-t}\delta_{U(-at)}\,dt
+\end{equation}
+in $W_2$, where $U$ is realized on the whole time line as a stationary OU process. This is a random measure whenever $Q\ne0$.
+\end{theorem}
+The functional CLTs are for finitely many tests, not for a measure-indexed empirical process. All process convergence statements below can be read in Skorokhod topology with continuous limiting paths.
+
+\subsection{Moments and a clock-scale maximum}
+We first show $\E|X_k|^{2r}\le C_r a_k^r$ for $1\le r\le4$. For a deterministic step $x+a_k h(x)$ its squared norm is at most $(1-2\lambda a_k+C a_k^2)|x|^2$. Expand the even power $2r$ after adding $a_k\xi_{k+1}$. The conditional first-order term vanishes, and the higher terms are bounded in expectation by $C\sum_{j=2}^{2r}a_k^j\E|X_k|^{2r-j}$. By induction on $r$ (and interpolation for odd lower moments), this is $O(a_k^{r+1})$. The contraction coefficient is $1-2r\lambda a_k+O(a_k^2)$. Comparing with
+$a_{k+1}^r/a_k^r=1-r\gamma/(k+1)+O((k+1)^{-2})$ gives a strict contraction slack of order $a_k$ in the stated regular regimes. Induction with a sufficiently large constant proves the moment bound, including finite initial terms. In particular $\sup_k\E|Y_k|^8<\infty$.
+
+We will need a stronger maximal bound than a union over individual iterations. Write $r_k=\sqrt{a_k/a_{k+1}}=1+\gamma/[2(k+1)]+O((k+1)^{-2})$. The exact normalized increment is
+\begin{equation}\label{eq:inc}
+ Y_{k+1}-Y_k=(r_k-1)Y_k+a_k r_k\frac{h(\sqrt{a_k}Y_k)}{\sqrt{a_k}}
+     +\sqrt{a_k}r_k\xi_{k+1}.
+\end{equation}
+Its deterministic drift in absolute value is bounded by $Ca_k|Y_k|$. On every deterministic index interval of algorithmic-time length at most a fixed constant, the martingale sum of the last terms has a uniformly bounded eighth maximal moment, by martingale moment and maximal inequalities, since its coefficient squares sum to a bounded quantity and its conditional eighth moments are bounded accordingly. Discrete Gronwall applied to \eqref{eq:inc}, together with the eighth moment at the start, gives a uniform eighth moment bound for the supremum of $Y_k$ over each such interval. Partition the clock into unit intervals (allowing one mesh-step overshoot, which is uniformly bounded). There are $O(1+T_n)$ intervals. A union bound over these intervals yields
+\begin{equation}\label{eq:max}
+ \max_{k\le n}|Y_k|^2/\sqrt{T_n}\longrightarrow0\quad\text{in probability}.
+\end{equation}
+This remains true at the harmonic logarithmic clock; no union bound over all $n$ independent normal approximations is used.
+
+\subsection{Poisson equation expansion}
+The following decomposition also applies to intermediate bracket tests whose derivatives through order three are bounded by $C(1+|y|^2)$. For such $f$, synchronous OU contraction gives convergence of the Poisson integral, $|u_f(y)|\le C(1+|y|^3)$, and derivatives of orders one through three bounded by $C(1+|y|^2)$. These facts follow from the semigroup representation: the derivatives carry factors of the exponentially decaying $e^{tH}$, and the coupled stationary and nonstationary processes have bounded Gaussian moments and exponentially decreasing difference. The generator identity follows from that representation. If $f\in C_b^4$, all derivatives through order four of $u_f$ are bounded and $u_f$ grows at most linearly; for quadratic tests the solution is itself quadratic as stated.
+
+The deterministic part of \eqref{eq:inc} is $a_k H Y_k+\eta_k$ with
+\[
+ |\eta_k|\le C\bigl[(a_k/(k+1)+\beta_k)|Y_k|+a_k^{3/2}|Y_k|^2\bigr],\qquad
+ \beta_k=\begin{cases}O((k+1)^{-1})&\gamma<1,\\ O((k+1)^{-2})&\gamma=1.\end{cases}
+\]
+In particular at the harmonic endpoint the term $a_kY_k/(2a)$ is included in $H$ and the remaining clock correction is summable. Taylor expansion to second order now yields
+\begin{align}
+ u_f(Y_{k+1})-u_f(Y_k)
+ ={}&a_k(f(Y_k)-\nu(f))+\sqrt{a_k}\nabla u_f(Y_k)^\top\xi_{k+1}
+       +Z^f_{k+1}+\epsilon^f_{k+1}, \label{eq:pois}\\
+ Z^f_{k+1}={}&\tfrac12 a_k[
+ \xi_{k+1}^\top\nabla^2u_f(Y_k)\xi_{k+1}
+       -\operatorname{tr}(Q_k\nabla^2u_f(Y_k))].
+ \notag
+\end{align}
+The latter $Z^f$ is a martingale difference of second moment $O(a_k^2)$. We have
+\begin{equation}\label{eq:eps}
+ \E|\epsilon^f_{k+1}|\le C(a_k^{3/2}+\beta_k+\sqrt{a_k}/(k+1)).
+\end{equation}
+Indeed the drift correction gives the stated $\eta_k$ bounds, replacement of $r_k$ by one costs the last summable term, and the covariance replacement costs $Ca_k^{3/2}\E[(1+|Y_k|^2)|Y_k|]$. The quadratic drift and drift-noise cross terms are $O(a_k^{3/2})$ in expectation. For the third Taylor remainder use
+$C|\Delta Y_k|^3(1+|Y_k|^2+|\Delta Y_k|^2)$ and the absolute bound
+$|\Delta Y_k|\le Ca_k|Y_k|+C\sqrt{a_k}|\xi_{k+1}|$. Uniform eighth moments and the conditional noise moment bound justify each expected estimate, including the mixed products.
+
+For $\gamma<1$, $\sum_{k<n}\beta_k=O(\log n)$ and $\sum_{k<n}a_k^{3/2}=O(1+\log n+n^{(1-3\gamma/2)_+})=o(\sqrt{T_n})$, since $\gamma>1/2$. For $\gamma=1$ both sums are bounded. The third term in \eqref{eq:eps} is always summable. Summing \eqref{eq:pois}, using \eqref{eq:max} for the target tests (linear or quadratic growth of $u_f$), shows the weighted fluctuation process equals, up to uniform $o_{\mathbb P}(1)$, the negative of
+\[
+ T_n^{-1/2}\sum_{k<j_n(t)}\sqrt{a_k}\nabla u_f(Y_k)^\top\xi_{k+1}.
+\]
+The martingale made of the $Z^f$ terms is negligible uniformly by $\sum a_k^2<\infty$, and the absolute remainder sum is negligible by \eqref{eq:eps}.
+
+For its predictable covariance, the bracket integrands
+$g_{fg}=\nabla u_f^\top Q\nabla u_g$ have derivatives through order three of polynomial growth at most degree two for our test class. Apply \eqref{eq:pois} to these $g$ and divide by the total algorithmic time. At any fixed clock endpoint the boundary terms are bounded in $L^1$ before normalization, the leading martingale has variance $O(T_n)$, and the other errors have the preceding bounds. It follows that $T_n^{-1}\sum_{k<j_n(t)}a_k g_{fg}(Y_k)\to t\nu(g_{fg})$ in probability. For diagonal terms the sums are nondecreasing and the limit continuous, so convergence is uniform in $t$; polarization gives the cross terms. Replacing $Q_k$ by $Q$ costs $O(\sum a_k^{3/2}/T_n)$ in expectation. Lindeberg holds by conditional fourth moments, since $\sum a_k^2/T_n^2\to0$ and the gradient of the target test grows at most linearly. The functional martingale CLT proves the weighted limit.
+
+The weighted measure convergence follows first for smooth bounded separating tests by the LLN implied by the fluctuation estimate, and in $W_2$ by tightness of the random measures and convergence of second moments. In detail, the expected eighth moments of the random empirical measures are uniformly bounded, so the sets with bounded eighth moment are relatively compact in $W_2$ and contain them with arbitrarily high probability. Every limit has the specified deterministic integrals for a countable smooth separating family, and second moment $\nu(|y|^2)$. This proves convergence in probability to $\nu$. The quadratic test gives \eqref{eq:energy} with $\nabla u=-2Py$ and variance $4\operatorname{tr}(PQP\Sigma)$. Finite algorithmic-time unnormalized energy follows from $\sum a_k\E |X_k|^2=O(\sum a_k^2)<\infty$; for the piecewise linear path the contribution on an interval is at most $a_k(|X_k|^2+|X_{k+1}|^2)$. This proves Theorem~\ref{thm:weighted}.
+
+\subsection{Unweighted fluctuations for \texorpdfstring{$\gamma<1$}{gamma<1}}
+Multiply \eqref{eq:pois} by $a_k^{-1}$. The telescoping part is bounded in absolute value uniformly up to $n$ by $C a_n^{-1}\max_{k\le n}|u_f(Y_k)|$, by summation by parts. Dividing by $\sqrt{B_n}\asymp n^{(1+\gamma)/2}$ makes it negligible by \eqref{eq:max}, since $a_n^{-1}/\sqrt{B_n}\asymp n^{-(1-\gamma)/2}\asymp T_n^{-1/2}$. The rescaled $Z^f/a_k$ martingale has variance $O(n)$ and is negligible at scale $\sqrt{B_n}$. The expected sum of absolute remainders after division by $a_k$ is $O(1+n^{1-\gamma/2}+n^\gamma)$, which is $o(\sqrt{B_n})$ by $1/2<\gamma<1$. Thus the unweighted fluctuation is the negative of
+$B_n^{-1/2}\sum_{k<b_n(t)}a_k^{-1/2}\nabla u_f(Y_k)^\top\xi_{k+1}$ plus a uniform negligible error.
+
+For its bracket we need $a_k^{-1}$-weighted LLNs for $g_{fg}$. Apply \eqref{eq:pois} to $g$ multiplied by $a_k^{-2}$. At a fixed endpoint the boundary $L^1$ bound is $O(a_n^{-2})$ by summation by parts; divided by $B_n$ this is $O(n^{\gamma-1})$. The leading martingale variance is $O(\sum a_k^{-3})=O(n^{1+3\gamma})$, whose ratio to $B_n^2$ tends to zero; the quadratic martingale variance is $O(\sum a_k^{-2})$, also negligible. The expected absolute remainder is bounded by $C(n^{1+\gamma/2}+n^{2\gamma}+n^{3\gamma/2})$, from \eqref{eq:eps}; each divided by $B_n\asymp n^{1+\gamma}$ tends to zero. This proves the LLNs. Uniform clock bracket convergence follows again by monotonicity and polarization; covariance replacement costs $O(\sum a_k^{-1/2}/B_n)\to0$. Lindeberg follows from the fourth-moment bound $\sum a_k^{-2}/B_n^2\to0$. The martingale CLT gives the asserted unweighted functional limit, and tightness of the empirical $W_2$ laws and the identifying test and second-moment limits are as above. This proves the first part of Theorem~\ref{thm:unweighted}.
+
+\subsection{Harmonic unweighted random occupation}
+We supply a local-window argument for the second part. On any sequence of fixed algorithmic-time windows beginning at index $m\to\infty$, the normalized process converges along subsequences with $Y_m\Rightarrow W$ to the OU process started with law $W$. In fact \eqref{eq:inc} has drift $a_k H Y_k$ plus a remainder whose absolute expected sum on such a window tends to zero by the displayed drift correction estimates. Its martingale increments have predictable covariance $a_k r_k^2 Q_k$; their sum converges uniformly to elapsed clock time times $Q$, by $Q_k-Q=O(|X_k|)$ in expectation and the vanishing mesh. Martingale Lindeberg follows from bounded fourth moments and the vanishing mesh, and the same holds for the maximum jumps. Compact containment follows from the preceding block maximal bounds, and the drift Riemann sums converge. The martingale functional CLT gives the Brownian driver independent of the subsequential random initial state (test the martingale identities also against bounded functions of the initial state; the quadratic variation limit is deterministic). The limit solves the linear OU equation, which has unique law. This verifies the local-window assertion.
+
+It follows that $Y_n\Rightarrow\nu$. Indeed for fixed large $L$, begin at an index $m_n\to\infty$ with $T_n-T_{m_n}\to L$. The initial normalized states are tight with uniform moments. Every subsequential limit of such starts evolves according to the OU transition over time $L$, whose $W_1$ distance to $\nu$ is bounded by $Ce^{-cL}$ uniformly over the resulting bounded first moments, by synchronous coupling. Letting $L\to\infty$ proves the marginal limit. The local-window result then implies that any fixed clock window ending at $n$ converges to the corresponding stationary OU window.
+
+For harmonic steps $T_{\lfloor n e^{-t}\rfloor}-T_n\to-at$ uniformly on bounded $t$-intervals, by the harmonic sum. Thus for fixed $L$,
+$\{Y_{\lfloor n e^{-t}\rfloor}:0\le t\le L\}\Rightarrow\{U(-at):0\le t\le L\}$,
+by the local stationary window result and continuity of the limit. The exact unweighted empirical measure is
+\[
+ n^{-1}\sum_{k<n}\delta_{Y_k}
+ =\int_0^1\delta_{Y_{\lfloor nu\rfloor}}du
+ =\int_0^\infty e^{-t}\delta_{Y_{\lfloor ne^{-t}\rfloor}}dt ,
+\]
+with endpoints of zero integration mass immaterial. Truncate at $L$ and put the missing mass $e^{-L}$ at zero. The truncated law is a continuous $W_2$ functional of a continuous path (use the same $t$ coupling); it converges in distribution by the window result. The expected squared $W_2$ cost of the discarded tail is at most $Ce^{-L}$ by the uniform second moments, for both the iteration process and stationary OU. Letting $L\to\infty$ proves \eqref{eq:randomOU}.
+
+To see nondegeneracy, the random measure's mean is the stationary centered Gaussian vector
+$I(s)=\int_0^\infty e^{-t}U(s-at)\,dt$ at $s=0$. Its continuous-path version solves $I'=(U-I)/a$ by the exponential convolution formula (integrability on compact $s$-intervals follows from stationarity). If $I(0)$ were deterministic it would be zero, and stationarity would give $I=0$ on all rational times and hence everywhere. The derivative identity would force $U=0$, contrary to $Q\ne0$. This completes the regular regime.
+
+\section{Critical harmonic step}
+The remaining harmonic results use a symmetric derivative, so that spectral projections are orthogonal and no assertions about critical Jordan blocks are needed. Suppose $\gamma=1$, $\lambda=1/(2a)$, and $A$ is symmetric with slow eigenvalue $-1/(2a)$ attained. Let $P_0$ be its orthogonal spectral projection (we reserve $P$ above for Lyapunov solutions). All eigenvalues of $A$ are at most $-1/(2a)$ by dissipativity. Let $B(t)$ be Brownian motion with covariance intensity $P_0 Q P_0$ in the ambient space.
+
+\begin{theorem}[Critical harmonic occupation and energy]\label{thm:critical}
+There is joint convergence
+\begin{align*}
+ C_n(t)&=\sqrt{\lfloor n^t\rfloor/\log n}\,P_0 X_{\lfloor n^t\rfloor}
+       \Rightarrow aB(t),\qquad 0\le t\le1,\\
+ (\log n)^{-2}\sum_{k<n}|X_k|^2&\Rightarrow a^2\int_0^1|B(t)|^2dt .
+\end{align*}
+For $k\ge2$ set $Y_k^{\rm crit}=\sqrt{k/(a\log k)}X_k$ (the first two values may be defined arbitrarily finite). The two normalized occupation measures have joint $W_2$ distributional limits
+\[
+ T_n^{-1}\sum_{k<n}a_k\delta_{Y_k^{\rm crit}}
+ \ \Rightarrow\ \int_0^1\delta_{\sqrt a B(t)/\sqrt t}\,dt,\qquad
+ n^{-1}\sum_{k<n}\delta_{Y_k^{\rm crit}}\ \Rightarrow\ \delta_{\sqrt a B(1)} .
+\]
+If $P_0QP_0\ne0$, the iteration energy has the non-Gaussian limit above. When this projection vanishes the displayed limits degenerate, and no claim about a smaller sharp scale is made.
+\end{theorem}
+\begin{proof}
+The even-power moment induction of Section 2 now has coefficient $1-r/(k+1)+O((k+1)^{-2})$. Its inhomogeneous contribution, inducting in $r$, is $O((\log(k+2))^{r-1}/(k+1)^{r+1})$. Solving the scalar inequality by the product bound $C((j+1)/(k+1))^r$ gives
+\begin{equation}\label{eq:critmoment}
+ \E|X_k|^{2r}\le C_r(\log(k+2)/(k+1))^r,\qquad 1\le r\le4 ,
+\end{equation}
+because the rescaled sum is $O(\sum_{j\le k}(\log(j+2))^{r-1}/(j+1))=O((\log(k+2))^r)$.
+
+Put $p_k=\prod_{j<k}(1-1/[2(j+1)])\sim c k^{-1/2}$ for a positive constant $c$, by summing the logarithm of the product. Write $R(x)=h(x)-Ax$. The critical projection has the exact representation
+\[
+ P_0X_k/p_k=P_0X_0+\sum_{j<k}\frac{a_j}{p_{j+1}}P_0\xi_{j+1}
+       +\sum_{j<k}\frac{a_j}{p_{j+1}}P_0 R(X_j).
+\]
+The last sum converges absolutely almost surely and in $L^1$, since its expected absolute summands are bounded by $C\log(j+2)/(j+1)^{3/2}$ using \eqref{eq:critmoment}. Martingale weights $a_j/p_{j+1}\sim(a/c) j^{-1/2}$ give normalized predictable covariance at index $\lfloor n^t\rfloor$ converging uniformly in $t$ to $(a/c)^2t P_0QP_0$ after division by $\log n$. Indeed the covariance difference error is bounded in $L^1$ by $C\sum (j+1)^{-1}\E|X_j|<\infty$, and the harmonic sum up to $n^t$ divided by $\log n$ tends uniformly to $t$. Fourth moments give Lindeberg since $\sum (a_j/p_{j+1})^4<\infty$. The log-clock martingale functional CLT gives the stated limit for $C_n$ on each $[\epsilon,1]$ after multiplication by $p_k\sqrt{k}\to c$. The part $t\le\epsilon$ is negligible as $\epsilon\downarrow0$: Doob on the log clock bounds its squared maximum in expectation by $C(\epsilon+1/\log n)$ for the martingale, $p_k\sqrt{k}$ is bounded, and the initial and absolutely summable remainder vanish after normalization. This proves the path convergence.
+
+The stable complementary eigenvalues $-\alpha_s/a$ have $\alpha_s>1/2$. For each such coordinate, after discarding a finite prefix, the linear recursion product from $j$ to $k$ is bounded by $C((j+1)/k)^{\alpha_s}$. Variation of constants gives a noise second moment $O(k^{-2\alpha_s}\sum_{j<k}(j+1)^{2\alpha_s-2})=O(k^{-1})$ by martingale orthogonality. The nonlinear term has $L^2$ norm at most
+\[
+ C k^{-\alpha_s}\sum_{j<k}(j+1)^{\alpha_s-2}\log(j+2)
+\]
+by \eqref{eq:critmoment} for the fourth moment. This is $O(k^{-1/2})$ (in fact smaller), including $\alpha_s=1$ when the bound is $O(k^{-1}\log^2 k)$. The initial term is also smaller. Consequently $\E[k|(I-P_0)X_k|^2]\le C$.
+
+At $t_k=\log k/\log n$, the normalized projected energy equals
+\[
+ (\log n)^{-2}\sum_{k=1}^{n-1}|P_0X_k|^2
+   =\frac1{\log n}\sum_{k=1}^{n-1}k^{-1}|C_n(t_k)|^2 .
+\]
+Replace $1/(k\log n)$ by $\log(1+1/k)/\log n$: the total difference is $O(1/\log n)$ times the tight supremum square. Since $C_n$ is a step path apart from the deterministic index normalization, the modified sum is its squared path integral. The continuous Brownian limit yields the displayed energy limit. The stable energy has expectation $O(\log n)$ and is negligible; the projections are orthogonal.
+
+On log fractions $t_k\ge\epsilon$, the critical normalized field equals $C_n(t_k)/\sqrt{a t_k}$, and the normalized weights $a_k/T_n$ agree asymptotically with the log grid weights, with total error tending to zero (the harmonic and log increments differ by summable terms). The path convergence thus gives the truncated weighted measure convergence in $W_2$, coupling at the same log-time coordinates. The stable component has weighted expected mean-square cost bounded by $C(\log n)^{-1}\sum_{k=2}^{n}1/(k\log k)=o(1)$. Early log-time fractions $t\le\epsilon$ have expected mean-square mass at most $C(\epsilon+o(1))$ by \eqref{eq:critmoment}; likewise for the Brownian integrand. Replace that part by mass at zero and send $\epsilon\downarrow0$ to prove the full weighted limit.
+
+For the unweighted measure, restrict first to indices $k\ge\delta n$ for fixed $\delta>0$. Here $t_k\to1$ uniformly. Continuous limiting paths give $\sup_{k\ge\delta n}|C_n(t_k)/\sqrt{a t_k}-C_n(1)/\sqrt a|\to0$ in probability. The mean-square cost of the normalized stable part averaged over this range tends to zero by the stable second-moment bound. Earlier indices have expected mass times squared norm at most $C\delta$, and the proposed terminal value is tight. Coupling with the Dirac measure at $C_n(1)/\sqrt a$ and then letting $\delta\downarrow0$ proves the unweighted result, jointly with all earlier limits.
+
+The energy limit for nonzero $P_0QP_0$ is nonconstant and nonnegative, hence non-Gaussian: diagonalize the Brownian covariance and use the positive variance of the integral of a nonzero scalar Brownian square. Its Laplace transform is, explicitly, $\prod_j\cosh(a\sqrt{2s\lambda_j})^{-1/2}$ at $s\ge0$, where $\lambda_j>0$ are those covariance eigenvalues, by the classical scalar Brownian quadratic-functional identity. This identity is not a new claim.
+\end{proof}
+Consequently for the critical class the count Wasserstein energy has scale $(\log n)^2/n$, rather than the regular harmonic $\log n/n$ scale. The source excludes its harmonic critical summation condition; this theorem gives an exact distributional energy and occupation answer in the stated symmetric subclass. The algorithmic-time unnormalized total energy remains finite almost surely and in $L^1$ by \eqref{eq:critmoment} and $\sum_k a_k\log(k+2)/(k+1)<\infty$, including the continuous interpolant.
+
+\section{Slow harmonic step}
+Finally let $\gamma=1$, $\alpha=a\lambda\in(0,1/2)$, and again suppose $A$ symmetric with slow eigenvalue $-\lambda$ attained; let $P_0$ project onto it.
+
+\begin{theorem}[Slow harmonic occupation and energy]
+There is a random $Z$ in the slow eigenspace such that $k^\alpha X_k\to Z$ in $L^2$ (its slow projection also converges almost surely). With the per-step normalization $Y_k^{\rm slow}=k^\alpha X_k$ for $k\ge1$,
+\[
+ T_n^{-1}\sum_{k<n}a_k\delta_{Y_k^{\rm slow}}\to\delta_Z,\qquad
+ n^{-1}\sum_{k<n}\delta_{Y_k^{\rm slow}}\to\delta_Z
+\]
+in probability in $W_2$ (indeed the expected squared $W_2$ errors tend to zero). Also
+\[
+ n^{-(1-2\alpha)}\sum_{k<n}|X_k|^2
+       \longrightarrow\frac{|Z|^2}{1-2\alpha}\quad\hbox{in }L^1.
+\]
+The limit $Z$ may vanish in general; for a linear drift with deterministic conditional covariance $Q$ and $P_0QP_0\ne0$ it is nondegenerate. The random marginal amplitude phenomenon itself is classical \cite{Duflo}; the occupation consequences describe this phase.
+\end{theorem}
+\begin{proof}
+The same even-moment inequality has contraction coefficient $1-2r\alpha/(k+1)+O((k+1)^{-2})$ and inhomogeneous term $O((k+1)^{-2-2(r-1)\alpha})$ by induction over $1\le r\le4$. Multiplying the scalar product solution by $k^{2r\alpha}$ leaves a bounded sum, since $\sum k^{-2+2\alpha}<\infty$. Hence $\E|X_k|^{2r}=O((k+1)^{-2r\alpha})$. Now use the exact projection representation of the preceding theorem with
+$p_k=\prod_{j<k}(1-\alpha/(j+1))\sim c k^{-\alpha}$. The martingale weights are $O((j+1)^{\alpha-1})$, square summable. The nonlinear forcing series is absolutely convergent almost surely and in $L^2$ by Minkowski and the fourth moment: its summands have $L^2$ norms at most $C(j+1)^{-1-\alpha}$. Thus
+\[
+ Z=c\left(P_0X_0+\sum_{j=0}^\infty(a_j/p_{j+1})P_0[\xi_{j+1}+R(X_j)]\right)
+\]
+is the $L^2$ and almost-sure limit of $k^\alpha P_0X_k$. On a complementary eigenmode with exponent $\alpha_s>\alpha$, the linear variation factors from $j$ to $k$ are $O(((j+1)/k)^{\alpha_s})$. The noise $L^2$ size is $O(k^{-\min(\alpha_s,1/2)}\sqrt{\log k})$ by martingale orthogonality (the logarithm is only needed at equality), and the nonlinear forcing is $O(k^{-\min(\alpha_s,2\alpha)}\log k)$ in $L^2$ by the same convolution and fourth-moment bound. Both are $o(k^{-\alpha})$. Hence whole-vector $L^2$ convergence holds. In the linear case the displayed martingale terms are orthogonal to each other and to the initial state, so their covariance has the nonzero term $c^2\sum_j(a_j/p_{j+1})^2P_0QP_0$.
+
+The squared $W_2$ distance to $\delta_Z$ is exactly the corresponding weighted average of $|Y_k^{\rm slow}-Z|^2$. Taking expectations and using Toeplitz gives the two occupation claims. Likewise $|Y_k^{\rm slow}|^2\to|Z|^2$ in $L^1$ by Cauchy--Schwarz, and $\sum_{k<n} k^{-2\alpha}\sim n^{1-2\alpha}/(1-2\alpha)$. Weighted averaging gives the energy formula. The algorithmic-time unnormalized total energies are finite by $\sum_k a_k\E|X_k|^2<\infty$, as before.
+\end{proof}
+
+\section{Summary of the phase distinction}
+In the regular subharmonic regime, both normalized empirical clocks sample a Gaussian invariant law, but their fluctuation variances accumulate on different deterministic clocks. At a regular harmonic step only the logarithmically weighted normalized occupation is ergodic in this sense; the iteration-count normalized measure retains a finite exponentially weighted stationary Gaussian history. At critical harmonic drift the log-clock fluctuation is Brownian rather than mean reverting, giving a random Brownian-history measure and a terminal random Dirac, along with an explicit quadratic Brownian energy. At slower harmonic drift the normalized slow amplitude freezes and both occupations are asymptotically the same random Dirac. The iteration-count unnormalized Wasserstein energy consequently has three harmonic scales, $\log n/n$, $(\log n)^2/n$, and $n^{-2\alpha}$ under the respective nondegeneracy conditions. The assumptions are global dissipativity, an eighth-moment martingale bound, local covariance regularity and differentiable drift; the critical/slow proofs further require the symmetric derivative and an attained slow exponent. They are not results for every Lyapunov function or every nonsymmetric critical spectral configuration in the source.
+
+\begin{thebibliography}{9}
+\bibitem{K} D. Katselis, \emph{Occupation Measures in the ODE Method: Wasserstein Convergence and Rates}, arXiv:2611.05921v1 (2026), Theorems 1--2 and Remark 6. \url{https://arxiv.org/abs/2611.05921v1}.
+\bibitem{Fabian} V. Fabian, \emph{On asymptotic normality in stochastic approximation}, Ann. Math. Statist. 39 (1968), 1327--1332.
+\bibitem{Duflo} M. Duflo, \emph{Random Iterative Models}, Springer, 1997.
+\bibitem{Pel98} M. Pelletier, \emph{On the almost sure asymptotic behaviour of stochastic algorithms}, Stochastic Processes Appl. 78 (1998), 217--244.
+\bibitem{Pel99} M. Pelletier, \emph{An almost sure central limit theorem for stochastic approximation algorithms}, J. Multivariate Anal. 71 (1999), 76--93.
+\bibitem{Cenac} P. C\'enac, \emph{On the convergence of moments in the almost sure central limit theorem for stochastic approximation algorithms}, ESAIM Probab. Stat. 17 (2013), 179--194.
+\bibitem{LP} D. Lamberton and G. Pag\`es, \emph{Recursive computation of the invariant distribution of a diffusion}, Bernoulli 8 (2002), 367--405.
+\end{thebibliography}
+\end{document}
+
