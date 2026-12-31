@@ -1,0 +1,4 @@
+# Verification
+The mathematical proof received independent full cold reads by the root and prior-review lanes. Both reconstructed the John-contact transfer, determinant tuple, projection cap estimate, sharpness examples, and affine Zhang comparison. The root directly checked the source's Proposition 2.3, Eq. (1.3), and Lemmas 2.1, 3.1, 4.1, 4.2. The source's planar theorem and corner-cut obstruction are explicitly credited.
+
+A focused source, own-repository, recent-work and historical search was performed. The direct live WRS registry (14,045 records) returned no exact BFH/Li–Huang reverse-isoperimetric stability result. Adjacent mean-width and cone-volume stability results were distinguished. These checks establish scoped evidence, not exhaustive priority or external review. This is a prose proof.
