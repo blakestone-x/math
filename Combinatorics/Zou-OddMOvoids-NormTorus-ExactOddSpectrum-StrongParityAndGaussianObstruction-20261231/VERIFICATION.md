@@ -1,0 +1,5 @@
+# Verification
+- Two independent mathematical audits of the frozen proof (14,859 bytes) returned HARD; the final result includes their checked characteristic-two, Gauss descent, Jacobi/Gaussian arithmetic, and binary construction arguments.
+- Original source: Zou arXiv:2612.46975v1, literal Problem 4.2. Primary own Kelvin quotient credited explicitly. Earlier BLP Corollary 5.2 already gives every even parameter with larger cyclic symmetry; known hemisystem constructions credited. Targeted historical/current searches found no exact parity/Gaussian bound or full odd norm-torus classification. Direct live World Research State index 14,045 entries exact source/topic query returned zero on 2026-12-31 UTC. This is scoped evidence, not an exhaustive novelty proof.
+- Dependency-free finite arithmetic diagnostic: ten prime powers, 204 even-parameter checks, three positive odd quartic witnesses, exact quotient and Jacobi sum checks. Proof is not inferred from these experiments.
+- PDF compiled and rendered; no TeX warning or overfull box in the final typesetting pass.
