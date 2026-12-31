@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytical reviews passed the full theorem. Checks include strict global logarithmic drift, inverse-degree Lyapunov and weighted a.s. occupation sum, exact moving-test conditional Euler expansion, weighted-neighbor second moment bound for all p<1 (including p arbitrarily close to one), summable martingale variance via high degree moment estimate, even and odd Gaussian moment recursion, uniform integrability and normalized shift replacement. Prior source exact model and Barbour–Lo annealed CLT credited. No numerical, proof-assistant claim. LaTeX compiled twice and rendered pages were visually inspected.
+
+Precise canonical prior: [all-supercritical empirical Gaussian](https://github.com/blakestone-x/math/tree/9a02863a163c52aec943223dbe44b8fc819ea2db/Probability/DeyMaitraManthripragadaTerlov-DuplicationDivergence-CriticalWindow-EmpiricalBrownianMaximum-20261229/AllSupercriticalEmpiricalGaussian) already gives the same fixed-parameter Gaussian with bounded-test $L^2$ convergence, not an a.s. empirical result. The stronger pathwise and all-moment result here is the contribution.
