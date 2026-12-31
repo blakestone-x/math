@@ -1,0 +1,7 @@
+# Actual functional fluctuations for a Heaviside annihilating branching random walk
+
+A functional time-space CLT under the exact moment hypotheses of Ahlberg–Eriksson (arXiv:2612.48514v1). On every compact positive proportional time window, the centered signed field converges in path space to the heat evolution of spatial white noise. We also establish simultaneous strict order across the central diffusive strip and a functional CLT for its actual interpolated zero. The global midpoint follows in order-preserving models, including nearest-neighbor offspring. This version does not assert arbitrary-long-range uniform global order.
+
+**What is new here:** actual path-space tightness and all-time central crossing, using a logarithmic early cutoff, weighted Hilbert martingale estimate and smooth Fourier–Sobolev approximation. The exact finite-dimensional Gaussian laws and covariance are credited to the preceding [immutable Fathom proof](https://github.com/blakestone-x/math/blob/82a417f51bb282aed9946744de573ca81d668a05/Probability/AhlbergEriksson-AnnihilatingBRW-GaussianSignedFieldAndInterfaceFDD-20261231/paper.md); its persistence companion explicitly stops at fixed-grid limits. Our fixed proportional-window persistence consequence is an all-time transfer, not a new Gaussian persistence exponent or growing-window theorem.
+
+The source's ordering at individual large times and fluctuation scale are prior. No convergence of interface moments is claimed. Independent internal analytic reviews have passed; external specialist review remains open.
