@@ -1,0 +1,5 @@
+# Primary dependency and scope
+
+OpenAI math family 390, *Vacuum gravitational collapse V: Stable attractors and curvature growth in vacuum collapse*, December 31, 2026 release, immutable repository commit a2bbc6fd79ca59f967fa6599169d1e688ca75185. Actual Eq. (5.9) and Remark 5.2 give the log-periodic scalar record with error inside the parentheses; Theorem 5.5 and Corollary 5.6 provide finite-record exponent estimation, and Theorem 6.3 identifies the intrinsic scalar profile/least period geometrically. Direct immutable source in paper.md.
+
+Generic log-periodic signal analysis is antecedent, including Yiou–Sornette–Ghil, [arXiv:chao-dyn/9810034](https://arxiv.org/abs/chao-dyn/9810034). Our additional result is a finite-observation construction and uniform reconstruction rate for the fundamental scalar period and normalized waveform modulo phase, using the source's exponent estimate and an approximate unknown endpoint. The geometric collapse/visibility application is conditional on the reported source. No first signal autocorrelation technique, no arbitrary gain robustness, no Bondi-clock replacement, no physical instrumentation and no Lean proof are asserted.

@@ -1,0 +1,5 @@
+# Related source and scope
+
+Y. Malinovsky, *Distinct Extreme Scores in Random Round-Robin Tournaments*, [arXiv:2603.06886v4](https://arxiv.org/abs/2603.06886v4), Theorems 2.1 and 4.1, Example 4.2; *Extreme Score Distributions in Countable-Outcome Round-Robin Tournaments of Equally Strong Players*, [DOI 10.1007/s11009-026-10291-w](https://doi.org/10.1007/s11009-026-10291-w). Classical local limit/tilting/factorial moments and the source's mutual-game conditioning are antecedents. The distinct claims are rank-two/three nonlattice extreme collision scales and constants, critical rank-four fractional rank intensity, and their joint point process laws, for fixed finite-support symmetric scoring laws. The preceding companion gives the lattice exact threshold and all-score arithmetic-rank transition; no duplication or infinite-support claim.
+
+Immutable preceding companion: [Exact critical-window score collisions and arithmetic-dimension transition](https://github.com/blakestone-x/math/tree/7e7e5713712b460ed451be8db70d81694c642fbe/Probability/Malinovsky-RoundRobinTournament-ExactExtremeCollisionPoisson-ArithmeticDimensionPhase-20261231).
