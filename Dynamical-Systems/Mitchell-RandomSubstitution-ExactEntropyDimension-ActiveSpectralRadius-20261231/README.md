@@ -10,3 +10,5 @@ For every finite constant-length random substitution, the complexity exponent is
 No primitivity, compatibility, recognizability or legal-source assumption is needed. The exponent is algebraically computable. This addresses the complexity-growth issue in Mitchell §5, independently of the prior entropy computation theorem.
 
 [Manuscript (PDF)](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Technical verification](VERIFICATION.md)
+
+**Sharp dimension-zero family:** [Quasipolynomial intermediate growth with exact logarithmic-power asymptotics](../Mitchell-RandomSubstitution-QuasipolynomialIntermediateGrowth-SharpLogPowerFamilies-20261231/README.md), realizing every integer logarithmic power ≥2.
