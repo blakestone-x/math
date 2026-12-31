@@ -17,3 +17,4 @@ Ballot–Luca already proved a global recurrence Romanoff theorem (Acta Arith. 1
 
 [Standalone manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md).
 
+[General integral recurrence follow-on](../Kelvin-Ballot-Luca-Romanoff-All-Integral-Linear-Recurrences-Global-Local-20261231/README.md) proves global positivity and local trichotomy for arbitrary root multiplicities with precise coprime-prime scope. The single-generator power bound in number of odd primes here remains stronger in its restricted class.
