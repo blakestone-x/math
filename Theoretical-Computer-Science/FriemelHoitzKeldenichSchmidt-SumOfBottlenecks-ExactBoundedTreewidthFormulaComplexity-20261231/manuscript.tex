@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\WS}{\mathrm{W[SAT]}}
+\newcommand{\WP}{\mathrm{W[P]}}
+\newcommand{\WT}{\mathrm{W[2]}}
+\title{Sum-of-bottlenecks graph problems: exact formula-class complexity at bounded treewidth}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the parameterized complexity of sum-of-bottlenecks perfect matching, terminal path and terminal cut on every fixed treewidth bound at least two: all three are W[SAT]-complete separately in the number of cost coordinates or in the budget. The membership argument combines balanced-decomposition Boolean formulas with weighted threshold selectors. We also give spanning-tree bounds, the corresponding exact result for classical minimum-label paths and cuts, a sharp forest boundary, and a sparse-incidence refinement of known path-length hardness. All four vector-cost problems admit the general threshold-oracle approximation schemes.
+\end{abstract}
+\section{Problem and results}
+Friemel, Hoitz, Keldenich and Schmidt \cite{friemel} introduce a vector-cost perfect matching problem and prove W[SAT]-hardness and W[P]-membership for each of two numerical parameters. Their concluding Section 6 asks how the bounds extend to spanning trees, terminal cuts and paths, and asks about the path-length parameter. Earlier category-constrained graph optimization appears in \cite{averbakh,richey}; classical minimum-label parameterized results appear in \cite{fellows}.
+
+Let $G=(V,E)$ be a finite simple undirected graph, with costs $c(e)\in\mathbb N_0^k$ in binary, $k\ge1$, and integer budget $Z\ge0$. An object $F\subseteq E$ is a perfect matching, spanning tree, simple $s$--$t$ path, or cut $\delta(U)$ with $s\in U,t\notin U$, respectively (distinct $s,t$). Its cost is
+\[
+ B(F)=\sum_{i=1}^k\max_{e\in F}c_i(e),
+\]
+where the empty maximum is zero. We ask whether some object has cost at most $Z$.
+
+\begin{theorem}
+For each fixed $w\ge2$, on graphs of treewidth at most $w$, perfect matching, terminal path, and terminal cut under this objective are $\WS$-complete separately for parameter $k$ and parameter $Z$. The hardness holds on simple bipartite planar two-terminal series-parallel graphs of maximum degree three. Spanning tree is $\WT$-hard and in $\WS$ for each parameter under the same fixed-width restriction (the spanning-tree lower bound has width two and need not have bounded degree). All four are polynomial-time solvable on forests for arbitrary $k,Z$.
+\end{theorem}
+\begin{theorem}
+On arbitrary graphs all four problems are in $\WP$ for either parameter and FPT for their combination. For fixed integer $1\le d\le k$ they have a polynomial-time $k/d$-approximation, and admit an EPAS parameterized by $k+1/\varepsilon$.
+\end{theorem}
+The classical single-label path and cut problems are themselves W[SAT]-complete on simple bipartite planar two-terminal series-parallel graphs when parameterized by the number of labels used. The earlier W[2]-hardness of minimum-label problems on bounded-pathwidth graphs is due to Fellows, Guo and Kanj \cite{fellows}; see also Zhang and Fu \cite{zhang}. The spanning-tree lower bound follows the classical minimum-label coverage construction \cite{krumke}. We do not resolve the arbitrary-treewidth W[SAT]/W[P] gap.
+
+\section{Threshold oracle and general bounds}
+For $b\in\mathbb{R}_{\ge0}^k$ write
+\[
+ E_b=\{e:c_i(e)\le b_i\text{ for all }i\}.
+\]
+A solution of cost at most $Z$ exists precisely if some $b$ of sum at most $Z$ passes the following ordinary polynomial-time oracle:
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Object&Oracle\\\midrule
+Perfect matching&Perfect matching in $(V,E_b)$\\
+Spanning tree&$(V,E_b)$ connected\\
+Path&$s,t$ connected in $(V,E_b)$\\
+Cut&$s,t$ disconnected in $(V,E\setminus E_b)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the last equivalence, the component of $s$ in the complement graph provides a cut in $E_b$, and conversely such a cut forbids every complementary path. These tests are monotone in $b$ and provide a witness on success. Necessary thresholds may be chosen as the actual coordinate maxima, at most $q=\min(k,Z)$ of which are positive. Guess $q$ pairs (coordinate, positive input cost value), padding by dummy zeros. Reject if the sum of guessed values exceeds $Z$; take their componentwise maxima as $b$. This uses $O(q\log N)$ nondeterministic bits for input length $N$ and polynomial verification, proving W[P] membership in either parameter, generalizing the source Theorems 1--2. Repeats never underestimate the sum. Enumerating integer thresholds in $[0,Z]^k$ gives $(Z+1)^k$ oracle calls. If $q=0$, use the zero-threshold test directly.
+
+\section{From bounded treewidth to weighted Boolean formulas}
+Fix $w$, and obtain a tree decomposition of width at most $w$ by Bodlaender's algorithm \cite{bodlaender}, or use a supplied one. Bodlaender--Hagerup balancing \cite{bh} gives a binary decomposition of constant width at most $3w+2$ and depth $O(\log |V|)$, with polynomially many bags. Add $s,t$ to all bags for terminal problems and an arbitrary vertex $r$ to all bags for spanning tree (empty graph handled separately). Assign each edge to precisely one containing bag. Each bag has only constantly many assigned edges.
+
+For a node $u$, let $G_u$ contain the vertices of its subtree bags and the edges assigned within the subtree. By running intersection, the vertex set of a child's subtree intersects the parent bag exactly in the overlap of the child and parent bags. Different child subtrees intersect only in the parent bag. Consequently vertices forgotten at a boundary cannot participate in new edges or identifications outside that subtree. We construct a Boolean formula in edge eligibility bits $X_e$ for each of the four oracles.
+
+\paragraph{Connectivity.}
+Store the partition of the bag into components of $G_u$ induced by eligible edges. Combine by restricting the child partitions to their overlaps, adding local eligible edges, and taking transitive closure. For every possible partition a flag indicates that this is the resulting partition. Each flag is an OR over the finitely many combinations of child states and local bit patterns giving it. At the root test that $s,t$ share a block. For cuts replace $X_e$ by $\neg X_e$ and negate the root connectivity test. For spanning tree also store a validity flag requiring that every component of the processed graph meets the bag. Reject invalid children and any child class disappearing entirely from the parent overlap; all surviving components and new bag vertices meet the parent boundary. At the root require validity and a single block. The globally present vertex $r$ ensures nonempty boundary.
+
+\paragraph{Matching.}
+For each subset of a bag record whether a matching of eligible edges in $G_u$ exists that saturates every vertex outside the bag and exactly the specified bag vertices. Choose child states, require forgotten child vertices saturated, forbid duplicate saturation at shared vertices, and add a disjoint subset of the eligible local edges forming a matching. The resulting matched subset is the parent state. The root requires all its vertices saturated. This works without bipartiteness.
+
+For each flag, the finite transition expression has constant depth and fan-in bounded by a constant depending only on $w$; replace by binary gates. The resulting circuit has depth $O_w(\log |V|)$. Unfolding its output into a tree yields a polynomial-size Boolean formula, with exponent allowed to depend on fixed $w$.
+
+\paragraph{Weighted selectors.}
+For $q>0$ use $q$ slots. In each slot $j$ introduce a variable $y_{j,i,a}$ for each coordinate $i$ and each distinct positive input cost value $a$ in that coordinate, and one dummy variable. Conjoin an at-least-one clause for each slot and request total assignment weight exactly $q$, which forces one selection per slot. For each edge replace its eligibility bit by
+\[
+ X_e=\bigwedge_{i:c_i(e)>0}\ \bigvee_{j,a\ge c_i(e)}y_{j,i,a}.
+\]
+The empty conjunction is true and empty disjunction false. This says exactly that the coordinatewise maximum selected threshold permits $e$.
+
+Conjoin a formula testing that the \emph{sum} of selected slot values is at most $Z$. Here is an explicit polynomial-size formula for the binary arithmetic. Each bit of a slot value is the OR of its selectors having that bit one; take sufficient bit length $L$ for $q$ times the largest value and for $Z$. Carry-save addition compresses three $L$-bit numbers to two, using a constant-depth full adder at each bit (one sum output and one shifted carry). All values are nonnegative and $L$ is chosen to prevent overflow. After $O(\log(q+1))$ stages, adding zero numbers if necessary, two numbers remain. For the final addition with generate bits $g_i=a_i\wedge b_i$ and propagate bits $p_i=a_i\oplus b_i$, the carry into position $i$ is
+\[
+ \bigvee_{j<i}\left(g_j\wedge\bigwedge_{j<\ell<i}p_\ell\right).
+\]
+Balanced binary trees give depth $O(\log L)$. Comparison to fixed $Z$ by first-different-bit cases and equality has the same depth. Including the selector ORs this is a bounded-fan-in circuit of depth logarithmic in input length and number of slots; unfolding its output gives a polynomial-size formula. Invalid slot assignments already fail the slot clauses.
+
+The conjunction of the budget formula, slot clauses, and substituted oracle formula is weighted SAT of parameter $q\le k,Z$. Completeness follows by choosing the nonzero maxima and filling unused slots by dummies. Soundness follows since the sum of coordinatewise maxima is no more than the sum of selected values, and the oracle succeeds. For $q=0$ output a fixed yes/no formula after the ordinary test. The reduction is polynomial for fixed $w$, not an assertion with uniform exponent in variable $w$.
+
+\section{Hardness of paths and cuts}
+We use Weighted Monotone Formula SAT (WMFS), W[SAT]-complete with parameter $q$, the maximum number of true variables \cite{adf}. This is also the source hardness problem. Assume a nonempty monotone formula on $n\ge1$ variables and $q\ge1$.
+
+Construct a two-terminal series-parallel graph recursively, one literal edge for each occurrence. For the path interpretation a literal edge is available when eligible, AND is series composition and OR parallel composition. The terminals are connected by eligible edges precisely when the formula evaluates true. For the cut interpretation a literal edge is removable when eligible, AND is parallel composition and OR series composition: the terminals disconnect on deleting eligible edges precisely when the formula evaluates true. Both assertions follow by induction on the formula.
+
+To ensure maximum degree three and simplicity, make formula gates binary. Require degree-one terminals for every child by adding private terminal buffering edges at both sides of each constructed gate. At a leaf use a two-edge path (one literal, one buffer). Path buffers have cost zero; cut buffers are ineligible for every budget-feasible threshold, e.g. coordinate one costs $Z+1$. The buffers do not change the relevant connectivity/disconnection predicate. At a series or parallel composition the unbuffered terminals have degree at most two; adding the new buffers yields degree at most three. Internal junctions have degree at most two. Each network has even terminal-to-terminal path lengths: the leaf has length two, composition preserves even lengths, and buffering adds two edges. Bipartition colors can therefore be chosen consistently at shared terminals. Private interiors and buffers ensure no parallel edges. Treewidth is at most two: recursively choose a decomposition with a bag containing the terminals, join series children using a bag containing both outer terminals and their common junction, and parallel children using the shared terminal bag.
+
+\paragraph{Budget parameter.}
+Set $k=n,Z=q$, with unit cost vector $e_i$ at each occurrence of $x_i$. Eligible literals correspond exactly to selected variables; at most $q$ positive coordinates are possible. Both graph interpretations hence give equivalent W[SAT]-hard instances.
+
+\paragraph{Dimension parameter.}
+Use the complementary slot encoding of \cite[Theorem 9]{friemel}. Replace each occurrence of $x_i$ by $\bigvee_{r=1}^q x_{i,r}$ and conjoin the $q$ mandatory disjunctions $\bigvee_{i=1}^n x_{i,r}$, one for each $r$. Set $k=2q,Z=qn$. The vector for literal $x_{i,r}$ is zero except for costs $i,n-i$ in coordinates $2r-1,2r$. Mandatory disjunctions force each pair of thresholds to sum to at least $n$, hence exactly $n$ by the budget. Two different indices $i,j$ cannot be eligible in the same slot, since they would require sum at least $n+|i-j|$. Thus at most $q$ distinct original variable identities are selected. Conversely any satisfying assignment with at most $q$ true variables fills $q$ slots with their identities (repetitions allowed) and the corresponding complementary thresholds. The extended formula is true. All blowups are FPT in $q$.
+
+The matching hardness for these two parameters is already due to \cite[Theorems 6, 8, 9]{friemel}. Its separated balanced bipartite TTSP components may be chained by zero-cost single bridges between successive terminals. Each bridge separates two even vertex counts, so no perfect matching can use it. Terminal degree at most two in the original construction yields final degree at most three, and the chain is TTSP. Combined with Section 3, this proves the three completeness assertions.
+
+\paragraph{Classical label corollary.}
+For paths and cuts, omit terminal buffers (do not impose degree three) and make each literal a two-edge path with both edges assigned that variable's single label. The series/parallel formulas have exactly the same predicates when selected labels determine eligibility. They are simple bipartite planar TTSP graphs, since all leaves have private interiors and even lengths. This proves W[SAT]-hardness of the usual label problems, and Section 3 provides membership with unit vectors.
+\section{Spanning trees and forests}
+For spanning tree, reduce Set Cover with parameter $q$. Let the universe be nonempty and sets $S_1,\ldots,S_n$ cover it (otherwise output no). Make a central root $r$, one vertex $v_u$ per item, and private $w_{u,i}$ for each incidence $u\in S_i$. Edges $rw_{u,i}$ have cost zero; edges $w_{u,i}v_u$ have unit coordinate $i$. Every intermediate vertex is connected to the root without cost. The eligible graph is connected iff every item has an eligible option, exactly Set Cover when $Z=q$. This is the classical label-spanning-tree coverage mechanism \cite{krumke}. Bags $\{r,v_u,w_{u,i}\}$ attached to item bags $\{r,v_u\}$ and central bag $\{r\}$ certify width two. The graph is simple bipartite and planar. For parameter $k$ replace each option by $q$ slot options with complementary costs as above, and add $q$ mandatory item gadgets, one permitting every index in its fixed slot. With $k=2q,Z=qn$, the same slot proof applies. This gives W[2]-hardness separately. Section 3 supplies the W[SAT] upper bound. W[SAT]-hardness of spanning tree is not asserted.
+
+For width at most one, the graph is a forest. A perfect matching is unique when it exists, because the symmetric difference of distinct perfect matchings would contain a cycle. A spanning tree is unique if it exists, and so is a terminal path. A terminal cut is empty for disconnected terminals; otherwise every separating cut contains an edge of their unique path, and the removal of that edge alone separates them. The smallest cost of such a single edge is optimal by coordinatewise monotonicity. These are polynomial tests and constructions for arbitrary vector costs. This completes the first theorem.
+
+\section{Approximation via the ordinary oracle}
+The source gives matching algorithms of the following types; both extend through the same threshold oracle to paths, cuts and spanning trees.
+
+Assume feasibility without a budget and handle optimum zero directly. For fixed $d$ enumerate $d$ coordinates $I$ and choices of their thresholds among the corresponding input values and zero. Set each other threshold to the smallest chosen value. Among feasible candidates minimize $\sum_{i\in I}b_i$. Choosing the $d$ largest maxima of an optimal object provides such a feasible candidate with this sum at most $\mathrm{OPT}$. Therefore the selected candidate satisfies
+\[
+ \sum_i b_i\le (k/d)\sum_{i\in I}b_i\le (k/d)\mathrm{OPT}.
+\]
+Enumeration is polynomial for fixed $d$.
+
+For $0<\varepsilon\le1$ put $Q=\lceil k/\varepsilon\rceil$. Enumerate each positive input cost $M$ as the possible largest coordinate maximum of an optimal object. For each $M$ enumerate all $k$-vectors in the rational grid $\{jM/Q:0\le j\le Q\}^k$. If $M$ is correct, rounding each optimal coordinate up to a grid point preserves feasibility and increases the sum by at most $kM/Q\le\varepsilon M\le\varepsilon\mathrm{OPT}$. Select the feasible vector of smallest sum and return the oracle witness. The runtime is $(1+Q)^k$ times a polynomial in input size, using exact rational comparisons. Theorem 2 follows.
+
+\section{A sparse-incidence refinement for path length}
+Fellows et al. \cite[Theorem 2]{fellows} establish W[1]-hardness of the classical minimum-label path by solution length, on pathwidth-two graphs with path length $2\binom r2$ in their clique reduction. Since single-label costs are a special vector case, the generic negative complexity answer in \cite[Section 6]{friemel} follows from that prior work. The following gives a different restricted incidence condition and linear length blowup for binary vector costs.
+
+\begin{theorem}
+Vector-cost terminal path is W[1]-hard by the path length and by the graph's unweighted shortest terminal distance, even on simple bipartite planar width-two graphs where all simple terminal paths have the same length, all costs are binary and each coordinate occurs on at most two edges.
+\end{theorem}
+Reduce $r$-Clique ($r\ge2$) on an $n\ge1$ vertex graph $H$. Make consecutive junctions $s=u_0,u_1,\ldots,u_r=t$ and, for each $i$ and vertex $v\in V(H)$, a private length-two branch $u_{i-1}x_{i,v}u_i$. Put the choice cost vector on its first edge only and zero on its second edge. Every simple terminal path chooses exactly one branch per block, since the junctions separate prefix from suffix and private vertices have degree two. Its length is precisely $2r$. The graph is planar, bipartite and has width two by the decomposition with branch bags $\{u_{i-1},x_{i,v},u_i\}$ attached to a chain of junction-pair bags.
+
+For all $i<j$ and ordered adjacent pairs $(v,w)$ of $H$, introduce a coordinate with unit cost on choices $(i,v),(j,w)$ only. Each choice vector has $(r-1)\deg_H(v)$ such coordinates. Let $D=(r-1)n$, and add private unit coordinates to each choice vector until its Hamming weight is $D$. Every coordinate occurs on at most two edges. If a path chooses $v_1,\ldots,v_r$, its cost, the size of the union of coordinate supports, is
+\[
+ rD-\#\{(i,j):i<j,\ v_iv_j\in E(H)\}.
+\]
+Indeed each shared coordinate is counted twice in the individual support sum exactly when both its corresponding choices appear. For each position pair this happens at most once, exactly upon adjacency of the chosen vertices. Thus budget $rD-\binom r2$ is achievable iff all chosen pairs are adjacent, which forces distinct vertices and an $r$-clique. The reduction is FPT and the common path length is $2r$.
+
+Guessing a bounded-length sought path gives the ordinary W[P] upper bound by that length, with polynomial verification of cost. This does not imply W[P] membership parameterized only by shortest distance in arbitrary graphs, where a feasible path might be much longer.
+
+\begin{thebibliography}{99}
+\bibitem{friemel} J. Friemel, T. Hoitz, P. Keldenich, A. Schmidt, Matching with Multiple Bottlenecks: Parameterized Complexity and Approximation, arXiv:2610.06111v1 (2026).
+\bibitem{adf} K. A. Abrahamson, R. G. Downey, M. R. Fellows, Fixed-parameter tractability and completeness IV: On completeness for W[P] and PSPACE analogues, Ann. Pure Appl. Logic 73 (1995), 235--276. DOI: 10.1016/0168-0072(94)00034-Z.
+\bibitem{averbakh} I. Averbakh, O. Berman, Categorized bottleneck-minisum path problems on networks, Oper. Res. Lett. 16(5) (1994), 291--297. DOI: 10.1016/0167-6377(94)90043-4.
+\bibitem{richey} M. B. Richey, A. P. Punnen, Minimum perfect bipartite matchings and spanning trees under categorization, Discrete Appl. Math. 39(2) (1992), 147--153. DOI: 10.1016/0166-218X(92)90165-7.
+\bibitem{fellows} M. R. Fellows, J. Guo, I. A. Kanj, The parameterized complexity of some minimum label problems, J. Comput. Syst. Sci. 76(8) (2010). DOI: 10.1016/j.jcss.2010.02.012.
+\bibitem{zhang} P. Zhang, B. Fu, The label cut problem with respect to path length and label frequency, Theor. Comput. Sci. 648 (2016), 72--83. DOI: 10.1016/j.tcs.2016.08.006.
+\bibitem{krumke} S. O. Krumke, H.-C. Wirth, On the minimum label spanning tree problem, Inform. Process. Lett. 66(2) (1998), 81--85.
+\bibitem{bodlaender} H. L. Bodlaender, A linear-time algorithm for finding tree-decompositions of small treewidth, SIAM J. Comput. 25(6) (1996), 1305--1317.
+\bibitem{bh} H. L. Bodlaender, T. Hagerup, Parallel algorithms with optimal speedup for bounded treewidth, SIAM J. Comput. 27(6) (1998), 1725--1746.
+\end{thebibliography}
+\end{document}
