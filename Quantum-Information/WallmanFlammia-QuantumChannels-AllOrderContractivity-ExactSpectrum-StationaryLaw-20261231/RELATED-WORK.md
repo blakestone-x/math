@@ -1,0 +1,9 @@
+# Source and scope
+
+- J. J. Wallman and S. T. Flammia, [Randomized Benchmarking with Confidence](https://arxiv.org/abs/1404.6025v4), New Journal of Physics 16, 103032 (2014), DOI [10.1088/1367-2630/16/10/103032](https://doi.org/10.1088/1367-2630/16/10/103032). Section VII Definition 15 asks the two-copy nonunitary-channel question; Proposition 16 covers unital channels.
+- [Wallman–Flammia unrestricted two-contractivity](https://www.trureturing.org/research/wf1404/), direct formal prior for finite exact two-design subgroups, including nonunital channels. Its scope excludes higher tensors, compact infinite averages and approximate designs. No first two-copy claim is made.
+- J. Wallman, C. Granade, R. Harper and S. T. Flammia, [Estimating the Coherence of Noise](https://arxiv.org/abs/1503.07865v4), New Journal of Physics 17, 113020 (2015). The unitarity facts are credited.
+- A. Łoziński, K. Życzkowski and W. Słomczyński, quantum iterated function systems, Physical Review E 68, 046110 (2003), DOI [10.1103/PhysRevE.68.046110](https://doi.org/10.1103/PhysRevE.68.046110), [quant-ph/0210029v4](https://arxiv.org/abs/quant-ph/0210029v4), Proposition 1 §III.B (hyperbolic quantum iterated functions with strict contractions).
+- I. Nechita and C. Pellegrini, random repeated-interaction antecedent [arXiv:0902.2634](https://arxiv.org/abs/0902.2634), and M. Ogura and C. F. Martin, classical switched-linear p-radius antecedent [arXiv:1409.6032](https://arxiv.org/abs/1409.6032).
+
+The exact new scope is the iid arbitrary-channel-law all-order tensor spectral comparison, the two-design exact nontrivial rates at all r≥2, and consequences for stationary state laws and approximate designs. Standard contraction theory, two-copy foundations and unitarity are credited. No arbitrary temporally correlated noise or higher-order Haar equality is asserted.
