@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Unbounded domination--packing ratios for rectangle and box intersection graphs}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a negative answer to the bounded domination--packing ratio questions for intersection graphs of axis-parallel rectangles in the plane and boxes in three dimensions, posed by Bonamy, Csik\'os, Gujgiczer and Yuditsky (2025) and reiterated by D\'ucz and Gujgiczer (2026). A geometric transfer takes a permutation whose rectangle Delaunay graph has small independence number, retains the edges crossing consecutive coordinate blocks, and uses a family of thin strips to control the packing of edge rectangles. It yields connected rectangle intersection graphs with domination--packing ratio at least $2^{\Omega(\sqrt{\log N})}$ on $N$ vertices, using Tomon's 2026 independence bound. A single extra-coordinate cap gives a simpler three-dimensional transfer. All rectangles and boxes have positive side lengths and integer coordinates. The examples also give an unbounded integrality gap for the standard closed-neighborhood packing relaxation.
+\end{abstract}
+
+\section{Questions and the Delaunay input}
+For a finite simple graph $G$, the domination number $\gamma(G)$ is the minimum size of a set $D\subseteq V(G)$ such that every closed neighborhood $N_G[v]$ meets $D$. The packing number $\rho(G)$ is the maximum size of a set $P\subseteq V(G)$ whose closed neighborhoods are pairwise disjoint, or equivalently whose distinct vertices are at distance at least three. One always has $\rho(G)\le\gamma(G)$.
+
+Bonamy, Csik\'os, Gujgiczer and Yuditsky \cite[Section~9]{BCGY} asked whether the ratio $\gamma(G)/\rho(G)$ is bounded by a constant for graphs represented by axis-parallel rectangles in $\mathbb R^2$ or boxes in $\mathbb R^3$. Both questions are repeated explicitly in D\'ucz and Gujgiczer \cite[Section~6]{DG}. We answer them both negatively.
+
+The rectangle Delaunay graph $D(P)$ of a finite planar point set $P$ joins two points whenever there is a closed axis-parallel rectangle containing those two points and no others of $P$. Equivalently, the minimal axis-parallel rectangle spanning the pair contains no other point of $P$. Chen, Pach, Szegedy and Tardos \cite{CPST} proved that such graphs can have independence number $o(|P|)$. We will also use the stronger recent bound of Tomon \cite[Theorems~1 and~2]{Tomon}: for every sufficiently large $n$, there is a permutation $\pi$ of $[n]=\{1,\ldots,n\}$ whose increasing-dominance Hasse graph has independence number at most $n2^{-c\sqrt{\log n}}$ for an absolute $c>0$. This graph is a subgraph of the rectangle Delaunay graph of $\{(i,\pi(i)):i\in[n]\}$, since a cover relation has no intervening point in its bounding rectangle. Consequently the latter graph satisfies
+\begin{equation}\label{tomon}
+\alpha(D(P))\le n2^{-c\sqrt{\log n}}.
+\end{equation}
+This uses the explicit independence-number theorem, not an inference from large chromatic number.
+
+\section{The planar transfer}
+\begin{theorem}\label{transfer}
+Let $\pi$ be a permutation of $[n]$, $P=\{(i,\pi(i)):i\in[n]\}$, and $a=\alpha(D(P))$. For every integer $1\le b<n$ with $ba<n$, there is a connected intersection graph $G$ of closed positive-area axis-parallel rectangles, of order at most $n+\binom n2+\lceil n/b\rceil$, such that
+\begin{equation}\label{ratio}
+\gamma(G)\ge\frac{n-ba}{2},\qquad
+\rho(G)\le ba+\left\lceil\frac nb\right\rceil.
+\end{equation}
+In particular, if $a\le n/4$ and $n\ge4$, a choice of $b$ gives $\gamma(G)/\rho(G)\ge \frac1{16}\sqrt{n/a}$.
+\end{theorem}
+\begin{proof}
+Partition $[n]$ into $k=\lceil n/b\rceil$ consecutive blocks, each of size at most $b$. Let $F$ be the spanning subgraph of $D(P)$ retaining precisely the edges whose endpoints lie in different blocks. If $I$ is independent in $F$, choose one vertex from each block met by $I$. No two chosen vertices are adjacent in $D(P)$ since such an edge would have been retained. Thus $I$ meets at most $a$ blocks, giving
+\begin{equation}\label{alpha}
+\alpha(F)\le ba.
+\end{equation}
+Delete the isolated vertices of $F$; they form an independent set and number at most $ba$. Let $J\subseteq[n]$ be the retained indices, so $|J|\ge n-ba$. The surviving edge set is unchanged. We now describe a planar rectangle representation using integer coordinates. Scale $P$ by 10 and denote its points by $(x_i,y_i)=(10i,10\pi(i))$.
+
+\paragraph{Point squares.} For every $i\in J$ use the square
+\[
+Q_i=[x_i-1,x_i+1]\times[y_i-1,y_i+1].
+\]
+These squares are pairwise disjoint.
+
+\paragraph{Edge rectangles.} For every edge $ij\in E(F)$ use the rectangle $R_{ij}$ with coordinate intervals given by the minimum and maximum of the corresponding coordinates of the two endpoints. Both side lengths are positive, since $\pi$ is a permutation. The rectangle intersects exactly the two squares $Q_i,Q_j$: a point square intersects a rectangle with endpoints on the 10-lattice if and only if its center lies in the rectangle. The original Delaunay condition excludes all other centers. There is no restriction on intersections between edge rectangles.
+
+\paragraph{Vertical strips.} For $1\le j< k$ insert
+\[
+C_j=[10jb+4,10jb+6]\times[0,10(n+1)+1].
+\]
+The strips meet no point square because their $x$-intervals lie in gaps between successive blocks. Every edge rectangle meets at least one strip: its endpoints lie in different blocks, and its horizontal span contains a whole gap between blocks while its vertical span lies in the strip's range.
+
+\paragraph{Horizontal cap.} Add the rectangle
+\[
+W=[0,10(n+1)]\times[10(n+1),10(n+1)+1].
+\]
+It meets every vertical strip, but no point square or edge rectangle. Every original square touches some edge rectangle because isolated vertices were deleted. Each edge rectangle touches a strip, and all strips touch $W$. Hence the intersection graph of the whole family is connected.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.65\linewidth]{construction.pdf}
+\caption{Illustration with consecutive blocks of two points: blue point squares, three sample retained Delaunay edge rectangles (orange), and vertical strips joined by a horizontal cap (teal). Only some edge rectangles are shown.}
+\end{figure}
+
+Every closed neighborhood in this graph contains at most two point-square vertices. For a point square the only such vertex is itself; for an edge rectangle there are exactly its two endpoints; for a strip or the horizontal cap there are none. Consequently any dominating set contains at least $|J|/2\ge(n-ba)/2$ vertices.
+
+Now let $S$ be a packing. Its point-square vertices form an independent set in $F$, because every retained edge yields a length-two path between the corresponding point-square vertices. By \eqref{alpha} there are at most $ba$ of them. Assign every edge rectangle to one of the strips it intersects, forming $k-1$ groups, with each strip included in its own group. Each group lies in the closed neighborhood of its strip. A packing meets each group at most once, since two vertices in the same group have distance at most two. The horizontal cap can add at most one further vertex. Thus $|S|\le ba+(k-1)+1$, proving \eqref{ratio}. The number of rectangles is at most $n+|E(F)|+k\le n+\binom n2+k$.
+
+For the final bound take $b=\lfloor\sqrt{n/a}\rfloor$. For $a\le n/4$ and $n\ge4$ we have $1\le b<n$ and $ba\le\sqrt{na}\le n/2$. Also $b\ge\frac12\sqrt{n/a}$, so $k\le2\sqrt{na}+1$. Therefore
+\[
+\frac{\gamma(G)}{\rho(G)}\ge\frac{n-ba}{2(ba+k)}
+\ge\frac{n}{4(3\sqrt{na}+1)}\ge\frac1{16}\sqrt{\frac na}.
+\]
+\end{proof}
+
+\section{A stronger transfer in three dimensions}
+\begin{theorem}\label{space}
+For every permutation point set of size $n\ge2$ with rectangle Delaunay independence number $a$, there is a connected intersection graph $H$ of positive-volume axis-parallel boxes in $\mathbb R^3$ of order at most $n+\binom n2+1$ satisfying
+\[\gamma(H)\ge n/2,\qquad \rho(H)\le a+1.\]
+\end{theorem}
+\begin{proof}
+Use the same 10-lattice coordinates, the point-square boxes $Q_i\times[0,1]$ for all $i\in[n]$, and the edge boxes $R_{ij}\times[0,3]$ for all edges of $D(P)$. Add one cap box
+\[
+Z=[0,10(n+1)]^2\times[2,3].
+\]
+The cap meets all edge boxes but no point box. The closed bounding rectangle for each pair of consecutive $x$-indices has no further point, so $D(P)$ has no isolated vertices and $H$ is connected. As in the planar case, every closed neighborhood contains at most two point-box vertices, forcing $\gamma(H)\ge n/2$. The point-box vertices of a packing form an independent set in $D(P)$, hence there are at most $a$ of them. All remaining vertices lie in $N_H[Z]$ and contribute at most one. This yields the packing bound.
+\end{proof}
+
+\section{Consequences}
+\begin{corollary}
+Both the class of connected rectangle intersection graphs in $\mathbb R^2$ and the class of connected box intersection graphs in $\mathbb R^3$ have unbounded domination--packing ratio. Each has examples of order $N\to\infty$ with ratio $2^{\Omega(\sqrt{\log N})}$.
+\end{corollary}
+\begin{proof}
+Apply the transfers to the permutation point sets in \eqref{tomon}. In the plane Theorem~\ref{transfer} yields a ratio at least $2^{(c/2)\sqrt{\log n}}/16$; in three dimensions Theorem~\ref{space} yields a ratio at least $2^{c\sqrt{\log n}}/4$ since $a\ge1$. The orders are at most quadratic in $n$ and tend to infinity (the number of point vertices is at least $n/2$ in the planar construction). This gives the asserted growth in terms of $N$. Higher-dimensional box classes contain the three-dimensional graphs by taking a Cartesian product of every box with the same extra intervals. Even the original $o(n)$ bound of \cite{CPST} already suffices for unboundedness; Tomon's result supplies the stated quantitative rate.
+\end{proof}
+
+The examples also separate the packing integer program from its ordinary fractional relaxation. Give weight $1/2$ to each point-square or point-box vertex and weight zero to all others. Every closed neighborhood has total weight at most one, so the relaxation value is at least the number of point vertices divided by two. The upper bounds on the integer packing number in Theorems~\ref{transfer} and~\ref{space} then give the same unbounded lower bounds on the fractional-to-integer packing integrality gap.
+
+\paragraph{Scope.} This addresses the two questions about general axis-parallel rectangles and boxes. The constructions can have arbitrarily large aspect ratios; no assertion is made about unit squares, unit cubes, disks, or uniformly bounded aspect ratios. Nor do we assert that the domination number is unbounded at a fixed packing number: our result concerns the ratio. The geometric transfer is independent of any new estimate of rectangle Delaunay independence numbers.
+
+\begin{thebibliography}{9}
+\bibitem{BCGY} M. Bonamy, M. Csik\'os, A. Gujgiczer and Y. Yuditsky, On graph classes with constant domination-packing ratio, \href{https://arxiv.org/html/2503.05562v1}{arXiv:2503.05562v1}, March 2025, Section~9.
+\bibitem{DG} \'A. D\'ucz and A. Gujgiczer, Domination and packing in graphs, \href{https://arxiv.org/html/2602.18402v2}{arXiv:2602.18402v2}, March 2026, Section~6.
+\bibitem{CPST} X. Chen, J. Pach, M. Szegedy and G. Tardos, Delaunay graphs of point sets in the plane with respect to axis-parallel rectangles, \emph{Random Structures \& Algorithms} 34 (2009), 11--23, \href{https://doi.org/10.1002/rsa.20246}{doi:10.1002/rsa.20246}.
+\bibitem{Tomon} I. Tomon, Box-Delaunay graphs of large chromatic number, \href{https://arxiv.org/html/2609.01439v1}{arXiv:2609.01439v1}, September 2026, Theorems~1--2.
+\end{thebibliography}
+\end{document}
