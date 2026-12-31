@@ -1,0 +1,135 @@
+\documentclass[10pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Exact Latent-State Complexity of Benjamini--Hochberg\\at the Critical Harmonic Scale}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact asymptotic worst-case false discovery rate of Benjamini--Hochberg under conditional independence when the number of shared latent states is bounded relative to $\log m$. If the independence benchmark $\alpha=qM/m$ satisfies $\alpha\log m\to c\in(0,\infty)$ and the allowed number of latent states $K$ satisfies $K/\log m\to\gamma$, the limiting worst FDR is $\min\{c\gamma(1-e^{-1/\gamma}),1\}$, with the continuous endpoint conventions at $\gamma=0,\infty$. This holds for all true-null counts and nominal levels at the critical scale. A cumulative-marginal constraint yields the upper bound, and geometrically spaced rejection intervals give a matching construction. Thus the latent alphabet size itself has a precise phase curve, in addition to the usual harmonic dependence inflation.
+\end{abstract}
+\section{The critical regime}
+Use the conditional-independence model of Li and Zhang \cite{LZ}: $m$ hypotheses, $M$ true nulls, nominal Benjamini--Hochberg level $q\in(0,1)$, and a shared latent random element such that all $p$-values are independent conditional on it, true-null conditional distributions are identical, and every true-null marginal is exactly uniform on $[0,1]$. The nonnull distributions conditional on the latent element may be arbitrary. Define
+\[
+ \alpha=qM/m.
+\]
+Write $B^{(K)}_{m,M}(q)$ for the supremum FDR within this class when the latent variable has at most $K$ positive-probability states. The parameter $K$ counts possible values of the shared variable, not the number of nonnulls, its Shannon information, or a communication cost. All logarithms are natural.
+\begin{theorem}[Sharp latent-state curve]\label{thm:main}
+Suppose along any integer sequence $m\to\infty$,
+\[
+ \alpha_m\log m\longrightarrow c\in(0,\infty),\qquad
+ K_m/\log m\longrightarrow\gamma\in[0,\infty].
+\]
+Then
+\[
+ B^{(K_m)}_{m,M_m}(q_m)\longrightarrow
+ \min\{c g(\gamma),1\},
+ \qquad
+ g(\gamma)=\begin{cases}
+ 0,&\gamma=0,\\
+ \gamma(1-e^{-1/\gamma}),&0<\gamma<\infty,\\
+ 1,&\gamma=\infty.
+ \end{cases}
+\]
+\end{theorem}
+Without a latent-state cap, the harmonic upper bound $\min\{\alpha H_m,1\}$ is asymptotically sharp uniformly, as established in our companion work \cite{Stone}. Here we determine exactly how the critical limit is reduced by a restriction on the number of shared states. Li and Zhang's Theorem 4 gives the exact finite all-null maximum with $m$ latent states and is an important antecedent. Earlier exchangeable Simes counterexamples and asymptotic FDR theory under dependent test statistics are due to Finner and coauthors \cite{FRS,FDR}. The present result does not assert a new finite unrestricted FDR bound, or concern a weak-negative-dependence or specific Gaussian model.
+
+For example, when $c=1$ (the unrestricted harmonic bound tends to one), the limiting worst FDR with $K\sim\log m$ is $1-e^{-1}\approx0.6321$. When $K=o(\log m)$ the limit is zero; when $K/\log m\to\infty$ the unrestricted critical limit is recovered.
+
+\section{Upper bound}
+Take $k_0=\lceil(\log m)^3\rceil$ and $\epsilon=(\log m)^{-1/4}$, restricting to sufficiently large $m$ so that $k_0<m$. Write $R$ for the actual number of BH rejections and $V$ for the null rejections.
+ 
+The contribution to FDR from $R<k_0$ is at most $\alpha H_{k_0-1}=o(1)$. To see this directly, a rejected true null in bin $I_j=((j-1)q/m,jq/m]$ contributes $1/R\le1/j$ and can only be rejected when $j\le R$. Sum over the $M$ nulls and $j<k_0$ and take expectations, using uniform marginals. The event $R=0$ contributes zero.
+ 
+Fix a latent state $z$ and let $F_z$ denote its common true-null conditional CDF. Conditional on $z$, the number $V_k$ of null $p$-values at most $qk/m$ is binomial with mean
+\[
+ \mu_{z,k}=M F_z(qk/m).
+\]
+Set
+\[
+ r_z=\max_{k_0\le k\le m}\frac{\mu_{z,k}}{k}
+\]
+and choose a maximizing integer $k_z$. If $r_z\ge1$, the contribution from large rejection ranks is bounded by one. If $r_z<1$, then for every $k\ge k_0$, $\mu_{z,k}\le r_z k<k$. The Bernstein upper-tail inequality gives
+\[
+ \PP(V_k>\mu_{z,k}+\epsilon k\mid z)
+ \le \exp\left[-\frac{\epsilon^2 k}{2(1+\epsilon/3)}\right].
+\]
+Summing over $k\ge k_0$ gives a uniformly vanishing bound. On the complementary event, if the actual rank $R$ satisfies $R\ge k_0$, the procedure's null rejections are exactly $V_R$, so
+\[
+ V/R\le r_z+\epsilon.
+\]
+Thus if $w_z$ is the probability of state $z$, the unconditional FDR is at most
+\[
+ \sum_z w_z\min(1,r_z)+o(1),
+ \tag{1}
+\]
+where the error is uniform in the latent laws and in the nominal level and null counts along the given critical sequence. The term $o(1)$ includes the small-rank contribution and the vanishing conditional Bernstein errors. No assumption about the nonnull distributions is used.
+
+Write $v_z=w_z\min(1,r_z)$ and let $J\le K$ be the number of positive-probability latent states. Sort the states according to their maximizing ranks $k_1\le\cdots\le k_J$. Put $C_i=\sum_{j\le i}v_j k_j$. The exact uniform marginal, and monotonicity of each conditional CDF, imply
+\[
+ C_i\le M\sum_{j\le i} w_j F_j(qk_i/m)
+ \le M\sum_j w_j F_j(qk_i/m)=\alpha k_i .
+\]
+Abel summation now yields
+\begin{align*}
+ \sum_i v_i
+ &=\frac{C_J}{k_J}+\sum_{i<J} C_i\left(\frac1{k_i}-\frac1{k_{i+1}}\right)\\
+ &\le \alpha\left[J-\sum_{i<J}\frac{k_i}{k_{i+1}}\right].
+\end{align*}
+If $J\ge2$, the product of successive ratios is $k_1/k_J\ge1/m$. Arithmetic--geometric mean therefore bounds the last display by
+\[
+ \alpha\left[J-(J-1)m^{-1/(J-1)}\right].
+ \tag{2}
+\]
+For $J=1$ the sum is at most $\alpha$. The expression in (2) is nondecreasing in $J$, since for $L=\log m$ the derivative of $x(1-e^{-L/x})$ is $1-(1+L/x)e^{-L/x}\ge0$. It may thus be bounded by the same expression with $K$ in place of $J$, even when some maximizing ranks coincide.
+ 
+For $0<\gamma<\infty$, the bound converges to $c\gamma(1-e^{-1/\gamma})$. If $\gamma=0$, use the bound $\alpha K\to0$. If $\gamma=\infty$, use $1-e^{-u}\le u$ in (2), giving $\alpha(1+\log m)\to c$. Equation (1) and FDR at most one complete the upper bound.
+
+\section{Geometrically spaced lower construction}
+We first treat the global null, $M=m$ and $\alpha=q$, with $0<\gamma<\infty$. Use $J=K-1$ blocks (for all sufficiently large $m$, $K\ge2$) and set
+\[
+ k_i=\left\lfloor k_0\exp\!\left(\frac{i}{J}\log(m/k_0)\right)\right\rfloor,
+ \quad 0\le i\le J,
+ \qquad k_J=m.
+\]
+For large $m$ these are distinct integers, since the ratio of successive real thresholds tends to $e^{1/\gamma}>1$ and the smallest threshold tends to infinity. For each block $i$ use the uniform law $U_i$ on the interval $(qk_{i-1}/m,qk_i/m]$. This interval has marginal uniform mass $q(k_i-k_{i-1})/m$. In corresponding latent state $i$, use conditionally iid null draws of law
+\[
+ s_i U_i+(1-s_i)L,
+ \qquad s_i=\min(1,(1+\epsilon)k_i/m),
+\]
+where $L$ is a single residual filler law to be specified. The raw state weight is
+\[
+ a_i=\frac{q(k_i-k_{i-1})}{m s_i}
+ \ge \frac{q}{1+\epsilon}\left(1-\frac{k_{i-1}}{k_i}\right).
+\]
+Put $W=\sum_i a_i$ and $\lambda=\min(1,1/W)$. Use weighted states of actual probability $\lambda a_i$. Subtract their uniform-components mass measure from the uniform marginal:
+\[
+ U-\sum_i\lambda a_i s_i U_i\succeq0,
+\]
+where $U$ is uniform on $[0,1]$. Nonnegativity holds because the blocks are disjoint, and the removed mass on each is $\lambda$ times its uniform marginal mass. The residual has positive mass (the total removed is at most $q<1$); normalize it to $L$. If $1-\lambda W>0$, assign that probability to a default state whose null law is $L$. The resulting marginals are uniform because the total coefficient of $L$ is exactly the residual mass. The number of latent states is at most $J+1=K$.
+ 
+Conditional on state $i$, if at least $k_i$ nulls are drawn from the $U_i$ component, then Simes rejects since their $p$-values are at most $qk_i/m$. This occurs surely if $s_i=1$ and with probability at least $1-e^{-c_0\epsilon^2 k_0}$ otherwise, by the binomial lower-tail Chernoff inequality and an absolute $c_0>0$. Consequently the FDR (rejection probability here) is at least $(1-o(1))\min(W,1)$.
+ 
+Integer rounding changes each ratio $k_{i-1}/k_i$ by $O(1/k_0)$ uniformly, because each unrounded threshold is at least $k_0$. Therefore
+\[
+ W\ge\frac{q J}{1+\epsilon}
+ \left[1-\exp\left(-\frac{\log(m/k_0)}{J}\right)-O(1/k_0)\right].
+\]
+Since $q\log m\to c$, $J/\log m\to\gamma$, and $\log k_0/\log m\to0$, the right side tends to $c\gamma(1-e^{-1/\gamma})$. This proves the matching lower limit for finite positive $\gamma$. If $\gamma=\infty$, for any fixed $\gamma'>0$ restrict the allowed states to $\lfloor\gamma'\log m\rfloor\le K$ for large $m$, apply this construction, and send $\gamma'\to\infty$. The $\gamma=0$ lower bound is trivial.
+
+Finally, for arbitrary true-null counts $M=M_m$, set every nonnull $p$-value equal to one. BH then reduces exactly to Simes on the $M$ true nulls at level $\alpha=qM/m$, with all rejections null. Since $\alpha\log m\to c>0$ and $q<1$, we have $M\ge(c/2)m/\log m$ for all sufficiently large $m$, implying $\log M/\log m\to1$. Thus $\alpha\log M\to c$ and $K/\log M\to\gamma$. Applying the all-null lower construction with sample size $M$ and level $\alpha$ provides the claimed lower limit for every critical sequence. This completes the proof of Theorem \ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{LZ} Z. Li and Z. Zhang, Sharp false discovery rate bounds for the Benjamini--Hochberg procedure under conditional independence, arXiv:2612.48850v1 (30 December 2026), Assumption 1 and Theorem 4. \url{https://arxiv.org/abs/2612.48850v1}.
+\bibitem{Stone} B. Stone, Uniform asymptotic sharpness of the harmonic FDR bound under conditional independence (31 December 2026), companion manuscript. \url{https://github.com/blakestone-x/math/tree/6676b85f04cdbc44ec99f237b4ea09a84247f119/Probability/LiZhang-ConditionalIID-BH-UniformAsymptoticHarmonicSharpness-FixedLawCollapse-20261231}.
+\bibitem{FRS} H. Finner, M. Roters and K. Strassburger, On the Simes test under dependence, Statistical Papers \textbf{58} (2017), 775--789.
+\bibitem{FDR} H. Finner, T. Dickhaus and M. Roters, Dependency and false discovery rate: asymptotics, Ann. Statist. \textbf{35} (2007), 1432--1455.
+\end{thebibliography}
+\end{document}

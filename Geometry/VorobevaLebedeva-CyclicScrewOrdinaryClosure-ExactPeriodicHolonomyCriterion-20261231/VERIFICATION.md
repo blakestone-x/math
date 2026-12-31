@@ -1,0 +1,5 @@
+# Technical record
+
+Independent mathematical cold review and director mathematical audit checked the ordinary lift stabilizer dichotomy, the radial-section compact group average in the relative interior, the exact spectral fixed-power equivalence, periodic eigenline/eigenplane reduction, competing shift threshold, three-point loop, distinct strip components, unattained tied closure shift, and minimal cardinality with unique original pairs.
+
+Source and scope: Vorobeva–Lebedeva arXiv:2612.48072v1 (twisted cylinder and closed strong hull constructions); the earlier ordinary hull and orthogonal-lattice companion manuscripts are cited by immutable links. Current/historical searches on December 31, 2026 did not locate this periodic eigenvalue criterion for ordinary-hull closure. The theorem is confined to cyclic screw quotients (one-dimensional soul); it is not a criterion for arbitrary higher-rank holonomy. No claim concerning two-point witnesses with originally tied minimizers. No Lean formalization is asserted.
