@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\M}{\mathsf M}
+\newcommand{\D}{\mathsf D}
+\title{The sharp exponential growth rate of induced paths and cycles in iterated Mycielskians}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hajebi asked at the second 2022 Barbados Graph Theory Workshop whether the longest induced paths in iterated Mycielskians admit a superlinear lower bound in the iteration count. We prove a sharp exponential growth rate: for every fixed graph $G$ with an edge, the maximum orders of an induced path and an induced cycle in $\M^k(G)$ are both $2^{k-O(\log k)}$. The proof identifies the descendants of a fixed edge as a bipartite disjointness graph, then employs a constant-weight cyclic Gray code, a modular coloring of subsets, and short cover-free marker sets to realize a nearly full exponential number of vertices in an induced path or cycle. In particular, for $k\ge256$ the longest induced path has at least $2^k/(2^{17}k^{17})$ vertices. The exact finite optimum and the polynomial deficit remain undetermined.
+\end{abstract}
+
+\section{Statement}
+The Mycielskian $\M(G)$ of a finite simple graph $G$ has an original vertex $v^0$ and a shadow vertex $v^1$ for each $v\in V(G)$, together with a new vertex adjacent to every shadow and to no original. For two old vertices $u,v$ and $a,b\in\{0,1\}$, the vertices $u^a,v^b$ are adjacent precisely when $uv\in E(G)$ and $(a,b)\ne(1,1)$. Write $\M^0(G)=G$ and iterate this operation $k$ times.
+
+Let $L_k(G)$ be the largest order of an induced path in $\M^k(G)$, and $C_k(G)$ the largest order of an induced cycle (zero if none exists). The standard triangle-free Mycielski graphs arise by taking $G=K_2$; in this convention $\M^k(K_2)$ has chromatic number $k+2$.
+
+In Problem 13 of the open-problem list for the second 2022 Barbados Graph Theory Workshop \cite{Hajebi}, Hajebi asks for the longest induced path in the $k$th Mycielskian, specifically whether the elementary linear lower bound can be improved to superlinear. Eriksson \cite[Section~3(c)]{Eriksson} recently checked the linear path-lifting bound in Lean, adding one vertex per iteration. Here we establish a stronger quantitative conclusion.
+
+\begin{theorem}\label{main}
+For every finite simple graph $G$ having an edge and every integer $k\ge256$,
+\[
+\frac{2^k}{2^{17}k^{17}}\le L_k(G),C_k(G)\le (|V(G)|+1)2^k-1.
+\]
+Consequently, for each such fixed $G$,
+\[
+\lim_{k\to\infty}L_k(G)^{1/k}
+=\lim_{k\to\infty}C_k(G)^{1/k}=2.
+\]
+In particular the superlinear question has an affirmative answer, with sharp exponential rate. This does not determine the exact finite maximum, and the argument constructs even induced cycles only.
+\end{theorem}
+
+\section{An exact incidence subgraph}
+\begin{lemma}\label{desc}
+If $G$ has an edge, then $\M^k(G)$ contains an induced bipartite graph $\D_k$ whose two vertex classes are copies of $2^{[k]}$ and whose cross-edges are precisely $A\sim B$ when $A\cap B=\varnothing$.
+\end{lemma}
+\begin{proof}
+Fix an edge $uv$ in $G$. For each $A\subseteq[k]$ let $u_A$ be the descendant of $u$ obtained by choosing its shadow exactly at the steps in $A$, and otherwise keeping its original copy. Define $v_B$ similarly. These are distinct vertices for distinct ancestor-set pairs since original and shadow copies are disjoint and unique. At each iteration, adjacency of two old-vertex descendants survives unless both copies are shadows. There are no loops, so descendants of one fixed ancestor have no edges. Starting with the edge $uv$, the cross-adjacency survives exactly when $A$ and $B$ are disjoint. Additional apex vertices do not change any adjacency among these descendants.
+\end{proof}
+
+One immediate construction uses $m=\lfloor k/2\rfloor$ disjoint pairs of coordinates. Encode every $m$-bit word as a left set choosing one element in each pair. List the words in the binary reflected Gray order. For each consecutive pair of words, the complement of their union is a right vertex adjacent among the selected left sets precisely to those two endpoints. Indeed the union fixes each coordinate-pair choice except the one flipped bit. Consecutive unordered endpoint pairs are distinct, so these right vertices are distinct. Thus there is an induced path on $2^{m+1}-1$ vertices, already exponential. We next remove the loss of half the exponent.
+
+\section{Gray codes with short markers}
+\begin{lemma}\label{gray}
+For $0<r<n$, the $r$-subsets of $[n]$ can be listed as $A_1,\ldots,A_N$, $N=\binom nr$, starting at $[r]$ and ending at $[r-1]\cup\{n\}$, so that consecutive sets, including the last and first, differ by one exchange.
+\end{lemma}
+\begin{proof}
+This is the standard fixed-weight binary reflected Gray order \cite[Section 3.16]{Mutze}. We give the elementary recursion. Use singleton lists when $r=0$ or $r=n$. Otherwise list the $(n-1,r)$ list, followed by the reverse of the $(n-1,r-1)$ list with $n$ added to every set. The two blocks enumerate disjoint classes of subsets, and their internal adjacencies follow by induction. Their junction for $1<r<n-1$ is $[r-1]\cup\{n-1\}$ followed by $[r-2]\cup\{n-1,n\}$. For $r=1$ it is $\{n-1\},\{n\}$; for $1<r=n-1$ it is $[n-1]$ followed by $[n-3]\cup\{n-1,n\}$. Each junction is one exchange. The endpoints follow from the recursion, and they also differ by one exchange.
+\end{proof}
+
+\begin{lemma}\label{markers}
+For integer $n\ge2$ and $b=16\lceil\log_2 n\rceil$, there are sets $M_0,\ldots,M_{n-1}\subseteq[b]$ such that
+\[
+M_c\not\subseteq M_a\cup M_d
+\qquad\text{for all distinct }a,d,c.
+\]
+Such a family can be constructed deterministically in time polynomial in $n$.
+\end{lemma}
+\begin{proof}
+This is the usual two-cover-free property of binary superimposed codes \cite{KS}. Independently include each coordinate in each set with probability $1/2$. For a fixed ordered triple of distinct colors $(a,d,c)$, a coordinate witnesses $M_c\setminus(M_a\cup M_d)$ with probability $1/8$. Thus the failure probability is $(7/8)^b$. The union bound over fewer than $n^3$ triples gives a total failure probability less than $n^3(7/8)^b<1$, since $8\cdot 7^{16}<8^{16}$. For $n=2$ there are no triples and the property is vacuous.
+
+For a deterministic construction, expose all marker bits sequentially. The conditional expected number of failed ordered triples is the sum over triples of products over coordinates, each factor being the conditional probability that the coordinate fails to witness that triple. This is an exact rational expression computable in polynomial time in $n$ and $b$. For each bit choose a value with conditional expectation no larger than its current value; one exists because the latter is the mean of the two possibilities. At termination the conditional expectation is a nonnegative integer less than one, hence zero.
+\end{proof}
+
+\section{The incidence construction}
+\begin{theorem}\label{finite}
+Suppose $n\ge2$, $1\le r<n$, $b=16\lceil\log_2 n\rceil$ and $k\ge n+b$. For every graph $G$ with an edge, the graph $\M^k(G)$ has an induced path on $2\binom nr-1$ vertices. When $\binom nr\ge3$, it also has an induced cycle on $2\binom nr$ vertices.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{desc} it suffices to work in $\D_k$. Use $n$ base coordinates and a disjoint set of $b$ marker coordinates; unused coordinates may remain. For each $r$-set $A\subseteq[n]$ put
+\[
+c(A)=\sum_{x\in A}x\pmod n,\qquad T(A)= A\cup M_{c(A)},
+\]
+where the markers are realized in their disjoint coordinate block. The sets $T(A)$ are left vertices and are pairwise distinct.
+
+Take the Gray list from Lemma~\ref{gray}, and abbreviate $T_i=T(A_i)$. For consecutive indices define the right vertex
+\[
+R_i=[k]\setminus(T_i\cup T_{i+1}).
+\]
+The left vertex $T_j$ is adjacent to $R_i$ if and only if $T_j\subseteq T_i\cup T_{i+1}$. This inclusion requires the base $r$-set $A_j$ to lie inside $S=A_i\cup A_{i+1}$, an $(r+1)$-set. The $r$-subsets of $S$ are $S\setminus\{x\}$ for $x\in S$, and have distinct colors because the omitted elements have distinct residues modulo $n$. If $j$ is different from both endpoints, its color is distinct from the two endpoint colors. Lemma~\ref{markers} then forbids containment of its marker in the union of their markers. Both endpoint sets do satisfy the inclusion.
+
+It follows that $R_i$ has exactly the two selected left neighbors $T_i,T_{i+1}$. Distinct indices $i$ give distinct right vertices, since their unordered endpoint-neighbor pairs are distinct in a list without repetitions. There are no edges on either individual side, since $\D_k$ is bipartite. Therefore
+\[
+T_1,R_1,T_2,R_2,\ldots,R_{N-1},T_N
+\]
+is an induced path on $2N-1$ vertices.
+
+For the cycle, include also $R_N=[k]\setminus(T_N\cup T_1)$. The endpoints of the Gray list differ by one exchange, so the preceding neighborhood argument applies also to $R_N$. If $N\ge3$, its unordered endpoint pair differs from every other pair. This closes the displayed path into an induced cycle on $2N$ vertices.
+\end{proof}
+
+\section{The sharp exponential rate}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $k\ge256$, set $n=k-16\lceil\log_2 k\rceil$ and $r=\lfloor n/2\rfloor$. Then $n\ge3$ (at $k=256$ it is $128$; on each interval $2^j<k\le2^{j+1}$ with $j\ge8$, the value is at least $2^j+1-16(j+1)$). Also $n+16\lceil\log_2 n\rceil\le k$. By Theorem~\ref{finite}, both the maximum path and cycle orders are at least $\binom{n}{\lfloor n/2\rfloor}$. This central binomial coefficient is the largest among the $n+1$ coefficients, whose sum is $2^n$. Hence both orders are at least
+\[
+\frac{2^n}{n+1}\ge
+\frac{2^k}{2^{16}k^{16}(k+1)}\ge
+\frac{2^k}{2^{17}k^{17}}.
+\]
+The elementary recurrence for graph orders is $|V(\M(G))|=2|V(G)|+1$. Thus $|V(\M^k(G))|=(|V(G)|+1)2^k-1$, providing the stated upper bounds. Taking $k$th roots proves both limits.
+\end{proof}
+
+The mechanism is a composition of standard Gray codes and cover-free families with the exact descendant incidence graph of the Mycielski operator. The marker coordinates distinguish the undesired faces of each $(r+1)$-set, paying only a logarithmic coordinate overhead. In terms of the iteration count, the result gives the entire sharp exponential rate but does not claim a sharp polynomial factor, an induced odd-cycle lower bound, or the general conjecture about all triangle-free graphs mentioned in the workshop notes.
+
+\begin{thebibliography}{9}
+\bibitem{Hajebi} T. H. Nguyen (maintainer), \emph{Open problems for the second 2022 Barbados Graph Theory Workshop}, version dated February 28, 2024, p.~3, Sepehr Hajebi's Problem~13. \url{https://web.math.princeton.edu/~tunghn/2022bbda.pdf}.
+\bibitem{Eriksson} L. Eriksson, A constant Hoffman ceiling on iterated Mycielski graphs, with Lean-checked induced-path lifting and $\chi$-binding laws of Wagon and Ramsey type, AIRR preprint (December 25, 2026), \href{https://airr.science/papers/ARR-2026-7C1MGK2DSD9NTBCY/ARR-2026-7C1MGK2DSD9NTBCY-v1.pdf}{ARR-2026-7C1MGK2DSD9NTBCY, version 1}, Section~3(c).
+\bibitem{Mutze} T. M\"utze, Combinatorial Gray codes---an updated survey, \emph{Electronic Journal of Combinatorics} (2023), Dynamic Survey DS26; Section~3.16 credits Tang and Liu for the cyclic fixed-weight reflected code. \url{https://arxiv.org/abs/2202.01280}.
+\bibitem{KS} W. H. Kautz and R. C. Singleton, Nonrandom binary superimposed codes, \emph{IEEE Transactions on Information Theory} \textbf{10} (1964), 363--377. \href{https://doi.org/10.1109/TIT.1964.1053689}{doi:10.1109/TIT.1964.1053689}.
+\end{thebibliography}
+\end{document}
