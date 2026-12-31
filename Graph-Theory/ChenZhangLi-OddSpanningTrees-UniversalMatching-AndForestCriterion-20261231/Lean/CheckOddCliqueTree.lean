@@ -1,0 +1,22 @@
+import OddCliqueTree
+#print axioms OddCliqueTree.degree_nil
+#print axioms OddCliqueTree.degree_cons
+#print axioms OddCliqueTree.tree_nonempty
+#print axioms OddCliqueTree.edge_supported
+#print axioms OddCliqueTree.degree_outside
+#print axioms OddCliqueTree.tree_edge_count
+#print axioms OddCliqueTree.tree_no_duplicate
+#print axioms OddCliqueTree.walk_mono
+#print axioms OddCliqueTree.walk_trans
+#print axioms OddCliqueTree.tree_connected
+#print axioms OddCliqueTree.tree_positive_degree
+#print axioms OddCliqueTree.degree_sum
+#print axioms OddCliqueTree.degree_one_exists
+#print axioms OddCliqueTree.degree_large_exists
+#print axioms OddCliqueTree.prescribed_degree_tree
+#print axioms OddCliqueTree.degree_append
+#print axioms OddCliqueTree.edge_of_positive_degree
+#print axioms OddCliqueTree.min_positive
+#print axioms OddCliqueTree.min_parity
+#print axioms OddCliqueTree.min_sum
+#print axioms OddCliqueTree.parity_degree_tree
