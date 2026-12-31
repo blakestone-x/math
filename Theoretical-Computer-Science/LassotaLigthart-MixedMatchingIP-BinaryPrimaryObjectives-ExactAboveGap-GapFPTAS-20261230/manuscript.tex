@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Binary-objective gap algorithms for the full mixed matching-IP backdoor model}
+\author{Blake Stone}
+\date{30 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lassota and Ligthart give a randomized XP algorithm for generalized matching integer programs with a fixed mixed variable and constraint backdoor, provided the constraint matrix and objective are unary encoded. They leave binary objectives open. Building on their circuit proximity theorem and the above-optimum matching algorithms, we establish exact bounded-gap tests and a fully polynomial approximation scheme for the excess above the unrestricted variable-backdoor optimum, for arbitrary signed binary objectives, throughout their mixed model. This answers a gap-restricted and approximation version of the binary-objective question, without claiming exact unconstrained binary-objective optimization under all additional rows.
+\end{abstract}
+\section{Model and statement}
+Use the block structure of Lassota--Ligthart \cite{LL}, expanded version arXiv:2503.05548v2:
+\[
+ A=\begin{pmatrix} C&W\\ T&M\end{pmatrix},\qquad
+ A\begin{pmatrix}y\\x\end{pmatrix}=\begin{pmatrix}d\\b\end{pmatrix}.
+\]
+Each column of $M$ has $\ell_1$ norm at most two, $y$ comprises $p$ arbitrary variables, and the upper block consists of $h$ additional rows. All variables are integral and have finite binary integer lower and upper bounds. Right-hand sides are binary integers. Put $\Delta=\max(1,\max|A_{ij}|)$; the primary objective $c$ is a vector of arbitrary signed binary integers. We work with fixed $p+h$ and numerical parameter $\Delta$.
+
+Define $\mu$ to be the ordinary minimum objective value when only the top $h$ rows are removed, retaining all $p$ arbitrary variables, all bounds and lower equations $Ty+Mx=b$. Lassota--Ligthart's Theorem 2 computes this baseline by a deterministic fixed-parameter algorithm in $p$, even with binary data. If infeasible, the original problem is infeasible. Denote the integral optimum with all equations by $\mathrm{OPT}$ when feasible.
+
+\begin{theorem}
+For fixed mixed backdoor sizes $p,h$, there are randomized algorithms with verified witnesses:
+\begin{enumerate}
+\item For $0\le j\le K$, determine whether the full system admits an integral point of exact objective gap $j$ above $\mu$, or at most gap $K$, in time polynomial in input bit length, $\Delta$, and $K+1$.
+\item Given $0<\epsilon\le1$, find a full-system integral point $z$ with
+\[
+ c^Tz-\mu\le(1+\epsilon)(\mathrm{OPT}-\mu),
+\]
+in time polynomial in input bit length, $\Delta$, and $1/\epsilon$, whenever feasible. In particular zero gap is handled exactly on the success event.
+\end{enumerate}
+The only possible decision error is a missed witness, with probability reducible by amplification; all output witnesses are checked in the original system.
+\end{theorem}
+Theorem~3 of the source establishes randomized XP for this model when both the objective and constraint matrix are unary encoded. Its Section~6 specifically leaves the exponential dependence on objective encoding length open. Our result is confined to exact above-optimum windows and relative gap approximation, not unrestricted exact binary-objective optimization. It extends the preceding $h$-only capacitated-factor theorem \cite{parent} to the mixed case.
+
+\section{Prior circuit proximity and short-domain reduction}
+Write $N$ for the total variable count and $r$ for the rank of $A$. Lassota--Ligthart's Lemma~11 bounds the infinity norm of a primitive integer circuit of $A$ by $O(\Delta r)^{p+h}$. The explicit bound in its proof permits
+\[
+ L=2^{2p+3h+3}(\Delta\max(1,r))^{p+h}.
+\]
+Theorem~12 and Corollary~13 of that source give proximity to an integer optimizer: for any optimal fractional point $z^*$ of the full system, if an integer optimum exists then some integer optimum has infinity distance at most $P=NL$ from $z^*$. These are antecedents, not new structural results.
+
+Solve the full LP exactly with the arbitrary binary objective $c$. If infeasible, reject. Intersect every integer box with the radius-$P$ interval about its fractional optimum coordinate. This retains an integer optimum if any exists. Every shortened domain has polynomial numerical width for fixed $p+h$. Enumerate all assignments to the $p$ arbitrary coordinates $y$ in the shortened boxes. There are polynomially many assignments; for a tuple $\tau$, the remaining system in $x$ is
+\[
+ Mx=b-T\tau,\qquad Wx=d-C\tau.
+\]
+After shifting the shortened lower bounds, the residual $x$ coordinates have polynomial capacities. A right-hand side outside the independent attainable bounds of a row is impossible; all surviving residual right-hand sides and labels are polynomially bounded. By the prior generalized-matching normalization of Lassota--Ligthart, Lemma~5 and Section~5.2, the first equation with those boxes reduces to a capacitated $b$-factor with bounded capacity, and then to a perfect matching instance. The latter can be realized using one private matched pair per edge-capacity unit and degree clones, as detailed in \cite{parent}. The other equations become fixed many exact additive labels of polynomial magnitude. This reduction preserves primary costs and exact labels up to computable affine offsets, including the term $c_y^T\tau$. No expansion of original binary capacities is required.
+
+The ordinary matching instance omits the hard labels. Its ordinary minimum, translated back to the original cost units including all offsets, is denoted by $\mu_\tau$. This is a minimum over a subset of the original ordinary feasible points, so $\mu_\tau\ge\mu$. If the tuple has no ordinary feasible matching, skip it.
+
+\section{Gap approximation}
+For each surviving tuple, apply the bounded-label perfect matching gap-FPTAS from \cite{parent,gap}, with signed binary primary weights. This algorithm uses the exact dual-deficit gap compression, multivariate label coefficient testing, and original-cost rounding for a bounded-size matching graph. Choose a best verified original-cost result among the enumerations.
+
+Some tuple contains the retained constrained optimum. In that tuple the returned cost on success satisfies
+\[
+ c^Tz\le\mu_\tau+(1+\epsilon)(\mathrm{OPT}-\mu_\tau)
+ \le\mu+(1+\epsilon)(\mathrm{OPT}-\mu).
+\]
+The second inequality follows exactly from $\mu_\tau\ge\mu$. It does not require the tuple's ordinary optimum to equal the full ordinary optimum. When $\mathrm{OPT}=\mu$, both bounds imply equality. The LP's value itself is not used as the gap reference. This proves the second part of the theorem.
+
+\section{A short exact-gap witness}
+For the exact-gap extension we need a polynomial bound on integer conformal minimal moves of the full mixed system. It follows directly from the source circuit bound.
+
+\begin{lemma}
+Every Graver vector $g$ of $A$ has $\|g\|_\infty\le P=NL$.
+\end{lemma}
+\begin{proof}
+In the pointed real kernel cone of vectors conformal to $g$, the primitive integer extreme-ray generators are circuits of $A$: any proper kernel support would give a nontrivial sign-compatible perturbation along the support, contradicting extremality. By conic Carath\'eodory write $g$ as a nonnegative combination of at most $N$ primitive circuits, all conformal to $g$. If any coefficient is at least one, that primitive circuit is a nonzero integral vector conformally dominated by $g$. Graver minimality forces $g$ to equal it, which gives the bound $L$. Otherwise every coefficient is less than one and summing the circuit norm bounds gives $NL$.
+\end{proof}
+
+Given threshold $K$, first run the gap-FPTAS with $\epsilon=1/(2(K+1))$. If there is a solution of gap at most $K$, then on success the returned cost is exactly the constrained optimum, since the approximation error is strictly below one and costs are integral. A verified result of gap at most $K$ therefore answers the at-most query, with no false positives. If no such witness is returned, reject. Let $z$ be the returned point.
+
+For the exact gap $j\le K$, suppose a target point $z'$ exists. On success of the first step, $z$ is a global constrained optimizer. The integer difference $z'-z$ is a conformal sum of Graver vectors $g_i$. Every $z+g_i$ is feasible in the full system, because it satisfies the full equations and its coordinates lie between those of the two endpoints. Thus $c^Tg_i\ge0$ and these costs are integers. Discard all zero-cost summands; the remaining sum added to $z$ gives a target point with the same exact cost as $z'$, still satisfying all equations and bounds. There are at most $K$ positive-cost summands, so some target point lies in the radius-$KP$ box about $z$.
+
+Intersect all original bounds with this box, enumerate $p$ arbitrary variables once more, and reduce each tuple's residual matching instance as in Section 2. Its ordinary baseline $\mu_\tau'$ obeys $\mu_\tau'\ge\mu$. The desired exact above-matching gap in original cost units is
+\[
+ \mu+j-\mu_\tau'.
+\]
+Skip a negative value; otherwise the gap is at most $K$. Use the exact-above-optimum perfect matching oracle with all hard labels \cite{gap,parent}. It runs in polynomial time in the shortened graph size, label magnitudes, and $K+1$. Verify any decoded original solution against every equation, bound, and exact gap. The shortened box retains a target if one exists on success of the initial step. Both randomized stages can be amplified over all polynomially many calls. An unsuccessful initial approximation cannot create a false yes, since the final witness is checked directly. This proves the first part.
+
+\section{Scope}
+The source already established capacity-independent proximity, ordinary constraint-backdoor feasibility in randomized XP time, signed-incidence normalization, and the reduction chain to exact matching. The new scope is the above-optimum window and gap-FPTAS for arbitrary binary signed objectives, extended from the previous capacitated-factor theorem to the mixed variable-plus-row backdoor. No claim is made for arbitrary binary matrix-coefficient magnitudes or for exact binary-objective optimization in unrestricted gap.
+
+\begin{thebibliography}{9}
+\bibitem{LL} A.~Lassota and K.~Ligthart, Parameterized algorithms for matching integer programs with additional rows and columns, ICALP 2025, LIPIcs 334, article 112. DOI 10.4230/LIPIcs.ICALP.2025.112. Expanded version arXiv:2503.05548v2 (17 October 2025), Theorem 2, Lemma 11, Corollary 13, Sections 5.2 and 6.
+\bibitem{parent} B.~Stone, Exact above-optimum algorithms for binary-capacitated factors and bidirected flows, manuscript, 30 December 2026. Immutable repository commit 3c9d8cb26019c47fd4c9186fccaf1df3a6714185.
+\bibitem{gap} B.~Stone, Above-optimum weight compression and gap approximation for parity matching and conservative odd cycles, manuscript, 30 December 2026. Immutable repository commit 8fbd95d52de3da27e73a5260ffc1d644d0e31ec0.
+\end{thebibliography}
+\end{document}
