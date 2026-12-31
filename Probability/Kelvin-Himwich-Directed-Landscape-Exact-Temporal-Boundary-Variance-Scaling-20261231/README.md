@@ -1,0 +1,8 @@
+# Exact near-endpoint temporal-strip variance scaling
+Himwich's recent interior theorem establishes different exponents for explained variance (4/3) and resampling variance (2/3). Close to an endpoint the explained variance changes: for strip length ε and start a with a/ε→λ finite, both variances divided by ε^(2/3) converge to strictly positive continuous functions of λ. These functions are exact conditional variances of a variational problem with independent parabolic Airy, Airy sheet and two-sided variance-two Brownian inputs. The result includes the singular narrow-wedge λ=0 and uniform finite-ratio comparability. It does not claim a formula as λ→∞ or solve the source's product-observable conjecture.
+
+Source: [Zoe Himwich, arXiv:2612.49129v1](https://arxiv.org/abs/2612.49129v1), Theorem 1.3. DSV uniform endpoint tails, local Airy Brownian theory, shifted-window Wiener density and earlier black noise work explicitly credited. Two independent internal analytic reviews passed; external review and absolute priority provisional.
+
+
+[Standalone manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md).
+
