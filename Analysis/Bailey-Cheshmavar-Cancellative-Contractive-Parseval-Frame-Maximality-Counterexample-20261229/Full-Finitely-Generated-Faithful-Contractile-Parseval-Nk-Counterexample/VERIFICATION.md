@@ -1,0 +1,20 @@
+# Verification
+
+**Independent analytic PASS, all k≥2, including exact WOT algebra and faithfulness.** December 31, 2026. Two nonauthor cold reviews and a separate root analytic reconstruction passed. No computations or Lean certification are needed or claimed.
+
+## Reconstruct the argument
+1. Weighted Schur for normalized Bergman kernels on sparse radial/angular grids: within-level off-diagonal O(C⁻²), between levels weighted row sums geometric O((√q−1)⁻¹). For reproducing kernel (1−z w̄)⁻ᵏ, normalized modulus is the k/2 power of the Bergman modulus, so the identical set works for all k≥2.
+2. Every boundary angle has a nontangential grid sequence, even after finite deletion. Fatou theorem makes the grid genuinely norming for H∞ (not only polynomial norms).
+3. Compression of the contractive weighted shift to the normalized-kernel span is similar to a diagonal with distinct points strictly between zero and one in modulus. Parseval uses the exact number binom(d+k−1,k−1) of labeled degree-d elements of the full monoid, cancelling the squared monomial normalization. Independent unimodular phases supply faithfulness without affecting the Parseval equality.
+4. Predual map ℓ¹(B without one point)→H∞ predual has isometric adjoint and is onto by convex separation plus geometric residual correction. This produces an absolutely summable evaluation representation of the deleted point. The corresponding two ℓ² vectors give a single WOT-continuous separating matrix-coefficient functional against polynomials. The deleted-point rank-one projection lies in the commutant but not the WOT algebra. No bounded-approximation or convergent-net assumption.
+5. Full-grid preadjoint surjectivity gives evaluation-image weak-star closed as annihilator of its kernel; WOT on diagonals is exactly the ℓ∞ weak-star topology. Uniform polynomial approximation of radial dilates proves the exact algebra. All k share the same grid.
+
+## Primary and priority checks
+- Original [Bailey et al arXiv:2505.19303](https://arxiv.org/html/2505.19303), Conjecture 3.1, lines280–282, actual centrality Theorem 3.4 and left regular maximality Lemma 3.3. Journal DOI 10.1016/j.acha.2025.101824.
+- [Cheshmavar arXiv:2612.42069v1](https://arxiv.org/html/2612.42069v1), Dec 25, Conjecture 1.1 and concluding Q1, explicit open full N₀ᵏ k≥2; positive k=1 and whole Bergman-space frame example explicitly credited.
+- Mandatory exact classical mechanism: [Aleman–Richter–Sundberg 2002](https://web.math.utk.edu/~srichter/papers/ind1.pdf), Journal d’Analyse Mathématique 86, 139–182, Proposition 7.3 and Corollary 7.4, manuscript pp36–38, equation (7.2). They explicitly give the dominating Bergman interpolating sequence, similarity to diagonal, ℓ¹ evaluation representation and coefficient factorization, citing Brown–Shields–Zeller (1960) and Wermer. These are not claimed new; semigroup fidelity and Parseval realization are the contribution.
+- Prior own [immutable canonical paper](https://github.com/blakestone-x/math/tree/513ab9dea7a0d3329303d040effb61718a855951/Analysis/Bailey-Cheshmavar-Cancellative-Contractive-Parseval-Frame-Maximality-Counterexample-20261229) directly checked; it explicitly excludes full finitely generated and faithful cases. He WRS-P002439-v1 December 3 noncancellative maximality prior credited as established in the earlier manuscript; direct archive was inaccessible on this later recheck.
+- Current live category trees, exact scope and prior papers inspected; targeted recent and older searches including ProofXiv/AIRR/aiXiv found no exact full-monoid faithful contractive Parseval construction. Not an exhaustive priority certification.
+
+## Limitations
+The result is about maximal abelianness, not centrality, and its commutant is abelian. The normal diagonal realization preserves the frame property, not asserted Parseval. The construction is complex-scalar. It does not claim a new diagonal nonsynthesis theorem, a new Bergman interpolation criterion or the first broad arbitrary-commutative-monoid counterexample.
