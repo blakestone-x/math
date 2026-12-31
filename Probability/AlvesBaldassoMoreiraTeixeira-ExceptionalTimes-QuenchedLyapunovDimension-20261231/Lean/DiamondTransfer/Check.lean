@@ -1,0 +1,35 @@
+import ABMT.SourceTheorem
+
+#print axioms ABMT.subset_step
+#print axioms ABMT.step_mono
+#print axioms ABMT.flood_subset
+#print axioms ABMT.flood_at_stable
+#print axioms ABMT.flood_stable
+#print axioms ABMT.flood_sound
+#print axioms ABMT.flood_contains
+#print axioms ABMT.reached_iff
+#print axioms ABMT.openCount_lt
+#print axioms ABMT.transfer_count
+#print axioms ABMT.transfer_nonneg
+#print axioms ABMT.diamond_count
+#print axioms ABMT.diamond_matrix
+#print axioms ABMT.reversed_adj
+#print axioms ABMT.reversed_start
+#print axioms ABMT.reversed_row
+#print axioms ABMT.reversed_transfer
+#print axioms ABMT.oriented_diamond_matrix
+#print axioms ABMT.mass_act
+#print axioms ABMT.p_bounds
+#print axioms ABMT.m_nonneg
+#print axioms ABMT.column_bounds
+#print axioms ABMT.column_both
+#print axioms ABMT.act_nonneg
+#print axioms ABMT.act_cone
+#print axioms ABMT.act_growth
+#print axioms ABMT.run_cone_growth
+#print axioms ABMT.zeta_D_gt_one
+#print axioms ABMT.crossing_count
+#print axioms ABMT.crossing_formula
+#print axioms ABMT.crossing_critical
+#print axioms ABMT.crossing_derivative
+#print axioms ABMT.exact_diamond_all_addresses
