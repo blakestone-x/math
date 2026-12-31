@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Sph}{\mathbb S^2}
+\newcommand{\Ball}{\mathbb B^3}
+\title{An explicit global quadratic stability bound for the seven-vertex inscribed surface-area maximum}
+\author{Stone Mathematical Research}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive an explicit global stability estimate from the previously certified seven-vertex inscribed surface-area theorem. The area deficit controls the squared Hausdorff distance, modulo orthogonal transformations, to the regular pentagonal bipyramid. The main new step is an approximate-stationarity support bound for every sufficiently high-area hull, including those not initially assumed to contain the origin or to be simplicial. This allows the previous exact mixed edge--face certificates to be applied to near-maximizers, and their certified local Hessian margins are then translated into vertex-coordinate estimates. No new interval computation is needed.
+\end{abstract}
+
+Let $P_*$ be the regular pentagonal bipyramid inscribed in the unit sphere $\Sph\subset\mathbb R^3$, with vertex set $V_*$. In the preceding computer-assisted resolution~\cite{Global} of Freeman et al.'s conjecture~\cite{Freeman}, the maximum surface area of a convex hull of at most seven sphere points was shown to be
+\[
+ A_* =\frac54\sqrt{50-6\sqrt5},
+\]
+attained uniquely by $P_*$ up to an orthogonal transformation. The earlier local estimates~\cite{Local} give explicit sufficient neighborhoods, but do not establish that all near-maximizers enter such a neighborhood. We give a global quantitative bridge.
+
+For a nonempty set $V\subset\Sph$ of at most seven points, write $P=\operatorname{conv}V$ and $\delta=A_*-S(P)$. Set
+\[
+ D(P)=\min_{O\in O(3)}d_H(P,OP_*),\qquad
+ D_V(V)=\min_{O\in O(3)}d_H(V,OV_*).
+\]
+Here $d_H$ is Euclidean Hausdorff distance. For degenerate hulls we use the continuous surface-area convention given by Cauchy's projection formula, which doubles planar area.
+
+\begin{theorem}[Explicit global stability]\label{thm:main}
+For every such $V$,
+\[
+ \boxed{\quad \delta\ \geq\ 3.75\cdot10^{-14}
+             \max\{D(P)^2,D_V(V)^2\}.\quad}
+\]
+If $\delta\leq10^{-10}$, the hull has seven distinct vertices, contains the origin strictly in its interior with every directional support greater than $.022$, and has the strict pentagonal-bipyramid graph. Its vertices can be matched to the regular ones, after an orthogonal transformation, with every displacement at most
+\[
+ 400\sqrt{\frac{\delta}{6\cdot10^{-9}}}.
+\]
+These constants are not claimed optimal.
+\end{theorem}
+
+\section{Immutable inputs}
+We use the preceding certified theorem at revision
+\[
+ \texttt{850b02cac46b0594ef056189275037cfaf93e081}
+\]
+and its immutable dependencies at revision \texttt{0ab86a16e401842ada306e420dfc19c473f1a808}.
+The former is the linked \texttt{Global-Seven-Vertex-Theorem} package in reference~\cite{Global}. Its \texttt{paper.tex} and \texttt{root-replay.json} record the following exact inputs.
+\begin{enumerate}
+\item The global maximum and the graph exclusions: every origin-containing hull of high area $S>7.5605$ has the strict pentagonal-bipyramid graph (the other graph and nonsimplicial cases are excluded). The six-point maximum is $4\sqrt3$. Every vertex in a seven-vertex hull with $S\geq7.5605$ is at Euclidean distance greater than $.2$ from the convex hull of the other vertices.
+\item The one-point area increment bound: if $Q\subseteq\Ball$ is convex compact, $y\in Q$, then
+\[
+ S(\operatorname{conv}(Q\cup\{x\}))-S(Q)\leq\pi\|x-y\|.
+\]
+\item The exact mixed edge--face inequalities, with the geometric support and chord cuts listed below, and their centered equality anchor. In particular, the small-spoke branch bounds area strictly below $7.5605$. In the anchored branch the strict accepted boxes have score upper bound less than $-1.19\cdot10^{-10}$, as read from the largest recorded bound ($-1.197903613283826\cdot10^{-10}$) across all nonempty strict-accepted chart outputs in the immutable replay manifest. The local endpoint radial-Hessian minimum is greater than $6\cdot10^{-9}$ (the least certified endpoint bound is $6.971025409696605\cdot10^{-9}$).
+\end{enumerate}
+These are existing exact computer-assisted certificates, not new numerical estimates. The new proof below is analytical and does not require new interval trees.
+
+\section{A uniform support bound for near-maximizers}
+\begin{lemma}\label{lem:support}
+If $\delta\leq10^{-10}$, then for every unit vector $u$,
+\[
+ \max_{v\in V}u\cdot v>.022.
+\]
+No origin containment or face-lattice assumption is required at the outset.
+\end{lemma}
+\begin{proof}
+First suppose the configuration is generic (seven distinct vertices, with no four coplanar) and $\delta\leq2\cdot10^{-10}$. The high area bound
+\[
+ 7.5605<S\leq A_*<7.561
+\]
+holds by the exact value of $A_*$. The six-point maximum excludes fewer than seven distinct vertices. The triangular face lattice is locally stable under ambient vertex perturbations, so the surface area is differentiable. Let $g_i=\nabla_{v_i}S$ and $w_i=\|g_i\|$.
+
+Holding the other vertices fixed, surface area of their hull with one additional point $x$ is a convex function of $x$. Indeed for each planar projection, the added area equals the sum over polygon edges of one half the edge length times the positive part of the corresponding affine signed outward distance from $x$; integrating Cauchy's formula preserves convexity. Degenerate projections are handled by continuity. The supporting inequality at $v_i$ and the certified global maximum imply
+\[
+ g_i\cdot(x-v_i)\leq\delta\quad(x\in\Sph).
+\]
+Maximizing the left over the sphere yields $0\leq w_i-g_i\cdot v_i\leq\delta$. Translation invariance and homogeneity of degree two give respectively $\sum_i g_i=0$ and $\sum_i g_i\cdot v_i=2S$. Hence, with $W=\sum_iw_i$ and $e_i=\|g_i-w_iv_i\|$,
+\[
+ 15.121<W<15.123,\qquad e_i^2=2w_i(w_i-g_i\cdot v_i)\leq2w_i\delta,
+\]
+\[
+ e_i<.00008,\qquad
+ B:=\left\|\sum_iw_iv_i\right\|\leq\sum_ie_i
+ \leq\sqrt{14W\delta}<.00021.
+\]
+For any $j\ne i$ the supporting inequality evaluated at $v_j$ gives
+\[
+ g_i\cdot(v_i-v_j)\geq S-4\sqrt3>.632.
+\]
+In particular every $w_i>0$. Also
+$\sum_{j\ne i}w_jv_i\cdot v_j\geq-w_i-B$, so some $j\ne i$ has dot product at least $(-w_i-B)/(W-w_i)$. Replacing $g_i$ by $w_iv_i$ costs at most $2e_i$. For this $j$ we obtain
+\[
+ .632-2e_i<w_i(1-v_i\cdot v_j)
+ \leq\frac{w_i(W+B)}{W-w_i}.
+\]
+Solving and using the numerical bounds gives
+\[
+ w_i>\frac{15.121\cdot.63184}{15.121+.00021+.63184}>.606.
+\]
+Both decimal inequalities are exact rational comparisons.
+
+Fix $u\in\Sph$, set $s_i=u\cdot v_i$, $h=\max_i s_i$ and $h_+=\max(h,0)$. The quantities $d_i=h_+-s_i$ are nonnegative, and
+\[
+ \sum_i d_i\leq\frac{Wh_++B}{.606}.
+\]
+If any $s_i$ is negative, its absolute value is $d_i-h_+$, while the other six are each bounded by $d_j+h_+$. If all are nonnegative, their sum is at most $7h_+$, which is also at most the next right-hand side. Thus in all cases
+\[
+ \sum_i|s_i|\leq\frac{Wh_++B}{.606}+5h_+.
+\]
+Project the hull orthogonally onto $u^\perp$. Its doubled planar area is at most $7\sin(2\pi/7)$, by the classical maximal-area inscribed polygon inequality (also for fewer than seven projected vertices). Add back the original points using their contained projections as comparison points in the one-point increment inequality. We conclude
+\[
+ S\leq7\sin(2\pi/7)+\pi\left(\frac{Wh_++B}{.606}+5h_+\right).
+ \tag{1}\label{eq:support}
+\]
+If $h\leq.022$, the right side is less than
+\[
+ 7(.782)+\frac{22}{7}
+       \left(\frac{15.123(.022)+.00021}{.606}+5(.022)\right)
+ <7.547<7.5605.
+\]
+The trigonometric bound $\sin(2\pi/7)<.782$ follows, for example, from the alternating Taylor upper bound and $2\pi/7<.8976$ as in the parent theorem. This contradiction proves the bound for generic configurations.
+
+For an arbitrary original configuration with $\delta\leq10^{-10}$, approximate by generic configurations of seven sphere points. There already are seven distinct vertices, by the six-point bound. Generic configurations are dense; surface area and directional support are continuous under this approximation. Their deficits are eventually at most $2\cdot10^{-10}$. Inequality (1) with the fixed universal upper constants $15.123,.00021$ therefore holds in the limit for every fixed $u$. The same contradiction if $h\leq.022$ proves the assertion. In particular, the support-function characterization of containment gives strict origin interior containment.
+\end{proof}
+
+\section{Localizing every high-area hull by the existing certificates}
+By Lemma~\ref{lem:support} and the graph exclusions, every hull with $\delta\leq10^{-10}$ has the strict pentagonal-bipyramid graph. Denote the belt vertices $v_0,\ldots,v_4$ in cyclic order, and poles $v_5,v_6$. Its triangular face supports now satisfy $h_f>.022$; the upper support bound $h_f<.983$, edge half-chord square $\ell^2>.01$, and altitude cuts from the parent theorem only require $S\geq7.5605$. The bare score-deficit cut in the parent proof follows from the same numerical area threshold: total deficit is less than $.030598$, with the relaxed cutoff $.0307$. The designated small-spoke improvement therefore also applies and gives a contradiction to $S>7.5605$ if any spoke has $b\leq.1$. These are precisely the hypotheses of the anchored chart certificate, now established for the near-maximizing hull rather than just for a global maximizer.
+
+In the parent's signed endpoint coordinates, write $h_0$ for regular triangular support and $b_i^0$ for the regular endpoint angles for edge type $i$ (spoke or ring). Along each face--edge incidence write
+\[
+ a=h-h_0,\qquad t=\tau-b_i^0.
+\]
+Recall the exact anchor identity for the centered edge scores $\mathcal E_i$ and centered face scores $\mathcal F_f$:
+\[
+ \sum_{\text{edges}}\mathcal E_i+\sum_{\text{faces}}\mathcal F_f
+ =\frac{S-A_*}{2}=-\frac\delta2.
+\]
+Every summand is nonpositive by the anchored certificate; hence each is at least $-\delta/2$. The strict accepted boxes in the verified manifest have upper bounds less than $-1.19\cdot10^{-10}$, strictly below $-\delta/2$ for $\delta\leq10^{-10}$. Cut boxes cannot contain an actual state. It follows that every actual edge and face state is in its certified local-Hessian box.
+
+The endpoint residual $R_i=\Phi_i-e_i+e_i(h_0,b_i^0)$ in the parent notation has value and gradient zero at the origin of centered coordinates. Its certified radial second derivative in directions normalized by the maximum coordinate norm is bounded below by $6\cdot10^{-9}$ throughout its local square of radius $1/30$. Taylor's integral formula gives
+\[
+ R_i(a,t)\geq\frac{6\cdot10^{-9}}2\max\{|a|,|t|\}^2.
+\]
+The negative centered edge score is the sum of the two adjacent endpoint residuals; all face deficits are also nonnegative. Their total is $\delta/2$. Thus for every face--edge incidence,
+\[
+ |h-h_0|,\ |\tau-b_i^0|\leq\eta,
+ \qquad \eta=\sqrt{\frac\delta{6\cdot10^{-9}}}.
+ \tag{2}\label{eq:eta}
+\]
+
+\section{From support and angle coordinates to actual vertices}
+We prove the matching estimate for $\eta\leq.005$ first. In the remaining range $\eta\geq.005$, the diameter of the unit ball gives the desired bound $2\leq400\eta$ for any matching of seven points.
+
+The squared half-chord is $\ell^2=(1-h^2)\cos^2\tau$. Its partial derivatives have magnitudes at most two and one, respectively, on the relevant domain. By (2), every edge dot product differs from its regular value by at most $6\eta$. In particular every spoke dot product has absolute value at most $6\eta$, and for adjacent belt vertices
+\[
+ |v_i\cdot v_{i+1}-c_0|\leq6\eta,\qquad c_0=\cos(2\pi/5)\in(0,.31).
+\]
+Rotate the first pole to $e_3$. Write $v_i=(r_i u_i,z_i)$ for belt vertices, where $u_i$ is a planar unit vector, $|z_i|\leq6\eta$ and $r_i=\sqrt{1-z_i^2}$. For adjacent belt points,
+\[
+ |u_i\cdot u_{i+1}-c_0|
+ \leq\frac{6\eta+36\eta^2+.31(36\eta^2)}{1-36\eta^2}
+ \leq8\eta.
+\]
+Here $1-36\eta^2\leq r_i r_{i+1}\leq1$; the last inequality follows on $0\leq\eta\leq.005$. Thus every adjacent planar dot product has absolute value less than $.35$.
+
+Let $v$ be the horizontal component of the second pole. Each spoke estimate implies $|v\cdot u_i|\leq (6\eta+|z_i|)/r_i\leq13\eta$. The rows $u_0,u_1$ form a planar matrix whose Gram matrix has eigenvalues $1\pm u_0\cdot u_1$, with smallest eigenvalue greater than $.65$. Hence
+\[
+ \|v\|^2\leq\frac{2(13\eta)^2}{.65}<(23\eta)^2
+\]
+when $\eta>0$ (the zero case follows directly). The second pole is within $\sqrt2\|v\|\leq33\eta$ of the pole $\pm e_3$ with the same vertical sign; vertical coordinate zero is impossible since $\|v\|<1$. It cannot be the positive pole, since $33\eta\leq.165<.2$ violates the high-area distance-to-other-hull bound. Thus $v_6$ is close to $-e_3$.
+
+All ordered faces $(v_5,v_i,v_{i+1})$ have a consistent orientation along the pole fan. Their supports relative to the origin are strictly positive; thus their ordered determinants all have the same nonzero sign after choosing a consistent orientation. Equivalently the planar cross products of successive $u_i$ have a common nonzero sign. Reflect if necessary so that the five positive azimuth increments $\Delta_i$ lie in $(0,\pi)$. Their cosines are $u_i\cdot u_{i+1}$. On the interval $[-.35,.35]$ the magnitude of the derivative of $\arccos$ is less than two, giving
+\[
+ |\Delta_i-2\pi/5|\leq16\eta.
+\]
+Their sum is a positive integer multiple of $2\pi$; because it differs from $2\pi$ by at most $80\eta\leq.4$, it is exactly $2\pi$. A further rotation fixes the first belt azimuth. Every subsequent belt azimuth is within $64\eta$ of its regular value. Since the chord of two unit planar vectors is at most their azimuth difference in magnitude, and $\|v_i-u_i\|\leq\sqrt2|z_i|\leq9\eta$, the belt vertex displacement is at most $73\eta$. Both poles have displacement at most $33\eta$. This yields the stronger matching bound $100\eta$ on this small range, and therefore the announced bound $400\eta$ throughout the high-area regime.
+
+Matching bounds imply Hausdorff bounds for vertex sets and their convex hulls, the latter by taking the same convex weights. Consequently, if $\delta\leq10^{-10}$,
+\[
+ \delta\geq\frac{6\cdot10^{-9}}{400^2}\max\{D(P)^2,D_V(V)^2\}
+ =3.75\cdot10^{-14}\max\{D(P)^2,D_V(V)^2\}.
+\]
+If $\delta\geq10^{-10}$, both distances are at most two and the stronger trivial coefficient $2.5\cdot10^{-11}$ applies. This proves Theorem~\ref{thm:main}.
+
+\section*{Verification and scope}
+Three independent internal reviewers checked the approximate-stationarity estimates, extension to nongeneric hulls, the exact existing certificate gates and margins, and the vertex-coordinate bridge with the stronger constants. No new interval replay is claimed: the certified numbers and cuts are those in the immutable parent manifest and proof, which had already been independently replayed. The proof is a quantitative consequence of that computer-assisted result, not an independent alternative proof of the maximum. It does not claim sharp stability constants, proof-assistant formalization, or external acceptance. Earlier local quadratically stable neighborhoods and conditional belt-flattening inequalities are credited; the contribution here is the explicit global near-area localization and Hausdorff deficit.
+
+\begin{thebibliography}{9}
+\bibitem{Freeman} N. Freeman, S. Hoehner, J. Ledford, D. Pack and B. Walters, \emph{Surface areas of equifacetal polytopes inscribed in the unit sphere $\mathbb S^2$}, Involve 17 (2024), 311--325, Conjecture 1.2, \href{https://arxiv.org/abs/2212.12778v2}{arXiv:2212.12778v2}.
+\bibitem{Global} Stone Mathematical Research, \emph{A certified resolution of the seven-vertex inscribed surface-area conjecture}, 30 December 2026, \href{https://github.com/blakestone-x/math/tree/850b02cac46b0594ef056189275037cfaf93e081/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Global-Seven-Vertex-Theorem}{immutable theorem and replay manifest}.
+\bibitem{Local} Stone Mathematical Research, \emph{Explicit local stability neighborhoods for the inscribed pentagonal bipyramid}, 30 December 2026, \href{https://github.com/blakestone-x/math/tree/850b02cac46b0594ef056189275037cfaf93e081/Geometry/Kelvin-Freeman-T5-Reciprocal-Polygon-Reduction-20261230/Explicit-Local-Radii}{immutable local-radius package}.
+\bibitem{DHL} J. Donahue, S. Hoehner and B. Li, \emph{The maximum surface area polyhedron with five vertices inscribed in the sphere $\mathbb S^2$}, Acta Cryst. A 77 (2021), 67--74, \href{https://doi.org/10.1107/S2053273320015089}{DOI}.
+\end{thebibliography}
+\end{document}

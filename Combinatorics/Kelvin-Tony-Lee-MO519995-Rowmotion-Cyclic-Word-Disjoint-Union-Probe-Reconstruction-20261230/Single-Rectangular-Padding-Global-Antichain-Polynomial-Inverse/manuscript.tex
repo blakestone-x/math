@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A polynomial-size single rectangular context for reconstructing a Ferrers diagram from its global antichain polynomial}
+\author{Kelvin Research}
+\date{December 31, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Ferrers diagram with at most $N$ cells, including its orientation, can be recovered from one global antichain polynomial after adding a fixed rectangular header with $O(N^5)$ cells. The decoding uses polynomial-time integer arithmetic. This provides a Ferrers-preserving contextual inverse using static antichain counts rather than individual rowmotion-orbit data; it does not settle the inverse problem for an unmodified diagram.
+\end{abstract}
+\section{Construction and reconstruction theorem}
+A Ferrers diagram $\lambda=(\lambda_1,\ldots,\lambda_s)$ is ordered coordinatewise, with nonincreasing positive row lengths and the empty diagram allowed. For a finite poset $P$ write
+\[
+ F_P(q)=\sum_{A\text{ antichain in }P}q^{|A|}.
+\]
+Given an integer upper bound $N\geq1$ for the number of cells, set
+\[
+ p=N+3N^4,\qquad \widehat\lambda=(N^p,\lambda_1,\ldots,\lambda_s).
+\]
+This is an ordinary Ferrers diagram with $Np+|\lambda|=O(N^5)$ cells. The context, the $p$ new rows of length $N$, is independent of $\lambda$.
+\begin{theorem}
+For every $N\geq1$, the polynomial $F_{\widehat\lambda}$ uniquely determines every Ferrers diagram $\lambda$ with at most $N$ cells, without identifying it with its transpose. The column heights are recoverable by polynomial-time exact integer computation in $N$ and the input coefficient bit lengths.
+\end{theorem}
+\begin{proof}
+For $j\geq1$ let $A_{j,m}$ count antichains of size $j$ in the original lower diagram with maximum occupied column $m$. Set $A_{0,0}=1$ and all other $A_{0,m}=0$. Write $H_r=[q^r]F_{\widehat\lambda}$. An antichain in a coordinatewise ordered diagram has distinct rows and columns, and increasing rows have strictly decreasing columns. Given a lower antichain of size $j$ with maximum column $m$, an additional $r-j$ header cells therefore occupy distinct header rows and distinct columns greater than $m$. There is exactly one decreasing matching for each pair of selected row and column sets. Hence, with the usual convention that a binomial coefficient outside its range is zero,
+\begin{equation}
+ H_r=\sum_{j=0}^r\sum_{m=0}^N
+ A_{j,m}\binom p{r-j}\binom{N-m}{r-j}.
+ \label{eq:count}
+\end{equation}
+
+Let $h_c$ be the height of column $c$ of $\lambda$, with zero heights beyond its width. Recover $h_1,\ldots,h_N$ in this order. At stage $c$, set
+\[
+ r=N-c+1,\qquad \ell=r-1=N-c.
+\]
+The columns $1,\ldots,c-1$ are already known. An antichain with maximum column $m<c$ lies entirely in the known prefix. In fact its number $A_{j,m}$ is the difference of the coefficients of degree $j$ of the antichain polynomials of the first $m$ and the first $m-1$ columns. Thus the residual
+\begin{equation}
+ R_c=H_r-\binom p r\binom N r-
+ \sum_{j=1}^r\sum_{m=1}^{c-1}A_{j,m}
+ \binom p{r-j}\binom{N-m}{r-j}
+ \label{eq:residual}
+\end{equation}
+is known exactly. In the remaining $j=1$ summands, $m\geq c$ and the binomial coefficient $\binom{N-m}{\ell}$ vanishes unless $m=c$, where it equals one. Consequently
+\[
+ R_c=h_c\binom p\ell+E_c,\qquad E_c\geq0,
+\]
+where $E_c$ consists only of terms with $j\geq2$.
+
+For such a term put $e=j-1$; then $1\leq e\leq\ell$.
+Since $m\geq c$ and $N-c=\ell$,
+\[
+ \binom{N-m}{\ell-e}\leq\binom{\ell}{e}\leq N^e,\qquad
+ \frac{\binom p{\ell-e}}{\binom p\ell}
+ =\prod_{i=0}^{e-1}\frac{\ell-i}{p-\ell+i+1}
+ \leq\left(\frac{N}{p-N}\right)^e.
+\]
+There are at most $\binom Nj\leq N^j$ lower antichains of size $j$ because $\lambda$ has at most $N$ cells. Thus the entire nonnegative error satisfies
+\[
+ 0\leq\frac{E_c}{\binom p\ell}
+ \leq N\sum_{e=1}^\infty
+ \left(\frac{N^3}{p-N}\right)^e
+ =\frac{N}{3N-1}<1.
+\]
+This holds also when $\ell=0$ (the error is then zero) and when $N=1$. Exact integer division therefore gives
+\begin{equation}
+ \boxed{h_c=\left\lfloor R_c/\binom p{N-c}\right\rfloor.}
+ \label{eq:decode}
+\end{equation}
+Starting with the empty known prefix and repeating \eqref{eq:residual}--\eqref{eq:decode} reconstructs all heights, including zero heights and the empty diagram. The row lengths are $\lambda_i=\#\{c:h_c\geq i\}$, so the orientation is recovered.
+
+For completeness, computing the prefix polynomial needs no enumeration of its antichains. For a known prefix with heights $h_1,\ldots,h_t$, height bound $M\leq N$, define $D_{c,b,j}$ as the number of $j$-antichains in the first $c$ columns all of whose row indices are at least $b$, for $1\leq b\leq M+1$. For $j=0$ every entry equals one; for $c=0$ positive-degree entries equal zero. If $j>0$ then
+\[
+ D_{c,b,j}=D_{c-1,b,j}+\sum_{u=b}^{h_c}D_{c-1,u+1,j-1}.
+\]
+An empty sum is zero. The recurrence follows by the choice of whether the last column is occupied and, if so, by its row $u$, since all earlier occupied rows must be strictly greater. Suffix sums evaluate it in polynomial time. The coefficient of degree $j$ at prefix $c$ is $D_{c,1,j}$. One may recompute prefix counts after each recovered height, still using polynomially many operations. Since the padded diagram has width at most $N$, its coefficient bit lengths are $O(N\log(N+1))$ by the bound $\binom{Np+N}{r}$ for $r\leq N$. All intermediate quantities in the decoder likewise have polynomial bit lengths. This proves the stated arithmetic and bit complexity.
+\end{proof}
+\section{Scope and checks}
+The original question of Tony Lee asks whether the multiset of individual rowmotion-orbit antichain polynomials determines the \emph{unmodified} Young diagram up to transposition \cite{Lee}. The theorem above changes the observation by adjoining one specified rectangular header, while requiring only the \emph{global} antichain polynomial of the resulting ordinary Ferrers diagram. It therefore gives a different contextual inverse, not a resolution of the original question. Earlier contextual probes in the accompanying research collection reconstruct cyclic antichain-size words using disjoint unions and orbit-polynomial multisets \cite{Context}. Those methods use different contexts and richer observations. No optimality of the rectangular header size is asserted here. The elementary counting identity in \eqref{eq:count} is not claimed as a new enumerative identity.
+
+The proof is analytic. Supplementary exact integer scripts reproduce the decoder over finite sets of partitions, and compare its predicted coefficients against direct padded-diagram counts. See the accompanying verification note for the distinct runs and their scope.
+\begin{thebibliography}{9}
+\bibitem{Lee} T. Lee, \emph{Can one hear the shape of a Young diagram from rowmotion?}, MathOverflow question 519995, \url{https://mathoverflow.net/questions/519995/can-one-hear-the-shape-of-a-young-diagram-from-rowmotion}.
+\bibitem{Context} \emph{Quadratic universal contextual rowmotion probe}, accompanying research collection, \href{https://github.com/blakestone-x/math/tree/850b02cac46b0594ef056189275037cfaf93e081/Combinatorics/Kelvin-Tony-Lee-MO519995-Rowmotion-Cyclic-Word-Disjoint-Union-Probe-Reconstruction-20261230/Single-Universal-Quadratic-Contextual-Probe}{Pinned manuscript and source}.
+\end{thebibliography}
+\end{document}
