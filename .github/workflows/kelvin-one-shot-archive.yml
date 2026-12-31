@@ -1,0 +1,36 @@
+name: One-time research archive release
+on:
+  push:
+    branches: [kelvin-release-20261231-01]
+    paths: ['.github/workflows/kelvin-one-shot-archive.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.repository == 'blakestone-x/math' && github.ref == 'refs/heads/kelvin-release-20261231-01'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_TAG: research-2026-12-31
+      ARCHIVE_COMMIT: 67ebd330f90a40a626bd13565c752379a891d2e1
+    steps:
+      - name: Publish exact public research snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/blakestone-x/math/commits/$ARCHIVE_COMMIT" --jq .sha
+          if gh release view "$RELEASE_TAG" --repo blakestone-x/math >/dev/null 2>&1; then
+            echo "Release already exists; no changes made."
+            exit 0
+          fi
+          cat > /tmp/math-release-notes.md <<'EOF'
+          Public research archive, pinned to commit 67ebd330f90a40a626bd13565c752379a891d2e1.
+
+          This snapshot preserves AI-assisted mathematical research manuscripts, proof sources, computational certificates and verification records. Individual results have different verification statuses; publication here does not imply external peer review, confirmed priority, or that every included conjecture has been resolved. Cite the specific manuscript, exact commit, and original sources credited there. See CITATION.cff, LICENSE, TOP-RESULTS.md, RESEARCH-CATALOG.md, and KELVIN-RESEARCH-INDEX.md.
+
+          Archived for reproducibility and citation via the owner's GitHub–Zenodo integration. The release does not change the main branch.
+          EOF
+          gh release create "$RELEASE_TAG" --repo blakestone-x/math --target "$ARCHIVE_COMMIT" --title "Mathematics research archive — 2026-12-31" --notes-file /tmp/math-release-notes.md --latest
