@@ -1,5 +1,24 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 01:23 UTC. Advisory source/scope/status only; no unpublished proof or priority assertion. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact main, primary sources, last 90 days plus older/equivalent terms and registries before assignment and release.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Theoretical CS | Endrullis–Ferreira–van Raamsdonk 2612.24581v1 §7 | Exact ℵ2 and countable successor-index cofinality hierarchy | Published |
+| Topological algebra | Jia–Zhang–Yang 2612.22106v1 | Squarefree denominators, local freeness and Arch lattice obstruction | Independent verification / assembly |
+| Algebra | Gutierrez–Newton–Towers 2612.33011v1 §5 | Prime-dimensional solvable matrix tuples, p-adic valuations under p² | Independent review |
+| Numerical analysis | Nguyen–Cools–Le 2612.08715v1 §7–8 | Noncompact skew Hermitian part and uniform polynomial GMRES | Independent review |
+| Spectral graph theory | Suil O 2611.00126v1 | All strongly regular switching classes and repeated nonprincipal spectra | Independent review; prior general counterexample credited |
+| Combinatorics | MO519995 width3 | Chronological empty-orbit size word, not original histogram | Structural exploration |
+| Analysis | Youssfi 2612.46861v1 | Holomorphic L1 exceptional analytic locus and Dunkl multiplicities | Published |
+| Group theory | Tărnăuceanu 2612.03420v1 | Exact structural reduction and remaining odd cyclic arithmetic equation | Published partial; unrestricted residual unresolved |
+
+Exact stops: Duru–Kitover–İlter–Akay Q3 same stronger canonical, Lara Benitez stronger canonical, Dong–Wu nonhook only exploratory (no finite counterexample), He 2612.44176 prior Akyar 2612.16423v2, Foertsch v2 announces proof. Pinned main before this update 6d9c9110b3a5566099d704e8683c4d31e4a5a8c7. Do not duplicate research.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 01:05 UTC. Advisory source/scope/status only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh actual main, primary versions, rolling 90 days and older sources/proof registries before starting or publishing.
 
 | Area | Source | Scope | Status |
