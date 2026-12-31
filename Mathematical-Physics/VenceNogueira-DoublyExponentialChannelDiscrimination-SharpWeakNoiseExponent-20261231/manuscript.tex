@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathcal F}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\id}{\operatorname{id}}
+\title{The weak-noise error exponent for doubly exponential channel discrimination with a noisy qubit memory}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Vence-Nogueira classified ideal sequential channel discrimination into three regimes, including a finite-height class in which a single retained qubit gives doubly exponential error decay of base $h$. We determine its sharp weak-noise error exponent when the inter-call memory independently fails with probability $\epsilon$ through an entanglement-breaking branch. With a heralded failure, the optimal long-budget rate is asymptotically $(\log h)\log(1/\epsilon)/\log\log(1/\epsilon)$ per call as $\epsilon\downarrow0$. The same exact rate holds even without a failure flag whenever the failure map fixes a pure state, notably for the source's dephasing example. A one-sided ideal hint trajectory aligned with that state remains exact under the hidden noise. For general unflagged entanglement-breaking failures we obtain matching order with constants $\tfrac12\log h$ and $\log h$. A forced-cut converse applies to arbitrary adaptive testers with the sole noisy quantum link, while independent short blocks attain the rate. We also establish uniform recovery of ideal performance before the crossover.
+\end{abstract}
+
+\section{The model and results}
+Let $\Phi_0,\Phi_1$ be distinct finite-dimensional memoryless quantum channels between the same input and output spaces, chosen with equal prior probability. A tester is permitted $n$ sequential ordinary channel calls, with no access to the channel environment. Between calls only one qubit and arbitrary classical records may be retained. There is one memory use between adjacent calls, none before the first or after the last. Fresh within-call ancillary systems and arbitrary quantum operations are allowed, but no other quantum link or preshared quantum correlations bridging calls.
+
+Let $D_\infty(m)$ denote the ideal unrestricted minimum average Bayes error and $D_1(m)$ its counterpart with one noiseless retained qubit. Our first theorem uses the clean-error hypothesis
+\begin{equation}\label{clean}
+\begin{split}
+&D_\infty(m)>0,\quad -\log D_\infty(m)\le C h^m\quad(m\ge1),\\
+&-\log D_1(m)\ge c h^m\quad(m\text{ sufficiently large}),
+\end{split}
+\end{equation}
+where $h>1$ and $c,C>0$. This includes all intermediate finite-height pairs in Vence-Nogueira's classification \cite[Theorem~1, Eq.~(6)]{VN}. In his notation, $\mathcal A,\mathcal B$ are the Kraus spans, $S=\operatorname{span}\{A^\dagger B:A\in\mathcal A,B\in\mathcal B\}$, and the height $h$ is the first index with $H_h=0$, where $H_0$ is the input space,
+\[
+D_j=(\mathcal A|_{H_j})\cap(\mathcal B|_{H_j}),\qquad H_{j+1}=\bigcap_{D\in D_j}\ker D.
+\]
+In the intermediate case $I\notin S$ and $2\le h<\infty$, no finite test is perfect; $-\log D_\infty(m)=L_0h^m+O(m)$, $L_0>0$, with the same leading asymptotic achievable by one retained qubit. We take the clean classification as antecedent. The source's discussion on p.~4 asks how much of the advantage survives finite experimental precision. Its Appendix~C.4 establishes exponential decay order at every fixed positive dephasing probability in the spin-detector example, rather than the sharp weak-noise exponent.
+
+Each memory use independently selects the identity with probability $1-\epsilon$ and an entanglement-breaking qubit-to-qubit channel $\mathcal B_{\rm mem}$ with probability $\epsilon\in(0,1)$. Branch coins are independent of the tested channel and other random choices. Model F reports the branch as a classical flag; model U reports no flag and applies the mixture $\mathcal M_\epsilon=(1-\epsilon)\id+\epsilon\mathcal B_{\rm mem}$. Write $P_n^F(\epsilon),P_n^U(\epsilon)$ for the optimal average errors. No internal measurement outcome of $\mathcal B_{\rm mem}$ is assumed available.
+
+\begin{theorem}[Finite-budget bounds]\label{finite}
+Assume \eqref{clean}. For integers $1\le m\le n$, set $b=\lfloor n/m\rfloor$, $k=\lceil n/m\rceil$, and $q_m=1-(1-\epsilon)^{m-1}$. Then
+\begin{align}
+P_n^F&\le\frac12\left[\min\{1,q_m+(1-q_m)2\sqrt{D_1(m)}\}\right]^b,\label{upperf}\\
+P_n^U&\le\frac12\left[\min\{1,2\sqrt{D_1(m)+q_m}\}\right]^b,\label{upperu}\\
+\min\{P_n^F,P_n^U\}&\ge\frac14\,\epsilon^{k-1}\,[2D_\infty(m)]^{2k}.\label{lower}
+\end{align}
+\end{theorem}
+In particular, put $L=\log(1/\epsilon)$ and $\ell=\log L$ (all logarithms natural).
+\begin{theorem}[Weak-noise exponents]\label{main}
+Assume \eqref{clean}. Along every sequence $\epsilon\downarrow0$, $n/\ell\to\infty$,
+\[
+\frac{-\log P_n^F(\epsilon)}{n L/\ell}\longrightarrow\log h.
+\]
+For U, the normalized limit inferior is at least $\tfrac12\log h$ and the limit superior is at most $\log h$. The same conclusions hold in the iterated sense of first taking the limit inferior or superior as $n\to\infty$ for each fixed $\epsilon$, then sending $\epsilon\downarrow0$.
+\end{theorem}
+\begin{theorem}[Exact unflagged constant]\label{pure}
+For every intermediate finite-height pair in \cite[Theorem~1]{VN}, if $\mathcal B_{\rm mem}$ has a pure fixed state, the normalized limit for U in Theorem~\ref{main} is also $\log h$ in both senses.
+\end{theorem}
+For example, a phase-flip probability $p\in(0,1/2)$ acts as $\mathcal D_p=(1-2p)\id+2p\Delta$, where $\Delta$ is complete dephasing and fixes both basis states. The exact weak-dephasing coefficient is $\log h$, with $\epsilon=2p$ (equivalently the scale formed from $p$). In particular it is $\log 2$ for the source's two-spin detector. A pure reset is another example.
+
+\section{An adaptive forced-cut lower bound}
+For classical record laws $\mu,\nu$, let $\F(\mu,\nu)=\int\sqrt{d\mu\,d\nu}$ be their affinity. The equal-prior optimal error $e=(1-\TV(\mu,\nu))/2$ satisfies
+\begin{equation}\label{aff}
+2e\le\F,\qquad \frac{\F^2}{4}\le e\le\frac{\F}{2}.
+\end{equation}
+The first and last inequalities follow from $\min(p,q)\le\sqrt{pq}$ for densities relative to a common dominating measure. For the middle one, Cauchy--Schwarz on $\sqrt p-\sqrt q$ and $\sqrt p+\sqrt q$ gives $\TV\le\sqrt{1-\F^2}$, and $1-\sqrt{1-z}\ge z/2$. For binary output with type-I and type-II errors $\alpha,\beta$,
+\begin{equation}\label{binary}
+\F=\sqrt{(1-\alpha)\beta}+\sqrt{\alpha(1-\beta)}
+\le\sqrt{\alpha}+\sqrt{\beta}\le2\sqrt{(\alpha+\beta)/2}.
+\end{equation}
+For joint laws of a history $H$ and new record $Y$ on standard Borel spaces, disintegration gives
+\begin{equation}\label{chain}
+\F(\mu_{H,Y},\nu_{H,Y})
+=\int\sqrt{d\mu_H\,d\nu_H}\,\F(\mu_{Y|H},\nu_{Y|H}).
+\end{equation}
+Indeed take the mixture of the two laws of $H$ as dominating measure, and the mixture of their conditional laws of $Y$ as conditional dominating measure, then factor the densities. Conditional affinities bounded below by $f$ thus give joint affinity at least $f\F(\mu_H,\nu_H)$. Histories null under either law contribute zero. Iteration needs no independence of adaptive record distributions.
+
+Break any $n$-call tester into $k$ consecutive blocks, all of length $m$ except the final block of length between 1 and $m$. Force the event $E$ that the memory branch at every one of the $k-1$ deterministic block cuts is $\mathcal B_{\rm mem}$. No restriction is made on the other memory uses. Independence gives $\Pr_0(E)=\Pr_1(E)=\epsilon^{k-1}$. The unconditional average error is at least this probability times its conditional equal-prior error on $E$.
+
+In the conditional experiment announce $E$ in advance, and reveal the internal measure outcome of $\mathcal B_{\rm mem}$ at each forced cut. An entanglement-breaking channel has a measure-and-prepare representation \cite{HSR},
+\[
+\mathcal B_{\rm mem}(\rho)=\sum_z\operatorname{Tr}(M_z\rho)\,\sigma_z,
+\]
+which can be chosen finite in finite dimension by the separable Choi characterization. After a cut the only retained quantum system is $\sigma_z$. Conditional on the complete preceding classical history, including $z$, this state is the same under both hypotheses. Previous records, private coins and flags may be retained. Revealing the outcomes is only a converse device; it can improve, not harm, the optimal conditional error.
+
+At each common history the next block is thus a tester beginning from a hypothesis-independent state with a fixed conditional control policy. Its stochastic within-block memory and flags can be simulated in an ideal unrestricted tester using fresh randomness and ancillas. Independence of branch coins ensures conditioning on $E$ did not change the other memory uses. End each block in a classical record, including the measure-and-prepare outcome at the next forced cut (or the final decision measurement for the last block). The two conditional record laws constitute an ideal at-most-$m$-call channel experiment. Its artificial equal-prior optimal error is at least $D_\infty(m)$ by padding unused calls if necessary. The comparison assigns equal priors to these two conditional laws, regardless of the actual posterior given the history. Their affinity is therefore at least $2D_\infty(m)$.
+
+Applying \eqref{chain} successively, the augmented full record has affinity at least $[2D_\infty(m)]^k$. Its optimal error, hence that of the original conditional tester, is at least $[2D_\infty(m)]^{2k}/4$ by \eqref{aff}. Multiplication by $\epsilon^{k-1}$ gives \eqref{lower} for every tester in both models. This proof allows arbitrary adaptation across and within blocks. It needs that the entanglement-breaking branch genuinely severs the sole quantum link.
+
+\section{Independent-block achievability}
+Partition the first $bm$ calls into $b$ equal blocks, independently initialize a near-optimal clean one-qubit $m$-call strategy in each, and keep no interblock quantum state. Ignore leftover calls by supplying a fixed input. Every infimum can be approached within arbitrary $\delta>0$, then $\delta\downarrow0$.
+
+For F replace the whole record by the single symbol \emph{failure} if any internal flag indicates a failure. This occurs with probability $q_m$ independently of hypothesis. Otherwise the binary decision is exactly the ideal one. By \eqref{binary} the block affinity is at most $q_m+(1-q_m)2\sqrt{D_1(m)+\delta}$.
+
+For U run the same ideal protocol without extra control, outputting the binary decision. Its average error is at most $D_1(m)+\delta+q_m$ because on no failure the protocol is ideal and otherwise error is at most one. Its affinity is at most $2\sqrt{D_1(m)+\delta+q_m}$.
+
+Conditional on the tested channel, records of fresh independent blocks are independent, by the memoryless channels and independent branch coins. Their joint affinity is the product. The final optimal classical decision obeys the upper bound in \eqref{aff}. Let $\delta\downarrow0$ and clip affinities by 1; this proves \eqref{upperf} and \eqref{upperu}.
+
+\section{An exact one-sided path through hidden dephasing}
+For the source's intermediate finite-height pairs, \cite[Appendices~A.1 and A.3]{VN} provides a stronger structure than \eqref{clean}. It defines $c_0=0,c_{j+1}=g(c_j)$, the maximal compatible pure-hint overlap for $j+1$ remaining ideal calls. The characterization of the one-step map uses condition (A1) on the pair of unit probes. The input maximum is attained by reducing the reference dimension to at most twice the input dimension and using compactness. The two output supports have cross overlap at most $c_j$. Given prescribed pure qubit states of overlap $c_j$, the source constructs one common deterministic CPTP map converting the respective output supports to exactly these states: an isometry preserves the inner products by sending additional information to a discarded auxiliary system. This uses the pure-pair conversion criterion of Duan, Feng and Ying \cite{DFY}. A common preparation isometry maps a pair of pure input hints of overlap $c_{j+1}$ to two maximizing probes with the same Gram matrix.
+
+Consequently for every prescribed pair $a_j,b_j$ of unit qubit vectors of overlap $c_j$ (phases aligned), there is a common deterministic one-call preparation and conversion taking $a_j$ to $a_{j-1}$ under $\Phi_0$ and $b_j$ to $b_{j-1}$ under $\Phi_1$. All quantum systems apart from the converted qubit are discarded before the next memory use. The final $a_0,b_0$ are orthogonal and a binary measurement distinguishes them. The same source establishes
+\begin{equation}\label{hint}
+-\log(1-c_j)=L_0h^j+O(1),\qquad L_0>0.
+\end{equation}
+Let $a$ be a pure fixed unit vector of $\mathcal B_{\rm mem}$, meaning its rank-one density operator is fixed. Pick a unit $a_\perp$ orthogonal to it and specify
+\[
+a_j=a,\qquad b_j=c_j a+\sqrt{1-c_j^2}\,a_\perp,\quad0\le j\le m.
+\]
+Choose the ideal common transformations for these precise pairs. Equivalently rotate each intended $\Phi_0$ hint to the fixed memory state before storage, using that rotated basis in the next preparation.
+
+\emph{The actual experiment starts in the same state $a_m=a$ under both hypotheses.} The hypothetical different hints merely design the common control. Under $\Phi_0$ each call converts $a_j$ to $a_{j-1}=a$, and memory $\mathcal M_\epsilon$ leaves it exact. Inductively the final state is $a_0$ with certainty even through hidden noise. Assigning decision 0 to it gives type-I error exactly zero.
+
+Under $\Phi_1$ on no internal failure, the whole fixed ideal process including its measurement defines a binary POVM on the initial qubit. Let $E_0$ be the wrong-decision effect. By hypothetical perfect conversion of $b_m$ into $b_0$,
+\[
+0\le E_0\le I,\qquad \langle b_m,E_0b_m\rangle=0.
+\]
+Positivity implies $E_0 b_m=0$. Decomposing actual input $a_m$ along $b_m$ and its orthogonal component yields $\langle a_m,E_0a_m\rangle\le1-c_m^2$. This is a probability bound rather than a square-root loss. If there is any hidden failure, probability of wrong output is at most one. Thus type-II error is at most $(1-q_m)(1-c_m^2)+q_m$.
+
+Run $b$ independent blocks of this one-sided experiment and decide 1 if any block says 1, otherwise 0. There is never a false positive, and the $\Phi_1$ wrong probabilities multiply. Hence
+\begin{equation}\label{sharpU}
+P_n^U(\epsilon)\le\frac12[(1-q_m)(1-c_m^2)+q_m]^b.
+\end{equation}
+No flag is needed; the full coefficient survives because one intended trajectory remains unaffected by every failure branch.
+
+\section{Asymptotic laws and crossover}
+For achievability choose $m_+=\lceil(\ell+2\log\ell)/\log h\rceil$. Then $m_+\sim\ell/\log h$ and $h^{m_+}\ge L\ell^2$. By \eqref{clean}, $2\sqrt{D_1(m_+)}\le\epsilon$ eventually, and $q_{m_+}\le m_+\epsilon$. The flagged affinity in \eqref{upperf} is at most $(m_++1)\epsilon$. The unflagged one in \eqref{upperu} is at most $2\sqrt{(m_++1)\epsilon}$. For the pure-fixed case, \eqref{hint} gives $1-c_{m_+}^2\le2(1-c_{m_+})\le\epsilon$ eventually, so \eqref{sharpU} bounds block type-II error by $(m_++1)\epsilon$ as well. Writing $b_+=\lfloor n/m_+\rfloor$,
+\begin{align*}
+-\log P_n^F,\quad-\log P_n^{U,\ {\rm pure}}
+&\ge b_+[L-\log(m_++1)]+\log2,\\
+-\log P_n^U&\ge b_+[L/2-\log(2\sqrt{m_++1})]+\log2.
+\end{align*}
+For the converse choose $m_-=\lfloor(\ell-2\log\ell)/\log h\rfloor$, eventually positive. Then $m_-\sim\ell/\log h$, $h^{m_-}\le L/\ell^2$. With $k_-=\lceil n/m_-\rceil$, \eqref{lower} and \eqref{clean} give
+\[
+-\log P_n^F,\ -\log P_n^U\le(k_--1)L+2k_-C h^{m_-}+\log4.
+\]
+When $n/\ell\to\infty$, $b_+\sim n/m_+$ and $k_-\sim n/m_-$. Divide by $nL/\ell$ to prove Theorems~\ref{main} and \ref{pure}. In the iterated sense, the same inequalities hold for every sufficiently small fixed $\epsilon$ and every sufficiently large $n$; first let $n\to\infty$ in the bounds, then $\epsilon\downarrow0$. No fixed-noise $n$-limit is assumed.
+
+\begin{theorem}[Before crossover]
+For fixed $a\in(0,1)$, uniformly over integers $1\le n\le (1-a)\log_h L$,
+\[
+P_n^F(\epsilon)/D_1(n)\to1,\qquad P_n^U(\epsilon)/D_1(n)\to1
+\quad(\epsilon\downarrow0).
+\]
+\end{theorem}
+\begin{proof}
+An ideal qubit can simulate either noisy memory and flags, so $P_n^F,P_n^U\ge D_1(n)$. Conversely run a near-optimal ideal protocol through noise. Conditioned on no failures its error is ideal; otherwise error at most one. Taking the ideal infimum gives $P_n^F,P_n^U\le D_1(n)+(n-1)\epsilon$. From \eqref{clean}, $D_1(n)\ge D_\infty(n)\ge e^{-C h^n}$. Relative discrepancy is bounded by $n\exp[-L+C h^n]\le n\exp[-L+C L^{1-a}]\to0$ uniformly in the range.
+\end{proof}
+
+The exact unflagged constant above concerns the pure-fixed-state class, not arbitrary unflagged failure maps. The results do not treat arbitrary perturbations of the tested channels, correlated storage errors, extra noiseless retained systems or environmental access.
+
+\begin{thebibliography}{9}
+\bibitem{VN} R. Vence-Nogueira, \emph{Doubly exponential quantum channel discrimination with one qubit of memory}, arXiv:\href{https://arxiv.org/abs/2612.49008v1}{2612.49008v1}, 30 December 2026. Thm.~1, Eq.~(6), p.~4, Appendices A.1/A.3 and C.4.
+\bibitem{DFY} R. Duan, Y. Feng, and M. Ying, \emph{Perfect distinguishability of quantum operations}, Phys. Rev. Lett. \textbf{103}, 210501 (2009).
+\bibitem{HSR} M. Horodecki, P. W. Shor, and M. B. Ruskai, \emph{Entanglement breaking channels}, Rev. Math. Phys. \textbf{15}, 629--641 (2003).
+\end{thebibliography}
+\end{document}
