@@ -11,3 +11,5 @@ Any violation would reduce to eight jobs. A finite family of 8,960 rational line
 The arbitrary-player version is not covered. See the [sharp two-player minimum-load companion](../Arslan-Justified-LPT-TwoPlayer-SharpMinimumLoad-20261231/README.md).
 
 [Complete Lean proof of both sharp ratios](Lean/FullSharpRatios/README.md): all 17,920 exact rational dual cases, all-length reduction, and the sharpness witness are checked by the kernel.
+
+[Exact sharp makespan formula for every player count](../Arslan-Justified-LPT-AllPlayer-ExactSharpMakespanRatio-20261231/README.md): (7n−3)/(6n−2), attained by an integer staircase. This newer elementary theorem supersedes the finite optimization method for the makespan objective.
