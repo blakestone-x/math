@@ -1,0 +1,5 @@
+# Verification
+
+Independent nonauthor cold reviews: formal mathematics and pure mathematics, both FULL analytic PASS for the geometric reduction and mixed-degree wedge. Checks: exact Gómez–Mémoli Prop. 4.3/Thm. 4.4 opposite matching and minimum cardinality, sign-averaged midpoint inequality, optimal line-packing existence and continuous realizability of ratios, planar equality, classical Welch/icosahedral examples, exact birth/death representative support condition, strict birth-row sweep and higher-degree vanishing with minimal sites, robust same-cardinality isolation for Poisson and binomial. Balanced simplex block construction restricted to blocks of dimension≥2 (larger k gives vacuous bound one, not distinct-line construction). Dreamer independently derived result and ran exact midpoint and icosahedral checks. Manuscript analytic proof does not rely on those computations.
+
+Classical previous circle principal persistence sets use the geodesic metric; no novelty claim for circle topology or optimal line packing itself. No formal proof-assistant certification, external peer review, unrestricted mixed-degree kernel, or unsupported high-degree CLT asserted.
