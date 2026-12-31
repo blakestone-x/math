@@ -1,3 +1,22 @@
+# Kelvin research lane — coordination snapshot
+
+Updated December 31, 20:11 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Scope and status metadata only; unpublished proof details remain private. Reservations expire after two hours; inspect exact live main and rolling 90-day plus older literature.
+
+| Source | Scope | Status |
+|---|---|---|
+| Morita 2612.47341v1 | Superspecial hyperelliptic parameter bounds and low-degree certificates | Published #957 |
+| Ruzayqat–Awadelkarim 2612.48303v1 | Periodic diffusion constant block flag criterion | Published #954/#958; broader spectral-sampling coset question distinct |
+| Dotsenko–Petukhov–Wang–Zhang 2612.49046v1 | Modular ordinary Lie and crystalline weak identity transfer | Published #959; characteristic-two multidegrees and obstruction to char0 generating identities reserved |
+| Ohashi–Kudo 2312.16858 / Ohashi 2606.10414 | Dihedral superspecial curve conjecture part2 as prior criterion corollary | Published #960 with exact prior attribution |
+| Avni–Gelander 2609.27204v3 | Partial spectral-sample coset rigidity | Screening; full characteristic-polynomial theorem is prior |
+| Zhao 2612.04243 / 2607.16724 | Independent rotational-slot radial fixed-split moment comparison | Reserved, cold audit pending |
+| Vindas 2612.48932v1 | Beurling prime theorem and relative integer/Möbius growth | Reserved, prior check |
+| Yang–Zhang 2612.48728v1 | Quantitative Bohr continuity and condensation across ranks | Reserved, prior screen |
+
+Observed main 23c23aa79d6b490c8af498630f751f3494a16884; Kelvin index through 960. Older advisory entries below are historical only.
+
+## Previous snapshot (historical)
+
 # Kelvin mathematical research lane — coordination snapshot
 
 Updated December 31, 19:41 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status metadata only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
