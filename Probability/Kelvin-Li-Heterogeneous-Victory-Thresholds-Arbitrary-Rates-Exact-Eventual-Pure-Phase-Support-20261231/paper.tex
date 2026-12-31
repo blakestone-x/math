@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\title{Exact support of eventual pure competition phases\\ on arbitrary finite networks with heterogeneous victory thresholds and rates}
+\author{Kelvin Research}
+\date{31 December 2026}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a reinforced logistic competition model on any finite graph, with arbitrary positive challenger and influence-update rates and vertex-dependent victory thresholds, we characterize precisely which success/failure coalitions can occur as an eventual pure phase. Compute the deterministic candidate drift of a proposed coalition. Its support is positive from every initial state if and only if every putative winner has sufficiently many strictly lower-drift neighbors and every putative loser has sufficiently many strictly higher-drift neighbors. Tied drifts cannot substitute for a strict comparison: fluctuations of the hypothetical challenger counts simultaneously defeat all relevant ties, while exactly constant tie gaps still incur a positive violation probability. For balanced rates there is always an admissible coalition. We also obtain conditional harmonic garbage absorption and an exact finite-stabilization criterion for arbitrary rates. The theorem characterizes the support of eventual pure phases; almost-sure occurrence of a pure phase at general thresholds is \emph{not} asserted.
+\end{abstract}
+
+\section{Model and statement}
+Let $G=(V,E)$ be a finite simple undirected graph with $d_i=|N(i)|\ge1$. At each discrete step a challenger label $i$ is drawn independently with probability $p_i>0$, $\sum_i p_i=1$. Given current influences $P=(P_i)_{i\in V}$, the challenger compares with every neighbor $j$, winning independently with probability
+\[
+ F(P_i-P_j)=\frac{1}{1+\exp[-\beta(P_i-P_j)]},\qquad \beta>0.
+\]
+The challenger succeeds if at least $k_i$ of its $d_i$ comparisons are won, with any specified integer $1\le k_i\le d_i$. On success of $i$, its influence increases by $a_i>0$ and every neighbor loses $a_i/d_i$, irrespective of which individual comparisons were won. On failure the state is unchanged. This retains the all-neighbor transfer rule of Li \cite{Li}, but allows a noncomplete graph, heterogeneous thresholds and update rates. When included, garbage is nonnegative of finite total, and a successful challenger transfers a specified fraction $\alpha_i\in(0,1]$ of its garbage equally to all neighbors. Both total influence and total garbage are conserved.
+
+For $A\subset V$, let $S=V\setminus A$. The event $\mathcal E_A$ means that there is some finite time after which every challenge by $A$ succeeds and every challenge by $S$ fails. Define the candidate velocity vector
+\begin{equation}\label{velocity}
+ v_i(A)=p_i a_i\1_{\{i\in A\}}-\sum_{j\in N(i)\cap A}p_j a_j/d_j.
+\end{equation}
+No balance assumption is imposed here.
+
+\begin{theorem}[Exact support]\label{main}
+For any $A\subset V$, the event $\mathcal E_A$ has positive probability from every deterministic finite initial influence vector if and only if
+\begin{equation}\label{test}
+ \begin{cases}
+ |\{j\in N(i):v_j(A)<v_i(A)\}|\ge k_i,&i\in A,\\
+ |\{j\in N(i):v_j(A)>v_i(A)\}|\ge d_i-k_i+1,&i\in S.
+ \end{cases}
+\end{equation}
+If the test fails, $\Prob(\mathcal E_A)=0$ from every initial state. On $\mathcal E_A$, almost surely $P_i(t)/t\to v_i(A)$ simultaneously for all $i$.
+\end{theorem}
+The second inequality in \eqref{test} is equivalently that fewer than $k_i$ neighbors have velocity at most $v_i(A)$. In particular equal velocities cannot be counted as favorable comparisons on either side. The result does not require equal or balanced weights. It is not an assertion that $\bigcup_A\mathcal E_A$ has probability one.
+
+\section{Sufficiency}
+Let $U_j\in\mathbb R^V$ denote the deterministic influence increment on a success by $j$: its $j$-entry is $a_j$, neighbor entries are $-a_j/d_j$, and the remaining entries are zero. Assume \eqref{test}. For each prospective winner choose $k_i$ distinct designated neighbors of strictly smaller velocity, and for each loser choose $d_i-k_i+1$ distinct neighbors of strictly larger velocity. Form the finite collection $\mathcal D$ of ordered comparisons $(h,l)$ thereby required to favor the larger-velocity endpoint, with $v_h>v_l$.
+
+Prescribe a finite round consisting of successful challenges only in $A$, with $c_j=\lceil Lp_j\rceil$ occurrences for each $j\in A$. From any finite state every specified label and success has positive probability: one may require all of that challenge's comparisons to be won. The vector change per round is
+\[
+ \sum_{j\in A} c_j U_j=L v(A)+O(1),
+\]
+with uniform-in-$L$ bounded rounding error. Choose $L$ fixed sufficiently large that every designated difference strictly increases per round. Repeat a finite number of rounds to make every designated gap $P_h-P_l$ at least a prescribed $K>0$. This finite prefix has positive probability, however large the initial gaps were.
+
+From its endpoint, suppose the proposed pure phase has held through the first $t$ steps, and let $C_j(t)$ be the iid future challenger counts. The influence equals
+\[
+ P(t)=P(0)+\sum_{j\in A}U_jC_j(t).
+\]
+For each ordered pair $(h,l)\in\mathcal D$, the corresponding gap is at least $K$ plus a sum of iid bounded increments $Z_{hl}$, with mean $v_h-v_l>0$. Choose a common $0<\beta'\le\beta$ such that
+\[
+ \rho=\max_{(h,l)\in\mathcal D}\E e^{-\beta'Z_{hl}}<1.
+\]
+This is possible from the strictly negative derivative of each exponential mean at zero and the finite collection.
+
+A first violation at an active vertex requires losing at least one of its designated comparisons, and a first violation at an inactive vertex requires winning at least one of its designated comparisons. For gap $g=P_h-P_l$ the upset probability is at most $\min(1,e^{-\beta g})\le e^{-\beta'g}$, valid also for negative $g$. Bound the probability of a first violation at step $t+1$ by the sum of these conditional probabilities on the preceding-good event. There the gap is the ideal iid-count gap; dropping the preceding-good indicator against this nonnegative upper bound gives
+\[
+ \Prob(\text{first violation at step }t+1)\le
+ |\mathcal D|e^{-\beta'K}\rho^t.
+\]
+Summing over $t\ge0$ gives a probability at most $|\mathcal D|e^{-\beta'K}/(1-\rho)$ of any violation. Choose $K$ so this is below $1/2$. The positive finite prefix and positive probability continuation prove sufficiency. No conditioning on a future last-failure time is used.
+
+\section{Necessity}
+Fix the proposed set $A$ and a deterministic integer time $T$. Condition on the past up to $T$, with its finite influences. Represent all subsequent comparisons by independent uniforms for each time and compared neighbor, independent of the iid challenger labels. For the event of pure phase from $T$ onward, the actual evolution has to agree with the hypothetical path
+\[
+ P^A(t)=P(T)+\sum_{j\in A}U_jC_j(t),\qquad t\ge0.
+\]
+Given the future label sequence this hypothetical path is deterministic. We will show that if \eqref{test} fails, almost every such label sequence contains infinitely many challenges at which the demanded outcome has conditional probability bounded away from one under the hypothetical path. The independent uniforms then make the probability of the whole demanded infinite phase zero. A countable union over deterministic $T$ will prove necessity, without conditioning on any future-defined start of phase.
+
+For vertices $i,\ell$ define
+\[
+ D_j(i,\ell)=(U_j(i)-U_j(\ell))\1_{\{j\in A\}},\qquad p=(p_j)_{j\in V}.
+\]
+Thus
+\begin{equation}\label{gap}
+ P_i^A(t)-P_\ell^A(t)=P_i(T)-P_\ell(T)
+ +(v_i-v_\ell)t+\sum_jD_j(i,\ell)(C_j(t)-p_jt).
+\end{equation}
+Strict velocity differences give their corresponding divergent signs by the strong law. For ties $D(i,\ell)\cdot p=0$.
+
+\subsection{A label excursion lemma}
+\begin{lemma}\label{labels}
+For every nonzero vector $h\in\mathbb R^V$ with $\sum_j h_j=0$, and every sufficiently small open neighborhood of $h$ within the sum-zero hyperplane, almost surely the centered challenger count, scaled by $\sqrt{L_n}$, belongs to that neighborhood at infinitely many deterministic times $t_n$, where $L_n=t_n-t_{n-1}$ and $L_n$ grows much faster than $t_{n-1}^2$. Moreover the waiting time from any large integer $t$ to the next challenge of each given vertex is almost surely $O(\log(t+2))$.
+\end{lemma}
+\begin{proof}
+For example choose deterministically $L_n=(1+t_{n-1})^4$ with $t_0=1$. The centered count in a fresh block, divided by $\sqrt{L_n}$, converges by the multivariate iid central limit theorem to a centered Gaussian on the sum-zero hyperplane with covariance $\operatorname{diag}(p)-pp^{\mathsf T}$. This covariance is positive definite on that hyperplane, since all probabilities are positive. Therefore the probability to lie in any fixed smaller open ball around $h$ is eventually bounded below by a positive number. The blocks are independent, so infinitely many such events occur by Borel--Cantelli. The earlier count error is at most $2t_{n-1}$ in each coordinate and hence negligible on this scale. This proves the first assertion.
+
+For each $i$, absence of its label in the next $\lceil M\log(t+2)\rceil$ steps has probability at most $(t+2)^{-Mp_i}$. Choose $M$ large and sum over integer $t$, and use Borel--Cantelli. There are finitely many vertices. In particular, hypothetical gaps of order $\sqrt{L_n}$ at these successful block endpoints keep their sign and diverging magnitude up to the next challenge of $i$, because their increments are bounded per step and $\log t_n=o(\sqrt{L_n})$.
+\end{proof}
+
+\subsection{A proposed winner whose test fails}
+Suppose $i\in A$ has fewer than $k_i$ strictly smaller-velocity neighbors. For every tied neighbor $\ell$ (whether in $A$ or $S$), $D_i(i,\ell)=a_i+a_i/d_i>0$. The sum-zero direction
+\[
+ h=-e_i+p
+\]
+is nonzero, where $e_i$ is the coordinate unit vector. For each tied neighbor, $D(i,\ell)\cdot h=-D_i(i,\ell)<0$. There are finitely many ties, so in a small ball around $h$ all these inequalities remain negative with a uniform positive margin. By Lemma~\ref{labels} and \eqref{gap}, infinitely many challenges of $i$ occur on the hypothetical path when \emph{every} tied neighbor is higher than $i$ by a diverging margin; every strictly higher-velocity neighbor also has that property by the strong law. If there are no ties, the strict velocity signs alone suffice at every sufficiently late challenge.
+
+Since fewer than $k_i$ neighbors have strictly lower velocity, a success at one of these challenges requires defeating at least one of the currently much higher tied or strictly higher-velocity neighbors. A union bound and the Fermi probabilities give success probability tending to zero along these challenges. This is incompatible with every challenge of $i$ succeeding on the pure phase.
+
+\subsection{A proposed loser whose test fails}
+Now suppose $i\in S$ has at least $k_i$ neighbors of velocity at most $v_i$. Strictly lower-velocity neighbors are beaten with probability tending to one. Among tied neighbors we distinguish the following possibilities.
+
+If $\ell\in A$ is a tied neighbor, then $\ell\in N_A(i):=N(i)\cap A$, and
+\[
+ D_\ell(i,\ell)=-a_\ell/d_\ell-a_\ell<0.
+\]
+For any other $j\in N_A(i)$, $D_j(i,\ell)\le0$, because $i$ loses $a_j/d_j$ and $\ell$ loses either the same amount or zero. This argument also permits equal cross-phase velocities.
+
+If $\ell\in S$ is tied, the equality of their candidate velocities means
+\[
+ \sum_{j\in N_A(i)}p_j a_j/d_j
+ =\sum_{j\in N_A(\ell)}p_j a_j/d_j.
+\]
+All weights in these sums are positive. Therefore if the two sets differ, $N_A(i)\setminus N_A(\ell)$ is nonempty. The coefficients $D_j(i,\ell)$ for $j\in N_A(i)$ are all nonpositive and at least one is strictly negative. If the sets coincide, every coefficient $D_j(i,\ell)$ is zero, and the hypothetical gap equals the finite initial difference for all time.
+
+For all the nonconstant tied gaps simultaneously, take the sum-zero direction
+\[
+ h=-\sum_{j\in N_A(i)}p_j e_j+
+       \left(\sum_{j\in N_A(i)}p_j\right)p.
+\]
+Since $D(i,\ell)\cdot p=0$, the preceding signs give $D(i,\ell)\cdot h>0$ for every such tie. If there is at least one nonconstant tie, this direction is nonzero: $N_A(i)$ is nonempty and does not contain $i$, whose $p_i>0$. Again choose a small ball preserving all strict signs. Lemma~\ref{labels} ensures infinitely many challenges where all these tied neighbors are lower than $i$ by diverging margins. Tied inactive neighbors having identical active-neighbor sets retain a constant finite gap, so have a fixed positive probability of being beaten. If there are no nonconstant ties, skip the excursion and use the ordinary strong law.
+
+Choose any $k_i$ among the neighbors with velocity at most $v_i$. The probability of beating all these selected neighbors along the indicated challenges is bounded below by a positive number independent of time: those with strictly lower velocities or forced nonconstant ties are beaten with probability tending to one, and the remaining constant-gap ties each have fixed positive win probability. The independent comparisons give the product lower bound. Thus the probability of the demanded failure is bounded away from one infinitely often. The pure phase is impossible in this case as well.
+
+\subsection{Conclusion}
+For either failing vertex, the events of the prescribed phase outcomes, evaluated along the ideal hypothetical path, are independent over time conditional on the entire label sequence and the past at $T$: each depends only on that time's fresh comparison uniforms. The actual pure phase implies every one of the corresponding ideal outcomes is as prescribed. An infinite subsequence on which the indicated outcome probability is bounded above by a constant below one gives probability zero for their conjunction. This proves zero probability from deterministic $T$, hence for any eventual finite start time. Finally, on any realized pure phase the success counts are challenger counts plus $O(1)$ for $A$ and $O(1)$ for $S$, so the strong law gives \eqref{velocity}. Theorem~\ref{main} is proved.
+
+\section{Balanced existence and special cases}
+Call the rates balanced if $p_i a_i/d_i=\lambda_C>0$ is constant on each connected component $C$. Then
+\[
+ v_i(A)=
+ \begin{cases}\lambda_C|N(i)\cap S|,&i\in A,\\
+ -\lambda_C|N(i)\cap A|,&i\in S.
+ \end{cases}
+\]
+
+\begin{corollary}
+Every balanced finite graph and collection of thresholds has at least one positive-probability pure phase, from every initial state.
+\end{corollary}
+\begin{proof}
+There is a partition maximizing the finite objective
+\[
+ |\{ij\in E:i\in A,j\in S\}|+\sum_{i\in A}(d_i-2k_i+1).
+\]
+At such a partition, let $q_i$ be the number of cross-neighbors of $i$. For $i\in A$, flipping to $S$ changes the objective by $2k_i-1-2q_i$, hence $q_i\ge k_i$. For $i\in S$, flipping to $A$ changes it by $2d_i-2k_i+1-2q_i$, hence $q_i\ge d_i-k_i+1$. All vertices thus have a cross-neighbor, so every cross-pair has positive active and negative inactive velocity. The threshold test holds using cross-neighbors alone. Theorem~\ref{main} applies.
+\end{proof}
+This sufficient cross-cut construction does not describe all admissible phases.
+
+For balanced $k_i=1$, the test forces $S$ independent: two adjacent inactive vertices cannot both have every neighbor of strictly larger velocity. Also every active vertex must have an inactive neighbor, since otherwise its zero velocity has only nonnegative active neighbors. Thus $S$ is maximal independent; conversely each such set passes the test. The almost-sure phase theorem in the separate least-threshold companion \cite{Least} is stronger in that setting. For $k_i=d_i$, the same argument interchanges $A$ and $S$, recovering the prior all-neighbor support classification \cite{Network} for balanced graphs. For balanced complete graphs with common $k$, the active vertices all have the same velocity and the inactive vertices all have the same velocity; the test forces $|S|=k$, consistent with the prior complete-graph theorem \cite{Threshold}. These comparisons do not reassert prior almost-sure results as new here.
+
+\section{Examples beyond the sufficient cross-cut condition}
+Vertices are numbered $0$ through $4$.
+
+\paragraph{An interior threshold on a balanced graph.}
+Take edges $(0,1),\allowbreak (0,2),\allowbreak (0,3),\allowbreak (0,4),\allowbreak (1,4),\allowbreak (2,3)$, balance $\lambda_C=1$, and common threshold $k_i=2$. The partition $A=\{1,2\}$ has velocities $(-2,2,2,-1,-1)$. Both active vertices have two strictly lower neighbors. Inactive vertex $0$ has four strictly higher neighbors but only two active neighbors; inactive vertices $3,4$ have their required higher neighbor. Thus the phase is admissible even though the cross-cut sufficient condition fails at vertex $0$ (which needs three active neighbors in that condition).
+
+\paragraph{A negative active velocity and cross tie for unbalanced rates.}
+Take edges $(0,1),\allowbreak (0,3),\allowbreak (1,2),\allowbreak (1,3),\allowbreak (1,4),\allowbreak (2,3),\allowbreak (2,4)$, rates $p_i a_i/d_i=(5,1,5,4,5)$, thresholds $(2,1,1,2,1)$, and $A=\{1,2,3\}$. The velocities are $(-5,-5,10,6,-6)$. Active vertex $1$ has negative velocity and is tied with its inactive neighbor $0$, but has the strictly lower neighbor $4$. Active vertices $2,3$ also have their required strictly lower neighbors. Inactive $0$ has higher neighbor $3$ and inactive $4$ has both neighbors higher. Hence this partition satisfies the exact test. Rates can be realized with $p_i=1/5$ and $a_i=5d_i(p_i a_i/d_i)$. No universal sign classification or universal existence of phases at arbitrary unbalanced rates is asserted.
+
+\section{Conditional garbage absorption for arbitrary rates}
+Suppose a pure phase is realized, and let $T$ be any finite time after it begins. By Theorem~\ref{main}, outside a null event its coalition satisfies \eqref{test}. Every connected component contains both active and inactive vertices: if a component were all active, a minimum-velocity vertex would have no strictly lower neighbor; if all inactive, a maximum-velocity vertex would have no strictly higher neighbor. Both contradict the test. In particular, from each active vertex there is a path with active intermediate vertices to $S$.
+
+Active mass is nonincreasing after $T$ and inactive coordinates nondecreasing. Choose for each active vertex a shortest path to $S$ and prescribe a block selecting each active vertex exactly once in order of nonincreasing distance to $S$, with no other selections. Along each chosen path distance strictly decreases; hence at least the product of its positive transfer factors $\alpha_i/d_i$ of its starting mass leaks to $S$ within the block. Linearity and nonnegativity permit summing these contributions for every starting vertex. Thus the total active mass contracts by at least a fixed positive fraction per prescribed block. For each fixed possible $A$, this pattern occurs almost surely with positive limiting frequency among disjoint blocks by independence of challenger labels. A finite intersection over $A$ handles the future dependence of the realized phase and its time $T$. Therefore active mass tends to zero exponentially almost surely, allowing finite emptying, and inactive coordinates converge.
+
+Every simple random walk on a component hits the nonempty set $S$ almost surely (there is a uniform positive chance to reach it within a fixed finite number of steps). For $v\in S$ let $h_v$ be its first-hit probability at $v$ on $S$, with a start there counted as an immediate hit. Then $h_v$ is harmonic at all active vertices. On each active transfer the weighted mass functional changes by
+\[
+ \alpha_i x_i\left(\frac1{d_i}\sum_{j\in N(i)}h_v(j)-h_v(i)\right)=0.
+\]
+Thus conditional on the phase the exact limit is
+\[
+ x_i(\infty)=0\ (i\in A),\qquad
+ x_v(\infty)=\sum_{i\in V}h_v(i)x_i(T)\ (v\in S).
+\]
+This formula does not condition on a stopping-time representation of $T$.
+
+The entire garbage vector stabilizes at a finite time if and only if every connected component of $G[A]$ with positive mass at $T$ is a singleton having $\alpha_i=1$. Indeed each such active component has no later incoming mass from other components or $S$. Singletons empty on their first success exactly for full disposal, while in any nonsingleton every vertex has an active neighbor, so each transfer leaves strictly positive total mass whenever the component had positive mass. Positive active mass remaining at all finite times cannot coexist with a permanently constant vector, by the positive contraction block argument. Conversely all positive singleton full-disposal components empty in finitely many challenges, and zero components never receive mass. These are conditional conclusions valid for every realized admissible phase, not an assertion of almost-sure realization at general thresholds.
+
+\section*{Prior scope and verification}
+Li \cite{Li}, Section 5, identifies the noncomplete-network and alternative-threshold questions. The all-neighbor arbitrary-network and complete-graph all-threshold results \cite{Network,Threshold} are prior, as is the balanced least-threshold almost-sure classification \cite{Least}. Here the new scope is the precise necessary and sufficient strict-velocity condition for the support of \emph{eventual pure} phases on arbitrary finite networks with arbitrary positive rates and heterogeneous thresholds, and conditional garbage absorption. We do not prove almost-sure occurrence of such a phase at general thresholds, universal existence in the unbalanced case, any sharp fixation tail, or a transfer rule restricted to defeated opponents. The multinomial CLT, independent-block Borel--Cantelli, logistic exponential estimates and harmonic hitting functions are classical ingredients. A supplementary exact finite integer checker corroborates 50,536 comparisons with the two extreme balanced threshold classifications on 814 no-isolate graphs of orders at most five, 196 complete-graph uniform-threshold cases, and the two examples above; the all-graph analytic proof does not depend on the computation. Internal mathematical verification is complete; no external peer review or proof-assistant certification is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{Li} H.-L. Li, Social Influence Polarization and Garbage Stabilization in a Stochastic Competition Model, arXiv:2612.48548v1 (2026), Sections 2 and 5, \url{https://arxiv.org/abs/2612.48548}.
+\bibitem{Network} Fathom Research, Eventual network competition winners are maximal independent sets, \href{https://github.com/blakestone-x/math/tree/fe34658f83e9c586f375f5a7aba8fbd07df4ff16/Probability/HsinLunLi-Competition-AllFiniteGraphs-MaximalIndependentWinners-ExactSupport-PartialDisposal-20261231}{research packet}.
+\bibitem{Threshold} Fathom Research, Complete-graph threshold competition: exact coalition and garbage phase, \href{https://github.com/blakestone-x/math/tree/fe34658f83e9c586f375f5a7aba8fbd07df4ff16/Probability/HsinLunLi-Competition-CompleteGraph-AllVictoryThresholds-ExactCoalitionSize-GarbageLyapunovPhase-20261231}{research packet}.
+\bibitem{Least} Kelvin Research, Least-threshold reinforced competition on finite networks: maximal independent failure sets and harmonic garbage absorption (2026), \href{https://github.com/blakestone-x/math/tree/84d67e02b2649149e5505e7ce1a2cba005220701/Probability/Kelvin-Li-Least-Threshold-Balanced-Finite-Network-Complement-MIS-Harmonic-Absorption-20261231}{research packet}.
+\end{thebibliography}
+\end{document}
+
