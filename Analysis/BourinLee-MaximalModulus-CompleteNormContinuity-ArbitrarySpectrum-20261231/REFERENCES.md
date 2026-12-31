@@ -1,0 +1,7 @@
+# Source and scope
+
+- Bourin and Lee, *Triangle inequalities for operator symmetric moduli and perfect quasi-norms*, [arXiv:2612.47887v1](https://arxiv.org/html/2612.47887v1), 30 December 2026, Section 7.4, Question 7.13, directly asks for the finite-spectrum equivalence and arbitrary-spectrum criterion. Their Theorems 7.7 and 7.10 already treat finite dimension and compact operators; those cases are not claimed as new here.
+- Olson, *The self-adjoint operators of a von Neumann algebra form a conditionally complete lattice*, Proc. AMS 28 (1971), 537–544. Classical spectral-order lattice and join formula.
+- Bohata, *Vigier's theorem for the spectral order and its applications*, J. Math. Anal. Appl. 476 (2019), 801–810, [DOI](https://doi.org/10.1016/j.jmaa.2019.04.016). Monotone strong-operator limits; distinct from norm-continuity point characterization.
+
+Literature search dated 31 December 2026: current and historical searches for spectral-order supremum norm continuity, spectral join norm continuity, Olson order, maximal modulus general position, and the authors' exact question. The 5,021-record AIRR and 14,045-record WRS index snapshots were screened using broad terms; no matching norm-continuity classification was found. The repository's exact source-ID search was empty; broad maximal-modulus results were unrelated spectral-radius uses. An earlier AIRR paper on the different weak power-modulus triangle question is unrelated and is not a claim here.
