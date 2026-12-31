@@ -1,0 +1,2 @@
+# Parent first-order result
+The immutable parent entropy-transition theorem is [Kravitz–Morales–Schildkraut random numerical semigroups, sharp entropy transition](https://github.com/blakestone-x/math/tree/aa94588dc0fc402a19a9edd3b004ed1664b014b1/Number-Theory/KravitzMoralesSchildkraut-RandomNumericalSemigroup-SharpEntropyTransition-20261231). The present exact frozen manuscript treats joint Gaussian fluctuations in the stated one-dimensional model. Its proof and PDF body are unchanged.
