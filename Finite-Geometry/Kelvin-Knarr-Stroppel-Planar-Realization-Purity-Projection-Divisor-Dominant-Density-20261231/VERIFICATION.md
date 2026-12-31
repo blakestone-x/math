@@ -1,0 +1,10 @@
+# Verification record
+
+**Two independent nonauthor mathematical audits: FULL PASS.** This is independent internal review, not external peer review or a formal proof-assistant verification.
+
+- Direct primary source inspected: Knarr–Stroppel arXiv:2612.49007v1, precise weak embedding Definition 1.3, canonical coordinates Theorem 2.3, uniqueness/projection Theorems 4.1 and 4.3, examples Section 5. Earlier hyperoval work Beutelspacher 1986 and Temmermans–Van Maldeghem 2009 credited; Lang–Weil 1954 used with uniform bounded ambient dimension and degree.
+- Both independent reviewers reconstructed the eight-point hypersurface and open incidence conditions, generic projection map dimension and closedness, frame charts, smoothness via exact partial derivatives, uniqueness/Frobenius descent of a component, and uniform Lang–Weil complexity.
+- Author and both reviewers ran the exact derivative checker. One reviewer separately implemented the determinant with signed scalar triple permutations and exact dual-number arithmetic. Both mechanisms reproduced four integer derivative values 1977562189824, −478131662694400, 4183042500, 5791813632, gcd 4; all corresponding base determinants zero. GF(8) base determinant zero, dual-number coefficient 6. Actual V8 executions passed. No numerical tolerance.
+- Final overlap gate: main commit 47afc0187fd46f21a2a30a7454d88405dde8a24c, tree dced6e395996fcdce1833f6acc30392efc8f6570; untruncated relevant recursive categories plus notes and archives contained no matching projective quadrangle realization result. The unrelated generalized-quadrangle doily check for a Turán construction is not this geometry. Rolling recent and older primary searches found the cited geometric embedding/classification prior, not the dimension and component result. This is not a guarantee of absolute literature novelty.
+- The manuscript does not claim first arbitrary-characteristic existence, irreducibility of the whole realization variety, a numerical finite-field threshold, or arbitrary infinite-field rational points. The small-field exact endpoint is a separately reviewed companion.
+

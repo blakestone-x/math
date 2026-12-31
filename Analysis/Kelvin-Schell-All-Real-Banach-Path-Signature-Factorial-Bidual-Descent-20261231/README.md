@@ -13,3 +13,5 @@ No p>1, complex, or arbitrary stronger tensor-completion equality assertion. Two
 Build: pdflatex manuscript.tex twice.
 
 [Compiled manuscript (PDF)](paper.pdf)
+
+**Audited companion:** [Minimal bidual path and exact bounded-length compactification](Minimal-Bidual-Compactification/README.md), with classical Banach uniqueness prior explicitly credited.
