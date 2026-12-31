@@ -1,0 +1,14 @@
+# Gray: universal transversal incidence and the cross-class generator budget
+
+[Source paper](https://github.com/blakestone-x/math/blob/13796fa57196fd9b1a35c4a05dd215cb8307b415/Algebra/Gray-RegularTransformationSemigroups-FullStirlingRankBound-20261231/paper.md), immutable Git blob 4f9bcbe8b45c0bb07149df3e114e1a92457dd456, SHA256 51df9892a9f6cf63619188d9dc9f882de8240bcb52861fce1a7d84a8e6459e27, 15624 bytes. Formalizes the central universal combinatorial argument of section 4 and the aggregate cost comparison.
+
+For an arbitrary finite type of n points, GrayInc.valid is the literal predicate on a finite set of nonempty blocks with every point in exactly one block. GrayInc.transversal is exact unique intersection with every block. The proof constructs both exact bijections, not merely numerical estimates:
+- GrayInc.transversalEquiv and transversal_count: transversals of a fixed partition are in bijection with choices of one point in each block. Their count is exactly the product of the block cardinalities. Their degree bound is 2^(n−r), where r is the number of blocks, in transversal_degree_bound.
+- GrayInc.kernelEquiv and kernel_degree: partitions transversal to a specified r-image are in bijection with arbitrary assignments of each of the n−r outside points to one of the image points. This yields exactly r^(n−r) partitions, each having r blocks (transversal_part_card).
+- GrayInc.edgeEquiv, edge_count_left, edge_count_right, transversal_expansion: for every finite collection U of r-subsets, its actual neighbor collection N(U) satisfies |U| r^(n−r) ≤ |N(U)| 2^(n−r).
+- GrayInc.neighbor_budget, groupBound_scale, budget_group_cost, class_budget_regular_range: actual disjoint kernel and image families indexed by classes, cross-class transversal incompatibility, positive class image counts and component-count upper bounds imply the exact sum of class-cost upper bounds is at most the number of r-block partitions, whenever 2≤r<n outside (n,r)=(4,3). This models and proves the entire combinatorial aggregate step under the stated structural hypotheses, including the class-deficiency arithmetic.
+
+The package does not formalize the classical Rees rank formula, the McIver–Neumann group-rank bound, the structural reduction for arbitrary regular transformation semigroups, or the special four-point aggregate case. The separate exceptional witness package formalizes the explicit 94-element semigroup of the equality classification, not the general four-point class-cost upper bound.
+
+## Reproduction
+Use Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2 with built imports. Set MATHLIB_ROOT and LEAN_BIN and run build.sh; builds from fresh module directory and checks identical declaration axiom reports upon independent fresh import. Only the standard axioms propext, Classical.choice and Quot.sound are permitted.
