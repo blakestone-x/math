@@ -10,3 +10,7 @@ See paper.tex; two source companion preprints were listed in preparation and rem
 ## Complete all-cost follow-up (December 31, 2026)
 
 [Complete exact phase diagram](Complete-All-Cost-Exact-Phase-Diagram/README.md) now resolves every fixed nonnegative penalty in the one-color quadratic and asymptotic graph profile, including the intermediate range left open above. It contains a nine-page proof, two independent exact interval certificates, the ordered phase thresholds and finite-attainment classification. This extends the prior critical and first-transition results; the distinct complementary two-color conjectures remain open.
+
+Two audited structural follow-ons:
+- [Exact actual density limit, exposed bands and concave envelope](Exact-Dense-Density-Limit-Concave-Envelope-Exposed-Bands/README.md): exact limit at all missing densities, rounding invariance, Lipschitz and exposed values; interior gap values not determined.
+- [All-fixed-cost weighted dual rigidity](All-Fixed-Cost-Weighted-Dual-Split-Rigidity/README.md): optimized minimum-support extremizers and weighted L1 convergence for all intermediate costs; no global edit-stability claim here.

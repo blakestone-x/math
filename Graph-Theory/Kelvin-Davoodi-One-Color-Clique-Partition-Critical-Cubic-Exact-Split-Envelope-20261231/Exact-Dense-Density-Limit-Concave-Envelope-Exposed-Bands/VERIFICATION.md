@@ -1,0 +1,7 @@
+# Verification
+
+Two independent analytical reconstructions checked the exact density concave-envelope theorem, the exposed intervals, the branch-gap formula and the asymptotic expansions. A separate pair of independent reconstructions checked the actual-limit, rounding-independence and Lipschitz extension. The latter uses fixed finite near-extremal dual witnesses, balanced blowups, zero-weight universal padding, and an exact edge-removal loss bound before taking the outer limit. No claim of a finite-size exact formula or an interpolation construction through the chord gaps is made.
+
+The parent all-cost theorem has a complete exact rational interval certificate with independently replayed and independently implemented checks; see its pinned paper and verification artifacts. The present companion is analytic and does not introduce another interval certificate. The symbolic identities for the envelope and transition asymptotics were separately checked. The source and classical split graph bounds are credited in paper.tex.
+
+Reproduction: read the two limit-direction inequalities and the parametric supporting-line proof in the manuscript. Each exposed density is obtained by split-graph constructions; on each chord only the least concave majorant, not the underlying extremal function, is asserted. At zero density the displayed second-order actual-profile statement is a limsup, not a uniform second-order expansion of that profile.
