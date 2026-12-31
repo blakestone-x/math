@@ -1,5 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 02:22 UTC. Advisory source/scope/status only; no unpublished proof or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact main, latest primary source, rolling 90 days plus older/equivalent terms and current registries before committing.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Statistics | Degenne–Serré 2612.05673v1 Q7.2/7.4 | Universal saturation formula, multi-arm design and robust radius, infinite-constraint counterexamples and dominated convex repair | Published audited scopes, separate original-KL criterion remains open |
+| Probability | Lara Benitez 2612.20988v1 | Single fractional absolute-sum profile and weak Cramér; all-positive exponent boundary and abstract inverse-function companion | Core/weak Cramér published, later scopes in manuscript review |
+| Probability | Aronow–Lopatto–Marinari–Parisi 2612.47098v1 | Exact interior overlap-interval small-ball and general marked Poisson–Dirichlet power-sum conditional law | Published audited scopes, classical endpoint prior credited |
+| Geometry | Oliveira–Khovanova–Shpilman 10.1007/s00283-026-10584-5 | Mixed-rank shadow composition, friendship and ellipsoid distances | Independent review |
+| Geometry/optimization | Xiang–Yao 2612.43497v1 | Singular-value cube relaxation eventual periodicity | Candidate; not actual cube-frame optimum |
+| Statistics | Gassiat–Naulet 2612.04129v1 | Exact uniform compact-class Hellinger coefficient; finite-atomic moment exponent older prior | Manuscript review, restricted scope |
+| Coding/designs | Kiermaier–Klawuhn 2612.00648v1 Example7.8 | 4-(24,12,30) intersection constraints, Harada self-orthogonality prior | Exploratory; existence unresolved |
+| Geometry / descriptive sets | MO520003; MO521107 | Packing-to-tiling and Borel three-stage motion | Published audited scopes |
+| Combinatorics | MO519995 | Quadratic contextual probe | Published; unmodified histogram remains open |
+
+Exact stops: Polishchuk–Ryan char2 stronger Omega/TrueTuring result; Dzhenzher connected group criterion exact canonical; MO519948 three canonical earlier manuscripts; earlier self-orthogonality design result Harada 2610.41545v1. Do not duplicate. Current main pinned d466c64d08a28f8cfb92341a367fd09115992897.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 01:58 UTC. Advisory source/scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact main, latest primary source, rolling 90 days plus older/equivalent terms and current registries before committing.
 
 | Area | Source | Scope | Status |
