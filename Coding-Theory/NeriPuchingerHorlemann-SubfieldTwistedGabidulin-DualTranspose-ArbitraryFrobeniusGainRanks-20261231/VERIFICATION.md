@@ -1,0 +1,11 @@
+# Mathematical and source checks
+
+Frozen proof 13,027 bytes SHA-256 15b4783b5987ce831377466b5f3faa43e9804f0cf7c95f74c6298aac009f3566 independently reconstructed by three mathematical reviewers (coordinator, independent combinatorial lane and source/prior lane). Checked the trace expansion and Moore basis independence, vector-dot duality and cyclic index order, coefficient transpose, sign/equivalence scope, scalar rescaling and exact iff for shift-compatible dual bases, edge gain orientation, pins, isolated and parallel components, arbitrary Galois shifts and intersection duality. Classical systematic dual and gain-graph rank methods credited; no generic linear algebra novelty claim.
+
+Primary source actual arXiv:1911.13059v2 (16 Sep 2020), LAA 603 (2020) 418–469 DOI10.1016/j.laa.2020.06.014. Definition2.15 and Section4.3 restricted generalized twisted profiles; Section5.3 explicitly uses m=2n and evaluation points spanning F_{q^n}, and pp25–26 says observed dual symmetry is not a proof. Narrow-sense dual Theorem5.7 and earlier Lunardon–Trombetti–Zhou (2018) credited. Author-sponsored publication record checked for the DOI. Puchinger–Rosenkilde–Sheekey actual arXiv:1703.08093v2 (2017) Definition3 and preceding construction already allow general linear-functional twists; source has no dual discussion. Gain graph rank explicitly credited to Zaslavsky Biased Graphs II (1991) and IV (2003).
+
+Historical/current 90-day searches, source author's later papers and primary material, exact own repository query and raw WRS/AIRR title/ID scope yielded no matching subfield −T^T statement or arbitrary-shift gain-rank application. Recent Fang/Fu et al. multi-twist work (2026, 10.3934/amc.2026.101086) searchable indexed text has no exact matching result; full PDF not available in this check, no categorical universal priority claim.
+
+Independent dependency-free exact arithmetic diagnostic builds small finite fields by polynomial irreducibility checks, finds subfield bases and trace-dual bases, checks Moore orthogonality and dense matrix duality in 120 cases, and compares ordinary finite-field Gaussian ranks against graph gain counts in 240 arbitrary-shift sparse cases (including duals and odd characteristic). All passed; diagnostic is not a proof dependency.
+
+Compilation twice clean pdfLaTeX, 5 pages, visual montage reviewed.
