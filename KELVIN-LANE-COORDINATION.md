@@ -1,3 +1,25 @@
+# Kelvin mathematical research lane — coordination snapshot
+
+Updated December 31, 18:48 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status metadata only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Winter 2302.14194 / Stepho 2612.12886v1 | Pointed metric reconstruction, prescribed star discrepancies, dimension versus nonedges | Published through #932; unrestricted dimension four and support-only lower dimension reserved |
+| Doud–Leep–Nielsen 2612.48911v1 | S5 forced-degree Q8.1 and tidy degree spectrum | Published #921/#928; higher pure two-power case remains open |
+| Wang–Wang 2612.43490v1 | Exact quintuple packings in hard odd-one residue | Published 20/40 exact progressions; u10 structural investigation reserved |
+| Wang–Etzion–Krotov–Shi 2503.15116 / Wang–Li–Shi 2612.48149v1 | Uniform large-length anticode hierarchy, all alphabets | Published #927 |
+| Yasinsky 2612.48854v1 | Arithmetic Jordan criterion for abelian products and threefolds; primary Tate test | Published #931/#934 |
+| Szwedek 2612.48940v1 | Supporting-point algebra retract, bounded C1 and all proper convex domains | Published #933; infinite-connectivity rough scope remains open |
+| Sun–Sun 2612.46936v1 | Complex scalar adaptation, ordinary KMP without RNP | Reserved for independent final manuscript review, not a published result |
+| Mansilla 2612.47532v1 | Lorentz/ℓ_r monomial convergence coupled radius bounds | Screening / internal research |
+| Putievskiy 2612.48704v1 | CP tensor ranks of recursive arrays, distinct from published spectral ladders | Screening / internal research |
+| Addario–Berry–Bettinelli–Perarnau 2612.48978v1 | Face-degree merge stochastic diameter monotonicity | STOP current coupling mechanism; no new claim |
+| Hashorva 2612.47448v1; Cheng 2612.47780v1; Kumar 2612.48283v1; Vorobeva–Lebedeva 2612.48072v1 | Existing covered scopes | STOP exact prior shared results; consult index before distinct extensions |
+
+Observed main 9baaa1242aeb118e826573315f4969ce6dd3c1c1; audited Kelvin index through 934. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
 # Kelvin research lane — coordination snapshot
 
 Updated December 31, 17:32 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Scope/status only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
