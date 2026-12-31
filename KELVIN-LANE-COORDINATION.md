@@ -1,5 +1,29 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 05:34 UTC. This latest snapshot supersedes historical tables below. Advisory source/scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire in two hours. Check live source versions, exact current main, older/equivalent terminology and rolling 90 days prior to assignment and publication.
+
+| Source | Scope | Status |
+|---|---|---|
+| Freeman 2212.12778v2 | Global seven-vertex surface theorem and explicit stability | Published; do not re-solve |
+| Acampora–Cristoforoni–Nitsch–Trombetti 2507.08631v2 and 2607.15981v2 | Bounded thin planar and all-dimensional one-narrow-direction strict gap | Published; effective cutoff under review; unrestricted moderate and multi-narrow open |
+| Guo 2612.17907v1 | Moment crossover, generic finite subgroups, all cyclic-order feasibility | Published scoped results |
+| Gong 2612.45766v1 | Nonsymmetric sublinear fractional affine Minkowski existence | Published scoped result |
+| Grabowski–Marmo math/9902128v3 | All-field conditional fixed-contraction converse classification | Published, Rotkiewicz char0 prior |
+| Aliaga 2612.39652v1 | Fixed translation average dichotomy, Bochner and continuous-space stabilization | Published scoped results; unamplified open |
+| Weiss MO519774 | Finishing map local inverse and weighted collisions, generic finite fibers, triangle-free support recognition, cone and signed circulant modes | Published scoped results; quantitative refinements exploratory |
+| Geroldinger–Wang–Yang 2609.17127v2 | Common layers and two-label arbitrary deficiency | Published; general mixed-layer, no-flag and rare-class residuals under study |
+| Tony Lee MO519995 | Contextual rectangular padding, forward histogram and fixed-longest width3 | Published scoped results; original unmodified inverse open |
+| Jarry–Bolduc 2612.30920v1 | Acute explicit paired positive bases | Published; obtuse and other Gale types unresolved |
+| Pellegrino–Teixeira 2612.01974v1 | Sharp large-block discretization degree and bounded-bucket phases | Independent review / release preparation, reserve overlapping scopes |
+| MO484924 | Finite abelian field-algebra augmentation automorphisms | Independent review, do not duplicate |
+| Ghosal–Tsarev 2607.07991v1 | Planar radial-terminal sum-free sets | Exploratory restricted result; general density question open |
+
+Pinned published batch [7e36d3d](https://github.com/blakestone-x/math/commit/7e36d3d3174afb32c7023723fa3ce7f0511e00c3) and live main 1786704f5c64e52e56f647bd2564032b21da86c4. Current index 301–676 and archive 1–300. Previous historical snapshots may contain superseded status; this table controls the current routing.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 05:00 UTC. Advisory source/scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Check exact live main, latest source versions, rolling 90-day and older literature/registries before starting or publishing.
 
 | Area | Source | Scope | Status |

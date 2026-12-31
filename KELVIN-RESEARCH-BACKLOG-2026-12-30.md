@@ -4,6 +4,27 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing — 05:34 UTC, December 31
+
+The following is the current shortlist, superseding all earlier routing status. Confirm open status and overlap at latest main and using primary-source recent-90-day plus older searches before undertaking research. Scores are estimates, not probabilities. Existing reserve inventory remains available.
+
+| Priority | Scope | Score |
+|---|---|---|
+| 1 | Payne general convex sharp ratio, bridge bounded slab strictness/effective cutoff and moderate or multi-narrow regimes | 91 |
+| 2 | Rank-three Emde–Boas mixed-layer arbitrary deficits/no flags and rare classes; published common-layer and two-label families credited | 89 |
+| 3 | Original unmodified Young diagram width-three inverse; structural invariants rather than expanding finite grids | 87 |
+| 4 | Aliaga unamplified positive-measure Lipschitz-free isomorphism; fixed averaging obstruction now published; seek fundamentally different construction | 86 |
+| 5 | Jarry–Bolduc obtuse shared-angle paired and other Gale types; acute class published | 86 |
+| 6 | Pellegrino–Teixeira sharp large-block degree and fixed-bucket moment constant transition, source exact | 85 |
+| 7 | MO484924 all-field augmented finite abelian group algebra classification, check exact current proof scope | 85 |
+| 8 | Ghosal–Tsarev convex-body sum-free half-density question beyond radial-terminal/specific gauge cases | 84 |
+| 9 | Weiss general finishing-matrix unweighted graph inverse; weighted collision and cyclic local results prior | 82 |
+| 10 | Fisher 3-almost unrestricted families; re-screen exact latest source and canonical | 82 |
+
+**Completed or closed scopes, not open targets:** Freeman 2212.12778v2 complete seven-vertex maximum is already published (index352) plus global quantitative stability; do not restart it. Guo generic/prime-power and cyclic classification, modular Filippov fixed-contraction classification, nonsymmetric sublinear fractional Minkowski existence, bounded slab Payne strict sign, acute paired positive bases, and fixed translation averages are published within their exact stated scopes. Retain old lists only as historical records, not as open declarations. Unrestricted original conjectures remain separately scoped where appropriate.
+
+Pinned main 1786704f5c64e52e56f647bd2564032b21da86c4, audited index through 676.
+
 ### Incremental routing — 05:00 UTC, December 31
 
 Current live routing (not assertions of open status or results) pinned 3dc145fbee5b76d889dc5b555c662f0b29dcd132; scores are estimates following the stated eight components. 1. Freeman unrestricted seven-vertex area (90); 2. Emde–Boas rank-three arbitrary residuals (89); 3. MO519995 unrestricted width-three inverse beyond fixed-longest and positive Pell (87); 4. Guo torus subgroup p threshold/generic scope (88); 5. Gong nonsymmetric fractional affine sublinear Minkowski (86); 6. Modular fixed contraction, Rotkiewicz char0 prior (86); 7. Aliaga unamplified positive-measure free spaces (85); 8. Fisher 3-almost unrestricted (85); 9. Jarry–Bolduc aggregate Gale residual (81); 10. Convex-body sum-free nonlinear gauge (82). Existing ≥50 leads and historic ranked scores below remain reserves. Lin two-factor, Rivin binary rational, Artinian criterion and all-Ferrers forward algorithm are published; do not duplicate. Exact source and current work overlap screens mandatory.
