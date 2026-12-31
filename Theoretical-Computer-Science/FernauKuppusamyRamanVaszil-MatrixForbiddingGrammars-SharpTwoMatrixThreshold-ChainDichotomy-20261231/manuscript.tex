@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\MF}{MF}
+\newcommand{\RE}{\mathrm{RE}}
+\title{The two-matrix threshold and an exact structural dichotomy for degree-one matrix forbidding grammars}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For matrix forbidding grammars with single-symbol forbidden contexts, we show that if the sets of nonterminal symbols tested within individual matrices form an inclusion chain, membership is decidable. The reduction to hierarchical inhibitor Petri nets first replaces all absence tests in a complete matrix by one prescribed vector of initial counts. Conversely, every family of allowed tested sets containing an incomparable pair permits computational completeness, with arbitrary fresh untested nonterminals. In the descriptional-complexity notation of Fernau, Kuppusamy, Raman and Vaszil (2026), we obtain the sharp simultaneous threshold
+$\MF(1;*,2,2,2)=\RE$, whereas the degree-one classes with at most one conditional rule or at most one conditional matrix have only recursive languages. The construction uses two shared zero tests and matrices of length at most two.
+\end{abstract}
+
+\section{Model and results}
+We use the matrix forbidding grammar model introduced by Fernau, Kuppusamy, Raman and Vaszil \cite[Section 2]{fkrv}. A grammar is $G=(N,T,M,S)$ with disjoint finite nonterminal and terminal alphabets $N,T$, a start symbol $S\in N$, and a finite collection of matrices
+\[
+ m=[(A_1\to u_1,f_1),\ldots,(A_\ell\to u_\ell,f_\ell)].
+\]
+Each $A_j\in N$, $u_j\in(N\cup T)^*$, and $f_j$ is a nonempty forbidden word, or $\varnothing$ for an unconditional rule. The rule replaces exactly one occurrence of $A_j$ by $u_j$ provided $f_j$ does not occur as a substring of the sentential form just before the rule. A matrix is applicable only if its entire ordered sequence succeeds; no rule may be skipped, and a partial matrix does not constitute a derivation step. A terminal word is generated at a full matrix boundary. Erasing rules are allowed. Degree at most one means every nonempty forbidden word is a single symbol.
+
+The source \cite[Table 1]{fkrv} uses $\MF(d;n,r,m,\ell)$ for the language family with upper bounds on degree, number of nonterminals, total occurrences of conditional rules, number of conditional matrices, and maximum matrix length, respectively; $*$ means no bound. Degree-one computational completeness is recorded in that table with three nonterminals and other parameters unbounded, and with matrix length two and other parameters unbounded (the latter is attributed there to \cite{fkr}). Our comparison uses the current authors' summary of the earlier results. Section 6 of \cite{fkrv} asks for tools to establish limitations of restricted language families, as part of locating the Pareto frontier.
+
+For a degree-one matrix $m$ define its tested set
+\[
+ Z(m)=\{ X\in N:\ f_j=X\text{ for some rule }j\text{ of }m\}.
+\]
+Terminal forbidden contexts do not contribute to $Z(m)$.
+
+\begin{theorem}[Chain versus incomparability]
+\label{thm:chain}
+If $\{Z(m):m\in M\}$ is a chain under inclusion, membership in $L(G)$ is decidable uniformly in the grammar and target word.
+
+More generally, fix a finite set $U$ of permitted tested nonterminal names and a family $\mathcal F\subseteq2^U$ of allowed nonempty tested sets. Allow arbitrarily many fresh untested nonterminal names; matrices with empty tested set are always allowed. The resulting family of degree-one grammars has decidable uniform membership if $\mathcal F$ is an inclusion chain, and generates exactly $\RE$ if $\mathcal F$ contains an incomparable pair. This classification holds for every finite terminal alphabet disjoint from $U$.
+\end{theorem}
+
+\begin{theorem}[Sharp two-matrix threshold]
+\label{thm:threshold}
+In the source notation,
+\[
+ \MF(1;*,1,*,*)\subsetneq\RE,\qquad
+ \MF(1;*,*,1,*)\subsetneq\RE,\qquad
+ \boxed{\MF(1;*,2,2,2)=\RE.}
+\]
+The first two families consist of recursive languages, with uniform membership algorithms. Thus both the number of conditional rules and the number of conditional matrices must be at least two for degree-one computational completeness; these bounds are simultaneously attained with matrix length at most two.
+\end{theorem}
+The results do not optimize the number of nonterminals, claim an impossibility at matrix length one, or classify the full five-parameter frontier. A closely related classical antecedent is the work of Fernau, Freund, Oswald and Reinhardt \cite{ffor} on the number of symbols used in appearance-checking graph-controlled grammars; in particular its one-symbol obstruction and its universality results precede this work. The distinction here is the per-matrix tested-set hierarchy and the exact count of conditional matrices and conditional rule occurrences.
+
+\section{Forgetting order without losing the target word}
+Fix $w=w_1\cdots w_L\in T^*$, allowing $L=0$. For each nonterminal $A$ use decorations $A[i,j]$, $0\le i\le j\le L$, indicating that its eventual terminal descendants occupy $w_{i+1}\cdots w_j$. A terminal occurrence is decorated by its unit interval $[i,i+1]$ and must equal $w_{i+1}$. In a well-formed decorated sentential word, the intervals in actual symbol order concatenate to $[0,L]$ (adjacent endpoints agree). Empty intervals are allowed, and an empty word of decorations is well-formed exactly when $L=0$. Initially use $S[0,L]$.
+
+For each production $A\to u_1\cdots u_k$ and parent decoration $A[i,j]$, enumerate weakly increasing splits
+\[
+ i=i_0\le i_1\le\cdots\le i_k=j.
+\]
+If $u_t$ is terminal, require $i_t=i_{t-1}+1$ and $w_{i_t}=u_t$; otherwise decorate it as $u_t[i_{t-1},i_t]$. For an empty right side require $i=j$. This is a finite list of decorated rules, each preserving well-formedness when applied to a matching occurrence. Matrix order and original forbidden contexts are unchanged.
+
+Every derivation of $w$ can be lifted to decorated rules: assign each occurrence at each step the substring occupied by its descendants in that complete derivation. Context-free replacement preserves descendant order, so the intervals partition the target in the indicated way, even for empty descendants.
+
+Conversely, suppose a multiset of current nonterminal decorations is realized by a well-formed decorated word; also record the set of original terminal symbols already present. Every available decorated left-hand token in that multiset corresponds to an occurrence in the word. Rewriting any such occurrence with a chosen decorated rule produces precisely the updated multiset, because its specified interval subdivision fits the local position. The terminal-presence set is updated by union with the terminal symbols on the right side. In degree one, all forbidden-context decisions depend only on these data: absence of a terminal is determined by its presence flag, absence of a nonterminal by the total count of its original name over all decorations. Thus forgetting actual order loses no applicability information. By induction every abstract successful rule sequence from $S[0,L]$ lifts to actual decorated rewrites, provided all original tests hold. If no nonterminals remain at a matrix boundary, the terminal unit intervals are in order and partition $[0,L]$, so the generated word is exactly $w$.
+
+Use a Petri place for every possible nonterminal decoration, and a unique finite-control token encoding the current matrix, next rule position (or boundary state), and terminal-presence flags. Terminals need never be removed, so these flags are exact. Each decorated rule consumes its left-hand token, produces its nonterminal right-hand tokens, and changes the control and flags. Use ordinary weighted input and output arcs, not only net differences: a rule repeating its left-hand name on the right must still require an occurrence on the left. A new matrix can start only at the boundary; acceptance is only at the boundary with all data places empty and flags equal to the letters of $w$. Incomplete matrix paths cannot return to the boundary or accept.
+
+\section{A matrix imposes a prescribed initial count vector}
+For a fixed matrix $m$ and $X\in N$, the change in the original count of $X$ through the first $j$ rules of a successful application is the known integer
+\[
+ \Delta_X(j)=\sum_{t=1}^{j}(|u_t|_X-1_{\{A_t=X\}}),
+ \qquad \Delta_X(0)=0.
+\]
+It is independent of the occurrences rewritten and of the decorated splits. Therefore a test $f_j=X\in N$ exactly imposes
+\[
+ n_X=-\Delta_X(j-1),
+\]
+where $n_X$ is the initial count of $X$ before the matrix. If different tests of the same name require inconsistent integers, or any required integer is negative, the matrix cannot succeed and may be discarded. Otherwise, denote by $c_X$ this prescribed integer for each $X\in Z(m)$.
+
+It follows that all nonterminal forbidden tests inside a matrix can be replaced by the simultaneous initial condition
+\[
+ n_X=c_X\qquad(X\in Z(m)),
+ \tag{1}
+\]
+provided all the ordinary left-hand occurrence requirements, all terminal forbidden tests, and all ordered rules are still enforced. Indeed any successful sequence subject to (1) has the stated prefix count changes and hence satisfies every original test just before its rule. This also handles the case when the forbidden symbol equals the left-hand symbol: the condition enforces its absence before the rule, and then no ordinary left-hand consumption can succeed.
+
+Consequently the complexity of the nonterminal tests is governed by the per-matrix set $Z(m)$, not by the number of times each tested symbol occurs or by the positions of its tests in a matrix.
+
+\section{Decidability for nested tested sets}
+Let the distinct nonempty tested sets form a strict chain $Z_1\subsetneq\cdots\subsetneq Z_s$. If $s=0$, ordinary Petri-net reachability suffices. Otherwise augment the net of Section 2 with places $G_1,\ldots,G_s$, each maintaining the sum of the current data-token counts whose original names are in the corresponding set $Z_j$.
+
+Initialize these aggregates from the initial decoration. Every data-token consumption or creation updates each aggregate containing its original name by an ordinary weighted arc: for each rewritten nonterminal consume one token at the aggregates containing that name, and produce at each aggregate the number of original names on the emitted nonterminal decorations that belong to its set. This preserves the exact sums. The auxiliary control tokens do not enter any aggregate.
+
+For a matrix $m$ with $Z(m)=Z_j$ and consistent $c_X$, perform the following locked precheck before any actual decorated rewriting.
+\begin{enumerate}
+\item Enter a dedicated finite-control phase for this matrix. For each $X\in Z_j$, temporarily consume exactly $c_X$ data tokens with original name $X$, choosing available decorated places one by one. Update every aggregate accordingly. Store the exact list of removed decorations in finite control. The list has a fixed finite length depending only on the matrix, so only finitely many states are needed. If insufficient data tokens are available, this phase cannot finish.
+\item Take a transition with inhibitor arcs from $G_1,\ldots,G_j$, requiring all these places empty, without changing the data. By nesting and the aggregate invariants this is equivalent to $G_j=0$ on the temporary residual data. Together with the preceding removals it holds exactly when the original counts satisfy (1).
+\item Restore the exact stored decorations and update all aggregates, then execute the actual ordered decorated rules. Omit only the nonterminal tests certified by (1); terminal tests remain in their original positions. The control prevents a switch to a different matrix or acceptance during the precheck, restoration, or execution.
+\end{enumerate}
+The temporary removal and restoration is purely an auxiliary net computation, with net identity effect on the actual decorations and their aggregates. Terminal flags are unchanged during this procedure.
+
+All inhibitor arcs test exactly an initial segment of the order $G_1,\ldots,G_s$. Place these first, followed by all ordinary decoration and control places, which are never inhibited. This is precisely a hierarchical inhibitor Petri net. Its reachability problem is decidable by the classical theorem of Reinhardt \cite[Corollaries 3.1, 6.1]{rei}; see also the formulation and attribution to Reinhardt and Bonnet in \cite[Sections 1--2]{hier}. Finite-control states are ordinary places whose unique token enforces the phase; the result concerns reachability of exact markings.
+
+At every completed matrix the abstract data are realized by an actual decorated word. A locked precheck completes only for the true prescribed original counts, and restoration preserves the data. Section 3 shows that any completed matrix then uses valid grammar tests, and Section 2 lifts its data operations to actual rewrites. Conversely a successful grammar derivation of $w$ supplies compatible decorations and passes every precheck using its actual counts. The exact accepting marking (all data and aggregate places zero, boundary state with the required terminal flags) is reachable if and only if $w$ belongs to $L(G)$. This proves the first assertion of Theorem~\ref{thm:chain}.
+
+The second assertion's chain case follows immediately. In particular, if at most one conditional matrix is available, all other matrices have empty tested sets, hence the family is nested irrespective of the length of that single matrix or how many nonterminals it tests. At most one conditional rule implies at most one conditional matrix. These classes have decidable membership, uniformly, and cannot generate every recursively enumerable language (even over a unary alphabet).
+
+\section{A two-counter output machine with two shared conditional matrices}
+We first recall why every recursively enumerable language $L\subseteq T^*$ can be generated by a nondeterministic two-counter machine starting with both counters zero. Its finite control has jump, increment, decrement-if-positive, branch-if-zero, and emit-a-terminal instructions, and a distinguished halt state with both counters zero. The output words of accepting computations are exactly $L$.
+
+For precision about generation rather than recognition, a machine with finitely many registers can guess a finite word in order, emit the letters as it guesses them and store its radix encoding with a sentinel; it then simulates a semidecider for membership of that word in $L$. The guess is ended nondeterministically. A finite-register machine can simulate the Turing tape using two stacks encoded as radix integers, with push/pop implemented by multiplication or division by the constant radix, finite remainders and temporary registers. This uses finitely many counters.
+
+Encode the virtual register contents $r_1,\ldots,r_d$ by $N=\prod_{i=1}^d p_i^{r_i}$ for fixed distinct primes, in one actual counter $C$, with another scratch counter $D$. Initialize $C=1,D=0$. Increasing virtual register $i$ multiplies $C$ by $p_i$ by transferring each unit of $C$ into $p_i$ units of $D$, then transferring $D$ back. To conditionally decrement or take the zero branch, transfer complete groups of $p_i$ units of $C$ into one unit of $D$ each, retaining the remainder $a\in\{0,\ldots,p_i-1\}$ in finite control. If $a=0$, then $p_i\mid N$, so the virtual register was positive; transferring $D$ back gives the decremented encoding $N/p_i$. If $a\ne0$, that register was zero, and reconstruct $N$ by transferring each unit of $D$ back as $p_i$ units of $C$, then adding $a$. A pure test without decrement can reconstruct even in the divisible case. Scratch returns to zero. Every virtual instruction is thus simulated by a finite program with the two actual counters, with output emitted at the designated actions. After acceptance, drain both actual counters and halt. This explicitly establishes the output-machine convention used below (the underlying two-counter universality is classical).
+
+Use nonterminals $X,Y$ as counter tokens, $Q_q$ for each machine state $q$, and $S=Q_{\mathrm{start}}$. Introduce new request symbols $Z_X,Z_Y$, completion symbols $U_X,U_Y$, and distinct return markers $R_{X,v},R_{Y,v}$ for potential zero-branch successors $v$. All these symbols are mutually distinct and disjoint from $T$. At an ordinary-state boundary the sentential form is $tQ_q u$, where $t\in T^*$ is its emitted output and $u\in\{X,Y\}^*$ encodes counter counts.
+
+The following matrices are unconditional; for counter $Y$ use the analogous rules:
+\[
+\begin{array}{ll}
+\text{jump from }q\text{ to }v & [Q_q\to Q_v]\\
+\text{emit }a\text{ and jump} & [Q_q\to aQ_v]\\
+\text{increment }X & [Q_q\to Q_vX]\\
+\text{decrement positive }X & [Q_q\to Q_v,\ X\to\varepsilon]\\
+\text{request zero branch of }X & [Q_q\to Z_XR_{X,v}]\\
+\text{return after zero test of }X & [U_X\to Q_v,\ R_{X,v}\to\varepsilon]\\
+\text{halt} & [Q_h\to\varepsilon].
+\end{array}
+\]
+Include precisely the indicated matrices for machine instructions, dispatch matrices for all zero-branch successors, and the halt rule. There are just two conditional matrices:
+\[
+ \boxed{[(Z_X\to U_X,X)],\qquad[(Z_Y\to U_Y,Y)].}
+\]
+A positive decrement cannot be completed if its counter token is absent. A zero-branch request changes the unique ordinary control token to $Z_X$ (or $Z_Y$) and inserts a unique return marker. While in the request state the corresponding shared conditional rule is the only possible completed advancement; it succeeds exactly at the correct counter value zero. A false request is stuck, not a partial derivation. Afterward the only possible completed dispatch must consume the unique matching marker, so choosing an incorrect successor cannot yield a full matrix step. No ordinary control-state instruction is enabled during these two pending phases, and counter tokens are untouched by them. No decrement is detached from the required control-state rule. Dispatch restores the ordinary-state form, so the grammar simulates the machine exactly through completed macros.
+
+Every emitted terminal is produced immediately before the unique control, hence terminal order is preserved. Only the designated halt removes the last control token, and no counter-deleting matrix can finish without its first control-state rule. Successful terminal derivations therefore coincide with accepted machine computations. The empty output is included when the machine accepts it.
+
+The conditional matrices each have one rule, there are exactly two conditional rule occurrences total, their forbidden contexts have length one, and every unconditional matrix has length at most two. Thus every recursively enumerable language belongs to $\MF(1;*,2,2,2)$. Any finite matrix forbidding grammar generates a recursively enumerable language by effective enumeration of all finite derivations. This proves equality and completes Theorem~\ref{thm:threshold}.
+
+\section{Incomparable allowed tested sets}
+Suppose now that the allowed family $\mathcal F$ contains incomparable sets $A,B$, and choose distinct symbols $X\in A\setminus B$, $Y\in B\setminus A$. Use these as the two counter names in Section 5. All other names in the given tested-name set $U$ are inert nonterminals, never present in any sentential form. Choose all control, request and return symbols fresh, outside $U$.
+
+Replace the $X$ conditional matrix by a matrix with one identity rule $(Z_X\to Z_X,f)$ for each $f\in A\setminus\{X\}$, followed by $(Z_X\to U_X,X)$. Replace the $Y$ matrix analogously using $B$. Every extra tested symbol is inert, while the other active counter is excluded from the respective tested set. Thus their effective zero-test behavior is identical to the two matrices of Section 5, but their exact tested sets are $A$ and $B$. No other matrix has a nonempty tested set. The two conditional matrices may now contain more conditional rules and have larger length, but the number of conditional matrices remains two. This gives computational completeness for any allowed family containing an incomparable pair, finishing Theorem~\ref{thm:chain}.
+
+If one instead insists that every allowed nonempty set occur syntactically, unreachable matrices testing the remaining sets on a fresh unreachable nonterminal can be included without changing the language. The stated result is a classification of families of permitted tests, not a claim that every individual grammar with incomparable tested sets has a nonrecursive language.
+
+\begin{thebibliography}{9}
+\bibitem{fkrv} H. Fernau, L. Kuppusamy, I. Raman and G. Vaszil,
+\emph{Descriptional Complexity Aspects of Computationally Complete Matrix Forbidding Grammars},
+arXiv:2612.48904v1 (December 30, 2026), \url{https://arxiv.org/abs/2612.48904v1}; extended version of \emph{Matrix forbidding grammars}, DCFS 2025, DOI \href{https://doi.org/10.1007/978-3-031-97100-6_7}{10.1007/978-3-031-97100-6\_7}.
+\bibitem{fkr} H. Fernau, L. Kuppusamy and I. Raman, \emph{On the computational completeness of generalized forbidding matrix grammars}, Theor. Comput. Sci. 999 (2024), 114539, DOI \href{https://doi.org/10.1016/j.tcs.2024.114539}{10.1016/j.tcs.2024.114539}.
+\bibitem{ffor} H. Fernau, R. Freund, M. Oswald and K. Reinhardt, \emph{Refining the nonterminal complexity of graph-controlled, programmed, and matrix grammars}, J. Autom. Lang. Comb. 12 (2007), 117--138; \href{https://users.informatik.uni-halle.de/~ahyjb/FFOR05.pdf}{author manuscript}.
+\bibitem{rei} K. Reinhardt, \emph{Reachability in Petri Nets with Inhibitor Arcs}, Electron. Notes Theor. Comput. Sci. 223 (2008), 239--264, DOI \href{https://doi.org/10.1016/j.entcs.2008.12.042}{10.1016/j.entcs.2008.12.042}.
+\bibitem{hier} S. Akshay, S. Chakraborty, A. Das, V. Jagannath and S. Sandeep, \emph{On Petri Nets with Hierarchical Special Arcs}, CONCUR 2017, article 40, DOI \href{https://doi.org/10.4230/LIPIcs.CONCUR.2017.40}{10.4230/LIPIcs.CONCUR.2017.40}, \url{https://arxiv.org/abs/1707.01157}.
+\end{thebibliography}
+\end{document}
