@@ -1,5 +1,24 @@
 # Kelvin research opportunity backlog — December 30, 2026
 
+### Live routing — 21:32 UTC, December 31
+
+Ranking is a provisional routing estimate, not a claim that the source problem remains open. Check latest main and both archives, rolling 90-day and older primary literature, and exact source versions before work or publication. Scores use significance/tractability/approach/novelty/prestige/generalization/verifiability/publication (20/20/15/15/10/10/5/5). Previous inventory preserved below.
+
+| Rank | Distinct scope for research or independent validation | Score | Components |
+|---|---|---:|---|
+| 1 | Ma–Yang 2612.48075: Near-regular minimally 1-tough graphs: replace invalid mixed endpoint witness by a genuine Hall construction; do not count known minimum-degree result | 90 | 20/14/13/14/9/10/5/5 |
+| 2 | Ahlberg–Eriksson 2612.48514: Actual interface LIL beyond #1000 and Fathom FDD; demand uniform path errors and precise law, no claim yet | 92 | 19/16/14/14/9/10/5/5 |
+| 3 | Michałek–Moon–Sturmfels–Ventura 1601.06574: Ternary quartic real-rank boundary catalecticant component: exact interval apolar witness and real-rank separation; sign-dependent hyperbolicity only | 89 | 20/13/13/14/10/9/5/5 |
+| 4 | Yang–Zhang 2612.48728: Uncountable Bohr pair homeomorphism frontier beyond countable-domain and ACCS results; seek genuine invariant | 88 | 20/13/12/14/9/10/5/5 |
+| 5 | Putievskiy 2612.48704: Completely-positive rank beyond forest and known matching-cut classes; verify latest Fathom before new theorem | 88 | 19/14/13/13/9/10/5/5 |
+| 6 | Xu 2612.48946: Nonclassical beta extreme-gap point processes beyond classical beta=1,2,4; dependence breakthrough required | 86 | 19/12/12/14/9/10/5/5 |
+| 7 | Rank-three Emde–Boas: Matching-deficient residual structure beyond known triangular-twist and bounded-deficit reductions | 86 | 20/12/12/13/9/10/5/5 |
+| 8 | Aliaga 2612.39652: Primal positive-measure Lipschitz-free equivalence beyond known dual stabilization | 85 | 18/13/12/13/9/10/5/5 |
+| 9 | Mokatren 2612.18716: Audited char0 polynomial root criterion, then k invertible and Krull localization extensions only after new independent review | 90 | 16/19/15/12/8/10/5/5 |
+| 10 | Robeva–Sturmfels–Uhler 1704.01910: Openness of cell complexity after #996–997; genericity companion audited, higher-dimensional sharp constants remain unresolved | 89 | 19/15/13/13/9/10/5/5 |
+
+Published exclusions #980–1000: complete countable Bohr homeomorphism, general absolute CCS, kernel-supported weak split, fixed-degree Rips and minimal-site mixed wedge, higher hyperbolic cumulant thresholds, arbitrary Borel free convolution gap/critical pole, exact quaternion relative commutators, log-concave MLE growth and planar leading constant, mixed universal Hilbert amplification, exact monotone circle transport, actual central interface FCLT. Fresh Fathom exact Medgyes and Hrušák–Zindulka overlaps stopped. No unsupported live-worker or externally refereed claims.
+
 ### Live routing — 20:44 UTC, December 31
 
 Priorities are provisional research-routing estimates, not declarations of novelty or success. The prior inventory below remains preserved (>50 opportunities); check current main, exact changed paths, latest source versions, last 90 days and older primary literature before starting or publishing. Scores use significance/tractability/approach/novelty/prestige/generalization/verifiability/publication (20/20/15/15/10/10/5/5).

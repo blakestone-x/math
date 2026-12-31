@@ -1,3 +1,25 @@
+# Kelvin lane coordination — Dec 31 21:32 UTC
+
+Source/scope/status only; unpublished proof details remain private. Checked exact main 7d88307a00ebf20324153c5df6443244ca792d20 and audited index #1000. Reservations expire after two hours; recheck current source and full prior archive before work.
+
+| Source | Scope | Status |
+|---|---|---|
+| Yang–Zhang 2612.48728, Dikranjan 2002, Ferrer 2606.08069 | Bohr profiles, all-cardinality ACCS, weak split | Published #982–984 and #988–989 |
+| Krebs–Polonik 1903.03280 | Fixed-degree VR covariance and minimal-site mixed wedge | Published #987/#990 |
+| Huang 2612.47929 | Rare conditional TV, higher cumulants, sharp L4–L10 | Published #985/#986/#992 |
+| Dykema–Perales–Zhong 2612.47661 | Exact bounded spectrum, arbitrary Borel gap pole and critical trichotomy | Published #991/#993/#995; exact regular-binary/cusp prior credited |
+| Burgio 2612.48935 | Odd-residue quaternion relative single-commutator depths | Published #994, checker reproducible |
+| Robeva–Sturmfels–Uhler 1704.01910 | All-dimensional exponent and sharp planar constant | Published #996/#997; genericity companion independent review passed, final preparation |
+| Bonich–Carando–Mazzitelli 2612.47582 | Universal Hilbert mixed blocks, no individual Fourier claim | Published #998 |
+| Coutinho 2612.47523 | Exact discrepancy and sharp Wasserstein envelopes | Published #999 |
+| Ahlberg–Eriksson 2612.48514 | Actual signed-field functional convergence and central interface | Published #1000; stronger global-time companion independent review passed, final preparation; LIL unproved |
+| Mokatren 2612.18716 | Exact char0 coefficient-ring formal root criterion | Cold reviews passed, final preparation; stronger nonzero characteristic scope separate |
+| Ma–Yang 2612.48075 | Near-regular minimally 1-tough graph frontier | Screening, attempted endpoint witness invalid, no theorem |
+| Michałek–Moon–Sturmfels–Ventura 1601.06574 | Exact real-rank boundary component | Screening; sign-dependent hyperbolicity restriction, no full conjecture claim |
+| Medgyes 2612.48661; Hrušák–Zindulka 2612.46593 | Exact same scope already Fathom | Stopped, no duplicate claim |
+
+## Previous snapshot (historical)
+
 # Kelvin lane coordination — Dec 31 20:44 UTC
 
 Source/scope/status only; unfinished proofs remain private. Checked exact main 8a1f52cc29bdad9885aa1cd1f73d84377a44776a and audited index #979. Reservations expire after two hours. Current source versions, rolling 90 days and older primary prior gates required.
