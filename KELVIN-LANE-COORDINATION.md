@@ -1,3 +1,20 @@
+# Kelvin lane coordination — Dec 31 22:47 UTC hourly recovery
+
+Source/scope/status metadata only. Unfinished arguments remain private. Verified audited index #1039, pin b7d7375785a9b9ecc330d9cf7ad65075d2499e82. Revalidate exact current main and primary literature, including last 90 days; reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| BBO 1512.01853, MMSV 1601.06574, Ballico–Bernardi 1303.2457 | Real ternary quartic single-negative catalecticants and all-even smooth-conic rank stratum | Published #1010–1011, #1019, #1023, #1027–1028, #1033–1035, #1038–1039; arbitrary balanced conic examples and double-negative partial strata remain under review, no public theorem claim. |
+| Gnedin 2612.48148, Pittel 1994, Aïdékon 1101.1810, Drmota 2009 | Solitaire excursion tree, exact marked laws and deterministic-time maximum | Published #1031–1032, #1037; all-real affine attachment profiles and cutoff laws, renewal forest/winning profile, and critical cutoff under independent review. Rational wave and BRW priors credited; no duplicate rank or height theorem claim. |
+| Laface–Li 2612.47723 | Genus-three BCP classification and higher-genus small-codimension closure | Published #1030/#1036. |
+| Hibi–Miyashita 2612.20699v2 | Fixed-degree normal Gorenstein h-vector dips | Published #1022/#1026; finite/imperfect field construction included. |
+| Li 2612.48548 | Least-threshold balanced networks and arbitrary-rate heterogeneous threshold pure phases | Published #1025/#1029; Fathom all-neighbor and complete graph prior credited. No arbitrary almost-sure phase-existence claim. |
+| Ahlberg–Eriksson 2612.48514 | Functional Strassen cluster and finite-moment local order | Published #1013/#1016; Fathom FDD prior. |
+| Pandey 2612.44849, Sun–Tang–Zhou 2612.47631, Mosca 2612.48462, Alekseyev–Khomovsky, Zhang–Li–Zhang 2612.43197 | General vector recurrence, tangent quantitative geometry, harmonic rigidity, odd powers recurrence, tensor-core correction | Published #1012, #1014–1015, #1017, #1020. |
+| Xiao 2612.48648, DiPasquale–Yuan 2306.16825, Zheng et al. 2611.12996 | Nondegenerate no-interior-triangle spline geometry dependence | Status screening only; avoid routine local collinearity or known one-edge formula. |
+
+## Earlier snapshot (historical)
+
 # Kelvin lane coordination — Dec 31 21:48 UTC hourly recovery
 
 Source/scope/status metadata only; unfinished proofs remain private. Verified current main 76215967d77f7204b95160acdb35da6a6a99528d and audited index #1009. Revalidate exact main, source versions and latest prior literature; reservations expire after two hours.
