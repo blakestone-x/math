@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,enumitem}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Periodic walk lengths and symmetric clique partitions in directed Hamiltonicity}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give deterministic linear-time algorithms for directed Hamiltonian cycles and paths with a fixed eventually periodic set of allowed walk lengths, provided that no exceptional finite length has a residue outside the eventual residue set. A second tractable class allows arbitrary finite exceptions when the eventual residue set contains zero. The latter uses a separate structural theorem: given a partition of an arbitrary digraph into $k$ bidirected cliques, directed Hamiltonian cycle, directed Hamiltonian path (also with prescribed endpoints), and minimum directed path cover are fixed-parameter tractable in $k$. A bounded expandable path scaffold, obtained by protected shortest same-clique shortcuts, eliminates any dependence on clique sizes in the parameter part of the search. The periodic-walk algorithms use the residue classes of strongly connected components and, in the linear-time case, Euler trails with prescribed type occupancies. The results provide new tractable classes in the infinite-length-set direction of Kumar, Mari and Sandeep, and a directed counterpart of the undirected clique-cover parameterization.
+\end{abstract}
+
+\section{Model and results}
+Let $S\subseteq\mathbb Z_{>0}$ be a fixed length set. In a finite digraph $D$, an $S$-Hamiltonian path is an ordering of all vertices exactly once, with a directed walk of length in $S$ between each consecutive pair. A cycle also requires a closing walk. The walks may repeat vertices and pass through vertices in any position in the ordering; their length is not required to be the shortest distance. A path may have prescribed distinct endpoints. We take paths of order at least two and cycles of order at least three; singleton paths and other fixed small conventions are immediate to check. We allow loops in the input. These are the problems studied by Kumar, Mari and Sandeep~\cite{KMS}, following Amarilli, Lombardo and Monet~\cite{ALM}. The compatibility digraph has arc $u\to v$ for distinct vertices if and only if the specified walk exists. The problems are exactly ordinary directed Hamiltonicity in this graph, which may be much denser than the input.
+
+Kumar, Mari and Sandeep complete the undirected classification and prove NP-completeness for every fixed finite nonempty directed length set. Their Section 6 gives linear time for cofinite sets (Theorem 14), NP-completeness for the infinite set consisting of positive odd integers and 2 (Theorem 16), and undecidability for a particular recursive infinite set (Theorem 18). Here we address two wider tractable classes of infinite sets.
+
+Say that $S$ is eventually periodic of period $q\ge1$ if some nonempty set $A\subseteq\mathbb Z/q\mathbb Z$ and threshold $T\ge1$ satisfy
+\[
+  \ell\ge T\quad\Longrightarrow\quad(\ell\in S\ \Longleftrightarrow\ \ell\bmod q\in A).
+\]
+Call a member of $S$ with residue outside $A$ an \emph{anomalous length}. There can be only finitely many. Small lengths of residues in $A$ need not all be present.
+
+\begin{theorem}\label{thm:linear}
+If $S$ is fixed, eventually periodic, and has no anomalous lengths, all three directed $S$-Hamiltonian problems admit deterministic $O(|V|+|E|)$ algorithms returning a valid ordering when one exists, in the word-RAM model. The constant can depend on $q$. This includes arbitrary nonempty unions of infinite residue classes with finite deletions, not only cofinites.
+\end{theorem}
+
+\begin{theorem}\label{thm:cliques}
+Given an arbitrary digraph and a supplied partition into $k$ nonempty bidirected cliques, directed Hamiltonian path, Hamiltonian path with prescribed endpoints, Hamiltonian cycle, and minimum directed path cover admit deterministic fixed-parameter algorithms in $k$, including construction of an optimal solution. A bidirected clique has both arcs between every pair of distinct vertices. There is no assumption on arcs between distinct parts.
+\end{theorem}
+
+\begin{theorem}\label{thm:zero}
+If $S$ is fixed, eventually periodic, and its eventual residue set contains $0$, all three directed $S$-Hamiltonian problems are polynomial-time solvable, even with arbitrary anomalous lengths. Given a unary finite automaton for the length set and such a period $q$, the algorithm is fixed-parameter in $q$ with polynomial dependence on automaton and graph sizes.
+\end{theorem}
+
+Theorems~\ref{thm:linear} and~\ref{thm:zero} overlap but neither subsumes the other. No dichotomy for all eventually periodic sets is asserted. In particular, the NP-complete example in~\cite{KMS} falls outside both. Theorem~\ref{thm:cliques} is distinct from the established undirected vertex-clique-cover result of Lampis, Makino, Mitsou and Uno~\cite{LMMU}. It also gives a restricted directed answer in the direction of the bounded-independence Hamiltonicity and path-cover questions of Fomin et al.~\cite[Section 5]{FGJKSS}. A supplied partition into bidirected cliques is a stronger restriction than bounded independence number in the underlying graph; the general independence-number questions are not resolved here. Unlike directed modular-width algorithms~\cite{GSS}, we permit arbitrary edges across the parts, not modules.
+
+\section{The condensation order and exact residue types}
+If $D$ has an $S$-Hamiltonian cycle, concatenating witnesses gives strong connectivity. For a path, once its ordering leaves one strongly connected component (SCC), it cannot return: the intervening components would then be mutually reachable. Its SCCs occur in consecutive blocks. Each earlier block reaches every later block by concatenation, so their order is the unique possible topological order of the condensation. For any topological order $C_1,\ldots,C_s$, it is necessary that every consecutive pair has a condensation arc: a walk between consecutive components cannot pass through a third component, which would be strictly between them in the order. If every consecutive arc exists, the order is unique; otherwise reject. These necessary conditions and the linear-time condensation test are those used for cofinites in~\cite[Theorem 14]{KMS}. They do not suffice in general. Prescribed path endpoints must belong to the first and last blocks.
+
+Call an SCC cyclic if it contains a directed cycle, including a singleton with a loop. The other SCCs are singletons without loops. For cyclic $C$, form the residue lift with vertices $(v,r)\in C\times\mathbb Z/q\mathbb Z$ and arcs
+\[
+  (u,r)\longrightarrow(v,r+1)\quad\text{whenever }u\to v\text{ in }D[C].
+\]
+Every lifted arc is on a closed lifted walk: take its original arc followed by a return path in $C$, and repeat this closed original walk $q$ times. Hence no lifted arc goes between distinct SCCs of the lift. Every lifted SCC meets every original vertex fiber: follow any original path from a representative vertex to the desired vertex, lifting along the way. In particular there are at most $q$ lifted SCCs. Translation of the residue coordinate by one permutes them; denote this permutation by $\sigma$. The type $t(v)$ of a vertex $v\in C$ is the lifted SCC containing $(v,0)$.
+
+For types $i,j$ define the residue set
+\[
+ R_C(i,j)=\{r\in\mathbb Z/q\mathbb Z:i=\sigma^r(j)\}.
+\]
+It is exactly the residues of the lengths of walks from any vertex of type $i$ to any vertex of type $j$, allowing a zero-length walk when endpoints coincide. Indeed, a lifted walk remains in its SCC, and vertices in one lifted SCC are mutually reachable. Moreover every attained residue is attained by arbitrarily long walks: append a positive closed walk at the endpoint, repeated $q$ times or an arbitrary multiple thereof. In a noncyclic singleton there is one type with $R_C=\{0\}$, corresponding only to the zero walk, and no such padding. Computing lifted SCCs, their translation permutation, vertex types and their counts, and the residue tables takes $O(q(|C|+|E(C)|))$ plus operations bounded in $q$ alone. Summed over SCCs this is linear for fixed $q$.
+
+\section{No anomalous lengths: complete blow-ups}
+Assume now that every member of $S$ has residue in $A$. For distinct $u,v$ within a cyclic SCC $C$, the compatibility arc $u\to v$ exists precisely if
+\[
+ R_C(t(u),t(v))\cap A\ne\varnothing.
+\]
+Necessity follows from the assumption on $S$, sufficiency from arbitrary padding in the desired residue. Thus internal compatibility is a complete blow-up of a digraph on at most $q$ types: a type arc means all arcs between corresponding distinct actual vertices, including all distinct pairs of one type when it has a loop. We do not construct this potentially dense graph.
+
+For consecutive SCCs $C,C'$ in the condensation order, fix one connecting arc $u_0\to v_0$, of respective types $a,b$. If at least one component is cyclic, then for source type $i$ in $C$ and target type $j$ in $C'$ the arc can be used by a compatible walk precisely if
+\begin{equation}\label{eq:cross}
+  \bigl(R_C(i,a)+\{1\}+R_{C'}(b,j)\bigr)\cap A\ne\varnothing,
+\end{equation}
+where sumsets are in $\mathbb Z/q\mathbb Z$. Indeed every such walk consists of an internal walk, the connecting arc and an internal walk, and at least one side admits arbitrarily large padding with fixed residue. Necessity follows from the absence of anomalies. If both sides are noncyclic singletons, the only possible crossing walk is the single arc, and compatibility requires $1\in S$. Taking the union over connecting arcs gives the exact cross-type compatibility table. This computation is linear for fixed $q$, because each arc gives only constantly many residue tests. It applies uniformly to all actual vertices of the selected types.
+
+\subsection*{Euler criterion for one block}
+For a cyclic SCC let the occurring type set be $I$, with $n_i>0$ vertices of type $i$, and $E_T\subseteq I\times I$ the internal allowed type arcs. Suppose the order of the SCC is $N\ge2$. For endpoint types $a,b$, reject $a=b$ if $n_a=1$. Otherwise define nonnegative integer variables $x_{ij}$ on $E_T$. A Hamiltonian path with these types exists precisely when
+\begin{equation}\label{eq:flow}
+  \sum_j x_{ij}= n_i-\boldsymbol 1_{i=b},\qquad
+  \sum_j x_{ji}= n_i-\boldsymbol 1_{i=a},
+\end{equation}
+and the positive support is weakly connected on $I$. For a cycle use row and column totals both equal to $n_i$, with the same support condition. Necessity follows by recording the successive type transitions. For sufficiency construct the directed multigraph described by the arc multiplicities. Equation~\eqref{eq:flow} and weak connectivity give an Euler trail from $a$ to $b$ (an Euler circuit based at $a$ if equal). All types have positive incident degree, because the impossible common-singleton endpoint case was excluded. The cycle version gives an Euler circuit, with its initial type not repeated in the resulting cyclic word. Each type occurs exactly $n_i$ times in the word. Assign the distinct actual vertices of a type to its occurrences; all required arcs exist, including intra-type arcs only where allowed. Prescribed actual endpoints can be assigned to their slots, since they are distinct and, if in the same class, $n_a\ge2$. A one-vertex block has its trivial local path.
+
+The equations can be tested in a number of word operations depending only on $q$. Enumerate supports $F\subseteq E_T$ weakly connecting $I$, require $x_e\ge1$ on $F$ and zero elsewhere, and subtract these unit lower bounds from row and column totals. The remaining feasibility problem is integral bipartite transportation on permitted type edges. It is a max-flow problem on $O(q)$ vertices and $O(q^2)$ edges; integer capacities give integer flows, and a strongly polynomial algorithm such as Edmonds--Karp uses a parameter-bounded number of arithmetic operations on $O(\log N)$-bit quantities. The Euler expansion and assignment take $O(N)$ time when reconstructing a witness. This is the standard Euler/transportation idea for complete directed blow-ups; directed modular-width algorithms also exploit closely related counts~\cite{GSS}.
+
+\subsection*{Chain dynamic programming}
+For a path, retain each SCC's feasible endpoint-type pairs. Use a chain dynamic program: a possible exit type from the processed prefix is joined via the cross table~\eqref{eq:cross} to the next start type, then through a feasible local pair to its exit type. A singleton has one local pair. With prescribed endpoints, require their types at the first and last slots, assign those actual vertices there during construction. Within one SCC the distinct-endpoint case is handled as above. Soundness follows by concatenating the block orderings and completeness by the forced condensation order. There are constantly many entries per component for fixed $q$. For a cycle require one SCC and apply the cycle criterion. SCC decomposition, lifts, scanning connecting arcs, these tables, and the reconstruction take linear time in the graph size for fixed $S$. This proves Theorem~\ref{thm:linear}.
+
+\section{A bounded scaffold in bidirected clique partitions}
+Let $H$ have a supplied partition into $k$ nonempty bidirected cliques. In this section a directed path is a simple ordinary directed path in $H$. A list of $r$ nonempty pairwise vertex-disjoint directed paths is a \emph{partial cover}. Say a clique is slack if some two consecutive vertices of a path in the list belong to it. A partial cover is \emph{expandable} if every clique from which it omits a vertex is slack. Expandability is sufficient to extend the list to a full $r$-path cover: for each such clique insert all its omitted vertices between its selected consecutive pair, using the intra-clique arcs. Different cliques have disjoint vertices and their chosen slack edges are distinct. Any retained path endpoints remain unchanged.
+
+\begin{lemma}\label{lem:scaffold}
+If $H$ has a full cover by $r\le k$ directed paths, it has an expandable partial cover by $r$ paths with the same respective endpoints and at most
+\[
+ B(k)=M+2k(M+k),\qquad M=(9k+4)(2^k-1)+4k
+\]
+vertices. In particular this holds for a Hamiltonian path with prescribed endpoints.
+\end{lemma}
+\begin{proof}
+Start with such a full path cover and regard its paths as ordered vertex lists. Designate small classes iteratively: start with $U=0$, choose any as yet undesignated class of original size at most $U+9k+4$, designate it small and add its size to $U$, until none qualifies. At most $k$ choices and $U_{\rm new}\le2U+9k+4$ imply $U\le(9k+4)(2^k-1)$. Mark every vertex of these small classes and both endpoints of each path (only one mark for a singleton). Every remaining class is large, of original size greater than $U+9k+4$. We only delete interiors of segments avoiding marks, and replace each such segment by a direct same-clique arc. Thus marked vertices persist, no path becomes empty, and paths remain pairwise disjoint. A maximal contiguous string of unmarked vertices in one path is a gap. Across $r$ paths with $m$ marks there are at most $m+r$ gaps.
+
+Process large classes as follows. After $j$ have been processed, each has a protected adjacent marked pair. Every unprocessed large class has lost at most $j$ vertices through previous shortcuts. The number of marked vertices is at most $U+2r+2j$, and an unprocessed class has at most $2r$ marked vertices (endpoints). It therefore has more than
+\[
+ U+9k+4-j-2r
+\]
+unmarked vertices, while there are at most $U+3r+2j$ gaps. The former exceeds the latter for $r\le k$, $j\le k-1$, because $9k+4-5r-3j>0$. Hence eligible pairs of same-unprocessed-class vertices in a common gap exist. Among such pairs across all paths and unprocessed classes choose one at smallest distance along its current path. Replace its intervening segment by the direct arc, deleting the interior, mark both endpoints and declare their class processed. This is valid even if the pair was already consecutive. Their adjacency stays protected. The deleted interior contains at most one vertex of any other unprocessed class, for two would be a strictly shorter eligible pair in the same gap. This proves the loss invariant at the next stage. Induction processes all large classes.
+
+All omitted vertices now come from classes with a protected slack edge. In each remaining unmarked gap, whenever two same-class vertices have a nonempty intervening segment, shortcut that segment. No marked vertex or protected adjacency can be lost. At termination each gap contains at most two vertices of any class, since three would give such a pair; there are thus at most $2k$ vertices per gap. The remaining number of marks is at most $M=U+2r+2k\le(9k+4)(2^k-1)+4k$ and there are at most $M+k$ gaps. The claimed bound holds. Each small class remains fully represented; each large class retains a protected pair. The partial cover is expandable and preserves the original endpoints.
+\end{proof}
+
+\section{Deterministic fixed-parameter search}
+We give a self-contained color-coding procedure to search bounded expandable partial covers. Let $N\ge2$ be the number of vertices, $B=B(k)$, and $d=\binom B2$. Give vertices distinct binary IDs of length $L=\lceil\log_2N\rceil$. For every subset of at most $d$ bit positions, color each vertex by the restriction of its ID to those positions. Every set of at most $B$ vertices is made colorful by at least one such coloring: choose a distinguishing bit for each unordered pair. Each coloring has at most $2^d$ colors. The number of subsets is at most $(d+1)(1+L)^d\le g(d)N$ for some function $g$; the inequality follows from the boundedness of $(1+\log_2N)^d/N$ for fixed $d$ and $N\ge2$. This elementary family suffices; no optimized splitter is needed.
+
+For a selected coloring and $r\le k$, perform dynamic programming on colorful partial covers using at most $B$ vertices. A state records:
+\begin{itemize}[leftmargin=*,label=$\bullet$]
+\item the last actual vertex of the current path, and the number of paths started (between 1 and $r$);
+\item the set of used colors, and a vector of exact selected-vertex counts per clique, each between 0 and $B$;
+\item the subset of slack cliques.
+\end{itemize}
+Initialize a first path at any vertex. To extend it, follow an actual arc to an unused-color vertex, update the counts and colors, and set the new vertex's clique slack if it equals that of the previous last vertex. Alternatively, if fewer than $r$ paths have started, begin a fresh path at any unused-color vertex, update counts and colors and path number, and leave the slack set unchanged. Each step adds a vertex. Color uniqueness guarantees simplicity and disjointness across paths. Accept at exactly $r$ paths if every clique either has its full number of vertices selected or is slack. Backpointers recover a partial cover; then expand it by insertion. The number of states per actual last vertex is bounded by a function of $k$, and transition work is polynomial in the graph size. There are at most parameter times $N$ colorings as above, so total work is $F(k)\operatorname{poly}(N+|E|)$. Lemma~\ref{lem:scaffold} and the distinguishing family ensure that every full $r$-path cover has a partial cover included in the search, hence the test is complete. Soundness is expandability. A cover of size at most $k$ always exists by ordering each clique separately; test $r=1,\ldots,k$ and return the smallest accepted cover. The empty graph and singleton are immediate.
+
+For prescribed distinct Hamiltonian path endpoints $a,b$, use $r=1$ with initialization only at $a$ and acceptance only with last vertex $b$. The scaffold preserves both. Unrestricted Hamiltonian paths are just the $r=1$ test without prescribed endpoints. For a Hamiltonian cycle of order at least three, enumerate a closing arc $b\to a$ and perform the prescribed-endpoint path test from $a$ to $b$. Polynomially many alternatives preserve FPT. This proves Theorem~\ref{thm:cliques}. No efficient particular dependence in $k$ is asserted: the point is a simple bounded structural certificate, independent of class sizes.
+
+\section{Zero in the eventual residue set, with finite exceptions}
+Now suppose $0\in A$, without restrictions on anomalous lengths. Construct the explicit compatibility graph using a unary finite automaton for $S$: for each original vertex $u$, take reachability in the product of $D$ with the automaton, starting at $(u,\text{initial state})$. Reachability to $(v,\text{accepting state})$ for $v\ne u$ means a compatible arc exactly. An NFA is also sufficient. An eventual-periodic representation gives a DFA that counts exact lengths up to the threshold and then residues. This takes polynomial time in graph and automaton sizes, including the explicit compatibility graph.
+
+In each cyclic SCC use the residue lift and types of Section 2. Two distinct vertices of the same type admit internal walks of length zero modulo $q$, and arbitrary large such lengths via padding. Because all sufficiently large multiples of $q$ lie in $S$, every type is a bidirected clique of internal compatibility. There are at most $q$ types. Finite anomalies may add arbitrary edges across types, but Theorem~\ref{thm:cliques} permits them. No claim is needed that the new compatibility is a complete blow-up.
+
+For a cycle, require strong connectivity of the original digraph and apply Theorem~\ref{thm:cliques} to internal compatibility. For a path, use the original SCC condensation order and contiguity criterion from Section 2. For each SCC, enumerate actual ordered endpoint pairs and compute their feasible internal Hamiltonian paths by Theorem~\ref{thm:cliques} (a singleton's pair is trivial). The chain dynamic program is now on actual vertices rather than types, using the explicit cross-block compatibility graph. It maintains possible exit vertices of the previous block; each must connect to the entry of a feasible next local path. Prescribed endpoints restrict the first entry and final exit. Concatenating these orderings is sound, and contiguity gives completeness. The polynomial overhead of computing all endpoint pairs and explicit compatibility preserves fixed-parameter tractability in $q$. This proves Theorem~\ref{thm:zero}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{KMS} H. Kumar, M. Mari and R. B. Sandeep, The complexity of Hamiltonian cycles and paths with prescribed walk lengths, \href{https://arxiv.org/abs/2610.18300}{arXiv:2610.18300v1} (2026), Section 6.
+\bibitem{ALM} A. Amarilli, A. Lombardo and M. Monet, The $S$-Hamiltonian cycle problem, \href{https://arxiv.org/abs/2602.16532}{arXiv:2602.16532} (2026).
+\bibitem{LMMU} M. Lampis, K. Makino, V. Mitsou and Y. Uno, Parameterized edge Hamiltonicity, Discrete Applied Mathematics 248 (2018), 68--78, \href{https://doi.org/10.1016/j.dam.2017.04.045}{doi:10.1016/j.dam.2017.04.045}.
+\bibitem{FGJKSS} F. V. Fomin, P. A. Golovach, N. Jedli\v{c}kov\'a, J. Kratochv\'il, D. Sagunov and K. Simonov, Path cover, Hamiltonicity, and independence number: an FPT perspective, \href{https://arxiv.org/abs/2403.05943v4}{arXiv:2403.05943v4} (2026), Section 5.
+\bibitem{GSS} R. Steiner and S. Wiederrecht, Parametrised algorithms for directed modular width, \href{https://arxiv.org/abs/1905.13203}{arXiv:1905.13203} (2019); CALDAM 2020, LNCS 12016, 415--426, \href{https://doi.org/10.1007/978-3-030-39219-2_33}{doi:10.1007/978-3-030-39219-2\_33}.
+\end{thebibliography}
+\end{document}
