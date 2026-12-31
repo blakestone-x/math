@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\MI}{\mathcal M}
+\newcommand{\FF}{\mathcal F}
+\title{Strictly matched involutions in a graph and its complement: two recognition complexities}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the computational complexity of Problems 8.5 and 8.6 of Andres and Re\v zan: simultaneous absence of strictly matched involutions in a graph and its complement is coNP-complete, while simultaneous existence is NP-complete. The latter uses a direct three-literal satisfiability reduction to fixed-point-free, adjacency-matched graph involutions, even on connected graphs.
+\end{abstract}
+\section{Definitions and results}
+A graph automorphism $f$ is a strictly matched involution (SMI) if $f^2=\mathrm{id}$, every moved vertex $v$ is adjacent to $f(v)$, and the fixed-point set is a clique. The fixed clique may be empty. This follows the convention of Andres and Re\v zan \cite{ar}; in particular, identity is allowed when the graph is complete. All graphs are finite and simple. Write $\MI(G)$ to mean existence of an SMI, and $\FF(G)$ to mean existence of one with no fixed points. Write $\overline G$ for the complement.
+
+Ordinary SMI recognition was proved NP-complete by Andres, Dross, Huggan, Mc Inerney and Nowakowski \cite[Theorem 12]{ad}. The counting paper \cite[Section 8]{ar} asks for complexity or characterization of two related classes:
+\[
+ \mathcal N=\{G:\neg\MI(G)\land\neg\MI(\overline G)\},\qquad
+ \mathcal B=\{G:\MI(G)\land\MI(\overline G)\}.
+\]
+\begin{theorem}
+Recognition of $\mathcal N$ (Problem 8.5) is coNP-complete, while recognition of $\mathcal B$ (Problem 8.6) is NP-complete, under polynomial-time many-one reductions.
+\end{theorem}
+\begin{theorem}
+Recognition of $\FF$ is NP-complete, even for connected graphs.
+\end{theorem}
+Ordinary fixed-point-free involutory automorphism recognition is known to be NP-complete \cite{lubiw}. The additional adjacency requirement in Theorem 2 is essential here, so we give a direct reduction.
+
+\section{Components and simultaneous absence}
+Both $\MI$ and $\FF$ are in NP: a candidate permutation can be tested for involution, adjacency preservation, moved-pair adjacency and its fixed set in polynomial time.
+
+An SMI of a disjoint union leaves every component invariant, since each moved vertex goes to a neighbor. Therefore the union admits an SMI precisely when its components admit involutions whose fixed sets are empty except possibly in one component. In particular, adding or removing any $K_2$ component does not change $\MI$, because each $K_2$ admits the fixed-free swap.
+
+The language $\mathcal N$ is in coNP, since its complement is certified by an SMI in either the input graph or its complement. Given any instance $G$ of ordinary SMI recognition, remove all $K_2$ components and append exactly one new $K_2$, producing $H$. Then $\MI(H)$ holds if and only if $\MI(G)$ holds.
+
+Every automorphism of $\overline H$ is an automorphism of $H$ and thus preserves its unique $K_2$ component setwise. The two endpoints of this component are nonadjacent in $\overline H$, so an SMI of $\overline H$ cannot swap them. Both would have to be fixed, contradicting the fixed clique requirement. Consequently $\neg\MI(\overline H)$ holds unconditionally and
+\[
+ H\in\mathcal N\quad\Longleftrightarrow\quad\neg\MI(G).
+\]
+This polynomial reduction from the complement of the established NP-complete recognition problem proves coNP-completeness of $\mathcal N$. If the original graph consists only of $K_2$ components or is empty the same argument applies.
+
+\section{A fixed-free adjacency-matched reduction}
+We prove Theorem 2. Start with a 3SAT instance with three distinct variables per clause. This standard restriction is sufficient: tautologies can be removed, repeated literals simplified, and a two-literal clause $L$ replaced with $L\vee z$ and $L\vee\neg z$ for a fresh variable $z$. A single-literal clause is padded with all four choices of signs for two fresh variables. Empty clauses and empty formulas are handled by fixed no and yes outputs (for example $K_1$ and $K_2$); unused variables are omitted. Hence assume at least one clause and that every variable occurs.
+
+Work over $\mathbb F_2$. First construct a graph with distinguished vertex classes, each required invariant under the automorphism:
+\begin{itemize}
+\item One global clique $A=\{A_a:a\in\mathbb F_2\}$.
+\item For each variable $i$, a clique $V_i=\{V_i(a,b):a,b\in\mathbb F_2\}$.
+\item For each clause $C$, a clique $Q_C=\{Q_C(c):c\in\mathbb F_2^3\}$.
+\end{itemize}
+Every class is disjoint from every other. Besides the internal clique edges, join $A_a$ to $V_i(a,b)$ for all $i,a,b$. For a clause on variables $i_1,i_2,i_3$ with negation bits $\epsilon_j$ (zero for a positive literal), join $Q_C(c)$ to $V_{i_j}(a,b)$ precisely if
+\[
+ c_j=b+\epsilon_j a.
+\]
+There are no other interclass edges. In particular, each clause-variable incidence is specified by exactly one coordinate, since variables are distinct within a clause. Repeated clauses, if present, have distinct designated classes. The graph is connected, and each original vertex has a neighbor outside its class.
+
+\paragraph{Exact color-preserving actions.}
+Any color-preserving automorphism sends $A_a$ to $A_{a+g}$ for some bit $g$. By adjacency to the global class, the variable clique action has the form
+\[
+ V_i(a,b)\longmapsto V_i(a+g,b+f_i(a)),
+\]
+where the two values of $f_i$ are provisionally independent. If $Q_C(c)$ maps to $Q_C(c')$, the image of its neighbor $V_{i_j}(a,c_j+\epsilon_j a)$ must be a neighbor of $Q_C(c')$. Hence
+\[
+ c'_j=c_j+f_{i_j}(a)+\epsilon_j g.
+\]
+The same equation holds for $a=0$ and $a=1$, forcing $f_i(0)=f_i(1)$ whenever variable $i$ appears, which is true for every retained variable. Let that common bit be $x_i$. Thus the clause action is precisely
+\[
+ c\longmapsto c+(x_{i_1}+\epsilon_1g,x_{i_2}+\epsilon_2g,x_{i_3}+\epsilon_3g).
+\]
+Conversely every choice of $g,x_i$ gives exactly these permutations, preserving internal clique edges and the defining cross-edge incidences and nonincidences. Every such map squares to the identity, so the color-preserving automorphism group is exactly the described group of translations.
+
+Every moved pair is adjacent because its members belong to the same clique. Fixed-point freedom demands $g=1$ (the global pair must move), which then moves every variable vertex via the first coordinate. A clause translation is fixed-point-free exactly when its translation vector is nonzero. For $g=1$ this says at least one literal of the clause is true under the assignment $x_i$. Thus color-preserving fixed-free SMIs correspond bijectively to satisfying assignments.
+
+\paragraph{Eliminating colors.}
+Let $J$ denote the constructed graph, with $N$ original vertices and $L$ classes $C_1,\ldots,C_L$. For each class $i$ append a disjoint marker clique $K_i$ of even order $M_i=2N(i+1)$, adjacent completely to $C_i$ and to no other vertices outside $K_i$. There are no edges between marker cliques. Call the resulting uncolored graph $J^*$.
+
+The marker vertices of $K_i$ have degree $M_i+|C_i|-1$. In contrast, each original vertex $v\in C_i$ has degree $M_i+\deg_J(v)$, between $M_i+|C_i|$ and $M_i+N-1$, because it has an external neighbor. These ranges separate markers from originals. The intervals $[M_i,M_i+N-1]$ for distinct $i$ are disjoint by the spacing $2N$. Hence every automorphism of $J^*$ preserves every $C_i$ and every $K_i$ individually, and its restriction to $J$ is color-preserving.
+
+Conversely, a color-preserving automorphism of $J$ extends with arbitrary permutations inside the marker cliques, since their attachments depend only on class. In particular, any original fixed-free SMI extends using fixed-free swaps inside each even marker clique, and the extension remains adjacent-matched. If $J^*$ has an FF-SMI, its restriction to $J$ must be fixed-free and matched as well. Therefore
+\[
+ \FF(J^*)\quad\Longleftrightarrow\quad\text{the 3SAT formula is satisfiable}.
+\]
+The reduction is polynomial: $\sum_i M_i=O(NL^2)\subseteq O(N^3)$ and even the adjacency matrix is polynomially sized. The graph remains connected. This completes Theorem 2.
+
+The construction also yields an exact witness-count identity: $J^*$ has
+\[
+ \bigl(\#\text{ satisfying assignments}\bigr)\prod_{i=1}^L(M_i-1)!!
+\]
+fixed-free SMIs, because the colored action is determined by its truth assignment and the marker pairings are independent. This counts involutions of an input graph, not isomorphism classes of graphs.
+
+\section{Simultaneous existence}
+The language $\mathcal B$ is in NP, by supplying the two involutions as certificates.
+
+Given an instance $G$ of Theorem 2, form $H=G\sqcup G$, two disjoint labeled copies of $G$. Its complement always admits a fixed-free SMI: swap corresponding vertices of the two copies. This is an automorphism because the induced graphs are identical and all cross edges are present in $\overline H$; every swapped pair is adjacent.
+
+On the other hand, an SMI of $H$ must leave both copies invariant, even if $G$ is disconnected. The restrictions are SMIs on each copy, and they cannot both have nonempty fixed sets, since vertices in different copies are nonadjacent. Thus at least one copy has an FF-SMI, proving $\FF(G)$. Conversely if $G$ has an FF-SMI, apply it separately in each copy to obtain one in $H$. Therefore
+\[
+ H\in\mathcal B\quad\Longleftrightarrow\quad\MI(H)\quad\Longleftrightarrow\quad\FF(G).
+\]
+The transformation is polynomial, so NP-hardness follows from Theorem 2. This completes both assertions of Theorem 1 and resolves the recognition-complexity alternatives in Problems 8.5--8.6 of \cite{ar}. No conclusion is asserted about the source's separate graph isomorphism-class enumeration Problems 8.2--8.4.
+
+\begin{thebibliography}{9}
+\bibitem{ar}
+S. D. Andres, I. Re\v zan, Counting graphs admitting a strictly matched involution,
+arXiv:2611.06703v1 (4 November 2026), Section 8.
+\bibitem{ad}
+S. D. Andres, F. Dross, M. A. Huggan, F. Mc Inerney, R. J. Nowakowski,
+The complexity of two colouring games, Algorithmica 85 (2023), 1067--1090.
+DOI: 10.1007/s00453-022-01069-w.
+\bibitem{lubiw}
+A. Lubiw, Some NP-complete problems similar to graph isomorphism,
+SIAM J. Comput. 10(1) (1981), 11--21.
+\end{thebibliography}
+\end{document}
