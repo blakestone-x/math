@@ -1,0 +1,5 @@
+# Source and scope
+
+É. Bonnet and F. Sikora, *The Graph Motif problem parameterized by the structure of the input graph*, Discrete Applied Mathematics 231 (2017), 78–94, DOI [10.1016/j.dam.2016.11.016](https://doi.org/10.1016/j.dam.2016.11.016), arXiv:1503.05110v3, §4.3 Lemma 23 and Theorems 24–25. Their structural path decomposition, W[P] upper, decision W[1]-hardness and exact subdivision-star construction are credited and used. This paper settles membership in W[1], supplies a parsimonious counting classification and the related prefix-anagram classification without a separate new hardness gadget.
+
+A. Abboud, K. Lewi, R. Williams, *Losing Weight by Gaining Edges*, ESA 2014, https://people.csail.mit.edu/rrw/ksum.pdf. The generic squared-residual decomposition into pairwise integer weights is an antecedent. Its application to arbitrary-length bounded color-count vectors and the source decomposition yields the stated classification. No claim is made about the separate independence-number target or generic new squaring identity.
