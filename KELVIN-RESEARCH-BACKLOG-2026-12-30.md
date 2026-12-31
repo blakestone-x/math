@@ -4,6 +4,25 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing — 12:04 UTC, December 31
+
+Current priority shortlist (scores are routing estimates, not probabilities or declarations of open status). Check current exact main, primary versions and rolling last 90 days plus older literature before expensive work and before publication.
+
+| Priority | Source and distinct scope | Score |
+|---|---|---|
+| 1 | Jarry–Bolduc 2612.30920v1: higher-deficit actual cutters beyond complete size 2n−4 | 94 |
+| 2 | Randles–Wade 2611.27594v1: smooth-domain small and large capacity conjectures | 93 |
+| 3 | Komendarczyk 2612.46767v1: positive-curvature CAT center asymptotics and nesting | 92 |
+| 4 | Freeman 2212.12778v2: unrestricted seven-vertex inscribed area, remaining apical geometry | 91 |
+| 5 | Rank-three Emde–Boas: arbitrary matching-deficient or no-flag residuals | 90 |
+| 6 | Chicharro Gordo 2612.47296v1: eventual binary polynomiality and eventual two-test classification | 90 |
+| 7 | Rowmotion MO519995: width-three global/empty-orbit inverse, distinct from published even-width obstruction | 89 |
+| 8 | Aliaga 2612.39652v1: Lipschitz-free positive-measure spaces, actual primal splitting obstruction | 88 |
+| 9 | Smolensky 2612.48480v1: narrower than near-linear-exponent onset, only if new selector mechanism | 88 |
+| 10 | Jarry higher-size structural core transfer and related all-deficit equality gaps | 87 |
+
+Published Dirichlet/symmetric cone reverse entropy, fixed and general signal Airy limits with exact negative tail criterion, full complex dyadic classification and arbitrary second dilation, joint ball concavity phase and uniform expansion, multigenerated ideal law, lower and stratified Smith-tail hierarchy, even-width rowmotion F+E collisions, near-linear unitriangular onset, and binary BC all-order structures should not be rediscovered or counted twice. Fathom prior and older theorem attribution retained within the individual proofs. Historical ranked and reserve leads below remain provisional.
+
 ### Live routing — 07:56 UTC, December 31
 
 Provisional current high-value targets; score reflects routing estimate only, not probability/open status. Recheck exact source, last 90 days, earlier primary literature and current repository before claiming novelty.
