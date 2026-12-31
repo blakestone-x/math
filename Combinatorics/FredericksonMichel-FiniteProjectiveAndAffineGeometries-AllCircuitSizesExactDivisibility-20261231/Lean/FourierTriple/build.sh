@@ -17,15 +17,19 @@ test "$(sha256sum AffineCompletion.lean | cut -d' ' -f1)" = 4da3111c9c6c69d2ba6f
 test "$(sha256sum CheckAffineCompletion.lean | cut -d' ' -f1)" = ffa6bca838ca35c00a8e4835f746ac5038e0ed7f996292b5d8635d4b45c64e47
 test "$(sha256sum Rainbow.lean | cut -d' ' -f1)" = 645a591e875008d51f1766e01c46397104b78cf9d11f5e973a3c5eb16be23a6f
 test "$(sha256sum CheckRainbow.lean | cut -d' ' -f1)" = e11a90ce6bd5b11224b5601c2e8a80c5a542f756bafa49bce7d92c8df8abd0ee
+test "$(sha256sum ProjectiveGlue.lean | cut -d' ' -f1)" = fd27c8d06444c4b2cfe01db60a2e0a9a7923ed73452334871aafd0bf10cb44b2
+test "$(sha256sum CheckProjectiveGlue.lean | cut -d' ' -f1)" = 789b98172c394aa5adcb4df89cf4659491b6bf5235b489c046d7821a6f9ffb7a
+test "$(sha256sum ProjectiveTiling.lean | cut -d' ' -f1)" = d6cc03ef4509fb570860d3ef5cada3260f49d36071239626043cba851f0926e5
+test "$(sha256sum CheckProjectiveTiling.lean | cut -d' ' -f1)" = 09dfe2fed5a894b3b1f80432288b03ca9e4313578f8481ef18c786a9e5a5feda
 build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
-for module in FourierTriple GaussBounds CosetDensity AffineCompletion Rainbow; do
+for module in FourierTriple GaussBounds CosetDensity AffineCompletion Rainbow ProjectiveGlue ProjectiveTiling; do
     "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean" | tee -a "$build/source.log"
     "$LEAN_BIN" -j1 "Check$module.lean" | tee -a "$build/check.log"
 done
-test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 89
-test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 89
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 107
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 107
 diff -u "$build/source.log" "$build/check.log"
 if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/source.log" "$build/check.log"; then exit 1; fi
 python3 - "$build/source.log" <<'PY'
@@ -35,5 +39,5 @@ for line in open(sys.argv[1]):
     if 'depends on axioms:' in line:
         names=re.search(r'\[(.*?)\]',line).group(1)
         assert set(x.strip() for x in names.split(',') if x.strip()) <= allowed, line
-print('PASS: 89 source reports and 89 matching fresh-import reports; standard axioms only.')
+print('PASS: 107 source reports and 107 matching fresh-import reports; standard axioms only.')
 PY

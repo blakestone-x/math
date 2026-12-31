@@ -55,3 +55,19 @@ The fifth module `Rainbow.lean` supplies the generic algebraic glue:
 * A complete transversal of a group homomorphism's target gives a tiling of the group by multiplying the transversal by the kernel (`transversalTiling`). 
 
 The field-character kernel's precise cardinality, descent to projective points, assembling these individual modules into one complete projective theorem, the Jacobi alternative and finite exception certificates are not yet formalized. The 89 reports cover the exact individual modules listed here, not a single complete projective theorem.
+
+## Assembled high-rank rainbow-circuit existence
+
+The sixth module `ProjectiveGlue.lean` proves the exact multiplicative character kernel cardinality (Q−1)/k, constructs a codimension-two K-linear quotient annihilating chosen independent vectors, proves the actual kernel has cardinal Q/q² (q=|K|, Q=|F|), and combines all previously established character, Gauss, Fourier, and rainbow-basis modules in `high_rank_rainbow_circuit`. For every r with r+2≤dim_K F, exact-order character of order k, and thresholds (Q−1)²>Qk² and 4q²k²√Q<Q, it constructs r+2 independent representatives in r+2 designated character cosets with their negative sum in the last designated nonzero coset. No character size, Fourier decay, or greedy/generic geometric existence hypotheses remain assumed beyond the exact-order character and the stated prime scalar tower. `quotient_character` proves that for any multiplicative subgroup S of F× with index divisible by k, such a character can be chosen trivial on S with a complete list of k unit representatives of all labels.
+
+The full finite projective circuit-partition classification is not yet a single Lean theorem. Actual quotient tiling and formal projective descent, smaller-parameter Jacobi estimates, and finite exception certificates remain separate.
+
+## Complete projective classification in every dimension at least 28
+
+The seventh module `ProjectiveTiling.lean` defines projective points as the multiplicative quotient F×/K×, proves that two points coincide exactly when their nonzero vectors differ by a nonzero base-field scalar, and obtains the exact point count (Q−1)/(q−1). A partition is represented by an equivalence Fin m × Fin k ≃ F×/K×. For each block, the construction gives nonzero representatives v_i and proves that a coefficient dependence ∑ a_i v_i=0 holds exactly when all a_i coincide. For k≥3 this is precisely a circuit: the all-one dependence holds and no proper nonempty subfamily is dependent. The converse derives divisibility from the cardinality of the equivalence and the rank bound by deleting one point and using the dependence characterization.
+
+The assembled statement `high_rank_projective_iff` proves the paper's exact iff under the quantitative threshold 4q²k²<√Q. It constructs the actual complete quotient transversal and uses multiplication by each character kernel element to tile all projective points; scalar shifts preserve circuit relations. `dimension28_threshold` proves the paper's numerical cutoff using an exact natural-number induction for 16(n+1)^4<2^(n−4), and `dimension28_projective_iff` proves without a further size hypothesis:
+
+> For a finite field extension K⊂F with the stated prime-field scalar tower and dim_K F≥28, a partition of all projective points into circuits of size k=r+3 exists iff k divides (|F|−1)/(|K|−1) and k−1≤dim_K F.
+
+This is the complete high-dimension branch, not only an analytic lemma or conditional proof. The lower-dimensional Jacobi alternatives and finite certificates, and the Hamilton endpoint outside this high-dimension branch, remain separate. The affine all-size theorem is formalized in its separate companion.
