@@ -1,0 +1,4 @@
+# Verification
+
+Smooth and all-source-weight scopes each passed two independent mathematical reviews. Source Proposition 4.3, equations 17,32,45,51,53,75,77,79–81 and Theorem 1.5 directly checked; source upper rates, norm-resolvent convergence and corrector are credited. Reviews verified weak-null distributional limits, compact L^{p_*} transfer and √τ error, finite-dimensional graph representation, ordinary and weighted Gram constants, and oscillatory uniformly positive weights for q=2 and q>2. No numerical certification required or claimed. Exact current-main prior gate b6adcf21562a7dc1f9beef087e441015af3e7386 and relevant nontruncated recursive trees; rolling90 and earlier spectral literature screened, AIxiv2612.13202 is only mirror of source. Provisional priority, no external acceptance.
+

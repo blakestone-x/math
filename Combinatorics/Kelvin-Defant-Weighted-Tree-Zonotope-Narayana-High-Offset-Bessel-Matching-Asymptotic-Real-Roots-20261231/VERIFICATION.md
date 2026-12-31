@@ -1,0 +1,8 @@
+# Verification
+
+All three mathematical scopes passed two independent internal analytic audits: outer Bessel splitting and bulk distribution were reviewed together, with a second round on the uniform endpoint estimate. The reviews reconstructed the allocation bijection, first-order expansion and dominance, Bessel ODE, determinant/matching identity, Rouché counts, exact Jacobi transform, tree circle recursion, phase monotonicity and sign margins, shrinking-interval variation-of-constants estimate, and the quantitative root count. No computational certificate or formal proof-assistant compilation is claimed. Earlier exploratory numerical checks are not evidence in the theorem.
+
+Primary source: Colin Defant, arXiv:2611.13479v2 (9 December 2026), Question 9.4; Theorem 6.5 unit forest case, Lemma 6.4 unit orientation bijection, and equations (31)–(33) are explicitly credited. Classical Jacobi formulas and asymptotics are credited to DLMF 18.15.4_5 and associated derivative identity. The single-polynomial root-limit density is prior, Kostov and Shapiro preprint arXiv:0804.1028 Theorem 8/equation (7), published with Martínez-Finkelshtein.
+
+Prior search: rolling 90 days plus older literature and public proof registries found the question and the classical ingredients but no equivalent theorem in the fixed weighted-tree/growing common-offset setting. Preliminary canonical overlap check at 19a616e4f8251d9b05150406e2f58dfd397030be included relevant full recursive subtrees and source/surname/title semantics without exact overlap. No first-priority claim, no external peer review, and no full finite-offset real-rootedness or log-concavity claim. The bound's exponent is not asserted optimal.
+
