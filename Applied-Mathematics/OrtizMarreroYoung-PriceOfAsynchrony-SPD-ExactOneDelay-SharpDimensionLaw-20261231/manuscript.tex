@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{The sharp price of fixed communication delays\protect\\for symmetric positive definite iterations}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a symmetric linear iteration with spectrum in a fixed interval $[a,b]\subset[0,1)$, the exact worst spectral radius under a single positive remote delay is strictly below one and is attained by a rank-one perturbation of $aI$. With two or more possible positive remote delays, the situation changes: the worst delayed spectral radius in dimension $n$ is asymptotic to $\tfrac12\sqrt{b-a}\,n^{1/4}$, even for reciprocal delays and scalar blocks. We establish the sharp coefficient in every growing dimension by combining a sign-mask norm estimate with dense orders of symmetric Hadamard matrices. This gives a precise symmetric and positive definite counterpart to Ortiz Marrero and Young's price-of-asynchrony question. The earlier unrestricted negative answer is credited.
+\end{abstract}
+
+\section{Model and statements}
+In Section~6 of \cite{Seven}, Ortiz Marrero and Young introduce fixed communication delays for a stable iterative method, and ask in Open Problem~6.1 whether its spectral radius admits a prescribed bound depending only on the synchronous spectral radius and maximum delay. TrureTuring \cite{Trure} already gives an exact Lean-checked unrestricted negative answer, with a nonsymmetric two-scalar-block matrix and one positive remote delay. The source also experiments with symmetric and Wishart matrices. Here we investigate the extremal symmetric positive semidefinite class, including strictly positive definite matrices of fixed condition-number bound; we do not analyze typical random matrix samples.
+
+Fix $0\le a<b<1$. Let $M\in\R^{n\times n}$ be symmetric with $aI\le M\le bI$ in the Loewner order. Partition its coordinates into $\ell$ nonempty blocks and assign fixed delays $\delta_{ji}\in\{1,\ldots,k\}$ for different blocks $i,j$, with $\delta_{ii}=0$. The iteration is
+\[
+ x_i(t+1)=\sum_j M_{ij}x_j(t-\delta_{ji}).
+\]
+All blocks update at each integer time. The history companion matrix $M(\delta)$ acts on $(x(t),\ldots,x(t-k))$. Distinct-block delays are positive, as in the source; allowing additional zero remote delays is a different model.
+
+\begin{theorem}[One possible positive delay]\label{one}
+For $k=1$ and any fixed partition with $\ell$ blocks, the maximum delayed spectral radius is exactly
+\[
+ d_\ell=a+\frac{b-a}{\ell},\qquad
+ q_\ell=\frac{d_\ell+\sqrt{d_\ell^2+4(b-d_\ell)}}{2}<1.
+\]
+It is attained by an admissible $M$ of spectral radius $b$. Consequently the sharp bound uniform in $\ell$ is
+\[
+ q_\infty=\frac{a+\sqrt{a^2+4(b-a)}}2,
+\]
+which for $a=0$ equals $\sqrt b$.
+\end{theorem}
+
+\begin{theorem}[Two or more possible positive delays]\label{two}
+For every $k\ge2$, let $R_n(a,b,k)$ be the maximum of $\rho(M(\delta))$ over all admissible $M$, partitions, and delay arrays in dimension $n$. Then
+\[
+ \lim_{n\to\infty}\frac{R_n(a,b,k)}{n^{1/4}}
+       =\frac{\sqrt{b-a}}2.
+\]
+The same asymptotic holds when $\rho(M)=b$ is required, and even when both the partition into scalar blocks and reciprocity $\delta_{ij}=\delta_{ji}$ are required. The examples use only delays one and two between distinct blocks. Thus for any fixed interval $[a,b]$ with $0<a<b<1$, these delayed positive definite contractions can be arbitrarily unstable as dimension increases.
+\end{theorem}
+
+The case $a=b$ is separately trivial: $M=bI$ and the radius stays $b$.
+
+\section{The characteristic equation and one delay}
+For $j=0,\ldots,k$ let $M_j$ retain exactly the blocks of $M$ with the indicated delay $j$. In particular $M_0=D$ is the diagonal-block part of $M$. For any nonzero complex number $z$,
+\begin{equation}\label{char}
+ z\in\operatorname{spec}(M(\delta))
+ \quad\Longleftrightarrow\quad
+ zv=\sum_{j=0}^k z^{-j}M_jv\quad\text{for some }v\ne0.
+\end{equation}
+Indeed the shift rows of the companion eigenvector force its history coordinates to be $v,z^{-1}v,\ldots,z^{-k}v$; its first row is exactly the right-hand side. Conversely this history vector gives the companion eigenvector. Extra histories therefore introduce no additional nonzero eigenvalues.
+
+For $k=1$, normalize $v$ in \eqref{char} to Euclidean norm one. Put $m=v^*Mv$ and $d=v^*Dv$. Both are real and in $[a,b]$. We get the scalar identity
+\begin{equation}\label{quad}
+ z^2=dz+(m-d).
+\end{equation}
+Moreover the block structure gives
+\begin{equation}\label{comp}
+ m-a\le \ell(d-a),\qquad b-m\le\ell(b-d).
+\end{equation}
+For the first inequality, write $v=\sum_i v_i$ with each $v_i$ supported on its block, and take $B=(M-aI)^{1/2}$. Cauchy--Schwarz implies
+\[
+ \Big\|\sum_i Bv_i\Big\|^2\le\ell\sum_i\|Bv_i\|^2.
+\]
+This is the claimed first inequality. The second follows by applying the same argument with $(bI-M)^{1/2}$.
+
+If $z$ is not real, the roots of \eqref{quad} are conjugate, so
+\[
+ |z|^2=d-m\le(1-1/\ell)(b-m)\le b-d_\ell\le q_\ell^2,
+\]
+using the second inequality of \eqref{comp} and the defining equation of $q_\ell$. If $z$ is real and $z\ge1$, then $z^2=m+d(z-1)\le bz$, impossible. If $z\le-1$ then $z^2\le b$, also impossible. Thus $r=|z|<1$ and
+\[
+ r^2\le m-d(1-r)\le
+ m-\left(a+\frac{m-a}{\ell}\right)(1-r)
+ \le b-d_\ell(1-r).
+\]
+The second inequality uses \eqref{comp}, and the final expression is obtained by increasing $m$ to $b$, since the coefficient of $m$ is $1-(1-r)/\ell\ge0$. The quadratic inequality gives $r\le q_\ell$. The defining polynomial is positive at one, with value $1-b$, so $q_\ell<1$.
+
+For attainment take a real unit vector $u$ with squared block masses $\|u_i\|^2=1/\ell$, and put
+\[
+ M=aI+(b-a)uu^T.
+\]
+It satisfies $Mu=bu$ and $Du=d_\ell u$. The positive root $q_\ell$ therefore satisfies \eqref{char} with $v=u$, proving equality. The formula includes the single-block case $q_1=b$. Letting $\ell\to\infty$ gives $q_\infty$, and $q_\ell\le q_\infty$ since $b-d_\ell(1-r)\le b-a(1-r)$ for $r<1$. This proves Theorem~\ref{one}.
+
+\section{The upper dimension estimate for multiple delays}
+Use the Euclidean operator norm $\|\cdot\|$ and Frobenius norm $\|\cdot\|_F$. Put
+\[
+ c=\frac{a+b}2,\qquad h=\frac{b-a}2,\qquad O=M-D.
+\]
+The centered matrix $M-cI$ has norm at most $h$ and Frobenius norm at most $h\sqrt n$. Its diagonal-block part has norm at most $h$, since each diagonal block is a compression of the centered matrix. Dropping its diagonal blocks leaves $O$, hence
+\begin{equation}\label{off}
+ \|O\|\le2h,\qquad \|O\|_F\le h\sqrt n.
+\end{equation}
+
+The delay-one matrix $M_1$ is a mask of $O$. Choose an entrywise sign matrix $S$ whose signs are positive exactly on delay-one blocks and negative on other off-diagonal blocks. Then
+\[
+ M_1=\tfrac12(O+S\odot O),
+\]
+where $\odot$ denotes entrywise multiplication. Since $\|S\odot O\|\le\|S\odot O\|_F=\|O\|_F$, \eqref{off} gives
+\begin{equation}\label{mask}
+ \|M_1\|\le h+\tfrac h2\sqrt n.
+\end{equation}
+For $r=|z|\ge1$, the matrices with larger delays occupy disjoint entry positions, so each entry of $\sum_{j\ge2}z^{-j}M_j$ is bounded in modulus by the corresponding entry modulus of $O$ times $r^{-2}$. It follows that
+\begin{equation}\label{late}
+ \left\|\sum_{j\ge 2}z^{-j}M_j\right\|\le
+ r^{-2}\|O\|_F\le\frac{h\sqrt n}{r^2}.
+\end{equation}
+For an eigenvalue with $r\ge1$, take norms in \eqref{char}, use $\|D\|\le b$ and multiply by $r$. Equations \eqref{mask}--\eqref{late} yield
+\begin{equation}\label{bound}
+ r^2\le br+h+\tfrac h2\sqrt n+\frac{h\sqrt n}{r}.
+\end{equation}
+This first gives the uniform bound $r=O(n^{1/4})$ by using $r\ge1$ in the final term. On any sequence whose ratio $r/n^{1/4}$ stays bounded below by a positive constant, $r\to\infty$, and division of \eqref{bound} by $\sqrt n$ gives
+\[
+ \limsup \frac{r^2}{\sqrt n}\le\tfrac h2.
+\]
+Sequences with normalized modulus tending to zero satisfy this bound as well, including eigenvalues of modulus below one. Thus the upper limit in Theorem~\ref{two} is at most $\sqrt{h/2}=\sqrt{b-a}/2$. For each dimension the admissible matrix set is compact and the available partitions and delay arrays are finite, so the maximum defining $R_n$ exists.
+
+\section{A sharp lower construction in every dimension}
+We need symmetric Hadamard matrices of orders arbitrarily close to each dimension from above. Only two explicit orders and tensor products are necessary.
+
+A symmetric Hadamard matrix $H_N$ has entries $\pm1$ and satisfies $H_N^2=NI$. Order two is
+\[
+ H_2=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+For order twelve, index a $6\times6$ conference matrix by $\{\infty\}\cup\mathbb F_5$. Set $C_{\infty\infty}=0$, $C_{\infty x}=C_{x\infty}=1$, and $C_{xy}=\chi(x-y)$ for $x,y\in\mathbb F_5$, where $\chi$ is the quadratic character with $\chi(0)=0$. It is symmetric since $\chi(-1)=1$. The diagonal of $C^2$ is five; its $\infty,x$ entries are zero by $\sum\chi=0$. For distinct finite $x,y$, the corresponding entry is $1+\sum_z\chi(x-z)\chi(z-y)=0$. An affine substitution sends $x,y$ to $0,1$ and cancels the character scaling in the product; the nonzero terms for $z=2,3,4$ then sum $-1+1-1=-1$. Consequently $C^2=5I$ and
+\[
+ H_{12}=\begin{pmatrix}C+I&C-I\\ C-I&-C-I\end{pmatrix}
+\]
+has entries $\pm1$, is symmetric and squares to $12I$. These elementary conference and tensor constructions are classical.
+
+Tensor products give symmetric Hadamard orders $N=2^p12^q$ with $p,q\ge0$. Since $\log(12)/\log(2)$ is irrational, the nonnegative orbit $q\log(12)$ modulo $\log(2)$ is dense. For every $\eta>0$ a finite set of such residues has the property that every point of the circle has a residue ahead of it by at most $\eta$ in the positive orientation. For all sufficiently large $n$, choose such a residue relative to $\log n$ and then an integer $p\ge0$ by adjusting by full periods. This gives an available order with
+\[
+ 0\le \log N-\log n\le\eta.
+\]
+The least available integer order $N\ge n$ therefore satisfies $N/n\to1$. No assertion of Hadamard existence in arbitrary orders is used.
+
+Choose this $N$ and let $H'$ be a principal $n\times n$ submatrix of $H_N$. By compression $\|H'\|\le\sqrt N$. Define
+\[
+ M=cI+\frac{h}{\sqrt N}H'.
+\]
+This real symmetric matrix has spectrum in $[a,b]$. For all sufficiently large $n$ its extreme eigenvalues equal $a$ and $b$: the multiplicities of $\pm\sqrt N$ in $H_N$ are each at least $(N-\sqrt N)/2$, since their difference is $\operatorname{tr}(H_N)/\sqrt N$ and $|\operatorname{tr}(H_N)|\le N$. The $n$-dimensional coordinate subspace intersects each eigenspace nontrivially for large $n$ because $n/N\to1$. Each intersection gives an eigenvector of $H'$ with the corresponding eigenvalue.
+
+Take scalar blocks. Assign delay one to positive off-diagonal entries of $M$, and delay two to negative off-diagonal entries. These delays are reciprocal. Let $D$ be the diagonal of $M$, and let $M_+,M_-$ be its positive and negative off-diagonal masks. Substitution of a negative real number $z=-r$ into \eqref{char} is equivalent to
+\begin{equation}\label{neg}
+ rv=A(r)v,\qquad A(r)=-D+\frac{M_+}{r}-\frac{M_-}{r^2}.
+\end{equation}
+For $r>0$ the real symmetric matrix $A(r)$ has continuous largest eigenvalue. Let $P$ be the number of ordered off-diagonal positions of $H'$ with sign $+1$. Then
+\[
+ 2P-n(n-1)=\mathbf 1^TH'\mathbf1-\operatorname{tr}(H'),
+\]
+so $|\mathbf1^TH'\mathbf1|\le n\sqrt N$ and $|\operatorname{tr}H'|\le n$ imply $P/n\ge n/2-O(\sqrt N)$. The Rayleigh quotient on $\mathbf1/\sqrt n$, dropping the nonnegative contribution of $-M_-/r^2$, gives
+\begin{equation}\label{rayleigh}
+ \lambda_{\max}(A(r))\ge-b+\frac{hP}{n\sqrt N\,r}
+             \ge-b+\frac{(h/2+o(1))\sqrt n}{r}.
+\end{equation}
+
+Fix $0<\varepsilon<1$ and set $r_n=(1-\varepsilon)\sqrt{h/2}\,n^{1/4}$. From \eqref{rayleigh},
+\[
+ \lambda_{\max}(A(r_n))-r_n
+ \ge \left((1-\varepsilon)^{-1}-(1-\varepsilon)+o(1)\right)
+           \sqrt{h/2}\,n^{1/4}-b>0
+\]
+for large $n$. On the other hand, as $r\to\infty$, $A(r)\to-D$, so $\lambda_{\max}(A(r))-r\to-\infty$. The intermediate value theorem gives $t_n\ge r_n$ with $\lambda_{\max}(A(t_n))=t_n$. A corresponding eigenvector in \eqref{neg} and the exact history criterion \eqref{char} show that $-t_n$ is a genuine delayed companion eigenvalue. Thus
+\[
+ R_n(a,b,k)\ge (1-\varepsilon)\sqrt{h/2}\,n^{1/4}
+\]
+for large $n$ using only delays one and two. Let $\varepsilon\downarrow0$ and combine with the upper bound. This proves Theorem~\ref{two}, including the reciprocal scalar-block restriction and fixed extreme synchronous eigenvalues.
+
+\section{Scope}
+The general refutation of both alternatives in the source's Open Problem~6.1 by \cite{Trure} is prior. Our results quantify the exact extremal fixed-delay behavior of the much narrower symmetric contraction class. In particular, instability for $k\ge2$ does not require nonnormality, an ill-conditioned symmetric matrix, growing delay lengths, or a changing update schedule. The coefficient in Theorem~\ref{two} is a worst-case dimension asymptotic, not a typical-instance claim for the Gaussian or Wishart experiments of \cite{Seven}. Classical comparison-based stability results for asynchronous iterations, beginning with Chazan and Miranker \cite{CM}, concern different general delay schedules and modulus conditions. Neither those general mechanisms nor the source's unrestricted negative answer are claimed as new.
+
+\begin{thebibliography}{9}
+\bibitem{Seven}
+S. G. Aksoy et al., \emph{Seven open problems in applied combinatorics}, Journal of Combinatorics 14(4) (2023), 559--601,
+\href{https://doi.org/10.4310/JOC.2023.v14.n4.a8}{doi:10.4310/JOC.2023.v14.n4.a8}.
+Section~6, C. Ortiz Marrero and S. J. Young, Price of Asynchrony.
+\href{https://arxiv.org/abs/2303.11464}{arXiv:2303.11464}.
+\bibitem{Trure}
+TrureTuring, \emph{Both proposed spectral-radius bounds for asynchronous iteration are false},
+\href{https://www.trureturing.org/research/aksoy-et-al-2023-asynchronous-iteration-spectral-radius-refutation/}{research record and Lean proof}.
+\bibitem{CM}
+D. Chazan and W. Miranker, \emph{Chaotic relaxation}, Linear Algebra and its Applications 2 (1969), 199--222.
+\href{https://doi.org/10.1016/0024-3795(69)90028-7}{doi:10.1016/0024-3795(69)90028-7}.
+\end{thebibliography}
+\end{document}
