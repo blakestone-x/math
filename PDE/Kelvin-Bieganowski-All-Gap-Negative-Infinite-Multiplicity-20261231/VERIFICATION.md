@@ -1,0 +1,5 @@
+# Verification
+
+The theorem received two independent analytical PASS reviews. Checks include the exact sufficient threshold and equality endpoint, continuity and quotient monotonicity of the truncation, the positive uniform energy difference, reversal of spectral spaces, all hypotheses of the cited abstract multiplicity theorem, Palais–Smale bound via invertibility, and weak maximum-principle removal for every critical point. Modulo signs and lattice shifts, the number of orbits remains infinite; distinct numerical energy values are not asserted.
+
+Primary references were checked at arXiv:2612.46571v1 (Dec 29, 2026), 2609.23446v1 (Sep 20, 2026) and 2410.13315v2 (Jun 15, 2025). Earlier power truncation and abstract multiplicity are explicitly credited; the scoped addition is universal all-critical-point truncation removal with explicit sufficient cutoff. No exact equivalent was located in rolling recent or older searches, but this is not a priority guarantee. No formal proof or numerical experiment is claimed.

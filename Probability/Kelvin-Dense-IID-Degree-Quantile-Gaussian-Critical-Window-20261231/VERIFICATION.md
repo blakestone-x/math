@@ -1,0 +1,3 @@
+# Verification
+
+Two independent nonauthor mathematical reviews passed. Both reconstructed the empirical quantile expansion, uniform minimum linearization, compact active-set limit, common strictly signed Gaussian regression, parity separation and both explicit split-graphon degree examples. Prior work was checked including the direct 2 Dec 2026 growing-uniform-dice theorem and the classical Chatterjee–Diaconis–Sly continuum Erdős–Gallai criterion. No computational proof or experimental count is asserted. No external peer review or independently certified priority is claimed.

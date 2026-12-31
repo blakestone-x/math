@@ -1,0 +1,5 @@
+# Infinite negative-energy multiplicity for every periodic two-sided gap potential
+
+For competing powers 2<q<p<2*, the manuscript proves an explicit sufficient large-defocusing threshold producing infinitely many nonzero real H¹ solutions, inequivalent under signs and lattice translations, all with negative energy and a common pointwise cutoff tending to zero as the defocusing parameter grows.
+
+The main argument combines the earlier Bieganowski truncation (arXiv:2609.23446v1) and abstract Bernini–Bieganowski–Strzelecki multiplicity (arXiv:2410.13315v2) with a weak maximum principle removing truncation for every critical point. The recent Bieganowski result arXiv:2612.46571v1 gives stronger multibump/energy-divergence conclusions under additional hypotheses. This paper does not claim multibumps, energy divergence, distinct energy values, or necessity of the threshold.

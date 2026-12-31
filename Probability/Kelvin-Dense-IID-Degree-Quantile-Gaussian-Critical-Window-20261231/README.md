@@ -1,0 +1,5 @@
+# Gaussian critical law for dense iid graphical degrees
+
+For smooth strict degree quantiles of interior support and arbitrary n^{-1/2} perturbations, the limiting graphicality probability is determined by the full active continuum Erdős–Gallai constraint set. Strict feasibility gives 1/2; infeasibility gives zero; at the boundary it is exactly half a Gaussian positivity probability, including continuum contact sets. The explicit singleton and continuum examples yield 1/4 and strictly between zero and 1/4; perturbing a fixed boundary limit distribution realizes every probability in (0,1/2).
+
+Earlier [2 Dec uniform-dice Brownian bridge theorem](https://gist.github.com/siddsg7/54df547311563e947f297de34c9d1e5d) and [Chatterjee–Diaconis–Sly continuum criterion](https://arxiv.org/abs/1005.1136) expressly credited. The result is for smooth strict quantiles with interior support, not the uniform endpoint regime, and not a new answer to the original fixed-dice question. Independent internal analytical audits passed; external priority provisional.
