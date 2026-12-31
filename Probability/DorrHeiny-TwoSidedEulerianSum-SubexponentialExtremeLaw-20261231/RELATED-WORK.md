@@ -1,0 +1,2 @@
+# Exact scope
+Direct source: Dörr–Heiny, *Joint extremes of inversions and descents of random permutations*, Journal of Theoretical Probability 38, article 42 (2025). The exact frozen proof credits the He WRS-P012103 result on separate maxima; no separate-maxima novelty is claimed. The present manuscript concerns the full type-A two-sided Eulerian sum subexponential extreme law and the specified Gaussian shift. Mathematical proof review completed independently under that scope; the exact frozen proof text is unchanged.
