@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\title{Pure-State Quantum Random Access Codes\ with Pointwise Joint-Decoding Obstructions\ for Every Nontrivial Success Probability}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lin and de Wolf's pointwise joint-decoding conjecture asks whether separate bit recovery of probability at least \(p\) ensures a single word measurement with each input--bit error at most \(2p(1-p)\). Mixed-state counterexamples are known, including at every fixed \(p>3/4\). We show that the failure persists for pure-state encodings at every \(1/2<p<1\), even with a linear compression gap. The construction has an exactly computable optimal worst-input--bit joint bias. Its key is a coherent omission code whose parity-weighted sum is zero: additional decodable input bits cancel coherence in the converse, without turning the individual encoding states into mixtures. Packing the Clifford basis labels into disjoint cube edges gives the sharp leading universal guarantee among compressed pure-state codes: the optimal worst-case bias is asymptotic to \(b/\sqrt n\) for \(0<b=2p-1\leq1/2\). For \(b>1/2\) we obtain the upper bound \(2b-1+(1-b)/\sqrt n+o(n^{-1/2})\).
+\end{abstract}
+
+\section{Problem and result}
+A quantum random access code (QRAC) encodes each \(x\in\{-1,1\}^n\) as a state \(\rho_x\) on \(m\) qubits. For each bit index \(i\) there is a decoder with output in \(\{-1,1\}\) and with success at least \(p\) for every \(x\). Write \(b=2p-1\). The separate inputwise bias is at least \(b\). A single word POVM \((Q_y:y\in\{-1,1\}^n)\) has worst-input--bit bias
+\[
+ \min_{x,i}\sum_y x_i y_i\Tr(Q_y\rho_x).
+\]
+The optimal such bias for a fixed code is the supremum over its word POVMs. Conjecture~1 of Lin and de Wolf~\cite{lin}, Section~7, asks whether this optimum is at least \(b^2\), equivalently whether each input--bit error can be bounded by \(2p(1-p)\). Their averaged Hamming-distance results do not imply that claim.
+
+R\o dgaard~\cite{rodgaard} established a mixed-state counterexample at \(p=3/4\) and related bias-region results. Kuprel~\cite{kuprel} formalized these results. Our earlier paper~\cite{earlier} extends mixed-state counterexamples to all \(3/4<p<1\), also with compression. The pure-state question is separately listed in the Open Quantum Problems survey~\cite{oqp}. We settle that question throughout the nontrivial success range.
+
+\begin{theorem}\label{main}
+Fix \(0<b<1\), and choose
+\[
+ b(1-b)<w<\min(b,1-b),\qquad f=1-w,\qquad
+ a=\frac{b-w}{f}.
+\]
+Choose an integer \(L\geq2\) with \(f(1-1/L)\geq b\). For every sufficiently large integer \(k\geq3\), there is a pure-state QRAC of length
+\[
+ n=k+L
+\]
+with separate pointwise bias at least \(b\), whose optimal joint pointwise bias is exactly
+\begin{equation}\label{target}
+ t=b-w+\frac{w}{\sqrt{k}}<b^2.
+\end{equation}
+Its qubit count is \(m\leq r n+O(1)\) for some \(r<1\) with the fixed parameters above, in particular \(m<n\).
+\end{theorem}
+
+The interval for \(w\) is nonempty, because \(b(1-b)\) is strictly less than both \(b\) and \(1-b\). Then \(f>b\), \(0<a<1\), and such \(L\) exists. As \(k\to\infty\), the right-hand side of~\eqref{target} tends to \(b-w<b^2\). It remains to establish the code and its exact optimum.
+
+\section{A pure omission code}
+For \(r\in\{-1,1\}^L\), denote by \(r_{\widehat i}\) the word with coordinate \(i\) deleted. On an orthonormal basis indexed by \((i,z)\in[L]\times\{-1,1\}^{L-1}\), define
+\begin{equation}\label{omission}
+ \ket{F_r}=L^{-1/2}\sum_{i=1}^L\ket{i,r_{\widehat i}}.
+\end{equation}
+A basis measurement reveals a uniform omitted index and the retained bits. Any requested bit is recovered exactly unless it is omitted, in which case a fair guess is used. This yields bias \(1-1/L\) for every bit and input.
+
+\begin{lemma}[Parity cancellation]\label{cancel}
+The unit vectors in~\eqref{omission} satisfy
+\[
+ \sum_{r\in\{-1,1\}^L}\left(\prod_{i=1}^L r_i\right)\ket{F_r}=0.
+\]
+\end{lemma}
+\begin{proof}
+A basis coefficient \(\ket{i,z}\) receives exactly two contributions, from the two words with \(r_{\widehat i}=z\). Their parity signs are opposite and their magnitudes equal.
+\end{proof}
+
+This vector identity, not merely an equality of classical distributions, is what allows us to encode with pure states. The extra bits producing the signs can themselves be decoded reliably.
+
+\section{Special words and their separate decoding}
+Put \(q=\lfloor k/2\rfloor\), \(d=2^q\). On \(\mathbb C^d\), let \(\Gamma_1,\ldots,\Gamma_k\) be traceless, pairwise anticommuting Hermitian unitaries. Explicitly, with the Pauli matrices \(X,Y,Z\), set
+\[
+ \Gamma_{2j-1}=Z^{\otimes(j-1)}\otimes X\otimes I^{\otimes(q-j)},
+ \quad
+ \Gamma_{2j}=Z^{\otimes(j-1)}\otimes Y\otimes I^{\otimes(q-j)}
+\]
+for \(1\leq j\leq q\). If \(k=2q+1\), add \(\Gamma_k=Z^{\otimes q}\). Their stated properties follow directly from Pauli anticommutation. Each has \(\pm1\) eigenspaces of dimension \(d/2\). For each \((j,s)\) with \(s\in\{-1,1\}\), select any orthonormal eigenbasis \((u_{j,s,v}:v\in[d/2])\).
+
+We pack the basis labels into the main cube rather than encode them as extra bits. For each coordinate \(j\), choose \(d/2\) cube edges in coordinate direction \(j\), indexed by \(v\in[d/2]\), such that all chosen edges, across all directions, are vertex-disjoint. This is possible for all sufficiently large \(k\). There are \(2^{k-1}\) edges parallel to each direction, forming a partition of the cube vertices. After directions \(1,\ldots,j-1\) have been processed, exactly \((j-1)d\) vertices are occupied. At most that many parallel \(j\)-edges intersect occupied vertices; since \(2^{k-1}\geq kd\) eventually, at least \(d/2\) available edges remain. Choose any of those, which are mutually disjoint. Write \(x_{j,s,v}\) for the endpoint with \(j\)-th bit \(s\). All designated words are distinct, and given \((j,v)\) all nondesignated bits of its pair are known.
+
+The special \(n=k+L\)-bit words are \((x_{j,s,v},r)\) with \(r\in\{-1,1\}^L\).
+
+Use orthogonal flag and Clifford blocks. The flag space is
+\[
+ \mathcal H_F=\mathbb C^k\otimes\mathbb C^2\otimes\mathbb C^{d/2}
+ \otimes\mathbb C^{L2^{L-1}}.
+\]
+In its two-dimensional factor put
+\[
+ \ket{h_s}=\sqrt{\frac{1+sa}{2}}\ket{+}
+ +\sqrt{\frac{1-sa}{2}}\ket{-}.
+\]
+A basis measurement outputs \(s\) with bias \(a\). The difference of the two pure-state densities is exactly \(a Z\), with trace norm \(2a\).
+Encode a special word by the unit vector on \(\mathcal H_F\oplus\mathbb C^d\)
+\begin{equation}\label{pure}
+ \ket{\Psi_{j,s,v,r}}=
+ \sqrt f\,\ket j\otimes\ket{h_s}\otimes\ket v\otimes\ket{F_r}
+ \ \oplus\ 
+ \sqrt w\left(\prod_{i=1}^L r_i\right)\ket{u_{j,s,v}}.
+\end{equation}
+No unobserved randomization or additional register is used.
+
+For separate decoding, use a block-diagonal POVM. For requested main coordinate \(i\), in the flag block read \((j,v)\); if \(i\ne j\) output the known fixed bit of the pair, and otherwise measure \(h_s\) in its basis. In the Clifford block measure \(\Gamma_i\). For \(i=j\) the latter is exact. For \(i\ne j\), its expectation vanishes: conjugating by \(\Gamma_j\) changes the sign of \(\Gamma_i\), while \(u_{j,s,v}\) is an eigenvector of \(\Gamma_j\). Consequently the main-bit biases are \(fa+w=b\) at the designated coordinate \(j\), and \(f\) elsewhere. For an \(r\)-tag bit, decode~\eqref{omission} in the flag and guess fairly in the Clifford block, giving bias \(f(1-1/L)\). All these fixed per-coordinate decoders have bias at least \(b\) on every special word.
+
+\section{Exact joint-decoding obstruction}
+Let \((Q_y)\) be an arbitrary word POVM, including possible cross-block matrix elements, and average its bias on the designated main coordinate \(j\) uniformly over \(j,s,v,r\). The worst-input--bit bias is no larger than this average.
+
+First average the density of~\eqref{pure} over \(r\), at fixed \(j,s,v\). Lemma~\ref{cancel} cancels both cross-block terms exactly. The Clifford vector has no dependence on \(r\), and the remaining flag factors are fixed. The flag diagonal has weight \(f\), with final factor
+\[
+ R=2^{-L}\sum_r\ket{F_r}\bra{F_r}.
+\]
+Now average over \(v\). Orthonormality of the Clifford eigenbasis implies that the averaged density is
+\begin{equation}\label{average}
+ f\,\ket j\bra j\otimes\ket{h_s}\bra{h_s}
+ \otimes\frac{I_{d/2}}{d/2}\otimes R
+ \ \oplus\ w\frac{I+s\Gamma_j}{d}.
+\end{equation}
+Indeed the \(s\)-eigenspace projector is \((I+s\Gamma_j)/2\). Thus cross-block terms of \(Q_y\) cannot contribute to this average, even though they were not restricted in the converse.
+
+Compress the POVM to the flag block. For fixed \(j\), the associated signed observable \(\sum_y y_j Q_{y,F}\) is between \(-I\) and \(I\). The trace norm of the difference of normalized flag densities at \(s=+1\) and \(s=-1\) is \(2a\): the differing factor is \(aZ\) and all other factors are unit-trace positive operators. Its contribution to the averaged designated bias is therefore at most \(fa\).
+
+Compress \(Q_y\) to the Clifford block, calling the compression \(E_y\). These positive operators sum to \(I_d\). By~\eqref{average} the contribution from this block equals
+\[
+ \frac{w}{k d}\sum_y\Tr\left(E_y\sum_{j=1}^k y_j\Gamma_j\right)
+ \leq\frac{w}{\sqrt{k}},
+\]
+because \((\sum_j y_j\Gamma_j)^2=kI_d\) by anticommutation, so the Hermitian sum is bounded above by \(\sqrt k I_d\). The worst-input--bit bias of every word POVM is thus at most \(fa+w/\sqrt k=t\).
+
+This upper bound is attained simultaneously on all special words. In the flag block, measure the bases for \(j,h_s,v\), and the omission label, and output the reconstructed word with a fair guess of the omitted tag bit. In the Clifford block, use the main-word POVM
+\begin{equation}\label{joint}
+ M_z=2^{-k}\left(I+\frac{1}{\sqrt{k}}\sum_{i=1}^k z_i\Gamma_i\right),
+ \qquad z\in\{-1,1\}^k.
+\end{equation}
+It is positive by the same square identity and sums to \(I_d\). Its signed marginal \(\sum_z z_i M_z=\Gamma_i/\sqrt k\). Output its main word and independent fair tag bits. Each designated bit has bias exactly \(t\); other main bits have bias \(f\); \(r\)-tags have bias \(f(1-1/L)\geq b\). Since \(t\leq b\), the worst bias is exactly \(t\).
+
+\section{Completing the code and its compression}
+A QRAC must encode every word, not just the special subset. In a third orthogonal block, choose integer \(L'\geq2\) with \(1-1/L'\geq b\), and set \(N=\lfloor n/L'\rfloor\). Partition the first \(NL'\) coordinates into blocks of length \(L'\); for \(i\in[L']\) let \(x^{(i)}\) be the string obtained by deleting the \(i\)-th bit of each block and retaining all trailing coordinates. Every nonspecial word \(x\) is encoded as
+\[
+ \ket{G_x}=(L')^{-1/2}\sum_{i=1}^{L'}\ket{i,x^{(i)}}.
+\]
+A basis measurement yields a uniform \(i\) and all retained coordinates, and fair guessing of the omitted bits gives separate as well as simultaneous bias at least \(1-1/L'\geq b\). The encoding is again a unit vector; no shared randomness is necessary. Both kinds of decoders on the full space are the direct sum of their special and fallback block definitions. Every word is covered, and the simultaneous optimum remains exactly \(t\) by the special-word converse and explicit measurement.
+
+The total Hilbert-space dimension is
+\[
+ D=k d L2^{L-1}+d+L'2^{n-N}.
+\]
+As \(2^n=2^{k+L}\),
+\[
+ D/2^n=k d L2^{-k-1}+d2^{-k-L}+L'2^{-N}\longrightarrow0.
+\]
+Thus the space embeds in \(m=\lceil\log_2 D\rceil<n\) qubits for sufficiently large \(k\). An arbitrary valid POVM on the unused orthogonal complement completes each decoder. In fact \(\log_2(kdL2^{L-1})=\lfloor k/2\rfloor+\log_2 k+O_L(1)\), while \(n\sim k\); the fallback dimension satisfies \(\log_2(L'2^{n-N})\leq(1-1/L')n+O_{L'}(1)\). Any fixed
+\[
+ \max(1/2,1-1/L')<r<1
+\]
+therefore gives \(m\leq rn+O(1)\). This completes the proof of Theorem~\ref{main}.
+
+\section{Sharp asymptotic pointwise guarantee}
+We first give a universal lower bound, included for completeness. The low-bias case also follows from the mixed-state bias-region theorem of R\o dgaard~\cite{rodgaard}.
+
+\begin{lemma}[Simultaneous lower bound]\label{lower}
+Any QRAC with separate pointwise bias at least \(b\) admits a single word POVM with pointwise bias at least \(b/\sqrt n\), for arbitrary encodings.
+\end{lemma}
+\begin{proof}
+The separate bit observables \(B_i\) are Hermitian contractions. On the common doubled Hilbert space, define Hermitian unitaries
+\[
+ U_i=\begin{pmatrix}B_i&\sqrt{I-B_i^2}\\
+ \sqrt{I-B_i^2}&-B_i\end{pmatrix}.
+\]
+The root commutes with \(B_i\) by spectral calculus, and \(U_i^2=I\). For each \(y\in\{-1,1\}^n\), put
+\[
+ S_y=n^{-1/2}\sum_i y_i U_i,\qquad Q_y=2^{-n-1}(I+S_y)^2.
+\]
+These are positive. Uniform cube averaging gives \(\mathbb E_y S_y=0\) and \(\mathbb E_y S_y^2=I\), so they sum to the identity. Further,
+\(\mathbb E_y[y_jS_y]=U_j/\sqrt n\) and \(\mathbb E_y[y_jS_y^2]=0\) (every triple product of coordinate signs has an odd exponent). Thus the signed marginal is \(\sum_y y_j Q_y=U_j/\sqrt n\). Compress the POVM to the original first summand, whose signed marginal is \(B_j/\sqrt n\). Every input--bit bias is at least \(b/\sqrt n\).
+\end{proof}
+
+\begin{theorem}\label{asymptotic}
+For fixed \(0<b<1\), let \(G_n(b)\) be the infimum, over pure-state QRACs of length \(n\) and \(m<n\) with separate pointwise bias at least \(b\), of their optimal simultaneous pointwise biases. The class is nonempty for sufficiently large \(n\). Then
+\[
+ \lim_{n\to\infty}\sqrt n\,G_n(b)=b
+ \quad(0<b\leq1/2).
+\]
+For \(1/2<b<1\),
+\[
+ \limsup_{n\to\infty}\sqrt n\,[G_n(b)-(2b-1)]\leq1-b.
+\]
+The upper examples have linear compression gaps.
+\end{theorem}
+\begin{proof}
+The preceding construction also permits endpoint parameters \(w=b\), \(a=0\), where the flag's \(h_+=h_-\) and its trace-norm difference is zero. More generally it applies whenever \(0<w\leq b\), \(f=1-w\geq b\), \(a=(b-w)/f\), and \(f(1-1/L)\geq b\); all decoder and converse identities are unchanged.
+
+For \(0<b<1/2\), take \(w=b\), \(f=1-b\), \(a=0\), and fixed sufficiently large \(L\). The packed construction has exact joint bias \(b/\sqrt k\) at length \(n=k+L\), so \(\limsup\sqrt n\,G_n(b)\leq b\). Lemma~\ref{lower} gives the opposite bound.
+
+For \(b=1/2\), take \(L=\lceil k^{3/4}\rceil\), and
+\[
+ f=\frac{b}{1-1/L}=b+\frac{b}{L-1},\qquad w=1-f.
+\]
+For large \(k\), \(0<w\leq b\) and the bias is exactly
+\[
+ t=\frac{b}{L-1}+\frac{b-b/(L-1)}{\sqrt k}.
+\]
+Since \(L=o(k)\) and \(\sqrt k/L\to0\), \(\sqrt n\,t\to b\) for \(n=k+L\). The lengths increase by one or two; append one bit in a separate qubit basis whenever necessary. This preserves pure states and compression. Restricting any word POVM to one fixed value of that final bit and marginalizing its output is a POVM on the original code, so the upper bound persists. This establishes the limiting equality by Lemma~\ref{lower}.
+
+For \(b>1/2\), take the same growing \(L\) and \(f=b/(1-1/L)\), \(w=1-f\), now strictly less than \(b\) but positive for large \(k\). The exact bias is
+\[
+ t=2b-1+\frac{b}{L-1}+\frac{1-b-b/(L-1)}{\sqrt k}.
+\]
+This gives the stated upper bound with the same padding argument. The compression calculation in Section~5 continues to hold for \(L=o(k)\): the first dimension term has logarithm \(k/2+L+O(\log(kL))\), whose ratio to \(n\) tends to \(1/2\); the fallback term's logarithmic ratio is at most \(1-1/L'\). Both remain strictly below one.
+\end{proof}
+
+For \(b>1/2\) the result is an upper bound on the universal guarantee, not a claimed matching lower bound. The exact optimum~\eqref{target} applies to the constructed family. The pure-state obstruction relies on encoded, reliably decodable parity tags; arbitrarily purifying a mixed-state example and supplying its purifying system to the decoder would not justify the converse. The source's averaged Hamming-error results remain valid.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lin} H.-H. Lin and R. de Wolf, \emph{Getting almost all the bits from a quantum random access code}, arXiv:2506.01903v1, 2025. Definition~1 and Section~7. \url{https://arxiv.org/abs/2506.01903v1}.
+\bibitem{rodgaard} R. B. R\o dgaard, \emph{A counterexample to the pointwise decoding conjecture for quantum random access codes}, December 15, 2026, Theorems~2.1 and 3.1. \href{https://github.com/FSD-roedgaard/fsd-research/tree/0374dd45f23959222b0469d307cbab23ee851732/papers/pointwise-qrac}{Immutable preprint and checks, commit 0374dd4}.
+\bibitem{kuprel} B. Kuprel, Lean formalization of the mixed-state counterexample and bias region, December 25, 2026. \href{https://github.com/Kuprel/oqm-c24/tree/d1830acbfd0310c01cd5891875596ade60c889b3/lean}{Repository, commit d1830ac}.
+\bibitem{earlier} B. Stone, \emph{Pointwise quantum random-access decoding: counterexamples at every success probability above 3/4}, December 29, 2026. \href{https://github.com/blakestone-x/math/tree/4b246b3180eea17c0e0271de633fb15a68afb9c2/Quantum-Information/Lin-deWolf-QRAC-AllHighSuccessProbabilities-20261229}{Manuscript and proof, commit 4b246b3}.
+\bibitem{oqp} Open Quantum Problems, C24, \emph{Pointwise decoding of every bit of a quantum random access code}, reviewed December 26, 2026. \url{https://openquantumproblems.com/p/C24}.
+\end{thebibliography}
+\end{document}
