@@ -1,0 +1,6 @@
+# Mathematical checks and attribution
+
+- Exact primary source: Robert Lunde arXiv:2612.49079v1, Section 3.2.1 equation (3) and Section 7's full-population nonlinear CLT question. Li–Lunde arXiv:2610.40630 Theorem 2.6 and Corollary 2.7 establish the corresponding heterogeneous linear SAR full-population CLT in greater graphon/input generality; Parise–Ozdaglar Econometrica 2023 Theorem 2 establishes sampled graphon Nash equilibrium approximation/convergence.
+- Independent mathematical checks reconstructed uniform conditional row Bernstein, all-deletion concentration, exact mean-value deletion identity with degree-weighted adjoint, mark/edge resampling Efron–Stein estimates including bad events, expected Taylor bias with mean-zero edge sum, conditional graph variance, and the ER quadratic-response sharp centering example. All three mathematical audits passed.
+- Own/Kelvin and WRS/AIRR exact checks plus current/historical literature searches through December 31, 2026 found no matching bounded smooth nonlinear full-population CLT with the sharp expectation-versus-population centering threshold. The full linear antecedent is explicitly credited; no claim for unbounded graphons, discontinuous thresholds, or expected degrees only logarithmic or smaller.
+- Analytic proof; six-page PDF compiled twice with no warnings or overflows and visually inspected.
