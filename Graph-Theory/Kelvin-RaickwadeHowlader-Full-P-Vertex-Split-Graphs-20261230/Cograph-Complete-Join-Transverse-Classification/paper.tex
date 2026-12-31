@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathrm{(P)}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf{1}}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{Full P-vertex realizability for cographs and complete joins}
+\author{Blake Stone and Kelvin}
+\date{30 December 2026}
+\maketitle
+\begin{abstract}
+A graph has property (P) if it supports an invertible real symmetric matrix with hollow inverse. We give an exact polynomial-time recursive characterization of all cographs with property (P), and show that every affirmative instance has a transverse realization: the entrywise square of its inverse is nonsingular. Consequently all same-vertex supergraphs of an affirmative cograph also admit transverse realizations. Two explicit matrix seeds establish the complete characterization of joins with factors of size at least two, and extend the known edge-and-triangle factor criterion to certain highly unbalanced graphs. An exact cone decomposition and preservation of transversality under single-vertex gluing complete the recursion. The result does not assert general edge-addition preservation for arbitrary graphs with property (P).
+\end{abstract}
+\section{Introduction}
+For a finite simple graph $G$ let $S(G)$ consist of real symmetric matrices with off-diagonal nonzero pattern exactly $E(G)$; their diagonals are unrestricted. Following \cite{R}, $G$ has property $\PP$ if some invertible $A\in S(G)$ has every principal submatrix obtained by deleting one row and column singular. The cofactor formula gives the equivalent requirement $\diag(A^{-1})=0$. Call a realization \emph{transverse} if in addition
+\[
+(A^{-1})\circ(A^{-1})\quad\text{is nonsingular},
+\]
+where $\circ$ denotes entrywise product. The adjective refers to the invertible derivative of the hollow-inverse equations in the diagonal variables.
+
+Prior work includes a characterization for trees and unicyclic graphs \cite{HRS}, matching results \cite{SP,AJ}, and recent work on bicyclic graphs and edge operations \cite{R,HMRS}. Schubr \cite[Theorem 2]{Schubr} already proves the edge-and-triangle factor sufficient condition by the implicit function theorem; we use this exact mechanism and provide new transverse seeds. His ordinary single-vertex gluing construction \cite[Lemma 5]{Schubr} is also prior. The already proved split-graph classification \cite{Split} includes ordinary realizability of all fans used here; Schubr's Example 10 gives a specific $K_{1,1,3}$ realization. Arunkumar--Pahari--Samanta \cite[Corollaries 4.4--4.5]{APS} give sufficient conditions on joins of cographs whose constituent graphs themselves have $\PP$, and on paired-size complete multipartite graphs. We give a full characterization for cographs without requiring realizability of both join factors.
+
+\begin{theorem}\label{main}
+The following recursion characterizes property $\PP$ on all finite cographs.
+\begin{enumerate}
+\item The empty graph accepts and a single vertex rejects.
+\item A disconnected graph accepts exactly when every connected component accepts.
+\item For a connected cograph of order at least two, take any complete join decomposition $G=G_1\vee G_2$ into nonempty induced factors. If both factors have at least two vertices, the graph accepts exactly when it is nonbipartite or the factor orders coincide.
+\item If a join factor is a single vertex $u$, let $H_1,\ldots,H_r$ be the connected components of $G-u$. The graph accepts exactly when at most one of these components rejects.
+\end{enumerate}
+Every accepted graph has a transverse realization. Every rejected graph fails ordinary property $\PP$. The result is independent of join decomposition and gives a polynomial-time decision algorithm.
+\end{theorem}
+
+\section{Local diagonal correction}
+\begin{lemma}[Transverse perturbation]\label{IFT}
+Let $A$ be transverse, and let $Y$ be a sufficiently small real symmetric hollow matrix. There is a unique small diagonal correction $x$ such that $A+Y+\diag(x)$ has hollow inverse, and the corrected realization is transverse. In particular every same-vertex supergraph of a graph with a transverse realization has a transverse realization.
+\end{lemma}
+\begin{proof}
+Use the implicit function theorem on
+\[
+F(x,Y)=\diag\big((A+\diag(x)+Y)^{-1}\big).
+\]
+At $(0,0)$ its derivative in the diagonal coordinates is
+\[
+\frac{\partial F_i}{\partial x_j}=-B_{ij}^2,\qquad B=A^{-1},
+\]
+which is invertible by transversality. Matrix invertibility and nonsingularity of the inverse square persist in a small neighborhood. For a prescribed supergraph, take $Y$ to have sufficiently small nonzero entries precisely at the new edge positions and zero elsewhere. This is the diagonal perturbation mechanism in Schubr's edge-and-triangle proof \cite[Theorem 2]{Schubr}, now applied to any transverse seed.
+\end{proof}
+Direct sums of transverse realizations are transverse. The single-edge matrix with off-diagonal entries $1$ and diagonal entries $0$ is one such seed.
+
+\section{Two transverse seeds}
+\begin{lemma}[Fans]\label{fan}
+Every $K_{1,1,N}$, $N\ge1$, has a transverse realization. Consequently any graph admitting a spanning disjoint union of edges and these fans admits a transverse realization.
+\end{lemma}
+\begin{proof}
+For $N\ne2$ put $x=(N-2)/N$ and write $\one$ for the $N$-vector of ones, $J=\one\one^T$. The following matrices have $AB=I$:
+\[
+A=\begin{pmatrix}
+1&x&\one^T\\ x&1&\one^T\\ \one&\one&NI
+\end{pmatrix},
+\qquad
+B=\begin{pmatrix}
+0&-N/2&\one^T/2\\ -N/2&0&\one^T/2\\
+\one/2&\one/2&(I-J)/N
+\end{pmatrix}.
+\]
+For example, the two singleton diagonal entries of $AB$ equal $N(1-x)/2=1$, the singleton--leaf entries equal $(1+x)/2+(1-N)/N=0$, and the leaf block is $J+I-J=I$. The other blocks follow directly. Thus $A$ has exactly the desired support and $B$ is hollow.
+
+The entrywise square $B\circ B$ has eigenvalue $-1/N^2$ on leaf sum-zero directions, and $-N^2/4$ on the difference of the singleton coordinates. On the remaining normalized singleton sum and normalized leaf sum its matrix is
+\[
+\begin{pmatrix}
+N^2/4&\sqrt{2N}/4\\
+\sqrt{2N}/4&(N-1)/N^2
+\end{pmatrix}.
+\]
+Its determinant is $(N-2)/8\ne0$. For $N=2$ the diamond has a spanning matching, so Lemma \ref{IFT} applied to disjoint edges proves the result. For arbitrary fan-and-edge factors take direct sums and add all required edges by Lemma \ref{IFT}.
+\end{proof}
+
+\begin{lemma}[One edge inside the larger part]\label{secondseed}
+For every integer $p\ge1$, the graph $H_p$ obtained by adding one edge inside the larger part of $K_{2,p+2}$ has a transverse realization.
+\end{lemma}
+\begin{proof}
+For $p=1$ it has a spanning triangle and an edge; for $p=2$ it has a spanning matching. For $p\ge3$ denote the smaller vertices by $s,t$, the added-edge endpoints by $u,v$, and the remaining $p$ vertices by leaves. Put
+\[
+r=\frac{p-2}{4(p-1)},\qquad \alpha=\sqrt r,\qquad
+C=\begin{pmatrix}0&1&\alpha&\alpha\\1&0&\alpha&\alpha\\
+\alpha&\alpha&0&1\\\alpha&\alpha&1&0\end{pmatrix}.
+\]
+The pair-difference directions have eigenvalue $-1$ and the two normalized pair sums have matrix $\left(\begin{smallmatrix}1&2\alpha\\2\alpha&1\end{smallmatrix}\right)$ of determinant $1/(p-1)$. Thus $C$ is invertible; its inverse entries at $st$ and $uv$ are both $p/2$, and its four other off-diagonal entries are $-\alpha(p-1)\ne0$.
+
+Write $D=-2I_p$ and let $R$ be the $p$ by $4$ matrix each of whose rows is $(1,1,0,0)$. Define
+\[
+A=\begin{pmatrix}D&R\\ R^T&C^{-1}+R^TD^{-1}R\end{pmatrix}.
+\]
+Its Schur complement over $D$ is $C^{-1}$. The correction to the $st$ entry is $-p/2$, canceling that entry exactly, whereas $uv$ and the four cross entries remain nonzero. Therefore $A$ has support $H_p$. Its inverse is
+\[
+B=\begin{pmatrix}
+D^{-1}+D^{-1}RCR^TD^{-1}&-D^{-1}RC\\
+-CR^TD^{-1}&C
+\end{pmatrix}.
+\]
+The leaf block equals $(J_p-I_p)/2$ and each leaf-to-core row equals $(1/2,1/2,\alpha,\alpha)$. These formulas prove hollowness. The entrywise square has eigenvalues $-1$ on the two pair differences and $-1/4$ on the leaf sum-zero directions. The remaining matrix on normalized sums of the two pairs and the leaves is
+\[
+Q=\begin{pmatrix}
+1&2r&\sqrt{2p}/4\\
+2r&1&r\sqrt{2p}\\
+\sqrt{2p}/4&r\sqrt{2p}&(p-1)/4
+\end{pmatrix}.
+\]
+Its determinant is
+\[
+\frac{p-1}{4}(1-4r^2)-\frac p8-2pr^2+2pr^2
+=\frac{p(p-2)}{16(p-1)}>0.
+\]
+Thus $B\circ B$ is nonsingular, proving transversality.
+\end{proof}
+
+\section{Classification of joins and multipartite graphs}
+\begin{theorem}\label{join}
+Let $G=G_1\vee G_2$ with $|G_1|,|G_2|\ge2$. Then $G$ has property $\PP$ if and only if either $G$ is nonbipartite or $|G_1|=|G_2|$. Every affirmative case is transverse.
+\end{theorem}
+\begin{proof}
+Write $a=|G_1|\le b=|G_2|$. If $a=b$, use a spanning matching. If $a<b$ and $G_1$ contains an edge, use its endpoints as the centers of a fan with $b-a+2$ leaves from $G_2$, and pair all remaining vertices across the two sides. Lemma \ref{fan} applies. If $a<b$, $G_1$ is independent and $G_2$ has an edge $uv$, pair $a-2$ vertices on each side, reserving $uv$ and two smaller-side vertices. The residual spanning subgraph is $H_{b-a}$, so Lemma \ref{secondseed} and Lemma \ref{IFT} apply.
+
+If both factors are independent, $G$ is complete bipartite. For any bipartite realization with part sizes $a,b$, write
+\[
+A=\begin{pmatrix}D_1&E\\ E^T&D_2\end{pmatrix},\qquad
+A^{-1}=\begin{pmatrix}B_1&F\\F^T&B_2\end{pmatrix},
+\]
+where $D_1,D_2$ are diagonal and $B_1,B_2$ hollow. Taking traces of the two diagonal blocks of $AA^{-1}=I$ gives
+$a=\operatorname{tr}(EF^T)=\operatorname{tr}(E^TF)=b$.
+This known obstruction \cite{AS,Schubr} proves the converse.
+\end{proof}
+\begin{corollary}
+A nonempty complete multipartite graph has $\PP$ precisely if it has at least three nonempty parts, or exactly two equal nonempty parts. Every affirmative instance is transverse.
+\end{corollary}
+\begin{proof}
+One part gives an edgeless graph, whose invertible diagonal matrices cannot have hollow inverses. Two parts are covered by the trace condition and matching seed. With at least three parts, if there are three vertices the graph is a triangle. Otherwise group the parts into two nonempty collections each of total order at least two: this is possible by taking a part of order between $2$ and $n-2$ if available, or two singleton parts otherwise. The resulting join is nonbipartite, so Theorem \ref{join} applies.
+\end{proof}
+This also proves transversality whenever a graph has two universal vertices (the spanning fan condition), or admits a partition into three or more nonempty classes with all cross edges present, by Lemma \ref{IFT}.
+
+\section{Universal cones and gluing}
+\begin{lemma}[Transverse single-vertex gluing]\label{glue}
+Suppose graphs with transverse realizations $A,D$ are disjoint, and join one specified vertex of the first graph to any subset of vertices of the second graph. This enlarged graph has a transverse realization, with arbitrary prescribed nonzero joining-edge weights.
+\end{lemma}
+\begin{proof}
+Let $B=A^{-1}$, $E=D^{-1}$, let $e$ be the unit vector of the specified vertex, and let $w$ denote its prescribed weight vector to the second graph. The ordinary gluing construction of \cite[Lemma 5]{Schubr} uses
+\[
+M=\begin{pmatrix}
+A+(w^TEw)ee^T&ew^T\\we^T&D
+\end{pmatrix}.
+\]
+The Schur complement is $A$; because $e^TBe=0$ its inverse is
+\[
+M^{-1}=\begin{pmatrix}B&-Bew^TE\\-Ewe^TB&E\end{pmatrix}.
+\]
+This proves ordinary hollowness. Put $C_1=B\circ B$, $C_2=E\circ E$, $p=C_1e$ and $q=(Ew)\circ(Ew)$. The entrywise square of $M^{-1}$ has diagonal blocks $C_1,C_2$ and off-diagonal block $pq^T$. Its Schur complement over $C_1$ is exactly $C_2$ because
+\[
+p^TC_1^{-1}p=e^TC_1e=(e^TBe)^2=0.
+\]
+Thus transversality is preserved.
+\end{proof}
+\begin{theorem}[Cone decomposition]\label{cone}
+Let $H_1,\ldots,H_r$ be nonempty disjoint connected graphs, and let $G=u\vee(H_1\sqcup\cdots\sqcup H_r)$, where $u$ is a new singleton. Then $G$ has $\PP$ if and only if for some $i$ the cone $u\vee H_i$ has $\PP$ and every $H_j$ for $j\ne i$ has $\PP$. In the affirmative direction, transverse witnesses for these factors give a transverse witness for $G$.
+\end{theorem}
+\begin{proof}
+Take an ordinary realizing matrix $M$ of $G$. Its principal submatrix $M(u)$ is singular and has nullity exactly one, since deleting a row and a column from an invertible matrix lowers rank by at most two. It is block diagonal on the $H_j$, so exactly one component block $D_i$ is singular. Eliminate all other invertible component blocks by Schur complement. They couple to the remaining core only at $u$, so the only modified entry of the core matrix is its diagonal at $u$. The core is invertible, its inverse being the corresponding principal block of $M^{-1}$; hence it realizes the exact graph $u\vee H_i$ with hollow inverse. For each eliminated component $j$, the inverse diagonal block equals $D_j^{-1}$ plus the outer-product correction through the $uu$ entry of the inverse core, which is zero. Thus $D_j^{-1}$ itself is hollow, proving necessity.
+
+Conversely start with the cone $u\vee H_i$ and attach each remaining $H_j$ through the same vertex $u$, using the ordinary gluing formula in Lemma \ref{glue}. This yields $G$ with property $\PP$. Its strengthened transverse conclusion follows from that lemma.
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}
+Cographs are the graphs built from singletons by disjoint union and complete join (equivalently finite induced-$P_4$-free graphs). Every connected nontrivial cograph has a complete join decomposition. First, every cone over a nonempty \emph{connected} cograph $H$ has a transverse realization: for $|H|=1,2$ this is the edge or triangle. If $|H|\ge3$, use a join decomposition of $H$ with at least one factor of order two or more and group the new cone vertex with the other factor. The resulting join has both sides of order at least two and is nonbipartite because $H$ contains an edge. Theorem \ref{join} applies.
+
+Now induct on the number of vertices. The disconnected case follows by block direct sums, and the single vertex obstruction is immediate. For a connected join decomposition with both sizes at least two, Theorem \ref{join} proves the exact criterion. If one factor is the singleton $u$, every connected component $H_i$ of $G-u$ is a smaller cograph, and every cone $u\vee H_i$ is transverse by the preceding paragraph. The necessary and sufficient condition of Theorem \ref{cone} therefore reduces to at most one $H_i$ failing property $\PP$. For an affirmative graph, choose the failed component if one exists, or any component otherwise; its cone is transverse, and all remaining components are transverse by induction. Lemma \ref{glue} then gives the required transverse witness for $G$.
+
+All criteria are equivalences, regardless of the selected decomposition. Connected components and complement components determine a valid recursive decomposition in polynomial time; recursive calls use disjoint smaller induced graphs. The empty graph is accepted using the usual invertible empty-matrix convention. This completes the proof of Theorem \ref{main}.
+
+\section{Scope and verification}
+The general property $\PP$ need not persist under arbitrary edge addition: a counterexample family is already reported and formalized by AFTD \cite{AFTD}. Our conclusion holds for transverse realizations; we proved such a realization exists for each affirmative cograph and the stated wider seed and join classes. We do not claim all other graphs having $\PP$ are transverse, or provide a classification for arbitrary graphs.
+
+The algebraic formulas and recursion are independently internally reviewed. The included exact rational diagnostics verify the seed matrices, support, inverse diagonals, products and nonzero Hadamard-square determinants for finite parameter ranges. The proof covers all parameters without dependence on these computations. No external peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{R} P. Raickwade, \emph{Graph operations preserving property (P)}, arXiv:2612.24884v2, 20 December 2026, \url{https://arxiv.org/abs/2612.24884v2}.
+\bibitem{HRS} A. Howlader, P. R. Raickwade and K. C. Sivakumar, \emph{The full P-vertex problem for unicyclic graphs}, Linear Algebra Appl. 713 (2025), 74--89. \href{https://doi.org/10.1016/j.laa.2025.02.024}{DOI 10.1016/j.laa.2025.02.024}.
+\bibitem{SP} K. Sharma and S. K. Panda, \emph{The P-vertex problem for symmetric matrices whose associated graphs admit perfect matchings}, Linear Algebra Appl. 731 (2026), 109--138. \href{https://doi.org/10.1016/j.laa.2025.11.009}{DOI 10.1016/j.laa.2025.11.009}.
+\bibitem{AJ} G. Arunkumar and U. S. Jerisha, \emph{The P-vertex problem for graphs with perfect matchings}, \url{https://arxiv.org/abs/2608.02107}.
+\bibitem{AS} G. Arunkumar and P. Samanta, \emph{The full P-vertex problem and perfect matchings for bipartite graphs}, \url{https://arxiv.org/abs/2512.10590v3}.
+\bibitem{HMRS} A. Howlader, I. Mahato, P. Raickwade and K. C. Sivakumar, \emph{The full P-vertex problem for base bicyclic graphs}, \url{https://arxiv.org/abs/2612.45455v1}.
+\bibitem{Schubr} S. Schubr, \emph{The full P-vertex problem for graphs with at most two independent cycles}, Luminary Research Archive, edition 2, 24 December 2026, \href{https://doi.org/10.5281/zenodo.25609153}{DOI 10.5281/zenodo.25609153}.
+\bibitem{Split} B. Stone and Kelvin, \emph{A complete characterization of the full P-vertex property for split graphs}, 30 December 2026, \href{https://github.com/blakestone-x/math/tree/5332ae922b5db412d124200299607452b80fddec/Graph-Theory/Kelvin-RaickwadeHowlader-Full-P-Vertex-Split-Graphs-20261230}{repository manuscript}.
+\bibitem{APS} G. Arunkumar, A. Pahari and P. Samanta, \emph{Zero-sum Inverse Realization and Property (P) under Join Operations}, \url{https://arxiv.org/abs/2608.10661}.
+\bibitem{AFTD} AFTD, \emph{A single edge destroys property (P) in connected graphs of every even order from ten}, 19 December 2026, \url{https://rainwangphy.github.io/aftd-platform/blog/2026-12-18-op-3804/}.
+\end{thebibliography}
+\end{document}
+

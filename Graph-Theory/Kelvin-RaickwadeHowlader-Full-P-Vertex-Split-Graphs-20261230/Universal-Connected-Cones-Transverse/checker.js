@@ -1,0 +1,25 @@
+// Exact rational diagnostic for the universal-cone tree construction.
+const Z0=[0n,1n],O=[1n,1n],gcd=(a,b)=>{a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b]}return a||1n}
+function Q(n,d=1n){n=BigInt(n);d=BigInt(d);if(!d)throw Error("zero denominator");if(d<0n){n=-n;d=-d}let g=gcd(n,d);return [n/g,d/g]}
+const plus=(a,b)=>Q(a[0]*b[1]+a[1]*b[0],a[1]*b[1]),neg=a=>[-a[0],a[1]],minus=(a,b)=>plus(a,neg(b)),times=(a,b)=>Q(a[0]*b[0],a[1]*b[1]),over=(a,b)=>Q(a[0]*b[1],a[1]*b[0]),nz=a=>a[0]!==0n
+const zero=(n,m=n)=>Array.from({length:n},()=>Array(m).fill(Z0)),tr=A=>A[0].map((_,j)=>A.map(r=>r[j])),add=(A,B)=>A.map((r,i)=>r.map((x,j)=>plus(x,B[i][j]))),sub=(A,B)=>A.map((r,i)=>r.map((x,j)=>minus(x,B[i][j]))),mul=(A,B)=>A.map(row=>Array.from({length:B[0].length},(_,j)=>row.reduce((v,x,k)=>plus(v,times(x,B[k][j])),Z0))),scale=(A,c)=>A.map(r=>r.map(x=>times(x,c)))
+function inv(A){let n=A.length,C=A.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>i===j?O:Z0)]);for(let k=0;k<n;k++){let j=k;while(j<n&&!nz(C[j][k]))j++;if(j===n)throw Error("singular");[C[k],C[j]]=[C[j],C[k]];let p=C[k][k];C[k]=C[k].map(x=>over(x,p));for(let i=0;i<n;i++)if(i!==k&&nz(C[i][k])){let a=C[i][k];C[i]=C[i].map((x,j)=>minus(x,times(a,C[k][j])))}}return C.map(r=>r.slice(n))}
+let state=1;function rnd(m){state=(state*1664525+1013904223)>>>0;return Math.floor(state/4294967296*m)}
+function tree(n){let A=Array.from({length:n},()=>[]),p=Array.from({length:n-2},()=>rnd(n)),d=Array(n).fill(1);for(let x of p)d[x]++;for(let x of p){let i=d.findIndex(v=>v===1);A[i].push(x);A[x].push(i);d[i]--;d[x]--}let[i,j]=d.map((x,i)=>x===1?i:-1).filter(x=>x>=0);A[i].push(j);A[j].push(i);return A}
+function prune(A){A=A.map(r=>r.slice());let removed=0,S=new Set(A.map((_,i)=>i));for(;;){let branch=[...S].some(i=>A[i].length>=3);if(!branch)break;let arm=null;for(let i of S)if(A[i].length===1){let path=[i],last=i,v=A[i][0];while(A[v].length===2){path.push(v);let w=A[v].find(x=>x!==last);last=v;v=w}if(path.length%2===0){arm={path,v};break}}if(!arm)break;for(let i of arm.path)S.delete(i);A[arm.v]=A[arm.v].filter(i=>!arm.path.includes(i));removed+=arm.path.length}let V=[...S],M=new Map(V.map((v,i)=>[v,i]));return {A:V.map(v=>A[v].filter(x=>S.has(x)).map(x=>M.get(x))),removed}}
+let counts={ordinary_trees:0,transverse_residuals:0,pruned_vertices:0,inverse_entries:0,zero_vertices:0,AB_entries:0};
+function verify(T,transverse){let n=T.length;if(n===1){return}let zs=new Set(),done=new Set();for(let a=0;a<n;a++)if(T[a].length!==2)for(let next of T[a]){let last=a,v=next,path=[];while(T[v].length===2){path.push(v);let w=T[v].find(x=>x!==last);last=v;v=w}let key=[a,v].sort((x,y)=>x-y).join(",");if(done.has(key))continue;done.add(key);for(let k=0;k<path.length;k+=2)zs.add(path[k])}
+let top=[...zs],act=Array.from({length:n},(_,i)=>i).filter(i=>!zs.has(i)),m=act.length,r=top.length+1,ai=new Map(act.map((v,i)=>[v,i]));let comp=Array(m).fill(-1),sizes=[];for(let i=0;i<m;i++)if(comp[i]<0){let j=sizes.length,q=[i];comp[i]=j;for(let v of q)for(let w of T[act[v]])if(ai.has(w)&&comp[ai.get(w)]<0){comp[ai.get(w)]=j;q.push(ai.get(w))}sizes.push(q.length)}if(sizes.length!==r)throw Error("components")
+let L=zero(m),U=zero(m,r),E=zero(m,r),F=zero(r),proj=zero(m);
+for(let i=0;i<m;i++){let deg=0;U[i][comp[i]]=O;for(let v of T[act[i]])if(ai.has(v)){L[i][ai.get(v)]=Q(-1);deg++}L[i][i]=Q(deg);for(let j=0;j<m;j++)if(comp[i]===comp[j])proj[i][j]=Q(1,sizes[comp[i]])}
+for(let j=0;j<r;j++)F[j][0]=Q(2n**BigInt(j),2n**BigInt(r)-1n);
+for(let k=0;k<top.length;k++){let [x,y]=T[top[k]].map(v=>ai.get(v));E[x][k+1]=O;E[y][k+1]=Q(-1);F[comp[x]][k+1]=O;F[comp[y]][k+1]=Q(-1)}
+let f=inv(F),lp=sub(inv(add(L,proj)),proj),X=E.map(row=>row.slice());for(let i=0;i<m;i++){let b=minus(O,over(L[i][i],Q(2)));for(let k=1;k<r;k++)b=minus(b,times(E[i][k],f[k][comp[i]]));if(!nz(b))throw Error("zero cross");X[i][0]=b}
+let FF=mul(tr(U),X);for(let i=0;i<r;i++)for(let j=0;j<r;j++)if(nz(minus(F[i][j],FF[i][j])))throw Error("F");
+let K=zero(r);for(let j=1;j<r;j++)K[0][j]=K[j][0]=O;let M0=mul(mul(tr(f),sub(mul(mul(tr(X),lp),X),K)),f),PS=tr(f).map(row=>row.map(x=>times(x,x))),mu=Array(r).fill(Z0);for(let i=0;i<m;i++)mu[comp[i]]=plus(mu[comp[i]],over(lp[i][i],Q(sizes[comp[i]])));let rhs=mu.map((h,j)=>[plus(h,M0[j][j])]),kd=mul(inv(PS),rhs);for(let j=0;j<r;j++)K[j][j]=kd[j][0];
+let A=[...K.map((row,i)=>[...row,...tr(X)[i]]),...L.map((row,i)=>[...X[i],...row])],B=inv(A),labels=[-1,...top,...act],AB=mul(A,B);if(A.length!==n+1)throw Error("size");
+for(let i=0;i<=n;i++){if(nz(B[i][i]))throw Error("hollow");for(let j=0;j<=n;j++){if(nz(minus(AB[i][j],i===j?O:Z0)))throw Error("AB");counts.AB_entries++;if(i<j){let edge=i===0||T[labels[i]].includes(labels[j]);if(nz(A[i][j])!==edge)throw Error("support");counts.inverse_entries++}}}
+if(transverse)inv(B.map(row=>row.map(x=>times(x,x))));counts.zero_vertices+=top.length;}
+for(let n=2;n<=20;n++)for(let k=0;k<12;k++){let T=tree(n);verify(T,false);counts.ordinary_trees++;let P=prune(T);counts.pruned_vertices+=P.removed;if(P.A.length>=2&&P.A.some(r=>r.length>=3)){verify(P.A,true);counts.transverse_residuals++}}
+console.log(JSON.stringify(counts))
+
