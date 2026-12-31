@@ -1,0 +1,10 @@
+# Verification
+
+Two independent nonauthor analytic reviews: FULL PASS of the entire exact anisotropic convex distance/minimizer theorem, virtual minimum-mode cut-time criterion and endpoint cut-locus sign test. Internal independent review, not external peer review or formal proof-assistant verification.
+
+Both reviewers reconstructed the right-horizontal metric, two exact Cauchy inequalities and angular reconstruction, convexity of squared radii, existence and uniqueness (including strict aggregate concavity), radial Euler equation and interior positivity, Sturm/Wronskian exclusion of zero-endpoint excursions outside the smallest-metric block, exact relation C=4T/J along trajectories from the origin, positive Dirichlet-form factorization before and at virtual first zero, global energy tangent inequality, exact negative direction after first zero even when the minimum block is inactive, and constrained endpoint eigenvalue test. Special cases T=0, inactive minimum block, repeated parameters, unique cut arc at zero eigenvalue and multiple minimizing directions at negative eigenvalue all checked. No numerical assumption.
+
+Direct primary source Šukilović arXiv:2612.48475v1 equations (1)–(3),(10)–(12): normalized geometry, contact structure and reduced normal system. Older directly inspected standard H3 trajectory classification Agapov–Borchashvili 2017, H5 Pavlović arXiv:2512.11155v3 October 12 2026 Equation (15), Theorem 3.1 and Section 3, Pavlović–Šukilović 2404.06586v3 and 2610.40013v1 magnetic/integrability results. No first trajectory classification or ordinary LL cut locus claim.
+
+Final live canonical 652a03d1a5884a650baae95aac7c232e5b8f90d4 exact relevant recursive categories and archive/notes untruncated checked; no analogous LR origin global program/cut criterion located, and rolling recent/older primary searches credited adjacent results. No guaranteed external priority assertion. Scope arbitrary positive normalized anisotropy and endpoints from its centered origin, not arbitrary starting points.
+

@@ -12,3 +12,5 @@ This extends standard-metric radial classifications to every positive metric par
 
 
 [Compiled manuscript (PDF)](paper.pdf)
+
+[Full anisotropic origin distance and exact cut locus](../Kelvin-Sukilovic-Heisenberg-LR-Full-Anisotropic-Origin-Distance-Exact-Cut-Time-Locus-20261231/README.md), with explicit central-axis and isotropic companion.
