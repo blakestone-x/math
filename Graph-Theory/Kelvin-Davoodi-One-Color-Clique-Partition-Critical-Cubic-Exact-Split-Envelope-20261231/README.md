@@ -6,3 +6,7 @@ No all-middle-cost formula, finite-order extremizer classification, simultaneous
 See paper.tex; two source companion preprints were listed in preparation and remain unavailable for direct comparison. No external peer-review acceptance claim.
 
 [Exact first split transition, diffuse extremizer stability and spherical-simplex reduction](Exact-First-Transition-Diffuse-Extremizers-Spherical-Simplex/README.md). The original exact formula holds through c*=(3+√97)/12 and strictly fails beyond. The next branch is not classified.
+
+## Complete all-cost follow-up (December 31, 2026)
+
+[Complete exact phase diagram](Complete-All-Cost-Exact-Phase-Diagram/README.md) now resolves every fixed nonnegative penalty in the one-color quadratic and asymptotic graph profile, including the intermediate range left open above. It contains a nine-page proof, two independent exact interval certificates, the ordered phase thresholds and finite-attainment classification. This extends the prior critical and first-transition results; the distinct complementary two-color conjectures remain open.
