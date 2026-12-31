@@ -1,0 +1,5 @@
+# Attribution and precise scope
+
+The parent continuous stable rank-permuton construction is credited at its immutable repository commit [a245632ebd98ece92f5190064b7c545e6373f64c](https://github.com/blakestone-x/math/commit/a245632ebd98ece92f5190064b7c545e6373f64c). Francis–Winkler, *Permutations from Random Walk*, arXiv:2312.09368v2, https://arxiv.org/abs/2312.09368, studied the recursive-separable/Wiener endpoints and a separate discrete interpolation.
+
+Direct distribution antecedent: *Exact distribution of the product and the quotient of two stable Lévy random variables*, Communications in Nonlinear Science and Numerical Simulation 36 (2016), 204–218, DOI [10.1016/j.cnsns.2015.11.012](https://doi.org/10.1016/j.cnsns.2015.11.012). The stable ratio PDF/CDF in H-function form is established there. The contribution here is recovering stable-index information by three conditioned ordinal samples of the permuton, with exact pairwise index identification and sharp small-gap formulas, not discovery of the generic stable ratio distribution.
