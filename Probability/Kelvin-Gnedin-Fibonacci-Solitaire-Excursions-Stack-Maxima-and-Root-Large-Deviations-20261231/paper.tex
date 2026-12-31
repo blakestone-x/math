@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{The logarithmic maximum stack depth in Fibonacci solitaire\\ and an exact conditional root large-deviation law}
+\author{Kelvin Research}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Fibonacci solitaire on a random deck, the maximum number of unmatched cards during the game has a deterministic logarithmic scale, quite different from a simple random walk's maximum even though their return-time sets agree. We prove an exact exponential rate for the height of a whole excursion and an almost-sure logarithmic law for the entire game maximum. We also give the conditional height frontier for a prescribed initial card near the top of the distribution and a large-deviation principle for that first card under a tall excursion. The elementary proof uses a multitype tree, a nonlinear causal integral recursion, matching finite-block lower and first-moment upper bounds, and renewal estimates. The constant agrees with Pittel's classical ordered recursive tree height constant; the assertions here concern the solitaire excursions and entire game.
+\end{abstract}
+
+\section{The model and results}
+Start with an empty table and independent uniform cards $U_1,U_2,\ldots$ on $[0,1]$. In Fibonacci solitaire, a new card is put on the table if it is lower than every card currently there, or if the table is empty. Otherwise it and the smallest card on the table are paired and discarded. At every step the unmatched cards form a decreasing stack in arrival order. This is exactly the model of Gnedin \cite[\S1]{G}; independent continuous values produce uniform relative ranks and hence the uniform random deck model for every finite prefix.
+
+Write $S_m$ for the number of unmatched cards after $m$ steps and $M_m=\max_{0\le i\le m}S_i$. An excursion begins with a push onto the empty stack and ends at the next return to empty. Let $H$ be the first excursion's maximum stack size and $\tau$ its duration in card steps. Put
+\[
+ c_\star e^{1+c_\star}=1,\qquad c_\star>0.
+\]
+Equivalently $c_\star=W(e^{-1})$ for the positive Lambert $W$ branch. The constant $1/(2c_\star)$ is approximately $1.79556$ and is the same numerical constant as in Pittel's ordered recursive tree height theorem \cite{Pittel}.
+
+\begin{theorem}\label{main}
+The excursion height satisfies
+\[
+ \lim_{h\to\infty}\frac{\log\Prob(H\ge h)}h=-c_\star.
+\]
+The entire-game maximum satisfies
+\[
+ \lim_{m\to\infty}\frac{M_m}{\log m}=\frac1{2c_\star}\qquad\text{almost surely}.
+\]
+In particular the normalized maximum for a uniformly shuffled finite $m$-card deck converges in probability to the same constant.
+\end{theorem}
+
+Define the transformed initial card $Y=-\log(1-U_1)$, which has the exponential distribution of rate one. Let $g_j(y)$ be the probability of reaching a stack depth of $j+1$ in an excursion beginning with initial transformed card $y$. The construction below defines this for every $y\ge0$.
+
+\begin{theorem}\label{frontier}
+For each $c>0$,
+\[
+ \lim_{j\to\infty}\frac1j\log g_j(cj)=\min(0,c+1+\log c).
+\]
+For $c>c_\star$, $g_j(cj)\to1$ exponentially fast, while for $0<c<c_\star$ it tends to zero exponentially fast. No limit probability at $c=c_\star$ is asserted.
+
+Conditional on $H\ge j+1$, the variables $Y/j$ satisfy a large-deviation principle on $[0,\infty)$ with speed $j$ and good rate function
+\[
+ I(c)=
+ \begin{cases}
+ \max(c,-1-\log c)-c_\star,&c>0,\\
+ +\infty,&c=0.
+ \end{cases}
+\]
+In particular $Y/j\to c_\star$ in conditional probability, with exponentially small probabilities of deviations by any fixed positive amount.
+\end{theorem}
+
+\section{Excursion tree and exact causal recursion}
+Every unmatched push creates a vertex and its parent is the previous top card, if any. The root is the first card. Pops conclude the descendants of that vertex in depth-first order. Given a node whose card is $x<1$, every new trial pops it with probability $1-x$, or produces a child with probability $x$. Upon the completion of that child's subtree the node resumes the same trials. Equivalently, give each node independent uniforms, stop its trials at the first draw above $x$, generate an ordered geometric number of children
+\[
+ \Prob(G_x=k)=(1-x)x^k,\quad k\ge0,
+\]
+and assign the children independent uniform card values on $[0,x)$ conditional on their count. A depth-first exploration of these arrays exposes independent uniforms sequentially, since the next as-yet-unrevealed draw is chosen using only previously revealed draws; it follows the actual solitaire rule. We verify tree finiteness below, so this description does not assume an unproved return.
+
+Use the coordinate $y=-\log(1-x)$ and define the positive integral operator
+\[
+ Tf(y)=e^y\int_0^y e^{-s}f(s)\,ds
+      =\int_0^y e^u f(y-u)\,du.
+\]
+This is the conditional expected sum of $f$ over child types, by the geometric-child mean $x/(1-x)$ and the conditional uniform child values. The expected population in generation $j$ at initial coordinate $y$ is $T^j1(y)$, with $T^01=1$. Iterating the convolution gives for $j\ge1$
+\begin{equation}\label{linear}
+ T^j1(y)=\frac{e^y}{(j-1)!}\int_0^y e^{-s}(y-s)^{j-1}\,ds
+ \le \frac{e^y y^j}{j!}.
+\end{equation}
+Thus the sum of all expected generation sizes is finite for every finite $y$. The tree and the corresponding excursion are almost surely finite at each such root type.
+
+The probability $g_j(y)$ that generation $j$ is reached (root is generation zero) satisfies
+\begin{equation}\label{rec}
+ g_0=1,\qquad g_j=\frac{Tg_{j-1}}{1+Tg_{j-1}}\quad(j\ge1).
+\end{equation}
+Indeed no successful child has probability
+\[
+ \frac{1-x}{1-x+\int_0^x g_{j-1}(-\log(1-u))\,du},
+\]
+by summing the geometric offspring distribution and independence of child subtrees. The same recursion holds for $x=0$, where no nonroot generation is reached. Each $g_j$ is nondecreasing in $y$ (the integral $Tf$ is nondecreasing for nonnegative $f$), and $g_j$ is nonincreasing in $j$ by nested height events. Since the initial coordinate has density $e^{-y}$ and the stack depth is the number of vertices along the active root path,
+\begin{equation}\label{root}
+ \Prob(H\ge j+1)=\int_0^\infty e^{-y}g_j(y)\,dy.
+\end{equation}
+
+\section{Matching height-tail estimates}
+The recursion and \eqref{linear} give $g_j(y)\le \min(1,e^y y^j/j!)$. Splitting \eqref{root} at $c_\star j$ yields
+\[
+ \Prob(H\ge j+1)\le\frac{(c_\star j)^{j+1}}{(j+1)!}+e^{-c_\star j}.
+\]
+Stirling's formula and $1+\log c_\star=-c_\star$ give the desired upper log rate.
+
+For the lower bound, first observe for each fixed $c>0$ that
+\begin{equation}\label{growth}
+ \lim_{m\to\infty}m^{-1}\log T^m1(cm)=c+1+\log c.
+\end{equation}
+Indeed the upper bound is \eqref{linear} and a matching exponential lower bound follows by integrating in that formula over $0\le s\le1$ for $cm>1$, replacing $cm-s$ by $cm-1$, and applying Stirling again.
+
+Fix $c>c_\star$. Choose a large block length $m$ and $\delta\in(0,1)$ so that
+\[
+ (1-\delta)^mT^m1(cm)>1 .
+\]
+The elementary inequality $z/(1+z)\ge\min(\delta,(1-\delta)z)$ holds for nonnegative $z$. Choose $\epsilon\in(0,\delta]$ small enough that
+\[
+ \epsilon(1-\delta)^k\max_{0\le y\le cm}T^k1(y)\le\delta
+ \quad(0\le k\le m).
+\]
+This is possible for the finitely many finite maxima.
+
+If at some generation $l$ the profile $g_l$ is at least $\epsilon$ on $[a,\infty)$, restrict the convolution integral at $a+u$ to the interval $[a,a+u]$. The restricted convolution is exactly $T$ acting on the shifted profile. Induction with the scalar inequality shows
+\[
+ g_{l+k}(a+u)\ge\epsilon(1-\delta)^kT^k1(u)
+ \quad(0\le u\le cm,\ 0\le k\le m).
+\]
+The upper cutoff by $\delta$ never binds these lower profiles, by the choice of $\epsilon$. In particular $g_{l+m}(a+cm)\ge\epsilon$, and monotonicity extends it to $[a+cm,\infty)$. Starting from $g_0=1$ and repeating blocks gives $g_{rm}(y)\ge\epsilon$ on $[rcm,\infty)$. For arbitrary $j$, let $r=\lceil j/m\rceil$; then $g_j\ge g_{rm}$, and \eqref{root} gives
+\[
+ \Prob(H\ge j+1)\ge\epsilon e^{-rcm}.
+\]
+The lower logarithmic rate is at least $-c$. Letting $c\downarrow c_\star$ proves the first assertion of Theorem~\ref{main}.
+
+\section{The conditional frontier and initial-card deviations}
+Let $\phi(c)=\min(0,c+1+\log c)$. The upper log bound for $g_j(cj)$ follows from \eqref{linear} and $g_j\le1$.
+
+For the lower bound take $0<c'<\min(c,c_\star)$ and a fixed $\delta\in(0,1)$. Choose large $m$ so that
+\[
+ r=(1-\delta)^mT^m1(c'm)<1.
+\]
+The same finite-block argument works with shrinking amplitudes. Choose $\epsilon>0$ as before (now on $[0,c'm]$). If $g_{lm}$ is at least $\epsilon r^l$ on $[lc'm,\infty)$, use this amplitude instead of $\epsilon$ in the preceding induction. It is no larger than $\epsilon$, hence all lower profiles remain below $\delta$. After $m$ steps the amplitude is at least $\epsilon r^{l+1}$ at coordinate $(l+1)c'm$, and at every larger coordinate by monotonicity. This proves the claim by iteration. For arbitrary $j$, set $l=\lceil j/m\rceil$ and note $lc'm\le cj$ for large $j$. Therefore
+\[
+ \liminf_{j\to\infty}j^{-1}\log g_j(cj)\ge m^{-1}\log r.
+\]
+Let $m\to\infty$, $\delta\downarrow0$ and $c'\uparrow\min(c,c_\star)$; \eqref{growth} gives the claimed lower bound $\phi(c)$.
+
+When $c>c_\star$, choose $c_0\in(c_\star,c)$ and use the positive-amplitude block bound proved earlier with speed $c_0$: $g_{j-1}(s)\ge\epsilon$ for all $s\ge c_0(j-1)+O(1)$. The convolution at $cj$ is at least $\epsilon(\exp(cj-c_0(j-1)-O(1))-1)$. Consequently $1-g_j(cj)=1/(1+Tg_{j-1}(cj))$ decays exponentially. For $c<c_\star$, the strictly negative log rate already gives exponential decay.
+
+The unnormalized density of $Y/j$ jointly with $H\ge j+1$ is $j e^{-jc}g_j(jc)$ at $c\ge0$. On a finite positive interval $[a,b]$, monotonicity in $c$ and exponential integration bound its logarithmic mass rate between $-b+\phi(a)$ and $-a+\phi(b)$ (constant interval length contributes only a subexponential factor). Subdivide any compact positive interval into arbitrarily short intervals. Continuity of $\phi$ gives the compact closed-set upper bound with exponent $\sup(-c+\phi(c))$; taking short intervals around any positive point in an open set gives its lower bound.
+
+Near zero,
+\[
+ \int_0^{\eta j}e^{-y}g_j(y)\,dy\le\frac{(\eta j)^{j+1}}{(j+1)!},
+\]
+whose upper exponential rate $1+\log\eta$ tends to $-\infty$ as $\eta\downarrow0$. The mass beyond $Cj$ is bounded by $e^{-Cj}$, so the large positive tail is exponentially tight as well. The normalizer in \eqref{root} has logarithmic rate $-c_\star$, by the first part of Theorem~\ref{main}. Combining the compact bounds with the two tails establishes the full conditional large-deviation principle with rate $c-\phi(c)-c_\star=I(c)$. This function has compact level sets and its unique zero is $c_\star$, which proves the final assertion of Theorem~\ref{frontier}.
+
+\section{The maximum over a deterministic deck length}
+The pairs $(\tau_i,H_i)$ of excursion durations and heights are identically distributed independent pairs, by regeneration at the empty stack and fresh cards. We do not assume that duration and height are independent in the same excursion.
+
+By Gnedin \cite[Theorem 1 and \S2]{G}, the set of empty times has the distribution of the zero times of a simple symmetric random walk, and hence
+\[
+ \Prob(\tau_1>2n)=\binom{2n}{n}4^{-n}\asymp n^{-1/2}.
+\]
+In particular $\Prob(\tau_1>m)\asymp m^{-1/2}$ and $\E[\tau_1\mathbf1_{\{\tau_1\le m\}}]\le C\sqrt m$ for integer $m\ge1$, using the sum of the tail bound.
+
+Let $N_m=\max\{k:\sum_{i=1}^k\tau_i\le m\}$. For $0<\epsilon<1/2$, put $K_+=\lceil m^{1/2+\epsilon}\rceil$, $K_-=\lfloor m^{1/2-\epsilon}\rfloor$. Then
+\[
+ \Prob(N_m\ge K_+)\le (1-\Prob(\tau_1>m))^{K_+}
+ \le e^{-c_1m^\epsilon}
+\]
+for large $m$, with a constant $c_1>0$. Conversely a union bound for durations exceeding $m$ followed by the truncated first-moment bound gives
+\[
+ \Prob(N_m<K_-)\le
+ K_-\Prob(\tau_1>m)+m^{-1}K_-\E[\tau_1\mathbf1_{\{\tau_1\le m\}}]
+ \le C m^{-\epsilon}.
+\]
+Both bounds are summable on the dyadic sequence $m=2^k$. Almost surely the renewal count lies between the two deterministic bounds eventually along that sequence.
+
+There is a pathwise sandwich
+\[
+ \max_{i\le N_m}H_i\le M_m\le\max_{i\le N_m+1}H_i ,
+\]
+where the maximum of an empty family is zero. Put $a=1/(2c_\star)$, fix $0<\eta<a$ and choose $\epsilon,\delta>0$ sufficiently small so that
+\[
+ (c_\star-\delta)(a+\eta)>\tfrac12+\epsilon,\qquad
+ (c_\star+\delta)(a-\eta)<\tfrac12-\epsilon .
+\]
+For $h_+=\lceil(a+\eta)\log m\rceil$, the union bound and the excursion tail give
+\[
+ \Prob\left(\max_{i\le K_++1}H_i\ge h_+\right)
+ \le (K_++1)e^{-(c_\star-\delta)h_+}
+\]
+for large $m$, summable over dyadics. For $h_-=\lfloor(a-\eta)\log m\rfloor$, independence of different excursion heights gives
+\[
+ \Prob\left(\max_{i\le K_-}H_i<h_-\right)
+ \le \exp\{-K_-e^{-(c_\star+\delta)h_-}\},
+\]
+also dyadically summable. Combining with the count and sandwich bounds, the Borel--Cantelli lemma yields the almost-sure lower and upper limits along dyadics by taking a countable sequence $\eta\downarrow0$. Monotonicity of $M_m$ and the ratio of adjacent dyadic logarithms tending to one extends the limit to all integer $m$. This proves Theorem~\ref{main}.
+
+\section{Prior work and scope}
+Fibonacci solitaire itself is due to Gnedin--Kerov \cite{GK}, preceded by their Young--Fibonacci graph analysis \cite{GK0}; Gnedin \cite{G} gives the zero-set/return-time identity used here, and the relation of final singleton count to permutation odd cycles. The maximum unmatched count during the game is not the final singleton count. The constant $1/(2c_\star)$ is the classical ordered recursive tree height constant of Pittel \cite{Pittel}, not newly claimed as a tree-height constant. A separate companion establishes an exact preferential-attachment tree connection for the whole solitaire excursion conditional on duration. The present paper gives elementary direct proofs for the unconditional excursion height tail, conditional root frontier and large deviations, and the maximum during an entire deterministic-length game. It does not answer the source's distinct Section 7 bijection questions or claim a centered limiting law.
+
+Searches of accessible recent and older primary literature did not locate these exact solitaire statements. The full text of the 2002 paper was not available to us; its publisher abstract concerns final output configurations and their asymptotics. Thus priority remains provisional. The proofs have received independent internal mathematical scrutiny, not external refereeing or formal proof-assistant certification.
+
+\begin{thebibliography}{9}
+\bibitem{G} A. Gnedin, Fibonacci solitaire and the arcsine law, arXiv:2612.48148v1, 30 December 2026, \url{https://arxiv.org/abs/2612.48148}.
+\bibitem{GK} A. Gnedin, S. Kerov, Fibonacci solitaire, Random Structures \& Algorithms 20 (2002), 71--88, \href{https://doi.org/10.1002/rsa.1028}{doi:10.1002/rsa.1028}.
+\bibitem{GK0} A. Gnedin, S. Kerov, The Plancherel measure of the Young--Fibonacci graph, Math. Proc. Cambridge Philos. Soc. 129 (2000), 433--446.
+\bibitem{Pittel} B. Pittel, Note on the heights of random recursive trees and random $m$-ary search trees, Random Structures \& Algorithms 5 (1994), \href{https://doi.org/10.1002/rsa.3240050207}{doi:10.1002/rsa.3240050207}.
+\end{thebibliography}
+\end{document}
+

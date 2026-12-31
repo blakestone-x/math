@@ -1,0 +1,6 @@
+# Verification
+
+Independent nonauthors reconstructed the Cox exponential mixture, local geometric offspring and global race, uniform PORT sibling order, conditional root law, marked forest generating functions, conditional winning maximum and finite losing-prefix recurrences. A second independent route gives the direct finite first-return deck / PORT plus perfect matching bijection and the continuous coordinate density ∏(1−x_i), preserving all original sibling order and sorted marks. Exact independent Node checker enumerated all permutations of even deck size through 10 cards (3,669,866 permutations total), first-return counts 1, 3, 45, 1,575, 99,225, and full Cartesian product uniqueness for tree/matching pairs. Numerical evidence is not needed for the proof.
+
+Source Gnedin arXiv:2612.48148v1 gives the solitaire model and return law. Pittel 1994 exact PORT height constant and Pain–Sénizergues 2101.01156v2 §1.3 fixed-size correction explicitly credited, as are classical enumeration and exponential order-statistic identities. Gnedin–Kerov 2002 publisher abstract accessible, full text unavailable. Current exact live repository and archive gate negative. Internal mathematical review, not external refereeing or formal proof certification.
+
