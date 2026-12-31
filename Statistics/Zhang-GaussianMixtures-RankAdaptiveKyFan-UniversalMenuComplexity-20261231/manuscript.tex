@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Frob}{\mathrm F}
+\title{Simultaneous rank-adaptive spectral compression\\and optimal universal projection menus for Gaussian mixtures}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed number of Gaussian mixture atoms in arbitrary dimension, a
+common rank-$r$ projection preserves all pairwise mean differences and
+a constant fraction of the individually optimal rank-$r$ Frobenius
+energy of every pairwise covariance difference. This yields sharp
+dimensional factors for covariance and the anisotropic transport
+metric. The rank-one operator-norm result is already established in
+our companion work. The new rank tradeoff also yields a complexity
+theorem: universal fixed menus of rank-$r$ projections have logarithmic
+size of order $dr$ in the low-rank regime at fixed achievable
+approximation quality. The lower bound uses a random balanced-sign
+covariance orientation. A single adaptive projection can accomplish
+what a nonadaptive menu requires exponentially many choices to guarantee.
+\end{abstract}
+
+\section{Problem and antecedents}
+Haocheng Zhang \cite[Section 4.1, equation (5)]{Zhang} uses a common
+scalar projection preserving all nonzero pairwise mean and covariance
+differences of two finite Gaussian mixing laws. Section 10 asks for
+quantitative dimension dependence of this projection and the moment fit.
+Our companion result \cite{Kelvin}, in its section on a dimension-free
+common projection, already establishes the scalar projection with
+dimension-independent operator-norm covariance and mean constants.
+Its Frobenius conversion is sharp by an isotropic covariance
+difference. That scalar result is not a new contribution here.
+We quantify the rank tradeoff relative to the individually best
+covariance compression, and establish the cost of a universal menu
+that must work without seeing the atoms. We address the deterministic
+projection subproblem, not the separate dimension dependence of
+statistical moment fitting or unrestricted maximum likelihood.
+
+\section{Optimal adaptive rank tradeoff}
+
+For symmetric $A\in\R^{d\times d}$, let
+$|\lambda_1(A)|\ge\cdots\ge|\lambda_d(A)|$ be its absolute eigenvalues
+and put
+\[
+ K_r(A)=\left(\sum_{j=1}^{r}\lambda_j(A)^2\right)^{1/2},
+ \qquad 1\le r\le d.
+\]
+This is the truncated singular-value energy:
+$K_1=\|\cdot\|_\op$, $K_d=\|\cdot\|_\Frob$, and
+$K_r(A)\ge\sqrt{r/d}\,\|A\|_\Frob$.
+For every orthogonal rank-$r$ projection $P$,
+$\|PAP\|_\Frob\le\|PA\|_\Frob\le K_r(A)$ by the
+largest-eigenvalue trace principle applied to $A^2$.
+Equality holds for a projection onto $r$ top absolute-eigenvectors,
+so $K_r$ is exactly the optimal individual compression energy.
+
+\begin{theorem}[Common adaptive rank-$r$ projection]\label{th:adaptive}
+For each $m\ge2$ there is a constant $c_m>0$, independent
+of $d,r$, such that for any $m$ atoms
+$(\mu_i,\Sigma_i)$ with $\mu_i\in\R^d$ and symmetric $\Sigma_i$,
+there is a rank-$r$ orthogonal projection $P$ satisfying simultaneously
+for all pairs
+\begin{align*}
+ \|P(\mu_i-\mu_j)\|_2&\ge c_m\|\mu_i-\mu_j\|_2,\\
+ \|P(\Sigma_i-\Sigma_j)P\|_\Frob&\ge c_m K_r(\Sigma_i-\Sigma_j).
+\end{align*}
+In particular the covariance Frobenius retention factor is at least
+$c_m\sqrt{r/d}$, and the source metric
+$\rho((\mu,\Sigma),(\nu,\Xi))=\|\mu-\nu\|_2+
+\sqrt{\|\Sigma-\Xi\|_\Frob}$
+is retained up to a constant depending only on $m$ times $(r/d)^{1/4}$.
+The dimensional powers $1/2$ and $1/4$ are optimal uniformly in $d,r$,
+even for two centered atoms in any fixed nondegenerate covariance box.
+\end{theorem}
+
+\begin{proof}
+Write $q=\binom m2$ and omit zero differences.
+If $r\ge4q$, let $k=\lfloor r/(2q)\rfloor\ge r/(4q)$.
+Span every pairwise mean difference and, for each nonzero covariance
+difference $A$, its top $k$ orthonormal absolute-eigenvectors.
+The span has dimension at most $q+qk\le r$.
+Extend it to an $r$-dimensional subspace with projection $P$.
+All mean differences are preserved exactly. Each chosen eigenvector
+$u$ of $A$ has $PAPu=Au$ because $u$ belongs to the subspace.
+Thus
+\[
+ \|PAP\|_\Frob\ge K_k(A)\ge
+ \sqrt{k/r}\,K_r(A)\ge \frac{K_r(A)}{2\sqrt q}.
+\]
+
+For $r<4q$ recall the exact scalar argument of \cite{Kelvin}.
+Let $S$ span all nonzero mean differences and one eigenvector
+attaining the operator norm of each nonzero covariance difference.
+Its dimension is at most $2q$. Compression to $S$ preserves
+the mean norms and covariance operator norms. Normalize each form
+by its respective norm. The product of the finitely many nonzero
+linear and quadratic forms is a nonzero polynomial, hence some unit
+vector avoids all their zeros. The maximum over the unit sphere of
+the minimum absolute normalized evaluation is continuous in the list
+of forms and strictly positive. Compactness over normalized lists
+of bounded length and dimension gives a uniform positive lower
+bound depending only on $m$. Empty lists require no constraint.
+Thus a common line preserves the mean and operator norms to a constant
+factor. Extend the line to an $r$-dimensional subspace. Frobenius
+compression norm cannot decrease because compression to the smaller
+subspace is a matrix block in the larger compression, and
+$K_r(A)\le\sqrt r\,\|A\|_\op\le 2\sqrt q\,\|A\|_\op$.
+This proves the adaptive bound at small ranks.
+
+The metric assertion follows by taking square roots in the covariance
+bound. For sharpness take centered atoms with covariances $vI$ and
+$(v+\eta)I$, where $v,v+\eta$ lie strictly inside the prescribed
+nondegenerate spectral interval. Every rank-$r$ covariance compression
+has energy $\eta\sqrt r$, versus the full norm $\eta\sqrt d$.
+Taking square roots gives exactly the metric factor $(r/d)^{1/4}$.
+\end{proof}
+
+An explicit quantitative form follows by taking a standard Gaussian
+$g$ on the dimension-$s$ space $S$ just used. Then
+$\mathbb P(\|g\|^2>4s)\le1/4$.
+Every normalized mean evaluation is standard normal, with
+$\mathbb P(|g^Tx|\le t)\le Ct$. For an operator-normalized
+compressed covariance form, condition on all coordinates except a
+top absolute-eigenvector coordinate. Its value is $\lambda Z^2+a$
+with $|\lambda|=1$ and $Z$ standard normal. The set
+$\{z:|\lambda z^2+a|\le t\}$ has length at most $C\sqrt t$,
+uniformly in $a$, giving conditional small-ball bound $C\sqrt t$.
+A union bound over at most $q$ forms of each type gives positive
+probability of mean evaluations at least $c/q$, covariance evaluations
+at least $c/q^2$, and $\|g\|\le2\sqrt{s}$. Normalize $g$.
+Since $s\le2q$, the mean and operator-norm scalar constants are at
+least absolute constants times $q^{-3/2}$ and $q^{-3}$ respectively.
+The small-rank extension therefore permits the choice
+$c_m\ge c q^{-7/2}$ for an absolute $c>0$.
+No optimal dependence on $m$ is asserted.
+
+\section{Universal menu complexity}
+
+A universal menu is a finite list of rank-$r$ orthogonal projections
+chosen independently of the input atoms. Success for an atom list
+means that one menu member satisfies both pairwise inequalities
+simultaneously. Denote by $N_{d,r,m}(c)$ the minimum menu cardinality
+for the two inequalities of Theorem~\ref{th:adaptive} with factor $c$.
+
+\begin{theorem}[Sharp low-rank universal menu complexity]\label{th:menu}
+For every fixed $m\ge2$ there is an achievable constant $c_m'>0$
+such that
+\[
+ N_{d,r,m}(c_m')\le \exp(C_m dr)\qquad(1\le r\le d).
+\]
+Conversely, for each fixed $c>0$, there are $\delta_c,b_c>0$
+such that any universal menu ensuring even the weaker covariance
+retention $c\sqrt{r/d}\|A\|_\Frob$ for every single covariance
+difference must contain at least $\exp(b_c dr)$ projections
+whenever $d$ is sufficiently large and $1\le r\le\delta_c d$.
+The lower bound holds within every fixed nondegenerate positive
+definite covariance box. In particular at $c=c_m'$ the optimal
+logarithmic menu size has order $dr$ in this low-rank regime.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Grassmannian metric entropy is classical \cite{Szarek,Pajor};
+the following elementary bound suffices. The real $d\times r$
+orthonormal frames lie in the unit operator-norm ball in the
+ambient $dr$-dimensional space. A maximal $\varepsilon$-separated
+set is an $\varepsilon$-net and contains at most
+$(1+2/\varepsilon)^{dr}$ points by packing disjoint ambient norm
+balls of radius $\varepsilon/2$ into the ball of radius
+$1+\varepsilon/2$. Use the projections $WW^T$ of this frame net.
+
+If $P=UU^T$ is the adaptive projection and $Q=WW^T$ the
+approximating menu projection, then $\|P-Q\|_\op\le2\varepsilon$.
+The mean perturbation is at most $\|P-Q\|_\op\|x\|_2$.
+For covariance matrices let $M=P-Q$ and write
+$PAP-QAQ=MAP+QAM$.
+Because $\operatorname{rank}M\le2r$ and
+$M^TM\preceq\|M\|_\op^2\Pi$ for the projection $\Pi$
+onto the range of $M^T$,
+\[
+ \|MA\|_\Frob^2
+ \le \|M\|_\op^2\operatorname{tr}(A^T\Pi A)
+ \le \|M\|_\op^2K_{\min(2r,d)}(A)^2.
+\]
+The transpose gives the same bound for $AM$. Hence
+\[
+ \|PAP-QAQ\|_\Frob
+ \le 2\sqrt2\|P-Q\|_\op K_r(A),
+\]
+using $K_{\min(2r,d)}\le\sqrt2 K_r$.
+Choose $\varepsilon=c_m/(16\sqrt2)$, with $c_m\le1$.
+The adaptive guarantees transfer to the menu with quality
+$c_m'=c_m/2$. Logarithms of the net cardinality prove the bound.
+\end{proof}
+
+\begin{proof}[Lower bound]
+Fix $d\ge4$ and let $D$ be diagonal with $\lfloor d/2\rfloor$
+entries $+1$, the same number $-1$, and zero if $d$ is odd.
+Thus $\operatorname{tr}D=0$, $\|D\|_\op=1$ and
+$\|D\|_\Frob^2\ge d-1$. Let $U$ be Haar on $SO(d)$
+and $A=UDU^T$. Its law is invariant under $O(d)$
+conjugation because a diagonal reflection commuting with $D$
+can toggle the determinant in a conjugation representative.
+
+Fix a rank-$r$ projection $P$. Rotational invariance reduces
+$f(U)=\|PUDU^TP\|_\Frob$ to the upper-left $r\times r$
+compression. Uniform-sphere fourth moments give
+\[
+ \mathbb EA_{ii}^2=
+ \frac{2\operatorname{tr}D^2+(\operatorname{tr}D)^2}{d(d+2)}
+ \le\frac2d .
+\]
+Indeed $\mathbb Ex_i^4=3/[d(d+2)]$ and
+$\mathbb Ex_i^2x_j^2=1/[d(d+2)]$ for $i\ne j$.
+Because $\sum_{i,j}A_{ij}^2=\operatorname{tr}D^2\le d$
+and off-diagonal entries are exchangeable,
+$\mathbb EA_{ij}^2\le1/(d-1)$ for $i\ne j$.
+Consequently
+\[
+ \mathbb Ef\le\sqrt{\mathbb Ef^2}
+ \le \sqrt{2r/d+r(r-1)/(d-1)}\le 2r/\sqrt d.
+\]
+The function $f$ is $2$-Lipschitz for the unnormalized
+Hilbert--Schmidt metric on $SO(d)$: orthogonal compression is a
+contraction and $\|UDU^T-VDV^T\|_\Frob\le2\|U-V\|_\Frob$.
+Meckes \cite[Theorem 5.17]{Meckes} therefore yields
+\[
+ \mathbb P(f\ge\mathbb Ef+t)\le
+ \exp\left(-\frac{(d-2)t^2}{96}\right).
+\]
+The target $c\sqrt{r/d}\|A\|_\Frob$ is at least
+$(c/\sqrt2)\sqrt r$. If $r\le\delta_c d$ for
+$\delta_c=\min(1/4,c^2/64)$, then
+$\mathbb Ef\le (c/(2\sqrt2))\sqrt r$.
+Thus each fixed projection succeeds with probability
+at most $\exp(-b_c dr)$ for some $b_c>0$.
+The union bound for $N$ fixed projections bounds the
+probability of at least one success by $N\exp(-b_c dr)$.
+For a universal menu this probability is one, proving the lower bound.
+
+For an arbitrary covariance box $lI\preceq\Sigma\preceq uI$
+with $l<u$, choose $v\in(l,u)$ and fixed small $\eta>0$
+with $v\pm\eta\in(l,u)$. Centered atoms with covariances
+$vI$ and $vI+\eta A$ satisfy the restrictions.
+The difference $\eta A$ has the same homogeneous retention test.
+Thus the lower bound holds even for two valid Gaussian mixture
+atoms. In the low-rank range $r\le d-1$, $K_r(A)=\sqrt r$,
+so it also applies to the stronger truncated-energy target.
+\end{proof}
+
+\section{Interpretation and scope}
+The adaptive tradeoff is instance-dependent: the projection uses
+extremal eigenspaces of the presented covariance differences.
+A universal menu chosen in advance faces an exponential obstruction
+at fixed quality in the stated low-rank regime. The lower bound is
+about the covariance success test, not Grassmannian covering numbers
+alone. The exact scalar existence result is credited to
+\cite{Kelvin}. Our additions are the rank-$r$ simultaneous
+truncated-energy approximation and matching low-rank universal
+menu complexity. We do not claim optimal $m$ dependence, a matching
+lower bound outside the given low-rank range, or high-dimensional
+statistical minimax performance.
+
+\begin{thebibliography}{9}
+\bibitem{Zhang} H. Zhang, \emph{Minimax Wasserstein Rates for
+Gaussian Mixtures with Component-Specific Covariances},
+arXiv:2612.49006v1 (2026), Sections 4.1 and 10.
+\bibitem{Kelvin} B. Stone, \emph{Sharp robust Wasserstein rates
+for component-specific Gaussian mixtures}, 31 December 2026,
+\href{https://github.com/blakestone-x/math/tree/f6977130beb28115c12d882626055a3c30817cc5/Statistics/Kelvin-Zhang-Component-Specific-Gaussian-Mixtures-Robust-Halfspace-Minimax-20261231}{companion manuscript}.
+\bibitem{Szarek} S. J. Szarek, \emph{Metric entropy of homogeneous
+spaces}, arXiv:math/9701213, Theorem 8.
+\bibitem{Pajor} A. Pajor, \emph{Metric entropy of the Grassmann
+manifold}, 1998.
+\bibitem{Meckes} E. S. Meckes, \emph{The Random Matrix Theory
+of the Classical Compact Groups}, Cambridge University Press,
+2019, Theorem 5.17.
+\end{thebibliography}
+\end{document}

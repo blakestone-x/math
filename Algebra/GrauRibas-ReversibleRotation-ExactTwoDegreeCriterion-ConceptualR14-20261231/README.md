@@ -5,3 +5,5 @@ An exact overlap criterion for truncated tensor algebras with rotation-invariant
 [Read the paper](manuscript.pdf) · [LaTeX](manuscript.tex)
 
 The criterion addresses the top-two homogeneous-degree case of Section 11(3), not arbitrary low-degree monomial relations or the minimum-order problem. R14 itself and its known order and failure of S2 are due to Grau Ribas.
+
+**Formal proof:** [Lean 4 conceptual reversibility of the literal R14 source ring](Lean/README.md), including its exact two-sided ideal, quotient equivalence and order 2^14. The formal proof uses the graded nondecomposable-penultimate sufficient criterion rather than enumerating ring-element pairs.
