@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.83in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{Rigorous finite-temperature subharmonic order in an explicit underdamped Floquet--Langevin model}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Machado, Zhuang, Yao and Zaletel embedded the $\pi$-Toom cellular automaton in continuous-time classical Floquet--Langevin dynamics, with numerical evidence for robust discrete time-crystalline order. We give a rigorous realization using a modified smooth spatial potential with a harmonic baseline and bounded nonlinear forces. A deterministic healthy-box comparison transfers Toom majority dynamics to the oscillator system. Uniform exponential sparsity of the associated fault certificates follows from a weighted-sum estimate for independent Brownian block increments, even though oscillator errors themselves are correlated. At every sufficiently low positive temperature, the infinite-volume stroboscopic process has two distinct probability measures exchanged by one Floquet period. Their stationary mixture has nondecaying, period-doubled sign correlation. The order also persists along ordered initial trajectories under small bounded local force perturbations, including time-dependent symmetry-breaking forces. The proof concerns the explicit engineered model below, not the original quartic numerical model or its actual sign-error sparsity conjecture.
+\end{abstract}
+
+\section{Background and statement}
+Machado, Zhuang, Yao and Zaletel \cite{MZ} implement discrete-time error-correcting cellular automata by a local Hamiltonian with two sets of continuous oscillator variables coupled to Langevin baths. Their $\pi$-Toom implementation gives numerical evidence for finite-temperature time-crystalline order and for the dependent-error sparsity condition required in Toom's theorem. They explicitly leave a rigorous bound open. A review \cite{RMP} similarly asks whether rigorous probabilistic cellular-automaton stability transfers to such continuous microscopic dynamics. We follow their memory/output oscillator construction but modify the potentials so that deterministic safe boxes and a controlled noise envelope are available.
+
+\begin{theorem}
+There exists a translation-invariant, finite-range, periodically driven Hamiltonian on $\mathbb Z^2$, with two scalar unit-mass oscillators $A,B$ at each site, smooth spatial potentials and a fixed period $2L$, coupled to independent underdamped Langevin baths of positive temperature $\theta$ and damping $2$, such that the following holds for all sufficiently small $\theta>0$.
+
+Starting from either ordered state $q_{A,x}=q_{B,x}=\sigma$, $p_{A,x}=p_{B,x}=0$, $\sigma\in\{-1,1\}$, the infinite-volume solution satisfies
+\[
+\sup_{x\in\mathbb Z^2,\ n\ge0}
+\PP\big(\operatorname{sgn}q_{A,x}(2nL)\ne(-1)^n\sigma\big)
+\le \varepsilon_*(\theta),\qquad \varepsilon_*(\theta)\longrightarrow0
+\quad(\theta\downarrow0).
+\]
+This conclusion holds uniformly under sufficiently small bounded deterministic additional forces of finite range, uniformly Lipschitz in state and measurable in time, even when the forces break the drive symmetry.
+
+For the periodic model (including such perturbations if periodic with period $2L$), there exist two distinct infinite-volume stroboscopic measures $\mu_+,\mu_-$ exchanged by the one-period transition. Their half-mixture is stationary, and in that mixture
+\[
+(-1)^r\EE[\operatorname{sgn}q_{A,x}(0)\,
+             \operatorname{sgn}q_{A,x}(2rL)]
+\ge1-4\varepsilon_*(\theta)
+\quad(r\ge0).
+\]
+In particular this stationary subharmonic correlation is bounded away from zero uniformly in time.
+\end{theorem}
+
+The result is an existence and robustness theorem for the explicit changed potentials below. It does not establish the original simulated quartic-model error bound, robustness under arbitrary unbounded perturbations, all initial data, or infinite lifetimes in finite volume.
+
+\section{Local Hamiltonian and stable envelope}
+Write $z_i=(q_i,p_i)$ for oscillator $i=(g,x)$, $g=A,B$, and use baseline matrix and force vector
+\[
+A_0=\begin{pmatrix}0&1\\-1&-2\end{pmatrix},\qquad e=(0,1)^{\mathsf T}.
+\]
+(The matrix $A_0$ is unrelated to the memory-group label.) Choose a smooth odd nondecreasing $\chi:\R\to[-1,1]$ equal to $\operatorname{sgn}q$ for $|q|\ge1/2$, and let $F'=\chi$. Choose a smooth bounded odd function $\varphi$ with $\varphi(q)=q$ for $|q|\le3$, $0\le\varphi'\le1$, and $\varphi'=0$ for $|q|\ge4$. These functions exist by smoothing monotone cutoffs; their needed derivatives are bounded. Define
+\[
+ V_{\rm pin}(q)=q^2/2-F(q),\qquad
+ M(a,b,c)=(a+b+c-abc)/2.
+\]
+On $[-1,1]^3$, $M$ is monotone into $[-1,1]$, and equals $\sigma$ whenever any two inputs equal $\sigma=\pm1$, independently of the third input. For the north-east-center neighborhood $N(x)=\{x,x+e_1,x+e_2\}$ put
+\[
+m_x(q)=M(\chi(q_x),\chi(q_{x+e_1}),\chi(q_{x+e_2})).
+\]
+
+For phase $k$, namely $kL\le t<(k+1)L$, let the memory group be $A$ and the output group $B$ when $k$ is even, with $s_k=1$. When $k$ is odd interchange the groups and set $s_k=-1$. The Hamiltonian is the kinetic energy plus the local potential
+\begin{equation}
+V_k(q)=\sum_x V_{\rm pin}(q_x^{\rm mem})
++\sum_x\big[(q_x^{\rm out})^2/2
+            -s_k\varphi(q_x^{\rm out})m_x(q^{\rm mem})\big].
+\label{potential}
+\end{equation}
+The formal infinite sum defines its finite-range derivatives, which are all that enter the dynamics. The phase change is piecewise in time, as in the memory/output drive of \cite{MZ}. Unlike a nonsaturating interaction, it has globally bounded backreaction.
+
+With temperature $\theta$ and damping $2$, the system is
+\[
+ dz_i=A_0 z_i\,dt+e[f_i(q,t)+r_i(t,z)]\,dt+2\sqrt\theta\,e\,dW_i(t),
+\]
+with independent standard Brownian motions. Here $r_i$ denotes the allowed perturbation and $f_i$ is the nonlinear force beyond the harmonic baseline. Specifically,
+\begin{align*}
+ f_{\rm mem,i}&=\chi(q_i)+s_k\sum_{x:i\in N(x)}
+ \varphi(q_x^{\rm out})\partial_{q_i}m_x(q^{\rm mem}),\\
+ f_{\rm out,x}&=s_k\varphi'(q_x^{\rm out})m_x(q^{\rm mem}).
+\end{align*}
+They are uniformly bounded and globally Lipschitz finite-range functions. Take $|r_i|\le r_{\max}\le1$, and choose $B$ such that $|f_i+r_i|\le B$ uniformly (for example $B=2+12\|\chi'\|_\infty$). The global drift is Lipschitz on the weighted Hilbert space
+\[
+\mathcal H=\left\{z:\sum_{g,x}e^{-|x|_1}|z_{g,x}|^2<\infty\right\}
+\]
+because finite-range shifts are bounded there and the inhomogeneous forces are uniformly bounded. Independent Brownian coordinates define a continuous $\mathcal H$-valued Brownian path, since the sum of weights is finite. With additive noise the integral equation has a pathwise unique global solution by Lipschitz Picard iteration. Thus we work directly in infinite volume, including for the stated measurable-in-time perturbations.
+
+For the deterministic estimates use the norm
+\[
+\|z\|_*=\sup_{t\ge0}e^{t/2}|e^{A_0t}z|.
+\]
+The Euclidean norm appears on the right; the double eigenvalue $-1$ of $A_0$ implies this norm is finite and equivalent, dominates $|z|$, and satisfies $\|e^{A_0t}z\|_*\le e^{-t/2}\|z\|_*$. Let $C_e=\|e\|_*$ and $a=e^{-L/2}$. Define the independent primitive noise variables
+\begin{align*}
+ Z_{i,k}&=\sup_{0\le s\le L}
+ \left\|\int_0^s e^{A_0(s-u)}e\,d[W_i(kL+u)-W_i(kL)]\right\|_*,\\
+ \xi_{i,k}&=2\sqrt\theta\,Z_{i,k}.
+\end{align*}
+They are independent over all oscillators and phases. By integration by parts, the integral on a single interval equals
+$eW(s)+\int_0^s A_0e^{A_0(s-u)}e\,W(u)\,du$
+for Brownian increments starting at zero. Its supremum in norm is bounded by a constant times $\sup_{u\le L}|W(u)|$. The reflection principle makes each of $\sup W$ and $\sup(-W)$ distributed as the absolute value of a centered normal of variance $L$. Their sum bounds $\sup|W|$. The half-normal moment-generating function and Cauchy--Schwarz therefore give some $C_L<\infty$ such that
+\begin{equation}
+\log\EE e^{t\xi_{i,k}}\le C_L(\sqrt{\theta}\,t+\theta t^2),\quad t\ge0 .
+\label{mgf}
+\end{equation}
+Importantly, no additive constant is needed on the right: for a half-normal the factor $2\Phi(t\sqrt L)$ is bounded by $\exp(Ct)$.
+
+Variation of constants and the contraction bound give the global envelope
+\begin{equation}
+ \|z_i(kL)\|_*\le C_0+\sum_{j=0}^{k-1}a^{k-j-1}\xi_{i,j},
+ \qquad C_0=\|(1,0)\|_*+2C_eB .
+\label{amplitude}
+\end{equation}
+This holds for either ordered initial sign, all sites and all times, uniformly over allowed perturbations. The force contribution is bounded by $2C_eB$; the noise contribution follows by decomposing the convolution into its independent successive phase intervals.
+
+\section{Deterministic operation of a healthy cell}
+Call an oscillator good with sign $\sigma$ when
+$\|z-(\sigma,0)\|_*\le r_0$, with $r_0=1/8$. Choose small positive $\delta,r_{\max}$ so that
+\[
+2C_e r_{\max}+2\delta\le r_0/2,\qquad r_{\max}+\delta<1/4.
+\]
+We next choose $L$ sufficiently large, independently of temperature.
+
+\paragraph{Memory.}
+Suppose a memory oscillator starts good with sign $\sigma$ and has $\xi_{i,k}\le\delta$. Until it were to leave $|q-\sigma|<1/2$, its clip is exactly constant $\chi(q)=\sigma$ and its derivative zero. All interaction backreaction on that oscillator then vanishes identically, irrespective of its neighbors or the output positions. Its dynamics centered at $(\sigma,0)$ is harmonic, with only the small perturbation and its own Brownian force. Hence throughout the phase prior to such an exit its norm deviation is at most
+\[
+ e^{-s/2}r_0+2C_e r_{\max}+\delta
+ \le 3r_0/2<1/2 .
+\]
+A first-exit argument shows it never leaves, therefore its memory clip remains the desired sign throughout the phase. If $e^{-L/2}\le1/2$, it is still good at the end.
+
+\paragraph{Output.}
+If two of the three memory parents start good at the same sign $\sigma$ and have their primitive noises at most $\delta$, then the target $m_x$ equals $\sigma$ throughout the phase, regardless of the third parent. Write $\sigma'=s_k\sigma$. Suppose the output starts with norm at most $R=C_0+1$ and $\xi_{{\rm out},k}\le\delta$. Its bounded forcing is now $\sigma'\varphi'(q)+r_i$, of absolute value at most $1+r_{\max}$. The first coordinate of $e^{A_0t}e$ is $t e^{-t}$, a nonnegative kernel of integral one. Hence
+\[
+|q(s)|\le e^{-s/2}R+1+r_{\max}+\delta .
+\]
+Choose $t_0$ such that $e^{-t_0/2}R\le1/4$. Then $|q(s)|<2$ for the entire remaining interval $t_0\le s\le L$. In this range $\varphi'=1$ exactly, so on that interval the dynamics centered at $(\sigma',0)$ is harmonic. At $t_0$ the full norm has a bound $R_1=R+2C_e(1+r_{\max})+\delta$. The noise convolution from $t_0$ onward has supremum at most $2\delta$: subtract the full phase convolution at $t_0$ advanced by the contracting semigroup. Choose $L\ge t_0$ sufficiently large that
+\[
+ e^{-(L-t_0)/2}\big(R_1+\|(1,0)\|_*\big)\le r_0/2 .
+\]
+The deviation at $L$ is then at most $r_0/2+2C_e r_{\max}+2\delta\le r_0$. Thus the output is good with sign $\sigma'$. All choices of deterministic parameters precede the choice of small temperature; the primitive noise estimate \eqref{mgf} then uses this fixed $L$.
+
+\section{Sparse fault certificates}
+For output cell $(x,k)$ at phase $k$, declare a fault if either
+\begin{enumerate}
+\item the past weighted noise sum in \eqref{amplitude} of the output oscillator exceeds $1$; or
+\item any of its own or its three memory-parent primitive noises $\xi_{i,k}$ exceeds $\delta$.
+\end{enumerate}
+If no such fault occurs, the output starts bounded by $R$ and all four phase noises are small, so the healthy-box implication of Section 3 applies. These are noise-envelope certificates rather than the actual erroneous sign updates of the quartic simulation.
+
+\begin{lemma}
+There is $c>0$, independent of temperature and volume, such that at sufficiently small $\theta$ every finite set $S$ of requested output cells satisfies
+\[
+\PP(S\subseteq{\rm Fault})\le e^{-c|S|/\theta}.
+\]
+\end{lemma}
+\begin{proof}
+Each fault is explained by one of at most five tests, all with threshold at least $d_0=\min(1,\delta)>0$. For a fixed selection of one test per requested cell, simultaneous failures imply
+\[
+\sum_{i,j} b_{i,j}\xi_{i,j}\ge d_0|S|
+\]
+with nonnegative coefficients. A primitive $\xi_{i,j}$ is used as a present-time noise for at most three parent requests plus one output request. Its contributions to future amplitude tests of the same oscillator sum to at most $\sum_{\ell\ge0}a^\ell=(1-a)^{-1}$, since at most one requested output cell uses that oscillator in any phase. Consequently
+\[
+ \max_{i,j}b_{i,j}\le 4+(1-a)^{-1},\qquad
+ \sum_{i,j}b_{i,j}\le [1+(1-a)^{-1}]|S|.
+\]
+The squared-coefficient sum is thus at most a constant times $|S|$. The number of variables is finite since phases start from zero and $S$ is finite. Independence and \eqref{mgf} give for any $t\ge0$
+\[
+\PP\left(\sum_{i,j}b_{i,j}\xi_{i,j}\ge d_0|S|\right)
+\le\exp\{|S|[-td_0+C'\sqrt\theta\,t+C''\theta t^2]\}.
+\]
+For $\theta$ small, $C'\sqrt\theta\le d_0/2$; choose $t=d_0/(4C''\theta)$. The right side is at most $\exp(-c'|S|/\theta)$. There are at most $5^{|S|}$ selections of tests, so union bounding and decreasing $c'$ yields the claim. The estimate controls arbitrary temporal and spatial overlap of certificates, without assuming independence of errors themselves.
+\end{proof}
+
+\section{Toom stability and subharmonic order}
+For the ordered initial sign $\sigma$, let $\sigma_0=\sigma$ and $\sigma_{k+1}=s_k\sigma_k$, so that $\sigma_{2n}=(-1)^n\sigma$. Define $h_{x,k}=1$ exactly when the memory oscillator at the start of phase $k$ is good with the desired sign $\sigma_k$. Then $h_{\cdot,0}=1$. The deterministic implication and definition of faults prove
+\[
+h_{x,k+1}\ge
+{\rm maj}(h_{x,k},h_{x+e_1,k},h_{x+e_2,k})
+\mathbf1_{\{(x,k)\notin {\rm Fault}\}} .
+\]
+Let $y_k$ be the binary process with equality in this recursion, same faults and $y_0\equiv1$. Monotonicity gives $h_k\ge y_k$ pointwise. A failure of the deterministic majority rule by this auxiliary process is contained in the fault set. By the preceding lemma, its law is an $\epsilon$-perturbation in the dependent-error sense of Toom, with $\epsilon=e^{-c/\theta}$: for every finite requested spacetime set, the probability of an error at every point is at most $\epsilon^{|S|}$. The classical stability theorem for the north-east-center binary eroder \cite{Toom,Gacs} applies to this precise condition, without independence or Markov assumptions on the perturbation. Applied to the complement of $y$ (the NEC rule is self-dual, so the all-zero eroder convention in the cited theorem applies), it gives
+\[
+\sup_{x,k}\PP(y_{x,k}=0)\le d_{\rm Toom}(\epsilon),
+\qquad d_{\rm Toom}(\epsilon)\longrightarrow0\quad(\epsilon\downarrow0).
+\]
+Therefore $h_{x,k}=1$ with probability at least $1-\varepsilon_*(\theta)$ uniformly for $\varepsilon_*(\theta)=d_{\rm Toom}(e^{-c/\theta})$. At even phase $2n$, the memory is $A$ with desired sign $(-1)^n\sigma$. A good oscillator has this sign, proving the first part of Theorem 1. A union bound at two stroboscopic times gives the same alternating-correlation bound along the ordered trajectories. This proves robust period doubling even under bounded forces that can vary nonperiodically in time, as a statement about those trajectories.
+
+\section{Stationary period-two phases}
+For the periodic model (including the allowed perturbations when deterministic and themselves periodic with period $2L$), let $P$ be the one-period Markov transition on $\mathcal H$. It is Feller by synchronous-noise coupling and the Lipschitz integral equation, which give continuous dependence on the initial condition over any finite interval. 
+
+Put $\mathcal H'$ equal to the stronger weighted space with weights $e^{-|x|_1/2}$. Its bounded balls are relatively compact in $\mathcal H$: truncate to a finite set of sites, and bound the squared $\mathcal H$-norm of the tail by the supremum of the ratio of weights on that tail times the squared stronger norm. The ratio tends to zero. By \eqref{amplitude} and the primitive moment bound, $\sup_{i,k}\EE\|z_i(kL)\|_*^2<\infty$ at fixed temperature (Minkowski's inequality and the summable geometric weights). Thus $\sup_k\EE\|z(kL)\|_{\mathcal H'}^2<\infty$, which proves tightness of the stroboscopic laws in $\mathcal H$.
+
+Let $\nu$ be the all-positive initialization. Choose a subsequential weak limit $\mu_+$ of the Ces\`aro measures $M^{-1}\sum_{n=0}^{M-1}\nu P^{2n}$. Since application of $P^2$ changes this average by $(\nu P^{2M}-\nu)/M$, the Feller property gives $\mu_+P^2=\mu_+$. Let $\mu_-=\mu_+P$; then $\mu_-P=\mu_+$. The corresponding odd-period Ces\`aro averages converge to $\mu_-$ along the same subsequence. Good boxes at any fixed site are closed in $\mathcal H$, so the trajectory estimate and Portmanteau's theorem give
+\[
+ \mu_+(\text{good positive at }A,x)\ge1-\varepsilon_*(\theta),\qquad
+ \mu_-(\text{good negative at }A,x)\ge1-\varepsilon_*(\theta).
+\]
+These are disjoint good boxes and the two measures are distinct for sufficiently small temperature. They are exchanged by the one-period dynamics. 
+
+The measure $\mu_{\rm sym}=(\mu_++\mu_-)/2$ is invariant under $P$. Conditional on either initial phase, the distribution after $r$ periods is the corresponding exchanged phase and the two signs have their correctly alternating values except with probability at most $2\varepsilon_*(\theta)$ by union bound. Therefore, in the stationary mixture,
+\[
+ (-1)^r\EE_{\mu_{\rm sym}}\!\left[
+ \operatorname{sgn}q_{A,x}(0)\operatorname{sgn}q_{A,x}(2rL)\right]
+ \ge1-4\varepsilon_*(\theta).
+\]
+This proves the remaining claim of Theorem 1. The conclusion is stationary subharmonic order in infinite volume, not an equilibrium statement.
+
+\section{Scope}
+The construction realizes the memory/output Floquet--Langevin idea of \cite{MZ} with modified spatially smooth potentials and bounded nonlinear forces. The proof uses the original Toom correction rule and its dependent-fault theorem; the new step is the continuous-state healthy-box comparison and a noise-envelope sparsity estimate that remains valid through arbitrarily long oscillator memory. It does not identify the set of actual incorrect sign updates under every configuration, and thus does not solve the sharper error-bound question for the original quartic numerical model. The theorem supplies an explicit continuous-time underdamped model with robust finite-temperature stationary subharmonic order, and gives a rigorous constructive answer to the broader question of translating PCA stability into microscopic Langevin dynamics in this class. For nonperiodic bounded perturbations the uniform ordered-trajectory result is valid, while a stationary stroboscopic phase measure is asserted only for periodic dynamics.
+
+\begin{thebibliography}{9}\small
+\bibitem{MZ} F. Machado, Q. Zhuang, N. Y. Yao and M. P. Zaletel, \emph{Absolutely Stable Time Crystals at Finite Temperature}, Phys. Rev. Lett. 131, 180402 (2023), arXiv:2110.00585v2.
+\bibitem{RMP} M. P. Zaletel, M. Lukin, C. Monroe, C. Nayak, F. Wilczek and N. Y. Yao, \emph{Colloquium: Quantum and classical discrete time crystals}, Rev. Mod. Phys. 95, 031001 (2023), Section on stable time crystals.
+\bibitem{Toom} A. L. Toom, \emph{Stable and attractive trajectories in multicomponent systems}, in \emph{Multicomponent Random Systems}, Marcel Dekker, 1980, 549--575.
+\bibitem{Gacs} P. G\'acs, \emph{Probabilistic cellular automata with Andrei Toom}, arXiv:2306.13226v2, Section 5, Eq.~(9) and Theorem 2.
+\end{thebibliography}
+\end{document}
