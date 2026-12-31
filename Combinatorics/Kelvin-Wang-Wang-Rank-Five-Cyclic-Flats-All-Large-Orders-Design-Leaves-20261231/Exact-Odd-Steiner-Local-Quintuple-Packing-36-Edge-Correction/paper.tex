@@ -1,0 +1,141 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=0.9in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Exact eventual quintuple packings in the two odd Steiner-local residue classes}
+\author{Kelvin Research}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For all sufficiently large $n\equiv3,5\pmod6$, we determine the maximum size of a quintuple packing. Besides the classical Steiner-admissible orders, there is one exceptional total-divisibility residue, whose minimum leave is exactly 36. A structural reduction to small high-vertex cores, followed by a finite exhaustive certificate, proves minimality; a nine-vertex explicit four-graph attains the bound. The finite certificate uses exact integer arithmetic, not numerical or solver-based optimality claims.
+\end{abstract}
+\section{Statement and reduction}
+Let $A_5(n)$ be the maximum number of five-subsets of an $n$-element set with no repeated four-subset. The preceding rank-five cyclic-flat result \cite{Previous} establishes $z_{n,5}=2+A_5(n)$ for all sufficiently large orders, with every maximizing matroid paving. It left an additive bounded error in the packing estimate. Here we sharpen the two odd residue classes with nonempty Steiner divisibility, complementing the exact even-order result.
+\begin{theorem}
+For all sufficiently large $n\equiv3,5\pmod6$,
+\[
+ A_5(n)=
+ \begin{cases}
+ \binom n4/5,& n\not\equiv4\pmod5,\\
+ (\binom n4-36)/5,&n\equiv4\pmod5.
+ \end{cases}
+\]
+Consequently $z_{n,5}=2+A_5(n)$ for these orders.
+\end{theorem}
+For $n\equiv3,5\pmod6$ the complete four-uniform hypergraph has even triple degrees, pair degrees divisible by three and vertex degrees divisible by four. Its total edge count is congruent to one modulo five exactly when $n\equiv4\pmod5$, otherwise zero. In the zero case the classical design existence theorem applies, as already noted in Wang--Wang \cite[Theorem 14.3]{WW}.
+
+In the exceptional case any packing leave is a simple four-uniform hypergraph satisfying
+\[
+d(T)\equiv0\pmod2,\quad d(P)\equiv0\pmod3,\quad
+d(v)\equiv0\pmod4,\quad |L|\equiv1\pmod5
+\tag{1}
+\]
+for all triples $T$, pairs $P$ and vertices $v$. Conversely, a fixed finite four-graph satisfying (1) can be embedded into any sufficiently large exceptional order. Its complement is $K_5^{(4)}$-divisible and typical: its missing triple codegree is bounded, so every fixed-size family of triple neighborhoods has common neighborhood $n-O(1)$ and the density is $1-O(1/n)$. Keevash's decomposition theorem \cite[Theorem 1.4]{Keevash} yields a quintuple packing. Thus the exceptional formula follows from the following finite result.
+\begin{theorem}\label{finite}
+The minimum number of edges in a finite simple four-graph satisfying (1) is 36.
+\end{theorem}
+
+\section{Small vertex-link classification}
+Choose an edge-minimal four-graph $L$ satisfying (1), omitting isolated vertices. It contains no $K_5^{(4)}$, since removing that locally divisible five-edge subgraph preserves (1) and contradicts minimality.
+
+A vertex link is a simple triple system with even pair degrees, vertex degrees divisible by three, and total size divisible by four. Each degree-three vertex has link graph a triangle: a simple graph of three edges with every degree even is a triangle.
+\begin{lemma}\label{link}
+A triple system satisfying these link constraints and having four, eight or twelve edges is a union, disjoint in triangle edges, of one, two or three tetrahedron boundaries, respectively, except for one twelve-edge possibility: the stellar subdivision of all four faces of a tetrahedron.
+\end{lemma}
+\begin{proof}
+Remove tetrahedron boundaries successively; this preserves the degree constraints. If two vertices of degree three are adjacent, their two triangular neighborhoods force a tetrahedron boundary. Indeed if $abc$ is a triangle through degree-three vertices $a,b$, the link of $a$ has three vertices $b,c,d$ and the link of $b$ necessarily has the three vertices $a,c,d$; thus all four faces on $a,b,c,d$ occur.
+
+A residual nonempty system with $f\in\{4,8,12\}$ and no tetrahedron boundary therefore has at most one degree-three vertex per triangle. Let $\ell$ count those vertices and $h$ the rest, whose degrees are at least six. Then
+\[
+0\le\ell\le f/3,\qquad 3\le h\le(3f-3\ell)/6.
+\]
+Each degree-three vertex contributes the three triangles obtained by adjoining it to a pair of a high triple. Accordingly the residual system is specified by a multiset $B$ of $\ell$ high triples and a simple high-only triangle family $F$, $|F|=f-3\ell$. Tetrahedron freeness requires $F\cap B=\varnothing$ and forbids a complete tetrahedron boundary inside $F$. The remaining conditions are
+\[
+ d_F(P)+d_B(P)\equiv0\pmod2,\qquad
+ d_F(v)+2d_B(v)\ge6,\quad d_F(v)+2d_B(v)\equiv0\pmod3.
+\]
+The attached \texttt{small-link-check.py} enumerates every multiset $B$ and every simple $F$ on the indicated high labels. The exact candidate counts after the size and disjointness tests are zero for $f=4,8$ and 128,120 for $f=12$. Precisely one survives: $h=\ell=4$, $F=\varnothing$, $B$ all four triples of the high tetrahedron. It is the stellar subdivision of each tetrahedron face. Thus the residual is empty or this twelve-face system, and reinserting the removed boundaries gives the assertion.
+\end{proof}
+In the stellar case the link has four degree-three neighbors $A$, four degree-six neighbors $B$ and a bijection $\pi:A\to B$, with triangles $abc$ where $a\in A$ and $b,c$ are distinct members of $B\setminus\{\pi(a)\}$. The link graph of a vertex in $B$ is a six-cycle.
+
+\section{Splitting vertices and bounding the core}
+Call a vertex good if its link decomposes into at most three tetrahedron boundaries. No tetrahedron of $L$ contains two good vertices $v,w$. To see this, the pair-link of $vw$ is a union of at most three edge-disjoint triangles in either good-link decomposition. A triangle decomposition of such a graph is unique: if one triangle in the first decomposition were absent from the second, its three edges would lie in three distinct triangles of the second. After deletion of the first triangle the six remaining edges would all join one of its vertices to an outside vertex, hence form a bipartite graph and not admit the other two triangles of the first decomposition. Thus the pair-link triangle containing a given edge $ab$ is the same triangle $abc$ in both decompositions. The two tetrahedron boundaries in the links of $v,w$ then supply all five four-edges on $v,w,a,b,c$, contrary to minimality.
+
+Split every good vertex into one degree-four apex for each tetrahedron boundary in its link, replacing it in each incident edge by the corresponding apex. This preserves simplicity, edge count and the local congruences, since no edge contains two good vertices. Each new apex has degree four, its incident pair degrees three and incident triple degrees two; degrees on the untouched vertices and their pairs and triples are unchanged. The split graph still contains no complete $K_5^{(4)}$, for any such clique would contain at most one apex and would map injectively to one in the original graph.
+
+All remaining high vertices have degree at least twelve. A remaining degree-twelve vertex retains its stellar link: a good neighbor cannot be a degree-six neighbor in that link, since then the common pair-link would be a six-cycle rather than a union of triangles. Thus any good neighbor is only renamed to a single apex in its link.
+
+Write $e=|L|$, $r$ for the number of high vertices, and $m$ for the number of degree-four apices. Every edge has at most one apex, whose four neighbors are high. In particular $r\ge4$ in a nonempty split graph. Summing degrees gives
+\[
+r\le\lfloor e/3\rfloor,\quad 0\le m\le e-3r,\qquad
+d(v_i)=12+4x_i\quad (1\le i\le r),
+\quad\sum_i x_i=e-3r-m .
+\tag{2}
+\]
+All $x_i=0$ vertices are stellar and those with $x_i>0$ are called exceptional; no local classification is assumed for the latter. Since $e\le31$ implies at most seven exceptional vertices, the residual search will be small.
+
+The candidate edge counts below 36 are $1,6,11,16,21,26,31$. The first three are impossible by $r\ge4$ and (2). We describe complete finite checks for all remaining counts.
+
+\section{Exact enumeration for cores with at most seven vertices}
+Write $H$ for the high-only four-edges and $B$ for the multiset of four-element high bases of the apices. Then
+\[
+\begin{gathered}
+|H|+4|B|=e,\quad H\cap B=\varnothing,\\
+d_H(P)+2d_B(P)\equiv0\pmod3,\\
+d_H(v)+3d_B(v)\ge12,\quad d_H(v)+3d_B(v)\equiv0\pmod4.
+\end{gathered}
+\tag{3}
+\]
+The disjointness follows from absence of a $K_5^{(4)}$. Triple parity says that $H$ symmetric-differenced with the odd-multiplicity part of $B$ is a simplicial three-cycle over $\mathbb F_2$. Such cycles have a basis of boundaries of five-subsets containing a fixed apex: each has its unique face not containing that apex, giving independence, and coning any cycle proves spanning.
+
+The attached C++ checker \texttt{small-core-check.cpp} loops over $e=16,21,26,31$ by command-line input, every $4\le r\le\min(7,\lfloor e/3\rfloor)$, and every $m$ allowed by (2) with $0\le e-4m\le\binom r4$. It enumerates all multisets $B$ up to high-vertex permutation: a lexicographic representative marks its entire permutation orbit, using the injective combinadic index $\sum_i\binom{b_i+i}{i+1}$ for a sorted zero-indexed list of four-set indices $b_i$. For each representative it forms $H$ by symmetric difference of the odd part of $B$ and every three-cycle basis sum, then tests (3). This enumerates a superset of possible split gadgets, with no reliance on stellar links. All four runs return \texttt{NONE}; the complete stdout is attached as \texttt{small-core-output.txt}.
+
+\section{Exact enumeration for larger cores}
+Only $e=26,r=8$ and $e=31,r=8,9,10$ remain. The attached \texttt{large-core-check.py} exhausts all $m$ and all nondecreasing integer partitions $(x_i)$ in (2), since high labels can be ordered by degree. It fixes regular vertices (the stellar high vertices and degree-four apices) by their exact incident-edge stars. State consists of included edges and processed regular vertices. A proposed star must agree exactly with already processed stars on every common edge, not exceed any prescribed vertex degree or total edge count, and not contain a complete $K_5^{(4)}$.
+
+For an apex the star is specified by four high neighbors. For a stellar vertex, choose disjoint sets $A,B$ of four neighbors, with all of $B$ high, and a bijection $\pi:A\to B$. The star has exactly the twelve tetrahedra prescribed by the stellar link. For the first stellar vertex, permutations within vertex degree groups preserve all constraints; it suffices to choose counts of $A,B$ from each group, canonical representatives for each count, and all bijections. If no processed neighbor is available subsequently, every possible star on the available labels is enumerated.
+
+A processed neighbor $w$ fixes the exact pair-link with the next regular vertex $v$, allowing a smaller but complete list:
+\begin{itemize}
+\item For an apex, a triangle pair-link gives the entire base: $w$ and its three vertices.
+\item For a stellar vertex with triangle pair-link, $w$ is a low-pair neighbor, the triangle provides three members of $B$, and the fourth member is the one matched to $w$. Enumerate that fourth high vertex, the other three low-pair neighbors and their six assignments.
+\item For a stellar vertex with six-cycle pair-link, $w$ is a high-pair neighbor. Try both bipartite colorings of the cycle to obtain the remaining three high-pair neighbors (required high) and three low-pair neighbors. Each low-pair neighbor misses precisely one of the three high-pair neighbors in the cycle, fixing its match. The fourth low-pair neighbor is off the cycle and matched to $w$; enumerate its choice.
+\end{itemize}
+These are all possible templates, as follows directly from the stellar link description. Exact agreement with every previously fixed star is tested, so the choice of next regular vertex does not exclude any solution.
+
+After fixing regular vertices, only exceptional-only edges remain. The already included edges specify their required mod-two triple boundary. Cone that boundary at a fixed exceptional vertex to obtain a particular solution, if any; verify the boundary directly. Every solution differs by a three-cycle, using the same apex basis as above, now on at most seven vertices. Enumerate these basis subsets and test total edge count, exact vertex degrees and pair divisibility. Triple parity on regular vertices follows from the prescribed stars, and on exceptional triples by the verified boundary.
+
+The integer bitmask checker reports the following complete coverage:
+\[
+\begin{array}{c|r|r|r|r}
+e&r&\text{degree partitions}&\text{nodes}&\text{full regular assignments}\\\hline
+26&8&4&514&0\\
+31&8&45&87243&714\\
+31&9&12&25592&30\\
+31&10&2&2402&72
+\end{array}
+\]
+Every final exceptional completion fails. Together the two disjoint core ranges exhaust (2) at all four candidate edge counts. The checkers use only exact integer operations and finite loops; no solver status, relaxation optimum, or stochastic search is used to exclude an instance.
+
+\section{The sharp witness}
+On vertex labels $0,\ldots,9$ (label 1 unused), encode a four-set by its bit mask. The following 36 distinct masks give the matching gadget:
+\begin{verbatim}
+45 57 108 116 156 184 197 204 209 240 281 293
+325 329 340 360 401 404 417 424 525 540 561 564
+585 593 645 673 712 736 792 804 848 864 900 904
+\end{verbatim}
+The attached \texttt{witness-check.py} directly counts all incidences: nine vertices of degree 16, all 36 pairs of degree 6, and 72 triples of degree 2 (all other degrees zero). Thus (1) holds with 36 edges, proving Theorem \ref{finite}. The rigor of minimality is independent of the discovery method for this witness.
+
+\section{Scope and attribution}
+The finite gadget classification and exact exceptional odd-good packing formula are the new contribution. Classical Steiner-admissible orders, the prior rank-five cyclic-flat theorem and dense hypergraph design decomposition are credited. No formula for $n\equiv1\pmod6$, no numerical first valid order and no higher-rank theorem are asserted.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{WW} M. Wang and S. Wang, \emph{Matroid Valuations and the Geometry of Cyclic Flats}, arXiv:2612.43490v1 (2026).
+\bibitem{Previous} Kelvin Research, \emph{The rank-five cyclic-flat extremum for all sufficiently large orders}, pinned version \href{https://github.com/blakestone-x/math/commit/87ebf9331956b551d3c0880fb0acce2998d5e678}{87ebf933} (2026).
+\bibitem{Keevash} P. Keevash, \emph{The existence of designs}, arXiv:1401.3665, revised 2024.
+\end{thebibliography}
+\end{document}

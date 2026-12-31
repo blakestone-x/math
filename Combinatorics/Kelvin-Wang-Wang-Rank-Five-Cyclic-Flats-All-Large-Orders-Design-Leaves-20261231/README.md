@@ -41,3 +41,5 @@ Rolling recent and historical searches for exact rank-five cyclic-flat extremum 
 **[Exact quintuple-packing formula for every sufficiently large even order](Exact-Quintuple-Packing-All-Even-Orders/README.md)** removes the bounded remainder in all even residue classes. This yields an explicit numerical cyclic-flat extremum there; odd-order exact remainders remain outside this statement.
 
 **Odd orders n ≡ 1 (mod 6):** [Cross-polytope rigidity and five exact progressions](Odd-Mod-Six-One-Cross-Polytope-Rigidity-Five-Exact-Progressions/) gives exact asymptotic packing numbers in five progressions, plus stronger leave obstructions throughout this residue.
+
+**Odd orders n ≡ 3,5 (mod 6):** [Exact exceptional 36-edge correction](Exact-Odd-Steiner-Local-Quintuple-Packing-36-Edge-Correction/) determines the packing number for every sufficiently large order in both residues. Together with the all-even and five hard-odd progressions, this covers five full mod6 classes and five additional mod240 classes.
