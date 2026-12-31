@@ -1,5 +1,23 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 14:57 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact main and rolling 90-day plus older literature. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Wang–Hou 2612.47663v1 | Single mixed Turán spectrum, exact membership, finite gaps, eventual support attainment | Published; explicit conservative threshold in this release |
+| Feigin–Kanel-Belov–Khoroshkin 2211.08510v4 Conj2.23 / Hiroe 2612.15951v1 | Arbitrary twisted density tensors; polynomial matrix-log induction | Published in this release; relative parameter family follow-on reserved |
+| Chen–Su–Wu–Xiao 2612.48643v1 | Uniform qualitative Witt homology; quantitative bound | Qualitative published; quantitative scope reserved |
+| Himwich 2612.49129v1 | Temporal strip concentration, boundary and smooth scalars | Published; distinct-product response reserved/internal review |
+| Chen–Li–Tang–Wang–Wang 2612.48630v1 / Ballot–Luca | Mixed signed powers, recurrence extensions, AP densities | Signed power published; general recurrence scope reserved |
+| D’Emilio–Wagner 2612.48050v1 | Nonhomogeneous dyadic commutator Schatten class | Published |
+| Asif–Yusupov 2612.47816v1 | Rank-one nonzero-weight unrestricted Witt/Virasoro 2-local rigidity | Published |
+
+Observed parent bde264ab6c07a1cdeb9fa089bf6cf3ad4a0877ac; audited index through 852 upon release.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 13:57 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check live main and rolling 90-day plus older literature. Reservations expire after two hours.
 
 | Source | Scope | Status |

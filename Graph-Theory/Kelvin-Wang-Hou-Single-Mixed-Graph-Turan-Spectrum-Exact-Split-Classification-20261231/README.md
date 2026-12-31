@@ -23,3 +23,4 @@ Run `node checker.js` and compare output to `checker-output.json`. Compile twice
 - [Complete six-vertex gap](Six-Vertex-Gap/README.md)
 - [Dispersed-complement attainment](Dispersed-Complement-Attainment/README.md)
 - [General eventual attainment for all large supports](All-Sufficiently-Large-Supports-Attained/README.md) (stronger asymptotic theorem).
+- [Explicit conservative eventual threshold](Explicit-Eventual-Attainment-Threshold/README.md).
