@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A finite language with non-context-free\\iterated outfix-guided insertion closure}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cho, Han, Ng and Salomaa (Theoretical Computer Science 701, 2017, Open Problem~4.7) ask whether the iterated outfix-guided insertion closure of a finite or regular language can fail to be context-free. We give a finite language of fifteen words over twelve letters whose closure is not context-free. A lock marker combines two copies of their balanced six-rule generator into arbitrarily large, synchronized triples. Exact constraints on a regular slice of the closure and Ogden's lemma prove non-context-freeness.
+\end{abstract}
+\section{Insertion and the seed language}
+For words $x,y$, the outfix-guided insertion $x\leftarrow y$ consists of all $x_1uzvx_2$ with
+\[
+ x=x_1uvx_2,\qquad y=uzv,\qquad u,v\ne\varepsilon.
+\]
+Here $z$ may be empty. As in Cho et al.~\cite{CHNS}, the iterated closure $\mathrm{OGI}^*(L)$ is the least language containing $L$ and closed under this operation on pairs of its words. Every result contains the host as a subsequence and the donor as a contiguous substring. In particular, each ancestor in any derivation is a subsequence of the final word. An operation with $z=\varepsilon$ gives the host itself; one with $x_1=x_2=\varepsilon$ gives the donor itself, so neither generates a new word.
+
+The source's Theorem~4.6 constructs a finite language with nonregular closure using a six-rule balanced generator. Their Open Problem~4.7 asks for a regular or finite language with non-context-free closure. Our construction uses two copies of that exact generator, with a single additional lock word.
+
+Use disjoint triples $A=\{a_1,a_2,a_3\}$, $B=\{b_1,b_2,b_3\}$, $C=\{c_1,c_2,c_3\}$ and three distinct markers $H,M,Q$. For ordered triples $\mathbf a=(a_1,a_2,a_3)$ and $\mathbf b=(b_1,b_2,b_3)$ write the source rule set
+\[
+\begin{split}
+Y(\mathbf a,\mathbf b)=\{&a_3a_1a_2b_1,\ a_2b_2b_1b_3,\ a_1a_2a_3b_2,\\
+&a_3b_3b_2b_1,\ a_2a_3a_1b_3,\ a_1b_1b_3b_2\}.
+\end{split}
+\]
+With $\mathbf b'=(b_3,b_2,b_1)$ and $\mathbf c=(c_1,c_2,c_3)$, set
+\[
+ L=Y(\mathbf a,\mathbf b)\cup Y(\mathbf b',\mathbf c)
+ \cup\{Ha_3a_1b_1b_3Q,\ Mb_1b_3c_1c_3Q,\ a_1Mb_1\}.
+\]
+Thus $L$ contains fifteen distinct words over twelve symbols.
+\begin{theorem}
+The language $\mathrm{OGI}^*(L)$ is not context-free.
+\end{theorem}
+Let $R=HA^*MB^*C^+Q$ be a regular language, and let $h$ map every $A$ letter to $a$, every $B$ letter to $b$, every $C$ letter to $c$, and erase the three markers. We will prove that $J=h(R\cap\mathrm{OGI}^*(L))$ has two properties:
+\begin{align}
+ a^r b^s c^t\in J&\quad\Longrightarrow\quad r\le s+1,\quad |s-t|\le1,\label{eq:bounds}\\
+ a^{2+3i}b^{2+3i}c^{2+3i}&\ \in J\qquad(i\ge0).\label{eq:diag}
+\end{align}
+Although we do not need an exact description of $J$, these two conditions will force it to be non-context-free.
+
+\section{The two balanced generators}
+We recall and record the source's balanced generator, including the local transition check needed here. For ordered disjoint triples $\mathbf a,\mathbf b$, define
+\begin{align*}
+ Z_0&=a_1b_1,& Z_1&=a_1a_2b_1,&
+ Z_2&=a_1a_2b_2b_1,\\
+ Z_3&=a_1a_2a_3b_2b_1,&
+ Z_4&=a_1a_2a_3b_3b_2b_1,&
+ Z_5&=a_1a_2a_3a_1b_3b_2b_1.
+\end{align*}
+Put $W_{i,j}(\mathbf a,\mathbf b)=a_3(a_1a_2a_3)^i Z_j(b_3b_2b_1)^i b_3$, for $i\ge0$, $0\le j\le5$. The first block begins $a_3a_1$, and its letters follow the cyclic order $a_3,a_1,a_2$. The second block ends with $b_3$, and follows the cyclic order $b_3,b_2,b_1$. The first count minus the second is 0 for phases $j=0,2,4$, and 1 for $j=1,3,5$. At phase 0 both counts are $2+3i$.
+
+Source Lemma~4.5 proves that $Y(\mathbf a,\mathbf b)$ is closed under outfix-guided insertion. This is also a direct finite check of the six possible hosts and donors: for each pair, the three nonempty prefix/suffix length pairs summing to less than four yield no concatenated outfix occurring in the host. An empty inserted portion only reproduces the host.
+
+The marked generator result of source Theorem~4.6 can be verified with distinct left and right boundary markers as well, because its rules contain neither. Inserting rules from $Y(\mathbf a,\mathbf b)$ into a marked $W_{i,j}$ has exactly the following productive transitions:
+\[
+\begin{array}{c|c|c|c}
+ j &\text{donor (in the displayed order of }Y\text{)}&
+ \text{matched prefix and suffix}&\text{inserted}\\ \hline
+0&1&a_3a_1\mid b_1&a_2\\
+1&2&a_2\mid b_1b_3&b_2\\
+2&3&a_1a_2\mid b_2&a_3\\
+3&4&a_3\mid b_2b_1&b_3\\
+4&5&a_2a_3\mid b_3&a_1\\
+5&6&a_1\mid b_3b_2&b_1
+\end{array}
+\]
+These give the next phase, with the last one giving $W_{i+1,0}$. For completeness, a donor begins in the first alphabet and ends in the second, so its concatenated outfix must cross the unique block boundary. For a productive insertion its match lengths are $(1,1),(1,2)$ or $(2,1)$. The $(1,1)$ pairs are $a_3b_1,a_2b_3,a_1b_2$ (each twice), none among the six actual boundary pairs $a_1b_1$, $a_2b_1$, $a_2b_2$, $a_3b_2$, $a_3b_3$, $a_1b_3$. For a donor with three first-alphabet letters, the $(1,2)$ match skips the middle first-alphabet letter, creating a forbidden cyclic adjacency, such as $a_3a_2$ in donor 1. For a donor with three second-alphabet letters, the $(2,1)$ match similarly creates a forbidden second-alphabet adjacency. The remaining match is exactly the one displayed; occurrence is determined by the last two first-alphabet and first two second-alphabet letters, which exist already at $i=0$. This verifies the phase property directly, including its initial state.
+
+In our construction, define the marked families
+\[
+ \mathcal H=\{H W_{i,j}(\mathbf a,\mathbf b) Q\},\qquad
+ \mathcal D=\{M W_{i,j}(\mathbf b',\mathbf c) Q\}
+\]
+where the indices range over all $i\ge0$, $0\le j\le5$. Each is obtainable from its corresponding seed by its six rules. In $\mathcal D$ the $B$ block always begins $b_1b_3$, following the cyclic order $b_1,b_3,b_2$, and its length minus that of the $C$ block is 0 or 1. At phase 0 the $B$ block of $\mathcal D$ is exactly the $B$ block of the corresponding $\mathcal H$ word:
+\[
+ b_1(b_3b_2b_1)^i b_3=(b_1b_3b_2)^i b_1b_3.
+\]
+
+We now construct the diagonal witnesses. Generate $H W_{i,0}(\mathbf a,\mathbf b)Q$, and insert the lock $a_1Mb_1$ at the boundary $a_1b_1$. This gives a host with $2+3i$ letters in each of its $A$ and $B$ blocks, with $M$ between them. Generate the donor $M W_{i,0}(\mathbf b',\mathbf c)Q$. Match its prefix $M$ followed by the entire common $B$ block and its suffix $Q$ in the locked host. Inserting its full $C$ block yields a word in $R$ whose three counts equal $2+3i$, proving~\eqref{eq:diag}.
+
+\section{Ancestor invariants}
+Consider a derivation of any final word in $R=HA^*MB^*C^+Q$. Every ancestor is its subsequence. Therefore along the entire derivation all letters occur in the order $H$, $A$ block, $M$, $B$ block, $C$ block, $Q$, with each marker occurring at most once. Blocks and markers may be absent. We restrict attention to this subsequence domain, since strings outside it cannot be ancestors of the specified slice.
+
+We prove by induction that every ancestor has one of the following types:
+\begin{enumerate}
+ \item An unmarked rule in $Y(\mathbf a,\mathbf b)\cup Y(\mathbf b',\mathbf c)$.
+ \item One of the two words in $D_0=\{a_1Mb_1,\ a_1Mb_1b_3b_2\}$, each having $M$ but no $H,Q$.
+ \item A word of $\mathcal D$.
+ \item A word of $\mathcal H$.
+ \item A locked, unmerged host $H[A\text{ block}]M[B\text{ block}]Q$, with $A$ count at most $B$ count plus one.
+ \item A merged host $H[A\text{ block}]M[B\text{ block}][C\text{ block}]Q$, for which the entire suffix from $M$ through $Q$ belongs to $\mathcal D$, and the $A$ count is at most the $B$ count plus one.
+\end{enumerate}
+The initial words have these types. We verify that every insertion whose result remains in the subsequence domain preserves the list.
+
+\paragraph{Marked donors.}
+A donor beginning in $H$ and ending in $Q$ must match both markers, which are unique endpoints of any host containing them. Such a match spans the full host, and the result is the donor itself. No other host can receive it.
+A donor from $\mathcal D$ begins in $M$ and ends in $Q$, so those two markers must already occur in the host. Within another word of $\mathcal D$ the match again spans the full host. In a locked or merged host the match spans exactly the suffix $M\ldots Q$, replacing it by the donor. The result is type 6: its $A$ block is unchanged, and its $B$ count cannot decrease because the host is a subsequence of the result. No host lacking $M$ or $Q$ can receive such a donor. These are all donors containing $Q$.
+
+\paragraph{Rule donors.}
+Each unmarked rule set is closed (Lemma~4.5). Cross insertion is impossible: an $AB$ rule starts in $A$ and thus cannot enter a $BC$ rule, while a $BC$ rule ends in $C$ and thus cannot enter an $AB$ rule. Among rules only the respective six-rule set can act on $\mathcal H$ or $\mathcal D$, preserving them by the phase table. An $AB$ rule cannot enter a word of types 2, 5 or 6: its concatenated outfix contains both $A$ and $B$, so would cross $M$, which is absent from the rule. A $BC$ rule cannot enter type 2 or 5 because they lack $C$. In type 6 a $BC$ match lies wholly in the $B,C$ suffix, preserving $\mathcal D$ by the phase table; it leaves the $A$ block unchanged and does not decrease the $B$ count. This accounts for all rule donors.
+
+\paragraph{Lock donors.}
+Either word in $D_0$ starts $a_1$, its only $A$ letter, and contains $M$. It cannot enter a $BC$ rule or a word of $\mathcal D$, which lack $A$. When a host lacks $M$, its nonempty matched prefix must be exactly $a_1$ and its matched suffix a nonempty $B$ suffix, since $M$ is inserted.
+Inserting the short lock into an $AB$ rule can occur only at the substring $a_1b_1$, present only in $a_1b_1b_3b_2$ (rule 6), and produces the long lock $a_1Mb_1b_3b_2$. For the long lock, the permitted concatenated outfixes in a host without $M$ are $a_1b_2$, $a_1b_3b_2$, $a_1b_1b_3b_2$. Inspection of the six $AB$ rules shows only the third occurs, again in rule 6, giving the long lock. Thus type 2 accounts for every lock insertion into type 1.
+
+No productive insertion between the two lock words generates an additional word. The long donor cannot enter the short host (which lacks $b_2$); the short donor cannot productively enter the long host (its only productive match $a_1b_1$ is not contiguous). Productive self-insertion is excluded since the letters in each word are distinct: no shortened prefix/suffix concatenation can occur as its substring.
+
+Inserting a lock word into $\mathcal H$ can add $M$ and possibly $B$ letters but no $A$ letters. Before locking its $A$ count minus $B$ count is 0 or 1. The new word is type 5. Any further insertion of a lock into type 5 staying in the subsequence domain leaves the $A$ count fixed and $B$ nondecreased; $C$ remains absent. Thus type 5 persists.
+
+For type 6, a productive lock insertion staying in the subsequence domain must match the existing $M$, else it would insert a second one. For the short lock this is impossible: its only productive decomposition inserts $M$. For the long lock, if its $M$ were matched in the suffix then the suffix contains its complete $B$ tail, leaving only $a_1$ for the prefix and giving no inserted middle. If its $M$ is matched in the prefix, the only three possible productive concatenated outfixes are
+\[
+ a_1Mb_3b_2,\qquad a_1Mb_2,\qquad a_1Mb_1b_2.
+\]
+None can occur at the unique $M$ in type 6 because the $B$ block of its $\mathcal D$ suffix starts $b_1b_3$. Thus no productive lock insertion into a merged host stays in the subsequence domain.
+
+This exhausts all donor types and proves the inductive classification. In particular any final word in $R$ must be type 6, as it has markers $H,M,Q$ and a nonempty $C$ block. Its first two counts satisfy the required inequality, while its suffix belongs to $\mathcal D$ and the last two counts differ by at most one. This proves~\eqref{eq:bounds}.
+
+\section{Ogden's lemma}
+Suppose $J$ is context-free. Ogden's lemma~\cite{Ogden} gives a positive integer $p$ such that any word in $J$ with at least $p$ marked positions has a decomposition $uvxyz$ with $vy$ containing a marked position and $uv^kxy^kz\in J$ for every integer $k\ge0$ (we do not need the lemma's additional bound on marked positions).
+
+Choose the diagonal word $a^n b^n c^n$ with $n=2+3i\ge p$ from~\eqref{eq:diag}, and mark every $a$ position. Each nonempty pumping piece $v$ or $y$ is a pure power of one letter: a substring with more than one distinct letter would, when repeated twice, create a decrease in the order $a<b<c$, contradicting $J\subseteq a^*b^*c^*$. Consequently the two pieces add positive counts in at most two letter types, including $a$. Write their combined additions as $(\Delta_a,\Delta_b,\Delta_c)$, where $\Delta_a>0$.
+By~\eqref{eq:bounds}, the absolute difference of the $b$ and $c$ counts stays at most one for every pumped word. Letting $k\to\infty$ forces $\Delta_b=\Delta_c$. Since two pure-letter pieces with positive $\Delta_a$ can increase at most one of $b,c$, this forces $\Delta_b=\Delta_c=0$. The $a$ count then grows unboundedly while the $b$ count is fixed, contradicting the other inequality of~\eqref{eq:bounds}. Hence $J$ is not context-free.
+
+Context-free languages are closed under intersection with regular languages and homomorphisms, including erasing ones. Since $J=h(R\cap\mathrm{OGI}^*(L))$, the claimed non-context-freeness of the closure follows. The example is finite, as requested in Open Problem~4.7.
+
+\begin{thebibliography}{9}
+\bibitem{CHNS}
+D.-J. Cho, Y.-S. Han, T. Ng and K. Salomaa,
+Outfix-guided insertion,
+\emph{Theoretical Computer Science} 701 (2017), 70--84.
+\href{https://doi.org/10.1016/j.tcs.2017.03.040}{doi:10.1016/j.tcs.2017.03.040};
+\href{https://arxiv.org/abs/1707.04651}{arXiv:1707.04651}.
+Lemma~4.5, Theorem~4.6, and Open Problem~4.7.
+\bibitem{Ogden}
+W. Ogden,
+A helpful result for proving inherent ambiguity,
+\emph{Mathematical Systems Theory} 2 (1968), 191--194.
+\end{thebibliography}
+\end{document}

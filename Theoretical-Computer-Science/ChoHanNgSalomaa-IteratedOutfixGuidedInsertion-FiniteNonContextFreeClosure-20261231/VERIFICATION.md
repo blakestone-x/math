@@ -1,0 +1,7 @@
+# Source and mathematical proof checks
+
+Cho–Han–Ng–Salomaa, Theoretical Computer Science 701 (2017),70–84, DOI 10.1016/j.tcs.2017.03.040, arXiv:1707.04651v1. Definition 3.2 gives the operation; Lemma 4.5 and Theorem 4.6 establish the source's six-rule balanced generator and its nonregular closure. Actual §4 Open Problem 4.7 asks whether a regular or finite language can have non-context-free iterated closure. The six-rule generator is directly credited; the lock marker, merged triple invariant and noncontext-freeness proof are the new steps. Ogden's lemma is classical.
+
+Independent mathematical checks by the root, prior and combinatorics lanes of the exact frozen proof (SHA-256 8d9876b408bd02f9c31cffc69e05b31a5a6f8a3462418517b1e2505b9cb7cece) reconstructed the six-phase table, all ancestor types, unique-boundary marker constraints, long lock's only possible productive outfixes, diagonal merge and Ogden pumping contradiction. Direct source, current and historical search, raw WRS/AIRR and own-repository screening found no matching finite counterexample; scoped prior GREEN.
+
+The companion check exhaustively verifies the finite six-rule closure and phase transitions and computes the restricted closure through word lengths 30 and 42, checking the proved invariant and available diagonal lengths. The bounded diagnostic is not relied upon for the universal theorem. PDF compiled twice without warnings and all five pages inspected.
