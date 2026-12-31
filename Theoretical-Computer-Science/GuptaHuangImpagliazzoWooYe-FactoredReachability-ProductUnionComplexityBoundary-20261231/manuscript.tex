@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\labelitemi}{$\bullet$}
+\newcommand{\Wone}{\ensuremath{\mathrm{W[1]}}}
+\newcommand{\XNL}{\ensuremath{\mathrm{XNL}}}
+\newcommand{\FPT}{\ensuremath{\mathrm{FPT}}}
+\newcommand{\cart}{\mathbin{\square}}
+\title{Reachability in factored digraphs:\\the product--union complexity boundary}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify directed reachability in factored graphs by the allowed operations, refining a question of Gupta, Huang, Impagliazzo, Woo and Ye (ITCS 2025). Arbitrary union-free expressions in the Cartesian and tensor products give a \Wone-complete problem, including binary distance thresholds. One binary union of two tensor products already gives \XNL-completeness, the complexity of unrestricted factored reachability. With Cartesian products alone, the union of two components is polynomial-time decidable, whereas the union of six components is \XNL-complete. The upper bound for mixed products uses unary normal forms and a bounded-arity constraint reduction; the lower bounds use synchronized automata.
+\end{abstract}
+
+\section{Setting and results}
+A factored directed graph is represented by an ordered expression tree whose leaves are explicit finite directed graphs and whose internal nodes are Cartesian products, tensor products, or set-theoretic unions. Following \cite{factored}, a Cartesian edge changes one coordinate by an edge (holding the other fixed), whereas a tensor edge takes an edge in both coordinates. These definitions allow self-loops. A union identifies vertices with the same label; it is not disjoint union. In a union-free component the vertices are flattened ordered tuples of leaf labels. In general the components are obtained by retaining one child at every union, and their vertex and edge sets are united. Leaves are arbitrary labeled graphs, including overlapping sets.
+
+The parameter $K$ is the number of leaf occurrences, and the input includes the explicit factors, expression and endpoints. The source allows arity at least two; associativity lets us use binary trees for products when convenient. Reachability permits zero-length walks. The source's Theorem 3 proves \XNL-completeness of general directed factored reachability, while Proposition 5.5 of its current full version gives \FPT\ for pure Cartesian or pure union expressions. Section 4 of the ITCS paper (Section 6 of the full version) asks for finer complexity depending on product and union counts. Our results are summarized below; all completeness statements are under fixed-parameter reductions.
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Allowed operations & Directed reachability \\
+\midrule
+Cartesian only or union only & polynomial time (known) \\
+Tensor only & \Wone-complete \\
+Both products, no union & \Wone-complete \\
+Tensor and union & \XNL-complete (one binary union suffices) \\
+Cartesian and union & \XNL-complete (six components suffice) \\
+All three & \XNL-complete (known) \\
+\bottomrule
+\end{tabular}
+\end{center}
+For Cartesian expressions with exactly one binary union, reachability is polynomial-time decidable. The exact threshold between three and five Cartesian components is not determined. The classifications do not assert strict separations between complexity classes.
+
+\section{The union-free upper bound}
+\begin{theorem}
+Reachability on arbitrary union-free expressions with Cartesian and tensor products is \Wone-complete in $K$. The version asking for a walk of length at most a given binary integer $M\ge0$ is also \Wone-complete. Hardness holds for pure tensor products.
+\end{theorem}
+\begin{proof}
+For a node $v$, let $L_v\subseteq\mathbb N_0$ be the set of walk lengths between the source and target projections to the ordered leaf coordinates below $v$. At Cartesian and tensor nodes with children $u,w$, respectively,
+\[
+ L_v=L_u+L_w, \qquad L_v=L_u\cap L_w.
+\]
+Indeed, assign every Cartesian step to a child witnessing the step, with the other coordinate stationary. If both witness a stationary self-loop, choose either. The child walks have total length equal to that of the parent. Conversely, concatenate the child walks. The tensor identity follows by synchronous projection and synchronization of equal-length walks.
+
+For each leaf, its length set is the accepted length set of a unary NFA with the prescribed initial and final vertex and every edge labeled by the same letter. The corrected Chrobak--Mart\'inez normal-form algorithm of To \cite{to}, Theorems 1--2, represents it as a polynomial number of arithmetic progressions $a+d\mathbb N_0$, with nonnegative polynomially bounded offsets $a$ and periods $d$, in polynomial time. We include finite exceptions as singleton progressions with $d=0$, and length zero if accepted. This result applies to nondeterministic automata.
+
+Let $n\ge2$ be the maximum leaf order (or two if larger). The root graph has at most $n^K$ vertices, so any reachable target has a witness of length at most $n^K-1$ after removing cycles. Put $M'=n^K-1$ for unbounded reachability and $M'=\min(M,n^K-1)$ for the threshold case. A witness of length at most $M'$ yields all node lengths at most $M'$ by the recursive identities. Conversely, any feasible recursive assignment with root length at most $M'$ yields a corresponding root walk inductively.
+
+The lengths themselves can be exponentially large. We use a bounded-arity finite-domain constraint satisfaction problem (CSP) rather than enumerate them. Take a common base $B>n$ larger than every progression offset and period, polynomial in explicit input length, and put $D=\{0,\ldots,B-1\}$ and $h=K+1$. Each node length $x_v$ has $h$ digit variables $x_{v,j}\in D$, interpreted by
+\[
+ x_v=\sum_{j=0}^{h-1} B^j x_{v,j}.
+\]
+Every needed length fits. The constraints are as follows.
+\begin{itemize}
+\item At tensor nodes impose per-digit equality of all three lengths.
+\item At Cartesian nodes impose addition with carries $c_j\in\{0,1\}$, $c_0=c_h=0$:
+\[
+ x_{u,j}+x_{w,j}+c_j=x_{v,j}+Bc_{j+1}.
+\]
+Multiplication by $B^j$ and summation telescopes to $x_u+x_w=x_v$. Conversely ordinary digit addition gives such carries whenever the sum fits.
+\item At a leaf $i$ choose $(a,d)$ from the explicit table of progressions. Introduce quotient digits $y_j\in D$ and carries $c_j\in D$, $c_0=a$, $c_h=0$, with
+\[
+ d y_j+c_j=x_{i,j}+Bc_{j+1}.
+\]
+Summation gives $x_i=a+d y$ with $y=\sum_j B^j y_j$. Conversely, for an allowed length choose $y=0$ when $d=0$, otherwise $y=(x_i-a)/d\le x_i$. It fits $h$ digits. The division-with-carry identities are feasible by ordinary multiplication with carries, since $(B-1)^2+B-1<B^2$; the final carry vanishes because the result fits. An empty progression table rejects correctly.
+\item Enforce $x_{\rm root}\le M'$ by adding $h$ slack digits, a nonnegative slack, and the same addition constraints with the fixed digits of $M'$ as the result and zero initial and final carries. A slack exists exactly for the desired inequality.
+\end{itemize}
+All relations have arity at most five (fixed endpoints and domain restrictions are unary or binary). There are $O(K^2)$ constraints and variables. Every table is computed by enumerating at most $B^5$ tuples and testing an elementary identity on integers having $O(\log B)$ bits. The threshold computation also takes polynomial bit time.
+
+Reduce this CSP to Multicolored Clique: make a color for each constraint and one vertex per satisfying assignment to its distinct variables. Across colors join vertices precisely when they agree on every shared variable. A clique selecting one vertex of each color glues to a global assignment; a global assignment gives such a clique. Repeated variables are identified within their constraint, and unconstrained variables are arbitrary. Target clique size is $O(K^2)$, and construction time is $f(K)N^{O(1)}$, for explicit input bit length $N$. This establishes \Wone\ membership in both versions.
+
+For hardness, unary DFA intersection with the number of automata as parameter is \Wone-hard \cite{fernau}, Lemma 4.5 (recalling earlier hardness). For each unary DFA take its transition graph and add a fresh dead sink $t_i$ with an incoming edge from each accepting state. A walk from its initial vertex to $t_i$ has length $m+1$ exactly when the DFA accepts the unary word of length $m$: the fresh sink has no outgoing edges, and can only be entered from an accepting state. A tensor product of these graphs connects the initial tuple to the sink tuple exactly when there is a common accepted length. The reduction preserves automaton count. Attach bound $n^K-1$ for threshold hardness. The hardness construction is the classical unary intersection mechanism; the mixed-product upper bound is the new part.
+\end{proof}
+
+\section{A single binary union of tensor products}
+\begin{theorem}
+Directed factored reachability is \XNL-complete even with exactly one binary union between two pure tensor products, with identical ordered coordinate universes in both branches.
+\end{theorem}
+\begin{proof}
+DFA intersection with automaton count as parameter is \XNL-complete by Wehar \cite{wehar}, Corollary 3.5. Given $k$ DFAs over common alphabet $\Sigma$, append a fresh terminator $\#$ to the alphabet. Assign distinct binary codewords of the same length $\ell\ge1$ to $\Sigma\cup\{\#\}$, with $2^\ell\ge |\Sigma|+1$ and $\ell=O(1+\log(|\Sigma|+1))$.
+
+For DFA $i$ build a partial binary transition graph $D_i$ with states $(q,u)$, where $q$ is the original state and $u$ a proper prefix of a codeword (including the empty prefix), and a fresh dead sink $t_i$. Each bit extends the prefix if possible. Completing an ordinary symbol code updates $q$ and resets the prefix. Completing the terminator enters the sink only if $q$ is accepting. Invalid continuations have no edge, and the sink has no outgoing edges. Start at the initial state with empty prefix. These graphs have polynomial size: there are $O((|\Sigma|+1)\ell)$ prefixes. The bit words labeling paths to the sink are exactly the encodings of $w\#$ with $w$ accepted by the original automaton, including the empty word when accepted.
+
+Let $G_i^b$ for $b=0,1$ share all vertices of $D_i$ and retain precisely its $b$-labeled edges, erasing labels. Form
+\[
+ H=(G_1^0\times\cdots\times G_k^0)\ \cup\
+   (G_1^1\times\cdots\times G_k^1).
+\]
+The two branches have the identical flattened vertex set $\prod_i V(D_i)$. Every edge of their union has one witnessing branch, providing one common bit for all transitions; if both branches witness an edge, either bit can be chosen. Thus a walk from the initial tuple to the sink tuple determines one binary word accepted by all $D_i$. Unique fixed-length decoding yields a common originally accepted word. The converse follows by encoding any common word followed by the terminator.
+
+The construction has $2k$ leaves and exactly one binary union. Membership follows from the general factored reachability theorem in \cite{factored}, or by nondeterministically visiting at most the product of coordinate orders minus one steps, storing a tuple and a step counter and checking either branch. This uses $O(k\log N)$ space. The reduction is polynomial and parameter preserving.
+\end{proof}
+
+\section{Cartesian products and unions}
+\begin{theorem}
+Directed reachability with Cartesian product and union is \XNL-complete even for a union of six pure Cartesian components of equal dimension $k+1$ and $O(k)$ total leaves, where $k$ is the number of input automata. In particular, the unrestricted-arity source grammar needs only one union node.
+\end{theorem}
+\begin{proof}
+Use the partial binary automata $D_i$ of the preceding proof, now choosing a fixed \emph{even} codeword length $\ell\ge2$ large enough. Each $D_i$ has exactly one dead accepting sink $t_i$ and all its accepted words have even length. Write $s_i$ for its initial state and $\delta_{i,b}$ for its partial bit transition. Tag each machine-coordinate state as $(q,r)$ with $q\in V(D_i)$ and $r\in\{0,1\}$. Add a controller coordinate with distinct labels $c_{r,b}$ for $r,b\in\{0,1\}$ and an initial label $c_*$.
+
+Construct four transition components $T_{r,b}$, one for each pair $r,b$, with controller factor edgeless on the singleton $\{c_{r,b}\}$. Their factor in machine coordinate $i$ has all tagged vertices and precisely the edges
+\[
+ (q,r)\longrightarrow (\delta_{i,b}(q),1-r)
+\]
+when defined. Construct two boundary components $C_r$, each having every machine factor edgeless on states of tag $r$. Its controller graph has all four $c_{u,b}$ labels and edges
+\[
+ c_{1-r,b}\longrightarrow c_{r,b'}
+ \qquad(b,b'\in\{0,1\}).
+\]
+In addition $C_0$ has $c_*$ and edges $c_*\to c_{0,b'}$ for $b'=0,1$; $C_1$ does not include $c_*$. All six components are pure Cartesian products with controller as first coordinate, and all labels shared literally, as the source definitions require. Their union is $H$. Let
+\[
+ s=(c_*,(s_i,0)_i),\qquad t=(c_{0,0},(t_i,0)_i).
+\]
+
+Only a boundary component permits a controller change, and there all machine tags must equal the boundary tag. On reaching controller label $c_{r,b}$ with all tags $r$, exactly one transition component can move a machine coordinate: $T_{r,b}$. Each such move uses bit $b$, flips that coordinate's tag and cannot repeat in that component. A new controller transition cannot occur in $C_r$ because $c_{r,b}$ is outgoing there; it can occur in $C_{1-r}$ only after all tags have flipped. If an update is undefined, the round cannot finish. The transition components have disjoint controller singleton sets and therefore cannot switch among themselves without a controller change. Boundary components do not move machine coordinates.
+
+Inductively, starting at the initial controller transition, all successive controller changes are separated by completed common-bit rounds, and an incomplete round has only a subset of tags flipped. Every controller entry into $c_{0,0}$ comes with all tags zero. After such entry, any machine move changes a tag to one and cannot return it to zero before another controller change. Consequently a path reaching the target has a latest entry into $c_{0,0}$ at which all machine states were already $t_i$; all completed bits give a common accepted binary word. Unique decoding yields a common original accepted word.
+
+Conversely, choose the bits of any common accepted coded word via successive controller transitions. Execute each round one machine coordinate at a time. The word has even length, so after the last round all tags are zero and the machine states are $t_i$. The final boundary permits changing to $c_{0,0}$, the target. Even an empty original word is encoded with its nonempty even-length terminator. This gives an exact reduction with $6(k+1)$ leaves and polynomial explicit size. Membership is inherited from the general theorem.
+\end{proof}
+
+\begin{theorem}
+Reachability in the union of two pure Cartesian components is polynomial-time decidable. The same holds for any Cartesian-and-union expression with exactly one binary union.
+\end{theorem}
+\begin{proof}
+A Cartesian expression with a single binary union has only two union-free components, obtained by choosing either branch at that union and flattening. They are Cartesian products $A$ and $B$ with total leaf count at most twice the original. If their tuple dimensions differ, there are no common vertices, and test reachability in each component by independent coordinate searches.
+
+Otherwise write $A=\mathop{\square}_{i=1}^d A_i$, $B=\mathop{\square}_{i=1}^d B_i$, and $S_i=V(A_i)\cap V(B_i)$. Their common vertex set is $S=\prod_i S_i$. Compute coordinate reachability relations $R_{A_i},R_{B_i}$, with zero-length paths allowed. First test direct reachability within either component, which holds exactly when both endpoints belong to that component and every corresponding coordinate is reachable. For each $i$ let $Q_i$ be the reflexive transitive closure on $S_i$ of
+\[
+ R_{A_i}|_{S_i\times S_i}\ \cup\ R_{B_i}|_{S_i\times S_i}.
+\]
+For each choice $X,Y\in\{A,B\}$ with $s\in X$ and $t\in Y$, test whether for every $i$ there are $a_i,b_i\in S_i$ with
+\[
+ s_i R_{X_i} a_i,\qquad a_i Q_i b_i,\qquad b_i R_{Y_i}t_i.
+\]
+If any $S_i$ is empty this alternative fails.
+
+For necessity of the tests, select a witnessing component for every edge along a path. If all witnesses are the same, the direct test succeeds. Otherwise split the path at component changes; each switch vertex belongs to $S$. Projection of the prefix, middle and suffix proves the displayed conditions with $X,Y$ chosen as first and last witnesses. Exactly one switch gives $a_i=b_i$. Endpoints in both components are covered by enumerating choices of $X,Y$.
+
+For sufficiency, concatenate coordinate initial walks in $X$ to reach $a=(a_i)_i\in S$. For each coordinate in turn, choose a chain witnessing $a_i Q_i b_i$. Each link lifts in $A$ or $B$ with every other coordinate held fixed at its current overlap label. At the end of each link the moving coordinate is again in $S_i$. After all these links we have reached $b=(b_i)_i\in S$. Concatenate coordinate suffix walks in $Y$ to reach $t$. Hence each positive test constructs a genuine walk. Reachability matrices, closures, and endpoint tests use $O(dn^3)$ time after reading and distributing the expression, with $n$ the maximum factor order.
+\end{proof}
+
+Pure union is already polynomial by constructing the explicit union, and pure Cartesian is polynomial by independent searches; these known facts, the mixed product theorem, and the two hardness theorems prove the operator-subset classification. The distinction between one binary union (two Cartesian components) and one arbitrary-arity union is essential. The exact behavior for unions of three, four or five Cartesian components remains open here.
+
+\section{Further positive factor classes}
+The length-set recursion also provides straightforward tractable cases. For undirected union-free factors, use parity-expanded BFS to find shortest even and odd walks at each leaf. Every attainable parity length can be increased by two by traversing an incident edge and returning (allowing loops), unless the endpoint is isolated, in which case only length zero can occur. Represent each parity by its minimum tail of difference two or emptiness, with an optional singleton zero. Sum and intersection preserve this finite representation: combine the two possible input parity pairs for a sum and take the minimum tail threshold, retaining the optional singleton separately. At intersections intersect corresponding parity tails and zero possibilities. Acyclic directed leaves have walk lengths at most $n-1$ each, so every union-free root length is at most $K(n-1)$ and Boolean length sets give a polynomial algorithm by sum/intersection. For reflexive factors each nonempty length set is an upper ray; the operations use sum and maximum of minima. These are standard walk-length mechanisms, not separate novelty claims.
+
+\begin{thebibliography}{9}
+\bibitem{factored}
+S.~Gupta, B.~Huang, R.~Impagliazzo, S.~Woo and C.~Ye,
+\emph{The Computational Complexity of Factored Graphs},
+ITCS 2025, LIPIcs 325, Article 58.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2025.58}{doi:10.4230/LIPIcs.ITCS.2025.58}.
+Full version \href{https://arxiv.org/abs/2407.19102v3}{arXiv:2407.19102v3} (Proposition 5.5, Section 6).
+\bibitem{to}
+A.~W.~To, \emph{Unary finite automata vs. arithmetic progressions},
+Information Processing Letters 109 (2009), 1010--1014.
+\href{https://arxiv.org/abs/0812.1291}{arXiv:0812.1291}, Theorems 1--2.
+\bibitem{fernau}
+H.~Fernau, S.~Hoffmann and M.~Wehar,
+\emph{Finite Automata Intersection Non-Emptiness: Parameterized Complexity Revisited},
+2021, \href{https://arxiv.org/abs/2108.05244}{arXiv:2108.05244}, Lemma 4.5.
+\bibitem{wehar}
+M.~Wehar, \emph{On the Complexity of Intersection Non-Emptiness Problems},
+PhD dissertation, University at Buffalo, 2016, Corollary 3.5.
+\href{https://michaelwehar.com/documents/mwehar_dissertation.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}
