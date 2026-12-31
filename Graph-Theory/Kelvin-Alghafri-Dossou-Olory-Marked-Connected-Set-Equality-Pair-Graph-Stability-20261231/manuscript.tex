@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Equality, stability and exact small-surplus counting for marked connected induced sets}
+\author{Kelvin Research}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sharp lower bound on connected induced vertex sets containing a prescribed nonempty set in a 2-connected graph is already known. We characterize its equality cases by a graph recording connectivity after two-vertex deletion. The same characterization, an edit-stability estimate, and an exact algorithm for bounded pair surplus hold under arbitrary finite hitting constraints. The proof uses a hereditary interval property of removable vertex sets.
+\end{abstract}
+
+\section{Problem and prior results}
+Let $G$ be a finite simple 2-connected graph on $n\ge3$ vertices. A nonempty $S\subseteq V(G)$ is the set of marked vertices, and $\mathcal P=(P_1,\ldots,P_q)$ is a finite list of vertex sets, each of size at least two; the list can be empty and repetitions are allowed. Write
+\[
+ U=V(G)\setminus S,\quad m=|U|,\quad L=|S|+q.
+\]
+Call $X\subseteq U$ \emph{removable} if $G-X$ is connected and $V(G)\setminus X$ meets every $P_i$. Let $N$ count these removable sets, including the empty set; equivalently it counts connected induced vertex sets containing $S$ and meeting every $P_i$.
+
+For $g\ge0$ an integer let $T(g)=g(g+1)/2$. Put
+\[
+ \mu_L(m)=\min_{\substack{g_1+\cdots+g_L=m\\g_i\ge0}}\sum_{i=1}^L T(g_i)
+ =(L-r)T(a)+rT(a+1),\qquad m=La+r,\quad 0\le r<L.
+\]
+The lower bound $N\ge1+\mu_L(m)$ without hitting constraints was posed in Alghafri and Dossou-Olory \cite[Conjecture 51]{ADO}. It has already been proved, using the interval argument from an $st$-ordering, in the TruReturing and AFTD developments \cite{Tru,AFTD}; AFTD also gives a bound at each cardinality. Gadagkar \cite[Theorem 2]{Gad} proves the lower bound for pair-hitting constraints, from which the lower bound for general $P_i$ follows by choosing a pair within each. We credit these results and do not claim a new proof of the conjecture as a discovery. The global fixed-cut-vertex chain conjecture (Conjecture 1 of \cite{ADO}) is a separate question, with an existing repository proof claim \cite{TruGlobal}; we make no claim about that result.
+
+Our results concern the structure of equality and near equality in the marked-block bound. Define a graph $H$ on vertex set $U$ by
+\[
+ uv\in E(H)\quad\Longleftrightarrow\quad \{u,v\}\text{ is removable}.
+\]
+Thus $H$ records nonseparating pairs subject to the hitting constraints. A path forest is a disjoint union of paths, including isolated vertices. Call it balanced in $L$ slots if its component orders, padded with zeros to exactly $L$ entries, consist of $L-r$ copies of $a$ and $r$ copies of $a+1$, with $a,r$ as above.
+
+\begin{theorem}\label{thm:main}
+With the preceding notation:
+\begin{enumerate}
+\item Every nonempty removable set $X$ admits a linear order such that every nonempty contiguous interval in that order is removable. In particular, $H[X]$ has a Hamiltonian path.
+\item $N=1+\mu_L(m)$ if and only if $H$ is a balanced path forest in $L$ slots. In this case all nonempty removable sets are exactly the intervals in individual components of $H$. Consequently equality admits a polynomial-time test by pair deletion.
+\item Put $\delta=N-1-\mu_L(m)$. Then
+\[
+ \delta\ge |E(H)|-\max(0,m-L)\ge0,
+\]
+and at most $2\delta$ edge additions and deletions in $H$ suffice to turn it into a balanced path forest on the same labeled vertex set.
+\item Put $e=|E(H)|-\max(0,m-L)$. The exact number $N$ can be computed in time
+\[
+ O\bigl(m^{2(e+1)}\operatorname{poly}(n+|E(G)|+\textstyle\sum_i |P_i|)\bigr)
+\]
+for $m\ge1$. This is an XP bound in $e$, not a fixed-parameter tractability claim. If $e=0$, $H$ itself is a path forest and
+\[
+ N=1+\sum_{C\in\operatorname{comp}(H)}T(|C|).
+\]
+For every $j\ge1$, the number of qualifying sets of size $n-j$ is then $\sum_C\max(|C|-j+1,0)$. These formulas hold even when the component orders are not balanced.
+\end{enumerate}
+\end{theorem}
+
+\section{Interval structure from contraction}
+We use classical $st$-numbering: in a 2-connected graph with prescribed adjacent $s,t$, one can order vertices with $s$ first, $t$ last, and every other vertex having both an earlier and a later neighbor \cite{ET}. Every nonempty prefix and suffix is connected. Deletion of a contiguous interval avoiding $s$ leaves a connected prefix, and, if a suffix remains, its connection to the prefix follows from the edge $st$.
+
+\begin{lemma}\label{lem:interval}
+Every nonempty removable set $X$ has an order all of whose contiguous nonempty intervals are removable.
+\end{lemma}
+\begin{proof}
+The complement $Y=V(G)\setminus X$ is nonempty and connected. Contract it to one vertex $z$, discarding loops and parallel edges. Let $C$ be any component of $G[X]$. The contraction restricted to $C\cup\{z\}$ is connected: the original graph is connected, and different components of $G[X]$ have no edges between them.
+
+If $z$ is removed the remaining graph is connected by definition of $C$. If $v\in C$ is removed, connectivity of $G-v$ and contraction of the connected set $Y$ imply that each remaining vertex of $C$ can still reach $z$ inside $(C\setminus\{v\})\cup\{z\}$. Indeed no path can enter a different component of $G[X]$ without first visiting $z$. Thus the restricted contraction is 2-connected if $|C|\ge2$; if $|C|=1$, it is an edge.
+
+Choose an $st$-order in this graph with $z$ first and an adjacent vertex last, using the evident two-vertex order in the edge case. Deleting any interval in the order on $C$ leaves all remaining vertices connected to $z$, by the prefix/suffix property. Concatenate these orders over all components of $G[X]$. An interval in the concatenation meets each component in an interval or in the empty set. Its deletion leaves every surviving component connected to $z$, and hence leaves the original graph connected because the retained set $Y$ is connected.
+
+Every subset of a removable $X$ automatically preserves all hitting conditions, as its complement contains $Y$. The counted intervals therefore satisfy the hitting constraints as well as connectivity. Consecutive vertices in the constructed order are adjacent in $H$, giving the claimed Hamiltonian path (with the singleton convention).
+\end{proof}
+
+In particular, $N$ is bounded above by one plus the number of nonempty vertex sets inducing a Hamiltonian-path-containing subgraph of $H$. Necessarily each is a connected set of $H$. No converse is claimed for general $H$.
+
+\section{A spanning path forest of allowed intervals}
+For completeness, we record the prior lower-bound mechanism, retaining its particular path forest for the equality argument. Choose a marked vertex $s$ and any neighbor $t$, and take an $st$-numbering of $G$. The marked indices give $|S|$ gaps of unmarked vertices, including the last gap after the final mark and possible empty gaps. Deleting any interval within a gap leaves the complement connected.
+
+A constraint meeting $S$ cannot be violated by removal of such an interval. Neither can one spread across more than one gap. For a constraint lying wholly in one gap, choose a break between its first and second members in the order. Any interval confined to a subgap after all such breaks avoids deleting the entire constraint. Multiple breaks may coincide. There are consequently at most $L$ subgaps, and we pad their orders by zero to get $g_1,\ldots,g_L$ with sum $m$. All intervals within these subgaps are removable. Let $P$ denote the spanning path forest on $U$ obtained by joining consecutive vertices within a subgap. It is a subgraph of $H$.
+
+This gives
+\begin{equation}\label{eq:base}
+ N\ge 1+\sum_{i=1}^L T(g_i)\ge 1+\mu_L(m).
+\end{equation}
+The latter inequality follows from transferring one unit from a larger part to a smaller part whenever their difference is at least two: the triangular sum decreases by the difference minus one. This establishes the requisite balanced minimum. For pair constraints this break argument is already present in Gadagkar's cycle case \cite{Gad}; the general lower bound is prior.
+
+\section{Exact equality and stability}
+Suppose first that equality holds in \eqref{eq:base} with $N=1+\mu_L(m)$. The subgap orders must be balanced, and there can be no removable sets beyond the intervals already counted and the empty set. Each edge of $H$ is itself a removable pair, so it must be a pair of consecutive vertices in one of these gaps. Hence $H=P$, a balanced path forest.
+
+Conversely suppose $H$ is a balanced path forest. By Lemma~\ref{lem:interval}, each nonempty removable set induces a connected subgraph of $H$. It is therefore an interval in one of its path components. There are precisely $\mu_L(m)$ such intervals, so \eqref{eq:base} and this upper bound force equality, with all intervals removable. This proves the characterization, including $m=0$ and $m<L$ by zero padding.
+
+Computing $H$ requires at most $\binom m2$ pair deletions and connectivity/hitting tests, each polynomial in input size. Component inspection, path recognition and comparison of sizes with the balanced list complete the polynomial-time equality test.
+
+For the quantitative assertion, retain the particular forest $P$ from Section 3 and put
+\[
+ A_0=\sum_i T(g_i)-\mu_L(m),\qquad B_0=|E(H)\setminus E(P)|.
+\]
+Each extra edge represents a distinct removable pair absent from the intervals counted in \eqref{eq:base}, so
+\[
+ \delta\ge A_0+B_0.
+\]
+Let $c$ be the number of nonempty subgaps and $c_*=\min(m,L)$. Discrete smoothing as above reaches a balanced composition in at most $A_0$ unit transfers. Each transfer increases the number of nonempty slots by at most one, so $A_0\ge c_*-c$. Since $|E(P)|=m-c$, we obtain
+\[
+ \delta\ge B_0+c_*-c=|E(H)|-m+c_*=|E(H)|-\max(0,m-L).
+\]
+The last quantity is nonnegative since $c\le c_*$ and $P\subseteq H$. Delete the $B_0$ extra edges. Then realize each smoothing transfer by moving an endpoint vertex of the larger path to an endpoint of the shorter path, allowing an empty receiving slot. At most two edge edits are needed per transfer (detaching and attaching). Thus a balanced path forest on the same vertex labels is obtained using at most $B_0+2A_0\le2\delta$ edits. This is stability of the auxiliary graph $H$, not edit stability of $G$.
+
+\section{Exact enumeration with bounded pair surplus}
+Write $e=|E(H)|-\max(0,m-L)$. The above forest satisfies
+\[
+ |E(H)\setminus E(P)|=e-(c_*-c)\le e.
+\]
+For an arbitrary nonempty removable $X$, Lemma~\ref{lem:interval} ensures $H[X]$ connected. The components of $P[X]$ are intervals along the gap paths. If there are $j$ such components, at least $j-1$ edges from $E(H)\setminus E(P)$ must join them. Consequently $j\le e+1$.
+
+There are $O(m^2)$ intervals in the known forest $P$. Enumerate unions of at most $\min(e+1,m)$ intervals, test removability directly, and deduplicate (for example, by storing sorted vertex sets). Include the empty set once. This gives the asserted exact counting bound; deduplication adds only a polynomial factor since logarithm of the candidate count is $O(m\log(m+1))$. When $m=0$ the count is trivially one.
+
+If $e=0$, the forest $P$ equals $H$ and $c=c_*$. Every removable nonempty set is one interval, and all intervals in $P$ are already known to be removable. The exact counts follow, both in total and by deletion size, without requiring balanced component orders.
+
+\section{Scope and checks}
+Singleton hitting constraints can be incorporated into the marked set first; empty constraints give zero feasible sets and are excluded by our hypotheses. All new conclusions are about equality, auxiliary-graph stability, and counting at bounded pair surplus in the already established marked-block lower bound. The global fixed-number-of-cut-vertices minimization problem is not addressed.
+
+As a diagnostic, a standalone integer bit-mask program checked every labeled 2-connected graph of orders 3 through 6, each nonempty marked set, and the removable-set Hamiltonian property. It checked the equality criterion and the pair-edge deficit inequality with no hitting constraints. All 11,617 graphs, 723,719 marked sets, and 553,370 nonempty removable-set cases passed; there were 107,037 equality cases. These tests are supplementary to the mathematical proof.
+
+\begin{thebibliography}{9}
+\bibitem{ADO} A. Alghafri and A. A. V. Dossou-Olory, \emph{Graphs with a given number of cut vertices and the fewest connected induced subgraphs}, arXiv:2612.00029v1 (2026), \url{https://arxiv.org/abs/2612.00029v1}.
+\bibitem{Tru} TruReturing, \emph{Alghafri--Dossou-Olory Conjecture 51}, December 3, 2026, \url{https://the-omega-institute.github.io/trureturing-mdbook/Problems/alghafri-dossou-olory-2026-conjecture-51.html}.
+\bibitem{AFTD} AFTD, \emph{Two-connected marked connected set balanced gap bound}, December 2026, \url{https://rainwangphy.github.io/aftd-platform/d/two_connected_marked_connected_set_balanced_gap_bound/}.
+\bibitem{Gad} R. Gadagkar, \emph{An Unconditional Proof of the Alghafri--Dossou-Olory Block Bound for Connected Induced Subgraphs}, AIxiv:2612.03516 (2026), \url{https://aixiv.online/abs/2612.03516}.
+\bibitem{TruGlobal} TruReturing, \emph{Connected induced sets at fixed order and cut count}, December 2026, \url{https://www.trureturing.org/research/alghafri-dossou-olory-2026-cut-vertex-chains/}.
+\bibitem{ET} S. Even and R. E. Tarjan, \emph{Computing an st-numbering}, Theor. Comput. Sci. 2 (1976), 339--344, \url{https://doi.org/10.1016/0304-3975(76)90086-4}.
+\end{thebibliography}
+\end{document}

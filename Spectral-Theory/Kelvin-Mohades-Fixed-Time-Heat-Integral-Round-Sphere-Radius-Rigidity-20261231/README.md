@@ -1,0 +1,5 @@
+# Fixed-time heat integral radius rigidity of round spheres
+
+Answers the specific round-sphere scale-recovery subquestion of Mohades Open Problem 6.3 in every dimension n≥2, including bi-invariant round S³. More generally a single integrated heat kernel over any great k-subsphere, 1≤k<n, gives a continuous strictly decreasing function of the ambient radius, with explicit range. The proof also establishes scaled radial distance stochastic ordering. Round real projective spaces have the same function via the two-sheeted heat kernel identity: the value distinguishes radii within either fixed-dimensional family, but does not distinguish sphere versus projective topology at equal radius.
+
+Not a theorem for all metrics, all compact rank-one symmetric spaces, or unknown dimension. Source [arXiv:2611.29403v2](https://arxiv.org/abs/2611.29403v2), Open Problem 6.3. Compile TeX using pdflatex twice.
