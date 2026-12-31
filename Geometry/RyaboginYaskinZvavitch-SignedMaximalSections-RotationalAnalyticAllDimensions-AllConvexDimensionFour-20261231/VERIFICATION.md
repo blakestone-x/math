@@ -1,0 +1,8 @@
+# Verification record
+
+- Three independent mathematical reads (root, proof and prior lanes) passed the exact dimension-four all-convex reconstruction and the all-dimension analytic jet argument. Audits checked the positive-part derivative and endpoint roots, equality in Brunn–Minkowski for parallel slices, clipped faces, exact plateau cylinder threshold, envelope differentiation, limiting intervals, Taylor parity and stationarity, and unknown-axis reduction.
+- Analytic global identity is stated for strictly convex bodies, ensuring zero endpoint radii. No extension with analytic interior and flat axial faces is asserted outside dimension four; no unrestricted signed hyperplane theorem is asserted.
+- Actual primary source checks: RYZ survey Question 4; NRZ arXiv:1112.3976, Mathematika 59 (2013), Theorem 3/Propositions 1–2, author PDF pp. 4–5, explicitly gives maximal section level intervals, the slope relation and dependence on distribution function. The strict common-axis mechanism is credited as implicit there. NRZ arXiv:1201.0393 is the separate JAMS constant maximal section paper. Classical Brunn–Minkowski equality credited.
+- Focused current/historical searches of signed rotational section inversion did not identify the exact arbitrary concave/unknown-axis or analytic jet theorem. The same survey and NRZ source had zero exact hits in the checked own-repository and raw WRS index before the preceding unsigned/line companion; no exhaustive priority claim.
+- TeX twice compiled, warning/overflow check and all-page rendered visual inspection.
+- Mathematical prose proof; no claim of a Lean formalization or external peer review.
