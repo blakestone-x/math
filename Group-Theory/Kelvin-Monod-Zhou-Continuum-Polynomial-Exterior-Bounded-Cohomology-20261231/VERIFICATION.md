@@ -1,0 +1,8 @@
+# Verification
+
+- Analytical proof independently reconstructed by two nonauthor reviewers for the mixed polynomial–exterior theorem, including normal-generation product surjectivity, ordinary comparison cycles, prefix truncation, graded commutativity, and positive-seminorm passage to the limit. The earlier degree-two norm and algebra argument was separately independently checked.
+- The acylindrically hyperbolic extension uses Frigerio–Pozzetti–Sisto arXiv:1311.7633, Corollary 2 and Theorem 7, finite-factor transfer, the Banach open mapping theorem, and uniform cocycle lifts. No isometry asserted in that extension.
+- Monod–Zhou arXiv:2612.34396v1 Theorem D′ and Theorem 4.1 read directly. Fournier-Facio–Löh–Moraschini Corollary 6.18 explicitly contains finite polynomial comparison positivity. Repovš–Vesnin arXiv:1609.05044 §3 gives the orbifold presentation and generator order. Bucher–Frigerio arXiv:2611.32555v1 Theorem 1/Corollary 4 distinguishes annihilator volume classes from this quotient construction. Classical hyperbolic-volume cocycles and Selberg's lemma acknowledged.
+- This is an analytical proof, not a computational certificate or formal proof-assistant verification. No external acceptance or publication priority is claimed.
+
+- The exact degree-three generator norm and all-degree coherent block norms were independently reconstructed by two additional nonauthor reviews. The classical lattice transfer is explicitly credited to Burger–Iozzi §2.1 and Monod Proposition 8.6.2; the diagonal sign uses one Euler factor or hyperbolic reflection. Blanchi’s Lemma 21.1 and Theorem D are prior for bare linear-space embedding routes. The refined statement concerns explicit compatible quotient/block classes, not new bare ℓ¹ existence.
