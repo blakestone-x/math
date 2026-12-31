@@ -1,0 +1,4 @@
+# Verification
+
+Two independent analytical PASS reviews (near-term independent and cold, 2026-12-31) reconstructed cocycle, measurable spectral decomposition, determinant transport, lift, faithfulness and regular trace amplification, including primitive-root Fourier inversion and abelian exponent bound. No numerical test needed or claimed. Direct source arXiv:2612.47048v1 Definition1.3, Theorem D, Lemmas10.1–10.2 and §12 Questions2–3 explicitly credited. Author and independent prior searches considered older metric approximation and recent literature; exact source/semantic repo gate at 19a616e4f8251d9b05150406e2f58dfd397030be with direct relevant recursive nontruncated trees found no prior internal matching theorem. External priority provisional; no external acceptance asserted. The result is a necessary bounded-torsion obstruction only.
+
