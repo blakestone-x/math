@@ -1,0 +1,12 @@
+# Verification
+
+- Two nonauthor mathematical reviews independently reconstructed the carry and cup-i differential identities, normalized Cartan cochain, universal extra-degeneracy cone, explicit face formula and its reduction to ordinary binary cup-i plus integer carry, cylinder independence, and comparison to Musin's intrinsic functional square.
+- Direct source arXiv:2612.47445v1 Section 8.6, Theorem 25, Section 8.7 and Section 9 were checked. The source expressly leaves the lift-free correction open. The proof retains the existing normalization and distinguishes the direct computational correction from the prior detection theorem.
+- Direct Medina–Mardones arXiv:1907.12113v3 Equation (4), normalized construction and Appendix A Example 20 were checked. In degree (2,2), the formula simplifies to a single quartic product on the indicated four triangular faces. Standard normalized cup-i formulas use a coherent convention throughout. The integer carry requires mod-four input.
+- Author dependency-free Python symbolic check evaluates exact Boolean algebraic normal forms on unrestricted edge labels. Cartan identity: both sides 333 monomials; local correction differential: both sides 80 monomials; carry identity exact. All passed.
+- Independent JavaScript symbolic checks: Cartan identity over root-gauge-fixed 2-cocycle variables, 85 monomials on each side; carry 64 exact mod-four assignments; local correction differential on 30 low/high bits, 80 monomials on each side; equality of face and binary-cup formulas, 21 monomials each. Zero discrepancies.
+- The checker supplements the universal mathematical proof. It is not a claim of proof-assistant formalization, a pure mod-two-input formula, other attachments, or a general higher-torsion formula.
+- Related earlier effective Cartan, cochain Adem and functional Steenrod theory are expressly credited. Targeted 90-day and older searches did not locate this exact lift-free correction; priority remains provisional. No external referee acceptance.
+
+
+Both independent final exact manuscript fidelity checks passed. Root independently replayed checker.py: Cartan PASS 333/333 symbolic terms, R_B PASS 80/80 terms, carry differential PASS. Six-page PDF compiled and visually checked. Exact latest canonical main 01036ddd and changed-path/archive/index checks negative for this precise lift-free correction. Prior and convention distinctions maintained.
