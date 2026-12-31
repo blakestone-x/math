@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The second level of undecidability for two oblivious heads}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For deterministic one-way two-head data-independent finite automata, finiteness, regularity and context-freeness are $\Sigma^0_2$-complete; their complements are $\Pi^0_2$-complete. This holds over a binary alphabet, with a single fixed head trajectory for each length. In conjunction with our sharp $\Sigma^0_1/\Pi^0_1$ nonemptiness, universality and equivalence classification, this determines the decision threshold and arithmetic complexity of these classical language properties. The extension uses expanding dyadic computation rows with one new tape cell per step, encoding the exact event times of a fixed infinite enumeration machine rather than halting certificates with arbitrary padding.
+\end{abstract}
+
+\section{Result and model}
+Holzer, Kutrib and Malcher~\cite{HKM} ask about decision problems for data-independent $k$-head finite automata in the final open-problem paragraph of Section 4.2. We use their Definitions 1 and 23: a finite control reads one common endmarked read-only tape with several heads, and data independence means that the position of each head after any time depends only on head index, input length and time. One-way means moves are stays or single steps to the right. Acceptance occurs at an accepting halting configuration. The separate head-power hierarchy question was settled in~\cite{DKP}.
+
+In the companion note~\cite{Base} we proved that, already for two deterministic oblivious one-way heads and a fixed binary schedule, nonemptiness is $\Sigma^0_1$-complete and emptiness, universality, inclusion and equivalence are $\Pi^0_1$-complete. Here we determine the exact complexity of the other four properties treated there.
+
+\begin{theorem}
+For deterministic one-way data-independent two-head finite automata over a fixed binary alphabet, finiteness, regularity and context-freeness are $\Sigma^0_2$-complete, and infiniteness, nonregularity and non-context-freeness are $\Pi^0_2$-complete, under computable many-one reductions on promised inputs. Hardness holds within a family with one common input-length-dependent head schedule. For one head all these properties are decidable. The negative results extend to each fixed $k\ge2$ and to two-way and nondeterministic models containing the constructed subclass.
+\end{theorem}
+
+\section{Fixed universal enumeration and the FIN problem}
+Fix a standard effective indexing $(W_e)_{e\ge0}$ of all computably enumerable sets of nonnegative integers. A single deterministic universal single-tape machine $V$ on its semi-infinite tape can, on binary input $e$, enumerate $W_e$ without duplicates and run forever, with a designated event state entered exactly once for each newly enumerated element. This uses dovetailed universal simulation, a finite list of elements already output at each stage, and a special entry/exit control state for each new output. Conventional single-tape simulation and a left-end marker or equivalent boundary control ensure no attempted left exit. The initial state is not the event state, and the event state is nonhalting: an event can occur at any positive step, and after it the machine continues. If there are no further new outputs the machine runs without further events. No effectiveness of the infinite set of event times is needed beyond finite simulation.
+
+The classical index set
+\[
+  \mathrm{FIN}=\{e: W_e\text{ is finite}\}
+\]
+is $\Sigma^0_2$-complete. To recall the elementary proof, finiteness is $\exists B\,\forall s$ (all outputs seen through stage $s$ are less than $B$), with a decidable matrix. If a set of inputs is defined by $\exists u\,\forall v\,R(x,u,v)$ for a decidable relation $R$, construct an enumerator depending effectively on $x$. At stage $s$, enumerate the least $u\le s$ for which $R(x,u,v)$ holds for every $v\le s$, or $s+1$ if none exists. If a true witness exists, the least such witness is eventually selected forever, since every smaller false one is permanently eliminated by some finite counterexample. The enumerated set is finite. If none exists, the selected values eventually exceed every bound, so the set is infinite. Effective indexing of these enumerators gives a many-one reduction to FIN. This proves the required completeness with no appeal to a stronger index-set theorem.
+
+\section{Dyadic rows and exact event certificates}
+We describe the finite alphabet and finite-control tests explicitly. The block schedule will be recalled in Section~\ref{sec:schedule}. Let
+\[
+  I_j=\{2^j,\ldots,2^{j+1}-1\},\qquad j\ge0
+\]
+be the intended rows in the input. Every position has bits $L,R$ and a phase from $\mathsf P,\mathsf B,\mathsf C,\mathsf T$. Require $L(1)=R(1)=1$ and for every child actually present at $2i$ or $2i+1$ require
+\begin{align*}
+ L(2i)&=L(i),&R(2i)&=0,\\
+ L(2i+1)&=0,&R(2i+1)&=R(i).
+\end{align*}
+Require nonempty input and $R=1$ at the last letter. Induction forces $L,R$ to mark exactly the left and right ends of all dyadic rows; the length is $2^k-1$ for some $k\ge1$.
+
+Fix input $e$ for $V$. Let $W_0\ge1$ be a fixed width sufficient for its prescribed initial tape string and any left marker, and choose a fixed $j_0\ge0$ with $2^{j_0}\ge W_0$, effectively from $e$. The scanner requires constant phase on each row and the exact row sequence
+\[
+     \mathsf P^{j_0}\mathsf B\mathsf C^*\mathsf T.
+\]
+There are precisely $j_0$ pre-rows, not an arbitrary number, and there is no post-padding. The finite-state scanner can count the fixed $j_0$ and check the rest of the expression. The $\mathsf P$ rows contain filler only; the others are computation rows. In $\mathsf B$ exactly the first $W_0$ positions are active, spelling the actual initial finite configuration of $V(e)$ (blanks pad to $W_0$). The remaining positions are filler. The width and exact initial string are fixed and checked by a finite automaton depending on $e$. No input-dependent movement is needed.
+
+Write $\mathcal C=\Gamma\sqcup(Q\times\Gamma)$ for the fixed machine's configuration-cell alphabet, where a marked cell represents the head and its current state. An active position stores:
+\begin{itemize}\renewcommand{\labelitemi}{$\bullet$}
+\item its current symbol $c\in\mathcal C$;
+\item a bit $r$ saying it is the rightmost active position of its row;
+\item predictions $p,q$, each from $\mathcal C\cup\{\mathrm{dummy}\}$.
+\end{itemize}
+In $\mathsf B,\mathsf C$ predictions $p$ are real cell symbols, and $q$ is dummy unless $r=1$; in $\mathsf T$ both predictions are dummy. Filler has no active payload. This alphabet depends only on the fixed machine $V$, not $e$.
+
+\paragraph{Horizontal checks.}
+Ignoring filler, each computation row must have a nonempty active subsequence, exactly one head, and the bit $r=1$ precisely on the final active cell. These are finite-state checks (on seeing any active cell after an $r=1$ reject; when the row closes require it has seen such a cell). Require the head's state to be the event state in the last $\mathsf T$ row; earlier rows may include any visits to that state. Their computations keep running.
+
+For $\mathsf B,\mathsf C$, verify $p$ gives the genuine next symbol for each old cell via the local three-cell transition rule of a one-head Turing machine: marked center writes its new symbol and retains the new state only if staying; an unmarked center gains the new state exactly if a marked neighbor moves into it. The left end uses the actual machine boundary convention, while the right neighbor beyond the last represented cell is an implicit unmarked blank. The finite-width configuration at time $t$ represents a tape prefix, with all unrepresented cells blank. Since the head moves at most one cell, it can go to the first unrepresented cell but no farther during one step. The rightmost active cell therefore also predicts $q$ for the new cell: a blank if that parent's head does not move right from the boundary, or the new state paired with blank if it does. The current blank of the new cell is not written by any head at this step. Thus these predictions give exactly the next configuration represented by the old width plus one blank/marked cell. The rightmost prediction $q$ is checked from its current symbol and the fixed machine's transition table. In width one the two neighbors are the left sentinel and the implicit blank, so the same checks apply.
+
+The first-head scan can make these tests in finite control: keep the previous two active symbols and pending prediction; on seeing the next active symbol check the middle prediction; at row close use the implicit blank to flush the last one. Initialize with the left sentinel, ignore filler and also check the rightmost flag and $q$. The exact initial row, row phase grammar and unique-head/event checks are all ordinary finite-state scans. A one-dimensional scanner is sufficient despite the exponentially expanding physical row lengths.
+
+\paragraph{Vertical checks.}
+Between consecutive computation rows require
+\begin{align*}
+ 2i\text{ active}&\iff i\text{ active}, &c(2i)&=p(i)\quad\text{if active},\\
+ 2i+1\text{ active}&\iff i\text{ active and }r(i)=1,
+    &c(2i+1)&=q(i)\quad\text{if active}.
+\end{align*}
+The phase grammar ensures such a parent has phase $\mathsf B$ or $\mathsf C$. All other payload pairs impose no vertical restrictions. Absent children are skipped. Thus a row whose active positions are $i_1<\cdots<i_W$ has next active positions
+\[
+ 2i_1<\cdots<2i_W<2i_W+1.
+\]
+There is exactly one new rightmost position and it represents the appended tape cell. Every child has one parent, so no extra active cell can be inserted or genuine cell lost. The row flags and phase grammar ensure complete rows and no extra pre/post padding.
+
+\section{Oblivious implementation}\label{sec:schedule}
+Two one-way heads suffice, exactly as in~\cite{Base}. In the finite-letter model, at each macroiteration $i$ the first head is on $i$ and the second on $\min(2i,n+1)$, taking $n+1$ as right endmarker. Start from position 1 for both, advance second once (saturating). In each iteration cache the first letter and update horizontal scan, compare with the second head at $2i$, advance second one and compare with its location $2i+1$, then advance both one, saturating at endmarker. Each comparison consists of fixed microsteps, and every failure merely sets rejection without changing motions. At first-head endmarker finalize scan and verdict, entering a terminal state with no outgoing transition, accepting only if all checks passed. Empty input has a common rejection schedule. Thus trajectories and terminal time depend on length, even on malformed words and rejected computations. The state contains only parent letter, finite scanner state, macro-phase and verdict bit.
+
+For binary input choose an injective block encoding of the fixed finite alphabet with block length $b$, common for every $e$. Start both heads at first bit of block 1, move second forward by $b$ bits saturating, and in macroiteration $i$ cache the first block using $b$ single-bit advances with second held, then cache second's two child blocks by $2b$ single-bit advances with first held. Perform the same comparisons in finite control in a fixed stationary micro-phase. Completely absent blocks are skipped, incomplete or invalid blocks reject, and every block is eventually read by the first head. Moves and macro-phases never depend on data, including encoding failures, and first-head endmarker gives terminal decision after its macroiteration. This recognizes exactly the fixed-length binary encoding of accepted words. The block length can be chosen once to cover both the base reduction alphabet in~\cite{Base} and the enlarged alphabet here (reject unused codes), so a common schedule suffices for both results.
+
+\section{Correctness and exact accepted lengths}
+If a word is accepted, then it has exactly $j_0$ pre-rows and one finite computation sequence with phase $\mathsf B\mathsf C^*\mathsf T$. The bottom active cells give the true represented initial configuration of width $W_0$. By induction, the active configurations agree with the actual run of $V(e)$ at time $t$ on their tape prefix of width $W_0+t$, with every cell beyond that prefix blank. The induction follows from the local $p,q$ rules and exact vertical mapping, and the machine can never touch a cell farther than one beyond this prefix in one transition. The top row occurs at some elapsed time $t\ge1$, its unique head carries the event state, and the word length is necessarily
+\[
+  2^{j_0+t+1}-1.
+\]
+Conversely, every event of $V(e)$ at time $t\ge1$ yields exactly such a certificate: write the fixed initial active positions in the bottom row, then successively double them and append the one new odd position, storing the actual tape symbols and predictions, with filler elsewhere and deterministic boundary, phase and rightmost flags. The width suffices by the one-step bound on movement, and the active positions fit in the next physical dyadic row by their explicit definition. Earlier event states are allowed, and only the final row has phase $\mathsf T$. Therefore no event times are lost.
+
+After binary encoding the set of accepted lengths is exactly
+\[
+ \bigl\{b(2^{j_0+t+1}-1): V(e)\text{ visits its event state at time }t\bigr\}.
+\]
+There are finitely many words at each finite length; event-state visits are finite exactly when $W_e$ is finite. The language is consequently finite if and only if $e\in\mathrm{FIN}$. In that case it is regular and context-free. Otherwise it has infinitely many lengths in the dyadic set above. The homomorphism sending both bits to a unary letter produces an infinite length set with gaps along the containing set tending to infinity, so it is not ultimately periodic (an infinite ultimately periodic set must contain an infinite arithmetic progression of a fixed positive step). Parikh's classical theorem~\cite{Parikh} gives ultimate periodicity of unary context-free languages; context-free languages are closed under homomorphism. Hence the language is not context-free, and thus not regular, whenever $e\notin\mathrm{FIN}$. This proves all six arithmetic lower bounds by FIN and its complement.
+
+\section{Matching upper bounds}
+For arbitrary finite-head automata the language membership predicate $M(A,w)$ is uniformly decidable, by reachability of an accepting halting configuration in its finite configuration graph on $w$. This holds without deciding whether the device is oblivious. Consequently the following conditions have the respective $\exists\forall$ forms with decidable matrix:
+\begin{align*}
+ \text{finite: }&\exists N\ \forall w\ (|w|>N\Rightarrow\neg M(A,w));\\
+ \text{regular: }&\exists D\ \forall w\ (M(A,w)\Leftrightarrow M(D,w)),\\
+ \text{context-free: }&\exists G\ \forall w\ (M(A,w)\Leftrightarrow w\in L(G)).
+\end{align*}
+Here $D$ ranges over finite automata and $G$ over context-free grammars by effective coding; validity and their membership tests are decidable. Complements are $\Pi^0_2$. The reductions constructed above always land in the promised two-head data-independent binary subclass, proving matching completeness. One-head regularity and effective conversions make each decision effective there, as in~\cite{Base}. This identifies the arithmetic complexity without conflating the language-property decision problems with recognition of the obliviousness promise itself.
+
+\begin{thebibliography}{9}
+\bibitem{HKM} M. Holzer, M. Kutrib and A. Malcher, Multi-Head Finite Automata: Characterizations, Concepts and Open Problems, \emph{EPTCS} 1 (2009), 93--107. \href{https://doi.org/10.4204/EPTCS.1.9}{DOI:10.4204/EPTCS.1.9}; \href{https://arxiv.org/abs/0906.3051}{arXiv:0906.3051}.
+\bibitem{DKP} P. \v{D}uri\v{s}, R. Kr\'alovi\v{c} and D. Pardubsk\'a, Tight hierarchy of data-independent multi-head automata, \emph{J. Comput. Syst. Sci.} 114 (2020), 126--136. \href{https://doi.org/10.1016/j.jcss.2020.06.005}{DOI:10.1016/j.jcss.2020.06.005}.
+\bibitem{Base} B. Stone, Undecidable language decisions for two oblivious one-way heads, manuscript, 2026.
+\bibitem{Parikh} R. J. Parikh, On context-free languages, \emph{J. ACM} 13 (1966), 570--581.
+\end{thebibliography}
+\end{document}
