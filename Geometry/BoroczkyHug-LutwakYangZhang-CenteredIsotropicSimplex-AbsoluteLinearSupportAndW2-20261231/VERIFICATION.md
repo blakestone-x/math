@@ -1,0 +1,4 @@
+# Verification
+Root and prior independent full cold reads reconstructed the selected cone rates and determinant, primal and centered-exponential polar coarse estimates, individual refinement, pairwise polar event absorption, randomized primal source/target split, Lipschitz injectivity and nuclear log determinant bound, conserved coordinate sum and conditional independent target cuts, subset budget, isotope covariance and exact latitude restoration.
+
+Primary prior source BH arXiv:1410.4697 and classical LYZ simplex volumes credited, along with our fixed-dimensional and signed rounding companions. Current/historical exact search found related mean-width and simplex slicing but not this absolute linear support and W2 estimate. Fresh raw AIRR 5,012 and WRS 14,045 records exact searches clear. Stated polar W2 scope only deficit≤1, no global assertion here. Prose proof; scoped evidence, not external peer review or exhaustive priority.
