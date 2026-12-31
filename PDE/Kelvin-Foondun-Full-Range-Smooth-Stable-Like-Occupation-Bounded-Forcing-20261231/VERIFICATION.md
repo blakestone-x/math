@@ -1,0 +1,9 @@
+# Verification record
+
+- Full proof is analytic; no computations are substituted for proof.
+- Two independent internal audits (root and independent referee) checked the positive sign of the fractional generator, absolute integrability for the initial Fubini interchange, Abel regularization and both dominated limits, compact positivity of the constant, dimensional projection, cutoff tail integrability, uniform exit-time bound and stopped martingale limit, parameter interval, collar covering, selection of smoothing thickness after cube union, inner strip removal, smooth forcing, and viscosity solution.
+- Primary source checked directly: [Foondun v1](https://arxiv.org/html/2612.49074v1), all-order Lemma 2.2, Proposition 2.8 and inequalities (2.15)–(2.16), Proposition 3.1, Lemmas 2.9 and 4.3, §5.1 collar error (5.2), (5.3), (5.5), Propositions 6.1 and 6.3. Theorems 1.1/5.1 assume lower order >1; Corollary 6.4 already covers all-order analytic norm failure but does not enforce f≤1.
+- Smooth process existence is credited to [Knopova–Kulik–Schilling, Theorem 3.1](https://arxiv.org/abs/2005.08491); symmetry cancels compensated drift, so the cited zero-drift case covers orders below one.
+- Classical homogeneous fractional-power/Riesz identity and source's Bass and Jiang–Xu prior mechanisms credited. Rolling-90-day and older targeted prior search, exact canonical source ID check, and private source check located no equivalent added bounded-force/occupation theorem. This is not a definitive originality claim.
+- Explicit limits: width <1 in uniform slab theorem; no fixed-order-function failure, no uniform forcing derivative control. No discontinuous-process existence needed. The construction can narrow the allowed order interval while preserving the exact exterior β. Only β≤1 is necessarily newly accessible for the full-range occupation/forcing conclusion.
+- External peer review pending. TeX source prepared; PDF compilation not asserted in this packet.
