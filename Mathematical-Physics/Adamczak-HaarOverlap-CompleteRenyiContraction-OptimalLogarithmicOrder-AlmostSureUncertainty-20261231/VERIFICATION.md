@@ -1,0 +1,5 @@
+# Proof and references
+
+This companion builds on the immutable complete Haar uncertainty manuscript at commit ac64662. Gao–Rouzé's BKM norm comparisons, Lieb's triple-matrix trace inequality, Stahl's BMV theorem, Latała's independent-entry norm estimate, and Meckes' Haar-group concentration theorem (Theorem 5.17) are the classical ingredients. The related recent complete entropy contraction/hypercontractivity papers of Gao–Wang and Gao–Guo are cited in the manuscript. We do not claim to introduce complete Umegaki contraction.
+
+The proof's new multireference criterion and dyadic clipping, weighted sum and variational supremum, good-event Lipschitz control, McShane extension and median bounds, summable low/high-index estimates, and fourth-moment lower bound were independently reconstructed. The almost-sure uncertainty upgrade preserves the exact all-memory quantifier of the earlier paper; the rate is explicitly non-sharp. No numerical computation is required. The manuscript was compiled twice and all eight pages rendered and inspected.
