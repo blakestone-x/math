@@ -1,0 +1,25 @@
+import TournamentFold
+#print axioms SignSemicircle.dot
+#print axioms SignSemicircle.cross
+#print axioms SignSemicircle.cross_mul_common
+#print axioms SignSemicircle.cross_coord
+#print axioms SignSemicircle.cross_pick_abs
+#print axioms SignSemicircle.pick_mul
+#print axioms SignSemicircle.slope
+#print axioms SignSemicircle.cross_le_zero_of_slope
+#print axioms SignSemicircle.before
+#print axioms SignSemicircle.before_total
+#print axioms SignSemicircle.before_asymm
+#print axioms SignSemicircle.before_trans
+#print axioms SignSemicircle.cross_le_zero_of_before
+#print axioms SignSemicircle.cross_swap
+#print axioms SignSemicircle.pairSum
+#print axioms SignSemicircle.weighted
+#print axioms SignSemicircle.baseTerm
+#print axioms SignSemicircle.envelope
+#print axioms SignSemicircle.rayleigh
+#print axioms SignSemicircle.rayleigh_le_envelope
+#print axioms SignSemicircle.envelope_fold
+#print axioms SignSemicircle.order_realizes_envelope
+#print axioms SignSemicircle.before_irrefl
+#print axioms SignSemicircle.tournament_variational_reduction

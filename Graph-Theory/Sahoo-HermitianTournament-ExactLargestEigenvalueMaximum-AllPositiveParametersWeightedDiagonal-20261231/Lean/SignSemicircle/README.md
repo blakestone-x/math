@@ -15,3 +15,11 @@ Pinned Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2, Lean 4.30.0-rc1. Replay
 ```bash
 MATHLIB_ROOT=/path/to/pinned/built/mathlib LEAN_BIN=/path/to/lean bash build.sh
 ```
+
+## Whole weighted variational reduction
+
+The second module, `TournamentFold.lean`, formalizes the paper's entire sign-folding reduction to transitive tournaments (Section 2). In the actual weighted variational formula, the diagonal and square norm terms use the original complex vector, the real term uses its weighted sum, and the orientation term sums the signed imaginary cross products over each unordered pair. The theorem `SignSemicircle.tournament_variational_reduction` applies on every finite linearly ordered label set and accepts arbitrary real vertex weights and diagonal potentials, nonnegative real edge parameters a,b, an arbitrary original orientation, and an arbitrary vector.
+
+It constructs a folded vector preserving each squared coordinate norm and an explicit strict total transitive ordering such that the original variational Rayleigh value is no greater than the new one. The order is given by the slopes of the rotated complex coordinates, using the positive real parts proved by sign folding; ties and zero coordinates are handled by the original label order. The proof uses exact complex algebra rather than selecting branches of argument functions. The ordered orientation realizes the absolute-imaginary envelope term by term.
+
+Thus the formal result contains both the quantitative separating lemma and the entire reduction from arbitrary orientation to a transitive order. It does not assert formalization of the subsequent transitive weighted eigenvalue recurrence, monotone implicit root, or equality characterization.
