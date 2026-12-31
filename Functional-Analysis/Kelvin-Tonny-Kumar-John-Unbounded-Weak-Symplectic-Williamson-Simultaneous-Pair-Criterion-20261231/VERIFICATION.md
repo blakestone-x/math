@@ -1,0 +1,8 @@
+# Verification
+
+Two independent nonauthor mathematical reviewers reconstructed the theorem and returned full analytical PASS. This includes the forward and converse natural-domain conditions, skew-adjoint generator after averaging, polar structure for bounded injective weak forms, strong commutation of the selfadjoint pair, essential selfadjointness of the product closure by joint spectral cutoff, simultaneous real structure, strong uniqueness, symmetric-operator closure consequence, invariant metric criterion with exact domain equality, and explicit static obstruction. No numerical checks are needed; this is analytical internal review, not external peer acceptance or formal verification.
+
+Exact source arXiv:2612.12542v1, §7 pp. 29–30 questions 1 and 2, Theorem 6.1 and Proposition 4.1 checked. The source explicitly credits Cook and Segal for abstract symplectic unitarization. The strong unbounded consequence is accordingly classical, using Stone and exact operator domains. Recent Kamat–Tonny arXiv:2610.04583v1 Theorem 3.1 concerns simultaneous positive bounded operators with generally unbounded transform on a strong space, not the present weak-form bounded pair congruence. Dereziński–Gérard arXiv:0906.5479 §6 studies positive-energy dynamics and energy completions; other classical weak polar/form results cited.
+
+Rolling 90-day and older exact source and equivalent terminology searches found the source and adjacent work, but no exact equivalent weak natural-domain simultaneous pair criterion. Search scope is not proof of absolute priority. No fixed weak-weight automorphism theorem, weak pair uniqueness, arbitrary static criterion or unconditional generator assertion.
+
