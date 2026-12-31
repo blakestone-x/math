@@ -1,0 +1,3 @@
+Run `python check.py` to replay the exact finite balanced directed four-edge classification, Majorana parity trace exclusions, and weighted phase-combinatorics identities. The analytic proof works for all finite numbers of terms and fixed positive weights; the uniform concentration holds as the number of fermionic modes grows. The logarithmic estimate uses the positive Haar regularizer in source Eq. (7), not an unregularized logarithm of the covariance witness.
+
+The generic rank bound is the established Blomenhofer–Casarotti invariant secant theorem. The exact probabilistic rank consequence is derived for the source phase ensemble; the concentration proof does not assume the rays form a projective two-design.
