@@ -14,3 +14,5 @@ See paper.tex; two source companion preprints were listed in preparation and rem
 Two audited structural follow-ons:
 - [Exact actual density limit, exposed bands and concave envelope](Exact-Dense-Density-Limit-Concave-Envelope-Exposed-Bands/README.md): exact limit at all missing densities, rounding invariance, Lipschitz and exposed values; interior gap values not determined.
 - [All-fixed-cost weighted dual rigidity](All-Fixed-Cost-Weighted-Dual-Split-Rigidity/README.md): optimized minimum-support extremizers and weighted L1 convergence for all intermediate costs; no global edit-stability claim here.
+
+**[Global fixed-cost graphon edit stability and strict density chords](Global-Fixed-Cost-Graphon-Edit-Stability-Strict-Density-Chords/README.md)**: The preceding optimized-support rigidity now extends to arbitrary finite graph sequences at every fixed cost between zero and two. All open chord interiors are strictly below the concave majorant, and the complementary product bound by the one-color envelope is strict at every fixed interior density. No exact interior values, source cutoff novelty or two-color extremal resolution is claimed.

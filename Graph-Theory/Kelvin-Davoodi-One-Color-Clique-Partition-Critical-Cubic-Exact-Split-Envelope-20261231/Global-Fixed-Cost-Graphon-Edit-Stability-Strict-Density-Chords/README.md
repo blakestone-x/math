@@ -1,0 +1,7 @@
+# Global phase stability for the clique-partition penalty
+
+The exact one-color penalty phase diagram has rigid extremizers. At every fixed cost strictly between zero and two, any asymptotically optimal graph is close in edit distance to a balanced complete bipartite graph or the appropriate complete split graph. At each transition only the two listed templates can occur as separate limiting phases; a mixed graphon is not an optimizer. Optimal fractional dual weights converge to their corresponding template labels in normalized weighted L1.
+
+Consequently the actual dense missing-edge profile lies strictly below its least concave majorant on all open chord gaps. The one-color product envelope is also strict at every fixed interior density for complementary products; neither the exact gap profile nor unrestricted complementary sum/product problem is solved. The source's density exclusion bound is not claimed as a novel consequence here.
+
+Prerequisites: [complete all-cost phase diagram](https://github.com/blakestone-x/math/tree/8a69e6f232d05980c30e92fa7cd283227ff377ae/Graph-Theory/Kelvin-Davoodi-One-Color-Clique-Partition-Critical-Cubic-Exact-Split-Envelope-20261231/Complete-All-Cost-Exact-Phase-Diagram) and [density/weighted companion release](https://github.com/blakestone-x/math/commit/8b49bbcf082e217ff94330589f24638feec9e861). The manuscript credits prior chordal and simplicial-defect stability for their restricted scopes and classical colored graphon compactness. See paper.tex for the proof.
