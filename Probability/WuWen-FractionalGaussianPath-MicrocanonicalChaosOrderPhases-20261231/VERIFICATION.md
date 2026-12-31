@@ -1,0 +1,10 @@
+# Verification record
+
+Date: 2026-12-31.
+
+- Frozen proof: 12,425 bytes, "WuWen-fBm-MicrocanonicalChaosOrderPhases" with exact tilted normalization, parity reserve marginal rule, finite marginal TV convergence, L² centered tail, low-mode limits, joint tilted Lyapunov CLT, fixed-band η-perturbed Fourier estimate, complex-weighted interval smoothing and exact cumulative conditional characteristic limit.
+- Fresh independent HARD and parent cold HARD: all steps above reconstructed, including the exact conditional Schur variance and centered-series convergence, critical harmonic logarithm and fBm squared norm law.
+- Parent immutable proof: 3b2fd293434037f6ef1b7737ccc8b5e836b72faf; path Probability/WuWen-GaussianPath-ExactInvariantDirections-AndFractionalSpectralCounting-20261231. The prior-reviewed parent generator reduction and energy-window normalization used; only leading frequency asymptotic needed here.
+- Priority: actual Chatterjee–Diaconis arXiv1306.3625v4 Theorems2.2/2.3 cover canonical fixed-particle Bose phase distributions, not the cumulative-energy ensemble. Actual Holthaus–Kalinowski–Kirsten cond-mat/9804171 Section V Eqs97–105 describes microcanonical covariance variance subtraction and threshold through saddle-point thermodynamics; Grossmann–Holthaus cond-mat/9709065 power-law traps and partition length prior. All credited. Scope neither first canonical phase nor first microcanonical variance prediction. Targeted exact prior search found no same rigorous arbitrary-real-frequency cumulative law or fBm chaos-order interpretation. Source IDs own/WRS/AIRR previous parent exact zero.
+- Claim limits: fixed H and spectrum, uniformly chosen Hermite basis vectors with multiplicity (not distinct numerical eigenvalues); exact mean saddle and exact canonical centering; no assertion about actual sample-path dynamics or physical experiments, nor uniform Hurst parameters. At H≤1/2 standard gradient has infinite high-energy count and this uniform law is not defined.
+- No external submissions or contacts.
