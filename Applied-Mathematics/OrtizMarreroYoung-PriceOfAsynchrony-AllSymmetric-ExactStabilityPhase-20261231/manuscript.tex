@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\title{Exact fixed-delay stability thresholds\protect\\for real symmetric linear iterations}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a real symmetric stable matrix with spectrum in an arbitrary interval $[a,b]\subset(-1,1)$, we determine the exact worst delayed spectral radius when every distinct-block communication has delay one. In particular, when the synchronous spectral radius is $\lambda$, the exact robust-stability threshold with $\ell\ge2$ blocks is $\lambda<\ell/(3\ell-4)$. Every finite block partition remains stable for $\lambda\le1/3$, but a uniform strict bound below one exists exactly for $\lambda<1/3$. With two or more possible positive delays, the worst spectral radius grows asymptotically as $\tfrac12\sqrt{b-a}\,n^{1/4}$. This extends our sharp positive semidefinite result to the whole symmetric sector of the fixed-delay problem.
+\end{abstract}
+
+\section{Model and main result}
+Ortiz Marrero and Young, in Section~6 of \cite{Seven}, study fixed communication delays in an iterative linear solver and ask in Open Problem~6.1 for bounds on the delayed spectral radius. The general negative answer for arbitrary real matrices, including a single positive remote delay, was already given by TrureTuring \cite{Trure}. Our companion \cite{SPD} proves sharp fixed-delay results for symmetric matrices whose spectrum lies in $[a,b]\subset[0,1)$. We extend those results to arbitrary stable real symmetric spectral intervals. The source's symmetric random-matrix experiments motivate the class, but our inequalities are worst-case rather than typical-instance statements.
+
+Fix $-1<a<b<1$. Let $M\in\R^{n\times n}$ be real symmetric, $aI\le M\le bI$. Partition its coordinates into $\ell$ nonempty blocks; assign fixed integer delays $\delta_{ij}\in\{1,\ldots,k\}$ for distinct blocks and $\delta_{ii}=0$. All blocks update every time step according to
+\[
+ x_i(t+1)=\sum_j M_{ij}x_j(t-\delta_{ji}).
+\]
+Write $M(\delta)$ for the resulting companion matrix acting on the current and $k$ previous states. The positive remote delay convention is important.
+
+\begin{theorem}\label{main}
+For $k=1$ and any fixed partition with $\ell\ge2$, put
+\[
+ d_\ell=a+\frac{b-a}{\ell},\qquad
+ Q_\ell(a,b)=\frac{|d_\ell|+\sqrt{d_\ell^2+4(b-d_\ell)}}2.
+\]
+The exact maximum of $\rho(M(\delta))$ is $Q_\ell(a,b)$ and is attained by an admissible symmetric matrix whose spectrum contains both $a$ and $b$. Every admissible iteration is strictly stable if and only if
+\[
+                         1-b+2d_\ell>0.
+\]
+At equality the worst radius equals one; if the left side is negative an admissible iteration has radius greater than one. With $\ell=1$ there are no distinct-block delays and the exact maximum is $\max(|a|,|b|)$.
+\end{theorem}
+
+\begin{corollary}\label{norm}
+Fix $0<\lambda<1$ and consider real symmetric matrices of synchronous spectral radius $\lambda$. Under a single positive remote delay the exact worst radius for $\ell\ge2$ is $Q_\ell(-\lambda,\lambda)$, and the precise robust-stability condition is
+\[
+                         \lambda<\frac{\ell}{3\ell-4}.
+\]
+Thus every finite block partition is stable for $\lambda\le1/3$, including equality. A strict dimension-independent bound below one exists exactly when $\lambda<1/3$; at $\lambda=1/3$ the worst radii tend to one as $\ell\to\infty$. For $\lambda>1/3$ some symmetric iterations with sufficiently many blocks are unstable despite the synchronous contraction.
+\end{corollary}
+
+\begin{theorem}\label{multi}
+For every fixed $k\ge2$, the maximum $R_n(a,b,k)$ of $\rho(M(\delta))$ over all admissible real symmetric $n\times n$ matrices, partitions and delay arrays satisfies
+\[
+ \lim_{n\to\infty}\frac{R_n(a,b,k)}{n^{1/4}}=\frac{\sqrt{b-a}}2.
+\]
+The limit is unchanged when the spectral endpoints $a,b$ must both be attained, when the blocks are scalar, or when delays are reciprocal and take only the values one and two. For the norm constraint $a=-\lambda,b=\lambda$, the coefficient equals $\sqrt{\lambda/2}$, including if the synchronous norm is required to equal $\lambda$.
+\end{theorem}
+
+\section{Exact analysis of one delay}
+For $j=0,\ldots,k$, let $M_j$ retain exactly the blocks of $M$ whose delay is $j$. In particular $D=M_0$ is the diagonal-block part of $M$. The nonzero companion eigenvalues are precisely the complex numbers $z\ne0$ for which a nonzero vector $v$ satisfies
+\begin{equation}\label{history}
+ zv=\sum_{j=0}^k z^{-j}M_j v.
+\end{equation}
+Indeed the history components of the eigenvector are necessarily $v,z^{-1}v,\ldots,z^{-k}v$ by the shift rows; the first row gives \eqref{history}. The converse follows using the same history vector.
+
+For $k=1$, normalize $\|v\|=1$ and put $m=v^*Mv$, $d=v^*Dv$, both real in $[a,b]$. Then
+\begin{equation}\label{eq}
+ z^2=dz+(m-d).
+\end{equation}
+The two block Gram inequalities proved in \cite{SPD} hold without a nonnegative lower endpoint:
+\begin{equation}\label{gram}
+ m-a\le\ell(d-a),\qquad b-m\le\ell(b-d).
+\end{equation}
+Indeed $M-aI$ and $bI-M$ are positive semidefinite. Write $v=\sum_i v_i$ in block-supported vectors. For either positive square root $B$ of these matrices, Cauchy--Schwarz gives $\|\sum_i Bv_i\|^2\le\ell\sum_i\|Bv_i\|^2$, yielding the respective inequality.
+
+Suppose $\ell\ge2$, hence $b-d_\ell>0$. Let $q_+>0$ and $-q_-<0$ be the roots of $z^2-d_\ell z-(b-d_\ell)=0$. Then $Q_\ell=\max(q_+,q_-)$ and $q_+q_-=b-d_\ell$. We bound all roots of \eqref{eq}.
+
+If $z$ is nonreal, the scalar roots are conjugate and by the second inequality in \eqref{gram},
+\[
+ |z|^2=d-m\le(1-1/\ell)(b-m)\le b-d_\ell=q_+q_-.
+\]
+If $z>0$, first note that $z\ge1$ would imply $z^2=m+d(z-1)\le bz$, impossible. For $0<z<1$ the first inequality in \eqref{gram} then gives
+\[
+ z^2=m-d(1-z)
+ \le m-\left(a+\frac{m-a}{\ell}\right)(1-z)
+ \le b-d_\ell(1-z).
+\]
+The coefficient of $m$ in the middle expression is positive, so its maximum is at $m=b$. Hence $z\le q_+$.
+
+Finally suppose $z=-r<0$. Equation \eqref{eq} and \eqref{gram} give
+\begin{equation}\label{negative}
+ r^2=m-d(1+r)\le m-\left(a+\frac{m-a}{\ell}\right)(1+r).
+\end{equation}
+If $r>\ell-1$, the coefficient of $m$ on the right is negative. Substituting $m=a$ gives $r^2\le-ar$, implying $r\le-a<1$, contrary to $r>\ell-1\ge1$. Thus $r\le\ell-1$, the coefficient of $m$ is nonnegative, and substituting $m=b$ into \eqref{negative} gives
+\[
+ r^2+d_\ell r-(b-d_\ell)\le0.
+\]
+It follows that $r\le q_-$. Zero eigenvalues cause no difficulty. These estimates are valid even if $b\le0$.
+
+For equality let $u$ be a real unit vector having squared mass $1/\ell$ on each block, and put
+\[
+ M=aI+(b-a)uu^T.
+\]
+It has $Mu=bu$ and $Du=d_\ell u$, so both $q_+$ and $-q_-$ satisfy \eqref{history} with $v=u$. This attains the stated maximum. The endpoints $a,b$ are both eigenvalues because $n\ge\ell\ge2$. The defining polynomial of $q_+$ has value $1-b>0$ at one, so $q_+<1$. The defining polynomial of $q_-$ is $r^2+d_\ell r-(b-d_\ell)$, whose value at one is $1-b+2d_\ell$ and whose value at zero is negative. Thus $q_-<1$, $=1$, or $>1$ exactly as that expression is positive, zero, or negative. This proves Theorem~\ref{main}.
+
+For Corollary~\ref{norm}, use $a=-\lambda$, $b=\lambda$, so $d_\ell=-\lambda+2\lambda/\ell$, and the stability condition becomes $1-3\lambda+4\lambda/\ell>0$. The maximizing rank-one matrices attain synchronous norm $\lambda$. For $\lambda=1/3$ the inequality holds for each finite $\ell$ and tends to equality. For $\lambda<1/3$, $d_\ell$ ranges in the compact interval $[-\lambda,0]$, on which the continuous root bound is strictly smaller than one by $1-\lambda+2d\ge1-3\lambda>0$. Conversely if $\lambda>1/3$ the stability inequality fails for all sufficiently large $\ell$. The single-block case is immediate.
+
+\section{Sharp dimension growth with multiple delays}
+The proof of Theorem~\ref{multi} extends the companion's Hadamard method \cite{SPD}; we detail the modifications for a signed spectral interval. Let
+\[
+ c=\tfrac{a+b}2,\quad h=\tfrac{b-a}2,\quad
+ \beta=\max(|a|,|b|).
+\]
+The centered matrix $M-cI$ has operator norm at most $h$ and Frobenius norm at most $h\sqrt n$. For $O=M-D$ we therefore have $\|O\|\le2h$ and $\|O\|_F\le h\sqrt n$. The diagonal-block estimate is now $\|D\|\le\beta$, not necessarily $\|D\|\le b$.
+
+The delay-one matrix satisfies $M_1=(O+S\odot O)/2$ for an entrywise sign mask $S$, hence $\|M_1\|\le h+(h/2)\sqrt n$. The higher-delay matrices have disjoint entry support, so at $r=|z|\ge1$,
+\[
+ \Big\|\sum_{j\ge2} z^{-j}M_j\Big\|
+       \le r^{-2}\|O\|_F\le h\sqrt n/r^2.
+\]
+Using \eqref{history} gives
+\[
+ r^2\le\beta r+h+\tfrac h2\sqrt n+h\sqrt n/r.
+\]
+First this yields $r=O(n^{1/4})$; then dividing by $\sqrt n$ along subsequences with $r/n^{1/4}$ bounded below by a positive constant yields $\limsup r^2/\sqrt n\le h/2$. Subsequences of vanishing normalized modulus, including $r<1$, are automatic. This proves the needed upper limit.
+
+For the matching lower bound, recall the dense-order symmetric Hadamard construction in \cite{SPD}: explicit symmetric Hadamard matrices of orders two and twelve, their tensor products, and irrational rotation of $\log12/\log2$ provide orders $N\ge n$ with $N/n\to1$. A principal $n\times n$ compression $H'$ of a symmetric Hadamard matrix $H_N$ satisfies $\|H'\|\le\sqrt N$. For large $n$ it attains both eigenvalues $\pm\sqrt N$: each eigenspace of $H_N$ has dimension at least $(N-\sqrt N)/2$, since $|\operatorname{tr}H_N|\le N$, and thus intersects the coordinate subspace of dimension $n$.
+
+Take $M=cI+hH'/\sqrt N$, which has both spectral endpoints $a,b$. Assign scalar-block reciprocal delay one to positive off-diagonal entries and two to negative ones. With diagonal $D$ and positive and negative off-diagonal masks $M_+,M_-$, substitution $z=-r$ in \eqref{history} gives
+\[
+ rv=A(r)v,\qquad A(r)=-D+M_+/r-M_-/r^2.
+\]
+Since $D\le bI$, the all-ones Rayleigh quotient from \cite{SPD} gives
+\begin{equation}\label{ray}
+ \lambda_{\max}(A(r))\ge-b+\frac{(h/2+o(1))\sqrt n}{r}.
+\end{equation}
+For completeness, the number $P$ of positive ordered off-diagonal signs of $H'$ satisfies $2P-n(n-1)=\mathbf1^TH'\mathbf1-\operatorname{tr}H'$, so $P/n\ge n/2-O(\sqrt N)$. The $M_+$ contribution is $hP/(n\sqrt N r)$, the $-M_-$ contribution is nonnegative, and the $-D$ contribution is at least $-b$, proving \eqref{ray}.
+
+For fixed $0<\varepsilon<1$, set $r_n=(1-\varepsilon)\sqrt{h/2}\,n^{1/4}$. Equation \eqref{ray} implies $\lambda_{\max}(A(r_n))>r_n$ for large $n$. As $r\to\infty$, $A(r)\to-D$, so $\lambda_{\max}(A(r))-r\to-\infty$ regardless of the sign of $D$. By continuity there is $t_n\ge r_n$ with $\lambda_{\max}(A(t_n))=t_n$. Its eigenvector and \eqref{history} certify an actual delayed eigenvalue $-t_n$. Letting $\varepsilon\downarrow0$ and using the upper bound gives the desired coefficient $\sqrt{h/2}=\sqrt{b-a}/2$. This proves Theorem~\ref{multi}, including the norm constraint in the last statement.
+
+\begin{thebibliography}{9}
+\bibitem{Seven}
+S. G. Aksoy et al., \emph{Seven open problems in applied combinatorics}, Journal of Combinatorics 14(4) (2023), 559--601. Section~6: C. Ortiz Marrero and S. J. Young, Price of Asynchrony.
+\href{https://arxiv.org/abs/2303.11464}{arXiv:2303.11464}.
+\bibitem{Trure}
+TrureTuring, \emph{Both proposed spectral-radius bounds for asynchronous iteration are false}, \href{https://www.trureturing.org/research/aksoy-et-al-2023-asynchronous-iteration-spectral-radius-refutation/}{research record and Lean proof}.
+\bibitem{SPD}
+B. Stone, \emph{The sharp price of fixed communication delays for symmetric positive definite iterations}, December 31, 2026, \href{https://github.com/blakestone-x/math/tree/d25c0ac000c5ad6968ba82478c68e4ad6f26ed62/Applied-Mathematics/OrtizMarreroYoung-PriceOfAsynchrony-SPD-ExactOneDelay-SharpDimensionLaw-20261231}{companion manuscript}.
+\end{thebibliography}
+\end{document}
