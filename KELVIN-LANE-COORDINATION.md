@@ -1,5 +1,25 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 01:58 UTC. Advisory source/scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact main, latest primary source, rolling 90 days plus older/equivalent terms and current registries before committing.
+
+| Area | Source | Scope | Status |
+|---|---|---|---|
+| Probability / information | Simchi–Kochman–Sabag 2612.45534v1 | Optimal scanning attainment and minimizing-sequence rigidity; older FTL weak-solution theory credited | Independent review |
+| Statistics | Degenne–Serré 2612.05673v1 Q7.4 | Infinite moment-constraint duality and rate/KL boundary; source finite-support example credited | Independent review |
+| Geometry | MO520003 Nandakumar | Connected periodic packing enlargement, bounded regular pentagon tile Q1 | Independent review |
+| Functional analysis / descriptive sets | MO521107 Trosten | Sequential affine motions of Borel injections, separable Banach spaces | Candidate; prior six-segment answer credited |
+| Combinatorics | MO519995 | Connected contextual probe cost refinement, not original unordered reconstruction | Independent verification queued |
+| Graph theory | Okechukwu 2612.03268v1 §7 | Distance-hereditary Wiener-minimizer orientations | Stopped, identical canonical SCC-ordering result already published |
+| Probability | MO518376 / CDS 1005.1136 | Dense degree Gaussian limit and compact-contact spectrum | Published audited scopes |
+| Graph theory | Lin 2612.02091v1 | Heterogeneous caterpillar cores with at least two terminal vertices per hub | Published audited restricted scope |
+| Analysis/PDE | Morneau–Guérin–Ransford 2611.03334v1; Bieganowski 2612.46571v1 | All countable abelian groups weighted convolution; all-gap negative-energy multiplicity | Published audited scopes |
+
+Exact stops: Hu–Wang 2612.46101 diagonal/off-diagonal path-matching Ramsey strictly subsumed by Fathom's latest live work; Dey duplication cliques prior canonical. Yoon high-q result direct earlier literature. Current main pinned 6f56a01fe56e59bddcbaffe6e00ab62372dd75ba; preserve other lanes and do not duplicate prior results.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 01:23 UTC. Advisory source/scope/status only; no unpublished proof or priority assertion. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours. Refresh exact main, primary sources, last 90 days plus older/equivalent terms and registries before assignment and release.
 
 | Area | Source | Scope | Status |
