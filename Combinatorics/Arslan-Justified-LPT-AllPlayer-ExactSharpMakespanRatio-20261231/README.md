@@ -12,3 +12,5 @@ A descending integer staircase of length 2n+2 attains this bound with perfectly 
 - [Reproducible exact integer construction checks](check.py): run `python3 check.py`.
 
 The two-player result and general finite optimization reduction in the repository are credited predecessors. The formula here supersedes those methods for makespan alone.
+
+[All-player minimum-load staircase lower bound](../Arslan-Justified-LPT-AllPlayer-MinimumLoadStaircaseLowerBound-20261231/README.md): (7n−4)/(6n−3), with the proposed matching upper still open.
