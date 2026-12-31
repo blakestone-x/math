@@ -1,0 +1,1 @@
+Bibliographic correction (typeset source): the authors of arXiv:2407.10600v2 are Nuha Diab and Dmitry Batenkov. The frozen mathematical paper is unchanged. Standard flat-limit and general perturbed-matrix asymptotic theory is credited; the new scope is mixed finite jet collocation under polynomial point paths and exact finite valuation cutoff.
