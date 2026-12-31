@@ -1,0 +1,4 @@
+# Global dimension-free direct Brascamp–Lieb stability by entropy filtering
+For any common fixed even non-Gaussian log-concave scalar density, the direct geometric BL log deficit controls isotropic angular defect and squared Wasserstein distance to cross measures with a constant independent of dimension, for every deficit. The same global signed angular bound for the positive exponential completes absolute global linear Wasserstein stability for both centered-isotropic simplex volume endpoints.
+
+The key is an entropy BL bound on total projected KL error, which filters out exceptional directions with angular mass proportional to the deficit. Uniform conditional density upper bounds and analytic scalar transport then suffice. The signed result uses a self-contained convexity proof for the Gaussian-to-ex-Gaussian quantile map. Prior classical entropy BL, heat-flow, Mills/hazard and determinant tools, and our local/global partial companions, are credited.
