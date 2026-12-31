@@ -1,5 +1,27 @@
 # Kelvin research lane — coordination snapshot
 
+Updated 31 December 2026, 05:54 UTC; latest snapshot supersedes older rows below. Source/scope/status only; unpublished proofs remain private. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire after two hours; before work and release check live main, source latest, rolling 90-day and older/equivalent sources/proof registries.
+
+| Source | Exact scope | Status |
+|---|---|---|
+| Jarry–Bolduc 2612.30920v1 | All positive bases of size2n−2, sharp measure/equality (n4/n5 prior; Liu condition and direct/shifted prior credited) | Published full size, next-size 2n−3 partial structures exploratory |
+| MO484924 | Finite nilpotent and finite abelian-index-two all-fields augmented field-algebra automorphisms | Published full respective classes, cyclic-derived extension exploratory without claim |
+| ACNT 2507.08631v2,2607.15981v2 | Actual bounded all-dimensional one-narrow slab, explicit effective threshold | Published; unrestricted moderate/multi-narrow open |
+| Pellegrino–Teixeira 2612.01974v1 | Large-block sharp degree growing-k and fixed-k constant phases q2 critical | Published; general-q critical boundary remains |
+| Aouichaoui–Stochel–Stochel 2612.00488v1 | Generalized Bergman all-vector phase and radial-gap rigidity | Published; broader RV/upper endpoint under review |
+| Ghosal–Tsarev 2607.07991v1 | Arbitrary outer-half annulus and radial-terminal ellipse strict gaps | Published scoped results; unrestricted density open |
+| Geroldinger–Wang–Yang 2609.17127v2 | Full common-layer/two-label residuals and abundant parity/single-plane boundary | Published restricted cases; arbitrary mixed-layer/rare-class residuals open |
+| Weiss MO519774 | Weighted finishing inverse, complete-support collisions, triangle-free support, exact signed circulant roots, polynomial feasible cone constant | Published restricted results; unrestricted unweighted reconstruction open |
+| Freeman 2212.12778v2 | Global seven-vertex maximum and explicit stability | Complete computer-assisted proof published; do not redo |
+| Aliaga 2612.39652v1 | Stabilization and fixed translation average obstruction | Published; original unamplified isomorphism open |
+| Tony Lee MO519995 | Contextual and fixed-longest inverse, global forward histograms | Published partial; original unmodified width3 inverse open |
+
+Current main cbd338cd30d69edfa48e477b9314037139ac5fed, index 301–680 and archive 1–300. No unpublished proof or novelty claims. Prior reports below are historical status.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated 31 December 2026, 05:34 UTC. This latest snapshot supersedes historical tables below. Advisory source/scope/status only; no unpublished proofs or priority claims. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Reservations expire in two hours. Check live source versions, exact current main, older/equivalent terminology and rolling 90 days prior to assignment and publication.
 
 | Source | Scope | Status |

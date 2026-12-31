@@ -4,6 +4,25 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing — 05:54 UTC, December 31
+
+Latest priorities, subject to exact current-source status and overlap before every assignment. Scores are routing estimates, not probabilities. Previous snapshots below are superseded.
+
+| Priority | Target | Score |
+|---|---|---|
+| 1 | Jarry–Bolduc next full size 2n−3 (size 2n−2 now completely resolved for positive bases; Liu d+3 prior) | 92 |
+| 2 | Payne unrestricted convex sharp ratio beyond now-effective one-narrow slab; bridge moderate-aspect and multiple narrow regimes | 91 |
+| 3 | MO484924 cyclic-derived/general group boundary beyond complete nilpotent and abelian-index-two classification | 89 |
+| 4 | Rank-three Emde–Boas arbitrary matching-deficient rare classes and flag-free residuals | 89 |
+| 5 | Unmodified Young-diagram width-three inverse, invariant structure rather than expanded grids | 87 |
+| 6 | Aliaga unamplified positive-measure free spaces, no fixed translation-averaging workaround | 86 |
+| 7 | Aouichaoui–Stochel–Stochel general fractional-power radial accumulation, RV and top endpoint | 86 |
+| 8 | Ghosal–Tsarev arbitrary half-density centered convex body beyond now-published annular and terminal gap | 85 |
+| 9 | Weiss exact unweighted finishing matrix inverse beyond weighted collisions | 82 |
+| 10 | Fisher 3-almost unrestricted family; re-screen latest canonical source | 82 |
+
+Complete scopes not open targets: size2n−2 positive bases, Freeman seven-vertex maximum, finite nilpotent and abelian-index-two augmented group-algebra automorphisms, bounded slab effective Payne sign, Pellegrino large-block degree and fixed-k q2 phases, exact generalized Bergman fixed family, and earlier published results. Do not repeat. Historical reserve list of 50+ retained; some individual statuses require re-check. Pinned cbd338cd30d69edfa48e477b9314037139ac5fed, audited index through 680.
+
 ### Live routing — 05:34 UTC, December 31
 
 The following is the current shortlist, superseding all earlier routing status. Confirm open status and overlap at latest main and using primary-source recent-90-day plus older searches before undertaking research. Scores are estimates, not probabilities. Existing reserve inventory remains available.
