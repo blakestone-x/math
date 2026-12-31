@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Uniform spectral convergence for deterministic Apollonian growth from arbitrary finite seeds}
+\author{Kelvin Research}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For synchronous subdivision of an arbitrary finite family of active cliques of size \(d+1\), \(d\ge2\), we determine the limiting normalized positive and negative adjacency eigenvalue sequences, uniformly over all ranks including zero padding. The weights are given explicitly by birth stages and active-clique incidence counts. Convergence is exponential: \(O(2^{-m/4})\) for \(d=2\), and \(O(((d-1)/d)^{m/2})\) for \(d\ge3\). We build on the previously proved second-eigenvalue limit for the inner-face Apollonian network, extending its old--late cutoff technique using a growing cutoff and a weighted adjacency estimate.
+\end{abstract}
+\section{Growth model and theorem}
+Fix a finite simple graph \(G_0\) and a nonempty family of distinct active \((d+1)\)-cliques, \(d\ge2\). At each step, for each active clique \(Q\), introduce a dedicated new vertex adjacent to every vertex of \(Q\). Replace \(Q\) by the \(d+1\) active cliques consisting of that new vertex with all but one of \(Q\). Retain all old vertices and edges and make no other changes. New active cliques are distinct: the new vertex identifies the parent, and the omitted coordinate identifies the child. This includes simultaneous subdivision of chosen simplex cells, without requiring an underlying geometric realization. Classical deterministic Apollonian growth and its high-dimensional versions are due to earlier work such as \cite{high,evolving}.
+ 
+Let \(j(v)\) be the birth stage of \(v\) (zero for seed vertices). Let \(b_v\) count active cliques containing \(v\) at its birth, so \(b_v=d+1\) for every nonseed vertex. Put
+\[
+ w_v=\frac{b_v}{d-1}d^{-j(v)}.
+\]
+There are finitely many \(w_v\) above each positive threshold, and infinitely many positive weights. Write the decreasing list of their positive square roots, with multiplicities, as \(\sigma_1,\sigma_2,\ldots\).
+ 
+Write \(A_m\) for ordinary adjacency, \(N_m=|V(G_m)|\), and its real eigenvalues in decreasing order as \(\lambda_1,\ldots,\lambda_{N_m}\). Define
+\[
+ p_{m,i}=d^{-m/2}\max(\lambda_i,0),\qquad
+ n_{m,i}=d^{-m/2}\max(-\lambda_{N_m+1-i},0)
+\]
+for \(1\le i\le N_m\), and set both sequences to zero thereafter.
+\begin{theorem}
+There is a constant depending only on the finite seed, its active cliques and \(d\) such that
+\[
+ \sup_{i\ge1}\max\{|p_{m,i}-\sigma_i|,\ |n_{m,i}-\sigma_i|\}
+ \le C\begin{cases}
+ 2^{-m/4}&d=2,\\
+ ((d-1)/d)^{m/2}&d\ge3.
+ \end{cases}
+\]
+In particular each fixed leading positive and negative adjacency eigenvalue converges after normalization to the indicated signed weight, with multiplicities. For every positive threshold unequal to all \(\sigma_i\), the counts above the threshold and below its negative are eventually exactly the corresponding limiting count.
+\end{theorem}
+The second limit for the specific planar network of \cite{MO} was previously established by the ordinary argument and formalization recorded in \cite{TT}. Their method fixes an old cutoff and controls the bipartite Gram matrix and late adjacency. We explicitly use this prior method; the quantitative uniform theorem and its arbitrary-seed, all-dimensional scope are the extensions here. Random single-face subdivision, where fixed-rank upper eigenvalues are asymptotic to square roots of highest degrees with high probability, was previously studied in \cite{random} and is not our deterministic process.
+
+\section{Incidence recurrences and adjacency bounds}
+At each next stage an active clique containing an old vertex produces exactly \(d\) active children containing that vertex. Hence at stage \(k\ge j(v)\) the vertex belongs to \(b_v d^{k-j(v)}\) active cliques. Each such clique creates one new neighbor at the next stage, so for \(m>k\),
+\begin{equation}\label{deg}
+ \deg_m(v)-\deg_k(v)=w_v(d^m-d^k).
+\end{equation}
+In particular the maximum degree at stage \(m\) is \(O(d^m)\).
+ 
+Orient nonseed edges from the younger endpoint to the older. The directed adjacency matrix has maximum row sum \(d+1\) and maximum column sum \(O(d^m)\). For any matrix with nonnegative entries, the norm is at most the square root of the product of its maximum row and column sums, by weighted Cauchy--Schwarz. Adding the transpose and fixed seed adjacency gives
+\begin{equation}\label{oldnorm}
+ \norm{A_m}\le C_1d^{m/2}.
+\end{equation}
+For the graph induced by vertices born after cutoff \(k\), the same orientation has row sums at most \(d+1\); its column sums are \(O(d^{m-k})\) by \eqref{deg} applied to vertices born after \(k\). Hence its adjacency matrix \(C_{m,k}\) satisfies
+\begin{equation}\label{latenorm}
+ \norm{C_{m,k}}\le C_2d^{(m-k)/2}.
+\end{equation}
+All unindexed constants below may depend on the fixed seed and \(d\).
+
+\section{Growing-cutoff Gram estimate}
+Partition stage \(m\) into old vertices through stage \(k\), and late vertices. Let \(B\) denote the old-to-late adjacency matrix. Write \(D_k=\operatorname{diag}(w_v:v\in V(G_k))\). By \eqref{deg} the diagonal of \(BB^{\mathsf T}\) is \((d^m-d^k)D_k\).
+ 
+For a pair of existing vertices, the number of active cliques containing both grows by a factor \(d-1\) at each step. When the younger vertex of an adjacent pair is born, the pair is in at most \(d\) active cliques, and seed pairs have a fixed finite bound. A common new neighbor arises exactly from an active clique containing both. Nonadjacent old vertices cannot share any later neighbor, since every new vertex has its older neighbors forming a clique. Thus the off-diagonal part \(E\) of \(BB^{\mathsf T}\) is nonnegative and supported on the edges of \(G_k\).
+
+For \(d=2\), each pair incidence stays constant, and consequently \(0\le E\le C(m-k)A_k\) entrywise. Entrywise domination of nonnegative matrices implies operator-norm domination, by applying the dominating matrix to the vector of absolute coordinate values. By \eqref{oldnorm},
+\begin{equation}\label{gram2}
+ \norm{2^{-m}BB^{\mathsf T}-D_k}
+ \le C(2^{k-m}+m\,2^{k/2-m}).
+\end{equation}
+
+For \(d\ge3\), set \(q=(d-1)/d\). For an old edge \(uv\) put \(t=\max(j(u),j(v))\). Summing the pair incidence counts gives at most
+\[
+ C\sum_{s=k}^{m-1}(d-1)^{s-t}\le C'(d-1)^{m-t}
+\]
+common late neighbors. Define \(H_k\) to be the adjacency of \(G_k\) with every edge \(uv\) weighted by \((d-1)^{-\max(j(u),j(v))}\). Then
+\[
+ 0\le E\le C'(d-1)^mH_k
+\]
+entrywise. We claim \(\norm{H_k}=O(1)\) uniformly in \(k\). Write \(M_k\) for its nonseed part oriented from new to old. A row corresponding to birth stage \(t\) has at most \(d+1\) nonzero entries, each of value \((d-1)^{-t}\). For every vector \(x\), rowwise Cauchy--Schwarz gives
+\[
+ \norm{M_kx}^2\le(d+1)\sum_u|x_u|^2
+       \sum_{t=1}^k(d-1)^{-2t}c(u,t),
+\]
+where \(c(u,t)\) is the number of younger neighbors of \(u\) born at stage \(t\). The incidence recurrence gives \(c(u,t)\le Cd^t\) uniformly in \(u\). Since \(d/(d-1)^2<1\) for every \(d\ge3\), the inner sum is uniformly bounded. Adding \(M_k^{\mathsf T}\) and the fixed seed block proves the claim. This weighted-age estimate avoids any increasing factor from the size of the old graph. It follows that
+\begin{equation}\label{gramd}
+ \norm{d^{-m}BB^{\mathsf T}-D_k}\le C(d^{k-m}+q^m).
+\end{equation}
+
+\section{Uniform comparison of signed spectra}
+In the old--late ordering, the actual adjacency differs from its rectangular bipartite dilation
+\[
+ T_{m,k}=\begin{pmatrix}0&B\\B^{\mathsf T}&0\end{pmatrix}
+\]
+by the block diagonal matrix with blocks \(A_k\) and \(C_{m,k}\). By \eqref{oldnorm} and \eqref{latenorm},
+\begin{equation}\label{rem}
+ \norm{d^{-m/2}(A_m-T_{m,k})}
+ \le C(d^{(k-m)/2}+d^{-k/2}).
+\end{equation}
+The nonzero eigenvalues of \(T_{m,k}\) are precisely plus and minus the nonzero singular values of \(B\), with multiplicities, with all other eigenvalues zero. This requires neither equal old and late sizes nor full rank. Weyl's inequality applied to the normalized Gram matrix and \(D_k\) gives uniform deviation of their ordered eigenvalues by the Gram error. Taking square roots gives error at most the square root of the Gram error, since \(|\sqrt{x}-\sqrt{y}|\le\sqrt{|x-y|}\) for \(x,y\ge0\). Clipping to nonnegative values and padding by zeros gives the identical comparison for either signed magnitude sequence of the normalized dilation. Weyl's inequality applied to \eqref{rem} bounds the extra error for the actual graph.
+ 
+It remains to insert all limiting weights of vertices born after \(k\). Each such square root is \(O(d^{-k/2})\). Inserting these values into the ordered list of old square roots, initially padded by zeros, changes each entry by at most their common upper bound: any old entry above this bound is unchanged, while all remaining old and new entries lie below it. Thus the resulting infinite comparison is uniform in rank.
+ 
+Choose \(k=\lfloor m/2\rfloor\). For \(d=2\), \eqref{gram2}, its square root, and \eqref{rem} give \(O(2^{-m/4})\); in particular \(\sqrt{m}\,2^{-3m/8}=O(2^{-m/4})\). For \(d\ge3\), \eqref{gramd} and \eqref{rem} give \(O(d^{-m/4}+q^{m/2})=O(q^{m/2})\), since \(\sqrt d\le d-1\). This proves the theorem. The threshold count conclusion follows because the positive multiset is finite above any fixed positive threshold and the threshold is separated from it.
+ 
+\section{Inner-face Apollonian network}
+For the model in \cite{MO}, \(G_0=K_4\) with its three inner triangles active. The centre has \(b=3\), the three outer vertices have \(b=2\), and at stage \(j\ge1\) there are \(3^j\) births each having \(b=3\). The squared limiting magnitudes, in decreasing order, are therefore
+\[
+ 3\quad(1),\qquad 2\quad(3),\qquad
+ \frac{3}{2^j}\quad(3^j),\ j\ge1,
+\]
+where parentheses give multiplicities. These determine both sides of the spectrum with a uniform error \(O(2^{-m/4})\) in normalized magnitudes. In particular the second positive limit is \(\sqrt2\), already proved in \cite{TT}; the remaining ranks, signed spectrum, and quantitative bounds are the present extensions. We do not claim the rates are optimal or assert convergence of a rescaled interior empirical spectral distribution.
+\begin{thebibliography}{9}
+\bibitem{MO} M. Rad Sarar Anando, \emph{Second adjacency eigenvalue of Apollonian networks: is \(\theta_2(G_m)/2^{m/2}\to\sqrt2\)?}, MathOverflow, Oct. 26, 2026, \href{https://mathoverflow.net/questions/516405}{question 516405}.
+\bibitem{TT} trureturing, \emph{Second adjacency eigenvalue of the inner-face Apollonian stages}, \href{https://www.trureturing.org/research/radsarar-anando-2026-apollonian-second-eigenvalue/}{source dossier}, including the attributed ordinary solution and exact formal theorem, and its stated scope limitations.
+\bibitem{random} A. Frieze and C. E. Tsourakakis, \emph{Some properties of random Apollonian networks}, Internet Math. 10 (2014); \href{https://arxiv.org/abs/1104.5259}{arXiv:1104.5259}.
+\bibitem{high} \emph{High dimensional Apollonian networks}, \href{https://arxiv.org/abs/cond-mat/0503316}{arXiv:cond-mat/0503316}.
+\bibitem{evolving} Z. Zhang, L. Rong and S. Zhou, \emph{Evolving Apollonian networks with small-world scale-free topologies}, Phys. Rev. E 74 (2006), 046105, \href{https://arxiv.org/abs/cond-mat/0511609}{arXiv:cond-mat/0511609}.
+\end{thebibliography}
+\end{document}
