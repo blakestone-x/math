@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Haar}{\operatorname{Haar}}
+\newcommand{\ZZ}{\mathbb Z}
+\title{Arithmetic Thompson sampling: logarithmic-window averages, joint invariant laws and random empirical laws}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the logarithmic-averaging question for the arithmetic Bernoulli Thompson sampling limits established by Yankovskiy, and extend it to all fixed logarithmic path windows. We classify all invariant probability measures of the limiting joint piecewise deterministic Markov process, compute exactly which phase correlations survive averaging, and give a Fourier criterion for the disappearance of oscillations of continuous observables. For the actual algorithm a stronger distinction appears: its random logarithmic empirical phase measure converges in law to a Brownian-random mixture of Haar measures on phase cosets. A conditional-coupling and martingale argument lifts this to random empirical state and fixed-window trajectory laws. This limit is deterministic precisely when the arithmetic inverse spans are rationally independent. Locked phases therefore prevent deterministic samplewise averaging of the joint empirical laws, even though their annealed averages converge.
+\end{abstract}
+\section{Notation and antecedents}
+We work throughout under Definitions 1--3 of Yankovskiy \cite{Y}: a fixed finite number of Bernoulli arms, independent positive beta prior parameters, independent reward streams, and a unique optimal mean $b\in(0,1)$ strictly larger than every other mean $p_i\in(0,b)$. Let $Z_{i,t}=t r_{i,t}$ be the normalized conditional probability of choosing suboptimal arm $i$, where $r_{i,t}$ is its probability conditional on the preselection history. Write $Z_t$ for the vector over suboptimal arms.
+The limiting piecewise deterministic Markov process (PDMP) has independent coordinate mechanisms, deterministic flow $\dot y=y$, jump rate $y$, and multiplier $M_i$ with values $b/p_i$ and $(1-b)/(1-p_i)$ with probabilities $p_i$ and $1-p_i$, respectively.
+
+An arithmetic coordinate is one for which $\log M_i$ lies in a lattice $h_i\ZZ$ of maximal span $h_i>0$; let $J$ denote the set of such indices. Introduce the compact abelian groups
+\[
+ G=\prod_{i\in J}\R/h_i\ZZ,\qquad
+ H=\overline{\{s\mathbf1:s\in\R\}}\subset G,\qquad C=c+H.
+\]
+Here $c=(c_i)_{i\in J}$ is the prior-dependent shift of \cite[Definition 3]{Y}, $\mathbf 1$ denotes the common rotation direction, and the empty torus is a singleton. The phase projection is $\Phi_i(z)=\log z_i\bmod h_i$ for arithmetic indices.
+
+Use the single-coordinate laws $\pi_i$ and arithmetic phase laws $\pi_{i,\phi_i}$ of \cite[Theorem 1.2]{Y}. For $\phi\in G$ let $K_\phi$ denote their product, using $\pi_{i,\phi_i}$ on arithmetic coordinates and $\pi_i$ elsewhere. Then $\phi\mapsto K_\phi$ is weakly continuous, $\Phi_\#K_\phi=\delta_\phi$, and
+\[
+ K_\phi P_s=K_{\phi+s\mathbf1},
+\]
+where $P_s$ is the joint PDMP transition semigroup. These statements and the underlying coordinate mixing are antecedents, not derived anew. Let $Q_i$ be independent $\operatorname{Gamma}(1/2,1)$ variables, with rate convention, and
+\[
+ L_\theta=\E K_{\theta-Q}.
+\]
+The source's Theorem 1.3 identifies precisely the subsequential state limits $L_\theta$ for $\theta\in C$, with deterministic phase $\theta_t=c+\ell(t)\mathbf1$ and $\ell(t)=\log t-\frac12\log\log t$. Its Theorem 1.1 gives the fixed-window process limit. Its Lemma 12 proves weak continuity of finite-window PDMP path laws in the initial state. Section 13 explicitly asks for logarithmically averaged distributions and signed or general observable cancellation. We use these exact results below.
+
+\section{Logarithmic averaging of states and paths}
+For fixed $R\ge0$, write $\mathcal W_R(\rho)$ for the law of the PDMP on $[0,R]$ started from distribution $\rho$; at $R=0$ interpret this as $\rho$. Put
+\[
+ \eta=\int_C L_\theta\,\Haar_C(d\theta).
+\]
+\begin{theorem}\label{annealed}
+For every fixed $R\ge0$, the probability measure
+\[
+ \frac{1}{\sum_{t\le T}t^{-1}}\sum_{t\le T}\frac1t
+ \Law\big((Z_{\lfloor te^s\rfloor})_{0\le s\le R}\big)
+ \ \Longrightarrow\ \mathcal W_R(\eta).
+\]
+For $R>0$ the convergence is weak on the Skorokhod $J_1$ path space. The law $\eta$ is invariant for the joint PDMP. Thus the source's annealed logarithmic-average question is answered, including its stationary fixed-window trajectory extension.
+\end{theorem}
+\begin{proof}
+For a bounded continuous window test $F$, its expected value at time $t$ differs from $\mathcal W_R(L_{\theta_t})(F)$ by a quantity tending to zero: otherwise choose an offending subsequence and refine to convergent $\theta_t$ by compactness of $C$. Theorems 1.1 and 1.3 of \cite{Y} give the required window convergence on this subsequence, and Lemma 12 gives continuity of the limiting window law. The same argument at $R=0$ uses Theorem 1.3 only.
+
+For $m\in\ZZ^J$ put $\kappa_{m,i}=2\pi m_i/h_i$ and $\omega_m=\sum_i\kappa_{m,i}$. The characters $\chi_m(\phi)=\exp(i\kappa_m\cdot\phi)$ restricted to $C$ span a uniformly dense subalgebra of continuous functions. For such a character, the sum-integral replacement of the harmonic average has error tending to zero after normalization: the phase change on each $[t,t+1]$ is $O(t^{-1})$ and the weight discrepancy is summable; uniform continuity handles a general continuous test. Substituting $y=\log x$ gives the integral average of
+\[
+ e^{i\kappa_m\cdot c}e^{i\omega_m(y-\frac12\log y)}
+\]
+over $[y_0,\log T]$, with fixed $y_0>1$. It is constant when $\omega_m=0$ and asymptotically zero otherwise. Indeed the substitution $u=y-\frac12\log y$ is increasing, its inverse derivative tends to one and $u/\log T\to1$ at the upper endpoint. The average of $e^{i\omega_m u}$ vanishes for nonzero frequency, and the difference caused by the derivative tending to one is $o(1)$. These are exactly the character integrals against Haar measure on $C$. The harmonic averages of all continuous phase tests therefore converge to Haar. Combining with tracking gives the assertion for all bounded continuous window tests; the weight normalization is asymptotic to $\log T$.
+
+Finally $L_\theta P_s=L_{\theta+s\mathbf1}$ by the source transport property. Haar on $C$ is invariant under this rotation, so $\eta P_s=\eta$.
+\end{proof}
+
+\section{All invariant joint laws and observable correlations}
+\begin{theorem}\label{invariant}
+All invariant probability measures of the joint PDMP are exactly
+\[
+ \rho=\int_G K_\phi\,m(d\phi),
+\]
+where $m$ is an arbitrary mixture of Haar probabilities on cosets of $H$. The parametrization by the quotient law on $G/H$ is bijective. The invariant law is unique if and only if $H=G$, equivalently the arithmetic inverse spans $1/h_i$ are rationally independent. For deterministic initial $z$, the Cesaro average of PDMP state distributions converges to the Haar-coset mixture determined by $\Phi(z)+H$.
+\end{theorem}
+\begin{proof}
+If $\rho$ is invariant, its phase law $m=\Phi_\#\rho$ is invariant under all positive-time rotations by the deterministic phase flow, hence under negative rotations by invertibility and under their closure $H$ by continuity. Its form as a mixture of Haar cosets follows by averaging a continuous test over $H$: for every continuous $a$,
+\[
+ m(a)=\int_G\left[\int_H a(\phi+h)\,\Haar_H(dh)\right]m(d\phi).
+\]
+The bracket is constant on cosets and depends continuously on the quotient. This identifies $m$ uniquely by its quotient pushforward and proves the converse as well.
+
+For a bounded Lipschitz state test $f$, the source's uniform-on-compact coordinate mixing, telescoped across product kernels, gives
+\[
+ P_sf(z)-K_{\Phi(z)+s\mathbf1}(f)\longrightarrow0
+\]
+for each fixed $z$ (and uniformly on compact sets). This is the estimate used in \cite[Lemma 22]{Y}. Integrating against invariant $\rho$ and using bounded convergence proves
+\[
+ \rho(f)=\int_G K_{\phi+s\mathbf1}(f)\,m(d\phi)+o(1)
+ =\int_G K_\phi(f)\,m(d\phi)+o(1).
+\]
+Since such tests determine probability laws, this proves necessity. Conversely phase transport proves invariance for every such $m$. Projection recovers $m$, giving bijectivity. The annihilator of $H$ consists of integer $m$ with $\omega_m=0$, so $H=G$ precisely in the stated rational independence case. For deterministic $z$, the same mixing estimate and elementary linear-flow equidistribution give the time-averaged law on $\Phi(z)+H$.
+\end{proof}
+
+\begin{corollary}\label{correlation}
+The logarithmic-average phase law $\Phi_\#\eta$ is the mixture of Haar cosets whose quotient law is that of $c-Q$ modulo $H$. Its character coefficients are
+\[
+ \E_{\eta}\chi_m(\Phi)=
+ \begin{cases}
+ e^{i\kappa_m\cdot c}\displaystyle\prod_{i\in J}(1+i\kappa_{m,i})^{-1/2},
+ &\omega_m=0,\\
+ 0,&\omega_m\ne0.
+ \end{cases}
+\]
+Every coordinate marginal of $\eta$ is $\pi_i$. A collection of arithmetic coordinates is jointly independent in $\eta$ exactly when their inverse spans are rationally independent; nonarithmetic coordinates are independent of the rest. Distinct prior-shift cosets $c+H$ give distinct averaged laws.
+\end{corollary}
+\begin{proof}
+The definition of $\eta$ adds a Haar draw from $H$ to $c-Q$. Character orthogonality and the characteristic function of the independent gamma variables give the displayed coefficients. The projection of Haar $H$ onto every coordinate circle is uniform, giving the individual invariant laws. The same argument applied to a chosen subset gives a product of uniform phase laws exactly if its projected subgroup is the full subtori product: otherwise a nonzero annihilator character retains a nonzero coefficient because no gamma factor vanishes. Conditional state kernels are products and phase projection recovers the phases, so the state statement follows. Finally a difference of prior-shift cosets is separated by an annihilator character, and its coefficient is nonzero.
+\end{proof}
+
+\section{Phase erasure and signed projections}
+For a bounded continuous state test $f$ define
+\[
+ A_f(\phi)=K_\phi(f),\qquad B_f(\theta)=L_\theta(f).
+\]
+These are continuous on $G$. By \cite[Lemma 25]{Y}, each gamma phase has a wrapped integrable density. Thus $B_f=A_f*g$, group convolution with their product density. Under the convention $\widehat A_f(m)=\int_G A_f(\phi)e^{-i\kappa_m\cdot\phi}d\phi$, the multiplier is
+\[
+ \widehat B_f(m)=\widehat A_f(m)\prod_{i\in J}(1+i\kappa_{m,i})^{-1/2}.
+\]
+In particular no multiplier is zero.
+\begin{theorem}\label{phase}
+Ordinary convergence of $\E f(Z_t)$ is equivalent to $B_f$ being constant on $c+H$. Equivalently, for every nontrivial character $\xi$ of $H$ the following limit is zero:
+\[
+ \lim_{N\to\infty}
+ \sum_{\substack{m\in\ZZ^J:\\\chi_m|_H=\xi}}
+ \left[\prod_{i\in J}\left(1-\frac{|m_i|}{N+1}\right)_+\right]
+ \widehat A_f(m)\prod_{i\in J}(1+i\kappa_{m,i})^{-1/2}\chi_m(c).
+\]
+If $H=G$, this is simply constancy of $A_f$ on $G$.
+
+For a continuous observable $F$ with values in a Polish space, its distribution converges if and only if the corresponding criterion holds for every $f=\psi\circ F$ with $\psi$ bounded continuous. In the full-torus case this is equivalent to independence of $F(Z)$ from the arithmetic phase $\Phi(Z)$ under the untwisted product invariant state $Z\sim\bigotimes_i\pi_i$.
+\end{theorem}
+\begin{proof}
+By tracking and accessibility of every phase in $C$, expectations converge if and only if the phase-dependent function is constant there. Fourier uniqueness on $H$ characterizes this by the vanishing of its nontrivial character coefficients. The multivariate Fejer sums of the continuous $B_f$ converge uniformly on $G$; restrict to $c+H$ and integrate against the character $\overline{\xi}$. Each finite sum gives exactly the expression above, hence the stated limiting criterion, without requiring absolute convergence. For $H=G$ the gamma factors are nonzero, so Fourier uniqueness gives equivalence with constancy of $A_f$.
+
+Continuity of $F$ and tightness of $Z_t$ give tightness of transformed laws. The bounded continuous tests determine these laws, yielding the distributional assertion from the expectation criterion. For the full torus $K_\phi$ is exactly the conditional state law given its arithmetic phases under product invariant law (source disintegration). Constancy of all its pushed test expectations is precisely the stated conditional independence.
+\end{proof}
+\begin{corollary}\label{signed}
+For real weights $w_i$, not all zero, call indices with $w_i\ne0$ active. If no active coordinate is arithmetic, the weighted sum converges in distribution. If some active arithmetic inverse span $1/h_j$ lies outside the rational span of the other active arithmetic inverse spans, the weighted sum fails to converge, and its set of subsequential limit laws has continuum cardinality. This covers arbitrary signs whenever the active arithmetic inverse spans are rationally independent, including the case of just one arithmetic coordinate.
+\end{corollary}
+\begin{proof}
+By the source's joint limit theorem, a weighted-sum cluster law is the distribution of a sum of independent phase-dependent coordinates. In the nonarithmetic case these are fixed. Under the stated independence of one inverse span, every integer relation among active inverse spans has coefficient zero at $j$; thus the projected phase subgroup contains the full $j$ circle with all other phases fixed. If the cluster laws were constant, varying this phase would leave the characteristic-function product unchanged. All other factors are nonzero for real frequency near zero because they are characteristic functions. Hence the characteristic functions of the $j$th coordinate with two different phases would agree on an interval about zero (the nonzero real weight only rescales that interval).
+
+A finite signed measure on the positive half-line whose Fourier transform vanishes on a nonempty open interval is zero. Indeed its bounded Fourier-Laplace transform is analytic in the upper half-plane and continuous to the real boundary; Schwarz reflection across a zero boundary interval gives analytic continuation there, and the identity theorem and Fourier uniqueness apply. Therefore the two phase laws would be equal, contradicting injectivity in \cite[Theorem 1.3]{Y}. The cluster image is nonconstant and continuous on a compact connected phase torus, so has continuum cardinality (a continuous distance from one image point has a nondegenerate interval of values). The source already handles same-sign sums via Proposition 4; no general locked-period mixed-sign classification is asserted here.
+\end{proof}
+
+\section{Random logarithmic empirical phase laws}
+The preceding results concern distributions averaged over algorithm randomness. For an individual random trajectory the joint arithmetic phase distribution has a different behavior when arithmetic periods are locked. Define the random probability measure
+\[
+ \mathcal P_T=\frac{1}{\sum_{t\le T}t^{-1}}\sum_{t\le T}\frac1t\delta_{\Phi(Z_t)}
+\]
+on $G$. Let $B_i(s)$, $i\in J$, be independent standard Brownian motions, and define $Q_i^B(s)=B_i(s)^2/(2s)$ for $s>0$.
+\begin{theorem}\label{random}
+As random probability measures on $G$ with its weak topology,
+\[
+ \mathcal P_T\ \Longrightarrow\ 
+ \mathcal P_\infty:=\int_0^1\Haar_{c-Q^B(s)+H}\,ds .
+\]
+If $H=G$, the limit is deterministic Haar and the convergence itself is in probability. If $H\ne G$, the limit is genuinely nondegenerate: logarithmic empirical joint phases cannot converge in probability to any deterministic probability law. The expectation of $\mathcal P_\infty$ is the phase projection of $\eta$ in Theorem~\ref{annealed}.
+\end{theorem}
+\begin{proof}
+Put $L=\log T$ and $t_L(s)=\lfloor e^{Ls}\rfloor$. For every $\delta>0$ the source's almost-sure allocation law (Theorem 1.1) gives, uniformly for $s\in[\delta,1]$,
+\[
+ N_i(t_L(s)-1)/L\longrightarrow s/d_i,\qquad d_i=D(p_i\|b)>0.
+\]
+Indeed the ratio $N_i(t-1)/\log t$ converges almost surely as $t\to\infty$, and the deterministic log ratio is uniformly asymptotic to $s$. Let $U_i(n)=\sum_{j\le n}(Y_{i,j}-p_i)$ be the centered reward sums. By the joint functional central limit theorem for the independent reward streams, their processes
+\[
+ U_i(\lfloor Lu\rfloor)/\sqrt{L p_i(1-p_i)}
+\]
+converge jointly on bounded $u$ intervals to independent Brownian motions. The random clocks converge uniformly to deterministic continuous clocks, so the joint convergence and continuous mapping under time change apply without assuming independence of clocks and rewards. Brownian time rescaling gives, as processes on $[\delta,1]$,
+\[
+ \frac{U_i(N_i(t_L(s)-1))}{\sqrt{N_i(t_L(s)-1)p_i(1-p_i)}}
+ \ \Longrightarrow\ \frac{B_i(s)}{\sqrt s}.
+\]
+The source's statistical remainder is $Q_{i,t}=N_i(t-1)D(\widehat p_{i,N_i(t-1)}\|p_i)$. Taylor expansion of relative entropy around $p_i$, with uniform tail strong law for empirical means and tightness of the standardized processes, yields
+\[
+ (Q_{i,t_L(s)})_{i\in J}\ \Longrightarrow\
+ (Q_i^B(s))_{i\in J}\quad\text{on }[\delta,1].
+\]
+For clarity, the cubic Taylor remainder is bounded by a constant times the supremum of the cubed standardized fluctuations divided by the square root of the minimum count, and hence vanishes in probability. All functional limits are $J_1$ with continuous limits.
+
+The exact almost-sure phase expansion of \cite[Lemma 20]{Y} involves a likelihood sum that belongs to $h_i\ZZ$ for each arithmetic arm. Modulo this lattice the expansion becomes
+\[
+ \Phi_i(Z_t)=\ell(t)+c_i-Q_{i,t}+o(1)\pmod{h_i}.
+\]
+The error is uniform for all sufficiently late $t$ because it tends to zero almost surely. For any Fourier character $\chi_m$, the empirical coefficient is, up to a deterministic error tending to zero, the integral
+\[
+ \frac1L\int_0^L\chi_m(\Phi(Z_{\lfloor e^y\rfloor}))\,dy.
+\]
+Indeed $\sum_t |1/t-\log(1+1/t)|<\infty$, endpoint corrections are bounded, and the normalization is asymptotic to $L$. Restricting to $y/L\in[\delta,1]$ costs at most $\delta$.
+
+If $\omega_m=0$, the deterministic common rotations cancel. The joint functional convergence for $Q$ and continuity of integration at continuous paths give the coefficient limit, jointly across finitely many characters,
+\[
+ e^{i\kappa_m\cdot c}\int_\delta^1
+ \exp\left(-i\sum_{i\in J}\kappa_{m,i}\frac{B_i(s)^2}{2s}\right)ds.
+\]
+The interval $[0,\delta]$ is bounded in contribution by $\delta$, so let $\delta\downarrow0$.
+
+If $\omega_m\ne0$, the integrand on $[\delta,1]$ contains a rapidly oscillating factor $e^{i\omega_m Ls}$, a global unit phase $e^{-i\omega_m\log L/2}$, and a slowly varying random process
+\[
+ e^{-i\omega_m\log s/2}\exp\left(-i\sum_i\kappa_{m,i}Q_{i,t_L(s)}\right),
+\]
+times the fixed phase and a uniformly negligible error (rounding $t_L$ changes its log by $o(1)$ uniformly here). The slow process converges in $J_1$ with continuous limit and thus has tight uniform moduli of continuity in probability. Approximate it on a fine fixed mesh by a step function with arbitrarily small uniform error with high probability. The integral on each mesh interval against $e^{i\omega_m Ls}$ is at most $2/(|\omega_m|L)$ in absolute value. Hence the entire restricted integral vanishes in probability, and again $\delta\downarrow0$.
+
+These joint coefficient limits are precisely those of the stated random Haar-coset mixture: a coset's character vanishes unless $\omega_m=0$. Probability measures on compact $G$ form a compact metrizable space. Finite sets of Fourier characters jointly determine their measure laws, because characters span a dense subalgebra of continuous tests. The established finite-dimensional convergence therefore implies convergence of the random measures.
+
+When $H=G$ every coset is $G$, so the limit is deterministic. If $H$ is proper choose a nonzero annihilator $m$ and hence a nonzero coefficient $\kappa_{m,i}$ at some coordinate. Consider the integral giving its limiting Fourier character. For a fixed small $\delta$, choose two continuous comparison paths starting at zero: all coordinates zero in one case, and one coordinate $a\sqrt s$ with $\kappa_{m,i}a^2/2$ equal to $\pi$ modulo $2\pi$ in the other case, the other coordinates zero. Such real $a$ exists for either sign of the nonzero coefficient. Independent Brownian full support in the uniform topology gives positive probability to an arbitrarily small neighborhood of either comparison path. On $[\delta,1]$ the integrand is then uniformly close to $+1$ or $-1$ respectively. The integral over $[0,\delta]$ has absolute value at most $\delta$. Thus for small $\delta$ the two events give values in disjoint disks, proving genuine nondegeneracy. Lastly, at each fixed $s>0$, the $B_i(s)^2/(2s)$ are independent gamma variables with shape $1/2$ and rate one. Taking expectations of the random coset mixture recovers Corollary~\ref{correlation}.
+\end{proof}
+This theorem concerns the actual empirical arithmetic phases, not merely the marginal distribution averaged over repetitions. In the presence of locked periods, a Brownian-random quotient phase persists in the long logarithmic sample. The next section lifts this phase limit to empirical full-state and fixed-window laws; almost-sure convergence and moment claims remain outside scope.
+
+\section{Lifting to the full random empirical state and path laws}
+The random empirical phase theorem can be lifted by using the conditional coupling in the source's local process limit and a martingale averaging argument. Define the random probability measure
+\[
+ \mathcal M_{T,R}
+ =\frac{1}{\sum_{t\le T}t^{-1}}\sum_{t\le T}\frac1t
+ \delta_{(Z_{\lfloor te^s\rfloor})_{0\le s\le R}}.
+\]
+At $R=0$ this is the random logarithmic state occupation measure. Let
+\[
+ \rho_\infty=\int_G K_\phi\,\mathcal P_\infty(d\phi).
+\]
+By Theorem~\ref{invariant}, every realization of $\rho_\infty$ is an invariant state law for the joint PDMP.
+\begin{theorem}\label{full}
+For every fixed $R\ge0$, as random probability measures on the $J_1$ window space (the state space if $R=0$),
+\[
+ \mathcal M_{T,R}\ \Longrightarrow\ \mathcal W_R(\rho_\infty).
+\]
+If $H=G$ the limit is deterministic and convergence is in probability. If $H\ne G$ the limiting random measure is nondegenerate for every $R$. Its expectation is the annealed window law $\mathcal W_R(\eta)$.
+\end{theorem}
+\begin{proof}
+We first spell out the conditional approximation. Let $\mathcal G_t=\mathcal F_{t-1}$ be the preselection filtration, and write $X_t$ for the auxiliary vector $tR_{i,t}(b)$ of posterior tails used in \cite[Lemmas 10--13]{Y}. Both $X_t$ and $Z_t$ are $\mathcal G_t$-measurable. For fixed $h>0$ and bounded Lipschitz state test $f$, whenever deterministic $t'\ge t$ obeys $\log(t'/t)\to h$, the coupling proof of the source's Lemma 13 gives
+\begin{equation}\label{cond}
+ \E\left|\E[f(Z_{t'})\mid\mathcal G_t]-P_h f(Z_t)\right|\longrightarrow0 .
+\end{equation}
+This uses more than the stated marginal convergence: start the auxiliary PDMP at $X_t$ conditionally on $\mathcal G_t$. In each grid interval the source couples the two categorical transition laws given their joint past, then samples the corresponding marginal conditional segments and histories. Therefore the PDMP retains its transition kernel given its own state and the joint past, and hence has the correct conditional Markov law from $X_t$ given $\mathcal G_t$. The true process retains its original history law. The predictable good-state estimates, compact containment and finite-jump stops of that proof imply that the paths agree up to vanishing discrepancy in probability, unconditionally. Conditional Jensen bounds the left-hand conditional-expectation discrepancy (with $P_h f(X_t)$ initially) by the unconditional expected discrepancy of the coupled tests, tending to zero by boundedness. The same coupling works on a slightly longer fixed window, so an endpoint $\log(t'/t)\to h$ is harmless: on localized states a PDMP jump in the shrinking extra interval has probability tending to zero. Finally $X_t-Z_t\to0$ in probability on compact containment by the source's posterior-tail ratio estimate, and the Feller continuity of $P_h f$ gives \eqref{cond}. This establishes the needed conditional $L^1$ statement from the actual conditional construction, not from weak convergence alone.
+
+Write $t(y)=\lfloor e^y\rfloor$, $L=\log T$. Boundedness and the summable weight discrepancy show that $(1/L)\int_0^L f(Z_{t(y)})\,dy$ differs from the integer harmonic average by $o(1)$. Shifting by fixed $h$ changes the integral by at most $2h\|f\|_\infty/L$. Define the centered random test
+\[
+ D_y=f(Z_{t(y+h)})-\E[f(Z_{t(y+h)})\mid\mathcal G_{t(y)}].
+\]
+If $y'\ge y+h$, $D_y$ is $\mathcal G_{t(y')}$-measurable, so $\E[D_yD_{y'}]=0$ for real tests. Consequently
+\[
+ \E\left|\frac1L\int_0^L D_y\,dy\right|^2
+ \le \frac{8h\|f\|_\infty^2}{L}.
+\]
+All integrands have measurable piecewise constant versions, and Fubini is justified by boundedness. Formula \eqref{cond} with these deterministic indices gives the conditional replacement in expected absolute logarithmic average; their log ratio tends to $h$. Therefore for fixed $h$,
+\[
+ \frac1L\int_0^L\big(f(Z_{t(y)})-P_h f(Z_{t(y)})\big)\,dy
+ \longrightarrow0\quad\text{in probability}.
+\]
+
+For a bounded Lipschitz test $f$, the source's compact-uniform mixing estimate gives
+\[
+ P_h f(z)-A_f(\Phi(z)+h\mathbf1)\longrightarrow0
+\]
+uniformly on each compact as $h\to\infty$. Uniform marginal tightness of the actual states implies that the limsup expected logarithmic average of the absolute difference can be made arbitrarily small by choosing a compact first and $h$ large second. For every fixed $h$, the difference between the phase-empirical integrals of $A_f(\phi+h\mathbf1)$ and $A_f(\phi)$ converges in probability to zero, by Theorem~\ref{random}, continuity of $A_f$, and the $H$-invariance of the random limiting phase measure. Taking $L\to\infty$ and then $h\to\infty$ proves, jointly for finitely many $f$,
+\[
+ \mathcal M_{T,0}(f)-\mathcal P_T(A_f)\longrightarrow0
+ \quad\text{in probability}.
+\]
+The phase theorem now identifies the random limiting test integrals $\int_G K_\phi(f)\,\mathcal P_\infty(d\phi)$.
+
+For path windows take a bounded Lipschitz real test $F$ on $D([0,R])$ and put $f_R(z)=\mathcal W_R(\delta_z)(F)$. This is bounded continuous by the source's path Feller statement (Lemma 12). Write $V(y)=(Z_{\lfloor e^{y+s}\rfloor})_{0\le s\le R}$. The same conditional coupling on a fixed window of length $h+R+1$ gives
+\[
+ \E\left|\E[F(V(y+h))\mid\mathcal G_{t(y)}]
+       -P_hf_R(Z_{t(y)})\right|\longrightarrow0.
+\]
+Indeed the offset from the integer anchor $t(y)$ is $\log(e^y/t(y))\to0$; trim the coupled path to the shifted window. A PDMP has almost surely no jump at either deterministic trimming endpoint, so restriction is $J_1$-continuous there. Equivalently, on compact containment a jump in the shrinking endpoint neighborhoods has probability tending to zero, and the time alignments in Lemma 13 may be restricted. The PDMP conditional path expectation is $P_h f_R(X_{t(y)})$ by its Markov property, which may again be replaced by $P_h f_R(Z_{t(y)})$ using Feller and tightness. Likewise the actual window $V(y)$ and the integer-anchor window $V_t=(Z_{\lfloor te^s\rfloor})_{s\le R}$ for $t=t(y)$ have test discrepancy tending to zero in expected absolute value. One uses the same coupling with $h=0$ and two offsets differing by $o(1)$; trimming at $0$ and $R$ has the same continuity property. These bounds hold for every sequence $y\to\infty$, so logarithmic integration preserves the negligible error. Thus the continuous logarithmic integral of $F(V(y))$ agrees in probability with $\mathcal M_{T,R}(F)$ up to $o(1)$.
+
+The centered shifted path tests have zero covariance once the difference of their starting log times is at least $h+R$, since the earlier window is then measurable in the later preselection history. The preceding martingale bound therefore holds with $h+R$ in place of $h$. The same shift and averaging argument as for states applies to $P_h f_R$. Compact-uniform mixing extends from bounded Lipschitz tests to this bounded continuous test by tightness of the kernels and uniform approximation on a sufficiently large compact by Lipschitz functions. Specifically, the family $K_\phi$ is tight by compact phase domain and weak continuity, and the large-$h$ transition laws from any given compact are uniformly tight by the existing uniform weak mixing; approximate $f_R$ on a common compact and control the bounded tails. The same empirical phase shift identity applies to the continuous phase function $A_{f_R}(\phi)=K_\phi(f_R)$. We conclude that
+\[
+ \mathcal M_{T,R}(F)-\mathcal P_T(A_{f_R})\longrightarrow0
+ \quad\text{in probability},
+\]
+jointly for finitely many path tests.
+
+For completeness these finite-test identities do identify weak convergence of random probability measures. By Theorem~\ref{annealed} the expected empirical probability measures converge weakly and hence form a tight family. On the Polish window space choose compacts whose expected omitted masses are arbitrarily small, say at most $\epsilon 2^{-2j}$, uniformly in $T$. Markov's inequality and a union bound give probability at least $1-\epsilon$ that the random measures omit at most $2^{-j}$ outside the respective compacts for all $j$. This set of measures is tight and closed (the compacts are closed), hence compact by Prokhorov. Therefore the random empirical laws are tight as laws of measures. A countable determining family of bounded Lipschitz tests, and the joint test limits just proved, identify the limiting law uniquely as $\mathcal W_R(\rho_\infty)$.
+
+For $H=G$ the phase mixture is deterministic, so the limit is deterministic. For $H\ne G$, pushing the limiting window measure forward by its initial state phase recovers $\mathcal P_\infty$, nondegenerate by Theorem~\ref{random}. Initial-state evaluation is continuous in $J_1$, and the phase map is continuous. Finally $\E\mathcal P_\infty=\Phi_\#\eta$ and the invariant mixture representation imply $\E\rho_\infty=\eta$; window laws are linear in the initial law. This proves the expectation assertion.
+\end{proof}
+The result is distributional for random empirical phase, state and fixed-window measures; it is not samplewise total variation or almost-sure convergence. It does not assert moment convergence for the original normalized conditional probabilities or a general locked-period mixed-sign cancellation criterion.
+
+\begin{thebibliography}{9}
+\bibitem{Y} V. Yankovskiy, \emph{Limit laws for Beta-Bernoulli Multi-armed Bandits with Thompson Sampling}, arXiv:2612.47415v1, Dec. 29, 2026. \url{https://arxiv.org/abs/2612.47415}.
+\end{thebibliography}
+\end{document}
