@@ -1,0 +1,7 @@
+# Verification
+
+- The strong complete mapping construction received two independent complete mathematical PASS reviews, including reconstruction of the semidirect-product coordinates, the scalar arrays and the three output permutations.
+- The colouring-bijection construction was independently co-derived and then received two further nonauthor mathematical PASS reviews. Both review routes checked the precise version 4 convention via functional inversion of the explicitly constructed permutation.
+- The author direct semidirect-product diagnostics tested orders 81 through 531441 (r=4,...,12), 797121 distinct inputs. For strong complete mappings, all three output permutations were checked (2391363 output values). For colouring, the direct checker verified the four maps in both conventions, 6376968 output values. These overlapping tests are not additive evidence about different groups. Independent direct semidirect and BigInt checkers also passed.
+- Primary source scope: Akhtar–Gagola, Theorem 3.1 and Corollary 3.2; Grzeszczuk arXiv:2603.20084v4, Theorem 7.6 and Propositions 1.3, 2.5. Evans 2012 Lemmas 11 and 13 supply the finite arrays (the later corrigendum concerns a different infinite-case theorem).
+- Mathematical proofs, exact finite diagnostics and independent reviews; not formal proof-assistant certification or external peer review.
