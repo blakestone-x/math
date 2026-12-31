@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Uniform Asymptotic Sharpness of the Harmonic FDR Bound\\under Conditional Independence}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sharp worst-case false discovery rate of Benjamini--Hochberg under conditionally independent, identically distributed uniform-marginal null $p$-values is asymptotically the classical harmonic bound, uniformly over every null count and every nominal level. The relative error is $O(\log\log m/\log m)$ as the total number of tests $m$ grows, including regimes where the bound tends to zero. Thus the strict finite-sample improvement under conditional independence does not persist at leading order. A second construction gives a single infinite exchangeable null law, with exact uniform marginals, for which the Simes test rejects with probability tending to one along every nominal level sequence $q_m$ satisfying $q_m\log m\to\infty$. This latter law is independent of both the sample size and the testing level.
+\end{abstract}
+\section{Model and main statement}
+For $m$ tests at nominal level $q\in(0,1)$, the Benjamini--Hochberg procedure \cite{BH} rejects through the last rank $k$ satisfying $p_{(k)}\le qk/m$, and rejects none if no such rank exists. If $R$ denotes the total number and $V$ the number of true nulls rejected, its false discovery rate is $\EE[V/(R\vee1)]$. Let $M\in\{1,\ldots,m\}$ be the number of true nulls. Under Assumption 1 of Li and Zhang \cite{LZ}, conditional on a shared random element $Z$ all $p$-values are independent, true-null $p$-values have the same conditional distribution, and each true-null marginal is exactly uniform on $[0,1]$. The nonnulls may have arbitrary $Z$-dependent distributions. Write $B_{m,M}(q)$ for the supremum of FDR over these laws.
+ 
+Li and Zhang characterize this supremum by a finite-dimensional concave-envelope problem and give exact formulas for $M=1,2,m$, including a single-bin conditional construction for the all-null case. They show the classical harmonic expression is strictly larger in the relevant finite-sample regime. The theorem below proves that the classical harmonic bound is nonetheless asymptotically sharp at leading relative order uniformly in all three parameters. Earlier work of Finner, Roters and Strassburger \cite{FRS} established failures of Simes under exchangeability, and Finner, Dickhaus and Roters \cite{FDR} studied asymptotic FDR in fixed dependence models. We do not claim the first example of exchangeable or conditional-iid failure.
+
+Put $H_m=\sum_{k=1}^m1/k$ and $\alpha=qM/m$.
+\begin{theorem}[Uniform asymptotic harmonic sharpness]\label{thm:main}
+There is an absolute constant $C$ such that for all sufficiently large $m$, every $1\le M\le m$, and every $0<q<1$,
+\[
+ \left(1-C\frac{\log\log m}{\log m}\right)
+ \min\{\alpha H_m,1\}
+ \le B_{m,M}(q)\le \min\{\alpha H_m,1\}.
+\]
+In particular, the ratio of $B_{m,M}(q)$ to the upper bound tends to one uniformly, even along sequences where the upper bound tends to zero.
+\end{theorem}
+\begin{corollary}
+If $\alpha_m H_m\to L\in[0,\infty]$, the worst-case false discovery rate tends to $\min(L,1)$, with relative equivalence when $L=0$. In particular a fixed nominal level and a positive limiting null proportion give worst-case FDR tending to one.
+\end{corollary}
+The theorem maximizes over admissible laws separately for each triple $(m,M,q)$. Section 4 proves a distinct, stronger fixed-law result for the supercritical regime. Neither statement asserts the same worst-case inflation for specific dependence models with extra assumptions such as PRDS or a fixed Gaussian factor.
+
+\section{A residual-marginal construction}
+For $1\le k\le m$ let
+\[
+ I_k=((k-1)q/m,kq/m],\qquad U_k=\operatorname{Unif}(I_k),
+\]
+and let $U$ denote uniform measure on $[0,1]$.
+\begin{lemma}[Filling the remaining marginal]\label{lem:filler}
+Select any nonempty collection $J$ of bins and probabilities $s_k\in(0,1]$, $k\in J$. Put
+\[
+ w_k=\frac{q}{m s_k},\qquad W=\sum_{k\in J}w_k,\qquad \lambda=\min(1,1/W).
+\]
+There exists an admissible law in which latent state $k$ has probability $\lambda w_k$ and each true-null $p$-value in that state has law $s_k U_k+(1-s_k)L$ for one common distribution $L$. A possible default state has probability $1-\lambda W$ and null law $L$. In each state the nonnulls may be assigned arbitrary deterministic $p$-values.
+\end{lemma}
+\begin{proof}
+The measure $\sum_{k\in J}\lambda w_k s_k U_k=\sum_{k\in J}\lambda(q/m)U_k$ is dominated by $U$, since the bins are disjoint and $\lambda\le1$. Its total mass is at most $q<1$. Normalize the residual measure to a probability law $L$. The total coefficient of $L$ in the latent mixture is
+\[
+ \sum_{k\in J}\lambda w_k(1-s_k)+(1-\lambda W)
+ =1-\sum_{k\in J}\lambda w_k s_k.
+\]
+Consequently the unconditional null marginal is exactly $U$. Given the latent state, draw independent copies of the indicated null mixture, and set each nonnull to its deterministic assigned value. All conditional independence requirements hold. In particular, no assumption that the residual distribution lies outside $(0,q]$ is required; this permits $q$ arbitrarily close to one.
+\end{proof}
+
+\section{Proof of the uniform bound}
+The upper bound is the classical Benjamini--Yekutieli arbitrary-dependence harmonic inequality \cite{BY}: if a true-null $p$-value in $I_j$ is rejected at total rank $R$, then $R\ge j$, so its contribution to FDP is at most $1/j$. Summing and taking expectations yields $M(q/m)H_m$, and FDR is at most one.
+
+For the lower bound, first consider bins $1\le k\le M$. Define
+\[
+ t_k=4\sqrt{k\log(k+1)}+4\log(k+1),
+ \qquad s_k=\min(1,(k+t_k)/M).
+\]
+Give all nonnulls $p$-value one in state $k$. A binomial count of $M$ independently drawn mixture-component labels counts how many nulls come from $U_k$. On the event this count is at least $k$, BH rejects, and every rejection is null since $q<1$. If $s_k=1$ this occurs certainly. Otherwise the component count has mean $k+t_k$, and the lower-tail Chernoff inequality gives
+\[
+ \PP\{\operatorname{Bin}(M,s_k)<k\}\le
+ \exp[-t_k^2/(2(k+t_k))]\le(k+1)^{-2}.
+\]
+Indeed writing $\ell=\log(k+1)$, the chosen $t_k$ satisfies $t_k^2\ge4\ell(k+t_k)$. Any further small $p$-values from the filler distribution can only help the crossing in this state. The corresponding raw weights in Lemma \ref{lem:filler} satisfy
+\[
+ \frac{\alpha}{k+t_k}\le w_k\le\frac{\alpha}{k}.
+\]
+Since $\sum_{k\ge1} t_k/k^2<\infty$ and $\sum_{k\ge1}1/[k(k+1)^2]<\infty$, the total raw weight $W_L$ of these bins and its weighted conditional FDR $A_L$ satisfy, for an absolute constant $C_0$,
+\[
+ \alpha(H_M-C_0)\le A_L\le W_L\le\alpha H_M,
+ \qquad A_L\ge W_L-C_0\alpha.
+ \tag{1}
+\]
+
+For bins $M<k\le m$, set $s_k=1$ and give exactly $k-M$ nonnulls $p$-value zero, all others one. Then BH rejects exactly $k$ values: all $M$ nulls lie in $I_k$ and all other $p$-values equal one. The conditional FDP is $M/k$, the raw weight is $q/m$, and the weighted contribution is exactly $\alpha/k$.
+
+We separate two regimes, with all constants uniform.
+
+\paragraph{Dense null counts.}
+If $M\ge m/(\log m)^2$, select only bins $1\le k\le M$. By (1) and the normalization in Lemma \ref{lem:filler}, we obtain
+\[
+ B_{m,M}(q)\ge \lambda A_L
+ \ge(1-O(1/H_M))\min\{W_L,1\}.
+\]
+Here $H_M\ge H_m-2\log\log m-O(1)$, and $W_L\ge\alpha(H_M-C_0)$, so the claimed lower bound follows. The estimate is relative even if $\alpha$ is very small.
+
+\paragraph{Sparse null counts.}
+If $M<m/(\log m)^2$, select every bin. Then $\alpha H_m=O(1/\log m)$. By the exact high-bin weights and (1), total raw weight is
+\[
+ W=W_L+q(m-M)/m\le q+\alpha H_m\le1+O(1/\log m),
+\]
+so $\lambda\ge1-O(1/\log m)$. Total raw weighted FDR is at least $\alpha(H_m-C_0)$. The resulting lower bound is $(1-O(1/\log m))\alpha H_m$. This completes the proof of Theorem \ref{thm:main}.
+
+\section{One fixed dependence law in the supercritical regime}
+The preceding family of conditional laws may change with $m,M,q$. The next result constructs a single law with uniform marginals, independent of the sample size and nominal level, that gives asymptotic failure for all supercritical level sequences.
+\begin{theorem}[Fixed-law collapse]\label{thm:fixed}
+There exists one infinite exchangeable sequence of true-null $p$-values, conditionally iid given a shared variable and with exactly uniform marginals, such that its Simes rejection probability at level $q_m$ tends to one along every deterministic sequence $q_m\in(0,1)$ with $q_m\log m\to\infty$. More precisely it is bounded below by
+\[
+ 1-\frac{C}{q_m\log m}-e^{-c\sqrt m}
+\]
+for absolute $C,c>0$ and sufficiently large $m$. For every fixed $q>0$ the test eventually rejects almost surely, simultaneously for all fixed $q$ in $(0,1)$. Adding deterministic nonnull $p$-values equal to one gives FDR tending to one whenever $(q_mM_m/m)\log m\to\infty$.
+\end{theorem}
+\begin{proof}
+For $n\ge4$ use disjoint shells $J_n=(2^{-(n+1)},2^{-n}]$ of lengths $\ell_n=2^{-(n+1)}$. Let $Z_n$ be independent Bernoulli variables with success probability $1/n$. Given $Z=(Z_n)_{n\ge4}$ define a null density equal to $nZ_n$ on $J_n$ and constant
+\[
+ (1-T)/(1-2^{-4})\quad\text{on }(2^{-4},1],\qquad
+ T=\sum_{n\ge4}n Z_n\ell_n .
+\]
+This is a probability density for every $Z$ because $T\le\sum_{n\ge4}n\ell_n=5/16$. Its average density is one everywhere except possibly endpoints, since $\EE[n Z_n]=1$ and $\EE T=2^{-4}$. Draw an infinite sequence iid from this density conditional on $Z$. The resulting unconditional sequence has exact uniform marginals.
+
+For $t_n=2^{-n}$ the event $Z_n=1$ implies $F_Z(t_n)\ge(n/2)t_n$. Given a level $q_m$ choose
+\[
+ a=\max(4,\lceil4/q_m\rceil),\qquad b=\lfloor\tfrac12\log_2 m\rfloor .
+\]
+If there is an active index $n\in[a,b]$, then
+\[
+ F_Z(t_n)\ge2t_n/q_m,\qquad m^{-1/2}\le t_n\le q_m/2.
+\]
+The upper inequality follows from $2^n\ge n\ge4/q_m$. Conditional on $Z$, pick the first active index in the window. The count of $p$-values at most $t_n$ is binomial of mean at least $2m t_n/q_m\ge2\sqrt m$. For $k=\lceil mt_n/q_m\rceil\le m$, its failure probability of reaching $k$ is at most $e^{-c\sqrt m}$ by Chernoff, uniformly for large $m$ (rounding by at most one is harmless). If the count reaches $k$, then $p_{(k)}\le t_n\le q_m k/m$, giving a rejection.
+
+The probability of no active index in the window, if $a\le b$, is
+\[
+ \prod_{n=a}^b(1-1/n)=\frac{a-1}{b}
+ \le\frac{C}{q_m\log m}.
+\]
+If the window is empty, the asserted bound is trivial with a sufficiently large $C$. This proves the stated fixed-law probability estimate.
+
+For any fixed $q>0$, independent latent activations occur infinitely often almost surely by Borel--Cantelli. Choose an active $n\ge4/q$; conditional on $Z$ the strong law at this threshold implies a crossing eventually almost surely. The assertion holds for all positive rational levels on a joint probability-one event and then for every larger real level by monotonicity. Finally, if there are $M_m$ true nulls and nonnulls are assigned one, BH on all $m$ tests reduces exactly to Simes on the $M_m$ nulls at effective level $q_m'=q_m M_m/m$. All possible rejections are null. If $q_m'\log m\to\infty$, then $M_m\ge m/\log m$ eventually, so $\log M_m/\log m\to1$ and $q_m'\log M_m\to\infty$. Apply the preceding result with sample size $M_m$.
+\end{proof}
+The two results therefore distinguish worst-case relative harmonic sharpness (where optimization may choose a different law for each $m,M,q$) and a universal fixed law attaining collapse in the supercritical regime. No claim is made that this one law attains the full critical or subcritical phase curve.
+
+\begin{thebibliography}{9}
+\bibitem{BH} Y. Benjamini and Y. Hochberg, Controlling the false discovery rate: a practical and powerful approach to multiple testing, J. R. Statist. Soc. B \textbf{57} (1995), 289--300.
+\bibitem{BY} Y. Benjamini and D. Yekutieli, The control of the false discovery rate in multiple testing under dependency, Ann. Statist. \textbf{29} (2001), 1165--1188.
+\bibitem{LZ} Z. Li and Z. Zhang, Sharp false discovery rate bounds for the Benjamini--Hochberg procedure under conditional independence, arXiv:2612.48850v1 (30 December 2026), Assumption 1 and Theorem 4. \url{https://arxiv.org/abs/2612.48850v1}.
+\bibitem{FRS} H. Finner, M. Roters, and K. Strassburger, On the Simes test under dependence, Statistical Papers \textbf{58} (2017), 775--789. \url{https://doi.org/10.1007/s00362-015-0725-8}.
+\bibitem{FDR} H. Finner, T. Dickhaus, and M. Roters, Dependency and false discovery rate: asymptotics, Ann. Statist. \textbf{35} (2007), 1432--1455.
+\end{thebibliography}
+\end{document}
