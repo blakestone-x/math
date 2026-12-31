@@ -1,0 +1,11 @@
+# Scope and checks
+
+This is explicitly a consequence of the pre-existing Galliot–Gravier–Sivignon connectivity theorem, not a claim of a new connectivity algorithm.
+
+- Primary source: [latest Oxford copy of the 2022 Barbados workshop list](https://people.maths.ox.ac.uk/nguyent/2022bbda.pdf#page=3), version February 28, 2024, Hendrey's Problem 16. It asks for polynomial detection of linear cycles in 3-uniform hypergraphs.
+- Prior solver: Galliot–Gravier–Sivignon [arXiv:2307.06752v1](https://arxiv.org/pdf/2307.06752), actual primary PDF, Definitions 1.4 and 1.5 (endpoint-exclusive paths), Theorem 3.2 and Corollary 3.3 (O(m²k) full connected component for q=k−2). The theorem explicitly works when k is input; witness recovery here instead uses decision self-reduction. Padding shorter edges by fresh private vertices preserves intersections.
+- Adjacent earlier literature: Bahack [arXiv:2209.11202](https://arxiv.org/abs/2209.11202) and Galliot–Gledel–Parreau [arXiv:2503.21672](https://arxiv.org/abs/2503.21672) use cycles in positional games. No distinct claimed breakthrough on those games.
+- Focused current and historical search identified the cited 2023 path theorem, but no separately stated exact cycle reduction. Direct live AIRR 5,012 and WRS 14,045 record scans returned zero exact source/claim match; own repository exact search was also empty. The scope is deliberately restricted to an explicit consequence of the existing theorem.
+- Refinement: choose central edge e and one neighbor u only, compute a full component and truncate at first later edge meeting e. Mathematical reconstruction by the root and separate literature lane checked endpoint exclusivity, cycle closure including triangles, filtering completeness and the rank-three O(m³) specialization. Exact frozen note SHA-256 836e2282cede47b8f75072b469b9859614807ff2cb073ce8cc6397f0b91914bf.
+- Independent exact diagnostic using brute path and cycle oracles checks the equivalence of the two reductions on deterministic random finite hypergraphs across rank bounds 3, 4 and 5, output PASS hypergraphs=1200 positive=729 rank3=400. This tests the reduction, not the pre-existing GGS algorithm.
+- Two-page PDF compiled twice, final pass without warnings, all pages inspected.

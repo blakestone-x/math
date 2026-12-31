@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Linear-cycle detection from the Galliot--Gravier--Sivignon path algorithm}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Hendrey asked whether linear cycles in arbitrary 3-uniform hypergraphs can be detected in polynomial time. We record an affirmative answer as a short explicit corollary of the prior polynomial-time linear-path algorithm of Galliot, Gravier and Sivignon. The same reduction detects and constructs $(k-2)$-linear cycles in rank-$k$ hypergraphs in $O(km^4)$ time, where $m$ is the number of edges and $k$ may be part of the input. The ordinary rank-three specialization takes $O(m^3)$ time. All path-connectivity machinery is credited to the prior theorem.
+\end{abstract}
+
+\section{Definitions and prior algorithm}
+In Problem 16 of the second 2022 Barbados Graph Theory Workshop open-problem list \cite{Hendrey}, Hendrey asks whether a 3-uniform hypergraph containing a linear cycle can be recognized in polynomial time.
+
+A hypergraph is finite, and its rank is the maximum edge size. For $q\ge1$, call a sequence of $t\ge3$ distinct edges a $q$-linear cycle if cyclically consecutive edges intersect in between one and $q$ vertices, nonconsecutive edges are disjoint, and no vertex belongs to three cycle edges. At $q=1$ this is precisely the ordinary linear-cycle condition in the workshop question, including its distinct junction vertices. We use this stated definition for the extension when $q>1$.
+
+Theorem 3.2 and Corollary 3.3 of Galliot, Gravier and Sivignon \cite{GGS}, abbreviated GGS, compute in $O(m^2 k)$ time the $(k-2)$-linear connected component of any specified vertex $x$ in a hypergraph of rank $k\ge3$. This is the set of vertices $y$ admitting a $(k-2)$-linear path from $x$ to $y$. Under their Definitions 1.4--1.5, consecutive path edges intersect in between one and $k-2$ vertices, nonconsecutive edges are disjoint, and, for distinct $x,y$, the vertex $x$ occurs only in the first edge and $y$ only in the last. They prove polynomial time even when $k$ is not fixed. Shorter edges can be padded with distinct private vertices to reach uniformity, preserving every original pairwise intersection. Isolated vertices can be ignored for this purpose.
+
+\section{Reduction for arbitrary rank}
+\begin{theorem}
+Given a hypergraph of rank at most $k\ge3$, a $(k-2)$-linear cycle can be detected and constructed in polynomial time, with $O(km^4)$ operations using the GGS component algorithm.
+\end{theorem}
+\begin{proof}
+Set $q=k-2$. Enumerate ordered pairs $(e,u)$ of distinct input edges for which $A=e\cap u$ has size between one and $q$. Construct a subhypergraph $H'$ retaining $u$, every edge disjoint from $e$, and every edge $w\ne e,u$ for which $e\cap w$ is nonempty, has size at most $q$, and is disjoint from $A$. Choose $x\in A$ and compute its $q$-linear connected component in $H'$ by GGS.
+
+Suppose some $y\in e\setminus A$ is reachable. Since $x$ appears only in $u$, the corresponding path starts in $u$. Since $y\notin u$, it terminates at another edge meeting $e$. Stop the path at the first edge $v$ after $u$ that meets $e$. Every intermediate edge is disjoint from $e$ and $B=e\cap v$ has size between one and $q$ and is disjoint from $A$. Append $e$ to the prefix to form a cycle of at least three edges. Its consecutive intersections have the required sizes; every nonconsecutive pair is disjoint. In a triangle the triple intersection is empty because $A\cap B=\varnothing$; in longer cycles any three edges include a nonconsecutive pair. Thus the cycle satisfies all conditions.
+
+Conversely, choose $e$ and one oriented neighbor $u$ from an actual $q$-linear cycle. Its other neighbor $v$ satisfies $e\cap v\ne\varnothing$, $|e\cap v|\le q$, and $(e\cap v)\cap A=\varnothing$. All other cycle edges avoid $e$. They therefore survive the filtering, and the remaining cycle edges, in order from $u$ to $v$, form a $q$-linear path from any $x\in A$ to any $y\in e\cap v$. Hence one test succeeds.
+
+There are at most $m^2$ ordered pairs. With incidence marks, filtering costs $O(mk)$ operations; the component query costs $O(m^2 k)$. Thus the decision bound is $O(km^4)$. For a successful pair and a returned vertex $y$, success can be maintained while deleting any unnecessary edge of $H'$ other than $u$. Make one pass testing each such deletion with the same path decision oracle. Monotonicity makes the final edge set inclusion-minimal subject to reachability from $x$ to $y$. It is consequently exactly the edge set of a single $q$-linear path: any extra edge outside such a path could still be deleted. Its ordinary edge-intersection graph is a path, so order the edges starting at $u$, truncate as above and append $e$. At most $m$ additional queries are needed, within the stated time bound.
+\end{proof}
+
+\begin{corollary}
+Ordinary linear cycles in rank-at-most-three hypergraphs admit $O(m^3)$-time decision and construction, answering Hendrey's question.
+\end{corollary}
+\begin{proof}
+In rank three put $q=1$. For each edge $e$ and each unordered pair of distinct vertices $x,y\in e$, delete every edge meeting $e\setminus\{x,y\}$ and every edge containing both $x,y$. In particular $e$ is deleted. Test GGS reachability from $x$ to $y$. A successful path contains at least two edges, since no single edge contains both endpoints. Its first edge meets $e$ exactly in $x$, its last exactly in $y$, and its interior edges avoid $e$. Appending $e$ closes a linear cycle. Conversely, take the two junction vertices of $e$ on an actual linear cycle; the remaining cycle edges survive and form the required path. There are at most $3m$ tests of cost $O(m^2)$ each. The same minimal-edge self-reduction constructs a witness in $O(m^3)$ time.
+\end{proof}
+
+This is an explicit application of the existing GGS path theorem, not a new algorithm for linear connectivity itself. For rank $k\ge4$ the general result uses $q=k-2$, not $q=1$; it does not contradict the ordinary higher-uniformity hardness mentioned in the workshop notes.
+\begin{thebibliography}{9}
+\bibitem{Hendrey} T. H. Nguyen (maintainer), \emph{Open problems for the second 2022 Barbados Graph Theory Workshop}, February 28, 2024, p.~3, Kevin Hendrey's Problem~16. \url{https://people.maths.ox.ac.uk/nguyent/2022bbda.pdf}.
+\bibitem{GGS} F. Galliot, S. Gravier and I. Sivignon, $(k-2)$-linear connected components in hypergraphs of rank $k$, \emph{Discrete Mathematics \& Theoretical Computer Science} \textbf{25} (2023), Definitions 1.4--1.5, Theorem 3.2 and Corollary 3.3. \url{https://arxiv.org/abs/2307.06752}.
+\end{thebibliography}
+\end{document}
