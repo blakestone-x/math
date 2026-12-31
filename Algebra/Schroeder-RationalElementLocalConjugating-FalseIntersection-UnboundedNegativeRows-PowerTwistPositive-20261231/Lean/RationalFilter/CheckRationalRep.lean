@@ -1,0 +1,21 @@
+import RationalRep
+#print axioms RationalRep.rho_apply
+#print axioms RationalRep.rho_one
+#print axioms RationalRep.rho_mul
+#print axioms RationalRep.trace_translation
+#print axioms RationalRep.trace_nontranslation
+#print axioms RationalRep.scaled_char_sum
+#print axioms RationalRep.sum_lam_scaled
+#print axioms RationalRep.lam_cross_sum
+#print axioms RationalRep.inverse_row_sum
+#print axioms RationalRep.trace_inverse_translation
+#print axioms RationalRep.full_inverse_trace_norm
+#print axioms RationalRep.normalized_inverse_trace_norm
+#print axioms RationalRep.trace_degree
+#print axioms RationalRep.concrete_degree4
+#print axioms RationalRep.concrete_degree5
+#print axioms RationalRep.concrete_inverse_norm4
+#print axioms RationalRep.concrete_inverse_norm5
+#print axioms RationalRep.matrixOrbitRow_eq
+#print axioms RationalRep.actual_matrix_row4
+#print axioms RationalRep.actual_matrix_row5
