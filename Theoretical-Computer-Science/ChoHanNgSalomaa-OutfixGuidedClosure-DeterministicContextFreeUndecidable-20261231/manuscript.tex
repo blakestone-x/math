@@ -1,0 +1,97 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\centmark}{\texttt{C}}
+\title{Outfix-guided closure is undecidable for deterministic context-free languages\\A correction to the 2017 reduction}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cho, Han, Ng and Salomaa (Theoretical Computer Science 701, 2017, Theorem~6.2) establish undecidability of outfix-guided closure for context-free languages by a Post correspondence reduction. They leave the deterministic context-free case open, asserting that the first language of their construction is not deterministic context-free. We observe that its two stack checks are sequential, not overlapping, and both languages in their construction are deterministic. The initial markers distinguish the two branches of their union. Thus their existing reduction also proves undecidability for deterministic pushdown automata. Encoding the index symbols by a prefix code gives the result over a fixed eight-letter alphabet.
+\end{abstract}
+
+\section{The source's open question}
+The outfix-guided insertion of $y$ into $x$ consists of all words $x_1uzvx_2$ with
+\[
+ x=x_1uvx_2,\qquad y=uzv,\qquad u,v\ne\varepsilon.
+\]
+A language $L$ is outfix-guided closed if $L\leftarrow L\subseteq L$. Cho et al.~\cite{CHNS}, Theorem~6.2, prove that closure is undecidable for context-free languages via a Post Correspondence Problem (PCP) reduction. Their final paragraph of Section~6 leaves deterministic context-free languages open. The reduction itself is sufficient, as we show below.
+\begin{theorem}
+It is undecidable whether a language specified by a deterministic pushdown automaton is outfix-guided closed, even for one fixed finite input alphabet.
+\end{theorem}
+
+\section{Source languages with fixed index codes}
+Let $(u_i,v_i)$, $1\le i\le n$, be a binary PCP instance, with $u_i,v_i\in\{a,b\}^*$. It is undecidable whether any nonempty sequence of indices has the same concatenation on both sides~\cite{Post}. Take the fixed alphabet $\{a,b,f,\centmark,\$,\#,I,J\}$, with $\centmark$ used in place of the source's cent-sign marker. Encode each index by the distinct prefix code $d_i=I^iJ$. For a nonempty index sequence $\mathbf i=(i_1,\ldots,i_r)$ write
+\[
+\begin{aligned}
+ D(\mathbf i)&=d_{i_1}\cdots d_{i_r},&
+ D_{\rm rev}(\mathbf i)&=d_{i_r}\cdots d_{i_1},\\
+ U(\mathbf i)&=u_{i_1}\cdots u_{i_r},&
+ V(\mathbf i)&=v_{i_1}\cdots v_{i_r}.
+\end{aligned}
+\]
+Here $D_{\rm rev}$ reverses the order of whole codes, not their individual letters. Ordinary reversal of a data word is denoted by $w^R$. Define
+\begin{align*}
+ L_1&=\{\centmark\$D(\mathbf i)\#U(\mathbf i)^R\#\#V(\mathbf j)\#D_{\rm rev}(\mathbf j)\$\centmark:
+ \mathbf i,\mathbf j\text{ nonempty}\},\\
+ L_2&=\{\$D(\mathbf i)\#w\#f\#w^R\#D_{\rm rev}(\mathbf i)\$:
+ \mathbf i\text{ nonempty},\, w\in\{a,b\}^*\},\\
+ L&=L_1\cup L_2.
+\end{align*}
+Apart from the index code and notation for the outer marker, these are precisely the languages in the proof of source Theorem~6.2. Each has exactly four $\#$ symbols. Words of $L_1$ have exactly two $\centmark$ markers at their endpoints and two $\$$ markers immediately inside them, with no $f$. Words of $L_2$ have exactly two $\$$ markers at endpoints, one $f$, and no $\centmark$.
+
+\section{Deterministic pushdown recognition}
+We describe deterministic parsing algorithms implementable by ordinary deterministic pushdown automata (DPDAs). A bottom-of-stack marker and finite control keep track of the parsing stages. Parsing $I^iJ$ is deterministic by counting the initial $I$ letters up to the fixed instance size $n$ and requiring the closing $J$. Each operation of pushing or popping one fixed word $u_i$ or $v_i$ can be implemented by a finite chain of internal states. During such a chain only its prescribed stack transition is enabled and no input transition is enabled. Malformed syntax or a stack mismatch rejects. Nonempty-index-block flags are kept in finite control. Acceptance is in a final state only after the prescribed closing marker(s), with further input rejected.
+
+\paragraph{Recognition of $L_1$.}
+\begin{enumerate}
+ \item Read the initial $\centmark\$$ and a nonempty sequence of complete index codes. Upon completing a code $d_i$, push the symbols of $u_i$ in left-to-right order (top of stack last). An empty $u_i$ pushes nothing. At the delimiter $\#$ switch to popping.
+ \item Read each following $a$ or $b$ and require it to match and pop the top symbol. At the next $\#$ require the bottom of stack, then require one more $\#$. This checks exactly the first data block $U(\mathbf i)^R$; empty data is unambiguous.
+ \item Starting at the bottom, push each $a$ or $b$ of the second data block, in order, until its delimiter $\#$.
+ \item Parse a nonempty sequence of index codes. Upon completing each code $d_j$, deterministically pop and compare the fixed word $v_j^R$, using a finite internal state chain. Empty $v_j$ requires no pop. At the closing $\$$ require bottom of stack, then read the final $\centmark$. This checks that the second data block is precisely $V(\mathbf j)$, with the index codes occurring in reverse order.
+\end{enumerate}
+Both equality checks are complete before their respective end markers. The first stack is empty above its bottom marker before the second check begins, and the same stack is reused. Thus no nondeterministic split or guess of an index is required, contrary to the assertion in the final paragraph of the source proof that $L_1$ is not deterministic context-free.
+
+\paragraph{Recognition of $L_2$.}
+\begin{enumerate}
+ \item Read initial $\$$ and a nonempty index-code block, pushing each completed index as a stack symbol (the finite stack alphabet may depend on the PCP instance). On its delimiter $\#$ push a distinguished separator above the indices.
+ \item Read and push the data word $w$, then require the delimiter sequence $\#f\#$.
+ \item Pop data symbols against the next block, until its closing $\#$. Require and pop the stack separator at this delimiter. This checks that the block is exactly $w^R$, including the case of an empty $w$.
+ \item Read the remaining index codes. Each completed code must match and pop the top index symbol. On the final $\$$ require the stack bottom.
+\end{enumerate}
+This is again deterministic. Finally, a leading $\centmark$ dispatches to the $L_1$ machine, and a leading $\$$ to the $L_2$ machine. Thus $L$ is deterministic context-free. This is not an appeal to general union closure for deterministic context-free languages; the first symbols select the two machines without ambiguity. The input alphabet is fixed and the finite-state/stack descriptions are effective from the PCP instance.
+
+\section{Closure equivalence}
+We reproduce the key argument of source Theorem~6.2 with the fixed index code to check that the reduction is unchanged.
+
+If the donor belongs to $L_1$, its endpoint $\centmark$ markers must occur in both nonempty matched parts. A host in $L_2$ lacks these markers, and in a host in $L_1$ they occur uniquely at the endpoints. The concatenated outfix must span the entire host, so the result is the donor itself, already in $L$. Similarly a donor in $L_2$ entering a host in $L_2$ can only yield the donor itself, by the two unique endpoint $\$$ markers.
+
+A potentially new word can therefore arise only from a host in $L_1$ and a donor in $L_2$. The nonempty matches must include the donor's first and last $\$$, so their concatenation spans exactly the host's interior between the two outer $\centmark$ markers. All four $\#$ symbols of the host are matched. Since the donor also contains exactly four $\#$ symbols, its inserted middle $z$ contains none. The donor contains $f$, absent in the host, so $f$ must lie in $z$. But $f$ is isolated by $\#$ on both sides; the only contiguous substring containing $f$ and no $\#$ is $f$ itself. Hence $z=f$.
+
+Comparing the remaining blocks, if the host uses index sequences $\mathbf i,\mathbf j$ and the donor uses $\mathbf k,w$, we must have
+\[
+ D(\mathbf i)=D(\mathbf k),\quad
+ D_{\rm rev}(\mathbf j)=D_{\rm rev}(\mathbf k),\quad
+ U(\mathbf i)^R=w,\quad V(\mathbf j)=w^R.
+\]
+The prefix code is uniquely decipherable, so $\mathbf i=\mathbf j=\mathbf k$ and $U(\mathbf i)=V(\mathbf i)$. This is a nonempty PCP solution.
+
+Conversely, given a nonempty PCP solution $\mathbf i$, take the host in $L_1$ with $\mathbf j=\mathbf i$ and the donor in $L_2$ with $w=U(\mathbf i)^R$. Their interiors match except for the donor's $f$ in the middle of the host's $\#\#$. Both matched parts are nonempty. Outfix-guided insertion of $f$ yields a word containing both $\centmark$ and $f$, absent from both source languages. Thus $L$ fails closure.
+
+The constructed language $L$ is therefore outfix-guided closed if and only if the PCP instance has no solution. Since a DPDA for $L$ over the fixed alphabet is effectively available, deciding closure for DPDAs would decide PCP. This proves the theorem.
+
+The undecidability reduction in this argument is precisely Cho et al.'s source construction. The additional observation is its deterministic recognition, with an explicit stack-stage proof and a fixed-alphabet implementation. It does not assert the same reduction for single-letter outfixes or the one-sided variants.
+\begin{thebibliography}{9}
+\bibitem{CHNS} D.-J. Cho, Y.-S. Han, T. Ng and K. Salomaa,
+Outfix-guided insertion, \emph{Theor. Comput. Sci.} 701 (2017), 70--84.
+\href{https://doi.org/10.1016/j.tcs.2017.03.040}{doi:10.1016/j.tcs.2017.03.040};
+\href{https://arxiv.org/abs/1707.04651}{arXiv:1707.04651}.
+Theorem~6.2 and the final paragraph of Section~6.
+\bibitem{Post} E. L. Post, A variant of a recursively unsolvable problem,
+\emph{Bull. Amer. Math. Soc.} 52 (1946), 264--268.
+\href{https://doi.org/10.1090/S0002-9904-1946-08555-9}{doi:10.1090/S0002-9904-1946-08555-9}.
+\end{thebibliography}
+\end{document}
