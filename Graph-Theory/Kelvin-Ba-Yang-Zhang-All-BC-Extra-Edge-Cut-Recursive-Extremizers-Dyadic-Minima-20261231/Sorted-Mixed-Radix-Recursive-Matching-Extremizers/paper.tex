@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{All-order extra edge-cut extremizers in recursively matched mixed-radix graphs}
+\author{Stone mathematical research collaborators}
+\date{31 December 2026}
+\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}\pdfmapfile{+euler.map}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a recursive equality characterization for edge-isoperimetric extremizers in graphs built from complete families of smaller graphs joined by arbitrary pairwise perfect matchings. The class contains all bijective connection (BC) graphs and products of complete graphs with any sorted alphabet sizes. Every minimum extra edge-cut partitions the graph into exactly two components, at every feasible minimum component order. A mixed-radix chord argument reduces the set of all possible optimal smaller-component orders to at most linearly many explicit candidates, and supplies an algorithm using linearly many arithmetic operations independent of the alphabet magnitudes. The present result extends the previously obtained binary structural theorem to sorted mixed radices and arbitrary pairwise matching choices. An unsorted-radix example exhibits a strict failure of the common profile.
+\end{abstract}
+
+\section{Definitions and prior work}
+Let $q_1\ge q_2\ge\cdots\ge q_n\ge2$ be integers, indexed from least to most significant radix. Set $P_k=\prod_{i=1}^k q_i$, $D_k=\sum_{i=1}^k(q_i-1)$, with $P_0=1,D_0=0$. A graph in class $\mathcal G_0$ is a single vertex. A graph in $\mathcal G_k$ comprises $q_k$ disjoint arbitrary members of $\mathcal G_{k-1}$, with an arbitrary perfect matching between every pair of these subgraphs. Such graphs are simple, connected, $D_k$-regular, and have $P_k$ vertices. For $q_i=2$ the class is exactly the usual bijective connection graphs; coherent matching choices give the Cartesian product of the complete graphs $K_{q_i}$.
+
+For $0\le j<P_k$, write $j=\sum_{i=1}^k a_iP_{i-1}$ with $0\le a_i<q_i$, and let $S_k(j)=\sum a_i$. Write
+\[
+E_k(r)=\sum_{j=0}^{r-1}S_k(j),\qquad
+\xi_k(r)=D_kr-2E_k(r),\qquad 0\le r\le P_k.
+\]
+For the Cartesian product of complete graphs in this radix order, the classical theorem of Lindsey \cite{Lindsey} states that the binary/general lexicographic initial segments maximize induced edges; their edge count is $E_k(r)$ because vertex $j$ has $S_k(j)$ earlier neighbors. We use only the numerical product theorem in this paper.
+
+The constant-radix recursive matching network model has direct predecessors in Zhou and collaborators' 2024 RMN and CRMN papers \cite{RMN,CRMN}, which treat vertex connectivity variants and diagnosability; their publisher previews explicitly describe pairwise perfect matchings. We do not claim invention of this graph family or exact equivalence of any additional assumptions in their full models. For binary BC graphs, Zhang--Meng--Yang--Tian \cite{ZMYT} already give the numerical isoperimetric profile and all-order extra-edge-connectivity suffix minimum. The corresponding binary structural theorem is our predecessor \cite{binary}. The exact numerical all-budget linear-time ternary algorithm is prior \cite{XZH}, and concentration results for powers of $K_4$ are established by Tian et al. \cite{Tian}. We credit these numerical and model results; our focus is the sorted mixed-radix arbitrary-matching equality structure and full-argmin reduction.
+
+For a connected graph of order $P$, let $\lambda_m$ be the minimum number of edges deleted to disconnect it so that every resulting component has at least $m$ vertices, where $1\le m\le\lfloor P/2\rfloor$.
+
+\section{Recursive extremizers}
+\begin{theorem}
+Every $G\in\mathcal G_k$ has maximum induced-edge count $E_k(r)$ among all $r$-vertex subsets. At a chosen recursive decomposition into $q_k$ children, a vertex set $X$, with child subsets $X_i$ of sizes $a_i$, is extremal if and only if:
+\begin{enumerate}
+\item each $X_i$ is extremal in its child graph;
+\item between each pair $X_i,X_j$ there are exactly $\min(a_i,a_j)$ matching edges;
+\item $E_k(\sum a_i)=\sum_i E_{k-1}(a_i)+\sum_{i<j}\min(a_i,a_j)$.
+\end{enumerate}
+Every nonempty extremal subset is connected, and every nonempty complement of an extremal subset is itself extremal and connected.
+\end{theorem}
+\begin{proof}
+In the standard Cartesian product, choose lexicographic initial segments of sizes $a_i$ in its highest-coordinate slices. The segments are nested, so exactly $\min(a_i,a_j)$ edges join every pair. Lindsey's theorem gives the numerical inequality
+\[
+E_k\Bigl(\sum a_i\Bigr)\ge\sum_i E_{k-1}(a_i)+\sum_{i<j}\min(a_i,a_j).
+\]
+Inducting on $k$, for any recursively matched graph and any subset $X$,
+\[
+e(X)\le\sum_i E_{k-1}(a_i)+\sum_{i<j}\min(a_i,a_j)
+\le E_k(|X|).
+\]
+Equality holds exactly when every stated inequality is an equality, giving the criterion. To attain every cardinality, take $\lfloor r/P_{k-1}\rfloor$ full child graphs, one extremal child of order $r\bmod P_{k-1}$ if nonzero, and no vertices in the other children. All matching bounds are saturated; the edge count is $E_k(r)$ by the same mixed-radix digit identity as in the Cartesian product initial segment.
+
+Connectivity also follows by induction: every nonempty child subset is connected, and every pair of nonempty child subsets has at least one connecting matching edge. Since the graph is regular, for fixed $|X|$ the complementary induced edge count is
+\[
+e(X^c)=D_kP_k/2-D_k|X|+e(X),
+\]
+so the complement of an extremizer is extremal and, when nonempty, connected by the same argument.
+\end{proof}
+
+\begin{theorem}
+For every $G\in\mathcal G_n$ and $1\le m\le\lfloor P_n/2\rfloor$,
+\begin{equation}\label{suffix}
+\lambda_m(G)=\min_{m\le r\le \lfloor P_n/2\rfloor}\xi_n(r).
+\end{equation}
+Every minimum extra cut is exactly the boundary of an extremal subset whose size attains this minimum, and has exactly two surviving connected components. Conversely every such extremal subset gives a minimum cut.
+\end{theorem}
+\begin{proof}
+Take any minimum cut $F$ and a smallest surviving component $X$, of order $r$ in the stated interval. Its boundary $\partial X$ is contained in $F$. Restoring the other deleted edges leaves $X$ connected and all other surviving components are unions of original surviving components, of size at least $m$. Thus $\partial X$ is still a valid extra cut, so minimality forces $F=\partial X$. For each permitted $r$, choose an extremal subset; both it and its complement are connected, hence its boundary is a valid cut of size $\xi_n(r)$. This proves \eqref{suffix} and forces equality at $r$ and in the boundary profile for every minimum cut. The preceding theorem then gives both connectivity and the converse.
+\end{proof}
+
+\section{A linear candidate algorithm for all minimizing sizes}
+\begin{theorem}\label{alg}
+For every integer interval $[L,R]\subseteq[0,P_n]$, the minimum of $\xi_n$ and its full set of minimizing integer arguments can be found among at most $4n+2$ explicit mixed-radix endpoints, in $O(n)$ arithmetic operations on $O(\log P_n)$-bit integers. The number of operations is independent of the alphabet magnitudes.
+\end{theorem}
+\begin{proof}
+Consider an aligned block $[a,a+P_k]$, with $a$ divisible by $P_k$. Its fixed higher digits have sum $H=S_n(a)$. The identity $S_n(a+j)=H+S_k(j)$ for $0\le j<P_k$ gives exactly
+\begin{equation}\label{block}
+\xi_n(a+x)=\xi_n(a)+(D_n-2H-D_k)x+\xi_k(x),
+\quad 0\le x\le P_k .
+\end{equation}
+The final term vanishes at the two endpoints and is strictly positive at interior integer points, because the Cartesian product is connected. Hence a full block's minimum lies only at its endpoints.
+
+Within a level-$k$ block let $p=P_{k-1}$ be the child length. Successive child-block increments in \eqref{block} sum to
+\begin{equation}\label{child}
+\xi_n(a+jp)=\xi_n(a)+p[j(D_n-2H-D_{k-1})-j(j-1)],
+\quad 0\le j\le q_k.
+\end{equation}
+The right side is strictly concave in $j$. Thus among a contiguous run of fully included children of the same parent, the minimum occurs only at the two endpoints of the entire run: every internal child boundary is strictly above its endpoint chord, and every point inside a child is strictly above its own endpoint chord.
+
+Start from $[0,P_n]$ with initial profile value zero and fixed higher-digit sum zero. If the query fills a block, retain its endpoints. Otherwise its fully included children form at most one contiguous run; retain the two run endpoints, if any, and recur only into the one or two partially intersected children containing the interval endpoints. A point interval simply descends to its endpoint. Formula \eqref{child} computes new endpoint values and child starting values in constant arithmetic operations, and the higher-digit sum for child $j$ becomes $H+j$. There are at most two partial blocks at each level and at most four candidate endpoints from complete runs, plus terminal endpoints; hence $4n+2$ is a sufficient bound. Each discarded point has strictly larger value than some retained endpoint in its own run or block, so cannot minimize. Precomputing the $P_k,D_k$ and making a single pass through these candidates uses $O(n)$ arithmetic operations. This is not a claim of linear bit complexity.
+\end{proof}
+
+Together with Theorem 2 this yields all possible minimum component orders and the recursive structural descriptions in arbitrary $\mathcal G_n$. It does not assert that all higher-alphabet Hamming or matched-graph extremizers are automorphic initial segments.
+
+\section{Necessity of the radix-order hypothesis}
+The ordering of the radices in the recursive construction is substantive. Without it, arbitrary matching choices need not have the Cartesian-product edge profile. For example, take $q_1=2,q_2=3$ in this unsorted low-to-high order. There are three $K_2$ children; label each child's two vertices by bits zero and one and match opposite bits between every pair of children. The resulting graph is exactly $K_{3,3}$ with the zero and one vertices as its two classes. It is triangle-free, so its largest three-vertex induced edge count is two. The coherent Cartesian product $K_3\square K_2$ contains a triangle and has maximum three. Thus the sorted-radix requirement cannot be discarded for arbitrary recursive matching choices. This does not contradict Lindsey's theorem for Cartesian products, whose factors may be reordered.
+
+\section{Evidence and scope}
+The exact integer diagnostic evaluates 18,000 intervals in 180 generated sorted mixed-radix sequences, comparing all returned candidate values and minimizing orders against complete integer scans (68,060 candidate comparisons). It also constructs 30 small arbitrary matching graphs in six radix types, checks all 50,240 subset masks against the edge profile and recursive equality criterion, and verifies connectivity and complementary connectivity of all 3,980 extremizers counted. These are finite diagnostics for the theorem and algorithm, not a count of distinct isomorphism types. The proofs above are analytic.
+
+We make no claim that every extremizer is isomorphic to a lexicographic set for general alphabets: in $K_3\square K_3$ both a two-by-two rectangle and a triangle with an attached leaf are four-vertex induced extremizers. We do not assert a result for Cartesian powers of cycles of length greater than three, for arbitrary unsorted matching recursions, for vertex extra connectivity, or for more than two required components. The algorithm computes all minimizing orders but does not enumerate all vertex sets in linear time. Its arithmetic-operation bound is not a linear bit-complexity statement. External originality and peer review remain provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Lindsey} J. H. Lindsey II, Assignment of numbers to vertices, \emph{American Mathematical Monthly} 71 (1964), 508--516, DOI 10.1080/00029890.1964.11992272.
+\bibitem{RMN} Q. Zhou, H. Liu, B. Cheng, Y. Wang, Y. Han and J. Fan, Fault tolerance of recursive match networks based on $g$-good-neighbor fault pattern, \emph{Applied Mathematics and Computation} 461 (2024), 128318, DOI 10.1016/j.amc.2023.128318.
+\bibitem{CRMN} Q. Zhou, B. Cheng, J. Zhou, J. Yu, Y. Wang and J. Fan, Reliability evaluation for a class of recursive match networks, \emph{Theoretical Computer Science} 981 (2024), 114253, DOI 10.1016/j.tcs.2023.114253.
+\bibitem{ZMYT} M. Zhang, J. Meng, W. Yang and Y. Tian, Reliability analysis of bijective connection networks in terms of the extra edge-connectivity, \emph{Information Sciences} 279 (2014), 374--382, DOI 10.1016/j.ins.2014.03.125.
+\bibitem{XZH} L. Xu, S. Zhou and S.-Y. Hsieh, An $O(\log_3 N)$ algorithm for reliability assessment of 3-ary $n$-cubes based on $h$-extra edge connectivity, \emph{IEEE Transactions on Reliability} 71 (2022), 1230--1240, DOI 10.1109/TR.2021.3089466.
+\bibitem{Tian} Y. Tian et al., Reliability measure of the $n$-th cartesian product of complete graph $K_4$ on $h$-extra edge-connectivity, \emph{Theoretical Computer Science} 922 (2022), 46--60, DOI 10.1016/j.tcs.2022.04.010.
+\bibitem{binary} Stone mathematical research collaborators, All-order minimum extra edge-cut structure in bijective connection graphs, 2026, immutable \href{https://github.com/blakestone-x/math/tree/4dc1350bf2e92072b7cd0455ae7a585a493d7127/Graph-Theory/Kelvin-Ba-Yang-Zhang-All-BC-Extra-Edge-Cut-Recursive-Extremizers-Dyadic-Minima-20261231}{revision 4dc1350b}.
+\end{thebibliography}
+\end{document}
+
