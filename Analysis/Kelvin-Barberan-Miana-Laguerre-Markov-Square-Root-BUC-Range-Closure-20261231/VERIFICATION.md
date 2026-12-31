@@ -1,0 +1,5 @@
+# Verification
+
+Two independent internal analytical reviews reconstructed and passed the full frozen theorem. Checks: ground-state transformed Laguerre birth/death PGF and branching-plus-negative-binomial law; uniform square-root second moment; Bernoulli splitting, binomial total variation and Lipschitz smoothing; sharp identification of strong-continuity subspace and fixed-time norm closure via complex-time norm holomorphy and Hahn–Banach; Hölder/time interpolation 0<s<1; all bounded left factors on ℓ∞ as an affine quotient-space family and canonical minimal norm.
+
+Primary Kostenko arXiv:2007.14963v2 Lemma 4.8 and Barberán–Miana arXiv:2612.48219v1 Thm 3.7 and Thm 3.10, classical square-root BUC algebra of Esmeral–Maximenko 1505.07906 explicitly credited. No unweighted all-alpha claim, no endpoint s=1 converse, no novel classical sequence algebra or interpolation principle. Current primary and October–December recent/older searches found no exact same Markov range and continuity theorem. Internal mathematical reviews only; external priority and acceptance remain provisional.

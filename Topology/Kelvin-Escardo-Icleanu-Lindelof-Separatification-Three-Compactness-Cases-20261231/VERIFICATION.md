@@ -1,0 +1,5 @@
+# Verification
+
+Two independent internal mathematical reviews passed all three scopes (dense sequentially compact class, continuous images of Valdivia compacta, dyadic metrizability). Checks included sequentially closed dense subset compactness in the sequentialization, the countable tightness argument, exact Kalenda criterion and countable-subset compact metrizable closure by lifts, continuous separable nonmetrizable ω1-coordinate quotient of a nonmetrizable dyadic compactum, and Lindelöfness inherited under continuous sequentialization maps. No use of the deep Efimov–Gerlits embedding theorem is needed.
+
+Source Escardó–Icleanu arXiv:2612.49004v1 Definition 4.2, Theorem 4.3 and Question 4.5 directly verified; Kalenda, Comment. Math. Univ. Carolin. 40(4) (1999), 777–783, exact Corson implication for Valdivia images without [0,ω1] credited. Classical Corson Fréchet–Urysohn and sequentialization facts are prior. Latest v1 checked and recent October–December/older searches found no identical restricted criterion. External priority and peer review remain pending; unrestricted Q4.5 not resolved.
