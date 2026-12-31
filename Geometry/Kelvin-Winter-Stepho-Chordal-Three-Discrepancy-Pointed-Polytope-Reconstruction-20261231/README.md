@@ -10,3 +10,5 @@ The proof is analytic, using tangent-cone projections and exact simplicial delet
 The manuscript credits Winter's original reconstruction question and Stepho's recent nine-/ten-vertex general counterexamples, previous finite and ridge-reference work, Gale diagrams and classical chordal elimination. No four/five missing-edge classification, exact minimum counterexample size, or full Winter uniqueness claim.
 
 [Paper PDF](paper.pdf) · [LaTeX](paper.tex) · [Verification](VERIFICATION.md). Internal independent mathematical reviews passed; external priority and specialist review remain pending.
+
+**Sharp small-vertex theorem:** [Reconstruction through d+3 vertices, with an arbitrary-dimensional competitor](Sharp-Vertex-Excess-Three-Arbitrary-Competitor-Dimension/) proves every counterexample requires at least max(dim P, dim Q)+4 vertices. Sharp for dimensions at least five by Stepho's prior explicit examples.
