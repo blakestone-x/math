@@ -1,0 +1,8 @@
+# Verification
+
+Two independent cold mathematical reviewers reconstructed and passed the proof. This uses the independently validated exact density-square variance theorem as a dependency, with positive universal coefficient and L2 geodesic-position density.
+
+- Joint skew/translation invariance gives the marginal shift by the straight-line interpolant. The density is in L1 as a probability density; its characteristic function is continuous and nonzero near the origin. Vanishing of a finite exponential polynomial then forces grouped coefficients to zero by its first k derivatives and the Vandermonde determinant. All coincident and distinct interpolant cases covered.
+- For the crossing example, ratio q=(1−a0)/a0 differs from one. Stationary Airy2 row and column covariance coincide under the directed-landscape flip symmetry; reflection leaves covariance even. Continuity and nonconstancy imply some u with k(u)≠k(qu) by dilation toward zero. Equal marginal expectations exclude any deterministic difference; unequal covariances exclude equality almost surely. The interpolants coincide exactly, so the leading response vanishes for a nonconstant observable.
+- Exact primary citations: [Dauvergne–Ortmann–Virág](https://arxiv.org/abs/1812.00309) Lemma 10.2 skew and flip; [Prähofer–Spohn](https://arxiv.org/abs/math/0105240) stationary Airy process covariance decay. Source [Himwich v1](https://arxiv.org/abs/2612.49129v1) product conjecture not refuted.
+- No formal theorem prover or simulations used; no first-priority or external acceptance claim. The Fourier and covariance arguments are elementary consequences of the exact density-square theorem.
