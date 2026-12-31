@@ -16,3 +16,5 @@ Analytical proofs in paper.tex, two independent internal audits passed. External
 
 
 [Compiled manuscript (PDF)](paper.pdf)
+
+**Audited companion:** [Moving-zero Rényi entropy and joint Pareto frontier](Moving-Zero-And-Joint-Pareto-Frontier/README.md).
