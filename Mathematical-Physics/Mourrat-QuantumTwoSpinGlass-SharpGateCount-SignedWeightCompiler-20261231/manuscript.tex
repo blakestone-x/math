@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The sharp gate-count scale for beating product states in the quantum two-spin glass}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mourrat proves an extensive separation between the optimal energy and the largest energy of a product state in the quantum two-spin glass, and constructs improving states using a quadratic number of two-qubit gates. The lower bound of Al-Ghattas, Gamarnik and Kiani rules out a leading-order improvement with $o(N^2/\log N)$ gates even when arbitrary ancillary qubits are allowed. We close this logarithmic gap in the arbitrary-ancilla circuit model. Sign-quantized commuting rotations retain a uniform extensive gain over every product input. An arithmetic circuit using grouped sign patterns and reversible Hamming weights implements the rotations exactly with $O(N^2/\log N)$ one- and two-qubit gates and $O(N)$ clean ancillary qubits, all reset at the end. Thus the gate-count scale for a fixed positive leading-order improvement over product states is sharp.
+\end{abstract}
+
+\section{Model and main result}
+Mourrat \cite{Mourrat} studies the full two-spin Hamiltonian on $N$ qubits,
+\[
+H_N=\sqrt{\frac{2}{N-1}}\sum_{i<j}\sum_{a,b=1}^3
+g_{ij}^{ab}\sigma_i^a\sigma_j^b,
+\]
+where the $g_{ij}^{ab}$ are independent standard Gaussians and $\sigma^1=X,\sigma^2=Y,\sigma^3=Z$ are Pauli matrices. Write $\lambda_{\rm prod}(H_N)$ for the maximal energy over pure product states. The construction in \cite[Eq.~(1.9), p.~5]{Mourrat} uses $O(N^2)$ gates; \cite[Corollary~1.3]{AGK} proves that $o(N^2/\log N)$ gates cannot improve upon $\lambda_{\rm prod}$ on the leading $N$ energy scale, in the general circuit model permitting arbitrary workspace.
+
+\begin{theorem}
+There exist absolute constants $c,C,c'>0$ such that with probability at least $1-Ce^{-c'N}$ the following holds simultaneously for every product state $\Omega$. There is a pure state $\chi$ with
+\[
+\langle\chi,H_N\chi\rangle\ge \langle\Omega,H_N\Omega\rangle+cN
+\]
+which can be prepared from $|0\rangle^{\otimes N}$ using $O(N^2/\log(N+1))$ arbitrary one- and two-qubit gates and $O(N)$ clean ancillary qubits. The ancillary qubits return exactly to their initial state. In particular, this circuit class exceeds $\lambda_{\rm prod}(H_N)$ by $cN$ on that event.
+\end{theorem}
+
+The matching lower bound is in the same arbitrary-ancilla, all-to-all gate-count model. This result does not assert preparation near the true maximal eigenvalue, optimal constants, an ancilla-free upper bound, or a fixed-geometry or fixed-alphabet circuit. Classical processing is allowed to depend on the Hamiltonian and on the chosen product state; we do not assert an efficient classical algorithm to maximize over product states.
+
+\section{A uniform quantized rotation gain}
+Let $J$ be the real symmetric coupling matrix of size $3N$ with zero diagonal site blocks. For $i<j$ put $J_{ij}^{ab}=\sqrt{2/(N-1)}\,g_{ij}^{ab}$ and $J_{ji}=J_{ij}^{\mathsf T}$. Denote by $H(K)$ the Hamiltonian with coupling matrix $K$. By \cite[Lemma~3.1]{Mourrat}, there are product unitaries $W=\bigotimes_iW_i$ and block-diagonal orthogonal $O=\operatorname{diag}(O_1,\dots,O_N)$ such that $W\Omega_\uparrow=\Omega$, where $\Omega_\uparrow=|0\rangle^{\otimes N}$, and $W^*H(J)W=H(K)$ with $K=O^{\mathsf T}JO$. Define the symmetric $N\times N$ matrix $A(K)$, with zero diagonal, by
+\[
+A_{ij}(K)=\tfrac12(K_{ij}^{12}+K_{ij}^{21}).
+\]
+
+\begin{lemma}
+With probability at least $1-Ce^{-c'N}$ there is simultaneously $\|J\|_{\rm op}\le24$ and, for all $O\in O(3)^N$,
+\[
+\sum_{i,j}|A_{ij}(O^{\mathsf T}JO)|\ge c_0N^{3/2}
+\]
+for an absolute $c_0>0$.
+\end{lemma}
+\begin{proof}
+For any fixed $O$, orthogonal invariance of the independent nine-dimensional Gaussian blocks implies that $O^{\mathsf T}JO$ has the same law as $J$. The entries $A_{ij}$ for $i<j$ are therefore independent centered Gaussians of variance $1/(N-1)$. Set $a=\mathbb P(|G|\ge 1/2)>0$ for $G$ standard normal. Chernoff's bound gives at least $aN(N-1)/4$ entries above $1/(2\sqrt{N-1})$ in absolute value, except on an event of probability $\exp(-c_1N^2)$. Counting both orientations, their entry sum is at least $aN\sqrt{N-1}/4\ge a_0N^{3/2}$, where $a_0=a/(4\sqrt2)$.
+
+Take a fixed $\eta$-net of $O(3)$ in operator norm; by a volume comparison in $\mathbb R^9$ it has size at most $(1+C_1/\eta)^9$. The product net has at most $\exp(C_\eta N)$ points. The union bound gives the preceding entry-sum bound on this net except with probability $\exp(-c_2N^2)$ for large $N$. Independently, \cite[Lemma~2.2]{Mourrat} gives $\|J\|_{\rm op}\le24$ except with probability $2e^{-N}$. On this event $\|J\|_{\rm F}\le24\sqrt{3N}$. If $\max_i\|O_i-O_i'\|_{\rm op}\le\eta$, then
+\[
+\|O^{\mathsf T}JO-(O')^{\mathsf T}JO'\|_{\rm F}\le2\eta\|J\|_{\rm F}.
+\]
+The difference of the entry sums of $A$ is at most $N\|A(K)-A(K')\|_{\rm F}\le N\|K-K'\|_{\rm F}$. Thus it is at most $48\sqrt3\eta N^{3/2}$. Choose $\eta\le a_0/(96\sqrt3)$ and $c_0=a_0/2$. The claim follows, increasing $C$ to include small $N$.
+\end{proof}
+
+On this event, for any such $K$ choose $B_{ij}=N^{-1/2}\operatorname{sgn}(A_{ij})$ for $i\ne j$, with sign zero chosen as $+1$, and $B_{ii}=0$. Then
+\[
+U_B(t)=\exp\left(\frac{it}{2}\sum_{i<j}B_{ij}X_iX_j\right),
+\qquad E(t)=\langle\Omega_\uparrow,U_B(t)^*H(K)U_B(t)\Omega_\uparrow\rangle.
+\]
+The sign matrix has row squared norms $d_i=\sum_j B_{ij}^2=(N-1)/N\le1$. We will use the row norms rather than the operator norm of $B$, which need not be bounded.
+
+Following the exact conjugation computation of \cite[Section~4, Remark~4.3]{Mourrat}, put $D_i=\sum_jB_{ij}X_j$. Conjugation fixes $X_i$ and sends $\sigma_i^a$ to $\sigma_i^a e^{itX_iD_i}$ for $a=2,3$, by anticommutation with $X_i$ and the commutation of the pair generators. Define $v_i^a(t)=U_B(t)^*\sigma_i^aU_B(t)\Omega_\uparrow$. For the two nonconstant types,
+\[
+\|(v_i^a)'(t)\|^2=\|D_i\Omega_\uparrow\|^2=d_i,\qquad
+\|(v_i^a)''(t)\|^2=\|D_i^2\Omega_\uparrow\|^2\le3d_i^2.
+\]
+The last bound uses orthogonality of distinct spin flips:
+$\|D_i^2\Omega_\uparrow\|^2=d_i^2+4\sum_{j<\ell} B_{ij}^2 B_{i\ell}^2\le3d_i^2$.
+With $v=(v_i^a)$, write $E(t)=Q_K(v,v)$, where
+\[
+Q_K(v,w)=\frac12\sum_{ijab}K_{ij}^{ab}\langle v_i^a,w_j^b\rangle,
+\qquad |Q_K(v,w)|\le\tfrac12\|K\|_{\rm op}\|v\|\|w\|.
+\]
+The bound is the tensor operator-norm inequality. As $\|v\|^2=3N$, $\|v'\|^2\le2N$, and $\|v''\|^2\le6N$, we obtain for all real $t$
+\[
+|E''(t)|\le\|K\|_{\rm op}\bigl(\|v'\|^2+\|v\|\|v''\|\bigr)
+\le 7\|J\|_{\rm op}N\le168N.
+\]
+
+At $t=0$, $v_i^1=X_i\Omega_\uparrow$, $v_i^2=iX_i\Omega_\uparrow$, and $v_i^3=\Omega_\uparrow$, while $(v_j^1)'=0$, $(v_j^2)'=D_j\Omega_\uparrow$, and $(v_j^3)'=-i X_jD_j\Omega_\uparrow$. For $i\ne j$ the only nonzero real cross inner product of these vectors with derivatives is $\langle v_i^1,(v_j^2)'\rangle=B_{ij}$. (The last derivative is a sum of two-spin flips.) Symmetry of $B$ then yields
+\[
+E'(0)=2\operatorname{Re}Q_K(v,v')=\sum_{ij}K_{ij}^{12}B_{ij}
+=\sum_{ij}A_{ij}B_{ij}\ge c_0N.
+\]
+Taylor's theorem gives $E(t)\ge E(0)+c_0Nt-84Nt^2$ for $t\ge0$. The fixed $t_0=c_0/168$ therefore gives a gain of at least $c_0^2N/336$. The state $WU_B(t_0)\Omega_\uparrow$ has this gain relative to the physical $\Omega$. We now compile its binary sign pattern.
+
+\section{Exact compression using signed Hamming weights}
+The following arithmetic construction is useful independently of the Hamiltonian. Its block grouping is a Four Russians type decomposition of a signed complete graph into bicliques of small total vertex incidence. Related classical biclique decompositions are studied in \cite{CES,EP}, and linear reversible circuit synthesis by block methods in \cite{PMH}. Here the required phases are not parity phases; the actual integer weights must be computed.
+
+\begin{lemma}
+For every symmetric sign pattern $s_{ij}\in\{-1,1\}$ and every real $\theta$, the unitary
+\[
+\exp\left(i\theta\sum_{i<j}s_{ij}X_iX_j\right)
+\]
+has an exact implementation up to global phase with $O(N^2/\log(N+1))$ unrestricted one- and two-qubit gates and $O(N)$ ancillary qubits initialized and returned to zero.
+\end{lemma}
+\begin{proof}
+Tensor Hadamards before and after reduce to $Z_iZ_j$ phases. Divide the sites into consecutive blocks of size at most $b=\max(1,\lfloor (\log_2 N)/2\rfloor)$. Handle all intra-block pairs directly, at cost $O(Nb)$. For each block $I$ of size $r\le b$, partition its later sites into classes $J_s$ according to their complete sign vector $s=(s_{ij})_{i\in I}$. There are at most $2^r$ nonempty classes. For each class $J_s$ of size $m$,
+\[
+\sum_{i\in I,j\in J_s}s_iZ_iZ_j
+=\left(\sum_{i\in I}s_iZ_i\right)\left(\sum_{j\in J_s}Z_j\right).
+\]
+All terms are diagonal and commute; each inter-block pair is counted once.
+
+On a computational-basis input $(z_i)$, define $a=\sum_{i\in I}(z_i\mathbin{\mathrm{xor}}\mathbf1_{\{s_i=-1\}})$ and $k=\sum_{j\in J_s}z_j$. The action to be implemented is the phase $\exp(i\theta(r-2a)(m-2k))$. Compute $a$ and $k$ reversibly into separate clean registers, temporarily complementing the indicated data bits of $I$ and undoing those complements after uncomputation. A binary Hamming weight of $m$ bits can be computed reversibly using $O(m)$ gates and $O(m)$ clean ancillary bits, including temporary work. Indeed pad to the next power of two (less than $2m$) and combine counts in a balanced binary tree. At level $h$ each addition of two at most $h$-bit numbers costs $O(h)$ ripple-carry Boolean gates, each written reversibly to a fresh zero bit by Toffoli and CNOT (OR is XOR plus AND). There are at most $2m/2^h$ additions. Thus the total gate and workspace cost is $O(\sum_{h\ge1}m h/2^h)=O(m)$. Inputs and temporary bits are retained until the inverse circuit. Each Toffoli is exactly five two-qubit gates: for control bits $a,b$ and target $c$, use controlled-$V$ from $b$ to $c$, CNOT from $a$ to $b$, controlled-$V^\dagger$ from $b$ to $c$, CNOT from $a$ to $b$, and controlled-$V$ from $a$ to $c$, with $V^2=X$. A one-bit weight is handled directly or copied by CNOT.
+
+Writing $a=\sum_u 2^u a_u$ and $k=\sum_v2^v k_v$, expand
+\[
+(r-2a)(m-2k)=rm-2ma-2rk+4\sum_{u,v}2^{u+v}a_u k_v .
+\]
+Up to the known global phase, apply one-bit phases for the two linear terms and controlled phases for each bit-pair term. This takes $O(\log(r+1)\log(m+1))$ one- or two-qubit gates. Then reverse both arithmetic circuits and undo the complements. Linearity proves the desired operation on arbitrary superpositions, with all workspace exactly reset.
+
+The class costs $O(r+m+\log(r+1)\log(m+1))$ gates. Summing over the nonempty classes for one block, the $m$ terms sum to at most $N$, and the other terms contribute at most
+\[
+O\bigl(2^b[b+\log(b+1)\log(N+1)]\bigr)=O(N).
+\]
+There are $\lceil N/b\rceil$ blocks. The total is $O(N^2/\log(N+1))$, including intra-block pairs and basis rotations. Workspace $O(N)$ is reused sequentially. This proves the lemma.
+\end{proof}
+Apply the lemma with $\theta=t_0/(2\sqrt N)$ and $s_{ij}=\operatorname{sgn}(A_{ij})$. One final local gate per site implements $W$. This proves the upper bound in Theorem~1.
+
+\section{Matching interpretation}
+Al-Ghattas, Gamarnik and Kiani \cite[Section~1.3.1, Corollary~1.3(ii)]{AGK} permit arbitrary width including discardable ancillary qubits, arbitrary depth and geometry, and arbitrary one- and two-qubit gates. For any $G_N=o(N^2/\log N)$ their result rules out a positive leading-order energy advantage over product states in probability (and in $L^1$) for each fixed $p\ge2$. Their $p=2$ Hamiltonian is $N^{-1/2}H_N$, since its normalization is $\binom N2^{-1/2}$. Our construction uses clean workspace, a subclass of their allowed workspace, and yields a fixed positive improvement proportional to $N$. Hence the gate scale in that common model is sharp. By symmetry of $H_N$ and $-H_N$ the minimum-energy analogue also holds.
+
+\begin{thebibliography}{9}\small
+\bibitem{Mourrat} J.-C. Mourrat, \emph{Extensive entanglement depth in the quantum two-spin glass}, arXiv:2612.48408v1 (2026).
+\bibitem{AGK} O. Al-Ghattas, D. Gamarnik and B. T. Kiani, \emph{Beyond light cones: State preparation complexity in quantum spin glasses}, arXiv:2610.02166v2 (2026).
+\bibitem{CES} F. R. K. Chung, P. Erd\H{o}s and J. Spencer, \emph{On the decomposition of graphs into complete bipartite subgraphs}, Studies in Pure Mathematics (1983), 95--101.
+\bibitem{EP} P. Erd\H{o}s and L. Pyber, \emph{Covering a graph by complete bipartite graphs}, Discrete Math. 170 (1997), 249--251.
+\bibitem{PMH} K. N. Patel, I. L. Markov and J. P. Hayes, \emph{Optimal synthesis of linear reversible circuits}, Quantum Inf. Comput. 8 (2008), 282--294, arXiv:quant-ph/0302002.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Closing the logarithmic gate-count gap in large-\(p\) quantum spin glasses}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Al-Ghattas, Gamarnik and Kiani show that circuits using \(o(n^2/\log n)\) arbitrary one- or two-qubit gates cannot outperform the product-state optimum at leading energy order, while their large-\(p\) construction uses a quadratic number of gates. We close this logarithmic gap in the same model permitting arbitrary ancillary workspace. Binary sign-quantization of their pair-rotation gradient permits an exact evaluation of the resulting expected energy, with limiting coefficient \(\sqrt{p/(\pi e)}\) on the \(\sqrt n\) scale. It exceeds the product-state benchmark for all sufficiently large fixed \(p\). The signed-weight compiler from a companion result implements the entire quantized unitary in \(O(n^2/\log n)\) gates with \(O(n)\) clean reusable ancillas. Gaussian concentration for the deterministic circuit class gives a positive leading-order gain with exponentially high probability.
+\end{abstract}
+
+\section{Result}
+Use exactly the normalization of Al-Ghattas, Gamarnik and Kiani \cite[Section~1.2]{AGK}:
+\[
+H_{n,p}=\binom np^{-1/2}\sum_{P\in\mathcal P_{n,p}}g_P P,
+\]
+where \(\mathcal P_{n,p}\) contains all \(3^p\binom np\) Pauli strings on \(n\) qubits of weight \(p\), and \(g_P\) are independent standard Gaussians. Their Corollary 1.3(ii) rules out a leading-order energy improvement over product states using \(o(n^2/\log n)\) gates for every fixed \(p\ge2\). Their Proposition 3.6(iii) gives such an improvement using \(O(n^2)\) gates for sufficiently large fixed \(p\). In particular, the source Section 3.2 explicitly identifies the logarithmic gap.
+
+\begin{theorem}
+There exists \(p_0<\infty\) such that for each fixed integer \(p\ge p_0\) there exist \(\eta_p,c_p>0\) with the following property. For all sufficiently large \(n\), with probability at least \(1-4e^{-c_p n}\) there is an \(n\)-qubit pure state whose energy exceeds the product-state maximum by \(\eta_p\sqrt n\) and which is preparable from the all-zero state using \(O(n^2/\log n)\) one- and two-qubit gates and \(O(n)\) clean ancillary qubits, returned exactly to zero. Thus the gate scale of the source is sharp in its arbitrary-workspace, all-to-all circuit model for these \(p\).
+\end{theorem}
+This complements the uniform product-state improvement at \(p=2\) in \cite{Companion}, which uses a different energy argument. Nothing is asserted here for the intervening \(p\), a near-ground-state energy target, an ancilla-free circuit or a finite gate alphabet. 
+
+\section{Binary rotation expectation}
+Write \(M=\binom np\). The commuting rotation ansatz of \cite[Definition~3.5]{AGK} is
+\[
+U(\boldsymbol\theta)=\prod_{i<j} \exp(-i\theta_{ij}Y_iY_j),
+\qquad |\psi_{\boldsymbol\theta}\rangle=U(\boldsymbol\theta)|0^n\rangle .
+\]
+For the pair \(e=\{i,j\}\) define
+\[
+b_e=M^{-1/2}\sum_{\substack{S\subseteq[n]\setminus\{i,j\}\\ |S|=p-2}}
+   (g_{X_iY_j Z_S}+g_{Y_iX_j Z_S}),\qquad Z_S=\prod_{\ell\in S}Z_\ell .
+\]
+By \cite[Eq.~(33)]{AGK}, \(b_e\) is half the initial energy derivative for the pair angle. Each coefficient appearing here has its two transverse positions equal to \(e\), so the \(b_e\) are independent centered Gaussians, of common variance
+\[
+v=\frac{2\binom{n-2}{p-2}}{\binom np}=\frac{2p(p-1)}{n(n-1)}.
+\]
+Instead of the source's continuous Gaussian angle, put \(s_e=\operatorname{sgn}(b_e)\) and \(\theta_e=u s_e\) with \(u=\alpha/\sqrt n\), where \(\alpha>0\) is fixed. The signs are independent symmetric random variables.
+
+For a string \(P=X_iY_j Z_S\) or \(Y_iX_j Z_S\), the relevant Gaussian projection gives
+\[
+\mathbb E[g_P\mid (s_f)_f]=s_e\,\frac{\sqrt{2/\pi}}{\sqrt M\sqrt v},
+\]
+since \(\operatorname{Cov}(g_P,b_e)=M^{-1/2}\) and \(\mathbb E[b_e\mid s_e]=s_e\sqrt{2v/\pi}\). Every other coefficient is independent of the full sign vector and has zero conditional expectation.
+
+For \(P=X_iY_jZ_S\), let \(W=S\cup\{i\}\). Conjugation by the pair gate gives
+\[
+e^{iu s_e Y_iY_j}P e^{-iu s_e Y_iY_j}
+=\cos(2u)P+s_e\sin(2u)Z_W .
+\]
+Indeed \(i[Y_iY_j,P]=2Z_W\), as in the source's Eq.~(33)--(34). All pair conjugation superoperators commute, so average first over \(s_e\) after multiplying by \(s_e\); the result is \(\sin(2u)Z_W\). Each remaining independent sign leaves \(Z_W\) unchanged when its pair does not cross \(W\), and multiplies it by \(\cos(2u)\) upon averaging when its pair crosses \(W\). As \(|W|=p-1\), and \(e\) is a crossing pair already used, there are \((p-1)(n-p+1)-1\) such remaining pairs. Hence 
+\[
+\mathbb E_s\big[s_e\langle\psi_{\boldsymbol\theta},P\psi_{\boldsymbol\theta}\rangle\big]
+= \sin(2u)\cos(2u)^{(p-1)(n-p+1)-1}.
+\]
+The other orientation gives the same expression with \(j\) in place of \(i\). The count of all contributing strings is \(p(p-1)M\), since each \(p\)-set has \(p(p-1)\) ordered transverse locations. The exact energy expectation of the selected binary-sign state is therefore
+\begin{equation}
+\mathbb E \langle\psi_{\boldsymbol\theta},H_{n,p}\psi_{\boldsymbol\theta}\rangle
+=p(p-1)\frac{\sqrt{2/\pi}}{\sqrt v}
+\sin(2u)\cos(2u)^{(p-1)(n-p+1)-1}.
+\label{mean}
+\end{equation}
+For each fixed \(p\), dividing by \(\sqrt n\) and taking \(n\to\infty\) yields
+\[
+2\alpha\sqrt{\frac{p(p-1)}{\pi}}\,e^{-2\alpha^2(p-1)}.
+\]
+Choose \(\alpha=(2\sqrt{p-1})^{-1}\). The limiting mean is then \(\sqrt{p/(\pi e)}\), compared to the source's \(\sqrt{p/(2e)}\) for unrestricted real angles.
+
+\section{Concentration of the optimal binary class}
+Let \(\mathcal C_{n,p}\) consist of all \(2^{\binom n2}\) sign-rotation states with angle magnitude \(u\) chosen above. It is deterministic, independent of the Gaussian disorder. Write \(F_{\mathcal C}\) for its maximal energy and \(F_{\rm prod}\) for the product maximum. The expected maximum is at least \eqref{mean}. By \cite[Lemma~2.8]{AGK}, there is a universal \(C\) for which \(\mathbb E F_{\rm prod}\le C\sqrt{n\log(ep)}\). For all sufficiently large fixed \(p\), choose \(\eta_p>0\) such that
+\[
+\sqrt{p/(\pi e)}-C\sqrt{\log(ep)}\ge4\eta_p .
+\]
+Equation \eqref{mean} gives \(\mathbb E F_{\mathcal C}-\mathbb E F_{\rm prod}\ge3\eta_p\sqrt n\) eventually in \(n\).
+
+For any fixed state, the energy as a linear functional of \(g=(g_P)_P\) has Euclidean Lipschitz constant at most \(3^{p/2}\): its normalized profile has entries \(M^{-1/2}\langle P\rangle\) of absolute value at most \(M^{-1/2}\). The maximum over any deterministic class retains this bound. Thus Gaussian concentration implies that with probability at least \(1-4\exp[-\eta_p^2 n/(2\cdot3^p)]\), both maxima are within \(\eta_p\sqrt n\) of their means. On that event \(F_{\mathcal C}\ge F_{\rm prod}+\eta_p\sqrt n\). This argument concerns concentration of the maximum, not of the disorder-selected sign state.
+
+\section{Gate count}
+The exact signed-weight compiler in \cite{Companion} applies after local changes of basis carrying \(Y\) to \(Z\). For clarity, its count is as follows. Split the qubits into blocks of size \(b=\max(1,\lfloor \tfrac12\log_2 n\rfloor)\). Within-block pairs cost \(O(nb)\) ordinary gates. For each block \(I\) of size \(r\le b\), partition all later sites into classes \(J_s\) with identical sign vectors across \(I\). For such a class, of size \(m\), the sum of its interactions with \(I\) factors into \((\sum_{i\in I}s_i Z_i)(\sum_{j\in J_s}Z_j)\). Compute the signed block Hamming weight \(a=\sum_{i\in I}(z_i\mathbin{\mathrm{xor}}\mathbf1_{\{s_i=-1\}})\) and the class weight \(k=\sum_{j\in J_s}z_j\) reversibly. A balanced binary tree of ripple-carry additions uses \(O(r+m)\) gates and work bits, since level \(h\) has \(O((r+m)/2^h)\) sums of \(O(h)\)-bit counts; each Boolean gate is written into a fresh zero bit by CNOT/Toffoli, and Toffoli has an exact constant-size two-qubit decomposition. The phase is
+\[
+\exp[-iu(r-2a)(m-2k)],
+\]
+not a parity phase. Expanding the product of the two integer weights in binary gives individual bit phases and \(O(\log(r+1)\log(m+1))\) two-bit controlled phases. Uncompute all weights and any local complements. The per-class cost is therefore \(O(r+m+\log(r+1)\log(m+1))\). There are at most \(2^b\) classes and \(\sum m\le n\), so the per-block cost is \(O(n+2^b[b+\log(b+1)\log(n+1)])=O(n)\). The full count is \(O(n^2/\log n)\); sequential processing allows \(O(n)\) workspace, returned exactly to zero. This is an exact continuous-angle circuit up to global phase, with no discretization error. The grouping is related to classical biclique incidence decomposition methods \cite{EP}.
+
+Thus all states in \(\mathcal C_{n,p}\) satisfy the claimed gate budget. In the same model, Corollary 1.3(ii) of \cite{AGK} allows arbitrary discardable ancillary qubits, depth and geometry, and rules out an improvement of this order with \(o(n^2/\log n)\) gates. The matching upper bound completes the proof.
+
+\begin{thebibliography}{9}\small
+\bibitem{AGK} O. Al-Ghattas, D. Gamarnik and B. T. Kiani, \emph{Beyond light cones: State preparation complexity in quantum spin glasses}, arXiv:2610.02166v2 (2026).
+\bibitem{Companion} B. Stone, \emph{The sharp gate-count scale for beating product states in the quantum two-spin glass}, 2026. Companion manuscript.
+\bibitem{EP} P. Erd\H{o}s and L. Pyber, \emph{Covering a graph by complete bipartite graphs}, Discrete Math. 170 (1997), 249--251.
+\end{thebibliography}
+\end{document}
