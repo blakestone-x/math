@@ -1,0 +1,5 @@
+# Source and exact scope
+
+R. D. Gray, *The minimal number of generators of a finite semigroup*, Semigroup Forum 89 (2014) 135–154, arXiv:1307.8280v1, DOI10.1007/s00233-013-9521-8: Theorems 7 and 17 and Theorem 18's unique-maximal-J case are direct antecedents. The unrestricted Open Problem 2 appears immediately after Theorem 18. Earlier exact formulation: Gray, *A graph theoretic approach to combinatorial problems in semigroup theory*, St Andrews doctoral thesis (2006), §2.13.1, Theorem 2.79 and Open Problem 2 p.68; author primary copy https://robertdgray.github.io/ThesisFinal.pdf.
+
+Classical McIver–Neumann subgroup-rank bound, Gray–Ruškuc Rees rank methods, and Howie–McFadden exact rank of full transformation ideals are expressly credited. The new result is the general regular fixed-generator-rank Stirling upper bound, using cross-class incompatibility and unused-transversal-kernel comparison including the four-point case; not arbitrary ranks, inverse subsemigroups, or Gray's separate Open Problems 1 or 3.
