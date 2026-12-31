@@ -1,0 +1,4 @@
+# Verification
+Independent full mathematical cold reads by root and prior-review lanes reconstructed both directions of scalar transport (including p=1 uniform target), the exact density identities, the fixed-box angular integration, determinant tuple and commutator estimate, cluster redistribution, and the fixed-angle small-mass sharpness witness.
+
+Direct source checks covered BFH arXiv:1608.07084v2 Theorem 1.4 and Li–Huang arXiv:2612.00606v1 Lemma 2.2; both are credited. The full actual Li–Sun Axioms 15 (2026), 98, Theorems 1–3, was independently read and concerns approximate isotropy in matrix order, not Wasserstein stability. Current and historical exact-scope searches, own-repository screening, WRS live 14,045 records and AIRR live 5,009 records returned no matching sharp finite-p W2 theorem; the related works were distinguished. Scoped evidence, not an exhaustive priority guarantee or external peer review. Prose proof.
