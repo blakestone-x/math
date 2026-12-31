@@ -14,3 +14,5 @@ Optional finite independent diagnostics can be run with `python verify-finite-co
 
 
 [Proof PDF](paper.pdf) · [Verification](VERIFICATION.md) · [Exact checker output](checker-output.txt)
+
+**Rational exponent companion:** [Prime thresholds and exact quartic-thirds matching covers](Rational-Exponent-Prime-Thresholds-Quartic-Thirds-Matching-Cover/) gives arithmetic restrictions for rational p, exact spatial threshold for trivalent flow at p=4/3, and a critical cubic matching-cover equivalence.
