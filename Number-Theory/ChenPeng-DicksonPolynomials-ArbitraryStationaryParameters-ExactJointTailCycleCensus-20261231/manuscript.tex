@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Dickson polynomial dynamics: an exact joint tail--cycle census by congruences}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prime power $q$, nonzero parameter $\alpha\in\F_q$ and positive degree $n$ satisfying $\alpha^n=\alpha$, we give a uniform arithmetic formula for the number of points of any prescribed preperiod and eventual period under iteration of the Dickson polynomial $D_n(x,\alpha)$. Cumulative counts require only a constant number of linear congruence systems in $\Z/(q^2-1)\Z$ and modular exponentiation. The formula does not require enumerating field elements or polynomial iterates. It includes a counting reformulation of the global half-period criterion already established by Machina Mathematica. The new scope is the joint pointwise census for arbitrary stationary parameters, particularly outside $\{0,1,-1\}$.
+\end{abstract}
+
+\section{Result and attribution}
+A map on a finite set gives each point a nonnegative preperiod $h$ (the number of steps before reaching a cycle) and a positive eventual period $j$ (the length of that cycle). Its global tail is the maximum preperiod; its global period is the least common multiple of the cycle lengths.
+
+Chen and Peng \cite{CP}, Section 4.2, asked for the condition distinguishing $k$ from $k/2$ for the global period of a stationary nonpermutation Dickson polynomial. That problem has already been answered by Machina Mathematica \cite{MM}, claims DE5, DE13 and DE16: writing $\pi_0$ for the largest divisor of the index period $\pi$ coprime to $n$, and $k=\ord_{\pi_0}(n)$, the global period is
+\[
+\kappa=k/|\langle n\rangle\cap K_\alpha|,\qquad
+K_\alpha=\begin{cases}\{1,q\},&\alpha\ne1,\\
+\{1,-1,q,-q\},&\alpha=1,\end{cases}
+\]
+with all residues viewed modulo $\pi_0$. We recover the half-period distinction by a counting argument, but do not claim its first solution. The full Chebyshev functional graph ($\alpha=1$) was described by Qureshi and Panario \cite{QP}; permutation cycle counts for $\alpha=\pm1$ are classical Lidl--Mullen results \cite{LM}. Our main contribution is a joint tail--cycle census uniformly for arbitrary stationary $\alpha$, particularly $\alpha\notin\{0,1,-1\}$, using the classical split/nonsplit lift rather than a new parametrization.
+
+\begin{theorem}\label{thm}
+Let $q$ be a prime power, $\alpha\in\F_q^*$ of multiplicative order $m$, and $n\ge1$ with $m\mid n-1$. Put
+\[
+L=q^2-1,\qquad A=L/m,\qquad a=(q-1)/m.
+\]
+For integers $h\ge0$, $j\ge1$, define the following subsets of $\Z/L\Z$ by congruences:
+\[
+\begin{array}{ll}
+P:\ (q-1)e=0,&Q:\ (q+1)e=A,\\
+R:\ n^h(n^j-1)e=0,&S:\ n^h(n^j+1)e=A,\\
+U:\ 2e=A.&
+\end{array}
+\]
+Set $H=(P\cup Q)\cap(R\cup S)$. The number $C_{h,j}$ of elements of $\F_q$ whose preperiod under $D_n(x,\alpha)$ is at most $h$ and whose eventual period divides $j$ is
+\begin{equation}\label{eq:main}
+ C_{h,j}=\frac{|H|+|H\cap U|}{2}.
+\end{equation}
+The number of elements of exact preperiod $h$ and exact eventual period $j$ is
+\begin{equation}\label{eq:mob}
+ T_{h,j}=\sum_{d\mid j}\mu(j/d)(C_{h,d}-C_{h-1,d}),\qquad C_{-1,d}=0.
+\end{equation}
+Thus there are exactly $T_{0,j}/j$ cycles of length $j$.
+\end{theorem}
+
+Each cardinality in \eqref{eq:main} is the sum of at most nine signed simultaneous congruence counts: use
+\[
+1_H=(1_P+1_Q-1_{P\cap Q})(1_R+1_S-1_{R\cap S})
+\]
+and insert $1_U$ for the second cardinality. For a list $b_i e\equiv c_i\pmod L$, put $d_i=\gcd(b_i,L)$. If some $d_i\nmid c_i$, count zero. Otherwise divide each equation to obtain
+\[
+e\equiv r_i\pmod{L/d_i},\qquad
+r_i=(b_i/d_i)^{-1}(c_i/d_i)\pmod{L/d_i}.
+\]
+Modulus one imposes no condition. The system is compatible precisely when all pairs $r_i,r_j$ agree modulo $\gcd(L/d_i,L/d_j)$; in that case its count is $L/\lcm_i(L/d_i)$. These are elementary generalized Chinese remainder computations. The powers in the coefficients may be computed modulo $L$. Consequently each $C_{h,j}$ is computed in polynomial bit complexity from \emph{supplied} integers $q,m,n,h,j$, without factorization, field enumeration or discrete logarithms. We make no polynomial-time claim for finding $m$ from a field presentation, factoring $j$ in \eqref{eq:mob}, or producing the whole histogram.
+
+\section{Proof by the exact cyclic quotient}
+The multiplicative group of $\F_{q^2}$ is cyclic of order $L$. Choose a primitive generator $\zeta$ such that $\alpha=\zeta^A$. Indeed, for any primitive generator $g$ one has $\alpha=g^{At}$ for some $t$ coprime to $m$. The reduction of $(\Z/L\Z)^*$ onto $(\Z/m\Z)^*$ is surjective: extend a unit modulo each prime power dividing $m$ to the corresponding prime power dividing $L$, and choose unit residues for the other prime powers. The Chinese remainder theorem gives a unit $v\equiv t\pmod m$, so $\zeta=g^v$ works.
+
+The classical map $\phi(u)=u+\alpha/u$ has inverse fibers over $x\in\F_q$ consisting of the roots of $z^2-xz+\alpha$. They lie in $\F_{q^2}^*$ and are $u,\alpha/u$, possibly coincident. Conversely, $\phi(u)\in\F_q$ if and only if $u^q=u$ or $u^q=\alpha/u$, because Frobenius permutes the roots of this quadratic exactly when its trace is in $\F_q$. Thus the domain of the lift is
+\[
+\F_q^*\cup\{u\in\F_{q^2}^*:u^{q+1}=\alpha\}.
+\]
+In exponent coordinates $u=\zeta^e$, this is exactly $P\cup Q$. The map $\phi$ identifies precisely the orbits of the involution
+\[
+\tau(e)=A-e.
+\]
+The fixed points of this involution are exactly $U$, including in characteristic two.
+
+The Dickson identity is
+\[
+D_n(u+\alpha/u,\alpha)=u^n+\alpha^n/u^n=\phi(u^n),
+\]
+using $\alpha^n=\alpha$. Multiplication by $n$ modulo $L$ sends $P\cup Q$ into itself and commutes with $\tau$, since $nA\equiv A\pmod L$. Thus the functional graph in question is the quotient of the multiplication map on $P\cup Q$ by this involution. In particular its isomorphism type depends only on $q,m,n$, not on the choice of $\alpha$ of order $m$.
+
+For $x=\phi(\zeta^e)$ and $f=D_n(\cdot,\alpha)$, equality $f^{h+j}(x)=f^h(x)$ holds if and only if
+\[
+\zeta^{n^{h+j}e}=\zeta^{n^he}
+\quad\hbox{or}\quad
+\zeta^{n^{h+j}e}=\alpha/\zeta^{n^he}.
+\]
+These are precisely $R$ and $S$. For a finite map this equality is equivalent to preperiod at most $h$ and eventual period dividing $j$. Its lift is therefore $H$, which is invariant under $\tau$. Every orbit in $H$ has size two except the singletons in $H\cap U$, proving \eqref{eq:main}. Subtracting $C_{h-1,d}$ isolates exact preperiod; divisor M\"obius inversion then yields \eqref{eq:mob}. Dividing periodic point counts by the cycle length counts cycles. This proves Theorem~\ref{thm}.
+
+\section{Global statistics as corollaries}
+Define $\pi=L/\gcd(q-1,q+1,a)$ and let $\pi_0$ be its largest divisor coprime to $n$. With an empty maximum defined as zero, and $\ord_1(n)=1$, set
+\[
+h_*=\max_{p\mid\gcd(n,\pi)}
+\left\lceil\frac{v_p(\pi)}{v_p(n)}\right\rceil,
+\qquad k=\ord_{\pi_0}(n).
+\]
+This $\pi$ is the index period in \cite[Theorem 1.1]{CP}: $L/2$ when $q$ is odd and $\alpha$ is square, and $L$ otherwise.
+\begin{corollary}
+The maximal preperiod is $h_*$. The global period is $k$ for odd $k$. For even $k$, a counting reformulation of the prior criterion in \cite{MM} is
+\[
+\kappa=\begin{cases}k/2,&C_{0,k/2}=C_{0,k},\\
+k,&C_{0,k/2}<C_{0,k}.\end{cases}
+\]
+\end{corollary}
+\begin{proof}
+The subgroup generated by $P\cup Q$ in $\Z/L\Z$ has order $\pi$, since $P$ consists of multiples of $q+1$ and $Q$ consists of residues congruent to $a$ modulo $q-1$. Indeed the subgroup consists of multiples of $\gcd(q+1,q-1,a)$. As the subgroup is cyclic, the least common multiple of the additive orders of elements of $P\cup Q$ is $\pi$.
+
+A residue of order $d$ is periodic under multiplication by $n$ precisely when $\gcd(d,n)=1$, because it returns under $n^j$ if and only if $d\mid n^j-1$. The order after $h$ steps is $d/\gcd(d,n^h)$. Maximizing the required number of steps over $P\cup Q$ gives $h_*$ from the least common multiple of the orders. Quotienting by $\tau$ preserves exact preperiod: periodic lifts give periodic quotient points, and a periodic quotient point implies $n^j e=e$ or $n^je=\tau e$ for some $j$, hence $n^{2j}e=e$ in either case since $n$ commutes with $\tau$. Apply this equivalence after every possible $h$.
+
+The periodic lift subset is exactly $n^{h_*}(P\cup Q)$: its image is periodic, and multiplication by $n$ permutes the periodic subset. It generates a cyclic subgroup of order $\pi/\gcd(\pi,n^{h_*})=\pi_0$. Thus its global period is exactly $k$. The quotient period $\kappa$ divides $k$; conversely applying the same involution argument simultaneously to every periodic fiber gives $k\mid2\kappa$. Hence $\kappa=k$ or $k/2$, the latter possible only for even $k$. Finally $C_{0,k}$ counts all periodic quotient points. For even $k$, equality with $C_{0,k/2}$ means all cycle lengths divide $k/2$, proving the criterion.
+\end{proof}
+
+For example, by exact field calculation at $(q,m,n)=(5,4,21)$ the global lift period is two and the quotient period is one; at $(5,2,3)$ both are two. Both have maximal preperiod one. The zero parameter is the classical power map $x^n$, not the two-root quotient: there the cumulative count is $1+\gcd(q-1,n^h(n^j-1))$, where the additional point is zero.
+
+\section{Exact finite-field diagnostic}
+The accompanying \texttt{check.py} builds small finite fields by polynomial arithmetic (trial monic irreducible construction for extensions), evaluates the Dickson recurrence $D_0=2$, $D_1=x$, $D_{n+1}=xD_n-\alpha D_{n-1}$, and independently follows each point until its first repeated state. The CRT formula was compared to these directly measured orbit statistics on 4,677 admissible maps, using 19 prime powers between 2 and 37 and degrees through $\min(q^2-1,100)$, with 93,638 cumulative counts. All passed, including both global-period alternatives. The proof does not rely on this finite diagnostic.
+
+\begin{thebibliography}{9}
+\bibitem{CP} Y.-J. Chen and W. Peng, \emph{Periodicity and dynamical systems of Dickson polynomials in finite fields}, arXiv:2508.08621v3 (2026), Section 4.2; \href{https://doi.org/10.1016/j.indag.2026.09.004}{DOI:10.1016/j.indag.2026.09.004}.
+\bibitem{MM} Machina Mathematica (Korea Superintelligence Labs), \emph{Iterated Dickson polynomials over finite fields: when the eventual period is k and when it is k/2}, 3 September 2026, claims DE5, DE13, DE16, \href{https://ideosphere.ai/papers/dickson-evenk}{Ideosphere record}.
+\bibitem{QP} C. Qureshi and D. Panario, \emph{The graph structure of Chebyshev polynomials over finite fields and applications}, Designs, Codes and Cryptography 87 (2019), 393--416; \href{https://arxiv.org/abs/1803.06539}{arXiv:1803.06539}.
+\bibitem{LM} R. Lidl and G. L. Mullen, \emph{Cycle structure of Dickson permutation polynomials}, Mathematical Journal of Okayama University (1991).
+\end{thebibliography}
+\end{document}
