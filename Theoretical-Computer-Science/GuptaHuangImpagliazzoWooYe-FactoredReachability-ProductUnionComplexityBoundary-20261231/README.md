@@ -14,5 +14,6 @@ The mixed-product W[1] upper bound also handles binary distance thresholds. The 
 
 - [Manuscript (PDF)](manuscript.pdf)
 - [LaTeX source](manuscript.tex)
+- [Lean 4: exact mixed-product walk lengths, two-Cartesian-component overlap criterion, digit CSP and tensor-union synchrony](Lean/ExactReachability/README.md). Complexity-class statements and the external unary automata theorem remain in the paper.
 
 Primary question: [ITCS 2025, article 58](https://doi.org/10.4230/LIPIcs.ITCS.2025.58). Prior unary normal forms and automata-intersection results are credited in the paper.
