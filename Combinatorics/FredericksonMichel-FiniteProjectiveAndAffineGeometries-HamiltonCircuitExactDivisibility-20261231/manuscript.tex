@@ -1,0 +1,453 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PG}{\operatorname{PG}}
+\title{Hamilton-circuit decompositions of finite projective and affine geometries}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the full finite projective geometry \(\PG(n-1,q)\)
+admits a partition into Hamilton matroid circuits if and only if
+\(n+1\) divides its number of points \((q^n-1)/(q-1)\).
+In particular, the complete rank-\(n\) binary matroid has such a
+decomposition exactly when \(n+1\mid 2^n-1\). This answers the
+all-odd-prime question of Frederickson and Michel, and extends
+it to every dimension and every finite field. Our construction
+uses multiplicative coset transversals: a single Hamilton circuit
+generates the decomposition by a subgroup of the Singer cyclic
+group. The existence of the transversal follows from elementary
+Gauss sums and additive Fourier analysis, together with a
+hyperplane union bound for large fields. Twenty-five remaining
+finite cases have explicit, deterministically checkable
+finite-field certificates. We also prove the exact analogous
+affine criterion: the full \(n\)-dimensional affine geometry has
+a Hamilton circuit partition if and only if \(n+2\mid q^n\), by
+a direct additive-transversal construction.
+\end{abstract}
+
+\section{Statement and context}
+A circuit in a matroid is a minimally dependent set. In the full
+projective geometry \(\PG(n-1,q)\), the points are the one-dimensional
+subspaces of \(\F_q^n\), its rank is \(n\), and a Hamilton circuit
+is a circuit of cardinality \(n+1\). For \(q=2\), the projective
+points identify with nonzero vectors, so this is the complete
+simple binary matroid \(\F_2^n\setminus\{0\}\).
+
+Frederickson and Michel \cite[Theorem 1.2]{fm} proved the existence
+of a Hamilton circuit decomposition of the complete binary matroid
+of dimension \(p-1\) for odd primes \(p\) with
+\(\operatorname{ord}_p(2)=p-1\). The 2024 GRWC problem proposal
+of Frederickson \cite[Problem 4]{grwc} asks whether this holds for
+all odd primes \(p\), removing the primitive-root hypothesis.
+We prove a stronger statement: divisibility is the only
+obstruction for full projective geometries over any finite field.
+
+\begin{theorem}\label{thm:main}
+For every prime power \(q\) and integer \(n\ge1\),
+\(\PG(n-1,q)\) has a partition into Hamilton matroid circuits
+if and only if
+\[
+ n+1\ \mid\ \frac{q^n-1}{q-1}.
+\]
+Whenever the divisibility condition holds, the partition can
+be chosen to consist of the translates of a single Hamilton
+circuit by a subgroup of the Singer cyclic group.
+\end{theorem}
+\begin{corollary}
+For every integer \(n\ge1\), the complete binary matroid
+\(\F_2^n\setminus\{0\}\) has a Hamilton circuit decomposition
+if and only if \(n+1\mid 2^n-1\).
+In particular, for every odd prime \(p\), dimension \(p-1\)
+has such a decomposition. When the criterion holds, the
+minimum number of circuits in any circuit decomposition
+is \((2^n-1)/(n+1)\).
+\end{corollary}
+The first two assertions of the corollary follow immediately
+from the theorem and Fermat's little theorem. The optimal
+count follows because no circuit in a rank-\(n\) matroid is
+larger than \(n+1\). Composite values of \(n+1\) satisfying
+the criterion are included. The result does not address
+arbitrary subsets of a projective geometry or decomposition
+into prescribed shorter circuit sizes.
+
+\section{The multiplicative transversal reduction}
+Put \(Q=q^n\), \(F=\F_Q\), and \(k=n+1\). The necessary
+divisibility follows from counting points of a partition
+into \(k\)-element sets. Assume henceforth that
+\(k\mid (Q-1)/(q-1)\).
+
+Since \(F^*\) is cyclic, it has a subgroup \(H\) of index \(k\).
+This subgroup contains \(\F_q^*\), since \(q-1\) divides its order.
+Under the identification of projective points with \(F^*/\F_q^*\),
+the cosets of \(H\) project to the cosets of
+\(H/\F_q^*\) in the Singer group \(F^*/\F_q^*\).
+
+Choose vectors \(c_1,\ldots,c_k\) forming a transversal of the
+\(k\) cosets of \(H\). Their projective points are all distinct
+because \(\F_q^*\subseteq H\). If these points form a Hamilton
+circuit, the translates by \(H/\F_q^*\) partition the projective
+points: in a fixed coset the transversal representative is unique
+and multiplication by each element of the subgroup gives exactly
+one point of that coset. Multiplication by a nonzero field element
+is an invertible \(\F_q\)-linear map and preserves circuit
+structure.
+
+For \(n\ge2\), a basis \(b_1,\ldots,b_n\) together with
+a vector \(z\) having all coordinates nonzero in this basis
+gives a Hamilton circuit of projective points. The vector
+\(z\) is not proportional to any basis vector, and the unique
+dependence among the \(n+1\) vectors up to scaling has all
+coefficients nonzero. In particular, one may take
+\(z=-\sum_i b_i\). We will construct such a transversal.
+
+\begin{lemma}[Spanning cosets]\label{lem:span}
+If \(\sqrt Q+1>k\), every multiplicative coset of \(H\)
+spans \(F\) as a vector space over \(\F_q\).
+\end{lemma}
+\begin{proof}
+The \(\F_q\)-linear span of \(H\) contains one and is closed
+under multiplication, by distributivity and the closure of
+\(H\) under products. It is a finite subring of a field
+and therefore a subfield. Any proper subfield of \(F\)
+has at most \(\sqrt Q\) elements. But
+\[
+ |H|=(Q-1)/k>\sqrt Q-1,
+\]
+so the span cannot be a proper subfield. Multiplicative
+scaling preserves the dimension of the span.
+\end{proof}
+
+\section{Fourier estimates over finite fields}
+We give the elementary estimates used in both constructions.
+A character of a finite abelian group is a complex-valued
+unitary homomorphism; nontrivial characters sum to zero.
+Let \(\chi\) be a multiplicative character of exact order \(k\)
+on \(F^*\), and let \(\psi\) be a nontrivial additive character
+of \(F\). For \(1\le j<k\), the Gauss sum obeys
+\begin{equation}\label{eq:gauss}
+ \left|\sum_{z\ne0}\chi^j(z)\psi(z)\right|=\sqrt Q.
+\end{equation}
+Indeed, squaring its modulus and substituting \(u=tv\) gives
+\[
+ \sum_{t\ne0}\chi^j(t)\sum_{v\ne0}\psi((t-1)v)
+  =(Q-1)-\sum_{t\ne0,1}\chi^j(t)=Q.
+\]
+With trivial multiplicative character, the sum against nontrivial
+\(\psi\) is \(-1\); with nontrivial multiplicative character
+and trivial additive character, it is zero.
+
+For a coset \(U\) of \(H\), let \(\zeta\) be a primitive
+\(k\)-th root of unity and \(\chi(U)=\zeta^h\). Then for
+\(z\ne0\),
+\begin{equation}\label{eq:chi}
+ 1_U(z)=\frac1k\sum_{j=0}^{k-1}\zeta^{-hj}\chi^j(z).
+\end{equation}
+For a subspace \(W\le F\) and an affine translate \(a_0+W\),
+write \(W^\perp\) for the group of additive characters on \(F\)
+trivial on \(W\). Its order is \(Q/|W|\) and
+\begin{equation}\label{eq:add}
+ 1_{a_0+W}(z)=\frac1{|W^\perp|}\sum_{\lambda\in W^\perp}
+ \lambda(z-a_0).
+\end{equation}
+These identities are just finite-group orthogonality,
+using the fact that any additive character of \(W\) extends
+to \(F\) by extending its \(\F_p\)-linear functional over the
+prime field (characteristic \(p\)).
+
+\begin{lemma}\label{lem:affine}
+If \(a_0\notin W\), define
+\[
+ A=\{a\in W:a_0+a\in U\}.
+\]
+Then
+\[
+ \bigl||A|-|W|/k\bigr|\le\sqrt Q,
+ \qquad
+ |\widehat{1_A}(\phi)|\le\sqrt Q
+ \quad\text{for every nontrivial character }\phi\text{ of }W,
+\]
+with Fourier transform \(\widehat f(\phi)=\sum_{w\in W}f(w)\phi(w)\).
+Also for any linear subspace \(W\), whether or not translated,
+\[
+ |U\cap W|\le |W|/k+\sqrt Q.
+\]
+\end{lemma}
+\begin{proof}
+For nontrivial \(\phi\), extend it to an additive character
+\(\psi\) of \(F\). Combine \eqref{eq:chi} and \eqref{eq:add}
+to express the Fourier coefficient as
+\[
+ \frac{\psi(-a_0)}{k|W^\perp|}
+ \sum_{j=0}^{k-1}\zeta^{-hj}
+ \sum_{\lambda\in W^\perp}\lambda(-a_0)
+ \sum_{z\ne0}\chi^j(z)(\psi\lambda)(z).
+\]
+Every additive character \(\psi\lambda\) here is nontrivial
+because its restriction to \(W\) is \(\phi\). Each inner
+sum has magnitude at most \(\sqrt Q\) by \eqref{eq:gauss}
+and the trivial-character case, yielding the Fourier bound.
+
+For the size estimate take \(\psi=1\). The \(j=0\) term
+contributes exactly \(|W|/k\), since the affine coset avoids
+zero. For \(j\ne0\) the inner sum with trivial additive
+character vanishes, and the remaining terms have magnitude
+\(\sqrt Q\). Their total contribution in absolute value is
+at most \(\sqrt Q\) by the same normalized expansion.
+For \(U\cap W\), the identical argument has constant term
+\((|W|-1)/k\), since \(U\) excludes zero, which proves the
+last upper bound.
+\end{proof}
+
+\section{The three-coset construction}
+\begin{lemma}\label{lem:large}
+If \(\sqrt Q>4q^2k^2\), a Hamilton circuit transversal of
+the \(k\) multiplicative cosets exists.
+\end{lemma}
+\begin{proof}
+The hypothesis implies the span condition in Lemma~\ref{lem:span}.
+Greedily choose \(n-2\) independent vectors from the first
+\(k-3\) distinct cosets: at each step the span of previously
+chosen vectors is proper and the next coset spans \(F\).
+Let \(W\) be their \(\F_q\)-span, dimension \(n-2\), and
+let \(x\in W\) be their sum. Write \(\ell=|W|=Q/q^2\).
+
+Choose \(a_0,b_0\in F\) lifting two linearly independent
+elements of \(F/W\cong\F_q^2\), and let \(c_0=-a_0-b_0\).
+The three quotient classes are nonzero. For the last three
+multiplicative cosets \(U,V,Z\), set
+\[
+ A=\{a\in W:a_0+a\in U\},\quad
+ B=\{b\in W:b_0+b\in V\},\quad
+ C=\{c\in W:c_0+c\in Z\}.
+\]
+By Lemma~\ref{lem:affine}, each set has size at least
+\(\ell/k-\sqrt Q>\ell/(2k)\), and every nontrivial
+Fourier coefficient is bounded by \(\sqrt Q\).
+
+We seek \(a+b+c=-x\). The number \(N\) of such triples
+in \(A\times B\times C\) is
+\[
+ N=\frac1\ell\sum_\phi\widehat{1_A}(\phi)
+           \widehat{1_B}(\phi)\widehat{1_C}(\phi)\phi(x),
+\]
+by additive character orthogonality. Parseval's identity
+\(\sum_\phi|\widehat{1_A}(\phi)|^2=\ell|A|\)
+and Cauchy--Schwarz give
+\[
+ \left|N-\frac{|A||B||C|}{\ell}\right|
+ \le\sqrt Q\sqrt{|A||B|}.
+\]
+The main term is strictly larger than the error because
+\[
+ \frac{|C|\sqrt{|A||B|}}{\ell}
+ >\frac{\ell}{4k^2}=\frac{Q}{4q^2k^2}>\sqrt Q.
+\]
+Thus choose a triple and take the three vectors
+\(a'=a_0+a\), \(b'=b_0+b\), \(c'=c_0+c\).
+They occupy the three remaining multiplicative cosets.
+The first two extend the previous \(n-2\) independent
+vectors to a basis, since their quotient classes are
+linearly independent. The last is the negative of the sum
+of this full basis because \(a'+b'+c'=-x\).
+The resulting transversal is a Hamilton circuit.
+\end{proof}
+
+For every \(n\ge28\) and \(q\ge2\), the inequality of
+Lemma~\ref{lem:large} holds:
+\[
+ q^{(n-4)/2}>4(n+1)^2.
+\]
+At \(n=28,q=2\) this is \(4096>3364\).
+Increasing \(q\) increases the ratio of the two sides; increasing
+\(n\) by one multiplies it by at least
+\(\sqrt2(29/30)^2>1\). For the binary case this proves all
+admissible \(k=n+1\ge29\), including composite values.
+
+\section{A large-field hyperplane construction}
+\begin{lemma}\label{lem:largeq}
+If \(n\ge4\) and \(q\ge2n\), a Hamilton circuit transversal
+of the \(k\) cosets exists (under the divisibility condition).
+\end{lemma}
+\begin{proof}
+The spanning condition holds, since
+\(\sqrt Q=q^{n/2}\ge q^2\ge4n^2>k\).
+Choose a basis by greedily taking one representative
+of each of the first \(n\) cosets, and let \(U\) be the
+last coset. Let \(W_i\) be the \(n\) coordinate hyperplanes
+in this basis. Lemma~\ref{lem:affine} gives
+\[
+ \left|U\cap\bigcup_{i=1}^n W_i\right|
+ \le nQ/(qk)+n\sqrt Q.
+\]
+On the other hand \(|U|=(Q-1)/k\), and the displayed upper
+bound is strictly less than \(|U|\). Indeed \(1-n/q\ge1/2\)
+and \(\sqrt Q\ge4n^2\), so
+\[
+ (1-n/q)Q-1-nk\sqrt Q\ge
+ \sqrt Q\bigl(\sqrt Q/2-n(n+1)\bigr)-1
+ \ge\sqrt Q\,n(n-1)-1>0.
+\]
+Hence some representative of \(U\) has all coordinates
+nonzero in the chosen basis. Those basis vectors and this
+representative form the desired Hamilton circuit.
+\end{proof}
+
+\section{Finite certificates and completion of the proof}
+The cases \(n=1\) and \(n=3\) are inadmissible:
+\(2\nmid 1\), and \(1+q+q^2\) is odd, so not divisible by
+four. For \(n=2\) any three distinct projective line points
+form a circuit, and one can choose one point from each
+coset when \(3\mid q+1\).
+
+It remains to cover the finite exceptional cases not handled
+by either lemma. For \(q=2\), the admissible values of
+\(k=n+1<29\) are
+\[
+ 3,5,7,11,13,17,19,23.
+\]
+The list follows by checking \(2^{k-1}\equiv1\pmod k\) for
+\(2\le k<29\), which the included exact binary checker
+does. Although the primitive-prime ones are already covered
+by Frederickson--Michel, explicit multiplicative-coset
+transversals are supplied for all eight.
+
+For \(q\ge3\), only \(4\le n\le27\), \(q<2n\) need
+consideration. Checking prime powers, the divisibility
+condition, and failure of the triple-construction inequality
+leaves exactly the following seventeen pairs:
+\[
+\begin{array}{c|l}
+ n & q\\\hline
+ 4 & 3,4,7\\
+ 6 & 3,4,5,9,11\\
+ 8 & 8\\
+ 10 & 3,4,5,7\\
+ 12 & 3,4,5\\
+ 16 & 3
+\end{array}
+\]
+The list is itself checked by integer arithmetic, using
+\(q^n>(4q^2(n+1)^2)^2\) as the exact large-rank test.
+
+The provided certificates specify an irreducible polynomial
+over the prime field, a root of order \(k\), and \(k\)
+nonzero field vectors. For the nonbinary cases they also specify
+an element of order \(q-1\). Every certificate checks that:
+the first \(n\) vectors form an \(\F_q\)-basis; all \(k\) sum
+to zero; and the \(k\) powers \(c_i^{(Q-1)/k}\) are exactly
+the successive powers of the stated order-\(k\) root.
+These powers identify the multiplicative cosets, because
+the map \(z\mapsto z^{(Q-1)/k}\) has kernel \(H\).
+
+For completeness, an irreducible polynomial of degree \(d\)
+over \(\F_p\) is certified by the exact tests
+\(\gcd(P,X^{p^i}-X)=1\) for \(1\le i\le\lfloor d/2\rfloor\)
+and \(X^{p^d}\equiv X\pmod P\). A reducible polynomial
+would have an irreducible factor of degree \(i\le d/2\)
+and fail the corresponding gcd test. For \(q=p^s\),
+the chosen element \(\beta\) of order \(q-1\) is in the
+unique subfield \(\F_q\): \(\beta^q=\beta\).
+The certificate checks that its first \(s\) powers are
+an \(\F_p\)-basis of that subfield. Independence of the
+first \(n\) vectors \(c_i\) over \(\F_q\) is then certified
+by verifying that all \(sn\) products
+\(c_i\beta^j\) (\(1\le i\le n\), \(0\le j<s\))
+are linearly independent over \(\F_p\).
+This uses ordinary exact Gaussian elimination.
+
+The included files \texttt{check.py}, \texttt{check\_projective.py}
+and \texttt{projective-certificates.json} contain the entire
+finite data and independent deterministic verifiers (Python standard
+library only). All eight binary and all seventeen nonbinary
+certificates pass, with no random search in verification.
+
+This exhausts every admissible order and field. Each certificate
+and both general constructions give a multiplicative coset
+transversal that is a Hamilton circuit. The translate
+partition of Section 2 proves Theorem~\ref{thm:main}.
+
+\newpage
+\section{The affine counterpart}
+For the full affine geometry \(\operatorname{AG}(n,q)\), the
+points are the vectors \(v\in\F_q^n\), represented by the
+homogenized columns \((v,1)\) in rank \(n+1\).
+Thus a Hamilton circuit has cardinality \(n+2\).
+There is also an exact divisibility criterion in this setting,
+with an entirely additive construction.
+
+\begin{theorem}[Affine geometries]\label{thm:affine}
+For every prime power \(q\) and integer \(n\ge1\),
+\(\operatorname{AG}(n,q)\) admits a partition into Hamilton
+matroid circuits if and only if \(n+2\mid q^n\).
+Whenever this holds, a single Hamilton circuit and its translates
+by an additive subgroup partition all affine points.
+\end{theorem}
+\begin{proof}
+Put \(k=n+2\) and write \(q=p^f\) with \(p\) prime.
+Necessity is by counting points. If admissible, then
+\(k=p^s\) for some \(s\ge1\), with \(s\le n\):
+when \(s=1\) this is immediate, while for \(s\ge2\),
+\(n=p^s-2\ge2^s-2\ge s\).
+Choose an \(\F_p\)-linear functional
+\(\ell:\F_q\to\F_p\) and \(t\in\F_q\) such that
+\(\ell(t)=1\). Use the additive quotient map
+\[
+ \pi:\F_q^n\longrightarrow\F_p^s,\qquad
+ (v_1,\ldots,v_n)\longmapsto
+ (\ell(v_1),\ldots,\ell(v_s)).
+\]
+It is surjective, so its kernel has index \(p^s=k\).
+
+Reserve a nonzero quotient label \(z^*\) not among the
+standard unit vectors \(e_1,\ldots,e_s\) of \(\F_p^s\).
+Such a label exists since the quotient has \(n+1>s\)
+nonzero labels. The remaining \(n\) nonzero labels contain
+all \(e_i\). Lift each label as follows. For a unit label
+\(e_i\), take first \(s\) coordinates \(te_i\) and zero tail.
+For the remaining \(n-s\) labels \(a\), take first \(s\)
+coordinates \(ta\) and distinct standard unit vectors in
+the final \(n-s\) coordinates. These \(n\) lifts
+\(b_1,\ldots,b_n\) form a basis of \(\F_q^n\) by their
+block-triangular coordinate matrix with invertible diagonal
+blocks \(tI_s\) and \(I_{n-s}\).
+
+The sum of all vectors in \(\F_p^s\) is zero when its order
+is at least three: for odd \(p\) pair vectors with their
+negatives, and for \(p=2,s\ge2\) each coordinate equals one
+an even number of times. Consequently the vector
+\(c=-\sum_i b_i\) has quotient label \(z^*\).
+The \(k\) vectors \(0,b_1,\ldots,b_n,c\) represent every
+quotient label exactly once.
+
+Their homogenized columns have rank \(n+1\), since
+\((0,1),(b_1,1),\ldots,(b_n,1)\) are a basis. The sum of
+all \(n+2=p^s\) columns is zero: the first coordinates cancel
+by definition of \(c\), and the final coordinate is zero
+in characteristic \(p\). Thus their unique dependence up
+to scaling has every coefficient equal to one, and they
+form a Hamilton circuit of the affine matroid. Translating
+by the elements of \(\ker\pi\) partitions the affine points,
+since the circuit is a transversal of this additive quotient.
+Each translation is an invertible affine map, preserving the
+matroid circuits.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{fm} B. Frederickson and L. Michel, Circuit decompositions
+of binary matroids, SIAM J. Discrete Math. 38 (2024), 1193--1201.
+\href{https://doi.org/10.1137/23M1587439}{doi:10.1137/23M1587439};
+\href{https://arxiv.org/abs/2306.14236}{arXiv:2306.14236}.
+\bibitem{grwc} B. Frederickson, \emph{Hamilton circuits in binary
+matroids}, Graduate Research Workshop in Combinatorics,
+Milwaukee, 2024, Problem 4.
+\href{https://www.combinatoricsworkshop.org/problem-garden}{Problem garden};
+\href{https://drive.google.com/file/d/1DgQub9gRnKK1SYfHDHplzKZTh5O_3c6f/view}{proposal PDF}.
+\end{thebibliography}
+\end{document}
