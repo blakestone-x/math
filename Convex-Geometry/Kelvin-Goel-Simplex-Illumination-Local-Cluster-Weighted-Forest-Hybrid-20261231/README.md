@@ -16,3 +16,5 @@ All simplex product dimensions are at least two for the stated equality characte
 Primary source: [Goel, Products of Triangles Satisfy Hadwiger's (1957) Illumination Bound in Volume Form for Every Set of Points](https://github.com/david44hello/paper_illumination_volume_bound_simplices/tree/v1), 28 December 2026, and related [random-pairing theorem](https://github.com/david44hello/paper_pair_overlaps_random_illumination/tree/v1).
 
 [Proof PDF](paper.pdf) · [Verification](VERIFICATION.md)
+
+**High-ambient sparse-coordinate companion:** [Universal quadratic-log dimension condition](High-Ambient-Sparse-Faces-Quadratic-Log-Dimension/) covers arbitrary target cardinality and geometry within sparse coordinate supports, or disjoint compatibility components each supported on at most r coordinates. This is a further product factor criterion, not an unrestricted product solution.
