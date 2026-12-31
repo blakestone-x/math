@@ -1,0 +1,5 @@
+# Signed-double boundary compensation and the single-rare-singleton branch
+
+Two related theorems handle length-2d projected zero blocks in C2²⊕C_{2d}, d≥7, with independent exterior parities. The signed-double theorem gives explicit compensation with d−3 ordinary pairs, one special pair and four reserves of doubles B,B,B,−B. The second theorem reduces the entire four-odd-class single-rare-singleton branch to the previous uniform-double case or the new signed-double case, regardless of whether the unique weight-two block is a pair or the quadruple. Its abundance premise is at least two **unit pairs** in every other occupied parity.
+
+Not the full rank-three Emde–Boas problem, arbitrary mixed blocks, multiple rare classes or dependent exteriors. Source [Geroldinger–Wang–Yang 2609.17127v2](https://arxiv.org/abs/2609.17127); classical Savchev–Chen cyclic index-one theorem and earlier boundary/automatic-layer companions credited.
