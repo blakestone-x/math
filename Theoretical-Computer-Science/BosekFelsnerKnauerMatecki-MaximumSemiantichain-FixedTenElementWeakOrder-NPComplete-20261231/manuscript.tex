@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\CS}{\Sigma}
+\title{Maximum semiantichains are NP-complete for a fixed ten-element weak order}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bosek, Felsner, Knauer and Matecki asked for the complexity of maximum semiantichains in products of finite posets. We prove NP-completeness even when one factor is a fixed ten-element weak order and the other has height at most two, planar comparability graph and maximum degree five. The reduction comes from an exact chromatic-sum identity, obtained by repairing the two highest classes of an optimal pseudocoloring. For bipartite graphs of maximum degree at most $r+1$ the identity holds with a weak-order factor consisting of antichain levels of sizes $r,r-1,\ldots,1$.
+\end{abstract}
+\section{Problem and result}
+A unichain in a product of finite posets $P\times Q$ is a chain with one coordinate fixed. A semiantichain is a set containing no two distinct elements in a common unichain. Write $s(P,Q)$ for its maximum size. These are the definitions of Bosek, Felsner, Knauer and Matecki \cite{bfkm}, who ask in Section 4.2 for the computational complexity of maximum semiantichains, minimum unichain coverings and testing equality of the two optimum values. They disprove the general Saks--West equality conjecture. Here we resolve the maximum-semiantichain question, not the covering or equality-decision questions.
+\par
+Given a finite bipartite graph $G=(U\cup W,E)$, orient every edge from $U$ to $W$ and include reflexive relations. This defines a poset $P(G)$ of height at most two: there are no directed paths of two strict edges, so transitivity holds, and its comparability graph is exactly $G$. For $r\ge2$, let $Q_r$ be the weak order formed from disjoint antichain levels $L_1,\ldots,L_r$ of sizes $r,r-1,\ldots,1$, respectively, with every point in an earlier level strictly below every point in a later level. Let $\CS(G)$ denote the chromatic sum, the minimum, over proper colorings $c$ by positive integers, of $\sum_{v\in V(G)} c(v)$.
+\begin{theorem}
+If $G$ is bipartite with maximum degree at most $r+1$, then
+\[
+s(P(G),Q_r)=(r+1)|V(G)|-\CS(G).
+\]
+In particular, deciding whether $s(P,Q_4)\ge b$ is NP-complete when $P$ has height at most two and its comparability graph is planar, bipartite, and has maximum degree at most five. Here $Q_4$ is fixed, with only ten elements.
+\end{theorem}
+
+\section{The packing identity}
+We reproduce the weak-order replacement of \cite[Proposition 3.1]{bfkm} in the required form. For a semiantichain $S\subseteq P\times Q_r$ and $q\in Q_r$, let $S_q=\{p:(p,q)\in S\}$. Each $S_q$ is an antichain in $P$. For distinct levels $L_i,L_j$, the unions of these fibers over the respective levels are disjoint, because different-level elements of $Q_r$ are comparable. Within each level $L_i$ choose a largest fiber $B_i=S_q$, allowing the empty set. Replacing every fiber in $L_i$ by $B_i$ preserves the semiantichain property and cannot decrease size. Conversely any disjoint antichains $B_1,\ldots,B_r$ in $P$ give a semiantichain $\bigcup_i B_i\times L_i$. Therefore
+\begin{equation}
+s(P,Q_r)=\max_{B_1,\ldots,B_r\text{ disjoint antichains}}
+\sum_{i=1}^r(r+1-i)|B_i|.\label{eq:weak}
+\end{equation}
+\par
+For $P=P(G)$, these antichains are independent sets in $G$. Define an $(r+1)$-pseudocoloring to be a map $q:V(G)\to\{1,\ldots,r+1\}$ such that each color class $C_i=q^{-1}(i)$ is independent for $i\le r$, with no constraint on $C_{r+1}$. Write $\tau_r(G)$ for the minimum sum $\sum_v q(v)$. Assigning color $i$ to $B_i$ in \eqref{eq:weak} and color $r+1$ to each remaining vertex, and conversely, gives
+\begin{equation}
+s(P(G),Q_r)=(r+1)|V(G)|-\tau_r(G).\label{eq:pseudo}
+\end{equation}
+The case $r=2$ of this pseudocoloring notion is Definition 2 of \cite{gjkm}.
+
+\section{Repairing the top two classes}
+\begin{lemma}
+For every bipartite graph $G$ of maximum degree at most $r+1$, $r\ge2$, we have $\tau_r(G)=\CS(G)$.
+\end{lemma}
+\begin{proof}
+Any proper coloring by positive integers can be converted to a pseudocoloring by merging all colors at least $r+1$ into the last unconstrained class. This does not increase the sum. Hence $\tau_r(G)\le\CS(G)$.
+\par
+Conversely, take a minimum-sum pseudocoloring. Every vertex of $C_r\cup C_{r+1}$ has a neighbor in each lower color $1,\ldots,r-1$: otherwise moving it to a missing lower color preserves all required independence constraints and strictly decreases the sum. These neighbors are distinct and outside the top two classes. Thus the bipartite graph
+\[
+H=G[C_r\cup C_{r+1}]
+\]
+has maximum degree at most $(r+1)-(r-1)=2$.
+\par
+Each connected component of $H$ is an isolated vertex, a path, or an even cycle. Its largest independent set size equals its larger bipartition-side size: this follows for paths by the matching of alternating edges, for even cycles by a perfect matching, and for isolated vertices directly. Recolor the larger bipartition side of each component with color $r$ and the other side with color $r+1$. Since the old $C_r$ was independent, the number of vertices of color $r$ has not decreased in any component. The contribution to the color sum of a component $J$ is $(r+1)|V(J)|-|C_r\cap V(J)|$, and so has not increased.
+\par
+All edges within $H$ are now properly colored; those from $H$ to its complement meet a lower color, and all other edges were already properly colored. We obtain a proper coloring of sum at most $\tau_r(G)$, proving $\CS(G)\le\tau_r(G)$. This also gives a proper optimum using at most $r+1$ colors.
+\end{proof}
+Combining the lemma with \eqref{eq:pseudo} gives the claimed equality. The exchange works with no assumptions about the number of colors used by a minimum proper coloring beforehand.
+
+\section{Hardness with a constant-size factor}
+Giaro, Janczewski, Kubale and Ma\l afiejski \cite[Theorem 7]{gjkm} prove the NP-completeness of deciding $\CS(G)\le k$ for planar bipartite graphs of maximum degree at most five by a reduction from planar three-dimensional matching. The corresponding journal result is \cite{mgjk}. Given such an instance $(G,k)$, find a bipartition and construct $P(G)$ as above; its strict comparison relation is precisely the oriented input edge set. Take $Q_4$ once and for all with level sizes $(4,3,2,1)$. For $n=|V(G)|$ set $b=5n-k$. By the theorem,
+\[
+\CS(G)\le k\quad\Longleftrightarrow\quad s(P(G),Q_4)\ge b.
+\]
+The product has only $10n$ points, and the reduction is polynomial. If a formulation requires positive thresholds, trivial thresholds are handled directly by fixed yes/no instances.
+\par
+Membership in NP for arbitrary explicitly given finite posets follows by listing a semiantichain and testing all pairs for comparable points with one coordinate equal. Thus the restricted decision problem and the general one are NP-complete.
+\par
+The essential point in this reduction is that partial occupation of the four levels does not permit a false optimum: the unoccupied points are the fifth pseudocolor, and the repair lemma removes any conflicts there with no cost penalty. This avoids a requirement to force occupation by growing the fixed factor as the input graph grows.
+
+\section{Scope}
+The specific factor $V$ of Figure 3 in \cite{bfkm} has levels of sizes $2,1$ (in opposite order if necessary; swapping level order leaves the comparability graph unchanged). For height-two $P=P(G)$, \eqref{eq:pseudo} directly identifies this case with three-pseudocoloring, for which \cite[Theorem 2]{gjkm} already gives a polynomial minimum-cut algorithm. This observation credits that earlier algorithm; it does not resolve the special factor $V$ for arbitrary $P$. We do not determine the complexity of minimum unichain coverings or of testing the Saks--West equality.
+
+\begin{thebibliography}{9}
+\bibitem{bfkm} B. Bosek, S. Felsner, K. Knauer and G. Matecki,
+On the duality of semiantichains and unichain coverings,
+\emph{Order} 33 (2016), 29--38.
+\href{https://doi.org/10.1007/s11083-015-9348-x}{DOI}; \href{https://arxiv.org/abs/1401.1225}{arXiv:1401.1225}, Proposition 3.1 and Section 4.2.
+\bibitem{gjkm} K. Giaro, R. Janczewski, M. Kubale and M. Ma\l afiejski,
+A 27/26-approximation algorithm for the chromatic sum coloring of bipartite graphs,
+\emph{APPROX 2002}, LNCS 2462, 135--145.
+\href{https://eti.pg.edu.pl/documents/174618/23783336/A\%202726-Approximation\%20Algorithm\%20for\%20the\%20Chromatic\%20Sum\%20Coloring\%20of\%20Bipartite\%20Graphs.pdf}{Author PDF}, Definitions 1--2, Theorem 2 and Appendix Theorem 7.
+\bibitem{mgjk} M. Ma\l afiejski, K. Giaro, R. Janczewski and M. Kubale,
+Sum coloring of bipartite graphs with bounded degree,
+\emph{Algorithmica} 40 (2004), 235--244.
+\href{https://doi.org/10.1007/s00453-004-1111-4}{DOI}.
+\end{thebibliography}
+\end{document}
