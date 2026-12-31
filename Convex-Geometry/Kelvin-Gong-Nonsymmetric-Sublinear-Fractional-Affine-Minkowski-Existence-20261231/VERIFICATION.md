@@ -1,0 +1,14 @@
+# Verification
+
+- Exact source read: Gong, arXiv:2612.45766v1, Theorem 1.1 (even sublinear), Lemma 2.1 (comparison to volume), equations (2.20)–(2.23) (measure and support), Theorem 2.7 and Corollary 2.8(1) (weak continuity, including boundary origin), Theorem 3.1 (two-sided Wulff derivative). All constants and scaling exponents checked.
+- Foundational source: Xi–Zhao, *Fractional affine area measures*, accepted JEMS June 2026, direct author PDF, Theorem 1.1, Definition 3.9, Lemma 5.2, and Section 5. Its general strict-interior problem is not entirely resolved by our boundary-permitting conclusion. The ordinary chord translation-max method and sublinear nonsymmetric existence are directly credited to Guo–Xi–Zhao, arXiv:2301.07603v2, Theorems 4.6 and 5.7 and Section 5.
+- Recent adjacent primary sources checked: Zhang 2611.32248v1, exact fractional specialization of its (s,q) chord measures, ordinary and even logarithmic problems; 2612.03414, nonsymmetric discrete logarithmic case p=0. Neither gives the claimed positive sublinear fractional range. The 90-day and older title/source/semantic searches found no exact equivalent, provisional rather than definitive priority.
+- Repository duplication check before preparation: exact pinned live main 7925a1d765d8c73653d915597645a6fa3438fbde, both research indexes, coordination and untruncated relevant recursive trees, no identical source or theorem location identified. Current live publication gate must be rerun.
+- Independent reviewer 1: full analytical PASS. Independently reconstructed the fixed-normal minimizing class, translation maximizer interior argument, raw-slack comparison and two-sided derivative, exact homogeneous normalization, uniform hemisphere margin and uniform comparison polytopes, volume noncollapse and weak continuity.
+- Independent reviewer 2: full analytical PASS, independently checked all discrete and general measure steps, including redundant inequalities, boundary origin and negative q. Neither review assumes the original nonsymmetric ordinary chord result transfers formally without proof.
+- No numerical or formal-compiler claim is required for the theorem. LaTeX compilation and visual PDF check are separate publication actions; not claimed in this record until performed.
+- Scope: full-dimensional convex body with origin contained, discrete case strictly interior, no uniqueness or general strict-interior assertion. Review is independent mathematical checking, not external referee acceptance.
+
+Root independently reconstructed the proof and checked primary source Thm3.1 (raw Wulff derivative), Cor2.8(1) (boundary origin continuity), and Lem2.1; full analytical PASS.
+
+Standalone 5-page PDF compiled twice and visually inspected. Prior search as of December 31, including latest 90 days (October 2–December 31) and older sources, no exact matching theorem found within the claimed new scope. External peer review and absolute priority pending.
