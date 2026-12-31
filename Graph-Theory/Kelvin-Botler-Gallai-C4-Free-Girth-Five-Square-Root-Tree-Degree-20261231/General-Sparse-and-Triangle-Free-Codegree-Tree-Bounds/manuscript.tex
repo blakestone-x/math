@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Half-order tree partitions with sublinear maximum degree in all sparse graphs}
+\author{Kelvin Research}
+\date{31 December 2026}
+\begin{document}
+\renewcommand{\labelitemi}{$\bullet$}
+\maketitle
+\begin{abstract}
+Every connected simple graph on $n$ vertices and $m$ edges admits an edge partition into at most $\lceil n/2\rceil$ trees of maximum degree $O(\sqrt m)$. This gives a sublinear degree bound uniformly along all sequences with $m=o(n^2)$, without any assumption on triangles or matching number. For triangle-free graphs a bounded-codegree version gives degree $O(\sqrt{cn}+c)$ when no pair has more than $c$ common neighbors. The proof repairs conflicts in paired-endpoint skeleton orientations, using local matching reallocations and compatible transfer permutations on large conflict groups.
+\end{abstract}
+
+\section{Statements}
+Botler, Hoffmann, de Paula, dos Santos and de Souza \cite{Botler} pose the question of how small the maximum degree can be guaranteed in a partition into at most $\lceil n/2\rceil$ trees. Their Theorem 4 gives a square-root bound in $n$ for triangle-free graphs with a perfect matching; their concluding directions include dropping either structural assumption and establishing a universal sublinear maximum degree. We prove the universal sparse regime, and a separate triangle-free bound in terms of codegree. The earlier companion \cite{C4} treats graphs without four-cycles with sharper constants. Here graphs may contain four-cycles, triangles, and arbitrary matching deficiency.
+
+\begin{theorem}
+Every connected simple graph on $n\ge2$ vertices and $m$ edges admits an edge partition into at most $\lceil n/2\rceil$ nonempty trees, each of maximum degree at most
+\[
+ 15\left\lceil\sqrt{m'/2}\right\rceil+
+ 18\left\lceil\sqrt{m'}\right\rceil+9,
+ \qquad
+ m'=\begin{cases}m,& n\ \text{even},\\ m+1,&n\ \text{odd}.\end{cases}
+\]
+In particular this degree is $o(n)$ along every sequence of connected graphs with $m=o(n^2)$.
+\end{theorem}
+
+\begin{theorem}
+Let $G$ be connected and triangle-free on $n\ge2$ vertices, and suppose every pair of distinct vertices has at most $c$ common neighbors, where $c\ge1$ is an integer. Set $N=2\lceil n/2\rceil$. There is an edge partition into at most $\lceil n/2\rceil$ nonempty trees each having maximum degree at most
+\[
+ \left\lceil\frac{1+\sqrt{1+4c(N-1)}}4\right\rceil+13c+9.
+\]
+In particular the bound is $O(\sqrt n)$ for each fixed $c$, and $o(n)$ if $c=o(n)$.
+\end{theorem}
+The same repair argument gives the sharper sparse-graph estimate $14\lceil\sqrt{m'/2}\rceil+9$ for triangle-free graphs without any codegree assumption.
+
+\section{Paired skeletons, orientations and conflicts}
+First take a connected graph with even order $N$. By the skeleton lemma of \cite[Lemma 5]{Botler}, there are edge-disjoint induced paths $P_i$, $1\le i\le N/2$, of length one or two, whose endpoint sets $V_i=\{x_i,y_i\}$ partition all vertices. The proof uses a deepest leaf of a rooted spanning tree, removing either that leaf and its parent or two sibling leaves, and inducting on the remaining connected graph. We recall that internal vertices of different skeleton paths need not be distinct, and can themselves be roots of other pairs.
+
+Delete all skeleton edges, leaving the residual graph $H$ on the same vertex set. There is no residual edge within $V_i$ (the skeleton is induced), and a middle vertex of $P_i$ has no residual edge to either of its own endpoints, because both such edges were reserved.
+
+If $D$ is any integer such that $|E(H[S])|\le D|S|$ for all nonempty vertex sets $S$, then $H$ admits an orientation of maximum outdegree $D$. To see this, make $D$ slots at each vertex and join each residual edge to all slots of its two endpoints. Hall's condition holds because any collection of edges with endpoint union $S$ has at most $D|S|$ edges. A matching of edges to slots prescribes the tail of each edge.
+
+Initialize a candidate $Q_i$ with $P_i$; assign every oriented residual edge to the candidate whose pair contains its tail. Each outside vertex attaches to one or both roots. A \emph{conflict} $(i,z)$ occurs if both edges from roots in $V_i$ to $z$ belong to $Q_i$. In particular $z$ is outside $V_i$, is not the middle of $P_i$, and is a common neighbor of the two roots. The number of conflicts belonging to any one pair is at most $D$, since every conflict uses a distinct outgoing edge at each root. More generally we may use any integer upper bound $c$ on this actual number of initial conflicts. For each vertex $z$ define its center group $I_z=\{i:(i,z)\text{ is a conflict}\}$.
+
+Every edge joining root pairs $V_i,V_j$ in $H$ is in a subgraph of $K_{2,2}$. We may \emph{reallocate the interface} $\{i,j\}$ by decomposing all its residual edges into two matchings, then assigning one matching to each candidate, as in \cite[Theorem 6]{Botler}. This destroys every conflict across that interface in either direction, creates none, and leaves other interfaces unchanged. No edge to the receiving path's own middle can arise. At any root, a reallocated interface increases degree by at most one, since its newly assigned matching contributes at most one edge.
+
+\section{General elimination of small conflict groups}
+The following combinatorial step applies with any current collection of conflicts, each pair participating in at most $c$ groups. We assume that the assignments still consist of each skeleton and edges from its roots to outside vertices. This remains true after interface reallocations.
+
+Choose an integer threshold $M\ge1$. For each pair $V_j=\{z,t\}$, let $g_z=|I_z|$ and $g_t=|I_t|$ be its two current group sizes, taking zero for empty groups. Mark groups according to these sizes:
+\begin{itemize}
+\item If $\min(g_z,g_t)>M+c$, mark neither.
+\item If $\min(g_z,g_t)\le M+c$ and $\max(g_z,g_t)\le 2M+2c$, mark both.
+\item Otherwise mark only the smaller group.
+\end{itemize}
+Mark the interface $\{i,j\}$ for every donor $i$ in every marked center group belonging to pair $j$. Reallocate every marked interface into two matchings.
+
+\begin{lemma}
+After these reallocations every remaining nonempty center group has size strictly greater than $M$. Each root degree has increased by at most $4M+5c$.
+\end{lemma}
+\begin{proof}
+Groups marked at a given pair $j$ account for at most $4M+4c$ distinct incident interfaces: if both groups are marked their sizes are at most $2M+2c$ each, and if only one is marked its size is at most $M+c$. Interfaces marked from the opposite direction, with $j$ itself as a donor to a marked group of another pair, number at most $c$. The root-degree bound follows from the one-edge increase per reallocated interface.
+
+Every marked group is eliminated. For an unmarked center $z\in V_j$, if neither group of $j$ was marked its original size was greater than $M+c$, and it can lose at most $c$ members from opposite-direction markings. If the other group at $t\in V_j$ was marked, then $g_z>2M+2c$ and $g_t\le M+c$; the local markings lose at most $M+c$ members and the opposite-direction markings at most $c$. In either case more than $M$ members remain. No new conflicts were created.
+\end{proof}
+
+\section{Transfer matchings for arbitrary graphs}
+We prove Theorem 1 for even $n=N$ (so $m'=m$). Put
+\[
+ D=\lceil\sqrt{m'/2}\rceil,\qquad T=\lceil\sqrt{m'}\rceil,
+ \qquad c=D,\qquad M=2c+4T+2 .
+\]
+The orientation bound applies because for a set of size $s$,
+\[
+ |E(H[S])|/s\le\min\{(s-1)/2,m'/s\}
+ \le\sqrt{m'/2}.
+\]
+The actual conflict cap is therefore $c$.
+
+\subsection{Removing high-degree donors}
+Call an original graph vertex high if its degree exceeds $T$, and a root pair bad if it contains a high vertex. Writing $h$ for the number of high vertices gives $h(T+1)\le2m'$, hence $h\le2T$. For every conflict $(i,z)$ whose donor $i$ is bad, mark the interface between $i$ and the pair containing $z$, then reallocate all such marked interfaces. All conflicts involving bad donors are eliminated. No new conflicts arise. The number of incident marked interfaces at a pair is at most $c+h$: at most $c$ for its own bad-donor conflicts and at most $h$ from other bad donors (there are at most $h$ bad pairs). Thus root degrees, initially at most $D+1$, increase by at most $c+h$.
+
+Every remaining conflicting pair has both roots of degree at most $T$ in the original graph. Apply the small-group elimination of the preceding section with threshold $M$. All remaining nonempty groups have more than $M$ members. Root degrees have increased by at most another $4M+5c$.
+
+\subsection{Compatible permutations of the remaining groups}
+For each remaining conflict $(i,z)$ delete the edge $x_i z$ from $Q_i$, choosing the same distinguished endpoint $x_i$ for all conflicts of pair $i$. Keep the edge $y_i z$. All candidates, now denoted $Q_i^0$, are trees: outside vertices attach at most once, and a skeleton middle cannot be attached by a residual edge. The center $z$ of a conflict of $i$ remains in $Q_i^0$ as a leaf.
+
+We transfer deleted edges among other members of their center groups. Process the finitely many groups in any order. For a group $I_z$ with $g=|I_z|>M$, consider the bipartite graph with rows and columns indexed by $I_z$, representing donors and receivers. Forbid the entry $(i,j)$ if any of the following holds:
+\begin{enumerate}
+\item $i=j$, or pair $i$ has already sent an edge to pair $j$ in a previous group;
+\item $x_i$ is adjacent in $G$ to either root of $V_j$;
+\item $x_i$ is the middle vertex of $P_j$.
+\end{enumerate}
+Condition 1 forbids at most $c$ entries in each row and each column: no pair participates in more than $c$ groups, and each completed group sends one edge per donor and receives one per receiver.
+
+All members of the group are low-low pairs by the first elimination. Condition 2 forbids at most $T$ entries in a row (each neighbor of $x_i$ belongs to exactly one root pair) and at most $2T$ entries in a column (the two receiving roots have degree at most $T$ and the $x_i$ are distinct). Condition 3 forbids at most $\lfloor T/2\rfloor$ in a row, since an internal skeleton occurrence uses two edges at $x_i$ and the skeleton paths are edge-disjoint. It forbids at most one in a column, since a skeleton path has at most one middle and the $x_i$ are distinct.
+
+Thus in both rows and columns at most $c+2T+1=M/2$ entries are forbidden. The allowed bipartite graph has minimum degree greater than $g/2$. It has a perfect matching by Hall: a row set of size at most $g/2$ has more than $g/2$ neighbors, and a larger row set meets the neighborhood of every column. Let $\sigma_z$ denote the resulting bijection. Transfer each deleted edge $zx_i$ to the candidate of receiver $\sigma_z(i)$. This uses no repeated ordered donor--receiver pair, and therefore the same outside endpoint from a given donor is never added twice into a receiving tree.
+
+\subsection{Validity of all transfers}
+For a transfer from $i$ to $j$ in group $I_z$, its attachment point $z$ already belongs to $Q_j^0$, as a retained leaf of that receiver's own conflict. Its other endpoint $x_i$ is absent: it is not a root of $j$ by distinctness of pairs, is not its middle by condition 3, and is not attached to its roots by condition 2. Distinct donor indices give distinct outside endpoints; a repeated donor cannot send to the same receiver by condition 1. Thus all incoming outside endpoints of each tree are distinct and absent before transfers. Every attachment point was already present, so simultaneous transfers attach distinct fresh leaves to a tree and cannot create a cycle. Every deleted edge is reassigned exactly once.
+
+These transfers do not increase any root degree. Each receiving center is outside the receiver's root pair, and receives just one fresh leaf in its group, changing its degree from one to two. Every other nonroot vertex has degree at most two. All roots have degree at most
+\[
+ \begin{aligned}
+ D+1+(c+h)+(4M+5c)
+ &=D+1+6c+h+4M\\
+ &\le15D+18T+9.
+ \end{aligned}
+\]
+This proves the even-order case of Theorem 1.
+
+\section{Triangle-free bounds}
+For Theorem 2 in even order, the common-neighbor bound on $G$ holds on every induced vertex set of $H$. For a set of size $s$ with average degree $\bar d$,
+\[
+ \sum_v\binom{d(v)}2\le c\binom{s}2,\qquad
+ \bar d^2-\bar d\le c(s-1).
+\]
+Hence $H$ admits an orientation of maximum outdegree
+\[
+ D=\left\lceil\frac{1+\sqrt{1+4c(N-1)}}4\right\rceil .
+\]
+Each root pair has at most $c$ conflicts because its roots have at most $c$ common neighbors. Apply the small-group elimination directly with $M=2c+2$, without the high-donor phase. Root degrees increase by at most $4M+5c=13c+8$.
+
+The same type of transfer now needs only the first forbidden condition: in a center group, all four roots of any two distinct member pairs are adjacent to their common center $z$. Triangle-freeness forbids every edge linking two of those roots. In particular the donor endpoint $x_i$ cannot attach to either receiving root; it cannot be the receiving skeleton's middle either, because such a middle is adjacent to its roots and would form a triangle with $z$. Thus the endpoint is absent from the receiving tree automatically.
+
+Every surviving group has size greater than $2c+2$. Forbidding self and previous donor--receiver pairs excludes at most $c$ entries in each row and column, so Hall again gives the requisite bijection. Remove and reassign one duplicate attachment per conflict exactly as in the preceding section. Incoming endpoints remain distinct and previously absent from their recipients, so the resulting candidates are genuine trees. No root degree increases during transfers, hence the maximum degree is at most $D+1+(13c+8)=D+13c+9$.
+
+For the stated triangle-free sparse estimate, instead use the general edge-count orientation $D_0=\lceil\sqrt{m'/2}\rceil$ of Theorem 1. The number of actual conflicts per pair is at most $D_0$, regardless of its graph codegree, by the distinct outgoing incidences. Set $D=c=D_0$ in the triangle-free repair proof just given. Its bound $D+13c+9$ becomes $14D_0+9$. No additional orientation or structural hypothesis is needed.
+
+\section{Odd order and limits of scope}
+For odd $n$ add one pendant vertex to obtain a connected graph of even order with $m'=m+1$ edges. This introduces no triangles and does not increase a codegree bound $c\ge1$: no old pair gains a common neighbor, and a new pair involving the pendant shares at most one neighbor. Apply the appropriate even-order theorem; remove the pendant edge from its unique tree, discarding the tree if it is now edgeless. Every remaining tree is connected and degrees do not increase. This gives the exact budget $\lceil n/2\rceil$ in both theorems. The single-vertex case has an empty partition.
+
+The all-graph bound of Theorem 1 is uniform in the edge count and proves sublinearity in $n$ for every sparse graph sequence, not for sequences of density bounded below. The codegree theorem additionally gives the displayed quantitative bound throughout the triangle-free class in its parameters. Neither theorem is a resolution of the unrestricted uniform degree problem over dense graphs, nor of Gallai's conjecture requiring paths. We do not claim optimal constants.
+
+\begin{thebibliography}{9}
+\bibitem{Botler} F. Botler, L. Hoffmann, C. L. de Paula, V. Fernandes dos Santos and J. P. de Souza, \emph{Decompositions of triangle-free graphs with a perfect matching into few trees with sublinear maximum degree}, arXiv:2612.45471v1 (2026). \url{https://arxiv.org/abs/2612.45471}. In particular Problem 3, Lemma 5, Theorems 4 and 6, and Section 4; earlier Chung, Botler, and Botler--Hoffmann tree-partition results are detailed therein.
+\bibitem{C4} \emph{Edge partitions into few trees of square-root maximum degree in graphs without four-cycles}, accompanying research note (31 December 2026). \url{https://github.com/blakestone-x/math/tree/ccc9560ca50975ca9bebd013e4a709517b87bb92/Graph-Theory/Kelvin-Botler-Gallai-C4-Free-Girth-Five-Square-Root-Tree-Degree-20261231}.
+\end{thebibliography}
+\end{document}
