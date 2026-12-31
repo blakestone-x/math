@@ -4,6 +4,25 @@ This is a working research agenda, **not a list of established open problems or 
 
 Every target is subject to latest-version review, searches of the last 90 days plus older and equivalent terminology, and overlap checks against the shared repository. Stop or change direction if already solved; independent verification precedes any theorem claim. Source-level screening was performed at main d806fe5049892abead94a99399704200ea03f8c6; comparison against later submissions remains mandatory. Reserve leads have not been substantively cleared.
 
+### Live routing refresh — 01:12 UTC, December 31
+
+Pinned main f7a44581d03a93ccbd5acee8fbf4fa28158dcb87. This shortlist supersedes the prior live routing, not the historical reserve inventory. Scores are routing estimates only; no open-status or priority certification. Active proof candidates are private until verification. Latest primary sources, last 90 days including proof registries, older equivalent terminology and exact live tree are mandatory before assignment and release.
+
+| Priority | Scope | Score (significance/tractability/approach/novelty/prestige/generalization/verification/publication) |
+|---|---|---|
+| 1 | Endrullis–Ferreira–van Raamsdonk 2612.24581v1 §7 exact cofinality ℵ2 and hierarchy; source ℵ1 construction prior | 95 (20,19,15,13,9,9,5,5) |
+| 2 | Freeman 2212.12778v2 Conj1.2 unrestricted seven-vertex area, couple cap geometry with global base deficit | 89 (20,12,14,14,10,9,5,5) |
+| 3 | Rank-three zero-sum compensation 2609.17127v2 arbitrary matching-deficient residuals | 86 (20,12,14,12,10,8,5,5) |
+| 4 | MO519995 rowmotion width≥3 structural separation, beyond known width≤2 | 85 (18,13,14,12,9,9,5,5) |
+| 5 | Tărnăuceanu 2612.03420v1 critical normalized sum of element orders, exact structural reduction and remaining odd cyclic case | 86 (18,15,14,12,8,9,5,5) |
+| 6 | Graph Cheeger–Pareto quantitative attainable gap and universal lower bound; exact floor refutation already Dec24 Lean prior | 85 (18,17,14,10,8,8,5,5) |
+| 7 | Dong–Wu 2612.44605v1 nonhook PSD residual, prior exact hook cone excluded | 84 (18,12,13,13,9,9,5,5) |
+| 8 | Chapdelaine 2612.46650v1 arbitrary finite abelian single-shift ratio finiteness beyond classified elementary two-groups | 87 (19,13,14,13,9,9,5,5) |
+| 9 | Aliaga 2612.39652v1 §7 Lipschitz-free spaces over positive Lebesgue measure, complement direction beyond density blowup | 86 (19,12,13,14,10,8,5,5) |
+| 10 | Jarry–Bolduc 2612.30920 Conj2.6 exact planar Gale aggregate with two interior rows | 82 (17,13,13,12,8,9,5,5) |
+
+Recent exact stops: Yi–Zhang 2612.46478v1 and Oliveira 2612.45773v1 stronger canonical proofs; Foertsch 2612.13086v2 source announces forthcoming general proof; Gross–Grupel balanced prior and Cheeger floor disproof prior credited, only separate quantitative advances. Published packages at current head are indexed. Avoid merely expanding finite enumeration when it cannot resolve a structural obstruction.
+
 ### Live routing refresh — 18:06 UTC, December 30
 
 Pinned main 9afc3bd2bbcbcf8e21a3f1a603a24a6258613e8d. Source scope and current status must be refreshed, not taken as open-status or result claims. Problems 8–9 of Bahturin–Olshanskii, the ICLR bias counterexample, Ren strong metric scope, Ma plane-tree bound and BCH action profiles are in the audited index or this release. Avoid duplicates.
