@@ -9,3 +9,5 @@ A second theorem identifies the sharp population-centering threshold. The finite
 The linear Li–Lunde CLT and Parise–Ozdaglar graphon equilibrium convergence are credited. This does not cover discontinuous threshold responses or unbounded graphons.
 
 [Manuscript PDF](manuscript.pdf) · [LaTeX source](manuscript.tex)
+
+**Stronger degree range:** [Expectation-centered nonlinear CLT for every diverging expected degree](../Lunde-NonlinearGraphonEquilibrium-AllDivergingDegrees-QuantitativeCLT-20261231/README.md), including sublogarithmic degrees and an explicit L² error bound. The deterministic population-centering obstruction remains as stated here.
