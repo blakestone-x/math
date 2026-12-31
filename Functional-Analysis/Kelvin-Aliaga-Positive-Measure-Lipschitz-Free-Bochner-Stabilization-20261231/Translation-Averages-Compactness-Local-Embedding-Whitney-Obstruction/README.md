@@ -1,0 +1,7 @@
+# Translation averages on Euclidean Lipschitz-free spaces
+
+For any finite real signed Radon measure, the translation-average operator on the free space of every positive-radius Euclidean ball is compact exactly when it is weakly compact, exactly when the measure is absolutely continuous. It is bounded below on **some** ball exactly when the measure has a nonzero atom, with a complemented image on sufficiently small balls. An exact atomic-mass upper bound on the lower modulus also holds. For closed nowhere dense (M), composition with a projection onto its free space that is locally compact off (M) prevents embedding on every ball for **all** finite signed averaging measures; standard Whitney sampling projections have that property.
+
+This is a structural obstruction to fixed translation averaging in the [Aliaga positive-measure problem](https://arxiv.org/abs/2612.39652), distinct from the [pinned Bochner-stabilized result](https://github.com/blakestone-x/math/tree/135d9f11b7ec06300e947d8dfa58cb5f8439a9e2/Functional-Analysis/Kelvin-Aliaga-Positive-Measure-Lipschitz-Free-Bochner-Stabilization-20261231). It does not decide the original unamplified isomorphism question. The Cúth–Kalenda–Kaplický quotient, De Philippis–Rindler singular-polar theorem, Wiener averaging and Whitney extension are explicitly credited classical ingredients.
+
+[Manuscript](manuscript.pdf) · [LaTeX](manuscript.tex) · [Verification](VERIFICATION.md)
