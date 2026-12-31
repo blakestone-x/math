@@ -1,0 +1,11 @@
+# Verification
+
+Two independent mathematical reviewers independently reconstructed and passed both universal local-resampling limit and exact crossover asymptotics. No numerical experiments or formalization.
+
+1. Use existing strong compact microscopic tangent with weight one in fixed interior and moving-boundary diverging-ratio regimes; the two independent strip sheets share the actual exterior. Joint compact local response distribution follows strong density convergence and arbitrary measurable near-set functional, not a continuity assumption.
+2. Uniform all-order response moments from prior global proof transfer to every fixed limiting localized response, independently of cutoff. Increasing local sets exhaust every finite coordinate pair. Monotone convergence after subtracting the diagonal value proves finite unrestricted limit and all finite moments. Dominated convergence yields joint Lp cutoff removal.
+3. Actual relative-radius and dyadic localization errors vanish in ordinary Lp for the resampled pair; no explained-variance covariance scale needed. Subsequences of temporal placements tend to interior or either boundary, all yielding the same universal pair. Reflection sends Brownian sign and transposes sheet, preserving reference law.
+4. Independent strip replica identity gives resampling variance coefficient half expected squared pair difference. The limiting conditional response dominates a sheet diagonal value of unbounded upper support independently of exterior; hence conditional variance positive, finite by moments.
+5. Exact large-ratio constants follow diagonal selection: for arbitrary diverging ratio sequence, at each fixed ratio choose strip width sufficiently small that its prior finite-ratio approximation errors meet the prescribed ratio-dependent vanishing threshold and its distance tends to zero. Apply the joint moving-boundary exact theorem and resampling theorem, then transfer to crossover function values. No uniformity of the earlier finite-ratio theorem was assumed.
+
+All predecessor manuscripts credited by immutable links. Scope: one fixed passage, diverging relative distance, universal resampling distribution and exact crossover coefficient limits, no multi-geodesic covariance, numerical constants or rates. External priority and review pending.

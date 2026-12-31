@@ -28,3 +28,9 @@ Source: [Zoe Himwich, arXiv:2612.49129v1](https://arxiv.org/abs/2612.49129v1), T
 [Exact diverging-ratio boundary grouped variance and Gaussian limit](Exact-Moving-Boundary-Grouped-Density-Gaussian-Limit/README.md).
 
 [Exact density-square variance for C1 and locally smooth observables](C1-Piecewise-Smooth-Exact-Density-Square/README.md).
+
+[Universal local resampling law and exact infinite-ratio constants](Universal-Local-Resampling-Exact-Infinite-Ratio-Crossover/README.md).
+
+[Stable independence of the all-interval functional Gaussian limit](Stable-All-Interval-Gaussian-Independence/README.md).
+
+[Grouped multivariate finite-ratio boundary crossover](All-Endpoints-Finite-Ratio-Grouped-Crossover/README.md).
