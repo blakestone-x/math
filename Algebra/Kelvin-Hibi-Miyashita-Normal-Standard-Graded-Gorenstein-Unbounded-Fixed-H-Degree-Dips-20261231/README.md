@@ -1,0 +1,7 @@
+# Normal standard graded Gorenstein domains with unbounded central dips
+
+For every fixed integer h-degree s≥8, every characteristic-zero field K, and arbitrary integer m>s, the paper constructs a geometrically normal two-dimensional standard graded Gorenstein domain with isolated vertex singularity, whose Hilbert numerator has central coefficients (m+2)2^(m+s)+binom(m+s,i)+binom(m+s,s−i) for 3≤i≤s−3. The central decrease grows without bound as m increases, for both even and odd s. The proof checks geometric normality by the Jacobian, standard Veronese generation by explicit degree grouping, and the Hilbert coefficients by a residue-class identity. No computer algebra proof is required.
+
+Hibi–Miyashita arXiv:2612.20699v2 already disproved the original unimodality conjecture; their single normal example and weighted CI mechanism are explicitly credited. This is the uniform all-s≥8 infinite normal family with arbitrary absolute decrease, not a new proof of that conjecture, a minimum normal h-degree claim, or a relative dip claim.
+
+Run the dependency-free diagnostic `node checker.js`: 500 families, 7,500 central coefficients, 10,500 symmetry comparisons. Internal independent analytic reviews passed; no external refereeing or formalization is claimed.

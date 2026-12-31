@@ -1,0 +1,5 @@
+# Critical oriented FPP contact quantile bounds via survival averages
+
+This companion sharpens the two quantile inputs of Michael Spece's recent planar undirected first-passage percolation critical-contact theorem (arXiv:2612.47192v1). With height n fixed by the source's critical right-edge scale, B_n=ceil E R_n^+, and S(k)=sum of single-arm critical survival probabilities through k, the lower argument becomes c/sqrt(n S(B_n)) and the upper argument C sqrt(S(B_n)/B_n). The lower argument is polynomially larger than the original 1/n. The proof applies the known adaptive entropy comparison of Dewan–Muirhead to the critical oriented crossing exploration and keeps average survival probabilities in the source's randomized separator revealment.
+
+Scope: finite-mean edge times, minimum 1 and critical mass at one; assumes the source's stated width and scale estimates and applies its geometric passage-time transfers. This neither independently proves the recent preprint's novel variance statement nor resolves the critical exponent or KPZ. Two internal nonauthor analytic checks passed; independent external peer review remains open.

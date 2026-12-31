@@ -1,0 +1,5 @@
+# Verification
+
+The complete binary Schur completion for nonsingular form passed two independent cold mathematical reconstructions. A separately derived radical-quotient extension treats singular forms with exactly one negative eigenvalue, and negative semidefinite Schur complements, yielding the same rank bound without nonsingularity. Direct BBO Reznick theorem and earlier local two-power correction were checked; Oneto–Ventura survey Question 7 is credited. Exact Frobenius basis, Hankel functional, determinant relation, Lorentz polarity and boundary-rank arguments were reviewed. The singular extension received two independent full mathematical passes, including the radical quotient and common-nullspace splitting; one of the nonsingular reviewers independently contributed a parallel derivation and is not counted as a cold verifier of the singular addition. The closure-only semidefinite observation is explicitly marked as approximation, not exact rank. Exact final manuscript fidelity pending.
+
+No absolute novelty claim or external peer review. This is a sufficient rank-seven criterion, not a universal classification.

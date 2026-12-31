@@ -1,0 +1,5 @@
+# Verification
+
+Two nonauthor mathematical reviewers independently checked the critical-strip entropy transcript and correct direction of expected query count; strict quantile cutoff for atoms; monotone survival-sum estimates in both crossing orientations; conditional resampling Fourier variance; fixed high-probability tolerance (not an unwarranted vanishing claim); source's unchanged undirected strip traversal and good-block transfer; and logarithmic consequences for conditional power quantiles.
+
+Direct source arXiv:2612.47192v1 Theorem 6, §5.1 and equation (1) checked, with Duminil-Copin–Tassion–Teixeira critical box-crossing and Dewan–Muirhead arXiv:2102.12123v2 Proposition 1.21 explicitly attributed, alongside Schramm–Steif and Damron–Kubota. The argument uses the source's stated recent width-ratio estimates, not an independent proof thereof. Exact canonical and rolling older prior check performed; no definitive priority claim. No computational extrapolation or external certification.
