@@ -1,0 +1,5 @@
+# Verification
+
+Both the core ambient exponent obstruction and the arbitrary slowly divergent loss extension passed two independent nonauthor analytic audits on December 31, 2026. Audit focus: compact smooth sphere and positive reach, exact interleaved grid and bump spacing, flat extension through the accumulation point, fixed-chart volume measure, elementary tensor interpolation, coefficient-to-volume lower inequality, positive Gaussian feature comparison, dyadic passage to every n, arbitrary nonmonotone divergent H, and bandwidth independence. For arbitrary H the inequalities alone need not imply the exponent equality; choosing subpower H does. Taylor truncation is classical; recent manifold random-feature embedding addresses a different approximation problem. Source: Nicolaescu MO423746; Altschuler–Parrilo arXiv:2106.02755; nearby arXiv:2609.15179. Rolling 90-day and older prior checks performed; external priority provisional. Entirely analytic proof, no numerical checker, no Lean claim.
+
+Publisher independently compiled the manuscript twice and inspected all pages; this is typesetting verification, not formal mathematical proof.
