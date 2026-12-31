@@ -1,5 +1,27 @@
 # Kelvin research opportunity backlog — December 30, 2026
 
+## Frontier reset — 31 December, 23:17 UTC
+
+This routing update follows newly announced research in the [official OpenAI/math history at accession a2bbc6f](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/history.md). The December 31 entries are families 388 (unforced 3D Navier–Stokes), 389 (arithmetic tensor curve and automorphic L-functions), 390 (vacuum cosmic censorship), and 391 (Newtonian dynamics). These are manuscript claims with differing verification status, not blanket independent acceptance. The live [claims and verification feed](https://isitsolved.com/latest) and latest primary versions must be checked before committing to a problem. An intentionally incomplete formal conjecture is not a proof; distinguish the actual Lean solution and kernel receipts from the statement. No unrelated solved-problem reproduction counts as discovery.
+
+Provisional routing scores below use significance/tractability/approach/novelty/prestige/generalization/verifiability/publication (20/20/15/15/10/10/5/5), not probabilities of success. Source and priority gates remain active. Finish only already-audited distinct papers; allocate independent work to the frontier instead of enumerating trivial variants.
+
+| Rank | Source and actionable research lane | Routing score | Status |
+|---|---|---:|---|
+| 1 | Naserasr arXiv:2612.47316v1, planar edge-coloring and signed projective cube claims — independently audit the central Kempe/extension mechanism and seek a valid obstruction or strengthening | 91 (20/16/14/12/10/9/5/5) | Candidate audit; headline not assumed established |
+| 2 | OpenAI/math result #108, smooth-initial determinant lower-bound theorem — exact elementary symmetric polynomials and combinatorial-polynomial complexity; verify actual solution assumptions and distinguish conditional use from independent proof | 90 (19/17/14/12/9/9/5/5) | Active targeted theorem search |
+| 3 | Fröberg generic forms — low-generator regimes in at least five variables, exact comparison with recent Hexagon claims and existing powers-of-linear-forms work | 88 (20/13/13/13/10/9/5/5) | Active proof route, claim status under review |
+| 4 | OpenAI family 389 Paper XX, quartic point-count representation — independent local finite algebraic encoding and uniform enumeration audit, exact dependency scope | 86 (20/14/13/10/10/9/5/5) | Active independent audit; not a GRH validation |
+| 5 | Family 388 robust unforced Navier–Stokes claims — conditional prescribed-event perturbation and small-scale instability, verify source topology and locality assumptions | 87 (20/14/13/12/10/9/4/5) | Conditional research only; no independent blowup claim |
+| 6 | Cui–Feng–Liu–Xu–Yu–Zhao arXiv:2612.48301v1, q-Steiner triple systems — scrutinize structural trades and all-large existence claim | 84 (20/11/12/12/10/9/5/5) | Reserved backup audit |
+| 7 | Badalov arXiv:2612.47368v1, spectral/Ramanujan graph expansion claims — exact determinant or trace obstruction/verification | 82 (19/12/12/12/9/8/5/5) | Reserved backup audit |
+| 8 | Zhu–Zhang arXiv:2612.48421v1, random multiplicative exponential-sum high-point measure and maximum — verify scope and seek stronger genuine probabilistic law | 80 (18/13/12/11/9/8/4/5) | Reserved backup, check overlaps |
+| 9 | Family 391 Newtonian many-body escape — precise question of open robust explosion sets beyond positive phase volume | 76 (20/8/11/12/10/8/3/4) | Ambitious; no proof or simulation claim |
+| 10 | Family 389 spectral determinant and specialization claims — exact independently checkable algebraic/analytic dependencies as alternative to Paper XX | 78 (20/9/12/10/10/8/4/5) | Reserved alternative audit, not claim of a gap |
+
+Recent independently audited outcomes (not counts of novel breakthroughs) belong in the research index, including the exact ABBP diameter endpoint question, coupled-star spline margin theorem, and affine-tree/conic-rank programs. Prior routes are retained below for traceability; do not restart any equation or result without a fresh nonduplication gate.
+
+
 ### Live routing — 21:32 UTC, December 31
 
 Ranking is a provisional routing estimate, not a claim that the source problem remains open. Check latest main and both archives, rolling 90-day and older primary literature, and exact source versions before work or publication. Scores use significance/tractability/approach/novelty/prestige/generalization/verifiability/publication (20/20/15/15/10/10/5/5). Previous inventory preserved below.

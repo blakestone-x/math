@@ -1,3 +1,20 @@
+# Kelvin lane coordination — frontier reset 31 Dec 23:17 UTC
+
+Advisory source/scope metadata only. Official OpenAI/math pinned history a2bbc6fd79ca59f967fa6599169d1e688ca75185 and current claims/receipts checked; manuscript announcements are not equivalent to independent mathematical acceptance. New reservations expire in two hours; confirm live current main, all relevant archives and rolling 90-day plus older primary literature.
+
+| Source | Scope | Status |
+|---|---|---|
+| Naserasr 2612.47316v1 | Central planar edge-coloring/signed projective cube claimed mechanism | Independent audit |
+| OpenAI/math #108 and recent algebraic complexity | Symmetric polynomial determinantal/ABP complexity, exact source assumptions | Target screening/proof |
+| Fröberg generic forms and recent Hexagon | Low-generator n≥5 range; no conflation with powers of linear forms | Target screening/proof |
+| OpenAI/math family389 Paper XX | Exact finite encoding and enumeration dependency audit | Local conditional validation only |
+| OpenAI/math family388 | Conditional small-scale prescribed-event problem under source hypotheses | Source gate/proof, no blowup claim |
+| Cui et al. 2612.48301, Badalov 2612.47368, Zhu–Zhang 2612.48421 | Major q-Steiner, spectral, multiplicative-sum claims | Backup screening only |
+| ABBP 2612.48978 | Face-merge stochastic diameter endpoint laws, not #685 primal-dual product | Independently reviewed, publication preparation |
+| Gnedin/Drmota/Pitman/CL/Luo, BBO/MMSV, Xiao/DP–Yuan | Already validated distinct drafts being finished; do not duplicate published scopes | See latest audited index |
+
+## Earlier snapshot (historical)
+
 # Kelvin lane coordination — Dec 31 22:47 UTC hourly recovery
 
 Source/scope/status metadata only. Unfinished arguments remain private. Verified audited index #1039, pin b7d7375785a9b9ecc330d9cf7ad65075d2499e82. Revalidate exact current main and primary literature, including last 90 days; reservations expire after two hours.
