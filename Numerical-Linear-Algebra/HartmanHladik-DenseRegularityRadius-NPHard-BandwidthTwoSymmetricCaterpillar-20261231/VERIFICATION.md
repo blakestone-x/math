@@ -1,0 +1,7 @@
+# Verification and scope
+
+The actual Poljak–Rohn regularity-radius norm identity is credited via Hartman–Hladík arXiv:1806.09988 Eq. (5), and proved directly. The actual source Section 2.1 Question 2.2 follows the same-zero-structure sparse-perturbation discussion; the present dense theorem is a distinct neighboring problem, and no bandwidth-one classification is claimed. This concerns symmetric sparse centers with independently varying dense interval perturbations, not symmetric-coupled perturbations. Partition gives binary-encoded hardness; no strong-hardness claim.
+
+Run `python verify.py`. It constructs both centers as exact rational matrices, inverts them by direct exact elimination, independently computes the infinity-to-one norms by all sign vectors (maximizing the left signs exactly), checks the proposed threshold and arrowhead discrepancy formula against exact Partition enumeration, and computes the caterpillar inverse-error norm against its limiting matrix. This finite diagnostic complements the general gap proof.
+
+Root and the independent prior lane rederived the two exact reductions; root replay of the 76 Partition cases and 145696 sign-norm evaluations returned byte-identical output. Final exact historical and current prior review, including the earlier own December 25 sparse-radius results (explicitly excluding dense perturbations) and the direct WRS source/topic index, found no matching dense bandwidth-two/arrowhead-center theorem. No novelty claimed for the norm identity.

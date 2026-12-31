@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Dense regularity radius is NP-hard for symmetric bandwidth-two matrix centers}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The entrywise regularity radius for dense independent perturbations is hard even when the center has a very sparse support. We prove NP-hardness for symmetric rational arrowhead centers, and then for symmetric centers with bandwidth two whose support is a subcubic caterpillar. Both constructions have exactly one negative eigenvalue. The proof reduces Partition to the infinity-to-one norm of the inverse, using a rank-one Schur complement and a path-Laplacian approximation with an explicit gap. In particular sparsity of the center alone cannot give an efficient radius algorithm even on trees. The dense-perturbation bandwidth-one case is not settled by these results.
+\end{abstract}
+
+\section{Problem}
+For a nonsingular real matrix $A$, define $r(A)$ as the infimum of $t\ge0$ such that the independent-entry box $[A-tee^T,A+tee^T]$ contains a singular member; $e$ is the all-ones column vector. Thus the perturbation is dense even if the center is sparse. Poljak and Rohn~\cite{PR} established its general hardness and the identity
+\[
+ r(A)=\|A^{-1}\|_{\infty\to1}^{-1},\qquad
+ \|M\|_{\infty\to1}=\max_{y,z\in\{-1,1\}^n} y^TMz
+\]
+(recalled in Hartman--Hlad\'ik~\cite[Eq. (5)]{HH}). For clarity, if $(A-E)x=0$ with $x\ne0$, then $\|Ax\|_\infty\le\|E\|_{\rm max}\|x\|_1$, implying $\|E\|_{\rm max}\ge1/\|A^{-1}\|_{\infty\to1}$. Conversely choose a sign vector $b$ maximizing $\|A^{-1}b\|_1$, put $x=A^{-1}b$, and take $E=b\operatorname{sign}(x)^T/\|x\|_1$ (arbitrary signs on zero coordinates). This attains equality. The bilinear formulation follows by maximizing a convex norm on a box and then choosing the signs of its output. Positive scaling of $A$ scales $r(A)$ by the same factor.
+
+Hartman--Hlad\'ik~\cite[Section 2.1]{HH} discuss tridiagonal centers with perturbations restricted to the same zero structure, using the tridiagonal regularity test of Bar-On--Codenotti--Leoncini~\cite{BCL}. Their Question 2.2 occurs in that sparse-perturbation discussion. Here we study a distinct neighboring problem, the dense radius of their general definition and Eq. (5). We give hardness at bandwidth two and on a star, not a classification at bandwidth one.
+
+\begin{theorem}
+Distinguishing $r(A)<1$ from $r(A)>1$ is NP-hard (yes in the former case), even on nonsingular symmetric rational centers with exactly one negative eigenvalue whose off-diagonal support is
+\begin{enumerate}
+\item a star (arrowhead matrix), or
+\item a subcubic caterpillar with an ordering of bandwidth at most two.
+\end{enumerate}
+All perturbations remain independent, not constrained symmetric. The reduction uses polynomial binary input length.
+\end{theorem}
+
+\section{Exact arrowhead reduction}
+Reduce from Partition: given positive integers $a_1,\ldots,a_m$ ($m\ge2$), decide whether $\sum_i a_i s_i=0$ for signs $s_i\in\{-1,1\}$. Write $a=(a_i)_i$, $W=\sum_i a_i$, $K=2(W+1)^2$, and $\epsilon=1/4$. Consider the symmetric matrix
+\[
+ M=\begin{pmatrix}-\epsilon^2 &\epsilon a^T\\
+                   \epsilon a&KI-aa^T\end{pmatrix}.
+\]
+Its top-left Schur complement is $KI$, so $M$ is invertible with exactly one negative eigenvalue, and
+\[
+ A_*=M^{-1}=
+ \begin{pmatrix}
+ -\epsilon^{-2}+\|a\|_2^2/(K\epsilon^2)&a^T/(K\epsilon)\\
+ a/(K\epsilon)&I/K
+ \end{pmatrix}
+\]
+has star support and the same inertia.
+
+For any maximizing pair of sign vectors $y,z$, leaf signs agree, $y_i=z_i=s_i$, since the leaf diagonal entry $K-a_i^2$ exceeds the sum of absolute off-diagonal row entries $a_i(W-a_i)+\epsilon a_i$. Fixing $z$ and flipping a disagreeing leaf sign in $y$ strictly improves the objective. Put $U=\sum_i a_i s_i$. The bilinear objective becomes
+\[
+ mK-U^2+\epsilon(y_0+z_0)U-\epsilon^2y_0 z_0.
+\]
+If $U=0$, the best core contribution is $\epsilon^2$, using opposite core signs. If $|U|\ge1$, the objective is at most $mK+\epsilon^2-U^2+2\epsilon|U|\le mK+\epsilon^2-1/2$. Hence for $\beta=mK+\epsilon^2-1/4$,
+\[
+ \|M\|_{\infty\to1}>\beta\quad\Longleftrightarrow\quad
+ \text{Partition is a yes-instance};
+\]
+in the no-case the norm is strictly below $\beta$. Output $\beta A_*$ and use the radius identity. In fact for positive minimum discrepancy $d_* =\min_s|\sum_i a_i s_i|\ge1$, the exact norm is $mK-(d_*-\epsilon)^2$: the optimum core signs both match $U$ and the expression decreases with $|U|\ge1$. For discrepancy zero it is exactly $mK+\epsilon^2$.
+
+\section{Subcubic bandwidth-two reduction}
+Replace the central coordinate by a path, keeping a single leaf at each spine vertex. Let $L$ be the Laplacian of the path on $m$ vertices, let $J=ee^T$ in dimension $m$, and put
+\[
+ T=16m^2(W+1)^2,\qquad S=TL-I/m,\qquad \eta=1/(4m).
+\]
+For every vector $v\perp e$, the elementary estimate
+\[
+ \|v\|_2^2=\frac1{2m}\sum_{i,j}(v_i-v_j)^2
+ \le m^2\sum_{i=1}^{m-1}(v_i-v_{i+1})^2
+\]
+follows by telescoping and Cauchy--Schwarz. The constant eigenvector of $S$ has eigenvalue $-1/m$, and the others are positive and at least $T/m^2-1/m$. In particular
+\[
+ S^{-1}=-J+E,\qquad E\succeq0,\qquad
+ \|E\|_2\le (T/m^2-1/m)^{-1}.
+\]
+
+Form the symmetric rational center using one spine coordinate and one leaf per input integer:
+\[
+ A_0=
+ \begin{pmatrix}
+ S+\operatorname{diag}(a_i^2/K)&\operatorname{diag}(a_i/K)\\
+ \operatorname{diag}(a_i/K)&I/K
+ \end{pmatrix},
+ \qquad
+ A_c=D A_0 D,\quad D=\operatorname{diag}(\eta^{-1}I,I).
+\]
+The Schur complement of the bottom block in $A_0$ is $S$, so both centers are invertible and have exactly one negative eigenvalue. Their off-diagonal support consists precisely of the path on spine vertices $c_1,\dots,c_m$ and edges $c_i l_i$ to leaves $l_i$. Thus the support is a subcubic caterpillar. The ordering $c_1,l_1,c_2,l_2,\dots,c_m,l_m$ has bandwidth two. The path decomposition with successive bags $\{c_i,l_i\}$ and $\{c_i,c_{i+1}\}$ has width one.
+
+Inverting the block matrix gives
+\[
+ \begin{split}
+ M_c=A_c^{-1}
+ &=\begin{pmatrix}
+ \eta^2 S^{-1}&-\eta S^{-1}\operatorname{diag}(a)\\
+ -\eta\operatorname{diag}(a)S^{-1}&KI+\operatorname{diag}(a)S^{-1}\operatorname{diag}(a)
+ \end{pmatrix}\\
+ &=M_\circ + B E B^T,
+ \end{split}
+\]
+where
+\[
+ M_\circ=\begin{pmatrix}-\eta^2J&\eta J\operatorname{diag}(a)\\
+ \eta\operatorname{diag}(a)J&KI-aa^T\end{pmatrix},
+ \qquad B=\begin{pmatrix}\eta I\\-\operatorname{diag}(a)\end{pmatrix}.
+\]
+In a maximizing sign pair for $M_\circ$, leaf signs agree by strict leaf row diagonal dominance: $K-a_i^2>a_i(W-a_i)+m\eta a_i$. Put $U=\sum_i a_i s_i$ as before, and let $Y,Z$ be the sums of the respective spine signs. Now the objective is
+\[
+ mK-U^2+\eta(Y+Z)U-\eta^2 YZ,
+ \qquad |Y|,|Z|\le m.
+\]
+If $U=0$, the best core contribution is exactly $\eta^2m^2=1/16$, attained with all spine signs opposite between the two vectors. If $|U|\ge1$, the objective is at most
+\[
+ mK+1/16-U^2+\tfrac12 |U|\le mK+1/16-1/2.
+\]
+Thus the limiting matrix has the same strict constant Partition gap as the arrowhead inverse.
+
+The actual matrix has an error in the precise norm of interest. For any two sign vectors,
+\[
+ |y^TBEB^Tz|\le \|E\|_2\max_y\|B^Ty\|_2^2
+ \le \frac{(W+m\eta)^2}{T/m^2-1/m}
+ <1/8,
+\]
+since each absolute coordinate of $B^Ty$ is bounded by $a_i+\eta$ and $m\eta=1/4$. Consequently the norm of $M_c$ is strictly above $mK+1/16-1/8$ for a yes-instance and strictly below $mK+1/16-3/8$ for a no-instance. The rational threshold $\beta=mK+1/16-1/4$ separates both. Output $\beta A_c$, whose radius is $\beta/\|M_c\|_{\infty\to1}$. Its entries, dimensions and bit lengths are polynomial in the Partition input. No inverse needs to be computed in the reduction.
+
+This proves both claims of the theorem. The dense perturbation box at radius one is singular precisely in the yes-case. Robust regularity is in coNP by corner determinant witnesses, so this also supplies coNP-completeness for the corresponding regularity test on these centers. The proof makes no claim of strong hardness or symmetric-coupled perturbation hardness, and does not classify the dense tridiagonal case.
+
+\begin{thebibliography}{9}
+\bibitem{PR} S. Poljak and J. Rohn. Checking robust nonsingularity is NP-hard. Mathematics of Control, Signals and Systems 6:1--9, 1993.
+\bibitem{HH} D. Hartman and M. Hlad\'ik. Regularity radius: Properties, approximation and a not a priori exponential algorithm. arXiv:1806.09988, equations (4)--(5) and Section 2.1. \url{https://arxiv.org/abs/1806.09988}.
+\bibitem{BCL} I. Bar-On, B. Codenotti and M. Leoncini. Checking robust nonsingularity of tridiagonal matrices in linear time. BIT Numerical Mathematics 36:206--220, 1996.
+\end{thebibliography}
+\end{document}

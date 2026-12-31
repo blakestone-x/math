@@ -10,3 +10,5 @@ Both constructions use paired start/finish windows, exact opposite battery thres
 [Paper (PDF)](manuscript.pdf) · [TeX](manuscript.tex) · [Verification](VERIFICATION.md) · [Exact diagnostic](verify.py) · [Output](verification.log)
 
 Source: [arXiv:2607.03260v1](https://arxiv.org/abs/2607.03260), [ESA 2026](https://doi.org/10.4230/LIPIcs.ESA.2026.10).
+
+- [Lean homogeneous no-loss reduction](Lean/Autarky)
