@@ -1,0 +1,11 @@
+# Proof and source checks
+
+Frozen proof: 11,104 bytes, SHA-256 96c9ea36391b015d190982c59c7209ad543f9ef8958cace98ed1261a60fea355. Coordinator, prior review and independent combinatorial cold reconstruction passed. Verified all seven error types and exact first-width guard, no false errors at any smaller or larger guess on canonical words, noncanonical recognition, truncated first-cycle consistency upper bound, doubled-zero-row witness and padding, and finite-prefix state separation in a capped DFA for any recognizing SA. Nonregularity follows by applying the same separation to a hypothetical uncapped DFA.
+
+Primary source Ibarra–Jirásek–McQuillan–Prigioniero, IJFCS 32(6) (2021) 801–823 DOI10.1142/S0129054121420090, arXiv:2212.00891v1: actual §5 and Table2 p20 concern intrinsic language classes and ask which intermediate orders are possible; §7 asks weak-space gaps. Proposition16 credits Hartmanis 1967 invalid computation witnesses, also credited here. Jirásek thesis 2026 §4.9 p88 gives conjectural square-root lower gap and discrete orders; Definition4.1.2 uses nondecreasing space. The already-known unrestricted linear upper bound, thesis Thm4.5.1, not claimed.
+
+Important prior correction: actual Bednárová–Geffert–Reinhardt–Yakaryılmaz arXiv:1405.2892v2 Theorem2, §2.1 and §5 pp13–14, constructs nonregular REI (complement of prefixes of an infinite hierarchical counter) recognized by realtime nondeterministic PDA in weak O(loglog n). This establishes earlier nonregular SA existence; its one-turn error checks may also carry over to CSA. They cite Iwama SIAM J Comput22 (1993) 136–146 and Szepietowski 1994 for classical weak o(loglog n) regularity of alternating Turing machines, hence general sub-double-logarithmic regularity by simulation. The new result is the explicit padded finite counter language, constructive pointwise sharp CSA, and uniform all-SA envelope lower bound for that same language, not first intermediate language existence or general nested-counter proof.
+
+Exact historical/current source and registry screening did not find this same-language construction and uniform envelope proof. Earlier REI is explicitly credited in manuscript and scope restricted accordingly.
+
+Compilation: clean two-pass pdfLaTeX and visual inspection. No numerical theorem dependency.

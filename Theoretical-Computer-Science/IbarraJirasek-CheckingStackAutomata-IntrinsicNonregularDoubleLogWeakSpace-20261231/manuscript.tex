@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A nonregular stack language of intrinsic double-logarithmic weak space}
+\author{Blake Stone \\ \small Independent research}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a nonregular language recognized by a one-way nondeterministic checking stack automaton whose exact-length weak space is $\Theta(\log\log n)$. Every one-way stack automaton recognizing this same language, even allowing arbitrary stack erasure and resumed writing, must have nondecreasing weak-space envelope $\Omega(\log\log n)$. Thus double-logarithmic weak space occurs intrinsically for checking, non-erasing and unrestricted stack languages, not merely as an inefficient machine for a regular language. The upper bound detects errors in a doubly exponential addressed-counter sequence; the lower bound uses finite-prefix state distinguishability in the finite automata obtained by capping stack height. This gives an explicit language with matching uniform space bounds in the classification studied by Ibarra, Jir\'asek, McQuillan and Prigioniero.
+\end{abstract}
+
+\section{Introduction}
+For a one-way nondeterministic stack automaton $M$, define $s_M(w)$ as the minimum peak number of stack data cells in any accepting computation on $w$, and zero for rejected words. The exact-length weak-space complexity and nondecreasing envelope are respectively
+\[
+\sigma_M(n)=\max_{|w|=n}s_M(w),\qquad
+\overline\sigma_M(n)=\max_{|w|\le n}s_M(w).
+\]
+A checking stack automaton (CSA) has a single write phase followed by an irreversible read phase, during which its head may move over its unchanged stack. Non-erasing stack automata (NESA) can resume writing, but cannot pop; general stack automata (SA) can also pop. The input is read one way, with epsilon transitions permitted. We use the model of Ibarra, Jir\'asek, McQuillan and Prigioniero \cite[Sections 2.1 and 3]{IJMP}.
+
+Their Section 5 and Table 2 (p. 20 of the arXiv manuscript) distinguish language-level space classes from machine-level growth measures, leaving intermediate weak-space language classes open for all three models. Section 7 asks about weak-space gaps. Jir\'asek \cite[Section 4.9, p. 88]{thesis} conjectures a square-root lower gap for nonconstant weak space and a discrete set of growth orders. In preceding work \cite{base,regular} we construct universal-language CSAs with rational-power, logarithmic and double-logarithmic weak space. Such examples refute machine-level restrictions but their accepted language is regular and has another constant-space recognizer.
+
+Earlier, Bedn\'arov\'a, Geffert, Reinhardt and Yakary\i lmaz \cite[Theorem 2 and Section 5]{rei} constructed a nonregular language REI recognized by a realtime nondeterministic pushdown automaton in weak $O(\log\log n)$ space, using addressed counters and error tests. Their work also invokes Iwama's classical sub-double-logarithmic regularity theorem for alternating Turing machines \cite{iwama}, which rules out weak $o(\log\log n)$ for nonregular stack languages by direct simulation. We do not claim first existence of an intermediate weak-space stack language, nor of an addressed-counter error test. Our result specifies a fixed language with direct exact-length CSA bounds and a uniform all-recognizer envelope lower bound for that same language. The read-only stack verification avoids the reverse encodings and pop comparisons in REI.
+\begin{theorem}\label{main}
+There exists a nonregular language $L$ recognized by a one-way nondeterministic CSA $M$ satisfying
+\[
+\sigma_M(n)=\Theta(\log\log(n+4)),\qquad
+\overline\sigma_M(n)=\Theta(\log\log(n+4)).
+\]
+Every one-way stack automaton $N$ recognizing $L$, including unrestricted stack automata, satisfies
+\[
+\overline\sigma_N(n)=\Omega(\log\log n).
+\]
+Consequently the intrinsic optimal weak-space envelope for $L$ is $\Theta(\log\log n)$ in each of the CSA, NESA and SA models.
+\end{theorem}
+The lower bound excludes any recognizing machine using $o(\log\log n)$ weak space, whether expressed by its envelope or pointwise order. It does not assert a pointwise lower bound on every recognizer. Nor does it give a universal lower gap for every nonregular language.
+
+\section{The forbidden language}
+Use a finite alphabet with distinct symbols $0,1,[,:,],(,),\$,z$. A token $[u:b]$ has a nonempty least-significant-bit first address word $u\in\{0,1\}^+$ and data bit $b\in\{0,1\}$. A row is a nonempty sequence of tokens between the row markers $($ and $)$. The syntax consists of one or more rows followed by $\$ z^*$; the final letters $z$ are padding. Let $A$ be this regular syntax additionally requiring every data bit of the first row to be zero, and every data bit of the last row to be one. This is a regular language since the fixed delimiters parse fields unambiguously and a finite control tracks the first row and whether the most recently completed row has all-one data.
+
+For each integer $s\ge1$, let $W_s$ be the canonical unpadded addressed-counter word defined in \cite{regular}: it has $J_s=2^{2^s}$ rows indexed $r=0,\ldots,J_s-1$. Each row contains $K_s=2^s$ tokens in address order $x=0,\ldots,K_s-1$, with every address the full $s$-bit least-significant-bit first representation of $x$. The data bit at address $x$ is binary digit $x$ of $r$, counting from zero and padding the data representation to $K_s$ bits. A final $\$$ terminates the word. Its length is
+\begin{equation}
+N_s=2^{2^s}\bigl[2+2^s(s+4)\bigr]+1 .
+\label{length}
+\end{equation}
+The lengths strictly increase, with $\log_2\log_2 N_s=s+o(1)$ and $N_{s-1}/N_s\to0$.
+
+Define
+\[
+F=\{W_s z^\ell:s\ge1,\ \ell\ge0\},\qquad L=\Sigma^*\setminus F.
+\]
+Unlike the preceding universal-language construction, we want a CSA accepting precisely all \emph{noncanonical} words, with no default acceptance for syntactically correct counter words. We will later show nonregularity of $L$ directly by a state-distinguishability argument.
+
+\section{Error detectors}
+The general idea of detecting a malformed computation tableau is classical (Hartmanis \cite{Hartmanis}; also \cite[Proposition 16]{IJMP}). Our mechanism uses nested binary addresses and truncated-prefix increment checks to obtain the exact space order.
+
+Every branch checks the input syntax and consumes the whole input. An empty-stack DFA accepts exactly the complement of $A$. All other branches check membership in $A$ and accept only upon a specific discrepancy. Except for one more empty-stack DFA specified below, every branch guesses a width $t\ge1$, writes exactly $t$ data cells, then switches irreversibly into read mode. The first cell is distinguished; cells can also contain one guessed bit each. This permits legal stack-head scans comparing the first $t$ bits of an input address to the stored string, counting up to $t$, and resetting via epsilon moves. To compare to the stored string plus one modulo $2^t$, compute the expected bit with least-significant-bit first carry initially one, using one finite-state carry bit. No second stack, rewriting or input rereading is required; see also \cite[Sections 2--3]{regular}. The first four error types are as follows.
+
+\paragraph{I. Shorter address.}
+Require the first address to have at least $t$ bits and select another address with fewer than $t$ bits. Accept on this discrepancy.
+
+\paragraph{II. Row address endpoints.}
+Choose a row and test that its first address's first $t$ bits are not all zero, or that its last address's first $t$ bits are not all one. Require the tested address to contain at least $t$ bits. A selected last token is confirmed by its following row-close.
+
+\paragraph{III. Address increment.}
+Guess a $t$-bit string $x$ and select two consecutive tokens in one row. Require both addresses to have at least $t$ bits and the first one's first $t$ bits to equal $x$. Accept if the second one's first $t$ bits differ from $x+1\pmod{2^t}$. All comparisons occur by read-only stack-head scans and resets.
+
+\paragraph{IV. Data increment at first occurrence.}
+Guess a $t$-bit prefix $x$ and choose two consecutive rows $R,R'$. Scan tokens in $R$ in order, comparing each address prefix to $x$ using the unchanged stack. Maintain a Boolean carry $C$, initially one; before the first matching token, update it to $C\wedge b$ at each data bit $b$. At the \emph{first} matching token, store predicted bit $b\oplus C$ in the finite control, then finish the row without changing the prediction. In the next row $R'$, use the data bit of the first token with the same prefix. Accept if it differs from the prediction. Require that the examined addresses contain at least $t$ bits and both matches exist. The chosen consecutive rows, comparison flags, carry and predicted bit require only finite control; each prefix comparison uses the same guessed read-only stack.
+
+We add three detectors. The first two also use a guessed width $t$ and write exactly $t$ cells before reading.
+
+\paragraph{V. Longer address.}
+Require the first address to have fewer than $t$ bits and select another token with address length at least $t$. Accept on this discrepancy. Counting up to $t$ and retaining the first flag use the same read-head mechanism as detector I.
+
+\paragraph{VI. Full-width repeated address cycle.}
+Require the first address length to equal $t$ exactly. This is tested by advancing once per bit from the first data cell, requiring the top marker after exactly $t$ bits and rejecting overflow. In any chosen row, select a token whose first $t$ address bits are all one, require at least $t$ bits, and verify that it is not the last token of the row (the following delimiter starts another token). Accept on this discrepancy. The first-address exact-length guard and an all-one prefix flag can be tested simultaneously if that token is the first address; reset the head afterwards as needed. The guard is essential: a prefix shorter than the full address width can correctly wrap inside a row.
+
+\paragraph{VII. Premature all-one row.}
+An empty-stack DFA accepts words in $A$ in which an all-one data row is followed by another row. It records whether all data bits in the current row are one and remembers this at the row-close. This detects repeat traversals of the full counter cycle.
+
+All selections are made nondeterministically by finite control on the forward scan; an error branch rejects when its required segment is absent. In particular no detector accepts on a missing match or an insufficient prefix except when expressly testing the length discrepancy. These branches together define $M$.
+
+\section{Correctness of the language recognizer}
+First consider a canonical word $W_s z^\ell$. It is in $A$, so the syntax-complement DFA rejects. Exactly its final row has all-one data, so detector VII rejects.
+
+For any width $t\le s$, the first $t$ bits of full addresses enumerate $0,1,\ldots,2^t-1$ cyclically in each row. They start at zero and end at $2^t-1$, since $2^t$ divides $2^s$. Detectors II and III therefore reject. The first occurrence of a low-$t$ prefix $x$ is at the full address $x$, in the first $2^t$ tokens. The bits preceding this token are exactly the lower-significance data bits, and their conjunction is the binary increment carry into bit $x$. The next row represents the integer incremented by one, so the prediction in detector IV agrees with its data bit. Thus IV rejects for every selected row and prefix. Detectors I and V reject since all addresses have length $s$, and VI either fails the exact-length guard ($t\ne s$) or finds an all-one full address only at the last token of its row ($t=s$).
+
+If $t>s$, detector I fails the first-length requirement, V cannot find a token of length at least $t$, and VI fails its exact-width guard. The required $t$-prefixes in II--IV are absent. Hence there is no accepting run at any height for a canonical word.
+
+Conversely let $w$ be noncanonical. If it is not in $A$ the syntax branch accepts with empty stack. Suppose it is in $A$ and the first address length is $s$. If any other address has length smaller than $s$, detector I at width $s$ succeeds; if longer, detector V at width $s+1$ succeeds. Otherwise all addresses have exactly width $s$.
+
+If detectors II and III at width $s$ find no discrepancy, the full addresses in every row start zero, increment modulo $2^s$, and end $2^s-1$. Each row thus consists of a positive whole number of full address cycles. If there is more than one cycle, VI at width $s$ finds an all-one address that is not the last token. Therefore absence of VI discrepancy forces precisely one full cycle in each row. The data vector in a row is now a $2^s$-bit integer. If detector IV at width $s$ gives no witness, all its bit updates between adjacent rows satisfy addition of one modulo $2^{2^s}$. The first row is zero and the last is all one. If the row count exceeds $2^{2^s}$, an all-one row occurs before the last, yielding VII. Absent this, exactly $2^{2^s}$ rows are present in the required order. This is $W_s z^\ell$, contradicting noncanonicality.
+
+Consequently every noncanonical word is accepted, with height at most $s+1$ when it lies in $A$. We have proved $L(M)=L$.
+
+\section{Upper weak-space bound}
+Given sufficiently large length $n$, choose
+\[
+t=\left\lceil\log_2\log_2(n+1)\right\rceil+1,
+\qquad 2^{2^t}>n.
+\]
+For accepted words outside $A$ the cost is zero. For an accepted word in $A$ with first address length $s\le t$, Section 4 provides an accepting run of height at most $s+1\le t+1$.
+
+If $s>t$, suppose there is no width-$t$ error witness of types I--IV. Type I implies all addresses have at least $t$ bits. Types II and III imply that each row starts its low-$t$ address sequence at zero, increments cyclically modulo $K=2^t$, and ends at $K-1$. Therefore the first $K$ tokens in any row form one complete cycle, and each low-$t$ address prefix first occurs precisely once in this cycle. Type IV, tested on every low-$t$ prefix, requires the integer represented by the first-cycle data bits to increment modulo $2^K$ between every pair of consecutive rows: the prediction is the correct binary carry at the first occurrence. Its first row value is zero and its last is $2^K-1$. Consequently there must be at least $2^K=2^{2^t}>n$ rows. This is impossible, so some original width-$t$ detector accepts.
+
+Rejected words contribute zero by definition. Hence $\sigma_M(n)=O(\log\log(n+4))$.
+
+\section{Pointwise lower bound for the constructed CSA}
+Modify $W_s$ to a word $W'_s$ by inserting a second copy of all its first-row tokens (all data bits zero) immediately before that row's closing marker. Each other row is unchanged. It is in $A$ but noncanonical. Detector VI at width $s$ accepts, detecting the all-one full address at the end of the original first cycle before the end of the enlarged row.
+
+For every $t<s$ there is no accepting detector: I and V fail because all widths equal $s$; II and III pass the same low-$t$ endpoint and cyclic increment checks, including the extra full-cycle wrap; IV still uses the first occurrence of each low-$t$ prefix, with exactly the original preceding bits in the first row, and subsequent rows are unchanged. VI fails the exact-width guard, VII fails because the duplicated zero row is not all-one, and the syntax-complement branch fails. Thus
+\[
+s_M(W'_s)=s.
+\]
+Arbitrary final padding leaves this height unchanged. The unpadded length $N'_s=N_s+2^s(s+4)$ is strictly increasing and $\log_2\log_2 N'_s=s+o(1)$. For any sufficiently large $n$, choose maximal $s$ with $N'_s\le n$ and pad $W'_s$ to exact length $n$. Since $n<N'_{s+1}$, its required height $s$ is $\Omega(\log\log n)$. Combining with Section 5 proves the exact order for both measures of $M$.
+
+\section{Intrinsic lower bound and nonregularity}
+Let $N$ be any one-way stack automaton recognizing $L$ and put $h=\overline\sigma_N(n)$. The height-capped language $L_h$ consists of inputs having an accepting run at height at most $h$. As in \cite{regular}, it has an epsilon-NFA with states describing the control, stack word and stack-head position; there are at most
+\[
+|Q|(h+2)\sum_{j=0}^h|\Gamma_0|^j\le \exp(C(h+1))
+\]
+states for a constant $C$ depending only on $N$. Exact stack transitions staying within the cap are included. Determinize this automaton to a DFA with at most $\exp(\exp(C'(h+1)))$ states for another constant $C'$.
+
+By definition of $h$, this capped DFA agrees with $L$ on \emph{every word of length at most $n$}: an accepted word has some accepting run within the cap, and a rejected word has none. No regularity assumption on $L$ is used.
+
+Fix $s\ge2$ with $m=N_s\le n$. For every $i=0,\ldots,m-N_{s-1}-1$, let $p_i$ be the length-$i$ prefix of $W_s$. These prefixes reach pairwise distinct states in the capped DFA. Indeed for $i<j$ in that range, let $u_j$ be the suffix of $W_s$ following its length-$j$ prefix. Then $p_j u_j=W_s$ lies outside $L$. But $p_i u_j$ has length $m-(j-i)$ strictly between $N_{s-1}$ and $N_s$, and contains no padding symbol $z$, since it is assembled from parts of the unpadded $W_s$. It cannot equal any forbidden word: the unpadded forbidden lengths are exactly the numbers $N_r$, with none strictly between these consecutive lengths. Hence $p_i u_j\in L$. Both concatenated words have length at most $n$, so the capped DFA must distinguish $p_i,p_j$.
+
+The capped DFA therefore has at least $m-N_{s-1}$ states. For all large $s$, $N_{s-1}/m\to0$ gives
+\[
+\exp\!\bigl(\exp(C'(h+1))\bigr)\ge m-N_{s-1}\ge m/2,
+\]
+and thus $h\ge c\log\log m-C''=\Omega(s)$ for suitable positive constants (depending on $N$). For arbitrary large $n$, take $s$ maximal with $N_s\le n$. Then $\log\log n=O(s+1)=O(s)$ by \eqref{length}, proving
+\[
+\overline\sigma_N(n)=\Omega(\log\log n).
+\]
+
+Finally the same prefix-distinguishability argument works directly for any hypothetical fixed DFA recognizing $L$, without a height cap. It would require at least $N_s-N_{s-1}$ states for every $s$, impossible. Hence $L$ is nonregular. This completes Theorem \ref{main}, giving a fixed explicit language with an optimal order across all three stack models. We do not assert that double-logarithmic space is the smallest possible nonconstant intrinsic order among all nonregular languages.
+
+\begin{thebibliography}{9}
+\bibitem{IJMP}
+O. H. Ibarra, J. Jir\'asek, Jr., I. McQuillan, L. Prigioniero,
+Space Complexity of Stack Automata Models,
+\emph{International Journal of Foundations of Computer Science} 32(6) (2021), 801--823.
+\href{https://doi.org/10.1142/S0129054121420090}{DOI 10.1142/S0129054121420090};
+\href{https://arxiv.org/abs/2212.00891}{arXiv:2212.00891}.
+\bibitem{thesis}
+J. Jir\'asek, \emph{Complexity Aspects of Stack Automata}, Ph.D. thesis, University of Saskatchewan, 2026.
+\href{https://harvest.usask.ca/items/c167a5cb-6802-4434-8a29-da3cf78a0351}{Repository record};
+\href{https://harvest.usask.ca/server/api/core/bitstreams/8cc24274-9187-49e0-be43-406b9b6c4a23/content}{Full thesis}.
+\bibitem{base}
+B. Stone, Logarithmic and rational-power weak space for checking stack automata, December 31, 2026.
+\href{https://github.com/blakestone-x/math/tree/78bf0ac01f92a67fa624f8e0deefd4b75b6df9c2/Theoretical-Computer-Science/IbarraJirasek-CheckingStackAutomata-RationalWeakSpaceSpectrum-SharpUnaryLogarithmicGap-20261231}{Manuscript}.
+\bibitem{regular}
+B. Stone, The sharp double-logarithmic weak-space gap for regular-language stack automata, December 31, 2026.\href{https://github.com/blakestone-x/math/tree/d7e749f8dba228e4c9c9bc6d9b30582352e8fc43/Theoretical-Computer-Science/IbarraJirasek-CheckingStackAutomata-SharpDoubleLogWeakSpace-RegularLanguages-20261231}{Manuscript}.
+\bibitem{rei}
+Z. Bedn\'arov\'a, V. Geffert, K. Reinhardt, A. Yakary\i lmaz,
+New Results on the Minimum Amount of Useful Space,
+DLT 2014, LNCS 8633, 315--326; expanded manuscript (2015)
+\href{https://arxiv.org/abs/1405.2892}{arXiv:1405.2892}, Theorem 2 and Section 5.
+\bibitem{iwama}
+K. Iwama, ASPACE($o(\log\log n)$) is regular,
+\emph{SIAM Journal on Computing} 22 (1993), 136--146.
+\bibitem{Hartmanis}
+J. Hartmanis, Context-free languages and Turing machine computations,
+in \emph{Mathematical Aspects of Computer Science}, Proceedings of Symposia in Applied Mathematics 19, American Mathematical Society (1967), 42--51.
+\end{thebibliography}
+\end{document}
