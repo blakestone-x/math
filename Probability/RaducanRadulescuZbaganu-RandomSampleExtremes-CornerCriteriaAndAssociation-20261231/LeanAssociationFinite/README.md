@@ -1,0 +1,18 @@
+# Finite-support Poissonized positive association of leaders and anti-leaders
+
+Source: [Immutable association manuscript](https://github.com/blakestone-x/math/blob/611a236b4bb7a4604ff7464d1d9aa9da423939dd/Probability/RaducanRadulescuZbaganu-RandomSampleExtremes-CornerCriteriaAndAssociation-20261231/association.md), exact 9,191 bytes, Git blob `4ab7115d36ef417a37cf47e23c1af9e9c7ba230c`, SHA-256 `237937e6dbf022fa08ea590f1022fd6eca2be511707688de17edff3b0059d085`.
+
+## Exact formal scope
+
+This package verifies the mathematical common-threat positive-association mechanism and the actual Poissonized finite-support case of Section 1. A configuration consists of independent nonnegative integer site counts at finitely many actual vectors in a finite nonempty coordinate dimension. Occupied means positive count; multiplicities do not affect the existence of weak coordinatewise greatest or least observations.
+
+* `Assoc.product_association` gives an exact finite product-law correlation inequality for two real functions: at each independent Bernoulli site, either one function is insensitive to the site or both functions decrease when the site is occupied. The proof uses the literal product probability weights and induction on sites, including exact normalization and nonnegative weights.
+* `candidate_threat_compatible` proves the actual geometric candidate/threat separation with `l_j<u_j` for every remaining coordinate: the upper candidate region is disjoint from the lower relevant region, the lower candidate region disjoint from the upper relevant region, and occupancy of a shared threat can only destroy candidates. `truncated_association` applies the finite correlation theorem to the actual upper/lower truncated leader indicators, proving exact positive association.
+* `upper_discrepancy`, `lower_discrepancy`, `absent_probability`, and `finite_association` prove the true-event inequality with explicit sums of absent-site product probabilities, rather than only the truncated-event result. `poisson_finite_exact` turns those products into their exact exponential intensity sums; `poisson_finite_uniform_error` gives the stated error `2*d*exp(-κ)` when every upper and lower coordinate witness region has intensity at least κ.
+* `independent_count_association` expresses this as a genuine measure-theoretic probability inequality under `Measure.pi` of independent probability measures on ℕ, requiring only that the zero-count atom at each site be `exp(-rate_i)` (as for independent Poisson site counts). `product_occupancy` and `occupancy_event` prove the actual pushforward from the count law to the exact Bernoulli product law and its real event probabilities. No explicit construction of a Poisson PMF is needed, since the weak-order events depend only on these zero-count probabilities.
+
+The general Borel Poisson process martingale limit and the fixed-sample de-Poissonization of Section 2 are not formalized here. Thus this is the actual finite-support Poissonized association theorem and its quantitative discrepancy bound, not a claim to have formally verified the full arbitrary-law fixed-n asymptotic inequality. Classical Harris/Poisson association is credited in the parent manuscript.
+
+## Reproduction
+
+Lean 4.30.0-rc1 and Mathlib commit `a090f46da78e9af11fee348cd7ee47bf8dd219d2`, with imported modules built. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean ./build.sh`. This compiles the exact source into a fresh temporary directory, imports again, compares declaration axiom reports, and rejects nonstandard axioms. No compiled binaries or duplicated broader manuscripts are included.
