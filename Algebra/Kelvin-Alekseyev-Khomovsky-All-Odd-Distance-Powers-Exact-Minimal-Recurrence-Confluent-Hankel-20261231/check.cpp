@@ -1,0 +1,11 @@
+#include <bits/stdc++.h>
+using namespace std; using ll=long long;
+const ll M=1000000007,x=17;
+ll mod(ll a){a%=M;return a<0?a+M:a;}
+ll pw(ll a,ll b){ll v=1;while(b){if(b&1)v=v*a%M;a=a*a%M;b>>=1;}return v;}
+ll inv(ll a){assert(a);return pw(a,M-2);}
+ll det(vector<vector<ll>> a){int n=a.size();ll d=1;for(int i=0;i<n;i++){int j=i;while(j<n&&!a[j][i])j++;if(j==n)return 0;if(i!=j){swap(a[i],a[j]);d=M-d;}d=d*a[i][i]%M;ll u=inv(a[i][i]);for(j=i+1;j<n;j++){ll t=a[j][i]*u%M;if(t)for(int k=i+1;k<n;k++)a[j][k]=mod(a[j][k]-t*a[i][k]);}}return d;}
+ll toe(int n,int shift,int p){vector<vector<ll>> a(n,vector<ll>(n));for(int i=0;i<n;i++)for(int j=0;j<n;j++){int v=abs(shift+j-i);a[i][j]=v?pw(v,p):x;}return det(a);}
+vector<ll> mul(vector<ll>a,vector<ll>b){vector<ll>c(a.size()+b.size()-1);for(int i=0;i<(int)a.size();i++)for(int j=0;j<(int)b.size();j++)c[i+j]=(c[i+j]+a[i]*b[j])%M;return c;}
+int bm(vector<ll>s){vector<ll>C={1},B={1};int L=0,m=1;ll b=1;for(int n=0;n<(int)s.size();n++){ll d=s[n];for(int i=1;i<=L;i++)d=(d+C[i]*s[n-i])%M;if(d==0){m++;continue;}auto T=C;ll coef=d*inv(b)%M;if(C.size()<B.size()+m)C.resize(B.size()+m);for(int j=0;j<(int)B.size();j++)C[j+m]=mod(C[j+m]-coef*B[j]);if(2*L<=n){L=n+1-L;B=T;b=d;m=1;}else m++;}return L;}
+int main(){for(int p:{1,3,5,7,9}){int m=(p+1)/2,r=2*m,d=2*r,pred=((2*m*m+1)*(int)round(pow(3,m))+1)/2;vector<ll>A={1};for(int q=1;q<p;q++){vector<ll>n(A.size()+1);for(int i=0;i<(int)A.size();i++){n[i]=(n[i]+(i+1)*A[i])%M;n[i+1]=(n[i+1]+(q-i)*A[i])%M;}A=n;}vector<ll>bin={1};for(int i=0;i<r;i++)bin=mul(bin,{1,1});auto Q=bin;for(int i=0;i<(int)A.size();i++)Q[i+1]=mod(Q[i+1]+2*inv(x)*A[i]*((i+1)%2?-1:1));auto P=mul(bin,Q);assert(P.back()==1);ll kap=1;for(int i=1;i<=p;i++)kap=kap*i%M;kap=pw(kap,r);vector<ll>f;for(int n=0;n<d;n++)f.push_back(toe(n+r,r-1,p)*inv(kap)%M*pw(inv(x),n)%M);int N=2*pred+30+r;for(int n=d;n<N+r;n++){ll sum=0;for(int i=0;i<d;i++)sum=(sum+P[i]*f[n-d+i])%M;f.push_back(mod(-sum));}vector<ll>S;for(int n=r-1;n<N;n++){vector<vector<ll>> a(r,vector<ll>(r));for(int i=0;i<r;i++)for(int j=0;j<r;j++)a[i][j]=f[n+i+j-r+1];ll v=det(a);S.push_back(v);if(n<r+8){ll raw=toe(n+r,0,p)*inv(kap)%M*pw(inv(x),n)%M;if((r*(r-1)/2)%2)raw=mod(-raw);assert(v==raw);}}int order=bm(S);cout<<"p="<<p<<" expected="<<pred<<" exact_BM="<<order<<" terms="<<S.size()<<" original_checks=9"<<endl;assert(order==pred);}}
