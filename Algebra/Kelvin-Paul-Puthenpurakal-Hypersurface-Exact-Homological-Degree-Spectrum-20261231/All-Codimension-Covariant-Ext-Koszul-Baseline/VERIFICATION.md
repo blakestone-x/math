@@ -1,0 +1,8 @@
+# Verification
+
+- Direct primary: Puthenpurakal arXiv:2502.16494v1, Thm1.1, 1.3, 4.5 and Lem5.1. Prior parity stability, regular-parameter cone and adjacent parity maximum for N=A, I maximal-ideal-primary explicitly credited. The exact older Koszul/cone mechanism is not claimed as new.
+- Bigraded finite generation: Puthenpurakal arXiv:0809.2068, published Pacific J. Math. 266 (2013), Theorem 1.1, Section 2 cohomology operators. Natural maps and connecting terms preserve the operators. Gulliksen, Avramov–Buchweitz, Hopkins–Neeman, Artin–Rees are established ingredients.
+- Root independent mathematical audit: full PASS for finite rectangular annihilator, fixed-i Artin–Rees, eventual parity support, filtered scalar cone, parameter-Koszul independence and strict-above-baseline multiplicities.
+- Fresh independent cold reviewer: independently reconstructed the entire proof and optional leading-coefficient result; full PASS. Specifically verified rectangle tail finite generation, cohomological parity stabilization, cone orientations, finite length squeeze, parameter regularity over arbitrary residue fields and Koszul thick equivalence.
+- Source 2502.16494, 2612.48114 and author searches returned no same all-pair formula on observed canonical main; targeted recent and older literature located explicit prior above. Final repository/source gate required before publication.
+- No computational or formal Lean verification claimed; no external expert acceptance. Distinct contribution: exact covariant Ext max formula on arbitrary eligible pairs and coefficient when unquotiented term dominates, not an assertion about positive Tor or opposite Ext in codimension >1.

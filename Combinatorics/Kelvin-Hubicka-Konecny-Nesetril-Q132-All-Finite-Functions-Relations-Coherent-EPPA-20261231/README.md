@@ -18,3 +18,5 @@ Related construction prior: [Brenner–Hubička, Dec. 30, 2026](https://arxiv.or
 [Compiled manuscript (PDF)](paper.pdf)
 
 **Audited companion:** [Strong APA and ample generics for languages without nullary functions](Strong-APA-Fraisse-Ample-Generics/README.md).
+
+**Audited companion:** [Finite nullary root: split quotient and generic restriction fibers](Finite-Nullary-Root-Split-Generic-Fibers/README.md).

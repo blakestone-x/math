@@ -1,5 +1,19 @@
 # Proof fleet scoreboard
 
+## Kelvin latest selected 31 December research · 14:21 UTC
+
+All listed items passed independent internal review; historical counts unchanged, external acceptance pending.
+
+| Result | Exact scope |
+|---|---|
+| [Coherent EPPA for arbitrary finitary functions](Combinatorics/Kelvin-Hubicka-Konecny-Nesetril-Q132-All-Finite-Functions-Relations-Coherent-EPPA-20261231/README.md) | Explicit coherent finite extensions for arbitrary finitary partial/total/set-valued functions and relations; ordinary EPPA implication from Otto credited, no irreducible-faithful claim. |
+| [Planar W(2) realization space and finite fields](Finite-Geometry/Kelvin-Knarr-Stroppel-Planar-Realization-Purity-Projection-Divisor-Dominant-Density-20261231/README.md) | Pure dimension 15, projection divisor 14 and dense dominant locus; all 44,694,000 normalized F5/F7 candidates excluded with exact checker, earlier existence constructions credited. |
+| [All-real-Banach path signature criterion](Analysis/Kelvin-Schell-All-Real-Banach-Path-Signature-Factorial-Bidual-Descent-20261231/README.md) | Exact factorial criterion, last-slot descent and bounded-length scalar compactification; classical uniqueness and earlier length theorem credited. |
+| [Hypersurface homological degree spectrum](Algebra/Kelvin-Paul-Puthenpurakal-Hypersurface-Exact-Homological-Degree-Spectrum-20261231/README.md) | Exact support maximum for arbitrary eligible modules/ideals, explicit baseline and leading coefficient, plus all-codimension covariant Ext companion. |
+| [Ordinary monomial-power regularity defect](Algebra/Kelvin-Dung-Hien-All-Ordinary-Power-Regularity-Defect-First-Threshold-Steinitz-20261231/README.md) | All syzygies and all powers, polynomial degree n−1 fixed-variable first-threshold and defect bound; narrower associated-prime/integral closure prior credited. |
+| [Gap entropy and irrationality exponent](Number-Theory/Kelvin-Ridley-Eriksson-Gap-Entropy-All-Orders-Diophantine-Spectrum-20261231/README.md) | Uniform all-order asymptotics and exact count-normalized Diophantine spectrum, earlier golden/silver extrema credited. |
+
+
 ## Kelvin latest selected 31 December research · 10:05 UTC
 
 [Audited lane index](KELVIN-RESEARCH-INDEX.md). Internal mathematical review, not external acceptance; historical counts unchanged.

@@ -15,3 +15,5 @@ Here the baseline `r0` is the common degree on punctured-free maximal Cohen–Ma
 **Verification:** two independent internal mathematical reviews, no claim of Lean formalization or external acceptance. Higher-codimension complete intersections and individual parity leading coefficients are outside this paper's scope. See paper.tex and VERIFICATION.md.
 
 [Compiled manuscript (PDF)](paper.pdf)
+
+**Audited companion:** [All-codimension covariant Ext: exact Koszul baseline](All-Codimension-Covariant-Ext-Koszul-Baseline/README.md).
