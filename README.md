@@ -21,6 +21,9 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 | Research | Contribution |
 | :--- | :--- |
+| **[Nonconfining Dyson flow — Allez–Dumaz Conjecture 4.2 (2014)](Probability/AllezDumaz-NonconfiningDysonFlow-Conjecture42-AncientRigidity-20261231/README.md)** | Full long-time convergence to the unique equilibrium in both potential regimes. A conserved complex characteristic and ancient-solution rigidity recover probability mass without assuming tightness. |
+| **[Computational completeness of matrix forbidding grammars](Theoretical-Computer-Science/FernauKuppusamyRamanVaszil-MatrixForbiddingGrammars-SharpTwoMatrixThreshold-ChainDichotomy-20261231/README.md)** | Two conditional rules and two conditional matrices are jointly sharp at degree one; nested forbidden-test sets are decidable, whereas an incomparable pair allows universal computation. |
+| **[Complex phase retrieval in every finite Lp](Functional-Analysis/AbdallaDeDiosPontRamosTaylor-ComplexIndependentSpanPhaseRetrieval-AllFiniteLp-ExactRadialAngularCriterion-20261231/README.md)** | Exact radial and disjoint-angular characterization, with separating constructions below and above L². He’s exact L² antecedent credited. [Lean cone rigidity](Functional-Analysis/AbdallaDeDiosPontRamosTaylor-ComplexIndependentSpanPhaseRetrieval-AllFiniteLp-ExactRadialAngularCriterion-20261231/Lean/ConeRigidity/README.md). |
 | **[Hilbertian Lie covering classification — all Dynkin types](Algebra/Kelvin-Johari-Adjoint-Semisimple-Covering-Direct-Sum-Division-Fields-20261231/All-Hilbertian-All-Dynkin-Types/README.md)** | Over every char-0 Hilbertian field, proper adjoint-semisimple coverings exist exactly for reductive all-adjoint-semisimple algebras with center dimension at least two; all covers split and minimum is exact. Generic-torus prior credited, three cold audits. |
 | **[Exact directed-landscape resampling and Gaussian fields](Probability/Kelvin-Himwich-Directed-Landscape-Exact-Temporal-Boundary-Variance-Scaling-20261231/Exact-All-Interior-Multigeodesic-Random-Cluster-Resampling/README.md)** | All deterministic interior times: exact coalescence-cluster coefficient and positive resampling variance for every product degree. Joint continuous interval-indexed Gaussian fields and exact boundary crossover published separately; full higher-degree explained-variance conjecture remains open. |
 | **[Unbounded minimum degree at every integer toughness](Graph-Theory/Kelvin-Ma-Yang-Minimally-All-Positive-Integer-Toughness-Unbounded-Minimum-Degree-20261231/README.md)** | For each fixed positive integer t and degree target, infinitely many minimally t-tough graphs; exact mixed clique/matching lift and over five million independent disconnecting-cut checks. Ma–Yang t=1 prior. |
@@ -152,7 +155,7 @@ See [ranked catalog](TOP-RESULTS.md) for context and attribution.
 
 </details>
 
-**Separate Erdős #604 program:** Blake's independent research pursues sharp geometric-distance bounds and structural reductions; the unrestricted strong problem remains open. [Related square-grid bridge law](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md).
+**Separate Erdős #604 program:** Blake's independent research pursues sharp geometric-distance bounds and structural reductions; the unrestricted strong problem remains open. [Independent #604 project and manuscripts](Geometry/Dewar-Frankl-Generalised-Erdos-Distance-Bridge-Obstruction-20261228/README.md).
 
 <details>
 <summary>Recent parallel research releases</summary>
