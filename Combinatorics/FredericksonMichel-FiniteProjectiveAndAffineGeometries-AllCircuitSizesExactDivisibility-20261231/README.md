@@ -6,4 +6,4 @@ This extends the [companion maximal-circuit theorem](https://github.com/blakesto
 
 Run `python check.py` from this directory to check all twelve projective exceptions (only Python standard library). `field.py` supplies exact arithmetic, `certificates.json` the witnesses, and `generate.py` the optional fixed-seed discovery script.
 
-- [Lean 4: complete affine all-size divisibility theorem](Lean/AffineCircuit/README.md), including actual disjoint covering and minimal affine dependence. The projective theorem is in the manuscript.
+- [Lean 4: complete affine all-size divisibility theorem](Lean/AffineCircuit/README.md), including actual disjoint covering and minimal affine dependence. [Lean 4: complete projective all-size divisibility theorem](Lean/FourierTriple/README-Hamilton.md), including all 17 Hamilton exceptions and the actual unconditional `projective_all_iff`.

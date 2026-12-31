@@ -1,3 +1,6 @@
+# Full projective circuit-partition classification
+
+The complete theorem `CircuitCertificate.projective_all_iff` is now proved in [AllHamilton.lean](AllHamilton.lean), for every finite field extension with explicit prime scalar structures and every circuit size k≥3. The precise statement, dependencies and build commands are in [README-Hamilton.md](README-Hamilton.md). The 184-report independent baseline and 45 added source/fresh-import reports match under the pinned toolchain; see [incremental replay receipt](replay229-incremental.log).
 
 ## Exact closure of every non-Hamilton exception
 
@@ -16,4 +19,4 @@ The exact squared sharp triple estimate and the hyperplane-union estimate are sc
 (10,2),(10,3),(10,4),(10,5),(12,2),(12,3),(16,2),(18,2),(22,2).
 ```
 
-The integer screen intentionally includes q=6 even though it is not a field size. Rank two is handled directly by projective character transversals and rescaling the basis; rank three is impossible by divisibility. The 17 remaining genuine Hamilton finite exceptions have manuscript certificates outside this formal module and are not asserted here as Lean-verified. The combined theorem `all_sizes_except_hamilton_cases_iff` gives the complete classification at every circuit size except those Hamilton endpoints. The affine all-size theorem remains separately fully formalized.
+The integer screen intentionally includes q=6 even though it is not a field size. Rank two is handled directly by projective character transversals and rescaling the basis; rank three is impossible by divisibility. The 17 genuine Hamilton finite exceptions in this screen are now closed by the individual polynomial-witness modules and combined in `AllHamilton.lean`. The combined theorem `all_sizes_except_hamilton_cases_iff` was the intermediate screened classification, now superseded by `projective_all_iff`. The affine all-size theorem remains separately fully formalized.
