@@ -24,3 +24,4 @@ No ordinary birational equivalence algorithm, rational map construction, practic
 
 [Standalone manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md).
 
+[Finite-family extension: effective Presburger monoid presentation, canonical representatives and first-order decision](Finite-Family-Presburger-Monoid/README.md). This stratifies by support unions rather than assuming a single auxiliary $K_0$ quotient.

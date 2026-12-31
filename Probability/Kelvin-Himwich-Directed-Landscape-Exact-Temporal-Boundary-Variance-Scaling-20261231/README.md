@@ -24,3 +24,7 @@ Source: [Zoe Himwich, arXiv:2612.49129v1](https://arxiv.org/abs/2612.49129v1), T
 [Exact linear-observable cancellation and nonconstant crossing examples](Linear-Observable-Cancellation-Crossing/README.md).
 
 [Uniform functional Gaussian limit over all microscopic intervals](Uniform-All-Interval-Functional-Gaussian-Limit/README.md).
+
+[Exact diverging-ratio boundary grouped variance and Gaussian limit](Exact-Moving-Boundary-Grouped-Density-Gaussian-Limit/README.md).
+
+[Exact density-square variance for C1 and locally smooth observables](C1-Piecewise-Smooth-Exact-Density-Square/README.md).
