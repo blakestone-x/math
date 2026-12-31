@@ -13,3 +13,5 @@ The proof includes Galois-descent classification of every finite abelian group, 
 See the manuscript and verification summary.
 
 [Complete proof](manuscript.pdf) · [LaTeX source](manuscript.tex) · [Verification](VERIFICATION.md)
+
+**Extension:** [Complete all-fields generalized-dihedral and abelian-index-two group classification](All-Abelian-Index-Two-Generalized-Dihedral-Dicyclic-All-Fields/README.md), a same-source companion establishing the broader class (not all finite groups).
