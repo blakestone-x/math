@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Deterministic recognition of short-twist Gabidulin codes from proper Frobenius envelopes}
+\author{Blake Stone \\ \small Independent research}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic polynomial-field-operation recognition algorithm for single-twist Gabidulin codes with arbitrary hooks and positive twist $t$ satisfying $k+2t<n$, with arbitrary full-rank evaluation supports in $\mathbb F_{q^m}^n$, $n\le m$. The method constructs a proper Gabidulin envelope using $t$ Frobenius shifts, extracts its unique evaluation-generator line, and then checks the twist coefficient exactly. By known narrow-twist duality, this gives recognition of the narrow-sense twisted family at every nontrivial dimension $2\le k\le n-2$ for $n\ge5$, including rectangular codes and dimension two, without a minimum-distance oracle. A gain-graph characterization of envelope saturation extends the method to all sparse multiple-twist representations admitting a proper full envelope. This provides a precise class of efficient characterizations in the direction asked by Neri, Puchinger and Horlemann-Trautmann.
+\end{abstract}
+
+\section{Introduction and notation}
+Neri, Puchinger and Horlemann-Trautmann \cite{NPH} introduce sum and intersection sequences for linear rank-metric codes and prove recognition criteria for Gabidulin codes. Their Remark 6.8 gives counterexamples to using only the dimension sequences for twisted Gabidulin recognition, and Section 7 asks whether these codes can be characterized using an additional efficiently computable criterion. Existing recognition results of Giuzzi and Zullo \cite[Theorem 3.2]{GZ} concern square $\mathbb F_{q^n}$-linear MRD codes in dimension $k>2$, via intersections and an invertible polynomial. Related Frobenius-sum calculations and generator-based decoding in the spaced-twist setting appear in Puchinger et al. \cite{PRS,PWZ} and Couvreur--Zappatore \cite{CZ}. We do not claim the first use of Frobenius sums, general Gabidulin recognition, or narrow twisted recognition in the previously settled square setting.
+
+We give an elementary exact recognition procedure for a specific wider family, allowing arbitrary full-rank rectangular evaluation vectors and not assuming that the input code is MRD. Short single twists all satisfy the required proper-envelope condition. A gain-graph formulation also allows certified recognition for sparse multiple twists when their proper envelopes saturate.
+
+Let $F=\mathbb F_{q^m}$, $n\le m$, and let $\theta$ generate $\operatorname{Gal}(F/\mathbb F_q)$. Write $G_i=\theta^i(g)$ for $g\in F^n$ of full $\mathbb F_q$-rank $n$, allowing integer indices. The consecutive Moore vectors
+$G_a,\ldots,G_{a+\ell-1}$ are linearly independent over $F$ for every $\ell\le n$, by the Moore rank property applied to $\theta^a(g)$ \cite[Proposition 2.2]{NPH}. Write
+\[
+S_r(C)=\sum_{j=0}^r\theta^j(C)
+\]
+for a Frobenius sum; all vector spaces and dimensions below are over $F$ unless otherwise specified.
+
+\section{A single short positive twist}
+Let $k\ge2$, $0\le h<k$, $t\ge1$ and $\eta\in F^*$. The single positive twist shape is
+\[
+C=\left\langle \{G_i:0\le i<k,\ i\ne h\}
+\cup\{G_h+\eta G_{k-1+t}\}\right\rangle.
+\]
+This is the generalized twisted Gabidulin code of \cite[Definition 2.15]{NPH} with one twist, whether or not it is MRD.
+
+\begin{theorem}\label{env}
+If $k+2t<n$, then
+\[
+S_t(C)=\langle G_0,G_1,\ldots,G_{k+2t-1}\rangle.
+\]
+For an interior hook $0<h<k-1$ and $t\ge2$, the sharper condition $k+2t-1<n$ suffices for
+\[
+S_{t-1}(C)=\langle G_0,\ldots,G_{k+2t-2}\rangle.
+\]
+\end{theorem}
+\begin{proof}
+All rows in $S_t$ lie in the indicated exponent interval. The pure monomial rows cover shifts of $[0,k-1]\setminus\{h\}$ by $0,\ldots,t$. Its mixed rows are
+\[
+w_j=G_{h+j}+\theta^j(\eta)G_{k-1+t+j},\qquad 0\le j\le t.
+\]
+There are three cases.
+
+For $0<h<k-1$, the pure rows cover the interval $[0,k-1+t]$ since one interior missing exponent is filled by shifting at least once. Every shifted hook lies therein. Subtract the pure hook term from every $w_j$ to isolate its nonzero tail term. The tail indices $k-1+t,\ldots,k-1+2t$ complete the required interval.
+
+When $h=0$, the pure interval is $[1,k-1+t]$. For $1\le j\le t$, the hook term of $w_j$ is pure, and its tail term gives $G_{k+t},\ldots,G_{k-1+2t}$. The remaining mixed row $w_0$ has tail index $k-1+t$, already pure, so it gives $G_0$.
+
+When $h=k-1$, the pure interval is $[0,k-2+t]$. For $0\le j<t$, the hook term is pure, giving the tail interval $[k-1+t,k-2+2t]$. The hook index of $w_t$ is $k-1+t$, already recovered, so isolate the final tail $G_{k-1+2t}$. This also works when $k=2$.
+
+The whole interval is covered in each case. For an interior hook and $t\ge2$, use shifts $0,\ldots,t-1$ instead: the pure interval is $[0,k-2+t]$, all hooks lie therein, and tails cover the adjacent interval $[k-1+t,k-2+2t]$. This proves the sharper claim.
+\end{proof}
+
+\section{Recovering the evaluation generator}
+\begin{lemma}\label{line}
+If $S=\langle G_0,\ldots,G_{L-1}\rangle$ for full-rank $g$ and $L<n$, then
+\[
+\bigcap_{j=0}^{L-1}\theta^{-j}(S)=\langle g\rangle.
+\]
+\end{lemma}
+\begin{proof}
+For $0\le j<L$ we claim the intersection restricted to shifts $0,\ldots,j$ is $\langle G_0,\ldots,G_{L-1-j}\rangle$. The initial case is immediate. For the next intersection, the previous space has consecutive indices $0,\ldots,L-j$, and $\theta^{-j}S$ has indices $-j,\ldots,L-1-j$. The union of these intervals has length $L+1\le n$, hence the associated Moore vectors are independent. Their intersection is the span of the common indices, giving the claimed induction. At $j=L-1$ it is exactly the stated line.
+\end{proof}
+
+Conversely, for a subspace $S$ of dimension $L<n$, compute this intersection. If it is a line spanned by a full-rank vector $g$, then $\theta^j(g)\in S$ for all $0\le j<L$. Moore independence and $\dim S=L$ prove that $S$ is exactly the proper Moore envelope generated by $g$. No rank-distance test of $S$ is needed.
+
+Replacing $g$ by $cg$ for nonzero $c\in F$ multiplies each $G_i$ by $\theta^i(c)$. The single twist has its coefficient changed to $\eta\theta^h(c)/\theta^{k-1+t}(c)$, preserving the hook and tail, and preserving the norm of the coefficient to $\mathbb F_q$. Thus generator-line scaling does not change the family tests below.
+
+\section{Exact recognition algorithms}
+\begin{theorem}\label{recognition}
+For arbitrary $n\le m$, $k\ge2$ and $t\ge1$ with $k+2t<n$, recognition of the single positive twist shape of Section 2 (with any hook, or a specified hook) is deterministic polynomial time in the field parameters and input matrix size, using explicit finite-field arithmetic. The same holds under the sharper interior-hook condition of Theorem \ref{env}. For the nonzero narrow-sense twisted Gabidulin family, with the standard norm condition, recognition holds at all $2\le k\le n-2$ for $n\ge5$.
+\end{theorem}
+\begin{proof}
+For fixed positive twist $t$ and generator $\theta$, compute $S_t(C)$ from the generator matrix of the input code $C$, and require dimension $L=k+2t$. Compute $D=\bigcap_{j=0}^{L-1}\theta^{-j}S_t(C)$ and require that it is one-dimensional, with a full-$\mathbb F_q$-rank representative $g$. The preceding lemma and its converse certify the proper envelope.
+
+Express the input code in the truncated Moore basis $G_0,\ldots,G_{k-1+t}$, rejecting if it is not contained in this span. Check that projection onto the first $k$ coefficient coordinates is invertible, and convert its coefficient generator matrix to systematic form $[I_k\mid T]$ where $T$ has $t$ columns. Require $T$ to have exactly one nonzero entry, lying in the last column. Its row is the hook (compare to a prescribed hook if desired) and its value is the twist coefficient. If these checks pass, the code has exactly the required representation. Conversely any code of the asserted family has this envelope by Theorem \ref{env}, so the recovered line is its generating line by Lemma \ref{line}, and all coefficient checks pass, regardless of the nonzero representative chosen.
+
+For an interior hook and $t\ge2$, use $S_{t-1}$ and $L=k+2t-1$ when that is proper. For unknown generator $\theta$, enumerate the at most $m$ Galois generators; for an unknown short twist, enumerate the at most $n$ eligible positive twists. Frobenius applications, subspace sums and intersections, coefficient expansions and the $\mathbb F_q$-rank test are polynomial-time linear algebra and explicit field arithmetic (with the usual finite-field representation). The shape is invariant under rank equivalence: right multiplication by an invertible matrix over $\mathbb F_q$ changes $g$ in the natural way, and field automorphisms commute with $\theta$. No minimum-rank-distance oracle is invoked.
+
+For a narrow nonzero twist, require $h=0$, $t=1$ and
+$\operatorname{N}_{F/\mathbb F_q}(\eta)\ne(-1)^{km}$, as in \cite[Definition 2.12 and Remark 2.14]{NPH}. This checks the specified standard family, not every possible MRD code of that evaluated shape. When $k\le n-3$, the proper-envelope condition holds directly. At $k=n-2$ and $n\ge5$, the vector-dot dual has dimension two, for which $2+2<n$, and narrow-sense dual closure in both directions is known for all $n\le m$ by \cite[Theorem 5.7]{NPH} and involutivity. Applying the criterion to that dual gives exact recognition. The case $n=4,k=2$ is outside this result.
+\end{proof}
+
+The reverse-tail range $m-n+1\le t\le m-k$ can be tested when its reflected positive twist is short: by \cite[Lemma 4.9]{NPH}, reverse the Galois generator and replace the parameters by $t'=m-k-t+1$, $h'=k-1-h$ with evaluation vector $\theta^{k-1}(g)$. The corresponding eligible positive twist criterion applies.
+
+\section{Multiple twists and exact envelope saturation}
+Consider a sparse multi-twist representation, with distinct hooks $h_a$ and positive tails $u_a=k-1+t_a$:
+\[
+C=\left\langle \{G_i:i\in I\}\cup\{G_{h_a}+\eta_aG_{u_a}\}_a\right\rangle,
+\quad I=[0,k-1]\setminus\{h_a\},\quad \eta_a\ne0 .
+\]
+Here integer intervals denote sets of integers. We need at most one nonzero tail term per mixed row; tails may coincide if specifically permitted in the family being tested. Let $t_{\max}=\max_a t_a$, $U=\{u_a\}$ and choose $r\ge0$. The containing Moore interval for the sum $S_r(C)$ has length $L=k+t_{\max}+r$. For a proper envelope $L<n$, the following conditions are sufficient for saturation:
+\begin{align}
+I+[0,r]&=[0,k-1+r],\
+[0,k-1+r]\ \cup\ (U+[0,r])&=[0,k-1+t_{\max}+r].
+\end{align}
+Indeed the first gives a full interval of pure rows containing every shifted hook; subtract the pure hook from each mixed row to isolate the shifted tail, and the second condition fills the entire interval. This provides explicit multi-twist families with the same recovery procedure, but not every sparse twist satisfies these coverage conditions.
+
+An exact more general test uses the gain-graph rank mechanism of our companion \cite{dual}. Here it does not require subfield evaluation: all involved exponents are in the ordinary interval $0,\ldots,L-1$, whose consecutive Moore basis is independent. There is no cyclic index identification.
+
+Pin each index $i+j$ with $i\in I$ and $0\le j\le r$. Give a directed multigraph on $[0,L-1]$ the edge $h_a+j\to u_a+j$ carrying gain $-\theta^j(\eta_a)^{-1}$ for each mixed row. Reverse traversal uses reciprocal gain, and all repeated edges are retained. A weakly connected component is balanced if all closed-walk gain products equal one, including the possibility of an isolated vertex. Then
+\begin{equation}
+\dim S_r(C)=L-\#\{\text{balanced weak components containing no pin}\}.
+\label{gain}
+\end{equation}
+Indeed the coefficient annihilator in this interval consists of $x_p=0$ at all pinned $p$, and $x_v=\gamma x_u$ on each gain edge $u\to v$. Each component either forces all variables to zero due to a pin or an inconsistent gain cycle, or allows exactly one free scalar by propagation along a spanning tree. Sum the component kernel dimensions to obtain \eqref{gain}. This is the classical gain-graph rank mechanism (see Zaslavsky \cite{Zas}); its use here computes envelope saturation for arbitrary evaluation supports. Consequently the preceding full-coverage conditions can be replaced by the necessary and sufficient criterion that every component is pinned or gain-unbalanced.
+
+\begin{theorem}
+Recognition of the family of sparse positive multi-twist codes that admit a representation with some $r\ge0$ satisfying $L=k+t_{\max}+r<n$ and a saturated envelope $S_r(C)=\langle G_0,\ldots,G_{L-1}\rangle$ is deterministic polynomial time. Each successful recognition finds an evaluation generator and the full twist coefficient pattern.
+\end{theorem}
+\begin{proof}
+Enumerate Galois generators and $0\le r<n$. Compute $S_r(C)$ and $L=\dim S_r(C)$, requiring $L<n$. Test the line intersection of Lemma \ref{line} and full rank of a generator $g$. Then the $L$-dimensional space is precisely the corresponding proper Moore envelope, as proved above.
+
+Express $C$ in the full $n$-vector Moore basis generated by $g$. Require systematic projection onto its first $k$ coefficients, nonempty sparse tail pattern (each mixed coefficient row has exactly one nonzero tail; other rows are pure), and any additional distinct-tail requirement for the desired family. Recover $t_{\max}$ from the largest nonzero tail index and require $L=k+t_{\max}+r$. If all checks pass, this is a genuine representation from the desired family, since the actual computed sum is the saturated proper envelope of exactly that length. Conversely any representation meeting those conditions passes these tests for the correct $\theta,r$: the generator line is recovered uniquely up to nonzero scalar, preserving the twist pattern. All the loops and linear algebra are polynomial.
+\end{proof}
+
+This includes the uniform single-short-twist theorem and all multi-twist patterns satisfying the explicit coverage or gain saturation criterion. It does not assert that every generalized twisted Gabidulin code, in particular one with an envelope that first fills dimension $n$, admits such a proper envelope.
+
+\section{Exact arithmetic diagnostic}
+A dependency-free finite-field diagnostic accompanying the paper verifies the single-twist envelope formula and generator-line recovery in 742 instances, including rectangular evaluations over binary and ternary fields and interior-hook sharper envelopes; it also checks six instances of two-twist coverage. It constructs finite fields by polynomial irreducibility tests, chooses full-rank evaluation vectors, computes exact sums and intersection dimensions by Gaussian elimination, and checks the recovered line. The proof is algebraic and does not depend on these tests.
+
+\begin{thebibliography}{9}
+\bibitem{NPH}
+A. Neri, S. Puchinger, A.-L. Horlemann-Trautmann,
+Equivalence and characterizations of linear rank-metric codes based on invariants,
+\emph{Linear Algebra Appl.} 603 (2020), 418--469.
+\href{https://doi.org/10.1016/j.laa.2020.06.014}{DOI};
+\href{https://arxiv.org/abs/1911.13059v2}{arXiv:1911.13059v2}.
+\bibitem{GZ}
+L. Giuzzi, F. Zullo,
+$\mathbb F_{q^n}$-linear rank distance codes and their distinguishers,
+\href{https://arxiv.org/abs/1904.03104}{arXiv:1904.03104} (2019).
+\bibitem{PRS}
+S. Puchinger, J. Rosenkilde, J. Sheekey,
+Further generalisations of twisted Gabidulin codes,
+\href{https://arxiv.org/abs/1703.08093}{arXiv:1703.08093} (2017).
+\bibitem{PWZ}
+S. Puchinger, J. Renner, A. Wachter-Zeh,
+Twisted Gabidulin codes in the GPT cryptosystem,
+\href{https://arxiv.org/abs/1806.10055}{arXiv:1806.10055} (2018).
+\bibitem{CZ}
+A. Couvreur, I. Zappatore,
+An extension of Overbeck's attack with an application to cryptanalysis of twisted Gabidulin-based schemes,
+\href{https://arxiv.org/abs/2305.01287}{arXiv:2305.01287} (2023).
+\bibitem{dual}
+B. Stone, Duality and arbitrary Frobenius-sum ranks of subfield-evaluated twisted Gabidulin codes, December 31, 2026. \href{https://github.com/blakestone-x/math/tree/851ce9db95e6b6831941ce31fdf98fe894de8011/Coding-Theory/NeriPuchingerHorlemann-SubfieldTwistedGabidulin-DualTranspose-ArbitraryFrobeniusGainRanks-20261231}{Manuscript}.
+\bibitem{Zas}
+T. Zaslavsky,
+Biased graphs. II. The three matroids,
+\emph{J. Combin. Theory Ser. B} 51 (1991), 46--72.
+\href{https://doi.org/10.1016/0095-8956(91)90005-5}{DOI}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.80in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Sharp Design-Strength Threshold for Conditional Quantum Tomography and Uniform Growing-Block Phase Mixtures}
+\author{Blake Stone}
+\date{December 31, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Liu and Hayashi ask whether exact unitary designs of superlinear order enforce a uniform conditional phase distribution in their qubit tomography example. We answer yes, without a restriction on design cardinality. The threshold is sharp in the universal sense: for every bounded strength-to-sample ratio, polynomial-size exact designs can retain a nonuniform phase distribution. We prove a quantitative trace-norm estimate for growing blocks, implying convergence to the uniform phase mixture on every sublinear block. The proof uses a classical cap discrepancy estimate transferred to exponentially weighted acceptance events, and a strengthened version of the source's oscillatory design construction.
+\end{abstract}
+
+\section{Statement}
+Consider the fine-grained highest-weight tomography instrument of Liu and Hayashi~\cite{lh}, Section~2.1. An equal-weight exact unitary $t_n$-design $V_n$ means a finite list reproducing the Haar integral of $U^{\otimes t_n}B(U^\dagger)^{\otimes t_n}$ for every operator $B$; the same list is used for every partition of $n$. Assume $t_n\ge n$. Let the input be $\rho^{\otimes n}$, where $\rho=\operatorname{diag}(1-b,b)$, $1/2<b<1$. Retain the outcome precisely when the estimate $\sigma$ satisfies $\langle 1|\sigma|1\rangle\le\delta$. Throughout fix
+\[
+ \delta_c(b)<\delta<1/2,\qquad
+ \delta_c(b)=\left(1+\frac{1-b}{b}
+               \exp\frac{2b-1}{1-b}\right)^{-1}.
+\]
+Source Theorem~10 identifies the minimizing circle
+\[
+ \sigma_\phi=
+ \begin{pmatrix}1-\delta&c e^{-i\phi}\\c e^{i\phi}&\delta\end{pmatrix},
+ \qquad
+ c=\sqrt{(\delta-s_*)(1-\delta-s_*)}>0,
+\]
+where $s_*\in(0,\delta)$ uniquely minimizes the scalar rate $J$ in~\eqref{J} below. Write $\nu_n$ for the conditional law of estimates, $\omega_n^{(k)}$ for the conditional state of the first $k$ qubits, and
+\[
+ \Omega_k=\int_0^{2\pi}\sigma_\phi^{\otimes k}\frac{d\phi}{2\pi}.
+\]
+The source gives uniform phase after explicit phase-symmetrization (Theorem~11) and nonuniform phase from some exact $n$-designs (Theorem~12). Section~6, p.~35, asks whether $t_n/n\to\infty$ suffices for polynomial-size designs without symmetrization; it also asks about convergence on growing blocks for nontrivial limiting ensembles.
+
+\begin{theorem}\label{main}
+Suppose $t_n/n\to\infty$. For every sequence of exact designs, with no cardinality restriction, $\nu_n$ converges weakly to the law of $\sigma_\Phi$ with $\Phi$ uniform. There are constants $C,c_0>0$ depending only on $b,\delta$ such that, for sufficiently large $n$, simultaneously for $1\le k\le n$,
+\[
+ \|\omega_n^{(k)}-\Omega_k\|_1
+ \le K_2\frac{k}{n}
+  +C\left(\frac{n}{t_n-k+1}+\sqrt{\frac{k}{n}}+e^{-c_0 n}\right),
+\]
+where $K_2$ is the source constant in Eq.~(18). In particular convergence to the uniform phase mixture holds on every block of size $k_n=o(n)$.
+\end{theorem}
+
+\begin{theorem}\label{sharp}
+For each fixed $C_1\ge1$ and integer sequence $n\le t_n\le C_1 n$, there are equal-weight exact $t_n$-designs of $O_{C_1}(n^{14})$ entries such that $\nu_n$ converges to the circle law with phase density
+\[
+ \frac{1+\kappa\cos\phi}{2\pi}
+\]
+for some fixed $\kappa\in(0,1)$. In particular the limiting one-site state has off-diagonal entries $\kappa c/2$. Thus superlinear order is necessary and sufficient for the universal uniform-phase conclusion over exact designs. It does not follow that every individual bounded-order design fails.
+\end{theorem}
+The bounded-ratio conclusion extends the source's oscillatory construction, not a priority claim for its original $t_n=n$ case.
+
+\section{Weighted cap discrepancy}
+Write $\mu_n$ for the empirical direction law of the first column of the design and $\mu$ for Haar direction on the sphere. Up to a scalar phase put
+\[
+ |u\rangle=\sqrt{1-x}|0\rangle+e^{i\phi}\sqrt{x}|1\rangle,\qquad
+ 0\le x\le1.
+\]
+Under Haar, $x$ is uniform and $\phi$ independent uniform. Every polynomial of degree at most $t_n$ in the real and imaginary entries of the rank-one projector $|u\rangle\langle u|$ is integrated exactly by $\mu_n$. Indeed a degree-$h$ monomial is a matrix entry of the $h$-fold projector tensor product, and exactness at $h\le t_n$ follows from exactness at $t_n$ by tensoring the argument with identity operators.
+
+\begin{lemma}\label{cap}
+For a real projector polynomial $g$ of degree $h<t_n$ with $0\le g\le1$ on the sphere, either open or closed cap $I$ given by $x<a$ or $x\le a$, and $0\le a\le1$,
+\[
+ \left|\int g\,1_I\,d(\mu_n-\mu)\right|
+ \le\frac{\pi}{t_n-h+1}.
+\]
+For any positive smooth increasing $w$ on $[0,1]$,
+\begin{equation}\label{weighted}
+ \left|\int_{x\le a}g\,w(x)\,d(\mu_n-\mu)\right|
+ \le\frac{2\pi w(a)}{t_n-h+1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $L=t_n-h$. The classical interval majorant and minorant of Beurling--Selberg--Vaaler~\cite{vaaler}, Theorem~19, provide degree-$L$ real trigonometric polynomials sandwiching the periodic interval indicator, with their respective integral errors $1/(L+1)$ under normalized circle measure. Set $x=(1-\cos\theta)/2$. The cap corresponds to the symmetric arc $|\theta|\le\arccos(1-2a)$ in $[-\pi,\pi]$. Symmetrizing each bound under $\theta\mapsto-\theta$ makes it an algebraic polynomial $P_a^\pm(x)$ of degree at most $L$. Haar integration in $x$ corresponds to the density $|\sin\theta|/4$ on that circle, bounded by $\pi/2$ times normalized circle measure. Hence
+\[
+ \int_0^1(P_a^+-P_a^-)\,dx\le\frac{\pi}{L+1}.
+\]
+For the periodic half-weight endpoint convention, first apply the sandwich at cap radii avoiding the finitely many empirical atoms, then let radii decrease or increase to $a$. Bounded convergence yields the closed and open inequalities respectively, including extreme caps by one-sided limits (empty and full caps are immediate). Haar has no cap-boundary atoms.
+
+Multiply the sandwich by $g$; each product is integrated exactly by the design. Both integrals lie between common integrated bounds, whose difference is at most the preceding display since $0\le g\le1$. This proves the cap estimate. An interval $[y,a]$ is a closed cap minus an open cap, so its discrepancy is at most $2\pi/(L+1)$. Use $w(x)=w(0)+\int_0^1 w'(y)1_{\{x\ge y\}}\,dy$ and Fubini, integrating the interval bound against $w'(y)\ge0$ for $0\le y\le a$. This gives~\eqref{weighted}.
+\end{proof}
+
+\section{Exponential weights and normalization}
+For a partition $(n-j,j)$ put $s=j/n$, $m=n-2j$, and
+\[
+ x_s=\frac{\delta-s}{1-2s},\quad r(x)=1-b+(2b-1)x,\quad
+ \sigma(s,u)=sI+(1-2s)|u\rangle\langle u|.
+\]
+Acceptance is equivalent to $s\le\delta$, $x\le x_s$. Source Eq.~(95) gives the outcome weight $B_j r(x)^m/|V_n|$, where $B_j=d_j m_j[b(1-b)]^j$. The Schur dimensions are
+\[
+ d_j=n-2j+1,\quad
+ m_j=\binom nj-\binom n{j-1}
+     =\binom nj\frac{n-2j+1}{n-j+1}
+\]
+(with $\binom n{-1}=0$). Choose a closed interval $K$ containing $s_*$ in its interior and contained in $(0,\delta)$. On $K$, $x_s$ and $m/n$ are uniformly bounded away from zero, and $x_s<1/2$. In particular,
+\begin{equation}\label{I}
+ I_j:=\int_0^{x_s}r(x)^m\,dx
+   =\frac{r(x_s)^{m+1}-r(0)^{m+1}}{(2b-1)(m+1)}
+   \asymp_K\frac{r(x_s)^m}{n}.
+\end{equation}
+Applying Lemma~\ref{cap} to $w=r^m$ gives, uniformly on $K$,
+\begin{equation}\label{rel}
+ \left|\int_{x\le x_s}g r(x)^m\,d(\mu_n-\mu)\right|
+ \le C\frac{n}{t_n-h+1} I_j .
+\end{equation}
+The factor $I_j$ controls relative error even when accepted probability is exponentially small.
+
+We give direct concentration estimates without a design-size assumption. With $h_{\rm bin}$ denoting binary entropy in natural logarithms, source Eq.~(46) is
+\begin{equation}\label{J}
+ J(s)=-h_{\rm bin}(s)-s\log[b(1-b)]-(1-2s)\log r(x_s).
+\end{equation}
+Indeed $r(x_s)=[1-b+(2b-1)\delta-s]/(1-2s)$. Every direction probability law has unnormalized accepted mass at each partition bounded by $B_j r(x_s)^m\le(n+1)e^{-nJ(s)}$, using $m_j\le e^{nh_{\rm bin}(s)}$. Source Theorem~10 gives uniqueness of the interior minimizer $s_*$ and strict $J''>0$ there. Thus outside $K$ the rate exceeds $J(s_*)$ by a fixed positive constant.
+
+Uniform Stirling expansion on $K$ and~\eqref{I} give
+\begin{align}\label{stirling}
+ B_j I_j
+ &=n^{-1/2}A(s)e^{-nJ(s)}(1+O_K(n^{-1})),\\
+ A(s)&=\frac{(1-2s)r(x_s)}
+ {(1-s)(2b-1)\sqrt{2\pi s(1-s)}}>0.\nonumber
+\end{align}
+Specifically $d_jm_j\sim n(1-2s)^2\binom nj/(1-s)$, and the ratio $(r(0)/r(x_s))^{m+1}$ is exponentially small on $K$. Summing over $|j-ns_*|\le\sqrt n$ and using a local Taylor upper bound for $J$ shows the Haar total accepted mass $Z_{\rm H}$ is at least a constant times $e^{-nJ(s_*)}$. From~\eqref{rel} with $g=1$, design total mass $Z_{\rm D}\ge Z_{\rm H,K}/2$ for large $n$ when $t_n/n\to\infty$, where $Z_{\rm H,K}$ is Haar mass restricted to $K$. Both laws have conditional probability outside $K$ bounded by $C e^{-c_0n}$ (absorbing polynomial factors into the exponent). No design cardinality enters the argument.
+
+For later use, under Haar acceptance conditional on a partition in $K$, the tail of $x_s-x$ satisfies
+\begin{equation}\label{tail}
+ \Pr_{\rm H}(x_s-x\ge y\mid j,\text{acceptance})
+ \le C e^{-c_2ny}\qquad(y\ge0).
+\end{equation}
+For $y\le x_s$, divide formula~\eqref{I} with upper endpoint $x_s-y$ by the original formula. The upper bound is at most a constant times $(r(x_s-y)/r(x_s))^{m+1}$, giving~\eqref{tail}; the probability is zero when $y>x_s$.
+
+
+\section{Uniform comparison on growing blocks}
+Let $D_{n,k}$ and $H_{n,k}$ denote the normalized mixtures
+\[
+ \frac{1}{Z}\sum_{j\le n\delta}B_j
+    \int_{x\le x_s}\sigma(s,u)^{\otimes k}r(x)^m\,d\widetilde\mu ,
+\]
+using respectively $\widetilde\mu=\mu_n,\mu$ and their corresponding normalizations. For any effect $0\le E\le I$ on $k$ copies the function $g(s,u)=\Tr[E\sigma(s,u)^{\otimes k}]$ lies in $[0,1]$ and is a projector polynomial of degree at most $k$. Apply~\eqref{rel} on $K$ with $h=k$ and sum the bounds multiplied by $B_j$. Off $K$ each effect numerator is bounded by the total accepted mass, exponentially small relative to $Z_{\rm H}$; both denominators are bounded below by a constant times $Z_{\rm H}$. The denominator discrepancy follows by the same argument with $g=1$. The identity
+\[
+ \|D-H\|_1=2\sup_{0\le E\le I}|\Tr E(D-H)|
+\]
+for density matrices now yields
+\begin{equation}\label{DH}
+ \|D_{n,k}-H_{n,k}\|_1
+ \le C\left[\frac{n}{t_n-k+1}+e^{-c_0 n}\right].
+\end{equation}
+The estimate is uniform over all effects and $k\le n$.
+
+Under Haar acceptance, $\phi$ is exactly uniform and independent of $s,x$. Shrink $K$ if necessary; $J(s)-J(s_*)\ge c_3(s-s_*)^2$ on $K$. Equation~\eqref{stirling} and the total-mass lower bound imply
+\[
+ {\mathbb E}_{\rm H}[(s-s_*)^2; s\in K]\le C/n
+\]
+by summing the discretized Gaussian bound $C n^{-1/2}(s-s_*)^2 e^{-c_3 n(s-s_*)^2}$ (group lattice indices into shells of width $\sqrt n$). Outside $K$ the probability is exponentially small. By~\eqref{tail},
+$\mathbb E_{\rm H}[(x_s-x)^2;s\in K]\le C/n^2$.
+
+On the event $s\in K$ and $x\ge x_s/2$, the state $\sigma(s,x,\phi)$ is smooth in $s,x$ with uniformly bounded derivatives independent of phase. The target state is $\sigma(s_*,x_{s_*},\phi)=\sigma_\phi$; its eigenvalues and those of the states in this event are bounded below by a positive constant. Since $x_s$ is smooth in $s$,
+\[
+ \|\sigma-\sigma_\phi\|_2
+ \le C(|s-s_*|+|x-x_s|).
+\]
+To bound the purified distance, write canonical unit-vector purifications as vectorizations of $\sqrt{\sigma}$ and $\sqrt{\sigma_\phi}$. If $X=\sqrt{\sigma}-\sqrt{\sigma_\phi}$, then
+$\sqrt{\sigma}\,X+X\sqrt{\sigma_\phi}=\sigma-\sigma_\phi$.
+In the respective eigenbases each scalar multiplier is bounded below by twice the square root of the common eigenvalue lower bound. Thus
+$\|X\|_2\le C\|\sigma-\sigma_\phi\|_2$. The purification inner product $a\in[0,1]$ is nonnegative real; $1-a^{2k}\le2k(1-a)$ and trace-norm contraction under partial trace imply
+\[
+ \|\sigma^{\otimes k}-\sigma_\phi^{\otimes k}\|_1
+ \le 2\sqrt{k}\|\sqrt{\sigma}-\sqrt{\sigma_\phi}\|_2.
+\]
+The event discarded above has exponentially small probability by~\eqref{tail} and concentration on $K$. Averaging with Cauchy--Schwarz gives
+\begin{equation}\label{Hlimit}
+ \|H_{n,k}-\Omega_k\|_1
+ \le C\left[\sqrt{k/n}+e^{-c_0 n}\right].
+\end{equation}
+The source Lemma~3 and Proposition~4, Eqs.~(18) and~(20), give
+$\|\omega_n^{(k)}-D_{n,k}\|_1\le K_2 k/n$ directly by averaging per-outcome type-state estimates. Combining~\eqref{DH} and~\eqref{Hlimit} proves the block bound.
+
+For weak convergence of $\nu_n$, use the weighted discrepancy argument for every fixed real polynomial in state coordinates rescaled to lie in $[0,1]$. Its projector degree is fixed, so normalized empirical and Haar integrals agree asymptotically. The Haar concentration just proved gives the uniform phase-circle limit, and uniform polynomial approximation of continuous functions on the compact state space extends the conclusion to all continuous tests. Theorem~\ref{main} follows.
+
+\section{Bounded-ratio exact designs retaining a phase bias}
+We strengthen the construction in the source's Appendix~F, Eqs.~(94)--(104) and Lemmas~F.1--F.2, from degree $n$ to an arbitrary fixed multiple. Let $T=\lceil C_1 n\rceil$ and $M=n^{12}$. We construct an exact $T$-design, hence an exact $t_n$-design.
+
+\subsection{High-frequency direction perturbation}
+Use the source coordinate
+\[
+ g_0(x)=\frac{\delta-x}{1-2x},\qquad
+ g_0(x_s)=j/n.
+\]
+Choose $\chi$ smooth supported on a compact subset of $(0,1/2)$ and equal to one near $x_{s_*}$. Fix $0<\epsilon<1/2$. Define $H_n(x)=\chi(x)\cos(2\pi L n g_0(x))$ on $x<1/2$, zero elsewhere, with a positive integer $L$ chosen below. Importantly, the frequency is proportional to $n$, not $T$: cutoff phases synchronize since $Ln g_0(x_s)=Lj$.
+
+Use the source angular coordinates, up to a scalar phase,
+\[
+ U=P_\alpha
+ \begin{pmatrix}\cos(\theta/2)&-\sin(\theta/2)\\
+ \sin(\theta/2)&\cos(\theta/2)\end{pmatrix}P_\psi,
+ \quad P_\gamma=\operatorname{diag}(1,e^{i\gamma}).
+\]
+Here $\alpha,\theta,\psi\in[0,2\pi]$, $x(\theta)=\sin^2(\theta/2)$, and physical phase is $\alpha$ on the first open half of the polar interval and $\alpha+\pi$ on the second. Haar modulo global phase is the law with independent uniform $\alpha,\psi$, and polar density $w(\theta)=|\sin\theta|/4$. Set
+\[
+ h_n(\theta)=\operatorname{sgn}(\sin\theta)H_n(x(\theta)),
+ \qquad f_\alpha(\theta)=1+\epsilon\cos\alpha\,h_n(\theta).
+\]
+By reflection $\theta\mapsto 2\pi-\theta$, $\int w f_\alpha=1$, and $f_\alpha\ge1-\epsilon$. The support of the oscillation avoids polar endpoints, and $(g_0\circ x)'$ does not vanish there. Choose fixed $L$ sufficiently large so that
+$2\pi L|(g_0\circ x)'|>C_1+3$ on this support. For every positive integer $q$,
+\begin{equation}\label{ibp}
+ \sup_{|\ell|\le T}\left|\int_0^{2\pi}w h_n e^{i\ell\theta}\,d\theta\right|
+ \le C_{q,C_1}n^{-q}.
+\end{equation}
+Indeed expand the cosine into the phases $n[\pm2\pi L g_0(x(\theta))+(\ell/n)\theta]$. Their bracketed derivatives are uniformly bounded away from zero, all higher derivatives uniformly bounded on the smooth support, and integration by parts $q$ times produces no boundary terms. This is the source's Eq.~(97) with the enlarged degree.
+
+\subsection{Equal weights and exactness}
+Let $u_T=(\cos\theta,\sin\theta,\ldots,\cos T\theta,\sin T\theta)^{\mathsf T}$, let $v=u_T-\int w u_T$, and $G=\int w vv^{\mathsf T}$. As in source Eq.~(98),
+\[
+ \|G^{-1}\|\le C T,\qquad \sup_\theta\|v(\theta)\|\le2\sqrt T.
+\]
+For any degree-$T$ trigonometric polynomial $p$, Cauchy--Schwarz on its Fourier coefficients gives $\|p\|_\infty^2\le(2T+1)\int|p|^2/(2\pi)$. Remove arcs of sufficiently small total length $O(1/T)$ around the zeros of $w$; at least half the unweighted integral remains and $w\ge c/T$ there. For $p=z^{\mathsf T}v$, orthogonality of the nonconstant modes gives $\int|p|^2\ge\pi\|z\|^2$, yielding the matrix inverse bound.
+
+For a vector $z$ in the ball $\|z\|\le R=C_2 T^{5/2}/M$ let $p_z=w(f_\alpha+z^{\mathsf T}v)$. It is normalized, positive except at polar zeros for large $n$, with $\sup|z^{\mathsf T}v|\le2C_2 T^3/M=o(1)$. At each $\alpha$, let $\theta_i(z)$ be the mid-quantiles of $p_z$ at levels $(i-1/2)/M$. They depend continuously on $z$ because the CDF varies uniformly and is strictly increasing. For every function $Q$ of bounded variation,
+\[
+ \left|\frac1M\sum_i Q(\theta_i(z))-\int Q p_z\right|
+ \le \operatorname{Var}(Q)/M .
+\]
+Indeed each consecutive quantile interval has mass $1/M$ and contains its midpoint quantile; its oscillation is bounded by its variation. The argument includes jumps at acceptance boundaries.
+
+Apply this to each coordinate of $v$:
+\[
+ \frac1M\sum_i v(\theta_i(z))=b_\alpha+Gz+e_\alpha(z),\quad
+ b_\alpha=\int wv f_\alpha,\quad
+ \|e_\alpha(z)\|\le C T^{3/2}/M .
+\]
+The error bound uses variations $4\ell$ of sine and cosine at frequency $\ell$; the error is continuous in $z$. By~\eqref{ibp}, $\|b_\alpha\|\le C_{q,C_1}\sqrt T\,n^{-q}$. Take $q\ge15$. The map $z\mapsto-G^{-1}(b_\alpha+e_\alpha(z))$ is a continuous self-map of the ball of radius $R$ for sufficiently large fixed $C_2$ and large $n$. Brouwer's theorem yields a fixed point $z_\alpha$ whose empirical mean of $v$ is exactly zero. Thus the polar rule integrates exactly all Fourier modes up to $T$ against $w$.
+
+Use $\alpha,\psi$ on the uniform grid
+\[
+ {\cal A}=\{2\pi\ell/(2T+2):0\le\ell<2T+2\},
+\]
+and the polar nodes $\theta_i(z_\alpha)$ for each grid pair. Entries of $U^{\otimes T}B(U^\dagger)^{\otimes T}$ are trigonometric polynomials of degree at most $T$ in each angle (the $2T$ half-angle factors have integral frequencies). The polar average integrates its modes exactly, followed by exact grid averages in $\alpha,\psi$. This reproduces Haar and is an equal-weight exact unitary $T$-design with $(2T+2)^2M=O_{C_1}(n^{14})$ entries. For finitely many initial $n$ a design at a larger order may be reused.
+
+
+\subsection{Relative accepted error and nonuniform phase}
+For continuous real $f$ on the phase circle define
+\[
+ A_{nj}(f)=\int_{x\le x_s}r(x)^m f(\phi)\,d\mu_n,\qquad
+ Q_{nj}=\int_0^{x_s}r(x)^m H_n(x)\,dx.
+\]
+Take $K$ small enough that $\chi(x_s)=1$ for $s\in K$. For fixed $\alpha$ the summand as a function of polar angle has variation at most $C\|f\|_\infty r(x_s)^m$: phase is constant on each open half, $x$ monotone, and there are only cutoff and pole jumps. The mid-quantile rule error is at most $C\|f\|_\infty r(x_s)^m/M$. Replacing the corrected density by $w f_\alpha$ costs at most $C\|f\|_\infty I_j T^3/M$. The two polar halves contribute $dx/2$ each, and the shift by $\pi$ permutes $\mathcal A$. Integrating against $w f_\alpha$ and averaging over the angle grid therefore gives exactly $I_j[f]_{\cal A}+\epsilon Q_{nj}[f\cos]_{\cal A}$, where brackets denote uniform grid averages. By~\eqref{I},
+\[
+ \frac{A_{nj}(f)}{I_j}
+  =[f]_{\cal A}+\epsilon\frac{Q_{nj}}{I_j}[f\cos]_{\cal A}
+     +O_{C_1}\left(\|f\|_\infty\frac{n+T^3}{M}\right).
+\]
+Taking $f=1$ shows $A_{nj}(1)/I_j=1+o(1)$ uniformly on $K$. Hence the design has the same conditional concentration $s\to s_*$ by the direct rate and denominator argument in Section~3 (using this normalization bound instead of superlinear exactness). Conditioned directions satisfy $x_s-x\to0$ in probability as well, since the contribution with $x\le x_s-y$ for fixed $y>0$ is bounded by $r(x_s-y)^m$ (or zero if $y>x_s$), exponentially smaller than $I_j$.
+
+Along every sequence $j/n\to s_*$, make the substitution $y=n(x_s-x)$ in $I_j,Q_{nj}$ and divide by $r(x_s)^m/n$. The relative weight tends to $e^{-a_*y}$, uniformly dominated on the integration interval by $e^{-c_4y}$ and extended by zero beyond it, where
+\[
+ a_*=\frac{(1-2s_*)(2b-1)}{r(x_{s_*})}>0.
+\]
+The integer identity $Ln g_0(x_s)=Lj$ and Taylor expansion give $H_n(x_s-y/n)\to\cos(\beta_*y)$, where $\beta_*=2\pi L|g_0'(x_{s_*})|>0$. Dominated convergence gives
+\[
+ \frac{Q_{nj}}{I_j}\longrightarrow
+ \frac{\int_0^\infty e^{-a_*y}\cos(\beta_*y)\,dy}
+ {\int_0^\infty e^{-a_*y}\,dy}
+ =\frac{a_*^2}{a_*^2+\beta_*^2}.
+\]
+The grid averages converge to uniform integrals, and division by $A_{nj}(1)$ gives the limiting phase density
+\[
+ (1+\kappa\cos\phi)\frac{d\phi}{2\pi},\qquad
+ \kappa=\epsilon\frac{a_*^2}{a_*^2+\beta_*^2}>0.
+\]
+The convergence is valid along every sequence of partitions tending to $s_*$, so concentration of accepted partitions and boundedness of conditional expectations give the same phase law after averaging. Combined with concentration of $x$ at $x_{s_*}$, this proves weak convergence of accepted estimates. Source Eq.~(19) gives the asserted one-site marginal directly.
+
+Finally, if $t_n/n$ fails to tend to infinity, it is bounded along a subsequence. Apply this construction there, and use any exact designs on remaining indices. The universal uniform-phase conclusion fails. For sequences admitting polynomial-size exact designs on remaining indices, the same argument remains entirely within polynomial cardinalities. This proves Theorem~\ref{sharp}.
+
+\section*{Scope}
+The sharp threshold concerns the specific faithful qubit example with its interior minimizing circle and exact acceptance. The growing-block theorem establishes all sublinear blocks for the superlinear-strength case; it does not give a general necessary criterion for arbitrary nontrivial mixtures, or a claim for blocks of positive limiting fraction. The bounded-ratio construction is an explicit extension of the source's own $n$-design counterexample. The classical interval approximation is used as an antecedent.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{lh} G. Liu and M. Hayashi, \emph{Conditional Limit Theorems for Quantum Samples under Highest-Weight Tomography}, arXiv:2612.48249v1, December 30, 2026. \url{https://arxiv.org/abs/2612.48249v1}.
+\bibitem{vaaler} J. D. Vaaler, \emph{Some extremal functions in Fourier analysis}, Bull. Amer. Math. Soc. \textbf{12} (1985), 183--216, Theorem~19. \href{https://doi.org/10.1090/S0273-0979-1985-15349-2}{DOI:10.1090/S0273-0979-1985-15349-2}.
+\end{thebibliography}
+\end{document}
+
