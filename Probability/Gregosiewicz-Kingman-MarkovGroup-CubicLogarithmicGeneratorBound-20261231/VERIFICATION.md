@@ -1,0 +1,8 @@
+# Verification record
+
+- Primary Gregosiewicz arXiv:2612.21502v1 direct text checked: Theorem 1.1 and Section 1.3 (boundedness, quadratic inverse-norm bound, sharp small logarithm and failure of global linear logarithm); Lemmas 7.1–7.2 (Poisson maximum and first smoothing); Theorem 1.2 and Example 7.4 (weaker deletion separation sharp, outside stronger claim); Section 7.5 (Kingman bounded Q matrices); Theorem 8.1 and its proof (signed contraction uniformization); Proposition 8.7 (zero-mass distinction).
+- Prior Glück, Bulletin of the London Mathematical Society 53 (2021), 240–247, DOI 10.1112/blms.12416, Theorem 1.3, directly checked: universal nonquantitative constant for bounded positive semigroups on Banach lattices; our explicit cube estimate not claimed for that broader scope.
+- Root and fresh independent prior-lane cold reviews: HARD PASS. Verified real scalar function Taylor remainder, endpoint polynomial coefficient bound, high generator powers, split Poisson smoothing, range-separation lower bound, cube-root integer optimization, and all stated scope distinctions.
+- Own exact source identifier preflight returned no match. Targeted current and historical primary-literature searches found no corresponding cubic-logarithmic bound. Classical Markov polynomial inequality and source quantitative estimate explicitly credited.
+- Two-pass pdfLaTeX compilation: three pages, no overfull boxes or undefined references, all pages visually inspected.
+- Fresh direct raw World Research State index search (14,045 entries): no exact source 2612.21502, Gregosiewicz, Kendall Markov group, Kingman quantitative or polylog generator inverse match.
