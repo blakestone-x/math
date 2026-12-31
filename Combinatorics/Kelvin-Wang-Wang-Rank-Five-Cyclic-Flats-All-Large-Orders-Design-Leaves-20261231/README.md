@@ -43,3 +43,5 @@ Rolling recent and historical searches for exact rank-five cyclic-flat extremum 
 **Odd orders n ≡ 1 (mod 6):** [Cross-polytope rigidity and five exact progressions](Odd-Mod-Six-One-Cross-Polytope-Rigidity-Five-Exact-Progressions/) gives exact asymptotic packing numbers in five progressions, plus stronger leave obstructions throughout this residue.
 
 **Odd orders n ≡ 3,5 (mod 6):** [Exact exceptional 36-edge correction](Exact-Odd-Steiner-Local-Quintuple-Packing-36-Edge-Correction/) determines the packing number for every sufficiently large order in both residues. Together with the all-even and five hard-odd progressions, this covers five full mod6 classes and five additional mod240 classes.
+
+**Finite reduction of the remaining hard residue:** [Bounded defect-kernel criterion and uniform upper 40](Odd-One-Finite-Defect-Kernel-And-Upper-Forty/) proves the exact eventual packing problem reduces to a fixed finite search in each modulus-240 class, with excess no greater than 40. The remaining minima have not yet been evaluated.
