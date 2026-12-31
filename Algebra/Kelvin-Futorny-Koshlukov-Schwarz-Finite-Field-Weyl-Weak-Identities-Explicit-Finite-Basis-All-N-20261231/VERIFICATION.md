@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor analytic referees reconstructed the full finite-variable fiber decomposition, exact ideal membership, alternating normal form including characteristic 2, PBW independence, realization of isotropic radical maps, scheme-theoretic equality of Moore minor and rational plane arrangement ideals (expected height Eagon–Northcott plus generic reducedness and no embedded primes), explicit generator reduction including r>n and r=n, original finite-field counterexample, and infinite-rank corollary. Both passed all statements. No numerical experiment or formal proof-assistant compilation is claimed.
+
+Primary source exact latest arXiv:2611.06305v1, Section 6 before Theorem 7 and Theorem 8; older published 2025 small-degree paper and characteristic-zero Dotsenko–Lopatin theorem checked. Searches of the rolling preceding 90 days, older literature, public proof registries and the current canonical repository found no exact preceding finite-field solution; this is not an exhaustive priority certification. No first claim for the classical Moore arrangement technique, PBW, CRT or maximal-minor theorem.
