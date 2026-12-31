@@ -1,0 +1,8 @@
+# Verification
+
+- Frozen proof notes 7522 bytes (rational fusion-cover primitive, Hall extensions) and 2953 bytes (exact S5 no-cover obstruction). Root and discovery independently reconstructed both mathematical proofs, including integrality from Schroeder's generalized character theorem and lower-degree genuine exponential, weighted Burnside fixed-class correspondence via Schur–Zassenhaus, Wielandt normalizer fusion, and every allowed subgroup type in the barrier. Fresh HARD both.
+- Exact primary source Schroeder arXiv:2609.26464v2, Theorem A (generalized integrality and prime-complement positivity) and §3 Conjecture3.5; main companion immutable ff5b3e8bd74fad0f745ba45b0216ee853e06ab1d. Classical Wielandt Math.Z.60(1954)407–408, quoted in actual Hung–Maróti–Martínez author PDF intro and Lemma3.3(i); their Thm1.1 supplies the density corollary, no new existence bound claimed.
+- Direct raw WRS14,045 exact rational fusion cover, normal Hall wreath/local conjugating, abelian Hall/local conjugating queries zero. Own exact source scans found only the main companion and earlier case families. Focused primary/historical queries no matching rational-cover primitive/normal Hall wreath mechanism.
+- Exact integer diagnostic check.py enumerates all 136 π-subgroups of S5, π={2,3}, by subgroup generation, collapses to 14 distinct incidence vectors, verifies every subgroup weight sum nonnegative and target weight -1. This corroborates the explicit subgroup classification proof, not its logical basis. No numerical optimization relied on.
+- Two clean LaTeX builds with no warnings, all 3 pages visually inspected. Ordinary prime sets only; no arbitrary determinant kernel theorem under normal Hall π, no universal fusion cover, no Robinson counterexample.
+
