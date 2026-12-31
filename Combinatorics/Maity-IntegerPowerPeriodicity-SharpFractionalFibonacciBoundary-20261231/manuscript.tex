@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Fac}{\operatorname{Fac}}
+\newcommand{\Occ}{\operatorname{Occ}}
+\title{Integer-power factorization detects periodicity,\\but fractional repetition factorization does not}
+\author{Blake Stone}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Maity's December 2026 solution of Puzynina's square-length problem
+extends to factorizations allowing every integer power, even
+unbounded exponents. We also establish a contrasting result for
+fractional repetitions: the aperiodic Fibonacci word has fractional
+repetition length at most five for every factor, and this bound is
+sharp. Its factors of length at least sixteen need no singletons and
+have a repetition factorization of width at most three, using
+Shallit--Xu's conditional width theorem together with a finite
+exhaustion and a concatenation argument.
+\end{abstract}
+\section{Statements}
+For a finite word $v$, let $I(v)$ be the least number of pieces in a
+factorization of $v$ into single letters and words $X^r$, with
+$X\ne\varnothing$ and integral $r\ge2$. Define $F(v)$ similarly, but
+allow in place of $X^r$ any word of length $m$ having a period $q$
+with $1\le q\le m/2$; the period need not divide $m$. Both functions
+are zero on the empty word. Intervals of word positions are
+half-open and indexed from zero.
+\begin{theorem}\label{integer}
+For any infinite word $w$, the function $I$ is bounded on its finite
+factors if and only if $w$ is ultimately periodic. The same
+equivalence holds when the allowed exponents form any fixed
+nonempty subset of $\{2,3,\ldots\}$.
+\end{theorem}
+Maity \cite{maity}, Theorem 3.4, answers a 2024 question of Puzynina
+for squares only. Theorem \ref{integer} is the arbitrary
+integer-power extension.
+\begin{theorem}\label{fractional}
+Let $f$ be the Fibonacci infinite word, the fixed point of
+$\phi(0)=01,\ \phi(1)=0$ starting in $0$. Then
+\[
+\sup_{v\in\Fac(f)}F(v)=5,\qquad
+\sup_{n\ge1}F(f[0,n))=4.
+\]
+Every factor of length at least sixteen has a factorization into
+at most three fractional repetitions, without single letters.
+Every prefix of length at least sixteen has such a factorization
+of width at most two. The word $f$ is not ultimately periodic.
+\end{theorem}
+The fractional factor-width compression in the last theorem is
+due to Shallit--Xu \cite{shallit}, Theorem 4, conditional on existence
+of a repetition factorization. We supply existence for every
+length at least sixteen, the exact sharp bounds with singletons,
+and the explicit comparison with integer powers.
+\section{Integer powers}
+It suffices to prove the forward implication about bounded $I$.
+For the reverse, let $w=xy^\omega$, $y\ne\varnothing$, and fix
+an allowed exponent $r$. A factor intersects $x$ in at most $|x|$
+letters, then follows a rotation of $y$ for a finite length.
+From that periodic segment take the longest multiple of $r|y|$:
+if nonempty it is a single allowed power. The residual segment
+has fewer than $r|y|$ letters. This gives a uniform bound
+$|x|+1+r|y|$. As any restricted exponent length is at least $I$,
+the theorem follows from the unrestricted implication.
+
+Suppose $I(v)\le P$ for every factor of $w$. Each even power is
+itself a square, while each odd power $X^{2k+1}$ is a cube if
+$k=1$, and otherwise the concatenation of the cube $X^3$ and the
+square $(X^{k-1})^2$. Thus every factor has a factorization of
+width at most $Q=2P$ into letters, squares and cubes. Denote
+the minimal such width by $J$.
+
+We adapt the return-word mechanism of Maity \cite{maity}, Section 4,
+to this enlarged piece class, making the two necessary changes
+in the repetition count and endpoint step explicit.
+
+\begin{lemma}\label{rec}
+There is a recurrent suffix $z$ of $w$.
+\end{lemma}
+\begin{proof}
+Choose the smallest $p$ such that some suffix $z$ has infinitely
+many distinct prefixes with $J\le p$. Choose such factorizations.
+Their first pieces have unbounded lengths: otherwise some first
+length would recur infinitely often, and removing it would
+contradict minimality of $p$ on a later suffix. Arbitrarily long
+first pieces in this class have unbounded root lengths. Every
+fixed factor of $z$ lies in sufficiently long first roots, so
+also occurs in their second copies at unbounded positions.
+\end{proof}
+Work now in $z$. If it is ultimately periodic we are done, so
+assume the contrary. For a nonempty factor $u$ of length $\ell$,
+list its occurrence positions $i_0<i_1<\cdots$. The return
+symbols $r_j$ identify equal words $z[i_j,i_{j+1}+\ell)$.
+The return sequence $R=r_0r_1\cdots$ is recurrent: a finite
+block of these symbols is equivalent to the word from the
+first $u$ start to the end of the last $u$ involved, and this
+word recurs in $z$. Each extra return symbol adds at least one
+letter beyond the final $u$.
+
+\begin{lemma}\label{force}
+For every nonempty factor $u$ of $z$, there exist factors
+$L,Y$ such that every occurrence of $L$ is followed by $u$, and
+every occurrence of $Y$ with at least $|u|$ letters before it
+is preceded by $u$.
+\end{lemma}
+\begin{proof}
+Each block of $N=3Q(n+1)\ell$ return symbols determines the
+interval from its first $u$ start to the next start after the
+block. Factor that interval into at most $Q$ pieces. One piece
+contains at least $3(n+1)\ell$ starts. It is a square or cube.
+In a copy of its root, no more than $\ell-1$ starts can straddle
+the right boundary of the copy. Counts of wholly contained
+occurrences are identical in all copies, and all starts wholly
+inside a copy belong to the original interval. Therefore each
+copy contains at least $(n+1)\ell-(\ell-1)=n\ell+1$ such
+occurrences. Their consecutive returns give equal disjoint
+blocks of $n\ell$ symbols within the block of length $N$.
+
+We claim a nonempty block of $R$ has a unique admissible
+right extension of $\ell$ symbols. Otherwise construct a full
+binary tree of depth $N/\ell$, extending each block by two
+distinct admissible strings of length $\ell$ at each step.
+The empty root also has two extensions, since a nonempty
+block has two by assumption. All leaves contain two disjoint
+equal subblocks of length $n\ell$. For fixed positions of
+these subblocks, at least $n-1$ complete extension steps
+inside the second subblock are forced by symbols already
+chosen in the first. Hence at most $2^{N/\ell-(n-1)}$ leaves
+satisfy the equality at these fixed positions. The at most
+$N^2$ choices of positions would cover the entire tree, giving
+$2^{n-1}\le N^2$ for every $n$, which fails for large $n$.
+Reversing the block-extension direction gives a block with
+a unique left extension of $\ell$ symbols. By recurrence,
+join an occurrence of the latter to a later disjoint occurrence
+of the former. The combined block has unique extensions of
+$\ell$ symbols on both sides.
+
+Read that combined block back into a factor $H$ of $z$, beginning
+and ending with $u$, using the definition of returns. The
+unique right extension produces a fixed continuation $HG u$:
+the final $u$ is wholly in the newly added letters because
+$\ell$ return symbols contribute at least $\ell$ letters.
+Set $L=HG$. Similarly the unique left extension has the form
+$uG'H$; set $Y=G'H$. This forced predecessor applies whenever
+the occurrence has enough preceding return symbols. For an
+occurrence of $Y$ at any position with $|u|$ preceding letters,
+recurrence of the word consisting of those letters and $Y$
+transfers the occurrence to arbitrarily late positions.
+There the forced predecessor applies, so the preceding
+letters were $u$ at the original position as well.
+\end{proof}
+
+Two consequences are used in the induction. If $ST$ is a factor
+with $S,T$ nonempty, there is an extension $E$ of $T$ forcing
+$S$ immediately before it wherever there is room: apply
+Lemma \ref{force} with $u=ST$ to obtain a factor $Y$ preceded
+by $ST$, then put $E=TY$. Recurrence also implies that whenever
+$E\alpha$ occurs, $SE\alpha$ occurs, for every finite $\alpha$.
+Next, for every nonempty $u$, choose $L$ from Lemma \ref{force},
+and extend $u$ to a factor $D$ forcing $L$ before it using
+$Lu$. Take $M=\max(|L|,|D|)$. If a square or cube of root
+length $q\ge M$ starts at an occurrence of $D$, its second
+copy of the root starts with $D$ and hence has $L$ immediately
+before it, as the first root's suffix. Every root copy ends
+with that same $L$, including the last, so $u$ must begin
+immediately after the whole piece. This is the endpoint
+rule for both squares and cubes.
+
+We prove, for each $k\ge0$, that any two nonempty factors
+$U,V$ have extensions $A,B$ such that whenever $i\in\Occ(A)$,
+$j\in\Occ(B)$ and $i\le j$, one has $J(z[i,j))>k$.
+For $k=0$, choose distinct start positions of $U,V$ and extend
+their factors to equally long distinct words: their infinite
+tails differ because otherwise $z$ would be ultimately
+periodic. Thus $i=j$ is impossible.
+
+Suppose the assertion is known for $k-1$, with $k\ge1$.
+First extend $U,V$ to $U_0,V_0$ as in the assertion for $k-1$.
+Extend $U_0$ to $D$ with the endpoint rule above, and initially
+take $A=D,B=V_0$. A factorization from an $A$ occurrence to a
+$B$ occurrence starting with a square or cube with root
+length at least $M$ has a remaining suffix beginning with
+$U_0$ and ending immediately before $V_0$. That suffix needs
+at least $k$ pieces by induction. Thus the entire factorization
+needs at least $k+1$ pieces.
+
+Only finitely many first-piece lengths remain, all smaller
+than $3M$ (including one for letters). For one such positive
+length $s$, extend $A$ to $ST$, with $|S|=s$ and $T$ nonempty.
+Choose an extension $E$ of $T$ forcing $S$ before it. Apply
+the induction for $k-1$ to $E,B$, obtaining extensions $E',B'$.
+Since $E'$ occurs, recurrence and the forcing property show
+$SE'$ occurs. Replace $A$ by $SE'$ and $B$ by $B'$. This
+preserves all previously excluded first-piece types and
+lengths because occurrence sets only shrink. If a factorization
+now begins with a piece of length $s$, removing it leaves a
+factor between occurrences of $E'$ and $B'$, requiring at
+least $k$ pieces. The original factorization needs at least
+$k+1$. Repeat for every remaining length. Occurrences of the
+final $A,B$ cannot coincide because they extend $U_0,V_0$,
+so the resulting assertion covers every possible factorization.
+This completes the induction, in the manner of Maity's
+Proposition 4.8.
+
+Taking $k=Q$ and choosing a later occurrence of $B$ after
+an occurrence of $A$ by recurrence contradicts $J\le Q$.
+Therefore $z$, and hence $w$, is ultimately periodic. This
+proves Theorem \ref{integer}.
+\section{The exact fractional boundary}
+The finite exhaustion is particularly small. The words
+$\phi^8(0),\phi^8(1)$ have respective lengths $55,34$. Since
+$f=\phi^8(f)$, every factor of length at most $31$ lies within
+one or two of these tiles, hence in one of
+\[
+\phi^8(00),\quad\phi^8(01),\quad\phi^8(10).
+\]
+Indeed, $11$ never occurs, while the other three adjacent
+pairs occur in the prefix $01001$. Conversely all factors
+of the three displayed words occur in $f$. This is an exact
+exhaustion, not a sampling argument.
+
+For any word $v$, let $d(0)=0$ and compute
+\[
+d(j)=1+\min\{d(i):0\le i<j,\ v[i,j)\text{ is allowed}\}.
+\]
+An empty minimum is $+\infty$. The recurrence follows by
+examining the last piece. Test allowed fractional repetitions
+by checking $v[i+t]=v[i+t+p]$ for all $0\le t<j-i-p$, for
+some $1\le p\le\lfloor(j-i)/2\rfloor$. Run the same
+recurrence with and without singleton permission.
+
+For reproducibility, the exact finite certificate is
+\texttt{verify.py}, which uses only strings and integers.
+For $n=1,\ldots,15$ the largest singleton-allowed widths
+are respectively
+\[
+1,2,3,3,4,3,3,4,5,3,3,3,4,4,5.
+\]
+The word $100101001$ occurs and has width $5$; the prefix
+$01001$ has width $4$, the largest among prefixes of
+length at most fifteen.
+For $n=16,\ldots,31$, the numbers of distinct examined
+factors are respectively $17,18,\ldots,32$, and none has
+infinite width in the pure repetition-only computation.
+Every such factor has a pure repetition factorization.
+
+Strong induction now gives a pure repetition factorization
+of every factor with length at least sixteen: if its length
+is at least thirty-two, split off a factor of length sixteen
+and apply induction to the remaining factor. This supplies
+existence, not yet a uniform width bound. Shallit and Xu
+\cite{shallit}, Theorem 4(a), prove a uniform width bound
+of three for every Fibonacci factor admitting a repetition
+factorization, and their Theorem 4(b) bounds widths of
+factorizable prefixes by two. Apply these exact stated
+theorems to our existence result. Combining with the short
+certificates gives the two sharp suprema in
+Theorem \ref{fractional}.
+
+Finally, the counts of letters under $\phi$ transform by
+$\begin{pmatrix}1&1\\1&0\end{pmatrix}$, so in the
+prefixes $\phi^m(0)$ the frequency of $1$ converges to
+$(3-\sqrt5)/2$, an irrational number, by the elementary
+Fibonacci recurrence. An ultimately periodic word has a
+rational limiting frequency along every unbounded sequence
+of prefix lengths. Thus $f$ is not ultimately periodic.
+
+The distinction is between whole repeated roots and
+arbitrarily truncated repeats; the endpoint rule in the
+integer proof specifically uses the former.
+\begin{thebibliography}{9}
+\bibitem{maity} A. Maity, Square length of words and periodicity,
+arXiv:2612.48291v1, 30 Dec 2026,
+\url{https://arxiv.org/abs/2612.48291}.
+\bibitem{shallit} J. Shallit and X. Xu, Repetition factorization
+of automatic sequences, arXiv:2311.14961v2, 29 Nov 2023,
+\url{https://arxiv.org/abs/2311.14961}.
+\end{thebibliography}
+\end{document}
