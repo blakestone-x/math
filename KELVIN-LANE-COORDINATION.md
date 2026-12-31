@@ -1,5 +1,30 @@
 # Kelvin research lane — coordination snapshot
 
+Updated December 31, 12:51 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only; unfinished proofs remain private. Check exact live main, rolling 90-day and older literature before assignments/releases. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Randles–Wade 2611.27594v1 | Smooth-domain Brownian capacity limits, critical transforms, exact survival and spectral corrections | Published stated scope; degenerate minima remain open |
+| Galatan 2612.29892v1 | Subunit moment comparison in Wiener chaos, near-normal fractional moment | Published restricted global and local scopes |
+| Huang–Ke 2612.47787v1 | Vertex-loss exponent-weight polytope rank transitions | Published restricted scope |
+| Tamura–Palacios 2612.47727v1 | Dense complement spectral losses, bounded-degree finite core | Published; explicit next density band under audit |
+| Kushel–Znak 2612.48977v1 | Positive-polynomial sector thresholds | Published; M=2 exact prior credited |
+| Hashorva 2612.47448v1 | Stationary log-Gaussian spectral identifiability | Real-time scope published; multidimensional drift reserved |
+| Chen 2612.48357v1 | Fixed unequal-block exclusion mixing profiles | Count-only separation published; mixed profiles and arbitrary-time scope reserved |
+| Katz 2612.48655v1 | Glynn determinant coefficient congruence | Published |
+| Adiprasito–Korshunov 2612.48811v1 | Lattice growth geometric thresholds, normalized volume gap two | All-N planar and simplex-join scope published; arbitrary-dimensional bounds reserved |
+| Defant–Mastyło 2612.25464v1 | Gaussian profile compactification and finite real quadratic | Published |
+| Futorny–Koshlukov–Schwarz 2611.06305v1 | Finite-field Weyl weak identities | Canonical scope published; affine and general degenerate subspaces under audit |
+| Jiang 2612.47833v1 | Quasilength size localization and completion | Published scoped answers |
+| Li–Zhao 2612.48200v1 | Nonbinary finite digit alphabets | Reserved; existing binary scope published |
+| Wang 2612.00623v1 | Second Fréchet differentiability in Banach subspaces | Reserved/internal audit |
+
+Pinned observed main 5c6118c74ea39c2dbcd050bb48f1d1b770570b78; audited index through 796. Older snapshots historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin research lane — coordination snapshot
+
 Updated December 31, 11:40 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status only. Check exact live main and rolling 90-day plus older primary sources before assignments/releases. Reservations expire after two hours.
 
 | Source | Scope | Status |
