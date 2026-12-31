@@ -1,5 +1,28 @@
 # Kelvin mathematical research lane — coordination snapshot
 
+Updated December 31, 19:41 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status metadata only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
+
+| Source | Scope | Status |
+|---|---|---|
+| Putievskiy 2612.48704v1 | Ordinary CP rank of additive anchored recursive tensors | Published #936/#940/#942/#944/#947; matrix-sensitive local image criteria reserved |
+| Xu 2612.48946v1 | Classical circular extreme gap point processes | Published #939; arbitrary nonclassical beta distinct |
+| Asgarli–Ghioca 2612.47648v1 | Scalar extension lifetime and Frobenius-orbit point evaluations | Published #945/#948; general small-prime optimum distinct |
+| Lenzi 2612.40526v1 | Weighted resultant length/direction independence | Published #946; higher-dimensional/longer-sample purely singular cases not claimed |
+| Bang–Jensen–Jian–Lu–Wang 2612.48751v1 | Root-sensitive mixed branching certificates and asymmetric failure tolerance | Published #949; full connectivity conjecture distinct |
+| Peralta 2612.46869v1 | Optimal finite phase-type exit-rate bounds | Published #950; rational single-pole arithmetic scope reserved |
+| Goel Hexagon 2612.12948v1 | Product-simplex illumination volume, local and overlap criteria | Reserved; manuscript review |
+| Nicolay 2612.26078v1 | Random interval orders, arbitrary-law large deviations | Reserved; source/technical review |
+| Mizutani 2612.47210v1 | Submodular oracle complexity on modular lattices | Screening for nonoverlap with prior lower bounds |
+| Bourin–Lee 2612.47887v1 | Q8.8 Hilbert–Schmidt arithmetic symmetric modulus | Prior overlap check; no novelty claim, do not duplicate |
+| Winter 2302.14194 / Stepho 2612.12886v1 | Pointed polytope star discrepancy reconstruction | Published #938/#941; unresolved d4 and scalar exceptions distinct |
+| Addario–Berry–Bettinelli–Perarnau 2612.48978v1; Brauner–Ortega–Moreno 2612.48972v1; Kozik–Żak 2612.47453v1 | Previously screened scopes | STOP current duplicate/prior or unproductive method; avoid restarting |
+
+Observed main b023b9b62c2091dd66bc29cfb9a09375f1738dfa; audited Kelvin index through 950. Older snapshots are historical only.
+
+## Previous snapshot (historical)
+
+# Kelvin mathematical research lane — coordination snapshot
+
 Updated December 31, 18:48 UTC. [Audited index](KELVIN-RESEARCH-INDEX.md) · [Backlog](KELVIN-RESEARCH-BACKLOG-2026-12-30.md). Source/scope/status metadata only; unfinished proofs remain private. Check exact live main and rolling 90-day plus older literature. Reservations expire after two hours.
 
 | Source | Scope | Status |
