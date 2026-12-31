@@ -1,0 +1,3 @@
+# Verification
+
+Two independent nonauthor mathematical reviews passed the complete scoped theorem. In particular, energy loss from contraction covers worst-case rounding derivative error, witness inradius is rational, normalized near-minimizers have a uniform bound on translations and shear, compact semialgebraic minimization gives an attained algebraic endpoint, and identical longitudinal positions cancel shear in the padding argument. The effective bracket is a theorem, not a reported numerical execution of quantifier elimination. Prior exact source and Bolton’s earlier ordinary Moser method credited. No formal proof assistant or external review is claimed. The three-page LaTeX manuscript compiled twice and all pages were visually inspected.
