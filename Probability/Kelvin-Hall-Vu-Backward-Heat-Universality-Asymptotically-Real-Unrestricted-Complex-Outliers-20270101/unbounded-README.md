@@ -1,0 +1,10 @@
+# Additive backward heat universality for arbitrary real weak limiting laws
+
+This companion strengthens the [earlier compact-real-law theorem](https://github.com/blakestone-x/math/tree/f5eeeb7f29f289345ec46baee0db5dada89c3a20/Probability/Kelvin-Hall-Vu-Backward-Heat-Universality-Asymptotically-Real-Unrestricted-Complex-Outliers-20270101). Initial zero measures may converge to **any** real probability, including unbounded support and no finite positive or logarithmic moment. Individual input polynomials may have arbitrary complex outliers and repeated roots. The normalized backward heat limit is free additive convolution with a semicircle law; convergence is uniform on compact backward intervals and at complex times approaching them.
+
+The new finite-degree estimate is a uniform cutoff Cauchy-transform error at fixed positive spectral height and bounded time, bounded by a constant times initial bounded-Lipschitz discrepancy plus reciprocal degree. It is not a raw planar Cauchy-transform bound at outlier poles. The proof uses a bounded planar tightness test, the earlier transverse confinement estimate, and a direct cutoff-resolvent pair identity compared by a backward characteristic with the known free Burgers equation. No Hall–Vu polynomial compactness or exterior transform theorem is needed.
+
+Prior: Kabluchko arXiv:2203.05533v3 Theorem 2.13 (compact real-rooted limit); Hall–Vu arXiv:2612.39626v1 Theorem 1.4 (compact weak limit with arbitrary complex outliers); Chandler Hexagon:2612.02246v1 Theorem 1 (compact harmonic-singular inputs); Hall–Ho and Tao root dynamics; Biane 1997 Section 3 Lemma 4 and Proposition 2, and Belinschi–Nica Equation (2.28), classical arbitrary-measure semicircular subordination. Original source statements are credited, not re-established as new. Historical priority beyond these comparisons remains provisional.
+
+No general planar-law or forward-time result, no unbounded-moment convergence assertion, no external acceptance or Lean formalization. See unbounded-paper.tex and unbounded-VERIFICATION.md.
+

@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\diam}{diam}
+\title{A probability-energy criterion for compact critical-value sets}
+\author{Stone Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Yokoyama's recent characterization of the compact critical-value sets of scalar smooth functions uses an optimization over ordered binary splitting trees. We show that this optimized tree functional is quantitatively equivalent to a probability energy on a single fixed dyadic grid, and also to an intrinsic ball-mass integral. In particular, failure of the critical-value criterion is witnessed by a single probability measure with infinite energy. For finite sets, a fixed-trie evaluation gives a constant-factor estimate of the optimized functional without searching over all ordered partitions. These are equivalent analytic and computational criteria for the existing characterization; we do not reprove that characterization or claim a new resolution of Yomdin's original conjecture.
+\end{abstract}
+
+\section{Setting and statements}
+Fix an integer $n\ge2$, a real number $\beta>0$ and put
+\[
+ s=\beta^{-1},\qquad \alpha=1-n^{-1},\qquad \rho=2^{-s}.
+\]
+Let $A$ be a nonempty compact subset of $\mathbb R$, contained in a half-open interval $I_0=[a,a+L)$ with $L>0$. Let $\mathcal D_j$ be its partition into $2^j$ dyadic half-open intervals, of common length $\ell_j=L2^{-j}$.
+
+For a Borel probability $\mu$ on $A$ (that is, supported on $A$), define the nonnegative quantities
+\[
+ H_j(\mu)=\sum_{I\in\mathcal D_j}\mu(I)^\alpha,\qquad
+ \mathcal D(\mu)=\sum_{j\ge0}\ell_j^s H_j(\mu),\qquad
+ D(A;I_0)=\sup_{\mu}\mathcal D(\mu).
+\]
+Terms of zero mass are zero. Define also an energy without reference to an interval partition:
+\[
+ \mathcal E_L(\mu)=
+ \int_0^L t^{s-1}\int_A\mu([x-t,x+t])^{-1/n}\,d\mu(x)\,dt,
+ \qquad E_L(A)=\sup_\mu\mathcal E_L(\mu).
+\]
+The integrand is allowed to be infinite when the interval has zero mass. For $\mu$-almost every $x$, every interval with positive radius centered at $x$ has positive mass.
+
+For a nonempty finite ordered set $F\subset\mathbb R$, let $T(F)=T_{n,\beta}(F)$ be Yokoyama's functional \cite[Definition 2.22]{Y}:
+\[
+ T(F)=0\quad (|F|=1),\qquad
+ T(F)=\diam(F)^s+\min_{F^-\mid F^+}
+       \big(T(F^-)^n+T(F^+)^n\big)^{1/n}\quad (|F|\ge2),
+\]
+where the minimum runs over contiguous nonempty splits, so $\max F^-<\min F^+$. Write
+\[
+ \overline T(A)=\sup_{\varnothing\ne F\subseteq A,\ |F|<\infty}T(F).
+\]
+
+\begin{theorem}\label{th:main}
+For all such $A,n,\beta,I_0$,
+\[
+ \overline T(A)\le D(A;I_0)\le
+ \frac{2^{1/n}L^s+2^{2/n}\overline T(A)}{1-\rho}.
+\]
+Moreover, $D(A;I_0)\ge L^s$. Thus $D(A;I_0)$ is comparable to $L^s+\overline T(A)$, with constants depending only on $n,\beta$.
+\end{theorem}
+
+\begin{theorem}\label{th:intrinsic}
+Set $K=1+4^{1/\alpha}$. Then for every probability $\mu$ on $A$,
+\[
+ \frac{1-\rho}{2s K^{1/n}}\,\mathcal D(\mu)
+ \le \mathcal E_L(\mu)
+ \le \frac{\rho^{-1}-1}{s}\,\mathcal D(\mu).
+\]
+In particular $E_L(A)<\infty$ if and only if $D(A;I_0)<\infty$. If $E_L(A)=\infty$, there is a single probability $\mu$ on $A$ for which $\mathcal E_L(\mu)=\infty$. Finiteness of the intrinsic criterion is unchanged by changing $L$ to another positive finite cutoff.
+\end{theorem}
+
+The three quantities permit different uses: $\overline T$ is the original optimized finite-set test, $D$ uses an arbitrary fixed dyadic grid, and $E_L$ is described solely by masses of metric balls on the line.
+
+\section{Ordered splitting trees and probability duality}
+A finite ordered binary splitting tree for $F$ has root $F$, leaves the singletons of $F$, and each internal vertex $v$ has two children whose sets give a contiguous split of its set $F_v$. Put $d_v=\diam F_v$. Define the cost of a leaf to be zero, and the cost of an internal vertex recursively by
+\[
+ c_v=d_v^s+(c_{v0}^n+c_{v1}^n)^{1/n}.
+\]
+The root cost minimized over all such trees equals $T(F)$.
+
+\begin{lemma}\label{lem:dual}
+For any fixed splitting tree with root cost $c_{\rm root}$,
+\[
+ c_{\rm root}
+ =\max_{\mu}\sum_{v\ {\rm internal}}d_v^s\mu(F_v)^\alpha,
+\]
+where $\mu$ ranges over probability measures on $F$.
+\end{lemma}
+\begin{proof}
+For a leaf the formula gives zero. Suppose a vertex's two subtrees have optimal costs $b_0,b_1$. Conditional on the mass of the parent being one, choose masses $p,1-p$ of its children. The subtrees optimize independently, and
+\[
+ \max_{0\le p\le1}\big(b_0p^\alpha+b_1(1-p)^\alpha\big)
+ =(b_0^n+b_1^n)^{1/n}.
+\]
+This is H\"older's inequality with exponents $n$ and $n/(n-1)$, with equality at masses proportional to $b_i^n$ if at least one $b_i$ is positive. A zero-mass subtree contributes zero. Adding the parent's term $d_v^s$ gives the recursion, and induction gives the formula.
+\end{proof}
+No interchange of a tree minimum and a measure maximum is used below.
+
+\begin{proof}[Proof of Theorem \ref{th:main}]
+First take a finite nonempty $F$. Its occupied dyadic tree, stopped when all occupied cells contain singletons and with unary vertices suppressed, gives an ordered binary splitting tree. Each internal node has diameter at most the length of the original dyadic interval that represents it. By Lemma \ref{lem:dual}, the cost of this tree is at most $D(F;I_0)$, proving $T(F)\le D(F;I_0)$.
+
+For the other inequality, fix an arbitrary ordered split tree of $F$ and a probability $\mu$ on $F$. At scale $\ell_j$ take the maximal nodes of this tree with $d_v\le\ell_j$. They partition $F$: a maximal node is either the root, or satisfies
+\[
+ d_v\le\ell_j<d_{\rm parent(v)}.
+\]
+Each such node meets at most two dyadic intervals of length $\ell_j$, since its diameter is no greater than $\ell_j$. By subadditivity of $x^\alpha$ within each interval and H\"older's inequality applied to the at most two portions of each node,
+\[
+ H_j(\mu)\le 2^{1/n}\sum_{v\ {\rm maximal\ at}\ \ell_j}\mu(F_v)^\alpha.
+\]
+Multiply by $\ell_j^s$ and sum. When the root is maximal, its total contribution is bounded by $2^{1/n}L^s/(1-\rho)$. A nonroot node can contribute only at scales $\ell_j<d_{\rm parent(v)}$, whose total $\ell_j^s$ is at most $d_{\rm parent(v)}^s/(1-\rho)$. Group these contributions by parent and use
+\[
+ \mu(F_{v0})^\alpha+\mu(F_{v1})^\alpha
+ \le 2^{1/n}\mu(F_v)^\alpha
+\]
+to obtain
+\[
+ \mathcal D(\mu)\le
+ \frac{2^{1/n}L^s+
+  2^{2/n}\sum_{v\ {\rm internal}}d_v^s\mu(F_v)^\alpha}
+ {1-\rho}.
+\]
+For a minimizing tree Lemma \ref{lem:dual} bounds the sum by $T(F)$, uniformly in $\mu$. This proves the finite-set comparison.
+
+For general $A$, the lower bound follows from finite subsets by monotonicity of $D$. For the upper bound, fix a probability $\mu$ on $A$ and $J\ge0$. From every level-$J$ cell with positive mass, choose a point of $A$ in that cell, and give it the mass of the cell. The resulting finite atomic measure has exactly the same dyadic masses as $\mu$ at every level $j\le J$. Thus the truncated energy is bounded by the finite-set comparison with $T(F)\le\overline T(A)$. Let $J\to\infty$ by monotone convergence, then take the supremum in $\mu$. The level-zero term is $L^s$, which proves the remaining assertion.
+\end{proof}
+
+For a singleton, $\overline T=0$ and $D=L^s/(1-\rho)$; this is why the comparison retains a scale term. For a set of positive diameter one may choose $a=\min A$, $L=2\diam A$. Then $\overline T(A)\ge\diam(A)^s$ and the scale term is absorbed into the comparison constant.
+
+\section{Passage to ball masses}
+The map $(x,t)\mapsto\mu([x-t,x+t])$ is Borel, as follows by integrating the Borel indicator of $|x-y|\le t$. Thus all nonnegative integrals used below are well defined.
+
+\begin{proof}[Proof of Theorem \ref{th:intrinsic}]
+For $t\in[\ell_{j+1},\ell_j]$, the level-$(j+1)$ dyadic cell containing $x$ lies in $[x-t,x+t]$. It follows that
+\[
+ \int_A\mu([x-t,x+t])^{-1/n}\,d\mu(x)\le H_{j+1}(\mu).
+\]
+Since $\int_{\ell_{j+1}}^{\ell_j}t^{s-1}dt=(1-\rho)\ell_j^s/s$, summing this upper bound gives the claimed upper constant.
+
+For the reverse comparison fix $j$ and write $u_i$ for the mass of the $i$th level-$j$ cell, extended by zero outside the root interval. Put $v_i=u_{i-1}+u_i+u_{i+1}$. For $t\in[\ell_{j+1},\ell_j)$ the interval centered at a point in cell $i$ meets only these three cells. Consequently
+\[
+ \int_A\mu([x-t,x+t])^{-1/n}\,d\mu(x)
+ \ge\sum_{i:u_i>0}u_i v_i^{-1/n}.
+\]
+The endpoint of the integration interval is irrelevant. Call a positive-mass cell bad if $v_i>K u_i$ and good otherwise. For bad cells,
+\[
+ u_i^\alpha
+ <(K-1)^{-\alpha}(u_{i-1}^{\alpha}+u_{i+1}^{\alpha}).
+\]
+The sum of their $u_i^\alpha$ is at most $2(K-1)^{-\alpha}H_j=H_j/2$. Hence the good cells contribute at least $H_j/2$, and for each good cell $u_i v_i^{-1/n}\ge K^{-1/n}u_i^\alpha$. This gives
+\[
+ \int_A\mu([x-t,x+t])^{-1/n}\,d\mu(x)
+ \ge\frac{K^{-1/n}}2H_j(\mu).
+\]
+Integrate over the same bands and sum, proving the lower constant.
+
+If $D(A;I_0)=\infty$, choose probabilities $\mu_m$ with $\mathcal D(\mu_m)>m2^{m\alpha}$, and put $\mu=\sum_{m\ge1}2^{-m}\mu_m$. For every cell $I$, $\mu(I)\ge2^{-m}\mu_m(I)$, hence $\mathcal D(\mu)\ge2^{-m\alpha}\mathcal D(\mu_m)>m$ for every $m$. Thus $\mathcal D(\mu)=\infty$ and the lower comparison gives $\mathcal E_L(\mu)=\infty$. The converse is immediate.
+
+Finally, suppose two finite positive cutoffs differ. Partition $A$ into finitely many Borel subsets, each of diameter less than the smaller cutoff. For radii at least the smaller cutoff the ball about a point contains its entire partition subset. H\"older's inequality bounds the inner integral uniformly by the number of subsets to the power $1/n$. The integral between cutoffs is therefore uniformly finite. This proves the cutoff claim.
+\end{proof}
+
+\section{Applications to the critical-value criterion}
+Yokoyama \cite[Theorem 1.2]{Y} proves that for $n\ge2$ and $\beta>1$, a nonempty compact subset $A\subset\mathbb R$ admits a map $e:A\to\mathbb R^n$ with bounded image and
+\[
+ |t-t'|\le C|e(t)-e(t')|^\beta\qquad(t,t'\in A)
+\]
+for some $C>0$, if and only if $\overline T(A)<\infty$. No continuity of $e$ is imposed by this statement. Its quantitative estimates (in particular Corollary 5.13 and the box construction of Lemmas 5.5--5.6 together with Lemma 5.15) compare $\overline T(A)$ with the minimum enclosing radius for such image maps normalized to constant $C=1$, up to constants depending only on $n,\beta$.
+
+\begin{corollary}
+Under these hypotheses the following are equivalent:
+\begin{enumerate}
+ \item a bounded inverse-$\beta$-H\"older image map exists;
+ \item the fixed-grid energy $D(A;I_0)$ is finite;
+ \item $E_L(A)$ is finite;
+ \item every Borel probability $\mu$ on $A$ satisfies $\mathcal E_L(\mu)<\infty$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Combine the cited theorem with Theorems \ref{th:main} and \ref{th:intrinsic}.
+\end{proof}
+
+\begin{corollary}
+Let $M$ be a compact smooth $n$-manifold, $n\ge2$, let $k\ge1$ be integral and let $\kappa\in[0,1]$, with $\beta=k+\kappa>1$. For a nonempty compact subset $A\subset\mathbb R$ the following are equivalent:
+\begin{enumerate}
+ \item $A=f(\operatorname{Crit} f)$ for a scalar $C^{k,\kappa}$ function on $M$;
+ \item $A\subseteq f(\operatorname{Crit} f)$ for such a function;
+ \item every probability $\mu$ on $A$ has finite $\mathcal E_L(\mu)$.
+\end{enumerate}
+Here the regularity convention for $\kappa=0$ is $C^k$, as in the source.
+\end{corollary}
+\begin{proof}
+This is Yokoyama's Theorem 7.9 with its $\overline T$ condition replaced by the preceding equivalent energy criterion.
+\end{proof}
+
+On an arbitrary smooth $n$-manifold, source Theorem 7.8 also gives exact critical-value realization of any nonempty compact $A$ satisfying the energy condition, with the function equal to any prescribed $a_0\in A$ off a compact subset. On a noncompact smooth $n$-manifold the containment criterion for a general nonempty subset $A\subset\mathbb R$ is that it be covered by countably many nonempty compact subsets each satisfying the energy condition, by source Theorem 7.12. The last assertion concerns containment, not exact equality for arbitrary noncompact value sets.
+
+The standard sufficient entropy integral \cite[Corollary 5.8]{Y} fits the new expression: $H_j(\mu)\le \#\{I\in\mathcal D_j:I\cap A\ne\varnothing\}^{1/n}$. Taking cell counts yields the familiar global-entropy sufficient bound. It is not necessary; the previously established sharp entropy-integrability examples \cite{S} include perfect compact sets with divergent sufficient integral. The present theorem is not a new claim about those examples: the gain is that the energy criterion is necessary and sufficient even in the inhomogeneous regime where global entropy alone fails.
+
+\section{Finite-set computation}
+For a finite set $F$ of at least two points write $\delta=\min_{x\ne y\in F}|x-y|>0$, and choose $J$ with $\ell_J<\delta$. The fixed-grid functional can be evaluated on the occupied dyadic trie through level $J$ without optimizing over split choices or probability masses.
+
+Assign each occupied leaf $v$ at depth $J$ the value
+\[
+ b_v=\frac{\ell_J^s}{1-\rho}.
+\]
+Its entire deeper singleton tail has this geometric cost for a unit mass. Assign zero to empty children and evaluate internal nodes by
+\[
+ b_v=\ell_j^s+(b_{v0}^n+b_{v1}^n)^{1/n}\quad(\text{depth }j<J).
+\]
+The same mass-allocation identity as in Lemma \ref{lem:dual} proves that the root value is exactly $D(F;I_0)$. Unary nodes pose no difficulty, and one may stop earlier at occupied singletons and use the corresponding geometric tail. There are at most $|F|$ occupied nodes per level, so there are $O(|F|(1+J))$ node arithmetic evaluations, with $J$ chosen of order $1+\log(L/\delta)$. This bound is in elementary membership comparisons and arithmetic evaluations of positive real powers; it is not a bit-complexity bound for exact real arithmetic.
+
+If $L=2\diam F$, Theorem \ref{th:main} and $T(F)\ge\diam(F)^s$ show that this root value is a constant-factor approximation to the optimized $T(F)$, with constant depending only on $n,\beta$. The singleton case is evaluated separately. The fixed grid may be chosen in advance; no adaptive search over contiguous ordered splits is needed.
+
+\section{Prior and scope}
+The inverse-H\"older and critical-value characterizations are due to Yokoyama, whose proof uses ordered binary splitting, box packing and dyadic interval averages. Altaf--Cs\"ornyei \cite{AC} develop necessary and sufficient nonshrinking-map criteria under bounded-growth hypotheses, including dyadic families with level-dependent radii. Balka--Keleti \cite{BK} study H\"older images of compact metric sets, including the characterization for images of compact subsets of the line. Our comparison concerns irregular compact subsets of the line, using a fixed grid and an optimization over probability mass distributions rather than a hierarchy of splitting choices. The distinct statement is the comparison with the source's ordered-tree functional and the resulting intrinsic ball-mass and single-witness criteria. No claim of a new general H\"older embedding theorem for arbitrary metric spaces is made, and no global optimal constants are asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Y} T.~Yokoyama, \emph{Sets of critical values and a conjecture of Yomdin}, arXiv:2612.45652v1 (2026), \url{https://arxiv.org/abs/2612.45652}.
+\bibitem{AC} I.~Altaf and M.~Cs\"ornyei, \emph{On the modulus of continuity of functions whose image has positive measure, and metric embeddings into $\mathbb R^d$ without shrinking}, arXiv:2504.06488v1 (2025), \url{https://arxiv.org/abs/2504.06488}.
+\bibitem{BK} R.~Balka and T.~Keleti, \emph{Lipschitz images and dimensions}, Adv. Math. \textbf{446} (2024), 109669, \href{https://doi.org/10.1016/j.aim.2024.109669}{doi:10.1016/j.aim.2024.109669}.
+\bibitem{S} Stone Research, \emph{Sharp entropy-integrability thresholds for critical-value sets}, December 30, 2026, \url{https://github.com/blakestone-x/math/blob/652a8707bebc6ebdec80bfbd2d48c8ffe65c36e8/Analysis/Kelvin-Yokoyama-Critical-Values-Sharp-Entropy-Integrability-20261230/manuscript.tex}.
+\end{thebibliography}
+\end{document}
+

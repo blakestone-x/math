@@ -6,3 +6,6 @@ The new finite-N ingredient is a bounded test of imaginary coordinates, with a G
 
 Prior scope matters: Chandler (Hexagon:2612.02246v1, Theorem 1) already claims outlier-compatible fixed-complex-time universality for input laws singular to harmonic measure of every bounded plane domain, including compact atomic laws. That hypothesis does not encompass all absolutely continuous real interval laws. This paper gives the full compact real-supported class, the finite-degree transverse estimate, and moving-time consequences. It credits the established root ODE and real-rooted/free limit, and makes no claim of general planar non-Lipschitz universality or historical priority certainty. See paper.tex and VERIFICATION.md.
 
+## Unbounded real-law and quantitative resolvent extension
+
+The [new companion](unbounded-README.md) removes the limiting compact-support assumption and every moment assumption, proves tightness directly from bounded radial tests, and obtains a finite-degree uniform cutoff-resolvent stability estimate by a sign-preserving Burgers characteristic argument. [PDF](unbounded-paper.pdf) · [TeX](unbounded-paper.tex) · [verification](unbounded-VERIFICATION.md). The raw planar Cauchy transform and general complex-law universality are not claimed.

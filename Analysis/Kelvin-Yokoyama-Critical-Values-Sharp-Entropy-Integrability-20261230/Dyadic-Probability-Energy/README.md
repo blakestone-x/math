@@ -1,0 +1,8 @@
+# Probability-energy criterion for compact critical-value sets
+
+A companion to the December 30 sharp entropy-integrability result. For any nonempty compact subset of the line, we compare Yokoyama's optimized ordered binary splitting functional with a fixed dyadic probability energy and an intrinsic integral of inverse ball masses. These give new equivalent criteria for the existing bounded inverse-Hölder and compact critical-value characterizations. Failure is witnessed by one probability measure with divergent energy. A finite occupied dyadic trie gives a constant-factor approximation to the optimized splitting functional. No search over splits is required.
+
+The source characterization, homogeneous Cantor examples, and earlier sharp entropy-integrability examples are explicitly prior, not new results here. No claim about arbitrary metric spaces, exact real-arithmetic bit complexity, or continuity of the inverse parametrization is made in this manuscript.
+
+Build: pdflatex paper.tex (twice for references).
+
