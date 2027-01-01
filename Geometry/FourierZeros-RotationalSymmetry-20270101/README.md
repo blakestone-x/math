@@ -226,3 +226,5 @@ The Bessel series and (4) retain $r=0$ through 50. With $zy<5$ and $0.89\le y\le
 The optional command `python -B examples.py` runs 200 numerical tests from finite mixtures of shifted support functions. It constructs the polygons at their breakpoints, normalizes by the shoelace formula and uses direct edge integrals. These tests check the phases and normalization independently of the Bessel calculation. They play no role in proving the inequalities.
 
 The argument is external to Lean. A direct angular-mean comparison at order 12 would fail at the regular polygon itself. Weighting the directions by the support measure makes the entire comparison vanish at equality. A remaining question is whether the low angular harmonics of a general competitor can be controlled strongly enough to substitute for exact rotational symmetry.
+
+**Further result, 1 January 2027.** [Five vanishing coefficients suffice](../FourierZeros-FiveVanishingMoments-20270101/README.md) treats additional bodies, including some with no rotation symmetry beyond the initial half-turn.

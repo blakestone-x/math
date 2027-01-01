@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Five vanishing Fourier coefficients suffice for the dodecagon comparison](Geometry/FourierZeros-FiveVanishingMoments-20270101/README.md)** · 1 January 2027. A convex-order bound and orthogonality in blocks of six extend the inequality to bodies with no extra rotational symmetry when the first five even angular coefficients of the reciprocal radius vanish. This hypothesis leaves the general case open.
+
 **[Greedy row 35 and all first collisions](Golden-permutation-patterns/row-35-global/README.md)** · 1 January 2027. The unique A371822 winner has 26,966,286,343 distinct nonempty subsequences up to standardization, a lead of 30,492,379. For A371823, all 595 two-deletion patterns are distinct. At six deletions the first three collisions are given explicitly.
 
 **[Fourier zeros under rotational symmetry](Geometry/FourierZeros-RotationalSymmetry-20270101/README.md)** · 1 January 2027. For centrally symmetric convex bodies of fixed planar area admitting a rotation of order at least eight, the regular dodecagon is the unique maximizer up to rotation across that class. The proof is global within the class. Lower rotational orders remain open here.
