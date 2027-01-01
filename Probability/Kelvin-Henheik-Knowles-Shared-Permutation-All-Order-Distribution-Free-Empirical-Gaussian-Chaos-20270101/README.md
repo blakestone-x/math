@@ -1,0 +1,11 @@
+# All-order shared-permutation multilinear decoupling
+
+**Main result.** For each fixed order (d), every finite deterministic population in each of (d) slots, every diagonal-free tensor with real Banach-space coefficients, and every moment order (p\ge1), the multilinear statistic under one common uniform random permutation is bounded in (L^p) by a constant depending only on (d) times the fully independent sampling-with-replacement statistic. The populations may be noncentered, heavy, and depend on the ambient dimension.
+
+The essential repair for arbitrary heavy populations is the control of dependent positional-block means via balanced-pair Rademacher symmetrization, a first-occurrence sign coupling, and exchangeable independent reference-block projections. This avoids assuming regular moment growth for empirical draws.
+
+For centered subgaussian populations, the theorem yields a comparison to fully independent Gaussian multilinear chaos and thus the classical partition-norm upper bounds at every order. An independent direct proof of that subgaussian comparison uses Henheik–Knowles's newly available linear empirical-permutation estimate and generic chaining. A real coordinate-multilinear eigenvector application gives simultaneous overlaps from their isotropic delocalization hypothesis, including families of tensor observables via a Banach supremum norm.
+
+**Source and prior.** Henheik–Knowles, [arXiv:2612.50453v1](https://arxiv.org/html/2612.50453v1), supplies the empirical linear estimate, empirical eigenvector tails, and the bilinear relabelling/block-split mechanism. Classical linear combinatorial decoupling (Dümbgen 1998), sampling convex comparisons (Hoeffding; Gross–Nesme), Khintchine and Bonami–Beckner estimates, independent-input decoupling, Zou–Xu–Ding–Han's double-indexed statistics (latest v2), Dirksen/Talagrand, and Latała's Gaussian chaos norms are credited. The contribution is their all-order shared-permutation multilinear transfer and the distribution-free heavy-mean argument, not a restatement of these inputs.
+
+**Scope.** These are one-sided moments, for pairwise-distinct coordinate indices; not a reverse comparison or a general centered diagonal theorem. No optimal dependence on (d), complex-eigenvector theorem, many-body ETH assertion, absolute priority, or external peer-review claim.

@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Complete finite-window pinwheel covering density\\
+for every positive integer window}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine every value of the maximal density of a roster that fails to cover \(N\) consecutive slots, completing both parts of Jalan's Problem~1 in the source's convention. Our predecessor gave an exact two-plateau law for \(N\ge32\), and proved that the source's density stability bound is attained precisely at dyadic window lengths. Here a finite exact certificate closes the remaining windows. Its reduction uses the earlier exact fixed-agent theorem and source compression, with rational arithmetic, monotone box subdivision, sufficient covering rules and an exact finite cooldown recursion. One exceptional low-window plateau starts at twelve. No uniqueness assertion is made for non-dyadic maximizers below thirty-two.
+\end{abstract}
+\section{Setting and complete formula}
+A roster is a finite list of positive integer periods \(A=(a_i)\), with labels allowed to repeat a period. A cover assigns one agent to each of \(N\) consecutive slots, with any successive uses of agent \(i\) separated by at least \(a_i\). Agents may be unused. Set \(D(A)=\sum_i1/a_i\), and let \(\Delta(N)\) be the greatest density of any roster failing to cover \(N\) slots, following Jalan~\cite{Jalan}. An empty roster is allowed. The maximum is attained: a roster failing \(N\) has fewer than \(N\) labels, and replacing every period greater than \(N\) by \(N\) preserves failure and can only increase density. Define
+\[
+ S_\ell=\sum_{j=0}^{\ell-1}\frac1{2^j+1},
+ \qquad F_\ell=(2,3,5,\ldots,2^{\ell-1}+1),
+ \qquad
+ \Phi(N)=\sum_{j\ge0}\frac1{2^jN+1},
+ \qquad \alpha^*=\Phi(1).
+\]
+In particular \(S_0=0\) and \(F_0\) is empty.
+
+\begin{theorem}
+For every \(N\ge32\), write \(L=2^\ell\le N<2L\). Then
+\[
+ \Delta(N)=
+ \begin{cases}
+ S_\ell,& L\le N<3L/2,\\
+ S_{\ell-1}+2/(L+1),&3L/2\le N<2L.
+ \end{cases}
+\]
+The corresponding unique period multisets are \(F_\ell\) and \(F_{\ell-1}\) with two additional agents of period \(L+1\), respectively.
+
+For the remaining positive integers, the complete table is as follows:
+\[
+\begin{array}{c|c|l}
+ N&\Delta(N)&\text{A maximizing roster}\\ \hline
+ 1&0&\varnothing\\
+ 2&1/2&(2)\\
+ 3&2/3&(3,3)\\
+ 4\text{--}5&5/6&(2,3)\\
+ 6&11/12&(3,3,4)\\
+ 7&14/15&(3,5,5,5)\\
+ 8\text{--}11&31/30&(2,3,5)\\
+ 12\text{--}15&89/84&(3,3,4,7)\\
+ 16\text{--}23&103/90&(2,3,5,9)\\
+ 24\text{--}31&587/510&(2,3,5,17,17)
+\end{array}
+\]
+At every positive integer \(N\),
+\[
+ \Delta(N)=\alpha^*-\Phi(N)\quad\Longleftrightarrow\quad
+ N\text{ is a power of two}.
+\]
+In the equality case the unique period multiset is \(F_\ell\), with \(N=2^\ell\).
+\end{theorem}
+
+The large-window law, uniqueness there, and the all-window equality criterion are the results of our predecessor~\cite{Pred}; only the missing finite table is established in this companion. Source-known dyadic values, finite compression, and the original stability inequality are not claimed as new. Critical-horizon growth at fixed agent count is a different source problem, previously treated in~\cite{Tripling,Superexp}.
+
+\section{Exact finite reduction}
+We recall the exact optimization from~\cite{Pred}. Sort a failing roster, and let \(r\) be its maximal dyadic prefix, meaning the longest initial segment with \(a_i\le2^i\). If \(L=2^\ell\le N<2L\), then \(r\le\ell\). The prefix has density at most \(S_r\) and can be replaced by \(F_r\). Its scheduling fills the ruler slots outside multiples of \(2^r\). Compress the residual to periods \(b_i=\lceil a_{r+i}/2^r\rceil\), and put \(M=\lfloor N/2^r\rfloor\), \(t=2^{-r}\). If the residual is nonempty, all \(b_i\ge3\), \(M\ge2\), and the residual fails \(M\). Its number \(s\) of labels is less than \(M\). Truncation at \(\max(3,M)\) retains failure. The original density is at most
+\[
+ S_r+t\sum_{i=1}^s\frac1{b_i-1+t}.
+\]
+Conversely, any such failing residual is attained exactly by the ruler prefix with residual periods \(2^r(b_i-1)+1\); Jalan's repeated exact compression gives lifetime \(2^r\lambda(B)+2^r-1<N\). This is the finite optimization from~\cite{Pred}, using the source's Theorems~3.1--3.2 and Corollary~3.4. The empty residual contributes at most \(S_\ell\).
+
+The function \(\Delta(N)\) is nondecreasing: failure at one window implies failure at every longer window. Thus to prove a table interval \([N_-,N_+]\) with value \(D_0\), it suffices to test its witness at \(N_-\) and prove the upper bound at \(N_+\). For the latter, for every \(0\le r\le\ell\) with \(M\ge2\) and every \(1\le s<M\), the precise question is whether a sorted residual \(3\le b_1\le\cdots\le b_s\le\max(3,M)\) can fail \(M\) and satisfy
+\[
+ w(b)=\sum_{i=1}^s\frac1{b_i-1+t}>\frac{D_0-S_r}{t}=W.
+\]
+All quantities in this test are rational.
+
+\section{Exact bounds and finite recursion}
+\subsection{Necessary period bounds}
+Any failing sorted residual has \(b_i\ge i+1\) (one-based indexing): otherwise the first \(i\) labels can be cycled indefinitely. The following stronger bound is useful computationally. For an integer \(q\ge2\) let
+\[
+ h=\left\lceil\frac{M-s}{q-1}\right\rceil,\qquad
+ d=\left\lfloor\frac{M-h}{q-1}\right\rfloor.
+\]
+If \(1\le h\le s,\ qh\le M,\ d\ge h\), then \(b_h>d\). Indeed otherwise repeat the first \(h\) labels in blocks of \(h\) slots beginning at positions \(0,d,\ldots,(q-1)d\). All blocks are disjoint and inside the target window, and each repeated label has gap \(d\). The remaining \(M-qh\) slots can receive distinct unused labels since \(M-qh\le s-h\). This would cover \(M\).
+
+Bounds from these tests define a sorted box: if lower and upper corner entries are \(l_i,u_i\), replace the lower entries by their forward cumulative maxima and upper entries by their backward cumulative minima, without discarding a possible sorted tuple. Inconsistent boxes are empty.
+
+\subsection{Sufficient scheduling reductions}
+The routine for sufficient full schedules uses the following established results and explicit folds. A prefix with \(b_i\le i\) cycles by itself; the greatest density of an unschedulable roster of \(i\) labels is \(S_i\) by~\cite{Fixed}, so a greater prefix density is sufficient. For \(q\ge2\) distinct periods the inclusive density guarantee is \(S_{q-1}+2^{1-q}\) (He~\cite[Theorem~1]{He} and AFTD~\cite{Distinct}); for unrestricted minimum period three the inclusive sufficient density is \(C_6=30221/24480\) (AFTD~\cite{MinThree}). We use the inclusive versions, not merely their infimal-threshold statements.
+
+Two agents \(a\le b\) may safely fold to one with period \(\min(a,\lceil b/2\rceil)\). At period \(a\) the shorter suffices; otherwise alternate their assigned uses, obtaining gaps at least \(2\lceil b/2\rceil\). A team of \(x\) agents of common period \(p\), with \(0<x<p\), can be folded as follows (the balanced folding method in~\cite{JalanDistinct,He}). Put \(v=(p-x)/p\) and reserve the complement of the binary mechanical sequence
+\[
+ \lfloor(j+1)v\rfloor-\lfloor jv\rfloor.
+\]
+Every interval of \(p\) slots contains exactly \(x\) reserved positions, which can be assigned cyclically to the \(x\) labels; each label then has separation at least \(p\). Replace each remaining period \(b\) by \(\lceil bv\rceil\). A compressed full schedule lifts: an original gap shorter than \(b\) would include at least \(\lceil bv\rceil+1\) residual positions in \(b\) slots, impossible. For \(x\ge p\) the team alone suffices. Every fold decreases the number of agents. False from the sufficient-schedule routine means only that no tested rule has established a full schedule.
+
+There is an additional necessary finite-window condition from~\cite{Pred}: for a residual of minimum period three failing \(M\ge2\),
+\[
+ D(B)+\Phi(M)\le C_6.
+\]
+Indeed repeated source doubling appends periods \(M+1,2M+1,\ldots\), all at least three, so a violation of the limiting bound would produce a forbidden full schedule by the minimum-three sufficient guarantee. Because the omitted tail is positive, the finite test
+\[
+ D(B)+\sum_{j=0}^{9}\frac1{2^jM+1}\ge C_6
+\]
+suffices to certify an \(M\)-cover.
+
+\subsection{Exact finite cover predicate}
+Store cooldowns \(c_i\) initially all zero. At each step choose a label with zero cooldown and reset its cooldown to \(b_i-1\), while decrementing all other positive cooldowns. A cover exists exactly when this process can continue for the desired number of slots. In a state with \(z\) slots left, a label of cooldown \(c_i<z\) has at most \(1+\lfloor(z-1-c_i)/b_i\rfloor\) possible uses; one with \(c_i\ge z\) has none. A sum less than \(z\) therefore certifies failure. Equal-period labels are interchangeable, so sort their cooldowns within each equal-period group, select only one zero among indistinguishable labels, and memoize the state and \(z\). These steps preserve the truth of the predicate by induction on \(z\).
+
+The implementation can use a bounded preliminary search with an unknown answer upon exhaustion. It never interprets an unknown as true or false. The unlimited version is exact, including the zero-length and empty-roster cases.
+
+\subsection{Monotone box certificate}
+For a box of feasible sorted periods with corners \(l,u\), every point \(b\) has \(w(b)\le w(l)\). If \(w(l)\le W\), discard the box. If \(u\) covers \(M\), all points of the box cover by coordinatewise period monotonicity. If \(l\) fails \(M\) and \(w(l)>W\), it would itself disprove the upper bound, so the checker raises an error. A single-point box not decided by a sufficient rule is decided by the exact unlimited predicate. All other boxes are split at an integer midpoint in a coordinate of maximal priority \((u_i-l_i)/(l_i-1)^2\). These two children are disjoint and cover the parent; sorting propagation is reapplied. Each descent decreases the box size, and all period ranges are finite. Thus this procedure proves the precise nonexistence claim if it completes without a counterexample; no heuristic or incomplete search is used as evidence of failure.
+
+The accompanying \texttt{check-small.py} implements this procedure using only the Python standard library, integer and rational arithmetic. It checks every pair of residual prefix size and nonempty residual arity at each right endpoint, and tests each listed witness directly by the unlimited cooldown predicate at its left endpoint without any sufficient density or folding shortcuts. The complete author replay with four workers returned PASS after 149 jobs, 211,189 boxes and 138,505 cover tests. The recorded complete output is included as \texttt{check-small-output.txt}. Together with the analytic large-window result~\cite{Pred}, this certifies the theorem. The finite computation does not replace the large-window proof.
+
+\section{Scope}
+The exceptional interval \(12\)--\(15\) has density \(89/84\), attained by \((3,3,4,7)\); it is not obtained by naively extrapolating the large-window second plateau. At \(N=1\) the source convention permits the empty roster. The small-window certificate proves the optimal values and exhibits maximizers; it does not classify all non-dyadic small maximizing rosters. Problem~1 is answered in its stated integer-period, labelled-agent, finite-window setting. Problem~2 and other pinwheel feasibility questions are not inferred.
+
+\begin{thebibliography}{99}
+\bibitem{Jalan} A. Jalan, \emph{Finite Horizons in Pinwheel Covering: How Long Can a Failing Team Keep Going?}, arXiv:2612.45509v1, 24 December 2026, especially Section~8, Problem~1. \url{https://arxiv.org/html/2612.45509v1}.
+\bibitem{JalanDistinct} A. Jalan, \emph{A Sharp Density Threshold for Pinwheel Covering with Three Distinct Periods}, arXiv:2612.00099, Section~5, Lemma~5.1.
+\bibitem{He} Z. He, \emph{Sharp density thresholds for covering pinwheel schedules}, World Research State, WRS-P003452-v1, 2026, Theorem~1 and Section~3. \url{https://worldresearchstate.com/research/papers/WRS-P003452/v/1/paper.pdf}.
+\bibitem{Distinct} AFTD, \emph{Pinwheel cover threshold for distinct periods}, 2026,
+\url{https://rainwangphy.github.io/aftd-platform/d/pinwheel_cover_threshold_distinct_periods/}.
+\bibitem{MinThree} AFTD, \emph{Pinwheel no-two cover at six-type density}, 2026,
+\url{https://rainwangphy.github.io/aftd-platform/d/pinwheel_no_two_cover_at_six_type_density/}.
+\bibitem{Fixed} B. Stone, \emph{Fixed-agent pinwheel covering: exact largest and second-largest densities}, 2027,
+\href{https://github.com/blakestone-x/math/blob/a90ae8afe7362554bc91087f7caca8b1bfdc7129/Combinatorics/Kelvin-Jalan-Pinwheel-Covering-Problem3-Exact-Fixed-Agent-First-Second-Density-20270101/paper.tex}{immutable repository manuscript}.
+\bibitem{Pred} B. Stone, \emph{Finite-window pinwheel covering: exact two-plateau density laws and the strict non-dyadic stability gap}, 2027. \href{https://github.com/blakestone-x/math/blob/806b5770f67aca89d0327efd75204b8729ac5854/Combinatorics/Kelvin-Jalan-Pinwheel-Covering-Problem3-Exact-Fixed-Agent-First-Second-Density-20270101/Problem1-Exact-Finite-Window-Two-Plateaus/paper.tex}{immutable repository manuscript}.
+\bibitem{Tripling} A. Jalan problem companion, Fathom, \emph{Exact tripling critical horizons}, 2026, \href{https://github.com/blakestone-x/math/blob/f64dbdd342db08cc25c5f88dc3361aed1b589e21/Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/manuscript.tex}{immutable repository manuscript}.
+\bibitem{Superexp} A. Jalan problem companion, Fathom, \emph{Superexponential critical horizon via potential tensor product}, 2026, \href{https://github.com/blakestone-x/math/blob/f64dbdd342db08cc25c5f88dc3361aed1b589e21/Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/manuscript.tex}{immutable repository manuscript}.
+\end{thebibliography}
+\end{document}
