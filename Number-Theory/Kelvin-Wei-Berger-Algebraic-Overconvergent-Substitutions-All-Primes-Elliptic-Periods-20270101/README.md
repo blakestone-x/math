@@ -1,0 +1,7 @@
+# Algebraic overconvergent substitutions with nonconstant fixed fields at every prime
+
+**New scope.** For every prime p=2 or p≥5 we construct an algebraic overconvergent Frobenius lift s with reduction T^p, and a locally degree-one meromorphic period h on the open unit disk with h∘s=−p/h. The even and odd iterate fixed fields are respectively K(h) and K(h−p/h) over the full coefficient-field class of Wei. No positive iterate is rational. Optional explicit upper bounds on algebraic degree are 3(p+1) for p≥5 and 36 for p=2.
+
+Wei's [arXiv:2612.51034v1](https://arxiv.org/abs/2612.51034v1) already disproves Berger's conjecture at every prime with transcendental examples, and Proposition A.1/Remark A.2 already provide the algebraic p=3 case and its fixed fields. These are **prior**, not new results. We also directly use his rationality theorem, value-attainment lemma, rational substitution theorem, and fixed-field argument. The new geometric construction combines a trace-zero supersingular elliptic deformation, its ordinary generic-residue rank-p subgroup and an explicit convergent Gauss–Manin period trivialization on the full disk.
+
+Read `paper.pdf` (rendered by the release editor) or `paper.tex` for the proof. See `VERIFICATION.md` for proof review and bounded priority screening. The argument is mathematical, not a Lean formalization; no claim of minimal algebraic degree or absolute novelty is made.
