@@ -1,5 +1,9 @@
 # Partial results on fixed points of OEIS A245211
 
+**[Squarefree extension through 300 prime factors](squarefree-300/README.md)** · 1 January 2027. The only squarefree fixed point through this bound is 21. Any other squarefree fixed point has at least 301 prime factors and 27,274 decimal digits. Two independent search implementations verify the finite cases. The table below records the earlier manuscript bounds.
+
+**[Lean proofs for special families](squarefree-lean/README.md)** · 1 January 2027. The kernel checks three breaks at 255, 273 and 297 prime factors and a modular obstruction for counts of the form $3\ell^a$ for all positive exponents under the stated conditions on $\ell$. The complete 300-factor bound uses the computer-assisted argument above.
+
 **Four-prime classification with three simple factors.** No fixed point has the form $p^a qrs$ for distinct primes and any $a\ge1$. Thus any four-prime fixed point must have at least two repeated prime factors. The proof bounds $a$ by 22 and every possible $p$ by $32(8a+9)+7$. Two exact programs give zero prime completions. They examine 225,422 and 224,606 triples, respectively, using different bounds on the smallest simple base. [Manuscript](four-primes.pdf) · [LaTeX](four-primes.tex) · [Formal denominator lemmas](FourPrime.lean)
 
 Run `python3 four_prime_check.py` and `python3 four_prime_crosscheck.py` from this directory. The first enumerates rational gaps and reports seven integer completions, all involving a composite. The second uses a cubic monotonicity bound and an independently implemented recovery of the two remaining bases. [First verifier](four_prime_check.py) · [Per-exponent counts](four-prime-checks.csv) · [Second verifier](four_prime_crosscheck.py) · [Independent result](four-prime-crosscheck.txt)
