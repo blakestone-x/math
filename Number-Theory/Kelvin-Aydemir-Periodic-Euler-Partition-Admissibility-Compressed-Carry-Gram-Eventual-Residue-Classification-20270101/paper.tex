@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\mathbb N}
+\title{Compressed exact admissibility and eventual residue classification for periodic Euler-type partition identities}
+\author{Blake Stone}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Aydemir recently characterized periodic Euler-type partition identities by a binary rational multiplicity series and classified several families, including moduli $p^kq^\ell$ with $\ell\le2$. We give an exact decision algorithm for arbitrary height $\ell$ on the compressed divisor-table input for $M=Rq^\ell$, with coprime integers $R\ge1$, $q\ge2$. Its bit complexity is polynomial in $R,\ell,\log q$, avoiding coefficient expansion up to the modulus and even a scan of the radix $q$. It applies to all unions of gcd classes when $q$ is prime, and grouped classes for composite $q$. The mechanism combines cyclotomic layers, bounded carries, signed coefficient Gram transfers and exact polynomial summation. It also allows random access to individual multiplicity coefficients. For every fixed table, we further show that admissibility as a function of the other base is eventually a union of residue classes modulo $R$, with an explicit polynomial description of the finite exceptions and a uniform effective threshold.
+\end{abstract}
+
+\section{Input and statements}
+For $S\subseteq\N$, let $p(S,n)$ count partitions of $n$ with parts belonging to $S$. For $0\in T\subseteq\N_0$, let $p_T(n)$ count partitions in which the multiplicity of every part belongs to $T$. Call $S$ admissible if $p(S,n)=p_T(n)$ for all $n\ge0$ for some such $T$, as in Aydemir \cite{A}.
+
+Fix $R\ge1$, $q\ge2$ with $\gcd(R,q)=1$, and $\ell\ge1$. Input one bit $e(d,j)$ for every divisor $d\mid R$ and $0\le j\le\ell$. These define a periodic set of period $M=Rq^\ell$ by
+\[
+ \mathbf1_S(n)=e\left(\gcd(n,R),\max\{j\le\ell:q^j\mid n\}\right).
+\]
+When $q$ is prime this describes every union of gcd classes modulo $M$; for composite $q$ it describes only the indicated grouped subclass. Theorem 1.1 of \cite{A} already proves the necessity of gcd-class invariance for periodic admissibility. Thus in the prime-base case the table is the natural compressed input for the full problem. Reading an arbitrary length-$M$ residue table is a separate larger cost; no sublinear claim for that representation is made.
+
+\begin{theorem}\label{main}
+There is a deterministic exact admissibility test of bit complexity polynomial in $R,\ell,\log q$ for this input. The arithmetic-operation count is $O(\ell\,\operatorname{poly}(R))$ on integers of polynomial bit length in $R,\ell,\log q$. In particular, the algorithm need not enumerate the $q$ digits, $q^\ell$ residues or $M$ coefficients. The unique multiplicity series is specified, and an individual coefficient at $n\ge0$ can be computed in bit time polynomial in $R,\ell,\log q,\log(n+1)$.
+\end{theorem}
+This is polynomial in the numerical parameter $R$, not its logarithm. For $\ell=0$ one can directly calculate the finite polynomial data below in time polynomial in $R$.
+
+\begin{theorem}\label{eventual}
+Fix $R,\ell$ and the table, and allow the coprime base $q$ to vary. Put
+\[
+ B=2^{\omega(R)+1}+1,\quad C=BR,\quad D_*=\ell(2B-1),
+\]
+where $\omega(R)$ denotes the number of distinct prime divisors of $R$.
+For each unit residue modulo $R$ (the single class when $R=1$), either every base $q>4C$ in the class is admissible, or at most $D_*$ such bases are admissible. After an immediate pole test, the case distinction is decided by at most $D_*+1$ evaluations per residue. In the latter case the exceptions are exactly the nonnegative integer roots of an explicit rational polynomial in the progression parameter of degree at most $D_*$. Admissibility is eventually a union of unit residue classes, with an effective uniform threshold over all tables of fixed $R,\ell$.
+\end{theorem}
+
+Equation (1.3) of \cite{A} gives the unique binary-series criterion, Section 2 contains the polynomial clearing and pole conditions, Theorems 1.2--1.3 classify $p^kq^\ell$ for $\ell\le2$, and Proposition 2.7 handles $pqr$. Proposition 5.1 extends grouped coprime composite bases through $\ell\le2$. Section 4 uses specialized numerical-set atom tests; Remark 5.1 explicitly shows that the corresponding atom condition is not necessary in four columns. Our mechanism bypasses this condition rather than asserting it persists. Stanley's classical cyclotomic-partition transfer and clean identity framework \cite[Theorem 3.1, Corollary 4.1, Section 4]{S} are prior. Our advance is compressed exact testing at arbitrary height and the all-height parameter classification, not the Euler-product identity or a simple local-pattern classification of every array.
+
+\section{Multiplicity series and bounded layers}
+Put $e(d,-1)=0$ and
+\[
+ b(d,j)=\sum_{a\mid d}\mu(d/a)(e(a,j)-e(a,j-1)).
+\]
+Divisor inversion and telescoping give $\mathbf1_S(n)=\sum_{dq^j\mid n}b(d,j)$ over the table ranges. Define
+\[
+ F(x)=\prod_{d\mid R,\;0\le j\le\ell}(1-x^{dq^j})^{-b(d,j)}.
+\]
+Collecting Euler-product exponents shows that the generating function for $p(S,n)$ is $\prod_{m\ge1}F(x^m)$. The map $H(x)\mapsto\prod_{m\ge1}H(x^m)$ is injective on formal series with constant term one: at the first unequal coefficient, only the factor $m=1$ can contribute a new difference. Hence admissibility is equivalent to all coefficients of $F$ being zero or one, and $T$ is precisely its support. This is Aydemir's generating-function criterion in divisor notation and its direct grouped analogue.
+
+Let $\epsilon=e(R,\ell)$. All poles of $F$ occur at $M$th roots of unity. If $F$ is binary then $|F(t\zeta)|\le(1-t)^{-1}$ for $0<t<1$ and $|\zeta|=1$, which excludes a pole of order greater than one. Also $\sum b=\epsilon$. If $\epsilon=0$, $F(t)$ has a finite nonzero limit as $t\uparrow1$; a binary series with this property has finite support by monotone convergence. If $\epsilon=1$, multiplication by $1-x^M$ removes every possible simple pole. Thus admissibility implies that
+\[
+ K(x)=(1-x^M)^\epsilon F(x)
+\]
+is polynomial. We do not assume that polynomiality, or binary coefficients of $K$ alone, suffice.
+
+Normalize cyclotomic polynomials to constant term one, so $\Phi_1(x)=1-x$. For $r\mid R$ set
+\[
+ C_{r,0}(x)=\Phi_r(x),\qquad
+ C_{r,h}(x)=\frac{\Phi_r(x^{q^h})}{\Phi_r(x^{q^{h-1}})}
+ \quad(1\le h\le\ell).
+\]
+Since $\gcd(r,q)=1$, the roots of $\Phi_r(x^{q^h})$ are exactly the roots of unity of orders $rs$ with $s\mid q^h$, and are simple. The earlier root set is contained therein. The quotients are therefore integer polynomials with constant term one, disjoint root sets over all pairs $(r,h)$ and nonempty root sets (order $rq^h$ occurs at level $h$). Telescoping gives
+\[
+ 1-x^{dq^j}=\prod_{r\mid d,\;0\le h\le j}C_{r,h}(x),
+ \qquad
+ K(x)=\prod_{r\mid R,\;0\le h\le\ell}C_{r,h}(x)^{a(r,h)},
+\]
+where
+\[
+ a(r,h)=\epsilon-\sum_{r\mid d\mid R,\;h\le j\le\ell}b(d,j).
+\]
+Polynomiality is equivalent to $a(r,h)\ge0$ everywhere by the disjoint nonempty root sets. Reject on a negative exponent. These exponents are independent of $q$.
+
+The upper sums of mixed first differences telescope in each prime-exponent coordinate of $R$ and in the $j$ coordinate. Each coordinate supplies an upper endpoint and possibly a lower endpoint minus one. Thus the sum defining $a(r,h)$ has at most $2^{\omega(R)+1}$ corner terms of magnitude at most one. In a nonrejected case
+\[
+ 0\le a(r,h)\le B:=2^{\omega(R)+1}+1\le2R+1.
+\]
+One may use any smaller positive upper bound on these exponents in an implementation.
+
+Define
+\[
+ D(x)=\prod_{r\mid R}\Phi_r(x)^{a(r,0)},\qquad
+ U_j(z)=\prod_{r\mid R}\Phi_r(z)^{a(r,j+1)},\quad
+ G_j(z)=U_j(z^q)/U_j(z)\quad(0\le j<\ell).
+\]
+Then $K(x)=D(x)\prod_{j=0}^{\ell-1}G_j(x^{q^j})$. Because $\sum_{r\mid R}\varphi(r)=R$, $\deg D,\deg U_j\le C=BR$. Absorb $D$ into the first layer by setting $L_0=DG_0$, $L_j=G_j$ for $j>0$. The degrees are at most $Cq$ and $C(q-1)$ respectively. Since $U_j\mid(1-z^R)^B$, put $V_j=(1-z^R)^B/U_j(z)$, then replace $V_0$ by $DV_0$. We have
+\[
+ L_j(z)=\frac{U_j(z^q)V_j(z)}{(1-z^R)^B},
+ \qquad \deg U_j\le C,\quad\deg V_j\le2C.
+\]
+These small polynomials are independent of the base $q$.
+
+\section{Bounded carries and exact energy tests}
+Write $g_j(u)=[z^u]L_j(z)$, extended by zero for indices outside the polynomial. A monomial choice $u_j$ in every layer yields exponent $\sum_j u_jq^j$. Starting at carry $c_0=0$, write
+\[
+ c_j+u_j=qc_{j+1}+r_j,\qquad0\le r_j<q.
+\]
+The exponent is $r+c_\ell q^\ell$ where $r=\sum_j r_jq^j$. The first local degree bound gives $0\le c_1\le C$; thereafter $u_j\le C(q-1)$ preserves $0\le c_j\le C$. Conversely each carry path and its digits specify all $u_j$. Thus the signed weighted sum over such paths gives the actual coefficient. Set
+\[
+ k_{c,r}=[x^{r+cq^\ell}]K(x),\qquad
+ 0\le c\le C,\quad0\le r<q^\ell.
+\]
+We compute their first moments and Gram matrix without listing $r$.
+
+Initialize a vector $s$ and matrix $A$ on carry states with $s_0=1$, $A_{00}=1$, other entries zero. Define transfers
+\begin{align*}
+ T_j(c,c')&=\sum_{r=0}^{q-1}g_j(qc'+r-c),\\
+ W_j((c,d),(c',d'))&=\sum_{r=0}^{q-1}g_j(qc'+r-c)g_j(qd'+r-d),
+\end{align*}
+and update the arrays using their old values:
+\[
+ s'_{c'}=\sum_c s_cT_j(c,c'),\qquad
+ A'_{c'd'}=\sum_{c,d}A_{cd}W_j((c,d),(c',d')).
+\]
+After all layers the resulting quantities are precisely
+\[
+ s_c=\sum_{r=0}^{q^\ell-1}k_{c,r},\qquad
+ A_{cd}=\sum_{r=0}^{q^\ell-1}k_{c,r}k_{d,r}.
+\]
+Indeed the single carry propagates the weighted sum over low digit strings; the double carry propagates pairs of monomial choices sharing the same low digit string, by requiring a common digit at each step. This proves the identity by induction, including signed coefficients and possible cancellation.
+
+For an integer $z$, $z(z-1)\ge0$ with equality exactly for $z\in\{0,1\}$. When $\epsilon=0$ the binary test for $F=K$ is therefore
+\[
+ E=\sum_{c=0}^C(A_{cc}-s_c)=0.
+\]
+When $\epsilon=1$ we have $F=K/(1-x^{Rq^\ell})$. Its block indexed by $a\ge0$ has coefficients
+\[
+ f_{a,r}=\sum_{c\in I(a)} k_{c,r},\qquad
+ I(a)=\{0\le c\le C:c\le a,\ c\equiv a\pmod R\}.
+\]
+For $0\le a\le C+R-1$ test
+\[
+ E_a=\sum_{c,d\in I(a)}A_{cd}-\sum_{c\in I(a)}s_c=0.
+\]
+This equals $\sum_r f_{a,r}(f_{a,r}-1)$, with nonnegative integer summands. For $a\ge C$, $I(a)$ depends only on its residue modulo $R$. The tested range includes a full eventual period and thus exhausts the binary condition. Define $E=\sum_aE_a$ in this case. In either case acceptance is exactly $E=0$. This test handles all allowable inputs without assuming any special equivalence of binary polynomial and binary rational-series coefficients.
+
+\section{Polynomial summation removes the radix loop}
+Write $U_j(z)=\sum_i U_i z^i$, $V_j(z)=\sum_h V_h z^h$. For all integer $u$,
+\[
+ g_j(u)=\sum_{i,h}U_i V_h\,
+ \mathbf1_{\{u\ge qi+h,\ R\mid u-qi-h\}}
+ \binom{(u-qi-h)/R+B-1}{B-1}.
+\]
+This is the expansion of the small-polynomial formula; outside the actual degree any positive-index terms cancel exactly, and negative indices have empty sums.
+
+In a transfer entry substitute $u=qc'+r-c$. Each coefficient term restricts $r\in[0,q-1]$ by
+\[
+ r\ge L=c+qi+h-qc',\qquad r\equiv L\pmod R.
+\]
+A product of two coefficient terms imposes simultaneous congruences, impossible unless their residues agree, and the larger of the two lower thresholds. Thus every summation term in either transfer is supported on one arithmetic progression of digits $r=r_0+Rv$, $0\le v<N$, or is zero. The first allowed digit and count are found by integer division, not enumeration. On the progression the binomial tops are integer affine functions of $v$. Ignoring constant signed coefficient factors, the summand is a polynomial $H(v)$ of degree at most $B-1$ for one coefficient term or $2B-2$ for two. For degree $b$, Newton's finite-difference basis yields
+\[
+ \sum_{v=0}^{N-1}H(v)=
+ \sum_{k=0}^b(\Delta^kH)(0)\binom N{k+1}.
+\]
+This requires only $b+1$ exact polynomial evaluations, a finite-difference table and small-bottom binomial coefficients, even when $N$ is enormous. Empty progressions contribute zero.
+
+\paragraph{Complexity.}
+Trial division of $R$ if needed, cyclotomic polynomials of its divisors by recursive exact division, and construction of $D,U_j,V_j$ by elementary polynomial multiplication, powering and division all require polynomial work in $R$ per layer, as the degrees are $O(C)$. The exponent array can be computed by suffix sums over $j$ and divisor sums costing polynomial work in $R$ per layer. There are $O(C^2)$ single-state entries and $O(C^4)$ doubled-state entries per transfer layer, with at most $O(C^2)$ and $O(C^4)$ expanded coefficient-index terms, respectively, for each entry. The progression-sum evaluation uses polynomially many integer operations in $B$. Since $B\le2R+1$ and $C=BR$, this proves the arithmetic-operation bound.
+
+All roots of $D,U_j,V_j$ have modulus one and their constant terms are one, with degree at most $2C$; elementary symmetric polynomial bounds yield coefficients of magnitude at most $2^{2C}$. Integer binomial tops in the evaluated progression sums have $O(\log q+\log(C+R+B))$ bits and bottoms $O(B)$. Transfer entries have bit length bounded by $\operatorname{poly}(R)(1+\log q)$, including signed sums. Each update involves polynomially many terms in $R$, so absolute-value estimates show that final moment entries have bit lengths at most $O(\ell\,\operatorname{poly}(R)(1+\log q))$. Ordinary exact big-integer operations and the energy calculations give the claimed polynomial bit bound. Factoring or primality testing $q$ is not required for the grouped problem.
+
+\paragraph{Individual coefficient access.}
+For $n\ge0$, divide successively by $q$ to get its first $\ell$ low digits $r_j$ and high quotient $a$. Propagate the one-carry vector with the single digit transition $g_j(qc'+r_j-c)$ instead of a sum over digits. This gives $k_{c,r}$ for precisely that low digit string. If $\epsilon=0$, read the entry for $c=a$ (zero for $a>C$); otherwise sum over $I(a)$. The same small-polynomial formula supplies every local coefficient with polynomial bit complexity including $\log(n+1)$. This completes Theorem \ref{main}.
+
+\section{Eventual residue classification}
+Fix the table, $R$ and $\ell$. A negative pole-gate exponent excludes all bases. Otherwise keep the universal $B$ and $C$ for every base, and restrict $q>4C$ to one unit residue modulo $R$.
+
+Every coefficient contribution has a threshold $L=q(i-c')+c+h$ with $0\le c+h\le3C$. If $i>c'$, then $L\ge q$ and the term is identically excluded. If $i<c'$, then $L<0$ and the lower restriction is vacuous. If $i=c'$, its threshold is the fixed constant $c+h$. Residues of thresholds modulo $R$ are constant on the fixed residue class of $q$. In single or double transfers congruence compatibility is thus independent of $q$. For any nonexcluded term the first qualifying digit $r_0$ is a fixed integer in $[0,3C+R-1]$, hence $r_0<q$, and the length
+\[
+ N(q)=1+\left\lfloor\frac{q-1-r_0}{R}\right\rfloor
+\]
+is affine in $q$ on the residue class. On the progression the binomial summands are polynomials in $q,v$ of total degree at most $B-1$ or $2B-2$. Summing a monomial $q^\alpha v^\beta$ over $0\le v<N(q)$ gives a polynomial of degree at most $\alpha+\beta+1$ in $q$, by the same summation identity. Every single transfer entry therefore has degree at most $B$ and every double entry degree at most $2B-1$ as a polynomial in $q$ on the entire specified range. Final first and Gram moments, and their linear combination in the total energy $E(q)$, have degree at most $D_*=\ell(2B-1)$.
+
+Let $q_0$ be the smallest integer strictly greater than $4C$ in the selected residue, write $q=q_0+Rt$, $t\in\N_0$. At every such integer base $E(q)\ge0$ and vanishes exactly for admissibility. Evaluating at $t=0,\ldots,D_*$ determines the polynomial $P(t)=E(q_0+Rt)$ by exact finite-difference interpolation. If identically zero, every base in the range is admissible. Otherwise there are at most $D_*$ roots, and precisely its nonnegative integer roots give the admissible bases in that range. The finite list is effective by exact polynomial root isolation. Check smaller bases $q\le4C$ individually. Restricting to prime bases, if desired, is immediate.
+
+\paragraph{Uniform effective threshold.}
+For all tables of the specified $R,\ell$, put
+\[
+ Q_{\max}=4C+R(D_*+1),\quad
+ L=2^{C+\ell C Q_{\max}},\quad
+ H=(C+R)(L^2+L),\quad J=D_*!\,2^{D_*+1}H.
+\]
+All interpolation bases are at most $Q_{\max}$. The small layer factors before substitution have simple or repeated unit-modulus roots and constant term one, and total degree at most $C+\ell C(q-1)$. The sum of absolute coefficients of their product after power substitutions is at most $L$ at these bases, since each factor has coefficient absolute sum at most two to the power of its degree, substitutions preserve this norm and multiplication is submultiplicative. Hence the global coefficient absolute sum of $K$ is at most $L$. Each tested block of $F$ has sum of absolute coefficients at most that norm of $K$ (its entries aggregate disjoint sets of coefficients). Its energy is at most $L^2+L$. There are no more than $C+R$ tested blocks. At all interpolation points, therefore, $0\le P(i)\le H$.
+
+The coefficient $\Delta^kP(0)$ in the Newton basis has absolute value at most $2^kH$. The sum of absolute monomial coefficients of $\binom tk$ is at most one, by $\prod_{i=0}^{k-1}(1+i)/k!=1$ (including $k=0$). Multiplying the Newton interpolation polynomial by $D_*!$ clears denominators and gives integer coefficients of absolute value at most $J$. For a nonzero nonconstant polynomial its leading coefficient has absolute value at least one, so the elementary Cauchy root bound yields $|t|\le1+J$ for all roots. A nonzero constant has no roots. As $q_0\le4C+R$, every base
+\[
+ q>4C+R(2+J)
+\]
+is beyond all exceptional roots, uniformly over the tables. This coarse threshold has bit length polynomial in $R,\ell$ and is not asserted sharp. The eventual allowed residues are computable in polynomial bit time in $R,\ell$, by at most $R(D_*+1)$ applications of the compressed test to bases at most $Q_{\max}$. This proves Theorem \ref{eventual}. Aydemir's Example 4.1 already displays prime-sensitive admissibility in a small array and Corollary 4.4 gives a large-base simplification for three columns. Our all-height theorem applies also to arbitrary fixed remaining factor and grouped composite bases.
+
+\section{Verification and scope}
+A dependency-free BigInt checker compares signed transfers with direct digit sums and their resulting first and Gram moments with direct Euler-product coefficient expansion on 397 finite fixtures. It checks binary classification, coefficient access, the exact source four-column example, and three very large coprime bases of size approximately $10^{38}$ with known digit characterizations. A second exact checker tests the energy-polynomial degree on 49 progressions at extra interpolation points, including zero and nonzero energy polynomials. These are supplementary diagnostics, not substitutes for the proofs. No Lean formalization is claimed.
+
+The method does not claim polynomial dependence on $\log R$, coverage of arbitrary ungrouped composite-base tables, or an explicit simple local-pattern description in every height. Standard cyclotomic factorization, finite differences and radix-transfer ideas are tools. The novelty claim is source-relative compressed testing and the ensuing parameter theorem, with bounded prior-art checks, not absolute priority.
+
+\begin{thebibliography}{9}
+\bibitem{A} M. C. Aydemir, \emph{Euler-Type partition identities with periodic sets of parts}, \href{https://arxiv.org/html/2612.49489v1}{arXiv:2612.49489v1}, December 30, 2026.
+\bibitem{S} R. P. Stanley, \emph{Some enumerative applications of cyclotomic polynomials}, \href{https://math.mit.edu/~rstan/papers/cyclotomic040425.pdf}{author manuscript}, Theorem 3.1 and Section 4.
+\bibitem{C} S.-C. Chen, Partition theorems and the Chinese Remainder Theorem, \emph{Discrete Mathematics} 347 (2024), 114221.
+\end{thebibliography}
+\end{document}
