@@ -2,6 +2,8 @@
 
 [Paper](manuscript.pdf) · [Lean report](lean/README.md) · [Earlier divisor paper](https://github.com/blakestone-x/math/tree/f9c87be58db2f5167faa21e0cbf609f897b4d4ca/Group-Theory/Chermak-Delgado-Divisor-Bound-20261231)
 
+The [follow-up factor audit](factor-audit.md) records a counterexample to deleting the internal-maximality hypothesis and the Lean proof for prime cubes and their coprime products. It separates the formal argument from the finite generator-pair test.
+
 ## Mathematical checks
 
 1. **One spare omission.** The [first version](https://github.com/blakestone-x/math/tree/80416cab182471d09b83d5ed48039a500888d7d6/Group-Theory/Chermak-Delgado-Equality-20261231) only needed to exclude ties at prime powers. Assuming $\delta(P)\le a+1$ instead of $\delta(P)\le a$ allows a larger maximum measure. If the maximum is $p^m$, a cyclic subgroup of order $p^e$ contributes at least $m-a$ omissions when it contains a maximizer. The chain above it adds $2(a-e)$. Thus $m-2e$ is zero or one. The argument uses maximality by order for $X$ and by inclusion for $A$.

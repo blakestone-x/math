@@ -23,6 +23,12 @@ The development uses Lean 4.19.0 and Mathlib v4.19.0. The definitions in [Defici
 | [CubeFree](CubeFree.lean) | Unconditional lower bound and equality classification for all nilpotent groups of cube-free order. |
 | [P2Q](P2Q.lean) | Question 1 for every group of order $p^2q$ with distinct primes, in either order, including the small Sylow numbers three and four. |
 | [Refined](Refined.lean) | The necessary configuration of a prime-power counterexample, and the reduction to **CD.Narrow** for the general problem. |
+| [Factors](Factors.lean) | The measure comparison for abelian factors of a set product. Equal-order factors have equal central intersections when the whole group maximizes. |
+| [QRecognition](QRecognition.lean) | Explicit equivalence to the quaternion group from two order-four cyclic factors with product of generators of order four in a group of order eight. |
+| [SmallFactors](SmallFactors.lean) | The class-two power identity and the prime-square case of Lemma 3.4, even without internal maximality in this case. |
+| [SetProduct](SetProduct.lean) | Every element of the join of two maximizers is an actual product of elements of the factors. |
+| [PrimeCube](PrimeCube.lean) | For every prime $p$, a group of order $p^3$ violating the bound is quaternion of order eight. |
+| [FourthFree](FourthFree.lean) | Question 1 for every nilpotent group with fourth-power-free order, separating $Q_8$, and a sharper global reduction. |
 
 ## What remains
 
@@ -30,7 +36,9 @@ The development uses Lean 4.19.0 and Mathlib v4.19.0. The definitions in [Defici
 
 **CD.question_one_reduction** proves an equivalence. To obtain the unconditional general bound it remains to prove the right-hand side for **CD.Remaining**. A minimal counterexample must be nonabelian, cannot split as a nontrivial coprime direct product, cannot have order $pq$ for distinct primes, and must be either nonnilpotent or a prime-power group with cyclic center and at least two cyclic maximizers. The nonnilpotent quotient count and the assembly using the largest nilpotent maximizer have yet to be formalized.
 
-**CD.refined_reduction** further narrows Question 1. The remaining groups must fail the sufficient numerical criterion of **CD.bound_from_outside** for every finite set of primes. They cannot have order $p^2q$ for distinct primes. In the nilpotent case they must be of prime-power order divisible by a prime cube and exhibit **CD.Obstruction**. This names a largest maximizing cyclic subgroup, a maximal cyclic overgroup and an index-$p$ step above it having at most one omission. Lean verifies the constraints on all crossing subgroups printed in the report. The two-cyclic-factor argument and the treatment of the exceptional order-four case remain to be checked.
+**CD.refined_reduction** further narrows Question 1. The remaining groups must fail the sufficient numerical criterion of **CD.bound_from_outside** for every finite set of primes. They cannot have order $p^2q$ for distinct primes. In the nilpotent case they must be of prime-power order divisible by a prime cube and exhibit **CD.Obstruction**. This names a largest maximizing cyclic subgroup, a maximal cyclic overgroup and an index-$p$ step above it having at most one omission. Lean verifies the constraints on all crossing subgroups printed in the report. The two-cyclic-factor argument at higher orders and the treatment of the exceptional order-four case in larger groups remain to be checked.
+
+**CD.reduced_question_one** adds the result of the [prime-cube proof](../factor-audit.md). In the nilpotent branch a counterexample must now have order divisible by a prime fourth power. The statement used to reach this conclusion, **CD.nilpotent_fourth_free**, is unconditional given the group, order and quaternion-exclusion hypotheses.
 
 An axiom check alone cannot discharge a theorem's explicit hypotheses. The reductions are deliberately labeled and printed in [Audit.lean](Audit.lean). None is an unconditional Lean proof of the full problem.
 

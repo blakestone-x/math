@@ -28,6 +28,10 @@ In the table $q$ is an odd prime and $a\ge1$. A generator of the 2-group acts by
 
 The multiplicity equality $\delta(G)=\Omega(n)$ is now also classified. It holds for the trivial group and cyclic groups of prime-power order.
 
+## Further verification
+
+The [prime-cube proof and factor audit](factor-audit.md) give a Lean proof of Question 1 for every nilpotent group of order indivisible by any prime fourth power, apart from the independently computed $Q_8$ exception. Among 183,888 generator pairs, 8,448 defeat a weakening of the cyclic-factor lemma. The [order-32 witness](witness.g) shows precisely why the published hypothesis that the product maximizes in itself matters.
+
 ## Evidence and limits
 
 The [Lean development](lean/README.md) checks the group definitions, the coprime product formula, the abelian classification, the quaternion calculation, all nilpotent groups of cube-free order, the restriction theorem, and Question 1 at every order $pq$ or $p^2q$ for distinct primes. Section 6 gives the independent proof for $p^2q$. The full handwritten proof of Question 1 and the local strictness theorem still require formalization. The [axiom and hypothesis report](lean/axioms.txt) prints the obligations explicitly.
@@ -43,4 +47,4 @@ gap -q -A -b -T --quitonbreak check.g > actual-full.txt
 diff -u full-127.txt actual-full.txt
 ~~~
 
-The [audit](audit.md) explains the output columns, the failed test and its repair. The next mathematical target is to classify the prime-power groups with $g=2$. The mixed-order part of that level is complete. The next formal target is the product of two cyclic subgroups in the proof of the step lemma, beginning from [the checked reduction](lean/Refined.lean).
+The [audit](audit.md) explains the output columns, the failed test and its repair. The next mathematical target is to classify the prime-power groups with $g=2$. The mixed-order part of that level is complete. The next formal target is the cyclic-factor power argument at orders $p^t$ for $t\ge3$, beginning from [the prime-square proof](lean/SmallFactors.lean).

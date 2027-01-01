@@ -1,4 +1,4 @@
-import Refined
+import FourthFree
 #print axioms CD.delta_prod
 #print axioms CD.cyclic_count
 #print axioms CD.abelian_classification
@@ -40,3 +40,20 @@ import Refined
 #check CD.cubefree_classification
 #check CD.square_times_prime
 #check CD.refined_reduction
+#print axioms CD.Covers.order
+#print axioms CD.central_sizes
+#print axioms CD.equal_intersections
+#print axioms CD.recognize_Q
+#print axioms CD.class_two_power
+#print axioms CD.small_factors
+#check CD.equal_intersections
+#check CD.small_factors
+#print axioms CD.set_product
+#print axioms CD.cube_obstruction
+#print axioms CD.prime_cube
+#print axioms CD.nilpotent_fourth_free
+#print axioms CD.reduced_question_one
+#print CD.FourthFree
+#check CD.prime_cube
+#check CD.nilpotent_fourth_free
+#check CD.reduced_question_one
