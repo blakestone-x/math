@@ -1,0 +1,8 @@
+# Scope and primary antecedents
+
+- [Chris Ozols, Answers to four questions posed by an AI, Hexagon 2612.12700v1](https://hexagonmath.org/2612.12700), December 31, 2026 ([actual PDF](https://hexagonmath.org/pdf/2612.12700); also aiXiv:2612.13560). Theorems 5.2–5.4 answer the original After42 math-26 in the supercritical finite positive accelerated reset-rate limit; Section 5.8, p.23 explicitly leaves the density regimes at or below the classical critical rate and the zero/infinite accelerated reset-rate limits untreated. This paper completes those remaining regimes; original finite-rate macro result is credited.
+- [Microscopic equilibrium behind a moving bottleneck: conditional geometric queues and exclusion of mesoscopic mass](https://github.com/blakestone-x/math/tree/86833c8e11ab332b5f29fe174552deb3f40a7e14/Probability/Ozols-After42-Math26-MovingBottleneck-ConditionalGeometricMicroscopicEquilibrium-NoMesoscopicMass-20270101), Stone, January 1, 2027, exact paper SHA256 2705dea1f059f3c0f0ce93978c20f02f9103131ab8646ddc8ba69d9f521e4161. General empirical invariant-flow and stationary square identities are reused and credited.
+- [Evans and Hanney 2005](https://arxiv.org/abs/cond-mat/0501338), §5.2, particularly equations (80)–(87), establishes classical fixed single-defect condensation and critical density. No new static condensation claim.
+- [Graham 2009](https://arxiv.org/abs/0712.2599), classical mean-field nonlinear queue equation and entropy.
+
+The statement concerns all fixed densities and sequences of independent uniform resets in the exact complete-graph model. It does not assert critical fluctuation scales or any fixed-defect mixing time estimate. Proof is analytic and independently audited.
