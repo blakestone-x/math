@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 05:22 UTC
+
+Latest audited index #1135; core Nagata Q2.9 paper d27c3c0f0597b02890c7f24a5c6977a26d40d6cc, subsequent degree-11-plus-subpolynomial labeling amendment bd81d28b749874005e44bffeea6eecb2742b8a6d. Preserve full ranked historical inventory below. Scores are provisional routing judgments out of 100, not probabilities. Renew exact live primary source and rolling 90-day plus older checks before assignment and publication, including current canonical category and archive overlap. No standalone reproduction.
+
+| Rank | Research lane | Score /100 | Next executable task |
+|---|---|---:|---|
+| 1 | Fraction-field cohomology and nonzero inverse towers | 96 | Q2.9 completely resolved; Q2.8 unboundedness remains. General finite-character completion/connected Ext² criterion and finite-dimensional generic-point examples reserved, dual audit before release. Investigate actual higher local Ext control, not infer from projective dimension. |
+| 2 | Multibranch Witt and simple GK-one Lie classification | 95 | Exact multibranch finite-codimension graded-tail criterion under review; seek genuine tail-only/weighted and eventual pole rigidity, no unrestricted GK1 claim. |
+| 3 | Compact critical-value energy and vector-valued extension | 94 | Scalar energy #1134 and separate continuous flat section candidate; higher-dimensional target comparison requires fresh geometric proof, not automatic. |
+| 4 | Hypercube integrity normalized leading limit | 92 | #1116 profile obstructions known; seek sharp dimension-uniform partition/separator relation beyond order estimates. |
+| 5 | Finite alphabet / general product spanner sharp constant | 92 | Fixed stretch and mixed fault order proved, 40 named local Lean declarations compiled. Need new constant or complete graph-level formalization, not duplicate components. |
+| 6 | Infinite saturated five-colour triangulated spheres | 90 | Existing #1109/#1114 bounded and near-extremal structure, seek decisive global construction or obstruction. |
+| 7 | Rank-three Emde–Boas zero sums | 88 | Remaining no-flag and matching-deficient cases, seek a structural compensation mechanism; review source newest revisions. |
+| 8 | Purbhoo disjoint-edge correlation | 88 | Reduction obstruction and previous 4/3 bound not novel. New algebraic/polynomial mechanism or exact structural counterexample. |
+| 9 | Aliaga positive-measure Lipschitz-free equivalence | 85 | Need genuinely primal decomposition, density blow-up dual complement not sufficient; no arbitrary metric claim. |
+| 10 | Cross-field transfer from latest primary releases | 94 | Use current official OpenAI/math, proof registries and new mechanism bank; reserve genuinely new decisive applications with source assumptions. |
+
+Newly completed scopes to avoid repeating: #1119–1132, #1133 O(Δ^20) and O(Δ^(11+o(1))) universal labeling improvements (original December existence proof prior); #1134 dyadic/intrinsic energy, #1128 unbounded real-law cutoff resolvent, #1135 exact Nagata first nonvanishing degree. Freeman global theorem already canonical #352; Jiang stronger forthcoming title (Hochster–Jiang) preempts first-solve claim; prior #261 Yokoyama entropy divergence known; no duplicate D. Other lanes' cograph, Chermak–Delgado, Baez cube, Burago–Ivanov, Onatski and stochastic heat work remain owned by those lanes.
+
 ## Frontier checkpoint — January 1, 2027, 03:50 UTC
 
 Latest internally audited index #1117, research pin 540b0415e178c22d3a59d60a211deab1acc0267b. Seven numbered audited entries and significant existing-result companions this checkpoint, not world-first or expert-accepted count. The main spanner asymptotic-order gap and multiple wider structural results are now published. Novelty only: no standalone reproduction or restatement. Preserve historical inventory below (scores are provisional routing judgments not probabilities). Renew exact live source and rolling-90-day plus older and cross-lane/archives before every assignment.
