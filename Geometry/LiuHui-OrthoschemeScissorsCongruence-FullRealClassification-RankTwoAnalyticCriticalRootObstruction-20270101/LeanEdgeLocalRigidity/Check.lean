@@ -1,0 +1,39 @@
+import EdgeHyperbolic
+import EdgePhases
+import EdgeReal
+import EdgeRoot
+import CycloVal
+import CycloPrime
+import EdgeVal
+import EdgeSinePlace
+import EdgeCandidate
+import EdgeArithmetic
+import EdgePrimeCandidate
+import CubeCandidate
+import PrimeArch
+#print axioms Orthoscheme.hyperbolic_edge_angle_obstruction
+#print axioms Orthoscheme.phase_norm_from_real_csum
+#print axioms Orthoscheme.phase_cosh_from_real_csum
+#print axioms Orthoscheme.edge_real_conjugate
+#print axioms Orthoscheme.root_phase_sine_square
+#print axioms Orthoscheme.edge_root_phase_conjugate
+#print axioms Orthoscheme.primitive_power_difference_ge
+#print axioms Orthoscheme.primitive_difference_eq
+#print axioms Orthoscheme.val_product_finite
+#print axioms Orthoscheme.primitive_cyclotomic_valuation
+#print axioms Orthoscheme.primitive_positive_place_prime_power
+#print axioms Orthoscheme.val_ratio_of_phase
+#print axioms Orthoscheme.edge_sine_place_value
+#print axioms Orthoscheme.normalized_rat_value
+#print axioms Orthoscheme.positive_sine_valuation_prime_power
+#print axioms Orthoscheme.val_sub_lt_right
+#print axioms Orthoscheme.val_sub_lt_left
+#print axioms Orthoscheme.edge_rational_place_candidate
+#print axioms Orthoscheme.pow_gt_linear
+#print axioms Orthoscheme.edge_candidate_arithmetic
+#print axioms Orthoscheme.edge_nonunit_forces_prime_candidate
+#print axioms Orthoscheme.primitive_cube_csum
+#print axioms Orthoscheme.csum_unit_real
+#print axioms Orthoscheme.unit_same_real_positive_im
+#print axioms Orthoscheme.cube_candidate_impossible
+#print axioms Orthoscheme.prime_candidate_large_impossible
