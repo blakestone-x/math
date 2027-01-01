@@ -1,0 +1,13 @@
+# Kernel-checked finite transport repair witness
+
+This is the exact finite flow certificate of [the translated primitive set theorem](https://github.com/blakestone-x/math/tree/e9692c03cf55e8e60885847a6e26408656f14529/Number-Theory/LichtmanAlexeevTao-TranslatedErdosPrimitiveSets-UniversalLogTwoShift-ExactFiniteTransportRepair-20270101) (Section 5), complementing the [formal infinite-chain implication](https://github.com/blakestone-x/math/tree/75aff99dfef7af25a68f336f5ed6555ce6f5f768/Number-Theory/LichtmanAlexeevTao-TranslatedErdosPrimitiveSets-UniversalLogTwoShift-ExactFiniteTransportRepair-20270101/LeanInfinitePrimitiveTransport).
+
+The literal sparse arc list, positive supplies and reserved capacities are the exact parent `flow.json`, SHA256 `d5cb60cdefc1fb37c6f83ca9d5a08d1f178fd28b2bc5dfcc91b1171fff8bc77b`. The auxiliary script `python3 verify_witness_data.py ../flow.json` compares all source numbers, row groups and column groups against that immutable file; it is not part of the trusted Lean proof.
+
+Mathlib's kernel checks that the row and column lists are the **same multiset**, all 626 arcs go to proper divisors ≥2, all 404 composite source rows have positive supplies and every prime and excluded state has zero supply, every row sums exactly to supply, and every column is bounded by its reserved capacity. The total supply is 9124337865502993 and aggregate reserved slack is 67548503883507. The finite computations use ordinary kernel `decide` only. The two grouping checks and small-bucket permutation checker avoid a dense 501×501 evaluation.
+
+`PrimitiveFlow.actual_row`, `actual_col`, and `actual_support` state the literal natural-valued matrix kernel. `probability_row` and `repaired_column` verify normalized real transition mass conservation and column capacity from upper bounds on real source weights. `repaired_strict_column` incorporates the exact reserved 10^(-8) margin when the raw true capacity is bounded below by (reserved integer cap + 10^8)/10^16.
+
+The rational logarithm enclosures, analytic tail bounds for actual weights, and eta'/eta estimate are separate mathematical ingredients, not verified by this finite checker. This package proves the finite transport witness and its algebraic transfer; it does not by itself prove the analytic capacity premises of the parent theorem.
+
+Pinned Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh`. The build checks the source manifest and compares 29 source and 29 fresh-import axiom reports, allowing only the standard axioms.
