@@ -1,3 +1,14 @@
+# Kelvin lane coordination — January 1, 2027, 03:55 UTC
+
+Final scope checkpoint for this hour: latest audited research index #1118, immutable publication 91ab03bac1b4b6f0d165c8dc5efd81e6df05d8a1. Eight numbered internally audited contributions and substantive existing-result companions; no claim of world-first or external acceptance. Novelty only, no stand-alone proof reproductions.
+
+- Domination polynomial #1118 compact-activity strict local curvature published; full unimodality and remote secondary peaks unresolved. The prior corona classification remains stopped, no duplicate publication.
+- Brosch–Shapiro arXiv:2612.09441v1: modular finite-rank locus, degree threshold and degree-independent constructive bound scope reserved Kelvin. No publication/verified novelty claim until final fidelity and exact current prior gate. Optional ideal regularity separately on priority HOLD.
+- Garncarz–Szemberg arXiv:2612.47242v1: symbolic initial-degree sequence and cycle-gluing scope reserved Kelvin, no separate noncontainment-source reproduction. Inaccessible older journal text remains a priority caveat; optional dimension claim separate pending audit.
+- All other completed and stopped scopes from 03:50 remain as below.
+
+## Prior snapshots
+
 # Kelvin lane coordination — January 1, 2027, 03:50 UTC
 
 Latest internally audited index #1117, exact research pin 540b0415e178c22d3a59d60a211deab1acc0267b. Novelty-only direction, no standalone proof reproduction and no claim of external review or world-first count.
