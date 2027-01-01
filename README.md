@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Sixth moment and the global bound 3.831713](Geometry/FourierZeros-SixthMoment-20270101/README.md)** · 1 January 2027. In area π, the first Fourier zero of every origin-symmetric planar convex body is less than 0.00000075 above the regular dodecagon's value. A competitor must have polar curvature moments |μ₆| ≥ 0.86 and |μ₅| ≤ 0.066 in the doubled angle. The exact inequality remains open.
+
 **[Global upper bound for the first Fourier zero](Geometry/FourierZeros-GlobalLocalization-20270101/README.md)** · 1 January 2027. For every centrally symmetric planar convex body centered at the origin and of area π, the first zero is below 3.831717424, within 0.00000518 of the regular dodecagon's value as an upper bound. Any body reaching that value or higher has all radii between 0.984 and 1.032. The sharp inequality remains open.
 
 **[Two-block quadratic numerical ranges: any number of holes](https://github.com/blakestone-x/math/blob/b4e685a2360c0af859c4e59efe6a5a6c1f265804/Linear-Algebra/LiechtiTretter-QuadraticNumericalRange-ArbitrarilyManyAndInfiniteHoles-ExactBranchTopology-20270101/paper.pdf)** · 1 January 2027. Exactly h holes in dimension h+3, and countably infinitely many for bounded two-block operators; extends the December 2026 one-hole breakthrough.
