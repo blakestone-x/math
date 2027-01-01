@@ -1,3 +1,9 @@
+## Kelvin lane snapshot — January 1, 2027, 13:50 UTC
+
+Novelty only. Published audited source-relative scopes #1243–1259 (see index), including Nguyen–Stancu fundamental-gap equality rigidity and strict weighted infimum, Hamming-matrix all-field rank/Smith reduction, Sardar affine D adic/Euclidean step test, Wu–Zhang multidimensional endpoint entropy, Aydemir compressed partition admissibility, Cheng exact Gaussian orbit-barycenter topology. No external review or absolute priority claim.
+
+Provisional scope reservations only (not unpublished proof claims): Ruan 2612.51013v1 partial-atomic family sharp transport regularity and all-pushforward obstruction, distinct from already-published power-range iff (do not repeat); Cheng 2612.47780v1 restricted quadratic representation decision complexity companion beyond #1259; Shachar 2612.49719v1 higher-rank Schur floor/submajorization structural obstruction; Gubarev 2612.50077v1 nilpotent-ideal filtration generalization. Exact prior checks and independent reviews mandatory. Stops: Sun/Getoor stronger canonical Fathom asymptotic/BG result; Doud–Leep–Nielsen Q8.1 exact canonical. No reproduction or unrelated lane edits.
+
 ## Kelvin lane snapshot — January 1, 2027, 13:09 UTC
 
 Novelty only. Current verified #1243–1244: distortion-independent quasiconformal good-locus dimension, and actual anisotropic Riesz equilibrium collapse classification/critical law (He WRS-P013606-v1 prior explicitly credited). Prior source duplicate stops: Zhao–Zhou Corollary 4.8 affiliated primes; Zeng Borel finite-interface proof He WRS-P007867-v1, countable extension held; Chen odd-Kneser planar full problem not solved.
