@@ -1,0 +1,25 @@
+# Verification record
+
+Frozen full mathematical proof 8,865 bytes, independently reviewed by Pure and root (both full mathematical PASS). Pure's durable cold receipt 4,402 bytes. The exact manuscript is 28,175 bytes; Pure independently checked final full mathematical fidelity PASS with no changes. Root final review and compilation requested. The previous eta5 theorem passed full dual and exact final fidelity and was published immutable da350f9ec5d234fd0fc1a682fa011164ad95fe8c; the first joint companion is 65ceda21fc66434e640bac44a3b29095f0b9d8a3.
+
+Detailed mathematical checks:
+- Primary source arXiv:2612.51065v1 p. 25 first paragraph after assembly gives both centered scalar and vector increments in original units, and the term arising on undoing (2.26). Lemma 2.14 p. 24 covers all assembled pieces, not solely residual domains. No new local source estimate is claimed.
+- Local length L_i = a₀ β_i/A yields amplitude O(β²/A) with uniformly bounded slope.
+- Raising child A_i to max(A_i,A) preserves (2.19b) and upper bound (2.24) since β_i/(ρ L_i) = A/(ρ a₀) ≥ A. Weighted budget (2.25) remains Cρ^(1/3) β_i² per child. Mark count (2.23) and smaller fixed ρ preserve all three half-contractions. Original gradient, Hessian, distributional extension and convergence proof remain valid.
+- Globally A ≥ A₀, β ≤ 2^(-j)b, slope uniformly bounded; amplitude increments sum O(4^(-j)b²/A₀).
+- Larger b ∼ √η, N ∼ η⁻²; source defect and affine period, derivative bounds, and actual lower A₀ ≥ cN/η all checked.
+- Prior spatial chord and near-chord estimates only need Nη² large and b² ≤ η/32. The two-threshold argument uses ε_a ≤ t₀/8, ε_L ≤ 1/(2C₀) separately. This permits O(√η) gradient perturbation without sacrificing global embedding or absolute near inverse.
+- Even-kernel smoothing value bound Cσ²η⁻³, gradient bound Cση⁻³, smoothing range σ ≲ η^(7/2); after scale change physical near threshold ≳ η⁴R.
+- σ = Kδ h/(R√η), Hessian cap Cb/(ℓσ), covariance cap Cb², prior capped integral; exact energy powers η⁻⁶ stretching and η⁻⁸ bending. Normal extension remains globally injective by tangent condition at 2h, not just local derivative bound.
+- Existing volume necessity η³ remains; no optimal or sufficient η³ result. No new Lean proof.
+
+## Prior/current status
+The 23:10 earlier exact primary/current/rolling90 and older checks are retained and independently supplemented. At live main 2d5e320981cea7a233320d1b56a6443b7aceac37, direct actual untruncated category listings: Mathematical-Physics 446, Analysis 380, Geometry 720, PDE 22, Math-Physics 39, Archive 2, science 8. Direct complete index/source search yielded #1351 only; actual nested parent directory has Full-Spatial-Near-Chord-Eta5-Physical-Embedding and main package files. Other matches are unrelated (e.g. spectral/active-Brownian confinement). Both actual predecessors explicitly credited by immutable links.
+
+Current source direct arXiv primary PDF latest v1 Dec 31. Direct exact p. 25 amplitude and complete proof around (2.19)–(2.25), Lemmas 2.6/2.14, source theorem fixed-ratio constants inspected. Author Lean formalization immutable 2dded0802c4865437e1cbaa1bca4f05f6f5ffe13 credited. The source's local estimate and fixed-ratio construction are not represented as new.
+
+Direct WRS specialized full-page text index retrieved at /research/text/docs.json with 14,457 PDF versions, SHA256 1da02bf1625e4368d321000af6131605d9c6cbc17ba857784de98c0d934c1a06. FNV-token shard posting intersections all zero: conti maggi confinement amplitude; membrane correction amplitude confinement; elastic confinement amplitude; elastic confinement near chord; 2612 51065; physical confinement polynomial thickness; elastic confinement embedded. This is a finite source screen, not exhaustive priority.
+
+Focused rolling October 3–January 1 and older source searches for amplitude-controlled physical elastic confinement, explicit ratio/thickness powers, near-isometric logarithmic bounds and source variants return the original Conti–Maggi/Conti–Dondl works and older confinement/folding/crease works. CM2008 journal and institutional abstract DOI10.1007/s00205-007-0076-2 give h^(5/3) folding upper, full institutional paper closed. Source's bibliography also identifies Song's recent h^(2−ε) preprint dated December 30; not claiming priority on such bounds or on mere embedding (full separate manuscript not located in direct focused retrieval). Novelty proposed only for explicit joint near-isometric logarithmic upper in the stated range, combining source increment control with the audited near-chord criterion. No exact matching theorem located in bounded search; no absolute novelty claim.
+
+Exact final TeX 28,175 bytes (SHA-256 da52618f0b03a0f5ecf0f19d98c4174db410b3576e230012feb1f45deda24e7f) passed both independent mathematics and exact manuscript fidelity. Root compiled unchanged TeX twice and inspected all eight PDF pages; no unresolved references or overfull boxes. Direct source lines 359–429 and 664–684 support the local amplitude refinement and modified admissibility bound. The η^4 regime is sufficient and energy-quantified, not optimal joint scaling.
