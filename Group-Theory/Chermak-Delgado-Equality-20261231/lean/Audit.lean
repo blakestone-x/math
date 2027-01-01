@@ -1,4 +1,4 @@
-import FourthFree
+import FifthFree
 #print axioms CD.delta_prod
 #print axioms CD.cyclic_count
 #print axioms CD.abelian_classification
@@ -57,3 +57,27 @@ import FourthFree
 #check CD.prime_cube
 #check CD.nilpotent_fourth_free
 #check CD.reduced_question_one
+#print axioms CD.cancel_powers
+#print axioms CD.cyclic_index_prime
+#print axioms CD.no_cube_at_five
+#print axioms CD.prime_fourth
+#print axioms CD.z_sizes
+#print axioms CD.z_good
+#print axioms CD.z_bound
+#print axioms CD.squarefree_bound
+#print axioms CD.z_sylow_gap
+#print axioms CD.z_noncyclic_gap
+#print axioms CD.z_low_order
+#print axioms CD.z_index_three
+#print axioms CD.z_classification
+#print axioms CD.nilpotent_fifth_free
+#print axioms CD.residual_question_one
+#print CD.Residual
+#check CD.cyclic_index_prime
+#check CD.prime_fourth
+#check CD.z_bound
+#check CD.squarefree_bound
+#check CD.z_noncyclic_gap
+#check CD.z_classification
+#check CD.nilpotent_fifth_free
+#check CD.residual_question_one

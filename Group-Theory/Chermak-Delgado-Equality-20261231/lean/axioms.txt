@@ -113,3 +113,39 @@ CD.reduced_question_one :
   (∀ (X : Type) [inst : Group X] [inst_1 : Finite X], ¬CD.Quaternion X → CD.Bound X) ↔
     ∀ (X : Type) [inst : Group X] [inst_1 : Finite X],
       CD.Narrow X → (Group.IsNilpotent X → ¬CD.FourthFree X) → CD.Bound X
+'CD.cancel_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.cyclic_index_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.no_cube_at_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.prime_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.squarefree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_sylow_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_noncyclic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_low_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_index_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.nilpotent_fifth_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.residual_question_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CD.Residual : (X : Type) → [inst : Group X] → [inst : Finite X] → Prop :=
+fun X [Group X] [Finite X] =>
+  CD.Narrow X ∧
+    ¬IsZGroup X ∧
+      (Group.IsNilpotent X → ¬CD.FifthFree X) ∧
+        ∀ (p a : ℕ),
+          Nat.Prime p → 2 ≤ a → Nat.card X = p ^ (a + 2) → ∀ (A : Subgroup X), IsCyclic ↥A → Nat.card ↥A ≠ p ^ (a + 1)
+CD.cyclic_index_prime {G : Type} [Group G] [Finite G] {p a : ℕ} (hp : Nat.Prime p) (size : Nat.card G = p ^ (a + 2))
+  (hi : 2 ≤ a) {A : Subgroup G} [IsCyclic ↥A] (ca : Nat.card ↥A = p ^ (a + 1)) : CD.Bound G
+CD.prime_fourth {G : Type} [Group G] [Finite G] {p : ℕ} (hp : Nat.Prime p) (size : Nat.card G = p ^ 4) : CD.Bound G
+CD.z_bound (G : Type) [Group G] [Finite G] [IsZGroup G] : CD.Bound G
+CD.squarefree_bound (G : Type) [Group G] [Finite G] (sq : Squarefree (Nat.card G)) : CD.Bound G
+CD.z_noncyclic_gap {G : Type} [Group G] [Finite G] [IsZGroup G] (nc : ¬IsCyclic G) : CD.target G + 1 ≤ CD.delta G
+CD.z_classification {G : Type} [Group G] [Finite G] [IsZGroup G] (nc : ¬IsCyclic G) :
+  (CD.delta G ≤ CD.target G + 2 ↔ ∃ a, 0 < a ∧ Nat.card G = 2 ^ a * 3) ∧
+    (CD.delta G ≤ CD.target G + 2 → CD.delta G = CD.target G + 1)
+CD.nilpotent_fifth_free (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] (free : CD.FifthFree G)
+  (nq : ¬CD.Quaternion G) : CD.Bound G
+CD.residual_question_one :
+  (∀ (X : Type) [inst : Group X] [inst_1 : Finite X], ¬CD.Quaternion X → CD.Bound X) ↔
+    ∀ (X : Type) [inst : Group X] [inst_1 : Finite X], CD.Residual X → CD.Bound X

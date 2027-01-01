@@ -29,6 +29,13 @@ The development uses Lean 4.19.0 and Mathlib v4.19.0. The definitions in [Defici
 | [SetProduct](SetProduct.lean) | Every element of the join of two maximizers is an actual product of elements of the factors. |
 | [PrimeCube](PrimeCube.lean) | For every prime $p$, a group of order $p^3$ violating the bound is quaternion of order eight. |
 | [FourthFree](FourthFree.lean) | Question 1 for every nilpotent group with fourth-power-free order, separating $Q_8$, and a sharper global reduction. |
+| [CyclicIndex](CyclicIndex.lean) | Question 1 for all groups of order $p^a$ with $a\ge4$ and a cyclic subgroup of index $p$. This proof cancels powers in a group of central index $p^2$. |
+| [PrimeFourth](PrimeFourth.lean) | Question 1 for all groups of order $p^4$. A maximizing subgroup of order $p^3$ cannot have measure $p^5$. |
+| [ZBound](ZBound.lean) | Every finite group with cyclic Sylow subgroups has one maximizer, subgroups of every divisor order, and satisfies the divisor bound. The squarefree corollary is explicit. |
+| [ZGap](ZGap.lean) | In this class, repeated orders of Sylow subgroups and their normalizers force excess at least two for a noncyclic group. Transfer excludes a self-normalizing Sylow 3-subgroup of index four. |
+| [ZSharp](ZSharp.lean) | A cyclic Sylow 2-subgroup of index three with three conjugates gives exactly two repetitions in the Z-group case. |
+| [ZClass](ZClass.lean) | Among noncyclic Z-groups the excess is at most three exactly at orders $3\cdot 2^a$, $a\ge1$, and equals two there. The conclusion is numerical, with no isomorphism certificate for the presentation. |
+| [FifthFree](FifthFree.lean) | Question 1 for nilpotent groups of fifth-power-free order except the computed $Q_8$ exception, with a new residual condition for the unrestricted theorem. |
 
 ## What remains
 
@@ -39,6 +46,8 @@ The development uses Lean 4.19.0 and Mathlib v4.19.0. The definitions in [Defici
 **CD.refined_reduction** further narrows Question 1. The remaining groups must fail the sufficient numerical criterion of **CD.bound_from_outside** for every finite set of primes. They cannot have order $p^2q$ for distinct primes. In the nilpotent case they must be of prime-power order divisible by a prime cube and exhibit **CD.Obstruction**. This names a largest maximizing cyclic subgroup, a maximal cyclic overgroup and an index-$p$ step above it having at most one omission. Lean verifies the constraints on all crossing subgroups printed in the report. The two-cyclic-factor argument at higher orders and the treatment of the exceptional order-four case in larger groups remain to be checked.
 
 **CD.reduced_question_one** adds the result of the [prime-cube proof](../factor-audit.md). In the nilpotent branch a counterexample must now have order divisible by a prime fourth power. The statement used to reach this conclusion, **CD.nilpotent_fourth_free**, is unconditional given the group, order and quaternion-exclusion hypotheses.
+
+The newest equivalence is **CD.residual_question_one**. In addition to **CD.Narrow**, a remaining group must have a noncyclic Sylow subgroup. In the nilpotent branch its order is $p^a$ with $a\ge5$, and it has no cyclic subgroup of index $p$. The 30 proof modules and one audit file contain 3,396 lines. The axiom report prints the exact inputs to **CD.z_classification**, **CD.prime_fourth**, **CD.nilpotent_fifth_free** and the residual equivalence.
 
 An axiom check alone cannot discharge a theorem's explicit hypotheses. The reductions are deliberately labeled and printed in [Audit.lean](Audit.lean). None is an unconditional Lean proof of the full problem.
 
