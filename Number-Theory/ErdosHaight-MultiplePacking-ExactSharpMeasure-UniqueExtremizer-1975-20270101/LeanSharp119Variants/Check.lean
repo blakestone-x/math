@@ -1,0 +1,7 @@
+import StabilityVariants
+#print axioms HaightStability.scaled_complete_stability
+#print axioms HaightStability.positive_complete_stability
+#print axioms HaightStability.scaled_exchange_admissible
+#print axioms HaightStability.positive_exchange_admissible
+#print axioms HaightStability.scaled_optimal_constant
+#print axioms HaightStability.positive_optimal_constant
