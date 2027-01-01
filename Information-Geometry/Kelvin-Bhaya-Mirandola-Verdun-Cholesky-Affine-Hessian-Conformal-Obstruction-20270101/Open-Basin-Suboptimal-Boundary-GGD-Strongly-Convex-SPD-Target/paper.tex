@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\SPD}{\operatorname{SPD}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\lowproj}{\operatorname{low}}
+\title{An open basin of suboptimal boundary convergence for Cholesky geodesic gradient descent}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit an open set of interior initializations from which Cholesky-chart gradient descent converges to a strictly suboptimal boundary point, despite global strong convexity and a Lipschitz gradient of the objective in the original matrix variables. The target matrix is strictly positive definite and is the unique global minimizer. The descent iterates remain in the positive-diagonal Cholesky chart at every finite iteration, for all sufficiently small constant step sizes chosen uniformly over the open basin. Gradient flow has the same property, with exponential decay of the objective relative to the wrong limiting value. The example shows that global convergence for the orthant square lift under ordinary convexity cannot be transferred unconditionally to the triangular Cholesky lift.
+\end{abstract}
+\section{Setting}
+Bhaya, Mirandola and Verdun~\cite{BMV} construct geodesic gradient methods from smooth parametrizations. On the positive definite cone $\SPD_n$, their Cholesky chart uses lower triangular factors $L$ with positive diagonal, $X=LL^{\mathsf T}$, endowed with the Frobenius metric in chart coordinates (Example 6.65). Geodesic gradient descent is thus ordinary gradient descent of the lifted objective $\ell(LL^{\mathsf T})$ in the linear space of lower triangular matrices, whenever the update remains in the positive-diagonal chart. Their established chart-local results require suitable lifted geometry. They also discuss the extension of boundary/global results under ordinary convexity of the primal objective.
+
+We show that a blanket extension of global convergence-to-minimum under ordinary strong convexity and a Lipschitz primal gradient is impossible for this Cholesky scheme. Our example does not contradict the source's theorem under lifted convexity. It does not use a finite-time exit from the chart.
+
+\begin{theorem}\label{thm:trap}
+For every $n\ge2$, $B\in\SPD_{n-1}$ and $0<a<\lambda_{\max}(B)$, put
+\[
+ M=\operatorname{diag}(a,B),\qquad
+ \ell(X)=\tfrac12\norm{X-M}_F^2.
+\]
+This function has unit strong convexity and unit gradient Lipschitz constants in the Euclidean matrix metric, and its unique global minimizer is $M\in\SPD_n$.
+
+There exist a nonempty open set of initial positive-diagonal lower triangular factors $L_0$ and a number $\eta_0>0$, independent of the choice of $L_0$ in that set, such that for every constant $0<\eta\le\eta_0$ the Cholesky chart iteration
+\[
+ L_{k+1}=L_k-\eta\nabla_{\mathrm{lower}} F(L_k),
+ \qquad F(L)=\ell(LL^{\mathsf T}),
+\]
+remains positive diagonal at each finite iteration, has nonincreasing objective, and converges in factor space to a boundary factor. Its primal iterates satisfy
+\[
+ X_k=L_kL_k^{\mathsf T}\longrightarrow\operatorname{diag}(0,B),\qquad
+ \ell(X_k)\longrightarrow a^2/2>0=\ell(M).
+\]
+In particular there is no universal global convergence-to-minimum or $O(k^{-1})$ suboptimality estimate for these starts based only on primal smoothness and strong convexity, even with no finite-time chart exit.
+
+The corresponding gradient flow from the same open set stays positive diagonal at every finite time, has finite total chart length, and converges to the same strictly suboptimal primal boundary point.
+\end{theorem}
+
+\section{The boundary geometry and a local gradient estimate}
+Write the triangular factor in blocks
+\[
+ L=\begin{pmatrix}x&0\\ b&T\end{pmatrix},
+ \qquad b\in\mathbb R^{n-1},
+\]
+where $T$ is lower triangular. Pick $b_0$ parallel to a unit eigenvector of $B$ at its largest eigenvalue, with
+\[
+             a<|b_0|^2<\lambda_{\max}(B).
+\]
+Then $B-b_0b_0^{\mathsf T}$ is positive definite. Let $T_0$ be its positive-diagonal Cholesky factor and let $P_0$ be the boundary factor with $x=0,b=b_0,T=T_0$. Thus $P_0P_0^{\mathsf T}=\operatorname{diag}(0,B)$.
+
+Put $E=bb^{\mathsf T}+TT^{\mathsf T}-B$ and $h=F-a^2/2$. Expanding the squared norm of the matrix blocks gives the exact identity
+\begin{equation}\label{eq:loss}
+ h=x^2(|b|^2-a)+\tfrac12 x^4+\tfrac12\norm E_F^2 .
+\end{equation}
+Choose a sufficiently small closed Euclidean ball $\mathcal B$ of radius $\rho>0$ about $P_0$ in the linear space of lower triangular matrices. On the ball assume
+\[
+ |b|^2-a\ge\mu>0,\qquad T_{ii}\ge\tau>0
+\]
+for fixed $\mu,\tau$. Such a ball exists by continuity of the strict inequalities at $P_0$. All coordinates are bounded on $\mathcal B$. In particular $h\ge0$ there and
+\[
+ c_0(x^2+\norm E_F^2)\le h\le C_0(x^2+\norm E_F^2)
+\]
+for constants $c_0,C_0>0$, using bounded $x$ for the quartic term.
+
+The Euclidean gradient in the chart, with the lower triangular Frobenius metric, has components
+\[
+ F_x=2x(|b|^2-a+x^2),\qquad
+ \nabla_bF=2x^2 b+2Eb,\qquad
+ \nabla_TF=2\lowproj(ET),
+\]
+where $\lowproj$ is the orthogonal projection onto the lower triangular entries. The last component follows by the matrix derivative of $TT^{\mathsf T}$.
+
+At any invertible lower triangular $T$, the linear map on lower triangular increments
+\[
+ \mathcal D_T(H)=HT^{\mathsf T}+TH^{\mathsf T}
+\]
+is an isomorphism onto symmetric matrices: conjugating by $T^{-1}$ and $T^{-\mathsf T}$ gives $A+A^{\mathsf T}$ with $A=T^{-1}H$ lower triangular; the inverse takes the strict lower part and half the diagonal. Its adjoint on symmetric matrices is $E\mapsto2\lowproj(ET)$ and is also an isomorphism. As $T$ varies in the compact ball with diagonal bounded below, its smallest singular value stays uniformly positive. The components $F_x,\nabla_TF$ thus control $|x|,\norm E_F$ from below. Boundedness of $x,b,T$, together with $x^2\le C|x|$ on the ball, controls all three gradient components from above. Consequently there exist constants $c,C>0$ such that
+\begin{equation}\label{eq:PL}
+ c\sqrt{h(L)}\le\norm{\nabla_{\mathrm{lower}}F(L)}_F
+             \le C\sqrt{h(L)}\qquad (L\in\mathcal B).
+\end{equation}
+This is a local gradient inequality relative to the suboptimal boundary value; it is not a Polyak--Lojasiewicz inequality relative to the global minimum.
+
+\section{Discrete trapping and convergence}
+The polynomial $F$ has Hessian operator norm bounded by some $K>0$ on $\mathcal B$. Pick $\eta_0>0$ so that
+\[
+ \eta_0\le 1/K,\qquad
+ \eta_0\le 1/c^2,\qquad
+ 2\eta_0\sup_{\mathcal B}(|b|^2-a+x^2)<1.
+\]
+Take the open set of all initial $L_0$ satisfying $x_0>0$ and
+\[
+ \norm{L_0-P_0}_F<\rho/4,\qquad
+ \sqrt{h(L_0)}<
+ \min\{\rho/(16C\eta_0),\,\rho c^2/(16C)\}.
+\]
+These inequalities describe an open nonempty set: $h(P_0)=0$ and sufficiently small positive $x_0$ with $b=b_0,T=T_0$ satisfies them. All factors from this set have positive diagonal.
+
+Fix any $0<\eta\le\eta_0$. We prove inductively that the entire segment of every update remains in the ball and that
+\[
+ h(L_k)\le (1-\eta c^2/2)^k h(L_0).
+\]
+Indeed, under the induction hypothesis, the previously traversed length is bounded using \eqref{eq:PL} by
+\[
+ \sum_{j=0}^{k-1}\eta C\sqrt{h(L_0)}(1-\eta c^2/2)^{j/2}
+ \le \frac{4C}{c^2}\sqrt{h(L_0)}<\rho/4.
+\]
+The middle inequality follows from $1-\sqrt{1-u}\ge u/2$ for $0\le u\le1$, here $u=\eta c^2/2$. Thus the current iterate is within $\rho/2$ of $P_0$. Its proposed next-step length is at most $\eta_0 C\sqrt{h(L_0)}<\rho/16$, so the full segment is in the ball. Taylor's bound using $K$ along this segment and $\eta\le1/K$ gives
+\[
+ F(L_{k+1})\le F(L_k)-\tfrac\eta2\norm{\nabla_{\mathrm{lower}}F(L_k)}_F^2,
+\]
+and \eqref{eq:PL} gives the asserted geometric decrease of $h$, closing the induction.
+
+Furthermore the update of the first diagonal entry is exactly
+\[
+ x_{k+1}=x_k[1-2\eta(|b_k|^2-a+x_k^2)].
+\]
+The bracket is positive by the step-size choice and all other diagonal entries are bounded below by $\tau$ on the ball. Hence every finite iterate remains in the Cholesky chart. The total path length is finite by the geometric sum above, so $L_k$ converges to a factor $L_\infty$ in the ball. Since $h(L_k)\to0$, formula \eqref{eq:loss} and the local comparability imply $x_\infty=0$ and $E_\infty=0$. Therefore $L_\infty L_\infty^{\mathsf T}=\operatorname{diag}(0,B)$, proving the discrete assertion.
+
+\section{Gradient flow}
+The chart gradient flow is the smooth ordinary differential equation $\dot L=-\nabla_{\mathrm{lower}}F(L)$. As long as it stays in the ball, \eqref{eq:PL} gives
+\[
+ h'(t)=-\norm{\nabla_{\mathrm{lower}}F(L(t))}_F^2
+ \le-c^2h(t),\qquad
+ \norm{\dot L(t)}_F\le C\sqrt{h(L_0)}e^{-c^2t/2}.
+\]
+Its total length before any prospective exit is bounded by
+$2C\sqrt{h(L_0)}/c^2<\rho/4$. Since the start is within $\rho/4$ of $P_0$, continuity excludes exit; ordinary smooth ODE continuation on the compact ball yields existence for all times. The first diagonal entry satisfies
+\[
+ x(t)=x(0)\exp\left(-2\int_0^t(|b(s)|^2-a+x(s)^2)\,ds\right)>0
+\]
+at every finite time. The remaining diagonals stay uniformly positive. The finite path length yields a factor limit, and the exponential bound on $h$ forces the same suboptimal primal boundary limit as before. This proves the flow assertion.
+
+For a concrete two-dimensional illustration take $a=1/4$, $B=1$, $b_0^2=3/4$, $T_0=1/2$. All conditions hold and the limiting primal matrix has loss $1/32$, whereas the unique interior minimizer has zero loss.
+
+\section{Scope and previous work}
+The behavior here is specific to the positive-diagonal triangular Cholesky chart and its standard Euclidean factor metric. It is not a claim about unrestricted square or rectangular factorizations $RR^{\mathsf T}$. Levin, Kileel and Boumal~\cite[Section 2.2, Proposition 2.7 and Corollary 4.12]{LKB} establish landscape preservation for the unrestricted Burer--Monteiro lift under its smoothness hypotheses, and in particular its local-minimum preservation. That result is a different parametrization: the triangular boundary restricts available perturbations, and the local inequality \eqref{eq:loss} demonstrates the resulting suboptimal valley here. We use the source Bhaya--Mirandola--Verdun's exact chart dynamics, but do not contradict its local convex-lift rate theorem. No claim is made for all initializations, for the accelerated algorithm, all chart metrics, or arbitrary step sizes. Standard local gradient inequalities and descent estimates are credited mathematical tools; the contribution is the explicit open interior basin, all-dimensional strongly convex SPD-target class, and no-exit convergence to a suboptimal boundary under exact Cholesky geodesic gradient dynamics. Novelty and external acceptance remain provisional.
+
+\begin{thebibliography}{9}
+\bibitem{BMV} A. Bhaya, H. Mirandola and C. M. Verdun,
+\emph{Geodesic methods for constraint-preserving optimization via parametrization-induced geometry},
+arXiv:2612.13456v1, December 8, 2026; Example 6.65 and closing discussion.
+\url{https://arxiv.org/html/2612.13456v1}.
+\bibitem{LKB} E. Levin, J. Kileel and N. Boumal,
+\emph{The effect of smooth parametrizations on nonconvex optimization landscapes},
+Mathematical Programming (2024), arXiv:2207.03512v5.
+\url{https://arxiv.org/html/2207.03512v5}.
+\end{thebibliography}
+\end{document}
