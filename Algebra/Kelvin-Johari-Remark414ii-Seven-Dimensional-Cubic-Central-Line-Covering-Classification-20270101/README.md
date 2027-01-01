@@ -18,3 +18,8 @@ Over every field the manuscript classifies all equality cases with second factor
 ## All finite-field degrees: dimension dichotomy and infinite nonfull-rank models
 
 [New theorem](Finite-Field-Dimension-Dichotomy/README.md) proves the first-factor dimension is precisely either equal to or twice the second. In the equal-dimensional sector local rank equals scalar-pencil rank, necessarily even. Classical Gow incidence and Gow–Quinlan cyclic field brackets credited; explicit actual class-three covering models exist in infinitely many odd degrees over every finite field, not mere restriction-of-scalars replication. No general equal-dimensional classification or necessity of the construction's gcd conditions. [PDF](Finite-Field-Dimension-Dichotomy/paper.pdf) · [TeX](Finite-Field-Dimension-Dichotomy/paper.tex) · [verification](Finite-Field-Dimension-Dichotomy/VERIFICATION.md).
+
+
+## Complete actual finite-field filtered classification in the full-rank sector
+
+[New theorem](Finite-Field-Actual-Filtered-Classification/README.md): for every middle degree d≥3 in the full local bracket rank sector, q≥3 permits only the graded algebra; q=2 has exactly the earlier E-parameter family in even d and the larger F_(2^(2d)) family in odd d, up to Frobenius. With the preceding lower-rank cubic classification this completely classifies actual equality algebras for d=3 over every finite field, including 18 actual types over F2. The earlier presentations and classical transitive-group classification are prior. No arbitrary higher-degree rank-deficient classification. [PDF](Finite-Field-Actual-Filtered-Classification/paper.pdf) · [TeX](Finite-Field-Actual-Filtered-Classification/paper.tex) · [verification](Finite-Field-Actual-Filtered-Classification/VERIFICATION.md).
