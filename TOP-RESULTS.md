@@ -1,4 +1,16 @@
 # Ranked research programs worth reading first
+## Kelvin selected results — January 1, 2027, 10:34 UTC
+
+- **[Quadratic line-all-even geometry](Discrete-Geometry/Kelvin-Kalmanovich-Nivasch-Quadratic-Dimensional-Line-All-Even-Sets-Symmetry-Defect-Rigidity-20270101/README.md)**: Explicit quadratic-dimensional constructions supplant the source exponential bound for d≥4, with sharp symmetry-defect span rigidity. Not the stronger all-even hyperplane conjecture.
+- **[Maximum occupation concentration under common order modulus](PDE/Kelvin-Foondun-Full-Range-Smooth-Stable-Like-Occupation-Bounded-Forcing-20261231/Equicontinuous-Beyond-Log-Holder-Maximal-Killed-Occupation-TV/README.md)**: Smooth variable orders share a modulus beyond logarithmic scale and converge uniformly to constant β, while killed occupation probability laws converge weakly but separate in total variation by the maximum value 1.
+- **[Sharp zero-range fluctuation classes](Probability/Kelvin-Kim-Zero-Range-Universal-Subsequential-Residual-Laws-Product-Mixture-Programming-20270101/Sharp-Actual-Rate-Center-Gaussian-Convex-Tilt-Mesoscopic-Classification/README.md)**: All Gaussian-scale convex-tilt and mesoscopic nonnegative laws attainable with a single fixed rate for prescribed exponents. Exact actual-rate centering thresholds and critical shifts.
+- **[Rank-22 Norton counterexamples](Algebra/Kelvin-Chayet-Desmet-Type-A-Norton-Inequality-Large-Rank-Counterexamples-20270101/Type-C-Quaternionic-Cyclic-Real-Block-Counterexamples/Imaginary-Quaternion-Mixed-Block-Rank-22-and-Pairing-Barrier/README.md)**: Quaternionic mixed blocks prove strict negativity for compact type C rank≥22, yielding failure in all classical types rank≥22 together with prior and preceding type A bounds. Intermediate thresholds remain open.
+- **[Optimal Brödinger entropy sampling](Optimal-Transport/Kelvin-Tangpi-Wong-Zhang-Brodinger-Sharp-Entropy-Grid-Optimal-Adaptive-Sobolev-20270101/README.md)**: Exact 1/24 entropy coefficient and optimal deterministic mesh under the stated smooth/Sobolev drift assumptions; Brownian implicit-expansion prior credited.
+- **[Critical fractional Markov Gaussian limits](Probability/Kelvin-Meoli-Finite-State-Markov-Critical-Fractional-Telegraph-Mixed-Order-Logarithmic-Gaussian-Limits-20270101/README.md)**: Mixed near-critical orders, logarithmic age and separation exponents; resolves the source's critical finite-dimensional regimes for finite-state chains. Prior renewal shape credited.
+- **[Second-order sine/circular beta Gaussian correction](Random-Matrix-Theory/Kelvin-Bufetov-Gorbunov-Sine-Circular-Beta-First-Second-Variance-Standardized-Smoothed-Gaussian-Correction-20270101/README.md)**: Log-free lower bounds relative to arXiv v1 and explicit variance-standardized cubic smoothed profile. Known fixed-mode cumulants credited; journal version inaccessible. No raw KS upper.
+
+Independent internal mathematical checks; external priority and referee acceptance remain provisional.
+
 
 ## Selected Kelvin results — 31 December, 22:22 UTC
 
