@@ -22,6 +22,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 **[Spanning-tree congestion on cographs in Lean 4.19](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Lean/README.md)** · 31 December 2026. Machine-checked threshold equivalence outside the two-hub form, both optima inside it, and the six-vertex example. The P₄-sparse extension and time bound remain written proofs.
 
+**[Linear time on compact cotrees and P₄-sparse decompositions](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/README.md)** · 31 December 2026. Proposed O(n) word-RAM proof for minimum spanning-tree congestion and a witness, independent of edge count. Includes a reference solver, 45,120 exact checks and Lean lemmas. The packed time bound awaits independent review.
+
 ## Research momentum
 
 ![Weekly research output index: December 21–27, 280; December 28–31, 2316 (partial week).](assets/research-progress.svg)

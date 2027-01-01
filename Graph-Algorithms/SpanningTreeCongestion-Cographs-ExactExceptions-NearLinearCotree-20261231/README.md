@@ -1,5 +1,7 @@
 # Spanning-tree congestion on cographs
 
+**[Linear time on compact cotrees and P₄-sparse decompositions](P4-Sparse-Linear-20261231/Compact-Linear-20261231/README.md)** · 31 December 2026. Proposed O(n) word-RAM proof for minimum spanning-tree congestion and a witness, independent of edge count. Includes a reference solver, 45,120 exact checks and Lean lemmas. The packed time bound awaits independent review.
+
 **[Lean 4.19 verification](P4-Sparse-Linear-20261231/Lean/README.md)** · The cograph classification and six-vertex regression have been machine-checked. The extension and running time remain written proofs.
 
 **[Follow-up preprint](P4-Sparse-Linear-20261231/README.md)** · The extension to P₄-sparse graphs gives O(n + m) time on adjacency lists.
@@ -58,4 +60,4 @@ For a shorter run use 9 in place of 13. The script splits the independent expone
 
 ## Review priorities
 
-The main proof obligations are the mixed-branch comparison and center change in Sections 3–4, followed by the correctness of sampling the suffix minima in Sections 6–7. A useful further question is whether the threshold test can be made linear in the cotree size. The finite tests do not settle that question or substitute for review of the proofs.
+The main proof obligations are the mixed-branch comparison and center change in Sections 3–4, followed by the correctness of sampling the suffix minima in Sections 6–7. The compact follow-up above gives a proposed linear optimization algorithm. Its packing argument needs independent review.

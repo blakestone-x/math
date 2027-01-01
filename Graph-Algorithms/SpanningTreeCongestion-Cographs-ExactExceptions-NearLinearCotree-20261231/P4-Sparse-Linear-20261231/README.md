@@ -1,5 +1,7 @@
 # Linear-time spanning-tree congestion on P₄-sparse graphs
 
+**[Linear time on compact cotrees and P₄-sparse decompositions](Compact-Linear-20261231/README.md)** · 31 December 2026. Proposed O(n) word-RAM proof for minimum spanning-tree congestion and a witness, independent of edge count. Includes a reference solver, 45,120 exact checks and Lean lemmas. The packed time bound awaits independent review.
+
 **[Lean 4.19 verification](Lean/README.md)** · The cograph classification and six-vertex regression have been machine-checked. The extension and running time remain written proofs.
 
 [Manuscript](P4-Sparse-STC.pdf) · [TeX](P4-Sparse-STC.tex) · [Solver](p4.py) · [Census](run.log) · [Cograph companion](../README.md)
@@ -28,4 +30,4 @@ The 45,120 connected graphs through order 12 include 12,604 outside cographs. ce
 
 ## What remains
 
-The compact-input question asks for O(n) even when the graph represents quadratically many edges. The sparse argument alone cannot give this since the number of candidate centers can grow with density. A useful next step is to eliminate the repeated threshold searches in the profile algorithm. Independently scrutinize the spider terminal rematching, the root two-hub case with a connected spider opposite the hubs, and the sparse cost accounting in Sections 3–5.
+The compact-input question asks for O(n) even when the graph represents quadratically many edges. The sparse argument alone cannot give this since the number of candidate centers can grow with density. The new compact follow-up above addresses this question by changing how thresholds and matching profiles are represented. Independently scrutinize the spider terminal rematching, the root two-hub case with a connected spider opposite the hubs, and the sparse cost accounting in Sections 3–5.

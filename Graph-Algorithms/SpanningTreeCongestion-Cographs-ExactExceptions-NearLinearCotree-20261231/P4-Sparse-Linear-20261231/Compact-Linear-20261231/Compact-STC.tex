@@ -1,0 +1,295 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.98in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173553}\definecolor{green}{HTML}{00685B}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,citecolor=green,pdftitle={Linear time on compact decompositions for spanning-tree congestion}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Compact decompositions}
+\fancyhead[R]{\small\color{green}Preprint \quad 31 December 2026}
+\fancyfoot[L]{\small\color{ink}Spanning-tree congestion}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par{\color{green}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}}
+\newcommand{\stc}{\operatorname{stc}}
+\newcommand{\del}{\operatorname{erase}}
+\newcommand{\rev}{\operatorname{fill}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries Linear time on compact decompositions\\ for spanning-tree congestion\par}
+{\large\color{green}Cographs and $P_4$-sparse graphs on a logarithmic-word RAM\par}
+{\normalsize Blake Stone research repository \quad AI-assisted preprint for review\par}
+
+\sub{Abstract}
+A cotree with $n$ leaves may describe quadratically many edges. We give a deterministic $O(n)$-time algorithm for the optimum congestion and an explicit optimal spanning tree given this representation. The same bound applies to the compact spider decomposition of $P_4$-sparse graphs. We use the structural results of [1,2]. The new algorithm replaces a matching profile by two colors on a degree histogram. Outside a few short intervals, a whole sequence of operations has a two-integer effect. Rounding the degrees while preserving the order of operations makes the cost of successive precision levels summable. The implementation bound uses packed scans and includes construction of all lookup tables.
+
+\sub{1\quad Result and scope}
+For a spanning tree of a connected simple unweighted graph, the load on a tree edge is the number of graph edges crossing the cut it defines. Minimize the maximum load, taking zero on one vertex. A quasi-star has one center, with branches of one or two vertices. A pair $x,y$ costs $d(x)+d(y)-2$ on its inner edge. A leaf costs its degree.
+
+\lab{Theorem} Given a reduced cotree or a reduced $P_4$-sparse decomposition on $n$ named vertices, the value $\stc$ and a tree attaining it can be computed in $O(n)$ time and $O(n)$ words, independently of the number of represented edges. The model is a uniform word RAM with $\Theta(\log(n+2))$-bit words, indexing, ordinary integer arithmetic, shifts and Boolean operations. The output size gives a matching worst-case time lower bound for construction.
+
+Input validity is promised. Joins put in all edges across children and unions put in none. A spider has $k\ge2$ clique vertices called bodies, $k$ independent legs and a possibly empty head complete to the bodies and anticomplete to the legs. Thin legs see just their corresponding body, thick legs all other bodies. Use thin for $k=2$. Heads can be recursive. Nontrivial operations have at least two operands except for the separate spider representation. The decomposition occupies $O(n)$ words. Children of a multiway operation can be combined in binary order with the same label.
+
+This paper depends on the mathematical structure theorems of [1,2]. The cograph classification has a Lean proof [3]. The compact algorithm here is a written proof. The accompanying Python code implements the mathematical decisions in ordinary lists. It does not implement the packed time bound.
+
+\newpage
+\sect{2\quad The optimization problem after reduction}
+Compute degrees, subtree sizes and leaf intervals in two traversals. If a module $M$ has $s$ vertices and $p$ complete outside neighbors, its degrees lie in $[p,p+s-1]$. At a join, add the size of the other side to $p$ on descent. At a union keep $p$. At a spider add $k$ for the head and use the stated incidences for bodies and legs.
+
+\lab{Inputs from [1,2]} Handle the following cases before binary refinement of the root.
+\begin{itemize}
+\item A universal center gives an optimal star. For a root spider with head size $r$, use a body center and put missed legs behind distinct adjacent bodies. The values are $k+r-1$ for thin and $3k+r-5$ for thick.
+\item For two independent hubs joined to a disconnected graph $H$, the answer is $|H|$. Take a smallest component of $H$, build a quasi-star there, join both hubs to its center and attach the remaining vertices of $H$ to one hub. A connected join admits a quasi-star by centering on the smaller side and pairing its other vertices to the larger side.
+\item In the remaining root joins the value is at least $\Delta$ and is attained by a quasi-star. These are the only facts about unrestricted spanning trees needed below.
+\end{itemize}
+All direct cases take linear time. In the remaining cases define $P$ to be the minimum over centers of the smallest possible maximum of $d(x)+d(y)$ over the required pairs, using zero for no pairs. Then
+\[
+                      \stc=\max(\Delta,P-2).
+\]
+Indeed, every nonneighbor of the center needs a distinct common neighbor as partner. Pairing two neighbors can be dispensed with at threshold at least $\Delta$. We minimize the pair sum separately, without any singleton or maximum-degree constraint in intermediate tests.
+
+\lab{Decision version} Allow nonnegative integer costs $a(x)$ and a pair-sum limit $T$. In a module containing the center, each join sibling supplies its vertices as partners of supports $T-a(y)$. Each union sibling requests its vertices at levels $a(x)$. Only earlier supplies can pay those requests, and each such supply can serve any later request of level at most its support. This follows from the first split of the two vertices. A test that ignores the order of the splits is unsound. The matching viewpoint originates in [4].
+
+In a maximal spider treated as one terminal we will use either constant costs, or the same cost on all bodies and the same cost on all legs. It suffices to test one body. A head or leg center can move to an adjacent body whose closed neighborhood contains the old one. Partners of still missed vertices remain available, since the new center could not have been their partner. Body symmetry then applies. In a thin spider the missed legs have distinct namesakes, and in a thick spider just one leg is missed. Thus if the body and leg costs fit, all these requests can be paid internally. Otherwise they all require outside partners. No earlier request can use a terminal vertex.
+
+\newpage
+\sect{3\quad A histogram with two colors}
+For a multiset $A$ of levels write $A(t)=|\{x\in A:x\ge t\}|$, counting multiplicity. We identify a multiset with this tail function when convenient. Let $D$ list all costs of the current module and $R$ the supports remaining after earlier requests. Earlier requests can be processed by spending the smallest eligible support, since exchanging a larger support into the future preserves feasibility.
+
+\lab{Normalization} Color some entries of $D$ red, the others white. Define
+\[
+ U(t)=\max_{z\ge t}\big(D(z)-R(z)\big),\qquad W(t)=D(t)-U(t).
+ \tag{1}
+\]
+The maximum includes a position above all entries, giving zero there. Both are tail counts. In fact $0\le U(t)-U(t+1)\le D(t)-D(t+1)$. Red entries have histogram $U$ and white entries have histogram $W$. At the root everything is red.
+
+For every submultiset $X$ of requests in $D$, payment by outside supports is possible exactly when $X(t)\le W(t)$ everywhere. Sorted matching gives the condition $X\le R$. Since $W\le R$ one direction follows. Conversely $X\le R$ gives $D(z)-R(z)\le D(z)-X(z)\le D(t)-X(t)$ for $z\ge t$. Take the maximum. This equivalence holds for every possible choice of the requests paid internally, so we can replace outside supplies by the white levels themselves. White is a capacity description, not a commitment to particular partners.
+
+\sub{Moving to a child}
+Let $A$ be the retained cost multiset and $B$ its sibling, so $D=A+B$. Write $C_B$ for the multiset of supports $T-b$ for $b\in B$.
+
+\lab{Join} For the child, normalize $W+C_B$ against $A$. Its red tail is
+\[
+ U'(t)=\max_{z\ge t}\{U(z)-B(z)-C_B(z)\}.
+\]
+Equivalently, for every event in $B+C_B$ remove the largest red level no greater than the event, if one exists. The remaining reds are on $A$. This is sorted threshold matching, or follows by applying (1) to one event at a time. In a descending scan with incoming unused offers $e$, a bucket with $u$ reds and $b+c$ new offers retains $(u-e-b-c)_+$ reds and passes $(e+b+c-u)_+$ offers downward. Its total size drops by $b$.
+
+\lab{Union} All of $B$ must be paid. This is possible iff $B\le W$, equivalently $U\le A$. Delete the smallest white level at least $b$ for each $b\in B$. Fail if none exists. The remaining whites have tails
+\[
+ W'(t)=\min_{z\le t}\{W(z)-B(z)\}.
+\]
+For one request this formula subtracts a unit up through its chosen support. Induction, or sorted matching with an additional batch of identical requests at $t$, gives the formula for a batch. The bucket multiplicities are bounded by those of $A$. Compute by an ascending scan interchanging the colors and using just $B$ as events.
+
+\newpage
+\sect{4\quad Short windows and what lies between them}
+\lab{Computing the smaller child} There is no need to scan the large sibling when descending into a small $A$. At a join, match the supplies $W+C_B$ to the highest affordable entries of $A$. Matched entries become white by (1). Only the interval of $A$, its reflection about $T/2$ for evaluating $C_B=C_D-C_A$, and counts on their exterior are needed. At a union, place the red multiset $U$ in the lowest possible slots of $A$ at least as high. Failure means $U\not\le A$. On success the occupied slots give
+\[
+ U'(t)=A(t)-\min_{z\le t}\{A(z)-U(z)\}=A(t)-W'(t).
+\]
+The first equality is the ascending greedy formula of Section 3. Only the interval of $A$ and exterior totals are needed. These tests compute exactly the same states as the full scans.
+
+\lab{One path segment} Follow the larger child at each split. Call the smaller child the side. Consider consecutive steps with total side size $b$ starting at a module with degree bounds $p$ and $h=p+s-1$. Throughout these steps the lower endpoint increases by the join side sizes, the upper endpoint decreases by the union side sizes. Every union side lies in $[p,p+b-1]$ and every join side in $[h-b+1,h]$. At precision $g$ below, divide the endpoints by $g$ and round down. The assignments made there stay within the starting and ending side windows for whole groups of steps. Include the two reflected intervals as well. The union of these four windows has $O(1+b/g)$ integer positions. Exterior supports below the cost domain can be ignored and those above it can be handled as offers from above.
+
+All events, all small-child cost positions and all reflected positions needed in the segment are now explicit. In each open gap between windows, including boundary gaps, the only possible changes are to erase the rightmost red (turn it white), or fill the leftmost white (turn it red). For example, a join offer passing into a gap consumes a red if one exists. The gap contains no side vertices being deleted. Within a bucket choose any order of equal-cost vertices. Totals alone determine passage through the gap and all tests during the segment.
+
+\lab{Gap identity} Number the entries in a gap from left to right in increasing cost. Let $r_i$ be the initial red count in the first $i$ entries. If $f$ fills actually occurred and $t$ reds remain in the gap, then the final counts satisfy
+\[
+                        r'_i=\min(r_i+f,\,t,\,i).                 \tag{2}
+\]
+An erasure caps each current prefix at the new total. A fill increases each prefix by one up to its length. These two observations prove (2) by induction. The summary is just $f$ and the change in red total. Summaries compose by adding fills and changes. Failed searches that pass through an empty color make no contribution.
+
+\newpage
+\sect{5\quad Projection and lifting}
+When a gap must be expanded again, (2) gives the new red count of each exposed bucket by differencing adjacent prefixes. For a still hidden subgap $(a,b]$, its new total is $r'_b-r'_a$ and a valid local fill parameter is
+\[
+                          f_{\rm sub}= f+r_a-r'_a.              \tag{3}
+\]
+Indeed subtract $r'_a$ from (2) at $a+i$. In the resulting minimum the total term can be tightened to $r'_b-r'_a$ and the length term to $i$, since the actual answer is bounded by both. This gives the very same formula within the subgap. The parameter is nonnegative and at least the net increase. It need not count physical fills there. Equations (2)--(3) still compose, since a subsequent parameter dominates its net increase. Equivalently the prefix change is
+\[
+ r'_i-r_i=\min\{ f,\ (t-r_m)+(r_m-r_i),\ i-r_i\},             \tag{4}
+\]
+where $m$ is the gap length. This uses just a red suffix, a white prefix and two scalars. In particular no subtraction of two truncated large counts is necessary.
+
+\lab{Projection rule} Retain explicit buckets in the windows, and give each gap two color totals. Compute the updates in this projection, recording a summary in every gap. Recover the full state with (2)--(3). Recursively one can project a segment to either of its consecutive subsegments, process the first, lift, then project to the second. Their event windows are contained in the parent's windows when measured at the same precision. The rule applies also when the current state already contains hidden gaps. There are no internal events inside a newly hidden gap. The ordered scans in Section 3 therefore affect it only by the two operations proved above. Section 4 needs only totals outside its explicit windows.
+
+\lab{Bounded changes} For a segment of total side weight $b$, at most $b$ vertices leave the path and at most $2b$ individual changes of color are needed. At a join, a side removal deletes one red at or below the event if available and reduces the size at its own coordinate. A further offer may erase another red. The union rule is dual with one event. This also describes the updates when an event consumes a color strictly away from its own position.
+
+Consequently, on entering this segment we can replace each explicit and gap color count $x$ by $\min(x,8b+4)$, recording the excess separately. Simulate on these shortened counts. A shortened large count cannot be exhausted. All scans into the continuing child transfer at most $2b$ units. For a side test of size $l\le b$, at most $l$ offers are useful or $l+1$ requests demonstrate failure. When forming a complement histogram at most $l$ units are first subtracted at any position. Hence truncation preserves each test and every exact small-child output, or detects failure. For the continuing child restore the recorded excess of each color. For gaps lift using the true old counts and the simulated change and fill parameter. This truncation is applied once at the boundary of a small computation.
+
+\newpage
+\sect{6\quad Rounding without changing the order}
+Let $w=\lceil\log_2(n+2)\rceil$. For a power of two $g$ use the following decomposition. A heavy child has at least the weight of its sibling, with weight equal to vertex count, breaking ties consistently.
+\begin{enumerate}
+\item Stop at a subtree of size at most $g$. Give it constant cost $\lfloor p/g\rfloor$. Stop also at a maximal spider larger than $g$, using $\lfloor d(x)/g\rfloor$ on its vertices.
+\item When both children exceed $g$, keep a binary fork and treat both children recursively.
+\item Otherwise, while the current subtree exceeds $g$ and has a side of size at most $g$, follow the heavy child. Group consecutive such steps greedily into packets of total side weight at most $g$, stopping before any step that would exceed the limit. Within a packet starting with degree bounds $p,h$, assign all union sides cost $L=\lfloor p/g\rfloor$ and all join sides cost $H=\lfloor h/g\rfloor$. The continuation is processed with its true module parameters.
+\end{enumerate}
+At most $O(1+n/g)$ records are needed. Forks branch into two subtrees of size greater than $g$, and consecutive packets on an uninterrupted chain have combined weight greater than $g$. All packet side sets are disjoint. Cost histograms of the large spider terminals are obtained by summing consecutive bins of precomputed local degree histograms, with prefix sums, in $O(1+s/g)$ time per spider of size $s$. Only maximal spiders need these arrays.
+
+\lab{A uniform subtree} With constant cost $c$ on a side or terminal $A$, the minimum number of required outside partners of support at least $c$ is $|A|-a$, where
+\[
+ a=\begin{cases}
+ \text{largest component order in } A&2c\le T,\\
+ 1+\Delta(G[A])&2c>T .
+ \end{cases}
+\]
+In the first case choose a quasi-star in a largest component. In the second only direct neighbors can be reached internally. Both statistics and representative choices are computed bottom up, including artificial binary nodes. For an exit into a join side of size $l$ and cost $c$, test $W(c)+C_{\rm rest}(c)\ge l-a$. For a union exit require that all red levels are at most $c$ and there are at most $a$ reds, by the placement rule. For a uniform terminal use the same union test. For a large spider use the body test of Section 2 with $W$ as the available supports.
+
+In the uniform union test, the remaining capacity at level $c$ after placing the red entries is $l-|U|$, where $|U|$ is their total. Each packet keeps the actual order of its join and union steps. To test all exits and continue, project to just $L,H,T-L,T-H$ and gaps. Apply each side test before updating the continuation. The basic operations on a constant number of positions use constant time per step, even for a large multiplicity, by the scans in Section 3. Section 8 explains how to process many steps at once.
+
+\newpage
+\sect{7\quad The precision schedule}
+Write $P_g$ for the least feasible pair limit with the assigned costs at precision $g$. The tree, allowed adjacencies and assignments of nonneighbors to partners are unchanged by rounding. An actual cost $d$ and its assigned cost $a$ satisfy
+\[
+             -2(g-1)\le ga-d\le g-1.
+\]
+For a union side the true degree is between the initial lower bound and that bound plus $g-1$. A join side uses the analogous upper interval. The other cases use either the small subtree interval or exact flooring. These estimates prove the inequality, including at $g=1$.
+
+Every fixed assignment obeys the corresponding bounds on its maximum pair sum. Taking the minimum over the same assignment family yields
+\[
+            gP_g-2(g-1)\ \le\ P\ \le\ gP_g+4(g-1).           \tag{5}
+\]
+These are guarantees on the value even when the optimizing centers change. The decisions are monotone in $T$ at each precision.
+
+Let $G$ be the largest power of two at most $w^6$, and put $B=w^{12}$. Use ordinary bisection at $G$ with upper endpoint $2\lfloor(n-1)/G\rfloor$. This takes $O(w)$ decisions. Halve the precision until it is one. Maintain the intersection of (5) with all previous intervals, beginning with $[0,2n]$. Given an interval $[l,h]$ from the preceding level $2g$, use
+\[
+ \max(0,\lfloor l/g\rfloor-4)\ \le\ P_g\ \le\ \lfloor h/g\rfloor+2 .
+\]
+The width is bounded by an absolute constant since $h-l\le 6(2g-1)$. Thus we need only a constant number of decisions at each finer level. Use the exact last decision to select a center.
+
+\sub{The work required of a single decision}
+We next prove that the decomposition and a decision can be obtained in
+\[
+            O\left(1+\frac n w+\frac{n\log_2(2g)}{g}\right)       \tag{6}
+\]
+time after shared $O(n)$ preprocessing, with $O(n)$ words in total. We can take $n$ sufficiently large that $B<n$. Finitely many smaller orders can use an ordinary list implementation, which preserves the asymptotic bound.
+
+The $n/w$ term pays for revisiting small portions of the original input. The other term pays for rounded histogram operations, including their replication on different heavy paths. The small coefficient hidden in a lookup table length is independent of the scale. No table depends on an uncharged preprocessing oracle.
+
+\newpage
+\sect{8\quad Building the records and testing exits}
+\lab{Shared tables} Use a sufficiently small constant $\epsilon>0$. A finite computation on at most $\epsilon w$ encoded input bits that takes $\mathrm{poly}(w)$ time on the decoded short instance can be tabulated for all inputs. Its output may be a short list accessed by offset, or a constant number of words. All tables below have total size and construction time $2^{O(\epsilon w)}\mathrm{poly}(w)=o(n)$, by choosing $\epsilon$ for the fixed number of arguments. Keys that would be invalid encodings are skipped. We describe the data supplied to each computation so the bound applies uniformly.
+
+\lab{Input portions} Use the same heavy decomposition as in Section 6 at a cutoff $b_0=\lfloor c w\rfloor$ for a small constant $c$. Keep forks, spines of steps grouped to side weight at most $b_0$, and terminal pieces. Store a small tree or a group of steps by its ordered shapes and operation bits. This uses $O(b_0)$ bits by balanced parenthesis encoding, including separators and unary lengths for spider sizes. Original identifiers are in separate arrays in traversal order. Tables can return local indices. For each spine group record endpoints, total side weight, totals for each label and the starting vertex count. Construction costs $O(n)$ including the uncompressed index and subtree statistics. There are $O(1+n/w)$ portions.
+
+For $g<b_0$, expand each small portion by table, treating the end of a continuing group as a hole of known size, capped at $b_0+1$ when larger. Within a group the continuation at each original step is heavy. Its side might now be large, producing a fork with its own decomposed light subtree. The table returns the resulting records, local references and endpoint offsets. A large terminal spider can be handled from its index directly. Splitting packets at original group boundaries adds $O(1+n/w)$ records. For $g\ge b_0$, visit the stored portions, bypassing entire subtrees of size at most $g$ by their end indices. Follow the same heavy child. Coarser packets can concatenate whole old spine groups and individual old fork steps whose sides now fit. Treat a previously small terminal on a continuation as a stop. Greedy grouping of whole pieces still gives the adjacent-weight bound. If a group crosses the stopping size $g$, split it once by a table using the remaining size relative to $g$. This costs $O(1+n/w+n/g)$ overall. Splitting at such a boundary may instead be done with a prefix search table on cumulative weights.
+
+\lab{Packet simulation} Within each new packet, simulate each original short portion or piece thereof by table. Its shape costs $O(b_0)$ bits. Include the order and coincidences of the four sites in Section 6, pair comparisons and the projected counts clipped as in Section 5. These scalars take $O(\log w)$ bits since the piece weight is at most $b_0$. A query of the reflected tail subtracts the current side when testing a join exit. The table runs the ordered steps and returns a successful local index, failure, or the changes and gap summaries. Restore excess and compose. Individual large old fork steps take constant time each by the same formulas. All visits to these pieces in a decision cost $O(1+n/w+n/g)$.
+
+\newpage
+\sect{9\quad Packed scan details}
+A window of $k$ consecutive buckets of total multiplicity at most $s$, including zeros, can be written in
+\[
+                   O(k\log_2(2+s/k)) \text{ bits}.             \tag{7}
+\]
+Use a self-delimiting code, for example the bit length in unary followed by the binary digits, encoding $x+1$ for $x$. Sum the lengths using concavity. A constant number of counter tracks obeys the same bound. In a mutable state reserve fields for both colors according to the original per-bucket multiplicity at the head of the path. A bucket never grows on descent. Reserving the widths including delimiters obeys (7) on every interval, using the head size for $s$. Reverse scans can use mirrored encodings or lengths at both ends of a field.
+
+\lab{Scan lemma} The bucket scans of Sections 3--5, addition, subtraction, reflection, and extraction or rewriting of intervals take $O(1+q/w)$ word operations on contiguous streams with $q$ total input, reserved and output bits, once the boundaries are located.
+
+To see this, use tables on chunks of a small fixed fraction of $w$ bits, ending at field boundaries. A long individual field occupying a constant fraction of a word is processed directly. On multiple streams take the largest common number of positions fitting their input and output budgets, using the short decoded streams in the table. The output fields require either reserved widths or lengths bounded by the input lengths times a constant for the sum, difference and color operations. The table may return updated summaries and consumed lengths. Apart from the final chunk, either a constant fraction of $w$ bits is charged or the next position itself is long. Shifts and masks suffice to take and concatenate unaligned chunks.
+
+For clarity, a carry into a scan need not fit the table key as given. For a descending erasure scan, if the incoming number exceeds the total number of reds in the chunk, every red is consumed. Return zero reds, and add the local event total minus the red total to the carry by ordinary word arithmetic. Otherwise the bit length of the carry is at most the maximum input field length plus $O(\log w)$, hence fits by choosing the chunk constant small. The same argument works for the dual scan, and for placing offers in the slots of a light child. For (4), one can use an erasure and fill description, or compute the change directly. Here are details of the latter.
+
+On a chunk, the three quantities in (4) start at a constant, a descending counter and an ascending counter. Subtract the smallest initial value from all three. A difference larger than twice the total mass of the chunk plus one can never win there, and can be replaced by that bound. Evaluate the clipped differences by table and restore the initial minimum to obtain boundary changes. Exact totals and the unclipped values at the next boundary use word arithmetic. Output bucket changes are differences of successive prefix changes. This covers lifting and generating subgap tags at specified boundaries. The small tables also compute chunk totals and select cuts by field index.
+
+\newpage
+\sect{10\quad Processing small regions}
+Call a path region small when the total weight of all its side steps is at most $B=w^{12}$. Its input may already be projected from a much larger state. Project to the four windows for the whole region and clip counts once as in Section 5. All further counts within this simulation, including sums and parameters, have $O(\log w)$ bits. In fact there are $O(1+B/g)$ positions, each initially of polynomial multiplicity in $w$, with at most $2B$ updates. Work on this shortened state exactly until the final lift. A whole tree of order at most $B$ is also a small input.
+
+\lab{Local histograms} In small trees make a dense cost histogram for the head of each heavy path. All such heads other than the root start at a light child of a retained fork. Build bottom up, initializing a head array to zero. Walk its path adding the light-child arrays to the aligned intervals and adding the one or two mass counts of each packet. Include the bottom terminal. A size-$s$ module uses $O(1+s/g)$ positions. Uniform field widths $O(\log w)$ give constant-time direct addressing of intervals and the packed scan bound. These arrays supply the side histograms for every fork.
+
+\lab{Simulating a path} Give consecutive records consecutive integer intervals $(a,b]$ of length equal to the side weight, starting at zero. Give each record priority equal to the largest number of trailing binary zeros of an integer in its interval. This is the top set bit index of $a$ XOR $b$ (index zero for units), found by a short lookup. Split at maximum priority. The maximum in any consecutive range is unique since between two equal valuations there is a higher one. Thus the height is $O(1+\log B)$. Simulate the first part, the middle record and the second part in order. Each is projected from the current array and lifted back. At a fork with side size $l$, compute the state for the light child as in Section 4 and recursively test it. On failure continue down the heavy path by Section 3. At a packet test exits and continue by Section 8. At the bottom test the terminal. Stop as soon as a successful center is found. If a continuing update fails, abandon only that continuation.
+
+The projection and lift of a subinterval of a region of weight $b$ can scan the whole parent array in $O(1+(b/g)\log w/w)$ time by Section 9. The projections need only a constant number of contiguous spans and gaps, regardless of the number of records. At a single fork record the same bound uses $l$ instead of $b$. Build the Cartesian tree in one pass, maintaining the right spine on a stack, popping smaller priorities before attaching the new record with the last popped subtree on its left. Each record is pushed once and popped at most once.
+
+For a small forest of total order $s$ and $m$ records the work, excluding the piece visits of Section 8 and any initial unpacking of a large state, is bounded by
+\[
+                 O\big(m+(s/g)(1+\log w)^3/w\big).            \tag{8}
+\]
+Indeed a vertex belongs to at most $1+\log_2 B$ successive path heads by light descent. Within one path its side weight is counted at most $O(1+\log B)$ times by priority division. Histograms use no more scans than this. The recursion has a linear number of nodes and the fixed field width contributes the last factor $O(1+\log w)$. For a small region with attached light trees the same argument charges the region weight and its records. Terminal reads of a precomputed spider histogram can also be charged once at $O(1+s/g)$ per disjoint terminal.
+
+\newpage
+\sect{11\quad Long paths and large forks}
+On a path whose head has weight $s>B$, call a fork large if its light side has size $l>B$. Keep such steps separate. Between them group the other records greedily into regions of total side weight at most $B$. Packets have weight at most $G\le B$. When the continuing subtree becomes small it may be handed to the small solver, or its remaining steps can be included in the regions.
+
+There are $O(1+n/B)$ large path heads, large forks and regions in total. A large fork has two children larger than $B$. The leaves of the branching tree obtained by suppressing one-child steps above that cutoff are disjoint subtrees larger than $B$. Every continuation child of a fork is known from the original subtree weights. A new large path starts only at the root or at such a light edge. Region boundaries within uninterrupted sequences have the adjacent-weight bound. The total region weight is at most $n$, since a side in a region is small and is never part of a different large path.
+
+\lab{Large path histograms} Construct each head histogram bottom up as in Section 10. For a small region build its aggregate side histogram in packed local coordinates by adding the side arrays in their windows, and insert it once. A region needs just the two end windows of its starting module. For a large fork add the already built light histogram, of length $O(1+l/g)$, at its aligned coordinates. Initializing the head and including a terminal use packed scans, except for the disjoint spider reads. Retain head histograms for the subsequent decisions.
+
+Here are implementation details for the variable-width sums during construction. Store a degree-ordered sequence of chunks in a height-balanced binary tree, augmented with subtree field counts. Use a constant number of words per chunk, ending at field boundaries, grouping greedily so two consecutive chunks together contain $\Omega(w)$ bits. A contiguous replacement splits at its two boundary indices, reads the old interval, and rebuilds a balanced tree on the new packed chunks in linear time in the number of chunks. Repack the two seams, allowing one short end chunk per seam. Even if such fragments are left in place, there are only $O(1)$ new fragments per replacement. To guarantee the scan bound locally, coalesce adjacent short chunks until each adjacent pair reaches the minimum bit budget, chosen smaller than the chunk limit.
+
+For example, use AVL trees. Concatenate by walking down the taller inside spine to the first suitable height, joining and rebalancing on return. A split makes at most one such join per visited level. This gives a conservative $O(w^2)$ boundary cost plus linear chunk work. For an interval of $k$ buckets, the before and after streams each have $O(k\log(2+s/k))$ bits. Replacing chunks can be done by ordinary packed addition with a zero for absent terms. Once the head histogram is built the mutable color tracks have fixed reserved widths, and the chunk boundaries can be frozen. The construction needs neither shifts of a whole array for a local splice nor per-bucket logarithmic searches.
+
+\newpage
+\sect{12\quad Operating on the large state}
+Use a static balanced tree above the head's packed chunks. Each node stores its two color totals and a pending gap tag from Section 5. To apply a tag to a whole interval, decompose it into at most $O(w)$ canonical pieces and two partial chunks. Obtain the before totals and restrict the tag to each piece by (2)--(3), with prefix totals in their original order. Pushing through a branching node uses the same rule with two children. Previously pending tags compose by addition. A full chunk is decoded and updated by Section 9. An explicit rewrite first pushes every intersecting tag, then recomputes the touched totals bottom up. A contiguous read or rewrite visits $O(w)$ boundary nodes plus linear work in the chunks spanned, by traversing the covered subtrees. Even allowing separate boundary traversals, $O(w^2)$ overhead per constant number of windows suffices.
+
+\lab{Large fork} Expose the side window and its reflection, in each case also collecting the totals of intervening and exterior gaps. Sample the light child's colors as in Section 4, using the light histogram. For the heavy update use the two scan rules of Section 3 on precisely these windows, carrying across a gap by its totals, then lift its tag. Keep the original reserved widths when writing a modified window. The size of each stream read or written is bounded by (7) on $O(1+l/g)$ positions with mass at most a constant times $s$, the original path head size. This includes the destination input state for the light path. The cost is
+\[
+       O\left(w^2+\frac{l}{gw}\log_2(2+sg/l)\right).           \tag{9}
+\]
+An interval with overlapping reflected window is scanned as a union, keeping both event types. At joins the light test uses the mirror of the whole histogram less the mirror of the side. At unions the high red tail can immediately rule out the light choice.
+
+\lab{Small region on a large path} For a region of side weight $b\le B$, expose its four windows, obtain the gap totals, and unpack their explicit positions. Clip as in Section 5 and run Section 10. Restore excess, write back the altered explicit positions and apply the intervening tags. This costs $O(w^2+1+b/g)$ beyond the small simulation, since here even one word per exposed position is allowed. A final small continuation can be handed its whole histogram in $O(w^2+1+B/g)$ time. At a large spider, only a support count at the leg level is needed.
+
+Thus the large data structure is never accessed once per individual small split. The same time budgets apply to the initial additions in Section 11. In particular the head arrays can be built without materializing a separate uncompressed degree vector for every ancestor.
+
+\newpage
+\sect{13\quad Accounting and construction of a witness}
+\lab{Total work} In (9), charge every vertex in the light side $\log_2(s/l)$ plus $O(\log(2g))$. Along that vertex's successive light descents, the new head has size $l$. The logarithms of ratios telescope to at most $\log_2 n$, and each descent at least halves the size. After dividing by $gw$ this costs $O(n\log(2g)/g)$ in total. Initial packed scans of the large heads obey the same estimate, since the head weights sum to $O(nw)$ and each head needs $O((s/g)\log(2g))$ bits. A root or light state can be initialized by scanning the reserved fields together with its incoming colors.
+
+Boundary work is $O((1+n/B)w^2)=O(n/w)$ for sufficiently large $n$. Unpacking small regions and final continuations costs $O(1+n/g)$ in addition. Sum (8) over disjoint small side trees, regions and final small trees. Here $(1+\log w)^3/w$ is bounded. The record counts and original portion visits are bounded by Section 8. This proves (6). Storing the arrays, trees, summaries and workspaces requires $O(n)$ words, also following from the work bound for one decision and recycling space between tests.
+
+At the first precision $G$ the $O(w)$ calls thus cost $O(n)$. All finer calls together cost $O(n)$ since $\sum_{j\ge0}(1+j)2^{-j}<\infty$ and the $n/w$ term is paid $O(\log w)$ times. This proves the value bound.
+
+\lab{Witness} Record the winning center at precision one. Replay just this path with actual partner identifiers, using the smallest adequate support at each request. Set the pair limit to $P$. Attach all center neighbors directly and each missed vertex to its chosen partner. At a terminal spider use the internal assignment when affordable and otherwise use outside partners. This preserves eligibility by the exchange argument of Section 3.
+
+For explicit linear replay, store support buckets with stacks of identifiers, a doubly linked ordered list of occupied buckets, and a segment tree of bucket counts. Partition the path into groups of at most $B$ side weight and separate steps of weight larger than $B$. For each group expose the event windows of Section 4, now at unit precision. Read the ordered buckets there and keep each untouched gap as a linked range with a count. For large separate steps use their single demand or support window. Within a group of weight $b\le B$, mark the occupied positions and gaps in a hierarchy of word masks with branching $\Theta(w)$ and constant height since $B=w^{12}$. A successor and a bit change cost constant time by ascending and descending the masks. Selecting a bit uses a lookup on a constant number of short word pieces. Pop from the first occupied bucket in a gap, unlinking empty buckets. No insertion is internal to a gap.
+
+\newpage
+\sect{14\quad Replay details and verification}
+After a group, rewrite its explicit windows, splice their occupied sublists, and clear exhausted prefixes in each gap by lazy range assignment in the segment tree. A partly consumed bucket needs one point change. The linked list gives the new first live bucket, and all fully consumed buckets before it have become empty. The list endpoints of the original gaps are found using the segment tree before the group. A large single step has only insertions or only requests. Use a linear histogram pass for insertion or process the requests in increasing level order with a forward pointer to eligible supplies, including linked gap ranges. Bucket lists store actual identifiers, so these passes give the individual matched pairs. The analogous final spider assignment uses one common leg level.
+
+The explicit positions across all groups and large steps cost $O(n)$, as do all changes to individual identifiers. There are $O(1+n/B)$ groups or large steps, with $O(w^2)$ boundary work each. Rebuilding any covered segment-tree subtrees is linear in the number of explicit positions plus the boundary cost. A negative support never serves a request, and a support above the domain can be capped at its maximum. This concludes the construction.
+
+\sub{Verification and limits}
+The reference implementation assigns degrees, rounds, applies (1) and the child transitions, tests packet exits, refines and returns a witness. It deliberately uses lists, with a separate existing witness routine. The following counts are from the accompanying run. The unrestricted check uses the anchored subset recurrence of [1], independently of all structural and rounding rules.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Check & Cases\\
+\midrule
+Connected $P_4$-sparse graphs through order 12, with exact check & 45,120\\
+Rounded threshold comparisons with explicit matching through order 10 & 156,790\\
+Gap histories, including restrictions to suffixes & 52,138\\
+Random projected and clipped event sequences & 30,000\\
+Paired comparisons of the two light formulas with full updates & 20,000\\
+Larger random decompositions compared with the profile solver & 1,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The Lean files check the tail compression and update identities, the prefix algebra including subgap restriction, and arithmetic for the precision bracket. They assume the indicated mathematical inputs and do not formalize the running-time argument.
+
+The threshold check verifies the reported center by matching on success and excludes every center on failure. The experiments cover finite cases. They neither prove the time bound nor test a low-level implementation of its packed memory operations. The most valuable next checks are an independent audit of Sections 5 and 8--12 and a word-level implementation with counters for all boundary work. No practical speedup at moderate sizes is inferred.
+
+\newpage
+\sect{15\quad Failure cases and references}
+\lab{Release order matters} Consider the complete join of two independent pairs and a four-vertex graph consisting of one isolated vertex and a three-vertex path. The path middle has degree six and its only nonneighbor is the isolated vertex of the four-vertex graph, of ambient degree four. Ignoring the order of arrival permits a path endpoint of degree five to serve that vertex at pair load seven. The two are nonadjacent. In fact the optimum is eight. A center in an independent pair must serve its mate through a vertex of degree at least four. The path middle must use a vertex of degree six for the isolated vertex. A path endpoint must also serve that isolated vertex through a vertex of degree six. Centering at the isolated vertex requires serving the middle through one of the independent pairs. The middle attains eight.
+
+\lab{The largest component need not win} Join an independent set of size 14 to the disjoint union of $X$ and $Y$. Here $X$ is one universal vertex joined to the disjoint union of an edge and a triangle, of total order six. Let $Y$ be the join of three independent vertices and two disjoint edges, of total order seven. The outside independent vertices have degree 13. The special vertex of $X$ has degree 19, its other vertices have degrees 16 or 17, and all of $Y$ has degree 18. Centering at the special vertex and paying for $Y$ through seven outside partners gives load 29. Every center in $X$ needs these seven pairs. A center in $Y$ must pay at least 30 for the special vertex, and a center in the independent side must use 13 distinct partners, including that vertex. Thus always taking the larger union component loses.
+
+\lab{Other shortcuts} The restriction to maximum-degree centers already fails on complete tripartite graphs of sizes $2,t,t$ as shown in [3]. The present argument instead accounts for every center or for a proved equivalent representative. It also avoids assuming that the demand profile changes monotonically as rounded costs are refined.
+
+\sub{References}
+{\small
+[1] Blake Stone research repository. \emph{Spanning-tree congestion on cographs}. \href{https://github.com/blakestone-x/math/commit/939bfc874ba8f4fbcd8725c0c03c9c12bf97bec8}{Preprint, algorithm and independent verifier}, 31 December 2026.
+
+[2] Blake Stone research repository. \emph{Linear-time spanning-tree congestion on $P_4$-sparse graphs}. \href{https://github.com/blakestone-x/math/commit/5819cc7c10a18673840c791b653994ee926e6d14}{Companion preprint on adjacency-list input and spider modules}, 31 December 2026.
+
+[3] Blake Stone research repository. \href{https://github.com/blakestone-x/math/commit/7979aa12cd4e1befd4661486e57627af8473ff53}{Cograph classification in Lean 4.19}, 31 December 2026.
+
+[4] L. Lin and Y. Lin. \emph{Spanning tree congestion of cographs and series-parallel graphs}. Discussiones Mathematicae Graph Theory, \href{https://doi.org/10.7151/dmgt.2649}{doi:10.7151/dmgt.2649}. See [1] for the correction to the use of quasi-stars and the background of the matching problem.
+}
+\end{document}
