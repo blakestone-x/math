@@ -1,0 +1,31 @@
+import IntegralityPlaces
+import EdgeFieldRigidity
+import EdgeComplexRigidity
+import ActualEdgeGeometry
+import ActualEdge
+import TwoRational
+import RationalDirect
+import UnconditionalFinal
+#print axioms Orthoscheme.valuationNonnegativeRing
+#print axioms Orthoscheme.rational_all_places_integer
+#print axioms Orthoscheme.numberfield_integral_from_places
+#print axioms Orthoscheme.field_primitive_conjugate
+#print axioms Orthoscheme.phase_sine_square_standard
+#print axioms Orthoscheme.numberfield_edge_phase_rigidity
+#print axioms Orthoscheme.algebraic_csum_implies_root
+#print axioms Orthoscheme.complex_edge_phase_rigidity
+#print axioms Orthoscheme.angleExp_positive_im
+#print axioms Orthoscheme.angleExp_root_iff
+#print axioms Orthoscheme.angleExp_sine_square
+#print axioms Orthoscheme.actual_edge_square_geometry
+#print axioms Orthoscheme.actual_edge_angle_rationality
+#print axioms Orthoscheme.root_order_gt_two
+#print axioms Orthoscheme.normalized_two_root_difference
+#print axioms Orthoscheme.val_minus_csum_of_root
+#print axioms Orthoscheme.rational_phase_orthogonal_orders
+#print axioms Orthoscheme.angleExp_ne_pm_one
+#print axioms Orthoscheme.acute_angle_order_four
+#print axioms Orthoscheme.rational_angles_equal_direct
+#print axioms Orthoscheme.dehn_tensor_outer_swap
+#print axioms Orthoscheme.one_rational_angle_rigidity
+#print axioms Orthoscheme.full_orthoscheme_classification

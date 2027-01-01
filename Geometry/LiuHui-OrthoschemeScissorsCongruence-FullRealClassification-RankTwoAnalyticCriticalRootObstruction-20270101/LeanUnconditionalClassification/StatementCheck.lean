@@ -1,0 +1,3 @@
+import UnconditionalFinal
+#check Orthoscheme.full_orthoscheme_classification
+#print axioms Orthoscheme.full_orthoscheme_classification

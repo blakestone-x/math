@@ -1,0 +1,7 @@
+# Explicit Question 2.2 and commensurable-length corollaries
+
+These three declarations state the full literal integer-edge question and its more general rationally commensurable length theorem from the [Liu–Hui orthoscheme manuscript](https://github.com/blakestone-x/math/blob/ce64aa2eaa84e385bd34f45185ff89cb86ac28d4/Geometry/LiuHui-OrthoschemeScissorsCongruence-FullRealClassification-RankTwoAnalyticCriticalRootObstruction-20270101/paper.md).
+
+The original question ([Alderliefste, Forgotten open questions, Question 2.2](https://hexagonmath.org/pdf/2612.07480v1#page=6)) asks for positive integers a,c,d with a²+c²<d², b=√(d²−a²−c²), and a·arctan(c/b)+c·arctan(a/b)+d·arctan(bd/ac) a rational multiple of π. The exact theorem `question_2_2_no_positive_integer_angle_cancellation` proves its negation directly, with precisely these definitions and no cutoff, coprimality or additional hypotheses. The equivalent `integer_slice_no_solution` uses the exact `integerSliceAngleCondition` predicate from LeanRankOneComplete. The theorem `commensurable_dehn_nonzero` covers all positive real step lengths with rationally commensurable a,c,d, via the previous exact integer scaling. No KKPR prior theorem or normalized-place premise is required.
+
+Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh` with all exact prior packages adjacent (Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2). Rebuilds the 274-declaration unconditional chain, and compares all three new source reports with fresh-import reports.

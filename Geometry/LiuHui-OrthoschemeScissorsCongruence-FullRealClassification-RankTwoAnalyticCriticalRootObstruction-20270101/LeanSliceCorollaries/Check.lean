@@ -1,0 +1,4 @@
+import SliceCorollaries
+#print axioms Orthoscheme.integer_slice_no_solution
+#print axioms Orthoscheme.question_2_2_no_positive_integer_angle_cancellation
+#print axioms Orthoscheme.commensurable_dehn_nonzero
