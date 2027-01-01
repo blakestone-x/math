@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Optimal-order maximum-degree two-additive spanners of Cartesian products of arbitrary bounded-degree factors}
+\author{Kelvin mathematical research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Cartesian product of $n$ nontrivial connected finite graphs with maximum degrees uniformly at most $D$, we construct a two-additive spanning subgraph of maximum degree $O_D(n/\ln n)$, irrespective of the factors' orders, diameters, or mutual isomorphism types. A matching order lower bound holds for every fixed additive budget $K\ge2$. We extend the block-sum coordinate-line method from complete factors to general graph factors using two distinct colorings: a tree-parity radius-one selector in the control factors and proper colors in the data factors. The data route uses actual factor geodesics, with only the final edge of selected block walks deferred. The result is about maximum degree, not minimum edge count or the best leading constant.
+\end{abstract}
+
+\section{Context and notation}
+The additive-spanner maximum-degree problem for hypercubes was studied by Arizumi--Hamburger--Kostochka \cite{AHK} and Nenadov--Sawhney--Sudakov--Wagner \cite{NSSW}. Our binary and complete-factor companions \cite{binary,ham} obtained the optimal order by routing along a selected quotient path or chain of coordinate lines. The general graph-product setting has important precedents: Fertin--Liestman--Shermer--Stacho \cite[Sections 2--3, particularly Theorems 3 and 4]{FLSS} define color-products and domatic colorings and use a short out-and-back walk to a color hub to access another factor. Their optimization concerns edge-disjoint additive spanners. The hub-selection mechanism is established prior, not a contribution here. Degree-constrained grid spanners were studied by Liestman--Shermer \cite{LS} and Liestman--Shermer--Stolte \cite{LSS}; the latter give degree-three and degree-four constructions with delays that depend on dimension. Our concern is a fixed additive budget, a number of factors tending to infinity, and a maximum-degree bound independent of factor sizes. The block-sum projection itself is also established \cite[Lemma 2.3]{AFGK} in the Hamming graph setting.
+
+Let $G_i$ ($1\le i\le n$) be finite connected simple graphs with at least two vertices and $\Delta(G_i)\le D$, where $D\ge1$ is an integer. Let
+\[
+ X=G_1\square\cdots\square G_n.
+\]
+Its vertex set is the product of the individual vertex sets; an edge changes exactly one factor along one of its edges. Distances add:
+\[
+ d_X(x,y)=\sum_{i=1}^n d_{G_i}(x_i,y_i).
+\]
+Indeed, projecting any walk into each factor bounds below the number of changes in that factor, and the lower bound is realized by concatenating factor geodesics. Let $\Delta_K(X)$ denote the minimum possible maximum degree of a spanning subgraph $H$ satisfying $d_H(x,y)\le d_X(x,y)+K$ for every pair. All graph distances are unweighted.
+
+\section{Finite construction}
+\begin{theorem}\label{finite}
+Put $q=D+1$. Let $r,t\ge1$ be integers, with $c=2^r-1$, and assume
+\[
+ [q(2q-1)]^t\le2^r,\qquad n-c\ge t.
+\]
+Then $X$ has an explicit two-additive spanning subgraph $H$ with
+\[
+ \Delta(H)\le D\left(c+2\left\lceil\frac{n-c}{t}\right\rceil\right).
+\]
+\end{theorem}
+\begin{proof}
+Choose $c$ coordinate factors for control, and divide the remaining factors into $t$ nonempty blocks $B_1,\ldots,B_t$ whose sizes differ by at most one. Let $M=\lceil(n-c)/t\rceil$. We write product vertices as $(u,z)$, where $u$ denotes all control coordinates.
+
+\paragraph{Tree-parity syndrome selection.}
+For each control factor, root a spanning tree at any vertex and color its vertices by tree-depth parity $\chi_i:V(G_i)\to\mathbb F_2$. Every vertex has an opposite-colored neighbor in the tree: a nonroot has its parent and the root has a child, since the factor has at least two vertices. We do not require this coloring to be proper on nontree edges. Label the $c$ control factors by the distinct nonzero vectors $a_i\in\mathbb F_2^r$. Define
+\[
+ \sigma(u)=\sum_{i\ {\rm control}}\chi_i(u_i)a_i.
+\]
+Retain every control edge, with degree contribution at most $cD$. To reach any prescribed syndrome $s$, use no move if already there; otherwise take one opposite-color tree edge in the unique control factor labeled $s-\sigma(u)$. The change of syndrome is exactly that nonzero vector. The original actual vertex of that coordinate can subsequently be restored by reversing the very same edge. This argument also works for nonbipartite factors.
+
+\paragraph{Proper colors and the block-sum quotient.}
+On each data factor choose a proper coloring $\gamma_i:V(G_i)\to \mathbb Z/q\mathbb Z$ by greedy coloring; at most $D$ colors are forbidden at any vertex, so $q=D+1$ suffices. In contrast to the control map, properness here is essential. Define
+\[
+ p_j(z)=\sum_{i\in B_j}\gamma_i(z_i)\in\mathbb Z/q\mathbb Z,\qquad
+ p(z)=(p_1(z),\ldots,p_t(z)).
+\]
+Every actual data edge changing a factor in block $j$ changes precisely quotient coordinate $j$ by a nonzero residue. The additive cyclic group suffices; no field structure or division is used.
+
+\paragraph{Catalog of lines.}
+A type consists of an initial quotient vector $p\in(\mathbb Z/q\mathbb Z)^t$ and one of the following statuses per block:
+\begin{enumerate}
+\item inactive;
+\item nonzero net increment $\delta\ne0$;
+\item active with zero net increment and reserved final increment $\delta\ne0$.
+\end{enumerate}
+There are $[q(2q-1)]^t$ types, assigning them injectively to the available syndromes by the hypothesis. Unrealizable types cause no harm, and unassigned syndromes will have no data edges.
+
+For a fixed type, form an outward itinerary from $p$. Process nonzero-net blocks in increasing index order; for such a block $j$, update the current point by $+\delta e_j$. Then process the active zero-net blocks in increasing order, updating the current point by $-\delta e_j$. At each update, place in the catalog the full coordinate line through the current point with varying coordinate $j$; it contains all $q$ residue values of that coordinate with every other coordinate fixed.
+
+Every outward increment is nonzero and every active direction occurs exactly once. Two consecutive catalog lines meet precisely at their shared itinerary endpoint, since their directions differ. Two nonconsecutive lines are disjoint: choose an outward direction strictly between them. Both lines fix that coordinate, one at its value before its nonzero increment, the other at its different value after the increment. Consequently at any quotient point at most two catalog lines meet.
+
+\paragraph{Retaining data edges.}
+At a fixed control tuple, use the catalog selected by its syndrome. Retain a data edge that changes a factor of block $j$ precisely when both endpoint quotient vectors lie on its catalog line in direction $j$. The condition is symmetric, and membership of one endpoint on that full line implies membership of the other. A block without a catalog line contributes no edges. There are at most two such directions at each quotient point; each block contains at most $M$ factors of degree at most $D$. Hence the data-degree contribution is at most $2MD$. Including the control edges proves the asserted maximum-degree bound.
+
+\paragraph{Routing actual factor geodesics.}
+First consider endpoints with identical control tuple. In each data factor choose a shortest path between its actual endpoint vertices. Within every block concatenate those factor paths in increasing factor index order. Let the resulting actual block walk have length $\ell_j$ and sum of quotient increments $\delta_j$.
+
+If $\ell_j=0$, the block is inactive. If $\delta_j\ne0$, use its nonzero-net status. Otherwise, when $\ell_j>0$ and $\delta_j=0$, reserve the \emph{last actual edge} in the chosen block walk. Its quotient increment $\delta$ is nonzero by the proper factor coloring; the preceding walk then has net increment $-\delta$. This prefix is nonempty, since a single actual edge has nonzero quotient increment. Use the active zero-net status with reserved increment $\delta$. The initial quotient and these statuses give the type.
+
+Take at most one control edge to its assigned syndrome. Keeping controls fixed, first traverse the full chosen actual walk for every nonzero-net block in the catalog's outward order. Every intermediate quotient point lies on that full block line, and the final quotient is exactly the prescribed onward endpoint. Next traverse the prefix of each active zero-net block in outward order, omitting the reserved last edge; the prefix lies on its full catalog line and has the prescribed outward increment $-\delta$.
+
+At the end of the outward itinerary, return along the zero-net lines in reverse block order, taking on each the single reserved actual edge. This is available at the actual tail of that edge: after performing its prefix, every subsequent operation prior to returning to that line lies in other blocks of factors and cannot change that tail. Choosing the last edge ensures the order of every actual factor path is respected. Each reserved move restores that block's quotient coordinate and finishes the actual target vertices of that block. Reversing the zero-net portion of the quotient itinerary adds no extra actual data edges: the total number of data moves is precisely
+\[
+ \sum_{j=1}^t\ell_j=\sum_{i\ {\rm data}}d_{G_i}(x_i,y_i).
+\]
+This includes arbitrarily long factor geodesics, not just one-coordinate symbol replacements. Empty lists of either status are allowed, and if all blocks are inactive no data moves are needed.
+
+Finally restore the temporary control vertex by the same edge in reverse, if it was changed. At most two additional control steps were taken. For arbitrary distinct control tuples, first match the destination control tuple using the retained control edges along concatenated shortest factor paths, with the data fixed. These initial steps have total length exactly the sum of original control-factor distances. Then apply the equal-control route. It follows that total length is at most $d_X(x,y)+2$. All moves are edges of $H$; if the resulting walk repeats vertices, removing loops can only shorten it. This proves the theorem.
+\end{proof}
+
+\section{Uniform sharp asymptotic order}
+\begin{theorem}\label{asym}
+Fix $D\ge1$ and an integer $K\ge2$. For every sequence of products $X_n$ of $n$ nontrivial finite connected factors, all of maximum degree at most $D$,
+\[
+ \frac1K\le
+ \liminf_{n\to\infty}\frac{\Delta_K(X_n)\ln n}{n}
+ \le
+ \limsup_{n\to\infty}\frac{\Delta_K(X_n)\ln n}{n}
+ \le 2D\ln\big((D+1)(2D+1)\big).
+\]
+In particular $\Delta_K(X_n)=\Theta_{D,K}(n/\ln n)$, with bounds uniform over all the factor graphs.
+\end{theorem}
+\begin{proof}
+For sufficiently large $n$, take
+\[
+ r=\left\lfloor\log_2\frac{n}{(\ln n)^2}\right\rfloor,\quad
+ c=2^r-1,\quad
+ t=\left\lfloor\frac{\ln(c+1)}{\ln(q(2q-1))}\right\rfloor.
+\]
+Then the finite theorem's conditions hold, $c=o(n/\ln n)$ and
+$t\sim\ln n/\ln(q(2q-1))$. Substitution into its degree bound gives
+\[
+ \Delta_2(X_n)\le
+ \bigl(2D\ln((D+1)(2D+1))+o(1)\bigr)\frac{n}{\ln n}.
+\]
+The remainder depends only on $D$ and $n$. Small orders outside the parameter range can use the original graph. By monotonicity the same upper holds for $K\ge2$.
+
+For the uniform lower bound, fix any product vertex and in each factor choose one neighbor of its corresponding coordinate. For each $d$-subset of the factor indices, change precisely those coordinates to their chosen neighbors. The resulting $\binom nd$ distinct vertices have original distance exactly $d$. In a $K$-additive spanning graph of maximum degree $\Delta$, all these vertices are reachable within $d+K$ steps. Counting walks padded by stationary steps yields
+\[
+ \binom nd\le(\Delta+1)^{d+K}.
+\]
+Take $d=\lfloor K\ln n\rfloor$. With $K$ fixed, Stirling's formula gives
+\[
+ \ln\binom nd=d(\ln n-\ln d+1)+O(\ln d+d^2/n).
+\]
+Dividing by $d+K$ gives
+\[
+ \ln(\Delta+1)\ge\ln n-\ln d+1-\frac{K\ln n}{d+K}+o(1)
+ =\ln\frac{n}{K\ln n}+o(1).
+\]
+Exponentiation proves the lower bound, uniformly in the factors. This is the classical sphere-count argument from the hypercube literature, adapted to the product by selecting a neighbor in each factor. Complete $q$-ary factors instead offer $q-1$ choices in each changed coordinate; the sharper constant $(q-1)/K$ from \cite{ham} remains available there.
+\end{proof}
+
+\section{Scope}
+The result does not require bounded factor cardinality, bounded factor diameter, bipartite factors, or repeated identical factors. Its bounds are for a product dimension $n$ tending to infinity with $D$ and $K$ fixed. No claim is made about sharp leading constants, a one-additive construction, growing-$D$ asymptotics, optimizing total edge count, or fault tolerance. The ordinary Cartesian metric and all actual factor edges are used; the quotient serves only as a catalog controlling which block directions are available. This is distinct from a vertex-fragmentation or component-size theorem. No degree optimization on arbitrary (nonproduct) graphs is implied.
+
+\begin{thebibliography}{9}
+\bibitem{binary}
+Kelvin, Two-additive spanners of the hypercube with optimal-order maximum degree, January 1, 2027.
+\href{https://github.com/blakestone-x/math/tree/acba406b941602d2c02785ee425252636f767782/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101}{Immutable companion}.
+\bibitem{ham}
+Kelvin, Optimal-order maximum degree of two-additive spanners of Hamming graphs over every fixed alphabet, January 1, 2027. \href{https://github.com/blakestone-x/math/blob/da27b15659ddc27064227fb21a6030a869ffe7ee/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101/qary-companion.tex}{Immutable companion}.
+\bibitem{AHK}
+N. Arizumi, P. Hamburger and A. V. Kostochka, On $k$-detour subgraphs of hypercubes, J. Graph Theory 57 (2008), 55--64.
+\href{https://doi.org/10.1002/jgt.20281}{DOI:10.1002/jgt.20281}.
+\bibitem{NSSW}
+R. Nenadov, M. Sawhney, B. Sudakov and A. Z. Wagner, Bounded degree spanners of the hypercube, Electron. J. Combin. 27 (2020), P3.3.
+\href{https://arxiv.org/abs/1910.09868v1}{arXiv:1910.09868v1}.
+\bibitem{FLSS}
+G. Fertin, A. L. Liestman, T. C. Shermer, and L. Stacho, Edge-disjoint spanners in Cartesian products of graphs, Discrete Math. 296 (2005), 167--186.
+\href{https://www.sfu.ca/~lstacho/Ladislav_Stachos_site/Publications_files/edgespan05.pdf}{Author-hosted full text}, Sections 2--3.
+\bibitem{LS}
+A. L. Liestman and T. C. Shermer, Additive graph spanners, Networks 23 (1993), 343--363.
+\href{https://doi.org/10.1002/net.3230230417}{DOI:10.1002/net.3230230417}.
+\bibitem{LSS}
+A. L. Liestman, T. C. Shermer and C. R. Stolte, Degree-constrained spanners for multidimensional grids, Discrete Appl. Math. 68 (1996), 119--144.
+\href{https://www.sciencedirect.com/science/article/pii/0166218X95000502}{Publisher record}.
+\bibitem{AFGK}
+S. Asensio, Y. Filmus, I. Garc\'ia-Marco and K. Knauer, Sensitivity and Hamming graphs,
+\href{https://arxiv.org/abs/2505.08951v2}{arXiv:2505.08951v2}, March 26, 2026, Lemma 2.3.
+\href{https://doi.org/10.1002/jgt.70034}{DOI:10.1002/jgt.70034}.
+\end{thebibliography}
+\end{document}
+

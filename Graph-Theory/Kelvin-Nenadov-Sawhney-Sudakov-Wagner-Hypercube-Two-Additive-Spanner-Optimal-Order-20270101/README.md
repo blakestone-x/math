@@ -20,3 +20,7 @@ The exact finite theorem is proved in paper.tex. The companion runnable JavaScri
 
 The [standalone companion](qary-README.md) extends the optimal order to every fixed alphabet size (including composite q), with explicit constants, proof and exact diagnostics. [PDF](qary-companion.pdf) · [TeX](qary-companion.tex) · [verification](qary-VERIFICATION.md).
 
+## General Cartesian-product companion
+
+The [general theorem](product-README.md) proves the same asymptotically optimal maximum-degree order uniformly for Cartesian products of arbitrary nontrivial connected finite graphs of bounded factor degree, with no bound on their sizes or diameters. [PDF](product-companion.pdf) · [TeX](product-companion.tex) · [verification](product-VERIFICATION.md).
+
