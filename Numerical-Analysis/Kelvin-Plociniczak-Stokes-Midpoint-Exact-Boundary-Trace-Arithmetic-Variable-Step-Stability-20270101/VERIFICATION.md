@@ -1,0 +1,10 @@
+# Verification
+
+The full A–E analytical proof received independent mathematical passes from four reviewers. They checked the exact immutable predecessor Stokes trace result, compactified weighted spectral measure convergence and uniqueness by Stone–Weierstrass, trace-tail coefficient, uniform alternating multiplier endpoint domination, integral constants, exact disk reduction, complex harmonic resolvent identity, near-half-frequency susceptibility, real smooth Fourier construction, irrational frequency distinction, Cesàro limit necessity without cancellation assumptions, and periodic variable-step cycle and intermediate-phase bounds.
+
+The nonperiodic extension F1/F2 received full independent mathematical passes. Reviews verified uniform prefix errors for the inverse-step mean, weighted Riemann/Abel summation, spectral tail domination, and strong signed spatial Cesàro convergence using prior uniform H¹ spectral bounds, dyadic low/high estimates, and middle-window summation by parts without assuming ordinary H¹ multiplier boundedness. Zero coefficient is not a general stability guarantee.
+
+The exact source is Płociniczak, arXiv:2612.42309v1: equation (2.1) midpoint force convention; Proposition 3.2 alternating response and original instability; Proposition 4.9 and Theorem 4.10 exact disk rate and lacunary force; Remark 4.12 dyadic instability and almost-everywhere stability for that particular forcing; Section 8 questions on trace geometry and variable steps. The source's harmonic decomposition and alternating mean obstruction are prior, as are classical Crank–Nicolson smoothing and oscillation analyses. Exact earlier internal dependency: immutable commit 1e72b997c9691192b6568fe28b91a6c6a2b20b50, Sharp boundary-trace spectral asymptotics for the Dirichlet Stokes operator, Theorem 1, directly read and used.
+
+No claim is made about arbitrary nonlinear Navier–Stokes trajectories, nonperiodic variable step rules without the stated Cesàro hypotheses, uniform small-step limits, or external peer review. No numerical approximation is needed for the constants and no formal proof-assistant verification is claimed.
+
