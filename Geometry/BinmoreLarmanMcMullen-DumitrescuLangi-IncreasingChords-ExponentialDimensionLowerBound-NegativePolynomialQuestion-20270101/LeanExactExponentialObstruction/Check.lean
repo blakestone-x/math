@@ -1,0 +1,55 @@
+import ExponentialObstruction
+
+#print axioms HelixChord.sin_cubic_lower
+#print axioms HelixChord.sinc_low
+#print axioms HelixChord.sinc_high
+#print axioms HelixChord.sinc_global
+#print axioms HelixChord.w
+#print axioms HelixChord.sumS
+#print axioms HelixChord.sumS_succ
+#print axioms HelixChord.sumS_high
+#print axioms HelixChord.sumS_lower
+#print axioms HelixChord.sumS_positive
+#print axioms HelixChord.omega
+#print axioms HelixChord.b
+#print axioms HelixChord.omega_pos
+#print axioms HelixChord.w_nonneg
+#print axioms HelixChord.b_sq
+#print axioms HelixChord.omega_scale
+#print axioms HelixChord.chordD
+#print axioms HelixChord.chordD_deriv
+#print axioms HelixChord.chordD_deriv_sinc
+#print axioms HelixChord.chordD_deriv_margin
+#print axioms HelixChord.chordD_strict_mono
+#print axioms HelixChord.Coord
+#print axioms HelixChord.gRaw
+#print axioms HelixChord.gamma
+#print axioms HelixChord.gamma_apply
+#print axioms HelixChord.gamma_injective
+#print axioms HelixChord.block_chord
+#print axioms HelixChord.gamma_dist_sq
+#print axioms HelixChord.gamma_endpoint
+#print axioms HelixChord.gamma_chord_strict
+#print axioms HelixChord.gamma_increasing_chords
+#print axioms HelixChord.weight_sum
+#print axioms HelixChord.vRaw
+#print axioms HelixChord.velocity
+#print axioms HelixChord.velocity_apply
+#print axioms HelixChord.gamma_deriv
+#print axioms HelixChord.velocity_norm_sq
+#print axioms HelixChord.velocity_norm
+#print axioms HelixChord.gamma_speed
+#print axioms HelixChord.gamma_continuous
+#print axioms HelixChord.gamma_embedding
+#print axioms HelixChord.gamma_analytic
+#print axioms HelixChord.gamma_lipschitz
+#print axioms HelixChord.gamma_length_upper
+#print axioms HelixChord.chord_stationary
+#print axioms HelixChord.mesh_lower
+#print axioms HelixChord.mesh_tendsto
+#print axioms HelixChord.gamma_length
+#print axioms HelixChord.coord_card
+#print axioms HelixChord.exact_helix
+#print axioms HelixChord.no_polynomial_bound
+#check HelixChord.exact_helix
+#check HelixChord.no_polynomial_bound
