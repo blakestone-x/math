@@ -1,6 +1,8 @@
 import FourthLevel
 import LongFactors
 import NilWeights
+import HallBound
+import Orbit
 #print axioms CD.delta_prod
 #print axioms CD.cyclic_count
 #print axioms CD.abelian_classification
@@ -131,3 +133,61 @@ import NilWeights
 #check CD.strict_weights
 #check CD.nilpotent_enough
 #check CD.nilpotent_quotient_weights
+#print CD.HallCount
+#print CD.liftSet
+#print CD.selected
+#print CD.crossings
+#print CD.Scarce
+#print CD.LiftResidual
+#print axioms CD.hall_part
+#print axioms CD.normal_hall
+#print axioms CD.lift_injection
+#print axioms CD.selected_lifts
+#print axioms CD.weighted_lifts
+#print axioms CD.soluble_count
+#print axioms CD.soluble_total
+#print axioms CD.scarce_soluble
+#print axioms CD.soluble_quotient_weights
+#print axioms CD.crossing_weight
+#print axioms CD.soluble_crossings
+#print axioms CD.noncyclic_nil_quotient
+#print axioms CD.soluble_step
+#print axioms CD.hall_transfer
+#print axioms CD.hall_class_two
+#print axioms CD.class_two_bound
+#print axioms CD.lift_residual_question_one
+#check CD.selected_lifts
+#check CD.weighted_lifts
+#check CD.soluble_count
+#check CD.soluble_total
+#check CD.scarce_soluble
+#check CD.soluble_quotient_weights
+#check CD.crossing_weight
+#check CD.soluble_crossings
+#check CD.noncyclic_nil_quotient
+#check CD.soluble_step
+#check CD.hall_transfer
+#check CD.hall_class_two
+#check CD.class_two_bound
+#check CD.lift_residual_question_one
+#print CD.OrbitResidual
+#print axioms CD.soluble_strict
+#print axioms CD.strict_soluble_crossings
+#print axioms CD.index_at_least_three
+#print axioms CD.moving_element
+#print axioms CD.strict_fiber
+#print axioms CD.strict_cyclic_crossings
+#print axioms CD.strict_crossings
+#print axioms CD.nonnilpotent_step
+#print axioms CD.hall_strict
+#print axioms CD.orbit_residual_question_one
+#check CD.soluble_strict
+#check CD.strict_soluble_crossings
+#check CD.index_at_least_three
+#check CD.moving_element
+#check CD.strict_fiber
+#check CD.strict_cyclic_crossings
+#check CD.strict_crossings
+#check CD.nonnilpotent_step
+#check CD.hall_strict
+#check CD.orbit_residual_question_one

@@ -230,3 +230,118 @@ CD.nilpotent_enough (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] : CD.S
 CD.nilpotent_quotient_weights {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent (G ⧸ N)] :
   CD.target G ≤ CD.totalWeight (G ⧸ N) (Nat.card ↥N) ∧
     (¬IsCyclic (G ⧸ N) → CD.target G < CD.totalWeight (G ⧸ N) (Nat.card ↥N))
+def CD.HallCount : (Q : Type) → [inst : Group Q] → [inst : Finite Q] → Prop :=
+fun Q [Group Q] [Finite Q] => ∀ (j : ℕ), CD.tau (CD.clean (Nat.card Q) j) ≤ (CD.selected Q j).card
+def CD.liftSet : {G Q : Type} →
+  [inst : Group G] → [inst_1 : Group Q] → [inst_2 : Finite G] → ℕ → (G →* Q) → Subgroup Q → Finset (Subgroup G) :=
+fun {G Q} [Group G] [Group Q] [Finite G] j f U => {L ∈ CD.selected G j | Subgroup.map f L = U}
+def CD.selected : (G : Type) → [inst : Group G] → [inst_1 : Finite G] → ℕ → Finset (Subgroup G) :=
+fun G [Group G] [Finite G] j => {L ∈ CD.cyclics ⊤ | (Nat.card ↥L).Coprime j}
+def CD.crossings : {G : Type} → [inst : Group G] → [inst_1 : Finite G] → Subgroup G → Finset (Subgroup G) :=
+fun {G} [Group G] [Finite G] N => {U ∈ CD.cyclics ⊤ | ¬U ≤ N}
+def CD.Scarce : (G : Type) → [inst : Group G] → Prop :=
+fun G [Group G] => ∀ (H K : Subgroup G), IsCyclic ↥H → IsCyclic ↥K → CD.Maximal H → CD.Maximal K → H = K
+def CD.LiftResidual : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] =>
+  CD.HigherResidual G ∧
+    (IsSolvable G → ¬CD.Scarce G) ∧
+      (∀ (N : Subgroup G) [inst_2 : N.Normal] [inst_3 : Group.IsNilpotent ↥N] [inst_4 : IsSolvable (G ⧸ N)],
+          (∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N) → (CD.misses N).card + 1 < CD.target ↥N) ∧
+        (∀ (N : Subgroup G) [inst_2 : N.Normal] [inst_3 : Group.IsNilpotent ↥N] [inst_4 : Group.IsNilpotent (G ⧸ N)],
+            ¬IsCyclic (G ⧸ N) →
+              (∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N) → (CD.misses N).card + 2 < CD.target ↥N) ∧
+          ∀ (N : Subgroup G) [inst_2 : N.Normal] [inst_3 : Group.IsNilpotent ↥N] [inst_4 : IsSolvable (G ⧸ N)],
+            CD.Maximal N → CD.C N ≤ N → (Nat.card ↥N).Coprime N.index → ¬CD.Bound ↥N
+'CD.hall_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.normal_hall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.lift_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.selected_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.weighted_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.soluble_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.soluble_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.scarce_soluble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.soluble_quotient_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.crossing_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.soluble_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.noncyclic_nil_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.soluble_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.hall_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.hall_class_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.class_two_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.lift_residual_question_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CD.selected_lifts {G : Type} [Group G] [Finite G] {j : ℕ} (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N]
+  (U : Subgroup (G ⧸ N)) (cu : IsCyclic ↥U) (uj : (Nat.card ↥U).Coprime j) :
+  CD.weight (CD.clean (Nat.card ↥N) j) U ≤ (CD.liftSet j (QuotientGroup.mk' N) U).card
+CD.weighted_lifts {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N]
+  (U : Subgroup (G ⧸ N)) (cu : IsCyclic ↥U) : CD.weight (Nat.card ↥N) U ≤ (CD.liftSet 1 (QuotientGroup.mk' N) U).card
+CD.soluble_count (G : Type) [Group G] [Finite G] [IsSolvable G] : CD.HallCount G
+CD.soluble_total (G : Type) [Group G] [Finite G] [IsSolvable G] : CD.target G ≤ (CD.cyclics ⊤).card
+CD.scarce_soluble (G : Type) [Group G] [Finite G] [IsSolvable G] (hs : CD.Scarce G) : CD.Bound G
+CD.soluble_quotient_weights {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [IsSolvable (G ⧸ N)] :
+  CD.target G ≤ CD.totalWeight (G ⧸ N) (Nat.card ↥N)
+CD.crossing_weight {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N] :
+  CD.totalWeight (G ⧸ N) (Nat.card ↥N) ≤ CD.target ↥N + (CD.crossings N).card
+CD.soluble_crossings {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N]
+  [IsSolvable (G ⧸ N)] : CD.target G ≤ CD.target ↥N + (CD.crossings N).card
+CD.noncyclic_nil_quotient {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N]
+  [Group.IsNilpotent (G ⧸ N)] (nc : ¬IsCyclic (G ⧸ N)) : CD.target G < CD.target ↥N + (CD.crossings N).card
+CD.soluble_step {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Group.IsNilpotent ↥N] [IsSolvable (G ⧸ N)]
+  (inside : ∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N)
+  (localCount : CD.target ↥N ≤ (CD.misses N).card + 1) : CD.Bound G
+CD.hall_transfer {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Group.IsNilpotent ↥N] [IsSolvable (G ⧸ N)]
+  (mx : CD.Maximal N) (sc : CD.C N ≤ N) (cp : (Nat.card ↥N).Coprime N.index) (bn : CD.Bound ↥N) : CD.Bound G
+CD.hall_class_two {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Group.IsNilpotent ↥N]
+  [IsSolvable (G ⧸ N)] (mx : CD.Maximal N) (sc : CD.C N ≤ N) (cp : (Nat.card ↥N).Coprime N.index)
+  (cc : CD.CentralCommutators ↥N) (nq : ¬CD.Quaternion ↥N) : CD.Bound G
+CD.class_two_bound (G : Type) [Group G] [Finite G] (cc : CD.CentralCommutators G) (nq : ¬CD.Quaternion G) : CD.Bound G
+CD.lift_residual_question_one :
+  (∀ (G : Type) [inst : Group G] [inst_1 : Finite G], ¬CD.Quaternion G → CD.Bound G) ↔
+    ∀ (G : Type) [inst : Group G] [inst_1 : Finite G], CD.LiftResidual G → CD.Bound G
+def CD.OrbitResidual : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] =>
+  CD.LiftResidual G ∧
+    (¬Group.IsNilpotent G →
+      ∀ (N : Subgroup G) [inst_2 : N.Normal] [inst_3 : Group.IsNilpotent ↥N] [inst_4 : IsSolvable (G ⧸ N)],
+        (∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N) → (CD.misses N).card + 2 < CD.target ↥N)
+'CD.soluble_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.strict_soluble_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.index_at_least_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.moving_element' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.strict_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.strict_cyclic_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.strict_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.nonnilpotent_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.hall_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.orbit_residual_question_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CD.soluble_strict (G : Type) [Group G] [Finite G] [IsSolvable G] (nc : ¬IsCyclic G) : CD.target G < (CD.cyclics ⊤).card
+CD.strict_soluble_crossings {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N]
+  [IsSolvable (G ⧸ N)] (nc : ¬IsCyclic (G ⧸ N)) : CD.target G < CD.target ↥N + (CD.crossings N).card
+CD.index_at_least_three {G : Type} [Group G] [Finite G] {R : Subgroup G} {v : G} {p : ℕ} [R.Normal] (hp : Nat.Prime p)
+  (co : (Nat.card ↥R).Coprime p) (ph : IsPGroup p ↥(Subgroup.zpowers v)) (moves : ¬R ≤ CD.C (Subgroup.zpowers v)) :
+  3 ≤ (CD.relC R v).index
+CD.moving_element {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N] [IsCyclic (G ⧸ N)]
+  (nn : ¬Group.IsNilpotent G) :
+  ∃ p,
+    Nat.Prime p ∧
+      ∃ R v,
+        R ≤ N ∧
+          R.Normal ∧
+            Group.IsNilpotent ↥R ∧
+              Nat.card ↥R = CD.clean (Nat.card ↥N) p ∧
+                IsPGroup p ↥(Subgroup.zpowers v) ∧ v ∉ N ∧ ¬R ≤ CD.C (Subgroup.zpowers v)
+CD.strict_fiber {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N] [IsCyclic (G ⧸ N)]
+  (nn : ¬Group.IsNilpotent G) :
+  ∃ U, IsCyclic ↥U ∧ U ≠ ⊥ ∧ CD.weight (Nat.card ↥N) U < (CD.liftSet 1 (QuotientGroup.mk' N) U).card
+CD.strict_cyclic_crossings {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N]
+  [IsCyclic (G ⧸ N)] (nn : ¬Group.IsNilpotent G) : CD.target G < CD.target ↥N + (CD.crossings N).card
+CD.strict_crossings {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N]
+  [IsSolvable (G ⧸ N)] (nn : ¬Group.IsNilpotent G) : CD.target G < CD.target ↥N + (CD.crossings N).card
+CD.nonnilpotent_step {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Group.IsNilpotent ↥N]
+  [IsSolvable (G ⧸ N)] (nn : ¬Group.IsNilpotent G) (inside : ∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N)
+  (localCount : CD.target ↥N ≤ (CD.misses N).card + 2) : CD.Bound G
+CD.hall_strict {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Group.IsNilpotent ↥N] [IsSolvable (G ⧸ N)]
+  (nn : ¬Group.IsNilpotent G) (mx : CD.Maximal N) (sc : CD.C N ≤ N) (cp : (Nat.card ↥N).Coprime N.index)
+  (bn : CD.Bound ↥N) : CD.target G ≤ CD.delta G
+CD.orbit_residual_question_one :
+  (∀ (G : Type) [inst : Group G] [inst_1 : Finite G], ¬CD.Quaternion G → CD.Bound G) ↔
+    ∀ (G : Type) [inst : Group G] [inst_1 : Finite G], CD.OrbitResidual G → CD.Bound G

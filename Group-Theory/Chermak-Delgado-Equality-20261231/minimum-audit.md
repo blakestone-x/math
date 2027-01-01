@@ -4,13 +4,13 @@
 
 [Paper](minimum.pdf) · [Source](minimum.tex) · [Minimum test](minimum.g) · [Partition test](packets.g) · [Related equality paper](manuscript.pdf)
 
-Theorem 1.1 proposes the least number of **individual** subgroups outside the Chermak–Delgado lattice at each noncyclic prime-power order. It gives a unique isomorphism type at every order. At $p^2$ the minimum is $p+2$. At order eight it is one. At every other order $p^a$ with $a\ge3$ the proposed minimum is $(a-2)(p+1)$. There is no noncyclic group of prime order.
+Theorem 7.1 now extends the prime-power result to all noncyclic nilpotent groups of prescribed order. Theorem 1.1 proposes the least number of **individual** subgroups outside the Chermak–Delgado lattice at each noncyclic prime-power order. It gives a unique isomorphism type at every order. At $p^2$ the minimum is $p+2$. At order eight it is one. At every other order $p^a$ with $a\ge3$ the proposed minimum is $(a-2)(p+1)$. There is no noncyclic group of prime order.
 
 ## Priority and overlap
 
 [Burrell, Cocke and McCulloch](https://arxiv.org/abs/2211.14910) study this deficit, including the small cases. [Liu and Qu](https://doi.org/10.15672/hujms.1936953) classify groups up to $p^2+p$ omissions. See also the [earlier three-author preprint](https://arxiv.org/pdf/2307.13946#page=2). That threshold reaches the proposed modular minimum exactly when $a\le p+2$. The order-eight case is counted directly. The value on the modular examples and the exclusions within the known threshold should receive prior credit. The new claim of the present paper is the exclusion of **every** competing isomorphism type for arbitrarily large $a$, in particular $a>p+2$.
 
-[Aivazidis and Müller](https://arxiv.org/abs/1905.10153) minimize the total number of subgroups among noncyclic groups of fixed prime-power order. Subtracting the size of a lattice that varies with the group is a separate step. For example, $C_{16}\times C_2$ and the modular group of order 32 each have 14 subgroups, with respectively one and five maximizers. Their deficits are 13 and nine. The [conjugacy-class problem](https://arxiv.org/abs/2504.14347) uses a different count. The [divisor paper](../Chermak-Delgado-Divisor-Bound-20261231/manuscript.pdf) and the [equality paper](manuscript.pdf) are earlier stages of the same project.
+[Aivazidis and Müller](https://arxiv.org/abs/1905.10153) minimize the total number of subgroups among noncyclic groups of fixed prime-power order. Subtracting the size of a lattice that varies with the group is a separate step. For example, $C_{16}\times C_2$ and the modular group of order 32 each have 14 subgroups, with respectively one and five maximizers. Their deficits are 13 and nine. [Meng and Lu](https://doi.org/10.1007/s11587-021-00584-2) treat total subgroup counts at mixed nilpotent orders. Theorem 7.1 uses the prime-power total-count theorem together with the prime-power **deficit** minimum. Its mixed-order score depends on both numbers. At $2^{15}5^2$ the two winners have 132 and 128 subgroups respectively, and five and one maximizers. These different total counts lead to the same deficit. The [conjugacy-class problem](https://arxiv.org/abs/2504.14347) uses a different count. The [divisor paper](../Chermak-Delgado-Divisor-Bound-20261231/manuscript.pdf) and the [equality paper](manuscript.pdf) are earlier stages of the same project.
 
 Searches covered the exact deficit, noncyclic minimization, cyclic maximal subgroups, Chermak–Delgado lattices of metacyclic groups, small-deficit classifications and total subgroup minima. No matching unbounded exclusion was found. This is a scoped search. Priority, independent refereeing and the full Lean proof remain open.
 
@@ -22,8 +22,9 @@ Searches covered the exact deficit, noncyclic minimization, cyclic maximal subgr
 4. **Binary commutator.** The central indices in equation (1) agree even for factors of unequal order. This excludes the leading $x^2$ term. The leading $y^2$ term gives only half the generic estimate. At $r=2$ the paper allows this loss explicitly and uses three overgroups in the centralizer when $h=3$. Simply applying the full estimate here would leave a gap.
 5. **Choice of the first step.** In Lemma 5.1, the extension lies in $C_P(X)$ when $r>0$. If $r=0$ and $X^p$ maximizes, it must be chosen as $C_P(X^p)$ for the argument about the exotic binary action. Count all omissions inside this step before counting cyclic subgroups outside.
 6. **The two tight indices.** At order 32 the additional quaternion subgroup $\langle x^2,xy\rangle$ meets $H$ differently from the other two. At order 128 the product with $X$ has index eight over $X$ and a maximizing cyclic factor contains $W$. This forces order 16 and the odd parameter in its square. The calculation in $B/B'$ alone yields a square of order at most four. The action on both $c$ and $b$ is needed to improve that to order at most two.
+7. **Nilpotent extension.** Check both factors in $\delta(A\times B)=\delta(A)|\mathcal{CD}(B)|+|L(A)|\delta(B)$. If two Sylow subgroups are noncyclic, the one being replaced by a cyclic group must have order different from eight. With only one noncyclic factor left, the unique deficit minimizer simultaneously minimizes the total count by Aivazidis and Müller. This is enough even at order 16 where the latter minimum has additional ties.
 
-The most useful independent report would identify a first unsupported inference or confirm these six points with explicit page and equation references. The checks here were conducted within this project. They are not an independent report.
+The most useful independent report would identify a first unsupported inference or confirm these seven points with explicit page and equation references. The checks here were conducted within this project. They are not an independent report.
 
 ## Reproduction
 
@@ -37,6 +38,13 @@ gap -q -A -b -r -T --quitonbreak minimum.g </dev/null > actual-minimum.txt
 diff -u minimum.txt actual-minimum.txt
 gap -q -A -b -r -T --quitonbreak packets.g </dev/null > actual-packets.txt
 diff -u packets.txt actual-packets.txt
+gap -q -A -b -r -T --quitonbreak mixed-screen.g </dev/null > actual-mixed.txt
+diff -u mixed-screen.txt actual-mixed.txt
+gap -q -A -b -r -T --quitonbreak mixed-minimum.g </dev/null > actual-full-mixed.txt
+diff -u mixed-minimum.txt actual-full-mixed.txt
+cut -d' ' -f1-4,6- actual-mixed.txt | diff -u actual-full-mixed.txt -
+python3 tie-search.py > actual-ties.txt
+diff -u tie-search.txt actual-ties.txt
 ~~~
 
 [Minimum output](minimum.txt) covers **59,390 records at 20 orders**. Columns are order, first and last SmallGroups index, predicted deficit, cyclic groups skipped, strict exclusions from the center alone, further strict exclusions from conjugacy classes of elements, further strict exclusions by full subgroup enumeration, ties, and the indices of all ties. The calculation at 256 was split into consecutive ranges of 10,000 indices with a shorter final range. The five count columns add across ranges. For example the first range can be reproduced with
@@ -48,6 +56,10 @@ echo 'PartsOnly:=true;; Read("minimum.g");; RangeMin(256,1,10000); QUIT;' | gap 
 The first screen uses $m^*\ge |P||Z(P)|$. The second uses also the largest cyclic measure, with each element weighted by the reciprocal of the number of generators of its cyclic subgroup. Each screen rejects only once a lower bound strictly exceeds the target. Every possible tie reaches a full measure calculation with subgroup conjugacy classes weighted by their sizes. Equality candidates are checked by their orders, exponents, centers and noncommutativity or by the small exceptional case. The exact isomorphism identification uses Section 2.
 
 [Partition output](packets.txt) lists order, eligible groups, choices of $X$, parts, parts with a maximizing generator, and such parts with $t\ge2$. The eight orders give **53 groups, 287 choices, 2,232 parts, 1,620 parts with a maximizing generator, and 241 of those with $t\ge2$**. Zero rows mean no eligible group. This test works directly with closures and centralizers, independently of the power calculations. It checks the inequality separately on each part at $B=X$, which also tests the bound for every $B$ containing $X$ since such a $B$ removes whole parts. It does not certify that every branch of the case analysis occurs.
+
+[Mixed-order output](mixed-screen.txt) covers every one of the 185 mixed orders from 2 through 255, including 83 with a nonempty class of noncyclic nilpotent groups. All 713 eligible groups were tested. The screen excluded 602 by a strict lower bound from cyclic subgroups. The other 111 received full subgroup counts, and all potential winners were checked against the predicted Sylow structure. Columns are order, eligible groups, least deficit, number of winners, exclusions by the screen and the indices of the winners. The dash marks an empty class. The [second run](mixed-minimum.g) bypassed the screen and measured every subgroup class in all 713 groups. The [full results](mixed-minimum.txt) agree in every row, with the screen column removed.
+
+The [integer sieve](tie-search.py) checks the score formula at every order through one million with two or more eligible primes. It finds [two ties](tie-search.txt), at 614,400 with deficit 223 and 819,200 with deficit 127. In both cases the winning primes are 2 and 5. These statements about large orders are conditional on Theorem 7.1. The sieve does no group enumeration. Its columns give the order, prime factorization as pairs, least score and winning primes.
 
 ## Next structural question
 

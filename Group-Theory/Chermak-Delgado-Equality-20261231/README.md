@@ -8,7 +8,7 @@ For a finite group $G$ of order $n$, let $\delta(G)$ count individual subgroups 
 
 **The paper classifies all finite groups through excess four.** Section 10 also gives the complete lists for exactly seven, eight and nine omissions. The proofs apply at arbitrarily large orders. They are research results pending independent review.
 
-## Exact minimum for noncyclic prime-power groups
+## Exact minimum for noncyclic nilpotent groups
 
 [New paper](minimum.pdf) · [LaTeX](minimum.tex) · [Referee checklist and priority comparison](minimum-audit.md) · [Minimum test](minimum.txt) · [Partition test](packets.txt)
 
@@ -21,6 +21,14 @@ Theorem 1.1 gives the following proposed sharp result, with uniqueness up to iso
 | $p^a$ with $a\ge3$ and $p^a\ne8$ | $(a-2)(p+1)$ | $C_{p^{a-1}}\rtimes C_p$ with action by $1+p^{a-2}$ |
 
 In the last row the minimum excess over the cyclic value is $p(a-2)-2$. Proposition 4.1 counts omitted cyclic groups by partitioning elements according to the subgroup they generate together with a fixed cyclic maximizer. This sharpens the earlier growth estimate below. The minimum test covers 59,390 records, including every group of order 256. The proof is independent of the finite tests and awaits external review.
+
+**Theorem 7.1 extends this to every order divisible by a square.** A minimizing noncyclic nilpotent group has exactly one noncyclic Sylow subgroup. For each $p^a\parallel n$ with $a\ge2$, take the local winner above with deficit $D$ and total subgroup count $S$. Its score is
+
+$$
+D+\bigl(\tau(n/p^a)-1\bigr)S.
+$$
+
+Here $S=p+3$ at $a=2$, $S=6$ at order eight, and $S=(a-1)(p+1)+2$ otherwise. Minimize over these primes. For each winning prime, take the local group times the cyclic group of the remaining order. For example at $2^{15}5^2$, both $M(2,15)\times C_{25}$ and $C_{2^{15}}\times C_5^2$ have the minimum deficit 127. The [screened calculation](mixed-screen.g) and [full enumeration](mixed-minimum.g) agree on all 713 eligible groups through order 255. A [sieve of the formula](tie-search.py) gives the [first tie](tie-search.txt) at 614,400 and the example above as the only other tie through one million. These large-order conclusions depend on Theorem 7.1.
 
 ## Which groups tie the cyclic group?
 
@@ -78,7 +86,9 @@ The multiplicity equality $\delta(G)=\Omega(n)$ is now also classified. It holds
 
 The [checked results](lean/README.md) include Question 1 for every group with cyclic Sylow subgroups, hence for all squarefree orders. For a noncyclic group in this class Lean proves that excess at most three occurs exactly at orders $3\cdot2^a$ with $a\ge1$, and then the excess equals two. This argument uses the singleton lattice theorem of [Tărnăuceanu](https://doi.org/10.1007/s00025-017-0735-z), which Lean also proves independently.
 
-Lean now proves the bound for all groups of order $p^4$, for $p$-groups of order at least $p^4$ with a cyclic subgroup of index $p$, and for all nilpotent groups of fifth-power-free order outside the quaternion exception. [Proposition 7.3](lean/SquareMax.lean) removes any order bound when every cyclic maximizer has order at most $p^2$, except for $Q_8$. The [nilpotent extension](lean/PowerRange.lean) allows each Sylow subgroup independently to have order at most $p^4$ or exponent dividing $p^2$. The [higher-power proof](lean/LongFactors.lean) covers all finite groups of nilpotency class at most two except $Q_8$, with no restriction on orders or exponents. The [weighted divisor argument](lean/Weights.lean) is checked with explicit counting hypotheses, which [Lean discharges for nilpotent quotients](lean/NilWeights.lean). The [kernel replay](lean/replay.txt) includes 36 proof modules and a separate audit.
+Lean now proves the bound for all groups of order $p^4$, for $p$-groups of order at least $p^4$ with a cyclic subgroup of index $p$, and for all nilpotent groups of fifth-power-free order outside the quaternion exception. [Proposition 7.3](lean/SquareMax.lean) removes any order bound when every cyclic maximizer has order at most $p^2$, except for $Q_8$. The [nilpotent extension](lean/PowerRange.lean) allows each Sylow subgroup independently to have order at most $p^4$ or exponent dividing $p^2$. The [higher-power proof](lean/LongFactors.lean) covers all finite groups of nilpotency class at most two except $Q_8$, with no restriction on orders or exponents. The [kernel replay](lean/replay.txt) includes 42 proof modules and a separate audit.
+
+**The strict outside count is checked for every solvable quotient.** For nonnilpotent $G$ and nilpotent normal $N$ with solvable quotient, at least $\tau(|G|)-\tau(|N|)+1$ cyclic subgroups lie outside $N$. Lean constructs the actual lifts, including the strict surplus for a cyclic quotient. The [proof guide](lean/Counting.md) describes the connection to Question 1, including the checked result for every solvable group with at most one cyclic maximizer and the transfer theorem for self-centralizing Hall maximizers.
 
 The [prime-cube proof and factor audit](factor-audit.md) give a Lean proof of Question 1 for every nilpotent group of order indivisible by any prime fourth power, apart from the independently computed $Q_8$ exception. Among 183,888 generator pairs, 8,448 defeat a weakening of the cyclic-factor lemma. The [order-32 witness](witness.g) shows precisely why the published hypothesis that the product maximizes in itself matters.
 
