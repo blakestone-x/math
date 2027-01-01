@@ -6,3 +6,6 @@ The proof builds on Olivier Mathieu, arXiv:2612.48864v1 (December 30, 2026), The
 
 This is a source-relative reconstruction criterion, not a resolution of the unrestricted GK-dimension-one classification, not an arbitrary characteristic theorem, and not a claim about all filtrations. The proof is analytic; external refereeing and absolute priority are not claimed.
 
+## Weighted multibranch reconstruction and exact pole-order rigidity
+
+The [weighted companion](weighted-README.md) allows arbitrary positive integer branch degree weights and only high associated-graded Witt tails. It reconstructs the weighted divisor and exact normalized pole filtration in all degrees; the original full graded embedding yields all-degree equality, while the original tail-only filtration agrees eventually. [PDF](weighted-paper.pdf) · [TeX](weighted-paper.tex) · [verification](weighted-VERIFICATION.md). No general GK1 classification is claimed.
