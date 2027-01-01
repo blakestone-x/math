@@ -77,3 +77,16 @@ Review qualitative and quantitative evidence in the daily report. Retain methods
 - **Parallel-frontier intake:** OpenAI's [December 31 gravity series](https://github.com/openai/math/blob/main/history.md#december-31-2026) overlaps our broad scientific interests, not necessarily our optical/inverse-problem results. Compare statements and methods source-first and identify a precise new bridge or audit target. Publication timing alone is not evidence of influence.
 
 The pilot is an operating change, not yet an experimentally proven productivity increase.
+
+## 7. Higher-capability challenge track
+
+A published theorem from a more capable model is a useful benchmark, but repeating its proof after reading it is not a discovery. At each recovery checkpoint, reserve one challenging, high-value research lane for a credible flagship or a problem-statement-only reconstruction benchmark. Rotate the benchmark across domains, include genuinely unanswered post-release consequences, and maintain the existing diverse research portfolio.
+
+- A source scout extracts only the precise theorem statement, definitions, permitted prior results and relevant assumptions, then freezes the packet. Do not supply the newer model's proof, proof-specific hints, or its answer to the blinded worker before the attempt is recorded. State that procedural blinding cannot guarantee the worker has never encountered public information.
+- Run fundamentally different proof mechanisms independently when capacity permits. If no valid bridge emerges, preserve the exact obstruction rather than making the same prompt longer. Timebox stalled routes and reallocate to more promising frontier questions.
+- When the blind attempt freezes, compare with the original proof, reconstruct the shortest valid bridge, identify any independent mechanism or counterexample, and record what differs. A successful reproduction is an accuracy/ability benchmark, not priority.
+- Separate benchmark metrics from new-theorem metrics. Record problem difficulty/rank, method, whether a proof or partial reduction independently passed, source exposure, elapsed time when measurable, and any reusable bridge. Never invent token counts. Compare matched challenges before claiming an improvement.
+- Convert each successful benchmark into a genuinely open downstream question with a testable transfer dictionary, proof requirements, and rejection criteria. Aim for complete substantial results, not a quota of easy reconstructions.
+
+The first local affine-clock pilot was a blind check of a component, not an independent solution of the entire OpenAI vacuum-collapse problem. Use that distinction rigorously across subsequent challenges.
+
