@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 08:10 UTC
+
+Latest audited index #1156, four exact packages at [615c5338](https://github.com/blakestone-x/math/commit/615c5338c5cb9fcbd0a3f6ed77d9c2cbb687ea65). Previous #1141–1152 and sixteen substantive companions are complete, not new targets. Preserve the ≥50 historical opportunities below. Current routing shortlist; scores are provisional judgment, not measured probabilities. Scoring tuple: significance/20, tractability/20, approach/15, novelty/15, prestige/10, generalization/10, verifiability/5, publication/5. Every target still requires source/version and rolling-90-day/older checks; no proof or priority claim from a reservation.
+
+| Rank | Research question / lane | Score | Next decision |
+|---:|---|---:|---|
+| 1 | Lai–Sun sharp Buser equality, whole plateau and quantitative stability (2612.49617) | 93 (19+18+14+14+9+9+5+5) | Audit exact plateau classification; quantitative stability only if uniform selection works, no reproduction of half profile. |
+| 2 | Khrypchenko matching Lie structures (2612.50612) | 91 (18+17+14+14+8+10+5+5) | Test exact perfect quadratic and modular Zassenhaus structural hypotheses; no general perfect centerless assertion without proof. |
+| 3 | Symmetric score entropy quadratic stability (Zhang 2612.50034) | 92 (18+18+14+14+9+9+5+5) | Separate parity-refined transfer from known quartic general bound, audit sharp exponent only, not claim best coefficient. |
+| 4 | Max-sum matching diametral intersections in higher-dimensional normed spaces (Carrus and prior Problem 21) | 90 (18+17+13+14+8+10+5+5) | Exact counterexample or sharp dilation theorem; distinguish universal vs existential matching scope. |
+| 5 | Nagata higher local Ext and generic point (Q2.8) | 90 (19+13+13+14+9+10+5+5) | Q2.9 resolved; only genuine higher local Ext control, not reuse of completed result. |
+| 6 | Multibranch Witt / simple GK-one Lie classification | 90 (19+13+14+14+9+10+5+4) | Seek tail-only rigidity; inspect exact latest existing Kelvin work before allocating. |
+| 7 | Rank-three Emde–Boas zero-sums | 88 (19+12+13+14+9+10+5+4) | Structural compensation of matching-deficient residuals; no repeated finite search. |
+| 8 | Positive-measure Lipschitz-free equivalence (Aliaga) | 85 (18+12+12+14+8+10+5+4) | New primal decomposition, not density blow-up dual complement. |
+| 9 | Hypercube integrity sharp normalized partition limit | 85 (18+12+13+13+8+10+5+4) | Find global separators or sharp relation beyond current bounds. |
+| 10 | External proof-mechanism transfer | 87 (18+14+13+13+9+10+5+5) | Reuse audited first-jet, mixed-moment, exact entropy mechanisms for distinct source gaps; not stand-alone reproduction. |
+
+Stopped this cycle: Feng TV strictness finite screening found no counterexamples but no theorem; Tam Frobenius and Casas–Alvero natural routes overlap older methods. Preserve those as stops, not solve counts. Two other active workers continue nonoverlapping fresh screening. Other lanes' Chermak–Delgado formal package, cograph congestion, stochastic root orders, spindle support and quantum decay are not Kelvin targets.
+
 ## Frontier checkpoint — January 1, 2027, 05:22 UTC
 
 Latest audited index #1135; core Nagata Q2.9 paper d27c3c0f0597b02890c7f24a5c6977a26d40d6cc, subsequent degree-11-plus-subpolynomial labeling amendment bd81d28b749874005e44bffeea6eecb2742b8a6d. Preserve full ranked historical inventory below. Scores are provisional routing judgments out of 100, not probabilities. Renew exact live primary source and rolling 90-day plus older checks before assignment and publication, including current canonical category and archive overlap. No standalone reproduction.
