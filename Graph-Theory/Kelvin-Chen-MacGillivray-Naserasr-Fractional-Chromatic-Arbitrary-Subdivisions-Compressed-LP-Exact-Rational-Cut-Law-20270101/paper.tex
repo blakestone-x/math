@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\renewcommand{\labelitemi}{$\bullet$}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exact fractional chromatic laws for arbitrarily stretched graphs:\\a compressed linear program and eventual rational phases}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the fractional chromatic number of a subdivision of any finite graph with arbitrary positive integer edge lengths by a linear program involving only spins on the original vertices. Given a bounded-width tree decomposition of the original graph, the program has fixed-parameter size and is polynomial in the binary length data, without materializing the subdivision. For fixed lengths stretched by a common odd integer, we prove an exact eventual reciprocal-affine law and identify its leading coefficient with a weighted signed fractional cut parameter. For complete graphs we obtain explicit formulas at every odd stretch. Established Kneser walk criteria, fractional cut covering, and standard linear programming tools are credited. The results strengthen the subdivision mechanism used in recent partial-treewidth fractional chromatic estimates, not the full extremal or planar homomorphism conjectures.
+\end{abstract}
+\section{Introduction}
+Chen--MacGillivray--Naserasr--Nasserasr \cite[Proposition 5.1]{CMNN} obtain bounds on the fractional chromatic number of partial $t$-trees of large odd girth. Their lower-bound construction uses an odd subdivision of a sparse graph, together with an independence-number estimate. We study the exact fractional chromatic number of any fixed subdivided graph, including arbitrary positive integer path lengths, and derive an exact large-stretch law. The source's weighted clique realizations concern a different universal homomorphism criterion. We do not claim to solve the planar Kneser homomorphism conjecture or determine the source's extremal function for all treewidth and girth parameters.
+
+The exact walk criterion in Kneser graphs is due to Pirnazar--Ullman \cite{PU}, stated as Theorem D in Hajiabolhassan--Taherkhani \cite{HT}. The latter paper gives an upper bound on the fractional chromatic number of odd subdivisions in terms of the original fractional chromatic number and exhibits an example where that bound is not tight. Fractional cut covering is due to \v{S}\'{a}mal \cite{Samal}. We use these established ingredients; the new contribution is their exact endpoint linear-program formulation, its compressed implementation, and the exact parametric law.
+
+\section{Endpoint spin formulation}
+Let $H=(V,E)$ be finite simple with at least one edge. Isolated vertices are permitted. For each $e=uv$ choose an integer $L_e\ge1$ and replace that edge by a path of length $L_e$, with all new internal vertices distinct. Call the resulting graph $G_L$. For a spin assignment $X\in\{-1,+1\}^{V}$ define
+\[
+ w_e(X)=\mathbf1_{\{X_uX_v\ne(-1)^{L_e}\}}.
+\]
+Thus on an odd path the wrong parity is equal spins, and on an even path it is different spins.
+
+\begin{theorem}[Exact endpoint LP]
+Let $\delta(L)$ be the minimum $\delta\ge0$ for which a probability distribution $\mu$ on the spin cube satisfies
+\begin{equation}\label{eq:lp}
+ \mathbb E_\mu X_v=\delta\quad(v\in V),\qquad
+ \mathbb E_\mu w_e\le L_e\delta\quad(e\in E).
+\end{equation}
+This minimum is attained and rational, $0\le\delta(L)<1$, and
+\[
+ \chi_f(G_L)=\frac{2}{1-\delta(L)}.
+\]
+$\delta(L)$ is zero exactly when the subdivision is bipartite, equivalently when a spin assignment satisfies every edge parity. The LP has $2^{|V|}+1$ variables, independent of the number of internal vertices.
+\end{theorem}
+\begin{proof}
+Recall the exact Kneser walk criterion \cite{PU,HT}. If $p\ge2q>0$ and $A,B$ are vertices of $KG(p,q)$ (the $q$-subsets of $[p]$ adjacent when disjoint), a walk of length $2r$ exists between them iff $|A\cap B|\ge q-r(p-2q)$, and one of length $2r+1$ exists iff $|A\cap B|\le r(p-2q)$. Here is a direct argument. Each two-step walk changes at most $p-2q$ elements. Conversely two $q$-sets differing in at most this many elements have a common disjoint $q$-set, since their union has size at most $p-q$. Partition the desired exchanges into at most $r$ batches, and use two-step backtracks for exactly $r$ pairs. For odd length, a final neighbor of $B$ has minimum exchange distance $|A\cap B|$ from $A$, attainable by preserving $A\setminus B$ and replacing the intersection outside $B$. Then apply the even criterion and one final step. Necessity follows from the exchange-distance triangle inequality. When $p=2q$ the graph consists of matched complementary pairs and the formulas hold by alternation.
+
+For a $p/q$ fractional coloring of $G_L$, take the endpoint color sets $A_v$ and a uniform palette element. Set $X_v=-1$ iff the element belongs to $A_v$. Then $\mathbb E X_v=1-2q/p=\delta$. The wrong probabilities on even and odd paths respectively are
+\[
+ \frac{2(q-|A_u\cap A_v|)}p,\qquad
+ \delta+\frac{2|A_u\cap A_v|}p.
+\]
+The walk criterion says precisely that these are bounded by $L_e\delta$.
+
+Conversely, a rational feasible distribution and rational $\delta<1$ give a palette of size $p$ by taking $p\mu(X)$ elements of each membership pattern, with $p$ sufficiently divisible to make all counts integral and $q=p(1-\delta)/2$ a positive integer. Every endpoint has $q$ colors and each path extends by the walk criterion. The extensions do not interfere because the internal vertices are distinct. Thus $G_L$ admits a $p/q$ fractional coloring. The feasible set is a compact rational polytope (the equal means bound $\delta\le1$), and ordinary finite coloring gives a feasible $\delta<1$. The minimum is attained rationally, and the usual equivalence of the fractional chromatic number and minimum Kneser-colorability ratio yields the result since $2/(1-\delta)$ is increasing.
+
+For $\delta=0$ every wrong indicator vanishes almost surely, so there is a satisfying assignment; conversely take the equal mixture of it and its global complement. Propagating alternating colors along each subdivided path shows that parity satisfiability is exactly bipartiteness. Isolated vertices do not alter the conclusion. An edgeless nonempty graph has fractional chromatic number one and is treated separately.
+\end{proof}
+
+\section{Compressed algorithm}
+\begin{theorem}
+Given a tree decomposition of $H$ of width $t$ and $B$ bags, the preceding optimum is the optimum of a rational LP with $O(B2^{t+1}+|V|+|E|)$ variables and rows. Exact computation is fixed-parameter polynomial in the decomposition size and binary subdivision length data.
+\end{theorem}
+\begin{proof}
+Replace the global distribution by a distribution on the at most $2^{t+1}$ assignments of each bag. Adjacent-bag distributions must have matching marginals on every separator assignment. Impose the mean constraint for each vertex in one containing bag and the wrong-probability constraint for each edge in one containing bag. Running intersection propagates those marginals to all other containing bags. Every global distribution restricts to feasible local distributions.
+
+Conversely root the bag tree. Sample its root assignment and then each child assignment conditional on the sampled separator. When a separator has probability zero define the conditional distribution arbitrarily; it is never sampled. By running intersection, child vertices already sampled all belong to the separator. Induction gives the prescribed bag distributions and hence a global feasible law. One can connect separate decomposition trees by empty separators.
+
+There are at most $2^{t+1}$ assignments per bag or separator, and coefficients are bounded-size integers except the prescribed $L_e$, which are encoded in binary. Standard exact rational LP bit complexity gives the stated algorithm, with no need to construct the subdivided graph. The consistency/gluing argument is the standard junction-tree mechanism; it is its application to this compressed fractional chromatic problem that matters.
+\end{proof}
+
+\section{Fixed parity and an exact eventual rational law}
+Fix positive integers $\ell_e$ and let $L_e=T\ell_e$ for positive odd integers $T$. Then the parity signature is fixed; write $w_e$ for its wrong indicator. Define
+\[
+ h_0=\min_{\mu\ {\rm probability}}\max_{e\in E}
+ \frac{\mathbb E_\mu w_e}{\ell_e}.
+\]
+This is a weighted signed fractional frustration parameter. In the all-odd unit case it is exactly $h_0=1-1/x(H)$, where $x(H)$ is the classical fractional cut-covering (cubical chromatic) number \cite{Samal}. Indeed the maximal minimum cut probability over distributions is the reciprocal of the minimum total cut weight covering every edge to weight one. Flipping all spins preserves $w_e$, so any optimizer may be symmetrized to have all means zero. Parity satisfiability is equivalent to $h_0=0$ and in that case all odd stretches have fractional chromatic number two.
+
+\begin{theorem}[Reciprocal-affine phases]\label{thm:phase}
+Assume $h_0>0$. For $0<t\le1$ consider the parametric LP minimizing $h\ge0$ under
+\[
+ \mathbb E X_v=th,\qquad \mathbb E w_e\le\ell_e h,
+\]
+over probability distributions on the spin cube. Its value $h(t)$ is piecewise reciprocal-affine, of the form $a/(b+ct)$ with rational constants, with finitely many rational breakpoints (breakpoint values themselves are rational). There is a rational $\beta$ satisfying
+\[
+ 0\le\beta\le C,\qquad
+ C=\max\bigl(0,\max_{e:\ell_e\ {
+m odd}}(1/\ell_e-h_0)\bigr),
+\]
+where the maximum of the empty list may be omitted, such that for all sufficiently large odd integers $T$,
+\[
+ \delta(T\ell)=\frac{h_0}{T-\beta},\qquad
+ \chi_f(G_{T\ell})=2+\frac{2h_0}{T-\beta-h_0}.
+\]
+In particular
+\[
+ \chi_f(G_{T\ell})=2+\frac{2h_0}{T}
+ +\frac{2h_0(\beta+h_0)}{T^2}+O_{H,\ell}(T^{-3}).
+\]
+Both $h_0$ and $\beta$ are effectively computable by finite rational basis enumeration.
+\end{theorem}
+\begin{proof}
+For physical $t=1/T$ the optimum satisfies $h(t)=T\delta(T\ell)$. The LP at $t=0$ has optimum $h_0$ by spin symmetry. At $t>0$ it is feasible with the all-plus assignment and $h=1/t$, and compact since $h\le1/t$. Every feasible point has $h\ge h_0$.
+
+For the upper bound mix the symmetrized optimizer at zero with the all-plus assignment of weight $q=tH$. The common mean is $q$. On even edges the wrong probability decreases, and on odd edges it is bounded by
+\[
+ (1-q)\min(1,\ell_e h_0)+q\le\ell_e(h_0+Cq).
+\]
+Taking $H=h_0/(1-Ct)$ for sufficiently small $t$ makes $q\le1$ and $h_0+Cq=H$. The resulting mixture proves
+\begin{equation}\label{eq:bounds}
+ h_0\le h(t)\le\frac{h_0}{1-Ct},
+ \qquad h(t)\longrightarrow h_0.
+\end{equation}
+
+For the exact phases introduce a nonnegative slack for each edge inequality. The standard-form matrix has constant rational columns except for the sole $h$ column, affine in $t$. It has full row rank for every $t$: the slack columns isolate the edge rows, and the normalization and spin functions $1,X_v$ are linearly independent on the full spin cube. At $t>0$ the feasible set is bounded (including the slacks), so an optimum basic solution exists. For each possible basis its determinant is affine in $t$ (constant if $h$ is not basic); identically singular bases can be discarded. Cramer's rule gives each basic coordinate as a quotient of affine polynomials. Since $h\ge h_0>0$, $h$ must be basic in any feasible basic solution. Its Cramer numerator is constant because replacement of its column by the constant right-hand side removes the only variable column.
+
+There are finitely many bases. On an open interval excluding the finitely many zeros of nonzero denominator and numerator polynomials, every basis remains either feasible or infeasible. On these intervals compare the objective values of feasible bases by cross multiplication of fixed-sign denominators, producing affine comparison polynomials. Partitioning at all their nonidentically-zero rational roots gives a finite subdivision of $(0,1]$ on which a single reciprocal-affine function is optimal on each open interval. At the rational breakpoints solve the rational LP directly. In the first interval adjacent to zero, the limit in \eqref{eq:bounds} is strictly positive and finite, so the constant numerator and denominator's constant term are nonzero, and the ratio can be written $h_0/(1-\beta t)$. The same bounds give $0\le\beta\le C$; the rationality follows from the rational basis coefficients. Substitution $t=1/T$ gives both exact identities and expansion. This argument supplies effective enumeration, not a polynomial bound in unrestricted base size.
+\end{proof}
+
+In particular, for uniform odd subdivisions with $\ell_e=1$ the leading constant is
+\[
+ \lim_{T\to\infty,\ T\ {
+m odd}}T(\chi_f(G_T)-2)
+ =2\bigl(1-1/x(H)\bigr),\qquad 0\le\beta\le1/x(H).
+\]
+The exact leading term thus comes from the fractional cut-covering parameter, rather than just the older upper bound based on $\chi_f(H)$.
+
+\section{Complete graphs: every odd uniform stretch}
+\begin{theorem}
+Let $H=K_n$, $n\ge3$, $\ell_e=1$, and $T$ a positive odd integer. For $T=1$, $\delta=1-2/n$. For $T>1$, select an integer $1\le k\le\lfloor n/2\rfloor$ and $0\le\delta\le1-2/n$ in a segment $k\le n(1-\delta)/2\le k+1$ consistent with the formula
+\[
+ a_k=\frac{2k(n-k-1)}{n(n-1)},\qquad
+ b_k=\frac{n-2k-1}{n-1},\qquad
+ \delta=\frac{a_k}{T-b_k}.
+\]
+There is a unique such value $\delta$ (adjacent segments may agree at a boundary). Then $\chi_f(G_T)=2/(1-\delta)$. The eventual phases in Theorem~\ref{thm:phase} take the explicit values
+\[
+ \begin{array}{c|c|c|c}
+ &h_0&\beta&\text{valid once }T\ge\vphantom{\dfrac{A}{B}}\\\hline
+ n\text{ odd}&(n-1)/(2n)&0&(n-1)/2\\
+ n\text{ even}&(n-2)/(2(n-1))&1/(n-1)&[n(n-2)+4]/[4(n-1)]
+ \end{array}
+\]
+where equality at a segment boundary is allowed.
+\end{theorem}
+\begin{proof}
+Average the endpoint law by vertex permutations. If the subset of negative spins has size $j$, the probability of differing spins on a given edge is $2j(n-j)/(n(n-1))$. The common mean fixes the expected size $s=n(1-\delta)/2$. Over integer $j$, the quadratic $j(n-j)$ is strictly concave; the extended chord through consecutive integers $k=\lfloor s\rfloor,k+1$ is a supporting upper line on the integer domain. Hence the maximal expected cut probability is attained by mixing these two sizes, uniformly conditional on size. Thus the minimal wrong probability is
+\[
+ 1-\frac{2[k(n-k)+(s-k)(n-2k-1)]}{n(n-1)}
+ =a_k+b_k\delta.
+\]
+As $\delta$ runs from zero to $1-2/n$, $s$ runs from $n/2$ to one. The continuous piecewise linear wrong probability has slopes between zero and one (at an even central endpoint use the left-in-$s$ chord). For $T>1$ the difference $T\delta$ minus this wrong probability is strictly increasing; it is negative at zero and nonnegative at $1-2/n$. Its unique zero gives the exact LP optimum. $T=1$ is the original complete graph. For $n=2m+1$ the central segment $k=m$ has $a_k=(n-1)/(2n)$ and $b_k=0$. The condition $s\ge m$ is $\delta\le1/n$, yielding the stated threshold. For $n=2m$ the central segment $k=m-1$ has $a_k=(n-2)/(2(n-1))$ and $b_k=1/(n-1)$; the condition $\delta\le2/n$ gives $T\ge[n(n-2)+4]/[4(n-1)]$. This proves all formulas.
+\end{proof}
+
+For $n=3$ this recovers the ordinary odd-cycle law. For $K_4$ one gets $\chi_f(G_T)=2+2/(3T-2)$ at all positive odd $T$. For every $n\ge4$ the leading coefficient $2h_0$ is strictly less than $2(1-2/n)$. The latter is the coefficient from the upper bound of Hajiabolhassan--Taherkhani \cite[Theorem 3]{HT}, which here becomes
+\[
+ 2+\frac{2(1-2/n)}{T-(1-2/n)}.
+\]
+Their example of $K_{10}$ subdivided with length three already establishes that the bound can be strict; we make no claim to discovering that fact. Our formulas give exact values across every odd stretch for every complete graph.
+
+The results apply to specified subdivided graphs, not arbitrary graphs of bounded treewidth and odd girth. No claim about the full extremal function or source planar Kneser conjecture is made.
+\begin{thebibliography}{9}
+\bibitem{CMNN} M. Chen, G. MacGillivray, R. Naserasr and S. Nasserasr, \emph{Homomorphism bounds and the fractional chromatic number of partial $t$-trees}, arXiv:2612.50640v1 (2026). \url{https://arxiv.org/abs/2612.50640v1}.
+\bibitem{PU} A. Pirnazar and D. H. Ullman, \emph{Girth and fractional chromatic number of planar graphs}, J. Graph Theory 39(3) (2002), 201--217.
+\bibitem{HT} H. Hajiabolhassan and A. Taherkhani, \emph{On coloring properties of graph powers}, arXiv:1104.4411v1 (2011), Theorems D and 3. \url{https://arxiv.org/abs/1104.4411v1}.
+\bibitem{Samal} R. \v{S}\'{a}mal, \emph{Cubical coloring -- fractional covering by cuts and semidefinite programming}, Discrete Math. Theor. Comput. Sci. 17(2) (2015), arXiv:0911.2589v3. \url{https://arxiv.org/abs/0911.2589v3}.
+\end{thebibliography}
+\end{document}
