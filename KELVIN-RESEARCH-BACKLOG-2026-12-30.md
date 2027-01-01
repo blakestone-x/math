@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 12:33 UTC
+
+Latest internal-audit index #1235, plus the new joint inverse spectral-identifiability and generic Clifford center-cover companions. Preserve the historical inventory below; these are routing priorities, not a list of established theorems. Scores /100: significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5. Exact primary/source versions, 90-day and older literature, full related canonical TeX bibliography and live WRS/Hexagon checks required. The identical He retained-width theorem and same-repository fixed-strength Lee–Yang edge converse and Vorobeva pointwise criterion are stopped, not research counts.
+
+| Rank | Distinct scope | Score | Routing decision |
+|---:|---|---:|---|
+| 1 | Kabbaj nonquadratic Koszul numerical rigidity beyond AS-Gorenstein | 96 (20+19+14+14+9+10+5+5) | Source dependency transfer independently audited; exact final fidelity and primary gate. |
+| 2 | Cao moduli-space arbitrary quasi-isometry obstruction, punctured cases | 94 (20+18+14+14+9+10+4+5) | Check metric hypotheses and prior; distinguish source identity-map result. |
+| 3 | Enache even resonance families and two-block bifurcation classification | 92 (20+15+14+14+9+10+5+5) | Exact source linearization, invariant branches, coefficients and distinctness; no proof claim yet. |
+| 4 | Wawrzyniak small excluded-clique-minor extremal quotient/deficit transfer | 91 (18+19+14+14+8+9+4+5) | Material partial K6 question; exact profile only for edge-extremal quotient, explicit unrestricted bound. |
+| 5 | Sun Lee–Yang completely-positive Gaussian allocation | 88 (19+16+13+13+8+10+4+5) | Distinct sufficient tilt certificate vs known CP matrix threshold and fixed-strength graph iff; hold for exact source and cold gates. |
+| 6 | Alderson net completion subcubic deficiency | 87 (20+11+13+14+9+10+5+5) | Structural use of true parallel-class intersections; stop if only old pseudonet estimates. |
+| 7 | Seoane–Sepúlveda unrestricted hyperplane all-even R3 | 88 (19+12+13+15+9+10+5+5) | Need new higher-plane parity invariant, not solved line-even variant. |
+| 8 | Rank-three Emde–Boas exact zero sums | 86 (19+12+13+14+9+10+5+4) | Structural compensation for arbitrary matching deficit, not repeated finite case sweeps. |
+| 9 | Freeman unrestricted seven-vertex inscribed surface-area maximum | 86 (20+10+13+14+9+10+5+5) | New coupled cap/base deficit mechanism; older edgewise attempts fail. |
+| 10 | Aliaga positive-measure Lipschitz-free equivalence | 83 (18+12+12+14+8+10+5+4) | Genuine primal decomposition/operator obstruction, not prior dual density blow-up. |
+
+Current reservations are source-scope metadata only; unfinished proofs remain private. Feng strict TV quotient remains unresolved (numerical screens not proof). Recent completed scopes in Fathom and other lanes must always be rechecked against actual main before expensive proof work. No reproductions or claims of absolute priority.
+
 ## Frontier checkpoint — January 1, 2027, 11:25 UTC
 
 Latest verified numbered #1215, with complete Riesz dimension assertion, exact diameter-five MaxLA and weighted all-fixed-minor EPTAS, Suzuki classification, and list-aware exact quota soft-CSP scheme. Prior gates and independently audited scope only; no external priority or acceptance claim. This is a routing shortlist, not proof status. Scores are provisional (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5).
