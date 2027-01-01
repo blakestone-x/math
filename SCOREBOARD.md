@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Greedy row 35 and all first collisions](Golden-permutation-patterns/row-35-global/README.md)** · 1 January 2027. The unique A371822 winner has 26,966,286,343 distinct nonempty subsequences up to standardization, a lead of 30,492,379. For A371823, all 595 two-deletion patterns are distinct. At six deletions the first three collisions are given explicitly.
+
 **[Verified packed scans for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Machine.pdf)** · 1 January 2027. Lean checks packed PAY in the adaptive search and proves a superlinear scalar expansion on cliques. The full RAM proof remains open.
 
 **[Fourier zeros under rotational symmetry](Geometry/FourierZeros-RotationalSymmetry-20270101/README.md)** · 1 January 2027. For centrally symmetric convex bodies of fixed planar area admitting a rotation of order at least eight, the regular dodecagon is the unique maximizer up to rotation across that class. The proof is global within the class. Lower rotational orders remain open here.
