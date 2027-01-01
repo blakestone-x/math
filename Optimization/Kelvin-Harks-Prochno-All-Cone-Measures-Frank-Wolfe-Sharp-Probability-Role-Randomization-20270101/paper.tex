@@ -1,0 +1,587 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\conv}{conv}
+\title{Frank--Wolfe dynamics on non-Gaussian random polytopes:\\all cone measures, supercritical aspect ratios, and sharp probability scales}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Harks and Prochno asked whether their simultaneous Frank--Wolfe accuracy
+and vertex-visit estimates for Gaussian polytopes extend to independent
+samples from cone measure on the unit $\ell_p$ sphere. We prove this for
+every fixed $1\le p\le\infty$ and every fixed aspect ratio $\lambda>2$,
+with failure probability at most $\exp(-c d^{\min(p,2)/2})$.
+For $p<2$, this matches the order of the exponent of their existing
+unconditional obstruction. Our result includes nonsymmetric strongly
+monotone linear operators, arbitrary exact minimizer selections,
+pointwise lower bounds for vertex selections through time $d$, and
+visit bounds in every window. More generally, the conclusions hold for
+independent-coordinate symmetric log-concave scalar laws, with a
+stretched exponential bound improved by the product concentration
+exponent. The main transfer combines the robust orthant margin of
+Oymak--Tropp with the off-diagonal sparse Gram estimate of
+Adamczak--Litvak--Pajor--Tomczak-Jaegermann. A random assignment of two
+column roles converts the latter into a bound on disjoint rectangles
+for an arbitrary deterministic matrix; a dyadic decomposition then
+controls all ordered triangular Gram matrices at once.
+\end{abstract}
+
+\section{Problem and results}
+Let $m=\lceil\lambda d\rceil$, with $\lambda>2$ fixed, and write
+$X=[X_1,\ldots,X_m]\in\R^{d\times m}$, $K_X=\conv\{X_i:1\le i\le m\}$.
+Fix a deterministic real $d\times d$ matrix $A$ satisfying
+\begin{equation}\label{eq:A}
+ S=(A+A^\top)/2\succeq I,\qquad \norm A_{\rm op}\le L,\qquad L\ge1.
+\end{equation}
+The variational inequality seeks $x_*\in K_X$ with
+$\ip{Ax_*}{v-x_*}\ge0$ for all $v\in K_X$. If $0\in K_X$, its
+unique solution is $0$. Consider the iteration
+\begin{equation}\label{eq:FW}
+ v_j\in\arg\min_{v\in K_X}\ip{Ax_j}{v},\qquad
+ x_{j+1}=\frac{j x_j+v_j}{j+1},\qquad x_0\in K_X.
+\end{equation}
+The oracle may choose any exact minimizer, with arbitrary dependence on
+the input and past calls. A vertex oracle always selects a vertex.
+Almost surely distinct columns in our ensembles are noncollinear for
+$d\ge2$, so counting vertex labels is unambiguous even after positive
+radial rescaling. Write $\kappa(\mathbf x)=\sup_{k\ge1}k\norm{x_k-x_*}$,
+and let $\kappa_{\rm FW}(K_X,A)$ be its supremum over all runs, including
+all initial points. Let $N_i(t,k)$ count visits to column $i$ in the
+window of $k$ calls starting at time $t$, and $V(t,k)$ count distinct
+vertices in that window.
+
+Harks--Prochno \cite{HP} prove a simultaneous sharp-order theorem for
+$X_i\sim N(0,I_d/d)$. Their Section 8 (Other distributions) asks whether
+Theorems B and C extend to independent cone-measure points on
+$\partial B_p^d$. They also establish a probability obstruction for
+$1\le p<2$, leaving open whether all the distance and visit estimates
+hold with probability tending to one and whether the stretched
+exponential obstruction is sharp in probability order.
+
+For a symmetric variance-one log-concave scalar density $\xi$, let $Z$
+have independent entries with that density, and put $X=Z/\sqrt d$.
+For $q\in[1,2]$, say $\xi$ satisfies product concentration of order $q$
+if there exist $a,b>0$ such that for every integer $n$ and every measurable
+$E$ with $\xi^{\otimes n}(E)\ge1/2$,
+\begin{equation}\label{eq:concentration}
+ \xi^{\otimes n}(E+tB_2^n)\ge1-b\exp(-a t^q)\qquad(t\ge1).
+\end{equation}
+Every symmetric nondegenerate log-concave scalar law satisfies this with
+$q=1$; the generalized Gaussian laws below have stronger concentration.
+
+\begin{theorem}[Independent-coordinate ensembles]\label{thm:main}
+Fix $\lambda>2$, $L\ge1$, and a symmetric variance-one log-concave scalar
+density $\xi$ satisfying \eqref{eq:concentration} for $q\in[1,2]$.
+For all sufficiently large $d$, with probability at least
+$1-\exp(-c d^{q/2})$, simultaneously:
+\begin{enumerate}
+\item $0\in\operatorname{int}K_X$. Every run of \eqref{eq:FW} satisfies
+$\norm{x_k}\le C\min\{k^{-1/2},\sqrt d/k\}$ for all $k\ge1$.
+\item Every vertex-oracle run satisfies
+\[
+ \norm{x_k}\ge c k^{-1/2}\quad(1\le k\le d),\qquad
+ c\sqrt d\le\kappa(\mathbf x)\le\kappa_{\rm FW}(K_X,A)\le C\sqrt d.
+\]
+\item Every window of every vertex-oracle run satisfies
+\begin{align*}
+ \max\{k,k^2/m\}&\le\sum_i N_i(t,k)^2\le C(k+k^2/d),\\
+ c\min\{k,d\}&\le V(t,k)\le\min\{k,m\}.
+\end{align*}
+for all integers $t\ge0$, $k\ge1$.
+\item For any run, every probability-vector representation $x_k=Xp$ has
+$\#\supp p\ge c\min\{k,d\}$. The section radius
+$w(X)=\sup\{\norm b_2:b\in\ker X,\ \norm b_1\le1\}$ is comparable to
+$d^{-1/2}$ and to $c_{d+1}(\mathrm{id}:\ell_1^m\to\ell_2^m)$,
+the corresponding Gelfand number. The Frank--Wolfe constants in part 2
+are consequently comparable to $1/w(X)$.
+\end{enumerate}
+The positive constants depend only on $\lambda,L$ and the law and its
+concentration parameters, not on the deterministic $A$ satisfying
+\eqref{eq:A}.
+
+For any fixed $0<u\le v$, all conclusions except the pointwise lower
+estimate at every $1\le k\le d$ also hold simultaneously after replacing
+$X$ by $Y=X\diag(t_i)$ with arbitrary $u\le t_i\le v$,
+even selected after sampling (constants and good event may depend on
+$u,v$). The pointwise lower estimate holds as well if
+$\max_i|t_i/t-1|\le\eta$ for some $t\in[u,v]$ and sufficiently small
+fixed $\eta>0$.
+\end{theorem}
+
+\begin{theorem}[All cone measures]\label{thm:cone}
+Fix $1\le p\le\infty$, $\lambda>2$, and $L\ge1$. Let $\Theta_i$ be
+independent cone-measure points on $\partial B_p^d$ and put
+$Y_i=\Theta_i/b_{p,d}$, where $b_{p,d}^2=\E\norm{\Theta_i}_2^2$.
+All conclusions 1--4 of Theorem \ref{thm:main} hold for $Y$ with probability
+at least $1-\exp(-c d^{\min(p,2)/2})$, interpreting $\min(\infty,2)=2$.
+For $1\le p<2$ the order $d^{p/2}$ of the exponent is optimal for an
+unconditional upper-bound event valid for all runs, by the obstruction
+in \cite[Section 8]{HP}; for $p\ge2$, the order $d$ is optimal for the
+joint event containing interiority, by Wendel's formula \cite{Wendel}.
+\end{theorem}
+
+Our probability bounds are for each deterministic $A$, not one selected
+after the data. We do not address the separate question in \cite[Section
+8]{HP} of exponential-in-$d$ failure bounds conditional on bounded
+maximal column radius for $p<2$, or their arbitrary bounded-ratio
+pointwise lower bound and transition profile questions. The normalized
+Euclidean sphere ($p=2$) is already covered by their results.
+
+\section{Scalar tools}
+Talagrand's two-level concentration theorem \cite{Tal} is stated in
+\cite[Eq.~(4.3), Section 4.2]{Gozlan}: for the density proportional to
+$\exp(-|x|^p)$, $1\le p\le2$, the product law satisfies
+\[
+ \mu^{\otimes n}(E+\sqrt r B_2^n+r^{1/p}B_p^n)\ge1-b e^{-a r}
+ \quad(\mu^{\otimes n}(E)\ge1/2).
+\]
+Since $B_p^n\subset B_2^n$, this implies \eqref{eq:concentration}
+with $q=p$, by taking a sufficiently small constant multiple of $t^p$
+for $r$. Variance normalization changes only constants.
+For a symmetric log-concave density $f$ with distribution function
+$F$, the increasing quantile map $T$ from symmetric standard exponential
+to $f$ is Lipschitz. Indeed log-concavity of $1-F$ gives an increasing
+hazard $f/(1-F)$, so for positive arguments
+$T'(x)=(1-F(T(x)))/f(T(x))\le1/(2f(0))$ almost everywhere.
+Integrate on compact intervals, then use symmetry. The map on product
+coordinates is Euclidean Lipschitz, transferring the exponential
+concentration property. A Lipschitz image of a Gaussian likewise has
+$q=2$ by Gaussian isoperimetry.
+
+The scalar law has an exponential moment. Centeredness implies
+$\E e^{s\xi}\le e^{Cs^2}$ for $|s|\le s_0$. Independence gives the
+same near-zero mgf bound for any unit Euclidean linear combination of
+independent copies, since $|s b_i|\le s_0$ for $\norm b_2=1$.
+Thus the one-dimensional projections of $Z_i$ have uniformly
+bounded $\psi_1$ norm (defined by exponential absolute moments).
+The property \eqref{eq:concentration} gives tails
+$C\exp(-c t^q)$ about a median for any $1$-Lipschitz real function of
+the raw entries. Since $\E\norm{Z_i}_2^2=d$ and the deviation from a
+median has bounded second moment, the median of $\norm{Z_i}_2$ is
+$\sqrt d+O(1)$. A union bound over $m=O(d)$ gives
+\begin{equation}\label{eq:norm}
+ \tfrac12\le\norm{X_i}_2^2\le2\quad(1\le i\le m)
+\end{equation}
+with failure at most $Ce^{-c d^{q/2}}$.
+
+We also need a uniform very-small-ball bound. A unit Euclidean linear
+combination of independent copies of $\xi$ has a symmetric
+log-concave density of variance one, by preservation of log-concavity
+under convolution and scaling. Its density maximum $M$ is universally
+bounded: let $a$ be its first half-maximum point on the positive
+axis, or endpoint of support if reached first. Then $a\le1/M$ by
+integration. Log-concavity bounds the density for $x\ge a$ by
+$M2^{-x/a}$ (or zero beyond the support). Integrating $x^2$ on the
+positive half-line gives variance at most $CMa^3\le C/M^2$.
+Consequently the coordinates of $Zb/\norm b_2$ are independent with
+uniformly bounded densities for each fixed nonzero $b$.
+The Euclidean ball volume bound gives
+\begin{equation}\label{eq:small}
+ \Pp\{\norm{Xb}_2\le a\norm b_2\}\le(C_1a)^d,
+ \qquad b\ne0,\ a>0.
+\end{equation}
+
+\section{Sparse geometry and robust inradius}
+The exact off-diagonal Gram theorem needed in the proof is the following.
+
+\begin{lemma}[Adamczak--Litvak--Pajor--Tomczak-Jaegermann]\label{lem:ALPT}
+Let $W_i\in\R^d$, $1\le i\le m$, be independent vectors whose projections
+on unit directions have $\psi_1$ norms at most $\psi$. Define
+\[
+ B_\ell^2(W)=\sup_{\norm b_2=1,\ \#\supp b\le\ell}
+ \left|\norm{\textstyle\sum_i b_i W_i}_2^2-\sum_i b_i^2\norm{W_i}_2^2\right|.
+\]
+If $0<\theta<1/4$ and $\ell\log^2(2m/(\theta\ell))\le\theta^2d$,
+then for $K,K'\ge1$,
+\[
+ \Pp\{B_\ell^2(W)>C(\psi K+K')^2\theta d\}
+ \le e^{-c K\sqrt\ell\log(2m/(\theta\ell))}
+ +\Pp\{\max_i\norm{W_i}\ge K'\sqrt d\}.
+\]
+\end{lemma}
+This is \cite[Theorem 3.2 and Eq.~(3.2)]{ALPT}, with their $r=1$.
+The columns need neither be identically distributed nor isotropic.
+Only the off-diagonal Gram part is estimated.
+
+Apply the lemma to $W=Z$, choosing small fixed $\theta>0$ and then
+$\ell=\lfloor\delta_1d\rfloor$ for sufficiently small fixed $\delta_1>0$.
+With fixed $K,K'$ we can ensure the normalized off-diagonal bound is
+at most $1/8$ and the lemma's size condition holds. By \eqref{eq:norm},
+with probability tending to one,
+\begin{equation}\label{eq:RIP}
+ \tfrac12\norm b_2\le\norm{Xb}_2\le2\norm b_2
+ \quad(\#\supp b\le\ell).
+\end{equation}
+Partition any coefficient vector into at most $\lceil m/\ell\rceil$
+blocks of size $\ell$ to obtain $\norm X_{\rm op}\le M$ for a fixed
+$M$. For $b\in\ker X$, arrange its coordinates in decreasing magnitude
+in consecutive blocks $I_j$ of size $\ell$. Then
+$\norm{b_{I_1}}_2\le4\sum_{j\ge2}\norm{b_{I_j}}_2$ while
+$\sum_{j\ge2}\norm{b_{I_j}}_2\le\norm b_1/\sqrt\ell$.
+Thus $w(X)\le5/\sqrt\ell$. Conversely any $d+1$ columns are dependent,
+giving $w(X)\ge1/\sqrt{d+1}$. The same lower bound holds for the
+section radius of any subspace of codimension at most $d$, by
+intersection with a fixed coordinate subspace of dimension $d+1$.
+This gives the Gelfand-number comparison, using the same section
+mechanism as \cite{HP}.
+
+For the inradius we require the full range $\lambda>2$. We use the
+Range Avoids Polar (RAP) bound of Oymak--Tropp
+\cite[Corollary 17.1 and Eq.~(17.3)]{OT}. Specifically, for a closed
+convex cone $D\subset\R^m$ with polar $D^\circ$, and an $m\times d$
+matrix $\Phi$ satisfying their independent symmetric variance-one
+entry and fixed $r$-moment hypotheses ($r>4$), the functional
+\[
+ \inf_{\norm u_2=1}\dist(\Phi u,D^\circ)
+\]
+is at least their negative excess width for $D\cap S^{m-1}$ minus
+$o(\sqrt{m+d})$, with probability $1-o(1)$ when $m,d$ are proportional.
+The dimension condition $m+d\le\min(m,d)^{9/8}$ holds eventually.
+Take $\Phi=Z^\top$, $D=\R_+^m$, $D^\circ=\R_-^m$; the statistical
+dimension is $m/2$ and Eq.~(17.3) bounds the negative excess width
+from below by $\sqrt{m/2-1}-\sqrt d$. As $\lambda>2$, we obtain
+\begin{equation}\label{eq:RAP}
+ F(Z):=\inf_{\norm u_2=1}\norm{(Z^\top u)_+}_2\ge a_\lambda\sqrt d
+\end{equation}
+with probability tending to one. All scalar laws under study have
+finite moments of all orders. The functional $F$ is $1$-Lipschitz in
+Frobenius norm, since this holds for each unit $u$ before taking the
+infimum. A neighborhood of radius $a_\lambda\sqrt d/2$ in raw coordinates
+preserves the inequality with half the constant; by
+\eqref{eq:concentration} this gives failure $\le Ce^{-c d^{q/2}}$.
+
+For every unit $u$, $h_{K_X}(u)\ge F(Z)/\sqrt{dm}\ge c/\sqrt d$
+(the largest positive coordinate bounds its positive-part Euclidean
+norm divided by $\sqrt m$), and $\norm{X^\top u}_2\ge F(Z)/\sqrt d\ge c$.
+Together with the other estimates this gives
+\begin{equation}\label{eq:geom}
+ r w(X)B_2^d\subseteq K_X\subseteq R B_2^d,\qquad
+ \nu_X=\inf_{\norm u_2=1}\norm{X^\top u}_2\ge c,\qquad
+ \Xi_X=(1+\sqrt m\,w(X))/\nu_X\le G
+\end{equation}
+for fixed $0<r\le1$, $R,G\ge1$. In particular $X$ is onto and
+$0\in\operatorname{int}K_X$. The robust orthant-margin bound is a
+specialization of \cite{OT}, not a new universality theorem.
+
+\section{Ordered triangular bounds by role randomization}
+For deterministic $M_0$ with $\norm{M_0}_{\rm op}\le L$, and an ordered
+list $I$ of distinct column indices, let $P_I(X,M_0)$ have entries
+$\ip{M_0X_i}{X_j}$. Set
+\[
+ \tau_s(X,M_0)=\max_{|I|\le s}
+ \norm{\operatorname{strictUpper}(P_I(X,M_0))}_{\rm op}.
+\]
+
+\begin{lemma}\label{lem:tri}
+For every fixed $\varepsilon>0$ there is a power of two $p_0$ of order
+$d$, with $p_0\le d$, such that $\tau_{p_0}(X,M_0)\le\varepsilon/2$
+with probability tending to one and $\norm X_{\rm op}\le M$ there.
+The event $\tau_{p_0}(X,M_0)\le\varepsilon$ has failure probability at
+most $Ce^{-c d^{q/2}}$. Constants are uniform for deterministic $M_0$
+satisfying the prescribed norm bound.
+\end{lemma}
+
+\begin{proof}
+Independently of $X$, choose fair independent binary roles
+$\omega_i\in\{0,1\}$, and define raw columns
+$W_i=M_0 Z_i$ in role zero and $W_i=Z_i$ in role one. For each fixed
+assignment these are independent with projection $\psi_1$ norms
+bounded by a fixed $\psi$ depending on $L$ and the law. Put
+$\beta_\ell(X,\omega)=B_\ell^2(W)/d$.
+For disjoint nonempty $U,V$ with total size at most $\ell$ and unit
+coefficient vectors $a,b$ on them, let $a^0$ be $a$ restricted to role
+zero and $b^1$ be $b$ restricted to role one. Independence of distinct
+roles gives the exact identity
+\begin{equation}\label{eq:roles}
+ \tfrac14\ip{M_0 X_U a}{X_V b}
+ =\E_\omega\ip{d^{-1/2}W_U a^0}{d^{-1/2}W_V b^1}.
+\end{equation}
+Each absolute integrand is at most $\beta_\ell(X,\omega)$: the
+normalized off-diagonal Gram matrix restricted to the union of the
+supports is symmetric, so its operator norm is its maximal absolute
+unit quadratic form; both restricted coefficient norms are at most
+one. Thus
+\begin{equation}\label{eq:rect}
+ \max_{\substack{U,V\ne\varnothing,\ U\cap V=\varnothing\\
+                 |U|+|V|\le\ell}}
+ \norm{X_V^\top M_0X_U}_{\rm op}
+ \le 4\E_\omega\beta_\ell(X,\omega).
+\end{equation}
+This averaging applies even to a skew-symmetric $M_0$, and requires
+no union over the role assignments.
+
+Let $p_0$ be the largest power of two at most $\delta d$, where
+$\delta>0$ is small and fixed. At each dyadic size $\ell=p_0/2^j\ge2$
+set $\theta_\ell=(\ell/d)^{1/4}$. By taking $\delta$ small enough,
+$\theta_\ell<1/4$ and
+\[
+ (\ell/d)^{1/2}\log^2(2m d^{1/4}/\ell^{5/4})\le1,
+\]
+which is precisely the condition of Lemma \ref{lem:ALPT}.
+Choose $K'\ge2L$; its maximum-norm event is bounded by
+$\{\max_i\norm{Z_i}\ge2\sqrt d\}$, with exponentially small
+probability on the $d^{q/2}$ scale. Choose $K$ fixed and large:
+$x\mapsto\sqrt x\log(2m d^{1/4}/x^{5/4})$ is increasing on
+$[2,\delta d]$ for sufficiently small $\delta$, and its minimum is
+of order $\log d$. Thus Lemma \ref{lem:ALPT} gives, uniformly in
+these sizes,
+\[
+ \Pp_{X,\omega}\{\beta_\ell(X,\omega)>D_0\theta_\ell\}
+ \le2d^{-12}
+\]
+for fixed $D_0=C(\psi K+K')^2$ independent of $\delta$.
+Let $q_\ell(X)$ be the conditional probability of this event over
+the roles. Fubini and Markov's inequality give
+$\Pp_X\{\exists\ell:q_\ell(X)>d^{-2}\}\le O(d^{-10}\log d)$.
+On the event $\norm X_{\rm op}\le M$ from Section 3, for every
+role assignment we have $d^{-1/2}W=M_0 X P+X(I-P)$ with a
+coordinate projection $P$, so its operator norm is at most $(L+1)M$.
+Hence $\beta_\ell(X,\omega)\le2(L+1)^2M^2$ for every assignment.
+On the intersection of the good events,
+\[
+ \E_\omega\beta_\ell(X,\omega)
+ \le D_0(\ell/d)^{1/4}+2(L+1)^2M^2d^{-2}
+ \le D_1(\ell/d)^{1/4}.
+\]
+Here $M$ is fixed using the independent sparsity scale $\delta_1$
+before choosing $\delta$.
+
+Bisect any ordered list of $p_0$ columns, retain the upper-right
+rectangle, and repeat on the two diagonal squares. Every entry
+strictly above the diagonal belongs to exactly one rectangle.
+At each level rectangles have mutually disjoint row and column
+supports, so the level operator norm is the maximum of their
+norms. By \eqref{eq:rect}, summing these levels gives
+\[
+ \tau_{p_0}(X,M_0)\le4D_1\sum_{j\ge0}(p_0/(2^j d))^{1/4}
+ \le C D_1\delta^{1/4}.
+\]
+Shorter lists are included by completion and compression. This
+bound holds simultaneously for all list orders, and the dyadic
+decomposition is the one used in \cite[Lemma 5.1]{HP}.
+Taking $\delta$ sufficiently small proves the preliminary
+probability-tending-to-one estimate.
+
+If $\norm{Y-X}_F\le h\le M$, any list pairing matrix changes
+in Frobenius norm by at most
+$L(\norm X_{\rm op}+\norm Y_{\rm op})\norm{Y-X}_F\le3LMh$.
+Deleting entries only decreases the Frobenius norm, which dominates
+operator norm. Consequently the normalized Frobenius neighborhood
+of radius $h\le\min(M,\varepsilon/(6LM))$ of the preliminary good
+set has $\tau_{p_0}\le\varepsilon$. This is a neighborhood of radius
+$h\sqrt d$ in raw coordinates, so \eqref{eq:concentration} gives
+the claimed stretched exponential probability.
+\end{proof}
+In particular, the sparse Gram probability theorem itself is not
+asserted to provide the final exponential rate at small sparsities;
+conditional role averaging first yields a probability-tending-to-one
+set, then the neighborhood enlargement yields the correct rate.
+Both independence of the mixed-role columns for each fixed assignment
+and disjointness of the tested supports are essential.
+
+\section{Deterministic transfer to dynamics}
+We use two deterministic results from \cite{HP}. Proposition 4.2
+assumes $0<w\le1/\sqrt8$, $\Xi\le G$,
+$r wB_2^d\subset K\subset R B_2^d$,
+$\tau_{2s}(X,J)\le1/(8G^2)$, where $J=(A-A^\top)/2$, and
+$s\ge\delta w^{-2}$ for a fixed $\delta>0$. It gives
+$\norm{x_k}\le C\min\{k^{-1/2},1/(kw)\}$ for every run and
+$c/w\le\kappa(\mathbf x)\le\kappa_{\rm FW}\le C/w$ for vertex oracles.
+Their Lemma 4.3 assumes diagonal pairings in $[\alpha,\beta]$ with
+$0<\alpha\le\beta$, $\tau_{p_0}(X,A)\le\varepsilon_0(\alpha,\beta)$
+for $\theta d\le p_0\le d$, and an initial all-window bound
+$\norm{b_{[t,t+k)}}_2^2\le C_0(d+k^2/d)$. It improves that bound to
+$C_1(k+k^2/d)$.
+
+The preliminary good sets for sparse geometry, inradius, diagonal bounds,
+and the triangular lemma have intersection of probability tending to one.
+Sparse-isometry and norm inequalities survive sufficiently small fixed
+Frobenius perturbations with enlarged fixed constants; the margin
+functional and triangular matrices are stable as proved above.
+Take the minimum of the positive permissible normalized radii, and
+use \eqref{eq:concentration} to obtain a common good event with failure
+at most $Ce^{-c d^{q/2}}$. Constants in \eqref{eq:geom} and the diagonal
+bounds may be set before choosing the triangular threshold. In particular
+$\tau_s(X,J)\le\tau_s(X,A)$ by transpose and reversal.
+Use Lemma \ref{lem:tri} for $M_0=A$ with threshold small enough for
+both deterministic results. With $s=p_0/2$ of order $d$ and
+$w^{-2}\le d+1$, Proposition 4.2 applies, giving the upper estimate
+and constant comparison.
+
+The representation inequality \cite[Eq.~(26)]{HP} is
+\begin{equation}\label{eq:rep}
+ \norm b_2\le w(X)\norm b_1+\Xi_X\norm{Xb}_2.
+\end{equation}
+Indeed split $b$ orthogonally into its kernel component and its
+orthogonal complement. The latter has Euclidean norm at most
+$\norm{Xb}_2/\nu_X$, and its $\ell_1$ norm is at most $\sqrt m$ times
+that value; applying the section radius bound to the former proves
+\eqref{eq:rep}. For any representation $x_k=Xp$ by a probability
+vector, this gives $\norm p_2\le C(d^{-1/2}+k^{-1/2})$ and hence the
+support lower bound by Cauchy--Schwarz.
+
+Let $z_k=kx_k$ for $k\ge1$ and $z_0=0$. From \eqref{eq:FW},
+$z_k=\sum_{j=0}^{k-1}v_j$, even if $x_0\ne0$. For the count vector
+$b$ of a window, $Xb=z_{t+k}-z_t$. The constant bound gives
+$\norm{z_k}\le C\sqrt d$ for all $k$; \eqref{eq:rep} then gives
+$\norm b_2\le C(k/\sqrt d+\sqrt d)$, the initial bound for
+Lemma 4.3. The diagonal bounds and triangular threshold hold, so
+that lemma gives the required improved squared counts. The lower
+bounds follow from integrality and Cauchy--Schwarz, and
+$k^2\le V(t,k)\norm b_2^2$, $V(t,k)\le\min(k,m)$ give the visit
+bounds.
+
+For the pointwise lower estimate at every $1\le k\le d$, use
+\eqref{eq:small} and a union bound over the at most
+$\binom{m+d}{d}\le2^{m+d}$ nonnegative integer vectors of mass at most
+$d$. For sufficiently small fixed $a_0>0$, with failure at most
+$e^{-cd}$,
+\begin{equation}\label{eq:integer}
+ \norm{Xb}_2\ge a_0\norm b_2\qquad
+ (b\in\mathbb Z_{\ge0}^m,\ 1\le\textstyle\sum_i b_i\le d).
+\end{equation}
+For any actual prefix count vector of mass $k$, $\norm b_2^2\ge k$;
+division of $z_k=Xb$ by $k$ proves the lower bound.
+This is the count-vector argument of \cite[Eq.~(39)]{HP} with the
+general log-concave-sum small-ball bound replacing the Gaussian
+chi-square estimate.
+
+\subsection*{Radial scaling}
+For $Y=X\Lambda$, $\Lambda=\diag(t_i)$, $u\le t_i\le v$, comparison
+of weighted $\ell_1$ balls gives
+$(u/v)w(X)\le w(Y)\le(v/u)w(X)$ and $\nu_Y\ge u\nu_X$.
+Since all support functions of $K_X$ are positive on the unit sphere,
+$uK_X\subseteq K_Y\subseteq vK_X$. Strictly triangular pairing
+matrices are multiplied on both sides by the corresponding diagonal
+restriction of $\Lambda$, giving
+$\tau_s(Y,M_0)\le v^2\tau_s(X,M_0)$. Diagonal norms also change by
+fixed factors. Choose the original triangular threshold for the
+resulting constants in advance. These are the comparisons in
+\cite[Proposition 6.1]{HP}, which apply here on the common event
+for all choices of the scalings.
+
+For the pointwise lower estimate we instead require
+$\max_i|t_i/t-1|\le\eta$ for some $t\in[u,v]$. Then
+\[
+ \norm{Yb}_2\ge t\norm{Xb}_2-\norm X_{\rm op}\norm{(\Lambda-tI)b}_2
+ \ge t(a_0-M\eta)\norm b_2
+\]
+for the count vectors in \eqref{eq:integer}. Choose $\eta\le a_0/(2M)$
+and divide by $k$ for actual prefix counts. All these estimates
+permit adaptive scalings on the same event. This completes
+Theorem \ref{thm:main}.
+
+\section{Cone measure and probability sharpness}
+For finite $p\ge1$ let $\xi$ have the variance-standardized density
+proportional to $\exp(-a_p|x|^p)$. By generalized polar integration,
+$\Theta_i=Z_i/\norm{Z_i}_p$ has cone measure on $\partial B_p^d$.
+For $1\le p\le2$ we already have concentration of order $q=p$.
+For $p\ge2$, its increasing quantile transport $T$ from the standard
+Gaussian distribution $\Phi$ is globally Lipschitz. Its derivative
+is bounded on compact intervals; the one-dimensional tail asymptotics
+(from integration by parts) give
+\[
+ 1-\Phi(x)\sim\phi(x)/x,\qquad
+ 1-F(t)\sim f(t)/(a_pp t^{p-1}),\qquad
+ T(x)\sim(x^2/(2a_p))^{1/p}.
+\]
+Thus $T'(x)=\phi(x)/f(T(x))\sim x/(a_ppT(x)^{p-1})
+=O(x^{2/p-1})$, bounded as $x\to\infty$, and by symmetry on the
+other tail. Hence $q=2$. For $p=\infty$, use $\xi$ uniform on
+$[-\sqrt3,\sqrt3]$. Its Gaussian quantile map has bounded derivative
+$2\sqrt3\,\phi$; radial projection of uniform cube measure gives
+cone measure on its boundary.
+
+For finite $p$, $|Z_{ji}|^p$ is gamma with shape $1/p$ and common
+scale. The Dirichlet moment identity also used in \cite[Section 8]{HP}
+gives
+\[
+ b_{p,d}^2=d\frac{\Gamma(3/p)\Gamma(d/p)}
+                   {\Gamma(1/p)\Gamma((d+2)/p)}
+ \sim d/(d\E|\xi|^p)^{2/p}.
+\]
+By the gamma Chernoff bound, all sums $\norm{Z_i}_p^p$ are within any
+fixed relative accuracy of $d\E|\xi|^p$ with failure $Ce^{-cd}$.
+For $p=\infty$, $\norm{Z_i}_\infty\to\sqrt3$ in probability,
+and its probability of lying below $(1-\delta)\sqrt3$ equals
+$(1-\delta)^d$. Also $\norm{Z_i}_2^2/d\to1$ in probability while
+$\norm{\Theta_i}_2^2/d\le1$, so $b_{\infty,d}^2/d\to1/3$.
+In either case $Y_i=t_iX_i$, with
+\[
+ t_i=\frac{\sqrt d}{b_{p,d}\norm{Z_i}_p},
+\]
+and $\max_i|t_i-1|\le\eta$ for any fixed $\eta>0$ eventually with
+failure $Ce^{-cd}$. Applying the simultaneous near-identity radial
+scaling theorem gives the upper probability bound in
+Theorem \ref{thm:cone}.
+
+For $p<2$, Harks--Prochno already show in \cite[Section 8]{HP},
+using the cone-norm large deviation theorem of Kabluchko and
+coauthors, that for any fixed $C>1$ a column may have normalized
+norm exceeding $C$ with probability at least $\exp(-C'd^{p/2})$,
+on intersection with the event that the origin is in the hull.
+At $x_0=0$ a maximal-norm vertex can be chosen first, so the
+unconditional all-run upper bound with that constant fails already
+at $k=1$. We match their obstruction in exponent order, not the
+constant or the probability conditional on bounded column norms.
+For every cone measure, central symmetry and general position
+follow from the symmetric absolutely continuous unnormalized
+product law. Wendel's formula \cite{Wendel} gives probability of the origin
+outside the hull
+\[
+ 2^{-(m-1)}\sum_{j=0}^{d-1}\binom{m-1}{j}\ge2^{-(m-1)}
+\]
+since $m>d$. For $p\ge2$, the full event including interiority
+therefore cannot have a failure exponent of order greater than $d$.
+Both lower obstructions are classical or source-known.
+
+\section*{Attribution}
+The deterministic convergence and visit arguments, coefficient and
+integer count reductions, ordered dyadic decomposition, and radial
+comparisons are from \cite{HP}. The robust orthant margin is a direct
+specialization of \cite{OT}, the off-diagonal Gram theorem is
+\cite{ALPT}, and product concentration is \cite{Tal,Gozlan}. The new
+contribution is their non-Gaussian transfer to the full accuracy and
+visitation theorem, in particular the two-role reduction
+\eqref{eq:roles}--\eqref{eq:rect} and conditional expectation
+estimate at all dyadic support sizes. We found no exact overlap in the
+screened literature; we do not claim absolute priority or external
+acceptance.
+
+\begin{thebibliography}{99}
+\bibitem{HP} T. Harks and J. Prochno,
+\emph{High-Dimensional Geometry and Smoothed Complexity of Frank--Wolfe Dynamics},
+arXiv:2612.49211v1, December 30, 2026.
+\url{https://arxiv.org/abs/2612.49211v1}.
+\bibitem{ALPT} R. Adamczak, A. E. Litvak, A. Pajor, and N. Tomczak-Jaegermann,
+\emph{Restricted isometry property of matrices with independent columns and neighborly polytopes by random sampling},
+Constructive Approximation 34 (2011), 61--88. arXiv:0904.4723v1.
+\url{https://arxiv.org/abs/0904.4723v1}.
+\bibitem{OT} S. Oymak and J. A. Tropp,
+\emph{Universality laws for randomized dimension reduction, with applications},
+Information and Inference 7 (2018), 337--446. arXiv:1511.09433v3.
+\url{https://arxiv.org/abs/1511.09433v3}.
+\bibitem{Tal} M. Talagrand,
+\emph{The supremum of some canonical processes}, Amer. J. Math. 116 (1994), 283--325.
+\bibitem{Wendel} J. G. Wendel, \emph{A problem in geometric probability},
+Math. Scand. 11 (1962), 109--112.
+\bibitem{Gozlan} N. Gozlan,
+\emph{A characterization of dimension free concentration in terms of transportation inequalities},
+Ann. Probab. 37 (2009), 2480--2498. arXiv:0804.3089.
+\url{https://arxiv.org/abs/0804.3089}.
+\end{thebibliography}
+\end{document}
