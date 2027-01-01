@@ -43,3 +43,6 @@ These stops demonstrate why live source and repository gates matter; they are no
 ## Next measurement
 
 On subsequent flagship targets, record assignment start, frozen candidate time, first independent bridge and audit acceptance/rejection when observable. Compare matched domains/target difficulty and resource availability. Track meaningful transfers and duplicate stops, not nominal commits. Avoid claiming statistical improvement until a suitable comparison exists.
+
+## 2027-01-01 11:25 UTC — observed duplicate stops and mechanism transfer
+The exact-commit novelty preflight was published and regression-tested at [12ef590b](https://github.com/blakestone-x/math/blob/12ef590b1b62fea0086438140aaece22d33c0812/tools/KELVIN-PRIOR-PREFLIGHT.md). In the current cycle, direct live category/tree screening stopped two plausible source leads before substantial proof effort: Dung–Hien 2612.48170 already had two stronger Kelvin packages; Fang–Yang PSL2 already had an exact all-prime-powers classification. Reallocation produced a distinct Suzuki classification and other new work. The weighted MaxLA separator-LP scheme was reused for exact-group-quota list-aware soft CSP (two independent audits and 36 exact finite test fixtures). These are observed events, not a controlled comparison or proven speed-up; actual token usage and counterfactual durations unknown.

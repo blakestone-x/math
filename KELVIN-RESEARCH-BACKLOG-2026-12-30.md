@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 11:25 UTC
+
+Latest verified numbered #1215, with complete Riesz dimension assertion, exact diameter-five MaxLA and weighted all-fixed-minor EPTAS, Suzuki classification, and list-aware exact quota soft-CSP scheme. Prior gates and independently audited scope only; no external priority or acceptance claim. This is a routing shortlist, not proof status. Scores are provisional (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5).
+
+| Rank | Next research scope | Score | Routing decision |
+|---:|---|---:|---|
+| 1 | Li fixed-component opaque barriers, interior/external all dimensions | 95 (20+19+14+14+9+10+4+5) | Exact semialgebraic geometric reduction and polynomial finite witness bound; audit before publishing, not numeric square k=4 claim. |
+| 2 | Kryvonos–Matzke broader inward-ball Fourier energy tail and curved charge exclusion | 94 (20+18+14+14+9+10+4+5) | Two independent audited general extensions; complete exact final prior and fidelity. |
+| 3 | MaxLA bounded rank-/clique-width dense EPTAS | 94 (20+18+14+14+9+10+4+5) | Balanced rank decomposition and type-count geometric rounding, unweighted scope; full final checks. |
+| 4 | Small Ree single-class subgroup tiling complete classification | 92 (19+18+14+14+9+9+4+5) | Dual audited principal series proof; final primary and fidelity gate. |
+| 5 | Moameni–Temgoua common radial skew-constrained optimal transport | 92 (19+18+14+14+8+10+4+5) | All feasible boundaries and interior analytic multipliers; exact final and prior. |
+| 6 | Kaperonis ray ring derived/category and cycle-purity classification | 91 (19+17+14+14+8+10+4+5) | Dual audited equivalence including VNR base; final fidelity. |
+| 7 | Seoane–Sepúlveda strong hyperplane all-even R3 | 88 (19+12+13+15+9+10+5+5) | Higher plane-cycle relation parity remains real obstruction, no duplicate line-even variants. |
+| 8 | Hegedűs/Stark measurable error threshold on arbitrary linear order | 88 (18+17+13+13+8+10+4+5) | Product/Baire and countable palette vs standard Borel encoding; fresh prior and cold. |
+| 9 | Rank-three Emde–Boas zero sums | 86 | Structural compensation, no repeated finite enumeration. |
+| 10 | Aliaga positive-measure Lipschitz-free equivalence | 83 | Primal decomposition, not known dual density blow-up. |
+
+Stopped exact Dung–Hien and PSL2 duplicates, no standalone reproduction. All unresolved/candidate work remains private until source and independent gates; no raw internal proofs in routing table.
+
 ## Frontier checkpoint — January 1, 2027, 10:11 UTC
 
 Latest numbered audited index #1200; prior 19 numbered contributions and seven substantive companions recorded in the index and completed in their stated scope. The following is a routing shortlist, NOT a list of established new theorems. Preserve historical inventory of at least 50 opportunities below. Scores are provisional routing judgments (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5). Current actual-source and canonical category/archive gates before proof, rolling 90 days plus older author and sibling work, and renewed prior checks immediately before publication remain mandatory.
