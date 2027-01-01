@@ -1,6 +1,6 @@
 # Packed spanning-tree congestion on compact decompositions
 
-**[Verified compression and a lower bound for spanning-tree congestion search](Unified-20261231/Jump.pdf)** · 1 January 2027. Lean verifies cached jumps and an adaptive choice of rounding. An alternating cograph forces superlinear rebuilding in this variant. A separate [verified online cache](Unified-20261231/Root.pdf) skips whole mixed-price portions at the root and bounds lookup comparisons by 75N.
+**[Verified compression and a lower bound for spanning-tree congestion search](Unified-20261231/Jump.pdf)** · 1 January 2027. Lean verifies cached jumps and an adaptive choice of rounding. An alternating cograph forces superlinear rebuilding in this variant. A separate [verified online cache](Unified-20261231/Root.pdf) skips whole mixed-price portions at the root and bounds lookup comparisons by 75N. [Interior jumps](Unified-20261231/Inside.pdf) preserve every adaptive decision. Lean bounds packet preparation and directory work and proves that rebuilding the cotree at each precision costs (2N − 1)w visits on binary cotrees.
 
 **[Verified packed scans for spanning-tree congestion](Unified-20261231/Machine.pdf)** · 1 January 2027. Lean checks packed PAY in the adaptive search and proves a superlinear scalar expansion on cliques. The full RAM proof remains open.
 

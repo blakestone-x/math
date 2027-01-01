@@ -4,6 +4,33 @@
 
 The preprint combines the structural classification, sharp loss for quasi-stars, spider extension, packed algorithm, exact witness construction and engineering audit. It supersedes the earlier descriptions for the current solver. The problem is minimum spanning-tree congestion on simple, unweighted, connected graphs given a valid compact decomposition. The word-RAM result concerns a family of machines with logarithmic word size. The C++20 solver implements finite widths and input guards.
 
+## Interior jumps, shared packet records and an exact compiler count · 1 January 2027
+
+[Six-page supplement](Inside.pdf) · [TeX](Inside.tex) · [Lean replay](word-final.log) · [Differential tests](word-audit.log)
+
+**The eagerly rebuilding interpreter cannot run in linear time.** On every binary cotree its pricing compiler visits exactly (2N − 1)w nodes, where w is the bit length of N. This count holds even when every decision is cheap. The proof gives connected examples with an optimal answer, a linear directory charge and more than KN compiler visits for any fixed K. This finding concerns the pricing compiler used by the Lean reference search. It gives no problem lower bound and does not analyze the runtime of the C++ solver.
+
+The decision interpreter now generates mixed join and union portions in the interior of the tree. On a hit it can return success, return failure or jump straight to the remaining subtree with an exact continuation. Incoming partners may have arbitrarily many distinct support values. The new key uses eight clipped integers and five bits in addition to the steps. The return uses four signed integers. Given normalized color tails, a fixed number of samples suffices to form the key and recover a requested outgoing count.
+
+| Result | Checked scope |
+| --- | --- |
+| [InteriorKey](InteriorKey.lean), [NormI](NormI.lean), [ReturnI](ReturnI.lean) | Clipping preserves all exits. The returned red tail is the suffix maximum for the remaining prices. |
+| [JumpPlan](JumpPlan.lean), [VisitTree](VisitTree.lean), [SearchI](SearchI.lean) | Generate portions from actual prices, transfer the state and preserve the full adaptive transcript and minimum feasible pair threshold P. |
+| [InsideRAM](InsideRAM.lean), [InsideBound](InsideBound.lean), [TagBill](TagBill.lean) | For w ≥ 512 and b = ⌊w/512⌋, at most 10,240N requests and a paged directory charge at most 40,964N. A separate evaluator examines at most 2b steps per miss. |
+| [Splice](Splice.lean), [WordBank](WordBank.lean) | Concatenate encoded blocks with fixed-width operations. A cache with word keys and four word fields per return tag gives the same decisions. The executable simulates the store with a list. |
+| [RopeTower](RopeTower.lean), [SeedRope](SeedRope.lean), [CutRope](CutRope.lean), [RopeInvariant](RopeInvariant.lean), [RopeBudget](RopeBudget.lean), [RopeRun](RopeRun.lean) | Share the pricing records across levels. Every enumerated piece has mass at most b or is a singleton. Preparation, up to five enumerations and the paged directory have a combined partial charge at most 205,000N. |
+| [CompileBill](CompileBill.lean) | Instrument the consumer and prove the exact superlinear compiler count, including the same execution's answer and directory bound. |
+
+**What remains.** The pricing records and the portions selected by the decision interpreter are distinct. The reference consumer explicitly expands the records and rebuilds the code. A linear consumer must carry both uniform capacities with each step, account for fusions across parcel boundaries, and avoid rescanning the steps to build each key. It must also bound ordinary forks and implement and price the histogram samples, packed scans and tile updates. None of the partial charges is a count of all RAM instructions. The formal optimization target here is P. The reduction to graph congestion and witness extraction are separate.
+
+~~~sh
+bash check-inside.sh /tmp/stc-inside
+bash check-dyadic.sh /tmp/stc-reference
+python3 audit_inside.py /tmp/stc-inside /tmp/stc-reference 10 96
+~~~
+
+The [executable](InsideCLI.lean) takes a capacity followed by one postfix decomposition per line. The [audit](audit_inside.py) uses synthetic word widths of 58b + 209 at b = 0, 1, 3, 8 and 32. It compares each decision against the previous Lean transcript and explicit graph matching. It also checks optimality at unit precision and several cost invariants. The zero-capacity run disables jumps. These are semantic and accounting tests. The projected tail functions and sparse directory in the executable do not provide a machine timing benchmark.
+
 ## Generated mixed-price portions at the root · 1 January 2027
 
 [Three-page supplement](Root.pdf) · [TeX](Root.tex) · [Lean replay](root.log) · [Comparison at five capacities](root-audit.log) · [Later-exit regressions](chain-audit.log)
@@ -19,7 +46,7 @@ There are two selectable paths. The first derives the nine bands and eighteen co
 | [RootMemo](RootMemo.lean), [RootSearch](RootSearch.lean) | Generate the keys online and preserve the entire adaptive packet transcript and optimum at any capacity. |
 | [RootBill](RootBill.lean), [KeyBill](KeyBill.lean) | At most 5w requests and 75N key comparisons in the actual sparse lookup. At w ≥ 512 with b = ⌊w/512⌋ the paired address fits one word. A BitVec lookup preserves the returned answer and exact comparison count. |
 
-**The complete word-RAM bound remains open.** The new results apply at the root. The implementation still inspects the suffix to prepare each key and may fall back to a full decision. The most useful extension would maintain summaries across levels and handle an interior portion entered with several distinct support values. That needs a projected state and a verified return to the full histogram. The rebuilding lower bound below applies to a separate optimizer.
+**Scope of the root supplement.** These results apply at the root. The implementation still inspects the suffix to prepare each key and may fall back to a full decision. The interior supplement above extends the state and proves the return to the full histogram. The rebuilding lower bound below applies to a separate optimizer.
 
 ~~~sh
 bash check-root.sh /tmp/stc-root

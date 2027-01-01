@@ -1,0 +1,122 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173553}\definecolor{accent}{HTML}{00685B}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Interior jumps for ordered matching}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Verification supplement}
+\fancyhead[R]{\small\color{accent}Preprint \quad 1 January 2027}
+\fancyfoot[L]{\small\color{ink}Spanning-tree congestion on compact decompositions}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\lab}[1]{\textbf{\color{accent}#1.}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries Interior jumps for ordered matching\\on compact graph decompositions\par}
+{\large\color{accent}Exact transitions, cache accounting and the cost of compilation\par}
+Blake Stone research repository \quad AI-assisted preprint for review
+
+\sect{1\quad Result and scope}
+Fix a connected typed decomposition of order $N$. Write $w=1+\lfloor\log_2 N\rfloor$. The optimization target is the minimum feasible pair threshold $P$ of the consolidated preprint, Section 6. The conversion to spanning-tree congestion, exceptional graphs and witness recovery are separate questions. We use the earlier price schedule in which a packet on a path can have one price for each operation.
+
+\lab{Theorem 1} An interior portion consisting of uniform sides at join price $H$ and union price $L$ can be evaluated against arbitrary incoming partners. Here $L\le H$ and the prices in the module lie in $[L,H]$. The computation may answer either way or continue. On continuation a four-integer summary recovers the outgoing support tail at every threshold. Starting from normalized counts, a constant number of tail samples prepares the numerical state. Three fixed boundary samples and one moving sample suffice to recover any outgoing red tail count. No bound on the number of distinct incoming support values is required.
+
+\lab{Theorem 2} The adaptive interpreter of \code{SearchI} generates its own portions, executes these transitions at arbitrary depths and returns the full decision transcript of the earlier optimizer, hence the minimum feasible $P$. For $w\ge512$ and $b=\lfloor w/512\rfloor$, it makes at most $10{,}240N$ portion requests. Directory initialization, lookups, page allowances and one unit per side of miss capacity together cost at most $40{,}964N$ in the specified model. The count is derived from the execution.
+
+\lab{Distinction} Sampling a tail and implementing that sample in bounded time are different operations. The second theorem prices the directory. It leaves work in compilation, state access and ordinary branches. We make no end-to-end linear RAM claim for this interpreter.
+
+\lab{Previous restriction} At the root there are no outside partners. In a portion whose join sides all have price $H$, every partner then has the same support $C=T-H$, for trial threshold $T$. A single count suffices there. An interior portion can start with a mixture of supports. For example $\{2,7\}$ and $\{4,5\}$ have the same size and the same counts at 1 and 8, but only the former covers a request at 6. We preserve the information needed by the exit tests and defer the rest to the return operation.
+
+\lab{Proof map} \code{InsidePay}, \code{Deficit}, \code{BandState}, \code{BandExit} and \code{LiftTail} give the unrestricted support law. \code{ClipBands} and \code{InteriorKey} prove that a bounded key suffices. \code{ProjectI}, \code{ReturnI} and \code{NormI} implement normalization. \code{InsideRAM}, \code{JumpPlan}, \code{VisitTree}, \code{SearchI} and \code{InsideBound} compose the search and its directory account.
+\newpage
+\sect{2\quad A finite state for every exit}
+Write $D(x)$ for the number of remaining vertex prices at least $x$, and $R(x)$ for the number of remaining supports at least $x$. Both tails count multiplicities. In every step $D$ includes the side about to be visited. For a side of size $m$ let $e$ denote the number of partners needed if the center is chosen inside it. This is the cheap or expensive count of its verified uniform slot, according as twice the side price is at most $T$ or larger.
+
+\lab{Eight integers} Use $r=R(L)$, $h=R(H)$, $g=D(L)-D(C+1)$ and $d=D(L)-r$. Here $g$ counts prices at most $C$. Split $(L,H]$ at $M=\min(H,\max(L,C))$. In each nonempty band $(a,b']$ keep
+\[
+     S=D(a+1)-r,\qquad
+     Z=\max\big(\{0\}\cup\{D(x)-R(x):a<x\le b'\}\big).
+\]
+Both registers are zero for an empty band. The extra shape bits record the three comparisons $2H\le T$, $H+L\le T$, $2L\le T$ and which bands are nonempty.
+
+\lab{Join} A center in the side succeeds exactly when
+\[
+ e+m[H\le C]\ \le\ h+g .
+\]
+The correction on the left removes the side's own contribution. Otherwise delete its $m$ prices at $H$ and add $m$ supports at $C$. Thus $r,h$ increase by $m[L\le C],m[H\le C]$ and $g$ decreases by $m[H\le C]$. Decrease $d$ and both nonempty $S$ by $m+m[L\le C]$. Decrease the lower $Z$ by $2m$ and the upper $Z$ by $m$, flooring each at zero. This follows pointwise on the two bands.
+
+\lab{Union} A center in the side succeeds exactly when
+\[
+ d\le m-e,\qquad Z_1=Z_2=0 .
+\]
+Indeed the opposite vertices and $e$ extra copies of $L$ must all be paid. At thresholds at most $L$ the tightest condition is at $L$. Above $L$ the side is absent. This proves the test by the matching characterization. After a failed exit the path can continue iff $r\ge m$. Spend the $m$ smallest eligible supports. With $r'=r-m$ the resulting tail is
+\[
+ R'(x)=\begin{cases}R(x)-m&x\le L,\\ \min(R(x),r')&x>L.\end{cases}
+\]
+Hence $h'=\min(h,r')$, $g'=g-m[L\le C]$, $d'=d$. In each nonempty band $S'=S+m$ and $Z'=\max(Z,S')$. The latter follows by taking the maximum of $D(x)-R(x)$ and $D(x)-r'$ over the band. The second term peaks at $a+1$.
+
+These operations maintain the invariant after every failed exit that can continue. The proof uses greedy payment only after showing that it preserves every feasible future sequence of requests.
+\newpage
+\sect{3\quad Bounded keys and exact returns}
+\lab{Clipping} With $v$ units of side mass remaining, identify two integers if they agree, both exceed $2v$, or both lie below $-2v$. Minima and maxima preserve this relation. A translation by at most $2m$ in absolute value preserves the relation at $v-m$. These facts cover the updates on page 2, including the maximum involving the updated $S$. To implement the join test use $\max(0,h)+\max(0,g)$ on the right. This agrees with the actual counts and preserves every comparison to a threshold between $0$ and $2m$ under the relation. The union tests are single comparisons in the same range. Induction gives identical exits and stop codes. Initially saturate into $[-2b-1,2b+1]$ and offset by $2b+1$. No later step needs the discarded high bits.
+
+\lab{Return map} Let $J,A$ count the total join and union side masses, respectively. Two offsets $u,v$ start at zero along with $J,A$. A join of size $m$ increases $J,u$ by $m$. A union of size $m$ increases $A$ by $m$, then caps both offsets at $J[L\le C]-A$. Put $B(x)=R(x)+J[x\le C]$. When the portion continues, the exact unnormalized outgoing support tail is
+\[
+ F(x)=\begin{cases}
+ B(x)-A & x\le L,\\
+ \min(B(x),r+u) & L<x\le C,\\
+ \min(B(x),r+v) & L<x,\ C<x .
+ \end{cases}
+\]
+For the empty portion this follows from monotonicity of $R$. Adding support at $C$ translates both arguments of the affected minima. Paying a union introduces exactly the new cap. This proves the formula by induction. The tag is computed on the whole portion, and is used for continuation only when all its steps were taken.
+
+\lab{Projection} Let $U$ be the normalized red tail so $R=D-U$. In a nonempty band, $Z=U(a+1)$ by monotonicity. The key can therefore be prepared at the sites $L,H,L+1,M+1,C+1$. Let $D'$ be the remaining price tail and put $E=D'-F$. For the normalized outgoing red tail use
+\[
+ U'(t)=\max\{E(t),E(\max(t,L+1)),E(\max(t,H+1)),E(\max(t,C+1))\}.
+\]
+Between consecutive cuts $L,H,C$ the removed mass $D-D'$ is constant. There $E$ is a translate of $U$ or a maximum of translates of $U$ and $D'$, hence nonincreasing. The displayed maximum is the full suffix maximum, even with tied cuts or $C$ outside $[L,H]$. The earlier path normalization theorem transfers every residual feasibility test to $D'-U'$. Three fixed samples and the anchor $r$ can be saved once. Each new coordinate then needs only a bounded number of incoming tail queries.
+\newpage
+\sect{4\quad What a cache hit replaces}
+\lab{Control} On a compressed fork the interpreter computes the least and greatest price of the current module. It takes the maximal initial sequence of right-spine steps whose left children are uniform slots at the corresponding endpoints and whose total volume fits $b$. The rule stops on the first mismatch. With volume $m>0$ and $2m\ge b$ it queries the cache. A hit can certify success, certify failure or transfer control directly to the remaining subtree with the return map on page 3. An ordinary fork tries the two orientations in order and stops on success. A slot or spider terminal uses the appropriate demand test. The induction in \code{VisitTree} uses vertex mass for fuel. A continuing jump removes exactly $m$ vertices.
+
+\lab{Counting requests} At an ordinary fork the two recursive calls have disjoint vertex budgets. A jump spends at least $b/2$ of that budget. Consequently $bQ\le10wN$ for the number $Q$ of requests across at most five probes at each level. For $w\ge512$ we have $w\le1024b$, giving Theorem 2's first bound. The proof follows the actual branches, including short circuits and early exits.
+
+\lab{Directory} For capacity $b$ write $r_0=2^{46b+208}$ and $s_0=2^{12b+1}$. The two indices are the sentinel encodings of the parameters and the step digits. An occupied cell stores a unique reply. A miss increases occupancy by one, so the number $M_0$ of misses is at most $r_0s_0$. The proved table inequality gives
+\[
+ r_0+r_0s_0(s_0+b)\le4N,\qquad
+ \mathrm{fee}=r_0+4Q+M_0(s_0+b)\le40{,}964N .
+\]
+The $b$ term is a capacity allowance. The separate miss evaluator makes at most $2b$ step visits, counting the exit and tag passes separately. Charging both instead of one allowance adds at most $4N$. This account does not count individual arithmetic instructions.
+
+\lab{Words} A microstep stores its operation, size and two capacities. For digit $x$ the payload is $x+1$ in $2\lfloor\log_2(x+1)\rfloor+1$ bits. A block holds the payload and its bit length. Concatenation shifts by the right length and adds the right payload. The proof in \code{Splice} works modulo $2^w$ and establishes exact recovery of the final address if $58b+209\le w$. The four tag fields lie in $[-b,b]$ and round-trip in four offset words. The executable \code{WordBank} stores one address, a stop code and these words per cached entry. Its list lookup is a test implementation. The fee theorem uses the separate paged store. Both satisfy the same semantic contract.
+\newpage
+\sect{5\quad Constructing the packet hierarchy once}
+The price catalog uses a heavy path at each active head. Each step records a side mass, an operation and the two endpoint prices before division. An active head at level $j$ has at least $2^j$ vertices. A row stores its active heads and their parcels. Let $S_j$ count the heads plus the parcels. The earlier catalog theorems give
+\[
+ 2^j S_j\le8N,\qquad \sum_{j=0}^{w-1}S_j\le16N.
+\]
+A bound on stored parcels alone does not pay for copying their contents.
+
+\lab{Construction} At a binary node make the smaller child's path a new head, breaking ties as in the price catalog, and extend the other path by one step. Pass an output suffix to avoid repeated head-list concatenation. Sizes are computed bottom up and the price offsets passed top down. A spider ends a path. For each new level, discard inactive heads. On each surviving path greedily merge consecutive old parcels up to capacity $2^{j+1}$. Each merge creates a binary node with its total weight and links to the two old roots. Older roots remain available at their original levels. The implementation counts two seed visits per size record and one visit per head, merge input and reversal cell. Thus \code{producer} bounds construction visits by $4N+2\sum_j S_j\le36N$. Flattening yields the exact earlier tower.
+
+\lab{Enumeration} To cut a parcel stop at a leaf or a node of mass at most $b$. An oversized output is necessarily a single step. Write $A_j$ for the total number of output pieces plus heads. Below and at the last scale with $2^j\le b$, $A_j=S_j$. Above it, $A_j$ cannot increase. A merger either contracts two pieces or exposes the old frontiers, and removing a head only decreases the count. At the first larger scale the preceding scale is greater than $b/2$. Thus $b A_j\le16N$ on all larger scales. A cut yielding $k$ pieces visits exactly $2k-1$ nodes. Including one visit per parcel and head gives
+\[
+ b\sum_j V_j\le 2b\sum_j S_j+32wN,
+ \qquad \sum_j V_j\le32{,}800N
+\]
+for $b=\lfloor w/512\rfloor\ge1$, with $V_j$ the enumeration visits of level $j$. Even reserving five enumerations and adding the paged directory gives $36N+5(32{,}800N)+40{,}964N=205{,}000N$. This is the partial charge in \code{Ropes.priced}. The enumeration is over the pricing catalog. It does not assert that a catalog piece is the exact sequence chosen by the decision interpreter.
+\newpage
+\sect{6\quad A lower bound on the consumer}
+\lab{Theorem 3} On every binary cotree with $N$ vertices the measured compiler makes exactly $(2N-1)w$ recursive visits, independently of the cache capacity and contents. For every constant $K$ there is a connected cograph with $w\ge512$ on which the same search obtains the minimum feasible pair threshold, has directory fee at most $40{,}964N$ and makes more than $KN$ compiler visits.
+
+\lab{Proof} The traced compiler returns both a code and a count. At a leaf it returns one visit. At a split it evaluates both children and adds one to their combined visits, even if the resulting code immediately collapses to a single slot. Induction gives $2N-1$ and equality of the emitted code with the original compiler. The traced adaptive search uses this output directly. It compiles once per level, independently of the number of probes within a level. Induction over the remaining levels gives equality of the entire returned search state and the claimed count. Choose the all-join binary comb on $2^{K+512}+1$ vertices. Its width exceeds $K$. Since $2N-1\ge N$, the result follows from Theorem 2. The proof is in \code{CompileBill}, especially \code{every\_tree} and \code{barrier}.
+
+\lab{Consequence} The model counts mandatory node inspections of the specified, eagerly rebuilding compiler. Even free lookups and free exit tests would leave this implementation superlinear. No lower bound on the graph problem follows. A different algorithm can reuse a compiled representation or answer a special graph family without compiling it.
+
+\lab{Remaining interface} The reference consumer expands the linked portions into price lists, then applies the above compiler. An efficient consumer must carry enough information to produce the two uniform capacities of each side and its operation directly. Equal prices may fuse slots across old boundaries. Also, the actual decision code can reject a short or mismatched portion and visit ordinary forks. One must either bound those forks or give a different traversal that consumes the catalog directly. The histogram reads, ordinary branches, initialization and updates of packed streams and tiles need corresponding machine charges. A representation theorem for a key does not price discovering its steps.
+
+\lab{Replication} Run \code{check-inside.sh} with an absolute executable path. The script checks Lean 4.19.0 in a temporary directory and audits theorem dependencies. The companion Python audit compares all levels and probes against a separate Lean interpreter and explicit graph matching, including the optimum and the preceding integer when positive. It tests five capacities, including zero to disable jumps. The executable uses synthetic widths $58b+209$ to exercise nontrivial keys on small examples. These tests check behavior. Asymptotic timing requires a separate argument. See the accompanying README for commands, logs and the exact scope of each theorem.
+\end{document}
