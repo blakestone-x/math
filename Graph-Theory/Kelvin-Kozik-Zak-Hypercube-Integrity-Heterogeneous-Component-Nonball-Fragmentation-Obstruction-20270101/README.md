@@ -25,3 +25,9 @@ The [new sharp profile](profile-README.md) gives the matched heterogeneous separ
 ## Size-independent upper bound for arbitrary Cartesian products
 
 [The universal upper companion](universal-upper-README.md) removes all factor-order and connectedness restrictions from the upper estimate O(N√(ln n/n)) for n nontrivial factors, through near-balanced binary quotients and restricted good-center shell peeling. [PDF](universal-upper-paper.pdf) · [TeX](universal-upper-paper.tex) · [verification](universal-upper-VERIFICATION.md). No matching lower bound for unbounded factors or sharp leading coefficient.
+
+
+## Anisotropic complete-factor entropy lower bound
+
+[New theorem](anisotropic-README.md): for arbitrary complete factors, a lower bound of order N max{1/√n, √(ln n/(n+ln N))} gives matching Θ(N√(ln n/n)) when the geometric mean of alphabet sizes is bounded, even if the maximum size is unbounded. [PDF](anisotropic-paper.pdf) · [TeX](anisotropic-paper.tex) · [verification](anisotropic-VERIFICATION.md). No general matching lower for unbounded geometric mean.
+

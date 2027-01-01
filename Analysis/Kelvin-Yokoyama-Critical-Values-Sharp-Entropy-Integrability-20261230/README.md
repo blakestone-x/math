@@ -9,3 +9,7 @@ Source: [arXiv:2612.45652v1](https://arxiv.org/abs/2612.45652); finite grid esti
 ## Intrinsic probability-energy companion
 
 [The new characterization](Dyadic-Probability-Energy/README.md) replaces the optimized splitting-tree quantity by an equivalent fixed-grid probability energy, with an intrinsic ball-mass formula and a finite-trie evaluation. The earlier entropy examples remain prior; no new repetition claimed.
+
+
+The [full rank-stratum modulus threshold](Dyadic-Probability-Energy/rank-threshold-README.md) extends the geometric criterion to sharp positive-measure critical images in every rank r<m<n within the stated concave gauge and logarithmic classes.
+

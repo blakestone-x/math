@@ -21,3 +21,9 @@ The [rank-zero theorem](rank-zero-README.md) classifies nonempty exact sets f({D
 ## General concave gauges and sharp vector modulus threshold
 
 [The gauge theorem](concave-gauge-README.md) gives the exact compact inverse-modulus/flat-image characterization under the stated small-scale gauge assumptions, plus the sharp vector positive-measure threshold and critical logarithmic endpoint. The abstract majorizing comparison in both directions and the scalar threshold are prior. [PDF](concave-gauge-paper.pdf) · [TeX](concave-gauge-paper.tex) · [verification](concave-gauge-VERIFICATION.md). No arbitrary-modulus rank-zero or rank-deficient classification.
+
+
+## Sharp full rank-stratum modulus threshold
+
+[New theorem](rank-threshold-README.md): for n>m>r, at critical differentiability q=(n−r)/(m−r), the logarithmic allowance has sharp threshold λ>q for positive-measure rank-at-most-r images. More generally a stated concave inverse-gauge integral separates nullity from compact exact-rank cube realization. Classical Norton–Bates and scalar-modulus results credited. [PDF](rank-threshold-paper.pdf) · [TeX](rank-threshold-paper.tex) · [verification](rank-threshold-VERIFICATION.md). No arbitrary positive-rank critical-image classification.
+
