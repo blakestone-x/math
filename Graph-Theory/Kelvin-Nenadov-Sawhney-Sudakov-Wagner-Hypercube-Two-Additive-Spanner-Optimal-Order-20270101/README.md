@@ -1,0 +1,17 @@
+# Optimal-order maximum degree of additive hypercube spanners
+
+The paper proves an explicit two-additive spanning subgraph of the binary n-cube with maximum degree at most (2 ln 6 + o(1)) n/ln n. Combined with the known lower order (and a self-contained optimized ball-counting lower bound), this closes the documented ln ln n factor in the maximum-degree bound:
+
+**Δ₂,∞(n) = Θ(n/ln n).**
+
+The same order holds for every fixed additive detour K ≥ 2, including every fixed positive even detour.
+
+## Mechanism
+
+Reserve a small Hamming-syndrome control block and partition the remaining coordinates into t balanced data blocks. Map each data string to its t block parities. For each starting parity and each ternary block-difference type (zero, positive odd, positive even), assign one syndrome to a simple quotient-cube path: odd blocks first, positive even blocks second, with a reverse traversal of the even segment. Lifting a quotient edge allows every actual coordinate in its corresponding block. Even when a quotient edge is traversed repeatedly, each actual differing coordinate is flipped exactly once. Only accessing and leaving the selected syndrome costs extra distance (at most two flips). Every parity path has degree at most two; only 6^t types are required.
+
+## Prior and scope
+
+Arizumi–Hamburger–Kostochka, [JGT 57 (2008) 55–64](https://doi.org/10.1002/jgt.20281), [full text](https://kostochk.web.illinois.edu/docs/2008/jgt07ah.pdf), Theorem 1 and Sections 2–3, established the lower order and the older O(n ln ln n/ln n) upper bound. Nenadov–Sawhney–Sudakov–Wagner, [EJC 27(3) P3.3](https://doi.org/10.37236/9074), [arXiv:1910.09868v1](https://arxiv.org/abs/1910.09868v1), Theorem 1.3 and Section 3, obtained iterated-log improvements for larger fixed detours. The standard Hamming selector, block-parity projection (NSSW Lemma 4, arXiv Lemma 2.1, used there to lift nearly-perfect codes), and ball-counting lower mechanism are credited to these sources. The parity-quotient path replacement is the upper-bound contribution. This is a closure of the documented maximum-degree order gap, not a determination of the exact leading coefficient, the unrelated minimum-edge count, or optimization for growing detour.
+
+The exact finite theorem is proved in paper.tex. The companion runnable JavaScript checker verifies 1,118,480 parity routing cases, 8,276,760 individual lifted flips, 271,452 macrovertex degree checks, and 87,380 syndrome-pair checks. See VERIFICATION.md. These are diagnostics rather than the infinite proof.

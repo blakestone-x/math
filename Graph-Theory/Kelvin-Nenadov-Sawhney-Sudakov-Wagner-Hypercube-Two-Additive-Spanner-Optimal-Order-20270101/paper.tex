@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Two-additive spanners of the hypercube\\
+with optimal-order maximum degree}
+\author{}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the binary $n$-cube $Q_n$, let $\Delta_{K,\infty}(n)$ be the minimum possible maximum degree of a spanning subgraph in which every distance exceeds its original value by at most $K$. The known lower bound for fixed $K\ge2$ has order $n/\ln n$, while the upper bound for $K=2$ has an additional factor $\ln\ln n$. We remove that factor by an explicit construction. A Hamming-syndrome control block chooses a simple path in the quotient cube of data-block parities. Every actual differing data coordinate can be flipped exactly once along that selected path, including the positive even-count blocks, which use an outward and reverse itinerary in the quotient. This yields $\limsup_{n\to\infty}\Delta_{2,\infty}(n)\ln n/n\le2\ln6$. The classical ball-counting method gives, in particular, a lower limit at least $1/2$. Hence $\Delta_{2,\infty}(n)=\Theta(n/\ln n)$, and the same order follows for every fixed positive even additive stretch by monotonicity. We do not determine the optimal leading constant.
+\end{abstract}
+
+\section{Introduction}
+Write $Q_n$ for the graph on $\{0,1\}^n$ in which adjacent vertices differ in exactly one coordinate. A spanning subgraph $H$ is $K$-additive if
+\[
+ \dist_H(x,y)\le \dist_{Q_n}(x,y)+K
+ \qquad (x,y\in\{0,1\}^n).
+\]
+Following the literature, $\Delta_{K,\infty}(n)$ is the least possible maximum degree of such an $H$. The parity of the path length between $x$ and $y$ is the parity of their Hamming distance, even after deleting edges. Thus odd values of $K$ are equivalent to the preceding even value.
+
+Arizumi, Hamburger and Kostochka~\cite{AHK}, Theorem~1, obtained for $K\ge2$ and $n\ge21$ the estimates
+\[
+ e^{-2K}\frac{n}{\ln n}
+ \le \Delta_{K,\infty}(n)
+ \le 20\frac{n\ln\ln n}{\ln n}.
+\]
+Nenadov, Sawhney, Sudakov and Wagner~\cite{NSSW}, Theorem~1.3 (Theorem~3 in the published version), improved the upper bound for fixed $K=2k$ to
+\[
+ \Delta_{2k,\infty}(n)\le
+ 10^{4k}\frac{n\,\ln^{(k+1)}n}{\ln n}
+\]
+for sufficiently large $n$, where $\ln^{(j)}$ means a $j$-fold iterated logarithm. Their upper bound combines a control-coordinate cube partitioned into perfect codes with subgraphs allowing changes in selected data blocks and then scheduling access to the other blocks. For $k=1$ this still gives the asymptotic order $n\ln\ln n/\ln n$, rather than $n/\ln n$.
+
+Our construction retains the standard radius-one control mechanism of~\cite[Section~3, steps~1--3]{AHK} and~\cite[Section~3]{NSSW} but replaces the selection and scheduling of free data blocks by a different mechanism: a single simple path in a quotient cube, indexed by the starting parity and the ternary support/parity type of the pair. The block-parity map itself is also familiar: \cite[Lemma~4]{NSSW} (Lemma~2.1 in the preprint) uses it to lift a perfect code to a nearly perfect code. Here we instead lift a catalog of pair-type paths on a much smaller parity cube. The key property is that repeated crossings of a quotient edge need not repeat an actual coordinate. In this way one can route all differing data coordinates without any data detour. A single extra outward and return control flip is sufficient.
+
+\section{The finite construction}
+\begin{theorem}\label{thm:finite}
+Let $r,t$ be positive integers and put $b=2^r-1$. Suppose
+\[
+ 6^t\le 2^r,\qquad n-b\ge t.
+\]
+Then there is an explicit $2$-additive spanning subgraph $H$ of $Q_n$ such that
+\[
+ \Delta(H)\le b+2\left\lceil\frac{n-b}{t}\right\rceil.
+\]
+\end{theorem}
+
+\begin{proof}
+Partition the $n$ coordinates into a control set of size $b$ and $t$ nonempty data blocks $B_1,\ldots,B_t$ whose sizes differ by at most one. A vertex will be written $(c,z)$ with control string $c$ and data string $z$.
+
+\paragraph{Control syndromes.}
+Label the $b$ control coordinates by the nonzero vectors $a\in\F_2^r$. The syndrome of a control string is
+\[
+ \sigma(c)=\sum_{a\ne0} c_a a\in\F_2^r.
+\]
+All syndromes occur, since the labels include a basis. For any control string $c$ and any prescribed syndrome $s$, one can reach a control string $c'$ with syndrome $s$ by at most one control flip. If $\sigma(c)=s$, take $c'=c$; otherwise flip the unique coordinate labelled by $\sigma(c)+s$, a nonzero vector. In the latter case the inverse change from $c'$ to $c$ is the same coordinate flip. Include in $H$ every edge in a control-coordinate direction. This is the familiar radius-one Hamming-code selector, here written in terms of syndromes.
+
+\paragraph{A catalog of simple paths.}
+For a data string $z$, let
+\[
+ p(z)=(p_1(z),\ldots,p_t(z))\in\F_2^t,\qquad
+ p_i(z)=\sum_{j\in B_i}z_j\pmod2.
+\]
+A single data flip in $B_i$ changes precisely coordinate $i$ of $p(z)$. We call the cube on $\F_2^t$ the parity quotient.
+
+Define a type $(p,O,E)$, where $p\in\F_2^t$ and $O,E$ are disjoint subsets of $[t]$. There are exactly $2^t3^t=6^t$ types: each block index belongs to $O$, to $E$, or to neither. For each type take the path $P(p,O,E)$ in the parity quotient starting at $p$ and flipping every index in $O$ once in increasing order, followed by every index in $E$ once in increasing order. Since no index is repeated, this is a simple path. When $O=E=\varnothing$, it consists of the single vertex $p$.
+
+By the parameter hypothesis, assign each type to a distinct syndrome in $\F_2^r$, for example by lexicographically enumerating the $2^t$ starting vectors and the $3^t$ ternary block labels. Syndromes not used by this assignment will have no data edges.
+
+\paragraph{Lifted edges and maximum degree.}
+At a fixed control string $c$ with an assigned type, let $P$ be its assigned parity path. Include a data edge $(c,z)(c,z')$, with $z'$ differing from $z$ in a coordinate of $B_i$, if and only if
+\[
+ \{p(z),p(z)+e_i\}
+\]
+is an edge of $P$. This rule defines undirected edges: $p(z')=p(z)+e_i$, and the condition at either endpoint is identical. There are no such data edges at unused syndromes. At any vertex of the parity quotient, there are at most two incident path edges, and each permits only the actual directions in its corresponding block. Hence every vertex of $H$ has data degree at most $2\max_i|B_i|$. Adding its $b$ control directions gives the claimed degree bound. All vertices are retained.
+
+\paragraph{Routing when the two controls agree.}
+Fix $x=(c,z)$ and $y=(c,w)$, and let $d_i$ be the number of differing actual data coordinates in the $i$th block. The following type encodes the pair:
+\[
+ p=p(z),\qquad O=\{i:d_i\text{ is odd}\},\qquad
+ E=\{i:d_i>0\text{ is even}\}.
+\]
+Move from $c$ to a string $c'$ with the syndrome of this type, by at most one control flip. This does not change the data or its parity. The entire data route below stays in the control slice $c'$; let $P=P(p,O,E)$.
+
+First process the segment of $P$ indexed by $O$. At the edge for block $i$, flip all $d_i$ differing actual coordinates within that block, each once, in any fixed order. Every flip traverses that same quotient edge in alternating directions, because each changes the block parity. The number $d_i$ is odd, so after the last flip the parity is the next vertex along $P$, and block $i$ agrees fully with $w$.
+
+Next process the outward segment indexed by $E$. At its edge for block $i$, flip $d_i-1$ differing actual coordinates, leaving exactly one differing coordinate in that block. Since $d_i$ is a positive even integer, $d_i-1$ is positive and odd. Each of these flips again uses the same allowed quotient edge, and the parity after them is the next vertex along $P$.
+
+At the end of this outward segment, follow the $E$ segment of the quotient path backwards, in reverse order. At each edge for block $i$, flip the last remaining differing actual coordinate of $B_i$. This traverses that edge backwards and finishes the block. After the complete reverse segment every data coordinate agrees with $w$. The final quotient parity is
+\[
+ p+\sum_{i\in O}e_i=p(w).
+\]
+The cases where either $O$ or $E$ is empty are included. If both are empty, the two data strings already agree and no route is needed.
+
+Each chosen data move is an allowed edge of $H$, by the lifted rule. Although quotient edges can be reused, no actual data coordinate is flipped twice. The data route therefore has length exactly
+\[
+ \sum_{i\in O} d_i+\sum_{i\in E}(d_i-1)+|E|
+ =\sum_{i=1}^t d_i
+ =\dist_{Q_{n-b}}(z,w).
+\]
+Finally, if the control string was changed, restore $c$ by the same control-coordinate flip as at the start. The total length is at most $\dist_{Q_n}(x,y)+2$.
+
+\paragraph{Arbitrary control strings.}
+For $x=(c,z)$ and $y=(d,w)$ with possibly different controls, first use retained control edges to change $c$ to $d$, keeping $z$ fixed. This has length $\dist_{Q_b}(c,d)$. Now apply the equal-control route from $(d,z)$ to $(d,w)$. Its length is at most $\dist_{Q_{n-b}}(z,w)+2$. Therefore
+\[
+ \dist_H(x,y)\le\dist_{Q_b}(c,d)+\dist_{Q_{n-b}}(z,w)+2
+ =\dist_{Q_n}(x,y)+2.
+\]
+The constructed walk certifies this distance bound irrespective of whether its initial control portion and its subsequent detour use a common coordinate. This establishes the theorem.
+\end{proof}
+
+\paragraph{Illustration of the parity return.}
+Suppose the differing data counts in three blocks are $3,2,4$. Then $O=\{1\}$ and $E=\{2,3\}$. In the quotient our selected path flips blocks $1,2,3$ outward, then $3,2$ on the return. The actual flips occur in groups of lengths $3,1,3,1,1$ respectively. Their sum is $9=3+2+4$, which is exactly the data Hamming distance. The first three groups advance the quotient path because each group has odd length; the last two moves reverse the even segment while completing the two outstanding data coordinates. The two control flips, rather than any of the quotient backtracking, account for the additive slack.
+
+\section{Asymptotic consequence}
+\begin{theorem}\label{thm:asym}
+The two-additive maximum-degree parameter satisfies
+\[
+ \frac12\le \liminf_{n\to\infty}
+ \frac{\Delta_{2,\infty}(n)\ln n}{n}
+ \le \limsup_{n\to\infty}
+ \frac{\Delta_{2,\infty}(n)\ln n}{n}
+ \le 2\ln6.
+\]
+In particular $\Delta_{2,\infty}(n)=\Theta(n/\ln n)$.
+For every fixed integer $K\ge2$, also $\Delta_{K,\infty}(n)=\Theta(n/\ln n)$.
+\end{theorem}
+\begin{proof}
+For all sufficiently large $n$, take
+\[
+ r=\left\lfloor\log_2\frac{n}{(\ln n)^2}\right\rfloor,\qquad
+ b=2^r-1,\qquad
+ t=\left\lfloor\frac{\ln(b+1)}{\ln6}\right\rfloor.
+\]
+Then $r,t\ge1$, $6^t\le2^r$, and $n-b\ge t$. Also
+\[
+ \frac{n}{2(\ln n)^2}<b+1\le\frac{n}{(\ln n)^2}.
+\]
+Consequently $b=o(n/\ln n)$, and
+\[
+ t=\frac{\ln n-2\ln\ln n+O(1)}{\ln6}
+   =(1+o(1))\frac{\ln n}{\ln6}.
+\]
+By Theorem~\ref{thm:finite},
+\[
+ \Delta_{2,\infty}(n)
+ \le b+2\left\lceil\frac{n-b}{t}\right\rceil
+ = (2\ln6+o(1))\frac{n}{\ln n}.
+\]
+
+For completeness, optimizing the test radius in the classical ball-counting lower-bound method (cf.~\cite[Section~2, bound~(6)]{AHK}) gives the following estimate directly, for every fixed $K\ge2$. Let $H$ be $K$-additive with maximum degree $\Delta$, and choose an integer $d=\lfloor K\ln n\rfloor$. For sufficiently large $n$ we have $1\le d\le n$. At any fixed cube vertex, all $\binom nd$ vertices of Hamming distance $d$ must be reachable in $H$ within $d+K$ steps. A graph of maximum degree $\Delta$ has at most $(\Delta+1)^{d+K}$ vertices reachable within this distance: count length-$d+K$ walks allowing stationary steps to pad shorter paths, each step having at most $\Delta+1$ choices. Hence
+\[
+ \binom nd\le(\Delta+1)^{d+K}.
+\]
+Since $d=O(\ln n)$, Stirling's estimate gives
+\[
+ \ln\binom nd
+ =d(\ln n-\ln d+1)+O(\ln d+d^2/n).
+\]
+Dividing by $d+K$ and using $d=K\ln n+O(1)$ yields
+\[
+ \begin{aligned}
+ \ln(\Delta+1)
+ &\ge\frac{d(\ln n-\ln d+1)+O(\ln d+d^2/n)}{d+K}\\
+ &=\ln n-\ln d+1-\frac{K\ln n}{d+K}+o(1)\\
+ &=\ln n-\ln(K\ln n)+o(1).
+ \end{aligned}
+\]
+Exponentiating and absorbing the additive one,
+\[
+ \liminf_{n\to\infty}
+ \frac{\Delta_{K,\infty}(n)\ln n}{n}\ge\frac1K.
+\]
+For odd $K\ge3$ one can replace $K$ here by $K-1$ because of bipartite parity. Taking $K=2$ gives the claimed lower limit. For every fixed $K\ge2$, monotonicity gives $\Delta_{K,\infty}(n)\le\Delta_{2,\infty}(n)$, which together with the lower bound proves the order statement. This counting argument is included for self-containment; the lower asymptotic order was already known from~\cite{AHK}.
+\end{proof}
+
+\section{Scope, relation to earlier work, and exact diagnostics}
+The logarithmic-factor improvement is in the maximum-degree parameter. No matching asymptotic leading constant is obtained. In particular the theorem is not a solution of the different minimum-number-of-edges problem for two-additive spanners discussed in Section~4 of~\cite{NSSW}. Neither does it claim optimal dependence on a growing detour parameter, since our upper bound is uniform in $K\ge2$ while the lower estimate was taken for fixed $K$. For $K=0$ or $1$, any retained spanning graph satisfying that distance bound must contain every original edge by parity, so the parameter is exactly $n$.
+
+The code-selector portion and the use of block parity as a quotient projection are standard and explicitly inherited from the earlier hypercube-spanner literature. The construction does not claim a new parity projection. The upper improvement is due to the quotient-path mechanism: the data labeling depends only on the initial block parities and whether each block has zero, positive odd, or positive even numbers of differences. This has exactly $6^t$ possible types and each requires only a path of degree two in the quotient. Unlike scheduling by a large collection of chosen free data-block sets, a quotient-edge traversal permits every coordinate of its block, while an outbound and reverse itinerary for even counts preserves the exact data Hamming length. Thus $t$ can be proportional to $\ln n$ without the $\ln\ln n$ loss.
+
+As diagnostics, a deterministic exact checker enumerates all catalog types for $t=1,\ldots,5$, checks every macrovertex's degree and the symmetry of all allowed macroedges, and uses three actual coordinates per block. It enumerates every initial parity and every actual coordinate difference mask, verifies every lifted flip against the catalog, checks that no actual differing coordinate is repeated or omitted, and checks the exact final parity and route length. It also tests all pairs of control syndromes for $r=1,\ldots,8$. The exact recorded totals are:
+\[
+\begin{array}{lr}
+ \text{catalog types}&9330\\
+ \text{macrovertex degree checks}&271452\\
+ \text{data routing cases}&1118480\\
+ \text{individual data flips checked}&8276760\\
+ \text{syndrome pair checks}&87380.
+\end{array}
+\]
+All passed. These finite checks are not used as an extrapolation: the proof of Theorem~\ref{thm:finite} works for arbitrary admissible parameters and arbitrary block sizes. The diagnostic independently verifies the essential parity itinerary without constructing the exponentially larger full control cube.
+
+\begin{thebibliography}{9}
+\bibitem{AHK} N.~Arizumi, P.~Hamburger and A.~V.~Kostochka,
+On $k$-detour subgraphs of hypercubes,
+\emph{Journal of Graph Theory} \textbf{57} (2008), no.~1, 55--64.
+\href{https://doi.org/10.1002/jgt.20281}{doi:10.1002/jgt.20281}; \href{https://kostochk.web.illinois.edu/docs/2008/jgt07ah.pdf}{author-hosted full text}. Theorem~1, Section~2 bound~(6), and Section~3 steps~1--3.
+\bibitem{NSSW} R.~Nenadov, M.~Sawhney, B.~Sudakov and A.~Z.~Wagner,
+Bounded degree spanners of the hypercube,
+\emph{Electronic Journal of Combinatorics} \textbf{27} (2020), no.~3, P3.3.
+\href{https://doi.org/10.37236/9074}{doi:10.37236/9074}.
+\href{https://arxiv.org/abs/1910.09868v1}{arXiv:1910.09868v1}, Theorem~1.3 and Section~3.
+\end{thebibliography}
+\end{document}
+
