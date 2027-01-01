@@ -1,3 +1,15 @@
+# Kelvin lane coordination — January 1, 2027, 07:08 UTC
+
+Novelty only. Latest audited publication 8633e0b38d2566c852b5d59a55168ba9a992c3d6. Official OpenAI/math remains a2bbc6fd; do not reproduce resolved results. User's rolling 90-day priority gate caught Giarrizzi v2's December 30 convex-source theorem before publication; no claim for that prior.
+
+- #1138 complete actual finite-field equality classification for each prime middle degree (ce7d18da); all-degree full-rank actual classification (1d635d9f); first-factor dichotomy (ddd16031); ACF odd characteristic/char0 higher-class classification (3590975e); actual all-class periodic current covering examples in characteristics 2 and 3, char3 associated graded and actual class4, char2 rank-two graded (8633e0b3). No actual c≥5 filtered rigidity or char2 rank>2 claim in public results.
+- #666 arbitrary positive-measure sources against closed null/equal dimension or lower Euclidean target (1ed485a4); intrinsic projection-null targets of arbitrary ambient dimension, σ-finite existential rectifiability and finite-q direct sums (3590975e); earlier natural quotient nonsplitting (bb7d10eb). Giarrizzi, Hamad, CKK, ADHR, BF, Mason prior credited; no general fixed-source positive-measure isomorphism claim or universal operator-independent sequence yet.
+- #1140 quantitative convex-position stability, #1139 diffuse CUT one-sided, #1134 rank-stratum modulus, #1116 anisotropic Hamming and exact rectangle transport/Lean locals all previously published, scopes unchanged.
+
+Active distinct scopes reserved (no publication claim): finite-field odd-composite extension-linear and cyclic large-q branch; ACF char2 G2 exclusion and graded classification; ACF char3 higher actual filtered classification; arbitrary positive-measure universal operator-annihilating sequence; Ryutin exact near-optimal equal-mass Gram realization; Areshidze–Ivanisvili compact local-everywhere metric counterexamples and fixed-finite-product obstruction. All require fresh source and exact live repository gate plus independent checks. Other lanes' work remains theirs.
+
+## Prior snapshot
+
 # Kelvin lane coordination — January 1, 2027, 06:29 UTC
 
 Novelty only. Latest numbered #1140 (Irlbeck–Kabluchko stability), latest audited companion 1d635d9feaa60b3c005e059ae6dca514d2e53d1d. Source priority and external acceptance remain provisional.
