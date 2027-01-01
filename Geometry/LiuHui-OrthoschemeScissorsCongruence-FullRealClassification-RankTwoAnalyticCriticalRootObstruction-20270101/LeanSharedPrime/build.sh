@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${MATHLIB_ROOT:?Set pinned Mathlib checkout with built import dependencies}"
+: "${LEAN_BIN:?Set pinned Lean binary}"
+cd "$(dirname "$0")"
+MATHLIB_ROOT="$(realpath "$MATHLIB_ROOT")"
+LEAN_BIN="$(realpath "$LEAN_BIN")"
+test "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = a090f46da78e9af11fee348cd7ee47bf8dd219d2
+"$LEAN_BIN" --version | tee /dev/stderr | grep -q 'version 4.30.0-rc1'
+sha256sum -c SOURCE-SHA256.txt
+base="${LEAN_BASE:-../LeanCriticalTrigonometricObstruction}"
+base="$(realpath "$base")"
+test "$(sha256sum "$base/SOURCE-SHA256.txt" | cut -d' ' -f1)" = 6e7d50d0688bbeae0a4554edf4e6859ad79492f3232705b9b3ccb735fcf4f515
+(cd "$base" && sha256sum -c SOURCE-SHA256.txt)
+ranktwo="${LEAN_RANKTWO:-../LeanRankTwoLaurentKronecker}"
+ranktwo="$(realpath "$ranktwo")"
+test "$(sha256sum "$ranktwo/SOURCE-SHA256.txt" | cut -d' ' -f1)" = cbcfd16074ef0ca05a250301c922ab9d7deb1d4ae42d4e63d0a707747f34898e
+(cd "$ranktwo" && sha256sum -c SOURCE-SHA256.txt)
+dehn="${LEAN_DEHN:-../LeanDehnTensorAndIntegerReduction}"
+dehn="$(realpath "$dehn")"
+test "$(sha256sum "$dehn/SOURCE-SHA256.txt" | cut -d' ' -f1)" = b7d625331e55a6bbfcf0aea147a7fb57029824d0cea2c1f4336ff96fa846258e
+(cd "$dehn" && sha256sum -c SOURCE-SHA256.txt)
+odd="${LEAN_ODDPLACE:-../LeanNormalizedOddPlaceObstruction}"
+odd="$(realpath "$odd")"
+test "$(sha256sum "$odd/SOURCE-SHA256.txt" | cut -d' ' -f1)" = e318f24362cd69732b050946ee443667317159debaf59652126c06e98a4b73e6
+(cd "$odd" && sha256sum -c SOURCE-SHA256.txt)
+build="$(mktemp -d)"
+trap 'rm -rf "$build"' EXIT
+export LEAN_PATH="$build:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
+for module in $(cat "$base/modules.txt"); do
+  (cd "$base"; "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean") | tee -a "$build/base.log"
+done
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/base.log")" = 43
+if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/base.log"; then exit 1; fi
+for module in $(cat "$ranktwo/modules.txt"); do
+  (cd "$ranktwo"; "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean") | tee -a "$build/ranktwo.log"
+done
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/ranktwo.log")" = 36
+if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/ranktwo.log"; then exit 1; fi
+for module in $(cat "$dehn/modules.txt"); do
+  (cd "$dehn"; "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean") | tee -a "$build/dehn.log"
+done
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/dehn.log")" = 22
+if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/dehn.log"; then exit 1; fi
+for module in $(cat "$odd/modules.txt"); do
+  (cd "$odd"; "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean") | tee -a "$build/odd.log"
+done
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/odd.log")" = 36
+if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/odd.log"; then exit 1; fi
+for module in $(cat modules.txt); do
+  "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean" | tee -a "$build/source.log"
+done
+"$LEAN_BIN" -j1 Check.lean | tee "$build/check.log"
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 10
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 10
+diff -u "$build/source.log" "$build/check.log"
+if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/source.log" "$build/check.log"; then exit 1; fi
+python3 - "$build/source.log" <<'PY'
+import sys,re
+allowed={'propext','Classical.choice','Quot.sound'}
+log=open(sys.argv[1]).read()
+reports=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+none=re.findall(r"'([^']+)' does not depend on any axioms",log)
+assert len(reports)+len(none)==10
+assert len({x for x,_ in reports}.union(none))==10
+for decl,names in reports:
+    assert set(x.strip() for x in names.split(',') if x.strip()) <= allowed,(decl,names)
+print('PASS: 10 source reports and 10 matching fresh-import reports; standard axioms only.')
+PY

@@ -1,0 +1,15 @@
+import SharedVal
+import SharedSize
+import SharedPadic
+import SharedSign
+import SharedInteger
+#print axioms Orthoscheme.val_add_unique_right
+#print axioms Orthoscheme.val_sub_unique_right
+#print axioms Orthoscheme.shared_place_valuation_relation
+#print axioms Orthoscheme.three_pow_ge_three_mul
+#print axioms Orthoscheme.three_pow_large_linear
+#print axioms Orthoscheme.shared_prime_size_bound
+#print axioms Orthoscheme.two_shared_divisors_impossible
+#print axioms Orthoscheme.signed_shared_prime_relation
+#print axioms Orthoscheme.shared_prime_relation_sign_free
+#print axioms Orthoscheme.integer_slice_shared_prime_bound
