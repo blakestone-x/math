@@ -36,6 +36,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 **[Verified decomposition interpreter for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Interpreter.pdf)** · 31 December 2026. Lean derives the minimum pair threshold from compact input and checks a linear packed cursor count per decision. The full runtime proof remains open.
 
+**[Verified rounded search for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Dyadic.pdf)** · 31 December 2026. Lean verifies the adaptive search, incremental packet tables and a linear count of scheduled events across all scales. Pricing the operations inside each event remains open.
+
 ## Research momentum
 
 ![Weekly research output index: December 21–27, 280; December 28–31, 2316 (partial week).](assets/research-progress.svg)

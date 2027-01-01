@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173553}\definecolor{accent}{HTML}{00685B}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={A verified rounded search for spanning-tree congestion}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Verification supplement}
+\fancyhead[R]{\small\color{accent}Preprint \quad 31 December 2026}
+\fancyfoot[L]{\small\color{ink}Spanning-tree congestion on compact decompositions}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\lab}[1]{\textbf{\color{accent}#1.}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries A verified rounded search for\\ spanning-tree congestion\par}
+{\large\color{accent}From a compact decomposition to a linear schedule of packed scans\par}
+Blake Stone research repository \quad AI-assisted preprint for review
+
+\lab{Abstract} For the matching problem underlying the congestion algorithm of [1], we give an executable, formally verified search that uses at most five decisions at each dyadic scale. The evaluation produces its packet tables, selects thresholds in response to its answers and certifies its aggregate schedule. The schedule counts aligned cursor iterations, retained forks, portions and packet records. The entire count is linear in the order of the input graph. We exhibit a family on which logging all decisions in full would itself break linearity and verify a bounded replacement. The proof leaves the cost of implementing the individual scheduled operations open.
+
+\sect{1\quad Result}
+Use the compact grammar of [2]. A vertex, a complete join or a spider is a connected root. Internal operations may also be disjoint unions. Thin and thick spiders may have recursive heads. Write $n$ for the number of represented vertices, $J=\lfloor\log_2 n\rfloor$, $w=J+1$ and $g=2^j$. Define $P$ as the least nonnegative limit for unrestricted matching on the decomposition, as specified by \code{yes} in [2]. The relationship to graph congestion includes separate direct cases. For example, two independent hubs joined to two disjoint edges have $P=7$, best quasi-star congestion five and optimum congestion four.
+
+\lab{Theorem} On every typed input with a connected root, \code{concise} returns $P$ and a successful final representative. It constructs the dyadic packet index and visits levels $J,J-1,\ldots,0$, using at most $5w$ probes. The index contains at most $16n$ head and packet records. The combined charge defined in Section 4 is at most $1{,}843{,}557n$. The probe reports contain at most $5w$ hit entries in total. No schedule, shape, interval or cost certificate is required as input.
+
+The main Lean statements are \code{indexed\_schedule} and \code{compact\_schedule}. The constant is a proof bound for aggregate events. The Lean program expands scalar steps, handles lists explicitly and uses mathematical integers. Neither a RAM instruction bound for that program nor a refinement theorem for the C++ implementation is asserted.
+
+\newpage
+\sect{2\quad Packet costs and transfer}
+Orient a split by following a larger child, taking the original left child on ties. A step has the smaller child's weight, the join bit and the degree endpoints $p,p+s-1$ of the current module, where $p$ counts complete outside neighbors and $s$ is the module size. Start with singleton steps. At each doubling greedily merge consecutive old packets whenever their combined weight fits, preserving order. An overweight singleton remains a fork. The weight-one initialization is identical to a greedy unit pass because each step is positive.
+
+A packet suggests its first low endpoint to each union side and its first high endpoint to each join side. A fork descends into its side. Terminal degrees receive no suggestion unless inside a uniform side. For true degree $d$, suggestion $v$ (default $d$) and scale $g$, the reference interpreter uses
+\[
+        a=\left\lfloor
+        \frac{\max(d-g+1,\min(d+g-1,v))}{g}
+        \right\rfloor .
+\]
+This guard makes the accuracy proof independent of the grouping. In a valid packet, preceding sides of total weight $b$ move either endpoint by at most $b$. A side of order $l$ spans at most $l-1$ additional positions from its relevant endpoint, and $b+l\le g$. Thus the guard is inactive by the endpoint argument. The latter argument is written here. The formal theorem uses the guarded formula and needs no premise on suggestions.
+
+\lab{Matching transfer} The guarded tariff obeys
+\[
+                 d-2(g-1)\le ga\le d+g-1.
+\]
+More generally let two tariffs assign $x,y$ at the same vertex and suppose $\beta y\le\alpha x+e$ with $\alpha,\beta>0$. Given limits $T,U$ with $\alpha T+2e\le\beta U$, every feasible run for the first tariff transfers to the second. Relate remaining support occurrences $r,s$ by $\alpha r+e\le\beta s$. New offers $T-x,U-y$ satisfy this relation. An eligible request $x\le r$ therefore has $y\le s$. Permuting the first list to extract an occurrence induces a matching permutation of the second, so distinctness survives consumption. The same inequality transfers the spider body test and the count of eligible outside partners.
+
+\code{transport} checks this induction on an independent specification. \code{quote\_sem} connects it to the oriented tree. The degree order of a spider is preserved as a multiset even when its mandatory request count changes at a threshold.
+
+\newpage
+\sect{3\quad Adaptive search and packed transitions}
+Let $k$ be the minimum at scale $2g$. For a vertex with cost $a$ at $2g$ and $b$ at $g$, eliminating its true degree from the two error inequalities and using integrality gives
+\[
+                       2a-3\le b\le 2a+4 .
+\]
+Thus a success at $k$ gives a success at $2k+8$. If $i<2k-6$ were feasible at the finer scale, every pair would have twice its coarse sum at most $i+6<2k$, contradicting minimality. The proof of \code{lower\_adj} transfers individual occurrences, including a possible odd slack in $i+6$. The safe bracket is
+\[
+             [\,\max(0,2k-6),\ 2k+8\,].
+\]
+At $g=2^J$, $P\le 2n<4g$. By transfer from exact degrees, $P+2(g-1)\le6g$ gives the initial bracket $[0,6]$. At unit scale the tariff is the identity.
+
+\lab{Control flow} Each comparison halves a closed interval of width at most 14. Four comparisons suffice. A separate final probe records success at the singleton. This makes even the top search constant in length. The earlier dyadic algorithm [1] starts at a machine-dependent polylogarithmic scale. Here we use the larger starting scale only for the event model proved below. Adopting it in that RAM implementation would require checking its cutoff assumptions again.
+
+\lab{Critical positions} The evaluator of [2] represents a tail by its numbers of occurrences at or above each integer. A join or a reflected union constructs a suffix maximum of two tails' difference from selected critical cuts. Removing repeated cuts preserves coverage and hence the unique envelope. For a light side of order $l\ge g$ all true degrees lie in $[p,p+l]$. By the guard, their rounded values lie in
+\[
+  [\,\lfloor(p-2(g-1))/g\rfloor,\ \lfloor(p+l+g-1)/g\rfloor\,].
+\]
+This interval has length at most $6l/g$ counting both endpoints. The reflected list and the two streams give at most $24l/g$ fields for either job. The sums of the differences telescope to at most $24H$, where $H$ is the current path head order. Only the large forks use packed PAY. Smaller splits evaluate the scalar specification, with each difference stream materialized outside the returned tail function.
+
+\newpage
+\sect{4\quad What the schedule counts}
+\lab{Packet tables} The index starts at precision one and doubles. At scale $g$, it keeps heads of order at least $g$, including equality to simplify the bound. Each retained head contributes a header and its merged parcels. The \code{incremental} theorem identifies filtering and merging the previous index with direct construction. \code{preserved} checks the flattened steps in order, including ties. The lookup in \code{Book.lean} uses the entire step list as its key. The theorem \code{index\_eq} proves equality of the resulting tariff functions.
+
+Write $M$ for the sum of side weights capped at $g+1$ on a path. Capping commutes with greedy merging at threshold $g$. Adjacent final weights sum to more than $g$, so the packet count $p$ satisfies $gp\le 2M+g$. For a subtree of order $s$, let $D$ count slots at retained heads below its current path. The induction in \code{active\_price} gives
+\[
+                2M+gD+6\min(g,s)\le 8s .
+\]
+At a light side of size $l<g$, the contribution to $2M$ is $2l$. For $l\ge g$, opening the light path and paying the capped step costs at most $2g+2(g+1)$ in addition to the two child potentials. The saved $6g$ covers this amount. Including the root header gives at most $8n/g$ slots, hence at most $16n$ over all levels.
+
+\lab{One decision} Let $t$ count aligned PAY cursor pairs, $f$ large forks and $c$ closed portions. At each large fork, charge the larger of the two cursor lengths after subtracting two with saturation. The chosen streams give a walk in [2]. A small split uses a zero scan charge. If $u$ is the total walk charge, then
+\[
+ t\le 2u+4f,\qquad gu\le(j+2)30720n,\qquad g(f+1)\le n.
+\]
+For $b=\min(g,w)$ prepend a small side to the current heavy run. Close a portion on overflow, allowing an oversized singleton. Close both runs at a large fork. With $y$ the leading run weight, the recursion gives $bc+y\le2n+2bf$. This accounts for a small side as a code of its full order. Its internal scalar expansion is outside this price.
+
+\lab{Summation} Charge $t+(f+1)+(c+1)$ per decision. Include $c+1$ in the geometric term when $g\le w$, otherwise in the uniform term. Their bounds are $(j+2)61450n/g$ and $5n/w$. With five probes per level and $\sum_{j\ge0}(j+2)/2^j=6$, the total is at most $1{,}843{,}525n$. The Lean proof telescopes finite sums. Add twice the stored slots for one input and one output allowance to obtain the theorem.
+
+\newpage
+\sect{5\quad A sharp rounding example}
+We give a family attaining the upper error bound of [1] and the maximum upward jump for nested packets. This section is a written graph argument. The general Lean schedule uses the wider bracket of Section 3.
+
+\lab{Nested packets} For actual nested packets the upper endpoint can be improved to $2k+6$. Consider the first module of a coarse packet of weight at most $2g$ and endpoints $L,H$. A vertex charged to a union side has a finer undivided proposal between $L$ and $L+2g-1$. A join side has the corresponding interval $[H-2g+1,H]$. Indeed, an old packet kept inside the new one starts after consuming at most $2g-1$ vertices. If a former fork was absorbed, its old side is evaluated internally. Its entire degree interval lies in the stated window by the weight bound on the preceding steps plus that side. Every internal proposal stays in its own module interval. Continuing through unabsorbed forks reduces to the same cases. A terminal common to both scales uses its degree.
+
+Consequently the finer cost of a union-side vertex lies between $2a$ and $2a+3$, with $a$ its coarse cost. For a join-side vertex it lies between $2a-3$ and $2a+1$. The same matching therefore works at $2k+6$. Together with Section 3 this proves that radius six suffices around the doubled optimum for the specified nested scheme.
+
+\lab{Attainment} Take a dyadic $G\ge2$ and let $H$ be the disjoint union of $G-1$ isolated vertices and two $G$-cliques. Join two copies of $H$. Within each copy first union the isolates with one clique, then add the second. Use a binary join chain in each clique. Write $s=3G-1$. The two degrees are $s$ and $4G-2$. For any center at least $G$ missed clique vertices need partners in the opposite copy, with only $G-1$ low-degree partners available. A clique--clique pair is forced. The opposite copy can cover every miss. Thus $P=8G-4$.
+
+At scale $G$ the outer clique and isolates in each copy cost two and the first clique costs three. Centering in that first clique leaves exactly $2G-1$ misses of cost two, paid by the same number of opposite vertices of cost two. Every center has misses. Hence $P_G=4$ and
+\[
+                      P-GP_G=4(G-1).
+\]
+At scale $G/2$ for $G\ge4$, both cliques cost seven per vertex and the isolates cost five. The same counting argument gives $P_{G/2}=14=2P_G+6$. For $G=2$ the unit answer is twelve. Even radius three already fails on ten vertices.
+
+\newpage
+\sect{6\quad Falsification and scope}
+\lab{A superlinear transcript} On a complete graph obtained by successive singleton joins all centers succeed at every nonnegative threshold. The join transitions always continue, and each terminal has an empty request list. The full diagnostic interpreter retains a list of $n$ hits per probe. Even just one final probe at each level therefore contributes at least $nw$ hit entries. The theorem \code{clique\_obstruction} proves this lower bound for the sum of logical list lengths.
+
+\lab{Repair} The compact version applies a one-element truncation at every merge. Truncating each input of a concatenation and then truncating the result gives exactly the same first element as truncating only at the end. Induction on the tree, the binary search and the list of levels proves equality of decision outcomes, thresholds and event charges. The compact transcript stores at most one representative per probe. In a separate stress test nested inputs exposed repeated evaluation of scalar prefix maxima. Constructing the scalar difference scan inside the finish record, before returning a query function, avoided repeating that computation in the native runner.
+
+\lab{Checks} The executable audit reconstructs all cost assignments independently and checks both the positive and negative sides of every discovered minimum by explicit graph matching. The threshold interface of [1] is tested in normal and forced modes. A second audit computes table volumes independently and compares full and truncated traces. The sharp examples were tested through $G=32$, or 190 vertices. The schedules for different encodings of one graph can differ. These tests do not imply equivalence of the implementations for all inputs.
+
+\lab{What remains} The accounting unit for a portion is one scheduled code, regardless of how many scalar transitions its reference evaluation expands. The price for a packet is per record and excludes traversing its payload. The bound also excludes computing degrees, address lookup, sorting and deduplicating sites, bin and tail evaluation, and work within a PAY cursor step. In particular, searching the reference catalog by comparing step lists does not give constant-time lookup. Establishing full word-RAM time requires an implementation proof for the data structures behind these events, including the local frame, tile and trie operations. Witness edge construction and the graph-level spider reduction also lie outside the new theorem.
+
+\lab{References} Blake Stone research repository, 31 December 2026.
+
+[1] \href{https://github.com/blakestone-x/math/commit/702996cb3aaed7c461e316920b373b6156f49714}{\emph{Spanning-tree congestion on compact cographs and $P_4$-sparse graphs}}, Sections 6--17.
+
+[2] \href{https://github.com/blakestone-x/math/commit/7cf1be9dc2cf1a103b3b928a309882854c00c432}{\emph{A verified decomposition interpreter for spanning-tree congestion}}, Sections 2--5.
+\end{document}

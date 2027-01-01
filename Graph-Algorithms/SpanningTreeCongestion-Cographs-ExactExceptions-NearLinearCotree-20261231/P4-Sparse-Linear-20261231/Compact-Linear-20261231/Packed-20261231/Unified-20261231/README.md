@@ -4,7 +4,53 @@
 
 The preprint combines the structural classification, sharp loss for quasi-stars, spider extension, packed algorithm, exact witness construction and engineering audit. It supersedes the earlier descriptions for the current solver. The problem is minimum spanning-tree congestion on simple, unweighted, connected graphs given a valid compact decomposition. The word-RAM result concerns a family of machines with logarithmic word size. The C++20 solver implements finite widths and input guards.
 
-## Verified decomposition interpreter · 31 December 2026
+## Rounded interpreter and adaptive schedule · 31 December 2026
+
+[Six-page supplement](Dyadic.pdf) · [TeX](Dyadic.tex) · [Lean replay](dyadic.log) · [Adaptive audit](audit-dyadic.log) · [Compact log comparison](short.log) · [Sharp examples](sharp.log)
+
+**New result.** For every connected typed input the executable [compact_schedule](Concise.lean) returns the minimum pair threshold and a successful representative. The proof needs no caller-provided work trace. It covers the incremental packet index, binary decisions at each scale, and the sum of scheduled events over the entire adaptive search. A separate written result in Section 5 shows the sharp worst-case change between adjacent scales for nested packets.
+
+| Quantity | Verified bound |
+| --- | --- |
+| Decisions at one dyadic scale, including final confirmation | 5 |
+| Decisions and retained hit entries over the search | At most 5(⌊log₂ n⌋ + 1) each |
+| Stored packet and head records | 16n |
+| Total charge for two record allowances, packed cursor iterations, fork slots and portion slots | 1,843,557n |
+
+The charge is the [executable sum](Indexed.lean) of two times the number of stored slots and the [measured decision costs](EndToEnd.lean). Every decision charges `ticks + (forks + 1) + (closed + 1)`. The portion count groups scalar steps. This is **a linear schedule theorem**. Full RAM time remains open in Lean. The reference expands scalar runs and uses explicit lists. The theorem does not price payload copying, list-key lookup, producing tail values and bins, deduplicating sites, decoding, or implementing the local frame and table operations. The C++ solver continues to use its original cutoff and bracket. The new search starts at the largest dyadic scale no greater than n. We test agreement at identical thresholds.
+
+### Proof map
+
+1. [Tariff](Tariff.lean) and [Transfer](Transfer.lean) give ordered matching semantics under general vertex costs and transport distinct partner occurrences between tariffs.
+2. [Dyadic](Dyadic.lean) builds the endpoint suggestions, guards their error and proves exactness at unit precision. [Adjacent](Adjacent.lean) proves that the next minimum lies in [max(0, 2k − 6), 2k + 8]. [Bracket](Bracket.lean) checks all binary search branches.
+3. [Span](Span.lean), [Narrow](Narrow.lean) and [Survey](Survey.lean) remove repeated positions, verify the scalar and packed transitions, and derive scale-dependent field, mass, portion and cursor bounds from the same evaluation.
+4. [Sweep](Sweep.lean) and [EndToEnd](EndToEnd.lean) prove minimum correctness and sum the adaptive calls. [Preparation](Preparation.lean), [Catalog](Catalog.lean), [Book](Book.lean) and [Indexed](Indexed.lean) prove ordered coarsening, lookup equivalence, storage bounds and correctness with the incrementally built tables.
+5. [Limits](Limits.lean) proves that retaining all successful centers on nested cliques costs at least n(⌊log₂ n⌋ + 1) logical list entries. [Concise](Concise.lean) truncates at each merge, preserves the first witness and proves the same charge bound. A separate native slowdown on nested examples exposed repeated tail computations. The scalar branch now constructs the difference scan in the finish record.
+
+**Sharpness.** Join two copies of the disjoint union of G−1 isolates and two G-cliques, using the precise binary encoding in [sharp.py](sharp.py). For dyadic G ≥ 4, the exact pair limit is 8G−4, the scale-G minimum is 4 and the scale-G/2 minimum is 14. The family attains the upper rounding error 4(G−1). A radius smaller than six around twice the previous minimum fails. Sufficiency of radius six uses packet nesting and is a written argument. The executable uses the slightly wider proved interval above.
+
+### Reproduce the rounded search
+
+Run in this directory with Lean 4.19.0, a C++20 compiler and Python assertions enabled. The script builds 55 modules in a fresh directory and optionally produces an executable at an absolute path.
+
+~~~bash
+sha256sum -c MANIFEST.sha256
+bash check-dyadic.sh /tmp/stc-dyadic
+g++ -O2 -std=c++20 -Wall -Wextra -Werror ../main.cpp -o /tmp/stc-updated
+printf 'SHORT V V U V V J V V J U J\n' | /tmp/stc-dyadic
+python3 audit_dyadic.py /tmp/stc-dyadic /tmp/stc-updated 12 180
+python3 check_short.py /tmp/stc-dyadic 10
+python3 sharp.py /tmp/stc-dyadic /tmp/stc-updated
+tectonic Dyadic.tex
+~~~
+
+[DyadicCLI](DyadicCLI.lean) accepts the same postfix grammar as the exact runner below. `SHORT` prints storage, combined charge, optimum pair threshold, probes and decision charge, then one comma-separated report per probe. The example starts with `22 221 7 14 177`. Report fields are exponent, threshold, ticks, bulk, large forks, closed portions, front weight and hit count. `RUN` retains all hits for diagnostics. Supplying a nonnegative exponent followed by a nonnegative threshold prints one report and the input-order costs. Parsing, printing and native compilation are outside the kernel theorem.
+
+The [adaptive audit](audit_dyadic.py) covered 45,340 inputs, including the connected census through order 12 and 220 additional cases. It checked 844,516 probes over 181,562 levels. Both C++ threshold modes agreed with explicit graph matching. The [short-log audit](check_short.py) compared 86,790 probes over 4,656 inputs, reducing retained hit entries from 234,800 to 77,302 while preserving the tested schedules. [Sharpness tests](sharp.log) cover G from 2 through 32. These suites overlap.
+
+**Remaining proof obligation.** Replace the scalar expansion of one portion with a verified implementation that charges its actual payload operations. Then derive the depth and local rate conditions for projected updates and table access. The theorem already fixes the order, scale and number of the adaptive calls.
+
+## Earlier exact decomposition interpreter · 31 December 2026
 
 [Verification supplement](Interpreter.pdf) · [TeX](Interpreter.tex) · [Lean build](interpreter.log) · [Optimization census](opt-cached.log) · [Threshold census](cached.log)
 
@@ -61,12 +107,12 @@ The [previous commit](https://github.com/blakestone-x/math/commit/95762a6d82ab37
 
 The new package includes the nine earlier matching and arithmetic modules for standalone replay. The full dependency chain here uses Lean 4.19.0 and its standard library. The scripts build from source in fresh directories with warnings fatal. The logs give the dependencies of the named theorems. No proof holes, custom axioms or native decision shortcuts are used.
 
-## What could still fail
+## Remaining limits of the solver proof
 
 - The interpreter now generates the costs, releases and terminal requests. The reduction from arbitrary graph witnesses to this input specification, including spider representative sufficiency, still needs a formal bridge.
 - The current proofs give a clipping theorem for bulk gap edits and a separate interleaving theorem. A simulation proof for the complete projected frame, including all light-child exits, is still needed.
 - The solver must generate the work traces used in [Linear.lean](Linear.lean). The proof takes the fork length and mass bounds, local depth and rate bounds, call limits, machine constraints and table key budget as hypotheses. Record generation discharges part of this interface. No theorem prices actual C++ memory accesses or proves trie, tile or witness code correct.
-- Next, implement the rounded region and tile updates against the verified child transitions. Charge the operations that generate the streams and derive the local costs and call schedule in [Linear.lean](Linear.lean) from execution. The new interpreter discharges the exact cursor part of the program described in Sections 16 and 17 of the preprint.
+- The dyadic supplement verifies the search and event counts for the rounded interpreter. It leaves local payload costs, projection data structures and the translation to the C++ implementation open.
 
 ## Breaking attempts
 
