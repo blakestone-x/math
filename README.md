@@ -6,6 +6,14 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Vu's 2020 stubborn-matrix conjecture](https://github.com/blakestone-x/math/blob/4ecebb3544c9560f158e7ae1f171c8b7680dc429/Random-Matrix-Theory/Vu-XieHuSongWu-StubbornSignMatrices-FullLocalResilience-SuperpolynomialNontrivialSingularity-20270101/paper.pdf)** · 1 January 2027. Derives full diagonal resilience from Xie and Hu–Song–Wu’s recent preprint theorems as stated; also permits any fixed number of adversarial off-diagonal flips, with superpolynomially small failure probability.
+
+**[Vu's 2020 integral-spectrum conjecture](https://github.com/blakestone-x/math/blob/a890241827c7ba0670b9251b2eb495c10b1dedb0/Random-Matrix-Theory/Vu-GaussianIntegralSpectrum-Conjecture95-ExponentiallyManyNonsingularCounterexamples-20270101/paper.pdf)** · 1 January 2027. Unconditional counterexample: nonsingular sign-matrix families with common integer spectrum have size $2^{(1/2-o(1))n^2}$, contradicting the predicted exponent.
+
+**[Quantum steady-state convergence (Bruneau–Jakšić–Pillet, 2012)](https://github.com/blakestone-x/math/blob/a890241827c7ba0670b9251b2eb495c10b1dedb0/Mathematical-Physics/BruneauJaksicPillet-ElectronicBlackBox-SingularContinuousNESS-ExactNonexistenceAlternatingThermalStates-20270101/paper.pdf)** · 1 January 2027. Negative answer in the general electronic black box model with purely singular continuous spectrum: a fixed Hamiltonian gives two distinct subsequential Cesàro thermal states.
+
+**[Sharp intrinsic-volume continuity (Bonnet–Calka–Reitzner, 2016)](https://github.com/blakestone-x/math/blob/eb2936d706a41754bd4ebf7ecf13292a39cafae3/Geometry/BonnetCalkaReitzner-IntrinsicVolumeMonomials-ExactContinuityStratification-SharpHausdorffHolder-20270101/paper.pdf)** · 1 January 2027. Resolves the uniform-continuity question with sharp Hölder exponent and classifies continuity of all homogeneous intrinsic-volume monomials.
+
 **[Sharp missing-pattern bound for A371823](Golden-permutation-patterns/row-33-missing-peaks/README.md)** · 1 January 2027. At total length 10 the largest compatible family has 996 members. At 11 a family of 2,089 exceeds the proposed extension. Two enumerations and a separate check establish this finite step. The conjecture for all greedy rows remains open.
 
 **[Squarefree fixed points of A245211](A245211/squarefree-300/README.md)** · 1 January 2027. A computer-assisted proof extends the bound from 202 to 300 distinct prime factors. Any squarefree solution other than 21 needs at least 27,274 digits. [Lean proofs of three special cases and a prime-power family](A245211/squarefree-lean/README.md)
