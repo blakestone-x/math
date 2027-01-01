@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\tw}{\operatorname{tw}}
+\setlength{\emergencystretch}{3em}
+\title{Approximation with exact group cardinalities and variable lists on sparse soft-constraint graphs}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a constructive additive fixed-parameter approximation scheme for weighted soft constraint satisfaction with arbitrary variable lists and exact label quotas within disjoint variable groups. The parameters are primal treewidth, alphabet size, number of groups, maximum factor arity and inverse additive error. The algorithm enumerates a small weighted-degree separator, optimizes a product of exact component marginal polytopes subject to the global quota equalities, and repairs the few fractional components by an integral transportation flow. It satisfies quotas and lists exactly. For balanced group quotas and unrestricted lists, a random feasible assignment gives a uniform lower bound on the optimum, converting the scheme to a relative approximation. Edge partitioning extends both guarantees to every fixed minor-excluded primal graph class. We distinguish the known local marginal, decomposition and flow tools from the exact global repair mechanism; hard local relations and arbitrary-quota relative approximation are not asserted.
+\end{abstract}
+
+\section{Model and results}
+Let $V=\bigsqcup_{a=1}^g V_a$ be a finite partition of variables into $g$ groups, with alphabet $[k]$ and nonempty allowed lists $L_v\subseteq[k]$. We require exact nonnegative integer quotas $b_{a,i}$ with $\sum_{i=1}^k b_{a,i}=|V_a|$:
+\[
+ x_v\in L_v,\qquad |\{v\in V_a:x_v=i\}|=b_{a,i}.
+\]
+The only hard constraints are these lists and quotas. Each soft factor $f$ has a scope $S_f\subseteq V$ of at most $r$ distinct variables and an explicit table of nonnegative rational rewards $c_f$. Its contribution is $c_f(x|_{S_f})$; the objective is $J(x)=\sum_f c_f(x|_{S_f})$. Constant factors can be removed and restored. Form the primal graph by joining all distinct vertices belonging to a common scope. The input includes a tree decomposition of this graph of width $t$, unless stated otherwise.
+
+For each factor, let $w_f$ bound its reward over list-respecting tuples. We use either the maximum over all such tuples or the maximum over tuples that can extend to an exact global list-and-quota assignment. In the latter case put zero reward on impossible tuples. This changes no feasible assignment's value. Write $W=\sum_f w_f$. All bounds below are with respect to this chosen bound, and the strengthened version is computable.
+
+\begin{theorem}[Exact-quota additive scheme]\label{add}
+For rational $0<\eta<1$ there is a deterministic algorithm, with runtime
+\[
+ f(t,k,g,r,\eta^{-1})\,\operatorname{poly}(\text{input bit length}),
+\]
+which detects infeasibility or returns an exact feasible assignment with $J(x)\geq\OPT-\eta W$. The polynomial exponent is absolute. Lists and exact quotas are respected, not approximated.
+\end{theorem}
+
+\begin{theorem}[Balanced relative scheme]\label{relative}
+Suppose that all variables of each group permit every label of positive quota in that group, and that for some $0<\beta\leq1$, every positive quota satisfies $b_{a,i}\geq\beta|V_a|$. There is a deterministic $(1-\varepsilon)$-approximation scheme with runtime
+\[
+ f(t,k,g,r,\beta^{-1},\varepsilon^{-1})\,\operatorname{poly}(\text{input bit length})
+\]
+and exact quotas. More generally, a supplied positive lower bound $\OPT\geq\alpha W$ makes Theorem~\ref{add} relative with parameter $\alpha^{-1}$.
+\end{theorem}
+
+\begin{theorem}[Excluded-minor extension]\label{minor}
+For each fixed graph $H$, Theorems~\ref{add} and~\ref{relative} also hold when the primal graph is $H$-minor-free, without a supplied bounded-width decomposition. The parameter function and polynomial exponent may depend on $H$, with exponent independent of the approximation parameters.
+\end{theorem}
+
+These statements concern soft rewards, not general constraint satisfaction with hard relations between distinct variables. The list constraint is unary. Arbitrary skew quota distributions with variable lists receive the additive guarantee, not an unconditional relative approximation.
+
+\section{Weighted separation and exact marginal relaxation}
+Initial feasibility is polynomial: introduce a unit-capacity arc from a source to each variable, arcs from each variable to its allowed group-label buckets, and arcs from each bucket to a sink of capacity $b_{a,i}$. The maximum flow has value $|V|$ exactly when a feasible assignment exists. Integer capacities give integral flows. Testing whether any fixed scope tuple extends to a global feasible assignment uses the same network after fixing those variables and subtracting their quotas. Thus each $w_f$ and the tightened reward table can be computed by polynomially many flow calls, since the input tables are explicit. This is a standard global-cardinality network \cite{vanHoeve}. We henceforth assume feasibility. If $W=0$ or no variables remain, the flow assignment suffices.
+
+\begin{lemma}[Weighted tree separator]\label{sep}
+A finite tree with nonnegative vertex weights of total $B$ and threshold $h>0$ has a computable set of at most $B/h$ vertices whose deletion leaves components of weight at most $h$.
+\end{lemma}
+\begin{proof}
+Root the tree and process it bottom-up. At each vertex add its weight and the residual weights of unmarked children. If the sum exceeds $h$, mark the vertex and return zero, otherwise pass the sum upwards. The marked residual subtrees charge disjoint sets of weighted vertices. Their sums each exceed $h$, so their number is at most $B/h$. Each remaining component has a highest unmarked vertex; its residual weight is precisely that component's weight and is at most $h$.
+\end{proof}
+
+Let
+\[
+ d(v)=\sum_{f:v\in S_f} w_f,\qquad \sum_v d(v)\leq rW,
+ \qquad \delta=\eta/(gk).
+\]
+Assign each vertex's charge to one home bag of the supplied decomposition containing it. Apply Lemma~\ref{sep} to the decomposition tree with threshold $\delta W$. Let $S$ be the union of marked bags. Then $|S|\leq (t+1)r/\delta$.
+
+Every vertex not in $S$ has its connected bag subtree wholly inside one residual decomposition-tree component. Two adjacent such vertices share a bag, and therefore lie in the same piece. Consequently every graph component $C$ of the primal graph after deleting $S$ has all its home bags in one piece and
+\[
+ \sum_{v\in C}d(v)\leq\delta W.
+\]
+Every factor with vertices outside $S$ has all those vertices in a single component, since its scope is a clique.
+
+Enumerate every list-respecting assignment on $S$, at most $k^{(t+1)r/\delta}$ choices. Fix one such assignment and subtract its quota counts, discarding negative residual quotas. Each graph component inherits a tree decomposition by intersecting every original bag with its vertex set; empty bags are allowed.
+
+For a component $C$, let $P_C$ have a probability vector over allowed label assignments to every restricted bag, with normalization, nonnegativity and adjacent-overlap consistency. The standard junction-tree identity \cite{WJ} gives
+\[
+ P_C=\operatorname{conv}\{\text{deterministic bag-marginal vectors for assignments on }C\}.
+\]
+Indeed sample the root bag with its distribution and recursively sample child bags conditioned on the overlap, taking any conditional on probability-zero events. Marginal consistency preserves all bag distributions, and running intersection ensures one consistent label for every graph vertex. Conversely, any deterministic labeling yields the specified marginals. In particular local extreme points are deterministic. A local point is deterministic if and only if each singleton label marginal is $0$ or $1$, since then every bag distribution is concentrated on the uniquely specified labels.
+
+Each scope clique is contained in some original bag by the Helly property of subtrees of a tree. Its remaining labels therefore enter a restricted bag factor expectation, with separator labels held fixed. Count vertices using one selected bag each. The objective and the group-label count vectors are linear in the local marginals. We solve the LP over $\prod_C P_C$ with the residual exact count constraints
+\[
+ \sum_C A_C(y_C)=b',
+\]
+where $A_C(y_C)$ is the expected count vector indexed by the $gk$ group-label pairs. Contributions of factors entirely within $S$ are constant. This LP is bounded; an integral feasible completion belongs to it. For a feasible branch choose an optimal extreme point. Exact rational linear programming gives this in polynomial bit complexity in the LP size: if necessary fix the optimum objective and successively minimize coordinates, fixing each optimum. All successive faces are faces of the original rational polytope; their coordinate extrema are at original vertices and have polynomial bit size by determinant bounds. The number of calls is polynomial. The local dimension is bounded by the decomposition size times $k^{t+1}$ per component. Thus the exponent in the full input remains absolute.
+
+\section{Exact residual transportation repair}
+We use the following elementary product-slice property, a standard block-angular linear-programming mechanism \cite{DW}.
+\begin{lemma}\label{product}
+Let $P=\prod_i P_i$ be a finite product of compact polytopes. At any extreme point of $P\cap\{\sum_i A_i y_i=b\}$, at most $m$ coordinates can fail to be extreme points of their corresponding $P_i$, where $A_i y_i\in\mathbb R^m$.
+\end{lemma}
+\begin{proof}
+If more than $m$ blocks are locally nonextreme, each admits a nonzero two-sided feasible direction in its affine minimal face. Their images under the $A_i$ are linearly dependent in $\mathbb R^m$. Scale a nontrivial dependence small enough that the combined direction is feasible in both signs in their product. It is nonzero by disjoint block supports and preserves the slice, contradicting extremality.
+\end{proof}
+
+Apply Lemma~\ref{product} with $m=gk$. Fix every deterministic component's labeling and all labels in $S$. Let $U$ be the union of the remaining at most $gk$ components. The leftover quota vector is integral, because all fixed labels are integral. It is nonnegative since it equals the sum of the remaining singleton marginals. Those marginals are supported on the variable lists and give a feasible fractional flow to the residual group-label buckets; each variable contributes one unit, and all residual quota capacities are saturated. Transportation integrality gives an integral feasible flow with the same demands. Assign its labels to $U$. Thus arbitrary variable lists do \emph{not} require arbitrary repair or permit violating a quota.
+
+All factors avoiding $U$ preserve their LP objective, since their remaining bag variables are deterministic. Every factor touching $U$ loses at most $w_f$, as rewards are nonnegative. Summing gives
+\[
+ J(x)\ \geq\ \mathrm{LPopt}-\sum_{f:S_f\cap U\ne\varnothing} w_f
+ \ \geq\ \mathrm{LPopt}-\sum_{v\in U}d(v)
+ \ \geq\ \mathrm{LPopt}-gk\delta W=\mathrm{LPopt}-\eta W.
+\]
+Some separator enumeration agrees with a true optimal assignment, and its LP value is at least $\OPT$. Taking the best integral repair over all feasible branches proves Theorem~\ref{add}. Every output respects lists and quotas exactly.
+
+The algorithm uses the LP only for an additive objective guarantee. Without additional restrictions it does not promise multiplicative approximation: a tiny exact quota or restrictive lists can make $W$ much larger than $\OPT$.
+
+\section{Balanced quotas and the relative guarantee}
+Use the tighter tuple-extension maxima to define $w_f$. In the setting of Theorem~\ref{relative}, sample independently within each group a uniformly random assignment with its exact prescribed counts. Consider any globally extendible tuple on a scope of size $\ell\leq r$. Reveal its specified labels sequentially within each group.
+
+Write $n_a=|V_a|$. If $n_a\geq 2r/\beta$, then for each required positive quota only at most $r-1$ of its appearances have been used by earlier reveals. There remain at least $\beta n_a-r\geq\beta n_a/2$, out of at most $n_a$ possible positions, giving conditional probability at least $\beta/2$. If instead $n_a<2r/\beta$, extendibility guarantees at least one occurrence remains for each required assignment, so the conditional probability is at least $1/n_a>\beta/(2r)$. Thus the probability of the full tuple, by independent groups and the chain rule, is at least
+\[
+ \left(\frac{\beta}{2r}\right)^{\ell}\geq
+ \theta:=\left(\frac{\beta}{2r}\right)^r.
+\]
+Here $r\geq1$; the all-constant case is trivial. For each factor choose a feasible tuple attaining $w_f$. Since rewards are nonnegative, the expectation of that factor is at least $\theta w_f$. Linearity gives $\OPT\geq\mathbb E J\geq\theta W$. Theorem~\ref{add} with $\eta=\varepsilon\theta$ yields the relative guarantee, establishing Theorem~\ref{relative}.
+
+\section{Fixed excluded minors and higher-arity soft factors}
+Fix $H$. The edge partition of Demaine--Hajiaghayi--Kawarabayashi \cite[Theorem 3.1]{DHK} partitions an $H$-minor-free primal graph's edges into $p$ parts so that deleting any part gives treewidth $O_H(p)$. Their Theorem 3.10 gives a polynomial-time constant-factor treewidth decomposition on this graph class.
+
+Give each primal edge $e$ weight $\sum_{f:e\subseteq S_f} w_f$. The sum of these edge weights is at most $\binom r2 W$. Choose a minimum-weight edge part and remove \emph{all factors} whose scopes contain a deleted edge. Their total possible reward is at most $\binom r2 W/p$; factors containing several deleted edges are merely overcounted in this upper bound. All variables (including newly isolated ones), lists, groups and quotas are retained unchanged. The remaining primal graph is a subgraph of the edge-deleted graph, so it has bounded-width decomposition (one can also keep the decomposition of the larger graph). Apply Theorem~\ref{add} to the remaining factors with error $\eta/2$, taking $p\geq2\binom r2/\eta$ and $p\geq2$; for unary factors the graph is edgeless and no partition is needed. Dropping factors sacrifices at most $\eta W/2$ of the original optimum and the additive approximation at most $\eta W/2$. Restoring nonnegative omitted rewards can only increase the returned assignment's objective. The exact quotas and lists never change, establishing Theorem~\ref{minor}. Apply the same $\theta$ argument to the original $W$ for the relative version.
+
+\section{Scope, verification and comparison}
+The preceding weighted MaxLA EPTAS of this project \cite{Prev} uses a separator and product-slice repair for one vector of exact block capacities. The present result gives a more general soft-CSP mechanism, with separate group quotas, variable lists, integral residual transportation, arbitrary bounded-arity nonnegative tables and a relative guarantee for balanced quotas. The LP product geometry, transportation integrality and the sparse edge decomposition are classical; novelty is not asserted for those ingredients.
+
+Global-cardinality CSP approximation has extensive prior work: Raghavendra--Tan's SDP hierarchies \cite{RT}, the planar Max Bisection PTAS \cite{JKL}, and cardinality-constrained MAX--SAT \cite{CMax}. Exact cardinality constraint feasibility and bounded-treewidth XP methods are distinct from the additive exact-repair statement. Romero--Wrochna--\v{Z}ivn\'y \cite{RWZ} and the sparse general-valued CSP framework provide broad PTAS machinery for ordinary local objectives. We do not claim to subsume hard local constraints: those would destroy the unrestricted residual transportation repair. Targeted recent and older primary searches located no equivalent result with all the stated group/list/global-quota features; this is a qualified source comparison, not absolute priority.
+
+A reproducible small exact rational diagnostic (\texttt{check.py}) tests the product slice and residual transportation repair on 36 fixtures, enumerating 5961 rational bases (1406 feasible), including 3 fractional optimal solutions with strict LP gaps. It checks lists, quotas, objective loss and exhaustive optimum. These tests exercise one component-level mechanism, not the full approximation scheme or its asymptotic complexity; the proof above establishes those.
+
+\begin{thebibliography}{10}
+\bibitem{Prev} Kelvin Research, \emph{Weighted maximum linear arrangement: an EPTAS on bounded treewidth and fixed excluded-minor classes}, January 1, 2027. \href{https://github.com/blakestone-x/math/tree/d9e4ae121e070a47477da92b0498c51c74b299df/Graph-Algorithms/Kelvin-Al-Mamun-Diameter-Five-Tree-Maximum-Linear-Arrangement-Polynomial-Orientation-Threshold-DP-20270101/Weighted-MaxLA-EPTAS-Bounded-Treewidth-Fixed-Minor-Excluded}{immutable repository version}.
+\bibitem{WJ} M. J. Wainwright and M. I. Jordan, \emph{Graphical Models, Exponential Families, and Variational Inference}, Foundations and Trends in Machine Learning 1 (2008), 1--305, Proposition 4.1.
+\bibitem{DW} G. B. Dantzig and P. Wolfe, \emph{Decomposition Principle for Linear Programs}, Operations Research 8 (1960), 101--111. \url{https://doi.org/10.1287/opre.8.1.101}.
+\bibitem{vanHoeve} W.-J. van Hoeve and I. Katriel, \emph{Global Constraints}, Handbook of Constraint Programming (2006), global cardinality constraint section.
+\bibitem{DHK} E. D. Demaine, M. Hajiaghayi and K. Kawarabayashi, \emph{Algorithmic Graph Minor Theory: Decomposition, Approximation, and Coloring}, FOCS (2005), Theorems 3.1 and 3.10. \url{https://erikdemaine.org/papers/Decomposition_FOCS2005/paper.pdf}.
+\bibitem{RT} P. Raghavendra and N. Tan, \emph{Approximating CSPs with Global Cardinality Constraints Using SDP Hierarchies}, arXiv:1110.1064 (2011).
+\bibitem{JKL} K. Jansen, M. Karpinski and A. Lingas, \emph{A Polynomial Time Approximation Scheme for MAX-BISECTION on Planar Graphs}, ECCC TR00-064 (2000). \url{https://eccc.weizmann.ac.il/report/2000/064/}.
+\bibitem{CMax} F. Panolan and H. Yaghoubizade, \emph{On MAX--SAT with cardinality constraint}, Theoretical Computer Science 1025 (2025). \url{https://doi.org/10.1016/j.tcs.2024.114971}.
+\bibitem{RWZ} M. Romero, M. Wrochna and S. \v{Z}ivn\'y, \emph{Pliability and Approximating Max-CSPs}, J. ACM 70(6) (2023), Article 41. \url{https://arxiv.org/abs/1911.03204v4}.
+\end{thebibliography}
+\end{document}
