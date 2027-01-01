@@ -130,6 +130,8 @@ comparison be upgraded to every coefficient for interacting
 four-cycles of the sheet permutations? The unrestricted conjectures
 remain unresolved here.
 
+**Update, 1 January 2027.** The [coincident-end reduction](../../Lee-Yang-Cactus-Cumulants-20270101/proof.md) gives the signed cumulant comparison for arbitrary orbit lengths, with strictness for multisheet components. The strong-field moment problem for long orbits remains open here.
+
 ## Verification
 
 Run from this folder with Python 3.12, SymPy 1.14.0, Lean 4.19.0

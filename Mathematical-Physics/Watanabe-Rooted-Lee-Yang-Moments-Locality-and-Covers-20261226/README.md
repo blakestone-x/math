@@ -174,3 +174,5 @@ was generated with Pandoc. Run `pdflatex paper.tex` twice with TeX Live
 to rebuild the PDF from that source. [Checksums](SHA256SUMS) cover the release files.
 
 **Further result, 1 January 2027.** [A three-edge comparison on finite covers](../Lee-Yang-Covers-Rank-Seven-20270101/README.md) proposes strict first-zero comparison through cycle rank seven and for seven-vertex bases with a vertex of degree at most three. The proof uses Watanabe’s 29 December revision. Two independent programs check the finite obstruction.
+
+**Further result, 1 January 2027.** [Every permutation orbit length](../Lee-Yang-Cactus-Cumulants-20270101/README.md) is allowed for the signed cumulant comparison if every twisted block is a cycle. The proof uses suppression of two-edge returns and attachment of untwisted blocks.

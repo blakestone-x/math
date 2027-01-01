@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Rooted Ising cumulants on arbitrary cactus covers](Mathematical-Physics/Lee-Yang-Cactus-Cumulants-20270101/README.md)** · 1 January 2027. Proposed proof of Watanabe’s rooted cumulant inequality on every cactus at every even order, with strictness in multisheet components. The cycle permutations are unrestricted.
+
 **[First Lee–Yang zero through cycle rank seven](Mathematical-Physics/Lee-Yang-Covers-Rank-Seven-20270101/README.md)** · 1 January 2027. Proposed strict comparison for all nontrivial finite covers in every nonzero nonnegative direction. A three-edge identity rules out adjacent marked sites at a cubic vertex in an extremal counterexample. Two independent graph checks leave no cases. The unrestricted conjecture remains open.
 
 **[Quantitative dodecagon stability](Geometry/FourierZeros-ExplicitStability-20270101/README.md)** · 1 January 2027. Proposed explicit strengthening of the global first-zero inequality. With area π and optimal Hausdorff distance h after rotation, the deficit is at least min(4.2 × 10⁻¹⁰, 1.2 × 10⁻⁸ h²). Includes the margin tests and a direct transport bound. External to Lean and open for independent review.
