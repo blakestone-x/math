@@ -31,3 +31,8 @@ The [new sharp profile](profile-README.md) gives the matched heterogeneous separ
 
 [New theorem](anisotropic-README.md): for arbitrary complete factors, a lower bound of order N max{1/√n, √(ln n/(n+ln N))} gives matching Θ(N√(ln n/n)) when the geometric mean of alphabet sizes is bounded, even if the maximum size is unbounded. [PDF](anisotropic-paper.pdf) · [TeX](anisotropic-paper.tex) · [verification](anisotropic-VERIFICATION.md). No general matching lower for unbounded geometric mean.
 
+
+
+## First-exit transport obstruction to rectangular fragmentation
+
+[New theorem](Rectangular-First-Exit-Transport/README.md): for separated product rectangles of masses αᵢ under arbitrary finite product weights, Σαᵢ(2−αᵢ)≤1. Thus a single exact inscribed rectangle per component of vanishing maximal mass covers at most half asymptotically. Classical parity example credited; no approximate rectangle or general integrity lower claim. [PDF](Rectangular-First-Exit-Transport/paper.pdf) · [TeX](Rectangular-First-Exit-Transport/paper.tex) · [verification](Rectangular-First-Exit-Transport/VERIFICATION.md).

@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\title{A first-exit transport inequality for separated product rectangles\\and a Hamming fragmentation obstruction}
+\author{Kelvin research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+For pairwise Hamming-separated rectangles of masses $\alpha_i$ in an arbitrary finite product probability space, we prove
+$\sum_i\alpha_i(2-\alpha_i)\le1$.
+The separation assumption is distance at least two. Our proof transports mass to the exterior by successive coordinate resampling; at each possible destination the incoming loads obey a sharp telescoping inequality.
+Consequently, a fragmenting separator of a Hamming graph whose largest surviving component has vanishing relative size cannot have almost all surviving vertices covered by one inscribed product rectangle per component. The limiting one-half coverage bound is sharp for separated rectangles, without giving a matching construction of small separators. This is a structural obstruction, not a general asymptotic lower bound for Hamming-graph integrity.
+\end{abstract}
+\section{The transport theorem}
+Let $\Omega=\prod_{j=1}^n\Omega_j$ be a finite product with probability measure $\mu=\bigotimes_j\mu_j$. We may discard atoms of zero marginal mass.
+Use categorical Hamming distance, counting the coordinates in which two points differ.
+A rectangle is $R_i=\prod_j A_{ij}$, with each $A_{ij}\subseteq\Omega_j$ nonempty; write
+\[
+ p_{ij}=\mu_j(A_{ij}),\qquad \alpha_i=\mu(R_i)=\prod_j p_{ij}.
+\]
+Assume the rectangles have positive mass, and that any two distinct rectangles have minimum Hamming distance at least two. Equivalently, for every pair of rectangles there are at least two coordinates where their coordinate sets are disjoint: the minimum distance is the number of coordinates with disjoint sets, since choices can be made independently.
+The external boundary $\partial R_i$ comprises points outside $R_i$ of Hamming distance one from it.
+\begin{theorem}\label{main}
+If $S\subseteq\Omega$ contains $\bigcup_i\partial R_i$, then
+\[
+ \mu(S)\ge \sum_i\alpha_i(1-\alpha_i).
+\]
+In particular,
+\[
+ \boxed{\sum_i\alpha_i(2-\alpha_i)\le1.}
+\]
+Writing $B=\sum_i\alpha_i$ and $a=\max_i\alpha_i$ for a nonempty family gives $B\le (2-a)^{-1}$.
+\end{theorem}
+\begin{proof}
+Fix the same coordinate order $1,\ldots,n$ for the entire family. Draw independent points $X,Y$ with common law $\mu$.
+For rectangle $R_i$, restrict to the event $X\in R_i$ (unconditional probability $\alpha_i$).
+Starting from $X$, replace coordinates in order by those of $Y$ and stop at the first exit from $R_i$, if an exit occurs.
+The resulting subprobability measure of exit points, denoted by $\nu_i$, is supported on $\partial R_i$.
+Since all replacements stay within $R_i$ exactly when $Y\in R_i$, independence yields
+\[
+ \nu_i(\Omega)=\alpha_i(1-\alpha_i).
+\]
+
+We compute the incoming density of $\nu_i$ at an atom $z$.
+If its density is positive, then $z$ is outside $R_i$ in exactly one coordinate, denoted by $j_i$; the exit must occur at that step. Conversely, every such atom receives an exit load with density
+\begin{equation}
+ \ell_i(z)=\frac{\nu_i(\{z\})}{\mu(\{z\})}
+            =\prod_{k\le j_i}p_{ik}.\label{load}
+\end{equation}
+To verify the expression, for $k\le j_i$ require $X_k\in A_{ik}$ and $Y_k=z_k$, which contribute $p_{ik}\mu_k(z_k)$.
+No earlier exit occurs precisely because $z_k\in A_{ik}$ for $k<j_i$.
+For $k>j_i$, the coordinate is still $X_k=z_k$ and is already in $A_{ik}$.
+All these events are independent across coordinates. Multiplying yields \eqref{load}; there is no conditional normalization by $\alpha_i$.
+
+For a fixed $z$, list all rectangles that contribute a positive load. Their exit coordinates are distinct: if two had the same exit coordinate, their coordinate sets would both contain $z_k$ for every other $k$, contradicting distance at least two.
+If $i\ne l$ are contributors, then their coordinate sets have nonempty intersection in every coordinate except possibly $j_i,j_l$. Separation therefore forces disjoint coordinate sets in \emph{both} of these coordinates. In particular,
+\[
+ p_{i,j_l}\le1-p_{l,j_l}.
+\]
+Index the contributors in increasing order $j_1<\cdots<j_m$ and put $r_i=p_{i,j_i}$. The prefix in \eqref{load} includes every preceding exit coordinate, so
+\[
+ \ell_i(z)\le r_i\prod_{l<i}(1-r_l).
+\]
+Thus the total density satisfies the telescoping estimate
+\[
+ \sum_i\ell_i(z)
+ \le \sum_{i=1}^m r_i\prod_{l<i}(1-r_l)
+ =1-\prod_{i=1}^m(1-r_i)\le1.
+\]
+This also holds at points with no contributors. Since the sum of the exit measures is supported in $S$, integration proves the first assertion.
+
+The complement of the union contains every external boundary: no first exit from one rectangle can enter another because the distance is at least two.
+The rectangles are disjoint, so taking $S=\Omega\setminus\bigcup_i R_i$ gives
+\[
+ 1-B\ge B-\sum_i\alpha_i^2.
+\]
+This is the boxed inequality. Finally $\sum_i\alpha_i^2\le aB$, giving $B\le (2-a)^{-1}$.
+\end{proof}
+
+\section{Application to fragmentation}
+Let $G=\square_{j=1}^n K_{q_j}$ be a Hamming graph, with arbitrary finite orders $q_j\ge2$, with uniform vertex measure $\mu$.
+Given a vertex separator $S$, let $C_i$ denote the connected components of $G-S$ and put $a=\max_i\mu(C_i)$ (zero if no component).
+Recall that its normalized integrity objective is $\mu(S)+a$.
+The universal upper bound of order $\sqrt{\ln n/n}$ for Cartesian products of nontrivial finite graphs, including this setting, was proved in \cite{universal} following the hypercube work \cite{BMW,KZ}. No upper bound is reproved here.
+\begin{corollary}\label{fragment}
+For any choice of at most one inscribed rectangle $R_i\subseteq C_i$ in each component,
+\[
+ \sum_i\mu(R_i)\le\frac1{2-a}.
+\]
+If all surviving components are rectangles, then
+\[
+ \mu(S)\ge\frac{1-a}{2-a}.
+\]
+For any sequence of separators with $\mu(S)+a=o(1)$, at least $1/2-o(1)$ of the surviving mass is not covered by such inscribed rectangles, regardless of the factor orders. In particular this applies to integrity minimizers as $n\to\infty$.
+\end{corollary}
+\begin{proof}
+Points in different components cannot be adjacent, hence their categorical Hamming distance is at least two. Apply Theorem~\ref{main} to the selected rectangles, whose individual masses are at most $a$. Here the appropriate exterior set is the complement of their union, \emph{not} necessarily the original separator: an exit from a rectangle may remain within its own component.
+If the rectangles equal the components then their total mass is $1-\mu(S)$, giving the second inequality.
+For the asymptotic assertion, surviving mass is $1-o(1)$ while the total coverage is at most $1/(2-o(1))$. The universal integrity upper bound gives the required vanishing objective for minimizers.
+\end{proof}
+The complete-factor hypothesis in this corollary ensures that a categorical coordinate change is an edge. For noncomplete factors that inference may fail. Theorem~\ref{main} itself is an assertion about categorical distance and product probability.
+
+\section{Sharp limit, comparison and scope}
+The limiting half-coverage inequality as $a\to0$ is sharp. For example, assume every marginal admits a partition into two sets of equal mass. Index rectangles by binary parity-zero patterns, taking in each coordinate the corresponding half. Distinct even patterns differ in at least two coordinates. There are $2^{n-1}$ rectangles of individual mass $2^{-n}$, giving total mass exactly $1/2$.
+For the uniform binary cube, the parity-packing mechanism is classical; compare the distance-two subcubes in the proof of Proposition 2(b) of Mubayi, Tur\'an and Zhao \cite{MTZ}.
+This example concerns separated rectangle packing, not small-separator constructions or equality in the nonlinear finite inequality.
+
+For proper subcubes in a uniform binary cube one can also obtain the exact half bound directly: choose the smallest fixed coordinate of each proper subcube and flip that coordinate at every point of the subcube.
+This maps the union into its complement.
+A collision involving distinct subcubes would force different flip coordinates and conflicts at both coordinates, by the same distance argument as above. Both subcubes would then fix both flip coordinates, contrary to both choosing their smallest fixed coordinate. Within a subcube the map is injective. Hence its union has size at most half of the cube. This binary special case does not establish the weighted nonlinear transport inequality.
+
+The scope of Corollary~\ref{fragment} is \emph{one exact inscribed rectangle per component}; no statement is made about arbitrary approximating rectangles, several rectangles per component, or the asymptotic leading constant for integrity. The result is distinct from the Hamming-ball fragmentation obstruction in \cite{balls}. It excludes a different natural class of simple component shapes.
+
+\section{Exact finite checks}
+The accompanying Python checker uses rational probabilities and evaluates the first-exit density formula at every atom for each tested family, together with its exact total mass and telescoping bound. Its unchanged recorded output has 1,594 separated-pair cases, 2,989 families, 43,876 exit-point checks, and 33,433 telescoping terms. These diagnostics are supplementary to the proof, not a finite search used to infer the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{BMW} J. Balogh, T. M\'esz\'aros and A. Z. Wagner,
+\emph{Two results about the hypercube}, arXiv:\href{https://arxiv.org/abs/1710.08509}{1710.08509}.
+\bibitem{KZ} J. Kozik and A. \.Zak,
+\emph{The integrity of the hypercube}, arXiv:\href{https://arxiv.org/abs/2612.47453}{2612.47453}.
+\bibitem{MTZ} D. Mubayi, G. Tur\'an and Y. Zhao,
+\emph{The DNF exception problem}, Theoretical Computer Science 352 (2006), 85--96, Proposition 2(b).
+\href{https://homepages.math.uic.edu/~mubayi/papers/DNFrev.pdf}{Author-hosted paper}.
+\bibitem{universal} Kelvin research, \emph{Universal Cartesian-product integrity upper bound for unbounded factor orders}, January 2027,
+\href{https://github.com/blakestone-x/math/commit/f29c85d82d75ffd1d9d6a7406dc2825b974670c7}{immutable repository version}.
+\bibitem{balls} Kelvin research, \emph{Heterogeneous components and nonball fragmentation obstruction for hypercube integrity}, January 2027,
+\href{https://github.com/blakestone-x/math/commit/540b0415e178c22d3a59d60a211deab1acc0267b}{immutable repository version}.
+\end{thebibliography}
+\end{document}
