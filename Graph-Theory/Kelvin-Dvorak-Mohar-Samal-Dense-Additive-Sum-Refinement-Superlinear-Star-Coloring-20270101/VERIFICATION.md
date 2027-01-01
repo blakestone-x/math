@@ -1,0 +1,6 @@
+# Verification
+
+The complete-graph and dense bipartite additive-refinement statements have independent analytical PASS reviews from two nonauthor reviewers (root and an independent mathematical worker). Checks included the restricted-sum palette inequality, four-walk extraction and distinct ordered-sum counts, preservation of actual dense edges via greedy translates, the asymmetric Plünnecke–Ruzsa difference bound, finite Freiman model transfer, independent auxiliary palette relabeling, nonzero common step in the uniform group-grid theorem, and all four-edge path/cycle collision cases including exponent two. The arbitrary dense simple graph and pair-color corollaries follow by taking a cut and refining the original coloring.
+
+Primary source and prior versions were checked directly: Dvořák–Mohar–Šámal arXiv:1011.3376v2 Theorem 2.1 and its following Remark; Green–Ruzsa math/0505198v2 Proposition 1.2; Petridis 1101.3507v3 Theorem 1.2; Tao 1212.2586v2 Appendix B Theorem B.1; Gyárfás–Sárközy 2023 and Nenadov–Sudakov–Tyomkyn 1902.07614v2. The exact additive scope is distinct from the unrestricted dense A-coloring question. Recent/older targeted searches and exact repository-index/category screens were made; no absolute priority or external peer review is claimed. No computational dependency or proof-assistant formalization is asserted.
+
