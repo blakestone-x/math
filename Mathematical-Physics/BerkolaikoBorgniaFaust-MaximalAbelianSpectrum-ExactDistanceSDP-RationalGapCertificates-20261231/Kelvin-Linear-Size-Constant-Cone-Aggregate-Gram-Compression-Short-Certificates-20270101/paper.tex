@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Linear-size constant-cone semidefinite certificates for\\ the maximal abelian spectrum of a weighted graph}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+The earlier exact spectral distance program for a maximal abelian graph cover uses a local Gram cone of order one plus the vertex degree. We give an exact nested reformulation using only cones of order at most three and a number of scalar coordinates linear in the number of edges. The method is a reusable compression of a Gram matrix observed through fixed anchor vectors and a fixed number of weighted aggregate vectors. For positive rational edge weights we give explicit strict primal and dual witnesses and prove that strictly separated rational gap intervals have exact rational certificates of polynomial encoded length under a supplied positive separation margin. We credit the earlier exact distance program, the source spectral-containment theorem, and classical Gram completion and sparse semidefinite decomposition; none is claimed anew.
+\end{abstract}
+\section{Prior result and scope}
+Berkolaiko, Borgnia and Faust \cite{BBF} show that the spectrum of the maximal abelian cover of a finite weighted graph contains the spectrum of every unitary lift of that graph. The exact spectrum is also the union of scalar magnetic spectra by Floquet decomposition. Our earlier work \cite{Previous} uses these two facts to compute the squared distance from a real energy to this spectrum by an exact local Gram semidefinite program. The previous program includes rational gap certificates and polynomial-time weak optimization, but its local blocks have order $d_v+1$, where $d_v$ is the number of directed incidences at vertex $v$.
+
+Here we retain the exact objective and reduce the cone order to three and the total coordinate count from quadratic in the local degrees to linear in the edge count. The essential observation is that only norms, one anchor inner product per incident vector, and the final weighted sum are used. We first state a general Gram compression principle with several anchors and aggregates. Classical positive semidefinite completion and chordal decomposition are established tools \cite{GJSW,ZFP}; our construction uses them in a specific aggregate-coordinate lift rather than claiming a new general completion theorem. We prove a quantitative finite-margin certificate statement for the resulting small cones. Throughout, the earlier exact spectral-distance theorem is prior, not a new contribution of this paper.
+\section{A general aggregate Gram compression}
+Let $\mathbb K$ be $\R$ or $\C$, with inner products conjugate-linear in the first argument when complex. Consider $q\ge0$ anchor vectors $x_1,\ldots,x_q$ and $d\ge1$ input vectors $y_1,\ldots,y_d$, whose joint positive semidefinite Gram matrix is variable. Fix $k\ge1$ aggregate vectors
+\[
+ s_j=\sum_{i=1}^d w_{ji}y_i,\qquad j=1,\ldots,k,
+\]
+where the $w_{ji}\in\mathbb K$ are prescribed. The observations are the anchor Gram matrix, every $\|y_i\|^2$ and every $\langle x_\ell,y_i\rangle$, and the final Gram matrix of anchors together with the $s_j$.
+\begin{theorem}[Fixed-aggregate Gram lift]\label{thm:aggregate}
+The attainable set of those observations has an exact formulation with at most $d$ positive semidefinite blocks, each of order at most $q+k+1$, and $O(d(q+k+1)^2)$ real scalar coordinates and linear equality rows. The same is true after adding arbitrary affine constraints and linear objectives on the observed coordinates (in addition to the size of those constraints). This applies to arbitrary signed real or complex aggregate coefficients. Every feasible observation tuple can be realized by vectors in $\mathbb K^{q+k+1}$.
+\end{theorem}
+\begin{proof}
+Maintain partial sums $s_j^{(i)}=\sum_{l\le i}w_{jl}y_l$. At step $i$ let $K_i$ be the positive semidefinite Gram block of the ordered tuple
+\[
+ (x_1,\ldots,x_q,s_1^{(i-1)},\ldots,s_k^{(i-1)},y_i).
+\]
+The zero initial partial sums can be omitted in the first block. The update $s_j^{(i)}=s_j^{(i-1)}+w_{ji}y_i$ defines a fixed linear transformation of this tuple; the Gram matrix of anchors and updated state is obtained by a fixed congruence of $K_i$. Require equality with the corresponding first $q+k$ submatrix of $K_{i+1}$. These are linear equalities. The final state Gram is obtained from the same congruence of the last block. Every original joint Gram gives such blocks, preserving all observations.
+
+Conversely realize the first block by vectors in $\mathbb K^{q+k+1}$. Suppose the inputs through step $i-1$ have been constructed along with the actual anchor and partial-sum tuple. Realize $K_i$ independently in the same dimension. Its first $q+k$ vectors have the same Gram matrix as the already constructed tuple. Two ordered tuples with equal Gram matrices admit an isometry sending all vectors in one to their counterparts: every linear relation follows from the norm of the associated linear combination. The isometry of their spans extends to an orthogonal or unitary map on the common space. Apply it to the new input vector. Updating actual sums now gives the imposed next state Gram. Induction realizes all inputs and all observations, including singular or rank-deficient blocks.
+
+The block orders give the stated coordinate count (for complex Hermitian blocks count real coordinates). There are at most a constant times $(q+k+1)^2$ congruence consistency equalities per step. Affine constraints and objectives on observed coordinates survive both directions. This proves the theorem.
+\end{proof}
+No claim is made for arbitrary pairwise input Gram observations or arbitrary dense quadratic objectives of unbounded rank. The number of aggregates is an explicit parameter, not the rank of an unspecified matrix.
+\section{Maximal abelian spectral distance with fixed cone order}
+\subsection{The exact predecessor program}
+Let $G=(V,E)$ be finite connected with at least one edge, allowing loops and parallel edges. Every undirected edge has two distinct directed incidences $e,\bar e$, including loops. Let $I_v$ be the incidences originating at $v$, and let $t(e)$ be the terminus of $e$. Write $N=|V|$, $d_v=|I_v|$, so $\sum_v d_v=2|E|$. Let $h_e=h_{\bar e}>0$ be conductances and $q_v\in\R$ the vertex potentials. Denote the maximal abelian cover's Schr\"odinger spectrum by $\mathcal S$. The earlier theorem \cite[Theorem 1]{Previous} states that for every $\lambda\in\R$ the following real Gram program has value $D(\lambda)=\dist(\lambda,\mathcal S)^2$ (we use the same notation): local Gram vectors $x_v$ and $y_{v,e}$ for $e\in I_v$ satisfy
+\begin{equation}\label{eq:prior}
+ a_v=\|x_v\|^2,\quad\sum_v a_v=1,\quad
+ \|y_{v,e}\|^2=a_{t(e)},\quad
+ \langle x_v,y_{v,e}\rangle=\langle x_{t(e)},y_{t(e),\bar e}\rangle .
+\end{equation}
+The objective is
+\begin{equation}\label{eq:obj}
+ \sum_v\left\|(\lambda-q_v)x_v-\sum_{e\in I_v}h_e y_{v,e}\right\|^2.
+\end{equation}
+This is a real semidefinite program with $\sum_v(d_v+1)(d_v+2)/2$ scalar coordinates. We take its exact spectral-distance identity as an input. The source \cite[Theorem B]{BBF} also credits Bordenave--Garza-Vargas for a dimension-two reduction; no dimension reduction for spectral containment is claimed here.
+\subsection{Explicit small-cone program}
+At each vertex order $I_v$ as $e_1,\ldots,e_{d_v}$, suppressing $v$ in local subscripts. Write $h_i=h_{e_i}$ and $w_i=t(e_i)$. Define local partial sum $s_i=\sum_{l\le i}h_l y_{v,e_l}$. Use the following variable blocks:
+\begin{align*}
+ K_{v,1}&=\begin{pmatrix}A_{v1}&c_1\\c_1&Y_{v1}\end{pmatrix}\succeq0,\\
+ K_{v,i}&=\begin{pmatrix}
+ A_{vi}&b_{i-1}&c_i\\ b_{i-1}&u_{i-1}&d_i\\c_i&d_i&Y_{vi}
+ \end{pmatrix}\succeq0\quad(2\le i\le d_v).
+\end{align*}
+These are the Gram blocks of $(x_v,y_{v,e_1})$ and $(x_v,s_{i-1},y_{v,e_i})$. In the first block the absent state variables $b_0,u_0,d_1$ are zero. Let $a_v=A_{v1}$. Require
+\begin{equation}\label{eq:links}
+ A_{vi}=a_v\ (i\ge2),\qquad \sum_v a_v=1,\qquad
+ Y_{vi}=a_{w_i},\qquad c_i=c_{\bar e_i},
+\end{equation}
+where the reciprocal entry is taken from its proper incidence block. For $i<d_v$ require the following linear state recurrences between successive blocks:
+\begin{equation}\label{eq:recur}
+ b_i=b_{i-1}+h_i c_i,\qquad
+ u_i=u_{i-1}+2h_i d_i+h_i^2Y_{vi}.
+\end{equation}
+The final quantities $b_{d_v},u_{d_v}$ in the next display are computed by the same update from the final block, not additional variables. Minimize
+\begin{equation}\label{eq:compressed}
+ \sum_v\big[(\lambda-q_v)^2a_v-2(\lambda-q_v)b_{d_v}+u_{d_v}\big].
+\end{equation}
+Equivalently the objective at each vertex is a rank-one Gram form in its final block, namely the squared norm of $(\lambda-q_v)x_v-s_{d_v-1}-h_{d_v}y_{v,e_{d_v}}$, with $s_0$ omitted.
+\begin{theorem}[Linear-size exact spectral-distance program]\label{thm:distance}
+The minimum of \eqref{eq:compressed} under \eqref{eq:links}--\eqref{eq:recur} and the small positive semidefinite blocks is exactly $\dist(\lambda,\mathcal S)^2$. The program has $12|E|-3|V|$ real block coordinates and at most $9|E|-3|V|+1$ affine equality rows. All positive semidefinite blocks have order two or three, independently of the maximum degree. Its feasible set is compact and contains a blockwise positive definite point.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:aggregate} locally with one anchor and one aggregate. Its state Gram congruence is precisely \eqref{eq:recur}; the other observations in \eqref{eq:prior} become \eqref{eq:links}. Thus the original local Gram program and the compressed program have the same attainable objective values, and the exact prior spectral-distance identity proves the assertion.
+
+There are $N$ blocks of order two, and $2|E|-N$ of order three, with three and six real coordinates respectively. Count the copy equations ($2|E|-N$), the norm equations ($2|E|$), the reciprocal equations ($|E|$), the two updates ($2(2|E|-N)$), and normalization (one). Dependencies among rows are allowed. This gives the bounds asserted. Loop orientations are distinct incidences, but both have the same vertex norm and one reciprocal equation; the proof is unchanged. Each parallel edge is independent.
+
+For strict feasibility, put $A_{vi}=Y_{vi}=1/N$, all $c_i,b_i,d_i=0$, and $u_{i-1}=N^{-1}\sum_{l<i}h_l^2$. This meets every equality. The first block is diagonal with positive entries; subsequent blocks are diagonal with positive entries because at least one preceding conductance is strictly positive. For any feasible tuple the reconstruction in Theorem~\ref{thm:aggregate} gives $a_v,Y_{vi}\le1$ and $\|s_i\|\le\sum_{l\le i}h_l$. Hence the block entries are uniformly bounded in terms of the data by Cauchy--Schwarz. Closedness gives compactness.
+\end{proof}
+The reduction is substantial for high-degree vertices: the previous coordinate count is quadratic in the local degrees, while the new count is linear in the number of edges. It is an exact formulation-size guarantee rather than a benchmarked runtime claim. For nonzero signed or complex conjugate scalar weights, their phases can be absorbed into the magnetic phase variables, so the abelian spectral set is that of their positive magnitudes. Zero-weight edges can be omitted from the finite magnetic matrices; if this disconnects the positive-weight graph, its spectral union is the union of the resulting component spectra. An isolated vertex contributes its single potential value. The rational-bit discussion below assumes rational positive magnitudes, not arbitrary irrational absolute values.
+\section{Quantified rational certificates with small cones}
+\subsection{Standard-form dual and a strict witness}
+Treat the tuple of blocks as a variable $K$ in a product of real symmetric cones and write the standard form as
+\[
+ \min\{\langle C,K\rangle:\mathcal A K=b,\ K\succeq0\},
+ \qquad
+ \max\{b\cdot y:C-\mathcal A^*y\succeq0\}.
+\]
+The block inner product is trace, and each off-diagonal selector has symmetric entries $1/2$ so trace evaluation gives the specified entry. Here $b$ has only one nonzero component, the normalization value one; $C$ is blockwise positive semidefinite, being zero except the final residual rank-one forms. Write $t=b\cdot y$ for the dual objective. Any dual feasible tuple certifies $D(\lambda)\ge t$; if $t>\rho^2$ it excludes the closed interval $[\lambda-\rho,\lambda+\rho]$ from $\mathcal S$.
+
+We give a strict rational dual witness with quantitative bounds. Use a positive linear combination of equality coefficient matrices, which corresponds to negating its coefficients in $y$. The relevant equality functions (written with zero right-hand sides except normalization) are
+\begin{align*}
+ N_0&=\sum_v A_{v1},\\
+ X_{vi}&=A_{vi}-A_{v1}\quad(i\ge2),\\
+ Y_i^0&=Y_{vi}-A_{w_i,1},\\
+ U_i^0&=u_i-u_{i-1}-2h_i d_i-h_i^2Y_{vi}\quad(i<d_v).
+\end{align*}
+Here the $u_i$ on the left is in the next block. For $i=1$ the absent terms are zero. The other equations have coefficient zero in our combination. Set
+\[
+ \alpha_i=2^{-i}\quad(i<d_v),\qquad \alpha_{d_v}=0,
+ \qquad B_i=1+2h_i^2.
+\]
+Assign $U_i^0$ coefficient $\alpha_i$, $Y_i^0$ coefficient $B_i$, every $X_{vi}$ coefficient one, and $N_0$ a rational $M$ satisfying
+\[
+ M>1+\max_v\left[d_v-1+\sum_{e\in\vec E:t(e)=v} B_e\right].
+\]
+Such $M$ can be an explicit rational value greater than the right-hand side. All these coefficient matrices are understood in block coordinates. Their sum $S_0$ has no off-diagonal entries involving the $x_v$ coordinate. Its $x_v$ diagonal in a nonfirst block is one, and in the first block it is
+$M-(d_v-1)-\sum_{e\in\vec E:t(e)=v}B_e>1$.
+The first block's other diagonal equals $B_1-\alpha_1h_1^2\ge1$. At each $i\ge2$ the remaining two by two block equals
+\begin{equation}\label{eq:strict}
+ \begin{pmatrix}
+ \alpha_{i-1}-\alpha_i&-\alpha_i h_i\\
+ -\alpha_i h_i&B_i-\alpha_i h_i^2
+ \end{pmatrix}.
+\end{equation}
+For $i<d_v$ its first diagonal is $\alpha_i>0$ and its determinant is $\alpha_i[1+(2-2\alpha_i)h_i^2]\ge\alpha_i$. For $i=d_v$ the block is positive diagonal. Thus $S_0$ is strictly positive definite in every block. Adding the positive semidefinite $C$ yields the claimed strict dual witness at objective $-M$.
+\subsection{Polynomial weak optimization and finite-margin certificate size}
+Assume the graph data and energy $\lambda$ are rational. Let $L$ be the binary encoded input length. The explicit primal witness $K^0$ in Theorem~\ref{thm:distance} has smallest block eigenvalue at least
+\[
+ \delta_p=\min(1,\min_{e\in E}h_e^2)/N>0.
+\]
+The feasible set lies in a ball of radius bounded by $2^{\operatorname{poly}(L)}$: the entry bounds in the proof of that theorem involve only $\sum_{e\in\vec E}h_e$, and there are linearly many block coordinates. The primal witness gives a relative Frobenius ball of radius $\delta_p/2$ contained in the feasible set. Its log reciprocal is polynomial in $L$. This gives well-boundedness in affine coordinates after rational elimination: a nonsingular minor of the equality matrix has inverse entries bounded by $2^{\operatorname{poly}(L)}$ by clearing rational denominators and using determinant bounds. The standard exact rational PSD separation and ellipsoid weak optimization argument \cite{GLS,Previous} therefore computes the optimum to additive tolerance $\epsilon$ in time polynomial in $L$ and $\log(1/\epsilon)$, now using only order-two and order-three cones. This does not give a strongly polynomial algorithm or exact zero-distance decision at an unpromised boundary.
+\begin{theorem}[Polynomial encoded certificates under a supplied margin]\label{thm:bits}
+Suppose $\rho\ge0$ and $\eta>0$ are rational and
+\[
+ D(\lambda)-\rho^2\ge\eta.
+\]
+There exists a rational dual certificate of $t>\rho^2$ with strictly positive definite order-two or order-three blocks, of total encoded length polynomial in $L$ and the binary lengths of $\rho,\eta$. It is verifiable by exact rational arithmetic. In particular the assertion applies with a supplied rational positive lower bound on the squared-distance separation, and not necessarily at a band boundary.
+\end{theorem}
+\begin{proof}
+The strict primal witness and finite optimum give equality of primal and dual values and dual attainment by standard semidefinite Slater duality \cite{VB}. Let $y^*$ be an optimal dual vector and $S^*=C-\mathcal A^* y^*\succeq0$. For the explicit strictly feasible $K^0$,
+\[
+ \langle S^*,K^0\rangle=\langle C,K^0\rangle-D(\lambda).
+\]
+Since $K^0\succeq\delta_p I$ blockwise, this bounds $\operatorname{tr} S^*$ (sum of block traces) by $\langle C,K^0\rangle/\delta_p\le2^{\operatorname{poly}(L)}$, using $D(\lambda)\ge0$. Every entry of $S^*$ is therefore bounded by this magnitude.
+
+The equality rows may be dependent. Choose a maximal independent set of their coefficient matrices, and represent $C-S^*$ in their span, setting other dual coordinates zero. This yields another dual optimum: the difference is in $\ker\mathcal A^*$ and has zero dot product with $b$, since $b=\mathcal A K^0$. For the chosen independent coefficients a nonsingular square submatrix in the coefficient map recovers the multipliers from selected entries of $C-S^*$. Its size and all rational data bit lengths are polynomial in $L$. Clearing denominators rowwise, the absolute value of its nonzero determinant is at least the reciprocal of a number of polynomial bit length, while cofactors are bounded by Hadamard's inequality. Consequently its inverse has norm bounded by $2^{\operatorname{poly}(L)}$. Thus a choice of optimal multiplier vector $y^*$ has that magnitude bound even though the original dual coordinates may not be unique.
+
+Let $y^0$ be the strict rational dual point from \eqref{eq:strict}, whose objective is $-M$. Its coordinates have polynomial bit length: in particular $2^{-i}$ has $O(i)$ bits. The smallest eigenvalue of $C-\mathcal A^*y^0$ is bounded below by some explicit $\delta_d\ge2^{-\operatorname{poly}(L)}$. Indeed the $x$ coordinates in $S_0$ have diagonal at least one, first-block other diagonals at least one, and the remaining two by two blocks have determinants bounded below by positive dyadics of polynomial bit length and traces bounded above by $2^{\operatorname{poly}(L)}$. Their least eigenvalues are at least determinant divided by trace. Adding $C\succeq0$ cannot decrease this bound.
+
+There is an explicit rational upper bound $U\ge D(\lambda)+M+1$ of polynomial bit length. For example one can take
+\[
+ U=M+1+\sum_v\left(|\lambda-q_v|+\sum_{e\in I_v}h_e\right)^2,
+\]
+using the norm bound on vectors in any feasible Gram tuple. Choose $\theta=\min(1/2,\eta/(4U))>0$ and mix $y^\theta=(1-\theta)y^*+\theta y^0$. Its objective is at least $D(\lambda)-\eta/4\ge\rho^2+3\eta/4$, and all slack blocks have smallest eigenvalue at least $\theta\delta_d$.
+
+Round the coordinates of this vector to dyadics. If the error of each coordinate is less than
+\[
+ \min\left\{\frac{\eta}{8\max(1,\|b\|_1)},\
+ \frac{\theta\delta_d}{4\max(1,\sum_j\|\mathcal A_j\|_{\rm op})}\right\},
+\]
+where $\mathcal A_j$ are the equality coefficient matrices and the norm is the maximum block operator norm, the objective remains above $\rho^2$ and every slack block remains positive definite. A lower dyadic estimate of this tolerance with polynomial encoded length follows from the bounds just proved, using rational coefficient entry bounds to upper bound the operator norm sum. All coordinate magnitudes before rounding are bounded by $2^{\operatorname{poly}(L)}$; hence the rounded coordinates have bit lengths polynomial in the stated input length, and their number is $O(|V|+|E|)$. The certificate is checked by computing the rational block matrices and testing positive definiteness by their principal minors (or symmetric elimination). Weak duality proves the advertised interval exclusion. This establishes the certificate-size assertion, without a bound for vanishing margin.
+\end{proof}
+The earlier work already proved rational certificates exist for strictly separated rational intervals. The present result gives a fixed-cone certificate format and a polynomial bit bound when a positive rational margin is supplied. The assertions are not a claim of an exact spectral-membership complexity classification.
+\section{Exact diagnostics and limitations}
+The accompanying independent arithmetic diagnostic uses seeded connected multigraphs with loops, parallel edges, rational positive weights and random incidence orders. It checked 560 graph fixtures, 19,576 strict primal and dual blocks by direct equality-selector accumulation and exact Sylvester determinants, 19,576 partial-sum Gram update identities, and 4,200 exact squared-residual identities using rational arithmetic. A further 1,375 aggregate-state congruences with small Gaussian-integer coordinates tested complex weights. All passed. These finite identities supplement rather than replace the general Gram and dual proofs.
+
+The earlier exact spectrum-distance theorem and its rational certificates, the primary source spectral-containment theorem, and general chordal completion are established results. The additional contribution is the exact aggregate-coordinate formulation with linearly many fixed-order cone coordinates and explicit quantitative witnesses for strict certificates under a supplied separation. There is no new claim of the maximal-abelian spectral-containment theorem, arbitrary exact band-boundary membership, or empirical implementation speed.
+\begin{thebibliography}{9}
+\bibitem{BBF} G. Berkolaiko, D. S. Borgnia and M. Faust, The maximal abelian cover of a graph has the largest spectrum and, often, no gaps, \href{https://arxiv.org/abs/2612.49153v1}{arXiv:2612.49153v1} (2026), Definition 1.2 and Theorem B.
+\bibitem{Previous} B. Stone, Exact semidefinite distance to the spectrum of a maximal abelian graph cover (December 31, 2026), immutable \href{https://github.com/blakestone-x/math/blob/d873fd6bea16007a301750cb253be620d3cd8cb2/Mathematical-Physics/BerkolaikoBorgniaFaust-MaximalAbelianSpectrum-ExactDistanceSDP-RationalGapCertificates-20261231/manuscript.tex}{predecessor manuscript}, Theorem 1 and the dual certificate and weak optimization sections.
+\bibitem{GJSW} R. Grone, C. R. Johnson, E. M. S\'{a} and H. Wolkowicz, Positive definite completions of partial Hermitian matrices, Linear Algebra Appl. 58 (1984), 109--124. \href{https://doi.org/10.1016/0024-3795(84)90207-6}{DOI:10.1016/0024-3795(84)90207-6}.
+\bibitem{ZFP} Y. Zheng, G. Fantuzzi and A. Papachristodoulou, Chordal and factor-width decompositions for scalable semidefinite and polynomial optimization, Annual Reviews in Control 52 (2021), 243--279, \href{https://arxiv.org/abs/2107.02379v1}{arXiv:2107.02379v1}.
+\bibitem{VB} L. Vandenberghe and S. Boyd, Semidefinite programming, SIAM Review 38 (1996), 49--95.
+\bibitem{GLS} M. Gr\"otschel, L. Lov\'{a}sz and A. Schrijver, \emph{Geometric Algorithms and Combinatorial Optimization}, Springer (1988).
+\end{thebibliography}
+\end{document}
