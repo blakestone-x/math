@@ -1,8 +1,8 @@
 # Independent exact-source and pinned compiler audit: six binary-syndrome components
 
-FULL PASS, January 1 2027. Nonauthor independent_stitching_0741. No GH changes, installation or spending.
+FULL PASS, January 1 2027. Independent nonauthor reviewer. No GH changes, installation or spending.
 
-After attaching existing cloud workspace, read exact 4,167-byte SpannerSyndrome.lean, 539-byte verify-syndrome.sh and 1,007-byte verification-syndrome.log. Independent sha256sum exactly matched the authored packet:
+In the attached verification environment, read exact 4,167-byte SpannerSyndrome.lean, 539-byte verify-syndrome.sh and 1,007-byte verification-syndrome.log. Independent sha256sum exactly matched the authored packet:
 - SpannerSyndrome.lean 750bda58b7b61de9c577d50e42f07d7b2575e630754c3b15f22ed3926bfb9f88
 - verify-syndrome.sh 8dc00d2ef45d16904135941c85a46bc3bc1c4c6b733c12a31e2e42d36aaf64c4
 - verification-syndrome.log 94cb9907e8151452ac25e35a191ff3a62069c9520a9cd3ee33a9d0f20b4dc1b8

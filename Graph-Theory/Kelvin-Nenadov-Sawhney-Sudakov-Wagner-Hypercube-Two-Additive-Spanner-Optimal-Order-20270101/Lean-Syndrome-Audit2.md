@@ -1,5 +1,5 @@
 # Independent second cold Lean4.37.1 syndrome components — FULL PASS
-2027-01-01 05:01 UTC. Read exact author note /agent_notes/kelvin-spanner-lean4371-binary-syndrome-formal-components-20270101.md, local standalone SpannerSyndrome.lean and verifier, and immutable original binary spanner paper acba406b941602d2c02785ee425252636f767782 (Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101/paper.tex, Control syndromes paragraph). The previous product-fault component audit was a different file; no self-review. Scope precisely six finite binary control lemmas, not novel Hamming-code theorem or whole graph theorem.
+2027-01-01 05:01 UTC. Read the exact author verification packet and local standalone SpannerSyndrome.lean and verifier, and immutable original binary spanner paper acba406b941602d2c02785ee425252636f767782 (Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101/paper.tex, Control syndromes paragraph). The previous product-fault component audit was a different file; no self-review. Scope precisely six finite binary control lemmas, not novel Hamming-code theorem or whole graph theorem.
 
 Statement fidelity:
 - Control r is ordered list of (BitVec r,Bool); contribution selected label or0, syndrome recursive XOR. syndrome_append exactly separates independent list pieces.
@@ -8,10 +8,10 @@ Statement fidelity:
 - OneControlMove is unchanged state or exactly one selected Boolean complement with identical prefix/suffix labels and bits. one_move_cover arbitrary ordered list containing every nonzero vector: if syndrome=target uses exact unchanged state, else c=syndrome XOR target≠0, locate label through List.mem_map, split list, flip and XOR involution gives target. At r=0 the nontrivial branch cannot occur. No assumption on bit pattern, duplicates of labels harmless. explicit_catalog_cover specializes with list label equality; arbitrary order can use more general membership theorem. This is exactly radius-at-most-one selection source, not the return flip theorem (Boolean inverse immediate analytically) nor graph-edge inclusion, data path/catalog assembly/assignment, maximum degree/stretch, q-ary or fault clones.
 
 Independent actual clean source replay:
-Source project /workspace/scratch/102a2dacdac2/kelvin-lean-spanner-20270101. Created fresh /tmp/kelvin-syndrome-cold.fjmyX3, copied only SpannerSyndrome.lean, verify-syndrome.sh and reference verification-syndrome.log; symlinked existing extracted official toolchain, no old olean/ilean. Command:
+Created a fresh temporary verification directory, copied only SpannerSyndrome.lean, verify-syndrome.sh and reference verification-syndrome.log; symlinked existing extracted official toolchain, no old olean/ilean. Command:
 ```sh
-src=$PWD/kelvin-lean-spanner-20270101
-tmp=$(mktemp -d /tmp/kelvin-syndrome-cold.XXXXXX)
+src=$PWD
+tmp=$(mktemp -d /tmp/spanner-syndrome-cold.XXXXXX)
 cp "$src"/{SpannerSyndrome.lean,verify-syndrome.sh,verification-syndrome.log} "$tmp"
 ln -s "$src/lean-4.37.1-linux" "$tmp/lean-4.37.1-linux"
 cd "$tmp"
