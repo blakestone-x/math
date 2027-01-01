@@ -1,0 +1,746 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\dc}{\operatorname{dc}}
+\newcommand{\bdc}{\underline{\operatorname{dc}}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Exact Border Determinantal Complexity Beyond Disjoint Products:\\
+Grouped Gates, Cyclic Cores and Squarefree Factor Transfer}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lempers recently obtained an exact border determinantal complexity
+theorem for universal sums of disjoint products, using a residue-preserving
+frame and a combinatorial pivot obstruction. We apply and extend that
+obstruction to grouped sums with shared factors. Over an algebraically closed
+field of characteristic zero, for positive group sizes $r_1,\ldots,r_q$,
+$r=\sum r_g$, and degree $d\ge2$, we determine the ordinary and border
+determinantal complexities of the universal grouped form
+$\sum_g a_g\sum_{i=1}^{r_g}\prod_{j=1}^{d-1}x_{gij}$.
+For $r\ge3$ the exact value is $r(d-2)+2$ if $q=1$ or $2$, and
+$r(d-2)+q+1$ if $q\ge3$. Multiplication by an independent product of
+$c$ distinct variables adds exactly $c$. The latter conclusion follows from
+a simple-component extension of the residue-frame argument, which transfers
+all total-cost balanced-support packing obstructions under independent
+squarefree monomial multiplication. We also obtain sufficient sharpness
+criteria for longer shared gates and a dynamic program for certificates on
+homogeneous read-once formula trees. A depth-four family with two outer
+summands, each a product of $s$ disjoint-sum factors of respective term
+counts $r_1,r_2$, has exact size $(r_1+r_2)(d-s)+s$ for $r_1+r_2>2$.
+The lower bounds use Lempers's preprint
+method; they do not establish general multiplicative additivity of
+determinantal complexity or an unrestricted formula-complexity classification.
+\end{abstract}
+
+\section{Models, known results and statements}
+Throughout, $k$ is algebraically closed of characteristic zero.
+For a polynomial $f$ in $N$ variables define $\dc(f)$ as the smallest positive
+integer $m$ for which $f=\det M$ with $M$ an $m\times m$ matrix of affine
+linear forms over $k$. Its border version $\bdc(f)$ is the smallest $m$
+for which $f$ lies in the Zariski closure of the image of those pencils
+in the coefficient space $k[X]_{\le m}$. We have $\bdc(f)\le\dc(f)$;
+degree bounds either size from below. Adjoining identity blocks establishes
+monotonicity in matrix size. Coefficient-space linear substitution is
+compatible with either construction and with closures.
+
+The main input is Lempers's December 25, 2026 revision \cite{Lempers},
+Theorems~1.1--1.2, Proposition~2.2 and Lemmas~3.1--3.2. That revision gives
+exact ordinary and border size $r(d-1)+1$ for the sum of $r\ge3$ disjoint
+products of $d$ variables, and a full weighted $3\times3$ matching-cubic
+classification. The disjoint \emph{ordinary} problem was resolved earlier
+by Xu \cite{Xu}; Ju \cite{Ju} established important earlier bounds and
+special cases. The previous December 19 version of Lempers's paper concerned
+a candidate proof for the three-by-three permanent and is not the proof
+used here. Our use of the December 25 version is mathematical; we do not
+claim an independent compilation or axiom audit of its Lean project or an
+external peer-review decision.
+
+\begin{theorem}[Grouped gated products]\label{th:main}
+Fix $d\ge2$, $q\ge1$, and $r_g\ge1$ for $1\le g\le q$, and put
+$r=\sum_g r_g$. All the variables in the following expression are distinct:
+\[
+ f=\left(\prod_{\ell=1}^c z_\ell\right)
+       \sum_{g=1}^q a_g
+         \sum_{i=1}^{r_g}\lambda_{gi}
+              \prod_{j=1}^{d-1}x_{gij},
+ \qquad c\ge0,\quad \lambda_{gi}\in k^\times .
+\]
+Then $\bdc(f)=\dc(f)$ and their common value is
+\[
+ \begin{cases}
+ d+c,&r\le2,\\
+ r(d-2)+2+c,&r\ge3,\ q\in\{1,2\},\\
+ r(d-2)+q+1+c,&r\ge3,\ q\ge3.
+ \end{cases}
+\]
+\end{theorem}
+In particular the formula is insensitive to the distribution of $r$ among
+the groups, except for the count $q$. The case $q=r,c=0$ includes the known
+disjoint-product family; the repeated-gate cases and squarefree-factor
+transfer are the focus here. The coefficients may be absorbed into one
+private variable in each monomial.
+
+We first prove the transfer principle and a useful explicit lower-bound
+criterion. We then match upper bounds by branching programs and a small
+cyclic determinant core, and finally describe a support algorithm extending
+the method beyond the displayed family.
+
+\section{A weighted residue frame on a simple component}
+
+Let $f_0\in k[X_1,\ldots,X_{N_0}]$ be irreducible and homogeneous of degree
+at least two, and let $Z_1,\ldots,Z_c$ be new variables. Write
+\[
+ C=\prod_{\ell=1}^c Z_\ell,\qquad f=C f_0,\qquad N=N_0+c .
+\]
+For a monomial exponent vector $\alpha$ of $f_0$, view it also as an element
+of $\mathbb Q^N$ with zero entries at the $Z$ coordinates. Choose one support
+vector $\alpha_0$ and put
+\[
+ E=\Span_{\mathbb Q}\{\alpha-\alpha_0\},\qquad
+ h=\dim E,\qquad \Lambda=E\cap\mathbb Z^N .
+\]
+These are also the support-difference space and saturated lattice for $f$.
+
+Assume $f$ lies in the size-$m$ border image, where $2\le m<N$.
+Put $p=N-m$. We work at the generic point of $f_0=0$ in the space of all
+$N$ variables:
+\[
+ K=\Frac(k[X]/(f_0))(Z_1,\ldots,Z_c).
+\]
+Use $x_i$ for all coordinate images in $K$. Each is nonzero, since $f_0$
+has degree at least two and is irreducible. Choose a physical coordinate
+$o$ with $(f_0)_o\ne0$ in $K$. Eliminating that coordinate in rational
+differentials gives, up to a fixed sign, the rational top form
+\[
+ \Omega=\frac{1}{C(f_0)_o}\bigwedge_{i\ne o}dx_i .
+ \tag{1}\label{eq:omega}
+\]
+For $c=0$ this is the ordinary residue form.
+
+\begin{lemma}[Simple-component frame]\label{lem:frame}
+There are $p$ rational derivations $V_j$ of $K$ and a set $P$ of $p$
+coordinate positions such that, after indexing the derivations by $P$,
+the $N\times p$ velocity matrix $B_{ij}=V_jx_i$ satisfies
+\[
+ B_P=I_p,\qquad V_j(B_{i\ell})=0,\qquad
+ \mathcal L_{V_j}\Omega=0 .
+ \tag{2}\label{eq:frame}
+\]
+In particular the derivations commute.
+\end{lemma}
+
+\begin{proof}
+We follow the construction of Lempers \cite[Proposition~2.2]{Lempers}
+until the vertical specialization, where the choice of a simple
+component matters. We provide the details needed for this change.
+
+By the Laurent arc lemma of that source, put $O=k[[s]]$, $E_s=k((s))$
+and choose an affine-linear pencil $M_*$ over $E_s$ whose determinant
+is in $O[X,Z]$ and reduces to $f$. The arc lemma itself follows from
+properness of the projective compactification of the source graph:
+choose a curve through a point over the target meeting the graph,
+normalize and complete at that point. The source coordinates become
+Laurent series and the target coordinates are regular.
+
+The perturbation in Lempers's proof does not use irreducibility of the
+limit. Write the coordinates as $x_1,\ldots,x_m,y_1,\ldots,y_p$,
+where $x_1$ is the chosen coordinate $o$ and $y=y_1$.
+For an integer $a$ such that $s^aM_*$ is integral use
+\[
+ H=[\,x\mid x_1e_2-ye_1\mid\cdots\mid x_1e_m-ye_{m-1}\,],
+ \qquad M=M_*+\beta s^{(m-1)a+1}H .
+\]
+Every changed determinant term has positive $s$-order.
+The scalar $\beta\in k^\times$ can be chosen so that $F=\det M$ is
+absolutely irreducible of degree $m$ over $E_s$ and the following
+rational incidence chart is nonempty. Indeed
+$\det H=x_1^m+\sum_{j=2}^m y^{j-1}x_1^{m-j}x_j$
+is primitive linear in $x_m$ over every extension field. The chart
+test for $H$ described below is nonzero at
+$y=1,\ z=(-1,\ldots,-1),\ x=e_1-e_m$.
+Both tests are nonempty algebraic open conditions along the line of
+pencils through $H$ and $M_*$, so only finitely many scalars are excluded.
+
+Write $M=[b\mid D]=A+\sum_i x_iL_i+\sum_j y_jL_{y_j}$ and let
+$u=(1,-z)^{\mathsf T}$ for a kernel label $z$ of length $m-1$.
+With $T(z)=[L_1u\mid\cdots\mid L_mu]$, the equation $Mu=0$ reads
+\[
+ x=-T(z)^{-1}\left(Au+\sum_j y_jL_{y_j}u\right).
+\]
+For the test pencil $H$, $T$ is unitriangular and the minor of
+$D$ on the last $m-1$ rows is one at the displayed test point.
+On the resulting nonempty open chart of $F=0$, these equations
+and the lower cofactor equations recover $x$ and $z$ mutually
+rationally. Thus the function field over $E_s$ has coordinates $(y,z)$,
+and $x$ is affine in $y$ at fixed $z$. If $J$ is the determinant of
+$\partial(x_2,\ldots,x_m)/\partial z$ at fixed $y$, replacing the first
+column by $Mu$ and differentiating in $x_1$ gives
+\[
+ F_{x_1}=\det[L_1u\mid D]=\det T(z)\,J .
+\]
+Here $T(z)\partial_z x=D$ by differentiating the incidence equations.
+Consequently the residue form in the $(y,z)$ coordinates has
+coefficient $\pm1/\det T(z)$. The $y$-derivatives at fixed $z$ annihilate
+all their velocity entries, commute and preserve that residue.
+
+We now specialize at the \emph{chosen} component. The primitive
+irreducible polynomial $F$ gives a domain $O[X,Z]/(F)$.
+Localize it at the prime above $s=0$ defined by $f_0=0$.
+Because $F=Cf_0+sG$ for some integral polynomial $G$ and $C$ is
+invertible at this prime, the maximal ideal of this local domain is
+generated by $s$. It is a discrete valuation ring, with fraction
+field the preceding hypersurface function field and residue field $K$.
+Unlike a localization at an unspecified component of a reducible
+limit, this uses the multiplicity-one factor $f_0$ explicitly.
+Also $F_o$ is a unit there, reducing to $C(f_0)_o$.
+
+In physical free coordinates the derivations
+$\partial_i-(F_i/F_o)\partial_o$, $i\ne o$, preserve this local
+ring and commute with reduction; this is the quotient rule with
+unit denominator. Normalize the old $p$ velocity columns by the
+inverse of a nonzero maximal minor of least $s$-valuation.
+Cramer's rule makes all new entries regular and the chosen block
+is the identity. The original fields annihilate the basis-change
+matrix because they annihilate their own velocities, so the new
+fields still annihilate their velocity entries and preserve the
+residue form. Their divergence identities are identities in the
+local ring in which $F_o$ is a unit. Reduce them there. The residue
+density is exactly \eqref{eq:omega}, proving \eqref{eq:frame}.
+The commutator kills all coordinate images, hence is zero.
+No claim is made for a repeated component or a simultaneous choice
+of frames on different components.
+\end{proof}
+
+\section{Torus normalization and the packing obstruction}
+
+A vector $e\in K^N$ is balanced if it annihilates $E$, equivalently if
+$\alpha\cdot e$ is independent of the monomial $\alpha$ of $f_0$.
+Define its Euler derivation by $R_e x_i=e_i x_i$.
+This is a derivation on $K$: the Euler derivative of $f_0$ is zero
+modulo $f_0$. This remains true for field-valued, not necessarily
+constant, coefficients $e_i$.
+
+Set $U_{ij}=x_jB_{ij}/x_i$ for $j\in P$, and let $W=\Span_K\{U_j\}$.
+We can choose the frame so that
+\[
+ U_{ij}\in k(x^\lambda:\lambda\in\Lambda),\qquad
+ R_e B_{ij}=(e_i-e_j)B_{ij}\quad(e\text{ balanced}).
+ \tag{3}\label{eq:torus}
+\]
+Indeed the proof of Lempers \cite[Lemma~3.1]{Lempers} transfers:
+group the numerators of all maximal logarithmic minors by exponent
+classes modulo $\Lambda$, after clearing a common denominator.
+Choose an integer weight in $E^\perp$ separating the finitely many
+remaining classes. This is possible by saturation of $\Lambda$.
+The diagonal torus with that weight fixes $f_0=0$, and scales
+\eqref{eq:omega} by the constant ratio of the determinant character
+to the character of $Cf_0$. Thus the frame and its divergence
+identities are preserved. Normalize at a maximal minor whose
+lowest-weight coefficient is nonzero, then reduce the torus
+parameter to zero. The normalized logarithmic entries are ratios
+of the corresponding coefficients in the unique lowest-weight
+class and belong to the displayed field. Derivatives commute with
+this residue because the parameter is independent of the physical
+coordinates and the normalized denominators are units.
+Every balanced $R_e$ annihilates $x^\lambda$ for $\lambda\in\Lambda$,
+so differentiating $x_iU_{ij}=x_jB_{ij}$ proves \eqref{eq:torus}.
+This chooses a torus limit of the frame, not an equivariant pencil.
+
+A subset $A$ of the \emph{core} coordinates $X$ is balanced if
+each monomial of $f_0$ meets $A$ with the same exponent count $b(A)$.
+Define its cost to be $|A|-b(A)$.
+
+\begin{proposition}[Squarefree-factor packing transfer]\label{prop:packing}
+Under the border representation hypothesis above, if
+$t=p-h+1>0$, there exist $t$ pairwise disjoint nonempty balanced
+subsets $A_1,\ldots,A_t$ of core coordinates, each of positive cost,
+such that
+\[
+ \sum_{\nu=1}^t (|A_\nu|-b(A_\nu))\le p.
+ \tag{4}\label{eq:pack}
+\]
+In particular a lower bound proved from the impossibility of this
+total-cost packing for $f_0$ transfers additively under multiplication
+by independent squarefree monomial factors.
+\end{proposition}
+\begin{proof}
+If a balanced vector $e$ lies in $W$, then
+$R_e=\sum_{j\in P}e_jx_jV_j$ and therefore annihilates $B$.
+By \eqref{eq:torus}, $B_{ij}\ne0$ implies $e_i=e_j$.
+For each nonzero value of $e$, its level indicator lies in $W$:
+keep just the columns of the identity-pivot expansion of $e$
+at that value, then divide by that value.
+
+Suppose $\mathbf 1_D\in W$ is a nonempty level indicator, with $D$
+a subset of all coordinates, and write $A=D\cap X$.
+Tangency to $f_0=0$ makes $A$ balanced, because $f_0$ divides its
+same-degree Euler derivative. The logarithmic divergence of
+$R_{\mathbf 1_D}$ in \eqref{eq:omega} is
+\[
+ |D|-b(A)-|D\cap Z|=|A|-b(A).
+\]
+In the frame \eqref{eq:frame}, the same divergence is
+$\sum_{j\in P\cap D}V_j x_j=|P\cap D|$. A nonempty indicator
+in $W$ has at least one pivot. Thus its core part is nonempty
+and has positive cost. Cost is exactly the number of its physical
+pivots, even if some pivot positions are among the extra variables.
+This proves the cost relation without presuming that all pivots
+are core coordinates.
+
+The logarithmic gradient $(x_if_{0,i})_i$ (zero at $Z$ entries)
+is nonzero, belongs to $E\otimes K$ on the component, and annihilates
+$W$ by tangency. Consequently the restrictions to $W$ of forms
+from the $h$-dimensional space $E$ have rank at most $h-1$.
+The balanced subspace of the $p$-dimensional $W$ has dimension
+at least $p-h+1$. Normalize a basis at a nonzero minor and choose
+a linear combination whose values at $t$ independent pivot
+coordinates are distinct and nonzero. This is possible over the
+infinite field $K$. Its nonzero level indicators supply at least
+$t$ disjoint nonempty core sets. The physical pivots for different
+indicators are disjoint, so their total cost is at most $p$.
+\end{proof}
+
+\begin{corollary}\label{cor:transfer}
+Let $2\le M<N_0$, put $p=N_0-M$ and $t=p-h+1>0$.
+If every family of $t$ disjoint nonempty balanced subsets of positive
+cost for the support of $f_0$ has total cost greater than $p$
+(including if no such family exists), then
+\[
+ \bdc(Cf_0)\ge M+c+1.
+\]
+If in addition $\dc(f_0)\le M+1$, then
+$\bdc(Cf_0)=\dc(Cf_0)=M+c+1$.
+\end{corollary}
+\begin{proof}
+At forbidden size $M+c$ the number of residual directions is
+$(N_0+c)-(M+c)=p$. Apply Proposition~\ref{prop:packing}.
+The upper bound comes from adjoining the $c$ scalar diagonal
+blocks $Z_\ell$ to an exact representation of $f_0$.
+\end{proof}
+This is a transfer for \emph{total-cost packing certificates},
+not a general theorem that determinant complexity is additive under
+multiplication. For $c=0$ Proposition~\ref{prop:packing} is the
+packing consequence of Lempers \cite[Lemma~3.2]{Lempers}.
+
+\section{Grouped products: lower and matching upper bounds}
+
+First suppose $q\ge2$ and remove the $c$ extra factors to obtain
+the core $f_0$ of Theorem~\ref{th:main}. It is irreducible:
+it is primitive linear in $a_1$, since the coefficient involves
+only private variables of group one and the nonzero remaining sum
+involves disjoint variables. The support vectors of its $r$
+monomials are linearly independent, by reading a private coordinate
+from each monomial. Hence $h=r-1$ and $N_0=q+r(d-1)$.
+
+Take $t$ disjoint nonempty balanced core subsets and let $s$
+be the sum of their common counts. Every variable occurs in some
+monomial, so $s\ge t$. Let $\epsilon_g\in\{0,1\}$ indicate whether the
+union contains $a_g$. In group $g$, each private monomial contains
+exactly $s-\epsilon_g$ selected cells. Therefore
+\[
+ \sum_{\nu=1}^t |A_\nu|
+ =\sum_{g=1}^q\bigl[r_g(s-\epsilon_g)+\epsilon_g\bigr]
+ \ \ge r(s-1)+q.
+\]
+Subtracting the total common count yields
+\[
+ \sum_{\nu=1}^t (|A_\nu|-b(A_\nu))
+ \ge (r-1)s-r+q \ge (r-1)t-r+q .
+ \tag{5}\label{eq:costgroup}
+\]
+For $q\ge3$ forbid size $q+r(d-2)$ in the core.
+Then $p=r$ and $t=2$; the right hand side of \eqref{eq:costgroup}
+is $r+q-2>p$. Thus the conjectured next size is necessary and
+Corollary~\ref{cor:transfer} includes the $c$ independent factors.
+
+For $q=2,r\ge3$ forbid size $r(d-2)+1$.
+For $d=2$ the desired lower bound is the degree, also after
+multiplication by $C$. Otherwise $p=r+1$ and $t=3$; the right
+hand side is $2r-1>r+1$. The same transfer applies.
+
+If $q=1,r\ge3,d\ge3$, the core after removing $a_1$ is the
+universal sum of $r$ disjoint products of degree $d-1$.
+Its established exact size is $r(d-2)+1$ by \cite{Lempers}.
+The source lower bound is a total-cost certificate: at the preceding
+size $p=r,t=2$ and each balanced subset needs at least $r-1$ pivots.
+Consequently Corollary~\ref{cor:transfer} adds $c+1$ scalar factors.
+If $d=2$, the remaining form is linear and the degree bound is
+exact. Finally if $r\le2$, the degree $d+c$ is a lower bound,
+and the known cyclic representation of two products (or the
+diagonal representation of one product) gives equality, after
+removing and restoring shared scalar factors if needed.
+
+For completeness the upper constructions matching the nontrivial
+bounds are as follows. An acyclic branching program with source,
+sink and internal strictly upper adjacency $A$ gives a determinant
+of size one plus the number of internal states:
+\[
+ \det
+ \begin{pmatrix}
+ \gamma&-u\\ v&I-A
+ \end{pmatrix}
+ =\gamma+u(I-A)^{-1}v.
+ \tag{6}\label{eq:abp}
+\]
+Here $u,v,\gamma$ are the source-to-internal, internal-to-sink,
+and direct source-to-sink labels respectively, and the nilpotent
+geometric expansion of $(I-A)^{-1}$ enumerates paths.
+This standard construction lies in the Valiant/Grenet tradition
+\cite{Valiant,Grenet}; no new universality claim is involved.
+
+For $q\ge3$ use one internal vertex per gate, an edge from
+the source to vertex $g$ with label $a_g$, and $r_g$ private paths
+of length $d-1$ from that vertex to the sink. Each private path has
+$d-2$ internal states. All these states are distinct, and parallel
+direct edges may be combined into one linear label. The matrix in
+\eqref{eq:abp} has size $q+r(d-2)+1$.
+
+For $q=2$, denote the private sums by $P_1,P_2$ and start with
+the $2\times2$ polynomial core
+\[
+ \begin{pmatrix}a_1&-a_2\\P_2&P_1\end{pmatrix}.
+\]
+Its determinant is $a_1P_1+a_2P_2$. Expand the two entries in
+the lower row by the same path construction. Each monomial supplies
+$d-2$ distinct internal states, with the signs of the terminal edge
+chosen so the Schur complement contributes a positive path product.
+More explicitly, one may use $I-A$ for the combined internal block,
+with off-core entries only from the appropriate row of the core
+to the beginning of its path, and from the end of that path to
+the appropriate core column. The internal inverse has no
+interactions between paths. The Schur complement has exactly
+the displayed two polynomial entries; its determinant equals
+the determinant of the full affine pencil. When $d=2$ the private
+sums themselves are affine entries. The resulting size is
+$2+r(d-2)$. For $q=1$ adjoin the single gate to a disjoint path
+matrix. Adjoining the $c$ independent scalar entries completes
+all upper bounds and the proof of Theorem~\ref{th:main}.
+
+\section{Longer shared gates}
+Consider $q\ge2$ disjoint groups, with $k_g\ge0$ shared gate
+variables in group $g$, and $r_g\ge1$ monomials each having
+$d-k_g\ge1$ private variables. The group contribution is the
+shared gate product times the sum of its private monomials.
+All variable sets are otherwise disjoint. Put
+\[
+ r=\sum_g r_g,\quad N_0=\sum_g[k_g+r_g(d-k_g)],
+ \quad C_t=(r-1)t-\sum_g(r_g-1)\min(k_g,t).
+\]
+The core is irreducible by the same primitive-linear argument
+in a private variable: its derivative uses one group's variables,
+and the remainder contains a nonzero monomial from another
+disjoint group with scalar coefficient. The private coordinates
+give support-difference dimension $r-1$ as before.
+
+\begin{proposition}[Variable shared-gate lengths]\label{prop:multigate}
+For the preceding core, set $p=N_0-m$ and $t=p-r+2$ at a proposed
+size $2\le m<N_0$. If $t>0$ and $C_t>p$, size $m$ is impossible.
+In particular:
+\begin{itemize}
+\item the standard upper size $N_0-r+1$ is exact if $C_2>r$;
+\item if $q=2$ and both $k_g\ge1$, the sharper upper size $N_0-r$
+is exact if $C_3>r+1$.
+\end{itemize}
+Independent squarefree factors add their number in the certified
+exact cases. Degree handles preceding sizes below two.
+\end{proposition}
+\begin{proof}
+Let a union of $t$ disjoint balanced sets meet each monomial in
+$s\ge t$ cells. In group $g$ let $u_g$ be the number of its shared
+gate variables included in the union. Then
+$u_g\le\min(k_g,s)$ and the count in its private portion is
+$r_g(s-u_g)$. The total pivot cost is at least
+\[
+ (r-1)s-\sum_g(r_g-1)\min(k_g,s)\ge C_t.
+\]
+As $s$ increases, the left hand side grows with slope at least
+$q-1>0$. Proposition~\ref{prop:packing} proves the forbidden-size
+claim. For the standard upper, use a shared prefix chain of
+$k_g$ edges followed by the $r_g$ private paths to the sink.
+There are $k_g+r_g(d-k_g-1)$ internal states in group $g$.
+Formula \eqref{eq:abp} gives size $N_0-r+1$.
+For the binary core improvement, use the same $2\times2$ core
+as above with the two gate products in the upper row. Represent each
+gate product there by $k_g-1$ internal states, and each private product
+in the lower row by $d-k_g-1$ internal states. This gives size
+$N_0-r$. The forbidden preceding sizes have $p=r$ or $r+1$
+respectively, and the stated conditions are precisely those needed.
+\end{proof}
+The strict packing conditions are sufficient. Failure of a condition
+is not evidence that the displayed upper bound is nonoptimal.
+
+\section{Certificates on homogeneous read-once formula trees}
+Let a formula tree have $N$ leaves in pairwise distinct variables,
+binary addition and multiplication nodes, and optional nonzero
+scalar factors. Every subtree is homogeneous of positive degree;
+addition children have equal degree. Write $A$ for the number of
+binary addition nodes. The monomial supports have no cancellations:
+at addition the variable sets are disjoint and degrees positive,
+and at multiplication the factor supports combine uniquely on disjoint
+variable sets. Its support-difference rank is exactly $h=A$.
+To see this, multiplication adds the ranks on disjoint coordinates.
+Addition of two subtrees adds their ranks plus one, since a difference
+between representative monomials from different children changes
+the block degree while all within-child differences have block
+degree zero.
+
+If the root is an addition, the form is irreducible by choosing
+one variable in one child and using the nonzero monomial coefficient
+from the other disjoint child to establish primitivity. The degree-one
+case is trivial; the source lower-bound method applies in degree at
+least two. A series-parallel branching program has exactly
+$2+(N-1-A)$ vertices, because a multiplication joins sink and source
+while an addition identifies both sources and both sinks.
+The upper size is therefore $N-A$.
+
+For fixed $t\ge1$, color leaves by $t$ colors or leave them uncolored.
+For each subtree $T$ and tuple $\mathbf b=(b_1,\ldots,b_t)$
+define $D_T(\mathbf b)$ as the smallest number of colored leaves
+such that \emph{each} monomial of that subtree contains $b_i$
+leaves of color $i$, for all $i$. Put $D_T=\infty$ if infeasible.
+Its exact recursion is
+\[
+\begin{array}{ll}
+\text{leaf:}&D_T(0)=0,\quad D_T(e_i)=1;\\
+T=T_1+T_2:&D_T(\mathbf b)=D_{T_1}(\mathbf b)+D_{T_2}(\mathbf b);\\
+T=T_1T_2:&D_T(\mathbf b)=
+ \displaystyle\min_{\mathbf b'+\mathbf b''=\mathbf b}
+ \big(D_{T_1}(\mathbf b')+D_{T_2}(\mathbf b'')\big).
+\end{array}
+\tag{7}\label{eq:dp}
+\]
+All unlisted leaf states are impossible. At addition every monomial
+of either child must meet the same weight tuple; at multiplication
+one can vary either child's monomial while fixing the other,
+so each child must have a constant tuple. This proves the recursion
+inductively, including infeasible cases.
+
+The minimal total cost of $t$ disjoint nonempty balanced subsets
+is exactly
+\[
+ \min_{b_i\ge1}
+ \left(D_{\rm root}(\mathbf b)-\sum_i b_i\right).
+ \tag{8}\label{eq:colorcost}
+\]
+Indeed the color sets are precisely the disjoint subsets, every
+nonempty color has positive weight because every variable occurs,
+and irreducibility forces positive cost: a nonempty set of zero
+cost would consist of variables dividing every monomial.
+If $m$ is proposed, put $p=N-m$ and $t=p-A+1$. Whenever
+$2\le m<N$, $t>0$, and \eqref{eq:colorcost} is greater than $p$,
+the representation is impossible by \eqref{eq:pack}.
+In particular this gives an exact certificate at the ordinary
+upper size $N-A$ by taking $t=2$ at the preceding size. Each
+tuple coordinate may be bounded by the degree $d$ of the root.
+The arrays contain at most $(d+1)^t$ states, and naive convolution
+uses $O((d+1)^{2t})$ operations per node, for total
+$O(N(d+1)^{2t})$ arithmetic; for $t=2$ this is $O(Nd^4)$.
+All finite costs are integers at most $N$. Corollary~\ref{cor:transfer}
+adds independent squarefree factors to certified exact cases.
+
+A smaller upper is sometimes useful: if the root is the sum of
+two products of $s\ge2$ factors, use an $s\times s$ core with the
+first $s$ factors on the diagonal and the second $s$ factors on
+a cyclic off-diagonal, choosing the sign on one edge to make both
+contributions positive. The only complete permutations supported
+are the identity and the cycle. Replace each of the $2s$ polynomial
+entries by its own branching-program path expansion, using its
+internal states as independent blocks in the Schur complement.
+This saves $s-1$ compared with the standard formula upper,
+yielding size $N-A-(s-1)$. The packing algorithm tests its preceding
+size with $t=s+1$. This is a sufficient certificate and not an
+algorithm deciding arbitrary border determinantal complexity.
+
+\section{Products of disjoint sums: exact cyclic-core families}
+We give a depth-four application in which the number of monomials can
+grow exponentially with the number of factors in a group.
+
+For $q\ge2$, let
+\[
+ F=\sum_{g=1}^q\prod_{j=1}^{s_g} P_{gj},\qquad
+ P_{gj}=\sum_{i=1}^{r_{gj}}\lambda_{gji}
+                \prod_{\ell=1}^{d_{gj}} x_{gji\ell}.
+\]
+All $r_{gj},d_{gj},s_g$ are positive integers, the coefficients are
+nonzero, and all the variables are distinct, across factors, groups
+and monomials. Suppose every group has the same total degree
+$d=\sum_jd_{gj}\ge2$. Set
+\[
+ N=\sum_{g,j}r_{gj}d_{gj},\quad
+ A=\sum_{g,j}(r_{gj}-1)+q-1,\quad
+ T=\sum_g\min_j r_{gj}.
+\]
+
+\begin{theorem}[Product-of-sums certificates]\label{th:depth}
+In the preceding setting the ordinary and border complexities
+satisfy the following exactness statements:
+\begin{enumerate}
+\item The standard upper size $N-A$ is exact if
+$2(T-1)>A+1$.
+\item If $q=2$ and each group has at least $s\ge2$ factors,
+the improved upper $N-A-(s-1)$ is exact if
+$(s+1)(T-1)>A+s$.
+\end{enumerate}
+The proof also certifies additive complexity for multiplication by
+$c$ extra independent distinct variables.
+\end{theorem}
+\begin{proof}
+The expression is a homogeneous read-once formula with binary
+addition count $A$, since the sums within factors contribute
+$\sum_{g,j}(r_{gj}-1)$ and the outer sum contributes $q-1$.
+It is irreducible by the disjoint-variable primitive-linear
+argument of the preceding section. Hence its support-difference
+dimension is $h=A$.
+
+Consider $t$ disjoint nonempty balanced subsets and their union,
+which has common count $b\ge t$. Restrict to any group $g$.
+By varying the chosen monomial in one factor while fixing those
+in the other factors, the restriction of the union to factor $P_{gj}$
+has a constant common count $b_{gj}\ge0$, with
+$\sum_j b_{gj}=b$. The number of selected cells in that factor is
+$r_{gj}b_{gj}$ because its monomials have disjoint cells. Thus
+the union has size at least
+$\sum_g(\min_j r_{gj})b=Tb$ and the sum of pivot costs is at least
+\[
+ (T-1)b\ge (T-1)t.
+\]
+For the standard upper, at forbidden size $N-A-1$ we have
+$p=A+1,t=2$. The first strict inequality rules this out by
+Proposition~\ref{prop:packing}. If this preceding size is below two,
+the degree gives the lower bound directly.
+
+For the binary case the cyclic-core representation from the
+end of the preceding section gives the stated upper. If there are
+more than $s$ factors in either group, merge consecutive factors
+into $s$ blocks, using the series ABP for each merged block.
+The support-count argument still uses the original individual
+factors, so the same $T$ applies. At forbidden size $N-A-s$
+one has $p=A+s,t=s+1$; the second strict inequality excludes it.
+Degree again handles preceding sizes below two.
+Finally multiply by independent squarefree factors and use
+Corollary~\ref{cor:transfer} (or degree for those trivial exact
+cases).
+\end{proof}
+
+\begin{corollary}[Uniform counts within each group]\label{cor:depthuniform}
+Suppose each group has exactly $s\ge2$ factors and
+$r_{gj}=r_g$ is constant within group $g$, but the positive
+private degrees $d_{gj}$ may vary with fixed total $d$.
+Write $R=\sum_g r_g$.
+\begin{enumerate}
+\item If $q\ge3,s=2$, then
+\[
+ \bdc(F)=\dc(F)=R(d-2)+q+1 .
+\]
+\item If $q=2$, every $s\ge2$ and $R>2$ satisfy
+\[
+ \bdc(F)=\dc(F)=R(d-s)+s .
+\]
+If $R=2$, the form is a sum of two disjoint monomials and
+its exact size is $d$ by the known length-$d$ cyclic determinant.
+\item If $q\ge3,s\ge3$ and $(s-2)R<(s-1)q-2$, then
+\[
+ \bdc(F)=\dc(F)=R(d-s)+q(s-1)+1 .
+\]
+\end{enumerate}
+All three exact formulas increase by $c$ after multiplication by
+$c$ independent squarefree factors.
+\end{corollary}
+\begin{proof}
+Here $N=Rd$, $A=s(R-q)+q-1$, and $T=R$. For $s=2,q\ge3$
+the first inequality in Theorem~\ref{th:depth} reduces to $q>2$.
+For $q=2$, the second inequality is
+$(s+1)(R-1)>sR-s+1$, equivalent to $R>2$.
+The general $q\ge3$ inequality simplifies to
+$(s-2)R<(s-1)q-2$. Substitution into the certified upper sizes
+gives the formulas. When $d=s$ all factors are linear and the
+binary formula is already forced by degree. The $R=2$ case in
+item 2 is the source's two-product family, not a new bound.
+\end{proof}
+
+For example, in item 2 with $r_1=r_2=r\ge2$ the polynomial
+has $2r^s$ distinct monomials, while its exact border matrix size
+is $2r(d-s)+s$. The degree of each factor need not be identical,
+only the sum of degrees in each group is prescribed.
+An unbalanced variant with $s=2$ and factor counts $r_g,r'_g$
+has $T=\sum_g\min(r_g,r'_g)$ and
+$L=\sum_g|r_g-r'_g|$. For $q\ge3$ the first sufficient
+criterion is equivalent to $L<q-2$. For $q=2$ the binary
+criterion is equivalent to $T>L+2$. These are sufficient
+sharpness regimes, not necessity claims for arbitrary counts.
+
+
+
+\section{Scope and priority}
+The source theorem for disjoint products, the original irreducible
+residue frame, its torus normalization and balanced-support lemma
+are due to Lempers \cite{Lempers}. The source supplies an algebraic,
+characteristic-zero lower-bound framework; our simple-component
+adaptation retains the multiplicity-one weighted residue and uses
+it only with independent squarefree monomial factors.
+The grouped calculations and the support algorithm are explicit
+applications of that framework, not new general complexity-class
+separations. The extended shared-gate and formula criteria are
+sufficient and do not classify cases outside them.
+The ordinary disjoint-product theorem of Xu, ordinary path
+constructions and nearby read-once occurrence-complexity literature
+are prior work \cite{Xu,Ju,Valiant,Grenet,ReadOnce,ReadK}.
+Read-once projections constrain variable occurrences in a matrix;
+here the lower bounds are on the unrestricted affine pencil size.
+Priority of the new grouped/squarefree statements is provisional;
+targeted recent and older source searches located no identical
+statement. No Lean compilation is claimed for the current manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Lempers}
+S. Lempers, \emph{Border determinantal complexity of disjoint products and matching cubics},
+arXiv:2612.39306v2, December 25, 2026.
+\url{https://arxiv.org/abs/2612.39306v2}.
+
+\bibitem{Xu}
+R. Xu, \emph{Exact determinantal complexity of universal sums of products of linear forms},
+Hexagon 2612.04673v2, December 23, 2026.
+\url{https://hexagonmath.org/2612.04673}.
+
+\bibitem{Ju}
+J.-H. Ju, \emph{Lower bounds for determinantal complexity via affine linear subspaces and Hessian rank loci},
+arXiv:2612.16495v1 (2026).
+\url{https://arxiv.org/abs/2612.16495}.
+
+\bibitem{Valiant}
+L. G. Valiant, \emph{Completeness classes in algebra},
+Proceedings of the 11th ACM Symposium on Theory of Computing
+(1979), 249--261.
+
+\bibitem{Grenet}
+B. Grenet, \emph{An upper bound for the permanent versus determinant problem},
+manuscript (2012).
+
+\bibitem{ReadOnce}
+N. R. Aravind and P. S. Joglekar,
+\emph{On the expressive power of read-once determinants},
+arXiv:1508.06511 (2015).
+\url{https://arxiv.org/abs/1508.06511}.
+
+\bibitem{ReadK}
+P. Hrube\v{s} and P. S. Joglekar,
+\emph{On read-$k$ projections of the determinant},
+STACS 2025, LIPIcs 327, Article 53.
+\url{https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2025.53}.
+\end{thebibliography}
+\end{document}
+
