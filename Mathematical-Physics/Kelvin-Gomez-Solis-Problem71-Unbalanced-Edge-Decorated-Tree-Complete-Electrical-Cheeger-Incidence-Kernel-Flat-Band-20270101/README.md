@@ -1,0 +1,8 @@
+# Complete classification for unbalanced edge-decorated trees
+[Source: Gómez Solis, arXiv:2612.35895v2, Problem 7.1](https://arxiv.org/html/2612.35895v2), which asks for the compatible square-summable base space, closed range of weighted incidence, exact kernel dimension, and independence from arbitrary self-adjoint base operators.
+
+This manuscript uses a multiplicative tree gauge to identify the weighted incidence adjoint with the gradient on an electrical network. The compatible space is determined by summability of the vertex gauge; closed range by weighted Cheeger expansion (including finite total vertex mass); kernel dimension by the exact count of transient child-branch splittings; and its orthogonal projection diagonal by the two half-tree effective resistances. Base-operator independence requires either no square-summable compatible gauge or failure of its pseudoinverse cell lift to be square summable. An explicit shrinking-cell-gap example demonstrates why the additional obstruction is essential. The paper also gives an individual range test for nonclosed ranges and the exact eigenspace for each admissible base operator.
+
+Classical Cheeger, Thomson and wired-transfer-current methods, and the source's balanced/radial special cases, are credited. The theorem concerns infinite bounded-degree trees with nonzero endpoint couplings and simple common Jacobi cell eigenvalue; no general cycle, multi-terminal or spectral-isolation result is claimed.
+
+Two independent mathematical audits passed; PDF compiled and rendered. Source-relative novelty and external acceptance remain provisional.
