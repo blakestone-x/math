@@ -1,0 +1,5 @@
+# Verification
+Two independent mathematical cold reconstructions passed: root and pure (the latter reconstructed all six fiber-graph types and independently reran the exact checker). They checked all-field basis, complement-free dimension and codimension, all comb moves, exhaustive cubic substitutions and graph quotient linear dimension. The primary prior Dzhumadil'daev–Ismailov–Tulenbaev Theorem 2.1(a) explicitly works over any field; Dotsenko–Gubarev–Kolesnikov §1.2 and §2.2 directly distinguish Segre and Manin products. Sartayev–Verbovskiy §2 and §4 give the common tree criterion and square result. Novelty is not claimed for these ingredients.
+
+Actual V8 checker run:
+m=1,2,3,4: quartic tree counts 120,960,7680,61440; arity-four essential dimensions 0,312,3600,32928. Zero assignment-case mismatches; direct assignment sweeps m=1..3,n=2..6 agree in every case. The exact output accompanies the script. These finite tests supplement rigorous all-m,n proofs, and are not standalone verification of infinite cases. No proof-assistant formalization or external acceptance is claimed.

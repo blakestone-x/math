@@ -1,0 +1,6 @@
+# All finite Segre powers of Bicom
+Over every field and every integer m≥1, the arity-two generated tensor power has the basis of assignments of m-bit vectors to input labels containing an antipodal pair. This yields exact arity dimensions and shows it is strictly smaller than the Hadamard power whenever m≥3 and n≥3. Cubic and quartic equal-assignment binomials generate the entire ideal. With q=2^(m−1), cubic dimension is 6q and essential quartic dimension (modulo cubic consequences) is 12q(q−1)(6q+1).
+
+This extends the square in Sartayev–Verbovskiy arXiv:2612.50014v1, §4, using the classical all-characteristic bicommutative basis (Dzhumadil'daev–Ismailov–Tulenbaev 2011 Theorem 2.1(a)). We use the Segre product terminology of Dotsenko–Gubarev–Kolesnikov arXiv:2612.22694v1. It is not the quadratic Manin white product. The square's explicit presentation and common unordered tree compatibility are prior; our contribution is all powers and exact essential relation vector-space dimensions. No minimal number of symmetric-orbit generators is claimed.
+
+Files: paper.tex, paper.pdf, README.md, VERIFICATION.md, checker.js, checker-output.txt. Run `node checker.js` (only standard JavaScript) to repeat finite diagnostics. General theorems proved in manuscript, not inferred from computation.
