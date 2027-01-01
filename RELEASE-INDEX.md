@@ -1,5 +1,7 @@
 # Chronological release index
 
+**[Spanning-tree congestion on cographs](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/README.md)** · December 31, 2026. This preprint characterizes exactly when quasi-stars fail and gives an exact O(n log³ n) algorithm on a cotree. An independent subset algorithm agreed on all 101,470 connected cographs through order 13. [Manuscript](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/Cograph-STC.pdf) · [Verification](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/run.log).
+
 ### New proof candidate for outside review (29 December, 06:14 CST)
 
 - **[Bayesian mixed-Poisson finite atomic ruin phase law](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/README.md):** exact tilted multistable basins, exclusion of critical boundary and uniform all-deadline Gaussian mixture; source beyond-Gamma finite subclass, classical ultimate/Cramér law prior. [Posterior geometry actual Lean verification](Probability/Tomita-Shimizu-Bayesian-Mixed-Poisson-Finite-Atomic-Ruin-20261229/Lean/TiltedBirth/README.md), stochastic theorem prose.

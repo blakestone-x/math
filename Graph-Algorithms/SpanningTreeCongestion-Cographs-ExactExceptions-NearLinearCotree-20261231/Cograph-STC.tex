@@ -1,0 +1,238 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183654}
+\definecolor{accent}{HTML}{00685F}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdftitle={Spanning-tree congestion on cographs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Spanning-tree congestion}
+\fancyhead[R]{\small\color{accent}Preprint \quad 31 December 2026}
+\fancyfoot[L]{\small\color{ink}Simple, unweighted, connected cographs}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par{\color{accent}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\stc}{\operatorname{stc}}
+\newcommand{\qs}{\operatorname{qs}}
+\newcommand{\cut}{c}
+\newcommand{\join}{\vee}
+\newcommand{\ed}{\overline{K}_2}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries Spanning-tree congestion on cographs\par}
+{\large\color{accent}Exact exceptions to quasi-star optimality and a near-linear cotree algorithm\par}
+\vspace{4pt}
+{\normalsize\textbf{Blake Stone research repository}\enspace $\cdot$\enspace AI-assisted preprint\par}
+
+\sub{Abstract}
+We give an exact algorithm for minimum spanning-tree congestion on simple unweighted cographs. The reduction to subdivided stars proposed by Lin and Lin fails on six vertices. We characterize every failure and give a direct optimal tree for the entire exceptional family. Our proof compares individual cuts at a centroid, then replaces branches recursively while preserving the load bound in the ambient graph. Every connected cograph has an optimal tree of radius at most two. A second result finds all feasible quasi-star centers at a fixed congestion threshold in $O(n\log^2 n)$ time on a cotree. It uses a greedy assignment rule and shares the computation across centers. Optimization and construction take $O(n\log^3 n)$ time and linear auxiliary space on a cotree, with an additional $O(n+m)$ time for adjacency-list input.
+
+\sub{1\quad Main theorem}
+For a spanning tree $T$ of $G$, deleting an edge gives a side $S$. The load is $\cut_G(S)$, the number of original edges crossing the cut, equivalently the number of graph edges whose tree paths use the deleted edge. Write $\stc(G)$ for the minimum possible maximum load, with value zero on one vertex. Write $\qs(G)$ for the same minimum over \emph{quasi-stars}, stars with some edges subdivided once.
+
+\lab{Theorem 1} Let $G$ be a finite simple connected unweighted cograph on $n$ vertices. If $G=\ed\join H$ for a disconnected cograph $H$ of order $h$, then
+\[
+\boxed{\quad \stc(G)=h,\qquad \qs(G)=h+\delta(H).\quad}
+\]
+Here $\ed$ is an independent pair, $\join$ adds all cross edges and $\delta(H)$ denotes minimum degree inside $H$. In every other case $\stc(G)=\qs(G)$. An optimal spanning tree of radius at most two always exists. The algorithmic bounds in the abstract hold for $n\ge2$.
+
+\sub{Context}
+Okamoto et al.\ [6] gave a constant-factor approximation on cographs. Lampis et al.\ [4, \S3.2] proved hardness at modular-width four, leaving the cograph case open there. Lin and Lin [1, Theorems 5--6] claimed an exact algorithm based on a universal quasi-star theorem. The example in [2] disproves that premise. We retain the matching idea outside the two-hub case, and use the cotree to avoid a separate generic matching computation at each center.
+
+Sections 2--4 prove the structure theorem. Sections 5--7 give the algorithm. Section 8 determines sharp finite-order errors and describes computational checks. All technical claims concern unweighted graphs. A disconnected graph has no spanning tree.
+\newpage
+\sect{2\quad Cut bounds and the two-hub construction}
+A cograph is built from single vertices by disjoint union and complete join $\join$. Its reduced cotree combines consecutive operations of the same kind. For a connected cograph of order at least two, the root is a join. Its children are the connected components of the complement, called \emph{co-components}. Each child is a singleton or induces a disconnected graph. This follows directly by complementing the union and join operations. Each cotree node is a module, so every outside vertex is adjacent to all or none of it.
+
+\lab{Cut bounds} In a join $A\join B$ of orders $a,b$, a side of size $s$ contained in $B$ satisfies
+\[
+\cut(S)\ \ge\ as+d_B(x)-(s-1)=d(x)+(a-1)(s-1)
+\quad (x\in S\subseteq B).
+\]
+Indeed at most $s-1$ neighbors of $x$ inside $B$ can be in $S$. The analogous statement holds for $A$. If both sides meet both parts, the join edges alone contribute
+$i(b-j)+j(a-i)\ge a+b-2$, where $i,j$ count the vertices of $A,B$ on one side. This bilinear expression takes its minimum on $[1,a-1]\times[1,b-1]$ at a corner, where the values are $a+b-2$ and $1+(a-1)(b-1)$. In particular every nontrivial cut of a connected cograph of order at least two has size at least its minimum degree. Indeed $\delta\le a+b-2$ unless the graph is complete, in which case the cut size is $s(a+b-s)\ge a+b-1$.
+
+\lab{Degree lower bound} If $G$ has no universal vertex, then $\stc(G)\ge\Delta(G)$. For any $x$, take its co-component $B$ and put $A=V(G)\setminus B$. Choose $z$ in a different connected component of $G[B]$ from $x$. On the tree path from $x$ to $z$, delete the first edge entering $A$. The $z$-side meets both parts. The $x$-side either lies in $B$ or also meets both parts. The bounds above give at least $d(x)$ in either case since $\Delta(G)\le n-2$.
+
+\lab{Two hubs} Let $G=\ed\join H$ with independent hubs $u,v$ and $H$ disconnected. The $h$ edge-disjoint paths $u$--$x$--$v$ force load at least $h$ on the tree path between the hubs. Choose a smallest component $C$ of $H$, of order $t\le h/2$. Take any quasi-star of $C$ centered at $r$. One exists by choosing $r$ in a smallest co-component of $C$, joining $r$ to all vertices outside that co-component and pairing its remaining vertices injectively to those outside. This injection exists since a smallest co-component has order at most $t/2$ for $t>1$. A singleton needs no edges.
+
+Add $ur,vr$ and attach every vertex of $H-C$ to $u$. The cut at $ur$ isolates $C\cup\{v\}$ and costs $(h-t)+t=h$. The edge $vr$ costs $h$. Leaves outside $C$ cost at most $h$, since $H$ is disconnected. Within $C$, singletons cost at most $t+1$ and adjacent pairs cost at most $2(t+1)-2=2t$. This tree has radius at most two about $r$.
+
+Every quasi-star centered at a hub must reach the other hub through $H$. One centered in $H$ must reach a different component through a hub. Either forces a pair cut of size at least $h+\delta(H)$. A star from $u$ to $H$ with $v$ attached to a minimum-degree vertex of $H$ attains it, since the pair cut is $h+(2+\delta(H))-2$.
+
+\newpage
+\sect{3\quad Comparing one branch with pairs}
+Assume now that $G$ has no universal vertex and is outside the two-hub case. Fix a feasible load bound $K$, hence $K\ge\Delta(G)$. We call a pair of adjacent vertices \emph{admissible} if its cut has size at most $K$. A singleton always satisfies the bound.
+
+Consider a connected cotree node $M=A\join B$, with $a=|A|$, $b=|B|$, and $p$ outside vertices complete to $M$. Identify a vertex set with its induced graph when taking degrees. Let $S=I\cup J$ with $\emptyset\ne I\subseteq A$ and $\emptyset\ne J\subsetneq B$, where $i=|I|$, $j=|J|$ and $\cut_G(S)\le K$. For $y\in I$, $x\in J$,
+\begin{align*}
+\cut_G(S)&=p(i+j)+ib+ja-2ij+\cut_A(I)+\cut_B(J),\\
+\cut_G(\{y,x\})&=2p+a+b-2+d_A(y)+d_B(x).
+\end{align*}
+Put $u=i-1$, $v=j-1$. Since $\cut_A(I)\ge d_A(y)-u$ and $\cut_B(J)\ge d_B(x)-v$, subtraction gives
+\[
+\cut_G(S)-\cut_G(\{y,x\})\ \ge\
+D:=u(b-3+p)+v(a-3+p)-2uv. \tag{1}
+\]
+If $d_A(y)=0$, the lower bound improves to $D+u$.
+
+\sub{Below the root}
+When $p\ge2$, we have $D\ge u(b-j)+v(a-i)\ge0$. Thus every pair in $I\times J$ is admissible. If $j>i$, then $v\ge1$ and $b-j\ge1$, giving $D\ge(i-1)+(a-i)=a-1$. Replacing $y$ by any vertex of $A$ increases the pair cut by at most $a-1$. Hence in this case \emph{all} pairs in $A\times J$ are admissible.
+
+\sub{At the root}
+Here $M=G$, $p=0$. Assume $a,b\ge3$ and $i+j\le(a+b)/2$. If $v\ge u$, then $a+b\ge2u+2v+4$ gives
+\[
+D=u(a+b-6-2v)+(v-u)(a-3)
+\ \ge\ 2u(u-1)+(v-u)(a-3).
+\]
+The symmetric bound holds if $u\ge v$. Thus $D\ge0$ in both cases and $I\times J$ is admissible. When $j>i$, we obtain $D\ge a-3$.
+
+Every vertex of $A$ has internal degree at most $a-2$, since a universal vertex in $A$ would be universal in $G$. If some $y\in I$ has positive internal degree, replacing it costs at most $a-3$. If all are isolated and $i\ge2$, the improvement $D+u$ suffices. Still assuming $j>i$, for $i=1$ with isolated $y$, the only remaining obstruction is a vertex $z$ of internal degree $a-2$ in $A$. Then $z$ sees every other vertex of $G$ except $y$. Use $z$ as center, put $y$ behind any $x\in J$, and make all other neighbors of $z$ singleton branches. The pair $\{y,x\}$ is admissible. Thus for $j>i$ we either have all of $A\times J$ admissible or already have the required global quasi-star.
+
+\newpage
+\sect{4\quad Replacing branches down the cotree}
+Take a spanning tree of congestion at most $K$ and a centroid $r$. Every branch, meaning a component after removing $r$, has at most $n/2$ vertices and is a side of a fundamental cut. Such a vertex exists by moving toward a component larger than half whenever one exists. The component behind each move has size less than half, so no edge is traversed backwards.
+
+At the root, take $B$ to be the co-component containing $r$, and $A=V(G)\setminus B$. Both have size at least two. If $a=2$, then $A$ is an independent pair and $B$ disconnected, already treated. If $b=2$, write $B=\{r,x\}$. Then $A$ must be connected, by exclusion of the two-hub case. The branch containing $x$ is $\{x\}\cup I$ with $\emptyset\ne I\subsetneq A$ by connectivity and the centroid bound. Its cut is $a+\cut_A(I)\ge a+\delta(A)$. Thus we may put $x$ behind a minimum-degree vertex of $A$ and attach all of $A$ directly to $r$. This handles the small sides.
+
+\sub{Induction invariant}
+At a connected cotree node $M$ we have an active set $U\subseteq M$ containing $r$. The set $U-\{r\}$ is partitioned into whole original branches. Each is connected, touches $r$ by an edge and has cut at most $K$ in the full graph. Our goal is a quasi-star on $U$ with center in $U$ and all its one- and two-vertex branch cuts bounded by $K$ in $G$. Initially $U=M=V(G)$. The singleton case is immediate. At any nontrivial node take the co-component $B$ of $G[M]$ containing $r$ and set $A=M-B$. All subsequent calls have $p\ge2$, as shown below.
+
+\lab{Allocate pairs} Put $F=U\cap A$. For each branch meeting both $A$ and $B$, use $I,J$ as in \S3. In particular $r\notin J$. Pair $\min(i,j)$ vertices from each side injectively within that branch. These choices are disjoint. Any remaining unpaired vertices of the mixed $J$'s come from branches with $j>i$. By \S3 they can use any free vertex of $F$, unless the root construction there has finished the proof. Allocate until all such vertices are paired or $F$ is exhausted. The vertices of branches entirely in $A$ are also available for this allocation.
+
+\lab{If every member of a nonempty $F$ has a partner} Choose a paired $y\in F$ as the new center. Dissolve its pair. Attach every active vertex of $B$ directly to $y$, and each remaining member of $F$ behind its distinct partner in $B$. The join supplies the edges. All surviving pairs are admissible, and this completes the call.
+
+\lab{Otherwise} All mixed $J$'s are paired, including vacuously when $F$ is empty. Remove $F$ and these $J$'s from $U$. What remains is $r$ and the whole branches contained in $B$, all in the component $C$ of $G[B]$ containing $r$. Recurse there. This is a smaller cotree node, with at least $p+a$ complete outside neighbors, hence at least two from the first descent onward. Attach every vertex of $F$ to the returned center in $C$, with its assigned partner if any. The center may change because all of $F$ sees all of $C$. Only new branches at that center are added, so none of the earlier branch cuts changes. All cuts were measured in $G$, so the induction closes.
+
+\newpage
+\sect{5\quad From tree cuts to a greedy assignment}
+\lab{Universal vertex} For $n=1$ return zero. If $r$ is universal, its star has value $\max_{x\ne r}d(x)$. For each $x\ne r$, the direct edge and the length-two paths through its other neighbors give $d(x)$ edge-disjoint paths to $r$. This proves optimality and completes the structural part of Theorem 1. Detect the two-hub form of \S2 by a reduced join root with exactly two children, one of order two and the other inducing a disconnected graph. The construction there takes linear time on the cotree.
+
+\lab{Threshold test} Let $K\ge\Delta(G)$. For any candidate center $r$, a quasi-star of load at most $K$ with that center exists exactly when every $x\notin N[r]$ can be matched to a distinct $y\in N(r)$ with
+\[
+xy\in E(G),\qquad d(y)\le q_x:=K+2-d(x). \tag{2}
+\]
+Indeed each nonneighbor must terminate a two-edge branch. Its pair cut costs $d(x)+d(y)-2$. Conversely attach all neighbors to $r$ and attach each nonneighbor behind its match. All singleton cuts satisfy the bound. This is the matching test of [1] with a separate singleton bound. For reference, testing all centers by Hopcroft--Karp [3] costs $O(n^{7/2})$ per threshold.
+
+\sub{The path to a center}
+Refine any multiway node into binary nodes with the same operation. This preserves adjacency, which is determined by the label of the lowest common ancestor. For a leaf $r$, follow its path from the root. At each step the sibling subtree contributes one batch of vertices.
+\begin{itemize}
+\item At a join, its leaves are neighbors of $r$. Insert each such vertex $y$ as a free partner of cost $d(y)$.
+\item At a union, its leaves are nonneighbors of $r$. Each is a request $x$ with limit $q_x$. Match each request immediately to the largest currently free cost at most its limit, deleting that partner. Fail if none exists.
+\end{itemize}
+The path excludes $r$ itself and its sibling batches partition the remaining vertices. A request sees all partners inserted earlier, since their join ancestors lie above its union. It sees no later partners, since its union separates it from the remaining path. No two leaves of one batch play opposite roles.
+
+\lab{Greedy lemma} This procedure succeeds exactly when (2) is feasible, in any order within each batch. Suppose a completion exists after previous greedy choices. If it gives the next request a partner of cost $a$ while greedy chooses a different one of cost $b$, then $a\le b$. If the latter is unused, make the substitution. If it serves a later request, give that later request the cost-$a$ partner instead. Both partners were available at this step, so both are adjacent to the later request, which accepts cost $b$ and hence $a$. This preserves a completion. Induction proves the lemma.
+
+One path takes $O(n\log n)$ time using ordered costs. The next two sections reduce the cost of testing \emph{all} paths by sharing the work above each split.
+
+\newpage
+\sect{6\quad Sharing the work across centers}
+\lab{Batch lemma} Let $R(z)$ count available partners of cost at most $z$. Let $D(z)$ count requests in a batch having limit at most $z$. The batch is feasible exactly when $R(z)-D(z)\ge0$ for all $z$. Upon greedy success the remaining profile is
+\[
+\boxed{\qquad R_{\rm new}(z)=\min_{t\ge z}\big(R(t)-D(t)\big).\qquad} \tag{3}
+\]
+Necessity follows by counting. For sufficiency, sort limits increasingly and use the cheapest remaining eligible partner. At the $i$th limit at least $i$ partners were initially eligible. The greedy lemma therefore also guarantees success for largest-eligible choices.
+
+To prove (3), one request with limit $q$ changes a profile $F(z)$ to
+\[
+\min\big\{F(z),\, F(\max(z,q))-1\big\}.
+\]
+For $z<q$, the count decreases exactly when no free cost lies in $(z,q]$. For $z\ge q$, it always decreases. Start with $R(z)=\min_{t\ge z}R(t)$. If (3) holds for the requests already processed, adding one more takes the minimum of the old suffix minimum and the old minimum over $t\ge\max(z,q)$ minus one. This subtracts one exactly on the suffix $t\ge q$ before taking the new minimum, proving (3).
+
+\sub{Three arrays on one heavy path}
+At each binary node mark a larger child heavy and the other light, breaking ties arbitrarily. Start a path at the root or any light child and continue down heavy edges. For path head $W$, use the sorted distinct coordinates $Q_W=\{q_x:x\in W\}$. A free partner is recorded at its first eligible coordinate, or omitted if it cannot serve any request in $W$. All possible later requests have coordinates here. A minimum in (3) queried at such a coordinate can be taken on this grid, since only a request can cause a downward jump. The feasibility test likewise needs only request limits.
+
+For the current node $M$ of this path maintain the incoming free profile $R$ and two auxiliary arrays on that same grid. For a leaf set $S$ write $C_S(z)=|\{x\in S:d(x)\le z\}|$ and $D_S(z)=|\{x\in S:q_x\le z\}|$. Maintain
+\[
+P=R+C_M,\qquad B=R-D_M. \tag{4}
+\]
+At the overall root $R=0$. At a light path head $R$ will be supplied by its parent. At the head, form the arrays by scanning the leaves once, locating coordinates by binary search. Only counts are needed for the decision. We recover actual partners afterwards by replaying one path.
+
+\lab{Why compression is exact} Two costs recorded at the same coordinate have identical eligibility for every remaining request. Removing a largest eligible cost thus removes one unit at the rightmost occupied coordinate at or below the request. Restricting a profile to a child's grid preserves all counts that child can query.
+
+\newpage
+\sect{7\quad The all-centers algorithm}
+\lab{Theorem 2} On an $n$-leaf cotree with $n\ge2$, for $K\ge\Delta(G)$ the set of all feasible quasi-star centers can be found in $O(n\log^2 n)$ time and $O(n)$ auxiliary words.
+
+\sub{Processing a split}
+Let $H,L$ be the heavy and light children of $M$. Remove the contribution of $L$ from both auxiliary arrays by scanning $L$. Now $P=R+C_H$ and $B=R-D_H$, with $R$ unchanged. Process the two possible continuations as follows.
+
+\lab{Center in $L$} At a join, call the algorithm on $L$ with profile $P$ sampled at $Q_L$. At a union, skip this entire child if $\min B<0$. Otherwise call it with the suffix minima of $B$ sampled at $Q_L$. Indeed $H$ is precisely the batch to process, so these rules follow from insertion and (3). Each recursive call uses its own storage.
+
+\lab{Center in $H$} On return, process $L$ explicitly as the sibling batch. At a join insert its costs into $R$. At a union consume each request greedily, abandoning this continuation upon failure. Apply each change in $R$ also to $P$ and $B$. This restores (4) for $H$, which we visit iteratively. At a leaf report its center. The path invariant and the greedy lemma prove that each leaf is reported exactly when feasible. The unequal treatment of the two children affects only the work, since each continuation starts with the same incoming $R$.
+
+\sub{Data structures and cost}
+Store each array as first differences in a segment tree. A suffix addition changes one difference. An interval stores its sum and minimum nonempty prefix sum, with merge rule
+\[
+(s_1,m_1),(s_2,m_2)\ \longmapsto\ (s_1+s_2,\min(m_1,s_1+m_2)).
+\]
+This gives point queries and suffix minima of the original array in logarithmic time. For $R$ the differences are nonnegative. At a request coordinate $q$, a zero $R(q)$ means failure. Otherwise a prefix-sum selection of rank $R(q)$ gives the last eligible occupied position.
+
+Head initialization costs $O(|W|\log n)$. At a split, sampling the new grid, updating both arrays, and processing the explicit batch cost $O(|L|\log n)$ in total, including sorting the light coordinates. A leaf is in at most $\lfloor\log_2 n\rfloor$ light children along its path, because each has at most half its parent's size. This proves the time bound. Active path heads shrink geometrically along the recursion stack. Using leaf intervals and iterating along heavy paths gives linear space.
+
+\lab{Optimization} Degrees are computed in linear time by summing sibling sizes at join ancestors. Outside the direct cases, bisect $[\Delta(G),2n]$, using Theorems 1 and 2 and the quasi-star existence argument of \S2. Replay \S5 at a winning leaf with vertex IDs. This gives $O(n\log^3 n)$ time on a cotree. Constructing a cotree from adjacency lists takes $O(n+m)$ time [5]. All counts, labels and coordinates use $O(\log n)$ bits.
+\newpage
+\sect{8\quad Sharp errors and independent checks}
+\lab{Corollary 3} A connected cograph has $\qs>\stc$ if and only if it is $\ed\join H$ with $H$ disconnected and without isolated vertices. For each $n\ge6$, put $h=n-2$ and $t=\lfloor h/2\rfloor$. The exact maximum additive and multiplicative errors on order $n$ are
+\[
+\max_G(\qs(G)-\stc(G))=t-1,\qquad
+\max_G\frac{\qs(G)}{\stc(G)}=1+\frac{t-1}{h}.
+\]
+The same graphs attain both. For even $h$ the unique choice up to isomorphism is $H=K_t\sqcup K_t$. For odd $h$ it is $K_t\sqcup(K_{t+1}-F)$ for any matching $F$, including the empty matching.
+
+\lab{Proof} Theorem 1 gives the strict condition. A smallest component of $H$ has at most $t$ vertices, so $\delta(H)\le t-1$. Equality requires every component to have at least $t$ vertices, hence exactly two components since $t\ge2$ and $3t>2t+1$. Every order-$t$ component must be complete. In an order-$(t+1)$ component each vertex lacks at most one neighbor, as claimed. Conversely all these graphs are cographs, since the complement of a clique minus a matching is a union of edges and isolated vertices. The larger component is connected for $t\ge2$. These examples attain both bounds. Thus the additive error is unbounded and the ratio has supremum $3/2$.
+
+\sub{The obstruction on six vertices}
+For the graph in [2], $H$ has edges $01,23$ and hubs $4,5$. The tree with edges $01,04,05,23,24$ has loads $3,4,4,3,4$ in that order. Shrinking $\{2,3,4\}$ to $\{2,4\}$ increases the cut from four to five. This contradicts the general monotonicity assertion following Lemma 4 of [1], used in its proof of Theorem 5. The two matching endpoints here lie in the larger join side, so this observation concerns that generalization beyond the ordering in the displayed inequality (6) of [1]. Theorem 1 yields quasi-star optimum five on this graph. No smaller order allows a disconnected $H$ without isolates.
+\sub{Independent checks}
+The accompanying check covers all 101,470 connected unlabeled cographs of orders 1 through 13. It builds the unique reduced cotrees by unordered multisets of two or more children with alternating labels, starting with a join at the root for $n>1$. The components and co-components determine the children uniquely at each step. Each returned witness was checked by routing all graph edges along tree paths.
+
+An independent subset algorithm decides feasibility without the structural theorem. Let $R(S)$ be the possible roots of trees on $S$ with every proper descendant cut bounded by $K$ in $G$. Put $R(\{x\})=\{x\}$. For each ordered split into nonempty sets $W,U$ with $\cut_G(U)\le K$, add $R(W)\cap N_G(R(U))$ to $R(S)$, where $N_G$ denotes the union of open neighborhoods. This joins the two roots across an edge. Conversely, detach one child subtree of the root to obtain such a split. No cut bound is imposed on $S$ itself. Test $R(V)\ne\emptyset$ at the claimed optimum and infeasibility one lower for positive optima.
+
+All tests passed. The strict gap occurred on 3,585 graphs. On the six-vertex graph the 128 trees had loads 4, 5, 6 with counts 24, 80, 24 respectively. All 32 quasi-stars had load 5. The checks supplement the general proof.
+
+\newpage
+\sect{9\quad Reproducibility and sources}
+The table gives one test per isomorphism class. The third column counts the two-hub form, including graphs with zero gap. The last two columns count graphs with $\qs>\stc$ and report the largest observed difference $\qs-\stc$ at that order.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{r@{\qquad}r@{\qquad}r@{\qquad}r@{\qquad}r}
+\hline
+$n$&Connected&Two hubs&Strict gap&Max. gap\\ \hline
+1&1&0&0&0\\
+2&1&0&0&0\\
+3&2&0&0&0\\
+4&5&1&0&0\\
+5&12&2&0&0\\
+6&33&5&1&1\\
+7&90&12&2&1\\
+8&261&33&9&2\\
+9&766&90&24&2\\
+10&2,312&261&81&3\\
+11&7,068&766&244&3\\
+12&21,965&2,312&780&4\\
+13&68,954&7,068&2,444&4\\ \hline
+\end{tabular}
+\end{center}
+Run \texttt{bash run.sh 13} in the source archive on Linux with Python 3, GNU coreutils and a C++17 compiler. The C++ verifier uses exponential time and is separate from the polynomial algorithm. The six-vertex enumeration considers all $\binom{10}{5}=252$ candidate edge sets. The output file \texttt{run.log} includes the counts for each verification batch. Run \texttt{python3 test\_matching.py} to test the matching subroutine against Hall’s condition on 74,963 small labeled bipartite graphs and 2,000 random inputs, plus two separate long-path tests.
+
+The cotree solver and both matching solvers agreed on all 101,470 small optima. For $n\le9$ the complete list of feasible centers was also compared to explicit matching for every integer $K$ from $\Delta$ through $2n$. Above order nine the thresholds were $\Delta,\max(\Delta,k-1),\max(\Delta,k)$, dropping duplicates, where $k$ is the optimum. All 1,754,758 center decisions agreed. Three larger witness tests cover cotrees of heights 2, 13 and 10,000. Their loads were checked separately without exhaustive optimization.
+
+\sub{References}
+{\small
+[1] L. Lin and Y. Lin. \emph{Spanning tree congestion of cographs and series-parallel graphs}. Discussiones Mathematicae Graph Theory, \href{https://doi.org/10.7151/dmgt.2649}{doi:10.7151/dmgt.2649}. See Lemma 4, Theorems 5--6 and Algorithm 1.
+
+[2] \texttt{blakestone-x/math}. \emph{Two counterexamples and a corrected exact algorithm for spanning-tree congestion on series-parallel graphs}, \S2. \href{https://github.com/blakestone-x/math/commit/f9b4ce52850bcdb924a3dcf20a99b48e1fc29163}{Commit \texttt{f9b4ce52850b}}, 31 December 2026.
+
+[3] J. E. Hopcroft and R. M. Karp. \emph{An $n^{5/2}$ algorithm for maximum matchings in bipartite graphs}. SIAM Journal on Computing 2 (1973), 225--231. \href{https://doi.org/10.1137/0202019}{doi:10.1137/0202019}.
+
+[4] M. Lampis, V. Mitsou, E. Nemery, Y. Otachi, M. Vasilakis and D. Vaz. \emph{Parameterized Spanning Tree Congestion}. MFCS 2025, \S3.2, Theorem 9. \href{https://doi.org/10.4230/LIPIcs.MFCS.2025.65}{doi:10.4230/LIPIcs.MFCS.2025.65}.
+
+[5] D. G. Corneil, Y. Perl and L. K. Stewart. \emph{A linear recognition algorithm for cographs}. SIAM Journal on Computing 14 (1985), \href{https://doi.org/10.1137/0214065}{doi:10.1137/0214065}.
+
+[6] Y. Okamoto, Y. Otachi, R. Uehara and T. Uno. \emph{Hardness results and an exact exponential algorithm for the spanning tree congestion problem}. JGAA 15 (2011), 727--751. \href{https://doi.org/10.7155/jgaa.00246}{doi:10.7155/jgaa.00246}.
+}
+\end{document}
