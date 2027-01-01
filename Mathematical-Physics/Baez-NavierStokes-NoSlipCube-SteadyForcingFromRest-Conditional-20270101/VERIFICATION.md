@@ -8,6 +8,14 @@ For the generic regularity question, read [the short proof](reduction.pdf) and [
 
 The [short reduction](reduction.pdf) gives a direct argument for the original regularity question at any one prescribed viscosity and deadline. [Sampling.lean](Sampling.lean) gives an actual Gaussian product law and an open set of failure, with a stable class and the three groups of analytic assumptions in the theorem statement. [UPSTREAM.md](UPSTREAM.md) links those hypotheses to their written proofs and gives build commands with the exact source pins. This conditional release includes a separate replay of twelve selected roots in an empty Lean kernel environment. That check alone does not supply the existence of a stable class or establish the no-slip instance of those hypotheses. The rate estimates in R, W, H and U are separate arguments.
 
+## Weak $L^3$ and Gaussian perturbations
+
+[Unforced flows with singularities at arbitrarily late times](late.pdf) works with **local energy solutions**. The infinite energy of the examples matters. The uniform local energy theorem and the far pressure convention come from [Bradshaw and Tsai](https://arxiv.org/abs/1907.00256). The existence of a solution inheriting a prescribed forward dilation uses [their earlier construction](https://arxiv.org/abs/1510.07504). The proof in Section 4 that bounds the length of a singular orbit needs no blowup theorem. In the unbounded-center case translate first, take **one** compactness limit, then approximate every point of a segment by powers of the dilation. An estimate only for bounded centers would miss this case. The placement proof needs compactness on expanding balls and uniform bounds on the outer annulus. The line packing in Section 5 bounds the critical Morrey norm **before** the isolation radii are fixed. Prescribing a time window here does not prescribe an exact singular time.
+
+[One Gaussian perturbation for every finite-energy background](perturb.pdf) uses E with the weighted initial test in Section 2. Review the step from $l^{7/4}$ to $C l^{5/3}$ and the choice of a slower expanding radius. The disjoint larger balls within a family control a deterministic rough background at all levels together. Other families are handled by positional averaging, followed by a deterministic choice of all centers. Keeping random locations in the final draw could give a mixture of Gaussian laws with different covariances. Sites surviving the fixed deterministic background must be chosen **before** the trials. Exponentially small later removals can depend on the outcome. The statement for an arbitrary fixed background cannot have a common event for all backgrounds, because one could cancel the whole sample.
+
+[SingularOrbits.lean](SingularOrbits.lean) proves the interval and orbit estimates and the implication for every sufficiently late observation time given hits in geometric windows. [GaussianProbes.lean](GaussianProbes.lean) proves weighted summability of lost levels, the density implication, a finite second moment estimate and the count after arbitrary bounded removals. The [transcript](recurrence-lean-run.txt) has fourteen declarations using only standard axioms. These modules are independent of the earlier ones. The [symbolic and finite checks](check_recurrence.py) and [run log](recurrence-check-run.txt) include the full differential scaling, exact orbits, a failed order of selection and all pairs of subsets through size nine. Neither the compactness argument nor the Gaussian construction is certified by these checks.
+
 ## Singularities in weak solutions
 
 [After the first breakdown](after.pdf) gives a count for the original finite Gaussian lists. The time-dependent control can use any mode. The proposed lower bound for the **total** count uses only the Leray–Hopf conditions. Mark every cell containing an interior singular point. A compact test disjoint from the marks has the **local energy identity**. Subtract it from the global inequality. The key sign would fail if one only subtracted an inequality. For an upper count or lower counts confined to chosen windows the proof instead assumes a nonnegative interior defect and the global energy inequality with that defect included, equation (10). The paper proves existence in that class. A small-action conclusion counts failure of local $L^\infty_t L^4_x$, which agrees here with failure of local essential boundedness for bounded forces.
@@ -18,15 +26,16 @@ Review the zero-trace test in D, Lemma 2.1, the complementary cutoff in Proposit
 
 Two checks import the previously released [ControlCost.lean](ControlCost.lean). [EpochCounts.lean](EpochCounts.lean) gives a limiting row-and-column argument under the scaled mass hypothesis, both energy iterations and some of the grid estimates. [MarkedRegions.lean](MarkedRegions.lean) gives the defect sign, absorption, covering, a lower bound for sites or control and window accounting given the normalized inequalities. Read the [three transcripts](continuation-lean-run.txt) and [separate tests](check_continuation.py) with their [output](continuation-check-run.txt). The 13 new declarations and six rechecked prerequisites use only standard Lean axioms. The PDE, the construction of a prevalent measure and the full statistical statements are written arguments.
 
-For a fresh replay with the Lean 4.19 and Mathlib revision specified below, work in the folder containing these three Lean sources and put its absolute directory first on the Lean search path before the Mathlib paths. On a POSIX shell with the Mathlib directory in `mathlib` one can use
+For a fresh replay with the Lean 4.19 and Mathlib revision specified below, work in the folder containing these five Lean sources and put its absolute directory first on the Lean search path before the Mathlib paths. On a POSIX shell with the Mathlib directory in `mathlib` one can use
 
 ```bash
 export LEAN_PATH="$PWD:$(cd "$mathlib" && lake env printenv LEAN_PATH)"
-for name in ControlCost MarkedRegions EpochCounts
+for name in ControlCost MarkedRegions EpochCounts SingularOrbits GaussianProbes
 do
   lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$name.olean" "$name.lean" || exit 1
 done
 python check_continuation.py
+python check_recurrence.py
 ```
 
 On Windows separate search paths by a semicolon. The two imports refer to the locally compiled `ControlCost.olean`.
@@ -265,9 +274,11 @@ sha256sum -c SHA256SUMS
 
 The audit uses free time-dependent quadratic polynomials in space to realize every derivative through the order used by the moving-frame identity. It compares Cartesian and angular integration for 16 polynomial rays with a symbolic cutoff and checks scale exponents and geometric budgets. Its transcript consistency test reads the log. Only the Lean invocations rerun the formal proofs. The checksum list uses the original file bytes, so disable automatic line-ending conversion when checking a Git checkout.
 
-The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex`, `rarity.tex`, `reduction.tex`, `endpoint.tex`, `control.tex`, `prefixes.tex`, `epochs.tex` and `after.tex` in a working copy. PDF metadata can change on rebuild.
+The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex`, `rarity.tex`, `reduction.tex`, `endpoint.tex`, `control.tex`, `prefixes.tex`, `epochs.tex`, `after.tex`, `late.tex` and `perturb.tex` in a working copy. PDF metadata can change on rebuild.
 
 ## Next questions
+
+Can the lower bound on the weak norm for short scaling periods in L be proved without a separate Morrey bound? Can a Gaussian in A give all sufficiently small levels after every fixed background translation, with the exceptional event allowed to depend on the background?
 
 For E, is the sum of the separated counts times their spatial scales finite along geometric scales for every suitable solution? For D, can the marks be localized to one prescribed subregion without the global defect inequality?
 
