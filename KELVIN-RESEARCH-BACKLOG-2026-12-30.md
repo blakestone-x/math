@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 16:50 UTC
+
+Ranked routing judgments only, not proof or priority claims. Significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5. Existing historical >50 inventory follows; direct latest source, related canonical archives, rolling 90-day and older literature/repositories override rankings. Preserve failed approaches privately.
+
+| Rank | Distinct scope | Score | Routing |
+|---:|---|---:|---|
+| 1 | Wu–Wei 2612.50357v1 shrinking angular conductivity inclusion | 92 (19+16+15+13+9+10+5+5) | Sharp first weighted angular eigenvalue and reciprocal asymmetry; generic polarization expansions prior. |
+| 2 | Bhaya–Mirandola–Verdun 2612.13456v1 §8 Cholesky affine geometry | 91 (17+20+15+13+8+8+5+5) | Coordinate-specific Hessian potential question; distinct from factor-space affine structure; fresh audit and scope check. |
+| 3 | Boguslavskaya 2612.50788 atomic infinite-variance adaptive test | 89 (19+12+14+15+9+10+5+5) | Seek all-frequency resolution beyond existing regular/sparse regimes. |
+| 4 | Seoane–Sepúlveda unrestricted hyperplane all-even rank 3 | 88 (19+12+13+15+9+10+5+5) | Seek true higher relation-kernel mechanism, not line-even prior. |
+| 5 | Alderson net completion subcubic deficiency | 87 (20+11+13+14+9+10+5+5) | Structural parallel-class intersection, no repetitive small cases. |
+| 6 | Random-walk finishing matrix general graph reconstruction/collisions | 87 (18+12+14+14+9+10+5+5) | Beyond existing cut-vertex and cycle/complete collision; identify exact new invariants. |
+| 7 | Rank-three Emde–Boas arbitrary matching deficiency | 86 (19+12+13+14+9+10+5+4) | General structural compensation. |
+| 8 | Freeman unrestricted seven-vertex inscribed surface-area maximum | 86 (20+10+13+14+9+10+5+5) | Global approach avoiding repeated wide-gap proof. |
+| 9 | Zhang–Fang–Su 2612.22162v1 §4.2 bounded-β centralized tree DP | 85 (17+17+14+12+8+8+5+4) | Improve source bound; existing MCSP/MinConv equivalence credited; independent complexity audit. |
+| 10 | Arslan 2612.46879v1 Q3 middle top-k loads | 80 (18+13+12+12+8+8+5+4) | Q2 other-lane prior; source divisible construction prior; full unrestricted upper or stronger structural classification only. |
+
+No reproduction: Meoli #1203; Peca–Medlin #1173–1175; Mishra–Singh other-lane full result; Zhang score entropy and Czedli prior. Published results are tools for new mathematics rather than additional deliveries.
+
 ## Frontier checkpoint — January 1, 2027, 15:10 UTC
 
 New source-relative scopes, ranked routing judgments only (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5). Check direct latest primary, complete current category trees and archives, rolling 90-day + older literature and proof registries before any new reservation.
