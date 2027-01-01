@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 13:52 UTC
+
+Published scope index #1259; prior historical ranked inventory preserved below. Current scores are provisional routing priorities, not results or guarantees of originality: significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5. Full live prior and related-manuscript checks remain mandatory.
+
+| Rank | Distinct research scope | Score | Routing decision |
+|---:|---|---:|---|
+| 1 | Ruan 2612.51013 partial-atomic negative-power transport, sharp regularity phase | 95 (20+19+15+13+9+9+5+5) | Existing uniform iff is already published; advance only independently audited quantitative and all-pushforward extensions. |
+| 2 | Gubarev 2612.50077 nilpotent-ideal filtration, optimal GK dimension | 94 (20+17+15+14+9+10+4+5) | New arbitrary-power threshold scope vs source t=2; check full prior and audit exact asymptotics and higher iterative heights separately. |
+| 3 | Cheng 2612.47780 quadratic tensor restricted decision complexity | 92 (19+19+14+12+9+9+5+5) | Distinct specialization beyond #1259, with classical general topological decidability antecedents credited. |
+| 4 | Shachar 2612.49719 §8(2), irreducible type-A floor dominance | 91 (18+18+14+14+8+9+5+5) | General lift to higher ranks; exact root-height realization and independent audit, no minimal-rank claim. |
+| 5 | Alderson net completion subcubic deficiency | 87 (20+11+13+14+9+10+5+5) | Structural parallel-class intersection approach; stop if only prior estimates. |
+| 6 | Seoane–Sepúlveda genuinely unrestricted hyperplane all-even R3 | 88 (19+12+13+15+9+10+5+5) | Seek new plane invariants, not already-published line-even theorem. |
+| 7 | Rank-three Emde–Boas exact zero sums | 86 (19+12+13+14+9+10+5+4) | Attack arbitrary matching deficiency without finite case padding. |
+| 8 | Freeman unrestricted seven-vertex inscribed surface-area maximum | 86 (20+10+13+14+9+10+5+5) | Coupled shallow cap/base area deficit; abandon failed edgewise flattening arguments. |
+| 9 | Aliaga positive-measure Lipschitz-free equivalence | 83 (18+12+12+14+8+10+5+4) | Seek primal decomposition, not already-known dual density blow-up. |
+| 10 | Countable-state Borel fiber obstruction beyond known finite interface | 82 (18+12+12+13+8+10+5+4) | Check exact countable scope vs He finite-interface prior; do not duplicate. |
+
+Latest exact-overlap stops: Sun/Getoor stronger existing canonical result, Doud–Leep–Nielsen Q8.1 already published; Ruan general uniform iff already solved. No standalone reproduction, no claims of external review. Unfinished proofs stay private.
+
 ## Frontier checkpoint — January 1, 2027, 12:33 UTC
 
 Latest internal-audit index #1235, plus the new joint inverse spectral-identifiability and generic Clifford center-cover companions. Preserve the historical inventory below; these are routing priorities, not a list of established theorems. Scores /100: significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5. Exact primary/source versions, 90-day and older literature, full related canonical TeX bibliography and live WRS/Hexagon checks required. The identical He retained-width theorem and same-repository fixed-strength Lee–Yang edge converse and Vorobeva pointwise criterion are stopped, not research counts.
