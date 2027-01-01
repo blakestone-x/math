@@ -39,3 +39,7 @@ The [fault-tolerant companion](fault-tolerant-README.md) proves f+1 pairwise int
 The [new companion](product-fault-README.md) extends mixed vertex/edge fault tolerance to Cartesian products of arbitrary nontrivial connected finite bounded-degree factor graphs, including nonbipartite and multistep factors. The original-distance +2 guarantee holds with f+1 disjoint paths and compressed-catalog upper constants. Optimal order persists for fixed f and f≤n^(1−ε). [PDF](product-fault-paper.pdf) · [TeX](product-fault-paper.tex) · [verification](product-fault-VERIFICATION.md).
 
 The [product Lean verification](Lean-Product-VERIFICATION.md) adds nine verified local control and direct-route repair components, for twenty reported component declarations across the family. No end-to-end Lean proof of the graph theorem is asserted.
+
+## Binary control-syndrome coverage in Lean
+
+[Six additional compiled Lean declarations](Lean-Syndrome-VERIFICATION.md) verify the finite binary syndrome-control step for every dimension, including zero. They cover the explicit column count, nonzero-column membership, XOR update and radius-one target reach. Together with the earlier components, 26 named declarations have been checked; this is not an end-to-end formalization of the graph theorem.
