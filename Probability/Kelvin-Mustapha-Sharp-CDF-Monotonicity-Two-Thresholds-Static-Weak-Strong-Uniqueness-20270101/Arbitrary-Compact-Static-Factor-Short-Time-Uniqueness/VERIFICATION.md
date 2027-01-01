@@ -1,0 +1,10 @@
+# Verification
+
+Two independent mathematical reconstructions passed the frozen arbitrary-compact-static-factor theorem. They checked the conditional second-moment and spacetime L² arguments, the mollified CDF primitive linear uniqueness, exact Hilbert secant symmetrizer and tangent coercivity, reference-dependent energy and initial trace, the C(K) tangent resolvent at zero and off the positive interval, contour kernel derivative and semigroup estimates, Banach-valued Hӧlder contraction, positive mass-preserving reference and actual scalar SDE realization. Exact final fidelity requested separately. No numerical or Lean proof of this paper is asserted.
+
+Primary source was checked directly at arXiv:2612.49511v1, including the calibrated marginal condition and original range-restricted uniqueness. Related primary works were checked directly: Jourdain–Zhou arXiv:1607.00077v2; the earlier Mustapha arXiv:2406.14074v1 explicitly regularized ε>0, finite factor, small-range classical uniqueness; Abergel–Tachet 2010 short-time smallness existence; Lacker–Shkolnikov–Zhang stationary projection; Dufetelle October25 2026 working monograph Proposition15.13 and December exact periodic formal weak–strong statement under Fisher/entropy-admissibility with moving elliptic factor. The last is mandatory nearby prior but distinct from the present real-line static arbitrary probability-law secant primitive comparison without competitor entropy admissibility. Rolling 90-day and older source, canonical path/archive and registry checks found no equivalent exact scope in the reviewed materials; this is not absolute priority or external peer review.
+
+The companion is separately scoped from the diagonal-weight CDF thresholds. It does not assert global uniqueness, uniqueness of general evolving-volatility models, or arbitrary non-smooth initial position laws.
+
+Immutable predecessor (#1187): [two sharp CDF thresholds and finite static comparison](https://github.com/blakestone-x/math/blob/e6db663809ee1a66411faf15776778952401ec7d/Probability/Kelvin-Mustapha-Sharp-CDF-Monotonicity-Two-Thresholds-Static-Weak-Strong-Uniqueness-20270101/paper.tex).
+
