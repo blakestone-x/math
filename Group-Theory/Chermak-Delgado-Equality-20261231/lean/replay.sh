@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+build="$(mktemp -d)"
+trap 'rm -rf "$build"' EXIT
+export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
+lean --version
+for module in Deficit CyclicCase QuaternionCase SylowSplit PrimeCase Classification Lattice TwoPrimes QuestionOne Gap; do
+    echo "Checking $module"
+    lean --trust=0 -DwarningAsError=true -o "$build/$module.olean" "$module.lean"
+done
+lean --trust=0 -DwarningAsError=true Audit.lean > "$build/axioms.txt"
+diff -u axioms.txt "$build/axioms.txt"
+echo 'Axiom report matches.'

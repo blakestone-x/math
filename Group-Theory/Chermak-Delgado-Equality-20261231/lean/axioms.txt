@@ -1,0 +1,35 @@
+'CD.delta_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.cyclic_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.abelian_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.Eight.delta_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.Eight.good_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.pair_equality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.scarce_prime_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.power_gap_noncyclic_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.max_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.max_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.pq_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.pq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.product_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.quaternion_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.nilpotent_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.question_one_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CD.LocalGap : (G : Type) → [inst : Group G] → Prop :=
+fun G [Group G] =>
+  ∀ (A : Type) [inst_1 : Group A] [inst_2 : Finite A] (f : A →* G),
+    Function.Injective ⇑f →
+      ∀ (p a : ℕ),
+        Nat.Prime p → Nat.card A = p ^ a → ¬IsMulCommutative A → ¬CD.Quaternion A → ¬CD.Scarce A → a + 1 ≤ CD.delta A
+def CD.Remaining : (G : Type) → [inst : Group G] → Prop :=
+fun G [Group G] =>
+  ¬CD.Quaternion G ∧
+    ¬IsMulCommutative G ∧
+      ¬CD.SplitProper G ∧
+        ¬CD.PQ G ∧
+          (¬Group.IsNilpotent G ∨
+            (∃ p a, Nat.Prime p ∧ Nat.card G = p ^ a) ∧ IsCyclic ↥(Subgroup.center G) ∧ ¬CD.Scarce G)
+CD.nilpotent_of_local {G : Type} [Group G] [Finite G] [Group.IsNilpotent G] (loc : CD.LocalGap G)
+  (nq : ¬CD.Quaternion G) : CD.target G ≤ CD.delta G + 1 ∧ (CD.delta G + 1 = CD.target G ↔ IsCyclic G ∨ CD.Pair G)
+CD.question_one_reduction :
+  (∀ (X : Type) [inst : Group X] [inst_1 : Finite X], ¬CD.Quaternion X → CD.Bound X) ↔
+    ∀ (X : Type) [inst : Group X] [inst_1 : Finite X], CD.Remaining X → CD.Bound X
