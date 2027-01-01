@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{A degree-twenty polynomial bound for universal edge labelings}
+\author{Kelvin Mathematical Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A universal edge labeling assigns positive integers to the edges of a finite simple graph so that, in every orientation, neighboring vertices have different sums of incoming labels. The original question of whether the maximum label can be bounded polynomially in the maximum degree was answered affirmatively by earlier December 2026 formal proofs. We improve the explicit degree-thirty polynomial of the latter proof to degree twenty. The construction colors the square of the graph and encodes five symmetric moments of the two endpoint colors using mixed radices. Equality of incoming integer sums forces equality of the first and second empirical moments with those of a constant endpoint color, contradicting the orientation of the common edge. The proof is explicit, uniform over all orientations, and does not rely on computation. We make no claim of a first affirmative solution or of optimality of the new exponent.
+\end{abstract}
+
+\section{Statement and earlier results}
+Let \(G=(V,E)\) be a finite simple undirected graph of maximum degree \(\Delta\). A labeling \(w:E\to\{1,\ldots,K\}\) is \emph{universal} if, for every orientation of \(E\), the quantity
+\[
+ I(u)=\sum_{v:\,v\to u}w(uv)
+\]
+is unequal at the endpoints of every edge. An empty incoming sum is zero. Only one fixed labeling is chosen, prior to every orientation; no adaptive labeling game is involved. Write \(\overrightarrow{\chi}_u(G)\) for the minimum possible \(K\), with the edge-free case interpreted vacuously.
+
+Dehghan's MathOverflow question 169045 \cite{MO} and Ahadi--Dehghan--Saghafian's Problem 1 \cite{ADS} ask for a polynomial \(f\) with \(\overrightarrow{\chi}_u(G)\le f(\Delta)\) for all such graphs. Their elementary exponential upper bound uses proper edge coloring and powers of two, and their paper gives a cubic bound for trees. The question already has an affirmative proof: the December 5, 2026 merged Open Math Agents/Left to Solve proof by \texttt{julianibarz} \cite{Ibarz} specifies a degree-36 bound using distance-two colors and evaluation of a product of squared linear polynomials. A subsequent merged proof \cite{Bufo}, included in the batch of \texttt{bufoproover} on December 11, 2026, gives degree 30 by a product-label and first/second-moment argument. We checked the actual registered Lean statement and that latter proof at its immutable merge commit, not merely the search-engine summary. Thus it would be incorrect to present a fresh affirmative resolution of the original polynomial-existence question. Our contribution is a strictly smaller explicit polynomial bound, using a direct five-digit moment encoding instead of the nested product encoding. The adaptive tree-labeling game is a separate problem; see Schubr \cite{game} for the exact tree game number.
+
+\begin{theorem}\label{thm}
+Let \(G\) be a finite simple graph with maximum degree \(d=\Delta(G)\ge1\), and suppose a proper coloring of its graph square uses \(C\ge1\) positive integer colors \(1,\ldots,C\). Define
+\[
+ b_0=d+1,\quad b_1=2dC+1,\quad b_2=dC^2+1,\quad b_3=2dC^2+1
+\]
+and the polynomial in two variables
+\[
+ F(d,C)=1+2Cb_0+C^2b_0b_1+2C^2b_0b_1b_2+2C^3b_0b_1b_2b_3.
+\]
+Then \(G\) has a universal labeling with all labels at most \(F(d,C)\). In particular, for all \(G\) with \(d\ge1\),
+\[
+ \boxed{\ \overrightarrow{\chi}_u(G)\le F(d,d^2+1)=O(d^{20}).\ }
+\]
+For a complete graph on \(n\ge2\) vertices, the same construction with \(C=n\) gives \(O(n^{12})\).
+\end{theorem}
+
+Here a proper coloring of the graph square assigns distinct colors to each pair of distinct vertices at graph distance one or two. We use only these two properties: adjacent vertices have different colors, and all neighbors of a vertex have pairwise different colors. The bound is independent of the total number of vertices. The graph with \(d=0\) has no edges and satisfies the labeling condition vacuously, so the same polynomial (which is positive at zero) is a universal bound under the usual empty-graph conventions.
+
+\section{Mixed-radix separation}
+We first record the elementary numerical identity used in the construction.
+\begin{lemma}\label{digits}
+For positive integers \(b_0,b_1,b_2,b_3\), the map
+\[
+ (e_0,e_1,e_2,e_3,e_4)\mapsto
+ e_0+b_0e_1+b_0b_1e_2+b_0b_1b_2e_3+b_0b_1b_2b_3e_4
+\]
+is injective on nonnegative integer tuples with \(e_i<b_i\) for \(0\le i<4\). The final digit \(e_4\) is unrestricted.
+\end{lemma}
+\begin{proof}
+Reduce equality modulo \(b_0\), using the range of \(e_0\); subtract that common remainder and divide by \(b_0\). Repeat for \(b_1,b_2,b_3\). The remaining equality is that of the last digits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Denote the chosen color of a vertex \(v\) by \(a(v)\). For an edge \(uv\) put \(a=a(u)\), \(b=a(v)\), and assign it the positive symmetric integer
+\begin{equation}\label{label}
+ w(uv)=1+b_0(a+b)+b_0b_1ab+b_0b_1b_2(a^2+b^2)
+              +b_0b_1b_2b_3 ab(a+b).
+\end{equation}
+Every summand is nonnegative, and \(1\le a,b\le C\), so \(1\le w(uv)\le F(d,C)\).
+
+Fix an arbitrary orientation and a pair of adjacent vertices \(u,v\). Write \(a=a(u)\), \(b=a(v)\); then \(a\ne b\). Let \(k\) and \(l\) be their respective numbers of incoming edges, let \(S,S'\) be the respective sums of the colors of their incoming neighbors, and let \(U,U'\) be the respective sums of the squares of those colors. Empty lists have all three sums zero. Formula~\eqref{label} gives the following five digits of the incoming sum at \(u\):
+\[
+ \bigl(k,\;ka+S,\;aS,\;ka^2+U,\;a^2S+aU\bigr).
+\]
+The corresponding digits at \(v\) are
+\[
+ \bigl(l,\;lb+S',\;bS',\;lb^2+U',\;b^2S'+bU'\bigr).
+\]
+The first four digits of both tuples are within the required ranges in Lemma~\ref{digits}: they are bounded, respectively, by
+\[
+ d,\qquad 2dC,\qquad dC^2,\qquad 2dC^2.
+\]
+The last digit needs no separate range bound. In particular this is an encoding of \emph{sums} of edge labels without carries, not just an encoding of individual edges.
+
+Suppose for contradiction that the incoming sums of \(u,v\) are equal. By Lemma~\ref{digits}, all five digits are equal. In particular \(k=l\), and \(k\ne0\) since the common edge is directed into exactly one endpoint. The next two digit equations are
+\begin{equation}\label{first}
+ ka+S=kb+S',\qquad aS=bS'.
+\end{equation}
+Substitute \(S'=S+k(a-b)\) into the second equation. This gives
+\[
+ (a-b)(S-kb)=0.
+\]
+Because \(a\ne b\), we obtain
+\begin{equation}\label{S}
+ S=kb,\qquad S'=ka .
+\end{equation}
+
+Equality of the fourth digits gives
+\[
+ U-kb^2=U'-ka^2=:D.
+\]
+Equality of the fifth digits, together with \eqref{S}, gives
+\[
+ a^2kb+a(kb^2+D)=b^2ka+b(ka^2+D).
+\]
+The common terms cancel to yield \((a-b)D=0\), so \(D=0\). Therefore
+\[
+ U=kb^2,\qquad U'=ka^2 .
+\]
+The first and second moments now force every incoming neighbor's color individually:
+\[
+ \sum_{x:\,x\to u}(a(x)-b)^2
+     =U-2bS+kb^2=0,\qquad
+ \sum_{y:\,y\to v}(a(y)-a)^2
+     =U'-2aS'+ka^2=0.
+\]
+Every term is a nonnegative integer, so all incoming neighbors of \(u\) have color \(b\), and all incoming neighbors of \(v\) have color \(a\). In a proper square coloring, \(v\) is the unique neighbor of \(u\) of color \(b\), and \(u\) is the unique neighbor of \(v\) of color \(a\). Since \(k=l>0\), the common edge would have to be incoming at both endpoints. This is impossible in an orientation of a simple undirected graph. We conclude that the two sums cannot be equal. The orientation and the adjacent pair were arbitrary, so the labeling is universal.
+
+Finally every vertex of the square graph has degree at most
+\[
+ d+d(d-1)=d^2 .
+\]
+Indeed there are at most \(d\) vertices at distance one and at most \(d(d-1)\) other vertices reachable in two steps. Greedy vertex coloring thus uses at most \(d^2+1\) colors. Taking this value for \(C\) gives the asserted uniform polynomial. In a complete graph the square is the graph itself, and \(C=n\) suffices. This proves all the stated cases.
+\end{proof}
+
+\section{Degree comparison}
+The polynomial in Theorem~\ref{thm} has nonnegative integer coefficients upon substituting \(C=d^2+1\). The leading orders are
+\[
+ b_0\sim d,\qquad b_1\sim 2d^3,\qquad
+ b_2\sim d^5,\qquad b_3\sim 2d^5,\qquad C^3\sim d^6 .
+\]
+Its last term is therefore \(8d^{20}(1+o(1))\). The preceding terms have smaller degree, so the displayed polynomial has \emph{exactly} degree 20. This is a calculation of the degree of the constructed upper bound, not an estimate of the optimal universal labeling exponent. More generally, for \(d,C\ge1\) the bound is \(O(d^4 C^8)\); taking \(d=n-1,C=n\) in the complete graph gives \(O(n^{12})\). No fixed-size numerical optimization underlies the improvement.
+
+For precision about the comparison, the immutable December 11 proof \cite{Bufo} actually chooses the polynomial
+\[
+ (T+R)^2,\qquad
+ M=d+d^2,\quad B=dM^2+1,\quad
+ R=M^2+BM,\quad T=dR^2+2dR+1.
+\]
+Here \(R\) has degree 7 and \(T\) has degree 15; the displayed prior polynomial has degree 30. Its Lean statement uses every orientation and finite simple graphs, so it genuinely answers the original problem and is an appropriate comparator. The earlier December 5 proof \cite{Ibarz} explicitly gives degree 36. We also checked the later December 30 batch \cite{Keeper}; its relevant patch modifies the earlier degree-36 variant's Lean proof tactics, without reducing the bound. We do not claim that a catalog search certifies absence of every possible unpublished or subsequent improvement. The identified direct prior gives degree 30, whereas the five-digit encoding here gives degree 20.
+
+\section{Exact finite diagnostic and limitations}
+The included dependency-free JavaScript checker uses exact integer arithmetic (BigInt). It performs two different tests: all compatible local incoming subsets for a finite range of abstract color pairs, and all orientations of all labelled simple graphs on at most five vertices with at least one edge, using a greedy square coloring in the graph check. Its recorded output is
+\[
+\begin{array}{lr}
+ \text{abstract parameter/color-pair instances}&321\\
+ \text{compatible local subset comparisons}&267832\\
+ \text{graph orientations}&59804\\
+ \text{adjacent-vertex comparisons in those graphs}&396632
+\end{array}
+\]
+with no equality of adjacent incoming sums. These are finite corroborative checks only. The proof of Theorem~\ref{thm} is unrestricted and analytic, and does not enumerate graphs or orientations. We make no claim about minimizing actual assigned values or the number of distinct labels. We have not formally verified the entire theorem in Lean; the cited prior formal proofs should not be confused with a formal proof of the present smaller bound.
+
+\begin{thebibliography}{9}
+\bibitem{MO} A. Dehghan, \emph{The universal labeling of graph}, MathOverflow question 169045, June 4, 2014. \url{https://mathoverflow.net/questions/169045}
+\bibitem{ADS} A. Ahadi, A. Dehghan and M. Saghafian, \emph{Is there any polynomial upper bound for the universal labeling of graphs?} J.\ Combin.\ Optim.\ 34 (2017), 760--770, Problem 1. DOI \href{https://doi.org/10.1007/s10878-016-0107-8}{10.1007/s10878-016-0107-8}; arXiv:1701.06685v1.
+\bibitem{Ibarz} \texttt{julianibarz}, Open Math Agents / Left to Solve, Lean proof of MO 169045, PR 174230, merged December 5, 2026, degree-36 polynomial stated in its description. \url{https://github.com/lefttosolve2/open-math-agents/pull/174230}
+\bibitem{Bufo} \texttt{bufoproover}, Open Math Agents / Left to Solve batch PR 195644, merged December 11, 2026. The exact 262-line proof \texttt{proofs/mo-169045.lean} at merge commit \texttt{f44aa21e5e376a3f688388f7a539b7b15552aedf}, blob \texttt{91937edbf6893ee90e5811a433230fecf0c176c3}, gives the degree-30 polynomial used for comparison. \href{https://github.com/lefttosolve2/open-math-agents/blob/f44aa21e5e376a3f688388f7a539b7b15552aedf/proofs/mo-169045.lean}{Immutable proof}; \href{https://github.com/lefttosolve2/open-math-agents/pull/195644}{merged PR}.
+\bibitem{Keeper} \texttt{keeperxy}, Open Math Agents / Left to Solve batch PR 250253, merged December 30, 2026. Checked relevant file patch, which changes proof tactics in the degree-36 construction. \url{https://github.com/lefttosolve2/open-math-agents/pull/250253}
+\bibitem{game} S. Schubr, \emph{The universal labeling game number of a tree equals its maximum degree}, Luminary Research Archive LO-2026-0583, 2026, DOI \href{https://doi.org/10.5281/zenodo.25638803}{10.5281/zenodo.25638803}. Distinct adaptive labeling problem.
+\end{thebibliography}
+\end{document}
+
