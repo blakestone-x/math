@@ -13,3 +13,8 @@ See paper.tex and VERIFICATION.md. The proof is analytic; no finite-test or form
 ## All near-minimizers: qualitative stability
 
 [Read companion](All-Near-Minimizers-Sine-Squared-Diameter-Needle-Stability/README.md): Qualitative stability companion: for any fixed bounded convex Euclidean domain, approaching the sharp gap is equivalent to ground-state probabilities approaching the compact sine-squared diameter-segment family in W1; every diameter-segment model occurs. Sharp AC chord modulus preserved under arbitrary orthogonal marginals, compact measured Cheeger convergence, including collapse and nonsmooth local-weight equality. Source near-minimizer construction and prior equality/transport/compactness work credited. Dual mathematical and final exact fidelity PASS; no rate or potential-profile rigidity claim.
+
+## Prescribed sections and boundary-contact effective spectrum
+
+- [Fixed affine sections and polytope faces](Fixed-Affine-Section-Polytope-Face-Quantitative-Soft-Confinement/README.md): exact effective spectrum and fixed-index quantitative convergence, no diameter minimization required.
+- [Critical cubic contact](Boundary-Contact-Critical-Cubic-Soft-Confinement-Scalar-Spectrum/README.md): geometric phase transition and sharp scalar spectral comparison in the curved exposed-face model; tangent half-space alone is insufficient.
