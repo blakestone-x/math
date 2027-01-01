@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{3em}
+\title{Factorization-free bit-polynomial admissibility for sparse periodic Euler identities and simultaneous polynomial-base periodicity}
+\author{Blake Stone\\Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For periodic Euler-type partition identities specified by a sparse signed divisibility list, we give an exact binary-indicator and binary-multiplicity test polynomial in the total bit length at fixed total signed exponent mass. The test does not factor the modulus and allows all divisor weights to be independently large. The key is a finite universal polynomial-tail cutoff combined with signed first and second moment lattice counts in fixed dimension. The algorithm also returns the first nonbinary coefficient or indicator when either test fails, and provides random access to a multiplicity coefficient. For simultaneously polynomially varying divisor weights in one shared integer parameter, the validity set is eventually a union of residue classes, by parametric Presburger counting. These results have a different complexity regime from our preceding compressed carry algorithm, which permits arbitrarily large radix height but has polynomial dependence on a numerical residual modulus. We neither claim bit-polynomial complexity in variable exponent mass nor multiparameter quasipolynomiality.
+\end{abstract}
+
+\section{Scope and notation}
+Aydemir \cite{Aydemir} studies sets of allowed parts \(S\subseteq\mathbb N\) whose partition generating function agrees with that of partitions with each part multiplicity in a set \(T\subseteq\mathbb N_0\), \(0\in T\). For periodic \(S\), Aydemir's Theorem 1.1 proves the necessity of gcd-class invariance; the binary multiplicity series criterion is equation (1.3). Theorems 1.2--1.3 and Proposition 2.7 give arithmetic classification results for particular period families. Our preceding paper \cite{prior} treats the compressed table on \(M=Rq^\ell\), \(\gcd(R,q)=1\), in time polynomial in the numerical \(R\), the height \(\ell\), and \(\log q\), with random coefficient access and an effective eventual one-radix residue classification. In contrast, our present theorem allows every divisor weight simultaneously large at fixed total signed exponent mass. It does not extend the prior variable-height guarantee to bit complexity in all bases.
+
+Fix a finite list \((d_i,b_i)\), \(i=1,\ldots,s\), with positive integer weights \(d_i\) and nonzero signed integer exponents \(b_i\), and take a positive common multiple \(M\) of the weights. Repetitions are allowed. Define
+\[
+ a(n)=\sum_i b_i\mathbf 1_{d_i\mid n},\qquad
+ F(x)=\prod_i(1-x^{d_i})^{-b_i}=\sum_{n\ge0} f_n x^n,
+ \qquad H=\sum_i|b_i|,\quad B=\sum_i\max(b_i,0).
+\]
+The function \(a(n)\) has period \(M\), and all \(f_n\) are integers, with \(f_0=1\).
+Call the list valid if \(a(n)\in\{0,1\}\) for all positive \(n\), and \(f_n\in\{0,1\}\) for all nonnegative \(n\).
+
+The binary criterion is established in the source and follows directly in this notation: if the indicator is binary, set \(S=\{n:a(n)=1\}\). The formal product identity
+\[
+ \prod_{m\ge1}F(x^m)=\prod_{n\ge1}(1-x^n)^{-a(n)}
+\]
+holds by collecting the finitely many contributing factors at each degree. If the coefficients of \(F\) are also binary, its support is the required \(T\). Conversely, the map \(G(x)\mapsto\prod_{m\ge1}G(x^m)\), on constant-one formal series, is injective: at the first differing coefficient, only the \(m=1\) factor can contribute a new difference. Thus for a binary indicator this is the unique possible multiplicity series. We do not claim this Euler-product criterion as new.
+
+\section{Universal finite tests}
+
+\begin{theorem}\label{finite}
+The indicator is binary if and only if
+\[
+ E_S:=\sum_{i,j}b_i b_j\frac M{\operatorname{lcm}(d_i,d_j)}
+       -\sum_i b_i\frac M{d_i}=0.
+\]
+Put \(D=BM-\sum_i b_i d_i\), and set
+\[
+ N=\begin{cases}D,&B=0,\\D+(2B-1)M-1,&B>0.\end{cases}
+\]
+The multiplicity series is binary if and only if
+\[
+ E_F(N):=\sum_{n=0}^N f_n(f_n-1)=0.
+\]
+Both energies are nonnegative integers. The cutoff needs no factorization, pole analysis or enumeration of residues.
+\end{theorem}
+\begin{proof}
+For an integer \(z\), \(z(z-1)\ge0\), with equality exactly at 0 or 1. Expand \(a(n)^2-a(n)\) and count common multiples over \(1,\ldots,M\). This gives precisely \(E_S\) and proves the first assertion.
+
+If \(B=0\), \(F\) is a polynomial of degree \(D=-\sum_i b_i d_i\), so the cutoff is immediate. Suppose \(B>0\). Clearing a single common geometric denominator gives
+\[
+ K(x)=(1-x^M)^B F(x)
+ =\prod_{b_i>0}(1+x^{d_i}+\cdots+x^{M-d_i})^{b_i}
+   \prod_{b_i<0}(1-x^{d_i})^{-b_i}.
+\]
+This is a constant-one polynomial of exact degree \(D\ge0\), because each factor has nonzero leading coefficient. The geometric sum is interpreted as 1 when \(d_i=M\).
+
+For \(0\le r<M\), write \(n=r+Mq\). For every such \(n\ge D\),
+\[
+ f_n=\sum_{\substack{0\le k\le D\\k\equiv r\pmod M}}
+      K_k {q-(k-r)/M+B-1\choose B-1}.
+\]
+All lower arguments \(q-(k-r)/M\) are nonnegative, since \(n\ge D\ge k\). Thus along each residue the coefficient is exactly a polynomial \(h_r(q)\) of degree at most \(B-1\) throughout this tail. The first position \(n_r\ge D\) in each residue is at most \(D+M-1\). The next \(2B-2\) positions, spaced by \(M\), fit in the claimed cutoff \(N\). If all coefficients through \(N\) are binary, \(h_r(h_r-1)\) vanishes at \(2B-1\) distinct points, more than its degree \(2B-2\). This polynomial is identically zero, and the integral-domain property forces \(h_r\equiv0\) or \(1\). This proves every residue tail binary, and the prefix was checked. The converse is direct.
+
+The energy equality expresses the finite test as a single nonnegative integer, preserving equivalence even for negative coefficients. The cases \(M=1\), \(D=0\) and \(B=1\) are included: the tail at \(B=1\) has degree zero. The calculation does not require simple roots of unity or pre-validity of the indicator.
+\end{proof}
+
+\section{Exact fixed-dimensional lattice moments}
+
+\begin{theorem}\label{bit}
+For fixed \(H\), validity of a signed list is decidable in deterministic time polynomial in its total binary encoding length. No integer factorization is required. If either indicator or multiplicity test fails, its least offending index and the exact nonbinary integer at that index can be computed in the same complexity regime. Also any single \(f_n\) can be computed in time polynomial in the input length and \(\log(n+1)\), at fixed \(H\).
+\end{theorem}
+\begin{proof}
+Replicate each positive denominator weight \(b_i\) times, obtaining \(a_1,\ldots,a_B\), and replicate each negative numerator weight \(-b_i\) times, obtaining \(w_1,\ldots,w_C\), where \(C=H-B\). For \(\epsilon\in\{0,1\}^C\) put
+\[
+ A_\epsilon=\sum_j w_j\epsilon_j,\qquad
+ \sigma_\epsilon=(-1)^{\sum_j\epsilon_j}.
+\]
+Expansion of the signed numerator and positive geometric denominator gives
+\[
+ f_n=\sum_\epsilon\sigma_\epsilon
+     \#\{u\in\mathbb N_0^B:A_\epsilon+a\cdot u=n\}.
+\]
+Here \(a\) denotes the vector of denominator weights, not the earlier indicator function. When \(B=0\), the sole empty tuple has scalar product zero. Summing over \(n=0,\ldots,L\), the first moment is
+\[
+ \sum_{n=0}^L f_n=\sum_\epsilon\sigma_\epsilon
+     \#\{u\in\mathbb N_0^B:A_\epsilon+a\cdot u\le L\},
+\]
+and expanding the square and identifying equal totals yields
+\[
+ \sum_{n=0}^L f_n^2
+ =\sum_{\epsilon,\eta}\sigma_\epsilon\sigma_\eta
+ \#\{u,v\in\mathbb N_0^B:
+       A_\epsilon+a\cdot u=A_\eta+a\cdot v\le L\}.
+\]
+Thus subtraction gives the exact prefix energy \(E_F(L)\). These are lattice counts of bounded rational polyhedra of dimension at most \(2B\), since every denominator weight is positive and the upper bound is finite. The zero-dimensional and empty cases are elementary.
+
+We invoke Barvinok's classical fixed-dimensional integer-point counting theorem \cite{Barvinok}, not a new lattice-counting algorithm. It gives exact polynomial bit time for each bounded rational polyhedron in fixed dimension. There are at most \(4^H\) counts, fixed when \(H\) is fixed. All coefficient lengths are polynomial in the original encoding length and \(\log(L+1)\). Counts themselves have polynomial bit length because a polyhedron in dimension at most \(2H\) here has integer points in \([0,L]^{2H}\). The signed combinations consequently have polynomial bit length as well. We need not construct the possibly very long polynomial \(K\).
+
+Take \(M=\prod_i d_i\) if a common multiple was not supplied. Then its bit length is bounded by the sum of weight bit lengths. The cutoff \(N\) has polynomial bit length because \(d_i\le M\) and \(B,H\) are fixed. By Theorem \ref{finite}, evaluate the two exact energies. The former is computable by gcd/lcm operations, the latter by the fixed-dimensional counts above.
+
+For the least indicator failure, the nondecreasing prefix energy \(\sum_{n=1}^L a(n)(a(n)-1)\) is exactly the formula of Theorem \ref{finite} with each quotient \(M/d\) replaced by \(\lfloor L/d\rfloor\). If this is positive at \(M\), binary search finds the least positive prefix in \(O(\log(M+1))\) evaluations. Calculate the offending indicator directly. For a multiplicity failure, \(E_F(L)\) is likewise nondecreasing, and if positive at \(N\), binary search on \([0,N]\) recovers the first offending index. The coefficient count recovers its exact value. These procedures test either failure independently and use polynomially many evaluations. For arbitrary random access, the first lattice formula applies directly at the requested \(n\).
+\end{proof}
+
+This is a fixed-parameter slice polynomial bound (with exponent allowed to depend on \(H\)), not an FPT or variable-\(H\) bit-polynomial claim. In particular, this argument cannot replace the variable-height carry method of \cite{prior} when the signed exponent mass grows.
+
+\begin{corollary}\label{grid}
+For every fixed finite divisor-grid shape, there is a factorization-free exact test polynomial in the sum of bit lengths of all base integers, independently of their relative magnitudes. This applies to all gcd-class tables when the bases are pairwise distinct primes, and to grouped divisibility tables for pairwise coprime composite bases.
+\end{corollary}
+\begin{proof}
+Fix heights \(h_1,\ldots,h_d\) and pairwise coprime integers \(q_j\ge2\). A table \(e(\mathbf j)\in\{0,1\}\) on \(0\le j_l\le h_l\) prescribes the indicator at \(n>0\) by evaluating at the coordinatewise largest allowed powers \(q_l^{j_l}\mid n\). Extend the table as zero when a coordinate is negative. The mixed backward differences
+\[
+ b(\mathbf j)=\sum_{\delta\in\{0,1\}^d}
+   (-1)^{|\delta|} e(\mathbf j-\delta),
+ \qquad d_{\mathbf j}=\prod_l q_l^{j_l}
+\]
+give the exact indicator as \(\sum_{\mathbf j} b(\mathbf j)\mathbf1_{d_{\mathbf j}\mid n}\), by telescoping in each coordinate. Zero differences may be discarded. The total signed exponent mass is bounded only by the fixed shape. The modulus is \(\prod_l q_l^{h_l}\). Apply Theorem \ref{bit}; pairwise coprimality itself is checkable by gcd. For distinct primes the table parameterizes the usual gcd classes. No assertion is made about all gcd classes of a grouped composite base.
+\end{proof}
+
+More generally, a large supplied table can be converted to its mixed differences at the cost of reading the table, and the sparse test then applies if the signed exponent mass is bounded. The sparse input model does not promise sublinear reading of a long explicit residue table.
+
+\section{Simultaneous polynomial-base variation}
+\begin{theorem}\label{eqp}
+Let the signed exponents be fixed, and let each divisor weight \(d_i(t)\in\mathbb Z[t]\) be positive for all sufficiently large integer \(t\). The set of such \(t\) at which the signed list is valid is eventually a union of residue classes. In fact the sum of both finite-test energies for \(M(t)=\prod_i d_i(t)\) is eventually quasipolynomial.
+\end{theorem}
+\begin{proof}
+For all sufficiently large \(t\), \(M(t)\) is a positive common multiple and the corresponding cutoff \(N(t)\) of Theorem \ref{finite} is a polynomial in \(t\), with nonnegative values. The first and second moment expressions evaluated at \(L=N(t)\) are finite sums of counts of integer tuples defined by inequalities and equalities with integer polynomial coefficients in the one parameter \(t\). All variables in each fiber range over a finite set because weights are positive. These are parametric Presburger families, to which Bogart--Goodrick--Woods \cite[Theorem 1.15, Property 2]{BGW} applies. Each cardinality is eventually quasipolynomial, and so is their fixed signed sum giving \(E_F(N(t))\).
+
+For the indicator energy we avoid invoking any quasipolynomial assertion about a polynomial lcm. The count of common multiples in \([1,M(t)]\) is the number of integer tuples \((n,u,v)\) with
+\[
+ 1\le n\le M(t),\qquad n=d_i(t)u=d_j(t)v,\quad u,v\ge1.
+\]
+The witnesses \(u,v\) are unique for each \(n\). Single-divisibility counts use one witness. These are again finite parametric Presburger families in the same one parameter. The fixed signed first and pair sums give \(E_S(t)\) as an eventually quasipolynomial function.
+
+The sum \(E(t)=E_S(t)+E_F(N(t))\) is nonnegative integral for all sufficiently large \(t\), and vanishes exactly when both binary tests pass. Choose a common period for the eventual quasipolynomials. On each progression the sum is eventually one rational polynomial, either identically zero or having finitely many roots. Hence the zero set is eventually a union of progressions.
+\end{proof}
+
+\begin{corollary}
+For any fixed divisor-grid table with all bases simultaneously varying as integer polynomials in one shared parameter, validity on the pairwise-coprime base domain is eventually periodic (the bases being eventually at least 2). If prime bases are additionally required, the eventual residue classification restricts to those parameter values at which they are prime.
+\end{corollary}
+\begin{proof}
+The mixed differences are fixed, and the divisor weights are integer polynomials. It remains to check that the pairwise-coprime domain is eventually periodic. If a pair of polynomials shares a nonconstant factor over \(\mathbb Q[t]\), choose a primitive integral common factor. Gauss's lemma makes it an integral polynomial divisor of both, so its values have absolute value greater than 1 for all sufficiently large \(t\), excluding coprimality. Otherwise a polynomial B\'ezout identity over \(\mathbb Q[t]\), after clearing denominators, gives a nonzero integer constant \(C\) as an integral polynomial linear combination. The gcd of values divides \(C\); coprimality depends only on the parameter modulo the product of primes dividing \(|C|\). Intersect the finitely many pair conditions and the residue classification of Theorem \ref{eqp}. The restriction to prime occurrences makes no assertion of periodicity or infinitude of prime values.
+\end{proof}
+
+The quasipolynomial tool is established, and the conclusion concerns a new application to simultaneous polynomially varying signed divisibility data, not a new Presburger counting theorem. The result is only one-parameter; no complexity guarantee for compiling the eventual period, minimal period, or effective onset is claimed here.
+
+\section{Exact diagnostic and prior scope}
+The attached Python diagnostic uses integer coefficient expansions and direct enumeration of weak-knapsack tuples, not an implementation of Barvinok's algorithm. It tests 1,380 signed fixtures, including repeated weights and 210 cases with no positive denominators; 166 have binary multiplicity coefficients through the cutoff and beyond, and 161 satisfy both binary tests. It compares the exact arithmetic energy, finite cutoff and signed lattice formula. This is a finite consistency check, not the universal proof or an empirical complexity evaluation.
+
+The source's Euler criterion and gcd-class necessity are credited to Aydemir. The earlier carry-based decision theorem and random-access result \cite{prior} have a different parameter tradeoff; our signed Gram reduction uses that same general energy idea. The present contribution is the factorization-free polynomial-tail cutoff, the exact fixed-dimensional lattice reduction including least-failure witnesses, and the simultaneous one-parameter eventual residue theorem. General fixed-dimensional lattice counting and parametric Presburger counting are established external tools. No unrestricted classification of Euler identities, uniform variable-height bit-polynomial decision, or independent multiparameter eventual quasipolynomiality is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Aydemir} M. C. Aydemir, \emph{Euler-Type partition identities with periodic sets of parts}, arXiv:2612.49489v1, December 30, 2026. \url{https://arxiv.org/abs/2612.49489v1}.
+\bibitem{prior} B. Stone, \emph{Compressed exact admissibility and eventual residue classification for periodic Euler-type partition identities}, January 1, 2027. \href{https://github.com/blakestone-x/math/tree/d7f85cf00526b0d3bdfa680eb6c8b70ab8510074/Number-Theory/Kelvin-Aydemir-Periodic-Euler-Partition-Admissibility-Compressed-Carry-Gram-Eventual-Residue-Classification-20270101}{Immutable manuscript}.
+\bibitem{Barvinok} A. I. Barvinok, A polynomial time algorithm for counting integral points in polyhedra when the dimension is fixed, \emph{Mathematics of Operations Research} 19(4) (1994), 769--779. \url{https://doi.org/10.1287/moor.19.4.769}.
+\bibitem{BGW} T. Bogart, J. Goodrick and K. Woods, Parametric Presburger arithmetic: logic, combinatorics, and quasi-polynomial behavior, \emph{Discrete Analysis} 2017:4, 34 pp., Theorem 1.15, Property 2. \url{https://arxiv.org/abs/1608.08520v2}.
+\end{thebibliography}
+\end{document}
