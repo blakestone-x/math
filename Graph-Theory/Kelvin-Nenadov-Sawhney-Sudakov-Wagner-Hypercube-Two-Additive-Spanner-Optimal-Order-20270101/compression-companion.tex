@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Smaller routing catalogs for two-additive product spanners\\and a degree-two quotient limitation}
+\author{}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We improve the explicit maximum-degree constants in our two-additive spanner constructions for hypercubes, Hamming graphs, and Cartesian products of uniformly bounded-degree connected factors. Packing vertex-disjoint translates of each block-status itinerary allows a syndrome to serve multiple starting quotient vectors, giving upper limits $2\ln 3$ for binary cubes and $2D\ln(2D+1)$ for factors of maximum degree at most $D$. For complete $q$-ary factors, reserving changes by unordered sign pairs sharpens the upper limit to $2(q-1)\ln(q+\lfloor q/2\rfloor)$. We also prove that exponential catalog base three is optimal within the binary degree-two quotient model with exact data-geodesic routing. This restricted limitation is not a lower bound for arbitrary additive spanners or an optimal leading-constant assertion.
+\end{abstract}
+
+\section{Predecessor constructions and notation}
+Let $X=G_1\square\cdots\square G_n$ be a Cartesian product of nontrivial connected finite simple factors with maximum degrees at most a fixed integer $D\ge1$. Write $\Delta_K(X)$ for the minimum maximum degree of a spanning subgraph whose graph distances exceed those of $X$ by at most $K$. Our previous binary, Hamming, and general-product constructions \cite{binary,ham,prod} established the order $n/\ln n$ for fixed $K\ge2$; the problem for cubes was studied by Arizumi--Hamburger--Kostochka \cite{AHK} and Nenadov--Sawhney--Sudakov--Wagner \cite{NSSW}. The latter use translations of cycles for a diameter-preserving construction in Section 2, a different use of translations from the catalog compression here. Radius-one syndrome selectors and block-sum projections are established mechanisms \cite{AHK,NSSW,AFGK}; the graph-product hub mechanism is also prior \cite{FLSS}. We do not claim novelty for greedy graph coloring or disjoint-translate packing as abstract methods.
+
+For clarity, recall the precise routing model of \cite{prod}. Put $q=D+1$ and use $c=2^r-1$ control factors, retaining all their edges. A spanning-tree depth-parity map on each control factor has an opposite-colored neighbor at every vertex. Label these factors by the nonzero vectors of $\mathbb F_2^r$; the sum of their colors times their labels is a syndrome. One control move can reach any prescribed syndrome, and reversing that same edge restores the original control tuple. Split the other $n-c$ factors into $t$ nonempty blocks as evenly as possible. In each data factor take a proper coloring in $\mathbb Z/q\mathbb Z$, which exists by the degree bound. The sum of colors in each block defines a quotient $p\in A=(\mathbb Z/q\mathbb Z)^t$. Each actual edge in a block changes precisely its corresponding quotient coordinate, by a nonzero residue.
+
+Choose a concatenation of factor geodesics in each data block, in fixed factor order. Each block is inactive, has nonzero net quotient increment $\delta$, or is active with zero net increment and a reserved last edge of increment $\delta\ne0$. There are $2q-1$ possible statuses in each block. A prescribed status vector and starting quotient $p$ give a chain of full coordinate lines: advance along each nonzero-net block by $\delta$, then along each active zero-net block by $-\delta$. All active directions are distinct, each outward increment is nonzero. Consecutive lines meet at just the itinerary endpoint, while nonconsecutive lines are disjoint because an intervening processed coordinate has different fixed values. At most two block directions are available at any point. The lifted graph retains the actual data edges on these lines. Perform the full geodesics in nonzero-net blocks, then all but the last edge in zero-net blocks, then the reserved last edges in reverse block order. This is an exact-length data route: operations in other blocks do not alter the tail of a reserved edge. Only the temporary control change and its reversal add length. Initial controls can first be matched to the destination by retained control edges in their original metric distance. The earlier construction gave each pair (status vector, starting quotient) a separate syndrome. We replace that requirement below.
+
+\section{Packing translated itineraries}
+\begin{lemma}\label{pack}
+For every fixed status vector, the $q^t$ starting quotient vectors can be partitioned into at most $(qt+1)^2$ classes such that the associated full-line itineraries are pairwise vertex-disjoint within each class.
+\end{lemma}
+\begin{proof}
+Take the itinerary starting at zero and let $V\subset A$ be its vertex set. Include the starting point when the itinerary is empty. Since there are at most $t$ full lines of size $q$, we have $|V|\le qt+1$. Translation invariance gives vertex set $p+V$ at starting point $p$. Define a finite simple graph on the starting points $p\in A$, joining distinct points if their translates intersect. Even if two distinct starting points give identical sets, they are joined. Intersection is equivalent to $p'-p\in V-V$, so its maximum degree is at most
+\[
+ |V-V|-1\le (qt+1)^2-1.
+\]
+Greedy coloring gives the stated number of classes.
+\end{proof}
+
+\begin{theorem}\label{general}
+For fixed $D\ge1$, every Cartesian product of $n$ nontrivial connected finite simple factors of maximum degree at most $D$ has a two-additive spanning subgraph of maximum degree
+\[
+ \left(2D\ln(2D+1)+o(1)\right)\frac{n}{\ln n},
+\]
+where the remainder is uniform in all factor graphs. In particular the binary cube admits the upper constant $2\ln3$.
+\end{theorem}
+\begin{proof}
+For $q=D+1$, provide a separate syndrome to each pair consisting of a status vector and a class from Lemma~\ref{pack}. At a control slice for such a syndrome retain the data edges on the union of its translated chains. Within the class these are pairwise vertex-disjoint in the quotient, so the union still has at most two active block directions at each quotient point. For an actual pair of endpoints, its initial quotient determines one of the classes, and its entire original data route lies on the corresponding translated chain in that class. The earlier routing proof is therefore unchanged. Every edge criterion is symmetric because each catalog line is full and the control tuple is fixed on a data edge. Consequently the finite construction needs only
+\[
+ (2q-1)^t(qt+1)^2\le 2^r,\qquad n-c\ge t,\quad c=2^r-1,
+\]
+and its maximum degree is at most $D(c+2\lceil(n-c)/t\rceil)$, as in \cite{prod}.
+
+For sufficiently large $n$ choose
+\[
+ r=\left\lfloor\log_2\frac{n}{(\ln n)^2}\right\rfloor,\qquad
+ t=\left\lfloor\frac{\ln(c+1)-4\ln\ln n}{\ln(2q-1)}\right\rfloor.
+\]
+Then $c+1=\Theta(n/(\ln n)^2)$, $c=o(n/\ln n)$, $t\sim\ln n/\ln(2q-1)$, and $(qt+1)^2=O_q((\ln n)^2)$. These facts imply both finite parameter inequalities for all sufficiently large $n$, with $r,t\ge1$. The degree bound gives the assertion; the smaller orders may use the original product. All choices depend only on $D,n$ except the explicit factor colorings and routes. For $D=1$ the product is the binary cube.
+\end{proof}
+The same upper limit holds for any fixed additive budget $K\ge2$ by monotonicity. No new lower limit for unrestricted product spanners is claimed: the earlier uniform order lower bound remains available.
+
+\section{Sign-pair compression for complete factors}
+The freedom to order actual changes inside each data block allows a further reduction when each factor is a complete graph. This reduction is not asserted for arbitrary factor geodesics.
+
+\begin{theorem}\label{complete}
+For every fixed integer $q\ge2$, the Hamming graph $K_q^{\square n}$ has a two-additive spanning subgraph with
+\[
+ \Delta(H)\le\left(2(q-1)\ln(q+\lfloor q/2\rfloor)+o(1)\right)\frac{n}{\ln n}.
+\]
+\end{theorem}
+\begin{proof}
+Use the actual symbol values in the cyclic group $\mathbb Z/q\mathbb Z$ for data colors. A differing symbol contributes its required nonzero change, and any ordering of such changes within a block realizes the exact actual Hamming length because the coordinate factors are complete.
+
+Fix one representative of each unordered sign pair $\{\delta,-\delta\}$ of nonzero residues. There are $\lfloor q/2\rfloor$ representatives, counting the self-negative residue for even $q$. Consider a nonempty block of changes with total zero. Choose any individual nonzero change $a$. The remaining changes sum to $-a$ and form a nonempty set. Choose the representative $\delta$ of the sign pair of $a$. If $\delta=a$, reserve the single change $a$; otherwise reserve all the remaining changes, whose sum is $-a=\delta$. In both cases the reserved changes have sum $\delta\ne0$ and the complementary nonempty set has sum $-\delta$. Execute the complementary set during the outward line and the reserved set during the return along that full line, in any order within each set. This gives the same prescribed itinerary endpoints and uses exactly the required actual changes, without additional data edges. The line-return argument of the earlier construction therefore applies even when the reserved set has several changes.
+
+We have reduced the number of statuses per block to
+\[
+ 1+(q-1)+\lfloor q/2\rfloor=q+\lfloor q/2\rfloor.
+\]
+Keep the same binary control selector (on spanning-tree depth colors of complete control factors) and apply Lemma~\ref{pack} with this smaller status count. Replace $2q-1$ by $q+\lfloor q/2\rfloor$ in the parameter choice of Theorem~\ref{general}, and use $D=q-1$. This gives the claimed bound, with no primality assumption.
+\end{proof}
+
+There is a simple local minimality statement for this reservation rule. A fixed set of allowable nonzero reserved net increments, if it is to work by partitioning \emph{every} nonempty zero-sum list of changes, must meet each sign pair: the list $(a,-a)$ has just those two possible nonzero proper-subset sums. Therefore at least $\lfloor q/2\rfloor$ such allowable increments are needed. This is not a global lower bound for other catalogs or routing methods. The proof of Theorem~\ref{complete} deliberately does not use this reordering on data factors with nontrivial geodesic order constraints.
+
+\section{A restricted binary catalog lower bound}
+\begin{theorem}\label{limited}
+Fix $t$ binary data blocks, each containing at least two actual coordinates, and a starting parity $p\in\mathbb F_2^t$. Let a catalog consist of $L$ subgraphs of the quotient cube $Q_t$, each of maximum degree at most two. Suppose that for every choice of disjoint sets $O,E\subset[t]$, a pair with block difference counts $1$ on $O$, $2$ on $E$, and $0$ elsewhere, starting at parity $p$, can be routed using a single catalog graph and correcting each differing actual data coordinate exactly once and changing no other data coordinate. Then
+\[
+ L\ge\frac{3^t}{2((4t+1)^2+2)(4t+1)}.
+\]
+In particular the exponential base three achieved by translate packing cannot be reduced in this precise one-slice degree-two quotient model with exact data routing.
+\end{theorem}
+\begin{proof}
+The block-size assumption makes every ternary type realizable at the fixed starting parity. For any fixed catalog graph the projected walk has length at most $2t$ and starts at $p$. Its component is a path, a cycle, or an isolated vertex. The set of distinct edges traversed by a nonempty walk is a connected edge set containing the starting point in its vertex set. It is a segment or the full cycle. Its vertices lie within graph distance $2t$ from $p$, a set of size at most $4t+1$. In a path a segment is specified by its two endpoints; in a cycle at most two proper arcs share those endpoints. Allow the full cycle (if present) and the empty edge set separately. Thus the number of possible traversed edge sets is at most $2((4t+1)^2+2)$. There are at most $4t+1$ possible endpoints of the walk.
+
+Each edge of the quotient cube has a unique direction label. The set $O\cup E$ is exactly the set of labels of traversed edges: every actual coordinate change toggles the parity of its block, and no other block is changed. The final quotient point $v$ determines $O$ as the support of $v-p$ in $\mathbb F_2^t$. Hence the visited edge set and final endpoint determine the ternary type, regardless of how many times individual edges were crossed. Each catalog graph can support at most $2((4t+1)^2+2)(4t+1)$ types for this fixed starting parity. All $3^t$ types are required, giving the asserted inequality.
+\end{proof}
+This is a restriction on catalogs of degree-two quotient graphs, not on the original spanners. It neither proves optimality of the leading constant $2\ln3$ in Theorem~\ref{general} nor precludes other block-size choices, more quotient directions, controlled data detours, or more complex routes.
+
+\section{Scope and verification}
+The proof is finite and analytic. Greedy intersection coloring is used with the difference set of the fixed translated itinerary, not a probabilistic assertion about random translations. The upper bounds require only fixed $D$ (or fixed alphabet size) and $n\to\infty$. The binary degree-two lower bound additionally assumes a fixed starting parity, at least two actual coordinates in every block, one active catalog graph per data route, and exact data-geodesic traversal. No one-additive construction, total-edge optimality, fault tolerance, or unrestricted sharp coefficient follows.
+
+\begin{thebibliography}{9}
+\bibitem{binary} Kelvin, Two-additive spanners of the hypercube with optimal-order maximum degree, January 1, 2027. \href{https://github.com/blakestone-x/math/tree/acba406b941602d2c02785ee425252636f767782/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101}{Immutable predecessor}.
+\bibitem{ham} Kelvin, Optimal-order maximum degree of two-additive spanners of Hamming graphs over every fixed alphabet, January 1, 2027. \href{https://github.com/blakestone-x/math/blob/da27b15659ddc27064227fb21a6030a869ffe7ee/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101/qary-companion.tex}{Immutable predecessor}.
+\bibitem{prod} Kelvin, Optimal-order maximum-degree two-additive spanners of Cartesian products of arbitrary bounded-degree factors, January 1, 2027. \href{https://github.com/blakestone-x/math/tree/68a0fcd11f12119109bae3d7f7f8141c2b5ef9cc/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101}{Immutable companion family}.
+\bibitem{AHK} N. Arizumi, P. Hamburger and A. V. Kostochka, On $k$-detour subgraphs of hypercubes, J. Graph Theory 57 (2008), 55--64. \href{https://doi.org/10.1002/jgt.20281}{DOI:10.1002/jgt.20281}.
+\bibitem{NSSW} R. Nenadov, M. Sawhney, B. Sudakov and A. Z. Wagner, Bounded degree spanners of the hypercube, Electron. J. Combin. 27 (2020), P3.3. \href{https://arxiv.org/abs/1910.09868v1}{arXiv:1910.09868v1}, Sections 2--3.
+\bibitem{AFGK} S. Asensio, Y. Filmus, I. Garc\'ia-Marco and K. Knauer, Sensitivity and Hamming graphs, \href{https://arxiv.org/abs/2505.08951v2}{arXiv:2505.08951v2}, Lemma 2.3.
+\bibitem{FLSS} G. Fertin, A. L. Liestman, T. C. Shermer and L. Stacho, Edge-disjoint spanners in Cartesian products of graphs, Discrete Math. 296 (2005), 167--186. Sections 2--3.
+\end{thebibliography}
+\end{document}
+

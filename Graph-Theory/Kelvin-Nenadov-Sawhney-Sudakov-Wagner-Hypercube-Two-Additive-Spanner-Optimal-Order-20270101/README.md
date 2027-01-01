@@ -24,3 +24,7 @@ The [standalone companion](qary-README.md) extends the optimal order to every fi
 
 The [general theorem](product-README.md) proves the same asymptotically optimal maximum-degree order uniformly for Cartesian products of arbitrary nontrivial connected finite graphs of bounded factor degree, with no bound on their sizes or diameters. [PDF](product-companion.pdf) · [TeX](product-companion.tex) · [verification](product-VERIFICATION.md).
 
+## Compressed routing catalogs
+
+The [compression companion](compression-README.md) improves the constructive limsup constants using disjoint translated itineraries, and proves the restricted binary degree-two catalog exponential base is sharp. No unrestricted leading coefficient claim. [PDF](compression-companion.pdf) · [TeX](compression-companion.tex) · [verification](compression-VERIFICATION.md).
+
