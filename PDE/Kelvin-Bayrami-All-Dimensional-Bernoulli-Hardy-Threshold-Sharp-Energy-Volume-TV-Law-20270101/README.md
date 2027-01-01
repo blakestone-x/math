@@ -19,3 +19,7 @@ Independent mathematical review passed. External peer review and priority certif
 
 ## Planar companion
 [Complete two-dimensional half-wave threshold, energy, volume and weighted probability law](Complete-Planar-Half-Wave-Threshold-Volume-Cosine-Squared-Law/README.md): zero critical threshold, distinct exponential scale and cosine-squared logarithmic concentration law.
+
+
+## Global critical profiles
+[All-dimensional global minimizers: planar separated strip and higher-dimensional logarithmic tail](All-Dimensional-Critical-Global-Profiles-Planar-Strip-Logarithmic-Tail/README.md): strong subsequential convergence of the inner blow-up, exact profile and mass identities outside the known three-dimensional result.
