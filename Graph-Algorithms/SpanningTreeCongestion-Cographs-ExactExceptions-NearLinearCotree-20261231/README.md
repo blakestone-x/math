@@ -1,5 +1,7 @@
 # Spanning-tree congestion on cographs
 
+**[Lean 4.19 verification](P4-Sparse-Linear-20261231/Lean/README.md)** · The cograph classification and six-vertex regression have been machine-checked. The extension and running time remain written proofs.
+
 **[Follow-up preprint](P4-Sparse-Linear-20261231/README.md)** · The extension to P₄-sparse graphs gives O(n + m) time on adjacency lists.
 
 [Full manuscript (PDF)](Cograph-STC.pdf) · [LaTeX](Cograph-STC.tex) · [Cotree solver](cotree.py) · [Verification log](run.log)

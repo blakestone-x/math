@@ -1,6 +1,8 @@
 # Linear-time spanning-tree congestion on P₄-sparse graphs
 
-[Manuscript](P4-Sparse-STC.pdf) · [TeX](P4-Sparse-STC.tex) · [Solver](p4.py) · [Census](run.log) · [Cograph companion](../SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/README.md)
+**[Lean 4.19 verification](Lean/README.md)** · The cograph classification and six-vertex regression have been machine-checked. The extension and running time remain written proofs.
+
+[Manuscript](P4-Sparse-STC.pdf) · [TeX](P4-Sparse-STC.tex) · [Solver](p4.py) · [Census](run.log) · [Cograph companion](../README.md)
 
 **AI-assisted research preprint, 31 December 2026.** The proofs are proposed mathematics for external review. The linear bound is for ordinary adjacency lists. On a compact cotree the proved upper bound here is still O(n log³ n).
 

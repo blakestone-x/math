@@ -16,6 +16,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 **[Linear-time spanning-tree congestion on P₄-sparse graphs](undefined/README.md)** · December 31, 2026. This preprint extends the cograph exception theorem to spider decompositions and gives O(n + m) time on adjacency lists. Both solver modes agreed with the exact subset check on 45,120 connected graphs through order 12.
 
+**[Spanning-tree congestion on cographs in Lean 4.19](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Lean/README.md)** · 31 December 2026. Machine-checked threshold equivalence outside the two-hub form, both optima inside it, and the six-vertex example. The P₄-sparse extension and time bound remain written proofs.
+
 ## Research momentum
 
 ![Weekly research output index: December 21–27, 280; December 28–31, 2316 (partial week).](assets/research-progress.svg)
