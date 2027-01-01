@@ -10,3 +10,7 @@ Analytical proof with two independent mathematical reviews. No external acceptan
 ## Quantitative local distortion, fixed-factor obstruction and endpoint type growth
 
 [New theorem](Quantitative-Local-Distortion-Factor-Obstruction/README.md) extracts matching order exp(Θ_p(√log n)) for path and cube distortion uniformly in every local neighborhood, a universal lower bound for the source transform of arbitrary base metrics, and a stretched-exponential necessary factor count in finite ℓ_s products at bounded distortion. Arbitrary sup products retain the one-factor lower bound. Local BMW and Enflo type constants have matching logarithmic order Θ_p((1/q−1/p)^−1) as q approaches p. Source underlying path argument, square-root estimate and type upper bound are explicitly prior; no matching factor-count upper bound or geodesic claim. [PDF](Quantitative-Local-Distortion-Factor-Obstruction/paper.pdf) · [TeX](Quantitative-Local-Distortion-Factor-Obstruction/paper.tex) · [verification](Quantitative-Local-Distortion-Factor-Obstruction/VERIFICATION.md).
+
+
+## General inverse-scale criterion and constructive upper
+[Path/cube equivalence for transformed L1 and polynomial product-size upper](Universal-Inverse-Scale-Path-Cube-Equivalence-Polynomial-Product-Upper/README.md): universal converse from path embeddings and exact compensated pre-snowflake. The previous source lower bounds remain prior.

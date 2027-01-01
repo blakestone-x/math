@@ -1,0 +1,20 @@
+# Verification and source scope
+
+## Primary inputs and novelty screen
+
+- Landim–Shi, *Nonequilibrium free energy for a reaction-diffusion model with a localised reaction*, latest/only arXiv:2612.49531v1, 31 Dec 2026. Theorems 2.1/2.3/2.7 establish the LDP and identify the mass potential; the introduction suggests the nondegenerate stationary fluctuation decomposition. We do not reproduce or extend the whole \(b<d\) LDP. The new results are quantitative separated-regime stationary distributions, exact finite-size weights, local degenerate well profiles, and first-order critical response on arbitrary symmetric weighted graphs.
+- H. Zhu, author-hosted *Symmetric exclusion versus independent random walks via the Octopus inequality*, direct v1 PDF, Theorem 1.1 / Eq. (1.3), same symmetric edge rates. This new mixing theorem and its resolution of Oliveira's conjecture are prior inputs, explicitly credited.
+- Older torus mixing (Morris; Hermon–Pymar Proposition 11.1), weak-reservoir LDP (Landim–Velasco, Bouley–Erignoux–Landim), linear slow-boundary stationary fluctuation work (Franco–Gonçalves–Neumann) credited. Classical finite-state Poisson identities, self-duality, birth–death stationary products and discrete Laplace arguments are not novelty claims.
+- Rolling ninety-day and older direct primary searches, current full canonical paths plus index/catalog/archives, and WRS full-text index (14,457 versions) screened. Seven focused localized-reaction stationary phase queries gave no matching WRS versions. No absolute priority or external peer-review claim.
+
+## Independent mathematical checks
+
+Two nonauthor mathematical reviews completed for both main A–D and first-response E1–E4 (root and fresh reviewer). Reconstruction checked the uniform incoming/outgoing mass of the signed forcing independently of rare level probabilities, positive Poisson sign, Zhu same-rate bound, fixed-particle dual and all graph assumptions; exact common remaining-population hypergeometric ratio and its order-one prefactor; endpoint geometric bounds, lattice Laplace normalizations, metastable conditioning, max-degeneracy phase selection, and the canonical characteristic-function proof. The response review additionally checked exact canonical incoming density, shifted death denominator, bounded all-order rational interpolation using finite overlaps, global Riemann accumulation, local critical width error without a global second-order assumption, and the complete-graph finite generator and negative raw response.
+
+Sanity checks: constant rates recover the exact binomial weight and its canonical Gaussian; the quadratic monomial correction is obtained exactly from falling factorials; the complete-graph refresh generator has mixed centered monomial eigenvalue -2 and raw response \(-(1-\rho_*)^2/2\).
+
+## Typesetting and scope
+
+The full A–E manuscript was compiled twice with pdfTeX (LaTeX format); the final pass reported no unresolved references or box warnings, 11 pages. Mathematical proofs, not numerical experiments, establish the statements. Final fidelity review and current repository gate are separate from these proof checks. No claim of torus-critical necessity, graph-independent limiting response, all source \(b<d\), space-time process convergence, or individual microscopic pair covariance expansion is made.
+
+Final exact pooled manuscript mathematical fidelity PASS by independent nonauthor fresh; root independently checked A–E and inspected source and exact final theorem scopes. A second nonauthor flagship also independently approved E1–E4. Actual final two clean PDF builds and all eleven pages rendered, root visual inspection. TeX SHA-256 14060b341a952cab344e4f5027cf0ac0f7b99392f9f979b50e88ff3b8ce6ab6c; PDF e19bde68083be83252770976e6e8b2665ba715cd5641715b3b7c2af031770ba0. Renewed direct recent/older source and live canonical indexed scopes at eb5c31656669bfc3b37b270164eb635f4e40481a. Zhu primary mixing theorem and original suggested conditional Gaussian decomposition remain credited, no whole source regime or torus necessity claim.
