@@ -6,6 +6,17 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Sharp order of sums of two palindromes](Number-Theory/Zakharov-CillerueloLucaBaxter-Green95-TwoPalindromeSums-SharpSquareRootLogarithmicOrder-20270101/paper.pdf)** · 1 January 2027. Closes the quantitative gap in Zakharov's 2024 work (Green #95): Θ(X/√log X) in every integer base. A sparse digit switch and collision rigidity identify the sharp exponent.
+
+**[Ge–Štefankovič rank-edge polynomials](Theoretical-Computer-Science/GeStefankovic-BipartiteRankEdgePolynomial-UnconditionalCompleteAlgebraicPointComplexityDichotomy-20270101/paper.pdf)** · 1 January 2027. Unconditional complete algebraic-point complexity classifications for both polynomials, answering the two 2012 questions and removing the GRH hypothesis.
+
+**[Universal limits of Markov additive functionals](Probability/AldousFill-He-Kwasnicki-ReversibleMarkovAdditiveFunctionals-UniversalLevyLimitClassification-CanonicalSpectralMeasures-20270101/paper.pdf)** · 1 January 2027. Exact reversible Lévy limit class and balanced-sign constructions; the [nonreversible companion](Probability/AldousFill-He-NonreversibleMarkovAdditiveFunctionals-AllFiniteVarianceInfinitelyDivisibleLimits-DirectedExcursionRealization-20270101/paper.pdf) identifies all centered infinitely divisible limits of variance at most one under the symmetric-gap condition. Builds on He's disproof of the original CLT question.
+
+**[Universal logarithm-two shift for Erdős primitive sets](Number-Theory/LichtmanAlexeevTao-TranslatedErdosPrimitiveSets-UniversalLogTwoShift-ExactFiniteTransportRepair-20270101/paper.pdf)** · 1 January 2027. Sharp-scope shifted primitive-set theorem for all shifts 0 ≤ h ≤ log 2, with a finite transport repair and exact Lean witness. The full optimal threshold remains open.
+
+**[Anharmonic Fourier law and global local-Gibbs equivalence](Mathematical-Physics/BonettoLebowitzLukkarinenOlla-UniformlyConvexReservoirs-GlobalLocalGibbsEquivalence-SharpEntropyDimensionPhase-20270101/paper.pdf)** · 1 January 2027. Sharp dimension phase for strongly damped uniformly convex bulk-reservoir crystals: global Gibbs equivalence in dimension one, intermediate in two, maximal separation in three and higher. Companion [fixed-bias nonlinear Fourier theorem](Mathematical-Physics/BonettoLebowitzLukkarinenOlla-StrongFrictionAnharmonicSelfConsistentReservoirs-FixedSmallBiasNonlinearFourierLaw-20270101/paper.pdf).
+
+
 **[The two closest cuts at row 37](Golden-permutation-patterns/row-37-global/README.md)** · 1 January 2027. The unique greedy A371822 word starts at 9 and inserts 37 between 24 and 16. Two independent counts give 109,992,025,398 nonempty patterns and a margin of 1,046,922. All 666 two-deletion patterns differ, extending the checked range for A371823.
 
 **[Rooted Ising cumulants on arbitrary cactus covers](Mathematical-Physics/Lee-Yang-Cactus-Cumulants-20270101/README.md)** · 1 January 2027. Proposed proof of Watanabe’s rooted cumulant inequality on every cactus at every even order, with strictness in multisheet components. The cycle permutations are unrestricted.
