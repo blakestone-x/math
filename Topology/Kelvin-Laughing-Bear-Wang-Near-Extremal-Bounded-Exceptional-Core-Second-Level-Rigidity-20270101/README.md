@@ -23,3 +23,7 @@ The [conditional companion](simple-branch-README.md) gives a divisibility law fo
 ## Simplicial factorization rigidity
 
 [New conditional result](factorization-README.md) forces any simplicial intermediate of a saturated all-positive five-color map to be saturated, constrains its class sizes and forces local index at least four for any nontrivial factorization. Iterated chain bounds follow. [PDF](factorization-paper.pdf) · [TeX](factorization-paper.tex) · [verification](factorization-VERIFICATION.md). No existence or arbitrary continuous factorization claim.
+
+## Continuous factorization at prime local index
+
+[The continuous companion](continuous-factorization-README.md) proves any continuous factorization through a closed oriented intermediate three-manifold is automatically an open-discrete factorization. An unbranched intermediate vertex forces trivial second factor for all s; at prime 2s−1 the only residual first factor is an ordinary cover, classified on S³ by free color-preserving automorphism subgroups. [PDF](continuous-factorization-paper.pdf) · [TeX](continuous-factorization-paper.tex) · [verification](continuous-factorization-VERIFICATION.md). No general saturation existence or composite-index rigidity claim.
