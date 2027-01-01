@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor cold mathematical reconstructions (root and pure) fully passed both analytical conjecture proofs and the exact 33-candidate/7920-cell certificate, including the sharp continuous-phase relaxation. Exact primary Boyajian v1, Farhi LCM identity and previous squarefree case checked; current/source overlap gates passed. The finite rational coverage proof is independent of floating point or Diophantine density assumptions; both source conjectures are proved without the certificate.
+
+Author executed checker.py in Python 3, using Fraction/integer arithmetic only. Result: 33 candidates, 7920 cells, exact maximum squared loss 33, 5 critical cells; 17 feasible small witnesses; direct exhaustive four-residual integer searches for k=1..50 matched the exact formula; three selected source factorizations at k=137,597,31426 reproduced. Source SHA256: f2ae3ed3a550670abb0bc6fa615f1fd045a4fee7924cdb54e2cd86059c53604b. Root independently reran this exact source and matched output. The second nonauthor also implemented a separate BigInt exact checker and matched 33/7920 and the critical phase cell.
+
+The final manuscript is subject to separate fidelity checks. This is an analytical resolution with an optional exact computational certificate, not a claim of Lean verification or external acceptance. No claim of sharpness along integer k; sharpness is only for the continuous phase relaxation.
