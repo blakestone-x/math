@@ -7,7 +7,7 @@ cp ./*.lean lean-toolchain "$tmp/"
 cd "$tmp"
 export LEAN_PATH="$tmp"
 lean --version | grep 'version 4\.19\.0,'
-for m in Colors Assign Scan Path Forward Exit Buckets Gap Bounds Codec Density Aligned Hidden Nested Windows Schedule Resources Linear Intervals PackedPath Word History Seams Records Issue;do
+for m in Colors Assign Scan Path Forward Exit Buckets Gap Bounds Codec Density Aligned Hidden Nested Windows Schedule Resources Linear Intervals PackedPath Word History Seams Records Issue Lookup;do
     echo "Checking $m"
     lean -DwarningAsError=true -o "$m.olean" "$m.lean" | tee "$m.log"
     if grep -E 'sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler' "$m.log";then exit 1;fi
