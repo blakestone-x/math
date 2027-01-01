@@ -1,3 +1,20 @@
+## Frontier update — January 1, 2027, 23:46 UTC
+
+Only previously unproved scopes remain. This shortlist complements the retained >50 ranked inventory; order is action priority, not confidence or prestige.
+
+1. Nagel odd torus signed-cyclic generalized Hadamard density-one lower bound: dual math passed; include de Launey earlier determinant/cyclotomic obstructions, refresh canonical and final fidelity. No full composite classification.
+2. Park–Xiao rough critical heat: optional arithmetic log-periodic translation profile and subcritical true part form; separate prior and audits, do not repeat the published fixed/moving critical theorem.
+3. Park–Xiao supercritical gasket/snowflake: STOP exact WRS-P006429 same renewal/positivity and polygon-cut proof; no meaningful new result. Use only as prior. Replace with a distinct source-open target after current-main and historical screening.
+4. Chen minimally k-extendable nonbipartite global δ≤2k+1: high-order branch n≥4k+12 remains; no shortcut, seek uniform matching-obstruction mechanism.
+5. Conti–Maggi necessary η³ versus sufficient η⁴ embedded phase, no repeat free Pareto or previous sufficient phase.
+6. Qu unrestricted rank-two degree frontier beyond 5/3 established upper (or verify actual current strongest scope before selection).
+7. Seoane–Sepúlveda rank-three all-even parity, higher relation-kernel only.
+8. Freeman seven-vertex maximal area: narrow-gap and nonantipodal residual, no brute-force expansion in place of proof.
+9. Emde–Boas homocyclic rank-three zero-sum unmatched residual, new compensation mechanism required.
+10. Unrestricted fixed-K PPS (nonrigid, unoriented) positive-definiteness/metric embedding: direct scope check, do not repeat oriented or rigid solved cases.
+
+Release scope corrections: Medgyes arbitrary own-type convex factors plus stability complete, Zhan centered full round nonpseudo phase complete (not arbitrary PMC), Hessian classical strict-admissible critical remainder complete, marked percolation new two-scale and microscopic laws complete.
+
 ## Frontier update — January 1, 2027, 22:48 UTC
 
 The prior ranked targets Naik, Conti (free joint law and sufficient embedded phase only), Gutiérrez, and Brown composite cyclic are released as #1349, #1351, #1348, #1350 respectively. Only new residual questions remain. Next high-value queue; scores in preceding inventory apply to corresponding unsolved scope, not success probabilities:

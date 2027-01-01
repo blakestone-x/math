@@ -120,3 +120,7 @@ Observed failure mode: the live text index missed actual prior work, and queued 
 ### Demonstrated live-category priority catches — January 1, 2027, 22:40 UTC
 
 The mandatory direct source-reservation gate remains required. In this cycle, the actual Geometry category exposed a stronger Pafis–Tziotziou polynomial increment already on canonical main despite missing index text; Komendarczyk exact nested theorem, Brown nonabelian classification, and Burnette finite-size companion were located and corresponding overlapping starts stopped. Li's 2000 primary paper also already gave the prime reduced Fibonacci classification. A new nonoverlapping extension must be formulated against the full existing theorem, not merely the source question title. Record each stop and redirect; no reproduction output and no fabricated measured speedup.
+
+### 23:46 UTC operational refinement
+
+Index or source-ID absence alone is insufficient: an exact full category tree revealed a live result omitted from the Kelvin index. Check actual related folders and all archive branches before costly mathematics, use a recent 90-day and historical primary gate, and use foreign proof registries as bounded evidence, not novelty certificates. Ambiguous older overlaps narrow the claimed theorem or stop the assignment. Do not turn standard methods or previously solved examples into separate “results.” Distinguish genuine new theorem scope from source-adjacent applications and attributable inputs.
