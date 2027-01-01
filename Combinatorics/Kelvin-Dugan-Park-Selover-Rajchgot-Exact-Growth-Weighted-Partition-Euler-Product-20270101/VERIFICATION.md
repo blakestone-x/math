@@ -8,3 +8,10 @@ No claim of external acceptance or exhaustive priority. Weighted-partition produ
 
 
 Independent Node.js replay reproduced 21 weighted-partition constants and 891,141 cut-state entries.
+
+## Exact second-pole amendment (January 1, 2027)
+
+An independent background derivation and two fresh nonauthor analytical audits agree on the exact negative second-pole coefficient and exact reduced denominator. Two further analytical checks reconstruct the stabilized prefix/partition convolution and q-product, including the critical point that preliminary paid lowers before the first long minimum block are ruled out only after treating them together with the initial prefix. The sharp first-lower rank after a last free maximum is its position rank. Independent computations: 972 and 567 direct standardized-permutation witness steps; root replay 756 steps; 46,233 direct permutations through length 8 compare prefix counts (1,1,3,7) with partition formula; independent continuation enumeration 73,823 nodes agrees through index 8 (1,1,3,7,18,42,104,246,594); additional independent 1,443,690 J=0 insertion paths at N=14 verify counts through index 6 and 11,314 at N=10 verify through index 4. The universal class and analytic arguments, not the finite checks, establish the claims.
+
+Two independent analytical derivations and a third audit confirm the q-product and fixed-j, large-i asymptotic. Di Francesco–Guitter (EJC 27, 2020, P2.13, doi:10.37236/8809) explicitly give the same classical q-Bell recurrence; we claim only its identification with the relevant prefix count and the exact Rajchgot pole consequences. The source already proves (i,j)=(0,1),(1,1); those low cases are not new. The latest source arXiv:2612.29788 remains v1 (Dec 17), Formal Conjectures PR 12713 is an open-statement artifact, not an independently proved Lean result. Rolling Oct 3–Jan 1 and older searches and live canonical checks did not reveal matching all-parameter pole formulas. This is not exhaustive priority certification or external review.
+
