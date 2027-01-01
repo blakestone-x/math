@@ -9,3 +9,7 @@ Prior exact [forward model](https://github.com/blakestone-x/math/blob/ef602f5dd1
 Dimensions: bounded convex longitudinal domain D in R^d, d≥1, m≥2 sideways normals, one vertical Airy coordinate. Fixed a>0; angular data all directions for quantitative bounds. Exact uniqueness from one nonempty open angle patch by analyticity only. This reconstructs the cubic contact jet, not the full wall. No finite-ε noise, uniform T/ε limit, passive isospectral, laboratory, or external acceptance claim.
 
 [PDF](paper.pdf) | [Editable manuscript](paper.tex) | [Verification](VERIFICATION.md)
+
+
+## Substantive follow-on
+[Raw finite-confinement moving-trap reconstruction and second-scale spectrum](Moving-Trap-Raw-Finite-Confinement-Second-Scale-Spectrum/README.md): different simultaneous trap settings, direct finite-scale height error, all fixed spectral levels and explicit nonsmooth path dependence.
