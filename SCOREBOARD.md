@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[A245211 at 329 prime factors in Lean](A245211/squarefree-329-lean/README.md)** · 1 January 2027. A recursive residue search in the Lean kernel excludes all squarefree fixed points at this count. Both guard checks passed. An earlier independent submission for the same mathematical statement is linked in the note.
+
 **[A245211 with two simple prime factors](A245211/four-primes-two-simple/README.md)** · 1 January 2027. Proposed computer-assisted proof that every fixed point on four distinct primes must have at least three repeated prime factors. Two exact enumerations exclude the new case. The unrestricted question remains open.
 
 **[The two closest cuts at row 37](Golden-permutation-patterns/row-37-global/README.md)** · 1 January 2027. The unique greedy A371822 word starts at 9 and inserts 37 between 24 and 16. Two independent counts give 109,992,025,398 nonempty patterns and a margin of 1,046,922. All 666 two-deletion patterns differ, extending the checked range for A371823.

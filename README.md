@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[A245211 at 329 prime factors in Lean](A245211/squarefree-329-lean/README.md)** · 1 January 2027. A recursive residue search in the Lean kernel excludes all squarefree fixed points at this count. Both guard checks passed. An earlier independent submission for the same mathematical statement is linked in the note.
+
 **[A245211 with two simple prime factors](A245211/four-primes-two-simple/README.md)** · 1 January 2027. Proposed computer-assisted proof that every fixed point on four distinct primes must have at least three repeated prime factors. Two exact enumerations exclude the new case. The unrestricted question remains open.
 
 **[Sharp order of sums of two palindromes](Number-Theory/Zakharov-CillerueloLucaBaxter-Green95-TwoPalindromeSums-SharpSquareRootLogarithmicOrder-20270101/paper.pdf)** · 1 January 2027. Closes the quantitative gap in Zakharov's 2024 work (Green #95): Θ(X/√log X) in every integer base. A sparse digit switch and collision rigidity identify the sharp exponent.

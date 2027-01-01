@@ -1,5 +1,7 @@
 # Partial results on fixed points of OEIS A245211
 
+**[329 prime factors in Lean](squarefree-329-lean/README.md)** · 1 January 2027. No squarefree integer with exactly 329 distinct prime factors is a fixed point. This case has no break-count hypothesis. A seven-factor calculation checks every multiplier grouping and permits unit runs of arbitrary lengths.
+
 **[Four primes with at least two simple factors](four-primes-two-simple/README.md)** · 1 January 2027. A new computer-assisted proof excludes two simple and two repeated factors for arbitrary exponents. With the earlier three-simple-factor result, this forces at least three repeated factors in any four-prime solution. The two checks include an independent enumeration of 42,185,929 second-prime candidates.
 
 **[Squarefree extension through 300 prime factors](squarefree-300/README.md)** · 1 January 2027. The only squarefree fixed point through this bound is 21. Any other squarefree fixed point has at least 301 prime factors and 27,274 decimal digits. Two independent search implementations verify the finite cases. The table below records the earlier manuscript bounds.
