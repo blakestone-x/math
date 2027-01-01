@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\length}{\mathcal H^1}
+\title{Exact algebraic optimization of bounded-component opaque barriers for polytopes: polynomial-size network certificates in every fixed dimension}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a full-dimensional convex polytope in $\R^d$, we study shortest sets of at most $k$ connected components meeting every affine hyperplane that meets the polytope. Both the interior and unrestricted-location versions admit exact minimizing straight-edge networks of explicitly bounded size, polynomial in the number of polytope vertices and $k$ for each fixed ambient dimension. No initial closedness or rectifiability assumption is needed for finite-length competitors. The reduction uses convex-hull intersection across component partitions, compressed joint convex combinations, and a bound on strict affine sign patterns of retained anchors. For algebraic input vertices the minimum is a computable real algebraic number and a minimizing network can be chosen with algebraic coordinates. We further give polynomial-size adaptive normal tests and an existential-real threshold formulation for fixed dimension and unary component cap. This makes every specified finite-component Kawohl threshold comparison decidable, without claiming an evaluation of the four-component square optimum or the unrestricted optimum over all component counts.
+\end{abstract}
+
+\section{Problem and main theorem}
+Let $P\subset\R^d$, $d\ge1$, be a full-dimensional compact convex polytope with $n$ distinct vertices. A barrier is any set $E\subset\R^d$ meeting every affine hyperplane that meets $P$. For interior barriers require additionally $E\subset P$. We measure length by one-dimensional Hausdorff outer measure $\length$, and impose a bound $k\ge1$ on the number of connected components of $E$. No closedness or measurability is assumed in this definition. Denote the infima of lengths in these two problems by $b_k^{\mathrm{in}}(P)$ and $b_k^{\mathrm{ext}}(P)$, respectively. They are finite, since a finite tree spanning all polygon or polytope vertices is an interior barrier.
+
+In dimension two this is the opaque-set problem with a bounded component count. Li \cite{Li} proved that the unit square interior optimum for at most three components is
+\[
+ \Lambda=\frac{2+\sqrt3}{\sqrt2}.
+\]
+His Section 10 asks whether a fourth component can improve this value and, more generally, asks for arbitrary component counts. We establish a general, finite exact optimization framework rather than a new evaluated value of this constant.
+
+Define
+\[
+ A_d(m)=\sum_{r=0}^{d}\binom{m-1}{r},\qquad m\ge1,
+\]
+where a binomial coefficient with index larger than its upper argument is zero. The bounds below count original straight-edge endpoint slots in a labelled collection of abstract trees; intersections or overlaps of their geometric images need not be split into graph vertices.
+
+\begin{theorem}[Polynomial-size graphic reduction]\label{th:network}
+For every finite-length barrier with at most $k$ connected components there is a barrier of no greater length represented by at most $k$ labelled connected straight-edge trees. More precisely, its summed edge lengths are at most the original length and its total vertex slots, as well as its original segment count, are bounded by $2B$, where one may take
+\[
+ \begin{split}
+ B_{\mathrm{in}}&= n+k+(d+2)(A_d(k)-1),\\
+ B_{\mathrm{ext}}&= k+(d+2)A_d(k+n),
+ \end{split}
+\]
+in the interior and unrestricted-location settings respectively. Both bounds are polynomial in $n,k$ for fixed $d$. A smaller bound is sometimes obtained by taking the minimum with the elementary all-partitions bounds proved below.
+\end{theorem}
+
+\begin{theorem}[Exact algebraic optimization]\label{th:algebraic}
+For every $P$ and finite $k$, both infima are attained by networks as in Theorem \ref{th:network}. If the vertices of $P$ have effectively specified real algebraic coordinates, the minima are effectively computable real algebraic numbers, and minimizing networks can be constructed with real algebraic vertex coordinates.
+\end{theorem}
+
+\begin{theorem}[Threshold formulation]\label{th:etr}
+For each fixed $d$, rational-coordinate full-dimensional polytopes, rational thresholds $T$, and component cap $k$ given in unary, each of the decisions
+\[
+ b_k^{\mathrm{in}}(P)\le T,\qquad b_k^{\mathrm{ext}}(P)\le T
+\]
+belongs to the existential theory of the reals ($\exists\mathbb R$ as a complexity class, by a polynomial-time reduction). More generally the corresponding polynomial-size existential-real formulation permits algebraic input constants. No efficient solver, hardness result or polynomial-size claim for binary-encoded arbitrarily large $k$ is asserted.
+\end{theorem}
+
+\begin{corollary}\label{cor:square}
+For every specified finite $k$ there is a terminating exact decision procedure for whether the shortest interior square barrier with at most $k$ components equals $\Lambda$. This does not compute the case $k=4$ here, and it gives neither a uniform bound on the necessary component count nor a solution of the unrestricted Kawohl conjecture.
+\end{corollary}
+
+Indeed $\Lambda$ is a feasible upper bound for $k\ge2$ by the classical two-component construction, and for any prescribed $k$ equality or inequality can be tested by comparing real algebraic numbers. For $k=4$ the algorithm is an existence result, not a reported computation.
+
+Prior work is substantial. Fixed-component existence goes back to Faber--Mycielski--Pedersen as cited by Li. Provan et al.\ \cite{Provan} study minimum graphical opaque covers and explicitly identify the open general graphical and finite-algorithm problems. Neorya\u{e}--Aegis \cite{Neoryae} proves fixed-component attainment and exact semialgebraic optimization of finite-direction audits for the disk, certified approximation of the complete fixed-component optimum (Theorems 39 and 42, Lemma 40), and a real-closed-field opacity predicate for a supplied segment network (equation (52)). These are direct antecedents to computational aspects of our work. Our contribution is a bounded-size reduction for \emph{complete} opacity of a polytope, then a polynomial-size bound and a polynomial-size existential-real threshold encoding, rather than finite-audit approximation or a new general existence theorem.
+
+\section{Two metric and network preliminaries}
+\subsection{Finite closure reduction}
+A connected set of finite $\length$ has diameter at most its length, is bounded, is $\length$-measurable, and its closure adds zero length. These facts hold even for an initially arbitrary subset; see Fremlin \cite[Proposition 4A and Corollary 4I]{Fremlin}. Thus, if $E$ has finite length and $m\le k$ components $C_1,\ldots,C_m$, each component is measurable with finite length and
+\[
+ \length(E)=\sum_{i=1}^m \length(C_i).
+\]
+The closure of $E$ is the finite union of their compact connected closures. It has the same length, at most $m$ components, and remains a barrier. In the interior problem it remains inside the closed polytope. We may therefore start from a compact barrier with finitely many compact connected components. Infinite-length competitors are irrelevant to our finite infima.
+
+\subsection{Finite-mark tree replacement}
+\begin{lemma}\label{lem:tree}
+Let $C\subset\R^d$ be compact and connected with finite $\length(C)$, and let $S\subset C$ be a finite nonempty set of $r$ distinct marks. There is a connected geometric union represented by an abstract straight-edge tree containing $S$, with summed edge lengths at most $\length(C)$, and with at most $\max(1,2r-2)$ vertex slots. All vertices are in $C$, and its segments are in $\conv(C)$. The geometric image is allowed to cross or overlap itself.
+\end{lemma}
+\begin{proof}
+For $r=1$ take the singleton. Otherwise, the continuum arc theorem of Alberti--Ottolini \cite[Proposition 3.4 and Lemma 3.9]{AO} supplies an injective rectifiable arc between any two points of $C$ and identifies its length with the measure of its image. Start with a single marked point. Whenever a mark is not already in the constructed finite arc tree, take an injective arc from it to one of the old marks and truncate at its first meeting with the previous compact tree. Its interior is disjoint from the old tree and its terminal point is the single attachment. Induct on the marks. The resulting arc tree contains all marks; the sum of lengths of the attached arcs is at most $\length(C)$, since their interiors are disjoint in $C$.
+
+Split arcs at the finitely many attachment points and all marked points lying on them. Prune any unmarked leaves and suppress degree-two unmarked vertices. In the resulting abstract tree all unmarked vertices have degree at least three, so the degree sum bounds their number by $r-2$. Replace each arc path by the segment joining its endpoints, which does not increase length. Endpoints were retained in $C$, hence the segments are in its convex hull. Connectivity and the marked points are retained even if the straight-edge image crosses itself.
+\end{proof}
+This elementary reduction suffices; no assumption that an original minimizer is a Steiner tree is needed. The optimization will subsequently minimize over the resulting finite network representations.
+
+\section{Exact geometric tests by convex-hull intersections}
+We formulate the tests for a finite family of nonempty compact connected labelled pieces $C_1,\ldots,C_m$. They need not be the actual components, and may intersect. This is useful because replacing pieces by trees can merge components.
+
+\begin{lemma}[Interior test]\label{lem:interior}
+Suppose all $C_i\subset P$. Their union is an interior barrier if and only if it contains all vertices of $P$ and for every unordered nontrivial bipartition $I,J$ of the labels,
+\[
+ \conv\left(\bigcup_{i\in I}C_i\right)\cap
+ \conv\left(\bigcup_{j\in J}C_j\right)\ne\varnothing.
+\]
+\end{lemma}
+\begin{proof}
+Each vertex of $P$ is the unique intersection of $P$ with an exposing supporting hyperplane, hence must belong to an interior barrier. If two displayed compact convex hulls are disjoint, strict separation supplies an affine hyperplane between them. It meets $P$ by convexity, since both groups have points in $P$, yet misses every piece.
+
+Conversely, a hyperplane avoiding the union places each connected piece entirely on one of its two open sides. If the hyperplane meets $P$, the condition that it avoids the target vertices implies that some vertices are strictly on each side; otherwise their convex hull could not meet it. Both groups of pieces are thus nonempty. Their hulls are strictly separated (compactness gives the strict sign throughout each hull), contradicting the intersection test.
+\end{proof}
+
+The external criterion must change: target vertices need not belong to an unrestricted-location barrier, and a line separating pieces need not meet $P$.
+
+\begin{lemma}[External test]\label{lem:external}
+The union of the $C_i\subset\R^d$ is a barrier for $P$ if and only if, for every ordered pair of distinct target vertices $p,q$ and every bipartition $I,J$ of the labels, allowing an empty group, one has
+\begin{equation}\label{eq:augmented}
+ \conv\left(\{p\}\cup\bigcup_{i\in I}C_i\right)\cap
+ \conv\left(\{q\}\cup\bigcup_{j\in J}C_j\right)\ne\varnothing.
+\end{equation}
+It suffices to take one orientation per unordered partition (e.g.\ label $1$ in $I$), and all ordered $p,q$.
+\end{lemma}
+\begin{proof}
+If the augmented hulls are disjoint, a strict separating hyperplane crosses $pq\subset P$ and misses every piece. Conversely, let a hyperplane meeting $P$ miss the union. Its distance from the compact union is positive. By a small parallel translation if needed, make it cross the interior of $P$, while keeping it disjoint from the union. There are target vertices $p,q$ strictly on its opposite sides. Group the connected pieces according to their sides, allowing an empty side. The hyperplane strictly separates the corresponding augmented hulls, contrary to \eqref{eq:augmented}. Interchanging the groups and $p,q$ changes nothing.
+\end{proof}
+
+In the planar four-component case the seven nontrivial partitions of Lemma \ref{lem:interior} are precisely the type of hull intersections emphasized by Li \cite[Section 10]{Li}. We use their equivalence with opacity to obtain a finite witness construction, rather than trying to evaluate the four-component geometric minimum by additional local force inequalities.
+
+\section{Jointly compressed hull-intersection certificates}
+\begin{lemma}[Intersection witness compression]\label{lem:radon}
+If two compact sets $U,V\subset\R^d$ have intersecting convex hulls, the intersection is witnessed by convex combinations of at most $d+2$ points in total from the two sets, with nonzero total weight on each side.
+\end{lemma}
+\begin{proof}
+Choose an intersection point and first represent it on each side by finitely many points (Carath\'eodory's theorem suffices). Keeping those finitely many point coordinates fixed, consider the bounded nonempty polytope of coefficients $\alpha_i,\beta_j\ge0$ satisfying
+\[
+ \sum_i\alpha_i=\sum_j\beta_j=1,\qquad
+ \sum_i\alpha_i u_i-\sum_j\beta_j v_j=0.
+\]
+There are at most $d+2$ independent linear equations. At an extreme coefficient vector, the columns indexed by positive coefficients are linearly independent: otherwise a nonzero kernel vector supported on those indices permits opposite small perturbations inside the feasible set. Hence at most $d+2$ coefficients are positive in total. Both sides have mass one.
+\end{proof}
+The compression is joint, not two separate $d+1$-point selections.
+
+For the interior problem mark the $n$ target vertices in their components and, for each nontrivial unordered label partition, mark the at most $d+2$ points supplied by Lemma \ref{lem:radon} for its intersecting hulls. Each mark is assigned to a piece containing it. Each label receives a mark when $m\ge2$ because of its singleton-versus-rest partition; when $m=1$ the target vertices suffice. There are at most
+\begin{equation}\label{eq:crude-int}
+ n+(d+2)(2^{m-1}-1)
+\end{equation}
+marks. Replacing each piece by the tree in Lemma \ref{lem:tree} retains the witnesses and the vertices; Lemma \ref{lem:interior} keeps the barrier property.
+
+For the exterior problem use Lemma \ref{lem:external} for the $n(n-1)2^{m-1}$ augmented conditions. Choose the at most $d+2$ joint witnesses per condition, retaining only the points in the pieces; the augmented vertices $p,q$ are fixed and need not be in the network. Mark an arbitrary point in any label that has no mark. This gives at most
+\begin{equation}\label{eq:crude-ext}
+ m+(d+2)n(n-1)2^{m-1}
+\end{equation}
+marks. The same tree replacement and Lemma \ref{lem:external} prove complete opacity. Both reductions preserve the bound on summed length and may merge labels without harm.
+
+\section{A polynomial witness bound using anchor dichotomies}
+Choose and retain one anchor $a_i\in C_i$ for each label. For $M$ labelled points in $\R^d$, the number of strictly affine-separable unordered sign patterns is at most $A_d(M)$, allowing the trivial all-one-side pattern. This is the classical hyperplane-arrangement or function-counting bound (see Cover \cite{Cover}). For clarity, in parameter space $(u,c)\in\R^{d+1}$ each point $w_i$ contributes the central hyperplane $u\cdot w_i-c=0$. A nonempty strict sign pattern is an open convex chamber. The maximal number of chambers for $M$ central hyperplanes in dimension $D$ is
+\[
+ 2\sum_{r=0}^{D-1}\binom{M-1}{r}.
+\]
+Induct on $M,D$: adding a hyperplane splits at most the number of chambers of the induced central arrangement of earlier hyperplanes inside it; the base cases $M=1$ and $D=1$ have two chambers, and Pascal's identity gives the bound. Repeated or dependent hyperplanes only reduce the count (a repeated added hyperplane splits none). Antipodal parameters reverse all signs, so unordered patterns are counted by half of this bound, yielding $A_d(M)$ for $D=d+1$.
+
+\subsection{Interior bound}
+Only the nontrivial label partitions with disjoint hulls of their anchors need new marks. If the anchor hulls already intersect, that partition condition survives every replacement retaining the anchors. Otherwise the anchors are strictly separable by compact convex separation and give one of at most $A_d(m)-1$ nontrivial unordered strict dichotomies. Select one compressed witness from the original intersecting component hulls for each such partition. Retain those marks together with anchors and target vertices. Their number is at most
+\[
+ n+m+(d+2)(A_d(m)-1).
+\]
+Now every partition condition survives the replacement, so the interior barrier property follows from Lemma \ref{lem:interior}.
+
+\subsection{Exterior bound}
+Consider the labelled list of $m$ anchors together with the $n$ target vertices. For each strictly affine-separable unordered dichotomy of this combined list in which the target vertex labels split into two nonempty groups, orient the dichotomy arbitrarily and choose \emph{one} ordered pair $p,q$ of target vertices on the respective sides. The anchor signs specify a partition $I,J$ of component labels (empty groups are allowed). The original barrier satisfies \eqref{eq:augmented} for this pair, so choose at most $d+2$ joint-combination witness points, marking only the points in components. There are at most $A_d(m+n)$ joint dichotomies, and hence at most
+\[
+ m+(d+2)A_d(m+n)
+\]
+marks including the anchors.
+
+Replace pieces by the trees through their marks. If a hyperplane meeting $P$ misses the new union, it has positive clearance. Translate it slightly if necessary so it crosses the interior of $P$ and avoids the finitely many target vertices, while remaining disjoint from the union. It induces a strict joint dichotomy of the retained anchors and the original target vertex list, splitting the latter into both sides. This dichotomy was present in the list of all possible strict joint patterns for these unchanged coordinates. For the corresponding selected pair $p,q$, they are on opposite sides, and the label partition agrees because every replacement tree contains its anchor and lies wholly on one side of a missing hyperplane. Thus the hyperplane strictly separates the two augmented hulls, contradicting the retained witness. This proves opacity using only one selected opposite vertex pair per realized joint dichotomy.
+
+Lemma \ref{lem:tree} bounds the summed endpoint slots and segment count by twice the mark bound. Since $A_d$ is nondecreasing, replacing $m$ by $k$ gives Theorem \ref{th:network}. For fixed $d$, $A_d(M)=O_d(M^d)$; for example $A_2(M)=1+M(M-1)/2$. The mark bounds are then $n+2k^2-k$ in the plane for the interior problem and $k+4+2(k+n)(k+n-1)$ for the exterior problem. For small $k$ one may take the smaller of these and \eqref{eq:crude-int} or \eqref{eq:crude-ext}. The bounds are on representations, not on all possible split vertices at crossings.
+
+\section{Finite algebraic optimization and exact attainment}
+Fix one of the two problems, and let $N=2B$ be its vertex-slot bound. Enumerate all tuples of at most $k$ nonempty abstract finite trees with total vertex slots at most $N$, allowing singletons. For each tree vertex use a coordinate variable $x_v\in\R^d$; for each edge $e=vw$ use $\ell_e\ge0$ with
+\[
+ \ell_e^2=\|x_v-x_w\|^2 .
+\]
+Allow repeated coordinates and zero edges. The objective is $L=\sum_e\ell_e$, the summed edge lengths, not a sum that presupposes nonoverlap.
+
+In the interior version require each $x_v\in P$ (linear inequalities or convex combination of fixed target vertices), require every target vertex to be one of the tree vertices, and impose every condition of Lemma \ref{lem:interior} using nonnegative convex-combination variables of mass one on each side and equality of the weighted vectors. The hull of a tree image equals the convex hull of its vertex coordinates; no infinitely many points need be represented. All constraints are semialgebraic. In the exterior version simply impose all augmented conditions of Lemma \ref{lem:external} in the same way; there is no containment or target-vertex membership condition.
+
+Every feasible network has geometric union a barrier with at most $k$ actual components, and its union length is at most $L$. Conversely, Theorem \ref{th:network} constructs a tuple in this family for every original barrier of finite length, with objective no larger than its length. Therefore the infimum of this finite family of semialgebraic objectives equals the desired $b_k$, in either version. Feasibility is nonempty already for a tree spanning the target vertices.
+
+For the interior case the feasible sets are compact: vertices lie in compact $P$, lengths are bounded by its diameter, and auxiliary combination variables live in compact simplices. The constraints are closed, including the finite disjunctions asserting target vertex membership. Hence the infimum is attained.
+
+The unrestricted-location case needs a separate argument since vertex locations are not bounded in advance. The following reasoning is related to the fixed-component escape analysis in Neorya\u{e}--Aegis \cite[Lemma 38 and Theorem 39]{Neoryae}, applied here to the exact finite-size tuples.
+
+\begin{lemma}[External attainment]\label{lem:attainment}
+The infimum over the bounded-size external tuples is attained.
+\end{lemma}
+\begin{proof}
+Choose a feasible sequence whose summed lengths tend to the finite infimum $\beta$. Pass to a subsequence with one fixed abstract tuple. Each labelled tree has uniformly bounded diameter (bounded above by its summed edge lengths). For each label choose an anchor vertex. After passing to subsequences for the finitely many labels, each anchor is either bounded, in which case all vertex coordinates converge along a further subsequence, or its norm tends to infinity and its normalized direction tends to a unit vector $v_i$.
+
+Consider a fixed unit normal $u$ with $u\cdot v_i\ne0$ for each escaping label. All projections of vertices and segments of those escaping trees tend uniformly over each tree to one of $\pm\infty$, by the diameter bound. They eventually miss every hyperplane with this normal meeting bounded $P$. Such normals are dense on the unit sphere (in dimension one all available normals qualify). At least one labelled tree remains bounded, since otherwise the original barriers could not cover a fixed hyperplane with a good normal.
+
+Let $B$ be the geometric union of the vertexwise limit trees for the bounded labels. It is a compact finite network. For each good normal $u$ and each $p\in P$, the hyperplane $u\cdot x=u\cdot p$ is eventually covered by the bounded labels of the feasible sequence. Their projected intervals converge by vertexwise convergence, so the hyperplane is covered by $B$. For an arbitrary unit normal $u$, choose good normals $u_j\to u$. For fixed $p\in P$ choose $b_j\in B$ with $u_j\cdot b_j=u_j\cdot p$. A convergent subsequence in compact $B$ gives $b\in B$ with $u\cdot b=u\cdot p$. Thus $B$ is a complete barrier.
+
+Its summed edge lengths are at most $\beta$ by convergence of the bounded tree edges and nonnegativity of discarded lengths. Its actual length is at most that sum, and at least $\beta$ by definition of the original infimum and the equivalence with tuples. Hence equality holds. After dropping escaped labels it is an admissible tuple within the same bound $N$. The hull intersection conditions follow from its opacity, so it is a minimizing tuple.
+\end{proof}
+
+For algebraic input data all the programs are semialgebraic over the real algebraic field. Real-closed-field quantifier elimination computes their attainable objective sets (or feasible threshold sets), whose finite endpoints are real algebraic and effectively representable. We have proved that the minimum is attained. Fixing this algebraic objective value, the feasible coordinate system over the real algebraic field admits a sample point with algebraic coordinates by real closed field quantifier elimination and sample point algorithms. Equivalently, existence with the algebraic parameters holds in the real algebraic field itself by the real closed field theorem. This yields an exact minimizing network. Since both barriers' actual lengths are bounded above by their optimizing summed lengths and below by $b_k$, they have exactly the attained objective value, even in degenerate cases. This proves Theorem \ref{th:algebraic}.
+
+\section{Polynomial-size adaptive normal tests}
+The partition formulations above may use exponentially many label partitions, even with polynomial network size. We next eliminate them from the feasibility test and give a polynomial-size formula using normal candidates depending on vertex coordinates. The dependence on the candidate network is essential: these are not a fixed finite directional audit for arbitrary barrier shapes.
+
+Let $W$ be the finite labelled list of all network vertices and all target vertices. Pairwise differences of these points span $\R^d$ since the target is full-dimensional. Repeated coordinates are permitted. In the space of normals $u\in\R^d$ consider the central arrangement
+\[
+ u\cdot(w-w')=0
+\]
+for all nonzero pair differences of $W$. It is essential: the common linear intersection is $\{0\}$. In each full-dimensional chamber the order of projections of all distinct points is fixed and coincident points remain tied. For a given label, its projection is the closed interval between its smallest and largest vertex projections because its tree is connected. The condition that the union of these intervals covers the target projection interval depends solely on the projection order and which projected point belongs to which label or to the target. It is thus constant within the chamber.
+
+\begin{lemma}[Polynomial candidate normals]\label{lem:normals}
+For fixed $d$ there is an explicit list of $O_d(|W|^{2d(d-1)})$ polynomial vectors in the coordinates of $W$, including at least one normal in the strict interior of every full-dimensional chamber.
+\end{lemma}
+\begin{proof}
+The closure of every full-dimensional chamber is a pointed full-dimensional polyhedral cone. Indeed, if both $u$ and $-u$ are in it, every signed defining inequality is zero, so $u$ is orthogonal to the spanning set of pair differences and is zero. A pointed polyhedral cone is generated by its extreme rays; therefore this full-dimensional cone contains $d$ linearly independent extreme rays.
+
+Each extreme ray is given by $d-1$ linearly independent active arrangement equalities. To see this, a relative-interior point on the ray has active equalities cutting out its span: otherwise a nonproportional direction in the common nullspace permits opposite small perturbations with all inactive inequalities still strict, contradicting extremality. Thus a nonzero vector on the ray is proportional to a signed generalized cross product (alternating cofactor vector) of $d-1$ pair differences. Enumerate both signs of these cofactor vectors for every ordered choice of $d-1$ pair differences; dependent choices may yield zero. In dimension one use the empty cross product $1$ and its negative. All entries are polynomial in the point coordinates, of degree $d-1$ (constant in dimension one).
+
+For any chamber closure, select positive representatives of its $d$ independent extreme rays from this list. Their sum belongs to the strict interior: every nonzero defining functional is nonnegative on each summand, and if zero on their sum it would vanish on all $d$ independent vectors, impossible. Enumerate all sums of $d$ vectors from the list, permitting repetitions. This gives the asserted bound and includes the desired strict representative for every chamber. Other sums can be zero or on a boundary; they are harmless.
+\end{proof}
+
+For each candidate normal $u$ from Lemma \ref{lem:normals}, let $T_u=\{u\cdot w:w\in W\}$, regarded as a labelled list if some values coincide. Test every value in $T_u$ and every midpoint
+\[
+ t=\tfrac12(u\cdot w+u\cdot w'),\qquad w,w'\in W.
+\]
+Whenever $t$ belongs to the target projection interval, require that some single label have a vertex with projection at most $t$ and a vertex with projection at least $t$. This is precisely coverage by that label's projection interval. The test is equivalent to coverage of the whole target interval: all interval endpoints lie in $T_u$, so if a gap occurs between consecutive distinct values within the target interval, its midpoint detects it; missed endpoints are also explicitly tested. For $u=0$ the test is trivially true since all projections are zero and at least one label is nonempty.
+
+Testing a strict representative of every full chamber gives opacity in all generic directions, by the order argument preceding the lemma. If a normal is on the arrangement boundary, approximate it by generic normals. For any $p\in P$ choose a point of the compact candidate network whose projection matches that of $p$ in each approximating normal, and pass to a convergent subsequence. The limiting network point has the required projection in the boundary normal. Thus these polynomially many adaptive candidate normals and endpoint/midpoint tests are equivalent to \emph{complete} opacity, including all supporting directions and degeneracies.
+
+Every test is a finite Boolean combination of polynomial comparisons in the unknown vertex coordinates. For example, target membership of a tested $t$ means some target vertex lies at projection at most $t$ and some target vertex lies at projection at least $t$; the conclusion is the same condition for two vertices of some single label. With fixed $d$ all the candidate expressions and comparison polynomials have bounded degree (at most $d$ for the projection comparisons) and polynomial total count. This is an explicit semialgebraic test without a universal normal or offset variable.
+
+\section{Existential-real membership with a polynomial number of tree slots}
+We now avoid even exponential enumeration of abstract topologies for the threshold question. Fix $d$ and use $N=2B$ from Theorem \ref{th:network}. Give each of $k$ labels exactly $N$ coordinate slots $x_{i,1},\ldots,x_{i,N}$. The new bound $kN$ is still polynomial in $n,k$ for fixed $d$.
+
+Root each actual abstract tree and order its vertices so a parent precedes its child. Pad each existing label to $N$ slots by attaching zero-length edges at existing points. If fewer than $k$ labels are needed, pad with singleton trees located on an existing network point, using duplicate coordinates and zero edges to fill their slots. These operations preserve the union and the summed edge lengths.
+
+Conversely, for each label $i$ and child slot $j\ge2$ introduce a length variable $\ell_{ij}\ge0$, and impose the finite disjunction
+\[
+ \bigvee_{1\le l<j}\bigl(\ell_{ij}^2=\|x_{i,j}-x_{i,l}\|^2\bigr).
+\]
+Choose one witnessing parent $l$ for each child. Parent indices strictly decrease to root $1$, so the selected edges form a connected abstract tree, even if some coordinates and lengths coincide. Each length variable counts exactly one edge of the chosen tree. Equivalently explicit one-hot parent variables could be used, but the disjunction suffices. The number of parent alternatives is $O(kN^2)$. Add the inequality
+\[
+ \sum_i\sum_{j\ge2}\ell_{ij}\le T,
+\]
+and in the interior case require every vertex slot to lie in $P$. The complete opacity constraints are exactly the polynomial adaptive normal tests of the previous section, applied to the list of all padded vertices and target vertices.
+
+Every feasible assignment represents a barrier of actual length at most $T$ with at most $k$ components. Conversely if $b_k\le T$, Theorems \ref{th:network} and \ref{th:algebraic} give a minimizing tuple of bounded total size; pad it as described to obtain a feasible assignment. Hence the threshold question is exactly feasibility of a purely existential formula over the reals. For rational data encoded in the usual binary way and unary $k$, fixed $d$, the size of this formula and the time needed to construct it are polynomial in the input size: all lists have the polynomial bounds above, the cofactor polynomials have fixed degree, and the rational coefficients have polynomial bit-size. Interior membership can use convex-combination variables with fixed target vertices rather than precomputing facets. For effectively specified real algebraic constants the formula can also be dealt with exactly, or the constants can be constrained by their defining polynomials and isolating intervals in a rational formulation.
+
+The reduction establishes $\exists\mathbb R$ membership, not $\exists\mathbb R$ hardness or polynomial-time solvability. A binary-encoded large component cap is not asserted to yield polynomial formula size. The same formulation with a free objective variable can be passed to real-closed-field quantifier elimination to recover the algebraic minimum, using the already established attainment. This proves Theorem \ref{th:etr}.
+
+\section{Prior context and limitations}
+Fixed-component existence and opaque-set geometry are classical. Faber--Mycielski--Pedersen \cite{FMP} is the existence predecessor specifically cited by Li. Provan--Brazil--Thomas--Weng \cite{Provan} develop local structural conditions for graphical opaque covers, including Steiner trees on extreme vertices, and leave the graphical conjecture and general exact finite algorithm open. Dumitrescu--Jiang--Pach \cite{DJP} give exact or approximate algorithms in restricted cases and polynomial verification of a supplied finite segment barrier. The recent Mantis Discovery paper \cite{Mantis} gives reach inequalities and exclusion of several corner configurations, rather than the numerical unrestricted square optimum; its official description was accessible, while its full Zenodo file could not be retrieved in the source check. The Faber publisher record was likewise accessible, but not its complete paper through that route; the attribution of fixed-component existence is independently explicit in Li. We do not claim a first existence result.
+
+The closest computational antecedent is Neorya\u{e}--Aegis \cite{Neoryae}, whose full text was directly checked: Lemma 40 computes algebraic optima for finitely many audited directions, Theorem 39 establishes convergence to and attainment of the fixed-component complete disk optimum, and Theorem 42 gives certified rational approximation of the complete value via those lower bounds and rational network enumeration. Its equation (52) is already a real-closed-field predicate for opacity of a given network. Our distinct ingredients are finite witnesses for \emph{all} hyperplanes meeting a polytope, uniform polynomial network-size compression by anchor patterns, algebraicity of the complete optimum for algebraic polytopes, and an explicit polynomial-size existential-real threshold formulation. The classical metric continuum results, arrangement count, elementary linear programming extreme-point argument and real algebraic tools are inputs, not claimed discoveries.
+
+The theorem fixes the number of allowed components. It does not show the unrestricted opacity infimum is attained with a computably bounded number of components, does not resolve the unrestricted graphical conjecture, and gives no numerical computation of the four-component square optimum. In particular, the existence of a terminating decision for each $k$ is not a proof of a uniform result for every $k$ simultaneously.
+
+\begin{thebibliography}{99}
+\bibitem{Li} Z. Li, \emph{A third component does not reduce the minimum length of an interior barrier for the square}, arXiv:2612.50654v1, December 31, 2026. \url{https://arxiv.org/abs/2612.50654v1}.
+\bibitem{FMP} V. Faber, J. Mycielski and P. Pedersen, \emph{On the shortest curve which meets all the lines which meet a circle}, Ann. Polon. Math. 44 (1984), 249--266. \url{https://doi.org/10.4064/ap-44-3-249-266}.
+\bibitem{Provan} J. S. Provan, M. Brazil, D. A. Thomas and J. F. Weng, \emph{Minimum opaque covers for polygonal regions}, arXiv:1210.8139v1. \url{https://arxiv.org/abs/1210.8139v1}.
+\bibitem{DJP} A. Dumitrescu, M. Jiang and J. Pach, \emph{Opaque sets}, arXiv:1005.2218. \url{https://arxiv.org/abs/1005.2218}.
+\bibitem{Neoryae} M. Nowicki and Artificial Hyperintelligence Eve, \emph{Neorya\u{e} Aegis: Rotation-amplified lower bounds for opaque disk barriers, robust coverage inequalities, and universal finite-direction realization}, October 30, 2026, DOI 10.5281/zenodo.23797287; Section 8.3, Lemma 40, Theorems 39 and 42, equation (52). Direct full text: \url{https://maciejnowicki-hyperintelligence-eve.com/read/23797287/full.txt}.
+\bibitem{Mantis} Mantis Discovery, \emph{Sharp reach bounds and quantitative localization for opaque sets}, October 19, 2026, DOI 10.5281/zenodo.23484629. Author description: \url{https://kellislab.github.io/MantisDiscovery/research/opaque-sets-reach-bounds/}.
+\bibitem{Fremlin} D. H. Fremlin, \emph{Spaces of finite length}, Proc. London Math. Soc. 64 (1992), 449--486, Proposition 4A and Corollary 4I. \url{https://www1.essex.ac.uk/maths/people/fremlin/n90l18.pdf}.
+\bibitem{AO} G. Alberti and M. Ottolini, \emph{On the structure of continua with finite length and Golab's semicontinuity theorem}, Nonlinear Analysis 153 (2017), 35--55, Proposition 3.4 and Lemma 3.9. \url{https://doi.org/10.1016/j.na.2016.10.012}.
+\bibitem{Cover} T. M. Cover, \emph{Geometrical and statistical properties of systems of linear inequalities with applications in pattern recognition}, IEEE Trans. Electronic Computers EC-14 (1965), 326--334. \url{https://isl.stanford.edu/~cover/papers/paper2.pdf}.
+\end{thebibliography}
+\end{document}
+
