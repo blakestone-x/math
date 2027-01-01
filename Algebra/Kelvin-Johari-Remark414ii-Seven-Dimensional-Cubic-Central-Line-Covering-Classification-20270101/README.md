@@ -57,3 +57,8 @@ Over every field the manuscript classifies all equality cases with second factor
 ## Odd composite degree: extension-special-linear actual classification and exact third-factor spectrum
 
 [New theorem](Odd-Degree-Extension-Linear-Trace-Quotients/README.md) classifies the extension-special-linear branch of finite-field odd-degree nonfull-rank equality: characteristic three, wedge over E³, actual graded trace quotient E/N, exact semilinear orbit criterion and possible third-factor dimensions. The converse norm-twisted cyclic construction supplies all allowed dimensions, including nondivisors. Classical Galois module tools, Hering and Bang–Zsigmondy, and the scalar exterior model credited. The arbitrary composite Singer branch is not classified. [PDF](Odd-Degree-Extension-Linear-Trace-Quotients/paper.pdf) · [TeX](Odd-Degree-Extension-Linear-Trace-Quotients/paper.tex) · [verification](Odd-Degree-Extension-Linear-Trace-Quotients/VERIFICATION.md).
+
+
+## Complete actual odd-degree classification over sufficiently large finite fields
+
+[New theorem](Odd-Degree-Large-Field-Complete-Actual-Classification/README.md) covers every odd middle-factor degree d≥5 and finite field order q>4d+1, including all composite degrees in this range. It resolves Singer endpoint, path, and diagonal branches with exact parameter and orbit criteria, combines the extension-special-linear trace quotient branch and prior full-rank theorem, and gives actual isomorphism types. No small-field composite or even-degree classification is claimed. [PDF](Odd-Degree-Large-Field-Complete-Actual-Classification/paper.pdf) · [TeX](Odd-Degree-Large-Field-Complete-Actual-Classification/paper.tex) · [verification](Odd-Degree-Large-Field-Complete-Actual-Classification/VERIFICATION.md).
