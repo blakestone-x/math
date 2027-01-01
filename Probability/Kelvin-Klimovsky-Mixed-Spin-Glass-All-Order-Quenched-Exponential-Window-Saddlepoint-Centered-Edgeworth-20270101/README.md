@@ -1,0 +1,7 @@
+# All-order quenched energy-window expansions in mixed mean-field spin glasses
+
+The prior local limit theorem in [Klimovsky arXiv:2612.49795v1](https://arxiv.org/html/2612.49795v1) estimates energy-window probabilities uniformly down to exponential length with a first-derivative error of order N^(-1/2). Here the exact finite-size normalized partition function f_N supplies an exponentially accurate localized inverse Gaussian-transform profile. Every fixed-order even derivative correction is controlled; a suitably small linear-degree truncation is already exponentially accurate. The same holds for the Gibbs energy law.
+
+At bounded standardized energies, the complete quenched Hermite expansion is explicit, including after using the actual conditional mean and variance. The normalized local Gaussian error is O_p(N^(-3/2)) after this standardization, with an exact third-cumulant correction and smaller error without a two-spin component. A symbolic arithmetic formula for tiny-window masses follows from the existing chaos approximation to the partition function.
+
+The result applies to the source's full-tensor spherical and Ising models and distinct-index Ising variant, throughout fixed compact subcritical real-temperature intervals. It gives uniform interval-mass conclusions, not an ordinary density for a discrete Ising measure. The known static-transition, Gaussian limits, vertical-line control, and partition-function algorithms are credited to the source. Truncation degree optimality, threshold endpoint, and bit-level numerical stability are not asserted.
