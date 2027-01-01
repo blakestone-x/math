@@ -1,0 +1,5 @@
+# Cross-ring lattice anti-isomorphisms and pseudo-Frobenius rings
+
+A source-relative extension of Krasula, arXiv:2612.48730v1, Theorem 14. If a left free module of rank n≥3 over R has submodule lattice anti-isomorphic to that of a finite free right module over S, both rings are PF and Morita equivalent. Exact criterion: the equivalence sends R^n to S^m, equivalently a right S-progenerator P with End_S(P)≅R and P^n≅S^m. Rank two cannot universally force Morita equivalence (countable fields of different characteristics). Over the same nonzero ring any positive ranks n,m admitting the anti-isomorphism must agree; rank≥2 then PF, rank1 precisely a dual ring.
+
+Proof is entirely analytic: abstract three-coordinate graph coordinatization, then Morita and Krasula. Classical order-preserving coordinatization (von Neumann, Stephenson), AB5* semiperfectness, Baer/Morita and rank-one duality explicitly credited. No assertion on inducing every specific map by natural duality, unrestricted cross-ring rank2 PF conclusion, or absolute priority. Two internal nonauthor proofs independently reconstructed and checked primary source. No Lean/census necessary or claimed.
