@@ -1,0 +1,11 @@
+# Verification
+
+Proof checks (not external peer review): independent nonauthor mathematical reconstruction and exact note audit A–E, including the production maximization constant, nonreversible heat-bath comparison, relative path entropy, conditional entropy monotonicity, detailed balance and discrete Fisher limits, strong histogram compactness, weak diffusion equation and path entropy transfer. A separate nonauthor mathematical audit passed A–E, as did a root independent inspection. Exact final 22,432-byte TeX independently checked by a nonauthor and release coordinator; A–E mathematical fidelity PASS. Two distinct nonauthor mathematical audits passed before assembly.
+
+Primary source verified directly: Cohen–Höfer arXiv:2612.49337v1, Eq. (2.12), lines 253–269; Corollary 2.12 lines 293–299; §7 lines 1421–1424. Its rate and equilibrium hypotheses are carried into the application. Hilder–Peletier–Sharma–Tse arXiv:1812.04358 generalized FIR and classical entropy-action framework explicitly credited. Standard product tensorization, jump likelihood, CLT, Riesz/Sobolev and entropy weak lower-semicontinuity are tools, not first-priority claims.
+
+Earlier direct current-canonical gate at cc8266be2a8bc412f5609094911ada0e3b5444ee and author live WRS 14,457 versions (seven relevant direct full-text intersections zero); current refresh belongs to final release review. Targeted older/recent source search found adjacent literature credited, not an equivalent source-specific conclusion. A search is not a priority certificate.
+
+The exact source-open limit-uniqueness question and uniform exponential mixing remain open here. Relative entropy domination of a limit law by OU does not imply equality. The total variation statement is on jittered densities, not the ordinary discrete laws.
+
+Release coordinator compiled this exact TeX twice with pdflatex, second pass exit 0 with no reported warnings or overfull boxes, 7 pages; each rendered page inspected. No Lean claim. The prior local gate was refreshed at main 8827cf0cea2af9c77ab08f70218dbe7580c8fae7, inspecting intervening changed paths from cc8266be and later pins; no exact overlap in related scopes. Dated Oct 3, 2026–Jan 1, 2027 searches and older primary sources were checked again; not priority certification.
