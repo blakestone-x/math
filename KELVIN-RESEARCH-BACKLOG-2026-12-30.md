@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 10:11 UTC
+
+Latest numbered audited index #1200; prior 19 numbered contributions and seven substantive companions recorded in the index and completed in their stated scope. The following is a routing shortlist, NOT a list of established new theorems. Preserve historical inventory of at least 50 opportunities below. Scores are provisional routing judgments (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5). Current actual-source and canonical category/archive gates before proof, rolling 90 days plus older author and sibling work, and renewed prior checks immediately before publication remain mandatory.
+
+| Rank | Research question | Score | Next executable decision |
+|---:|---|---:|---|
+| 1 | Kim actual-rate zero-range fluctuation law (2612.50802, #1200 follow-on) | 96 (20+19+14+14+9+10+5+5) | Determine the complete possible limits at actual rate/natural product mean, not the already published nominal center. Candidate under final review. |
+| 2 | Foondun ABP varying-order uniform equicontinuity threshold (2612.49074) | 92 (20+16+13+14+9+10+5+5) | Test common coefficient modulus beyond previously published full-range bounded forcing; explicitly distinguish negative result from positive endpoint. |
+| 3 | Chayet–Desmet compact C intermediate-rank Norton threshold (2612.34305) | 91 (19+17+14+13+9+9+5+5) | Nontrivial quaternionic tensors and exact coherent-product obstruction; do not repeat three-pairing block sweeps or claim optimal cutoff. |
+| 4 | Medgyes polytope join volume (2612.48661) | 90 (18+17+14+14+8+9+5+5) | Investigate arbitrary polygon factor and simplex-factor projection; verify affine independence, exact face incidences and equality. |
+| 5 | Kalmanovich–Nivasch all-even hyperplane projections (2612.11566) | 88 (19+12+13+15+9+10+5+5) | Structural parity of direction-subspace coefficients or actual full-dimensional construction; avoid narrow finite searches. |
+| 6 | Nagata higher local Ext Q2.8 | 88 (19+13+13+14+9+10+5+5) | Q2.9 complete; seek actual higher local Ext control. |
+| 7 | Fetik polyamorous scheduling exact divisibility-chain regime (2612.51152) | 87 (18+15+13+14+8+9+5+5) | Establish a general scheduling construction or structural obstruction beyond known dyadic load thresholds. |
+| 8 | Kourovka 18.1 corrected proof status; structural order-divisibility Hall criteria | 87 (19+13+13+13+9+10+5+5) | Dec31 Formal Conjectures issue identifies gaps in arXiv:2002.11455v18; published journal proof not checked. Seek new general rank-one/partition mechanism only; no proof reproduction or definitive open-status claim. |
+| 9 | Rank-three Emde–Boas zero sums | 86 (19+12+13+14+9+10+5+4) | Structural compensation of matching-deficient residuals; exact current source gate. |
+| 10 | Aliaga positive-measure Lipschitz-free equivalence | 83 (18+12+12+14+8+10+5+4) | New primal decomposition or operator-independent obstruction, not prior dual density blow-up. |
+
+Stop this checkpoint: Sun Getoor BG/asymptotic-symmetry sharp threshold already in canonical direct Probability tree; Foondun full-range bounded forcing already #727 (only new common-modulus issue eligible); Criado–Santos Hlawka zonoid distance; Dionigi–Zucal eventual rainbow commonness; Bruner–Dutzi–Mitra–Virk strict feasibility already covered. Witkowski unrestricted dimension upper still open; the naive reversed-length-3 path counting route failed and is not a theorem. No duplicate solve counts or external priority claims.
+
 ## Frontier checkpoint — January 1, 2027, 09:29 UTC
 
 Latest numbered audited index #1187, exact source-relative result packages #1182–1187 and nested companions; see coordination and index. Preserve the historical inventory of at least 50 opportunities below. This is a ranked routing queue, not proof or priority claims. Scores are significance /20, tractability /20, approach /15, novelty /15, prestige /10, generalization /10, verifiability /5, publication /5. Exact source versions, author-linked supplements, rolling 90 days and older literature, and live canonical category/archive checks remain indispensable before any proof work.
