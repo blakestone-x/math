@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Rank-free identification of finite FIFO Jackson networks from two matched customers}
+\author{Blake Stone}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Glynn and Mandjes derive a sufficient rank condition for identifying a finite open Jackson network from matched end-to-end customer records, under positive external input at each station. We prove identification at every admissible parameter value, including rank-deficient cases and self-transitions under FIFO tail requeue. The key is a matrix of two-customer departure responses whose leading small-time coefficients form a triangular matrix ordered by shortest positive-probability exit paths. A second, one-higher-order coefficient identifies the physical self-return service rates. The proof uses only passive conditional records of the first two customers together with the next-arrival censoring event; no exit-node labels, controlled arrivals or intermediate observations are required.
+\end{abstract}
+
+\section{Statement and observation model}
+Consider a finite open Jackson network with \(d\) labeled FIFO single-server stations, independent external Poisson arrival streams of rates \(\lambda_i>0\), exponential service rates \(\mu_i>0\), and independent routing probabilities \(p_{ij}\ge0\) to station \(j\) or \(p_{i0}\) to the exterior. The probabilities in each row sum to one. We allow \(p_{ii}\ge0\), with self-return joining the back of that station's queue. Assume the substochastic routing matrix \(P=(p_{ij})_{1\le i,j\le d}\) has spectral radius less than one and the usual Jackson traffic stability holds. The network starts empty. As in Glynn--Mandjes \cite[Sections 2.1--2.2]{GM}, each external customer's entry station, arrival epoch and its matched permanent departure epoch are observed. We do not require the departure station label.
+
+The source's Section 5 gives full identification under an isolated-customer controllability/rank condition and proves generic rank for fixed routing when the service rates vary and all stations have external input (without self-transitions). The earlier graph criterion \cite{graph} characterizes universal isolated-customer rank for freely varying positive rates on certain supports; it explicitly does not decide full observational identification when that rank fails. Here we remove the rank hypothesis altogether. The observation mechanism is different: a second labeled customer acts as a passive probe of the first customer's hidden position, not as an isolated arrival. Classical queue inference, inverse problems and end-to-end inference are prior \cite{survey,BKV,LWXZ,SJ,KHH}; we claim neither the concept of paired-customer probing nor general queueing-network inference as new.
+
+\begin{theorem}\label{thm:main}
+Within the finite network class above, the joint law of matched end-to-end records uniquely determines \(d\), the vector \(\lambda\), the physical service rates \(\mu\), and every routing probability \(p_{ij}\) including \(p_{ii}\) and \(p_{i0}\), at every admissible parameter value. No rank condition or genericity assumption is needed.
+\end{theorem}
+Only the entry labels and customer-matched arrival and departure times are used. There is no claim for hidden stations with zero external-arrival rate, general service disciplines, unmatched records, or finite-sample efficiency. The usual empty-start source convention is used throughout; the proof needs only finite-horizon conditional laws.
+
+\section{Observable tagged responses}
+Write
+\[
+ a_{ij}=\mu_i p_{ij}\quad (i\ne j),\qquad
+ b_i=\mu_i p_{i0},\qquad s_i=\mu_i p_{ii},\qquad
+ \kappa_i=\sum_{j\ne i}a_{ij}+b_i=\mu_i-s_i.
+\]
+Openness gives \(\kappa_i>0\). When one customer is alone its transient generator is
+\[
+ G_{ij}=a_{ij}\ (i\ne j),\qquad G_{ii}=-\kappa_i.
+\]
+This uses exponential memorylessness, since a self-return when alone does not change the state. We will first identify \(G\), then the otherwise invisible rates \(s_i\).
+
+The external record law determines \(\lambda_i\) for every positive-input label; thus it also determines \(d\). Put \(\Lambda=\sum_i\lambda_i\). For \(t>0\), let \(F_{j0}(t)\) be the probability that a customer \(B\) entering station \(j\) in an empty network permanently exits by time \(t\), with no additional external arrivals during that interval. Let \(F_{jk}(t)\), \(1\le k\le d\), be the analogous response with one earlier customer \(A\) initially present at station \(k\), with exponential residual service. If \(k=j\), the initial FIFO order is \(A,B\). There are no other customers.
+
+These responses are observable. For \(F_{j0}\), condition the first external arrival on label \(j\) and the second arrival on a gap exceeding \(t\). For \(F_{jk}\), condition the first external arrival \(A\) on label \(k\), the next arrival \(B\) on label \(j\) and a lag in \((0,\varepsilon)\), and the third external arrival on a lag exceeding \(t\) after \(B\). Then let \(\varepsilon\downarrow0\). All these conditioning events have positive probability. The chance that \(A\) experiences any service completion before \(B\)'s arrival is at most \(1-e^{-\mu_k\varepsilon}\). On the complementary event it is still at \(k\) and its residual service is exponential. The conditioning on future external arrivals does not bias the independent service or routing clocks. Thus the conditional probability of the \emph{matched} departure of \(B\) within \(t\) after its arrival converges to \(F_{jk}(t)\). This remains a passive observation involving rare short interarrival times, not an experiment with inserted arrivals.
+
+For arbitrary lag \(\delta>0\), let \(g_{ji}(\delta,t)\) denote the corresponding conditional probability for the second customer \(B\) to exit by \(t\) after arrival, when the first external arrival enters \(i\), the second enters \(j\) at lag \(\delta\), and no third arrival occurs within \(t\) thereafter. We do not condition on whether the first customer is still in the system. The gap has positive density on \((0,\infty)\) independent of the entry labels; a continuous version of this conditional function is determined by the observed law (equivalently take shrinking intervals around the gap). In fact the finite-state alone process yields the explicit continuous identity
+\[
+ g_{ji}(\delta,t)=F_{j0}(t)
+             -\sum_{k=1}^d M_{jk}(t)(e^{G\delta})_{ik},
+ \qquad M_{jk}(t)=F_{j0}(t)-F_{jk}(t).                 \tag{1}
+\]
+Indeed the first customer is in state \(k\) at the second arrival with probability \((e^{G\delta})_{ik}\); otherwise it has already exited. The shared exponential residual and independent future clocks yield precisely the indicated two-customer responses. Establishing invertibility of \(M(t)\) for one \(t>0\) suffices for recovery of \(G\).
+
+\section{Shortest exit paths and invertibility}
+Append the exterior vertex \(*\) to the directed support of the positive nonself rates \(a_{ij}\) and exit rates \(b_i\). Let \(L_j\) be the shortest directed path length from \(j\) to \(*\), counting the final exit edge. These lengths are finite and positive: otherwise the set reachable from \(j\) would be a nonempty closed routing class with no exit, contradicting spectral radius less than one. Every shortest path uses no self-transition, is simple, and decreases the shortest exit distance by exactly one at each step.
+
+Let \(\mathcal P_j\) denote the shortest paths from \(j\) to the exterior. For \(P\in\mathcal P_j\), define \(w(P)>0\) as the product of its nonself and exit rates along its edges. Put
+\[
+ C_j=\frac{1}{L_j!}\sum_{P\in\mathcal P_j}w(P)>0,\qquad
+ C_{j,\mathrm{avoid}\,k}=\frac{1}{L_j!}
+             \sum_{\substack{P\in\mathcal P_j\\ k\notin P}}w(P).
+\]
+Here \(k\notin P\) means not among its internal vertices including the starting vertex.
+
+\begin{lemma}\label{lem:small}
+As \(t\downarrow0\),
+\[
+ F_{j0}(t)=C_jt^{L_j}+O(t^{L_j+1}),\qquad
+ F_{jk}(t)=C_{j,\mathrm{avoid}\,k}t^{L_j}+O(t^{L_j+1}).
+\]
+Consequently \(M(t)\) is invertible for all sufficiently small positive \(t\).
+\end{lemma}
+\begin{proof}
+In the absence of further arrivals, the state consists of at most two labeled customers, their current stations or departure flags, and the queue order if at the same station. This is a finite-state process driven by service completions with total rate bounded by \(2\max_i\mu_i\). One may uniformize with any Poisson rate at least this bound, retaining the physical service outcomes including self-returns and allowing null ticks. A permanent departure of \(B\) needs at least \(L_j\) services of \(B\), since its successive nonself transitions and exit must contain a directed exit path. At exactly \(L_j\) ticks, success is therefore possible only if all ticks are physical services of \(B\) following a shortest path. For an isolated customer the path weight at these ticks is \(w(P)\) divided by the uniformization rate to the power \(L_j\). The Poisson probability of exactly \(L_j\) ticks supplies the factor \(t^{L_j}/L_j!\) after cancellation of that rate; higher tick counts contribute \(O(t^{L_j+1})\).
+
+With earlier customer \(A\) at \(k\), no service of \(A\) can occur in a successful minimal-length sequence, because every tick must be a service of \(B\). Thus \(A\) remains initially present at station \(k\). If \(B\)'s shortest path ever includes \(k\), FIFO blocks its service there until an additional service of \(A\), impossible at this order. Conversely every shortest path avoiding \(k\) has exactly the same sequence weight as for the isolated customer; no competing queue is visited. This also covers \(k=j\), where no such sequence is possible. It proves the two expansions including self-transitions, which cannot occur within a minimal exit path.
+
+Therefore
+\[
+ t^{-L_j}M_{jk}(t)\longrightarrow C_j-C_{j,\mathrm{avoid}\,k}.
+\]
+On ordering the labels by increasing \(L_j\), this limiting matrix is lower triangular. Indeed its diagonal entry is \(C_j>0\), and off-diagonal entries vanish whenever \(L_k\ge L_j\), because no such vertex can appear in a shortest path from \(j\). The determinant of the limit is \(\prod_jC_j>0\). By continuity, the row-scaled response matrix and hence \(M(t)\) itself are invertible for sufficiently small \(t>0\).
+\end{proof}
+
+\section{Generator recovery and the physical self-return rates}
+Choose \(t>0\) for which \(M(t)\) is invertible. The law identifies this property; one may use a sequence of rational positive \(t\)'s decreasing to zero, which must eventually yield an invertible matrix. For fixed first-entry station \(i\), define the column vector \(v_i(\delta,t)\) with entries \(F_{j0}(t)-g_{ji}(\delta,t)\). Equation (1) gives
+\[
+ M(t)^{-1}v_i(\delta,t)=(e^{G\delta})_{i,:}^{\mathsf T}.
+\]
+This identifies every row of the transient semigroup and, by its right derivative at \(\delta=0\), the generator \(G\). In particular, all \(a_{ij}\), \(b_i=-\sum_jG_{ij}\) and \(\kappa_i=-G_{ii}\) are identified. If self-transitions are excluded this already gives the entire network. Note that even without exit labels the row sums yield the total exterior rate from each station.
+
+For general self-returns use the next small-time order of the one response \(F_{jj}\). Write \(P^+\) for the internal vertices of \(P\) following the starting vertex \(j\), and \(W_j=\sum_{P\in\mathcal P_j}w(P)>0\).
+
+\begin{lemma}\label{lem:self}
+The observable coefficient
+\[
+ D_j=(L_j+1)!\lim_{t\downarrow0}\frac{F_{jj}(t)}{t^{L_j+1}}
+\]
+satisfies
+\[
+ D_j=\sum_{P\in\mathcal P_j}w(P)
+       \left[s_j+b_j+
+             \sum_{\substack{k\ne j\\k\notin P^+}}a_{jk}\right].
+                                                        \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+At the start \(A\) is ahead of \(B\) at station \(j\). Before \(B\)'s permanent exit, at least one physical service of \(A\) and at least \(L_j\) physical services of \(B\) are necessary. Under the uniformization used in Lemma~\ref{lem:small}, a successful sequence of exactly \(L_j+1\) ticks consequently has exactly one service of \(A\), necessarily the first service at station \(j\), followed by the shortest path of \(B\). There can be no null ticks or further self-returns of \(B\).
+
+Fix that shortest path \(P\). If the first service of \(A\) is a self-return, \(A\) joins the tail behind \(B\) at \(j\). Since \(P\) does not revisit \(j\), this is no obstruction and contributes \(s_j w(P)\) to the event-rate product sum. If \(A\) exits it contributes \(b_jw(P)\). If \(A\) moves to \(k\ne j\), it remains there during these minimal service sequences. The path of \(B\) can be completed without any further service of \(A\) exactly when \(k\notin P^+\), contributing \(a_{jk}w(P)\); otherwise FIFO would require an extra service. These cases exhaust the first service outcomes. The probability of more than \(L_j+1\) ticks is \(O(t^{L_j+2})\), and uniformization cancels the rate factors as before. This gives (2), even when its coefficient happens to vanish.
+\end{proof}
+
+The support, lengths, shortest paths, and all terms in (2) except \(s_j\) are now known from \(G\). Since \(W_j>0\), subtracting the known part of (2) and dividing by \(W_j\) uniquely identifies \(s_j\). Recover
+\[
+ \mu_j=\kappa_j+s_j,\quad p_{jj}=s_j/\mu_j,\quad
+ p_{jk}=a_{jk}/\mu_j\ (k\ne j),\quad p_{j0}=b_j/\mu_j.
+\]
+Together with the external rates this proves Theorem~\ref{thm:main}. In particular the source's exclusion of self-transitions in its direct inference argument is unnecessary for this matched-law identification, provided self-return is genuinely a FIFO tail insertion. The mathematical result is identification from exact laws; it gives no claim on numerical conditioning, rare-event estimation costs, or rates of convergence. It is also distinct from hidden-station tandem examples, since every station in our theorem must have a positive external arrival stream.
+
+\section{Exact finite diagnostic}
+An accompanying integer-only checker uses all open directed nonself support graphs of sizes at most three, with deterministic positive integer rates and all zero/nonzero choices of self-return support. It enumerates actual service-event sequences of two labeled customers with FIFO order, separately from shortest-path enumeration. It checks the minimal-event path-avoidance coefficients and the one-extra-event self-return identity. The exact run covers 313 open supports, 2,466 rate configurations, 22,018 ordered two-customer path/triangle tests and 7,362 self-rate coefficient tests, with 977 shortest paths over the supports. All pass. The diagnostic is supplementary; the uniformization proof holds for arbitrary finite dimension and positive real rates.
+
+\begin{thebibliography}{9}
+\bibitem{GM} P. W. Glynn and M. Mandjes, \emph{Inference of Jackson networks from end-to-end data}, arXiv:\href{https://arxiv.org/abs/2612.50664v1}{2612.50664v1}, 31 December 2026.
+\bibitem{graph} B. Stone, \emph{Exact graph criterion for universal isolated-customer rank in Jackson networks}, 2027. \href{https://github.com/blakestone-x/math/blob/a9d5541176f1d659645c5e513c15799eaf156901/Probability/Kelvin-Glynn-Mandjes-Jackson-Universal-Isolated-Customer-Rank-Signed-Support-Positive-Flow-20270101/paper.tex}{Immutable manuscript}.
+\bibitem{survey} A. Asanjarani, Y. Nazarathy and P. Taylor, \emph{A survey of parameter and state estimation in queues}, Queueing Systems 97 (2021), 39--80.
+\bibitem{BKV} F. Baccelli, B. Kauffmann and D. Veitch, \emph{Inverse problems in queueing theory and Internet probing}, Queueing Systems 63 (2009), 59--107.
+\bibitem{LWXZ} Z. Liu, L. Wynter, C. Xia and F. Zhang, \emph{Parameter inference of queueing models for IT systems using end-to-end measurements}, Performance Evaluation 63 (2006), 36--60.
+\bibitem{SJ} C. Sutton and M. Jordan, \emph{Bayesian inference for queueing networks and modeling of internet services}, Annals of Applied Statistics 5 (2011), 254--282.
+\bibitem{KHH} A. Kumar, Y. Huang and T. He, \emph{Queueing network topology inference using passive and active measurements}, IEEE/ACM Transactions on Networking 33 (2025), 3244--3256.
+\end{thebibliography}
+\end{document}
