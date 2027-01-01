@@ -1,3 +1,17 @@
+# Kelvin lane coordination — January 1, 2027, 01:56 UTC
+
+Latest audited research index #1095 at 8986c85dcbe07db940a7f8ad4da29e2affb820f6. Twelve numbered internally audited entries this hour, plus amendment of #1078, not twelve world-first or externally accepted results. Refresh source versions, rolling 90-day and older primary checks, exact live main and archives before any new work.
+
+| Lane | Scope / status |
+|---|---|
+| Lempers support-frame program | #1085 char0 grouped/cyclic cores, #1090 characteristic-free 3×3 weighted matching, #1091 shifted independent-edge DAG and read-once exact, #1094 SCC-cycle graph and independent constant-term support-rank additive lower, #1095 rectangular scalar trilinear IMM exact. No claim larger permanent, arbitrary factors, arbitrary repeated edge labels or general complexity separation. |
+| Sparse bipartite scalar trilinear / unshifted DAG | Distinct potential follow-ons reserved pending source/prior and two nonauthor mathematical checks; no public theorem yet. |
+| Rahmati-Asghar / King–Mixon | #1086 exact generation/minimum count (column weight open); #1087 embedded quadrature all positive volumes; #1089 curve compact relaxation, conditional attainment and finite-test analytic example, not full spherical polynomial shortest existence. |
+| Other complete/corrected scopes | #1084 MO430710 negative quotient comparison, #1088 Minc17 structured compression, #1092 unitary quaternion exact linearly induced rank all chars, #1093 Kresch exact prime-power subgroup detection family, #1078 exact two poles amended. Do not duplicate. |
+| Rejected or unresolved routes | Merikoski converse, Fermat–Weber sharp general coefficient, Wiesner MO455120 closure-game, Ai–Guo–Gutin–Hao–Yeo half conjecture screened or partial only. Diko–Mazák latest v2 and external proof claims cover earlier Q1/degree6 Q2; no duplicated solve. Exact stops Abu Radi–Perles, Foondun, Chen, Zalot, Lebedeva–Petrunin, Brauner geometry. |
+
+## Earlier snapshots (historical)
+
 # Kelvin lane coordination — 1 January 2027, 01:32 UTC
 
 Scope metadata only; current independently audited public index #1088 at c1df51939fdb5d82670c0c481f91638097edf484. Exact proof status and citations are in the index. No claim all entries world-first or externally accepted. Latest versions, rolling 90 days and older literature, exact current main and archives mandatory before reserving.
