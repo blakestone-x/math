@@ -12,6 +12,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 **[Spanning-tree congestion on cographs](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/README.md)** · December 31, 2026. This preprint characterizes exactly when quasi-stars fail and gives an exact O(n log³ n) algorithm on a cotree. An independent subset algorithm agreed on all 101,470 connected cographs through order 13. [Manuscript](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/Cograph-STC.pdf) · [Verification](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/run.log).
 
+**[Linear-time spanning-tree congestion on P₄-sparse graphs](undefined/README.md)** · December 31, 2026. This preprint extends the cograph exception theorem to spider decompositions and gives O(n + m) time on adjacency lists. Both solver modes agreed with the exact subset check on 45,120 connected graphs through order 12.
+
 ## Research momentum
 
 ![Weekly research output index: December 21–27, 280; December 28–31, 2316 (partial week).](assets/research-progress.svg)

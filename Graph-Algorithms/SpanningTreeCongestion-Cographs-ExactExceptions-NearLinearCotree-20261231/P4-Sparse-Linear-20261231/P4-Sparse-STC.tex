@@ -1,0 +1,138 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.95in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{183654}
+\definecolor{accent}{HTML}{00685F}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdftitle={Linear-time spanning-tree congestion on P4-sparse graphs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Spanning-tree congestion}
+\fancyhead[R]{\small\color{accent}Preprint \quad 31 December 2026}
+\fancyfoot[L]{\small\color{ink}Simple unweighted graphs}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par{\color{accent}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\stc}{\operatorname{stc}}
+\newcommand{\qs}{\operatorname{qs}}
+\newcommand{\cut}{c}
+\newcommand{\join}{\vee}
+\newcommand{\ed}{\overline{K}_2}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries Linear-time spanning-tree congestion\\ on $P_4$-sparse graphs\par}
+{\large\color{accent}Spider modules, a sharp obstruction and a sparse-input algorithm\par}
+{\normalsize Blake Stone research repository \quad AI-assisted preprint, 31 December 2026\par}
+
+\sub{Abstract}
+We extend the cograph branch-replacement argument to $P_4$-sparse graphs. A spider can be treated as a terminal for candidate centers even when its head contains further spiders. We give the exact obstruction to optimizing over subdivided stars, construct an optimal tree of radius at most two, and obtain deterministic $O(n+m)$ time on adjacency lists. The last bound uses a separate algorithm for sparse inputs. On a compact decomposition alone our bound is $O(n\log^3 n)$. This is a companion to [1], whose join inequalities and profile algorithm we recall below.
+
+\sub{1\quad Statement and notation}
+Write $c(S)$ for the number of edges of the original graph crossing the cut of $S$. A spanning tree has load at most $K$ when every cut given by deleting one of its edges has size at most $K$. Let $\stc$ minimize this maximum over spanning trees, and $\qs$ over quasi-stars, obtained from stars by subdividing any subset of their edges once. A singleton has value zero. An adjacent pair $x,y$ has cut $d(x)+d(y)-2$.
+
+\lab{Theorem} For a simple connected unweighted $P_4$-sparse graph $G$ on $n$ vertices with $m$ edges, an optimal tree of radius at most two can be constructed in $O(n+m)$ time from adjacency lists. For a disconnected graph $H$ of order $h$, if $G=\ed\vee H$ then
+\[
+\stc(G)=h,\qquad \qs(G)=h+\delta(H).
+\]
+Here $\vee$ joins every vertex across two sides and $\ed$ is an independent pair. In every other case $\stc(G)=\qs(G)$. Thus strict failure occurs precisely in the displayed family when $H$ has no isolated vertex. This includes the six-vertex obstruction to the general claim in [4] discussed in [1].
+
+\sub{Structural input}
+Every five vertices in a $P_4$-sparse graph induce at most one chordless four-vertex path. By the decomposition theorem of Jamison and Olariu [2,3], a nonsingleton is a disjoint union, a complete join, or a spider. Use components for unions and complement components for joins. The representation can be obtained in linear input time. A spider has a clique of $k\ge2$ body vertices $c_i$, independent legs $s_i$, and a head of $r\ge0$ vertices complete to the body and anticomplete to the legs. A leg sees only its namesake body in the thin case and all bodies except its namesake in the thick case. Use thin for $k=2$ by relabeling. The head is itself $P_4$-sparse. All recursive nodes are modules.
+\newpage
+\sect{2\quad The spider estimates}
+Put $\ell=1$ in the thin case and $\ell=k-1$ in the thick case. For a spider module with $p$ complete outside neighbors the ambient body and leg degrees are
+\[
+D=p+k-1+r+\ell,\qquad d_s=p+\ell,\qquad L=D+d_s-2.
+\]
+A quasi-star centered at $c_1$ attaches all its neighbors directly, routing each missed leg via its own body in the thin case, or the unique missed leg via $c_2$ in the thick case. Its only pair cuts have size $L$.
+
+\lab{Root spider} With $p=0$, the exact optimum is $L$. For a thin spider the legs are pendant and contribute no load to other tree edges. In the remaining graph a body is universal, with $k+r-1=L$ edge-disjoint paths to a second body (the edge and all two-edge paths). The proposed quasi-star attains this lower bound. For a thick spider, $k\ge3$, the upper bound follows since all degrees are at most $D\le L$.
+
+For the thick lower bound take a centroid weighted one on bodies and zero elsewhere. Each branch contains $i\le k/2$ bodies. The usual walk toward a component of more than half the weight terminates since no traversed edge can be crossed in reverse. If $i\ge2$, the body edges contribute $i(k-i)$, the head contributes at least $ir$ via body edges, and each leg contributes at least $i-1$ since the two sides have at least $i$ bodies each. Thus the cut is at least
+\[
+2(k-2)+2r+k\ \ge\ 3k+r-5=L .
+\]
+For exactly one body plus any additional vertex the singleton body cut increases by at least $k-3$. An included leg adds at least $k-3$, an included head vertex adds $k-2$ through body edges, and head-internal cuts are nonnegative. Hence this branch also costs at least $L$. If every branch meeting the body is a singleton, a body centroid misses one leg, which cannot reach it without a second body on the branch. A head centroid cannot reach any leg without a body, and a leg centroid misses its namesake body. All possibilities contradict the singleton condition.
+
+\sub{A spider inside a join}
+For $p\ge2$, every subset of the spider containing a body and at least two vertices has ambient cut at least $L$. For one body repeat the singleton calculation with minimum increment $p+\ell-2$ for an added vertex. For $2\le i\le k$ bodies count the outside and body edges and at least one edge per head vertex, using either the $i$ bodies inside or the $p$ outside neighbors. The legs contribute at least $i$ in the thin case and $k$ in the thick case, since an included leg has $p$ outside neighbors and an excluded thick leg sees at least $i-1$ included bodies. Finally
+\[
+pi+i(k-i)\ge 2p+2k-4
+\]
+by $(i-2)(k-i+p-2)\ge0$. Adding the stated contributions gives at least $L$ in both cases. The bound counts all vertices, including those removed from the active subproblem.
+\newpage
+\sect{3\quad Boundary cases and joins}
+Every connected member has a quasi-star by the spider construction or, in a join, by taking a center in a smallest co-component, attaching the entire outside and matching the other vertices of that co-component injectively to the outside. A universal vertex is optimal as star center by the edge-disjoint paths argument of [1]. Exclude this case below.
+
+\lab{Two hubs} For $G=\ed\vee H$ with $H$ disconnected the $h$ length-two paths between hubs $u,v$ give the lower bound $h$. Take a smallest component $C$ of order $t\le h/2$ and a quasi-star there with center $z$. Add $uz,vz$ and attach the rest of $H$ to $u$. The two hub edges cost $h$, as the $uz$ cut separates $C\cup\{v\}$ and the other isolates $v$. Within $C$ singleton and pair cuts cost at most $t+1$ and $2t$. Other leaves cost at most $h$. Any quasi-star must use a hub--$H$ pair branch, either to reach the other hub or to reach a different component from a center in $H$. Its cost is at least $h+\delta(H)$, attained by centering at a hub and routing the other through a minimum-degree vertex of $H$.
+
+\lab{Cut lower bounds} Every connected nonsingleton in the class has edge connectivity at least its minimum degree. For a spider this follows since splitting the body costs at least $k-1$, and a side without bodies costs at least $\ell$ via body edges. For a join $A\vee B$ of sizes $a,b$, a side confined to $B$ containing $x$ costs at least $d(x)$, since each additional vertex contributes $a$ cross edges and can hide at most one incident edge of $x$. The symmetric statement holds for $A$. A cut meeting both parts on both sides costs at least $a+b-2$ by minimizing $i(b-j)+j(a-i)$ at the four corners with $1\le i<a,1\le j<b$. Treat a complete graph directly.
+
+In a root join without a universal vertex, $K\ge\Delta$ for every feasible bound. Choose a maximum-degree vertex $x$ in co-component $B$, set $A=V-B$. For disconnected $B$ follow the tree path to a vertex in another component and delete the first edge entering $A$. The side containing $x$ is pure $B$ or both sides are mixed. For connected $B$ it must be a spider. There is another vertex of equal maximum degree in $B$, since body vertices maximize internal degree. Any cut separating the two suffices by the same join bounds.
+
+\lab{Small sides} Now choose an ordinary tree centroid and let $B$ be its co-component. Both sides have size at least two. Outside the two-hub case, if $b=2$, $A$ is connected and the other vertex of $B$ lies in a branch with a nonempty proper $I\subset A$. Its cut is $a+c_A(I)\ge a+\delta(A)$, attained by using a minimum-degree intermediate from $A$. If $a=2$, $B$ is a connected spider. A mixed branch with $j$ vertices of $B$ costs $b+c_B(J)$ for one vertex of $A$ and $2(b-j)+c_B(J)$ for two. Both are at least $b+\delta(B)$ by the centroid bound, attained by centering at a hub. Without mixed branches both hubs are singleton branches. Recurse on $B$ with $p=2$ and reattach them.
+\newpage
+\sect{4\quad Branch replacement with spider terminals}
+Fix $K\ge\Delta$ at the root join. At any recursive node the active set consists of the original centroid $z$ and whole remaining branches, each connected, adjacent to $z$ and costing at most $K$ in the original graph. We construct a quasi-star on this active set, possibly changing the center, whose branches have ambient cut at most $K$. A singleton ends the recursion.
+
+\lab{Join step} In a join node split off the co-component $B$ of $z$ and let the rest be $A$. Use full sizes $a,b$ and $p$ outside complete neighbors. For a mixed branch $I\cup J$ with $i=|I|$ in $A$ and $j=|J|$ in $B$, set $u=i-1,v=j-1$. We have $j<b$. For any $y\in I,x\in J$, subtract the pair cut from the branch cut. The difference is at least
+\[
+D_0=u(b-3+p)+v(a-3+p)-2uv.
+\]
+Indeed the branch costs $p(i+j)+ib+ja-2ij+c_A(I)+c_B(J)$, and $c_A(I)\ge d_A(y)-u$ with the symmetric estimate on $B$. For $p\ge2$ the bound is at least $u(b-j)+v(a-i)\ge0$, hence at least $a-1$ when $j>i$. For the root with $a,b\ge3$, if $v\ge u$ it is at least $2u(u-1)+(v-u)(a-3)$ by $2(i+j)\le a+b$. Swap roles otherwise. Thus every internal cross pair is feasible.
+
+When $j>i$, any $x\in J$ can use any free active vertex of $A$. Below the root this follows from the margin $a-1$. At the root the margin is $a-3$ and the maximum internal degree in $A$ is at most $a-2$. Start with a positive-degree $y$ if possible. Otherwise the bound improves by $u$ since $d_A(y)=0$. The only remaining obstruction is a singleton $I=\{y\}$ with $y$ isolated in $A$ and a vertex of internal degree $a-2$. That vertex sees all except $y$ in $G$, so use it as center and put $y$ behind $x$.
+
+Pair the smaller side of each mixed branch to the larger. Assign any leftover $J$ vertices to free active $A$ vertices until one side is exhausted. If all active $A$ vertices are paired and nonempty, take one of them as center, dissolve its pair, attach all active $B$ vertices and place the remaining $A$ vertices behind their partners. Otherwise recurse on the component of $B$ containing $z$ with the remaining pure $B$ branches. This can be $B$ itself. At least $p+a$ outside neighbors now see the whole component. Reattach the active $A$ vertices, with their assigned partners, to the returned center. Their join edges are present and old cuts are unchanged.
+
+\lab{Spider step} If no active body remains, connectedness forces a singleton or descent into the head (its component containing $z$), adding $k$ outside neighbors. Otherwise choose an active body as center when $K\ge L$. Each missed active leg has an active body neighbor by connectedness. Thin legs use distinct namesakes and at most one thick leg is missed. If $K<L$, by \S2 all branches meeting bodies are singletons. For a body centroid all active legs therefore see it. For a head centroid there are no active legs, so center at an active body. For a leg centroid every branch starts at a body and is a singleton. This completes the induction.
+\newpage
+\sect{5\quad From near-linear to input-linear time}
+Write $b=\lceil\log_2(n+1)\rceil$. Given the decomposition, compute all degrees by propagating outside-neighbor counts top down. Handle the direct cases of \S\S2--3 first. We now minimize over quasi-stars at thresholds $K\ge\Delta$. Each nonneighbor $x$ of a center $z$ needs a distinct common neighbor of cost (degree) at most $K+2-d(x)$. All other neighbors can be attached directly.
+
+\lab{Spider compression} In a maximal spider module, a leg or head center is dominated by an adjacent body $c$, in the sense $N[z]\subseteq N[c]$. Upon changing center, the remaining nonneighbors keep their old partners, none of which can be $c$. All bodies are symmetric. Thus test just $c_1$. On the decomposition path to this terminal, sibling leaves at joins insert available partners and sibling leaves at unions request them. A request sees exactly the earlier batches of partners. At the spider, append the other $k-1$ bodies as equal-cost partners and request just the missed legs. The head and adjacent legs cannot serve these requests. The artificial complete incidence to the $k-1$ bodies is exact because any subset assigned internally can be rematched to its namesakes for thin spiders, or to a body other than $c_1$ for the one missed thick leg. Earlier requests cannot use any terminal vertex. This compression applies only on paths ending here. For other paths count all spider vertices with their true degrees.
+
+\lab{Dense regime} If $2m\ge nb^3$, use the heavy-path algorithm of [1, \S\S5--7], treating maximal spiders as terminal nodes weighted by their order. A terminal's test compares the common request limit to the body cost. If insufficient, query whether the incoming profile has enough eligible partners for all missed legs. This limit is already in the terminal grid. The heavy-path bound is unchanged since every light descent at least halves the weight. A greedy replay restores actual edges. Bisection gives $O(nb^3)=O(m)$ time.
+
+\lab{Sparse regime} Otherwise a feasible center of degree $d$ has $t=n-1-d\le d$ nonneighbors. For a matched pair $x,y$ at most one other neighbor $w$ of $z$ misses both. Two such vertices give two distinct induced paths $x,y,z,w$ on a five-set. Counting $xy$ twice and $yz$ once gives $d(x)+d(y)\ge d+1$. Consequently
+\[
+t(d+1)\le 2m,\qquad t\le 4m/n<2b^3 .
+\]
+Discard candidates failing these conditions. At most $4m/(n-1)$ centers remain by the degree sum. For each, group partners by the number of requests before their insertion. Only $t$ groups precede a request. Keep the $t$ cheapest per group by a single scan in counting-sorted degree order. Partners within a group are interchangeable except for cost, after the terminal adjustment. Test a threshold by always spending the most expensive eligible partner, which is safe by exchanging it with the chosen partner in any completion. Scanning $O(t^2)$ retained partners per request takes $O(t^3)$ time. Bisection per center therefore takes $O(n+t^3 b)=O(n+b^{10})=O(n)$ including the scan and reconstruction. Summing gives $O(n+m)$ time. All storage is linear in $n$ beyond the input since $b^6=O(n)$. This asymptotic argument does not imply small practical constants.
+\newpage
+\sect{6\quad Verification, scope and references}
+\lab{Model} The time bound is for a word RAM with $O(\log n)$-bit words, with the usual constant factor allowing graph sizes and degree sums. A linear-time decomposition from adjacency lists is supplied by [3]. The included Python code starts with that decomposition. The estimated edge count is available from the degree sum, so no edges need be materialized. One can also use the dense method unconditionally for an $O(n\log^3 n)$ bound on the compact representation. A true $O(n)$ bound for compact cotrees remains a separate question.
+
+\sub{Adversarial checks}
+Generate the class recursively by unordered multisets of connected graphs for a union, unordered multisets of co-connected graphs for a join, and a spider of either type with any smaller head. Include a single spider type at $k=2$. In the spider case the body and legs are recovered from their degree classes and the head is the remainder. Alternating union and join nodes are determined by ordinary and complement components. This yields one representative per isomorphism class.
+
+\begin{center}
+\begin{tabular}{r@{\qquad}r@{\qquad}r}
+\hline Order & Connected $P_4$-sparse & Outside cographs\\ \hline
+1--3 &4&0\\
+4&6&1\\
+5&14&2\\
+6&41&8\\
+7&112&22\\
+8&335&74\\
+9&1,000&234\\
+10&3,097&785\\
+11&9,680&2,612\\
+12&30,831&8,866\\ \hline
+Total&45,120&12,604\\ \hline
+\end{tabular}
+\end{center}
+Both solver modes were run on the census. Every graph edge was routed over each proposed tree. The separate subset recurrence of [1, \S8] checked feasibility at the proposed optimum and infeasibility one lower for positive optima, without using decomposition, matching or diameter assumptions. We also tested the defining five-vertex property through order nine and compared representative-center existence to explicit matching through order ten at the thresholds listed in the code. No discrepancy was found. The tests support the proofs but only cover finite inputs.
+
+\sub{References}
+{\small
+[1] Blake Stone research repository. \emph{Spanning-tree congestion on cographs}. \href{https://github.com/blakestone-x/math/commit/939bfc874ba8f4fbcd8725c0c03c9c12bf97bec8}{Preprint and code, commit 939bfc8}, 31 December 2026.
+
+[2] B. Jamison and S. Olariu. \emph{A tree representation for $P_4$-sparse graphs}. Discrete Applied Mathematics 35 (1992), 115--129.
+
+[3] B. Jamison and S. Olariu. \emph{Recognizing $P_4$-sparse graphs in linear time}. SIAM Journal on Computing 21 (1992), 381--406. \href{https://doi.org/10.1137/0221027}{doi:10.1137/0221027}.
+
+[4] L. Lin and Y. Lin. \emph{Spanning tree congestion of cographs and series-parallel graphs}. Discussiones Mathematicae Graph Theory. \href{https://doi.org/10.7151/dmgt.2649}{doi:10.7151/dmgt.2649}.
+}
+\end{document}

@@ -1,5 +1,7 @@
 # Spanning-tree congestion on cographs
 
+**[Follow-up preprint](P4-Sparse-Linear-20261231/README.md)** · The extension to P₄-sparse graphs gives O(n + m) time on adjacency lists.
+
 [Full manuscript (PDF)](Cograph-STC.pdf) · [LaTeX](Cograph-STC.tex) · [Cotree solver](cotree.py) · [Verification log](run.log)
 
 **AI-assisted research preprint, 31 December 2026.** This work has not undergone independent peer review. It develops the six-vertex example in [the earlier manuscript, Section 2](https://github.com/blakestone-x/math/commit/f9b4ce52850bcdb924a3dcf20a99b48e1fc29163). All results here concern simple connected unweighted cographs.
