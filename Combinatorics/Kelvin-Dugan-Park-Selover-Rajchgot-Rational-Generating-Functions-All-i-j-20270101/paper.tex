@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Rational generating functions for the joint Rajchgot defects:\\ a proof of the Dugan--Park--Selover conjecture}
+\author{Kelvin}
+\date{January 1, 2027}
+\begin{document}\maketitle
+\begin{abstract}
+Dugan, Park and Selover conjectured that the generating function for permutations with fixed differences \(i=\operatorname{raj}-\operatorname{inv}\) and \(j=\operatorname{raj}-\operatorname{maj}\) has integer numerator and denominator dividing \((2x-1)^{i+1}(x-1)^j\). We prove this for every pair of nonnegative integers. Using their insertion lemma, we show that a sufficiently late maximum insertion prohibits all subsequent paid upper insertions. Before the last paid upper insertion, long runs of free minimum insertions can be pumped by protecting consecutive decreasing blocks; the possibility of a longest increasing subsequence ending below a subsequent threshold is invariant under this pumping. A final direct count of the free minimum/maximum suffix gives the precise denominator. The proof requires no coefficient extrapolation or bound on permutation length.
+\end{abstract}
+
+\section{Statement and insertion statistics}
+For a permutation \(\pi=\pi_1\cdots\pi_n\), let \(L_\pi(v)\) be the maximum length of an increasing subsequence beginning at the position with value \(v\). The Rajchgot index is
+\[
+ \operatorname{raj}(\pi)=\sum_{r=1}^n(n-r+1-L_\pi(\pi_r)).
+\]
+Let \(\operatorname{inv}\) and \(\operatorname{maj}\) have their usual meanings (the latter is the sum of descent positions). Define
+\(I(\pi)=\operatorname{raj}(\pi)-\operatorname{inv}(\pi)\) and
+\(J(\pi)=\operatorname{raj}(\pi)-\operatorname{maj}(\pi)\).
+These statistics arose in the study of the regularity of matrix Schubert varieties by Pechenik--Speyer--Weigandt \cite{PSW}.
+For \(i,j\ge0\), write
+\[
+ V_{i,j}(x)=\sum_{n\ge1}x^n
+  \#\{\pi\in S_n:I(\pi)=i,\ J(\pi)=j\}.
+\]
+
+\begin{theorem}\label{thm}
+For every pair \(i,j\ge0\), there exists \(h_{i,j}(x)\in\mathbb Z[x]\) such that
+\[
+ V_{i,j}(x)=\frac{h_{i,j}(x)}{(2x-1)^{i+1}(x-1)^j}.
+\]
+\end{theorem}
+This is exactly Conjecture 5.11 of Dugan--Park--Selover \cite[Eq.\ (6), Remark 5.10]{DPS}; a corresponding research-open statement is in Formal Conjectures \cite{FC}. Including the empty permutation instead would change the series by a polynomial only. The proof is analytical and we do not claim that the Lean predicate has been formally proved by this manuscript.
+
+For \(\pi\in S_n\) and \(k\in[1,n+1]\), write \(\pi\leftarrow k\) for the permutation obtained by appending rank \(k\), increasing each old value at least \(k\) by one. Deleting the last entry and standardizing is the unique inverse operation, so all permutations have unique insertion words beginning at the length-one permutation. Call an insertion lower if \(k\le\pi_n\), upper otherwise. For a starting value \(v\), let \(g_\pi(v)\) be the least terminal \emph{value} among longest increasing subsequences beginning at \(v\).
+
+We recall and verify the insertion lemma of \cite[Lemma 5.3, Eq.\ (18)]{DPS}:
+\begin{equation}\label{inc}
+ (\Delta I,\Delta J)=
+ \begin{cases}
+ (k-1,0),&k\le\pi_n,\\
+ (e_k,e_k+n+1-k),& k>\pi_n,
+ \end{cases}
+ \qquad
+ e_k=\#\{v<k:g_\pi(v)\ge k\}.
+\end{equation}
+An existing longest subsequence can extend by the appended entry precisely when some maximum-length subsequence from its start ends below the threshold \(k\). The Rajchgot index increases by the number of old starts failing to extend; the inversion number increases by \(n+1-k\), while the major index increases by \(n\) exactly in the lower case. If \(k\le\pi_n\), every old start fails to extend: for \(v<k\), a longest sequence ending below \(k\) would already extend to the old final entry, a contradiction, and \(v\ge k\) cannot use the new letter. In the upper case, failures are the \(n+1-k\) starts with \(v\ge k\) plus the \(e_k\) blocked starts with \(v<k\). Subtraction gives \eqref{inc}. This derivation uses the author's insertion mechanism; Lemma 5.3 of the source acknowledges its AI-assisted origin. We claim no novelty for this lemma.
+
+Both increments are nonnegative. The only steps of cost \((0,0)\) are insertion of a new minimum (\(k=1\)) and a new maximum (\(k=n+1\)), as in \cite[Lemma 5.6]{DPS}. Call them free, and all other steps paid. For target budgets \(i,j\), paid lower steps have
+\(2\le k\le i+1\) and spend at least one unit of \(I\). A paid upper step can be specified by its distance from the maximum, \(\ell=n+1-k\), where \(1\le\ell\le j\); it spends at least one unit of \(J\). Thus there are at most \(i\) paid lower steps and at most \(j\) paid upper steps in a word within the target budgets. Every prefix remains within those budgets.
+
+\section{A late maximum excludes future paid upper steps}
+Fix
+\[
+ N=i^2+i+j+3.
+\]
+We first consider words of length at least \(N\), starting from one of the finitely many admissible prefixes of length \(N\). Shorter words will contribute a polynomial.
+\begin{lemma}\label{max}
+Once a free maximum has been inserted after length \(N\), no paid upper insertion can occur subsequently in an admissible word.
+\end{lemma}
+\begin{proof}
+A free maximum extends every longest increasing subsequence, so at that moment all existing starts, including the newly appended start, have minimum terminal value equal to the new maximum. There are at least \(N+1\) such starts.
+
+Suppose that a paid upper insertion occurs later, and take the first such insertion after a late free maximum. Consider the last free maximum preceding it. The intervening operations are only free minimum and paid lower steps. Appending a new minimum cannot change the terminal identity of an old longest sequence. A paid lower insertion of rank \(k\le i+1\) can change the minimum terminal identity only for old starts \(v<k\), of which there are at most \(i\): an old start \(v\ge k\) cannot use the new letter at any positive length. There are at most \(i\) paid lower steps in the entire word. Thus, at least \(N+1-i^2\) of the original starts still have terminal value equal to the maximum created by the last free maximum, and that value is still the current maximum.
+
+At the prospective paid upper step, write \(k=n+1-\ell\) with \(1\le\ell\le j\). At most \(\ell\) of those starts have value at least \(k\). All remaining ones contribute to \(e_k\), since their minimum terminal is the maximum, which is at least \(k\). Consequently
+\[
+ e_k\ge N+1-i^2-j>i,
+\]
+contradicting \eqref{inc} and admissibility.
+\end{proof}
+Notice that this does not require lower steps to preserve all minimum terminal values; a lower step may replace an endpoint without extending the longest length. Only the number of potentially changed starts is bounded.
+
+For an admissible word after length \(N\), split it immediately after its last paid upper step, if one occurs there. Denote the segment up to and including this step by \(P\) and the remainder by \(L\). If no paid upper occurs after length \(N\), take \(P\) empty. Lemma \ref{max} shows that every free insertion in \(P\) is a minimum insertion. Before each paid lower step in \(P\) the preceding block of free minima has length zero: a positive block leaves last rank 1, incompatible with a paid lower rank \(k\ge2\).
+
+It follows that \(P\) has one of finitely many paid skeletons (ending in upper if nonempty), whose lower instructions give fixed bottom ranks \(k\in[2,i+1]\) and whose upper instructions give fixed top distances \(\ell\in[1,j]\). A possibly variable block of free minima occurs before each paid upper instruction, and nowhere else. At most \(j\) such blocks occur. We next show that their exact admissibility and costs can be organized into finitely many rational counting classes.
+
+\section{Pumping decreasing minimum runs}
+Put \(B=\max(i+1,j+1,1)\) and \(H=2B+i+1\). For each variable minimum block classify its length as short, with one of the fixed lengths \(0,\dots,H-1\), or long, with length at least \(H\).
+\begin{lemma}[Protected block lemma]\label{pump}
+Fix a length-\(N\) admissible prefix, a paid skeleton of \(P\), and for each preceding minimum block its short exact length or long designation. Then either every expansion of the long blocks is inadmissible, or every expansion is admissible with the same pair \((I,J)\) after \(P\).
+\end{lemma}
+\begin{proof}
+At completion of a minimum block, its newly appended entries occur consecutively in position and have consecutive values in decreasing order. For every long block trim \(B\) entries from each end in position order (equivalently \(B\) highest and \(B\) lowest block values). Mark the remaining middle as a protected block. It consists of at least \(H-2B=i+1\) entries.
+
+Every protected entry has at least \(B\) old values below it and at least \(B\) above it at creation. Subsequent insertions cannot reduce either count. Hence all later bottom-rank paid instructions \(k\le i+1\le B\) insert strictly below that block, and all top-distance paid instructions \(\ell\le j<B\) insert strictly above it. Free minimum insertions also lie below it. No subsequent instruction inserts between two protected values, and new entries always append at the end in position. Each protected block therefore remains an interval in both the relative value order and the position order. The block stays decreasing.
+
+Compare any two expansions of the same class, allowing the long lengths to differ independently. If all but one entry of every completed protected block is removed and the remaining permutation standardized, the resulting patterns agree at corresponding stages after the completion of each free block and after each paid insertion. Here is a direct induction establishing this comparison. At a new long minimum block, every new entry is appended below all prior entries, and the trimmed \(2B\) entries occur in the same relative places around its contracted representative. A short block appends the same number of minima in both patterns. At a paid insertion, all first \(B\) lowest and last \(B\) highest values are outside every protected block; the bottom or top rank instruction therefore places the new element in precisely the corresponding position of the relative \emph{value} order outside those blocks, never in a block interior. The position order is simply appended in both instances. The contracted patterns thus continue to agree. Moreover, the last entry is always outside protected blocks at these stages: at the completion of a long minimum run it is a trimmed lowest member, and at other stages it is a prefix or appended outside entry. Therefore whether the next instructed rank satisfies the lower or upper condition relative to the last rank is independent of all long lengths. If the direction is invalid it is invalid for every expansion.
+
+We now compare longest increasing subsequences at a prospective paid upper step with threshold \(k=n+1-\ell\). The threshold is outside every protected block, by the rank argument above. An increasing subsequence uses at most one entry of each protected block, since its entries decrease in position order. Each such entry has identical relative order to every outside entry and to every entry of another protected block: there is no interleaving in either order. Consequently, for an outside starting entry \(v\), contraction or expansion of protected blocks preserves every achievable increasing-subsequence length starting at \(v\). It also preserves, at every length, whether a subsequence from \(v\) can end below \(k\). Indeed a subsequence can be contracted by replacing its possible one entry from each block by the representative, and conversely the representative can be lifted to any member; all positional and value comparisons, including comparison of the final element with \(k\), agree.
+
+For a start within a protected block, every later entry of its own block is smaller and cannot extend that start. All later outside entries and other protected blocks have the same position and value relationship to every possible start in the block. Hence the achievable lengths and the terminal-below-\(k\) possibilities are likewise identical for all clone starts, independently of the size of their own or any other block. This also includes subsequences of length one, whose terminal is the start itself and whose relation to \(k\) is constant throughout the block.
+
+These statements show that the predicate \(v<k\) and \(g_\pi(v)\ge k\) in \(e_k\) is invariant for corresponding outside starts, and is constant on each protected block independently of its length. If any protected block contributes to \(e_k\), then it contributes its entire size, at least \(i+1\). Such a paid upper step exceeds the \(I\) budget in every expansion. Otherwise only outside starts contribute, and their count \(e_k\) is identical across expansions. The upper cost pair in \eqref{inc} therefore either violates admissibility everywhere, or is identical everywhere. The lower costs in \eqref{inc} depend only on the fixed rank \(k\), and their direction validity was already determined; free minimum steps have zero cost.
+
+Induction through the fixed paid skeleton now shows that all expansions fail admissibility, or all are admissible with identical costs and direction tests. In a nonempty \(P\), the last instruction is the last paid upper, so its last rank is \(n+1-\ell>i+1\) since the length is at least \(N\). This is also independent of the expanded lengths as a condition for subsequent lower steps.
+\end{proof}
+
+The protected-block argument compares not just longest lengths but the possibility of a maximum-length subsequence ending below each new threshold. This avoids any assumption that an endpoint distribution alone has a closed insertion recurrence.
+
+\section{Proof of rationality with the prescribed exponents}
+\begin{proof}[Proof of Theorem \ref{thm}]
+For every admissible prefix of length \(N\), choose a paid skeleton for \(P\) as above. The number of instructions is bounded by \(i+j\) and each instruction has finitely many possible rank tags. Then choose the short exact lengths and long designations of all free minimum blocks. This is a finite set of choices. By Lemma \ref{pump}, each class is either wholly inadmissible or has fixed costs after \(P\). An admissible class with \(u\) long blocks has length generating factor a monomial times
+\[
+ (1-x)^{-u}.
+\]
+Indeed, each long block may have any length at least \(H\), independently, and contributes \(x^H/(1-x)\); short lengths and paid steps contribute monomials. The total \(u\) is at most the number of paid upper steps, hence at most \(j\). Distinct insertion words remain distinct permutations, so no overlap correction is needed. If \(P\) is empty take its cost zero and its length factor 1.
+
+It remains to count \(L\), which admits only free minima, free maxima and paid lower instructions. Choose its finite list of paid lower ranks \(k_1,\ldots,k_s\) in \([2,i+1]\). Their number satisfies \(s\le i\); their total \(I\) cost is \(\sum_{a=1}^s(k_a-1)\) and their \(J\) cost is zero. Thus compatibility with the remaining exact target budgets is a finite test independent of free block lengths.
+
+Before each paid lower step, a positive-length block of free insertions must end in a free maximum; otherwise it ends in a minimum and the final rank is 1. Conversely, if it ends in a maximum, any of the indicated paid lower ranks is valid because the length already exceeds \(i+1\). There are \(2^{r-1}\) free words of positive length \(r\) ending in a maximum, with generating function \(x/(1-2x)\). A zero-length block is allowed if and only if the preceding last rank is at least the requested paid lower rank. This is determined by the previous paid lower instruction, the high rank after nonempty \(P\) (Lemma \ref{pump}), or the fixed length-\(N\) prefix if \(P\) is empty. Thus every such free block contributes a factor
+\[
+ c+\frac{x}{1-2x},\qquad c\in\{0,1\},
+\]
+where \(c\) is predetermined. After the last paid lower, the final free suffix is arbitrary and contributes \(1/(1-2x)\). Including lengths of the paid lower steps yields an integer polynomial over \((1-2x)^{s+1}\), with \(s+1\le i+1\).
+
+Multiply this factor by the factor for \(P\) and by \(x^N\) for the prefix. The resulting contribution has denominator dividing
+\((1-2x)^{i+1}(1-x)^j\).
+Summing over all finitely many prefixes, paid skeletons, short and long designations, and suffix rank lists with exactly the target budgets gives the entire series for length at least \(N\). The decomposition is unique: the cut after \(P\) is the last paid upper after length \(N\), paid ranks are uniquely determined by the insertion word, and the intervening free blocks and their length classifications are unique. Permutations of smaller positive length contribute only a polynomial. All counting factors have integer numerator. Clearing the common denominator and changing its sign convention proves the stated formula. The argument includes \(i=0\) and \(j=0\), when the corresponding paid lists are empty.
+\end{proof}
+
+\section{Relation to the source and verification}
+Dugan--Park--Selover \cite[Remark 5.9 and 5.10]{DPS} proposed a transfer-matrix approach based on the insertion lemma, and verified the small \((i,j)\) cases in Section 5.2 (see Corollary 5.7). Our proof uses the same exact insertion rule, but establishes the all-parameter control by late-maximum exclusion and protected long decreasing blocks. It gives a finite disjoint expansion formula for the integer numerator rather than extrapolating from computed terms or claiming the particular proposed transfer graph. In particular the upper bound on the pole orders, not equality of the reduced denominator in every case, is what is proved.
+
+The accompanying deterministic diagnostic checks the insertion formula directly from longest-subsequence lengths and minimum terminal values, paired expanded minimum-run skeletons, and the late-maximum barrier. These exact finite checks support, but are not the source of, the universal proof. No new assertion about the isolated Rajchgot generating function, matrix Schubert regularity theory, or the original null-family classifications is made. The precise joint-defect rationality conjecture is the scope of this result. Current literature and repository checks did not locate an identical proof; we make no claim of exhaustive priority or external referee acceptance.
+
+\begin{thebibliography}{9}
+\bibitem{DPS} W. T. Dugan, G. Park, J. Selover, \emph{A note on enumerating permutations by their Rajchgot index}, \href{https://arxiv.org/abs/2612.29788v1}{arXiv:2612.29788v1}, December 17, 2026. Conjecture 5.11, Eq.\ (6), Lemma 5.3, Lemma 5.6, Remarks 5.9--5.10.
+\bibitem{PSW} O. Pechenik, D. E. Speyer, A. Weigandt, \emph{Castelnuovo--Mumford regularity of matrix Schubert varieties}, Selecta Mathematica 30 (2024), 66.
+\bibitem{FC} Formal Conjectures, \emph{RajchgotSeries.lean}, theorem \texttt{polynomial\_numerator}, research-open statement, \href{https://github.com/google-deepmind/formal-conjectures/blob/e0fc400b1cac0ea1fe28463a0f98848337c88849/FormalConjectures/Arxiv/2612.29788/RajchgotSeries.lean}{immutable registry source}; PR 12713. The registry statement has an open proof placeholder.
+\end{thebibliography}
+\end{document}
+
