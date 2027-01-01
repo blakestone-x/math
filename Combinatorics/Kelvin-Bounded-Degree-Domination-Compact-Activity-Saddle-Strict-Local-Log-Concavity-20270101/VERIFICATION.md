@@ -1,0 +1,5 @@
+# Verification
+- Complete analytical proof: theorem on compact activities above the zero-free threshold, with uniform variance bounds, conditional Fourier envelope and adjacent coefficient ratio expansion O(m⁻²).
+- Two independent nonauthor cold mathematical reviews passed (formal and independent stitching). The reviews covered the disjoint-neighborhood forced/free conditional bound, characteristic-function estimate, cumulant root factorization, uniform Gaussian moments, skew term, product estimate, interval inversion and isolate shifts.
+- Direct primary dependencies: Omar arXiv:2601.14494v1 Theorem 6, Bencs–Buys DOI10.1002/rsa.70018, Evidence Press December candidate Theorems 2.1 and 5.1, Fang–Lu–Nevo–Yao–Zheng arXiv:2609.20961v1 Lemma 6.1 and Proposition 6.2 (ordinary independent sets), Levit arXiv:2610.22098v2. No priority claim for these methods.
+- No computational certificate or formal proof assistant is needed or claimed. Independent mathematical review is not external peer review. No overall unimodality claim.
