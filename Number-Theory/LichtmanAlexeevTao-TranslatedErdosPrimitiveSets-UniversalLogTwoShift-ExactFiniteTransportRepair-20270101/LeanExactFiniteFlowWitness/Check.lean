@@ -1,0 +1,31 @@
+import Repair
+
+#print axioms PrimitiveFlow.rowTotal_exact
+#print axioms PrimitiveFlow.colTotal_exact
+#print axioms PrimitiveFlow.flow_support
+#print axioms PrimitiveFlow.grouped_total
+#print axioms PrimitiveFlow.singular_group
+#print axioms PrimitiveFlow.rowsCheck
+#print axioms PrimitiveFlow.colsCheck
+#print axioms PrimitiveFlow.row_keys
+#print axioms PrimitiveFlow.col_keys
+#print axioms PrimitiveFlow.rows_mass_exact
+#print axioms PrimitiveFlow.cols_mass_bound
+#print axioms PrimitiveFlow.arcs_good_by_row
+#print axioms PrimitiveFlow.perm_check
+#print axioms PrimitiveFlow.arcs_perm
+#print axioms PrimitiveFlow.total_supply
+#print axioms PrimitiveFlow.total_slack
+#print axioms PrimitiveFlow.arc_count
+#print axioms PrimitiveFlow.arc_data_good
+#print axioms PrimitiveFlow.row_data_exact
+#print axioms PrimitiveFlow.col_data_bound
+#print axioms PrimitiveFlow.supply_composite
+#print axioms PrimitiveFlow.actual_row
+#print axioms PrimitiveFlow.actual_col
+#print axioms PrimitiveFlow.actual_support
+#print axioms PrimitiveFlow.probability_nonneg
+#print axioms PrimitiveFlow.probability_row
+#print axioms PrimitiveFlow.probability_support
+#print axioms PrimitiveFlow.repaired_column
+#print axioms PrimitiveFlow.repaired_strict_column
