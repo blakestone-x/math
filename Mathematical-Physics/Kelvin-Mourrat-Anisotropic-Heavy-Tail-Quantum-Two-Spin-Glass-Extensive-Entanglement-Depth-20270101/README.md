@@ -11,4 +11,6 @@ Mourrat's deterministic rotation and block-bound propositions, Bandeira–van Ha
 - [Proof manuscript](paper.tex)
 - [Verification and scope](VERIFICATION.md)
 
+## Gauge-optimized anisotropy and rank-three exchange
 
+The [companion](gauge-README.md) replaces full nine-dimensional covariance by a uniform double-excitation condition, satisfied already by diagonal rank-three XYZ exchange and symmetric tracefree rank-five exchange. Three is the exact minimum covariance rank for this uniform pairwise criterion, not for entanglement gaps in general. [Proof PDF](gauge-paper.pdf) · [TeX](gauge-paper.tex) · [verification](gauge-VERIFICATION.md).
