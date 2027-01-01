@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\title{Finite zero-error entropy gauges and anisotropic area laws\\for hysteresis threshold search}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the exact worst-case threshold-search cost on oriented Ferrers diagrams in Chen's hysteresis model. The stationary two-way token-passing capacity region is known; we show that its Minkowski gauge approximates every finite zero-error rectangular cost with uniform additive logarithmic error. For arbitrary sparse Ferrers diagrams, the maximum rectangular gauge on the boundary gives the cost to additive $O(\log\log A)$, where $A$ is the area. In the relatively dense but anisotropic regime, with bounding-box area $O(A)$ and logarithmic aspect ratio of order $\sqrt{\log A}$, we obtain an exact ceiling law with a nonzero quadratic aspect correction. This extends the dense area law to diagrams with unbounded aspect ratio and addresses part of Chen's sparse-interleaving question. We do not claim a universal exact additive correction for arbitrarily sparse diagrams.
+\end{abstract}
+
+\section{Model and prior results}
+Chen \cite{Chen}, Section 9.2(3), asks for sparse-interleaving extensions of the dense area law when the larger projection divided by the square root of feasible area is unbounded. His examples also show why bounded aspect alone does not suffice. We use his oriented Ferrers recurrence (Proposition 7.1, equation (51)), rectangular recurrence (Proposition 2.3), constant-weight construction (equation (50)), uniform Gaussian limit shape (Theorem 1.1), and dense area estimates (Lemmas 7.2--7.3, Theorem 1.3). Those are prior.
+ 
+An oriented Ferrers diagram is $h=(h_1\ge\cdots\ge h_a>0)$, with $b=h_1$ and $A=\sum h_i$. Starting low, the active coordinate is the row; a rank-cut query either stays low with a prefix or flips high with the suffix transposed. In high the roles reverse. We always list the active coordinate first. The minimum worst-case number of queries is $T(h)$; the cost on the full $p\times q$ rectangle is $R(p,q)$. Forced stays and forced resets are paid, and no final reset is required. Restriction cannot increase cost. A query's feasible set is the corresponding intersection with coordinate intervals in the original coordinates, with the current orientation kept separately. For full rectangles these intersections remain rectangles (Chen, Lemma 2.1).
+ 
+All logarithms are natural unless marked $\log_2$. Let $\HH(z)=-z\log z-(1-z)\log(1-z)$ with continuous values at $0,1$. Define
+\[
+ \CC=\{(u,v)\ge0:\ u\le x\HH(y/x),\quad
+ v\le(1-x)\HH(y/(1-x)),\
+ 0\le y\le\min(x,1-x),\ 0\le x\le1\}.
+\]
+The entropy perspectives have their continuous boundary values. This is the known stationary one-token average-error capacity region of Huang--Kim \cite{HK}, Theorem 3, equations (13)--(15), Remark 2; the authors there also acknowledge earlier inner-bound work of Popovski et al. Occupation of the first state is $x$ and stationarity makes the two flip flows equal to $y$. Concavity removes conditional time-sharing. We make no novelty claim about the region, or about Chen's exact constant-weight construction. Our contribution in the next section is a uniform \emph{finite-block zero-error} estimate, not an asymptotic average-error capacity calculation.
+ 
+The set $\CC$ is compact, convex (by perspective concavity), symmetric, and downward closed. Taking $x=1/2,y=1/4$ shows it contains $[0,(\log2)/2]^2$; both coordinates are at most $\log2$. Define the gauge
+\[
+ \gamma(p,q)=\inf\{s\ge0:(\log p,\log q)\in s\CC\}.
+\]
+It is finite and order preserving; the infimum is attained for a nonzero vector, and $\gamma(1,1)=0$.
+ 
+\section{Uniform finite rectangular bound}
+\begin{theorem}
+An absolute $C>0$ exists such that, for all positive integers $p,q$,
+\[
+ \gamma(p,q)-1\le R(p,q)\le
+ \gamma(p,q)+C\log(2+\gamma(p,q)).
+\]
+\end{theorem}
+\begin{proof}
+For the lower bound, run an exact $t$-query strategy on independent uniform messages of sizes $p,q$. Pad early completions to $t$ with forced stays; add a query returning high paths to low and keeping low paths low. Each path now has $t+1$ queries and equally many flips from either state. Conditional on each transcript prefix the messages remain independent uniform on the remaining coordinate subsets: the constraints are Cartesian and each answer depends only on the active coordinate. Thus a node in the low state gives conditional entropy reduction only for the first message, exactly $\HH(f)$ where $f$ is its conditional flip probability; high nodes behave symmetrically. Summing over histories and times gives the two original message entropies.
+ 
+Let $m_1,m_2$ denote expected query counts in the two states, with $m_1+m_2=t+1$, and let $F$ be the common expected flip count. Jensen's inequality on nodes in either state yields
+\[
+ \log p\le m_1\HH(F/m_1),\qquad
+ \log q\le m_2\HH(F/m_2).
+\]
+A vanishing $m_i$ contributes zero. Since $0\le F\le\min(m_1,m_2)$, division by $t+1$ witnesses membership in $\CC$ and proves the lower bound.
+ 
+For the upper bound set $s=\gamma(p,q)>0$ (the zero case is immediate). Choose a witness $(x,y)$ for $s\CC$. Let $t$ be an integer with $r=t-s$ between $K\log(2+s)$ and $K\log(2+s)+1$, for a sufficiently large absolute $K$. Consider real
+\[
+ m=sx+r/2,\quad n=s(1-x)+r/2,\quad k=sy+r/4.
+\]
+Then $m+n=t$ and $k,m-k,n-k\ge r/4$. By superadditivity of the concave homogeneous perspective $F(u,v)=u\HH(v/u)$,
+\[
+ F(m,k)\ge\log p+r\log2/2,\quad
+ F(n,k)\ge\log q+r\log2/2.
+\]
+Round $m,k$ to nearest integers and set $n=t-m$ accordingly (using the same notation for rounded values). For $r\ge12$, $1\le k\le m$, $0\le k-1\le n$. Replacing the real arguments by these integers, using $k-1$ in the second perspective, costs $O(\log(t+2))$ uniformly: write $F(u,v)=\phi(u)-\phi(v)-\phi(u-v)$ with $\phi(z)=z\log z$, $\phi(0)=0$, whose bounded shifts on $[0,t+3]$ have this bound. The binomial type estimate
+\[
+ \log\binom{m}{k}\ge F(m,k)-\log(m+1)
+\]
+follows from the binomial law of mean $k$, whose mode is $k$ and has probability at least $1/(m+1)$; likewise for $(n,k-1)$, including endpoints. The slack dominates these losses for large absolute $K$. Consequently $\binom{m}{k}\ge p$ and $\binom{n}{k-1}\ge q$. Apply Chen's equation (50): lexicographically ordered constant-weight words of lengths $m,n$ with weights $k,k-1$ are read on the active side, a one transferring control. On the last $k$th transfer from the first side the other has used $k-1$ transfers and all unread bits are zero. At most $m+n$ queries suffice. Restrict to the required numbers of candidates. The asserted bound follows uniformly.
+\end{proof}
+
+\section{Boundary gauge for arbitrary sparse Ferrers diagrams}
+\begin{theorem}
+For every oriented Ferrers diagram define
+\[
+ r(h)=\max_{1\le i\le a}R(i,h_i),\qquad
+ \Gamma(h)=\max_{1\le i\le a}\gamma(i,h_i).
+\]
+Then
+\[
+ r(h)\le T(h)\le r(h)+2\ceil{\log_2(\lfloor\log_2 a\rfloor+1)}.
+\]
+In particular uniformly
+\[
+ \Gamma(h)-1\le T(h)\le \Gamma(h)+O(\log(2+\Gamma(h))),
+\]
+with additive $O(\log\log A)$ as $A\to\infty$.
+\end{theorem}
+\begin{proof}
+Every prefix rectangle $i\times h_i$ is feasible, proving the lower bound. Split active rows into blocks $[2^j,\min(2^{j+1}-1,a)]$, $0\le j\le\lfloor\log_2 a\rfloor$. Each block has at most $2^j$ rows and height at most $h_{2^j}$; its bounding rectangle can be solved from low in $r(h)$ queries. Locate the correct block by binary search on the ordered blocks. Legal rank cuts separate consecutive blocks. If the answer flips high, spend one forced query resetting low; otherwise no reset. Thus at most twice the ceiling of the logarithm of the block count suffices. Once the block is identified, restrict its bounding rectangular strategy to feasible candidates. This also covers $a=1$ without any preliminary cost.
+ 
+The first theorem bounds all relevant rectangle costs. Moreover
+$\Gamma(h)\ge\max(\log a,\log b)/\log2\ge\log A/(2\log2)$, since $A\le ab$ and each rate coordinate is at most $\log2$. Conversely $\Gamma(h)=O(\log A)$ by the square in $\CC$. These bounds absorb the block-location overhead and prove the gauge estimate.
+\end{proof}
+
+\section{Diffusive anisotropic area law}
+Write $a_0=(\log2)/2$ for the source diffusion step and
+\[
+ B(z)=2\log_2 z+\tfrac12\log_2\log_2 z+
+          \tfrac12\log_2(\pi(\log2)^2).
+\]
+\begin{theorem}
+For any sequence of nonempty oriented Ferrers diagrams with $A\to\infty$, $ab=O(A)$, and $\ell=\log\sqrt{a/b}=O(\sqrt{\log_2 A})$,
+\[
+ T(h)=\ceil{B(\sqrt A)+
+      \frac{\ell^2}{2a_0^2(\log2)\log_2 A}+o(1)}.
+\]
+The $o(1)$ inside the ceiling is part of the assertion.
+\end{theorem}
+In particular a logarithmic aspect ratio $2\zeta\sqrt{\log_2 A}$ has exact asymptotic shift $\zeta^2/(2a_0^2\log2)$ inside the ceiling. Subdiffusive log aspect has zero shift even with unbounded ordinary aspect. The case $ab/A\to\infty$ and the superdiffusive aspect regime are not asserted here.
+ 
+\subsection{Source inputs and weighted boundary counting}
+The normalized rectangle criterion in Chen, Section 7.2, says that a rectangle of active/inactive sizes $p,q$ is solvable in $t$ iff $pq\le2^t f_t(u)$, where $u=\frac12\log(2q/p)$. The source scale $d_t$ satisfies $d_t^2=2^t f_t(a_0)$, $d_t^2\sim C_*2^t/\sqrt t$, $C_*=1/(a_0\sqrt{2\pi})$, and $B(d_t)=t+o(1)$. The uniform Gaussian limit theorem gives, whenever $u/\sqrt t\to\pm\zeta$,
+\[
+ 2^t f_t(u)/d_t^2\longrightarrow
+ \xi=\exp(-\zeta^2/(2a_0^2)).
+\]
+This convergence also holds uniformly over families of rays with the indicated uniform convergence. The maximal solvable rectangle area $P_t$ satisfies $P_t/d_t^2\to1$, and $d_{t-m}^2/d_t^2\to2^{-m}$ for fixed $m$. These facts are source inputs.
+ 
+Pass first to a subsequence with $\ell/\sqrt{\log_2 A}\to\zeta$ finite. If $t=T(h)$, the leaf count gives $t\ge\log_2 A$. The bounding rectangle fits by the source criterion at $t_0=\ceil{\log_2 A+\log_2\log_2 A}$ for all large $A$: $d_{t_0}^2/A\to\infty$, $ab=O(A)$, and its ray tends after scaling to $-\zeta$. Hence $t/\log_2 A\to1$. Put $r=\sqrt{a/b}$, and transform lengths on original row and column axes by factors $r^{-1},r$ respectively. The area is unchanged and each transformed total projection is $\sqrt{ab}$. When a leaf is transposed we still charge its rows and columns in original order.
+
+\paragraph{Weighted corner bound.} Suppose a diagram has a solving tree of depth $t$ and all inscribed rectangles in all leaves at depth $m$ have area at most $P>0$. Then
+\[
+ A\le2^mP+\sqrt P(a/r+rb).
+ \tag{1}
+\]
+Pad early leaves as needed. Each nonempty leaf has trimmed minimal box $p\times q$ in original order. Write $p'=p/r,q'=rq$ and let $s_x,s_y$ count incomplete rows and columns in the leaf. Its area is at most $P+\sqrt P(s_x/r+rs_y)$: if $q'\le\sqrt P$, full rows form a rectangle of area at most $P$ and incomplete rows cost at most $q\le\sqrt P/r$ apiece. The case $p'\le\sqrt P$ is symmetric. Otherwise every feasible cell in local indices $(i,j)$ satisfies $ij\le P$ by the inscribed prefix rectangle. Hence the entire transformed cell lies in the union of strips $x\le\sqrt P$ or $y\le\sqrt P$, whose area within the box is $\sqrt P(p'+q')-P$. Full rows have transformed total width at most $P/q'\le\sqrt P$, and full columns have transformed total height at most $P/p'\le\sqrt P$. The asserted leaf bound follows. Every incomplete row contains the last feasible cell of its original row: intersections with coordinate intervals contain a feasible and a following infeasible position, and trimming does not invalidate this. Distinct leaves are disjoint and charge each original row at most once, likewise each column. Summing proves (1).
+ 
+At $m=0$ use $P_t$. The transformed projection sum is $2\sqrt{ab}=O(\sqrt A)$, so (1) gives $A=O(P_t)=O(d_t^2)$ by the quadratic inequality for $\sqrt{A/P_t}$. Thus both transformed projections are $O(d_t)$ and $O(d_{t-1})$.
+
+\subsection{Necessary anisotropic area bound}
+Fix $m$ and truncate a solving tree at depth $m$. Every inscribed rectangle in a leaf is solvable in $t-m$, and its transformed side lengths divided by $d_{t-m}$ are bounded uniformly. For any fixed $0<\delta<\xi$, a rectangle with area at least $\delta d_{t-m}^2$ has both scaled side lengths bounded away from zero. Its physical log-aspect ray therefore satisfies $u/\sqrt{t-m}\to\pm\zeta$ uniformly: the scaling $r$ supplies the term $\pm\ell$ and the residual log ratio is bounded. The sign depends on orientation; the Gaussian is even. The source limit bounds its area by $(\xi+o(1))d_{t-m}^2$, and smaller rectangles also satisfy this. Apply (1) with that $P$, divide by $d_t^2$, and take the upper limit. The result is $\limsup A/d_t^2\le\xi+O(2^{-m/2})$ with a constant independent of $m$ (the projected sum is $O(d_t)$). Let $m\to\infty$. Thus
+\[
+ A\le(\xi+o(1))d_t^2. \tag{2}
+\]
+
+\subsection{Sufficient anisotropic area bound}
+We prove that, along sequences $t\to\infty$ with $\log r/\sqrt t\to\zeta$, transformed projections at most $C d_t$, and $A\le(1-\epsilon)\xi d_t^2$ for fixed $\epsilon>0$, the diagrams are solvable in $t$ for large $t$. Normalize the transformed coordinates by $d_t$. The resulting diagrams fit in $[0,C]^2$, have area at most $(1-\epsilon)\xi$, and cell sides are $1/(r d_t),r/d_t=o(1)$. We adapt Chen's finite-envelope construction (Lemma 7.3), controlling both physical scales.
+ 
+Take a fixed mesh $\delta>0$, $N=\ceil{C/\delta}$ and $X=N\delta$. Round the strip suprema of the decreasing height function upward to multiples of $\delta$. Excess area at most $2X\delta$ follows from telescoping height drops plus rounding. Monotone linear interpolation with successive endpoint heights $b_1,b_1,b_2,\ldots,b_N$ adds at most $X\delta$ and dominates the step envelope. Add a small positive $\rho(X-x)$ to make the height strictly decreasing; this costs $\rho X^2/2$. Choose $\delta$ then $\rho$ so the outer envelope $K$ has area at most $(1-2\epsilon/3)\xi$. There is a finite list of such envelopes, with a common Lipschitz bound $L>0$. On each use area measure augmented by $\eta\,dx$ on its decreasing boundary graph, where $\eta>0$ satisfies $\eta X\le\epsilon\xi/3$. The resulting total mass is at most $(1-\epsilon/3)\xi$. Vertical and horizontal lines have zero measure, by the strictly decreasing graph. Bisect this mass in the active coordinate, transposing upon a flip, to a common fixed depth $m$ chosen with $2^{-m}\xi\le2\eta^2/L$.
+
+Each resulting closed leaf is the intersection of $K$ with a rectangle, with mass $w\le2^{-m}(1-\epsilon/3)\xi$. It has a minimal bounding box of positive widths $p',q'$. The missing corner area, if the graph cuts off a corner with horizontal projection length $s$, is at most $Ls^2/2$: in the minimal box the graph enters from the top and exits the right boundary, and its downward deviation from the top is bounded by $L$ times horizontal distance from entry. The full-box case is $s=0$. The boundary graph contributes $\eta s$ to $w$; hence $s\le w/\eta\le2\eta/L$ and
+\[
+ p'q'\le w-\eta s+Ls^2/2\le w.
+\]
+Positive mass implies positive box widths, including leaves having boundary contribution. Over the finite envelope list and fixed bisection choices there are finitely many positive pairs.
+
+Return to actual integer ranks. Every continuous cut is a legal cut at a rank (possibly forced); candidates on a cut are assigned consistently. Physical bounding side counts are at most $\ceil{rd_t p'}+1$ and $\ceil{d_t q'/r}+1$, swapped if required. Both bounds diverge, the rounding error in area is $O(d_t(r+r^{-1})+1)=o(d_t^2)$, and the log-aspect rays of these bounding rectangles satisfy $u/\sqrt{t-m}\to\pm\zeta$ uniformly over the finite list. The rounded product is at most
+\[
+ (1-\epsilon/3)\xi 2^{-m}d_t^2+o(d_t^2)
+ \le (1-\epsilon/4)\xi d_{t-m}^2
+\]
+eventually. By the exact rectangle criterion and uniform Gaussian limit, each bounding rectangle is solvable in $t-m$ queries. Restriction to actual candidates yields a strategy of depth $t$. Empty leaves cause no difficulty.
+
+\subsection{Inversion and varying aspect}
+Apply sufficiency at time $t-1$ for the true minimum $t$; the projection and aspect hypotheses hold by the preceding bounds. If $A\le(1-\epsilon)\xi d_{t-1}^2$ along a subsequence for fixed $\epsilon>0$, this contradicts minimality. Together with (2) this gives
+\[
+ (\xi-o(1))d_{t-1}^2\le A\le(\xi+o(1))d_t^2.
+\]
+Since $B(d_t)=t+o(1)$ and $B$ changes by $\log_2 c+o(1)$ when its argument is multiplied by $\sqrt c$ for $c$ bounded away from zero and infinity, the inequalities become
+$t-1-o(1)\le B(\sqrt A)-\log_2\xi\le t+o(1)$.
+Shift the middle quantity by $o(1)$ into $(t-1,t]$, for example by projecting to $[t-1+1/t,t]$. This proves the asserted ceiling. For bounded varying $\ell/\sqrt{\log_2 A}$, every subsequence has a convergent subsubsequence, and the correction $-\log_2\xi$ is continuous in the limiting aspect. The distance to the admissible ceiling interval therefore tends to zero with the same variable quadratic shift. This completes the proof.
+
+\section*{Verification and scope}
+The mathematical arguments were independently reviewed by two nonauthors. A separate exact finite diagnostic enumerates all 2,713 integer partitions of areas $1$ through $20$ and tests the boundary comparison using the exact rank-cut recurrence. It also performs 13,565 rational weighted corner checks at five anisotropic scales. These finite checks support the derivations but do not replace their proofs. We do not solve Chen's separate distinct-part partition question or assert the exact additive asymptotic for $ab/A\to\infty$.
+\begin{thebibliography}{9}
+\bibitem{Chen} Chao Chen, \emph{Lapidary numbers, a Gaussian limit shape, and optimal search for hysteresis thresholds}, arXiv:2612.51101v1, December 31, 2026. \url{https://arxiv.org/abs/2612.51101v1}.
+\bibitem{HK} Jiun-Ting Huang and Young-Han Kim, \emph{Two-Way Token Passing Channels}, IEEE International Symposium on Information Theory (2021), Theorem 3 and Remark 2, DOI \href{https://doi.org/10.1109/ISIT45174.2021.9518224}{10.1109/ISIT45174.2021.9518224}. Primary text: \url{https://web.eng.ucsd.edu/~yhk/pdfs/isit2021a.pdf}.
+\end{thebibliography}
+\end{document}
