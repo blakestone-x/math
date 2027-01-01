@@ -345,3 +345,197 @@ CD.hall_strict {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Grou
 CD.orbit_residual_question_one :
   (∀ (G : Type) [inst : Group G] [inst_1 : Finite G], ¬CD.Quaternion G → CD.Bound G) ↔
     ∀ (G : Type) [inst : Group G] [inst_1 : Finite G], CD.OrbitResidual G → CD.Bound G
+'CD.fiber_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.root_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.prime_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.frobenius_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.root_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.units_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.divisor_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.cyclic_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.all_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.strict_of_large_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.fixed_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.tight_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.tight_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.universal_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.universal_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.universal_crossings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.count_cyclic_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.two_cyclic_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.scarce_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.general_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.dual_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.missed_center_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.center_retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.restriction_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.center_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.hall_unrestricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.universal_residual_question_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CD.UniversalResidual : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] =>
+  CD.OrbitResidual G ∧
+    3 ≤ (CD.cyclicMax G).card ∧
+      (¬Group.IsNilpotent G →
+        ∀ (N : Subgroup G) [inst_2 : N.Normal] [inst_3 : Group.IsNilpotent ↥N],
+          (∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N) →
+            (CD.misses N).card + 2 < CD.target ↥N ∧
+              (CD.Maximal N →
+                CD.Bound ↥N →
+                  ∃ U ≤ N, CD.Maximal U ∧ ¬N ⊓ CD.C N ≤ U ∧ ¬(Nat.card ↥(Subgroup.center ↥N)).Coprime N.index))
+CD.fiber_size {G : Type} [Group G] [Finite G] {a b : ℕ} (co : a.Coprime b) {y : G} (hy : y ^ b = 1) :
+  (CD.powFiber a y).card = (CD.roots (↥(Subgroup.centralizer {y})) a).card
+CD.separate {G : Type} [Group G] [Finite G] {a b : ℕ} (co : a.Coprime b)
+  (step :
+    ∀ y ∉ Subgroup.center G,
+      a.gcd (Nat.card ↥(Subgroup.centralizer {y})) ∣ (CD.roots (↥(Subgroup.centralizer {y})) a).card) :
+  ∃ u, a.gcd (Nat.card G) ∣ u ∧ (CD.roots G (a * b)).card = (CD.zroots G b).card * (CD.roots G a).card + u
+CD.root_formula (G : Type) [Group G] [Finite G] (a : ℕ) :
+  (CD.roots G a).card = ∑ U ∈ CD.cycDiv G a, (Nat.card ↥U).totient
+CD.prime_roots (G : Type) [Group G] [Finite G] {p : ℕ} (hp : Nat.Prime p) (r : ℕ) :
+  (p ^ r).gcd (Nat.card G) ∣ (CD.roots G (p ^ r)).card
+CD.frobenius_roots (G : Type) [Group G] [Finite G] (m : ℕ) (hm : 0 < m) : m.gcd (Nat.card G) ∣ (CD.roots G m).card
+CD.root_lower (G : Type) [Group G] [Finite G] {m : ℕ} (d : m ∣ Nat.card G) : m ≤ (CD.roots G m).card
+CD.units_weight {m d : ℕ} [NeZero m] (hd : d ∣ m) : (∑ u, if d ∣ CD.fixedDiv u then d.totient else 0) = m.totient
+CD.divisor_average (m : ℕ) [NeZero m] : ∑ u, CD.fixedDiv u = CD.tau m * m.totient
+CD.cyclic_average (G : Type) [Group G] [Finite G] (m : ℕ) [NeZero m] :
+  ∑ u, (CD.roots G (CD.fixedDiv u)).card = (CD.cycDiv G m).card * m.totient
+CD.all_enough (G : Type) [Group G] [Finite G] : CD.Enough G
+CD.strict_of_large_roots {G : Type} [Group G] [Finite G] {m : ℕ} [NeZero m] (hm : m ∣ Nat.card G) (u : (ZMod m)ˣ)
+  (big : CD.fixedDiv u < (CD.roots G (CD.fixedDiv u)).card) : CD.tau m < (CD.cycDiv G m).card
+CD.fixed_unit {n t b : ℕ} [NeZero n] (ord : t * b = n) (co : t.Coprime b) :
+  ∃ u, t ∣ CD.fixedDiv u ∧ CD.fixedDiv u ∣ 2 * t
+CD.tight_roots {G : Type} [Group G] [Finite G] {t b : ℕ} (small : (CD.cyclics ⊤).card ≤ CD.target G)
+  (ord : t * b = Nat.card G) (co : t.Coprime b) : (CD.roots G t).card ≤ t
+CD.tight_nilpotent {G : Type} [Group G] [Finite G] (small : (CD.cyclics ⊤).card ≤ CD.target G) : Group.IsNilpotent G
+CD.universal_strict (G : Type) [Group G] [Finite G] (nc : ¬IsCyclic G) : CD.target G < (CD.cyclics ⊤).card
+CD.universal_weights {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] :
+  CD.target G ≤ CD.totalWeight (G ⧸ N) (Nat.card ↥N) ∧
+    (¬IsCyclic (G ⧸ N) → CD.target G < CD.totalWeight (G ⧸ N) (Nat.card ↥N))
+CD.universal_crossings {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent ↥N] :
+  CD.target G ≤ CD.target ↥N + (CD.crossings N).card ∧
+    (¬IsCyclic (G ⧸ N) ∨ ¬Group.IsNilpotent G → CD.target G < CD.target ↥N + (CD.crossings N).card)
+CD.count_cyclic_max (G : Type) [Group G] [Finite G] : (CD.cyclics ⊤).card ≤ CD.delta G + (CD.cyclicMax G).card
+CD.two_cyclic_max (G : Type) [Group G] [Finite G] (h : (CD.cyclicMax G).card ≤ 2) : CD.Bound G
+CD.scarce_strict (G : Type) [Group G] [Finite G] (hs : CD.Scarce G) (nc : ¬IsCyclic G) : CD.target G ≤ CD.delta G
+CD.general_step {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Group.IsNilpotent ↥N]
+  (nn : ¬Group.IsNilpotent G) (capt : ∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N)
+  (localCount : CD.target ↥N ≤ (CD.misses N).card + 2) : CD.Bound G
+CD.dual_index {G : Type} [Group G] [Finite G] {U V : Subgroup G} (mu : CD.Maximal U) (mv : CD.Maximal V) (uv : U ≤ V) :
+  U.relindex V = (CD.C V).relindex (CD.C U)
+CD.missed_center_index {G : Type} [Group G] [Finite G] {N U : Subgroup G} (mx : CD.Maximal N) (mu : CD.Maximal U) :
+  (U ⊓ (N ⊓ CD.C N)).relindex (N ⊓ CD.C N) ∣ N.index
+CD.center_retained {G : Type} [Group G] [Finite G] {N U : Subgroup G} (mx : CD.Maximal N) (mu : CD.Maximal U)
+  (cp : (Nat.card ↥(Subgroup.center ↥N)).Coprime N.index) : N ⊓ CD.C N ≤ U
+CD.restriction_count {G : Type} [Group G] [Finite G] {N : Subgroup G} (mx : CD.Maximal N)
+  (keep : ∀ U ≤ N, CD.Maximal U → N ⊓ CD.C N ≤ U) : CD.delta ↥N ≤ (CD.misses N).card
+CD.center_transfer {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Group.IsNilpotent ↥N]
+  (mx : CD.Maximal N) (capt : ∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N)
+  (cp : (Nat.card ↥(Subgroup.center ↥N)).Coprime N.index) (bn : CD.Bound ↥N) :
+  CD.Bound G ∧ (¬Group.IsNilpotent G → CD.target G ≤ CD.delta G)
+CD.hall_unrestricted {G : Type} [Group G] [Finite G] {N : Subgroup G} [N.Normal] [Group.IsNilpotent ↥N]
+  (mx : CD.Maximal N) (sc : CD.C N ≤ N) (cp : (Nat.card ↥N).Coprime N.index) (bn : CD.Bound ↥N) :
+  CD.Bound G ∧ (¬Group.IsNilpotent G → CD.target G ≤ CD.delta G)
+CD.universal_residual_question_one :
+  (∀ (G : Type) [inst : Group G] [inst_1 : Finite G], ¬CD.Quaternion G → CD.Bound G) ↔
+    ∀ (G : Type) [inst : Group G] [inst_1 : Finite G], CD.UniversalResidual G → CD.Bound G
+'CD.normal_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.maximizer_relindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.maximize_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.core_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.core_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.join_image_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.join_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.largest_nilpotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.Envelope.capture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.envelope_of_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.Envelope.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.normal_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.small_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.larger_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.Envelope.extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.quaternion_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.count_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.Envelope.quaternion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.shared_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.two_cases_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.two_cases_question_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CD.Envelope : {G : Type} → [inst : Group G] → Subgroup G → Prop :=
+fun {G} [Group G] N =>
+  CD.Maximal N ∧
+    Group.IsNilpotent ↥N ∧
+      N.Normal ∧ (∀ (U : Subgroup G), Group.IsNilpotent ↥U → CD.Maximal U → U ≤ N) ∧ ∀ (e : G ≃* G), e.mapSubgroup N = N
+def CD.SharedCenter : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] =>
+  ¬Group.IsNilpotent G ∧
+    ∃ N,
+      CD.Envelope N ∧
+        N < ⊤ ∧
+          ¬CD.Quaternion ↥N ∧
+            CD.Bound ↥N ∧
+              (CD.misses N).card + 2 < CD.target ↥N ∧
+                ¬(Nat.card ↥(Subgroup.center ↥N)).Coprime N.index ∧ ∃ V ≤ N, CD.Maximal V ∧ ¬N ⊓ CD.C N ≤ V
+def CD.LongPrime : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] =>
+  ∃ p a,
+    Nat.Prime p ∧
+      Nat.card G = p ^ a ∧
+        5 ≤ a ∧
+          IsCyclic ↥(Subgroup.center G) ∧
+            ¬CD.CentralCommutators G ∧
+              CD.Obstruction G p ∧
+                (∀ (X : Subgroup G), IsCyclic ↥X → Nat.card ↥X ≠ p ^ (a - 1)) ∧
+                  ∃ X, IsCyclic ↥X ∧ CD.Maximal X ∧ p ^ 2 < Nat.card ↥X
+def CD.TwoCases : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] =>
+  CD.Remaining G ∧
+    3 ≤ (CD.cyclicMax G).card ∧
+      ¬IsZGroup G ∧
+        (∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∑ p ∈ S, (CD.outside G p).card + 1 < CD.target G) ∧
+          (CD.LongPrime G ∨ CD.SharedCenter G)
+CD.normal_step {G : Type} [Group G] [Finite G] {K U : Subgroup G} (mu : CD.Maximal U) (uk : U < K) :
+  ∃ B, U ≤ B ∧ B < K ∧ CD.Maximal B ∧ (B.subgroupOf K).Normal
+CD.maximizer_relindex {G : Type} [Group G] [Finite G] {K U : Subgroup G} (mu : CD.Maximal U) (uk : U ≤ K)
+  (R : Subgroup G) : R.relindex U ∣ R.relindex K
+CD.maximize_index {G : Type} [Group G] [Finite G] {U : Subgroup G} (mu : CD.Maximal U) (R : Subgroup G) :
+  R.relindex U ∣ R.index
+CD.core_index {G : Type} [Group G] [Finite G] {U : Subgroup G} {p : ℕ} (mu : CD.Maximal U) [Group.IsNilpotent ↥U]
+  [Fact (Nat.Prime p)] (P : Sylow p G) : ¬p ∣ (↑P).normalCore.relindex U
+CD.core_criterion {G : Type} [Group G] [Finite G] {U : Subgroup G}
+  (indices : ∀ (p : ℕ), Fact (Nat.Prime p) → ∀ (P : Sylow p G), ¬p ∣ (↑P).normalCore.relindex U) : Group.IsNilpotent ↥U
+CD.join_image_dvd {G : Type} [Group G] [Finite G] {U V : Subgroup G} (mu : CD.Maximal U) (mv : CD.Maximal V)
+  (R : Subgroup G) [R.Normal] : R.relindex (U ⊔ V) ∣ R.relindex U * R.relindex V
+CD.join_nilpotent {G : Type} [Group G] [Finite G] {U V : Subgroup G} (mu : CD.Maximal U) (mv : CD.Maximal V)
+  [Group.IsNilpotent ↥U] [Group.IsNilpotent ↥V] : Group.IsNilpotent ↥(U ⊔ V)
+CD.largest_nilpotent {G : Type} [Group G] [Finite G] {U : Subgroup G} (mu : CD.Maximal U) [Group.IsNilpotent ↥U] :
+  ∃ N, CD.Envelope N
+CD.Envelope.capture {G : Type} [Group G] {U : Subgroup G} (h : CD.Envelope U) (V : Subgroup G) (cy : IsCyclic ↥V)
+  (mv : CD.Maximal V) : V ≤ U
+CD.envelope_of_many {G : Type} [Group G] [Finite G] (many : 0 < (CD.cyclicMax G).card) : ∃ N, CD.Envelope N
+CD.Envelope.estimate {G : Type} [Group G] [Finite G] {U : Subgroup G} (h : CD.Envelope U) (nn : ¬Group.IsNilpotent G) :
+  CD.target G + (CD.misses U).card < CD.target ↥U + CD.delta G
+CD.normal_two {G : Type} [Group G] {N : Subgroup G} [N.Normal] (two : Nat.card ↥N = 2) : N ≤ Subgroup.center G
+CD.small_center {G : Type} [Group G] {N : Subgroup G} [N.Normal] (two : Nat.card ↥(Subgroup.center ↥N) = 2) :
+  N ⊓ CD.C N ≤ Subgroup.center G
+CD.larger_nil {G : Type} [Group G] {N : Subgroup G} [Group.IsNilpotent ↥N] (out : ¬CD.C N ≤ N) :
+  ∃ D, N < D ∧ Group.IsNilpotent ↥D
+CD.Envelope.extra {G : Type} [Group G] [Finite G] {N : Subgroup G} (h : CD.Envelope N) (nn : ¬Group.IsNilpotent G)
+  (nc : ¬IsCyclic ↥N) (two : Nat.card ↥(Subgroup.center ↥N) = 2) : ∃ D, ¬D ≤ N ∧ ¬IsCyclic ↥D ∧ ¬CD.Maximal D
+CD.quaternion_center {G : Type} [Group G] (q : CD.Quaternion G) : Nat.card ↥(Subgroup.center G) = 2
+CD.count_extra {G : Type} [Group G] [Finite G] {N D : Subgroup G}
+  (cap : ∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → U ≤ N) (out : ¬D ≤ N) (nc : ¬IsCyclic ↥D)
+  (om : ¬CD.Maximal D) : (CD.misses N).card + (CD.crossings N).card + 1 ≤ CD.delta G
+CD.Envelope.quaternion {G : Type} [Group G] [Finite G] {N : Subgroup G} (h : CD.Envelope N) (nn : ¬Group.IsNilpotent G)
+  (q : CD.Quaternion ↥N) : CD.Bound G
+CD.shared_center {G : Type} [Group G] [Finite G] (nn : ¬Group.IsNilpotent G) (bad : ¬CD.Bound G)
+  (smaller :
+    ∀ (X : Type) [inst : Group X] [inst_1 : Finite X], Nat.card X < Nat.card G → ¬CD.Quaternion X → CD.Bound X) :
+  CD.SharedCenter G
+CD.two_cases_minimal {G : Type} [Group G] [Finite G] (nq : ¬CD.Quaternion G) (bad : ¬CD.Bound G)
+  (smaller :
+    ∀ (X : Type) [inst : Group X] [inst_1 : Finite X], Nat.card X < Nat.card G → ¬CD.Quaternion X → CD.Bound X) :
+  CD.TwoCases G
+CD.two_cases_question_one :
+  (∀ (G : Type) [inst : Group G] [inst_1 : Finite G], ¬CD.Quaternion G → CD.Bound G) ↔
+    ∀ (G : Type) [inst : Group G] [inst_1 : Finite G], CD.TwoCases G → CD.Bound G

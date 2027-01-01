@@ -50,9 +50,9 @@ The [higher-power argument](LongFactors.lean) proves Question 1 for every finite
 
 The generic inequality **CD.quotient_weights** assumes the [Jafari–Madadi count](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002285003) for the quotient, explicitly printed as **CD.Enough**. **CD.strict_weights** also assumes strictness for the full cyclic count. [NilWeights.lean](NilWeights.lean) discharges both conditions for every nilpotent quotient by prime-power chains and coprime products. Thus **CD.nilpotent_quotient_weights** is unconditional for a normal kernel and a nilpotent quotient, even when the ambient group is nonnilpotent. It includes the strict inequality for a noncyclic quotient.
 
-## Actual lifts and solvable quotients
+## Actual lifts and arbitrary quotients
 
-The [proof guide](Counting.md) gives the mathematical argument and links each step to the Lean source. The latest replay covers **42 proof modules plus the audit, 5,383 lines**. All 104 dependency reports use only standard Lean axioms.
+The [proof guide](Counting.md) gives the mathematical argument and links each step to the Lean source. The latest replay covers **48 proof modules plus the audit, 6,562 lines**. All 153 dependency reports use only standard Lean axioms.
 
 | Module | What Lean checks |
 | --- | --- |
@@ -61,15 +61,23 @@ The [proof guide](Counting.md) gives the mathematical argument and links each st
 | [Soluble](Soluble.lean) | Lower bounds for all selected cyclic counts by induction on solvable groups. Question 1 follows when at most one cyclic subgroup maximizes. |
 | [HallBound](HallBound.lean) | The actual outside count for solvable quotients, transfer of the bound from a self-centralizing normal nilpotent Hall maximizer with solvable quotient, and the class-two theorem with no nilpotence instance required. |
 | [StrictCount](StrictCount.lean) | The Richards strict cyclic count for every noncyclic solvable group and the strict outside count for noncyclic solvable quotients. |
-| [Orbit](Orbit.lean) | Strictness for cyclic quotients of nonnilpotent groups, the combined strict outside theorem, the Hall transfer with strictness, and the final residual equivalence. |
+| [Orbit](Orbit.lean) | Strictness for cyclic quotients of nonnilpotent groups, the combined strict outside theorem, the Hall transfer with strictness, and an intermediate residual equivalence. |
+| [Roots](Roots.lean) | Frobenius's divisibility theorem for roots of unity in every finite group, by induction on centralizers. |
+| [Average](Average.lean) | Menon's identity and the Jafari–Madadi cyclic subgroup count at every divisor by averaging over units. |
+| [Universal](Universal.lean) | Richards' strict inequality, the strict outside count with arbitrary quotient and Question 1 for every finite group with at most two cyclic maximizers. |
+| [CenterTransfer](CenterTransfer.lean) | The center index obstruction, the transfer theorem for arbitrary quotients and an intermediate reduction. |
+| [Envelope](Envelope.lean) | Subnormality by successive normal steps, relative index divisibility, closure under joins and the largest nilpotent maximizer. |
+| [SmallCenter](SmallCenter.lean) | An extra noncyclic omission, the quaternion kernel case and the final two-case reduction. |
 
-The scope of **CD.strict_crossings** is all nonnilpotent finite groups with a nilpotent normal subgroup and solvable quotient. For a cyclic quotient, the proof selects a moving $p$-element and shows that the relevant centralizer index is at least three by an action on a normal Hall subgroup. The nonnilpotent reduction **CD.nonnilpotent_step** assumes that all cyclic maximizers lie in the chosen kernel and that its ambient omissions are at least $\tau(|N|)-2$.
+**CD.universal_crossings** proves $c(G,N)\ge\tau(|G|)-\tau(|N|)$ for every finite group $G$ and nilpotent normal subgroup $N$. Here $c(G,N)$ counts cyclic subgroups not contained in $N$. The inequality is strict if $G$ is nonnilpotent or $G/N$ is noncyclic. This removes the solvability restriction of **CD.strict_crossings**. The proof for a cyclic quotient uses the action of a moving $p$-element on a normal Hall subgroup.
+
+**CD.general_step** gives the divisor bound for nonnilpotent $G$ if all cyclic maximizers lie in $N$ and the number of ambient omissions inside $N$ is at least $\tau(|N|)-2$. **CD.center_transfer** instead assumes that $N$ maximizes, contains all cyclic maximizers, satisfies the divisor bound, and has center of order coprime to $[G:N]$. Then $G$ satisfies the bound, strictly for nonnilpotent $G$. The [proof guide](Counting.md) details the difference between counting crossings and counting actual omissions.
 
 ## What remains
 
 **CD.nilpotent_of_local** proves the nilpotent classification assuming **CD.LocalGap G**. The latter quantifies over embedded nonabelian groups of prime-power order other than $Q_8$ with at least two cyclic maximizers. It requires $\delta(P)\ge a+1$ from Theorem 1.3 for these groups. The stronger classification of equality at $a+1$ is also outside the formal proof. This is the substantial unformalized part of Sections 2–4. The paper handles it with the earlier two-omission lemma, saturation of the cyclic chain and the order-four argument.
 
-**CD.question_one_reduction** proves an equivalence. To obtain the unconditional general bound it remains to prove the right-hand side for **CD.Remaining**. A minimal counterexample must be nonabelian, cannot split as a nontrivial coprime direct product, cannot have order $pq$ for distinct primes, and must be either nonnilpotent or a prime-power group with cyclic center and at least two cyclic maximizers. The later modules prove the quotient count in the solvable range and a conditional assembly step.
+**CD.question_one_reduction** proves an equivalence. To obtain the unconditional general bound it remains to prove the right-hand side for **CD.Remaining**. A minimal counterexample must be nonabelian, cannot split as a nontrivial coprime direct product, cannot have order $pq$ for distinct primes, and must be either nonnilpotent or a prime-power group with cyclic center and at least two cyclic maximizers. The later modules prove the strict cyclic crossing count without any solvability assumption and a conditional assembly step.
 
 **CD.refined_reduction** further narrows Question 1. The remaining groups must fail the sufficient numerical criterion of **CD.bound_from_outside** for every finite set of primes. They cannot have order $p^2q$ for distinct primes. In the nilpotent case they must be of prime-power order divisible by a prime cube and exhibit **CD.Obstruction**. This names a largest maximizing cyclic subgroup, a maximal cyclic overgroup and an index-$p$ step above it having at most one omission. Lean verifies the constraints on all crossing subgroups printed in the report. The two-cyclic-factor argument at higher orders remains to be checked. The newer square-maximizer argument below handles the exceptional order-four case for the lower bound.
 
@@ -79,7 +87,7 @@ An intermediate equivalence is **CD.residual_question_one**. In addition to **CD
 
 **CD.large_residual_question_one** adds a necessary cyclic maximizer of order greater than $p^2$ to the prime-power branch. The smaller cyclic maximizers no longer need a separate exception in the lower-bound formalization. The proof in **CD.square_max_bound** counts above a maximizing nonabelian subgroup of order $p^3$. It does not use the higher cyclic-factor lemma. **CD.nilpotent_power_range** applies to a group with no element of order $p^3$ whenever $p^5$ divides the group order, for every prime $p$, subject to nilpotence and the quaternion exception. The range restriction and final reduction are printed in the report.
 
-A general prime-power obstruction can still involve a pair whose commutator is noncentral. The cyclic count for arbitrary nonsolvable quotients and the general comparison with omitted subgroups still need a Lean proof. The actual lift construction already works without solvability. The final reduction is **CD.orbit_residual_question_one**. The new [minimum paper](../minimum.pdf) is a mathematical argument. It is not part of the kernel claim.
+**CD.two_cases_question_one** is the final equivalence. A minimal counterexample must have at least three cyclic maximizers. **CD.LongPrime** retains the higher-order prime-power case with noncentral commutators. **CD.SharedCenter** retains a nonnilpotent case in which a proper largest nilpotent maximizer $N$ satisfies the bound on its own, yet has fewer than $\tau(|N|)-2$ ambient omissions. In this case $N$ is not $Q_8$, some ambient maximizer inside $N$ misses part of $Z(N)$, and $|Z(N)|$ shares a prime with $[G:N]$. The [proof guide](Counting.md) explains the construction, the two remaining tasks and a [computed center loss](../kernel-examples.txt). The [minimum paper](../minimum.pdf) is a mathematical argument and remains outside the kernel claim.
 
 The complete excess classification, the general structural step bounds and the fixed-deficit corollary remain outside this formalization. An axiom check alone cannot discharge a theorem's explicit hypotheses. The reductions are deliberately labeled and printed in [Audit.lean](Audit.lean). None is an unconditional Lean proof of the full problem.
 

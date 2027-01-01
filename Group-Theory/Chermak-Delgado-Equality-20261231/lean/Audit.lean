@@ -3,6 +3,8 @@ import LongFactors
 import NilWeights
 import HallBound
 import Orbit
+import CenterTransfer
+import SmallCenter
 #print axioms CD.delta_prod
 #print axioms CD.cyclic_count
 #print axioms CD.abelian_classification
@@ -191,3 +193,106 @@ import Orbit
 #check CD.nonnilpotent_step
 #check CD.hall_strict
 #check CD.orbit_residual_question_one
+#print axioms CD.fiber_size
+#print axioms CD.separate
+#print axioms CD.root_formula
+#print axioms CD.prime_roots
+#print axioms CD.frobenius_roots
+#print axioms CD.root_lower
+#print axioms CD.units_weight
+#print axioms CD.divisor_average
+#print axioms CD.cyclic_average
+#print axioms CD.all_enough
+#print axioms CD.strict_of_large_roots
+#print axioms CD.fixed_unit
+#print axioms CD.tight_roots
+#print axioms CD.tight_nilpotent
+#print axioms CD.universal_strict
+#print axioms CD.universal_weights
+#print axioms CD.universal_crossings
+#print axioms CD.count_cyclic_max
+#print axioms CD.two_cyclic_max
+#print axioms CD.scarce_strict
+#print axioms CD.general_step
+#print axioms CD.dual_index
+#print axioms CD.missed_center_index
+#print axioms CD.center_retained
+#print axioms CD.restriction_count
+#print axioms CD.center_transfer
+#print axioms CD.hall_unrestricted
+#print axioms CD.universal_residual_question_one
+#print CD.UniversalResidual
+#check CD.fiber_size
+#check CD.separate
+#check CD.root_formula
+#check CD.prime_roots
+#check CD.frobenius_roots
+#check CD.root_lower
+#check CD.units_weight
+#check CD.divisor_average
+#check CD.cyclic_average
+#check CD.all_enough
+#check CD.strict_of_large_roots
+#check CD.fixed_unit
+#check CD.tight_roots
+#check CD.tight_nilpotent
+#check CD.universal_strict
+#check CD.universal_weights
+#check CD.universal_crossings
+#check CD.count_cyclic_max
+#check CD.two_cyclic_max
+#check CD.scarce_strict
+#check CD.general_step
+#check CD.dual_index
+#check CD.missed_center_index
+#check CD.center_retained
+#check CD.restriction_count
+#check CD.center_transfer
+#check CD.hall_unrestricted
+#check CD.universal_residual_question_one
+#print axioms CD.normal_step
+#print axioms CD.maximizer_relindex
+#print axioms CD.maximize_index
+#print axioms CD.core_index
+#print axioms CD.core_criterion
+#print axioms CD.join_image_dvd
+#print axioms CD.join_nilpotent
+#print axioms CD.largest_nilpotent
+#print axioms CD.Envelope.capture
+#print axioms CD.envelope_of_many
+#print axioms CD.Envelope.estimate
+#print axioms CD.normal_two
+#print axioms CD.small_center
+#print axioms CD.larger_nil
+#print axioms CD.Envelope.extra
+#print axioms CD.quaternion_center
+#print axioms CD.count_extra
+#print axioms CD.Envelope.quaternion
+#print axioms CD.shared_center
+#print axioms CD.two_cases_minimal
+#print axioms CD.two_cases_question_one
+#print CD.Envelope
+#print CD.SharedCenter
+#print CD.LongPrime
+#print CD.TwoCases
+#check CD.normal_step
+#check CD.maximizer_relindex
+#check CD.maximize_index
+#check CD.core_index
+#check CD.core_criterion
+#check CD.join_image_dvd
+#check CD.join_nilpotent
+#check CD.largest_nilpotent
+#check CD.Envelope.capture
+#check CD.envelope_of_many
+#check CD.Envelope.estimate
+#check CD.normal_two
+#check CD.small_center
+#check CD.larger_nil
+#check CD.Envelope.extra
+#check CD.quaternion_center
+#check CD.count_extra
+#check CD.Envelope.quaternion
+#check CD.shared_center
+#check CD.two_cases_minimal
+#check CD.two_cases_question_one

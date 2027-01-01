@@ -61,6 +61,23 @@ The first screen uses $m^*\ge |P||Z(P)|$. The second uses also the largest cycli
 
 The [integer sieve](tie-search.py) checks the score formula at every order through one million with two or more eligible primes. It finds [two ties](tie-search.txt), at 614,400 with deficit 223 and 819,200 with deficit 127. In both cases the winning primes are 2 and 5. These statements about large orders are conditional on Theorem 7.1. The sieve does no group enumeration. Its columns give the order, prime factorization as pairs, least score and winning primes.
 
+## Further material for review
+
+The [formal proof guide](lean/Counting.md) identifies the two remaining Lean cases for Question 1. The strict outside count covers arbitrary finite quotients. The new [short note](center-loss.pdf) is a separate mathematical test of a proposed strengthening of the internal count. Its assertion is that the internal count can fail by $r-1$, including for solvable groups. It does not challenge the global divisor bound.
+
+For the note, verify the constraint on projections of a maximizing subgroup and its centralizer into the permutation group of the factors. If one projection acts nontrivially, the other subgroup cannot contain a full coordinate of the base. For an intermediate subproduct both projections must therefore act trivially, and equality of measures forces both projected orders to be $|A|$. This step rules out extra maximizers. Compare the chain and cube constructions of [An, Brennan, Qu and Wilcox](https://arxiv.org/abs/1307.0353) and the direct product argument of Brewster and Wilcox. The point of this example is the difference between internal and ambient deficits at the largest nilpotent maximizer. No claim of priority for the lattice shape is made.
+
+~~~sh
+pdflatex -halt-on-error -no-shell-escape center-loss.tex
+pdflatex -halt-on-error -no-shell-escape center-loss.tex
+gap -q -A -b -r -T --quitonbreak center-loss.g </dev/null > actual-loss.txt
+diff -u center-loss.txt actual-loss.txt
+gap -q -A -b -r -T --quitonbreak kernel-examples.g </dev/null > actual-kernel.txt
+diff -u kernel-examples.txt actual-kernel.txt
+~~~
+
+The [loss calculation](center-loss.g) uses permutation groups. The multiplier permutation is inverted to implement the displayed presentation with GAP's right action convention. An initial run without inversion failed the presentation test at $(p,r)=(2,2)$. The script retains the assertion. The [output columns](center-loss.txt) give $p,r,d$, group order, maximum measure and number of maximizers for the metacyclic factor, predicted maximum measure for the full group, number of candidates whose measures were checked, and the number of ambient omissions in $A$. The factor search is exhaustive. The full-group computation checks the listed subgroups and all subgroups of $A$. The exclusion of other maximizing subgroups in $G$ is by proof. The [additional examples](kernel-examples.txt) instead enumerate all subgroup classes and are explained at the end of the proof guide.
+
 ## Next structural question
 
 What is the exact minimum at fixed order when every cyclic subgroup has index at least $p^2$? The present proof gives a strict lower bound in this class. It loses information by using only a uniform cap on orders outside the first extension and by discarding possible additional noncyclic omissions. A useful first comparison is between groups with cyclic subgroups of index $p^2$ and those with no such subgroup.

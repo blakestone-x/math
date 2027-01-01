@@ -5,7 +5,7 @@ build="$(mktemp -d)"
 trap 'rm -rf "$build"' EXIT
 export LEAN_PATH="$build${LEAN_PATH:+:$LEAN_PATH}"
 lean --version
-for module in Deficit CyclicCase QuaternionCase SylowSplit PrimeCase Classification Lattice TwoPrimes QuestionOne Gap Chain ThinStep Restriction Outside CubeFree P2Q Refined Factors QRecognition SmallFactors SetProduct PrimeCube FourthFree CyclicIndex PrimeFourth ZBound ZGap ZSharp ZClass FifthFree SquareMax PowerRange FourthLevel LongFactors Weights NilWeights HallPart Lifts Soluble HallBound StrictCount Orbit; do
+for module in Deficit CyclicCase QuaternionCase SylowSplit PrimeCase Classification Lattice TwoPrimes QuestionOne Gap Chain ThinStep Restriction Outside CubeFree P2Q Refined Factors QRecognition SmallFactors SetProduct PrimeCube FourthFree CyclicIndex PrimeFourth ZBound ZGap ZSharp ZClass FifthFree SquareMax PowerRange FourthLevel LongFactors Weights NilWeights HallPart Lifts Soluble HallBound StrictCount Orbit Roots Average Universal CenterTransfer Envelope SmallCenter; do
     echo "Checking $module"
     lean --trust=0 -DwarningAsError=true -o "$build/$module.olean" "$module.lean"
 done
