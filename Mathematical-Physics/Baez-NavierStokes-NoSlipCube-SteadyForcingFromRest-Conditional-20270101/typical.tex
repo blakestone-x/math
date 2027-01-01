@@ -1,0 +1,664 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.22in,top=.98in,bottom=1in,headheight=15pt,headsep=21pt,footskip=33pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,xcolor,enumitem,fancyhdr,needspace,booktabs}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,41,59}
+\definecolor{teal}{RGB}{0,99,104}
+\definecolor{muted}{RGB}{75,92,109}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={High-probability breakdown in a randomly started no-slip cube},pdfauthor={Blake Stone mathematics project | Codex research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}NAVIER--STOKES\quad / \quad CONDITIONAL RESULT}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}The joint Gaussian experiment}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Blake Stone mathematics project\quad $\cdot$\quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1.1em}
+\setlist{nosep,leftmargin=1.65em,topsep=4pt}
+\allowdisplaybreaks[2]
+\emergencystretch=1.5em
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hyp}[thm]{Hypothesis}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ct}{C_{c,\sigma}^\infty}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xto}{\longrightarrow}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\proofstep}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\sechead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\par\smallskip}
+\newcommand{\opdist}{\operatorname{dist}_4}
+\newcommand{\normfour}[1]{\|#1\|_4}
+\newcommand{\old}{\textup{[S]}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\e}{\mathrm e}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Sol}{L^2_\sigma}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ul}[2]{[#1]_{#2}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\M}{\mathcal M}
+\newcommand{\W}{\mathcal W}
+\newcommand{\X}{\mathcal X}
+\newcommand{\ppr}{\textup{[P]}}
+\newcommand{\simul}{\textup{[M]}}
+\newcommand{\proj}{\operatorname{Pr}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\diam}{\operatorname{diam}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\textbf{MATHEMATICAL PHYSICS}\qquad CONDITIONAL RESULT\hfill 1 JANUARY 2027}
+\par\vspace{8pt}\hrule height .8pt\vspace{14pt}
+\noindent{\color{ink}\raggedright\fontsize{19.3}{23.3}\selectfont\bfseries
+High-probability breakdown in a\\[2pt]
+randomly started no-slip cube\par}
+\vspace{5pt}
+\noindent{\small\sffamily\color{muted}Blake Stone mathematics project\quad / \quad AI-generated with OpenAI Codex}
+\par\medskip
+\sechead{Abstract}
+\noindent
+John Baez asked whether almost every finite Gaussian draw of an initial velocity and a steady force on a no-slip cube is regular for every viscosity. We propose a much stronger negative answer than a positive-probability counterevent. Assume a compact stable returning family in whole-space $L^4$, as in OpenAI's Paper V. There is a deterministic sequence of viscosities $\nu_N=\kappa N^{1/6}\sqrt{\log N}$ for which the probability of finite-time breakdown tends to one. The first loss time is between two positive constants times $N^{-5/6}/\sqrt{\log N}$ with summably small exceptional probabilities. This result allows the viscosity to depend on $N$, never on the draw.
+
+The main analytical issue is to shield a rare local initial pattern from a large random exterior. We give uniform local energy bounds up to the first loss on expanding cubes, including near corners. At candidate sites it then suffices to control the launch on one fixed ball in rescaled coordinates. There are order $N$ opportunities, and Gaussian concentration replaces independence between them.
+
+\section{What is random and what is fixed}
+Let $D$ be a fixed open cube of side $L_0$ in $\R^3$, and $e_j$ a real orthonormal basis of solenoidal Dirichlet Stokes eigenvectors in order of nondecreasing eigenvalue. In Baez's experiment \cite{B} use
+\[
+ a_N=\sum_{j=1}^N \xi_j e_j,\qquad
+ g_N=\sum_{j=1}^N \zeta_j e_j ,
+\]
+with independent standard real Gaussians in both lists. Evolve the \emph{full} system
+\begin{equation}\label{ns}
+ \partial_t u-\nu\Delta u+(u\cdot\nabla)u+\nabla p=g_N,\qquad
+ \divg u=0,\qquad u(0)=a_N,\qquad u|_{\partial D}=0 .
+\end{equation}
+Write $T_N(\nu)$ for the maximal lifetime of a mild solution continuous into $L^4$. The force is frozen in time. We allow any choice of orthonormal basis within equal eigenvalues.
+\clearpage
+
+\begin{thm}[The joint experiment]\label{main}
+Assume the uniform return hypothesis below. There exists $\kappa_*>0$ such that for each fixed $0<\kappa<\kappa_*$, putting
+\[
+ \nu_N=\kappa N^{1/6}\sqrt{\log N},\qquad
+ \tau_N=N^{-5/6}(\log N)^{-1/2}\qquad(N\ge2),
+\]
+there are $0<c<C<\infty$ with, for all sufficiently large $N$,
+\begin{equation}\label{law}
+ \Prob\{c\tau_N\le T_N(\nu_N)\le C\tau_N\}\ \ge\ 1-N^{-2}.
+\end{equation}
+The lower time bound holds without the return hypothesis, for every $\kappa>0$. Both conclusions also hold with $g_N=0$.
+\end{thm}
+
+The finite-mode launches belong to the Stokes domain. On this cube a finite first loss forces the $L^4$ norm to be unbounded, as reviewed in Section 2. We make no claim about the particular mechanism or site of the first loss in \eqref{law}. In particular, another region can break down before a local pattern we detect.
+
+\begin{cor}\label{baez}
+Under the hypothesis of Theorem~\ref{main}, for any coupling across $N$ with the specified marginal laws, almost surely, for every sufficiently large $N$, the flow at viscosity $\nu_N$ breaks down in finite time. In particular this holds for a single pair of independent Gaussian sequences used at all cutoffs.
+\end{cor}
+\begin{proof}
+The sum of the exceptional probabilities in \eqref{law} is finite. Apply the first Borel--Cantelli lemma, testing only the countable list of deterministic viscosities $\nu_N$.
+\end{proof}
+
+\paragraph{Important quantifiers.}
+At each sufficiently large $N$, the chosen viscosity is the same for all draws. This refutes the first clause proposed in \cite{B} if the input and argument hold. The result gives no asymptotic claim for a viscosity held fixed as $N$ grows. It does not address long-time dissipation or a canonical weak continuation. Here both the velocity and force have their original Gaussian laws. The main probability bounds in \cite{P} concern the different experiment from rest. The large initial velocity is essential in this argument.
+
+\begin{hyp}[Uniform return]\label{input}
+In $E=L^4_\sigma(\R^3)$ there is a compact nonempty $\cP$ excluding zero, and $d>0$, such that for every $f$ within distance $d$ of $\cP$ the unforced unit-viscosity solution $U_f$ exists on $[0,T_f)$, with $3/8<T_f<5/8$ and a site $|z_f|\le1$ satisfying
+\[
+ \sup_{\dist(f,\cP)\le d}
+ \dist\left(r U_f(T_f-r^2/2,z_f+r\,\cdot),\cP\right)
+ \longrightarrow0\qquad(r\downarrow0).
+\]
+The distances are in $L^4$.
+\end{hyp}
+
+This is precisely \old\ Hypothesis 1.2 \cite{S}, from \cite[Theorem 1.5 and Lemma 7.6]{V}. We use no preparation across viscosities. The argument below is a conditional research draft for independent review.
+
+\paragraph{Proof strategy.}
+At the wavelength of the highest mode the rescaled initial coefficients have size $1/\sqrt{\log N}$. At this size the largest local energies on any fixed observation scale are bounded with high probability, while rare order-one patterns can still appear. The total rescaled energy need not be bounded. Sections 2--4 give estimates localized in space with constants independent of the side length. Sections 5--6 show that one sufficiently accurate pattern forces loss somewhere. Sections 7--8 count such patterns without any independence assumption on spatial subregions.
+
+\section{Stokes estimates on cubes of arbitrary size}\label{sec:cubes}
+Throughout the deterministic proof the viscosity is one. Let $\Omega=(0,L)^3$, allowing translations and $L\to\infty$. Denote by $\Pj$ the solenoidal orthogonal projection, $A$ the positive Dirichlet Stokes operator, $\cH$ the $L^2$ closure of solenoidal test fields and $\cV$ their $H^1$ closure. The quadratic form of $A$ is $\|\nabla u\|_2^2$ on $\cV$. We write $a$ for the initial velocity and $g\in\cH$ for the steady force. In all uses with random data both are finite Stokes sums. Constants are uniform in $L$ unless stated otherwise.
+
+\paragraph{Linear inputs.}
+Fix $p<3/2$ sufficiently close to $3/2$ that $p>4/3$ and
+\[
+ \left|\frac1p-\frac12\right|<\frac16+\varepsilon_{\rm cube}
+\]
+in the bounded Lipschitz domain maximal regularity theorem of Kunstmann and Weis, as stated in \cite[Theorem 2.6]{Tol}. Set
+\begin{equation}\label{expo}
+ \alpha=3/p-3/2,\qquad 2/q+3/p=4.
+\end{equation}
+Then $1/2<\alpha<3/4$, $1<q<2$. On a cube $Q$ of any side, for no-slip divergence-free $w$ with $w(0)=0$,
+\begin{equation}\label{max}
+ \|w_t\|_{L^q_tL^p(Q)}+\|\nabla^2 w\|_{L^q_tL^p(Q)}
+ \le C\|\Pj_Q(w_t-\Delta w)\|_{L^q_tL^p(Q)}.
+\end{equation}
+We use this also with $p=q=2$. For the stationary estimate with arbitrary right side the bound is
+$\|\nabla^2 w\|_p\le C\|\Pj_Q\Delta w\|_p$.
+Indeed on the unit cube the Dirichlet $W^{2,p}$ estimate for stationary Stokes with zero divergence follows from Maz'ya and Rossmann \cite[Section 5.5]{MR}. Their convex-polyhedron result applies for these exponents, and $L^p$ embeds in $H^{-1}$ here. Boundedness follows by the closed graph theorem and uniqueness. Combining with maximal regularity on the half-line gives \eqref{max} by extending the projected right side by zero. On $L^2$ inputs the $L^p$ realizations agree by consistency of the Stokes semigroups, or by uniqueness on the intersection. Parabolic and spatial scaling give the asserted constants. The projection onto divergence-free fields of zero normal trace is bounded on $L^p$ on each cube by even and odd reflection for the scalar Neumann problem, as detailed below.
+
+\paragraph{Regular intervals.}
+For data $a\in D(A)$ and $g\in\cH$, a mild $C_tL^4$ solution on a compact regular interval is strong there, in $C_t\cV\cap L^2_t D(A)$ with $u_t\in L^2_t\cH$. To recall the justification, the spectral Galerkin energy estimate against $Au$ gives short-time strong existence by $\|\nabla u\|_4\le C\|\nabla u\|_2^{1/4}\|Au\|_2^{3/4}$, using the stationary $p=2$ estimate and Sobolev on the cube. A Poincar\'e inequality for the mean-zero derivatives absorbs the lower-order term. The strong solution satisfies the mild equation and hence agrees by its uniqueness. While $\|u\|_4$ is bounded, testing against $Au$ and using
+\[
+ |\langle (u\cdot\nabla)u,Au\rangle|
+ \le \tfrac14\|Au\|_2^2+C\|u\|_4^8\|\nabla u\|_2^2
+\]
+gives continuation of the strong solution by Gronwall. Conversely a uniform form bound extends the mild solution by the same strong local theory. These arguments are on each fixed cube. Thus all local energy identities and a priori estimates below can be proved on closed regular intervals, including the initial face. A uniform bound on the global $L^4$ norm up to a finite first loss would contradict continuation.
+
+\subsection{Norm conventions}
+For $1\le R\le L/16$ and a time interval $I=[0,t_*]$ with $t_*\le1$, set
+\[
+ \|F\|_{q,p;R}=\sup_{x\in\ol\Omega}
+  \|F\|_{L^q(I;L^p(B_R(x)\cap\Omega))}.
+\]
+Write $\|F\|_{p;R}$ for the spatial norm and add a superscript $\partial$ for surface measure on the walls. The supremum is outside the time norm. A fixed enlargement of the ball costs a fixed covering factor. For pressure write $\|p_0\|^{\osc}_{q,p;R}$ with the spatial average at each time and on each such ball subtracted. The letter $p_0$ here denotes a scalar field. Spatial patches of comparable size may equivalently be cubes inside $\Omega$, possibly sharing faces with its walls. We will use
+\[
+ \|p_0\|^{\osc}_{q,2;R}\le C R^{1-\alpha}\|\nabla p_0\|_{q,p;R}
+\]
+by the scaled Sobolev--Poincar\'e inequality on comparable cubes. Subtraction of an average costs at most a factor two relative to any spatial constant.
+
+\section{Pressure and localization up to the walls}\label{sec:loc}
+The pressure estimates below include the Stokes pressure. Omitting it would leave a gap at the boundary. Set $F=u\otimes u$, $N=\divg F=(u\cdot\nabla)u$. The physical pressure, up to functions of time, is $p_E+p_S$, where
+\[
+ \nabla p_E=-(1-\Pj)N,\qquad \nabla p_S=(1-\Pj)\Delta u.
+\]
+There is no pressure contribution from the solenoidal force $g$. Write $p_S(v)$ for the same linear operation on another solenoidal no-slip field $v$.
+
+\begin{lem}[Local pressure estimates]\label{pressure}
+For either pair $(p,q)$ in Section~\ref{sec:cubes} and any $\eta>0$,
+\begin{align}
+ R^{-1}\|p_E\|^{\osc}_{q,p;R}+\|\nabla p_E\|_{q,p;R}
+ &\le C(\|N\|_{q,p;R}+R^{-1}\|F\|_{q,p;R}),\label{pe}\\
+ R^{-1}\|p_S(v)\|^{\osc}_{q,p;R}
+ &\le \eta\|\nabla^2 v\|_{q,p;R}
+      +C_\eta R^{-1}\|\nabla v\|_{q,p;R},\label{pssmall}\\
+ \|\nabla p_S(v)\|_{q,p;R}
+ &\le C(\|\nabla^2 v\|_{q,p;R}+R^{-1}\|\nabla v\|_{q,p;R}).\label{ps}
+\end{align}
+The linear estimates hold also for spatial norms alone. If $\dist(x,\partial\Omega)\ge cL$, for any $j\ge0$,
+\begin{equation}\label{psfar}
+ \|\nabla^{j+1}p_S(v)\|_{L^q(I;L^\infty(\{\dist(\cdot,\partial\Omega)\ge cL\}))}
+ \le C_{c,j} L^{-1-j}\|\nabla v\|^\partial_{q,p;1}.
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $G(x,y)$ be the mean-zero Neumann Green function for $-\Delta$ on the cube. Sum the periodic Green function on the torus of side $2L$ over the eight reflections of $y$. For derivatives of combined order $k\ge1$ one has, away from the diagonal,
+\begin{equation}\label{green}
+ |\nabla_{x,y}^{\,k} G(x,y)|\le C_k |x-y|^{-1-k}.
+\end{equation}
+On the unit torus this follows by subtracting a cutoff Newtonian potential about the pole and solving with a smooth remainder. Scale to side $2L$ and note that the distance to any reflected pole on the torus is at least $|x-y|$ for $x,y$ in the cube. The mixed second derivative operator, understood as distributions, is $L^p$ bounded by reflection and the periodic Riesz transform theorem. For the component in direction $i$ of a vector on the input side, use odd reflection in coordinate $i$ and even reflection in the others. This gives the projection estimate stated in Section~\ref{sec:cubes}. The second derivatives on the input side have the same boundedness, with signs given by the two derivative indices. All constants are scale independent.
+
+\proofstep{The nonlinear pressure.}
+For $N$ within a fixed enlargement of the observation ball use $L^p$ boundedness for the gradient, and subtract averages for the pressure. For the far gradient insert a smooth splitting cutoff at distances comparable to $R$, and integrate the derivative of $F$ by parts. There is no boundary term since $u$ has zero trace. The kernel is bounded by $C|x-y|^{-4}$, including the cutoff derivative on the transition region. On a shell of size $d=2^jR$ there are $O((d/R)^3)$ patches. Each has $L^q_t L^1_x$ mass at most $C R^{3-3/p}\|F\|_{q,p;R}$. Multiplying by $R^{3/p}$ for the output ball gives a bound $C d^{-1}\|F\|_{q,p;R}$. Sum the shells and use Poincar\'e. This proves \eqref{pe}.
+
+\proofstep{The linear pressure.}
+For divergence-free $v$, $\Delta v=-\curl\curl v$. Integration by parts once in the Neumann formula gives the boundary potential
+\begin{equation}\label{surface}
+ p_S(v)(x)=-\int_{\partial\Omega}
+          (n\times\curl v)(y)\cdot\nabla_y G(x,y)\,dS_y ,
+\end{equation}
+modulo constants. Indeed $\int_\Omega\nabla p_S(v)\cdot\nabla\psi=\int_\Omega\Delta v\cdot\nabla\psi$ and the interior curl pairing vanishes. One can first use smooth Neumann test potentials with compactly supported smooth right sides of mean zero. Reflection gives their boundary regularity. The curl integration by parts uses only the surface trace of the $W^{1,p}$ vorticity. This proves the formula weakly and hence in the interior. There are no line terms from edges.
+
+Write $B_R=\|\nabla v\|^\partial_{q,p;R}$ in this proof. The nearby part of \eqref{surface} has $L^q_t L^p_x$ norm at most $C R^{1/p}B_R$ on the observation ball. To see the endpoint gain here, on a shell of separation $s\le C R$ the absolute kernel has integral $O(1)$ in $y$ on the boundary for fixed $x$, and $O(s)$ in $x$ in the volume for fixed $y$. H\"older followed by integration gives norm at most $C s^{1/p}$ from boundary $L^p$ to volume $L^p$. Sum dyadically down to zero. For farther shells use oscillation in $x$ to gain a factor $R/d$, and cover the walls by $O((d/R)^2)$ patches in each such shell. The bound is $C R^{1/p}(R/d)B_R$ per shell. This proves
+\[
+ R^{-1}\|p_S(v)\|^{\osc}_{q,p;R}\le C R^{-1+1/p}B_R .
+\]
+The trace interpolation inequality on cubes gives, for arbitrary $\eta>0$,
+\begin{equation}\label{trace}
+ R^{-1+1/p}B_R\le
+ \eta\|\nabla^2 v\|_{q,p;R}+C_\eta R^{-1}\|\nabla v\|_{q,p;R}.
+\end{equation}
+This follows after scaling to unit size from integration along the normal in a strip of small fixed width on each flat face. It gives \eqref{pssmall}.
+
+For the gradient split $\Delta v$ in the volume formula with a smooth cutoff equal to one on a fixed enlargement. Use the mixed derivative projection estimate on the near part. On the far part transfer a curl as above. The boundary gradient kernel of order $d^{-3}$ gives $C R^{-1+1/p}B_R$ after summing. The term from the cutoff derivative is bounded by $C R^{-1}\|\nabla v\|_{q,p;R}$ by \eqref{green}. This gives \eqref{ps} by \eqref{trace}. Finally \eqref{psfar} follows directly by differentiating \eqref{surface} under the stated separation and using $O(L^2)$ unit patches.
+\end{proof}
+
+\subsection{A correction with small projected time derivative}
+A localization of the velocity by a cutoff $\chi$ creates divergence $\nabla\chi\cdot v$. A general right inverse of divergence would put an uncontrolled multiple of the local time derivative on the right of \eqref{max}. We use the following modification.
+
+\begin{lem}\label{bog}
+On a cube $Q$ of side $r$ and for every $\eta>0$ there is a time-independent linear operator $\B_\eta$ on mean-zero $L^p(Q)$ with values in $W^{1,p}_0(Q)^3$ such that
+\begin{align}
+ \divg\B_\eta f&=f,\qquad \|\Pj_Q\B_\eta f\|_p\le\eta r\|f\|_p,\label{cor1}\\
+ \|\nabla^2\B_\eta f\|_p&\le C_\eta(\|\nabla f\|_p+r^{-1}\|f\|_p)
+                \quad(f\in W^{1,p}_0(Q),\ \textstyle\int_Q f=0).\label{cor2}
+\end{align}
+\end{lem}
+\begin{proof}
+It suffices to work on the unit cube. Take the classical Bogovski\u{\i} operator $\B$ there. It is bounded from mean-zero $L^p$ to $W^{1,p}_0$ and from mean-zero $W^{1,p}_0$ to $W^{2,p}_0$ by the support-preserving regularity theorem on star-shaped sets \cite[Corollary 3.4, Remark 3.5]{CM}. Thus $K=\Pj_Q\B$ is compact on the indicated $L^p$ inputs by Rellich. Extend its solenoidal outputs by zero, shrink them slightly about the center of the cube and convolve with a mollifier at a smaller length than the new clearance. The resulting linear maps $J_\delta$ have values in smooth compactly supported solenoidal fields, are uniformly bounded in $L^p$ and tend strongly to the identity there on the solenoidal subspace. Zero extension is solenoidal by zero normal trace. Hence $\|K-J_\delta K\|_{p\to p}\to0$ by compactness. Take $\B_\eta=\B-J_\delta K$ for a fixed sufficiently small $\delta$. The subtracted operator is bounded into $W^{2,p}$ with a constant depending on $\delta$. This proves the lemma by scaling. The construction acts also on $L^2$ data with consistent projection and the corresponding regularity.
+\end{proof}
+
+\begin{prop}[Localized parabolic bounds]\label{localMR}
+Let $a\in D(A)$ and let $u$ be regular on $I$ for the unit-viscosity problem. For $p,q$ as above, including $(2,2)$, put $U_R=\|a\|_{2;R}+\|Aa\|_{2;R}$. Then
+\begin{align}
+ \|\nabla a\|_{2;R}+\|\nabla^2 a\|_{2;R}&\le C U_R,\label{initial}\\
+ \|u_t\|_{q,p;R}+\|\nabla^2 u\|_{q,p;R}+\|\nabla p_{\rm phys}\|_{q,p;R}
+ &\le C\big(R^{3/p-3/2}(U_R+\|g\|_{2;R})+\|N\|_{q,p;R}\nonumber\\
+ &\hspace{5mm}+R^{-1}\|F\|_{q,p;R}+R^{-1}\|\nabla u\|_{q,p;R}
+                   + R^{-2}\|u\|_{q,p;R}\big).\label{full}
+\end{align}
+Here $p_{\rm phys}=p_E+p_S(u)$.
+\end{prop}
+\begin{proof}
+Every $B_R(x)\cap\Omega$ lies in a cube $Q\subset\Omega$ of side $4R$ with a cutoff $\chi=1$ on the observation region, zero near artificial sides of $Q$ and with $|\nabla^k\chi|\le C_k R^{-k}$. For example take a cutoff supported in $B_{3R/2}(x)$ relative to $\Omega$ and translate the surrounding cube of side $4R$ inward whenever necessary. A side on the physical wall does not require vanishing of the cutoff. All norms on $Q$ below are controlled by a bounded covering by radius-$R$ balls.
+
+\proofstep{Stationary localization.}
+For the divergence term $f_a=\nabla\chi\cdot a$, integration gives zero mean on $Q$, and $f_a$ has zero trace. Apply the stationary estimate with $p=2$ to $\chi a-\B_1 f_a$. Since $-\Delta a+\nabla p_S(a)=Aa$, the right side consists, after projection, of $\chi Aa$, the cutoff terms bounded in norm by $C(R^{-1}\|\nabla a\|_{2;R}+R^{-2}\|a\|_{2;R})$, the correction Laplacian bounded the same way by \eqref{cor2}, and $(p_S(a)-c(t))\nabla\chi$ with a spatial mean subtracted. By \eqref{pssmall} the last term costs at most an arbitrarily small multiple of $\|\nabla^2 a\|_{2;R}$ plus $C_\eta R^{-1}\|\nabla a\|_{2;R}$. Undo the correction using \eqref{cor2} and take the supremum over $x$. Absorb the small multiple, and then use local interpolation
+\[
+ R^{-1}\|\nabla a\|_{2;R}
+ \le\eta'\|\nabla^2 a\|_{2;R}+C_{\eta'}R^{-2}\|a\|_{2;R}.
+\]
+This proves the second derivative bound. Local interpolation on unit cubes inside $\Omega$, summed in squares over a bounded-overlap cover of each radius-$R$ patch, gives the first derivative estimate as well.
+
+\proofstep{Time localization.}
+Set $v=u-a$ and $p'=p_E+p_S(v)$. Then
+\begin{equation}\label{shift}
+ v_t-\Delta v+\nabla p'=g-Aa-N,\qquad v(0)=0 .
+\end{equation}
+Denote $Z=\|v_t\|_{q,p;R}$, $Y=\|\nabla^2 v\|_{q,p;R}$ and let $D_0$ denote the parenthesis on the right of \eqref{full}. By \eqref{pe}, \eqref{ps} and \eqref{initial}, $\|\nabla p'\|_{q,p;R}\le C(Y+D_0)$. In particular
+\begin{equation}\label{Zest}
+ Z\le C(Y+D_0).
+\end{equation}
+The bound $\|\nabla p_{\rm phys}\|_{q,p;R}\le C(Y+D_0)$ follows by adding $p_S(a)$.
+
+Apply \eqref{max} on $Q$ to $w=\chi v-\B_\eta(\nabla\chi\cdot v)$ with zero initial value. The time derivative in the correction has input $\nabla\chi\cdot v_t$ of mean zero, by differentiation of the zero-mean identity in time. After $\Pj_Q$ this term costs at most $C\eta Z$ by \eqref{cor1}. The Laplacian of the correction costs $C_\eta D_0$ by \eqref{cor2}. The other cutoff derivative terms from $\Delta(\chi v)$ cost $C D_0$. The pressure term remaining after projection is $(p'-c(t))\nabla\chi$ up to sign. By \eqref{pe} and \eqref{pssmall}, for arbitrary $\eta'>0$ this costs at most $\eta'Y+C_{\eta'} D_0$. These operations are legitimate on a regular interval since the correction has zero trace, the input to \eqref{cor2} has zero trace, and the projected identity holds first in the strong $L^2$ formulation.
+
+On the observation region $\chi=1$. Recover $\nabla^2 v$ using \eqref{cor2}, take the supremum and obtain
+\[
+ Y\le C\eta Z+C\eta'Y+C_{\eta,\eta'}D_0.
+\]
+The constants multiplying $\eta,\eta'$ are independent of both parameters. Use \eqref{Zest} and fix $\eta,\eta'$ sufficiently small. This gives $Y+Z\le C D_0$, and \eqref{initial} restores the second derivative of $a$ at cost $C R^{3/p-3/2}U_R$. This proves \eqref{full}.
+\end{proof}
+
+\section{The two uniform time estimates}\label{sec:energy}
+For $I=[0,t_*]$, $0<t_*\le1$, define
+\[
+ E_R(I)=\|u\|_{\infty,2;R}+\|\nabla u\|_{2,2;R},\qquad
+ M_R=1+\|a\|_{2;R}+\|Aa\|_{2;R}+\|g\|_{2;R}.
+\]
+Here and below the same symbol for a field denotes its restriction to a patch when a local norm is used. The following bound is needed even when the total energy grows with the volume.
+
+\begin{prop}[Energy on a large observation scale]\label{energy}
+Given $M\ge1$, there are $R_*(M)$ and $C(M)$ such that if $R_*(M)\le R\le L/16$ and $M_R\le M$, then on every regular $I\subset[0,1]$ starting at zero,
+\begin{equation}\label{emain}
+ E_R(I)\le C(M).
+\end{equation}
+For every fixed unit patch the local norms of $u_t,\nabla^2u$ in $L^q_tL^p_x$ with \eqref{expo}, and of $\nabla u$ in the corresponding wall trace norm, are also bounded by $C(M)$.
+\end{prop}
+\begin{proof}
+Use $p,q,\alpha$ in \eqref{expo} and abbreviate $E_R(I)=E$. By spatial Sobolev on comparable cubes
+\[
+ \|u\|_{2,6;R}\le C(\|\nabla u\|_{2,2;R}+R^{-1}\|u\|_{2,2;R})\le C E .
+\]
+Interpolate with $L^\infty_t L^2_x$ on each patch. With $1/b=1/p-1/2$ and $1/r=1/q-1/2$ one has $2/r+3/b=3/2$, so H\"older gives
+\[
+ \|N\|_{q,p;R}+\|F\|_{q,p;R}+\|u\|_{3,3;R}^2\le C E^2.
+\]
+For $N$ pair $u$ in $L^r_tL^b_x$ with $\nabla u$ in $L^2_tL^2_x$. For $F$ use the same first factor and $u$ in $L^2_tL^2_x$. The cubic bound uses the interpolated $L^4_tL^3_x$ norm. Proposition~\ref{localMR} now yields
+\begin{equation}\label{grad}
+ \|\nabla p_{\rm phys}\|_{q,p;R}
+ \le C(R^\alpha M+E^2+R^{\alpha-1}E).
+\end{equation}
+In particular, the entire factor $R^\alpha$ falls on the data term, with a saving on the terms involving the unknown energy.
+
+Test the velocity equation against $u\psi^2$ where $\psi$ is one on the radius-$R$ ball, zero outside its double, and has derivatives bounded by $C_j R^{-j}$. No boundary term occurs on the true walls. Integrate from zero to an arbitrary time in $I$. The initial and forcing terms cost at most $C M^2+C M E$. The ordinary cutoff and cubic terms cost at most $C(R^{-2}E^2+R^{-1}E^3)$. Subtract a spatial pressure average at each time since $\int u\cdot\nabla(\psi^2)=0$. The pressure flux is bounded by
+\[
+ C R^{-1} E\|p_{\rm phys}\|^{\osc}_{q,2;2R}
+ \le C R^{-\alpha} E (R^\alpha M+E^2+R^{\alpha-1}E),
+\]
+using \eqref{grad} on a bounded covering and the scaled Sobolev--Poincar\'e inequality. The larger pressure norm here denotes the same patch expression on the double, using comparable cubes even when $2R>L/16$. Taking suprema and using Young's inequality on $ME$ gives
+\[
+ E^2\le C_0 M^2+C_0 R^{-1}E^2+C_0 R^{-\alpha}E^3.
+\]
+Fix a level $D_M>2\sqrt{C_0+1}\,M$, then take $R_*(M)$ large enough to make the last two terms together smaller than $D_M^2/2$ at $E=D_M$. The running value $E_R([0,t])$ is continuous on regular intervals, by global $L^2$ continuity and absolute continuity of the gradient integral on each fixed cube. It cannot reach $D_M$. This gives \eqref{emain}. Apply Proposition~\ref{localMR} again at radius one and use \eqref{trace} for the last assertion.
+\end{proof}
+
+\begin{prop}[An initial regular interval]\label{short}
+For every $M$ there exists $s_0(M)>0$ independent of $L\ge16$ such that $M_1\le M$ implies regularity through $s_0(M)$.
+\end{prop}
+\begin{proof}
+Take $p=q=2$, $R=1$. On an initially regular interval $[0,t]$ with $t\le1$ let
+\[
+ Y=\|u_t\|_{2,2;1}+\|\nabla^2 u\|_{2,2;1},\qquad
+ J=\|u\|_{\infty,2;1}+\|\nabla u\|_{\infty,2;1}.
+\]
+Integrating the time derivative of the localized squared gradient norm against a fixed spatial cutoff gives
+\[
+ J^2\le C M^2+C Y(Y+\sqrt t\, J).
+\]
+For the gradient integrate by parts in space, which pairs $u_t$ with a cutoff times $\Delta u$ plus a first derivative term. This identity follows by time smoothing in the strong class, including the no-slip trace. For the undifferentiated term use the time integral of $u_t$. The initial gradient estimate is \eqref{initial}. Hence $J\le C(M+Y)$.
+
+By $H^1\hookrightarrow L^6$ on unit patches and interpolation of the $L^2$ and $L^6$ norms of $\nabla u$,
+\[
+ \|N\|_{2,2;1}\le C t^{1/4}J^{3/2}(Y+\sqrt t\,J)^{1/2},
+ \qquad \|F\|_{2,2;1}\le C\sqrt t\,J^2.
+\]
+Substitute in \eqref{full} to obtain
+$Y\le C_1 M+C_1 t^{1/4}(M+Y)^2$.
+The running $Y$ starts at zero and is continuous. For sufficiently small time depending only on $M$ it cannot reach $2(C_1+1)M$. Thus $J$ remains bounded there. Covering the fixed cube by finitely many unit patches gives a finite global form bound, which excludes a first loss within that interval. Take $s_0$ strictly inside it.
+\end{proof}
+
+\section{Regularity far from a selected pattern}\label{sec:ann}
+We give details of the local compactness and regularity argument. The distinction between a converging sequence of regular histories and uniform regularity at the edge of a large region matters here. No bound on the global energy independent of $L$ is assumed.
+
+\subsection{A local estimate with a bounded correction}
+Use $Q_r(z)=B_r(y)\times(s-r^2,s)$ for $z=(y,s)$ and write $Q_r$ at the origin. In $Q_1$ consider
+\begin{equation}\label{pert}
+ v_t-\Delta v+\divg((v+b)^{\otimes2})+\nabla p_0=f,\qquad
+ \divg v=\divg b=0,\qquad\divg f=0 .
+\end{equation}
+We use solutions locally in the strong class with the local energy identity. Allow piecewise time definitions with matching velocity traces across a time slice. Suppose $b,f$ are bounded. For a pressure defined up to functions of time let $(p_0)_r$ denote its spatial average on the ball, still depending on time. Put
+\begin{equation}\label{rnorm}
+ Y(r)=r^{-2/3}\|v\|_{L^3(Q_r)}
+     +r^{-4/3}\|p_0-(p_0)_r\|_{L^{3/2}(Q_r)}
+     +r\|b\|_{L^\infty(Q_r)}+r^3\|f\|_{L^\infty(Q_r)} .
+\end{equation}
+
+\begin{lem}[Local smallness]\label{epsilon}
+There are absolute $c,C>0$ such that $Y(1)\le c$ implies
+$\|v\|_{L^\infty(Q_{1/4})}\le C Y(1)$.
+\end{lem}
+\begin{proof}
+We include a proof by scale decay. It uses the compactness and pressure decomposition method of interior partial regularity. Fix $\gamma=3/4$.
+
+\proofstep{Decay on a fixed smaller cylinder.}
+For some $\theta\in(0,1/8)$ we claim $Y(\theta)\le\theta^\gamma Y(1)$ whenever $Y(1)$ is sufficiently small. Otherwise take failures as $d=Y(1)\to0$, $d>0$, with $\theta$ to be fixed below. Divide $v,p_0-(p_0)_1,b,f$ by $d$, and call the results $V,P,B,F$. They are bounded by one in the respective norms of \eqref{rnorm}. The tensor in the normalized equation is $d(V+B)^{\otimes2}$.
+
+On $Q_{3/4}$ the velocities $V$ are bounded in $L^\infty_t L^2_x\cap L^2_t H^1_x$. Test with a squared smooth cutoff times $V$, zero at the earlier time face. The pure velocity tensor gives a cutoff cubic term by incompressibility. The mixed and $B$-squared terms against the gradient are absorbed by a quarter of the gradient integral plus $C\int(|V|^2+1)$. Cutoff terms and the pressure flux are bounded by the assumed norms. This proves the energy bound, including for the permitted matching across a time slice. Time derivatives are bounded locally in $L^{3/2}_t W^{-1,3/2}_x$ by the equation. The compactness lemma of Aubin--Lions and local $L^{10/3}$ boundedness by interpolation give strong $L^3$ convergence on $Q_{2/3}$ along a subsequence. The limit solves forced linear Stokes with a bounded right side and spatially harmonic pressure. Its velocity is bounded by an absolute constant on $Q_{1/2}$. Indeed the harmonic pressure gradient on a smaller ball is bounded in $L^{3/2}_tL^\infty_x$ by the pressure norm, and local heat representation gives the bound. In that representation cutoff terms at positive spatial or earlier time separation are estimated after moving derivatives onto the heat kernel. Thus the limsup of the velocity term at $\theta$ divided by $d$ is at most $C\theta$.
+
+Write the normalized pressure on $Q_{1/2}$ as the double Riesz transform of $d(V+B)^{\otimes2}$ cut off on $B_{2/3}$, plus a spatially harmonic part. This uses $\divg F=0$. The former is $O(d)$ in $L^{3/2}$ by the Calder\'on--Zygmund inequality. The gradient of the latter on $B_{1/4}$ is bounded in $L^{3/2}_t L^\infty_x$. Its oscillation term in \eqref{rnorm} is at most $C\theta^{5/3}$ by the extra spatial factor $\theta$ and volume to the power $2/3$. For fixed $\theta$ the other pressure term tends to zero. The remaining normalized terms are at most $\theta+\theta^3$. Choose $\theta$ so small that this total limsup is below $\theta^\gamma$. This contradiction proves the decay.
+
+\proofstep{From decay to a pointwise bound.}
+Parabolic rescaling gives the same implication on every cylinder. Start at radius $1/4$ about each point of $Q_{1/2}$, reducing $c$ to cover the initial change in norms. Iteration and comparison of intermediate radii give
+\[
+ \int_{Q_r(z)} |v+b|^2\le C Y(1)^2 r^{3+2\gamma}
+ \qquad(z\in Q_{1/2},\quad r\le1/4).
+\]
+Here H\"older gives the factor $r^{5/3}$ from the volume when passing from the cubed to the squared norm.
+
+For clarity, take a spatial cutoff $\psi$ equal to one on $B_{3/8}$ supported in $B_{1/2}$ and in the full space integrate from $-1/4$ the stress $\psi(v+b)^{\otimes2}$ with the kernel $K_\infty(t)=-e^{t\Delta}\Pj_\infty\divg$ and the force $\psi f$ with $e^{t\Delta}\Pj_\infty$. The force term is bounded by $C Y(1)$ by $L^2$ to $L^\infty$ smoothing with power $-3/4$. The stress kernel satisfies $|K_\infty(t,x)|\le C(\sqrt t+|x|)^{-4}$ by writing the Leray correction as integrated third derivatives of the heat kernel. On successive parabolic shells of radius $r$ the cost is at most $C Y(1)^2 r^{2\gamma-1}$, summable. Contributions at fixed separation are bounded by the integral of the tensor. In particular the potential is bounded by $C Y(1)$ on $B_{3/8}\times(-1/8,0)$.
+
+Subtract these potentials from $v$. On this latter cylinder the remainder is solenoidal with caloric curl. Its $L^\infty_t L^2_x$ norm there is bounded by $C Y(1)$ by the normalized energy bound and the potential estimates. Localize the curl with spatial and earlier-time cutoffs. In the heat representation the commutators have positive separation from the smaller cylinder, so derivatives pass onto the kernel and cutoff. This bounds the curl and its first derivatives. Interior elliptic estimates using $-\Delta=\curl\curl$ on solenoidal fields then bound the remainder on $Q_{1/4}$ by $C Y(1)$. This proves the lemma.
+\end{proof}
+
+\subsection{A vanishing region in a large cube}
+Consider a sequence of regular unit-viscosity solutions through time 1 on cubes $\Omega_j$ of sides $L_j\to\infty$. Suppose
+\begin{equation}\label{MB}
+ R_j\to\infty,\qquad R_j\le L_j/16,\qquad
+ M_{R_j}\le M,\qquad
+ \sup_j\sum_{\ell=0}^3\|A^\ell a_j\|_{2;1}<\infty,\qquad
+ \sum_{\ell=0}^3\|A^\ell g_j\|_2\to0 .
+\end{equation}
+Here $a_j,g_j$ are finite Stokes sums and each $A$ is the Stokes operator on its own cube. We will translate to centers $y_j$ at distance at least $c L_j$ from the walls for fixed $c>0$.
+
+\begin{lem}[Vanishing at a remote center]\label{remote}
+If $a_j(y_j+\cdot)\to0$ in $L^2$ on compact sets under \eqref{MB}, then
+\[
+ \|u_j\|_{L^\infty(B_1(y_j)\times(0,1))}\longrightarrow0.
+\]
+\end{lem}
+\begin{proof}
+Recenter at $y_j$ and use the same letters. On fixed balls the initial data and forces converge to zero in $C^2$. In fact on an interior ball the $H^{2m}$ norm on a smaller ball of a solenoidal $v$ is bounded by the sum of the local $L^2$ norms of $A^\ell v$ for $0\le\ell\le m$. This follows by nested interior elliptic estimates for
+$-\Delta\curl v=\curl Av$ and $-\Delta v=\curl\curl v$, starting with $\curl v$ in $H^{-1}$. Apply with $m=3$ and use compact embedding and the $L^2$ convergence. For $g_j$ use the vanishing global bounds.
+
+\proofstep{A finite energy limit.}
+By Proposition~\ref{energy}, on any fixed ball the velocity has an energy bound independent even of the fixed radius for large $j$, since $R_j\to\infty$. The unit-patch derivative estimates give local time compactness. Indeed $u_{j,t}$ is bounded in $L^q_t L^p_x$ on each fixed ball, $q>1$. After subselection the Aubin--Lions lemma on a fixed ball gives strong convergence in $L^2_{t,x}$. The energy interpolation bound in $L^{10/3}_{t,x}$ then gives strong $L^3_{t,x}$ convergence. Use a diagonal subsequence and write $u_*$ for the limit. The uniform energy bound on arbitrarily large balls puts $u_*$ in $L^\infty([0,1],L^2(\R^3))\cap L^2([0,1],H^1(\R^3))$.
+
+By \eqref{psfar} and Proposition~\ref{energy}, the linear pressure gradient tends to zero in $L^q_t C^k_x$ on every fixed ball for each fixed $k$. The nonlinear pressure $p_{E,j}$ converges locally in spacetime $L^{3/2}$ modulo time-dependent constants to the whole-space double Riesz pressure of $u_*^{\otimes2}$. Here are details. For the part of the tensor inside a fixed large ball of radius $A_0$ use integration by parts in the Neumann formula. The operator on the tensor is the second $y$ derivative of the Green function up to the sign fixed by the pressure equation. On two fixed interior balls the difference from the Newtonian kernel after two derivatives is smooth of size $O_{A_0,c}(L_j^{-3})$ for large $j$. The singular term passes by strong $L^3$ convergence and the Riesz transform bound. For the remaining tensor the gradient costs at most $C_M/A_0$ on the observation ball, by \eqref{green} and the uniform local $L^\infty_t L^2_x$ estimates summed over unit patches in successive doubled shells. Use a cutoff equal to one on the large ball and split the tensor after integration by parts. The limiting whole-space tails satisfy the same estimate. Subtract spatial averages, take $j\to\infty$, then $A_0\to\infty$.
+
+\proofstep{The limit is zero.}
+Pass to the local energy inequality against nonnegative compact spatial tests and time cutoffs allowed to meet the initial face. The initial term vanishes. The cubic and nonlinear pressure terms pass by the strong convergences. The remaining pressure work tends to zero by \eqref{psfar} paired directly with $u_j$ in $L^\infty_t L^2_{\rm loc}$, and the force tends to zero. Use weak lower semicontinuity on the gradient. The limiting inequality has zero initial energy. Send a spatial cutoff of radius $A$ to one with derivatives of orders one and two bounded by $C/A$ and $C/A^2$. All flux terms vanish since $u_*$ belongs globally to spacetime $L^2\cap L^3$ and the whole-space pressure belongs to $L^{3/2}$. For example take a nonnegative time cutoff decreasing to zero before the final face to obtain zero integrated kinetic energy wherever its derivative is negative. Thus $u_*=0$ on the whole interval. This argument applies to every subsequence.
+
+\proofstep{Uniformity down to the initial face.}
+On a fixed large interior ball put
+\[
+ b_j(t)=a_j+t g_j-\int_0^t \nabla p_S(u_j(s))\,ds,\qquad v_j=u_j-b_j .
+\]
+This is a solenoidal correction since $p_S$ is harmonic. It tends to zero in $L^\infty_t C^2_x$ there. The corrected velocity satisfies \eqref{pert} with $p_0=p_{E,j}$ modulo spatial constants, $f=\Delta b_j$. Extend $v_j,b_j,p_0,f$ by zero for negative time. Since $v_j$ has zero initial trace this remains a local distributional equation with the local energy identity. The drift need not match across zero. For each $j$ the correction has the needed time regularity by the strong solution estimates and interior harmonicity. On fixed interior cylinders the quantities in \eqref{rnorm} now tend to zero, by the preceding convergence. Apply Lemma~\ref{epsilon} on a finite covering with fixed radii, using earlier times including negative times when needed. The constants in the pressure can be removed separately on each cylinder. This yields the assertion up to time 1.
+\end{proof}
+
+\section{One local pattern rules out regularity}\label{sec:pattern}
+All assertions in this section about forced loss use Hypothesis~\ref{input}. For whole-space calculations write $\Pj_\infty$ for the Leray projection, $K_\infty(t)=-e^{t\Delta}\Pj_\infty\divg$ and $X=C([0,1],L^4(\R^3))$.
+
+\subsection{The deterministic test}
+We need the following consequence of the return argument in \cite[Proposition 3.1]{S} and \cite[Lemma 3.1]{M}. There are $\delta,\eta>0$ and $R_0<\infty$ such that no solution through time one in $X$ of
+\begin{equation}\label{mild}
+ w(t)=e^{t\Delta}f+\int_0^t e^{(t-s)\Delta}G\,ds+
+        \int_0^t K_\infty(t-s)[\chi(w+b)^{\otimes2}](s)\,ds
+\end{equation}
+can satisfy the simultaneous bounds
+\[
+ f\in E,\quad\dist(f,\cP)\le\delta,\quad
+ 0\le\chi\le1,\quad \chi=1\text{ on }B_{R_0},\quad
+ \|G\|_2+\|b\|_X\le\eta .
+\]
+Here $G$ is solenoidal and steady, and $b$ need not be solenoidal.
+
+To see directly why the whole-space version holds, take the same small tube radius and fixed ratio $\lambda<1/4$ as in \old\ Proposition 3.1. In a sequence of putative failures of one return with increasing cutoff radii and vanishing errors, pass to weak $L^4$ limits of the initial fields and strong limits of the minimizing poses. The free discrepancy from the limiting launch has norm $\le3\delta$ eventually and vanishes locally at each positive time by heat smoothing. Solve its small nonlinear equation with stress $\chi_j v_j^{\otimes2}$ by contraction on the whole unit interval, with bound $6\delta$. The iterates and hence the solutions vanish locally at fixed positive times, by weak convergence of the bounded stress in $L^2$, local compactness of $K_\infty(t)$ at $t>0$ and the integrable bound $C t^{-7/8}$ to $L^4$. Through any fixed regular time of the limiting unforced flow, the sum of that flow and this small solution has residual tending to zero. Mixed terms use the small solution's local vanishing and the limiting flow's $L^4$ tails. The cutoff converges to one on fixed balls, and the terms involving $b_j,G_j$ vanish by the kernel bounds. Regular-time stability follows by exponential weighting as in \old\ Section 2.
+
+At $T_f-\lambda^2/2\in[1/4,3/4]$ rescale about $z_f$ by $\lambda$. The cost of the small solution is then at most $6\lambda^{1/4}\delta$. This and the uniform return error can both be made below $\delta/8$ by fixing $\lambda$ sufficiently small before the sequence. Thus one returns within $\delta/2$, a contradiction to failure of the step. Under iteration the force and path inputs acquire factors $\lambda^{3/2}$ and $\lambda^{1/4}$, respectively, and the cutoff clearance persists since a center moves by at most one in current units. Each required time interval is nested in the previous one by $3/4+\lambda^2<1$. At successive visits the original $L^4$ norm grows at least as a constant times $\lambda^{-n/4}$ by compactness and exclusion of zero. This proves the stated test. It uses neither stationarity of $b$ nor any uniform estimate on derivatives of the cutoff.
+
+Choose once and for all a real solenoidal Schwartz field $f_*$ with smooth compact Fourier support away from zero and
+\begin{equation}\label{star}
+ \dist(f_*,\cP)<\delta/4 .
+\end{equation}
+First approximate a pose by a solenoidal compact smooth test in $L^4$. Smooth low-pass truncation tends to the identity there, and removing frequencies in a shrinking ball about zero has vanishing $L^4$ cost by the $L^1$ norm of the test and scaling of the convolution kernel. Use real even multipliers to preserve reality and divergence.
+
+\begin{prop}[Local pattern test]\label{pattern}
+Fix $M\ge1$ and $0<c_0<1/2$. For some $R\ge1$, $\varepsilon>0$ and $L_*<\infty$, for finite Stokes sums in a cube of side $L\ge L_*$ loss of $L^4$ mild regularity occurs by time one whenever
+\begin{align}
+ &M_R\le M,\qquad\sum_{\ell=0}^3\|A^\ell a\|_{2;1}\le M,\qquad
+          \sum_{\ell=0}^3\|A^\ell g\|_2\le\varepsilon,\label{tests1}\\
+ &\dist(y,\partial\Omega)\ge c_0 L,\qquad
+       \|a(y+\cdot)-f_*\|_{L^2(B_R)}\le\varepsilon
+        \quad\text{for some }y\in\Omega .\label{tests2}
+\end{align}
+The radius can be taken arbitrarily large, with thresholds depending on it.
+\end{prop}
+\begin{proof}
+Suppose the claim fails at arbitrarily large radii, with no working pair of thresholds there. Choose regular counterexamples with $R_j\to\infty$, $\varepsilon_j\to0$, $L_j/R_j\to\infty$. Translate their selected centers to zero. They satisfy \eqref{MB}. In particular Proposition~\ref{energy} bounds their energies on balls of radius $R_j$ independently of $j$. In this proof abbreviate $R=R_j$, $u=u_j$ and put $\chi=\ind_{B_{R/2}}$.
+
+\proofstep{The observation annulus.}
+We have
+\begin{equation}\label{ann}
+ \|u_j\|_{L^\infty(\{R_j/8\le |x|\le 3R_j/4\}\times(0,1))}\to0 .
+\end{equation}
+Otherwise recenter at points in the annulus where this fails on a unit neighborhood. On fixed balls about any such points the launches tend to zero in $L^2$ by \eqref{tests2} and the tails of $f_*$. The points remain at distance at least $c_0 L_j/2$ from the walls. Lemma~\ref{remote} is a contradiction.
+
+\proofstep{Remove the exterior contribution.}
+Use zero extension in the following formula and set
+\begin{align}
+ f_j=\Pj_\infty(\chi a_j),\qquad &G_j=\Pj_\infty(\chi g_j),\nonumber\\
+ w_j(t)=e^{t\Delta}f_j+\int_0^t e^{(t-s)\Delta}G_j\,ds
+   &+\int_0^t K_\infty(t-s)[\chi u_j^{\otimes2}](s)\,ds .\label{wj}
+\end{align}
+These are well-defined paths $w_j\in X$, since each trajectory is regular. We have $f_j\to f_*$ in $L^4$. Indeed, $a_j-f_*$ is small in $L^2(B_R)$ and uniformly bounded in $L^\infty(B_R)$ by \eqref{tests1} and the interior estimates of Lemma~\ref{remote}. Use interpolation, the tail of $f_*$ and $L^4$ boundedness of $\Pj_\infty$. Also $\|G_j\|_2\to0$.
+
+On $B_{R/2}$ the difference $b'_j=u_j-w_j$ is solenoidal and its curl is caloric with zero initial distribution. Projection changes neither the initial curl nor the curl of the source there. We claim
+\begin{equation}\label{inner}
+ \|b'_j\|_{L^\infty(B_{R/4}\times(0,1))}\le C_M R^{-3/2}.
+\end{equation}
+First, $\sup_t\|b'_j(t)\|_{L^1(B_{R/2})}\le C_M R^{3/2}$. This follows from local energy for $u_j$, the uniform global $L^2$ cost of $f_j,G_j$, and $\|K_\infty(t)\|_1\le C t^{-1/2}$ applied to $\|\chi u_j^{\otimes2}\|_1\le C_M$. Localize the curl with a cutoff supported inside $B_{R/2}$ and equal to one on $B_{2R/5}$. The initial term is zero. Moving derivatives of $b'_j$ onto the kernel and cutoff as in \simul\ Lemma 2.1, the heat kernel at distance at least $c R$ through time one bounds $\nabla\curl b'_j$ on $B_{R/3}$ by $C_M e^{-c'R^2}$. Indeed each term involves a bounded number of heat kernel derivatives with that separation against the preceding $L^1$ bound. The scaled interior Poisson estimate gives \eqref{inner}, since
+\[
+ \|b'_j(t)\|_{\infty,B_{R/4}}
+ \le C R^{-3}\|b'_j(t)\|_{1,B_{R/3}}+
+     C R^2\|\nabla\curl b'_j(t)\|_{\infty,B_{R/3}}.
+\]
+This estimate follows by subtracting the Newtonian potential of the cut-off right side and using the mean-value bound for the harmonic remainder. In particular the inner $L^4$ cost tends to zero.
+
+\proofstep{Control all the way to the cutoff.}
+On $R/4\le |x|\le R/2$ the $L^4$ cost of $u_j$ goes to zero uniformly in time by \eqref{ann} and the $L^2$ bound on $B_R$. For $w_j$ the linear part converges in $X$ to the heat path of $f_*$ and hence has uniformly vanishing tails. In the stress integral the part from $|x|<R/8$ has pointwise cost $O_M(R^{-4})$ on the observation annulus by the kernel bound, so its $L^4$ cost vanishes. The remaining tensor has $L^2$ norm tending to zero uniformly by \eqref{ann} times the local $L^2$ bound. Apply the integrable $L^2$ to $L^4$ kernel estimate. These statements give
+\[
+ b_j=\chi b'_j\in X,\qquad \|b_j\|_X\to0 .
+\]
+In \eqref{wj}, $\chi u_j^{\otimes2}=\chi(w_j+b_j)^{\otimes2}$. Thus $w_j$ solves \eqref{mild} with the forbidden tests for all large $j$, by \eqref{star}. This proves the proposition.
+\end{proof}
+
+\section{The Gaussian launch on the rescaled cube}\label{sec:gauss}
+For the proof use a fixed number $b\ge1$ and
+\[
+ \rho=bN^{-1/3},\qquad \Omega_N=D/\rho,\qquad
+ w(t,x)=\frac{\rho}{\nu_N}u(\rho^2 t/\nu_N,\rho x),\qquad
+ \nu_N=\kappa N^{1/6}\sqrt{\log N}.
+\]
+Write $A$ for the operator on $\Omega_N$ and $\phi_j(x)=\rho^{3/2}e_j(\rho x)$ for its basis. The new viscosity is one and the scaled data are
+\begin{align}
+ a^{(\kappa)}&=\sigma_N\sum_{j\le N}\xi_j\phi_j,\qquad
+ \sigma_N=(\kappa\sqrt{b\log N})^{-1},\nonumber\\
+ g^{(\kappa)}&=\frac{\rho^{3/2}}{\nu_N^2}\sum_{j\le N}\zeta_j\phi_j .
+ \label{scaled}
+\end{align}
+A scaled time of one is $(b^2/\kappa)\tau_N$ in physical time.
+
+\subsection{Bounds independent of the side}
+The eigenvalues $\mu_j$ on $D$ obey $c_D j^{2/3}\le\mu_j\le C_D j^{2/3}$. Enlarge the form domain to three copies of scalar $H^1_0$ for the lower bound and count scalar Dirichlet eigenvalues. For the upper bound place a scaled copy of a fixed solenoidal test in each of $j$ disjoint subcubes of side comparable to $j^{-1/3}$. Apply min--max. In particular the largest retained rescaled eigenvalue is bounded by $C_D b^2$, and the first omitted one is at least $c_D b^2$.
+
+In the estimates below we can take $\kappa$ in any fixed compact interval $I_\kappa=[\kappa_1,\kappa_2]\subset(0,\infty)$. The largest prefactors in both lists of \eqref{scaled} occur at the left endpoint.
+
+\begin{lem}[A bound fixed before the radius]\label{gaussbound}
+For fixed $b$ and $I_\kappa$ there exists $M$ such that for \emph{every fixed} $R\ge1$ and $\varepsilon>0$, for all sufficiently large $N$ the tests \eqref{tests1} at that $R$ hold simultaneously for all $\kappa\in I_\kappa$ with probability at least $1-N^{-3}$. The lower threshold on $N$ can depend on $R,\varepsilon$. The bound $M$ does not.
+\end{lem}
+\begin{proof}
+Consider $T_\ell z=A^\ell\sum_{j\le N}z_j\phi_j$ for $0\le\ell\le3$. It maps Euclidean coefficient space into $L^2$ with norm $\le C_b$ and into $H^2$ with norm $\le C'_b$, using the spectral bound and the stationary $p=2$ estimate of Section~\ref{sec:cubes}. We suppress dependence on $D$. By Sobolev embedding on unit cubes within the large cube this bounds point evaluation uniformly, including close to the walls. At each point this evaluation has rank at most three, so its squared Hilbert--Schmidt norm is at most $3(C''_b)^2$. Integrating over any given radius-$2R$ ball gives
+\[
+ \E\|T_\ell\xi\|_{L^2(B_{2R}\cap\Omega_N)}\le C'''_b R^{3/2}.
+\]
+The norm here is $C_b$-Lipschitz in the coefficient vector independent of $R$. We use the Gaussian inequality
+\begin{equation}\label{concentration}
+ \Prob\{\pm(F-\E F)\ge t\}
+ \le \exp(-2t^2/(\pi^2 H^2))
+\end{equation}
+for either sign when $F$ is $H$-Lipschitz and $H,t>0$. For example rotate two independent standard vectors through a quadrant, express their difference in $F$ values as the integral of the derivative, and use Jensen on the exponential. The velocity of the rotation is a standard Gaussian independent of the current vector at each angle. This bounds the exponential moment at $s$ by $\exp(\pi^2s^2 H^2/8)$, also for the centered variable by Jensen. Smooth approximation and optimization give \eqref{concentration}, as in \ppr\ Section 2.
+
+Use $O_b(N)$ balls of radius $2R$ containing every radius-$R$ patch in at least one of them, by a net of mesh at most one. The tail at a sufficiently large fixed multiple of $\sqrt{\log N}$ above the mean is at most $N^{-6}$ on each patch. The mean divided by $\sqrt{\log N}$ tends to zero for any fixed $R$. After multiplication by $\sigma_N$ and a union bound, all the required initial norms are therefore bounded by constants chosen independently of $R$. For the force, $\|\zeta\|_2\le 2\sqrt N$ except with exponentially small probability, by \eqref{concentration}. Thus
+\[
+ \sum_{\ell=0}^3\|A^\ell g^{(\kappa)}\|_2
+ \le C_b \rho^{3/2}\nu_N^{-2}\sqrt N
+ \le C_{b,\kappa_1}N^{-1/3}/\log N\to0 .
+\]
+These bounds imply the stated probability by increasing the lower threshold on $N$. With zero force the last test is automatic.
+\end{proof}
+
+\subsection{Deterministic shifts on many balls}
+Assume Hypothesis~\ref{input} and fix $f_*$ in \eqref{star}. Choose $b$ so large that the Fourier support of $f_*$ in Laplacian spectral units lies strictly below $c_D b^2$. Precisely, with Fourier phase $e^{-i x\cdot\xi}$ we require $|\xi|^2<c_D b^2$ throughout the support. Let $\Pi_N$ now denote the first-$N$ projection on $\Omega_N$. For $y$ in the central half cube write $f_y(x)=f_*(x-y)$. Then
+\begin{equation}\label{project}
+ \sup_y\|\Pi_N(f_y|_{\Omega_N})-f_y\|_{L^2(\R^3)}\longrightarrow0,
+\end{equation}
+where the output is extended by zero.
+
+Indeed take any sequence of centers and recenter. The domains contain expanding balls. The zero-extended resolvents $(1+A)^{-1}\Pj$ converge strongly on $L^2$ to the whole-space resolvent with projection. In the $H^1$ inner product the domain resolvent is the orthogonal projection of the full-space resolvent onto the extended form space. Every compact smooth solenoidal test eventually belongs to the latter space, giving convergence by density. Thus the same holds for any continuous multiplier on $[0,\infty)$ vanishing at infinity, by polynomial approximation in $(1+x)^{-1}$ with zero constant term. Apply this to a multiplier equal to one on the spectral support of $f_*$ and zero at and above $c_D b^2$. The approximants belong to the first $N$ modes even in case of ties. The best approximation property gives \eqref{project}.
+
+\begin{lem}[Finding the pattern]\label{many}
+Suppose
+\begin{equation}\label{kappa}
+ \theta=\tfrac12\,\kappa_2^2 b\|f_*\|_2^2<1.
+\end{equation}
+For each fixed $R,\varepsilon>0$ there is a measurable event of probability at least $1-N^{-3}$ for all sufficiently large $N$ on which \eqref{tests2} holds with $c_0=1/4$ at every $\kappa\in I_\kappa$. There are at least $cN^{1-\theta}$ eligible disjoint balls at each $\kappa$, with centers that may depend on $\kappa$.
+\end{lem}
+\begin{proof}
+Pack the central half cube with $m\ge c_{b,R,D}N$ disjoint balls $B_R(y_i)$ for all sufficiently large $N$, by a regular grid. For now keep $\kappa$ fixed. Define
+\[
+ d_i(\xi)=\|a^{(\kappa)}-f_{y_i}\|_{L^2(B_R(y_i))},\qquad
+ Z(\xi)=\left(\sum_{i=1}^m (1-2d_i(\xi)/\varepsilon)_+^2\right)^{1/2}
+\]
+where $x_+=\max(x,0)$. The coefficient vector $z_i$ of $\sigma_N^{-1}\Pi_N f_{y_i}$ has squared norm at most $\kappa^2 b\|f_*\|_2^2\log N$. On the centered symmetric event
+$\|a^{(\kappa)}\|_{L^2(B_R(y_i))}<\varepsilon/8$, translating coefficients by $z_i$ makes $d_i<\varepsilon/4$ by \eqref{project}. The centered event has probability at least $1/2$ by the fixed-ball expectation estimate in Lemma~\ref{gaussbound}. For any symmetric measurable set $E$ and standard Gaussian measure $\gamma_N$,
+\[
+ \gamma_N(z+E)=e^{-|z|^2/2}\int_E\cosh(z\cdot x)\,d\gamma_N(x)
+ \ge e^{-|z|^2/2}\gamma_N(E) .
+\]
+Consequently $\E Z^2\ge m N^{-\theta}/8$.
+
+The favorable trials need not be independent. For a change of coefficients $\Delta\xi$, disjointness and orthonormality bound the sum of squared changes in $d_i$ by $\sigma_N^2|\Delta\xi|^2$. Taking the Euclidean norm of the scores and using the reverse triangle inequality, $Z$ is $H=2\sigma_N/\varepsilon$-Lipschitz, independently of $m$. Using the sum of the scores instead would lose a factor $\sqrt m$ in this step.
+
+Let $a_0=(mN^{-\theta}/16)^{1/2}$. Since $Z^2\le m$, splitting its second moment at $a_0$ gives
+\[
+ 2a_0^2\le \E Z^2\le a_0^2+m\Prob\{Z\ge a_0\},
+ \qquad \Prob\{Z\ge a_0\}\ge N^{-\theta}/16.
+\]
+If $\E Z<a_0/2$, the upper tail in \eqref{concentration} bounds this last probability by $\exp(-cN^{1-\theta}\log N)$, a contradiction for large $N$. The lower tail now gives
+\begin{equation}\label{miss}
+ \Prob\{Z\le a_0/4\}\le
+ \exp\big(-c_{b,R,D,\varepsilon,\kappa_1}N^{1-\theta}\log N\big).
+\end{equation}
+Each squared score is at most one and positive only when $d_i<\varepsilon/2$. Thus outside this exceptional event there are at least $a_0^2/16$ such disjoint balls.
+
+Finally use a finite net of $\kappa$ values in $I_\kappa$, fine enough that for any $\kappa$ one of its net points $\kappa'$ satisfies
+\[
+ |\kappa'/\kappa-1|\,(\|f_*\|_2+\varepsilon/2)<\varepsilon/2 .
+\]
+On each successful ball for $\kappa'$, $a^{(\kappa)}=(\kappa'/\kappa)a^{(\kappa')}$, so the full tolerance holds for $\kappa$. Take a union bound in \eqref{miss}. This gives the claimed event using only finitely many tests.
+\end{proof}
+
+\begin{rem}[Sharp cost for seeing a given pattern]\label{sharp}
+This threshold in $\theta$ concerns the appearance of the chosen pattern. To see the reverse bound, fix a single $\kappa$ with $\kappa^2 b\|f_*\|_2^2/2>1$. For some large fixed $R$ and small fixed $\varepsilon>0$, the probability of even one match in \eqref{tests2} tends to zero. Indeed choose $R'$ large and $\varepsilon$ small with
+\[
+ \kappa^2 b\big(\|f_*\|_{L^2(B_{R'})}-2\varepsilon\big)^2/2>1,
+ \qquad \|f_*\|_{L^2(B_{R'})}>2\varepsilon.
+\]
+Take $R=R'+1$. Move a putative center to a nearby point on a sufficiently fine fixed mesh of $O(N)$ points. Translation continuity of $f_*$ in $L^2$ gives a match to tolerance $2\varepsilon$ on the smaller ball about the mesh point. There, testing against the corresponding translate of $f_*$ restricted to that ball and normalized to unit norm gives a scalar Gaussian of variance at most $\sigma_N^2$ which must be at least $\|f_*\|_{L^2(B_{R'})}-2\varepsilon$. The ordinary one-sided Gaussian bound and a union bound give the claim. The comparison does not exclude other causes of loss.
+\end{rem}
+
+\section{Conclusion and limitations}\label{sec:conclude}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the upper time bound take the band-limited $f_*$, then $b$ as in \eqref{project}. Set $\kappa_*=\sqrt{2}/(\sqrt b\,\|f_*\|_2)$. Fix any compact interval $I_\kappa$ inside $(0,\kappa_*)$, possibly a point. Choose $M$ by Lemma~\ref{gaussbound}, \emph{before} fixing the radius. For this $M$ choose $R,\varepsilon,L_*$ by Proposition~\ref{pattern}. Now take $N$ sufficiently large that the scaled cube qualifies and Lemmas~\ref{gaussbound} and~\ref{many} apply to these fixed thresholds. Their simultaneous event implies loss by scaled time one for every $\kappa\in I_\kappa$. The probability of its complement is at most $2N^{-3}$. Scaling back gives the upper bound with $C=b^2/\kappa_1$.
+
+On the same event, Proposition~\ref{short} gives a lower bound of $s_0(M)$ in scaled time. Take $c=s_0(M)b^2/\kappa_2$, decreasing it if necessary. For the unconditional lower bound on any compact positive interval use $b=1$, $R=1$ and Lemma~\ref{gaussbound} alone followed by Proposition~\ref{short}. In the zero-force version use the same tests without the force constraints. This proves \eqref{law} since $2N^{-3}\le N^{-2}$.
+\end{proof}
+
+\begin{cor}[A full interval of viscosities]\label{window}
+For any fixed $0<\kappa_1<\kappa_2<\kappa_*$ there are $c,C>0$ and measurable events of probability at least $1-N^{-2}$ for all sufficiently large $N$ on which
+\[
+ c\tau_N\le T_N(\nu)\le C\tau_N
+ \qquad\left(\kappa_1 N^{1/6}\sqrt{\log N}
+        \le\nu\le\kappa_2 N^{1/6}\sqrt{\log N}\right).
+\]
+Almost surely this holds eventually under any coupling with the stated marginal laws.
+\end{cor}
+\begin{proof}
+The proof just given uses a single event throughout this interval. Apply Borel--Cantelli to its complements.
+\end{proof}
+
+\paragraph{What the argument establishes if correct.}
+An interior launch pattern forces the solution to fail somewhere by a deadline. The proof assumes regularity up to the deadline in order to obtain a contradiction. An earlier failure elsewhere is sufficient. This distinction allows the Gaussian argument to treat every favorable ball as a sufficient test. It gives no distribution for the actual singular sites. In particular the exact simultaneous events constructed in \cite{M} are a different deterministic statement.
+
+The value of $\kappa_*$ depends on a choice of target and Fourier support. No optimal transition constant, fixed-viscosity large-$N$ conclusion or rate of long-time dissipation is claimed. The estimates use no time-dependent random stirring. The pressure localization, compactness argument and Gaussian application are written mathematics, subject to independent review. The verification notes accompanying the paper specify the narrower scope of machine checks.
+\begin{thebibliography}{99}
+\small
+\bibitem[B]{B} J.~C. Baez, \href{https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/}{\emph{Post-Millennium Problem 5}}, Azimuth, 29 December 2026.
+\bibitem[V]{V} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf}{\emph{Robust blowup in unforced 3D Navier--Stokes V. Returning profiles and control across viscosities}}, 28 December 2026 edition, released 31 December, Theorems 1.1 and 1.5, Lemma 7.6.
+\bibitem[S]{S} Blake Stone mathematics project, \href{https://github.com/blakestone-x/math/blob/9bec26f2b264baa7f107602136302a8cc15b8a28/Mathematical-Physics/Baez-NavierStokes-NoSlipCube-SteadyForcingFromRest-Conditional-20270101/paper.pdf}{\emph{Steady forcing from rest and a conditional counterexample to Baez's regularity conjecture}}, 1 January 2027, commit \texttt{9bec26f2b264}.
+\bibitem[P]{P} Blake Stone mathematics project, \href{https://github.com/blakestone-x/math/blob/97b58d01832007594cef9acd9eba21cc6d1ef796/Mathematical-Physics/Baez-NavierStokes-NoSlipCube-SteadyForcingFromRest-Conditional-20270101/probability.pdf}{\emph{Short-time breakdown under a steady Gaussian force}}, 1 January 2027, commit \texttt{97b58d018320}.
+\bibitem[M]{M} Blake Stone mathematics project, \emph{Simultaneous first singularities under one steady force}, companion manuscript, 1 January 2027, Lemmas 2.1 and 3.1.
+\bibitem[To]{Tol} P.~Tolksdorf, \href{https://arxiv.org/abs/1703.01091}{\emph{On the $L^p$-theory of the Navier--Stokes equations on three-dimensional bounded Lipschitz domains}}, arXiv:1703.01091, Theorem 2.6.
+\bibitem[MR]{MR} V.~G.~Maz'ya and J.~Rossmann, \href{https://arxiv.org/abs/math-ph/0412073}{\emph{$L^p$ estimates of solutions to mixed boundary value problems for the Stokes system in polyhedral domains}}, arXiv:math-ph/0412073, Section 5.5, Dirichlet problem.
+\bibitem[CM]{CM} M.~Costabel and A.~McIntosh, \href{https://arxiv.org/abs/0808.2614}{\emph{On Bogovski\u{\i} and regularized Poincar\'e integral operators for de Rham complexes on Lipschitz domains}}, arXiv:0808.2614, Corollary 3.4 and Remark 3.5.
+\end{thebibliography}
+\end{document}

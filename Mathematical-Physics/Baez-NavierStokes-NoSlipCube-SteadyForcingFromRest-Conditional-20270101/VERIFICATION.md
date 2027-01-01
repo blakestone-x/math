@@ -2,9 +2,9 @@
 
 **Research checkpoint • 1 January 2027 UTC • Proposed conditional proof**
 
-Read [the manuscript](paper.pdf) for the argument. This document separates outside statements, new deductions and machine checks. No independent referee report is claimed.
+Start with [the joint experiment](typical.pdf) and [the viscosity upper bound](global.pdf). The [original manuscript](paper.pdf) proves the return used for the breakdown claims. This document separates outside statements, new deductions and machine checks. No independent referee report is claimed.
 
-## Dependency map
+## Dependency map for the original paper
 
 | Conclusion in the draft | External mathematical input beyond standard analysis |
 | --- | --- |
@@ -27,7 +27,7 @@ This checks how the stated results imply the hypotheses. The stable cascade and 
 ### Scope and nearby work
 
 * [Baez, 29 December 2026](https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/) specifies a no-slip cube, independent Gaussian coefficients in a finite Stokes basis and a steady force. The proposed contradiction concerns the first bullet, generic regularity. The second bullet asks for a separate lower bound on long-time dissipation.
-* [Goel, version 2, 26 December 2026](https://github.com/david44hello/paper_navier_stokes_no_slip_singular_points) treats prescribed first singular sets in smooth bounded no-slip containers under a different profile assumption. The present argument permits corners and allows additional singular points. It concerns an open set of finite-mode data and forcing from rest. No priority claim is made for the general idea of localizing a singularity behind no-slip walls.
+* [Goel, version 2, 26 December 2026](https://github.com/david44hello/paper_navier_stokes_no_slip_singular_points) treats prescribed first singular sets in smooth bounded no-slip containers under a different profile assumption. The original paper permits corners and leaves open additional singular points. The subsequent targeting papers prove exclusion of other interior sites. It concerns an open set of finite-mode data and forcing from rest. No priority claim is made for the general idea of localizing a singularity behind no-slip walls.
 * [OpenAI’s earlier forced construction](https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf) uses a time-dependent force. Here stationarity in the laboratory is essential.
 * This repository previously examined [finite initial observations](https://github.com/blakestone-x/math/blob/7979aa12cd4e1befd4661486e57627af8473ff53/Mathematical-Physics/OpenAI-NavierStokes-RemoteRapidBreakdown-ExactInitialObservationNonidentifiability-20261231/paper.md) and [terminal spectra](https://github.com/blakestone-x/math/blob/7979aa12cd4e1befd4661486e57627af8473ff53/Mathematical-Physics/OpenAI-NavierStokes-ReturningProfiles-ExactLogPeriodicTerminalSpectralLaw-20261231/paper.md) in the whole space.
 * Searches for work on the Baez conjecture, steady forcing from rest, no-slip localization and open sets of singular data did not identify an earlier proof of this exact implication. This is a limited search. Recent unpublished results may overlap.
@@ -46,7 +46,7 @@ This checks how the stated results imply the hypotheses. The stable cascade and 
 
 **The probability event must have thickness.** A single mode vector or a draw with exactly zero force has Gaussian probability zero. The proof obtains open neighborhoods in both coefficient factors. A nonempty open set already contradicts almost-sure universal regularity at one fixed viscosity. The fixed-low-mode statement is a statement about the law of the remaining independent coordinates.
 
-## Audit of the two follow-up papers
+## The first two follow-up papers
 
 The [targeting paper](targets.pdf) and [probability paper](probability.pdf) use the original paper at [commit 9bec26f](https://github.com/blakestone-x/math/commit/9bec26f2b264baa7f107602136302a8cc15b8a28). Its proofs and logs have been preserved.
 
@@ -64,13 +64,54 @@ The [targeting paper](targets.pdf) and [probability paper](probability.pdf) use 
 * **A mixed stress may be large near the event.** The multi-viscosity comparison stops at a fixed regular visit. The inactive flows can be large. At a sufficiently small visit length their normalized contributions are small. The distance between the physical boxes and the shrinking physical scale control the mixed terms before the visit.
 * **A Gaussian force in infinitely many modes has no finite global energy norm.** Applying the finite deterministic force tolerance in the original paper directly to its tails would fail. Lemma 4.1 of the probability paper replaces it by the time integral of the norm of the diffused force. At a restart, a steady forcing term integrated up to that restart and propagated further is exactly an integral over a shifted interval.
 * **The lifetime argument alone does not locate an event.** Section 6 of the probability paper gives a lower bound in the infinite limit by stability of regular paths. Section 8 separately extends the return proof using the semigroup path, proves interior continuity of the linear response and establishes convergence of locations and times on the constructed common event.
-* **The two sampling laws differ.** The matching exponential order concerns forcing alone from rest. For Baez’s joint draw the small initial-velocity event costs an additional factor. No matching joint upper bound, typicality, efficacy at a specified numerical cutoff, or energy-dissipation result is claimed.
+* **The two sampling laws differ.** The matching exponential order concerns forcing alone from rest. For Baez’s joint draw the small initial-velocity event costs an additional factor. That manuscript alone gives no matching joint upper bound or typicality theorem. H and U below study the two random inputs in a growing-viscosity regime.
 
 The additional literature check included searches for static spatial white noise in three-dimensional Navier–Stokes, Gaussian short-time breakdown probabilities and exact steady-force targeting in bounded domains. Random forces resampled in time and stochastic transport are different models. An earlier result with this exact scope was not located. The search cannot exclude overlap with unpublished or newly posted work.
 
+## The joint Gaussian law and the large-viscosity bound
+
+[H](typical.pdf) and [U](global.pdf) keep Baez’s standard normal coefficients in both lists, in any real orthonormal Stokes eigenbasis ordered by eigenvalue. The order estimates are proposed proofs. Constants are existential. The analysis uses the maximal lifetime in $C_tL^4$, equivalent here to continuation in the strong class for the finite spectral data. No assumption of smoothness through nonsmooth corners is part of the solution concept.
+
+| Conclusion | Input | Main points to challenge |
+| --- | --- | --- |
+| Initial regularity up to order $\tau_N$ for each positive viscosity multiplier | No blowup input | H, Propositions 3.3 and 4.2. Control the localized derivative and form norms before any possible first loss. |
+| Breakdown throughout a small positive interval of viscosity multipliers | One uniform return | H, Proposition 6.1 and Lemma 7.2. An isolated launch forces loss somewhere. It suffices that some region fails. |
+| Global regularity for every viscosity above $K b_N$ with high probability | No blowup input | U, Proposition 2.1, Theorem 3.2 and Proposition 5.1. The resolvent needs a pressure estimate on every scale. A spatial fourth moment saves a logarithm. |
+| Supremum of the singular viscosities is comparable to $b_N$ almost surely eventually | One uniform return for the lower estimate | U, Corollary 1.2. Intersect two measurable events for each cutoff, then apply the first Borel–Cantelli lemma. There is no measurable-selection assumption for individual singular viscosities. |
+| Bounds of exponential order at every viscosity above $K b_N$ | One uniform return for the lower estimate only | U, Section 6. Enlarge the Gaussian thresholds together for the upper estimate. For the lower estimate translate one velocity pattern into a centered joint event. The force need not be shifted. |
+
+### Independent analysis to check in H
+
+1. **Large local energy with finite time and constants independent of the box.** In H, $p$ must be strictly below $3/2$ to get $q>1$. The local energy estimate uses only a power $R^{-\alpha}$ of the observation radius in front of the cubic unknown. The linear data can lose $R^\alpha$ once. Repeating that loss on the unknown energy terms would prevent the argument. The supremum over patches is outside each mixed norm.
+2. **Pressure and the time derivative at walls.** The Stokes pressure comes from a boundary potential of vorticity, with no differentiation along an edge. The near, absolute kernel estimate precedes a trace interpolation. An arbitrary divergence right inverse alone need not have a small projected time derivative. Subtract a smoothing of its compact solenoidal projection before localization. Verify that the inputs differentiated in time have mean zero, and that the inputs differentiated in space have zero trace.
+3. **Why a quiet region stays quiet.** One cannot rely on total energies being uniformly bounded after scaling. First let the observation radius grow along a putative sequence of counterexamples. Interior recentering then produces a globally finite-energy limit. The pressure tails and initial energy must vanish in the local energy inequality. The limit is zero. Strong $L^3$ convergence alone would leave room for missed peaks. Lemma 5.1 gives the required uniform smallness up to time one after a correction across the initial face.
+4. **Cutting off only after the estimates.** The error inside the pattern is harmonic up to a caloric curl with distant sources. Between the core and the cutoff use the preceding vanishing lemma and the integrated stress kernel. The forbidden whole-space equation in H, Section 6 has an additive path *inside* the tensor. It uses the same return method as M, Lemma 3.1. This avoids any assumption about dependence of a singular time on a remote background.
+5. **Ordering the constants.** Choose the target and its bandwidth, then the compact interval of viscosity multipliers and a bound $M$ independent of the eventual fixed radius. Next choose the radius and accuracy in the deterministic test. Only then take the number of modes large. The centered field has small expected norm on any one fixed ball. Its Lipschitz constant is independent of the radius. These are different facts.
+6. **Dependence.** The candidate patches observe the same Gaussian vector. Squaring and summing local norm changes over disjoint balls uses orthonormality. The Euclidean norm of the scores is Lipschitz without a factor $\sqrt m$. Using the sum of scores instead would only work up to half the exponent. The exact threshold in Remark 7.3 is for the occurrence of the chosen pattern. It is not an optimal threshold for the PDE.
+
+For the Stokes estimates compare [Tolksdorf, Theorem 2.6](https://arxiv.org/pdf/1703.01091#page=5) on the Lipschitz-domain range, [Maz’ya and Rossmann, Section 5.5](https://arxiv.org/pdf/math-ph/0412073#page=38) on convex polyhedra and [Costabel and McIntosh, Corollary 3.4 and Remark 3.5](https://arxiv.org/pdf/0808.2614#page=11) on the support-preserving divergence inverse. H combines fixed-cube results with a proposed localization proof. None of these references by itself supplies the large observation-scale estimate used in H.
+
+### Independent analysis to check in U
+
+* **What crosses the wall.** In the resolvent test subtract a wall-layer field from a Neumann gradient. The difference has zero trace, whereas each wall-layer piece is only tangent to the physical wall. Tangency allows a different pressure average on each piece. The volume term with the stress has no trace requirement. Check the sign using $\operatorname{div}(\nabla u-F-pI)=\lambda u-f$.
+* **Why the pressure error can be absorbed.** Mean zero of the pressure test yields a dipole gain at large distances. The wall layer in a shell of radius $d$ costs order $(d/R)^2$ radius-$R$ patches. The contribution has the summable factor $R/d$ times $\sqrt R$. The cutoff derivative contributes $R^{-1}$. For small radii use a bounded covering of the fixed large absorption radius.
+* **The logarithmic endpoint.** A high-probability maximum bound alone does not yield the claimed contraction. One needs both terms in the fourth-moment estimate, and a separate norm for the nonlinear correction. The borderline integral is bounded by $C(1+\log(1+L^2)/\log N)$. For the semi-infinite time interval restart at $L^2$, using the gap and the small remaining linear path. All viscosity multipliers use the same underlying Gaussian bounds.
+
+For related bounded Stokes estimates see [Geng and Shen](https://arxiv.org/abs/2408.03844), [Shen](https://arxiv.org/pdf/2609.02552) and [Abe](https://arxiv.org/abs/1406.5274). No novelty claim is intended for a bounded solenoidal semigroup estimate in isolation. U also needs the localized estimate for general tensor inputs.
+
+## Several first events from rest
+
+[M](simultaneous.pdf) uses the same return for a single viscosity and no passive controls. With several viscosities or a passive compact set it additionally uses the parameter-dependent common-time preparation in Paper V, Theorem 1.1. Earlier results on separate regions require particular care. Superposition alone cannot force two first times to agree. Nor may one continue a singular solution after its endpoint and assume stability there.
+
+* Lemma 2.1 estimates the output away from a source by taking the curl in the interior of the **adjoint** problem. Only the input stress needs clearance from the walls.
+* In Proposition 4.1 the stress is set to zero after the isolated endpoint. Projection onto the exterior precedes integration at that endpoint. Bounds on shrinking time intervals, with spatial gaps decreasing more slowly than the diffusion length, give a summable series. The radial iteration uses only a finite bound at every fixed interval.
+* In Lemma 5.1 choose translated groups by distinct desired times, before fixing the common acceleration. Time errors can be magnified into large position errors. The spatial test in Section 7 subtracts the known frame displacement between measured and desired times. This displacement is zero at a zero of the time test.
+* The fixed point includes every path and every parameter. The exterior paths reconstruct the exact physical tensor before the first endpoint. A continuous choice of fixed points as a function of parameters would have been unjustified. The simultaneous construction avoids this choice.
+* The two-sided frequency truncation is uniform on the parameter rectangle. Section 8 gives a separate necessary band for any from-rest force of the stated norm order, without a blowup assumption.
+
 ## Replaying the checks
 
-The transcripts [lean-run.txt](lean-run.txt) and [addenda-lean-run.txt](addenda-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
+The transcripts [lean-run.txt](lean-run.txt), [addenda-lean-run.txt](addenda-lean-run.txt) and [estimates-lean-run.txt](estimates-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
 
 ```sh
 packet="$(pwd)"
@@ -82,11 +123,39 @@ lake env lean -DwarningAsError=true "$packet/StableReturns.lean"
 lake env lean -DwarningAsError=true "$packet/Abel.lean"
 lake env lean -DwarningAsError=true "$packet/Events.lean"
 lake env lean -DwarningAsError=true "$packet/Gaussian.lean"
+lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/Patterns.lean"
+lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/GlobalBounds.lean"
 ```
 
-All four invocations exited successfully. The sixteen printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
+All six invocations exited successfully. The 29 printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
 
 [Events.lean](Events.lean) proves continuity from persisting shrinking neighborhoods, the clipping argument for simultaneous targeting **assuming Brouwer’s fixed point theorem** on the rectangle, and the iterated logarithm limit **assuming** the exponential bounds. [Gaussian.lean](Gaussian.lean) proves an unnormalized form of the shift lower bound in (14) of the probability paper for a measurable symmetric set in any finite-dimensional real inner product space, including integrability and translation. The common normalizing factor cancels. These formal statements do not establish the probability estimates for the fluid or verify the upstream preprint.
+
+[Patterns.lean](Patterns.lean) checks the Euclidean score estimate, counts positive scores, integrates the local-event lower bounds, converts an expectation of the square to a lower-tail estimate under two explicit concentration inputs and proves the inverse-square Borel–Cantelli step. The sum-of-squares bound for the coefficient map and the Gaussian concentration inequality are argued on paper. [GlobalBounds.lean](GlobalBounds.lean) checks the local absorption, integrates the critical term before capping the radius, and proves the contraction on a closed ball and its specialization to the quadratic map. It uses the estimates of U as hypotheses.
+
+### Joint fixed point with the OpenAI checkout
+
+[Simultaneous.lean](Simultaneous.lean) uses Lean 4.34.1 and mathlib `d13f23b723b8a846827a245b89c10fc7d3f11612`. It imports [one fixed-point module](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/lean/OAI/Analysis/FixedPoint/Cubical/Schauder.lean) with Git blob `d2dfed7f2b45069997985318025111c12b077fcf`, which imports only mathlib. Its [four dependency reports](simultaneous-lean-run.txt) have the same three standard axioms. This proves the scalar iteration, the closed-convex extension of Schauder and the joint fixed-point and clipping lemma, with the analytical bounds, compactness, continuity and face conditions left to the written proof. This module does not import any upstream claim about singular flows.
+
+For a minimal replay use a separate work directory with Git, a POSIX shell and elan. Start in the packet directory. The first Lean call builds the imported fixed-point proof. The new module then uses that build on the search path.
+
+```sh
+packet="$(pwd)"
+git clone --filter=blob:none --no-checkout https://github.com/openai/math.git ../oai-cube
+git clone --filter=blob:none --no-checkout https://github.com/leanprover-community/mathlib4.git ../ml-cube
+cd ../ml-cube
+git checkout --detach d13f23b723b8a846827a245b89c10fc7d3f11612
+lake exe cache get
+mkdir -p OAI/Analysis/FixedPoint/Cubical
+f=OAI/Analysis/FixedPoint/Cubical/Schauder
+git -C ../oai-cube show a2bbc6fd79ca59f967fa6599169d1e688ca75185:lean/$f.lean > "$f.lean"
+test "$(git hash-object "$f.lean")" = d2dfed7f2b45069997985318025111c12b077fcf
+cp "$packet/Simultaneous.lean" .
+lake env lean -j1 -R . -o "$f.olean" "$f.lean"
+lake env sh -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean -j1 -DautoImplicit=false -DwarningAsError=true -R . -o Simultaneous.olean Simultaneous.lean'
+```
+
+### Symbolic checks and PDF sources
 
 To run the separate symbolic audit from this directory, use Python with SymPy 1.14.0. The file [check-run.txt](check-run.txt) records the tested output.
 
@@ -94,13 +163,16 @@ To run the separate symbolic audit from this directory, use Python with SymPy 1.
 python -m pip install sympy==1.14.0
 python check.py
 python check_addenda.py
+python check_frontier.py
 sha256sum -c SHA256SUMS
 ```
 
 The audit uses free time-dependent quadratic polynomials in space to realize every derivative through the order used by the moving-frame identity. It compares Cartesian and angular integration for 16 polynomial rays with a symbolic cutoff and checks scale exponents and geometric budgets. Its transcript consistency test reads the log. Only the Lean invocations rerun the formal proofs. The checksum list uses the original file bytes, so disable automatic line-ending conversion when checking a Git checkout.
 
-The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. To rebuild the typeset papers, run `tectonic paper.tex`, `tectonic targets.tex` and `tectonic probability.tex` in a working copy. PDF metadata can change on rebuild.
+The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex` and `global.tex` in a working copy. PDF metadata can change on rebuild.
 
-## Next question
+## Next questions
+
+What is the leading constant in the largest singular viscosity, and do the conclusions about breakdown extend to a fixed viscosity as the cutoff grows? The local-pattern calculation locates the threshold for one pattern only. It does not imply that this pattern is the cheapest mechanism for breakdown. A limiting optimization problem would have to consider boundary patterns too.
 
 Can one derive the same no-slip return from a weaker hypothesis with only local control near the core and an explicit bound on the escaping tail? Proposition 3.1 currently needs small global rescaled defects. A useful first test is to replace the uniform global return by a local return together with a tail estimate stable under one rescaling. For the probability question the next target is the limiting constant in the short-time exponential cost. Independent review of the external input and the two transfers comes first.
