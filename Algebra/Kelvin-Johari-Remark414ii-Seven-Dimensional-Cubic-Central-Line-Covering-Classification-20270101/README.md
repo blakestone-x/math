@@ -28,3 +28,8 @@ Over every field the manuscript classifies all equality cases with second factor
 ## Complete actual classification in every prime middle-factor degree
 
 [New theorem](Complete-Prime-Degree-Classification/README.md) classifies the remaining rank-deficient branch in prime degree d≥5 over every finite field. The cyclic bracket and three mixed types, exact endpoint gcd criteria, exceptional path criterion d=5 or char≠d, and binary filtered deformations give explicit class counts. Combined with the prior full-rank filtered and cubic results, this covers every prime degree. No classification of composite-degree rank-deficient cases. [PDF](Complete-Prime-Degree-Classification/paper.pdf) · [TeX](Complete-Prime-Degree-Classification/paper.tex) · [verification](Complete-Prime-Degree-Classification/VERIFICATION.md).
+
+
+## Algebraically closed fields: all higher-class equality outside characteristics two and three
+
+[New theorem](Odd-Characteristic-Higher-Class-Classification/README.md): over algebraically closed fields of characteristic zero or p≥5, the only class c≥3 equality algebra is the known free two-generator class-three model. In characteristic three, the class-three equality list consists of that model and the seven-dimensional exterior model; in higher classes this paper establishes necessary first three dimensions only. The exact projective group classification of Liebeck–Saxl–Seitz and known individual models are prior. [PDF](Odd-Characteristic-Higher-Class-Classification/paper.pdf) · [TeX](Odd-Characteristic-Higher-Class-Classification/paper.tex) · [verification](Odd-Characteristic-Higher-Class-Classification/VERIFICATION.md).
