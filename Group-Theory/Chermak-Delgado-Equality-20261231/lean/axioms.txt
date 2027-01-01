@@ -149,3 +149,38 @@ CD.nilpotent_fifth_free (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] (f
 CD.residual_question_one :
   (∀ (X : Type) [inst : Group X] [inst_1 : Finite X], ¬CD.Quaternion X → CD.Bound X) ↔
     ∀ (X : Type) [inst : Group X] [inst_1 : Finite X], CD.Residual X → CD.Bound X
+'CD.cancel_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.square_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.above_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.square_max_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.square_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.nilpotent_power_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.large_residual_question_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.maximal_z_subgroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.z_four_sylow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.binary_growth_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.odd_growth_arithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CD.PowerRange : (G : Type) → [inst : Group G] → Prop :=
+fun G [Group G] => ∀ (p : ℕ), Nat.Prime p → p ^ 5 ∣ Nat.card G → ∀ (x : G), (∃ j, x ^ p ^ j = 1) → x ^ p ^ 2 = 1
+def CD.LargeResidual : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] =>
+  CD.Residual G ∧ ∀ (p a : ℕ), Nat.Prime p → Nat.card G = p ^ a → ∃ X, IsCyclic ↥X ∧ CD.Maximal X ∧ p ^ 2 < Nat.card ↥X
+CD.square_max_bound {G : Type} [Group G] [Finite G] {p a : ℕ} (hp : Nat.Prime p) (size : Nat.card G = p ^ a)
+  (nq : ¬CD.Quaternion G) (low : ∀ (U : Subgroup G), IsCyclic ↥U → CD.Maximal U → Nat.card ↥U ≤ p ^ 2) : CD.Bound G
+CD.square_exponent {G : Type} [Group G] [Finite G] {p a : ℕ} (hp : Nat.Prime p) (size : Nat.card G = p ^ a)
+  (nq : ¬CD.Quaternion G) (exp : ∀ (x : G), x ^ p ^ 2 = 1) : CD.Bound G
+CD.nilpotent_power_range (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] (free : CD.PowerRange G)
+  (nq : ¬CD.Quaternion G) : CD.Bound G
+CD.large_residual_question_one :
+  (∀ (G : Type) [inst : Group G] [inst_1 : Finite G], ¬CD.Quaternion G → CD.Bound G) ↔
+    ∀ (G : Type) [inst : Group G] [inst_1 : Finite G], CD.LargeResidual G → CD.Bound G
+CD.maximal_z_subgroup {G : Type} [Group G] [Finite G] {K : Subgroup G} [IsZGroup ↥K] (mk : CD.Maximal K) : IsCyclic ↥K
+CD.z_four_sylow {G : Type} [Group G] [Finite G] [IsZGroup G] {p : ℕ} (hp : Nat.Prime p) (P : Sylow p G)
+  (moves : 1 < Nat.card (Sylow p G)) (four : CD.delta G = CD.target G + 3) :
+  p = 2 ∧
+    (Nat.card (Sylow p G) = 5 ∧ (↑P).index = 5 ∧ ↑P = (↑P).normalizer ∨ Nat.card (Sylow p G) = 3 ∧ ↑P ≠ (↑P).normalizer)
+CD.binary_growth_arithmetic {a h k r s g : ℕ} (height : a + r = 2 * h + k) (pos : 1 ≤ k)
+  (one : k = 1 → r + s + h ≤ g + 1 + (r - 1) / 2) (special : k = 1 → r = 0 → s = 0 → h ≤ g)
+  (many : 2 ≤ k → r + h + 2 * k ≤ g + 3 + (r - 1) / 2) : a / 2 ≤ g
+CD.odd_growth_arithmetic {a h k r g p : ℕ} (height : a + r = 2 * h + k) (pos : 1 ≤ k) (odd : 3 ≤ p)
+  (estimate : r + (p - 2) * h + p * (k - 1) ≤ g) : (p - 2) * (a / 2) + (1 - a % 2) ≤ g

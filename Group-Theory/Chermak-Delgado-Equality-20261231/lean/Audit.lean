@@ -1,4 +1,4 @@
-import FifthFree
+import FourthLevel
 #print axioms CD.delta_prod
 #print axioms CD.cyclic_count
 #print axioms CD.abelian_classification
@@ -81,3 +81,24 @@ import FifthFree
 #check CD.z_classification
 #check CD.nilpotent_fifth_free
 #check CD.residual_question_one
+#print axioms CD.cancel_cross
+#print axioms CD.square_join
+#print axioms CD.above_cube
+#print axioms CD.square_max_bound
+#print axioms CD.square_exponent
+#print axioms CD.nilpotent_power_range
+#print axioms CD.large_residual_question_one
+#print axioms CD.maximal_z_subgroup
+#print axioms CD.z_four_sylow
+#print axioms CD.binary_growth_arithmetic
+#print axioms CD.odd_growth_arithmetic
+#print CD.PowerRange
+#print CD.LargeResidual
+#check CD.square_max_bound
+#check CD.square_exponent
+#check CD.nilpotent_power_range
+#check CD.large_residual_question_one
+#check CD.maximal_z_subgroup
+#check CD.z_four_sylow
+#check CD.binary_growth_arithmetic
+#check CD.odd_growth_arithmetic
