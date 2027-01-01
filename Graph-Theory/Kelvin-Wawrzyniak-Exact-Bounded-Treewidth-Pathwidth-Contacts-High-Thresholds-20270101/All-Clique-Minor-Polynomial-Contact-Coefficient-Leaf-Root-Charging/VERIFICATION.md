@@ -1,0 +1,16 @@
+# Verification
+
+Two independent nonauthor analytical reconstructions (root and fresh) passed the full frozen 9,534-byte theorem. Checks:
+- Source one-part reduction and contraction of unselected vertices preserves all selected identities in a connected active part and every original contact of those vertices.
+- Spanning-tree leaf order maintains connected remaining active vertices; the roots adjacent to the leaf and to the remaining part cannot contain a (t−2)-clique because these roots, the leaf and the remaining connected part would be disjoint mutually adjacent branch sets of K_t.
+- Coloring the complement with maximum missing degree L gives the exact excess inequality h−(t−3)≤(t−3)L+|D|, with t=3 treated by the empty persistent-root set. Contracting into a persistent root of maximum missing degree creates ≥L fresh root edges. Existing root edges and distinct roots remain.
+- Dying roots cannot regain an active neighbor: later contractions only change adjacencies of their adjacent target root, and an already inactive root is not such a target. Thus no root charged twice. Every original adjacency from an untouched selected vertex to a distinct root persists.
+- Sum charges at most d_t r−e(initial root graph) new edges and r dying roots. Quotient degrees sum to twice its edge count; quotient is a minor. All t≥3, m≥0,q≥1 included. Lower coefficient via singleton supremum. No exact order claim.
+
+Prior direct Wawrzyniak arXiv:2612.49321v1 §4 lines349–350, Lemma2.2 and Lemma4.3 (same-part contractions, separate part reduction, finite high-degree counting), §5(a) (asks coefficient order, prior lower), Corollary4.4 (optimal leading coefficient). Campbell et al. arXiv:2206.02395 direct Lemma15 lines729–753 already charges chosen vertices to newly created root-pair edges and bounds others by clique counts and multiplicity; this primitive is credited explicitly. The proof here maintains connected active leaf order, introduces permanent last-adjacency charges and directly bounds weighted contact excess. Classical Kostochka–Thomason density and exact Thomason 2001 constant, as directly stated by Seymour Hadwiger survey Thm3.6–3.7, are prior.
+
+Earlier first bounded-width companion immutable fc3fc7557763e85544aa65a343d73dfff39d9b70, small-order rooted deficit companion immutable e7654229ca4140e26510d3bc52611d759998ae3f; their exact restricted and explicit small-t claims are distinct.
+
+Direct live WRS source ID 2612.49321 and author search 0 matches, full text author 0 pages, 'contacts connected partitions' five pages in three unrelated versions (Cartesian cylinder seeds, geometric Sperner polygons, periodic stacks). Rolling 90-day and older targeted searches and first canonical category screening found no matching leaf-root polynomial bound. This is a bounded prior screen, not absolute-priority certification. No computation, Lean verification, or external peer review claimed.
+
+Root and fresh independent reviewers reconstructed the full leaf-root weighted charging proof. The exact source and earlier per-part contraction/greedy root edge mechanism are credited; actual canonical parent/small-t companion and recent/older prior checked. Five-page PDF compiled twice and all rendered pages inspected. No sharp c(t) order or absolute-priority claim.
