@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Fixed-period universality of matching schedules on trees:\\ higher-degree density guarantees and a sharp twelve-day threshold}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+In decision polyamorous scheduling, each edge must occur in a daily matching at least once in every prescribed number of consecutive days. We give an exact finite criterion for whether every tree of bounded maximum degree and given poly-density bound admits a schedule repeating at a fixed period. An antichain recursion either certifies universality or produces a finite typed tree with no schedule of that period. Explicit finite certificates give twelve-day schedules for maximum degree four and density at most $3/4$, twenty-four-day schedules for maximum degree four and density at most $4/5$, and eighteen-day schedules for maximum degree five and density at most $3/4$. A twelve-edge family proves that the universal twelve-day threshold for maximum degree four is exactly $3/4$, inclusive. The obstruction is period-specific, not a proof of perpetual infeasibility. The recent sharp subcubic theorem and classical antichain algorithms for tree automata are credited explicitly.
+\end{abstract}
+
+\section{Setting and results}
+A finite simple graph $G$ has a positive integer deadline $f_e$ on each edge. A schedule is a sequence of matchings indexed by nonnegative integers, in which every block of $f_e$ consecutive days contains $e$. Define the poly density by the fractional matching cover
+\[
+d(G,f)=\min\left\{\sum_Qw_Q:\ w_Q\ge0,\quad
+             \sum_{Q\ni e}w_Q\ge1/f_e\quad(e\in E(G))\right\}.
+\]
+For bipartite graphs, this is the maximum local load $\max_v\sum_{e\ni v}1/f_e$. The lower bound is immediate by summing at a vertex; the upper follows by clearing denominators, replacing edges by parallel copies, and using K\H{o}nig's edge-colouring theorem. This standard identity is recalled in Fetik \cite[Section 1.2]{Fetik}. It applies to forests, with density zero for an edgeless graph.
+
+The problem and density measure were introduced by Gasieniec--Smith--Wild \cite{GSW}; Biktairov et al.\ \cite{BG} posed the density threshold question. Fetik \cite{Fetik} recently determined sharp local feasibility tests for small total edge counts and gave additional obstructions. Crucially, the December 2026 theorem of dIHlHIb \cite{DIH} establishes the sharp $5/6$ boundary on subcubic trees: strict density below $5/6$ suffices for a twelve-day repeating schedule, and a 28-vertex subcubic tree is infeasible at equality. We do not reproduce or claim that result. Its local mask-extension method is prior. Wild \cite[Table 6]{Wild} summarizes these and related general multigraph bounds. Here we address higher maximum degree and a universal fixed-period test.
+
+A schedule is \emph{$P$-repeating} if day $j+P$ has the same matching as day $j$ for every $j\ge0$, without requiring $P$ to be the least period.
+
+\begin{theorem}[Exact fixed-period universality]\label{alg}
+Given integers $P\ge2,\Delta\ge1$ and rational $0<d<1$, one can decide whether every finite tree of maximum degree at most $\Delta$ and poly density at most $d$ has a $P$-repeating schedule. The same holds for strict density $<d$. Failure produces a finite typed tree assignable actual deadlines within the specified density bound, with no $P$-repeating schedule. The supremal universal density inside $(0,1)$ for each fixed $(P,\Delta)$ and its endpoint status are effectively computable by finitely many rational tests.
+\end{theorem}
+This is a scheduling application of the classical finite-tree-automata antichain method \cite{BHHTV}; we give the exact scheduling state space and deadline reduction, not a new generic automata algorithm.
+
+\begin{theorem}[Higher-degree guarantees]\label{pos}
+Every finite forest satisfying any row below has a schedule repeating at the stated period:
+\[
+\begin{array}{c|c|c}
+\text{maximum degree at most}&\text{poly density}&\text{period}\\ \hline
+4&d\le3/4&12\\
+4&d\le4/5&24\\
+5&d\le3/4&18
+\end{array}
+\]
+For each row a finite local table constructs the schedule in linear many vertex operations.
+\end{theorem}
+
+\begin{theorem}[Sharp period-twelve threshold]\label{sharp}
+The largest density bound guaranteeing a $12$-repeating schedule for every finite tree of maximum degree at most four is exactly $3/4$, inclusive. For each integer $M\ge12$ there is a twelve-edge tree of maximum degree four and poly density $3/4+2/M$ with no $12$-repeating schedule.
+\end{theorem}
+The last statement is not a counterexample to unrestricted perpetual scheduling. Neither the other sufficient densities nor the true threshold for unrestricted periods are claimed optimal.
+
+\section{Finite types and masks}
+Fix $(P,\Delta,d)$ as in Theorem~\ref{alg}, with either choice of density comparison. Since $d<1$, every edge has deadline at least two. Its type is $t_e=\min(f_e,P)$, in $T=\{2,\ldots,P\}$. A mask is a nonempty subset of $\mathbb Z/P\mathbb Z$, with cyclic gaps the positive distances between consecutive selected days (a singleton has gap $P$). An edge mask respects its deadline precisely when every cyclic gap is at most $t_e$. Repeating the mask from day zero then respects all windows, including those wrapping around the end of the period. For $f_e\ge P$ every nonempty mask works. A whole-tree schedule is exactly an assignment of valid masks with incident masks disjoint at each vertex.
+
+A sorted tuple $v=(t_1,\ldots,t_k)$, $1\le k\le\Delta$, is admissible if it can occur at a vertex under the given density restriction. Put $b(v)=\sum_{i:t_i<P}1/t_i$. The exact test is
+\begin{equation}\label{tuple}
+\begin{cases}
+b(v)\le d,&\text{inclusive bound and no entry equal to }P,\\
+b(v)<d,&\text{otherwise}.
+\end{cases}
+\end{equation}
+Necessity follows because every truncated type still has positive reciprocal actual deadline. For sufficiency, in any finite typed tree with all tuples satisfying \eqref{tuple}, assign exact deadlines $t_e$ to types less than $P$ and a common sufficiently large integer $M\ge P$ to all type-$P$ edges. Every vertex with a type-$P$ entry has positive slack, so one $M$ suffices simultaneously by finiteness. Other vertices satisfy the requirements already. Thus locally admissible tuples of any finite typed tree are jointly realizable under the specified density. In particular a single tuple can be realized on a star.
+
+For every type $t$, let $\Omega_t$ denote the finite set of translation orbits of inclusion-minimal valid masks. Any feasible schedule can independently thin its mask on each edge until inclusion-minimal without harming disjointness. Thus no feasibility is lost by restricting to minimal masks. Fix one representative of each orbit.
+
+\section{Exact rooted-domain recursion}
+A rooted branch contains a distinguished incoming edge from a dummy parent leaf to the root. Suppose its incoming type is $t$, child types are $t_1,\ldots,t_k$, and the feasible incoming-orbit domains of the child branches are $D_i\subseteq\Omega_{t_i}$. Define the transition
+\[
+\begin{aligned}
+\Phi_t(D_1,\ldots,D_k)=\{a\in\Omega_t:\; &\text{some translated masks from each }D_i\\
+ &\text{are mutually disjoint and avoid representative }a\}.
+\end{aligned}
+\]
+For no children the result is $\Omega_t$. The transition is monotone in every input under inclusion.
+
+\begin{lemma}
+The feasible incoming domain of a rooted branch is exactly this transition of its child domains.
+\end{lemma}
+\begin{proof}
+Restriction of a schedule proves necessity. Conversely choose the incident disjoint masks in the transition. For each child, a schedule of its branch realizes the chosen mask after a common rotation. Glue these branches and the incoming edge. Since the child branches are otherwise disjoint in the tree, only the already checked root conflicts could arise. Rotating the assembled schedule realizes any rotation of the parent representative. This proves sufficiency.
+\end{proof}
+
+Maintain for each type $t$ an antichain $\mathcal A_t$ of subsets of $\Omega_t$ ordered by inclusion, initially $\{\Omega_t\}$ from the branch having only its incoming edge. In each round, for every admissible tuple, designate each possible parent type in turn and compute the transition for every combination of child domains in the current antichains. Add the output domains to the corresponding antichains, retaining only inclusion-minimal elements; every transition in the round uses the antichains at the start of the round. Each retained domain comes with a finite rooted branch realizing it: attach disjoint copies of the child witnesses used by its transition. Initial domains are realized by a leaf branch (irrelevant nonadmissible types never occur in valid transitions).
+
+Each change strictly enlarges the upward closure of some antichain in the finite subset poset $2^{\Omega_t}$, so the procedure terminates after finitely many rounds, with at most $\sum_t2^{|\Omega_t|}$ strict increases. If an empty domain appears, the recorded typed branch has no schedule. The dummy leaf is given its ordinary role as a tree vertex; its lone incident type is admissible since it occurred in an admissible tuple. The finite type reduction assigns actual deadlines to the whole tree as required. This is a witness against fixed-period universality.
+
+Conversely suppose the stable antichains contain no empty domain. By induction on rooted height, the feasible domain of every admissible rooted branch contains some retained domain. The leaf case follows from initialization and subsequent inclusion-minimal pruning. For the inductive step choose retained domains contained in the true child domains. Their transition is contained in the true parent domain by monotonicity, and by stability contains some retained element. Thus every actual branch has nonempty domain. Root a nontrivial tree at a leaf, using its incident edge as the distinguished edge from the dummy parent; the rooted branch criterion gives a full schedule. The edgeless case is trivial.
+
+This is an exact criterion, not merely the sufficient condition that one fixed nonempty family of patterns for each type extend every incident tuple. Different trees can forbid different incoming patterns. Tracking realizable domains resolves that quantifier, with classical antichain tree-automata techniques \cite{BHHTV}. Since admissibility changes only at the finitely many rational values $b(v)$ and their endpoint comparison rules, finitely many tests at these boundaries and inside the complementary intervals determine the threshold and endpoint inclusion when interior. Monotonicity in density then proves Theorem~\ref{alg}. No efficiency in $P,\Delta$ is claimed. For any fixed $P,\Delta$, the usual bottom-up branch recursion on a given tree uses linear many constant-size operations.
+
+\section{Explicit positive certificates}
+For Theorem~\ref{pos}, a sufficient local-extension certificate of the form used in \cite{DIH} is convenient. For each type $t$ choose a nonempty finite family $F_t$ of valid orbit representatives. For each admissible tuple, each choice of parent type in that tuple, and every representative of the parent family, verify that there are mutually disjoint translated masks from all other families avoiding the prescribed parent representative. A rotation of the prescribed parent rotates the whole witness; only representatives need be checked. Root the tree at a leaf, choose any mask on its incident edge, and recursively extend at the next vertex. Each child edge has not been assigned elsewhere because the graph is a tree. Every local assignment is disjoint and all masks satisfy gaps. Different forest components schedule simultaneously.
+
+The accompanying \texttt{checker.py} supplies literal integer-bitmask representatives for all types in each of the three cases. It verifies nonemptiness and cyclic gaps and enumerates \emph{all} admissible incident tuples by exact rational comparison in \eqref{tuple}. It does not check only componentwise-minimal tuples: an assigned mask of a larger type need not belong to the smaller-type family. For each prescribed parent representative, the checker tests the exact finite disjointness condition by enumerating translated child masks recursively. No optimizer, external solver, random search or external library is required by the certificate. Its output is:
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$P$&maximum degree&orbit reps&local tuples&parent extensions\\
+\midrule
+12&4&42&879&9,423\\
+18&5&130&17,183&484,270\\
+24&4&357&16,050&829,853\\
+\bottomrule
+\end{tabular}
+\end{center}
+The density bounds for the three rows are respectively $3/4,3/4,4/5$, all inclusive. Repeated parent types need only be designated once per tuple, since exchanging identical occurrences permutes the other choices. The literal families and verifier, rather than their discovery method, constitute the finite certificates. For fixed $P,\Delta$ they are constant-size tables, so constructing schedules takes linear many vertex operations. This proves Theorem~\ref{pos}.
+
+\section{An explicit obstruction to twelve-day schedules}
+Fix integer $M\ge12$. Form a center vertex incident with a deadline-3 leaf, a deadline-$M$ leaf, and two identical arms. Each arm starts with a deadline-5 edge to an intermediate vertex followed by a deadline-2 edge to a fork. Each fork has three further leaf edges with deadlines $4,M,M$. This is a twelve-edge tree of maximum degree four. Its fork load is $3/4+2/M$, its intermediate load $7/10$, its center load $11/15+1/M$, and its leaf loads smaller. Hence its poly density is exactly $3/4+2/M$.
+
+Suppose a $12$-repeating schedule exists. Let $C$ be the complement in the twelve-day cycle of the deadline-2 mask of one arm. It has no two consecutive days, so $|C|\le6$. At the fork the deadline-4 edge needs at least three visits, and the two deadline-$M$ edges each at least one, all disjoint within $C$; hence $|C|\ge5$. If $|C|=6$ it is exactly a parity class, since the six cyclic gaps of at least two sum to twelve. If $|C|=5$, the deadline-4 mask has exactly three visits at gap four, a residue class modulo four. The other two days of $C$, by nonconsecutivity, can only be the midpoints between consecutive visits of that residue class. Hence all of $C$ is contained in a single parity class in either case.
+
+The deadline-5 mask at the intermediate vertex avoids the deadline-2 mask, so it belongs to $C$. Its gaps are thus even and at most five, hence at most four. Thin it to inclusion-minimality with gap bound four, preserving disjointness at the center. Compressing its parity class to a six-day cycle, its gaps are 1 or 2. Minimality excludes adjacent gaps 1, since the intervening visit could be removed. A gap sum of six then allows exactly three gaps 2, or four alternating gaps 1 and 2. Thus each arm's deadline-5 mask is, up to rotation, one of
+\[
+ A=\{0,4,8\},\qquad B=\{0,2,6,8\}.
+\]
+
+At the center, two disjoint type-$B$ masks consume eight days, leaving at most four, while the deadline-3 edge needs at least four and the deadline-$M$ edge at least one. One type-$A$ and one type-$B$ consume seven days, leaving five, so the deadline-3 edge must use exactly four at gap three, a residue class modulo three. By the Chinese remainder theorem it intersects the type-$A$ residue class modulo four. Finally two disjoint type-$A$ masks occupy distinct classes modulo four. The remaining two classes have cyclic gaps either all two or alternately one and three. Skipping any remaining day creates a gap at least four, since each pair of consecutive gaps sums to four. Thus the deadline-3 edge would need all remaining days, leaving none for the deadline-$M$ edge. Every case is impossible.
+
+This obstruction is also checked independently in the accompanying script, which enumerates all nonempty masks of length twelve and obtains the same two minimal arm orbit types and no central completion. The script demonstrates the exact antichain algorithm for period twelve, degree four, bound $3/4$ and bound $750001/1000000$, obtaining universality at the first and a typed tree of the above form at the second. The analytic argument applies to every $M\ge12$, and given any $d>3/4$ a sufficiently large $M$ gives a counterexample with density at most $d$. Combine with the first row of Theorem~\ref{pos} to prove Theorem~\ref{sharp}.
+
+\section{Scope}
+The exact threshold concerns schedules repeating at period twelve, not unrestricted schedule existence; in fact the stronger sufficient row of Theorem~\ref{pos} covers this tree family for all sufficiently large $M$ with period twenty-four. The unrestricted sharp density for trees is not established here. Earlier subcubic $5/6$ threshold, generic tree-automata antichains, and prior density/edge-colouring theory are established tools. The contribution is the fixed-period scheduling application and higher-degree certificates with an exact period-specific threshold. No absolute-priority or external peer-review claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Fetik} F. Fetik, \emph{Local feasibility in Polyamorous Scheduling}, arXiv:2612.51152v1, December 31, 2026, Sections 1.1--1.2 and 5.1. \url{https://arxiv.org/abs/2612.51152v1}.
+\bibitem{GSW} L. Gasieniec, B. Smith and S. Wild, \emph{Polyamorous Scheduling}, arXiv:2403.00465 (2024). \url{https://arxiv.org/abs/2403.00465}.
+\bibitem{BG} Y. Biktairov et al., \emph{Simple approximation algorithms for Polyamorous Scheduling}, arXiv:2411.06292 (2024), Question 6.1. \url{https://arxiv.org/abs/2411.06292}.
+\bibitem{DIH} dIHlHIb (pseudonym), \emph{A sharp density threshold for periodic matching schedules on subcubic trees}, December 2026, manuscript and Lean proof. \url{https://github.com/dIHlHIb/subcubic-tree-scheduling}.
+\bibitem{Wild} S. Wild for the Pinwheelhouse Group, \emph{Better Perpetual Scheduling: 5/4-Approximate Bamboo Garden Trimming and 15/4-Approximate Polyamorous Scheduling}, arXiv:2612.50921v1 (2026), Table 6. \url{https://arxiv.org/abs/2612.50921v1}.
+\bibitem{BHHTV} L. Hol\'ik, T. Vojnar, A. Bouajjani, P. Habermehl and T. Touili, \emph{Antichain-based Universality and Inclusion Testing over Nondeterministic Finite Tree Automata}, FIT-TR-2008-007, full report of CIAA 2008 paper. \url{https://www.fit.vut.cz/research/result/c63965/.en}.
+\end{thebibliography}
+\end{document}
