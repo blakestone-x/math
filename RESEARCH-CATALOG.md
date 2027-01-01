@@ -1,5 +1,7 @@
 # Research catalog — Blake Stone
 
+**[Steady forcing from rest and Baez’s regularity conjecture](Mathematical-Physics/Baez-NavierStokes-NoSlipCube-SteadyForcingFromRest-Conditional-20270101/README.md)** · 1 January 2027. Proposed conditional proof. Conditional on one stable returning family in OpenAI’s Paper V, a nonempty open set of finite-mode inputs in a no-slip cube leads to interior blowup. A steady force alone suffices from rest. The regular vorticity approximation is independent of the blowup hypothesis. [Paper](Mathematical-Physics/Baez-NavierStokes-NoSlipCube-SteadyForcingFromRest-Conditional-20270101/paper.pdf) · [Scope of Lean checks](Mathematical-Physics/Baez-NavierStokes-NoSlipCube-SteadyForcingFromRest-Conditional-20270101/VERIFICATION.md)
+
 **[Spanning-tree congestion on cographs in Lean 4.19](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Lean/README.md)** · 31 December 2026. Machine-checked threshold equivalence outside the two-hub form, both optima inside it, and the six-vertex example. The P₄-sparse extension and time bound remain written proofs.
 
 **[Linear-time spanning-tree congestion on P₄-sparse graphs](undefined/README.md)** · December 31, 2026. This preprint extends the cograph exception theorem to spider decompositions and gives O(n + m) time on adjacency lists. Both solver modes agreed with the exact subset check on 45,120 connected graphs through order 12.

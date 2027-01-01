@@ -1,0 +1,475 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.22in,top=.98in,bottom=1in,headheight=15pt,headsep=21pt,footskip=33pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,xcolor,enumitem,fancyhdr,needspace,booktabs}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,41,59}
+\definecolor{teal}{RGB}{0,99,104}
+\definecolor{muted}{RGB}{75,92,109}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Steady forcing from rest and a conditional counterexample to Baez's regularity conjecture},pdfauthor={Blake Stone mathematics project | Codex research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}NAVIER--STOKES\quad / \quad CONDITIONAL RESULT}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}Steady forcing and no-slip walls}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Blake Stone mathematics project\quad $\cdot$\quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1.1em}
+\setlist{nosep,leftmargin=1.65em,topsep=4pt}
+\allowdisplaybreaks[2]
+\emergencystretch=1.5em
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hyp}[thm]{Hypothesis}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ct}{C_{c,\sigma}^\infty}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xto}{\longrightarrow}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\proofstep}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\sechead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\par\smallskip}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\textbf{MATHEMATICAL PHYSICS}\qquad RESEARCH DRAFT\hfill 1 JANUARY 2027}
+\par\vspace{8pt}\hrule height .8pt\vspace{14pt}
+\noindent{\color{ink}\raggedright\fontsize{19.4}{23.5}\selectfont\bfseries
+Steady forcing from rest and a conditional\\[2pt]
+counterexample to Baez's regularity conjecture\par}
+\vspace{5pt}
+\noindent{\small\sffamily\color{muted}Blake Stone mathematics project\quad / \quad AI-generated with OpenAI Codex}
+\par\medskip
+\sechead{Abstract}
+\noindent
+Assume one stable family of returning profiles for the three-dimensional Navier--Stokes equations on $\R^3$, as reported by OpenAI in December 2026. In a no-slip cube, for every sufficiently large $N$, a nonempty open set of pairs of initial velocities and steady forces in the first $N$ Stokes modes leads to finite-time interior blowup. This gives a positive-probability counterevent to the generic-regularity clause of John Baez's Post-Millennium Problem~5. The force alone can produce blowup from rest. In fact a single steady force works against any prescribed bounded set of initial velocities in the energy form domain. With the separate viscosity-preparation theorem of the same preprint, one force works throughout any prescribed compact interval of positive viscosities.
+\par
+The proof uses two transfers. A compactness argument transports attraction in $L^4$ to expanding no-slip domains, including cubes, using only the Hilbert-space Stokes operator. An accelerating change of frame and an inverse Abel integral convert an initial velocity into a steady, smooth, compactly supported force. The latter approximation on regular time intervals is independent of any blowup hypothesis.
+\sechead{Status and scope}
+\noindent
+The new assertion is an implication. Its input is stated in Hypothesis~\ref{hyp:P} and pinned to \cite[Theorem 1.5 and Lemma 7.6]{OAI}. The underlying construction of a stable singularity has not been independently verified here. The argument does not establish a dissipation bound, quantify how common blowup is, or give an effective mode threshold.
+\section{The question and the conclusions}
+Baez \cite{Baez} considers a cube $D$ of side $L$, with no-slip walls, and
+\begin{equation}\label{NS}
+ \partial_t u-\nu\Delta u+\divg(u\otimes u)+\nabla p=g,\qquad
+ \divg u=0,\qquad u|_{\partial D}=0,\qquad u(0)=a .
+\end{equation}
+The random variables are the coefficients of $a$ and the \emph{time-independent} $g$ in the first $N$ Dirichlet Stokes eigenvectors. They are independent standard Gaussians. The evolution is the full PDE. The regularity clause asserts that for each $N$ almost every draw remains smooth for all time at every $\nu>0$.
+
+\medskip
+\noindent\textbf{Reading guide.}
+The random-data argument only needs one viscosity and ends in Section~\ref{sec:velocity}. For the steady-force construction see Sections~\ref{sec:abel} and~\ref{sec:force}. Theorem~\ref{regmotion} there is an independent approximation result for smooth flows. The last section gives the precise scope of the accompanying Lean checks.
+\clearpage
+\begin{thm}[Finite-mode counterevent]\label{main}
+Assume Hypothesis~\ref{hyp:P}. Fix $\nu_0>0$, a nonempty open ball $O$ with $\ol O\subset D$, and a deadline $b>0$. There is a closed interval $K$ with $\nu_0$ in its interior such that, for all sufficiently large $N$, both of the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item An open set of coefficient pairs containing a pair $(a_N,0)$ gives interior blowup in $O$ before $b$ for every $\nu\in K$.
+\item Given $0\le M<\infty$, a nonempty open set of forces containing some $g_N$ gives this conclusion for every initial velocity in the first $N$ modes with $\|a\|_{H^1_0}\le M$, including $a=0$. The threshold for $N$ may depend on $M$.
+\end{enumerate}
+With Hypothesis~\ref{hyp:C} as well, $K$ can be any prescribed compact interval in $(0,\infty)$.
+\end{thm}
+
+The open sets can be taken nonempty in the full Euclidean coefficient spaces. Every such set has strictly positive Gaussian measure. In (ii) choose $M>0$ and use the interior of the initial ball. In particular, specifying a single viscosity in advance already contradicts the proposed probability-one statement. No simultaneous intersection of uncountably many probability-one sets is involved.
+
+\paragraph{Meaning of breakdown.}
+There is a mild solution continuous into $L^4$ on every compact subinterval of $[0,T)$ for some $0<T<b$. Its $L^4$ norm is unbounded as $t\uparrow T$, and for some $x_*\in O$ its speed is essentially unbounded in every backward neighborhood of $(T,x_*)$. All Leray--Hopf solutions agree with it before $T$. This is an interior obstruction, independent of any regularity convention at the edges of the cube. We make no claim about other singular sites.
+
+\paragraph{Background.}
+Goel \cite{Goel}, building on a different profile hypothesis, prescribes the entire finite first blowup set in smooth no-slip containers. Here the issues are stability under perturbation, corners, the finite-dimensional random experiment and starting at rest under a steady force. Earlier work in this project \cite{StoneA,StoneB} treats finite initial observations and whole-space terminal spectra. Neither of those two arguments supplies a no-slip transfer. The time dependence of the force in earlier constructions from rest \cite{forced} also matters here.
+
+\subsection{Exact whole-space inputs}
+Write $E=L^4_\sigma(\R^3)$, the $L^4$ closure of smooth compactly supported solenoidal fields. Set $D_{\rho,z}v(y)=\rho v(z+\rho y)$. Let $U_f$ be the unforced whole-space mild solution at viscosity one.
+
+\begin{hyp}[Uniform return]\label{hyp:P}
+There is a nonempty compact $\cP\subset E\setminus\{0\}$ and a number $d>0$ with the following property. For $\dist_4(f,\cP)\le d$ there are $3/8<T_f<5/8$ and $|z_f|\le1$ such that $U_f$ exists on $[0,T_f)$ and
+\begin{equation}\label{uniform}
+ \sup_{\dist_4(f,\cP)\le d}
+ \dist_4\big(D_{\lambda,z_f}U_f(T_f-\lambda^2/2),\cP\big)
+ \xto 0\quad(\lambda\downarrow0).
+\end{equation}
+\end{hyp}
+
+Take one rank-four moving class in \cite[Theorem 1.5, p.~4]{OAI}. Its pose set is compact and excludes zero \cite[p.~23]{OAI}. For the settings $(1/2,0,Y)$ the ancient slice is $Y$ itself. Apply \cite[Lemma 7.6, p.~28]{OAI} on this compact set with tolerance less than $1/8$, then reduce the neighborhood radius to allow a closed inequality. Equations (7.1) and (7.3) there give \eqref{uniform} with error $C\lambda^\gamma$. We only need convergence. One could replace this external input by any proof of Hypothesis~\ref{hyp:P}.
+
+\begin{hyp}[Optional preparation across viscosities]\label{hyp:C}
+For compact $K\subset(0,\infty)$, $p\in\ct(\R^3)$ and $\eta>0$, there are $a\in\ct(\R^3)$ and $\tau>0$ such that the unforced solutions $U^\nu_a$ are regular through $\tau$ and
+\[
+ \sup_{\nu\in K}\|\nu^{-1}U^\nu_a(\tau)-p\|_4<\eta .
+\]
+\end{hyp}
+This is a special case of \cite[Theorem 1.1, p.~2]{OAI}. Prescribe $w(c)=p/c$ on the interval of inverse viscosities, interpolate to zero at $c=0$, and use $H^4\hookrightarrow L^4$. That theorem is stated independently of the blowup construction. For a single viscosity or a sufficiently small interval around it, ordinary continuity at $t=0$ with $a=\nu_0 p$ gives the required approximation.
+
+\paragraph{Proof plan.}
+Sections~\ref{sec:linear}--\ref{sec:velocity} suffice for Theorem~\ref{main}(i). Sections~\ref{sec:abel}--\ref{sec:force} prove (ii). We prove the transfers on dilates and translates of any fixed bounded Lipschitz open set. Constants independent of the domain are especially useful as the walls recede under rescaling.
+
+\section{Stokes evolution as the walls recede}\label{sec:linear}
+For an open set $D$ let $\cH_D,\cV_D$ be the closures of $\ct(D)$ in $L^2,H^1$, respectively. Use the Dirichlet form $\int_D \nabla v:\nabla w$ on $\cV_D$ to define the nonnegative Stokes operator $A_D$ on $\cH_D$. Write $P_D$ for orthogonal projection and define
+\[
+ S_D(t)=e^{-tA_D}P_D,\qquad K_D(t)F=-S_D(t)\divg F,\qquad
+ \cB_D(v,w)(t)=\int_0^t K_D(t-s)(v\otimes w)(s)\,ds .
+\]
+Restrict inputs to $D$ and extend outputs by zero. The second formula is by form duality, so no boundary trace of $F$ is used. We write $\infty$ as a subscript for $\R^3$. On solenoidal whole-space fields $S_\infty(t)$ is the heat operator. Time inside these operators is diffusion time.
+
+\begin{lem}[Uniform bounds and convergence]\label{lin}
+For all $t>0$,
+\begin{align}
+ \|S_D(t)h\|_4&\le C t^{-3/8}\|h\|_2,&
+ \|K_D(t)F\|_4&\le C t^{-7/8}\|F\|_2 .\label{bounds}
+\end{align}
+The constants are absolute. If $B_{R_j}(0)\subset D_j$ and $R_j\to\infty$, both outputs converge strongly in $L^4$ for fixed inputs and fixed $t>0$ to the whole-space ones. If $F_j\rightharpoonup0$ in $L^2$, then $K_{D_j}(t)F_j\to0$ strongly in $L^4_{\rm loc}$. For $h\in\ct(\R^3)$ the convergence of $S_{D_j}(t)h$ is uniform down to $t=0$ on compact time intervals.
+\end{lem}
+
+\begin{proof}
+The spectral theorem gives $\|A_D^\alpha e^{-tA_D}\|_{2\to2}\le C_\alpha t^{-\alpha}$ for $\alpha\ge0$. Use
+$\|A_D^{1/2}v\|_2=\|\nabla v\|_2$ and the whole-space Sobolev inequality on the zero extension. Interpolation gives the first estimate. For $K_D(t)$ first use duality against $\nabla S_D(t/2)h$ to gain $Ct^{-1/2}$ from $L^2$ to $L^2$, then use the first estimate. Differentiating either operator costs one further factor $C/t$.
+
+For $h\in L^2(\R^3)$ the resolvent $(1+A_D)^{-1}P_D h$ is the orthogonal projection of the whole-space resolvent onto $\cV_D$ in the $H^1$ inner product. Its error in $H^1$ tends to zero since every fixed compactly supported solenoidal test belongs to all sufficiently late spaces. Approximate $x\mapsto e^{-t(1/x-1)}$ on $[0,1]$, with value zero at zero, by polynomials with zero constant term. This gives strong $L^2$ convergence of $S_{D_j}(t)h$. The same argument applies with an extra spectral factor $1/x-1$. Thus the gradient norms converge by
+\[
+ \|\nabla S_D(t)h\|_2^2=\langle h,A_D S_D(2t)h\rangle .
+\]
+Weak convergence of gradients follows from distributional convergence and the uniform bound. We obtain strong gradient and $L^4$ convergence. For compact smooth solenoidal $h$, the inequalities $\|(S_{D_j}(t)-I)h\|_2\le \sqrt t\|\nabla h\|_2$ and $\|\nabla S_{D_j}(t)h\|_2\le\|\nabla h\|_2$ give uniform continuity at zero for large $j$.
+
+For smooth compact tensors use the result on $-\divg F$, then density and \eqref{bounds}. For weakly null tensors test against $h\in L^2$ and use strong convergence of $\nabla S_{D_j}(t)h$. The outputs are weakly null in $L^2$ and bounded in $H^1$ by the same splitting at $t/2$. Local Rellich compactness gives the last assertion about tensors.
+\end{proof}
+
+\paragraph{Integration convention.}
+We will repeatedly integrate these estimates. For example, if $F\in L^\infty([0,H];L^2)$, the integrals of $(K_{D_j}-K_\infty)(t-s)F(s)$ from $0$ to $t$ converge to zero uniformly in $L^4$ for $0\le t\le H$. The same holds if the upper endpoint is $\min(t,h)$ for fixed $h$. Indeed the part $0<t-s<\eta$ costs $C\eta^{1/8}\|F\|_{L^\infty L^2}$. On the rest use uniform convergence for each input on $[\eta,H]$ by the derivative bound, then dominated convergence in $s$. Bounded input errors tending to zero in $L^2$ for almost every $s$ can be discarded in the same way. All statements apply also to $S_D$, and to time arguments multiplied by $\nu_j\to\nu>0$.
+
+\paragraph{Local solutions.}
+Call $f\in\cH_D$ admissible if $S_D(t)f$ is continuous into $L^4$ down to $f$ at zero. This includes $\cV_D$. Write $X_h=C([0,h];L^4(\R^3))$, with the supremum norm. At unit viscosity,
+\begin{equation}\label{mild}
+ u=S_D(\cdot)f+\int_0^\cdot S_D(\cdot-s)g(s)\,ds+\cB_D(u,u).
+\end{equation}
+By \eqref{bounds}, $\|\cB_D(v,w)\|_{X_h}\le C h^{1/8}\|v\|_{X_h}\|w\|_{X_h}$. This proves local existence and uniqueness for admissible $f$ and $g\in L^\infty_tL^2_x$. A positive-time restart is admissible by applying $S_D(s)$ to the formula at that time and using the same integrable bounds down to $s=0$. For viscosity $\nu$ use $S_D(\nu t)$ and $K_D(\nu t)$.
+
+We record a useful stability argument. On a fixed interval, a uniformly bounded approximate solution in $X_h$ whose error in \eqref{mild} tends to zero in $X_h$ gives an exact solution with difference tending to zero. Indeed, in the norm $\sup_t e^{-Lt}\|v(t)\|_4$, a term linear in the difference has norm at most $C M L^{-1/8}$ for approximate solution bound $M$. Choose $L$ large, then solve for the difference by contraction on a small ball, since the quadratic term costs at most $Ch^{1/8}e^{Lh}$ times the squared norm. This works in the ambient space even if the approximation extends outside $D$. The exact right hand side is supported in $\ol D$.
+
+On any compact regular time interval for \eqref{mild}, $u\otimes u\in L^2_tL^2_x$. Applying the form energy estimate to the linear equation with this given stress gives $u\in C_t\cH_D\cap L^2_t\cV_D$, with derivative in $L^2_t\cV_D'$. One may prove this first on spectral truncations and pass by the same estimate. Testing by $u$ gives energy equality. For the difference $w$ from a Leray--Hopf solution the only uncancelled nonlinear term is bounded by
+\[
+ \|u\|_4\|w\|_4\|\nabla w\|_2
+ \le \tfrac{\nu}{2}\|\nabla w\|_2^2+C\nu^{-7}\|u\|_4^8\|w\|_2^2 .
+\]
+For the cross test, let $v$ be the Leray--Hopf solution. On an interior time interval test its equation against a time mollification of $u$. This is a smooth time path in $\cV_D$ and can be approximated there, with its time derivative, by finite sums of spatial tests. The mollifications converge to $u$ in $C_tL^4_x\cap L^2_t\cV_D$ and their derivatives converge in $L^2_t\cV_D'$. In particular $\int(v\cdot\nabla)v\cdot u$ passes to the limit since $\|v\|_4\|\nabla v\|_2$ is integrable in time. The limiting derivative pairing with $v$ uses the form equation for $u$. Take the lower endpoint to zero using the energy initial condition. This proves the cross identity used in the difference estimate, and Gronwall gives agreement. For a classical no-slip solution one can also test directly against the Stokes eigenvectors to recover \eqref{mild}.
+
+\begin{lem}[Compactness of the free paths]\label{free}
+Suppose $D_j$ recede as in Lemma~\ref{lin}, $f_j$ are admissible, $\sup_j\|S_{D_j}(\cdot)f_j\|_{X_1}<\infty$, and $f_j\rightharpoonup f$ in $L^4$ after zero extension. Then $f\in E$ and for each $0<t<1$,
+\[
+ S_{D_j}(t)f_j\xto e^{t\Delta} f\quad\text{in }L^4_{\rm loc} .
+\]
+\end{lem}
+
+\begin{proof}
+Write $v_j=S_{D_j}(\cdot)f_j$. Their zero extensions are solenoidal. For each compact smooth solenoidal test $\varphi$, eventually
+$\partial_t\langle v_j,\varphi\rangle=\langle v_j,\Delta\varphi\rangle$.
+The scalar pairings are equi-Lipschitz. A subsequence and a countable dense family of tests give a limit with the same identities and initial data. More explicitly one can take a weak-star limit in $L^\infty_t L^4_x$ and use the uniform convergence of pairings to retain the initial term. Its curl solves the heat equation with datum $\curl f$, by taking curls of test fields. Uniqueness of the heat equation in tempered distributions with this uniform bound follows by testing against backward heat evolutions of Schwartz functions, approximated by cutoffs. The difference from $e^{t\Delta} f$ is curl free, divergence free and in $L^4$, hence harmonic and zero. We use here the usual whole-space identification of $E$ with divergence-free $L^4$ fields.
+
+For positive interior times, $\omega_j=\curl v_j$ is caloric on every fixed cylinder eventually. On smaller cylinders all its derivatives are uniformly bounded. Indeed multiply $\omega_j$ by a smooth space-time cutoff equal to one there, zero near the earlier time face. In the heat representation of the product, the commutator is supported away from the smaller cylinder. Integrate the derivatives of $v_j$ by parts onto the cutoff and kernel, whose derivatives are bounded there, using the $L^\infty_t L^4_x$ bound. Interior elliptic estimates for $\Delta v_j=-\curl\omega_j$ now give compactness in $L^4_{\rm loc}$ at each fixed positive time. Every spatial limit at that time has the prescribed solenoidal pairings, hence the prescribed curl. Taking limits on increasing balls gives a global $L^4$ field, so there is again no harmonic ambiguity. This proves convergence for the full sequence.
+\end{proof}
+
+\section{A return estimate with no-slip walls}\label{sec:return}
+A single comparison on a regular interval cannot establish blowup. We need a neighborhood that returns to itself at smaller scales. For bounded $D$ define
+\[
+ d_D(f)=\inf_{Y\in\cP}\sup_{0\le t\le1}
+       \|S_D(t)f-e^{t\Delta}Y\|_4 .
+\]
+This measures the entire free evolution for one diffusion time. It avoids a domain-dependent $L^4$ bound for the Stokes semigroup. In $\R^3$, $d_\infty(f)=\dist_4(f,\cP)$ by heat contraction and the test at zero.
+
+We include a second setting used only for the steady force construction. On $\R^3$ allow
+\begin{equation}\label{drift}
+ u=e^{t\Delta}f+h+\cB_\infty(u,u)+\cB_\infty(u,d_0)+\cB_\infty(d_0,u)
+\end{equation}
+with prescribed bounded solenoidal drift $d_0$ and a continuous solenoidal linear response $h$ vanishing at time zero. The terms involving the drift cost at most $C\sqrt t\|d_0\|_\infty\|u\|_{X_t}$ by the heat gradient estimate and $L^4$ boundedness of the whole-space Leray projection. In the stability argument the corresponding weighted cost is $CL^{-1/2}\|d_0\|_\infty$. At a restart, $h$ denotes the response to the source \emph{after} that time.
+
+\begin{prop}[One return]\label{step}
+Under Hypothesis~\ref{hyp:P} there exist $\delta>0$, $0<\lambda<1/4$, $R_*>2$, $\epsilon_*>0$ and $M_*<\infty$ with the following property.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose $B_{R_*}\subset D$, $d_D(f)\le\delta$, $f$ is admissible and $\|g\|_{L^\infty([0,1];L^2)}\le\epsilon_*$ in \eqref{mild}.
+\item Alternatively, use \eqref{drift} on $\R^3$ with $f\in E$, $d_\infty(f)\le\delta$ and $\|h\|_{X_1}+\|d_0\|_\infty\le\epsilon_*$.
+\end{enumerate}
+In either case there exist $\theta\in[1/4,3/4]$ and $|z|\le1$ such that the solution exists through $\theta$, $\|u\|_{X_\theta}\le M_*$ and
+\begin{equation}\label{stepclaim}
+ d_{(D-z)/\lambda}\big(D_{\lambda,z}u(\theta)\big)\le\delta/2 .
+\end{equation}
+We may require $\|f\|_{L^4(B_A)}\ge m>0$ whenever $d_D(f)\le\delta$, for fixed $A,m$ with $R_*>A$.
+\end{prop}
+
+\begin{proof}
+Compactness and exclusion of zero give a uniform lower bound $2m$ on $B_A$ for the poses, for some $A,m$. Choose $\delta<\min(d,m)$, small enough for the small-data contraction below. Choose $\lambda$ so that the error in \eqref{uniform} is at most $\delta/8$, and
+\begin{equation}\label{lambdachoice}
+ \lambda^{1/4}(3\delta+C_0(6\delta)^2)<\delta/4 ,
+\end{equation}
+where $C_0$ bounds the integral of the stress kernel in \eqref{bounds} over one unit of time. Require also $6\lambda^{1/4}<1/4$. These choices precede any limit of domains.
+
+If the conclusion fails, take a sequence with $R_*\to\infty$, $\epsilon_*\to0$ and proposed bounds $M_*\to\infty$, passing to a single case. Choose minimizing poses $Y_j\to Y$. Pass to $f_j\rightharpoonup f$ in $L^4$. The time-zero bound gives $\|f-Y\|_4\le\delta$. Set
+\[
+ U=U_f,\quad \theta=T_f-\lambda^2/2,\quad z=z_f,\qquad
+ r_j(t)=S_{D_j}(t)f_j-e^{t\Delta}f .
+\]
+Here and below the whole-space case uses $D_j=\R^3$. The time $\theta$ belongs to $[1/4,3/4]$. The free path discrepancy satisfies $\|r_j\|_{X_1}\le3\delta$ for large $j$ by triangle inequality and heat contraction. It tends to zero locally in $L^4$ at every $0<t<1$ by Lemma~\ref{free}, or directly by heat smoothing in (b).
+
+\proofstep{Separate the part that need not converge globally.}
+Solve in the ambient space
+\[
+ w_j=r_j+\cB_{D_j}(w_j,w_j),\qquad \|w_j\|_{X_1}\le 6\delta .
+\]
+Taking $12C_0\delta<1/2$ suffices for uniform contraction. For $0<t<1$,
+\begin{equation}\label{wvanish}
+ w_j(t)\to0\quad\text{in }L^4_{\rm loc}.
+\end{equation}
+Indeed this holds at every fixed Picard iteration. The stress of a locally vanishing iterate tends weakly to zero in global $L^2$ by boundedness and approximation of tests by compact ones. Apply Lemma~\ref{lin} at each positive time gap and integrate with the bound $(t-s)^{-7/8}$. Uniform convergence of the iterations proves \eqref{wvanish}.
+
+\proofstep{Compare on a regular interval.}
+On $[0,\theta]$ the path $U+w_j$ has error tending to zero in $X_\theta$ in the corresponding equation. The pure $U$ stress uses Lemma~\ref{lin} with a fixed tensor path. The mixed stresses converge strongly to zero in $L^2$ at positive times by \eqref{wvanish} and the $L^4$ tail of $U(t)$. Use the integration convention above. Contributions of the small force, or of $h$ and the drift, tend to zero. Thus the stability argument gives
+\begin{equation}\label{split}
+ u_j=U+w_j+o_{X_\theta}(1).
+\end{equation}
+In particular the solutions exist through $\theta$ with a common finite bound, which may depend on this limit $f$.
+
+\proofstep{Compare the next free paths.}
+In (a) apply the semigroup law to the \emph{original} mild equation at $\theta$. For $0\le s\le\lambda^2$ the free term is $S_{D_j}(\theta+s)f_j$, the stress is integrated only up to $\theta$, and the kernels have time argument $\theta+s-t$. Since $\theta+\lambda^2<1$, comparison with $e^{s\Delta}U(\theta)$ gives
+\begin{equation}\label{nextpath}
+ \sup_{0\le s\le\lambda^2}
+ \| S_{D_j}(s)u_j(\theta)-e^{s\Delta}U(\theta)\|_4
+ \le 3\delta+C_0(6\delta)^2+o(1).
+\end{equation}
+Indeed the two displayed costs come from $r_j(\theta+s)$ and the $w_j$ stress. All other errors are uniform by \eqref{split} and the same integrable kernel bound, including at $s=0$. This step avoids applying a uniform $L^4$ Stokes estimate to the error in \eqref{split}. In (b) use \eqref{split} at $\theta$ and heat contraction with $6\delta+o(1)$ on the right.
+
+The free evolution on $(D_j-z)/\lambda$ for time $t$ equals $D_{\lambda,z}$ applied to that on $D_j$ for time $\lambda^2t$, by scaling the form. Its discrepancy is multiplied by $\lambda^{1/4}$. The rescaled whole-space state lies within $\delta/8$ of a pose, and this bound persists under heat evolution. Combining these facts with \eqref{lambdachoice} gives \eqref{stepclaim}, contradicting failure for large $j$.
+\end{proof}
+
+\subsection{Iteration and the physical variables}
+At point $x$, time $t$, length $\rho$ and viscosity $\nu$, the normalized fields are
+\begin{equation}\label{units}
+ \tilde u(s,y)=\frac{\rho}{\nu}u(t+\rho^2s/\nu,x+\rho y),\qquad
+ \tilde g(s,y)=\frac{\rho^3}{\nu^2}g(t+\rho^2s/\nu,x+\rho y).
+\end{equation}
+A drift scales as velocity. Thus the force norm in (a) is bounded by $\rho^{3/2}\nu^{-2}\|g\|_{L^\infty L^2}$. The $L^4$ norm of a velocity or its free response acquires the factor $\rho^{1/4}/\nu$.
+
+At a first visit assume the normalized distance is at most $\delta$, the wall clearance is at least $R_*\rho$ and the force bound holds. At successive visits let
+\begin{equation}\label{recurrence}
+ \rho_n=\rho\lambda^n,\qquad
+ t_{n+1}=t_n+\theta_n\rho_n^2/\nu,\qquad
+ x_{n+1}=x_n+\rho_n z_n ,
+\end{equation}
+where $\theta_n\in[1/4,3/4]$ and $|z_n|\le1$. Clearance persists since $R_*-1>\lambda R_*$. The force cost decreases. In case (b) we require the response and drift bound at each such restart. Since
+\[
+ \frac{\rho_n^2}{4\nu}\le T-t_n\le
+ \frac{3\rho_n^2}{4\nu(1-\lambda^2)}<\frac{\rho_n^2}{\nu},
+ \qquad |x_*-x_n|\le\frac{\rho_n}{1-\lambda},
+\]
+both limits exist and $x_*$ is interior. The source on a full unit restart interval is needed only through $t_0+\rho^2/\nu$, since each $\theta_n+\lambda^2<1$. At each visit
+\begin{equation}\label{escape}
+ \|u(t_n)\|_{L^4(B_{A\rho_n}(x_n))}\ge m\nu\,\rho_n^{-1/4}.
+\end{equation}
+The local essential supremum is at least $c\nu/\rho_n$ by volume comparison. Time continuity in $L^4$ gives spacetime essential unboundedness. On each intervening interval the global $L^4$ norm is bounded by $M_*\nu\rho_n^{-1/4}$, in particular by $C_\nu(T-t)^{-1/8}$. These are statements about the velocity being iterated. In a moving frame we return to the physical velocity below.
+
+\section{From whole-space visits to finite Stokes modes}\label{sec:velocity}
+We give the domain transfer once for both types of input. Fix $x_0\in O$ and put $\Omega_r=(D-x_0)/r$. In this section first change $(x,t)$ to $(x_0+ry,r^2s)$ and multiply velocity by $r$ and force by $r^3$, keeping viscosity $\nu$ unchanged.
+
+\begin{lem}[Transfer of a regular visit]\label{visit}
+Let $a,g\in\ct(\R^3)$ and let $V^\nu$ be the whole-space solution with these data and steady force for $\nu\in K$, a compact set of positive viscosities. For each $\nu$ suppose that at some regular time $s_\nu\ge0$, site $y_\nu$ and length $\ell_\nu>0$,
+\begin{equation}\label{visitcond}
+ \dist_4\left(\nu^{-1}D_{\ell_\nu,y_\nu}V^\nu(s_\nu),\cP\right)<3\delta/4,\qquad
+ \ell_\nu^{3/2}\nu^{-2}\|g\|_2<\epsilon_*/2 .
+\end{equation}
+If $s_\nu=0$, use the initial slice. For each $0\le M<\infty$ and all sufficiently small $r>0$, the data
+\begin{equation}\label{implant}
+ a_r(x)+a'(x)=r^{-1}a((x-x_0)/r)+a'(x),\qquad
+ g_r(x)+g'(x)=r^{-3}g((x-x_0)/r)+g'(x)
+\end{equation}
+lead to the breakdown of Theorem~\ref{main} in $O$ before $b$, simultaneously for $\nu\in K$, $\|a'\|_{\cV_D}\le M$ and $\|g'\|_{L^\infty_tL^2_x}\le M$. In fact the errors may vary with $r$ provided
+\begin{equation}\label{rescalederrors}
+ r^{1/4}\|a'\|_{\cV_D}+r^{3/2}\|g'\|_{L^\infty_tL^2_x}\xto0 .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Otherwise take $r_j\downarrow0$ and offending viscosities $\nu_j\to\nu\in K$. Use the \emph{fixed} visit $(s,y,\ell)$ for $\nu$. In $\Omega_{r_j}$ the rescaled free evolution of the initial error has $L^4$ norm bounded by $C_D r_j^{1/4}\|a'\|_{\cV_D}$ uniformly in time, by the form contraction on the original bounded domain and Sobolev embedding. The force error has $L^2$ norm at most $r_j^{3/2}M$ in the bounded case. Thus both errors disappear under \eqref{rescalederrors}. Lemma~\ref{lin}, its integration convention and stability give strong convergence to $V^\nu$ in $X_s$ up to the regular visit. Indeed one inserts the fixed $V^\nu$ into the mild formula on the expanding domains with the actual free paths and forces.
+
+We need the entire free path \emph{from} the visit. For $0\le h\le\ell^2$ evaluate this path by propagating the initial term to diffusion time $\nu_j s+h$ and every source and stress up to time $s$ with kernel argument $\nu_j(s-t)+h$. The same estimates give convergence in $L^4$ uniformly in $h$ to $e^{h\Delta}V^\nu(s)$. This also covers $s=0$. Translate by $y$, rescale by $\ell$ and divide the velocity by $\nu_j$. Heat contraction and \eqref{visitcond} give $d_{(\Omega_{r_j}-y)/\ell}\le\delta$. The force and clearance conditions of Proposition~\ref{step} hold for large $j$. Iteration gives a singular point within $2r_j\ell$ of $x_0+r_j y$ by time $r_j^2(s+\ell^2/\nu_j)$. This contradicts the choice of sequence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(i)]
+Fix $Y\in\cP$ and choose $p\in\ct(\R^3)$ with $\|p-Y\|_4<\delta/32$. For a small interval about $\nu_0$ take $a=\nu_0p$, $g=0$, $s=0$, $y=0$ and $\ell=1$ in Lemma~\ref{visit}. For prescribed $K$ use Hypothesis~\ref{hyp:C} with error $\delta/32$, $s=\tau$ and the same $g,y,\ell$. Fix a sufficiently small $r$ in Lemma~\ref{visit} with $M=1$.
+
+Let $\Pi_N$ be projection onto the first $N$ eigenvectors of $A_D$. The compact form embedding and the spectral theorem give $\Pi_N a_r\to a_r$ in $\cV_D$. Indeed, in the eigenbasis the squared form norm is the sum of the squares of coefficients weighted by $1+\lambda_k$, where $\lambda_k$ are the Stokes eigenvalues. Hence for every sufficiently large $N$, a neighborhood of $(\Pi_N a_r,0)$ fits the two error balls. This proves (i).
+\end{proof}
+
+\paragraph{What remains for a force alone.}
+With $a=0$ in Lemma~\ref{visit}, any fixed bounded set of initial data can be absorbed. To build a regular visit using only a stationary $g$, we first realize the effect of initial data in an accelerating frame. The large accelerating velocity must ultimately be restored. Dropping it on the grounds that it is locally constant would not be legitimate in a global $L^4$ estimate.
+
+\section{A steady force as an initial impulse}\label{sec:abel}
+The next approximation does not require Hypothesis~\ref{hyp:P} or Hypothesis~\ref{hyp:C}. Fix a unit vector $e$, write $\partial_e=e\cdot\nabla$, and let $T_qv(x)=v(x+qe)$.
+
+\begin{lem}[Truncated Abel inversion]\label{abel}
+Given $a\in\ct(\R^3)$ and $J>0$, put
+\[
+ c_J=-\frac4\pi\int_0^J T_{s^2}a\,ds,\qquad b_J=\partial_e c_J .
+\]
+Both are smooth, compactly supported and solenoidal. In $L^4$ we have
+\begin{equation}\label{abelid}
+ a_J:=\int_0^\infty T_{\sigma^2}b_J\,d\sigma
+ =a-\frac2\pi\int_0^{\pi/2} T_{J^2/\sin^2\theta}a\,d\theta
+ \xto a\quad(J\to\infty).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For fixed $x$, only a bounded part of the first quadrant in $(\sigma,s)$ contributes. Use $\sigma=q\cos\theta$, $s=q\sin\theta$. Since $q T_{q^2}\partial_e a=\tfrac12\partial_q T_{q^2}a$, integration up to $J/\sin\theta$ gives the identity. The $L^4$ convergence of the improper integral follows also by integrating $T_{\sigma^2}b_J=(2\sigma)^{-1}\partial_\sigma T_{\sigma^2}c_J$ by parts on the tail. The last average in \eqref{abelid} has $L^1$ norm at most $\|a\|_1$. Its $L^\infty$ norm tends to zero because, at a given $x$, the variable $1/\sin^2\theta$ must lie in an interval of length $O_a(J^{-2})$. Its law under normalized angle measure has no atoms, so the supremum of such interval masses tends to zero. Interpolate.
+\end{proof}
+
+\begin{lem}[Fast translation]\label{translate}
+Fix $c\in\ct(\R^3)$, $b_0=\partial_e c$, $a_*=\int_0^\infty T_{\sigma^2}b_0\,d\sigma$ and $H<\infty$. In the moving coordinates let the forcing be $L_0 T_{L_0^2 t^2} b_0$, with $L_0>0$. Its free response from rest is
+\[
+ h_{L_0}^\nu(t)=\int_0^{L_0 t} e^{\nu(t-\sigma/L_0)\Delta}T_{\sigma^2}b_0\,d\sigma .
+\]
+For $\nu\in K$ these paths are bounded in $X_H$ uniformly as $L_0\to\infty$ and converge uniformly on every $[\eta,H]$, $\eta>0$, to $e^{\nu t\Delta}a_*$. The response from any time $t_0>0$ up to any $t\in[t_0,H]$ has norm at most $C_{c,K,H}/(L_0t_0)$.
+\end{lem}
+
+\begin{proof}
+For $0<B<L_0t$, write $b_0=\partial_e c$ and integrate by parts from $B$ to $L_0t$. The boundary terms and the derivative of $1/(2\sigma)$ cost at most $C\|c\|_4/B$. Differentiating the heat factor costs at most
+\[
+ \frac{\nu\|\Delta c\|_4}{2L_0}\int_B^{L_0t}\frac{d\sigma}{\sigma}
+ \le \frac{\nu H\|\Delta c\|_4}{2B}.
+\]
+This proves the response estimate with $B=L_0t_0$ and boundedness by splitting at $B=1$ when possible. For fixed $B$, convergence on $[0,B]$ in the integration variable follows uniformly once $L_0\eta>B$, by heat continuity. Both tails cost $O(1/B)$.
+\end{proof}
+
+\begin{prop}[Approximation of a regular history]\label{regular}
+Suppose the unforced whole-space histories from $a\in\ct(\R^3)$ are regular through $\tau>0$ for $\nu\in K$. Given $0<\eta<\tau$ and any tolerance, choose first $J$ large, then $L_0$ large. The solutions from rest driven by $L_0 T_{L_0^2t^2}b_J$ exist through $\tau$ and approximate $U^\nu_a$ in $C([\eta,\tau];L^4)$ to that tolerance, uniformly over $K$.
+\end{prop}
+
+\begin{proof}
+By Lemma~\ref{abel} and mild stability one can replace $a$ by $a_J$ with arbitrarily small uniform error. The regular solutions are uniformly bounded on this interval by local dependence on viscosity and a finite cover of $K$. For clarity, the local dependence follows by inserting a fixed regular solution in the equation at nearby viscosities and using heat continuity, \eqref{bounds} and the stability argument after \eqref{mild}.
+
+With $J$ now fixed, put $U=U^\nu_{a_J}$ and $d_L=h_{L_0}^\nu-e^{\nu t\Delta}a_J$. Use $U+d_L$ as an approximate solution from rest. Its linear term is exact. Every stress error contains a factor $d_L$, bounded on $[0,\tau]$ and tending uniformly to zero away from zero. The part of its convolution over $[0,\eta']$ costs $C(\eta')^{1/8}$ uniformly in the evaluation time. On the remaining interval use Lemma~\ref{translate}. Mild stability gives the result. In particular there is no claim of convergence at the initial instant.
+\end{proof}
+
+\section{Starting from rest under a steady force}\label{sec:force}
+The next step converts the time-dependent translation into a stationary force in the laboratory. A spatially uniform acceleration on all of $\R^3$ would have infinite energy. We localize it after fixing the speed of translation.
+
+\begin{lem}[Localizing the acceleration]\label{background}
+Let $\phi\in\ct(\R^3)$ equal $e$ on $B_1$. Such a field is the curl of a compactly supported cutoff of $(e\times x)/2$. For fixed $L_0,J$, set
+\[
+ X(t)=L_0^2 t^2 e,\quad B_R(t,x)=2L_0^2t\,\phi(x/R),\qquad
+ G_R(x)=2L_0^2\phi(x/R)+L_0 b_J(x).
+\]
+For the solution $u_R$ from rest under the steady force $G_R$ define
+\[
+ v_R(t,y)=(u_R-B_R)(t,y+X(t)).
+\]
+On every fixed regular interval of the translated problem in Proposition~\ref{regular}, $v_R$ exists and converges in $C_t L^4$ to that translated solution as $R\to\infty$. The assertion also holds along $\nu_R\to\nu>0$ whenever the comparison history at $\nu$ is regular on the interval.
+\end{lem}
+
+\begin{proof}
+In moving coordinates put $d_R(t,y)=B_R(t,y+X(t))-X'(t)$. Subtract the equation for $B_R$ and apply the whole-space Leray projection. With $(v\otimes w)_{ij}=v_i w_j$ and divergence on the second index, one obtains
+\begin{align}
+ (\partial_t-\nu\Delta)v_R
+ +\Pj\divg(v_R\otimes v_R+v_R\otimes d_R+d_R\otimes v_R)
+ &= L_0 T_{L_0^2 t^2} b_J+E_R,\label{mov}\\
+ E_R&=\Pj\left[\nu\Delta B_R-(B_R\cdot\nabla)B_R\right](t,\cdot+X(t)).\nonumber
+\end{align}
+In particular $\partial_t B_R$ at fixed $x$ cancels the first part of $G_R$. The change of frame contributes $-X'\cdot\nabla v_R$ on the left. These identities can first be used on smooth intervals and then in the mild equations by uniqueness.
+
+On $[0,H]$ the drift is bounded independently of $R$, for fixed $L_0,H$, and vanishes on each fixed compact set for large $R$. Also
+\begin{equation}\label{BR}
+ \sup_{t\le H}\|E_R(t)\|_4
+ \le C_{L_0,H,K}\left(R^{-5/4}+R^{-1/4}\right).
+\end{equation}
+The factors are $R^{3/4}$ from volume and $R^{-2}, R^{-1}$ from derivatives. For a fixed translated solution $v$ on the regular interval, the $L^4$ tails are uniformly small by compactness of its time path. Thus $\|d_R\otimes v\|_{C_tL^4}\to0$, and likewise with the factors reversed. The mixed terms use the $t^{-1/2}$ heat bound in \eqref{drift}. The residual in the mild equation tends to zero, also for converging viscosities. Stability proves the assertion. Conversely the inverse transformation gives a genuine solution from rest with the displayed stationary force.
+\end{proof}
+
+\begin{thm}[Observing regular vorticity from rest]\label{regmotion}
+No blowup or preparation hypothesis is needed here. Take the family in Proposition~\ref{regular}, a ball $B_A$, an integer $k\ge0$, $0<\eta<\tau$ and $\epsilon>0$. There are a single $G\in\ct(\R^3)$ and a trajectory $X(t)=L_0^2t^2 e$ such that, at every $\nu\in K$, the whole-space solution $u^\nu$ from rest with steady force $G$ exists through $\tau$ and
+\[
+ \sup_{\nu\in K,\ \eta\le t\le\tau}
+ \|\curl u^\nu(t,\cdot+X(t))-\curl U^\nu_a(t,\cdot)\|_{C^k(B_A)}<\epsilon .
+\]
+\end{thm}
+\begin{proof}
+Apply Proposition~\ref{regular} then Lemma~\ref{background}. They give the corresponding global velocity approximation after translation and subtraction of $B_R$, in $C([\eta,\tau];L^4)$. For the stated stronger topology use $W^{k+2,4}$ throughout these two results. Here are the details of the upgrade. Derivatives through order $k+2$ commute with translations and heat, so Lemmas~\ref{abel} and~\ref{translate} apply to each derivative, with new constants. The mild estimates hold by the Leibniz rule, using $L^4\cdot L^4\subset L^2$ for every differentiated product and the drift in $W^{k+2,\infty}$. Smooth compact data give solutions continuous in these norms on the fixed regular intervals, uniformly on $K$ by stability and compactness. In Lemma~\ref{background}, derivatives of the background of order $j$ bring an additional $R^{-j}$ in \eqref{BR}, and each differentiated drift vanishes on every fixed compact set for large $R$. The same tail argument applies to each derivative. Thus the approximation holds in $W^{k+2,4}$, uniformly on the stated interval and on $K$. For $R>A+\sup_{t\le\tau}|X(t)|$ the background has zero curl on the observation ball. Now use $W^{1,4}(\R^3)\hookrightarrow C^0_b(\R^3)$ for the vorticity derivatives.
+\end{proof}
+
+The observer moves with the prescribed acceleration. There is no bound on the size of the force or its support in this theorem.
+
+\begin{thm}[Whole-space steady forcing]\label{rest}
+Assume Hypothesis~\ref{hyp:P}. For all viscosities in a sufficiently small closed interval about a prescribed $\nu_0>0$, one smooth compactly supported solenoidal steady force produces finite-time blowup from rest in $\R^3$. The resulting solutions have regular visits satisfying \eqref{visitcond} with $a=0$ at arbitrarily small lengths. Under Hypothesis~\ref{hyp:C} one can use any prescribed compact viscosity interval $K\subset(0,\infty)$.
+\end{thm}
+
+\begin{proof}
+All estimates in this proof use a fixed horizon $H=\tau+3/\min K$ once $\tau$ has been chosen.
+
+\proofstep{Choose a common regular target.}
+As in the proof of part (i), choose $a$ and a \emph{positive} $\tau$ with $\nu^{-1}U^\nu_a(\tau)$ within $\delta/8$ of a fixed pose for all $\nu\in K$. In the small-interval case choose $\tau$ by continuity from time zero, reducing the interval if necessary. Apply Proposition~\ref{regular}, choosing $J$ then $L_0$ so that the translated solutions $v^\nu$ at $\tau$, divided by $\nu$, are within $\delta/4$ of that pose. Also choose $L_0$ large enough that
+\begin{equation}\label{tailcost}
+ \frac{C_{c_J,K,H}}{(\min K)L_0\tau}<\epsilon_*/4 .
+\end{equation}
+These choices all precede the choice of cutoff radius $R$.
+
+\proofstep{Obtain late regular visits in the translating problem.}
+Apply Proposition~\ref{step}(b) at time $\tau$, length one, center zero and zero drift, using \eqref{units}. At each restart of length $\rho\le1$ the future response to the translated force costs at most $\rho^{1/4}$ times the left side of \eqref{tailcost}, by Lemma~\ref{translate}. Iteration therefore gives regular visits of lengths $\lambda^n$ with distance at most $\delta/2$ for $n\ge1$. Their times lie below $\tau+1/\nu$. No uniform control of the solutions at their singular times is required.
+
+\proofstep{Localize at a finite stage.}
+For \eqref{mov} all $R\ge1$ have $\|d_R\|_\infty\le C_{L_0,H}$ on the horizon. Choose $n\ge1$ with $\lambda^n C_{L_0,H}/\min K<\epsilon_*/4$. For all sufficiently large $R$ and every $\nu\in K$, the field $v_R$ has a regular visit at length $\lambda^n$, time in $[\tau,\tau+1/\min K]$, with normalized distance less than $3\delta/4$. Otherwise take offending $R_j\to\infty$, $\nu_j\to\nu$. Use the fixed $n$th visit of $v^\nu$ and Lemma~\ref{background} through its regular time. At the same time, site and length the normalized states converge in $L^4$, a contradiction.
+
+Fix one such $R$, large enough that $H\sup\|E_R\|_4/\min K<\epsilon_*/4$ by \eqref{BR}. From this visit onwards, the drift costs at most $\rho C_{L_0,H}/\min K$. The extra source costs at most $\rho^{1/4} H\sup\|E_R\|_4/\min K$ by heat contraction. Together with \eqref{tailcost} these are below the budget at every smaller length. Proposition~\ref{step}(b) now iterates for the actual $v_R$.
+
+\proofstep{Restore the physical velocity.}
+For this \emph{fixed finite} $R$, $\sup_{t\le H}\|B_R(t)\|_4$ is finite, however large. Its normalized cost $\rho^{1/4}\sup\|B_R\|_4/\nu$ tends to zero along the visits. Translation adds $X(t)$ to the site. Thus \eqref{escape} forces genuine blowup of $u_R$ and, at sufficiently late regular visits, the full normalized velocity is within $3\delta/4$ of $\cP$. Since $\rho^{3/2}\nu^{-2}\|G_R\|_2\to0$, the second test of \eqref{visitcond} holds as well. The steady force is $G_R$, common to all the specified viscosities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(ii)]
+Apply Lemma~\ref{visit} to $a=0$, $g=G_R$ from Theorem~\ref{rest}, with error budget $M+1$. Choose a single small physical scale $r$ and then $N$ so large that $\|\Pi_N g_r-g_r\|_2<1/2$. Every force in a relative $L^2$ ball of radius $1/2$ about $\Pi_N g_r$ in the first $N$ modes works for all the indicated initial velocities. The spectral convergence holds for all larger $N$. Intersect the viscosity intervals in the two small-interval proofs when necessary.
+\end{proof}
+
+\begin{cor}[Fixing finitely many observed modes]\label{low}
+In the experiment of Theorem~\ref{main}, fix the first $k$ velocity and force coefficients arbitrarily in a bounded set. For all sufficiently large $N>k$, one nonempty open set of the remaining coefficients gives breakdown for all these choices. It has positive probability for the independent high-mode Gaussians.
+\end{cor}
+\begin{proof}
+Use part (i). The prescribed low parts have bounded form norm and $L^2$ norm, respectively. Since $\|a_r\|_2=r^{1/2}\|a\|_2$, the correction $\Pi_k a_r$ tends to zero even in the form norm on this fixed finite-dimensional space. Choose the error budget in Lemma~\ref{visit} larger than both low-mode bounds plus two. Approximate the high part by $(\Pi_N-\Pi_k)a_r$ and allow a small open perturbation of it and of the zero high force. The estimates are uniform in the low parts.
+\end{proof}
+
+\paragraph{Limits of the conclusion.}
+A positive-probability counterevent can be very rare. No lower bound uniform in $N$, and no typical turbulent energy law, follows. The use of steady forces here addresses Baez's experiment. A nonzero steady force does not have the time decay required of forces in the Clay breakdown formulation.
+
+\section{What the formal checks cover}\label{sec:checks}
+The two companion files use Lean 4.19.0 and the corresponding mathlib release. All analytic hypotheses of the abstract lemmas are explicit arguments. The checks do not formalize the Navier--Stokes estimates, the construction of the returning class or the complete result on the cube.
+
+\paragraph{The scalar Abel calculation.}
+For a component put $f(t)=a_i(x+te)$, $g=f'$. Choose $M>0$ with $f,g$ zero on $[M^2,\infty)$. The theorem \texttt{normalized\_strip} in \texttt{Abel.lean} proves
+\[
+ -\frac1\pi\int_{\R^2}\mathbf1_{\{|s|\le J\}}g(\sigma^2+s^2)\,d\sigma\,ds
+   = f(0)-\frac1{2\pi}\int_{-\pi}^\pi
+       f\left(\left(\frac{MJ}{\max(J,M|\sin\theta|)}\right)^2\right)\,d\theta .
+\]
+Indeed its Lean hypotheses only require $g$ to vanish beyond $M^2$. The integral is four times the quadrant integral before multiplication by $-1/\pi$. At angles cut off at $M$, $f$ vanishes. Reflection gives exactly the pointwise formula in \eqref{abelid}. The code proves the change to a radial cutoff and the integral evaluation. The vector-valued limit and the PDE use of this formula are written arguments.
+
+\paragraph{Restart and probability.}
+In \texttt{StableReturns.lean}, \texttt{unbounded\_before} assumes an existential step as in \eqref{recurrence} and an observation lower bound as in \eqref{escape}. Use diffusion time, $q=\lambda$, mass equal to the fourth power of the $L^4$ norm divided by $\nu^4$, and lower constant $m^4$. The checked result excludes a bounded trajectory before the deadline. The theorem \texttt{open\_counterevent} transfers an open set to all sufficiently large coefficient spaces, given continuous realization, approximants converging into that open set and measures positive on nonempty open sets. It also excludes an almost-everywhere universal regularity claim without needing measurability of the set of simultaneous failures. The analytic step, spectral approximation and Gaussian full support are supplied in the text.
+\begin{thebibliography}{9}
+\small
+\bibitem{Baez} J.~C. Baez, \href{https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/}{\emph{Post-Millennium Problem 5}}, Azimuth, 29 December 2026, section 5, generic regularity clause.
+\bibitem{Goel} D.~Goel, \href{https://doi.org/10.5281/zenodo.25651212}{\emph{The Alp\"oge--Buckmaster Profile Would Let Us Prescribe the Exact Finite Blowup Set for No-Slip Navier--Stokes Flow in Any Smooth Bounded 3D Container}}, version 2, 26 December 2026.
+\bibitem{forced} OpenAI, \href{https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf}{\emph{Finite Time Blowup for Navier--Stokes}}, 2026.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf}{\emph{Robust blowup in unforced 3D Navier--Stokes V. Returning profiles and control across viscosities}}, 28 December 2026 edition, released 31 December, commit \texttt{a2bbc6fd79ca}. Theorems 1.1 and 1.5, equations (7.1)--(7.3), Lemma 7.6.
+\bibitem{StoneA} B.~Stone mathematics project, \href{https://github.com/blakestone-x/math/blob/7979aa12cd4e1befd4661486e57627af8473ff53/Mathematical-Physics/OpenAI-NavierStokes-RemoteRapidBreakdown-ExactInitialObservationNonidentifiability-20261231/paper.md}{\emph{Rapid remote Navier--Stokes breakdown indistinguishable by finite initial observations}}, 31 December 2026.
+\bibitem{StoneB} B.~Stone mathematics project, \href{https://github.com/blakestone-x/math/blob/7979aa12cd4e1befd4661486e57627af8473ff53/Mathematical-Physics/OpenAI-NavierStokes-ReturningProfiles-ExactLogPeriodicTerminalSpectralLaw-20261231/paper.md}{\emph{Exact log-periodic cumulative energy spectra from returning Navier--Stokes profiles}}, 31 December 2026.
+\end{thebibliography}
+\end{document}
