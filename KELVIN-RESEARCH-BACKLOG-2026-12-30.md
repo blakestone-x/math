@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 15:10 UTC
+
+New source-relative scopes, ranked routing judgments only (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5). Check direct latest primary, complete current category trees and archives, rolling 90-day + older literature and proof registries before any new reservation.
+
+| Rank | Distinct scope | Score | Routing |
+|---:|---|---:|---|
+| 1 | Nguyen–Stancu 2612.49514 fixed affine sections, contact-order effective quantum spectra | 95 (20+18+15+13+9+10+5+5) | Finish independent gates and manuscripts; distinguish #1254 prior. |
+| 2 | Mu–Qi–Yang 2612.46654 mixed-weight rank products | 94 (20+18+15+13+9+9+5+5) | Entire even non-power-of-two scope; prior Elsholtz ordinary geometry credited; no ordinary EGZ conclusion. |
+| 3 | Ficarra 2402.05555 Q3.5, exact graded Dao thresholds and reduction theory | 94 (19+19+15+13+9+9+5+5) | Verify all genericity and threshold quantifiers, latest primary and Caviglia prior. |
+| 4 | Arbitrary finite associative ring mixed commuting unit powers | 92 (19+19+14+12+9+9+5+5) | Residue centralizer exact criterion; no noncoprime common-exponent claim. |
+| 5 | Braides–Dal Maso–Piatnitski 2612.51086 stationary cell coefficient limits | 92 (19+17+14+14+9+9+5+5) | Use prior heat-content results; no repeat Sarkar theorem. |
+| 6 | Boguslavskaya 2612.50788 atomic infinite-variance adaptive test | 89 (19+12+14+15+9+10+5+5) | Seek all-frequency resolution; distinguish regular and ultrasmall sparse regimes. |
+| 7 | Alderson net completion subcubic deficiency | 87 (20+11+13+14+9+10+5+5) | Structural parallel-class bridge only. |
+| 8 | Seoane–Sepúlveda unrestricted hyperplane all-even R3 | 88 (19+12+13+15+9+10+5+5) | Avoid line-even prior. |
+| 9 | Rank-three Emde–Boas arbitrary matching deficiency | 86 (19+12+13+14+9+10+5+4) | Seek arbitrary structure, not repetitive finite cases. |
+| 10 | Freeman unrestricted seven-vertex inscribed surface-area maximum | 86 (20+10+13+14+9+10+5+5) | Shallow cap/global deficit, not failed edgewise flattening. |
+
+Exact stop: Sarkar 2512.08595v4 full current hypothesis correction already made, entire rough-domain criterion already canonical in Fathom December 28. The full historical >50 opportunity inventory follows; status gates override old rankings. No unpublished proof claims, no absolute priority or external review claim.
+
 ## Frontier checkpoint — January 1, 2027, 13:52 UTC
 
 Published scope index #1259; prior historical ranked inventory preserved below. Current scores are provisional routing priorities, not results or guarantees of originality: significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5. Full live prior and related-manuscript checks remain mandatory.
