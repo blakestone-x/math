@@ -33,3 +33,12 @@ Over every field the manuscript classifies all equality cases with second factor
 ## Algebraically closed fields: all higher-class equality outside characteristics two and three
 
 [New theorem](Odd-Characteristic-Higher-Class-Classification/README.md): over algebraically closed fields of characteristic zero or p≥5, the only class c≥3 equality algebra is the known free two-generator class-three model. In characteristic three, the class-three equality list consists of that model and the seven-dimensional exterior model; in higher classes this paper establishes necessary first three dimensions only. The exact projective group classification of Liebeck–Saxl–Seitz and known individual models are prior. [PDF](Odd-Characteristic-Higher-Class-Classification/paper.pdf) · [TeX](Odd-Characteristic-Higher-Class-Classification/paper.tex) · [verification](Odd-Characteristic-Higher-Class-Classification/VERIFICATION.md).
+
+
+## Characteristic three: periodic covering equality in every class
+
+[New theorem](Characteristic-Three-Periodic-Current/README.md) gives actual examples in every positive class over every characteristic-three field using truncated periodic currents. Over an algebraically closed characteristic-three field it proves the unique associated graded equality model in every class at least four (and the exterior branch in class three), and actual filtered rigidity in class four. The graded seed, transitive-group classification and known exterior algebra are explicitly prior. No actual filtered split claim in class ≥5. [PDF](Characteristic-Three-Periodic-Current/paper.pdf) · [TeX](Characteristic-Three-Periodic-Current/paper.tex) · [verification](Characteristic-Three-Periodic-Current/VERIFICATION.md).
+
+## Characteristic two: rank-two periodic covering equality in every class
+
+[New theorem](Characteristic-Two-Rank-Two-Periodic-Current/README.md) gives actual class-c covering equality examples for c≥3 over every characteristic-two field, periodic layer dimensions (2,1), and proves associated-graded uniqueness for rank-two equality over algebraically closed fields. Classical three-dimensional seed and transitive-group classification credited. No higher rank or exceptional G₂ classification, nor general filtered rigidity. [PDF](Characteristic-Two-Rank-Two-Periodic-Current/paper.pdf) · [TeX](Characteristic-Two-Rank-Two-Periodic-Current/paper.tex) · [verification](Characteristic-Two-Rank-Two-Periodic-Current/VERIFICATION.md).
