@@ -2,7 +2,9 @@
 
 **Blake Stone · January 1, 2027 · AI-assisted preprint and review packet**
 
-[Paper, 11 pages](five-questions.pdf) · [LaTeX](five-questions.tex) · [Fixed-prime supplement](two-primes.md) · [Prior work](novelty.md) · [Lean proof](../lean/Unrestricted.lean) · [Replay log](replay.txt) · [Submission guide](submission-guide.md) · [Letter draft](cover-letter.md) · [Post draft](post.txt)
+[Paper, 11 pages](five-questions.pdf) · [LaTeX](five-questions.tex) · [Fixed-prime supplement](two-primes.md) · [Prior work](novelty.md) · [Lean proof](../lean/Unrestricted.lean) · [Replay log](replay.txt) · [Submission guide](submission-guide.md) · [Letter draft](cover-letter.md) · [Post draft](post.txt) · [Reply](../formal/reply.txt) · [Journal inquiry](../formal/journal-email.md)
+
+[Lean proofs](../formal/README.md) now cover all five answers, the fixed-prime criterion and nilpotent realization of the even values. Questions 4 and 5 use finite checks via Lean’s native compiler. [Axioms](../formal/axioms.txt) · [Proof audit](../formal/audit.md).
 
 The deficit $\delta(G)$ counts individual subgroups $H$ for which some subgroup has strictly greater measure $|H||C_G(H)|$. A conjugacy class contributes its full size. The two central results are the sharp order bound and a construction of the full spectrum in nonabelian groups. The source is [Burrell, Cocke and McCulloch, Section 6](https://amj.math.stonybrook.edu/pdf-Springer-final/023-0237.pdf#page=14). These are five questions. Their answers have different claims to originality.
 
@@ -11,8 +13,8 @@ The deficit $\delta(G)$ counts individual subgroups $H$ for which some subgroup 
 | 1. Cyclic minimum | Yes. The proper-divisor bound fails precisely for the quaternion group of order eight. Its deficit is 1, compared with 3 for the cyclic group of order eight. | Theorem A, Sections 2–4. Unrestricted Lean proof and [expanded statement](Statement.lean). |
 | 2. Upper bound from multiplicity | No. The elementary abelian group of order $p^2$ has deficit $p+2$ at multiplicity two. | Section 5. [Lean](More.lean) proves unboundedness, for which an injection of $p$ lines suffices. |
 | 3. Subgroup of order $p^k$ | The deficit is at least $k$ except possibly for $Q_8$. Only at that group can the full loss of two be needed. | Section 5. [Lean](More.lean) proves the subgroup statement. The stronger sum over prime multiplicities follows in the paper. |
-| 4. Solvability | The largest threshold is 57 for a strict inequality. The group $A_5$ attains 57 and is nonsolvable. | Section 5. Written consequence of subnormality and Zarrin's theorem, with an explicit subgroup count. |
-| 5. Realization | Literally $m=1$ works. If the deficit is required to equal the variable $k$, the least threshold is 4. The complete spectrum is 1 and all integers from 4 on. | Theorem B, Section 6. Written group calculations, Lean arithmetic and [GAP checks](spectrum.txt). |
+| 4. Solvability | The largest threshold is 57 for a strict inequality. The group $A_5$ attains 57 and is nonsolvable. | Section 5. The paper applies subnormality and Zarrin's theorem. [Lean](../formal/QuestionFour.lean) counts simple sections and checks a sharp witness directly. |
+| 5. Realization | Literally $m=1$ works. If the deficit is required to equal the variable $k$, the least threshold is 4. The complete spectrum is 1 and all integers from 4 on. | Theorem B, Section 6. [Lean](../formal/Statements.lean) verifies the spectrum by a fixed-prime construction. The metacyclic refinement uses the paper’s proof. [GAP checks](spectrum.txt). |
 
 Theorem B uses metacyclic groups of order divisible by at most two distinct primes per example. Every even value in the spectrum occurs in a nilpotent group of this kind. Three progressions cover all values from 62 on. Every value from 921 on occurs with order $17^2\cdot2^a$. These last two cutoffs are sufficient for the displayed families. Only the threshold 4 is asserted optimal for unrestricted nonabelian realization.
 
@@ -41,7 +43,7 @@ lake env bash ../submission/recheck.sh
 
 The recorded run used a local cache of these dependencies and the pinned compiler with a fresh temporary directory for all project modules. [recheck.sh](recheck.sh) invokes the original replay, builds 58 proof modules with trust level zero and warnings as errors, checks the original audit and literal statements, then checks the two files in this directory. Its output comparisons cover the original [218 dependency reports](../lean/axioms.txt) and [six statements](../lean/literal.txt), then [two expanded checks](statement.txt) and [six further results](more.txt). The only reported axioms are propositional extensionality, classical choice and quotient soundness. No database of groups enters the Lean proof.
 
-The arithmetic declarations verify coverage by the indicated integer formulas. They do not assert that the corresponding groups realize these formulas. Question 4, the group-theoretic parts of Question 5 and the fixed-prime supplement have no Lean verification in this release.
+The arithmetic statements in More.lean concern the formulas in the article. The [full replay](../formal/replay.sh) adds the group constructions, both readings of Question 5, the fixed-prime criterion and the solvability threshold. Run `lake env bash ../formal/replay.sh` from the lean directory after installing dependencies. Its [additional dependency report](../formal/axioms.txt) includes Lean.ofReduceBool for finite calculations. The exact metacyclic and specific progression refinements remain written proofs.
 
 For GAP 4.14.0 with SmallGrp 1.5.4, Python 3 and pdfLaTeX, start again in this directory. The adversarial run is substantially longer than the example checks.
 

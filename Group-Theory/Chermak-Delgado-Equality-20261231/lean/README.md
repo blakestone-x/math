@@ -2,6 +2,8 @@
 
 **January 1, 2027 · Blake Stone · AI-assisted formalization**
 
+**Further verification · January 1, 2027.** [Lean proofs](../formal/README.md) now cover all five answers, the fixed-prime criterion and nilpotent realization of the even values. Questions 4 and 5 use finite checks via Lean’s native compiler. [Axioms](../formal/axioms.txt) · [Proof audit](../formal/audit.md).
+
 **Extended verification · January 1, 2027.** The [five-question paper](../submission/five-questions.pdf) and [review packet](../submission/README.md) add a [proper-divisor equivalence](../submission/Statement.lean), [Questions 2 and 3 and the arithmetic for Question 5](../submission/More.lean), and a [combined replay](../submission/replay.txt). The counts and paths below describe the original Question 1 release.
 
 [Proof companion](../unrestricted.pdf) · [LaTeX](../unrestricted.tex) · [Reviewer guide](Verification.md) · [Final theorems](Unrestricted.lean) · [Direct statements](Literal.lean) · [Replay](replay.txt)

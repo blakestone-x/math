@@ -20,9 +20,9 @@ The [LMS AI policy](https://www.lms.ac.uk/publications/policies/AI) expressly co
 | Subject | Algebra |
 | Editor | Gareth Tracey if available and eligible |
 | MSC 2020 | Primary 20D30. Secondary 20D15, 20E15, 68V15. |
-| PDF | [five-questions.pdf](five-questions.pdf) |
+| PDF | [five-questions.pdf](five-questions.pdf) · [Lean proof and dependencies](../formal/README.md) |
 | Methodology | Paste the complete Methodology subsection of Section 1 from the final reviewed version and specify its location in the Introduction. |
-| Cover Letter | [Draft](cover-letter.md). This field may be read by reviewers. Private administrative matters belong in Notes for Editor. |
+| Cover Letter | [Draft](cover-letter.md) · [Optional inquiry](../formal/journal-email.md). This field may be read by reviewers. Private administrative matters belong in Notes for Editor. |
 | Data access | Section 7. Preserve the pinned proof revision and record the exact Git revision of this packet with the submitted copy. |
 
 ## Before the author submits
@@ -30,4 +30,4 @@ The [LMS AI policy](https://www.lms.ac.uk/publications/policies/AI) expressly co
 1. Read the full human argument and verify the references, theorem statements and attributions against the sources. Record any changes after independent review. A Lean check cannot discharge the author's responsibility for the exposition.
 2. Confirm the author list, substantial contributions and exact tool/model names for every stage. The current disclosure identifies the present revision and the known earlier tools. Reconcile earlier session records and fill in earlier model identifiers where needed before submission. Do not guess. Include any additional human contributions or computational tools used during revision.
 3. Confirm the status of related preprints, absence of simultaneous review of overlapping work, author eligibility under the journal's two-submission limit in a twelve-month period, and applicable disclosures of funding or conflicts. Supply the author's actual contact details and identifiers privately in the form.
-4. Recheck journal rules at submission time. Submit one PDF through EditFlow. Retain the [corresponding LaTeX](five-questions.tex) for later use. The [fixed-prime supplement](two-primes.md) is public related work and has a separate computational proof. The PDF's theorems are independent of it.
+4. Recheck journal rules at submission time. Submit one PDF through EditFlow. Retain the [corresponding LaTeX](five-questions.tex) for later use. The [fixed-prime supplement](two-primes.md) is public related work and has a separate Lean proof. The PDF's theorems are independent of it.
