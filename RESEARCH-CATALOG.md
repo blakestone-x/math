@@ -1,5 +1,7 @@
 # Research catalog — Blake Stone
 
+**[Small Chermak–Delgado deficits in nonsolvable groups](Group-Theory/Chermak-Delgado-Small-Deficits-20261231/README.md)** · December 31, 2026. The preprint classifies all nonsolvable groups with deficit below 169. The first three values are 57, 74 and 116. [Proof and literature audit](Group-Theory/Chermak-Delgado-Small-Deficits-20261231/audit.md).
+
 ## Selected Kelvin results — 31 December, 22:22 UTC
 
 - **[Hyperbolic quartic signature and rank restrictions](Algebraic-Geometry/Kelvin-Bernardi-Blekherman-Ottaviani-Hyperbolic-Quartic-Signature-Nonexistence-Catalecticant-Inertia-20261231/README.md)**: Proves the BBO (5,1)/(1,5) nonexistence conjecture for hyperbolic ternary quartics; separately the whole nonsingular single-negative stratum has rank six or seven, and any definite-Hessian ternary quartic has rank at most seven (not a general typical rank-eight exclusion).

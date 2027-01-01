@@ -8,6 +8,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 **Independent research attribution and reuse:** [Jaime Nistal’s Dec. 31 priority correction](https://github.com/n1stal/conjecture-lab/tree/80a44399759eb11ebed2b9aff0633427a8d73519/papers/fractional-matroid-coloring) credits the Dec. 22 disproof of three fractional matroid-covering conjectures and the 11-element minimality results. [Sarvesh Kapre’s revised preprint](https://sarveshkapre.com/papers/preferential-subtrees/) credits the affine preferential-attachment subtree obstruction. [Valentin Strach’s Franel-sums project](https://github.com/ValentinStrach/franel-twelve-bits#prior-work-and-what-is-new) credits the exact 2-adic order classification and incorporates 36 Lean modules for finer congruences. [Scott Schubr’s Poisson–Voronoi preprint](https://research.luminaryoddities.org/LO-2026-0828/v/1/read) cites the December 24 small-volume density and simplex-shape result (§1.2, reference 12).
 
+**[Small Chermak–Delgado deficits in nonsolvable groups](Group-Theory/Chermak-Delgado-Small-Deficits-20261231/README.md)** · December 31, 2026. The preprint classifies all nonsolvable groups with deficit below 169. The first three values are 57, 74 and 116. [Proof and literature audit](Group-Theory/Chermak-Delgado-Small-Deficits-20261231/audit.md).
+
 ## Research momentum
 
 ![Weekly research output index: December 21–27, 280; December 28–31, 2316 (partial week).](assets/research-progress.svg)

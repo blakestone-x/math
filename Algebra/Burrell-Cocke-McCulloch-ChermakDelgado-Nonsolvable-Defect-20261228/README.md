@@ -1,5 +1,7 @@
 # Exact first and second nonsolvable Chermak–Delgado defects: 57 and 74
 
+> **[Consolidated paper](../../Group-Theory/Chermak-Delgado-Small-Deficits-20261231/README.md)** · This earlier version is retained for reference. The [updated audit](../../Group-Theory/Chermak-Delgado-Small-Deficits-20261231/audit.md) credits Zarrin for the solvability implication and explains the extended classification.
+
 Independently internally audited theorem, using the cited published classification. Direct prior-derived answer to a named question, with stronger gap/equality classification. No external priority or first-discovery claim.
 
 ## 1. Source and precise scope
