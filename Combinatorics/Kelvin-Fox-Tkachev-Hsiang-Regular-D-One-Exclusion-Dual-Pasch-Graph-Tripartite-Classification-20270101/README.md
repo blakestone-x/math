@@ -11,3 +11,7 @@ The first theorem is a full exclusion of the previously unmarked source numerica
 Files: `paper.tex`, rendered `paper.pdf` when bundled, `VERIFICATION.md`, `checker.js` and exact `checker-output.txt`. Run the diagnostic with Node.js. Both main arguments are independently verified analytical proofs; the finite graph and Latin checks are supplemental, not a substitute.
 
 Priority remains provisional; no external review or acceptance claim.
+
+## Full regular tripartite classification
+
+[Seven incidence and gauge types](Complete-Regular-Tripartite-Hsiang-Seven-Types-Gauge-Rigidity/README.md): Complete regular tripartite companion: precisely seven incidence types (four complete binary Latin, Grid9, H21, ordinary doubled Grid18), all unique point-gauge Hsiang classes and binary embeddings in this sector. Aligned three-class holes, punctured-binary quotient, signed generalized medial obstruction for arbitrary-size fibers, and exact H21 grid-span Pasch certificates eliminate all remaining tripartite twists. Source full Latin, examples, binary Grid twist classification, ordinary H21 double obstruction, prior gauge and embedding work, Taylor/ABH generalized bisymmetry credited. Dual independent proof/final fidelity, exact diagnostic all91 grids span replayed. No all-regular nontripartite classification.
