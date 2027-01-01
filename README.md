@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Unique greedy row 34 of A371822](Golden-permutation-patterns/row-34-global/README.md)** · 1 January 2027. The winning score is 13,331,594,081, a lead of 11,232,233. The computation checks all 1,122 candidates, confirms 561 distinct two-deletion patterns for A371823 and establishes doubling with the empty pattern at both m = 33 and m = 34. The all-row question remains open.
+
 **[Sharp corrected random-matrix rank-deficiency law (Jain–Sah–Sawhney, 2021)](https://github.com/blakestone-x/math/blob/ac294b3136ef9c1461a3b19b6d51c1e32dcd6958/Random-Matrix-Theory/JainSahSawhney-XieHuSongWu-FixedCorank-ExactStirlingPrefactors-ElementaryKernelStability-20270101/paper.pdf)** · 1 January 2027. Derived from Xie and Hu–Song–Wu's recent preprints as stated: corrects the single-cluster mechanism with exact Stirling-number prefactors and superpolynomially small relative remainder for every fixed corank.
 
 **[Subquadratic Tverberg graph depth (Polyanskii, 2025)](https://github.com/blakestone-x/math/blob/5b47c3264f7249dc30b4d7d57bd3b64813e02031/Geometry/Polyanskii-TverbergGraphs-BoundedSpectrumExactFiveThirdsDepth-20270101/paper.pdf)** · 1 January 2027. Disproves the quadratic conjecture; universal bounds from order $n^{3/2}/\log^2 n$ to $n^{5/3}$, with sharp $n^{5/3}$ in a bounded-spectrum class.

@@ -4,6 +4,7 @@ This project studies the greedy insertion and rotation rule of [A371822](https:/
 
 ## Research index
 
+- **1 January 2027 · [Unique winner at row 34](row-34-global/README.md).** Insert 34 between 22 and 14. Two different counting methods give 13,331,594,081 patterns. All 561 pairs of deletions are distinct. A further explicit insertion proves the next doubling step.
 - **1 January 2027 · [Missing peaks at row 33](row-33-missing-peaks/README.md).** Two exhaustive calculations and a check of the extremal families give exact maxima of 5, 48, 243 and 996 at total lengths 7 through 10. A family of size 2,089 disproves the analogous power-of-two bound at 11. The finite statement uses just the explicit 33-letter word.
 - [Row 34 endpoint bounds](row-34-ancestor-endpoints-904/README.md), a prior stage in the search over possible children of row 33.
 - [Row 33 final comparison](row-33-final-shadow/README.md) and the [scope of the finite computation](row-33-finite-scope/README.md).

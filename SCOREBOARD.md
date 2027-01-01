@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Unique greedy row 34 of A371822](Golden-permutation-patterns/row-34-global/README.md)** · 1 January 2027. The winning score is 13,331,594,081, a lead of 11,232,233. The computation checks all 1,122 candidates, confirms 561 distinct two-deletion patterns for A371823 and establishes doubling with the empty pattern at both m = 33 and m = 34. The all-row question remains open.
+
 **[Verified rounded search for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Dyadic.pdf)** · 31 December 2026. Lean verifies the adaptive search, incremental packet tables and a linear count of scheduled events across all scales. Pricing the operations inside each event remains open.
 
 **[Sharp missing-pattern bound for A371823](Golden-permutation-patterns/row-33-missing-peaks/README.md)** · 1 January 2027. At total length 10 the largest compatible family has 996 members. At 11 a family of 2,089 exceeds the proposed extension. Two enumerations and a separate check establish this finite step. The conjecture for all greedy rows remains open.
