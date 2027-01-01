@@ -1,8 +1,8 @@
 # How often can a random flow in a no-slip cube break down?
 
-**1 January 2027 UTC · Mathematical physics · Seven research drafts generated with OpenAI Codex for independent review**
+**1 January 2027 UTC · Mathematical physics · Eight research drafts generated with OpenAI Codex for independent review**
 
-[A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
+[Survival probabilities](rarity.pdf) · [A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
 
 [John Baez’s Post-Millennium Problem 5](https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/) asks whether a randomly started and steadily stirred fluid in a no-slip cube stays smooth almost surely. Only the inputs use finitely many modes. The motion obeys the full three-dimensional Navier–Stokes equations.
 
@@ -15,6 +15,15 @@ Draw the first $N$ coefficients of the initial velocity and the steady force ind
 $$
  b_N=N^{1/6}\sqrt{\log N},\qquad \tau_N=N^{-5/6}/\sqrt{\log N}.
 $$
+
+* **The probability of global regularity.** For every sufficiently large fixed $K$, at viscosity $K N^{1/6}$ we propose that the probability of staying regular forever is between $e^{-C_K N}$ and $e^{-c_K N}$. More generally let $d=\nu^2 N^{-1/3}$. For $N,d$ sufficiently large,
+
+$
+ \exp(-C N e^{-c d})\le \Pr(T_N(\nu)=\infty)
+ \le \Pr(T_N(\nu)>\Lambda/(\nu N^{2/3}))\le \exp(-c N e^{-C d}).
+$
+
+Only the final inequality uses the stable family. The lower bound comes from adjusting a small number of low Stokes modes to cancel the long-time effect of nonlinear stress, then bounding the Gaussian measure of the image under the original sampling law. The construction is for each viscosity separately. See [R, Theorem 1.1](rarity.pdf).
 
 * **A widening interval of breakdown, conditionally.** For some fixed $K_0,\kappa_0,c,C>0$ and all sufficiently large $N$, with probability at least $1-N^{-2}$ the same draw satisfies
 
@@ -41,6 +50,7 @@ These results apply as well to random initial velocity with **no force**. Consta
 
 | Paper | Result | Source |
 | --- | --- | --- |
+| [R · How rare is global regularity?](rarity.pdf) | Two-sided survival estimates and a construction of global solutions by adjusting the low modes | [TeX](rarity.tex) |
 | [W · A widening interval of singular viscosities](window.pdf) | Loss at the scale $K_0 N^{1/6}$ and simultaneously throughout an interval with diverging endpoint ratio | [TeX](window.tex) |
 | [H · High-probability breakdown](typical.pdf) | The two-draw experiment, a local test for loss and the threshold for seeing a specified pattern | [TeX](typical.tex) |
 | [U · Global regularity above the Gaussian viscosity scale](global.pdf) | Uniform local Stokes estimates, high-viscosity regularity, the supremum and the far tail | [TeX](global.tex) |
@@ -122,6 +132,9 @@ With the common-time preparation in Paper V, Theorem 1.1, the same force can ass
 | [check_frontier.py](check_frontier.py) · [Run log](frontier-check-run.txt) | Scaling and pressure exponents, probability and kernel budgets, exact finite checks and transcript consistency |
 | [Cells.lean](Cells.lean) · [Lean log](window-lean-run.txt) | Excess above a component allowance, Lipschitz estimates, absorption of the exceptional energy and selection of a surviving cell |
 | [check_window.py](check_window.py) · [Run log](window-check-run.txt) | Wall powers, corrected energy identity and finite tests of the estimate over disjoint collections |
+| [GaussianSlice.lean](GaussianSlice.lean) · [Lean log](rarity-lean-run.txt) | Volume on each slice, integration of the density, and the Gaussian measure comparison given the analytic displacement bounds |
+| [FreeContinuation.lean](FreeContinuation.lean) · [Argument](TRANSFER.md) | Two nonlinear contractions, convergence under local observations and comparison of the free paths for the next return |
+| [check_rarity.py](check_rarity.py) · [Run log](rarity-check-run.txt) | Powers, test counts, filter telescoping, density examples and transcript consistency |
 | [Verification notes](VERIFICATION.md) · [Checksums](SHA256SUMS) | Source pins, review targets, limitations and replay commands |
 
-Independent review is particularly important for the return at receding walls in S, the complementary pressure test in W, the local pattern test in H, the pressure identity in U and the exterior estimates in M. See the [verification notes](VERIFICATION.md) for the exact inputs, order of limits and remaining questions.
+Independent review is particularly important for the return at receding walls in S, the complementary pressure test in W, the local pattern test in H, the pressure identity in U, long-time cancellation in R and the exterior estimates in M. See the [verification notes](VERIFICATION.md) for the exact inputs, order of limits and remaining questions.

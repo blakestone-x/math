@@ -2,7 +2,7 @@
 
 **Research checkpoint • 1 January 2027 UTC • Proposed conditional proof**
 
-Start with [the widening interval](window.pdf), [the joint experiment](typical.pdf) and [the viscosity upper bound](global.pdf). The [original manuscript](paper.pdf) proves the return used for the breakdown claims. This document separates outside statements, new deductions and machine checks. No independent referee report is claimed.
+Start with [the survival estimates](rarity.pdf), [the widening interval](window.pdf), [the joint experiment](typical.pdf) and [the viscosity upper bound](global.pdf). The [original manuscript](paper.pdf) proves the return used for the breakdown claims. This document separates outside statements, new deductions and machine checks. No independent referee report is claimed.
 
 ## Dependency map for the original paper
 
@@ -113,6 +113,20 @@ For related bounded Stokes estimates see [Geng and Shen](https://arxiv.org/abs/2
 
 [Cells.lean](Cells.lean) proves eight deterministic statements. They include the maximum over a finite menu of collections given a quadratic bound for each, a normalized version of the final absorption and the use of a column sum to select one surviving cell. The pressure, energy and Gaussian concentration estimates remain written arguments. [The additional audit](check_window.py) checks a polynomial identity in all relevant derivatives, the rational wall and counting exponents and numerical inequalities with integer bounds for square roots. Its finite graph uses face adjacency to test many disjoint packings on twelve vertices. It does not certify the unbounded graph estimate. The [log](window-check-run.txt) also records a consistency check on the [Lean transcript](window-lean-run.txt).
 
+## Survival probabilities
+
+[R, Theorem 1.1](rarity.pdf) bounds both the probability of being regular forever and the probability of being regular at a specified short deadline. The lower bound needs U's analytical estimates. The upper bound also requires the return hypothesis.
+
+1. **Upper bound, Section 2.** Reuse the expectation and Lipschitz estimates inside W, Lemmas 6.1 and 7.1. Take deviations at the scale of the square root of the number of matches. The number of cells discarded by the deterministic argument of W is smaller, with an exponentially small exceptional probability. Above the small multiple of the transition scale, the one-ball translation in U works with any fixed positive lower multiplier.
+2. **Smooth cutoff, Section 3.** The pressure estimate in U, Proposition 2.1 is independent of the sector angle before absorption. Choosing a radius of order the inverse square angle costs only a polynomial in the inverse angle. This matters when passing to smooth spectral cutoffs on bounded solenoidal fields in expanding cubes.
+3. **Starting event, Section 4.** The number of restrictions is linear in $N$. The time derivative controls the expectation of the supremum over a time slab. The tests are symmetric and convex. Apply the [Gaussian correlation inequality](https://arxiv.org/abs/1512.08776) to their intersection. A finely discretized space-time net with a high power of $N$ would not give the needed probability.
+4. **Adjusted equation, Section 5.** The adjustment is a free evolution from a finite sum of eigenfunctions. For late observation times combine the two kernels on the early half of the time integral. The time shift and the inverse multiplier estimate give a factor of order $(R^2+s)/t$. The construction selects an initial value. The resulting flow obeys the original forward equation with the prescribed steady force.
+5. **Measure comparison, Section 6.** Fix the force and all unaffected velocity coordinates. The ordinary energy inequality controls the inverse of the adjustment on this slice. A bound on the volume of the full image alone would not control the integral of a varying density. Apply the inverse bound to all subsets and integrate the resulting measure inequality. The logarithmic volume cost is bounded by a constant times the number of affected modes.
+
+[GaussianSlice.lean](GaussianSlice.lean) proves the measure comparison on a compact set with a continuous adjustment. It uses the Hausdorff measure at dimension $k$, which on a $k$-dimensional real normed space is Haar. The volume normalization and Gaussian normalizing constant cancel on each Euclidean slice. The hypotheses bound the norm of the original point, the size of its movement and the difference of the two corrections in terms of the distance of the adjusted points. The energy estimate, choice of dimension, concentration, Gaussian correlation and integration over unchanged coordinates remain analytical. The [additional audit](check_rarity.py) and [transcript](rarity-check-run.txt) give finite regression checks.
+
+[FreeContinuation.lean](FreeContinuation.lean) proves the abstract nonlinear perturbation and rescaled comparison in [S, Proposition 3.1](paper.pdf). [TRANSFER.md](TRANSFER.md) states how to stop the Duhamel inputs, identifies the local observations and lists the analytic hypotheses left to establish for this application. The theorem assumes no solution map continuity for the nonlinear problem.
+
 ## Several first events from rest
 
 [M](simultaneous.pdf) uses the same return for a single viscosity and no passive controls. With several viscosities or a passive compact set it additionally uses the parameter-dependent common-time preparation in Paper V, Theorem 1.1. Earlier results on separate regions require particular care. Superposition alone cannot force two first times to agree. Nor may one continue a singular solution after its endpoint and assume stability there.
@@ -125,7 +139,7 @@ For related bounded Stokes estimates see [Geng and Shen](https://arxiv.org/abs/2
 
 ## Replaying the checks
 
-The transcripts [lean-run.txt](lean-run.txt), [addenda-lean-run.txt](addenda-lean-run.txt), [estimates-lean-run.txt](estimates-lean-run.txt) and [window-lean-run.txt](window-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
+The transcripts [lean-run.txt](lean-run.txt), [addenda-lean-run.txt](addenda-lean-run.txt), [estimates-lean-run.txt](estimates-lean-run.txt), [window-lean-run.txt](window-lean-run.txt) and [rarity-lean-run.txt](rarity-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
 
 ```sh
 packet="$(pwd)"
@@ -138,11 +152,14 @@ lake env lean -DwarningAsError=true "$packet/Abel.lean"
 lake env lean -DwarningAsError=true "$packet/Events.lean"
 lake env lean -DwarningAsError=true "$packet/Gaussian.lean"
 lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/Patterns.lean"
-lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/GlobalBounds.lean"
+cp "$packet/GlobalBounds.lean" "$packet/FreeContinuation.lean" .
+lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -R . -o GlobalBounds.olean GlobalBounds.lean
+lake env sh -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean -j1 -DautoImplicit=false -DwarningAsError=true -R . -o FreeContinuation.olean FreeContinuation.lean'
+lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/GaussianSlice.lean"
 lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/Cells.lean"
 ```
 
-All six invocations exited successfully. The 29 printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
+All nine Lean 4.19 invocations exited successfully. The 50 printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
 
 [Events.lean](Events.lean) proves continuity from persisting shrinking neighborhoods, the clipping argument for simultaneous targeting **assuming Brouwer’s fixed point theorem** on the rectangle, and the iterated logarithm limit **assuming** the exponential bounds. [Gaussian.lean](Gaussian.lean) proves an unnormalized form of the shift lower bound in (14) of the probability paper for a measurable symmetric set in any finite-dimensional real inner product space, including integrability and translation. The common normalizing factor cancels. These formal statements do not establish the probability estimates for the fluid or verify the upstream preprint.
 
@@ -180,14 +197,17 @@ python check.py
 python check_addenda.py
 python check_frontier.py
 python check_window.py
+python check_rarity.py
 sha256sum -c SHA256SUMS
 ```
 
 The audit uses free time-dependent quadratic polynomials in space to realize every derivative through the order used by the moving-frame identity. It compares Cartesian and angular integration for 16 polynomial rays with a symbolic cutoff and checks scale exponents and geometric budgets. Its transcript consistency test reads the log. Only the Lean invocations rerun the formal proofs. The checksum list uses the original file bytes, so disable automatic line-ending conversion when checking a Git checkout.
 
-The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex` and `window.tex` in a working copy. PDF metadata can change on rebuild.
+The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex` and `rarity.tex` in a working copy. PDF metadata can change on rebuild.
 
 ## Next questions
+
+At $K N^{1/6}$, does minus the log of the survival probability divided by $N$ have a limit? Could one common family of globally regular data give the lower bound of R simultaneously across an interval? Its correction currently depends on the viscosity.
 
 What is the leading constant in the largest singular viscosity, and do the conclusions about breakdown extend to a fixed viscosity as the cutoff grows? The local-pattern calculation locates the threshold for one pattern only. It does not imply that this pattern is the cheapest mechanism for breakdown. A limiting optimization problem would have to consider boundary patterns too.
 
