@@ -5,7 +5,7 @@ if not IsBound(START) then START := 1; fi;
 if not IsBound(STOP) then STOP := 255; fi;
 CheckDivisorRange := function(lo,hi)
   local n,id,G,cc,classes,ls,ms,nilflags,mx,delta,dnil,tau,r,ni,cy,exc,special,
-        mixed,sharp,almost,q8core,s,counts,part,j,flags,claim,om,subs,nilom,primes,els,orders,sz,lower,best,tested,full;
+        mixed,sharp,almost,q8core,four,s,counts,part,j,flags,claim,om,subs,nilom,primes,els,orders,sz,lower,best,tested,full;
   for n in [lo..hi] do
     tested:=0; full:=0;
     counts:=List([1..13],i->0);
@@ -24,14 +24,22 @@ CheckDivisorRange := function(lo,hi)
       best:=Maximum(Maximum(ms),n*Size(Centre(G)));
       lower:=Sum(Filtered([1..Length(sz)],i->ms[i]<best),i->sz[i]/Phi(orders[i]));
       if not IsInt(lower) then Error("invalid cyclic count"); fi;
-      if lower>=tau+2 then
-        if IsCyclic(G) or (n=8 and id=4) then Error("invalid exclusion"); fi;
+      if lower>=tau+4 then
+        if IsCyclic(G) or (n=8 and id=4) or
+           (n=27 and not IsAbelian(G) and Exponent(G)=9) then Error("invalid exclusion"); fi;
         if n mod 8 = 0 and n/8 > 1 and n mod 16 <> 0 and IsNilpotentGroup(G)
            and IdGroup(SylowSubgroup(G,2))=[8,4] then
           if IsPrimeInt(n/8) or (Length(FactorsInt(n/8))=2 and
               Length(Set(FactorsInt(n/8)))=1 and IsCyclic(SylowSubgroup(G,FactorsInt(n/8)[1]))) then
             Error("missed quaternion family");
           fi;
+        fi;
+        if IsNilpotentGroup(G) and
+           ((n mod 8=0 and n mod 16<>0 and Length(DivisorsInt(n/8))=4 and
+             IdGroup(SylowSubgroup(G,2))=[8,4] and
+             ForAll(Filtered(primes,t->t<>2),t->IsCyclic(SylowSubgroup(G,t)))) or
+            (n mod 4=0 and n mod 8<>0 and IsPrimeInt(n/4) and not IsCyclic(SylowSubgroup(G,2)))) then
+          Error("missed excess-four family");
         fi;
         if n mod 6=0 and Set(FactorsInt(n/3))=[2] and IsNormal(G,SylowSubgroup(G,3))
            and IsCyclic(SylowSubgroup(G,2)) then Error("missed inversion family"); fi;
@@ -61,11 +69,16 @@ CheckDivisorRange := function(lo,hi)
       sharp:=not ni and n mod 6=0 and Set(FactorsInt(n/3))=[2] and
              IsNormal(G,SylowSubgroup(G,3)) and IsCyclic(SylowSubgroup(G,2));
       if dnil < lower then Error("lower bound failed"); fi;
+      four:=(q8core and Length(DivisorsInt(s))=4 and
+             ForAll(Filtered(primes,t->t<>2),t->IsCyclic(SylowSubgroup(G,t)))) or
+             (ni and n mod 4=0 and n mod 8<>0 and IsPrimeInt(n/4) and not IsCyclic(SylowSubgroup(G,2)));
       claim:=(exc and delta=1 and dnil=1) or (not exc and dnil>=tau-1 and
             ((delta=tau-1)=(cy or special)) and
+            ((delta=tau)=(n=27 and not IsAbelian(G) and Exponent(G)=9)) and
             (ni or (dnil>=tau and delta>=tau+1 and
                      ((dnil=tau)=sharp) and ((delta=tau+1)=sharp) and
                      (n*Size(Centre(G))<mx or dnil>=tau+2))) and
+            (not ni or not mixed or (delta<>tau+2 and ((delta=tau+3)=four))) and
             (not mixed or (delta<>tau and ((delta=tau+1)=(sharp or almost)))));
       if not claim then Error("counterexample ",[n,id]," delta=",delta," nil=",dnil); fi;
       flags:=[ni,cy,exc,special,almost,sharp,not ni and n*Size(Centre(G))=mx,

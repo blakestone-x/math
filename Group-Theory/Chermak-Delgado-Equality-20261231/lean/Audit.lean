@@ -1,4 +1,4 @@
-import Gap
+import Refined
 #print axioms CD.delta_prod
 #print axioms CD.cyclic_count
 #print axioms CD.abelian_classification
@@ -19,3 +19,24 @@ import Gap
 #print CD.Remaining
 #check CD.nilpotent_of_local
 #check CD.question_one_reduction
+#print axioms CD.low_levels
+#print axioms CD.bound_from_steps
+#print axioms CD.thin_noncyclic
+#print axioms CD.thin_center
+#print axioms CD.restriction
+#print axioms CD.maximizing_product
+#print axioms CD.inside_all_sylows
+#print axioms CD.outside_count
+#print axioms CD.bound_from_outside
+#print axioms CD.cubefree_classification
+#print axioms CD.square_times_prime
+#print axioms CD.obstruction_of_failure
+#print axioms CD.refined_reduction
+#print CD.Thin
+#print CD.Obstruction
+#print CD.Narrow
+#check CD.bound_from_steps
+#check CD.restriction
+#check CD.cubefree_classification
+#check CD.square_times_prime
+#check CD.refined_reduction

@@ -1,6 +1,6 @@
 # Lean verification status
 
-The development uses Lean 4.19.0 and Mathlib v4.19.0. The definitions in [Deficit.lean](Deficit.lean) use actual subgroups, finite cardinalities and group centralizers. There is no table of assumed group counts. The checked sources contain no placeholders, added axioms, or native decision procedures. The [report](axioms.txt) records the standard axiom dependencies and prints the two central reductions with their hypotheses.
+The development uses Lean 4.19.0 and Mathlib v4.19.0. The definitions in [Deficit.lean](Deficit.lean) use actual subgroups, finite cardinalities and group centralizers. There is no table of assumed group counts. The checked sources contain no placeholders, added axioms, or native decision procedures. The [report](axioms.txt) records the standard axiom dependencies and prints the central reductions with their hypotheses.
 
 ## Unconditional results
 
@@ -16,14 +16,23 @@ The development uses Lean 4.19.0 and Mathlib v4.19.0. The definitions in [Defici
 | [TwoPrimes](TwoPrimes.lean) | If $p<q$ are primes and $G$ is noncyclic of order $pq$, then $\delta(G)\ge q+2$. |
 | [QuestionOne](QuestionOne.lean) | Question 1 for orders $pq$, closure under coprime products including the quaternion exception, and a minimal counterexample reduction. |
 | [Gap](Gap.lean) | The count of at least $a+3$ subgroups of a noncyclic prime-power group and the numerical gap inequalities under their stated local hypotheses. |
+| [Chain](Chain.lean) | An ambient measure forces all low subgroup levels to be omitted. If every index-$p$ step above a cyclic subgroup supplies two omissions, Question 1 follows. The counting and chain construction are checked. |
+| [ThinStep](ThinStep.lean) | If a step supplies at most one omission, every crossing noncyclic subgroup maximizes. When the lower group contains the center of the ambient $p$-group, every crossing cyclic subgroup contains that center too. |
+| [Restriction](Restriction.lean) | For an ambient maximizer $H$ and $K\le H$, internal maximality is equivalent to ambient maximality together with $Z(H)\le K$. The proof uses the subgroup map from $H$ into $G$. |
+| [Outside](Outside.lean) | The exact product order identity for two maximizers, a characteristic maximizing $p$-subgroup containing each maximizing $p$-subgroup, and a simultaneous lower bound counting subgroups outside the intersection of the Sylow subgroups. |
+| [CubeFree](CubeFree.lean) | Unconditional lower bound and equality classification for all nilpotent groups of cube-free order. |
+| [P2Q](P2Q.lean) | Question 1 for every group of order $p^2q$ with distinct primes, in either order, including the small Sylow numbers three and four. |
+| [Refined](Refined.lean) | The necessary configuration of a prime-power counterexample, and the reduction to **CD.Narrow** for the general problem. |
 
 ## What remains
 
-**CD.nilpotent_of_local** proves the nilpotent classification assuming **CD.LocalGap G**. The latter quantifies over embedded nonabelian groups of prime-power order other than $Q_8$ with at least two cyclic maximizers. It requires the strict inequality in Theorem 1.3 for these groups. This is the substantial unformalized part of Sections 2–4. The paper handles it with the earlier two-omission lemma, saturation of the cyclic chain and the order-four argument.
+**CD.nilpotent_of_local** proves the nilpotent classification assuming **CD.LocalGap G**. The latter quantifies over embedded nonabelian groups of prime-power order other than $Q_8$ with at least two cyclic maximizers. It requires $\delta(P)\ge a+1$ from Theorem 1.3 for these groups. The stronger classification of equality at $a+1$ is also outside the formal proof. This is the substantial unformalized part of Sections 2–4. The paper handles it with the earlier two-omission lemma, saturation of the cyclic chain and the order-four argument.
 
 **CD.question_one_reduction** proves an equivalence. To obtain the unconditional general bound it remains to prove the right-hand side for **CD.Remaining**. A minimal counterexample must be nonabelian, cannot split as a nontrivial coprime direct product, cannot have order $pq$ for distinct primes, and must be either nonnilpotent or a prime-power group with cyclic center and at least two cyclic maximizers. The nonnilpotent quotient count and the assembly using the largest nilpotent maximizer have yet to be formalized.
 
-An axiom check alone cannot discharge a theorem's explicit hypotheses. The two reductions are deliberately labeled and printed in [Audit.lean](Audit.lean). Neither is an unconditional Lean proof of the full problem.
+**CD.refined_reduction** further narrows Question 1. The remaining groups must fail the sufficient numerical criterion of **CD.bound_from_outside** for every finite set of primes. They cannot have order $p^2q$ for distinct primes. In the nilpotent case they must be of prime-power order divisible by a prime cube and exhibit **CD.Obstruction**. This names a largest maximizing cyclic subgroup, a maximal cyclic overgroup and an index-$p$ step above it having at most one omission. Lean verifies the constraints on all crossing subgroups printed in the report. The two-cyclic-factor argument and the treatment of the exceptional order-four case remain to be checked.
+
+An axiom check alone cannot discharge a theorem's explicit hypotheses. The reductions are deliberately labeled and printed in [Audit.lean](Audit.lean). None is an unconditional Lean proof of the full problem.
 
 ## Reproduction
 

@@ -33,3 +33,55 @@ CD.nilpotent_of_local {G : Type} [Group G] [Finite G] [Group.IsNilpotent G] (loc
 CD.question_one_reduction :
   (∀ (X : Type) [inst : Group X] [inst_1 : Finite X], ¬CD.Quaternion X → CD.Bound X) ↔
     ∀ (X : Type) [inst : Group X] [inst_1 : Finite X], CD.Remaining X → CD.Bound X
+'CD.low_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.bound_from_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.thin_noncyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.thin_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.restriction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.maximizing_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.inside_all_sylows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.outside_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.bound_from_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.cubefree_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.square_times_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.obstruction_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.refined_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+def CD.Thin : {G : Type} → [inst : Group G] → Subgroup G → Subgroup G → Prop :=
+fun {G} [Group G] J H => ∀ (U V : Subgroup G), U ≤ H → V ≤ H → ¬U ≤ J → ¬V ≤ J → ¬CD.Maximal U → ¬CD.Maximal V → U = V
+def CD.Obstruction : (G : Type) → [inst : Group G] → ℕ → Prop :=
+fun G [Group G] p =>
+  ∃ X A J H,
+    CD.Largest X ∧
+      X ≤ A ∧
+        IsCyclic ↥A ∧
+          (∀ (D : Subgroup G), A < D → ¬IsCyclic ↥D) ∧
+            A ≤ J ∧
+              J < H ∧
+                Nat.card ↥H = Nat.card ↥J * p ∧
+                  ¬IsCyclic ↥H ∧
+                    CD.Thin J H ∧
+                      CD.Maximal H ∧
+                        CD.Maximal ⊤ ∧
+                          (∀ D ≤ H, ¬D ≤ J → ¬IsCyclic ↥D → CD.Maximal D) ∧
+                            (∀ x ∈ H, x ∉ J → Subgroup.center G ≤ Subgroup.zpowers x) ∧
+                              ∃ y ∈ H,
+                                y ∉ J ∧ CD.Maximal (Subgroup.zpowers y) ∧ Nat.card ↥(Subgroup.zpowers y) ≤ Nat.card ↥X
+def CD.Narrow : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] =>
+  CD.Remaining G ∧
+    (∀ (p q : ℕ), Nat.Prime p → Nat.Prime q → p ≠ q → Nat.card G ≠ p ^ 2 * q) ∧
+      (Group.IsNilpotent G → ¬CD.CubeFreeOrder G) ∧
+        (∀ (S : Finset ℕ), (∀ p ∈ S, Nat.Prime p) → ∑ p ∈ S, (CD.outside G p).card + 1 < CD.target G) ∧
+          (¬Group.IsNilpotent G ∨ ∃ p a, Nat.Prime p ∧ Nat.card G = p ^ a ∧ CD.Obstruction G p)
+CD.bound_from_steps {G : Type} [Group G] [Finite G] {p a : ℕ} (hp : Nat.Prime p) (size : Nat.card G = p ^ a)
+  (A : Subgroup G) [IsCyclic ↥A]
+  (thick : ∀ (J H : Subgroup G), A ≤ J → J < H → Nat.card ↥H = Nat.card ↥J * p → ¬CD.Thin J H) : CD.Bound G
+CD.restriction {G : Type} [Group G] {H : Subgroup G} [Finite G] (maxH : CD.Maximal H) (K : Subgroup ↥H) :
+  CD.Maximal K ↔ CD.Maximal (Subgroup.map H.subtype K) ∧ Subgroup.center ↥H ≤ K
+CD.cubefree_classification {G : Type} [Group G] [Finite G] [Group.IsNilpotent G] (free : CD.CubeFreeOrder G) :
+  CD.Bound G ∧ (CD.delta G + 1 = CD.target G ↔ IsCyclic G)
+CD.square_times_prime {G : Type} [Group G] [Finite G] {p q : ℕ} (hp : Nat.Prime p) (hq : Nat.Prime q) (ne : p ≠ q)
+  (size : Nat.card G = p ^ 2 * q) : CD.Bound G
+CD.refined_reduction :
+  (∀ (X : Type) [inst : Group X] [inst_1 : Finite X], ¬CD.Quaternion X → CD.Bound X) ↔
+    ∀ (X : Type) [inst : Group X] [inst_1 : Finite X], CD.Narrow X → CD.Bound X

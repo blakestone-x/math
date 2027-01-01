@@ -5,7 +5,7 @@ if not IsBound(START) then START := 1; fi;
 if not IsBound(STOP) then STOP := 127; fi;
 CheckDivisorRange := function(lo,hi)
   local n,id,G,cc,classes,ls,ms,nilflags,mx,delta,dnil,tau,r,ni,cy,exc,special,
-        mixed,sharp,almost,q8core,s,counts,part,j,flags,claim,om,subs,nilom,primes;
+        mixed,sharp,almost,q8core,four,s,counts,part,j,flags,claim,om,subs,nilom,primes;
   for n in [lo..hi] do
     counts:=List([1..13],i->0);
     primes:=Set(FactorsInt(n));
@@ -34,11 +34,16 @@ CheckDivisorRange := function(lo,hi)
       almost:=q8core and s>1 and Length(FactorsInt(s))=2 and Length(Set(FactorsInt(s)))=1 and IsCyclic(SylowSubgroup(G,FactorsInt(s)[1]));
       sharp:=not ni and n mod 6=0 and Set(FactorsInt(n/3))=[2] and
              IsNormal(G,SylowSubgroup(G,3)) and IsCyclic(SylowSubgroup(G,2));
+      four:=(q8core and Length(DivisorsInt(s))=4 and
+             ForAll(Filtered(primes,t->t<>2),t->IsCyclic(SylowSubgroup(G,t)))) or
+             (ni and n mod 4=0 and n mod 8<>0 and IsPrimeInt(n/4) and not IsCyclic(SylowSubgroup(G,2)));
       claim:=(exc and delta=1 and dnil=1) or (not exc and dnil>=tau-1 and
             ((delta=tau-1)=(cy or special)) and
+            ((delta=tau)=(n=27 and not IsAbelian(G) and Exponent(G)=9)) and
             (ni or (dnil>=tau and delta>=tau+1 and
                      ((dnil=tau)=sharp) and ((delta=tau+1)=sharp) and
                      (n*Size(Centre(G))<mx or dnil>=tau+2))) and
+            (not ni or not mixed or (delta<>tau+2 and ((delta=tau+3)=four))) and
             (not mixed or (delta<>tau and ((delta=tau+1)=(sharp or almost)))));
       if not claim then Error("counterexample ",[n,id]," delta=",delta," nil=",dnil); fi;
       flags:=[ni,cy,exc,special,almost,sharp,not ni and n*Size(Centre(G))=mx,
