@@ -1,12 +1,18 @@
 # How often can a random flow in a no-slip cube break down?
 
-**1 January 2027 UTC · Mathematical physics · Eight research drafts generated with OpenAI Codex for independent review**
+**1 January 2027 UTC · Mathematical physics · Nine research drafts generated with OpenAI Codex for independent review**
 
-[Survival probabilities](rarity.pdf) · [A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
+[Seven-page proof](reduction.pdf) · [Lean theorem](Sampling.lean) · [Scope and replay](UPSTREAM.md) · [Survival probabilities](rarity.pdf) · [A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
 
 [John Baez’s Post-Millennium Problem 5](https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/) asks whether a randomly started and steadily stirred fluid in a no-slip cube stays smooth almost surely. Only the inputs use finitely many modes. The motion obeys the full three-dimensional Navier–Stokes equations.
 
 **We propose a negative answer to generic regularity, conditional on a compact stable returning family in whole-space $L^4$.** This is Hypothesis 1.3 in [H](typical.pdf) and Hypothesis 1.2 in [S](paper.pdf), extracted from Theorem 1.5 and Lemma 7.6 of [OpenAI’s Paper V](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf). One stable family suffices for every probabilistic breakdown claim below. The analytical proofs need independent review. Only specified parts have been checked in Lean.
+
+## The short route to the counterexample
+
+Fix **one** viscosity and **one** positive deadline. Under the whole-space return assumption, for every sufficiently large $N$ there is an open set of the two coefficient lists with no regular $L^4$ trajectory through that deadline. It has strictly positive Gaussian probability and contains a point with zero force. The argument works on every nonempty bounded open set with the Dirichlet Stokes operator defined by its form. See [C, Theorem 1](reduction.pdf).
+
+The [connected Lean proof](Sampling.lean) takes the stable class and explicit hypotheses on the linear and bilinear operators of a physical system. It proves the return comparison and its iteration, uses the actual product Gaussian law, and negates the almost-everywhere claim. The no-slip verification of those hypotheses is on paper in [C, Sections 2, 3 and 5](reduction.pdf). See [UPSTREAM.md](UPSTREAM.md) for which dependencies were replayed and which questions still require mathematical review.
 
 ## The original two Gaussian draws
 
@@ -50,6 +56,7 @@ These results apply as well to random initial velocity with **no force**. Consta
 
 | Paper | Result | Source |
 | --- | --- | --- |
+| [C · From a returning family to failure of almost-sure regularity](reduction.pdf) | The short proof for a single viscosity, with the analytical hypotheses of the connected Lean theorem | [TeX](reduction.tex) |
 | [R · How rare is global regularity?](rarity.pdf) | Two-sided survival estimates and a construction of global solutions by adjusting the low modes | [TeX](rarity.tex) |
 | [W · A widening interval of singular viscosities](window.pdf) | Loss at the scale $K_0 N^{1/6}$ and simultaneously throughout an interval with diverging endpoint ratio | [TeX](window.tex) |
 | [H · High-probability breakdown](typical.pdf) | The two-draw experiment, a local test for loss and the threshold for seeing a specified pattern | [TeX](typical.tex) |
@@ -61,7 +68,7 @@ These results apply as well to random initial velocity with **no force**. Consta
 
 ## Why the probability can approach one
 
-At the shortest wavelength the rescaled Gaussian coefficients are of order $1/\sqrt{\log N}$. A particular order-one local velocity pattern is unlikely. There are order $N$ candidate balls. The sum of squares of local changes is controlled by the coefficient change, so the Euclidean norm of the match scores concentrates even though the balls are dependent. In [H](typical.pdf) the decisive analytical step is Proposition 6.1. If the solution were regular through the deadline, local energy bounds would protect the pattern from a possibly large exterior well enough to force a return to a singular profile. A different region could break down earlier.
+At a fixed positive multiple of $b_N$, the rescaled Gaussian coefficients at the shortest wavelength are of order $1/\sqrt{\log N}$. A particular order-one local velocity pattern is unlikely. There are order $N$ candidate balls. The sum of squares of local changes is controlled by the coefficient change, so the Euclidean norm of the match scores concentrates even though the balls are dependent. In [H](typical.pdf) the decisive analytical step is Proposition 6.1. If the solution were regular through the deadline, local energy bounds would protect the pattern from a possibly large exterior well enough to force a return to a singular profile. A different region could break down earlier.
 
 At the lower end of the new interval in [W](window.pdf), there can be too much energy on some patches for that uniform argument. The proof counts patches visited by a large amount of energy during the entire time interval. It groups them by connected components and estimates the pressure contribution of each source on the side of the boundary where it can be controlled. A Gaussian estimate over disjoint connected sets then ensures at least one match survives the exclusions. The exclusion set may depend on the whole hypothetical regular flow.
 
@@ -135,6 +142,8 @@ With the common-time preparation in Paper V, Theorem 1.1, the same force can ass
 | [GaussianSlice.lean](GaussianSlice.lean) · [Lean log](rarity-lean-run.txt) | Volume on each slice, integration of the density, and the Gaussian measure comparison given the analytic displacement bounds |
 | [FreeContinuation.lean](FreeContinuation.lean) · [Argument](TRANSFER.md) | Two nonlinear contractions, convergence under local observations and comparison of the free paths for the next return |
 | [check_rarity.py](check_rarity.py) · [Run log](rarity-check-run.txt) | Powers, test counts, filter telescoping, density examples and transcript consistency |
+| [Sampling.lean](Sampling.lean) · [Hypotheses and replay](UPSTREAM.md) · [Transcript](transfer-lean-run.txt) | From a stable class and explicit operator estimates to failure on a positive-probability open set under the joint Gaussian law |
+| [Kernel replay](KernelReplay.lean) · [Log](kernel-replay.txt) · [Inventory](check_transfer.py) | Twelve selected roots including the direct negation of almost-sure regularity under the listed assumptions |
 | [Verification notes](VERIFICATION.md) · [Checksums](SHA256SUMS) | Source pins, review targets, limitations and replay commands |
 
 Independent review is particularly important for the return at receding walls in S, the complementary pressure test in W, the local pattern test in H, the pressure identity in U, long-time cancellation in R and the exterior estimates in M. See the [verification notes](VERIFICATION.md) for the exact inputs, order of limits and remaining questions.

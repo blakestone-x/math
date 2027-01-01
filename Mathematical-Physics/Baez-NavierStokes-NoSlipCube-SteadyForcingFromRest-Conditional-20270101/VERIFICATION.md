@@ -2,7 +2,11 @@
 
 **Research checkpoint • 1 January 2027 UTC • Proposed conditional proof**
 
-Start with [the survival estimates](rarity.pdf), [the widening interval](window.pdf), [the joint experiment](typical.pdf) and [the viscosity upper bound](global.pdf). The [original manuscript](paper.pdf) proves the return used for the breakdown claims. This document separates outside statements, new deductions and machine checks. No independent referee report is claimed.
+For the generic regularity question, read [the short proof](reduction.pdf) and [formalization notes](UPSTREAM.md). For rates, start with [the survival estimates](rarity.pdf), [the widening interval](window.pdf), [the joint experiment](typical.pdf) and [the viscosity upper bound](global.pdf). The [original manuscript](paper.pdf) proves the return used for the breakdown claims. This document separates outside statements, new deductions and machine checks. No independent referee report is claimed.
+
+## The connected proof
+
+The [short reduction](reduction.pdf) gives a direct argument for the original regularity question at any one prescribed viscosity and deadline. [Sampling.lean](Sampling.lean) gives an actual Gaussian product law and an open set of failure, with a stable class and the three groups of analytic assumptions in the theorem statement. [UPSTREAM.md](UPSTREAM.md) links those hypotheses to their written proofs and gives build commands with the exact source pins. This conditional release includes a separate replay of twelve selected roots in an empty Lean kernel environment. That check alone does not supply the existence of a stable class or establish the no-slip instance of those hypotheses. The rate estimates in R, W, H and U are separate arguments.
 
 ## Dependency map for the original paper
 
@@ -198,12 +202,13 @@ python check_addenda.py
 python check_frontier.py
 python check_window.py
 python check_rarity.py
+python check_transfer.py
 sha256sum -c SHA256SUMS
 ```
 
 The audit uses free time-dependent quadratic polynomials in space to realize every derivative through the order used by the moving-frame identity. It compares Cartesian and angular integration for 16 polynomial rays with a symbolic cutoff and checks scale exponents and geometric budgets. Its transcript consistency test reads the log. Only the Lean invocations rerun the formal proofs. The checksum list uses the original file bytes, so disable automatic line-ending conversion when checking a Git checkout.
 
-The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex` and `rarity.tex` in a working copy. PDF metadata can change on rebuild.
+The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex`, `rarity.tex` and `reduction.tex` in a working copy. PDF metadata can change on rebuild.
 
 ## Next questions
 
