@@ -1,0 +1,13 @@
+# Translate-catalog packing: Lean verification
+
+This supplement formalizes the finite coloring and translate-packing lemma in our compression companion. It is not a new standalone claim about the elementary greedy coloring principle, nor an end-to-end formalization of the spanner theorem.
+
+- Exact source: [SpannerTranslateCatalog.lean](SpannerTranslateCatalog.lean), SHA-256 6c828f27d0dab0940768c9397b0108209a68b1c02bcf868de1f0b9c6c1025e5f.
+- Official [Lean 4.37.1 Linux toolchain](https://github.com/leanprover/lean4/releases/tag/v4.37.1), archive SHA-256 dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1, compiler commit 6be762c4573d467cf3159beda61a8e74cc269a36. No Mathlib dependency.
+- Extract the official archive beside these files and run `bash verify-translate-catalog.sh`. [Exact compiler log](verification-translate-catalog.log) is SHA-256 ed177d724c0caa43a13a53cc9ae5256af0d09c527ab45cb6ab6e62e4b56b8038. Independent reviewers rebuilt in fresh directories, then compared logs; both matched byte for byte. Coordinating reviewer re-executed the verifier and obtained the identical SHA.
+
+## Statement scope
+
+For a nonempty finite list P, translated copies admit at most |P|² colors such that distinct translations of the same color are disjoint. The generic resolver hypothesis specifies that an overlap determines a unique candidate shift for each ordered pair of list entries and a self-pair recovers the shift itself. Enumerating potential conflicts gives exactly |P|² entries; erasing one self-copy bounds the nonself list by |P|²−1, including duplicates. The finite greedy coloring theorem checks symmetry and irreflexivity, and handles repeated vertices. Binary XOR and modular arithmetic instantiate the resolver for all finite shifts; the modular word enumeration has length q^b and covers all words, including composite q and empty word length b=0. At q=0 and positive b, the word space is empty.
+
+The fourteen printed named declarations are listed in the compiler output. Two use propext alone, one propext and Quot.sound, and eleven propext, Classical.choice, Quot.sound. No custom axioms, sorryAx, sorry, admit or warnings. One independent nonauthor review checked exact statement correspondence and compile twice; another independently copied solely the source and verifier, linked the pinned compiler, and checked exact output. Both flagged that this is a finite packing existence statement, not an executable complexity bound or graph-wide theorem. Combined with earlier component packets this brings the cumulative named declaration count to 40, without asserting the full spanner proof is formalized.

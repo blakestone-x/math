@@ -43,3 +43,7 @@ The [product Lean verification](Lean-Product-VERIFICATION.md) adds nine verified
 ## Binary control-syndrome coverage in Lean
 
 [Six additional compiled Lean declarations](Lean-Syndrome-VERIFICATION.md) verify the finite binary syndrome-control step for every dimension, including zero. They cover the explicit column count, nonzero-column membership, XOR update and radius-one target reach. Together with the earlier components, 26 named declarations have been checked; this is not an end-to-end formalization of the graph theorem.
+
+## Translate-catalog packing in Lean
+
+[Fourteen additional compiled Lean components](Lean-Translate-VERIFICATION.md) establish the finite greedy packing bound for the translate-compression mechanism, including arbitrary binary and modular q-ary shifts. The cumulative reported named declarations are now 40; no full graph theorem formalization is claimed.
