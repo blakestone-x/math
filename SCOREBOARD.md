@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[The unique greedy row 36 in A371822](Golden-permutation-patterns/row-36-global/README.md)** · 1 January 2027. The 1,260-way comparison gives 54,452,365,147 nonempty patterns and a winning margin of 27,308,677. A second enumeration checks the score and length profile. All 630 deletion pairs give distinct patterns in A371823. The all-row conjecture remains open.
+
 **[The regular dodecagon and the first Fourier zero](Geometry/FourierZeros-GlobalComparison-20270101/README.md)** · 1 January 2027. Proposed computer-assisted proof of Open Problem 1.6 of Georgiev et al. Among origin-symmetric planar convex bodies of area π, the regular dodecagon uniquely maximizes the first zero distance up to rotation. Two interval implementations check the final comparison. External to Lean, open for independent review.
 
 **[Sixth moment and the global bound 3.831713](Geometry/FourierZeros-SixthMoment-20270101/README.md)** · 1 January 2027. In area π, the first Fourier zero of every origin-symmetric planar convex body is less than 0.00000075 above the regular dodecagon's value. A competitor must have polar curvature moments |μ₆| ≥ 0.86 and |μ₅| ≤ 0.066 in the doubled angle. The exact inequality remains open.

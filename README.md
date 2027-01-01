@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[The unique greedy row 36 in A371822](Golden-permutation-patterns/row-36-global/README.md)** · 1 January 2027. The 1,260-way comparison gives 54,452,365,147 nonempty patterns and a winning margin of 27,308,677. A second enumeration checks the score and length profile. All 630 deletion pairs give distinct patterns in A371823. The all-row conjecture remains open.
+
 **[The regular dodecagon and the first Fourier zero](Geometry/FourierZeros-GlobalComparison-20270101/README.md)** · 1 January 2027. Proposed computer-assisted proof of Open Problem 1.6 of Georgiev et al. Among origin-symmetric planar convex bodies of area π, the regular dodecagon uniquely maximizes the first zero distance up to rotation. Two interval implementations check the final comparison. External to Lean, open for independent review.
 
 **[Aldous's 1991 meeting-time conjecture](https://github.com/blakestone-x/math/blob/792e2a5d3f810dc62a30c38a6d4df3e05b9a7fba/Probability/Aldous-MeetingTimes-Conjecture1-AllNonreversibleChains-ResistanceFlowDensitySmoothing-20270101/paper.pdf)** · 1 January 2027. Unconditional sharp-order bound for independent meeting times of every finite irreducible continuous-time chain, via resistance and directed occupation flows.
