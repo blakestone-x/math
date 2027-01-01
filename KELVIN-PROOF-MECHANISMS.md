@@ -320,3 +320,31 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 **Prerequisites and credit.** Classical concentrated mass and logarithmic capacity, Nazarov comparable/divergent mass, GKL LlogL continuity in subcritical regime. Need bounded number of separated centers and patch area comparable to ε²; no regular patch boundary needed.
 
 **Failure modes.** Coalescing centers may couple capacity modes, different dimensions require different capacity scaling, nonvanishing masses are distinct. No loading/excitation consequence from angular eigenvalue alone.
+
+
+## MIX-02 — Rare-state forcing mass and finite-observable mixing
+
+**Verified input/output.** [Landim–Shi all-graph stationary phase theorem](https://github.com/blakestone-x/math/commit/baa6d55ae08ad7a8b63ab6e9595cefdc22eb31e8) gives explicit all-well and conditional metastable fluctuations, along with a nonzero critical-scale response. 
+
+**Dictionary.** Exact stationary adjacent-shell flux → uniformly bounded signed forcing even at rare shells; fixed-support dual particle mixing → sharp local response rather than full-shell mixing loss; same finite-sampling populations → hypergeometric prefactor; interpolation of Poisson responses → corrected discrete Laplace law and critical tilt. 
+
+**Prior input.** Zhu's new same-rate exclusion mixing theorem (Oliveira conjecture), classical stationarity/Poisson and Laplace tools. This is an observed transfer to new mathematics, not a reproduction or proof that the pipeline is quantitatively optimal.
+
+**Failure modes.** No division by rare probabilities without exact flux; local critical accumulation differs from global normalization. Do not extend to all torus b<d or infer covariance expansions from weak convergence.
+
+## FUS-02 — Opposite-slot tree traces and effective finite-field relation checking
+
+**Verified input/output.** [Jun–Tolliver multicycle application](https://github.com/blakestone-x/math/commit/9b3f261973cb31298c635c93b9c2360c26dfac58) maps finite-hyperfield generated multicycles to semilinear sets and gives the sharp phase Helly-three obstruction for single circuits.
+
+**Dictionary.** Two-input opposite-slot fusion → forest of generator occurrences; finite null-hyperaddition tables → regular languages; delete incoming slot → recursive grammar; Parikh image → effective Presburger description. Single circuit common scalar → Helly test. Joining-fusion, graph grammars and Parikh theorem are prior, not new general language theory.
+
+**Failure modes.** Internal cancellation alters the forest model. Infinite alphabets and noneffective scalar-null relation not covered. Pairwise cocircuit tests fail in phase; do not generalize single-circuit compression to arbitrary overlapping circuits.
+
+## CAL-02 — Nonlinear angular comparison and distinct critical scaling regimes
+
+**Verified input/output.** [Bayrami profile and threshold trilogy](https://github.com/blakestone-x/math/commit/eb5c31656669bfc3b37b270164eb635f4e40481a) extends bounded-domain and global critical results beyond the known 3D theorem.
+
+**Dictionary.** Ground Robin angular mode → Riccati comparison with one-sign-change residual; strict nonlinear square-completion → annular defects; dimension-sensitive wave length → gain and weighted moments; signed meridian averaging and trace cancellation → planar half-wave volume and probability law; compactness → global strip or logarithmic tail. Source calibration and 3D profile prior.
+
+**Failure modes.** The planar Hardy constant vanishes, so one cannot reuse higher-dimensional full-wave coercivity. Positive zero-phase volume alone does not establish unique limit or universal width.
+

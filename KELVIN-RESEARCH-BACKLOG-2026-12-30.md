@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 18:44 UTC
+
+Routing scores, not truth or success probabilities. Significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5. Completed scopes #1301–1313 and nested extensions removed from active shortlist; historical >50 inventory follows. Live source and canonical overlap gate required again.
+
+| Rank | Scope | Score | Routing |
+|---:|---|---:|---|
+| 1 | Kolossváry 2205.01043 Conjecture1/Barral–Brunet 2612.48296 monotone sponge projection | 95 (20+18+15+13+9+10+5+5) | Exact conjecture scope and independent verification; random offspring projection assumptions. |
+| 2 | Kayser strict balanced Nash discriminant 2612.50105 | 94 (20+17+15+13+9+10+5+5) | Normalization, global smooth locus and node/cusp; prior generic double and #1274 counted as known. |
+| 3 | Cohen–Höfer 2612.49337 stationary MPE fluctuation and trajectory entropy | 91 (19+16+14+13+9+10+5+5) | Not full uniqueness or CLT; verify exact entropy production assumptions. |
+| 4 | Azimifard 2612.50947 explicit Fourier graph-side constant | 89 (18+18+14+11+8+10+5+5) | Coordinate envelopes exact prior, only direct analytic transfer and affine width refinement. |
+| 5 | Boguslavskaya 2612.50788 adaptive infinite-variance testing | 89 (19+12+14+15+9+10+5+5) | All-frequency obstruction rather than repeat. |
+| 6 | Seoane–Sepúlveda unrestricted rank-three hyperplane parity | 88 (19+12+13+15+9+10+5+5) | True higher relation-kernel mechanism. |
+| 7 | Alderson net completion subcubic deficiency | 87 (20+11+13+14+9+10+5+5) | Structural parallel-class intersection. |
+| 8 | Random-walk finishing matrix general collisions | 87 (18+12+14+14+9+10+5+5) | Beyond cut-row recovery and known complete/cycle collision. |
+| 9 | Rank-three Emde–Boas matching deficiency | 86 (19+12+13+14+9+10+5+4) | General compensation; avoid narrow repeated branches. |
+| 10 | Freeman seven-vertex surface area global maximum | 86 (20+10+13+14+9+10+5+5) | Unrestricted apices and narrow gaps, no repetition. |
+
+Exact duplicate stops preserve resources: Sun #1237, Knyazev direct author 1ce64744, Freitas #1300, Casas Lucas/dimension v4 prior, BMW #1142 source-specific lower/max. Use external mathematics as a tool, not a standalone reproduction.
+
 ## Frontier checkpoint — January 1, 2027, 17:43 UTC
 
 Top ten current routing judgments (not probability of success or priority claims). Significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5. Historical inventory follows unchanged; exact source/overlap gates override priorities. Published #1293–1300 plus extensions remove previous completed scopes.

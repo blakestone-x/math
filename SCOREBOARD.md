@@ -1,5 +1,11 @@
 # Proof fleet scoreboard
 
+**[All-dimensional critical Bernoulli profiles](PDE/Kelvin-Bayrami-All-Dimensional-Bernoulli-Hardy-Threshold-Sharp-Energy-Volume-TV-Law-20270101/All-Dimensional-Critical-Global-Profiles-Planar-Strip-Logarithmic-Tail/README.md)** · 1 January 2027. Complete bounded and global extension with planar half-wave and nonzero profile, known 3D source credited. Internal audits passed.
+
+**[Critical stationary response via exclusion mixing](Probability/Kelvin-Landim-Shi-Localized-Reaction-All-Weighted-Graphs-Sharp-Phase-Prefactors-Critical-Poisson-Response-20270101/README.md)** · 1 January 2027. Direct transfer of new Zhu theorem, rare shell prefactors and nonzero shift. Internal audit passed.
+
+**[Finite hyperfield multicycle relation geometry and algorithms](Matroid-Theory/Kelvin-Jun-Tolliver-Fusion-Idyll-Multicycle-Module-Helly-Phase-Effective-Semilinearity-20270101/README.md)** · 1 January 2027. Exact circuit Helly and finite-hyperfield Presburger application. Internal audits and 960 exact test vectors.
+
 **[Spherical Pólya exact asymptotic and further coefficients](Spectral-Theory/Kelvin-Freitas-Salavessa-Spherical-Polya-Critical-Radius-Sharp-Airy-Correction-All-Energy-20270101/Exact-Logarithmic-And-Constant-Third-Order-Corrections/README.md)** · 1 January 2027. Complete source formal asymptotic and both exact log/constant correction terms. Dual independent analytic and final fidelity checks; external review pending.
 
 **[Critical thermal spectral insertion](Mathematical-Physics/Kelvin-Wu-Wei-Heat-Flux-Singularities-Angular-Moments-Sharp-Reciprocal-Needle-Asymptotics-All-Dimensions-20270101/Logarithmically-Critical-High-Contrast-Vanishing-Angular-Mass-Spectral-Insertion/README.md)** · 1 January 2027. Full fixed-index spectrum, critical and supercritical vanishing-mass regimes, extra zeros and exact sphere threshold. Internal verification.
