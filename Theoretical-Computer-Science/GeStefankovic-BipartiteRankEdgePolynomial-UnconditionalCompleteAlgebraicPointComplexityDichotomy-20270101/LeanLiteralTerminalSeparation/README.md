@@ -1,0 +1,19 @@
+# Exact terminal-separation identity for the ordinary Ge–Štefankovič rank-edge polynomial
+
+This is the full formal mathematical core of §8, equations (25)–(26), of [the Ge–Štefankovič manuscript](https://github.com/blakestone-x/math/tree/0f98c02a306e88a450e1ed448698047d418679d1/Theoretical-Computer-Science/GeStefankovic-BipartiteRankEdgePolynomial-UnconditionalCompleteAlgebraicPointComplexityDichotomy-20270101). All matrix ranks are literal Mathlib matrix ranks over ZMod 2.
+
+- `GeRank.block_rank` proves the general rectangular block rank formula (26): rank of [[A,B],[Bᵀ,0]] equals twice rank B plus the rank of the actual restricted bilinear form on ker Bᵀ. It is valid even without assuming A alternating.
+- `stretch_rank` formalizes the source component/pin rank calculation (3), for arbitrary finite indexed two-terminal edges and arbitrary selected halves and private leaves. The components are actual Mathlib connected components of the selected full-edge graph.
+- `stretch_terminal_rank` proves the extra row–row edge changes the rank by two exactly when the two terminal components are distinct and both unpinned, and otherwise zero.
+- `both_card`, `pure_difference`, and the leaf cancellation lemmas give an alternate exact proof of the signed sum (25): a factor-four fiber count for two independent terminal coordinates, then swap leaf and kernel-vector sums; the sign sum vanishes unless the vector is all ones, which is possible precisely when each stretched edge has both halves or neither.
+- `exceptional_terminal_separation` proves the exact finite rank-weighted sum, while `ordinary_terminal_separation` transfers it to any characteristic-zero field and parameter x with x²=1/2, with actual adjacency matrices.
+- `spanningSelectionEquiv` identifies all independent edge-label selections with all spanning simple subgraphs of the actual saturated graph on old vertices, private stretch columns, private leaves, and the single direct terminal edge. Exact Sym2 edge tags are injective and exhaust the selected edge set. `sign_edge_count` gives the true selected edge-set size exponent.
+- **`literal_terminal_separation`** proves (25) for the ordinary invariant defined by an actual sum over spanning Mathlib SimpleGraphs, with literal GF(2) adjacency rank and exponent Nat.card of the selected edge set. It assumes distinct edge endpoints and distinct terminals. The underlying loopless input interaction graph may have parallel indexed edges; the resulting queried graph is simple. The separating count ranges over every subset of the input edge index type, as in the manuscript.
+
+The classical hardness transfer, earlier easy-point formulas, the broader bipartite and arbitrary algebraic-point interpolation classification outside §8, and computational complexity assertions remain prose; this package does not itself establish those full complexity assertions.
+
+## Reproduction
+
+Exact dependency: [InterlaceGF2 Lean package](https://github.com/blakestone-x/math/tree/6155a4f1cabf0542882289cd452c344dc63ff1dc/Theoretical-Computer-Science/BlaserHoffmann-InterlacePolynomial-CompleteAlgebraicPointDichotomy-LoopedRankParityProxyGadgets-20270101/LeanAffineEvaluationAndProxyRank), manifest SHA256 `3bfc29906ad9cedd86a5161514d29066e90f2a3972b58d2303ce936906f5d093`. The build checks that manifest and every dependency source byte, then builds all nine dependency modules from scratch, followed by the twelve new modules and a new import check. The dependency declarations are not counted as new results.
+
+Use pinned Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2, with compiled dependency libraries. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean INTERLACE_ROOT=/path/to/pinned/LeanAffineEvaluationAndProxyRank bash build.sh`. There are 57 dependency source reports, 57 new source reports and 57 matching fresh-import reports; only standard axioms are allowed.
