@@ -1,0 +1,6 @@
+# Verification
+
+Two independent nonauthor mathematical reconstructions (root and a separate research reviewer) fully passed the complete frozen proof: finite periodic graphical construction, finite quotient KKT and aggregate uniqueness, exact expected mass without amenability, weighted harmonic entropy and exact nonnegative dissipation, Tonelli and local Poisson modulus upgrading to full-time almost-sure aggregate convergence, L² harmonic martingale and exact logarithmic growth exponent, finite-moment forced-zero extinction, subsequence incidence rigidity and Fourier-symbol left inverse. The main proof is analytic; no finite simulation is used.
+
+Primary Holmes–Kleptsyn v1 Lemmas 1.2 and 2.1 and Section 3.1 are prior finite geometry/harmonic methods. Remark 1.23 reports unchecked AI claims about individual limits on lattices, neither asserted here. Qin v1 covers subcritical exponents strictly below 1, and Couzinié–Hirsch subcritical ranges are explicitly distinguished. Rolling-90-day and older topic/primary checks and current full canonical index/category gates found no exact matching general periodic theorem; official OpenAI/math registry CONTENTS, overview and history at a2bbc6fd79ca59f967fa6599169d1e688ca75185 were checked. No absolute priority claim. Separate final manuscript fidelity checks required.
+
