@@ -1,0 +1,11 @@
+# Verification
+
+The exact frozen P1–P3 proof received two independent full mathematical cold PASS reviews (pure and fresh recovery reviewers). Independent reconstruction confirmed all nineteen finite/mixed-copy exponents, uniform order, local IIC limits and threshold dyadic moment summation. Reviewers required explicit max-norm MST wording and attribution to Kiss–Manolescu–Sidoravicius 2014 §5.2 Propositions14–15 (prior refined multi-arm merger-tree method, credits Kesten/BCKS one-arm results). Both included. Two independent final exact TeX fidelity reviews passed. Release coordinator clarified that Paley–Zygmund supplies some positive constants, as the proof states. Exact double compile succeeded (eight pages, no final warnings); all rendered pages visually inspected.
+
+Primary source check: Asselah–Schapira latest v2 Dec22 §1.1 lines103–107 explicitly asks triangular-site exponent; H_α definition and Thm1.1 exclude the slow triangular two-point regime; Thm1.3 high-d IIC and Thm1.7 distinct. LSW Thm1.1, Nolin arXiv0711.4948 Prop16 Eq4.17 and fixed-modulus discussion after Thm20, Kesten Thm3/Remark4 and triangular scope directly read. KMS14 primary author PDF directly read. No unpublished 3D dependence.
+
+Exact canonical main 8827cf0cea2af9c77ab08f70218dbe7580c8fae7: untruncated direct relevant trees Probability1552, MathPhysics430, Analysis372, GraphTheory421, Combinatorics326 and six raw index/catalog/coordination/archive files had no matching result. Guo–Li–Zeng Dec29 chemical-distance actual full TeX read; source 2612.44905 shortest-path inverse moments, distinct. WRS direct 14,457 indexed document versions and eight exact full-text intersections zero including both source IDs and triangular intersection terms. Rolling90 and older direct searches found source and adjacent planar/classical methods only. External absolute novelty remains provisional.
+
+No quantitative exact leading constants, arbitrary ℓ≥20 finite tails, general conjecture closure, Lean claim or simulation claim. Pure-IIC almost-sure phase is reserved for independently audited future work, not asserted here.
+
+Release priority screen: exact live changes through 41995b8f checked; dated October 3, 2026–January 1, 2027 and older primary searches refreshed; no equivalent scope found. Search coverage is not absolute priority or external acceptance.
