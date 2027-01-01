@@ -1,0 +1,444 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\R}{\mathbb R}
+\title{Integer capacities for modulus-constrained Cantor surjections and a perfect critical-dimension obstruction}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact integer recursion for surjections from binary Cantor space onto any nonempty compact ultrametric space under an arbitrary prescribed vanishing modulus of continuity. Finite truncations require one bottom-up pass through the ball hierarchy, and feasibility is equivalent to a probability measure with positive dyadic masses on the balls of that hierarchy. We then construct, for every $\beta>1$, a perfect compact subset of the real line of Hausdorff and packing dimension zero and upper box dimension $1/\beta$ whose critical covering content vanishes, but which is not the image of binary Cantor space under any $\beta$-H\"older surjection. Its critical gap-power sum is infinite. In particular, these simultaneous smallness conditions do not characterize Lipschitz images of the middle-third Cantor set. Our recursion is a specialized efficient exact test for ultrametric targets and prescribed moduli, distinct from the prior broad characterization of Lipschitz images by finite distance tests.
+\end{abstract}
+
+\section{Source scope and prior work}
+Write $X=\{0,1\}^{\mathbb N}$ for the full binary Cantor space, with
+$d_X(x,y)=2^{-j}$ when the first differing coordinate is $j\geq1$,
+and $d_X(x,x)=0$.
+Cantuba~\cite{cantuba} constructs order-preserving homeomorphic
+images under higher-order uniformly flat maps in which the critical
+Hausdorff measure vanishes and the corresponding power sum of lengths
+of complementary intervals diverges. The final discussion following
+Theorem~1 asks for a characterization of possible images under
+uniform little-$o$ bounds and more general moduli.
+
+Balka and Keleti~\cite{bk} ask in Question~1.1(b) which compact
+metric spaces are Lipschitz images of the whole middle-third Cantor
+set. Their Corollary~4.5 gives sufficient and necessary covering
+conditions at geometric scales. Remark~4.6 shows that neither
+condition is a characterization: its negative example is a
+Bedford--McMullen carpet with bounded critical covering ratio but
+infinite critical packing measure. They also establish an
+ultrametric extension lemma (Lemma~1.6).
+
+The broad compact-target Lipschitz problem has a subsequent
+finite-distance characterization by He~\cite{he}, Theorems~1--4:
+ordered finite placements in the Euclidean Cantor set give
+an exact partial-source optimum, extension costs a factor at most
+three, and a separate finite-grid criterion recognizes arbitrary
+prescribed full-source Lipschitz constants. We take that
+characterization as prior work. Our first theorem is specifically
+a bottom-up integer-demand algorithm on the target ultrametric
+ball hierarchy. It works for arbitrary prescribed sequences of
+modulus radii, including uniform little-$o$ moduli, and requires
+no search over finite placements or assignments. Our second
+theorem is a new obstruction with substantially stronger smallness
+conditions than the carpet of Remark~4.6. We do not claim
+a first general compact-target characterization, nor do we
+characterize injective or homeomorphic images.
+
+\section{An exact finite hierarchy criterion}
+A cylinder $[\sigma]$ of depth $k$ in $X$ consists of the sequences
+having the given first $k$ coordinates $\sigma\in\{0,1\}^k$.
+The depth-zero cylinder is $X$ itself.
+
+Let $(Y,\delta)$ be a nonempty compact ultrametric space and let
+$(r_k)_{k\geq0}$ be a nonincreasing sequence of nonnegative real
+numbers tending to zero. We want a map $f:X\to Y$ satisfying
+\begin{equation}\label{cylinder}
+ \diam f([\sigma])\leq r_k
+       \quad\text{for every depth-$k$ cylinder }[\sigma].
+\end{equation}
+If $r_0<\diam Y$, no onto map can satisfy this. Hence assume
+$r_0\geq\diam Y$.
+
+For each $k$, let $\mathcal P_k$ be the partition of $Y$ into
+equivalence classes of the relation $\delta(y,z)\leq r_k$.
+The ultrametric inequality makes this relation transitive.
+For positive $r_k$ the classes form a finite clopen partition:
+each class is open since it contains the open radius-$r_k$ ball
+about each of its points, is closed by continuity of the distance,
+and the open cover by classes admits a finite subcover by compactness.
+If a zero radius occurs and $Y$ is infinite, there can be no
+onto map by \eqref{cylinder}, since the image of each of the
+finitely many corresponding source cylinders is a singleton.
+If $Y$ is finite, zero radius simply gives its finite singleton
+partition, still clopen. Thus all nontrivial instances not
+already rejected have finite partitions, $\mathcal P_0=\{Y\}$,
+and each partition refines the previous one.
+
+For a truncation at level $N\geq0$, define a positive integer
+$d_k^{(N)}(B)$ for each $B\in\mathcal P_k$, $0\leq k\leq N$, working
+upward from the terminal layer:
+\begin{align}
+ d_N^{(N)}(B)&=1,\label{terminal}\\
+ d_k^{(N)}(B)&=
+ \left\lceil
+ \frac12\sum_{\substack{D\in\mathcal P_{k+1}\\D\subset B}}
+              d_{k+1}^{(N)}(D)
+ \right\rceil,\qquad k<N.\label{recursion}
+\end{align}
+
+\begin{theorem}\label{capacity}
+In the preceding setting the following are equivalent:
+\begin{enumerate}
+\item There is a surjection $f:X\to Y$ satisfying \eqref{cylinder}.
+\item For every finite truncation $N$, the integer computed in
+\eqref{terminal}--\eqref{recursion} satisfies $d_0^{(N)}(Y)\leq1$.
+\item There is a Borel probability measure $\mu$ on $Y$ such that
+for every $k\geq0$ and $B\in\mathcal P_k$,
+\[
+ \mu(B)\in 2^{-k}\mathbb Z_{>0}.
+\]
+\end{enumerate}
+For a supplied finite hierarchy, the test in (2) requires
+$O(\sum_{k=0}^N|\mathcal P_k|)$ integer arithmetic operations.
+All its integers are bounded by $|\mathcal P_N|$.
+\end{theorem}
+
+\begin{proof}
+Assume (1). Each depth-$k$ cylinder maps into a single class of
+$\mathcal P_k$, assigning a label in $\mathcal P_k$ to that
+cylinder. These labels are compatible under refinement. Since $f$
+is onto, each target class is used. At the terminal layer $N$
+therefore at least one source cylinder is needed per target
+class. If there are $m$ source cylinders labeled by a class $B$
+at depth $k$, only $2m$ children can be labeled by its child classes.
+Induction upward from the terminal layer shows that $m\geq d_k^{(N)}(B)$
+at every class. Only one source cylinder exists at depth zero,
+so (2) follows.
+
+Conversely, assume (2) and fix $N$. Label the unique depth-zero
+source cylinder by $Y$. If $m$ source cylinders have a given label
+$B$ at level $k$ with $m\geq d_k^{(N)}(B)$, then
+\[
+ 2m\geq
+ \sum_{\substack{D\in\mathcal P_{k+1}\\D\subset B}}
+ d_{k+1}^{(N)}(D).
+\]
+Assign among the $2m$ child cylinders at least this prescribed
+number to each child class, distributing unused cylinders
+arbitrarily among the nonempty collection of child classes.
+This produces a compatible labeling at all levels through $N$,
+using every class at every level. All such finite compatible
+labelings form a finitely branching tree under restriction,
+because there are only finitely many classes and cylinders at
+each finite level. The preceding construction gives a vertex
+at every depth. By K\"onig's infinity lemma there is an infinite
+compatible labeling.
+
+For any $x\in X$, the labels along its source path form a nested
+sequence of nonempty compact target classes of diameters
+at most $r_k\to0$. Their intersection is one point; define
+$f(x)$ to be that point. It satisfies \eqref{cylinder},
+which implies continuity. For a given $y\in Y$, the unions of
+source cylinders labeled by its class at level $k$ are nonempty
+nested compact subsets of $X$. Their intersection is nonempty,
+and every source point in it maps to $y$. Thus (1) follows.
+
+To prove (1)$\Rightarrow$(3), take the pushforward of the fair
+Bernoulli probability on $X$. For any class at level $k$, its
+preimage is a nonempty union of depth-$k$ cylinders, all of
+probability $2^{-k}$, so the stated mass condition holds.
+For (3)$\Rightarrow$(1), assign to each class $B$ exactly
+$2^k\mu(B)$ depth-$k$ cylinders. The root receives one cylinder;
+for each $B$, the required numbers for its child classes sum to
+\[
+ \sum_{D\subset B}2^{k+1}\mu(D)=2(2^k\mu(B)).
+\]
+Consequently the children of the source cylinders can be
+distributed exactly as required, at every level. The same
+intersection argument constructs an onto map.
+
+Each edge of a finite hierarchy contributes to precisely one
+sum in \eqref{recursion}; the recurrence uses one ceiling
+division per nonterminal vertex. A demand is at most the
+number of descendant leaves, by induction, which gives the
+stated bound on all integers. This is an arithmetic-operation
+count on a supplied hierarchy, not a uniform finite decision
+procedure for arbitrary infinite presentations.
+\end{proof}
+
+\begin{corollary}\label{holder}
+For $\beta>0$, an onto map with H\"older bound
+$\delta(f(x),f(y))\leq Ld_X(x,y)^\beta$ exists exactly when
+the test of Theorem~\ref{capacity} passes at every truncation
+with $r_k=L2^{-\beta(k+1)}$ (including the root diameter check).
+An onto map satisfying uniform little-$o(d_X^\beta)$ exists
+exactly when some nonincreasing sequence $r_k=o(2^{-\beta k})$
+passes the same test. For a prescribed nondecreasing vanishing
+modulus $\omega$, the test uses $r_k=\omega(2^{-(k+1)})$.
+\end{corollary}
+\begin{proof}
+Two distinct source points with common initial segment of
+length $k$ have distance $2^{-(k+1)}$. This proves the
+prescribed H\"older and general modulus equivalences
+with \eqref{cylinder}. For the little-$o$ necessity, take
+$r_k$ to be the maximum of the diameters of all depth-$k$
+cylinder images. Refinement makes this sequence nonincreasing,
+and uniform little-$o$ gives $r_k=o(2^{-\beta k})$.
+The converse follows from \eqref{cylinder} applied at
+the last common-prefix depth. The zero-radius cases are
+as treated before Theorem~\ref{capacity}.
+\end{proof}
+
+\section{A perfect real-line obstruction}
+For a bounded subset $K\subset\R$, let $N_\varepsilon(K)$
+be the least number of intervals of diameter at most
+$\varepsilon$ covering $K$. We use the usual Hausdorff,
+packing and upper box dimensions.
+
+\begin{theorem}\label{counter}
+For every real $\beta>1$, there exists a nonempty perfect
+compact set $K\subset[0,1]$, bi-Lipschitz equivalent to a compact
+ultrametric space, with all the following properties:
+\begin{align*}
+ \dim_H K=\dim_P K&=0,\\
+ \overline{\dim}_B K&=1/\beta,\\
+ \lim_{\varepsilon\downarrow0}\varepsilon^{1/\beta}
+                         N_\varepsilon(K)&=0.
+\end{align*}
+The sum of the $1/\beta$ powers of the lengths of the bounded
+complementary intervals inside the convex hull of $K$ diverges.
+Nevertheless there is no $\beta$-H\"older surjection $X\to K$,
+with any finite H\"older constant. In particular there is no
+uniform little-$o(d_X^\beta)$ surjection.
+\end{theorem}
+
+\begin{proof}
+\par\medskip\noindent\textbf{Scale and embedding.}\quad
+Choose an integer $h\geq1$ so large that, putting
+\[
+ B=2^h,\qquad b=B+1,\qquad r=2^{-\beta h},
+\]
+we have $br<1$. This is possible precisely from $\beta>1$
+in this construction. A rooted tree with no leaves and at most
+$b$ children per vertex has a compact boundary, consisting
+of its infinite paths. Give distinct paths with common-prefix
+depth $k$ ultrametric distance $r^k$.
+It embeds bi-Lipschitzly in $[0,1]$ as follows.
+At level $k$ let every vertex carry a closed interval of length
+$r^k$. Inside a parent interval use the requisite number of
+children from $b$ possible intervals of relative length $r$,
+equally spaced with relative gap
+\[
+ g=\frac{1-br}{b-1}>0.
+\]
+Use the first slots if fewer than $b$ children are needed.
+The nested intervals of an infinite path intersect in exactly
+one point. For distinct paths with common-prefix depth $k$,
+their Euclidean distance is between $g r^k$ and $r^k$,
+so the map is bi-Lipschitz. Its image is compact.
+
+\par\medskip\noindent\textbf{The tree.}\quad
+Start with an infinite spine. At every depth $j-1$, $j\geq1$,
+give its spine vertex two children: one continuing the spine
+and one starting a side subtree at depth $j$.
+In side subtree $j$, use unary branching until its unique
+vertex at depth $L_j>j$. Then use full $b$-ary branching for
+$m_j$ successive levels. Choose $L_j$ recursively sufficiently
+large that, with
+\[
+ m_j=\left\lfloor\frac{L_j\log B-\log j}{\log(b/B)}\right\rfloor,
+ \qquad k_j=L_j+m_j,
+\]
+we have $m_j\geq1$, $L_j>k_{j-1}$ for $j>1$, and $k_j\geq j^2$.
+Such choices exist since $m_j$ grows with $L_j$. These
+parameters satisfy
+\begin{equation}\label{peaks}
+ A_j=b^{m_j}B^{-k_j}
+ = B^{-L_j}(b/B)^{m_j}\in\left[\frac{B}{bj},\frac1j\right].
+\end{equation}
+There are $b^{m_j}$ vertices of this burst at depth $k_j$.
+At each such vertex attach a copy of the same sparse binary
+tree: at increment level $\ell\geq1$ use two children if $\ell$
+is a positive perfect square, and one otherwise.
+Its number of increment-level-$\ell$ vertices is
+\begin{equation}\label{cloud}
+ c_\ell=2^{\lfloor\sqrt\ell\rfloor},\qquad c_0=1.
+\end{equation}
+Every side burst ends in finitely many such infinite sparse
+subtrees, and the entire tree has at most $b$ children per vertex.
+Let $K$ be the Euclidean realization of its boundary.
+
+Every path in a sparse subtree has arbitrarily late splitting
+descendants, so is not isolated. The spine path is also
+nonisolated since there are side paths starting arbitrarily late.
+Hence $K$ is perfect. A sparse subtree has upper box dimension
+zero, as follows from \eqref{cloud} and the scale $r^\ell$.
+Its Hausdorff and packing dimensions are therefore zero.
+The entire $K$ is the countable union of such compact sparse
+subsets (finitely many for each $j$) and its one spine point.
+Countable stability of Hausdorff and packing dimensions gives
+$\dim_H K=\dim_P K=0$.
+
+\par\medskip\noindent\textbf{Covering counts.}\quad
+Let $T_k$ be the number of vertices of the entire tree at depth $k$.
+There is one spine vertex and at most $k$ side vertices in
+still-unary stalks. The contribution from side subtree $j$
+while it is in its burst, $L_j\leq k\leq k_j$, normalized by $B^k$,
+is exactly
+\[
+ b^{k-L_j}B^{-k}=A_j(B/b)^{k_j-k}.
+\]
+After the burst, for $k\geq k_j$, it is
+\[
+ A_j c_{k-k_j}B^{-(k-k_j)}
+     \leq C A_j B^{-(k-k_j)/2},
+\]
+where \eqref{cloud} gives a uniform constant $C$ since $B\geq2$.
+Thus, writing $\theta=\max(B/b,B^{-1/2})<1$ and increasing
+the constant if necessary,
+\begin{equation}\label{counts}
+ T_k B^{-k}\leq (k+1)B^{-k}
+                  + C\sum_{j\geq1} A_j\theta^{|k-k_j|}.
+\end{equation}
+The right side tends to zero. Indeed the integers $k_j$ are
+distinct, so the geometric kernel sums are uniformly bounded
+by $\sum_{u\in\mathbb Z}\theta^{|u|}$. The contribution from any
+fixed finite set of indices tends to zero as $k\to\infty$,
+and the remaining contribution is bounded uniformly by a
+constant times $\sup_{j\geq J} A_j\to0$.
+
+Since the level-$k$ intervals cover $K$,
+$N_{r^k}(K)\leq T_k$, and $r^{k/\beta}=B^{-k}$.
+For $r^{k+1}<\varepsilon\leq r^k$ we have
+$N_\varepsilon(K)\leq T_{k+1}$ and
+$\varepsilon^{1/\beta}\leq B^{-k}$.
+It follows from \eqref{counts} that the critical covering
+content vanishes at all scales, not just at powers of $r$.
+In particular $\overline{\dim}_B K\leq1/\beta$.
+
+For the opposite inequality, at burst peak $k_j$ take one
+boundary point from every one of its $b^{m_j}$ sparse subtrees.
+These points are mutually separated by at least $g r^{k_j-1}$.
+Intervals of diameter $\tfrac12 g r^{k_j-1}$ cannot cover
+two at once. Thus the covering number at this scale is at least
+$b^{m_j}=A_j B^{k_j}$. By \eqref{peaks} and $k_j\geq j^2$,
+we have $\log A_j/k_j\to0$. Taking the limsup of logarithmic
+covering ratios at these scales gives
+$\overline{\dim}_B K\geq\log B/(-\log r)=1/\beta$.
+
+\par\medskip\noindent\textbf{Divergence of the gap-power sum.}\quad
+Each of the $b^{m_j-1}$ parents in burst $j$ at level $k_j-1$
+has $b$ nonempty child subtrees. Between every successive
+pair of children there is a genuine bounded complementary
+interval of $K$, with endpoints given by the appropriate
+extreme boundary points of those two children. Its length is
+at least $g r^{k_j-1}$. All these gaps are distinct for
+different parents and different side subtrees. Hence their
+total $1/\beta$-power contribution at peak $j$ is at least
+\[
+ (b-1)b^{m_j-1}(g r^{k_j-1})^{1/\beta}
+ = \frac{b-1}{b}(g/r)^{1/\beta} A_j .
+\]
+The series diverges by \eqref{peaks}.
+
+\par\medskip\noindent\textbf{Disjoint mass obstruction.}\quad
+Suppose for contradiction that an onto map $f:X\to K$
+satisfies $|f(x)-f(y)|\leq Ld_X(x,y)^\beta$ for a finite $L$.
+Let $K_j$ be the compact image of side subtree $j$.
+The sets $K_j$ are pairwise disjoint. Each of its $b^{m_j}$
+peak-level sparse subtrees is at distance at least
+$g r^{k_j-1}$ from every other level-$k_j$ cylinder image
+in the whole of $K$.
+
+Choose an integer $C_0\geq0$, independent of $j$, such that
+\[
+ L\,2^{-\beta(hC_0+1)}<g/r .
+\]
+A source cylinder at depth $h(k_j+C_0)$ then has image
+of diameter at most
+\[
+ L\,2^{-\beta(h(k_j+C_0)+1)}
+       < g r^{k_j-1}.
+\]
+For each sparse subtree at peak $k_j$, choose a point in it
+and one preimage under $f$. The source cylinder of this depth
+containing that preimage has its entire image in that sparse
+subtree, by the separation from all other target cylinders.
+Different sparse subtrees require different source cylinders.
+The fair Bernoulli source probability $\nu$ therefore satisfies
+\[
+ \nu(f^{-1}(K_j))\geq b^{m_j}2^{-h(k_j+C_0)}
+       = B^{-C_0}A_j\geq\frac{B^{1-C_0}}{bj}.
+\]
+All these preimages are measurable since $f$ is continuous
+and the $K_j$ are compact; they are disjoint because the
+$K_j$ are disjoint. Summing the lower bounds contradicts
+$\nu(X)=1$. This rules out every finite H\"older constant.
+A uniform little-$o$ map on a compact source would be
+H\"older with some finite constant, enlarging the constant
+to handle distances bounded away from zero using the
+bounded target diameter. Thus that possibility is also excluded.
+\end{proof}
+
+\begin{corollary}\label{cantor}
+There is a perfect compact subset of the real line with
+Hausdorff and packing dimensions zero, upper box dimension
+$\log 2/\log 3$ and vanishing covering content at that
+critical dimension, which is not a Lipschitz image of the
+full middle-third Cantor set.
+\end{corollary}
+\begin{proof}
+Take $\beta=\log_2 3>1$ in Theorem~\ref{counter}.
+The digit identification of $X$ with the middle-third Cantor
+set sends the first differing binary coordinate $j$ to the
+first differing ternary coordinate $j$ (digits zero or two).
+Their Euclidean distance is between $3^{-j}$ and $3^{-(j-1)}$,
+hence is comparable to $d_X^\beta$. A Lipschitz surjection
+from the middle-third Cantor set would therefore give a
+$\beta$-H\"older surjection from $X$ to $K$, impossible.
+\end{proof}
+
+\section{Discussion}
+The obstruction is a failure of simultaneously allocating
+source mass at distinct scales, not a large covering count
+at one scale or a large packing measure. Every peak costs
+order $1/j$ of the probability of the source, whereas
+the normalized covering counts at each individual scale
+converge to zero. The sets requiring these separate mass
+allocations are pairwise disjoint.
+
+For the integer exponents $n\geq2$ in Cantuba's question,
+Theorem~\ref{counter} applies at $\beta=n$ and yields real-line
+negative examples with zero critical Hausdorff measure and
+divergent gap sum, in contrast with the positive examples of
+that source. The two conditions together thus cannot decide
+surjectivity, even strengthened by zero packing dimension and
+vanishing critical covering content. Theorem~\ref{capacity}
+recognizes every prescribed modulus on compact ultrametric
+targets, and is applicable through bi-Lipschitz identifications
+up to the corresponding constant change. It is not asserted
+as an exact test on arbitrary Euclidean target metrics, nor
+as a classification of homeomorphic images.
+
+\begin{thebibliography}{9}
+\bibitem{cantuba} R. R. S. Cantuba, \emph{On the gap-summability condition for ultrametric images of the Cantor space}, arXiv:2612.49508v1,
+Dec. 31, 2026, Theorem 1 and final discussion.
+\url{https://arxiv.org/html/2612.49508v1}.
+\bibitem{bk} R. Balka and T. Keleti,
+\emph{Lipschitz images and dimensions}, Advances in Mathematics
+446 (2024), 109669. Question 1.1(b), Lemma 1.6, Corollary 4.5
+and Remark 4.6. \url{https://doi.org/10.1016/j.aim.2024.109669}.
+\url{https://arxiv.org/html/2308.02639v2}.
+\bibitem{he} Z. He, \emph{Finite distance criteria for Lipschitz
+images of the full Cantor set}, WRS-P004533-v1, Theorems 1--4.
+\url{https://worldresearchstate.com/research/papers/WRS-P004533/v/1/paper.pdf}.
+\end{thebibliography}
+\end{document}

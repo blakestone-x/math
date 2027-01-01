@@ -15,3 +15,8 @@ Primary sources:
 
 
 [Compiled paper](paper.pdf).
+
+
+## Further companion
+
+[Strict tiny–short gap: exact maximal-cap parity certificate and uniform 2^a3^b separation](Strict-Tiny-Short-Gap-Exact-Rank4-C6-Certificate-All-Two-Three-Exponents/README.md).

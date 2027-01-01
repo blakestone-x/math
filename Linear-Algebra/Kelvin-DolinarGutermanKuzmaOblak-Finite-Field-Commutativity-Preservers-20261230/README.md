@@ -7,3 +7,8 @@ Primary source: [Dolinar, Guterman, Kuzma and Oblak (2014)](https://doi.org/10.5
 [Manuscript PDF](manuscript.pdf) · [Editable TeX](manuscript.tex) · [Verification](VERIFICATION.md)
 
 Independent internal proof reviews passed. Work developed with substantial AI assistance; external peer review and first priority remain unverified.
+
+
+## Further companion
+
+[Complete n=3 commuting-graph automorphism kernels and exact finite groups](All-Field-Three-By-Three-Full-Commuting-Graph-Automorphism-Kernels/README.md).

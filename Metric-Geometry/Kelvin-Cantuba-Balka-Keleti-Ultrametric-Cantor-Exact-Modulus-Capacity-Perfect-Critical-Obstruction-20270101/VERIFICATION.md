@@ -1,0 +1,13 @@
+# Verification
+
+Mathematical proof: the root and an independent pure-mathematics reviewer separately passed the frozen hierarchy and perfect-counterexample proof. Checks include finite or zero radius cases, integer demand necessity/sufficiency, compatible compact intersection construction, dyadic probability equivalence, arbitrary real β>1 and block scale selection, distinct burst peaks and geometric summability, perfectness, countable stability of Hausdorff and packing dimensions, critical covering content at all scales, sharp upper box dimension from separated peak points, distinct genuine complementary gaps, and disjoint Bernoulli source mass ≥c/j. No computational evidence substitutes for the proofs.
+
+Primary source: Cantuba, arXiv:2612.49508v1 (Dec. 31, 2026), source Theorem 1 and final discussion; Balka–Keleti arXiv:2308.02639v2, Question 1.1(b), Lemma 1.6, Corollary 4.5 and Remark 4.6 direct read. Remark 4.6 already disproves sufficiency of bounded covering ratios using infinite critical packing measure; the new negative example substantially strengthens the simultaneous smallness properties.
+
+Priority gate: direct full PDF Zixuan He, WRS-P004533-v1, Theorems 1–4, already recognizes all compact Lipschitz targets via ordered finite Euclidean Cantor placements and full-source finite-grid feasibility. Explicitly credited, no claim of first general characterization. WRS text index search covered 14,457 versions, 17 distinct shards/terms; exact Cantuba source ID and name, packing-measure surjection and binary-tree rounding combinations yielded no matches; relevant Balka–Keleti Cantor and ultrametric Cantor Lipschitz surjection queries returned only He. Earlier and recent web searches and current canonical f98e37e category trees found no exact overlap. This is a bounded evidence screen, not a priority certificate.
+
+Scope: exact hierarchy test for compact ultrametric targets and prescribed radii, plus explicit perfect real-line counterexamples. No arbitrary metric target exact modulus test, no injectivity characterization, and no first general characterization. Independent final manuscript fidelity requested; rendering to be verified separately.
+
+
+Exact 20,773B pre-typesetting manuscript full nonauthor fidelity PASS. Root typography-only paragraph heading and bullet adjustments preserve mathematics. Prior He general finite-grid characterization and Balka–Keleti weaker counterexample explicitly credited.
+Two compile passes completed, all pages rendered and visually inspected. Final TeX SHA256 43611c29a5ff5ca8aad8bcccaa04b3234bb201f03081bcd1d741855df162d8c3; PDF SHA256 4be56cd609fba8b3281f3f0b6d14af17449d8d2c2fe8d70852302f5cbbf57ae2.

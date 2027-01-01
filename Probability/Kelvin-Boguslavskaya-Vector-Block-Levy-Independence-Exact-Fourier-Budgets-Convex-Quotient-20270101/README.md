@@ -18,3 +18,8 @@ The manuscript concerns exact population characteristic-function comparisons (no
 ## First-column selection restores one-location consistency
 
 [Read companion](First-Column-Adaptive-Frequency-Finite-Variance-or-Nonatomic-Consistency/README.md): Exact first-column-only law-independent selection for specified fixed-B permutation test, valid level and universal consistency when first marginal has finite variance OR is nonatomic; second marginal arbitrary and no moments in nonatomic branch. Fair grid extraction, one-sided small-frequency expansion and sample-level Kronecker interpolation of bounded transform phases. Source analytic-kernel/Kronecker prior credited; arbitrary atomic infinite-variance first marginal and finite precision/runtime remain open.
+
+
+## Further companion
+
+[Full unrestricted first-column adaptive impossibility: exact minimum two comparisons](Unrestricted-First-Column-Adaptive-Exact-Two-Comparisons-Lacunary-No-Moments-Obstruction/README.md).
