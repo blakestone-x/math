@@ -1,0 +1,10 @@
+# Verification
+
+Independent analytic cold reviews passed the full frozen main proof. Exact primary source Reber arXiv:2612.50137v1 equations (12), (13), (17), Theorem 3.6, Corollary 4.2 and Lemma 5.3 common angular construction, Theorem 4.4, Lemma 4.7, Theorem 4.8, Theorem 5.5, Corollary 5.7 and Remark 5.9 checked. The common angular drivers and radial strong uniqueness are essential; merely having the two individual stochastic integral representations would not establish joint independence of their conditional increments.
+
+The two one-body and pair drift calculations give −n on each log-boundary product, and cross angular bracket is r times elapsed time. Boundedness of the simultaneous Yor stochastic exponential on each fixed finite interval makes it a true martingale. Both shifted boundary multiplicities remain admissible even for negative k_3. Source measure normalization contributes 2^(2rv), and uniform compact-parameter heat-kernel convergence in Reber Lemma 4.7 permits dominated product integration for arbitrary finitely many scaled disjoint intervals. Mixed Laplace–Fourier transforms identify the joint clock and angular limit, with finite-dimensional tightness from the separate marginal limits. The original angles are continuous local martingales; no unproved unconditional moment property is used.
+
+Prior scope: Kuijper arXiv:2511.06047v3 (October 29, 2026), Theorem 3.9 and Corollary 3.10, gives the corresponding two-block Grassmannian joint transform and independent Cauchy one-time law. The latest v3 and Reber's exact comparison are cited expressly. Classical Yor, compact Heckman–Opdam kernels, planar and compact winding theory are acknowledged. Targeted rolling-90-day, older primary and exact current-repository/official-registry searches did not locate a matching full all-tube mixed clock–angle finite-dimensional theorem; this is not an absolute priority guarantee.
+
+The separately considered path-topology result is omitted from this manuscript. No numerical tests, Lean formalization, external acceptance, or functional tightness claim is made.
+

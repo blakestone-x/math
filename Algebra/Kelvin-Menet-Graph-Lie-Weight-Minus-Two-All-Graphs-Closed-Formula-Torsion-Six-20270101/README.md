@@ -1,0 +1,5 @@
+# All-graph weight −2 adjoint cohomology and integral torsion
+
+The closed combinatorial dimension formula covers every finite simple graph and field, including characteristic 2 and 3, via fine vertex multidegrees and local signed-component counts. No characteristic p≥5 anomalies occur. Integral weight −2 third adjoint cohomology has torsion annihilated by six; its exact cyclic prime-order summand multiplicities equal the dimension jumps at 2 and 3. The computation needs O(n⁴) adjacency operations rather than full CE matrix rank. This answers Menet's remaining all-graph weight−2 question and the later open p≥5 anomaly question. Menet’s Paper3 complete-graph/star formulas and Paper6 universal-coefficient formula/finite torsion census are prior, credited explicitly. No general deformation-integrability or other-weight claim.
+
+Files: paper.tex, paper.pdf, README.md, VERIFICATION.md, checker.py, checker-output.txt, checker-snf.py, checker-snf-output.txt. Two kinds of finite exact diagnostics supplement the analytical proof; not Lean-formalized or externally peer-reviewed.
