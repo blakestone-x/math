@@ -1,0 +1,13 @@
+# Verification and prior scope
+
+The mathematical proof A–D received two independent full cold PASS reviews. Checks include the exact source parallel mean curvature criterion for every p>1, ambient spherical center/radius reduction, polynomial identity on connected sphere, scalar projection compression, necessary and sufficient Euclidean dimensions including both endpoint parameters, all parameter cases for proper Clifford radii, geometric image congruence, complete curve images (coverings allowed), and projection-rank nonexhaustion. The proof is analytical; no numerical diagnostic is needed.
+
+Primary source directly checked: Xin Zhan arXiv:2612.50777v1, Theorem 2.1 / Eq(2.3), Remark 2.3, Examples 3.1 and 3.3, Theorem 4.2, Theorem 5.5, Corollary 5.8, Proposition 5.11, Remark 5.12, and Question 6.1. The precise exhaustion list contains only two positive-dimensional factor products; our slice latitude is also not a minimal-factor product with a point. Source's data availability states all data are included. The cited Mouffoki–Cherif arXiv:2612.40951v2 Theorems 2.1 and 2.2 were checked directly; they do not give this Clifford-specific classification.
+
+Earlier primary literature explicitly credited: Mendonça–Tojeiro arXiv:1203.3790v3 Theorems 1 and 4, Orjuela–Tojeiro arXiv:1310.2652 (2016) intrinsic-product umbilical/parallel classification, and Balmuş–Montaldo–Oniciuc for p=2. Diagonal immersion geometry and the small-sphere composition theorem are not claimed as new. The new claim concerns the ambient round sphere and its exact placement in the fixed proper Clifford hypersurface.
+
+Prior gate: live immutable 3e69cf67eba0bd092c8f958b3cc62d4ef71f84bb, eight full index/archive/catalog/coordination files, untruncated relevant category trees, recent comparison spanning 9 commits/90 changed paths, no exact source or theorem overlap. Rolling 90-day and older focused primary searches and 14,457-version WRS direct full-text/title gate found no exact fixed-Clifford p-parameter/moduli statement (rare search terms absent in some postings, so no universal priority guarantee). External publication priority remains provisional.
+
+No claim beyond the ambient-totally-umbilical PMC classification and explicit counterexamples to exhaustion. No p=2 claim. Independent exact final mathematical fidelity PASS; root compiled the unchanged manuscript three times until references stabilized (seven pages, no final warnings), rendered and inspected every page.
+
+Dated October 3, 2026–January 1, 2027 plus older primary review refreshed, changed canonical paths through 959c24fa no matching scope.
