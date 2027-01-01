@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\permanent}{\operatorname{per}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Compressed characteristic polynomials of permanental compounds:\\
+harmonic factors and repeated-gadget matrices}
+\author{Kelvin research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two exact reductions for Minc's Problem 17. For an arbitrary
+block-constant matrix with a class-dependent scalar diagonal perturbation,
+every permanental compound admits an explicit characteristic-polynomial
+factorization over any commutative ring. A signed Boolean harmonic lift
+reduces each factor to an occupancy quotient on smaller classes. For
+matrices built from arbitrarily many identical fixed-size gadgets, with
+arbitrary within-gadget corrections to a common matrix between gadgets,
+we give a polynomial-time algorithm in the ambient order and rational
+input bit lengths for the compressed characteristic polynomial of every
+compound. A local matching polynomial gives all orbit coefficients; a
+small classical Schur-algebra corner computes the trace resolvent and
+recovers exact algebraic multiplicities. The latter method also applies
+to other exchangeable kernels with computable orbit entries. These are
+structured, usually full-rank, cases, not a solution of the general
+characteristic-polynomial problem.
+\end{abstract}
+
+\section{Introduction and a permanent counting formula}
+For a square matrix $A$ of order $n$, let $P_k(A)$ be the matrix indexed
+by all $k$-subsets of $[n]$, with entry
+$P_k(A)_{I,J}=\permanent A[I,J]$. We use $P_0(A)=[1]$.
+Minc asks for a method for the characteristic polynomial of $P_k(A)$
+\cite{MincProblem,MincSurvey}. Unlike determinantal compounds, these
+matrices do not form a multiplicative functor; the spectrum is not
+determined by the spectrum of $A$. Minc's companion-matrix results
+\cite{MincCompanion} give exact structured examples. Lavi's current
+December 28 survey \cite{Lavi} records algorithms for $k=2$, fixed-rank
+matrices, and block-constant matrices. Feinsilver and McSorley
+\cite[Sections 2 and 4]{FM} give the zeon formulation and exact
+single-class Johnson-scheme spectra for $A=sI+tJ$.
+We extend these structured cases to class-dependent diagonal shifts and
+fixed-size repeated gadgets. We do not claim novelty for Boolean
+harmonic decomposition, the Schur algebra, or the single-class
+spectrum. The exact general permanent is already the case $k=n$.
+When $k$ grows with $n$ a polynomial's expanded coefficient list may
+be exponentially long, so we explicitly use compressed products
+of monic factors with binary-encoded positive multiplicities.
+
+For a $q\times q$ matrix $B=(b_{gh})$, and nonnegative integer vectors
+$a,b$ of equal total, denote by $T_B(a,b)$ the permanent of the
+purely block-constant matrix with row counts $a$ and column counts $b$.
+The contingency-table expression is
+\[
+T_B(a,b)=
+\sum_{\substack{M\in\mathbb Z_{\ge0}^{q\times q}\\
+M\mathbf1=a,\ M^\mathsf{T}\mathbf1=b}}
+\frac{\prod_g a_g!\prod_h b_h!}{\prod_{g,h}M_{gh}!}
+\prod_{g,h}b_{gh}^{M_{gh}}.                                      \tag{1}
+\]
+Indeed a permutation first allocates labeled rows of each type to
+column types and then bijects all assigned rows to the labeled
+columns of each type. The factorial ratio is an integer count,
+including when the base ring has positive characteristic.
+
+\section{Diagonal perturbations of block-constant matrices}
+Partition $[n]$ into $q$ classes $C_g$ of sizes $n_g>0$.
+Suppose
+\[
+A_{ij}=b_{gh}+\mathbf1_{i=j}d_g,\qquad i\in C_g,\ j\in C_h.       \tag{2}
+\]
+For an index $\ell=(\ell_1,\ldots,\ell_q)$ with
+$0\le\ell_g\le\lfloor n_g/2\rfloor$ and
+$L=\sum_g\ell_g\le\min(k,n-k)$, set
+\[
+ n'_g=n_g-2\ell_g,\quad k'=k-L,\quad
+ w_\ell=\prod_g d_g^{\ell_g},\qquad
+ m_\ell=\prod_g\left(\binom{n_g}{\ell_g}-\binom{n_g}{\ell_g-1}\right),
+\]
+where $\binom n{-1}=0$. Let
+$\Omega_\ell=\{a:0\le a_g\le n'_g,\ \sum_ga_g=k'\}$.
+Define the matrix $Q_\ell$ on this set by
+\begin{align}
+Q_\ell(a,b)=
+\sum_{0\le t_g\le\min(a_g,b_g)}
+\prod_g\left[\binom{a_g}{t_g}\binom{n'_g-t_g}{b_g-t_g}d_g^{t_g}\right]
+T_B(a-t,b-t).                                                     \tag{3}
+\end{align}
+Powers with exponent zero have value one.
+
+\begin{theorem}[Exact factorization]\label{main}
+For every commutative ring with unity and every $A$ as in (2),
+\[
+\det(zI-P_k(A))=
+\prod_\ell\det(zI_{|\Omega_\ell|}-w_\ell Q_\ell)^{m_\ell}.        \tag{4}
+\]
+Over every characteristic-zero field there is a corresponding direct-sum
+decomposition into $m_\ell$ copies of $w_\ell Q_\ell$.
+For fixed $q$, (4) is a polynomial-size exact product representation,
+computable in polynomial time in $n$ and the bit lengths of the
+rational entries of $B$ and $(d_g)$.
+\end{theorem}
+
+Formula (3) has a direct meaning. Fix a residual row subset $I$ of
+occupancy $a$, and sum the appropriate permanents over all residual
+column subsets $J$ of occupancy $b$. A term in the permanent
+expansion can mark some common indices $S\subset I\cap J$ as
+using the diagonal shifts rather than the block entries. There
+are $\binom{a_g}{t_g}$ choices of $S$ in class $g$ and then
+$\binom{n'_g-t_g}{b_g-t_g}$ choices of $J\setminus S$.
+The unmarked residual permanent is (1), proving (3).
+
+\subsection*{Boolean harmonic decomposition}
+We provide an elementary derivation to make all normalizations in
+(4) explicit. Work over characteristic zero, initially over the reals.
+For a set of size $N$, let $V_j$ have the $j$-subsets as its orthonormal
+basis, represented by squarefree monomials in
+$\mathbb R[x_1,\ldots,x_N]/(x_i^2:1\le i\le N)$. Let $U$ add one
+unused element, and let $D$ delete one element. These are adjoint and
+$[D,U]=(N-2j)I$ on $V_j$ by direct cancellation of different-element
+operations. Thus $U$ is injective on $V_j$ for $j<N/2$, since
+$\|Uv\|^2=\|Dv\|^2+(N-2j)\|v\|^2$, and $D$ is injective for
+$j>N/2$. For $\ell\le N/2$, $H_\ell=\ker(D:V_\ell\to V_{\ell-1})$
+has dimension $\binom N\ell-\binom N{\ell-1}$.
+For $h\in H_\ell$ the commutator gives inductively
+\[
+D U^r h=r(N-2\ell-r+1)U^{r-1}h.
+\]
+Consequently $U^{j-\ell}$ is injective on $H_\ell$ for
+$\ell\le j\le N-\ell$. Distinct resulting subspaces in $V_j$
+are orthogonal: move the lower-level up operators across the
+inner product using adjoints until a higher-level harmonic is
+paired with an image of $U$. Their dimensions telescope, giving
+\[
+V_j=\bigoplus_{\ell=0}^{\min(j,N-j)} U^{j-\ell}H_\ell.           \tag{5}
+\]
+All these rational identities and decompositions also hold over
+any characteristic-zero field.
+
+The space $H_\ell$ is spanned by products
+$h=\prod_{a=1}^{\ell}(x_{i_a}-x_{j_a})$ with all $2\ell$ indices
+distinct. Each such product is killed by $D$. Conversely use
+induction on $N$, with $H_0$ constant.
+The coefficient of $x_N$ in a harmonic $h$ belongs to
+$H_{\ell-1}$ on the first $N-1$ labels, since the corresponding
+coefficient of $Dh$ vanishes. By induction it is a combination
+of paired products using $2(\ell-1)$ labels. For each such product
+there is an unused label $v<N$ because $N\ge2\ell$. Multiplying
+by $(x_N-x_v)$ gives a harmonic lift with exactly that coefficient.
+Subtracting these lifts leaves a harmonic on $N-1$ labels,
+handled by induction or by injectivity of $D$ above the middle level.
+This proves spanning. The normalized lift
+$L_{\ell,j}=U^{j-\ell}/(j-\ell)!$ multiplies such a paired product by
+the sum of all squarefree monomials of degree $j-\ell$ on the
+unused $N-2\ell$ labels: the factor
+$(x_i-x_j)(1+tx_i)(1+tx_j)=x_i-x_j$ in the squarefree algebra explains
+why the paired coordinates do not contribute new labels.
+
+\subsection*{Paired-column cancellation}
+Taking (5) over every class and restricting to total size $k$ gives
+a direct sum of sectors $\ell$, naturally
+\[
+(\bigotimes_g H_{\ell_g})\otimes K^{\Omega_\ell},
+\]
+using the normalized class lifts at level $\ell_g+a_g$.
+It suffices to compute the action on products of paired harmonics,
+which span the first tensor factor. Orient each pair.
+The input lift at occupancy $b$ chooses exactly one label from
+every pair, with sign according to the orientation, and a
+uniform sum of residual subsets of occupancy $b$.
+
+The matrix (2) commutes with permutations within each class,
+so its compound does too. The resulting output coefficients
+change sign under each pair swap; any output containing both
+or neither labels of a pair has coefficient zero. Pair swaps
+reduce all other outputs to the one choosing all first labels,
+with the appropriate sign, and residual permutations make the
+remaining coefficient depend only on the residual occupancy $a$.
+Fix such an output. In the signed sum over input choices,
+multilinearity of the permanent in its columns replaces the
+two choices in each pair by their difference column. The
+block-constant terms cancel; in the selected output rows
+the difference column equals $d_g$ times the unit column
+on the first label of that pair. Column order is immaterial
+for permanents. Expanding these disjoint unit columns removes
+the paired rows and columns and multiplies by $w_\ell$.
+The remaining sum over residual inputs is precisely (3).
+Thus the sector action is $I\otimes(w_\ell Q_\ell)$, proving
+the direct sum and determinant product over characteristic zero.
+
+Finally all matrix entries and determinants in (4) are
+polynomials over $\mathbb Z$ in the independent parameters
+$b_{gh},d_g$. Equality over their rational function field
+therefore implies the same universal integer polynomial
+identity, and hence (4) under every specialization to a
+commutative ring. This step does not assert semisimplicity
+in positive characteristic.
+
+For fixed $q$, there are at most $(n+1)^q$ sectors and
+$(n+1)^{q-1}$ states in each. Equations (1) and (3) enumerate
+at most $(n+1)^{q^2}$ contingency tables and $(n+1)^q$ shift
+vectors per term, hence polynomially many arithmetic operations.
+Determinants of polynomial-sized matrices can be computed in
+polynomial time. Each integer count is bounded by products
+of factorials, with polynomial bit lengths; for rational scalars
+the common denominator can be chosen as a product of their
+denominators to power at most $n$ (or a polynomial multiple
+of $n$ in each small determinant), giving polynomial bit lengths
+throughout exact arithmetic. Multiplicities have $O(n)$ bits.
+The claimed time is polynomial in ambient order, not in
+$\log n$ for succinct input of class sizes.
+
+For $q=1$, (3) reduces to the scalar
+$\sum_t\binom{k'}t\binom{n'-t}{k'-t}d^t(k'-t)!b^{k'-t}$,
+and (4) recovers the known Johnson-scheme spectrum
+\cite[Section 4]{FM}. When every $d_g=0$, only $\ell=0$
+can contribute nonzero spectrum, the purely block-constant
+prior \cite{Lavi}. In contrast (2) with nonzero diagonal
+shifts can have full rank. Diagonal similarity of $A$ preserves
+the conclusion: its permanental compound transforms by the
+diagonal similarity whose subset entries are the corresponding
+products of the original diagonal entries.
+
+\section{Repeated gadgets via the orbit algebra}
+Let $q$ be fixed and let $N$ copies of $[q]$ index the underlying
+matrix. We now allow all within-copy corrections:
+\[
+ A_{(i,g),(j,h)}=B_{gh}+\mathbf1_{i=j}D_{gh},
+ \quad 1\le i,j\le N,\quad 1\le g,h\le q,                          \tag{6}
+\]
+with arbitrary rational $q\times q$ matrices $B,D$.
+
+\begin{theorem}[Repeated gadgets]\label{gadgets}
+For every $0\le k\le qN$, the characteristic polynomial of
+$P_k(A)$ for (6) can be computed as an exact product of monic
+rational irreducible factors with positive binary-encoded
+multiplicities, in deterministic polynomial bit time in $N$
+and the bit lengths of $B,D$, for fixed $q$.
+The same compressed extraction works for any rational kernel
+on sequences of $N$ symbols from a fixed finite weighted
+alphabet, restricted to a fixed total weight, if each entry
+depends only on the pair contingency table and those
+entries are computable in polynomial bit time.
+\end{theorem}
+
+A subset of size $k$ is a sequence $(I_1,\ldots,I_N)$ of
+local masks $I_i\subseteq[q]$ with $\sum_i|I_i|=k$. The
+alphabet $\mathcal A=2^{[q]}$ has fixed size $d=2^q$.
+A pair of such sequences has orbit type
+$M_{ST}=\#\{i:I_i=S,J_i=T\}$ under simultaneous permutation
+of the copies. There are at most $(N+1)^{d^2}$ such tables.
+Retain those with total $N$ and both weighted margins $k$.
+The zero-one orbit matrices $O_M$ form a basis of the
+commutant on that weight slice. This is a corner of the
+classical Schur algebra on tensor space, whose centralizer
+basis and multiplication are standard \cite{Martin,Green}.
+We give the explicit counts to specify the algorithm.
+
+The product $O_M O_{M'}$ has coefficient at $O_H$
+\[
+ c(M,M';H)=\sum_x
+ \prod_{S,U}\frac{H_{SU}!}{\prod_T x_{STU}!},                      \tag{7}
+\]
+where the nonnegative integer triple table $x$ satisfies
+$\sum_Ux_{STU}=M_{ST}$, $\sum_Sx_{STU}=M'_{TU}$,
+$\sum_Tx_{STU}=H_{SU}$. For fixed first and last sequence
+with pair counts $H$, distribute the intermediate symbols
+$T$ among the labeled positions of each pair $(S,U)$;
+this is exactly the displayed multinomial count.
+Since $d$ is fixed, brute enumeration of at most
+$(N+1)^{d^3}$ tables is polynomial. The identity is the
+sum of all diagonal orbit types. Also
+\[
+ \Tr O_H=\begin{cases}
+ N!/\prod_S H_{SS}!,&H\text{ diagonal},\\
+ 0,&\text{otherwise}.
+ \end{cases}                                                     \tag{8}
+\]
+These formulas remain valid when the alphabet has other
+fixed symbol weights.
+
+\subsection*{The local matching coefficient algorithm}
+The compound $X=P_k(A)$ of (6) is invariant under the
+simultaneous copy permutation, so write $X=\sum_M p_M O_M$.
+For each pair of local masks set
+\[
+ L_{ST}(x,y)=
+ \sum_{\substack{U\subseteq S,V\subseteq T\\ |U|=|V|}}
+ \permanent D[U,V]
+ \prod_{g\in S\setminus U}x_g\prod_{h\in T\setminus V}y_h .
+\]
+Here $x,y$ are two lists of $q$ formal variables.
+Then the orbit coefficient is exactly
+\[
+ p_M=\sum_{a,b}
+ [x^a y^b]\prod_{S,T\in\mathcal A} L_{ST}(x,y)^{M_{ST}}
+ \ T_B(a,b).                                                     \tag{9}
+\]
+In each permutation expansion mark every term as using either
+a $B$ edge or a $D$ correction. The latter can only join
+rows and columns from the same copy; the choices within
+that copy are disjoint partial bijections between local
+subsets $U,V$, summed by the local permanent in $L_{ST}$.
+All remaining row and column labels may be paired globally
+through the $B$ edges, and their aggregate type counts are
+the two exponents $a,b$. Their contribution is (1).
+Conversely each such partial choice and completion is one
+marked term in the original expansion. This proves (9)
+without assuming sign or sparsity restrictions. Because
+$q$ is fixed and each exponent is at most $N$, the generating
+polynomial and contingency computation use polynomial space
+and time. Rational input denominators and coefficient heights
+have polynomial bit lengths as before.
+
+\subsection*{Exact spectral multiplicities from a small resolvent}
+Let $E$ be the orbit algebra and $r$ its dimension.
+For any rational $X\in E$ with known orbit coefficients,
+use (7) to construct the $r\times r$ matrix $L_X$ of
+left multiplication by $X$. Over $\mathbb Q(z)$ solve
+\[
+ (zI_r-L_X)Y=I_E                                                \tag{10}
+\]
+in orbit coordinates. The coefficient determinant is
+monic in $z$; hence the solution exists uniquely. In the
+original ambient matrix representation this is the
+ordinary resolvent $(zI-X)^{-1}$, because (10) says it is
+a right inverse of $zI-X$. Using (8) compute its trace
+without forming it as an ambient matrix:
+\[
+ F(z)=\Tr Y=\frac{\chi'_X(z)}{\chi_X(z)}.                         \tag{11}
+\]
+The last identity is Jacobi's determinant derivative formula.
+Write $F=A_0/C$ in reduced form, $C$ monic. Over an
+algebraic closure the simple poles of $F$ are exactly the
+distinct roots of $\chi_X$, each with residue its positive
+integer multiplicity; thus $C$ is squarefree and
+$\deg C\le r$ by (10). No diagonalizability is needed.
+
+Factor $C=\prod_i C_i$ into monic rational irreducibles.
+All roots of $C_i$ have the same multiplicity $m_i$ in
+the rational characteristic polynomial. Compute the residue in
+$\mathbb Q[z]/(C_i)$ as
+\[
+ m_i=(A_0\bmod C_i)(C'\bmod C_i)^{-1}\bmod C_i.                  \tag{12}
+\]
+It is a positive integer constant because of the preceding
+pole identity. The inverses exist since $C$ is squarefree.
+Then $\chi_X=\prod_i C_i^{m_i}$, the unique monic polynomial
+with these roots and multiplicities.
+The required polynomial factoring over $\mathbb Q$ is
+deterministic polynomial time \cite{LLL}. The bit lengths of
+integer structure constants are polynomial in $N$;
+the determinant and minor representation of (10) shows
+that rational coefficients have polynomial degrees and bit
+heights in $r$ and the input bits, by ordinary determinant
+bounds after clearing denominators. Exact polynomial linear
+algebra, gcd, factoring and modular inverses are polynomial
+in these quantities. Each multiplicity is at most the
+ambient dimension, itself at most $d^N$, hence has $O(N\log d)$ bits.
+This proves Theorem~\ref{gadgets}. It uses characteristic zero
+for multiplicity recovery; over positive characteristic
+trace residues can vanish. We do not assert this extraction
+algorithm over arbitrary finite rings.
+
+In particular (6) may have full rank, e.g. $D$ invertible and
+generic $B$. The algorithm is polynomial in the ambient
+copy count $N$ and bit sizes, not in $\log N$ if the matrix
+is described succinctly. The general orbit algebra
+and its regular representation are classical; the specific
+permanent coefficient formula (9) and its application to
+compound spectral multiplicities are the structured advance.
+
+\section{Verification and scope}
+An exact checker for Theorem~\ref{main} compares the formula
+with explicitly enumerated subpermanent matrices and exact
+characteristic polynomials in 159 integer cases, comprising
+1536 ambient dimensions and 537 harmonic sectors.
+A separate repeated-gadget checker uses arbitrary signed
+$2\times2$ matrices $B,D$ and $N\le4$ for every compound
+degree, independently compares actual subpermanents,
+counts triple-table fibers by enumerating intermediate
+words, and recovers the characteristic polynomial from exact
+trace recurrences and residues. It reports 39 actual
+characteristic polynomials, total dimensions 424, orbit
+basis sizes 1164, and 38,296 triple contingency checks.
+The finite checks supplement the universal proofs and do
+not establish them. We credit the recent Lavi equal-block
+and fixed-rank results explicitly and claim no solution
+of unrestricted Minc Problem 17. Targeted recent and
+older source searches found no identical multiclass
+diagonal-shift or repeated-gadget factorization, but
+absolute priority and external peer review are not claimed.
+
+\begin{thebibliography}{99}
+\bibitem{MincProblem} H. Minc, Research problems: permanental compounds,
+Linear Multilinear Algebra 19 (1986), 199--201.
+\bibitem{MincSurvey} H. Minc, Theory of permanents 1982--1985,
+Linear Multilinear Algebra 21 (1987), 109--148,
+\url{https://doi.org/10.1080/03081088708817786}.
+\bibitem{MincCompanion} H. Minc, Permanental compounds and permanents of
+(0,1)-circulants, Linear Algebra Appl. 86 (1987), 11--42,
+\url{https://doi.org/10.1016/0024-3795(87)90285-0}.
+\bibitem{Lavi} Y. Lavi, Minc's list, updated December 28, 2026,
+Problem 17: Characteristic polynomial of permanental compounds,
+\url{https://yair-lavi.com/mincs-list/problem-17/index.html}.
+\bibitem{FM} P. Feinsilver and J. McSorley,
+Zeons, Permanents, the Johnson Scheme, and Generalized Derangements,
+International Journal of Combinatorics (2011), Article 539030,
+\url{https://doi.org/10.1155/2011/539030}.
+\bibitem{Martin} S. Martin, Schur Algebras and Representation Theory,
+Cambridge University Press (1994), Chapter 2, Theorem 2.1.3,
+\url{https://doi.org/10.1017/CBO9780511470899.003}.
+\bibitem{Green} R. M. Green, A matrix setting for the q-Schur algebra,
+J. London Math. Soc. 57 (1998), 289--308,
+\url{https://doi.org/10.1112/S0024610798006085}.
+\bibitem{LLL} A. K. Lenstra, H. W. Lenstra Jr., L. Lov\'asz,
+Factoring polynomials with rational coefficients, Math. Ann.
+261 (1982), 515--534.
+\end{thebibliography}
+\end{document}
+
