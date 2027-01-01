@@ -2,7 +2,7 @@
 
 **1 January 2027 UTC · Mathematical physics · AI-generated research draft for review**
 
-[Read the 13-page paper](paper.pdf) · [Editable LaTeX](paper.tex) · [Dependency and verification notes](VERIFICATION.md)
+[Main paper](paper.pdf) · [LaTeX](paper.tex) · [Probability bounds](probability.pdf) · [Exact targeting](targets.pdf) · [Verification notes](VERIFICATION.md)
 
 [John Baez’s Post-Millennium Problem 5](https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/) asks whether a randomly started and steadily stirred fluid in a no-slip cube stays smooth almost surely. Only the inputs use finitely many modes. The motion obeys the full three-dimensional Navier–Stokes equations.
 
@@ -18,7 +18,31 @@ Pick a positive viscosity, a ball strictly inside the cube and an arbitrarily sh
 
 The conclusions hold throughout a small interval around the chosen viscosity. With the additional preparation theorem in Paper V, one may prescribe any compact interval of positive viscosities. A single viscosity suffices to contradict the conjectured probability-one statement.
 
-The result gives no probability estimate uniform in the mode count, no explicit threshold and no conclusion about the separate energy dissipation inequality. It gives no unconditional resolution of the Clay problem.
+The original proof gives no effective numerical threshold. The probability paper below obtains the cutoff scale for forcing from rest. Neither result settles the separate energy dissipation inequality or gives an unconditional resolution of the Clay problem.
+
+## Two further results from the same return argument
+
+### How rare is early breakdown?
+
+[Probability paper](probability.pdf) · [LaTeX](probability.tex)
+
+Start from rest. Draw the independent Gaussian force coefficients once and keep the force fixed. Write $P_N(h)$ for the probability of loss of mild regularity by time $h$. For fixed positive viscosity and force amplitude, small $h$ and $N$ at least a sufficiently large constant times $h^{-3/2}$, the proposed bounds are
+
+$
+\exp(-C h^{-3/2})\ \le\ P_N(h)\ \le\ \exp(-c h^{-3/2}).
+$
+
+**The upper bound is unconditional. The matching lower bound uses the stable family.** This determines the exponent, leaving the leading constant unknown. A sharper upper estimate shows that the probability decays faster if $N h^{3/2}$ tends to zero.
+
+Theorem 8.1 couples all the forces using successive prefixes of one Gaussian sequence. Without any blowup hypothesis there is positive probability of global mild regularity at every cutoff, including the infinite spatial white-noise limit. Under the stable-family hypothesis another positive-probability event gives early breakdown for every sufficiently large cutoff at once. The times and unique interior locations converge to those of the infinite force. This noise is drawn in space once and frozen in time.
+
+**Baez also randomizes the initial velocity.** Corollary 7.1 gives a separate lower bound for his two-draw experiment. The matching short-time estimates above apply to the experiment starting from rest.
+
+### Can one steady force prescribe the first event?
+
+[Exact targeting paper](targets.pdf) · [LaTeX](targets.tex)
+
+Under the stable-family hypothesis, in a no-slip cube starting from rest, one can hit a given interior point at a given sufficiently short time. The singular site is unique in the interior. With the target-curve form of Paper V’s Theorem 1.1, choose several distinct positive viscosities, distinct interior points and sufficiently short times in fixed ratios. A single finite-mode steady force gives each experiment its assigned first point and time. It can preserve regularity for another compact set of viscosities over an arbitrarily prescribed multiple of that short time scale. Only neighborhoods of the prescribed events are assigned positive probability.
 
 ## Two ideas in the proof
 
@@ -34,6 +58,8 @@ The result gives no probability estimate uniform in the mode count, no explicit 
 | --- | --- |
 | [Abel.lean](Abel.lean) · [StableReturns.lean](StableReturns.lean) · [Lean log](lean-run.txt) | Scalar integral identity, abstract restart and open-set probability arguments |
 | [check.py](check.py) · [Run log](check-run.txt) | Exact symbolic change of frame, independent polynomial-ray tests of Abel inversion, powers of scale and transcript checks |
+| [Events.lean](Events.lean) · [Gaussian.lean](Gaussian.lean) · [Lean log](addenda-lean-run.txt) | Abstract continuity, reduction to Brouwer, logarithmic exponent from two bounds, and Gaussian measure of a translated symmetric set |
+| [check_addenda.py](check_addenda.py) · [Run log](addenda-check-run.txt) | Rational arithmetic for the kernel and probability estimates, plus transcript consistency |
 | [Verification notes](VERIFICATION.md) · [Checksums](SHA256SUMS) | Source pins, review targets, limitations and replay commands |
 
 The most important open check is the external stable-profile input. For the new argument, the most useful independent review would examine Proposition 3.1 and the order of limits in Theorem 6.3.

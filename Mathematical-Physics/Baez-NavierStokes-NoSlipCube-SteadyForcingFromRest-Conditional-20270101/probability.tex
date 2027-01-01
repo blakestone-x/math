@@ -1,0 +1,367 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.22in,top=.98in,bottom=1in,headheight=15pt,headsep=21pt,footskip=33pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,xcolor,enumitem,fancyhdr,needspace,booktabs}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{23,41,59}
+\definecolor{teal}{RGB}{0,99,104}
+\definecolor{muted}{RGB}{75,92,109}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdftitle={Short-time breakdown under a steady Gaussian force},pdfauthor={Blake Stone mathematics project | Codex research draft}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}NAVIER--STOKES\quad / \quad PROBABILITY ESTIMATES}
+\fancyhead[R]{\footnotesize\sffamily\color{muted}Short-time probabilities}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Blake Stone mathematics project\quad $\cdot$\quad 1 January 2027}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{1.1em}
+\setlist{nosep,leftmargin=1.65em,topsep=4pt}
+\allowdisplaybreaks[2]
+\emergencystretch=1.5em
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{hyp}[thm]{Hypothesis}
+\newtheorem{rem}[thm]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ct}{C_{c,\sigma}^\infty}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ol}[1]{\overline{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xto}{\longrightarrow}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\proofstep}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\sechead}[1]{\par\medskip\noindent{\sffamily\bfseries\color{teal}#1}\par\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\J}{\mathcal J}
+\newcommand{\old}{\textup{[S]}}
+\newcommand{\targets}{\textup{[T]}}
+\newcommand{\Gn}{W_N}
+\newcommand{\Lip}{\operatorname{Lip}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{teal}\textbf{MATHEMATICAL PHYSICS}\qquad RESEARCH DRAFT\hfill 1 JANUARY 2027}
+\par\vspace{8pt}\hrule height .8pt\vspace{14pt}
+\noindent{\color{ink}\raggedright\fontsize{19.3}{23.3}\selectfont\bfseries
+Short-time breakdown under\\[2pt]
+a steady Gaussian force\par}
+\vspace{5pt}
+\noindent{\small\sffamily\color{muted}Blake Stone mathematics project\quad / \quad AI-generated with OpenAI Codex}
+\par\medskip
+\sechead{Abstract}
+\noindent
+Start the three-dimensional Navier--Stokes flow at rest in a no-slip cube. Draw a Gaussian force once and hold it fixed in time. For fixed viscosity and forcing amplitude, we prove an upper bound $\exp(-c h^{-3/2})$ for breakdown by time $h$, uniformly in the number of forced Stokes modes. This bound requires no blowup hypothesis. Subject to one stable returning family as reported in OpenAI's Paper V, we obtain the matching lower bound $\exp(-C h^{-3/2})$ once $N\ge A h^{-3/2}$. When $Nh^{3/2}\to0$ the upper bound decays on a strictly faster exponential scale. One common draw can give breakdown at every sufficiently large cutoff and in the spatial white-noise limit. There is also positive probability of global mild regularity simultaneously at all cutoffs, without a blowup assumption. We also give a separate one-sided bound when the initial velocity is random.
+
+\section{The experiment and the result}
+Let $D\subset\R^3$ be an open cube. In a real $L^2$-orthonormal Dirichlet Stokes eigenbasis ordered by increasing eigenvalue, put
+\[
+  W_N=\sum_{j=1}^N \xi_j e_j,\qquad \xi_j\ \text{independent standard real Gaussians}.
+\]
+With $\nu,\sigma>0$, let $T$ be the maximal lifetime in $C_tL^4_x$ of
+\begin{equation}\label{eq}
+ u_t-\nu\Delta u+(u\cdot\nabla)u+\nabla p=\sigma W_N,\qquad
+ \divg u=0,\quad u|_{\partial D}=0,\quad u(0)=0 .
+\end{equation}
+There is no projection of the nonlinearity onto finitely many modes. Write $P_N(h)=\Prb(T\le h)$. For $N=\infty$ the force is spatial white noise on the divergence-free Hilbert space. Its linear response defines the mild problem in Section~\ref{sec:limit}. Only the forcing is random in \eqref{eq}. Section~\ref{sec:pair} considers a second independent draw for the initial velocity as in Baez's question \cite{Baez}.
+
+\paragraph{Units.}
+With $s=\nu h$ and $a=\sigma/\nu^2$, the field $v(t)=u(t/\nu)/\nu$ has unit viscosity and forcing $aW_N$. The exponent in our probability estimates is
+\[
+ \Lambda=a^{-2}s^{-3/2}=\frac{\nu^{5/2}}{\sigma^2 h^{3/2}} .
+\]
+\clearpage
+\begin{thm}[Short-time probabilities]\label{th}
+There are $s_0,b,c>0$ depending on $D$ such that if $0<s<s_0$ and $a s^{3/8}\le b$, then for every $1\le N\le\infty$
+\begin{equation}\label{upper}
+ P_N(h)\le \exp\left[-c\Lambda\max\{1,(N s^{3/2})^{-1/2}\}\right],
+\end{equation}
+with the second entry interpreted as zero at infinity.
+
+\emph{Conditional lower bound.} Assume \old\ Hypothesis 1.2. After decreasing $s_0,b$ there exist $A,C>0$ such that for all $N\ge A s^{-3/2}$, including infinity,
+\begin{equation}\label{lower}
+ P_N(h)\ge \exp[-C\Lambda].
+\end{equation}
+For finite $N$, given $x_0\in D$ and $0<\epsilon<1$, the lower bound holds even on an open set of draws with
+\begin{equation}\label{window}
+ (1-\epsilon)h<T<h,\qquad |x_*-x_0|<\epsilon\sqrt{\nu h},
+\end{equation}
+where $x_*$ is the only interior site of backward essential velocity unboundedness at $T$. The constants for this refinement may depend on $x_0,\epsilon$.
+\end{thm}
+
+In particular for fixed $\nu,\sigma$ and any $N=N(h)$ above the threshold, the conditional conclusion is
+\[
+ \lim_{h\downarrow0}
+   \frac{\log(-\log P_{N(h)}(h))}{\log(1/h)}=\frac32.
+\]
+We do not identify a limiting coefficient in the exponent. If $Ns^{3/2}\to0$, \eqref{upper} shows that $-\log P_N(h)$ grows faster than $\Lambda$. This is a cutoff for the \emph{order of the probability cost}. It does not rule out breakdown with fewer modes.
+
+\paragraph{Dependence on external work.}
+The main external hypothesis for the lower estimate is the uniform return in \cite[Hypothesis 1.2]{S}. It is extracted there from the statements of OpenAI \cite[Theorem 1.5 and Lemma 7.6]{OAI}. We rely on the proposed no-slip and steady-force transfers in \old, with a change of force norm proved below. For uniqueness of the interior site we use Sections 2--3 of \cite{T}. The upper estimate, the random linear bounds and the construction of the infinite-mode mild problem require none of those blowup or preparation assertions. We have not independently verified the stable cascade.
+
+\paragraph{Why the mode count matters.}
+On the diffusion length $\sqrt s$, a velocity of size $s^{-1/2}$ built over time $s$ corresponds to a force of size $s^{-3/2}$. Its squared $L^2$ cost on one such region is of order $s^{-3/2}$. A direct probability estimate using the entire Gaussian coefficient norm deteriorates for large $N$. We measure the force by the time integral of its linear Stokes evolution, which stays small for typical draws even when their $L^2$ norm diverges.
+\section{Linear estimates uniform in the number of modes}
+Write $A_D$ for the nonnegative Stokes operator associated to the Dirichlet energy on the $H^1$ closure of smooth compactly supported solenoidal tests. Set $S_D(t)=e^{-tA_D}P_D$, where $P_D$ is $L^2$ orthogonal projection onto their $L^2$ closure. As in \old\ Lemma 2.1, using only the spectral theorem and Sobolev on zero extensions,
+\begin{equation}\label{stokes}
+ \|S_D(t)f\|_4\le C t^{-3/8}\|f\|_2,\qquad
+ \|S_D(t)\divg F\|_4\le C t^{-7/8}\|F\|_2 .
+\end{equation}
+For the second estimate use the adjoint gradient bound at half the time. The constants work on all dilated domains. The ordered eigenvalues satisfy
+\begin{equation}\label{weyl}
+ c_D j^{2/3}\le \mu_j\le C_D j^{2/3}.
+\end{equation}
+For the lower bound enlarge the form space to three copies of $H^1_0(D)$ and count scalar cube eigenvalues. For the upper bound partition the cube into $\lceil j^{1/3}\rceil^3$ small cubes, put a dilated copy of a fixed nonzero solenoidal test in each of $j$ disjoint interiors, and apply the min--max principle.
+
+\begin{lem}[A density estimate]\label{density}
+Suppose $T:\R^n\to H^1(\R^3;\R^3)$ is linear. With $f_j$ the images of an orthonormal basis, suppose for $L\ge1$
+\[
+ \|T\|_{2\to2}\le C,\quad \|\nabla T\|_{2\to2}\le CL,\quad
+ \sum_j\|f_j\|_2^2\le CL^3,\quad
+ \sum_j\|\nabla f_j\|_2^2\le CL^5 .
+\]
+Then for independent standard Gaussians,
+\[
+ \left(\E\left\|\sum_j \xi_j f_j\right\|_4^4\right)^{1/4}
+ \le C' L^{3/2}
+\]
+with $C'$ depending only on $C$.
+\end{lem}
+
+\begin{proof}
+Use Euclidean Fourier projections $Q_0$ to $|\zeta|\le L$ and $Q_k$ to $2^{k-1}L<|\zeta|\le2^k L$ for $k\ge1$. Plancherel gives for every $k\ge0$
+\[
+ \|Q_k T\|_{2\to2}\le C_1 2^{-k},\qquad
+ \sum_j\|Q_k f_j\|_2^2\le C_1 2^{-2k} L^3 .
+\]
+At a fixed $x$ the operator $b\mapsto (Q_kTb)(x)$ has norm at most
+$C_2(2^kL)^{3/2}2^{-k}$ by Fourier inversion and Cauchy--Schwarz on the frequency ball. Its range has dimension at most three. Thus for $d_k(x)=\sum_j|Q_k f_j(x)|^2$, the squared Hilbert--Schmidt norm of this evaluation,
+\[
+ \|d_k\|_\infty\le C_3 2^k L^3,\qquad
+ \|d_k\|_1\le C_3 2^{-2k} L^3 .
+\]
+The fourth moment of a centered Gaussian vector is at most three times the square of its second moment, by diagonalizing the covariance. Consequently
+\[
+ \left(\E\left\|\sum_j \xi_j Q_k f_j\right\|_4^4\right)^{1/4}
+ \le (3\|d_k\|_\infty\|d_k\|_1)^{1/4}\le C_4 2^{-k/4}L^{3/2}.
+\]
+Sum in $L^4$ of probability times space. The partial sums also converge in $L^2$ to the stated field.
+\end{proof}
+
+\paragraph{Two applications.}
+By \eqref{weyl}, $\sum_j e^{-2t\mu_j}\le C_D t^{-3/2}$ and
+$\sum_j\mu_j e^{-2t\mu_j}\le C_D t^{-5/2}$ for $0<t\le1$. For the map taking basis vectors to the zero extensions of $e^{-t\mu_j}e_j$, the two operator bounds follow by orthogonality for the $L^2$ and gradient inner products. Lemma~\ref{density} with $L=t^{-1/2}$ gives
+\begin{equation}\label{mom}
+ (\E\|S_D(t)W_N\|_4^4)^{1/4}\le C_D t^{-3/4}.
+\end{equation}
+The estimate holds for every finite truncation or block of modes. For the first $N$ without damping take $L=N^{1/3}$ using $\mu_N\le C_D N^{2/3}$. This gives $(\E\|W_N\|_4^4)^{1/4}\le C_D\sqrt N$.
+
+\subsection{A norm for steady forcing}
+For $0<s\le1$ define
+\[
+ \J_D(f,s)=\int_0^s \|S_D(t)f\|_4\,dt .
+\]
+For finite $N$ the functional $F_N(\xi)=\J_D(W_N,s)$ satisfies
+\begin{equation}\label{JL}
+ \E F_N\le C_D s^{1/4},\qquad
+ \Lip(F_N)\le C_D\min\{s^{5/8},\,sN^{1/4}\}.
+\end{equation}
+The first bound follows from \eqref{mom}. Integrate \eqref{stokes} for the first Lipschitz bound. For the second, the form norm and interpolation imply $\|S_D(t)f\|_4\le C\mu_N^{3/8}\|f\|_2$ on the first $N$ modes. The coefficient norm is Euclidean.
+
+\paragraph{Gaussian concentration.}
+For completeness, a real $L$-Lipschitz function $F$ of a standard Gaussian vector $X$ obeys $\Prb(F-\E F\ge u)\le e^{-2u^2/(\pi^2L^2)}$ for $u>0$, $L>0$. For an independent copy $Y$, Jensen bounds the moment generating function by that of $F(X)-F(Y)$. For smooth $F$ write the difference as the integral of $\nabla F(Z_\theta)\cdot Z'_\theta$ for $Z_\theta=Y\cos\theta+X\sin\theta$, $0\le\theta\le\pi/2$. Each $Z'_\theta$ is a standard Gaussian independent of $Z_\theta$. Jensen in normalized angle measure now bounds the moment generating function at $b$ by $\exp(\pi^2 b^2 L^2/8)$. Optimize the exponential Markov bound. Mollification preserves the Lipschitz bound and passes to the limit.
+\section{The unconditional upper bound}
+At viscosity one let $X_s=C([0,s];L^4)$, with zero extension understood. For any force $f$, the free response from rest is $\int_0^t S_D(r)f\,dr$, of $X_s$ norm at most $\J_D(f,s)$. By \eqref{stokes} the bilinear term in the mild equation has operator norm at most $C s^{1/8}$ on this space. Hence the contraction on the ball of twice the free response norm works if
+\begin{equation}\label{tiny}
+  s^{1/8}\J_D(f,s)<b_0
+\end{equation}
+for an absolute $b_0>0$. The strict inequality allows a slightly longer time by continuity. For $f=aW_N$, failure by $s$ requires
+$F_N\ge b_0 a^{-1}s^{-1/8}$. If $a s^{3/8}\le b$ with $b$ small enough, the mean in \eqref{JL} is less than half this threshold. Gaussian concentration and the two bounds on the Lipschitz constant give \eqref{upper} for finite $N$. The infinite case is treated in Section~\ref{sec:limit}.
+
+\section{Robustness in the force norm}\label{sec:rob}
+This section assumes the stable-profile input. In the notation of \old, the closed free-path tube is
+\[
+ d_D(v)=\inf_{Y\in\cP}\sup_{0\le t\le1}\|S_D(t)v-e^{t\Delta}Y\|_4\le\delta .
+\]
+The one-step theorem \old\ Proposition 3.1(a) returns this tube to radius $\delta/2$ at a smaller length $\lambda$, with a bounded spatial shift and elapsed diffusion time in $[1/4,3/4]$. We continue to use finite $L^2$ steady forces here, but without a common upper bound on their $L^2$ norms.
+
+\begin{lem}[Changing the force test]\label{change}
+In \old\ Proposition 3.1(a) for steady forces one can replace the force condition by $\J_D(f,1)\le\eta_*$ for some $\eta_*>0$, keeping the same $\delta,\lambda$ and allowing new clearance and solution bounds. This test persists through all smaller restarts.
+\end{lem}
+\begin{proof}
+In the sequential contradiction proof there, take $\J_{D_j}(f_j,1)\to0$. The free response tends to zero in $X_1$, as needed for \old\ (9). The only other use of the force estimate is the next free path in \old\ (10). For the elapsed time $\theta$ and extra diffusion time $0\le q\le\lambda^2$, the force term is
+\[
+  \int_{q}^{q+\theta} S_{D_j}(v)f_j\,dv ,
+\]
+whose norm is bounded by the same quantity since $q+\theta<1$. All other estimates, including the nonlinear remainder, are unchanged. This proves the one-step assertion. For any center $x$ and $\rho>0$, scaling of the Stokes form gives
+\begin{equation}\label{Jscale}
+ \J_{(D-x)/\rho}(\rho^3 f(x+\rho\,\cdot),1)
+       =\rho^{1/4}\J_D(f,\rho^2).
+\end{equation}
+Thus the test persists for $\rho\le1$ from a normalized visit.
+\end{proof}
+
+\begin{prop}[A deterministic neighborhood]\label{neigh}
+Fix $x_0,\epsilon$ as in \eqref{window}. There are constants $\eta,C>0$ and smooth compactly supported solenoidal forces $G_s$ in $D$, for all sufficiently small $s>0$, with
+\begin{equation}\label{cost}
+ \|G_s\|_2\le C s^{-3/4},\qquad \|\nabla G_s\|_2\le C s^{-5/4}.
+\end{equation}
+At unit viscosity, for initial velocity $v_0$ in the form domain and steady force $G_s+f$ with $f\in L^2$, the condition
+\begin{equation}\label{ball}
+ s^{1/8}\left(\sup_{0\le t\le s}\|S_D(t)v_0\|_4+\J_D(f,s)\right)<\eta
+\end{equation}
+gives a first event satisfying \eqref{window} with $\nu=1$, $h=s$.
+\end{prop}
+\begin{proof}
+Use \old\ Theorem 6.3 at viscosity one. A fixed smooth compactly supported whole-space steady force $G$ from rest has regular visits $(b,y,\ell)$ at arbitrarily small lengths, with $b$ bounded away from zero. The velocity at that visit, rescaled by $\ell$ about $y$, is within $3\delta/4$ of $\cP$ in $L^4$. Choose one such visit with
+\[
+ \frac{b}{b+\ell^2}>1-\epsilon,\qquad
+ \frac{2\ell}{\sqrt{b+\ell^2}}<\epsilon,\qquad
+ C_1\ell^{3/2}\|G\|_2<\eta_*/2 ,
+\]
+where $C_1$ bounds the integral of the first kernel in \eqref{stokes} over a unit interval. Put
+\[
+ r=\sqrt{s/(b+\ell^2)},\qquad x=x_0-r y,\qquad
+ G_s(z)=r^{-3}G((z-x)/r).
+\]
+This has interior support for small $s$ and satisfies \eqref{cost}.
+
+On $(D-x)/r$ up to time $b$ the scaled initial error and force response are bounded in $C_t L^4$ by $r^{1/4}$ times the respective unscaled quantities in \eqref{ball}, by \eqref{Jscale} and its version for an arbitrary upper endpoint. The same bounds apply after propagation from time $b$ by any extra diffusion time in $[0,\ell^2]$ because $r^2(b+\ell^2)=s$.
+
+It follows that for small enough $\eta,s$ the cube solution exists through $r^2 b$ and has free-path distance strictly less than $\delta$ at the visit of length $r\ell$ centered at $x_0$. Indeed, otherwise take failures with $\eta,s\to0$. The indicated error bounds vanish, and the regular-time comparison and the propagated comparison of \old\ Lemma 4.1 apply to the fixed whole-space solution. Only the free response and its propagation are used for the additive force error. Heat contraction gives limiting distance at most $3\delta/4$, a contradiction.
+
+The new force test at the visit is bounded by
+$C_1\ell^{3/2}\|G\|_2+(r\ell)^{1/4}\J_D(f,s)<\eta_*$
+for sufficiently small $\eta$. Wall clearance holds as $s\to0$. By Lemma~\ref{change} and the time and displacement bounds of \old, the terminal time belongs to $(r^2 b,r^2(b+\ell^2))$ and the site is within $2r\ell$ of $x_0$. These give the strict inequalities in \eqref{window}. For each fixed finite force, its ordinary normalized $L^2$ cost tends to zero at subsequent visits. Thus one may switch to the original \old\ Proposition 3.1(a) at a late strict visit, with the same tube and with clearance tending to infinity. The unique interior site assertion follows from \targets\ Lemma 3.1 and the unboundedness in \old\ (13).
+\end{proof}
+\section{The matching conditional lower bound}
+Let $\Pi_N$ be projection onto the first $N$ Stokes modes. By the spectral theorem in the form domain, \eqref{weyl} and \eqref{cost},
+\[
+ \|(I-\Pi_N)G_s\|_2
+ \le\mu_{N+1}^{-1/2}\|\nabla G_s\|_2
+ \le C N^{-1/3}s^{-5/4}.
+\]
+Thus the normalized projection error satisfies
+\begin{equation}\label{trunc}
+ s^{1/8}\J_D((I-\Pi_N)G_s,s)
+ \le C s^{3/4}\|(I-\Pi_N)G_s\|_2
+ \le C(Ns^{3/2})^{-1/3}.
+\end{equation}
+This is below $\eta/3$ for $N\ge A s^{-3/2}$ with $A$ large enough. The force in the unit-viscosity problem is $aW_N$. By \eqref{JL} and Markov's inequality the open symmetric set of coefficient vectors
+\[
+ U=\{\xi:\ a s^{1/8}\J_D(W_N,s)<\eta/3\}
+\]
+has standard Gaussian measure at least $1/2$ for sufficiently small $a s^{3/8}$, independently of $N$. Identify the shift $z=a^{-1}\Pi_N G_s$ with its coefficients. The Gaussian density and symmetry give
+\begin{equation}\label{translate}
+ \gamma_N(z+U)=e^{-|z|^2/2}\int_U\cosh(z\cdot\xi)\,d\gamma_N(\xi)
+ \ \ge\ \tfrac12 e^{-|z|^2/2}.
+\end{equation}
+Every draw in $z+U$ meets \eqref{ball} from rest, with room for an initial error of normalized size below $\eta/3$. Also $|z|^2\le C a^{-2}s^{-3/2}$. Since $\Lambda\ge b^{-2}s^{-3/4}$ under the stated conditions, the factor $1/2$ is absorbed by increasing $C$ in \eqref{lower}. This proves the finite-dimensional lower bound including the window. The shift estimate is uniform in the number of additional modes because the centered event constrains only their Stokes response.
+
+\section{A single spatial white-noise draw}\label{sec:limit}
+For the infinite force use the same independent coefficients and define its linear path
+\[
+ Z(t)=\sum_{j=1}^\infty e^{-t\mu_j}\xi_j e_j,\qquad t>0.
+\]
+For each positive time this series converges almost surely in the form domain, simultaneously on compact subintervals away from zero by the summable expected squared coefficients at rational lower endpoints. The underlying coefficient distribution is the isonormal Gaussian on solenoidal $L^2$, in the sense that scalar pairings with deterministic square-summable coefficients converge in mean square with variance equal to their squared norm.
+
+By \eqref{mom} and Fatou, $\E\int_0^s\|Z(t)\|_4\,dt\le C_D s^{1/4}$. Moreover
+\begin{equation}\label{Z}
+ \E\int_0^s\|S_D(t)W_N-Z(t)\|_4\,dt\longrightarrow0 .
+\end{equation}
+For fixed $t>0$ use convergence in mean square in the form norm and the form embedding in $L^4$. The bound $C_D t^{-3/4}$ is integrable. The linear response $a\int_0^t Z(r)\,dr$ is therefore almost surely continuous in $L^4$ from zero. This defines the mild problem by adding the bilinear term of \old\ (4). It is a pathwise deterministic integral equation. There is no time-white noise and no stochastic time integral.
+
+The local contraction, uniqueness and regular-interval stability use only the continuous free response. For clarity, on $[0,d]$ a bounded solution can be perturbed by a small change of that path using the weighted norm $\sup_{t\le d}e^{-Lt}\|v(t)\|_4$. The mixed terms cost $C L^{-1/8}$ times the given bound, then the quadratic term contracts in a small ball. A solution bounded through the endpoint extends a little further by splitting its integral there and using \eqref{stokes}. Thus regularity through $s$ is open in the free path restricted to $[0,s]$. In particular the lifetime events used here are measurable.
+
+Extract a subsequence in \eqref{Z} converging almost surely in time-integrated norm. Along it both the responses and the norms $\J_D(W_N,s)$ converge, the former uniformly in $L^4$ and the latter to $\int_0^s\|Z(t)\|_4\,dt$. The moment generating function estimate used for \eqref{upper} passes to the limit by Fatou and convergence of the means. Applying \eqref{tiny} proves the upper bound. Conversely, if the infinite-mode solution is regular through $s$, the finite-mode solutions along this subsequence must eventually be regular through $s$. Hence the limsup of the finite failure events is contained, up to a null set, in failure of the limit. Its probability is at least the limsup of the finite probabilities. This gives \eqref{lower} at infinity. This limiting argument alone gives no localization in space or lower time cutoff. Section~\ref{sec:couple} derives those conclusions directly.
+
+\section{When the initial velocity is also Gaussian}\label{sec:pair}
+For the finite $N$ experiment of Baez \cite{Baez}, take $\sigma=1$ and $u(0)=\sum_{j\le N}\zeta_j e_j$ with independent standard Gaussian coefficients, independent also of the force. Let $P_N^{\rm pair}$ denote probability in this experiment. The estimates below concern the same window \eqref{window} for the \emph{pair} of independent draws.
+
+\begin{cor}\label{pair}
+Under the lower-bound hypotheses of Theorem~\ref{th}, for finite $N\ge A s^{-3/2}$, an open set $V$ of pairs giving a first event in \eqref{window} satisfies
+\[
+ P_N^{\rm pair}(V)
+ \ \ge\ \tfrac12 e^{-C\Lambda}
+       \left[\min\left\{1,\frac{c\,\nu s^{-1/8}}{\sqrt N}\right\}\right]^N .
+\]
+Fix the viscosity and take $A s^{-3/2}\le N\le 2A s^{-3/2}$. For small $h$ the lower bound is at least $\exp(-C' N)N^{-5N/12}$. We give no matching upper bound here.
+\end{cor}
+\begin{proof}
+Put $Y_k=\sum_{j\le k}\zeta_j e_j$. Summation by parts with the nonincreasing multipliers $e^{-t\mu_j}$ shows that $\sup_{t\ge0}\|S_D(t)Y_N\|_4\le\max_{k\le N}\|Y_k\|_4$. The latter maximum exceeds $u$ with probability at most twice $\Prb(\|Y_N\|_4>u)$. At the first exceedance the remaining independent increment is symmetric, and at least one of its two signs leaves the final norm above $u$ by convexity. The undamped fourth moment after \eqref{mom} thus gives an event of probability at least $1/2$ where the maximum is at most $C_D\sqrt N$.
+
+Shrinking this coefficient event by a factor $0<d\le1$ leaves probability at least $d^N/2$ by change of variables in the Gaussian density. Choose $d=\min\{1,c\nu s^{-1/8}/\sqrt N\}$ with $c$ small. The normalized launch $v_0=Y_N/\nu$ now satisfies the reserved initial tolerance $s^{1/8}\sup_{t\le s}\|S_D(t)v_0\|_4<\eta/3$. Combine with the independent force event of \eqref{translate}. The last assertion uses $s^{-1/8}\asymp N^{1/12}$ in the indicated range.
+\end{proof}
+
+\paragraph{Scope.}
+The coefficient sets used for the finite lower bounds can be taken open by the strict tolerances. For the pair one may take the open free-path test itself. An upper bound proved for fluids starting at rest would not bound the probability of the pair experiment. Neither conclusion estimates long-time dissipation. A natural next problem is whether the normalized logarithmic cost $-\log P_\infty(h)/\Lambda$ has a limit for fixed viscosity and amplitude.
+\section{Using the same coefficients at every cutoff}\label{sec:couple}
+Draw one infinite Gaussian sequence and let $W_N$ use its first $N$ entries. Denote by $T_N$ the lifetimes for this coupling, still starting from rest.
+
+\begin{thm}[Simultaneous outcomes]\label{coupled}
+For every fixed $\nu,\sigma>0$ there is positive probability that the solutions for \emph{all} truncations, including $N=\infty$, stay mild for all time. This assertion is unconditional.
+
+Under the lower-bound assumptions of Theorem~\ref{th}, including the choices of $x_0,\epsilon$, there is a measurable set of probability at least $\exp(-C\Lambda)$ on which \eqref{window} holds simultaneously for every $N\ge\lceil A s^{-3/2}\rceil$ and for the infinite force. On that set the first event times and unique interior sites converge to the event of the infinite force as $N\to\infty$. The constants may be enlarged and the smallness thresholds reduced.
+\end{thm}
+
+\begin{proof}
+\proofstep{Control the entire sequence.}
+At each $t>0$ the partial sums $S_D(t)W_N$ have independent symmetric increments in $L^4$. The first-exceedance argument in Corollary~\ref{pair} and monotone convergence give
+\[
+ \E\sup_{N\ge1}\|S_D(t)W_N\|_4\le C_D t^{-3/4}\quad(0<t\le1).
+\]
+For $t\ge1$ use the spectral gap to bound this expectation by $C_D e^{-c_D t}$. Indeed, apply the estimate at $1/2$, embed $L^4(D)$ into $L^2(D)$ and apply the decaying $L^2$ to $L^4$ estimate at $t-1/2$. Consequently the time integral of the supremum is finite almost surely on $(0,\infty)$. The paths converge in $L^1((0,\infty);L^4)$ almost surely by the positive-time convergence of Section~\ref{sec:limit} and dominated convergence.
+
+\proofstep{Global regularity with positive probability.}
+The stress operator from $L^2$ to $L^4$ has integrable norm over $(0,\infty)$ by \eqref{stokes} at zero and the spectral gap at infinity. The small-response contraction therefore works on the entire half-line in the supremum norm for bounded continuous paths. We can make
+$\sup_N a\J_D(W_N,\infty)$ smaller than the required threshold with positive probability. For a large fixed $M$, the supremum of the integrated norms of all tails after $M$ is small with probability at least $1/2$, by almost sure convergence. Independently, the first $M$ coefficients can be made small enough that every partial sum up to $M$ costs less than the other half of the threshold. This also bounds the infinite response.
+
+\proofstep{A common shift for breakdown.}
+Set $n=\lceil A s^{-3/2}\rceil$. On the infinite product use the centered symmetric event
+\[
+ a s^{1/8}\int_0^s\sup_{N\ge1}\|S_D(t)W_N\|_4\,dt<\eta/3 .
+\]
+The expectation estimate just proved gives probability at least $1/2$ when $a s^{3/8}$ is small. Translate only the first $n$ coordinates by $a^{-1}\Pi_n G_s$. Formula \eqref{translate} still holds, by integrating the density in the first $n$ coordinates and using symmetry of the whole event. On the translated event the strict test \eqref{ball} holds for all $N\ge n$ by \eqref{trunc} at $n$, and for the limiting response. The exponential cost of this shift is at most $C\Lambda$. Intersect throughout with the full-measure sets of path convergence and local regularity of the linear response justified below.
+
+\proofstep{The limiting path admits the same restarts.}
+For this paragraph a steady source can be specified by its diffused path $Z(t)$, continuous at $t>0$ in the solenoidal $L^2$ space, with $Z(t+v)=S_D(v)Z(t)$ for $v>0$ and $\int_0^H\|Z(t)\|_4\,dt<\infty$ for each $H$. Both finite and limiting paths have these properties. Interpret $\J_D$ using this integral, and include the amplitude $a$ in the path. After a positive-time restart the new free response is still $\int_0^t Z(r)\,dr$, since propagating the old response shifts both integration limits. The restart velocity is admissible by this formula and the integrable stress bound. Under normalization at length $\rho$, the new path is $\rho^3 Z(\rho^2 t,x+\rho\,\cdot)$, so \eqref{Jscale} holds exactly.
+
+These identities justify Lemma~\ref{change} and the regular comparison of Proposition~\ref{neigh} for such paths through the iteration. The only uses of the additive error in those mild comparisons are the integral of $Z$ and its time translates. Hence the iteration gives \eqref{window} and unboundedness at its limiting point also for the infinite force. Here no ordinary $L^2$ force test is imposed. Instead the rescaled $\J$ costs tend to zero by \eqref{Jscale}. This suffices for \targets\ Proposition 2.1 since its comparison on every fixed regular interval uses precisely the vanishing linear response. It gives the scaled smallness away from the limiting point in \targets\ (5).
+
+\proofstep{Interior boundedness of the linear response.}
+Almost surely $\Psi=\sum_j \xi_j e_j/\mu_j$ belongs to $L^2$ by \eqref{weyl}, and the linear response equals $a(\Psi-S_D(t)\Psi)$. We show that $\Psi$ has a continuous version in the interior. For an interior closed ball $F$ and solenoidal $f\in L^2$,
+\[
+ \|A_D^{-1} f\|_{C^{0,1/4}(F)}\le C_F\|f\|_2 .
+\]
+Indeed $v=A_D^{-1}f$ is bounded in the form norm by the spectral gap. Its curl solves $-\Delta\curl v=\curl f$ locally. Interior elliptic estimates give the curl in $H^1$ and then $v$ in $H^2$ on smaller balls using $-\Delta v=\curl\curl v$. Apply Sobolev embedding. Thus the sum of squares of $|e_j(x)-e_j(y)|/\mu_j$ is at most $3C_F^2|x-y|^{1/2}$, by the rank-three evaluation argument of Lemma~\ref{density}. Point evaluations satisfy the analogous uniform bound. The Gaussian series converges in mean square at each point and its sixteenth increment moment is at most $C_F'|x-y|^4$. The Kolmogorov continuity theorem in dimension three gives a continuous version on $F$. Fubini identifies it with $\Psi$ there, and a countable interior cover suffices. For times separated from zero, $S_D(t)\Psi=A_D^{-1} A_D S_D(t)\Psi$ is locally uniformly bounded by the same elliptic estimate.
+
+\proofstep{Uniqueness and convergence of the sites.}
+In \targets\ Lemma 3.1 subtract the entire linear response in place of the localized force integral. The remaining curl equation on the smaller ball is unchanged, by the mild formula for the nonlinear term. The subtracted response is locally bounded by the preceding paragraph. The global $L^2$ bound used there follows without an energy identity. The linear response is bounded in $L^2$, and the nonlinear term is bounded in $L^2$ by integrating $(t-r)^{-1/2}(T-r)^{-1/4}$, using the between-visit $L^4$ estimate near $T$ and regularity earlier. Thus the same localization and bootstrap apply, giving the unique interior site.
+
+Finally, at every sufficiently late fixed visit of the infinite path the tube, clearance and $\J$ tests are strict. By convergence in the integrated norm, finite paths converge through that regular time by mild stability, including the propagated free paths as in Lemma~\ref{change}. Their rescaled $\J$ values converge too. The same visit therefore works for all sufficiently large truncations. The time and spatial bounds of \targets\ (2) give convergence of the intrinsic event coordinates as the visit length shrinks.
+\end{proof}
+
+This argument upgrades the lifetime-only limit in Section~\ref{sec:limit}. For the infinite force the word regular refers to the mild velocity. No classical differentiability of the random forcing or energy equality with that distributional force is assumed.
+\begin{thebibliography}{9}
+\small
+\bibitem[S]{S} Blake Stone mathematics project, \href{https://github.com/blakestone-x/math/blob/9bec26f2b264baa7f107602136302a8cc15b8a28/Mathematical-Physics/Baez-NavierStokes-NoSlipCube-SteadyForcingFromRest-Conditional-20270101/paper.pdf}{\emph{Steady forcing from rest and a conditional counterexample to Baez's regularity conjecture}}, 1 January 2027, commit \texttt{9bec26f2b264}.
+\bibitem[V]{OAI} OpenAI, \href{https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Robust-blowup-in-unforced-3D-Navier-Stokes-V-Returning-profiles-and-control-across-viscosities-December-28-2026/paper.pdf}{\emph{Robust blowup in unforced 3D Navier--Stokes V. Returning profiles and control across viscosities}}, 28 December 2026 edition, released 31 December, Theorems 1.1 and 1.5, Lemma 7.6.
+\bibitem[T]{T} Blake Stone mathematics project, \emph{Prescribing the first interior singularity with a steady force}, companion addendum, 1 January 2027, Sections 2--3.
+\bibitem[B]{Baez} J.~C. Baez, \href{https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/}{\emph{Post-Millennium Problem 5}}, Azimuth, 29 December 2026.
+\end{thebibliography}
+\end{document}

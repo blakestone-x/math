@@ -46,9 +46,31 @@ This checks how the stated results imply the hypotheses. The stable cascade and 
 
 **The probability event must have thickness.** A single mode vector or a draw with exactly zero force has Gaussian probability zero. The proof obtains open neighborhoods in both coefficient factors. A nonempty open set already contradicts almost-sure universal regularity at one fixed viscosity. The fixed-low-mode statement is a statement about the law of the remaining independent coordinates.
 
+## Audit of the two follow-up papers
+
+The [targeting paper](targets.pdf) and [probability paper](probability.pdf) use the original paper at [commit 9bec26f](https://github.com/blakestone-x/math/commit/9bec26f2b264baa7f107602136302a8cc15b8a28). Its proofs and logs have been preserved.
+
+| Claim | Input and decisive step |
+| --- | --- |
+| Unique interior site and full approach to the pose set | Hypothesis 1.2. Start a fixed number of visits earlier, compare through a regular time, then send that number to infinity. This removes a bounded global defect. A local curl representation and a weighted integral estimate handle the complement of the core. |
+| One prescribed point and time from rest | Hypothesis 1.2. Strict visits persist under small perturbations. The first time is intrinsic by uniqueness of the mild solution and the site by interior boundedness away from it. The resulting continuous error map satisfies strict signs on the faces of a box. |
+| Several distinct viscosities and sites with a common force | Also use the continuous target-curve statement of Paper V, Theorem 1.1. Its special case in the original paper alone does not encode different targets for different viscosities. Choose the comparison horizon before the forces, the late visits after all forces, and finally the physical scale. |
+| Upper bound for early loss from rest and positive probability of global mild regularity at all cutoffs | Independent of the blowup hypotheses. The density lemma pairs an operator bound on each Fourier band with an integrated trace bound on the same band. The spectral gap controls large times. |
+| Lower probability bound from rest, coupling, and the separate bound for random pairs | Hypothesis 1.2. No viscosity preparation needed. The regular visit comes from Theorem 6.3 of the original paper, with an additive error controlled by the integrated Stokes response. The translation cost uses only a finite set of coordinates. |
+
+### What needs particular care
+
+* **Two orders of limits.** The profile proof fixes the number of steps back before taking a subsequential limit. The uniform bound in Hypothesis 1.2 is needed because the limiting whole-space datum can change when that number increases.
+* **A mixed stress may be large near the event.** The multi-viscosity comparison stops at a fixed regular visit. The inactive flows can be large. At a sufficiently small visit length their normalized contributions are small. The distance between the physical boxes and the shrinking physical scale control the mixed terms before the visit.
+* **A Gaussian force in infinitely many modes has no finite global energy norm.** Applying the finite deterministic force tolerance in the original paper directly to its tails would fail. Lemma 4.1 of the probability paper replaces it by the time integral of the norm of the diffused force. At a restart, a steady forcing term integrated up to that restart and propagated further is exactly an integral over a shifted interval.
+* **The lifetime argument alone does not locate an event.** Section 6 of the probability paper gives a lower bound in the infinite limit by stability of regular paths. Section 8 separately extends the return proof using the semigroup path, proves interior continuity of the linear response and establishes convergence of locations and times on the constructed common event.
+* **The two sampling laws differ.** The matching exponential order concerns forcing alone from rest. For Baez’s joint draw the small initial-velocity event costs an additional factor. No matching joint upper bound, typicality, efficacy at a specified numerical cutoff, or energy-dissipation result is claimed.
+
+The additional literature check included searches for static spatial white noise in three-dimensional Navier–Stokes, Gaussian short-time breakdown probabilities and exact steady-force targeting in bounded domains. Random forces resampled in time and stochastic transport are different models. An earlier result with this exact scope was not located. The search cannot exclude overlap with unpublished or newly posted work.
+
 ## Replaying the checks
 
-The transcript [lean-run.txt](lean-run.txt) was produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
+The transcripts [lean-run.txt](lean-run.txt) and [addenda-lean-run.txt](addenda-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
 
 ```sh
 packet="$(pwd)"
@@ -58,22 +80,27 @@ git rev-parse HEAD
 lake exe cache get
 lake env lean -DwarningAsError=true "$packet/StableReturns.lean"
 lake env lean -DwarningAsError=true "$packet/Abel.lean"
+lake env lean -DwarningAsError=true "$packet/Events.lean"
+lake env lean -DwarningAsError=true "$packet/Gaussian.lean"
 ```
 
-Both invocations exited successfully. The nine printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
+All four invocations exited successfully. The sixteen printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
+
+[Events.lean](Events.lean) proves continuity from persisting shrinking neighborhoods, the clipping argument for simultaneous targeting **assuming Brouwer’s fixed point theorem** on the rectangle, and the iterated logarithm limit **assuming** the exponential bounds. [Gaussian.lean](Gaussian.lean) proves an unnormalized form of the shift lower bound in (14) of the probability paper for a measurable symmetric set in any finite-dimensional real inner product space, including integrability and translation. The common normalizing factor cancels. These formal statements do not establish the probability estimates for the fluid or verify the upstream preprint.
 
 To run the separate symbolic audit from this directory, use Python with SymPy 1.14.0. The file [check-run.txt](check-run.txt) records the tested output.
 
 ```sh
 python -m pip install sympy==1.14.0
 python check.py
+python check_addenda.py
 sha256sum -c SHA256SUMS
 ```
 
 The audit uses free time-dependent quadratic polynomials in space to realize every derivative through the order used by the moving-frame identity. It compares Cartesian and angular integration for 16 polynomial rays with a symbolic cutoff and checks scale exponents and geometric budgets. Its transcript consistency test reads the log. Only the Lean invocations rerun the formal proofs. The checksum list uses the original file bytes, so disable automatic line-ending conversion when checking a Git checkout.
 
-To rebuild the typeset paper, run `tectonic paper.tex` in a working copy. PDF metadata can change on rebuild.
+The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. To rebuild the typeset papers, run `tectonic paper.tex`, `tectonic targets.tex` and `tectonic probability.tex` in a working copy. PDF metadata can change on rebuild.
 
 ## Next question
 
-Can one derive the same no-slip return from a weaker hypothesis with only local control near the core and an explicit bound on the escaping tail? Proposition 3.1 currently needs small global rescaled defects. A useful first test is to replace the uniform global return by a local return together with a tail estimate stable under one rescaling. Independent review of the external input and the two transfers comes first.
+Can one derive the same no-slip return from a weaker hypothesis with only local control near the core and an explicit bound on the escaping tail? Proposition 3.1 currently needs small global rescaled defects. A useful first test is to replace the uniform global return by a local return together with a tail estimate stable under one rescaling. For the probability question the next target is the limiting constant in the short-time exponential cost. Independent review of the external input and the two transfers comes first.
