@@ -1,8 +1,8 @@
 # How often can a random flow in a no-slip cube break down?
 
-**1 January 2027 UTC · Mathematical physics · Nine research drafts generated with OpenAI Codex for independent review**
+**1 January 2027 UTC · Mathematical physics · Twelve research drafts generated with OpenAI Codex for independent review**
 
-[Seven-page proof](reduction.pdf) · [Lean theorem](Sampling.lean) · [Scope and replay](UPSTREAM.md) · [Survival probabilities](rarity.pdf) · [A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
+[Seven-page proof](reduction.pdf) · [Lean theorem](Sampling.lean) · [Scope and replay](UPSTREAM.md) · [Critical data at a wall](endpoint.pdf) · [Control cost](control.pdf) · [All cutoffs](prefixes.pdf) · [Survival probabilities](rarity.pdf) · [A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
 
 [John Baez’s Post-Millennium Problem 5](https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/) asks whether a randomly started and steadily stirred fluid in a no-slip cube stays smooth almost surely. Only the inputs use finitely many modes. The motion obeys the full three-dimensional Navier–Stokes equations.
 
@@ -14,6 +14,15 @@ Fix **one** viscosity and **one** positive deadline. Under the whole-space retur
 
 The [connected Lean proof](Sampling.lean) takes the stable class and explicit hypotheses on the linear and bilinear operators of a physical system. It proves the return comparison and its iteration, uses the actual product Gaussian law, and negates the almost-everywhere claim. The no-slip verification of those hypotheses is on paper in [C, Sections 2, 3 and 5](reduction.pdf). See [UPSTREAM.md](UPSTREAM.md) for which dependencies were replayed and which questions still require mathematical review.
 
+## A common survival event, a control cost and a boundary theorem
+
+Three companion papers address different parts of the same experiment.
+
+* **One set of good draws.** Use the same lists for every cutoff $1\le m\le N$ and every $\nu\ge B m^{1/6}$. The probability that **all** these flows stay regular is at least $\exp(-C N e^{-cB^2})$. Under the return assumption it is at most $\exp(-c N e^{-CB^2})$. Here $B$ is sufficiently large and constants can differ. The lower bound works even when the two lists are tapered after the draw within a bounded variation budget. [G, Theorem 1.1](prefixes.pdf) resolves the simultaneous viscosity question left in R.
+* **The price of keeping a flow regular.** After observing the white initial coefficients, one may apply any square-integrable force, with every spatial mode available. At viscosity $k N^{1/6}$ with fixed sufficiently large $k$, the proposed infimum of the time integral of squared $L^2$ force is of order $N^{11/6}$ with high probability. Only the lower bound uses the return. It applies even to surviving a short deadline. The upper bound brings the motion to rest permanently. For a steady force the corresponding infimum of the **norm** is of order $N^{4/3}$. See [F, Theorem 1.1](control.pdf).
+* **A fixed viscosity in a different law.** Give the initial mode of Stokes eigenvalue $\lambda_j$ standard deviation $\lambda_j^{-1/4}$. Keep the independent white steady force, or use no force. Under the return hypothesis, at any fixed sufficiently large viscosity almost surely every sufficiently high cutoff fails by time $C/(\nu N^{2/3})$. For this law the high-probability global regularity bound starts at order $\sqrt{\log N}$ without that hypothesis. [F, Theorem 1.2](control.pdf) treats the continuum of spectral powers on the same draw. The question of typical breakdown at fixed viscosity for **white initial coefficients** remains open.
+* **A critical estimate for no-slip walls.** [K, Theorems 1.1 and 1.2](endpoint.pdf) propose a version of Koch–Tataru small-data theory for a no-slip cube, half-space, right dihedral angle and octant. This part needs no blowup result. It takes the divergence of a matrix of bounded mean oscillation, identified by its action on compact solenoidal tests. Uniqueness is in a small ball of the stated space of paths. See [the 2023 boundary question discussed by Lenz and Tolksdorf](https://www.analysis.mathematik.uni-mainz.de/files/2023/10/2023_11_16-Oberseminar_Lenz.pdf). Corollary 9.2 predicts radial and vertical speeds comparable in supremum norm to $\Gamma^2/\sqrt t$ for a weak vertical filament of circulation $\Gamma$ ending at a wall. No claim of priority or outside verification is made.
+
 ## The original two Gaussian draws
 
 Draw the first $N$ coefficients of the initial velocity and the steady force independently from the standard normal distribution. Write $T_N(\nu)$ for the maximal lifetime of the solution continuous in $L^4$ at viscosity $\nu$, with value $\infty$ for global regularity. Set
@@ -24,10 +33,10 @@ $$
 
 * **The probability of global regularity.** For every sufficiently large fixed $K$, at viscosity $K N^{1/6}$ we propose that the probability of staying regular forever is between $e^{-C_K N}$ and $e^{-c_K N}$. More generally let $d=\nu^2 N^{-1/3}$. For $N,d$ sufficiently large,
 
-$
+$$
  \exp(-C N e^{-c d})\le \Pr(T_N(\nu)=\infty)
  \le \Pr(T_N(\nu)>\Lambda/(\nu N^{2/3}))\le \exp(-c N e^{-C d}).
-$
+$$
 
 Only the final inequality uses the stable family. The lower bound comes from adjusting a small number of low Stokes modes to cancel the long-time effect of nonlinear stress, then bounding the Gaussian measure of the image under the original sampling law. The construction is for each viscosity separately. See [R, Theorem 1.1](rarity.pdf).
 
@@ -50,13 +59,16 @@ $$
 
 * **Rare breakdown above that scale.** For every $\nu\ge K b_N$, the probability of finite-time breakdown lies between $\exp(-C\nu^2 N^{-1/3})$ and $\exp(-c\nu^2 N^{-1/3})$. Only the lower bound uses the stable family. That lower bound already applies to loss by $C N^{-2/3}/\nu$. See [U, Section 6](global.pdf).
 
-These results apply as well to random initial velocity with **no force**. Constants are independent of $N$. We do not assume that loss is monotone in viscosity. The viscosity interval grows with $N$. The fixed-viscosity question as $N$ tends to infinity, the sharp prefactor, long-time dissipation and the Clay problem remain outside the claim.
+These results apply as well to random initial velocity with **no force**. Constants are independent of $N$. We do not assume that loss is monotone in viscosity. The viscosity interval grows with $N$. For this white initial law the fixed-viscosity question as $N$ tends to infinity, the sharp prefactor, long-time dissipation and the Clay problem remain outside the claim.
 
 ## Where to read
 
 | Paper | Result | Source |
 | --- | --- | --- |
 | [C · From a returning family to failure of almost-sure regularity](reduction.pdf) | The short proof for a single viscosity, with the analytical hypotheses of the connected Lean theorem | [TeX](reduction.tex) |
+| [K · Small critical data with walls, edges and corners](endpoint.pdf) | No-slip critical estimates, the boundary trace and a perpendicular vortex filament | [TeX](endpoint.tex) |
+| [F · The cost of preventing a singularity](control.pdf) | Lower and upper bounds on control cost, arbitrary pulses and the critical Gaussian law | [TeX](control.tex) |
+| [G · One Gaussian event for every cutoff](prefixes.pdf) | A probability estimate uniform over all prefixes, larger viscosities, spectral powers and tapers | [TeX](prefixes.tex) |
 | [R · How rare is global regularity?](rarity.pdf) | Two-sided survival estimates and a construction of global solutions by adjusting the low modes | [TeX](rarity.tex) |
 | [W · A widening interval of singular viscosities](window.pdf) | Loss at the scale $K_0 N^{1/6}$ and simultaneously throughout an interval with diverging endpoint ratio | [TeX](window.tex) |
 | [H · High-probability breakdown](typical.pdf) | The two-draw experiment, a local test for loss and the threshold for seeing a specified pattern | [TeX](typical.tex) |

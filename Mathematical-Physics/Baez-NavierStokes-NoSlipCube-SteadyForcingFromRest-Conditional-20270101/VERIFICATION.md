@@ -141,9 +141,39 @@ For related bounded Stokes estimates see [Geng and Shen](https://arxiv.org/abs/2
 * The fixed point includes every path and every parameter. The exterior paths reconstruct the exact physical tensor before the first endpoint. A continuous choice of fixed points as a function of parameters would have been unjustified. The simultaneous construction avoids this choice.
 * The two-sided frequency truncation is uniform on the parameter rectangle. Section 8 gives a separate necessary band for any from-rest force of the stated norm order, without a blowup assumption.
 
+## Critical data, control costs and joint survival
+
+### K. What the boundary theorem would establish
+
+[K](endpoint.pdf) gives a proposed answer to the boundary question raised in [Lenz’s Mainz seminar on joint work with Tolksdorf](https://www.analysis.mathematik.uni-mainz.de/files/2023/10/2023_11_16-Oberseminar_Lenz.pdf), using a specific space of traces. The starting points are [Koch and Tataru](https://math.berkeley.edu/~tataru/papers/nas.pdf), [Auscher and Frey](https://arxiv.org/abs/1412.8407) and the continuous stationary Green estimates in [Guzmán and Leykekhman, Section 4](https://www.dam.brown.edu/people/jguzman/documents/max_norm_stokes.pdf). This draft uses the ordinary spatial BMO seminorm on matrix representatives. The data are their negative divergences on compact solenoidal tests, with the infimum seminorm over representatives. The uniqueness assertion concerns only small mild solutions for this quotient. The linear maximal regularity assertion applies to solenoidal inputs satisfying the weak normal condition. K uses no stable family.
+
+Review the following steps before relying on the result.
+
+1. **At a fixed center.** Check the pressure test with the layer term on the six faces. In the distant shells the factor $2-q$ must be positive. The exponent $q$ must also exceed the dimension divided by two. Applying a projection to a spatial cutoff would spoil the required separation. The proof instead corrects divergence on a shell before applying the estimate.
+2. **From spatial squares to spatial mass.** In Lemma 4.1 the derivative estimate in Lemma 3.3 is applied to the dual representing velocity and to the next spectral power. Only their gradients are summed, using a pressure adjusted by a linear function. This distinguishes the needed estimate from a global smoothing inequality. Time integration by parts then acts on the primitive of the stress.
+3. **Near time zero.** In Lemma 5.1 the retarded operator is compared with one propagated from zero. The difference uses the spectral theorem, with two Schur bounds uniform in the eigenvalue. The initial part uses a dyadic mass estimate and a smooth spatial average. The test function is in the form domain. No pointwise bound on the nonstationary Green matrix is assumed.
+4. **Traces in an unbounded domain.** In Section 6 check independence of the matrix representative by a shell cutoff and the use of a small positive decay exponent against the logarithmic growth of BMO means. The converse estimate uses positive-time restart in the completion of the solenoidal space in a norm based at a fixed center. Section 8 separately proves the initial trace for the nonlinear term. Section 9 tests the construction with vorticity measures. Reflected vorticity has normal component even and tangential components odd.
+
+### F. What a force chosen after the draw must pay
+
+[F](control.pdf) allows all solenoidal forces in spacetime $L^2$. It also treats steady controls in a separate optimization. Only the necessity of a positive cost and the upper bound on lifetime use the returning family. The estimates are pathwise on measurable events of coefficient vectors. They do not assert that the infimum is attained by a jointly measurable choice of controls.
+
+* Check the force rescaling in (8). For integrated squared cost the conversion to the rescaled cube is $\rho/\nu^3$. For squared norm of steady force the factor is $\rho^3/\nu^4$.
+* Examine the enlarged energy allowance $r^{3/2}$ in Proposition 2.1. The complementary pressure test comes from W. Four restrictions to smaller balls reduce the powers of the energy to zero. The field removed from the interior now includes a time-dependent heat response in $L^{10}$, which can be unbounded pointwise. The margin $3/200$ in Lemma 3.1 is used for summability in a mixed norm. The local tests at the initial time use a zero trace for the corrected field only.
+* The one-cell test and the occupation estimate must hold at the **same** fixed radius. First fix the pattern and its shift cost. Choose the radius large enough to make the initial excess exponent dominate that cost. Only afterwards fix the maximum noise level. The exponent at the critical spectral power uses the local $L^2$ Lipschitz bound of order $\sqrt r$, despite a global bound of order $\sqrt L$.
+* For the constructive upper bound the clipped path may lose incompressibility. It only enters a tensor. The actual velocity is the unmodified free solution plus a solenoidal response. Verify the derivative of the clipping factor, the projection of the difference of stresses and the cost of actually stopping the solution. The bound on the pointwise time Hilbert norm uses a dyadic band interaction with summable off-diagonal entries. Using a separate supremum bound at every time would lose the desired estimate.
+
+### G. One event for all the prefixes
+
+[G](prefixes.pdf) uses [Royen’s Gaussian correlation inequality](https://arxiv.org/abs/1512.08776) on symmetric convex tests. For the short scales there is one test per unit cell for a maximum over prefixes. At larger scales the cost of a maximum must be controlled without a dimension factor. Check the finite-rank spatial approximation in Lemma 2.1 and the division of increments into consecutive blocks before correlation. The threshold can shrink at inverse linear speed in the scale index because the box count drops geometrically. Variation of the coefficient multipliers is handled by summation by parts. The upper probability bound takes just the white endpoint already treated in R and hence needs the whole-space input. It does not supply a matching upper bound at the critical power alone.
+
+### Finite checks for K, F and G
+
+[StressBoxes.lean](StressBoxes.lean) proves a constant-four bound on any finite spatial octree with normalized Carleson masses, by a quadratic inequality instead of the maximal-function proof in K. It also checks a rectangular Schur inequality. [ControlCost.lean](ControlCost.lean) proves a necessary control budget conditional on the normalized inequalities for the selected cells, the energy recurrence and related bounds. [CutoffEvents.lean](CutoffEvents.lean) proves the weighted-prefix bound and its product variant in arbitrary real normed spaces. [check_boundary.py](check_boundary.py) tests symbolic and arithmetic consequences and compares the theorem names in the [transcript](boundary-lean-run.txt). See the [test output](boundary-check-run.txt). None of these finite arguments certifies the analytic estimates in K, F or G.
+
 ## Replaying the checks
 
-The transcripts [lean-run.txt](lean-run.txt), [addenda-lean-run.txt](addenda-lean-run.txt), [estimates-lean-run.txt](estimates-lean-run.txt), [window-lean-run.txt](window-lean-run.txt) and [rarity-lean-run.txt](rarity-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
+The transcripts [lean-run.txt](lean-run.txt), [addenda-lean-run.txt](addenda-lean-run.txt), [estimates-lean-run.txt](estimates-lean-run.txt), [window-lean-run.txt](window-lean-run.txt), [rarity-lean-run.txt](rarity-lean-run.txt) and [boundary-lean-run.txt](boundary-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
 
 ```sh
 packet="$(pwd)"
@@ -161,9 +191,12 @@ lake env lean -j1 -DautoImplicit=false -DwarningAsError=true -R . -o GlobalBound
 lake env sh -c 'LEAN_PATH="$PWD:$LEAN_PATH" lean -j1 -DautoImplicit=false -DwarningAsError=true -R . -o FreeContinuation.olean FreeContinuation.lean'
 lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/GaussianSlice.lean"
 lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/Cells.lean"
+lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/StressBoxes.lean"
+lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/ControlCost.lean"
+lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/CutoffEvents.lean"
 ```
 
-All nine Lean 4.19 invocations exited successfully. The 50 printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
+All twelve Lean 4.19 invocations exited successfully. The 68 printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
 
 [Events.lean](Events.lean) proves continuity from persisting shrinking neighborhoods, the clipping argument for simultaneous targeting **assuming Brouwer’s fixed point theorem** on the rectangle, and the iterated logarithm limit **assuming** the exponential bounds. [Gaussian.lean](Gaussian.lean) proves an unnormalized form of the shift lower bound in (14) of the probability paper for a measurable symmetric set in any finite-dimensional real inner product space, including integrability and translation. The common normalizing factor cancels. These formal statements do not establish the probability estimates for the fluid or verify the upstream preprint.
 
@@ -203,17 +236,18 @@ python check_frontier.py
 python check_window.py
 python check_rarity.py
 python check_transfer.py
+python check_boundary.py
 sha256sum -c SHA256SUMS
 ```
 
 The audit uses free time-dependent quadratic polynomials in space to realize every derivative through the order used by the moving-frame identity. It compares Cartesian and angular integration for 16 polynomial rays with a symbolic cutoff and checks scale exponents and geometric budgets. Its transcript consistency test reads the log. Only the Lean invocations rerun the formal proofs. The checksum list uses the original file bytes, so disable automatic line-ending conversion when checking a Git checkout.
 
-The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex`, `rarity.tex` and `reduction.tex` in a working copy. PDF metadata can change on rebuild.
+The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex`, `rarity.tex`, `reduction.tex`, `endpoint.tex`, `control.tex` and `prefixes.tex` in a working copy. PDF metadata can change on rebuild.
 
 ## Next questions
 
-At $K N^{1/6}$, does minus the log of the survival probability divided by $N$ have a limit? Could one common family of globally regular data give the lower bound of R simultaneously across an interval? Its correction currently depends on the viscosity.
+At $K N^{1/6}$, does minus the log of the survival probability divided by $N$ have a limit? G supplies a common family across viscosity rays. Can one obtain matching survival exponents for the critical initial law alone, without the white endpoint? Does the least steady force in F decay exponentially in the squared viscosity ratio after normalization?
 
-What is the leading constant in the largest singular viscosity, and do the conclusions about breakdown extend to a fixed viscosity as the cutoff grows? The local-pattern calculation locates the threshold for one pattern only. It does not imply that this pattern is the cheapest mechanism for breakdown. A limiting optimization problem would have to consider boundary patterns too.
+What is the leading constant in the largest singular viscosity, and do the conclusions about breakdown extend to a fixed viscosity as the cutoff grows for white initial data? The local-pattern calculation locates the threshold for one pattern only. It does not imply that this pattern is the cheapest mechanism for breakdown. A limiting optimization problem would have to consider boundary patterns too.
 
 Can one derive the same no-slip return from a weaker hypothesis with only local control near the core and an explicit bound on the escaping tail? Proposition 3.1 currently needs small global rescaled defects. A useful first test is to replace the uniform global return by a local return together with a tail estimate stable under one rescaling. For the probability question the next target is the limiting constant in the short-time exponential cost. Independent review of the external input and the two transfers comes first.
