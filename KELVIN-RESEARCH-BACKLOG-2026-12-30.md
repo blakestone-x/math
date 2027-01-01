@@ -1,3 +1,22 @@
+## Final frontier checkpoint — January 1, 2027, 02:55 UTC
+
+Index #1110, exact latest research batch pin 9880ad37bd80242eb5d37ecc14cb6343799f7cb6. Owner's final direction this cycle: novelty only, no reproduction lane. Prior results (including other models' proofs) are tools for substantial unanswered questions; necessary dependency validation is not a new result. Preserve the full lower-priority historical inventory below. Scores are routing judgments, not success probabilities.
+
+| Rank | Direction | Score /100 | Next executable action |
+|---|---|---:|---|
+| 1 | Controlled analytic Schwartz non-Kato positive pairs | 95 | Prescribed-strip construction frozen; complete both independent cold reviews and source priority, pool with distinct explicit rational example only if precise. #1108 nonanalytic result already published. |
+| 2 | Explicit rational finite-variance non-Kato pair | 92 | Two distinct independent checks of exact constants and positivity; decide pooled companion without duplication, verify prior art and final fidelity. |
+| 3 | Three-sphere maps at degree10 and beyond | 91 | #1109 exact 7–9 complete. Only pursue credible structural next bound or exact polytopal extension, not redundant enumeration or assumed d+5 pattern. |
+| 4 | New OpenAI gravity / optical inverse-problem connection | 94 | Six new primary vacuum papers mapped. Identify an actual novel theorem with exact assumptions and transfer, not a stand-alone local-clock or global proof reproduction. |
+| 5 | Significant new externally released mathematical mechanism | 90 | Re-rank on latest official versions; select genuinely unresolved stronger/adjacent question with exact novelty delta. |
+| 6 | Purbhoo disjoint-edge negative correlation | 88 | #1110 exact reduction obstruction complete; actual conjecture remains. Prior 4/3 bound not novel. New structural mechanism required. |
+| 7 | Rank-three Emde–Boas / Freeman global geometry | 87 | Refresh 90-day, older and cross-lane exact scope; only reopen with credible new structural approach. |
+| 8 | Hermitian-code optimal column participation | 87 | #1086 exact direction count complete; independent optimum participation still separate target. |
+| 9 | Aliaga positive-measure Lipschitz-free equivalence | 85 | Locate substantial primal mechanism rather than routine stabilization; exact claims/latest status first. |
+| 10 | Reusable proof-mechanism transfer + formalization | 90 | Use [mechanism bank](KELVIN-PROOF-MECHANISMS.md), identify novel transfer, formalize our own novel claims with actual clean builds/axioms when toolchain available. |
+
+The latest source-relative OpenAI #048 genus13 extension, Krasula cross-ring classification, Dhiman complete-theory and nonautomaticity, and sharp Kato stability have separate verified entries or amendments. Do not count them a second time. Exact Purbhoo 4/3 prior stop, Tsutsui #835 overlap, Berkolaiko Fathom and Kourovka Hexagon prior stops preserved. No public claim of external acceptance.
+
 ## Frontier checkpoint — January 1, 2027, 02:27 UTC
 
 Latest audited index #1102: seven numbered internally audited contributions plus the #1078 moving-defect amendment; no novelty count or external acceptance claim. Provisional routing scores /100 (significance, tractability, approach, novelty, prestige, generalization, verifiability, publication potential). Refresh source versions, leading 90 days, older literature and all current/legacy repository paths.
