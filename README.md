@@ -7,6 +7,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 ## Selected mathematical advances — January 1, 2027
 
+**[A245211 at 175 prime factors in Lean](A245211/squarefree-175-lean/README.md)** · 1 January 2027. A finite potential bound forces a residue that splits the search into two walks. Lean verifies that the two sides have disjoint keys. The theorem works without any hypothesis on the residues of the multipliers modulo 3.
+
 **[A245211 through 404 primes](A245211/squarefree-404/README.md)** · 1 January 2027. Two exhaustive calculations leave 21 as the only squarefree fixed point through 404 distinct prime factors. Any other one would have at least 49,377 decimal digits. The unrestricted conjecture remains open.
 
 - **[Erdős–Hall separable-integer conjecture (1978)](Number-Theory/ErdosHall-CambieVanDoorn-SeparableIntegers-FullDensityZeroConjecture-IsolatedPrimeSquarePartnerObstruction-20270101/paper.pdf)**: Complete unconditional proof that $A(x)=o(x)$: almost every integer has no interlocking-divisor partner. Combines modern divisor concentration with an isolated-prime obstruction; the original density question was still open in [Cambie–van Doorn (2026), §1](https://arxiv.org/html/2510.19727v2#S1).

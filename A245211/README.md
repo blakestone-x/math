@@ -1,5 +1,7 @@
 # Partial results on fixed points of OEIS A245211
 
+**[175 prime factors in Lean](squarefree-175-lean/README.md)** · 1 January 2027. Every cyclic list of length 175 with product $2^{175}+1$ gives a folded value divisible by an integer strictly between 1 and $2^{174}$. The upstream guard passed locally. An independent replay compares the exact sets of 92,900 and 127,889 distinct keys.
+
 **[Squarefree through 404 factors](squarefree-404/README.md)** · 1 January 2027. Extends the previous bound by 33 composite support sizes. The hardest two sizes use a search from both ends of a cycle. At 315 factors none of the 19 matching residue pairs fits the available multiplicities.
 
 **[329 prime factors in Lean](squarefree-329-lean/README.md)** · 1 January 2027. No squarefree integer with exactly 329 distinct prime factors is a fixed point. This case has no break-count hypothesis. A seven-factor calculation checks every multiplier grouping and permits unit runs of arbitrary lengths.
