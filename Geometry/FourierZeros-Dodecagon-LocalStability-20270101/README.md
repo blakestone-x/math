@@ -184,3 +184,5 @@ Run `python -B check.py` with Python 3.10 or newer, assertions enabled, in this 
 An optional independent check, `python -B numerical.py` with mpmath, uses triangle integrals, centered finite differences and diagonalization. For triangle vertices $0,A,B$ it integrates by the divided difference of $(1-\cos y)/y$ at $k e\cdot A,k e\cdot B$, multiplied by $A\times B$. It gives a five-dimensional constrained space and largest restricted eigenvalue about $-0.00488044$. Only the interval calculation is needed for the proof.
 
 The constants are existential and the argument is external to Lean. Locality enters in the supporting lines, the six critical directions and the uniform side error. Extending the estimate to remote competitors requires a global argument, for instance a bound forcing a body with all positive tests up to $k$ into a controlled neighborhood.
+
+**Further result, 1 January 2027.** [Global comparison for rotational orders at least eight](../FourierZeros-RotationalSymmetry-20270101/README.md) removes the distance restriction under an additional symmetry assumption.

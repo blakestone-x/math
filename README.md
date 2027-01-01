@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Fourier zeros under rotational symmetry](Geometry/FourierZeros-RotationalSymmetry-20270101/README.md)** · 1 January 2027. For centrally symmetric convex bodies of fixed planar area admitting a rotation of order at least eight, the regular dodecagon is the unique maximizer up to rotation across that class. The proof is global within the class. Lower rotational orders remain open here.
+
 **[Local stability of the regular dodecagon](Geometry/FourierZeros-Dodecagon-LocalStability-20270101/README.md)** · 1 January 2027. Among all nearby centrally symmetric convex bodies in the plane of the same area, the first Fourier zero decreases by at least a constant times squared Hausdorff distance to the rotation orbit. An interval calculation certifies the polygonal part. A convex side estimate covers the rest. The unrestricted global question remains open.
 
 **[Unique greedy row 34 of A371822](Golden-permutation-patterns/row-34-global/README.md)** · 1 January 2027. The winning score is 13,331,594,081, a lead of 11,232,233. The computation checks all 1,122 candidates, confirms 561 distinct two-deletion patterns for A371823 and establishes doubling with the empty pattern at both m = 33 and m = 34. The all-row question remains open.
