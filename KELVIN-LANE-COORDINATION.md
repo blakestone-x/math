@@ -1,3 +1,15 @@
+# Kelvin lane coordination — January 1, 2027, 06:29 UTC
+
+Novelty only. Latest numbered #1140 (Irlbeck–Kabluchko stability), latest audited companion 1d635d9feaa60b3c005e059ae6dca514d2e53d1d. Source priority and external acceptance remain provisional.
+
+- #1138 complete actual cubic finite-field equality classification and all-degree full local-rank filtered sector (1d635d9f); all-degree first-layer dimension dichotomy and infinite actual nonfull-rank examples in every finite field (ddd16031); algebraically/real closed central-line classification and necessary factor dimension bounds (f4512724). Higher-degree equal-dimensional rank-deficient cases still open.
+- #1139 sharp diffuse-edge one-sided CUT quadratic bound, not entire conjecture (c1fac5d7). #1140 quantitative convex-position ellipsoid stability with fixed dimension/sample, not optimal rate (d5b77607).
+- #1134 full-rank-stratum sharp concave gauge/logarithmic critical-value threshold, no arbitrary positive-rank value-set classification (cd997e0f).
+- #1116 mixed complete-factor integrity when geometric mean alphabet bounded (cd997e0f), weighted separated-rectangle transport (10a9adbc), eight local Lean components (1ae7b1e7); not end-to-end probability/graph theorem, general unbounded factor lower still open.
+Active reserved scopes only, not additional theorem claims: closed-field all-class equality char0 and odd-characteristic extension; finite-field prime-degree equal-dimensional cyclic mixed Jacobi path classification (pure/formal coordinated); Aliaga dense-cut natural free quotient and no complemented pullback, Hamad transfer for positive-measure and possible null-target sets (not arbitrary isomorphism); fresh independent local-approximation targets only after exact current prior gate. No duplicative publication. Other lanes' live paths remain theirs.
+
+## Prior snapshot
+
 # Kelvin lane coordination — January 1, 2027, 06:18 UTC
 
 Novelty only. Latest numbered #1139 and latest verified mathematics 16774e29b45350b4b20578f3383741662494aee9. No claim of external priority or acceptance. Published:
