@@ -265,7 +265,8 @@ struct Engine:Graph{
             auto win=area(p,a,j);
             Frame f=large?big->down(win):frame.down(win);
             optional<Clip> cap;
-            if(large&&group.weight<=macro&&!prepare)cap.emplace(f,group.weight);
+            // During construction also bound inherited counts. Additions commute with restoring the excess.
+            if(large&&group.weight<=macro)cap.emplace(f,group.weight);
             if(group.weight>macro)++met.big;
             int result=visit(f,p,group.root,a,j,prepare);
             if(result)return result>0;

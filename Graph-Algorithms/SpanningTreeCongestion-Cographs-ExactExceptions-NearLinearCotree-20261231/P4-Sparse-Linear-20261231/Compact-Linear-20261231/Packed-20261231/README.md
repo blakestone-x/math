@@ -1,5 +1,7 @@
 # Packed spanning-tree congestion on compact decompositions
 
+**[Spanning-tree congestion on compact cographs and P₄-sparse graphs](Unified-20261231/README.md)** · 31 December 2026. Consolidated preprint, revised histogram construction, Lean proofs of packed matching and a conditional linear work bound. The complete solver-to-model proof remains open. The new regression logs supersede the historical counters below.
+
 **31 December 2026** · [Complexity and implementation audit](Audit.pdf) · [Source](Audit.tex) · [Original manuscript](../Compact-STC.pdf) · [C++ entry point](main.cpp) · [Test log](run.log) · [Lean replay](lean.log)
 
 This release implements the complete optimization and witness path for connected simple unweighted cographs and P₄-sparse graphs given compact decompositions. The solver never expands the graph. It uses the direct structural cases from the [cograph](../../../Cograph-STC.pdf) and [spider](../../P4-Sparse-STC.pdf) papers. All other cases run the packed algorithm. There is no call to the Python solver or the exponential verifier in the C++ executable.

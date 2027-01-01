@@ -1,5 +1,7 @@
 # Spanning-tree congestion in linear time on compact decompositions
 
+**[Spanning-tree congestion on compact cographs and P₄-sparse graphs](Packed-20261231/Unified-20261231/README.md)** · 31 December 2026. Consolidated preprint, revised histogram construction, Lean proofs of packed matching and a conditional linear work bound. The complete solver-to-model proof remains open.
+
 **[Packed spanning-tree congestion and the Lean path theorem](Packed-20261231/README.md)** · 31 December 2026. C++20 solver for compact cographs and P₄-sparse graphs, 45,120 exact comparisons in two configurations and a Lean proof of ordered matching on any fixed path. The word-RAM bound is a written argument.
 
 **31 December 2026** · [15-page manuscript](Compact-STC.pdf) · [Source](Compact-STC.tex) · [Reference decisions](marked.py) · [Tests](run.log)
