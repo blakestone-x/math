@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 21:40 UTC
+
+Routing scores are judgments (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5), not probabilities. Remove already proven scopes even when the exact prior is a recent AI result. Historical >50 opportunity inventory follows. Current candidate metadata only; no proofs or priority claims.
+
+| Rank | Target / remaining scope | Score | Next decisive step |
+|---:|---|---:|---|
+| 1 | Gao–Guo 2612.49640 full compact-support GNS stability | 93 (20+16+15+14+9+10+5+4) | Independent weighted nodal kernel and whole-space proof check across all exponents; do not presume uniqueness. |
+| 2 | Qu 2612.46570 sharp unrestricted rank-two degree | 91 (20+13+14+14+10+10+5+5) | 3/2 upper now verified; seek genuinely sharp lower/upper not reflection reproduction. |
+| 3 | Burnette 2612.51193 exact critical-window coexistence | 90 (19+15+14+13+9+10+5+5) | Prior canonical macro phase exact overlap STOP; only distinct finite-size phase mixture and microscopic law, verify independent saddle. |
+| 4 | Srakar 2612.50698 §10(iii) finite/infinite WP punctures spectral transition | 89 (19+14+14+14+9+9+5+5) | Check primary nilpotent-orbit estimates and known essential spectrum; exact global one-dimensional scope. |
+| 5 | Wu/Qiu Hessian critical exponent or broader domain | 89 (20+10+14+15+10+10+5+5) | Classical ball and near-eigen expanded strict rank domain now proved; only genuinely new critical or remaining domain scope. |
+| 6 | Kantarcı Oğuz–Sagan 2612.50545 Q6.12 full log-concavity | 88 (18+13+14+15+8+10+5+5) | Infinite-ray criterion under review; full primitive-denominator class remains separate. |
+| 7 | Ionascu–Sirvent 2612.49555 all-period mixed recurrence | 88 (17+18+14+12+7+10+5+5) | Independent exact negative Tribonacci zero-set, rank gap and non-geometric recurrence audit. |
+| 8 | Medgyes 2612.48661 genuinely nonflat multiple large polygon factors | 87 (19+10+14+15+9+10+5+5) | Signed gap is not regular product optimum; new convex constraint beyond flat quotient. |
+| 9 | Seoane–Sepúlveda rank-three hyperplane parity | 87 (19+11+13+15+9+10+5+5) | Higher relation-kernel invariant beyond line-even. |
+| 10 | Zhan 2612.50777 nonumbilical PMC fixed-Clifford residual | 86 (19+11+13+14+9+10+5+5) | Compare actual intrinsic product and ambient-umbilical scopes. |
+
+Immediate duplicate STOPs: Bayrami #1306, Zhang #1157, Zuo–Peres #729, known Cintioli/Akwei–Williams/Voskresenskii/Fang overlaps; Burnette macroscopic phase already in canonical direct Probability tree. Recent 90-day plus older and actual full-category checks must precede a new reservation. Retain only a precise stronger result.
+
 ## Frontier checkpoint — January 1, 2027, 20:40 UTC
 
 Routing scores, not probabilities or priority claims (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5). #1327–1331 and six nested verified packages removed from active scopes; historical >50 opportunity inventory follows. Recent/older source and exact current canonical gate always override ranking.

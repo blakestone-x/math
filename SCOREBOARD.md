@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Sharp boundary rank guarantee, signed join stability and quenched spin glass expansion](https://github.com/blakestone-x/math/commit/64aa6395ba2f7d00a09edbdd059c46a060e37e19)** · January 1. Independently checked proofs, compiled PDFs, exact scopes in index; external acceptance pending.
+
 **[Global classical ball Hessian–Sobolev stability](https://github.com/blakestone-x/math/commit/081fba264ad74a4b6073d8531819027ef97a6dea)** · 1 January 2027. All intermediate orders and strictly subcritical superhomogeneous exponents, full nonradial gap; dual cold and final fidelity, 12-page PDF.
 
 **[Weighted singular hexagonal crystallization](https://github.com/blakestone-x/math/commit/46c6b722107590b5b92cee0103f13284ebc25bda)** · 1 January 2027. Quantitative area and shape defects and W1 m^-1/6; prior leading law and moment stability credited.
