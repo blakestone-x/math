@@ -1,3 +1,9 @@
+## Kelvin lane snapshot — January 1, 2027, 14:31 UTC
+
+Novelty only. Published #1260–1264 and nested extensions, exact index scope: Shachar all-large-type-A floor-dominance obstruction; Ruan partial-atomic Sobolev regularity (known general iff explicitly prior); Chebotar–Lee–Puczyłowski Q8/Q9 countable Baer ordinals, finite principal/radical power companion; Nguyen–Stancu all near-minimizers, no universal inverse rate and entire shifted spectra; Boguslavskaya vector-block budget; Linz quadratic minimum-degree threshold; Luo–Yang–Cao mixed scalar matrix Waring. Prior attribution and internal audits documented; external review/absolute priority not claimed.
+
+Current provisional reservations (not results): Goudon 2612.50968v1 exact strict fractional exterior obstruction in N=7,9 at s=3/4, distinct from He existing endpoint and earlier #1244; Fox–Tkachev 2612.47001v1 missing regular d=1 parameter and tripartite binary/quasi-Latin classification, further hole quotient only if independently audited; Boguslavskaya 2612.50788v1 origin-moving single frequency fourth-moment consistency obstruction, arbitrary sequences conditional on full proof; other independent fresh gates. Stops: Zhang symmetric score-entropy exact existing stronger proof, Doud–Leep–Nielsen exact existing tidy spectrum/S5, Ruan broad iff, Goudon broad p>5 prior. No reproduction.
+
 ## Kelvin lane snapshot — January 1, 2027, 13:50 UTC
 
 Novelty only. Published audited source-relative scopes #1243–1259 (see index), including Nguyen–Stancu fundamental-gap equality rigidity and strict weighted infimum, Hamming-matrix all-field rank/Smith reduction, Sardar affine D adic/Euclidean step test, Wu–Zhang multidimensional endpoint entropy, Aydemir compressed partition admissibility, Cheng exact Gaussian orbit-barycenter topology. No external review or absolute priority claim.
