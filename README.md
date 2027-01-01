@@ -6,6 +6,10 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Aldous's 1991 meeting-time conjecture](https://github.com/blakestone-x/math/blob/792e2a5d3f810dc62a30c38a6d4df3e05b9a7fba/Probability/Aldous-MeetingTimes-Conjecture1-AllNonreversibleChains-ResistanceFlowDensitySmoothing-20270101/paper.pdf)** · 1 January 2027. Unconditional sharp-order bound for independent meeting times of every finite irreducible continuous-time chain, via resistance and directed occupation flows.
+
+**[Bezdek's spindle conjecture in dimension three](https://github.com/blakestone-x/math/blob/0461df50d113a64792720cc7e7eadd6bf20d52e3/Geometry/BezdekDrachTatarko-BallBodies-SpindleFullSecondIntrinsicVolume-20270101/paper.pdf)** · 1 January 2027. The spindle uniquely minimizes the second intrinsic volume at every circumradius, completing all indices in three dimensions with credited earlier V1 and V3 cases.
+
 **[Sixth moment and the global bound 3.831713](Geometry/FourierZeros-SixthMoment-20270101/README.md)** · 1 January 2027. In area π, the first Fourier zero of every origin-symmetric planar convex body is less than 0.00000075 above the regular dodecagon's value. A competitor must have polar curvature moments |μ₆| ≥ 0.86 and |μ₅| ≤ 0.066 in the doubled angle. The exact inequality remains open.
 
 **[Global upper bound for the first Fourier zero](Geometry/FourierZeros-GlobalLocalization-20270101/README.md)** · 1 January 2027. For every centrally symmetric planar convex body centered at the origin and of area π, the first zero is below 3.831717424, within 0.00000518 of the regular dodecagon's value as an upper bound. Any body reaching that value or higher has all radii between 0.984 and 1.032. The sharp inequality remains open.
