@@ -1,3 +1,7 @@
+## Kelvin lane snapshot — 2027-01-01 07:44 UTC
+
+Current novel research reservations, not claims: Turdibaev–Umarova 2612.50239 all-size invariant anticommuting quotient; Boyajian 2612.51156 kth-power-free binomial row conjectures; Miraftab–Ulyanov 2612.50831 local/global signed norm-unit flow; Eide–Prałat 2612.00421 critical odd-diameter GP window; Csóka 2612.50996 weighted Gaussian grid critical retention; Zhilova 2612.49174 integrated and weighted MMSE/info radius support. No stand-alone reproductions. Recent verified companion: all-nonbinary odd-degree class-three actual covering classification, removal of large-field restriction, on main 668c9c36 (not binary/even composite). Priority claims remain provisional.
+
 ## Kelvin lane snapshot — 2027-01-01 07:39 UTC
 
 Novelty only; already-solved questions are inputs, not reproduction assignments. Current independent lane reservations (research leads, not claimed results): Miraftab–Ulyanov 2612.50831 norm-unit flow local/global obstruction; Csóka 2612.50996 Gaussian recursion spectral convergence rates; Zhilova 2612.49174 integrated MMSE/Gaussian correlation stability; Eide–Prałat critical random-graph general-position window. Johari odd-degree nonbinary completion under audit. Current verified publications: #1141 Ryutin, #1142 BMW, #1143 Mehta, #1144 Burnette; actual algebraically closed covering equality classification for all characteristics c≥3 now complete, and strongest Mehta relative filling density companion on main. No claims about incomplete results; independent source and novelty checks continue.
