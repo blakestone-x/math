@@ -1,5 +1,11 @@
 # Proof fleet scoreboard
 
+**[Spherical Pólya exact asymptotic and further coefficients](Spectral-Theory/Kelvin-Freitas-Salavessa-Spherical-Polya-Critical-Radius-Sharp-Airy-Correction-All-Energy-20270101/Exact-Logarithmic-And-Constant-Third-Order-Corrections/README.md)** · 1 January 2027. Complete source formal asymptotic and both exact log/constant correction terms. Dual independent analytic and final fidelity checks; external review pending.
+
+**[Critical thermal spectral insertion](Mathematical-Physics/Kelvin-Wu-Wei-Heat-Flux-Singularities-Angular-Moments-Sharp-Reciprocal-Needle-Asymptotics-All-Dimensions-20270101/Logarithmically-Critical-High-Contrast-Vanishing-Angular-Mass-Spectral-Insertion/README.md)** · 1 January 2027. Full fixed-index spectrum, critical and supercritical vanishing-mass regimes, extra zeros and exact sphere threshold. Internal verification.
+
+**[Lan–Zhang endpoint implication](PDE/Kelvin-Lan-Zhang-Mixed-Local-Fractional-Gradient-Absorption-Universal-Type-I-Bounds-Critical-Threshold-Dichotomy-20270101/README.md)** · 1 January 2027. Global existence implies bounded small-data existence at the critical coefficient; membership branch remains unresolved. Internal independent checks.
+
 **[Projective Wilde and strong relative divisibility](Group-Theory/Kelvin-Wilde-Projective-Character-Malle-Navarro-Tiep-Strong-Relative-Order-Divisibility-20270101/README.md)** · 1 January 2027. All finite groups and irreducible complex projective representations; extends Lee's ordinary theorem and resolves strong relative Malle–Navarro–Tiep law. Two independent mathematical and manuscript fidelity audits passed, no external review or absolute priority claim.
 
 **[Quantum cubic-wall reconstruction](PDE/Kelvin-Nguyen-Stancu-Fundamental-Gap-Convex-Potential-Equality-Calibrated-Diameter-Needle-Weighted-Rigidity-20270101/Boundary-Contact-Critical-Cubic-Soft-Confinement-Scalar-Spectrum/Convex-Hard-Wall-Inverse-Design-Exact-Potential-Class/Single-Displaced-Trap-Radius-Cubic-Wall-Reconstruction/README.md)** · 1 January 2027. Full angular jet from fixed displaced-radius calibrated ground energies and sharp nondegenerate convex Sobolev inverse stability. Dual internal review; no finite-confinement noise claim.

@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 17:43 UTC
+
+Top ten current routing judgments (not probability of success or priority claims). Significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5. Historical inventory follows unchanged; exact source/overlap gates override priorities. Published #1293–1300 plus extensions remove previous completed scopes.
+
+| Rank | Scope | Score | Routing |
+|---:|---|---:|---|
+| 1 | Glynn–Mandjes 2612.50664 full matched rank-deficient Jackson network identification | 95 (20+19+15+13+9+9+5+5) | Two-customer observability, positive external inputs, review source exact assumptions and current prior. |
+| 2 | Li 2612.51044 higher-order flat-lid rim nodal geometry | 94 (19+19+15+13+9+9+5+5) | Distinguish source leading log and m1 prior; local jets not global eigenmodes. |
+| 3 | Zühlke 2612.51025 homothetic lattice square-triangle growth | 91 (19+17+15+13+8+9+5+5) | Sharp order/primitive periods, exact older thesis and existing strain entropy prior. |
+| 4 | Lakaev–Akhmadova–Akhmatova 2612.49732 double edge resonances | 89 (19+15+14+13+9+9+5+5) | General finite support and prescribed mixed signs, compare earlier conductance trace work. |
+| 5 | Boguslavskaya 2612.50788 adaptive test with infinite variance | 89 (19+12+14+15+9+10+5+5) | Seek all-frequency resolution beyond previous regimes. |
+| 6 | Seoane–Sepúlveda unrestricted hyperplane all-even rank 3 | 88 (19+12+13+15+9+10+5+5) | Higher relation kernel only, no line-even repeat. |
+| 7 | Alderson net completion subcubic deficiency | 87 (20+11+13+14+9+10+5+5) | Structural parallel-class intersection. |
+| 8 | Fetik 2612.51152 higher-degree finite-period tree universality | 87 (17+19+14+12+8+8+5+4) | Distinguish exact prior subcubic theorem; finite-period obstruction not overall infeasibility. |
+| 9 | Rank-three Emde–Boas arbitrary matching deficiency | 86 (19+12+13+14+9+10+5+4) | General compensation structure. |
+| 10 | Freeman unrestricted seven-vertex inscribed surface-area maximum | 86 (20+10+13+14+9+10+5+5) | Global proof, not already-solved wide-gap sector. |
+
+Exact prior stops: Hrušák–Zindulka stronger serialized gauge counterexample in canonical; Berkolaiko local Gram SDP and rational certificates canonical; Velmurugan class-two pencil prior arXiv2609.17215v1; Fetik subcubic strict 5/6 period12 Lean prior; Salem delay-ratio obstacle (no sextic dimension drop claim). Older tandem feedback scope HOLD. Novelty over volume.
+
 ## Frontier checkpoint — January 1, 2027, 16:50 UTC
 
 Ranked routing judgments only, not proof or priority claims. Significance20, tractability20, approach15, novelty15, prestige10, generalization10, verifiability5, publication5. Existing historical >50 inventory follows; direct latest source, related canonical archives, rolling 90-day and older literature/repositories override rankings. Preserve failed approaches privately.

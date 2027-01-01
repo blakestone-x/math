@@ -302,3 +302,21 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 **Dictionary.** Vanishing measure → weak masked gradients recover bulk limit; low eigenspace moment matrix → directional contrast bounds; complete square on high-mode correction → reciprocal energy limit; thin-patch recovery → sharpness. The planar taper construction is prior Capdeboscq–Vogelius 2006; new matched spherical energy/mass law is the transfer.
 
 **Failure modes.** Contrast must stay fixed in this theorem; vanishing area alone is not axial concentration, and diffuse patches need moment-dependent bounds. Local singular mode does not imply its excitation by prescribed loading.
+
+## SLACK-01 — Retain discarded phase-quadrature slack for uniform thresholds
+**Verified input/output.** The spherical Pólya critical radius is determined through its sharp Airy correction and exact logarithmic and constant next terms. [Sharp expansion](https://github.com/blakestone-x/math/blob/b71ec726a1b506147d5c1f231553236b50a42c08/Spectral-Theory/Kelvin-Freitas-Salavessa-Spherical-Polya-Critical-Radius-Sharp-Airy-Correction-All-Energy-20270101/Exact-Logarithmic-And-Constant-Third-Order-Corrections/paper.tex).
+
+**Dictionary.** Uniform phase-counting inequality → identify the deliberately discarded positive tangent term → bound that slack at energies far beyond the proposed scaling → isolate compact critical window → spectral gap suppresses other radial levels → exact prefactors and minimization recover higher coefficients.
+
+**Prerequisites and credit.** Source phase/quadrature, classical Airy and Stirling, predicted leading C from Freitas–Salavessa. No novelty in those inputs. Need actual comparison across all eigenvalues; a formal first-radial expansion does not imply threshold.
+
+**Failure modes.** When retained slack is too weak relative to curvature error, global exclusion fails. Higher-level exact suppression is needed for next terms. No finite-dimensional exact first-mode characterization follows.
+
+## CAP-01 — Vanishing mass and logarithmic capacity yield spectral insertion
+**Verified input/output.** A shrinking high-weight patch on a closed surface contributes an exact limiting scalar 2π/τ even when its total weighted mass vanishes, at critical τ=mass·log(1/radius). [Spectral insertion](https://github.com/blakestone-x/math/blob/d6c0f419aaecb830358c697536e231382d1f3aff/Mathematical-Physics/Kelvin-Wu-Wei-Heat-Flux-Singularities-Angular-Moments-Sharp-Reciprocal-Needle-Asymptotics-All-Dimensions-20270101/Logarithmically-Critical-High-Contrast-Vanishing-Angular-Mass-Spectral-Insertion/paper.tex).
+
+**Dictionary.** Poincaré on a comparably sized outer ball → patch weighted variance vanishes; normalized patch average survives as a scalar coordinate; annular capacity lower and disjoint logarithmic recovery → extra scalar form; mass/energy convergence + minmax → merge spectra.
+
+**Prerequisites and credit.** Classical concentrated mass and logarithmic capacity, Nazarov comparable/divergent mass, GKL LlogL continuity in subcritical regime. Need bounded number of separated centers and patch area comparable to ε²; no regular patch boundary needed.
+
+**Failure modes.** Coalescing centers may couple capacity modes, different dimensions require different capacity scaling, nonvanishing masses are distinct. No loading/excitation consequence from angular eigenvalue alone.

@@ -1,4 +1,12 @@
 # Ranked research programs worth reading first
+## Kelvin selected results — January 1, 2027, 17:43 UTC
+
+- **[Spherical Pólya critical radius — explicit asymptotic conjecture and exact further terms](Spectral-Theory/Kelvin-Freitas-Salavessa-Spherical-Polya-Critical-Radius-Sharp-Airy-Correction-All-Energy-20270101/paper.pdf)**: Freitas–Salavessa's conjectured sharp Airy correction and error proved for every energy; [two exact additional terms with smaller remainder](Spectral-Theory/Kelvin-Freitas-Salavessa-Spherical-Polya-Critical-Radius-Sharp-Airy-Correction-All-Energy-20270101/Exact-Logarithmic-And-Constant-Third-Order-Corrections/paper.pdf) via exponential radial separation and exact prefactors. Internal dual proof audits, no finite-n first-mode or external acceptance claim.
+- **[Logarithmically critical thermal spectral insertion](Mathematical-Physics/Kelvin-Wu-Wei-Heat-Flux-Singularities-Angular-Moments-Sharp-Reciprocal-Needle-Asymptotics-All-Dimensions-20270101/Logarithmically-Critical-High-Contrast-Vanishing-Angular-Mass-Spectral-Insertion/paper.pdf)**: Full fixed-index spectrum of a matched-weight closed surface with vanishing patch masses, including exact scalar insertion 2π/τ and sphere's limiting threshold π. Classical concentrated-mass and subcritical theory credited.
+- **[Mixed local/fractional reaction-diffusion universal upper bounds](PDE/Kelvin-Lan-Zhang-Mixed-Local-Fractional-Gradient-Absorption-Universal-Type-I-Bounds-Critical-Threshold-Dichotomy-20270101/paper.pdf)**: One complete endpoint implication in Lan–Zhang §8.1, coefficient-explicit universal upper estimates; which critical branch occurs remains open. Prior local Liouville methods credited.
+
+Internal proof reviews, not external acceptance or absolute priority.
+
 ## Kelvin selected results — January 1, 2027, 17:21 UTC
 
 - **[Projective Wilde and strong relative character-order divisibility](Group-Theory/Kelvin-Wilde-Projective-Character-Malle-Navarro-Tiep-Strong-Relative-Order-Divisibility-20270101/paper.pdf)**: Extends the newly proved ordinary Wilde conjecture to every finite-group irreducible projective representation, then proves the full Malle–Navarro–Tiep relative formula by Clifford theory. All primes, no finite-simple-group classification; independent internal proof checks, external review pending.
