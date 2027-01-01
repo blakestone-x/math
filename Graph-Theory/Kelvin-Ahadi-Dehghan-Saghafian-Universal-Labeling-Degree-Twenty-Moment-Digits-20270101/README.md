@@ -6,3 +6,6 @@ This is an improvement of the known affirmative answer to Ahadi–Dehghan–Sagh
 
 Run the included dependency-free BigInt diagnostic with `node checker.js`. See VERIFICATION.md for exact totals and independent reviews. The whole present theorem is not claimed Lean-formalized.
 
+## Stronger frugal-prime moment companion
+
+The [new companion](frugal-README.md) improves this degree-20 bound to an upper bound of Δ^(11+o(1)), by combining a linear frugal-color palette, prime count recovery and variance-adaptive secondary digit packing. In particular a uniform degree-12 polynomial follows. [PDF](frugal-paper.pdf) · [TeX](frugal-paper.tex) · [verification](frugal-VERIFICATION.md). No first-solve or optimality claim.

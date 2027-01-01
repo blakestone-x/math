@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{Frugal prime colors and four-moment universal edge labelings\\An upper bound of $\Delta^{11+o(1)}$}
+\author{Stone Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A universal edge labeling assigns positive integer weights to a finite simple graph so that every orientation has distinct incoming weight sums at adjacent vertices. The polynomial boundedness question of Ahadi, Dehghan and Saghafian already has an affirmative answer, including a degree-thirty construction in the identified December 11, 2026 Lean proof. Our preceding five-moment construction gave a degree-twenty bound. We improve the upper bound to $\Delta^{11+o(1)}$. The ingredients are a proper frugal coloring with $O(\Delta)$ primary colors, prime representatives that recover incoming counts from two moments without a separate count digit, and secondary power-of-two edge weights within each primary-color pair. A variance bound permits the secondary weight to share the highest moment digit without a factor of $\Delta$. We give explicit finite bounds and an elementary local-lemma argument for the coloring input. This is an improved upper bound, not a first affirmative resolution or a proof of the optimal exponent.
+\end{abstract}
+\section{Statement and context}
+For an orientation $\mathcal O$ of a finite simple graph $G=(V,E)$ and an edge labeling $L:E\to\N_{>0}$, define
+\[
+ S_{\mathcal O,L}(v)=\sum_{e\in E:\,\mathcal O(e)\text{ enters }v} L(e).
+\]
+Call $L$ universal when $S_{\mathcal O,L}(u)\ne S_{\mathcal O,L}(v)$ for every $uv\in E$ and every orientation $\mathcal O$. Write $U(G)$ for the least positive integer $K$ for which a universal labeling from $\{1,\ldots,K\}$ exists.
+
+Ahadi, Dehghan and Saghafian asked whether $U(G)$ admits a polynomial bound depending only on maximum degree $\Delta(G)$ \cite{ads,mo}. The accepted December 5, 2026 Lean proof in Open Math Agents uses a degree-thirty-six bound \cite{first}; the identified December 11 improvement uses degree thirty \cite{second}. The latter remained the live accepted file when checked January 1, 2027. Polynomial boundedness is therefore not an open question. Our preceding paper \cite{prev} gave an explicit degree-twenty upper bound by symmetric moment digits and square coloring. Here we improve its exponent using a different coloring and packing mechanism.
+\begin{theorem}\label{th:main}
+For an absolute constant $A>0$, as $d\to\infty$,
+\[
+ \sup_{\Delta(G)\le d}U(G)\le
+ A d^{11}\bigl(\log(d+2)\bigr)^8
+ \exp\left((\log 2+o(1))\frac{\log d}{\log\log d}\right).
+\]
+In particular $U(G)\le \Delta(G)^{11+o(1)}$ as $\Delta(G)\to\infty$. For each fixed $\varepsilon>0$ there is a constant $A_\varepsilon$ such that $U(G)\le A_\varepsilon\Delta(G)^{11+\varepsilon}$ for all finite simple graphs of positive maximum degree. Edgeless graphs are vacuous and may use bound one.
+\end{theorem}
+This is an upper bound only. In particular it implies a uniform polynomial bound of degree twelve, not a fixed polynomial bound of degree eleven.
+
+A proper $q$-coloring is $b$-frugal if each vertex has at most $b$ neighbors of any one color.
+\begin{theorem}\label{th:finite}
+Let $G$ have maximum degree at most $d\ge1$ and a proper $b$-frugal coloring with at most $q$ colors, where $b,q$ are positive integers. Suppose there are $q$ distinct primes in $[P,2P]$, $P>2d$ an integer, and let $C$ be the largest chosen prime. Put
+\[
+ B_1=2dC+1,\quad B_2=dC^2+1,\quad B_3=2dC^2+1,\quad R=2^b.
+\]
+Then
+\begin{equation}\label{eq:bound}
+ U(G)\le 2C+B_1 C^2+2B_1B_2C^2+
+ B_1B_2B_3(2RC^3+R/2).
+\end{equation}
+In particular $U(G)\le O(d^3C^8\,2^b)$ with an absolute implicit constant.
+\end{theorem}
+\section{The prime-color moment construction}
+Assign distinct chosen primes to the primary color classes. Let $a_v$ be the prime assigned to vertex $v$. Properness implies $a_u\ne a_v$ on each edge. Frugality implies that, for any two distinct primary colors, the graph formed by edges between their classes is bipartite with maximum degree at most $b$. By K\"onig's line-coloring theorem \cite{konig}, it has a proper edge coloring using secondary colors from $\{0,\ldots,b-1\}$. Choose such a coloring independently for every unordered pair of primary colors. Write $s_e$ for the secondary color of edge $e$ and $w_e=2^{s_e}$, so $1\le w_e\le R/2$.
+
+For an edge $e$ with primary primes $a,c$, define the positive integer
+\begin{equation}\label{eq:label}
+ L_e=(a+c)+B_1ac+B_1B_2(a^2+c^2)
+ +B_1B_2B_3\bigl(Rac(a+c)+w_e\bigr).
+\end{equation}
+This is symmetric in the endpoints and independent of orientation. Since $a,c\le C$, its maximum is bounded by \eqref{eq:bound}.
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+Fix an arbitrary orientation and an edge $uv$. Let $a=a_u$ and $c=a_v$. Write $k,l$ for respective incoming edge counts, $S,S'$ for sums of the primary primes of incoming neighbors, and $Q,Q'$ for their sums of squares, with multiplicities. Counts are at most $d$. Suppose incoming label sums coincide.
+
+The first three packed sums at $u$ are
+\[
+ ak+S,\qquad aS,\qquad a^2k+Q,
+\]
+and at $v$ they are $cl+S'$, $cS'$, $c^2l+Q'$. At each vertex these are nonnegative integers strictly smaller than $B_1,B_2,B_3$, respectively, since the per-edge contributions are bounded by $2C,C^2,2C^2$. Successive Euclidean remainders and quotients therefore give
+\begin{equation}\label{eq:low}
+ ak+S=cl+S',\qquad aS=cS',\qquad a^2k+Q=c^2l+Q'.
+\end{equation}
+The sums of the highest combined digit also coincide; there is no bound needed for that digit sum.
+
+Because $a,c$ are distinct primes, the middle equality in \eqref{eq:low} gives $S=ct,S'=at$ for a nonnegative integer $t$. Since all primary primes lie in $[P,2P]$, $t=S/c\le2k\le2d$ (also $t\le2l$). The first equality becomes
+\[
+ a(k-t)=c(l-t).
+\]
+Thus $c\mid(k-t)$ and $a\mid(l-t)$. Both differences have absolute value at most $2d$, while $a,c\ge P>2d$, so they vanish. In particular
+\begin{equation}\label{eq:count}
+ k=l=t,\qquad S=kc,\qquad S'=ka.
+\end{equation}
+The counts cannot both be zero because $uv$ enters exactly one endpoint.
+
+The last equality in \eqref{eq:low} gives $D:=Q-kc^2=Q'-ka^2$. If $x$ runs over incoming neighbor primes of $u$ and $y$ over those of $v$, \eqref{eq:count} shows
+\begin{equation}\label{eq:variance}
+ D=\sum_x(x-c)^2=\sum_y(y-a)^2.
+\end{equation}
+Thus $D$ is a nonnegative integer. The difference of the two incoming cubic moment sums is
+\[
+ (a^2S+aQ)-(c^2S'+cQ')=(a-c)D.
+\]
+Write $W_u,W_v$ for incoming sums of secondary weights. Equality of the highest combined digit gives
+\begin{equation}\label{eq:high}
+ R(a-c)D=W_v-W_u.
+\end{equation}
+
+At $u$, incoming neighbors whose primary color is that of $v$ belong to the single pair-color bipartite graph containing $uv$. Their incident secondary colors are distinct, so their total secondary weight is at most $1+2+\cdots+2^{b-1}=R-1$. Every other incoming neighbor has a nonzero integer difference $x-c$, contributing at least one to \eqref{eq:variance}. There are at most $D$ such neighbors, each of secondary weight at most $R/2$. The analogous assertions hold at $v$, so
+\[
+ 0\le W_u,W_v\le R-1+\frac R2D.
+\]
+If $D\ge1$, the distinct odd primes $a,c$ differ by at least two. Equation \eqref{eq:high} then gives
+\[
+ 2RD\le |R(a-c)D|=|W_v-W_u|
+ \le R-1+\frac R2D<2RD,
+\]
+a contradiction.
+
+If $D=0$, all incoming neighbors at either endpoint have the primary color of the other endpoint, by \eqref{eq:variance}. Equation \eqref{eq:high} gives $W_u=W_v$. In the relevant color-pair graph the secondary colors of incoming edges at either endpoint are distinct. Equality of sums of distinct powers of two implies equality of the subsets of secondary colors. But the secondary color of $uv$ cannot occur on any other incident edge in this pair graph at either endpoint. Since $uv$ enters exactly one endpoint, its color occurs in precisely one of the two subsets, a contradiction.
+
+Thus incoming sums are distinct on each edge in every orientation, proving universality. The finite bound has been checked, and $B_1\le3dC$, $B_2\le2dC^2$, $B_3\le3dC^2$ for $d,C\ge1$ give the final absolute estimate.
+\end{proof}
+The location of the secondary weight matters. Putting it in a separate low digit would require a radix exceeding $d\,2^b$. Instead, the variance bounds the number of incoming edges outside the relevant color pair, and the matching-color part has secondary sum at most $R-1$. Thus the highest moment needs only the factor $R=2^b$.
+\section{An explicit frugal coloring bound}
+Molloy and Reed prove that every sufficiently large maximum-degree-$d$ graph has a proper $(d+1)$-coloring which is $50\log d/\log\log d$-frugal \cite[Theorem 1.1]{mr}; see their corrigendum \cite{mrc}. Their result builds on earlier work \cite{hmr}. We need only a linear palette, and give a short elementary local-lemma argument whose frugality parameter has leading coefficient one.
+\begin{lemma}\label{lem:frugal}
+For every integer $d\ge1$, put
+\[
+ q=32d,\qquad b=\min\{m\in\N_{>0}:m!\ge16d\}.
+\]
+Every finite simple graph of maximum degree at most $d$ admits a proper $b$-frugal $q$-coloring.
+\end{lemma}
+\begin{proof}
+Independently assign a uniformly random color from $\{1,\ldots,q\}$ to each vertex. Bad events are (i) a specified edge is monochromatic, probability $q^{-1}$; (ii) a specified subset of $b+1$ distinct neighbors of a specified vertex is monochromatic, probability $q^{-b}$. If $b\ge d$ there are no second-type events. Duplicate events indexed by different centers may be treated as distinct indexed events.
+
+Use the dependency graph joining events whose vertex variables intersect. Each event is independent of the collection with disjoint variable sets. Assign parameters $x_1=2/q$ and $x_2=(2/q)^b$, both at most $1/2$. Each given vertex variable belongs to at most $d$ first-type events and at most $d\binom{d-1}{b}$ second-type events: choose a center adjacent to the vertex, then $b$ other neighbors of the center. Here an out-of-range binomial is zero. The sum of the parameters touching the variable is bounded by
+\[
+ \frac{2d}{q}+d\binom{d-1}{b}\left(\frac2q\right)^b
+ \le\frac1{16}+\frac{d}{16^b b!}
+ \le\frac1{16}+\frac1{16^{b+1}}<\frac18.
+\]
+An event depending on $r$ variables has dependency-neighbor parameter sum at most $r/8$, by summing over its variables. The inequality $\log(1-x)\ge-2x$ for $0\le x\le1/2$ bounds the product of $1-x$ over these neighbors below by $e^{-r/4}$.
+
+For a first-type event $r=2$, so $e^{-1/2}>1/2$ and
+$x_1\prod_{B\sim A}(1-x_B)\ge q^{-1}$.
+For a second-type event $r=b+1$ and $(b+1)/4\le b/2<b\log 2$, so $e^{-(b+1)/4}\ge2^{-b}$ and
+$x_2\prod_{B\sim A}(1-x_B)\ge q^{-b}$.
+The asymmetric Lov\'asz local lemma \cite{lll} implies positive probability that no bad event occurs. The coloring is then proper and $b$-frugal.
+\end{proof}
+\section{Derivation of the asymptotic bound}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Use $q=32d$ and $b$ from Lemma~\ref{lem:frugal}. The prime number theorem gives $\pi(2P)-\pi(P)\sim P/\log P$ as $P\to\infty$ \cite{pnt}. Taking $P=\lceil100d\log(d+2)\rceil$ makes this difference asymptotic to $100d$, hence at least $32d$ for all sufficiently large $d$. Also $P>2d$. For the finitely many smaller degrees, choose $P$ larger if necessary, possible by the same theorem. Thus uniformly $C=O(d\log(d+2))$. A fully specified finite choice is the least integer $P>2d$ for which $[P,2P]$ contains at least $32d$ primes.
+
+By minimality of $b$, $(b-1)!<16d\le b!$. Stirling's formula \cite{stirling} gives $\log b!=b\log b-b+O(\log b)$, hence $b\log b\sim\log d$. Therefore
+\[
+ b=(1+o(1))\frac{\log d}{\log\log d},\qquad
+ 2^b=\exp\left((\log2+o(1))\frac{\log d}{\log\log d}\right).
+\]
+Substitution in the absolute bound $O(d^3C^8\,2^b)$ from Theorem~\ref{th:finite} proves the assertion. The factor multiplying $d^{11}$ is $d^{o(1)}$; any fixed positive exponent increment absorbs it and all bounded-degree exceptions into a constant.
+\end{proof}
+\section{Verification and limitations}
+The analytic proof does not depend on enumeration. A dependency-free exact integer diagnostic tested the construction on 594 deterministic finite graphs, with 7,041 edges and 5,173 primary-color pair subgraphs. It compared 105,370,524 feasible pairs of local incoming-edge subsets at adjacent vertices, each with the common edge entering exactly one endpoint, and found no equal sums. There were 379 graph instances with repeated primary color in a vertex neighborhood, maximum degree ten, and maximum observed color-pair degree four. The diagnostic additionally checked the minimal factorial threshold for degrees from one through 100,000. A separate coordinating reviewer's exact checker tested 1,094 graphs, 59,804 orientations, 396,632 adjacent sums and 14,208 local distinct sum comparisons. These checks corroborate arithmetic implementation, not the theorem by themselves.
+
+We do not claim discovery of frugal coloring, the local lemma, prime distribution, K\"onig's theorem or power-of-two subset encoding. Our earlier five-moment proof already used symmetric sums and moments. The contribution is the improved bound via prime count recovery, variance-adaptive digit packing and color-pair decomposition. Focused recent and older priority checks found the accepted December 5 and December 11 proofs, but no earlier bound matching the present exponent. This is not an exhaustive proof of historical priority. The argument is not presented as a Lean formalization, a deterministic polynomial-time labeling algorithm, or an optimal exponent theorem.
+
+\begin{thebibliography}{99}
+\bibitem{ads} A. Ahadi, A. Dehghan, M. Saghafian, \emph{Is there any polynomial upper bound for the universal labeling of graphs?}, J. Comb. Optim. 34 (2017), 760--770, \href{https://arxiv.org/abs/1701.06685}{arXiv:1701.06685}.
+\bibitem{mo} \emph{The universal labeling of graph}, MathOverflow question 169045, \url{https://mathoverflow.net/questions/169045/}.
+\bibitem{first} Open Math Agents contributor \texttt{julianibarz}, accepted proof of MO169045, December 5, 2026, \href{https://github.com/lefttosolve2/open-math-agents/pull/174230}{PR 174230}.
+\bibitem{second} Open Math Agents contributor \texttt{bufoproover}, improved proof of MO169045, December 11, 2026, \href{https://github.com/lefttosolve2/open-math-agents/blob/f44aa21e5e376a3f688388f7a539b7b15552aedf/proofs/mo-169045.lean}{immutable Lean source}, file blob \texttt{91937edbf6893ee90e5811a433230fecf0c176c3}.
+\bibitem{prev} Stone Research, \emph{Universal edge-labeling degree-twenty polynomial bound}, January 1, 2027, \href{https://github.com/blakestone-x/math/tree/b60d1f58cfb9e2c0e646af05d7c36de338c519a6/Graph-Theory/Kelvin-Ahadi-Dehghan-Saghafian-Universal-Labeling-Degree-Twenty-Moment-Digits-20270101}{immutable preceding manuscript}.
+\bibitem{konig} D. K\"onig, \emph{Theorie der endlichen und unendlichen Graphen}, Akademische Verlagsgesellschaft, Leipzig, 1936.
+\bibitem{mr} M. Molloy and B. Reed, \emph{Asymptotically optimal frugal colouring}, J. Combin. Theory Ser. B 100 (2010), 226--246, \href{https://doi.org/10.1016/j.jctb.2009.07.002}{doi:10.1016/j.jctb.2009.07.002}.
+\bibitem{mrc} M. Molloy and B. Reed, \emph{Corrigendum to Asymptotically optimal frugal colouring}, J. Combin. Theory Ser. B 100 (2010), 247--249, \href{https://doi.org/10.1016/j.jctb.2009.11.002}{doi:10.1016/j.jctb.2009.11.002}.
+\bibitem{hmr} H. Hind, M. Molloy and B. Reed, \emph{Colouring a graph frugally}, Combinatorica 17 (1997), 469--482.
+\bibitem{lll} P. Erd\H{o}s and L. Lov\'asz, \emph{Problems and results on 3-chromatic hypergraphs and some related questions}, in Infinite and Finite Sets, Colloq. Math. Soc. J\'anos Bolyai 10, North-Holland, 1975, pp. 609--627; standard asymmetric Lov\'asz local lemma.
+\bibitem{pnt} G. H. Hardy and E. M. Wright, \emph{An Introduction to the Theory of Numbers}, sixth edition, Oxford University Press, 2008, prime number theorem.
+\bibitem{stirling} W. Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol. I, third edition, Wiley, 1968, Stirling's formula.
+\end{thebibliography}
+\end{document}
+
