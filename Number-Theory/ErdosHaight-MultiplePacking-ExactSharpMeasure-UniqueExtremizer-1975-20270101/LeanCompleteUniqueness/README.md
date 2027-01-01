@@ -1,0 +1,9 @@
+# Erdős–Haight uniqueness and sharp variants
+
+Depends on the exact [LeanSharpMeasure proof](https://github.com/blakestone-x/math/tree/cc03d1092d3df8dfad5fd8ad4abfda51b55bd50b/Number-Theory/ErdosHaight-MultiplePacking-ExactSharpMeasure-UniqueExtremizer-1975-20270101/LeanSharpMeasure), whose manifest is pinned in BASE-SHA256.txt. The original [1975 problem manuscript](https://github.com/blakestone-x/math/blob/671812c6778df59f9b550545f80cd834c552083e/Number-Theory/ErdosHaight-MultiplePacking-ExactSharpMeasure-UniqueExtremizer-1975-20270101/paper.md) is unchanged.
+
+`Haight.extremizer_unique_ae`: every measurable admissible S contained in (1,∞) with Lebesgue measure 1143/720 equals the explicit five-interval extremizer almost everywhere. Unlike a mere rational diagnostic this proves actual global uniqueness: the exact 208-cell equality certificate, real profile equality support, Tonelli equality saturation, and compulsory multiplier choices all use literal real sets and actual measure. No new axioms.
+
+`Haight.sharp_positive_attained`: the literal positive-number formulation has sharp measure 1861/720, attained by adding (0,1] to the five intervals. `Haight.sharp_scaled_attained`: every positive cutoff a has sharp measure a·1143/720 on (a,∞), attained by the scaled five intervals. `Haight.positive_extremizer_unique_ae` and `Haight.scaled_extremizer_unique_ae` prove actual uniqueness almost everywhere for both variants.
+
+Run MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh. By default the dependency is sibling ../LeanSharpMeasure; set BASE_DIR explicitly if needed. Requires pinned Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. The build verifies exact baseline and local manifests, compiles the 63 baseline declarations and 43 new reports and compares 43 new source reports with fresh imports. Both exact finite certificates may take several minutes.
