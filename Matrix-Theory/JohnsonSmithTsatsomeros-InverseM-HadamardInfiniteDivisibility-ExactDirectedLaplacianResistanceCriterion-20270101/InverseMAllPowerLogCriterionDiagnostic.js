@@ -1,0 +1,18 @@
+// Exact finite logarithmic tests for matrices of powers of a common base.
+// Each nonzero entry is 2^e, e an integer; null means zero. Run Node >=18.
+function det(a){const n=a.length;if(!n)return 1n;let z=0n;for(let j=0;j<n;j++)z+=(j%2?-1n:1n)*a[0][j]*det(a.slice(1).map(r=>r.filter((_,k)=>k!==j)));return z;}
+function adj(a){let n=a.length;return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>((i+j)%2?-1n:1n)*det(a.filter((_,k)=>k!==j).map(r=>r.filter((_,k)=>k!==i)))));}
+function polys(a){if(a.length===0)return new Map([[0n,1n]]);let p=new Map();for(let j=0;j<a.length;j++)if(a[0][j]!==null)for(let [v,c] of polys(a.slice(1).map(r=>r.filter((_,k)=>k!==j)))){let k=v+a[0][j];p.set(k,(p.get(k)||0n)+(j%2?-c:c));}return new Map([...p].filter(([k,v])=>v!==0n));}
+function first(p){for(let k=0;k<p.size;k++){let s=0n;for(let [e,c] of p)s+=c*e**BigInt(k);if(s)return s>0n?1:-1;}if(p.size)throw Error('Vandermonde');return 0;}
+function moment(a){if(first(polys(a))!==1)return false;for(let i=0;i<a.length;i++)for(let j=0;j<a.length;j++)if(i!==j){let s=first(polys(a.filter((_,k)=>k!==j).map(r=>r.filter((_,k)=>k!==i))));if(((i+j)%2?-s:s)>0)return false;}return true;}
+function centered(a){let n=a.length,N=BigInt(n),rows=a.map(r=>r.reduce((x,y)=>x+y,0n)),cols=a[0].map((_,j)=>a.reduce((s,r)=>s+r[j],0n)),sum=rows.reduce((x,y)=>x+y,0n);let C=a.map((r,i)=>r.map((x,j)=>N*N*x-N*rows[i]-N*cols[j]+sum+1n));let d=det(C);if(!d)return false;let A=adj(C);for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j&&((N*N*A[i][j]-d)*d>0n))return false;return true;}
+let seed=112358;function rand(m){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%m;}
+let cases=0,accepted=0,synthetic=0,exactPowers=0,zeroCases=0;
+for(let n=1;n<=5;n++)for(let r=0;r<500;r++){let A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>BigInt(i===j?0:-1-rand(9))));let m=moment(A),c=centered(A);if(m!==c)throw Error('criterion mismatch');cases++;accepted+=Number(m);}
+function gcd(a,b){a=a<0n?-a:a;b=b<0n?-b:b;while(b){[a,b]=[b,a%b];}return a;}
+for(let n=2;n<=5;n++)for(let r=0;r<120;r++){let L=Array.from({length:n},()=>Array(n).fill(0n));function cycle(v,w){for(let b=0;b<v.length;b++){let i=v[b],j=v[(b+1)%v.length];L[i][i]+=w;L[i][j]-=w;}}
+cycle(Array.from({length:n},(_,i)=>i),1n);for(let k=0;k<4;k++){let i=rand(n),j=rand(n);if(i===j)continue;cycle([i,j],BigInt(1+rand(2)));}
+let J=L.map(r=>r.map(v=>v+1n)),B=adj(J),d=det(J);if(d<=0n)throw Error('laplacian');let H=B.map((r,i)=>r.map((v,j)=>v-B[j][j]));let g=H.flat().reduce((a,b)=>gcd(a,b),0n);H=H.map(r=>r.map(v=>v/g));if(!moment(H)||!centered(H))throw Error('construction');synthetic++;
+for(let a of [1n,2n,3n,6n,12n]){let min=H.flat().reduce((u,v)=>u<v?u:v,0n);let M=H.map(r=>r.map(v=>2n**((v-min)*a)));if(det(M)<=0n)throw Error('kernel det');let C=adj(M);for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j&&C[i][j]>0n)throw Error('kernel sign');exactPowers++;}}
+for(let n=2;n<=4;n++)for(let r=0;r<100;r++){let A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>i===j?0n:(rand(3)===0?null:BigInt(-1-rand(4)))));if(!moment(A))continue;let min=A.flat().filter(v=>v!==null).reduce((u,v)=>u<v?u:v,0n);for(let a of [1n,2n,5n]){let V=A.map(r=>r.map(v=>v===null?0n:2n**((v-min)*a)));if(det(V)<=0n)throw Error('zero det');let C=adj(V);for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j&&C[i][j]>0n)throw Error('zero sign');zeroCases++;}}
+console.log(JSON.stringify({status:'PASS',exact_centered_vs_moment_cases:cases,accepted,balanced_laplacian_instances:synthetic,exact_power_checks:exactPowers,zero_pattern_power_checks:zeroCases},null,2));
