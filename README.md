@@ -32,7 +32,11 @@ Independent internal mathematical checks; external priority and referee acceptan
 
 **[A245211 with two simple prime factors](A245211/four-primes-two-simple/README.md)** · 1 January 2027. Proposed computer-assisted proof that every fixed point on four distinct primes must have at least three repeated prime factors. Two exact enumerations exclude the new case. The unrestricted question remains open.
 
-**[Sharp order of sums of two palindromes](Number-Theory/Zakharov-CillerueloLucaBaxter-Green95-TwoPalindromeSums-SharpSquareRootLogarithmicOrder-20270101/paper.pdf)** · 1 January 2027. Closes the quantitative gap in Zakharov's 2024 work (Green #95): Θ(X/√log X) in every integer base. A sparse digit switch and collision rigidity identify the sharp exponent.
+**[Sharp order of sums of two palindromes](Number-Theory/Zakharov-CillerueloLucaBaxter-Green95-TwoPalindromeSums-SharpSquareRootLogarithmicOrder-20270101/paper.pdf)** · 1 January 2027. Closes the quantitative gap in Zakharov's 2024 work (Green #95): Θ(X/√log X) in every integer base. A sparse digit switch and collision rigidity identify the sharp exponent. [Complete Lean theorem and clean build](Number-Theory/Zakharov-CillerueloLucaBaxter-Green95-TwoPalindromeSums-SharpSquareRootLogarithmicOrder-20270101/LeanSharpOrder/README.md).
+
+**[Erdős #783 sharp sieve stability](Number-Theory/ErdosTaoChojecki-CoprimeSieve-ExactQuadraticStabilityConstant-AllBudgetPhase-20270101/paper.pdf)** · 1 January 2027. Exact local stability coefficient across every reciprocal budget, with a critical jump at log 2; Tao’s optimum-value result is credited.
+
+**[Edge-chromatic](Graph-Theory/GoodallHermannKotekMakowskyNoble-EdgeChromaticPolynomial-CompleteAlgebraicDichotomy-PlanarBipartiteSubcubic-20270101/paper.pdf) and [injective-chromatic](Graph-Theory/GoodallHermannKotekMakowskyNoble-InjectiveChromaticPolynomial-CompleteAlgebraicSpectrum-PlanarBipartiteSubcubicProductExtraction-20270101/paper.pdf) evaluation** · 1 January 2027. Complete algebraic complexity spectra on planar bipartite simple graphs of degree at most three; answers the 2018 generalized chromatic questions.
 
 **[Ge–Štefankovič rank-edge polynomials](Theoretical-Computer-Science/GeStefankovic-BipartiteRankEdgePolynomial-UnconditionalCompleteAlgebraicPointComplexityDichotomy-20270101/paper.pdf)** · 1 January 2027. Unconditional complete algebraic-point complexity classifications for both polynomials, answering the two 2012 questions and removing the GRH hypothesis.
 
