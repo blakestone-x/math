@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Sharp missing-pattern bound for A371823](Golden-permutation-patterns/row-33-missing-peaks/README.md)** · 1 January 2027. At total length 10 the largest compatible family has 996 members. At 11 a family of 2,089 exceeds the proposed extension. Two enumerations and a separate check establish this finite step. The conjecture for all greedy rows remains open.
+
 **[Verified decomposition interpreter for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Interpreter.pdf)** · 31 December 2026. Lean derives the minimum pair threshold from compact input and checks a linear packed cursor count per decision. The full runtime proof remains open.
 
 **[A245211 through 300 prime factors](A245211/squarefree-300/README.md)** · 1 January 2027. Two exact searches exclude all remaining squarefree cases through 300. Separate [Lean checks](A245211/squarefree-lean/README.md) cover three breaks at 255, 273 and 297 and an unbounded family of prime counts. The full conjecture remains open.
