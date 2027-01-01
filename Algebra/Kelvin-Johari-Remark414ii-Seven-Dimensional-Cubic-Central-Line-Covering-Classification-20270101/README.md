@@ -13,3 +13,8 @@ Over every field the manuscript classifies all equality cases with second factor
 ## Closed-field central-line rigidity and general factor dimensions
 
 [New proof](Closed-Field-Dimension-Obstructions/README.md): the entire central-line equality sector over algebraically closed fields consists precisely of the seven-dimensional characteristic-three exterior model; over real closed fields it is empty. More generally, if the third factor is smaller than the first over either closed field, the bracket must be alternating in three arguments (impossible outside characteristic three). Characteristic classes provide necessary first/middle/third dimension bounds, with real lower bound only for odd first dimension; no general-field or full equality classification. [PDF](Closed-Field-Dimension-Obstructions/paper.pdf) · [TeX](Closed-Field-Dimension-Obstructions/paper.tex) · [verification](Closed-Field-Dimension-Obstructions/VERIFICATION.md).
+
+
+## All finite-field degrees: dimension dichotomy and infinite nonfull-rank models
+
+[New theorem](Finite-Field-Dimension-Dichotomy/README.md) proves the first-factor dimension is precisely either equal to or twice the second. In the equal-dimensional sector local rank equals scalar-pencil rank, necessarily even. Classical Gow incidence and Gow–Quinlan cyclic field brackets credited; explicit actual class-three covering models exist in infinitely many odd degrees over every finite field, not mere restriction-of-scalars replication. No general equal-dimensional classification or necessity of the construction's gcd conditions. [PDF](Finite-Field-Dimension-Dichotomy/paper.pdf) · [TeX](Finite-Field-Dimension-Dichotomy/paper.tex) · [verification](Finite-Field-Dimension-Dichotomy/VERIFICATION.md).

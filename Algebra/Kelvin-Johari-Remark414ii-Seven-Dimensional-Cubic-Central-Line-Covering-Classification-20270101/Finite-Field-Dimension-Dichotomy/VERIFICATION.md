@@ -1,0 +1,3 @@
+# Verification
+
+Two independent nonauthor analytic cold audits (formal and root) PASS exact all-degree dimension dichotomy and actual cyclic bracket covers. Checks: dual projective transitivity and radical incidence, uniqueness of prime-power-minus-one products including binary edge case, rank equality, Frobenius brackets and Jacobi, power-map gcds, actual triangular shears and central adjustment, infinite-degree arithmetic conditions. Exact Gow Lemma 3 and Gow–Quinlan §2/Lem3/Thm1 credited; predecessor full-rank theorem pinned. All proof analytical, no external acceptance or general equal-rank classification claim.
