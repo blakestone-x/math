@@ -77,3 +77,41 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 **Verified input/output.** For families of translated torus monomial maps with coefficients in fixed finite-rank group, choose fresh valuation probes independent of coefficients using weak approximation and norm descent. Geometric forward/backward avoidance then follows by a unique minimal term; in characteristic zero, finite-rank coset covers transfer equality at one arithmetically independent point into exact character identities on the entire graph closure. [Core and graph-fiber companion](https://github.com/blakestone-x/math/commit/f58a1f118faf02592a6ec390a297f74fdfad76f5).
 
 **Dictionary and failure checks.** Moment-curve probes or n² dimension-incidence probes → simultaneous nonvanishing against finite differences in any invertible rational transform; fresh place valuations → coefficient units; Laurent/ESS coset cover → primitive character lattices; one independent evaluation → entire monomial identity → exact set-theoretic fiber and graph closure reconstruction. Geometric avoidance works on global function fields because valuation matrices remain rational; the coset cover argument used here is characteristic zero. Do not extend to arbitrary projective maps, scheme multiplicities, or optimal probe count without proof.
+
+## TOWER-10 — Nonzero inverse-tower defect after denominator stabilization
+**Verified input/output.** In Nagata's infinite-dimensional block-polynomial domain, fraction-field cohomology has nonzero second Ext for every stated uncountable-field construction, and first Ext is nonzero exactly when a block is one-dimensional. [#1135 proof](https://github.com/blakestone-x/math/blob/d27c3c0f0597b02890c7f24a5c6977a26d40d6cc/Algebra/Kelvin-Sather-Wagstaff-Totushek-Nagata-Question29-Exact-First-Fraction-Field-Ext-20270101/paper.pdf).
+
+**Dictionary.** Finite character → eventually constant quotient tower modulo each nonzero denominator; product difference map → explicit nonzero cokernel from infinitely many local poles; snake lemma → uniquely divisible fraction-field vector space; vanishing first Ext of finite semilocal pieces → connecting injection into second Ext globally. Pairwise shared height-one primes glue the local principal-completion residues.
+
+**Prerequisites and credited sources.** The algebraic completion identity and ordinary countable derived inverse limits are classical; Thorup's nonzero-ideal completeness and Thompson's countable-field Nagata results are prior. The exact block geometry and pole witness are needed. Do not replace this with projective dimension alone.
+
+**Failure modes.** Finite character is not h-locality: the cross-bilinear prime lies in two maximal blocks. Without denominator stabilization or a demonstrably nonzero tower cokernel the injection does not prove nonvanishing. No unbounded Ext-degree claim.
+
+**Next transferable question.** Find another domain or category with a countable localization exhaustion, eventual quotient stabilization, low-degree local vanishing, and a concrete obstruction to compatible lifts. This is an open transfer direction.
+
+## ENERGY-11 — Dualize a recursive geometric quantity into a fixed-grid probability energy
+**Verified input/output.** Yokoyama's optimized ordered binary splitting quantity on compact subsets of the line is equivalent to a fixed dyadic probability energy and intrinsic inverse ball-mass integral, with a single-measure divergence witness and finite-trie constant-factor evaluation. [#1134 proof](https://github.com/blakestone-x/math/blob/ec8264b4f909bde643480d5841abdb28600210ec/Analysis/Kelvin-Yokoyama-Critical-Values-Sharp-Entropy-Integrability-20261230/Dyadic-Probability-Energy/paper.pdf).
+
+**Dictionary.** Recursive ℓ^n costs → finite-tree probability duality; cut the tree at each dyadic scale → charge only geometric bands to ancestor radii; atomic representatives preserve truncated energy → compact passage; three-neighbor good-mass estimates → intrinsic ball formula; sparse probability mixture → one divergent witness.
+
+**Prerequisites and credited sources.** Yokoyama's exact inverse-Hölder/critical-value characterization and its dyadic ingredients are prior, as are related nonshrinking embedding methods; the new comparison is the fixed-grid and intrinsic energy equivalence. The previous sharp entropy examples are not new here.
+
+**Failure modes.** One-dimensional ordered partitions and the geometric charge are essential to this proof. An arbitrary metric or higher-dimensional target does not follow without a new comparison. The finite-trie operation count is not a real-arithmetic bit complexity theorem.
+
+## DIGIT-12 — Variance-adaptive mixed-radix collision obstruction
+**Verified input/output.** Universal edge-label bounds sharpened from an explicit degree 20 to an upper bound of Δ^(11+o(1)). [#1133 companion](https://github.com/blakestone-x/math/blob/bd81d28b749874005e44bffeea6eecb2742b8a6d/Graph-Theory/Kelvin-Ahadi-Dehghan-Saghafian-Universal-Labeling-Degree-Twenty-Moment-Digits-20270101/frugal-paper.pdf).
+
+**Dictionary.** Frugal primary colors → small repeated-color neighborhoods; distinct primes → recover equal counts by divisibility with no count digit; moments → nonnegative common variance D; mismatching neighbors ≤D; high digit embeds local binary subset marker with error proportional to D; integer prime gap overcomes the perturbation unless D=0, when common-edge orientation contradicts unique bit occurrence.
+
+**Prerequisites and credited sources.** Ahadi's original label model and powers-of-two idea, December 5 and 11 accepted polynomial proofs, asymmetric local lemma, König line-coloring, Molloy–Reed frugal coloring and its corrigendum, prime number theorem. This is a new upper-bound construction, not first polynomial existence or optimal degree.
+
+**Failure modes.** If integer moments have carry, color primes are too small, or the common edge bit is not locally unique, the separation proof fails. The factor 2^b is subpolynomial for b~log Δ/log log Δ, not bounded; do not claim O(Δ^11).
+
+## CUTOFF-13 — A sign-preserving cutoff resolvent on a noncompact particle system
+**Verified input/output.** Arbitrary real-supported weak initial root laws, with no support or moment bound and unrestricted complex outliers, converge along the backward polynomial heat ray; a finite-degree uniform cutoff-resolvent error is controlled by the initial weak metric and degree. [#1128 companion](https://github.com/blakestone-x/math/blob/ec8264b4f909bde643480d5841abdb28600210ec/Probability/Kelvin-Hall-Vu-Backward-Heat-Universality-Asymptotically-Real-Unrestricted-Complex-Outliers-20270101/unbounded-paper.pdf).
+
+**Dictionary.** Bounded Hessian tests and antisymmetric pair sums → uniform tail and transverse confinement; compact transverse cutoff preserves transform sign and holomorphic dependence on probe point; pair divided differences → closed Burgers equation plus bounded bad-pair error; backward characteristic stays in safe half-plane → direct Gronwall comparison; Stieltjes uniqueness identifies real limit.
+
+**Prerequisites and credited sources.** Hall–Vu compact-source framework, Kabluchko real-rooted limits, classical root ODE and Biane free convolution subordination. Need actual antisymmetric pairing, a sign-preserving cutoff, negligible bad mass and collision-continuity justification.
+
+**Failure modes.** Raw planar resolvent can see arbitrarily near complex outliers, so this is a cutoff transform, not a uniform raw transform bound. No arbitrary planar weak law, general forward complex time or moment convergence claim.
