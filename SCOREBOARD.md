@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Gerbicz gcd dynamics](A351871/affine-drift-20270101/README.md)** · 1 January 2027. Proposed computer-assisted drift exclusions. No arithmetic return with period at most 16 or primitive direction coordinates at most 65,536. The cyclic determinant equations have no solution with primitive slopes at most 1,024, at any period. The general parity problem remains open.
+
 **[A245211 at 329 prime factors in Lean](A245211/squarefree-329-lean/README.md)** · 1 January 2027. A recursive residue search in the Lean kernel excludes all squarefree fixed points at this count. Both guard checks passed. An earlier independent submission for the same mathematical statement is linked in the note.
 
 **[A245211 with two simple prime factors](A245211/four-primes-two-simple/README.md)** · 1 January 2027. Proposed computer-assisted proof that every fixed point on four distinct primes must have at least three repeated prime factors. Two exact enumerations exclude the new case. The unrestricted question remains open.
