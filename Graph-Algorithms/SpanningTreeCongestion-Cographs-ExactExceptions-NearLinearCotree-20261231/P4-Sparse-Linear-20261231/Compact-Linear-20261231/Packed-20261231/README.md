@@ -1,5 +1,7 @@
 # Packed spanning-tree congestion on compact decompositions
 
+**[Verified decomposition interpreter for spanning-tree congestion](Unified-20261231/Interpreter.pdf)** · 31 December 2026. Lean derives the minimum pair threshold from compact input and checks a linear packed cursor count per decision. The full runtime proof remains open.
+
 **[Spanning-tree congestion on compact cographs and P₄-sparse graphs](Unified-20261231/README.md)** · 31 December 2026. Consolidated preprint, revised histogram construction, Lean proofs of packed matching and a conditional linear work bound. The complete solver-to-model proof remains open. The new regression logs supersede the historical counters below.
 
 **31 December 2026** · [Complexity and implementation audit](Audit.pdf) · [Source](Audit.tex) · [Original manuscript](../Compact-STC.pdf) · [C++ entry point](main.cpp) · [Test log](run.log) · [Lean replay](lean.log)

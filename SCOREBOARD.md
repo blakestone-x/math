@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Verified decomposition interpreter for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Interpreter.pdf)** · 31 December 2026. Lean derives the minimum pair threshold from compact input and checks a linear packed cursor count per decision. The full runtime proof remains open.
+
 **[A245211 through 300 prime factors](A245211/squarefree-300/README.md)** · 1 January 2027. Two exact searches exclude all remaining squarefree cases through 300. Separate [Lean checks](A245211/squarefree-lean/README.md) cover three breaks at 255, 273 and 297 and an unbounded family of prime counts. The full conjecture remains open.
 
 **[Spanning-tree congestion on compact cographs and P₄-sparse graphs](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/README.md)** · 31 December 2026. Consolidated preprint, revised histogram construction, Lean proofs of packed matching and a conditional linear work bound. The complete solver-to-model proof remains open.

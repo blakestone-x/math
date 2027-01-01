@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173553}\definecolor{accent}{HTML}{00685B}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={A verified decomposition interpreter for spanning-tree congestion}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Verification supplement}
+\fancyhead[R]{\small\color{accent}Preprint \quad 31 December 2026}
+\fancyfoot[L]{\small\color{ink}Spanning-tree congestion on compact decompositions}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\lab}[1]{\textbf{\color{accent}#1.}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries A verified decomposition interpreter\\ for spanning-tree congestion\par}
+{\large\color{accent}From a compact input to a minimum pair threshold and a certified scan count\par}
+Blake Stone research repository \quad AI-assisted preprint for review
+
+\lab{Abstract} We give an executable Lean interpreter for the ordered matching problem in the companion paper [1]. It generates both child states, checks surviving terminals and reports how many aligned pairs of packed blocks it processed. The same recursive evaluation generates the evidence required by the fork-cost theorem. For an input of order $n$ one decision takes at most $20{,}484n$ aligned cursor iterations. A binary search verifies the minimum threshold. We separate this cost from the cost of computing the input streams. A formally checked example shows why the distinction matters.
+
+\sect{1\quad Statement}
+The input grammar has vertices, binary complete joins and disjoint unions, and spiders with thin or thick incidence and an optional recursively specified head. Use the spider conventions of [1]. Let $n$ count the represented vertices. A connected root is a vertex, a join or a spider. For a feasible quasi-star center, pair each nonneighbor with a distinct common neighbor. Let $P$ minimize the maximum sum of the two endpoint degrees over these pairs, taking zero for no pairs.
+
+\lab{Theorem} For each integer threshold $T$, the interpreter computes exactly the represented centers whose ordered matching admits pair limit $T$. Its nonempty-output predicate agrees with the input-order specification of Section 2. With $q=\max(12,\lfloor(1+\lfloor\log_2 n\rfloor)/64\rfloor)$, the number of aligned cursor iterations is at most $20{,}484n$. For a connected root, the search returns the least nonnegative feasible limit and a nonempty list of centers. There are at most $\lfloor\log_2(2n)\rfloor+2$ calls, including the final witness of feasibility. Every call has its own evidence. The formal statements are \code{cached\_decision}, \code{solved} and \code{each\_probe} in \code{Cache.lean}.
+
+\lab{Connection to congestion} The graph reduction of [1] identifies the least feasible limit with $P$. In root joins with no universal vertex outside the two-hub family the optimum is $\max(\Delta,P-2)$. The direct cases of [1] still apply. For two independent hubs joined to two disjoint edges the interpreter returns seven. The best quasi-star costs five and the unrestricted optimum is four. The interpreter certifies the matching stage of the algorithm. It does not construct a spanning tree.
+
+\newpage
+\sect{2\quad Independent semantics and compilation}
+For each module, let $p$ count complete outside neighbors. At a union pass $p$ to each child. At a join add the sibling order. For a spider with $k\ge2$ bodies and $r$ head vertices put $\ell=1$ for thin incidence and $\ell=k-1$ for thick incidence. Pass $p+k$ to its head. The body and leg degrees are
+\[
+                  D=p+k-1+r+\ell,\qquad L=p+\ell.
+\]
+These recurrences define \code{degrees} in input order.
+
+\lab{Input-order specification} In \code{Independent.lean}, \code{feasible} takes a list $R$ of available integer supports. A vertex succeeds. A binary split tries either continuation, using the sibling as follows.
+\begin{itemize}
+\item At a join, a sibling vertex of degree $d$ contributes one support $T-d$. Prepend all these occurrences to $R$.
+\item At a union, each sibling vertex of degree $d$ must consume a distinct occurrence of support at least $d$. Any eligible choice is allowed. Recurse on the remaining list.
+\end{itemize}
+A spider tests a body. It succeeds if $D+L\le T$ or there are enough outside supports of level at least $L$ for every missed leg. The number missed is $k-1$ in the thin case and one in the thick case. The sufficiency of body representatives follows from the neighborhood argument of [1]. The specification contains no orientation, packed state or choice of scan positions.
+
+\lab{Compilation} Put the smaller child first, keeping input order on ties. A terminal contains the list of mandatory leg requests, one center cost and the remaining costs. All the head vertices still contribute to its degree multiset. Theorems \code{orientation}, \code{compile\_perm} and \code{compile\_size} prove the order condition, multiset preservation and total size. Returned identifiers are offsets of terminal starts in the oriented order. A spider occupies its full order and contributes a single representative.
+
+\lab{Proof bridge} A route records every sibling, its operation, and its supports or requests down to the selected terminal. The theorem \code{all\_centers} characterizes each output identifier by a route with a successful unrestricted run. The theorem \code{semantic} removes the orientation and cost permutations. At a join, the supply list changes only by permutation. At a union, for any fixed suffix let $X$ be the future external demands from the demand theorem of [1]. Paying $B$ and then admitting $X$ is equivalent to admitting $B\mathbin{+\!\!+}X$ from the old pool. The latter test is invariant under reordering $B$. This proves \code{input\_correct} without imposing a preferred matching on the independent specification.
+
+\newpage
+\sect{3\quad Computing all levels from a sparse scan}
+For a list $A$ write $A(t)$ for the number of entries at least $t$. Write $U$ for the red tail of the current module and $W$ for its complementary white tail. Initially all entries are red. Fix the retained child $A$ and sibling $B$, and let $C$ list $T-d$ for $d$ in $B$. The join computes a red tail by a suffix maximum of $a-b$. The union computes a white tail by a prefix minimum. Both operations use the following inputs.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Transition & Retaining & $a$ & $b$\\\midrule
+Join & smaller & $A$ & $C+W$\\
+Join & larger & $U$ & $B+C$\\
+Union & smaller & $A$ & $U$\\
+Union & larger & $W$ & $B$\\\bottomrule
+\end{tabular}
+\end{center}
+The two expressions on each operation agree by $U+W=A+B$. A union fails if the minimum becomes negative. Replacing each tail $a(t)$ by $-a(-t)$ turns the minimum into the same maximum computation with the output transformed back.
+
+\lab{Critical positions} Let $a,b$ be decreasing integer tails, possibly signed, both constant above $H$. Put $f=a-b$. To evaluate $\max_{z\ge t}f(z)$ it suffices to take the maximum of $f(t)$, $f(H)$ and $f(y)$ at selected positions $y\ge t$. If $a$ is the sparse tail select its jump positions, with a jump at $i$ between $i$ and $i+1$. Move $z$ to the first such position at or above $z$. Until then $a$ is unchanged and $b$ can only decrease. If there is no such position use the constant end. If $b$ is sparse, take one plus each jump position. Move $z$ left to the most recent such boundary or to $t$, whichever is greater. Here $b$ is unchanged and $a$ can only increase. These are \code{left\_cover} and \code{right\_cover}.
+
+\lab{Executable reconstruction} Sort the selected cuts in descending order, allowing duplicates. For consecutive cuts $h,l$ starting at $H$, emit the two nonnegative differences $a(l)-a(h)$ and $b(l)-b(h)$. If $v$ is the maximum so far then the carry is $v-f(h)$. The PAY kernel emits $(f(l)-v)_+$ and passes $\max(v,f(l))-f(l)$. Summing the emitted counts down to $t$ starting at $f(H)$ and taking the maximum with $f(t)$ proves \code{envelope}. Thus the result is defined at every integer, including an omitted query position. The theorem \code{project} connects this operation to the fixed-plan theorem even when a union rejects an entire continuation.
+
+\newpage
+\sect{4\quad The interpreter generates the fork evidence}
+\lab{Accounting unit} A tick is one aligned pair of input blocks in the PAY scan. \code{dispatch} constructs a cursor once, passes those pairs to \code{applyBlocks} and returns the cursor length with the new state and success flag. Each visited split charges both child jobs. Recursion continues only through successful children. The log contains the hits, ticks, a quantity called \code{bulk} and the number of visited splits. \code{measured\_eq} identifies this execution with the semantic evaluator.
+
+\lab{Automatic bounds} Let $l$ be the smaller child order and $s$ the head order of the current heavy path. The selected list has length at most $2l$ for each job. Both streams together have at most $4l$ fields. The sum of a stream is bounded by the variation of its tail, since the differences telescope. It is at most the number of occurrences represented, even for the signed reverse. The two colors partition the parent costs. Thus the combined mass of the streams is at most $4s$. The proof in \code{resources} derives both inequalities from the incoming state. No window, cost bound or matching transcript is passed to the interpreter.
+
+\lab{A single charged walk} For job costs $r_1,r_2$ at a split charge
+\[
+            b=\max((r_1-2)_+,(r_2-2)_+).
+\]
+Whichever job attains the maximum supplies the two actual input lists at this walk node. Reset the head size to $l$ on the light edge and retain it on the heavy edge. A rejected child gives a stopped walk. By induction, \code{emitted} constructs the predicate \code{Walk} at unit precision with constant four, total weight \code{bulk}, and
+\[
+          \text{ticks}\le 2\,\text{bulk}+4\,\text{forks},
+          \qquad\text{forks}<n .
+\]
+The packing and potential theorem \code{decision} of [1] gives $\text{bulk}\le 10{,}240n$. This proves the claimed tick bound. The result applies to every compiled input with no trace hypothesis.
+
+\lab{Optimization} Increasing $T$ by $e\ge0$ shifts every available support by $e$ and preserves all old payments. At $T=2n$, a join can choose its smaller side and cover all of it from the other side. The theorem \code{enough} proves this by induction with a pool whose supports dominate all remaining costs. Spider and vertex roots also succeed. Binary search halves a closed bracket with a feasible upper endpoint. The proof \code{minimum} bounds both the probe count and the sum of the measured ticks. The cached search preserves the entire trace.
+
+\newpage
+\sect{5\quad A cost counterexample and repair}
+A cursor count alone cannot price the reference interpreter. The original computation chose a sentinel for each job by scanning the sibling, child and reflected sibling lists. To test the cost proof, form the complete graph by repeatedly joining a new singleton to the previous graph. Each join is traversable in both directions, regardless of the threshold. At a split of order $m$ the two lists for finding sentinels have lengths $2m-1$ and $m+1$. Their total over an input of order $n$ is
+\[
+                     \sum_{m=2}^{n}3m=\frac{3(n-1)(n+2)}2 .
+\]
+Theorem \code{separation} in \code{Exposure.lean} verifies this count for the actual compiled family. These are entries inspected in the boundary lists in the reference recursion. This example does not lower-bound the C++ solver of [1].
+
+\lab{Repair} Cache both the ordinary and reflected bound at each node. A concatenation takes the maximum of its two child bounds. The only calls scanning whole lists are now at terminals, once for each list and once for its reflection. Theorem \code{cache\_reads} gives exactly $2n$ entries. Theorem \code{same\_log} gives equality of every output, including the charged cursor lengths. The command-line runner uses this version.
+
+\lab{Scope of the remaining problem} Theorem \code{site\_total} bounds the aggregate number of selected positions with repetitions by $3n\lfloor\log_2 n\rfloor$. The Lean reference sorts these lists, constructs bins, computes tail queries and decodes streams. Their costs are outside the tick count. Repeating the exact decision in a binary search gives an $O(n\log n)$ tick bound. The linear-time argument of [1] uses rounded decisions with a different representation. A proof that their packet, tile and trie operations implement the present interpreter within the claimed total RAM budget is still needed. The output here is a set of center identifiers and a pair limit. Edge replay and the structural spider theorem remain outside this formalization.
+
+\lab{First verification runs} On the repository census through order 12, 45,120 minimum searches used 262,177 calls and 2,136,773 ticks. Explicit matching checked the reported representatives and excluded all centers one unit lower for positive minima. A second suite through order 11 with larger examples checked 317,010 thresholds and 2,963,680 representative decisions. Both used the C++ threshold predicate in two configurations. The suites overlap. The directory includes the checks and logs.
+
+\lab{Reference} [1] Blake Stone research repository. \emph{Spanning-tree congestion on compact cographs and $P_4$-sparse graphs}. \href{https://github.com/blakestone-x/math/commit/702996cb3aaed7c461e316920b373b6156f49714}{Consolidated manuscript and proof library}, 31 December 2026. Sections 6--17.
+\end{document}
