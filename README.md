@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[A245211 with two simple prime factors](A245211/four-primes-two-simple/README.md)** · 1 January 2027. Proposed computer-assisted proof that every fixed point on four distinct primes must have at least three repeated prime factors. Two exact enumerations exclude the new case. The unrestricted question remains open.
+
 **[Sharp order of sums of two palindromes](Number-Theory/Zakharov-CillerueloLucaBaxter-Green95-TwoPalindromeSums-SharpSquareRootLogarithmicOrder-20270101/paper.pdf)** · 1 January 2027. Closes the quantitative gap in Zakharov's 2024 work (Green #95): Θ(X/√log X) in every integer base. A sparse digit switch and collision rigidity identify the sharp exponent.
 
 **[Ge–Štefankovič rank-edge polynomials](Theoretical-Computer-Science/GeStefankovic-BipartiteRankEdgePolynomial-UnconditionalCompleteAlgebraicPointComplexityDichotomy-20270101/paper.pdf)** · 1 January 2027. Unconditional complete algebraic-point complexity classifications for both polynomials, answering the two 2012 questions and removing the GRH hypothesis.

@@ -1,5 +1,7 @@
 # Partial results on fixed points of OEIS A245211
 
+**[Four primes with at least two simple factors](four-primes-two-simple/README.md)** · 1 January 2027. A new computer-assisted proof excludes two simple and two repeated factors for arbitrary exponents. With the earlier three-simple-factor result, this forces at least three repeated factors in any four-prime solution. The two checks include an independent enumeration of 42,185,929 second-prime candidates.
+
 **[Squarefree extension through 300 prime factors](squarefree-300/README.md)** · 1 January 2027. The only squarefree fixed point through this bound is 21. Any other squarefree fixed point has at least 301 prime factors and 27,274 decimal digits. Two independent search implementations verify the finite cases. The table below records the earlier manuscript bounds.
 
 **[Lean proofs for special families](squarefree-lean/README.md)** · 1 January 2027. The kernel checks three breaks at 255, 273 and 297 prime factors and a modular obstruction for counts of the form $3\ell^a$ for all positive exponents under the stated conditions on $\ell$. The complete 300-factor bound uses the computer-assisted argument above.
