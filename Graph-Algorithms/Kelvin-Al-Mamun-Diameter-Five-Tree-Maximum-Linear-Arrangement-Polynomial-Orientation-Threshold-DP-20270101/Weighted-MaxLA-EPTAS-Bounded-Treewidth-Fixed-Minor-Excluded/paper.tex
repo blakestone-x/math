@@ -1,0 +1,158 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{An efficient polynomial-time approximation scheme for weighted maximum linear arrangement on bounded-treewidth and fixed-minor-excluded graphs}
+\author{Kelvin Research}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an efficient polynomial-time approximation scheme (EPTAS) for unrestricted maximum linear arrangement with nonnegative rational edge weights on trees, more generally on graphs with a supplied bounded-width tree decomposition, and on graphs excluding any fixed minor. The algorithm discretizes positions, fixes labels of a small weighted separator, solves a product of exact marginal polytopes with global block capacities, and repairs the capacities by rounding only a bounded number of components. This answers the second open question of Al Mamun, Ameen, Sarkar and Islam (arXiv:2612.51032v1, Section XI), extending beyond their tree PTAS. Alongside the previously established exact polynomial algorithm for diameter at most five, both of their final questions are addressed within their stated scopes.
+\end{abstract}
+\section{Introduction}
+Let $G=(V,E)$ be a finite simple graph of order $N$, with nonnegative rational edge weights $w_e$, and write $W=\sum_e w_e$. For a bijection $p:V\to\{0,\ldots,N-1\}$, define
+\[
+ D_G(p)=\sum_{uv\in E}w_{uv}|p(u)-p(v)|,\qquad M(G)=\max_p D_G(p).
+\]
+The unweighted case has all weights one. We impose no planarity or projectivity restriction on arrangements.
+
+Al Mamun et al.~\cite{mamun} proved NP-completeness of unweighted tree MaxLA already at diameter six, and gave a PTAS by rounding positions into $k$ blocks and using a dynamic program with $k(N+1)^k$ states (Proposition 2). Section XI asks two questions: exact tractability for diameter at most five and the existence of an EPTAS on all trees. Our earlier companion~\cite{diamfive} answers the first. Here we answer the second, and prove a more general result. The hardness theorem of \cite{mamun} is prior; we do not reprove its reduction.
+
+\begin{theorem}\label{tree}
+For nonnegatively rational-weighted trees, an arrangement with value at least $(1-\varepsilon)M(G)$ can be produced in time
+\[
+ \exp\!\bigl(O(\varepsilon^{-2}\log(2/\varepsilon))\bigr)\operatorname{poly}(N,L)
+\]
+for $0<\varepsilon<1$, where $L$ includes the rational input bit length. The polynomial exponent is independent of $\varepsilon$.
+\end{theorem}
+\begin{theorem}\label{tw}
+For a nonnegatively rational-weighted graph supplied with a tree decomposition of width $t$, the same approximation guarantee is achievable in time $f(t,1/\varepsilon)\operatorname{poly}(L)$, where $L$ includes the graph, decomposition and rational input bit length. The polynomial exponent is absolute.
+\end{theorem}
+\begin{theorem}\label{minor}
+For each fixed graph $H$, weighted MaxLA as above has an EPTAS on $H$-minor-free graphs, without needing a decomposition as part of the input. In particular this includes planar graphs and every fixed proper minor-closed graph class.
+\end{theorem}
+
+The underlying convexity tools are classical. The tree local marginal polytope and junction-tree consistency are standard (Wainwright and Jordan~\cite{wainwright}, especially Proposition 4.1). The few fractional blocks principle is a familiar block-angular LP phenomenon, related to Dantzig--Wolfe decomposition~\cite{dw}. We give elementary proofs of the precise statements used. The contribution is the weighted separator and exact-capacity repair combination for this globally constrained layout problem. Earlier work on balanced partitions in trees (e.g.~\cite{feldmann}) treats near balance and a minimization objective; here every block capacity is filled exactly and loss is controlled for the maximum arrangement objective.
+
+\section{Discretizing positions}
+If $W=0$ or $N\leq1$, any arrangement is optimal. Otherwise, a random uniform arrangement has expected value $W(N+1)/3$: two distinct uniformly sampled positions have mean distance $(N+1)/3$. Consequently
+\begin{equation}\label{mean}
+ M(G)\geq W(N+1)/3.
+\end{equation}
+For rational $0<\varepsilon<1$, set
+\[
+ k=\lceil12/\varepsilon\rceil,\qquad \delta=\frac{\varepsilon}{12k}.
+\]
+If $N<k$, exhaustive search over all permutations is bounded by a function of $1/\varepsilon$ times a polynomial in the input length. Otherwise split the $N$ positions into $k$ consecutive nonempty blocks of sizes $b_j\in\{\lfloor N/k\rfloor,\lceil N/k\rceil\}$, summing to $N$, with first positions $a_j$.
+
+A block labeling $\ell:V\to[k]$ is feasible if exactly $b_j$ vertices have label $j$ for each $j$. Its rounded score is
+\[
+ R_G(\ell)=\sum_{uv\in E}w_{uv}|a_{\ell(u)}-a_{\ell(v)}|.
+\]
+Rounding an arrangement down to block starts gives a feasible labeling; every feasible labeling lifts to an arrangement by any ordering within each block. Because two displacements lie in $[0,\lceil N/k\rceil-1]$, their difference has absolute value at most $N/k$, so each such conversion changes the objective by at most $WN/k$. In particular, with $\mathrm{OPT}_R$ the best feasible rounded score, a labeling satisfying
+\begin{equation}\label{roundloss}
+ R_G(\ell)\geq\mathrm{OPT}_R-\eta WN
+\end{equation}
+lifts to an arrangement with value at least $M(G)-(2/k+\eta)WN$. This is the rounding principle of \cite[Proposition 2]{mamun}, with weights included.
+
+\section{A small weighted separator}
+\begin{lemma}\label{sep}
+Let a finite tree have nonnegative vertex weights of total $B$. For every $h>0$ one can find in a bottom-up traversal a set of at most $B/h$ vertices whose removal leaves every component of weight at most $h$.
+\end{lemma}
+\begin{proof}
+Root the tree. Process vertices from leaves upward, adding the weight of each vertex to the residual weights returned by its children. If this sum exceeds $h$, mark the vertex for removal and return residual weight zero to its parent; otherwise return the sum. Each marked vertex charges a weight greater than $h$ from its own accumulated residual subtree; charges of different marked vertices are disjoint because marked vertices return zero. Hence there are at most $B/h$ marks. In the tree with marked vertices removed, each component has a highest unmarked vertex; the weight in that component is its accumulated residual weight, at most $h$.
+\end{proof}
+
+For the weighted graph define the weighted degree $d_w(v)=\sum_{e\ni v}w_e$, summing to $2W$. For a tree, apply Lemma~\ref{sep} with threshold $\delta W$ and these weights. Obtain a separator $S$ of size at most $2/\delta$ such that the components of $G-S$ have weighted degree sum (measured in the original graph) at most $\delta W$. Using original weighted degrees, rather than component size alone, controls the objective loss from edges joining a component to $S$.
+
+Enumerate all $k^{|S|}$ label maps on $S$. For each, subtract its occupied positions from the capacities and discard it if any remaining capacity is negative. In the rest of the proof consider one fixed separator labeling and nonnegative remaining capacities $b'_j$. Their sum is $N-|S|$.
+
+\section{Exact component polytopes and global capacities}
+For a tree component $C$ of $G-S$, use a variable $\mu_v(i)$ for each vertex and label, and a variable $\mu_{uv}(i,j)$ for each internal edge and ordered label pair (choose once an ordering of endpoints). Impose nonnegativity and the consistency equations
+\[
+ \sum_i\mu_v(i)=1,\qquad
+ \sum_j\mu_{uv}(i,j)=\mu_u(i),\qquad
+ \sum_i\mu_{uv}(i,j)=\mu_v(j).
+\]
+The resulting bounded polytope $P_C$ is exactly the convex hull of deterministic assignment vectors. To see this, root the component, sample its root according to its singleton marginal, then sample each child conditional on its parent's label using the corresponding edge marginal divided by the positive parent probability. On a zero-probability condition choose the conditional distribution arbitrarily. Induction gives precisely the specified vertex and edge marginals. This proves membership in the convex hull; the converse is immediate by linearity. Thus each local vertex of $P_C$ is a deterministic assignment. This use of probability only proves the polytope identity; our algorithm is deterministic.
+
+Let $A_C(\mu)\in\mathbb R^k$ have $j$th coordinate $\sum_{v\in C}\mu_v(j)$. Internal expected rounded edge scores are linear functions of edge marginals. Edges between $C$ and $S$ give unary linear terms with the fixed label on $S$. Edges entirely in $S$ give a known constant. Maximize the sum of these linear scores over the product slice
+\begin{equation}\label{LP}
+ {\cal P}=\left\{(\mu_C)_C\in\prod_C P_C:
+              \sum_C A_C(\mu_C)=b'\right\}.
+\end{equation}
+Every integral feasible labeling of the remaining vertices gives a feasible point of this LP. The slice is nonempty because arbitrary remaining vertices may be assigned arbitrary labels to fill the nonnegative integral capacities, and no other labeling constraints exist. Its optimum is at least the best rounded feasible score with the chosen separator labels.
+
+\begin{lemma}\label{few}
+Let $P_i$ be bounded polytopes and $A_i$ linear maps into $\mathbb R^k$. At a vertex of $\{(x_i)\in\prod_iP_i:\sum_i A_i(x_i)=b\}$, at most $k$ of the coordinates $x_i$ are not vertices of their corresponding $P_i$.
+\end{lemma}
+\begin{proof}
+If more than $k$ coordinates are nonvertices, for each of them choose a nonzero direction $u_i$ along which the coordinate can move a sufficiently small distance in both directions within $P_i$. Such a direction exists by the definition of a nonvertex. The more-than-$k$ vectors $A_i(u_i)\in\mathbb R^k$ are linearly dependent. Choose coefficients $\lambda_i$, not all zero, giving $\sum_i\lambda_i A_i(u_i)=0$. As the participating coordinates are distinct, the combined direction with entries $\lambda_i u_i$ is nonzero. A sufficiently small positive or negative multiple preserves membership in every factor and the global linking equations. The alleged vertex is the midpoint of two distinct feasible points, a contradiction.
+\end{proof}
+This is a product-face form of a classical few-fractional-blocks argument in block-angular linear optimization~\cite{dw}.
+
+Solve \eqref{LP} for an optimal extreme point. There are $O(Nk^2)$ variables and consistency equations on a tree, with rational coefficients of polynomial bit length. Standard exact rational LP gives polynomial bit complexity, with a fixed exponent. If an LP procedure only returns an optimal point, one may obtain a vertex by restricting to the optimal face and successively minimizing and fixing each coordinate. The resulting unique point is a vertex of the original optimal face and therefore of the feasible slice. These restrictions are successive faces of the original rational polytope, so their optimal values have polynomial bit lengths by the standard determinant bounds for vertices. This procedure uses only a polynomial number of polynomial-size LP solves.
+
+\section{Repairing capacities}
+By Lemma~\ref{few} at most $k$ components are nonvertices of their local polytopes. Deterministic components are recognized by their exactly integral singleton marginals; consistency then forces every edge marginal to be deterministic. Conversely deterministic assignment vectors are vertices of the local convex hull, since all their coordinates are zero or one.
+
+Keep the separator labels and all deterministic component labels. Write $U$ for the union of all other components. Each remaining block capacity is the original integer capacity minus already fixed integer occupations; it is nonnegative because it equals $\sum_{v\in U}\mu_v(j)$ at the LP solution. These residual capacities sum to $|U|$. Arbitrarily distribute all vertices in $U$ among labels to fill these capacities exactly. Every such assignment is allowed.
+
+On edges with neither endpoint in $U$, the score equals the LP contribution. Each edge incident to $U$ has an LP expected score at most $Nw_e$ and a new nonnegative score. Hence the total score loss in this repair is at most
+\begin{equation}\label{repairloss}
+ N\sum_{e:e\cap U\ne\varnothing}w_e
+ \leq N\sum_{v\in U}d_w(v)\leq Nk\delta W.
+\end{equation}
+This accounts for all boundary edges, as well as edges internal to the rounded components.
+
+Among all separator enumerations there is one agreeing with an optimal integral block labeling. Its LP optimum is at least $\mathrm{OPT}_R$, so the best repaired labeling has score at least $\mathrm{OPT}_R-k\delta WN$. By \eqref{mean} and \eqref{roundloss}, the final arrangement has loss bounded by
+\[
+ (2/k+k\delta)WN\leq\frac{\varepsilon}{4}WN
+ \leq\frac{3\varepsilon}{4}M(G)\leq\varepsilon M(G).
+\]
+The number of separator choices is at most $k^{2/\delta}$, and all LP solves and other operations take polynomial time in $N,k,L$ with an exponent independent of $\varepsilon$. Since $k=O(\varepsilon^{-1})$ and $\delta^{-1}=O(\varepsilon^{-2})$, the stated bound in Theorem~\ref{tree} follows. Exact capacities are restored, not relaxed, and no restriction on degrees or diameter was used.
+
+\section{Bounded treewidth}
+Suppose a tree decomposition of width $t$ is supplied. In its bag tree assign the weight $d_w(v)$ of each graph vertex to one arbitrary bag containing that vertex. The total bag weight is $2W$. Apply Lemma~\ref{sep} to the bag tree with threshold $\delta W$; mark at most $2/\delta$ bags. Let $S$ now consist of the union of their vertices. Then
+\[
+ |S|\leq 2(t+1)/\delta.
+\]
+For a remaining vertex, the connected subtree of bags containing it avoids all marked bags, hence lies in a single component of the bag tree after those bags are removed. Adjacent remaining vertices share a bag, so their subtrees belong to the same bag-tree component. By graph connectivity, every component of $G-S$ lies entirely in a single such piece in this sense. Its assigned home-bag weights therefore sum to at most $\delta W$. This proves the same weighted-degree bound needed in \eqref{repairloss}.
+
+Enumerate separator labels as before. For each remaining graph component $C$, restrict every original bag to its intersection with $C$ (retain empty bags if necessary). These bags form a valid tree decomposition of $C$ of width at most $t$. Instead of singleton and edge marginal variables, use probabilities for every assignment in $[k]^B$ for each restricted bag $B$, normalized to one. Require equal marginals on intersections of adjacent bags, for every assignment of those intersections. This is the exact junction-tree marginal polytope. Indeed, sample the root bag, then each child bag conditional on its overlap with the parent, according to its prescribed marginal. Use arbitrary conditionals on probability-zero overlaps. The overlap consistency supplies the correct child marginal. The connected-bag occurrence condition for each vertex guarantees that all sampled bag assignments agree on that vertex, so they give one global assignment. This proves that every feasible vector of bag marginals is a convex combination of deterministic assignment vectors. Consequently each vertex of this local polytope is deterministic; singleton marginals are zero or one precisely in the deterministic case.
+
+Each internal edge occurs in some bag, so evaluate its objective term from one such bag; evaluate each unary boundary term and capacity contribution from one bag containing its vertex. Thus there is no double counting and all objectives and capacity maps are linear. The global construction is now exactly the product slice \eqref{LP}, with at most $k$ fractional components and repair loss bounded by \eqref{repairloss}.
+
+Each bag has at most $k^{t+1}$ assignments. Even if the restricted bag tree is repeated in full for every graph component, the LP size is polynomial in the explicit input size times a function of $k,t$. There are at most $k^{2(t+1)/\delta}$ separator assignments. Exact LP and the same rounding bounds establish Theorem~\ref{tw}. This proof requires only a supplied tree decomposition; the next section obtains one constructively in the minor-excluded setting.
+
+\section{All fixed-minor-excluded classes}
+We use a classical decomposition theorem of Demaine, Hajiaghayi and Kawarabayashi~\cite{dhk}, which generalizes Baker's layer deletion method~\cite{baker}. For any fixed excluded minor $H$ and integer $r\geq1$, their Theorem 3.1 gives in polynomial time a partition of the edges of an $H$-minor-free graph into $r+1$ classes, such that removing any one class leaves treewidth at most $c_Hr$. The decomposition and labeling algorithm has a polynomial exponent independent of $r$ for the fixed $H$. Their Theorem 3.10 gives a polynomial-time constant-factor approximation algorithm constructing a tree decomposition of minimum width for an $H$-minor-free graph.
+
+Set $s=\lceil6/\varepsilon\rceil$ and apply their theorem with $r=s-1$. Delete the class of smallest total edge weight, at most $W/s$, retaining \emph{all} $N$ original vertices, including isolated vertices. Denote the resulting graph by $G'$. It has treewidth $O_H(s)$ and remains $H$-minor-free. For every arrangement its score in $G$ is at least that in $G'$ because edge weights are nonnegative. On a maximizing arrangement for $G$, the deleted contribution is at most $NW/s$. By \eqref{mean},
+\[
+ M(G')\geq M(G)-NW/s\geq(1-3/s)M(G)
+ \geq(1-\varepsilon/2)M(G).
+\]
+Use the treewidth approximation algorithm of \cite{dhk} to construct a decomposition of $G'$ with width $O_H(s)$. Apply Theorem~\ref{tw} to $G'$ with accuracy $\varepsilon/2$, and output its arrangement unchanged on the original vertices. This has value at least
+\[
+ (1-\varepsilon/2)M(G')\geq
+ (1-\varepsilon/2)^2 M(G)\geq (1-\varepsilon)M(G).
+\]
+The running time is $f_H(1/\varepsilon)\operatorname{poly}_H(L)$ with exponent independent of $\varepsilon$. This proves Theorem~\ref{minor}, including planar graphs by choosing a minor excluded by planar graphs, e.g. $K_5$. The edge deletion theorem and the framework are prior; the bounded-treewidth exact-capacity approximation used as the subroutine is the new ingredient. The global bijection constraint prevents simply applying an exact local optimization theorem at bounded treewidth (indeed, \cite[Corollary 1]{mamun} proves hardness on trees of pathwidth at most three).
+
+\section{Scope}
+For trees, Theorem~\ref{tree} answers the second Section XI question of \cite{mamun}; combined with our earlier exact diameter-five theorem~\cite{diamfive}, this addresses both questions in their stated scopes. The approximation theorem here is deterministic, with a polynomial exponent independent of accuracy, and works for all nonnegative rational edge weights in the specified graph classes. We claim neither a fully polynomial approximation scheme, negative-weight guarantees, exact optimization on all trees, nor an approximation scheme for arbitrary graphs of unbounded treewidth and unrestricted minors. We credit the source's hardness and PTAS, the classical structural and LP ingredients, and the minor decomposition theorem. Searches of recent and older primary literature through 1 January 2027 did not locate an equivalent EPTAS for this unrestricted layout problem; we make no absolute priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{mamun} S. M. Abdulla Al Mamun, M. R. Ameen, T. Sarkar and A. Islam, \emph{Maximum Linear Arrangement Is NP-Complete on Trees of Diameter Six}, arXiv:2612.51032v1 (31 December 2026), \url{https://arxiv.org/abs/2612.51032}.
+\bibitem{diamfive} Kelvin Research, \emph{Maximum linear arrangement on trees of diameter at most five is polynomial-time solvable}, 1 January 2027, immutable companion \href{https://github.com/blakestone-x/math/tree/4cb11d9b5538f1fe953d774b34b18aa06feb7e96/Graph-Algorithms/Kelvin-Al-Mamun-Diameter-Five-Tree-Maximum-Linear-Arrangement-Polynomial-Orientation-Threshold-DP-20270101}{repository record}.
+\bibitem{wainwright} M. J. Wainwright and M. I. Jordan, \emph{Graphical models, exponential families, and variational inference}, Foundations and Trends in Machine Learning 1 (2008), 1--305, \url{https://doi.org/10.1561/2200000001}.
+\bibitem{dw} G. B. Dantzig and P. Wolfe, \emph{Decomposition principle for linear programs}, Operations Research 8 (1960), 101--111, \url{https://doi.org/10.1287/opre.8.1.101}.
+\bibitem{feldmann} A. E. Feldmann and L. Foschini, \emph{Balanced partitions of trees and applications}, STACS 2012, LIPIcs 14, 100--111, \url{https://doi.org/10.4230/LIPIcs.STACS.2012.100}.
+\bibitem{dhk} E. D. Demaine, M. T. Hajiaghayi and K. Kawarabayashi, \emph{Algorithmic graph minor theory: decomposition, approximation, and coloring}, FOCS 2005, 637--646, \url{https://doi.org/10.1109/SFCS.2005.14}.
+\bibitem{baker} B. S. Baker, \emph{Approximation algorithms for NP-complete problems on planar graphs}, Journal of the ACM 41 (1994), 153--180.
+\end{thebibliography}
+\end{document}
+
