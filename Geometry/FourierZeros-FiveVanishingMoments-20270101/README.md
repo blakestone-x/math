@@ -193,3 +193,5 @@ Use Python 3.10 or later with assertions enabled. Run `python -B check.py` in th
 The optional [examples_gap.py](examples_gap.py) makes 130 separate floating-point checks using seven-atom measures. It tests their first six moments, constructs their fourteen-vertex polygons, and integrates on the edges. This calculation exercises asymmetric examples as well as examples close to equality. It is independent of the interval proof.
 
 Merely bounding each Fourier coefficient by one forfeits the spacing in (1). The block norm estimate is what keeps the cubic term sharp enough. The obstacle to applying the proof to the entire board question is that a general polar curvature measure can have nonzero coefficients in the first five slots. The remaining issue is to quantify how positivity of the original body's Fourier transform could compensate for these terms.
+
+**Further result, 1 January 2027.** [Global localization](../FourierZeros-GlobalLocalization-20270101/README.md) gives a universal upper bound less than 0.00000518 above the dodecagon and controls all five low harmonics for any potential competitor.
