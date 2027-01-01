@@ -10,3 +10,5 @@ Prior Carathéodory and equal-mass constant-factor observations, Ryutin's Eq. (4
 ## Exact two unit columns for every correlation and atom count
 
 [New theorem](Two-Unit-Columns-All-Correlations/README.md) gives the exact minimum height for two unit Gram columns with correlation ρ∈[−1,1] and every admissible m. Deficit-simplex sign intervals determine the least scalar deficit by finite elementary inequalities; the prior identity-matrix parity result is recovered. No arbitrary rank-two or unequal-diagonal classification. [PDF](Two-Unit-Columns-All-Correlations/paper.pdf) · [TeX](Two-Unit-Columns-All-Correlations/paper.tex) · [verification](Two-Unit-Columns-All-Correlations/VERIFICATION.md).
+
+- [Joint rank–accuracy lower obstruction Ω(r/ε), with matching Θ(r/ε) all-count threshold for the explicit sign-column family only.](Joint-Rank-Accuracy-Obstruction/README.md)

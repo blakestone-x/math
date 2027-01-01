@@ -1,0 +1,3 @@
+# Verification
+
+Two independent nonauthor cold analytical reviews (root and formal) passed the exact source-relative joint rank–accuracy obstruction. The checks include full rank of the sign-column Gram, covariance representation of every equal-mass realization, row ℓ1 constraint, attained minimum ℓ1 at fixed squared coordinate mass, simultaneous integer-residue inequalities, explicit replicated-axis covariance construction, and the strict accuracy failure at an integer count at least r/(32ε). The matching all-larger-count bound is explicitly restricted to this family. Separate final manuscript fidelity is required before release. No numerical proof, Lean formalization, external acceptance or universal optimal dependence asserted.
