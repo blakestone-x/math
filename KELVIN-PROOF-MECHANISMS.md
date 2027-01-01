@@ -36,5 +36,14 @@ Initial version 2027-01-01. Companion to [pipeline v2](KELVIN-RESEARCH-PIPELINE.
 
 **Next transferable question.** For a different deterministic arithmetic dynamical system, can residue or valuation tags provide a definable transient core and two independent power sets? Use exact counterexample search on each algebraic identity, not on a few long trajectories.
 
+## AG-04 — Transfer a geometric construction by checking its exact proof interface
+**Verified source-relative input/output.** A different blown-up quadric/anticanonical elliptic input meets the explicit residue, pencil, trace and finite-jet conditions of OpenAI's September #048 Lipman–Zariski manuscript. Conditional on the original analytic and algebraization transfer, this yields lower exceptional genera 15,17,19 and exact local invariants. [#1106 proof](https://github.com/blakestone-x/math/blob/c7b982520955eab49bf2341ae8d46b3d0c2091f8/Algebraic-Geometry/Kelvin-OpenAI048-Lipman-Zariski-Lower-Exceptional-Genus-Valuation-Ring-Multiplicity-Normalized-Blowup-20270101/paper.pdf).
+
+**Dictionary.** Break a long source proof into a finite geometric-input interface and a downstream analytic/algebraization engine. Alter the geometric input, recompute each numerical and residue compatibility, and verify that every downstream step remains within its actual scope. Then compute additional invariants of the explicit construction.
+
+**Failure modes.** This is source-dependent, not an independent proof of the original conjecture's disproof. A claimed source theorem may contain a gap; do not conflate a fully checked interface with independent verification of the whole source. No minimal genus or priority claim follows. Do not silently change the number or type of marked points in a jet argument.
+
+**Verified transfer example.** The initial 21-genus construction's six-point geometry becomes a three-, four- or five-point input; a proof-interface audit by two independent reviewers checked the exact source dependencies. This is a concrete reuse event, not a causal estimate of pipeline efficacy.
+
 ## Method usage log
 New cards should cite immutable proofs and distinguish proposed transfer hypotheses from verified consequences. Record each successful transfer and failed hypothesis as a linked follow-up; update existing cards rather than creating duplicates. A negative priority screen is not an originality certificate.
