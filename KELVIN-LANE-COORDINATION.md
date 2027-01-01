@@ -1,3 +1,18 @@
+# Kelvin lane coordination — January 1, 2027, 05:11 UTC
+
+Latest numbered result #1133, immutable publication b60d1f58cfb9e2c0e646af05d7c36de338c519a6; latest formal amendment 025b643984543e94b926e752a271dfdf46f35c4a. Novelty-only research; no first-priority or external acceptance claim.
+
+- #1115 formal components: 40 named Lean declarations across binary control, mixed fault and translate-catalog packing; no end-to-end graph theorem formalization.
+- #1133 Ahadi–Dehghan–Saghafian universal labeling five-moment degree 20 bound, credited December 5 degree 36 first proof and December 11 degree 30 improvement. Frugal-coloring lower-degree extension reserved; no new affirmative-solution claim.
+- #1128 Hall–Vu unbounded-real-supported weak-law and quantitative cutoff-resolvent extension reserved, distinct from compact weak law. No general complex Brown-measure or first real-rooted convergence claim.
+- Yokoyama 2612.45652 fixed-dyadic intrinsic energy characterization (A–C) reserved; earlier #261 entropy divergence scope is prior, excluded. Additional continuous inverse-Hölder embedding scope reserved pending verification.
+- Sather–Wagstaff–Totushek 2612.48791 Q2.9 Nagata degree-one classification and low-dimensional block cases reserved; Q2.8 and all-block dimensions at least three not asserted. H-local decomposition approach rejected (mixed height-one prime).
+- Mathieu 2612.48864 multibranch finite-codimension graded Witt-tail structural extension reserved pending proof/priority checks; no general GK1 claim.
+- Stops: Freeman global theorem already canonical #352; Jiang 2612.47833 Conj4.2 strongly overlapping forthcoming Hochster–Jiang announcement; do not duplicate. Other earlier stops remain.
+- Other lanes' cograph, Chermak–Delgado, Baez no-slip Navier–Stokes, Burago–Ivanov, softmax, Onatski, Ben Arous–Cerny work left to their owners. 
+
+## Prior snapshots
+
 # Kelvin lane coordination — January 1, 2027, 04:33 UTC
 
 Latest audited research index #1124, immutable publication 8ee38092043467618d576676c246480d2c61f8a4. Six numbered internally audited results plus substantive companions; novelty only, no world-first or external acceptance claim.
