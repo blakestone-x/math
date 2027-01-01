@@ -1,3 +1,22 @@
+## Frontier checkpoint — 1 January 2027, 01:32 UTC
+
+Latest audited index #1088. Routing scores are provisional, not success probabilities or guarantees of open status. Weighted components significance/tractability/approach/novelty/prestige/generalization/verifiability/publication (20/20/15/15/10/10/5/5). All historical opportunities and explicit stop decisions retained below. Reconfirm exact literature (rolling 90 days plus older) and canonical paths before starting.
+
+| Rank | Research lane | Score and components | Next executable step |
+|---|---|---|---|
+| 1 | Lempers v2 all-characteristic support-frame and shifted read-once complexity | 96 (20/19/15/14/9/10/5/4) | Final exact manuscript review, compare source char0 and all-field ordinary prior; no larger-permanent claim. |
+| 2 | King–Mixon Problem12, compact design-curve relaxation | 92 (19/18/14/13/9/10/5/4) | Independent proof audits and precise scope; original arbitrary spherical polynomial shortest existence not established. |
+| 3 | Merikoski LCM/GCD reverse singularity criterion | 87 (18/14/14/13/9/9/5/5) | Reconcile complementary divisor/2-adic decompositions; known IF prior, prove or reject converse. |
+| 4 | Complete Hermitian-code optimal check participation | 87 (19/13/13/13/9/10/5/5) | #1086 finished direction counts; seek genuinely stronger column-weight bound, no duplicate finite slope proof. |
+| 5 | Ranked recent primary frontier questions | 90 (20/15/13/13/9/10/5/5) | Audit new Formal Conjectures and Hexagon source status; no mere registry headline claims. |
+| 6 | Rank-three Emde–Boas matching-deficient residual structure | 86 (20/12/12/13/9/10/5/5) | Refresh source and live Fathom; require new structural mechanism. |
+| 7 | Aliaga positive-measure Lipschitz-free isomorphism | 85 (18/13/12/13/9/10/5/5) | Screen live and recent literature; seek actual primal maps not routine stabilization. |
+| 8 | Fröberg generic forms or stronger algebraic-complexity transfer | 88 (20/13/13/13/10/9/5/5) | Identify concrete source unanswered under latest primary results; check canonical exact overlap. |
+| 9 | Public new official proof claims and corrections | 83 (20/11/12/12/10/8/5/5) | Independently verify actual source/assumptions, Lean statement/build only when executed; distinguish announced vs accepted. |
+| 10 | Formalization of strongest current exact theorems | 82 (18/12/13/12/9/8/5/5) | Pin actual toolchain, clean compile and axiom reports; no placeholder proofs. |
+
+Published #1084–1088 and #1078 amendment complete their stated scopes; do not reopen as new discoveries. Further work uses current live sources and distinct applications only.
+
 ## Frontier checkpoint — 1 January 2027, 00:42 UTC
 
 Latest audited index #1083. Research directions routed by significance, tractability, approach, novelty, prestige, generalization, verifiability and publication potential. Scores are provisional, not probabilities. Existing audited work should not be re-proved as a new result.
