@@ -1,0 +1,7 @@
+# Related work and scope
+
+The exact original open statement is Francis Comets and Nobuo Yoshida, *Localization transition for polymers in Poissonian medium*, Communications in Mathematical Physics 323 (2013), 417–447, [arXiv:1206.1231](https://arxiv.org/abs/1206.1231), Conjecture 3.3.2 and Eq. (3.20). The [author full text](https://www.math.nagoya-u.ac.jp/~noby/pdf/b%5E2nu.pdf) also supplies Theorem 2.2.1, Proposition 5.1.1 and Lemma 5.1.2 Eq. (5.6), used directly. The newest explicit source acknowledgment is Li–Sun–Wei–Zhang, *Full-path overlap for directed polymers in strong disorder*, [arXiv:2612.47175v1](https://arxiv.org/abs/2612.47175), December 29, 2026, §1.3: their general-disorder discrete strict derivative theorem identifies the continuous Poisson counterpart as the original open conjecture. Our continuous slab deletion adapts their Lemma 3.3; the Poisson missing-intensity comparison and arbitrarily short slabs give the full one-sided continuous result.
+
+The theorem is unconditional for the mathematically defined Poisson/Brownian model and resolves the exact free-energy-gap conjecture for both signs of the temperature parameter. It does not prove differentiability throughout the localized phase, or identify martingale strong disorder with a strict free-energy gap.
+
+The fixed mathematical text was independently reconstructed by the root and a priority reviewer, including the finite-space-to-full-space integrability and both one-sided limits. The final author heading is an editorial-only change to the audited text.
