@@ -431,3 +431,26 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 ## QSW-01 — Inverse transform with analytic linear-degree truncation and random re-centering
 
 [Klimovsky all-order manuscript](https://github.com/blakestone-x/math/commit/64aa6395ba2f7d00a09edbdd059c46a060e37e19). Use a common high-frequency grid event, uniform Gaussian interval smoothing, imaginary Gaussian average of a holomorphic partition correction, and the Cauchy operator bound for derivatives through a small linear degree. Recenter by exact conditional mean and variance rather than annealed moments, yielding cancellation and improved error without two-spin terms; apply same bounded differential operator to source chaos polynomial. Transfer opportunity: quenched analytic reference measures with exponentially uniform high-frequency controls and exact conditional cumulants. Prior leading local law and mod-Gaussian tools credited; arithmetic expression only, not numerical bit complexity.
+
+
+
+
+## DDF-01 — Common short-dual flags for geometry-dependent matching
+
+[Full lattice embedding proof](https://github.com/blakestone-x/math/commit/9369318ad7d28e885bc8d08ce5454f5aa2b38b7f). Small Hausdorff shift implies agreement of short dual characters by a nontrivial character's zero Cesàro mean. Conversely greedy Gram–Schmidt projected dual flag with simultaneous nearest-plane reduction forces equality of saturated intersections, leaving transverse dual minima bounded below. Projected bases coincide, covolume factors yield equal-volume fibers; covering-radius bound plus locally finite Hall yields actual bounded matching. Reciprocal shortest symmetric difference is ultrametric and orthogonal quotient definite. Transfer opportunity: other groups with discrete integral characters and explicit transverse transference. Do not assume motif-periodic case or separable Hilbert.
+
+## WDI-01 — Weighted Dirichlet closure at infinity and replacement exterior barrier
+
+[Universal subcritical](https://github.com/blakestone-x/math/commit/0d7254eefb073f40983d2d6bc4ad88a2ef73a255), [critical and supercritical continuation](https://github.com/blakestone-x/math/commit/974d75620b5d26e49c9ad2f90d969a074f3c2ed3). Compact-support nodal kernel mechanism uses constrained second variation and two power orthogonalities, not explicit profiles. Noncompact use correct closed weighted form, p≥2 cutoff via Hölder, p<2 radial finite resistance weighted Hardy plus actual normalized perturbation L^{p*}; p≥N replace lost fundamental integral with explicit exterior power subsolution, W/r² comparable to absorption potential. Supremum target p>N affine point constraint gives exact Bregman gap. Exact dependencies and all normalization limitations in manuscripts; classical ground state uniqueness, prior families and source Bregman framework credited.
+
+## GSC-01 — Good-reduction elliptic specialization on arbitrary ramified enlargements
+
+[Algebraic all-prime examples](https://github.com/blakestone-x/math/commit/9369318ad7d28e885bc8d08ce5454f5aa2b38b7f). A generic ordinary special-fiber Frobenius subgroup lifts over henselian dagger ring; quotient j equation yields algebraic Frobenius lift, isomorphism twist corrected by finite étale rank-two scheme. Trace-zero supersingular fiber gives projective involution on Hodge-period ratio. Arbitrary ramified reduced-fiber convergent enlargements T^N=pU and exact Maulik–Poonen comparison give full residue-disk compatibility, not naive Taylor convergence. Source fixed-field argument then applies. Classical ingredients and Wei p3/general disproof prior. Possible reuse in algebraic substitution fixed fields of other curve families only with identical comparison hypotheses.
+
+## FCA-01 — Finite-scale witnesses with continuum parametrized unique maxima
+
+[Compulsory Hausdorff cores](https://github.com/blakestone-x/math/commit/974d75620b5d26e49c9ad2f90d969a074f3c2ed3). Uniform product-model upper covers and lower finite witness measures, place sparse scaled blocks along Cantor/interval parameter core, absorb physical maximum-diameter scaling loss into arbitrarily small exponent. Exact continuous envelope with unique maximizer via derivative; dimension-point compactness forces every parameter cylinder into compact simultaneous witness. Transfer: multi-parameter dimensions where finite stability and model uniform finite-scale estimates are available. Lower intermediate dimensions not claimed.
+
+## EWA-01 — Effective weights through annular energy powers
+
+[Mixed Elsässer stationary MHD](https://github.com/blakestone-x/math/commit/93acef1e1ae665218c810b4fa1eb786a98548b9e). For each energy term R^h product norms with exponent sum S, threshold each field independently, pair geometric weight W with R^{−h/S}. The minimum of these effective weights is the one common scale-selection denominator. Dyadic comparison works despite nonmonotone effective weights because original weights monotone and powers comparable on adjacent cells. Combined with pressure-free Bogovskii correction and mixed Elsässer flux, yields one- and two-field weighted Liouville criteria. Classical annular energy and selection prior; no necessity or Hall/general regularity claim. Transfer only where sign/coercivity and all mixed exponents hold.

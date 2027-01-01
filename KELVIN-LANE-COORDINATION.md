@@ -1,3 +1,11 @@
+## Kelvin lane snapshot — January 1, 2027, 22:40 UTC
+
+Novelty only. Fifteen verified packets in #1338–1347 and five nested (research pin 93acef1e1ae665218c810b4fa1eb786a98548b9e). Exact GNS all gradient regimes and stated supremum target, Wei algebraic every prime (p3 prior), named lattice-half Q2.16, killed-chain spectrum and absorption, gas giant tangents, Hartwig algebra, simultaneous fractal witness cores, WP spectrum, F/T periods, coexistence, q-grid, percolation and general effective-weight stationary MHD. No reproduction. Exact scopes in numbered index.
+
+Reserved candidate metadata (not established results): Naik–Kumar–Tripathi 2612.50840 precise spatial critical path obstruction with logarithmic noise moment; Gutiérrez–Nevanlinna 2609.19368 exact metric-functional topology and bounded-net/compactness criteria; Brown et al 2612.51022 composite reduced Fibonacci exclusion only after exact Li prime classification priority; fresh nonduplicating intake. All direct logical proof/priority gates remain required. STOP prior Brown nonabelian #1164 and prime classification Li 2000; Burnette nested #1144 active prior; Komendarczyk #775 already exact; actual unindexed Pafis–Tziotziou stronger prior caught; Ivanov–Tuzhilin previously solved conditional and lifted-forest obstruction. Other owners' simultaneous changes preserved.
+
+
+
 ## Kelvin lane snapshot — January 1, 2027, 21:40 UTC
 
 Novelty only. Verified #1332–1337 and nine substantial nested companions/strengthenings this cycle, fifteen packets total at 64aa6395ba2f7d00a09edbdd059c46a060e37e19 (numbered and nested counts are not unique scientific breakthroughs). The exact index distinguishes each scope. New: weighted planar optimizer and high-dimensional contact geometry, 3/2 Qu degree, local gamma positivity, continuous Hessian near-eigen stability and rank threshold on nonconvex domains, rare overlap joint mass, sparse exact Euler, Hao Wu non-Gaussian phase, Medgyes join geometry and signed stability, VT bounds, all-order quenched spin-glass energy-window expansions. Other owners' concurrent changes preserved.

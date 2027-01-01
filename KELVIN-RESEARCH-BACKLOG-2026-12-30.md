@@ -1,3 +1,24 @@
+## Frontier checkpoint — January 1, 2027, 22:40 UTC
+
+Routing scores (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5) not probabilities. Current exact numbered and nested releases supersede completed scopes, older >50 inventory below preserved. Actual source/prior gates override ranking.
+
+| Rank | Precise remaining target | Score | Routing |
+|---:|---|---:|---|
+| 1 | Naik–Kumar–Tripathi 2612.50840, sharp spatial endpoint for heat noise | 93 (20+16+15+14+9+9+5+5) | Distinguish classical OU log criteria; source higher-dimensional path class and rank-one spatial counterexample pending exact audits. |
+| 2 | Conti–Maggi 2612.51065 joint thickness-confinement phase | 90 (19+15+14+14+8+10+5+5) | Need exact uniform two-parameter scope versus existing fixed-ratio paper; no extrapolation. |
+| 3 | Gutiérrez–Nevanlinna 2609.19368 exact metric-weak topology | 91 (19+17+15+14+7+10+5+4) | Linear profile closure, bounded-net and reflexivity compactness criteria; prior Walsh and He. |
+| 4 | Qu 2612.46570 sharp unrestricted rank-two degree | 90 (20+12+14+14+10+10+5+5) | Current 3/2 upper, distinct sharp bound or known lower construction gap only. |
+| 5 | Brown et al 2612.51022 composite cyclic ordinary reduced Fibonacci classification | 88 (18+15+14+12+8+10+5+5) | Li 2000 prime theorem and existing nonabelian/primary coprime prior; only novel composite exclusion if verified. |
+| 6 | Medgyes multiple nonflat large polygon factors | 87 (19+10+14+15+9+10+5+5) | Exact convex regular-product optimum remains beyond signed gap/flat scope. |
+| 7 | Hessian–Sobolev critical exponent, remaining domain class | 87 (20+9+14+15+10+9+5+5) | Near-eigen rank-expanded class solved; critical compactness and gap distinct. |
+| 8 | Seoane–Sepúlveda rank-three hyperplane parity | 86 (19+10+13+15+9+10+5+5) | Higher relation-kernel beyond line-even, exact obstruction. |
+| 9 | Zhan 2612.50777 nonumbilical PMC fixed-Clifford residual | 86 (19+11+13+14+9+10+5+5) | Distinct intrinsic product and nonumbilical cases only. |
+| 10 | Kantarcı Oğuz–Sagan unrestricted primitive grid Markov denominator | 85 (18+10+14+15+8+10+5+5) | All reduced denominator ≤128 rays now proved, only genuinely universal seed theorem or counterexample, no bigger finite scan. |
+
+No additional work on exact prior Brown nonabelian classification, Li prime classification, Komendarczyk #775, and already-published Burnette critical coexistence. Recent actual unindexed Pafis–Tziotziou category record stopped another duplicate before proof. Maintain direct current index, archive, actual relevant category checks; negative result is not priority certification.
+
+
+
 ## Frontier checkpoint — January 1, 2027, 21:40 UTC
 
 Routing scores are judgments (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5), not probabilities. Remove already proven scopes even when the exact prior is a recent AI result. Historical >50 opportunity inventory follows. Current candidate metadata only; no proofs or priority claims.
