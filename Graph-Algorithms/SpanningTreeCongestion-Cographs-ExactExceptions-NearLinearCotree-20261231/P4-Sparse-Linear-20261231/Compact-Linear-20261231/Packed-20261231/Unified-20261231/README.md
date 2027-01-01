@@ -4,6 +4,37 @@
 
 The preprint combines the structural classification, sharp loss for quasi-stars, spider extension, packed algorithm, exact witness construction and engineering audit. It supersedes the earlier descriptions for the current solver. The problem is minimum spanning-tree congestion on simple, unweighted, connected graphs given a valid compact decomposition. The word-RAM result concerns a family of machines with logarithmic word size. The C++20 solver implements finite widths and input guards.
 
+## Cached jumps and a verified rebuilding obstruction · 1 January 2027
+
+[Five-page supplement](Jump.pdf) · [TeX](Jump.tex) · [Lean replay](jump.log) · [Search comparison](jump-audit.log) · [Adaptive rounding tests](phase-audit.log)
+
+**The new optimizer generates its own uniform records and skips their interiors.** It can discard both subtrees and consecutive sides of a path. On a binary clique comb the compiler visits 2N − 1 records and the floor search makes zero probes. Adaptive rounding also collapses the entire union of spiders on the boundary family in one step.
+
+**Repeated full rebuilding cannot give this optimizer linear time.** A connected alternating cograph of order N = 7·2ʳ + 10 forces at least r(4·2ʳ + 7) input record reads just to construct the floor candidates. Both rounding choices preserve the obstruction and the root shortcut misses it. This is a lower bound for a specific executable recursion. The graph problem and the preprint's mixed-packet algorithm remain separate.
+
+| Proof | Scope |
+| --- | --- |
+| [Fusion](Fuse.lean), [uniform records](Uniform.lean), [compiler](CacheTree.lean), [execution](JumpRun.lean) | Preserve threshold feasibility and produce compressed code directly from the decomposition. [Repricing](Reprice.lean) permits further changes of cost without reopening discarded children. |
+| [Packet search](JumpSearch.lean), [refinement](Refine.lean), [construction](LinearBuild.lean), [cliques](ProbeCost.lean) | Compare with the previous adaptive decisions and verify the separate floor search. |
+| [Boundary family](Boundary.lean), [adaptive choice](Phase.lean), [repair](Repair.lean) | Choose floor or ceiling by compressed size. At most two decisions per refinement suffice. |
+| [Alternating example](Alternating.lean), [root certificate](Pivot.lean), [escaping family](Stress.lean) | A shortcut solves the first alternating family. An extra outer layer defeats it. |
+| [Record layout](SlotWord.lean), [word_optimal](WordJump.lean), [exact_but_superlinear](Metered.lean) | Four w-bit fields round-trip in a 4w-bit register. The instrumented search returns the same result and decision log. For every K there is a connected input where it computes the minimum feasible pair threshold and reads more than KN records. |
+
+The formal objective is the pair threshold in the typed model. The graph reduction, exceptional cases and tree construction are treated in the consolidated preprint. This extension leaves the C++ solver unchanged. It does not derive legal mixed-price windows for [cached_raw](Raw.lean). Unequal-price forks can still materialize scalar lists. A linear implementation needs to keep mixed portions across levels, generate their clipped keys and histogram projections, lift the resulting state and bound memory operations including setup and witness replay.
+
+Run from this directory with Lean 4.19.0 and Python 3.10 or later, assertions enabled. The two test sets overlap.
+
+~~~sh
+bash check-jump.sh /tmp/stc-jump
+bash check-dyadic.sh /tmp/stc-reference
+python3 audit_jump.py /tmp/stc-jump /tmp/stc-reference 10 96
+python3 audit_phase.py /tmp/stc-jump 10 96
+printf 'PHASE V V U V V J V V J U J\n' | /tmp/stc-jump
+tectonic Jump.tex
+~~~
+
+`PHASE` reports the adaptive limit before and after the pivot, the pivot bit, adaptive and fixed rebuild counts before the pivot, adaptive probe visits, initial record count and rounding bits (0 floor, 1 ceiling). Each following probe reports level, threshold, decision, slots, forks and cursor ticks. `JUMP` runs the floor search and `PACKET` replays the earlier price schedule on compressed code. The six-vertex example above has pair limit 7, quasi-star congestion 5 and unrestricted congestion 4.
+
 ## Packed execution and the cost of scalar expansion · 1 January 2027
 
 [Four-page supplement](Machine.pdf) · [TeX](Machine.tex) · [Lean replay](machine.log) · [Differential results](machine-audit.log)

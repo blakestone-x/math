@@ -70,6 +70,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 **[Verified packed scans for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Machine.pdf)** · 1 January 2027. Lean checks packed PAY in the adaptive search and proves a superlinear scalar expansion on cliques. The full RAM proof remains open.
 
+**[Verified compression and a lower bound for spanning-tree congestion search](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Jump.pdf)** · 1 January 2027. Lean verifies cached jumps and an adaptive choice of rounding. An alternating cograph forces superlinear rebuilding in this variant.
+
 ## Research momentum
 
 ![Weekly research output index: December 21–27, 280; December 28–31, 2316 (partial week).](assets/research-progress.svg)

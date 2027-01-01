@@ -1,5 +1,7 @@
 # Packed spanning-tree congestion on compact decompositions
 
+**[Verified compression and a lower bound for spanning-tree congestion search](Unified-20261231/Jump.pdf)** · 1 January 2027. Lean verifies cached jumps and an adaptive choice of rounding. An alternating cograph forces superlinear rebuilding in this variant.
+
 **[Verified packed scans for spanning-tree congestion](Unified-20261231/Machine.pdf)** · 1 January 2027. Lean checks packed PAY in the adaptive search and proves a superlinear scalar expansion on cliques. The full RAM proof remains open.
 
 **[Verified rounded search for spanning-tree congestion](Unified-20261231/Dyadic.pdf)** · 31 December 2026. Lean verifies the adaptive search, incremental packet tables and a linear count of scheduled events across all scales. Pricing the operations inside each event remains open.

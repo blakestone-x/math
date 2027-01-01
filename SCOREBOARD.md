@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Verified compression and a lower bound for spanning-tree congestion search](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Jump.pdf)** · 1 January 2027. Lean verifies cached jumps and an adaptive choice of rounding. An alternating cograph forces superlinear rebuilding in this variant.
+
 **[Five vanishing Fourier coefficients suffice for the dodecagon comparison](Geometry/FourierZeros-FiveVanishingMoments-20270101/README.md)** · 1 January 2027. A convex-order bound and orthogonality in blocks of six extend the inequality to bodies with no extra rotational symmetry when the first five even angular coefficients of the reciprocal radius vanish. This hypothesis leaves the general case open.
 
 **[Greedy row 35 and all first collisions](Golden-permutation-patterns/row-35-global/README.md)** · 1 January 2027. The unique A371822 winner has 26,966,286,343 distinct nonempty subsequences up to standardization, a lead of 30,492,379. For A371823, all 595 two-deletion patterns are distinct. At six deletions the first three collisions are given explicitly.

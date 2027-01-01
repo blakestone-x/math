@@ -1,0 +1,120 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173553}\definecolor{accent}{HTML}{00685B}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Cached jumps and a lower bound for repeated rounding}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Verification supplement}
+\fancyhead[R]{\small\color{accent}Preprint \quad 1 January 2027}
+\fancyfoot[L]{\small\color{ink}Spanning-tree congestion on compact decompositions}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\lab}[1]{\textbf{\color{accent}#1.}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries Cached jumps and a lower bound\\for repeated rounding\par}
+{\large\color{accent}Exact search for the pair threshold on compact decompositions\par}
+Blake Stone research repository \quad AI-assisted preprint for review
+
+\sect{1\quad Main results}
+In a quasi-star, a center is adjacent in the tree to its graph neighbors. Each nonneighbor is attached to a distinct common neighbor. The pair threshold bounds the sum of the two endpoint costs on each such attachment. At unit precision the costs are vertex degrees. If there are no pairs the threshold can be zero. The structural reduction in the consolidated preprint treats spanning-tree congestion separately, including exceptional graphs. The formal objective here is the minimum feasible pair threshold in the typed decomposition model.
+
+Let $N$ denote the represented order and $w=1+\lfloor\log_2 N\rfloor$. We give an executable compression that can discard entire subtrees and runs on a path. Its records can survive later changes of precision. It eliminates the scalar expansion exhibited on cliques in the preceding supplement. A different obstruction then appears.
+
+\lab{Theorem 1} For every connected typed input, the optimizer \code{wordSolver} computes the exact minimum feasible pair threshold. Each cached uniform record fits in four $w$-bit fields. Saving and reading these records preserves the entire decision log. A refinement from either of the two permitted rounding choices needs at most two threshold decisions.
+
+\lab{Theorem 2} Count one read for each program record traversed in constructing the floor candidate at a coarsening step. The resulting count $M$ satisfies
+\[
+           M\le 2N(w+1).
+\]
+For each integer $r\ge0$ there is a connected cograph of order $N=7\cdot 2^r+10$ for which
+\[
+           M\ge r(4\cdot 2^r+7).
+\]
+In particular, no absolute constant $K$ bounds this count by $KN$.
+
+\lab{What this settles} Theorem 2 rules out a linear running-time proof for this repeated rebuilding scheme. Its count omits the ceiling candidate, all actual matching work, payload manipulations and output. The negative result already holds on the indicated subset of work. The family does not give a lower bound for the graph problem or for the distinct mixed-packet algorithm of the consolidated preprint.
+
+The Lean entry points are \code{word\_optimal} in \code{WordJump}, \code{residual} in \code{Stress}, and \code{execution}, \code{execution\_bound} and \code{exact\_but\_superlinear} in \code{Metered}. The last theorem quantifies over $K$ and produces an input on which the same measured run returns an exact answer and exceeds $KN$ reads.
+\newpage
+\sect{2\quad Compressing a program without knowing its threshold}
+Fix a threshold $T$. A multiset $R$ of supports is available from outside the current module. A request of cost $c$ consumes one occurrence of support at least $c$. When descending across a union, all vertices of the opposite side are requests. Across a join each opposite vertex of cost $b$ adds one support $T-b$. These rules define the earlier input-order feasibility predicate.
+
+\lab{Contextual equivalence} Two programs are equivalent if their cost lists agree up to permutation and they have the same existential feasibility for every incoming multiset and every choice of base indices. This definition permits replacement inside either child of a larger program. It preserves existence and does not specify an original vertex identifier. For a fixed operation, parenthesization can change. For unions, paying concatenated lists amounts to paying the first and then the second, with order changes justified by the matching characterization. For joins, addition of multisets is associative. Splitting into the three possible locations of the center proves the rotation rule of \code{Fuse}.
+
+\lab{Uniform cache} A slot stores $(c,n,a,b)$. The $n$ vertices have cost $c$. Their required outside count is $a$ when $2c\le T$ and $b$ otherwise. Thus the slot accepts if $R(c)$, the number of supports at least $c$, reaches the selected count. Both stored counts are strictly below $n$. A singleton starts with two zeros. On a uniform spider the cheap requirement is zero and the expensive one is the number of missed legs in the terminal test. The test for uniformity includes all head vertices.
+
+For two slots with the same cost and sizes $n_1,n_2$, write $x_i$ for their counts in the selected regime. A union has requirement
+\[
+                \min\{x_1+n_2,\ x_2+n_1\}.
+\]
+At a join with $2c>T$ the requirement is $\min(x_1,x_2)$. When $2c\le T$ it is
+\[
+                \min\{(x_1-n_2)_+,\ (x_2-n_1)_+\}.
+\]
+These follow by trying each side for the center and accounting for the other side. They yield a record of the same format. In particular both regimes are computed before any decision is requested.
+
+\lab{Jump} The compiler combines uniform children even when their internal operations differ. It also rotates consecutive equal operations to gather adjacent equal-cost sides while retaining a nonuniform continuation. The evaluator consults the resulting slot without entering any absorbed fork. At a nonuniform fork it uses the earlier encoded PAY backend and can stop after a successful first child. The proof in \code{JumpRun} requires a valid two-color state and derives validity again at each recursive call. At the root all vertices are red.
+\newpage
+\sect{3\quad Reusing a slot at other precisions}
+The earlier packet tariff and the new rounding algorithm are separate experiments. For the earlier tariff, \code{adaptive\_ok} proves that the cached evaluator retains every level, selected limit, queried threshold and Boolean answer. It builds its program afresh per level. It can alter the chosen path and the operation counts.
+
+\lab{Persistent compression} The second algorithm starts at exact degrees. A later level applies the same function $p$ to every current cost. Equal costs remain equal. A cached pair of counts is still correct because it already covers both truth values of $2p(c)\le T$. The stronger invariant quantifies over \emph{every further repricing} and threshold. Repricing can create additional equalities. Retaining the previous compressions and performing more of them preserves the invariant by the contextual rules of Section 2. This is the role of \code{keep\_node}, \code{keep\_spider} and \code{valid}.
+
+\lab{Two offsets} Choose $b\in\{0,1\}$, and set $d'=\lfloor(d+b)/2\rfloor$ at every vertex. The floor-only variant always takes zero. The adaptive variant builds both candidate programs, keeps the one with fewer nodes and breaks ties in favor of zero. Let $P$ be the fine optimum and $k$ the resulting coarse optimum. Then
+\[
+           L=\max(0,2k-2b)\le P\le L+2.
+\]
+Indeed $2d'\le d+b$ transports a fine feasible assignment at $P$ to a coarse one at $\lfloor(P+2b)/2\rfloor$. In the reverse direction $d\le 2d'+1-b$ gives a fine threshold $2k+2-2b$. These implications also follow directly from the proved transport theorem for distinct occurrences. Query $L$ first and $L+1$ only after failure. Two failures force the upper endpoint. The last inference needs no confirmation probe.
+
+\lab{Starting and stopping} The initial feasible ceiling is $2N$. Whenever the ceiling is at most $2^{s+1}+1$, either choice of offset transports it to at most $2^s+1$. With $w+1$ coarsenings available this gives a terminal ceiling of two. A root slot can instead stop immediately. If its expensive count vanishes the minimum is zero, otherwise the feasible ceiling forces a cheap solution and the minimum is $\max(0,2c)$. The formal proof uses feasibility at the ceiling, including the case $c=0$.
+
+\lab{Word representation} The slots are saved in \code{BitVec} registers of $4w$ bits, with $n,a,b,c$ from low lane to high lane. Their bounds follow from permutation of the price list and the represented order. Shifts and remainders recover the four fields. Theorems \code{generated}, \code{read\_ok} and \code{full\_log} link these facts to the actual choice of levels. The terminal payloads and recursive data structures still use ordinary Lean types.
+\newpage
+\sect{4\quad Three attacks on the running time}
+\lab{Clique} On a binary comb representing $K_N$, the earlier positive-level confirmations expanded $(N-1)\lfloor\log_2 N\rfloor$ small forks along their right continuations. The exact-degree compiler now emits just one root slot. The floor optimizer uses zero decision probes. Its initial record count is exactly $2N-1$, as proved by \code{clique\_jump}. This count concerns construction records and subsequent cache visits.
+
+\lab{A boundary shared by many spiders} Let $p=2^{r+2}-2$. Join an independent set of order $p$ to the disjoint union of $2^r$ four-vertex thin spiders. The order is $8\cdot2^r-2$. Their two prices are $p+1$ and $p+2$. They straddle a dyadic boundary. Floor halving leaves them different for $r+2$ rebuilds, with at least $2\cdot2^r+1$ records in each. Ceiling halving makes them equal on the first step. The entire union of spiders then compresses, leaving at most three records at the root program. For $m+1$ spiders the adaptive rebuilding measure is at most $2m+3+3w$. This is a bound on input records, with each candidate and size scan requiring its own traversal. It excludes histogram work.
+
+\lab{A root certificate} In a join of two unions, every center must pay at least one cross pair. Each endpoint costs at least the order of the opposite side. Hence the pair threshold is at least $N$. If a side is independent of size $a$ and the opposite side has at least $a-1$ isolated vertices, choose a center on the independent side and use distinct isolates. This attains $N$. The detector checks both orientations in the given decomposition. The result concerns the pair objective, including in the exceptional two-hub case.
+
+\lab{Alternating cographs} Write $I_s$ for the independent set of size $s$, $\cup$ for disjoint union and $\vee$ for join. For a fixed $r$ put $m=2^r$ and form
+\[
+ Z_0=I_3\vee I_{m+3},\qquad
+ Z_{i+1}=I_3\vee(I_3\cup Z_i),\qquad
+ X_r=I_3\vee(I_1\cup Z_m).
+\]
+The pivot solves $Z_{i+1}$ immediately. The final outer layer of $X_r$ supplies only one isolate where two are needed. The pivot fails in both orientations. The innermost two prices differ by $m$, because all ancestors add the same offset to both. If a gap is at least $2^{j+1}$, either rounding choice leaves a gap at least $2^j$. The two bottom records therefore stay distinct during the first $r$ input traversals. Alternating operations prevent the rotation rule from combining consecutive sides. Each additional pair of layers contributes two forks and two slots. Starting with three bottom records gives $4m+7$ records per traversal, proving the lower bound.
+\newpage
+\sect{5\quad What the counter measures}
+The executable \code{meter} returns the floor candidate together with the number of input records inspected to produce it. At a fork it adds one to the two recursive counts. The function \code{selectMeter} compares this candidate with the ceiling candidate. It keeps counting floor reads even when ceiling wins. The recursion then follows the chosen program. Theorem \code{execution} proves
+\[
+ \texttt{metered}(x)=(\texttt{wordSolver}(x),\texttt{rebuild}(x)).
+\]
+This equality includes all sampled probe results. It requires neither a supplied cost trace nor assumptions about where the optimizer stops.
+
+The initial code has at most $2N-1$ records and coarsening cannot increase this number. At most $w+1$ coarsenings yield Theorem 2's upper bound. On $X_r$, the construction in Section 4 gives the lower bound. In particular taking $r=7K+1$ suffices for the existential statement with constant $K$. The proof concerns the specified executable recursion. It imposes no lower bound on alternative representations of these programs.
+
+\sect{6\quad Independent checks}
+The first comparison used 4,799 inputs, including a connected census through order ten and additional adversarial decompositions. The packet variant matched 90,550 earlier threshold decisions. The floor variant made 22,154 decisions. Explicit matching agreed on every tested floor decision and checked the optimum and its predecessor when positive.
+
+A second, overlapping comparison used 4,814 inputs. It replayed the chosen floor and ceiling transformations, checked 19,467 decisions before applying the root shortcut and tested the actual word-backed answer. The root certificate applied in 430 cases. In this sample 5,282 of 15,637 rounding choices used ceiling. These are deterministic tests, independent of the universal Lean proofs.
+
+\begin{center}\small
+\begin{tabular}{lrrrr}
+\toprule
+Family & $N$ & Floor reads & Adaptive reads & Pair limit\\
+\midrule
+Spider boundary, $r=5$ &254&520&65&256\\
+Alternating $Z_m$, $r=5$ &230&1,048&1,043&230\\
+Alternating $X_r$, $r=5$ &234&1,080&1,075&236\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table records rebuilding before the pivot, so the middle row illustrates work avoided by that test. Counts refer to logical visits.
+
+\lab{Open interface} A mixed packet must retain both side prices and the order of its operations while allowing a jump across the whole packet. An implementation must connect the previously verified clipped transition to reachable projected histograms, derive valid loads and lifts, and price key construction, memory traffic, recompression and witness replay. The one-price slot law does not supply this interface. A verified linear word-RAM implementation remains open.
+\end{document}
