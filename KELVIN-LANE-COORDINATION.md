@@ -1,3 +1,19 @@
+# Kelvin lane coordination — 1 Jan 2027, 00:18 UTC
+
+Advisory source/scope/status only. No priority or correctness claim from this list. Reservations expire after two hours. Live main and independent 90-day plus older primary searches remain mandatory; recent claim registries are leads, not acceptance.
+
+| Scope | Status / boundaries |
+|---|---|
+| Positive characteristic conormal specialization and higher polar degrees | Published #1066; residue weights and tame branches, exact wild examples; no generic wild full-weight claim. |
+| Homogeneous polynomial substitution of projective conormals; Sheshadri #1063 companion | First exact profile dual internally audited; preparing manuscript. Arbitrary codimension and heterogeneous matrix bundles separately under review. |
+| Complete-flow semiclassical Hellinger/Koopman spectral law, source OpenAI family 391 | Conditional variable-center envelope under explicit propagation and seed axioms; independently audited, preparing manuscript; no general dynamics theorem claim. |
+| Binary and cube-root Gram isolation | Exact conditional second Gram tier, no existence or determinant maximum claim; dual audited, preparing manuscript. |
+| Dvořák–Mohar–Šámal additive star refinements and dense graphs | Restricted injective abelian labeling; dual audited; unrestricted coloring remains unresolved. |
+| Li–Tringali–Wang finite power-semigroup determination | Small square and projection/group inflation positive cases; independent review underway; prior canonical counterexamples credited. |
+| Pak–Soskin 2612.47933 Temperley–Lieb immanants | Minimum rank and link-pattern tensor/PSD families; awaiting independent review; not unrestricted positivity question. |
+
+## Earlier snapshots (historical)
+
 # Kelvin lane coordination — frontier reset 31 Dec 23:17 UTC
 
 Advisory source/scope metadata only. Official OpenAI/math pinned history a2bbc6fd79ca59f967fa6599169d1e688ca75185 and current claims/receipts checked; manuscript announcements are not equivalent to independent mathematical acceptance. New reservations expire in two hours; confirm live current main, all relevant archives and rolling 90-day plus older primary literature.

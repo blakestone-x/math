@@ -1,3 +1,22 @@
+## Frontier checkpoint — 1 January 2027, 00:18 UTC
+
+Current main has an independently internally audited positive-characteristic conormal companion (#1066). The following are provisional research routing reservations, not established results unless the audited index says so.
+
+| Rank | Research lane | Score /100 | Next executable work |
+|---|---|---:|---|
+| 1 | General Chow conormal substitution and tame/wild boundary | 93 | Finish first audited profile; independently verify arbitrary codimension and primary priority. |
+| 2 | Exact complete-flow semiclassical spectral envelope | 91 | Finish conditional manuscript; test assumptions and compare with recent official family 391. |
+| 3 | Temperley–Lieb immanant rank/PSD classification | 89 | Independent rank, polynomial identity and PSD audit, exact witnesses and prior. |
+| 4 | Binary/ternary Gram isolation | 87 | Publish audited theorem with exact diagnostics; investigate higher-minor equality separately. |
+| 5 | Dense graph star refinements | 85 | Publish restricted theorem with explicit additive-combinatorial provenance. |
+| 6 | Finite semigroup global reconstruction | 84 | Independent audit, old Tamura literature, exact current repository overlap. |
+| 7 | Jet-spanned heterogeneous polynomial matrix bundles | 82 | Cold Chern-integral review and classical characteristic-class comparison. |
+| 8 | Further arithmetic and algebraic geometry frontier | 81 | Screen current source versions and recent registry claims before assigning. |
+| 9 | Open problems already on the historical backlog | 80 | Pick only concrete structural routes, no duplicate case enumeration. |
+| 10 | Formalization of strongest existing theorems | 79 | Pin exact statements and dependencies; record compiled evidence only. |
+
+Historical candidates below are retained; refresh their source status and overlap before reuse. Scores route work and are not success probabilities.
+
 # Kelvin research opportunity backlog — December 30, 2026
 
 ## Frontier reset — 31 December, 23:17 UTC
