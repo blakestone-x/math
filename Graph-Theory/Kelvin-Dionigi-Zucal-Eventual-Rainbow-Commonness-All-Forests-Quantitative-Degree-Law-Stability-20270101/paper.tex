@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{Every forest is rainbow common for all sufficiently large palettes}
+\author{Kelvin Mathematical Research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the eventual-palette version of the rainbow-common forest conjecture. For every finite forest with \(m\) edges, uniform independent colouring maximizes its rainbow density for every palette of size \(q\) exceeding an explicit bound of order \(m^{14}\). For forests with adjacent edges the maximizers are precisely colour-regular graphons, and the density deficit controls the squared \(L^2\) deviation of the colour degrees, with coefficient of order \(m^{-8}\). The proof combines a centred-kernel partition expansion, a leaf-pruning Schur estimate, and recolouring of rare vertices with concentrated colour degrees. Together with Sun's theorem on graphs containing cycles, this characterizes the graphs which are rainbow common for at least one admissible palette. The result does not assert rainbow commonness for every palette: the counterexamples of Dionigi and Zucal at the smallest palette sizes remain.
+\end{abstract}
+
+\section{Statement}
+For a finite simple graph \(F\) with \(m\) edges and an integer \(q\ge m\), call \(F\) \(q\)-rainbow common if the limiting maximum fraction of rainbow copies in a \(q\)-edge-colouring of a complete graph is attained by uniform independent colouring. The benchmark is
+\[
+ U_{F,q}=\frac{(q)_m}{q^m}.
+\]
+We take \(q\ge1\), with the usual empty-product convention for edgeless graphs. We use the equivalent graphon formulation from Dionigi and Zucal~\cite{dz} (their Introduction). A probability graphon is a family of symmetric measurable functions \(W_i:[0,1]^2\to[0,1]\), \(i\in[q]\), with \(\sum_i W_i=1\) a.e. Put
+\[
+ R_{F,q}(W)=\sum_{\sigma:E(F)\hookrightarrow[q]}
+ \int_{[0,1]^{V(F)}}\prod_{uv\in E(F)}W_{\sigma(uv)}(x_u,x_v)\prod_{v\in V(F)}dx_v.
+\]
+Each sampled vertex has an independent uniform position, and conditional on these positions the edge colours are independent with the stated probabilities. For the finite-colouring equivalence, sample from a probability graphon to obtain the corresponding expected finite rainbow density; conversely a finite colouring is represented by a step graphon with sampling error \(O_F(N^{-1})\) at order \(N\). Neither direction changes the asymptotic extremum.
+
+Define
+\[
+ d_i(x)=\int_0^1 W_i(x,y)\,dy,\qquad
+ V(W)=\sum_{i=1}^q\int_0^1(d_i(x)-1/q)^2\,dx.
+\]
+The graphon is colour-regular if \(d_i(x)=1/q\) a.e. for every \(i\).
+
+\begin{theorem}\label{thm:main}
+Let \(F\) be a finite forest with \(m\ge2\) and at least one pair of adjacent edges. Write \(M=\binom m2\), \(\alpha=1/(128m^4)\), and
+\[
+ q_0(m)=\left\lceil\max\left\{m,2M,\frac2\alpha,
+ \frac{2(2M+1)}{\alpha^3},
+ \frac{16M(2M+1+2m)}{\alpha^2}\right\}\right\rceil .
+\]
+For every integer \(q\ge q_0(m)\) and every probability graphon,
+\begin{equation}\label{eq:main}
+ R_{F,q}(W)\le U_{F,q}-\frac{\alpha^2}{96}V(W).
+\end{equation}
+In particular, equality with the uniform benchmark holds exactly for colour-regular graphons. Here \(q_0(m)=O(m^{14})\) and \(\alpha^2/96=(96\cdot128^2)^{-1}m^{-8}\).
+\end{theorem}
+The palette bound and deficit constant are sufficient, not claimed optimal. Isolated vertices have no effect. Matchings with at least two edges are common at all admissible palette sizes by Maclaurin's inequality, and equality there requires only uniform global colour masses, not pointwise degrees. Graphs with zero or one edge have constant rainbow density one.
+
+\begin{corollary}\label{cor:forest}
+For a fixed finite simple graph, the following properties are equivalent:
+\begin{enumerate}
+\item it is a forest;
+\item it is \(q\)-rainbow common for every sufficiently large integer \(q\);
+\item it is \(q\)-rainbow common for at least one admissible palette size.
+\end{enumerate}
+\end{corollary}
+The implication from the third condition to the first follows from Sun's theorem~\cite{sun}. Our contribution is the eventual forest direction, including the degree stability in Theorem~\ref{thm:main}. The all-palette forest conjecture of Bates et al.~\cite{bates} has instead been disproved by Dionigi and Zucal~\cite{dz}, whose Theorems A and B characterize rainbow-common paths and all admissible palettes of the four-edge path.
+
+\section{A centred partition bound}
+Set \(U_i=W_i-1/q\) and \(a_i=d_i-1/q\). Then \(\sum_i U_i=0\) a.e., \(\sum_i |U_i|\le2\), and
+\[
+ \rho=\mathop{\mathrm{ess\,sup}}_{x,i}\int_0^1 |U_i(x,y)|\,dy
+ \le\mathop{\mathrm{ess\,sup}}_{x,i}d_i(x)+1/q.
+\]
+We first establish a bound for an arbitrary selected-edge subforest \(S\subseteq E(F)\) with \(k=|S|\ge3\). For a partition \(\pi\) of the \(k\) edges, write \(T_\pi(S)\) for the integral of the product of their centred kernels, summed over all colour assignments constant on each partition block. The labels of distinct blocks are independently summed and may coincide numerically.
+
+\begin{lemma}\label{lem:schur}
+If \(\pi\) has \(b\) blocks and no singleton blocks, then
+\begin{equation}\label{eq:schur}
+ |T_\pi(S)|\le 2^{b-1}\rho^{k-b-1}V(W).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose two distinct leaf edges of the selected-edge forest, and a leaf endpoint of each. This is always possible: a tree with at least two edges has two distinct leaf edges, and if all components are single edges choose two components. The two chosen leaf vertices are not endpoints of one another's edges. Let \(x,y\) be the other endpoints; these may coincide. Integrate the chosen leaf vertices, obtaining the two factors \(a_i(x),a_j(y)\), where \(i,j\) are their block colours. Replace these factors and every remaining centred factor by their absolute values.
+
+The resulting nonnegative integrals and colour sums define a finite measure \(K\) on \(([q]\times[0,1])^2\), with the original underlying counting measure times Lebesgue measure on each coordinate space. When the leaf-neighbour vertices coincide the measure is supported on the vertex diagonal; when the blocks coincide it is supported on the colour diagonal. In both cases its definition is simply the pushforward of the remaining nonnegative graphon product under the two labelled endpoint maps. Its integral against \(f(i,x)f(j,y)\), \(f(i,x)=|a_i(x)|\), bounds \(|T_\pi(S)|\).
+
+We claim that each marginal of \(K\) is bounded by \(B=2^{b-1}\rho^{k-b-1}\) times counting measure times Lebesgue measure. To prove the first marginal bound, fix the first endpoint \((i,x)\); integrate every other vertex position and sum all other free block colours. Exactly one block label is fixed, and \(b-1\) are free. Every free block has a surviving edge among the remaining \(k-2\) edges: each block contained at least two edges, and at most one removed edge belonged to a free block. In particular if the second endpoint label is from a different block, it is free and still occurs on a surviving edge. If the two labels coincide as block variables there is no additional free endpoint label.
+
+The residual graph is a forest. Root its component containing \(x\) at \(x\), and choose arbitrary roots for the other components. Integrate leaf positions in an order pruning toward those roots. At a step whose edge has fixed block label, or whose free block label still occurs later in the pruning order, replace the integrated absolute kernel by its uniform upper bound \(\rho\). This removes the factor but is uniform in the label. At the last surviving occurrence of a free block label, sum it and integrate the leaf: the bound is \(2\) because
+\[
+ \sum_i\int_0^1 |U_i(z,w)|\,dw\le2.
+\]
+Previously removed factors have been replaced by scalar upper bounds independent of the label, and no remaining factor uses that label. All other root positions integrate a factor one. Consequently there are exactly \(b-1\) free-colour sum steps and \(k-2-(b-1)=k-b-1\) ordinary steps. This proves the first marginal bound, including the diagonal cases. Reversing the roles of the endpoints proves the second bound. All such integrations and nonnegative sums are justified by Tonelli's theorem, with the essential bounds valid almost everywhere.
+
+Cauchy--Schwarz for the measure \(K\) now gives
+\[
+ |T_\pi(S)|\le \int f(i,x)f(j,y)\,dK
+ \le\left(\int f(i,x)^2\,dK\int f(j,y)^2\,dK\right)^{1/2}
+ \le B\sum_i\int a_i^2=BV(W).
+\]
+\end{proof}
+
+\section{The diffuse-degree region}
+\begin{lemma}\label{lem:diffuse}
+In the setting of Theorem~\ref{thm:main}, suppose \(q\ge\max(m,2M)\) and \(\rho\le1/(64m^4)\). Then
+\[
+ R_{F,q}(W)\le U_{F,q}-V(W)/4.
+\]
+\end{lemma}
+\begin{proof}
+Expand each \(W_i=1/q+U_i\) in the rainbow integral. For each subset \(S\) of \(k\) selected edges the coefficient is
+\[
+ c_k=\frac{(q-k)_{m-k}}{q^{m-k}}\in[0,1],
+\]
+because every injective assignment on \(S\) has exactly \((q-k)_{m-k}\) injective extensions. Its factor is
+\[
+ T(S)=\sum_{\sigma:S\hookrightarrow[q]}
+ \int \prod_{uv\in S}U_{\sigma(uv)}(x_u,x_v)\prod_{v\in V(F)}dx_v.
+\]
+The empty subset gives \(U_{F,q}\); the singleton terms vanish. For two selected edges, unrestricted assignments sum to zero because \(\sum_i U_i=0\). Thus \(T(S)\) equals the negative of the same-colour sum. For an adjacent pair this is \(-V(W)\); for a disjoint pair it is \(-\sum_i(\int a_i)^2\le0\). Since \(F\) contains an adjacent pair and
+\[
+ c_2=\prod_{j=2}^{m-1}(1-j/q)\ge 1-M/q\ge1/2,
+\]
+the total two-edge contribution is at most \(-V(W)/2\).
+
+For \(k\ge3\), partition-lattice M\"obius inversion gives
+\[
+ T(S)=\sum_{\pi}\mu(\pi)T_\pi(S),\qquad
+ \mu(\pi)=\prod_{C\in\pi}(-1)^{|C|-1}(|C|-1)!.
+\]
+Indeed, this is inclusion-exclusion for the equality partition of the labels, with the coefficient of the discrete partition one and zero for every other equality partition. All terms with a singleton block vanish by \(\sum_i U_i=0\). For the others \(b=|\pi|\le\lfloor k/2\rfloor\), and Lemma~\ref{lem:schur} applies. The sum of the absolute weights \(|\mu(\pi)|\) over partitions with no singleton blocks counts permutations without fixed points (partition into cycle supports, with \((|C|-1)!\) cycles on each block), and is at most \(k!\).
+
+Write \(t=2m^2\rho\). For even \(k=2\ell\ge4\) the aggregate absolute contribution of all \(k\)-edge subsets is at most
+\[
+ \binom mk k! 2^{\ell-1}\rho^{\ell-1}V(W)
+ \le m^2t^{\ell-1}V(W).
+\]
+For odd \(k=2\ell+1\ge3\), the corresponding bound is
+\[
+ \binom mk k! 2^{\ell-1}\rho^\ell V(W)
+ \le (m/2)t^\ell V(W).
+\]
+Here \(c_k\le1\), \(\rho\le1\), and \(b\le\ell\) justify using the indicated largest bounds in each case. Summing and extending both nonnegative sums to infinity gives at most
+\[
+ (m^2+m/2)\frac{t}{1-t}V(W)\le V(W)/8,
+ \qquad t\le1/(32m^2),\quad m\ge2.
+\]
+Together with the two-edge deficit this proves the lemma.
+\end{proof}
+
+\section{Recolouring concentrated vertices}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Discard isolated vertices and write \(n=|V(F)|\le2m\). Any adjacent edge pair has colour collision probability
+\[
+ D=\sum_i\int d_i^2=V(W)+1/q.
+\]
+Any disjoint edge pair has collision probability \(\sum_i(\int d_i)^2\le D\) by Jensen. Uniform colouring has failure probability at most \(M/q\), by a union bound over the \(M\) edge pairs. Thus using any fixed adjacent pair yields
+\[
+ U_{F,q}-R_{F,q}(W)\ge D-M/q\ge V(W)-M/q.
+\]
+If \(V(W)\ge2M/q\), this already gives a deficit at least \(V(W)/2\).
+
+Otherwise \(D\le(2M+1)/q\). Put
+\[
+ S=\{x:\max_i d_i(x)>\alpha\},\qquad \eta=|S|.
+\]
+By Markov's inequality, \(\eta\le D/\alpha^2\le\alpha/2\), using \(q\ge q_0(m)\). Define \(W'\) to equal \(W\) on pairs of vertices outside \(S\), and the uniform colour vector whenever either endpoint belongs to \(S\). For \(x\notin S\), \(d_i'(x)\le\alpha+\eta/q\le\alpha+1/q\); for \(x\in S\), \(d_i'(x)=1/q\). Hence \(\rho'\le\alpha+2/q\le2\alpha=1/(64m^4)\). Lemma~\ref{lem:diffuse} applies to \(W'\).
+
+We next prove that the modification improves the density by a multiple of \(\eta\). If \(\eta=0\) there is no change and the diffuse lemma already suffices. Otherwise condition on the set \(B\) of sampled vertices of \(F\) whose positions belong to \(S\). Those positions are independently uniform in their respective regions given \(B\). The edges not incident to \(B\) have unchanged colour laws; use identical draws on those edges in the old and new colourings. Let \(E_B\) be the event that these nonincident edges all have distinct colours. Every old rainbow copy satisfies \(E_B\). Given all the positions and nonincident colours, the new incident-edge colours are independent uniform, so on \(E_B\) they cause a collision with probability at most \(M/q\). Consequently the conditional improvement given a nonempty \(B\) satisfies
+\begin{equation}\label{eq:compare}
+ R_{\mathrm{new}\mid B}-R_{\mathrm{old}\mid B}
+ \ge \mathbb P(\text{old fails and }E_B\mid B)-M/q.
+\end{equation}
+For \(B=\varnothing\) the difference is exactly zero. The sum of the negative terms in \eqref{eq:compare} over nonempty \(B\) is bounded below by \(-Mn\eta/q\) because \(\mathbb P(B\ne\varnothing)\le n\eta\).
+
+Fix a vertex \(v\) incident to two distinct edges of \(F\). On the event \(B=\{v\}\) and conditional on \(x_v=x\in S\), choose a colour \(i\) with \(d_i(x)>\alpha\), using the smallest such index for measurability. The other endpoints of the two chosen edges are independent uniform positions outside \(S\). The probability of colour \(i\) on each is at least
+\[
+ \frac{d_i(x)-\int_S W_i(x,y)\,dy}{1-\eta}
+ \ge\frac{\alpha-\eta}{1-\eta}\ge\alpha/2.
+\]
+Thus they collide with probability at least \(\alpha^2/4\), conditional on \(B=\{v\}\). In the unconditioned experiment on the other \(n-1\) vertices, nonincident edge failure has probability at most \(MD\) by the pair collision bound. This event has no dependence on the position of \(v\). Conditioning those \(n-1\) positions to lie outside \(S\) gives the exact denominator
+\[
+ \mathbb P(E_{\{v\}}^c\mid B=\{v\})\le \frac{MD}{(1-\eta)^{n-1}}.
+\]
+It follows that
+\[
+ \mathbb P(\text{old fails and }E_{\{v\}}\mid B=\{v\})
+ \ge \alpha^2/4-\frac{MD}{(1-\eta)^{n-1}}.
+\]
+Multiply by \(\mathbb P(B=\{v\})=\eta(1-\eta)^{n-1}\) in \eqref{eq:compare}; the denominator cancels. The old-failure intersection terms for all other nonempty \(B\) are nonnegative. Since \(\eta\le\alpha/2\), \(n\le2m\), we have \((1-\eta)^{n-1}\ge1-(n-1)\eta\ge1/2\). Therefore
+\begin{align*}
+ R_{F,q}(W')-R_{F,q}(W)
+ &\ge \eta(1-\eta)^{n-1}\alpha^2/4-\eta MD-Mn\eta/q\\
+ &\ge \eta\alpha^2/8-\eta M(2M+1+n)/q\\
+ &\ge \eta\alpha^2/16,
+\end{align*}
+by the definition of \(q_0(m)\).
+
+Finally compare the degree deviations. For \(x\notin S\), the difference vector \(d(x)-d'(x)\) is the difference of two nonnegative vectors of mass \(\eta\), hence its squared Euclidean norm is at most \(2\eta^2\). For \(x\in S\), the squared distance of the probability vector \(d(x)\) to the uniform vector is at most one. Integrating gives
+\[
+ \int\|d-d'\|_2^2\le \eta+2\eta^2\le3\eta,\qquad
+ V(W)\le2V(W')+6\eta.
+\]
+The diffuse-degree lemma and recolouring improvement give
+\[
+ U_{F,q}-R_{F,q}(W)\ge V(W')/4+\eta\alpha^2/16
+ \ge \frac{\alpha^2}{96}V(W).
+\]
+This also holds in the high-\(V\) case already treated. If \(V(W)>0\) the deficit is strict. Conversely, for \(V(W)=0\) every colour degree equals \(1/q\); successive integration of leaves of the forest shows every fixed assignment of its edge colours has density \(q^{-m}\). Hence \(R_{F,q}(W)=U_{F,q}\).
+\end{proof}
+
+For completeness, when \(F\) is a matching, sampling gives independent edge colours with common law \(p_i=\int d_i\). Its rainbow density is \(m!\,e_m(p)\), which is maximized at the uniform law by the classical Maclaurin inequalities, with strict inequality for a nonuniform probability vector when \(q\ge m\ge2\). The matchings and disjoint-star commonness were already proved by De Silva et al.~\cite{ds}. Corollary~\ref{cor:forest} now follows from Theorem~\ref{thm:main} and Sun's~\cite{sun} all-admissible-palettes obstruction for graphs with a cycle.
+
+\section{Scope and prior results}
+Dionigi and Zucal~\cite{dz} established that paths on at most four vertices are common at every admissible palette, that longer paths are uncommon at their minimum palette size, and that the four-edge path is common at every larger palette. Their result disproves the all-palette forest conjecture in \cite{bates} and the propagation conjecture in \cite{ds}. Our result concerns eventual commonness, not those small-palette phenomena, and gives a general quantitative sufficient threshold for all finite forests. The graphon framework, partition-lattice inversion, Cauchy--Schwarz, Maclaurin and Sun's nonforest theorem are standard or prior ingredients, explicitly credited. The new argument is the combination of the repeated-colour-block forest-pruning estimate and the concentrated-vertex removal estimate. No optimal palette threshold, optimal deficit coefficient, external acceptance or absolute priority is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{dz} P. Dionigi and G. Zucal, Rainbow Commonness and Uncommonness of Paths, December 31, 2026, \url{https://arxiv.org/abs/2612.51107}, v1.
+\bibitem{sun} Y. Sun, Rainbow Common Graphs Must Be Forests, \emph{Electron. J. Combin.} 32(3) (2025), P3.7. \href{https://doi.org/10.37236/12594}{doi:10.37236/12594}.
+\bibitem{bates} B. Bates et al., Bounds for Rainbow-uncommon Graphs, \url{https://arxiv.org/abs/2403.04055}.
+\bibitem{ds} J. De Silva, X. Si, M. Tait, Y. Tun\c{c}bilek, R. Yang and M. Young, Anti-Ramsey Multiplicities, \url{https://arxiv.org/abs/1801.00474}.
+\end{thebibliography}
+\end{document}
+
