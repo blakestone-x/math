@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 20:40 UTC
+
+Routing scores, not probabilities or priority claims (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5). #1327–1331 and six nested verified packages removed from active scopes; historical >50 opportunity inventory follows. Recent/older source and exact current canonical gate always override ranking.
+
+| Rank | Scope | Score | Routing |
+|---:|---|---:|---|
+| 1 | Yang Qu 2612.46570 unrestricted rank-two degree sharp gap | 90 (20+13+14+14+10+10+5+4) | 5/3 upper now verified, reflection lower prior; pursue a genuinely decisive sharp bound or nonreflection example. |
+| 2 | Glazyrin 2612.49716 weighted planar limiting isodiametric optimizer | 89 (19+15+14+14+8+9+5+5) | Exact variational coefficient proved; seek explicit optimizer or a new unrestricted packing method, not repeated area barrier. |
+| 3 | Wu 2612.50596 beyond balls / critical Hessian stability | 88 (20+10+13+15+10+10+5+5) | Classical ball full subcritical proved; global arbitrary-domain and critical compactness/gap are separate and genuinely hard. |
+| 4 | Zhan 2612.50777 residual nonumbilical PMC fixed-Clifford classification | 88 (19+12+14+15+8+10+5+5) | Beyond full ambient-umbilical sector, compare existing intrinsic product theory. |
+| 5 | Seoane–Sepúlveda unrestricted rank-three hyperplane parity | 88 (19+12+13+15+9+10+5+5) | Higher relation-kernel mechanism beyond known line-even. |
+| 6 | Alderson net completion subcubic deficiency | 87 (20+11+13+14+9+10+5+5) | Structural parallel-class intersection, not repeated case enumeration. |
+| 7 | Random-walk finishing matrix general collisions | 87 (18+12+14+14+9+10+5+5) | Beyond cut-row recovery, cycle/complete prior. |
+| 8 | Rank-three Emde–Boas arbitrary matching deficiency | 86 (19+12+13+14+9+10+5+4) | General compensation, no narrow repeats. |
+| 9 | Freeman unrestricted seven-vertex inscribed surface-area maximum | 86 (20+10+13+14+9+10+5+5) | Unrestricted apices and narrow gaps. |
+| 10 | Boguslavskaya 2612.50788 adaptive infinite-variance testing | 85 (19+11+13+14+8+10+5+5) | All-frequency obstruction only beyond published regimes. |
+
+Prior stop bookkeeping: He width41 positive growth and pressure means exact prior; use results as tools, not reproductions. Hall given-graph and standard forcing prior; new prescribed-M series and contraction only. D’Arca classical leading and unweighted source prior. Czédli no new general nonmodular proof. Strong prior overlap stops from 19:00 remain in history.
+
 ## Frontier checkpoint — January 1, 2027, 19:43 UTC
 
 Routing scores, not truth or success probabilities. Significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5. Completed #1315–1326 and five nested scopes removed from active queue; prior historical inventory of >50 follows. Exact live source, supplement, registry and canonical overlap gate overrides scores.

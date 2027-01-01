@@ -376,4 +376,46 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 ## HASH-02 — Weighted isotropy, stable truncation and shift-integrated energy
 
 **Verified input/output.** [Graph nonlinear isocapacitary localization](https://github.com/blakestone-x/math/commit/aa848c02ae3893df5014cf660272cb1d02b98094). Weighted isotropy controls cell mass, random hashing suppresses heavy far pairs, shift-average boundary derivative saves a full padding factor. Truncated stable rows give finite p-moment for p<2; Gaussian rows p≥2. Fixed slack leaves enough disjoint groups for cheap Rayleigh quotients.
-**Transfer and failures.** Continuum analogue a new candidate, not published here. No same-index nonlinear result, no p2 priority; Datar stable hash, LOGT and latest Li linear prior.
+**Transfer and failures.** Continuum analogue now verified and published: tangent-direction averaging and compact odd genus smoothing [continuum transfer](https://github.com/blakestone-x/math/commit/f2940653a44badd7f34e9ff69461ad6ea815c84f). No same-index nonlinear result, no p2 priority; Datar stable hash, LOGT and latest Li linear prior.
+
+## HESS-01 — Local capacity tails and low-deficit flow paths
+
+**Verified input/output.** [Global classical ball Hessian–Sobolev stability](https://github.com/blakestone-x/math/commit/081fba264ad74a4b6073d8531819027ef97a6dea): full constrained angular gap plus deep-tail convex clipping and interior real Hessian capacity control gives local coercivity throughout the strictly subcritical superhomogeneous exponent range. A positive truncated flow with an additive primitive error yields a continuous normalized sublevel path to a radial stationary competitor; any remote near-minimizer must cross the local gap level. Full classical approximation closes the passage beyond smooth boundary values.
+**Transfer and failures.** Requires the exact comparison cone, a constrained elliptic gap, exponent above p but strictly below capacity exponent, global smooth source flow, compatibility and normalized sublevel control. Existing Wang flow/radial sharp constants, Wu mixed identities, Xiao–Zhang capacity and earlier rearrangement/Yamabe flow methods are prior. No analogous general weak Hessian measure or general domain theorem follows automatically. Check normalization error before invoking a path argument.
+
+## QUANT-01 — Weighted mass cancellation and counted local lattice phases
+
+**Verified input/output.** [Weighted quantitative singular crystallization](https://github.com/blakestone-x/math/commit/46c6b722107590b5b92cee0103f13284ebc25bda). Set local masses by f^(1/β): the weighted polygon energy upper bound becomes a concave mass allocation plus unchanged Euler side budget. For a dyadic interior square, choose lattice cell area |Q|/floor(quota), retain only entire hexagon cells inside Q, and average translated lattice energy exactly on a trimmed core. Taylor cancellation of the first-order density variation and Whitney strip costs balance at scale m^-1/6. Quadratic mass and shape deficits then give the empirical W1 rate.
+**Transfer and failures.** Positive Lipschitz density and source lower-ball/inner strip conditions essential to this quantitative proof; weighted leading Zador theorem, unweighted crystallization and earlier moment-theorem stability are prior. No optimal rate or global orientation conclusion. A signed kernel or zero density can invalidate positivity and count arguments.
+
+## PERC-02 — Retain distinct long edges in a summable merger kernel
+
+**Verified input/output.** [Rare overlap radius, mass and spatial diameter](https://github.com/blakestone-x/math/commit/f7b5205cdad34f619376ea6e4cc7920f09a48a76). Summable one-arm power kernel lets a fixed marked tree retain one root-to-distant edge while summing all unbounded other marks. A distinct L-scale edge forced by three pairwise separated marks yields the conditional diameter law after pair lower gluing and Paley–Zygmund. The same mechanism controls conditional total mass, not just annular mass.
+**Transfer and failures.** Require summability, independent copies, uniform annular ratios, explicit local pair lower gluing and cylinder justification for conditioned infinite models. No unrestricted 3D or sharp high-moment-order volume tail.
+
+## MAT-02 — Blocked series classes and complete dual functional hosts
+
+**Verified input/output.** [Series compression and universal representable contraction host](https://github.com/blakestone-x/math/commit/b86770614419d7521ec16e8021901c476108e73d). All initial fills reduce to classes with two or more missing elements versus one missing. Discard whole rows meeting blocked classes, not rows indexed by blocked classes. A complete projective host supplies every nonzero functional; singleton-unfilled-neighbor is exactly dual rank drop, so one round yields the prescribed dual closure. The alternating form gives zero diagonal.
+**Transfer and failures.** Twins/series theorem and functional graph ideas are prior, and result uses exact row symmetry. General matroid contractions need not be realizable; primal projective classification and graph-given matching are distinct. The finite-field corank bound counts distinct projective directions, not elements.
+
+## SPEC-07 — Core invisibility of zero-weight labels and localization at ends
+
+**Verified input/output.** [Strict simple-dominant zero-popularity transfer](https://github.com/blakestone-x/math/commit/be29a38fc202dc665dc1523ec13baa5f7dada013). Invariant supports of positive left/right eigenvectors give a triangular block; zero pairing removes a positive label operator from the common support core. Uniform complex weighted resolvent separates the core branch; trace multiplicity and rank-one expansions produce exact retained fractions, identical pressure/cumulants, exponentially localized zero-labelled endpoints, TV independence, and cyclic deletion stability.
+**Transfer and failures.** He rate/mean pressure criterion, Delmas–Lefki–Zitt positive support structure and classical EKP/Ehrenborg transfer traces are prior. Dominant algebraic simplicity and strict gap needed here, not true for the width-six counterexample's full reducible transfer. Periodic case requires common phase, not unconditional independent ends. Use actual power-class factorization for trace class.
+
+**Periodic transfer extension.** [Imprimitive simple-Perron laws](https://github.com/blakestone-x/math/commit/5b4d8ad5771ba5fbf56d75b5080ccd71a554a41b) uses core Doob-transition equality in the triangle inequality, finite cyclic phase group and nonnegative peripheral lifts; endpoint independence is conditional on a common phase. Exact six-width witness shows why dropping the phase is false. Prior periodic Perron theory and He sign-DAG positivity tools credited. Cyclic relative estimates only on multiples of the period.
+
+## GEO-03 — Density-point projection obstructions and singular geometric blow-up
+
+**Verified input/output.** [Tangent cylinder area-method barrier](https://github.com/blakestone-x/math/commit/3aca460c0b25221bbb4371f689a7a3ef5282dfa3). Convert equivariant intersection to an exact Gram projection equality at density points; all regions are forced into a thin one-sided strip. A scaled planar diameter constraint is necessary and, with strict slack, sufficient. Uniform singular-weight boundary integrability and compactness give the attained variational coefficient. Prior He unit disk and classical trace area methods credited.
+**Transfer and failures.** Only fixed equivariant zero-overlap measurable assignments. Additional information, nonzero overlap or global packing dependence can evade method barrier. Numerical optimizer and unrestricted packing exponent remain open.
+
+## RANK-02 — General middle residue and parity-sensitive pole allocation
+
+**Verified input/output.** [Five-thirds rank-two field degree bound](https://github.com/blakestone-x/math/commit/b4e6c807af47156342905162c945321c8bdb28b8). Determinant divided differences give middle-pole residue identity even with arbitrary neighboring slacks. Eligible intervals on opposite convex chains have opposite endpoint derivative signs. Odd poles can be compatible with only one interval, even poles charge multiplicity, and remaining intervals require two interior zeros. This improves 7/4 to 5/3 and the finite correction to n−6. Prior syzygy and reflection results credited.
+**Transfer and failures.** Need rational-line stationary point, actual convex cyclic extreme rows and nonzero good poles. No unrestricted lower, sharpness or arbitrary toric realizability.
+
+## CAP-03 — Signed weak coupling and homogeneous fixed-graph transfer
+
+**Verified input/output.** [All-p grounded-path reduced capacity obstruction](https://github.com/blakestone-x/math/commit/b4e6c807af47156342905162c945321c8bdb28b8): full-time obstacle invariant by periodic time rotations. Leading signed union gap uses powers P^(p−1)−1−(P−1)^(p−1), yielding failure for p≠2 with positive weights. Scale can be moved into amplitudes by homogeneous p-Laplacian, producing one fixed graph. p<2 proof only differentiates nonzero arguments; exact rational p4 residual bracket. Classical p=2 linear subadditivity, generic nonlinear reduced counterexample and boundary p-harmonic measure prior.
+**Transfer and failures.** Same shifted-resolvent capacity definition, not ordinary variational capacity. Source doesn't assert subadditivity. No every-weight, all-graph or unbounded union-ratio result for fixed graph.

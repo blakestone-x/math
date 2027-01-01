@@ -1,5 +1,20 @@
 # Proof fleet scoreboard
 
+**[Global classical ball Hessian–Sobolev stability](https://github.com/blakestone-x/math/commit/081fba264ad74a4b6073d8531819027ef97a6dea)** · 1 January 2027. All intermediate orders and strictly subcritical superhomogeneous exponents, full nonradial gap; dual cold and final fidelity, 12-page PDF.
+
+**[Weighted singular hexagonal crystallization](https://github.com/blakestone-x/math/commit/46c6b722107590b5b92cee0103f13284ebc25bda)** · 1 January 2027. Quantitative area and shape defects and W1 m^-1/6; prior leading law and moment stability credited.
+
+**[Rare IIC overlap geometry](https://github.com/blakestone-x/math/commit/f7b5205cdad34f619376ea6e4cc7920f09a48a76)** · 1 January 2027. Two distinct spatial scales; conditional total mass uniform moments; no sharp mass large-deviation claim.
+
+**[Improved unrestricted rank-two degree and homogeneous capacity boundary](https://github.com/blakestone-x/math/commit/b4e6c807af47156342905162c945321c8bdb28b8)** · 1 January 2027. Leading upper 5/3 rather than 7/4; separate grounded four-path reduced capacity fails subadditivity for all p≠2, periodic derivative included. Exact rational diagnostic; internal reviews.
+
+**[Tangent-cylinder measurable area-method barrier](https://github.com/blakestone-x/math/commit/3aca460c0b25221bbb4371f689a7a3ef5282dfa3)** · 1 January 2027. Exact attained planar variational coefficient; no unrestricted packing upper improvement.
+
+**[Universal skew-forcing contraction host](https://github.com/blakestone-x/math/commit/b86770614419d7521ec16e8021901c476108e73d)** · 1 January 2027. Fixed-field corank FPT, exact series criterion, represented same-corank closure host. Exact 59,182 expansion checks, prior twin/polarity methods credited.
+
+**[Zero-pattern strict and periodic phase laws](https://github.com/blakestone-x/math/commit/5b4d8ad5771ba5fbf56d75b5080ccd71a554a41b)** · 1 January 2027. Positive simple Perron core; exact positive retained fraction by residue, joint pressure/cumulants, exponential end localization, phase mixtures and cyclic relative decay on multiples; He and classical spectral mechanisms credited.
+
+
 **[Triangular critical percolation exact exponent and IIC phase](https://github.com/blakestone-x/math/commit/5f3bb5072989414ce4d228131b82a40b57683f42)** · 1 January 2027. 5/43, finite/mixed up to 19; [almost-sure phase](https://github.com/blakestone-x/math/commit/8d54b5b6a8819299c5b4d2d383f49583289e80a9). Internal checks, external review pending.
 
 **[Universal arbitrary convex cubic wall profiles](https://github.com/blakestone-x/math/commit/209e448c1da0d9a163b0a04362cafc3a213d1b71)** · 1 January 2027. Exact all-slope realization and nonconstant mathematical spectral gaps; no experiment claim.
