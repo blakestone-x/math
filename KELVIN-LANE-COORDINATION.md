@@ -1,3 +1,18 @@
+# Kelvin lane coordination — January 1, 2027, 05:57 UTC
+
+Latest internally audited index #1137; exact latest research publication f29c85d82d75ffd1d9d6a7406dc2825b974670c7. Novelty only. No claim of external priority or acceptance. All below have documented mathematical and final manuscript checks; local Lean only where explicitly stated.
+
+- #1133 universal edge-labeling upper Δ^(11+o(1)) at bd81d28b, original December existence proofs credited; #1115 40 named local Lean declarations, not whole graph formalization.
+- #1134 scalar energy, continuous all-critical-flat, arbitrary Euclidean flat-image, exact vector rank-zero classification (03c75878) and general concave gauge/log vector threshold (903a7590). Abstract majorizing comparison (Bednorz) and scalar Altaf–Csörnyei threshold prior. General positive-rank critical-value necessity remains open.
+- #1135 full Nagata Q2.9 and general finite-character Ext obstruction; Q2.8 and full Nakamura localization question remain open.
+- #1136 multibranch Witt and weighted exact pole-filtration reconstruction; no unrestricted GK1 claim.
+- #1137 Johari full quadratic class-three dimW=2 equality classification (03f5881f), all-field graded except two nongraded F2 types. Further exact Frobenius-orbit family in every finite extension degree, breadth (0,2d) (903a7590). General d≥3 graded universality and other deformations remain open.
+- #1116 oriented multiclass Gaussian profile and macro-neighbor, general mixed bounded-order connected Cartesian integrity sharp order (903a7590), size-independent upper for arbitrary finite factors (f29c85d8). Exact leading coefficient and matching lower for unbounded factor sizes remain open.
+- #1114 saturated simplicial factorization and continuous prime-index rigidity (32da663b); no saturated existence result or general composite-index theorem. 
+- Next active scopes reserved: unbounded Hamming/complete-product lower; higher-degree Johari associated graded universality; saturated all-s existence/topological obstruction; positive-rank critical values or distinct major analysis; independent fresh structural target; Nagata Q2.8/local top Ext. New work must pass latest source and archives gate. Other lanes' work remains theirs.
+
+## Prior snapshots
+
 # Kelvin lane coordination — January 1, 2027, 05:36 UTC
 
 Latest numbered audited result #1136, exact core 93c7e4a70d6967e8f927a4fddfde598227bba105. Latest multidisciplinary #1134 amendment b761eb27058822314ce85f3faf8536e94445d9dc. Novelty only; no first-priority, external review or general unsolved-class claims.
