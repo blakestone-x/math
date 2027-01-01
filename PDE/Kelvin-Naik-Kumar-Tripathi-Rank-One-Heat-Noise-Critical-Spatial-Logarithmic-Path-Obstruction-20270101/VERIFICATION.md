@@ -1,0 +1,22 @@
+# Verification record
+
+Direct source Naik–Kumar–Tripathi arXiv:2612.50840v1 full PDF, pp. 1–3 assumptions (2)–(5), Theorems 1–2 and exact E=L^{2k} continuous mild-solution scope, dimensions one and two. The source's theorem is not contradicted.
+
+## Proof checks
+Root and pure-math independent mathematical FULL PASS for A–G, including rank-one F and supercritical forcing G. The exact frozen candidate 20,057B includes A–G. The nonauthor pure-math durable exact review (5,584B) includes full cold mathematical verification and manuscript fidelity.
+- Subcritical Sobolev continuity and fixed-time endpoint via spectral calculus; no diagonal covariance assumption.
+- Dyadic block maximal bound with Gaussian moments, Doob and finite-dimensional integration by parts, m comparable to log grid count, orthogonal tail uniform convergence.
+- Positive smooth disjoint shrinking bumps, spectral Jensen energy and logarithmic moments, absolute graph-norm convergence of rank-one spatial profile. Nonnegative Dirichlet heat semigroup lower bound.
+- Conditional scalar variance from one fresh Brownian interval; arbitrary conditional mean handled by symmetric Gaussian interval maximality. At critical scale normal-tail probability and exponentially finer grid produce summable failure probability, countable interval intersection and essential-time unboundedness through continuous scalar tests. Above criticality fixed deterministic time nonmembership and countable target intersection, no all-uncountably-many-times claim.
+- Nonlinear obstruction exact source E-continuous class, locally bounded forcing turned into bounded critical deterministic convolution. Strictly supercritical a.e. nonmembership by Fubini and L¹_t H forcing convolution with integrable heat kernel into intermediate Lᵣ₀. No critical time-integrable forcing obstruction, no general variational or weak nonexistence.
+
+## Prior screen
+Current canonical main 50ef4f118a9122bbc0c367f9ae5c86c073a0d3c1: exact full index Naik/Tripathi/2612.50840 zero; direct actual untruncated top-level categories Probability 1558, Analysis 379, PDE 21, Mathematical-Physics 438, Functional-Analysis 46, Archive 2 no exact same topic. Nearby own Foondun–Khoshnevisan–Nualart rough initial data and Hernández-Santamaría–Peralta terminal drift-only control full README scopes are distinct. Rolling Oct3–Jan1 and older primary search for critical stochastic heat spatial Lp trace covariance, rank-one additive forcing and logarithmic continuity.
+
+Direct WRS text registry 14,457 versions, docs.json SHA256 1da02bf1625e4368d321000af6131605d9c6cbc17ba857784de98c0d934c1a06. Page conjunctions 2612 50840, Naik Tripathi stochastic, stochastic convolution Sobolev unbounded, stochastic heat critical logarithmic continuity, stochastic heat reaction diffusion trace class, stochastic heat Hilbert Schmidt spatial critical, Ornstein Uhlenbeck critical Sobolev all zero. Stochastic convolution logarithmic critical gave only unrelated WRS-P004767-v1 (Brownian fourth-order boundary flux) and WRS-P010401-v1 (KPZ field from logarithm of noise-mollified heat equation).
+
+Required adjacent prior: Fernique 1990 Ann IHP26(3)399–417 direct original pp399–400 expressly simultaneously diagonalizable independent-coordinate OU and ℓᵖ criterion. Iscoe–Marcus–McDonald–Talagrand–Zinn Ann Probab18(1)68–84 and Csörgő–Lin Can J Math42(1)141–158 direct publisher prior logarithmic OU regularity. Classical subcritical H/heat smoothing and Hilbert OU theory not new. Van Neerven–Zabczyk general convolution theory further author PDF HTTP503 during inspection, so no universal external priority assertion. Cioica-Licht–Kim–Lee–Lindner weighted angular-domain stochastic heat result direct primary pp1–3 addresses corner spatial singularity and weighted time-integrated estimate, not interior critical Lᵣ path divergence for a trace-class rank-one spatial forcing.
+
+Exact final manuscript 22,840B independently audited for mathematical fidelity: FULL PASS. PDF compilation by release maintainer remains separate. No proof-assistant claim.
+
+Root compiled twice and inspected all eight pages. The exact independently audited TeX hash was 279cf61b2810a06cf7325b9243153e4d10441943898926376362dca29d2cfc63. To accommodate the installed font set, the published TeX removes the T1 fontenc declaration and gives two itemized entries explicit math bullet labels. Root compared the complete diff: no mathematical or prose changes. The second compile has no undefined references.
