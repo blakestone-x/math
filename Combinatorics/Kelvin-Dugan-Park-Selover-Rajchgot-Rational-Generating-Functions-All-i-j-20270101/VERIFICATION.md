@@ -1,6 +1,6 @@
 # Verification
 
-Two independent nonauthor mathematical reviews passed the entire protected-block argument, late-maximum barrier, exact insertion rule, and all-parameter denominator count. Insertion Lemma 5.3 and free-step Lemma 5.6 are directly credited to Dugan–Park–Selover; source Eq. (6)/Conjecture 5.11 is explicitly open in immutable Formal Conjectures registry e0fc400b1cac0ea1fe28463a0f98848337c88849. No Lean proof or independent external acceptance claimed.
+Two independent nonauthor mathematical reviews passed the entire protected-block argument, late-maximum barrier, exact insertion rule, and all-parameter denominator count. Insertion Lemma 5.3 and free-step Lemma 5.6 are directly credited to Dugan–Park–Selover; source Eq. (25) (author PDF; Eq. (6) in experimental HTML)/Conjecture 5.11 is explicitly open in immutable Formal Conjectures registry e0fc400b1cac0ea1fe28463a0f98848337c88849. No Lean proof or independent external acceptance claimed.
 
 Author exact diagnostic (Node/V8; checker.js): 46,232 insertion increment checks through length 8; 1,500 deterministic paired expanded-skeleton checks (72 valid, 1,428 both invalid); 400 constructed valid paired expansions; 3,728 late-maximum barrier checks. All passed. No exhaustive census of large parameters or use of coefficients to infer the rational theorem.
 
