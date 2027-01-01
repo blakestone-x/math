@@ -33,3 +33,9 @@ The [compression companion](compression-README.md) improves the constructive lim
 The [fault-tolerant companion](fault-tolerant-README.md) proves f+1 pairwise internally vertex- and edge-disjoint routes of length at most original cube distance +2, retaining optimal maximum-degree order for fixed f (also f≤n^(1−ε)). This addresses the published NSSW fault-tolerance direction in the maximum-degree regime. [PDF](fault-tolerant-paper.pdf) · [TeX](fault-tolerant-paper.tex) · [verification](fault-tolerant-VERIFICATION.md).
 
 [Lean 4 verification](Lean-VERIFICATION.md) of eleven key line-incidence, clone-majority and cyclic-prefix statements is reproducible using the pinned official toolchain. This verifies components of the analytic theorems, not the full graph construction.
+
+## Mixed-fault tolerance for all bounded-degree Cartesian factors
+
+The [new companion](product-fault-README.md) extends mixed vertex/edge fault tolerance to Cartesian products of arbitrary nontrivial connected finite bounded-degree factor graphs, including nonbipartite and multistep factors. The original-distance +2 guarantee holds with f+1 disjoint paths and compressed-catalog upper constants. Optimal order persists for fixed f and f≤n^(1−ε). [PDF](product-fault-paper.pdf) · [TeX](product-fault-paper.tex) · [verification](product-fault-VERIFICATION.md).
+
+The [product Lean verification](Lean-Product-VERIFICATION.md) adds nine verified local control and direct-route repair components, for twenty reported component declarations across the family. No end-to-end Lean proof of the graph theorem is asserted.

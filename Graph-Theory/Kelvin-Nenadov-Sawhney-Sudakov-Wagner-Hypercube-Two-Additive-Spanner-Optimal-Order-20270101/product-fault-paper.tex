@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xurl}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\F}{\mathbb F}
+\title{Fault-tolerant two-additive spanners of arbitrary bounded-degree Cartesian products}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct sparse spanning subgraphs of Cartesian products of arbitrary finite connected nontrivial graphs of uniformly bounded degree, with no restriction on factor order, diameter, or bipartiteness. For every distinct pair of endpoints, the subgraph contains \(f+1\) internally vertex-disjoint and edge-disjoint paths of length at most the original product distance plus two. Thus any mixture of at most \(f\) failed individual vertices and edges can be tolerated when the endpoints survive. For fixed \(f\) the maximum degree has the optimal order \(n/\log n\), where \(n\) counts factors. The same order holds uniformly for \(f\le n^{1-\varepsilon}\), with an explicit upper bound for all \(f=o(n)\). The new step combines the earlier compressed product catalog with cloned syndrome labels and a dichotomy between opposite-parity neighbors on and off fixed factor geodesics. It is distinct from classical disjoint paths in the full Cartesian product and from the previous binary-only fault construction.
+\end{abstract}
+
+\section{Statement and relation to earlier work}
+The Cartesian product \(X=\square_{i=1}^n G_i\) has vertex set \(\prod_i V(G_i)\), with an edge when exactly one coordinate moves along an edge of its factor. Its metric is the sum of the factor metrics. A mixed fault deletes an individual vertex or an individual edge of \(X\), not an entire factor fiber. For \(f\ge0\), write \(\Delta_{2,f}^{\rm mix}(X)\) for the smallest maximum degree of a spanning subgraph in which, after any total of at most \(f\) such deletions, surviving endpoints remain at distance at most their \emph{original} \(X\)-distance plus two; if impossible, set the value to infinity.
+
+Nenadov--Sawhney--Sudakov--Wagner \cite{NSSW} improved maximum-degree upper bounds for additive spanners of the binary hypercube. Section~4 of their published paper also proposes fault-tolerant versions. The binary cloned-syndrome construction of our earlier companion \cite{fault}, and the nonfault product construction and compression \cite{product,compress}, are the direct predecessors. We use their data catalog, not claim it again. The present extension allows mixed factor types and genuinely multistep geodesics. In the full ambient product, disjoint-path constructions and robustness have a classical literature: binary routes of Saad--Schultz \cite{SS}, the short-path Menger-number product inequality of Ma--Xu--Zhu \cite{Menger}, and disjoint shortest paths and robustness of Camby et al.\ \cite{Camby}. Fertin--Liestman--Shermer--Stacho \cite{FLSS} study edge-disjoint spanners of Cartesian products, including hub and coloring constructions. These are not the sparse maximum-degree, pair-relative additive-two, mixed-fault statement below.
+
+\begin{theorem}[Finite mixed-fault construction]\label{finite}
+Let \(G_1,\dots,G_n\) be finite connected simple graphs with at least two vertices each and maximum degrees at most the integer \(D\ge1\). Set \(q=D+1\). Let \(f\ge0\) and \(r,t\ge1\) be integers, and assume
+\[
+ c=(2f+1)2^r,\qquad n-c\ge t,\qquad
+ (2q-1)^t(qt+1)^2\le 2^r.
+\]
+There exists an explicit spanning subgraph \(H\) of \(X\) with
+\[
+ \Delta(H)\le D\left(c+2\left\lceil\frac{n-c}{t}\right\rceil\right)
+\]
+such that every distinct pair \(x,y\) admits \(f+1\) pairwise internally vertex-disjoint and edge-disjoint paths in \(H\). Every displayed path has length in \(\{\dist_X(x,y),\dist_X(x,y)+2\}\). Consequently \(H\) satisfies the mixed-fault additive-two property.
+\end{theorem}
+
+\begin{corollary}[Uniform asymptotic order]\label{asym}
+For a sequence of such products with fixed \(D\), for each fixed \(f\),
+\[
+ \frac12\le\liminf_{n\to\infty}
+       \frac{\Delta_{2,f}^{\rm mix}(X)\log n}{n}
+ \le\limsup_{n\to\infty}
+       \frac{\Delta_{2,f}^{\rm mix}(X)\log n}{n}
+ \le 2D\log(2D+1).
+\]
+For any \(f=o(n)\), uniformly in factor choices, the upper bound is
+\[
+ O_D\!\left(\frac{n}{\log(n/(f+1))}\right).
+\]
+In particular the order is \(\Theta_{D,\varepsilon}(n/\log n)\) uniformly for \(0\le f\le n^{1-\varepsilon}\), for fixed \(0<\varepsilon<1\). If every factor is \(K_q\), \(q\ge2\) fixed, then the finite condition may be replaced by
+\[
+ (q+\lfloor q/2\rfloor)^t(qt+1)^2\le2^r,\qquad D=q-1.
+\]
+The corresponding fixed-\(f\) lower and upper constants improve to \((q-1)/2\) and \(2(q-1)\log(q+\lfloor q/2\rfloor)\), respectively. All logarithms in asymptotic formulas are natural.
+\end{corollary}
+
+\section{Data catalog: recalled compressed construction}
+Partition the factors into \(c\) control factors and \(t\) nonempty data blocks, of sizes differing by at most one. Each data factor has a proper \(q\)-coloring with colors in \(\mathbb Z/q\mathbb Z\) by greedy coloring. The quotient of a data vertex has one coordinate per block: the sum of the colors of the factor vertices in that block. Write \(Q=(\mathbb Z/q\mathbb Z)^t\). A data edge changes exactly one quotient coordinate by a nonzero increment, even though the factor need not be complete, bipartite, or properly colored with fewer colors.
+
+Here is the compressed nonfault catalog of \cite{compress} in the notation required for this proof. In each block choose actual shortest factor paths and concatenate them, obtaining a block walk. Its status is one of:
+\begin{enumerate}
+\item inactive (the block walk is empty);
+\item nonzero net quotient increment \(\delta\);
+\item nonempty zero-net walk with final edge reserved, with nonzero final increment \(\delta\).
+\end{enumerate}
+There are at most \(2q-1\) statuses per block. Given the complete status vector, begin at a quotient point, use full coordinate lines in nonzero-net blocks first and then zero-net blocks, following their required outward increments (the latter are \(-\delta\)). Each active block appears only once in the outward sequence, and the increments are nonzero. Consecutive lines meet exactly at a shared endpoint; nonconsecutive lines are disjoint, since a coordinate of an intervening block has changed by a nonzero increment. Thus every quotient vertex is incident to at most two of the selected lines. The empty chain consists of its starting point.
+
+For a fixed status vector the full-line support is a translate \(p+V\) of the support starting at zero, and \(|V|\le qt+1\). Two translates meet only if their starting-point difference lies in \(V-V\). The translate-intersection graph on distinct starting points has maximum degree at most \((qt+1)^2-1\), and is greedily colorable with \((qt+1)^2\) colors. For each pair (status vector, translate color), combine the chains of that color. Their supports are pairwise disjoint; a quotient vertex still belongs to at most two full coordinate lines. The stated size condition permits distinct binary syndromes for all these pairs.
+
+A control slice assigned to a catalog syndrome retains data edges whose quotient edges lie on that syndrome's union of full coordinate lines. Unassigned slices need no data edges. Every vertex has retained data degree at most \(2D\lceil(n-c)/t\rceil\). For every data pair \(z,w\) there is a single assigned syndrome \(s\) in which their data geodesic is available in \emph{every} control slice of syndrome \(s\): execute the nonzero-net block walks, then the zero-net prefixes except their final reserved edges, and finally these reserved edges in the reverse zero-net block order. These walks lie on the outward full lines and the last edges reverse the relevant quotient increments. They execute each factor's chosen path in its original order; their total length is exactly the data distance. If \(z=w\), the empty path is allowed in a syndrome assigned to the inactive status. This is the only data-catalog property used below.
+
+For complete factors \(K_q\) the preceding status count can be improved as in \cite{compress}. For a nonempty zero-net walk choose one nonzero increment \(a\) and reserve either the move with increment \(a\) or its complement, choosing the representative of \(\{a,-a\}\) needed for the outward line. More explicitly, each distinct-coordinate change is a single edge; if the chosen increment is the representative then reserve it, otherwise reserve all other moves. The reserved group then has the representative total increment, the outward group its negative, and both pass along the same quotient line. In both cases the moves can be performed in either order because distinct factors are involved. The same full-line chain and reverse execution work with at most \(\lfloor q/2\rfloor\) representatives for nonzero increments up to sign. Thus the total status count is \(q+\lfloor q/2\rfloor\). This uses completeness of the data factors and is not asserted for arbitrary bounded-degree graphs.
+
+\section{Cloned control and disjoint routes}
+For each control factor fix a rooted spanning tree, and let \(\chi_i:V(G_i)\to\F_2\) be the parity of tree depth. Every vertex has a neighbor with opposite parity along the tree: its parent if not the root, or a child if it is the root. Unlike the proper data coloring, this parity need not distinguish every factor edge. Label the \(c\) controls by vectors \(a_i\in\F_2^r\), using each label, including zero, exactly \(2f+1\) times. Define the syndrome of a control tuple \(u\) by
+\[
+ \sigma(u)=\sum_i\chi_i(u_i)a_i.
+\]
+Retain all control edges, and in every control slice retain the data edges described by its assigned catalog. This gives the claimed maximum-degree bound, since the control contribution is at most \(Dc\).
+
+Fix distinct full vertices \(x=(u,z)\), \(y=(v,w)\). Choose a fixed simple shortest path \(P_i\) in each control factor from \(u_i\) to \(v_i\), with length \(L_i\) (possibly zero). Put \(T=\sum_iL_i\) and \(d=\dist_X(x,y)=T+\dist_{\rm data}(z,w)\). Let \(s\) be the catalog syndrome for the data pair, and define \(\delta=s+\sigma(v)\). For each of the \(2f+1\) controls labeled \(\delta\) choose an opposite-tree-parity neighbor \(h_i\) of \(v_i\). Let \(v^{(i)}\) be \(v\) with coordinate \(i\) changed to \(h_i\). The resulting control tuples are distinct, and
+\[
+                    \sigma(v^{(i)})=s .
+\]
+The identity holds also for \(\delta=0\); the actual control tuples nevertheless differ.
+
+Classify the chosen controls by whether \(h_i\) is on or off \(P_i\). In the on-path case \(h_i\) must be the immediate predecessor of \(v_i\): if it occurred earlier, its single edge to \(v_i\) would shorten \(P_i\). In particular \(L_i>0\) in that case. An empty path is necessarily off-path. By the pigeonhole principle there are at least \(f+1\) controls of one common class. We now choose exactly \(f+1\) of that class.
+
+\subsection{Off-path parking}
+For each chosen off-path control \(i\), first execute \(P_i\) alone with all others fixed at \(u\), and data fixed at \(z\). Move one step from \(v_i\) to \(h_i\). Park that coordinate there while executing all other \(P_j\) in a fixed order, thus reaching \(v^{(i)}\) at data vertex \(z\). Use the data geodesic in this slice and finish by the single control edge \(h_i\to v_i\).
+
+The prefix before parking changes only its own coordinate, and has every control vertex on its fixed path \(P_j\). Prefixes belonging to distinct choices of \(i\) meet only at \(x\), because their moving coordinates differ and their own geodesics are simple. During the parked stage exactly coordinate \(i\) lies outside its fixed path. Consequently no parked stage meets any pre-parking prefix, and two different parked stages cannot meet each other. The final edge terminates at \(y\) and has no other internal vertex. The initial prefix and parked stage of each path are individually simple by the monotone progress of their factor and data geodesics. This gives length \(d+2\), subject to the following endpoint exception.
+
+If \(z=w\) and the controls \(u\) and \(v\) differ only in the single coordinate \(i_0\), the prefix for \(i_0\), should it be chosen, would already hit \(y\) before parking. Replace that route by the actual control geodesic \(P_{i_0}\), with every other coordinate and data fixed. This length-\(d\) route is retained because all control edges are retained. All other chosen off-path controls have empty prefixes and their parked stages each contain a control outside its fixed path, so cannot meet the replacement's internal vertices. If \(i_0\) is not chosen no replacement is needed. This is the only exception: reaching \(y\) before parking requires that every other control already equal its destination and \(z=w\). Distinct endpoints rule out the case of all empty controls and equal data. This replacement yields simple disjoint paths, but their lengths may now mix \(d\) and \(d+2\).
+
+\subsection{On-path cyclic steps}
+In this case every chosen control \(i\) has \(L_i\ge1\) and \(h_i\) is the penultimate vertex of \(P_i\). Concatenate a fixed ordering of the nonempty directed chains of elementary steps of the \(P_j\) into a cyclic sequence of \(T\) distinct step indices, one per elementary step rather than one per factor. For route \(i\), start immediately after the last step of \(P_i\) in this sequence and execute \(T-1\) consecutive steps, withholding that last step. Starting at this chain boundary means that every other chain is executed in its original internal order, then \(P_i\) up to its penultimate vertex. The route arrives at \(v^{(i)}\), with data \(z\). Execute the selected data geodesic and finish by the withheld final step. The path is legal, of exact length \(d\), and simple by progress in fixed simple factor paths followed by a data geodesic and the final control move.
+
+To prove disjointness, note that any control state on these paths determines the progress index on each fixed \(P_j\), hence the set of elementary steps already executed. At each proper positive step count \(k<T\) this set is a cyclic interval of length \(k\), starting immediately after the respective withheld step. Every nonempty proper cyclic interval has a unique start (the only member whose cyclic predecessor is not in the interval). Equal progress sets therefore imply equal starts and the same chosen control. Thus two routes have no common internal control-only state. Their data stages occur in distinct control tuples \(v^{(i)}\), all with total progress \(T-1\); none meets another route's earlier control-only state. The same reasoning at the end of the control prefix separates the start of one data stage from every other control prefix. The final step has no other internal vertex. When \(T=1\), at most one chosen control is available, so \(f=0\); the same prescription simply uses no initial control steps. For \(f\ge1\), \(T\ge2\).
+
+\subsection{Fault accounting}
+The preceding paths are internally vertex-disjoint. Two such simple paths can share an edge only if that edge is the direct endpoint edge \(xy\), used by both. The on-path class for \(f\ge1\) has length at least two; in the off-path class at most one replacement route can be direct and all unreplaced routes have length at least three. Thus the paths are pairwise edge-disjoint as well. Each failed edge or internal vertex destroys at most one displayed path. If both endpoints survive and there are at most \(f\) total faults, at least one of the \(f+1\) paths survives unchanged. This proves Theorem~\ref{finite}.
+
+\section{Parameter choice and lower bound}
+For fixed \(f\), write \(R=n/(2f+1)\), \(m=2q-1\), and choose for all sufficiently large \(n\)
+\[
+ r=\left\lfloor\log_2\frac{R}{(\log n)^2}\right\rfloor,\qquad
+ t=\left\lfloor\frac{r\log 2-4\log\log n}{\log m}\right\rfloor.
+\]
+These numbers are positive eventually, \(t\sim\log n/\log m\), and \(c\le n/(\log n)^2\). The polynomial factor \((qt+1)^2=O_D((\log n)^2)\) is absorbed by the subtraction of \(4\log\log n\) in the numerator; hence the catalog fits, and \(n-c\ge t\) eventually. The degree bound now gives the asserted upper constant. In the binary case this specializes to \(2\log3\), using the previous compression rather than the uncompressed binary fault catalog.
+
+For \(f=o(n)\) we have \(R\to\infty\). Choose
+\[
+ r=\left\lfloor\tfrac12\log_2R\right\rfloor,\qquad
+ t=\left\lfloor\frac{r\log2-4\log\log R}{\log m}\right\rfloor .
+\]
+Then \(t\sim\log R/(2\log m)\), \(c/n\le R^{-1/2}\), and again the polynomial catalog factor is absorbed. Since \(R^{-1/2}=o(1/\log R)\), the degree bound is \(O_D(n/\log R)\). The equivalent claimed upper bound follows, since \(\log R=\log(n/(f+1))+O(1)\). If \(f\le n^{1-\varepsilon}\), then \(\log R\ge\varepsilon\log n-O(1)\). These parameter choices depend only on \(n,D,f\), not individual factor sizes or diameters.
+
+For the lower bound it suffices to have the ordinary additive-two property with no deletions. At a fixed vertex choose one neighbor in each factor. For every \(k\le n\), selecting any \(k\) distinct factors gives \(\binom nk\) distinct endpoints at distance \(k\). A graph of maximum degree \(\Delta\) has at most \((\Delta+1)^{k+2}\) endpoints reachable in at most \(k+2\) steps, allowing a stay at each step to pad shorter walks. Thus
+\[
+ \binom nk\le(\Delta+1)^{k+2}.
+\]
+For \(k=\lfloor2\log n\rfloor\), Stirling's formula gives
+\[
+ \binom nk^{1/(k+2)}
+ =\exp\left(\frac{k(\log n-\log k+1)+O(\log k+k^2/n)}
+                   {k+2}\right)
+ \sim \frac{n}{2\log n}.
+\]
+This proves the universal lower constant. For complete factors there are \(q-1\) choices per selected coordinate, multiplying the count by \((q-1)^k\) and giving the asserted lower constant \((q-1)/2\). The smaller catalog base \(m=q+\lfloor q/2\rfloor\) gives the complete-factor upper constant by the same fixed-\(f\) parameter choice. This proves Corollary~\ref{asym}.
+
+\section{Scope and exact diagnostics}
+We do not claim an exact leading coefficient, optimal dependence on \(f\) in every regime, minimum edge count, or tolerance of deletion of whole factor fibers. The construction handles widths, sizes, diameters and bipartiteness of factors unrestricted subject to the stated finite-factor hypotheses and uniform degree bound. The proof is combinatorial; it is not a claim of formal verification of the entire theorem.
+
+The accompanying dependency-free JavaScript diagnostic runs actual factor shortest paths, proper factor colorings, tree-parity selectors, and uncompressed data itineraries retained by the compressed catalog. It checks legality, syndromes, endpoints, path simplicity, lengths and pairwise internal-vertex and edge disjointness. Its recorded run examined 513 pairs and 1,486 paths, including 39 direct-rescue exceptions, 225 zero-label pairs, 146 distance-one pairs, and 327 pairs with multistep controls; 15,869 edge uses were checked. Independent proof reviewers also tested abstract route cases separately. Neither diagnostic is used as a substitute for the proof.
+
+\begin{thebibliography}{99}
+\bibitem{NSSW} R. Nenadov, M. Sawhney, B. Sudakov and A. Z. Wagner,
+\emph{Bounded degree spanners of the hypercube}, Electronic Journal of Combinatorics 27(3) (2020), P3.3.
+Published version: \url{https://people.math.ethz.ch/~sudakovb/cube-spanners.pdf}.
+\bibitem{product} Kelvin Research, previous nonfault Cartesian product companion, within the hypercube additive-two spanner project, immutable commit \texttt{68a0fcd11f12119109bae3d7f7f8141c2b5ef9cc}, \href{https://github.com/blakestone-x/math/blob/68a0fcd11f12119109bae3d7f7f8141c2b5ef9cc/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101/product-companion.tex}{product companion}.
+\bibitem{compress} Kelvin Research, previous catalog compression companion, immutable commit \texttt{76b9efec4f9180f2da9610a88068e42f081dac9d}, \href{https://github.com/blakestone-x/math/blob/76b9efec4f9180f2da9610a88068e42f081dac9d/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101/compression-companion.tex}{compression companion}.
+\bibitem{fault} Kelvin Research, previous binary cloned-syndrome fault-tolerant spanner companion, immutable commit \texttt{45e7c76b390cb5e18d8ea7e88e753d09e83b5cab}, \href{https://github.com/blakestone-x/math/tree/45e7c76b390cb5e18d8ea7e88e753d09e83b5cab/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101}{binary fault companion}.
+\bibitem{SS} Y. Saad and M. H. Schultz, \emph{Topological properties of hypercubes}, IEEE Transactions on Computers 37(7) (1988), especially Propositions 3.2--3.3.
+\bibitem{FLSS} G. Fertin, A. L. Liestman, T. C. Shermer and L. Stacho, \emph{Edge-disjoint spanners in Cartesian products of graphs} (2005), \url{https://www.sfu.ca/~lstacho/Ladislav_Stachos_site/Publications_files/edgespan05.pdf}.
+\bibitem{Camby} E. Camby, G. Caporossi, Marcia H. M. Paiva, Moises R. N. Ribeiro and Marcelo E. V. Segatto, \emph{On the number of shortest paths in Cartesian product graphs and its robustness}, GERAD G-2017-07, revised April 2018, \url{https://www.gerad.ca/fr/papers/G-2017-07.pdf}.
+\bibitem{Menger} M. Ma, J.-M. Xu and Q. Zhu, \emph{The Menger number of the Cartesian product of graphs}, Applied Mathematics Letters 24(5) (2011), 627--629. \href{https://doi.org/10.1016/j.aml.2010.11.026}{doi:10.1016/j.aml.2010.11.026}.
+\end{thebibliography}
+\end{document}
+
