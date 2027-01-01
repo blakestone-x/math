@@ -1,8 +1,8 @@
 # How often can a random flow in a no-slip cube break down?
 
-**1 January 2027 UTC · Mathematical physics · Twelve research drafts generated with OpenAI Codex for independent review**
+**1 January 2027 UTC · Mathematical physics · Fourteen research drafts generated with OpenAI Codex for independent review**
 
-[Seven-page proof](reduction.pdf) · [Lean theorem](Sampling.lean) · [Scope and replay](UPSTREAM.md) · [Critical data at a wall](endpoint.pdf) · [Control cost](control.pdf) · [All cutoffs](prefixes.pdf) · [Survival probabilities](rarity.pdf) · [A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
+[Seven-page proof](reduction.pdf) · [After breakdown](after.pdf) · [Near the initial time](epochs.pdf) · [Lean theorem](Sampling.lean) · [Scope and replay](UPSTREAM.md) · [Critical data at a wall](endpoint.pdf) · [Control cost](control.pdf) · [All cutoffs](prefixes.pdf) · [Survival probabilities](rarity.pdf) · [A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
 
 [John Baez’s Post-Millennium Problem 5](https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/) asks whether a randomly started and steadily stirred fluid in a no-slip cube stays smooth almost surely. Only the inputs use finitely many modes. The motion obeys the full three-dimensional Navier–Stokes equations.
 
@@ -13,6 +13,16 @@
 Fix **one** viscosity and **one** positive deadline. Under the whole-space return assumption, for every sufficiently large $N$ there is an open set of the two coefficient lists with no regular $L^4$ trajectory through that deadline. It has strictly positive Gaussian probability and contains a point with zero force. The argument works on every nonempty bounded open set with the Dirichlet Stokes operator defined by its form. See [C, Theorem 1](reduction.pdf).
 
 The [connected Lean proof](Sampling.lean) takes the stable class and explicit hypotheses on the linear and bilinear operators of a physical system. It proves the return comparison and its iteration, uses the actual product Gaussian law, and negates the almost-everywhere claim. The no-slip verification of those hypotheses is on paper in [C, Sections 2, 3 and 5](reduction.pdf). See [UPSTREAM.md](UPSTREAM.md) for which dependencies were replayed and which questions still require mathematical review.
+
+## What can happen after the first breakdown
+
+**Many separated singularities in Baez’s original experiment.** Fix a sufficiently large constant $k$ and viscosity $k N^{1/6}$. Assuming the returning family, with probability at least $1-N^{-2}$ for large $N$, **every Leray–Hopf continuation** has at least $c_k N$ singular points, their spatial coordinates separated by at least $N^{-1/3}$, before time $C_k N^{-5/6}$. This also holds with no force. The times may coincide and the points can differ between solutions. See [D, Theorem 1.1](after.pdf).
+
+The proposed lower bound is stable against an arbitrary square-integrable force chosen after seeing the initial list. In the range in D, with $d=\nu^2 N^{-1/3}$, the number of separated singularities plus the squared-force integral divided by $\nu^3 N^{1/3}$ is at least $cN e^{-C d}$. For a class of continuations that include the interior dissipation defect in the global energy inequality, D also proves an upper count without a blowup assumption and a conditional lower count in prescribed regions and time windows. The viscosity in this experiment grows with $N$.
+
+**A separate result for rough finite-energy starts.** In [E, Theorem 1.3](epochs.pdf), assuming the same return, a prevalent set of initial velocities forces positive-time singularities approaching every point of the initial slice in every Leray–Hopf continuation. The same data work for all viscosities and all bounded solenoidal forces in the stated class. In each fixed interior region and each window $[r^2,2r^2]$ the proposed lower bound for suitable continuations is $c/(r\log^2(1/r))$ locations at spatial separation $r$, for all sufficiently small $r$. Every suitable flow has $o(1/r)$ such locations, without the return assumption.
+
+Here prevalence means one compactly supported random perturbation succeeds almost surely after adding any fixed background in the energy space. The exceptional perturbations may depend on the background. This gives no claim about an arbitrary infinite Gaussian law or the Hausdorff dimension of singularities in positive time.
 
 ## A common survival event, a control cost and a boundary theorem
 
@@ -66,6 +76,8 @@ These results apply as well to random initial velocity with **no force**. Consta
 | Paper | Result | Source |
 | --- | --- | --- |
 | [C · From a returning family to failure of almost-sure regularity](reduction.pdf) | The short proof for a single viscosity, with the analytical hypotheses of the connected Lean theorem | [TeX](reduction.tex) |
+| [D · After the first breakdown](after.pdf) | A lower count in every weak continuation and a cost for suppressing singularities | [TeX](after.tex) |
+| [E · How many singularities appear near the initial time?](epochs.pdf) | A packing bound for every suitable flow and a prevalence result for rough initial data | [TeX](epochs.tex) |
 | [K · Small critical data with walls, edges and corners](endpoint.pdf) | No-slip critical estimates, the boundary trace and a perpendicular vortex filament | [TeX](endpoint.tex) |
 | [F · The cost of preventing a singularity](control.pdf) | Lower and upper bounds on control cost, arbitrary pulses and the critical Gaussian law | [TeX](control.tex) |
 | [G · One Gaussian event for every cutoff](prefixes.pdf) | A probability estimate uniform over all prefixes, larger viscosities, spectral powers and tapers | [TeX](prefixes.tex) |
@@ -156,6 +168,8 @@ With the common-time preparation in Paper V, Theorem 1.1, the same force can ass
 | [check_rarity.py](check_rarity.py) · [Run log](rarity-check-run.txt) | Powers, test counts, filter telescoping, density examples and transcript consistency |
 | [Sampling.lean](Sampling.lean) · [Hypotheses and replay](UPSTREAM.md) · [Transcript](transfer-lean-run.txt) | From a stable class and explicit operator estimates to failure on a positive-probability open set under the joint Gaussian law |
 | [Kernel replay](KernelReplay.lean) · [Log](kernel-replay.txt) · [Inventory](check_transfer.py) | Twelve selected roots including the direct negation of almost-sure regularity under the listed assumptions |
+| [StressBoxes.lean](StressBoxes.lean) · [ControlCost.lean](ControlCost.lean) · [CutoffEvents.lean](CutoffEvents.lean) · [Log](boundary-lean-run.txt) | Carleson estimate, energy and control bounds and joint spectral multipliers. [Checks](check_boundary.py) |
+| [MarkedRegions.lean](MarkedRegions.lean) · [EpochCounts.lean](EpochCounts.lean) · [Log](continuation-lean-run.txt) | From the local tests and energy inequalities to counts, the limiting estimate, energy iterations and midpoint separation. [Checks](check_continuation.py) |
 | [Verification notes](VERIFICATION.md) · [Checksums](SHA256SUMS) | Source pins, review targets, limitations and replay commands |
 
 Independent review is particularly important for the return at receding walls in S, the complementary pressure test in W, the local pattern test in H, the pressure identity in U, long-time cancellation in R and the exterior estimates in M. See the [verification notes](VERIFICATION.md) for the exact inputs, order of limits and remaining questions.

@@ -8,6 +8,29 @@ For the generic regularity question, read [the short proof](reduction.pdf) and [
 
 The [short reduction](reduction.pdf) gives a direct argument for the original regularity question at any one prescribed viscosity and deadline. [Sampling.lean](Sampling.lean) gives an actual Gaussian product law and an open set of failure, with a stable class and the three groups of analytic assumptions in the theorem statement. [UPSTREAM.md](UPSTREAM.md) links those hypotheses to their written proofs and gives build commands with the exact source pins. This conditional release includes a separate replay of twelve selected roots in an empty Lean kernel environment. That check alone does not supply the existence of a stable class or establish the no-slip instance of those hypotheses. The rate estimates in R, W, H and U are separate arguments.
 
+## Singularities in weak solutions
+
+[After the first breakdown](after.pdf) gives a count for the original finite Gaussian lists. The time-dependent control can use any mode. The proposed lower bound for the **total** count uses only the Leray–Hopf conditions. Mark every cell containing an interior singular point. A compact test disjoint from the marks has the **local energy identity**. Subtract it from the global inequality. The key sign would fail if one only subtracted an inequality. For an upper count or lower counts confined to chosen windows the proof instead assumes a nonnegative interior defect and the global energy inequality with that defect included, equation (10). The paper proves existence in that class. A small-action conclusion counts failure of local $L^\infty_t L^4_x$, which agrees here with failure of local essential boundedness for bounded forces.
+
+Review the zero-trace test in D, Lemma 2.1, the complementary cutoff in Proposition 3.1, the mixed norm and rescaled restart in Proposition 4.1 and the order of choices in Lemma 5.1. The pressure pairing in the wall test is $-\int P_E\operatorname{div}\psi$. The sign of this term was misstated in an early test script. The test and the explicit cancellation in the manuscript now agree. One check derives pressure from the divergence of the convective term for two exact stream functions and independently contracts against the Hessian of each Fourier test. It checks the six zero boundary traces and all 526 nonzero pressure modes. This example alone supplies no estimate for general flows.
+
+[Singularities near the initial time](epochs.pdf) treats an infinite-dimensional space of rough data and a different meaning of typicality. Its upper bound, existence and regular-gap argument need no returning family. Its placement lemma and corresponding prevalence and category results on singularities do. In E, check the harmonic primitive and the local energy inequality in Section 2, the change from global to local $L^2$ in Section 4 and the passage to a fixed positive restart time in Proposition 5.2. Every Leray–Hopf solution must have a singularity **somewhere** in the larger cylinder by contradiction to regularity throughout it. The smaller cylinder at a specified time uses the extra local inequality. No claim is made that all solutions have the same singular points. Section 6 uses one shared translation of all levels for each parameter test, followed by a countable intersection. Neither the count nor the closure at time zero establishes a positive Hausdorff dimension in positive time.
+
+Two checks import the previously released [ControlCost.lean](ControlCost.lean). [EpochCounts.lean](EpochCounts.lean) gives a limiting row-and-column argument under the scaled mass hypothesis, both energy iterations and some of the grid estimates. [MarkedRegions.lean](MarkedRegions.lean) gives the defect sign, absorption, covering, a lower bound for sites or control and window accounting given the normalized inequalities. Read the [three transcripts](continuation-lean-run.txt) and [separate tests](check_continuation.py) with their [output](continuation-check-run.txt). The 13 new declarations and six rechecked prerequisites use only standard Lean axioms. The PDE, the construction of a prevalent measure and the full statistical statements are written arguments.
+
+For a fresh replay with the Lean 4.19 and Mathlib revision specified below, work in the folder containing these three Lean sources and put its absolute directory first on the Lean search path before the Mathlib paths. On a POSIX shell with the Mathlib directory in `mathlib` one can use
+
+```bash
+export LEAN_PATH="$PWD:$(cd "$mathlib" && lake env printenv LEAN_PATH)"
+for name in ControlCost MarkedRegions EpochCounts
+do
+  lean -j1 -DautoImplicit=false -DwarningAsError=true -o "$name.olean" "$name.lean" || exit 1
+done
+python check_continuation.py
+```
+
+On Windows separate search paths by a semicolon. The two imports refer to the locally compiled `ControlCost.olean`.
+
 ## Dependency map for the original paper
 
 | Conclusion in the draft | External mathematical input beyond standard analysis |
@@ -242,9 +265,11 @@ sha256sum -c SHA256SUMS
 
 The audit uses free time-dependent quadratic polynomials in space to realize every derivative through the order used by the moving-frame identity. It compares Cartesian and angular integration for 16 polynomial rays with a symbolic cutoff and checks scale exponents and geometric budgets. Its transcript consistency test reads the log. Only the Lean invocations rerun the formal proofs. The checksum list uses the original file bytes, so disable automatic line-ending conversion when checking a Git checkout.
 
-The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex`, `rarity.tex`, `reduction.tex`, `endpoint.tex`, `control.tex` and `prefixes.tex` in a working copy. PDF metadata can change on rebuild.
+The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex`, `window.tex`, `rarity.tex`, `reduction.tex`, `endpoint.tex`, `control.tex`, `prefixes.tex`, `epochs.tex` and `after.tex` in a working copy. PDF metadata can change on rebuild.
 
 ## Next questions
+
+For E, is the sum of the separated counts times their spatial scales finite along geometric scales for every suitable solution? For D, can the marks be localized to one prescribed subregion without the global defect inequality?
 
 At $K N^{1/6}$, does minus the log of the survival probability divided by $N$ have a limit? G supplies a common family across viscosity rays. Can one obtain matching survival exponents for the critical initial law alone, without the white endpoint? Does the least steady force in F decay exponentially in the squared viscosity ratio after normalization?
 
