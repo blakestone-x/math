@@ -1,3 +1,22 @@
+## Final frontier checkpoint — January 1, 2027, 01:57 UTC
+
+Latest audited index #1095. Twelve new numbered entries and substantial #1078 amendment this hour, not a claim of novelty count or external acceptance. Preserve previous inventory below and verify exact current source statuses (90-day plus older), canonical paths and prior stop ledger before reservation. Provisional scores are research routing, not success probabilities.
+
+| Rank | Research lane | Score | Next executable step |
+|---|---|---:|---|
+| 1 | Sparse useful bipartite scalar trilinear IMM | 94 | Distinct candidate following #1095; two fresh nonauthor proofs including matching number two and disconnected cases, prior gate. |
+| 2 | Unshifted acyclic DAG support packing | 90 | Audit integral potential-cut LP certificate and irreducibility; no universal exact size claim. |
+| 3 | Structural consequences of #1094 independent-factor residue theorem | 91 | Check nonoverlapping sharp applications; do not repeat SCC count or claim universal additivity. |
+| 4 | Hermitian-code optimum column participation | 87 | Exact generation counts completed #1086; seek concrete general construction or obstruction only. |
+| 5 | Merikoski LCM/GCD reverse criterion | 84 | Existing known sufficient pattern, partial prime-power and arrowhead obstructions; seek genuinely new global argument. |
+| 6 | Ai–Guo–Gutin–Hao–Yeo parity induction | 85 | Original all-odd half bound not established by our work; verify latest external general partial claims and concrete route. |
+| 7 | Rank-three Emde–Boas residual structure | 86 | Fresh canonical and 90-day primary gate; only genuinely new structural mechanism. |
+| 8 | Aliaga positive-measure Lipschitz-free equivalence | 84 | Seek explicit primal construction after overlap screen. |
+| 9 | New official manuscripts/registry claims | 88 | Re-read actual versions, withdrawals, proof and Lean build evidence; do not repeat announced claims. |
+| 10 | Verified formalization of strongest published results | 83 | Exact pinned statements and clean compilation/axioms only, no placeholders. |
+
+Stopped exact overlap: Zalot, Foondun, Chen, Abu Radi–Perles, Lebedeva–Petrunin, Brauner–Ortega–Moreno, Gao quasihyperbolic; Diko–Mazák newest v2 and external results supersede older open scope. No narrow unpublished result is represented as established.
+
 ## Frontier checkpoint — 1 January 2027, 01:32 UTC
 
 Latest audited index #1088. Routing scores are provisional, not success probabilities or guarantees of open status. Weighted components significance/tractability/approach/novelty/prestige/generalization/verifiability/publication (20/20/15/15/10/10/5/5). All historical opportunities and explicit stop decisions retained below. Reconfirm exact literature (rolling 90 days plus older) and canonical paths before starting.
