@@ -1,0 +1,7 @@
+# Verification
+
+Two independent nonauthor mathematical reconstructions of the core descent theorem passed: the pure and flagship referees. They verified the leaf-constant kernel direction, gate-only Jacobian rank/degree contradiction, core repivot, independence of gate coordinates after logarithmic normalization, projected exact residue identity, and nonhomogeneous predecessor scope. The root independently checked the exact source and predecessor distinction. The final manuscript received a separate fidelity review by the pure referee; a second final fidelity review was requested.
+
+The proof uses the characteristic-free full rational frame and saturated logarithmic torus normalization from immutable predecessors #1090 and #1091, not an assumed characteristic-zero differential argument. It directly uses only the degree of a determinant polynomial, not numerical evidence or factorial polarization. The exact #1094 iterated-component prior and #1095 rectangle, #1096 sparse classification are credited; their applications use their existing frame-only obstructions. This paper introduces no new computational checker; the result is analytical. Source Lempers arXiv:2612.39306v2 and targeted older/recent source searches were checked; priority provisional.
+
+No claim is made for arbitrary product additivity, repeated gates, arbitrary shared variables, a converse to the necessary frame criterion, external verification, or Lean formalization.
