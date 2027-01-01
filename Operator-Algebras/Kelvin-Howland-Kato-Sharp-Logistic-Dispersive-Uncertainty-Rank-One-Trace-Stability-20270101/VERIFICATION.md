@@ -6,3 +6,9 @@
 - Internal nonauthor audits: formal main and trace addendum full mathematical PASS. Flagship second independent mathematical review pending at manuscript staging; do not publish until parent confirms both and final exact manuscript fidelity.
 - Canonical parent exact current overlap screen main 9cf80262 relevant current/legacy archive categories negative for Howland–Kato and source names/ID. External recent and older source searches are evidence of scope, not certification of priority.
 - No Lean or other formal proof assistant and no external peer review claimed.
+
+### Linear-deficit amendment verification
+
+Two independent nonauthor analytical cold reviews (formal and pure) passed the complete linear-deficit improvement, including monotone centered quantile discrepancy and CDF estimate; logistic scale mismatch and all constants; functional-calculus operator estimate and one-negative-eigenvalue trace-norm conversion; explicit rank-two translated logistic mixture, variance deficit, overlap integral, eigenvalues, and linear lower bound against every rank-one projection. The original main proof and square-root trace estimate had already independently passed and remain unchanged. Stitch independently corroborated the linear argument and optimal exponent.
+
+No optimal stability constant is asserted. The exponent is proved optimal by actual positive finite-rank commutator examples. The original Herbst–Kriete differential inequality and classical rank-one characterization are attributed in the pinned parent. This is exact analytic verification, not a claim of a machine-formalized proof or external peer review.

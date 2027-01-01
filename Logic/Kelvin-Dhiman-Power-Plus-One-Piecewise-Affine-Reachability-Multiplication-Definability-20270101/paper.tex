@@ -19,7 +19,7 @@
 \maketitle
 
 \begin{abstract}
-For every fixed \(d\ge2\), \(t\ge1\), and positive \(c\) coprime to \(d\), consider the map which divides \(n\) by \(d\) when \(d\mid n\), and sends \(n\) to \((d^t+1)n+c\) otherwise. We prove that its reachability relation, together with addition, first-order defines multiplication. The complete first-order theory of the resulting structure is therefore effectively equivalent to true arithmetic. For \(d=2,t=1,c=1\) this is the theorem of Dhiman; our extension answers his proposed direction of investigating other piecewise-affine maps for this infinite family. The proof uses a tagged transient division core, explicit seed interleavings, modular exclusion of spurious earlier candidates, and forced transience in adjacent exponent pairs. No claim is made about undecidability of the reachability relation itself or independence of a particular conjecture.
+For every fixed \(d\ge2\), \(t\ge1\), and positive \(c\) coprime to \(d\), consider the map which divides \(n\) by \(d\) when \(d\mid n\), and sends \(n\) to \((d^t+1)n+c\) otherwise. We prove that its reachability relation, together with addition, first-order defines multiplication. The complete first-order theory of the resulting structure is therefore effectively equivalent to true arithmetic. For \(d=2,t=1,c=1\) this is the theorem of Dhiman; our extension answers his proposed direction of investigating other piecewise-affine maps for this infinite family. The proof uses a tagged transient division core, explicit seed interleavings, modular exclusion of spurious earlier candidates, and forced transience in adjacent exponent pairs. A separate theorem establishes nonautomaticity for all positive odd-coefficient accelerated or unaccelerated parity maps, and a broader divide-$d$ family under a prime-divisor condition. No claim is made about undecidability of the reachability relation itself or independence of a particular conjecture.
 \end{abstract}
 
 \section{Statement and prior}
@@ -252,6 +252,31 @@ because \(d\mid cn\) is equivalent to \(d\mid n\). Thus the multiples of \(c\) a
 In the first-order multiplication formula for \(c=1\), replace every reachability atom \(R_{d,t,1}(s,r)\) by \(R_{d,t,c}(cs,cr)\); constants, addition and quantifiers retain their original interpretation on the whole domain. This proves multiplication definable for every stated \(c\). It is a transfer along the scaled invariant set, not an assumption on orbits outside that set.
 
 Finally, for each fixed parameter triple the map is computable, hence its reachability relation is recursively enumerable. The MRDP theorem, or the ordinary arithmetic coding of a finite computation, makes this relation first-order definable in true arithmetic. In one direction replace reachability atoms by this arithmetic formula; in the other replace multiplication atoms by the multiplication formula established above. These are effective syntactic truth-preserving translations in both directions for each fixed triple, proving Theorem~\ref{main}.
+
+\section{Nonautomaticity beyond the power-plus-one family}
+Dhiman--Pandey \cite{DP}, Section~6 and Theorem~7.1, establish reachability nondefinability in the relevant B\"uchi arithmetic for a restricted accelerated parity family satisfying a sum-of-coefficients power-of-two condition, and Section~8.2 explicitly leaves other coefficients untreated. The following result extends that scope; it does not extend our complete-theory classification to all coefficients.
+
+\begin{theorem}
+Let $q\ge3$ and $c\ge1$ be odd integers. For either map on $\mathbb N_0$ that halves even inputs and sends odd $n$ to $qn+c$ or to $(qn+c)/2$, its reachability relation is not first-order definable in $\mathrm{BA}_b=(\mathbb N_0;+,V_b)$ for any integer $b\ge2$ multiplicatively independent of $2$. In particular it is not definable in $\mathrm{BA}_q$.
+More generally, for the unaccelerated map that divides multiples of $d\ge2$ by $d$ and sends other inputs to $qn+c$, where $q,c$ are positive integers, the same conclusion holds for every base $b$ multiplicatively independent of $d$ provided some prime $p\mid q$ does not divide $d$.
+\end{theorem}
+
+\begin{proof}
+Use $d=2$ in the parity case and allow the extra halving on its odd branch. Take a prime $p\mid q$ with $p\nmid d$ and put $A=p^{v_p(c)+1}$. The positive trajectory starting at a multiple of $A$ first divides by $d$ until its first nonmultiple of $d$. These divisions preserve divisibility by $A$. At the first affine step the result has $p$-valuation exactly $v_p(c)$: the term $qn$ has strictly larger valuation than $c$. The same argument at every subsequent affine step preserves this exact valuation, as do ordinary divisions by $d$ and, when applicable, the additional halving. Thus the trajectory never again reaches any multiple of $A$. Before the first affine step strict decrease prevents returns, so all positive multiples of $A$ are transient.
+
+Write $R$ for the reflexive reachability relation and $\operatorname{Div}_d$ for divisibility by the fixed integer $d$. The formula
+\[
+ x,m>0,\quad \neg\operatorname{Div}_d(m),\quad R(Ax,Am),
+ \quad
+ \forall z\,\bigl((R(Ax,z)\wedge R(z,Am)\wedge z\ne Am)
+              \ \Longrightarrow\ \operatorname{Div}_d(z)\bigr)
+\]
+defines the $d$-free core of $x$. Indeed $A$ is coprime to $d$, so the initial division trajectory from $Ax$ reaches $A$ times the core of $x$; its terminal point is transient, and the displayed universally quantified check therefore examines exactly the preceding trajectory. No later nonmultiple can satisfy the check because the first nonmultiple already gives a witness to failure. Equivalently, the valuation argument excludes every later positive multiple of $A$ at once. Specializing $m=1$ defines $\{d^k:k\ge0\}$.
+
+If $R$ were definable in $\mathrm{BA}_b$, the displayed formula would define this power set there as well, since all other operations and predicates are Presburger-definable. B\"uchi's recognizability theorem then makes the power set $b$-recognizable. It is already $d$-recognizable, so Cobham's theorem forces ultimate periodicity when the bases are multiplicatively independent. Its successive gaps are $(d-1)d^k$, which are unbounded, contradicting ultimate periodicity of this infinite set. For odd $q\ge3$, $q$ and $2$ are multiplicatively independent. This proves all assertions.
+\end{proof}
+
+The argument does not exclude definability in the division base itself, settle any individual Collatz orbit conjecture, or assert undecidability of the binary reachability predicate. The general coefficient theorem here concerns only the specified nonautomaticity question.
 
 \section{Scope and exact finite diagnostics}
 The accompanying integer checker verifies the initial seed interleavings, earlier candidate list, absence of the specified collisions in the seed prefix, exact \(t\)-fold return from \(D v\) to \(v\), predecessor identities, power congruences, tagged core fingerprints and coprime scaling. It does not simulate unknown infinite orbits or infer transience numerically. For \(2\le d\le16\), \(1\le t\le6\), \(2\le m\le30\), the exact run checks 2,610 seeds, 190,530 initial states, 48,285 candidate classifications and forbidden collisions, 2,244 predecessor witnesses, 7,290 congruences of powers, 72,000 core fingerprints, and 97,848 scaling identities, all passing. The general proof is analytical.
