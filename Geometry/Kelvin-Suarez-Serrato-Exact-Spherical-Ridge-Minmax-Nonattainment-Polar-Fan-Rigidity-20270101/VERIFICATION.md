@@ -1,0 +1,9 @@
+# Verification
+
+The principal ridge minimax and rigidity theorem (including nonattainment, rational tetrahedron and planar-shadow limit) and the separate all-dimensional graph 1-skeleton construction each passed two independent analytical cold reviews. They are pooled in one paper. The independent derivations examined polarity, max-min spherical inradius, equality-case compactness, full-dimensional planar lifts, the tetrahedral exact strict inequality, affine simplex constructions, uniform semicircle limits, translated-simplex squared-norm bounds and strict odd/even margins. No numerical computation substitutes for the proof.
+
+Primary sources: Suárez–Serrato arXiv:2612.49430v1, §3.2 and §4.1–4.2 (source regular-locus sufficient threshold, stated ridge minimax, regular simplex graph failure). Current abs shows only v1 and no supplemental author result. Bezdek–Schneider arXiv:1110.4316v1, Theorems 1–2, exact older convex covering sum-inradii bound and common-ridge lune equality (prior). D'Ambrosio Hexagon 2612.09548v1 applies the same classical bound to spherical normal cones for a zone problem; neighboring normal-fan argument credited. Searches recent/older for spherical normal-fan minimax, prescribed-facet-count infimum, graph-simplex covering and near-antipodal construction produced adjacent spherical covering, tiling and refinement only, no exact matching theorem located.
+
+Canonical duplicate check at immutable main 75aff99dfef7af25a68f336f5ed6555ce6f5f768: exact current research index, archived index, lane coordination, catalog and README had no source-author, source-ID or equivalent ridge-minimax/normal-fan-lune match; category path check also clear. This is not exhaustive historical priority certification.
+
+The paper is pure analytic and not a Lean or external-review claim.
