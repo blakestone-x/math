@@ -1,0 +1,5 @@
+# Compulsory Hausdorff cores for simultaneous intermediate-dimension witnesses
+
+For every 0<b≤1 we construct a compact planar set of Hausdorff dimension b such that every compact subset preserving upper intermediate dimension on even a dense subset of [1/4,3/4] must contain its entire derived set. The derived set is a b-regular Cantor set when b<1 and an interval when b=1. Thus every such witness has full Hausdorff dimension, despite source results that each individual upper intermediate dimension is witnessed by a convergent sequence. Global and local spectra are computed explicitly by a continuum envelope with unique maximizing parameter on the designated interval.
+
+Falconer–Liu source §7 and the earlier local capacity sequence criterion are credited. Standard power-sequence model, product formula, mass estimate and compact dimension-point lemma are prior. New is the positive-dimensional compulsory core obstruction to arbitrary compact simultaneous witnesses, not merely failure of a single sequence. No claim for noncompact countable witnesses, lower spectrum or ambient dimension one.
