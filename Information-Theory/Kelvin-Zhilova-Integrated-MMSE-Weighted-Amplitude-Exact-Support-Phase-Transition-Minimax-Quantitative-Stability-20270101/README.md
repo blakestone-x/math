@@ -11,3 +11,5 @@ For the all-amplitude integrated MMSE (λ(du)=du/u²), we additionally prove:
 No claim of absolute continuity, optimal stability exponent, finite support in every finite-second-moment unbounded-gain case, or new sharp Gaussian-correlation comparisons. The classical weighted capacity and KKT mechanism for bounded gains is credited to ElMoslimany–Duman; Smith, Verdú, Guo–Shamai–Verdú, fixed-amplitude minimax theory, and the recent KCA and Zhilova sources are used as inputs.
 
 Build the standalone paper with pdflatex twice. See VERIFICATION.md for proof checks and scope.
+
+- [All-amplitude integrated-MMSE optimizer has no atoms at approximate opposite chord points with o(h/log(1/h)) endpoint errors, in particular nonatomic on every positive-dimensional compact C^{1,α} embedded boundaryless manifold. No general boundary or absolute continuity claim.](No-Atoms-At-Approximate-Opposite-Chords/README.md)
