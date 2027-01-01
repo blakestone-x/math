@@ -13,7 +13,7 @@ Following the proof of the Dugan--Park--Selover rationality conjecture, we ident
  v_{i,j}(n)\sim \frac{n^i2^n}{2\cdot4^i i!}
         \sum_{\lambda\vdash j}2^{-d(\lambda)},
 \]
-where \(d(\lambda)\) is the number of distinct part sizes. The leading constants separate in the two parameters and their zero-inversion-defect section has an explicit Euler product. We also give a finite skew-cut product formula for the entire generating series at inversion defect zero. The proof uses the earlier protected-run decomposition and an exact telescoping identity on skew cuts.
+where \(d(\lambda)\) is the number of distinct part sizes. The leading constants separate in the two parameters and their zero-inversion-defect section has an explicit Euler product. We also give a finite skew-cut product formula for the entire generating series at inversion defect zero. The proof uses the earlier protected-run decomposition and an exact telescoping identity on skew cuts. At inversion defect zero we further prove uniform moving-major-defect asymptotics when \(j\to\infty\) and \(n/(\sqrt j\log j)\to\infty\), with an explicit exponentially suppressed relative deficit times a polynomial prefactor.
 \end{abstract}
 
 \section{Definitions and predecessor}
@@ -40,7 +40,7 @@ In particular
  \frac{n^i2^n}{2\cdot4^i i!}
  \sum_{\lambda\vdash j}2^{-d(\lambda)} .
 \end{equation}
-The empty partition at \(j=0\) contributes one. Here \(i,j\) are fixed as \(n\to\infty\); no uniform moving-parameter asymptotic is claimed. The exact second pole is addressed in Theorem~\ref{secondpole}.
+The empty partition at \(j=0\) contributes one. Here \(i,j\) are fixed as \(n\to\infty\); a uniform zero-inversion-defect extension appears in Theorem~\ref{uniformzeroI}. The exact second pole is addressed in Theorem~\ref{secondpole}.
 \end{theorem}
 
 \section{Factorization of the dominant pole}
@@ -124,7 +124,7 @@ In particular, setting \(x\uparrow1/2\) after multiplying \eqref{finitegf} by \(
 \end{equation}
 The expression is a rational number independent of the chosen \(N_0\).
 
-\section{Euler product for the leading constants}
+\section{Euler product for the leading constants}\label{eulergrowth}
 For a finite cut set \(C\), write \(P_C(t)=\prod_{\ell\in C}(1-t^\ell)^{-1}\), and set
 \[
  G_n(t)=2^{-n}\sum_{\pi\in S_n,\ I(\pi)=0} t^{J(\pi)}P_{C(\pi)}(t).
@@ -460,14 +460,153 @@ The finite formula \eqref{finitegf} also gives, for example,
 \]
 These agree with the polynomial factors in the conjectural entries of \cite[Table 1]{DPS} once the missing initial factors \(x^5\) are included. Likewise \cite[Theorem 5.7]{DPS} gives \(V_{1,0}=x^3/(2x-1)^2\), whose coefficient for \(n\ge3\) is \((n-2)2^{n-3}\); this corrects the printed expression in its Corollary 5.8, Eq.\ (23), and has leading constant \(A_{1,0}=1/8\). None of these individual low-parameter checks is claimed as the main contribution.
 
-The source insertion lemma and all source low-degree enumeration precedents are expressly credited; the earlier full rationality proof \cite{main} is essential for the upper pole-order control. Weighted partition Euler products are classical; the result here is the identification of these particular weights with exact joint Rajchgot growth constants. No uniform claim when \(i\) or \(j\) grows with \(n\), no Lean formalization or external acceptance are asserted. Targeted recent and older checks did not locate the same asymptotic identity, but exhaustive priority is not asserted.
+The source insertion lemma and all source low-degree enumeration precedents are expressly credited; the earlier full rationality proof \cite{main} is essential for the upper pole-order control. Weighted partition Euler products are classical; the result here is the identification of these particular weights with exact joint Rajchgot growth constants. Apart from the zero-inversion-defect regime in Theorem~\ref{uniformzeroI}, no moving-parameter asymptotic is asserted. No Lean formalization or external acceptance is claimed. Targeted recent and older checks did not locate the same asymptotic identity, but exhaustive priority is not asserted.
+
+\section{Uniform zero-inversion-defect counts with growing major defect}
+The fixed-defect formula of Theorem~\ref{thm} has a uniform extension in the zero-inversion-defect case. Write
+\[
+ F(t)=\frac12\prod_{k\ge1}\frac{1-t^k/2}{1-t^k},
+ \qquad a_j=[t^j]F(t)=A_{0,j},\qquad c_{n,j}=v_{0,j}(n).
+\]
+
+\begin{theorem}\label{uniformzeroI}
+There exist absolute constants \(C,c,K>0\) such that, for all sufficiently large integers \(j\) and every integer \(n\ge2\),
+\[
+ 0\leq 1-\frac{c_{n,j}}{2^n a_j}
+ \leq Cj^K\exp\left(-\frac{cn}{\sqrt j}\right).
+\]
+In particular, along any sequence \(j\to\infty\) with
+\(n/(\sqrt j\log j)\to\infty\), one has \(c_{n,j}\sim 2^n a_j\).
+The assertion permits \(j\) to grow faster than \(n\). It does not concern positive inversion defect or assert a sharp transition.
+\end{theorem}
+
+\begin{proof}
+First, for each fixed \(j\ge0\), appending a free minimum or maximum gives two different extensions of each zero-inversion-defect permutation with major defect \(j\); these extensions have unique length-\(n\) predecessors and preserve both defects. Consequently \(2^{-n}c_{n,j}\) is nondecreasing in \(n\). Its fixed-\(j\) limit is \(a_j\) by Theorem~\ref{thm}, which gives the upper bound
+\[
+ 2^{-n}c_{n,j}\le a_j
+\]
+separately for every \(n,j\), with no uniform-limit assumption.
+
+\paragraph{A restricted prefix construction.}
+Let \(m=\lfloor n/2\rfloor\ge1\), and use the quantity \(G_m(t)\) of Section~\ref{eulergrowth}, here denoted by \(F_m(t)\). The formal recurrence there holds without any restriction on \(m\) relative to \(j\):
+\[
+ F_m(t)=2^{-m}\!\!\sum_{\substack{\pi\in S_m\\ I(\pi)=0}}
+    t^{J(\pi)}\prod_{\ell\in C(\pi)}(1-t^\ell)^{-1}
+     =\frac12\prod_{k<m}\frac{1-t^k/2}{1-t^k}.
+\]
+For each prefix \(\pi\), choose any multiset of tags from its initial skew-cut set \(C(\pi)\). In the tail, execute these paid upper insertions in weakly decreasing tag order, with an arbitrary free-minimum run before each, then an arbitrary free min/max suffix. Since minima preserve old cuts and a paid upper truncates the cut set to its own tag and smaller tags, every specified instruction is legal. Ignore newly created cuts. Thus this is an injective subconstruction, even when \(m\le j\): the sequence of append ranks determines the prefix, the paid tags, their preceding minimum-run lengths, and the suffix uniquely. The assertion does not say it accounts for every permutation when \(m\le j\).
+
+Write \(h_i\ge1\) for the length of a paid insertion together with its preceding run, for \(i=1,\ldots,r\), where \(r\) is the number of tags counting multiplicity. If \(\sum_i h_i\le n-m\), the arbitrary suffix has exactly \(2^{n-m-\sum_i h_i}\) choices. After normalization by \(2^n\), the weight of this prefix and these run lengths is therefore
+\(2^{-m}\prod_i2^{-h_i}\). Summing unrestricted run lengths gives exactly the coefficient of \(F_m\). Equivalently, independently mark each paid insertion by a random length \(Y\) with
+\[
+ \mathbb P(Y=h)=2^{-h}\quad(h\ge1).
+\]
+The only loss in this restricted count compared with the coefficient of \(F_m\) is the weight of choices with \(\sum_{i=1}^rY_i>n-m\). For \(r=0\) no loss occurs.
+
+\paragraph{Uniform bounds on missing mass.}
+Set \(t=e^{-\beta}\) and take \(\beta>0\) sufficiently small, with \(s=e^{\beta/8}\). The length-mark multiplier is
+\[
+ \lambda=\mathbb E s^Y=\frac{s}{2-s}
+ \le e^{\beta/3},
+\]
+since \(\log\lambda=\beta/4+O(\beta^2)\). In the contribution of a fixed prefix the marked product is \(\prod_{\ell\in C(\pi)}(1-\lambda t^\ell)^{-1}\), since every multiplicity is allowed. Its ratio to the unmarked product is at most
+\[
+ \prod_{k\ge1}\frac{1-t^k}{1-\lambda t^k}.
+\]
+Every factor in this ratio is at least one, and \(\lambda t<1\). The logarithm of the full product is bounded by
+\[
+ C_1\sum_{k\ge1}\frac{\beta}{e^{\beta(k-1/3)}-1}
+      =O(\log(1/\beta)).
+\]
+For example, take logarithms using \(\log(1+u)\le u\), \(\lambda-1=O(\beta)\), and split the sum at \(k=\lfloor\beta^{-1}\rfloor\): the first portion is harmonic and the remaining one has an exponentially summable bound.
+
+All terms of the restricted series are nonnegative. Markov's inequality on the total length and evaluation of the series at \(t\) bound the omitted weight of defect exactly \(j\) by
+\[
+ t^{-j}F_m(t)\,\beta^{-K_0}\exp(-\beta(n-m)/8)
+\]
+for a fixed constant \(K_0\), increasing the multiplicative constant if necessary. Also \(F_m\le F\) coefficientwise, and when \(\beta m\ge1\),
+\[
+ 0\le F(t)-F_m(t)
+ \le C_2 F(t)\,\beta^{-1}e^{-\beta m}.
+\]
+Indeed, the logarithm of the product of omitted factors is at most a constant times \(\sum_{k\ge m} e^{-\beta k}\); the denominators \(1-t^k\) are bounded away from zero there, and \(1-e^{-u}\le u\) for \(u\ge0\).
+Coefficientwise positivity gives
+\[
+ 0\le a_j-[t^j]F_m(t)
+ \le C_2 t^{-j}F(t)\,\beta^{-1}e^{-\beta m},
+\]
+where \([t^j]\) denotes formal coefficient extraction before evaluating the right side at the chosen real \(t\). These are the only two losses needed for the lower bound on the full count.
+
+\paragraph{Weighted partition saddle estimate.}
+For completeness we prove the required local probability estimate, using the independent-part conditioning method for partitions (cf.\ Fristedt~\cite{Fristedt}). At \(t=e^{-\beta}\), define independent multiplicities \(R_k\ge0\) with unnormalized probabilities \(1\) at zero and \(\frac12 t^{kr}\) at each \(r\ge1\). Their normalizing factors are
+\[
+ Q(t^k)=\frac{1-t^k/2}{1-t^k}.
+\]
+The random sum \(X=\sum_{k\ge1}kR_k\) is finite almost surely, and
+\[
+ \mathbb P_\beta(X=j)=\frac{a_jt^j}{F(t)} .
+\]
+Choose \(\beta=\beta(j)\) so that \(\mathbb E_\beta X=j\). The mean is continuous with derivative \(-\operatorname{Var}_\beta X<0\), tends to zero as \(\beta\to\infty\) and to infinity as \(\beta\downarrow0\); termwise differentiation is justified on compact subintervals of \((0,\infty)\) by exponential summability.
+
+If \(z=t^k\), geometric-series moments and \(Q(z)\ge[2(1-z)]^{-1}\) give
+\[
+ \mathbb E R_k^b\le C_b\,\frac{z}{(1-z)^b},
+ \qquad b=1,2,3.
+\]
+For \(k\le\beta^{-1}\), this bounds \(\mathbb E(kR_k)^b\) by \(O(\beta^{-b})\); for \(k>\beta^{-1}\) use the exponentially decaying tail. For \(k\in[\beta^{-1},2\beta^{-1}]\), the probabilities of zero and one are bounded below by positive constants, so the mean and variance have matching lower bounds. Thus
+\[
+ \mathbb E X\asymp\beta^{-2},\qquad
+ V:=\operatorname{Var}X\asymp\beta^{-3},\qquad
+ \sum_k\mathbb E|kR_k-\mathbb E(kR_k)|^3=O(\beta^{-4}).
+\]
+Also \(\max_k\operatorname{Var}(kR_k)=O(\beta^{-2})\), and hence
+\(\sum_k\operatorname{Var}(kR_k)^2=O(\beta^{-5})\).
+In particular \(\beta(j)\asymp j^{-1/2}\).
+
+Here is the local estimate, including the off-center control. Fix \(0<\eta<1/6\). On the central arc
+\(|\theta|\le\beta^{3/2-\eta}\), expanding each centered characteristic function to second order and then its logarithm gives
+\[
+ \log\mathbb E e^{i\theta(X-\mathbb EX)}
+ =-\tfrac12 V\theta^2+
+ O\big(\beta^{-4}|\theta|^3+\beta^{-5}\theta^4\big).
+\]
+The individual logarithms are well-defined on this arc by closeness to one. The first error uses the summed third moments; the second uses the summed squared variances (and the bound
+\(|\mathbb E e^{i\theta Z}-1|\le\theta^2\mathbb E Z^2/2\)
+for centered \(Z\)). Both errors tend uniformly to zero because \(\eta<1/6\).
+
+For the minor arc use again the probabilities of zero and one for integer \(k\in[\beta^{-1},2\beta^{-1}]\). The square of the single characteristic-function modulus is bounded by \(1-c_0\sin^2(k\theta/2)\), for a uniform \(c_0>0\). Consequently the product modulus is at most
+\[
+ \exp\left(-c_1\sum_{k\in[\beta^{-1},2\beta^{-1}]\cap\mathbb Z}
+                     \sin^2(k\theta/2)\right).
+\]
+For \(|\theta|\le\pi\), the sum in the exponent is bounded below by
+\(c_2\beta^{-1}\min\{(\theta/\beta)^2,1\}\) when \(\beta\) is small. For sufficiently small \(|\theta|/\beta\) this follows from the small-angle sine bound. On any intervening compact interval of positive \(|\theta|/\beta\), it follows by uniform Riemann convergence to the strictly positive integral of \(\sin^2(u v/2)\) for \(1\le u\le2\), where \(v=|\theta|/\beta\). For large \(|\theta|/\beta\), the identity \(\sin^2(k\theta/2)=(1-\cos(k\theta))/2\) and the geometric-sum bound
+\[
+ \left|\sum_{k=a}^b e^{ik\theta}\right|
+ \le\frac{1}{|\sin(\theta/2)|}\le\frac{\pi}{|\theta|}
+\]
+give the same conclusion. Thus the contribution outside the central arc is \(O(\exp(-c_3\beta^{-2\eta}))\).
+
+At the chosen mean \(j\), Fourier inversion and the Gaussian central integral now yield
+\[
+ \mathbb P_\beta(X=j)\sim (2\pi V)^{-1/2}
+   \asymp\beta^{3/2}.
+\]
+In particular \(t^{-j}F(t)/a_j=O(\beta^{-3/2})\). Combining the two prefix-loss estimates, absorbing polynomial factors and using \(m=\lfloor n/2\rfloor\), gives the theorem for \(\beta m\ge1\). If \(\beta m<1\), then \(\beta n\) is bounded, so the trivial relative-deficit bound \(1\) is absorbed by the same right-hand side after enlarging its constant. This proves the result for every \(n\ge2\).
+\end{proof}
+
+There is also a shorter linear-scale corollary that needs no saddle estimate. Set \(m=j+1\) instead. Then \([t^j]F_m=a_j\), and any contributing tag multiset has at most \(j\) entries because every tag is positive. Its normalized length loss is bounded by the probability that the sum of \(j\) independent copies of \(Y\) exceeds \(n-m\), since the additional copies are positive. As \(\mathbb EY=2\), the standard Chernoff bound is exponentially small in \(j\) whenever \(n\ge(3+\varepsilon)j+1\) with any fixed \(\varepsilon>0\). Thus exponential relative convergence on this linear scale already follows from the prefix construction alone. For \(j=0\) the count is exactly \(2^{n-1}\).
+
 
 \begin{thebibliography}{9}
 \bibitem{DPS} W. T. Dugan, G. Park, J. Selover, \emph{A note on enumerating permutations by their Rajchgot index}, \href{https://arxiv.org/pdf/2612.29788v1}{arXiv:2612.29788v1}, December 17, 2026. PDF Conjecture 5.11, Eq.\ (25), Lemma 5.3, Remark 5.12; experimental HTML Eq.\ (6).
 \bibitem{main} Kelvin, \emph{Rational generating functions for the joint Rajchgot defects: a proof of the Dugan--Park--Selover conjecture}, January 1, 2027, result 1073, \href{https://github.com/blakestone-x/math/tree/cdcb5b1d58d30f84c3b8061aee3aa920338a1474/Combinatorics/Kelvin-Dugan-Park-Selover-Rajchgot-Rational-Generating-Functions-All-i-j-20270101}{immutable repository manuscript}.
 \bibitem{DFG} P. Di Francesco and E. Guitter, \emph{Twenty-Vertex Model with Domain Wall Boundaries and Domino Tilings}, Electronic Journal of Combinatorics 27 (2020), P2.13, \href{https://doi.org/10.37236/8809}{doi:10.37236/8809}; the \(q\)-Bell recurrence is given in the paper. 
 \bibitem{PSW} O. Pechenik, D. E. Speyer, A. Weigandt, \emph{Castelnuovo--Mumford regularity of matrix Schubert varieties}, Selecta Mathematica 30 (2024), 66.
+\bibitem{Fristedt} B. Fristedt, The structure of random partitions of large integers, \emph{Trans. Amer. Math. Soc.} 337 (1993), 703--735.
+
 \end{thebibliography}
 \end{document}
+
 
 
