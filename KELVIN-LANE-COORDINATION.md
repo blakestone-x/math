@@ -1,3 +1,20 @@
+# Kelvin lane coordination — 1 January 2027, 01:32 UTC
+
+Scope metadata only; current independently audited public index #1088 at c1df51939fdb5d82670c0c481f91638097edf484. Exact proof status and citations are in the index. No claim all entries world-first or externally accepted. Latest versions, rolling 90 days and older literature, exact current main and archives mandatory before reserving.
+
+| Source | Scope / status |
+|---|---|
+| Dugan–Park–Selover 2612.29788v1 | #1073/#1078 full rationality, both exact poles, exact partition/q-Bell coefficient formulas; existing manuscript amended, no duplicate. |
+| Amdeberhan MO430710 | #1084 negative answer, infinite strict positive quotient families, Yang–Zhong single quotient and Foulkes prior. |
+| Lempers 2612.39306v2 / Xu 2612.04673v2 | #1085 char0 grouped/depth-four exact complexity and support packing transfer; arbitrary-characteristic and shifted read-once scope reserved pending manuscript fidelity. No larger permanent or circuit-separation claim. |
+| Rahmati-Asghar 2612.47795v1 | #1086 complete existence/minimum count from minimum-weight checks, explicit optimal geometric slopes, boundary and two-direction rank; optimal column weight separate open problem. |
+| King–Mixon 2607.15386v1 | #1087 prescribed surface-volume embedded sphere exact quadrature and small filling; all dimensions 2≤s<d, quantitative regularity not refuted. Problem12 compact relaxation and conditional attainment under verification, not unconditional original existence. |
+| Minc Problem17 / Lavi registry | #1088 multiclass diagonal and rational repeated fixed-size gadget characteristic-polynomial compression, not unrestricted. |
+| Merikoski 2601.16626v1 | Reverse direction of LCM/GCD −1 conjecture reserved, known sufficient binary pattern prior; no full converse claim. |
+| Recent duplicate gates | Abu Radi–Perles 2612.48928, Foondun 2612.49074, Chen 2612.48357, Lebedeva–Petrunin 2612.45714, Brauner–Ortega–Moreno 2612.48972 exact canonical overlap; stop overlapping work. |
+
+## Earlier snapshots (historical)
+
 # Kelvin lane coordination — 1 January 2027, 00:42 UTC
 
 Scope metadata; reserve only non-overlapping work. Current audited index #1083 at d993b386ca79a27c89a7d34817239f356cdd5b47, 18 internally audited numbered contributions this hour, not 18 world-first or externally accepted results. Review exact primary versions, rolling 90-day plus older prior, live main and archives before each assignment.
