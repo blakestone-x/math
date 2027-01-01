@@ -1,0 +1,10 @@
+# Verification
+
+Two separate nonauthor analytical cold reviews passed the abstract dense-separated-cut induction and all product/quotient applications, including the 1D contrast. Both also passed the direct standard local-splitting and Godefroy–Kalton lifting consequences.
+
+- Inductive check: separated cut value in current open interval; subdivision of vertical interval preserves previous slope while allowing amplitude small relative to the cut separation and bump Lipschitz constant. Exact two-piece decomposition of the pulled-back bump. One output piece contributes slope at least 1/2; continuity permits new t interval on the opposite side, retaining a gain of at least 1/4. Input supports remain disjoint and norm of arbitrary finite sum ≤2. The construction rules out any bounded linear left inverse, not merely a weak-star-continuous or slice-preserving one.
+- Application check: compact positive-measure line subsets map onto intervals under cumulative measure; nowhere-dense factor has dense gap values. Coordinatewise 1D integral proof gives isometric pullback in sum metric; quotient correspondence by Hahn–Banach. Equivalent Euclidean norms preserve splitting conclusions. Directed finite-dimensional tails and nested dense finite grids give the stated local obstruction. Nonlinear Lipschitz section excluded directly by Godefroy–Kalton 2003 Corollary 3.2.
+- Exact prior: Aliaga arXiv:2612.39652v1 §7 remains an open abstract free-space isomorphism problem; Aliaga arXiv:2507.12119 proves dual isomorphism. Kaufmann arXiv:1403.6605v2 §2.2 Lemma 2.2 concerns one-subset collapse with extension, §4 metric quotient correspondence. Godard 2010 Theorem 3.2 and Corollary 3.4 one-dimensional representations. Godefroy–Kalton 2003 Corollary 3.2 gives prior nonlinear-to-linear lifting. Prior Kelvin Bochner amplification and translation/Whitney obstruction exact manuscript scope read and distinguished.
+- Focused current and older prior screen did not find the exact dense-cut product nonsplitting theorem. This is not an exhaustive novelty certification or external peer review.
+
+Analytical proof, no numerical verification substituted, no formal Lean claim.

@@ -11,3 +11,8 @@ The proof preserves a continuous random-translation label: a high-density rescal
 - [Manuscript source](manuscript.tex)
 - [Verification record](VERIFICATION.md)
 - [Source problem, §7](https://arxiv.org/abs/2612.39652v1)
+
+
+## Dense separated cuts and nonsplitting of natural product collapse
+
+[New proof](Dense-Separated-Cut-Product-Nonsplitting/README.md) gives an abstract no-bounded-linear-left-inverse theorem for the pullback associated with products of interval surjections when one has dense separated cuts. For positive-measure compact line factors including one nowhere dense factor, the natural measure-collapse quotient fails even locally bounded finite-dimensional lifting; one-dimensional collapse splits contractively. Classical Godard, Kaufmann, Godefroy–Kalton tools credited. No claim that every other operator fails or that the original unamplified free-space isomorphism is resolved. [PDF](Dense-Separated-Cut-Product-Nonsplitting/paper.pdf) · [TeX](Dense-Separated-Cut-Product-Nonsplitting/paper.tex) · [verification](Dense-Separated-Cut-Product-Nonsplitting/VERIFICATION.md).
