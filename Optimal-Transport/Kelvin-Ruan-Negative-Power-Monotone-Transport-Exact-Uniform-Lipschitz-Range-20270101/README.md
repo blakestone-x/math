@@ -8,3 +8,6 @@ The main obstruction when p≤q<d−1 uses one fixed radial Student source and s
 
 Source sufficiency and the older Ammari–Figalli heavier-tail mechanism are credited. There is no individual-map classification, no new positive contraction proof, and no claim of external peer review. The result uses analytic proofs only, including moment-free convex-gradient uniqueness.
 
+## Partial-atomic regularity companion
+
+[Partial-atomic transport regularity companion](Partial-Atomic-Transport-Sharp-Lipschitz-Sobolev-Thresholds/README.md): fixed-profile negative-power smooth targets with nontrivial mixture limit, all-pushforward sharp Sobolev gradient-moment phase, matching radial rates and exact critical limiting nonexistence threshold, single smooth full-support small-target-power obstruction. Prior complete uniform iff and classical shell methods credited. Dual analytic and final fidelity PASS.
