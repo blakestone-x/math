@@ -1,0 +1,13 @@
+function test(){
+function mul(a,b,p){let c=new Map;for(let [x,u]of a)for(let[y,v]of b){let X=x.split(',').map(Number),Y=y.split(',').map(Number);let z=X.map((t,i)=>t+Y[i]).join(',');c.set(z,((c.get(z)||0)+u*v)%p)}for(let [x,v]of c)if(!v)c.delete(x);return c}
+function prod(N,m,p){let z=Array(N).fill(0),A=new Map([[z.join(','),1]]);let k=0;for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){let a=z.slice(),b=z.slice();a[i]=1;b[j]=1;let P=new Map([[a.join(','),1],[b.join(','),p-1]]);for(let l=0;l<m[k];l++)A=mul(A,P,p);k++}return A}
+function brute(N,M,sign,p){let a=new Map;for(let j=0;j<M.length;j++)for(let[x,c] of prod(N,M[j],p))a.set(x,((a.get(x)||0)+sign[j]*c+p)%p);return [...a.values()].every(v=>v===0)}
+function vecs(N,b){let a=[];for(let i=0;i<b**N;i++){let n=i,v=[];for(let j=0;j<N;j++){v.push(n%b);n=Math.floor(n/b)}a.push(v)}return a}
+function id(v,b){return v.reduceRight((s,t)=>s*b+t,0)}
+function addbasis(B,w,p){for(let i=0;i<w.length;i++){if(!w[i])continue;if(B[i]){let t=w[i];for(let j=i;j<w.length;j++)w[j]=(w[j]+p-(t*B[i][j])%p)%p}else{let t=1;while(t*w[i]%p!==1)t++;for(let j=i;j<w.length;j++)w[j]=(w[j]*t)%p;B[i]=w;return}}}
+function auto(N,M,sign,p){let k=M.length,C=vecs(N,N),Z=vecs(N,p),b=C.length,d=k*b,top=Math.max(...M.flat()),J=1;while(p**J<=top)J++;let H=0;while(p**H<N)H++;let U=Array(d).fill(null),u=Array(d).fill(0);for(let i=0;i<k;i++)u[i*b]=((sign[i]%p)+p)%p;addbasis(U,u,p);for(let l=0;l<J+H;l++){let P=M.map(m=>prod(N,m.map(a=>Math.floor(a/p**l)%p),p));let V=Array(d).fill(null);for(let z of Z)for(let w of U.filter(Boolean)){let out=Array(d).fill(0);for(let j=0;j<k;j++)for(let c=0;c<b;c++){let wc=w[j*b+c];if(!wc)continue;for(let[e,s]of P[j]){let e0=e.split(',').map(Number),q=C[c].map((t,i)=>(t+e0[i]-z[i])/p);if(q.some(x=>x<0||x>=N||!Number.isInteger(x)))continue;let ix=j*b+id(q,N);out[ix]=(out[ix]+wc*s)%p}}addbasis(V,out,p)}U=V;}return U.filter(Boolean).every(w=>{let q=0;for(let j=0;j<k;j++)q=(q+w[j*b])%p;return q===0})}
+let seed=42;function rand(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+let total=0;
+for(let p of [2,3,5])for(let n of [2,3]){let E=n*(n-1)/2;for(let it=0;it<16;it++){let k=2+rand(4),M=Array.from({length:k},()=>Array.from({length:E},()=>rand(10))),sg=Array.from({length:k},()=>rand(2)?1:-1);if(it%4===0){M=[M[0],M[0]];sg=[1,-1]}let a=auto(n,M,sg,p), b=brute(n,M,sg,p);if(a!==b)throw new Error(JSON.stringify({p,n,M,sg,a,b}));total++}if(n===3)for(let t of [1,p,p*p]){let M=[[t,0,0],[0,0,t],[0,t,0]],sg=[1,1,-1];let a=auto(n,M,sg,p),b=brute(n,M,sg,p);if(!a||a!==b)throw new Error('triangle');total++}}return total
+}
+console.log({cases:test(),result:"PASS"});
