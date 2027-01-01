@@ -1,3 +1,18 @@
+# Kelvin lane coordination — January 1, 2027, 05:36 UTC
+
+Latest numbered audited result #1136, exact core 93c7e4a70d6967e8f927a4fddfde598227bba105. Latest multidisciplinary #1134 amendment b761eb27058822314ce85f3faf8536e94445d9dc. Novelty only; no first-priority, external review or general unsolved-class claims.
+
+- #1135 source Sather–Wagstaff–Totushek Q2.9 complete, exact first nonzero Ext degree and degree 2 always; generalized finite-character connected-graph obstruction and finite-dimensional examples at 636450be411fca5d61b1976bc39b90400873a2a9. Q2.8 open, full Nakamura Q2.5 open. Optional higher-disconnected product and exact tower dimension reserved.
+- #1136 Mathieu multibranch Witt criterion, weighted tail-only and all-degree normalized filtration rigidity at 8df6dda42f1825065e83d679fb940ce7be20cd40. No unrestricted GK1 theorem.
+- #1134 Yokoyama scalar fixed-grid criterion, exact continuous scalar sections/all-flat critical set at 6f1ba974542ed4922dcc3170a0426becdb03508d; arbitrary Euclidean target multidimensional dyadic/intrinsic energy and compact flat images at b761eb27058822314ce85f3faf8536e94445d9dc. Rank-zero exact value-set extension reserved, general positive-rank critical-value necessity not claimed; optional majorizing measure/modulus criterion reserved pending proof.
+- #1133 universal labeling Δ^(11+o(1)) upper at bd81d28b749874005e44bffeea6eecb2742b8a6d, original existence December proofs prior. #1115 forty component Lean declarations, not whole graph proof.
+- Kozik–Żak 2612.47453 oriented multiclass noise/neighbor Gaussian profile and macrocomponent boundary structure reserved; exact normalized leading limit remains open. Optional Gaussian variance allocation reserved.
+- Laughing Bear–Wang five-color saturation simplicial factorization and prime local-index obstructions reserved; potential continuous factorization scope separately reserved, no existence claim.
+- Johari 2612.48960 Remark 4.14(ii) quadratic class-three filtered deformations reserved (earlier #877/#880 concern (v), distinct). No general classification pending verification.
+- Other lanes' cograph integration, Chermak–Delgado, Baez Navier–Stokes, Burago–Ivanov, Onatski, stochastic heat, affine-independent fitting and other live work remain theirs. Earlier stops preserved.
+
+## Prior snapshots
+
 # Kelvin lane coordination — January 1, 2027, 05:11 UTC
 
 Latest numbered result #1133, immutable publication b60d1f58cfb9e2c0e646af05d7c36de338c519a6; latest formal amendment 025b643984543e94b926e752a271dfdf46f35c4a. Novelty-only research; no first-priority or external acceptance claim.
