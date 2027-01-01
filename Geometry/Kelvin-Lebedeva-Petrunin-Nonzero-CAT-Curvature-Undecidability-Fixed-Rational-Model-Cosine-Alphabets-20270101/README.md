@@ -14,3 +14,6 @@ This is an exact decision-theoretic transfer, not a new proof of the source CAT(
 - [Verification and limitations](VERIFICATION.md)
 - Optional arithmetic diagnostic: run `node checker.js` and compare `checker-output.txt`.
 
+## Rejection semidecidability
+
+The [companion](semidecidability-README.md) proves rejection semidecidability for arbitrary real-algebraic hyperbolic model-cosine tables and all principal spherical cosine tables (including orthogonal and antipodal distance degeneracies), by explicit nested finite semialgebraic midpoint systems and a complete metric ultrapower. Consequently the fixed undecidable alphabets here have semidecidable rejection and non-semidecidable acceptance. [PDF](semidecidability-paper.pdf) · [TeX](semidecidability-paper.tex) · [verification](semidecidability-VERIFICATION.md).
