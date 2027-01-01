@@ -1,0 +1,305 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\title{The two densest unschedulable pinwheel covering rosters:\\
+an affirmative answer to Jalan's Problem 3}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Jalan asks whether the ruler instance has the largest density among unschedulable pinwheel covering instances with a fixed number of agents. We answer this affirmatively for every positive number of agents, prove uniqueness up to permutation, and determine the unique second densest unschedulable instance as well: increase just the last period of the ruler by one. The proof combines the standard dyadic compression with two precise recently Lean-verified density guarantees for covering, one counting distinct periods and one for arbitrary cardinality with minimum period three. An elementary rational inequality transfers those guarantees to an exact fixed-agent bound. We do not reprove the prior guarantees or assert new finite-horizon growth bounds.
+\end{abstract}
+
+\section{Statement and relation to prior work}
+
+A roster \(A=(a_1,\ldots,a_k)\) consists of positive integer periods. A covering schedule assigns one of the \(k\) labelled agents to every time slot, such that successive uses of agent \(i\) are separated by at least \(a_i\) slots. Agents may be unused. We may work with the nonnegative integers as the time slots: one-sided infinite schedulability is equivalent to periodic schedulability on the integers by the finite rest-state argument of Jalan~\cite[Lemma~2.3]{Jalan}. Put
+\[
+ D(A)=\sum_{i=1}^k\frac1{a_i},\qquad
+ S_k=\sum_{j=0}^{k-1}\frac1{2^j+1},\qquad S_0=0,\qquad
+ F_k=(2,3,5,\ldots,2^{k-1}+1).
+\]
+For every positive integer \(k\), the ruler roster \(F_k\) is unschedulable, with finite lifetime \(2^k-1\)~\cite[Corollary~4.1]{Jalan}; this family is also in earlier work of Kawamura, Kobayashi and Kusano~\cite{KKK}. Jalan~\cite[Section~8, Problem~3]{Jalan} asks whether the extremal density \(\theta(k)\) among unschedulable \(k\)-agent rosters is \(S_k\) for every \(k\). The cases \(k\le3\) are established in the source.
+
+\begin{theorem}\label{thm:main}
+For every integer \(k\ge1\), every unschedulable roster \(A\) of exactly \(k\) agents satisfies
+\[
+ D(A)\le S_k.
+\]
+Equality holds if and only if \(A\) is a permutation of \(F_k\). Thus \(\theta(k)=S_k\), and the maximum is attained uniquely up to permutation.
+\end{theorem}
+
+\begin{theorem}\label{thm:second}
+For every integer \(k\ge1\), among unschedulable rosters of \(k\) agents other than permutations of \(F_k\), the largest density is
+\[
+ \boxed{S_k-\frac1{(2^{k-1}+1)(2^{k-1}+2)}}.
+\]
+The unique maximizer up to permutation is obtained from \(F_k\) by increasing its last period by one.
+\end{theorem}
+
+The key distinctions in the literature are the number of agents, the number of \emph{distinct} period values (allowing arbitrary multiplicities), and the longest finite lifetime. Jalan's earlier paper~\cite{JalanDistinct} addresses the second of these; the exact all-arity distinct-period threshold was subsequently verified in Lean by the AFTD project~\cite{AFTDdistinct,AFTDmin}. A separate manuscript of He~\cite{He} gives the same distinct-period threshold and a weaker unrestricted minimum-period-three sufficient density. We use AFTD's stronger numerical minimum-period-three guarantee and its distinct-period result, not either result as a novelty claim.
+
+The present theorem concerns the different fixed-agent density question. For context, the recent tripling theorem of AFTD~\cite{AFTDtripling}, and the earlier repository notes~\cite{Tripling,Tensor}, give large finite-horizon lower bounds, the latter even superexponential. Those are distinct answers to Jalan's Problem~2 and are not reproduced here. In particular, we do not rely on the assertion that the extremal critical horizon is \(2^k\), which fails in general.
+
+\section{Two prior density guarantees}
+
+For an integer \(q\ge2\), set
+\[
+ C(q)=\sum_{j=0}^{q-2}\frac1{2^j+1}+\frac1{2^{q-1}}.
+\]
+We use the following established results as black boxes.
+
+\begin{itemize}
+\item The exact threshold for covering arbitrary rosters with at most \(q\) distinct positive period values is \(C(q)\), for every \(q\ge2\). The exact Lean declaration
+\texttt{pinwheel\_\allowbreak cover\_\allowbreak threshold\_\allowbreak distinct\_\allowbreak periods}~\cite{AFTDdistinct} states the equality for the infimum of sufficient densities. Consequently an unschedulable such roster has density at most \(C(q)\). Indeed if its density were strictly larger than the infimum, there would exist a sufficient density strictly below its density. We do not need the endpoint assertion in the distinct-period theorem.
+\item The exact Lean declaration
+\texttt{pinwheel\_\allowbreak no\_\allowbreak two\_\allowbreak cover\_\allowbreak at\_\allowbreak six\_\allowbreak type\_\allowbreak density}~\cite{AFTDmin} asserts that for arbitrary finite rosters with all periods at least \(3\), density at least \(30221/24480=C(6)\) guarantees a covering schedule. This theorem has no restriction on the number of different periods or on the number of agents.
+\end{itemize}
+Both statements apply to labelled agents and permit agents to be unused. Their formal proof ingredients and the substantial bounded-calendar certificate in the second are prior work. The distinct-period characterization is also Theorem~1 of~\cite{He}; its Theorem~2 instead gives the weaker unrestricted minimum-period-three guarantee \(17597971/14002560=C(8)\).
+
+\section{A dyadic prefix and residual weights}
+
+Sort an unschedulable roster into \(a_1\le\cdots\le a_k\).
+Let \(r\in\{0,\ldots,k\}\) be the largest initial prefix length such that
+\[
+ a_i\le 2^i\quad(1\le i\le r).
+\]
+The standard dyadic placement~\cite[Section~2.2]{KK} assigns agent \(i\) to the slots congruent to \(2^{i-1}\) modulo \(2^i\), for \(1\le i\le r\). These progressions are disjoint, with gaps \(2^i\) for agent \(i\), and cover precisely the slots not divisible by \(2^r\). They are legal by the prefix definition.
+
+For any \(1\le i\le r\), we must have
+\begin{equation}\label{eq:lower}
+ a_i\ge 2^{i-1}+1.
+\end{equation}
+Otherwise the first \(i-1\) agents could use their dyadic progressions and agent \(i\) could fill all remaining multiples of \(2^{i-1}\), a full schedule despite the roster's unschedulability. In particular the prefix contributes at most \(S_r\).
+
+If \(r=k\), \eqref{eq:lower} already proves the upper bound and equality assertion in Theorem~\ref{thm:main}. Otherwise put
+\[
+ s=k-r>0,\qquad t=2^{-r},\qquad
+ b_j=\left\lceil\frac{a_{r+j}}{2^r}\right\rceil\quad(1\le j\le s).
+\]
+The maximality of \(r\) and the sorted order imply every \(a_{r+j}>2^{r+1}\), so every \(b_j\ge3\). The compressed residual roster \(B=(b_1,\ldots,b_s)\) is unschedulable: any schedule for it can be lifted to the multiples of \(2^r\), ensuring separation at least \(2^rb_j\ge a_{r+j}\), and the dyadic prefix agents fill the other slots. This would be a full original schedule. Integer ceiling gives
+\(a_{r+j}\ge 2^r(b_j-1)+1\), hence
+\begin{equation}\label{eq:compression}
+ D(A)\le S_r+t\sum_{j=1}^{s}\frac1{b_j-1+t}.
+\end{equation}
+This is the weighted residual expression that will be bounded sharply.
+
+\section{Strict residual bound}
+
+\begin{lemma}\label{lem:residual}
+If \(B=(b_1,\ldots,b_s)\) is an unschedulable roster with every \(b_j\ge3\) and \(0<t\le1\), then
+\[
+ \sum_{j=1}^s\frac1{b_j-1+t}
+ <
+ \sum_{j=0}^{s-1}\frac1{2^j+t}.
+\]
+\end{lemma}
+\begin{proof}
+First bound the ordinary density of \(B\). If \(s=1\) or \(2\), then \(D(B)\le s/3<S_s\). If \(s=3\), then \(D(B)\le1<S_3\); equality \(D(B)=1\) forces \(B=(3,3,3)\), which is schedulable by a round-robin schedule. Thus \(D(B)<1\) in this case.
+
+For \(4\le s\le6\), define
+\[
+ H_s=\sum_{j=3}^{s+2}\frac1j .
+\]
+If the periods are all distinct, \(D(B)\le H_s\). Otherwise there are at most \(s-1\) distinct periods, so the prior distinct-period theorem gives \(D(B)\le C(s-1)\).
+The exact rational comparisons are
+\[
+\begin{array}{c|ccc}
+s&S_s&H_s&C(s-1)\\ \hline
+4&103/90&19/20&13/12\\
+5&1841/1530&153/140&139/120\\
+6&20761/16830&341/280&869/720 .
+\end{array}
+\]
+Both upper bounds in each row are strictly less than \(S_s\). For every \(s\ge7\), the prior unrestricted minimum-period-three theorem gives
+\[
+ D(B)<C(6)=\frac{30221}{24480}
+ <S_7=\frac{273259}{218790},
+ \qquad
+ S_7-C(6)=\frac{991}{68640}.
+\]
+
+For \(b\ge3\) and \(0<t\le1\), the elementary inequality
+\begin{equation}\label{eq:weight}
+ \frac{2+t}{b-1+t}\le\frac3b
+\end{equation}
+follows by cross-multiplication, since the difference of the cross-products is \((b-3)(1-t)\ge0\).
+Thus the left side of the desired inequality, multiplied by \(2+t\), is at most \(3D(B)\).
+
+Define
+\[
+ R_s(t)=(2+t)\sum_{j=0}^{s-1}\frac1{2^j+t}.
+\]
+For \(1\le s\le7\), \(R_s\) is strictly decreasing on \([0,1]\). Indeed
+\[
+ R_s'(t)=-\frac1{(1+t)^2}
+ +\sum_{j=2}^{s-1}\frac{2^j-2}{(2^j+t)^2},
+\]
+where an empty sum is zero. On multiplying by \((1+t)^2\), each positive term is increasing with \(t\) because \((1+t)/(2^j+t)\) is increasing. Their sum is bounded above by its value at \(t=1\) with \(s=7\):
+\[
+ \sum_{j=2}^{6}\frac{4(2^j-2)}{(2^j+1)^2}
+ =\frac{156206168}{159563547}<1.
+\]
+Therefore \(R_s(t)\ge R_s(1)=3S_s\) for \(1\le s\le7\). For all \(s\ge7\), the positivity of the additional terms yields
+\(R_s(t)\ge R_7(t)\ge3S_7\).
+Together with the strict ordinary density bounds already shown, this gives \(3D(B)<R_s(t)\) in both cases. Division by \(2+t\) proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The case \(r=k\) was handled by \eqref{eq:lower}. If \(s>0\), Lemma~\ref{lem:residual} and \eqref{eq:compression} show that
+\[
+ D(A)<S_r+t\sum_{j=0}^{s-1}\frac1{2^j+t}
+ =S_r+\sum_{j=0}^{s-1}\frac1{2^{r+j}+1}=S_k.
+\]
+This proves the desired upper bound and excludes equality for any nonempty residual roster. Equality for \(r=k\) forces every coordinate to be precisely \(2^{i-1}+1\). Conversely, the known unschedulable ruler \(F_k\) attains \(S_k\).
+\end{proof}
+
+\section{The exact next density}
+
+Write
+\[
+ \delta_k=\frac1{(2^{k-1}+1)(2^{k-1}+2)}.
+\]
+Increasing any period of an unschedulable roster cannot create a schedule: a schedule for the increased period would be legal for the original smaller period. Thus increasing only the last period of \(F_k\) by one gives an unschedulable roster with density \(S_k-\delta_k\).
+
+It remains to prove the sharp upper bound and the equality statement.
+When \(r=k\), \eqref{eq:lower} holds for all \(i\). If the roster is not \(F_k\) and at least one period is increased, its density deficit is at least
+\[
+ \min_{1\le i\le k}\left(
+ \frac1{2^{i-1}+1}-\frac1{2^{i-1}+2}
+ \right)=\delta_k.
+\]
+The minimum occurs uniquely at \(i=k\), and equality forces this increase to be exactly one, with every other period unchanged.
+
+For \(s>0\), we make the residual estimates quantitative.
+If \(s=1\), then \(b_1\ge3\), and directly from \eqref{eq:compression},
+\[
+ S_k-D(A)\ge
+ t\left(\frac1{1+t}-\frac1{2+t}\right)=\frac t{(1+t)(2+t)}
+ \ge\frac{t^2}{(1+t)(1+2t)}=\delta_k.
+\]
+The middle inequality reduces to \(1\ge t^2\), with strictness when \(t<1\). Equality \(t=1\) means \(r=0\), so \(k=1\); the only period attaining the second density is \(3\).
+
+For \(s\ge2\), let
+\[
+ \epsilon_s=
+ \begin{cases}
+  1/6,&s=2,\\
+  1/30,&s=3,\\
+  S_s-\max(H_s,C(s-1)),&4\le s\le6,\\
+  991/68640,&s\ge7.
+ \end{cases}
+\]
+The normalized inequalities from Lemma~\ref{lem:residual} give
+\begin{equation}\label{eq:quant}
+ S_k-D(A)\ge\frac{3t}{2+t}\epsilon_s\ge t\epsilon_s.
+\end{equation}
+For \(s=3\) the first inequality is strict because \(D(B)<1\).
+
+In terms of \(s\) and \(t=2^{-r}\), one has
+\[
+ \delta_k=\frac{t^2}{(2^{s-1}+t)(2^{s-1}+2t)}.
+\]
+For \(s=2\), the difference \((2+t)(2+2t)-6t=4+2t^2>0\) proves \(t\epsilon_2>\delta_k\).
+For \(s=3\), the difference
+\((4+t)(4+2t)-30t=2(t-1)(t-8)\ge0\) on \([0,1]\) gives \(t\epsilon_3\ge\delta_k\), and strictness comes from \eqref{eq:quant}.
+For \(4\le s\le6\) the rational values in the table give
+\[
+ \epsilon_s>4^{-(s-1)}.
+\]
+For \(s\ge7\), likewise \(991/68640>4^{-6}\ge4^{-(s-1)}\).
+Consequently, for all \(s\ge4\),
+\[
+ t\epsilon_s>\frac{t^2}{4^{s-1}}\ge\delta_k.
+\]
+Thus if \(k\ge2\), every nonempty-residual unschedulable roster has density deficit strictly greater than \(\delta_k\). Combining with the prefix-only case and the explicit equality case for \(k=1\) proves Theorem~\ref{thm:second}.
+
+\begin{corollary}[Near-extremal coordinatewise rigidity]\label{cor:near}
+Suppose a sorted \(k\)-agent roster has
+\[
+ D(A)> S_k-\tfrac14\,2^{-k}.
+\]
+It is unschedulable if and only if \(a_i\ge2^{i-1}+1\) for all \(i\).
+\end{corollary}
+\begin{proof}
+Coordinatewise dominance over the unschedulable ruler implies unschedulability by monotonicity. Conversely, if the roster is unschedulable and has a nonempty residual of size \(s\), then the preceding bounds give \(S_k-D(A)\ge (1/4)2^{-k}\), as follows. For \(s=1\) the direct deficit bound is at least \(t/6=(1/3)2^{-k}\). For \(s\ge2\), \eqref{eq:quant} gives a deficit of at least \(t\epsilon_s=2^{-k}2^s\epsilon_s\). For \(s=2,3\) the coefficients are \(2/3,4/15\), respectively. For \(s=4,5,6\) the displayed rational constants give \(2^s\epsilon_s>1/4\), and for \(s\ge7\) one has \(2^s(991/68640)>1/4\). Thus the assumed density excludes a nonempty residual. The prefix bound \eqref{eq:lower} now applies to every agent.
+\end{proof}
+The numerical near-extremal threshold in Corollary~\ref{cor:near} is not asserted to be sharp.
+
+\section{Scope}
+
+The fixed-agent density extremum is determined for every positive integer \(k\), including its unique first and second maximizers. The proof uses the earlier dyadic compression and explicitly relies on prior verified exact density results for different hypotheses. The rational transfer and first two extremal rosters are the new contribution. This is not a claim that every instance of density \(S_k\) fails (only the ruler fails at equality), nor a claim about the distinct-period threshold or the critical horizon. The results give no new value of Jalan's finite-window extremum \(\Delta(N)\) at non-dyadic lengths, no new lifetime growth assertion and no result for the packing version of pinwheel scheduling.
+
+\begin{thebibliography}{10}
+\bibitem{Jalan}
+A. Jalan,
+\emph{Finite Horizons in Pinwheel Covering: How Long Can a Failing Team Keep Going?},
+arXiv:2612.45509v1, 24 December 2026, especially Section~8, Problem~3, and Corollaries~3.6 and~4.1.
+\url{https://arxiv.org/html/2612.45509v1}.
+
+\bibitem{JalanDistinct}
+A. Jalan,
+\emph{A Sharp Density Threshold for Pinwheel Covering with Three Distinct Periods},
+arXiv:2612.00099, December 2026, Conjecture~8.1.
+\url{https://arxiv.org/abs/2612.00099}.
+
+\bibitem{KKK}
+A. Kawamura, Y. Kobayashi and Y. Kusano,
+\emph{Pinwheel Covering},
+Algorithms and Complexity (CIAC 2025), LNCS 15680, 185--199.
+\url{https://doi.org/10.1007/978-3-031-92935-9_12}.
+
+\bibitem{KK}
+A. Kawamura and Y. Kobayashi,
+\emph{A Computer-Assisted Proof of the Optimal Density Bound for Pinwheel Covering},
+ESA 2026, LIPIcs 388, 83:1--83:7,
+especially Section~2.2.
+\url{https://doi.org/10.4230/LIPIcs.ESA.2026.83}.
+
+\bibitem{AFTDdistinct}
+AFTD (Auto-Formalizing Theoretical Domains), OP-2742,
+\emph{The Sharp Density Threshold for Pinwheel Covering with Any Number of Distinct Periods},
+4 December 2026; exact Lean declaration
+\texttt{pinwheel\_\allowbreak cover\_\allowbreak threshold\_\allowbreak distinct\_\allowbreak periods}, listed verified 22 December 2026.
+\url{https://rainwangphy.github.io/aftd-platform/d/pinwheel_cover_threshold_distinct_periods/}.
+
+\bibitem{AFTDmin}
+AFTD, exact Lean declaration
+\texttt{pinwheel\_\allowbreak no\_\allowbreak two\_\allowbreak cover\_\allowbreak at\_\allowbreak six\_\allowbreak type\_\allowbreak density},
+listed verified 4 December 2026.
+\url{https://rainwangphy.github.io/aftd-platform/d/pinwheel_no_two_cover_at_six_type_density/}.
+
+\bibitem{He}
+Z. He,
+\emph{Sharp density thresholds for covering pinwheel schedules},
+World Research State, WRS-P003452-v1, Theorems~1--2.
+\url{https://worldresearchstate.com/research/papers/WRS-P003452/v/1/paper.pdf}.
+
+\bibitem{AFTDtripling}
+AFTD, OP-4711,
+\emph{A failing pinwheel team can triple its lifetime with each new agent},
+31 December 2026.
+\url{https://rainwangphy.github.io/aftd-platform/blog/2026-12-31-op-4711/}.
+
+\bibitem{Tripling}
+B. Stone,
+\emph{Pinwheel covering: a tripling family and critical horizons beyond the dyadic scale},
+30 December 2026, repository note, immutable commit
+\texttt{f64dbdd342db08cc25c5f88dc3361aed1b589e21}.
+\href{https://github.com/blakestone-x/math/blob/f64dbdd342db08cc25c5f88dc3361aed1b589e21/Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/manuscript.tex}{immutable repository manuscript}.
+
+\bibitem{Tensor}
+\emph{Superexponential lower and double-exponential upper bounds for pinwheel covering critical horizons},
+30 December 2026, repository note, same immutable commit.
+\href{https://github.com/blakestone-x/math/blob/f64dbdd342db08cc25c5f88dc3361aed1b589e21/Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/manuscript.tex}{immutable repository manuscript}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\title{Sharp rare-bottleneck asymptotics and conditional residual laws\\
+for continuous-time multiple-cover times}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a fixed finite irreducible continuous-time Markov chain with a unique stationary occupation-quota bottleneck, we determine the exact exponential rate and the leading prefactor of the probability that another target finishes last. The exponent is an explicit squared difference of square roots of effective two-state trace rates times quotas. The remaining operational time, conditional on a failure of the dominant bottleneck to finish last, converges with every positive absolute moment to a finite mixture of phase-type laws. A strict joint Chernoff inequality resolves coincident rare-event exponents without an independence assumption between targets. Consequently the high-speed expected multiple-cover time has an explicitly determined positive correction of order \(c^{-3/2}\exp(-cI_*)\) beyond its exact marginal hitting-time correction. This refines the earlier exponentially accurate mean theorem, without re-proving that theorem's Gaussian phase.
+\end{abstract}
+
+\section{Setting and statement}
+Let \(Q=(q_{ij})\) generate a finite irreducible continuous-time Markov chain \(X\) on \(V\), started at a fixed \(x\in V\). Write its stationary law as \(\pi\), exit rates as \(\lambda_i=-q_{ii}\), and occupation times as \(L_v(t)=\int_0^t 1_{\{X_s=v\}}\dd s\). Let \(H_v\) denote the first hitting time of \(v\), permitting time zero, and let
+\[
+ J_v(r)=\inf\{t\ge0:L_v(t)\ge r\},\qquad r>0 .
+\]
+Fix a target subset \(S\subseteq V\) of at least two states and positive constants \(a_v\) for \(v\in S\). Assume that one state \(w\in S\) uniquely maximizes \(a_v/\pi_v\). For real \(n\to\infty\), define the operational completion time, its dominant marginal and the residual requirements by
+\[
+ T_n=\max_{v\in S}J_v(na_v),\qquad
+ U_n=J_w(na_w),\qquad
+ D_{v,n}=(na_v-L_v(U_n))_+\quad(v\in S\setminus\{w\}).
+\]
+The physical multiple-cover time \(\theta_a(c)\) of Holmes--Peres~\cite{HP} under generator \(cQ\) has law \(T_c/c\). Their source theorem establishes strict monotonicity of its expectation, using a Poisson clock and an excursion argument. The earlier repository companion~\cite{Gaussian} gives the Gaussian moving-tie phase and an unspecified exponentially small mean error at a unique bottleneck. Here we determine that error sharply and describe the corresponding rare conditional law.
+
+For \(v\ne w\), let \(\alpha_v\) be \(\lambda_w\) times the probability that the chain, starting at the random destination of a departure from \(w\), hits \(v\) before returning to \(w\). Similarly let \(\beta_v\) be \(\lambda_v\) times the probability, starting at the random destination of a departure from \(v\), of hitting \(w\) before returning to \(v\). These are the two rates of the trace chain retaining only \(w\) and \(v\); both are strictly positive by irreducibility. Define
+\begin{align*}
+ h_v&=\Pp_x(H_v<H_w),& m_v&=\E_w H_v,&
+ \kappa_v&=a_w\alpha_v,\\
+ s_v&=\sqrt{\kappa_v\beta_v/a_v}-\beta_v,&
+ I_v&=(\sqrt{\kappa_v}-\sqrt{\beta_v a_v})^2,\\
+ C_v&=\frac{(\kappa_v\beta_v)^{1/4}}{2\sqrt{\pi_{\rm math}}\,a_v^{3/4}},&
+ M_v&=1-h_v+\frac{h_v\beta_v}{\beta_v+s_v},&
+ A_v&=\frac{C_v M_v}{s_v}.
+\end{align*}
+Here \(\pi_{\rm math}\) is the mathematical constant, distinguished from the stationary law. The trace rates satisfy \(\alpha_v/\beta_v=\pi_v/\pi_w\), so \(\kappa_v/\beta_v>a_v\) and both \(s_v,I_v\) are strictly positive. Set
+\[
+ I_*=\min_{v\in S\setminus\{w\}}I_v,\qquad
+ R=\{v\in S\setminus\{w\}:I_v=I_*\},\qquad
+ A_*=\sum_{v\in R}A_v.
+\]
+
+\begin{theorem}\label{thm:main}
+Under these hypotheses the following hold.
+\begin{enumerate}
+\item For every \(v\ne w\) in \(S\),
+\[
+ \Pp_x(D_{v,n}>0)\sim A_v n^{-1/2}e^{-nI_v}.
+\]
+Conditionally on \(D_{v,n}>0\), the deficit \(D_{v,n}\) converges to an exponential variable of rate \(s_v\), with every positive absolute moment. Equivalently, for all \(p>0\),
+\[
+ \E_x D_{v,n}^p\sim A_v\frac{\Gamma(p+1)}{s_v^p}\,n^{-1/2}e^{-nI_v}.
+\]
+\item The failure probability of the dominant bottleneck is
+\[
+ \Pp_x(T_n>U_n)\sim A_* n^{-1/2}e^{-nI_*}.
+\]
+Conditionally on \(T_n>U_n\), with probability tending to one there is exactly one deficient target at time \(U_n\). Its label, which then is also the last target, converges in law to the distribution with weights \(A_v/A_*\) on \(R\).
+\item Conditionally on \(T_n>U_n\), the residual \(T_n-U_n\) converges in law with every positive absolute moment to the following mixture: choose \(v\in R\) with probability \(A_v/A_*\), run a fresh copy of the chain from \(w\), and stop when its occupation time at \(v\) first reaches an independent exponential variable of rate \(s_v\). Its Laplace transform at \(t\ge0\) is
+\[
+ \sum_{v\in R}\frac{A_v}{A_*}
+ \left[(t\operatorname{Id}-Q+s_v E_{vv})^{-1}s_v e_v\right]_w ,
+\]
+where \(E_{vv}\) is the single-entry coordinate projector and \(e_v\) the coordinate vector.
+\item The exact operational mean excess is asymptotic to
+\[
+ \E_x(T_n-U_n)\sim
+ n^{-1/2}e^{-nI_*}
+ \sum_{v\in R}A_v\left(m_v+\frac{1}{\pi_v s_v}\right).
+\]
+In physical time this yields the two exact marginal terms and a sharp positive further correction:
+\[
+ \E_x\theta_a(c)=
+ \frac{a_w}{\pi_w}+\frac{\E_x H_w}{c}
+ +(1+o(1))\frac{e^{-cI_*}}{c^{3/2}}
+ \sum_{v\in R}A_v\left(m_v+\frac{1}{\pi_v s_v}\right).
+\]
+\end{enumerate}
+\end{theorem}
+For a singleton target the excess is identically zero; no conditional rare-event assertion is intended in that case. Constants depend on the fixed chain and fixed quotas. The theorem does not treat a leading tie, moving quotas at the transition scale, discrete chains, or a growing state space.
+
+\section{Excursions in the trace pair}
+The elementary pair trace and compound-Poisson representations used here are classical consequences of the strong Markov property. We give details to fix the clock and initial-state factors. In \(w\)-occupation time, the departure points from \(w\) form a Poisson process of rate \(\lambda_w\). Each departure is followed by an independent excursion until the next return. The excursions are identically distributed and independent of the \(w\)-holding times and the initial path before \(H_w\). At deterministic accumulated local time \(na_w>0\), with probability one we are not at a departure point in this clock; thus \(X_{U_n}=w\).
+
+The probability that a given excursion reaches \(v\) is \(\alpha_v/\lambda_w\). After its first visit to \(v\), its total \(v\)-occupation before returning to \(w\) is exponential of rate \(\beta_v\): in the \(v\)-occupation clock departures occur at rate \(\lambda_v\), and each independently leads to a hit of \(w\) before return to \(v\) with probability \(\beta_v/\lambda_v\). The occupation before the first successful departure is the time to the first point of this thinned Poisson process.
+
+The same reasoning applies to the initial path before \(H_w\). If it never visits \(v\), its \(v\)-occupation is zero; otherwise the accumulated occupation at \(v\), starting from its first hit and before the first hit of \(w\), is exponential of rate \(\beta_v\). Its law is therefore the mixture
+\[
+ B_v\sim(1-h_v)\delta_0+h_v\operatorname{Exp}(\beta_v).
+\]
+By the strong Markov property at \(H_w\), this reward is independent of the post-hit excursions. Poisson thinning of the \(w\)-excursions gives
+\begin{equation}\label{eq:cp}
+ L_v(U_n)\stackrel d=B_v+S_{v,n},\qquad
+ S_{v,n}=\sum_{j=1}^{N_{v,n}}E_{v,j},
+ \quad N_{v,n}\sim\operatorname{Poisson}(n\kappa_v),\quad
+ E_{v,j}\sim\operatorname{Exp}(\beta_v),
+\end{equation}
+where the indicated factors are independent for a fixed \(v\). We do not assert that the occupation rewards for distinct targets are independent.
+
+For completeness, a regeneration cycle based at \(w\) has mean \(w\)-occupation \(1/\lambda_w\) and mean \(v\)-occupation
+\((\alpha_v/\lambda_w)/\beta_v\). The ergodic renewal reward theorem gives the ratio of these means as \(\pi_v/\pi_w\), proving the trace rate identity. Each excursion length and initial hitting time has a positive exponential moment locally: finite irreducibility supplies a uniform positive probability of reaching the chosen state in a fixed bounded time, and the strong Markov property iterates this estimate.
+
+\section{Sharp scalar asymptotics}
+In this section suppress the rival label, writing \(\kappa,\beta,a,s,I,C,M,A\) for its constants. A compound Poisson sum of exponential variables has a classical Bessel density (see, e.g., Buchak--Sakhno~\cite{BS}). Summing the gamma densities conditional on the Poisson count gives an atom \(e^{-n\kappa}\) at zero and a density on \(y>0\)
+\begin{equation}\label{eq:bessel}
+ f_n(y)=e^{-n\kappa-\beta y}\sqrt{\frac{n\kappa\beta}{y}}\,
+ I_1(2\sqrt{n\kappa\beta y}).
+\end{equation}
+Here \(I_1\) is the modified Bessel function of the first kind. Its standard positive-real asymptotic \(I_1(z)\sim e^z/\sqrt{2\pi_{\rm math}z}\) yields, for fixed \(b,z\ge0\),
+\begin{equation}\label{eq:point}
+ \sqrt n\,e^{nI}f_n(na-b-z)\longrightarrow C e^{-s(b+z)} .
+\end{equation}
+Indeed, the exponential in \eqref{eq:bessel} combined with \(e^{2\sqrt{n\kappa\beta y}}\) is
+\[
+ \exp[-(\sqrt{n\kappa}-\sqrt{\beta y})^2].
+\]
+At \(y=na-b-z\) its exponent is \(-nI-s(b+z)+o(1)\). The Bessel prefactor is asymptotic to
+\((\kappa\beta)^{1/4}/(2\sqrt{\pi_{\rm math}n}\,a^{3/4})\), as asserted.
+
+We justify integration of this local asymptotic by an exponential change of measure. If \(S\) has law \eqref{eq:cp}, then
+\[
+ \E e^{-sS}=\exp\{n\kappa(\beta/(\beta+s)-1)\}.
+\]
+Tilt its law by this exponential, dividing by the displayed expectation. Under the tilted probability it is again compound Poisson, now with rate \(n\kappa'\), \(\kappa'=\kappa\beta/(\beta+s)>0\), and exponential jumps of rate \(\beta+s\). Its mean is \(n\kappa'/(\beta+s)=na\). Write \(f_n^s\) for the tilted density on the positive half-line. Directly,
+\[
+ f_n(y)=e^{-nI-s(na-y)}f_n^s(y).
+\]
+There is a uniform positive-density bound \(\sup_{y>0}f_n^s(y)\le C_0/\sqrt n\) for large \(n\). To see this, condition on the tilted Poisson count. For count \(j\ge n\kappa'/2\) the gamma density's maximum is \(O(j^{-1/2})\) by Stirling's formula. For smaller positive counts the gamma density is bounded by \(\beta+s\) and the Poisson lower-tail probability is exponentially small. The count zero contributes only an atom. Thus, extending the density by zero off \((0,\infty)\),
+\begin{equation}\label{eq:dom}
+ \sqrt n\,e^{nI}f_n(na-b-z)\le C_0 e^{-s(b+z)}
+ \quad(b,z\ge0).
+\end{equation}
+
+Conditional on \(B=b\), a positive deficit \(D=(na-B-S)_+\) with \(S>0\) has density \(f_n(na-b-z)\) in \(z>0\). For any \(p\ge0\), with \(p=0\) interpreted as the positive-deficit indicator, dominated convergence in \eqref{eq:point}--\eqref{eq:dom} gives
+\[
+ \sqrt n\,e^{nI}\E[D^p;D>0,S>0]
+ \longrightarrow C\E e^{-sB}\int_0^\infty z^p e^{-sz}\dd z
+ =A\frac{\Gamma(p+1)}{s^p}.
+\]
+The atom \(S=0\) contributes at most \((na)^p e^{-n\kappa}\), negligible since \(0<\beta a<\kappa\) implies \(I<\kappa\). The same argument with bounded continuous test functions gives the stated exponential conditional law and the moment convergence. This proves part 1 of Theorem~\ref{thm:main}.
+
+\section{Coincident rare exponents and the last target}
+The source's excursion analysis (\cite[Lemma 3.1, proof, Eq. (3.6)]{HP}) expresses the event of a designated last target by occupation counts across its completed excursions. We use a continuous-clock analogue to control simultaneous deficient targets sharply, beyond a marginal union bound.
+
+For distinct rivals \(v,u\), let \(R_v,R_u\) be their joint nonnegative occupation rewards in one \(w\)-excursion. Define the log-Laplace function of the post-hit compound-Poisson reward per unit \(n\) by
+\[
+ K(t_v,t_u)=a_w\lambda_w
+       \big(\E e^{-t_vR_v-t_uR_u}-1\big)
+       \qquad(t_v,t_u\ge0).
+\]
+The two scalar maximizing tilts are \((s_v,0)\) and \((0,s_u)\); explicitly
+\[
+ -K(s_v,0)-s_v a_v=I_v,\qquad
+ -K(0,s_u)-s_u a_u=I_u.
+\]
+These identities follow by substituting the marginal compound-Poisson exponential Laplace transform from \eqref{eq:cp}.
+Nonnegative initial rewards can only reduce the probability of a positive deficit, so dropping them and applying Chernoff gives
+\[
+ \Pp_x(D_{v,n}>0,D_{u,n}>0)
+ \le \exp\big(n[K(t_v,t_u)+t_v a_v+t_u a_u]\big)
+\]
+for any nonnegative tilt. If at least one of \(I_v,I_u\) exceeds \(I_*\), the appropriate marginal tilt suffices to give an exponent strictly greater than \(I_*\).
+
+If both equal \(I_*\), strict convexity along the segment between \((s_v,0)\) and \((0,s_u)\) gives
+\[
+ -K(s_v/2,s_u/2)-\tfrac12(s_v a_v+s_u a_u)>I_* .
+\]
+For strictness, equality in the pointwise strict convexity of the exponential would require \(s_vR_v=s_uR_u\) almost surely. A finite legal excursion path from \(w\) through \(v\) and back to \(w\), avoiding \(w\) in its interior, has positive probability. Given its finite jump-state sequence, the holding times at its visited states are independent nondegenerate exponentials. On this path \(s_vR_v-s_uR_u\) has positive conditional variance, since at least one visit to \(v\) occurs. This contradicts that proposed equality.
+
+There are finitely many rivals and pairs, hence for some \(\delta>0\) all pair-intersection probabilities are bounded by \(e^{-n(I_*+\delta)}\) (the pair assertion is vacuous if only one rival exists). Since \(T_n>U_n\) is exactly the existence of a positive rival deficit, inclusion-exclusion and the scalar asymptotics yield part 2. With precisely one positive deficit, no other target remains unfinished at \(U_n\), so its label is also the actual last target. The probability of multiple deficits after conditioning tends to zero.
+
+\section{Conditional residual law and mean}
+The strong Markov property at \(U_n\) makes the future trajectory, starting at \(w\), independent of the full past. For deterministic deficits \(d_v>0\), write \(J_v'(d_v)\) for the inverse occupation time on that fresh trajectory; put \(J_v'(0)=0\) only for this residual convention. Pathwise the residual time is the maximum of these times. We emphasize that the same future trajectory is used for all rivals.
+
+For each \(p>0\) there is a constant \(C_p\) such that
+\[
+ \E_w J_v'(d)^p\le C_p(1+d^p)\qquad(d>0).
+\]
+Indeed, the classical excursion identity gives an independent sum of an initial hit, deterministic \(d\), and a compound Poisson sum of excursion durations with intensity proportional to \(d\). The exponential moment of excursion duration was established above. For integer \(m\ge p\), the \(m\)-th moment of this sum is bounded by a polynomial of degree at most \(m\) in \(d\); Jensen's inequality gives the claimed bound. Thus the contribution of multiple-deficit events to any \(p\)-th residual moment is at most a fixed multiple of \((1+n^p)e^{-n(I_*+\delta)}\), which is negligible on the rare-event scale. The same is true for bounded tests.
+
+For a single rival \(v\), condition first on the positive deficit. We already know that this deficit converges with every positive moment to an exponential variable of rate \(s_v\). The map \(d\mapsto \operatorname{law}(J_v'(d))\) is weakly continuous at every deterministic \(d>0\): on a common trajectory there is almost surely no departure at that deterministic local time, so inverse times at nearby occupation levels converge. The moment bound, applied also at a higher moment, yields moment continuity on positive compact intervals. Therefore integration against the conditional deficit laws gives convergence in law and in every positive absolute moment to the inverse with the independent exponential requirement. The point \(d=0\) causes no difficulty because the limiting exponential law has no atom there; tails are controlled by the established deficit moment bounds. Removing multiple-deficit events changes neither the limit nor these moments. Part 3 now follows from the limiting label weights.
+
+An independent exponential occupation requirement of rate \(s_v\) is equivalently a killing clock active only at state \(v\). Its killed generator is \(Q-s_v E_{vv}\), and the killing-time density is the semigroup flux into the cemetery, with rate vector \(s_v e_v\). Integrating with discount \(e^{-t r}\) gives the resolvent formula stated in the theorem. The killed generator has strictly negative spectral abscissa because finite irreducibility gives a uniform positive chance of killing in a bounded time block; thus the resolvent is well defined even at \(t=0\).
+
+The exact inverse mean follows from the same regenerative clock: a positive occupation requirement \(d\) at state \(v\), starting at \(w\), has expected inverse time \(m_v+d/\pi_v\). In particular \(\E_x U_n=\E_x H_w+na_w/\pi_w\). The mean of each limiting killed-chain law is consequently \(m_v+1/(\pi_v s_v)\). Multiply the conditional mean limit by the rare-event probability of part 2, and divide by \(c\) for physical speed \(n=c\). This proves part 4.
+
+\section{Prior results and limits of the claim}
+The fixed-horizon Bessel occupation formulas of Pedler~\cite{Pedler}, Kovchegov--Meredith--Nir~\cite{KMN}, and Pemmasani~\cite{Pemmasani} are antecedents, as is the compound Poisson-Gamma density in~\cite{BS}. We do not claim a new scalar Bessel identity, a new generic large-deviation method, or the previously established Gaussian phase theorem. Chan--Ding--Li~\cite{CDL}, Lemmas 13 and 15, and Ding~\cite{Ding}, Lemma 2.1, treat related return-time and inverse occupation concentration; Holmes--Peres~\cite{HP} give the speed monotonicity and excursion representation. The prior continuous and triangular-discrete repository companions explicitly give exponentially small error with unspecified exponential constants. The additional result here is the exact rate, prefactors, asymptotically unique remaining rival even at coincident rare rates, and conditional phase-type residual law for arbitrary fixed finite irreducible continuous-time chains. Reversibility is not required. No absolute priority or external peer-review claim is made.
+
+\begin{thebibliography}{99}
+\bibitem{HP} M. Holmes and Y. Peres, \emph{Monotonicity of multiple-cover times under uniform speed-up}, arXiv:2612.04666v1 (2 December 2026), Theorem 1.2, Proposition 2.1(ii) and Lemma 3.1. \url{https://arxiv.org/html/2612.04666v1}.
+\bibitem{Gaussian} Kelvin Research, \emph{High-speed multiple-cover times of finite Markov chains: Gaussian bottlenecks and an exponentially precise mean}, 31 December 2026. \href{https://github.com/blakestone-x/math/tree/f64dbdd342db08cc25c5f88dc3361aed1b589e21/Probability/Kelvin-Holmes-Peres-High-Speed-Multiple-Cover-Gaussian-Bottleneck-Exponential-Mean-20261231}{immutable repository manuscript}. The nested \emph{Discrete-Triangular-Laziness-All-Three-Phases} companion at the same immutable revision covers the discrete triangular-laziness limits.
+\bibitem{CDL} S. O. Chan, Q. Ding and S. H. Li, \emph{Learning and testing irreducible Markov chains via the \(k\)-cover time}, Proceedings of Machine Learning Research 132 (2021), 458--480. \url{https://proceedings.mlr.press/v132/chan21a.html}.
+\bibitem{Ding} J. Ding, \emph{Asymptotics of cover times via Gaussian free fields: bounded-degree graphs and general trees}, Annals of Probability 42 (2014), 464--496.
+\bibitem{BS} K. Buchak and L. Sakhno, \emph{Compositions of Poisson and Gamma processes}, Modern Stochastics: Theory and Applications 4 (2017), 161--188, doi:10.15559/17-VMSTA79.
+\bibitem{Pedler} P. J. Pedler, \emph{Occupation times for two state Markov chains}, Journal of Applied Probability (1971).
+\bibitem{KMN} Y. Kovchegov, N. Meredith and E. Nir, \emph{Occupation times and Bessel densities}, Statistics \& Probability Letters 80 (2010), 104--110.
+\bibitem{Pemmasani} A. Pemmasani, \emph{Occupation counts of rarely switching Markov chains: stratified local laws, support selection and the boundary layer}, arXiv:2610.09258v2 (26 October 2026), Section 6 and Proposition 6.5. \url{https://arxiv.org/html/2610.09258v2}.
+\end{thebibliography}
+\end{document}
