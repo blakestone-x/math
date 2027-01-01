@@ -1,0 +1,87 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173553}\definecolor{accent}{HTML}{00685B}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={From generated portions to exact root decisions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Verification supplement}
+\fancyhead[R]{\small\color{accent}Preprint \quad 1 January 2027}
+\fancyfoot[L]{\small\color{ink}Spanning-tree congestion on compact decompositions}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\lab}[1]{\textbf{\color{accent}#1.}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries From generated portions to exact\\root decisions\par}
+{\large\color{accent}An online cache for the rounded pair-threshold optimizer\par}
+Blake Stone research repository \quad AI-assisted preprint for review
+
+\sect{1\quad The interface}
+The earlier clipped transition accepts a list of legal steps, a window and eighteen color counts. Its correctness relative to an unclipped register program leaves two questions. Can the optimizer itself generate the inputs? Can a hit replace a decision about a graph? We answer both for a portion beginning at the root of a compressed program. One implementation uses the first exit. A second certifies all exits within the portion. A continuation from an arbitrary interior state remains open.
+
+\lab{Setting} Let $x$ be a connected typed decomposition of order $N$, and put $w=1+\lfloor\log_2 N\rfloor$. Use the packet prices and adaptive search of the consolidated preprint. These prices can change from one level to the next. The compressed code for each level uses the uniform slots proved correct in the accompanying supplement on cached jumps. A slot $(H,n,a,d)$ has $n$ equal labels $H$. It needs $a$ outside partners if $2H\le T$ and $d$ otherwise at threshold $T$.
+
+\lab{Construction} At an eligible root the operation is a join with a slot on its left and a continuation $R$ on its right. Take $H$ from that slot and $L$ from the first union slot down the right spine, using $H$ if absent. Stop at a non-slot side, a mismatched price or a side that would exceed the remaining volume budget $b$. Each consumed slot of size $m$ and requirements $u,v$ emits its operation and $(m,m-u,m-v)$. Thus all steps obey the transition's capacity restrictions. If the first slot does not fit, use the ordinary decision. This rule includes the case $b=0$.
+
+\lab{Projection} For a cut $p$ let $\mu_p(z)$ equal $0,1,2$ according as $z<p$, $z=p$ or $z>p$. Define
+\[
+  B(z)=\mu_L(z)+\mu_H(z)+\mu_{T-L}(z)+\mu_{T-H}(z).
+\]
+The four terms use multiplicities even at tied cuts. This maps every price into nine bands. Each summand is monotone and the last separates values above $T-H$ from all values at or below it. Hence $B(z)<B(T-H)+1$ exactly when $H+z\le T$. There is no sorting requirement. Each slot contributes its entire multiplicity in one band. We sum at forks and count the terminal labels directly. In the first implementation the proof compares this calculation with the histogram of the full label list. Every vertex at the root starts red and unused color cells are zero.
+
+\lab{First-exit identity} Let $c$ be the number of labels $z$ in $R$ with $H+z\le T$, and write $e$ for the selected slot requirement. The register test counts eligible labels in the entire program. It sees $c+n[2H\le T]$. Its demand is $e+n[2H\le T]$. The repeated term cancels, leaving exactly $e\le c$. This is the matching criterion for a center in the first slot, by the slot theorem. No conclusions about later exits are needed.
+\newpage
+\sect{2\quad Two ways to certify a jump}
+\lab{First exit} In the first version, the key encodes the operation list, capacities, four window indices and eighteen counts clipped at $8b+4$. A miss evaluates the clipped transition. A hit reuses the stored answer. Restoring the excess preserves the stop reason, number of executed steps, fills and colors of the unclipped register program. The result \code{found} with exactly one step used is equivalent to success of the first test. The optimizer returns true in this case and uses the ordinary decision otherwise. This proof interprets only the first exit in graph terms.
+
+\lab{Entire root portion} There is a stronger invariant here. Each join adds partners of exactly the same support $C=T-H$. At the root the supply is empty. A successful continuation through a union deletes some partners but cannot change the common value of the rest. Thus an incoming supply always consists of $r$ copies of $C$. No order statistic on that supply is needed.
+
+For a side of size $m$, write $e$ for the number of partners it needs in the correct price regime. Let $D$ be the labels of the entire continuation \emph{after} that side, $n=|D|$, and $g$ the number at most $C$. Carry a separate bit $A$ for the assertion that all labels of $D$ are at most $C$.
+
+\lab{Join} Exiting into the side is feasible exactly when
+\[
+                         e\le g+r[H\le C].
+\]
+The continuation itself can offer $g$ suitable partners and the existing supply contributes the second term. On a failed exit continue with $r+m$.
+
+\lab{Union} An exit is feasible exactly when
+\[
+              n+e\le r,\qquad A,\qquad (e=0\text{ or }L\le C).
+\]
+All of $D$ must be paid, followed by $e$ requests at $L$. The conditions are sufficient since every partner has support $C$. After a failed exit, continuing requires $L\le C$ and $m\le r$. If either fails the entire search fails here. Otherwise continue with $r-m$.
+
+\lab{Order of evaluation} Compute suffix counts from right to left and apply the exit rules from left to right. The suffix outside the portion is inspected once per request using slot multiplicities at compressed nodes. An induction along the spine proves that \code{found} implies feasibility and \code{failed} implies infeasibility. If the portion runs out, \code{more} triggers the ordinary decision. No speculative success or failure is used.
+
+\lab{Clipping} Store $\min(n,b+1)$ and $\min(g,b+1)$ at the end of the portion, retaining $A$ separately. The three other bits test $2H\le T$, $L+H\le T$ and $2L\le T$. Counts only increase when extending a suffix to the left. Throughout the forward evaluation $r$ plus the remaining portion volume is at most $b$. Consequently a clipped count above $b$ cannot change either inequality. The inductive proof is \code{fold\_agree}, with the semantic conclusion in \code{soundKey}.
+\newpage
+\sect{3\quad Search and lookup cost}
+\lab{Online cache} Each version keeps a sparse list across all levels. The entries are keyed by the packed step sequence and the respective parameters. A miss computes an answer and a hit returns it directly. Key injectivity preserves the invariant that a stored answer agrees with execution on any packet at that address.
+
+\lab{Theorem} For either version and every $b\ge0$, the search \code{memoSearch} returns the complete threshold and Boolean transcript of the packet optimizer and the exact minimum feasible pair threshold. Its number of requests is at most $5w$. Its executable sparse cache makes at most $75N$ address comparisons, counting one comparison of two address pairs as one unit.
+
+\lab{Proof} The exit laws and fallback correctness give equality at each decision, regardless of the current valid cache. Induct on the remaining search depth, then on the remaining levels. Each of the $w$ levels uses at most five decisions. After $q$ requests there are at most $q$ entries and at most $q^2$ comparisons. Scanning any prefix on the next lookup preserves the latter invariant since $q^2+q\le(q+1)^2$. The lookup function returns its own comparison count. For $j\ge0$, induction gives $(j+1)^2\le3\cdot2^j$ using $2j+3\le3\cdot2^j$. With $j=\lfloor\log_2 N\rfloor$, the count is at most $25w^2\le75N$. The Lean statements are \code{verified} and \code{actual\_prices}.
+
+\lab{One-word keys} The address has two components less than $2^{46b+208}$ and $2^{12b+1}$. Placing the second component in the low bits takes $58b+209$ bits in total. For $w\ge512$ choose $b=\lfloor w/512\rfloor$. The address then fits in a single $w$-bit word. Theorems \code{packed\_address} and \code{narrowProbe\_eq} prove collision freedom and equality of the lookup result and comparison count after replacing every address with its bit vector. With $q$ requests the key volume $qw$ is at most $15N$. Thus comparisons plus one full key width per request are at most $90N$. This allowance measures comparisons and bits, not elapsed time.
+
+\lab{Limits} The tests deliberately use other capacities to exercise transitions on small inputs. The executable uses pairs of address components. The bit-vector theorem proves the replacement for lookup. Level construction, inspecting the remaining suffix, executing the fallback, key generation, memory access and tree reconstruction still need a combined time proof. The lower bound for repeated rebuilding in the other supplement concerns a different rounding algorithm.
+
+\lab{Checks} An independent audit compares the full adaptive trace with the earlier Lean solver and checks the optimum and its predecessor when positive by explicit matching. Across 4,799 inputs there were 90,550 decisions at each tested capacity. Zero capacity forces the ordinary decision. The test uses capacities unrelated to the asymptotic width requirement.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$b$ & Requests & Hits & First exits & Later exits & Early failures\\
+\midrule
+1 & 28,015 & 21,013 & 28,015 & 0 & 0 \\
+3 & 56,897 & 40,303 & 51,617 & 0 & 1,060 \\
+8 & 70,676 & 43,353 & 61,594 & 66 & 4,970 \\
+32 & 71,443 & 43,644 & 62,060 & 76 & 5,032 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Hits refer to reuse in the whole-portion version. First exits count successes of the earlier first-exit test. Later exits count the additional positive bypasses. Each failure is a definitive negative result. These decision counts do not measure runtime.
+
+\lab{Targeted test} Write $I_a$ for an independent set and $K_d$ for a clique. On $I_4\vee (I_1\cup (I_1\vee (I_1\cup K_{12})))$, capacity 32 gives 23 decisions. Two succeed on the first exit, seven succeed later, nine fail inside the portion and five require fallback. The pair limit is 19.
+\end{document}

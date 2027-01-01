@@ -4,6 +4,34 @@
 
 The preprint combines the structural classification, sharp loss for quasi-stars, spider extension, packed algorithm, exact witness construction and engineering audit. It supersedes the earlier descriptions for the current solver. The problem is minimum spanning-tree congestion on simple, unweighted, connected graphs given a valid compact decomposition. The word-RAM result concerns a family of machines with logarithmic word size. The C++20 solver implements finite widths and input guards.
 
+## Generated mixed-price portions at the root · 1 January 2027
+
+[Three-page supplement](Root.pdf) · [TeX](Root.tex) · [Lean replay](root.log) · [Comparison at five capacities](root-audit.log) · [Later-exit regressions](chain-audit.log)
+
+The packet-price optimizer now builds a legal bounded portion at an eligible root, consults an online cache shared across levels and can return either decision directly. With empty initial supply, every join in this portion contributes partners of a single support T − H. After each successful continuation, the remaining partners still have that support. This permits an exact test at **every exit** in the portion. The proof allows either order of the two prices and ties. Once the portion runs out the program falls back to the verified decision on the original compressed code.
+
+There are two selectable paths. The first derives the nine bands and eighteen color registers for the earlier clipped transition. It uses only a certified first exit. The second uses the common support invariant instead, with two clipped suffix counts and four bits in addition to the step sequence. Neither requires a supplied window, histogram, validity proof or cost trace from the caller.
+
+| Lean proof | What it checks |
+| --- | --- |
+| [RootWindow](RootWindow.lean) and [RootPacket](RootPacket.lean) | Construct the band projection and legal volume-bounded steps. The first join's test equals the matching condition. |
+| [RootSupply](RootSupply.lean), [RootFold](RootFold.lean), [FlowKey](FlowKey.lean) | Pay with identical supports, account for each continuation and prove both terminal decisions after clipping. |
+| [RootMemo](RootMemo.lean), [RootSearch](RootSearch.lean) | Generate the keys online and preserve the entire adaptive packet transcript and optimum at any capacity. |
+| [RootBill](RootBill.lean), [KeyBill](KeyBill.lean) | At most 5w requests and 75N key comparisons in the actual sparse lookup. At w ≥ 512 with b = ⌊w/512⌋ the paired address fits one word. A BitVec lookup preserves the returned answer and exact comparison count. |
+
+**The complete word-RAM bound remains open.** The new results apply at the root. The implementation still inspects the suffix to prepare each key and may fall back to a full decision. The most useful extension would maintain summaries across levels and handle an interior portion entered with several distinct support values. That needs a projected state and a verified return to the full histogram. The rebuilding lower bound below applies to a separate optimizer.
+
+~~~sh
+bash check-root.sh /tmp/stc-root
+bash check-dyadic.sh /tmp/stc-reference
+python3 audit_root.py /tmp/stc-root /tmp/stc-reference 10 96
+python3 audit_chain.py /tmp/stc-root /tmp/stc-reference
+printf 'M8 V V U V V J V V J U J\n' | /tmp/stc-root
+tectonic Root.tex
+~~~
+
+The CLI accepts a capacity such as `8` for first-exit testing or `M8` for the entire root portion. Zero forces the baseline. The output gives pair threshold, requests, misses, bypassed decisions, requests containing a union, key comparisons and early negative answers. The remaining entries give level, threshold and Boolean answer. The audit chooses capacities independently of word size to exercise nontrivial portions on small graphs.
+
 ## Cached jumps and a verified rebuilding obstruction · 1 January 2027
 
 [Five-page supplement](Jump.pdf) · [TeX](Jump.tex) · [Lean replay](jump.log) · [Search comparison](jump-audit.log) · [Adaptive rounding tests](phase-audit.log)
