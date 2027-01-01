@@ -1,0 +1,11 @@
+# H67 circular altitude: exact graph reduction
+
+[Immutable source manuscript](https://github.com/blakestone-x/math/blob/e55a57f1d832e846264fdfe4734097d726ad97ea/Graph-Theory/CameronBamberg-CircularAltitude-CompleteFixedThresholdAndEqualityComplexity-TwoConnected-H67-20270101/paper.md), especially Sections 2, 5 and 6.
+
+The Lean model uses actual Mathlib SimpleGraph and Colorable. The definition of AltLE represents a cut of a circular order by an injective natural-number rank, with monotonic cycles represented as strictly rank-increasing closed adjacency chains, including the two-vertex edge convention. The definition HighGirth is the ordinary bound for simple cyclic vertex lists of length at least three (distinct vertices, adjacent successive vertices and closing edge).
+
+The 71 declarations prove the literal color-to-altitude bound; the edge-deleted critical template forces equal endpoint colors; the private terminal network preserves k-colorability, gives a k+1-color cap and preserves the specified girth. The graph uses two independent networks per unoriented input edge, one per directed incidence; this variant avoids choosing edge orientations and preserves the same reduction. The proof of girth preservation extracts a private run in a cyclic ordering, shows all its private vertices belong to one fixed network, and constructs a simple cycle in the template. The actual edge-amalgamation with a clique has altitude exactly its clique size when the original altitude is at most two.
+
+The main theorem H67.final_exact_reduction states that for any finite input graph G and finite template L with an edge xy, girth at least g>k+1, not k-colorable but k-colorable after deleting xy, the actual output J has AltLE J n iff k≤n, J is k-colorable iff G is, and J is (k+1)-colorable. The final shared edge premise is explicit. This proves the novel mathematical reduction underlying the chromatic equality classification. The graph's two-connectedness, classical existence of the critical template, computational classes, running times, join results and the complete remaining promise cases are prose-only.
+
+Run bash build.sh with MATHLIB_ROOT at Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2 and LEAN_BIN at Lean 4.30.0-rc1. It checks all source modules and separately imports every named declaration for a matched standard-axiom report.
