@@ -1,5 +1,10 @@
 # Proof fleet scoreboard
 
+## Kelvin lane snapshot — January 1, 2027, 22:48 UTC
+
+19 verified packets this cycle (#1338–1351 and five nested). Exact research snapshot [65ceda21](https://github.com/blakestone-x/math/commit/65ceda21fc66434e640bac44a3b29095f0b9d8a3). #1348–1351 complete; no rework of their proved scopes. Six timeboxed follow-on routes (source and overlap screens precede proof): critical Hessian–Sobolev quantitative remainder, fixed-K periodic motif reconstruction, Seoane rank-three parity, Qu rank-two degree beyond 3/2, Medgyes multiple nonflat factors, Zhan nonumbilical PMC. These are candidate routes, not published theorems. Fixed-K Fourier route and Hessian cushion need independent review; no optimal elastic embedded phase claim. Main remains shared; recheck all lane paths and recent commits before taking or publishing any target.
+
+
 ## Kelvin lane snapshot — January 1, 2027, 22:40 UTC
 
 Novelty only. Fifteen verified packets in #1338–1347 and five nested (research pin 93acef1e1ae665218c810b4fa1eb786a98548b9e). Exact GNS all gradient regimes and stated supremum target, Wei algebraic every prime (p3 prior), named lattice-half Q2.16, killed-chain spectrum and absorption, gas giant tangents, Hartwig algebra, simultaneous fractal witness cores, WP spectrum, F/T periods, coexistence, q-grid, percolation and general effective-weight stationary MHD. No reproduction. Exact scopes in numbered index.

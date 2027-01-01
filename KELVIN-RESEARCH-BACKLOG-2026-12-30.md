@@ -1,3 +1,20 @@
+## Frontier update — January 1, 2027, 22:48 UTC
+
+The prior ranked targets Naik, Conti (free joint law and sufficient embedded phase only), Gutiérrez, and Brown composite cyclic are released as #1349, #1351, #1348, #1350 respectively. Only new residual questions remain. Next high-value queue; scores in preceding inventory apply to corresponding unsolved scope, not success probabilities:
+
+1. Qu exact sharp unrestricted rank-two degree (beyond existing 3/2 upper): residue sign control or constructive rational recurrence.
+2. Hessian–Sobolev critical quantitative nonattainment/remainder on all strict admissible domains: candidate exterior cushion with exact Wolff potential, pending prior and independent review.
+3. Medgyes several nonflat large polygon factors: structural exact upper beyond current signed/flat scope.
+4. Seoane–Sepúlveda rank-three parity: higher relation-kernel, no finite-scan escalation.
+5. Zhan nonumbilical PMC fixed-Clifford remaining cases.
+6. Garber–Virk–Zava fixed-K periodic point sets: candidate short-dual Fourier phase reconstruction; positive Hilbert embedding open.
+7. Kantarcı Oğuz–Sagan universal primitive Markov denominator (not a bigger finite search).
+8. Conti–Maggi sharp physical confinement gap h/R~η^3 vs sufficient η^11; no duplicate free phase.
+9. Freeman seven-vertex global area, nonantipodal and narrow-gap branches only.
+10. Emde–Boas homocyclic rank-three residual, arbitrary matching deficits; no rerun prior flags.
+
+All routes are provisional, require actual prior-art/registry and full current canonical resolution check, then independent verification. Do not publish speculative proofs or already-established exact results.
+
 ## Frontier checkpoint — January 1, 2027, 22:40 UTC
 
 Routing scores (significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5) not probabilities. Current exact numbered and nested releases supersede completed scopes, older >50 inventory below preserved. Actual source/prior gates override ranking.
