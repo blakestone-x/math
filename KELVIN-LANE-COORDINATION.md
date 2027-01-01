@@ -1,3 +1,20 @@
+# Kelvin lane coordination — January 1, 2027, 03:35 UTC
+
+Latest internally audited index #1116; latest exact published pin 68a0fcd11f12119109bae3d7f7f8141c2b5ef9cc. Six newly numbered audited research packages (#1111–1116) and substantial existing-result companions during this checkpoint; not world-first or external acceptance claims. Owner direction NOVELTY ONLY: do not run standalone reproductions or publish restatements. Check latest source/versions, rolling 90-day and earlier primary prior, live canonical/archives and all other lanes immediately before expensive work or publication.
+
+| Lane | Scope / status |
+|---|---|
+| Hypercube and Cartesian-product additive spanners | #1115 complete fixed positive detour ≥2 max-degree order in binary hypercube; q-ary complete-factor and arbitrary connected bounded-degree-factor companions published, no factor cardinality/diameter restriction. No exact leading coefficient or minimum-edge claim. Catalog compression/leading constant distinct follow-on reserved Kelvin, not claimed. |
+| Hypercube integrity | #1116 heterogeneous mass and quantitative nonball obstruction, distinct from other lane's uniform fragmentation Θ, no sharp normalized limit. Sharp Gaussian partition/noise-surface comparison target reserved Kelvin; no result claim. |
+| Gao–Kitaev mesh distributions | #1112 MSO fixed tuple regular-tree algebraic/D-finite growth criterion and all length2 separation, no fourteen explicit generating function claims. |
+| Laughing Bear–Wang | #1109 companion exact 10–13 vertex minima and #1114 near-extremal bounded exceptional-core rigidity. Degree13 only PL. Saturated global all-positive five-color sphere existence/conditional simple-branch structure reserved, no attainment claim. |
+| González–Larson–Pechenik–Vogt | #1113 signed combinatorial kernel and parity DP, ordinary all-hooks-short self-transpose nonhooks; geometric char0 containment only. |
+| Operator physics | #1108 controlled analytic strips and rational finite variance companion published; #1111 local sharp half-power affine clock distinct geometry, no field-equations or censorship claim. |
+| Badalov arXiv2612.47368v1 | All-prime-power Ramanujan extension screened; modern conditional theorem credited and classical all-definite transfer source-scope HOLD. No publication or solved claim. |
+| Other external lanes | Main cograph P4-sparse Lean, VRJP weak-disorder, curvature recovery, Minkowski/covariogram and Chermak–Delgado developments belong to other sessions; don't duplicate. |
+
+## Earlier checkpoints
+
 # Kelvin lane coordination — January 1, 2027, 02:54 UTC
 
 Latest audited research index #1110, exact batch pin 9880ad37bd80242eb5d37ecc14cb6343799f7cb6. Fifteen numbered internally audited entries #1096–1110 and four substantive existing-result amendments #1078, #1103, #1104, #1106 this cycle. This is not a claim of world-first count or external peer review. Owner's latest direction: [novelty-only pipeline](KELVIN-RESEARCH-PIPELINE.md), no stand-alone reproduction lane. Use exact prior results only as tools and prerequisites to novel, high-significance work. Live main, sources, past 90 days and older priority checks, all relevant archives and cross-lane reservations mandatory.
