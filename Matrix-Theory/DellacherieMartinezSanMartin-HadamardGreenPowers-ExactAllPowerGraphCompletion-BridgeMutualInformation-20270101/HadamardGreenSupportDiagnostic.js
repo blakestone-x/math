@@ -1,0 +1,8 @@
+// Standalone exact graph-support check. Node >=18.
+function det(a){const n=a.length;if(!n)return 1n; if(n===1)return a[0][0];let z=0n;for(let j=0;j<n;j++){const b=a.slice(1).map(r=>r.filter((_,k)=>k!==j));z+=(j&1?-1n:1n)*a[0][j]*det(b);}return z;}
+function adj(a){let n=a.length;return Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>((i+j)&1?-1n:1n)*det(a.filter((_,k)=>k!==j).map(r=>r.filter((_,k)=>k!==i)))));}
+function reach(g,i,j,blocked=-1){let s=new Set([i]),q=[i];for(let x of q){for(let y=0;y<g.length;y++)if(y!==blocked&&g[x][y]&&!s.has(y)){s.add(y);q.push(y);}}return s.has(j);}
+function check(g,variant){const n=g.length, m=g.map((r,i)=>r.map((v,j)=>i===j?BigInt(5*n+1):v?-BigInt(1+(variant?(17*i+11*j)%4:0)):0n));const A=adj(m);if(det(m)<=0n)throw Error('not M');
+for(let a of [2n,3n]){let V=A.map(r=>r.map(v=>v**a));if(det(V)<=0n)throw Error('powered det');let B=adj(V);for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j){let yes=reach(g,i,j);for(let k=0;k<n;k++)if(k!==i&&k!==j)yes&&=reach(g,i,j,k);if(yes?B[i][j]>=0n:B[i][j]!==0n)throw Error('support mismatch '+JSON.stringify([g,variant,String(a),i,j,String(B[i][j]),yes]));checks++;}}}
+let checks=0,graphs=0;for(let n=2;n<=4;n++){let pairs=[];for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(i!==j)pairs.push([i,j]);for(let mask=0;mask<2**pairs.length;mask++){let g=Array.from({length:n},()=>Array(n).fill(false));pairs.forEach(([i,j],b)=>g[i][j]=!!(mask&(1<<b)));for(let v=0;v<2;v++){check(g,v);graphs++;}}}
+console.log(JSON.stringify({status:'PASS',weighted_graph_instances:graphs,offdiagonal_sign_checks:checks,powers:[2,3],sizes:[2,3,4]},null,2));
