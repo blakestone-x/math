@@ -6,3 +6,6 @@ The source characterization, homogeneous Cantor examples, and earlier sharp entr
 
 Build: pdflatex paper.tex (twice for references).
 
+## Continuous sections and all-flat critical sets
+
+[This companion](continuous-README.md) proves for every admissible compact nowhere-dense scalar value set a continuous inverse-Hölder section with compact null image, and exact realization where every critical point is flat through order k. At β≥n, nowhere-denseness is automatic. [PDF](continuous-paper.pdf) · [TeX](continuous-paper.tex) · [verification](continuous-VERIFICATION.md). No general interval-containing subcritical or vector critical-value claim.
