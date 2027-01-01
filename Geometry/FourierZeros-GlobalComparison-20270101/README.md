@@ -2,6 +2,8 @@
 
 1 January 2027 · Blake Stone math repository · AI-assisted research with Codex
 
+**[Complete paper, PDF](manuscript/review.pdf)** · [LaTeX and figure sources](manuscript/README.md) · Includes the quantitative stability estimate and the prerequisite arguments.
+
 **Theorem (proposed computer-assisted proof).** Let $K\subset\mathbb R^2$ be a convex body symmetric about the origin, of area $\pi$. For $e_\phi=(\cos\phi,\sin\phi)$ put
 
 $$

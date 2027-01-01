@@ -2,6 +2,8 @@
 
 1 January 2027 · Blake Stone math repository · AI-assisted research with Codex
 
+**[Complete paper, PDF](../FourierZeros-GlobalComparison-20270101/manuscript/review.pdf)** · [LaTeX and figure sources](../FourierZeros-GlobalComparison-20270101/manuscript/README.md) · Includes the quantitative stability estimate and the prerequisite arguments.
+
 **Proposed theorem.** Let $K$ be an origin-symmetric convex body of area $\pi$ in the plane, and let $P$ be a regular dodecagon of area $\pi$ centered at zero. With $\kappa$ the first real Fourier zero distance in angular frequency units, put $k=\kappa(P)$ and $h_K=\min_{\alpha} d_H(K,R_\alpha P)$, using Hausdorff distance and rotations. Then
 
 $$
