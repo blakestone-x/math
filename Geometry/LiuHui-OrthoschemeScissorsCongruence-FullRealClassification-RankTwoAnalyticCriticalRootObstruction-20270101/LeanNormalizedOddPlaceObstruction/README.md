@@ -1,0 +1,13 @@
+# Lean: literal odd-place valuation obstruction (Observation 1 and Lemma 4)
+
+Source: Blake Stone, *The only rectangular 3-orthoscheme scissors-congruent to a cube is the equal-step orthoscheme*, §2 Observation 1 and §4 Lemma 4, immutable [paper](https://github.com/blakestone-x/math/blob/ce64aa2eaa84e385bd34f45185ff89cb86ac28d4/Geometry/LiuHui-OrthoschemeScissorsCongruence-FullRealClassification-RankTwoAnalyticCriticalRootObstruction-20270101/paper.md), SHA256 28a4285a4be645f86ad557df84b99568e99cbc31f23c27922401f36a62c84a31.
+
+The proof uses the actual Mathlib additive valuation `AddValuation K (WithTop ℝ)` and finite real value at nonzero elements. It proves (8), the weighted root-phase equation (7), both-nonzero impossibility and both other cases of Observation 1. The actual trig identity (6), ratio formulas (22), and norm identities (24) are all proved.
+
+`odd_place_norm_obstruction` proves the exact Lemma 4 inequality for arbitrary characteristic-zero field K with square-root element u, all indicated denominator/norm nonzero conditions, a valuation with v(2)=v(a)=v(d)=0 and v(c)≥0, and (6),(7). It does not require choosing a particular square-root sign or invoking Hensel: when v(N_c)>2v(c), v(u)=v(c) and the two terms u±c must have minimum value v(c), as their sum is 2u. This gives the absolute quotient magnitude directly. The same reasoning shows the impossible equal-magnitude valuation for z.
+
+`integer_slice_odd_place_bound` specializes to the actual positive integers A,C,D with A²+C²<D², B=√(D²−A²−C²), and the actual rational weighted angular sum (4), using an actual additive valuation on ℂ satisfying the stated odd-place normalization on 2,A,D and nonnegative value on C. It proves v(D²−A²)≤2v(C). The existence/extension of a specific p-adic valuation to this field is not formalized; the theorem holds for every valuation satisfying the explicit conditions. The shared-prime Lemma 5 and binary cases of the integer slice remain separate inputs.
+
+Dependency manifests: 43 baseline declarations SHA256 6e7d50d0688bbeae0a4554edf4e6859ad79492f3232705b9b3ccb735fcf4f515, 36 rank-two SHA256 cbcfd16074ef0ca05a250301c922ab9d7deb1d4ae42d4e63d0a707747f34898e, 22 literal Dehn/integer reduction SHA256 b7d625331e55a6bbfcf0aea147a7fb57029824d0cea2c1f4336ff96fa846258e. These immutable dependencies are checked and freshly built, followed by 36 new declarations and separate fresh-import replay.
+
+Pinned Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Set MATHLIB_ROOT and LEAN_BIN; use LEAN_BASE, LEAN_RANKTWO, LEAN_DEHN to specify dependency directories if different from the adjacent defaults.
