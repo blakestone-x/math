@@ -9,3 +9,7 @@ Build: pdflatex paper.tex (twice for references).
 ## Continuous sections and all-flat critical sets
 
 [This companion](continuous-README.md) proves for every admissible compact nowhere-dense scalar value set a continuous inverse-Hölder section with compact null image, and exact realization where every critical point is flat through order k. At β≥n, nowhere-denseness is automatic. [PDF](continuous-paper.pdf) · [TeX](continuous-paper.tex) · [verification](continuous-VERIFICATION.md). No general interval-containing subcritical or vector critical-value claim.
+
+## Arbitrary Euclidean value dimension and flat images
+
+The [multidimensional theorem](multidimensional-README.md) characterizes all compact subsets of R^m admitting bounded injective inverse-β-Hölder maps into R^n (m≥1, n≥2, β>1), by fixed-dyadic and intrinsic probability energy. It gives an exact compact flat-image characterization for vector-valued maps including the Lipschitz endpoint. [PDF](multidimensional-paper.pdf) · [TeX](multidimensional-paper.tex) · [verification](multidimensional-VERIFICATION.md). No continuity of the injection itself or full rank-deficient critical-value theorem is asserted.
