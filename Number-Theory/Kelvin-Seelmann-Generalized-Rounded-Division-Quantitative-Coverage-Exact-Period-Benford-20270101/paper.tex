@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N}
+\title{Quantitative coverage and exact commensurate periods for generalized rounded-division greedy sequences}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+Start at one. Given integers \(a,b\ge2\), repeatedly replace the current
+integer \(x\) by \(\lceil x/a\rceil\) if that value is new, and otherwise
+by \(bx\). For multiplicatively independent \(a,b\), we give an explicit
+first-coverage bound in terms of one continued-fraction denominator of
+\(\log_a b\); in particular the first \(N\) integers occur within
+effectively polynomially many steps for each fixed pair. The endpoints
+immediately before multiplication are equidistributed modulo logarithmic
+scale, with a quantitative discrepancy bound. For multiplicatively
+dependent pairs, writing \(a=d^u,b=d^v\), with coprime positive \(u,v\),
+we prove that the exponents of \(d\) form a permutation of the
+nonnegative integers satisfying the exact recurrence
+\(e_{n+u+v}=e_n+u+v\) from the start. The earlier qualitative ancestor-tree
+and rotation arguments are credited explicitly.
+\end{abstract}
+
+\section{Results and antecedents}
+For \(a,b\in\N\), \(a,b\ge2\), define \(s_1=1\); writing
+\(S_n=\{s_1,\ldots,s_n\}\), set
+\[
+s_{n+1}=\begin{cases}
+\lceil s_n/a\rceil,&\lceil s_n/a\rceil\notin S_n,\\
+bs_n,&\lceil s_n/a\rceil\in S_n.
+\end{cases}
+\]
+The original division-by-two, multiplication-by-three question was
+posed by David Seelmann in 2016 \cite{thread}. In the same thread,
+doraki697 gave the qualitative ancestor-tree no-repeat and logarithmic
+rotation surjectivity arguments; Leif3 asked about arbitrary divisors
+and multipliers. OEIS A268642 records the original sequence and its
+generalization \cite{oeis}. The present paper credits these qualitative
+arguments and does not claim a new solution of the original special
+case. The contributions are the explicit finite-prefix estimate,
+polynomial coverage consequence, exact commensurate period, and
+quantitative endpoint equidistribution. All constants in asymptotic
+statements may depend on the fixed pair \(a,b\).
+
+\begin{theorem}[Quantitative first coverage]\label{th:coverage}
+Every term of the sequence is distinct. If \(\alpha=\log_a b\)
+is irrational, let \(N\ge2\) and let \(q\) be the first denominator of
+a continued-fraction convergent of \(\alpha\) satisfying \(q\ge32N\log a\).
+Put
+\[
+ W=\lceil128N\log(128Nq)\rceil,\qquad L=Wq.
+\]
+Every integer from \(1\) to \(N\) occurs by sequence index
+\[
+ \left\lceil 1+L\left(1+\frac{\log b}{\log(3/2)}\right)\right\rceil.
+\]
+In particular this is a permutation of \(\N\). For fixed
+multiplicatively independent integer \(a,b\), the first-coverage index
+is \(O_{a,b}(N^{\kappa+1}\log N)\), where \(\kappa<\infty\)
+is an effectively computable logarithmic-form exponent.
+If \(\mu(\alpha)\) is the irrationality exponent, the index is
+\(O_{a,b,\epsilon}(N^{\mu(\alpha)+\epsilon})\) for every \(\epsilon>0\).
+\end{theorem}
+
+\begin{theorem}[Exact commensurate period]\label{th:period}
+If \(\alpha\) is rational, there are unique integers \(d\ge2\),
+coprime positive \(u,v\) with \(a=d^u,b=d^v\). Write
+\(s_n=d^{e_n}\). The first \(u+v\) exponents are a permutation of
+\(0,\ldots,u+v-1\), and
+\[
+ e_{n+u+v}=e_n+u+v\qquad(n\ge1).
+\]
+Thus the range is precisely the powers \(d^j\), \(j\ge0\).
+\end{theorem}
+
+\begin{theorem}[Endpoint discrepancy]\label{th:discrepancy}
+Assume \(\alpha\) irrational. Enumerate the values immediately
+before multiplication by \(x_0,x_1,\ldots\), starting with \(x_0=1\).
+Write \(u_i=\log_a x_i\bmod1\).
+For every nonzero integer \(h\) and \(L\ge1\),
+\[
+\left|\sum_{i=0}^{L-1}e^{2\pi i h u_i}\right|
+ \le \frac{2+4\pi |h|H_L/\log a}{4\|h\alpha\|},
+\qquad H_L=\sum_{j=1}^L j^{-1}.
+\]
+These angles are uniformly distributed. If
+\(\|h\alpha\|\ge c|h|^{-\kappa}\) for \(h\ne0\), their arc
+discrepancy is
+\(O_{a,b}((\log L/L)^{1/(\kappa+2)})\) as \(L\to\infty\).
+In particular the endpoints obey Benford's law in base \(a\).
+\end{theorem}
+
+\section{Ancestor trees and finite-prefix exclusion}
+For each \(m\ge1\) put
+\[
+ T(m)=\{z\ge1:\lceil z/a^j\rceil=m\text{ for some integer }j\ge0\}.
+\]
+Repeated ceilings compose: \(\lceil\lceil z/a\rceil/a\rceil
+=\lceil z/a^2\rceil\), as is immediate by comparison with integral
+multiples of \(a^2\). At depth \(j\), the integers in the tree are
+those in \((a^j(m-1),a^jm]\).
+
+For \(m>1\), first entry into \(T(m)\) is necessarily by multiplication:
+a preceding division would have its parent already in the tree.
+After that first entry, the greedy rule continues the strictly
+decreasing descent through \(m\) before another multiplication,
+because all descent values to \(m\) are still unseen. For \(m=1\)
+the target is visited at the first term.
+
+Suppose before the first repeat the current value is \(x\), and
+\(bx\) has occurred earlier. The first entry into \(T(bx)\) arose
+from multiplication at an earlier \(y\), with
+\(\lceil by/a^j\rceil=bx\) for some \(j\ge0\). It follows that
+\[
+ a^j(x-1/b)<y\le a^jx,
+\]
+which places \(y\) in \(T(x)\). The first entry into this tree
+forced \(x\) to occur before any later multiplication from \(y\).
+This contradicts the current first occurrence of \(x\).
+The fallback multiplication therefore cannot repeat an earlier term;
+the division step explicitly checks for repeats. Induction proves
+distinctness for every index. Multiplications occur infinitely often,
+since a run of divisions strictly decreases until it stops.
+
+A useful strengthened finite-prefix observation is that if a prefix
+ends immediately before a multiplication and \(m\) is not yet visited,
+then none of the pre-multiplication endpoints in the prefix belongs
+to \(T(m)\). First entry into that tree forces a complete descent
+through \(m\) before the next multiplication. An arbitrary final
+position along an unfinished descent would not suffice.
+
+\section{Rounded rotation and harmonic drift}
+Between successive pre-multiplication endpoints \(x_i,x_{i+1}\),
+one multiplication occurs followed by \(k_i\ge0\) divisions.
+Thus
+\[
+ x_{i+1}=\lceil bx_i/a^{k_i}\rceil.
+\]
+Since all endpoints are distinct and \(x_0=1\), we have \(x_i\ge2\)
+for \(i\ge1\). Taking logarithms gives an exact circle relation
+\[
+ u_{i+1}=u_i+\alpha+\varepsilon_i\bmod1,\quad
+ \varepsilon_i=\log_a\frac{x_{i+1}}{bx_i/a^{k_i}}\ge0 .
+\]
+The denominator inside the logarithm is strictly greater than
+\(x_{i+1}-1\). Hence
+\[
+ 0\le\varepsilon_i\le
+ \frac{1}{(x_{i+1}-1)\log a}
+ \le\frac{2}{x_{i+1}\log a}.
+\]
+Distinct positive integer endpoints imply the harmonic bound
+\begin{equation}\label{eq:drift}
+ \sum_{i=0}^{L-1}\varepsilon_i\le
+ \frac{2H_L}{\log a}.
+\end{equation}
+This cumulative bound is stronger than merely observing that
+individual rounding errors tend to zero.
+
+\section{First-coverage proof}
+For irrational \(\alpha\), the selected convergent \(p/q\)
+has coprime numerator and denominator and
+\(|\alpha-p/q|<1/q^2\). Its rational rotation orbit is a
+uniform grid of mesh \(1/q\); the first \(q\) corresponding
+irrational orbit points differ by less than \(1/q\).
+Consequently for any starting angle \(w\) the points
+\(w+j\alpha\bmod1\), \(0\le j<q\), form a
+\(3/(2q)\)-net of the circle.
+
+Assume that \(m\le N\) is unvisited at endpoint \(x_L\).
+Necessarily \(m\ge2\).
+The image \(I_m\) of the open interval
+\((\log_a(m-1),\log_a m)\) on the circle has length
+\[
+ \lambda_m=\frac{\log(m/(m-1))}{\log a}
+ \ge\frac1{N\log a},\qquad \lambda_m\le1.
+\]
+If an integer \(x\ge N\) has its fractional logarithm in \(I_m\),
+then \(a^j(m-1)<x<a^jm\) for an integer \(j\), which cannot
+be negative since \(x\ge N\ge m\). Thus \(x\in T(m)\).
+By finite-prefix exclusion no endpoint \(x_i\ge N\) in the
+prefix through \(x_L\) has angle in \(I_m\).
+
+Partition the \(L=Wq\) transitions into \(W\) consecutive
+windows of \(q\) transitions each. Discard windows containing any
+endpoint below \(N\). Since the endpoints are distinct, at most
+\(N-1\) such endpoints exist and each is in at most two adjacent
+windows; at most \(2N\) windows are discarded. In any undiscarded
+window whose total drift is less than \(1/(8N\log a)\), the first
+\(q\) actual angles are within that drift of the undisturbed
+rotation angles. There is an undisturbed point within \(3/(2q)\)
+of the midpoint of \(I_m\). Its actual point is therefore within
+\[
+ \frac{3}{2q}+\frac{1}{8N\log a}
+ \le \frac{3}{64N\log a}+\frac1{8N\log a}
+ <\frac{\lambda_m}{2}.
+\]
+It belongs strictly to \(I_m\), a contradiction, also when the
+interval projects to the circle minus one point. Every undiscarded
+window must spend at least \(1/(8N\log a)\) drift. Summing disjoint
+transition budgets by \eqref{eq:drift} gives \(W\le2N+16NH_L\).
+Writing \(B_0=128Nq\ge256\), the chosen \(W\) gives
+\(L\le B_0(\log B_0+1)\), hence \(H_L\le1+2\log B_0\).
+This yields
+\[
+ W\le18N+32N\log B_0<128N\log B_0\le W,
+\]
+impossible.
+
+The number of sequence moves through \(x_L\) is \(L+D\),
+where \(D=\sum_{i<L}k_i\). Every division at integer \(z\ge2\)
+produces \(\lceil z/a\rceil\le(2/3)z\), and no division
+occurs at one. Therefore
+\(1\le x_L\le b^L(2/3)^D\), or
+\(D\le L\log b/\log(3/2)\). Adding the initial index proves
+the explicit estimate in Theorem~\ref{th:coverage}.
+
+For the polynomial consequence use the classical effective
+linear-forms-in-logarithms bound \cite{matveev} for fixed \(a,b\):
+there exist effective \(C,\kappa>0\) such that
+\[
+ |q'\log b-p'\log a|
+ \ge C\max(1,|p'|,q')^{-\kappa}
+\]
+for all integers \(p'\), \(q'\ge1\), because multiplicative
+independence makes the linear form nonzero. In particular
+\(\|q'\alpha\|\ge c(q')^{-\kappa}\). The preceding convergent
+\(p'/q'\) has \(q'<32N\log a\) and
+\(|q'\alpha-p'|<1/q\); also \(|p'|=O_{a,b}(q')\).
+Thus \(q=O_{a,b}(N^\kappa)\) and the stated coverage bound follows.
+The preceding denominator exists since the threshold exceeds one.
+By definition of the irrationality exponent, for every
+\(\eta>0\) the same argument works with
+\(\kappa=\mu(\alpha)-1+\eta\), adjusting the constant for finitely
+many denominators and absorbing the logarithmic factor into
+the remaining exponent slack. No uniform exponent for varying
+pairs is asserted.
+
+\section{Exact exponent dynamics in the commensurate case}
+When \(\alpha\) is rational, prime valuation vectors of \(a,b\)
+are proportional, which uniquely gives
+\(a=d^u,b=d^v\) with coprime positive \(u,v\) and integral
+\(d\ge2\). Every term is a power of \(d\): division changes
+\(e\) to \(\max(0,e-u)\), multiplication to \(e+v\).
+Clamp to zero is never taken because zero is already visited.
+No exponent repeats by the ancestor proof.
+
+Let \(X_i\) denote the exponent of pre-multiplication endpoint
+\(x_i\). Then \(X_0=0\) and \(X_i\equiv iv\bmod u\).
+At each completed block, the visited exponents in each residue
+class form an initial arithmetic progression in that class:
+multiplication enters strictly above its previous maximum
+(otherwise a repeat), and the greedy descent fills the interval
+down to one step above that maximum, or down to the least
+nonnegative representative for a new class.
+The first \(u-1\) new classes give \(X_i=iv\bmod u\)
+in the range \(0,\ldots,u-1\), and \(X_u=u\).
+For \(i\ge u+1\), the previous block occupying the same class
+was block endpoint \(i-u\); its maximum entry was
+\(X_{i-u-1}+v\). Hence
+\[
+ X_i=X_{i-u-1}+v+u,\quad
+ X_{i+u+1}=X_i+u+v \quad(i\ge0).
+\]
+The division counts
+\(k_i=(X_i+v-X_{i+1})/u\) have period \(u+1\) in blocks.
+The first \(u+1\) blocks have a total of \(v-1\) divisions
+by telescoping, together with \(u+1\) multiplications.
+Thus the entire move pattern has period \(u+v\) from the start,
+with exponent increment \(u+v\) each period.
+All exponents before the endpoint \(X_{u+1}=u+v\) lie
+between \(0\) and \(u+v-1\): the starts \(X_i\) for \(i<u\)
+are below \(u\), their multiplied values below \(u+v\), and
+\(X_u=u\) multiplies directly to the final endpoint.
+There are \(u+v\) distinct such values. This proves the first-period
+permutation and exact recurrence in Theorem~\ref{th:period}.
+
+\section{Equidistribution and Benford frequencies}
+For \(h\ne0\), put \(z_i=e^{2\pi i h u_i}\),
+\(\lambda=e^{2\pi i h\alpha}\). Then
+\[
+ z_{i+1}-\lambda z_i
+ =\lambda z_i(e^{2\pi i h\varepsilon_i}-1).
+\]
+Sum over \(0\le i<L\), bound the right side by
+\(2\pi|h|\sum_{i<L}\varepsilon_i\), and use
+\(|1-\lambda|\ge4\|h\alpha\|\).
+Equation~\eqref{eq:drift} gives the exponential-sum bound.
+For each fixed \(h\ne0\) this is \(O(\log L)=o(L)\),
+so Weyl's criterion \cite{weyl} gives uniform distribution.
+Erd\H{o}s--Tur\'an's inequality \cite{et} bounds arc discrepancy by
+\[
+ C\left(\frac1{H+1}+
+  \frac1L\sum_{h=1}^H\frac1h\left|\sum_{i<L}z_i\right|\right)
+ = O_{a,b}\left(\frac1H+\frac{H^{\kappa+1}\log L}{L}\right).
+\]
+Choose \(H\asymp(L/\log L)^{1/(\kappa+2)}\).
+A first base-\(a\) digit \(j\in\{1,\ldots,a-1\}\) corresponds
+to the fractional logarithm interval
+\([\log_a j,\log_a(j+1))\), giving limiting frequency
+\(\log_a((j+1)/j)\); fixed initial digit strings are analogous.
+This is a statement about pre-multiplication endpoints in base \(a\),
+not about all intermediate terms or arbitrary other bases.
+
+\section{Scope and reproducible verification}
+The companion integer checker verifies the actual greedy rule,
+finite-prefix ancestor condition, exact rounded blocks and exact
+commensurate periods for all \(225\) pairs \(2\le a,b\le16\),
+using arbitrary-precision integers for sequence values. It is
+a diagnostic rather than a proof of the general bounds.
+Two independent internal mathematical reconstructions checked all
+statements; neither implies formal proof-assistant verification or
+external acceptance. The recent Formal Conjectures PR 13345
+\cite{fc} lists the original OEIS variant; the qualitative source
+argument is older. Focused recent and earlier searches did not
+identify the explicit quantitative coverage, exact general
+commensurate recurrence, or quantitative endpoint discrepancy above,
+but absence from those searches is not a claim of absolute priority.
+No claim is made about the Collatz problem, optimal coverage
+exponents, or uniformity over changing multipliers and divisors.
+
+\begin{thebibliography}{9}
+\bibitem{thread}
+D. Seelmann (original question), doraki697 (qualitative solution),
+and Leif3 (generalization question),
+\emph{Proving a sequence of integers reaches every positive integer},
+Reddit r/math thread, 2016.
+\url{https://www.reddit.com/r/math/comments/44vvkb/proving_a_sequence_of_integers_reaches_every/}
+\bibitem{oeis} OEIS Foundation, Sequence A268642,
+\url{https://oeis.org/A268642}.
+\bibitem{fc} Google DeepMind, Formal Conjectures, PR 13345,
+\url{https://github.com/google-deepmind/formal-conjectures/pull/13345}.
+\bibitem{matveev} E. M. Matveev, An explicit lower bound for a
+homogeneous rational linear form in logarithms of algebraic numbers.
+II, Izv. Math. 64 (2000), 1217--1269.
+\url{https://doi.org/10.1070/IM2000v064n06ABEH000314}.
+\bibitem{weyl} H. Weyl, \emph{\"Uber die Gleichverteilung von Zahlen
+mod. Eins}, Math. Ann. 77 (1916), 313--352.
+\bibitem{et} P. Erd\H{o}s and P. Tur\'an, On a problem in the
+theory of uniform distribution, I and II, 1948.
+\url{https://users.renyi.hu/~p_erdos/1948-02.pdf},
+\url{https://users.renyi.hu/~p_erdos/1948-03.pdf}.
+\end{thebibliography}
+\end{document}
+
