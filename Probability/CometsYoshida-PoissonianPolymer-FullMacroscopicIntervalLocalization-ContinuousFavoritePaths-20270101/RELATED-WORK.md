@@ -1,0 +1,9 @@
+# Related work and scope
+
+The exact preceding result is [Comets–Yoshida Conjecture 3.3.2: full strict free-energy derivative gap](https://github.com/blakestone-x/math/tree/3ab90cadb2dbbfd06636a5512d7c3470383302bd/Probability/CometsYoshida-PoissonianPolymer-Conjecture3-3-2-FullStrictFreeEnergyDerivativeGap-20270101), the immutable primary companion. The present theorem uses its strict outward one-sided derivative gap rather than assuming differentiability.
+
+Original [Comets–Yoshida 1206.1231](https://arxiv.org/abs/1206.1231) establishes mean favorite-path and replica overlap under strict derivative inequality and the original free-energy results; see §3.3. [Comets–Cosco 1805.10899v2](https://arxiv.org/abs/1805.10899v2), Theorem 6.3.1(ii), Eq. (6.3.11), provides the classical Poisson log-partition concentration and §5.5 the earlier mean localization. Both are credited and used directly.
+
+[Li–Sun–Wei–Zhang 2612.47175v1](https://arxiv.org/abs/2612.47175) (Dec. 29, 2026) establishes discrete path lower-tail and finite favorite-path results. The negative-power conditional-overlap weighting and sampling/splicing method are their and Bates–Chatterjee/Bates antecedents. The continuous bridge uses the spatial mesh with positive/negative signed tube-radius inclusion and exact weighted Poisson Palm identity to obtain the corresponding probability and simultaneous macroscopic intervals theorem for the Brownian polymer at all β in the free-energy-gap phase.
+
+No claim of equivalence between martingale strong disorder and free-energy gap is made. The covering paths are deterministic continuous functions selected per environment and horizon, not necessarily Gibbs samples. The result does not imply that two independent replicas necessarily have large overlap with probability tending to one.
