@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[The two closest cuts at row 37](Golden-permutation-patterns/row-37-global/README.md)** · 1 January 2027. The unique greedy A371822 word starts at 9 and inserts 37 between 24 and 16. Two independent counts give 109,992,025,398 nonempty patterns and a margin of 1,046,922. All 666 two-deletion patterns differ, extending the checked range for A371823.
+
 **[Rooted Ising cumulants on arbitrary cactus covers](Mathematical-Physics/Lee-Yang-Cactus-Cumulants-20270101/README.md)** · 1 January 2027. Proposed proof of Watanabe’s rooted cumulant inequality on every cactus at every even order, with strictness in multisheet components. The cycle permutations are unrestricted.
 
 **[First Lee–Yang zero through cycle rank seven](Mathematical-Physics/Lee-Yang-Covers-Rank-Seven-20270101/README.md)** · 1 January 2027. Proposed strict comparison for all nontrivial finite covers in every nonzero nonnegative direction. A three-edge identity rules out adjacent marked sites at a cubic vertex in an extremal counterexample. Two independent graph checks leave no cases. The unrestricted conjecture remains open.
