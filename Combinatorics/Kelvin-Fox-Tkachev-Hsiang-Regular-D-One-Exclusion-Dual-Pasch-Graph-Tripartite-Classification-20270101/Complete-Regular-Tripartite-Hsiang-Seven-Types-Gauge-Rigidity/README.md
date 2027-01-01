@@ -20,3 +20,7 @@ The individual examples, complete Latin classification, binary grid-twist incide
 - `VERIFICATION.md`: independent proof and source review details and novelty limits.
 
 Reproduce the diagnostic with `node checker.js`. The proof itself uses two explicit parity identities, not a finite-search assumption.
+
+## Global high-density tripartiteness
+
+[Read companion](Dense-Collinearity-Graphs-Global-Tripartiteness/README.md): K4-free Hsiang collinearity, exact regular edge codegree; all regular r>5d are tripartite by classical AES/Illingworth plus fiber-size/codegree obstruction, full regular d=1 incidence/gauge classification and global (π,d)=(9,2) exclusion. Source Desargues and graph theorems credited; no lower-density or general nontripartite classification.

@@ -9,3 +9,7 @@ No unrestricted linear-threshold degree result, optimal numerical threshold, or 
 - [Primary source](https://arxiv.org/abs/2612.50866v1)
 - `paper.tex`: complete proofs.
 - `VERIFICATION.md`: independent checks and scope.
+
+## Minimum-degree complete intersection theorem for small linear degree orders
+
+[Read companion](Minimum-Degree-Complete-Intersection-All-Small-Linear-Orders/README.md): For each fixed t, ε>0, some c,K>0, all k≥K, n≥(2+ε)k, 1≤ℓ≤ck, exact maximum minimum ℓ-degree equals the classical size maximum at shifted (n−ℓ,k−ℓ,t), equality precisely full shifted-optimal Frankl families. Exact shifted phase threshold, fixed-t sharp linear range; no uniform-t constant or n−2k=o(k) claim. EKL, Lovász–Kruskal–Katona, AK, Kupavskii ordinary-degree stability and t=1 earlier degree work credited.
