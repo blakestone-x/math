@@ -1,0 +1,13 @@
+# Cameron H52: actual affine counterfamily and arbitrary logarithmic constant
+
+Lean 4.30.0-rc1; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2.
+
+This package formalizes the original mathematical negative answer to Cameron Problem 52 for every logarithmic constant. The group `H52.G F` is a **literal subgroup of permutations of the finite set F × F**, defined by the paper's affine monomial quadratic-character condition. Multiplication and inversion are proved, with no assumed action model. `H52.primitive` proves Mathlib's `MulAction.IsPreprimitive` for every finite field of characteristic other than two, including F3, by a uniform block argument: the regular full-support orbit yields a nonzero axis vector by subtraction, and axis transitivity fills both axes. `H52.rank_three` and `H52.not_two_transitive` give the exact stabilizer-orbit characterization and witnesses. `H52.minimum_base_two` proves the actual pointwise-base minimum is two; `H52.orbit_distance` identifies stabilizer orbit separation with the two-coordinate Hamming distance.
+
+The direct finite lower bound `H52.separation_lower` is stronger than the elementary neighborhood bound in the manuscript: any separating landmark set has at most one empty row, hence cardinality ≥ |F|−1. This suffices for a square-root order lower bound in degree n=|F|². `H52.arbitrary_constant_false` goes beyond a conditional asymptotic argument, constructing a prime p≥3 for each real constant C and proving that every separating set in the actual primitive, non-2-transitive base-two permutation group on (ZMod p)² exceeds 2 C log(p²). No external mathematical hypotheses.
+
+The parent paper also gives the classical exact square Hamming metric-dimension value floor((4q−2)/3), credited to Cáceres et al. and Bailey–Cameron; this exact formula and solvability/cardinality of the affine group itself are not formalized in this packet. The scope is the complete historical inequality disproof and the elementary square-root separation lower bound, not the classical sharp metric-dimension formula.
+
+Reproduce from a clean checkout with `MATHLIB_ROOT` pointing to the pinned Mathlib and `LEAN_BIN` to Lean 4.30.0-rc1: `bash build.sh`. The script checks exact source hashes, builds each module in a fresh temporary directory, independently imports the final module, and compares 54 source and 54 fresh-import axiom reports; only standard Lean axioms are permitted.
+
+Parent paper: [H52 manuscript](https://github.com/blakestone-x/math/tree/d00797a8f9873a1b52770ab2f61fbe4440f8d965/Combinatorics/Cameron-PrimitiveSeparationNumber-BaseTwoSquareRootGap-AffineMonomialHamming-H52-20270101).
