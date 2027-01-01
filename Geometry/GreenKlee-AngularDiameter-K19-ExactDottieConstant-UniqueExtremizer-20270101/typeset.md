@@ -160,33 +160,46 @@ B'&=-r(\psi)\sin\theta-r(\theta)\cos\theta
 =-4\sin\theta\cos\theta=-2\sin(2\theta).
 \end{aligned}
 \]
-Since the formulas join at \(\sin(2\tau)=a_*,\,\cos(2\tau)=b_*\), they give exactly (11). Consequently the chord for every perpendicular pair of supporting normals has length one: for the first angular sector this is (11), and any quarter-turn pair is equivalent to one of these by coordinate reflections and possibly swapping endpoints. At the ends of the sectors this follows from continuity. There is only one support point for each normal, as just verified. Thus \(M=1\).
+Since the formulas join at \(\sin(2\tau)=a_*,\,\cos(2\tau)=b_*\), they give exactly (11). Thus the perpendicular-normal pairs with one normal in the first quadrant and the larger angle in the second quadrant have chord length one (the whole first quadrant follows by reflection in the vertical-axis normal pairing). The pairs crossing the horizontal axis must be checked separately: for \(0\le\theta\le\pi/4\) and \(\psi=\pi/2-\theta\), their chord components, up to sign, are
+\[
+(\widetilde A,\widetilde B)=(x(\theta)-x(\psi),\,y(\theta)+y(\psi)).
+\]
+For \(0\le\theta\le\tau\) this is \((a_*,b_*)\); for \(\tau\le\theta\le\pi/4\), the explicit moving arc is
+\[
+x(\theta)=\pi/4-\theta+\tfrac12\sin(2\theta),\qquad
+y(\theta)=\sin^2\theta-\sin^2\tau ,
+\]
+and these expressions give
+\[
+(\widetilde A,\widetilde B)=(\pi/2-2\theta,\,b_*).
+\]
+Its length is at most one since \(0\le\pi/2-2\theta\le a_*\), with equality at \(\theta=\tau\). By coordinate reflections and swapping endpoints, every perpendicular-normal pair is equivalent to one of the vertical-axis-crossing or horizontal-axis-crossing pairs considered here. At sector endpoints the formulas hold by continuity. There is only one support point for each normal, as already verified. Consequently all right-angle support chords have length at most one, with equality on the entire first and third starting-normal quadrants, and \(M=1\).
 
 The diameter is at least \(2a_*\) because the two horizontal axis points lie in the body. The proven universal inequality gives the reverse bound \(D\le2a_* M=2a_*\); hence the constructed body attains (2). No unverified assumption that the horizontal chord is the longest is required in this construction.
 
-![The exact extremizer with its diameter and three unit-length chords between orthogonal supporting lines.](dottie-extremizer.png){width=62%}
+![The exact extremizer with its diameter and three sample unit-length chords between orthogonal supporting lines.](dottie-extremizer.png){width=62%}
 
 ## 6. Uniqueness, including nonsymmetric bodies
 
-First suppose a symmetric normalized body attains (2). Then (11) determines, almost everywhere, its quarter-turn support chord vector
+Use the quarter-turn support chord vector, defined for almost every normal angle,
 \[
-d_K(\theta)=p_K(\theta)-p_K(\theta+\pi/2)
+d_K(\theta)=p_K(\theta)-p_K(\theta+\pi/2).
 \tag{12}
 \]
-in the first angular sector. The relation extends to almost all angles by the two reflections and swapping endpoints, precisely as in the construction. It is therefore the same as the chord function of the explicit body from Section 5, and has unit norm almost everywhere.
+For the normalized constructed body it has unit norm on the two open starting-normal quadrants \(I_1=(0,\pi/2)\) and \(I_3=(\pi,3\pi/2)\), as proved in Section 5. It need not have unit norm on the other two quadrants.
 
-We recall an elementary support-function injectivity observation. For any two planar convex bodies, if their quarter-turn chord functions (12) agree almost everywhere, the bodies differ by translation. Let \(h_1,h_2\) be their periodic Lipschitz support functions, \(p_i=h_i u+h_i't\) almost everywhere, and \(w=p_1-p_2\). Chord equality says \(w(\theta+\pi/2)=w(\theta)\) almost everywhere. Distributional differentiation of the support-point function gives
+We first give the exact partial-angle injectivity observation needed here. Suppose two convex bodies \(K_1,K_2\) have identical singleton exposed faces \(\{(a,0)\}\), \(\{(-a,0)\}\) at the horizontal normals \(e_1,-e_1\), and their quarter-turn chord functions agree almost everywhere on \(I_1\cup I_3\). They are then identical. To see this, write \(h_i\) for their periodic Lipschitz support functions, \(p_i=h_i u+h_i't\) almost everywhere, and \(w=p_1-p_2\). Chord equality says \(w(\theta+\pi/2)=w(\theta)\) almost everywhere on \(I_1\cup I_3\). Distributional differentiation of support-point functions gives
 \[
-p_i'=t(\theta)\,(h_i''+h_i)
+p_i'=t(\theta)(h_i''+h_i)
 \tag{13}
 \]
-on the angular circle. The distribution \(h_i''+h_i\) is the finite curvature measure of the convex body (one may also keep it as a distribution in this argument). The formula follows directly by the distributional product rule from \(u'=t,t'=-u\). Thus \(w'\) is parallel to \(t(\theta)\) in the exact distributional sense that \(u(\theta)\cdot w'=0\). Since \(w'\) is quarter-turn periodic, shifting this identity by \(\pi/2\) and using \(u(\theta+\pi/2)=t(\theta)\) gives \(t(\theta)\cdot w'=0\). The two unit vectors form an orthonormal basis at every angle, so the vector distribution \(w'\) is zero. Hence \(w\) is a constant vector \(z\) almost everywhere. Taking the dot product with \(u(\theta)\) gives \(h_1-h_2=z\cdot u\) almost everywhere, then everywhere by continuity. This is exactly translation by \(z\).
+on the angular circle by the product rule and \(u'=t,t'=-u\). In particular \(u(\theta)\cdot w'=0\) on every interval as a distribution. On either \(I=I_1,I_3\), quarter-turn equality of \(w\) identifies the derivative on \(I\) with the pullback of the derivative on \(I+\pi/2\); the identity \(u(\theta+\pi/2)\cdot w'(\theta+\pi/2)=0\) therefore gives \(t(\theta)\cdot w'(\theta)=0\) on \(I\). The two orthogonal relations imply \(w'=0\) on \(I\), so \(w\) is a constant vector almost everywhere there. Quarter-turn equality then makes it the same constant on \(I+\pi/2\). Thus \(w\) equals a constant on the open upper half-circle almost everywhere and possibly a different constant on the open lower half-circle almost everywhere. There is no need to assert distributional periodicity across the intervening endpoints.
 
-This proves that the symmetric extremizer is uniquely the constructed body for the chosen normalization and axes.
+At angle zero each body has the same unique support point \((a,0)\). For angles tending to zero from either side, any selected support points converge to it: by compactness every subsequential limit is a support point at angle zero, hence that singleton. Consequently both constants of \(w\) must be zero. Thus \(p_1=p_2\) almost everywhere, and taking the dot product with \(u\) shows \(h_1=h_2\) almost everywhere, hence everywhere by continuity. This proves the observation.
 
-Finally let any normalized body \(K\) attain (2), and choose its diameter and its symmetric average \(L\) as in Section 2. The average has the same diameter \(2a_*\) and maximum orthogonal chord at most one. The universal lower bound forces \(M(L)\ge1\) and therefore equality, so its quarter-turn chord function is that of the constructed body and has unit length almost everywhere.
+First suppose a symmetric normalized body attains (2). Equation (11) determines its chord vector (12) on \(0<\theta<\pi/4\). Reflection in the vertical axis and swapping endpoints extend this identity to the rest of the first quadrant, and central symmetry extends it to the third quadrant. These are exactly the two active quadrants of the constructed body. Both bodies have identical horizontal diameter support points \((\pm a_*,0)\), as established in Section 2. The partial-angle injectivity observation proves the symmetric equality classification.
 
-For almost every angle, the support functions of all four reflected summands are differentiable at both normals under discussion. At such angles, the quarter-turn chord vector of \(L\) is the arithmetic average of the corresponding chord vectors of the four reflected bodies. These four vectors all have length at most one. Since their average has norm one, strict convexity of the unit disk implies that all four vectors equal that average. In particular the original \(K\) has the exact same quarter-turn chord function as \(L\) almost everywhere. Apply the injectivity observation from (13): \(K\) is a translate of \(L\). With the original centering the axial diameter points already fix this translation. Undoing the scaling and rotation proves the full similarity characterization in Theorem 1, with no smoothness assumption.
+Finally let any normalized body \(K\) attain (2), and choose its diameter and its symmetric average \(L\) as in Section 2. This average has the same diameter \(2a_*\) and maximum orthogonal chord at most one. The universal lower bound forces \(M(L)\ge1\), hence equality; by the symmetric classification \(L\) is the explicit constructed body. For almost every angle in \(I_1\cup I_3\), the support functions of all four reflected summands are differentiable at both normals under discussion. At such angles the chord vector of \(L\) is the arithmetic average of the four corresponding chord vectors, each of length at most one. Since the chord of \(L\) has length exactly one on these active quadrants, strict convexity of the unit disk implies that all four vectors equal their average. In particular \(K\) and \(L\) have identical chord functions on the two active quadrants almost everywhere. Their horizontal diameter support points agree by the diameter-preserving construction. The partial-angle injectivity observation therefore gives \(K=L\). Undoing the scaling and rotation proves uniqueness up to similarity, without a smoothness assumption.
 
 ## 7. Scope and references
 
@@ -207,4 +220,4 @@ p_*(\theta)=\big(\pi/4-\theta+\tfrac12\sin 2\theta,\ \sin^2\theta-\sin^2\tau\big
 \]
 reflects it in the coordinate axes, and displays the ordinary diameter and three unit orthogonal-support chords. This is an illustration of the exact theorem, not numerical evidence required by its proof.
 
-Three independent cold reconstructions checked the diameter-preserving Minkowski average for arbitrary exposed faces, the absolutely continuous support integral, the strict pointwise disk-cap optimizer, the closed convex extremizer, and the distributional injectivity and strict-norm averaging that imply uniqueness. The Klee source and Santaló primary full text were checked directly; Green's precise bibliographic record was independently confirmed, though the original scans were not accessible. Current exact and related-isoptic searches, repository and public-register checks did not disclose a matching diameter-normalized sharp result. The claim is the stated theorem answering Klee's exact question, not a claim to priority of all underlying angular-chord inequalities.
+Independent review identified that orthogonal-support chords crossing the horizontal axis are not all of maximum length. Sections 5 and 6 explicitly check that second angular sector and use the two active quadrants, rather than all normal angles, for the equality argument. The sharp constant and optimizer are unchanged. The lower bound, disk-cap optimizer and corrected equality argument are presented here in full. The Klee source and Santaló primary full text were checked directly; Green's precise bibliographic record was independently confirmed, though the original scans were not accessible. Current exact and related-isoptic searches, repository and public-register checks did not disclose a matching diameter-normalized sharp result. The claim is the stated theorem answering Klee's exact question, not a claim to priority of all underlying angular-chord inequalities.
