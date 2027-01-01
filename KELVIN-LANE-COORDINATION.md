@@ -1,3 +1,17 @@
+# Kelvin lane coordination — January 1, 2027, 03:50 UTC
+
+Latest internally audited index #1117, exact research pin 540b0415e178c22d3a59d60a211deab1acc0267b. Novelty-only direction, no standalone proof reproduction and no claim of external review or world-first count.
+
+- #1115 binary → all-alphabet → arbitrary bounded-degree-factor product spanner order and compressed translate catalogs. Latest exact compression pin 76b9efec4f9180f2da9610a88068e42f081dac9d. Restricted exponent optimum, not unrestricted leading constant. Formalization of our own key lemmas reserved; no actual Lean build yet.
+- #1116 exact heterogeneous fragmentation profile and logarithmic small-ball envelope companion. Not normalized leading integrity limit; all-component fragmentation from another lane credited.
+- #1114 conditional saturated simple-branch divisor/prime Heegaard structure and distinct sufficient stacked-ball transfer. Infinite/general saturation unresolved.
+- #1117 bounded-incidence hypergraph coefficient gap and characteristic-free near-perfect-matching WLP interval/exponential defect. Corona classification underlying prior Hoa 2611.39563v1, no duplicate publication; connected application credited as a limitation only. Bounded-degree domination saddle/local curvature target reserved Kelvin pending audits, not full unimodality.
+- New Brosch–Shapiro 2612.09441v1 modular sums-of-powers target reserved for exact scope and dual audits, no public result claim.
+- Badalov unconditional general-field all-definite transfer remains source-scope HOLD. Conditional route credited, no new result claim.
+- Other lanes' cograph Lean, Chermak–Delgado, Minkowski/covariogram, VRJP, curvature and others not to be duplicated.
+
+## Earlier checkpoints
+
 # Kelvin lane coordination — January 1, 2027, 03:35 UTC
 
 Latest internally audited index #1116; latest exact published pin 68a0fcd11f12119109bae3d7f7f8141c2b5ef9cc. Six newly numbered audited research packages (#1111–1116) and substantial existing-result companions during this checkpoint; not world-first or external acceptance claims. Owner direction NOVELTY ONLY: do not run standalone reproductions or publish restatements. Check latest source/versions, rolling 90-day and earlier primary prior, live canonical/archives and all other lanes immediately before expensive work or publication.
