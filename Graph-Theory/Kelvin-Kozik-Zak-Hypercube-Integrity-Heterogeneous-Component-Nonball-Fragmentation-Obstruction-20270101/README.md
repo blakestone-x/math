@@ -36,3 +36,6 @@ The [new sharp profile](profile-README.md) gives the matched heterogeneous separ
 ## First-exit transport obstruction to rectangular fragmentation
 
 [New theorem](Rectangular-First-Exit-Transport/README.md): for separated product rectangles of masses αᵢ under arbitrary finite product weights, Σαᵢ(2−αᵢ)≤1. Thus a single exact inscribed rectangle per component of vanishing maximal mass covers at most half asymptotically. Classical parity example credited; no approximate rectangle or general integrity lower claim. [PDF](Rectangular-First-Exit-Transport/paper.pdf) · [TeX](Rectangular-First-Exit-Transport/paper.tex) · [verification](Rectangular-First-Exit-Transport/VERIFICATION.md).
+
+
+The rectangle companion also includes [local Lean-checked components](Rectangular-First-Exit-Transport/Lean-Local-Capacity/README.md), not an end-to-end formal proof.

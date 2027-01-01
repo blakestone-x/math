@@ -7,3 +7,8 @@ Consequently, in a Hamming graph of arbitrary finite factor orders, one exact in
 **Scope:** No general integrity lower bound for unbounded alphabets, no approximate-core claim, no several-rectangle-per-component claim, and no novelty claim on the simple binary half-packing special case. This is a distinct structural companion to the nonball fragmentation result.
 
 Files: `paper.tex`, `paper.pdf`, `README.md`, `VERIFICATION.md`, `checker.py`, and `checker-output.txt`.
+
+
+## Lean 4.37.1 component verification
+
+[Eight named declarations](Lean-Local-Capacity/README.md) verify the coordinate-conflict lemma and exact integer-scaled stick-breaking capacity. Two clean independent reruns matched all eight standard-axiom reports; the probability transport construction and graph theorem itself are not formalized.

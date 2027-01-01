@@ -1,0 +1,13 @@
+# Lean 4.37.1: eight local declarations for the new separated-rectangle theorem
+January 1, 2027. Actual fresh successful Lean run. This is a machine-checked component packet, not a formal proof of the full probability/packing theorem.
+
+Source Rectangle.lean SHA256 a8f0726bc0b77362698659286cb95007d9f35efebadc488c0ddabdfa86891857.
+Lean 4.37.1 Linux x86_64 release commit 6be762c4573d467cf3159beda61a8e74cc269a36, original official asset https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-linux.tar.zst SHA256 dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1. Imports only Std, no Mathlib. Portable check: put official Lean executable on PATH or specify LEAN=/path/to/lean, and run sh verify.sh (same directory as Rectangle.lean). Actual exit zero, eight #print axioms outputs contain only propext, Classical.choice, Quot.sound. No sorry, admit, or new axioms. Source, script and verification log are included. Two nonauthor reviewers independently reran the exact source and matched all eight axiom reports.
+
+Theorem correspondence:
+- conflict_must_be_exit and separated_exits_distinct_and_both_conflict: abstract rectangle coordinate predicates, a point outside each in exactly one coordinate, two conflicting coordinates between rectangles. Prove every conflict belongs to one of the two exits, exits distinct, and both exit coordinates conflicting. This is the combinatorial argument in Theorem 1.
+- stick_breaking_identity: for rational parameters r_i=a_i/b_i represented with 0≤a_i≤b_i, exact integer-scaled load plus residual equals product of denominators. Den, Vacant, Load are recursive denominator, residual numerator and load numerator, so the recurrence exactly represents Σ_i r_i∏_{l<i}(1−r_l) and ∏_i(1−r_i) under common denominator. Positive b_i needed for the rational interpretation, not for the stronger integer identity itself.
+- stick_breaking_capacity: scaled total ≤ common denominator.
+- sum_map_mul, sum_terms_eq_load, sum_le_of_pairwise_dominance, dominated_load_capacity: explicit list of integer-scaled terms, sum identity and arbitrary nonnegative load numerators bounded term by term yield capacity at most common denominator. This verifies the telescoping capacity after exact common-denominator conversion.
+
+Not formalized: finite probability product construction, first-exit measure and its prefix-density formula, conversion of disjoint coordinate masses into the termwise integer load bound, finite summation/integration over all atoms, or graph fragmentation application. Do not claim full theorem formally verified. Independent source-fidelity review and clean reruns passed.
