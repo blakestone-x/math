@@ -1,8 +1,8 @@
 # How often can a random flow in a no-slip cube break down?
 
-**1 January 2027 UTC · Mathematical physics · Six research drafts generated with OpenAI Codex for independent review**
+**1 January 2027 UTC · Mathematical physics · Seven research drafts generated with OpenAI Codex for independent review**
 
-[High-probability breakdown](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
+[A widening interval of singular viscosities](window.pdf) · [Matching time bounds](typical.pdf) · [Global regularity at large viscosity](global.pdf) · [Verification notes](VERIFICATION.md)
 
 [John Baez’s Post-Millennium Problem 5](https://johncarlosbaez.wordpress.com/2026/12/29/post-millennium-problem-5/) asks whether a randomly started and steadily stirred fluid in a no-slip cube stays smooth almost surely. Only the inputs use finitely many modes. The motion obeys the full three-dimensional Navier–Stokes equations.
 
@@ -16,7 +16,16 @@ $$
  b_N=N^{1/6}\sqrt{\log N},\qquad \tau_N=N^{-5/6}/\sqrt{\log N}.
 $$
 
-* **Breakdown throughout a deterministic interval, conditionally.** Fix any $0<\kappa_1<\kappa_2<\kappa_*$ for some $\kappa_*>0$. For all sufficiently large $N$, with probability at least $1-N^{-2}$, the time $T_N(\nu)$ lies between $c\tau_N$ and $C\tau_N$ for every $\nu\in[\kappa_1 b_N,\kappa_2 b_N]$. The smaller time bound holds without the stable family for every compact interval of positive viscosity multipliers. See [H, Theorem 1.1 and Corollary 8.1](typical.pdf).
+* **A widening interval of breakdown, conditionally.** For some fixed $K_0,\kappa_0,c,C>0$ and all sufficiently large $N$, with probability at least $1-N^{-2}$ the same draw satisfies
+
+$$
+ c\,\frac{\nu}{N\log N}\ \le\ T_N(\nu)\ \le\ \frac{C}{\nu N^{2/3}}
+ \quad\text{for every } K_0 N^{1/6}\le\nu\le\kappa_0 b_N.
+$$
+
+The ratio of the endpoints tends to infinity. The lower endpoint has the order of the product of the initial root-mean-square speed and the shortest wavelength. See [W, Theorem 1.1](window.pdf). Only the upper time estimate uses the stable family.
+
+* **Matching time bounds near the upper end, conditionally.** Fix any $0<\kappa_1<\kappa_2<\kappa_*$ for some $\kappa_*>0$. For all sufficiently large $N$, with probability at least $1-N^{-2}$, the time $T_N(\nu)$ lies between $c\tau_N$ and $C\tau_N$ for every $\nu\in[\kappa_1 b_N,\kappa_2 b_N]$. The smaller time bound holds without the stable family for every compact interval of positive viscosity multipliers. See [H, Theorem 1.1 and Corollary 8.1](typical.pdf).
 * **A global upper bound without a blowup hypothesis.** For all sufficiently large $N$, with probability at least $1-N^{-2}$, the solution is global for every $\nu\ge K b_N$. See [U, Theorem 1.1](global.pdf).
 * **The largest singular viscosity, conditionally.** For any coupling across cutoffs with these marginals, almost surely for every sufficiently large $N$,
 
@@ -26,12 +35,13 @@ $$
 
 * **Rare breakdown above that scale.** For every $\nu\ge K b_N$, the probability of finite-time breakdown lies between $\exp(-C\nu^2 N^{-1/3})$ and $\exp(-c\nu^2 N^{-1/3})$. Only the lower bound uses the stable family. That lower bound already applies to loss by $C N^{-2/3}/\nu$. See [U, Section 6](global.pdf).
 
-These four results apply as well to random initial velocity with **no force**. Constants are independent of $N$. We do not assume that loss is monotone in viscosity. The viscosity interval grows with $N$. The fixed-viscosity question as $N$ tends to infinity, the sharp prefactor, long-time dissipation and the Clay problem remain outside the claim.
+These results apply as well to random initial velocity with **no force**. Constants are independent of $N$. We do not assume that loss is monotone in viscosity. The viscosity interval grows with $N$. The fixed-viscosity question as $N$ tends to infinity, the sharp prefactor, long-time dissipation and the Clay problem remain outside the claim.
 
 ## Where to read
 
 | Paper | Result | Source |
 | --- | --- | --- |
+| [W · A widening interval of singular viscosities](window.pdf) | Loss at the scale $K_0 N^{1/6}$ and simultaneously throughout an interval with diverging endpoint ratio | [TeX](window.tex) |
 | [H · High-probability breakdown](typical.pdf) | The two-draw experiment, a local test for loss and the threshold for seeing a specified pattern | [TeX](typical.tex) |
 | [U · Global regularity above the Gaussian viscosity scale](global.pdf) | Uniform local Stokes estimates, high-viscosity regularity, the supremum and the far tail | [TeX](global.tex) |
 | [S · Steady forcing from rest](paper.pdf) | The return argument at receding walls and control by a fixed laboratory force | [TeX](paper.tex) |
@@ -42,6 +52,8 @@ These four results apply as well to random initial velocity with **no force**. C
 ## Why the probability can approach one
 
 At the shortest wavelength the rescaled Gaussian coefficients are of order $1/\sqrt{\log N}$. A particular order-one local velocity pattern is unlikely. There are order $N$ candidate balls. The sum of squares of local changes is controlled by the coefficient change, so the Euclidean norm of the match scores concentrates even though the balls are dependent. In [H](typical.pdf) the decisive analytical step is Proposition 6.1. If the solution were regular through the deadline, local energy bounds would protect the pattern from a possibly large exterior well enough to force a return to a singular profile. A different region could break down earlier.
+
+At the lower end of the new interval in [W](window.pdf), there can be too much energy on some patches for that uniform argument. The proof counts patches visited by a large amount of energy during the entire time interval. It groups them by connected components and estimates the pressure contribution of each source on the side of the boundary where it can be controlled. A Gaussian estimate over disjoint connected sets then ensures at least one match survives the exclusions. The exclusion set may depend on the whole hypothetical regular flow.
 
 [U](global.pdf) treats the other end of the viscosity range. A Neumann test in a thin layer at the walls bounds the pressure error in a local Stokes estimate. The random linear velocity is then controlled both at its largest points and by fourth moments on larger balls. These averages supply the logarithmic gain needed to control the nonlinear correction up to the diffusion time of the entire cube.
 
@@ -73,7 +85,7 @@ $$
 
 Theorem 8.1 couples all the forces using successive prefixes of one Gaussian sequence. Without any blowup hypothesis there is positive probability of global mild regularity at every cutoff, including the infinite spatial white-noise limit. Under the stable-family hypothesis another positive-probability event gives early breakdown for every sufficiently large cutoff at once. The times and unique interior locations converge to those of the infinite force. This noise is drawn in space once and frozen in time.
 
-**Baez also randomizes the initial velocity.** Corollary 7.1 gives a separate lower bound for his two-draw experiment. The matching short-time estimates above apply to the experiment starting from rest. The later papers H and U address the two-draw experiment using the growing viscosity scale.
+**Baez also randomizes the initial velocity.** Corollary 7.1 gives a separate lower bound for his two-draw experiment. The matching short-time estimates above apply to the experiment starting from rest. Papers W, H and U address the two-draw experiment using the growing viscosity scale.
 
 ### Can one steady force prescribe the first event?
 
@@ -108,6 +120,8 @@ With the common-time preparation in Paper V, Theorem 1.1, the same force can ass
 | [Patterns.lean](Patterns.lean) · [GlobalBounds.lean](GlobalBounds.lean) · [Lean log](estimates-lean-run.txt) | Euclidean scores, probability conversion under tail inputs, Borel–Cantelli, absorption, time integral and the two contraction arguments |
 | [Simultaneous.lean](Simultaneous.lean) · [Lean log](simultaneous-lean-run.txt) | Exterior iteration and the joint Schauder and clipping argument using the pinned OpenAI proof of the compact convex fixed point theorem |
 | [check_frontier.py](check_frontier.py) · [Run log](frontier-check-run.txt) | Scaling and pressure exponents, probability and kernel budgets, exact finite checks and transcript consistency |
+| [Cells.lean](Cells.lean) · [Lean log](window-lean-run.txt) | Excess above a component allowance, Lipschitz estimates, absorption of the exceptional energy and selection of a surviving cell |
+| [check_window.py](check_window.py) · [Run log](window-check-run.txt) | Wall powers, corrected energy identity and finite tests of the estimate over disjoint collections |
 | [Verification notes](VERIFICATION.md) · [Checksums](SHA256SUMS) | Source pins, review targets, limitations and replay commands |
 
-Independent review is particularly important for the return at receding walls in S, the local pattern test in H, the pressure identity in U and the exterior estimates in M. See the [verification notes](VERIFICATION.md) for the exact inputs, order of limits and remaining questions.
+Independent review is particularly important for the return at receding walls in S, the complementary pressure test in W, the local pattern test in H, the pressure identity in U and the exterior estimates in M. See the [verification notes](VERIFICATION.md) for the exact inputs, order of limits and remaining questions.

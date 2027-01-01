@@ -2,7 +2,7 @@
 
 **Research checkpoint • 1 January 2027 UTC • Proposed conditional proof**
 
-Start with [the joint experiment](typical.pdf) and [the viscosity upper bound](global.pdf). The [original manuscript](paper.pdf) proves the return used for the breakdown claims. This document separates outside statements, new deductions and machine checks. No independent referee report is claimed.
+Start with [the widening interval](window.pdf), [the joint experiment](typical.pdf) and [the viscosity upper bound](global.pdf). The [original manuscript](paper.pdf) proves the return used for the breakdown claims. This document separates outside statements, new deductions and machine checks. No independent referee report is claimed.
 
 ## Dependency map for the original paper
 
@@ -99,6 +99,20 @@ For the Stokes estimates compare [Tolksdorf, Theorem 2.6](https://arxiv.org/pdf/
 
 For related bounded Stokes estimates see [Geng and Shen](https://arxiv.org/abs/2408.03844), [Shen](https://arxiv.org/pdf/2609.02552) and [Abe](https://arxiv.org/abs/1406.5274). No novelty claim is intended for a bounded solenoidal semigroup estimate in isolation. U also needs the localized estimate for general tensor inputs.
 
+## The widening interval
+
+[W](window.pdf) extends the lower end of the original simultaneous interval from a fixed positive multiple of $N^{1/6}\sqrt{\log N}$ down to a sufficiently large constant times $N^{1/6}$. It uses one returning family, the whole-space test and local regularity lemma in H, and the Stokes bounds in U for the lower lifetime estimate. The estimates in W do not require the global local-energy bootstrap of H, Proposition 4.1.
+
+### What to check independently in W
+
+1. **Wall contribution, Lemma 2.1.** The quantity subtracted in the interior is a time integral of the Stokes pressure gradient. The Neumann test is tangential on the walls. Its normal component vanishes to first order in distance from each nearest face. This keeps the divergence correction small even in a layer of thickness $L^{-3/10}$. The four exponents in the proof are all strictly below $-1/8$.
+2. **Visits and energy, Lemma 3.2 and Proposition 4.2.** The sum of the cellwise peak energies is generally much larger than the peak of the sum. Divide the energy localized with a squared cutoff by the regularized square root before counting visits. The total energy estimate later takes only one synchronized time supremum.
+3. **Pressure cancellation, Lemma 4.1.** For the part generated far outside the chosen union, integrate by parts on the union. For the part generated inside and near it, pass to the complementary cutoff before partitioning. Only then do the separate pressure means cancel. A direct subtraction of different means on each interface cell can change the integral. When a component contains the walls, subtract the interior corrected identity from the global energy identity.
+4. **Surviving patch, Proposition 5.1.** The incoming influence is an integral in time with spatial weight of order distance to the power $-4$. Absorb its harmonic pressure by time integration on an inner ball. Establish small energy on the annulus before applying local regularity up to the initial face.
+5. **Choice of constants, Sections 6–8.** Choose an initial energy allowance $B$ above the cost of the target. Choose the component cutoff $A_0$ after $B$, and the spatial cell size after $A_0$. The maximal rescaled coefficient size is small only after all of these choices. It remains positive independent of $N$. The proof chooses cells after looking at a putative regular flow, while the measurable tests are all finite tests of the initial coefficients.
+
+[Cells.lean](Cells.lean) proves eight deterministic statements. They include the maximum over a finite menu of collections given a quadratic bound for each, a normalized version of the final absorption and the use of a column sum to select one surviving cell. The pressure, energy and Gaussian concentration estimates remain written arguments. [The additional audit](check_window.py) checks a polynomial identity in all relevant derivatives, the rational wall and counting exponents and numerical inequalities with integer bounds for square roots. Its finite graph uses face adjacency to test many disjoint packings on twelve vertices. It does not certify the unbounded graph estimate. The [log](window-check-run.txt) also records a consistency check on the [Lean transcript](window-lean-run.txt).
+
 ## Several first events from rest
 
 [M](simultaneous.pdf) uses the same return for a single viscosity and no passive controls. With several viscosities or a passive compact set it additionally uses the parameter-dependent common-time preparation in Paper V, Theorem 1.1. Earlier results on separate regions require particular care. Superposition alone cannot force two first times to agree. Nor may one continue a singular solution after its endpoint and assume stability there.
@@ -111,7 +125,7 @@ For related bounded Stokes estimates see [Geng and Shen](https://arxiv.org/abs/2
 
 ## Replaying the checks
 
-The transcripts [lean-run.txt](lean-run.txt), [addenda-lean-run.txt](addenda-lean-run.txt) and [estimates-lean-run.txt](estimates-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
+The transcripts [lean-run.txt](lean-run.txt), [addenda-lean-run.txt](addenda-lean-run.txt), [estimates-lean-run.txt](estimates-lean-run.txt) and [window-lean-run.txt](window-lean-run.txt) were produced with Lean 4.19.0 and mathlib commit `c44e0c8ee63ca166450922a373c7409c5d26b00b`. With Git and elan installed, begin in a clean copy of this directory and use a separate working directory for mathlib.
 
 ```sh
 packet="$(pwd)"
@@ -125,6 +139,7 @@ lake env lean -DwarningAsError=true "$packet/Events.lean"
 lake env lean -DwarningAsError=true "$packet/Gaussian.lean"
 lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/Patterns.lean"
 lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/GlobalBounds.lean"
+lake env lean -j1 -DautoImplicit=false -DwarningAsError=true "$packet/Cells.lean"
 ```
 
 All six invocations exited successfully. The 29 printed dependency reports list only propositional extensionality, classical choice and quotient soundness. [Abel.lean](Abel.lean) proves the scalar strip identity by polar coordinates and the fundamental theorem of calculus. Reflection and the vector-valued limit are explained in the paper. [StableReturns.lean](StableReturns.lean) assumes an abstract return and observation bound, and separately continuous realization, approximation and open-positive measures. The fluid estimates, actual spectral approximation and external hypotheses are outside these Lean proofs.
@@ -164,12 +179,13 @@ python -m pip install sympy==1.14.0
 python check.py
 python check_addenda.py
 python check_frontier.py
+python check_window.py
 sha256sum -c SHA256SUMS
 ```
 
 The audit uses free time-dependent quadratic polynomials in space to realize every derivative through the order used by the moving-frame identity. It compares Cartesian and angular integration for 16 polynomial rays with a symbolic cutoff and checks scale exponents and geometric budgets. Its transcript consistency test reads the log. Only the Lean invocations rerun the formal proofs. The checksum list uses the original file bytes, so disable automatic line-ending conversion when checking a Git checkout.
 
-The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex` and `global.tex` in a working copy. PDF metadata can change on rebuild.
+The [addenda audit](check_addenda.py) uses the Python standard library to recompute exponents and compare the new transcript with the declarations. Its [log](addenda-check-run.txt) is included. The [third audit](check_frontier.py) checks powers in M, H and U, exercises the Euclidean score bound on 15,625 pairs of dependent observations and tests 1,720 time-integral budgets using exact rational arithmetic. These finite examples and the [log](frontier-check-run.txt) are regression checks. To rebuild the typeset papers, run `tectonic` on each of `paper.tex`, `targets.tex`, `probability.tex`, `simultaneous.tex`, `typical.tex`, `global.tex` and `window.tex` in a working copy. PDF metadata can change on rebuild.
 
 ## Next questions
 
