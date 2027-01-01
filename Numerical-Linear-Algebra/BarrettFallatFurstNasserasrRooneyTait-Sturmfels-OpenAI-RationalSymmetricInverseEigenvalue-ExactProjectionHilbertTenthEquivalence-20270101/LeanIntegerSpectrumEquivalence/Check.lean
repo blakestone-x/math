@@ -1,0 +1,9 @@
+import IntegerSpectrum
+#print axioms RationalProjection.scalar_id_charpoly
+#print axioms RationalProjection.scaled_projection_charpoly
+#print axioms RationalProjection.integer_common_scale
+#print axioms RationalProjection.integer_scaled_projection
+#print axioms RationalProjection.real_symmetric_two_value_identity
+#print axioms RationalProjection.polynomial_multiplicity_two
+#print axioms RationalProjection.integer_symmetric_projection_from_spectrum
+#print axioms RationalProjection.rational_integer_spectrum_graph_iff

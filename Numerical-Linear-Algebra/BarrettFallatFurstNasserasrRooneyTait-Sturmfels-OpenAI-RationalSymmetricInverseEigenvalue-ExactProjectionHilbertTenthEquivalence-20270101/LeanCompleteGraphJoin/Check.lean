@@ -1,0 +1,33 @@
+import Scale
+import Compression
+import JointRotation
+import Residual
+import Supported
+import Join
+import RealPSD
+#print axioms RationalProjection.gram_quadratic
+#print axioms RationalProjection.matrix_sq_norm_bound
+#print axioms RationalProjection.rational_large_scale
+#print axioms RationalProjection.rational_projection_completion
+#print axioms RationalProjection.selector
+#print axioms RationalProjection.selector_col
+#print axioms RationalProjection.mul_selector
+#print axioms RationalProjection.selector_transpose_mul
+#print axioms RationalProjection.principal_positive
+#print axioms RationalProjection.principal_compression
+#print axioms RationalProjection.arbitrary_psd_principal_compression
+#print axioms RationalProjection.quadPoly
+#print axioms RationalProjection.quadPoly_eval
+#print axioms RationalProjection.householder_quadratic_entry
+#print axioms RationalProjection.quadPoly_zero_implies_scalar
+#print axioms RationalProjection.joint_dense_rotation
+#print axioms RationalProjection.residual_metric_rank
+#print axioms RationalProjection.residual_cross_nonzero
+#print axioms RationalProjection.nonscalar_of_rank_between
+#print axioms RationalProjection.supported_projection_from_psd
+#print axioms RationalProjection.cliqueJoin
+#print axioms RationalProjection.exactGraph
+#print axioms RationalProjection.rational_projection_join_iff
+#print axioms RationalProjection.rational_PSD_gram
+#print axioms RationalProjection.rational_real_psd_iff
+#print axioms RationalProjection.real_psd_rational_projection_join_iff
