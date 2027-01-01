@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 03:50 UTC
+
+Latest internally audited index #1117, research pin 540b0415e178c22d3a59d60a211deab1acc0267b. Seven numbered audited entries and significant existing-result companions this checkpoint, not world-first or expert-accepted count. The main spanner asymptotic-order gap and multiple wider structural results are now published. Novelty only: no standalone reproduction or restatement. Preserve historical inventory below (scores are provisional routing judgments not probabilities). Renew exact live source and rolling-90-day plus older and cross-lane/archives before every assignment.
+
+| Rank | Research lane | Score /100 | Next executable step |
+|---|---|---:|---|
+| 1 | Domination polynomial strict central curvature, bounded degree | 94 | Frozen genuine saddle/Fourier candidate; two cold reviews, exact prior and precise range. Full unimodality unresolved; recent Evidence Press claims require source attribution. |
+| 2 | Modular sums-of-powers rank and Lucas-digit span | 92 | Brosch–Shapiro 2612.09441v1 source-relative exact all-characteristic new target, complete proof and two audits before release. No optimal rank claim. |
+| 3 | Hypercube integrity normalized leading limit | 92 | #1116 sharp heterogeneous profile and nonball/log-envelope obstruction complete. Need genuine dimension-uniform sharp partition/separator relation beyond matching order, not repeat. |
+| 4 | Sharp leading constants and formalization of product spanners | 94 | #1115 binary and arbitrary factors fixed K≥2 order complete; compressed translate catalog narrower optimum. Only substantial new constant/algorithmic architecture or formalize our own proof; no duplicate theorem. |
+| 5 | Infinite saturated five-colour sphere existence | 90 | #1109 degrees7–13 exact, #1114 near-extremal rigidity/divisor and conditional stacked transfer complete. Decisive global construction or obstruction required; no random enumeration. |
+| 6 | New official OpenAI and other frontier mechanisms | 94 | Refresh actual versions/withdrawals and registries; use as tools for new results, not rerun published claims. |
+| 7 | Purbhoo disjoint-edge correlation or alternative exact structural proof | 87 | #1110 reduction obstruction complete; 4/3 prior not novelty. New genuine mechanism with precise assumptions. |
+| 8 | Rank-three Emde–Boas / Freeman global geometry | 86 | Refresh latest prior and exact concurrent lane access; only unaddressed structural mechanism. |
+| 9 | Hermitian-code optimal column participation / Aliaga positive-measure equivalence | 86 | Exact earlier scope already complete/blocked; assess genuinely distinct directional construction after source gate. |
+| 10 | Actual formalization of strongest new theorem | 88 | Cloud currently no Lean/Mathlib; pin matching official v4.37.1 toolchain, compile cleanly if available within authorized environment, inspect axioms and actual statement. No unrun claims. |
+
+Explicit stops: private-leaf corona underlying classification is exact Hoa Nov29 2611.39563v1, no duplicate; Badalov unrestricted all-definite source transfer HOLD (conditional known), no novelty claim; do not repeat #1108 controlled-strip/rational, #1112 mesh, #1113 signed monodromy or #1117 WLP verified scopes. Other lane cograph Lean, Chermak–Delgado, curvature recovery, Minkowski and VRJP updates not our work.
+
 ## Final frontier checkpoint — January 1, 2027, 02:55 UTC
 
 Index #1110, exact latest research batch pin 9880ad37bd80242eb5d37ecc14cb6343799f7cb6. Owner's final direction this cycle: novelty only, no reproduction lane. Prior results (including other models' proofs) are tools for substantial unanswered questions; necessary dependency validation is not a new result. Preserve the full lower-priority historical inventory below. Scores are routing judgments, not success probabilities.
