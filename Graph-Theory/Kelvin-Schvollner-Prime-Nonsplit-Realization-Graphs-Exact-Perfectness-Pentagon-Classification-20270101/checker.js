@@ -1,0 +1,22 @@
+// Exact exhaustive finite certificate, no dependencies. Node or modern JS.
+const assert=(x,s)=>{if(!x)throw Error(s)};
+const pc=x=>{let n=0;while(x){x&=x-1;n++}return n};
+function setup(n){let E=[],idx=Array.from({length:n},()=>Array(n).fill(-1)),qs=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){idx[i][j]=idx[j][i]=E.length;E.push([i,j])}for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)for(let d=c+1;d<n;d++)qs.push({vs:[a,b,c,d],ps:[[idx[a][b],idx[c][d]],[idx[a][c],idx[b][d]],[idx[a][d],idx[b][c]]].map(z=>(1<<z[0])|(1<<z[1]))});return {n,E,idx,qs}}
+function info(mask,G){let d=Array(G.n).fill(0),N=d.slice();for(let k=0;k<G.E.length;k++)if(mask>>k&1){const [i,j]=G.E[k];d[i]++;d[j]++;N[i]|=1<<j;N[j]|=1<<i}return {d,N}}
+function sorted(d){return d.every((x,i)=>!i||x<=d[i-1])}
+function canonical(mask,G,d){const p=Array.from({length:G.n},(_,i)=>i).sort((i,j)=>d[j]-d[i]||i-j),q=Array(G.n);p.forEach((x,i)=>q[x]=i);let out=0;for(let k=0;k<G.E.length;k++)if(mask>>k&1){let [i,j]=G.E[k];out|=1<<G.idx[q[i]][q[j]]}return out}
+function prime(mask,G){const n=G.n,arr=Array.from({length:n},(_,i)=>i),find=i=>{while(arr[i]!==i)i=arr[i];return i};for(const {vs,ps} of G.qs)if(ps.some(p=>(mask&p)===p)&&ps.some(p=>(mask&p)===0)){let r=find(vs[0]);for(const i of vs)arr[find(i)]=r}return arr.every((_,i)=>find(i)===find(0))}
+function split(d){d=[...d].sort((a,b)=>b-a);const k=d.filter((x,i)=>x>=i).length;return d.slice(0,k).reduce((a,b)=>a+b,0)===k*(k-1)+d.slice(k).reduce((a,b)=>a+b,0)}
+function buckets(n){const G=setup(n),B=new Map;for(let mask=0;mask<1<<G.E.length;mask++){const {d}=info(mask,G);if(!sorted(d))continue;const key=d.join(",");if(!B.has(key))B.set(key,[]);B.get(key).push(mask)}return {G,B}}
+function matrix(ms){return ms.map(x=>ms.map(y=>pc(x^y)===4))}
+function pentagon(ms){if(ms.length<5)return null;const A=matrix(ms);for(let a=0;a<ms.length;a++)for(let b=a+1;b<ms.length;b++)if(A[a][b])for(let c=a+1;c<ms.length;c++)if(c!==b&&A[b][c]&&!A[a][c])for(let d=a+1;d<ms.length;d++)if(d!==b&&d!==c&&A[c][d]&&!A[a][d]&&!A[b][d])for(let e=a+1;e<ms.length;e++)if(e!==b&&e!==c&&e!==d&&A[d][e]&&A[e][a]&&!A[e][b]&&!A[e][c]){let w=[a,b,c,d,e].map(i=>ms[i]);for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)assert((pc(w[i]^w[j])===4)===(j-i===1||j-i===4),"C5 adjacency");return w}return null}
+const {G:G6,B:B6}=buckets(6),bad=new Set;let graphCount=0;
+for(const [d,ms] of B6){graphCount+=ms.length;let w=pentagon(ms);if(w){bad.add(d);console.log("bad-six",d,w.join(","))}}
+assert(bad.size===28,"28 bad six degree sequences");console.log("six-sorted-buckets",B6.size,"six-sorted-masks",graphCount);
+function bad6(G,N){const n=G.n;for(let S=0;S<1<<n;S++)if(pc(S)===6){let ds=[];for(let i=0;i<n;i++)if(S>>i&1)ds.push(pc(N[i]&S));if(bad.has(ds.sort((a,b)=>b-a).join(",")))return true}return false}
+let G=G6,set=new Set;for(const [d,ms] of B6)if(!bad.has(d))for(const mask of ms)set.add(mask);
+for(let n=6;n<=8;n++){let p=0,ns=0;for(const mask of set)if(prime(mask,G)){p++;const {d}=info(mask,G);if(!split(d))ns++}console.log("order",n,"representative-masks",set.size,"A4-connected",p,"nonsplit",ns);assert(ns===0,"prime nonsplit counterexample");if(n===8)break;const H=setup(n+1),next=new Set;let trials=0;for(const mask of set){let base=0;for(let k=0;k<G.E.length;k++)if(mask>>k&1){const [i,j]=G.E[k];base|=1<<H.idx[i][j]}for(let ext=0;ext<1<<n;ext++){trials++;let m=base;for(let i=0;i<n;i++)if(ext>>i&1)m|=1<<H.idx[i][n];const {d,N}=info(m,H);if(!bad6(H,N))next.add(canonical(m,H,d))}}console.log("extension-trials",n+1,trials);G=H;set=next}
+// Exact small prime nonsplit realization graphs and direct SPGT finite checks.
+function oddHole(A,complement){const n=A.length;for(let S=0;S<1<<n;S++){const k=pc(S);if(k<5||!(k%2))continue;let vs=Array.from({length:n},(_,i)=>i).filter(i=>S>>i&1),adj=(i,j)=>i!==j&&(complement?!A[i][j]:A[i][j]);if(!vs.every(i=>vs.filter(j=>adj(i,j)).length===2))continue;const seen=new Set([vs[0]]),q=[vs[0]];for(let i=0;i<q.length;i++)for(const j of vs)if(!seen.has(j)&&adj(q[i],j)){seen.add(j);q.push(j)}if(seen.size===vs.length)return S}return null}
+let small=0;for(let n=2;n<=5;n++){const {G,B}=buckets(n);for(const [d,ms] of B){if(split(d.split(",").map(Number)))continue;if(!prime(ms[0],G))continue;assert(ms.every(m=>prime(m,G)),"degree-prime invariance");const A=matrix(ms);assert(A.length<=12,"small count");assert(oddHole(A,false)===null&&oddHole(A,true)===null,"SPGT check");small++;console.log("small-perfect",d,ms.length)}}
+assert(small===8,"eight small nonsplit prime sequences");console.log("PASS");

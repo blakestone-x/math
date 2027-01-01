@@ -1,0 +1,8 @@
+# Verification
+
+Two independent mathematical/certificate audits passed. Root replayed the exact author V8 checker, and a nonauthor independently reconstructed the finite certificate with explicit switches and direct clique/stable split enumeration rather than the degree formula; all decisive counts and small classifications agree. The proof for all orders is the connected coactivity extension lemma, reducing arbitrary nonsplit prime graphs to induced prime nonsplit graphs of order 6, 7 or 8, and the exact embedding of sub-realization graphs. No numerical or random search inference.
+
+Run `node checker.js`; recorded output `checker-output.txt`. Exact raw checker SHA256 3b1c4542fae635d5d7e38c6f4325e53000cdcd487f281dcff9c5cd0a8b1d8f8b (4551 bytes); output SHA256 278de4e00443c9c2d3d344e676778b8458f026a7dcc298b63bfacc5cd92956ae (1725 bytes). Every pentagon witness validated at all ten pairs, extension recursion preserves representatives up to isomorphism (not assumed unique), bit masks ≤28 bits. Small realization graphs verified perfect by exact odd hole and odd antihole exclusion and SPGT.
+
+Primary: Schvöllner arXiv:2612.50819v1 Question 6.1, §2 prime definition and Lemma 2.3 symmetric-difference adjacency. Barrus–West coactivity theorem direct arXiv:2512.24252v1 Theorem 1.2, standard degree and split decomposition results credited. Earlier small cases credited; contribution is all-order nonsplit prime classification. Rolling90/older targeted searches found no exact nonsplit theorem; current live exact index and relevant direct category/archive checks found no competing result. Absolute priority not asserted. Split prime case remains outside scope.
+
