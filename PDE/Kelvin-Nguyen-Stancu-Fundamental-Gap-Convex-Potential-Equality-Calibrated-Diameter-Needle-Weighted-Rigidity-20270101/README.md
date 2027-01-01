@@ -9,3 +9,7 @@ The new mechanism is the equality analysis on calibrated diameter needles: one-d
 The prior sharp lower bound (Andrews–Clutterbuck), V=0 higher-dimensional strictness and quantitative width result (Amato–Bucur–Fragalà), 1D minimization (Lavine), and the analytic/transport inputs are explicitly credited. No potential-independent quantitative surplus, curved manifold theorem, unbounded singular potential claim, or external priority/acceptance claim.
 
 See paper.tex and VERIFICATION.md. The proof is analytic; no finite-test or formal proof-assistant claim.
+
+## All near-minimizers: qualitative stability
+
+[Read companion](All-Near-Minimizers-Sine-Squared-Diameter-Needle-Stability/README.md): Qualitative stability companion: for any fixed bounded convex Euclidean domain, approaching the sharp gap is equivalent to ground-state probabilities approaching the compact sine-squared diameter-segment family in W1; every diameter-segment model occurs. Sharp AC chord modulus preserved under arbitrary orthogonal marginals, compact measured Cheeger convergence, including collapse and nonsmooth local-weight equality. Source near-minimizer construction and prior equality/transport/compactness work credited. Dual mathematical and final exact fidelity PASS; no rate or potential-profile rigidity claim.
