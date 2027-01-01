@@ -28,3 +28,8 @@ The [general theorem](product-README.md) proves the same asymptotically optimal 
 
 The [compression companion](compression-README.md) improves the constructive limsup constants using disjoint translated itineraries, and proves the restricted binary degree-two catalog exponential base is sharp. No unrestricted leading coefficient claim. [PDF](compression-companion.pdf) · [TeX](compression-companion.tex) · [verification](compression-VERIFICATION.md).
 
+## Mixed-fault tolerance and machine-checked components
+
+The [fault-tolerant companion](fault-tolerant-README.md) proves f+1 pairwise internally vertex- and edge-disjoint routes of length at most original cube distance +2, retaining optimal maximum-degree order for fixed f (also f≤n^(1−ε)). This addresses the published NSSW fault-tolerance direction in the maximum-degree regime. [PDF](fault-tolerant-paper.pdf) · [TeX](fault-tolerant-paper.tex) · [verification](fault-tolerant-VERIFICATION.md).
+
+[Lean 4 verification](Lean-VERIFICATION.md) of eleven key line-incidence, clone-majority and cyclic-prefix statements is reproducible using the pinned official toolchain. This verifies components of the analytic theorems, not the full graph construction.

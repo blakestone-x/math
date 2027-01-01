@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xurl,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\dist}{\operatorname{dist}}
+\title{Fault-tolerant two-additive spanners of the binary hypercube\\by cloned syndrome selection}
+\author{}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen the sparse maximum-degree two-additive hypercube construction to tolerate simultaneous vertex and edge failures. For any fixed nonnegative integer \(f\), sufficiently large binary \(n\)-cubes have an explicit spanning subgraph of maximum degree \(O(n/\log n)\) in which each pair of distinct vertices is joined by \(f+1\) internally vertex-disjoint and edge-disjoint paths of length at most its original Hamming distance plus two. In particular, after any \(f\) total edge and vertex deletions, surviving endpoints retain that distance bound against the original cube. We use clones of every syndrome label, including zero, to select distinct slices of the previously constructed parity-path catalog. For \(f=o(n)\) this gives \(O(n/\log(n/(f+1)))\) maximum degree, preserving the optimal order \(n/\log n\) for \(f\le n^{1-\varepsilon}\) with fixed \(\varepsilon>0\). The classical cyclic-coordinate and parked-coordinate disjoint paths are explicitly credited; the new mechanism is their realization in the sparse syndrome-selected graph.
+\end{abstract}
+
+\section{Statement and relation to earlier work}
+Let \(Q_n\) be the graph on \(\{0,1\}^n\) whose edges change exactly one coordinate. The distance \(d_Q\) is Hamming distance. We say a spanning subgraph \(H\) is \(f\)-fault-tolerant with additive error two against the original distance if, for every pair of sets \(F_V\subseteq V(H)\) and \(F_E\subseteq E(H)\) with \(|F_V|+|F_E|\le f\),
+\[
+\dist_{H-F_V-F_E}(x,y)\le d_Q(x,y)+2
+\]
+for all surviving endpoints \(x,y\). The set \(F_E\) may equivalently be chosen among the edges of \(Q_n\), since deleting an edge absent from \(H\) has no effect. The property uses one total mixed fault budget, not \(f\) vertices and \(f\) edges separately. The original cube distance is used even when the failed cube has a larger distance.
+
+Nenadov--Sawhney--Sudakov--Wagner \cite[Section~4, p.~11]{NSSW}, in the published Electronic Journal of Combinatorics paper, explicitly propose studying additive spanners under a constant number of edge failures, with comparison to distance in the failed cube. We give a construction in the stronger mixed-fault regime above, maintaining the optimal order of maximum degree for constant \(f\). This is the maximum-degree objective, not minimization of the total number of edges, and it does not resolve every formulation of the fault-tolerant additive-spanner problem. The ordinary maximum-degree lower bound is due to Arizumi--Hamburger--Kostochka \cite{AHK}; the parity-path base construction \cite{base} removes the extra logarithmic factor for additive error two. Its Cartesian-product companion \cite{product} concerns a nonfault extension; we make no analogous fault claim for general factors here.
+
+The classical parallel paths in the full binary cube already use cyclic permutations of differing coordinates and temporary flips of equal coordinates; see Saad--Schultz \cite[Section~III, Propositions 3.2--3.3]{SS}. Neither of those elementary full-cube constructions is new here. Our contribution is to arrange that their control portions meet \emph{different} usable slices of the sparse data-catalog graph, with no extra additive error.
+
+\begin{theorem}[Finite construction]\label{finite}
+Let \(f\ge0\) be an integer and \(r,t\ge1\) be integers. Put
+\[
+ b=(2f+1)2^r,\qquad 6^t\le 2^r,\qquad n-b\ge t.
+\]
+Then there is an explicit spanning subgraph \(H\subseteq Q_n\) such that
+\[
+\Delta(H)\le b+2\left\lceil\frac{n-b}{t}\right\rceil
+\]
+and every pair of distinct vertices \(x,y\) has \(f+1\) paths in \(H\) that are pairwise internally vertex-disjoint and edge-disjoint, each of length at most \(d_Q(x,y)+2\). For each pair the exhibited paths all have length \(d_Q(x,y)\), or all have length \(d_Q(x,y)+2\). In particular \(H\) satisfies the mixed-fault guarantee above.
+\end{theorem}
+
+\section{The data-path catalog}
+Partition \(n\) coordinates into a control set of size \(b\) and \(t\) nonempty data blocks \(B_1,\ldots,B_t\) of as nearly equal size as possible. Write a vertex as \((c,z)\), with \(c\in\F_2^b\) and \(z\in\F_2^{n-b}\). We recall the base data construction \cite{base} for completeness, without claiming it as a new theorem.
+
+For data string \(z\), let \(p(z)\in\F_2^t\) record its parity in each block. For pair \(z,w\) let \(d_i\) count their differing coordinates in block \(i\). A type consists of \(p=p(z)\) and disjoint subsets \(O,E\subseteq[t]\), where \(O=\{i:d_i\ \text{odd}\}\) and \(E=\{i:d_i>0\ \text{even}\}\). There are \(2^t3^t=6^t\) types. Associate each distinct type with its own syndrome in \(\F_2^r\); some syndromes may be unused. The quotient path for type \((p,O,E)\) starts at \(p\) and flips the indices in \(O\) once in increasing order, then those in \(E\) once in increasing order. It is a simple path since no index repeats; it may be a singleton.
+
+For a slice of the control cube with this type, retain an actual data edge in block \(i\) precisely when its two quotient parity vertices are joined by the corresponding edge of that path. This rule is symmetric at the endpoints. At any quotient vertex the path permits at most two data-block directions, giving total data degree at most \(2\lceil(n-b)/t\rceil\); unused syndromes retain no data edges.
+
+In the slice of the type of \(z,w\), traverse the \(O\)-segment, flipping all \(d_i\) differing coordinates of each block \(i\in O\) once. Their odd number advances to the next quotient vertex. Traverse the \(E\)-segment outward, flipping \(d_i-1\) differing coordinates in each corresponding block; these are also positive odd counts. Then traverse that \(E\)-segment backwards, flipping the sole remaining differing coordinate in each block. Every move uses a retained quotient edge; every differing actual data coordinate is changed exactly once, and no other coordinate is changed. The lifted route is therefore a data geodesic, of length \(\sum_i d_i\), even when its quotient itinerary reverses. In particular it is a simple path. When \(z=w\) the same construction gives an empty data path. Choose any fixed convention for the order of actual coordinates within a block; the arguments below require only that this geodesic stay in its selected slice.
+
+\section{Cloning the syndrome selector}
+Label the \(b=(2f+1)2^r\) distinct control coordinates by the vectors of \(\F_2^r\), each repeated \(2f+1\) times. In contrast to the original selector, zero is included and repeated as well. If coordinate \(e\) has label \(a_e\), let
+\[
+ \sigma(c)=\sum_e c_e a_e.
+\]
+Include in \(H\) every control-coordinate edge at every data string. In each control slice use the data edges of the preceding catalog at its syndrome. All vertices of \(Q_n\) are retained, and the degree bound of Theorem~\ref{finite} follows immediately by adding the \(b\) control directions to the data bound.
+
+Fix two distinct vertices \(x=(c,z)\), \(y=(d,w)\). Let \(s\in\F_2^r\) be the assigned type of the data pair \(z,w\), and put \(\delta=s+\sigma(d)\). Write \(u_e\in\F_2^b\) for the unit vector of a control coordinate \(e\). For each of the \(2f+1\) distinct control coordinates labelled \(\delta\) we have
+\[
+ \sigma(d+u_e)=s .
+\]
+Thus every one of the slices \(d+u_e\) admits the data geodesic, and these slices are physically distinct even when \(\delta=0\). Among the \(2f+1\) coordinates at least \(f+1\) have the same status: their endpoint bits either all agree (\(c_e=d_e\)) or all disagree (\(c_e\ne d_e\)). Select any \(f+1\) with the majority status; ties are impossible in the odd-sized collection. We now route only through these selected coordinates, in one common case for the pair. Let \(D=\{i:c_i\ne d_i\}\).
+
+\paragraph{Case 1: selected endpoint bits agree.}
+For each selected \(e\notin D\), start by flipping it at \(x\). Park that flipped bit and change all control coordinates in \(D\) toward \(d\), in any fixed order, keeping the data string \(z\). This arrives at \((d+u_e,z)\). Follow a data geodesic in that slice to \((d+u_e,w)\), then flip \(e\) back to arrive at \(y\). Its length is
+\[
+ 1+|D|+d_Q(z,w)+1=d_Q(x,y)+2,
+\]
+where we use \(d_Q\) also for Hamming distance on the appropriate smaller coordinate set. Throughout every internal vertex, precisely the control coordinate \(e\) differs from the shared endpoint bits outside \(D\). Distinct selected coordinates therefore give disjoint internal vertices, and none of these internal vertices equals either endpoint. The parked control path changes every coordinate in \(D\) once; its data path is a geodesic in disjoint coordinates. This makes the concatenation simple, including when the control or data geodesic is empty.
+
+\paragraph{Case 2: selected endpoint bits disagree.}
+Now every selected \(e\in D\), so \(|D|\ge f+1\). Fix a cyclic order on \(D\). For the route indexed by \(e\), begin at \(x\) and change the differing control bits in cyclic order starting just after \(e\), withholding \(e\) itself. At the end the control is \(d+u_e\). Follow the same prescribed data geodesic from \(z\) to \(w\) in this slice, and finally change \(e\) to reach \(y\). The length is
+\[
+ (|D|-1)+d_Q(z,w)+1=d_Q(x,y).
+\]
+We check disjointness among the different stages, not merely within the control and data portions separately. In the initial control portion, after \(k\) control steps for \(1\le k\le |D|-1\), the set changed from \(c\) is a proper nonempty cyclic interval of cardinality \(k\), starting just after that route's own \(e\). For a fixed such cardinality the interval uniquely determines its start, so distinct selected \(e\)'s yield distinct control states; different cardinalities cannot give the same state either. Different data portions stay in distinct controls \(d+u_e\). No route can meet a different route's data slice during the initial control portion: \(d+u_e\) differs from \(c\) in exactly \(|D|-1\) bits, so it can only occur at that last step, whose control \(d+u_{e'}\) is unique to the other route. The final flip has no extra internal vertex. The only common vertices are therefore \(x,y\).
+
+When \(z=w\) the data portion is empty, leaving precisely the cyclic control geodesics. If \(|D|=1\), there is only one selected coordinate and necessarily \(f=0\); its initial control portion is empty. All other cases also give simple paths since no actual differing coordinate is changed more than once.
+
+\paragraph{Edge-disjointness and robustness.}
+For a family of simple paths with common distinct endpoints, shared undirected edges would imply a shared internal vertex except for a duplicated direct endpoint edge. If \(f\ge1\), the first case has length at least three for distinct endpoints, and the second case has \(|D|\ge2\), so no route is a direct endpoint edge. If \(f=0\), there is only one route. Hence the paths in either case are pairwise edge-disjoint as well.
+
+Under a combined fault budget \(|F_V|+|F_E|\le f\) with surviving endpoints, each deleted vertex hits at most one path and each deleted edge hits at most one path, by the respective disjointness. At least one of the \(f+1\) paths survives, with the asserted bound against the unfailed cube. This proves Theorem~\ref{finite}. Notice that the disjointness is within each pair's family; we make no assertion of mutually disjoint routing across different pairs.
+
+\section{Maximum degree bounds}
+Let \(\Delta^{\rm mix}_{2,f}(n)\) be the minimum maximum degree of an \(f\)-fault-tolerant spanning subgraph with error two against the unfailed cube, as defined in Section 1.
+
+\begin{corollary}
+For every fixed \(f\ge0\),
+\[
+ \frac12\le\liminf_{n\to\infty}
+ \frac{\Delta^{\rm mix}_{2,f}(n)\ln n}{n}
+ \le\limsup_{n\to\infty}
+ \frac{\Delta^{\rm mix}_{2,f}(n)\ln n}{n}
+ \le 2\ln6.
+\]
+If \(f=f(n)\ge0\) and \(f=o(n)\), then
+\[
+ \Delta^{\rm mix}_{2,f}(n)
+ =O\left(\frac{n}{\ln(n/(f+1))}\right).
+\]
+In particular for every fixed \(\varepsilon>0\) the parameter has order
+\(\Theta_\varepsilon(n/\ln n)\) uniformly over integers \(0\le f\le n^{1-\varepsilon}\).
+\end{corollary}
+\begin{proof}
+For fixed \(f\) and large \(n\), take
+\[
+r=\left\lfloor\log_2\frac{n}{(2f+1)(\ln n)^2}\right\rfloor,\quad
+b=(2f+1)2^r,\quad
+t=\left\lfloor\frac{r\ln2}{\ln6}\right\rfloor.
+\]
+Both \(r,t\ge1\), \(6^t\le2^r\), \(n-b\ge t\), and \(b=o(n/\ln n)\). Also \(t\sim\ln n/\ln6\). The finite bound gives the stated upper limit.
+
+For the growing budget write \(R=n/(2f+1)\to\infty\); take
+\[
+r=\lfloor\tfrac12\log_2 R\rfloor,\quad
+t=\lfloor r\ln2/\ln6\rfloor.
+\]
+Then \(2^r\in(\sqrt R/2,\sqrt R]\), \(b/n\le1/\sqrt R=o(1/\ln R)\), and \(t\sim\ln R/(2\ln6)\). In particular \(b=o(n)\) and \(t=O(\ln n)\), so all finite parameter conditions hold eventually. Thus the maximum degree is \(O(n/\ln R)=O(n/\ln(n/(f+1)))\) with an absolute implied constant. If \(f\le n^{1-\varepsilon}\), then \(\ln R\ge\varepsilon\ln n-O(1)\), proving the uniform upper bound.
+
+Every graph satisfying our guarantee is in particular an ordinary two-additive spanner. The ordinary lower bound from \cite{AHK} therefore applies, with its sharpened ball-counting constant \(1/2\) established in \cite[Theorem 2]{base}. This gives the fixed-\(f\) lower limit and the uniform-order lower bound. Also any mixed-fault graph here must have minimum degree at least \(f+1\) as long as \(n\) is sufficiently large and \(f<n\): otherwise deleting all edges incident to a vertex isolates it from surviving other vertices. No stronger sharp lower bound for the general growing-\(f\) range is claimed.
+\end{proof}
+
+\section{Prior mechanisms and limitations}
+The control selection with repeated syndrome labels provides a simple robust refinement of the previously published sparse binary construction. Its use of cyclic differing-coordinate paths and of parked equal-coordinate directions is entirely classical in the full cube \cite{SS}. The contribution is to make enough of those routes available in a graph whose maximum degree is only \(O(n/\ln n)\), while ensuring that all stages of each family's routes are internally vertex- and edge-disjoint. The zero-label clones supply temporary flips into distinct actual control slices even when the desired syndrome equals the endpoint's syndrome.
+
+The guarantee is for the binary cube and fixed or specified growing fault budgets. It has no claimed extension to general Cartesian factors; it does not determine the exact leading degree constant, the optimum dependence for fault budgets close to the dimension, or the minimum number of retained edges. General-graph fault-tolerant additive spanners are an extensive independent literature (for example \cite{BCPS,Parter}); the comparison here is with the hypercube's original metric, not with an arbitrary failed graph's metric.
+
+\begin{thebibliography}{9}
+\bibitem{base} \emph{Two-additive spanners of the hypercube with optimal-order maximum degree}, January 1, 2027, immutable binary construction: \url{https://github.com/blakestone-x/math/blob/acba406b941602d2c02785ee425252636f767782/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101/paper.tex}.
+\bibitem{product} Cartesian-product companion to \cite{base}, January 1, 2027, immutable \url{https://github.com/blakestone-x/math/blob/68a0fcd11f12119109bae3d7f7f8141c2b5ef9cc/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101/product-README.md}.
+\bibitem{NSSW} R.~Nenadov, M.~Sawhney, B.~Sudakov and A.~Z.~Wagner, Bounded Degree Spanners of the Hypercube, \emph{Electronic Journal of Combinatorics} 27 (2020), no.~3, P3.3. Published Section~4, p.~11 explicitly discusses constantly many failed edges. \url{https://people.math.ethz.ch/~sudakovb/cube-spanners.pdf}; doi:10.37236/9074.
+\bibitem{AHK} N.~Arizumi, P.~Hamburger and A.~V.~Kostochka, On \(k\)-detour subgraphs of hypercubes, \emph{Journal of Graph Theory} 57 (2008), 55--64. doi:10.1002/jgt.20281.
+\bibitem{SS} Y.~Saad and M.~H.~Schultz, Topological Properties of Hypercubes, \emph{IEEE Transactions on Computers} 37 (1988), no.~7, 867--872, Section~III, Propositions 3.2--3.3. \url{https://www.cs.auckland.ac.nz/courses/compsci703s1c/resources/mano/Hypercubes-Saad.pdf}.
+\bibitem{BCPS} G.~Braunschvig, S.~Chechik, D.~Peleg and A.~Sealfon, Fault tolerant additive and \((\mu,\alpha)\)-spanners, \emph{Theoretical Computer Science} 580 (2015), 94--100. doi:10.1016/j.tcs.2015.02.036.
+\bibitem{Parter} M.~Parter, Vertex fault tolerant additive spanners, \emph{Distributed Computing} 30 (2017), 357--372.
+\end{thebibliography}
+\end{document}
+

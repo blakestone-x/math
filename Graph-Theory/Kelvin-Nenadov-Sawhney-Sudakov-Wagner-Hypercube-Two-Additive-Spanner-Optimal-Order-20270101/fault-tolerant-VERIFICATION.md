@@ -1,0 +1,17 @@
+# Verification and prior scope
+
+Two independent nonauthor mathematical reviews passed the full finite cloned-syndrome theorem, both route cases, cross-stage disjointness, zero labels, empty data/control portions, adjacent pairs, mixed edge/vertex faults and fixed/growing-f asymptotics. One independent prior-art reviewer also passed the source distinction and provisional canonical nonoverlap.
+
+- Broad cold proof checked all regimes and explicit degree bounds; fresh cold proof reconstructed the data catalog and disjoint paths independently.
+- Fresh exact V8 replay: 1,761 distinct-endpoint pairs; 11,863 routes; 181,836 checked edges; 1,066 equal-majority and 695 differing-majority cases; 1,019 zero-label and 391 distance-one cases. Seven configurations included up to t=3 and f=10, all clone-difference cardinalities and both equal and distinct data endpoints. Hash sets checked path simplicity, endpoints, lengths and pairwise internal-vertex and edge disjointness. All passed. Separate initial diagnostic checked 1,600 pair routes and 208,863 edges. These are finite diagnostics, not the general proof or machine-formalization.
+- Direct primary NSSW *published* EJC27(3) (2020) P3.3 §4 p11 lines 662–666 poses constant edge-failure additive spanners against the failed cube's distance. This paragraph does not appear in the original arXiv2019 version. The new proof uses original cube distance, mixed faults and the degree objective; no edge-minimization result.
+- Direct Saad–Schultz IEEE Transactions on Computers 37(7) (1988) p870 §III Props3.2–3.3 contains the full-cube cyclic differing and parked agreeing coordinate constructions. These elementary path mechanisms are prior, as credited explicitly. The new mechanism is the sparse repeated-syndrome selector aligning distinct usable data slices, including zero labels.
+- Base binary construction immutable acba406b941602d2c02785ee425252636f767782; Cartesian-product companion immutable 68a0fcd11f12119109bae3d7f7f8141c2b5ef9cc. Both are prior same-project mechanisms with nonfault scope.
+- Prior reviewer searched recent and older sparse fault-tolerant, wide-diameter and additive-spanner literature; direct adjacent general-graph fault spanners and full-cube wide diameter distinguished. Canonical exact research index, archives and current companions examined; coordinator confirmed later live delta 0269e290 to 1104010a unrelated. No exact equivalent located, not an exhaustive novelty guarantee.
+
+No general-factor robustness, minimum edge count, universally sharp growing-f dependence or machine-formal proof claim. This is a companion to the same baseline research family, not a separate numbered headline.
+
+
+Publication gate 2027-01-01: two nonauthor final exact-manuscript fidelity reviews passed. Coordinator independently refreshed the prior-art search and exact current canonical scope, compiled the five-page PDF in three passes and visually inspected it. Only font encoding and literal Section signs were adjusted in typesetting. Separately coordinated two nonauthor clean Lean reruns plus coordinator rerun: eleven specifically identified component declarations, standard foundational axioms only. See Lean-VERIFICATION.md for exact statement correspondence, limits and build instructions; this does not establish a full end-to-end formal theorem.
+
+Coordinator replayed the exact dependency-free diagnostic included here with Node; every numerical field matched the preserved result (1,761 pairs, 11,863 paths, 181,836 edges, including 1,019 zero-label and 391 adjacent pairs).
