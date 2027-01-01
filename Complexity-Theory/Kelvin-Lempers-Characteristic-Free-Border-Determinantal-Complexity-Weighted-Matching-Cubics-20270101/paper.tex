@@ -1,0 +1,1035 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dc}{\operatorname{dc}}
+\newcommand{\bdc}{\underline{\operatorname{dc}}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Characteristic-Free Border Determinantal Complexity\\
+Exact Leaf Translations, Disjoint Products, and Weighted Matching Cubics}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+Lempers's recent border determinantal complexity proof for disjoint
+products and weighted three-by-three matching cubics is stated over
+algebraically closed fields of characteristic zero. We extend its
+residue-frame and support-packing mechanism to arbitrary characteristic
+by retaining exact rational leaf translations through both
+specializations. The saturated exponent lattice has its full rank
+after reduction modulo any prime, and exact scaling of the invariant
+leaf coordinates gives an integer equality between support costs and
+pivot counts, rather than a congruence. This yields the exact border
+size of sums of disjoint products over all fields and extends the
+grouped-gate, depth-four, and squarefree-monomial transfer results.
+For weighted three-by-three matching cubics we replace the
+characteristic-sensitive two-dimensional differential obstruction by
+a polynomial identity for exact translated volume, and obtain the
+transverse maximal-minor identity without Taylor denominators.
+The remaining algebraic cases are verified in every characteristic.
+Consequently the complete weighted classification has sizes
+$1,3,7$, with ordinary and border size equal; in particular the
+three-by-three permanent has border size seven in every
+characteristic other than two, and three in characteristic two.
+These are extensions of Lempers's characteristic-zero results,
+not a new first proof of that case.
+\end{abstract}
+
+\section{Statements and source scope}
+
+Let $k$ be algebraically closed, of arbitrary characteristic.
+For a polynomial $f$ define $\dc(f)$ as the least positive size of
+an exact affine-linear determinant, and $\bdc(f)$ as the least
+size whose coefficient-space Zariski closure contains $f$.
+Ordinary upper constructions below are over any ground field,
+and lower bounds over its algebraic closure imply the corresponding
+ordinary bounds and geometric border bounds over the ground field.
+For a finite ground field, the literal closure of its rational-point
+image is smaller than the geometric closure; the exact upper and the
+geometric lower also imply equality under that convention.
+
+The direct antecedent is Lempers, \emph{Border determinantal
+complexity of disjoint products and matching cubics},
+arXiv:2612.39306v2 (December 25, 2026) \cite{Lempers}.
+Its two principal theorems are expressly characteristic zero;
+Proposition~2.2 constructs a residue frame, Lemmas~3.1--3.2
+normalize by diagonal weights and count pivots, and Sections~6--8
+exclude size six for full-support weighted matching cubics.
+The previous candidate proof \cite{LempersOld} uses actual
+kernel-line translations. We credit those constructions and
+the weighted-cubic algebraic case split. Our contribution is to
+keep the \emph{full rational action}, rather than only the
+infinitesimal identities, through the degenerations, which removes
+the characteristic-sensitive equalities and differential steps.
+
+Xu \cite[Theorem~1.3]{Xu} already determined \emph{ordinary}
+determinantal complexity of disjoint products over every field;
+his Section~6 singles out the obstruction to passing that proof
+to border pencils with Laurent poles. The latest Lempers revision
+answers the characteristic-zero border question. Ordinary
+$\dc(\operatorname{per}_3)=7$ outside characteristic two is
+due to Alper--Bogart--Velasco \cite[Corollary~1.4]{ABV};
+the ordinary weighted classification over $\mathbb C$ is also
+due to Lempers \cite[Proposition~5.2]{LempersWeighted}.
+The asymptotic cubic bounds for the permanent, including the
+odd-characteristic extension of Sheshadri \cite{Sheshadri},
+are distinct from this fixed-size exact result.
+
+\begin{theorem}[Disjoint products]\label{th:disjoint}
+Over every field, the ordinary and geometric border determinantal
+complexities of
+\[
+ F_{r,d}=\sum_{i=1}^r\prod_{j=1}^d x_{ij}
+\]
+coincide. Their value is $d$ for $r=1,2$, and $r(d-1)+1$ for $r\ge3$
+(including $d=1$). For $r\ge3,d\ge2$ the latter is the sharp maximum
+of border determinant complexity on the border Chow-rank-at-most-$r$
+locus of forms of degree $d$ in $n\ge rd$ variables.
+\end{theorem}
+
+Arrange the physical matrix as
+$\begin{psmallmatrix}a&b&c\\d&e&f\\g&h&i\end{psmallmatrix}$.
+For scalar weights $A,B,C,D,E,F$ write
+\[
+ G=Aaei+Bbfg+Ccdh+Dceg+Ebdi+Fafh,\qquad
+ \Delta=ABC+DEF .
+\]
+Here the last $F$ in the coefficient list is a scalar, not a form.
+\begin{theorem}[All weighted matching cubics]\label{th:matching}
+Over every field, $\bdc(G)=\dc(G)$ with common value
+\[
+ \begin{cases}
+ 1,& G=0,\\
+ 3,& G\ne0,\ \Delta=0,\\
+ 7,&\Delta\ne0 .
+ \end{cases}
+\]
+In particular $\bdc(\operatorname{per}_3)=\dc(\operatorname{per}_3)
+=7$ if $\operatorname{char}k\ne2$, and equals $3$ otherwise.
+\end{theorem}
+
+The support theorem in Section~3 also transfers lower bounds
+under independent squarefree monomial factors. We will apply it
+to grouped and cyclic-core constructions. All lower proofs below
+are analytic algebraic arguments; no Lean compilation or axiom
+audit of the new statements is claimed.
+
+\section{The full rational leaf action}
+
+Write $f=Cf_0$, where $f_0$ is irreducible of degree at least two
+in $N_0$ variables, and $C$ is a product of $c$ independent new
+variables. Initially one may take $f_0$ homogeneous; the proof
+of the next frame assertion does not need homogeneity.
+Set $N=N_0+c$. Use all coordinates $x_i$ in
+\[
+ K=\Frac(k[X]/(f_0))(Z_1,\ldots,Z_c).
+\]
+Choose a core coordinate $o$ with $(f_0)_o\ne0$ in $K$.
+Such a coordinate exists in arbitrary characteristic: over
+the perfect field $k$, an irreducible polynomial of degree
+at least two cannot have all partial derivatives zero (it would
+be a nontrivial characteristic-power).
+The rational top form on this chosen simple component is
+\[
+ \Omega=\frac{1}{C(f_0)_o}\bigwedge_{i\ne o}dx_i .
+ \tag{1}\label{eq:res}
+\]
+The order and sign of the wedge are fixed arbitrarily.
+
+\begin{lemma}[Full translations and residue specialization]\label{lem:full}
+If $f$ is in the size-$m$ border image, $2\le m<N$, put $p=N-m$.
+Then for independent parameters $q=(q_j)_{j\in P}$ there is a
+rational $N\times p$ matrix $B$ on $K$, with a row pivot
+$B_P=I_p$, such that the substitutions
+\[
+ S_q(x)=x+B(x)q
+\]
+are rational translations on $f_0=0$ and satisfy
+\[
+ B(S_q)=B,\qquad S_q^*\Omega=\Omega .
+ \tag{2}\label{eq:full}
+\]
+Composition is interpreted generically in the independent parameters.
+In particular they give an exact rational additive-group action.
+Their infinitesimal fields $V_jx_i=B_{ij}$ annihilate $B$ and commute.
+\end{lemma}
+\begin{proof}
+We recall the generic incidence construction of
+\cite[Proposition~2.2]{Lempers}, then verify the stronger reduction
+of its full rational laws. Let $O=k[[s]]$ and $L=k((s))$.
+Curve selection in the proper compactification of the graph of the
+coefficient map gives a pencil $M_*$ over $L$ whose determinant has
+integral polynomial coefficients and reduction $f$. Explicitly, choose
+a closed point over the target, pass a curve through it meeting the
+original graph, normalize and complete at the point. The residue
+field is $k$, with Laurent source coordinates and regular target
+coordinates. This uses no characteristic-zero theorem.
+
+Relabel the physical coordinates $(x_1,\ldots,x_m,y_1,\ldots,y_p)$,
+where $x_1=o$. Let $y=y_1$. If $s^aM_*$ is integral, use the
+source perturbation
+\[
+ H=[\,x\mid x_1e_2-ye_1\mid\cdots\mid x_1e_m-ye_{m-1}\,],
+ \quad M=M_*+\beta s^{(m-1)a+1}H .
+\]
+The changed determinant terms all have strictly positive $s$-order.
+The scalar $\beta\in k^\times$ may be chosen so that $F_s=\det M$
+has full degree $m$, is absolutely irreducible over $L$, and has
+the nonempty chart described next. Indeed $\det H=
+x_1^m+\sum_{j=2}^m y^{j-1}x_1^{m-j}x_j$
+is primitive linear in $x_m$ over any field extension.
+The full-degree and absolute-irreducibility tests are open
+(by the projective multiplication maps for fixed degrees).
+The chart minor tests are also open on the line of pencils:
+for $H$ take $y=1$, the kernel label $z=(-1,\ldots,-1)$,
+and $x=e_1-e_m$. The chart matrices are unitriangular at the
+required minor. This remains true in characteristic two.
+Only finitely many choices of $\beta$ are excluded.
+
+Write $M=[b\mid D]=A+\sum_i x_iL_i+\sum_jy_jL_{y_j}$ and
+$u=(1,-z)^{\mathsf T}$, where $z$ has length $m-1$.
+On the nonempty open kernel-incidence chart,
+\[
+ T(z)=[L_1u\mid\cdots\mid L_mu],\qquad
+ x=-T(z)^{-1}\Big(Au+\sum_jy_jL_{y_j}u\Big).
+\]
+The lower cofactor equations recover $z$, so $(y,z)$ are
+rational coordinates on $F_s=0$ and $x$ is affine in $y$ at fixed
+$z$. The source residue calculation, by differentiating the
+first column $Mu$ and the equations $Mu=0$ at fixed $z$, is
+\[
+ (F_s)_{x_1}=\det[L_1u\mid D]
+     =\det T(z)\det\frac{\partial(x_2,\ldots,x_m)}{\partial z}.
+\]
+Indeed $T(z)\partial_z x=D$. Thus the generic residue in these
+coordinates is $\pm(\det T(z))^{-1}dy\,dz$.
+Ordinary translation in the $y$ coordinates at fixed $z$
+preserves not just its divergence but the \emph{entire} form,
+and leaves the affine velocity matrix unchanged.
+
+Choose a maximal velocity minor of smallest valuation on the
+generic simple-component local ring and multiply the columns
+by its inverse. This basis change depends only on the old
+leaf invariants, so the new translations and the full residue
+identity are preserved. Cramer's rule makes all new velocity
+entries regular and the chosen pivot identity exact.
+
+Here are the specialization details. The primitive absolutely
+irreducible $F_s$ gives a domain $O[X,Z]/(F_s)$. Localize at
+the prime over $s=0$ belonging to the specified factor $f_0$.
+Since $F_s=Cf_0+sG$ and $C$ is a unit there, the maximal ideal
+is the nonzero principal ideal $(s)$. The local domain is a
+DVR $R$, with residue field $K$. Moreover $(F_s)_o$ is a unit
+reducing to $C(f_0)_o$.
+Extend this valuation to the rational function field in the
+independent parameters by the Gauss valuation. For a regular
+fraction before substitution, its denominator after
+$x\mapsto x+Bq$ has nonzero reduction at $q=0$ because the
+original denominator is a unit. Hence it remains a unit in
+the parameter valuation ring. All rational composition identities
+therefore specialize. In particular $F_s(x+Bq)=0$ reduces
+to $C(x+Bq)f_0(x+Bq)=0$ with the first factor nonzero
+at $q=0$, proving $f_0(x+Bq)=0$.
+
+The derivatives in physical free coordinates are
+$\partial_i-(F_s)_i/(F_s)_o\,\partial_o$ for $i\ne o$.
+They preserve $R$ and commute with reduction, by the quotient
+rule and the unit denominator. The full pulled-back residue
+in these coordinates is the density composed with the
+translation times its rational Jacobian determinant, an
+identity in the parameter valuation ring. Its reduction is
+exactly \eqref{eq:full}, with density \eqref{eq:res}.
+This argument specializes rational identities before
+differentiating in the translation parameters. The group
+composition identity follows from constancy of $B$ on its
+translated points, and infinitesimal assertions follow by
+differentiation at zero.
+\end{proof}
+
+A useful stability observation will be used in the next
+degeneration. If a translation parameter is changed to
+$A(x)q'$ where the rational matrix $A$ is invariant on the old
+leaves and invertible for a pivot normalization, then
+the full identities persist. In free coordinates, write $\widehat B$
+for the rows of $B$ other than the eliminated coordinate and
+$L_0$ for the derivative of the fixed-parameter translation
+evaluated at $q=Aq'$. Differentiating the leaf identities
+gives $L_0\widehat B=\widehat B$ and
+$D(Aq')\widehat B=0$. The actual derivative is
+$L_0(I+\widehat B D(Aq'))$. Its extra matrix inside the
+parentheses squares to zero, so the determinant is one
+in every characteristic. This proves the reparametrized
+residue identity. Reparametrizing by the inverse of a new
+pivot block is of this invariant type.
+
+\section{Integer support costs in arbitrary characteristic}
+
+Let $\mathcal S$ be the monomial support of $f_0$ and
+$E_{\mathbb Q}=\Span_{\mathbb Q}\{\alpha-\alpha_0:\alpha\in\mathcal S\}$,
+with zero extra-coordinate entries. Put
+$\Lambda=E_{\mathbb Q}\cap\mathbb Z^N$ and $h=\rank\Lambda$.
+A crucial point in positive characteristic is that the
+\emph{saturated} lattice is a direct summand of $\mathbb Z^N$.
+Thus its base change $E_k=\Lambda\otimes_{\mathbb Z}k\subset k^N$
+has dimension exactly $h$ in every characteristic, even if the
+unsaturated integer generators $\alpha-\alpha_0$ lose rank.
+
+The logarithmic columns are $U_{ij}=x_j B_{ij}/x_i$ for $j\in P$,
+and $W=\Span_K\{U_j\}$. All coordinates are nonzero in $K$.
+We use the diagonal degeneration of \cite[Lemma~3.1]{Lempers}
+with its full identities retained as follows.
+Clear a common polynomial denominator for the maximal logarithmic
+minors and group the numerators by classes modulo $\Lambda$.
+In each class write a representative monomial times a vector
+of coefficients in $k(x^\lambda:\lambda\in\Lambda)$.
+Discard identically zero class vectors. Choose an integer
+weight in $\Lambda^\perp$ separating the finitely many surviving
+classes, possible because $\Lambda$ is saturated. Diagonal
+scaling with parameter $\epsilon$ is an automorphism of $K(\epsilon)$:
+the core and total limit polynomials each scale by a character.
+The residue scales by their character quotient with the
+coordinate volume character, a scalar independent of $x$.
+Hence all frame identities are preserved.
+
+Normalize at a nonzero component of the unique lowest-weight
+class. Physical minors and logarithmic minors have the same
+$\epsilon$-orders because coordinate factors are units; the
+new logarithmic matrix is the old one multiplied by the inverse
+of its pivot block. Its entries reduce to ratios of coefficients
+from that lowest class. The full composition and residue
+identities reduce by precisely the independent-parameter
+unit-denominator argument in Lemma~\ref{lem:full}, now at
+$\epsilon=0$; physical derivatives fix $\epsilon$ and preserve
+the coefficient valuation ring. We may consequently assume
+\[
+ U_{ij}\in k(x^\lambda:\lambda\in\Lambda)
+ \tag{3}\label{eq:logfield}
+\]
+along with \eqref{eq:full}. No torus action on a pencil is
+asserted; only its rational frame is degenerated.
+
+Call $e\in K^N$ \emph{lattice-balanced} if it annihilates $E_k$.
+Then $R_e x_i=e_i x_i$ gives a derivation on $K$,
+and by \eqref{eq:logfield} kills every $U_{ij}$.
+Indeed it kills $x^\lambda$ for $\lambda\in\Lambda$;
+the original monomial exponent differences lie in that lattice,
+so the derivation is tangent to $f_0=0$.
+Differentiation of $x_iU_{ij}=x_jB_{ij}$ gives
+\[
+ R_e B_{ij}=(e_i-e_j)B_{ij}.
+ \tag{4}\label{eq:logrelation}
+\]
+If $e\in W$ then $R_e$ is also $\sum_{j\in P}e_jx_jV_j$,
+so $R_e B=0$. Consequently nonzero entries of $B$
+connect only equal levels of a lattice-balanced vector in $W$.
+Using the identity pivot, the indicator of each nonzero level
+therefore lies in $W$.
+
+The ordinary logarithmic gradient
+$(x_i(f_0)_i)_i$ (zero at extra factors) is nonzero and belongs
+to $E_k\otimes K$: subtract $\alpha_0$ using $f_0=0$.
+It annihilates $W$ by tangency. Hence
+\[
+ \dim_K(W\cap\operatorname{Ann}(E_k))\ge p-h+1.
+ \tag{5}\label{eq:balance}
+\]
+Choose an element in this space with distinct nonzero entries
+at an independent pivot minor, giving at least $p-h+1$ distinct
+nonzero level indicators if this number is positive.
+
+The following step is what upgrades infinitesimal congruences
+to exact integer counts.
+\begin{lemma}[Integer indicator cost]\label{lem:integer}
+If $\mathbf1_D\in W$ for a nonempty subset $D$ of coordinate
+positions, then its core part $A=D\cap X$ meets every support
+monomial of $f_0$ in the same exponent count $b(A)$,
+where the count is an ordinary integer. Furthermore
+\[
+ |P\cap D|=|A|-b(A)>0 .
+ \tag{6}\label{eq:pivotinteger}
+\]
+\end{lemma}
+\begin{proof}
+In the full translation \eqref{eq:full}, substitute
+$q_j=(\delta-1)x_j$ for pivots $j\in D$ and zero otherwise,
+with independent $\delta$. The resulting map scales precisely
+the coordinates in $D$ by $\delta$, because
+$\operatorname{diag}(x)\mathbf1_D=B\operatorname{diag}(x_P)
+(\mathbf1_D)_P$. The substitution into all rational identities
+is valid: at $\delta=1$ the original unit denominators
+are nonzero. In particular $f_0(\delta^D x)=0$ in $K(\delta)$.
+Read its coefficients in powers of $\delta$. Each weight
+component, as a polynomial in the core variables, is divisible
+by $f_0$ and has degree at most $\deg f_0$, so every nonzero
+component is a scalar multiple of $f_0$. Only one can occur.
+Thus the common support count is an integer, not just
+a congruence in $k$.
+
+To count pivots, introduce the invariant label field
+\[
+ L_1=k(B,x-B\pi x),\qquad u=\pi x,\quad K=L_1(u),
+\]
+where $\pi$ selects the pivot rows. All label generators are
+fixed under the exact translations, and the $u$ entries are
+algebraically independent over $L_1$: any relation would
+persist under translation by independent $q$, which is
+impossible. Moreover every full rational invariant lies in
+$L_1$. Indeed rational functions in independent $u$ that
+satisfy $R(u+q)=R(u)$ for independent $q$ are constant in $u$,
+since $u+q$ is another independent tuple. We do not use the
+vanishing of a derivative to infer rational invariance,
+which would fail in positive characteristic.
+
+The finitely generated field $L_1$ over the perfect field $k$
+has a separating transcendence basis $b$.
+Together with $u$ it is a separating basis of $K$, so
+$\Omega=H\,db\wedge du$ for some $H\in K^\times$.
+Exact translation invariance makes $H\in L_1$. The diagonal
+scaling above fixes $L_1$ and multiplies the pivot variables
+in $D$ by $\delta$. It therefore scales this volume form
+by $\delta^{|P\cap D|}$.
+On the other hand the explicit weighted residue \eqref{eq:res}
+scales by $\delta^{|A|-b(A)}$: if the chosen coordinate $o$
+scales by $g_o$, differentiating the homogeneous-under-that-scaling
+identity gives $g_o(f_0)_o(gx)=\delta^{b(A)}(f_0)_o(x)$;
+the extra monomial factor cancels exactly its own coordinate
+volume scaling. Comparing powers of the transcendental
+$\delta$ gives \eqref{eq:pivotinteger} as an equality of integers.
+A nonempty vector in $W$ uses at least one identity pivot.
+\end{proof}
+
+\begin{theorem}[Characteristic-free packing]\label{th:pack}
+Under Lemma~\ref{lem:full}, if $t=p-h+1>0$ then there are
+$t$ pairwise disjoint nonempty balanced subsets of core
+coordinates of positive costs $|A_i|-b(A_i)$, such that
+\[
+ \sum_{i=1}^t\bigl(|A_i|-b(A_i)\bigr)\le p.
+\]
+Thus an obstruction by total pivot cost at size $M$ for $f_0$
+transfers to size $M+c$ for $Cf_0$ with independent squarefree
+monomial $C$.
+\end{theorem}
+\begin{proof}
+Combine \eqref{eq:balance} with Lemma~\ref{lem:integer}
+on the disjoint nonzero level indicators.
+Their pivot sets are disjoint subsets of the $p$ physical pivots,
+even though some pivots may be extra-coordinate positions.
+\end{proof}
+
+\section{Disjoint products and inherited certificates}
+
+For $r\ge3,d\ge2$, the disjoint sum $F_{r,d}$ is primitive linear
+in one variable and hence irreducible, since its coefficient
+and its other terms have disjoint variables. Its support-difference
+dimension is $r-1$. At proposed size $r(d-1)$ there are $p=r$
+remaining pivots; Theorem~\ref{th:pack} demands two disjoint
+nonempty balanced sets. Each contains exactly $b\ge1$ variables
+of each of the $r$ rows, and its cost is $(r-1)b$.
+The combined cost is at least $2(r-1)>r$, contradiction.
+For the upper bound the standard directed path pencil
+\cite{Xu,Lempers} has $r(d-1)$ internal path states and one root,
+giving size $r(d-1)+1$. It is defined over every field.
+For two rows the $d\times d$ matrix having the first monomial
+on its diagonal and the second on its directed cycle
+(with one sign adjustment) gives the degree bound; one row
+is diagonal and $d=1$ is linear. This proves Theorem~\ref{th:disjoint}.
+Any sum of $r$ products of $d$ linear forms is a linear
+substitution in the universal disjoint polynomial, so the upper
+bound persists on its Chow border locus. The universal example
+in $rd$ variables gives equality for every $n\ge rd$.
+
+Theorem~\ref{th:pack} proves the characteristic-free versions of
+the grouped-gate and depth-four formulas of our companion
+\cite{Grouped}. We recall their scope explicitly.
+For a sum of $q$ groups each consisting of one common gate times
+$r_g$ disjoint products of length $d-1$, put $r=\sum r_g$.
+For $r\ge3$ the exact size is $r(d-2)+2$ if $q=1,2$,
+and $r(d-2)+q+1$ if $q\ge3$. It is $d$ for $r\le2$.
+Indeed for $q\ge2$ the rank is $r-1$, and a union of $t$
+disjoint balanced sets of total common count $s\ge t$ contains
+at least $r(s-1)+q$ cells and therefore costs at least
+$(r-1)t-r+q$. For $q\ge3$ the preceding path size has
+$p=r,t=2$; for $q=2$ the preceding binary cyclic-core
+size has $p=r+1,t=3$. Both are impossible for $r\ge3$ when the preceding size is at least two;
+for $q=2,d=2$ the degree gives the lower bound directly.
+The $q=1$ exact formula follows from the disjoint theorem and
+squarefree transfer of its packing certificate if $d\ge3$; if $d=2$
+the core is linear and degree gives equality. Upper affine
+pencils from the companion are field-independent; independent
+squarefree factors add their number.
+
+For the depth-four family $\sum_g\prod_{j=1}^{s_g}P_{gj}$,
+each $P_{gj}$ a sum of $r_{gj}$ disjoint monomials with entirely
+distinct variables and homogeneous equal total group degree,
+put $N$ equal to the variable count, $A=\sum_{g,j}(r_{gj}-1)+q-1$,
+$T=\sum_g\min_j r_{gj}$. Each balanced union of common count
+$b$ meets all groups collectively in at least $Tb$ cells,
+so its summed pivot cost is at least $(T-1)b$.
+The standard path upper $N-A$ is exact if $2(T-1)>A+1$.
+For $q=2$ with at least $s$ factors per group, an $s$-cyclic core
+upper $N-A-s+1$ is exact if $(s+1)(T-1)>A+s$.
+In particular for uniform-within-group counts $r_{gj}=r_g$,
+$q=2$, equal $s\ge2$ factors per group, and $R=r_1+r_2>2$,
+the exact size is $R(d-s)+s$, and for $q\ge3,s=2$ it is
+$R(d-2)+q+1$. The proofs are the same integer packing and
+path-state counts in \cite{Grouped}.
+All longer-gate and read-once support-packing certificates
+specified there also hold in every characteristic.
+No general optimality claim is made when a packing criterion fails.
+
+\section{Weighted matching cubics: reduction to full support}
+We give the characteristic-free changes to the Lempers
+\cite{Lempers} matching-cubic proof and record the algebraic
+case checks to make the small-characteristic scope explicit.
+The five following sections use its coefficient order.
+
+The size-seven upper has a universal weighted path form.
+For physical rows $(a,b,c),(d,e,f),(g,h,i)$ let
+\[
+ T=\begin{pmatrix} Ae&0&Ff\\Ed&Bf&0\\0&De&Cd\end{pmatrix},\qquad
+ M_7=\begin{pmatrix}
+ 0&(a,b,c)&0\\
+ 0&I_3&-T\\
+ -(i,g,h)^{\mathsf T}&0&I_3
+ \end{pmatrix}.
+\]
+Its Schur complement gives $\det M_7=G$.
+The incidence grid
+\[
+ Y=\begin{pmatrix}e&i&a\\g&b&f\\c&d&h\end{pmatrix}
+\]
+has row weights $(A,B,C)$ and column weights $(D,E,F)$.
+Write $U=ABC,V=DEF$. If both parities are incomplete,
+choose a missing row and missing column; starting from the
+determinantal form with row weights all one and column weights
+$(1,1,-1)$, scale cells in the missing column by their desired
+row weights and cells in the missing row by their desired
+signed column weights. The intersection is zero, and the
+active products acquire exactly their weights. If full support,
+diagonal cell factors
+\[
+ \begin{pmatrix} D&E&A/(DE)\\1&1&B\\1&1&C\end{pmatrix}
+\]
+give row products $A,B,C$ and column products $D,E,U/(DE)$;
+thus full support reduces to row weights one and column weights
+$(1,1,q)$ with $q=V/U$. At $q=-1$ this is the determinant
+with physical rows $(a,b,-c),(-d,e,f),(g,h,i)$.
+It follows that all nonzero cases with $\Delta=0$ have size
+three, and degree forces equality, in every characteristic.
+
+If exactly one parity is complete and $\Delta\ne0$, transpose
+the incidence grid if needed so rows are complete. In one row
+of $Y$, scale the entry in an inactive column by $\epsilon^{-2}$
+and the other two by $\epsilon$. All row products are unchanged
+and the active column products tend to zero.
+Normalize the row products to one by scaling each cell in the
+inactive column. A border-size-six representation would therefore
+specialize to a size-six border representation of the universal
+three disjoint cubics, contrary to Theorem~\ref{th:disjoint}.
+These operations and the size-one zero case are polynomial
+identities in all characteristics.
+
+It remains to exclude size six for full support $\Delta\ne0$.
+The cubic is primitive linear in $a$: its irreducible coefficient
+$Aei+Ffh$ does not divide the other coefficient $Bfg+Edi$;
+these are distinct quadratic binomials. Thus it is irreducible
+and Lemma~\ref{lem:full}, followed by the torus normalization of
+Section~3, supplies a rank-three frame $B$ with integer indicator costs.
+
+The balanced space has dimension five and consists of row-plus-column
+weights. Indeed the monomial equalities imply
+$a=c+g-i,\ b=c+h-i,\ d=f+g-i,\ e=f+h-i$ as weights, and the
+remaining monomial equality follows. Row-plus-column generators
+form a five-dimensional space in every characteristic and annihilate
+the saturated support lattice (they do so integrally). They therefore
+span its annihilator. The full radial indicator is impossible:
+it would require $9-3=6$ pivots, not three.
+If $W$ meets this balanced space nontrivially, take a nonzero
+level indicator. By Lemma~\ref{lem:integer} this indicator is
+balanced as an \emph{integer} vector; one must not classify binary
+row-plus-column patterns only modulo two. Over the rationals
+such a binary pattern consists of full parallel stripes: row
+differences are constant, and if two rows differ they are full
+and empty, forcing each row constant. A union of $b$ stripes costs
+$2b$ pivots. Thus exactly one stripe is selected with two
+pivots, and the remaining pivot is outside. Equation~\eqref{eq:logrelation}
+separates the corresponding frame supports. This is the split case.
+The other case is transverse, meaning $W$ meets the balanced
+space only at zero.
+
+\section{The split case: exact two-variable volume}
+
+Permute rows or columns and transpose the physical matrix
+if necessary so that the isolated stripe is the first row.
+Write $X'=(d,e,f,g,h,i)$ and
+\[
+ Q(X')=(Aei+Ffh,\ Bfg+Edi,\ Cdh+Deg)^{\mathsf T}.
+\]
+The two within-stripe directions span $Q^\perp$; every component
+of $Q$ is nonzero in the function field by degree.
+The pairing matrix between the other two rows is
+\[
+ \begin{pmatrix}0&Ff&Ae\\Bf&0&Ed\\De&Cd&0\end{pmatrix},
+\]
+of determinant $\Delta def$.
+Let $w$ be the outside velocity on $X'$. It is not a scalar
+multiple of $X'$ (otherwise the isolated-stripe dilation,
+plus this nonzero outside radial direction, would give the
+forbidden full radial vector). The frame is exactly constant
+along its outside translation. Thus $Q(X'+qw)$ remains
+orthogonal to the same two stripe directions and is
+projectively constant. Since $Q$ is quadratic, for field
+elements $s,p$ we obtain
+\[
+ Q(w-TX')=(T^2-sT+p)Q(X').
+ \tag{7}\label{eq:ratioquadratic}
+\]
+This follows by expanding the full translation at independent
+parameter $q$ and homogenizing, not by differentiating twice.
+
+We recall the ratio classification in \cite[Lemma~6.2]{Lempers},
+checking the repeated-root case without divisions by small
+integers. Set $y_j=w_j/X'_j$ and temporarily absorb the six
+nonzero physical products into the corresponding six coefficients.
+The transformed $\Delta$ is the original $\Delta defghi$,
+so remains nonzero, and the products $AB-EF$, $AC-DF$, $BC-DE$
+are monomials times nonzero quadratic binomials modulo $G$.
+For $z=y-T\mathbf1$ put
+\[
+ N(z)=(Az_ez_i+Fz_fz_h,\ Bz_fz_g+Ez_dz_i,\
+       Cz_dz_h+Dz_ez_g).
+\]
+Then \eqref{eq:ratioquadratic} gives
+$N(z)=(T^2-sT+p)N(\mathbf1)$, and direct cancellation gives
+\[
+ \Delta z_dz_ez_fz_g
+ =ACz_dz_eN_2(z)-ECz_d^2N_1(z)+EFz_dz_fN_3(z).
+ \tag{8}
+\]
+The monic quadratic therefore divides a product of linear
+factors and splits over the field. At each root a coordinate is
+zero; for instance $z_d=0$ forces $z_fz_g=z_ez_g=0$,
+so either a column or a row is zero. All other positions
+are analogous by permutation. If one entire row of ratios equals
+$\alpha$, cancellation of $T-\alpha$ in the identity for $N$
+gives an invertible linear system (determinant $\pm\Delta$)
+for the other row, whose values are all $s-\alpha$.
+These two values differ by nonradiality.
+
+Otherwise the roots mark columns. A repeated root, after
+moving its column first, gives $y_d=y_g=\alpha$.
+Write $x,y',z',w'$ for the remaining differences from $\alpha$
+in cells $e,f,h,i$. The vanishing constant and linear
+coefficients give
+\[
+ Axw'+Fy'z'=0,\quad A(x+w')+F(y'+z')=0,\quad
+ By'+Ew'=Cz'+Dx=0 .
+\]
+Elimination gives $\Delta xy'=0$. If $x=0$ then $z'=0$
+and the nonzero $AB-EF$ kills $y',w'$; if $y'=0$
+then $w'=0$ and $AC-DF$ kills $x,z'$. The other column
+positions are the permuted instances. This contradicts
+nonradiality, so the two roots are distinct and mark
+distinct columns. This argument uses the vanishing linear
+coefficient at a repeated root, not division by two.
+
+We now use exact translating volume, rather than the
+two-dimensional differential contradiction of
+\cite[Lemma~6.1]{Lempers}. Return to the original coefficients.
+In the row-constant case use rational coordinates
+\[
+ u=d,\quad v=g,\quad r=e/d,\quad t=f/d,\quad
+ \ell=h/g,\quad n=i/g
+\]
+and keep $b,c$ as free coordinates, eliminating $a$.
+The ratios $r,t,\ell,n$ and the first-row coordinates $b,c$
+are exactly invariant on the full outside leaf.
+The Jacobian for the six physical coordinates is $u^2v^2$
+up to sign, and $Q_1=uv(A r n+F t\ell)$. The residue
+density in these coordinates is thus $uv$ times a nonzero
+invariant label factor.
+
+In the column-constant case move the two marked columns
+to the first two positions. Use
+\[
+ u=d,\ v=e,\ r=g/d,\ t=h/e,\quad
+ \ell=Q_1/(uv),\ n=Q_2/(uv).
+\]
+The column ratios $r,t$ are invariant. Since
+$Q_3=uv(Ct+Dr)\ne0$ scales by the product of the two column
+scalings, the projectively invariant $Q$ makes $\ell,n$
+exactly invariant too. The remaining cells $f,i$ are solved by
+\[
+ \begin{pmatrix}Ft&A\\Br&E\end{pmatrix}
+ \binom{f}{i}=\binom{u\ell}{vn}.
+\]
+The determinant $FEt-ABr$ is nonzero. The Jacobian contribution
+from $f,i$ in $\ell,n$ is $uv/(FEt-ABr)$; the contribution
+from $g,h$ in $r,t$ is $uv$. Since $Q_1=uv\ell$,
+again the residue density is $uv$ times a nonzero invariant
+label factor. All these coordinates are mutually rational
+with the physical free coordinates.
+
+In both charts the outside leaf acts
+\[
+ u\longmapsto u+q a',\qquad v\longmapsto v+q b',
+\]
+with rational velocities $a',b'$ and all other labels fixed.
+Exact residue invariance implies the polynomial identity
+\[
+ (u+q a')(v+q b')
+ \det\!\left(I_2+q\frac{\partial(a',b')}{\partial(u,v)}\right)=uv
+ \tag{9}\label{eq:volumecontradiction}
+\]
+over the field, with derivatives taken holding the labels fixed.
+The right hand side is a nonzero constant in $q$. Each factor
+on the left must therefore be constant, forcing $a'=b'=0$,
+contrary to the existence of the outside pivot.
+This elementary polynomial argument replaces the source
+differential contradiction that used the small integers two and
+three. It works without any characteristic restriction.
+
+\section{Transverse leaf: propagate volume by the exact action}
+
+Let $R_1,\ldots,R_4$ be diagonal projections onto the first two
+rows and first two columns. For a point $v$ write
+$\mathcal R(v)=[v,R_1v,R_2v,R_3v,R_4v]$ and
+$g(v)=\nabla G(v)$. At the generic $x$, the three frame
+columns and the five torus columns span the tangent hyperplane,
+by transversality. They have rank eight. Thus for a nonzero
+rational scalar $\kappa$,
+\[
+ \det[e_\nu,B,\mathcal R(x)]=\kappa\,g_\nu(x).
+\]
+Up to a fixed sign $\kappa$ is the residue evaluated on these
+eight tangent columns.
+
+For $S_q(x)=x+Bq$ we have $D S_q B=B(S_q)=B$, and for a
+constant row, column or radial generator $e$ equation
+\eqref{eq:logrelation} gives
+\[
+ D S_q(R_e(x))=R_e(S_q(x))-\sum_{j\in P} e_j q_j B_j .
+\]
+Subtracting frame columns does not change the volume of that
+basis. By exact residue invariance it follows directly that
+$\kappa(S_q)=\kappa$. This is a full rational identity, not
+the inference from a zero derivative to a rational invariant.
+Consequently substituting $x+Bq$ and homogenizing in $(z,y)$
+gives the source's maximal-minor relation
+\cite[Proposition~7.1]{Lempers}, now without Taylor factorials:
+\[
+ \det[e_\nu,B,\mathcal R(v)]=\kappa z^3g_\nu(v),
+ \quad v=zx+By,\qquad G(v)=0.
+ \tag{10}\label{eq:major}
+\]
+The determinant expression has degree five in $v$, while
+the gradient has degree two. The map $(z,y)\mapsto v$ is
+injective by transversality and the exclusion of the radial
+direction.
+
+For completeness we verify that the subsequent algebraic
+obstructions in the source work in arbitrary characteristic,
+including two and three. For this polynomial analysis one may
+extend the field to its algebraic closure.
+
+\subsection*{No empty stripe and no repeated nonzero part}
+At $v=x+By$, if a physical stripe is empty, its indicator
+gives a relation among the torus columns, hence $g(v)=0$ by
+\eqref{eq:major}. Suppose the first row is empty. The other
+two rows satisfy $Q=0$. If the second row is full, the
+pairing determinant $\Delta def$ forces the third row empty.
+If, for example, $d=0$, the two equations $Bfg=Deg=0$
+force either the second row empty or the first column empty.
+There are therefore two empty stripes. Their independent
+indicators reduce the rank of the eight columns to at most
+six. Every first variation of the determinants in
+\eqref{eq:major} is then zero by multilinearity.
+Varying along $x$ gives $\operatorname{Hess}G(v)x=0$,
+because $g(v)=0$ (so the derivative of $z^3$ is harmless
+also in characteristic three).
+In second- and third-row positions, these equations pair
+the other row of $v$ with the first row $(a_0,b_0,c_0)$ of $x$.
+The pairing matrix
+\[
+ \begin{pmatrix}0&Cc_0&Eb_0\\Dc_0&0&Aa_0\\Bb_0&Fa_0&0\end{pmatrix}
+\]
+has determinant $\Delta a_0b_0c_0\ne0$. The other two rows
+must both vanish, contrary to the injective four-dimensional
+parameter space. Thus every stripe is occupied at every
+point on the affine slice.
+
+Full cell support implies $g(v)\ne0$ by the same pairing
+matrix. With incomplete support, there are at least three
+partial derivatives each having a unique nonzero monomial.
+To see this put $a=0$. If $b,c,d,g$ are all occupied, the
+four pairs from $\{b,c\}\times\{d,g\}$ force distinct derivatives
+at $e,f,h,i$. Otherwise transpose and permute to
+$b\ne0,c=0$. If $dg\ne0$ then the derivatives at $f,i$
+are forced, and one of those at $d,g$ is forced since $f$
+or $i$ is occupied. In the remaining case take $d\ne0,g=0$;
+the derivative at $i$ is forced; if $i\ne0$ then those at
+$d,b$ are forced; if $i=0$ then $fh\ne0$ and those at
+$a,g$ are forced. This uses only nonzero coefficients,
+so there is no characteristic cancellation. Equation
+\eqref{eq:major} gives rank eight everywhere on the affine slice.
+
+Normalize the nine cell values by the corresponding nonzero
+$x_i$ and absorb their products into the coefficients.
+Use $a,\ldots,i$ now for the resulting linear parts in
+the three variables $y$, and $a_z=z+a(y)$ etc., writing
+$\bar a=1+a(y)$ on the affine slice. The identity becomes
+\[
+ A a_z e_z i_z+B b_z f_z g_z+C c_z d_z h_z
+ +D c_z e_z g_z+E b_z d_z i_z+F a_z f_z h_z=0.
+ \tag{11}\label{eq:nine}
+\]
+The new six coefficients are nonzero and their parity determinant
+$\Delta$ is multiplied by $\prod x_i$, so is still nonzero.
+Also $A+B+C+D+E+F=0$.
+The nine linear parts span the three-dimensional dual space.
+Every stripe's homogeneous forms span $z$, by the no-empty-stripe
+assertion. No nonzero direction in $y$ is a row-plus-column
+dilation at any point of the affine slice. Finally two equal
+nonzero linear parts would have a common affine zero, at which
+their two normalized rows of the frame-and-torus matrix coincide
+(the torus entries are zero). All maximal minors except
+possibly those deleting these two rows vanish.
+Equation~\eqref{eq:major} would give gradient support at most
+two, contrary to the preceding incomplete-support analysis.
+Equal linear parts in different cells must therefore both
+be zero. We call a zero linear part a constant cell.
+
+\subsection*{At most one constant cell per stripe}
+Suppose $a=b=0$. First $c\ne0$: otherwise divide
+\eqref{eq:nine} by $z$. The image of the last two homogeneous
+triples is totally isotropic for the quadratic
+$Aei+Bfg+Cdh+Deg+Edi+Ffh$. Its polar pairing is
+nondegenerate, with cross determinant $\Delta$, in every
+characteristic, including two. Its totally isotropic spaces
+have dimension at most three, by inclusion in their orthogonal
+complements. But the linear map from $(z,y)$ to the two triples
+is injective: a kernel element would give a direction with
+values $-z$ in the last two rows and zero in the first,
+a forbidden torus dilation at the marker unless zero.
+This would give dimension four, a contradiction.
+
+A constant rectangle $a=b=d=e=0$ is also impossible.
+The map $y\mapsto(c-f,g-h,i-h-f)$ is injective because a
+kernel vector gives the sum of a third-row and third-column
+dilation at the marker. It is thus onto. The linear terms
+of \eqref{eq:nine} at $z=1$, using the marker sum, give
+\[
+ (C+D)(c-f)+(B+D)(g-h)+(A+E)(i-h-f)=0 .
+\]
+Hence $C+D=B+D=A+E=0$, and then $B+F=0$, implying
+$\Delta=0$. If $d=0$, setting $z=0$ first gives $Dceg=0$.
+Here $c,g\ne0$ by the exclusion of constant stripes;
+$e=0$ would give the forbidden rectangle.
+Symmetry likewise makes all of $d,e,g,h$ nonzero.
+
+The cubic terms now give $Cdh+Deg=0$.
+Factorization of nonzero linear forms leaves either
+\[
+ (e,h)=(Ld,Mg)\quad\hbox{or}\quad(g,h)=(Ld,Me),
+ \qquad CM+DL=0 .
+\]
+Here $L,M$ are nonzero and neither equals one by the no-repeat
+rule. Not all four forms are proportional: if they were,
+choose $d(y)=-1$ on the slice. Then $\bar e\ne0$, and two
+independent kernel directions together with the third-column
+dilation give three independent vectors supported in that
+column. The equation in column three is linear and its last
+coefficient $A\bar e+E\bar d$ is nonzero. It annihilates the
+three vectors, an impossibility.
+
+In the first factorization $d,g$ are therefore independent.
+Vary in their common kernel, using primes for variations.
+Evaluating the differentiated polynomial identity at $d=g=-1$
+and then $e=h=-1$ gives respectively
+\[
+ A(1-L)i'+F(1-M)f'=0,\qquad
+ E(1-L^{-1})i'+B(1-M^{-1})f'=0 .
+\]
+Their determinant is $(1-L)(1-M)(FE/L-AB/M)\ne0$
+by $CM+DL=0$ and $\Delta\ne0$. Hence $f'=i'=0$.
+The coefficient of $\bar c$ in the remaining equation
+cannot vanish identically, since its constant and one
+linear coefficient would force $C+D=C+DL=0$ and $L=1$.
+Thus $c'=0$, contradicting injectivity.
+In the second factorization $d,e$ are independent.
+At $d=e=-1$ one has $\bar f\ne0$; at $g=h=-1$ one has
+$\bar i\ne0$. Evaluation gives
+\[
+ B(1-L)+F(1-M)=0,\qquad
+ AL(1-M)+EM(1-L)=0 .
+\]
+Multiplying the first by $CAL$ and subtracting $CF$ times
+the second gives $\Delta L(1-L)=0$, impossible.
+This proves the assertion for all stripes.
+
+\subsection*{A stripe without constants has rank one}
+If not, take independent $a,b$ and nonzero $c$
+in the first row. The three homogeneous forms of the stripe
+have rank three because they span $z$, their linear parts
+have rank two (rank three of the linear parts would allow
+all three barred values to be zero), and their common
+linear kernel has dimension one. Let $Y_0$ be a nonzero
+direction in it.
+
+On the affine line $\bar a=\bar b=0$ with direction $Y_0$,
+$\bar c\ne0$ and $C\bar d\bar h+D\bar e\bar g=0$.
+Here $\bar d,\bar e$ have exactly the same zero sets on that
+line: if one alone is zero, the equation forces the last
+cell in its column to be zero, an empty stripe. Similarly
+$\bar g,\bar h$ have the same zero sets. Over the algebraic
+closure two affine functions on a line with the same zero sets
+have either both slopes zero or both slopes nonzero,
+including the identically zero case. Repeat along the line
+from another independent pair among the first-row forms.
+Each of the last two rows consequently has either all slopes
+zero or all slopes nonzero along $Y_0$.
+
+Use primes for those slopes. The coefficient of the square
+of the variation parameter in \eqref{eq:nine}, with independent
+first-row homogeneous forms, gives
+\[
+ Ae'i'+Ff'h'=Bf'g'+Ed'i'=Cd'h'+De'g'=0 .
+\]
+Multiplying the three equalities in the corresponding
+two-term form yields $\Delta d'e'f'g'h'i'=0$.
+Thus one row is stationary and the other moves, since the
+nine forms span the direction space. Suppose the second
+moves. If $g$ were independent of $a$, solve $a=g=-1$,
+then vary along $Y_0$ to make $d=-1$, eliminating a column.
+Therefore $g\in\Span(a)$, and similarly
+$h\in\Span(b)$, $i\in\Span(c)$.
+
+If the third row has linear rank at least two,
+its homogeneous triple and the first-row homogeneous
+triple are surjections from the four-dimensional homogeneous
+space, with common kernel spanned by $(0,Y_0)$.
+The coefficient linear in the variation parameter gives
+a pairing between those triples with middle matrix
+\[
+ \begin{pmatrix}0&Ff'&Ae'\\Bf'&0&Ed'\\De'&Cd'&0\end{pmatrix}.
+\]
+Its determinant $\Delta d'e'f'$ is nonzero.
+On the common quotient of dimension three, the pairing
+vanishes on the diagonal, so is alternating.
+A nondegenerate alternating bilinear form cannot have odd
+dimension, also in characteristic two. This is a contradiction.
+Hence the third row has linear rank at most one, and at least
+one of $g,h$ is zero because $a,b$ are independent.
+Assume $g=0$ by permutation. Then $h,i\ne0$ by the previous
+constant-cell result, so $b,c$ are proportional.
+Choose a direction with $a$-value one and $b$-value zero.
+It fixes the whole third row and the other two first-row cells.
+The mixed coefficient of that variation with $Y_0$ in
+\eqref{eq:nine} gives $Ae'i_z+Ff'h_z=0$.
+Comparing the coefficient of $z$ and the linear parts gives
+$i=h$, a repeated nonzero part. This is impossible.
+
+\subsection*{Exhausting the constant cells}
+Constants occupy a partial matching. If there is at most
+one, reserve its position (arbitrary if none). The two
+other rows and columns contain no constants and each has
+rank one. Their nonzero intersections identify all eight
+other forms up to scalar. Even adding the reserved form
+gives rank at most two, impossible.
+
+If there are exactly two constants, arrange $a=e=0$.
+The last row and last column share the nonzero $i$,
+so all their forms are nonzero multiples of $i$.
+Then $b,d,i$ are coordinates by spanning. Evaluate at
+$z=0,(b,d,i)=(1,0,1)$; only $Bbfg$ survives and is nonzero.
+
+Finally arrange three constants on the diagonal, $a=e=i=0$.
+At $z=0$ the products $(g,b,f)$ and $(c,d,h)$ agree up to
+scalar. Unique factorization matches them by a permutation
+and nonzero factors; either triple is a basis because
+the six forms span. In affine coordinates
+$u=(1+g,1+b,1+f)$ write the other triple as
+$t_j u_{\sigma(j)}+s_j$, $t_j\ne0$. Then
+\[
+ A+B u_1u_2u_3
+  +C\prod_{j=1}^3(t_j u_{\sigma(j)}+s_j)
+  +\sum_{j=1}^3p_j u_j(t_j u_{\sigma(j)}+s_j)=0,
+ \quad(p_1,p_2,p_3)=(D,E,F).
+\]
+A fixed point of $\sigma$ would create an uncancelled square,
+so $\sigma$ is a three-cycle; reindex simultaneously to
+$(123)$. The constant, cubic and mixed quadratic
+coefficients are
+\[
+ A=-Cs_1s_2s_3,\quad B=-Ct_1t_2t_3,\quad
+ (D,E,F)=-C(t_3s_2,t_1s_3,t_2s_1).
+\]
+They imply $ABC=-DEF$, contrary to $\Delta\ne0$.
+The transverse case is exhausted in every characteristic.
+Together with the support reduction and the split obstruction this proves
+Theorem~\ref{th:matching}.
+
+\section{Scope}
+The characteristic-zero disjoint and matching results,
+the original residue-frame construction, the torus normalization
+and the matching-cubic case division are due to Lempers
+\cite{Lempers,LempersOld}. The proof here retains the full
+rational leaf laws to overcome the source's infinitesimal
+characteristic restrictions: integer pivot counts replace congruences,
+the exact two-variable translated density replaces a differential
+obstruction, and the full transverse residue law replaces a
+Taylor propagation. The explicit all-characteristic checks
+are necessary even though many of the remaining source identities
+are polynomial. No first theorem over characteristic zero,
+general all-order permanent bound, arbitrary repeated-factor
+transfer, a formula classification with reused variables or internal additive
+constants, or complexity-class separation is claimed.
+Recent and older prior searches found the stated source
+characteristic-zero classification and ordinary all-field theorem
+but no identical positive-characteristic border classification.
+Priority remains provisional; no Lean compilation or external
+peer review is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Lempers} S. Lempers,
+\emph{Border determinantal complexity of disjoint products and matching cubics},
+arXiv:2612.39306v2, December 25, 2026.
+\url{https://arxiv.org/abs/2612.39306v2}.
+\bibitem{LempersOld} S. Lempers,
+\emph{Border determinantal complexity of the three by three permanent},
+arXiv:2612.39306v1, December 19, 2026.
+\url{https://arxiv.org/abs/2612.39306v1}.
+\bibitem{LempersWeighted} S. Lempers,
+\emph{The vertex of the Jacobian scheme of a weighted matching cubic},
+arXiv:2612.35341v1 (2026).
+\url{https://arxiv.org/abs/2612.35341v1}.
+\bibitem{Xu} R. Xu,
+\emph{Exact determinantal complexity of universal sums of products of linear forms},
+Hexagon 2612.04673v2, December 2026, Theorem 1.3 and Section 6.
+\url{https://hexagonmath.org/2612.04673}.
+\bibitem{ABV} J. Alper, T. Bogart and M. Velasco,
+\emph{A lower bound for the determinantal complexity of a hypersurface},
+Found. Comput. Math. 17 (2017), 829--836.
+\url{https://arxiv.org/abs/1505.02205}.
+\bibitem{Sheshadri} K. Sheshadri,
+\emph{Cubic lower bounds for the permanent in odd characteristic,
+for Pfaffian representations, and for polynomial entries},
+arXiv:2610.40484 (2026).
+\url{https://arxiv.org/abs/2610.40484}.
+\bibitem{Grouped} Kelvin Research,
+\emph{Exact Border Determinantal Complexity Beyond Disjoint Products:
+Grouped Gates, Cyclic Cores and Squarefree Factor Transfer},
+January 1, 2027.
+\url{https://github.com/blakestone-x/math/tree/afe0d06b0a27390ef4a89e1b0ecfdf8a8aeb47c8/Complexity-Theory/Kelvin-Lempers-Grouped-Gated-Products-Cyclic-Cores-Squarefree-Factor-Transfer-Support-Packing-20270101}.
+\end{thebibliography}
+\end{document}
+
