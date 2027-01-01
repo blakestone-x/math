@@ -1,0 +1,8 @@
+# Verification
+
+Two independent nonauthor analytical reviews reconstructed and passed the entire all-odd-characteristic theorem. They directly checked Razmyslov's original 1986 English translation, Proposition 4.1 (p.566), explicitly stating that the two operator identities follow in any characteristic. They verified the binary mixed polarization, mixed operator-power recurrence, exact nilpotency index and characteristic-free polynomial Witt identity. The new theorem is the uniform odd-characteristic extension of the source bound; the classical operator identities themselves are not new.
+
+Primary sources: Ismailov–Mashurov arXiv:2612.48930v1, Theorem 1, Lemmas 2.1–2.3, Corollary 2.4; Razmyslov DOI10.1070/IM1986v026n03ABEH001159, Proposition 4.1; Tulenbaev–Umirbaev–Zhelyabin arXiv:2112.13457v1, Conjecture 3. Rolling recent and older source searches did not find an identical all-odd bound. No absolute priority or external acceptance claimed.
+
+Supplementary exact checker: Python 3 standard library only. Multilinear Lie polynomial expansions and rational/mod-3 row reduction verify the two prior Razmyslov identities independently; all generated rows are genuine consequences of the standard identity by bracketing, substitution and relabeling. Actual terminal results: degree 5 rational 4 pivots, pivot inverse denominator LCM 2; F3 4 pivots. Degree 7 rational 356 pivots, denominator LCM 18; F3 436 pivots. This proves the computational check over Z[1/6] and F3, covering every odd prime and characteristic zero. The analytical proof uses the prior theorem directly and is independent of computation. No claim of a proof assistant verification.
+
