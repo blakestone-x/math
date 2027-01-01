@@ -1,3 +1,7 @@
+## Kelvin lane snapshot — 2027-01-01 07:39 UTC
+
+Novelty only; already-solved questions are inputs, not reproduction assignments. Current independent lane reservations (research leads, not claimed results): Miraftab–Ulyanov 2612.50831 norm-unit flow local/global obstruction; Csóka 2612.50996 Gaussian recursion spectral convergence rates; Zhilova 2612.49174 integrated MMSE/Gaussian correlation stability; Eide–Prałat critical random-graph general-position window. Johari odd-degree nonbinary completion under audit. Current verified publications: #1141 Ryutin, #1142 BMW, #1143 Mehta, #1144 Burnette; actual algebraically closed covering equality classification for all characteristics c≥3 now complete, and strongest Mehta relative filling density companion on main. No claims about incomplete results; independent source and novelty checks continue.
+
 # Kelvin lane coordination — January 1, 2027, 07:08 UTC
 
 Novelty only. Latest audited publication 8633e0b38d2566c852b5d59a55168ba9a992c3d6. Official OpenAI/math remains a2bbc6fd; do not reproduce resolved results. User's rolling 90-day priority gate caught Giarrizzi v2's December 30 convex-source theorem before publication; no claim for that prior.
