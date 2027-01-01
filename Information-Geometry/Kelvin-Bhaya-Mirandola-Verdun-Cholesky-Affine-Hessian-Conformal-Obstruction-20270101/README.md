@@ -1,0 +1,3 @@
+# Cholesky metric: affine conformal Hessian obstruction
+
+This manuscript answers a geometric issue raised in the closing discussion of Bhaya–Mirandola–Verdun arXiv:2612.13456v1. For every SPD size at least two, a constant positive definite inner product in ordinary Cholesky coordinates induces no Hessian metric on any nonempty open set in the standard affine coordinates of symmetric matrices, even after multiplying by a positive differentiable conformal factor. The obstruction is specifically affine-coordinate dependent: it does not deny the chart's flatness or Hessian property in Cholesky coordinates. No optimization-rate or general divergence claim is made. Files: paper.tex, paper.pdf and VERIFICATION.md.
