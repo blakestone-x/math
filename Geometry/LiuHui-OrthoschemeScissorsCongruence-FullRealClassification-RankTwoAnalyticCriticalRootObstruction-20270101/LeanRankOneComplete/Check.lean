@@ -1,0 +1,74 @@
+import BinaryPair
+import BinaryCases
+import BinaryEqual
+import BinaryArithmetic
+import IntegerData
+import OddPart
+import GlobalOdd
+import BinarySign
+import Parity
+import BinaryNormalized
+import GlobalBinary
+import Primitive
+import RankOneConclusion
+#print axioms Orthoscheme.val_pair_min_from_large_product
+#print axioms Orthoscheme.val_ratio_large_abs
+#print axioms Orthoscheme.val_ratio_large_abs_opposite
+#print axioms Orthoscheme.ratio_factor_nonzero
+#print axioms Orthoscheme.norm_values
+#print axioms Orthoscheme.val_u_eq_outer
+#print axioms Orthoscheme.val_ratio_distinct_zero
+#print axioms Orthoscheme.binary_all_odd_impossible
+#print axioms Orthoscheme.binary_odd_diagonal_bound
+#print axioms Orthoscheme.binary_unequal_even_bound
+#print axioms Orthoscheme.binary_equal_valuation_relation
+#print axioms Orthoscheme.two_pow_ge_two_mul
+#print axioms Orthoscheme.two_pow_large_linear
+#print axioms Orthoscheme.binary_equal_arithmetic
+#print axioms Orthoscheme.binary_ratio_options
+#print axioms Orthoscheme.IntegerSliceData
+#print axioms Orthoscheme.integerSliceAngleCondition
+#print axioms Orthoscheme.integer_slice_data
+#print axioms Orthoscheme.integer_slice_swap
+#print axioms Orthoscheme.oddpart_divides_of_odd_prime_bounds
+#print axioms Orthoscheme.pow_two_oddpart
+#print axioms Orthoscheme.oddpart_ratio_classification
+#print axioms Orthoscheme.gamma_rational_from_ratio
+#print axioms Orthoscheme.NormalizedPlace
+#print axioms Orthoscheme.AllNormalizedPlaces
+#print axioms Orthoscheme.lengths_lt_diagonal
+#print axioms Orthoscheme.normalized_difference_squares
+#print axioms Orthoscheme.normalized_odd_place_bound
+#print axioms Orthoscheme.no_odd_common_divisor_oddpart_bound
+#print axioms Orthoscheme.prime_gcd_division
+#print axioms Orthoscheme.common_odd_prime_size
+#print axioms Orthoscheme.primitivity_swap
+#print axioms Orthoscheme.shared_gcd_coprime
+#print axioms Orthoscheme.at_most_one_odd_shared_gcd
+#print axioms Orthoscheme.phase_relation_flip
+#print axioms Orthoscheme.binary_equal_sign_free
+#print axioms Orthoscheme.odd_sq_mod8
+#print axioms Orthoscheme.odd_difference_sq_eight
+#print axioms Orthoscheme.opposite_parity_difference_sq_odd
+#print axioms Orthoscheme.odd_sum_difference_two_vals
+#print axioms Orthoscheme.normalized_binary_two
+#print axioms Orthoscheme.normalized_binary_odd
+#print axioms Orthoscheme.normalized_binary_all_odd
+#print axioms Orthoscheme.normalized_binary_odd_diagonal
+#print axioms Orthoscheme.normalized_binary_unequal_even
+#print axioms Orthoscheme.normalized_binary_equal_even
+#print axioms Orthoscheme.gcd_power_two_of_no_odd
+#print axioms Orthoscheme.val_two_gcd
+#print axioms Orthoscheme.oddpart_contradiction_of_odd
+#print axioms Orthoscheme.ratio_from_oddpart_case
+#print axioms Orthoscheme.g1_size_when_a_odd
+#print axioms Orthoscheme.binary_equal_exception_impossible
+#print axioms Orthoscheme.primitive_integer_zero_forces_rational_angle_or_impossible
+#print axioms Orthoscheme.rationalPi_nat_mul_iff
+#print axioms Orthoscheme.integer_slice_scale_iff
+#print axioms Orthoscheme.primitive_integer_slice_reduction
+#print axioms Orthoscheme.square_three_impossible
+#print axioms Orthoscheme.OneRationalAngleRigidity
+#print axioms Orthoscheme.primitive_integer_slice_rational_acute
+#print axioms Orthoscheme.integer_slice_no_solution_from_one_angle
+#print axioms Orthoscheme.classification_from_one_angle_and_places
