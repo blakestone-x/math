@@ -1,0 +1,50 @@
+# Proof and literature audit · December 31, 2026
+
+This is an internal audit of the [consolidated preprint](manuscript.pdf). It records the proof dependencies and the extent of the literature search. It makes no priority claim.
+
+## Source reconciliation
+
+- [Earlier proof](https://github.com/blakestone-x/math/blob/b47971b3380fb27f2bf81173f87458cde222e39e/Algebra/Burrell-Cocke-McCulloch-ChermakDelgado-Nonsolvable-Defect-20261228/README.md) and its [original review](https://github.com/blakestone-x/math/blob/b47971b3380fb27f2bf81173f87458cde222e39e/Algebra/Burrell-Cocke-McCulloch-ChermakDelgado-Nonsolvable-Defect-20261228/Independent-Audit.md). The folder uses the date label 20261228. The linked commit fixes the version.
+- [Later LaTeX manuscript](https://github.com/blakestone-x/math/blob/fd799a79309fceee46f636e0220043afec7b7ca0/Group-Theory/BurrellCockeMcCulloch-ChermakDelgadoDeficit-SharpSolvabilityThreshold-FittingIndex-20261231/manuscript.tex) and [proof notes](https://github.com/blakestone-x/math/blob/fd799a79309fceee46f636e0220043afec7b7ca0/Group-Theory/BurrellCockeMcCulloch-ChermakDelgadoDeficit-SharpSolvabilityThreshold-FittingIndex-20261231/freeze.md).
+
+| Statement in the originals | Location and disposition |
+| --- | --- |
+| Both sharp minima, uniqueness, gap 58–73, strict threshold in Question 4 | Theorem 1.1 and Corollary 1.2. The larger classification also excludes 75–115. |
+| Composition-section obstruction and its additive version | Lemma 2.1. Intersection with any intermediate subgroup before taking the image is allowed. |
+| Counts and maximizing lattices for both extremizers | Section 2. The double cover has three subnormal subgroups and only two maximizers. |
+| Nilpotent action kernel and Fitting-index divisibility, including the subquotient claim | Theorem 5.1, strengthened using the smaller permutation degree. The zero-deficit case follows there. |
+| Sylow splitting, cyclicity with the quaternion exception, exponent and product formula, simultaneous Hall splitting | Theorem 5.2. Splitting alone now holds above the non-subnormal count. Cyclicity uses the deficit. |
+| Literal Question 2 | Section 5. The elementary abelian group of order $p^2$ has deficit $p+2$. |
+| Unresolved multiplicity question | Proposition 5.3 adds an abelian Sylow result and a bound from any abelian subgroup of a Sylow subgroup. |
+
+## Checking the original arguments
+
+The earlier proof uses the [Das–Mandal preprint, Theorems 2.1–2.4](https://arxiv.org/html/2403.01262v1) as a published input. Its hypotheses concern the **total** number of subgroups. They correctly apply first to a nonabelian simple section, and later to a nonsolvable group after proving it has exactly 76 subgroups. The original proof never needs to infer an upper bound on total count from the deficit alone.
+
+For an alternating section $H/K$ of degree five the 57 full inverse images contain $K$. For a kernel divisible by two different primes, Sylow lifts of the 21 Sylow images fail to contain $K$. For a nontrivial odd prime-power kernel, Hall complements give at least 25 extras. For a nontrivial 2-kernel there are 16 odd-prime lifts. If $H$ is proper in the composition series, the next term supplies normalizers outside $H$ by the Frattini argument. With trivial kernel, all 21 intersections with $H$ distinguish these. With 2-kernel, the three selected intersections project inside normalizers of orders 12, 6 and 10 and contain the corresponding Sylow images. A four-group cannot fit in order 6 or 10, and a five-group cannot fit in order 6.
+
+For a full-top 2-kernel, either 1 is omitted or a central involution of the kernel generates an omitted subgroup. In the latter argument a maximizing involution would give an index-two centralizer containing the kernel, impossible in the quotient. Equality forces uniqueness of each odd-prime complement. The kernel therefore centralizes it, and multiplying by a proper nontrivial subgroup of the kernel would yield an extra witness. The resulting order-two kernel is central, so precisely 17 subgroups omit it at equality. This gives 59 + 17 = 76. The consolidated proof replaces this argument with a common exclusion proof for all eight rows. The original separate estimates remain valid.
+
+The later proof at 57 also works. If the 57 inverse images exhaust the omitted set, 1 maximizes. For a nontrivial Sylow subgroup of order $p^a$, its measure is divisible by $p^{a+1}$ whereas the maximum is then $|G|$. Every Sylow subgroup must lie in the strict interval, forcing trivial kernel and full top. For splitting, the original orbit argument is valid because two maximizing conjugates permute. The revised proof instead uses the fact that a subnormal Hall subgroup is normal. It avoids needing a permutation argument on every cyclic subgroup of the complement.
+
+## Stress tests for the extension
+
+1. **Simple sections.** The minimal simple list is a classification input. The parameters 7 and 8 must be handled separately before using the quadratic torus bound. Zarrin gives 177 for the first, also checked directly. At 8 the tori, dihedral normalizers and 63 involution subgroups are distinct by order and characteristic rotation subgroup. In the Suzuki case the conjugates of just one complement suffice.
+2. **Noncentral Frattini kernel.** The action survives modulo the Frattini subgroup of a Sylow factor by perfectness and the basis theorem. No splitting of the entire extension is assumed. Only prime-order images coprime to the module characteristic are used. Conjugation by the module keeps the image fixed. Its stabilizer centralizes the lift. The four lower bounds for extra subgroups are 136, 486, 250 and at least 112, respectively. The minimum gives 169 after adding 57.
+3. **Central kernel.** The perfect central extensions are controlled by the multiplier of $A_5$. This is the only use of the multiplier. The double cover has a unique involution and hence no subgroup isomorphic to $A_5$.
+4. **Conjugates.** Pairwise overlaps cost at most nine marks. Four conjugates therefore give at least 174 by the two-term inclusion-exclusion bound. With two or three, perfectness makes the permutation action trivial on each conjugate. Central intersection then forces commutation. The third family of products meets the first factor in a mark and contains the entire second factor.
+5. **Overgroups.** In the outer case a nontrivial kernel over $S_5$ adds at least 16 lifts to 153. In the inner case the quotient by the center of the minimal nonsolvable subgroup contains the direct product used in the count. A cyclic centralizer of order four needs separate treatment. The quotient supplies 160 subgroups and 16 further odd-prime subgroups avoid the central kernel.
+6. **Shared primes in direct products.** Omitting graphs would incorrectly assign deficit 116 to all products of $A_5$ by a prime cyclic group. The corrections are 46, 30 and 24 for primes 2, 3 and 5. In the double-cover products even the lifted graphs suffice to exclude small primes. The code computes the exact counts independently.
+7. **Logical cutoff.** A group outside the table has at least 169 non-subnormal subgroups if nonsolvable. Both endpoints are subnormal, so its total subgroup count is at least 171. No example at the boundary is inferred. No monotonicity of the deficit under sections is assumed.
+
+## Novelty assessment
+
+The original novelty screen missed a direct predecessor phrased in terms of non-subnormal subgroups. [Zarrin (2013)](https://doi.org/10.1016/j.jpaa.2012.09.006), Theorem B, gives the threshold implication. Lemmas 2.4–2.5 give the section and additive machinery, and Remark 2.3 gives the normalizer kernel and permutation action. In finite groups nilpotence of this kernel follows immediately from its Sylow subgroups. The Fitting divisibility is a corollary of that argument. These observations should not be advertised as independent discoveries.
+
+[Burrell–Cocke–McCulloch, Section 6](https://amj.math.stonybrook.edu/pdf-Springer-final/023-0237.pdf) fixes the strict inequality in Question 4 and the direction of Question 2. [Liu–Song, Lemma 3.1](https://aimspress.com/aimspress-data/era/2025/9/PDF/era-33-09-256.pdf) gives the weaker deficit threshold below 13. [Das–Mandal](https://doi.org/10.1080/00927872.2025.2557374) concerns total subgroup counts through 76. [Lu et al.](https://arxiv.org/abs/2504.14347) count conjugacy classes. [Liu–Qu–An](https://arxiv.org/abs/2307.13946) concern a prime-dependent range for p-groups. These are different scopes.
+
+Searches covered the original question and citing work, Chermak–Delgado deficit and solvability, small numbers of non-subnormal subgroups, the values 57, 73, 74, 114, 116 and 118, normalizer kernels and the Fitting index, and low total subgroup counts in nonsolvable groups. Web and arXiv searches did not locate the eight-row classification. The most substantial candidate contribution is the simultaneous classification, especially the first infinite family and the exclusion of intermediate values. The literature screen is finite, without exhaustive MathSciNet or zbMATH coverage. The arguments rely on published finite-group theory, including Thompson’s list, the Suzuki normalizer description and the multiplier and automorphisms of the alternating group. They do not reprove those inputs.
+
+## Strongest follow-up
+
+Target Question 3 of Burrell–Cocke–McCulloch. For a fixed deficit $k\ge2$ the remaining case is a nonabelian Sylow subgroup at $p\le k$. The practical reason is that a positive answer bounds the order left after splitting off the central cyclic Hall factor. Merely controlling the Fitting index leaves the nilpotent subgroup unbounded by that argument. The abelian-subgroup estimate loses twice the logarithmic index. An improvement must account for omitted subgroups outside the chosen abelian subgroup or constrain the centralizer indices of maximizers. The permutation kernel in Theorem 5.1, whose subgroups permute pairwise, supplies a concrete place to start.
