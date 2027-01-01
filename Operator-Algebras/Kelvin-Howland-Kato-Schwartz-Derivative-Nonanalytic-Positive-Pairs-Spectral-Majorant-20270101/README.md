@@ -7,3 +7,8 @@ The original Kato conjecture was refuted by Frank–Ivanisvili (2026), arXiv:260
 No claim of a new refutation of the already-false original conjecture, classification of arbitrary positive pairs, or exponential-moment counterexample. No formal proof-assistant or external peer-review claim. Targeted recent/older source checks do not certify priority.
 
 See the manuscript and verification notes.
+
+## Companion: analytic pairs with prescribed strip widths
+
+The independently audited new companion proves an explicit rational finite-variance non-Kato pair and a partner construction for every prescribed maximal analytic strip width above the inverse-square-root curvature threshold. Both symbols can be analytic with both derivative laws Schwartz and exact widths 1 and 4/3, product below π/2. The arctangent disproof and earlier nonanalytic construction remain credited. See [proof (PDF)](controlled-strip-companion.pdf), [editable TeX](controlled-strip-companion.tex), and [verification](CONTROLLED-STRIP-VERIFICATION.md).
+

@@ -1,0 +1,10 @@
+# Verification
+
+Two independent cold analytic reviews passed the rational finite-variance theorem, including explicit norm constants, Sobolev comparison, distributional integration and variance/strip calculations. Two independent cold analytic reviews passed the prescribed-strip Schwartz theorem, including dyadic bounds, low-frequency coefficient control, exact strip obstruction, Schwartz estimates and explicit example. The high-band majorization is credited to the pinned preceding Schwartz construction; its author was a further mathematical cross-check for the new low-band estimates but not counted as an independent author-free review.
+
+Analytic checks: endpoint interpolation/Wronskian and maximum principle; Schur bounds through the required derivatives; exact convolution multiplier; quadratic form comparison; compact step-function CND computation; rational pole/variance and explicit constants; low-high weighted Cauchy–Schwarz; exponential characteristic rate from the exact low-frequency coefficient; imaginary-axis divergence; analytic and Schwartz density verification. No numerical sample substitutes for any proof.
+
+Primary source gate: original Kato (1991), Herbst–Kriete arXiv:1804.05227v1, Frank–Ivanisvili arXiv:2608.07805v1, Froese–Herbst–Schraven arXiv:2612.42438v1. Refreshed rolling 90-day and older focused searches on January 1, 2027; no exact equivalent to these two stronger constructions located. This is evidence from search, not a claim of exhaustive priority. Earlier arctangent counterexample and generic C¹ failure remain explicitly credited. Canonical main supplied by coordinating reviewer f86a1f306d019e6c267ffd66499484d2bc6adaff; preceding related result #1108 pinned in manuscript. No Lean formalization or external peer acceptance claimed.
+
+Final exact TeX mathematical fidelity: two independent nonauthors (fresh and broad) passed the entire pooled manuscript; the coordinating reviewer compiled the seven-page PDF and inspected every page. Primary source versions and live canonical overlap rechecked January 1, 2027. No formal or external review claim.
+
