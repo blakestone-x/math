@@ -1,0 +1,11 @@
+# Verification
+
+The manuscript gives exact finite dual reduction, the complete multipartite minimizing-support argument with integer balancing, single- and simultaneous-requirement LP formulas, endpoint and trivial-normalization cases, explicit concave integer hit-ratio interpolation and fixed-interior O(1/n) bound, and adapted simultaneous probabilistic rounding. Single-p rounding and fixed-size periodicity are source prior.
+
+Primary source: Chen–Fan–Wang arXiv:2612.01688v1, December 1, 2026, equation (2), Theorem 1.6, and its proof in Section 5. Direct source verification distinguishes the exponentially large support formulation and previous rounding from the explicit evaluation here. Classical Bollobás 1976 clique convex hull/symmetrization (publisher abstract accessible; direct full original unavailable), explicitly corroborated by Liu–Pikhurko–Sharifzadeh–Staden 2023 J. London Math. Soc. 108, 1121–1162, Section 1 and Lemma 1.2 citing Schelp–Thomason 1998. All clique-extremizer ingredients prior, re-proved for finite exactness as needed.
+
+Two independent internal analytical reviews checked the finite support reduction, all boundary cases, simultaneous LP, interpolation and rounding estimates. These are mathematical arguments, not a claim of external verification, formal proof assistant certification, or absolute priority. The error estimate is for fixed clique sizes and fixed requirements strictly below full. No new exact fixed-label exponent or sharp constant in the source's separate Ramsey asymptotics is asserted.
+
+
+Prior-art upgrade: Lluis Eriksson, AIRR ARR-2026-7XGSB2R0M69XZARR v2 (5 Dec 2026), [exact version](https://airr.science/papers/ARR-2026-7XGSB2R0M69XZARR/versions/v2/), Theorems 2.2–2.3 and 3.1–3.3, already gives the single-order symmetrized LP over all support types, the exact plateau, triangle lower bounds and divisor equality/chord upper bounds. Those are not new claims. The distinct result here is the reduction to n−1 balanced support types for every order and every requirement, simultaneous requirements, and exact fixed-interior limits. The direct PDF was checked, pp. 1–5; no full all-order balanced-support reduction or simultaneous limit appears there.
+
