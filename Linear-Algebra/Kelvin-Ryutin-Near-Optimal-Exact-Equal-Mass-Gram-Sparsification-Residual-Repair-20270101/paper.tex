@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref,xurl}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\op}{\operatorname{op}}
+\title{Near-optimal exact equal-mass Gram realizations by spectral sparsification and residual repair}
+\author{Kelvin Mathematical Research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+We quantify the number of equal-mass atoms sufficient to realize a given positive semidefinite Gram matrix exactly, with height within a factor $1+\varepsilon$ of its optimal height on an arbitrary probability space. The construction first sparsifies an optimal weighted isotropic representation while controlling its total mass; then rounds weights using amplitude rescaling, and realizes the positive semidefinite residual exactly using Ryutin's recent uniform-height bound. In bounded spectral-ratio regimes, the number of atoms is linear in the rank for each fixed accuracy. We also compute the exact height for two orthonormal columns on any number of equal atoms, illustrating the necessary accuracy dependence and the failure of monotonicity in atom count.
+\end{abstract}
+\section{The approximation problem}
+Let $G\succeq0$ be a real nonzero $N\times N$ matrix of rank $r$. A realization on a probability space is a family of real functions $f_1,\ldots,f_N$ satisfying $\mathbb E f_j f_\ell=G_{j\ell}$. Its height is $\max_j\|f_j\|_\infty$. Let $H=H(G)$ denote the infimum of height over arbitrary probability spaces, and $C_m(G)$ the minimum over exactly $m$ atoms of equal mass $1/m$ (infinite if none exists). Set
+\[
+ \delta=\max_jG_{jj},\qquad
+ \lambda=\|G\|_{\op},\qquad
+ L=\min\{r,\log(2\lambda/\delta)\},\qquad
+ \mathcal A=\max\{1,\delta L/H^2\}.
+\]
+Here $\delta>0$, $\lambda/\delta\ge1$, and $L\ge\log 2$. In particular $H^2\ge\delta$ by the diagonal constraints.
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that, for every $0<\varepsilon\le1$ and every integer
+\[
+ m\ \ge\ C\min\left\{\frac{r^2}{\varepsilon},
+           \frac{r\mathcal A^2}{\varepsilon^3}\right\},
+\]
+one has
+\[
+ H(G)\le C_m(G)\le(1+\varepsilon)H(G).
+\]
+In particular the sufficient atom bound
+\[
+ C\min\left\{r^2/\varepsilon,\ rL^2/\varepsilon^3\right\}
+\]
+holds with a potentially different absolute constant.
+\end{theorem}
+Rank at most $m$ is necessary for any $m$-atom Gram realization, so when the spectral ratio and $\varepsilon$ are fixed the sufficient linear order in $r$ is optimal. We do not claim sharp dependence on $\varepsilon$ or $L$. For $G=0$, $C_m(G)=H(G)=0$ trivially.
+
+Ryutin \cite{ryutin} gives a sharp order bound for the worst-case height under stated rank and diagonal constraints, and a uniform height upper estimate on every integer $m\ge r$. Our question differs: for each individual matrix, how many equal atoms suffice to approach its best attainable height on an arbitrary probability space, while retaining the Gram matrix exactly? Ryutin's introduction also explicitly records the Carath\'eodory support bound $r(r+1)/2+1$ for the bounded positive-contraction realization, and a $\sqrt{2}$ equal-mass realization when the atom count is at least twice that support size. It credits the earlier realization theorem of Liehr--Taylor--Yu. We credit those observations and provide a parameterized rounding proof at arbitrary instance height, then a different, rank-linear spectral-sparsification route. The older Gram realization literature, including Kashin--Szarek \cite{ks}, concerns related bounded-height questions. We use the established Batson--Spielman--Srivastava sparsification theorem \cite{bss}; no new spectral sparsification theorem is claimed.
+
+\section{Weighted isotropic representations and exact rounding}
+Choose $A\in\mathbb R^{r\times N}$ of rank $r$ with $A^{\mathsf T}A=G$, and denote its columns by $a_j$. The spectral theorem gives $\max_j|a_j|^2=\delta$ and $AA^{\mathsf T}\preceq\lambda I_r$. As in the elementary Hilbert-space reduction of \cite[Section 1]{ryutin}, every Gram realization arises from
+\[
+ f_j=\langle a_j,v\rangle,\qquad \mathbb E vv^{\mathsf T}=I_r
+\]
+for an $\mathbb R^r$-valued random vector $v$. Indeed the vector of values $(f_j)_{j=1}^N$ lies almost surely in the range of $A^{\mathsf T}$: each combination with coefficients in $\ker A$ has $L^2$ norm zero, and a finite basis suffices to impose all these relations on a common full-measure set. There is then a unique measurable preimage $v$ under the full-column-rank map $A^{\mathsf T}$. The second moment identity follows from the Gram equality and surjectivity of $A$. Conversely this identity implies the desired Gram equality.
+
+Let
+\[
+ K_h=\{v:\max_j|\langle a_j,v\rangle|\le h\}.
+\]
+This symmetric convex set is compact for finite $h$ because the $a_j$ span $\mathbb R^r$. A realization of height at most $h$ exists if and only if
+\[
+ I_r\in\operatorname{conv}\{vv^{\mathsf T}:v\in K_h\}.
+\]
+One direction follows by expectation and compactness of the convex hull, the other by a finite convex combination. Since $K_h=hK_1$ and $H^2\ge\delta>0$, compactness also gives attainment at $h=H$. In the space of real symmetric $r\times r$ matrices, of dimension $r(r+1)/2$, Carath\'eodory's theorem therefore supplies an optimal weighted representation
+\begin{equation}\label{eq:optimal}
+ \sum_{i=1}^{k}p_i v_i v_i^{\mathsf T}=I_r,\qquad
+ \sum_i p_i=1,\quad p_i>0,\quad v_i\in K_H,\quad
+ k\le r(r+1)/2+1.
+\end{equation}
+We can take $H$ finite, for example using any orthonormal basis realization in a finite equal-atom space. This support argument is the same classical principle explicitly noted by Ryutin, now applied to the optimal instance height.
+
+For an exact equal-mass rounding of \eqref{eq:optimal}, let
+\[
+ n_i=\left\lceil\frac{mp_i}{(1+\varepsilon)^2}\right\rceil.
+\]
+Use $n_i$ identical rows of values $\sqrt{mp_i/n_i}\, A^{\mathsf T}v_i$ for each $i$. Every entry has magnitude at most $(1+\varepsilon)H$. The Gram contribution at equal mass $1/m$ from these rows is precisely
+$p_i A^{\mathsf T}v_iv_i^{\mathsf T}A$, independent of rounding. Also
+\[
+ \sum_i n_i\le \frac{m}{(1+\varepsilon)^2}+k\le m
+\]
+whenever $m\ge C r^2/\varepsilon$, because
+$1-(1+\varepsilon)^{-2}\ge\varepsilon/2$ for $0<\varepsilon\le1$. Add zero rows to reach exactly $m$. This proves the first sufficient bound.
+
+\section{Spectral sparsification with controlled mass}
+Symmetrize \eqref{eq:optimal} by replacing each $v_i$ by the two vectors $\pm v_i$, each with half its weight. The new finite distribution still has height $H$ and second moment $I_r$, and now has mean zero. Keeping the notation $p_i,v_i$ for this symmetrized list, the augmented vectors $\sqrt{p_i}(v_i,1)$ satisfy
+\[
+ \sum_i p_i(v_i,1)(v_i,1)^{\mathsf T}= I_{r+1}.
+\]
+The classical matrix sparsification theorem of Batson, Spielman and Srivastava \cite[Theorem 3.1]{bss} gives, for any $0<\tau<1$, new nonnegative weights $w_i$ with at most $C_B(r+1)/\tau^2$ positive entries (absolute $C_B$) and
+\[
+ (1-\tau)^2 I_{r+1}
+ \preceq \sum_i w_i(v_i,1)(v_i,1)^{\mathsf T}
+ \preceq (1+\tau)^2 I_{r+1}.
+\]
+This is the usual $(1\pm\tau)^2$ formulation of their rank-one matrix approximation. Set $w_i'=w_i/(1+\tau)^2$, and keep only the positive weights. The lower-right coordinate gives $\sum_i w_i'\le1$. The top-left block
+\[
+ C_*=\sum_i w_i'v_iv_i^{\mathsf T}
+\]
+satisfies $\kappa I_r\preceq C_*\preceq I_r$, where
+$\kappa=((1-\tau)/(1+\tau))^2$. Thus the residual matrix
+\[
+ R=I_r-C_*,\qquad 0\preceq R\preceq 4\tau I_r
+\]
+is positive semidefinite. Retaining the augmented coordinate is essential to control total weight as well as second moments.
+
+Round the positive $w_i'$ upward in counts exactly as before:
+\[
+ n_i=\left\lceil\frac{mw_i'}{(1+\varepsilon)^2}\right\rceil,
+ \qquad\text{rows }\sqrt{mw_i'/n_i}\,A^{\mathsf T}v_i.
+\]
+Write $k_*$ for their number of distinct weighted atoms, $m_1=\sum_i n_i$, and $m_2=m-m_1$. The main rows have height at most $(1+\varepsilon)H$ and give exact Gram $A^{\mathsf T}C_*A$. If $k_*\le\varepsilon m/4$, their count satisfies
+\[
+ m_1\le m/(1+\varepsilon)^2+k_*\le m-\varepsilon m/4,
+ \qquad m_2\ge\varepsilon m/4.
+\]
+
+\section{Exact residual repair}
+If $R=0$ then simply use zero rows for the remaining $m_2$ atoms. Otherwise put $G_R=A^{\mathsf T}RA$. This has rank at most $r$, maximum diagonal at most $4\tau\delta$, and operator norm at most $4\tau\lambda$. The adjustable form of Ryutin's bound \cite[Section 2, equation (4)]{ryutin} states that if a positive semidefinite matrix has rank $s$, diagonal bound $D$, and operator norm at most $D L_0$ for $L_0\ge1$, its exact equal-mass realization on any $m'\ge s$ atoms has height at most
+\[
+ C_R\sqrt{D\min\{s,\log(2L_0)\}},
+\]
+where $C_R$ is absolute. Apply this to $G_R$ with $D=4\tau\delta$, $L_0=\lambda/\delta$ and $m'=m_2\ge r$. The resulting realization on $m_2$ atoms has height at most $2C_R\sqrt{\tau\delta L}$. Multiply all these rows by $\sqrt{m/m_2}$ and append them to the main rows. Their Gram contribution with respect to the full $m$-atom space is exactly $G_R$, giving
+\[
+ A^{\mathsf T}C_*A+G_R=A^{\mathsf T}A=G.
+\]
+Their height is at most
+\[
+ 4C_R\sqrt{\tau\delta L/\varepsilon}.
+\]
+Choose $\tau=c_0\varepsilon/\mathcal A$, with fixed absolute $c_0>0$ small enough that $\tau<1$ and $16C_R^2 c_0\le1$. The residual height is then at most $H$, by the definition of $\mathcal A$.
+
+With this choice, a sufficient condition for both $k_*\le\varepsilon m/4$ and $m_2\ge r$ is
+\[
+ m\ge C\frac{r\mathcal A^2}{\varepsilon^3}
+\]
+with a suitable absolute $C$, since $r\ge1$, $\mathcal A\ge1$ and $\varepsilon\le1$. This proves the second bound. The two constructions give their minimum threshold, after increasing the absolute constant if needed. Finally $H^2\ge\delta$ implies $\mathcal A\le\max\{1,L\}\le L/\log 2$, proving the simpler statement. All Gram identities are exact; the only approximation is the height factor.
+
+\section{A sharp fixed-rank illustration}
+The need for increasing atom count with increasing accuracy, even for rank two and bounded spectral ratio, can be seen exactly.
+\begin{proposition}
+For $G=I_2$ one has $H=1$ and
+\[
+ C_m(I_2)=
+ \begin{cases}
+ 1,& m\ge2\ \text{even},\\[2pt]
+ \sqrt{m/(m-3/4)},&m\ge3\ \text{odd}.
+ \end{cases}
+\]
+\end{proposition}
+\begin{proof}
+The height $1$ is attained on two equally weighted opposite-product signs, and repeating this construction gives every even $m$. The diagonal constraint makes $1$ optimal on arbitrary probability spaces.
+
+Let $m$ be odd and a realization have height $h\ge1$. Put
+$a_i=|f_1(i)|/h$, $b_i=|f_2(i)|/h$, so $a_i,b_i\in[0,1]$. Set
+$d=m(1-h^{-2})$. Both $\sum_i(1-a_i^2)$ and $\sum_i(1-b_i^2)$ equal $d$. If $d\ge1$, the desired lower bound already holds. Otherwise, the function $g(x)=1-\sqrt{1-x}$ is convex on $[0,1)$ with $g(0)=0$, so for nonnegative $x_i$ summing to $d<1$, $\sum_i g(x_i)\le g(d)$ (apply convexity on the interval $[0,d]$). It follows that
+\[
+ \sum_i(1-a_i)\le1-\sqrt{1-d},\qquad
+ \sum_i(1-b_i)\le1-\sqrt{1-d}.
+\]
+Choose signs $\sigma_i\in\{-1,1\}$ so $\sigma_i a_ib_i=f_1(i)f_2(i)/h^2$. The sign sum is an odd integer and hence has absolute value at least one. Orthogonality gives $\sum_i\sigma_i a_ib_i=0$. Consequently
+\[
+ 1\le\sum_i(1-a_ib_i)
+ \le\sum_i(1-a_i)+\sum_i(1-b_i)
+ \le2(1-\sqrt{1-d}).
+\]
+Thus $d\ge3/4$ and $h^2\ge m/(m-3/4)$.
+
+For equality take $(m+1)/2$ positive-product signs and $(m-1)/2$ negative signs. Choose two of the positive rows with respective normalized magnitude pairs $(1/2,1)$ and $(1,1/2)$; all other rows use $(1,1)$. Their signed cross-product sum is zero and each column's squared sum is $m-3/4$. Scale all entries by $h=\sqrt{m/(m-3/4)}$. This is an exact realization of the asserted height.
+\end{proof}
+This supplies a lower requirement of order $1/\varepsilon$ for a threshold that must work for \emph{every} larger integer atom count, since odd $m$ have $C_m(I_2)-1$ asymptotic to $3/(8m)$. It also shows the exact height need not decrease monotonically with $m$. The related parity obstructions for square flat orthogonal matrices are classical, as in Jaming--Matolcsi \cite{jm}. We do not claim an optimal accuracy exponent in Theorem \ref{main}.
+
+\section{Scope}
+The new result is an instance-optimal-height approximation with \emph{exact} Gram constraints, and rank-linear sufficient sample size at fixed accuracy in bounded spectral-ratio regimes. It relies on the known weighted sparsification and Ryutin's height theorem; the worst-case order result and arbitrary-mass support observation from that work are not claimed new. The approach is existential and does not assert a polynomial-time oracle for the exact unknown value $H(G)$, an optimal accuracy exponent, or a solution of the flat square orthogonal matrix problem. A focused recent and older prior search did not locate the same near-optimal equal-mass bound; this is not exhaustive priority certification.
+
+\begin{thebibliography}{9}
+\bibitem{ryutin} K. S. Ryutin, On the realization of the Gram matrices by systems of uniformly bounded functions, arXiv:2612.49548v1 (2026), Theorems 1--2, introduction (Carath\'eodory and equal mass), Sections 1--2, equation (4). \url{https://arxiv.org/html/2612.49548v1}.
+\bibitem{bss} J. Batson, D. A. Spielman and N. Srivastava, Twice-Ramanujan Sparsifiers, SIAM Review 56 (2014), 315--334. \url{https://doi.org/10.1137/130949117}.
+\bibitem{ks} B. S. Kashin and S. J. Szarek, On the Gram Matrices of Systems of Uniformly Bounded Functions, Proc. Steklov Inst. Math. 243 (2003), 227--233 (English translation). \url{https://www.mathnet.ru/eng/tm431}.
+\bibitem{jm} P. Jaming and M. Matolcsi, On the existence of flat orthogonal matrices, Acta Math. Hungar. 147 (2015), 179--188. \url{https://math.bme.hu/~matolcsi/45onflatorthogonalmatrices.pdf}.
+\end{thebibliography}
+\end{document}
