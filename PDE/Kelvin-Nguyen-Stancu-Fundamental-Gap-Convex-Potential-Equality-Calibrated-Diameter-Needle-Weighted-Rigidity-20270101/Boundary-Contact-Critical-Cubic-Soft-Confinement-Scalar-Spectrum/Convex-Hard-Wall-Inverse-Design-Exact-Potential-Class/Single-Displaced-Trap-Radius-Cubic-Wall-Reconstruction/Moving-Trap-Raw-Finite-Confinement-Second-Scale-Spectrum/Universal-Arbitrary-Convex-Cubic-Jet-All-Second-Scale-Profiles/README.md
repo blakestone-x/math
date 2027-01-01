@@ -1,0 +1,5 @@
+# Universal second-scale profiles for arbitrary convex cubic wall jets
+
+For every finite jointly convex positively cubic-homogeneous jet with uniform cubic comparison, and each fixed interior center, one admissible wall realizes exactly all normalized finite convex profiles whose subgradients lie in the jet's subdifferential. The construction uses explicit touching smooth perspective minorants, does not assume a finite maximum or differentiability of the jet, and has any prescribed positive power convergence to the jet. It also gives the exact zero, finite positive, and infinite scale-product profile classes for the same wall, and a one-dimensional longitudinal example with path-dependent effective spectral gaps.
+
+Spectral transfer is the published moving-trap theorem at immutable commit https://github.com/blakestone-x/math/commit/320aa2e6652da23bedb3679f0ebc8e3325dd7ea4. The earlier theorem is credited and its fixed-index scope retained. Marchese–Schioppa's ordinary Lipschitz-blowup universality is credited as conceptual prior. No experiment, arbitrary physical implementation, simultaneous-center universality, or growing-index claim.
