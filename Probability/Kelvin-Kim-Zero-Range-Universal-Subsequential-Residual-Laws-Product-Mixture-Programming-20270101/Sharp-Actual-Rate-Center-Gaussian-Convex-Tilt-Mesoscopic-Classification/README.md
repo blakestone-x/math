@@ -1,0 +1,7 @@
+# Sharp actual-rate centering and complete fluctuation classes
+
+For any fixed α∈(0,1), γ∈(1/2,1), and prescribed second rate 0<g₂≤1, a single positive nonincreasing rate g_j ∼ j^(−α) realizes the exact Gaussian and mesoscopic subsequential residual-law classes at density one. At product mean c_m=(m−1)μ_h(g_m), Gaussian-scale laws are precisely normalized standard Gaussian densities tilted by exp(V) with V finite convex nondecreasing; mesoscopic laws are precisely all nonnegative-supported probabilities. Necessity holds for every rate in this class.
+
+At actual center λ=mg_m, the Gaussian threshold is α=1/3 and mesoscopic threshold α=(1−γ)/(2−γ). Above threshold the same class holds, at equality it is shifted by 2/g₂−1, and below threshold the normalized residual diverges to +∞. A vanishing-weight product component pins the actual giant's initial rate at mesoscopic stages; convex-potential patches pin it exactly at Gaussian stages. No all-orders convergence or universality over different exponents is claimed.
+
+This extends the [nominal-center programming theorem](https://github.com/blakestone-x/math/blob/fccba96790b3293d237f8c8de15f9274f03da21a/Probability/Kelvin-Kim-Zero-Range-Universal-Subsequential-Residual-Laws-Product-Mixture-Programming-20270101/paper.tex), whose stated scope excluded actual centering and complete Gaussian classes. Kim's scalar condensation, stochastic comparison and two-band result are credited. See paper.tex and VERIFICATION.md.
