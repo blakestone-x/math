@@ -5,14 +5,17 @@ if not IsBound(START) then START := 1; fi;
 if not IsBound(STOP) then STOP := 127; fi;
 CheckDivisorRange := function(lo,hi)
   local n,id,G,cc,classes,ls,ms,nilflags,mx,delta,dnil,tau,r,ni,cy,exc,special,
-        mixed,sharp,almost,q8core,four,s,counts,part,j,flags,claim,om,subs,nilom,primes;
+        mixed,sharp,almost,low,q8core,four,s,counts,part,j,flags,claim,om,subs,nilom,primes;
   for n in [lo..hi] do
-    counts:=List([1..13],i->0);
+    counts:=List([1..14],i->0);
     primes:=Set(FactorsInt(n));
     tau:=Length(DivisorsInt(n));
     mixed:=Length(primes)>=2;
     for id in [1..NumberSmallGroups(n)] do
       G:=SmallGroup(n,id);
+      # C2 x C2, dihedral of order eight, and modular of order sixteen.
+      low:=(n=4 and not IsCyclic(G)) or (n=8 and IsDihedralGroup(G)) or
+           (n=16 and not IsAbelian(G) and Size(Centre(G))=4 and Exponent(G)=8);
       classes:=ConjugacyClassesSubgroups(G);
       ls:=List(classes,Representative);
       cc:=List(classes,Size);
@@ -44,10 +47,10 @@ CheckDivisorRange := function(lo,hi)
                      ((dnil=tau)=sharp) and ((delta=tau+1)=sharp) and
                      (n*Size(Centre(G))<mx or dnil>=tau+2))) and
             (not ni or not mixed or (delta<>tau+2 and ((delta=tau+3)=four))) and
-            (not mixed or (delta<>tau and ((delta=tau+1)=(sharp or almost)))));
+            ((delta=tau+1)=(low or sharp or almost)));
       if not claim then Error("counterexample ",[n,id]," delta=",delta," nil=",dnil); fi;
       flags:=[ni,cy,exc,special,almost,sharp,not ni and n*Size(Centre(G))=mx,
-              delta=tau,ni and mixed and not cy and delta=tau+2];
+              delta=tau,ni and mixed and not cy and delta=tau+2,low];
       part:=Concatenation([1,Length(cc),Sum(cc),delta],List(flags,x->Position([false,true],x)-1));
       counts:=counts+part;
     od;

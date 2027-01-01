@@ -12,19 +12,19 @@ For a finite group $G$ of order $n$, let $\delta(G)$ count individual subgroups 
 
 **Exactly one group has $g=1$.** It is $M_{27}$, the nonabelian group of order 27 and exponent nine. [Burrell, Cocke and McCulloch, Theorem 5.8](https://amj.math.stonybrook.edu/pdf-Springer-final/023-0237.pdf) already established its deficit of four. Theorem 1.1 excludes every other finite group from having $\delta(G)=\tau(|G|)$, even when the number of divisors grows without bound.
 
-For noncyclic $P$ of order $p^a$ outside $\{Q_8,M_{27}\}$, Theorem 1.3 gives $\delta(P)\ge a+2$. The proof uses the [earlier step lemma](../Chermak-Delgado-Divisor-Bound-20261231/manuscript.pdf). With just one spare omission the maximum measure initially has two possible values. An involution acting on an abelian centralizer rules out the larger one. For the smaller one, two successive centralizers of power subgroups force more omissions at all but one order. The order-four case is handled separately.
+## All groups exactly two above the cyclic value
 
-## All groups of mixed order within two of the minimum
+| Type | Groups |
+| --- | --- |
+| Prime power | $C_2^2$, the dihedral group $D_8$ of order eight, and $M_{16}=C_8\rtimes C_2$ with the fifth-power action |
+| Nilpotent of mixed order | $Q_8\times C_{q^2}$ for any odd prime $q$ |
+| Nonnilpotent | $C_3\rtimes C_{2^a}$ with inversion by a generator, for every $a\ge1$ |
 
-Here mixed order means at least two distinct prime divisors.
+Theorem 1.3 proves $\delta(P)\ge a+3$ for a noncyclic group of order $p^a$ outside the three prime-power examples, $M_{27}$ and $Q_8$. The [classification through six omissions](https://doi.org/10.3934/era.2025256) already covers the individual small examples. The new exclusion applies even when $a+2$ is arbitrarily large.
 
-| Excess $g(G)$ | Complete list |
-| ---: | --- |
-| 0 | Cyclic groups and $Q_8\times C_q$ |
-| 1 | None |
-| 2 | $Q_8\times C_{q^2}$ and $C_3\rtimes C_{2^a}$ |
+The proof counts omissions according to the intersection with a cyclic subgroup. The [step lemma](../Chermak-Delgado-Divisor-Bound-20261231/manuscript.pdf) and Lemma 3.1 force tight conditions on the first two centralizers. The last binary case requires a third centralizer. The [proof audit](audit.md) details the boundary cases, including a separate argument for order 32.
 
-In the table $q$ is an odd prime and $a\ge1$. A generator of the 2-group acts by inversion. The semidirect product classification uses the [nonnilpotent theorem](../Chermak-Delgado-Divisor-Bound-20261231/README.md). For nilpotent groups of mixed order, excess three is impossible. Excess four occurs precisely for $C_2^2\times C_q$ and $Q_8\times C_m$ with $m$ odd and $\tau(m)=4$.
+The semidirect product classification uses the [nonnilpotent theorem](../Chermak-Delgado-Divisor-Bound-20261231/README.md). For nilpotent groups of mixed order, excess three is impossible. Excess four occurs precisely for $C_2^2\times C_q$ and $Q_8\times C_m$ with $m$ odd and $\tau(m)=4$.
 
 The multiplicity equality $\delta(G)=\Omega(n)$ is now also classified. It holds for the trivial group and cyclic groups of prime-power order.
 
@@ -47,4 +47,4 @@ gap -q -A -b -T --quitonbreak check.g > actual-full.txt
 diff -u full-127.txt actual-full.txt
 ~~~
 
-The [audit](audit.md) explains the output columns, the failed test and its repair. The next mathematical target is to classify the prime-power groups with $g=2$. The mixed-order part of that level is complete. The next formal target is the cyclic-factor power argument at orders $p^t$ for $t\ge3$, beginning from [the prime-square proof](lean/SmallFactors.lean).
+The [audit](audit.md) explains the output columns, the failed test and its repair. The next mathematical question is whether any nonabelian group has excess three. The elementary abelian group of order nine attains it. The next formal target is the cyclic-factor power argument at orders $p^t$ for $t\ge3$, beginning from [the prime-square proof](lean/SmallFactors.lean).
