@@ -184,3 +184,49 @@ CD.binary_growth_arithmetic {a h k r s g : ℕ} (height : a + r = 2 * h + k) (po
   (many : 2 ≤ k → r + h + 2 * k ≤ g + 3 + (r - 1) / 2) : a / 2 ≤ g
 CD.odd_growth_arithmetic {a h k r g p : ℕ} (height : a + r = 2 * h + k) (pos : 1 ≤ k) (odd : 3 ≤ p)
   (estimate : r + (p - 2) * h + p * (k - 1) ≤ g) : (p - 2) * (a / 2) + (1 - a % 2) ≤ g
+def CD.CentralCommutators : (G : Type) → [inst : Group G] → Prop :=
+fun G [Group G] => ∀ (x u : G), (x * u)⁻¹ * (u * x) ∈ Subgroup.center G
+def CD.HigherResidual : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] => CD.LargeResidual G ∧ ¬CD.CentralCommutators G
+'CD.long_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.prime_central_commutators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.nilpotent_central_commutators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.higher_residual_question_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+CD.long_cancel {G : Type} [Group G] {p d e z : ℕ} {x u : G} [Finite G] (hp : Nat.Prime p) (pg : IsPGroup p G)
+  (ox : orderOf x = p ^ e) (ou : orderOf u = p ^ (d + 1)) (de : d < e) (he : 3 ≤ e)
+  (zx : Subgroup.center G ≤ Subgroup.zpowers x) (zu : Subgroup.center G ≤ Subgroup.zpowers u)
+  (cz : Nat.card ↥(Subgroup.center G) = p ^ z) (hz : 0 < z) (zd : z ≤ d)
+  (hc : (x * u)⁻¹ * (u * x) ∈ Subgroup.center G) : ∃ j, (x ^ j * u) ^ p ^ d = 1
+CD.prime_central_commutators {G : Type} [Group G] {p : ℕ} [Finite G] {a : ℕ} (hp : Nat.Prime p)
+  (size : Nat.card G = p ^ a) (nq : ¬CD.Quaternion G) (cc : CD.CentralCommutators G) : CD.Bound G
+CD.nilpotent_central_commutators (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] (free : CD.CentralCommutators G)
+  (nq : ¬CD.Quaternion G) : CD.Bound G
+CD.higher_residual_question_one :
+  (∀ (G : Type) [inst : Group G] [inst_1 : Finite G], ¬CD.Quaternion G → CD.Bound G) ↔
+    ∀ (G : Type) [inst : Group G] [inst_1 : Finite G], CD.HigherResidual G → CD.Bound G
+def CD.Enough : (Q : Type) → [inst : Group Q] → [inst : Finite Q] → Prop :=
+fun Q [Group Q] [Finite Q] => ∀ (d : ℕ), d ∣ Nat.card Q → CD.tau d ≤ (CD.cycDiv Q d).card
+def CD.cycDiv : (Q : Type) → [inst : Group Q] → [inst_1 : Finite Q] → ℕ → Finset (Subgroup Q) :=
+fun Q [Group Q] [Finite Q] d => {U ∈ CD.cyclics ⊤ | Nat.card ↥U ∣ d}
+def CD.totalWeight : (Q : Type) → [inst : Group Q] → [inst : Finite Q] → ℕ → ℕ :=
+fun Q [Group Q] [Finite Q] t => ∑ U ∈ CD.cyclics ⊤, CD.weight t U
+def CD.weight : {Q : Type} → [inst : Group Q] → ℕ → Subgroup Q → ℕ :=
+fun {Q} [Group Q] t U => CD.tau (CD.clean t (Nat.card ↥U))
+def CD.SharpEnough : (G : Type) → [inst : Group G] → [inst : Finite G] → Prop :=
+fun G [Group G] [Finite G] => CD.Enough G ∧ (¬IsCyclic G → CD.target G < (CD.cyclics ⊤).card)
+'CD.coprime_divisor_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.rearrange_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.quotient_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.strict_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.enough_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.nilpotent_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CD.nilpotent_quotient_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+CD.coprime_divisor_cover {t h : ℕ} (ht : 0 < t) (hh : 0 < h) : CD.tau (t * h) ≤ ∑ u ∈ t.divisors, CD.tau (CD.clean h u)
+CD.quotient_weights {t : ℕ} {Q : Type} [Group Q] [Finite Q] (ht : 0 < t) (hQ : CD.Enough Q) :
+  CD.tau (t * Nat.card Q) ≤ CD.totalWeight Q t
+CD.strict_weights {t : ℕ} {Q : Type} [Group Q] [Finite Q] (ht : 0 < t) (hQ : CD.Enough Q)
+  (rich : CD.tau (Nat.card Q) < (CD.cyclics ⊤).card) : CD.tau (t * Nat.card Q) < CD.totalWeight Q t
+CD.nilpotent_enough (G : Type) [Group G] [Finite G] [Group.IsNilpotent G] : CD.SharpEnough G
+CD.nilpotent_quotient_weights {G : Type} [Group G] [Finite G] (N : Subgroup G) [N.Normal] [Group.IsNilpotent (G ⧸ N)] :
+  CD.target G ≤ CD.totalWeight (G ⧸ N) (Nat.card ↥N) ∧
+    (¬IsCyclic (G ⧸ N) → CD.target G < CD.totalWeight (G ⧸ N) (Nat.card ↥N))

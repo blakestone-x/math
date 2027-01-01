@@ -1,4 +1,6 @@
 import FourthLevel
+import LongFactors
+import NilWeights
 #print axioms CD.delta_prod
 #print axioms CD.cyclic_count
 #print axioms CD.abelian_classification
@@ -102,3 +104,30 @@ import FourthLevel
 #check CD.z_four_sylow
 #check CD.binary_growth_arithmetic
 #check CD.odd_growth_arithmetic
+#print CD.CentralCommutators
+#print CD.HigherResidual
+#print axioms CD.long_cancel
+#print axioms CD.prime_central_commutators
+#print axioms CD.nilpotent_central_commutators
+#print axioms CD.higher_residual_question_one
+#check CD.long_cancel
+#check CD.prime_central_commutators
+#check CD.nilpotent_central_commutators
+#check CD.higher_residual_question_one
+#print CD.Enough
+#print CD.cycDiv
+#print CD.totalWeight
+#print CD.weight
+#print CD.SharpEnough
+#print axioms CD.coprime_divisor_cover
+#print axioms CD.rearrange_weights
+#print axioms CD.quotient_weights
+#print axioms CD.strict_weights
+#print axioms CD.enough_cyclic
+#print axioms CD.nilpotent_enough
+#print axioms CD.nilpotent_quotient_weights
+#check CD.coprime_divisor_cover
+#check CD.quotient_weights
+#check CD.strict_weights
+#check CD.nilpotent_enough
+#check CD.nilpotent_quotient_weights
