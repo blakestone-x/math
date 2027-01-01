@@ -6,6 +6,12 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[Two-block quadratic numerical ranges: any number of holes](https://github.com/blakestone-x/math/blob/b4e685a2360c0af859c4e59efe6a5a6c1f265804/Linear-Algebra/LiechtiTretter-QuadraticNumericalRange-ArbitrarilyManyAndInfiniteHoles-ExactBranchTopology-20270101/paper.pdf)** · 1 January 2027. Exactly h holes in dimension h+3, and countably infinitely many for bounded two-block operators; extends the December 2026 one-hole breakthrough.
+
+**[Deterministic chaotic heat equation in probability](https://github.com/blakestone-x/math/blob/d8d1788476caf62f0ce57e2adc56be0e140057a7/Mathematical-Physics/CanestrariLiveraniOlla-KomorowskiOllaSimon-DeterministicHeatEquation-ProbabilityHydrodynamics-BoundedTemperatureInitialData-20270101/paper.pdf)** · 1 January 2027. Law of large numbers for bounded-temperature initial states in a sufficiently fast regime, including uniform Gaussian path convergence.
+
+**[Exact tensor-fitting Morse index and minima](https://github.com/blakestone-x/math/tree/08ff4b26e1e04db6fbfd6d2972deb877eeed4248/Algebraic-Statistics/BoegePetrovicSturmfels-Gesmundo-AffineIndependenceFitting-Conjecture20-Counterexamples-ExactExponentialCriticalCounts-20270101/LeanGroupedBinaryExactMorseMinima)** · 1 January 2027. The grouped binary construction has exact Morse index g−k and 2^g distinct strict global minima; full literal theorem and clean Lean replay.
+
 **[Five vanishing Fourier coefficients suffice for the dodecagon comparison](Geometry/FourierZeros-FiveVanishingMoments-20270101/README.md)** · 1 January 2027. A convex-order bound and orthogonality in blocks of six extend the inequality to bodies with no extra rotational symmetry when the first five even angular coefficients of the reciprocal radius vanish. This hypothesis leaves the general case open.
 
 **[Greedy row 35 and all first collisions](Golden-permutation-patterns/row-35-global/README.md)** · 1 January 2027. The unique A371822 winner has 26,966,286,343 distinct nonempty subsequences up to standardization, a lead of 30,492,379. For A371823, all 595 two-deletion patterns are distinct. At six deletions the first three collisions are given explicitly.
