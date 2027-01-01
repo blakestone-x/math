@@ -15,3 +15,8 @@ Reserve a small Hamming-syndrome control block and partition the remaining coord
 Arizumi–Hamburger–Kostochka, [JGT 57 (2008) 55–64](https://doi.org/10.1002/jgt.20281), [full text](https://kostochk.web.illinois.edu/docs/2008/jgt07ah.pdf), Theorem 1 and Sections 2–3, established the lower order and the older O(n ln ln n/ln n) upper bound. Nenadov–Sawhney–Sudakov–Wagner, [EJC 27(3) P3.3](https://doi.org/10.37236/9074), [arXiv:1910.09868v1](https://arxiv.org/abs/1910.09868v1), Theorem 1.3 and Section 3, obtained iterated-log improvements for larger fixed detours. The standard Hamming selector, block-parity projection (NSSW Lemma 4, arXiv Lemma 2.1, used there to lift nearly-perfect codes), and ball-counting lower mechanism are credited to these sources. The parity-quotient path replacement is the upper-bound contribution. This is a closure of the documented maximum-degree order gap, not a determination of the exact leading coefficient, the unrelated minimum-edge count, or optimization for growing detour.
 
 The exact finite theorem is proved in paper.tex. The companion runnable JavaScript checker verifies 1,118,480 parity routing cases, 8,276,760 individual lifted flips, 271,452 macrovertex degree checks, and 87,380 syndrome-pair checks. See VERIFICATION.md. These are diagnostics rather than the infinite proof.
+
+## All-alphabet Hamming graphs companion
+
+The [standalone companion](qary-README.md) extends the optimal order to every fixed alphabet size (including composite q), with explicit constants, proof and exact diagnostics. [PDF](qary-companion.pdf) · [TeX](qary-companion.tex) · [verification](qary-VERIFICATION.md).
+

@@ -1,0 +1,7 @@
+# Verification
+
+- Independent mathematical audit reconstructed the full syndrome and quotient-line argument, including composite alphabet sizes, nonconsecutive line disjointness, every actual data change exactly once, control restoration, and the lower-bound Stirling cancellation.
+- A second independent mathematical audit passed the same scopes; its independent exact checks tested 147,500 routes, 579,164 flips, 1,213,044 macrodegree checks and 2,258 syndrome pairs.
+- The included independent diagnostic was executed successfully under V8, producing exactly the accompanying JSON output for q=3,4,6. The data counts in the manuscript match its output. It enumerates all starting quotient vectors and actual residue increments on two coordinates per block, up to three blocks (two for q=6), and checks syndrome pair differences through dimension three. Exact arithmetic uses small integers (no floating precision issue).
+- Prior-art scope: original binary result cited by immutable repository commit; AHK and NSSW code-selector and binary work acknowledged; Asensio–Filmus–García-Marco–Knauer v2 Lemma 2.3 block-sum projection and degree lifting explicitly credited. Their application is induced-subgraph sensitivity, not the present spanner statement. A focused recent/older source search found no matching q-ary additive maximum-degree theorem, not a definitive guarantee of global priority. No one-additive or optimal leading-constant claim.
+

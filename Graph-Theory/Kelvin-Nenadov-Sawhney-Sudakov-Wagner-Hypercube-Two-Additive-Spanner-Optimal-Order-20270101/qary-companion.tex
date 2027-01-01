@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Optimal-order maximum degree of two-additive spanners\\of Hamming graphs over every fixed alphabet}
+\author{}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed alphabet size $q\ge2$, we construct explicit two-additive spanning subgraphs of the Hamming graph $K_q^{\square n}$ with maximum degree $O_q(n/\ln n)$. A matching order lower bound holds for every fixed additive stretch $K\ge2$. The construction extends the binary parity-path method to arbitrary, including composite, alphabet sizes: a cyclic-ring syndrome selects a chain of coordinate lines in a block-sum quotient, with a reserved final change in each active block whose total change is zero. The leading upper constant is $2(q-1)\ln(q(2q-1))$; we do not determine the optimal constant or claim a one-additive construction.
+\end{abstract}
+
+\section{Context}
+Write $H_q(n)=K_q^{\square n}$, the graph on $(\mathbb Z/q\mathbb Z)^n$ with two words adjacent if they differ in precisely one coordinate. Its distance is the Hamming distance. For an integer $K\ge0$, let $D_{q,K}(n)$ be the least possible maximum degree of a spanning subgraph whose distances exceed their original values by at most $K$. We extend the binary result of~\cite{binary}, which resolves the order of magnitude in the maximum-degree problem studied by Arizumi--Hamburger--Kostochka~\cite{AHK} and Nenadov--Sawhney--Sudakov--Wagner~\cite{NSSW}. The radius-one binary code selector and block-parity projection are established ingredients in that literature. In the $q$-ary setting, block-sum projections and degree lifting already appear in Asensio--Filmus--Garc\'ia-Marco--Knauer~\cite[Lemma 2.3]{AFGK}, for induced-subgraph sensitivity questions, not additive spanners. We extend the binary routing mechanism to full coordinate lines and arbitrary residue changes; this is needed because a nonzero $q$-ary symbol change need not behave as a parity toggle. The case $q=2$ is included for uniformity, not claimed as a second result.
+
+\section{Finite construction}
+\begin{theorem}\label{fin}
+Let $q\ge2$ and $r,t\ge1$ be integers. Put $b=q^r-1$ and assume
+\[
+ [q(2q-1)]^t\le q^r,\qquad n-b\ge t.
+\]
+Then $H_q(n)$ has an explicit two-additive spanning subgraph with maximum degree at most
+\[
+ (q-1)\left[b+2\left\lceil\frac{n-b}{t}\right\rceil\right].
+\]
+\end{theorem}
+\begin{proof}
+Put $R=\mathbb Z/q\mathbb Z$. Divide the coordinates into $b$ control coordinates and $t$ nonempty data blocks $B_1,\ldots,B_t$, their sizes differing by at most one. Write a vertex as $(c,z)$.
+
+\paragraph{Syndrome selection.}
+Index the control coordinates by all nonzero vectors $a\in R^r$, and define
+\[
+ \sigma(c)=\sum_{a\ne0}c_a a\in R^r.
+\]
+Retain every control edge. To reach syndrome $s$ from $c$, if $s=\sigma(c)$ nothing is required; otherwise increment by $1$ the control coordinate labeled $s-\sigma(c)$. The syndrome changes by precisely that vector, and the increment is a single edge because the coordinate factor is $K_q$. The inverse change decrements the same coordinate by $1$. This works over the cyclic ring, including composite $q$: no multiplication by an inverse or division in $R$ is involved.
+
+\paragraph{Catalog and line geometry.}
+Define the quotient map on data by
+\[
+ p_i(z)=\sum_{j\in B_i}z_j\in R,\qquad
+ p(z)=(p_1(z),\ldots,p_t(z)).
+\]
+Changing one actual coordinate in $B_i$ by a nonzero residue changes precisely the $i$th component of $p(z)$ by that residue.
+
+A type consists of a starting quotient vector $p\in R^t$ and one status for each block. Statuses are:
+\begin{itemize}
+ \item inactive;
+ \item nonzero net change $\delta\in R\setminus\{0\}$;
+ \item active zero net change with reserved increment $\delta\in R\setminus\{0\}$.
+\end{itemize}
+Thus there are exactly $[q(2q-1)]^t$ types, and we assign them injectively to the $q^r$ syndromes, for instance lexicographically.
+
+For a type, construct an outward itinerary starting at $p$. First process the nonzero-net-change blocks in increasing index order, updating coordinate $i$ by its prescribed $\delta$; then process the active zero-net-change blocks in increasing index order, updating coordinate $i$ by $-\delta$. At each step take the \emph{full} $q$-point coordinate line through the current quotient point in the direction of the updated coordinate. Every outward increment is nonzero, and every active direction is used just once. Two consecutive lines intersect at just the common itinerary endpoint: they have different varying coordinates and agree there in all fixed coordinates. Two nonconsecutive lines do not intersect, because a direction processed strictly between them has a fixed coordinate value on both lines, and its nonzero increment makes these values distinct. Hence at any quotient point at most two catalog lines pass through it.
+
+\paragraph{Lifted edges.}
+At control string $c$ with assigned type, retain an actual data edge changing a coordinate of $B_i$ precisely if both endpoint quotient vectors lie on a catalog line in direction $i$. This condition is symmetric in the endpoints. Since the endpoint quotient vectors differ in direction $i$ by a nonzero residue, membership of one endpoint on that full coordinate line implies membership of the other. At most two directions are available at any quotient point. Each block $B_i$ contributes at most $(q-1)|B_i|$ actual neighbors. Unassigned syndromes need no data edges. Together with all $b(q-1)$ control edges at each vertex, the degree bound follows.
+
+\paragraph{Routing.}
+First suppose the two words have the same control string $c$, with data $z,w$. For each differing data coordinate $j$, write its required change as $w_j-z_j\ne0$. The sum of these changes within $B_i$ is its net change. If no coordinate differs the block is inactive. A nonzero sum determines the nonzero-net status. For a nonempty block of changes with sum zero, choose one differing coordinate to reserve until the end, taking its nonzero required change as $\delta$; at least two coordinates differ, as a single nonzero residue cannot sum to zero. The starting quotient vector and these statuses specify a type.
+
+By the control rule, at most one control move reaches its assigned syndrome. Keep that control string fixed during all data changes. Process the nonzero-net blocks along the outward itinerary: make every required coordinate change of the block exactly once, in any order. Each intermediate quotient point lies on that block's full catalog line, hence every actual edge is retained. The net change takes the quotient to the next itinerary point. Next process the active zero-net blocks in the outward order, making all required changes except the reserved one. The net change in this partial block is $-\delta$, so the quotient again reaches the next itinerary point. Finally follow the zero-net tail backwards, making the single reserved change $\delta$ on each line. This restores the zero-net quotient coordinates to their initial values while completing each actual target block. Thus every differing coordinate is changed exactly once and no other data coordinate changes. The data route has precisely Hamming length. Restore the temporary control change if one was made. The additive cost is zero or two, irrespective of the number of blocks. If the support is empty the equal-control words already agree.
+
+For arbitrary control strings, first change every differing control coordinate directly to its target value (all those edges were retained), then use the equal-control route. Its total length is at most the original Hamming distance plus two. All vertices are included and routes exist for every pair, so the spanning subgraph is connected and two-additive.
+\end{proof}
+
+\section{Sharp asymptotic order}
+\begin{theorem}
+For every fixed integer $q\ge2$ and every fixed integer $K\ge2$,
+\[
+ \frac{q-1}{K}
+ \le\liminf_{n\to\infty}\frac{D_{q,K}(n)\ln n}{n}
+ \le\limsup_{n\to\infty}\frac{D_{q,K}(n)\ln n}{n}
+ \le 2(q-1)\ln(q(2q-1)).
+\]
+Consequently $D_{q,K}(n)=\Theta_{q,K}(n/\ln n)$.
+\end{theorem}
+\begin{proof}
+For all sufficiently large $n$, take
+\[
+ r=\left\lfloor\log_q\frac{n}{(\ln n)^2}\right\rfloor,\qquad
+ b=q^r-1,\qquad
+ t=\left\lfloor\frac{\ln(q^r)}{\ln(q(2q-1))}\right\rfloor.
+\]
+These meet the hypotheses of Theorem~\ref{fin}; indeed $b=o(n/\ln n)$ and $t\sim\ln n/\ln(q(2q-1))$. Its bound yields the desired upper limit at $K=2$, hence also at every $K\ge2$.
+
+For the lower limit, let $\Delta$ denote the maximum degree of a $K$-additive spanning subgraph. Choose $d=\lfloor K\ln n\rfloor$. All $\binom nd(q-1)^d$ vertices at original distance $d$ from a fixed word must be reachable within $d+K$ steps. Padding shorter walks by stationary steps gives at most $(\Delta+1)^{d+K}$ possibilities. Hence
+\[
+ (d+K)\ln(\Delta+1)\ge
+ d\ln(q-1)+\ln\binom nd.
+\]
+As $d=O(\ln n)$, Stirling's estimate implies
+\[
+ \ln\binom nd=d(\ln n-\ln d+1)+O(\ln d+d^2/n).
+\]
+Dividing the preceding lower bound by $d+K$, the loss $K\ln n/(d+K)$ tends to $1$, canceling the constant $+1$ in Stirling's formula. We obtain
+\[
+ \ln(\Delta+1)\ge
+ \ln\frac{(q-1)n}{K\ln n}+o(1).
+\]
+Exponentiating gives the claimed lower limit. Unlike the binary case, odd and even detour budgets need not coincide; our theorem does not assert a two-additive bound for budget one.
+\end{proof}
+
+\section{Exact diagnostics and limitations}
+The included diagnostic uses only integer residue arithmetic. For alphabet sizes $3,4,6$, it enumerates every starting quotient vector and every pair of actual coordinate increments in each of up to three blocks (up to two blocks for $q=6$). It constructs the full line catalog for each instance, checks the local maximum number of directions, checks that each prescribed actual change is used once with both endpoints on a retained line, and verifies the exact quotient and actual endpoints. It also checks every pair of syndromes for dimensions one through three. The exact recorded counts were
+\[
+\begin{array}{c|rrrr}
+ q&\text{data cases}&\text{line incidences}&\text{actual changes}&\text{syndrome pairs}\\\hline
+3&20439&161424&80712&819\\
+4&266304&2980080&1192032&4368\\
+6&46872&545580&155880&47988
+\end{array}
+\]
+All passed. These finite checks do not establish the general theorem; the proof is uniform in every admissible parameter and every block size.
+
+The improvement and extension concern maximum degree, not minimum total number of retained edges. The fixed-alphabet, fixed-stretch order is sharp, not its numerical leading constant; no growing-alphabet asymptotics, one-additive construction, or fault-tolerant variant is claimed. The original binary construction is credited in~\cite{binary}, and the established block-sum mechanism in~\cite{AFGK}. 
+
+\begin{thebibliography}{9}
+\bibitem{binary} Kelvin, Two-additive spanners of the hypercube with optimal-order maximum degree, January 1, 2027. \href{https://github.com/blakestone-x/math/tree/acba406b941602d2c02785ee425252636f767782/Graph-Theory/Kelvin-Nenadov-Sawhney-Sudakov-Wagner-Hypercube-Two-Additive-Spanner-Optimal-Order-20270101}{Immutable companion}.
+\bibitem{AHK} N. Arizumi, P. Hamburger and A. V. Kostochka, On $k$-detour subgraphs of hypercubes, J. Graph Theory 57 (2008), 55--64. \href{https://doi.org/10.1002/jgt.20281}{DOI:10.1002/jgt.20281}.
+\bibitem{NSSW} R. Nenadov, M. Sawhney, B. Sudakov and A. Z. Wagner, Bounded degree spanners of the hypercube, Electron. J. Combin. 27 (2020), P3.3. \href{https://arxiv.org/abs/1910.09868v1}{arXiv:1910.09868v1}, Theorem 1.3.
+\bibitem{AFGK} S. Asensio, Y. Filmus, I. Garc\'ia-Marco and K. Knauer, Sensitivity and Hamming graphs, \href{https://arxiv.org/abs/2505.08951v2}{arXiv:2505.08951v2}, March 26, 2026, Lemma 2.3. \href{https://doi.org/10.1002/jgt.70034}{DOI:10.1002/jgt.70034}.
+\end{thebibliography}
+\end{document}
+
