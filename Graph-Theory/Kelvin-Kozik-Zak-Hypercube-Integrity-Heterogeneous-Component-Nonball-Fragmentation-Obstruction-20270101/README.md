@@ -21,3 +21,7 @@ The [new sharp profile](profile-README.md) gives the matched heterogeneous separ
 ## Sharp integrity order of mixed bounded-order Cartesian products
 
 [The product theorem](mixed-products-README.md) establishes Θ(N√(ln n/n)) for arbitrary connected factors of orders 2–Q, not necessarily identical or regular. New heat likelihood moment and Gaussian profile estimates also hold with a degree/entropy parameter outside bounded-order families. [PDF](mixed-products-paper.pdf) · [TeX](mixed-products-paper.tex) · [verification](mixed-products-VERIFICATION.md). No matching-order claim for unbounded factors or exact leading limit.
+
+## Size-independent upper bound for arbitrary Cartesian products
+
+[The universal upper companion](universal-upper-README.md) removes all factor-order and connectedness restrictions from the upper estimate O(N√(ln n/n)) for n nontrivial factors, through near-balanced binary quotients and restricted good-center shell peeling. [PDF](universal-upper-paper.pdf) · [TeX](universal-upper-paper.tex) · [verification](universal-upper-VERIFICATION.md). No matching lower bound for unbounded factors or sharp leading coefficient.

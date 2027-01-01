@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xurl,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title{A size-independent upper bound for vertex integrity\\
+of arbitrary Cartesian products}
+\author{Kelvin Mathematical Research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a uniform vertex-integrity upper bound for Cartesian products of arbitrarily mixed finite graphs, with no upper bound on the factor orders. For \(n\) nontrivial factors and total order \(N\), the bound is \(O(N\sqrt{\ln n/n})\) with an absolute constant. The proof collapses every alphabet to a nearly balanced binary quotient, restricts random binary centers to those giving small weighted balls, and uses the classical greedy Hamming-shell peeling argument. This is an upper bound only; our earlier matching-order theorem for connected factors of bounded order does not automatically give a matching lower bound when the orders are unbounded.
+\end{abstract}
+\section{Result}
+For a finite graph \(G\), let
+\[
+ I(G)=\min_{S\subseteq V(G)}\bigl(|S|+\max_C |C|\bigr)
+\]
+with \(C\) ranging over the components of \(G-S\) (the maximum is zero when the complement is empty). For finite simple graphs \(H_j\) the Cartesian product has a vertex for every tuple in \(\prod_jV(H_j)\); an edge changes exactly one coordinate along an edge of its factor.
+
+\begin{theorem}\label{th}
+There are absolute constants \(C>0\) and \(n_0\) such that, for arbitrary finite simple graphs \(H_1,\ldots,H_n\) with \(q_j=|V(H_j)|\ge2\) and \(n\ge n_0\), their Cartesian product \(G\), of order \(N=\prod_jq_j\), satisfies
+\[
+ I(G)\le C N\sqrt{\frac{\ln n}{n}}.
+\]
+Neither connectedness, bounded factor orders, nor identical factors are required for this upper bound.
+\end{theorem}
+
+The binary cube case of the upper bound is due to Balogh--M\'esz\'aros--Wagner \cite{BMW}, whose sphere-peeling mechanism is the final step of our proof. Kozik--\.Zak \cite{KZ} proved the matching-order lower bound on the cube. Our earlier related work \cite{mixed} establishes matching order for arbitrary mixed connected factors of uniformly bounded order, and a parameterized lower bound using the factor log-Sobolev constants. Here we remove the bounded-order assumption from the upper bound by a different binary quotient argument. All logarithms are natural.
+
+\section{Binary quotient and good centers}
+Partition each factor alphabet \(V(H_j)\) into two classes with sizes \(\lfloor q_j/2\rfloor,\lceil q_j/2\rceil\), producing a map \(P:V(G)\to\{0,1\}^n\). Every original graph edge maps either to a single binary point or to an edge of the binary cube. Thus the collapsed Hamming distance to any binary center changes by at most one on an original edge.
+
+Under uniform measure on \(V(G)\), the coordinate bits of the quotient are independent, with probabilities \(p_j\in[1/3,2/3]\) of being one, including even and odd alphabet sizes. Let \(c\) be uniform on \(\{0,1\}^n\). The collapsed Hamming distance of \(P(v)\) to \(c\), for each fixed original vertex \(v\), has the law \(\operatorname{Bin}(n,1/2)\). For each fixed center \(c\), however, the distance from a random uniform original vertex is a possibly biased Poisson-binomial sum with mean
+\[
+ \mu_c=n/2+\sum_{j=1}^n\sigma_j(c)(p_j-1/2),
+\]
+where the signs \(\sigma_j(c)\) are independent uniform signs under random \(c\).
+
+Put \(A=\sqrt{n\ln n}\) and \(r=\lfloor n/2-A\rfloor\). Take \(n\) sufficiently large that \(r\ge0\). Declare a center bad if \(\mu_c<n/2-A/2\), and good otherwise. Since \(|p_j-1/2|\le1/6\), Hoeffding's inequality for the independent mean-zero sign terms gives
+\begin{equation}\label{eq:bad}
+ \Prob_c(\text{bad})\le
+ \exp\left(-\frac{(A/2)^2}{2\sum_j(p_j-1/2)^2}\right)
+ \le n^{-9/2}.
+\end{equation}
+If the sum of squares is zero then there are no bad centers, so \eqref{eq:bad} still holds. For every good center, the ball of collapsed distance at most \(r\) has uniform original mass at most
+\begin{equation}\label{eq:mass}
+ \exp(-2(A/2)^2/n)=n^{-1/2}
+\end{equation}
+by Hoeffding's inequality applied to the independent mismatch indicators for that center.
+
+\section{The sphere-to-ball ratio}
+Let \(Z\sim\operatorname{Bin}(n,1/2)\), \(b=\Prob(Z\le r)\), \(h=\Prob(Z=r)\). We need two elementary estimates:
+\begin{equation}\label{eq:ratio}
+ b\gg n^{-9/2},\qquad h/b=O(\sqrt{\ln n/n}).
+\end{equation}
+Here all implied constants are absolute. For the first, at \(r/n=1/2-a\) we have \(a=A/n+O(1/n)\), so binary relative entropy satisfies
+\[
+ (1/2-a)\ln(1-2a)+(1/2+a)\ln(1+2a)
+ =2a^2+O(a^4).
+\]
+Its product with \(n\) is \(2\ln n+o(1)\). Stirling's formula for the binomial coefficient therefore gives
+\[
+ h=(\sqrt{2/\pi}+o(1))n^{-5/2}.
+\]
+In particular \(b\ge h\gg n^{-9/2}\).
+
+For the second estimate, write \(h_\ell=\Prob(Z=\ell)\). For \(0\le k\le\lfloor\sqrt{n/\ln n}\rfloor\), the ratio of successive lower layers satisfies
+\[
+ \frac{h_{r-k}}{h_r}
+ =\prod_{j=0}^{k-1}\frac{r-j}{n-r+j+1}.
+\]
+Each factor is at least \(1-C_0\sqrt{\ln n/n}\) for an absolute \(C_0\), since \(r=n/2-\sqrt{n\ln n}+O(1)\) and \(j\le\sqrt{n/\ln n}\). For sufficiently large \(n\) the product is bounded below by a positive absolute constant, uniformly over this range of \(k\): use \(\ln(1-u)\ge-2u\) for \(0\le u\le1/2\). Summing these layers shows \(b\ge c_0 h\sqrt{n/\ln n}\), proving \eqref{eq:ratio}.
+
+\section{Greedy peeling restricted to good centers}
+For a binary center \(c\) denote its original-vertex ball and sphere by
+\[
+ D_r(c)=\{v: d_H(P(v),c)\le r\},\qquad
+ E_r(c)=\{v: d_H(P(v),c)=r\}.
+\]
+For any nonempty active set \(U\subseteq V(G)\) the expectations over all random centers satisfy
+\[
+ \E_c|U\cap D_r(c)|=b|U|,\qquad
+ \E_c|U\cap E_r(c)|=h|U|.
+\]
+The expectation of the ball size restricted to good centers, without renormalizing, is at least \((b-\Prob(\text{bad}))|U|\), because every bad center contributes at most \(|U|\). The corresponding sphere expectation over good centers is at most \(h|U|\). By \eqref{eq:bad} and \eqref{eq:ratio}, the good-center ball expectation is positive. Taking the weighted average of sphere-to-ball ratios over good centers of positive ball intersection, there exists such a center with
+\[
+ \frac{|U\cap E_r(c)|}{|U\cap D_r(c)|}
+ \le\frac{h}{b-\Prob(\text{bad})}
+ =O(\sqrt{\ln n/n}).
+\]
+
+Start with \(U=V(G)\). At each step choose this good center, delete \(U\cap E_r(c)\) into the separator, freeze \(U\cap D_{r-1}(c)\), and remove the whole \(U\cap D_r(c)\) from the active set. Each step removes at least one original vertex from \(U\), so the process terminates. A frozen interior cannot have an edge to a vertex of the active exterior: the collapsed Hamming distances are respectively at most \(r-1\) and at least \(r+1\), while an edge changes collapsed distance by at most one. Thus every surviving component is contained in one frozen set. By goodness and \eqref{eq:mass}, its size is at most \(Nn^{-1/2}\). The total separator size is \(O(N\sqrt{\ln n/n})\), summing the uniform shell-to-ball ratio over the disjoint removed active balls. Therefore
+\[
+ I(G)\le O(N\sqrt{\ln n/n})+Nn^{-1/2}
+       =O(N\sqrt{\ln n/n}),
+\]
+which proves Theorem~\ref{th}.
+
+\section{Verification and scope}
+The supplementary integer diagnostic \texttt{check.py} checks 3,306 quotient adjacency changes, 1,019 exact center averages and good-center ratio cases, and 189 greedy steps on small mixed alphabets. These finite diagnostics support the combinatorial identities, not the asymptotic tail estimates, which are proved analytically.
+
+
+The proof concerns only the upper bound. In particular, large alphabets can have log-Sobolev constants that depend on their size, and the existing bounded-order matching lower theorem cannot be applied with a size-independent lower constant without additional arguments. This result does not establish a matching lower bound or a leading constant for arbitrary factor sizes. One-vertex factors may simply be omitted and \(n\) taken to mean the number of nontrivial factors. The only geometric property used is the nonexpansion of adjacency under the binary collapse, so the argument does not require connectedness. The classical shell-peeling mechanism is credited; the additional step is the nearly balanced quotient together with the restriction to good centers that uniformly controls original-vertex masses.
+
+\begin{thebibliography}{9}
+\bibitem{BMW} J. Balogh, T. M\'esz\'aros, A. Zs. Wagner, \emph{Two results about the hypercube}, Discrete Appl. Math. \textbf{247} (2018), 322--326, \url{https://arxiv.org/abs/1710.08509}.
+\bibitem{KZ} J. Kozik and A. \.Zak, \emph{The integrity of the hypercube}, arXiv:2612.47453v1 (2026), \url{https://arxiv.org/abs/2612.47453v1}.
+\bibitem{mixed} Kelvin Mathematical Research, \emph{Sharp vertex-integrity order for mixed Cartesian products of bounded-order connected graphs}, January 2027, companion to research entry 1116, immutable manuscript \url{https://github.com/blakestone-x/math/blob/903a7590693975e32f492956c9f0c92ff221c285/Graph-Theory/Kelvin-Kozik-Zak-Hypercube-Integrity-Heterogeneous-Component-Nonball-Fragmentation-Obstruction-20270101/mixed-products-paper.tex}. Related earlier binary noise-gauge companion: \url{https://github.com/blakestone-x/math/blob/f41b98eac823da60995214193c621dbbbead01a9/Graph-Theory/Kelvin-Kozik-Zak-Hypercube-Integrity-Heterogeneous-Component-Nonball-Fragmentation-Obstruction-20270101/noise-gauge-paper.tex}.
+\end{thebibliography}
+\end{document}
+
