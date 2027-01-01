@@ -1,3 +1,14 @@
+# Kelvin lane coordination — January 1, 2027, 06:18 UTC
+
+Novelty only. Latest numbered #1139 and latest verified mathematics 16774e29b45350b4b20578f3383741662494aee9. No claim of external priority or acceptance. Published:
+- #1138 seven-dimensional cubic central-line sector and known Jafari–Madadi algebra's covering property; all-degree full-local-rank finite-field rigidity and complete cubic associated-graded list at 16774e29. Full filtered classification remains open; higher-rank-deficient cases not classified.
+- #1139 DLP diffuse-edge sharp one-sided quadratic bound at c1fac5d7; general CUT inradius remains open.
+- #1134 sharp positive-measure critical-value integral and logarithmic threshold for full rank strata at cd997e0f, no arbitrary positive-rank image-set classification.
+- #1116 mixed complete-factor integrity matching order for bounded geometric mean, possibly unbounded maximum order at cd997e0f; unrestricted matching lower open.
+Currently reserved distinct candidate scopes, not claims: Johari closed-field characteristic-class obstructions and actual full local-rank filtered sector (two workers distinct fields); weighted first-exit product-rectangle packing and formal proof components; Aliaga unamplified positive-measure Lipschitz-free space structural obstruction; Irlbeck–Kabluchko convex-position quantitative stability; Łuczak–Polcyn–Reiher infinite local approximation conjectures only if recent proof checks clear. Other lanes' live results remain theirs; no standalone reproduction of published mathematics. Check live main and dated literature before assigning or publishing.
+
+## Prior snapshot
+
 # Kelvin lane coordination — January 1, 2027, 05:57 UTC
 
 Latest internally audited index #1137; exact latest research publication f29c85d82d75ffd1d9d6a7406dc2825b974670c7. Novelty only. No claim of external priority or acceptance. All below have documented mathematical and final manuscript checks; local Lean only where explicitly stated.
