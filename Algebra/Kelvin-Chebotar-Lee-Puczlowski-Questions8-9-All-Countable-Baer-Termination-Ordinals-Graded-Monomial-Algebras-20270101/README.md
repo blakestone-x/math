@@ -26,3 +26,7 @@ No exact quadratic growth, finite-presentation or P=J result across all countabl
 - `checker-output.txt`: observed diagnostic output.
 
 The diagnostic checks finite stages, not actual transfinite termination; that conclusion follows from the proof.
+
+## Companion: prescribed radical thresholds and finite principal Baer heights
+
+[Read companion](Gubarev-Arbitrary-Radical-Power-Thresholds-Finite-Principal-Baer-Heights/README.md): Gubarev companion: arbitrary integer $t\ge3$ prescribed $W=P^t$ at GK dimension two, exact lacunary growth asymptotic and component nilpotence indices; separately arbitrary finite Baer heights with $P=J=(x)$ and slow superquadratic growth. Source t=2 and classical radical theory, CLP Theorem7 two-generated successor prior credited. Principal radical forces nilpotent final successor, not Q9. Dual independent math and final fidelity PASS; exact checks replayed.
