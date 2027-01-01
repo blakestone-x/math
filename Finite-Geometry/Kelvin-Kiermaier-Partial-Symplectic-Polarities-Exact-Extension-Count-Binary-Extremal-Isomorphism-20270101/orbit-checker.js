@@ -1,0 +1,6 @@
+const text=x=>console.log(JSON.stringify(x));
+function sp(u,v,d){let a=0;for(let i=0;i<d;i+=2)a^=((u>>i)&1)*((v>>(i+1))&1)^((u>>(i+1))&1)*((v>>i)&1);return a}
+function direct(d){const N=1<<d;function lin(v){let f=0;for(let u=1;u<N;u++){let a=u&v,b=0;while(a){b^=1;a&=a-1}if(b)f|=1<<(u-1)}return f}
+ function norm(f){let v=0;for(let j=0;j<d;j++)if((f>>((1<<j)-1))&1)v|=1<<j;return f^lin(v)}
+ function act(f,z){let a=0;for(let u=1;u<N;u++){let v=u^(sp(u,z,d)?z:0);if((f>>(v-1))&1)a|=1<<(u-1)}return norm(a)}
+ const unseen=new Set;for(let f=0;f<(1<<(N-1));f++)if(norm(f)===f)unseen.add(f);let hist=new Map,orbits=0,reps=[];while(unseen.size){let x=unseen.values().next().value;let queue=[x];unseen.delete(x);for(let j=0;j<queue.length;j++){for(let v=1;v<N;v++){let y=act(queue[j],v);if(unseen.delete(y))queue.push(y)}}hist.set(queue.length,(hist.get(queue.length)||0)+1);orbits++;reps.push([x.toString(16),queue.length])}text({d,orbits,hist:[...hist].sort((a,b)=>a[0]-b[0]),reps})}for(let d of [2,4])direct(d)
