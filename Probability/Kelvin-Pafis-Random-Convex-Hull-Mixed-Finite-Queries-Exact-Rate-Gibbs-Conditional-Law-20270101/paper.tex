@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\esup}{\operatorname*{ess\,sup}}
+\title{Exact mixed-query exponents for random convex hulls\\and conditional empirical laws}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a random polytope be the convex hull of independent samples from an arbitrary Borel probability on Euclidean space. For any fixed finite pattern of required inside and outside query points, we identify the exact exponential probability rate by a deterministic optimization over intersections of open halfspaces. The feasible intersections must exclude the outside points and give positive restricted Tukey depth to each inside point. A finite witness compression gives a polynomial prefactor upper bound at the exact exponential base; the proof handles atoms and lower-dimensional distributions, including boundary containment, by a support argument for the conditioned inside-witness event. Conditioned on the prescribed pattern, the empirical law concentrates near maximizing restricted measures, with a cluster-set formulation that does not require continuity of cap masses or attainment of their supremum. Random localized query lists are also covered. The one-point capture exponent of Hayakawa--Lyons--Oberhauser and the wet-part and moment framework of Pafis are explicitly credited; the new scope is the mixed finite pattern and its conditional empirical law.
+\end{abstract}
+
+\section{Statement and prior context}
+Let $n\ge1$, let $\mu$ be any Borel probability on $\RR^n$, and let $X_1,\ldots,X_N$ be independent with law $\mu$. Write $P_N=\conv\{X_1,\ldots,X_N\}$. Fix deterministic lists
+\[
+ x_1,\ldots,x_p,\qquad y_1,\ldots,y_q,\qquad p,q\ge0.
+\]
+The event $E_N$ means all $x_i\in P_N$ and all $y_j\notin P_N$. Containment includes the boundary and noncontainment is strict. Repeated or overlapping queries, atoms, and lower-dimensional support are allowed.
+
+For a probability $\nu$ let
+\[
+ q_\nu(x)=\inf\{\nu(H): H\text{ a closed halfspace containing }x\}
+\]
+be the Tukey halfspace depth. Let $\mathcal C$ be the collection of sets
+\[
+ C=\RR^n\setminus\bigcup_{j=1}^q H_j,
+\]
+where each $H_j$ is a closed halfspace with boundary through $y_j$ (so $C$ is open and convex and avoids all $y_j$). When $q=0$, $\mathcal C=\{\RR^n\}$. Write $\mu_C=\mu|_C/\mu(C)$ when $\mu(C)>0$. Call $C$ \emph{feasible} if $\mu(C)>0$ and $q_{\mu_C}(x_i)>0$ for every inside query; the latter condition is vacuous if $p=0$. Define
+\begin{equation}\label{eq:R}
+ R=\sup\{\mu(C):C\in\mathcal C,\ C\text{ feasible}\},
+\end{equation}
+with zero convention for an empty collection. This is a deterministic optimization, with no assumption that a maximizer exists.
+
+\begin{theorem}[Mixed-pattern exponent]\label{th:rate}
+Put $D=\max(1,(n+1)p+nq)$ and $m=(n+1)p$. If $R>0$, then for all $N>D$,
+\begin{equation}\label{eq:upper}
+ \mathbb P(E_N)\le (N+1)^D R^{N-D}.
+\end{equation}
+For each feasible $C$ of mass $c>0$ there is a constant $A_C>0$ such that
+\begin{equation}\label{eq:lower}
+ \mathbb P(E_N)\ge A_C c^N\quad(N\ge \max(1,m)).
+\end{equation}
+If $R=0$, $\mathbb P(E_N)=0$ for all $N\ge1$. In particular,
+\[
+ \lim_{N\to\infty}\mathbb P(E_N)^{1/N}=R .
+\]
+When there are no inside queries, the base reduces to $1-\delta$, where
+\[
+ \delta=\inf_{H_1,\ldots,H_q}\mu\left(\bigcup_{j=1}^q H_j\right).
+\]
+In that case the lower bound simplifies to $(1-\delta)^N$.
+\end{theorem}
+
+For $R>0$ define a set of restricted probability laws by
+\begin{equation}\label{eq:cluster}
+ \mathcal M_*=\bigcap_{\epsilon>0}
+ \overline{\{\mu_C:C\in\mathcal C\text{ feasible},\ \mu(C)\ge R-\epsilon\}}^{\,\rm weak}.
+\end{equation}
+The closure is in $\PP(\RR^n)$; for small $\epsilon$ the measures in question are uniformly dominated by $2\mu/R$, so this is a nonempty compact cluster set.
+
+\begin{theorem}[Conditional empirical law]\label{th:gibbs}
+If $R>0$ and $L_N=N^{-1}\sum_{i=1}^N\delta_{X_i}$, then
+\[
+ \operatorname{dist}_{\rm BL}(L_N,\mathcal M_*)
+       \longrightarrow0
+       \quad\text{in probability under }\mathbb P(\,\cdot\mid E_N).
+\]
+Here the bounded-Lipschitz metric metrizes weak convergence. In particular, a singleton $\mathcal M_*$ gives convergence in probability to that restricted probability. For each fixed positive distance threshold the conditional failure probability decays exponentially up to a polynomial prefactor. If $\mu$ is hyperplane-null and there are no inside queries, $\mathcal M_*$ is the set of actual maximizing positive-mass cap-complement restrictions.
+\end{theorem}
+
+This extends the mixed moments considered in Pafis \cite{pafis}, Theorem 3.5, whose proof bounds the probability of simultaneous noncontainment by the smallest of its individual probabilities. For one query the exact exponential base $1-q_\mu(y)$ with polynomial upper factors is already known for arbitrary distributions from Hayakawa--Lyons--Oberhauser \cite[Proposition 13 and Eq.\ (7)]{hlo}. We make no novelty claim for that one-point case, or for Pafis's missing-measure, face-count and wet-part doubling conclusions.
+
+\section{Deterministic feasibility and finite witnesses}
+We first give a probabilistic interpretation of the strictly positive restricted depth condition, using the known point capture theorem.
+
+\begin{lemma}[Feasibility]\label{lem:feasible}
+For $\mu(C)>0$, feasibility is equivalent to positive probability that a finite iid sample of law $\mu_C$ captures every $x_i$ in its convex hull. If $p>0$, one may take exactly $m=(n+1)p$ independent observations.
+\end{lemma}
+\begin{proof}
+For a distribution $\nu$ the lower noncontainment bound $(1-q_\nu(x))^N$ shows that zero depth implies impossibility of finite-sample containment. Conversely, the point-capture theorem of Hayakawa--Lyons--Oberhauser \cite[Theorem 14]{hlo}, in the form recalled by Pafis \cite[Theorem 2.1]{pafis}, gives positive (indeed at least one-half) probability of containment once a sufficiently large block is used for an individual point of positive depth. Allocate independent blocks to all the inside queries to obtain positive simultaneous probability in some finite sample. On that event Carath\'eodory's theorem supplies at most $n+1$ points per query. There are only finitely many index choices in the block sample, so at least one specified union of at most $m$ distinct sampled points captures every query with positive probability. Under iid sampling this implies the same for a fresh sample of that size, and hence for exactly $m$ observations by padding. If $p=0$ use the empty condition.
+\end{proof}
+
+In the hyperplane-null case, there is a further simple interpretation: $q_{\mu_C}(x)>0$ exactly when $x$ belongs to the ordinary interior of the closed convex hull of $\operatorname{supp}\mu_C$. Indeed, for an interior point each direction has strictly positive mass beyond the point and the direction-dependent halfspace mass is continuous (every hyperplane is null); compactness yields positive minimum. Outside or on its supporting boundary the outward closed halfspace has zero mass. For arbitrary $\mu$ this description may fail at atoms on a boundary, and the positive restricted depth condition in \eqref{eq:R} is the intended one.
+
+\begin{lemma}[Outside witness]\label{lem:witness}
+If a point $y$ lies outside the convex hull $P$ of any nonempty finite sample, there are at most $n$ sampled points whose convex hull determines a closed halfspace with boundary through $y$, disjoint from the whole sample.
+\end{lemma}
+\begin{proof}
+Let $b$ be the unique Euclidean nearest point of $P$ to $y$. The projection inequality gives
+\[
+ (y-b)\cdot(z-b)\le0\qquad(z\in P).
+\]
+The exposed face with equality contains $b$ and has dimension at most $n-1$, because $y-b\ne0$. Carath\'eodory in that face expresses $b$ as a convex combination of at most $n$ sampled points. Since $b$ lies in their smaller hull, and that hull is contained in $P$, $b$ is also the unique nearest point to $y$ of the smaller hull. Thus it depends only on the selected points. The halfspace
+\[
+ H=\{z:(y-b)\cdot(z-y)\ge0\}
+\]
+has boundary through $y$, while for every $z\in P$ the left hand side is at most $-\|y-b\|^2<0$. In particular it misses the entire sample.
+\end{proof}
+This elementary nearest-point construction is closely related to the one-point witness method in \cite{hlo}. The point here is to combine finitely many such witnesses, with simultaneous inside witnesses and feasibility retained.
+
+\section{Proof of the exact mixed rate}\label{sec:rate}
+The lower bound is immediate from Lemma~\ref{lem:feasible}. Fix feasible $C$, of mass $c>0$. With probability $c^N$ all sample points lie in $C$ and, conditionally, they are iid with distribution $\mu_C$. By feasibility, the first $m$ observations capture all inside queries with fixed probability $A_C>0$ if $p>0$; take $A_C=1$ if $p=0$. Since $C$ is convex and disjoint from all $y_j$, their hull in $C$ misses the outside list. This proves \eqref{eq:lower}.
+
+For the upper bound, on $E_N$ select for each inside query at most $n+1$ witness observations by Carath\'eodory. For each outside query select at most $n$ observations by Lemma~\ref{lem:witness}. The latter observations determine closed caps $H_j$ through $y_j$, missing all observations; their complement $C$ is open and contains the entire sample. There are at most $(N+1)^D$ possible selections, by encoding each witness list into a fixed length list (repetition or an unused symbol allowed). For each fixed choice let $J$ be the union of selected indices, $w=|J|\le D$. When at least one query is prescribed, the valid outside or inside witness lists are nonempty; the no-query case is trivial.
+
+For a fixed choice, the $w$ witness values have iid law $\mu^w$. Denote by $A$ the event in $(\RR^n)^w$ that the specified inside witness lists capture their respective $x_i$; it is a closed Borel set by continuity of the hull of a finite list. Take $A$ to be the whole product if no inside queries were prescribed. The support of the finite Radon measure $\mu^w|_A$ contains $\mu^w$-almost every tuple in $A$.
+
+The following support observation is important for distributions with atoms and boundary degeneracy. For a witness tuple in this support which certifies the event, the data-dependent complement $C$ contains \emph{all} witness values. As $C$ is open, $C^w$ is an open neighborhood of the witness tuple, so
+\begin{equation}\label{eq:support}
+ \mu^w(A\cap C^w)>0.
+\end{equation}
+In particular $\mu(C)>0$, and iid observations from $\mu_C$ have positive probability of capturing the inside list: divide \eqref{eq:support} by $\mu(C)^w$. Thus Lemma~\ref{lem:feasible} shows $C$ is feasible. This is true for almost every relevant tuple for each fixed index choice; finitely many choices preserve the null-set conclusion. Using merely that each observed point belongs to the support of its own distribution would not justify the simultaneous capture assertion.
+
+Condition on the fixed $w$ witness values. The nearest points for outside witness lists and hence $C$ are then determined; these are measurable functions of the finite lists (their convex hulls and unique Euclidean projections depend continuously on the point values). On the relevant witness event, every remaining sample must lie in $C$. Conditional on the witnesses these remaining points are independent and have law $\mu$, so this has probability at most
+\[
+ \mu(C)^{N-w}\le R^{N-D}
+\]
+for $N>D$, since $C$ is feasible and $0<R\le1$. Union bounding over the fixed index choices proves \eqref{eq:upper}. If $R=0$, \eqref{eq:support} rules out every relevant witness event up to null sets for all $N$, irrespective of the size of the available lists. Thus $E_N$ has probability zero. If $R>0$, take $N$th roots of \eqref{eq:upper} and \eqref{eq:lower} and then the supremum over feasible $C$, proving the exact limit.
+
+For outside-only lists every positive-mass complement is feasible. So $R=1-\delta$, and the bound $c^N$ for fixed $C$ gives $(1-\delta)^N$ upon taking the supremum. This completes Theorem~\ref{th:rate}.
+
+\section{Proof of conditional empirical concentration}
+Suppose $R>0$. The sets in \eqref{eq:cluster} are nested, and for $\epsilon<R/2$ their listed probability laws satisfy $\mu_C\le(2/R)\mu$. They are uniformly tight, so their weak closures are compact and nonempty. In particular $\mathcal M_*$ is compact and nonempty. For every $\gamma>0$, there is a $\delta\in(0,R/2)$ such that all feasible $C$ with $\mu(C)>R-\delta$ have
+\begin{equation}\label{eq:near}
+ \operatorname{dist}_{\rm BL}(\mu_C,\mathcal M_*)<\gamma/3 .
+\end{equation}
+Otherwise a sequence with masses tending to $R$ and failing \eqref{eq:near} would have a weak limit in $\mathcal M_*$ by compactness, a contradiction.
+
+Use the same fixed index choices and conditioning as in Section~\ref{sec:rate}. Given witnessed values with a feasible complement of mass $c$, the conditional probability that all remaining points lie in $C$ is $c^{N-w}$. If $c\le R-\delta$, the entire probability contributed by these choices is at most
+\[
+ (N+1)^D(R-\delta)^{N-D}.
+\]
+For $c>R-\delta$ the remaining observations, conditionally on lying in $C$ and on the witnesses, are iid with law $\mu_C$. Their empirical law, denoted by $L^{\rm rem}$, has a uniform exponential concentration estimate
+\begin{equation}\label{eq:uniform}
+ \mathbb P\bigl(d_{\rm BL}(L^{\rm rem},\mu_C)>\gamma/3
+          \,\bigm|\,\text{all remaining in }C,\text{ witnesses}\bigr)
+ \le B_\gamma e^{-b_\gamma(N-w)}
+\end{equation}
+for constants $B_\gamma,b_\gamma>0$ independent of $C$ or witnesses.
+
+For clarity, \eqref{eq:uniform} requires no finite moment assumption. All these conditional laws are dominated by $(2/R)\mu$. Choose a compact set $K_0$ with their uniformly small mass outside. The restrictions to $K_0$ of real functions with Lipschitz constant and sup norm at most one have a finite uniform approximation net by Arzel\`a--Ascoli; choose its representatives from the original bounded-Lipschitz functions. Hoeffding bounds each of the finitely many empirical test errors and the empirical mass outside $K_0$. The latter controls all approximation errors off $K_0$, and the net controls those on it. Choosing the approximation radius and allowable mass outside sufficiently small compared with $\gamma$ gives \eqref{eq:uniform} by a finite union bound, with constants depending on $\gamma,\mu,R$ only.
+
+For $N$ large, $d_{\rm BL}(L_N,L^{\rm rem})\le 2w/N<\gamma/3$. By \eqref{eq:near}, a deviation of $L_N$ from $\mathcal M_*$ by more than $\gamma$ in a near-maximizing choice requires the event in \eqref{eq:uniform}. Summing conditional probabilities and then choices gives the upper bound
+\[
+ \mathbb P(E_N,\ \operatorname{dist}_{\rm BL}(L_N,\mathcal M_*)>\gamma)
+ \le (N+1)^D\bigl((R-\delta)^{N-D}
+          +B_\gamma R^{N-D}e^{-b_\gamma(N-D)}\bigr).
+\]
+Choose a fixed feasible $C_0$ with mass
+$c_0>\max(R-\delta/2,\ R e^{-b_\gamma/2})$, possible by the supremum. Theorem~\ref{th:rate} gives $\mathbb P(E_N)\ge A_{C_0}c_0^N$. Dividing the displayed upper bound by this lower bound shows that the conditional deviation tends to zero exponentially up to a polynomial factor.
+
+Finally, for hyperplane-null $\mu$ and $p=0$, the tuples of cap outward normals range over the compact product of unit spheres. Their boundary hyperplanes are $\mu$-null. Consequently along convergent normal tuples the indicators of the complements converge $\mu$-almost everywhere; their masses converge and, at a positive-mass limit, the normalized restrictions converge in total variation. Every sequence of near-maximizing complements has a subsequence of normal tuples converging to a complement of mass $R>0$, which is then feasible. Conversely any optimizing complement is included in \eqref{eq:cluster}. This proves the last assertion of Theorem~\ref{th:gibbs}. For general $\mu$ the cluster-set definition avoids continuity assumptions and spurious attainment claims.
+
+\section{Random query laws and examples}
+\begin{corollary}[Random finite pattern]\label{cor:random}
+Let the joint law of the finite inside and outside query lists be any probability $\nu$ on $(\RR^n)^{p+q}$, independent of the sample. For a realized tuple $(x,y)$ let $R(x,y)$ denote \eqref{eq:R}. Then
+\[
+ \lim_{N\to\infty}
+  \left(\int \mathbb P(E_N(x,y))\,\nu(d(x,y))\right)^{1/N}
+  =\esup_\nu R(x,y).
+\]
+\end{corollary}
+\begin{proof}
+The pointwise event probabilities are measurable because finite hull membership is Borel jointly in sample and query points. Their $N$th roots converge pointwise to $R$ by Theorem~\ref{th:rate}, which also makes $R$ measurable. The polynomial upper bound is uniform in the queries with $D$ fixed by $p,q,n$, giving the essential-supremum upper bound (zero case immediate). Conversely for any $a$ strictly below the essential supremum there is a positive-measure set of tuples where $R>a$. By pointwise convergence, some positive-measure subset has $\mathbb P(E_N(x,y))^{1/N}>a$ for all sufficiently large $N$ (take the increasing union over these thresholds). Integrating on that subset proves the lower bound.
+\end{proof}
+Thus the result applies to products of any fixed finite collection of localized contained and missing probabilities with independent query distributions. The joint geometry of different queries is not in general encoded by their individual depths. For example with $\mu$ uniform on $[0,1]$ and two outside queries $1/4,3/4$, each individual depth is $1/4$. Missing both forces the sample into one of the three complementary intervals, whose largest mass is $1/2$. Hence the exact joint base is $1/2$, strictly smaller than the individual base $3/4$ and the maximum-depth bound alone does not detect it.
+
+With both inside and outside constraints there is a feasibility restriction: for a one-dimensional interval hull, an outside query between two required inside points is impossible, and the feasible set in \eqref{eq:R} is empty. In higher dimensions or with atomic measures, the restricted depth condition is the precise replacement for testing only the convex hull of the support. No boundary inclusion is discarded.
+
+\section{Limitations and prior work}
+Our argument uses classical Carath\'eodory and nearest-point geometry, one-point depth/capture results of Hayakawa--Lyons--Oberhauser \cite{hlo}, and Pafis's wet-part framework \cite{pafis}. The upper bound for a single outside point is not claimed as an improvement over \cite{hlo}; the contribution is a simultaneous mixed-pattern rate with exact restricted-depth feasibility, allowing atomic distributions, and the conditional empirical-law statement including optimizing cluster sets. In the special case of iid outside queries from the entire sampling law, the fixed moment exponential base alone already follows from one-point rate and moment inequalities; the new content is heterogeneous and mixed lists, not a first moment comparison. The polynomial factor in \eqref{eq:upper} need not be optimal. The result does not assert convergence to a unique conditional law when the cluster set has several members, nor a full large-deviation principle for arbitrary random polytope shapes or missing-volume levels. Targeted recent and older searches have not identified the exact mixed-pattern theorem; priority remains provisional and external acceptance is not asserted.
+
+\begin{thebibliography}{9}
+\bibitem{pafis} M. Pafis, \emph{Random polytopes under wet-part doubling}, \href{https://arxiv.org/abs/2612.01179v1}{arXiv:2612.01179v1}, December 1, 2026, especially Lemma 3.4 and Theorem 3.5.
+\bibitem{hlo} S. Hayakawa, T. Lyons and H. Oberhauser, \emph{Estimating the probability that a given vector is in the convex hull of a random sample}, Probab. Theory Related Fields (2023), \href{https://doi.org/10.1007/s00440-022-01186-1}{DOI}; \href{https://arxiv.org/abs/2101.04250}{arXiv:2101.04250}, especially Eq.\ (7), Proposition 13 and Theorem 14.
+\end{thebibliography}
+\end{document}
+

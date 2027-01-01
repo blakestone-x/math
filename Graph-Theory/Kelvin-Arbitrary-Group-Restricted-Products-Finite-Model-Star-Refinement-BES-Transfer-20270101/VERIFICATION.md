@@ -1,0 +1,7 @@
+# Verification
+
+Analytical proof, independently checked. No numerical extrapolation, Lean formalization, external refereeing or claim of exhaustive priority.
+
+The checks cover the graph walk extraction (ordered products and distinct tuple counting without commutativity), actual edge retention, opposite-translate covering using Tao's noncommutative theorem, BGT normal-form volume and local properness, both polynomial-size finite-model cases, abelian subgroup model and exact product-label isomorphism. The finite-model transfer uses direct primary Nenadov–Sudakov–Tyomkyn 1902.07614v2 and Long 1902.07693v3 statements. The nonzero-difference path and cycle cases, including order two, and global palette truncation are explicit. Counting uses the uniform abelian multidimensional Szemerédi theorem and bounds repeated window incidence by the exact number of windows containing a specified first edge.
+
+Mandatory prior prominently credited: Cinna Davis's immutable arbitrary-ambient-group note, already proving the structural mechanism and single-opposite-equality rectangle result; Tao, BGT, Pyber, Solymosi, NST, Long and Gowers–Long. No first claim for those prior results. The new scope is an explicit exact finite-window model transfer consequence and the specific two-alternating-product conclusions under the stated linear observed-product or palette constraint, not unrestricted star coloring or arbitrary quasigroups.
