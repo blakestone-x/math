@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Local stability of the regular dodecagon](Geometry/FourierZeros-Dodecagon-LocalStability-20270101/README.md)** · 1 January 2027. Among all nearby centrally symmetric convex bodies in the plane of the same area, the first Fourier zero decreases by at least a constant times squared Hausdorff distance to the rotation orbit. An interval calculation certifies the polygonal part. A convex side estimate covers the rest. The unrestricted global question remains open.
+
 **[Unique greedy row 34 of A371822](Golden-permutation-patterns/row-34-global/README.md)** · 1 January 2027. The winning score is 13,331,594,081, a lead of 11,232,233. The computation checks all 1,122 candidates, confirms 561 distinct two-deletion patterns for A371823 and establishes doubling with the empty pattern at both m = 33 and m = 34. The all-row question remains open.
 
 **[Verified rounded search for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Dyadic.pdf)** · 31 December 2026. Lean verifies the adaptive search, incremental packet tables and a linear count of scheduled events across all scales. Pricing the operations inside each event remains open.

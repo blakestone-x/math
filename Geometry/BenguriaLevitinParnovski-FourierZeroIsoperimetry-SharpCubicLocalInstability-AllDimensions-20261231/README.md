@@ -9,3 +9,5 @@ The original [BLP 2009](https://doi.org/10.1016/j.jfa.2009.06.022) conjecture wa
 - [Paper (PDF)](manuscript.pdf)
 - [Proof source](manuscript.tex)
 - [Verification and scope](VERIFICATION.md)
+
+**Follow-up, 1 January 2027.** [Quadratic local stability at the regular dodecagon](../FourierZeros-Dodecagon-LocalStability-20270101/README.md) covers arbitrary nearby centrally symmetric planar convex bodies by a polygonal comparison and uniform estimates on the sides.
