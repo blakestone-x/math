@@ -1,0 +1,9 @@
+# Critical dimensions: exact scalar nonmonotonicity
+
+Companion to the [scalar phase manuscript](https://github.com/blakestone-x/math/blob/cc8266be2a8bc412f5609094911ada0e3b5444ee/Mathematical-Physics/GesztesyHunziker-SingularPolyharmonic-ExactScalarPhaseCriterion-AllCouplings-HighDimensionTransition-20270101/paper.md). Exact dependency: sibling LeanScalarAlgorithm source-manifest SHA256 `4769ae4e7d48062ccf21f703f64719e3a7f89e6172cb6afaccb3acf08b345985`.
+
+The actual polynomial scalar criterion from the baseline is used unchanged. At n=4m, every m≥5 admits positive a<b<c such that all channels satisfy that criterion on [0,a], at least the radial channel fails at b, and all channels satisfy it for every t≥c. See `Polyharmonic.critical_dimension_nonmonotone_scalar`. Also proved: eventual all-channel acceptance for every n≥4m, with explicit large-height and angular phase bounds; an initial positive interval for n=4m; exact phase excess for every m≥5 using rational witnesses for m=5 and m=6 and monotonic terms for larger m. The proof uses the actual complex product and exact integer-polynomial criterion, not a numerical sampling assertion.
+
+This is the scalar polynomial/phase portion. The differential-operator separation and root-count/essential-self-adjointness equivalence, and the unique real dimension transition above the critical dimension, are not formalized here.
+
+Run `bash build.sh` with MATHLIB_ROOT at mathlib commit a090f46da78e9af11fee348cd7ee47bf8dd219d2 and LEAN_BIN pointing to Lean 4.30.0-rc1, and optionally BASE_DIR. Six modules, 42 new source declarations and 42 independent fresh-import checks, with 94 pinned dependency reports. The direct combined source check completed exit 0 with all 42 new reports standard axioms only; build.sh is the reproducible modular replay.
