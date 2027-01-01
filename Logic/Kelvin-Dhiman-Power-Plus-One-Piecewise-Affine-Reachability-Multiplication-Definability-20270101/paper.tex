@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\newcommand{\Div}{\operatorname{Div}}
+\newcommand{\Core}{\operatorname{Core}}
+\newcommand{\Pow}{\operatorname{Pow}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Step}{\operatorname{Step}}
+\newcommand{\Target}{\operatorname{Target}}
+\title{Multiplication from reachability for power-plus-one piecewise-affine maps}
+\author{Kelvin}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every fixed \(d\ge2\), \(t\ge1\), and positive \(c\) coprime to \(d\), consider the map which divides \(n\) by \(d\) when \(d\mid n\), and sends \(n\) to \((d^t+1)n+c\) otherwise. We prove that its reachability relation, together with addition, first-order defines multiplication. The complete first-order theory of the resulting structure is therefore effectively equivalent to true arithmetic. For \(d=2,t=1,c=1\) this is the theorem of Dhiman; our extension answers his proposed direction of investigating other piecewise-affine maps for this infinite family. The proof uses a tagged transient division core, explicit seed interleavings, modular exclusion of spurious earlier candidates, and forced transience in adjacent exponent pairs. No claim is made about undecidability of the reachability relation itself or independence of a particular conjecture.
+\end{abstract}
+
+\section{Statement and prior}
+
+For fixed parameters \(d,t,c\), write \(T_{d,t,c}:\N\to\N\) for the map
+\[
+ T_{d,t,c}(n)=
+ \begin{cases}
+ n/d,& d\mid n,\\
+ (d^t+1)n+c,& d\nmid n .
+ \end{cases}
+\]
+Let \(R_{d,t,c}(x,y)\) be its reflexive transitive reachability relation:
+\(R_{d,t,c}(x,y)\) holds if \(T_{d,t,c}^{\,k}(x)=y\) for some \(k\ge0\).
+Thus \(0\) maps to itself.
+
+\begin{theorem}\label{main}
+For every fixed integer \(d\ge2\), \(t\ge1\), and positive integer \(c\) with \(\gcd(c,d)=1\), multiplication is first-order definable in
+\[
+ \mathcal M_{d,t,c}=(\N;0,1,+,\le,R_{d,t,c}).
+\]
+Its complete first-order theory and true first-order arithmetic are effectively many-one reducible to each other. In particular its complete theory is undecidable.
+\end{theorem}
+
+The canonical Collatz case \(d=2,t=1,c=1\) is exactly the theorem of Dhiman \cite{Dhiman}. In his Sections 4--8, a tagged odd core, a \(2\)-adic valuation formula, explicit seed trajectories, and a forced-transience argument give a definable set of powers of three. His Section 9.2 explicitly proposes extending the dynamical extraction to other piecewise-affine maps. We retain the central ideas and extend them to the power-plus-one multipliers \(d^t+1\), with a new residue calculation and exact interleavings of \(t\) divisions. For the consecutive case \(t=1\) this already covers arbitrary composite divisors \(d\). No result about the canonical Collatz conjecture is claimed.
+
+A close earlier paper of Dhiman and Pandey \cite[Section 6, Theorem 7.1]{DP} proves nondefinability of reachability in base-\(q\) B\"uchi arithmetic for accelerated parity maps with odd parameters \(q,c\) satisfying \(q+c=2^s\). Their extraction of powers of two is related, but the maps and the conclusion considered here differ: our complete-theory theorem uses two multiplicatively independent bases and B\`es's multiplication theorem.
+
+\section{The tagged division core}
+
+First take \(c=1\), and abbreviate \(D=d^t\), \(a=D+1\), \(T=T_{d,t,1}\), and \(R=R_{d,t,1}\). All occurrences of \(d,D,a\) as coefficients below mean fixed repeated addition.
+
+Use the elementary predicates
+\[
+ \Div_d(x)\equiv\exists y\;(x=dy),\qquad
+ \Step(x,y)\equiv
+   (\Div_d(x)\wedge x=dy)\vee
+   (\neg\Div_d(x)\wedge y=ax+1).
+\]
+Then \(\Step\) defines the graph of \(T\).
+Write
+\[
+ \Tr(x)\equiv\exists y\;(\Step(x,y)\wedge\neg R(y,x)).
+\]
+Because \(T\) is deterministic, \(\Tr(x)\) holds exactly when \(x\) is not on a cycle; we call such a vertex transient. A repeated vertex in an orbit belongs to a cycle, as does every vertex between its repeated occurrences. A cyclic vertex has exactly one predecessor on a cycle. These elementary facts are used in \cite[Sections 4--5]{Dhiman}.
+
+For \(x>0\), define its \(d\)-free core \(m=\operatorname{core}_d(x)\) by the unique decomposition \(x=d^k m\), \(k\ge0\), \(d\nmid m\). This definition uses powers of the fixed integer \(d\), even when \(d\) is composite.
+
+\begin{lemma}\label{tag}
+Every positive multiple of \(a\) is transient. The \(d\)-free core of a positive integer is definable in \(\mathcal M_{d,t,1}\).
+\end{lemma}
+\begin{proof}
+Since \(\gcd(a,d)=1\), consecutive divisions by \(d\) from a positive multiple of \(a\) keep divisibility by \(a\). At the first subsequent affine step the value has residue one modulo \(a\). After this step, division by \(d\) preserves nonzero residue modulo \(a\) because \(d\) is invertible there, and every affine step again gives residue one. Thus the orbit cannot return to the original multiple of \(a\). Before the first affine step, divisions strictly decrease the value. This proves transience.
+
+Use the tagged formula
+\[
+\begin{split}
+ \Core(x,m)\equiv {}&
+ x>0\wedge m>0\wedge\neg\Div_d(m)\wedge R(ax,am)\\
+ &{}\wedge \forall z\,[
+ (R(ax,z)\wedge R(z,am)\wedge z\ne am)\ \Rightarrow\ \Div_d(z)].
+\end{split}
+\]
+As \(\gcd(a,d)=1\), the first nondivisible value reached from \(ax\) is \(a\operatorname{core}_d(x)\), and this tagged value is transient by the first part. Every distinct orbit vertex reaching it is therefore strictly earlier, and is divisible by \(d\). Hence the formula holds for the true core. Conversely, a different nondivisible value \(am\) reached from \(ax\) occurs after the first core \(am_0\); taking \(z=am_0\) violates the universal clause. Thus the formula defines exactly the core.
+\end{proof}
+
+In particular \(\Pow_d(p)\equiv\Core(p,1)\) defines the positive powers of \(d\).
+There is also a definable graph of the largest power \(V_d(x)\) of \(d\) dividing \(x>0\), with the convention \(V_d(0)=1\) used in B\`es's theorem. Define
+\[
+\begin{split}
+ \operatorname{Val}_d(x,p)\equiv {}&(x=0\wedge p=1)\\
+ {}\vee{}&[\Pow_d(p)\wedge
+   \exists m,m'\,(\Core(x,m)\wedge\Core(m+1,m')
+                              \wedge\Core(x+p,m'))].
+\end{split}
+\]
+To verify this, write \(x=d^k m>0\) with \(d\nmid m\), and \(p=d^j\).
+For \(j=k\), the \(d\)-free core of \(x+p\) is that of \(m+1\).
+For \(j<k\), the core of \(x+p\) is \(d^{k-j}m+1>m+1\), since this number has residue one modulo \(d\).
+For \(j>k\), it is \(m+d^{j-k}>m+1\), since \(d\nmid m\).
+The latter two cannot equal the core of \(m+1\), which is at most \(m+1\).
+Thus \(\operatorname{Val}_d(x,p)\) holds exactly when \(p=V_d(x)\).
+This is the base-\(d\) version of the additive fingerprint in Dhiman's Lemma 6.8; it uses no primality assumption on \(d\).
+
+We will need powers of \(D=d^t\) as seed parameters, although the map divides by \(d\), not by \(D\). They too are definable:
+\[
+ \Pow_D(p)\equiv \Pow_d(p)\wedge p\equiv1\pmod{D-1}.
+\]
+The congruence is Presburger-definable for this fixed modulus (when the modulus is one it is automatic). For \(t=1\) every power of \(d\) is a power of \(D\). For \(t\ge2\), \(d\) has multiplicative order exactly \(t\) modulo \(D-1\): \(d^t\equiv1\), and \(0<d^r-1<D-1\) whenever \(0<r<t\). Thus the additional condition on a power \(d^j\) is exactly \(t\mid j\).
+
+\section{Seed interleavings and exclusion of earlier candidates}
+
+For \(m\ge2\), set
+\[
+ u=D^m-1,\qquad A_i=a^iD^{m-i}-1\quad(0\le i\le m),
+ \qquad v_*=A_m=a^m-1 .
+\]
+For \(i<m\), \(A_i\equiv-1\pmod d\). Consequently
+\[
+ T(A_i)=D A_{i+1},
+\]
+followed by \(t\) successive divisions by \(d\) to \(A_{i+1}\).
+The initial orbit list is therefore
+\begin{equation}\label{orbit}
+ A_0,\ d^tA_1,d^{t-1}A_1,\ldots,dA_1,A_1,\ \ldots,\
+ d^tA_m,d^{t-1}A_m,\ldots,dA_m,A_m .
+\end{equation}
+The target \(v_*\) lies at position \((t+1)m\), indexing \(u\) at zero.
+It is divisible by \(D\) since \(a\equiv1\pmod D\).
+
+All vertices in this list are distinct. Indeed the \(A_i\) strictly increase, and for \(i<m\), \(d^sA_i\) has exact \(d\)-power divisor \(d^s\), so two such values can coincide only when their exponents \(s\) agree and then their indices agree. The values \(d^sA_m\) for \(s\ge1\) have \(d\)-power exponent at least \(t+s>t\), so cannot equal earlier-block values. The remaining possible collision \(A_m=d^tA_i=D A_i\) for \(i<m\) would imply
+\[
+ a^iD^{m-i+1}=a^m+D-1 ,
+\]
+impossible modulo \(a\) since \(D-1=a-2\not\equiv0\pmod a\). The other case \(s<t\) is excluded by divisibility.
+
+Write \(\Div_D(v)\equiv\exists z\,v=Dz\).
+For a starting vertex \(u\), call \(v\) a candidate when
+\[
+ R(u,v)\wedge\Div_D(v)\wedge R(u,Dv).
+\]
+In particular \(v_*=A_m\) is always a candidate, since \(D A_m\) occurs in its preceding division run. The following lemma rules out an earlier transient candidate.
+
+\begin{lemma}\label{collisions}
+For a seed \(u=D^m-1\), any candidate preceding \(v_*\) in \eqref{orbit} is cyclic and forces \(v_*\) cyclic.
+\end{lemma}
+\begin{proof}
+The vertices preceding \(v_*\) that are divisible by \(D\) are precisely
+\[
+ D A_i\quad(1\le i<m),\qquad
+ d^sA_m\quad(1\le s\le t).
+\]
+We show that \(D\) times each such vertex cannot occur anywhere in \eqref{orbit}.
+
+For a vertex \(d^s A_m\) with \(s\ge1\), multiplying by \(D\) gives a value larger than \(D A_m\), the largest value in \eqref{orbit}. This case is immediate.
+
+For a vertex \(D A_i\) with \(i<m\), its \(D\)-multiple is \(D^2 A_i\). A collision with any \(d^s A_j\), \(j<m\), \(0\le s\le t\), is excluded by exact \(d\)-power exponents \(2t\) and \(s\), respectively. Include \(A_0\) in this argument. Suppose then
+\[
+ D^2A_i=d^sA_m,\qquad 0\le s\le t.
+\]
+After dividing by \(d^s\) and rearranging, this yields
+\begin{equation}\label{collisioneq}
+ a^iD^{m-i}d^{2t-s}=a^m+d^{2t-s}-1.
+\end{equation}
+Reducing modulo \(a\), we obtain \(d^{2t-s}\equiv1\pmod a\).
+Since \(d^t=D\equiv-1\pmod a\) and \(d\) is invertible modulo \(a\), it follows that \(d^s\equiv1\pmod a\).
+For \(1\le s\le t\), this is impossible because \(1<d^s\le D<a\).
+
+It remains to take \(s=0\). Equation \eqref{collisioneq} then becomes
+\[
+ a^iD^{m-i+2}=a^m+D^2-1
+             =a(a^{m-1}+D-1).
+\]
+The parenthesis on the right is not divisible by \(a\), as \(D-1=a-2\). Since \(\gcd(a,D)=1\), the equality forces \(i=1\), also when \(a\) is composite. We obtain
+\[
+ D^{m+1}=a^{m-1}+D-1 .
+\]
+Modulo \(a\), this says \((-1)^{m+1}\equiv-2\pmod a\), impossible for \(a\ge4\) (the difference is one or three). When \(a=3\), one has \(d=2,t=1\), the canonical case. The same equality is excluded in Dhiman's Lemma 7.7: for \(m=2,3,4\) direct comparison gives \(8\ne4\), \(16\ne10\), \(32\ne28\), and for \(m\ge5\) one has \(3^{m-1}+1>2^{m+1}\). Thus no collision can occur in any case.
+
+If an earlier vertex \(v\) is a candidate, \(Dv\) must therefore occur \emph{after} \(v_*\). From \(Dv\), the next \(t\) steps necessarily divide by \(d\), returning to \(v\). This repeats the earlier vertex \(v\); the cycle contains every intervening vertex, in particular \(v_*\). Hence \(v\) and \(v_*\) are cyclic.
+\end{proof}
+
+Adapt Dhiman's target selection formula to divisibility by \(D\):
+\[
+\begin{split}
+ \Target_D(u,v)\equiv{}&
+ R(u,v)\wedge\Div_D(v)\wedge R(u,Dv)\\
+ &{}\wedge\forall z\,[ (R(u,z)\wedge R(z,v)\wedge z\ne v
+                         \wedge\Div_D(z))\Rightarrow\neg R(u,Dz)] .
+\end{split}
+\]
+If \(v\) is transient, \(R(u,z)\wedge R(z,v)\wedge z\ne v\) means precisely that \(z\) occurs strictly earlier in the orbit. Thus \(\Target_D(u,v)\wedge\Tr(v)\) selects exactly a first candidate that is transient. For our seeds, it holds if and only if \(v=v_*\) and \(v_*\) is transient. In fact if \(v_*\) is transient, Lemma~\ref{collisions} excludes every earlier candidate. If \(v_*\) is cyclic, every earlier candidate is cyclic by the same lemma, and all subsequent vertices are cyclic by determinism. No transient target then satisfies the formula.
+
+Define
+\[
+ E(y)\equiv\exists p,u,v\,
+ [\Pow_D(p)\wedge p\ge D^2\wedge p=u+1\wedge y=v+1
+                     \wedge\Target_D(u,v)\wedge\Tr(v)].
+\]
+We have proved the exact characterization
+\[
+ E(\N)=\{a^m:m\ge2,\ a^m-1\text{ is transient}\}.
+\]
+It remains to recover all powers without assuming that the targets are all transient.
+
+\section{Forced transience in neighboring exponent pairs}
+
+\begin{lemma}\label{pair}
+If \(m\ge2\) and \(d\nmid m-1\), at least one of \(a^m-1\) and \(a^{m-1}-1\) is transient.
+\end{lemma}
+\begin{proof}
+Put
+\[
+ z=\frac{a^m-1}{D},\qquad b=\frac{a^{m-1}-1}{D}.
+\]
+These are positive integers. Since \(a=1+D\), the binomial formula gives \(b\equiv m-1\pmod d\): after division by \(D\), all terms of order at least two retain a factor \(D\), divisible by \(d\). Hence \(d\nmid b\) and
+\[
+ T(b)=ab+1=\frac{a^m-a}{D}+1=z.
+\]
+Also \(T(dz)=z\), and \(dz\) and \(b\) are distinct since exactly one is divisible by \(d\).
+If both \(a^m-1\) and \(a^{m-1}-1\) were cyclic, then their \(t\) initial divisions would give cyclic \(z\) and \(b\), and the penultimate division from \(a^m-1\) would give cyclic \(dz\). Thus \(z\) would have two distinct cyclic predecessors, impossible.
+\end{proof}
+
+Define
+\[
+ \Pow_a(y)\equiv y=1\vee y=a\vee y=a^2\vee E(y)
+          \vee\exists w\,[E(w)\wedge(w=ay\vee y=aw)] .
+\]
+For every \(n\ge3\), choose \(m=n\) or \(n+1\) with \(d\nmid m-1\), possible since two consecutive integers cannot both be divisible by \(d\). The pair \(\{m-1,m\}\) contains \(n\) and both exponents are at least two. By Lemma~\ref{pair}, at least one of the two corresponding powers is detected by \(E\). Multiplication or division by the constant \(a\), if needed, supplies \(a^n\). The exponents \(0,1,2\) are supplied explicitly. Conversely \(E\) contains only powers of \(a\) and either displayed constant-factor relation with a member of \(E\) gives another power. Consequently \(\Pow_a\) defines exactly \(\{a^n:n\ge0\}\).
+
+\section{Multiplication, theory equivalence and additive scaling}
+
+The integers \(d\) and \(a=d^t+1\) are coprime and therefore multiplicatively independent. The set of powers of \(a\) is recognizable in base \(a\), with language \(10^*\), but is not Presburger-definable, since unary Presburger sets are ultimately periodic and the gaps between consecutive powers tend to infinity.
+By the classical result of B\`es \cite{Bes}, in its powers formulation
+\[
+ (\N,+,V_d,a^{\N})
+ \quad\text{defines multiplication}
+\]
+for multiplicatively independent \(d,a\). This is the implication used by Dhiman in Theorem 2.13; it is also stated explicitly in the introduction of Bell, Block Gorman and Schulz \cite{BBGS}. Both \(V_d\) and \(a^{\N}\) are definable in \(\mathcal M_{d,t,1}\) by the constructions above. Replacing their occurrences in the defining formula for multiplication gives the desired first-order definition in \(\mathcal M_{d,t,1}\).
+
+Now let \(c\ge1\) be coprime to \(d\). For every \(n\ge0\),
+\[
+ T_{d,t,c}(cn)=c\,T_{d,t,1}(n),
+\]
+because \(d\mid cn\) is equivalent to \(d\mid n\). Thus the multiples of \(c\) are invariant and
+\[
+ R_{d,t,c}(cx,cy)\ \Longleftrightarrow\ R_{d,t,1}(x,y)
+ \qquad(x,y\in\N).
+\]
+In the first-order multiplication formula for \(c=1\), replace every reachability atom \(R_{d,t,1}(s,r)\) by \(R_{d,t,c}(cs,cr)\); constants, addition and quantifiers retain their original interpretation on the whole domain. This proves multiplication definable for every stated \(c\). It is a transfer along the scaled invariant set, not an assumption on orbits outside that set.
+
+Finally, for each fixed parameter triple the map is computable, hence its reachability relation is recursively enumerable. The MRDP theorem, or the ordinary arithmetic coding of a finite computation, makes this relation first-order definable in true arithmetic. In one direction replace reachability atoms by this arithmetic formula; in the other replace multiplication atoms by the multiplication formula established above. These are effective syntactic truth-preserving translations in both directions for each fixed triple, proving Theorem~\ref{main}.
+
+\section{Scope and exact finite diagnostics}
+The accompanying integer checker verifies the initial seed interleavings, earlier candidate list, absence of the specified collisions in the seed prefix, exact \(t\)-fold return from \(D v\) to \(v\), predecessor identities, power congruences, tagged core fingerprints and coprime scaling. It does not simulate unknown infinite orbits or infer transience numerically. For \(2\le d\le16\), \(1\le t\le6\), \(2\le m\le30\), the exact run checks 2,610 seeds, 190,530 initial states, 48,285 candidate classifications and forbidden collisions, 2,244 predecessor witnesses, 7,290 congruences of powers, 72,000 core fingerprints, and 97,848 scaling identities, all passing. The general proof is analytical.
+
+The characteristic feature of this family is the power-plus-one multiplier \(a=d^t+1\) and the resulting exact seed identity. We do not propose the same theorem for arbitrary multiplier/divisor pairs or noncoprime additive constants. No formal proof-assistant verification or external peer review is claimed. Targeted recent and older research searches did not identify the same power-plus-one family theorem, but those searches do not certify priority. The source's canonical case and the related power-extraction mechanism in Dhiman--Pandey are credited explicitly.
+
+\begin{thebibliography}{9}
+\bibitem{Dhiman} M. Dhiman, \emph{Multiplication is definable from addition and Collatz reachability}, arXiv:2612.47247v1 (2026), Sections 4--8, 9.2. \url{https://arxiv.org/abs/2612.47247v1}.
+\bibitem{DP} M. Dhiman and R. Pandey, \emph{Non-definability of reachability in B\"uchi arithmetic for a family of generalized Collatz maps}, arXiv:2602.06066v2 (2026), Section 6, Theorem 7.1 and Section 8.2. \url{https://arxiv.org/abs/2602.06066v2}.
+\bibitem{Bes} A. B\`es, Undecidable extensions of B\"uchi arithmetic and Cobham--Sem\"enov theorem, J. Symbolic Logic 62 (1997), 1280--1296. \url{https://doi.org/10.2307/2275643}.
+\bibitem{BBGS} J. Bell, A. Block Gorman and C. Schulz, A dichotomy for \(k\)-automatic expansions of Presburger arithmetic, Canadian J. Math., online 24 June 2026. \url{https://doi.org/10.4153/S0008414X2610234X}.
+\end{thebibliography}
+\end{document}
