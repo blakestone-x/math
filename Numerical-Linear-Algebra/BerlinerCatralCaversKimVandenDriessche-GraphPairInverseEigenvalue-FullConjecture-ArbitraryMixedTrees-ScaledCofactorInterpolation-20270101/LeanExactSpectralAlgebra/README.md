@@ -1,0 +1,22 @@
+# Exact spectral algebra and mixed-component formal series
+
+[Parent manuscript](https://github.com/blakestone-x/math/blob/db3be27c50234e2e1914ca9b2dc1144528b5ed77/Numerical-Linear-Algebra/BerlinerCatralCaversKimVandenDriessche-GraphPairInverseEigenvalue-FullConjecture-ArbitraryMixedTrees-ScaledCofactorInterpolation-20270101/paper.pdf), Sections 3–5.
+
+## Checked scope
+
+This package formalizes the following actual algebraic mechanisms used in the proof, not the entire graph-pair inverse eigenvalue theorem.
+
+- `GraphPair.border_det`: the exact bordered leaf determinant, for arbitrary finite square matrices over any field, including a singular old matrix or zero leaf diagonal. The principal cofactor is the diagonal of the actual matrix adjugate.
+- `GraphPair.companion_charpoly`: the actual characteristic polynomial of the 2×2 block companion equals the determinant of the quadratic matrix pencil, over any commutative ring. The proof uses determinant-one block row elimination/rotation, hence avoids imposing an invertible spectral parameter.
+- `GraphPair.root_schur_symmetric_cofactor`, `root_schur_root_cofactor` and `root_schur_adj`: exact singular-safe cofactor and adjugate factorization for a symmetric bordered matrix with invertible complementary block, over a commutative ring. This is the matrix form of Eq. (3), valid even at a zero determinant.
+- `GraphPair.mixed_component_vanishing`, `mixed_component_factor`, `leading_parent_formula`, `leading_nonzero`: actual formal power series over arbitrary finite component index sets and dependent finite coordinate types, satisfying the component recurrence. All coefficients below component distance vanish; the series is divisible by the corresponding power of X. The unique-parent leading term is computed exactly and is nonzero if the root coefficients and the selected transfer column are nonzero. These are the formal-series versions of Eqs. (4)–(6), with explicit support and transfer hypotheses, not a proof of those hypotheses for arbitrary graph pairs.
+- `GraphPair.actual_series_cofactor_factor`: the actual matrix cofactor over real formal power series is X^(2d) times a series with strictly positive constant coefficient plus the full determinant times the appropriate inverse diagonal entry, under the stated positivity, divisibility and nonzero-leading-coefficient premises. This is the exact formal-series matrix form of Eq. (7).
+- `GraphPair.scaled_leaf_identity`, `scale_exponent_positive`, `coeff_scale_eval`: exact factorization of the rescaled leaf identity Eq. (9) with the positive gap exponents, as well as the literal polynomial coefficient rescaling and evaluation.
+- `GraphPair.base_poly_exists`, `qpoly_factor`, `alpha_power`, `residue_identity`, `residue_jacobian_injective`: the actual real monic polynomial of degree N+d−2 from Eq. (11), explicit nonreal root alpha=exp(iπ/N), alpha^N=−1, actual derivative residue identity, and injectivity of the full real variation polynomial Eq. (12) in dP, dθ, dτ, without dropping any coefficient direction.
+- `GraphPair.weighted_similarity`, `determinant_scale`: exact weighted companion block similarity and determinant rescaling for arbitrary matrices.
+
+The analytic inverse-function theorem, existence of analytic local right inverses on mixed trees, positivity and nonzero inverse-entry facts and their verification for general given graph supports, root-rank stability, extension to all graph pairs, and cyclic-spectrum realization remain in the prose source. No complete Lean proof of the full inverse eigenvalue statement is asserted.
+
+## Reproduction
+
+Lean 4.30.0-rc1; Mathlib commit a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh`. The script compiles sixteen ordered modules into a fresh temporary directory, then checks a separate importing file, with 81 named declaration reports and eight literal theorem type prints. It verifies exact manifests, requires byte-identical reports and rejects warnings, errors and nonstandard axioms. The 79-declaration mathematical source (through the actual formal-series matrix cofactor factor) passed direct kernel elaboration cleanly. In the subsequent 81-report run all theorem declarations reported standard axioms only; a code-generation diagnostic on the additional generic polynomial definition was addressed by marking it noncomputable. The corrected final package is independently replayable via the script.

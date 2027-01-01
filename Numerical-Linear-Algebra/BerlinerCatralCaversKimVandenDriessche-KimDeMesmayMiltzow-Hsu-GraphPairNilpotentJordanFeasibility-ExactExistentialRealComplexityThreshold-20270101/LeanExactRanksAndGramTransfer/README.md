@@ -1,0 +1,20 @@
+# Exact graph-pair nilpotent rank and Gram mechanisms
+
+[Parent manuscript](https://github.com/blakestone-x/math/blob/b1f05bd7f528f77d59e80167d43becbe9e748636/Numerical-Linear-Algebra/BerlinerCatralCaversKimVandenDriessche-KimDeMesmayMiltzow-Hsu-GraphPairNilpotentJordanFeasibility-ExactExistentialRealComplexityThreshold-20270101/paper.pdf), Theorem 1 and Proposition 4.
+
+## Exact Lean scope
+
+- For arbitrary finite real matrix N, the quadratic pencil with A=N+Nᵀ, B=−NᵀN equals (zI−Nᵀ)(zI−N), and the corresponding actual companion is similar by the explicitly invertible block matrices representing (x,y)↦(x−Ny,y) to T=[[Nᵀ,0],[I,N]]. The matrix factorization/similarity and powers are proven over any commutative ring. For N²=0 the actual T²,T³,T⁴ and companion fourth power have the manuscript's exact formulas.
+- `companion_kernel_iff` is the literal kernel characterization for any real or field-valued A,B; `companionKernelEquiv` is the exact kernel linear equivalence and `companion_rank` proves rank C=n+rank B by rank-nullity. The rectangular block rank lemma is established via a genuine linear equivalence of images.
+- `exact_bipartite_jordan_ranks` gives the literal nilpotent companion of every real rectangular X, with N=[[0,X],[0,0]], s=rank X and n=|L|+|V|. The ranks of C,C²,C³ are n+s,2s,s, and C⁴=0.
+- `gram_companion_exact_witness` provides actual symmetric A,B with the complete bipartite pattern and the exact negative Gram block on V, zero cross and L off-diagonal entries for B, and positive semidefinite −B, under the explicit all-entry-nonzero premise on X. It includes all those rank identities and nilpotence. `exact_jordan_partition_counts` proves the combinatorial rank-to-Jordan-count implication for every finite list of positive block sizes at most four: the stated ranks force zero blocks of size one or three, s blocks of size four and n−2s of size two. This does not implement Jordan normal form as a matrix algorithm.
+- `gram_rank_padding` proves exact one-step diagonal PSD rank increase for any Gram factor of rank less than its number of columns, via appending a missing unit row. The Gram increases by a single diagonal 1, the off-diagonal pattern is unchanged, and rank increases exactly one. The existence of a generic all-entry-nonzero orthogonal row transform is outside this base package.
+- `incidence_invariance` proves the literal field-valued dual projective transformation preserving dot products, and `nonparallel_from_incidence` proves the exact nonparallel separation by a zero/nonzero incidence witness.
+- `square_sum_exact_order` proves no cancellation and exact doubling of lowest nonzero order of a finite sum of squares of real formal power series; `cross_sum_divisible` proves the corresponding product-sum divisibility. These are the algebraic valuation ingredients of the manuscript's Cauchy–Binet argument, not a formal implementation of the determinantal-divisor/Smith/Jordan theorem.
+- `quadratic_compression_zero` proves that a PSD quadratic pencil has zero quadratic compression of A on the kernel of its constant matrix, the elementary scalar step of Proposition 4.
+
+The half-line inertia argument obtaining PSD from an arbitrary nilpotent symmetric companion, full PSD-to-Gram factor extraction and arbitrary row rotation, the inductive unique square factor, the full Smith/Jordan doubling theorem, matroid representability and complexity theory remain outside the formalized scope. No full equivalence or complexity-class claim is attributed to the Lean package.
+
+## Reproduction
+
+Lean 4.30.0-rc1; Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh`. Ten modules compile in a fresh temporary directory, followed by separate fresh-import axiom reports for 60 named declarations and the seven literal main theorem checks. The direct kernel compilation exited 0 with all 60 reports standard-only. A single unused-section-variable linter warning for appendRow_gram was corrected by omitting the unused Fintype instance; root clean modular replay verifies the resulting exact source.
