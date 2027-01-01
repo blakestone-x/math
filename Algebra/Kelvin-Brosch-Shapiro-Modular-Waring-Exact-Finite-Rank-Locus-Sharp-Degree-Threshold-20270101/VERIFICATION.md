@@ -1,0 +1,10 @@
+# Verification
+
+- Source: Brosch–Shapiro, arXiv:2612.09441v1 (Dec. 6, 2026), direct primary Theorem 1 and dimension corollary. Its sharp complex uniform numerical bound is not claimed here. Hernández–Teixeira–Witt, arXiv:1802.02705v2 Definition 3.1 and Proposition 3.5 give the exact no-carry product-ideal prior; their companion arXiv:1808.09508 on powers of the homogeneous maximal ideal and older Gallardo–Vaserstein/Liu–Wooley strict univariate Waring work are cited explicitly.
+- First independent mathematical review reconstructed digit feasibility, threshold, mesh-cover bound, nonzero coefficient extraction, p-adic reduction and edge cases. Passed A–C.
+- Second independent mathematical review reconstructed the full proof and independently checked 480 parameter cases, 29,080 exponent vectors, and 16,412 eligible mesh checks, with zero discrepancies. Passed A–C. No optional regularity theorem is presented.
+- Author checker (dependency-free JavaScript): direct Minkowski sum of digit groups using all degree-d compositions; compares every possible exponent with residue inequalities, full-span threshold, mesh divisibility and lower-group eligibility. Prime characteristics 2,3,5,7,13; n=1..4, k=1..12, d=1..5, truncating kd≤30 for n=4.
+- Actual author replay output: `{"cases":1135,"monomials":368375,"elig":225311,"mesh":225311} PASS`.
+- Exact final manuscript fidelity and compilation are a separate publication gate. These are internal mathematical reviews, not Lean formalization or external academic acceptance. Finite computations do not establish universality.
+
+Publication gate, 2027-01-01 04:08 UTC: both independent final exact-manuscript fidelity checks passed; coordinator reran the dependency-free checker and matched the output exactly. The six-page PDF was compiled in three passes and visually inspected. Current source version and priors rechecked (rolling window 2026-10-03 through 2027-01-01 plus earlier literature, including the 2019 Frobenius-power paper), and live canonical index and recent changes showed no exact overlap. Priority remains provisional.
