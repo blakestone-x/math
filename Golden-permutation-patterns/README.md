@@ -4,6 +4,7 @@ This project studies the greedy insertion and rotation rule of [A371822](https:/
 
 ## Research index
 
+- **1 January 2027 · [Six inequalities on rows 32–37](rows-32-37-side-inequalities/README.md).** Exact prefix ranks in both directions, an insertion identity valid for arbitrary permutations and a doubling witness at 37. A counterexample excludes extending the rank bound to every word.
 - **1 January 2027 · [Row 37](row-37-global/README.md).** Of 1,332 words the unique winner beats another cut at the same gap by 1,046,922. A second count recovers both full profiles. The winner has 666 distinct two-deletion patterns and two collisions at six deletions.
 - **1 January 2027 · [Row 36](row-36-global/README.md).** Unique winner inserting 36 between 2 and 15. Proof of the next doubling inequality, all three six-deletion collisions, and a bound on future gaps that preserve circular breadth.
 - **1 January 2027 · [Unique winner at row 35](row-35-global/README.md).** Place 35 between 21 and 13 and start at 16. The winning score is 26,966,286,343. Deletions are injective through five. At six deletions exactly three pairs coincide.

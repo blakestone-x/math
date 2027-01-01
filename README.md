@@ -7,6 +7,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 ## Selected mathematical advances — January 1, 2027
 
+**[Six pattern inequalities for rows 32–37](Golden-permutation-patterns/rows-32-37-side-inequalities/README.md)** · 1 January 2027. All 72 finite cases hold. A direct rank calculation and a cut identity give short checks of two difficult counts. Inserting 38 between 25 and 4 beats twice the row-37 score by 1,573,255,987 with the empty pattern included.
+
 **[A245211 at 175 prime factors in Lean](A245211/squarefree-175-lean/README.md)** · 1 January 2027. A finite potential bound forces a residue that splits the search into two walks. Lean verifies that the two sides have disjoint keys. The theorem works without any hypothesis on the residues of the multipliers modulo 3.
 
 **[A245211 through 404 primes](A245211/squarefree-404/README.md)** · 1 January 2027. Two exhaustive calculations leave 21 as the only squarefree fixed point through 404 distinct prime factors. Any other one would have at least 49,377 decimal digits. The unrestricted conjecture remains open.
