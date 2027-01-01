@@ -2,6 +2,8 @@
 
 **Blake Stone · December 31, 2026 · AI-assisted research preprint**
 
+**January 1, 2027 · [Five questions on the Chermak–Delgado deficit](../Chermak-Delgado-Equality-20261231/submission/README.md).** The [submission manuscript](../Chermak-Delgado-Equality-20261231/submission/five-questions.pdf) gives the unrestricted divisor bound and full nonabelian spectrum. [Lean checks](../Chermak-Delgado-Equality-20261231/submission/replay.txt) cover Questions 1–3 and the arithmetic of Question 5. The [supplement](../Chermak-Delgado-Equality-20261231/submission/two-primes.md) proves that 2 and 3 form the unique least set of primes sufficient for every value. The earlier paper below includes the unique extremizers at 57 and 74.
+
 [Read the paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Proof and literature audit](audit.md) · [Verification code](check.py) · [Recorded output](results.txt)
 
 The first two nonsolvable deficits are 57 and 74, uniquely attained by the alternating group on five letters and its perfect double cover. **The next is 116**, attained by exactly the groups $A_5\times C_p$ for primes $p\ge 7$.

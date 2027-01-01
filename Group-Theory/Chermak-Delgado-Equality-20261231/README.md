@@ -2,6 +2,8 @@
 
 **Blake Stone · December 31, 2026 · AI-assisted research preprint**
 
+**January 1, 2027 · [Five questions on the Chermak–Delgado deficit](submission/README.md).** The [submission manuscript](submission/five-questions.pdf) gives the unrestricted divisor bound and full nonabelian spectrum. [Lean checks](submission/replay.txt) cover Questions 1–3 and the arithmetic of Question 5. The [supplement](submission/two-primes.md) proves that 2 and 3 form the unique least set of primes sufficient for every value. The earlier papers below retain their distinct classification results.
+
 [Paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Adversarial review](audit.md) · [Lean status](lean/README.md) · [GAP check](screen.g) · [Computed counts](screen.txt)
 
 For a finite group $G$ of order $n$, let $\delta(G)$ count individual subgroups outside the Chermak–Delgado lattice, and let $\tau(n)$ count positive divisors. Put $g(G)=\delta(G)-(\tau(n)-1)$.

@@ -2,6 +2,8 @@
 
 **Blake Stone · December 31, 2026 · AI-assisted research preprint**
 
+**January 1, 2027 · [Five questions on the Chermak–Delgado deficit](../Chermak-Delgado-Equality-20261231/submission/README.md).** The [submission manuscript](../Chermak-Delgado-Equality-20261231/submission/five-questions.pdf) gives the unrestricted divisor bound and full nonabelian spectrum. [Lean checks](../Chermak-Delgado-Equality-20261231/submission/replay.txt) cover Questions 1–3 and the arithmetic of Question 5. The [supplement](../Chermak-Delgado-Equality-20261231/submission/two-primes.md) proves that 2 and 3 form the unique least set of primes sufficient for every value. This earlier manuscript retains its stronger results on the nonnilpotent case.
+
 [Paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Proof audit and sources](audit.md) · [Verification program](check.py) · [Recorded output](results.txt)
 
 **[Equality classification](../Chermak-Delgado-Equality-20261231/README.md)** · The [follow-up paper](../Chermak-Delgado-Equality-20261231/manuscript.pdf) settles which nilpotent groups tie the cyclic group. It includes a [proof audit](../Chermak-Delgado-Equality-20261231/audit.md).
