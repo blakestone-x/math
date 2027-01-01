@@ -1,0 +1,23 @@
+# Verification and prior screen
+
+## Mathematical evidence
+- Original spherical shrinking-cap theorem independently checked by fresh and formal reviewers; root independently verified.
+- Stronger arbitrary-small-angular-volume and all-dimensional moment-matrix theorem independently cold-checked by formal reviewer and root.
+- Thin gnomonic rectangle/box sharpness independently authored by formal reviewer, cold-checked by flagship reviewer and root, including all-dimensional extension.
+- Exact final pooled 22,330-byte manuscript passed independent mathematical fidelity with both formal and fresh reviewers. Final 22,360-byte version clarifies ratio direction in the abstract only. No formal proof-assistant certification or numerical validation claimed.
+
+Proof checks:
+1. Weighted eigenfunction normalization, ordinary spectral convergence, zero mode excluded from nonconstant radial flux.
+2. Uniform coercivity on high harmonics via masked gradients weak convergence against any fixed L² vector test, valid without a diameter constraint. High remainder O(sqrt(A)) in H1 and o(sqrt(A)) in L2; constant O(A).
+3. Exact ordinary cross cancellation and weighted energy-minus-mass identity, local mass error o(A). Pointwise complete square for both contrasts; moment extrema with correct coefficient signs; normalized corrected linear trial functions uniform in directions.
+4. Axis concentration equivalence; L=d−1 and radial Taylor derivative −1/d. General sufficient moment condition for strict reciprocal asymmetry and exact shape-independent high coefficient under axis concentration.
+5. Convex polyhedral gnomonic boxes, relative metric and area O(ε²); explicit product cutoff, exterior gradient energy O(ε^n t^{3/2}+ε^n t²), interior gradient mismatch O(ε⁴) pointwise squared, norm² O(ε^{n+2}t^{5/2}); odd weighted mean exactly zero and ordinary cross cancellation at L. No relationship of ε,t limits required. Exact factor d−1 sharp in every fixed ambient d≥3.
+
+## Prior
+Primary Wu–Wei arXiv:2612.50357v1, sole listed version Dec31, 2026 12:18 UTC. Direct Sections 4.2/4.3 report numerical reciprocal asymmetry and fixed-contrast quadratic perimeter upper order. Spherical eigenproblem prior De Smedt 1987 DOI 10.1029/RS022i007p01190 and van Bladel 1985 DOI 10.1109/TAP.1985.1143688, and circular cone exact Sturm–Liouville basis Liondas–Chrissoulidis DOI 10.1137/090762245 (historical full texts not all accessible). Generic small inclusion perturbation established in Ammari et al.; direct Section4 Eq4.1 unweighted mass is different pencil. Dabrowski DOI 10.3233/ASY-201669 publisher restricted full access, abstract confirms repeated eigenvalue perturbation including conductivity. Weighted sphere eigenvalue prior Colbois–El Soufi–Savo arXiv1310.1490 full PDF Cor3.2 Eq12 positive smooth density weighted Hersch bound. Particularly close planar cutoff and polarization saturation prior Capdeboscq–Vogelius 2006 DOI 10.3233/ASY-2006-781, directly inspected author manuscript Section4 Proposition3 pp29–30, Remark2 Eqs64–65; the planar gradient taper is NOT a new method here. The claim is spherical matched-weight spectral reciprocal sharpness and general moment bounds.
+
+Canonical 01fcc4ba33090dfb3c8b975edc533bda904404b7 exact index/lane coordination searches and untruncated Analysis372, Geometry676, Mathematical-Physics411, PDE18 trees found no exact source overlap; nearby peak-flux optimization papers concern Dirichlet semidisk and half-ball rather than conducting transmission. Four direct full-word-index registry queries each returned zero pages: polyhedral vertices heat flux; needle conductivity singularity; spherical transmission reciprocal conductivity; 50357. Focused rolling 90-day and older searches on source and adjacent small-inclusion, conical conductivity, angular eigenvalues and reciprocal asymmetry found the credited primary literature. No absolute novelty certificate; inaccessible papers and future work may affect priority.
+
+No perfect contrast or concurrent contrast/needle limit, no pointwise angular regularity for measurable patches, no remote loading amplitude or actual-device claim. 
+
+The latest 22,360-byte abstract correction is direction-only; final TeX changes are layout-only display split and emergency stretch. Direct rolling targeted source search immediately before release and latest canonical commit comparison (74f8613d57e147f62a7325980c2c0da514d28b03) found no matching new publication. Two pdflatex passes succeeded with no final warnings; eight pages visually reviewed. TeX SHA256 310003f9fa3a9aacad90d105a81857e574d4414990197edd9c79bfdced2e172b; PDF SHA256 baeb10f730618e8625943c325255c421e91d9bbe986515e4176cc5b01b2df95c.
