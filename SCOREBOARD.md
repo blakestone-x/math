@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Verified packed scans for spanning-tree congestion](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/P4-Sparse-Linear-20261231/Compact-Linear-20261231/Packed-20261231/Unified-20261231/Machine.pdf)** · 1 January 2027. Lean checks packed PAY in the adaptive search and proves a superlinear scalar expansion on cliques. The full RAM proof remains open.
+
 **[Fourier zeros under rotational symmetry](Geometry/FourierZeros-RotationalSymmetry-20270101/README.md)** · 1 January 2027. For centrally symmetric convex bodies of fixed planar area admitting a rotation of order at least eight, the regular dodecagon is the unique maximizer up to rotation across that class. The proof is global within the class. Lower rotational orders remain open here.
 
 **[Local stability of the regular dodecagon](Geometry/FourierZeros-Dodecagon-LocalStability-20270101/README.md)** · 1 January 2027. Among all nearby centrally symmetric convex bodies in the plane of the same area, the first Fourier zero decreases by at least a constant times squared Hausdorff distance to the rotation orbit. An interval calculation certifies the polygonal part. A convex side estimate covers the rest. The unrestricted global question remains open.

@@ -1,0 +1,90 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.9in,headheight=15pt,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173553}\definecolor{accent}{HTML}{00685B}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,pdftitle={Packed execution and the cost of scalar expansion}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Verification supplement}
+\fancyhead[R]{\small\color{accent}Preprint \quad 1 January 2027}
+\fancyfoot[L]{\small\color{ink}Spanning-tree congestion on compact decompositions}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\lab}[1]{\textbf{\color{accent}#1.}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries Packed execution and the cost\\of scalar expansion\par}
+{\large\color{accent}Verification supplement for the rounded congestion search\par}
+Blake Stone research repository \quad AI-assisted preprint for review
+
+\sect{1\quad Which computation has been verified?}
+For a connected compact decomposition of order $N$, write $w=1+\lfloor\log_2 N\rfloor$. The preceding supplement \emph{A verified rounded search for spanning-tree congestion} establishes the exact minimum pair threshold, a successful representative and a bound on scheduled work. One unit in that bound can stand for an entire portion of a path. This distinction matters even on cliques.
+
+\lab{Theorem 1 (scalar obstruction)} Form a binary decomposition of $K_N$ by joining a new vertex on the left at each step. At each positive level, count the small forks along the right continuation of the final confirmation. Over the search this count is exactly
+\[
+                         (N-1)\lfloor\log_2 N\rfloor.
+\]
+This remains true with the compressed hit log and the new packed scan.
+
+\lab{Proof} The light side always has size one, with ties keeping the indicated orientation. At level $j>0$ the large-fork test $2^j\le 1$ fails. A join keeps the right continuation for every threshold and every incoming state. Induction gives $N-1$ visits, independently of the tariff and threshold. The recursion on levels makes one confirmation at each positive exponent through $w-1$. The counter in \code{Lower.lean} uses the threshold selected by the same adaptive row search. Its theorem \code{scalar\_obstruction} concerns these visits alone. \hfill$\square$
+
+\lab{Consequence} The explicit scalar traversal cannot give the desired running time. The count says nothing adverse about the algorithm that jumps over a whole portion. It also explains why bounding retained hits or speeding up large forks alone cannot close the verification.
+
+\sect{2\quad A verified replacement inside the search}
+\lab{Theorem 2} \code{Machine.compute} gives the same transcript as \code{Engine.concise} for every typed input. For a connected root it returns the minimum feasible pair threshold and retains a successful representative in the confirmation. Its original charge is at most $1\,843\,557N$. Setup and a separate allowance for the inner packed scans together cost at most $274\,689\,994N$ units as defined on the next page.
+
+\lab{Scope} The two bounds overlap. Neither counts all instructions. The result is about the pair problem in the earlier reduction. Constructing an optimal spanning tree and proving its congestion directly from the graph are separate tasks. In particular this supplement gives no new claim of formal verification of the C++ executable.
+\newpage
+\sect{3\quad From encoded streams to an adaptive answer}
+A word encodes a list of nonnegative counts with an initial one and Elias gamma fields for $x+1$. For a nonempty valid word $a$, put $k=\lfloor\log_2 a\rfloor$, $z=a-2^k$ and $r=k-2(k-1-\lfloor\log_2 z\rfloor)-1$. The first count and remaining word are
+\[
+       \left(\left\lfloor z/2^r\right\rfloor-1,\quad
+                         2^r+(z\bmod 2^r)\right).
+\]
+The register definitions use natural subtraction truncated at zero and a total bit-position function, including on invalid cells. \code{WordCore} proves the pop and append identities on valid data. \code{CellSafety} bounds the sum of the emitted field width and remaining log size even when arbitrary table indices give malformed inputs.
+
+\lab{The scan} For paired counts $x,y$ and carry $c$ the PAY update emits $(x-c-y)_+$ and carries $(c+y-x)_+$. Both streams are cut at the shorter field count. A tie retains an empty suffix in one stream, so the count of cursor steps need not equal the number of nonempty blocks. The proof counts every emitted word, including empty words. An oversized field is a singleton and takes at most one field transition for an aligned pair.
+
+\lab{Lookup} Put $q=\max(12,\lfloor w/64\rfloor)$ and $R=2^{q+1}$. The array index is $(xR+y)R+z$ for three digits below $R$. A row supplies a count, a split and a PAY result. On small aligned words use the digit $\min(c,2^q)$ and add back the excess to the outgoing carry. This is exact because the sum of all first-stream counts in such a word is at most $2^q$. Even invalid rows store count at most $q$, words below $R$ and carry below $2^{q+2}$. This argument bounds stored fields. The model still uses mathematical naturals.
+
+\lab{Pricing} For $q>12$ generate $R^3$ rows once. For $5\le q\le12$ evaluate a requested row directly. Widths $1$ through $4$ also support eager construction for testing. One row reserves a constant prologue and three loops of at most $q$ iterations each. Set $D=1$ for eager access and $D=1+3q$ otherwise. A cursor pair reserves $1+4D\le149$ units for the singleton alternative and up to four fetches. Each unit represents a bounded block of arithmetic, bit-position, shift, branch or array operations. The sizing inequality $R^3(1+3q)\le N$ in the large case is proved in \code{prepare\_cost}. Multiplying the transcript bound by 149 and adding $N$ gives Theorem 2.
+
+\lab{Connection} \code{pay\_scan} gives decoded scalar equality and exact cursor count. Substitution in both jobs, induction on the tree and then on adaptive levels give \code{equivalent} and \code{priced\_pay}. The allowance starts with encoded streams. Producing bins and decoding into the reference function still require separate accounting.
+\newpage
+\sect{4\quad An unclipped specification for cached portions}
+A window has nine bands, padded with zeros as needed. The parameters specify the low and high sites and the two reflected upper endpoints, with zero denoting an absent reflection. A step has a join flag, positive size $s$, and two capacities in $[0,s]$. The function \code{raw} uses full counts. For a join the guard compares a sum over the high white tail and the reflected low prefix against a threshold of at most $2s$. For a union it compares total red mass to a capacity and checks for red above the low site.
+
+After a failed guard the transition removes $s$ units at the active site, preferring the active color, whenever there is sufficient mass. It spends the deficit by changing colors in order. A join has a second spend of at most $s$. A union records fills and stops on unpaid debt. Subtraction in the specification saturates, so the function is total. A correspondence with an implementation asserting sufficient mass requires a separate invariant.
+
+\lab{Theorem 3} On legal steps, clipping an entire program of volume $V=\sum s$ at any per-count cutoff $C\ge3V$, running the bounded-read interpreter and restoring frozen excess gives the full \code{raw} answer. This includes the stopping position, status, colors and fills, even on early exit.
+
+\lab{Proof} Write the count vector as $x+z$, where at each coordinate either $z_i=0$ or $x_i\ge3V$. For a step, capping the observed sums at $3s$ preserves the guards. The reserve covers the deletion and both spends. Each spend of debt $d$ preserves an additional reserve $k$ if the initial reserve is at least $k+d$, because every decrement is matched by a debt reduction. Thus a single step agrees with the bounded read at $3s$ after excess restoration. Induction over the remaining volume proves the claim. See \code{spend\_eq}, \code{step\_exact}, \code{restore} and \code{raw\_eq}. \hfill$\square$
+
+\lab{Two-digit directory} For $w\ge512$ choose $b=\lfloor w/512\rfloor$. Use $C=8b+4$ for queries of volume at most $b$. Gamma-encode metadata and step shapes separately. The directory has $A=2^{46b+208}$ roots and $L=2^{12b+1}$ slots per allocated page. Injectivity follows from decoding and fixed field order. Each miss increases occupancy by exactly one. For $m$ arbitrary queries and $u$ misses, \code{cached\_raw} proves equality of all answers and
+\[
+              A+4m+u(L+b)\le 4m+4N.
+\]
+This reserves a page and $b$ transitions even on a miss into an existing page. The result uses $u\le AL$ and $2^{512b}\le2N$. It presupposes available keys and constant-size materialized answers. The theorem prices logical accesses, without pricing persistent array copying. The large-width directory is a different design from the C++ trie. No practical allocation of this asymptotic directory was attempted.
+\newpage
+\sect{5\quad Tile directories and projection}
+A plan visits a complete binary tree over $2^d$ tiles. At each node it stops on an empty intersection or a covered node, and otherwise descends into both children. For a half-open query $[l,r)$, \code{exact\_cover} proves multiplicity one exactly on the intersection with the root and zero everywhere else, including empty and reversed queries. Charge each strict interior endpoint to its child if still interior. Each belongs to at most one child. A partial intersection needs at least one such endpoint. Induction gives $1+2de$ visited nodes for $e$ interior endpoints as an upper bound, hence at most $1+4d$.
+
+\lab{Adaptive total} For a binary decomposition node with both children of order at least $w^2$, allow one arbitrary range plan of depth $w$ in each probe. Stop at a spider. The policy may depend on the node, exponent and threshold. With $T$ the sum of visits under a node of order $s$, induction gives
+\[
+          w^2 T+(1+4w)\min(w^2,s)\le(1+4w)s.
+\]
+At a qualifying node the two child reserves pay for the parent and leave one reserve intact. With at most $5w$ probes, \code{across\_search} bounds the total by $25N$. This is a directory traversal bound for the indicated operation policy. It does not account for all stream accesses.
+
+\lab{Local projection} Write $x,y$ for red prefix counts before and after a legal history with fill $f$ and budget $B$. On $[a,b]$ define $F=f+x(a)-y(a)$ and $H=y(b)-y(a)$. For $a\le i\le b$, \code{project\_exact} proves $F\le B$ and
+\[
+ y(i)-y(a)=\min\{x(i)-x(a)+F,\ i-a,\ H\}.
+\]
+The proof uses the previous history calculus, including nested restrictions. It assumes the boundary values are available.
+
+\sect{6\quad Reproduction and limits}
+The deterministic comparison covered 4,745 decompositions, 89,259 probes and 272,752 cursor ticks. The serialized reports agreed with the earlier compact search. The 16,384 synthetic portion programs agreed with C++ on all returned fields. Of these, 14,620 found a site, 816 failed and 948 exhausted the program. Separate checks exercised 6,000 stream pairs and 512 directory accesses. The README gives the commands and the limits of these tests.
+
+The outstanding proof is a simulation from a graph state to the next window and its continuation. It must derive valid bands, sufficient mass, keys and lift operations, then jump past the consumed segment without re-expansion. It must also pay for preparing and maintaining the streams, partial tiles, small regions, output and memory. No theorem here adds these component estimates into a full machine running time.
+\end{document}

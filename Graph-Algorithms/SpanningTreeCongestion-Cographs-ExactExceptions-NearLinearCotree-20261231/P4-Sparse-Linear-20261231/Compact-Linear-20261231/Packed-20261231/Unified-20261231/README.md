@@ -4,6 +4,40 @@
 
 The preprint combines the structural classification, sharp loss for quasi-stars, spider extension, packed algorithm, exact witness construction and engineering audit. It supersedes the earlier descriptions for the current solver. The problem is minimum spanning-tree congestion on simple, unweighted, connected graphs given a valid compact decomposition. The word-RAM result concerns a family of machines with logarithmic word size. The C++20 solver implements finite widths and input guards.
 
+## Packed execution and the cost of scalar expansion · 1 January 2027
+
+[Four-page supplement](Machine.pdf) · [TeX](Machine.tex) · [Lean replay](machine.log) · [Differential results](machine-audit.log)
+
+**The optimizer now uses a verified encoded PAY scan.** The complete adaptive transcript agrees with the earlier compact interpreter. **Full word-RAM time remains open.** On the binary comb for an N-vertex clique, the final confirmations alone expand exactly (N − 1)⌊log₂ N⌋ small forks on their heavy paths at positive levels. [Lower](Lower.lean) proves this count for a counter following the right continuation. Shrinking the hit list cannot remove this work. This obstruction concerns the scalar interpreter. It leaves the packed jump algorithm in the consolidated preprint intact.
+
+| Lean result | What the statement covers |
+| --- | --- |
+| [priced_pay](ExecuteRAM.lean) | Optimal threshold, successful representative, original charge ≤ 1,843,557N and setup plus inner scan allowance ≤ 274,689,994N on the same run. The last two bounds overlap. |
+| [pay_scan and cell_space](StreamRAM.lean) | Scalar meaning and exact output word count on encoded streams, plus bounds for stored results even on malformed table cells. See [register loops](WordCore.lean), [direct lookup](Direct.lean) and [width proofs](CellSafety.lean). |
+| [cached_raw](Raw.lean) | On legal supplied windows, all results equal unclipped execution, including the stop index, fills and colors. With w = 1 + ⌊log₂ N⌋ ≥ 512 and volume at most ⌊w/512⌋, m queries cost at most 4m + 4N in the stated page and transition model. See [directory](RadixRAM.lean), [keys](PacketCode.lean) and [interpreter](Portion.lean). |
+| [exact_cover, tile_cost and project_exact](TileRAM.lean) | A range visits at most 1 + 4d directory nodes at depth d. Every selected tile occurs exactly once. Restricting a legal update is exact given boundary counts. |
+| [across_search](DirectoryCost.lean) | ≤ 25N visits for one arbitrary range per binary fork with both sides ≥ w² in each actual probe, stopping at spiders. This is a separate traversal policy. |
+
+### Reproduce from this directory
+
+Use Lean 4.19.0, Python 3.10 or later and a C++20 compiler with UBSan. Keep the parent directories in place.
+
+~~~sh
+bash check-machine.sh /tmp/stc-machine
+bash check-dyadic.sh /tmp/stc-reference
+g++ -std=c++20 -O1 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all tiny-test.cpp -o /tmp/stc-tiny
+python3 audit_machine.py /tmp/stc-machine /tmp/stc-tiny /tmp/stc-reference 10
+tectonic Machine.tex
+~~~
+
+[MachineCLI](MachineCLI.lean) accepts `RUN` followed by the existing postfix decomposition grammar. The [audit](audit_machine.py) compares all serialized reports against `SHORT` on the order-10 census and additional adversarial inputs. It covers 4,745 inputs, 89,259 probes and 272,752 cursor ticks. These are differential checks against the prior interpreter. The older matching audit below supplies an independent oracle on its own sample.
+
+The [C++ harness](tiny-test.cpp) invokes the parent header's `Tiny::test` on 16,384 synthetic programs with enough mass at active sites. All 27 counters and status agreed, including 816 failures and 948 complete runs without an early stop. These windows need not be graph-realizable. The standalone checks also exercised 6,000 stream pairs with oversized counts, unequal lengths and large carries, and 512 directory requests with 64 misses. Eager lookup is exercised at artificial small widths. Ordinary test graphs use q = 12 and direct evaluation. No giant directory is allocated in the tests.
+
+**Failed approach and repair.** Returning an array-backed function directly let native code rebuild the array on every read, stalling a synthetic batch. A separate frozen record now forces the snapshot, with a proof of extensional equality. Native comparisons passed after the change. This is an engineering repair, without a theorem about compiler performance.
+
+**Next proof obligation.** Derive the exact projected window and mass preconditions from a reachable graph state. Prove a cached segment consumes precisely the corresponding scalar prefix, lifts the live histogram and resumes at the right vertex. The current search still expands that prefix. A full proof must also charge key generation, small-width fallback, partial tiles, stream construction and extraction, histogram maintenance, replay and word-bounded memory operations. The two-digit directory is an alternative to the C++ trie. Its theorem prices logical accesses and miss work, without a persistent-array copying guarantee.
+
 ## Rounded interpreter and adaptive schedule · 31 December 2026
 
 [Six-page supplement](Dyadic.pdf) · [TeX](Dyadic.tex) · [Lean replay](dyadic.log) · [Adaptive audit](audit-dyadic.log) · [Compact log comparison](short.log) · [Sharp examples](sharp.log)
