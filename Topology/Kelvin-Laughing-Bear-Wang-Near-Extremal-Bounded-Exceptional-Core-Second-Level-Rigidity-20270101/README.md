@@ -20,3 +20,6 @@ The argument is analytic, not dependent on finite sphere enumeration. Related pr
 
 The [conditional companion](simple-branch-README.md) gives a divisibility law for simple-branch vertex links, a prime-case Heegaard structure, and a distinct sufficient stacked-ball transfer, with no general existence or implication claim. [PDF](simple-branch-companion.pdf) · [TeX](simple-branch-companion.tex) · [verification](simple-branch-VERIFICATION.md).
 
+## Simplicial factorization rigidity
+
+[New conditional result](factorization-README.md) forces any simplicial intermediate of a saturated all-positive five-color map to be saturated, constrains its class sizes and forces local index at least four for any nontrivial factorization. Iterated chain bounds follow. [PDF](factorization-paper.pdf) · [TeX](factorization-paper.tex) · [verification](factorization-VERIFICATION.md). No existence or arbitrary continuous factorization claim.

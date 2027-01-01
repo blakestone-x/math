@@ -14,3 +14,6 @@ The paper explicitly credits the Kozik–Żak random-subcube/hypercontractivity 
 
 The [new sharp profile](profile-README.md) gives the matched heterogeneous separator tradeoff at every discrete scale, plus logarithmic containing-ball envelope inflation. [PDF](profile-companion.pdf) · [TeX](profile-companion.tex) · [verification](profile-VERIFICATION.md).
 
+## Oriented multicomponent noise-gauge companion
+
+[New proof](noise-gauge-README.md) gives a finite oriented boundary-noise inequality, a uniform local Gaussian profile, a certified normalized lower limit strictly above one third, and a macrocomponent neighbor concentration result. [PDF](noise-gauge-paper.pdf) · [TeX](noise-gauge-paper.tex) · [verification](noise-gauge-VERIFICATION.md). No exact leading coefficient or limit is claimed.
