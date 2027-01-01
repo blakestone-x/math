@@ -9,3 +9,7 @@ Exact independent checker and analytical proof supplied. Not a classification of
 ## Complete quadratic equality classification over every field
 
 The [classification companion](classification-README.md) settles the entire second-factor-dimension-two class-three clause of Johari's Remark 4.14(ii). The graded restricted-scalar models are the only possibilities except over F2, where exactly two nongraded isomorphism types occur; both explicit. The quadratic coefficient field is recovered intrinsically. [PDF](classification-paper.pdf) · [TeX](classification-paper.tex) · [verification](classification-VERIFICATION.md). Higher second-factor dimensions and higher classes are not classified.
+
+## An exponential family in every finite extension degree
+
+The [new companion](all-degree-README.md) gives explicit nongraded class-three covering Lie algebras over F2 for every d≥2, with breadth (0,2d) and exact Frobenius-orbit isomorphism classification within the displayed family. The nonzero family has at least (2^d−1)/d isomorphism types. [PDF](all-degree-paper.pdf) · [TeX](all-degree-paper.tex) · [verification](all-degree-VERIFICATION.md). Not a classification of every higher-degree equality algebra.

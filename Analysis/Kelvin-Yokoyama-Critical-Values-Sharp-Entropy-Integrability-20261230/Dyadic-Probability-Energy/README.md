@@ -17,3 +17,7 @@ The [multidimensional theorem](multidimensional-README.md) characterizes all com
 ## Exact vector rank-zero value sets
 
 The [rank-zero theorem](rank-zero-README.md) classifies nonempty exact sets f({Df=0}) for C^(k,κ) maps from smooth n-manifolds into R^m, n,m≥2, k+κ>1: compact sets by finite intrinsic energy and noncompact cases by countable unions of admissible compacts. The entire rank-zero locus can be k-flat. At m≥2n finite energy also suffices for exact nonimmersion value realization, not a converse for all rank-deficient values. [PDF](rank-zero-paper.pdf) · [TeX](rank-zero-paper.tex) · [verification](rank-zero-VERIFICATION.md).
+
+## General concave gauges and sharp vector modulus threshold
+
+[The gauge theorem](concave-gauge-README.md) gives the exact compact inverse-modulus/flat-image characterization under the stated small-scale gauge assumptions, plus the sharp vector positive-measure threshold and critical logarithmic endpoint. The abstract majorizing comparison in both directions and the scalar threshold are prior. [PDF](concave-gauge-paper.pdf) · [TeX](concave-gauge-paper.tex) · [verification](concave-gauge-VERIFICATION.md). No arbitrary-modulus rank-zero or rank-deficient classification.

@@ -17,3 +17,7 @@ The [new sharp profile](profile-README.md) gives the matched heterogeneous separ
 ## Oriented multicomponent noise-gauge companion
 
 [New proof](noise-gauge-README.md) gives a finite oriented boundary-noise inequality, a uniform local Gaussian profile, a certified normalized lower limit strictly above one third, and a macrocomponent neighbor concentration result. [PDF](noise-gauge-paper.pdf) · [TeX](noise-gauge-paper.tex) · [verification](noise-gauge-VERIFICATION.md). No exact leading coefficient or limit is claimed.
+
+## Sharp integrity order of mixed bounded-order Cartesian products
+
+[The product theorem](mixed-products-README.md) establishes Θ(N√(ln n/n)) for arbitrary connected factors of orders 2–Q, not necessarily identical or regular. New heat likelihood moment and Gaussian profile estimates also hold with a degree/entropy parameter outside bounded-order families. [PDF](mixed-products-paper.pdf) · [TeX](mixed-products-paper.tex) · [verification](mixed-products-VERIFICATION.md). No matching-order claim for unbounded factors or exact leading limit.
