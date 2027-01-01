@@ -14,3 +14,7 @@ No claimed extension to arbitrary inhomogeneous local ideals; homogeneous locali
 
 
 [Compiled paper](paper.pdf).
+
+## Parameter-reduction companion
+
+[Exact relative Dao and Ratliff–Rush stability](Miranda-Relative-Dao-Parameter-Reduction-Residue-Modules/README.md): all-variable monomial pure-power and equal-degree homogeneous parameter reductions, including nonmonomial ideals, with a finite residue-module criterion for Q3.3.
