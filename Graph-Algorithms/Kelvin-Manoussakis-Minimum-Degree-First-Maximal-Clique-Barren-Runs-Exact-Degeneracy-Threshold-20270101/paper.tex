@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Unbounded barren runs in minimum-degree-first maximal clique enumeration}
+\author{Kelvin Research}
+\date{1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the minimum-degree-ordering question of Manoussakis (arXiv:2612.50245v1, Remark 3.5 and Section 7). In the unbuffered maximal-clique decomposition, arbitrarily long internal runs of subgraphs with no output occur already at degeneracy two, even for connected planar graphs of maximum degree four. The exact degeneracy threshold for the existence of such runs is two: at degeneracy at most one every run has length at most one. Moreover, for every fixed degeneracy $k\geq3$, connected graphs of maximum degree at most $2k+2$ can force an internal barren run of linear length under \emph{every} minimum-degree tie-breaking strategy. These examples concern the raw decomposition; they do not obstruct the source's buffered enumeration algorithm.
+\end{abstract}
+\section{Question and terminology}
+Let $G=(V,E)$ be a finite simple graph. A minimum-degree-first ordering $\sigma=(v_1,\ldots,v_n)$ is obtained by repeatedly removing a vertex of minimum degree in the remaining induced graph, with arbitrary tie breaking. Write $V_i=\{v_i,\ldots,v_n\}$. Manoussakis's decomposition \cite{man19} uses the subgraphs
+\[
+ G_i=G[N[v_i]\cap V_i].
+\]
+The graph's degeneracy is the maximum removed degree of a minimum-degree-first ordering. A subgraph $G_i$ is productive if the enumeration based on this decomposition emits any original maximal clique there; otherwise it is barren. A run is internal if it is preceded and followed by productive subgraphs.
+
+The decomposition and maximality test, recalled in \cite[Lemmas 2.2--2.4]{man27}, imply the exact characterization
+\begin{equation}\label{criterion}
+ G_i\text{ is productive}\quad\Longleftrightarrow\quad
+ v_i\text{ is the earliest vertex of some maximal clique of }G.
+\end{equation}
+Indeed, an original maximal clique has a unique earliest vertex $v_i$, belongs to $G_i$, is maximal there, and is emitted there. Any original maximal clique emitted by this decomposition arises in this way. The local maximal cliques that are not maximal in $G$ are rejected and do not contribute to the outputs.
+
+Manoussakis~\cite[Theorem 3.2]{man27} constructs long barren runs for general degeneracy orderings. The same constructed orderings need not be minimum-degree-first: Remark 3.5 and Section 7 explicitly leave open whether minimum-degree-first orderings admit arbitrarily long barren runs. The source's buffered algorithm achieves worst-case delay polynomial in degeneracy (Theorem 5.3). Our results settle the minimum-degree-ordering question, not its separate space Conjecture 6.1. They refine the ordering restriction rather than the source's delay analysis.
+
+\section{Exact degeneracy threshold}
+\begin{theorem}\label{exist}
+For every $m\geq4$ there is a connected planar graph on $2m-1$ vertices, of degeneracy two and maximum degree four, with a minimum-degree-first ordering containing an internal barren run of length $m-2$. There are exactly $m$ original maximal cliques. For every fixed $k\geq2$ there are graphs of degeneracy exactly $k$ with minimum-degree-first orderings exhibiting the same unbounded internal run lengths. In contrast, for degeneracy at most one every minimum-degree-first ordering has barren runs of length at most one.
+\end{theorem}
+\begin{proof}
+Take a cycle with vertices $v_1,\ldots,v_m$, including edge $v_mv_1$. For each $i=1,\ldots,m-1$ add a new vertex $e_i$ adjacent exactly to the endpoints of edge $v_iv_{i+1}$; leave the edge $v_mv_1$ undecorated. Call such an added vertex an ear. This graph is connected and planar (place the ears outside the corresponding edges of a cycle drawing). Each ear has degree two and each cycle vertex has degree at most four, with equality for the interior indices. Removing all ears followed by the cycle gives a degree-at-most-two elimination, and each ear triangle gives a degeneracy-two lower bound. Because the cycle has no triangles when $m\geq4$, the original maximal cliques are exactly the $m-1$ ear triangles and the undecorated edge.
+
+The following ordering is minimum-degree-first:
+\[
+ e_1,\ldots,e_{m-1},\quad v_2,v_3,\ldots,v_{m-1},
+ \quad v_m,v_1.
+\]
+During ear removal all cycle vertices retain their two cycle neighbors, so the current minimum degree is two and any remaining ear is a valid choice. Each ear outputs its own original maximal triangle. The remaining graph is then the original cycle, so $v_2$ is a valid minimum-degree choice. Its removal leaves the path from $v_3$ through $v_m$ to $v_1$. Until only the undecorated edge remains, the next indicated vertex is a path endpoint of degree one.
+
+Each of $v_2,\ldots,v_{m-1}$ belongs only to original maximal cliques that are ear triangles, which have already been emitted. Equation~\eqref{criterion} shows these $m-2$ consecutive vertices are barren. This is an internal run: it follows the productive last ear and precedes $v_m$, which emits the undecorated edge. The claimed counts follow immediately.
+
+For general $k\geq2$, join this graph to a complete graph on $k-2$ new universal vertices (none when $k=2$). Every original maximal clique becomes exactly its union with these new vertices. The old order followed by the universal vertices is minimum-degree-first: when $r$ old vertices remain, an old vertex of current old-graph degree $d$ has degree $d+k-2$, whereas each universal vertex has degree $r-1+k-2$. Since $d\leq r-1$, every choice of a minimum-degree old vertex is a global minimum-degree choice. The remaining universal clique can be peeled in any order. Forward degrees in this ordering are at most $k$, and the largest extended ear triangle has $k+1$ vertices, proving degeneracy exactly $k$. The original earliest vertices of maximal cliques are unchanged, preserving the internal run. No bounded maximum degree is asserted for this join when $k>2$.
+
+Finally, a graph of degeneracy at most one is a forest. Every nontrivial edge is an original maximal clique and an isolated original vertex is itself a maximal clique. Any vertex deleted with a remaining neighbor is productive by \eqref{criterion}, and original isolates are productive. A barren vertex must therefore be an isolate created by earlier deletions. All original isolates are deleted before any positive-degree step. When the remaining forest has no isolates and is nonempty, a minimum-degree vertex is a degree-one leaf. Deleting it can create at most one isolate, namely its sole former neighbor, and that isolate is removed before any subsequent positive-degree step. Hence no two barren vertices can occur consecutively. The bound one is attained, even internally, by consecutively peeling the endpoints of two disjoint edges.
+\end{proof}
+
+The run in the planar example has length $(n-3)/2=\alpha-2$ with $q=3$ and $\alpha=m$, where $\alpha$ is the number of maximal cliques and $q$ the largest clique size. Thus the unbuffered $\Theta(\alpha q)$ phenomenon of \cite{man27} persists in minimum-degree-first orderings even with these fixed parameters. Theorem~\ref{exist} proves the exact threshold for existence of arbitrarily long barren runs, not a universal obstruction to every tie breaking at degeneracy two.
+
+\section{Forcing all minimum-degree tie breaks}
+\begin{theorem}\label{forced}
+For every fixed $k\geq3$, there are connected graphs of degeneracy exactly $k$ and maximum degree at most $2k+2$, of arbitrarily large order $n$, such that \emph{every} minimum-degree-first ordering has an internal barren run of length $\Theta_k(n)$. In fact, for $k\geq4$ the maximum degree bound can be taken to be $2k$.
+\end{theorem}
+\subsection{Degeneracy at least four}
+Assume $k\geq4$ and choose $m\geq k-1$. Take a bipartite graph $H$ with vertices $x_i,y_i$ for $i\in\mathbb Z/m\mathbb Z$, and edges $x_i y_{i+j}$ for $j=0,\ldots,k-2$. It is simple and $(k-1)$-regular. It is connected because the shifts zero and one already give a connected spanning cycle. Add a disjoint complete graph $F=K_{k+1}$, joined to $H$ by one edge from $x_0$ to a vertex of $F$. For every edge of $H$ and for this joining edge add one ear adjacent exactly to its endpoints; do not decorate the internal edges of $F$.
+
+The original maximal cliques of the resulting graph are exactly the ear triangles and $F$. In fact every clique containing an ear is contained in its triangle. Outside the ears, the core is bipartite and the unique bridge to $F$ creates no further triangle. All core and bridge edges are extended by their ears. This also proves that every original maximal clique containing a core vertex is an ear triangle.
+
+Consider an arbitrary minimum-degree-first ordering. Every ear must be removed before any other vertex, as the ears have degree two and the remaining base graph (with all original core and hub vertices) has minimum degree at least $k-1\geq3$. Each deletion of an ear outputs its triangle. Once all ears are removed, every core vertex except the bridge endpoint has current degree at most $k-1$ as long as the core has not been fully removed. Every hub vertex has current degree at least $k$ while the hub is intact. Thus whenever a non-bridge core vertex remains, some minimum-degree vertex belongs to the core, and no hub vertex is removed. If only the bridge endpoint is left, its degree is one, and it too precedes every hub vertex. Induction shows that all $2m$ core vertices are removed before the hub, regardless of tie breaking. They are all barren by \eqref{criterion}; the first hub vertex then emits $F$. This gives an internal run of exactly $2m$ consecutive barren core steps.
+
+There are $(k-1)m$ core edges and one bridge, hence
+\[
+ n=(k+1)m+k+2,\qquad
+ \alpha=(k-1)m+2,\qquad q=k+1.
+\]
+The maximum degree is at most $2k$: ordinary core vertices have degree $2(k-1)$, the bridge core endpoint degree $2k$, ordinary hub vertices degree $k$, and the bridge hub endpoint degree $k+2$. The source clique $F$ gives degeneracy at least $k$. The ear-first/core-next/hub-last ordering deletes at degree at most $k$, proving equality. These assertions also show the run is $\Theta_k(n)$.
+
+\subsection{Degeneracy three}
+For $k=3$, take an even integer $m\geq8$ and as core $H$ the prism $C_m\square K_2$: two $m$-cycles, top and bottom, and a matching of corresponding vertices. The prism is connected, cubic and triangle-free. Select the four top vertices at positions $0,2,4,6$, which are pairwise nonadjacent, and join them by a matching to the four distinct vertices of a disjoint $F=K_4$. Decorate each core edge and each of the four attachment edges by one ear, leaving all internal hub edges undecorated.
+
+Again the original maximal cliques are precisely the ear triangles and $F$. The core is triangle-free, the attachment edges are a matching and create no mixed base triangle, and every nonhub base edge extends to its ear. Every minimum-degree ordering removes all ears first: their degree is two while the base graph has minimum degree three. Hence all ears emit their triangles first.
+
+After this stage the hub and the four attached core vertices have degree four. All other, ordinary core vertices have degree three. The first base-vertex deletion is therefore an ordinary core vertex. The induced subgraph on ordinary core vertices is connected, because it contains the whole bottom cycle and each ordinary top vertex has its rung to that cycle. After the first ordinary vertex has been deleted, whenever any ordinary vertices remain, connectedness supplies an undeleted ordinary vertex adjacent to a deleted ordinary vertex. Its current degree is at most two. Every hub vertex, while the hub remains intact, has degree at least three. Consequently no hub vertex can be deleted while ordinary core vertices remain, regardless of which minimum-degree vertices are selected in the core. When all ordinary vertices are gone, the remaining attached core vertices are independent and their only possible remaining edges are their own hub links, so their degrees are at most one; they too precede all hub vertices. The first hub vertex then outputs $F$.
+
+All $2m$ core vertices are barren because their original maximal cliques were ear triangles. As before there is an internal run of exactly $2m$, now for every possible minimum-degree-first order at degeneracy three. There are
+\[
+ n=5m+8,\qquad \alpha=3m+5,\qquad q=4.
+\]
+The maximum degree is at most eight: ordinary core vertices have degree six, attached core vertices degree eight, hub vertices degree five, and ears degree two. The hub clique gives degeneracy at least three; the ear-first, core-next, hub-last elimination just proved has maximum removal degree three. This completes the proof of Theorem~\ref{forced}.
+
+\section{Scope and relation to prior work}
+The sparse-graph decomposition is from \cite{man19,man17}, with minimum-degree peelings and efficient core computation classical (see also \cite{bz,els}). The recent paper \cite{man27} proves long runs for arbitrary degeneracy orderings and develops buffering for bounded delay. Our result answers its specifically stated minimum-degree-first question by connected bounded-degree examples, and further rules out any tie-breaking remedy for every fixed $k\geq3$. We do not claim the same every-tie obstruction at $k=2$, or any result about the space Conjecture 6.1, nor do we contradict the buffered delay guarantee. Targeted recent and older primary-literature searches through 1 January 2027 did not locate these precise minimum-degree-first constructions; this is a qualified source-relative contribution, not an assertion of absolute priority.
+\begin{thebibliography}{9}
+\bibitem{man27} G. Manoussakis, \emph{Maximal Clique Enumeration with Delay Depending Only on the Degeneracy}, arXiv:2612.50245v1 (31 December 2026), \url{https://arxiv.org/abs/2612.50245}.
+\bibitem{man19} G. Manoussakis, \emph{A new decomposition technique for maximal clique enumeration for sparse graphs}, Theoretical Computer Science 770 (2019), 25--33, \url{https://doi.org/10.1016/j.tcs.2018.10.014}.
+\bibitem{man17} G. Manoussakis, \emph{An Output Sensitive Algorithm for Maximal Clique Enumeration in Sparse Graphs}, IPEC 2017, LIPIcs 89, 27:1--27:8, \url{https://doi.org/10.4230/LIPIcs.IPEC.2017.27}.
+\bibitem{bz} V. Batagelj and M. Zaveršnik, \emph{An $O(m)$ algorithm for cores decomposition of networks}, arXiv:cs/0310049.
+\bibitem{els} D. Eppstein, M. Löffler and D. Strash, \emph{Listing all maximal cliques in sparse graphs in near-optimal time}, ISAAC 2010, arXiv:1006.5440.
+\end{thebibliography}
+\end{document}
+
