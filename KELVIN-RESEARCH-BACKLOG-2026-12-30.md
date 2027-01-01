@@ -6,14 +6,14 @@ Latest numbered audited index #1187, exact source-relative result packages #1182
 |---:|---|---:|---|
 | 1 | Goodair no-slip stochastic regularity, critical H^(3/2) compatibility (2612.31331) | 93 (20+16+14+14+9+10+5+5) | Check exact Stokes interpolation and weighted trace, stopped spectral Itô and PDE correction estimates; no deterministic Navier–Stokes claim. |
 | 2 | Mustapha moving Jacobi calibrated PDE (2612.49511) | 93 (19+16+14+15+9+10+5+5) | Real-line moving weak–strong, spherical beta-family local construction, contrast Dufetelle periodic/selected-law prior. |
-| 3 | Czédli congruence density arbitrary infinite-antichain nonmodular lattices (2612.49477) | 89 (19+12+14+14+9+10+5+4) | New structural finite witness or counterexample; no assumption that every finite generated sublattice is finite. |
+| 3 | Independent transfer from most recent proof releases | 90 (19+14+14+14+9+10+5+5) | Choose precise source-unanswered consequence, not reproduction or ambition without a plausible bridge. |
 | 4 | Chen–Fan–Wang set-colouring LP endpoint deficit transitions (2612.01688) | 89 (18+17+14+13+8+9+5+5) | Exact moving deficit at nδ and n²δ scales; classical clique hull prior, no separate reproduction. |
-| 5 | Finite central algebras with nonsemisimple or nonseparable generic fibers | 87 (18+13+14+13+9+10+5+5) | Identify exact necessary/sufficient structural hypotheses or prior-obstructed counterexamples beyond separable and hereditary order settings. |
-| 6 | Rank-three Emde–Boas zero sums | 88 (19+12+13+14+9+10+5+4) | Structural compensation of matching-deficient residuals; verify exact latest source. |
-| 7 | Positive-measure Lipschitz-free equivalence (Aliaga) | 85 (18+12+12+14+8+10+5+4) | Primal decomposition or operator-independent obstruction, not earlier dual density blow-up. |
-| 8 | Nagata higher local Ext Q2.8 | 90 (19+13+13+14+9+10+5+5) | Q2.9 already resolved; only actual higher local Ext control. |
-| 9 | Simple GK-one Lie structures, multibranch Witt | 90 (19+13+14+14+9+10+5+4) | Seek tail-only rigidity after exact current scope inspection. |
-| 10 | Independent transfer from most recent proof releases | 90 (19+14+14+14+9+10+5+5) | Choose precise source-unanswered consequence, not reproduction or ambition without a plausible bridge. |
+| 5 | Nagata higher local Ext Q2.8 | 88 (19+13+13+14+9+10+5+5) | Q2.9 already resolved; only actual higher local Ext control. |
+| 6 | Simple GK-one Lie structures, multibranch Witt | 88 (19+13+14+14+9+10+5+4) | Seek tail-only rigidity after exact current scope inspection. |
+| 7 | Czédli congruence density arbitrary infinite-antichain nonmodular lattices (2612.49477) | 87 (19+12+14+14+9+10+5+4) | New structural finite witness or counterexample; no assumption that every finite generated sublattice is finite. |
+| 8 | Finite central algebras with nonsemisimple or nonseparable generic fibers | 87 (18+13+14+13+9+10+5+5) | Identify exact necessary/sufficient structural hypotheses or prior-obstructed counterexamples beyond separable and hereditary order settings. |
+| 9 | Rank-three Emde–Boas zero sums | 86 (19+12+13+14+9+10+5+4) | Structural compensation of matching-deficient residuals; verify exact latest source. |
+| 10 | Positive-measure Lipschitz-free equivalence (Aliaga) | 83 (18+12+12+14+8+10+5+4) | Primal decomposition or operator-independent obstruction, not earlier dual density blow-up. |
 
 Current internal candidates ready for independent audits may be published if gates pass; they are not additional research assignments. Stop Barysheva Radon marginal (author 2612.35212 exact stronger), Kaygorodov–Khudoyberdiyev–Yusupov Q7, Q3 and Q10 (December 24 author-linked MBMath issues already resolve them). Do not count either as new mathematics. Other lanes' published scopes remain theirs.
 
