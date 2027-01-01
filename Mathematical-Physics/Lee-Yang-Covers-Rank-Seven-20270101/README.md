@@ -2,6 +2,8 @@
 
 1 January 2027 · Blake Stone math repository · AI-assisted research with Codex
 
+[Read the eleven-page paper](manuscript/review.pdf) · [LaTeX and figure source](manuscript/README.md)
+
 **Proposed theorem.** Let $G$ be a finite connected loopless multigraph with a positive ferromagnetic coupling on each edge. Let $H\to G$ be a finite cover with the same couplings on corresponding edges. For every nonzero nonnegative direction $\lambda$, the first imaginary-field zero satisfies
 
 $$
