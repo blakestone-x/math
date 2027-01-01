@@ -51,7 +51,7 @@ Reuse proven cards to construct new approaches. For example, the independently a
 - Formal proof requires a clean pinned build, faithful theorem statement and actual axiom report; a formalized component is not a formalized theorem.
 - Re-run recent and older prior-art search and current canonical overlap immediately before publication. Do not claim priority merely from a negative search.
 - Publish distinct reviewed results, amend existing packets when strengthening the same theorem, and preserve exact failed approaches privately.
-- For major new external releases, map their exact claims and methods onto our existing math/science portfolio. Treat claimed proofs as provisional until independently checked. Do not infer influence or attribution from timing alone.
+- For major new external releases, map their exact claims and methods onto our existing math/science portfolio as inputs to new results. Check only the prerequisites needed for a genuinely distinct follow-on. Treat claimed proofs as provisional; no stand-alone reproduction lane. Do not infer influence or attribution from timing alone.
 
 ## 5. Improve the method experimentally
 
@@ -78,15 +78,14 @@ Review qualitative and quantitative evidence in the daily report. Retain methods
 
 The pilot is an operating change, not yet an experimentally proven productivity increase.
 
-## 7. Higher-capability challenge track
+## 7. Novelty-only frontier challenge track
 
-A published theorem from a more capable model is a useful benchmark, but repeating its proof after reading it is not a discovery. At each recovery checkpoint, reserve one challenging, high-value research lane for a credible flagship or a problem-statement-only reconstruction benchmark. Rotate the benchmark across domains, include genuinely unanswered post-release consequences, and maintain the existing diverse research portfolio.
+Owner direction: no stand-alone reproduction of already published mathematical results, even those obtained by newer models. The purpose is new mathematics, not demonstrating that another model could be reproduced. Prior theorems are research inputs, dependencies and tools, never output quotas.
 
-- A source scout extracts only the precise theorem statement, definitions, permitted prior results and relevant assumptions, then freezes the packet. Do not supply the newer model's proof, proof-specific hints, or its answer to the blinded worker before the attempt is recorded. State that procedural blinding cannot guarantee the worker has never encountered public information.
-- Run fundamentally different proof mechanisms independently when capacity permits. If no valid bridge emerges, preserve the exact obstruction rather than making the same prompt longer. Timebox stalled routes and reallocate to more promising frontier questions.
-- When the blind attempt freezes, compare with the original proof, reconstruct the shortest valid bridge, identify any independent mechanism or counterexample, and record what differs. A successful reproduction is an accuracy/ability benchmark, not priority.
-- Separate benchmark metrics from new-theorem metrics. Record problem difficulty/rank, method, whether a proof or partial reduction independently passed, source exposure, elapsed time when measurable, and any reusable bridge. Never invent token counts. Compare matched challenges before claiming an improvement.
-- Convert each successful benchmark into a genuinely open downstream question with a testable transfer dictionary, proof requirements, and rejection criteria. Aim for complete substantial results, not a quota of easy reconstructions.
+- Reserve difficult, high-significance frontier opportunities where a precise open gap or novel strengthening is identified before proof work. Ask: what would the result enable that the existing theorem does not?
+- After a new external release, extract only the relevant precise claims, mechanisms and dependencies. Assign at least one genuinely distinct consequence, generalization, counterexample to an untested extension, or new bridge. Source verification is justified only to the extent needed to safely use it for our new result.
+- Give workers different mathematical methods and complementary tasks. Start one worker from the precise *new* target without another worker's proof. Blind independent reconstruction and adversarial checks are for validating our own new candidates, not consuming capacity on old solutions.
+- Explicitly identify the novelty delta against the existing source at target selection, before expensive proof work, and again before publication. Stop if the same result already exists; preserve the prior citation and pivot.
+- Rank novelty and significance ahead of ease, raw output, or superficial variants. Track meaningful new results, rigorously rejected new hypotheses, genuine transfers and reproducible evidence. Do not inflate results by counting reproduction, routine restatement or rediscovery.
 
-The first local affine-clock pilot was a blind check of a component, not an independent solution of the entire OpenAI vacuum-collapse problem. Use that distinction rigorously across subsequent challenges.
-
+The initial local affine-clock pilot was an internal workflow check only, not a new discovery; do not repeat it as a research lane. The next priority is to convert external methods into genuinely new mathematics.
