@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[Quantitative dodecagon stability](Geometry/FourierZeros-ExplicitStability-20270101/README.md)** · 1 January 2027. Proposed explicit strengthening of the global first-zero inequality. With area π and optimal Hausdorff distance h after rotation, the deficit is at least min(4.2 × 10⁻¹⁰, 1.2 × 10⁻⁸ h²). Includes the margin tests and a direct transport bound. External to Lean and open for independent review.
+
 **[The unique greedy row 36 in A371822](Golden-permutation-patterns/row-36-global/README.md)** · 1 January 2027. The 1,260-way comparison gives 54,452,365,147 nonempty patterns and a winning margin of 27,308,677. A second enumeration checks the score and length profile. All 630 deletion pairs give distinct patterns in A371823. The all-row conjecture remains open.
 
 **[The regular dodecagon and the first Fourier zero](Geometry/FourierZeros-GlobalComparison-20270101/README.md)** · 1 January 2027. Proposed computer-assisted proof of Open Problem 1.6 of Georgiev et al. Among origin-symmetric planar convex bodies of area π, the regular dodecagon uniquely maximizes the first zero distance up to rotation. Two interval implementations check the final comparison. External to Lean, open for independent review.
