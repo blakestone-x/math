@@ -1,0 +1,70 @@
+import IsolatedPrime
+import DivisorReflection
+import FineBin
+import BlockAmplification
+import GeometricAmplification
+
+#print axioms ErdosHall.Interlock
+#print axioms ErdosHall.Smooth
+#print axioms ErdosHall.smooth_dvd
+#print axioms ErdosHall.prime_factor_of_large
+#print axioms ErdosHall.smooth_two_above
+#print axioms ErdosHall.low_divisor_blocks
+#print axioms ErdosHall.isolated_gaps
+#print axioms ErdosHall.no_two_in_gap
+#print axioms ErdosHall.isolated_prime_square_obstruction
+#print axioms ErdosHall.two_nontrivial_divisors
+#print axioms ErdosHall.isolated_prime_no_square_partner
+#print axioms ErdosHall.ConsecutiveInterlock
+#print axioms ErdosHall.interlock_iff_consecutive
+#print axioms ErdosHall.divisorCount
+#print axioms ErdosHall.divisorAt
+#print axioms ErdosHall.logDivisor
+#print axioms ErdosHall.divisorCount_eq
+#print axioms ErdosHall.divisorAt_mem
+#print axioms ErdosHall.divisorAt_strict
+#print axioms ErdosHall.divisorAt_matches_snd
+#print axioms ErdosHall.divisorAt_reflection
+#print axioms ErdosHall.logDivisor_reflection
+#print axioms ErdosHall.logDivisor_strict
+#print axioms ErdosHall.divisorAt_zero
+#print axioms ErdosHall.divisorAt_last
+#print axioms ErdosHall.equal_orientation_span
+#print axioms ErdosHall.actual_log_span
+#print axioms ErdosHall.divisorAt_surjective
+#print axioms ErdosHall.divisorAt_nontrivial
+#print axioms ErdosHall.divisorAt_one_minFac
+#print axioms ErdosHall.no_shared_nontrivial
+#print axioms ErdosHall.divisorAt_le
+#print axioms ErdosHall.equal_interlock_orientation
+#print axioms ErdosHall.actual_equal_count_obstruction
+#print axioms ErdosHall.divisor_count_bound
+#print axioms ErdosHall.odd_divisor_count_square
+#print axioms ErdosHall.unequal_partner_square
+#print axioms ErdosHall.log_integer_spacing
+#print axioms ErdosHall.isolated_nonsquare
+#print axioms ErdosHall.isolated_and_close_triple_nonseparable
+#print axioms ErdosHall.prime_prod_mem_iff
+#print axioms ErdosHall.prime_product_injective
+#print axioms ErdosHall.bin_log_estimate
+#print axioms ErdosHall.fine_bin_product_interior
+#print axioms ErdosHall.ordered_triple_equal_count_obstruction
+#print axioms ErdosHall.log_spacing_lower
+#print axioms ErdosHall.three_sorted
+#print axioms ErdosHall.fine_bin_three_subsets_no_equal_partner
+#print axioms ErdosHall.disjoint_log_bins_injective
+#print axioms ErdosHall.EqualTriple
+#print axioms ErdosHall.blockSuccess
+#print axioms ErdosHall.blockFailure
+#print axioms ErdosHall.blockFailure_measurable
+#print axioms ErdosHall.blockFailure_antitone
+#print axioms ErdosHall.block_failures_product
+#print axioms ErdosHall.block_amplification
+#print axioms ErdosHall.geometricBlock
+#print axioms ErdosHall.geometric_blocks_disjoint
+#print axioms ErdosHall.floor_geometric_ratio
+#print axioms ErdosHall.geometric_block_contained
+#print axioms ErdosHall.geometric_failure_rate
+#print axioms ErdosHall.geometric_block_amplification_rate
+#print axioms ErdosHall.fine_block_contains_fgk_interval
+#print axioms ErdosHall.FGK_amplification_from_individual_block_threshold

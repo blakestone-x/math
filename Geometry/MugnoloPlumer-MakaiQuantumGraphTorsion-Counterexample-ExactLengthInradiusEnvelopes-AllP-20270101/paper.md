@@ -1,10 +1,10 @@
-# The failure of the graph Makai inequality and the exact torsion envelope at fixed length and inradius
+# The exact lower torsion envelope of finite metric graphs at fixed length and inradius
 
 Blake Stone — January 1, 2027
 
 ## Abstract
 
-Mugnolo and Plümer proposed in 2022 a metric-graph analogue of Makai's inradius inequality, \(T<4LR^2\), for torsional rigidity \(T\), total graph length \(L\), and Dirichlet inradius \(R\). We disprove it by an elementary finite tree and determine the exact sharp replacement, as well as the sharp lower envelope for every \(L\ge R>0\). The upper supremum is \(RL^2-R^2L+R^3/3\), approached by trees in which most of the length lies near the tip of a long stem. The lower minimum is given by an explicit one-parameter integer-layer optimization and is attained by a finite pumpkin chain; it implies a sharp positive universal lower bound proportional to \(R^3\), independent of the vertex count. Both envelopes, the full characterization of lower equality, and the sharp universal lower constant extend to the edgewise \(p\)-Laplacian for every \(1<p<\infty\). The proof uses distance layers, a shortest-path flux representation, and an exact pointwise optimization of reciprocal integer multiplicities.
+We determine the exact sharp minimum of the edgewise \(p\)-torsion integral of a finite connected metric graph with prescribed total length \(L\) and Dirichlet inradius \(R\), for every \(1<p<\infty\). The minimum is an explicit reciprocal-integer layer optimization, attained by a finite pumpkin chain; we characterize all lower equality graphs and derive the sharp positive universal lower constant proportional to \(R^{p/(p-1)+1}\), independent of vertex count. For comparison we include an alternate distance-layer flux proof of the already known sharp upper envelope of Xu (single Dirichlet leaf) and Schubr (arbitrary Dirichlet sets), including their previously established failure of the graph Makai upper-bound analogy. The contribution here is the complementary exact lower envelope, its rigidity, and the universal lower constant.
 
 ## 1. Statement and previous work
 
@@ -13,7 +13,9 @@ D. Mugnolo and M. Plümer, *On torsional rigidity and ground-state energy of com
 T(\mathcal G;D)<4|\mathcal G|\,\operatorname{Inr}(\mathcal G;D)^2.
 \tag{1}
 \]
-Their inradius is the supremum of the metric distance to the nonempty Dirichlet vertex set, and their graph assumptions allow Neumann leaves; in particular (1) is proposed in the same class in which the examples below lie. Their Theorem 4.6 proves the sharp length-only bound \(T\le |\mathcal G|^3/3\), whereas their Proposition 4.4 gives an inradius lower bound that depends on the number of non-Dirichlet vertices. Their Lemma 4.3 uses a reduction to chains of parallel-edge bundles (pumpkin chains). Their Remark 5.2(1) also proves the upper bound \(T<R|\mathcal G|^2\). We credit all these antecedents. The fixed-\((L,R)\) optimization below uses a different distance-layer and dual-flux mechanism.
+Their inradius is the supremum of the metric distance to the nonempty Dirichlet vertex set, and their graph assumptions allow Neumann leaves; in particular (1) is proposed in the same class in which the examples below lie. Their Theorem 4.6 proves the sharp length-only bound \(T\le |\mathcal G|^3/3\), whereas their Proposition 4.4 gives an inradius lower bound that depends on the number of non-Dirichlet vertices. Their Lemma 4.3 uses a reduction to chains of parallel-edge bundles (pumpkin chains). Their Remark 5.2(1) also proves the upper bound \(T<R|\mathcal G|^2\). We credit all these antecedents. The present exact lower optimization uses a distance-layer mechanism and sharp reciprocal-integer minimization.
+
+**Direct prior on the upper side.** S. Schubr, *Sharp length–inradius bounds and heat-content stability on compact metric graphs*, Luminary Research Archive LO-2026-0163, edition 27, 25 December 2026, DOI [10.5281/zenodo.25646396](https://research.luminaryoddities.org/LO-2026-0163/v/27), [actual PDF](https://research.luminaryoddities.org/LO-2026-0163/v/27/files/sharp_length_inradius_bounds_heat_content_stability_compact_metric_graphs_ed27.pdf), Theorem 2.2, Proposition 2.3 and Corollary 2.4, proves the full sharp upper bound in (6), its nonattainment, the equal-arm broom approximation, and the failure of (1), including the absence of any finite universal coefficient. Schubr explicitly credits the earlier one-Dirichlet-leaf upper bound to Z. Xu, *Root-radius bounds and stability for p-torsion on compact metric graphs*, Zenodo, 3 November 2026, DOI [10.5281/zenodo.23918482](https://doi.org/10.5281/zenodo.23918482). The Xu citation and its exact stated scope are reported by Schubr's introduction and Theorem 2.2; the original Xu file was not directly retrieved in our check. Schubr's full theorem and proof were checked directly. No priority claim is made here for the upper bound or the Makai counterexample. Section 3 gives an alternate proof using the shortest-path flux of all source points rather than a single maximum-to-boundary path. The exact lower envelope and its equality classification are the subject of Sections 4–6.
 
 The nonlinear \(p\)-torsion problem and its sharp length-only and Kohler–Jobin inequalities have also been studied in S. Özcan, *On the p-torsional rigidity of compact metric graphs: A sharp Kohler–Jobin inequality*, Journal of New Theory 57 (2026), 104–129, published 30 December 2026, DOI [10.53570/jnt.2035019](https://dergipark.org.tr/en/pub/jnt/article/2035019), direct paper https://dergipark.org.tr/en/download/article-file/6419254. Özcan uses the normalization \(T_p=(\int u_p)^{p-1}\). We work with the unpowered integral \(U_p=\int u_p\); thus her normalization is \(U_p^{p-1}\). In particular, the present theorem's length-only special case agrees with the previous Saint-Venant theorem, not a new result at that level.
 
@@ -62,7 +64,7 @@ When \(L=R\), take \(s\equiv1\) on \((0,L)\). Define
 \tag{5}
 \]
 
-**Theorem A (exact two-parameter envelopes, every \(p\)).** Every graph above satisfies
+**Theorem A (exact lower envelope, with the Xu–Schubr upper envelope for comparison).** Every graph above satisfies
 \[
 \boxed{\quad
 \mathcal I_q(L,R)\le U_p(G;D)\le
@@ -81,12 +83,12 @@ This is a sharp universal lower constant for given inradius alone. More precisel
 
 The lower equality graphs have an exact characterization by distance multiplicities and normalized vertex flux balance, given in Section 5.
 
-**Corollary B (Makai counterexample and sharp classical replacement).** When \(p=2\), the upper bound in (6) is
+**Comparison B (the known Makai failure and classical envelopes).** When \(p=2\), the upper bound in (6) is
 \[
 U_2(G;D)\le RL^2-R^2L+\frac{R^3}{3}.
 \tag{8}
 \]
-The proposed (1) is false even for trees of unit edge lengths. A tree formed by a unit stem from its Dirichlet endpoint to a branching vertex and 16 further unit edges ending at Neumann leaves has length \(L=17\), inradius \(R=2\), and
+As already established by Schubr, the proposed (1) is false even on trees; the following unit-edge example illustrates the same known obstruction. A tree formed by a unit stem from its Dirichlet endpoint to a branching vertex and 16 further unit edges ending at Neumann leaves has length \(L=17\), inradius \(R=2\), and
 \[
 T=277+\frac23>272=4LR^2.
 \tag{9}
@@ -160,7 +162,7 @@ J(N)=\int_0^R M(t)^qN(t)^{1-q}\,dt.
 \]
 Thus (15) or (16) proves \(U_p\ge J(N)\).
 
-## 3. An upper bound from shortest-path flux
+## 3. Alternate shortest-path-flux proof of the Xu–Schubr upper envelope
 
 For every point \(x\) choose a shortest path to one of its closest Dirichlet vertices. This can be done measurably: after the subdivision used in (11), choose downhill continuation on each descending subedge, and at each vertex with \(\rho>0\) choose once and for all one incident subedge on a shortest downhill path. Every continuation strictly decreases \(\rho\) until reaching \(D\). A vertex with positive distance has such a continuation by existence of a shortest path on a finite graph. Hence there are no cycles in a chosen path, and the path is specified by a finite piecewise-affine selection. This description gives a Borel choice for all interior edge points; vertices themselves have length measure zero.
 
@@ -332,7 +334,7 @@ and elementary integral comparison for the tail. No numerical computation is nee
 
 ## 7. Scope and consequences
 
-The exact original inequality (1) fails in its stated class of finite connected compact metric graphs with a nonempty set of Dirichlet leaves. Its proposed dependence on \(L R^2\) cannot be repaired by a larger universal numerical constant. For fixed \((L,R)\), (8) is the sharp upper replacement, and (5)–(6) provide the corresponding minimum with explicit extremal graphs. The unrestricted inradius lower constant (10) needs no topological or vertex-count assumption. For nonlinear \(p\), all of these statements apply to the unpowered torsion integral \(U_p\); raising both sides of (6) and (7) to \(p-1\) gives their exact forms in Özcan's normalization. The length-only Saint-Venant case and the nonlinear torsion framework are credited to the previous papers above. The source article's Remark 4.7(1) is the precise question addressed here; we do not claim to settle an unrelated Euclidean-domain Makai inequality.
+As proved by Schubr, the original inequality (1) fails in its stated class of finite connected compact metric graphs with a nonempty set of Dirichlet leaves; its dependence on \(LR^2\) cannot be repaired by a larger universal numerical constant. The prior sharp upper replacement is (8). The new contribution of (5)–(6) is the complementary exact minimum with explicit extremal graphs, its full equality characterization, and the sharp unrestricted inradius lower constant (10), without any topological or vertex-count assumption. For nonlinear \(p\), all of these statements apply to the unpowered torsion integral \(U_p\); raising both sides of (6) and (7) to \(p-1\) gives their exact forms in Özcan's normalization. The length-only Saint-Venant case and the nonlinear torsion framework are credited to the previous papers above. The lower theorem complements the vertex-dependent inradius bound in Mugnolo–Plümer Proposition 4.4 and the already resolved upper question in their Remark 4.7(1). We do not claim priority for that upper question or to settle any unrelated Euclidean-domain Makai inequality.
 
 
-**Source and proof checks.** The original Springer article was checked directly at Assumption 2.1, Definition 2.2, Lemma 4.3, Proposition 4.4, Theorem 4.6 and Remarks 4.7(1), 5.2(1). The December 30, 2026 nonlinear paper was checked directly in its full text; its sharp length-only theorem and normalization are distinct from the fixed-inradius envelopes. Targeted current-literature searches did not find a matching exact length and inradius envelope. Three independent mathematical reconstructions of the complete proof passed.
+**Source and proof checks.** The exact upper overlap was identified in the final literature comparison. The revised presentation credits Schubr's actual Theorem 2.2, Proposition 2.3, Corollary 2.4 and the antecedent by Xu. No matching reciprocal-integer lower optimization, universal graph-independent sharp lower constant, or associated equality classification was found in the checked Schubr full text or targeted current literature. The proof of the lower theorem and the independent flux argument were reconstructed in three mathematical reviews. The previous version's novelty wording for the upper side is superseded by this explicit attribution.
