@@ -1,0 +1,8 @@
+# Verification
+
+Exact finite certificate uses all sorted-margin binary masks for shapes 2×5,3×4,3×5,4×4 and derives 1,6,28,48 bad margin buckets with explicit validated pentagons. Template extension counts generated / connected / good: permutation 4172/1249/14; compressed cross 426648/175362/129; exceptional 5540/1830/0. Every connected nongood extension contains a small bad submatrix. For k=3,4 permutation bases every good extension is verified to be a larger permutation. Independent exact replay and separate exhaustive rectangle-attachment test agree.
+
+Run `node checker.js`. Exact raw source 6268B SHA256 7c1bb955a04d7795534a52e5b9bfd8e8b06339607489651cb70abad19cbe4d89; recorded checker-output.txt 5356B SHA256 2fb8346155da305b6bdb340dc508ba9e858216bda0decd83f73e94f2dcae51a7.
+
+Two independent proofs audited the growth and compression lemma (including retaining the witness rectangle, preserving ≥2 counts of both symbols, and the exceptional dimension argument). Both prime and all-factor classifications follow by exact algebraic/graph-theoretic proof. Nonsplit proof separately pinned at c18fe191. Prior Schvöllner arXiv2612.50819v1 §2 Lemma2.3, Question6.1 and §6 product reduction, Barrus arXiv1503.06073v2 Lemma3 and Theorems6,9, Barrus–West coactivity theorem, Jansen parity prism theorem and established small types credited. Current exact repository main 352b9b69 index/coordination/archive/category trees no competing full theorem; official OpenAI/math a2bbc6fd and formal-conjectures registry screen, rolling90 plus older searches found no exact answer to split prime or C5/C7 characterization. No absolute priority claim, formal verification or external acceptance.
+
