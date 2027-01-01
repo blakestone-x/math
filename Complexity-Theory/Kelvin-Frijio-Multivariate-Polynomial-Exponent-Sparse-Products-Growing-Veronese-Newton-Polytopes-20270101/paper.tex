@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xurl,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\title{Sparse products for multivariate polynomial-exponent maps:\\ a common-base interpolation transfer and growing Veronese Newton polytopes}
+\author{Kelvin Mathematical Research}
+\date{January 1, 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend Frijio's symbolic partition-contraction construction for quadratic exponents to arbitrary finite families of multivariate integer-valued polynomial exponents. If the total number of input bits is $n$, the number of input integers is at most $n^{1-\varepsilon}$, and the exponent polynomials have degree at most $D\le n$, then a common-base interpolation with bounded-length chunks yields a sum of $k$ products of $r$ Laurent polynomials of sparsity at most $t$, where $\log(krt)=O_\varepsilon(Dn\sqrt{\log\log n/\log n})$. The bound is independent of the number of output coordinates, coefficient heights, and digit-factorable scalar weights. In particular it gives subexponential representations when $D=o(\sqrt{\log n/\log\log n})$, including Newton polytopes of high-dimensional Veronese grids and growing-dimensional cyclic polytopes. At every fixed degree, the subexponential conclusion holds more generally for every sublinear input count $m=o(n)$. Frijio's graph-reduction theorem, partition separation, and disproof of the original Newton-polygon and real $\tau$-conjectures are prior; our result is a transfer to a broader exact class of exponent maps, not another disproof of those conjectures.
+\end{abstract}
+
+\section{Statement and scope}
+For a vector $z\in\Z^s$, write $Y^z=\prod_{i=1}^sY_i^{z_i}$. All logarithms in asymptotic estimates are natural, unless a base is specified. Let $n_1,\ldots,n_m$ be positive integers with sum $n$ and put
+\[
+ B=\prod_{j=1}^m\{0,\ldots,2^{n_j}-1\}.
+\]
+Let $K$ be a field of characteristic zero. For every binary position $h\in\{0,\ldots,n_j-1\}$ choose arbitrary scalar weights $w_{jh}(0),w_{jh}(1)\in K$, and define
+\[
+ w(a)=\prod_{j=1}^m\prod_{h=0}^{n_j-1}
+                   w_{jh}(\operatorname{bit}_h(a_j)).
+\]
+The unweighted case has all these weights equal to one. Signs such as $(-1)^{a_j}$ are also allowed.
+
+\begin{theorem}\label{main}
+Fix $0<\varepsilon\le1$. For all sufficiently large integers $n$, suppose $1\le m\le n^{1-\varepsilon}$ and $1\le D\le n$. Let $P=(P_1,\ldots,P_s)$ be any finite nonempty list of integer-valued polynomials on $\Z^m$, each of total degree at most $D$. The polynomial coefficients may be rational and have arbitrary height. Then
+\[
+ F_P(Y)=\sum_{a\in B}w(a)Y^{P(a)}
+\]
+has a representation in the Laurent polynomial algebra $K[Y_1^{\pm1},\ldots,Y_s^{\pm1}]$ of the form
+\[
+ F_P=\sum_{i=1}^k\prod_{j=1}^r A_{ij},
+ \qquad |\operatorname{supp}A_{ij}|\le t,
+\]
+with positive integers $k,r,t$ satisfying
+\begin{equation}\label{bound}
+ \log n<r\le(\log n)^2,\qquad
+ \log(krt)=O_\varepsilon\left(Dn\sqrt{\frac{\log\log n}{\log n}}\right).
+\end{equation}
+The implied constant is independent of the number $s$ of output coordinates, polynomial coefficients and scalar weights. Thus when $D=o(\sqrt{\log n/\log\log n})$ along such a family, $krt=2^{o(n)}$. After a common monomial translation the factors can be taken to be ordinary polynomials with the same sparsity bounds. When $K=\Q$, multiplying the output by a nonzero integer also allows all factors to have integer coefficients.
+\end{theorem}
+
+The measure of complexity here is the number of products, factors, and terms per factor, not the bit complexity of specifying their exponents or coefficients, or the time to print the list of output variables. If $F_P$ vanishes, a zero factor is allowed. No coefficient-height estimate is intended.
+
+Frijio \cite{Frijio} proves the quadratic, one-input case with exponents $(a,a^2)$ and signed coefficients, by symbolically interpolating the square of an integer and contracting partition-labelled graphs. That theorem disproves the unrestricted Newton-polygon conjecture of Koiran--Portier--Tavenas--Thomass\'e \cite{KPTT}, and, through the implication of Hrube\v{s} \cite{Hrubes}, the real $\tau$-conjecture; Frijio also gives a direct real-root example. We do not claim either disproof as new. The full graph-reduction mechanism used below is Frijio's, with the earlier partition decomposition in Anthropic Claude's work \cite[Appendix B]{Claude} also credited. Frijio's reference to OpenAI's \emph{Arithmetic tensor geometry} \cite{OAI} and scalar constructions in Gerko \cite{Gerko} is retained; we could not independently retrieve the latter complete text, so absolute priority is not asserted. The adjacent collinear-factor results of Graham \cite{Graham1,Graham2} have different hypotheses and are not contradicted by this construction. Our additions are the common-base multi-input interpolation, the uniform exponent-map and growing-dimensional support statement, and a sharpened choice of the stopping scale. No conclusion about a weaker bound exponential in a power of $r+\log(kt)$ is asserted.
+
+\section{Common-base interpolation with unequal bit lengths}
+A direct interpolation with a distinct base for each integer input would require different target evaluation points. Instead, put $L=\lceil n/m\rceil$ and split each original integer into contiguous binary chunks of at most $L$ bits. The total number $J$ of nonempty chunks satisfies
+\[
+ J\le \sum_{j=1}^m(n_j/L+1)\le2m.
+\]
+Write their true bit lengths as $d_v\in[1,L]$, $1\le v\le J$, so that $\sum_vd_v=n$. Their values are denoted $x_v$. The original $a_j$ is a fixed integer-linear combination of the corresponding chunks, with powers of two as coefficients at the appropriate offsets. This is bijective between valid chunk tuples and $B$. Substitute these linear expressions into $P_i$ to obtain $Q_i(x_1,\ldots,x_J)$, again integer-valued on $\Z^J$ and of total degree at most $D$. The original scalar digit weights are merely relabelled among chunk bits.
+
+Choose $g=2^{2^\ell}$ maximal with $g^4\le n^\varepsilon$, where $\ell\ge0$ is an integer. For all sufficiently large $n$ this gives
+\begin{equation}\label{g}
+ n^{\varepsilon/8}<g\le n^{\varepsilon/4},
+ \qquad \log g\asymp_\varepsilon\log n,\qquad
+ g>(\log n)^2.
+\end{equation}
+Set $w_0=\lceil L/g^2\rceil$, $b=2^{w_0}$, and $T=b^g$. For every chunk $v$, pad its binary representation with zeros to $w_0g^2$ bits. Arrange its $g^2$ digits in base $b$ as $d_{v,p,q}$, $0\le p,q<g$, with digit in position $p+gq$. This notation is distinct from its true bit length $d_v$. Bits in positions beyond that length are required to be zero. Put
+\[
+ h_{v,p}(Z)=\sum_{q=0}^{g-1}d_{v,p,q}Z^q,\qquad
+ H_v(Z)=\sum_{p=0}^{g-1}b^p h_{v,p}(Z).
+\]
+Thus $x_v=H_v(T)$ for every valid input, with the \emph{same} $T$ for all chunks.
+
+Each $Q_i(H_1(Z),\ldots,H_J(Z))$ has degree at most $D(g-1)$ in $Z$. Let $\nu$ be the smallest positive even integer at least $D$, so $2\le\nu\le D+1$. Use the $\nu g$ interpolation nodes $0,1,\ldots,\nu g-1$. The corresponding Lagrange weights at $T$ are
+\[
+ \lambda_u=(-1)^{\nu g-1-u}
+      \binom{T}{u}\binom{T-u-1}{\nu g-1-u}.
+\]
+Here $T\ge2^g>\nu g$ for large $n$ by \eqref{g} and $D\le n$. In particular these weights are integers. Simultaneous interpolation gives
+\begin{equation}\label{interp}
+ P_i(a)=Q_i(H_1(T),\ldots,H_J(T))
+       =\sum_{u=0}^{\nu g-1}\lambda_u
+                       Q_i(H_1(u),\ldots,H_J(u)).
+\end{equation}
+This is exact for every output coordinate $i$, with no dependence on $s$ in the number of interpolation nodes.
+
+For every valid row polynomial and every interpolation node,
+\[
+ 0\le h_{v,p}(u)< b(\nu g)^g.
+\]
+We can encode each such evaluation in
+\[
+ \lambda_0=\lceil w_0+g\log_2(\nu g)\rceil+1
+\]
+bits. A vector of $J$ evaluations is encoded in one string of $\lambda=J\lambda_0$ bits. The bounds on $J,L$ and $\nu$ give
+\[
+ \lambda=O(n/g^2+m g\log(ng)).
+\]
+In fact $m g^3\log(ng)\le O(n^{1-\varepsilon/4}\log n)=o(n)$ by $m\le n^{1-\varepsilon}$ and \eqref{g}. Hence
+\begin{equation}\label{bits}
+ \lambda=O(n/g^2).
+\end{equation}
+The chunking and choice of $g$ are needed to obtain this estimate with unequal input lengths and many input coordinates.
+
+\section{Exact graph representation}
+We use Frijio's directed multigraph convention \cite[Equation (2.3)]{Frijio}: every edge has two initially independent end labels, including loops; the graph value is the sum over all end-label assignments of the product of its vertex entries and the equality indicators at all edges. Construct a complete directed multigraph on the $g$ vertices $0,\ldots,g-1$, including loops, with $\nu$ parallel channels for each ordered pair $(p,i)$. Channel $j\in\{0,\ldots,\nu-1\}$ carries the concatenated vector
+\[
+ (h_{v,p}(u))_{v=1}^J,\qquad u=i+gj.
+\]
+Its label set is the full set of $\lambda$-bit strings. Each string can be decoded as a vector of $J$ nonnegative integers.
+
+Define the table at vertex $i$ as follows. Its outgoing labels must be the evaluations of a single row polynomial $h_{v,i}$ per chunk, at the $\nu g$ different nodes, with the required degree, base-$b$ digit bounds, and true-length padding. Such a row is uniquely determined whenever it exists, since $\nu g\ge g$ distinct evaluations determine a polynomial of degree below $g$. Invalid data give table entry zero.
+
+For a valid row, and every incoming node $u=i+gj$, use the incoming labels to compute
+\[
+ z_{v,u}=\sum_{p=0}^{g-1}b^p
+       (\text{decoded evaluation for chunk }v\text{ on the edge from }p).
+\]
+The vertex table entry is a single Laurent monomial having in the output coordinate $i'$ the exponent
+\[
+ \sum_{j=0}^{\nu-1}\lambda_{i+gj}
+                   Q_{i'}(z_{1,i+gj},\ldots,z_{J,i+gj}),
+\]
+times the product of the scalar weights of original input bits belonging to row $i$. Padded bits contribute no weights. Importantly, arbitrary incoming labels decode to integer values, and the $Q_{i'}$ are integer-valued on all integer vectors. Thus all exponents are integral even before the equality indicators enforce consistency. Their signs do not matter in the Laurent polynomial algebra.
+
+After imposing edge equality, every valid input selects exactly one assignment of all graph labels, and every assignment satisfying all row tests and edge equalities determines exactly one valid input. At consistent labels, $z_{v,u}=H_v(u)$, so the sum of the vertex exponents equals $P_{i'}(a)$ by \eqref{interp}; the product of scalar weights is $w(a)$. Enumerating even assignments with zero scalar weight is harmless. The graph value is therefore exactly $F_P$.
+
+\section{Partition reduction and term count}
+The following reduction is the prior theorem of Frijio \cite[Lemmas 3.1 and 4.1]{Frijio}. We use it over the commutative $\Q$-algebra $K[Y_1^{\pm1},\ldots,Y_s^{\pm1}]$. Its algebraic input is the two-way separation of two crossing equality indicators into rational-valued row or column factors with complementary partition weights. We recall the precise consequences needed for the new parameter analysis, rather than reprove them.
+
+First encode each bit string into a partition of weight $(\lambda+1)^2$: a nonzero bit in a given position selects the corresponding distinct part among $2,\ldots,\lambda+1$, and the remaining weight is supplied by ones. This is injective since dropping all ones recovers the string. The sum of the selectable parts is at most $(\lambda+1)^2$. Extend each table by zero outside the image of this embedding, without altering the graph value. Consequently the initial edge count and total edge weight are
+\begin{equation}\label{edge}
+ M_0=\nu g^2=O(Dg^2),\qquad
+ E_0=M_0(\lambda+1)^2=O(Dn^2/g^2),\qquad
+ M_0E_0=O(D^2n^2).
+\end{equation}
+
+Frijio's one-step lemma applies to a complete directed graph with $q^2$ vertices, even $q$, an even multiplicity per ordered pair, edge count $M_j$ and total partition weight $E_j$. It rewrites the graph value as a sum of at most $(2E_j+2)^{3M_j/2}$ graph values. Each resulting graph has $q$ vertices, $M_j/2$ edges, and total weight at most $E_j$. The multiplicity changes from $\nu_j$ to $\nu_jq^2/2$, which remains even. Each new vertex corresponds to a block of $q$ old vertices: its table entry is a sum over assignments of old edge ends in that block, with each term a rational multiple of a product of one entry from each old vertex in the block. The mechanism pairs tagged crossing edges, then chooses the direction of smaller total weight between the row and column tensor decompositions, and merges equal-sized rows or columns. The source lemma includes coincident corners and loops, precisely because separate end labels are used. It has no restriction on the number of formal output variables.
+
+Repeat this lemma until the first surviving vertex count $r$ with $r\le(\log n)^2$. Our choice of $g$ permits all intervening square roots, with even grid sizes. If there are $l$ steps, then
+\[
+ K_j=g^{1/2^j},\quad M_j=2^{-j}M_0,\quad E_j\le E_0,\qquad
+ 2^l=\frac{\log g}{\log r}.
+\]
+Since the preceding count was $r^2>(\log n)^2$, this choice gives $r>\log n$. These counts hold for every branch of the sum, irrespective of row or column decisions.
+
+The partition-count estimate used by Frijio is
+\[
+ |\mathcal P(e)|\le \exp(3\sqrt e)\qquad(e\ge0).
+\]
+Indeed for $e>0$ the Euler product evaluated at $\exp(-1/\sqrt e)$ bounds its logarithm by
+$\sqrt e+\sum_{h\ge1}1/[h(\exp(h/\sqrt e)-1)]\le
+(1+\sum_{h\ge1}h^{-2})\sqrt e\le3\sqrt e$,
+and the case $e=0$ has one partition. For $m'$ independent partition labels of total weight $W$, Cauchy--Schwarz then bounds the number of assignments by $\exp(3\sqrt{m'W})$.
+
+Impose edge equalities in each final graph, summing over a single partition label per edge. The number of assignments is at most $\exp(3\sqrt{M_lE_0})$. Every assignment contributes a product of $r$ table entries. Counting all graph branches and final assignments, even if some products coincide, gives
+\begin{align*}
+ \log k&\le\frac32\log(2E_0+2)\sum_{j<l}M_j
+                         +3\sqrt{M_lE_0}\\
+ &=O\left(Dg^2\log(Dn)
+                +Dn\sqrt{\frac{\log r}{\log g}}\right).
+\end{align*}
+Any zero graph contributions can be retained or removed.
+
+For the sparsity of a final table entry, fix its final graph and final end labels. The block represented by this vertex contains exactly $K_j/r$ stage-$j$ vertices at each previous stage, since all contractions merge equal-sized blocks. By regularity of the graph, with loops counted twice in the end counts, there are precisely $2M_j/r$ old edge ends in this block. Their combined partition weight is at most $2E_0$, so the number of assignments to these ends is at most
+\[
+ \exp(6\sqrt{M_jE_0/r}).
+\]
+This bound is uniform in the choices of labels at later stages. Expanding the vertex entry stage by stage back to stage zero gives a rational scalar times one original table entry for every original vertex represented in it. Every original entry is a scalar monomial or zero, and so every complete expansion contributes at most a single Laurent monomial. Consequently a common sparsity bound is
+\[
+ \log t\le 6\sum_{j<l}\sqrt{M_jE_0/r}+O(1)
+         =O(Dn/\sqrt r).
+\]
+The last equality follows from \eqref{edge} and the geometric sum $\sum_j2^{-j/2}$. This counts monomials before collection, regardless of which multivariate exponents happen to coincide. In particular it remains valid for arbitrary numbers of output coordinates and unbounded exponent coefficients.
+
+Since $r>\log n$, $\log r\le2\log\log n$, $\log g\ge(\varepsilon/8)\log n$, and $g^2\le n^{\varepsilon/2}\le\sqrt n$, the two estimates imply \eqref{bound}. This concludes the sparse-product representation. The source stopped at $r\le\log n$, leading to its displayed exponent bound; our larger stopping scale retains a sharper bound while keeping the branch cost of the same order.
+
+To convert Laurent factors into ordinary polynomials, choose a common vector $H\in\Z_{\ge0}^s$ large enough to clear all negative exponents from all the finitely many factors by multiplication by $Y^H$. The output becomes $Y^{rH}F_P$, without changing the number of monomials. For $K=\Q$ a common positive integer $C$ clears the coefficient denominators, so multiplying every factor also by $C$ gives integer polynomials and output $C^rY^{rH}F_P$. No coefficient-height estimate is used. This proves Theorem~\ref{main}.
+
+\section{Arbitrary sublinear input count at fixed degree}
+The quantitative theorem above is uniform over a polynomial-scale restriction on the input count, with a possibly growing degree. At bounded degree one can remove that rate restriction.
+
+\begin{corollary}\label{sublinear}
+For any sequence of positive input counts $m=m(n)=o(n)$ and any fixed positive upper bound $D$ for the degrees, the representations in Theorem~\ref{main} exist with $krt=2^{o(n)}$. All its other hypotheses and the stated independence from output dimension and coefficient heights are unchanged. This conclusion requires no specified rate of convergence of $m/n$ to zero.
+\end{corollary}
+\begin{proof}
+Retain the common chunks of length at most $L=\lceil n/m\rceil$ and $J\le2m$, but choose $g=2^{2^\ell}$ maximal with $g^4\le n/m$. Since $n/m\to\infty$, we have $g\to\infty$, and
+\[
+ (n/m)^{1/8}<g\le(n/m)^{1/4},\qquad
+ g^2\le\sqrt{n/m}\le\sqrt n .
+\]
+The common base and evaluation target are as before. With fixed $\nu\le D+1$, the inequality $T\ge2^g>\nu g$ eventually holds. The exact simultaneous interpolation, row tests, and digit weighting are unchanged. The more precise bit estimate from the same construction is
+\[
+ \lambda=O(n/g^2+mg\log(Dg)).
+\]
+Here $mg^3/n\le1/g$, so $mg^3\log(Dg)/n\to0$ for fixed $D$. Thus $\lambda=O(n/g^2)$ as before, and the initial edge counts and weights in \eqref{edge} still hold.
+
+This time stop the square-root contractions at the first $r\le(\log g)^2$. Eventually $g>(\log g)^2$, and the same reasoning gives $r>\log g$ and $r\to\infty$. All reductions again have even grid sizes. The term-count estimates in the preceding proof, before their substitution of the stopping scale, give
+\[
+ \log(krt)
+ =O_D\left(g^2\log n+n\sqrt{\frac{\log\log g}{\log g}}\right)=o(n).
+\]
+In fact the two main terms tend to zero after division by $n$, since $g^2\le\sqrt n$ and $g\to\infty$; the contribution $O_D(n/\sqrt r+\log r)$ is absorbed in the displayed bound. The result follows with the same conversion to ordinary polynomials and, over $\Q$, integer factors. No uniform rate independent of the sublinear sequence is asserted.
+\end{proof}
+
+\section{Grid Veronese supports and cyclic polytopes}
+\begin{corollary}\label{neighbor}
+Under the assumptions of Theorem~\ref{main}, or Corollary~\ref{sublinear}, with $D\ge2$, take all digit weights one and select as output exponents the list of all nonconstant monomials $a^\beta$ of degrees $1\le|\beta|\le D$ in the $m$ input integers. Then the resulting Newton polytope has exactly $2^n$ vertices and is $\lfloor D/2\rfloor$-neighborly. More precisely, each subset of $j$ different grid points, $1\le j\le\lfloor D/2\rfloor$, is mapped to the vertex set of a $(j-1)$-simplex face. There are at least $\binom{2^n}{j}$ such faces. In the one-input case the Newton polytope is the cyclic polytope with $2^n$ vertices in dimension $D$. It has the exact sparse-product representation of Theorem~\ref{main} or Corollary~\ref{sublinear}, up to the stated translation.
+\end{corollary}
+\begin{proof}
+The linear coordinate monomials distinguish all grid inputs, giving $2^n$ different exponent vectors in the support (the coefficients are one). Let $S$ be any set of $j$ distinct grid inputs with $2j\le D$. The polynomial
+\[
+ f_S(a)=\prod_{v\in S}\|a-v\|_2^2
+\]
+is nonnegative and has degree at most $2j\le D$. On the grid it vanishes precisely on $S$. Since its degree is at most $D$, it is a constant plus a linear functional of the listed monomial exponents. Thus this affine functional exposes precisely the vectors associated with $S$ as its minimizing face. In particular each singleton is an exposed vertex. For each $v\in S$ and $u\in S\setminus\{v\}$ choose an affine linear polynomial vanishing at $u$ but nonzero at $v$. The product of these $j-1$ polynomials, normalized by its value at $v$, has degree at most $j-1\le D$ and gives an affine functional on the exponent vectors taking value one at $v$ and zero on the other points of $S$. This proves their affine independence and hence that the face is a simplex of dimension $j-1$. Distinct subsets define distinct faces. For one input, the coordinates are precisely $(a,a^2,\ldots,a^D)$, the classical moment curve; as $D\le n<2^n$, the polytope has full dimension $D$ by the Vandermonde determinant. The sparse-product assertion follows from Theorem~\ref{main} or Corollary~\ref{sublinear}.
+\end{proof}
+
+The geometric neighborliness mechanism is elementary and the cyclic-polytope conclusion is classical moment-curve geometry. What is supplied here is the uniform representation of these specified high-dimensional Newton supports, including arbitrary joint cross-couplings of multiple integer inputs in the theorem. We make no general claim about complexity bounds in terms of face numbers for Newton polytopes in growing dimensions.
+
+\begin{thebibliography}{99}
+\bibitem{Frijio} D. Frijio, \emph{A disproof of the $\tau$-conjecture for Newton polygons}, arXiv:2612.49731v1, December 2026. Equations (2.3), (2.6), Lemmas 3.1 and 4.1, and (5.1)--(5.2). \url{https://arxiv.org/html/2612.49731v1}.
+\bibitem{KPTT} P. Koiran, N. Portier, S. Tavenas and S. Thomass\'e, \emph{A $\tau$-conjecture for Newton polygons}, Found. Comput. Math. 15 (2015), 185--197. \url{https://doi.org/10.1007/s10208-014-9216-x}.
+\bibitem{Hrubes} P. Hrube\v{s}, \emph{On the distribution of runners on a circle}, European J. Combin. 89 (2020), 103137, Proposition 4. \url{https://doi.org/10.1016/j.ejc.2020.103137}.
+\bibitem{Claude} Claude (Anthropic), \emph{A $2^{o(n)}$ time algorithm for 3-SAT}, Hexagon 2610.00577v1, October 2026, Appendix B. \url{https://hexagonmath.org/pdf/2610.00577v1}.
+\bibitem{OAI} OpenAI, \emph{Arithmetic tensor geometry}, December 11, 2026, repository preprint. \url{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}.
+\bibitem{Gerko} A. Gerko (contributor), \emph{Superpolynomially many limit cycles in planar polynomial systems}, Hexagon 2612.06171v1, December 2026; scalar construction cited by Frijio. Complete text not independently retrieved. \url{https://github.com/agerko1729/smale13}.
+\bibitem{Graham1} P. Graham, \emph{Newton polygons of sums of products of collinear polynomials}, Hexagon 2611.01388v1, November 2026. \url{https://hexagonmath.org/pdf/2611.01388v1}.
+\bibitem{Graham2} P. Graham, \emph{Beyond two products: Newton-polygon bounds free of the term count for sums of products with collinear factors}, Hexagon 2611.01422v1, November 2026. \url{https://hexagonmath.org/pdf/2611.01422v1}.
+\end{thebibliography}
+\end{document}
+

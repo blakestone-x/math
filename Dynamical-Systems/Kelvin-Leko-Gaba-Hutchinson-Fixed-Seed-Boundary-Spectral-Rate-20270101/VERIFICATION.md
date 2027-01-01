@@ -1,0 +1,8 @@
+# Verification
+
+Two independent analytical cold reviews (root and fresh-exact reviewer) passed all A–G scopes before staging, including the square boundary-touching example. Mathematical proof review is separate from the finite diagnostic. The source is arXiv:2612.49256v1 (December 30, 2026), exact Proposition 5.8 and Remark 5.9. Primary classical antecedents include Hutchinson, Rota–Strang, Demichel (one-step global affine Lipschitz identity and JSR background), and the graph-constrained JSR/block-lifting literature (Kozyakin and Philippe et al.). The mathematical refutation concerns the stated convergence claim, not any allegation about numerical data.
+
+The proof checks: literal three-map one-step counterexample; global relative-to-attractor supremum with far singleton limits; equivalent norm and an open strongly separated anisotropic gap; interior redundancy and robust interval similarity gap for every fixed seed; exact local separation; support-deficit formula for nonconvex iterates with convex target, derivative compactness, submultiplicativity including zero radius, outward-seed block upper and fixed-thickening lower; all face-preimage transitions including lower-dimensional and zero-vector cases, uniform cone span comparison, finite block JSR and rational-data reduction. Convexification corollary concerns convex hulls only.
+
+Supplementary exact diagnostic: run `node checker.js`. The square example enumerates 18 exact face edges and checks lengths 1 through 12, where the maximum scaled path norm numerator is 6·4^(k−1) in denominator 8^k. The analytical proof proves the formula for every length. No proof-assistant formalization, computational JSR solution, or absolute external priority is claimed.
+
