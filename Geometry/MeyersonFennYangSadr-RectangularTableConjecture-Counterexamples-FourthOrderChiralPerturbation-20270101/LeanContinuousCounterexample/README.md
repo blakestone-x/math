@@ -1,0 +1,9 @@
+# Fenn rectangular table: complete continuous counterexample
+
+Exact source: [immutable published manuscript](https://github.com/blakestone-x/math/blob/f0be65685df2c06b8103a9f135f5b65615c0a0a6/Geometry/MeyersonFennYangSadr-RectangularTableConjecture-Counterexamples-FourthOrderChiralPerturbation-20270101/paper.md).
+
+The Lean proof establishes the original continuous Fenn-hill counterexample for the explicit radius-one rectangle with diagonal angle π/4, side ratio 1+√2. It uses the source's exact chiral perturbations g, h, k, but replaces the smooth cutoff and implicit-function approach with an elementary continuous cutoff, exact polynomial factorization and compactness. `Fenn.prescribed_rectangle_side_ratio` certifies the ratio; `Fenn.q45_norm` the unit rotated diagonal. The final theorem `Fenn.continuous_hill_counterexample_both_orientations` provides a continuous nonnegative f : ℂ → ℝ, strictly positive on the open radius-four disk and zero on its complement, for which no center in the closed disk and unit diagonal in either orientation makes the four heights equal. The proof explicitly excludes zero-valued remote placements. It therefore refutes the literal continuous conjecture in the prescribed fixed-size setting, not merely a nearby smooth analytic condition.
+
+The seven source modules contain 199 named declarations. The first four are byte-identical to the independently replayed local core. No unproved analytic hypotheses are introduced. Smoothness, other diagonal angles and the possible π/3 exceptional ratio are manuscript-only, not conclusions of this formal packet.
+
+Run bash build.sh with MATHLIB_ROOT at a090f46da78e9af11fee348cd7ee47bf8dd219d2 and LEAN_BIN at Lean 4.30.0-rc1. The script compiles every source module and compares a fresh import of all axiom reports.
