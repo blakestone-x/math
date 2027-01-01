@@ -16,3 +16,10 @@ The analytic germs have free rank-two tangent sheaf, Gorenstein discrepancy -5, 
 
 The result is explicitly conditional on the detailed analytic and algebraization transfer of the original preprint, not an independent general disproof, claim of minimal genus, or external validation. See paper for exact scope. The algebraic models are stated to have the same completed local rings; the resolution statements are about the constructed analytic germs.
 
+## Amendment: genus thirteen with two marked points
+
+This amendment belongs to the existing #1106 source-relative paper, not a separate result count. [Immutable original paper](https://github.com/blakestone-x/math/commit/c7b982520955eab49bf2341ae8d46b3d0c2091f8).
+
+The new global residue comparison on a generic ruling fiber proves the trace isometry directly and removes the source comparison's three-marked-direction requirement. It also fixes a harmless but necessary overall sign in the comparison: the direct global restriction map is the negative of the original residue-dual map. Two marks suffice; the resulting exceptional genus is 13, self-intersection -6, geometric genus 27, maximal-ideal multiplicity 8. The divisorial associated graded algebra is the section ring of L, Hilbert series (1+4t³+t⁶)/(1−t)²; normalized maximal-ideal blowup resolves the analytic germ in one step.
+
+The source's analytic and algebraization machinery remains an explicit dependency. No independent general disproof or minimum-genus claim. See [standalone proof (PDF)](amendment.pdf), [TeX](amendment.tex), and [independent verification](AMENDMENT-VERIFICATION.md).
