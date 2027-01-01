@@ -23,3 +23,8 @@ Over every field the manuscript classifies all equality cases with second factor
 ## Complete actual finite-field filtered classification in the full-rank sector
 
 [New theorem](Finite-Field-Actual-Filtered-Classification/README.md): for every middle degree d≥3 in the full local bracket rank sector, q≥3 permits only the graded algebra; q=2 has exactly the earlier E-parameter family in even d and the larger F_(2^(2d)) family in odd d, up to Frobenius. With the preceding lower-rank cubic classification this completely classifies actual equality algebras for d=3 over every finite field, including 18 actual types over F2. The earlier presentations and classical transitive-group classification are prior. No arbitrary higher-degree rank-deficient classification. [PDF](Finite-Field-Actual-Filtered-Classification/paper.pdf) · [TeX](Finite-Field-Actual-Filtered-Classification/paper.tex) · [verification](Finite-Field-Actual-Filtered-Classification/VERIFICATION.md).
+
+
+## Complete actual classification in every prime middle-factor degree
+
+[New theorem](Complete-Prime-Degree-Classification/README.md) classifies the remaining rank-deficient branch in prime degree d≥5 over every finite field. The cyclic bracket and three mixed types, exact endpoint gcd criteria, exceptional path criterion d=5 or char≠d, and binary filtered deformations give explicit class counts. Combined with the prior full-rank filtered and cubic results, this covers every prime degree. No classification of composite-degree rank-deficient cases. [PDF](Complete-Prime-Degree-Classification/paper.pdf) · [TeX](Complete-Prime-Degree-Classification/paper.tex) · [verification](Complete-Prime-Degree-Classification/VERIFICATION.md).

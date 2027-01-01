@@ -1,0 +1,5 @@
+# Verification
+
+Two independent nonauthor cold reviews (flagship and broad) PASS the integrated prime-degree nonfull local rank classification, including all-field Hering scope, exact weight separation, unique pair orbit and normalizer, Jacobi quotient, binary central corrections, covering shears, the path characteristic-d obstruction and exceptional d=5 shear, and exact isomorphism counts. Both replayed or independently reconstructed arithmetic: PASS cases=22 pair weights=1453 triple weights=9597, zero collisions. Source Johari and classical cyclic form/line-transitive subgroup prior checked. Full-rank and cubic classification cited at immutable pins, not rediscovered. No unrestricted composite-degree lower-rank claim or external acceptance. Exact final fidelity separately required.
+
+Two independent final mathematical fidelity reviews passed. Root replay: PASS cases=22 pair weights=1453 triple weights=9597 (matching exact expected output), checker SHA-256 3615480f6be304e263311d504ddcb5943f48f64ac989f604f62e789d209b0151. Ten-page PDF compiled and visually reviewed.
