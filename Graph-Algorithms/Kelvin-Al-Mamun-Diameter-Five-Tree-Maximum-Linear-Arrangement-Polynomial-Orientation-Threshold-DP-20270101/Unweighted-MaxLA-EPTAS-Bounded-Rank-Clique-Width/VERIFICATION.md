@@ -1,0 +1,7 @@
+# Verification
+
+Two nonauthor mathematical cold reviews (root and broad) passed the exact frozen A–D proof. Checked: weighted centroid leaf balance and boundary recurrence b′≤b/2+6, removed original leaves, horizontal and vertical rank subadditivity, external-neighborhood types and child-to-parent restriction, exact nonnegative cross product objective, all zero buckets, score and count induction, prefix-position recovery, constants and polynomial bit complexity with parameter-dependent polylog factors absorbed. No finite diagnostic or formal Lean verification claimed.
+
+Primary sources: Al Mamun et al. arXiv:2612.51032v1 Proposition 2 and §XI (block PTAS and tree EPTAS question); predecessor weighted sparse EPTAS immutable d9e4ae121e070a47477da92b0498c51c74b299df; Lampis arXiv:1311.2466v2 geometric rounding and width-dependent approximation schemes; Courcelle–Kanté 2009 balanced rank-width graph expressions primary paper; Hliněný–Oum DOI10.1137/070685920 FPT rank-decomposition construction; Azar–Vainstein ICALP2023 DOI10.4230/LIPIcs.ICALP.2023.13 metric-weight MaxLA randomized approximation. These are prior, not new claims.
+
+Exact current canonical graph algorithms/theory and complexity/TCS folders and index checked at d9e4ae121e070a47477da92b0498c51c74b299df; targeted rolling 90-day and older rank-width/clique-width MaxLA approximation searches found no equivalent. This is a qualified novelty screen, not absolute priority. Exact final fidelity and rendering required before publication.

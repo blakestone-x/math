@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{An EPTAS for maximum linear arrangement on graphs of bounded rank-width}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a deterministic efficient polynomial-time approximation scheme for unrestricted maximum linear arrangement on unweighted graphs of bounded rank-width, hence on graphs of bounded clique-width. The algorithm balances a rank decomposition, classifies vertices by external neighborhoods, and uses geometrically pruned tables of actual block-label counts and arrangement scores. Cross-cut contributions are nonnegative bilinear forms in these counts; multiplicative errors accumulate only with height. An actual permutation is recovered by sorting block labels, with an explicit prefix-displacement estimate. This extends our preceding sparse-class MaxLA EPTAS to classes that can contain arbitrarily dense graphs.
+\end{abstract}
+\section{Statement and prior}
+For a finite simple graph \(G=(V,E)\) of order \(n\), let
+\[
+ M(G)=\max_{p:V\overset{\sim}{\longrightarrow}\{0,\ldots,n-1\}}
+ \sum_{uv\in E}|p(u)-p(v)|.
+\]
+We impose no crossing or projectivity constraint. Al Mamun, Ameen, Sarkar and Islam~\cite{Mamun}, Proposition 2 and Section XI, give a block-count PTAS for trees and ask for an EPTAS. Our earlier work~\cite{Sparse} gives a weighted EPTAS for trees, bounded-treewidth graphs and fixed excluded-minor graph classes. Here the input is unweighted, but its graph class may have arbitrarily large treewidth and density.
+\begin{theorem}\label{main}
+There is a deterministic algorithm which, given a graph of rank-width at most \(w\) and rational \(0<\varepsilon<1\), produces an actual bijective linear arrangement with score at least \((1-\varepsilon)M(G)\) in time
+\[
+ f(w,\varepsilon^{-1})\,\operatorname{poly}(\text{input bit length}),
+\]
+with absolute polynomial exponent. In particular there is an EPTAS on every class of bounded clique-width.
+\end{theorem}
+The geometric rounding of dynamic-programming tables and graph-expression balancing are established tools; see Lampis~\cite{Lampis} and Courcelle--Kant\'e~\cite{CK}. The latter work gives balanced expressions for rank-width and related graph widths. We supply a direct balancing argument and use it with exact external-neighborhood types and nonnegative bilinear scores. Hlin\v{e}n\'y--Oum~\cite{HO} provide an FPT algorithm to construct a rank decomposition of specified width when one exists, so it need not be supplied. The classical inequality \(\operatorname{rw}(G)\le\operatorname{cw}(G)\) gives the clique-width conclusion. Azar--Vainstein~\cite{AV} obtain a randomized approximation scheme for metric weighted MaxLA; adjacency weights of general unweighted simple graphs need not be metrics.
+\section{Balanced partitions and neighborhood types}
+Recall that a rank decomposition is a subcubic tree \(T\) whose leaves are identified bijectively with the vertices of \(G\), such that for each tree-edge cut the rank over \(\mathbb F_2\) of the corresponding bipartite adjacency matrix is at most \(w\). We may suppress redundant degree-two vertices so the tree has \(O(n)\) vertices. The cases \(n\le1\) or \(E=\varnothing\) are trivial; below \(w\ge1\).
+\begin{lemma}\label{bal}
+From a width-\(w\) rank decomposition one can construct, in polynomial time, a binary recursive partition of \(V\) with singleton leaves, height \(O(\log n)\), and cut rank at most \(96w\) at every node.
+\end{lemma}
+\begin{proof}
+Recurse on a connected component \(R\) of the original tree after removal of previously chosen vertices. Its boundary edges are the original tree edges with exactly one endpoint in \(R\); maintain \(b(R)\le12\), initially zero. Ignore components with no original leaves; stop at a component with just one original leaf.
+
+For a nonterminal component choose a weighted centroid \(p\) with weight one at each original leaf in \(R\), zero otherwise. Every component after deleting \(p\) has at most half the original leaves of \(R\). Choose a second centroid \(q\), assigning each tree vertex in \(R\) weight equal to its number of incident boundary edges (if total weight zero, choose \(q=p\)). Every component after deleting \(q\) has at most half the boundary-edge weight. The weighted centroid property follows by moving into a component with more than half the weight until no such component remains.
+
+Remove \(p,q\), possibly equal. Every remaining connected component \(R'\) has at most half the original leaf count of \(R\). Its old boundary edges are incident to vertices of \(R'\), which lies within one component of \(R-q\); hence their number is at most \(b(R)/2\). Its new boundary edges go to \(p,q\), at most six by subcubic degree, giving \(b(R')\le b(R)/2+6\le12\). Any removed centroid that was an original leaf is emitted as a separate singleton. There are at most eight nonempty children (at most six components and two removed leaves). Their leaf sets partition the parent leaf set. Recursion depth is \(O(\log n)\) by halving nonterminal leaf counts. Group the children by a binary tree of constant height, suppressing unary nodes. There are polynomially many nodes and all choices can be computed by tree scans.
+
+For a connected component \(R\), each outside original leaf lies on the outward side of precisely one boundary edge: outside connected components cannot attach twice to \(R\) in a tree. Its leaf set \(X_R\) therefore has cross-cut adjacency matrix equal to a horizontal concatenation of at most \(b(R)\) restrictions of original edge-cut matrices. Its rank is at most \(12w\). A removed singleton has rank at most one. At a binarization node formed by a union of at most eight child sets, each child's adjacency block to the complement of the union is a restriction of its cut matrix. Stack the row blocks vertically: the rank is at most \(96w\). This proves the lemma.
+\end{proof}
+
+For each partition node \(X\subseteq V\), define its types to be equivalence classes of vertices with the same neighbor set in \(V\setminus X\). Since a binary matrix of rank \(r\) has at most \(2^r\) distinct rows, there are at most \(2^{96w}\) types. They can be computed by comparing explicit adjacency bit vectors. At the root there is one type.
+
+If the children \(Y,Z\) partition \(X\), each child type maps to a definite parent type by restricting its external neighborhood to \(V\setminus X\). For a type \(\tau\) in \(Y\) and a type \(\upsilon\) in \(Z\), their Cartesian adjacency block is all zero or all one: vertices of a \(Y\)-type agree on every adjacency into \(Z\), and vertices of a \(Z\)-type agree on every adjacency into \(Y\). Write its common value \(e_{\tau\upsilon}\in\{0,1\}\). This exact class identity is why arbitrary nonuniform edge weights are not included.
+
+\section{Rounded objectives}
+Let \(m=|E|>0\). A uniform random permutation has expected edge length \((n+1)/3\), by summing \(2\sum_{d=1}^{n-1}d(n-d)/(n(n-1))\). Hence
+\begin{equation}\label{mean}
+ M(G)\ge (n+1)m/3.
+\end{equation}
+Put \(k=\lceil100/\varepsilon\rceil\). If \(n<k\), exhaustive permutation search is a parameter-only factorial times a polynomial. Otherwise partition the positions into \(k\) nonempty consecutive bins, with starts \(a_i=\lfloor in/k\rfloor\) for \(0\le i<k\) and desired populations \(b_i=\lfloor(i+1)n/k\rfloor-a_i\). For a labeling \(x:V\to\{0,\ldots,k-1\}\), define
+\[
+ R(x)=\sum_{uv\in E}|a_{x(u)}-a_{x(v)}|.
+\]
+Rounding every position of an optimal permutation to its bin gives a labeling \(x^*\) with exact counts \(b_i\) and
+\begin{equation}\label{rstar}
+ R(x^*)\ge M(G)-4nm/k,
+\end{equation}
+since each position differs from its bin start by at most \(\lceil n/k\rceil\le2n/k\). This is the source discretization principle \cite{Mamun} with a convenient coarse constant.
+
+At node \(X\), an actual labeling has count \(c^X_{\tau,i}\) for type \(\tau\) and bin \(i\), and internal score \(R_X\) summing only edges inside \(X\). A parent count vector is the sum, under the type restriction maps, of the two child vectors. The score of a labeling formed from two child labelings is their internal scores plus the cross score
+\begin{equation}\label{cross}
+ \sum_{\tau,\upsilon,i,j}
+ e_{\tau\upsilon}|a_i-a_j|c^Y_{\tau,i}c^Z_{\upsilon,j}.
+\end{equation}
+All coefficients are nonnegative and each graph edge is counted exactly at its least common ancestor in the partition tree.
+
+\section{Exact witnesses in geometrically pruned tables}
+Let \(H\) be the height counting nodes, so a leaf has height one, and let \(q=1+\gamma\) where \(\gamma=\varepsilon/(100H)\) is rational. Place zero in a separate count bucket and each positive integer \(c\) in the unique half-open interval \([q^j,q^{j+1})\), \(j\ge0\), containing it. Two positive counts in the same bucket differ by at most a factor \(q\) in either direction.
+
+At each node index a table by the bucket tuple of all its type-bin counts. In each bucket tuple retain an actual witness count vector, an exact internal score, and traceback, keeping the candidate with greatest exact internal score. A leaf enumerates all \(k\) choices of label with internal score zero. At an internal node enumerate all pairs of retained states from its two children, compute their exact parent counts and score using \eqref{cross}, and prune the candidates by bucket tuple. Every retained candidate corresponds to an actual labeling, because child sets are disjoint. We do not impose exact capacities at intermediate nodes.
+
+\begin{lemma}\label{ind}
+For every labeling on any node of height \(h\), there exists a retained witness with each count within factors \(q^{-h},q^h\) of that labeling's count, and internal score at least \(q^{-2h}\) times its internal score.
+\end{lemma}
+\begin{proof}
+At a leaf the one-hot counts give distinct bucket tuples (zero is separate) and score is zero. Suppose the claim holds for the children, of height at most \(h-1\). Choose their witnesses for the restrictions of the given labeling. Mapped sums of nonnegative counts obey the same factor bounds \(q^{\pm(h-1)}\), including exact zero counts. Each product in \eqref{cross} is at least \(q^{-2(h-1)}\) times the corresponding product of the given counts. By nonnegative coefficients, this holds for the cross score as a whole. The two retained internal scores satisfy the same lower factor. Thus their joined candidate has score at least \(q^{-2(h-1)}\) times the target internal score. If this candidate is replaced within its bucket tuple, the new exact score is no smaller, while each count changes by at most another factor \(q\). This gives the count bound \(q^{\pm h}\) and the stated score bound. Induction completes the proof.
+\end{proof}
+
+In particular the root has a retained witness for \(x^*\) whose counts \(c_i\) lie in \([q^{-H}b_i,q^H b_i]\) and whose exact score is at least \(q^{-2H}R(x^*)\). Select the greatest exact score among root states satisfying these explicit bounds, and recover its labeling. There is at least one such state. We emphasize that exact score dominance alone would not justify pruning with altered counts; formula \eqref{cross} and the height-dependent factors supply the missing control.
+
+\section{Permutation recovery and approximation ratio}
+Let \(\theta=q^H-1\le e^{\varepsilon/100}-1\le\varepsilon/40\). The root population bounds imply \(|c_i-b_i|\le\theta b_i\). Order the vertices by bin label, breaking ties arbitrarily. This is a genuine permutation, even though its resulting bin populations need not be the desired \(b_i\). The true start of bin \(i\) is \(\sum_{j<i}c_j\), differing from \(a_i=\sum_{j<i}b_j\) by at most \(\theta n\). Its width satisfies \(c_i\le(1+\theta)\lceil n/k\rceil\le4n/k\). Consequently each vertex differs from its intended rounded representative by at most \(\theta n+4n/k\); the recovered objective differs from the witness rounded score by at most \((2\theta+8/k)nm\).
+
+Using \((1+\gamma)^{-2H}\ge1-2H\gamma=1-\varepsilon/50\), Lemma \ref{ind} and \eqref{rstar} imply the returned arrangement has score at least
+\[
+ q^{-2H}(M(G)-4nm/k)-(2\theta+8/k)nm
+ \ge (1-\varepsilon/50)M(G)-(12/k+2\theta)nm.
+\]
+Here \(12/k+2\theta\le0.17\varepsilon\), and \(nm\le3M(G)\) by \eqref{mean}. Thus the loss is at most \(0.53\varepsilon M(G)\), in particular at most \(\varepsilon M(G)\). No individual high-degree vertex is moved to repair a label count; the objective error is controlled by prefix displacement of all sorted positions.
+
+\section{Complexity and scope}
+There are \(O(1+\log n/\gamma)=O((1+\log n)^2/\varepsilon)\) buckets, as \(H=O(\log n)\). The dimension of any bucket tuple is at most \(k2^{96w}\), so the table size is at most
+\[
+ \left[O((1+\log n)^2/\varepsilon)\right]^{k2^{96w}}.
+\]
+A join takes at most the square of this number of candidates, each processed in parameter-dependent time times a fixed polynomial in the input. Actual counts are at most \(n\) and scores at most \(n^3\). Rational bucket endpoints \(q^j\) are compared exactly; \(j=O(\log n/\gamma)\), so their numerator and denominator bit lengths are bounded by this number times a polynomial in the input bit length. The same applies to the root tolerances. All arithmetic is exact. The partition and type computations are polynomial.
+
+A power of \(\log n\) with parameter-dependent exponent can be absorbed into one extra power of \(n\) and a parameter-only constant: \((\log n)^a\le(a/e)^a n\) for \(a>0\). This gives the fixed polynomial exponent claimed. A width-\(w\) rank decomposition can be computed by the FPT theorem of Hlin\v{e}n\'y--Oum~\cite{HO}; if the rank-width itself is unknown one can test successive widths until success. This completes Theorem \ref{main}.
+
+This extension applies to unweighted graphs of bounded rank-width or clique-width, not arbitrary weighted graphs of bounded clique-width. It is complementary to the weighted sparse-class EPTAS \cite{Sparse}. Neither geometric table rounding nor balanced graph expressions are asserted new; the contribution is the combination of neighborhood-type counts, nonnegative cross-score control and exact permutation recovery for this global layout objective. Targeted recent and older prior searches did not locate an equivalent theorem; no absolute priority or external acceptance is asserted.
+\begin{thebibliography}{9}
+\bibitem{Mamun} S. M. Abdulla Al Mamun, M. R. Ameen, T. Sarkar and A. Islam, \emph{Maximum Linear Arrangement Is NP-Complete on Trees of Diameter Six}, arXiv:2612.51032v1, December 31, 2026. \url{https://arxiv.org/abs/2612.51032v1}.
+\bibitem{Sparse} Kelvin Research, \emph{Weighted maximum linear arrangement: an EPTAS on bounded treewidth and fixed excluded-minor classes}, January 1, 2027. \href{https://github.com/blakestone-x/math/tree/d9e4ae121e070a47477da92b0498c51c74b299df/Graph-Algorithms/Kelvin-Al-Mamun-Diameter-Five-Tree-Maximum-Linear-Arrangement-Polynomial-Orientation-Threshold-DP-20270101/Weighted-MaxLA-EPTAS-Bounded-Treewidth-Fixed-Minor-Excluded}{Immutable repository version}.
+\bibitem{Lampis} M. Lampis, \emph{Parameterized approximation schemes using graph widths}, arXiv:1311.2466v2 (2014). \url{https://arxiv.org/abs/1311.2466v2}.
+\bibitem{CK} B. Courcelle and M. M. Kant\'e, \emph{Graph operations characterizing rank-width and balanced graph expressions}, Discrete Applied Mathematics 157 (2009), 627--640. \url{https://www.labri.fr/perso/courcell/Textes1/BC-Kante\%282009\%29.pdf}.
+\bibitem{HO} P. Hlin\v{e}n\'y and S. Oum, \emph{Finding branch-decompositions and rank-decompositions}, SIAM Journal on Computing 38 (2008), 1012--1032. \url{https://doi.org/10.1137/070685920}.
+\bibitem{AV} Y. Azar and D. Vainstein, \emph{Multi layer peeling for linear arrangement and hierarchical clustering}, ICALP 2023, LIPIcs 261, 13:1--13:18. \url{https://doi.org/10.4230/LIPIcs.ICALP.2023.13}.
+\end{thebibliography}
+\end{document}
+
