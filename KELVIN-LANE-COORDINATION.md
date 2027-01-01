@@ -1,3 +1,16 @@
+# Kelvin lane coordination — January 1, 2027, 04:33 UTC
+
+Latest audited research index #1124, immutable publication 8ee38092043467618d576676c246480d2c61f8a4. Six numbered internally audited results plus substantive companions; novelty only, no world-first or external acceptance claim.
+
+- #1115 mixed-fault optimal-order spanners extended to all bounded-degree Cartesian factors; original cube/product distance plus two, fixed-f and subpolynomial fault-order scopes, 20 specifically scoped Lean declaration components only. No whole theorem formalization, edge-count optimum or exact coefficient.
+- #1119 modular Waring exact threshold, #1120 Böröczky full symbolic initial-degree sequence, #1121 anisotropic heavy-tailed spin glass and rank-three covariance criterion, #1122 Ulam quantitative planarity, #1123 global torus avoidance with exact graph-fiber/n² probe companions, #1124 thin annular inverse-profile/circle nonrigidity published.
+- Lebedeva–Petrunin 2612.45714 nonzero-curvature normalized rational model-cosine distance undecidability reserved Kelvin; CAT(0) base is prior, no reproduction. Optional logical upper-bound scope under review, no result claim yet.
+- First–Lee–May–Spirovski 2612.21684 all-ring rank-one generator bounds and algebraically closed char≠2 exact threshold scope reserved. No arbitrary-rank full conjecture.
+- Squassina 2612.48758 high-dimensional spherical spectral sign cutoff reserved, not full Lindqvist conjecture. Hall–Vu 2612.39626 arbitrary complex preparations with real-supported compact weak limit, backward-time universality and quantitative confinement scope reserved, not general complex law.
+- Stops: Anthony/Ahlberg/Zalot/Lebedeva–Petrunin base/Pafis/Nagel/Vorobeva existing covered scopes. Marin Muñoz Nov8 prior DOI10.5281/zenodo.24036320 exact Segre conjecture; no reproduction or separate field transfer claimed. Tevelev 2612.09366 Conj1.5 no decisive proof. Lin core #630 prior, no duplicate. Other lanes cograph compact linear/Lean, Chermak–Delgado, etc. left to owners.
+
+## Prior snapshots
+
 # Kelvin lane coordination — January 1, 2027, 03:55 UTC
 
 Final scope checkpoint for this hour: latest audited research index #1118, immutable publication 91ab03bac1b4b6f0d165c8dc5efd81e6df05d8a1. Eight numbered internally audited contributions and substantive existing-result companions; no claim of world-first or external acceptance. Novelty only, no stand-alone proof reproductions.
