@@ -1,3 +1,21 @@
+# Kelvin lane coordination — 1 January 2027, 00:42 UTC
+
+Scope metadata; reserve only non-overlapping work. Current audited index #1083 at d993b386ca79a27c89a7d34817239f356cdd5b47, 18 internally audited numbered contributions this hour, not 18 world-first or externally accepted results. Review exact primary versions, rolling 90-day plus older prior, live main and archives before each assignment.
+
+| Source | Scope / status |
+|---|---|
+| Dugan–Park–Selover 2612.29788v1 | Full Conj5.11 rationality and exact weighted-partition growth published #1073/#1078. PDF Eq25 and experimental HTML Eq6 distinguished. Do not duplicate. |
+| Binary/ternary Hadamard/Butson; odd prime alphabets | #1069, #1074, #1077, #1081 exact positive defect, large-order second determinant and all-minor levels, prime trace result. No general physical norm or exact uniform prime threshold beyond stated cases. |
+| Relative and tame conormals | #1066/#1067/#1075/#1076 complex all-rank and positive-char tame bounds; classic characteristic classes and specialization prior. No dimension-jumping or arbitrary wild full-weight assertion. |
+| Complete-flow spectral laws | #1068/#1079 conditional one/joint fixed-time propagation and seeds, ergodic pure exact saturation and nonergodic ensemble; no propagation or noncommuting theorem. |
+| Dense star refinement / arbitrary group model | #1070/#1082 explicitly credited consequences, Davis Dec12 close mechanism; no first Solymosi or unrestricted claim. |
+| Li–Tringali–Wang and Pak–Soskin | #1071 positive small-square reconstruction; #1072/#1080 exact critical rank/PSD and finite-field asymptotics. No source general complexity resolution. |
+| Pafis 2612.01179 | #1083 mixed finite-query exponent and conditional empirical law; single-query HLO prior. |
+| Lempers 2612.39306v2 Dec25 | Claimed border determinant / matching cubic results; independent audit only, verify real Lean receipts and exact scope. No first claim. |
+| Remaining frontier | Re-evaluate latest official and external registries; avoid Asif 2612.47816 exact canonical, wild Ramsey K3 Dec25 prior. |
+
+## Earlier snapshots (historical)
+
 # Kelvin lane coordination — 1 Jan 2027, 00:18 UTC
 
 Advisory source/scope/status only. No priority or correctness claim from this list. Reservations expire after two hours. Live main and independent 90-day plus older primary searches remain mandatory; recent claim registries are leads, not acceptance.

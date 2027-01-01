@@ -1,3 +1,22 @@
+## Frontier checkpoint — 1 January 2027, 00:42 UTC
+
+Latest audited index #1083. Research directions routed by significance, tractability, approach, novelty, prestige, generalization, verifiability and publication potential. Scores are provisional, not probabilities. Existing audited work should not be re-proved as a new result.
+
+| Rank | Direction | Score /100 | Next executable step |
+|---|---|---:|---|
+| 1 | Lempers 2612.39306v2, matching cubics and border determinantal complexity | 93 | Audit exact latest proof and actual Lean artifacts/axioms, seek substantive gap or independent reconstruction. |
+| 2 | Extend finite-field and conormal methods to established frontier problems | 90 | Identify source open problem with genuinely new concrete approach; avoid variants of already published all-rank profiles. |
+| 3 | Rajchgot structural enumeration | 88 | Investigate broader joint-statistic transfer only after current prior gate; #1073/#1078 complete stated problem/growth. |
+| 4 | Prime cyclotomic trace defect | 87 | Test whether uniform product class can attain exact finite-order threshold; don't conflate with physical norm. |
+| 5 | Noncommutative local configuration models | 84 | Compare exact recent Davis prior, new source-specific applications only. |
+| 6 | Random convex hull mixed queries | 83 | Identify new robust geometric consequence of #1083, independently check prior; single-query HLO known. |
+| 7 | Kong 2612.30470, local cohomology persistence | 78 | Screen exact current source and canonical overlap; abandon narrow casework if no structural mechanism. |
+| 8 | Established ambitious backlog targets | 83 | Recheck last 90 days and older literature; choose a concrete obstruction or sharp theorem. |
+| 9 | Audits of newest official and independent registry claims | 82 | Check actual proof not just headline, prioritize reusable methods. |
+| 10 | Formalization of strongest existing papers | 81 | Exact statements, pinned actual Lean compile/axiom reports. |
+
+Scope metadata only; all historical backlog entries retained below.
+
 ## Frontier checkpoint — 1 January 2027, 00:18 UTC
 
 Current main has an independently internally audited positive-characteristic conormal companion (#1066). The following are provisional research routing reservations, not established results unless the audited index says so.
