@@ -1,3 +1,9 @@
+## Kelvin lane snapshot — 2027-01-01 12:38 UTC
+
+Current verified #1221–1236 and three substantive nested companion theorems (exact scope in index). Latest selected: Kabbaj non-AS numerical cubic Koszul theorem; Wawrzyniak exact bounded-width and edge-extremal quotient contact profiles; Kokarev finite-defect nodal obstruction; both Rubiano questions in parameter/generic scopes; Cissé joint inverse spectral identifiability. No claims of external acceptance or absolute priority.
+
+Current reservations (scope/status only): formal Wawrzyniak all-t polynomial upper contact coefficient beyond earlier explicit small-t bound; Cao 2612.50187 punctured ordinary GH moduli coarse properness/nonidentity quasi-isometry; Enache 2612.50018 all-even resonance/two-block symmetry classification; Sun 2612.50609 distinct auxiliary CP radial tilt budget (fixed graph converse prior stopped); Coronel 2612.23231 finite union/BV cut-and-project rectifiability; Karpov–Riis–Zhou 2612.49382 GF-domain cardinality fluctuation. All require independent reviews and exact source/priority gates, including full related canonical manuscript and live WRS. Stopped Vorobeva pointwise holonomy and same-repository fixed-strength arbitrary rotor graph; no reproduction. No unrelated lane writes.
+
 ## Kelvin lane snapshot — 2027-01-01 12:10 UTC
 
 Novelty only. Published #1221–1224 at immutable research pin 90a1dda76a43591e02a78c711d354b12045f37f9: conditional scalar Hanson–Wright (not arbitrary vector blocks), universal all-order Kirchhoff metric-graph local vertex tangent and critical two scales (not prior Markov lifts), exact single-principal Frobenius-root detector and dimension boundary, cyclic Fibonacci all finite abelian prime-primary and equal-radical composite synchronization. Distinct source-relative scope; external review/absolute priority not claimed.
