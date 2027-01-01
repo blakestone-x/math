@@ -18,3 +18,7 @@ This resolves particular fractional cases of Goudon's numerical-only obstruction
 - [He primary prior](https://worldresearchstate.com/research/papers/WRS-P013606/v/1/paper.pdf)
 
 Run each checker with Python 3. No external dependencies or numerical optimizer are required.
+
+## All higher dimensions by a transverse Poisson lift
+
+[Read structural lift](Transverse-Poisson-Lift-All-Higher-Dimensions/README.md): Transverse Poisson lift: any strict fractional Barenblatt exterior failure with base m−2s>1 gives one in EVERY higher dimension at the same s, with smooth strictly positive physical/Fourier angular factors and rational polynomial option. Hence every N≥7 fails sufficiency on one common open s-interval around 3/4; fixed shape/smoothing works on compact subinterval per N. Exact normalized marginal, distributional positive continuous Fourier convolution, monotone elongated support and angular smoothing; prior He endpoint, Goudon numerical and N7 rational certificate credited. Dual independent math and exact fidelity PASS; no claim all s or arbitrary support.
