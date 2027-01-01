@@ -4,6 +4,8 @@
 
 [Paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Proof audit and source review](audit.md) · [Checks](check.py) · [Output](results.txt)
 
+**[Follow-up on Question 1](../Chermak-Delgado-Divisor-Bound-20261231/README.md)** · The [divisor paper](../Chermak-Delgado-Divisor-Bound-20261231/manuscript.pdf) now covers all finite groups apart from the quaternion exception and classifies nonnilpotent equality. Its [audit](../Chermak-Delgado-Divisor-Bound-20261231/audit.md) revisits the Question 3 proof and records the new checks. The scope below describes this earlier release.
+
 ## Answer to Question 3
 
 **Yes.** Let $\delta(G)$ count the individual subgroups outside the Chermak–Delgado lattice of the finite group $G$. Theorem 1.1 proves the stronger inequality
