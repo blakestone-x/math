@@ -1,0 +1,8 @@
+# Zero-popularity deletion with a simple but imprimitive Perron value
+A nested companion to the [strict-dominance theorem](https://github.com/blakestone-x/math/tree/be29a38fc202dc665dc1523ec13baa5f7dada013/Combinatorics/Kelvin-Kleiner-Zero-Popularity-Deletion-Width-Six-Pure-Factorial-Growth-Positive-Retained-Fraction-20270101/Simple-Dominant-Transfer-Zero-Pattern-Core-Pressure-Independent-End-Laws).
+
+The full consecutive-rank-pattern transfer is required to have a positive algebraically simple spectral radius, not necessarily strict dominance in modulus. We prove that simultaneous deletion of zero-popularity labels preserves the peripheral spectrum and joint analytic surviving-pattern pressure. On each window-count residue modulo the period there is a strictly positive retained fraction, an exponentially integrable limiting low-count law, and exponential TV convergence of the marked endpoint strings to an explicit shared-phase mixture. A width-six example shows why conditional independence cannot in general be strengthened to unconditional independence. For cyclic position-indexed permutations the deleted fraction is exponentially small along multiples of the common period; other residues have only a subleading absolute count bound.
+
+Classical positive-operator and periodic transfer theory, weighted enumeration, the sign-DAG bridge mechanism, the cyclic trace identity, and He’s prior rate/mean preservation are explicitly credited. No first discovery of those tools is claimed. No assertion is made for nonsimple Perron values or several equally critical components.
+
+[Complete manuscript (PDF)](paper.pdf) · [Editable TeX](paper.tex) · [Verification](VERIFICATION.md). External review pending.
