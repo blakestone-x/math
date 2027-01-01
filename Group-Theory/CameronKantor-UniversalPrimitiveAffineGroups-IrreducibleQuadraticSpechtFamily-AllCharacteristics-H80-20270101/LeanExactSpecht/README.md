@@ -1,0 +1,9 @@
+# H80 exact quadratic Specht module theorem
+
+[Immutable manuscript](https://github.com/blakestone-x/math/blob/c6529acdf12259dc089299d4e6238ddfcb440174/Group-Theory/CameronKantor-UniversalPrimitiveAffineGroups-IrreducibleQuadraticSpechtFamily-AllCharacteristics-H80-20270101/paper.md), Sections 2–3 and Theorem 2's module assertions.
+
+The formal model is the actual unordered off-diagonal pair space (Mathlib Sym2), with literal four-term polytabloids and their linear span. It proves the orthogonal complement is exactly the affine-pair arrays, the row-sum and total-sum constraints characterize the Specht space, and the explicit row and total formulas. A normalized gauge parametrization gives orthogonal dimension n and Specht dimension n(n−3)/2. The radical is zero precisely for the stated odd-characteristic and characteristic-two residues. The actual relabeling action preserves the span and radical. The double transposition operator has the rank-one polytabloid action, so the module is irreducible iff its radical is zero for n≥6. A direct support argument proves faithfulness already for n≥5. The relabeling action is bundled as an actual homomorphism from Equiv.Perm (Fin n) into linear automorphisms of the Specht subspace.
+
+Main conclusions: H80.specht_dim_closed, H80.irreducible_odd_prime, H80.irreducible_characteristic_two, H80.actual_representation_faithful. This is the exact module-theoretic content of Theorem 2, independently reconstructed without modular representation classification. The classical affine primitivity equivalence and the integral universal graph-stabilizer construction (Theorem 1) remain prose-only here. No assertion about ordinary affine primitivity over proper extension fields.
+
+Build with MATHLIB_ROOT at a090f46da78e9af11fee348cd7ee47bf8dd219d2 and LEAN_BIN Lean 4.30.0-rc1. All twelve modules and 97 named declarations (including the explicit edge Fintype instance) are compiled and separately fresh-import checked.
