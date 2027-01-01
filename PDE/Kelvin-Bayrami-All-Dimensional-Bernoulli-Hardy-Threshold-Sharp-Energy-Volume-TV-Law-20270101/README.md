@@ -15,3 +15,7 @@ Independent mathematical review passed. External peer review and priority certif
 
 
 [Read manuscript PDF](paper.pdf).
+
+
+## Planar companion
+[Complete two-dimensional half-wave threshold, energy, volume and weighted probability law](Complete-Planar-Half-Wave-Threshold-Volume-Cosine-Squared-Law/README.md): zero critical threshold, distinct exponential scale and cosine-squared logarithmic concentration law.
