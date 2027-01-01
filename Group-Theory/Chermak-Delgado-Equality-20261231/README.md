@@ -8,6 +8,20 @@ For a finite group $G$ of order $n$, let $\delta(G)$ count individual subgroups 
 
 **The paper classifies all finite groups through excess four.** Section 10 also gives the complete lists for exactly seven, eight and nine omissions. The proofs apply at arbitrarily large orders. They are research results pending independent review.
 
+## Exact minimum for noncyclic prime-power groups
+
+[New paper](minimum.pdf) · [LaTeX](minimum.tex) · [Referee checklist and priority comparison](minimum-audit.md) · [Minimum test](minimum.txt) · [Partition test](packets.txt)
+
+Theorem 1.1 gives the following proposed sharp result, with uniqueness up to isomorphism.
+
+| Order | Minimum deficit | Minimizer |
+| --- | --- | --- |
+| $p^2$ | $p+2$ | $C_p^2$ |
+| $8$ | $1$ | $Q_8$ |
+| $p^a$ with $a\ge3$ and $p^a\ne8$ | $(a-2)(p+1)$ | $C_{p^{a-1}}\rtimes C_p$ with action by $1+p^{a-2}$ |
+
+In the last row the minimum excess over the cyclic value is $p(a-2)-2$. Proposition 4.1 counts omitted cyclic groups by partitioning elements according to the subgroup they generate together with a fixed cyclic maximizer. This sharpens the earlier growth estimate below. The minimum test covers 59,390 records, including every group of order 256. The proof is independent of the finite tests and awaits external review.
+
 ## Which groups tie the cyclic group?
 
 **Exactly the cyclic groups and $Q_8\times C_q$ for odd primes $q$.** At order eight the cyclic deficit is three and the exceptional minimum is one, attained only by $Q_8$. At orders $8q$ with $q$ an odd prime the two minimizers are $C_{8q}$ and $Q_8\times C_q$. At every other order the cyclic group alone minimizes the deficit.
@@ -88,4 +102,4 @@ echo 'START:=343;; STOP:=343;; Read("screen.g");' | gap -q -A -b -T --quitonbrea
 diff -u screen-343.txt actual-343.txt
 ~~~
 
-The [audit](audit.md) explains the output columns, the failed test and its repair. The strongest remaining structural question asks for the minimum of $g(P)$ among noncyclic groups of each fixed order $p^a$. Theorem 8.1 supplies a lower bound. The exact answer is not known here for general $a$. The main verification targets are the cyclic-factor proof at orders $p^t$ with $t\ge3$ and the weighted quotient count.
+The [audit](audit.md) explains the output columns, the failed test and its repair.
