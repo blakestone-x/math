@@ -1,0 +1,9 @@
+# Universal vertex tangent fields and two critical scales for intrinsic Gaussian fields on metric graphs
+
+Source: Bolin–Cordeiro–Simas–Wallin, [arXiv:2612.00214v1](https://arxiv.org/abs/2612.00214v1). For every α>1/2, the highest admissible derivative of the intrinsic Kirchhoff Gaussian field has an explicit universal tangent at each fixed vertex. For noncritical orders, the incident-ray covariance splits into even/odd reflected fractional Brownian modes. At half-integer orders, two scattering eigenspaces have different scales, ε√log(1/ε) and ε. The latter includes a critical logarithmic-covariance process and can be the only scale at a degree-one leaf. The results include sharp supremal pointwise Hölder exponents, failure of pointwise Lipschitz regularity at all critical endpoints including such leaves, stable functional convergence, independent tangents at distinct fixed points, and the same laws for proper-mass Whittle–Matérn fields.
+
+The [earlier same-source Markov representative classification](https://github.com/blakestone-x/math/blob/8cc03da74a9dacae999d1365e67e6ef2c56e5888/Probability/BolinCordeiroSimasWallin-IntrinsicMetricGraphGaussian-AllMarkovRepresentativeClassification-20261230/manuscript.tex) is distinct and fully credited, including its local heat-kernel method. The exact logarithmic sub-fractional covariance is classical [Bojdecki–Gorostiza–Talarczyk (2007)](https://doi.org/10.1214/ECP.v12-1272); it is its simultaneous metric-graph tangent realization that is established here. KPS heat walks, source regularity and prior bridge theory are credited. No external priority claim, no arbitrary vertex conditions, and no global exact uniform modulus.
+
+[Manuscript source](paper.tex) · [Verification](VERIFICATION.md)
+
+[PDF](paper.pdf) · [Editable LaTeX](paper.tex) · [Verification](VERIFICATION.md)

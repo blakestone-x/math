@@ -1,0 +1,11 @@
+# Verification
+
+Analytical proof, not machine-formalized. Independently reconstructed/cold reviewed by two nonauthors and an additional independent root review. All A–F scopes passed: local walk remainder with derivative estimates and zero-mode treatment; all integer derivative orders and Gamma integration by parts at both endpoints; noncritical covariance constants and even/odd reflection; critical two-scale constants and leaf rank; functional tightness and stable Gaussian independence at fixed distinct vertices; the exact projected dyadic covariance argument excluding critical leaf pointwise Lipschitz regularity; proper-mass coupling transfer. Bibliography separately checked, including primary source Theorems 4.1–4.7 and Corollary 4.8, KPS Corollary 3.4 and Eq. (2.24), and BGT's exact prior critical logarithmic covariance.
+
+Direct canonical check at 8cc03da74a9dacae999d1365e67e6ef2c56e5888: earlier same-source Markov-lift paper read in exact 27,009-byte manuscript, including local interior heat walk estimate in the nonlocal precision proof. No reproduction of its theorem or attribution of its method as new. Rolling 90-day and older source search checked related Whittle–Matérn construction, inference, bridge and distance work; no claim of exhaustive external priority. All statements use fixed finite compact Kirchhoff graphs. No formalization, external validation, or LIL/uniform modulus claim.
+
+An author-side floating-point spectral diagnostic on equilateral stars evaluated 72 truncated covariance cases (3 residual orders, 2 scattering sectors, 4 derivative orders with repeated parity, 3 scales; 500,000 terms per case). These agree with the predicted scale behavior; the finite-sum slow convergence at the critical minus scale is expected. This is not proof, and no numerical precision or exact enumeration is claimed.
+
+The final TeX, README and verification notes passed two independent nonauthor mathematical fidelity checks.
+
+Release gate, 2027-01-01 12:07 UTC: latest primary arXiv abstract directly checked (v1 unchanged); focused Oct 3–Jan 1 and earlier literature reviewed; live canonical main 1a2bd910de3af87b51f09f9566591b9e17152013 recent actual commits and untruncated relevant category trees checked. The search does not certify absolute priority. PDF compiled twice; all 10 rendered pages inspected.
