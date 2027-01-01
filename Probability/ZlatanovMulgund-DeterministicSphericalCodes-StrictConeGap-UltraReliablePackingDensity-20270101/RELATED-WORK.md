@@ -1,0 +1,7 @@
+# Sources and immutable companions
+
+- Zlatanov, arXiv:2607.14768v2, Theorem 3, Proposition 3 and §VI: https://arxiv.org/html/2607.14768v2 . Actual source explicitly distinguishes the achievable-versus-converse gap from demonstrated coding loss. This paper concerns the deterministic optimum and proves strict unattainability of the circular-cone converse in the fixed-dimensional critical scaling.
+- Mulgund CDF critical phase: https://github.com/blakestone-x/math/tree/9264cbc0d1a717953c3ebd8d4a18a74ac77e454a/Probability/Mulgund-RankConstrainedGaussianMaxima-FixedDimensionMovingThresholdPhase-20270101
+- Mulgund joint-energy exponential moments / overloaded AWGN phase: https://github.com/blakestone-x/math/tree/9264cbc0d1a717953c3ebd8d4a18a74ac77e454a/Probability/Mulgund-RankConstrainedGaussianExponentialMoments-OverloadedAWGN-AllEnergyPhase-SharpJointErrorExponent-20270101
+- Strict deterministic-versus-iid critical gap and exact fixed-error constants: https://github.com/blakestone-x/math/tree/9264cbc0d1a717953c3ebd8d4a18a74ac77e454a/Probability/ZlatanovMulgund-DeterministicSphericalCode-StrictCriticalRandomGap-FixedErrorExactConstants-20270101
+- Classical finite-dimensional infinite-constellation sphere converse: Ingber–Zamir–Feder, arXiv:1103.0171v3 Eq.(25), §IV-D, explicitly credited. The new result is the quantitative strict deterministic cone deficit and ultra-reliable packing-density correction; no first ordinary sphere converse or finite-size optimizer classification.
