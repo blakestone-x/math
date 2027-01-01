@@ -277,3 +277,28 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 **Prerequisites/prior.** Linz residual sections and heavy-center lemmas, classical Frankl matching theorem, earlier degree HM for t=1. Need pointwise cross-intersection and uniform matching certificate.
 
 **Failure modes.** Unrestricted linear-range degree theorem remains open; cannot turn a small-cover linear bound into all-family statement. Equality is containment, not automatically equality of families.
+
+## CENT-06 — Lift-integral class partitions and scalar cancellation
+**Verified input/output.** An ordinary character class-pair partition becomes a projective theorem by working in a finite scalar central extension, choosing a smaller cyclic multiplier group whose orbit lifts as an actual subgroup, then bounding stabilizers in the quotient. [Projective Wilde and relative character-order proof](https://github.com/blakestone-x/math/blob/ede3ce880b6620c8201ba806e93a0ad09e488151/Group-Theory/Kelvin-Wilde-Projective-Character-Malle-Navarro-Tiep-Strong-Relative-Order-Divisibility-20270101/paper.tex).
+
+**Dictionary.** Nonzero projective trace → regular lift class with no scalar ambiguity; cyclic quotient automorphism → lift via geometric sums and p-adic valuation; class-pair product → integral group-ring coefficient; mismatch of projected intersection lifts → nontrivial central scalar in subgroup, annihilating invariant trace. Relative normal-subgroup versions → Clifford multiplicity-space projective representation.
+
+**Prerequisites and credited tools.** Lee Tae Young's ordinary Wilde class partition, Wilde rational sections and cyclotomic trace, classical Clifford theory. Finite complex scalar kernel acts faithfully; do not assume module faithfulness or ordinary lift order equals quotient order without normalization.
+
+**Failure modes.** A projective trace can vanish on a nonregular class; equality of projected intersection and true intersection fails without scalar cancellation. No modular/Brauer version follows automatically. For other class-sum divisibility arguments, find the precise subgroup lift and cancellation mechanism before transferring.
+
+## INV-07 — Active spectral calibration followed by harmonic inversion
+**Verified input/output.** A shifted transverse oscillator and an independent localized longitudinal well isolate an effective translated average of a convex homogeneous cubic boundary jet; one fixed displacement radius and angular directions determine it. [Exact reconstruction and sharp stability](https://github.com/blakestone-x/math/blob/285a1fb4cba5ba40dcc7be01ac38c89cb1914996/PDE/Kelvin-Nguyen-Stancu-Fundamental-Gap-Convex-Potential-Equality-Calibrated-Diameter-Needle-Weighted-Rigidity-20270101/Boundary-Contact-Critical-Cubic-Soft-Confinement-Scalar-Spectrum/Convex-Hard-Wall-Inverse-Design-Exact-Potential-Class/Single-Displaced-Trap-Radius-Cubic-Wall-Reconstruction/paper.tex).
+
+**Dictionary.** Gap-separated fast transverse mode → scalar effective observable; known localized gate → ground-energy difference becomes a point evaluation after ordered limits; zonal convolution → harmonic multipliers; multiplier tail → truncation modulus; interior slack of convex class → high-frequency admissible indistinguishable pair.
+
+**Prerequisites and credited tools.** Earlier cubic-wall form proof, classical Bessel/Funk–Hecke and directional mixture inversion (Kim–Koo), Sobolev embedding. Fixed displacement, bounded comparable walls, full angles for stability, strict slacks for lower bound.
+
+**Failure modes.** Centered even traps lose odd parts; a spectral gap alone does not ensure a useful inverse condition number. Sequential limits cannot be interchanged without uniform estimates; no raw finite-confinement noise claim. For another effective model, search for a symmetry-breaking probe and a calibration family before claiming passive uniqueness.
+
+## VAR-08 — Compactness, weighted square completion, and anisotropic recovery
+**Verified input/output.** For conducting angular patches of vanishing area, spectral gap decomposition and second-moment matrix bounds give exact axis-concentrated high coefficients and sharp reciprocal ratio d−1. [Heat-flux proof](https://github.com/blakestone-x/math/blob/1e68dd6856609b32949b3d6cb8a7cc773d5a2a41/Mathematical-Physics/Kelvin-Wu-Wei-Heat-Flux-Singularities-Angular-Moments-Sharp-Reciprocal-Needle-Asymptotics-All-Dimensions-20270101/paper.tex).
+
+**Dictionary.** Vanishing measure → weak masked gradients recover bulk limit; low eigenspace moment matrix → directional contrast bounds; complete square on high-mode correction → reciprocal energy limit; thin-patch recovery → sharpness. The planar taper construction is prior Capdeboscq–Vogelius 2006; new matched spherical energy/mass law is the transfer.
+
+**Failure modes.** Contrast must stay fixed in this theorem; vanishing area alone is not axial concentration, and diffuse patches need moment-dependent bounds. Local singular mode does not imply its excitation by prescribed loading.

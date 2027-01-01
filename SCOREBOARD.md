@@ -1,5 +1,11 @@
 # Proof fleet scoreboard
 
+**[Projective Wilde and strong relative divisibility](Group-Theory/Kelvin-Wilde-Projective-Character-Malle-Navarro-Tiep-Strong-Relative-Order-Divisibility-20270101/README.md)** · 1 January 2027. All finite groups and irreducible complex projective representations; extends Lee's ordinary theorem and resolves strong relative Malle–Navarro–Tiep law. Two independent mathematical and manuscript fidelity audits passed, no external review or absolute priority claim.
+
+**[Quantum cubic-wall reconstruction](PDE/Kelvin-Nguyen-Stancu-Fundamental-Gap-Convex-Potential-Equality-Calibrated-Diameter-Needle-Weighted-Rigidity-20270101/Boundary-Contact-Critical-Cubic-Soft-Confinement-Scalar-Spectrum/Convex-Hard-Wall-Inverse-Design-Exact-Potential-Class/Single-Displaced-Trap-Radius-Cubic-Wall-Reconstruction/README.md)** · 1 January 2027. Full angular jet from fixed displaced-radius calibrated ground energies and sharp nondegenerate convex Sobolev inverse stability. Dual internal review; no finite-confinement noise claim.
+
+**[Heat-flux and Cholesky sharp obstructions](Mathematical-Physics/Kelvin-Wu-Wei-Heat-Flux-Singularities-Angular-Moments-Sharp-Reciprocal-Needle-Asymptotics-All-Dimensions-20270101/README.md)** · 1 January 2027. Sharp reciprocal needle exponent in all dimensions; [Cholesky optimizer open-basin failure](Information-Geometry/Kelvin-Bhaya-Mirandola-Verdun-Cholesky-Affine-Hessian-Conformal-Obstruction-20270101/Open-Basin-Suboptimal-Boundary-GGD-Strongly-Convex-SPD-Target/README.md) despite strong convexity and no chart exit. Independently checked.
+
 **[Six pattern inequalities for rows 32–37](Golden-permutation-patterns/rows-32-37-side-inequalities/README.md)** · 1 January 2027. All 72 finite cases hold. A direct rank calculation and a cut identity give short checks of two difficult counts. Inserting 38 between 25 and 4 beats twice the row-37 score by 1,573,255,987 with the empty pattern included.
 
 **[A245211 at 175 prime factors in Lean](A245211/squarefree-175-lean/README.md)** · 1 January 2027. A finite potential bound forces a residue that splits the search into two walks. Lean verifies that the two sides have disjoint keys. The theorem works without any hypothesis on the residues of the multipliers modulo 3.
