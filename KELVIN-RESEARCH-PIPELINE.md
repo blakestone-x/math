@@ -33,7 +33,7 @@ Workers can rotate among independent targets. Do not invent work to fill slots; 
 
 ## 3. Proof-mechanism bank
 
-For each substantial verified theorem, add a compact reusable card to the existing lane index or a linked research packet:
+For each substantial verified theorem, add a compact reusable card to the [proof-mechanism bank](KELVIN-PROOF-MECHANISMS.md), existing lane index, or a linked research packet:
 
 - The precise input class and output.
 - Key invariant, transform or certificate; exact proof dependencies and immutable source links.
