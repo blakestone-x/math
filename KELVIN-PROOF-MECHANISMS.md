@@ -348,3 +348,32 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 
 **Failure modes.** The planar Hardy constant vanishes, so one cannot reuse higher-dimensional full-wave coercivity. Positive zero-phase volume alone does not establish unique limit or universal width.
 
+## MONO-01 — Exact coordinate-chain grid injection
+
+**Verified input/output.** [Kolossváry conjecture and general projection theorem](https://github.com/blakestone-x/math/commit/bb3768664abb6f493289fd9d563ecb62afb131bd) for bounded sets with totally ordered coordinate-group projections. Assign each occupied chain tuple an increasing coordinate; recover from assigned coordinate/value. Product injection controls grid counts and positive q≤1 masses.
+**Transfer and failures.** Same finite-scale mechanism gives packing via countable modified upper-box covers, deterministic and random projected carpets. No general Hausdorff equality or q outside [0,1]; projection labels must preserve the actual random tree.
+
+## NASH-02 — Irreducible critical incidence and normal finite covers
+
+**Verified input/output.** [Strict and boundary Nash results](https://github.com/blakestone-x/math/commit/9e42366a730aa062ccbf7ac3e7f7970ec7cc6ab0). Full jets and Hall determinant irreducibility/normality permit normalization of finite fibers. Over smooth branch hypersurface a normal finite cover of a punctured disk extends cyclically; no exceptional divisor can dominate that irreducible branch. With a boundary format the base/linear fiber decomposition instead yields a codimension-two smooth rank-defect component.
+**Transfer and failures.** Useful for discriminants with sparse but irreducible critical divisor. Reducible Jacobian changes the result, pairwise transversality does not imply all-branch normal crossings. Prior sparse determinant and Stein theory credited.
+
+## PERC-01 — Merger-annulus moments and uniform conditional regeneration
+
+**Verified input/output.** [Exact finite/mixed intersection tails](https://github.com/blakestone-x/math/commit/5f3bb5072989414ce4d228131b82a40b57683f42) from deterministic merger-tree scale products under one-arm quasi-multiplicativity, weighted leaf summation and conditional Paley–Zygmund. [Almost-sure IIC phase](https://github.com/blakestone-x/math/commit/8d54b5b6a8819299c5b4d2d383f49583289e80a9) adds uniform inner-atom bounds and geometric failure blocks without tail-triviality.
+**Transfer and failures.** Classical Kesten/BCKS/KMS merger tools prior. Need one-arm ratio and two-point/conditional occupancy; 3D theorem depends on explicitly announced unpublished source input, no numerical 3D exponent inferred.
+
+## WALL-03 — Every homogeneous convex supporting slope has a cubic perspective minorant
+
+**Verified input/output.** [Universal arbitrary-wall profile theorem](https://github.com/blakestone-x/math/commit/209e448c1da0d9a163b0a04362cafc3a213d1b71). Homogeneity rescales a supporting affine inequality; optimizing one scalar gives a smooth touching minorant for each slope. Uniform compact Taylor, convex radial scheduled offsets and conjugate clipping realize every permissible second-scale profile, with exact a r^α classes.
+**Transfer and failures.** Candidate for other homogeneous variational boundary layers; check homogeneity, positivity, full normal domain and convexity. Marchese–Schioppa dense-family blowups and perspective geometry prior; no physical validation.
+
+## COVER-02 — Parent quotas, support-restricted templates, periodic exact cost
+
+**Verified input/output.** [Irregular-cover profile and polylog capacitary results](https://github.com/blakestone-x/math/commit/aa848c02ae3893df5014cf660272cb1d02b98094), and [eventual affine-periodic cost](https://github.com/blakestone-x/math/commit/75db5e9a46f690a46bc5046eab7fff2484023882). Rational matching quotas induce cyclic selected components. Switch same-type edges (nonbridge on one side suffices), join to a residue connector without changing profile. Root-defect face yields uniform all-degree approximation; optimal support templates yield K-step exact recurrence and rational lattice stabilization.
+**Failure modes.** Requires a connected cyclic base for arbitrary degree, fixed base for constants, rational costs for eventual stabilization. No effective onset or minimal period. Prior regular and ordinary/total methods credited.
+
+## HASH-02 — Weighted isotropy, stable truncation and shift-integrated energy
+
+**Verified input/output.** [Graph nonlinear isocapacitary localization](https://github.com/blakestone-x/math/commit/aa848c02ae3893df5014cf660272cb1d02b98094). Weighted isotropy controls cell mass, random hashing suppresses heavy far pairs, shift-average boundary derivative saves a full padding factor. Truncated stable rows give finite p-moment for p<2; Gaussian rows p≥2. Fixed slack leaves enough disjoint groups for cheap Rayleigh quotients.
+**Transfer and failures.** Continuum analogue a new candidate, not published here. No same-index nonlinear result, no p2 priority; Datar stable hash, LOGT and latest Li linear prior.

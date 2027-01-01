@@ -1,5 +1,15 @@
 # Proof fleet scoreboard
 
+**[Triangular critical percolation exact exponent and IIC phase](https://github.com/blakestone-x/math/commit/5f3bb5072989414ce4d228131b82a40b57683f42)** · 1 January 2027. 5/43, finite/mixed up to 19; [almost-sure phase](https://github.com/blakestone-x/math/commit/8d54b5b6a8819299c5b4d2d383f49583289e80a9). Internal checks, external review pending.
+
+**[Universal arbitrary convex cubic wall profiles](https://github.com/blakestone-x/math/commit/209e448c1da0d9a163b0a04362cafc3a213d1b71)** · 1 January 2027. Exact all-slope realization and nonconstant mathematical spectral gaps; no experiment claim.
+
+**[Kolossváry conjecture and monotone dimension reduction](https://github.com/blakestone-x/math/commit/bb3768664abb6f493289fd9d563ecb62afb131bd)** · 1 January 2027. Exact original parameters and random/weighted extensions. Internal audits.
+
+**[Complete balanced Nash smooth loci](https://github.com/blakestone-x/math/commit/9e42366a730aa062ccbf7ac3e7f7970ec7cc6ab0)** · 1 January 2027. Strict and boundary classifications, prior component counts credited. Internal audits.
+
+**[Gómez Solís decorated-tree Problem 7.1](https://github.com/blakestone-x/math/commit/959c24faa93e297088cbd266c52a02c5987d80af)** · 1 January 2027. All four electrical/spectral criteria and nonuniform lift obstruction. Internal audits.
+
 **[All-dimensional critical Bernoulli profiles](PDE/Kelvin-Bayrami-All-Dimensional-Bernoulli-Hardy-Threshold-Sharp-Energy-Volume-TV-Law-20270101/All-Dimensional-Critical-Global-Profiles-Planar-Strip-Logarithmic-Tail/README.md)** · 1 January 2027. Complete bounded and global extension with planar half-wave and nonzero profile, known 3D source credited. Internal audits passed.
 
 **[Critical stationary response via exclusion mixing](Probability/Kelvin-Landim-Shi-Localized-Reaction-All-Weighted-Graphs-Sharp-Phase-Prefactors-Critical-Poisson-Response-20270101/README.md)** · 1 January 2027. Direct transfer of new Zhu theorem, rare shell prefactors and nonzero shift. Internal audit passed.

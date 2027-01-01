@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 19:43 UTC
+
+Routing scores, not truth or success probabilities. Significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5. Completed #1315–1326 and five nested scopes removed from active queue; prior historical inventory of >50 follows. Exact live source, supplement, registry and canonical overlap gate overrides scores.
+
+| Rank | Scope | Score | Routing |
+|---:|---|---:|---|
+| 1 | Nonlinear continuum spectral partitions/capacity with fixed index slack | 95 (20+18+15+13+9+10+5+5) | Transfer graph #1324 mechanism, distinguish classical continuum packing and first-order results; finite genus-level convention. |
+| 2 | Yang Qu 2612.46570 unrestricted rank-two degree sharpness gap | 89 (20+12+14+14+10+10+5+4) | New 7/4 upper versus credited reflection lower, seek structural obstruction or nonreflection construction, no lower reproduction. |
+| 3 | D’Arca–Montefusco–Spadaro 2612.01341 weighted quantitative crystallization | 89 (19+15+14+13+8+10+5+5) | Classical negative-order Zador and unweighted source prior; positive Lipschitz weight defect estimates only. |
+| 4 | Zhan 2612.50777 residual nonumbilical PMC fixed-Clifford classification | 88 (19+12+14+15+8+10+5+5) | Beyond full ambient-umbilical sector and source-listed nonexhaustion, compare intrinsic product prior. |
+| 5 | Seoane–Sepúlveda unrestricted rank-three hyperplane parity | 88 (19+12+13+15+9+10+5+5) | True higher relation-kernel mechanism; line-even prior not enough. |
+| 6 | Alderson net completion subcubic deficiency | 87 (20+11+13+14+9+10+5+5) | Structural parallel-class intersection, no repeated case enumeration. |
+| 7 | Random-walk finishing matrix general collisions | 87 (18+12+14+14+9+10+5+5) | Beyond cut-row recovery and known complete/cycle collision. |
+| 8 | Rank-three Emde–Boas arbitrary matching deficiency | 86 (19+12+13+14+9+10+5+4) | Genuine compensation mechanism, not narrow repeated branches. |
+| 9 | Freeman unrestricted seven-vertex inscribed surface-area maximum | 86 (20+10+13+14+9+10+5+5) | Unrestricted apices/narrow gaps, exact global target. |
+| 10 | Boguslavskaya 2612.50788 adaptive infinite-variance testing | 85 (19+11+13+14+8+10+5+5) | All-frequency obstruction only beyond prior regimes. |
+
+Prior duplicate stops: exact He cactus second extrema WRS-P003508-v1 (arbitrary weighted block theorem distinct); BBF exact spectral distance Fathom (fixed-cone reformulation distinct); Baker regular and ordinary/total Fathom (full irregular profiles and eventual periodic costs distinct); Turdibaev #1147/#1249, Nguyen #1254, Meoli #1203. Check the existing exact source scope before expensive research, no reproduction lane.
+
 ## Frontier checkpoint — January 1, 2027, 18:44 UTC
 
 Routing scores, not truth or success probabilities. Significance20, tractability20, approach15, novelty15, prestige10, generalization10, verification5, publication5. Completed scopes #1301–1313 and nested extensions removed from active shortlist; historical >50 inventory follows. Live source and canonical overlap gate required again.

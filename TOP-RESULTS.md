@@ -1,4 +1,16 @@
 # Ranked research programs worth reading first
+
+## Kelvin selected results — January 1, 2027, 19:43 UTC
+
+- **[Critical triangular percolation — exact intersection exponent 5/43](https://github.com/blakestone-x/math/commit/5f3bb5072989414ce4d228131b82a40b57683f42)**: answers Asselah–Schapira's explicit triangular-site question and generalizes to 19 finite/mixed copies. [19-versus-20 almost-sure IIC phase](https://github.com/blakestone-x/math/commit/8d54b5b6a8819299c5b4d2d383f49583289e80a9) gives exact mass-growth exponent; established planar inputs and merger-annulus technique credited. Three-dimensional companion is separately conditional on announced source inputs.
+- **[Universal second-scale quantum-wall profiles](https://github.com/blakestone-x/math/commit/209e448c1da0d9a163b0a04362cafc3a213d1b71)**: arbitrary finite convex cubic jets, one fixed admissible wall attaining every allowed profile, exact finite/zero/infinite scale-product classes, and genuinely nonconstant spectral gaps in the mathematical model.
+- **[Kolossváry Conjecture 1](https://github.com/blakestone-x/math/commit/bb3768664abb6f493289fd9d563ecb62afb131bd)**: complete exact original parameter range through monotone-coordinate grid reduction; packing, positive-order moments and deterministic/random projection formulas.
+- **[Balanced Nash discriminants — strict and boundary](https://github.com/blakestone-x/math/commit/9e42366a730aa062ccbf7ac3e7f7970ec7cc6ab0)**: exact global smooth loci for every balanced complex game format with at least three players; normalization, specific node/cusp/determinantal germs and boundary rank-collision models; prior component degrees and generic results credited.
+- **[Gómez Solís Problem 7.1](https://github.com/blakestone-x/math/commit/959c24faa93e297088cbd266c52a02c5987d80af)**: all four questions for unbalanced edge-decorated trees, exact electrical gauge, closed range, branch-current kernel dimension and cell-pseudoinverse obstruction.
+- **[Rank-two Sasaki–Einstein volume degree upper bounds and connected graph-cover periodic costs](https://github.com/blakestone-x/math/commit/75db5e9a46f690a46bc5046eab7fff2484023882)**: strict unrestricted degree reduction with leading upper coefficient 7/4 (not overall sharpness), and rational signed connected-domination cost is eventually affine-periodic.
+
+Independent internal proof checks; external peer review and absolute priority remain provisional.
+
 ## Kelvin selected results — January 1, 2027, 18:44 UTC
 
 - **[Bernoulli phase opening — all dimensions, bounded and critical global profiles](PDE/Kelvin-Bayrami-All-Dimensional-Bernoulli-Hardy-Threshold-Sharp-Energy-Volume-TV-Law-20270101/All-Dimensional-Critical-Global-Profiles-Planar-Strip-Logarithmic-Tail/paper.pdf)**: completes the higher-dimensional nonlinear threshold/volume/concentration scope left open by Bayrami, including a distinct planar half-wave law and finite separated strip profile; known 3D theorem credited.
