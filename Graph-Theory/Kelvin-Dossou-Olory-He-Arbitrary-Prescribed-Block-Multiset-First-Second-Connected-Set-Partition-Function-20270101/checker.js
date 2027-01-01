@@ -1,0 +1,16 @@
+// Exact dyadic finite diagnostic of fixed arbitrary block multiset extrema at z=1/2,1,2.
+const B={E:[[0,1]],T:[[0,1],[1,2],[2,0]],C:[[0,1],[1,2],[2,3],[3,0]],D:[[0,1],[0,2],[0,3],[1,2],[1,3]],K:[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]]};
+function adj(edges){let a=Array(1+Math.max(...edges.flat())).fill(0);for(let [i,j] of edges){a[i]|=1<<j;a[j]|=1<<i}return a}
+const blocks=Object.fromEntries(Object.entries(B).map(([k,v])=>[k,adj(v)]));
+function pop(x){let n=0;while(x)x&=x-1,n++;return n}
+function conn(a,s){let v=s&-s,q=v;while(q){let b=q&-q;q^=b;let n=a[31-Math.clz32(b)]&s&~v;v|=n;q|=n}return v===s}
+function coefficients(a){let n=a.length,f=Array(n+1).fill(0),r=Array.from({length:n},()=>Array(n+1).fill(0)),p=Array.from({length:n},()=>Array.from({length:n},()=>Array(n+1).fill(0)));for(let s=1;s<1<<n;s++)if(conn(a,s)){let k=pop(s);f[k]++;for(let i=0;i<n;i++)if(s>>i&1){r[i][k]++;for(let j=0;j<n;j++)if(s>>j&1)p[i][j][k]++}}return {f,r,p}}
+function evalp(a,z){let x=0;for(let i=a.length-1;i>=0;i--)x=x*z+a[i];return x}
+function attach(a,b,v,w){let n=a.length,map=Array(b.length),m=n;for(let i=0;i<b.length;i++)map[i]=i===w?v:m++;let c=a.concat(Array(m-n).fill(0));for(let i=0;i<b.length;i++)for(let j=i+1;j<b.length;j++)if(b[i]>>j&1){c[map[i]]|=1<<map[j];c[map[j]]|=1<<map[i]}return c}
+function enumerate(seq){let init=Array(1).fill(0);let states=new Map([[seq.slice().sort().join('')+'|0',{left:seq.slice().sort(),a:init}]]);for(let t=0;t<seq.length;t++){let next=new Map;for(let {left,a} of states.values())for(let j=0;j<left.length;j++){if(j>0&&left[j]===left[j-1])continue;let b=blocks[left[j]],rest=left.slice(0,j).concat(left.slice(j+1));for(let v=0;v<a.length;v++)for(let w=0;w<b.length;w++){let c=attach(a,b,v,w);let key=rest.join('')+'|'+c.join(',');next.set(key,{left:rest,a:c})}}states=next}return [...states.values()].map(o=>o.a)}
+function predict(seq,z){let F=[],R=[],S=[],Z=[];for(let k of seq){let c=coefficients(blocks[k]),rt=c.r.map(a=>evalp(a,z)/z),p=c.p.map(row=>row.map(a=>evalp(a,z)/z));F.push(rt);R.push(Math.max(...rt));S.push(p);Z.push(evalp(c.f,z))}let prod=R.reduce((a,b)=>a*b,1),mx=Z.reduce((a,b)=>a+b,0)+z*(prod-R.reduce((a,b)=>a+b,0)),loss=[];
+if(seq.length>=2)for(let i=0;i<seq.length;i++)for(let r of F[i])if(r<R[i])loss.push(z*(R[i]-r)*(prod/R[i]-1));
+if(seq.length>=3)for(let i=0;i<seq.length;i++){let others=R.filter((_,j)=>i!==j),q=Math.min(...others),p=others.reduce((a,b)=>a*b,1)/q;for(let x=0;x<F[i].length;x++)if(F[i][x]===R[i])for(let y=0;y<F[i].length;y++)if(y!==x){let A=R[i]-S[i][x][y],b=R[i]-F[i][y];loss.push(z*(q-1)*(A*(p-1)+b))}}
+return [mx,loss.length?mx-Math.min(...loss):null]}
+let fixtures=['D','DE','DD','CE','DEE','DDE','KCE','TTE','EEE','EEEE','DETE','DCT','DDTE'],ng=0,nchecks=0;for(let f of fixtures){let seq=f.split(''),gs=enumerate(seq),values=[new Set,new Set,new Set];for(let a of gs){let c=coefficients(a).f;[.5,1,2].forEach((z,i)=>values[i].add(evalp(c,z)))}for(let [i,z] of [.5,1,2].entries()){let v=[...values[i]].sort((a,b)=>b-a),exp=predict(seq,z);if(v[0]!==exp[0]||(v[1]??null)!==exp[1])throw Error(JSON.stringify({f,z,v:v.slice(0,2),exp}));nchecks++}ng+=gs.length;console.log(f,gs.length,values.map(x=>x.size).join(','))}
+console.log('PASS',fixtures.length,'block multisets',ng,'distinct incrementally labelled graphs',nchecks,'exact activity-rank comparisons');
