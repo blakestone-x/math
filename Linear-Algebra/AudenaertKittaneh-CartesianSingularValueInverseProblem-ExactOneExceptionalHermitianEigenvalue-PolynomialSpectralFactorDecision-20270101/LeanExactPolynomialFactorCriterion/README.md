@@ -1,0 +1,14 @@
+# Exact shifted rank-one Cartesian spectral factor criterion
+
+Parent: [Audenaert–Kittaneh one-exceptional-eigenvalue inverse Cartesian singular values](https://github.com/blakestone-x/math/blob/f3996246662108031f954624f698d320aff7b683/Linear-Algebra/AudenaertKittaneh-CartesianSingularValueInverseProblem-ExactOneExceptionalHermitianEigenvalue-PolynomialSpectralFactorDecision-20270101/paper.pdf). The public exact proof.md is in the same folder.
+
+This module proves the actual full polynomial identity and exact positive-weight criterion for the diagonal normalized rank-one model in Theorem A. All dimensions are arbitrary finite types; repeated/zero poles, signed shifts, cancellation, and complex vectors are allowed.
+
+* `exact_rank_two`, `rank_two_determinant`, `reduced_rank_two`, `relation_j`, `two_by_two_det`, and `normalized_determinant` prove the actual rank-two matrix expansion and determinant identity (6) over complex scalars. The literal normalized Gram matrix uses diagonal A, B=βI+bvv*, and M=A+iB; `actual_gram` proves that the calculated matrix is exactly MᴴM.
+* `Ppoly`, `Qpoly`, `Tpoly` are literal polynomial products and weighted deleted-factor sums. `eval_Qpoly` proves the rational-function formula at all admissible evaluation points. `actual_polynomial_factor_identity` proves the entire polynomial identity (7), not merely equality away from poles; a finite excluded set and the infinite polynomial identity principle handle all exceptional evaluations.
+* `spectralD_injective` proves that the spectral substitution and scaling determine the squared-singular characteristic polynomial uniquely. `exact_weighted_factor_criterion` is the complete necessary-and-sufficient weighted factor criterion for the literal normalized rank-one Gram model, with actual complex vectors on one side and nonnegative unit-sum real weights on the other. Indexed weights may coincide at repeated poles; this is the uncollected form of the probability-residue test. `real_witness` constructs an actual real vector achieving every realizable target.
+* `B_charpoly` proves the literal exceptional-eigenvalue characteristic polynomial of the rank-one shift, including b=0 (under the normalizing condition, which implies nonempty dimension).
+
+The package does not mechanize the classical unitary spectral-theorem reduction from arbitrary Hermitian pairs with prescribed eigenvalues into this normal form, the root-orbit local residue sign and parity-state decision algorithm, or the bit-complexity and matching theorems. The checked scope is the exact normalized diagonal model and full polynomial weighted-factor characterization underlying Theorem A.
+
+Build: pinned Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Set MATHLIB_ROOT and LEAN_BIN; invoke bash build.sh. The script checks source hashes, compiles in a new temporary directory, and compares 53 source reports with 53 fresh-import reports, standard axioms only.
