@@ -15,3 +15,7 @@ Files:
 - `VERIFICATION.md`: scope and reproducibility notes.
 
 Run `python checker.py` in an environment with SymPy installed. The diagnostic does not substitute for the proof.
+
+## Arbitrary nonscalar targets under commutation
+
+[Exact primary partition monoids](Arbitrary-Target-Commuting-Powers-Exact-Partition-Monoids/README.md) extend the scalar theorem to arbitrary target matrices under mutual commutation; when one exponent is prime to the characteristic, individual target-centralizing solvability is equivalent. Unrestricted nonscalar solvability remains distinct. Independent mathematical reviews and exact diagnostics are documented in the companion.
