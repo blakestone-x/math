@@ -1,0 +1,21 @@
+import SpectralTransfer
+#print axioms AKRankOne.unitary_column_norm
+#print axioms AKRankOne.unitary_conj_charpoly
+#print axioms AKRankOne.exceptional_diagonal
+#print axioms AKRankOne.conjugated_single_projector
+#print axioms AKRankOne.conjugated_exceptional
+#print axioms AKRankOne.arbitrary_pair_normal_form
+#print axioms AKRankOne.arbitrary_pair_criterion
+#print axioms AKRankOne.eigenvalues_exceptional_of_charpoly
+#print axioms AKRankOne.fixed_hermitian_inverse
+#print axioms AKRankOne.diagonal_A_arbitrary_B_inverse
+#print axioms AKRankOne.prescribed_hermitian_spectra_inverse
+#print axioms AKRankOne.real_symmetric_pair_witness
+#print axioms AKRankOne.weightT_partial_fraction
+#print axioms AKRankOne.Ppoly_degree
+#print axioms AKRankOne.Qpoly_degree
+#print axioms AKRankOne.weightT_degree
+#print axioms AKRankOne.realWeightT
+#print axioms AKRankOne.weightT_real_polynomial
+#print axioms AKRankOne.partial_fraction_unique
+#print axioms AKRankOne.actual_real_factor_criterion
