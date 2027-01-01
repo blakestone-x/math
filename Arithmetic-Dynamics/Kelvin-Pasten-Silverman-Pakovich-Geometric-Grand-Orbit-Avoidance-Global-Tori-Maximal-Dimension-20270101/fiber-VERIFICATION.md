@@ -1,0 +1,20 @@
+# Verification and scope
+
+Both candidate parts independently passed analytic mathematical review by root and formal nonauthor reviewers. No numerical or Lean verification claimed. The parent paper is immutable at 7447891801ed2b23b7230b8420c37e24fdcafd4b, Arithmetic-Dynamics/Kelvin-Pasten-Silverman-Pakovich-Geometric-Grand-Orbit-Avoidance-Global-Tori-Maximal-Dimension-20270101.
+
+## Reviewed assertions
+
+E. Universal graph closure over any algebraically closed characteristic-zero field. The dense product of cyclic groups samples every graph in a finite-rank subgroup. Laurent/ESS give coset components; a graph in each component is chosen by its exclusive open part. The character-annihilator lattice projects injectively to a primitive lattice in the second torus, proving the product trivialization and connected fibers. For a point independent modulo Γ, equality of evaluated characters forces equality of exponent rows and exact translation characters, proving both inclusions of the fiber identity. Reconstruction uses inclusion of an evaluation component in a universal fiber coset and the same independence argument, giving global inclusion of its lifted product component. Distinct evaluation components prevent redundant graph components. The dimension result follows. Singular exponent matrices and infinite nonsemigroup collections are allowed. These are set-theoretic fibers, not scheme-theoretic fibers or multiplicity statements.
+
+F. With M=n², each fixed assignment of nonzero rational bad directions defines an incidence locus over the projective invertible-matrix space of dimension n²−1. Each matrix fiber has dimension M(n−1). The projection to probe space has closure of dimension ≤Mn−1; the finitely many assignments and first-n dependent locus therefore miss a nonempty open subset, meeting the Zariski-dense integer grid. The resulting probes work for all invertible matrices over the algebraic closure of Q. The global application uses these as rational valuation targets, not elements of the global field, and therefore works in positive characteristic. Fresh completely split places, the norm realization and nonarchimedean unique minimum follow the parent proof. No efficient probe search or optimum count claim.
+
+## Prior gate and exact scope
+
+The parent directly credits Pasten–Silverman's published unique-minimum valuation method (Theorem 4.1(c), Lemma 4.4), Pakovich arXiv:2612.18910v1 and Lu arXiv:2607.10536v1/2611.05679v1 for rational transversality, Laurent Invent. Math. 78 (1984) and ESS Annals 155 (2002) Theorem 1.1 finite-rank unit equations. The Laurent finite-coset conclusion is itself established prior, not a contribution of this companion. Laurent's original full text was inaccessible in the browser; the exact needed coset consequence is supported by the ESS primary theorem and explicit deduction in the parent.
+
+Focused rolling-90-day and older search of graph closures of monomial maps, multiplicatively independent evaluation orbits, and simultaneous valuation probes found no exact equivalent fiber/reconstruction or support-independent bound. Canonical category and archive screening for the parent showed no overlapping exact result. Novelty is source-relative and does not imply external acceptance or absolute priority.
+
+Graph fibers are characteristic zero only. The n² valuation-place bound is for the geometric torus avoidance construction over global fields, and inherits the parent normal toric compactification scope. No general nonmonomial maps, arbitrary projective varieties, or optimality of the number of places.
+
+
+Publication gate 2027-01-01: both independent cold mathematical checks and both independent exact-final fidelity checks passed. Coordinator refreshed recent (2026-10-03 to 2027-01-01) and earlier scope searches plus live canonical overlap; direct finite-coset theorem is credited as prior. Compiled seven-page PDF in three passes and visually inspected. Font encoding and literal Section-sign typography only. No external-peer-review or absolute-priority claim.

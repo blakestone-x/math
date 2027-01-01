@@ -11,3 +11,6 @@ The conclusion is geometric on tori, stronger on its overlap with rational grand
 - [Complete proof](paper.tex)
 - [Verification and prior scope](VERIFICATION.md)
 
+## Universal graph fibers and support-independent valuation places
+
+The [companion](fiber-README.md) determines the set-theoretic fiber of the universal graph closure at every multiplicatively independent point modulo the coefficient group, and reconstructs the whole closure from that fiber and reference maps. Over every global field, at most n² fresh valuation places suffice for the geometric avoidance theorem, independent of the size of the polynomial support. No scheme-theoretic fiber or optimal place-count claim. [PDF](fiber-paper.pdf) · [TeX](fiber-paper.tex) · [verification](fiber-VERIFICATION.md).
