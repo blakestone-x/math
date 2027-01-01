@@ -1,0 +1,17 @@
+# Verification
+
+## Mathematical checks
+Two distinct independent derivations are included: trace-ideal associated-prime minimum and direct equality-centralizer classification for cyclic permutation tops. The author proof and two independent mathematical reviewers checked the frozen group indecomposability proof, transport of fiber identifications, trace quotient and annihilator, even-subring associated-prime correspondence, flat-base-change tensor formula and preservation of dimensions under integral maps. In particular odd characteristic supercommutativity was not replaced by ordinary commutativity without passing through finite even modules.
+
+The direct centralizer proof checks both top-projection cases, excludes the diagonal base case with a projecting centralizer, and uses the published depth theorem. Its minimum comparison uses the positive depth of any p-divisible finite group from the Sylow-center bound. Notbohm's centralizer depth inequality establishes the equivalence of positivity at ambient depth with positive least-equality-rank gap. The group proof separately excludes the two possible direct-factor projection cases via central index and the Frattini subgroup.
+
+No computational search is required for the new formulas. The seed's finite computations are explicitly external prior, not reproduced or claimed as ours.
+
+## Prior-art and scope checks
+Direct Carlson–Henn original text Section 2 equation (2.1), Theorem 2.1 and Proposition 3.1(a) were retrieved. The proposition provides the upper bound only; the manuscript's lower bound is the new part. The Stacks Project Tags 0312, 05C6, 05P3 were checked. The direct latest Dai–Chao arXiv:2607.27672v3 (August 11, 2026) explicitly establishes w=3 in Corollary 10.5; its complete rank-three calculation identifies six zero-excess witnesses among 31 rank-three elementary groups. The earlier v1 numbering is superseded. Latest Remark 10.8 explicitly distinguishes the stabilized examples from the still-unconstructed directly indecomposable examples. The new manuscript does not claim seed novelty. Directly recovered author-posted Okuyama account and exact theorem are credited, but no independent audit of its entire repair is represented.
+
+Recent and older literature searches, direct source/version gates, canonical repository category paths (Algebra, Group-Theory, Representation-Theory, Archive) and the WRS corpus full-text screening found no exact overlap with the cyclic trace lower-bound proof or the directly indecomposable unbounded-defect construction. Such screening is not an absolute priority guarantee. The source's stabilized direct-product construction is expressly credited.
+
+Independent review is mathematical proof reconstruction, not formal proof-assistant certification or external peer review. Final typesetting and PDF rendering are separate from mathematical verification.
+
+Final 25,319-byte mathematical TeX passed full independent framework and final proof fidelity checks. The local build changed only section-symbol spelling to avoid an unavailable typesetting font. Root compiled twice and visually inspected all eight pages; no reported overfull boxes. SHA-256 TeX 7b41021d7e918da01840d54262ae410b0b1821ab6e2d6d2f94e7aefa946f17a0; PDF c18af643adb8c1a3f4a0059b5d2837cb4c93e76f451b1996ebe34f8e99a1afa0. Direct latest Dai–Chao v3 (August 11) exact seed and Remark10.8 verified; no novelty claim for the seed.
