@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.97in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Finite-window pinwheel covering: exact two-plateau density laws\\
+and the strict non-dyadic stability gap}
+\author{Blake Stone\\{\small Independent research, with substantial OpenAI AI assistance}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Jalan's finite-window pinwheel covering problem asks for the greatest density of a roster that fails to cover a prescribed number of consecutive slots. We prove a closed two-plateau formula, including unique maximizing rosters, for every integer window length \(N\ge32\). In addition, at every positive window length the earlier stability bound is attained if and only if the length is a power of two. We use the exact fixed-agent density theorem of our predecessor, the source's compression and doubling lemmas, and a recently Lean-verified minimum-period-three density guarantee of the AFTD project. A short exact finite certificate checks the only residual windows needed in the large-window proof, of lengths at most seven. An exact finite optimization reduction covers smaller window lengths as well, although we do not evaluate the entire small-window table here.
+\end{abstract}
+
+\section{Setting and statements}
+A roster \(A=(a_1,\ldots,a_k)\) of labelled agents has positive integer periods. A cover of \(N\) consecutive slots assigns one agent to each slot, respecting separation at least \(a_i\) between repeated uses of agent \(i\). Agents may be unused. A full schedule covers the integers, equivalently all nonnegative integers by the finite-state argument in Jalan~\cite[Lemma~2.3]{Jalan}. Write \(\lambda(A)\) for its maximum finite cover length, or infinity if it is schedulable. Define
+\[
+ D(A)=\sum_i\frac1{a_i},\quad
+ S_k=\sum_{j=0}^{k-1}\frac1{2^j+1},\quad
+ \alpha^*=\sum_{j\ge0}\frac1{2^j+1},\quad
+ \Phi(N)=\sum_{j\ge0}\frac1{2^jN+1}.
+\]
+Here \(S_0=0\). The empty roster is allowed, with lifetime and density zero. The ruler roster \(F_k=(2,3,5,\ldots,2^{k-1}+1)\) has lifetime exactly \(2^k-1\) by the source~\cite[Corollary~4.1]{Jalan}; \(F_0\) is empty.
+
+As in the source, let \(\Delta(N)\) be the largest density of a roster which cannot cover \(N\) consecutive slots. The maximum exists: any roster with \(k\ge N\) can assign a distinct agent to every slot, and periods greater than \(N\) can be reduced to \(N\) without creating a new \(N\)-cover. Such a reduction weakly increases density, strictly if a period was actually reduced. Thus the finite maximization over \(k<N\) and periods at most \(N\) attains \(\Delta(N)\). Jalan~\cite[Corollary~3.4]{Jalan} gives
+\[
+ \Delta(N)\le \alpha^*-\Phi(N),\qquad
+ \Delta(2^\ell)=S_\ell=\alpha^*-\Phi(2^\ell).
+\]
+Problem~1 in Section~8 asks for all values of \(\Delta(N)\) and in particular whether this stability inequality is attained only at powers of two.
+
+\begin{theorem}\label{thm:strict}
+For every integer \(N\ge2\), let \(\ell=\lfloor\log_2N\rfloor\), \(L=2^\ell\), and \(\epsilon=991/68640\). Then
+\[
+ S_\ell\le\Delta(N)\le
+ \max\left\{S_\ell,\ \alpha^*-\Phi(N)-\frac{\epsilon}{L}\right\}.
+\]
+Consequently \(\Delta(N)=\alpha^*-\Phi(N)\) holds exactly at powers of two (including \(N=1\) in the empty-roster convention). At every such window the unique maximizing roster up to permutation is the corresponding ruler. In particular,
+\[
+ \Delta(N)=S_\ell\quad\text{if}\quad
+ L\le N\le \left\lfloor(1+991/137280)L\right\rfloor.
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:large}
+For every integer \(N\ge32\), set \(\ell=\lfloor\log_2N\rfloor\) and \(L=2^\ell\). Then the exact values are
+\[
+ \boxed{\displaystyle
+ \Delta(N)=
+ \begin{cases}
+ S_\ell,&L\le N<3L/2,\\[1mm]
+ S_{\ell-1}+\dfrac{2}{L+1}
+ =S_\ell+\dfrac{2}{(L+1)(L+2)},&
+ 3L/2\le N<2L.
+ \end{cases}}
+\]
+In the first case the unique maximizer up to permutation is \(F_\ell\). In the second case it is \(F_{\ell-1}\) together with two agents of period \(L+1\). The midpoint belongs to the second plateau.
+\end{theorem}
+
+Theorem~\ref{thm:strict} answers the equality question for every window. Theorem~\ref{thm:large} determines the source extremum at every length except the explicitly finite range \(N<32\), with some of that range already determined by the source or by Theorem~\ref{thm:strict}. We do not claim that the two-plateau formula holds at every smaller length.
+
+\section{Inputs and exact prior scope}
+The earlier companion~\cite{Fixed} addresses the distinct Problem~3 of Jalan and proves that unschedulable rosters of exactly \(k\) agents have density at most \(S_k\), with unique maximizer \(F_k\). Its quantitative proof uses the standard dyadic reduction, a weighted density inequality, and the AFTD project's exact distinct-period theorem~\cite{AFTDdistinct} and stronger uniform no-period-two theorem~\cite{AFTDmin}. In particular, the latter exact Lean declaration \texttt{pinwheel\_no\_two\_cover\_at\_six\_type\_density} states that every finite roster whose periods are all at least three and whose density is at least
+\[
+ C_6=\frac{30221}{24480}
+\]
+admits a covering schedule. There is no upper bound on the number of agents or distinct periods in this guarantee. We use this prior result as a black box, not a new theorem to be credited to this work. The same earlier companion explicitly credits the independent distinct-period theorem of He~\cite{He}, whose uniform minimum-period-three guarantee is weaker.
+
+We will also use two exact tools from Jalan~\cite[Theorems~3.1 and~3.2]{Jalan}. If \(B\) fails \(M\) consecutive slots, adjoining a single agent of period \(M+1\) gives a roster failing \(2M\) slots. Iterating, the appended periods \(M+1,2M+1,\ldots,2^{m-1}M+1\) force failure at \(2^mM\). For \(a=2\) the exact compression identity reads
+\begin{equation}\label{eq:source-lambda}
+ \lambda\big((2)+B\big)=2\lambda(\lceil B/2\rceil)+1,
+\end{equation}
+where ceilings are taken coordinatewise and the plus denotes concatenation of rosters. Repeated ceiling satisfies \(\lceil\lceil b/2^j\rceil/2\rceil=\lceil b/2^{j+1}\rceil\) for positive integer \(b\).
+
+In particular, the period-\(2\) elimination and the doubling iteration are prior. Our new use is to obtain a quantitative non-dyadic strict gap, and then to apply the doubling iteration to a compressed finite-window residual. This reduces arbitrarily large windows to a fixed finite calculation. Earlier work on critical-horizon growth, including AFTD's tripling result~\cite{AFTDtripling} and the repository tripling and superexponential constructions~\cite{Tripling,Tensor}, concerns Jalan's Problem~2, not the present finite-window density extremum. No new critical-horizon exponent is claimed here.
+
+\section{Dyadic prefix and weighted residual}
+For clarity, recall the dyadic prefix argument of~\cite{Fixed}, which in turn uses the classical period-two reduction. Sort a roster \(A=(a_1,\ldots,a_k)\) that fails \(N\) slots, and let \(r\) be the longest initial prefix for which \(a_i\le2^i\) for all \(1\le i\le r\). Agent \(i\) of this prefix can be assigned to the slots congruent to \(2^{i-1}\) modulo \(2^i\). These disjoint dyadic progressions cover every slot except the multiples of \(2^r\), so the prefix alone covers consecutive blocks of \(2^r-1\) slots. Failure of \(N\) slots therefore requires
+\begin{equation}\label{eq:rbound}
+ r\le\ell.
+\end{equation}
+Moreover the roster is unschedulable, and then \(a_i\ge2^{i-1}+1\) for every \(i\le r\). Otherwise agent \(i\) could fill all multiples of \(2^{i-1}\) after the assignments of the first \(i-1\) agents, a full schedule. Thus its prefix density is at most \(S_r\).
+
+If \(r=k\), we immediately have \(D(A)\le S_k\le S_\ell\), with equality only at \(k=\ell\) and \(A=F_\ell\). For \(r<k\), define
+\[
+ t=2^{-r},\qquad s=k-r,\qquad
+ b_j=\left\lceil\frac{a_{r+j}}{2^r}\right\rceil,\quad
+ B=(b_1,\ldots,b_s).
+\]
+Because the first omitted period exceeds \(2^{r+1}\), all \(b_j\ge3\). The residual \(B\) is unschedulable: a full schedule of \(B\) lifts to the multiples of \(2^r\), and the prefix fills the rest. Integer ceilings also imply \(a_{r+j}\ge 2^r(b_j-1)+1\). We obtain the weighted estimate
+\begin{equation}\label{eq:weightA}
+ D(A)\le S_r+t\sum_{j=1}^s\frac1{b_j-1+t}.
+\end{equation}
+For \(b\ge3\) and \(0<t\le1\),
+\begin{equation}\label{eq:weight}
+ \frac{2+t}{b-1+t}\le\frac3b,
+\end{equation}
+since the difference of cross-products is \((b-3)(1-t)\ge0\).
+
+It is useful to record the normalized sum
+\[
+ R_q(t)=(2+t)\sum_{j=0}^{q-1}\frac1{2^j+t}.
+\]
+The proof of~\cite{Fixed} shows that \(R_q\) decreases on \([0,1]\) for every \(1\le q\le7\). Indeed
+\[
+ (1+t)^2 R_q'(t)=-1+
+ \sum_{j=2}^{q-1}(2^j-2)\frac{(1+t)^2}{(2^j+t)^2}.
+\]
+The positive terms increase in \(t\); their maximum total for \(q\le 7\) is attained at \(t=1,q=7\) and equals
+\(156206168/159563547<1\).
+Thus \(R_q(t)\ge R_q(1)=3S_q\) for \(q\le7\), and positivity gives \(R_q(t)\ge3S_7\) for \(q\ge7\). In particular, since
+\[
+ S_7-C_6=\frac{273259}{218790}
+              -\frac{30221}{24480}=\epsilon,
+\]
+the uniform minimum-period-three bound and \eqref{eq:weight} imply, for a nonempty unschedulable residual of size \(s\ge7\),
+\begin{equation}\label{eq:resgap}
+ S_k-D(A)\ge \frac{3t}{2+t}\epsilon\ge t\epsilon .
+\end{equation}
+Indeed \(S_k-S_r=t R_s(t)/(2+t)\), whereas the weighted residual contribution is at most \(3tD(B)/(2+t)\). This is the particular quantitative estimate from our earlier fixed-agent result that we need.
+
+\section{Equality in the source stability bound}
+\begin{proof}[Proof of Theorem~\ref{thm:strict}]
+The ruler \(F_\ell\) fails every \(N\ge L\), giving the stated lower bound. Conversely, let \(A\) fail \(N\), truncate any periods larger than \(N\) to \(N\), and sort. We may bound the density of this truncated roster, since it is no smaller than the original density.
+
+If \(k\le\ell\), the fixed-agent theorem~\cite{Fixed} gives \(D(A)\le S_k\le S_\ell\). If \(k>\ell\), then the dyadic prefix length satisfies \(r\le\ell<k\), by \eqref{eq:rbound}. Append \(m\) new agents with periods \(N+1,2N+1,\ldots,2^{m-1}N+1\), all larger than the original periods, obtaining \(A_m\). The source doubling lemma guarantees that \(A_m\) fails \(2^mN\) slots and remains unschedulable. Its maximum dyadic prefix is still exactly \(r\), because the original period \(a_{r+1}\) already violates the prefix condition. Its residual cardinality \(k+m-r\) eventually exceeds seven. Applying \eqref{eq:resgap},
+\[
+ S_{k+m}-D(A_m)\ge t\epsilon\ge\epsilon/L.
+\]
+As \(m\to\infty\),
+\[
+ S_{k+m}\to\alpha^*,\qquad
+ D(A_m)\to D(A)+\Phi(N).
+\]
+Consequently \(D(A)\le\alpha^*-\Phi(N)-\epsilon/L\). Combining the two cases proves the displayed upper bound.
+
+If \(N>L\), strict decrease of \(\Phi\) implies \(S_\ell=\alpha^*-\Phi(L)<\alpha^*-\Phi(N)\), while the other upper term is also strictly less than \(\alpha^*-\Phi(N)\). If \(N=L\), the source equality holds. At \(N=L\) an equality roster must have \(k=\ell\), since \(k<\ell\) has strictly smaller fixed-agent density and \(k>\ell\) has the strict bound. The fixed-agent equality theorem now forces \(F_\ell\). Truncation cannot increase density in an actual maximizer, giving uniqueness also for the original roster. For \(N=1\) only the empty roster fails, with density \(0\).
+
+Finally, direct termwise comparison gives
+\[
+ \Phi(L)-\Phi(N)
+ =\sum_{j\ge0}\frac{2^j(N-L)}{(2^jL+1)(2^jN+1)}
+ \le\frac{2(N-L)}{LN}\le\frac{2(N-L)}{L^2}.
+\]
+Thus \(N-L\le\epsilon L/2\) makes the upper bound reduce to \(S_\ell\), as asserted.
+\end{proof}
+
+\section{A sharp reduction to windows of length at most seven}
+For the remainder suppose \(N\ge32\), so \(\ell\ge5\).
+Let \(A\) be a failing roster with \(D(A)\ge S_\ell\), as is necessary for a maximizer. The case \(r=k\) was already resolved, so consider \(r<k\).
+
+Put \(M=\lfloor N/2^r\rfloor\). The compressed roster \(B\) must fail \(M\) consecutive slots. Otherwise place a cover by \(B\) at the multiples of \(2^r\) inside the interval from \(1\) through \(2^r(M+1)-1\), and put the prefix agents on their dyadic progressions. This is a legal original cover of length \(2^r(M+1)-1\ge N\), a contradiction. Since \(B\) is nonempty, it covers at least one slot, so necessarily \(M\ge2\) and \(r\le\ell-1\).
+
+Now apply the source doubling lemma to \(B\) itself. Every appended period \(M+1,2M+1,\ldots,2^{m-1}M+1\) is at least three, hence each resulting failing roster has density strictly below the prior uniform value \(C_6\). Letting \(m\to\infty\) gives
+\begin{equation}\label{eq:min3finite}
+ D(B)+\Phi(M)\le C_6 .
+\end{equation}
+This uses the same known doubling construction, but within the class of residual rosters with minimum period three. As noted in the source, \(\Phi(M)>2/(M+1)\): for every \(j\ge1\) the denominator \(2^jM+1\) is strictly smaller than \(2^j(M+1)\), and summing gives the comparison. Put \(u=\ell-r\ge1\). Since
+\(
+ M\le2^{u+1}-1,
+\)
+equation \eqref{eq:min3finite} yields
+\[
+ D(B)< C_6-2^{-u}.
+\]
+Combining this with \eqref{eq:weightA} and \eqref{eq:weight} shows
+\begin{equation}\label{eq:strongbound}
+ D(A)<S_r+\frac{3t}{2+t}(C_6-2^{-u}).
+\end{equation}
+On the other hand,
+\(S_\ell-S_r=t R_u(t)/(2+t)\).
+Thus \(D(A)<S_\ell\) would follow if
+\begin{equation}\label{eq:compare}
+ R_u(t)+3\cdot2^{-u}\ge3C_6 .
+\end{equation}
+
+We verify \eqref{eq:compare} whenever \(u\ge3\). If \(u\ge5\), the expression \(R_u(t)+3\cdot2^{-u}\) increases with \(u\): its increment is
+\[
+ \frac{2+t}{2^u+t}-\frac3{2^{u+1}}>0,
+\]
+because the first fraction is at least \(2/2^u\) by cross-multiplication. Therefore,
+\[
+ R_u(t)+3\cdot2^{-u}\ge R_5(t)+3/32
+ \ge R_5(1)+3/32=3C_6.
+\]
+If \(u=4\), the hypothesis \(\ell\ge5\) gives \(r\ge1\), so \(t\le1/2\). Using monotonicity of \(R_4\) and exact rational arithmetic,
+\[
+ R_4(t)+3/16\ge R_4(1/2)+3/16
+ =3C_6+7/24480>3C_6 .
+\]
+If \(u=3\), then \(r\ge2\), so \(t\le1/4\) and similarly
+\[
+ R_3(t)+3/8\ge R_3(1/4)+3/8
+ =3C_6+7/8160>3C_6 .
+\]
+All these cases contradict \(D(A)\ge S_\ell\) by \eqref{eq:strongbound}. We have proved the following reduction:
+\begin{equation}\label{eq:reduction}
+ r<k,\quad D(A)\ge S_\ell,\quad \ell\ge5
+ \quad\Longrightarrow\quad r\in\{\ell-2,\ell-1\}.
+\end{equation}
+In particular the compressed window length \(M\) is at most seven, independent of the original window size.
+
+\section{The residual finite certificate and exact plateaus}
+We need the following small finite assertion. The accompanying standalone Python certificate is an exhaustive verification of its finite cases, using only the standard library's exact rational arithmetic.
+
+\begin{lemma}\label{lem:finite}
+Let \(2\le M\le7\) and let \(B\) be a finite nonempty roster of periods at least three which fails \(M\) slots. Then
+\[
+ \sum_{b\in B}\frac1{b-1}\le\frac43.
+\]
+\end{lemma}
+\begin{proof}
+The roster has fewer than \(M\) agents. Periods larger than \(\max(3,M)\) can be shortened to \(\max(3,M)\) while preserving failure, and the reciprocal expression weakly increases. Thus it suffices to consider sorted tuples of lengths \(1,\ldots,M-1\) with entries in \(\{3,\ldots,\max(3,M)\}\).
+
+The following recursion tests finite coverability exactly. Begin with all rest counters zero. A slot may be assigned to any agent with counter zero. Set that agent's new counter to \(b-1\), decrement all other positive counters by one, and recursively cover the remaining number of slots. A zero remaining length succeeds; a positive length with no legal continuation fails. By induction on remaining length the recursion accounts for every legal assignment and only such assignments. The exact enumeration and rational maximum on failing tuples are:
+\[
+\begin{array}{c|rr|c}
+ M&\text{tuples}&\text{failing}&\max\sum 1/(b-1)\\\hline
+ 2&1&1&1/2\\
+ 3&2&2&1\\
+ 4&9&6&1\\
+ 5&34&17&7/6\\
+ 6&125&44&4/3\\
+ 7&461&108&4/3
+\end{array}
+\]
+The code uses combinations with replacement and memoized rest-vector recursion, without any solver or numerical approximation. It checks 632 tuples in total, of which 178 fail, and the maximum bound in every row. For example, the tuple \((3,3,4)\) gives the last two row maxima. This proves the finite assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Consider the possibilities in \eqref{eq:reduction}.
+If \(r=\ell-2\), then \(4\le M\le7\) and \(t\le1/8\). Lemma~\ref{lem:finite} and \eqref{eq:weightA} show
+\[
+ D(A)\le S_r+t\sum_{b\in B}\frac1{b-1+t}
+ \le S_r+\frac43t .
+\]
+But \(S_\ell-S_r=t(1/(1+t)+1/(2+t))>4t/3\), since \(t\le1/8\) gives the parenthesized sum at least \(8/9+8/17=208/153>4/3\). This contradicts \(D(A)\ge S_\ell\). Thus for a nonempty residual the only remaining possibility is \(r=\ell-1\).
+
+Here \(M=2\) on the first plateau \(L\le N<3L/2\), and \(M=3\) on the second plateau \(3L/2\le N<2L\). Since \(B\) fails \(M\), it has at most \(M-1\) agents, all with periods at least three. Hence from \eqref{eq:weightA}, using \(t=2/L\),
+\[
+ D(A)\le S_{\ell-1}+\frac{t(M-1)}{2+t}
+ =S_{\ell-1}+\frac{M-1}{L+1}.
+\]
+When \(M=2\), this is strictly below \(S_\ell\), as
+\(S_\ell-S_{\ell-1}=1/(L/2+1)>1/(L+1)\).
+So on the first plateau, only \(r=k\) can maximize the density, with equality at \(k=\ell,A=F_\ell\).
+
+When \(M=3\), the displayed bound exceeds \(S_\ell\) by
+\(2/[(L+1)(L+2)]\). Equality forces exactly two compressed agents, both of period three; equality in the original ceiling lower bounds then forces their initial periods both to equal \(2^r(3-1)+1=L+1\). Equality in the independent prefix bound forces every prefix period to be the corresponding ruler period. This identifies the only possible equality roster, which we now verify attains the maximum.
+
+Take \(F_{\ell-1}\) together with two agents of period \(L+1\). Repeated applications of \eqref{eq:source-lambda} to the successive period-two agents after compression give
+\[
+ \lambda(A)=2^{\ell-1}\lambda((3,3))+2^{\ell-1}-1
+ =3L/2-1,
+\]
+because two period-three agents cover two slots and cannot cover three. Thus this roster fails every \(N\ge3L/2\). Its density is exactly the upper value. The ruler already attains the first plateau. All equality cases have been accounted for, including the possibility of original periods larger than \(N\), which would strictly increase density on truncation and therefore cannot occur in a maximizer.
+\end{proof}
+
+\section{An exact finite reduction for all window lengths}
+Even without the pruning in \eqref{eq:reduction}, the same prefix-residual argument gives an exact finite optimization for any \(N\ge1\):
+\[
+ \Delta(N)=\max_{\substack{0\le r\le\lfloor\log_2N\rfloor\\
+ M=\lfloor N/2^r\rfloor,\ B\text{ fails }M\\
+ |B|<M,\ 3\le b\le\max(3,M)\ (b\in B)}}
+ \left(S_r+2^{-r}\sum_{b\in B}\frac1{b-1+2^{-r}}\right).
+\]
+Here \(B\) may be empty. Every failing original roster gives one of these upper values by choosing its maximal prefix and truncating the residual as above; the case of empty residual is included. Conversely, use the ruler prefix \(F_r\) and tail periods \(2^r(b-1)+1\), one for each \(b\in B\). The repeated exact compression identity gives lifetime
+\[
+ 2^r\lambda(B)+2^r-1.
+\]
+Because \(\lambda(B)<M\), this is at most \(2^rM-1<N\), and the constructed roster has exactly the displayed density. The formula follows. It does not assert an efficient general algorithm or an evaluated table of all \(N<32\).
+
+\section{Scope}
+The strict equality question in Problem~1 is settled at every window length, and the exact \(\Delta(N)\) and its unique maximizing roster are determined for every \(N\ge32\). The small finite reduction is stated exactly; the full explicit small-window table is not asserted. All use of prior doubling, dyadic compression, distinct-period and uniform minimum-period-three theorems is credited. The new residual reduction does not assert any new result for the critical horizon \(f(k)\), for packing, or for the algorithmic complexity of finding a perpetual schedule. The finite certificate has no dependence on unverified numerical estimates.
+
+\begin{thebibliography}{10}
+\bibitem{Jalan}
+A. Jalan,
+\emph{Finite Horizons in Pinwheel Covering: How Long Can a Failing Team Keep Going?},
+arXiv:2612.45509v1, 24 December 2026, especially Theorems 3.1--3.2, Corollaries 3.4 and 4.1, and Section 8 Problem 1.
+\url{https://arxiv.org/html/2612.45509v1}.
+
+\bibitem{Fixed}
+B. Stone,
+\emph{The two densest unschedulable pinwheel covering rosters: an affirmative answer to Jalan's Problem 3},
+1 January 2027, immutable repository revision.
+\href{https://github.com/blakestone-x/math/blob/a90ae8afe7362554bc91087f7caca8b1bfdc7129/Combinatorics/Kelvin-Jalan-Pinwheel-Covering-Problem3-Exact-Fixed-Agent-First-Second-Density-20270101/paper.tex}{immutable repository manuscript}.
+
+\bibitem{AFTDdistinct}
+AFTD (Auto-Formalizing Theoretical Domains), OP-2742,
+\emph{The Sharp Density Threshold for Pinwheel Covering with Any Number of Distinct Periods},
+4 December 2026; exact Lean declaration
+\texttt{pinwheel\_cover\_threshold\_distinct\_periods}, listed verified 22 December 2026.
+\url{https://rainwangphy.github.io/aftd-platform/d/pinwheel_cover_threshold_distinct_periods/}.
+
+\bibitem{AFTDmin}
+AFTD, exact Lean declaration
+\texttt{pinwheel\_no\_two\_cover\_at\_six\_type\_density},
+listed verified 4 December 2026.
+\url{https://rainwangphy.github.io/aftd-platform/d/pinwheel_no_two_cover_at_six_type_density/}.
+
+\bibitem{He}
+Z. He, \emph{Sharp density thresholds for covering pinwheel schedules},
+World Research State, WRS-P003452-v1, Theorems 1--2.
+\url{https://worldresearchstate.com/research/papers/WRS-P003452/v/1/paper.pdf}.
+
+\bibitem{AFTDtripling}
+AFTD, OP-4711, \emph{A failing pinwheel team can triple its lifetime with each new agent},
+31 December 2026.
+\url{https://rainwangphy.github.io/aftd-platform/blog/2026-12-31-op-4711/}.
+
+\bibitem{Tripling}
+B. Stone, \emph{Pinwheel covering: a tripling family and critical horizons beyond the dyadic scale},
+30 December 2026, repository note.
+\href{https://github.com/blakestone-x/math/blob/f64dbdd342db08cc25c5f88dc3361aed1b589e21/Combinatorics/Jalan-PinwheelCovering-ExactTriplingCriticalHorizons-20261230/manuscript.tex}{immutable repository manuscript}.
+
+\bibitem{Tensor}
+\emph{Superexponential lower and double-exponential upper bounds for pinwheel covering critical horizons},
+30 December 2026, repository note.
+\href{https://github.com/blakestone-x/math/blob/f64dbdd342db08cc25c5f88dc3361aed1b589e21/Combinatorics/Jalan-PinwheelCovering-SuperexponentialCriticalHorizon-PotentialTensorProduct-20261230/manuscript.tex}{immutable repository manuscript}.
+\end{thebibliography}
+\end{document}
