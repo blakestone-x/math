@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\OPT}{\operatorname{OPT}}
+\newcommand{\wt}{\operatorname{wt}}
+\title{Count-constrained monophonic convexity on split graphs:\\ an approximation-preserving equivalence with\\ densest subhypergraphs and an exact signed-weight extension}
+\author{Kelvin Research}
+\date{1 January 2027}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish polynomial approximation-preserving reductions in both directions between nonnegative weighted, count-constrained monophonic convexity on split graphs and weighted Densest $k$-Subhypergraph. The forward reduction permits an arbitrary designated set, not only the clique or the entire vertex set. It uses the classical split-graph convexity decomposition into safe independent vertices and at most one exceptional independent vertex, followed by a hypergraph oracle and a count repair that never decreases weight. The reverse reductions preserve the optimum even when the count constrains the entire convex set and vertex weights are binary. These results strengthen the parameter dependence of the recent split-graph hardness reduction of Zhang--Fang--Su for an arbitrary designated set, transfer approximation hardness under the updated Almost-ETH hypothesis to the total-cardinality variant, and give an exact-only extension of the hypergraph oracle reduction to signed rational weights. The older split-graph characterization, densest-subgraph hardness results and lexicographic weighting techniques are credited explicitly.
+\end{abstract}
+
+\section{Problems and results}
+
+A set $R$ of vertices in an undirected graph is \emph{monophonically convex} if it contains every induced path between each two of its vertices. The split graphs considered here have a specified decomposition $H=(K\mathbin{\dot\cup}L,E)$ where $K$ is a clique and $L$ an independent set; neither part is required maximal or nonempty. For each $z\in L$, its neighborhood $N(z)$ is a subset of $K$. Given a designated set $A\subseteq V(H)$ and weights $w_v$, define the count-indexed profile
+\[
+ F_{H,A,w}(q)=\max\left\{\sum_{v\in R}w_v:
+ R\text{ monophonically convex},\quad |R\cap A|=q\right\}.
+\]
+The maximum of an empty collection is $-\infty$. The complete profile consists of the values for $0\le q\le |A|$; outside this range infeasibility is immediate.
+
+Weighted Densest $k$-Subhypergraph (WDkSH) takes an explicitly listed finite hypergraph with vertex set $U$, nonnegative rational weights on hyperedges, and $0\le k\le|U|$. It asks for $k$ vertices maximizing the total weight of hyperedges contained in the chosen set. We allow repeated hyperedges (whose weights can be combined), singletons, and the empty hyperedge (a known additive constant). The unweighted problem and its relation to Densest $k$-Subgraph are classical; see Chlamt\'a\v c--Dinitz--Konrad--Kortsarz--Rabanca \cite{DkSH}.
+
+Zhang--Fang--Su \cite{ZFS} recently formulated the count-indexed convex profile problem and gave a clique-tree dynamic program for chordal graphs. They proved NP-completeness and a parameterized lower bound on split graphs even for $A=V(H)$ with nonnegative integral weights. We develop the following stronger split-graph results.
+
+\begin{theorem}[Nonnegative oracle equivalence]\label{thm:oracle}
+For split graphs, arbitrary designated sets $A$, and nonnegative rational vertex weights, the fixed-count problem reduces to at most $|L|+1$ nonnegative WDkSH instances, each with at most $|V(H)|$ vertices and $O(|V(H)|)$ listed hyperedges. There is a polynomial-time conversion from any feasible hypergraph oracle solution to a convex set with the required count, and a multiplicative approximation factor is preserved across the oracle calls.
+
+Conversely, nonnegative WDkSH reduces exactly, with an approximation-preserving solution map, to each of the following split-graph problems:
+\begin{enumerate}
+\item the designated set is the clique, with the count parameter equal to the hypergraph budget;
+\item the designated set is the entire graph, with an explicitly constructed polynomial-size count.
+\end{enumerate}
+In both reductions ordinary unweighted hypergraph inputs yield binary vertex weights.
+\end{theorem}
+
+In particular, the full arbitrary-designation constrained problem is approximation-equivalent via polynomial-time oracle reductions to WDkSH. These assertions concern the nonnegative objective, not merely a gap on an auxiliary decision instance.
+
+\begin{theorem}[Signed exact-only extension]\label{thm:signed}
+For arbitrary designated sets and signed rational weights on split graphs, the exact fixed-count problem admits a polynomial-time Turing reduction to nonnegative rational-weight WDkSH. It uses $O(n^2)$ calls per count, polynomial-size instances and polynomially encoded weights, where $n=|V(H)|$. This theorem makes no multiplicative approximation-preservation claim for signed inputs.
+\end{theorem}
+
+We establish these theorems using the classical structural decomposition of monophonically convex sets on split graphs, which we recall and credit below. The conditional complexity consequences will use the exact statement of Almost-ETH and approximation hardness in the current revision of Manurangsi's work \cite{Manurangsi}; no assertion of an obsolete hardness assumption is needed.
+
+\section{Classical split-graph structure}
+
+\begin{lemma}[Safe and exceptional vertices; classical structure]\label{lem:split}
+Write $X=R\cap K$. A selected vertex $y\in R\cap L$ is called safe if $N(y)\subseteq X$, and exceptional otherwise. Then $R$ is monophonically convex if and only if all its selected independent vertices are safe except possibly one exceptional vertex $z$, and that exceptional vertex must satisfy $X\subsetneq N(z)$.
+\end{lemma}
+\begin{proof}
+Use the component-neighborhood characterization: $R$ is monophonically convex if and only if the neighborhood of every connected component of $H-R$ induces a clique \cite[Proposition 2.1]{ZFS}. If $K\setminus X$ is nonempty, it is a clique in one omitted component $C$. Every omitted independent vertex adjacent to $K\setminus X$ lies in this component. All other omitted components are singleton independent vertices whose neighbors are contained in $X$, hence form a clique. The selected neighborhood of $C$ consists of all $x\in X$ and precisely the exceptional selected independent vertices. It induces a clique exactly when there is at most one exceptional vertex and, if present, it is adjacent to every element of $X$. Its exceptionality means the containment of $X$ in its neighborhood is strict. If $K\setminus X$ is empty, no exceptional vertex exists and every omitted component is a singleton with a clique neighborhood. If $K$ is empty, all vertices are isolated. This proves the claim, including empty selections and isolated vertices.
+\end{proof}
+
+This is the familiar split-shelling decomposition of Cardinal--Doignon--Merckx \cite[Propositions 2.1--2.2, Corollary 2.1 and the subsequent $i$- and $*$-feasible decomposition]{CDM17}, in complementary convex-set notation. We do not claim the characterization as new. Their earlier optimization results on split graphs and chordal graphs \cite{CDM17,CDM19} treat the unconstrained objective.
+
+For clarity, the characterization already gives a convenient expression for the signed objective in the special case $A=K$. For $0\le q\le |K|$, define $w_z^+=\max(0,w_z)$ and take the maximum over an absent exceptional candidate to be zero. Then
+\begin{equation}\label{eq:clique-formula}
+ F(q)=\max_{\substack{X\subseteq K\\ |X|=q}}
+ \left(
+ \sum_{x\in X}w_x+
+ \sum_{\substack{z\in L\\ N(z)\subseteq X}}w_z^+
+ +\max\left\{0,\max_{\substack{z\in L\\ X\subsetneq N(z)}}w_z\right\}
+ \right).
+\end{equation}
+Indeed, for fixed $X$ all positive safe weights may be included independently, and at most one exceptional positive weight may be chosen. This expresses the clique-designated objective as weighted hyperedge containment plus one optional exceptional bonus. For exact signed optimization one can enumerate the exceptional candidate, restrict the ground set to its neighborhood (of size greater than $q$), and represent the clique vertices' weights by singleton hyperedges. Adding a common nonnegative offset to those singleton weights and subtracting its value times $q$ makes the hypergraph weights nonnegative for exact optimization. The next section gives a more general solution-preserving equivalence for arbitrary designated sets and nonnegative weights.
+
+\section{From arbitrary designated split profiles to hypergraphs}
+
+Fix an instance of the nonnegative problem and a count $q$ in the feasible range. Enumerate $|L|+1$ cases:
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{itemize}
+\item No marked independent vertex: put $K'=K$, $L'=L$, and no forced vertex.
+\item A marked independent vertex $z\in L$: force $z$ selected, put $K'=N(z)$, and
+\[
+ L'=\{y\in L\setminus\{z\}:N(y)\subseteq K'\}.
+\]
+\end{itemize}
+In each case the allowed clique selection is some $X\subseteq K'$, and all selected vertices in $L'$ must be safe. In the marked case we allow $X=K'$ so that the marked vertex is then safe as well. All resulting sets are convex by Lemma~\ref{lem:split}; every convex set is represented in a case (choose its exceptional vertex if it has one). Overlaps among cases cause no difficulty.
+
+Let $\eta=\mathbf1[z\in A]$ in a marked case, and let $\eta=0$ otherwise. Let the forced weight $w_z$ be zero when there is no marked vertex. Define $q'=q-\eta$. Because weights are nonnegative, we may include all uncounted allowed clique vertices $K'\setminus A$ without decreasing the weight or changing the count. Adding them preserves case feasibility: any safe vertex stays safe, and the marked vertex is adjacent to every added clique vertex. Similarly we may add every uncounted safe independent vertex.
+
+Construct the following nonnegative WDkSH instance:
+\[
+ U=(K'\cap A)\cup(L'\cap A),\qquad
+ C=\sum_{x\in K'\setminus A}w_x+w_z.
+\]
+For each $x\in K'\cap A$ include a singleton hyperedge $\{x\}$ of weight $w_x$. For each $y\in L'$ include one hyperedge
+\begin{equation}\label{eq:edge}
+ E_y=(N(y)\cap A)\cup
+ \begin{cases}
+ \{y\},&y\in A,\\
+ \varnothing,&y\notin A,
+ \end{cases}
+ \qquad \wt(E_y)=w_y.
+\end{equation}
+The budget is $q'$. If it is outside $[0,|U|]$ the case is infeasible and is skipped. Hyperedges with size exceeding the budget can be discarded. An empty hyperedge can be added into $C$ instead; this must not be counted twice. Repeated identical sets are combined by summing weights. The instance has at most $n=|V(H)|$ ground vertices and $O(n)$ hyperedges, with polynomial incidence size.
+
+\subsection{Forward objective bound}
+Let $R$ be a convex set in the case, of count $q$. Extend it if necessary by including all uncounted allowed clique vertices and all now-safe uncounted independent vertices. Nonnegative weights ensure this is no worse and it remains feasible with exact count. The set of its selected designated vertices other than the forced marked vertex is $Y\subseteq U$ with $|Y|=q'$. Every selected counted clique contributes its singleton reward; every selected independent $y\in L'$ contributes the hyperedge reward, because its designated neighbors lie in $Y$ and, if $y$ is itself designated, $y\in Y$. The remaining weights are included in the constant $C$. Thus the convex set's weight is no greater than $C$ plus the hypergraph value of $Y$.
+
+\subsection{Reverse map and count repair}
+Take any $q'$-subset $Y$ of $U$, not necessarily an optimum. Set
+\[
+ X=(Y\cap K')\cup(K'\setminus A).
+\]
+Select $X$, select the forced marked vertex if applicable, and for every $y\in L'$ with $N(y)\subseteq X$ select $y$ if it is uncounted or belongs to $Y$. In particular, a counted independent vertex in $Y$ with some missing neighbor is dropped. Such a vertex contributes no reward in~\eqref{eq:edge}; conversely every rewarded hyperedge corresponds to a selected independent vertex. The resulting convex set has weight exactly $C$ plus the hypergraph value at $Y$. Its count may be below $q$ because of dropped unsafe independent vertices.
+
+Repair the count as follows. Add unselected designated allowed clique vertices one at a time until the count becomes $q$ or all of $K'$ is selected. These additions preserve the case and cannot decrease weight. If all of $K'$ is selected and the count remains below $q$, every vertex in $L'$ is now safe, so fill the remaining count by adding unselected designated vertices of $L'$. There are sufficiently many available: $q'\le |U|$, and the only designated contributions other than the forced marked vertex lie in $U$. We can optionally add newly safe uncounted independent vertices at any stage. The nonnegative hypothesis ensures no repair decreases weight; the case structure ensures no addition destroys convexity. The count becomes exactly $q$ and the output weight is at least $C$ plus the hypergraph objective at $Y$.
+
+The two directions prove equality of the case optimum and $C$ plus its WDkSH optimum. This includes empty and singleton cases, arbitrary counted independent vertices, and all-zero weights. If an $\alpha$-approximation to a nonnegative WDkSH instance returns a $q'$-subset of value at least $V^*/\alpha$, the repair returns weight at least
+\[
+ C+V^*/\alpha\ge(C+V^*)/\alpha
+\]
+because $C\ge0$. Treat empty hyperedges the same way as constants. Taking the highest-weight result among the enumerated cases preserves the factor. The instance construction, repair and number of calls are polynomial. This proves the first half of Theorem~\ref{thm:oracle}, and repeating for each count yields an algorithm for the complete profile given such an oracle.
+
+\section{Reverse reductions}
+
+Let a nonnegative weighted hypergraph on $n$ ground vertices with $m$ edges and budget $k$ be given. Discard every hyperedge of size greater than $k$, as it cannot contribute to the optimum; now write $m$ for the remaining number. Repeated edges can either be combined or represented separately. Empty hyperedges are allowed.
+
+\subsection{Designated clique, preserving the budget}
+Make all ground vertices a clique $K=A$. For every remaining hyperedge $e$ add an independent vertex $z_e$, adjacent precisely to $e$. Give each clique vertex weight zero and $z_e$ the weight of $e$. Impose count $q=k$. Any feasible selected clique set $X$ has size $k$, whereas $|N(z_e)|=|e|\le k$. No strictly larger neighborhood containing $X$ is possible, so Lemma~\ref{lem:split} excludes exceptional vertices. Therefore selected independent vertices correspond only to hyperedges contained in $X$.
+
+For any feasible convex set, its clique selection is a $k$-subset of the original ground set with hypergraph value at least the set's weight. Conversely, every $k$-subset $X$ extends to a feasible convex set by including all $z_e$ for $e\subseteq X$, realizing exactly the hypergraph value. The reduction preserves the optimum and approximation factor, and has $n+m$ graph vertices. In particular, ordinary graph Densest $k$-Subgraph gives binary weights, edge-vertices of independent-side degree two, and the exact same count parameter $q=k$ for $k\ge2$.
+
+\subsection{Total-cardinality reduction}
+We now strengthen the reverse reduction to $A=V(H)$, the total-cardinality scope emphasized in the source hardness result. Put $B=m+1$. For each original ground vertex $x$ make a block of $B$ clique clones. Add $m$ dummy clique vertices, making the entire collection a clique. For each remaining hyperedge $e$ add an independent vertex $z_e$, adjacent to every clone of every vertex in $e$, with no dummy neighbors. Again give all clique vertices weight zero and $z_e$ its hyperedge weight. Require total cardinality
+\[
+ Q=kB+m<(k+1)B.
+\]
+For a feasible set of this size, its clique selection $X$ has size at least $Q-m=kB$. Each independent vertex has neighborhood size $B|e|\le kB\le|X|$, so no exceptional vertex can be selected. Every selected $z_e$ must therefore have all the clone blocks of its endpoints completely selected. Let $S$ be the set of ground vertices whose entire blocks are selected. Since $|X|\le Q<(k+1)B$, at most $k$ blocks are complete. All chosen hyperedge vertices correspond to edges contained in $S$. Extend $S$ arbitrarily to $k$ original vertices; their hypergraph value is at least the convex set value, by nonnegativity.
+
+Conversely, from any ground set of size $k$, select all its $kB$ clones and all hyperedge vertices induced by that set. If the number of such vertices is $s\le m$, add $m-s$ dummy clique vertices to reach size $Q$. Every selected independent vertex is safe; the set is convex and its weight is exactly the hypergraph value. This proves equality and approximation transfer. It also covers $m=0$ (then $B=1$), zero weights, and empty hyperedges. The graph has $nB+2m$ vertices, hence polynomial encoded length, and binary weights for unweighted inputs. For graph Densest $k$-Subgraph this order is $O(n^3)$. The count $Q$ is not linear in $k$ here, so we do not infer a stronger parameterized lower bound in this total-cardinality restriction. Theorem~\ref{thm:oracle} is proved.
+
+\section{Parameter and approximation consequences under current assumptions}
+
+The first reverse reduction specializes to Clique: for a simple graph and $k\ge2$, its densest $k$-subgraph has $\binom{k}{2}$ edges if and only if it has a $k$-clique. With $A=K$ we obtain that the fixed-count decision problem is W[1]-hard with the count parameter $q=k$, even on split graphs with binary weights and each independent vertex of degree two. This is a parameter-preserving reduction, whereas the source's total-cardinality reduction has $q=1+k+\binom{k}{2}$ \cite[Appendix D]{ZFS}. The source already establishes W[1]-hardness; we do not claim first hardness. In the designated-clique variant the exact decision consequence also holds with all vertex weights one, since the value is then $k$ plus the number of selected independent vertices.
+
+We state subsequent lower bounds only under the explicitly defined current hypothesis in Manurangsi \cite[Hypothesis 3]{Manurangsi}. That revision, dated October 2026, replaces the hardness assumptions of earlier versions with Almost-ETH. Almost-ETH asserts that for every fixed $\gamma>0$, no deterministic algorithm decides 3SAT on $s$ variables in time $O(2^{s^{1-\gamma}})$. In the same paper Lemma 4 gives the equivalent clause-count formulation, using subconstant sparsification. We do not require or independently adjudicate the status of the older assumptions.
+
+\begin{corollary}[Linear parameter transfer and Almost-ETH]\label{cor:parameter}
+Under Almost-ETH, there is no deterministic exact decision algorithm for the designated-clique split-graph problem above of running time
+\[
+ 2^{O(q^c)}N^{O(q^{1-\delta})}
+\]
+for any fixed $c>0$ and $0<\delta<1$, where $N$ is the graph order and weights are binary.
+\end{corollary}
+\begin{proof}
+Use the clause-count formulation \cite[Lemma 4 and Appendix B]{Manurangsi}. Given a 3SAT instance on $m$ clauses, partition the clauses into $k=\lceil m^a\rceil$ balanced blocks, with a fixed $0<a<1$ and $ac<1$. For each block list all partial assignments to the variables appearing there that satisfy its clauses. There are at most $2^{3\lceil m/k\rceil}$ such assignments per block. If a block has no satisfying partial assignment, reject immediately; otherwise $k\le N_0$. Construct a graph with one vertex per partial assignment, no edges inside blocks and edges across blocks precisely when the assignments are consistent on their common variables. A $k$-clique chooses one assignment per block and these can be assembled consistently into a satisfying assignment. The converse is immediate.
+
+This standard grouping construction has $N_0\le k2^{3\lceil m/k\rceil}$ vertices and takes time polynomial in $N_0$ and $m$. Apply the designated-clique reverse reduction to this graph, with count $q=k$, graph order $N=O(N_0^2)$, binary weights and threshold $\binom k2$. Running the hypothetical algorithm would take time
+\[
+ 2^{O(k^c+k^{1-\delta}\log N)}
+ =2^{O(m^{ac}+m^{1-a\delta}+m^{a(1-\delta)}\log m)}.
+\]
+Construction adds at most an exponential in $O(m^{1-a}+\log m)$. Each exponent of $m$ in these bounds is strictly less than one, since $a,c,\delta$ were fixed as above. Thus 3SAT with $m$ clauses would be decidable in time $O(2^{m^{1-\gamma}})$ for some fixed $\gamma>0$, absorbing constants and logarithms into a smaller positive $\gamma$. This contradicts the clause-count formulation of Almost-ETH.
+\end{proof}
+The bound is specifically for the stated finite-power exponential prefactor. It is not a claim excluding every possible $f(q)N^{o(q)}$ under the updated hypothesis.
+
+\begin{corollary}[Almost-polynomial approximation hardness, even total cardinality]\label{cor:approx}
+Assuming Almost-ETH, for each fixed $0<\varepsilon<1$ there is no deterministic polynomial-time $2^{(\log_2 N)^{1-\varepsilon}}$-approximation for the nonnegative weighted fixed-count monophonic-convex problem on split graphs with binary weights, even when $A=V(H)$. The same conclusion holds for $A=K$.
+\end{corollary}
+\begin{proof}
+Manurangsi \cite[Theorem 1]{Manurangsi}, in the current revision, proves that for every fixed $0<\epsilon'<1$, Almost-ETH rules out a polynomial-time algorithm distinguishing a graph $G$ on $n$ vertices containing a $k$-clique from one in which every $k$-vertex subgraph has density at most $2^{-(\log_2 n)^{1-\epsilon'}}$. The perfect-completeness optimum in the former case is $\binom{k}{2}$, whereas the latter optimum is at most this quantity times the small density. Trivial small $k$ can be solved directly.
+
+Both reverse reductions of Section 4 preserve the optimum exactly and have graph order polynomial in $n$ ($O(n^3)$ suffices for total cardinality). With $\epsilon'=\varepsilon/2$, for all sufficiently large $n$ the hypothesized target approximation factor is strictly smaller than $2^{(\log_2 n)^{1-\epsilon'}}$. Thus its returned value distinguishes the perfect-completeness case from the stated soundness case. Bounded $n$ can be handled by exhaustive search. This contradicts the cited theorem. In particular the hardness is a transfer with the same updated assumption and type of approximation ratio, not a new hardness theorem for Densest $k$-Subgraph.
+\end{proof}
+
+The source's W[1] result and its older conditional ETH bound concern different restrictions and parameters. Our conclusions do not rely on a general assertion about the status of the old assumption or on a randomized variant of Almost-ETH. They also do not assert hardness of approximation with all weights one for $A=V(H)$, where the objective is simply the fixed cardinality.
+
+\section{Exact signed-weight completion}
+
+We prove Theorem~\ref{thm:signed}. Fix a signed rational-weight instance and a target count $q$. Use the same no-marked or one-marked case decomposition as Section 3, with allowed clique $K'$, allowed safe independent vertices $L'$, forced vertex if any, and $q'=q-\eta$. Write $V'=K'\cup L'$. Reject a case if $q'<0$ or $q'>|V'\cap A|$. Signed weights prevent the nonnegative monotonic repair from being used; instead we give an exact encoding.
+
+For each integer $r=0,\ldots,|V'\setminus A|$ (the intended number of uncounted candidates selected), create a WDkSH instance as follows. For every candidate $v\in V'$ construct disjoint token blocks $T_v$ of sizes
+\[
+ b_v=\begin{cases}B,&v\in A,\\1,&v\notin A,\end{cases}
+ \qquad B=n+1,
+\]
+where $n=|V(H)|$. Set the token budget $Q=Bq'+r$, and write $t=q'+r$. If a set of $Q$ tokens is a union of complete blocks, the quotient and remainder of $Q$ modulo $B$ give exactly the intended counts, because the number of uncounted vertices is less than $B$.
+
+Put $S=\sum_{v\in V'}|w_v|$ and choose
+\[
+ D=2S+1,\qquad M=(n+1)D+2S+1.
+\]
+For each candidate $v$ include a completeness-reward hyperedge $T_v$ of weight $Mb_v$. For each clique vertex $x\in K'$ include a closure-reward hyperedge $T_x$ of weight $D+w_x$. For each allowed independent vertex $y\in L'$ include a closure-reward hyperedge
+\[
+ T_y\cup\bigcup_{x\in N(y)}T_x
+ \quad\text{of weight }D+w_y.
+\]
+All weights are nonnegative, indeed positive, and identical hyperedges can be aggregated. Thus the number of ground tokens is at most $n(n+1)$, with at most $2n$ hyperedges and polynomial incidence size. All constants have polynomial rational bit length: $S$ is a sum of input absolute values, with denominator bit length bounded by the sum of input denominator bit lengths, followed by polynomial-size arithmetic. If the oracle accepts only integer weights, scaling by a common positive denominator is polynomial in the encoded input length and preserves optimization. Arbitrary real inputs can instead be viewed in the source's arithmetic model, without a bit complexity claim.
+
+For any $Q$-subset of tokens the sum of completeness rewards is at most $MQ$. Equality holds exactly when every selected token belongs to a completely selected block. If a partial block is selected, this sum is at most $M(Q-1)$, and the total closure rewards are at most $nD+S$. Therefore any such partial solution has objective
+\[
+ \le MQ-M+nD+S<MQ-S\le MQ+Dt-S.
+\]
+If all selected blocks are full, let $R'$ be the corresponding candidate vertices. Its designated and uncounted counts are $q'$ and $r$, respectively. Every selected clique vertex receives its closure reward, and a selected independent vertex receives its closure reward exactly when all its neighbors are selected. No unselected candidate can receive its closure reward since its own block is absent. If even one selected independent vertex is unsafe, the closure reward is at most $D(t-1)+S<Dt-S$, so the total objective is again strictly less than $MQ+Dt-S$.
+
+Conversely, any safe case selection $R'$ at the intended two counts gives a union of full blocks with token objective
+\[
+ MQ+Dt+\sum_{v\in R'}w_v\ge MQ+Dt-S.
+\]
+Consequently a WDkSH optimum reaching the threshold $MQ+Dt-S$ decodes into an exact feasible safe selection and, after subtracting $MQ+Dt$, its weight is the corresponding original optimum in the case with these two counts. If the optimum is below the threshold, there is no such feasible selection. The empty choice ($Q=t=0$) is handled by the same convention or directly. After decoding add the forced marked vertex weight if applicable. Taking the maximum over all $r$ and all no-marked or marked cases gives the exact profile at $q$, since every convex solution appears in some case. There are $O(n^2)$ calls per count. This proves Theorem~\ref{thm:signed}.
+
+This large-constant exact encoding uses standard radix and lexicographic weighting ideas. It does not preserve approximation ratios for signed instances, nor does it preserve the count parameter in the oracle calls.
+
+\section{Scope and prior work}
+The safe/exceptional structural decomposition is classical split-graph shelling-antimatroid theory \cite{CDM17}; its unrestricted chordal maximum-weight optimization extension \cite{CDM19} and other maximum-weight graph convexities \cite{Aklouche} are earlier results. The source \cite{ZFS} defines the count profile, already proves fixed-total-cardinality NP-completeness and W[1]-hardness using a heavier root and a quadratic parameter increase, and gives the general chordal clique-tree algorithm. Our contribution is the approximation-preserving count-constrained oracle equivalence for arbitrary designated sets on split graphs, the two exact reverse constructions, the current-hypothesis complexity transfers, and the exact signed-weight completion. The Densest $k$-Subhypergraph problem itself \cite{DkSH}, the Clique reduction techniques and the updated Densest $k$-Subgraph hardness input \cite{Manurangsi} are established tools. We do not claim a new unconstrained split-graph characterization, a new result on general chordal-graph approximation, an improvement in Densest $k$-Subgraph itself, an unconditional approximation lower bound, or absolute priority.
+
+\begin{thebibliography}{9}
+\bibitem{ZFS} T. Zhang, X. Fang and Z. Su, \emph{Weighted Monophonic-Convex Optimization on Chordal Graphs via Clique-Tree Dynamic Programming}, arXiv:2612.22162v1 (14 December 2026), especially Theorem 1.1, Corollary 1.2, Proposition 2.1 and Appendix D. \url{https://arxiv.org/html/2612.22162v1}.
+\bibitem{CDM17} J. Cardinal, J.-P. Doignon and K. Merckx, \emph{On the shelling antimatroids of split graphs}, Discrete Mathematics \& Theoretical Computer Science 19(1), Article 7 (2017), especially Proposition 2.1, Corollary 2.1 and the feasible-set decomposition. \url{https://arxiv.org/abs/1512.06073}.
+\bibitem{CDM19} J. Cardinal, J.-P. Doignon and K. Merckx, \emph{Finding a Maximum-Weight Convex Set in a Chordal Graph}, Journal of Graph Algorithms and Applications 23(2), 167--190 (2019). DOI: 10.7155/jgaa.00488.
+\bibitem{Aklouche} F. Aklouche, P. Berg\'e and M. Habib, \emph{On the maximum weight convex problem for some geometric graph-convexities}, arXiv:2608.30728 (2026). \url{https://arxiv.org/abs/2608.30728}.
+\bibitem{DkSH} E. Chlamt\'a\v c, M. Dinitz, C. Konrad, G. Kortsarz and G. Rabanca, \emph{The Densest $k$-Subhypergraph Problem}, SIAM Journal on Discrete Mathematics 32(2) (2018). \url{https://arxiv.org/abs/1605.04284}.
+\bibitem{Manurangsi} P. Manurangsi, \emph{Almost-Polynomial Ratio Almost-ETH-Hardness of Approximating Densest $k$-Subgraph}, arXiv:1611.05991v3 (27 October 2026), Theorem 1, Hypothesis 3, Lemma 4 and Appendix B. \url{https://arxiv.org/html/1611.05991v3}.
+\end{thebibliography}
+\end{document}
