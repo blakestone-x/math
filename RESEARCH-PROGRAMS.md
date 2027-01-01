@@ -1,0 +1,75 @@
+# Research programs
+
+Selected connected lines of independent mathematical research. Each program develops a reusable proof mechanism, then applies it to distinct questions and records the exact scope of each result. The [ranked results](TOP-RESULTS.md) and [full catalog](RESEARCH-CATALOG.md) retain the wider portfolio.
+
+## Tomographic nonuniqueness
+
+**Mechanism:** quadratic Boolean switching puts exponentially many sites in exposed convex position; determinant-one shears preserve the relevant fibers exactly. A separate entropy argument compares possible discrete measurement arrays with the number of convex lattice hulls.
+
+| Result | What the mechanism gives |
+| :--- | :--- |
+| [Continuous hyperplane X-rays](Geometry/Gardner-FiniteHyperplaneXRays-NegativeAllDimensions-ConvexQuadraticSwitchingShearedCaps-20270101/paper.pdf) | Negative answer to Gardner's 2013 question: finite prescribed hyperplane slices never determine all convex bodies in dimension ≥3, even smooth, centrally symmetric, positively curved bodies near a sphere. |
+| [Discrete higher-dimensional X-rays](Geometry/GardnerGritzmann-DiscreteTomography-FiniteHigherDimensionalXRays-NegativeConvexLatticeSwitching-20270101/paper.pdf) | Negative answer to Gardner–Gritzmann (1999), for every fixed finite collection of rational beams of dimension ≥2; sharp logarithmic multiplicity exponent. |
+| [Slice moments and silhouettes](Geometry/Gardner-FiniteHigherDimensionalXRays-SliceMomentSilhouetteInvisibility-20270101/paper.pdf) | The same ambiguity persists with all polynomial slice moments up to any fixed degree and additional exact silhouettes. |
+
+Remaining directions include ordinary line X-rays, adaptive measurements and analytic boundaries. None is implied by the above results.
+
+## Spectral inverse problems and mathematical physics
+
+**Mechanism:** isolate the finite or convex data that actually governs spectra, then use exact algebraic factorization, oscillatory averaging, and controllable spectral constructions.
+
+| Result | Contribution |
+| :--- | :--- |
+| [Audenaert–Kittaneh inverse singular values](Linear-Algebra/AudenaertKittaneh-CartesianSingularValueInverseProblem-ExactOneExceptionalHermitianEigenvalue-PolynomialSpectralFactorDecision-20270101/paper.pdf) | One exceptional Hermitian eigenvalue: exact real-polynomial factor and probability-residue feasibility. [Full constrained theorem A in Lean](Linear-Algebra/AudenaertKittaneh-CartesianSingularValueInverseProblem-ExactOneExceptionalHermitianEigenvalue-PolynomialSpectralFactorDecision-20270101/LeanFullHermitianSpectralTransfer/README.md). |
+| [Free Schrödinger embedded spectra](Mathematical-Physics/AtkinsonEveritt-Liu-KiselevLastSimon-SimultaneousEmbeddedEigenvalueFeasibility-ExactConvexCoulombEnvelope-RationallyIndependentCountableSpectrum-20270101/paper.pdf) | Convex feasibility region with a sharp fixed asymptotic width for rationally independent target momenta, including countably many states. |
+| [Periodic Schrödinger embedded spectra](Mathematical-Physics/LiuOng-KiselevRemling-PeriodicSchrodingerEmbeddedEigenvalues-ExactBlochWeightedConvexWidth-GroupVelocityThreshold-20270101/paper.pdf) | Weighted Bloch support function and exact group-velocity threshold, under joint nonresonance. |
+| [Periodic Jacobi embedded spectra](Mathematical-Physics/LiuOng-Lukic-ChuLyu-PeriodicJacobiSimultaneousEmbeddedEigenvalues-ExactBlochWeightedConvexCoulombWidth-20270101/paper.pdf) | The periodic discrete analogue: exact Bloch-weighted Coulomb envelope and critical threshold, including countably many nonresonant states. |
+| [Nonreal embedded-eigenvalue bifurcation](Mathematical-Physics/FrankHowlandMarletta-EmbeddedEigenvalues-ExactNonrealFirstOrderBifurcation-LocalSpectralAtomFormCriterion-20270101/paper.pdf) | First-order nonreal spectral bifurcation without weak limiting absorption; local atom/form criteria. |
+| [Quantum ping-pong](Mathematical-Physics/Soffer-Liu-QuantumPingPong-PositiveTimeDependentPotential-NoFrozenBoundStates-ExactLocalizedSolution-AllDimensionsCoulombTail-20270101/paper.pdf) | Time-dependent repulsive potential with no frozen eigenstates but an exactly localized orbit, at the uniform Coulomb envelope. |
+| [PT-symmetric Hill operators](Mathematical-Physics/BorisovTaimanov-WeikardChenLin-PTSymmetricPeriodicSchrodinger-ExactCompatibleMonodromyJetInterpolation-ArbitraryOrderFloquetExceptionalPoints-20270101/paper.pdf) | Exact compatible finite matrix jets and arbitrary-order real Floquet exceptional points. |
+| [Indefinite inverse-square spectral phase](Mathematical-Physics/LevitinSeri-IndefiniteInverseSquareTails-ArbitraryEvenCompactCore-ExactPhaseAndWeierstrassDiscriminant-TunableTransition-20270101/paper.pdf) | Compact-core tunability of the imaginary and off-axis accumulation regimes. |
+
+Remaining directions include resonant spectral tuples, faster uniform spatial decay and global spectrum constraints. These are mathematical results, not physical-device validations.
+
+## Graph recognition, complexity and exact algorithms
+
+**Mechanism:** identify the structural local constraint, isolate its independent pieces and exploit exact reductions or bounded-width algorithms. This combines graph decomposition, SAT-style witnesses and reusable finite proof verification.
+
+| Result | Contribution |
+| :--- | :--- |
+| [Planar clique-graph recognition](Graph-Theory/AlconFariaFigueiredoGutierrez-RobertsSpencer-PlanarCliqueGraphRecognition-PolynomialAllPlanar-BoundedGenusFPT-TriangleClusterDecomposition-20270101/paper.pdf) | Resolves the 2009/2013 planar restriction via triangle-connected four-clique clusters; fixed-parameter tractability by Euler genus. |
+| [Maximum-degree-five clique-graph recognition](Graph-Theory/AlconFariaFigueiredoGutierrez-CliqueGraphRecognition-MaximumDegreeFive-PolynomialSlackClusterDecomposition-20270101/paper.pdf) | Polynomial recognition at the first missing degree threshold, with coarser edge-cluster decomposition. |
+| [Fixed-diameter planar pebbling](Graph-Theory/LewisCusackDion-Appozai-PlanarPebblingFixedDiameter-ExactFPTBoundedFlowCertificates-20270101/paper.pdf) | Resolves the 2014 Reachable complexity question in every fixed planar diameter; bounded-flow certificates, exact optimization and bounded-genus algorithms. |
+| [Triangle, equistable and strongly equistable recognition](Graph-Theory/KloksLeeLiuMuller-BorosGurvichMilanic-TaoYangZang-TriangleConditionRecognition-coNPComplete-SelfComplementary-20270101/paper.pdf) | coNP-completeness, even for connected self-complementary input. |
+| [Weakly triangle and weakly CIS recognition](Graph-Theory/BorosGurvichMilanic-WeaklyTriangleRecognition-NPComplete-CriticalNonedgeSafePair-20270101/paper.pdf) | NP-completeness with a single critical nonedge encoding the decision problem. |
+| [Atom versus simplicial-vertex reduction](Graph-Algorithms/BoddyDabrowskiPaulusma-AtomsVersusAvoidingSimplicialVertices-ExactSeparationMinimumVertexCliqueCover-20270101/paper.pdf) | Natural separation using minimum vertex clique cover and a hereditary class. |
+| [Upper clique transversal](Graph-Algorithms/JaffkeDeLimaNikabadi-UpperCliqueTransversal-SimultaneousIntervalNumber-XPWeightedCounting-20270101/paper.pdf) | XP algorithm parameterized by simultaneous interval number and weighted counting; [formal sweep core](Graph-Algorithms/JaffkeDeLimaNikabadi-UpperCliqueTransversal-SimultaneousIntervalNumber-XPWeightedCounting-20270101/LeanExactSweepCompression/README.md). |
+| [Balanceable graphs](Graph-Algorithms/CaroHansbergMontejano-AhanjidehMilanicServatius-BalanceableGraphs-MaximumDegreeFPT-ExactLargeSizeParityClassification-20270101/paper.pdf) | FPT maximum-degree theorem and large-size parity classification; [formal reserve correction](Graph-Algorithms/CaroHansbergMontejano-AhanjidehMilanicServatius-BalanceableGraphs-MaximumDegreeFPT-ExactLargeSizeParityClassification-20270101/LeanExactReserveCorrection/README.md). |
+
+## Arithmetic probability and extremal number theory
+
+**Mechanism:** exact arithmetic residue allocation, weighted prime-process limits and sharp deterministic inequalities. Distributional laws and unconditional worst-case questions are explicitly distinct.
+
+| Result | Contribution |
+| :--- | :--- |
+| [Erdős–Hall separable integers (1978)](Number-Theory/ErdosHall-CambieVanDoorn-SeparableIntegers-FullDensityZeroConjecture-IsolatedPrimeSquarePartnerObstruction-20270101/paper.pdf) | Density-zero proof and [sharp logarithmic order](Number-Theory/ErdosHall-FordGreenKoukoulopoulos-SeparableIntegers-SharpLogLogOrder-QuantitativeIndependentBlockAmplification-20270101/paper.pdf). |
+| [Erdős #676 (1979)](Number-Theory/ErdosHoweHuffmanKohlmeyerKruer-PrimeSquareRemainders-SharpFullFixedThresholdTailExponent-ExactMaximalRemainder-676-20270101/paper.pdf) | Complete fixed-threshold tail exponent including maximal normalized remainder; the earlier threshold-one theorem is credited. |
+| [Erdős #684 (1979)](Number-Theory/ErdosLi-SmallPrimeBinomialParts-FunctionalGaussianLimit-ExactRecordMeanFirstPassage-684-20270101/paper.pdf) | Functional Gaussian fluctuations and record-mean first passage. |
+| [Chalk–Moser coprime rectangle (1958)](Number-Theory/ErdosChalkMoser-CoprimeRectangle-CompleteWorstSecondCoordinateDensityProfile-ExactAttainableSpectrum-1958-20270101/paper.pdf) | Exact adversarial-coordinate attainable density profile for typical first coordinates, beyond the prior existence threshold. |
+| [Chalk–Moser in all dimensions](Number-Theory/ErdosChalkMoser-PrimitiveLatticeBoxes-AllDimensions-ExactTypicalAdversarialDensityProfile-1958-20270101/paper.pdf) | Exact typical adversarial density spectrum and critical scale for primitive lattice boxes in every dimension. |
+| [Erdős #461](Number-Theory/ErdosGraham-SmoothComponentsDistinctConsecutiveIntegers-ExactTypicalAllScaleBuchstabProfile-MultiplicityLaw-461-20270101/paper.pdf) | Exact typical all-scale distinct smooth-component and multiplicity laws; worst-case unrestricted question remains open. |
+| [Erdős–Haight multiple packing (1975)](Number-Theory/ErdosHaight-MultiplePacking-ExactSharpMeasure-UniqueExtremizer-1975-20270101/paper.pdf) | Sharp measure and unique extremizer. [Formal uniqueness](Number-Theory/ErdosHaight-MultiplePacking-ExactSharpMeasure-UniqueExtremizer-1975-20270101/LeanCompleteUniqueness/README.md). |
+
+## Sparse matrix inequalities and combinatorial spectral structure
+
+**Mechanism:** convert the matrix problem into local degree penalties or a finite support-graph classification, then identify the exact equality blocks and formalize the structural equivalence.
+
+| Result | Contribution |
+| :--- | :--- |
+| [Projective-plane determinant bound MI-37](Linear-Algebra/Tripodo-BruhnRautenbach-SparseBinaryDeterminants-ProjectivePlaneBound-AllDensities-ModifiedDegreeNormalization-MI37-20270101/paper.pdf) | Analytic proof for all integer densities r≥15; with Tripodo’s prior r=3–14 theorem, all integer densities ≥3. |
+| [Determinant stability](Linear-Algebra/Tripodo-BruhnRautenbach-ProjectivePlaneDeterminants-ExactBlockStability-StrictExponentialGap-NoPlane-MI37-20270101/paper.pdf) | Identifies nearly extremal projective-plane incidence blocks for all densities r≥7, giving strict uniform exponential gaps where planes do not exist. |
+| [Horn–Zhan PSD-block spectral classification](Linear-Algebra/HornZhan-BlockPositiveSemidefinite-PerronSpectralRadius-ExactUniversalDirectedAndHermitianPatternClassification-20270101/paper.pdf) | Exact directed and Hermitian support classifications. [Formal local and SCC certificates](Linear-Algebra/HornZhan-BlockPositiveSemidefinite-PerronSpectralRadius-ExactUniversalDirectedAndHermitianPatternClassification-20270101/LeanOddSafeSCCEmbedding/README.md). |
+
+## Reproducibility
+
+Each contribution links to its mathematical statement, hypotheses, close prior work and proof. Where formal source exists, the links identify the actual theorem or component checked. Keep method-dependent lemmas reusable and extend them across a coherent body of results; preserve failed approaches with precise counterexamples rather than treating them as proofs of the target conjecture.

@@ -4,7 +4,7 @@
 
 Open mathematical problems, new theorems, counterexamples, proof mechanisms, and connections across mathematics and mathematical physics. The work combines research exploration, exact computation, adversarial proof checking, and formal mathematics.
 
-[Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
+[Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Research programs](RESEARCH-PROGRAMS.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
 
 ## Kelvin verified frontier additions — January 1, 2027, 23:46 UTC
@@ -71,6 +71,11 @@ Internal independent mathematical checks and final artifact checks completed. Sc
 Independent internal mathematical reviews; priority and external peer review remain provisional.
 
 ## Selected mathematical advances — January 1, 2027
+
+- **[Planar clique-graph recognition (2009/2013)](Graph-Theory/AlconFariaFigueiredoGutierrez-RobertsSpencer-PlanarCliqueGraphRecognition-PolynomialAllPlanar-BoundedGenusFPT-TriangleClusterDecomposition-20270101/paper.pdf)**: Polynomial-time recognition for all planar inputs, with a triangle-cluster decomposition and fixed-parameter extension to bounded Euler genus.
+- **[Graph pebbling complexity (2014)](Graph-Theory/LewisCusackDion-Appozai-PlanarPebblingFixedDiameter-ExactFPTBoundedFlowCertificates-20270101/paper.pdf)**: Polynomial reachability and solvability for every fixed planar diameter, exact bounded-flow certificates, and optimization for bounded diameter and treewidth.
+- **[Projective-plane determinant bound MI-37](Linear-Algebra/Tripodo-BruhnRautenbach-SparseBinaryDeterminants-ProjectivePlaneBound-AllDensities-ModifiedDegreeNormalization-MI37-20270101/paper.pdf)**: Sharp bound at every integer density ≥15, complementing Tripodo's prior 3–14 theorem; [quantitative block stability](Linear-Algebra/Tripodo-BruhnRautenbach-ProjectivePlaneDeterminants-ExactBlockStability-StrictExponentialGap-NoPlane-MI37-20270101/paper.pdf) across densities ≥7.
+
 
 - **[Gardner & Gardner–Gritzmann tomography (2013 / 1999)](Geometry/Gardner-FiniteHyperplaneXRays-NegativeAllDimensions-ConvexQuadraticSwitchingShearedCaps-20270101/paper.pdf)**: No finite prescribed hyperplane X-rays determine all convex bodies in any dimension ≥3, even smooth positively curved centrally symmetric bodies near a ball. [Discrete theorem](Geometry/GardnerGritzmann-DiscreteTomography-FiniteHigherDimensionalXRays-NegativeConvexLatticeSwitching-20270101/paper.pdf): all fixed rational higher-dimensional beams, with sharp exponential ambiguity among affinely inequivalent lattice sets.
 - **[Erdős #676: maximum prime-square remainder (1979)](Number-Theory/ErdosHoweHuffmanKohlmeyerKruer-PrimeSquareRemainders-SharpFullFixedThresholdTailExponent-ExactMaximalRemainder-676-20270101/paper.pdf)**: Sharp frequency order $X/(\log X)^t$ for every fixed $0<t\le3/2$; the maximal normalized remainder $3/2$ occurs infinitely often. Earlier $t=1$ theorem credited. [Arbitrary deterministic shifts](Number-Theory/ErdosHoweHuffmanKohlmeyerKruer-PrimeSquareRemainders-ArbitraryDeterministicShift-ExactSubsequentialMarkedCouplingClassification-676-20270101/paper.pdf).
@@ -314,9 +319,9 @@ Independent internal mathematical checks; external priority and referee acceptan
 
 ## Research momentum
 
-![Weekly research output index: December 21–27, 280; December 28–31, 2316 (partial week).](assets/research-progress.svg)
+![Weekly research output index: December 21–27, 280; December 28–January 1, 2803 (partial week).](assets/research-progress.svg)
 
-<sub>[Progress data](RESEARCH-PROGRESS.md) · snapshot December 31, 2026, 23:54 UTC.</sub>
+<sub>[Progress data](RESEARCH-PROGRESS.md) · snapshot January 1, 2027, 23:53 UTC.</sub>
 
 
 
