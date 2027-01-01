@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Maximum linear arrangement on trees of diameter at most five is polynomial-time solvable}
+\author{Kelvin Research}
+\date{1 January 2027}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact polynomial-time algorithm for unrestricted maximum linear arrangement on every unweighted tree of diameter at most five, allowing arbitrary vertex degrees. The algorithm computes an optimal arrangement in $O(N^{12})$ word operations. It uses edge orientations and a descending threshold dynamic program whose delayed contributions have depth two. This answers the first open question in Section XI of Al Mamun, Ameen, Sarkar and Islam (arXiv:2612.51032v1), who prove NP-completeness already at diameter six. The result establishes the diameter-five/six tractability boundary under $\mathrm P\ne\mathrm{NP}$. We do not address their separate approximation question.
+\end{abstract}
+\section{Introduction}
+For a finite tree $T=(V,E)$ on $N$ vertices, the maximum linear arrangement problem asks for a bijection $p:V\to\{0,\ldots,N-1\}$ maximizing
+\[
+ M(T)=\max_p\sum_{uv\in E}|p(u)-p(v)|.
+\]
+No restrictions are imposed on crossings, projectivity or the positions of the vertices. Al Mamun et al.~\cite{mamun}, Theorem 1, prove NP-completeness for trees of diameter exactly six and leave the diameter-at-most-five case open in Section XI. Their orientation identity and imbalance formula (Lemmas 1--2) are the starting point of our solution.
+
+Alemany-Puig, Esteban and Ferrer-i-Cancho~\cite{alep} establish structural properties of levels in optimal arrangements (Propositions 3.2--3.4) and related pendant-antenna properties (Lemmas 3.2--3.3), with exact algorithms for several special classes, including trees with at most two branching vertices. The leaf observation used below is closely related to this prior structural work; we provide its short proof in orientation language. The new part is a polynomial dynamic program accommodating unboundedly many branching vertices and unbounded degrees, while the diameter is at most five. Earlier bounded-degree tree algorithms~\cite{devos} use different restrictions. The linear-time algorithms under planarity or projectivity~\cite{planar} solve different optimization problems.
+
+\begin{theorem}\label{thm}
+Given an explicitly represented unweighted tree of diameter at most five on $N$ vertices, one can compute the exact value $M(T)$ and an attaining arrangement in $O(N^{12})$ word operations, with polynomial bit complexity. Value computation uses $O(N^9)$ words of rolling storage; an attaining arrangement can be recovered with $O(N^{10})$ words by retaining traceback for the winning outer run.
+\end{theorem}
+In particular the corresponding decision problem is in $\mathrm P$. Together with \cite[Theorem 1]{mamun}, this answers their first Section XI question and gives the stated diameter boundary, unless $\mathrm P=\mathrm{NP}$. Our exponent is only an upper bound, not an optimized implementation bound.
+
+\section{Orientation and leaf alignment}
+For an orientation of the edges of any simple graph, let $z_v$ denote indegree minus outdegree at $v$. Put
+\[
+ Q(z)=\sum_{u,v\in V}|z_u-z_v|,
+\]
+where the sum is over ordered pairs. The orientation identity of \cite[Lemma 1]{mamun} reads
+\begin{equation}\label{eq:orientation}
+ 4M(T)=\max_{\text{orientations}}Q(z).
+\end{equation}
+Indeed, the maximum over orientations of $\sum_v p(v)z_v$ for fixed $p$ is its undirected arrangement cost: orient each edge toward its greater position. Conversely, for fixed orientation the rearrangement inequality maximizes this linear form by sorting $z$ in increasing order. Since $\sum_v z_v=0$, its maximum is $Q(z)/4$. Thus sorting an optimal orientation produces an optimal unrestricted arrangement.
+
+For integer $t\geq 0$ write
+\[
+ P_t=\#\{v:z_v>t\},\qquad M_t=\#\{v:z_v<-t\}.
+\]
+The imbalance identity of \cite[Lemma 2]{mamun} gives
+\begin{align}
+ Q(z)&=\sum_{u,v}\max(|z_u|,|z_v|)-\sum_{t\geq0}(P_t-M_t)^2\\
+ &=\sum_{t\geq0}\left[N^2-(N-P_t-M_t)^2-(P_t-M_t)^2\right]\notag\\
+ &=2\sum_{t\geq0}\left[N(P_t+M_t)-P_t^2-M_t^2\right].\label{eq:score}
+\end{align}
+All sums terminate at $t=D-1$, where $D$ is the maximum degree of the graph. We maximize the integer score $Q/2$, then divide it by two to obtain $M(T)$.
+
+\begin{lemma}\label{lem:leaf}
+In every $Q$-maximizing orientation, a vertex incident with at least one pendant leaf has nonzero imbalance; its pendant edges all point toward it if the imbalance is positive, and all point away if it is negative.
+\end{lemma}
+\begin{proof}
+Suppose $z_v=a\geq0$ and an edge from $v$ points to a leaf $\ell$, whose imbalance is therefore $1$. Reversing that edge replaces $(a,1)$ by $(a+2,-1)$. The two pairs have the same sum, and the new pair has more widely separated endpoints. For every fixed $x$,
+\[
+ |a+2-x|+|-1-x|\geq |a-x|+|1-x|
+\]
+by convexity, as is also seen by expressing both old entries as convex combinations of the two new endpoints. The mutual distance strictly increases, since $a+3>|a-1|$. Summing over all ordered pairs shows a strict increase in $Q$, a contradiction. Reflection of signs handles the case $z_v\leq0$ with an incoming pendant edge. At $z_v=0$ either direction contradicts one of these two conclusions. 
+\end{proof}
+
+\section{Central decomposition}
+For $N=1$ the answer is zero. Every tree of diameter at most four has a center vertex whose distance to every vertex is at most two. Every tree of diameter five has a central edge; deleting it gives two rooted subtrees, each of depth at most two. These facts follow by taking the middle vertex or edge of a diameter path; they also give a linear-time construction of the decomposition. We use $h\in\{1,2\}$ central roots $r_i$, joined by one edge if $h=2$.
+
+Every nonroot vertex is a branch center adjacent to a root, or a leaf child of a branch center. A branch center of degree $d$ has $d-1$ leaf children; a leaf adjacent directly to the root counts as a branch center with $d=1$ and zero children. Write $L_{\mathrm{tot}}$ for the total number of leaf children of branch centers.
+
+By Lemma~\ref{lem:leaf} an optimum occurs among orientations described by the following choices. For $d\geq2$, choose $\sigma,\tau\in\{-1,1\}$: each leaf edge of the branch contributes $\sigma$ to the branch imbalance, and its edge to its root contributes $\tau$ to the branch imbalance. In this case the branch center and children have imbalance
+\[
+ z_{\rm branch}=\sigma(d-1)+\tau,\qquad
+ z_{\rm child}=-\sigma.
+\]
+The branch contributes $-\tau$ to its root. In particular the center's magnitude is $d$ if $\sigma=\tau$, or $d-2$ otherwise. At $d=2$ the latter is zero. For $d=1$ there are just two choices $\tau=\pm1$, with center imbalance $\tau$ and root contribution $-\tau$. We permit all these choices, including any that are not globally optimal. We do not impose a leaf alignment condition on the central roots.
+
+If there are two roots we separately enumerate the two orientations of their common edge, giving fixed contributions $e_1=\pm1$, $e_2=-e_1$. For one root put $e_1=0$. We also enumerate target final root imbalances $w_i\in[-N,N]\cap\mathbb Z$. For fixed targets and central orientation the required sum of branch contributions to root $i$ is $w_i-e_i$. Every orientation in this enumeration satisfying these constraints is feasible, and the family contains every optimal orientation.
+
+\section{Descending dynamic program}
+Fix the root targets and central edge orientation. Let $D$ be the maximum degree of \emph{all} vertices of the given tree, including the central roots. Process levels $d=D,D-1,\ldots,1$ in descending order. At level $d$, process each branch center of degree exactly $d$ individually, in any fixed order. Thus there are at most four transitions per branch.
+
+The key observation is that a branch of degree $d$ contributes to threshold counts at magnitude $d$ immediately, or at magnitude $d-2$ after a delay of exactly two levels, or never if the magnitude is zero. Once active it contributes to every lower positive magnitude threshold. Leaf children contribute only at level one. This permits a bounded pending queue.
+
+Each partial state consists of nine integer coordinates
+\[
+ (P,M,U_+,U_-,V_+,V_-,s_1,s_2,L_+).
+\]
+Their meanings during level $d$ are as follows.
+\begin{itemize}
+\item $P,M$ count already active positive and negative branch centers, with magnitude at least $d$.
+\item $U_+,U_-$ count previously decided reduced branch centers scheduled to activate at magnitude $d-1$.
+\item $V_+,V_-$ count reduced branch centers of the current degree scheduled to activate at magnitude $d-2$. They are zero at the start of the level.
+\item $s_i$ accumulates the signed parent-edge contributions from processed branch centers to root $i$. For $h=1$, $s_2$ is a dummy zero.
+\item $L_+$ counts all leaf children assigned positive imbalance so far.
+\end{itemize}
+The stored value is the maximum sum of completed threshold-score terms from levels strictly above $d$. The initial state is all zero, of value zero, and every other state is inaccessible. Counts lie between zero and $N$; signed sums lie between $-N$ and $N$.
+
+\subsection{Branch transitions}
+Let a branch of degree $d$ lie on side $i$. Update each reachable state by the following constant number of alternatives. Merge identical successor states by retaining the largest stored value.
+\begin{enumerate}
+\item If $d=1$, choose $\tau=\pm1$. Add one to $P$ or $M$ according to its sign and subtract $\tau$ from $s_i$.
+\item If $d\geq2$, choose $\sigma,\tau=\pm1$. Subtract $\tau$ from $s_i$ and add $d-1$ to $L_+$ if $\sigma=-1$. If $\sigma=\tau$, add one to $P$ or $M$ according to $\sigma$. Otherwise, for $d\geq3$, add one to $V_+$ or $V_-$ according to $\sigma$; if $d=2$, the imbalance is zero and neither magnitude count is increased.
+\end{enumerate}
+There is no score increment while processing the branches of a level.
+
+\subsection{Completing a level}
+After all its branches are processed, the active counts are exactly the branch-center contributions to the threshold $t=d-1$. Form
+\[
+ p=P+\sum_{i=1}^h{\bf1}_{w_i\geq d}
+       +{\bf1}_{d=1}L_+,\quad
+ m=M+\sum_{i=1}^h{\bf1}_{w_i\leq-d}
+       +{\bf1}_{d=1}(L_{\rm tot}-L_+).
+\]
+For $d=1$, every leaf child has already been assigned its sign; for $d>1$ none contributes. Increase the stored value by
+\[
+ N(p+m)-p^2-m^2.
+\]
+If $d>1$, shift the pending queue:
+\[
+ (P,M,U_+,U_-,V_+,V_-)
+ \longmapsto(P+U_+,M+U_-,V_+,V_-,0,0).
+\]
+Keep the remaining coordinates unchanged, and again merge identical states by retaining the larger value. The procedure applies also to levels containing no branch centers.
+
+After completing level one, retain only states with $s_i=w_i-e_i$ for every root. Let $B$ be the largest stored value among these states and all enumerations of root targets and central orientation. Return $B/2$.
+
+\subsection{Correctness}
+We prove the invariant by induction over branch and queue updates. At the start of the top level all branch centers are unprocessed, and there is no pending contribution. Each branch decision determines its actual imbalance and the signs of all its children as well as its contribution to the root. If the center is immediately active, it contributes to this and all lower thresholds, hence increments the appropriate active count. If it is reduced and nonzero, it first contributes two levels later. The two-slot queue exactly records these delayed activations and shifts them to the appropriate next threshold. A future branch of smaller degree cannot contribute to the current threshold. Thus at completion of a level, active counts and the fixed root targets give the exact current threshold totals, adding leaf children only at level one. Equation~\eqref{eq:score} makes the accumulated score exact. For partial orientations inconsistent with the final root targets the earlier score simply uses hypothetical root values; these partial choices are excluded at the final test.
+
+Every partial orientation choice is represented by its state. Identical states have identical possible future transitions, score increments and terminal feasibility: the information needed about the past consists precisely of the active and delayed counts, root sums and leaf signs. Discarding the smaller stored value therefore cannot lose a better final orientation. Conversely, every path of transitions represents actual edge orientations in the allowed family. The final root constraints ensure that the conditional scores correspond to the true imbalances of those orientations. Thus $B$ is the maximum score among the allowed orientations. Lemma~\ref{lem:leaf} guarantees that this family contains a global optimum. Equations~\eqref{eq:orientation}--\eqref{eq:score} now prove that $B/2=M(T)$. Retaining a maximizing predecessor at every transition yields the orientation itself, and sorting its imbalance vector yields an attaining arrangement.
+
+\subsection{Complexity}
+There are at most $(2N+1)^9=O(N^9)$ states. Each branch or level update requires at most a constant number of operations per state, with direct indexed arrays or equivalent bounded integer tables. There are $O(N)$ branch and level updates combined, so a fixed outer choice costs $O(N^{10})$ operations. There are at most $2(2N+1)^2=O(N^2)$ outer choices, giving $O(N^{12})$ total. Each count, root sum and accumulated score fits in $O(\log N)$ bits (even the crude score bound $O(N^3)$ suffices). This also supplies a polynomial bit-complexity bound. Rolling tables take $O(N^9)$ words; storing predecessors at all layers for the winning outer choice takes $O(N^{10})$ words, and can be done by rerunning that choice after value computation. Final sorting and the construction of the rooted decomposition are negligible in this time bound. This proves Theorem~\ref{thm}.
+
+\section{Exact implementation checks and scope}
+The accompanying author reference checker implements the entire state recurrence and traceback, including all outer choices, then verifies the actual arrangement cost. It compares against exhaustive enumeration of all edge orientations, independently sorted by imbalance, for 873 one-root or two-root multiset representations through $N=11$ (representations need not be distinct unlabeled trees) and 40 deterministic additional cases of orders 12--15. All 913 cases agree, with 905,829 brute orientation evaluations. These are implementation checks, not substitutes for the proof. Independent reconstruction and direct computational checks are recorded in the verification companion.
+
+Our algorithm is polynomial in the actual number of vertices. We make no polynomial-in-bit-length claim for a compressed weighted encoding of multiplicities, no extension to diameter six, and no claim about a general tree approximation scheme. The cited diameter-six hardness theorem is prior, not reproved here. The literature and source status were screened through 1 January 2027, including the preceding ninety days and older structural algorithms; no claim of absolute priority is made.
+\begin{thebibliography}{9}
+\bibitem{mamun} S. M. Abdulla Al Mamun, M. R. Ameen, T. Sarkar and A. Islam, \emph{Maximum Linear Arrangement Is NP-Complete on Trees of Diameter Six}, arXiv:2612.51032v1 (2026), \url{https://arxiv.org/abs/2612.51032}.
+\bibitem{alep} L. Alemany-Puig, J. L. Esteban and R. Ferrer-i-Cancho, \emph{Maximum linear arrangement: exact algorithms for specific classes of graphs and approximation algorithms for wide classes of graphs}, Journal of Combinatorial Optimization 52, art. 16 (2026), \url{https://doi.org/10.1007/s10878-026-01454-z}; arXiv:2312.04487v2.
+\bibitem{devos} M. DeVos and K. Nurse, arXiv:1810.12277v3, \url{https://arxiv.org/abs/1810.12277}.
+\bibitem{planar} L. Alemany-Puig, J. L. Esteban and R. Ferrer-i-Cancho, \emph{The maximum linear arrangement problem for trees under projectivity and planarity}, Information Processing Letters (2023), \url{https://doi.org/10.1016/j.ipl.2023.106400}.
+\end{thebibliography}
+\end{document}
+

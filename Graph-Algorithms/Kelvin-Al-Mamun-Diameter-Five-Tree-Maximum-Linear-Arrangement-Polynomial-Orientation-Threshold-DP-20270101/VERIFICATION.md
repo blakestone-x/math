@@ -1,0 +1,16 @@
+# Verification and source scope
+
+## Analytical review
+
+Two independent mathematical reconstructions passed: root review and a second reviewer using a distinct pendant-star convexity argument, an always-central-edge decomposition and independently enumerated grouped DP. The independent recurrence was polynomial with a looser exponent; its check is additional evidence, while the author proof obtains O(N^12) by processing branches individually and not enumerating leaf-sign totals as outer targets. The author DP distinguishes root target values, two signed delayed threshold queues, active branch counts, root contribution sums and positive leaf children. D is explicitly the maximum degree of the entire graph, not just branch centers. Root and independent mathematical reviews include correctness, feasibility/traceback, boundary cases, complexity and scope.
+
+## Exact diagnostics
+
+Run `node -e "console.log(JSON.stringify(eval(require('fs').readFileSync('checker.js','utf8')),null,2))"` and `node independent-checker.js`. Both are standalone integer-arithmetic diagnostics using small enough orders for all JS Number operations to remain exact. Compare the author output with checker-output.json and the independent output with independent-output.json. Author: 873 exhaustive multiset representations through N=11 and 40 deterministic additional cases N=12..15, 913 cases and 905,829 brute orientation evaluations. Every DP value agrees; each reconstructed actual arrangement attains it. Representations can duplicate unlabeled trees. Independent full DP: 128 rooted centered-edge partition representations through N=9, 20,046 brute orientations, 93,333 DP transitions, all exact matches; this independent diagnostic checks objective, not traceback. A further independent direct scan through N=12 (617 centered-edge representations, 721,998 orientations and 279,806 pure-orientation threshold identities) passed the purification and threshold assertions. That count is a separate diagnostic, not claimed to be reproduced by independent-checker.js. These are finite corroboration only, not the analytical proof.
+
+## Primary source and novelty scope
+
+Direct primary [arXiv:2612.51032v1](https://arxiv.org/html/2612.51032v1), §XI first open question and Theorem 1; Lemmas 1–2 explicitly precede the orientation/imbalance identity here. The separate EPTAS question is untouched. Direct older [arXiv:2312.04487v2](https://arxiv.org/html/2312.04487v2) and [published 2026 article](https://doi.org/10.1007/s10878-026-01454-z) establish level/antenna structure and special classes, explicitly credited. Bounded-degree tree and restricted projective/planar algorithms are distinct. The targeted rolling ninety-day and older literature searches, and current canonical index search through 1 January 2027, located no equivalent unrestricted algorithm for arbitrary diameter-five trees. This is a qualified source-relative contribution, not an absolute priority claim or independent verification of the cited hardness theorem.
+
+
+Root replay: both exact checks executed under Node; output matched the author JSON semantically, and the independent output was retained. Bibliography arXiv submission year corrected to 2026.
