@@ -6,3 +6,4 @@ The proof constructs all successive quotient functions by distinct-slot partitio
 
 The size-six numerical Hironaka rank 3694 is reproduced by the separate integer checker, solely as a cross-check against the source's previously established result. The proof establishes every size analytically. No unreduced-equation scheme, positive characteristic, prequotient, or external-acceptance claim.
 
+- [All nonzero quantum-plane parameters in characteristic zero: exact reduced invariant quotient depth n−(ℓ−2)⌊n/ℓ⌋ at finite order ℓ≥2, sequential CM, complete CM criterion and all-size bigraded Hilbert product; prior component dimensions and negative CM obstruction credited.](All-Quantum-Plane-Parameters-Exact-Sequential-Cohen-Macaulay-Depth/README.md)
