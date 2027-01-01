@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Series compression and universal contraction hosts for skew-zero-forcing matroids}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a prescribed-matroid realization criterion for skew zero forcing based on the dual parallel classes. It reduces all initial sets to closure tests on one representative per class, with entire rows discarded when they meet a blocked class. Realizability depends on the simplification of the dual matroid and which classes have multiplicity at least two, not on their larger multiplicities. This yields fixed-parameter recognition by corank over each fixed finite field, and an exact all-circuit row criterion when every class is expanded. We also construct a one-round skew-forcing host, of the same corank, from the projective completion of a finite-field dual representation. Every finite representable matroid is a contraction of such a representable host; a symplectic variant gives a loopless host with at most one additional corank. The series-neighborhood theorem of Hall--Pfeil--Taylor and earlier graph-based twin and dot-product methods are explicitly credited.
+\end{abstract}
+
+\section{Notation and prior inputs}
+All matroids are finite. Write \(r_M\) for rank, \(M^*\) for the dual, and \(M\setminus T\) for deletion. A cyclic set is a union of circuits, including the empty union. We allow an undirected graph with at most one edge between distinct vertices and at most one loop at each vertex. Its neighborhood \(N_G(v)\) includes \(v\) exactly when there is a loop at \(v\). From an initial filled set \(S\), skew zero forcing repeatedly fills the unique unfilled member of any neighborhood containing exactly one unfilled vertex. The vertex supplying the neighborhood need not be filled. Iteration is monotone, and taking simultaneous steps gives the least closed superset. A prescribed matroid \(M\) is realizable if a graph on its ground set has this closure operator equal to \(\cl_M\) for every initial set.
+
+Hall, Pfeil and Taylor~\cite{HPT} establish the simplified graph convention (Proposition 2.7) and, crucially, show in Proposition 2.8 that two distinct noncoloops have equal neighborhoods in a realizing graph exactly when they are in series. We use that theorem, not claim it anew. Their circuit-neighborhood sufficient criterion (Proposition 2.10) and necessary circuit-flat condition (Proposition 2.11) also precede the present work. Curtis, Flagg and Hogben~\cite[Definition 2.39 and Proposition 5.10]{CFH} relate independent twins to skew-forcing sets of the whole graph. He's matching tests~\cite{HeMatching} concern a graph supplied in advance and its closure's exchange property. Our criterion instead addresses realization of an arbitrary given matroid, allowing every initial set and every dual parallel class.
+
+\section{Exact series compression}
+Suppose first that \(M\) has no coloops. Group its ground set \(E\) into classes \(C_i\), \(i\in I\), of parallel elements of \(M^*\), including singleton classes. Thus \(M^*\) has no loops. Let \(N\) be the restriction of \(M^*\) to one representative of each class, identified with \(I\), and put \(M_0=N^*\). The set of expanded classes is \(D=\{i:|C_i|\ge2\}\).
+
+For a symmetric Boolean graph \(H\) on \(I\), and \(T\subseteq D\), let \(\Phi_{H,T}(A)\) be the closure of \(A\subseteq I\setminus T\) using the neighborhood rules
+\[
+ {\cal R}_T=\{N_H(j):j\in I,\quad N_H(j)\cap T=\varnothing\}.
+\]
+A rule fills the sole missing member of a row when all the others are filled. In particular, \emph{rows indexed by vertices in \(T\) are retained if disjoint from \(T\)}. Deleting vertices of \(H\) and truncating the affected neighborhoods would in general be a different operation.
+
+\begin{theorem}[Exact criterion]\label{thm:series}
+The matroid \(M\) is skew-zero-forcing realizable if and only if some symmetric Boolean graph \(H\) on \(I\) satisfies
+\begin{equation}\label{eq:criterion}
+    \Phi_{H,T}(A)=\cl_{M_0\setminus T}(A)
+    \quad\text{for every }T\subseteq D,\quad A\subseteq I\setminus T.
+\end{equation}
+In particular, for fixed \(N\) and \(D\), realizability does not depend on the exact multiplicities of classes of size at least two. Contracting surplus elements of any series classes, with at least one representative retained in each original class, preserves realizability.
+\end{theorem}
+\begin{proof}
+By the series-neighborhood theorem of~\cite{HPT}, in any realizing graph all vertices in \(C_i\) have identical rows. Symmetry forces each block \(C_i\times C_j\) to be either entirely present or entirely absent. This applies also to \(i=j\), including the diagonal: equal rows within the class and symmetry identify every entry. Thus the realizing graph is a blow-up of a symmetric Boolean graph \(H\) on \(I\).
+
+Fix an arbitrary initially filled set \(S\subseteq E\). Put
+\[
+ T=\{i:|C_i\setminus S|\ge2\},\qquad A=\{i:C_i\subseteq S\}.
+\]
+No initially unfilled vertex of a class in \(T\) can ever be filled: a first such force would require a row meeting that class and containing just one unfilled vertex, but every row meeting it contains the whole class. Outside \(T\), each class is either full or has exactly one unfilled vertex. A row can fill that vertex exactly when its index in \(I\) is the sole missing member of a neighborhood disjoint from \(T\). Even a row originating in \(T\) is available. Hence the fully filled classes outside \(T\) at termination are precisely \(\Phi_{H,T}(A)\).
+
+For comparison with matroid closure, a subset \(S\) of \(E\) is independent in \(M\) if and only if \(E\setminus S\) contains a basis of \(M^*\). Because the classes are exactly dual parallel classes, this is equivalent to \(I\setminus A\) spanning \(N\), or to independence of \(A\) in \(M_0\). Thus the circuits of \(M\) are precisely the unions \(\bigcup_{i\in C} C_i\) for circuits \(C\) of \(M_0\): these unions are dependent, removal of any single element leaves an independent set, and every dependent set contains such a union.
+
+For any \(x\notin S\), membership \(x\in\cl_M(S)\) means that a circuit through \(x\) is contained in \(S\cup\{x\}\). By the circuit description, its class must have just one missing element, and the corresponding circuit of \(M_0\) has all other elements in \(A\), so it is contained in \(I\setminus T\). This is exactly membership of the class in \(\cl_{M_0\setminus T}(A)\). It also handles singleton circuits and rank-zero components. Every pair \((T,A)\) in~\eqref{eq:criterion} is attained by leaving at least two missing vertices in the expanded classes \(T\), one missing in classes outside \(A\cup T\), and none in \(A\). This proves necessity, and sufficiency follows by constructing the prescribed blow-up of any \(H\) satisfying~\eqref{eq:criterion}.
+
+Changing multiplicities without changing \(D\) preserves precisely the same tests. Contracting surplus series elements corresponds to deleting dual parallel copies; it preserves \(N\) and can only shrink \(D\), so all tests for the smaller set of expanded classes already held.
+\end{proof}
+
+Coloops cause no difficulty. In a realizing graph a coloop must be isolated, since a row incident with it would force it when every other vertex is filled. Conversely an isolated vertex gives a coloop. Thus remove the coloops before Theorem~\ref{thm:series}, and put them back as isolates. For the empty reduced ground set there are no tests beyond the empty closure.
+
+\begin{corollary}[Finite-corank recognition]\label{cor:fpt}
+For a given matroid represented over a fixed finite field \(\mathbb F_q\), let \(r=|E|-r_M(E)\) be the corank. Skew-zero-forcing realizability can be decided in time
+\[
+ 2^{O(s^2)}\operatorname{poly}(\text{input size}),
+ \qquad s=(q^r-1)/(q-1),
+\]
+with the free matroid case handled directly. In particular it is fixed-parameter tractable in \(r\) for each fixed \(q\). With a rank oracle, the same enumeration is fixed-parameter tractable in the size of the dual simplification, counting oracle evaluation separately.
+\end{corollary}
+\begin{proof}
+Compute a dual matrix and remove zero columns (the original coloops); consolidate equal projective directions. There are at most \(s\) distinct nonzero directions. Enumerate symmetric Boolean matrices on \(I\), including their diagonal, in at most \(2^{s(s+1)/2}\) choices. For each, enumerate \(T\subseteq D\) and \(A\subseteq I\setminus T\); there are at most \(3^s\) pairs. Horn rule closure and dual matroid rank tests on \(M_0\setminus T\) use polynomial time in the compressed input. In the oracle case the dual rank formula and parallel tests compute the reduced rank oracle using polynomially many original rank queries. No efficient dependence on \(r\) beyond the stated bound is asserted.
+\end{proof}
+
+\begin{corollary}[All classes expanded]\label{cor:full}
+If \(D=I\), the criterion in Theorem~\ref{thm:series} is equivalent to the existence of \(H\) on \(I\) such that every neighborhood is cyclic in \(M_0\) and every circuit of \(M_0\) appears as a neighborhood. In particular, if \(M_0\) has more than \(|I|\) circuits, its full series expansion is not realizable.
+\end{corollary}
+\begin{proof}
+With \(T=\varnothing\), \(H\) realizes \(M_0\); each row is cyclic because any member of a row lies in the closure of the other members. Fix a circuit \(C\) and \(e\in C\). Take \(T=I\setminus C\), \(A=C\setminus\{e\}\) in~\eqref{eq:criterion}. There is just one missing element outside \(T\), so to force it a retained row containing \(e\) must be contained in \(C\). A nonempty cyclic subset of the circuit is the whole circuit; thus \(C\) is a row. Conversely, the retained rows disjoint from \(T\) are cyclic in the deletion and include every circuit of that deletion, so every row force is sound for its matroid closure and every element in the closure of \(A\) outside \(A\) can be forced directly by a circuit row. There are at most \(|I|\) neighborhoods.
+\end{proof}
+The circuit-row sufficiency is prior in~\cite{HPT}; the new aspect is its necessity for full expansion. For example, the cycle matroid of \(K_4\), known to be realizable from~\cite{HPT}, has seven circuits on six elements. Subdividing all six edges into paths of length at least two gives a nonrealizable full series expansion. This example also follows from the prior circuit-flat obstruction; we use it only as a diagnostic, not as a separate novel theorem.
+
+\section{Universal contraction realizations}
+The compression theorem gives an exact decision procedure, not general minor-closure. We next give the contrasting universal-host property for representable matroids. The construction uses projective functionals and dual rank, and is not a classification of primal projective geometries. Hall, Oxford, Pfeil and Taylor~\cite{HOPT} consider the primal geometry question; the AIRR registry's projective/affine result~\cite{AIRR} is prior. He's dot-product graph~\cite{HeDot} is a particularly close mechanism, but for standard zero forcing with blue sources and a whole-graph seed characterization. We credit this construction and address skew closure of every initial set.
+
+\begin{theorem}[Projective contraction host]\label{thm:universal}
+Let \(M\) be representable over a finite field \(\mathbb F_q\) and have corank \(r\). There exists a graph, with loops allowed, whose skew-forcing closure equals a represented matroid \(L\) of corank \(r\) on a superground set of \(M\), such that
+\[
+ L/A\cong M,\qquad
+ |A|\le (q^r-1)/(q-1).
+\]
+In the case \(r=0\) take \(A=\varnothing\). From any initial filled set, one parallel round already gives \(\cl_L(S)\). For simple \(M^*\) of rank \(r\ge1\), a single fixed host \(L=\mathrm{PG}(r-1,q)^*\) suffices.
+There is also a loopless host with corank \(d\), the smallest even integer at least \(r\), using at most \((q^d-1)/(q-1)\) added elements.
+\end{theorem}
+\begin{proof}
+Take a rank-\(r\) dual representation with columns \(a_i\in\mathbb F_q^r\), retaining all multiplicities and zero columns. The case \(r=0\) is the free matroid, represented by isolates. Otherwise add one column from every missing one-dimensional subspace, obtaining a column matroid \(N'\) on \(E'\), with \(N'|E=M^*\) and rank \(r\). Set \(L=(N')^*\). Form a symmetric Boolean graph with adjacency \(i\sim j\) exactly when \(a_i\cdot a_j\ne0\), including the diagonal. Zero labels give isolates.
+
+Write \(U=E'\setminus S\) for the unfilled set. For \(e\in U\), a row can force \(e\) exactly when its column labels give a linear functional that vanishes on every \(a_j\) with \(j\in U\setminus\{e\}\) and not on \(a_e\). Every nonzero linear functional up to nonzero scaling is supplied by a row, because all projective directions are present and the pairing is nondegenerate. Hence a force is possible precisely when \(a_e\) is outside the span of the other unfilled labels. By the dual rank identity,
+\[
+ r_L(S\cup\{e\})-r_L(S)
+ =1+r_{N'}(U\setminus\{e\})-r_{N'}(U).
+\]
+The increment is zero exactly in the forceable case. The first round fills precisely every element of \(\cl_L(S)\setminus S\); applying closure again changes nothing. Thus the skew closure is exactly \(\cl_L\), not just its sets spanning the whole graph. The host is represented, has corank \(r\), and restriction-contraction duality gives \(L/(E'\setminus E)=(N'|E)^*\cong M\). The size bound counts missing projective directions. If \(M^*\) is simple, we may identify its labels with a subset of the points of the full projective geometry, so the same fixed simple label host works.
+
+For a loopless host, embed the original columns linearly in \(\mathbb F_q^d\) and complete the projective directions there. Use a nondegenerate alternating form \(\omega\), with block matrices \(\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)\). Its nonzero-support adjacency is symmetric and has zero diagonal, including in characteristic two. Nondegeneracy again supplies every functional up to scaling. Repeat the same rank argument. The host corank is \(d\), and the injection preserves the original column matroid and hence the target contraction. We make no impossibility assertion for an odd-corank loopless host.
+\end{proof}
+
+\begin{corollary}
+Every finite matroid representable over any field is a contraction of a representable skew-zero-forcing matroid.
+\end{corollary}
+\begin{proof}
+We recall the standard finite-field specialization argument. In the representing field form the finitely generated subring \(R\) generated by matrix entries and the inverses of every nonzero square minor over the prime ring. It is a nonzero domain. Modulo any maximal ideal all originally nonzero minors stay nonzero, so the reduced matrix represents exactly the same matroid. The residue field is finite: in positive characteristic this follows by Zariski's lemma. If its characteristic were zero it would be a finite extension of \(\mathbb Q\) by the same lemma (it is finitely generated over \(\mathbb Q\)), with ring generators algebraic. Clear the finitely many denominators of their monic polynomials to obtain an integer \(b>0\) such that all generators are integral over \(\mathbb Z[1/b]\). The entire field would then be integral over that ring, yet contains \(1/p\) for a prime \(p\nmid b\), which is not integral over it. This contradiction gives positive characteristic and hence a finite residue field. Apply Theorem~\ref{thm:universal}. The specialization argument itself is classical, not a new theorem here.
+\end{proof}
+
+\section{Exact diagnostics and boundaries}
+An accompanying integer-bitmask checker enumerates all symmetric looped matrices on one to four classes over several explicit simple binary dual fixtures, multiple multiplicity patterns, and seeded larger fixtures. It compares the reduced Horn tests with literal expanded adjacency closure and dual-rank calculations, including explicit failure witnesses. It also checks coloop isolates and the full expansion criterion. The saved results distinguish exhaustive bounded tests from seeded diagnostics. This executable check is not a proof of the general statements.
+
+Our results do not assert minor-closure of the realizable class, realization of every abstract matroid, the converse of the contraction property, a classification of primal projective geometries, or a new graph-only exchange test. The dual projective host is an elementary constructive transfer of established geometric ideas, not a new finite-field or polarity theorem. Exact source distinctions and independent audit receipts accompany this paper.
+
+\begin{thebibliography}{10}
+\bibitem{HPT} D. Hall, S. Pfeil, J. Taylor, \emph{Skew Zero Forcing Matroids}, \href{https://arxiv.org/abs/2611.15741v2}{arXiv:2611.15741v2}, 30 November 2026.
+\bibitem{HOPT} D. Hall, C. V. Oxford, S. Pfeil, J. Taylor, \emph{Skew Zero Forcing Over Affine Geometry Suburbia}, \href{https://arxiv.org/abs/2612.01917v1}{arXiv:2612.01917v1}, 1 December 2026.
+\bibitem{CFH} B. A. Curtis, M. Flagg, L. Hogben, \emph{TAR reconfiguration for vertex set parameters}, \href{https://arxiv.org/abs/2406.05509v2}{arXiv:2406.05509v2}, 28 September 2025.
+\bibitem{HeMatching} Z. He, \emph{Matching tests for matroidal skew forcing and matching duality}, World Research State \href{https://worldresearchstate.com/research/papers/WRS-P011493/v/1/paper.pdf}{WRS-P011493-v1}, 20 December 2026.
+\bibitem{HeDot} Z. He, \emph{One-round standard zero forcing without a join}, World Research State \href{https://worldresearchstate.com/research/papers/WRS-P012964/v/1/paper.pdf}{WRS-P012964-v1}, 27 December 2026.
+\bibitem{AIRR} L. Eriksson, \emph{Classification of Skew-Zero-Forcing Realizable Projective Geometries PG(n, q), Self-Contained Proof of the U$_{2,q}$ Theorem, and Affine Geometry Realizability}, \href{https://airr.science/papers/ARR-2026-6J2TM0H6MF9RJB8W/versions/v2/}{AIRR version 2}, 6 December 2026 (screened, not peer reviewed).
+\end{thebibliography}
+\end{document}
