@@ -1,0 +1,14 @@
+import DiagIntegral
+import Mobius
+import DiagRigidity
+import OneAngleTensor
+import ActualDiagonal
+#print axioms Orthoscheme.diagonal_laurent_integral
+#print axioms Orthoscheme.diagonal_phase_parameter
+#print axioms Orthoscheme.mobius_disk_identity
+#print axioms Orthoscheme.mobius_disk_same_side
+#print axioms Orthoscheme.mobius_phase_norm_one
+#print axioms Orthoscheme.diagonal_squared_phase_rigidity
+#print axioms Orthoscheme.two_term_tensor_angles
+#print axioms Orthoscheme.positive_rat_phase_relation
+#print axioms Orthoscheme.actual_diagonal_angle_rationality
