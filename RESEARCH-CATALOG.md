@@ -4,6 +4,8 @@
 
 **[Spanning-tree congestion on cographs](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/README.md)** · December 31, 2026. This preprint characterizes exactly when quasi-stars fail and gives an exact O(n log³ n) algorithm on a cotree. An independent subset algorithm agreed on all 101,470 connected cographs through order 13. [Manuscript](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/Cograph-STC.pdf) · [Verification](Graph-Algorithms/SpanningTreeCongestion-Cographs-ExactExceptions-NearLinearCotree-20261231/run.log).
 
+**[Prime multiplicities and the Chermak–Delgado deficit](Group-Theory/Chermak-Delgado-Prime-Multiplicities-20261231/README.md)** · December 31, 2026. A preprint answering Burrell–Cocke–McCulloch Question 3 bounds the sum of prime multiplicities by the deficit, except for $Q_8$. It also proves Question 1 for nilpotent groups. [Proof audit](Group-Theory/Chermak-Delgado-Prime-Multiplicities-20261231/audit.md).
+
 **[Small Chermak–Delgado deficits in nonsolvable groups](Group-Theory/Chermak-Delgado-Small-Deficits-20261231/README.md)** · December 31, 2026. The preprint classifies all nonsolvable groups with deficit below 169. The first three values are 57, 74 and 116. [Proof and literature audit](Group-Theory/Chermak-Delgado-Small-Deficits-20261231/audit.md).
 
 ## Selected Kelvin results — 31 December, 22:22 UTC

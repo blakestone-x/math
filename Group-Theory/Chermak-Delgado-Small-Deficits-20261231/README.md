@@ -23,6 +23,8 @@ Theorem 1.1 classifies nonsolvable finite groups with fewer than 169 non-subnorm
 
 Section 5 gives structural bounds valid for every finite group and the elementary negative answer to Question 2 of [Burrell, Cocke and McCulloch](https://doi.org/10.1007/s40598-023-00237-2). The strongest follow-up is their Question 3. A positive answer would reduce classification at each fixed deficit to finitely many groups with variable coprime cyclic direct factors. Proposition 5.3 settles the abelian Sylow case.
 
+> **Question 3 update.** The [follow-up preprint](../../Group-Theory/Chermak-Delgado-Prime-Multiplicities-20261231/README.md) proves the sum bound for every finite group other than $Q_8$. At fixed deficit $k$ of at least two, the remaining group after large-prime splitting has order at most $k^k$.
+
 ## Reproduce the paper and checks
 
 Run these commands in this directory with a standard TeX Live installation and Python 3.10 or later. The Python check uses only the standard library.
