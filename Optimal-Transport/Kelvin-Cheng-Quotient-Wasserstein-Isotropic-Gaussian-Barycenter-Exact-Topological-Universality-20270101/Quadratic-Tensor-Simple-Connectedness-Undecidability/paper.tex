@@ -1,0 +1,325 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\G}{\mathcal G}
+\title{Undecidability of simple connectedness for quotient Wasserstein barycenters with quadratic tensor actions}
+\author{Kelvin Research}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We strengthen a preceding topological realization theorem for quotient
+Wasserstein barycenters by giving a polynomial-time reduction from
+triviality of finitely presented groups. No algorithm decides simple
+connectedness of the full quotient barycenter set, even with a promise
+that it is a nonempty connected finite polyhedron of dimension at most
+two. The population consists of only two distinct, equally weighted,
+identity-covariance Gaussian orbits. The acting group is a faithful
+orthogonal representation of a connected compact product
+\(\mathrm{SO}(3)^r\); only tensor powers of order at most two of its
+standard representations are needed, and the ambient dimension is
+\(O(r^2)\). The means and representation are explicitly rational.
+The reduction uses flag subdivisions of finite presentation complexes
+and a nonnegative quadratic polynomial on a cube. The classical
+Adyan--Rabin undecidability theorem and the joint-alignment principle
+for quotient barycenters are credited as inputs. This is a particular
+topological decision obstruction, not an undecidability claim for
+ordinary Wasserstein barycenters or numerical minimization.
+\end{abstract}
+
+\section{Decision problem}
+
+For a compact orthogonal group \(\G\le O(D)\) let
+\[
+ d_{\G}([\mu],[\eta])=\min_{g\in\G} W_2(\mu,g_\#\eta),
+ \qquad \nu_a=\mathcal N(a,I_D).
+\]
+The population of interest consists of two distinct orbits
+\([\nu_a],[\nu_b]\), each of weight \(1/2\). Write
+\[
+ \mathcal B(a,b;\G)=\operatorname*{argmin}_{[\mu]\in
+ \mathcal P_2(\R^D)/\G}
+ \left(\tfrac12 d_{\G}([\mu],[\nu_a])^2+
+       \tfrac12 d_{\G}([\mu],[\nu_b])^2\right).
+\]
+Its topology is the induced metric topology.
+Cheng~\cite{cheng}, Example 4.1 and Theorem 5.18, establishes
+nonuniqueness examples and a general joint alignment principle.
+Our preceding topology theorem~\cite{parent} realizes arbitrary finite
+polyhedra by tensor matrix coefficients, and classifies finite Gaussian
+populations' barycenter topologies. Here we sharpen the construction:
+only quadratic scores are needed to encode an arbitrary finitely
+presented fundamental group, yielding a specific computational
+obstruction.
+
+\begin{theorem}\label{thm:dec}
+There is no algorithm that, from a finite rational description of
+\(a,b\in\R^D\) and a faithful orthogonal representation of
+\(\mathrm{SO}(3)^r\), decides whether \(\mathcal B(a,b;\G)\) is simply
+connected, even under the following promises:
+\begin{enumerate}
+\item the input population contains just the two distinct orbits above;
+\item the representation is a direct sum of trivial and standard
+three-dimensional modules and two-fold tensor products of standard
+modules (including two copies of a standard module of the same factor);
+\item \(D=O(r^2)\), the means are integral, and the representation is
+specified by explicit polynomial matrices of degree at most two in the
+group entries;
+\item the full barycenter set is homeomorphic to a nonempty connected
+finite simplicial complex of dimension at most two.
+\end{enumerate}
+In fact a finite group presentation can be transformed into such
+an instance in polynomial time, with the barycenter fundamental group
+isomorphic to the presented group.
+\end{theorem}
+
+\section{Effective finite flag complexes}
+
+We recall the classical Adyan--Rabin theorem: no algorithm determines
+whether an arbitrary finite group presentation defines the trivial
+group~\cite{rabin,ffwz}. The corresponding undecidability for finite
+two-dimensional simplicial complexes is also classical, as noted
+explicitly in~\cite[Section 1 and note 1]{ffwz}.
+For clarity we give an effective conversion with the flag property,
+which will keep the representation degree bounded.
+
+\begin{lemma}\label{lem:flag}
+There is a polynomial-time construction from a finite group
+presentation to a nonempty connected finite flag complex \(K\) of
+dimension at most two, with fundamental group equal to the given
+group.
+\end{lemma}
+\begin{proof}
+Given generators \(x_1,\ldots,x_m\), form a bouquet of \(m\) triangular
+cycles, with a shared base vertex and otherwise disjoint vertices.
+Each occurrence of a generator or its inverse is a traversal of its
+cycle with the appropriate orientation. For a nonempty relator of
+length \(\ell\), the relator is thus an edge path of length \(3\ell\)
+on this base graph, with successive vertices \(b_i\ne b_{i+1}\)
+(indices cyclic).
+
+For this relator introduce a private cyclic graph on \(3\ell\)
+distinct vertices \(w_i\). Add the triangles
+\[
+ \{w_i,w_{i+1},b_{i+1}\},\qquad
+ \{w_i,b_i,b_{i+1}\},
+\]
+and all their faces. This triangulates the mapping cylinder of the
+relator edge map: the quadrilateral strips between top and bottom
+edges are triangulated along \(w_i b_{i+1}\), and all occurrences of
+the same base edge or vertex are identified as in the edge map.
+The private top vertices prevent identifications elsewhere except
+the intended common strip edge between neighboring strips.
+This remains true for repeated or backtracking base edges, and
+\(b_i\ne b_{i+1}\) ensures each displayed triangle has three distinct
+vertices. Add a private cone vertex and the cone over the top cycle.
+The resulting attachment is a disk attached to the base by the
+relator, with its mapping cylinder included. Empty relators are
+omitted. The construction for all relators gives a connected finite
+simplicial complex \(L\) of dimension at most two. By the
+Seifert--van Kampen theorem its fundamental group is the given
+presentation: each capped cylinder imposes exactly the corresponding
+relator in the fundamental group of the base bouquet. For a
+presentation with no generators, a point suffices.
+
+Take \(K=\operatorname{sd} L\), the first barycentric subdivision.
+Vertices of \(K\) are the nonempty simplices of \(L\), and its
+simplices are inclusion chains. A pair of vertices is adjacent
+exactly when comparable by inclusion. A pairwise comparable finite
+set is a chain, so \(K\) is flag: every clique in its one-skeleton
+is itself a simplex. Its realization is homeomorphic to \(|L|\).
+Every relator adds only linearly many simplices in its word length,
+and subdivision multiplies the number of simplices by a bounded
+factor in dimension at most two. The construction is therefore
+polynomial-time in the finite presentation's explicit length.
+\end{proof}
+
+\section{A quadratic score and its orthogonal representation}
+
+Label the vertices of \(K\) by \(1,\ldots,r\), and define on
+\([0,1]^r\)
+\[
+ P(z)=\left(\sum_{i=1}^r z_i-1\right)^2+
+       \sum_{\substack{i<j\\ \{i,j\}\notin K}} z_i z_j.
+\]
+Each summand is nonnegative on the cube. Consequently \(P=0\)
+if and only if \(\sum_i z_i=1\) and every pair of positive
+coordinates is an edge of \(K\). By the flag property the support
+is then a simplex of \(K\). The zero set is precisely the usual
+geometric realization
+\[
+ |K|=\{z\in[0,1]^r:\ \textstyle\sum_i z_i=1,\ 
+                       \operatorname{supp}z\in K\}.
+\]
+In particular no higher monomial degree is needed to enforce the
+nonfaces, and the zero set is nonempty.
+
+For \(g=(g_1,\ldots,g_r)\in G=\mathrm{SO}(3)^r\), put
+\(t_i=\langle e_1,g_i e_1\rangle\), where \(e_1=(1,0,0)\);
+these coordinates independently range over \([-1,1]\).
+The integer polynomial
+\[
+ F(t)=-4 P((1+t)/2)
+\]
+is quadratic, has \(O(r^2)\) monomials and integer coefficients of
+magnitude \(O(r^2)\), and attains maximum zero.
+For each nonzero monomial \(c\prod_i t_i^{k_i}\), with
+\(\sum_i k_i\le 2\), give it a separate real tensor module \(V_c\)
+on which the factors \(g_i\) act in the standard representation
+once for each occurrence of \(i\). With \(v_c\) the unit tensor
+of copies of \(e_1\), its matrix coefficient is exactly
+\[
+ \langle v_c,g v_c\rangle=\prod_i t_i^{k_i}.
+\]
+A constant monomial uses the trivial one-dimensional module.
+Let \(V=\bigoplus_c V_c\), \(a_V=\bigoplus_c cv_c\),
+and \(b_V=\bigoplus_c v_c\). This makes
+\(\langle a_V,g b_V\rangle=F(t(g))\).
+The dimension per summand is at most nine.
+
+To ensure that the quotient barycenter set retains the alignment
+parameter, add two separate standard marker spaces
+\(U_A=U_B=(\R^3)^r\). Each carries the direct sum of all the
+standard actions. Set \(u=(e_1,\ldots,e_1)\) and
+\[
+ a=(u,0,a_V),\qquad b=(0,u,b_V)
+       \quad\text{in }U_A\oplus U_B\oplus V.
+\]
+Let \(\G\) be the image of \(G\) for this action. Markers make the
+action faithful and the input orbits distinct. They contribute
+zero to the cross matrix coefficient, so
+\[
+ \langle a,g b\rangle=F(t(g)).
+\]
+Both stabilizers are exactly
+\(H=\prod_i\mathrm{SO}(2)_{e_1}\), since the marker \(u\) is fixed
+precisely by this group and every tensor \(v_c\) is also \(H\)-fixed.
+
+All pieces of the representation are trivial, standard or of
+tensor order two. The ambient dimension is \(O(r^2)\); the
+coordinates of the input means are integers of polynomial bit
+length. A representation matrix can explicitly be supplied as a
+block diagonal matrix of polynomials in the \(9r\) real group
+entries, together with the defining group equations
+\(g_i^\top g_i=I_3,\det g_i=1\) (the determinant equation itself
+has degree three). Each representation entry has degree at most
+two. Even a full \(D\)-by-\(D\) matrix listing has polynomial
+size. All arithmetic in this construction is exact and polynomial
+in the size of \(K\).
+
+\section{The barycenter set recovers the complex exactly}
+
+For completeness, we recall the alignment argument underlying
+our preceding result~\cite{parent}. For a candidate measure \(\mu\)
+with mean \(m\), the coupling inequality
+\[
+ W_2^2(\mu,\nu_x)\ge |m-x|^2
+\]
+is equality exactly for \(\mu=\mathcal N(m,I_D)\), because
+equality in the mean-square displacement inequality forces the
+displacement to be constant in an optimal coupling. Existence
+of an optimal coupling holds for probability measures with
+finite second moments on Euclidean space.
+
+The quotient objective equals the minimum over pairs of aligned
+inputs, since compact orthogonal actions attain their quotient
+distances. For aligned means \(x=g_1a,\ y=g_2b\), the objective
+is at least
+\[
+ \tfrac12 |m-x|^2+\tfrac12 |m-y|^2
+   =\left|m-\tfrac{x+y}{2}\right|^2+\tfrac14|x-y|^2 .
+\]
+The Gaussian with mean \((x+y)/2\) attains the aligned minimum.
+Quotienting out \(g_1\), the least possible value is therefore
+\(\tfrac14\min_{g\in G}|a-gb|^2\); the minimizing relative
+alignments are exactly the maximizers of \(\langle a,gb\rangle\).
+Conversely any such maximizing alignment gives a full quotient
+barycenter, since its quotient objective cannot be larger than
+the aligned minimum and every candidate is bounded below by
+the global minimum. Equality for every optimal candidate in
+the displayed inequalities shows that the full set consists
+exactly of the Gaussian orbits
+\[
+ \left[\mathcal N\!\left(\tfrac12(a+gb),I_D\right)\right],
+ \qquad F(t(g))=0.
+\]
+
+The metric quotient identifies two such midpoint means precisely
+when \(h(a+gb)=a+g'b\) for some \(h\in G\). The \(U_A\) marker
+forces \(h\in H\), and the \(U_B\) marker forces
+\(g'^{-1}hg\in H\). Conversely, if \(g'=h g k\) for
+\(h,k\in H\), the equality follows because \(H\) fixes both
+\(a\) and \(b\). Thus the two barycenter orbits agree exactly when
+the alignments lie in the same \(H\)-double coset.
+
+For each \(\mathrm{SO}(3)\) factor the double cosets of the
+stabilizer of \(e_1\) are classified by the first coordinate of
+\(g_i e_1\): the right stabilizer fixes this vector and left
+rotations about \(e_1\) act transitively on its latitudes,
+including the degenerate poles. Hence \(H\backslash G/H\) is
+homeomorphic to \([-1,1]^r\) via \(t\). Indeed this is a
+continuous bijection from a compact quotient to a Hausdorff
+space. Restricting to \(F=0\), the same compact-to-Hausdorff
+argument gives a homeomorphism with the full barycenter set
+by the midpoint construction. The Gaussian mean map is
+continuous in \(W_2\), and quotienting preserves continuity.
+Under \(z=(1+t)/2\), this is exactly the zero set of \(P\),
+namely \(|K|\).
+
+Combining with Lemma~\ref{lem:flag}, the barycenter set is
+connected and nonempty, of polyhedral dimension at most two,
+and its fundamental group is the given finitely presented
+group. An algorithm deciding its simple connectedness would
+therefore decide group triviality, contradicting Adyan--Rabin.
+All stated input restrictions and polynomial-time bounds hold.
+This proves Theorem~\ref{thm:dec}.
+
+\section{Scope and prior results}
+
+The undecidability of finite simplicial-complex simple connectedness
+and of triviality of finitely presented groups are classical; neither
+is claimed as new. The topological classification by unrestricted
+tensor order is our preceding theorem~\cite{parent}. The specific
+strengthening here is the effective, polynomial-size, two-input,
+degree-at-most-two representation family and the induced
+undecidable topological decision problem. It is a particularly
+restricted subclass of the topology theorem. The result concerns
+the full global minimizer set with its quotient metric topology,
+not the computational cost of approximating one minimizer. It
+does not assert undecidability for a fixed group, a fixed ambient
+dimension, the full Euclidean isometry group, or ordinary
+Wasserstein barycenters.
+
+\begin{thebibliography}{9}
+\bibitem{cheng}
+Cheng, \emph{Quotient Wasserstein Barycenters: Existence,
+Consistency, and Joint Optimization Formulation},
+\href{https://arxiv.org/abs/2612.47780v1}{arXiv:2612.47780v1},
+Example 4.1 and Theorem 5.18.
+
+\bibitem{rabin}
+M.~O. Rabin, \emph{Recursive unsolvability of group theoretic
+problems}, Annals of Mathematics \textbf{67} (1958), 172--194.
+\href{https://doi.org/10.2307/1969933}{doi:10.2307/1969933}.
+
+\bibitem{ffwz}
+M. Filakovsk\'y, P. Franek, U. Wagner, and S. Zhechev,
+\emph{Computing simplicial representatives of homotopy group
+elements}, Journal of Applied and Computational Topology
+\textbf{2} (2018), 177--231.
+\href{https://doi.org/10.1007/s41468-018-0021-5}
+{doi:10.1007/s41468-018-0021-5}.
+Section 1 and note 1 give the classical undecidability input.
+
+\bibitem{parent}
+Kelvin Research, \emph{Exact topological universality of quotient
+Wasserstein barycenters of two isotropic Gaussian measures},
+January 1, 2027, companion predecessor,\newline\href{https://github.com/blakestone-x/math/tree/f75c847c412d1d5597ec704094f94163123e2f29/Optimal-Transport/Kelvin-Cheng-Quotient-Wasserstein-Isotropic-Gaussian-Barycenter-Exact-Topological-Universality-20270101}{immutable repository version}.
+\end{thebibliography}
+\end{document}
