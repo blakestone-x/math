@@ -1,5 +1,7 @@
 # Counting lifts of cyclic subgroups in Lean
 
+**January 1, 2027.** The [final proof](../unrestricted.pdf) uses this count and completes both cases in Section 8. See the [reviewer guide](Verification.md) and [direct Lean statements](Literal.lean).
+
 **December 31, 2026 · Formal verification note for Question 1**
 
 [The original divisor argument](../../Chermak-Delgado-Divisor-Bound-20261231/manuscript.pdf) · [Exact declarations and axioms](axioms.txt) · [Replay instructions](README.md)
@@ -159,7 +161,7 @@ $$
 \tau(|G|)+\delta_G(N)<\tau(|N|)+\delta(G).
 $$
 
-## 8. The quaternion exception and the remaining cases
+## 8. The quaternion exception and the earlier reduction
 
 [SmallCenter](SmallCenter.lean) treats the situation $N\cong Q_8$ for nonnilpotent $G$. The normal subgroup $Z(N)$ has order two, hence lies in $Z(G)$. Restriction recovers at least one internal omission. There is also a noncyclic omission outside $N$.
 
@@ -168,12 +170,12 @@ $$
 
 These two omissions are disjoint from all the cyclic crossings. Since $\tau(8)=4$, they give $\delta(G)\ge\tau(|G|)-1$. This proves **Envelope.quaternion**. The same argument supplying the noncyclic omission works for every noncyclic $N$ with center of order two.
 
-**Exact remaining obligations.** The equivalence **two_cases_question_one** reduces Question 1 to **TwoCases**. Its proof takes a hypothetical counterexample of smallest order. In both branches at least three cyclic subgroups maximize. The following are necessary conditions, with the full definitions printed in [axioms.txt](axioms.txt).
+**December 31 reduction.** The equivalence **two_cases_question_one** reduces Question 1 to **TwoCases**. Its proof takes a hypothetical counterexample of smallest order. In both branches at least three cyclic subgroups maximize. The following are necessary conditions, with the full definitions printed in [axioms.txt](axioms.txt).
 
 1. **LongPrime.** The order is $p^a$ with $a\ge5$. The center is cyclic, some commutator is noncentral, no cyclic subgroup has index $p$, and some cyclic maximizer has order greater than $p^2$. The chain must exhibit **Obstruction** from [Refined](Refined.lean), including an index-$p$ step with at most one omission.
 2. **SharedCenter.** The group is nonnilpotent. Its largest nilpotent maximizer $N$ is proper and is not $Q_8$. The divisor bound for $N$ follows by minimality. Yet $\delta_G(N)+2<\tau(|N|)$, and some ambient maximizer $V\le N$ misses part of $Z(N)$. The center index formula of Section 6 implies $\gcd(|Z(N)|,[G:N])>1$.
 
-The equivalence does not discharge either branch. The first still requires control of the higher-order cyclic factors with noncentral commutator. In the second one needs to compare internal losses with additional outside omissions. A shared prime alone does not produce a counterexample.
+**January 1 resolution.** [PrimeComplete](PrimeComplete.lean) handles the first case by comparing transfer maps and descending to a subgroup of order eight. For the second, [Unrestricted](Unrestricted.lean) reserves the trivial image and a single image of prime order before counting. The extra nilpotent subgroups and the internal omissions together cover both weights. The [proof companion](../unrestricted.pdf) gives the argument in Sections 2 and 4.
 
 ### Finite checks of the hypotheses
 

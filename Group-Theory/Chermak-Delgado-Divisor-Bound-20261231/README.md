@@ -4,7 +4,9 @@
 
 [Paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Proof audit and sources](audit.md) · [Verification program](check.py) · [Recorded output](results.txt)
 
-**[Equality classification](../Chermak-Delgado-Equality-20261231/README.md)** · The [follow-up paper](../Chermak-Delgado-Equality-20261231/manuscript.pdf) settles which nilpotent groups tie the cyclic group. It includes a [new audit](../Chermak-Delgado-Equality-20261231/audit.md) and [partial Lean verification](../Chermak-Delgado-Equality-20261231/lean/README.md) of Question 1.
+**[Equality classification](../Chermak-Delgado-Equality-20261231/README.md)** · The [follow-up paper](../Chermak-Delgado-Equality-20261231/manuscript.pdf) settles which nilpotent groups tie the cyclic group. It includes a [proof audit](../Chermak-Delgado-Equality-20261231/audit.md).
+
+**January 1, 2027 · Question 1 proved in Lean.** The [proof companion](../Chermak-Delgado-Equality-20261231/unrestricted.pdf) gives a second argument for the cyclic minimum. The [final theorem](../Chermak-Delgado-Equality-20261231/lean/Unrestricted.lean) isolates the sole exception even at order eight. [Direct statements](../Chermak-Delgado-Equality-20261231/lean/Literal.lean) · [Reviewer guide](../Chermak-Delgado-Equality-20261231/lean/Verification.md) · [Clean replay](../Chermak-Delgado-Equality-20261231/lean/replay.txt).
 
 ## Question 1
 
@@ -36,8 +38,8 @@ python3 check.py > actual.txt
 diff -u results.txt actual.txt
 ~~~
 
-Both the original Question 3 checks and the new tests were replayed. The new program checks 25 named examples and 1,643 cyclic extension presentations, with repetitions. It uses only the Python standard library. The proof is general and is independent of the finite tests. External review and proof-assistant verification remain outstanding.
+Both the original Question 3 checks and the new tests were replayed. The new program checks 25 named examples and 1,643 cyclic extension presentations, with repetitions. It uses only the Python standard library. The proof is general and is independent of the finite tests. Lean now verifies the total deficit bound in Question 1. The stronger nilpotent-subgroup estimates and the sharp nonnilpotent classification are separate manuscript claims. External review remains outstanding.
 
 ## Next question
 
-Classify equality in the nilpotent case. For instance $Q_8\times C_q$ for each odd prime $q$ ties the cyclic group at order $8q$. The nonnilpotent classification above rules out any further search outside nilpotent groups for the cyclic minimum.
+The [equality manuscript](../Chermak-Delgado-Equality-20261231/manuscript.pdf) gives the nilpotent classification. Can the formal proof now establish the sharp bound $\delta(G)\ge\tau(n)+1$ for every nonnilpotent group and characterize equality?

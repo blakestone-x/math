@@ -5,6 +5,8 @@ import HallBound
 import Orbit
 import CenterTransfer
 import SmallCenter
+import PrimeComplete
+import Unrestricted
 #print axioms CD.delta_prod
 #print axioms CD.cyclic_count
 #print axioms CD.abelian_classification
@@ -296,3 +298,133 @@ import SmallCenter
 #check CD.shared_center
 #check CD.two_cases_minimal
 #check CD.two_cases_question_one
+#print axioms CD.cyclic_transfer
+#print axioms CD.Covers.factor_size
+#print axioms CD.Covers.index_bound
+#print axioms CD.in_smaller
+#print axioms CD.transfer_test
+#print axioms CD.half_subgroup
+#print axioms CD.pair_lower
+#print axioms CD.power_drop
+#print axioms CD.last_layer
+#print axioms CD.fourth_axis
+#print axioms CD.axis_centralizer
+#print axioms CD.no_square_pair
+#print axioms CD.three_axes
+#print axioms CD.binary_end
+#print axioms CD.normal_prime_step
+#print axioms CD.thin_choice
+#print axioms CD.thin_covers
+#print axioms CD.no_long_thin
+#print axioms CD.prime_complete
+#print axioms CD.nilpotent_complete
+#print axioms CD.nonnilpotent_reduction
+#check CD.cyclic_transfer
+#check CD.Covers.factor_size
+#check CD.Covers.index_bound
+#check CD.in_smaller
+#check CD.transfer_test
+#check CD.half_subgroup
+#check CD.pair_lower
+#check CD.power_drop
+#check CD.last_layer
+#check CD.fourth_axis
+#check CD.axis_centralizer
+#check CD.no_square_pair
+#check CD.three_axes
+#check CD.binary_end
+#check CD.normal_prime_step
+#check CD.thin_choice
+#check CD.thin_covers
+#check CD.no_long_thin
+#check CD.prime_complete
+#check CD.nilpotent_complete
+#check CD.nonnilpotent_reduction
+#print axioms CD.local_extend
+#print axioms CD.hall_absorb
+#print axioms CD.nil_component
+#print axioms CD.sylow_image
+#print axioms CD.C_normal
+#print axioms CD.large_prime_fixes
+#print axioms CD.moving_extension
+#print axioms CD.center_extension
+#print axioms CD.slots_mono
+#print axioms CD.avoid_two
+#print axioms CD.two_generators
+#print axioms CD.two_slots
+#print axioms CD.first_slots
+#print axioms CD.higher_slots
+#print axioms CD.slot_line
+#print axioms CD.co_disjoint
+#print axioms CD.c_normalizes
+#print axioms CD.commuting_pair
+#print axioms CD.comm_order
+#print axioms CD.slice_span
+#print axioms CD.slice_bound
+#print axioms CD.conjugate_inside
+#print axioms CD.slot_slice
+#print axioms CD.product_inter
+#print axioms CD.twist_sub
+#print axioms CD.cut_recover
+#print axioms CD.conjugate_separate
+#print axioms CD.packet_count
+#print axioms CD.packets_disjoint
+#print axioms CD.packets_total
+#print axioms CD.packet_properties
+#print axioms CD.slice_sum
+#print axioms CD.component_card
+#print axioms CD.cyclic_lower_inside
+#print axioms CD.combined_lower
+#print axioms CD.rest_weight
+#print axioms CD.main_image
+#print axioms CD.separated_omissions
+#print axioms CD.Envelope.lost_center
+#print axioms CD.nonnilpotent_complete
+#print axioms CD.bound_complete
+#print axioms CD.divisor_bound_iff
+#print axioms CD.question_one
+#print axioms CD.cyclic_minimum
+#check CD.local_extend
+#check CD.hall_absorb
+#check CD.nil_component
+#check CD.sylow_image
+#check CD.C_normal
+#check CD.large_prime_fixes
+#check CD.moving_extension
+#check CD.center_extension
+#check CD.slots_mono
+#check CD.avoid_two
+#check CD.two_generators
+#check CD.two_slots
+#check CD.first_slots
+#check CD.higher_slots
+#check CD.slot_line
+#check CD.co_disjoint
+#check CD.c_normalizes
+#check CD.commuting_pair
+#check CD.comm_order
+#check CD.slice_span
+#check CD.slice_bound
+#check CD.conjugate_inside
+#check CD.slot_slice
+#check CD.product_inter
+#check CD.twist_sub
+#check CD.cut_recover
+#check CD.conjugate_separate
+#check CD.packet_count
+#check CD.packets_disjoint
+#check CD.packets_total
+#check CD.packet_properties
+#check CD.slice_sum
+#check CD.component_card
+#check CD.cyclic_lower_inside
+#check CD.combined_lower
+#check CD.rest_weight
+#check CD.main_image
+#check CD.separated_omissions
+#check CD.Envelope.lost_center
+#check CD.nonnilpotent_complete
+#check CD.bound_complete
+#check CD.divisor_bound_iff
+#check CD.question_one
+#check CD.cyclic_minimum

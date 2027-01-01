@@ -6,6 +6,8 @@
 
 For a finite group $G$ of order $n$, let $\delta(G)$ count individual subgroups outside the Chermak–Delgado lattice, and let $\tau(n)$ count positive divisors. Put $g(G)=\delta(G)-(\tau(n)-1)$.
 
+**January 1, 2027 · Question 1 proved in Lean.** Every finite group $G$ satisfies $\delta(G)\ge\tau(|G|)-1$ if and only if $G\not\cong Q_8$. This isolates the only failure even at order eight. [Proof companion](unrestricted.pdf) · [LaTeX](unrestricted.tex) · [Lean theorem](lean/Unrestricted.lean) · [Direct statements](lean/Literal.lean) · [Reviewer guide](lean/Verification.md) · [Replay](lean/replay.txt).
+
 **The paper classifies all finite groups through excess four.** Section 10 also gives the complete lists for exactly seven, eight and nine omissions. The proofs apply at arbitrarily large orders. They are research results pending independent review.
 
 ## Exact minimum for noncyclic nilpotent groups
@@ -90,19 +92,15 @@ For every prime $p$ and $r\ge1$ there is a solvable example with largest nilpote
 
 ## Lean verification
 
-The [checked results](lean/README.md) include Question 1 for every group with cyclic Sylow subgroups, hence for all squarefree orders. For a noncyclic group in this class Lean proves that excess at most three occurs exactly at orders $3\cdot2^a$ with $a\ge1$, and then the excess equals two. This argument uses the singleton lattice theorem of [Tărnăuceanu](https://doi.org/10.1007/s00025-017-0735-z), which Lean also proves independently.
+The [checked development](lean/README.md) proves the full cyclic minimum bound, including arbitrary nonnilpotent groups. The [proof companion](unrestricted.pdf) follows the formal proof. In the prime-power case, [transfer](lean/TransferStep.lean) and [descent](lean/BinaryDescent.lean) exclude the last higher-order cyclic obstruction. The [prime-power and nilpotent proofs](lean/PrimeComplete.lean) need no class or exponent bound.
 
-Lean now proves the bound for all groups of order $p^4$, for $p$-groups of order at least $p^4$ with a cyclic subgroup of index $p$, and for all nilpotent groups of fifth-power-free order outside the quaternion exception. [Proposition 7.3](lean/SquareMax.lean) removes any order bound when every cyclic maximizer has order at most $p^2$, except for $Q_8$. The [nilpotent extension](lean/PowerRange.lean) allows each Sylow subgroup independently to have order at most $p^4$ or exponent dividing $p^2$. The [higher-power proof](lean/LongFactors.lean) covers all finite groups of nilpotency class at most two except $Q_8$, with no restriction on orders or exponents. The [kernel replay](lean/replay.txt) includes 48 proof modules and a separate audit.
+For a nonnilpotent group the [outside count](lean/Counting.md) works for every finite quotient by a normal nilpotent subgroup. An ambient maximizer can miss part of the center of the [largest nilpotent maximizer](lean/Envelope.lean), as in this [group of order 216](kernel-examples.txt). [Combining the counts](lean/Assembly.lean) over two reserved images handles this loss and gives $\delta(G)\ge\tau(|G|)$ in that case.
 
-**The strict outside count is now checked for every finite quotient.** For nonnilpotent $G$ and nilpotent normal $N$, at least $\tau(|G|)-\tau(|N|)+1$ cyclic subgroups lie outside $N$. The [proof guide](lean/Counting.md) covers the new Lean proofs of Frobenius divisibility, the Jafari–Madadi bound, Richards' strict inequality and the actual lifts. [Question 1 holds with at most two cyclic maximizers](lean/Universal.lean) with no solvability hypothesis. The [center transfer theorem](lean/CenterTransfer.lean) gives another sufficient condition and identifies an obstruction involving $|Z(N)|$ and $[G:N]$.
-
-Lean also constructs the [largest nilpotent maximizer](lean/Envelope.lean) when one exists, and handles the case when it is quaternion of order eight. The [two remaining cases](lean/SmallCenter.lean) concern the higher-order cyclic-factor step with noncentral commutators and a nonnilpotent group with too few ambient omissions inside this maximizer. [Examples](kernel-examples.txt) include a group of order 216 in which an ambient maximizer omits part of the kernel's center.
-
-The [prime-cube proof and factor audit](factor-audit.md) give a Lean proof of Question 1 for every nilpotent group of order indivisible by any prime fourth power, apart from the independently computed $Q_8$ exception. Among 183,888 generator pairs, 8,448 defeat a weakening of the cyclic-factor lemma. The [order-32 witness](witness.g) shows precisely why the published hypothesis that the product maximizes in itself matters.
+The [factor audit](factor-audit.md) records 8,448 failures of a weakened cyclic-factor lemma among 183,888 generator pairs. The [order-32 witness](witness.g) fails one of the set-product hypotheses used for transfer. The [earlier modules](lean/README.md) retain the cyclic Sylow classification, the quaternion computation, the restriction theorem and other intermediate results.
 
 ## Evidence and limits
 
-The [Lean development](lean/README.md) checks the group definitions, the coprime product formula, the abelian classification, the quaternion calculation, the restriction theorem, and Question 1 at every order $pq$ or $p^2q$ for distinct primes. Section 7 gives the independent proof for $p^2q$. The unrestricted bound and classification still require formalization. The [axiom and hypothesis report](lean/axioms.txt) prints the obligations explicitly.
+The [kernel replay](lean/replay.txt) checks 58 proof modules, [the audit](lean/Audit.lean) and the [two expanded statements](lean/Literal.lean). The [main report](lean/axioms.txt) records exact hypotheses and axiom dependencies. The [short report](lean/literal.txt) isolates the final conclusions and key lemmas. The sharper excess and noncyclic minimum classifications remain research preprints outside the full formal verification.
 
 GAP checked all 7,012 isomorphism classes of orders 1 through 255. A lower bound from cyclic subgroups settled 6,391 cases. The remaining 621 were checked by enumerating every conjugacy class of subgroups with its multiplicity. A separate full enumeration through order 127 counted 118,763 individual subgroups in 1,268 groups. The [local count](growth.txt) tested 2,651 triples of a maximal cyclic overgroup and an index-$p$ step. The [additional order-343 run](screen-343.txt) covers the other noncyclic example with eight omissions. The paper uses no finite test as a premise. External refereeing remains outstanding.
 

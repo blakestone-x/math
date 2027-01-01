@@ -86,6 +86,8 @@ gap -q -A -b -T --quitonbreak witness.g > actual-witness.txt
 diff -u witness.txt actual-witness.txt
 ~~~
 
-## Remaining obligations
+## Status at the prime-cube checkpoint
 
-The formal proof still needs the higher-order power calculation and its use in the index-$p$ step, the exceptional order-four branch in larger 2-groups, and the unrestricted nonnilpotent argument. [CD.reduced_question_one](lean/FourthFree.lean) records a reduction with these ranges still open. Its equivalence does not assert the right-hand side.
+At this checkpoint the formal proof still needed the higher-order power calculation and its use in the index-$p$ step, the exceptional order-four branch in larger 2-groups, and the unrestricted nonnilpotent argument. [CD.reduced_question_one](lean/FourthFree.lean) records a reduction with these ranges still open. Its equivalence does not assert the right-hand side.
+
+**January 1, 2027.** The [unrestricted proof](unrestricted.pdf) completes Question 1. [TransferStep](lean/TransferStep.lean) uses the full family of cyclic set products forced by the index step. The order-32 example above fails that hypothesis. [PrimeComplete](lean/PrimeComplete.lean) and [Unrestricted](lean/Unrestricted.lean) finish the nilpotent and general cases respectively.

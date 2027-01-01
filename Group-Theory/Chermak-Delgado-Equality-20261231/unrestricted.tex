@@ -1,0 +1,446 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.09in,headheight=14pt,headsep=17pt]{geometry}
+\usepackage{amssymb,microtype}
+\usepackage[hidelinks,pdfauthor={Blake Stone},pdftitle={The cyclic minimum for the Chermak--Delgado deficit}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\CD}{\mathcal{CD}}
+\newcommand{\gen}[1]{\langle #1\rangle}
+\newcommand{\ord}[1]{\lvert #1\rvert}
+\newcommand{\src}[1]{{\small\texttt{#1}}}
+\DeclareMathOperator{\Aut}{Aut}
+\raggedbottom
+\begin{document}
+\title[The cyclic minimum]{The cyclic minimum for the Chermak--Delgado deficit\\
+and its formal verification}
+\author{Blake Stone}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 20D30, Secondary 20D15, 20E15, 68V15}
+\keywords{Chermak--Delgado lattice, transfer, divisor function, finite groups, Lean}
+\begin{abstract}
+A cyclic group minimizes the number of subgroups outside the
+Chermak--Delgado lattice at every order except eight. The quaternion
+group of order eight is the only group below the cyclic value.
+We give a Lean-verified proof of this assertion. Transfer between
+cyclic factors controls the prime-power case. When passage to a
+nilpotent maximizer loses part of its center, we select one
+prime-order subgroup of the quotient and count extra subgroups over
+it together with omissions inside the kernel.
+\end{abstract}
+\maketitle
+\section{Statement and scope}
+For a finite group $G$ write $C(U)=C_G(U)$ and
+$m(U)=|U||C(U)|$. Let $\CD(G)$ consist of the subgroups that maximize
+$m$. We call the other subgroups \emph{omitted}, and write $\delta(G)$
+for their number. Each subgroup counts once. Write $\tau(n)$ for the
+number of positive divisors of $n$.
+\begin{theorem}\label{main}
+For every finite group $G$ of order $n$,
+\[
+ \delta(G)\ge \tau(n)-1\quad\Longleftrightarrow\quad G\not\cong Q_8.
+\]
+In particular $\delta(G)\ge\delta(C_n)$ for $n\ne8$.
+\end{theorem}
+This answers Question~1 of Burrell, Cocke and McCulloch~\cite{BCM}.
+The cyclic group has one subgroup of each divisor order and only
+the whole group maximizes. In $Q_8$ all five nonidentity subgroups
+maximize and the trivial subgroup does not. Hence $\delta(C_8)=3$
+and $\delta(Q_8)=1$. The group of order one is included.
+
+This paper records the argument formalized in~\cite{Lean}. It gives
+a second route to the divisor bound of~\cite{D}. We make no assertion
+here about equality classification or the stronger bounds in that
+paper. We recall the intermediate results used below so that the
+new parts of the argument can be checked separately.
+
+\subsection*{Measure facts}
+The standard inequality $m(U)m(V)\le m(U\cap V)m(\gen{U,V})$
+follows by applying the product formula to $U,V$ and to their
+centralizers. Equality for two maximizers gives closure under
+intersection and join, and the join is the set product $UV$.
+For a maximizer $U$, the inclusion $U\le C(C(U))$ gives
+$C(U)\in\CD(G)$ and $C(C(U))=U$. Hence $Z(G)\le U$.
+Also, for maximizing $U\le V$,
+\begin{equation}\label{idx}
+ [V:U]=[C(U):C(V)].
+\end{equation}
+We use the restriction identity proved in \src{Restriction.lean}.
+For $N\in\CD(G)$ and $U\le N$ it gives
+\[
+ U\in\CD(N)\quad\Longleftrightarrow\quad
+ U\in\CD(G)\ \text{and}\ Z(N)\le U .
+\]
+
+\section{Transfer at an index-\texorpdfstring{$p$}{p} step}
+Suppose $|G|=p^a$. The case in which all cyclic maximizers have
+order at most $p^2$ is the previously checked
+\src{square\_max\_bound} in \src{SquareMax.lean}. We explain how
+to remove the order restriction. Choose a cyclic maximizer
+$X=\gen{x}$ of largest order, with $|X|>p^2$, and a maximal cyclic
+overgroup $A$ of order $p^j$. At least $2j-a$ subgroups of $A$ are
+omitted, since $m(A)\ge p^{2j}$ and $m(U)\le |U|p^a$.
+Take any chain of index-$p$ steps from $A$ to $G$. Two new omissions
+per step suffice, since $(2j-a)+2(a-j)=a$.
+
+Assume some step $J<H$ has at most one omission among the subgroups
+of $H$ outside $J$. We call these subgroups \emph{crossing}.
+The group $H$ is noncyclic and $J$ is normal in $H$. Thus any
+unique crossing omission is normal in $H$. At least one crossing
+cyclic subgroup maximizes, since $H\setminus J$ generates $H$.
+Every crossing $\gen{u}$ contains $Z(G)$. Indeed if $\gen{u}$
+is omitted and $z\in Z(G)\le J$, then $\gen{uz}$ either maximizes
+or equals $\gen{u}$. In both cases it contains $z$ and $u$.
+Its subgroups are linearly ordered and $u\notin J$, so $z\in\gen{u}$.
+
+Choose $y\in H\setminus J$ of least order, put $Y=\gen{y}$,
+and write $K=\gen{X,Y}$. We have $|Y|\le|X|$ and $|X\cap Y|>1$.
+Each pair consisting of $X$ and a crossing cyclic subgroup, or of
+two crossing cyclic subgroups, has a subgroup as its set product.
+Either both maximize the measure or the exception is normal in $H$.
+In particular
+\begin{equation}\label{prod}
+ K=XY=X\gen{uy}\quad(u\in X),\qquad
+ K=Y\gen{xy}=Y\gen{x^{-1}y}.
+\end{equation}
+All $\ord{uy}\ge |Y|$, where the order of an element denotes the
+cardinality of the cyclic subgroup it generates.
+
+\begin{lemma}\label{trans}
+Suppose a finite $p$-group $K$ satisfies \eqref{prod}, $|Y|\le|X|$,
+$|X\cap Y|>1$ and $|uy|\ge |Y|$ for every $u\in X$. Then
+\[
+ |Y|=|X|=|xy|,\qquad |X\cap Y|=2.
+\]
+\end{lemma}
+\begin{proof}
+Write $m=[K:X]$, $I=X\cap Y$ and let $f:K\to X$, $g:K\to Y$
+be transfer homomorphisms. When $K=X\gen{v}$ the permutation of
+the left cosets of $X$ by $v$ has a single cycle. Computing transfer
+with representatives $1,v,\ldots,v^{m-1}$ gives $f(v)=v^m$.
+The analogous formula holds for $g$.
+
+Now $|Y|=m|I|>m$. If $y^m\in\gen{f(x)}$, choose $u\in X$
+with $f(u)=y^{-m}$. Then $(uy)^m=f(uy)=1$, a contradiction.
+Since $X$ is a cyclic $p$-group,
+\[
+ \gen{f(x)}<\gen{y^m},\qquad (xy)^m=f(x)y^m\in Y.
+\]
+The second assertion and $K=Y\gen{xy}$ give $[K:Y]\le m$.
+Thus the indices coincide and $|Y|=|X|$. Apply transfer to
+$x^{\pm1}y$ using both factors. We obtain
+\[
+ f(x)^{\pm1}f(y)=g(x)^{\pm1}g(y),
+ \qquad f(x)^2=g(x)^2=(x^m)^2 .
+\]
+The element $x^m f(x)^{-1}$ has order at most two in $X$.
+Since $|f(x)|<|y^m|=|x^m|$, the chain of subgroups of $X$
+forces $|x^m|\le2$. Thus $|I|=2$, $f(x)=1$ and
+$(xy)^m=y^m$. The lower bound on $|xy|$ gives equality.
+\end{proof}
+
+\begin{lemma}\label{binary}
+Under the hypotheses of Lemma~\ref{trans}, $|X|\le4$.
+\end{lemma}
+\begin{proof}
+Suppose $|x|=|y|=|xy|=2^{k+2}$ with $k\ge1$.
+Put $v=xy$. By the product formulas $|K|=2^{2k+3}$ and each pair of
+$X,Y,\gen{v}$ intersects in a subgroup of order two. The intersection
+of $X,Y$ is central in $K$.
+
+We show that the subgroup $D$ generated by all $2^k$-th powers in
+$K$ has order eight. In a group of order $2^{2j+3}$ containing two
+cyclic groups of order $2^{j+2}$ with intersection of size at most
+two, their set product fills the group. If $j>0$, extend each factor
+to an index-two subgroup. These subgroups are distinct, so their
+intersection has order $2^{2j+1}$. It contains all squares, including
+the two squared factors. Thus the same argument applies with $j-1$.
+Iteration gives the upper bound eight. The product of the two
+remaining factors gives the lower bound. The definition by powers
+ensures $D\trianglelefteq K$.
+
+Write $a=x^{2^k}, b=y^{2^k}, c=v^{2^k}$. These generate three
+distinct cyclic groups of order four in $D$, with common square.
+If $a,b$ commute, then $D=\gen{a,b}$ is abelian. Since
+$c,b\notin\gen{a}$, the element $cb^{-1}$ lies in $\gen{a}$
+and has square one. Hence it lies in $\gen{b}$ as well, a
+contradiction.
+
+Suppose $a,b$ do not commute. Their centralizers in $D$ are
+$\gen{a},\gen{b}$ by index two. Put $W=\gen{a}\cap\gen{b}$,
+central of order two in $K$. Induct on the upper central series
+to show $D\cap Z_i(K)\le W$. At the next step all commutators
+of $u\in D\cap Z_{i+1}(K)$ with $K$ are in $D\cap Z_i(K)$.
+Being central of order dividing two, they imply that $u$ commutes
+with every square in $K$. Both $a,b$ are squares, so $u\in W$.
+Nilpotence now gives $D\le W$, again a contradiction.
+\end{proof}
+This rules out the assumed step and proves the prime-power bound.
+The extra set products in \eqref{prod} are essential to this argument.
+In the order-32 example of~\cite{F}, $(xy)^2=x^6$ and
+$|x|=|y|=|xy|=8$. There $X\gen{xy}$ has order only $16$.
+
+For coprime direct factors, subgroups split and the measures
+multiply. Thus $\delta+1$ is supermultiplicative. If $Q_8$ occurs,
+an odd complement $B$ of order greater than one gives
+$\delta(Q_8\times B)=|L(B)|+5\delta(B)\ge6\tau(|B|)-5
+\ge4\tau(|B|)-1$, where $L(B)$ is the subgroup lattice.
+This proves the nilpotent case.
+
+\section{The quotient count}
+Assume $G$ is nonnilpotent. Write $c(G)$ for its number of cyclic
+subgroups. We use $c(G)\ge\tau(n)$~\cite{R}, and the more general
+bound of Jafari and Madadi~\cite{JM} for every divisor $d$ of $n$.
+At least $\tau(d)$ cyclic subgroups have order dividing $d$.
+Both bounds are proved in the formalization.
+
+If no cyclic subgroup maximizes, the result follows. Otherwise let
+$N$ be the largest nilpotent maximizer. Here is a construction.
+Every maximizer $U$ is subnormal. In any strict overgroup $H$,
+choose a maximizer $D$ maximal among those with $U\le D<H$.
+For $g\in H$, the product $(gDg^{-1})D$ maximizes. If it were $H$,
+writing $g=gug^{-1}v$ with $u,v\in D$ would give $g=vu\in D$,
+a contradiction. Thus $D$ is normal in $H$. Iteration proves
+subnormality. Nilpotent subnormal subgroups lie in the Fitting
+subgroup, so the join of all nilpotent maximizers is nilpotent.
+It is characteristic and maximizing. In particular every nilpotent
+subgroup outside $N$ is omitted. The module \src{Envelope.lean}
+derives the assertion about joins directly using Sylow cores.
+
+Write $\pi:G\to Q=G/N$, and for $U\le Q$ cyclic let $R(U)$
+be the Hall subgroup of $N$ on primes not dividing $|U|$.
+With $w(U)=\tau(|R(U)|)$ we have
+\begin{equation}\label{weight}
+ \sum_{U\le Q\ {\rm cyclic}}w(U)\ \ge\ \tau(n).
+\end{equation}
+Indeed, expand the weights as a sum over divisors $d$ of $|N|$
+coprime to $|U|$. The inner count is at least $\tau(h_d)$ by
+\cite{JM}, where $h_d$ is the largest divisor of $|Q|$ coprime
+to $d$. The sum of these bounds equals $\tau(n)$ by multiplication
+over primes. Each prime has local factor $1+v_p(|N|)+v_p(|Q|)$.
+
+Each summand can be realized by distinct cyclic subgroups with
+image $U$. Lift a generator and take its part on primes dividing
+$|U|$, obtaining a cyclic subgroup $V$ mapping onto $U$. The group
+$R=R(U)$ is characteristic in $N$, hence normal in $G$. Put
+$E=C_R(V)$. Then $N_R(V)=E$ because the commutators
+of a normalizing element with $V$ lie in $R\cap V=1$.
+Conjugate $VF$ by representatives of $R/E$ for each cyclic
+$F\le E$. Coprime parts recover the conjugate of $V$, hence
+the representative and then $F$. This gives at least
+\begin{equation}\label{lifts}
+ [R:E]c(E)\ge [R:E]\tau(|E|)\ge\tau(|R|)
+\end{equation}
+products. We used $\tau(ab)\le\tau(a)\tau(b)$ and $\tau(a)\le a$.
+
+We also use the strict outside estimate from~\cite{D}, formalized
+in \src{Universal.lean}. For a nonnilpotent group with normal
+nilpotent kernel $N$, the number of cyclic subgroups outside $N$
+is at least $\tau(n)-\tau(|N|)+1$. For noncyclic $Q$ the unit
+comes from the term $d=1$ above by Richards' strict inequality.
+For cyclic $Q$ some $p$-element outside $N$ acts nontrivially on the
+Hall $p'$-subgroup of $N$. Otherwise, for each Sylow subgroup $P$,
+either $P\le N$ or $P\setminus N$ generates $P$ and centralizes
+that Hall subgroup. In either case $N$ normalizes $P$, so $N_G(P)$
+is normal by cyclicity of $Q$. The Frattini argument makes $P$
+normal in $G$, a contradiction. Take the moving element as lift
+for its image. The orbit equation for its action on $R$ gives
+$|R|\equiv |E|\pmod p$, so $[R:E]\ne2$. Thus the index is at
+least three and \eqref{lifts} is strict.
+
+Let $Z=Z(N)$. If every ambient maximizer inside $N$ contains $Z$,
+restriction gives at least $\delta(N)$ internal omissions.
+Except when $N\cong Q_8$, the nilpotent bound now suffices.
+When $N\cong Q_8$, $Z$ is normal of order two and is central in $G$.
+There is one internal omission. We obtain one more noncyclic
+omission outside $N$ as follows. If $C(N)\le N$, then
+$C(N)=Z=Z(G)$ and $G$ cannot maximize by double centralization.
+Otherwise, adjoining an element of $C(N)\setminus N$ to $N$
+gives a larger nilpotent group. The strict outside estimate
+and these two omissions give the theorem.
+
+\section{One prime when the center is lost}
+Suppose an ambient maximizer $U$ misses part of $Z$.
+The following argument proves the stronger $\delta(G)\ge\tau(n)$
+in this case. It avoids an internal bound in isolation, which can
+fail by an unbounded amount~\cite{F}.
+
+\begin{lemma}\label{ext}
+There are a prime $p$, the Sylow $p$-subgroup $B$ of $N$, and
+a noncyclic $p$-subgroup $L$ with $[L:B]=p$.
+\end{lemma}
+\begin{proof}
+Both $Z=N\cap C(N)$ and $M=U\cap Z$ maximize. By \eqref{idx},
+$i=[Z:M]=[C(M):C(Z)]>1$ divides $[G:N]$. Take the largest prime
+$r$ dividing $i$ and a Sylow $r$-subgroup $S$ of $C(M)$.
+Then $S$ moves some element of $Z$. Choose a prime $p$ dividing
+$[Z:C_Z(S)]$. This index divides $i$, so $p\le r$.
+The Sylow $p$-subgroup $B$ of $N$ is normal in $G$ and $S$
+acts nontrivially on it, since $B\cap Z$ is the Sylow $p$-subgroup of $Z$.
+
+A Sylow $p$-subgroup of $G$ containing $B$ is strictly larger,
+as $p\mid[G:N]$. For noncyclic $B$ take the first step in an
+index-$p$ chain above $B$. For cyclic $B$ of order $p^b$ the
+automorphism group has order $p^{b-1}(p-1)$, forcing $p=r$.
+Choose $y\in S$ acting nontrivially on $B$. In $B\gen{y}$ take
+the first step $L$ above $B$. This $L$ contains a power of $y$
+outside $B$. If $L$ were cyclic, that power would generate $L$,
+so $y$ would centralize $B$.
+\end{proof}
+
+Fix such a choice and put $|B|=p^b$, $P\in\operatorname{Syl}_p(G)$
+with $L\le P$, $|P|=p^a$, and $R$ the Hall $p'$-subgroup of $N$.
+Thus $N=B\times R$ and $P\cap N=B$. Define
+\[
+ \mathcal S=\{V\le P:V\nleq B,\ V\le L\ \text{or}\ V\text{ is noncyclic}\}.
+\]
+For $F\le R$ write $e(F)$ for the number of $U\le B$ for which
+$UF$ is omitted in $G$.
+\begin{prop}\label{balance}
+For every $F\le R$ one has $\ord{\mathcal S}+e(F)\ge b+2$.
+\end{prop}
+\begin{proof}
+Choose a cyclic $Y\le L$ of largest order among those outside $B$.
+Write $|Y|=p^{t+1}$, $A=Y\cap B$, so $|A|=p^t$, $t<b$ and $L=BY$.
+Put $h=2$ if $A\le Z(L)$, and $h=1$ otherwise. We first show
+\begin{equation}\label{count}
+ |\mathcal S|+2t+h\ge b+a+2 .
+\end{equation}
+Count $Y$ and then ascend a chain of index-$p$ steps from $Y$ to
+$L$. Every step $J<H$ contributes both $H$ and a cyclic group
+generated by an element outside $J\cup B$ in $H$. Such an element
+exists since two proper subgroups cannot cover a group, and $H$
+is noncyclic by choice of $Y$. From $L$ to $P$ count just the
+$a-b-1$ new noncyclic terms. This gives $1+2(b-t)+a-b-1$.
+
+When $h=1$ there must be a second new cyclic subgroup at the last
+step $J<L$. Otherwise all elements of $L\setminus(J\cup B)$
+generate a single cyclic group $W$. Multiplication on the right by
+$A\le J\cap B$ preserves that complement, so $A\le W$.
+Now $W,Y$ centralize $A$. For $u\in B\setminus J$ and $y\in Y\setminus B$,
+the product $uy$ lies in the complement, so $u$ centralizes $A$.
+Since $B\nleq J$, such $u$ generate $B$, contradicting $h=1$.
+This proves \eqref{count}.
+
+For the internal estimate we may replace $A$ by any $G$-conjugate,
+since $B$ is normal in $G$. We arrange
+\begin{equation}\label{cost}
+ p^{t+h}\mid |C(AF)|[G:C(F)].
+\end{equation}
+If $p\mid[G:C(F)]$, use $A$ itself. The centralizer contains $A$
+and, when $h=2$, contains $B$ with $b\ge t+1$. Otherwise $C(F)$
+contains a conjugate of $P$. Conjugate $A$ into that copy. Then
+$C(AF)$ contains the corresponding conjugate of $Y$, and of $L$
+when $h=2$. Normality keeps the conjugated $A$ in $B$.
+
+For each $0\le j\le t$ let $A_j$ be the subgroup of $A$ of order
+$p^j$. If $A_iF,A_jF$ both maximize, $i\le j$, then
+\[
+ p^{j-i}=[C(A_iF):C(A_jF)]\mid [C(F):C(AF)].
+\]
+By \eqref{cost}, $j-i+t+h\le a$. Thus at most $a-t-h+1$ of
+the $t+1$ choices maximize. This yields $e(F)\ge2t+h-a$,
+which together with \eqref{count} proves the proposition.
+\end{proof}
+
+\subsection*{Completion of the count}
+In \eqref{weight} reserve the trivial image and $I=\pi(L)$, of
+order $p$. Their combined weight is
+$\tau(|N|)+\tau(|R|)=(b+2)\tau(|R|)$. All other images give
+their required cyclic omissions by \eqref{lifts}.
+
+For each $V\in\mathcal S$, repeat \eqref{lifts} with $R$, using
+all conjugates $r(VF)r^{-1}$ with $r$ representing $R/C_R(V)$
+and $F$ cyclic in $C_R(V)$. These are nilpotent subgroups outside
+$N$, hence omitted. The Sylow $p$-factor recovers the conjugate of
+$V$ and $P\cap(R\,r(VF)r^{-1})=V$ recovers $V$ itself.
+If the product is cyclic then $V$ is cyclic, so $V\le L$ and the
+image is exactly $I$. There is consequently no overlap with
+the other images already counted.
+
+Inside $N$ the omissions for distinct $F$ are disjoint by
+projection. Put $s=|\mathcal S|$. The total available for the
+two reserved images is at least
+\[
+ s\tau(|R|)+\sum_{F\le R\ {\rm cyclic}} e(F)
+ \ \ge\ s\tau(|R|)+\max(0,b+2-s)c(R)
+ \ \ge\ (b+2)\tau(|R|).
+\]
+This proves $\delta(G)\ge\tau(n)$ in the lost-center case,
+completing Theorem~\ref{main}.
+
+\clearpage
+\section{Verification}
+\subsection*{From the proof to the declarations}
+The following names are in the namespace \src{CD}. The two
+calculations in Proposition~\ref{balance} are used together in
+\src{slot\_slice}. In particular, the internal estimate is allowed to
+be vacuous for a given $F$.
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{}}
+\hline
+Step & Lean declaration \\
+\hline
+Lemma~\ref{trans} & \src{transfer\_test} \\
+Lemma~\ref{binary} & \src{last\_layer}, \src{binary\_end} \\
+Prime powers & \src{prime\_complete} \\
+Coprime products and $Q_8$ & \src{nilpotent\_complete} \\
+Strict outside estimate & \src{universal\_crossings} \\
+Lemma~\ref{ext} & \src{center\_extension} \\
+Proposition~\ref{balance} & \src{slot\_line}, \src{slice\_bound}, \src{slot\_slice} \\
+Disjoint counting & \src{separated\_omissions} \\
+Loss of center & \src{Envelope.lost\_center} \\
+Assembly & \src{nonnilpotent\_complete}, \src{bound\_complete} \\
+Theorem~\ref{main} & \src{divisor\_bound\_iff}, \src{cyclic\_minimum} \\
+\hline
+\end{tabular}
+\end{center}
+In the nonnilpotent case the formal proof first disposes of groups
+with at most two cyclic maximizers by \src{two\_cyclic\_max}, so
+the construction of $N$ is needed only in the other cases.
+For the general universe statement it transports the group
+operation to a finite type of the same size. Invariance under
+isomorphism then gives the bound on the original group.
+
+\subsection*{Checking the statement}
+The proof~\cite{Lean} uses Lean 4.19.0 with
+Mathlib v4.19.0. The final file \src{Unrestricted.lean} proves
+\src{CD.divisor\_bound\_iff} for all finite groups, including
+arbitrary type universes. The separate file \src{Literal.lean}
+states both formulations directly with subgroup cardinalities
+and centralizers. In one, an omitted subgroup has a competitor of
+strictly greater measure. In the other, the deficit is the total
+number of subgroups less the number of maximizers. The proofs use
+only the standard axioms of propositional extensionality, choice
+and quotient soundness. The accompanying replay script checks the
+sources in a fresh build directory with trust level zero and warnings
+as errors. No finite-group database is an input to the proof.
+
+The development and this exposition were prepared with AI assistance.
+The formal result concerns Theorem~\ref{main}. Independent refereeing
+and priority assessment are separate matters.
+
+\begin{thebibliography}{9}
+\bibitem{BCM} D. Burrell, W. Cocke and R. McCulloch,
+\emph{On groups with few subgroups not in the Chermak--Delgado lattice},
+Arnold Math. J. \textbf{10} (2024), 265--279, Question 1,
+\href{https://doi.org/10.1007/s40598-023-00237-2}{doi:10.1007/s40598-023-00237-2}.
+\bibitem{JM} M. H. Jafari and A. R. Madadi,
+\emph{On the number of cyclic subgroups of a finite group},
+Bull. Korean Math. Soc. \textbf{54} (2017), 2141--2147.
+\bibitem{R} I. M. Richards,
+\emph{A remark on the number of cyclic subgroups of a finite group},
+Amer. Math. Monthly \textbf{91} (1984), 571--572.
+\bibitem{D} B. Stone,
+\href{https://github.com/blakestone-x/math/tree/main/Group-Theory/Chermak-Delgado-Divisor-Bound-20261231}{\emph{A divisor bound for the Chermak--Delgado deficit}},
+research preprint, December 31, 2026.
+\bibitem{F} B. Stone,
+\href{https://github.com/blakestone-x/math/tree/main/Group-Theory/Chermak-Delgado-Equality-20261231}{\emph{The cyclic-factor test and the prime-cube proof} and
+\emph{Unbounded loss inside a cyclic Chermak--Delgado maximizer}},
+research notes, December 31, 2026.
+\bibitem{Lean} B. Stone,
+\href{https://github.com/blakestone-x/math/tree/main/Group-Theory/Chermak-Delgado-Equality-20261231/lean}{\emph{Lean sources for the Chermak--Delgado divisor bound}},
+January 1, 2027, with axiom reports and replay instructions.
+\end{thebibliography}
+\end{document}

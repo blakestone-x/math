@@ -1,4 +1,18 @@
-# Lean verification status
+# Question 1 is proved in Lean
+
+**January 1, 2027 · Blake Stone · AI-assisted formalization**
+
+[Proof companion](../unrestricted.pdf) · [LaTeX](../unrestricted.tex) · [Reviewer guide](Verification.md) · [Final theorems](Unrestricted.lean) · [Direct statements](Literal.lean) · [Replay](replay.txt)
+
+For every finite group $G$,
+
+$$
+\delta_{CD}(G)\ge \tau(|G|)-1 \quad\Longleftrightarrow\quad G\not\cong Q_8.
+$$
+
+Here $\delta_{CD}$ counts individual subgroups whose Chermak–Delgado measure is below the maximum. The right side of the inequality is the number of proper positive divisors. **CD.divisor_bound_iff** proves this equivalence, **CD.question_one** gives the bound whenever the order differs from eight, and **CD.cyclic_minimum** compares with any cyclic group of the same order outside order eight. [Literal.lean](Literal.lean) states the last two results using only standard subgroup, centralizer and cardinality operations.
+
+The [clean replay](replay.txt) checks **58 proof modules, one audit and one direct statement check, 8,401 lines of Lean**. It reproduces all 218 axiom reports in [axioms.txt](axioms.txt) and the six checks in [literal.txt](literal.txt). The final statements depend only on propositional extensionality, classical choice and quotient soundness.
 
 The development uses Lean 4.19.0 and Mathlib v4.19.0. The definitions in [Deficit.lean](Deficit.lean) use actual subgroups, finite cardinalities and group centralizers. There is no table of assumed group counts. The checked sources contain no placeholders, added axioms, or native decision procedures. The [report](axioms.txt) records the standard axiom dependencies and prints the central reductions with their hypotheses.
 
@@ -52,7 +66,7 @@ The generic inequality **CD.quotient_weights** assumes the [Jafari–Madadi coun
 
 ## Actual lifts and arbitrary quotients
 
-The [proof guide](Counting.md) gives the mathematical argument and links each step to the Lean source. The latest replay covers **48 proof modules plus the audit, 6,562 lines**. All 153 dependency reports use only standard Lean axioms.
+The [proof guide](Counting.md) gives the mathematical argument and links each step to the Lean source. The December 31 replay at this stage covered **48 proof modules plus the audit, 6,562 lines**. All 153 dependency reports used only standard Lean axioms.
 
 | Module | What Lean checks |
 | --- | --- |
@@ -67,29 +81,35 @@ The [proof guide](Counting.md) gives the mathematical argument and links each st
 | [Universal](Universal.lean) | Richards' strict inequality, the strict outside count with arbitrary quotient and Question 1 for every finite group with at most two cyclic maximizers. |
 | [CenterTransfer](CenterTransfer.lean) | The center index obstruction, the transfer theorem for arbitrary quotients and an intermediate reduction. |
 | [Envelope](Envelope.lean) | Subnormality by successive normal steps, relative index divisibility, closure under joins and the largest nilpotent maximizer. |
-| [SmallCenter](SmallCenter.lean) | An extra noncyclic omission, the quaternion kernel case and the final two-case reduction. |
+| [SmallCenter](SmallCenter.lean) | An extra noncyclic omission, the quaternion kernel case and the earlier two-case reduction. |
 
 **CD.universal_crossings** proves $c(G,N)\ge\tau(|G|)-\tau(|N|)$ for every finite group $G$ and nilpotent normal subgroup $N$. Here $c(G,N)$ counts cyclic subgroups not contained in $N$. The inequality is strict if $G$ is nonnilpotent or $G/N$ is noncyclic. This removes the solvability restriction of **CD.strict_crossings**. The proof for a cyclic quotient uses the action of a moving $p$-element on a normal Hall subgroup.
 
 **CD.general_step** gives the divisor bound for nonnilpotent $G$ if all cyclic maximizers lie in $N$ and the number of ambient omissions inside $N$ is at least $\tau(|N|)-2$. **CD.center_transfer** instead assumes that $N$ maximizes, contains all cyclic maximizers, satisfies the divisor bound, and has center of order coprime to $[G:N]$. Then $G$ satisfies the bound, strictly for nonnilpotent $G$. The [proof guide](Counting.md) details the difference between counting crossings and counting actual omissions.
 
-## What remains
+## Closing the two cases
 
-**CD.nilpotent_of_local** proves the nilpotent classification assuming **CD.LocalGap G**. The latter quantifies over embedded nonabelian groups of prime-power order other than $Q_8$ with at least two cyclic maximizers. It requires $\delta(P)\ge a+1$ from Theorem 1.3 for these groups. The stronger classification of equality at $a+1$ is also outside the formal proof. This is the substantial unformalized part of Sections 2–4. The paper handles it with the earlier two-omission lemma, saturation of the cyclic chain and the order-four argument.
+The earlier equivalence **CD.two_cases_question_one** retained both a prime-power obstruction and a possible loss of center inside a nilpotent maximizer. The proof below discharges the underlying cases directly. No residual condition is an input to **CD.divisor_bound_iff**.
 
-**CD.question_one_reduction** proves an equivalence. To obtain the unconditional general bound it remains to prove the right-hand side for **CD.Remaining**. A minimal counterexample must be nonabelian, cannot split as a nontrivial coprime direct product, cannot have order $pq$ for distinct primes, and must be either nonnilpotent or a prime-power group with cyclic center and at least two cyclic maximizers. The later modules prove the strict cyclic crossing count without any solvability assumption and a conditional assembly step.
+| Module | What Lean checks |
+| --- | --- |
+| [TransferStep](TransferStep.lean) | Computes transfer for a cyclic factor with a cyclic transversal. Compares the transfers on two twists and forces the intersection to have order two. |
+| [BinaryDescent](BinaryDescent.lean) | Descends through index-two subgroups and bounds the order of the normal subgroup generated by powers. |
+| [BinaryEnd](BinaryEnd.lean) | Rules out three distinct order-four subgroups obtained by taking these powers, using the upper central series. |
+| [PrimeComplete](PrimeComplete.lean) | Derives all required set products at a deficient step. Proves Question 1 for prime powers and all nilpotent groups, isolating $Q_8$. |
+| [MixedWitness](MixedWitness.lean) | Produces a prime $p$ and a noncyclic index-$p$ extension of the Sylow $p$-subgroup of the kernel when a maximizer misses part of its center. |
+| [ExtensionCount](ExtensionCount.lean) | Counts subgroups in an ambient Sylow subgroup, including an extra cyclic subgroup when the intersection is noncentral. |
+| [Slice](Slice.lean) | Bounds the span of maximizing levels of a cyclic chain for each fixed coprime factor. Adds its omissions to the previous count. |
+| [ExtraLifts](ExtraLifts.lean) | Lifts the selected subgroups by coprime products and conjugation. Recovers the input subgroup and proves disjointness. |
+| [Assembly](Assembly.lean) | Reserves the weights of two quotient images and combines the internal and external counts without duplication. |
+| [Unrestricted](Unrestricted.lean) | Proves the stronger bound $\delta(G)\ge\tau(\lvert G\rvert)$ in the center-loss case and completes the theorem for every finite group in any universe. |
+| [Literal](Literal.lean) | Checks the exact divisor and cyclic comparison statements with the counts expanded. |
 
-**CD.refined_reduction** further narrows Question 1. The remaining groups must fail the sufficient numerical criterion of **CD.bound_from_outside** for every finite set of primes. They cannot have order $p^2q$ for distinct primes. In the nilpotent case they must be of prime-power order divisible by a prime cube and exhibit **CD.Obstruction**. This names a largest maximizing cyclic subgroup, a maximal cyclic overgroup and an index-$p$ step above it having at most one omission. Lean verifies the constraints on all crossing subgroups printed in the report. The two-cyclic-factor argument at higher orders remains to be checked. The newer square-maximizer argument below handles the exceptional order-four case for the lower bound.
+## Scope and history
 
-**CD.reduced_question_one** adds the result of the [prime-cube proof](../factor-audit.md). In the nilpotent branch a counterexample must now have order divisible by a prime fourth power. The statement used to reach this conclusion, **CD.nilpotent_fourth_free**, is unconditional given the group, order and quaternion-exclusion hypotheses.
+The earlier reductions remain available for inspection. The 33-module release had 3,767 lines including the audit. The 36-module release had 4,274. The [counting guide](Counting.md) explains the later 48-module reduction. The [order-32 example](../factor-audit.md) and [center-loss examples](../center-loss.pdf) explain why weaker arguments failed.
 
-An intermediate equivalence is **CD.residual_question_one**. In addition to **CD.Narrow**, a remaining group must have a noncyclic Sylow subgroup. In the nilpotent branch its order is $p^a$ with $a\ge5$, and it has no cyclic subgroup of index $p$. The initial 33 proof modules and one audit file contained 3,767 lines. The next release extended this to 36 proof modules and one audit file with 4,274 lines. The axiom report prints the exact inputs to **CD.z_classification**, **CD.prime_fourth**, **CD.nilpotent_fifth_free** and the residual equivalence.
-
-**CD.large_residual_question_one** adds a necessary cyclic maximizer of order greater than $p^2$ to the prime-power branch. The smaller cyclic maximizers no longer need a separate exception in the lower-bound formalization. The proof in **CD.square_max_bound** counts above a maximizing nonabelian subgroup of order $p^3$. It does not use the higher cyclic-factor lemma. **CD.nilpotent_power_range** applies to a group with no element of order $p^3$ whenever $p^5$ divides the group order, for every prime $p$, subject to nilpotence and the quaternion exception. The range restriction and final reduction are printed in the report.
-
-**CD.two_cases_question_one** is the final equivalence. A minimal counterexample must have at least three cyclic maximizers. **CD.LongPrime** retains the higher-order prime-power case with noncentral commutators. **CD.SharedCenter** retains a nonnilpotent case in which a proper largest nilpotent maximizer $N$ satisfies the bound on its own, yet has fewer than $\tau(|N|)-2$ ambient omissions. In this case $N$ is not $Q_8$, some ambient maximizer inside $N$ misses part of $Z(N)$, and $|Z(N)|$ shares a prime with $[G:N]$. The [proof guide](Counting.md) explains the construction, the two remaining tasks and a [computed center loss](../kernel-examples.txt). The [minimum paper](../minimum.pdf) is a mathematical argument and remains outside the kernel claim.
-
-The complete excess classification, the general structural step bounds and the fixed-deficit corollary remain outside this formalization. An axiom check alone cannot discharge a theorem's explicit hypotheses. The reductions are deliberately labeled and printed in [Audit.lean](Audit.lean). None is an unconditional Lean proof of the full problem.
+**CD.nilpotent_of_local** still assumes **CD.LocalGap G** for the stronger equality classification. It asks for at least $a+1$ omissions in certain nonabelian groups of order $p^a$ outside $Q_8$. Question 1 requires only $a$. A natural next formal target is this extra unit. The complete excess classification, sharp nonnilpotent bounds, [noncyclic minima](../minimum.pdf) and fixed-deficit corollary are separate manuscript results. Independent review and priority assessment remain open.
 
 ## Reproduction
 
@@ -101,4 +121,4 @@ lake exe cache get
 lake env bash replay.sh
 ~~~
 
-The replay script compiles the modules into a fresh temporary directory, runs the kernel with trust level zero and treats warnings as errors. It compares the axiom report to the checked-in file. The recorded run used the specified Lean binary and Mathlib release with the matching dependency sources and cached build products on LEAN_PATH. It ran this same script directly. The external Lake download step is provided for a clean installation.
+The replay script compiles the modules into a fresh temporary directory, runs the kernel with trust level zero and treats warnings as errors. It compares both dependency reports to the checked-in files. The recorded run used the specified Lean binary and Mathlib release with the matching dependency sources and cached build products on LEAN_PATH. It ran this same script directly. The external Lake download step is provided for a clean installation.
