@@ -16,3 +16,7 @@ When P = 1 (at least one exponent is prime to the characteristic), each elementa
 Run `python checker.py` with SymPy available. The diagnostic is supplementary and does not replace the proof.
 
 - [Compiled paper](paper.pdf) (five pages).
+
+## General finite-ring extension
+
+[Exact centralizer-quotient criterion for arbitrary finite associative rings](../Finite-Associative-Rings-Mixed-Characteristic-Centralizer-Quotients/README.md): commuting mixed unit powers for arbitrary arity, mixed characteristic, with a prime-to-$p$ exponent for each residual prime.
