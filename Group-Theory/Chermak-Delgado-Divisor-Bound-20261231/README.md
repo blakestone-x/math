@@ -4,6 +4,8 @@
 
 [Paper](manuscript.pdf) · [LaTeX](manuscript.tex) · [Proof audit and sources](audit.md) · [Verification program](check.py) · [Recorded output](results.txt)
 
+**[Equality classification](../Chermak-Delgado-Equality-20261231/README.md)** · The [follow-up paper](../Chermak-Delgado-Equality-20261231/manuscript.pdf) settles which nilpotent groups tie the cyclic group. It includes a [new audit](../Chermak-Delgado-Equality-20261231/audit.md) and [partial Lean verification](../Chermak-Delgado-Equality-20261231/lean/README.md) of Question 1.
+
 ## Question 1
 
 Burrell, Cocke and McCulloch [ask in Section 6](https://amj.math.stonybrook.edu/pdf-Springer-final/023-0237.pdf#page=14) whether a cyclic group minimizes the number of subgroups outside the Chermak–Delgado lattice at each order other than eight. Theorem 1.1 answers **yes** and isolates the exceptional group within order eight.
