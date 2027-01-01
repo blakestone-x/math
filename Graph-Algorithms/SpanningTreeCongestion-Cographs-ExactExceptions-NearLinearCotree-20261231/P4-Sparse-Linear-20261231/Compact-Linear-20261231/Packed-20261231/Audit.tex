@@ -1,0 +1,136 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,booktabs,hyperref}
+\definecolor{ink}{HTML}{173553}\definecolor{green}{HTML}{00685B}
+\hypersetup{colorlinks=true,urlcolor=green,linkcolor=green,pdftitle={Packed spanning-tree congestion on compact decompositions}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Graph algorithms}\quad / \quad Implementation audit}
+\fancyhead[R]{\small\color{green}Preprint \quad 31 December 2026}
+\fancyfoot[L]{\small\color{ink}Spanning-tree congestion}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par{\color{ink}\Large\bfseries #1\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par{\color{green}\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1.}}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\begin{document}
+{\color{ink}\huge\bfseries Packed spanning-tree congestion\\ on compact decompositions\par}
+{\large\color{green}Implementation, formal path theorem and complexity audit\par}
+{\normalsize Blake Stone research repository \quad AI-assisted research for review\par}
+
+\sub{1\quad What is claimed}
+Given a compact cotree or a decomposition of a connected $P_4$-sparse graph, the algorithm of [1] aims to compute the optimum and a spanning tree in $O(n)$ operations on a word RAM. Here $n$ counts the named vertices. We give a C++20 implementation of all stages and a modified accounting for the actual data structures. The graph reductions are those of [2,3]. The new verification covers a path of arbitrary length with explicit partner consumption. It does not formally connect the machine code to the graph problem.
+
+\lab{Changes from [1]} The implementation uses dyadic merging of whole path records in place of a table for cutting up subtree shapes. A static tree over fixed coordinate tiles replaces a mutable rope. Each tile can use a variable number of packed words. Tables are generated on first use in a direct-address trie. The largest rounding scale and the cutoff for a large path are smaller powers of the word length than in [1]. We give the charges for these variants below.
+
+\lab{Model} Write $w=\lceil\log_2(n+2)\rceil$. The analysis concerns a family of RAMs with word length $\Theta(w)$ large enough to hold polynomial-size indices and intermediate counts. Shifts, integer arithmetic and indexed word access take constant time. Leading and trailing bit positions can be found by a table on fixed fractions of $w$ bits if absent as instructions. The program instantiates this model with 64-bit packed words and 32-bit signed indices. It uses a finite input-size guard and an additional trie address check. The complexity argument treats word size, integer limits, mask fanout and packing parameters as scaling with $w$. No asymptotic guarantee follows simply by executing a fixed executable on a finite range.
+
+\lab{Input and output} The solver expects a valid binary decomposition. Equal labels may be adjacent. The graph is never expanded. If the root case is direct, construct a star, the two-hub tree or a spider tree from [2,3]. In the two-hub case, descending through smaller union sides finds a connected component of size at most half the disconnected side. The earlier argument only needs this bound. In the remaining root joins, minimize the largest required pair sum $P$, then return $\max(\Delta,P-2)$. The output consists of the value and $n-1$ pairs of vertex identifiers. Time in the RAM model counts identifier writes. Serializing decimal identifiers is a separate character cost.
+
+\newpage
+\sect{2\quad An arbitrary path with no matching oracle}
+Along a path to a candidate center, a join releases the vertices of its sibling. A released vertex of cost $a$ offers support $T-a$ at pair threshold $T$. A union issues all sibling costs as requests. Each such request must consume a distinct earlier offer of at least its level. A terminal can have additional requests. For a multiset $A$ put $A(t)=|\{x\in A:x\ge t\}|$.
+
+\lab{Formal theorem} The statement \code{Compact.marked\_correct} in \code{Forward.lean} quantifies over every plan $p$ indexed by its remaining cost list $D$. In Lean notation the conclusion is
+\[
+            \code{Marked}\ p\ D\ [\,]\quad\longleftrightarrow\quad
+            \code{Run false}\ p\ [\,].
+\]
+Left execution begins all red. Right execution may choose any eligible earlier offer and removes that occurrence. The plan has terminal, supply and request constructors. The supply constructor carries both sibling costs and a support list. The theorem even permits arbitrary supplied supports. Actual applications compute them by reflection. A terminal records mandatory external requests and unused cost slots.
+
+\lab{Proof map} \code{Assign.lean} proves the sorted threshold criterion for distinct list occurrences. Paying for a request with the smallest eligible support preserves feasibility for every continuation. \code{Scan.lean} checks two extrema. A supply scan removes the highest affordable entry and skips an unusable supply. The unresolved tail is
+\[
+ U(t)=\max_{z\ge t}(D(z)-R(z))
+\]
+for supports $R$. A successful request scan of $B$ against $W$ leaves the tail $\min_{z\le t}(W(z)-B(z))$. Both statements are proved by composing one-event identities.
+
+\code{Path.lean} derives a demand submultiset for every suffix, simultaneously valid for every incoming pool. Going backwards, prepend the required list at a request step. At a supply step remove the highest affordable demands by scanning the new offers. Thus replacing $R$ by the white slots $W=D-U$ preserves every suffix. \code{Forward.lean} proves the forward color transitions by induction. At a join scan sibling costs and reflected supports against reds. At a union pay the sibling from whites. The other color is recovered by subtraction in the child.
+
+\code{Exit.lean} proves equivalence of the two formulas for accessing a light child and tests for uniform cost. \code{Buckets.lean} derives the scalar recurrences in both directions and the all-consumed shortcut. \code{Bounds.lean} checks error transfer through extrema, the refinement width, saturation identities, the two-pass recoloring rule and the telescoping charge given a decreasing rank. These results cover the stated abstractions. In particular, the proof assumes the terminal demands provided by the structural construction.
+
+\newpage
+\sect{3\quad Precision levels without repeated tree scans}
+Precompute sizes, degree endpoints, component statistics, numbering and heavy paths on the binary decomposition. Treat a maximal spider as a path terminal, storing prefix counts of its local degrees. The time and space are linear because these terminals are disjoint. A step weight is the size of the smaller side, which leaves the path. For a power of two $g$ keep only the root path and paths whose head size exceeds $g$. Their number is $O(1+n/g)$ since every nonroot one starts at a fork with two children exceeding $g$.
+
+\lab{Bottom-up coarsening} At unit scale a step of weight greater than one is a fork. Otherwise it is a one-step packet. To double the scale, filter the active heads and scan each retained path's previous records. A fork that now fits becomes one candidate for merging. Greedily concatenate whole consecutive candidates whose total weight fits the new limit. Never split an old packet. The terminal stays in place and its actual costs are floored in units of $g$.
+
+The resulting packet partition can differ from the earlier reference. All it requires is total side weight at most $g$. Consecutive packets between forks have combined weight greater than $g$. Packet side sets across all active paths are disjoint at a scale, because those sides have no active path head. There are $O(1+n/g)$ records, including forks and terminal records. The sum over dyadic levels through a polynomial in $w$ is $O(n)$. This pays for building every level, storing the records and constructing a Cartesian tree of the steps in each region. The priority of an interval $(a,b]$ is the top bit index of $a$ XOR $b$. The linear stack construction and logarithmic height argument of [1, Section 10] apply.
+
+\lab{Costs} A packet starting in a module of order $s$ with $p$ outside neighbors gives every union side cost $\lfloor p/g\rfloor$ and every join side $\lfloor(p+s-1)/g\rfloor$. Neither endpoint moves by more than the consumed weight. Thus $-2(g-1)\le ga-d\le g-1$ at every vertex. In a uniform side of size $l$ and cost $c$, one can accommodate internally the order of a largest connected component if $2c\le T$, and $1+\Delta_{\rm side}$ otherwise. The rest must use outside partners. These statistics are precomputed.
+
+For minimum rounded pair limit $P_g$, every assignment obeys the same error bound on its individual sums, hence $gP_g-2(g-1)\le P\le gP_g+4(g-1)$. If $P\in[l,h]$ from the preceding scale, the safe integer bracket at the next scale is
+\[
+ \left[\max(0,\lfloor l/g\rfloor-4),\,\lfloor h/g\rfloor+2\right].
+\]
+Its width is at most 18. The first search takes $O(w)$ decisions and there are only constantly many at each finer scale. Unit precision uses the original degrees exactly.
+
+\newpage
+\sect{4\quad Charging packed operations}
+\lab{Streams} A bucket of count $x$ uses a self-delimiting code of length $2\lfloor\log_2(x+1)\rfloor+1$. A leading sentinel identifies the payload length. Adjacent short blocks are joined whenever their combined payload fits $Q=\Theta(w)$ bits. Long individual fields stand alone. Consequently a stream of $k$ buckets with total mass at most $s$ occupies
+\[
+ O\left(1+k\log_2(2+s/k)/w\right)
+\]
+blocks, by concavity and the adjacent-length condition. A block stores field count and sum. Two aligned cursors split the longer current block at the shorter field count. Each iteration finishes at least one block. Thus a two-stream scan takes linear work in the two block counts plus the emitted blocks. For a multi-field call the sum of the two input payload lengths bounds output length up to a constant, even for addition. The returned list then has bounded length. A single-field call uses direct arithmetic.
+
+\lab{Carry} When incoming offers cover the entire red total in a chunk, one subtraction and one addition give the outgoing carry. Otherwise its encoding has at most $Q+O(\log w)$ bits. This caps the argument size for a multi-field table call. Ascending scans use the same operation with the colors exchanged. A gap tag with fill parameter $f$ and final red count $t$ acts on prefix red counts by $r'_i=\min(r_i+f,i,t)$. Fill the first $f$ available whites and retain only the leftmost $t$ reds. Two packed scans suffice. Restriction and composition use [1, equations (2)--(4)].
+
+\lab{Portions} Let $b_0$ be the largest power of two at most $w/128$ with a fixed lower cutoff of eight. A short step is encoded by a label and three positive unary lengths for size, component and closed-neighborhood capacity. A short packet uses at most $4b_0+1$ bits. Build its code by concatenating old codes as records merge. Store indices of the $b_0$ partition in a single pass. Above that scale a packet consists of whole such portions and possibly former larger singleton forks. Each decision visits $O(1+n/w+n/g)$ pieces. A portion is simulated on at most four sites and five gaps after clipping each color to eight times its weight plus four, as in [1, Section 5]. The key stores order, clipped counts and shape. A long singleton uses scalar arithmetic.
+
+{\raggedright \lab{Demand-built tables} The trie uses a continuation bit per digit in base $2^r$. Set $Q=\max(12,\lfloor w/64\rfloor)$ and $r=\max(4,\lfloor w/128\rfloor)$. Stream keys need at most $3Q+O(\log w)$ bits, portion keys $4b_0+O(\log w)$. Each query uses a constant number of digits. Even one new page of $2^{r+1}$ entries per digit per possible key, plus polynomial work in $w$ per missed key, totals $o(n)$ asymptotically. The fixed floors can make the constant large. This charge is shared across all thresholds and scales of one graph. No expected hash-table bound is needed.\par}
+
+\newpage
+\sect{5\quad Tiles, regions and the total bound}
+The production cutoff for a large path or side is $B=\Theta(w^4)$, at least the initial precision $G=\Theta(w^2)$. Test mode forces small constants and is excluded from asymptotic claims. At the head of a large path store a segment tree over tiles of $Q$ consecutive cost coordinates. Each tile holds two variable-length streams. A gap operation stores a pending tag at a covered node. When pushed, a tag on a subgap $(a,b]$ has fill parameter $f+r_a-r'_a$ and total change $(r'_b-r'_a)-(r_b-r_a)$. No explicit rewriting of an entire covered gap is necessary.
+
+\lab{Window cost} An interval of $k$ buckets touches $O(1+k/Q)$ tiles. A boundary tile can cost $O(w)$ operations even if every field is long. For full tiles, sum the block-count estimate of Section 4 using concavity, paying one extra word per tile. A constant number of reads, projected gap operations and writes therefore costs
+\[
+           O\big(w^2 + k\log_2(2+s/k)/w\big)
+\]
+for path head weight $s$, including boundary traversals. The same tree builds the head histogram by adding side intervals. No repeated shift of a full path array is used. Head initialization scans the streams once, with additional per-tile work. A large fork of light weight $l>B$ exposes $O(1+l/g)$ coordinates at the side interval and its reflection. The log term charges $O(\log(2g)+\log(s/l))$ per light vertex before division by $gw$. The ratios telescope down light descents and there are at most $\log_2 n$ descents. The head scans have the same budget.
+
+\lab{Small work} Group consecutive records between large forks into regions of weight at most $B$. Larger single forks stay separate. There are $O(1+n/B)$ groups on large paths by the adjacent-weight argument. Their boundary charge is $O((1+n/B)w^2)$. For small regions it is affordable to unpack $O(1+b/g)$ positions once at the boundary, where $b$ is total side weight. Clip and restore excess separately for each color. At most $2b$ changes and $b$ removals occur there. Inside the region, counts have $O(\log w)$ bits. Processing and lifting over the priority tree as in [1] charges
+$O(m+(s_0/g)(1+\log w)^3/w)$ for $m$ records and total small weight $s_0$, plus the piece visits. The three logarithms allow for light depth, priority depth and code width. Small side trees and terminal continuations are disjoint for this charge.
+
+Together this yields $O(1+n/w+n\log(2g)/g)$ per decision, plus the shared table charge. With $G=\Theta(w^2)$, the first $O(w)$ calls cost $O(n)$. Finer scales have summable $(1+j)/2^j$ for $g=2^j$. The $n/w$ charge is repeated $O(\log w)$ more times. Precomputed histograms over all levels also fit this sum. Workspace and total time are $O(n)$ words and operations respectively in the scalable model.
+
+\newpage
+\sect{6\quad Replaying, testing and trying to falsify the bound}
+\lab{Replay} A winning center from the exact final decision determines one path. Group steps by total side size as in [1]. A group exposes an interval of request levels and an interval of reflected supply levels. Supports above $n-1$ are clamped and negative ones ignored. A stack at each support holds actual vertex IDs. Ordered linked buckets let a gap lose a prefix without a search per vertex. An occupancy tree clears exhausted prefixes, rebuilds explicit intervals and reconnects the occupied sublists. The local successor masks have branching equal to machine word width, so their height on a polynomial in $w$ is bounded. For an oversized single demand batch use increasing degree order and a forward pointer. The work is linear in the sum of explicit widths and emitted edges, with $O(w^2)$ per group for boundaries. A spider terminal handles its missed legs at a single common degree.
+
+\lab{A real implementation failure} An initial local frame covered only costs in its own subtree. It threw an unexposed-site exception on $K_{2,2,2}$, since the reflected lookup can land outside that range. Small frames now include the reflected interval with zero mass where appropriate. This is a regression case in the exhaustive test. We also checked a possible extra logarithm in generating the short codes. Re-reading every constituent step at every precision would be too expensive. The implementation creates each one-step code once and joins codes by shifting.
+
+\lab{Evidence} We checked both normal and forced cutoffs. Each produced trees whose graph-edge routing attained the claimed maximum load on all 45,120 connected representatives through order 12. Their common values passed the unrestricted subset recurrence of [2] at the returned threshold and failed one below when positive. For each mode explicit matching checked 157,240 rounded tests through order 10 and 6,394 additional tests from 1,300 larger graphs. The larger optimum comparisons used the older profile solver. The kernel audit repeated 4,000 stream trials and 3,000 gap batches at each of three widths.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Family & Order & Decisions & Scan iterations & Table misses\\
+\midrule
+Complete tripartite & 65,538 & 29 & 542,317 & 253\\
+Balanced alternating & 65,536 & 30 & 1,183,817 & 282\\
+Deep alternating & 65,541 & 31 & 240,598 & 551\\
+\bottomrule
+\end{tabular}
+\end{center}
+These deterministic counters are diagnostics, not total instruction counts. The scale harness checks output length and the known tripartite optimum. It does not route the large graphs. None of these three rows exercised deferred tags. In contrast, the forced mode applied 26 nontrivial tree tags across the 300 targeted graphs, and the separate gap tests exercised thousands. This is why the large runs alone would be poor evidence of correctness.
+
+\newpage
+\sect{7\quad What remains open to audit}
+\lab{Scope} The analysis uses a valid decomposition and simple unweighted graph. Recognition, decimal text throughput, real-time latency, weighted edges and changes to the tree during a query are outside the claim. Code counters track logical events, not the hardware cost of allocation, memory locality or cache misses. Vector growth by geometric allocation is amortized over a complete run. The implementation uses no precomputed tables from an external file.
+
+\lab{Counter key} The standard error stream under \code{--stats} gives, in order, graph order, decision calls, aligned scan iterations, trie hits, trie misses, scalar scan branches, color counts examined at the clipping interface, visited tile tree nodes, nonidentity tag applications, packet calls, portion calls, fork calls, oversized groups, groups processed, and replay groups. Construction and decisions both contribute where applicable. Some tests take a direct structural case. The batch logs report sums when indicated. An iteration can operate on one field or a full packed block. Counters deliberately overlap and should not be added as a running-time metric.
+
+\lab{Remaining mathematical checks} The upper bound in this note is a proposed proof. The two difficult interfaces for a fresh review are the interaction of clipping with repeated gap restriction, and the total packed-stream cost of accessing many different reflected windows on one path. Lean checks several identities at these interfaces. It does not yet establish an end-to-end invariant between a materialized graph, a packed frame and the emitted edges. The next formal goal is a representation theorem for arbitrary nested projected partitions with saturated counts.
+
+\lab{Reproduction} The accompanying README gives the postfix format, build instructions and exact scope of the tests. The address and undefined-behavior checks were run with leak detection disabled because the execution environment would not run LeakSanitizer under tracing. The clean Lean replay uses 4.19.0 and only the shipped standard library. Its log includes all reported axiom dependencies. This package has not undergone independent peer review.
+
+\sub{References}
+{\small
+[1] Blake Stone research repository. \emph{Linear time on compact decompositions for spanning-tree congestion}. \href{https://github.com/blakestone-x/math/commit/d879d3867aab9ed5709f3396a0ef9c95f17616cb}{Manuscript and reference decisions}, 31 December 2026.
+
+[2] Blake Stone research repository. \emph{Spanning-tree congestion on cographs}. \href{https://github.com/blakestone-x/math/commit/939bfc874ba8f4fbcd8725c0c03c9c12bf97bec8}{Structure theorem and unrestricted subset verifier}, 31 December 2026. See also the \href{https://github.com/blakestone-x/math/commit/7979aa12cd4e1befd4661486e57627af8473ff53}{Lean classification}.
+
+[3] Blake Stone research repository. \emph{Linear-time spanning-tree congestion on $P_4$-sparse graphs}. \href{https://github.com/blakestone-x/math/commit/5819cc7c10a18673840c791b653994ee926e6d14}{Spider structure and adjacency-list result}, 31 December 2026.
+}
+\end{document}

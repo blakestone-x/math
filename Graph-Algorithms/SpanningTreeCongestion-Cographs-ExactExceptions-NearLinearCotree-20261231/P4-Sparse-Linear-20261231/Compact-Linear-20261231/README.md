@@ -1,5 +1,7 @@
 # Spanning-tree congestion in linear time on compact decompositions
 
+**[Packed spanning-tree congestion and the Lean path theorem](Packed-20261231/README.md)** · 31 December 2026. C++20 solver for compact cographs and P₄-sparse graphs, 45,120 exact comparisons in two configurations and a Lean proof of ordered matching on any fixed path. The word-RAM bound is a written argument.
+
 **31 December 2026** · [15-page manuscript](Compact-STC.pdf) · [Source](Compact-STC.tex) · [Reference decisions](marked.py) · [Tests](run.log)
 
 ## Claim and dependencies
@@ -34,4 +36,4 @@ The reference uses ordinary lists, recursive traversal, an initial power of two 
 
 With Lean 4.19.0 on PATH run `bash check-lean.sh`. The standard library suffices. [Colors.lean](Colors.lean) checks the normalization equivalence, bucket bounds and tail identities under their stated hypotheses. [Gap.lean](Gap.lean) checks the prefix update algebra, composition and restriction, pair error and bracket arithmetic. The axiom lists in [colors.log](colors.log) and [gap.log](gap.log) contain only standard Lean axioms. These files leave the complete algorithm and complexity proof to mathematical review.
 
-The best next audit is an independent word-level implementation of the projections and lifts, with instrumented counts of table construction, boundary traversals and variable-width scan work. In particular, a single unpacked loop over all light-side vertices at each precision would lose the claimed bound.
+The linked C++ follow-up implements the projections and lifts, with counters for table activity, boundary visits and packed scans. Review of the accounting and formal verification of the memory representation remain open. In particular, a single unpacked loop over all light-side vertices at each precision would lose the claimed bound.
