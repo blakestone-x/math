@@ -29,3 +29,8 @@ A rolling 90-day and older source-specific search and exact canonical project ca
 
 Both reviews included the delicate local edge-link orientation and the colour-coverage parity step. Neither reviewer is an author of this theorem. These are internal independent mathematical reviews, not external peer-review acceptance.
 
+
+
+## Degree 10–13 companion
+
+See [separate verification](degree10-13-VERIFICATION.md). Both nonauthor cold and final fidelity audits passed; both exact Python 3 checkers were replayed by root with exit 0 (40,040 determinant evaluations and 329 legal moves); seven-page PDF rendered and visually inspected.

@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\MSO}{\mathrm{MSO}}
+\newcommand{\N}{\mathbb N}
+\title{Algebraic versus non-D-finite distributions of mesh patterns\\
+on permutation classes with finitely many simples}
+\author{}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We establish a decidable algebraicity criterion for the full joint distribution of finitely many monadic second-order tuple queries on regular ranked tree languages without unary symbols. The distribution is algebraic, equivalently multivariate D-finite, exactly when every query has uniformly linear output size. The result uses the effective ambiguity and finite-to-one reparameterization theorems of Gallot, Lhote and Nguy\~en, followed by a weighted-tree construction and a superfactorial-growth obstruction. Applied to canonical substitution trees, it decides the same dichotomy for any finite family of mesh patterns on a permutation class with finitely many simple permutations. For length two on separable permutations we give an elementary closed criterion: the full distribution is non-D-finite exactly when both marked points can independently be inflated monotonically without meeting a shaded cell. Of the 1024 individual length-two mesh patterns, 232 are non-D-finite and 792 algebraic. A separate vector-state recursion gives exact joint coefficient distributions in polynomial bit time for fixed queries, irrespective of their growth regime. These results address the generating-function structure and effective coefficient enumeration underlying the remaining distribution problems of Gao, Kitaev, Li and Li, but do not provide a closed explicit formula for each of their fourteen remaining classes.
+\end{abstract}
+
+\section{Context and definitions}
+Gao, Kitaev, Li and Li~\cite{Gao} study distributions of short mesh patterns on separable permutations. Their Section~5 leaves the enumeration of fourteen equivalence classes of length-two patterns for further work. Here we ask a complementary question: when can an entire bivariate occurrence distribution, rather than a fixed-count slice, be algebraic or D-finite? We give both a general decidable answer and a closed classification at length two. We also give a uniform exact coefficient algorithm for all fixed patterns. The number 1024 in our classification concerns individual underlying patterns and shading sets, not equidistribution classes.
+
+We rely explicitly on Gallot--Lhote--Nguy\~en~\cite{GLN}, Theorems~1.1 and~1.2, Claim~11, Corollary~3.12 and especially Theorem~3.13 in their November 26, 2026 version~5 (Theorems~1 and~3, Claim~2, Corollary~33 and Theorem~34 in version~1): they determine the ambiguity growth degree of regular tree queries and give effective bounded-fiber reparameterizations of polynomial-degree queries. We do not claim those underlying results as new. The transfer to distributions below combines them with standard finite-tree automata, a uniquely decorated weighted grammar, and a formal-series growth argument. The use of regular tree automata for monadic second-order logic is classical~\cite{Doner,ThatcherWright}; marked-tree recognition of tuple queries is also standard~\cite{Filiot}. For permutation classes, Albert--Atkinson~\cite{AA} established the finite-simple enumeration setting, and Brignall--Huczynska--Vatter~\cite{BHV,BHV132} treated query-complete properties and bounded occurrence enumeration. Jel\'inek--Opler~\cite{JO} and Marstr\"om--R\"aty~\cite{JOsmall} study adjacent logical questions about individual permutations and small classes. We distinguish our full occurrence distributions from the previously known ordinary counting and fixed-count slice results.
+
+Let $\Sigma$ be a fixed finite ranked alphabet, with ranks either zero or at least two, and bounded maximum rank $R$. Trees are nonempty, finite, rooted and ordered. Write $n(t)$ for the number of leaves and $|t|$ for the total number of nodes. Counting edges gives
+\[
+ n(t)\le |t|\le 2n(t)-1.
+\]
+In particular there are only finitely many $\Sigma$-trees of each leaf count. A regular tree language means one recognized by a finite bottom-up tree automaton; by the classical MSO correspondence it is equivalently one definable in MSO on these trees.
+
+For a fixed formula $\phi_i$ with $k_i$ free first-order node variables, define $c_i(t)$ to be the number of distinct ordered $k_i$-tuples satisfying $\phi_i$. The formulas may use bound set variables. Repeated nodes are allowed in a tuple unless excluded by the formula; $k_i=0$ gives a Boolean-valued query. For a fixed regular language $L$ and finitely many such formulas set
+\[
+ H(x,\mathbf y)=\sum_{t\in L}x^{n(t)}\prod_{i=1}^s y_i^{c_i(t)}
+ \in \mathbb Q[\mathbf y][[x]]
+ \subseteq\mathbb Q[[x,\mathbf y]].
+\]
+We use the usual characteristic-zero definition of multivariate D-finiteness: the mixed partial derivatives span a finite-dimensional vector space over the rational function field $\mathbb Q(x,\mathbf y)$. No convergence or positive radius is part of that definition.
+
+\section{A general decidable dichotomy}
+\begin{theorem}\label{thm:general}
+For $L,\phi_1,\ldots,\phi_s$ as above, the following statements are equivalent.
+\begin{enumerate}
+\item $H$ is algebraic over $\mathbb Q(x,\mathbf y)$.
+\item $H$ is multivariate D-finite.
+\item For each $i$, $c_i(t)=O(n(t))$ uniformly on $L$.
+\end{enumerate}
+These conditions are decidable from the finite automaton for $L$ and the fixed formulas. In the positive case one can effectively construct a finite polynomial system with a unique zero-constant-term formal solution giving $H$. In the negative case there is not even a nonzero linear differential equation for $H$ involving only $x$-derivatives with coefficients in $\mathbb Q(x,\mathbf y)$.
+\end{theorem}
+\begin{proof}
+The empty language is immediate. To apply~\cite{GLN}, encode each first-order free variable by a singleton set variable and conjoin membership in $L$ to the query. Outside $L$ the query returns no output. For each nonzero query, the maximum number of results over trees of at most $N$ nodes is polynomially bounded because there are at most $N^{k_i}$ tuples. The growth theorem and its MSO-query correspondence in~\cite{GLN} give an effectively determined integer degree $d_i\ge0$ with this maximum of order $N^{d_i}$. An everywhere-zero query is decidable separately by MSO emptiness. By comparability of node and leaf counts, condition (3) holds precisely when all nonzero queries have degree at most one.
+
+Suppose first that (3) holds. For a degree-one query, Theorem~3.13 of~\cite{GLN} (Theorem~34 in version~1) gives an effective MSO-definable function from its result tuples (encoded as singleton sets) to individual tree nodes, with a uniform computable upper bound $B_i$ on every fiber. Thus, for each node $v$, each possible fiber size $r\in\{0,\ldots,B_i\}$ is MSO-definable: assert that there exist $r$ pairwise distinct result tuples mapped to $v$, and that every result tuple mapped to $v$ equals one of them. Equality of tuple components is MSO-definable. The case $r=0$ is absence of such a tuple. These formulas uniquely label every node by its fiber size, and the sum of these sizes is $c_i(t)$.
+
+For degree zero the total number of results is uniformly bounded. An effective bound can be obtained by testing, for increasing $B_i$, emptiness of the MSO sentence saying that more than $B_i$ distinct tuples occur; termination follows from boundedness. Decorate only the root by the total result count using the same cardinality formulas, and label other nodes by zero. A zero query uses the all-zero decoration. These constructions can be performed simultaneously for all the queries.
+
+We obtain a regular decorated language with exactly one decoration of every original tree in $L$. A node's decoration is a bounded vector $\mathbf r$, and the sum of its $i$th coordinate over the whole tree is $c_i(t)$. Choose a deterministic finite bottom-up automaton for this language. For each state $q$, let $F_q$ be the sum of weights of all decorated trees ending at $q$, weighting a leaf of decoration $\mathbf r$ by $x\mathbf y^{\mathbf r}$ and an internal node by $\mathbf y^{\mathbf r}$. The unique decomposition at the root yields a polynomial system
+\[
+ F_q=x L_q(\mathbf y)+P_q(\mathbf y,\mathbf F),
+\]
+where every monomial of $P_q$ has total degree at least two in the $F$ variables. All coefficients are finite polynomials. Every leaf contributes one $x$, hence the system has a unique solution with $F_q(0,\mathbf y)=0$ by coefficient recursion. The Jacobian of $\mathbf F-x\mathbf L-\mathbf P$ with respect to $\mathbf F$ at $x=0,\mathbf F=0$ is the identity. The algebraic implicit function theorem over $\mathbb Q(\mathbf y)$ gives algebraic formal series $F_q$ over $\mathbb Q(x,\mathbf y)$. Equivalently, this is the usual proper algebraic power-series system for a weighted unambiguous tree grammar. Summing accepted states gives exactly $H$, since decorations are unique. This proves (3)$\Rightarrow$(1), including effectivity. Algebraic formal series in characteristic zero are D-finite, giving (1)$\Rightarrow$(2).
+
+For the converse, if condition (3) fails, the cited integer-degree growth theorem yields some $d_i\ge2$. Along a sequence of trees $t_j\in L$ of leaf counts $n_j\to\infty$, we have
+\[
+ c_i(t_j)\ge C n_j^{d_i}
+\]
+for a constant $C>0$. Indeed for arbitrarily large $N$ an output size of order $N^{d_i}$ is realized by a tree of at most $N$ nodes, and bounded leaf counts cannot support unbounded output sizes.
+
+Suppose a nonzero $x$-differential equation holds for $H$; after clearing denominators it has the form
+\[
+ \sum_{j=0}^m A_j(x,\mathbf y)\partial_x^j H=0,
+ \qquad A_j\in\mathbb Q[x,\mathbf y],
+\]
+with at least one $A_j$ nonzero. There are positive integers $\mathbf q=(q_1,\ldots,q_s)$ with every $q_i>1$ for which at least one $A_j(x,\mathbf q)$ is not the zero polynomial: a nonzero coefficient polynomial in $\mathbf y$ cannot vanish on the entire integer grid. Every coefficient of $x$ in $H$ is polynomial in $\mathbf y$, so this specialization commutes with $x$-differentiation and finite polynomial multiplication as a formal operation. The specialized series is univariate D-finite, with nonnegative coefficients
+\[
+ a_n=[x^n]H(x,\mathbf q),\qquad
+ a_{n_j}\ge q_i^{C n_j^{d_i}}.
+\]
+
+Every univariate D-finite series has P-recursive coefficients, and their absolute values are at most $C_1^n(n!)^K$ for some constants $C_1,K$ after adjustment of finitely many initial terms. For completeness, the polynomial recurrence obtained by coefficient extraction can be written with a nonzero leading polynomial $p_r(n)$. For sufficiently large $n$ it is nonvanishing, and all ratios of other coefficient polynomials to $p_r(n)$ are bounded by $C_2 n^K$ for some nonnegative integer $K$. Thus the running maximum of the absolute values increases at each step by at most $\max(1,rC_2n^K)$, giving the bound by induction. A recurrence of order zero forces eventual vanishing. But $\log(q_i^{C n_j^{d_i}})$ grows at least quadratically, whereas $\log(C_1^{n_j}(n_j!)^K)=O(n_j\log n_j)$. Contradiction. This is a formal-series argument; merely proving zero radius of convergence would not suffice for non-D-finiteness.
+
+Thus failure of (3) precludes any such differential equation, in particular D-finiteness. All algorithmic steps are effective by the cited growth and reparameterization results and MSO automata constructions.
+\end{proof}
+
+\section{Substitution trees and mesh occurrences}
+A simple permutation is a permutation with no nontrivial proper interval, and a permutation class is closed under classical pattern containment. Let $\mathcal C$ have finitely many simple permutations. For the effective statements take its finite classical basis and the finite list $S$ of its simple permutations of length at least four as given data; the finiteness of the basis in this setting is due to Albert--Atkinson~\cite{AA}. Separable permutations correspond to $\mathcal C=\mathrm{Av}(2413,3142)$ and $S=\varnothing$.
+
+Use the following standard canonical substitution trees: a rank-zero leaf represents the one-point permutation; the labels $12,21$ have rank two; each $\sigma\in S$ is a label of rank $|\sigma|$. A sum-decomposable permutation is represented by its first sum-indecomposable component on the left and its nonempty remaining sum on the right. The analogous rule applies to a skew-decomposable permutation. Thus the left child of a $12$ node is not a $12$ node, and the left child of a $21$ node is not a $21$ node. At a simple node of rank at least four all children are nonempty and the unique substitution decomposition is used. These are regular local tree constraints. Every permutation in $\mathcal C$ has its simple quotient labels in $\mathcal C$, since selecting one entry from each inflation block exhibits the quotient as a classical pattern. Hence every nonempty permutation in $\mathcal C$ has one such canonical tree and every canonical tree decodes a unique permutation. The additional condition that the decoded permutation belongs to $\mathcal C$ is regular, as follows from the logical interpretation below.
+
+The entries of the permutation are the leaves. For two distinct leaves, their least common ancestor has label $\sigma$ and they lie in distinct child subtrees, say $i,j$. Their position order is $i<j$ and their value order is $\sigma(i)<\sigma(j)$. An ancestor relation is MSO-definable: every downward child-closed set containing a node must contain each of its descendants. Least common ancestor and membership in a specified child subtree are therefore definable as well. The alphabet and arities are finite, so both permutation orders are effectively MSO-definable by finite cases. Classical pattern containment, and hence avoidance of a finite basis, is an MSO property of these trees. This establishes regularity of the language of trees encoding $\mathcal C$.
+
+For $\tau\in S_k$ and a shading set $R\subseteq\{0,\ldots,k\}^2$, a mesh occurrence is a tuple of distinct entries $z_1,\ldots,z_k$ with increasing position order and value order $\tau$, for which no other entry lies in any shaded open cell. A cell is specified by the interval in position order between adjacent selected entries and the interval in value order between adjacent selected values, omitting a boundary on an outer side. This absence condition is first-order in the two permutation orders, hence an MSO tuple query on canonical trees. In particular, internal set variables in the query do not add additional output multiplicity. Leaf count is exactly permutation size.
+
+\begin{corollary}\label{cor:mesh}
+On every fixed permutation class with finitely many simple permutations, the full joint distribution of any fixed finite family of mesh patterns is algebraic if and only if it is D-finite, if and only if every one of these patterns has maximal occurrence count $O(n)$ on permutations of size $n$ in the class. The same holds for arbitrary fixed MSO tuple queries in the two permutation orders. Given the finite basis and simple labels, the dichotomy and the algebraic systems in the positive case are effective.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:general} to the regular canonical trees and the interpreted formulas. If the empty permutation is included, its prescribed finite weight adds a polynomial term, which does not change the equivalence.
+\end{proof}
+
+\section{All length-two mesh patterns on separable permutations}
+For a point at grid coordinate $(a,b)$, write its four incident cells as
+\[
+ \mathrm{SW}=(a-1,b-1),\quad \mathrm{NE}=(a,b),\quad
+ \mathrm{NW}=(a-1,b),\quad \mathrm{SE}=(a,b-1).
+\]
+We call the point \emph{inflatable} if at least one of the opposite pairs $\{\mathrm{SW},\mathrm{NE}\}$ or $\{\mathrm{NW},\mathrm{SE}\}$ has both cells unshaded. This terminology refers only to the monotone-block construction below.
+
+\begin{theorem}\label{thm:two}
+Let $(\tau,R)$ be any length-two mesh pattern, so $\tau$ is $12$ or $21$ and $R$ is an arbitrary subset of the nine grid cells. On separable permutations the following conditions are equivalent:
+\begin{enumerate}
+\item Both selected points, at $(1,\tau(1))$ and $(2,\tau(2))$, are inflatable.
+\item The maximum occurrence count has order $\Theta(n^2)$.
+\item The full bivariate occurrence distribution is non-D-finite.
+\end{enumerate}
+In every other case, there are at most $n-1$ occurrences on every permutation of positive size $n$, not just on separable permutations, and the full distribution on separables is algebraic. For each of the two underlying patterns, exactly $116$ of the $512$ shadings satisfy the three conditions, and exactly $396$ are algebraic. Thus among the $1024$ individual mesh patterns there are $232$ non-D-finite and $792$ algebraic distributions.
+\end{theorem}
+\begin{proof}
+Suppose both points are inflatable. For each choose an increasing monotone block if $\mathrm{SW},\mathrm{NE}$ are unshaded, and otherwise a decreasing monotone block, using the clear $\mathrm{NW},\mathrm{SE}$ pair. Give these blocks sizes $\lfloor n/2\rfloor$ and $\lceil n/2\rceil$, and take their direct sum for $\tau=12$, their skew sum for $\tau=21$. The result is separable. Every pair consisting of one entry from each block has underlying pattern $\tau$. Every other entry belongs to one of the two blocks; relative to the selected entry in that block, monotonicity puts it in one of the two chosen clear incident cells. Its side relative to the other block is already fixed by the direct or skew sum. Hence all cross-block pairs are mesh occurrences, giving at least $\lfloor n/2\rfloor\lceil n/2\rceil$. The upper bound $\binom n2$ is trivial. This produces the quadratic growth and the non-D-finite conclusion by the growth obstruction in Theorem~\ref{thm:general}.
+
+Conversely, a noninflatable point has at least one shaded cell in each of the two opposite diagonal pairs. Choose one from each pair. These two cells share an edge, so they impose an extremal condition on that point when the other point is fixed.
+
+Explicitly, take $\tau=12$ and assume the first selected point $A$ is not inflatable. For a fixed second selected point $B$, every candidate $A$ lies in
+\[
+ E_B=\{u:u<_{\rm pos}B,\ u<_{\rm val}B\}.
+\]
+If the shaded incident pair is $\mathrm{SW},\mathrm{NW}$ then no entry of $E_B$ precedes $A$ in position: such an entry would be in one of the two shaded cells because its value differs from that of $A$. Thus $A$ must be the unique position-minimum of $E_B$, if this set is nonempty. The pair $\mathrm{SE},\mathrm{NE}$ forces the position-maximum, $\mathrm{SW},\mathrm{SE}$ forces the value-minimum, and $\mathrm{NW},\mathrm{NE}$ forces the value-maximum. In every case at most one candidate $A$ can complete the occurrence for each $B$, regardless of any additional shaded cells. The argument for a noninflatable second point is the same on the entries northeast of $A$, or by reversing both orders. Complementing value order exchanges $12$ and $21$ and reflects the cells, preserving opposite pairs and the separable class. Consequently the uniqueness statement holds in all cases. There are at most $n-1$ possible choices of the other point because no occurrence can use the first entry as its second point, or the last entry as its first point, respectively.
+
+The algebraic conclusion follows from Corollary~\ref{cor:mesh}. In fact this length-two positive case has a direct construction independent of the general reparameterization theorem: the unary MSO predicate on the other point that says it has a completion satisfying all mesh conditions counts exactly the occurrences, by uniqueness. Decorate each leaf by the truth value of the predicate; the unique decoration is regular and leaf weights $x$ or $xy$ yield a proper algebraic system.
+
+It remains to count masks. For $\tau=12$ the incident cell quartets at the two points intersect only at central cell $(1,1)$; two other cells, $(0,2)$ and $(2,0)$, are unused. When the central cell is clear, there are five allowable assignments among the other three cells of a quartet for that point to be inflatable: four with its opposite cell clear, and one with its opposite cell shaded but the other diagonal entirely clear. When the central cell is shaded, there are two assignments, requiring the other diagonal entirely clear and leaving the opposite cell free. The two three-cell assignments are independent, and the two unused cells are free. Therefore
+\[
+ 2^2(5^2+2^2)=116.
+\]
+The remaining $512-116=396$ are the algebraic cases. Reflection gives exactly the same numbers for $21$. This proves all statements.
+\end{proof}
+
+The classification applies to every individual pattern in the fourteen unresolved distribution classes of~\cite{Gao}. It settles their algebraicity status by inspecting the local shading pairs and forbids D-finite full bivariate generating functions in the quadratic cases. It does not assert that every algebraic system obtained from the general procedure is a small explicit closed form.
+
+\section{Full coefficient distributions in polynomial time}
+The preceding theorem distinguishes analytic-algebraic structure; coefficient enumeration in the negative case is still possible. In fact the following exact, fixed-query complexity result is independent of growth regime.
+
+\begin{theorem}\label{thm:DP}
+For fixed $\Sigma,L,\phi_1,\ldots,\phi_s$ as in Theorem~\ref{thm:general}, the full joint distribution
+\[
+ N_n(\mathbf c)=\#\{t\in L:n(t)=n,\ (c_1(t),\ldots,c_s(t))=\mathbf c\}
+\]
+is computable in polynomial bit time in $n$. The degree of the polynomial can depend on the alphabet, language and formulas. In particular this applies to any fixed finite family of mesh patterns on a fixed finite-simple permutation class.
+\end{theorem}
+\begin{proof}
+For the $i$th query choose a deterministic bottom-up automaton $A_i$ recognizing the marked tree encoding of the formula. A node has a subset of the $k_i$ role marks, one for each possible free variable placed there. Require each role to occur exactly once in an accepted marked tree; distinct roles may share a node if the formula permits it. For an unmarked tree $t$, a state $q$ of $A_i$, and a subset $S\subseteq[k_i]$, define
+\[
+ V_i(q,S;t)
+ =\#\{\text{markings of precisely the roles in }S,\ 
+       \text{each once, with root state }q\}.
+\]
+No other roles may appear. We do not require acceptance in this definition. Every entry is at most $|t|^{|S|}\le(2n(t)-1)^{k_i}$, including the empty role subset.
+
+The full vector is computed recursively. For a root of label $\sigma$ and rank $r$, distribute $S$ as a disjoint union of a root subset $S_0$ and ordered child subsets $S_1,\ldots,S_r$. If markings are restricted to leaves, permit only the empty root subset at internal nodes. Sum over all child state tuples $(q_1,\ldots,q_r)$ whose deterministic transition with $(\sigma,S_0)$ is $q$, multiplying the corresponding entries
+\[
+ \prod_{j=1}^r V_i(q_j,S_j;t_j).
+\]
+The sum is a fixed polynomial in the child vectors. Leaves have explicit initial vectors from their labels and root mark choices. Every marking has exactly one such decomposition and exactly one deterministic run, proving the recursion. The number of valid query tuples is the sum of entries for $S=[k_i]$ and accepting states $q$.
+
+Alongside all these vectors store the state of an unmarked deterministic automaton for $L$. Let $D=\sum_i |Q_i|2^{k_i}$ be the total vector dimension and $K=\max_i k_i$. At size $n$ there are at most
+\[
+ \big((2n)^K+1\big)^D
+\]
+possible vector values, times the fixed number of unmarked states. A dynamic program by leaf count stores the number of unmarked trees with each aggregate state. Initialize at leaves. For a rank-$r\ge2$ root label, enumerate ordered positive compositions $n=n_1+\cdots+n_r$ and aggregate child states of the corresponding sizes, compute their deterministic parent aggregate, and add the product of their multiplicities. Each unmarked tree has one root-label/ordered-child decomposition, so it is counted exactly once. At the final size accept the $L$ states and bin them by the actual query count vectors computed as above.
+
+For fixed rank bound, dimension and formulas, compositions, possible child aggregate choices and all vector operations number polynomially many in $n$. Vector entries have $O(\log n)$ bits, with constants depending on the query. There are at most exponentially many unmarked trees in $n$ because the alphabet is finite and there are at most $2n-1$ nodes. Their multiplicities and intermediate accumulated counts have $O(n)$ bits. Exact integer operations therefore also have polynomial bit cost. The number of possible output bins is polynomial since each count is at most $(2n-1)^{k_i}$. This proves the assertion. It is not a uniform polynomial bound in the input formula size or an assertion of a small practical exponent.
+\end{proof}
+
+Thus even when the full formal series is non-D-finite, its exact finite-size distributions admit a polynomial-time algorithm for fixed patterns. In particular the fourteen remaining classes of~\cite{Gao} have an effective coefficient enumeration by this method. We distinguish that from supplying a closed generating function.
+
+\section{Fixed slices, residues and moments}
+\begin{corollary}
+Under the hypotheses of Theorem~\ref{thm:DP}, the ordinary size generating functions for any fixed exact query-count vector, any fixed joint residue class of query counts, and any fixed mixed factorial moment of query counts are algebraic.
+\end{corollary}
+\begin{proof}
+For a fixed exact count $b_i$, cap every entry of the $i$th vector at $b_i+1$. Capping is a semiring homomorphism from nonnegative integers into the finite set with capped addition and multiplication, including multiplication by zero. Thus the vector recursion remains exact for deciding whether the sum over accepted states is $b_i$. The capped vectors together with $L$ form a finite deterministic aggregate automaton. The resulting regular language has algebraic size generating function by the same proper tree system. Similarly, reducing the vectors modulo any fixed integer moduli yields a finite automaton deciding a joint residue class.
+
+For a fixed mixed factorial moment, mark the specified number of ordered result tuples for each query, using distinct role names for each copy. Require each tuple to satisfy its formula, and require different copies of the same query to be distinct as whole tuples. Copies can share individual nodes. This is a fixed MSO condition on marked trees, hence a regular tree language. Its multiplicity over an unmarked tree is exactly the product of the falling factorials of the counts. Weighted by leaf count, the regular marked-tree grammar gives an algebraic series; ordinary mixed powers likewise follow by omitting tuple-distinctness or taking finite combinations. These are standard consequences of the marked-tree framework, not new claims about bounded occurrence enumeration independently of that framework.
+\end{proof}
+
+\section{Exact checks and scope}
+The geometric cell proof and the finite-automata proofs are nonnumerical. For diagnostic verification an exact checker generated the canonical separable permutations of sizes $1,\ldots,8$, with counts
+\[
+ 1,\ 2,\ 6,\ 22,\ 90,\ 394,\ 1806,\ 8558.
+\]
+For each permutation it encoded each selected pair's occupied cells as a nine-bit mask, then applied a subset-zeta transform to obtain its occurrence counts for all shading masks of both underlying patterns. It checked $8{,}616{,}168$ linear-case pattern--permutation comparisons and $11{,}600$ explicit cross-block witnesses, with no violations. An independent checker separately tested $4{,}683{,}096$ linear comparisons on all permutations through size seven and $3480$ quadratic block witnesses through size sixteen, also recovering the $116/396$ split for each underlying permutation. These finite tests are not substitutes for Theorems~\ref{thm:general}--\ref{thm:DP}; they verify their elementary diagnostic consequences.
+
+The entire argument concerns finite ranked trees without unary nodes, or permutation classes whose canonical substitution language has that form. There is no claim for arbitrary permutation classes with infinitely many simple permutations. In the general query theorem only finitely many free first-order node variables are needed; bound monadic variables are allowed. The polynomial-time statement fixes all the formulas and the class in advance. The source's remaining fourteen distribution-enumeration classes are covered by the dichotomy and algorithm, not by a claim of individual explicit closed forms or newly proved equidistribution identities.
+
+\begin{thebibliography}{99}
+\bibitem{Gao} A. L. L. Gao, S. Kitaev, Y.-X. Li and Y. Li, \emph{Distributions of mesh patterns of short lengths on separable permutations}, Discrete Applied Mathematics \textbf{396} (2027), 342--365; arXiv:\href{https://arxiv.org/abs/2610.08865v1}{2610.08865v1}; \href{https://doi.org/10.1016/j.dam.2026.10.006}{doi:10.1016/j.dam.2026.10.006}. Section~5.
+\bibitem{GLN} P. Gallot, N. Lhote and L. T. D. Nguy\~en, \emph{The structure of polynomial growth for tree automata/transducers and MSO set queries}, arXiv:\href{https://arxiv.org/abs/2501.10270v5}{2501.10270v5} (Nov. 26, 2026), Theorems~1.1 and~1.2, Claim~11, Corollary~3.12 and Theorem~3.13; see also \href{https://arxiv.org/abs/2501.10270v1}{version~1}, Theorem~34.
+\bibitem{AA} M. H. Albert and M. D. Atkinson, Simple permutations and pattern restricted permutations, Discrete Mathematics \textbf{300} (2005), 1--15.
+\bibitem{BHV} R. Brignall, S. Huczynska and V. Vatter, Properties of permutation classes with finitely many simple permutations, J. Combin. Theory Ser. A \textbf{115} (2008), 416--433; arXiv:\href{https://arxiv.org/abs/math/0608391}{math/0608391}.
+\bibitem{BHV132} R. Brignall, S. Huczynska and V. Vatter, Decomposing simple permutations, with enumerative consequences, arXiv:\href{https://arxiv.org/abs/math/0606186}{math/0606186}.
+\bibitem{JO} V. Jel\'inek and M. Opler, \emph{Monadic second-order logic of permutations}, arXiv:\href{https://arxiv.org/abs/2511.02386v2}{2511.02386v2}.
+\bibitem{JOsmall} K. Marstr\"om and E. R\"aty, \emph{Logical isomorphism and logical limit laws for small permutation classes and regular languages}, arXiv:\href{https://arxiv.org/abs/2610.22218v2}{2610.22218v2}, Theorem~1.
+\bibitem{Filiot} E. Filiot, \emph{Regular n-ary queries in trees and variable independence}, 2008.
+\bibitem{Doner} J. Doner, Tree acceptors and some of their applications, J. Comput. Syst. Sci. \textbf{4} (1970), 406--451.
+\bibitem{ThatcherWright} J. W. Thatcher and J. B. Wright, Generalized finite automata theory with an application to a decision problem of second-order logic, Math. Syst. Theory \textbf{2} (1968), 57--81.
+\end{thebibliography}
+\end{document}
+

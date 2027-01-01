@@ -13,4 +13,10 @@ The upper witnesses for degrees eight and nine are explicit *integral* 4-polytop
 
 The checker enumerates all 715 and 1001 candidate tetrahedra, computes all 16,445 orientation determinants exactly, and verifies 37 legal bistellar moves plus independently propagated facet orientations. The degree-eight and degree-nine signed counts are directly verified rather than inferred from the search that found the examples.
 
-**Limits.** No general higher-degree or higher-dimensional formula, and no claim for degree ten. This is a source-relative research result and has not been externally peer reviewed. Classical degree counts, earlier constructions, and the prior K6/K5/K7 are credited. Wang's October 2026 Zenodo full text was not directly accessible in the priority search, so absolute priority over unavailable literature is not asserted.
+**Limits.** The original degree 7–9 theorem did not claim degree ten; the companion below now covers degree 10–13. No general higher-degree or higher-dimensional formula. This is a source-relative research result and has not been externally peer reviewed. Classical degree counts, earlier constructions, and the prior K6/K5/K7 are credited. Wang's October 2026 Zenodo full text was not directly accessible in the priority search, so absolute priority over unavailable literature is not asserted.
+
+
+
+## New degree 10–13 companion
+
+See the [standalone companion](degree10-13-README.md) ([PDF](degree10-13-companion.pdf), [TeX](degree10-13-companion.tex), [verification](degree10-13-VERIFICATION.md)). The exact arbitrary/nondegenerate vertex minima at degrees 10, 11, 12 and 13 are 14, 15, 15 and 15 respectively; convex polytopal witnesses for 10–12, all-positive facet-minimal witnesses for 10 and 13. Degree 13 is certified PL only. Independent two-auditor proof and certificate checks.

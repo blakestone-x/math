@@ -1,0 +1,9 @@
+// Exact bounded diagnostic, no external libraries. Execute Node or V8.
+const nmax=8;let sep=[[],[{p:[1],root:0}]];for(let n=2;n<=nmax;n++){let s=[];for(let i=1;i<n;i++)for(let l of sep[i])for(let r of sep[n-i]){if(l.root!==1)s.push({p:l.p.concat(r.p.map(v=>v+i)),root:1});if(l.root!==-1)s.push({p:l.p.map(v=>v+n-i).concat(r.p),root:-1});}sep.push(s)}
+let num=0, checks=0, violations=0, wit=0, types={};
+function corner(mask,a,b){let bit=(i,j)=>(mask>>(3*i+j))&1;let u=!bit(a-1,b-1)&&!bit(a,b);let d=!bit(a-1,b)&&!bit(a,b-1);return u?1:d?-1:0}
+function occbits(p,i,j){let a=Math.min(p[i],p[j]),b=Math.max(p[i],p[j]),m=0;for(let k=0;k<p.length;k++)if(k!==i&&k!==j){let x=k<i?0:k<j?1:2,y=p[k]<a?0:p[k]<b?1:2;m|=1<<(3*x+y)}return m}
+for(let t of [1,-1]){let typ=[];for(let m=0;m<512;m++){let u=corner(m,1,t===1?1:2),v=corner(m,2,t===1?2:1);typ.push(u&&v?1:0);if(u&&v){for(let n=2;n<=nmax;n++){let a=Math.floor(n/2),b=n-a;let l=Array.from({length:a},(_,i)=>u===1?i+1:a-i),r=Array.from({length:b},(_,i)=>v===1?i+1:b-i);let p=t===1?l.concat(r.map(x=>x+a)):l.map(x=>x+b).concat(r);for(let i=0;i<a;i++)for(let j=a;j<n;j++){if((occbits(p,i,j)&m)!==0)violations++;wit++}}}}
+types[t]=typ;num+=typ.reduce((a,b)=>a+b,0);}
+for(let n=1;n<=nmax;n++)for(let {p} of sep[n]){let A=[new Int32Array(512),new Int32Array(512)];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){let t=p[i]<p[j]?0:1;A[t][occbits(p,i,j)]++}for(let t=0;t<2;t++){for(let b=0;b<9;b++)for(let m=0;m<512;m++)if(m&(1<<b))A[t][m]+=A[t][m^(1<<b)];for(let m=0;m<512;m++)if(!types[t? -1:1][m]){checks++;if(A[t][511^m]>n)violations++}}}
+console.log(JSON.stringify({sepCounts:sep.map(s=>s.length),quad:types[1].reduce((a,b)=>a+b,0),quad21:types[-1].reduce((a,b)=>a+b,0),totalquad:num,linearChecks:checks,witnessCrossChecks:wit,violations}));if(violations)throw new Error("classification diagnostic failed");
