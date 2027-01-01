@@ -1,0 +1,10 @@
+function chain(n){let m=(a,b)=>Math.min(a,b),j=(a,b)=>Math.max(a,b);return {n,m,j}}
+function diamond(s){let n=s+2;return {n,m:(a,b)=>a===b?a:a===0||b===0?0:a===n-1?b:b===n-1?a:0,j:(a,b)=>a===b?a:a===n-1||b===n-1?n-1:a===0?b:b===0?a:n-1}}
+function pentagon(){// 0<1<2<4 and 0<3<4
+const n=5;return {n,m:(a,b)=>a===b?a:a===0||b===0?0:a===4?b:b===4?a:a===3||b===3?0:Math.min(a,b),j:(a,b)=>a===b?a:a===4||b===4?4:a===0?b:b===0?a:a===3||b===3?4:Math.max(a,b)}}
+function prod(A,B){return {n:A.n*B.n,m:(a,b)=>A.m(Math.floor(a/B.n),Math.floor(b/B.n))*B.n+B.m(a%B.n,b%B.n),j:(a,b)=>A.j(Math.floor(a/B.n),Math.floor(b/B.n))*B.n+B.j(a%B.n,b%B.n)}}
+function mon(n,d){const a=[];function rec(x,i){if(x.length===d){a.push(x.slice());return}for(let j=i;j<n;j++){x.push(j);rec(x,j);x.pop()}}rec([],0);return a}
+function h(L,d){let a=mon(L.n,d),idx=new Map(a.map((x,i)=>[x.join(','),i])),par=a.map((_,i)=>i),c=a.length;function find(i){while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i}function union(i,j){i=find(i);j=find(j);if(i!==j){par[i]=j;c--}}
+for(let k=0;k<a.length;k++){const x=a[k];for(let i=0;i<d;i++)for(let j=i+1;j<d;j++){let u=L.m(x[i],x[j]),v=L.j(x[i],x[j]);if(u===x[i]&&v===x[j])continue;let y=x.slice();y[i]=u;y[j]=v;y.sort((a,b)=>a-b);union(k,idx.get(y.join(',')));}}return {h:c,mon:a.length}}
+const tests=[['M3×C2',diamond(3),chain(2),5],['M4×C4',diamond(4),chain(4),4],['M3×M4',diamond(3),diamond(4),3],['N5×M3',pentagon(),diamond(3),3],['M3×C2×C2',prod(diamond(3),chain(2)),chain(2),4],['N5×N5',pentagon(),pentagon(),3],['M5×C3',diamond(5),chain(3),4]];
+let rows=0,monomials=0;for(const [name,A,B,D] of tests){let vals=[];for(let d=0;d<=D;d++){let x=h(A,d),y=h(B,d),z=h(prod(A,B),d);if(x.h*y.h!==z.h)throw Error(name+':'+d);rows++;monomials+=z.mon;vals.push(z.h)}console.log(name,vals.join(','))}console.log(JSON.stringify({rows,monomials,fail:0}))
