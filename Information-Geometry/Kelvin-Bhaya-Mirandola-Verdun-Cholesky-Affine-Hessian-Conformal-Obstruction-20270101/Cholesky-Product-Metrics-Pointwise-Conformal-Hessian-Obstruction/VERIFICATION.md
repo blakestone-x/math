@@ -1,0 +1,11 @@
+# Verification
+
+- Exact theorem: pointwise failure of affine conformal Hessian compatibility for every SPD point, all n≥2, constant positive-definite strictly lower inner product, arbitrary positive C¹ separated scalar weights. No analytic assumption, no claim for nonseparable diagonal or variable strictly lower metrics. Dimension one permitted.
+- Two independent mathematical checks (including blind reconstruction) passed. Both confirmed the unit lower congruence, preservation of the support of the trailing two columns, reduction of arbitrary W to one positive scalar, and the three first-order Codazzi equations. No numerical evidence substitutes for proof.
+- Direct primary source: Chen–Song–Wu–Sebe arXiv:2407.02607v3, February 8, 2026, Definition 3.1, the separated product metric; broader coupled diagonal family excluded. Bhaya–Mirandola–Verdun arXiv:2612.13456v1 §8 and Lin arXiv:1908.09326 are credited. The constant full-inner-product predecessor is cited immutably.
+- Prior screen: direct canonical main 694616f30fe7daa67ebfdb1335bc465a38ed5cc0, untruncated related category trees and raw coordination, index, archives, catalogue and release lists showed no duplicate other than our own reservation. Registry screen examined 14,457 WRS versions, seven exact term intersections (source ID, authors and Cholesky, log/power/Bures–Wasserstein Cholesky Hessian, product conformal Hessian, conformal Codazzi), zero matches; targeted recent and older primary searches found no corresponding obstruction. These searches are not proof of absolute priority.
+- Final manuscript fidelity requested independently. Compilation and rendering status to be recorded only after actual execution.
+
+Final exact independent review and rendering record below.
+
+Exact 8,816-byte final source and docs passed independent full fidelity. Final typography uses ordinary section labels and a displayed dimension-one formula only. Two pdfLaTeX builds succeeded without final warnings; all three pages visually reviewed. TeX SHA256 3ed86b2686a14ef05b1715a00803bb6ad2df35b31091535c1f365a74301f5b5c; PDF SHA256 68172b87ed74ee02b74f80ecd51dd3cec852019be3ecb94b61fcefddb3da8fd2. Latest main deltas through 025d57f34f6bd0bb8e80f125544c85e3737d3cf2 inspected with no exact overlap.

@@ -1,0 +1,20 @@
+# Verification
+The exact theorem on logarithmically critical vanishing angular mass was independently reconstructed and mathematically checked by fresh reviewer (blind reconstruction plus exact author-note review); root independently checked the whole proof. Final manuscript fidelity requested, retained only after exact confirmation. No formal proof assistant or numerical claim.
+
+- Fixed smooth closed surface, distinct centers, measurable patches with area comparable to squared radius and finite K≥1; weighted masses M=KA→0.
+- Global ordinary H1 bound and L2 compactness. Uniform rescaled ball Poincaré and trace at inner circle, no interface regularity. Weighted patch variance ≤C M times energy→0, exact limiting mass decomposition and cross terms.
+- Fixed outer-radius mean bounded by ordinary trace, annulus outside patches with unit coefficient. Jensen and Cauchy give capacity denominator log(1/ε)+O(1), numerator 2π times squared inner patch mean plus bounded discrepancy before squaring. All regimes τ=0, finite positive and infinity handled.
+- Exterior lower semicontinuity plus disjoint annuli, R↓0 gives full energy liminf.
+- Logarithmic recovery profile constant on patch, hence no high-weight gradient cost. Unweighted L2→0, weak H1→0, exact scalar weighted mass limit, disjoint supports, smooth-test cross energies and masses vanish.
+- Finite-dimensional recovery and orthonormal compactness min--max prove every fixed indexed eigenvalue, including extra limiting zero and arbitrary coincidences.
+- Sphere radial relation ν(ν+1)=λ, zero regular-root temperature mode gives zero flux, negative roots excluded by energy. Limiting exponent onset only, not finite-j sign or actual loading amplitude.
+
+Parent immutable fixed-contrast theorem: 1e68dd6856609b32949b3d6cb8a7cc773d5a2a41, Mathematical-Physics/Kelvin-Wu-Wei-Heat-Flux-Singularities-Angular-Moments-Sharp-Reciprocal-Needle-Asymptotics-All-Dimensions-20270101/paper.tex.
+
+Prior: Wu–Wei arXiv2612.50357v1 Dec31 2026 exact primary needle/reciprocal discussion at fixed finite contrast. Nazarov 2023 Izvestiya Math87 61–112 doi10.4213/im9262e direct full mathnet HTML §1 Eqs1.2–1.5, §5–6: classical unweighted energy with concentrated comparable/divergent masses γ≥2, logarithmic interactions and smaller eigenvalues. Girouard–Karpukhin–Lagacé arXiv2004.10784v2 Prop5.1 and Prop4.11 direct full PDF: LlogL continuity of ordinary weighted-mass Laplacian on surfaces. Subcritical τ=0 matched problem is an immediate consequence by lower mass-only comparison and smooth trial upper, not claimed novel. Critical τ>0 insertion with vanishing masses not found in inspected sources. No first capacity/concentrated-mass claim.
+
+Current canonical 74f8613d57e147f62a7325980c2c0da514d28b03 untruncated Mathematical-Physics412/Geometry677/Analysis372/Spectral-Theory6/PDE18 no candidate overlap; whole index and coordination only fixed contrast reservation. Focused rolling 90-day and older exact searches including concentrated-mass critical logarithmic regime returned adjacent prior above. WRS full word queries: concentrated masses logarithmic spectral insertion, angular conductivity logarithmic singularity, high contrast needle spectral and 50357 each zero; broad vanishing mass logarithmic eigenvalues eight pages, relevant-sounding P004794 direct PDF mixed Steklov boundary trace and Helmholtz parameter, P008928 direct PDF discrete hyperbolic Green pressure spin covariance, distinct; remaining matches unrelated topics. No absolute novelty certificate.
+
+Final exact independent review and rendering record below.
+
+Exact final 17,487-byte manuscript and documentation passed independent full mathematical fidelity. Two pdfLaTeX builds of exact source succeeded without final warnings; all six pages visually checked. TeX SHA256 885b97800be3befecdb91816523a72ab4a924965516239d7e0718564423a365d; PDF SHA256 9b481d316036e8a26f5d1f6e07ce4dcab6e969e30e280bd5fae24edaf6140b3d. Latest canonical main deltas through 025d57f34f6bd0bb8e80f125544c85e3737d3cf2 inspected; no matching newly published work.
