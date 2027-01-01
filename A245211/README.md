@@ -1,5 +1,7 @@
 # Partial results on fixed points of OEIS A245211
 
+**[Squarefree through 404 factors](squarefree-404/README.md)** · 1 January 2027. Extends the previous bound by 33 composite support sizes. The hardest two sizes use a search from both ends of a cycle. At 315 factors none of the 19 matching residue pairs fits the available multiplicities.
+
 **[329 prime factors in Lean](squarefree-329-lean/README.md)** · 1 January 2027. No squarefree integer with exactly 329 distinct prime factors is a fixed point. This case has no break-count hypothesis. A seven-factor calculation checks every multiplier grouping and permits unit runs of arbitrary lengths.
 
 **[Four primes with at least two simple factors](four-primes-two-simple/README.md)** · 1 January 2027. A new computer-assisted proof excludes two simple and two repeated factors for arbitrary exponents. With the earlier three-simple-factor result, this forces at least three repeated factors in any four-prime solution. The two checks include an independent enumeration of 42,185,929 second-prime candidates.

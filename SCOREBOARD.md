@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[A245211 through 404 primes](A245211/squarefree-404/README.md)** · 1 January 2027. Two exhaustive calculations leave 21 as the only squarefree fixed point through 404 distinct prime factors. Any other one would have at least 49,377 decimal digits. The unrestricted conjecture remains open.
+
 **[Gerbicz gcd dynamics](A351871/affine-drift-20270101/README.md)** · 1 January 2027. Proposed computer-assisted drift exclusions. No arithmetic return with period at most 16 or primitive direction coordinates at most 65,536. The cyclic determinant equations have no solution with primitive slopes at most 1,024, at any period. The general parity problem remains open.
 
 **[A245211 at 329 prime factors in Lean](A245211/squarefree-329-lean/README.md)** · 1 January 2027. A recursive residue search in the Lean kernel excludes all squarefree fixed points at this count. Both guard checks passed. An earlier independent submission for the same mathematical statement is linked in the note.
