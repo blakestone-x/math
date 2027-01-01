@@ -13,3 +13,7 @@ Build: pdflatex paper.tex (twice for references).
 ## Arbitrary Euclidean value dimension and flat images
 
 The [multidimensional theorem](multidimensional-README.md) characterizes all compact subsets of R^m admitting bounded injective inverse-β-Hölder maps into R^n (m≥1, n≥2, β>1), by fixed-dyadic and intrinsic probability energy. It gives an exact compact flat-image characterization for vector-valued maps including the Lipschitz endpoint. [PDF](multidimensional-paper.pdf) · [TeX](multidimensional-paper.tex) · [verification](multidimensional-VERIFICATION.md). No continuity of the injection itself or full rank-deficient critical-value theorem is asserted.
+
+## Exact vector rank-zero value sets
+
+The [rank-zero theorem](rank-zero-README.md) classifies nonempty exact sets f({Df=0}) for C^(k,κ) maps from smooth n-manifolds into R^m, n,m≥2, k+κ>1: compact sets by finite intrinsic energy and noncompact cases by countable unions of admissible compacts. The entire rank-zero locus can be k-flat. At m≥2n finite energy also suffices for exact nonimmersion value realization, not a converse for all rank-deficient values. [PDF](rank-zero-paper.pdf) · [TeX](rank-zero-paper.tex) · [verification](rank-zero-VERIFICATION.md).
