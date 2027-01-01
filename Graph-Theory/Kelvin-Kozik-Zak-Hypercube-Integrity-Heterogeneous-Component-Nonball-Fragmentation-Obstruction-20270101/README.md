@@ -9,3 +9,8 @@ Kozik–Żak [arXiv:2612.47453v1](https://arxiv.org/abs/2612.47453v1) establishe
 **Scope:** This rules out the tempting sharp-limit mechanism of approximating all order-optimal components simultaneously by volume-matched isoperimetric balls. It does not prove the integrity leading constant, a quantitative boundary-deficit stability theorem, or that every single fragment is nonball. It is consistent with the Balogh–Mészáros–Wagner construction, in which surviving pieces are contained in balls without constituting a near-partition into volume-matched balls.
 
 The paper explicitly credits the Kozik–Żak random-subcube/hypercontractivity argument, Harper's vertex isoperimetry, Chernozhukov–Chetverikov–Kato's rectangle CLT, Šidák's symmetric rectangle inequality, and the distinct vertex-isoperimetric stability results of Przykucki–Roberts and Keevash–Long. No external peer review or computer-formal proof is claimed. See VERIFICATION.md for internal checks.
+
+## New companion
+
+The [new sharp profile](profile-README.md) gives the matched heterogeneous separator tradeoff at every discrete scale, plus logarithmic containing-ball envelope inflation. [PDF](profile-companion.pdf) · [TeX](profile-companion.tex) · [verification](profile-VERIFICATION.md).
+

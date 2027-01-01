@@ -1,0 +1,7 @@
+# Verification
+
+Both theorem scopes independently mathematically audited by formal and stitching workers, full PASS. The manuscript retains conditional assumptions and the actual source orientation conventions. No computational tests or external acceptance are claimed.
+
+Checklist: exact Euler counts; positivity forces distinct opposite tetrahedron types; local link map degree, branch indices and covering; normal even-word subgroup of four-involution presentation abelian and regular on odd sheets; preimage edge path/cycle product permutations and divisor restriction; simplicial exclusion of length-two cycles; prime-induced triple links intervals, boundary edges and Euler characteristic; complementary full-subcomplex regular neighborhoods, orientable handlebody and genus. The stacked transfer separately checks dual tree degree count, boundary negative original signs versus positive new signs, no removal of old vertices/edges, spanning apex edges, pairwise disjoint ball interiors, boundary-fixed PL replacement, and total degree. No implication between the two sets of hypotheses is claimed.
+
+Primary sources: arXiv:2612.47738v1, arXiv:2512.01137v3, arXiv:1612.03512v3, arXiv:1602.03279v2. Rolling prior screen found classical pillowcase covers/branched monodromy and standard PL multisection constructions but not the precise conditional combination stated here; priority remains provisional. Earlier project theorem pinned at 974359533b3da978e078e9b03317a388178a04db. Source material includes known small-order saturation; none claimed new.

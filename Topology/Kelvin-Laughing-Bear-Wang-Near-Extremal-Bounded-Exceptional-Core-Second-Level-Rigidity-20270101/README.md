@@ -15,3 +15,8 @@ The elementary balanced colour-class bound is not claimed as new (Wang's Septemb
 - VERIFICATION.md: source checks, scope and independent reviews.
 
 The argument is analytic, not dependent on finite sphere enumeration. Related prior exact small-degree companion: [immutable work on degrees 7–9](https://github.com/blakestone-x/math/tree/d54dac2a78e033bd1379699270f66b93940270f2/Topology/Kelvin-Laughing-Bear-Wang-Exact-Simplicial-Three-Sphere-Mapping-Degree-Seven-Eight-Nine-20270101).
+
+## New companion
+
+The [conditional companion](simple-branch-README.md) gives a divisibility law for simple-branch vertex links, a prime-case Heegaard structure, and a distinct sufficient stacked-ball transfer, with no general existence or implication claim. [PDF](simple-branch-companion.pdf) · [TeX](simple-branch-companion.tex) · [verification](simple-branch-VERIFICATION.md).
+

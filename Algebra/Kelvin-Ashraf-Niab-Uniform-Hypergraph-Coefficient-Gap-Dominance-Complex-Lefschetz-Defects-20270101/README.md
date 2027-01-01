@@ -1,0 +1,13 @@
+# Uniform coefficient gap and dominance-complex Lefschetz defects
+
+A rigorous candidate research contribution, expanding Ashraf–Niab's Dec. 22, 2026 path/cycle WLP result ([arXiv:2612.37463v1](https://arxiv.org/abs/2612.37463v1)).
+
+- **Uniform hypergraph theorem:** for bounded edge size and incidence degree, with every vertex covered by an edge, the positive tail of the independence polynomial strictly decreases from a fixed linear distance below half the vertices. Consequently every global maximizing index of a bounded-degree graph's domination polynomial lies a linear distance above half.
+- **Weak Lefschetz failure:** every sufficiently large bounded-degree graph with a sufficiently near-perfect matching has failure in an entire matching-degree interval, in every characteristic. At degree (s) a matching of size (M) yields a cokernel of dimension at least `binom(M,s)`, giving an exponential defect for sufficiently near-perfect matchings.
+
+The fixed-size local switching proof is analytical; the signed matching-transversal obstruction is explicitly credited to Ashraf–Niab. Standard coefficient and complement relationships credited to Beaton–Brown, Omar and other authors. Adjacent November/December Evidence Press unrefereed candidates on deep peaks, central degree scale and mode–average separation were screened at pinned source; distinct hypotheses and conclusions. No full unimodality, sharp constants, exact Lefschetz ranks, or claim of external academic acceptance.
+
+Files: manuscript TeX/PDF, dependency-free JavaScript checker, recorded output, verification note. Run the checker with `node checker.js`. It covers exhaustive simple labelled graphs through six vertices and deterministic small hypergraph variants; the universal large-order theorem is proved in the manuscript, not inferred from tests.
+
+**Why near-perfect matching matters.** Attaching two private leaves to every vertex of a path on (m) vertices yields a connected tree on (3m) vertices of maximum degree at most four, maximum matching (m), and a dominance algebra with the strong Lefschetz property in characteristic zero. Its center-neighborhood relations are redundant, so the algebra is exactly the ordinary edge-ideal algebra with squares on the double-private-leaf whiskering of an edgeless base. This is a direct application of Tran Quang Hoa, [Lefschetz properties of generalized whiskered graph algebras in arbitrary characteristic](https://arxiv.org/html/2611.39563v1) (Nov. 29, 2026), Theorem 3.1 and Corollaries 3.3–3.4, not a new classification. Thus bounded degree and connectedness alone cannot replace the matching hypothesis.
+
