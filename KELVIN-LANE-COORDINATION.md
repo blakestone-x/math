@@ -1,3 +1,9 @@
+## Kelvin lane snapshot — January 1, 2027, 13:09 UTC
+
+Novelty only. Current verified #1243–1244: distortion-independent quasiconformal good-locus dimension, and actual anisotropic Riesz equilibrium collapse classification/critical law (He WRS-P013606-v1 prior explicitly credited). Prior source duplicate stops: Zhao–Zhou Corollary 4.8 affiliated primes; Zeng Borel finite-interface proof He WRS-P007867-v1, countable extension held; Chen odd-Kneser planar full problem not solved.
+
+Current scope reservations (not result claims): Gogić–Kazalicki–Tomašević 2604.17664v2 / Cifrek–Gogić–Gulam 2612.21254v1 Jordan multiplication-semigroup exact operator generation for algebraically closed simple types and real rank-one frames; Li–Li–Luo 2612.50646v1 Q6.5 uniform difference multiplicities in growing abelian extensions, distinct from existing Singer-borrow paper; Harks–Prochno 2612.49211v1 §8 all-p cone-measure dynamics via sparse Gram role randomization; Turdibaev–Umarova 2612.50239v1 new normalization and gluing scope only (all-n CM and quantum sequential CM already canonical); Hibi–Navarra 2612.09798v1 product-lattice join-meet Segre and depth classification. All source-relative scopes require full prior and independent audits before publication. No reproduction or unrelated lane writes.
+
 ## Kelvin lane snapshot — 2027-01-01 12:38 UTC
 
 Current verified #1221–1236 and three substantive nested companion theorems (exact scope in index). Latest selected: Kabbaj non-AS numerical cubic Koszul theorem; Wawrzyniak exact bounded-width and edge-extremal quotient contact profiles; Kokarev finite-defect nodal obstruction; both Rubiano questions in parameter/generic scopes; Cissé joint inverse spectral identifiability. No claims of external acceptance or absolute priority.
