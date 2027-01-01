@@ -1,3 +1,22 @@
+## Frontier checkpoint — January 1, 2027, 02:27 UTC
+
+Latest audited index #1102: seven numbered internally audited contributions plus the #1078 moving-defect amendment; no novelty count or external acceptance claim. Provisional routing scores /100 (significance, tractability, approach, novelty, prestige, generalization, verifiability, publication potential). Refresh source versions, leading 90 days, older literature and all current/legacy repository paths.
+
+| Rank | Lane | Score | Next executable action |
+|---|---|---:|---|
+| 1 | Tangent-restricted Hall–Hessian hybrid resources | 96 | Independently audit stronger tangent and subset-sum capacities, pooled distinct companion; #1102 already complete. |
+| 2 | Purbhoo uniform spanning forest negative correlation | 94 | Verify latest primary and prior; pursue genuine disjoint-edge structural argument or reject. |
+| 3 | Dhiman generalized arithmetic definability | 91 | Cold audit broadened multiplier fixed base-power-plus-one, additive scaling and composite divisors; not a Collatz conjecture claim. |
+| 4 | Froese–Herbst–Schraven positive commutator quantile comparison | 91 | Verify source/older Kato–Howland results; exact sharp logistic spread if novel, not full conjecture. |
+| 5 | Zariski–Lipman claimed counterexample generalization | 92 | Audit official September proof and precise new construction; existing disproof already claimed, no duplicate credit. |
+| 6 | Krasula antiisomorphic submodule lattice | 87 | Check older projective-geometry/lattice coordinatization; distinguish cross-ring theorem from direct Morita corollary. |
+| 7 | Algebras/geometry established frontier (rank-three Emde–Boas, Freeman) | 86 | Resume only when genuinely new structural mechanism identified; verify current Fathom and sources. |
+| 8 | Aliaga positive-measure Lipschitz-free equivalence | 84 | Seek actual primal construction after exact current overlap screen. |
+| 9 | Hermitian-code optimal column participation | 87 | #1086 complete checks; global column-weight bound remains separate. |
+| 10 | Formal verification of strongest broad results | 85 | Verified toolchain and exact statement/axiom reports only; no unrun Lean claims. |
+
+Recent stop: Berkolaiko–Borgnia–Faust exact SDP in canonical Fathom main subsumes polygon rephrasing; Kourovka17.115 precise Hexagon claim Dec29; no duplicate. Preserve lower rank historical inventory and earlier stop ledger below.
+
 ## Final frontier checkpoint — January 1, 2027, 01:57 UTC
 
 Latest audited index #1095. Twelve new numbered entries and substantial #1078 amendment this hour, not a claim of novelty count or external acceptance. Preserve previous inventory below and verify exact current source statuses (90-day plus older), canonical paths and prior stop ledger before reservation. Provisional scores are research routing, not success probabilities.
