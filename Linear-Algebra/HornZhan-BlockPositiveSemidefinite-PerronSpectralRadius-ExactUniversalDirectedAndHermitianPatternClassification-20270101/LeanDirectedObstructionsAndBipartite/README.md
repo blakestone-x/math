@@ -1,0 +1,13 @@
+# Exact directed obstructions and globally Hermitian bipartite sufficiency
+
+Parent: [Horn–Zhan PSD block Perron universal pattern classification](https://github.com/blakestone-x/math/blob/f3996246662108031f954624f698d320aff7b683/Linear-Algebra/HornZhan-BlockPositiveSemidefinite-PerronSpectralRadius-ExactUniversalDirectedAndHermitianPatternClassification-20270101/paper.pdf).
+
+These modules prove the literal three directed obstructions of Sections 3.1–3.3 and globally Hermitian bipartite sufficiency of Section 5.1. The definition `Perron` requires a real nonnegative eigenvalue dominating the modulus of every eigenvalue; `Eigen` uses actual nonzero matrix eigenvectors, and `eigen_iff_charpoly` proves equivalence with vanishing characteristic polynomial.
+
+* `HornCore.lean`: actual finite matrices for the bidirected star (fixed rational parameter a=15/8) and two-cycle with one loop. Every block is positive semidefinite. For the star, the center compression is exactly [[1,a],[-a,1]], arbitrary nonzero eigenvalues reduce to the center, and the explicit complex eigenvalue 5/4+3i/4 is lifted. No nonzero real eigenvalue is possible. For the looped pair, the literal characteristic polynomial is X(X³−2X²−16X+80); the cubic is strictly positive at every nonnegative real input, and an actual negative root exists by the intermediate value theorem. Both are Perron counterexamples.
+* `DirectedCycle.lean`: for every n≥3, an actual block matrix on ZMod n × Fin 2 has rank-one PSD blocks on the directed cycle and zero elsewhere. The consecutive inner product is 1 except one value −1. Every nonzero eigenvalue satisfies λⁿ=−1, using the literal scalar recurrence and nonzero cyclic product. An actual eigenvector is constructed for a complex root of λⁿ=−1, proving the failure for every n.
+* `Bipartite.lean`: for arbitrary finite block index and block dimension, a genuinely Hermitian matrix with PSD diagonal blocks and bipartite off-diagonal support satisfies the exact sign-switch identity and hence Perron. The proof uses the actual Hermitian spectral theorem, PSD order, and maximum real eigenvalue; it does not assume the conclusion or an abstract Rayleigh bound.
+
+This scope does not include the SCC exhaustion/triangularization, loopless two-cycle sufficiency, odd-cycle globally Hermitian necessity, larger-dimensional support embedding, or perturbation to all allowed blocks positive definite. Those are distinct parts of the parent paper.
+
+Build: pinned Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Set MATHLIB_ROOT and LEAN_BIN; invoke bash build.sh. The script verifies source hashes, compiles three modules in a fresh temporary directory, and compares 72 source reports with 72 fresh-import reports, standard axioms only.
