@@ -10,6 +10,8 @@ Initial version 2027-01-01. Companion to [pipeline v2](KELVIN-RESEARCH-PIPELINE.
 
 **Failure modes.** Capacity may be too weak. Equality is not automatic; arbitrary shared variables, repeated edge labels and general complexity-class separations are not obtained. Do not transfer a dimension count without checking the exact integer volume and all-characteristic rank.
 
+**Verified transfer (2027-01-01).** Restricting Hessians to their tangent kernels and allowing a subset-sum capacity sharpened the resource theorem; exact independent products of disjoint monomial sums of unequal lengths now follow over every field, including the characteristic-two exception. [#1105 proof](https://github.com/blakestone-x/math/blob/89a18b2a8278d707cd421dafd26f0a8ad16f4a8b/Complexity-Theory/Kelvin-Lempers-Tangent-Hessian-Hybrid-Subset-Sum-Resource-Exact-Independent-Disjoint-Monomial-Sum-Products-20270101/paper.pdf). This is a concrete observed reuse event, not a causal estimate of pipeline efficacy.
+
 **Next transferable question.** For a new polynomial family, can one compute or bound its restricted Hessian capacity from the support combinatorics and construct a matching pencil? If no, identify an explicit balanced set witnessing the obstruction. This is a research question, not a deferred proven claim.
 
 ## ODE-02 — Two-tail differential comparison to sharp dispersive order
