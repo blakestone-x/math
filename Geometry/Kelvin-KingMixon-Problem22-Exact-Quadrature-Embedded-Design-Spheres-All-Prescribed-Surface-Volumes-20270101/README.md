@@ -1,0 +1,11 @@
+# Exact quadrature on smooth embedded spheres of any prescribed surface volume
+
+[Paper PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md)
+
+On any connected smooth Riemannian manifold of dimension d ≥ 3, for any full-support probability measure, any finite-dimensional space of continuous integrable test functions containing constants, any integer 2 ≤ s < d, and **every prescribed v > 0**, there is a smooth closed embedded s-sphere of induced volume exactly v whose normalized volume exactly integrates all the tests. It bounds an embedded smooth (s+1)-ball of arbitrarily small volume. The same method gives connected smooth embedded balls with exact bulk quadrature at every sufficiently small positive volume (all 2 ≤ j ≤ d).
+
+In particular, spherical t-design sets of any fixed strength, smooth connected embedded and of spherical topology, have infimum s-dimensional volume **zero** for every 2 ≤ s < d. They may satisfy the exact unweighted Marcinkiewicz–Zygmund identities while their volume tends to zero. This addresses the unregularized obstruction behind King–Mixon [Problem 22](https://arxiv.org/abs/2607.15386v1): smoothness, connectedness and topology alone cannot yield a positive lower bound. It does not preclude such bounds under additional quantitative geometric hypotheses and does not treat s = 0, 1 or the closed boundaryless s = d case.
+
+The proof realizes positive finite quadrature weights by embedded lobes, attaches them along a fixed arc through collapsing narrow tubes, and uses smooth finite-frequency corrugations to adjust the surface area continuously to any desired mass while keeping each lobe spatially small. A uniform moment approximation and Brouwer fixed point impose exact total area and moments simultaneously.
+
+The established local-mass adjustment method and Ehler's [2026 design-curve and disconnected-small-ball results](https://arxiv.org/abs/2611.01895v1) are credited. Ehler–Gröchenig's [Theorem 6.1](https://arxiv.org/abs/2601.04119v1) requires a quantitative lower Ahlfors mass at a sampling-scale ball; these examples can violate any uniform positive coefficient in that condition and do not contradict their theorem. No historical priority or external acceptance is claimed.
