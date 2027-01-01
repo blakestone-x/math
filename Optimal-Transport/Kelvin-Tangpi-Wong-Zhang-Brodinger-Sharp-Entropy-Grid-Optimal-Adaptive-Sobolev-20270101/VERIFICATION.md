@@ -1,0 +1,10 @@
+# Mathematical verification
+
+The smooth local entropy expansion, arbitrary partition summation and deterministic mesh optimization received full independent analytical passes from three separate reviewers. They independently checked the unit-diffusion normalization, relative entropy sign, matching endpoint marginals, Markov decomposition, local stochastic trapezoid error, conditional exponential tilt, Brownian bridge covariance including torus windings, bidirectional Girsanov density comparison, conditional projection minimum, and the adaptive mesh lower/upper argument.
+
+The stronger Sobolev-time theorem and its all-partition adaptive infimum also received three independent full mathematical passes. Reviews checked the source Sobolev embeddings and multiplication, endpoint-linear interpolation test, uniform conditional tilt bound, stochastic-flow change of variables with uniformly bounded Jacobian, extension from smooth spatial functions to H¹, direct sum projection approximation, smooth test comparison under only bounded drift, uniform quasiuniform-grid remainder, integrable activity weights, proportional grid refinement for unrestricted deterministic infimum, and continuous positive sampling approximations.
+
+Primary source: arXiv:2612.49370v1 Theorems 2.1, 2.2, equations (2.2) and (2.3), Proposition 3.1, and remark on smooth data. Earlier entropy decomposition and O(mesh) estimate: arXiv:2507.09151v1 Theorems 1.1 and 1.2 and Section 2.1. Earlier implicit smooth Brownian higher-order EOT expansion: arXiv:2604.15191v1 Theorems 1.6 and 2.1, equations (2.4), (2.7). Earlier time-independent gradient comparison credited via arXiv:2406.10823. These sources are directly distinguished in the manuscript.
+
+Claims are analytical; no simulation needed for the asymptotic, no claim of a mechanically formalized proof, and no claim of external referee acceptance. No absolute literature priority is asserted. The arbitrary local-mesh remainder is stated only for smooth data, while Sobolev-time expansion is uniform on quasiuniform grids and the optimized infimum also covers unrestricted deterministic grids.
+
