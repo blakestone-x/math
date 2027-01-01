@@ -6,6 +6,8 @@ Open mathematical problems, new theorems, counterexamples, proof mechanisms, and
 
 [Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+**[The regular dodecagon and the first Fourier zero](Geometry/FourierZeros-GlobalComparison-20270101/README.md)** · 1 January 2027. Proposed computer-assisted proof of Open Problem 1.6 of Georgiev et al. Among origin-symmetric planar convex bodies of area π, the regular dodecagon uniquely maximizes the first zero distance up to rotation. Two interval implementations check the final comparison. External to Lean, open for independent review.
+
 **[Aldous's 1991 meeting-time conjecture](https://github.com/blakestone-x/math/blob/792e2a5d3f810dc62a30c38a6d4df3e05b9a7fba/Probability/Aldous-MeetingTimes-Conjecture1-AllNonreversibleChains-ResistanceFlowDensitySmoothing-20270101/paper.pdf)** · 1 January 2027. Unconditional sharp-order bound for independent meeting times of every finite irreducible continuous-time chain, via resistance and directed occupation flows.
 
 **[Bezdek's full spindle conjecture](https://github.com/blakestone-x/math/blob/86a1f8675260f86eb59696f789c71c699cead7ee/Geometry/BezdekDrachTatarko-BallBodies-FullSpindleConjecture-AllIntrinsicVolumes-MonotoneSupportSweep-20270101/paper.pdf)** · 1 January 2027. At every fixed circumradius, the spindle uniquely minimizes every intrinsic volume in every dimension. A monotone support sweep extends the earlier mean-width and volume theorems to all intermediate indices.

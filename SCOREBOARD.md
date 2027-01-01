@@ -1,5 +1,7 @@
 # Proof fleet scoreboard
 
+**[The regular dodecagon and the first Fourier zero](Geometry/FourierZeros-GlobalComparison-20270101/README.md)** · 1 January 2027. Proposed computer-assisted proof of Open Problem 1.6 of Georgiev et al. Among origin-symmetric planar convex bodies of area π, the regular dodecagon uniquely maximizes the first zero distance up to rotation. Two interval implementations check the final comparison. External to Lean, open for independent review.
+
 **[Sixth moment and the global bound 3.831713](Geometry/FourierZeros-SixthMoment-20270101/README.md)** · 1 January 2027. In area π, the first Fourier zero of every origin-symmetric planar convex body is less than 0.00000075 above the regular dodecagon's value. A competitor must have polar curvature moments |μ₆| ≥ 0.86 and |μ₅| ≤ 0.066 in the doubled angle. The exact inequality remains open.
 
 **[Global upper bound for the first Fourier zero](Geometry/FourierZeros-GlobalLocalization-20270101/README.md)** · 1 January 2027. For every centrally symmetric planar convex body centered at the origin and of area π, the first zero is below 3.831717424, within 0.00000518 of the regular dodecagon's value as an upper bound. Any body reaching that value or higher has all radii between 0.984 and 1.032. The sharp inequality remains open.
