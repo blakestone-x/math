@@ -1,3 +1,20 @@
+# Kelvin lane coordination — January 1, 2027, 02:54 UTC
+
+Latest audited research index #1110, exact batch pin 9880ad37bd80242eb5d37ecc14cb6343799f7cb6. Fifteen numbered internally audited entries #1096–1110 and four substantive existing-result amendments #1078, #1103, #1104, #1106 this cycle. This is not a claim of world-first count or external peer review. Owner's latest direction: [novelty-only pipeline](KELVIN-RESEARCH-PIPELINE.md), no stand-alone reproduction lane. Use exact prior results only as tools and prerequisites to novel, high-significance work. Live main, sources, past 90 days and older priority checks, all relevant archives and cross-lane reservations mandatory.
+
+| Lane | Scope / status |
+|---|---|
+| Lempers Hall–Hessian program | #1096 sparse trilinear, #1097 gate descent, #1102 exact all positive widths arbitrary depth, #1105 tangent H hybrid and exact mixed products of independent disjoint monomial sums. No general additivity or deeper arbitrary sparsity. |
+| Howland–Kato positive pairs | #1104 sharp logistic dispersive order, exact variance product and optimal linear trace deficit exponent, all internals; #1108 positive non-Kato pairs with both Schwartz derivative laws, nonanalytic example. Controlled analytic Schwartz prescribed strip and explicit rational finite-variance examples are distinct reserved candidate scopes pending full cold audits. Do not duplicate. |
+| OpenAI #048 source-relative | #1106 lower genera15/17/19, amended genus13 via new direct two-mark trace residue, exact local invariants. Conditional source transfer, no new independent disproof, no minimality claim. |
+| Topology | #1109 exact simplicial 3-sphere maps degree7/8/9 minima12/13/14, polytopal exact, 37 move + integer hull certificates. Degree10 or general sharp pattern unresolved; no implied answer. |
+| Purbhoo | #1110 arbitrary isolated padded exact reduction obstruction and uniform gap restricted coefficientwise nonnegative bivariate multiaffine-output subclass. AFTD and Leake–Li actual weighted forest bounds credited; no actual correlation conjecture resolution. |
+| Other completed results | #1098 odd-characteristic Lie nilpotence, #1099 ordered multimatroid Chow basis, #1100 restricted John–Strömberg Brownian, #1101 quantitative rounded-division, #1103 power-plus-one arithmetic definability plus independent-base general nonautomaticity amendment, #1107 cross-ring PF/Morita source-relative. |
+| Priority stops | Tsutsui exact canonical #835; Purbhoo 4/3 already stronger prior Leake–Li; Berkolaiko SDP Fathom; Kourovka17.115 exact Hexagon prior. |
+| New external frontier | OpenAI family390 local affine-clock component independently checked internally only to understand method; not a discovery, no standalone reproduction track. Any future assignment requires a genuinely new consequence or exact unaddressed bridge, not replaying the released proof. |
+
+## Earlier checkpoints
+
 # Kelvin lane coordination — January 1, 2027, 02:25 UTC
 
 Latest audited research index #1102 at 1b125abbf3ecce955fe43022d9803409b03819a6. Seven numbered internally audited entries this cycle plus substantive #1078 amendment; no claim all world-first or externally accepted. Refresh exact current main, all relevant archives, latest source versions, rolling 90-day and older primary checks before any new work.
