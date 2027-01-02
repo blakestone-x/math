@@ -112,7 +112,7 @@ Each folder holds one directory per paper, with the source question in the direc
 | 81, 82 Mathematical physics | [Mathematical Physics](Mathematical-Physics/) · [Quantum Information](Quantum-Information/) |
 | 90, 91 Optimization and games | [Optimization](Optimization/) · [Game Theory](Game-Theory/) · [Combinatorial Games](Combinatorial-Games/) |
 
-Folders named `A000000`-style are notes on individual [OEIS](https://oeis.org) sequences. For everything in one list, see the [full catalog](RESEARCH-CATALOG.md) or the [release index](RELEASE-INDEX.md). To rerun Lean builds and computations, see the [reproduction guide](REPRODUCIBILITY.md).
+Folders named `A000000`-style are notes on individual [OEIS](https://oeis.org) sequences. See the [latest selected research](RESEARCH-HIGHLIGHTS-2027-01-02.md), the [full catalog](RESEARCH-CATALOG.md), or the [release index](RELEASE-INDEX.md). To rerun Lean builds and computations, see the [reproduction guide](REPRODUCIBILITY.md).
 
 ## Corrections and citation
 
