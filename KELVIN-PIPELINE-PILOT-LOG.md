@@ -109,3 +109,7 @@ All six actual independent worker slots employed and reallocated. The initial fi
 
 ## Pilot follow-up — 09:53 UTC January 2
 Six slots actively reused. Two final internal cold audits on all-cyclic Frobenius contraction and transverse-grid package; final manuscript compiled and data leaves independently hash-checked. Mixed-characteristic finite-group theorem completed with root exact diagnostic (267 products/530 checks); not evidence for prior-art completeness. Fixed mixed-class and connected/all-shared normal-center proofs appeared on main. One new route for noncyclic extensions has a rank-two three-inertia-line obstruction to common-basis decomposition, not a counterexample to the desired bound. No controlled throughput comparison or external peer review claimed.
+
+
+## January 2, 10:38 UTC follow-up
+Six agents repeatedly redirected to independent proof paths and cold exact audits. Tame invariant-word theorem led to bounded-module lift and radicial full-spectrum all-abelian result, bypassing concrete no-free-order obstruction; AS support cube remains a distinct structural result. Joint center descent generalized independent transverse grids to coupled and inertial classes. Prescribed reduced multicone gained no-irrelevant-component determinant trick and full joint reduction retention. Cyclotomic prime-degree freeness removes branch restrictions in true unramified mixed-characteristic Galois case, with 9,200 floor and 15,204 finite difference checks (diagnostics, not proof). No controlled throughput or priority certification.

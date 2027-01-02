@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## Kelvin lane — January 2, 2027, 10:38 UTC
+
+Key independently audited results: all-prime true cyclic normalization freeness over actual unramified mixed characteristic; all finite abelian equal-positive-characteristic radical-depth bounds without branch restrictions; all tame matrix suborders; exact coupled/inertial formal hypergrid and complete reduced multicone classification. Published proofs through [00dbaa22](https://github.com/blakestone-x/math/commit/00dbaa22cd1acf017c31f6fc8d44e37ce66e453e). Six available internal worker slots reused, no unsupported model or external-review claims. Full published scope in [TOP-RESULTS](TOP-RESULTS.md) and the [Braun source ledger](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/SOURCE-QUESTION-LEDGER.md). Historical totals unchanged.
+
 **1 January 2027 · [Cyclic survival and binary mirrors](Number-Theory/Cyclic-Survival-20270101/README.md).** Lean 4.24 checks the simultaneous modular count, the extinction criterion, the 1/6 binary limit and the residue-coordinate comparison at weight 37. [Axiom report](Number-Theory/Cyclic-Survival-20270101/lean-results.txt) covers 31 declarations across a 22-module build. Historical totals unchanged.
 
 

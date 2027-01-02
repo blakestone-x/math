@@ -106,12 +106,26 @@ Braun's separate remark after Theorem 8 on page 439 concerns residue-field arith
 
 74. [Two transverse fixed cyclic divisors](Two-Transverse-Cyclic-Divisors-Row-Column-Periodicity-Full-Diagram-Obstruction-Repeated-Grid-Transfer/paper.pdf) — Full intermediate-order row/column periodicity necessary; explicit diagonal counterexample passes separate tests and final semisimple packing; independently repeated rectangular grids sufficient, not general necessity/sufficiency.
 
+75. [Tame Galois radical depth](Tame-Galois-All-Integral-Matrix-Suborders-Uniform-Radical-Depth-Invariant-Word-Modules/paper.pdf) — All finite Galois groups whose order is a unit, arbitrary normal local C and integral matrix suborders, even non-G-stable; invariant finite-word covariant descent.
+
+76. [Independent transverse hypergrid exact iff](Independent-Multicyclic-Transverse-Hypergrid-Exact-Rectangular-Iff-Joint-Etale-Centers-All-Dimensions/paper.pdf) — Arbitrarily many independent transverse cyclic classes; full rectangular repetition necessary and sufficient, exact formal laws with finite-depth modifications.
+
+77. [Regular flat covers and closed inertia](Local-Inertia-Regular-Flat-Coordinate-Covers-Uniform-Radical-Depth/paper.pdf) — Cyclic or tame local factors, normal-crossing tame quotient with cyclic wild Sylow, and separated coordinate wild composita; rank-preserving for split/cyclic factors.
+
+78. [Elementary abelian regular branch-group enlargement](Elementary-Abelian-Regular-Branch-Inertia-Cech-Coordinate-Enlargement-No-Free-Biquadratic-Order/paper.pdf) — Coordinate enlargement with arbitrary inertia subspaces if grouped branch products regular; sharper disjoint-group upper; rank-four exact no-free-order lattice. Depth restriction now superseded by all-abelian theorem.
+
+79. [Full reduced multigraded fiber cones](Normal-Exact-Reduced-Multigraded-Fiber-Cones-Prescribed-Multiprojective-Geometry-No-Irrelevant-Components/paper.pdf) — Exact prescribed multiprojective geometry and complete reduction of all actual joint special-fiber cones; determinant-trick no irrelevant minimal components, variable normal center.
+
+80. [Coupled and inertial hypergrid classification](Coupled-Inertial-Multicyclic-Hypergrid-Exact-Joint-Orbit-Cell-Divisibility-Formal-Classification/paper.pdf) — Full formal grids for arbitrary coupled cyclic characters plus inertial Azumaya factor, joint character orbit capacities equal and divisible by residual index; not arbitrary ramification.
+
+81. [All finite abelian Galois radical depth](All-Finite-Abelian-Positive-Characteristic-Universal-Homeomorphism-Bounded-Generator-Order-Radical-Depth/paper.pdf) — Degree-only uniform bound for every finite abelian Galois normalization over excellent regular local base in positive characteristic, arbitrary branch geometry; full-spectrum radicial bounded-generator overorder, not necessarily free.
+
 ## What remains open in this series
 
 - Historical closure: both plausible p439 divisibility readings and substantial exact p440 arithmetic coefficient refinements are addressed in items 30–31. The exact historical mathematical typography remains unavailable; the broad p440 direction does not specify a unique coefficient problem. Exact prescribed composite valuation towers and constant arithmetic fans/coherent diagrams are now covered. Arbitrary non-valuative diagrams with changing centers and Brauer classes remain separate. See the [source-question ledger](SOURCE-QUESTION-LEDGER.md).
 - Semisimple arithmetic profile realization is now complete under the exact stated admissibility conditions (item 26 and finite-field item 23). Remaining questions concern structure beyond that semisimple classification.
 - The variable-center full higher-radical multiplication problem is now effectively classified (item 43). Sharp closed-form formulas and constrained normal/smooth-center multitrace and higher-multiplicity structures remain research directions.
-- Remaining radical-depth frontier: arbitrary noncyclic extensions or orders with only generic splitting, larger homological defects beyond the proved cases, and numerical Nagata–Higman constants. Item 73 resolves all cyclic normalization suborders in positive characteristic; item 69 resolves defect at most one in every characteristic.
+- Remaining radical-depth frontier: arbitrary wild nonabelian extensions and orders with only generic splitting; numerical Nagata–Higman constants. Item 81 resolves all finite abelian Galois fields in positive characteristic; item 75 all tame fields when the group order is a unit. Item 69 resolves defect at most one in every characteristic.
 - Fixed-center and exact generic Brauer-class preservation outside the proved henselian, Azumaya, cyclic/multicyclic and constant/composite valuation classes; exact arbitrary arithmetic non-valuative configurations and arbitrary marked identities or prescribed Brauer classes across arbitrary thickenings. Items 52–57 resolve the corresponding variable-center affine/formal diagram problem; item 55 gives same-center and unramified-surface transfers. External review remains pending. Universal nonsplit domain transfer with an independent Brauer summand is established in item 27.
 
 Each result above has an independent internal mathematical audit. Reproducible diagnostics are supplements, not formal proofs. Source citations and external priority checks are bounded and provisional. Do not count the special cases or classical arithmetic norm results as separate novel solves.

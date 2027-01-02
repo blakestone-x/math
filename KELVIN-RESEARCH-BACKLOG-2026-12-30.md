@@ -1,3 +1,18 @@
+## 10:38 UTC ranked research frontier (provisional)
+
+The complete unramified prime cyclic theorem and all abelian equal-characteristic depth theorem are published, also coupled/inertial hypergrids, full reduced multicone classification, unramified mixed2 sharp bounds. Do not repeat. Approximate routing scores: significance/20 tractability/20 approach/15 novelty/15 prestige/10 generalization/10 verifiability/5 publication/5. Current primary and full-archive novelty gate required.
+
+1. **90/100** (20/15/14/14/9/10/4/4) — Actual unramified cyclic prime powers and general abelian normalization classification.
+2. **88/100** (20/13/14/13/9/10/5/4) — Wild nonabelian integral-order depth; normal divisorial inertia and normal Sylow structural route.
+3. **86/100** (19/14/14/13/9/8/5/4) — Exact minimal separable degree of finite Cohen–Macaulay subcovers, including fixed-dimensional examples.
+4. **83/100** (18/12/12/14/8/10/5/4) — Nonreduced monomial toric inverse realization and complete tensor/basis classification.
+5. **83/100** (19/9/12/15/9/10/4/5) — Fixed Brauer arbitrary formal templates and simultaneous supports with differing active divisors.
+6. **81/100** (18/10/12/14/9/9/5/4) — General generic-only split orders over regular centers, bounded-depth or actual counterexample.
+7. **81/100** (18/10/12/14/9/9/5/4) — General Hooshmand intermediate multifold factorization.
+8. **81/100** (17/12/12/14/8/9/5/4) — Exact domain marked operator identities.
+9. **79/100** (19/10/10/14/8/9/4/5) — Fresh significant source-open targets beyond current portfolio, recent registry and Fathom overlap gate.
+10. **74/100** (15/12/11/10/8/9/5/4) — Independent formalization/certification and research-pipeline validation.
+
 ## 09:53 UTC ranked research frontier (provisional)
 
 Completed and independently audited: all finite-group universal CM normalization over equal and mixed characteristic bases (allow ramified mixed base), uniform cyclic-suborder depth in positive characteristic, connected and shared-source nil-free criteria, transverse grid obstruction. Do not repeat. Scores are routing estimates: significance/20, tractability/20, approach/15, novelty/15, prestige/10, generalization/10, verifiability/5, publication/5. Refresh full archive and rolling 90-day plus older sources before assignment.
