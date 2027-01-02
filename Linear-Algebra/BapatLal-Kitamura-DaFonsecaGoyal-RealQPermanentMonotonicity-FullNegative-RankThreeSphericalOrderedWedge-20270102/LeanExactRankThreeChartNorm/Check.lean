@@ -1,0 +1,30 @@
+import Chart
+
+#print axioms BapatSphere.beta_nat
+#print axioms BapatSphere.fourier_integral
+#print axioms BapatSphere.fourier_pow
+#print axioms BapatSphere.phase_pair
+#print axioms BapatSphere.phase_pair_integral
+#print axioms BapatSphere.radialMass
+#print axioms BapatSphere.radialMass_nonneg
+#print axioms BapatSphere.radialMass_sum
+#print axioms BapatSphere.radial_moment_integrand
+#print axioms BapatSphere.radialMoment
+#print axioms BapatSphere.radialMoment_formula
+#print axioms BapatSphere.PhaseSpace
+#print axioms BapatSphere.phaseLaw
+#print axioms BapatSphere.phaseMonomial
+#print axioms BapatSphere.phaseMonomial_pair_integral
+#print axioms BapatSphere.continuous_phaseMonomial
+#print axioms BapatSphere.phaseEnergy_diagonal
+#print axioms BapatSphere.sphereChart
+#print axioms BapatSphere.sphereChart_norm_sq
+#print axioms BapatSphere.radialAmplitude
+#print axioms BapatSphere.monomial_eval_chart
+#print axioms BapatSphere.radialAmplitude_square
+#print axioms BapatSphere.eval_chart
+#print axioms BapatSphere.chart_phase_norm
+#print axioms BapatSphere.chartIntegral
+#print axioms BapatSphere.chart_phase_norm_radial
+#print axioms BapatSphere.chartIntegral_formula
+#print axioms BapatSphere.chartIntegral_homogeneous
