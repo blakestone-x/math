@@ -574,3 +574,12 @@ Over actual unramified mixed characteristic, independent horizontal inertia dire
 
 ## HGL — Simultaneous rectangular arrays on a linear hypergraph
 Full support arrays identify common completed central fibers; independent sparse active sets meeting in at most one axis can glue exactly when single-axis marginals match. Three opposite parity supports show arbitrary pairwise compatibility cannot be extrapolated. [Proof](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Simultaneous-Exact-Formal-Hypergrids-Shared-Intersections-Sparse-Active-Sets/paper.pdf).
+
+## CGH — Coherent cyclic-label descent over arbitrary active hypergraphs
+Independent transverse characters and a pulled-back Azumaya factor: overlap marginal constraints form subgroup cosets, and compatible directed shifts can be found by Smith normal form. Projective coefficient flags and formal transporters descend. No common full joint table is needed. [Arbitrary active hypergraphs, inertial Azumaya factors and exact coherent-label criterion](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Arbitrary-Active-Hypergraphs-Independent-Cyclic-Inertial-Azumaya-Exact-Coherent-Labels/paper.pdf).
+
+## ICG — Inertia class and code geometry
+The graded commutator in degree m is detected by common primes of height at most m, yielding nilpotent class rigidity and sectional rank thresholds; elementary abelian quotient kernels correspond to parity check matrices. [Codimension detection, nilpotent class rigidity, sectional rank and exact abelian quotient code spectra](Algebra/Kelvin-Maithani-Singh-Sridhar-Question25-Cyclic-Prime-Degree-Normalization-All-Odd-Characteristics-SNC-20270102/Codimension-Inertia-Nilpotent-Class-Sectional-Rank-Abelian-Quotient-Code-Spectra/paper.pdf).
+
+## FOG — Four-orbit Fourier gluing for exact mixed-characteristic defects
+Actual cyclotomic descent and conductor-weighted Fourier moments realize arbitrarily large syzygy defects at fixed odd prime-square Galois degree. [All odd primes: unbounded exact defect at fixed elementary-abelian prime-square Galois degree](Algebra/Kelvin-Maithani-Singh-Sridhar-Question25-Cyclic-Prime-Degree-Normalization-All-Odd-Characteristics-SNC-20270102/Unramified-Mixed-All-Odd-Prime-True-Elementary-Abelian-Prime-Square-Unbounded-Exact-Defect-Four-Orbit-Fourier-Glue/paper.pdf).
