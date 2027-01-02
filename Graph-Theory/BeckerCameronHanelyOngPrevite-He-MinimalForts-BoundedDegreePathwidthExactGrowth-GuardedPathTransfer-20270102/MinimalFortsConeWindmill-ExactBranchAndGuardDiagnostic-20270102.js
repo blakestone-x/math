@@ -1,0 +1,8 @@
+// Integer subset checks for the cone branch identity and guarded construction.
+function graph(n,E){let a=Array(n).fill(0n);for(let[u,v]of E){a[u]|=1n<<BigInt(v);a[v]|=1n<<BigInt(u);}return a}
+function fort(a,S){if(!S)return false;for(let i=0;i<a.length;i++)if(!(S>>BigInt(i)&1n)){let x=a[i]&S;if(x&&!(x&(x-1n)))return false;}return true}
+function cone(u,v,w){let E=[],n=1,l=[];for(let [q,b]of [[u,2],[v,3],[w,6]])for(let j=0;j<q;j++){let t=n;n+=b;l.push([t,b]);for(let i=0;i<b;i++){E.push([0,t+i]);for(let k=i+1;k<b;k++)if(b!==6||(i>>1)!==(k>>1))E.push([t+i,t+k]);}}return [graph(n,E),l]}
+function exact(a){let n=a.length,d=new Uint8Array(1<<n),M=0;for(let S=1;S<d.length;S++){let proper=false;for(let t=S;t;t&=t-1)if(d[S^(t&-t)]){proper=true;break;}let f=fort(a,BigInt(S));d[S]=Number(proper||f);if(!proper&&f)M++;}return M;}
+let cases=0;for(let u=0;u<=3;u++)for(let v=0;v<=3;v++)for(let w=0;w<=3;w++){let n=1+2*u+3*v+6*w;if(n>19||n===1)continue;let a=cone(u,v,w)[0],want=2**u*3**v*12**w+u+3*v+11*w;if(exact(a)!==want)throw Error('cone count');cases++;}
+let E=[],n=3,roots=[0,1],guard=2;E.push([0,2],[1,2]);let B=[];for(let r of roots)for(let b=0;b<3;b++){let t=n;n+=6;B.push(t);for(let i=0;i<6;i++){E.push([r,t+i]);for(let j=i+1;j<6;j++)if(i>>1!==j>>1)E.push([t+i,t+j]);}}let a=graph(n,E),checks=0;for(let trial=0;trial<12;trial++){let F=3n;for(let b=0;b<6;b++){let i=trial%6,j=((trial+2+b)%6);while((i>>1)===(j>>1))j=(j+1)%6;F|=1n<<BigInt(B[b]+i)|1n<<BigInt(B[b]+j);}if(!fort(a,F))throw Error('guard fort');for(let S=(F-1n)&F;S;S=(S-1n)&F){if(fort(a,S))throw Error('guard nonminimal');checks++;}}
+console.log('PASS',cases,'exact cone graph counts;',checks,'nonempty proper guarded-subfort tests');
