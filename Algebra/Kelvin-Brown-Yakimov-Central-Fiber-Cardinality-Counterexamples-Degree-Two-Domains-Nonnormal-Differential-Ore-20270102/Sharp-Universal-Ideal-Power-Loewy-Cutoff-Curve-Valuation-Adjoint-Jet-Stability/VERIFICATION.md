@@ -1,0 +1,10 @@
+# Verification record
+
+- Frozen main curve-valuation proof: 7,002 bytes, independently cold passed by coupled and surface plus root mathematical review. In particular nonzero degree-n coefficient polynomial, scalar change of parameters, centered valuation of the one-dimensional domain quotient, and sharp pure-power witness.
+- Independently developed surface adjoint proof: 6,379 bytes. Includes the fixed-leading perturbation for l≥3 and sharp actual ideal stability. Lipman primary author PDF p745 Corollary 1.4.4 was visually inspected; Section 2.3 explicitly proves adjoint multiplication in dimension two, all characteristics.
+- Final joint source: 17,968 bytes. Finite residue field extension by faithful flatness and practical mixed relation precision are isolated elementary additions, separately included in final fidelity review. No claim of sharp arbitrary mixed-product precision.
+- Prior geometric-jet manuscript fetched and verified at immutable commit 6a5ab444203fbad0a330ca985e6314a716369a93. Historical and rolling preceding-90-day prior searches found adjacent Łojasiewicz/Briançon–Skoda literature, not an exact matching sharp mI^n application; novelty provisional.
+- Proofs are analytic-free algebraic deductions; no reliance on finite enumeration, general higher-dimensional adjoint multiplication, or unproved vanishing. External expert review not yet complete.
+
+- Exact final joint TeX independently fidelity-audited by coupled and surface workers: PASS, including finite-field faithful-flat extension and mixed precision scope. Root compiled and visually inspected all six pages; no unresolved references or overfull warnings. Sharpness is explicit and not inferred from finite diagnostics.
+- Final dated screen on 2027-01-02 rechecked current main c13d4cdd62e6c5ef85ce54663cb81d652860801f and both ledgers. Additional prior-art searches for sharp Loewy cutoff mI^n, Briançon–Skoda, curve valuations and minimal reductions returned classical neighboring literature, including Lipman, not an exact same theorem in returned material. Priority provisional.
