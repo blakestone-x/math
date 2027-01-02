@@ -52,7 +52,7 @@ Selected results; the [extended guide](RESEARCH-GUIDE-2027-01-02.md) retains the
 
 ### Analysis, PDE and mathematical physics
 
-- **Transverse damped waves** (Kleinhenz; Deng). Every nonzero bounded transverse damping has stationary resolvent growth at most the square root of frequency; saturation requires an undamped interval and a Dirichlet eigenvalue. [Paper](Analysis/Kleinhenz-Deng-ArbitraryBoundedTransverseDamping-UniformSquareRootResolvent-UndampedGapSaturationQuantization-20270102/paper.pdf)
+- **Transverse damped waves** (Kleinhenz; Deng). Every nonzero bounded transverse damping has stationary resolvent growth at most the square root of frequency; saturation requires an undamped interval and a Dirichlet eigenvalue. [Paper](Analysis/Kleinhenz-Deng-ArbitraryBoundedTransverseDamping-UniformSquareRootResolvent-UndampedGapSaturationQuantization-20270102/paper.pdf) · [Sharp general transverse Lp class and fixed-profile endpoint exclusion](Analysis/KleinhenzWang-Deng-ArbitraryIntegrableTransverseDamping-SharpLpUniformResolvent-FixedProfileLittleO-20270102/paper.pdf)
 
 - **Dirichlet-to-Neumann commutators** (ter Elst–Ouhabaz, 2025 Question 2). One real symmetric elliptic coefficient field on the smooth disk, singular at a single boundary point, defeats every nonconstant smooth domain multiplier. The classical regular-coefficient lifting endpoint is separately credited. [Paper](Analysis/TerElstOuhabaz-DirichletToNeumann-EndpointHarmonicLifting-SmoothMultiplierDomainObstruction-QuasiconformalPower-20270102/paper.pdf)
 
@@ -77,6 +77,8 @@ Selected results; the [extended guide](RESEARCH-GUIDE-2027-01-02.md) retains the
 - **Erdős #1095, actual first good binomial coefficient** (Ecklund–Erdős–Selfridge, 1974). The least n>k+1 for which all prime factors of C(n,k) exceed k is at most exp(0.665k) for sufficiently large k, improving the concrete exponential bounds from the modified-lcm sieve literature. The conjectured exp(O(k/log k)) scale remains open. [Split-digit sieve](Number-Theory/EcklundErdosSelfridge-Konyagin-GoodBinomialCoefficient-ActualDeterministicImprovedExponentialUpperBound-SplitDigitBonferroni-1095-20270102/paper.pdf) · [Orthogonal kernel improvement](Number-Theory/EcklundErdosSelfridge-GoodBinomialActualMinimum-OrthogonalBernoulliKernelLowerSieve-ExponentialCoefficient0665-1095-20270102/paper.pdf) · [Short-window distribution law](Number-Theory/EcklundErdosSelfridge-BinomialPrimeIndicatorVectors-ExponentialWindowTotalVariation-RareGoodBinomialRelativeLaw-1095-20270102/paper.pdf)
 
 ### Combinatorics and graph theory
+
+- **Parity-path recognition** (Bunde–Milans–West–Wu, 2006 Question 7.8). NP-complete, with #P-complete counting, even for properly edge-colored planar bipartite subcubic series-parallel graphs of arbitrarily high girth, every color used exactly twice. [Paper](Graph-Theory/BundeMilansWestWu-ParityPath-Question78-CompleteComplexity-PairedColors-PlanarSubcubicSeriesParallel-20270102/paper.pdf)
 
 - **Independent spanning trees** (Zehavi–Itai; Draganić et al., 2025). Every graph of linear minimum degree has a deterministic construction of order-connectivity many independent spanning trees at every root, with bounded depths; the exact general conjecture remains open. [Paper](Graph-Theory/ZehaviItai-DraganicFrankstonKrivelevichPokrovskiyYepremyan-IndependentSpanningTrees-LinearConnectivitySharpOrder-DisjointConnectedTwoHopCores-20270102/paper.pdf)
 
