@@ -1,0 +1,11 @@
+# Verification
+
+The exact mixed mathematical core is 16,365 bytes; the exact actual-support sharpening addendum is 6,682 bytes. Root independently returned FULL PASS on both. Matroid and Jordan independently returned FULL PASS on the integrated core and actual-support addendum. Their final fidelity review of the exact 28,316-byte durable TeX also returned FULL PASS, including both mixed examples. Local TeX has a final newline (28,317 bytes).
+
+Checks include explicit crossed radical and Tor1 hereditary proof over the complete DVR, exact primitive split corner rank b on every sheet, ordered repetition times dilation, cyclic partial-torsor corner of degree f and true ramification obstruction, actual residue-field splitting via normal etale generic descent, off-divisor crossed Azumaya cancellation, regular semilocal divisor-cover flag, adapted free basis and global localization scaling, finite-depth pullback and determinant-one module lift, and exact compatible formal laws and ideal images.
+
+Classical Reiner and Janusz hereditary/local repetition theory, Spieß local base change, DeMeyer semilocal projectives, Auslander–Goldman regular generic Brauer injectivity credited; rolling recent and older source checks found no identical global mixed formal-diagram theorem. Direct companion proofs immutable pins ceecf909c7870b0ba749e38ababd05000576e98c and 858dcb59b0ad465cd7a3646cf3c7c9e7333f68aa. External priority and peer review provisional.
+
+Compiled twice cleanly, seven pages, no reported warnings or overfull boxes; all pages rendered and visually inspected. Exact source and output hashes recorded in the final manifest. No numerical or Lean certification asserted.
+
+Fresh rolling-90-day primary gate: Timothy De Deyn, A stacky resolution of singularities for orders by Azumaya algebras, arXiv:2606.05137v2 (Oct 30 2026), J. Algebra 714 (2027), 219–238, DOI 10.1016/j.jalgebra.2026.10.002 (online Oct 16). Direct publisher-version PDF read, Theorem 1.1 and Sections 2.3–2.4. It constructs birational Azumaya resolution by root stacks and blow-ups in characteristic zero; it does not assert fixed polynomial center formal equality, actual residue split tests, or the mixed exact cyclic block criterion. Classical local ramification framework credited. No exact overlap identified.
