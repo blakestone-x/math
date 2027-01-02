@@ -1,0 +1,8 @@
+// Exact finite shifted-interlacing Schur regression; proof in companion manuscript.
+function det(A){const n=A.length;if(!n)return 1n;let v=0n;for(let j=0;j<n;j++)v+=(j%2?-1n:1n)*A[0][j]*det(A.slice(1).map(r=>r.filter((_,k)=>k!==j)));return v}
+function *parts(n,l,max=n){if(!n){yield [];return}if(l<=0)return;for(let k=Math.min(n,max);k>=1;k--)for(let p of parts(n-k,l-1,k))yield [k,...p]}
+function hs(b,a,K){let h=Array(K+1).fill(0n);h[0]=1n;for(let x of b)for(let k=1;k<=K;k++)h[k]+=x*h[k-1];for(let x of a)for(let k=K;k>=1;k--)h[k]-=x*h[k-1];return h}
+function tableau(lam,b,a){let cells=lam.flatMap((m,i)=>Array.from({length:m},(_,j)=>[i,j])),v=lam.map(m=>Array(m).fill(0));function go(k){if(k===cells.length)return 1n;let [i,j]=cells[k],lo=Math.max(j?v[i][j-1]:1,i?v[i-1][j]+1:1),ans=0n;for(let s=lo;s<=b.length;s++){v[i][j]=s;let aindex=s+j-i,weight=b[s-1]-(a[aindex-1]||0n);if(weight<0n)throw Error("negative tableau factor");ans+=weight*go(k+1)}return ans}return go(0)}
+let seed=17429;function rng(n){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed%n}
+let count=0;for(let d=1;d<=4;d++)for(let trial=0;trial<20;trial++){let N=d+1+rng(3),M=N-d+1-rng(2);let b=Array.from({length:N},()=>BigInt(rng(20))).sort((x,y)=>x>y?-1:x<y?1:0),a=[];for(let j=0;j<M;j++){let cap=b[j+d-1];if(j&&a[j-1]<cap)cap=a[j-1];a.push(BigInt(rng(Number(cap)+1)))}let h=hs(b,a,10);for(let k=0;k<=6;k++)for(let lam of parts(k,d)){let jt=det(lam.map((x,i)=>lam.map((_,j)=>h[x-i+j]||0n))),tab=tableau(lam,b,a);if(jt!==tab||jt<0n)throw Error("JT/tableau mismatch");count++}}
+console.log("PASS "+count+" exact shifted-interlacing Jacobi–Trudi/tableau comparisons");
