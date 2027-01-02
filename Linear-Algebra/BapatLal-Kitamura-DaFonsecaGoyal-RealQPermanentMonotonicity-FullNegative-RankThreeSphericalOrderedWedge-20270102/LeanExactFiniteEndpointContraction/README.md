@@ -1,0 +1,11 @@
+# Exact finite endpoint and ordered-wedge identities for the real q-permanent
+
+Parent: [Bapat–Lal real symmetric monotonicity counterexamples, rank-three spherical ordered wedge](https://github.com/blakestone-x/math/tree/6df1595d230b648f5bf5ace8eab330c7af7bdbe6/Linear-Algebra/BapatLal-Kitamura-DaFonsecaGoyal-RealQPermanentMonotonicity-FullNegative-RankThreeSphericalOrderedWedge-20270102).
+
+* `Endpoint.lean`: the actual q-permanent polynomial summed over permutations and its actual derivative at q=1; the signed inversion/non-inversion identity via swapping the two specified input positions. The complementary product is the actual product over the remaining row indices. The resulting endpoint derivative identity is the exact finite determinant expression before passing to Fischer polynomial norms.
+* `Gram.lean`: exact Lagrange wedge identity for real vectors of arbitrary finite dimension, the corresponding Gram-minor expansion in the endpoint derivative, and actual pair count equal to binomial(n,2). It proves the Gram wedge identity in the expanded complementary-permutation product representation, plus the exact ordered empirical Gini identity and contraction of the ordered complex wedge into the sum of normalized vector differences.
+* `Contraction.lean`: actual rank-three coordinate bound for the complex wedge using Cauchy–Schwarz/squared two-coordinate algebra, and the squared ordered Gini lower bound when the real third coordinate is sorted and all covector evaluations normalize to one. This is sufficient for the single-coordinate step used in the manuscript.
+
+The finite mathematical identities at the heart of Sections 2–3 and the ordered-coordinate step are checked. The complementary-permutation form is literal; the separate Fischer factorial coefficient pairing and its polynomial norm identification, uniform spherical law, logarithmic potential selection, and Laplace concentration are not claimed by this package alone.
+
+Build: Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Set MATHLIB_ROOT and LEAN_BIN and run bash build.sh. It checks the exact source manifest, compiles three modules in a fresh temporary directory, and compares 39 source reports with 39 fresh-import reports, standard axioms only.
