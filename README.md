@@ -56,6 +56,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Analysis, PDE and mathematical physics
 
+- **Imaginary-ball Schrödinger spectrum** (Cuenin–Frank; Bögli–Petpradittha). The fixed imaginary ball has exact leading eigenvalue radius 1/4 in the natural scaling, with an explicit Beta-product coefficient for the subcritical weighted eigenvalue asymptotic. [Radius and sharp logarithmic order](Mathematical-Physics/CueninFrank-BogliPetpradittha-ImaginaryBall-ExactAllAngularSpectralRadiusAndSubcriticalLogarithmicAsymptoticOrder-20270102/paper.pdf) · [Exact weighted coefficient](Mathematical-Physics/CueninFrank-BogliPetpradittha-ImaginaryBall-ExactSubcriticalWeightedEigenvalueAsymptotic-BetaConstant-20270102/paper.pdf)
+
 - **Quantum state discrimination.** Arbitrary copywise separable measurements have an exact local symmetric-logarithmic-derivative Chernoff metric, a moving-prior moderate-deviation law, and a universal classical Gaussian upper experiment. [Chernoff and moderate deviations](Mathematical-Physics/CalsamigliaHayashi-ZhangLi-Eriksson-CopywiseSeparableChernoffDiscrimination-ExactLocalSLDMetric-MovingPriorModerateDeviationProfile-20270102/paper.pdf) · [Local Gaussian experiments](Mathematical-Physics/GillMassar-KahnGuta-CalsamigliaHayashi-CopywiseSeparableLocalAsymptoticExperiments-UniformGaussianDominance-ExactAttainableFisherRegion-20270102/paper.pdf)
 
 - **Local discrimination of qubit–qudit states** (Xin–Duan, 2008). Exact finite-round LOCC criterion for orthogonal ensembles; almost every n-state orthonormal ensemble in 2×n is impossible to perfectly distinguish by finite-round LOCC when n ≥ 3. [Paper](Mathematical-Physics/XinDuan-WalgateHardy-GenericQubitQuditOrthogonalPureStateDiscrimination-ExactFiniteRoundCriterion-AllDimensionsGenericNoGo-20270102/paper.pdf)
@@ -79,6 +81,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Beatty quotients** (Kátai–Phong, 2015). Proves two conjectures: Beatty quotients generate all positive rationals, and the matching rigidity statement for additive functions. [Paper](Number-Theory/KataiPhong-BeattyRationalRatio-Complete2015GroupAndAdditiveConjectures-20270101/paper.pdf)
 
 ### Combinatorics and graph theory
+
+- **Relative dimension of posets** (Dürrschnabel–Hodor–Micek–Stumme–Trotter, 2026). Relative dimension is unbounded even for upward-planar posets (Q3) and for Boolean dimension exactly four (Q5); the Boolean lattice has a polynomial square-root lower bound (Q2). [Planar diagrams](Combinatorics/DurrschnabelHodorMicekStummeTrotter-BosekGrytczuk-PlanarRelativeDimensionUnbounded-Q3-WeightedRecursiveKellyReversalCapacity-20270102/paper.pdf) · [Boolean dimension four](Combinatorics/DurrschnabelHodorMicekStummeTrotter-RelativeDimensionUnboundedAtBooleanFour-Q5-ProductHilbertFerrersCover-20270102/paper.pdf) · [Boolean lattice](Combinatorics/DurrschnabelHodorMicekStummeTrotter-BooleanLatticeRelativeDimension-PolynomialSquareRootLowerBound-Q2-CentralRankEmbedding-20270102/paper.pdf)
 
 - **Fishburn’s maximum semiorder problem** (1981). The predicted asymptotic constant 3 is impossible: an explicit construction gives an all-order upper constant 2. The exact limit remains open. The related induced-star-free interval graph problem also has sharper fixed-order bounds. [Semiorders](Combinatorics/Fishburn-MaximumSemiordersIntervalOrders-1981PredictedConstantThree-False-LogLengthEntropy-20270102/paper.pdf) · [Star-free extension](Combinatorics/Fishburn-Gardi-IntervalGraphs-InducedStarFreeSubgraphEntropy-AllFixedStarOrders-20270102/paper.pdf)
 
@@ -106,6 +110,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Planar edge-reinforced random walk** (Basu–Dhar–Kozma–Velusamy, 2026). Exponential localization at every initial weight. [Paper](Probability/BasuDharKozmaVelusamy-WangZeng-PlanarLERRW-AllWeights-FiniteMeanLocalization-PositiveRecurrence-SharpReturnExponent-20270101/paper.pdf)
 
 ### Linear algebra and numerical analysis
+
+- **Schatten Schur multipliers** (Arhancet–González-Pérez, MI48). Fixed-size multipliers need arbitrarily late amplification levels to attain prescribed accuracy uniformly; the necessary level grows at least polynomially in inverse tolerance. [Quantitative lower bound](Numerical-Analysis/ArhancetGonzalezPerez-SchattenSchurMultipliers-FixedSizeQuantitativeUniformApproximation-LowerPolynomialTolerance-Q95-20270102/paper.pdf)
 
 - **Structured inverse realization with four minimal-index lists** (Baragaña–Dopico–Marcaida–Roca, SP-38). Exact full skew-symmetric polynomial and rational criteria; symmetric paired data, arbitrary-rank simple spectra, all rank-two multiplicities and the generic fixed-list structure. [Skew / paired](Numerical-Analysis/BaraganaDopicoMarcaidaRoca-SkewSymmetricFourMinimalIndexLists-FullPolynomialRationalInverse-PairedSymmetricMajorization-20270102/paper.pdf) · [Simple and rank two](Numerical-Analysis/BaraganaDopicoMarcaidaRoca-SymmetricFourMinimalIndexLists-ExactSimpleProjectiveRealizationAndAllRankTwo-SP38-20270102/paper.pdf) · [Generic strata](Numerical-Analysis/BaraganaDopicoMarcaidaRoca-SymmetricFourMinimalIndexLists-GenericStratumMultiplicity-SP38-20270102/paper.pdf)
 
