@@ -1,0 +1,245 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\red}{F}
+\title{Densest supergraphs of a prescribed unique factor:\\an exact formula and the degree-two/degree-three threshold}
+\author{Blake Stone}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed graph $F$, prescribe the degree of its vertex $v$ to be $d_F(v)$. We ask for the maximum number of edges in a simple spanning supergraph $G$ of $F$ in which $F$ is the unique factor realizing those degrees. We prove an exact optimization formula over ordered independent sets of $F$, with polynomially constructible realizing supergraphs. For maximum prescribed degree at most two, the optimum value and an implicit optimizing order are computable in linear word-RAM time. The decision version is NP-complete even when the prescribed $F$ is a planar cubic graph. The supergraph need not be planar, and the prescribed factor may be disconnected. Our structural step extends Yang's extremal deletion argument to the invariant that the entire factor, not just its degrees, is fixed. The resulting hardness contrasts with Yang's explicit solution of the unconstrained regular-factor extremal problem.
+\end{abstract}
+\section{Problem and main results}
+All graphs here are finite, undirected and simple. Let $F$ be a graph on a fixed vertex set $V$, and set $f(v)=d_F(v)$. An $f$-factor of a graph is a spanning subgraph with prescribed degree $f$ at every vertex. A supergraph $G\supseteq F$ on $V$ is called admissible if $F$ is its only $f$-factor. Define the additional-edge optimum
+\[
+  B(F)=\max_{G\text{ admissible}}\bigl(|E(G)|-|E(F)|\bigr).
+\]
+The maximum exists, since $F$ itself is admissible and the possible supergraphs are finite. Call edges of $F$ red and other edges of $G$ blue.
+
+For the different problem where only the regular degree $k$ and the order $n$ are specified, Yang~\cite{yang} proves Volkmann's conjectured formula for the maximum size of a graph with a unique $k$-factor. Yang also proves the stronger tight-vertex conjecture, and develops an extremal deletion argument for arbitrary degree functions. Earlier extremal results are due to Hendry, Johann and Volkmann~\cite{hendry,johann,volkmann}. Here we retain the input graph $F$ itself, not merely its degrees. We will use Yang's tight/free deletion mechanism (Lemma 2.3, Theorem 2.4 and Corollary 2.5), explicitly tracking the additional invariant that all modifications retain the given factor. This leads to a different optimization problem.
+
+For an ordered independent set $Q=(q_1,\ldots,q_z)$ of $F$, write
+\[
+ j_Q(u)=\min\{i:uq_i\in E(F)\}\quad(u\notin Q)
+\]
+with $j_Q(u)=z+1$ when the set is empty. Put
+\[
+ b_F(Q)=\binom z2+\sum_{u\notin Q}(j_Q(u)-1).
+\]
+The empty ordering is included, with score zero.
+
+\begin{theorem}[Exact optimization]\label{th:formula}
+For every graph $F$,
+\[
+ \boxed{B(F)=\max_{Q\text{ ordered independent in }F} b_F(Q).}
+\]
+Every specified $Q$ has a polynomial-time constructible admissible supergraph with exactly $b_F(Q)$ blue edges. Moreover, every optimal admissible supergraph has a deletion ordering whose residual vertices are successively either red-tight (positive prescribed residual degree and no blue edge to a later vertex) or free and universal (zero residual factor degree and adjacent to every later vertex).
+\end{theorem}
+
+\begin{theorem}[Sharp complexity threshold]\label{th:hard}
+For $\Delta(F)\le2$, the optimum and a realizing ordered independent set are computable in $O(n)$ word-RAM operations on adjacency lists; an explicit realizing supergraph can be listed in $O(n^2)$ time, where $n=|V(F)|$.
+
+
+The decision problem with input $(F,T)$, asking whether $B(F)\ge T$, is NP-complete, even if $F$ is a planar cubic graph. No restriction of planarity is imposed on $G$. In the hardness construction, $F$ may be disconnected.
+\end{theorem}
+
+The formula describes the exact optimum for arbitrary prescribed $F$. Its degree-two specialization and the hardness at degree three give a sharp maximum-degree complexity boundary. It is not an assertion that an order certificate for the unrestricted extremal problem makes every prescribed-factor instance easy. The hardness statement is distinct from deciding whether a supplied factor is unique: for each of its edges, delete that edge and test prescribed-degree factor feasibility by the standard reduction to perfect matching. Any distinct factor must omit at least one supplied edge. For the related unique maximum matching problem, see~\cite{gkt}.
+
+\section{Deletion orders with the factor fixed}
+We first establish the fixed-factor form of Yang's deletion argument. The key distinction is that a comparison graph must have the same red factor, not just some factor of the same degree sequence.
+
+Call an admissible $G$ optimal if it attains $B(F)$. A vertex is free if its prescribed degree in $F$ is zero, and tight if its prescribed degree is positive and equals its degree in $G$. These definitions apply also to induced residual graphs and their residual prescribed factors.
+
+\begin{lemma}\label{lem:del}
+If $G$ is optimal, a free vertex is universal. Deleting either a free or a tight vertex leaves an optimal graph for the corresponding induced factor.
+If all prescribed degrees are positive, $G$ has a tight vertex.
+\end{lemma}
+\begin{proof}
+A missing edge at a free vertex could be added without introducing a different factor, since no factor can use an edge incident to that vertex. Hence a free vertex is universal. Deleting it preserves the exact uniqueness condition on $F-v$. If a better admissible residual supergraph existed, adjoining the free vertex universally would contradict optimality.
+
+For a tight vertex, all its incident edges are red and forced in any factor. Deletion gives a bijection of factors with those satisfying the updated degree function $d_{F-v}$. Again, a better admissible residual graph could be extended by adjoining the original red edges at the tight vertex. Thus optimality for the \emph{fixed} residual factor holds in both situations.
+
+It remains to find a tight vertex when all $f(v)>0$. We give the induction from Yang~\cite[Theorem 2.4]{yang} with the fixed-factor invariant made explicit. The case of at most one vertex under this hypothesis is vacuous. Assume the claim at smaller orders and suppose that $G$ has no tight vertex.
+
+If $G$ were disconnected, adding one edge between distinct components would preserve admissibility: on the vertex set of one original component, every factor has even prescribed degree sum, so cannot use that single new cut edge. Thus $G$ is connected. If it has no bridge, the theorem of Jackson and Whitty~\cite{jw}, stated as Theorem 2.1 in~\cite{yang}, yields a tight vertex, a contradiction.
+
+Choose a bridge $ac$ with sides $A,C$ containing $a,c$ respectively. Its presence in any factor is prescribed by the parity of $f(A)$: it occurs if and only if $ac\in E(F)$. Consequently the induced graphs on $A$ and $C$ have unique factors $F[A]$ and $F[C]$. They are optimal for these fixed factors. Otherwise, replacing either side by a larger admissible supergraph of its same induced red graph and retaining the bridge preserves the parity argument and the unique factor $F$, contradicting optimality.
+
+\emph{Case 1: the bridge is blue.} All prescribed degrees on both induced sides remain positive. In $G[A]$, successively delete tight vertices until a free vertex $x$ remains. The induction hypothesis and the two deletion properties supply this sequence, and the single-vertex residual factor has degree zero, so the procedure reaches a free vertex before exhausting $A$. Replace the bridge $ac$ by all edges between $x$ and $C$. The only removed edge was blue. The tightly deleted vertices on $A$ are unaffected by these new edges, since $x$ is not among them; with the old bridge removed, their residual incident edges are exactly those in the preceding side-deletion sequence. They are forced in any factor of the new graph. After deleting them, $x$ has residual prescribed degree zero, so none of the new cross-edges can be used. The unique factors on the two remaining sides then force the original $F$. Since $F[C]$ has positive degrees, $|C|\ge2$. We removed one edge and added $|C|$, improving the graph, a contradiction.
+
+\emph{Case 2: the bridge is red.} If $f(a)>1$, all prescribed degrees of $F[A]$ are positive. Induction supplies a tight vertex in $G[A]$, which is also tight in $G$: only $a$ can have changed degree, and both its ambient and prescribed degree increase by one across the red bridge. This contradicts our assumption. Thus $f(a)=1$, and symmetrically $f(c)=1$.
+
+Write $A_0=A\setminus\{a\}$ and $C_0=C\setminus\{c\}$. In its side factor each bridge endpoint is free, hence is universal on its side. Both $A_0$ and $C_0$ are nonempty, or a bridge endpoint would already be tight. Retain the red bridge, the induced graphs on $A_0,C_0$, and the edges $aA_0$. Remove all edges $cC_0$ and add all edges $aC_0$. Add also one edge $xy$ with $x\in A_0,y\in C_0$. These operations retain $F$, since the removed $cC_0$ edges were blue. The number of edges increases by one.
+
+In the new graph $c$ is tight and forces $ac$; this saturates the prescribed degree of $a$. Once its other incident edges are excluded, the sole available cross-edge between $A_0$ and $C_0$ is $xy$. The prescribed degree sum on $A_0$ is even, as witnessed by $F[A_0]$, so $xy$ cannot occur in any factor. The original induced factors on $A_0,C_0$ are unique by deleting the free bridge endpoints in their original sides. Consequently the new graph remains admissible for the same $F$, a contradiction.
+
+This proves the positive-degree step. In every comparison and induction, the entire red graph was retained, or the induced red graph was fixed in a smaller instance. Iterating the two deletion rules proves the asserted optimal deletion ordering.
+\end{proof}
+
+\section{Proof of the exact formula}
+Take an optimal $G$ and its deletion ordering from Lemma~\ref{lem:del}. List the free vertices in order as $Q=(q_1,\ldots,q_z)$. They are independent in $F$: the earlier endpoint of a red edge could not be free when its later endpoint remains. Every red neighbor of $q_i$ precedes $q_i$.
+
+Every blue edge has its earlier endpoint free, since a tight vertex has only red residual edges. Conversely, every pair with earlier endpoint free is an edge by universality, and is necessarily blue. Blue edges between free vertices therefore number $\binom z2$. For a vertex $u\notin Q$, blue edges to free vertices can arise only at free vertices preceding $u$; every red neighbor in $Q$ follows $u$. In particular the number of such blue edges is at most $j_Q(u)-1$. Hence
+\[
+ B(F)\le b_F(Q)\le\max_Q b_F(Q).
+\]
+
+Conversely fix any ordered independent $Q$. Insert every $u\notin Q$ immediately before its first $Q$-neighbor, if it has one, or after all of $Q$ otherwise, breaking ties arbitrarily. Keep all red edges and add every pair whose earlier endpoint belongs to $Q$. No such new pair is red: all red neighbors of a member of $Q$ precede it. Each $Q$-vertex is free when deleted, so no later edge there can belong to a factor. Every vertex outside $Q$ has only its red edges to later vertices, and these must all be used in a factor once the earlier forced red edges are accounted for. This statement holds even if its residual degree happens to be zero. Induction through the order thus forces precisely $F$, so the constructed graph is admissible. Its blue count is exactly
+\[
+ \binom z2+\sum_{u\notin Q}(j_Q(u)-1).
+\]
+The construction can be implemented by listing and ordering vertices, then checking each unordered pair, in polynomial time. This proves Theorem~\ref{th:formula}.
+
+For comparison with Yang's cumulative-neighbor bound (Eq.\ (3.8) in~\cite{yang}), writing $S_i=\{q_1,\ldots,q_i\}$ gives an equivalent score
+\[
+ b_F(Q)=zn-\binom{z+1}{2}-\sum_{i=1}^z |N_F(S_i)|.
+\]
+The ordered independent set formula thus makes the fixed-factor optimization exact. No assertion that the source's unrestricted optimum was previously unknown is made.
+
+\section{The linear-time algorithm at prescribed degree two}
+Suppose $\Delta(F)\le2$, so every nonempty connected component is a path or a cycle (including an isolated vertex as a path of order one). We show the first assertion of Theorem~\ref{th:hard}. The empty graph is immediate.
+
+For a component $H$, let $\alpha_H$ denote its independence number and define
+\[
+ g_H(j)=\min\{|N_H(S)|:S\subseteq V(H)\text{ independent},\ |S|=j\},
+ \qquad 0\le j\le\alpha_H .
+\]
+In all cases $g_H(0)=0$. For a path $P_\ell$,
+\[
+ \alpha_H=\left\lceil\frac{\ell}{2}\right\rceil,\qquad
+ g_H(j)=
+ \begin{cases}
+ j-1,&j=\alpha_H,\ \ell\text{ odd},\\
+ j,&\text{otherwise}
+ \end{cases}
+ \quad(1\le j\le\alpha_H).
+\]
+For a cycle $C_\ell$ ($\ell\ge3$),
+\[
+ \alpha_H=\left\lfloor\frac{\ell}{2}\right\rfloor,\qquad
+ g_H(j)=
+ \begin{cases}
+ j,&j=\alpha_H,\ \ell\text{ even},\\
+ j+1,&\text{otherwise}
+ \end{cases}
+ \quad(1\le j\le\alpha_H).
+\]
+
+To see the path bound for $\ell\ge2$, an independent $j$-set has at least $2j-2$ incident edges, since only the two endpoints can have degree smaller than two. Each neighbor is incident to at most two of these edges. Hence $|N_H(S)|\ge j-1$. Equality can occur only if both endpoints belong to $S$ and every neighbor of $S$ has two neighbors in $S$. Starting from an endpoint, this forces alternation along the entire path, so $\ell$ is odd and $j=\alpha_H$. An isolated vertex has $j=1$ and no neighbor, consistent with the formula. For a cycle, there are exactly $2j$ incident edges, so $|N_H(S)|\ge j$. Equality requires every neighbor to have both its neighbors in $S$, forcing alternation around the whole cycle. This is possible only if $\ell$ is even and $j=\alpha_H$.
+
+These lower bounds are attained by a single nested sequence: take each odd-position vertex in the natural path ordering from one endpoint, or on a cycle take positions $1,3,\ldots,2\alpha_H-1$ in a cyclic ordering. Every prefix of length $j$ attains the stated neighbor bound. This also verifies the formulas in the short cases $P_1$ and $C_3$.
+
+\paragraph{Reduction to component chains.}
+The cumulative-neighbor expression for $b_F(Q)$ is exact:
+\[
+ b_F(Q)=zn-\binom{z+1}{2}-\sum_{i=1}^z |N_F(S_i)|.
+\]
+Given any $Q$, preserve its interleaving pattern of connected components but replace the vertices from each component by the corresponding canonical alternating prefix described above, of the same length. At each global prefix the number of selected vertices per component is unchanged, and the neighbor count does not increase. The resulting ordered set is independent and its score does not decrease.
+
+Now append any remaining canonical alternating vertices from each component. These have no neighbors among the preceding selected vertices. Appending such a vertex never decreases the score: in the first formula of Theorem~\ref{th:formula}, the binomial term increases by the old size $z$, the newly selected vertex's old contribution was $z$ and is removed, and each other unselected vertex's contribution is unchanged or increases. Thus an optimal ordered set exists which uses the full canonical alternating set in each component. Its cardinality is the fixed number $z_*=\sum_H\alpha_H$.
+
+It remains to choose how to interleave the component chains. Set
+\[
+ w^H_i=g_H(i)-g_H(i-1),\qquad 1\le i\le\alpha_H.
+\]
+These nonnegative marginal weights are nonincreasing, with the following full list:
+\[
+ \begin{array}{c|c|c}
+ \text{component}&(w^H_i)_{i=1}^{\alpha_H}&
+       \mu_H=g_H(\alpha_H)/\alpha_H\\ \hline
+ \text{odd path}&(1,\ldots,1,0)&1-1/\alpha_H\\
+ \text{even path}&(1,\ldots,1)&1\\
+ \text{odd cycle}&(2,1,\ldots,1)&1+1/\alpha_H\\
+ \text{even cycle}&(2,1,\ldots,1,0)&1
+ \end{array}
+\]
+The isolated vertex has the one-element chain $(0)$, and the triangle has $(2)$.
+
+For an interleaving of these chains, denote the weight in global position $t$ by $w_t$. Minimizing the cumulative-neighbor cost is equivalent to minimizing
+\[
+ \sum_{t=1}^{z_*}(z_*-t+1)w_t .
+\]
+This is the classical linear deferral-cost/weighted-completion-time scheduling objective in reversed time with precedence chains; see Sidney~\cite{sidney}. The scheduling principle itself is not new. In this special nonincreasing-weight situation we include an elementary proof of the exact ordering rule.
+
+\paragraph{Ordering the chains.}
+Concatenating the entire component chains in nondecreasing order of their mean marginal weight $\mu_H$ is optimal. To prove this, let $A$ be a chain of length $a$ and minimum mean $\mu_A$. Starting with an arbitrary interleaving, move all of $A$ to the beginning, retaining the internal order of $A$ and the order of all other vertices.
+
+Consider any other chain $B$ with nonincreasing weights $w^B_j$. For its $j$-th vertex, let $t_j$ be the number of vertices of $A$ that originally followed it. The numbers $t_j$ are nonincreasing in $j$. The cost is the sum of all individual weights plus, for every unordered pair of positions, the weight of the earlier position. Thus moving all of $A$ first changes the pair contributions involving this $B$ vertex by the sum of the last $t_j$ weights of $A$ minus $t_j w^B_j$. Since the weights of $A$ are nonincreasing, the mean of any nonempty suffix is at most $\mu_A$; for an empty suffix the sum is zero. The total change involving chain $B$ is therefore at most
+\[
+ \sum_j t_j(\mu_A-w^B_j).
+\]
+Both $(t_j)$ and $(w^B_j)$ are nonincreasing. Chebyshev's sum inequality gives
+\[
+ \sum_j t_j w^B_j
+ \ \ge\ \left(\sum_j t_j\right)
+             \frac{\sum_j w^B_j}{|B|}
+ \ =\left(\sum_j t_j\right)\mu_B
+ \ \ge\left(\sum_j t_j\right)\mu_A.
+\]
+The cost change is nonpositive for each other chain. Moving $A$ to the beginning therefore never increases cost, and induction on the number of chains proves the concatenation claim.
+
+\paragraph{Algorithm and complexity.}
+Traverse the adjacency lists to find the path and cycle components, their orders and their canonical alternating sets. Use integer buckets indexed by $\alpha_H\le n$: process odd paths in increasing $\alpha_H$, then all weight-mean-one components in any order, then odd cycles in decreasing $\alpha_H$. These are exactly the nondecreasing-mean chains. Bucket creation and scans take $O(n)$ operations. Concatenate the canonical sets, evaluate the cumulative-neighbor score in one pass from the marginal weights, and return the score and ordered independent set. All weights are $0,1,2$, and the cost and score are at most quadratic in $n$, so a constant number of $O(\log n)$-bit words suffices on the word RAM. This proves the claimed value/implicit-order complexity. Listing an explicit realizing graph by the construction of Theorem~\ref{th:formula} takes $O(n^2)$ operations by checking every unordered pair, after the insertion order is formed using its first-neighbor indices.
+
+In particular, direct substitution for a single connected component yields
+\[
+ B(P_\ell)=\left\lfloor\frac{(\ell-1)^2}{4}\right\rfloor,\qquad
+ B(C_\ell)=\left\lfloor\frac{(\ell-2)^2}{4}\right\rfloor.
+\]
+The result for arbitrary disjoint paths and cycles follows from the exact chain ordering, not simply by adding these connected values.
+
+\section{Planar cubic prescribed factors: NP-completeness}
+Theorem~\ref{th:formula} supplies a polynomial certificate for a yes-instance $(F,T)$: verify that the ordered subset is independent and compute its integer score. Thus the problem lies in NP.
+
+For hardness, we reduce independent set on planar cubic graphs. This source problem is NP-complete even for 3-regular Hamiltonian planar graphs by Fleischner, Sabidussi and Sarvanov~\cite{fss}; the degree-three independent-set hardness literature also includes~\cite{ak}.
+
+Let $H$ be a planar cubic graph, with $n$ vertices and independence number $\alpha$. Put
+\[
+ m=4,\qquad L=1+\left\lfloor\frac{\binom n2}{m}\right\rfloor,\qquad
+ F=H\sqcup\underbrace{K_m\sqcup\cdots\sqcup K_m}_{L\ {\rm copies}}.
+\]
+Thus $mL>\binom n2$, and $F$ is planar and cubic, with polynomially many vertices. We will show
+\begin{equation}\label{eq:pad}
+ m\binom L2+mL\alpha
+ \ \le B(F)\le\
+ m\binom L2+mL\alpha+\binom n2.
+\end{equation}
+In particular,
+\[
+ \alpha=\left\lfloor\frac{B(F)-m\binom L2}{mL}\right\rfloor.
+\]
+
+For the upper bound, use the optimal deletion ordering of Lemma~\ref{lem:del}. Each clique component $K_m$ has exactly one free vertex, its last vertex in the deletion ordering. Before that last vertex, every clique vertex has a later red neighbor. Between two clique components at most $m$ blue edges occur: compare their free vertices in the order; every vertex of the earlier-free clique precedes the later-free vertex, and only the earlier free vertex can contribute blue edges between these cliques. This supplies at most $m\binom L2$ blue edges.
+
+For a given clique's free vertex, let $J$ be the set of original $H$ free vertices preceding it, and write $j=|J|$. Every red neighbor of $J$ in $H$ has already been deleted, so the $r$ original $H$ vertices remaining after this clique's free vertex avoid $J\cup N_H(J)$. The graph induced on these $r$ vertices has maximum degree at most $m-1=3$. Greedily choosing a vertex and removing its closed neighborhood produces an independent subset of at least $r/m$ vertices, disjoint from and nonadjacent to $J$. Hence
+\[
+ j+r/m\le\alpha .
+\]
+The blue cross-edges between this clique and $H$ arise only from an earlier free endpoint. Such edges contributed by original free vertices before the clique-free vertex number at most $mj$. Original free vertices after the clique-free vertex have no later clique vertex and cannot contribute in that direction. The clique-free vertex itself contributes at most $r$. Thus the total is at most $mj+r\le m\alpha$. Summing over all clique components gives at most $mL\alpha$ cross-edges. Inside $H$ there are at most $\binom n2$ extra edges, and each clique is already complete. This proves the upper bound in~\eqref{eq:pad}.
+
+For the lower bound, take a maximum independent set of $H$ and list it in any order. Use the construction of the preceding section, putting all original vertices before every clique. Then process the clique components consecutively, each with $m-1$ tight vertices followed by its chosen free vertex. The designated free vertices are independent in $F$ and all their red neighbors precede them. Add the blue pairs from earlier designated free vertices as in the constructive proof of Theorem~\ref{th:formula}. The resulting factor is unique. The $\alpha$ original designated free vertices contribute precisely $mL\alpha$ blue edges to clique vertices, and each earlier clique's free vertex contributes $m$ blue edges to each later clique. These alone give the lower bound, irrespective of any extra edges within $H$.
+
+Given a threshold $a$ for independent set on $H$, set $T=m\binom L2+mLa$. Inequality~\eqref{eq:pad} and $mL>\binom n2$ imply $B(F)\ge T$ if and only if $\alpha\ge a$. This is a polynomial many-one reduction. The graph $F$ is planar cubic because $H$ and each $K_4$ are planar cubic; its supergraph is unrestricted. This proves the hardness assertion of Theorem~\ref{th:hard}, and completes its sharp degree threshold.
+
+\section{Verification and scope}
+An exact standalone Python diagnostic checks the formula on all $1{,}099$ labeled prescribed graphs with one through five vertices. For each possible supergraph it counts all subgraphs by their degree vectors, identifying exactly those factors which are unique for that degree vector. Independently, it enumerates all ordered independent sets of each prescribed factor and maximizes the formula. Across $45{,}479$ unique factor-supergraph pairs and $27{,}096$ ordered independent choices, all maxima match. A second exact diagnostic checks the degree-two chain algorithm against an independent subset dynamic program over every independent prefix: all $2{,}163$ labeled graphs of maximum degree at most two on one through six vertices, and $100$ seeded disjoint path/cycle compositions on seven through fourteen vertices, agree. The diagnostic is not a timing implementation of the linear algorithm. Both finite calculations are diagnostics, not a substitute for the preceding arguments.
+
+The use of the source's tight/free deletion mechanism and the Jackson--Whitty theorem is explicit. The new claim is the fixed-factor optimization characterization and exact degree-two/degree-three complexity dichotomy, not the classical precedence-chain scheduling rule, not the unconstrained regular-factor extremal formula, its earlier equality cases, or algorithms for checking uniqueness in an already supplied graph. The research priority search was limited to the examined primary sources, current repository archives and recent external research registries; it is not a comprehensive priority certificate. No connected-factor or planar-supergraph hardness claim is made. The manuscript is an AI-assisted research draft, independently mathematically checked internally but not externally peer reviewed or formally verified in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{yang} Z. Yang, \emph{The size and structure of graphs with a unique $k$-factor}, arXiv:2611.00950v1 (2026). \url{https://arxiv.org/abs/2611.00950}.
+\bibitem{hendry} G. R. T. Hendry, Maximum graphs with a unique $k$-factor, J. Combin. Theory Ser. B \textbf{37} (1984), 53--63.
+\bibitem{johann} P. Johann, On the structure of graphs with a unique $k$-factor, J. Graph Theory \textbf{35} (2000), 227--243.
+\bibitem{volkmann} L. Volkmann, The maximum size of graphs with a unique $k$-factor, Combinatorica \textbf{24} (2004), 531--540.
+\bibitem{jw} B. Jackson and R. W. Whitty, A note concerning graphs with unique $f$-factors, J. Graph Theory \textbf{13} (1989), 577--580.
+\bibitem{gkt} H. N. Gabow, H. Kaplan and R. E. Tarjan, Unique maximum matching algorithms, J. Algorithms \textbf{40} (2001), 159--183.
+\bibitem{fss} H. Fleischner, G. Sabidussi and V. I. Sarvanov, Maximum independent sets in 3- and 4-regular Hamiltonian graphs, Discrete Math. \textbf{310} (2010), 2742--2749. \url{https://doi.org/10.1016/j.disc.2010.05.028}.
+\bibitem{ak} P. Alimonti and V. Kann, Some APX-completeness results for cubic graphs, Theoret. Comput. Sci. \textbf{237} (2000), 123--134. \url{https://doi.org/10.1016/S0304-3975(98)00158-3}.
+\bibitem{sidney} J. B. Sidney, Decomposition algorithms for single-machine sequencing with precedence relations and deferral costs, Operations Research \textbf{23} (1975), 283--298. \url{https://doi.org/10.1287/opre.23.2.283}.
+\end{thebibliography}
+\end{document}

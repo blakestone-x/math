@@ -1,0 +1,506 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\AG}{\operatorname{AG}}
+\newcommand{\PG}{\operatorname{PG}}
+\title{Sparse tangent lifting of finite affine caps: quadratic field cost and improved all-uniformity bounds for triangle- and wicket-free hypergraphs}
+\author{Kelvin Research}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+M\'oricz--Nagy recently obtained lower bounds above exponent \(5/3\) for
+linear uniform hypergraphs avoiding triangles and wickets, using
+a construction of parabolic caps by tangent lifting. Their lift uses
+\(q^{2d+2}\) blocks for a cap in \(\AG(d,q)\), each block indexed by a
+pair of affine functions. We replace the exhaustive pair family by
+a sparse family of \(O(q^2d\log q)\) pairs, preserving the exact
+size-density gain of the lift. The new selection is a uniform
+finite incidence covering, with a greedy deterministic implementation.
+We also prove that at least \(6q^2\) flags are necessary for a single
+family required to detect all planar five-subsets of all caps, so the
+quadratic dependence on field size is unavoidable for that mechanism.
+For an explicit simpler alternative, coordinate-pair projections give
+\(\binom d2q^2(q+1)\) blocks. Applied to the established six-dimensional
+cap of size \(q^4+q^2-1\), the sparse lift gives, uniformly for every
+fixed \(r\ge4\), a strict improvement to the source's stated exponent
+gain, of order at least \(r^{-20}/\log^2(2r)\).
+The geometric tangent obstruction, cap-to-hypergraph transfer and
+existence of a positive gain above \(5/3\) are prior; the new assertions
+are the sparse selection and its consequences.
+\end{abstract}
+
+\section{Source and result}
+For positive integers \(r,n,v,e\), write \(f_r(n,v,e)\) for the
+maximum number of edges in an \(r\)-uniform hypergraph on \(n\) vertices
+with no \(e\) distinct edges contained in a set of \(v\) vertices.
+Let \(\mathrm{ex}_L^{(r)}(n,\{\mathcal T,\mathcal W\})\) be the
+maximum number of edges in a linear \(r\)-uniform hypergraph without a
+triangle or a wicket, with these configurations as in
+M\'oricz--Nagy \cite{MN}. A triangle comprises three edges intersecting
+pairwise in distinct vertices; a wicket is the linear configuration
+of three disjoint rows and two disjoint columns with each row
+meeting each column. The source's reductions give
+\[
+ f_r(n,5r-6,5)\ge
+ \mathrm{ex}_L^{(r)}(n,\{\mathcal T,\mathcal W\}).
+\]
+Their Theorems 1.7 and 1.8 prove lower bounds at exponent \(5/3\)
+and strictly above \(5/3\) for every fixed \(r\ge4\), respectively.
+In particular, their Theorem 1.8 already transfers any affine cap
+of size \(M>q^{2d/3}\) in \(\AG(d,q)\) to a positive
+exponent gain
+\[
+ \frac{\log_q M-2d/3}{d+6q^{2d+2}}
+\]
+by a general tangent lift (their Lemma 4.1).
+Their proof uses all \(q^{2d+2}\) pairs of affine functions
+on \(\F_q^d\).
+The source attributes its cap-lift idea in part to assistance by
+Astra 6.2, and its triple-system cap construction to its authors.
+We credit these results and do not reproduce them as new theorems.
+
+Here a cap in \(\AG(d,q)\) means a subset with no three distinct
+collinear points. A cap is \emph{parabolic}, in the source's
+terminology \cite[Definition 3.4]{MN}, if any five distinct
+coplanar points lie on a nonsingular conic whose quadratic part is
+a nonzero scalar multiple of a square of a linear form.
+Equivalently, that conic is tangent to the line at infinity.
+
+Throughout the construction let \(q\ge7\) be an odd prime,
+\(d\ge2\), and \(B\subset\AG(d,q)\) be a nonempty cap, with
+\(M=|B|\). Define
+\[
+ p_q=\frac{(q-6)(q-1)^2}{q^5},\qquad
+ m_{\rm rand}=\left\lceil\frac{5\log M+1}{p_q}\right\rceil,
+ \qquad m_{\rm proj}=\binom d2 q^2(q+1),
+\]
+where \(\log\) without a subscript is the natural logarithm.
+We will also use a smaller bound when the exact number of planar
+five-subsets is known.
+
+\begin{theorem}[Sparse tangent lift]\label{thm:lift}
+There is a nonnegative integer \(m\le\min(m_{\rm rand},m_{\rm proj})\)
+and a parabolic cap \(S\subset\AG(d+6m,q)\) with
+\[
+ |S|=M q^{4m}.
+\]
+In particular \(m=O(q^2d\log q)\), with an absolute implied constant.
+If \(B\) has no planar five-subset, one may take \(m=0\).
+\end{theorem}
+
+The ratio \(|S|/q^{2(d+6m)/3}=M/q^{2d/3}\) is exactly preserved,
+as in the original lift. The improvement is to the number of blocks
+needed to preserve that gain.
+
+\begin{corollary}[Improved all-uniformity exponent]\label{cor:main}
+Let \(r\ge4\), and take \(q\ge128r^5\) prime, or \(q=7\) when
+\(r=4\), as in \cite[Theorem 1.8]{MN}.
+If \(M>q^{2d/3}\), then
+\[
+ f_r(n,5r-6,5)\ge
+ \mathrm{ex}_L^{(r)}(n,\{\mathcal T,\mathcal W\})
+ =\Omega_{r,q,d,M}\left(n^{5/3+\eta}\right),
+ \qquad
+ \eta=\frac{\log_q M-2d/3}{d+6\min(m_{\rm rand},m_{\rm proj})}.
+\]
+There is an absolute \(c>0\) such that, for every fixed \(r\ge4\),
+\[
+ f_r(n,5r-6,5)
+ \ge \mathrm{ex}_L^{(r)}(n,\{\mathcal T,\mathcal W\})
+ =\Omega_r\left(
+ n^{\,5/3+c/[r^{20}(\log(2r))^2]}
+ \right).
+\]
+For \(r=4,q=7\) an explicit admissible gain is
+\[
+ \frac{\log_7(2449)-4}{35286}.
+\]
+\end{corollary}
+
+All lower bounds here concern sufficiently large \(n\), with the
+other parameters fixed. No asymptotically sharp exponent or general
+Brown--Erd\H os--S\'os upper bound is claimed.
+
+\section{A sparse family of tangent flags}
+For a plane \(\Pi\) and a five-subset \(P\) of a cap on \(\Pi\),
+the five points lie on a unique nonsingular conic \(C_P\).
+For clarity, the five evaluation conditions on the six-dimensional
+space of quadratic polynomials are independent: for any one point,
+the product of the equations of two lines pairing the other
+four points vanishes on the other four and not on that point.
+This uses the cap assumption. Thus the space of degree-at-most-two
+polynomials vanishing at all five is one-dimensional, also after
+extension of the scalar field. A singular conic (including a
+degenerate line union over the algebraic closure) cannot contain
+five such points, since no line contains three. Since the conic
+has a rational point, its projective closure has \(q+1\) points
+over \(\F_q\); at most two lie at infinity. These are also the
+geometric facts used in the source's tangent lift.
+
+Call a pair \((w,v)\) of affine functions on \(\F_q^d\)
+\emph{detecting} for \(P\) if its restrictions to \(\Pi\)
+are affine coordinates and the point \(P_0=(w,v)=(0,0)\)
+is an affine point of \(C_P\setminus P\) at which the line \(w=0\)
+is tangent to \(C_P\). In this case all five points of \(P\)
+have \(w\ne0\), since a tangent to a nonsingular conic meets it
+only at its tangent point.
+
+\begin{lemma}[Flag incidence probability]\label{lem:prob}
+A pair of independent uniformly sampled affine functions on
+\(\F_q^d\) detects each fixed planar five-subset \(P\) with
+probability at least \(p_q\).
+\end{lemma}
+\begin{proof}
+The projective conic has \(q+1\) rational points, with at most
+two at infinity and five specified affine points. Thus there
+are at least \(q-6\) choices of the affine point \(P_0\)
+outside \(P\).
+Fix one such point. On the plane exactly \(q-1\)
+nonzero affine functions have its tangent line as zero set.
+For each such \(w\), there are \(q^2-q\)
+affine functions \(v\) vanishing at \(P_0\) whose linear part is
+not in the one-dimensional span of that of \(w\). These yield
+an affine coordinate system. Distinct points \(P_0\) give disjoint
+choices of detecting restrictions, because the two zero lines
+have a unique intersection. So at least
+\[
+ (q-6)(q-1)(q^2-q)
+\]
+pairs of affine functions on the plane detect \(P\).
+Restriction of a uniformly random affine function from
+\(\F_q^d\) to the plane is uniform on its \(q^3\) affine
+functions: restriction is linear, surjective, and has equal
+fiber sizes. The two functions remain independent. Division
+by \(q^6\) proves the bound.
+\end{proof}
+
+\begin{lemma}[Sparse hitting family]\label{lem:hit}
+If \(N\ge1\) is the number of planar five-subsets of a cap \(B\),
+one can select at most
+\[
+ m_N=\left\lceil\frac{\log N+1}{p_q}\right\rceil
+\]
+affine pairs such that each subset is detected.
+\end{lemma}
+\begin{proof}
+Independently sample \(m_N\) pairs. The probability of missing
+any one of the \(N\) subsets is at most
+\((1-p_q)^{m_N}\le e^{-m_Np_q}\). A union bound shows that the
+probability of any miss is at most \(e^{-1}<1\).
+Alternatively, at each stage with remaining undetected subsets,
+the average number detected by one affine pair is at least a
+\(p_q\) proportion by Lemma \ref{lem:prob}. Select a maximizing
+pair, for example by exhaustive finite enumeration. After \(m_N\)
+steps fewer than one subset remains, since
+\(N(1-p_q)^{m_N}\le e^{-1}\). This is a deterministic greedy
+selection, not a claim that the enumeration has polynomial
+running time in \(d\) or \(\log q\).
+\end{proof}
+Since \(N\le M^5\), one may always use \(m_{\rm rand}\) pairs.
+For \(q\ge7\),
+\[
+ p_q\ge \frac{36}{343q^2}>\frac1{10q^2}.
+\]
+Consequently the number of pairs needed is at most
+\(\lceil 10q^2(5d\log q+1)\rceil\), using \(M\le q^d\).
+These bounds replace the exhaustive block count by the claimed
+quadratic field cost times \(d\log q\).
+
+There is also a direct coordinate construction which is occasionally
+smaller. For every pair of coordinate projections
+\((x_i,x_j):\F_q^d\to\F_q^2\), and every point--line flag in the
+image plane (a point and a line through it), choose one coordinate
+pair of affine functions in \(\F_q^2\) whose common zero is that
+point and whose first zero line is the specified line. Pull both
+functions back by the coordinate projection. There are \(q^2(q+1)\)
+flags in the image plane. On any affine two-plane in \(\F_q^d\)
+at least one coordinate pair projects bijectively onto \(\F_q^2\):
+a matrix of two independent direction vectors has a nonzero
+two-by-two minor. That projection preserves affine conics and
+tangencies and includes all flags on the plane through pullback.
+It therefore detects any of its cap five-subsets.
+There are at most \(m_{\rm proj}\) pairs in this construction.
+We may choose either selection.
+
+\section{Using the source's tangent lift}
+We use precisely the geometric extension from
+\cite[Proposition 3.7 and Lemma 4.1]{MN}, with the sparse list
+in place of all affine pairs.
+Let \(\nu\) be a nonsquare in \(\F_{q^2}\) and set
+\(Q(u_1,u_2)=u_1^2-\nu u_2^2\). It is an anisotropic binary quadratic
+form over \(\F_{q^2}\). The set
+\[
+ N_0=\{(u,Q(u)):u\in\F_{q^2}^2\}
+ \subset\F_{q^2}^3\cong\AG(6,q)
+\]
+is the source's parabolic cap of size \(q^4\).
+We also use their Lemma 3.5: if five points in a plane, no
+three collinear, map affinely into a cap, the map has rank zero
+or two. Indeed rank one would map them into at most two image
+points and cover the five original points by two parallel lines,
+impossible. It follows in particular that products of parabolic
+caps are parabolic caps: the product is a cap, and among the
+projections of a plane containing five distinct product points,
+one has rank two and pulls a parabola back to a parabola.
+
+Choose a detecting family \((w_j,v_j)_{1\le j\le m}\)
+as in the previous section. In an independent six-dimensional
+block for each \(j\), over \(b\in B\), use the fiber
+\[
+ H_b^{(j)}=
+ \begin{cases}
+ \{(u,z)\in\F_{q^2}^2\times\F_{q^2}:
+        Q(u)=w_j(b)z+v_j(b)\},& w_j(b)\ne0,\\
+ N_0,&w_j(b)=0.
+ \end{cases}
+\]
+Each fiber is an affine image of \(N_0\), including the identity
+case. Let
+\[
+ S=\{(b,h_1,\ldots,h_m):
+               b\in B,\quad h_j\in H_b^{(j)} \}.
+\]
+The exact size is \(M q^{4m}\). Three distinct collinear points
+in \(S\) would project to a constant point of \(B\) (a
+nonconstant projection of a line would be injective there over
+\(\F_q\)). The three points would then lie in a single product
+of caps, impossible. Hence \(S\) is a cap.
+
+Take five distinct points of \(S\) on a plane \(\widehat\Pi\).
+Their projection into the first \(d\) coordinates is either
+constant or has rank two by the source rank lemma. In the
+constant case the five points belong to one product of
+parabolic caps and are therefore on a parabola.
+
+In the rank-two case their projected five-subset \(P\) lies in
+a plane \(\Pi\) of \(B\) and some selected \((w_j,v_j)\) detects
+\(P\). Write \((w,v)\) for the corresponding affine coordinates
+on \(\widehat\Pi\) induced by the rank-two projection, and
+\(C(w,v)=0\) for the conic through the projected five points.
+The line \(w=0\) is tangent at \((0,0)\), and
+\[
+ C(0,v)=c v^2,\qquad c\ne0.
+\]
+The coordinates \(u,z\) of the chosen six-dimensional block
+are affine functions of \((w,v)\), with values in \(\F_{q^2}\).
+At each of the five points \(w\ne0\), and the fiber equations
+give
+\[
+ Q(u(w,v))-wz(w,v)-v=0.
+\]
+This is a polynomial of degree at most two in the affine
+parameters, over \(\F_{q^2}\). By the uniqueness of the
+quadratic equation through the five points, it equals
+\(\lambda C(w,v)\) as a polynomial, for some \(\lambda\in\F_{q^2}\).
+Setting \(w=0\) gives the polynomial identity
+\[
+ Q(u(0,v))=v+\lambda c v^2 .
+\]
+At \(v=0\), anisotropy forces \(u(0,0)=0\). As \(u(0,v)\)
+is affine, it must equal \(v u'\) for a fixed vector \(u'\).
+Its squared quadratic value has no linear term, contradicting
+the coefficient \(1\) of \(v\) on the right. Thus the rank-two
+case is impossible.
+
+This proves Theorem \ref{thm:lift}. The tangent contradiction
+itself is exactly the source mechanism, not asserted to be new.
+The new input is selecting a much smaller set of detecting pairs.
+
+\section{A quadratic lower bound on universal flag families}
+The upper construction can depend on \(B\).
+We next consider the more restricted strategy of selecting one family
+of affine pairs which works simultaneously for every cap in
+\(\AG(d,q)\). A lower bound on the family size in this strategy
+explains why the quadratic dependence on \(q\) is intrinsic to
+universal tangent detection. This is not a lower bound for each
+particular \(B\), nor for all possible cap constructions.
+
+\begin{theorem}[Universal flag lower bound]\label{thm:lower}
+Let \(d\ge2\), \(q\ge7\) be odd prime, and suppose one family
+of \(m\) affine pairs detects every planar five-subset of every cap
+in \(\AG(d,q)\). Then
+\[
+                         m\ge6q^2 .
+\]
+\end{theorem}
+\begin{proof}
+Fix any affine two-plane and identify it with \(\F_q^2\).
+Choose an anisotropic nondegenerate binary quadratic form \(R\)
+on this plane's direction space, for example
+\(R(x_1,x_2)=x_1^2-\omega x_2^2\) with \(\omega\) a nonsquare
+in \(\F_q\).
+Consider the ellipses
+\[
+ C_{c,t}=\{x\in\F_q^2:R(x-c)=t\},
+ \qquad c\in\F_q^2,\quad t\in\F_q^\times .
+\]
+Their projective conics are nonsingular and have no point
+at infinity over \(\F_q\). Each has \(q+1\) affine points
+(for instance use the surjective norm map from
+\(\F_{q^2}^\times\) to \(\F_q^\times\)).
+No three points of each ellipse are collinear. The conics
+are distinct for distinct \((c,t)\): comparing their normalized
+quadratic and linear coefficients gives the same center by
+nondegeneracy and odd characteristic, and then the same level.
+Their rational point sets are also distinct by the unique
+conic through five points. Thus we have \(q^2(q-1)\) ellipses.
+
+For one such ellipse, the chosen pairs must detect at least
+six distinct tangent points on it. Otherwise select five
+points on the ellipse containing all detected points, possible
+because it has at least eight points. This five-subset is
+itself a cap and has no detecting flag whose tangent point is
+outside the five points, contrary to the universal hypothesis.
+
+A single affine pair with nondegenerate restriction to this
+plane determines one candidate tangent point \(P_0\), its
+common zero, and one candidate tangent line \(w=0\).
+Let \(h\ne0\) be a direction of that line. Denote the
+nondegenerate polar bilinear form of \(R\) by \(B_R\).
+For the ellipse \(C_{c,t}\) to have this flag as a tangent
+at \(P_0\), it is necessary and sufficient that
+\[
+ B_R(P_0-c,h)=0,\qquad P_0-c\ne0,\qquad
+                         t=R(P_0-c).
+\]
+The first condition restricts \(P_0-c\) to a one-dimensional
+linear subspace by nondegeneracy; removing zero gives
+\(q-1\) options, and anisotropy makes the last value nonzero.
+Hence a flag is tangent to exactly \(q-1\) of these ellipses.
+Degenerate restrictions cannot detect a tangent flag and
+contribute nothing. Counting flag--ellipse tangency
+incidences, each ellipse needs at least six and each pair
+supplies at most \(q-1\), so
+\[
+ m(q-1)\ge6q^2(q-1).
+\]
+The result follows.
+\end{proof}
+This lower bound applies to the common universal-family
+strategy used in the direct coordinate construction; the
+greedy/random construction in Lemma \ref{lem:hit} may exploit
+the specific input cap. The same random incidence estimate
+can if desired be applied to all cap five-subsets in the ambient
+space (at most \(q^{5d}\)), giving a universal
+\(O(q^2d\log q)\) family. Thus the theorem identifies the
+quadratic field-size scale, without asserting sharp logarithmic
+or dimension factors.
+
+\section{Improved hypergraph lower bounds}
+We recall the precise source transfer, which uses a
+translation-free set \(A\subset\F_q\) of size \(r\).
+Their Lemma 3.3 supplies it for prime \(q\ge128r^5\),
+and explicitly for \(q=7,r=4\).
+For a parabolic cap \(S\subset\AG(D,q)\), the source's
+Proposition 3.6 and triangle obstruction give the linear
+triangle- and wicket-free hypergraphs with edge coordinates
+\[
+ E(x,s)=\{(a,x+a s):a\in A\},\qquad
+ x\in\F_q^{Dh},\quad s\in S^h ,
+\]
+using the parabolic product closure for all positive integers \(h\).
+Their vertex and edge counts are respectively
+\(r q^{Dh}\) and \(q^{Dh}|S|^h\).
+The affine-line construction is prior. We substitute the new
+\(D=d+6m\), \(|S|=M q^{4m}\), to obtain exponent
+\[
+ 1+\frac{\log_q M+4m}{d+6m}
+   =\frac53+\frac{\log_q M-2d/3}{d+6m}.
+\]
+The source padding argument (add isolated vertices between
+consecutive powers of \(q^D\)) gives the lower bound for
+every sufficiently large integer \(n\), not just this
+geometric sequence. As the numerator of the gain is positive,
+replacing \(m\) by any upper bound decreases it. This proves
+the first part of Corollary \ref{cor:main}.
+
+For the explicit all-\(r\) consequence, use the source's
+six-dimensional base cap of size \(M=q^4+q^2-1\),
+a construction of Edel and Bierbrauer \cite{EB,Edel}
+recalled in \cite[Lemma 4.2]{MN}.
+For \(q\ge7\),
+\[
+ \log_q M-4
+ =\frac{\log(1+q^{-2}-q^{-4})}{\log q}
+ \ge \frac1{3q^2\log q}.
+\]
+Indeed \(0<q^{-2}-q^{-4}<1\) and
+\(\log(1+x)\ge x/2\) on \(0\le x\le1\).
+With \(d=6\), the block bound is
+\(m\le\lceil10q^2(30\log q+1)\rceil=O(q^2\log q)\).
+There is therefore an absolute positive constant \(c_0\) with
+\[
+ \eta\ge\frac{c_0}{q^4(\log q)^2}.
+\]
+The previous exhaustive construction with \(m=q^{14}\)
+and the same \(M\) gives a gain of order \(q^{-16}/\log q\).
+The new stated gain is substantially larger as \(q\) grows.
+
+Choose a prime \(128r^5<q<256r^5\), possible by Bertrand's
+postulate. The bound becomes
+\(\eta\ge c/[r^{20}(\log(2r))^2]\) with an absolute \(c>0\).
+All parameters are fixed once \(r\) is fixed.
+For comparison, the source's stated gain with this choice of
+field and base cap is of order \(r^{-80}/\log r\).
+This is an improvement to the available guaranteed exponent
+gain, not a claim about an optimal exponent.
+
+For \(r=4,q=7,d=6\) the established \(M=2449\) cap
+has a coordinate-family bound
+\(m_{\rm proj}=15\cdot49\cdot8=5880\).
+Thus \(d+6m_{\rm proj}=35286\), giving the exact lower-bound gain
+in Corollary \ref{cor:main}. The source's exhaustive list
+has \(7^{14}=678223072849\) blocks. This illustration uses only
+exact integer block counts; no numeric approximations or finite
+searches are needed for the proof.
+
+\section*{Scope and prior work}
+The direct cap-to-wicket-free hypergraph construction of
+M\'oricz--Nagy, its translation-free labels, parabolic product
+closure and geometric obstruction, and their first strictly
+positive gain above \(5/3\) are prior. We also credit
+F\"uhrer--Solymosi \cite{FS}, who use ordinary caps for the wicket
+over \(\F_3\), and Vajpeyi \cite{Vajpeyi}, whose norm-graph
+construction is adjacent to the paraboloid mechanism.
+The ordinary cap constructions and density improvements
+of Edel--Bierbrauer and Elsholtz--Lipnik \cite{EB,Edel,EL}
+are independent prior results; any stronger cap
+compatible with the hypotheses can be plugged into our
+formula. In particular Elsholtz--Lipnik improve ordinary
+affine caps at certain small primes, not the sparse tangent
+selection proved here. Our contribution is the sparse
+selection of the original tangent blocks, the universal
+flag lower bound and the consequent uniform numerical
+improvement. The original cap-based exponent above \(5/3\),
+the \((9,5)\) problem and the Gowers--Long upper-bound
+conjecture are not claimed as solved here beyond the source's
+existing results.
+
+\begin{thebibliography}{99}
+\bibitem{MN} B. M\'oricz and Z. L. Nagy, Linear hypergraphs without
+triangles and wickets via finite geometry,
+\href{https://arxiv.org/abs/2612.50041v1}{arXiv:2612.50041v1},
+December 31, 2026; Theorems 1.4, 1.7, 1.8, Lemmas 2.5,
+3.3, 3.5, 4.1, 4.2 and Propositions 3.6, 3.7.
+\bibitem{FS} J. F\"uhrer and J. Solymosi, Caps and wickets,
+Discrete Math. 348 (2025), 114334.
+\bibitem{EB} Y. Edel and J. Bierbrauer, Recursive constructions
+for large caps, Bull. Belg. Math. Soc. Simon Stevin 6 (1999),
+249--258.
+\bibitem{Edel} Y. Edel, Extensions of generalized product caps,
+Des. Codes Cryptogr. 31 (2004), 5--14.
+\bibitem{EL} C. Elsholtz and G. F. Lipnik, Exponentially larger
+affine and projective caps, Mathematika 69 (2023), 232--249,
+\href{https://arxiv.org/abs/2211.09772}{arXiv:2211.09772}.
+\bibitem{Vajpeyi} V. Vajpeyi, Extremal bounds for the Gowers--Long
+problem through norm graphs,
+\href{https://arxiv.org/abs/2612.42094}{arXiv:2612.42094}.
+\end{thebibliography}
+\end{document}
