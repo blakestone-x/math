@@ -1,0 +1,15 @@
+import RealBlockClassifications
+#print axioms HornPatterns.RealEntries
+#print axioms HornPatterns.rational_real_entries
+#print axioms HornPatterns.real_symm_iff_hermitian
+#print axioms HornPatterns.real_family_block_symm
+#print axioms HornPatterns.UniversalRealPSD
+#print axioms HornPatterns.UniversalRealExactPD
+#print axioms HornPatterns.UniversalRealSymmetricPSD
+#print axioms HornPatterns.UniversalRealSymmetricExactPD
+#print axioms HornPatterns.full_real_relaxed_directed
+#print axioms HornPatterns.full_real_exactPD_directed
+#print axioms HornPatterns.full_real_symmetric_relaxed
+#print axioms HornPatterns.full_real_symmetric_exactPD
+#print axioms HornPatterns.rational_witness_directed_real_blocks
+#print axioms HornPatterns.rational_witness_hermitian_real_symmetric
