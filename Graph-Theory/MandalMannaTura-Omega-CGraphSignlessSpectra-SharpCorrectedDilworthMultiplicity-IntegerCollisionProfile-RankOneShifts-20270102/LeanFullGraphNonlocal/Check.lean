@@ -1,0 +1,22 @@
+import FullGraphNonlocal
+#print axioms CGraphFull.same_degree
+#print axioms CGraphFull.adjacency_row_diff
+#print axioms CGraphFull.adjacency_diff
+#print axioms CGraphFull.shifted_diff
+#print axioms CGraphFull.same_cell_large
+#print axioms CGraphFull.nonlocal_constant
+#print axioms CGraphFull.lift_injective
+#print axioms CGraphFull.lift_restrict
+#print axioms CGraphFull.kernel_iff_eigen
+#print axioms CGraphFull.quotient_restrict_eigen
+#print axioms CGraphFull.graph_lift_eigen
+#print axioms CGraphFull.full_nonlocal_bound
+#print axioms CGraphFull.full_noninteger_simple
+#print axioms CGraphDistance.nonedge_common
+#print axioms CGraphDistance.dist_nonedge
+#print axioms CGraphDistance.dist_identity
+#print axioms CGraphDistance.transmission_identity
+#print axioms CGraphDistance.DQ_identity
+#print axioms CGraphDistance.DQ_local_eq
+#print axioms CGraphDistance.DQ_ker_reflect
+#print axioms CGraphDistance.DQ_nonlocal_bound
