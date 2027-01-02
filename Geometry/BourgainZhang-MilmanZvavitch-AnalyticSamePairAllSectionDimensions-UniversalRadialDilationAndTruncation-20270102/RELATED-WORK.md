@@ -1,0 +1,3 @@
+# Related-work clarification
+
+A further relevant primary source is Artem Zvavitch, *Simultaneous Busemann–Petty and Shephard Volume Comparisons*, [arXiv:2608.29505v1](https://arxiv.org/html/2608.29505v1), August 30, 2026, Theorem 1.1 and §§3.1–3.4. That work explicitly uses a near-cylinder and a two-point signed meridian variation, together with a homothetic contraction, to control ordinary hyperplane sections and projections simultaneously. The related cylinder and truncated-kernel technique is prior. Its comparison concerns undilated Lebesgue volume, not all radial truncations or Gaussian dilates. Our three angular rings and finite radial sign/concavity comparison are the distinct mechanism and scope. No simultaneous projection comparison is asserted here.
