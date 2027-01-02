@@ -16,3 +16,6 @@ The three-equal-quadratic example exhibits a parity obstruction to an integer si
 [Paper](paper.pdf) · [Source](paper.tex) · [Verification](VERIFICATION.md) · [Exact diagnostic](check.py)
 
 Scope: arbitrary coupled transverse cyclic fields, actual inertia independent of transverse variables, split tiled formal grids and finite-depth modifications; internal mathematical audits. No claim of original-degree sufficiency for arbitrary coupled arrays without a signed lift, optimal amplification, global module equivalence, or external peer review.
+
+
+**Subsequent exact refinement:** [Original-degree raw and tame actual signed-orbit criterion](Original-Degree-Exact-Raw-And-Tame-Actual-Signed-Orbit-Criterion/paper.pdf). The preceding paragraph's open actual-order obstruction is now proved within the precise tame split-inertial one-base-level grid class; the diagonal example's minimum amplification is two, and prime simplex-code families have exact unbounded minimum amplification. General wild and nonsplit actual scope is not asserted in this companion.
