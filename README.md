@@ -36,7 +36,9 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Convex and discrete geometry
 
-- **Latała–Nayar: Hilbert-space p-summing extremality.** In every real dimension at least two, Hilbert space fails to maximize the absolute p-summing norm for every non-even p > 2. Smooth norms arbitrarily close to Euclidean supply counterexamples through harmonic kernels; the full problem for even p ≥ 6 remains open. [Paper](Geometry/LatalaNayar-HilbertPSummingExtremality-NegativeEveryNonEvenExponentAllDimensions-HarmonicKernel-20270102/paper.pdf)
+- **Constant-density intersection Minkowski problems** (Meng–Xi–Yang–Zhang, 2026). In all section dimensions, the ball and a nonball have exactly the same ordinary or cone intersection measure above explicit thresholds. A smooth chord-measure branch bifurcates at the exact degree-two crossing. [Paper](Geometry/MengXiYangZhang-IntersectionMinkowski-ConstantDensitySymmetryBreaking-AllSectionDimensions-ChordBifurcation-20270102/paper.pdf)
+
+- **Latała–Nayar: Hilbert-space p-summing extremality.** In every real dimension at least two, Hilbert space fails to maximize the absolute p-summing norm for every non-even p > 2. Smooth norms arbitrarily close to Euclidean supply counterexamples through harmonic kernels; the full problem for even p ≥ 6 remains open. [Real proof](Geometry/LatalaNayar-HilbertPSummingExtremality-NegativeEveryNonEvenExponentAllDimensions-HarmonicKernel-20270102/paper.pdf) · [Complex analogue](Geometry/LatalaNayar-ComplexHilbertPSummingExtremality-NonEvenExponents-ProjectiveLaguerreKernel-20270102/paper.pdf)
 
 - **Centro-section Minkowski problem** (Cai–Leng–Wu–Xi). Optimal all-real ellipsoid section moments, for arbitrary semiaxes, all dimensions and logarithmic transitions; these give sharp strict variational mass thresholds and improved existence conditions. [Paper](Geometry/CaiLengWuXi-CentroSectionEllipsoid-OptimalAllRealAnisotropicEstimates-SharpVariationalMassThresholds-20270102/paper.pdf) · [Critical variational boundary](Geometry/CaiLengWuXi-CentroSectionEllipsoid-CriticalVariationalBoundary-ExactSingleSubspacePotentialCriterion-20270102/paper.pdf)
 
@@ -60,6 +62,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Analysis, PDE and mathematical physics
 
+- **Quantum magic typicality and stabilizer geometry** (Liu–Liu, 2026). Closes the logarithmic gaps in the stabilizer polytope volume radius and magic threshold with exact leading constants: for n qubits, d=2ⁿ, the random-environment transition is at d²/(n² ln 2). A truncated exponential tilt supplies the proof. [Paper](Mathematical-Physics/LiuLiu-StabilizerPolytope-SharpGaussianGaugeVolumeRadius-MagicTypicalityExactLeadingThreshold-TruncatedExponentialTilt-20270102/paper.pdf)
+
 - **Quantum zero-error distillation and min-Rains bounds.** For tensor-Pauli Bell supports, all 65,535 nonempty local-dimension-four supports have coincident SDP values. A twenty-state support in local dimension eight has strict regularized gap, with exact rates log₂(11/10) and log₂(8/7); the gap persists in higher powers of two. [Paper](Mathematical-Physics/WangDuan-ZhuWang-QubitPauliLattice-SharpLocalDimensionBoundary-QuquartCompleteClassification-OctitExactRegularizedMinRainsGap-20270102/paper.pdf) · [Exact arithmetic](Mathematical-Physics/WangDuan-ZhuWang-QubitPauliLattice-SharpLocalDimensionBoundary-QuquartCompleteClassification-OctitExactRegularizedMinRainsGap-20270102/exact_replay.py)
 
 - **Imaginary-ball Schrödinger spectrum** (Cuenin–Frank; Bögli–Petpradittha). The fixed imaginary ball has exact leading eigenvalue radius 1/4 in the natural scaling, with an explicit Beta-product coefficient for the subcritical weighted eigenvalue asymptotic. [Radius and sharp logarithmic order](Mathematical-Physics/CueninFrank-BogliPetpradittha-ImaginaryBall-ExactAllAngularSpectralRadiusAndSubcriticalLogarithmicAsymptoticOrder-20270102/paper.pdf) · [Exact weighted coefficient](Mathematical-Physics/CueninFrank-BogliPetpradittha-ImaginaryBall-ExactSubcriticalWeightedEigenvalueAsymptotic-BetaConstant-20270102/paper.pdf)
@@ -77,6 +81,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Quantum ping-pong** (Soffer, 2024). A nonnegative time-dependent potential can support a localized state even though no frozen Hamiltonian has a bound state. [Paper](Mathematical-Physics/Soffer-Liu-QuantumPingPong-PositiveTimeDependentPotential-NoFrozenBoundStates-ExactLocalizedSolution-AllDimensionsCoulombTail-20270101/paper.pdf)
 
 ### Number theory
+
+- **Erdős #858 rough-divisibility stability.** Generalizes the previously solved extremal constant to every fixed roughness power γ ≥ 1, with an exact eventual frontier, sharp square-root stability and a limiting size law for all near-optimal antichains. [Paper](Number-Theory/ChojeckiPajo-Erdos858-RoughDivisibilityPowerThresholds-SharpExtremalFrontierAndStability-20270102/paper.pdf)
 
 - **Fractional logarithmic divisor gaps** (Mendes France–Tenenbaum, Ford–Koukoulopoulos). Exact sharp mean orders for every fixed nonzero prime shift, including boundedness at the critical transition. For prime predecessors, finite limiting means follow under the stated Poisson–Dirichlet input. [Paper](Number-Theory/FordKoukoulopoulos-MendesFranceTenenbaum-ShiftedPrimeLogDivisorFractionalGaps-ExactMeanOrders-ConditionalPDLimit-MixedMomentTransfer-20270102/paper.pdf)
 
@@ -121,7 +127,7 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Linear algebra and numerical analysis
 
-- **Schatten Hlawka constants** (Audenaert–Kittaneh). The optimal dimension-independent constants grow linearly as p → ∞; the earlier matching lower-bound construction is credited. [Paper](Numerical-Analysis/AudenaertKittaneh-EsaLee-SchattenHlawkaConstants-SharpLinearLargeExponentGrowth-BregmanEndpoint-MI25-20270102/paper.pdf)
+- **Schatten Hlawka constants** (Audenaert–Kittaneh). The optimal dimension-independent constants grow linearly as p → ∞; the earlier matching lower-bound construction is credited. [Paper](Numerical-Analysis/AudenaertKittaneh-EsaLee-SchattenHlawkaConstants-SharpLinearLargeExponentGrowth-BregmanEndpoint-MI25-20270102/paper.pdf) · [Uniform two-Hilbert-block bounds](Numerical-Analysis/AudenaertKittaneh-Eriksson-EsaLee-TwoHilbertBlockSchattenHlawka-UniformOperatorEndpointBound-AllBlockDimensions-20270102/paper.pdf)
 
 - **Schatten Schur multipliers** (Arhancet–González-Pérez, MI48). Fixed-size multipliers need arbitrarily late amplification levels to attain prescribed accuracy uniformly; the necessary level grows at least polynomially in inverse tolerance. [Quantitative lower bound](Numerical-Analysis/ArhancetGonzalezPerez-SchattenSchurMultipliers-FixedSizeQuantitativeUniformApproximation-LowerPolynomialTolerance-Q95-20270102/paper.pdf)
 
