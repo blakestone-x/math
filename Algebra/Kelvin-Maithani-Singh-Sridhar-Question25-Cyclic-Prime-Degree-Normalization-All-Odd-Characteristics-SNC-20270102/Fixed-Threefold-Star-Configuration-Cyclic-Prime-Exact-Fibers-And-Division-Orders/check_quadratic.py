@@ -132,5 +132,55 @@ for j in range(nc):
         if a:rows[k]=[sub(x,M[a][y]) for x,y in zip(rows[k],rows[i])]
     piv.append(j);i+=1
 assert all(not row[-1] for row in rows[i:])
-print(f"PASS: full quadratic G lift congruence system over GF({q}) solved exactly; {len(rows)} equations, {nc} coefficients, rank {len(piv)}, no inconsistent row.")
-
+# Back solve with free variables zero, then verify all lifted syzygy factor identities.
+sol=[0]*nc
+for row,j in reversed(list(zip(rows[:i],piv))):
+    acc=row[-1]
+    for k in range(j+1,nc):
+        acc=sub(acc,M[row[k]][sol[k]])
+    sol[j]=acc
+C={e:c for e,c in zip(mons,sol) if c}
+B={}
+for ls,c in Bterms:B=polyadd(B,polyscale(prodpoly([linpoly(v) for v in ls]),c))
+Ga=[prodpoly([linpoly(L[j]) for j in range(nlines) if j!=a]) for a in range(nlines)]
+Ba=[]
+for a in range(nlines):
+    v={}
+    for i,(c,d) in enumerate(pairs):
+        j=next(j for j in (c,d) if j!=a)
+        alpha=lin_in(L[j],basis[i])[0]
+        Yi=[Bi[1] for k,Bi in enumerate(basis) if k!=i]
+        factors=[basis[i][2]]+Yi+[L[k] for k in range(nlines) if k not in (a,j)]
+        v=polyadd(v,polyscale(prodpoly([linpoly(x) for x in factors]),neg[alpha]))
+    Ba.append(v)
+def transform(poly,Bi):
+    if not poly:return {}
+    powers=[]
+    maxdeg=max(sum(e) for e in poly)
+    for e in E:
+        Lp=linpoly(lin_in(e,Bi)); P=[one]
+        for _ in range(maxdeg):P.append(polymul(P[-1],Lp))
+        powers.append(P)
+    out={}
+    for (a,b,c),v in poly.items():
+        u=polymul(polymul(powers[0][a],powers[1][b]),powers[2][c])
+        out=polyadd(out,polyscale(u,v))
+    return out
+def divisible_y(poly,Bi,n):
+    return all(e[1]>=n for e,c in transform(poly,Bi).items() if c)
+checks=0
+for a in range(nlines):
+    La=linpoly(L[a])
+    twice=polyscale(polymul(La,Ba[a]),2)
+    D=polyadd(twice,polyscale(B,neg[1]))
+    # T coefficient of E is G_a*D; constant after subtracting Y H Q_a is:
+    E0=polyadd(polyadd(polyscale(polymul(La,polymul(Ba[a],Ba[a])),neg[1]),
+                     polymul(B,Ba[a])),polyscale(polymul(Ga[a],C),neg[1]))
+    for Bi in basis:
+        assert divisible_y(D,Bi,1);checks+=1
+        assert divisible_y(E0,Bi,2);checks+=1
+    for b in range(a):
+        odd=polyadd(polymul(La,Ba[a]),polyscale(polymul(linpoly(L[b]),Ba[b]),neg[1]))
+        for Bi in basis:
+            assert divisible_y(odd,Bi,1);checks+=1
+print(f"PASS: full quadratic G lift over GF({q}) solved exactly; {len(rows)} equations, {nc} coefficients, rank {len(piv)}, no inconsistent row; {checks} exact lifted factor-identity checks.")

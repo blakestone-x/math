@@ -93,7 +93,7 @@ for p in (3,5,7,11):
 # Exact fixed-threefold symbolic generator/Betti counts and sigma weight threshold.
 for p in (3,5,7,11,17,31):
     h=(p-1)//2
-    for s in range(4,101):
+    for s in range(3,101):
         r=s*(s-1)//2; W=(p+1)*r-1
         weights=[]; syz=[]
         for m in range(p-1):
@@ -105,7 +105,7 @@ for p in (3,5,7,11,17,31):
         assert 1+len(weights)==1+s*h*h+h;count+=1
         assert len(syz)==s*h*h-h;count+=1
         assert all((g-W)%(s-2)==0 for g in weights);count+=1
-        assert all((g-W)%(s-2)==1 for g in syz);count+=1
+        assert all((g-W-1)%(s-2)==0 for g in syz);count+=1
         assert 2*W>max(weights);count+=1
         if s>=p+2:
             assert all(ell%(s-2) for ell in range(1,p));count+=1
