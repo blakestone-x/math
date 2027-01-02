@@ -1,0 +1,15 @@
+// Standalone exact checks for both independent counting reductions.
+const F=[0n,1n];for(let j=2;j<=70;j++)F.push(F[j-1]+F[j-2]);
+function matchingLists(n,E,cb){function rec(i,mask,sel){if(i===E.length){cb(sel,mask);return}rec(i+1,mask,sel);let [a,b]=E[i],x=(1n<<BigInt(a))|(1n<<BigInt(b));if(!(mask&x))rec(i+1,mask|x,sel.concat(i))}rec(0,0n,[])}
+function disconnected(n,E,sel){let skip=new Set(sel),p=Array.from({length:n},(_,i)=>i),find=x=>p[x]===x?x:find(p[x]);for(let j=0;j<E.length;j++)if(!skip.has(j)){let [a,b]=E[j];p[find(a)]=find(b)}return p.some((_,i)=>find(i)!==find(0))}
+function counts(n,E,h=0){let M=0n,D=0n,A=0n;matchingLists(n,E,(sel,mask)=>{M++;if(disconnected(n,E,sel))D++;if(!(mask>>BigInt(h)&1n))A++});return {M,D,A}}
+function path(L){return Array.from({length:L},(_,i)=>[i,i+1])}
+function cycle(L){return Array.from({length:L},(_,i)=>[i,(i+1)%L])}
+let pc=0,mc=0,bc=0,gc=0;
+for(let L=1;L<=14;L++){let a=0n,b=0n;for(let m=0;m<1<<L;m++)if(!(m&(m<<1))){let z=m,k=0;while(z){z&=z-1;k++}if(k%2)b++;else a++}if(a+b!==F[L+2])throw Error('path total');if(L%6===2&&(a!==(F[L+2]-1n)/2n||b!==(F[L+2]+1n)/2n))throw Error('spin parity');let v=[0n,0n,0n,0n];matchingLists(L+1,path(L),(_,mask)=>{let a=Number(mask&1n),b=Number(mask>>BigInt(L)&1n);v[a+2*b]++});let pred=[F[L],F[L+1]-F[L],F[L+1]-F[L],F[L+2]-2n*F[L+1]+F[L]];if(v.some((x,i)=>x!==pred[i]))throw Error('match flag');pc++}
+for(let ext=0;ext<8;ext++)for(let col=0;col<32;col++){let E=[];for(let i=0;i<2;i++)for(let j=2;j<5;j++)E.push([i,j]);let d=Array(5).fill(0);for(let [i,j] of E)if((col>>i&1)!==(col>>j&1)){d[i]++;d[j]++}for(let j=0;j<3;j++)if((col>>(j+2)&1)!==(ext>>j&1))d[j+2]++;if(d.every(x=>x<=1)!==(col===0||col===31))throw Error('gadget');gc++}
+for(let n of [4,6,8])for(let h=0;h<n;h++)for(let J of [4,6]){let E=cycle(n),T=cycle(J),h0=counts(n,E,h),j0=counts(J,T,0),G=E.concat(T.map(([a,b])=>[a+n,b+n]),[[h,n+J],[n+J,n]]),actual=counts(n+J+1,G).D,pred=h0.D*(j0.M-j0.D)+h0.M*(j0.D+j0.A)+h0.A*j0.M;if(actual!==pred)throw Error('bridge');bc++}
+function subdiv(n,E,L){let H=[],N=n;for(let [a,b] of E){let prev=a;for(let i=1;i<L;i++){H.push([prev,N]);prev=N++}H.push([prev,b])}return [N,H]}
+function poly(n,E,L){let v=[F[L],F[L+1]-F[L],F[L+1]-F[L],F[L+2]-2n*F[L+1]+F[L]],z=0n;function rec(i,mask,c){if(i===E.length){z+=c;return}let [a,b]=E[i];for(let f=0;f<4;f++){let x=((f&1)?1n<<BigInt(a):0n)|((f&2)?1n<<BigInt(b):0n);if(!(mask&x)&&v[f])rec(i+1,mask|x,c*v[f])}}rec(0,0n,1n);return z}
+for(let E of [[[0,1]],[[0,1],[1,2]],[[0,1],[1,2],[2,0]],[[0,1],[1,2],[2,3],[3,0]],[[0,1],[1,2],[1,3]]]){let n=1+Math.max(...E.flat());for(let L=1;L<=5;L++){let [N,H]=subdiv(n,E,L);let a=counts(N,H).M,b=poly(n,E,L);if(a!==b)throw Error('multilinearity');mc++}}
+console.log('PASS', {pathFlags:pc,monochromeGadget:gc,bridgeCounts:bc,multilinear:mc});
