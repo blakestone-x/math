@@ -4,8 +4,18 @@
 
 Open mathematical problems, new theorems, counterexamples, proof mechanisms, and connections across mathematics and mathematical physics. The work combines research exploration, exact computation, adversarial proof checking, and formal mathematics.
 
-[Latest research](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Research programs](RESEARCH-PROGRAMS.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
+[Latest research](RESEARCH-HIGHLIGHTS-2027-01-02.md) · [January 1 highlights](RESEARCH-HIGHLIGHTS-2027-01-01.md) · [Research programs](RESEARCH-PROGRAMS.md) · [Selected research](#selected-research) · [Ranked catalog](TOP-RESULTS.md) · [All research](RESEARCH-CATALOG.md) · [Recent releases](RELEASE-INDEX.md) · [Kelvin research index](KELVIN-RESEARCH-INDEX.md)
 
+
+## Selected discoveries — January 2, 2027
+
+- **[Complete singular Grushin control phase (2015/2026)](Analysis/Morancey-LissyLourme-Vanlaere-TransmittingSingularGrushin-ExactOneSidedStripNullControlPhase-20270102/README.md)** — For the original transmitting interior-singularity model, all real degeneracy exponents on one-sided strips: all positive times, strict critical threshold, or no finite time.
+- **[Sharp nonsymmetric Blaschke–Santaló stability (2009)](Geometry/BoroczkyBallIvaki-Faifman-SharpBlaschkeSantaloStability-UniformSmallRadiusFunkMaximum-20270102/paper.pdf)** — Optimal ellipsoid approximation in every dimension; the three-dimensional logarithmic correction is necessary. Also resolves Faifman’s geometric Funk maximization for uniformly small radii.
+- **[Rational-plane Tutte complexity (2023)](Graph-Theory/MannensNederlofJaffkeJansen-TuttePolynomial-TwinCoverFullFPT-RationalPlaneSingleSuperexponentialPhase-20270102/paper.pdf)** — Exact single- versus superexponential parameterized phase under deterministic ETH, with a full graphic Tutte polynomial algorithm at bounded twin cover.
+- **[Helffer–Robert–Wang nonlinear spectral conjecture (2003)](Mathematical-Physics/HelfferRobertWang-AboudRobert-PositiveEllipticPolynomialPencil-OddDimensions-FullNonlinearEigenvalueCountingOrder-20270102/paper.pdf)** — Full characteristic counting order in every odd dimension at least three, with anisotropic and higher even-power extensions; principal parity obstruction identified.
+- **[Sharp nonpolar Petty stability, extending OpenAI family 088](Geometry/PettyOAI088-NonpolarProjectionVolume-SharpAffineIsoperimetricStability-AllDimensions-20270102/paper.pdf)** — Quantitative polar/nonpolar deficit equivalence and sharp Banach–Mazur rates, using the recent qualitative ellipsoid theorem as input.
+
+[More discoveries and formalizations from January 2](RESEARCH-HIGHLIGHTS-2027-01-02.md).
 
 ## Kelvin audited frontier additions — January 2, 2027, 01:35 UTC
 
