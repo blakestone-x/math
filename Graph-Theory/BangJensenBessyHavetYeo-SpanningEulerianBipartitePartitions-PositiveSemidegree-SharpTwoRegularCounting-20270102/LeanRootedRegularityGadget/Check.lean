@@ -1,0 +1,19 @@
+import Gadget
+#print axioms PositiveEuler.crossing_one
+#print axioms PositiveEuler.crossing_append
+#print axioms PositiveEuler.crossing_cons
+#print axioms PositiveEuler.bit_from_crossing
+#print axioms PositiveEuler.bit_equal_from_crossing
+#print axioms PositiveEuler.local_one_iff
+#print axioms PositiveEuler.local_two_iff
+#print axioms PositiveEuler.local_row_two
+#print axioms PositiveEuler.crossing_nil
+#print axioms PositiveEuler.gadget_degrees
+#print axioms PositiveEuler.bits_injective
+#print axioms PositiveEuler.bits_le_one
+#print axioms PositiveEuler.gadget_nonroot_unique
+#print axioms PositiveEuler.gadgetColor_nonroot
+#print axioms PositiveEuler.gadgetColor_root_no_crossing
+#print axioms PositiveEuler.gadgetColor_root
+#print axioms PositiveEuler.gadget_unique_extension
+#print axioms PositiveEuler.bits_double
