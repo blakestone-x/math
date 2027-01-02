@@ -1,0 +1,7 @@
+# Literal joint equivalence and disconnected original witnesses
+
+This companion completes the exact joint-equivalence formulation of Theorem 1 in the [source manuscript](https://github.com/blakestone-x/math/tree/127e0efc45e0e7a0c034e787cded5ea4f8631090/Graph-Theory/AllemChenTura-WangHuang-MannaMandalTura-RegularCographSpectralDetermination-Negative-SimultaneousEightMatrixExponentialMateFibers-20270102). It imports `LeanExactRegularCounterexample`, exact source manifest SHA256 `67bcc26d8b7e8e953ad26b4e6b5e7af24b100b5a5e4b4957f0ac72c304c46b7e`, and proves the actual all-ones vector fixed by rational U, exact diagonal degree matrices (14I and 33I), their simultaneous conjugacy, component-label preservation along walks and disconnection of both original graphs.
+
+The final theorem `joint_equivalence_both` is the literal UᵀU=I, U1=1, adjacency conjugacy and degree conjugacy for both original and complementary graphs. Together with the baseline's `counterexample`, all assertions of the finite connected and disconnected witness in Theorem 1 are formalized. No claim is made here about the general typical exponentially many mates theorem.
+
+Build on Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh`. Set BASELINE_DIR only if the exact baseline is not at the adjacent default directory. This checks both source manifests and rebuilds the 59 baseline and 8 new declarations, then independently imports and compares both exact reports.
