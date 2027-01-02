@@ -1,0 +1,9 @@
+# Verification record
+
+- Candidate proof: frozen 24,315-byte note, January 2, 2027, then root and two independent cold mathematical audits (coupled and surface) passed.
+- Exact source staged separately for final fidelity review, PDF compile and publication by root. A successful LaTeX compile is not claimed here.
+- Exact Python diagnostic executed: exit code 0; 400 signed dependent-pattern systems, 94,312 table cells, 643,061 marginal entries and two explicit dependent quaternion tables. This is arithmetic verification, not a computational proof of existence.
+- Mathematical checks: semilocal signed-to-actual projectivity, finite-resolution Azumaya generic rank, exact finite-length patched curve overorders/bimodules, product completion and projectivity descent, standard-column multiplicity, arbitrary complementary index interaction decomposition, and dependent quaternion norm obstruction.
+- Canonical prior gate: main 86a65b7e025c2cbb001e3ed6db6022f649f80d15 at research start; prior one-curve 79ded7f166721b4a9f3826b95440663a4d38bc37; maximal-independent-index theorem 1c9bb0744c97c66f735f01cc03a803326e104eda. Rolling Oct 4, 2026–Jan 2, 2027 and older primary searches found no exact matching dependent-index theorem. Priority and external peer review remain provisional.
+
+Final integrator receipt: two cold independent audits (coupled and surface) and root PASS, final fidelity both source and coupled PASS against exact 24,461-byte source. Source SHA256 f331bc0b879fce4e1b6a0f41d8b0fcfc4057fa7833ac4423644b7946bf704117, PDF a357a0bed4b5725cde33d995fdcdf066bedaba9174d224c8ac7894be08425bed. Seven pages compiled and visually inspected; only underfull bibliography lines. Root independent Python replay exact byte match; repeat rolling and older literature screening found related classical Azumaya/hereditary projectivity, no matching unrestricted residue-marginal theorem. External priority provisional.
