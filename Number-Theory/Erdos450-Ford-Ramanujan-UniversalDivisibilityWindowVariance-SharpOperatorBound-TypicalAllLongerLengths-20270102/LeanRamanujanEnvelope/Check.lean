@@ -1,0 +1,23 @@
+import RamanujanBound
+#print axioms DivisorWindow.ramOne_eq
+#print axioms DivisorWindow.class_char_sum
+#print axioms DivisorWindow.class_char_sum_div
+#print axioms DivisorWindow.sum_ramOne
+#print axioms DivisorWindow.ramOne_moebius
+#print axioms DivisorWindow.ramOne_abs
+#print axioms DivisorWindow.sum_surjective_group
+#print axioms DivisorWindow.ramSum_unit
+#print axioms DivisorWindow.ramSum_gcd
+#print axioms DivisorWindow.chi_unit_reduce
+#print axioms DivisorWindow.ramSum_reduced
+#print axioms DivisorWindow.ramSum_divisor
+#print axioms DivisorWindow.ramSum_exact
+#print axioms DivisorWindow.ramSum_bound
+#print axioms DivisorWindow.raw_unit_double
+#print axioms DivisorWindow.ramSum_zero
+#print axioms DivisorWindow.gcd_neg
+#print axioms DivisorWindow.small_difference_gcd
+#print axioms DivisorWindow.denominator_large
+#print axioms DivisorWindow.primitive_large_bound
+#print axioms DivisorWindow.primitive_uniform
+#print axioms DivisorWindow.universal_from_totient_envelope
