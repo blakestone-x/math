@@ -1,3 +1,20 @@
+## Frontier update — January 2, 2027, 00:40 UTC
+
+Priority shortlist of genuinely remaining targets, not claims of solutions; retained ranked inventory below. Fresh direct source/canonical/90-day and older gate before any assignment. The prior Nagel candidate is retired after exact Fathom overlap; Park–Xiao critical all-path arithmetic companion is complete and supercritical renewal is prior.
+
+1. Common-temperature stationary ergodic Langevin friction-clock spectral response: mathematical dual pass for exact Stieltjes law, inverse identification, finite/countable torus realizations and arbitrary slow endpoints; prepare pooled final only after refreshed exact priors and fidelity. Common-temperature diffusion formula and monotonicity of earlier models are prior.
+2. Independent-bath all-ratio thermodynamic work/heat/kinetic endpoint law: frozen candidate, independent derivation agrees. Stationary phase-linked endpoint energy can fail to converge; independent initialization is different. Recheck skipped canonical categories, source and older stochastic thermodynamics; final mathematical gate before any public claim.
+3. Chen minimally k-extendable nonbipartite minimum degree, high-order branch n≥4k+12. Seek new structural matching obstruction, not case counts alone.
+4. Conti–Maggi embedded phase: necessity η³ vs sufficiency η⁴ gap; no repeat free Pareto.
+5. Seoane–Sepúlveda rank-three parity: higher relation-kernel argument required, no duplicate finite reductions.
+6. Qu unrestricted rank-two degree frontier beyond existing 5/3 (verify current scope anew).
+7. Freeman seven-vertex maximal area: nonantipodal and narrow-gap branch; global proof remains open.
+8. Emde–Boas homocyclic rank-three compensation for unmatched residual (no redundant matching cases).
+9. Fixed-K PPS nonrigid and unoriented positive-definite metric embedding; no repeat oriented or rigid theorem.
+10. Arbitrary irregular Fourier weights: beyond exact reverse modulus and linear forward classification, nonlinear sharp forward modulus remains a possible major target, only after new source and general approach.
+
+Do not count standard methods, previously solved claims, or unpublished candidates as new results. Published #1356–1363 and five nested companions are not reopened absent a distinct mathematically significant gap.
+
 ## Frontier update — January 1, 2027, 23:46 UTC
 
 Only previously unproved scopes remain. This shortlist complements the retained >50 ranked inventory; order is action priority, not confidence or prestige.

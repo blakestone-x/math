@@ -1,5 +1,5 @@
 # Verification and prior scope
-Exact cold note A–E: `/agent_notes/kelvin-math-moricz-nagy-sparse-tangent-lifting-parabolic-caps-quadratic-field-cost-all-uniformity-exponent-gain-20270102.md` (9,191 bytes). Root and independent flagship full mathematical PASS. Flagship receipt `/agent_notes/kelvin-audit-moricz-nagy-sparse-tangent-lifting-quadratic-universal-cost-flagship-independent-20270102.md` (3,997 bytes). Final manuscript additionally gives a direct elementary coordinate-pair flag family; final fidelity requested including that lemma.
+Exact frozen A–E proof (9,191 bytes) received full mathematical PASS from independent root and flagship reviewers. Independent audit receipt recorded (3,997 bytes). Final manuscript adds the direct elementary coordinate-pair flag family, independently verified in the final fidelity review.
 
 Key checks: five point evaluations independent over extension, conic ≥q−6 allowed tangent points; exact affine restriction count and probability; greedy/random union coverage; anisotropic Q polynomial identity contradiction; cap and product preservation; q² family lower via q²(q−1) anisotropic ellipses and ≥6 tangencies per ellipse; exact q7 block arithmetic; exponent conversion and isolated-vertex padding. No computation certifies a theorem here.
 

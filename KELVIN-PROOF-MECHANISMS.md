@@ -465,3 +465,28 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 - **All-subset join layercake and capacity:** maximal own-type convex join facets via exact weighted sign averaging, then layercake plus simplex/polygon extremizers; quantitative deficit separates radial and shape losses. Reuse only for genuine different geometry. [#1334](Geometry/Kelvin-Medgyes-Geometric-Join-Factor-Quotient-Exact-Volume-Product-Arbitrary-Flat-Polygons-Uniqueness-20270101/README.md).
 - **Dyadic harmonic multipliers:** use weighted spherical-coordinate normal approximation and Gamma Mellin coefficients to identify a nonconstant log phase; use bounded-kernel Funk–Hecke moments and upper semicontinuity to classify extremizing measures. Classical techniques and source Haar optimum prior; [#1354](Functional-Analysis/Kelvin-Albuquerque-Raposo-Santos-Dyadic-Pietsch-Logperiodic-High-Dimensional-Optimal-Measures-20270101/README.md).
 - **True killed form and varying Laplace family:** interior distance-cutoff positively truncated and mollified in the true part-form closure; critical resolvent approximation drives heat loss, with Helly and Laplace uniqueness uniformly along moving index paths. No substitution of zero-a.e.-outside space or new generic Tauberian claim. [#1355](Probability/Kelvin-Park-Xiao-Rough-Domain-Killed-Stable-Critical-Heat-Truncated-Perimeter-All-Moving-Indices-20270101/README.md).
+
+
+## STH-01 — Sparse universal hitting replaces exhaustive product blocks
+
+**Verified use:** [Móricz–Nagy tangent lift](Finite-Geometry/Kelvin-Moricz-Nagy-Sparse-Tangent-Lifting-Quadratic-Field-Cost-Hypergraph-Exponent-20270102/README.md). Map geometric obstruction to a finite test universe; compute exact detecting probability and greedy hitting size. Compare an explicit deterministic coordinate family and incidence-count lower for the same universal method. The source's tangent-lift construction and first >5/3 gain are credited. New bound replaces q^(2d+2) blocks by O(q² d log q); the lower bound is not for all possible geometric lifts.
+
+**Failure mode:** pair success events must cover every relevant five-subset; a source projection cannot simply be counted as independent. Universal family complexity is different from optimal strategy for an individual cap. 
+
+## EFL-01 — Freeze a moving ergodic path functional before averaging
+
+**Verified use:** [all-ratio exogenous Langevin diffusion](Mathematical-Physics/Kelvin-Qian-Yin-Stationary-Ergodic-Langevin-All-Ratios-Sharp-Contrast-Giant-Intermediate-Diffusion-20270102/README.md). Uniform local damping bounds yield L1 continuity in the ratio, even at zero/infinity; replace the moving functional in stationary mean by the fixed limiting functional; then Birkhoff gives concentration without a mixing rate. Conditional Gaussian kernels turn that concentration into process-level limits. Pathwise derivatives of future damping yield exact algebraic moment identities and a sharp contrast inequality. 
+
+**Failure mode:** independent noise, joint measurability, bounded strictly positive damping and fixed coefficients during the limit are essential. No transfer to coupled fields or arbitrary unbounded noise. Stationary ergodicity is not mixing and can retain endpoint phase dependence.
+
+## FLS-01 — Fourier magnitude saturation by signs and Lipschitz truncation
+
+**Verified use:** [weighted Fourier–Wasserstein comparison](Analysis/Kelvin-Slipantschuk-Herwig-Junge-Koltai-Sharp-Weighted-Fourier-Wasserstein-Moduli-All-Torus-Dimensions-Critical-Log-20270102/README.md). Prescribed symmetric Fourier magnitudes fix Poisson gradient energy; Rademacher signs give a fourth-moment realization; maximal-function truncation yields a Lipschitz dual test with fixed energy recovery. Scaling yields positive smooth densities while preserving the ratio necessary for exact sequence-space multiplier characterization. Converse arbitrary-weight envelope follows from averaging Dirac shifts. Lusin/Poisson random matching methods and prior source Rudin–Shapiro construction credited.
+
+**Failure mode:** this is not a general noncompact comparison, nor an arbitrary Wp>1 upper absent density conditions. An upper energy bound alone cannot establish sharpness.
+
+## CFI-01 — Central image via translation invariance
+
+**Verified use:** [arbitrary differential Ore extensions](Algebra/Kelvin-Ait-Mohamed-Arbitrary-Differential-Ore-Extensions-Azumaya-Rank-Nonnormal-Semisimple-Central-Fibers-20270102/README.md). Commuting p-power tangent evaluations give binomial triangular functional independence; a central image in k[z] closed under all translations has monic minimal additive generator, by Hasse derivatives and Lucas digits. Separate generic normality from local image degrees; count distinct roots after Frobenius factoring. Classical differential modules, field centers, translation-polynomial theory and Artin–Procesi credited.
+
+**Failure mode:** do not substitute generic coefficients with poles at singular points; local rank need not equal tangent dimension. Nonnormal degree h need not be identified with r−s; semisimple quotient is not the full radical-bearing fiber.

@@ -98,6 +98,31 @@ The six papers form one program rather than six unrelated observations. General 
 | [Determinant stability](Linear-Algebra/Tripodo-BruhnRautenbach-ProjectivePlaneDeterminants-ExactBlockStability-StrictExponentialGap-NoPlane-MI37-20270101/paper.pdf) | Identifies nearly extremal projective-plane incidence blocks for all densities r≥7, giving strict uniform exponential gaps where planes do not exist. |
 | [Horn–Zhan PSD-block spectral classification](Linear-Algebra/HornZhan-BlockPositiveSemidefinite-PerronSpectralRadius-ExactUniversalDirectedAndHermitianPatternClassification-20270101/paper.pdf) | Exact directed and Hermitian support classifications. [Full relaxed and strict support Lean equivalences](Linear-Algebra/HornZhan-BlockPositiveSemidefinite-PerronSpectralRadius-ExactUniversalDirectedAndHermitianPatternClassification-20270101/LeanFullExactPDClassifications/README.md) and [rational strict-support witnesses](Linear-Algebra/HornZhan-BlockPositiveSemidefinite-PerronSpectralRadius-ExactUniversalDirectedAndHermitianPatternClassification-20270101/LeanFullRationalWitnessClassifications/README.md). |
 
+## Critical percolation intersection and marked continuum mass
+
+**Mechanism:** critical arm separation, multiscale conditional exterior sampling and moment bounds. Uniform microscopic IIC comparison combines with an exterior-measurable approximation of the overlap mass; annealed moment tilting then yields decorated Palm laws.
+
+| Result | Contribution |
+| :--- | :--- |
+| [Finite and mixed intersection tails](Probability/Kelvin-Asselah-Schapira-Triangular-Critical-Site-Percolation-Intersection-Tail-Exponent-5-43-Nineteen-Copies-20270101/README.md) | Sharp triangular-lattice tail exponents for 2–19 independent copies; pure-IIC phase companion separates 19 and 20. |
+| [Marked continuum overlap](Probability/Kelvin-Asselah-Schapira-Triangular-Critical-Site-Percolation-Intersection-Tail-Exponent-5-43-Nineteen-Copies-20270101/Marked-Conditioned-Continuum-Overlap-Measure-Conformal-Covariance/README.md) | Conformal-covariant marked measure, with all fixed-order moments and precise connection conditioning. |
+| [Tail, dimension and localization](Probability/Kelvin-Asselah-Schapira-Triangular-Critical-Site-Percolation-Intersection-Tail-Exponent-5-43-Nineteen-Copies-20270101/Marked-Continuum-Overlap-Sharp-Power-Exponential-Tails-Exact-Dimensionality-Microscopic-Localization/README.md) | Sharp mass tails, exact dimension and microscopic localization. |
+| [Microscopic IIC law](Probability/Kelvin-Asselah-Schapira-Triangular-Critical-Site-Percolation-Intersection-Tail-Exponent-5-43-Nineteen-Copies-20270101/Marked-Microscopic-Product-IIC-Quantitative-Total-Variation-Summable-Overlap/README.md) | Quantitative joint product-IIC convergence at prescribed marks. |
+| [Joint frozen exterior, mass and Palm](Probability/Kelvin-Asselah-Schapira-Triangular-Critical-Site-Percolation-Intersection-Tail-Exponent-5-43-Nineteen-Copies-20270101/Joint-Frozen-Exterior-Mass-Annealed-Multi-Palm/README.md) | Conditional data uniform over compatible exteriors; joint mass and ordered all-fixed-order annealed sampled locations with independent IIC decorations. |
+
+The contour factorization, ordinary typical-point IIC and one-root coupling are established earlier work. The macroscopic conclusions concern the specific overlap mass, 2–19 copies, not arbitrary geometry or quenched mass normalization. Conditional 3D results are separate; they do not establish general 3D critical exponents.
+
+## Anisotropic fluid relaxation and nonlinear scattering
+
+**Mechanism:** quantitative mean-free hypocoercive relaxation and time-integrable Reynolds stress, followed by linearly decoupled Fourier pairs and finite-dimensional degree arguments.
+
+| Result | Contribution |
+| :--- | :--- |
+| [Sharp small-data Boussinesq decay](PDE/Kelvin-Gao-Wu-Zheng-Anisotropic-Boussinesq-Torus-Sharp-Nonlinear-Shear-Scattering-20270102/README.md) | Sharp L² and H^s rates, convergence to a fixed shear and explicit flat witnesses in the doubly periodic anisotropic system. |
+| [Nonlinear quadratic response and finite shear synthesis](PDE/Kelvin-Gao-Wu-Zheng-Anisotropic-Boussinesq-Torus-Sharp-Nonlinear-Shear-Scattering-20270102/Quadratic-Scattering-Finite-Fourier-Shear-Synthesis/README.md) | Exact finite Fourier projected targets from zero horizontal mean with sharp square-root initial norm cost and controlled off-target L² error. |
+
+No actuator forcing, general infinite-dimensional target, finite-time controllability, full Navier–Stokes regularity or practical pumping-performance claim.
+
 ## Reproducibility
 
 Each contribution links to its mathematical statement, hypotheses, close prior work and proof. Where formal source exists, the links identify the actual theorem or component checked. Keep method-dependent lemmas reusable and extend them across a coherent body of results; preserve failed approaches with precise counterexamples rather than treating them as proofs of the target conjecture.
