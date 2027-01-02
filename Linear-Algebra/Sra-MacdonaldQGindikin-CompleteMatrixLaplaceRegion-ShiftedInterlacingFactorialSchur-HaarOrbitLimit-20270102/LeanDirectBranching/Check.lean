@@ -1,0 +1,29 @@
+import DirectBranching
+
+#print axioms GindikinBranch.newton_succ
+#print axioms GindikinBranch.interval_succ
+#print axioms GindikinBranch.newton_factor
+#print axioms GindikinBranch.column_difference
+#print axioms GindikinBranch.column_difference_fin
+#print axioms GindikinBranch.det_sum_columns
+#print axioms GindikinBranch.step_det
+#print axioms GindikinBranch.step_mul_prev
+#print axioms GindikinBranch.step_mul_last
+#print axioms GindikinBranch.det_last_row
+#print axioms GindikinBranch.branching_det
+#print axioms GindikinBranch.shifted_factor
+#print axioms GindikinBranch.branch_bounds
+#print axioms GindikinBranch.branch_strict
+#print axioms GindikinBranch.branch_floor
+#print axioms GindikinBranch.branch_tail
+#print axioms GindikinBranch.direct_alternant_nonneg
+#print axioms GindikinBranch.fullExponent_floor
+#print axioms GindikinBranch.fullExponent_tail
+#print axioms GindikinBranch.fullExponent_strict
+#print axioms GindikinBranch.eval_alphabet_newton
+#print axioms GindikinBranch.actual_alternant_reindex
+#print axioms GindikinBranch.zero_alternant_reindex
+#print axioms GindikinBranch.descending_vand_nonneg
+#print axioms GindikinBranch.direct_JT_distinct
+#print axioms GindikinBranch.direct_JT_positive
+#print axioms GindikinBranch.direct_tilted_JT_positive
