@@ -1,0 +1,11 @@
+# Finite-jet algebraization of primitive PI-order fibers over the fixed smooth surface
+
+For any finite prime order over \(k[[x,y]]\) with one multiplicity-one Braun trace row, the theorem algebraizes its **entire central-fiber multiplication**, any specified finite tower of central quotient powers, the full reduced characteristic coefficient laws at those levels, and the **whole labeled joint special-fiber algebra** of its primitive corner ideals over exactly \(k[x,y]\) at the origin. Arbitrary reducible supports and higher nilpotent relations are preserved.
+
+The proof factors the divisorial scalars of **all** rank-one primitive corners jointly and approximates their residual finite-colength ideals by finite polynomial jets. Regular comparison fractions, not arbitrary separate fractions, determine closure and preserve products. No irreducibility or distinctness of the approximated factors is required. The paper also supplies a sufficient jet-depth bound from principalization divisors and an exact finite-data certificate (at a prescribed finite depth) for quotient multiplication, labeled corner modules and full joint cone data.
+
+- [Paper](paper.pdf) and [source](paper.tex): exact theorem and proof, including characteristic laws by universal determinant cycle polynomials, arbitrary finite-level compatibility and globalization over the actual polynomial center.
+- [Checker](check.js): `node check.js`. 78,345 deterministic exact tests of factor jets, regular comparisons across all triangles, quotient multiplication and mixed cone classes across nine prime fields. Finite diagnostics, not proof.
+- [Verification](VERIFICATION.md): immutable sources, novelty gate, audits and compilation.
+
+Scope: fixed smooth surface dimension two, one multiplicity-one row, all primitive rank-one corners, arbitrary **finite** depth. Not equality of the entire completed formal order, arbitrary formal tower, arbitrary nonsplit class, arbitrary dimension or trace row, and no assertion that a bare connected rational exceptional-tree witness is sufficient for general reducible support. Existing Artin/formal tower and irreducible-surface results are credited. No external peer review or absolute priority claim.
