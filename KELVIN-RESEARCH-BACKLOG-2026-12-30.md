@@ -1,3 +1,21 @@
+## 05:23 UTC frontier — general modular single-copy, schemes, nonsplit rows
+
+Published seven audited packages (#1364 three companions, #1375–1378). Current research pin 663183f30aa03fbfe359cd86aca4cd63f50455e7. See [Braun proof map](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/PROGRAM-OVERVIEW.md) and [latest ranked additions](TOP-RESULTS.md). The single-copy binomial theorem subsumes the degree2-only precursor; never reproduce it.
+ 
+High-priority remaining tasks, in diminishing practical promise:
+1. Single-minimal-copy higher-height excess (p-adic scalar bound permits it) requires a genuinely new mechanism: cubic jet fails since a^p becomes scalar; tensor cyclic embeddings give ordinary descent but currently trace coefficients remain invariant. Do not re-run the same companion separator.
+2. General mixed nonsplit multitrace at actual excess rows with one minimal norm copy, arbitrary non-binomial centers and Brauer classes. The coefficient-generated single-copy mixed refinement is proved; no repeat.
+3. Exact higher-radical multiplication and fixed-array Loewy spectra (not merely repeated square-zero spectra).
+4. Smooth-center unbounded-depth and fixed-center/Brauer constraints: reject claims based solely on enlarged-center transfer.
+5. Rank-four metabelian canonical commutator: actual stable tame kernel normal closure established; deciding the specific element requires new unstable invariant or tame factorization, not almost-tame circular conjugation.
+6. Bezdek ordinary high-d cap conjecture: positive additive measures ruled out; known gnomonic/Kadets lower bounds and balanced contact partial results prior. New nonadditive or general contact extremal tool required; no repeat of wedge relaxation.
+7. Exact unrestricted fractional convex cap optimum, beyond proven thin-cap half-width. Need rigorous multi-contact extremal comparison.
+8. New source-open geometric/probabilistic/algorithmic targets; avoid replicating Cheng universality and Im all-dimensional optimization. Rozman ordinary family iii remains a distinct reserved candidate; no full result yet.
+9. Interchange group-quotient normal closure, local coefficient descent, anchored optimization, sign/Gram finite-pattern criterion as transfer mechanisms for broad questions, not paper quotas.
+10. Cold verification and formalization for genuinely high-leverage existing new results where feasible, separating full theorem from finite diagnostic; no reproduction of external solved math.
+ 
+Exact live source and 90-day/older checks precede every assignment/release. Any duplicate from Fathom or recent external proofs stops the novelty lane.
+
 ## 04:46 UTC frontier — split multitrace and nonsplit one-row results
 
 Completed [Exact split multitrace arithmetic residue classification](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Split-Multitrace-Arbitrary-Residue-Excess-Exact-Scalar-Span-Classification/README.md) and [Nonsplit one-row arbitrary-center profile realization](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Nonsplit-One-Row-Arbitrary-Centers-Weighted-Norm-Descent-Jets/README.md), dual mathematical and final fidelity audits. Do not independently reproduce split one-row, coefficient-generated or scalar cases. The unsolved direction now is general nonsplit multitrace excess and single-minimal-norm-copy with a larger inseparable center; classical arithmetic norm factors are prior. Test construction using universal generic norm targets simultaneous weighted jets and actual residue recovery as a potentially broader structural mechanism. Miasnikov–Shestakov rank4 normal-closure theorem (private audited) requires manuscript/prior and exact final check, not a claim of deciding its canonical commutator. Continue disjoint source-open targets beyond algebra.

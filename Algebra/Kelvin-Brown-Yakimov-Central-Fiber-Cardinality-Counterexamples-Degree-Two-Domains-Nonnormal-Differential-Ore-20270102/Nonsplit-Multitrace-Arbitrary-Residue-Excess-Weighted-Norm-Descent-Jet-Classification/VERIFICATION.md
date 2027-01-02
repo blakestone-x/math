@@ -20,3 +20,8 @@ Direct immutable predecessors b82a044 (arbitrary Brauer and finite centers, weig
 
 Canonical main c6f6b47bb9325c79c942e9154f444b26882858b9, root tree c61397ff7ab89588f318868d39182903941a549c. Full untruncated recursive Algebra3790, Archive20, Operator-Algebras42, Representation-Theory32. Relevant paths only prior nonsplit one-row and split multitrace manuscripts. No exact same simultaneous weighted reconstruction found. Rolling last 90 days from October 3, 2026 and older source search on nonsplit arithmetic multibranch PI trace centers, generic norm realization, Brauer/inseparable conductor gluing found classical Procesi and adjacent CH work, not precise simultaneous theorem. External priority provisional.
 
+
+
+Mixed-row amendment: independent author and reviewer derived and checked the refinement; root reconstructed the argument. Coefficient-generated rows use R_j=E_j and W_j=T_j; at least one excess row retains the ordinary scalar equalizer, and no-excess data fall under the credited coefficient-generated theorem. Exact trace markers and semisimple descent unchanged. Only genuine excess rows need two copies within this construction. No separate paper or arbitrary one-copy claim.
+
+The amended ten-page manuscript was compiled twice and rendered/inspected; final references include the separately verified single-copy binomial theorem.
