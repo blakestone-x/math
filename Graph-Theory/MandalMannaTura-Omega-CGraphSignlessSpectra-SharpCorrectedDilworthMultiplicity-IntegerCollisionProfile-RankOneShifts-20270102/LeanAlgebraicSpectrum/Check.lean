@@ -1,0 +1,36 @@
+import AlgebraicSpectrum
+
+#print axioms CGraphAlgMult.rank_add_ker
+#print axioms CGraphAlgMult.intertwine_rank
+#print axioms CGraphAlgMult.intertwine_shift
+#print axioms CGraphAlgMult.intertwine_kerDim
+#print axioms CGraphAlgMult.intertwine_charpoly
+#print axioms CGraphAlgMult.diagonal_nullity_count
+#print axioms CGraphAlgMult.diagonal_charpoly_count
+#print axioms CGraphAlgMult.hermitian_nullity_mult
+#print axioms CGraphSpectral.rootScale_sq
+#print axioms CGraphSpectral.rootScale_unit
+#print axioms CGraphSpectral.symmetricQ_sym
+#print axioms CGraphSpectral.quotient_intertwine
+#print axioms CGraphSpectral.quotient_symmetrizable
+#print axioms CGraphFinalSpectrum.symm_hermitian
+#print axioms CGraphFinalSpectrum.quotient_multiplicity_eq_nullity
+#print axioms CGraphFinalSpectrum.quotient_algebraic_sharp
+#print axioms CGraphFinalSpectrum.quotient_algebraic_half
+#print axioms CGraphFinalSpectrum.quotient_algebraic_integer
+#print axioms CGraphFinalSpectrum.DQ_hermitian
+#print axioms CGraphFinalSpectrum.shifted_hermitian
+#print axioms CGraphFinalSpectrum.DQ_algebraic_nonlocal_bound
+#print axioms CGraphFinalSpectrum.shifted_algebraic_noninteger_simple
+#print axioms CGraphFinalSpectrum.DQ_algebraic_noninteger_simple
+#print axioms CGraphFinalSpectrum.quotient_algebraic_profile
+#print axioms CGraphFinalSpectrum.graph_connected
+#print axioms CGraphFinalSpectrum.DQ_algebraic_with_width
+#print axioms CGraphSharp.qZ_eq
+#print axioms CGraphSharp.sharp_v1Z
+#print axioms CGraphSharp.sharp_v2Z
+#print axioms CGraphSharp.sharp_v1
+#print axioms CGraphSharp.sharp_v2
+#print axioms CGraphSharp.witness_injective
+#print axioms CGraphSharp.sharp_example
+#print axioms CGraphSharp.singleton_DQ_sharp
