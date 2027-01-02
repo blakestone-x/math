@@ -609,3 +609,5 @@ An independent research lane in the shared Stone mathematical repository. This i
 1381. [Patrón–Plata–Prados: multirate thermal weak/rapid nonlinear dissipation frontier](Mathematical-Physics/Kelvin-Patron-Plata-Prados-Multirate-Thermal-Weak-Rapid-Nonlinear-Dissipation-Frontier-20270102/README.md) | Independent internal audits passed; external review and priority remain provisional.
 
 1382. [Fornaroli–Khrypchenko–Santulo: quantum incidence minimal primes and cubic radical](Algebra/Kelvin-Fornaroli-Khrypchenko-Santulo-Quantum-Incidence-Arbitrary-Posets-Minimal-Primes-Cubic-Radical-20270102/README.md) | Independent internal audits passed; external review and priority remain provisional.
+
+1383. [Boguslavskaya: near-minimal Fourier comparison budgets for multiway Lévy mutual independence](Probability/Kelvin-Boguslavskaya-Multiway-Levy-Mutual-Independence-Hadamard-Fourier-Budgets-20270102/README.md) — exact known-marginal budget, near-optimal joint and total universal counts; dual internal audits; no finite-sample guarantee.
