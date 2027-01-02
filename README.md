@@ -30,10 +30,10 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Convex and discrete geometry
 
+- **Symplectically self-polar bodies** (Berezovik–Bialy, 2026). A convex Cayley normal form answers three outer-billiard questions: the C¹ converse, nonellipsoidal analytic examples and the topological sphere property without smoothness. [Paper](Geometry/BerezovikBialy-SymplecticSelfPolarConvexBodies-CayleyNormalForm-AnalyticDensity-C1OuterBilliards-20270102/paper.pdf)
 - **Gardner's X-ray question** (2013). In dimension 3 and above, no finite set of hyperplane X-rays determines every convex body. [Paper](Geometry/Gardner-FiniteHyperplaneXRays-NegativeAllDimensions-ConvexQuadraticSwitchingShearedCaps-20270101/paper.pdf) · [Discrete version](Geometry/GardnerGritzmann-DiscreteTomography-FiniteHigherDimensionalXRays-NegativeConvexLatticeSwitching-20270101/paper.pdf)
 - **Sections of affine bodies of revolution** (Bor–Hernández-Lamoneda–Jiménez de Santiago–Montejano, 2021). If every central hyperplane section of a convex body in dimension n ≥ 4 is a body of affine revolution, so is the body. [Paper](Geometry/BorMontejanoZawalski-AffineRevolutionSections-FullConvexNonsymmetricAllDimensions-20270101/paper.pdf)
 - **Kobayashi's Fourier-zero problem** (1986). For convex polytopes, the complex zero set of the Fourier transform determines the polytope up to translation. [Paper](Geometry/Kobayashi-ComplexFourierZeroSet-AllConvexPolytopes-RittNewtonSquarefreeness-MinkowskiDivisibility-20270101/paper.pdf)
-- **Fenn's table theorem for rectangles** (Meyerson). The extension from squares to rectangles fails for every non-square aspect ratio except possibly √3 : 1. [Paper](Geometry/MeyersonFennYangSadr-RectangularTableConjecture-Counterexamples-FourthOrderChiralPerturbation-20270101/paper.pdf) · [Lean (ratio 1+√2)](Geometry/MeyersonFennYangSadr-RectangularTableConjecture-Counterexamples-FourthOrderChiralPerturbation-20270101/LeanContinuousCounterexample/README.md)
 - **Graph approximation of Euclidean space** (Burago–Ivanov, 2012). A uniform bounded-degree graph lies at finite Gromov–Hausdorff distance from R³. [Paper](Geometry/BuragoIvanov-UniformGraphApproximation-EuclideanThreeSpace-CurvedKinkDiscrepancy-20270101/paper.pdf)
 - **Stability for Petty's projection-volume inequality** (following Chen et al. and OpenAI, 2026). Sharp rates at which a near-minimizer must approach an ellipsoid. Uses the 2026 equality theorems as input. [Paper](Geometry/PettyOAI088-NonpolarProjectionVolume-SharpAffineIsoperimetricStability-AllDimensions-20270102/paper.pdf)
 
@@ -47,17 +47,17 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Number theory
 
+- **Binomial and multinomial divisibility, Erdős #728 extension** (Sothanaphan–Pomerance). The sharp typical first-failure scale for r independent summands is exp(√(log(r!) log T)); the same constant governs prescribed gaps. [Paper](Number-Theory/ErdosGrahamRuzsaStraus-Li-Pomerance-MultinomialDivisibility-AllFixedArity-SharpLogFactorialThreshold-20270102/paper.pdf)
 - **Cyclic survival of binary gap patterns** (Logvinovich–Perez, v2.3). With at least one odd gap, 21 of 127 seven-gap patterns survive every rotation modulo 3. The limiting fraction is 1/6. [Paper](Number-Theory/Cyclic-Survival-20270101/Cyclic-Survival.pdf) · [Lean (scope and checks)](Number-Theory/Cyclic-Survival-20270101/README.md#lean-verification)
 - **Signed sums of reciprocal powers** (Erdős–Graham). Exact criterion for every integer power r ≥ 2 and every starting point M. Extends Larsen's solution of the square case. [Paper](Number-Theory/ErdosGrahamLarsen-ReciprocalPowersSignedZeroSums-ExactAllIntegerPowerTailThreshold-318-20270102/paper.pdf)
 - **Prime-square remainders, Erdős #676** (1979). Sharp frequency of large normalized remainders, including the maximal value 3/2. [Paper](Number-Theory/ErdosHoweHuffmanKohlmeyerKruer-PrimeSquareRemainders-SharpFullFixedThresholdTailExponent-ExactMaximalRemainder-676-20270101/paper.pdf)
-- **Prime residue multicovering, Erdős #689** (1979). The covering multiplicity is at most (1/log 2 + o(1)) log log log log N. Whether it tends to infinity is still open. [Paper](Number-Theory/ErdosGreen-PrimeResidueMulticovering-FourthLogUpper-StratifiedOneHitSieve-689-20270101/paper.pdf)
 - **Beatty quotients** (Kátai–Phong, 2015). Proves two conjectures: Beatty quotients generate all positive rationals, and the matching rigidity statement for additive functions. [Paper](Number-Theory/KataiPhong-BeattyRationalRatio-Complete2015GroupAndAdditiveConjectures-20270101/paper.pdf)
 
 ### Combinatorics and graph theory
 
+- **Tutte polynomial of split graphs** (building on Jaeger–Vertigan–Welsh). Complete exact complexity dichotomy at every fixed complex point in the symbolic field model, with bounded independent-side degree in hard instances. [Paper](Graph-Theory/MannensNederlofJaegerVertiganWelsh-SplitGraphTuttePolynomial-AllFixedAlgebraicComplexPoints-AnchorProjectionTwoSpinTransfer-20270102/paper.pdf)
 - **Random loops** (Cameron–Kantor, 1993). The multiplication group of almost every finite loop is the full symmetric group, with sharp exponential failure rates. [Paper](Combinatorics/CameronKantor-GreenhillKwan-RandomLoops-FullMultiplicationGroupConjecture-SharpParityFailureRates-20270101/paper.pdf)
 - **Random subset sums** (Erdős–Hall, 1978). Their proposed necessary condition for a Poisson limit is false. The paper gives the exact condition for all finite abelian groups. [Paper](Combinatorics/MaTangKoide-ErdosHall-RandomSubsetSums-ExactPoissonPhaseAllFiniteAbelianGroups-CompleteBinaryResidualLaw-20270101/paper.pdf)
-- **Pebbling on planar graphs** (Lewis–Cusack–Dion, 2014). Reachability takes polynomial time for every fixed diameter. [Paper](Graph-Theory/LewisCusackDion-Appozai-PlanarPebblingFixedDiameter-ExactFPTBoundedFlowCertificates-20270101/paper.pdf) · [Lean (flow certificates)](Graph-Theory/LewisCusackDion-Appozai-PlanarPebblingFixedDiameter-ExactFPTBoundedFlowCertificates-20270101/LeanBoundedFlowComplete/README.md)
 
 ### Probability
 
