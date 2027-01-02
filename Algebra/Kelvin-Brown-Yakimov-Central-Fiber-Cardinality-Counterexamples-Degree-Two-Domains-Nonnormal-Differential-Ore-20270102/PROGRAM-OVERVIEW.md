@@ -8,6 +8,8 @@
 
 Braun's separate remark after Theorem 8 on page 439 concerns residue-field arithmetic, but the accessible publisher OCR does not preserve its exact mathematical typography. The separable-degree and inseparability-exponent divisibility laws are already covered by [Chenevier, Lemma 2.17](https://arxiv.org/abs/0809.0415v2) and [Procesi, Theorems 3.19 and 3.23](https://arxiv.org/abs/2011.04909v1). We claim no first historical solution; the new research is the exact simultaneous profile realization, structural fiber classification, and scheme-level transfer.
 
+[**Source-question closure ledger**](SOURCE-QUESTION-LEDGER.md) — direct source locations, precise answers, remaining limitations and links. The p439 formula remains unreadable in the available historical OCR; both plausible readings have rigorous answers. General p440 coefficient refinement is now published.
+
 ## Read in this order
 
 1. [Admissible trace multiplicity profiles](Exact-Trace-Branch-Multiplicity-Profile-Classification/paper.pdf) — All connected distinct rows with weighted degree n and every simple present; sharp cardinality and power bounds. [Verification](Exact-Trace-Branch-Multiplicity-Profile-Classification/VERIFICATION.md).
@@ -46,9 +48,18 @@ Braun's separate remark after Theorem 8 on page 439 concerns residue-field arith
 28. [Full semisimple-fiber imperfection threshold](Full-Semisimple-Fiber-Imperfection-Threshold-Cyclic-Smooth-Realization/paper.pdf) — simple residue-center extensions force Azumaya even without trace closure; sharp trace-closed threshold in characteristic dividing PI degree, smooth realizations.
 29. [Full semisimple-fiber tangent cone and multiplicity obstructions](Full-Semisimple-Fiber-Tangent-Cone-Multiplicity-Nonnormal-Imperfection-Threshold/paper.pdf) — canonical graded fiber and Hilbert–Samuel divisibility; nonnormal degree-drop bounds, sharp for degree drops below p.
 
+30. [Original historical residue divisibility and exact converse](Braun1985-Historical-Residue-Divisibility-Arbitrary-Prime-Exact-Converse-Infinite-Fibers/paper.pdf) — actual original arbitrary trace-closed prime scope; full degree counterexample and arbitrary-cardinality realizations. Classical arithmetic law credited; damaged original formula not transcribed.
+31. [Arithmetic coefficient trees and exact specialization flags](Braun-Bergman-Small-Arithmetic-Coefficient-Trees-Exact-Specialization-Flags/paper.pdf) — arbitrary prime PI recursion, canonical local arithmetic weights, exact coherent split flag realizations; no uniqueness or all nonsplit arithmetic trees claim.
+32. [Discriminant-ideal equality and valuation thresholds](Exact-Discriminant-Ideal-Equality-Characteristic-Threshold-Mixed-DVR-Unit-PI-Degree/paper.pdf) — exact all-form threshold and sharper unit-PI-degree threshold, full mixed-characteristic DVR formula and domain counterexamples.
+33. [Characteristic-free CH factorization discriminants](Characteristic-Free-CH-Factorization-Discriminants-Geometric-Profile-Specialization-Modular-Coefficient-Pairings/paper.pdf) — arbitrary base and algebra; exact geometric profile order, modular coefficient filtration and trace-only good-char scope.
+34. [Poisson trace rings and lifting obstructions](Poisson-Trace-Ring-Contraction-Exact-Derivation-Invariance-Lifting-Obstructions/paper.pdf) — contracted discriminants, stable derivations, three split counterexamples.
+35. [Arbitrary-field geometric radical descent](Arbitrary-Field-Geometric-Radical-Descent-Exact-Trace-Rank/paper.pdf) — exact arithmetic/geometric trace ranks, top detection and purely inseparable field-fiber counterexample.
+36. [Monomial Gram and tiled-order exact ideals](Monomial-Gram-Tiled-Order-Exact-Discriminant-Ideals-Cyclic-Polarization/paper.pdf) — cyclic polarization D=P+2MD in arbitrary characteristic, exact fractional ideal occupancy.
+37. [Poisson obstructions in degree-two domains](Poisson-Trace-Center-All-Three-Lifting-Obstructions-Degree-Two-Domains-Casimir-Deformation/paper.pdf) — all three lifting failures in every applicable characteristic via explicit Casimir deformation.
+
 ## What remains open in this series
 
-- Historical question ledger: Braun p439 residue-center divisibility (OCR formula unresolved, both plausible readings being examined in original arbitrary-ring scope); p440 broad request for finer degree-difference coefficients. Brown–Yakimov 2018 has no list of labeled open conjectures; §1.5 arbitrary-field and §4 positive-characteristic CH extensions, §3.8 Poisson lifting, and stronger ideal-equality questions are separate research scopes, not attributed as named conjectures.
+- Historical closure: both plausible p439 divisibility readings and substantial exact p440 arithmetic coefficient refinements are addressed in items 30–31. The exact historical mathematical typography remains unavailable; the broad p440 direction does not specify a unique coefficient problem. Full nonsplit arithmetic specialization-tree realizability (including changing centers and Brauer classes) remains separate. See the [source-question ledger](SOURCE-QUESTION-LEDGER.md).
 - Semisimple arithmetic profile realization is now complete under the exact stated admissibility conditions (item 26 and finite-field item 23). Remaining questions concern structure beyond that semisimple classification.
 - Exact higher-radical multiplication structures and Loewy spectra at larger fixed radical arrays, including higher multiplicities.
 - Smooth-center unbounded depth in the small-characteristic range, numerical Nagata–Higman constants, fixed-center and Brauer-class preservation (not asserted).
