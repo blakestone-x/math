@@ -1,0 +1,10 @@
+import ElementaryLower
+#print axioms DivisorWindow.ratio_totient_product
+#print axioms DivisorWindow.primorial_factors
+#print axioms DivisorWindow.primeFactor_ratio_ge_one
+#print axioms DivisorWindow.ratio_monotone_dvd
+#print axioms DivisorWindow.harmonic_primorial
+#print axioms DivisorWindow.primorial_ratio_log
+#print axioms DivisorWindow.arithmetic_sharp_witness
+#print axioms DivisorWindow.elementary_loglog_lower
+#print axioms DivisorWindow.unconditional_sharp_lower
