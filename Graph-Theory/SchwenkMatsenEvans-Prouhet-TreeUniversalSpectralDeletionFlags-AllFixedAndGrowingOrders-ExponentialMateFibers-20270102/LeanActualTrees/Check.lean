@@ -1,0 +1,29 @@
+import Tree
+
+#print axioms TreeGraphBridge.shapeWellFormed
+#print axioms TreeGraphBridge.pullWellFormed
+#print axioms TreeGraphBridge.sumAdj_symm
+#print axioms TreeGraphBridge.sumAdj_irrefl
+#print axioms TreeGraphBridge.forestAdj_wellFormed
+#print axioms TreeGraphBridge.rootedForest_wellFormed
+#print axioms TreeGraphBridge.mixedGraph_wellFormed
+#print axioms TreeGraphBridge.parityGraph_wellFormed
+#print axioms TreeGraphBridge.actualParitySimpleGraph
+#print axioms TreeGraphBridge.shape_connected
+#print axioms TreeGraphBridge.pull_connected
+#print axioms TreeGraphBridge.forest_reach_root
+#print axioms TreeGraphBridge.rootedForest_connected
+#print axioms TreeGraphBridge.mixedGraph_connected
+#print axioms TreeGraphBridge.parityGraph_connected
+#print axioms TreeGraphBridge.actualParitySimpleGraph_connected
+#print axioms TreeGraphBridge.roots_single
+#print axioms TreeGraphBridge.roots_forest
+#print axioms TreeGraphBridge.darts_sum
+#print axioms TreeGraphBridge.darts_root
+#print axioms TreeGraphBridge.darts_shape
+#print axioms TreeGraphBridge.darts_pull
+#print axioms TreeGraphBridge.darts_forest
+#print axioms TreeGraphBridge.darts_rootedForest
+#print axioms TreeGraphBridge.darts_mixed
+#print axioms TreeGraphBridge.darts_parity
+#print axioms TreeGraphBridge.actualParitySimpleGraph_tree

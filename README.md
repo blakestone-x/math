@@ -62,7 +62,7 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Analysis, PDE and mathematical physics
 
-- **Quantum magic typicality and stabilizer geometry** (Liu–Liu, 2026). Closes the logarithmic gaps in the stabilizer polytope volume radius and magic threshold with exact leading constants: for n qubits, d=2ⁿ, the random-environment transition is at d²/(n² ln 2). A truncated exponential tilt supplies the proof. [Paper](Mathematical-Physics/LiuLiu-StabilizerPolytope-SharpGaussianGaugeVolumeRadius-MagicTypicalityExactLeadingThreshold-TruncatedExponentialTilt-20270102/paper.pdf) · [Direct Wishart construction](Mathematical-Physics/LiuLiu-StabilizerMagicTypicality-DirectWishartSharpThreshold-ConstructiveTruncatedStabilizerMixture-20270102/paper.pdf)
+- **Quantum magic typicality and stabilizer geometry** (Liu–Liu, 2026). Closes the logarithmic gaps in the stabilizer polytope volume radius and magic threshold with exact leading constants: for n qubits, d=2ⁿ, the random-environment transition is at d²/(n² ln 2). A truncated exponential tilt supplies the proof. [Paper](Mathematical-Physics/LiuLiu-StabilizerPolytope-SharpGaussianGaugeVolumeRadius-MagicTypicalityExactLeadingThreshold-TruncatedExponentialTilt-20270102/paper.pdf) · [Direct Wishart construction](Mathematical-Physics/LiuLiu-StabilizerMagicTypicality-DirectWishartSharpThreshold-ConstructiveTruncatedStabilizerMixture-20270102/paper.pdf) · [All odd-prime local dimensions](Mathematical-Physics/ZurelDavis-LiuLiu-OddPrimeMultiquditStabilizerPolytope-ExactGaussianVolumeAndMagicThreshold-SecondChaosCorrection-20270102/paper.pdf)
 
 - **Quantum zero-error distillation and min-Rains bounds.** For tensor-Pauli Bell supports, all 65,535 nonempty local-dimension-four supports have coincident SDP values. A twenty-state support in local dimension eight has strict regularized gap, with exact rates log₂(11/10) and log₂(8/7); the gap persists in higher powers of two. [Paper](Mathematical-Physics/WangDuan-ZhuWang-QubitPauliLattice-SharpLocalDimensionBoundary-QuquartCompleteClassification-OctitExactRegularizedMinRainsGap-20270102/paper.pdf) · [Exact arithmetic](Mathematical-Physics/WangDuan-ZhuWang-QubitPauliLattice-SharpLocalDimensionBoundary-QuquartCompleteClassification-OctitExactRegularizedMinRainsGap-20270102/exact_replay.py)
 
@@ -98,6 +98,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Combinatorics and graph theory
 
+- **Planar (2,2)-bipartitions** (Antony–Karve–Mishra, 2026). The missing planar complexity case is NP-complete even for connected subcubic graphs of arbitrarily large girth; degree two is tractable. [Paper](Graph-Theory/AntonyKarveMishra-DvorakKupec-PlanarTwoTwoBipartition-FullConjecture-SharpSubcubicHighGirth-20270102/paper.pdf)
+
 - **Exact counting of acyclic parity orientations.** Counting is #P-complete already on simple planar bipartite subcubic graphs of arbitrarily large girth, whereas degree at most two is tractable. Distinct from the deterministic existence algorithm. [Paper](Graph-Theory/DagumLuby-GravierPetiteauSivignon-AcyclicParityOrientationCounting-SharpSubcubicBipartiteThreshold-20270102/paper.pdf)
 
 - **Odd colouring of line graphs** (Belmonte–Harutyunyan–Köhler–Melissinos, 2023). The chromatic number of the root controls the odd chromatic number logarithmically, disproving the conference-version boundedness prediction. For every eligible triangular graph L(Kₛ), the exact value is 1 + ⌈log₂ s⌉; includes loopless multigraphs. [Paper](Graph-Theory/BelmonteHarutyunyanKohlerMelissinos-LineGraphOddChromaticNumber-ExactLogarithmicChromaticOrder-ParitySignatures-20270102/paper.pdf)
@@ -130,6 +132,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Planar edge-reinforced random walk** (Basu–Dhar–Kozma–Velusamy, 2026). Exponential localization at every initial weight. [Paper](Probability/BasuDharKozmaVelusamy-WangZeng-PlanarLERRW-AllWeights-FiniteMeanLocalization-PositiveRecurrence-SharpReturnExponent-20270101/paper.pdf)
 
 ### Linear algebra and numerical analysis
+
+- **Sparse entrywise matrix positivity** (Guillot–Khare–Rajaratnam, 2016). An arbitrary graph family forces absolute monotonicity exactly when its clique numbers are unbounded; bounded clique number admits entire preservers with negative coefficients. [Dichotomy](Linear-Algebra/GuillotKhareRajaratnam-KhareTao-SparseSchoenbergRudin-ExactAbsoluteMonotonicityForcingDichotomy-AllGraphFamilies-20270102/paper.pdf) · [Clique-number critical exponent](Linear-Algebra/GuillotKhareRajaratnam-Bouthat-GraphCriticalExponent-UniversalPolynomialCliqueNumberBound-TensorSpanSeparation-MF35-20270102/paper.pdf)
 
 - **Schatten Hlawka constants** (Audenaert–Kittaneh). The optimal dimension-independent constants grow linearly as p → ∞; the earlier matching lower-bound construction is credited. [Paper](Numerical-Analysis/AudenaertKittaneh-EsaLee-SchattenHlawkaConstants-SharpLinearLargeExponentGrowth-BregmanEndpoint-MI25-20270102/paper.pdf) · [Uniform two-Hilbert-block bounds](Numerical-Analysis/AudenaertKittaneh-Eriksson-EsaLee-TwoHilbertBlockSchattenHlawka-UniformOperatorEndpointBound-AllBlockDimensions-20270102/paper.pdf)
 
