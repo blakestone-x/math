@@ -1,0 +1,10 @@
+# Verification
+
+Exact proof note 26,467B final version integrates arbitrary fields incl finite, arbitrary finite original residue F0/F, exact full arithmetic trace residue fields and the corrected uniform degree/parameter bound. Matroid earlier 17,698B proof FULL PASS; root checked fixed nonrational extension, full coefficient equality and degree correction. Final independent audit receipts to append.
+
+Primary Chenevier arXiv:0809.0415v2 Lemma1.12(ii), formula (1.5) lines375–380 establishes integral full polynomial coefficient expression in actual word coefficients; no interpolation assumption on finite F. Procesi arXiv:2008.02222, 2011.04909 generic division machinery credited. Prior base universal alg-closed chart and arithmetic trace residue classifications distinguished. Adjacent On local Galois deformation rings §3 fixed universal deformation pseudorepresentations, and recent determinant invariant literature not same varying-center full fiber arithmetic criterion. Targeted recent and older search found no exact combined result, priority provisional.
+
+Scope finite polynomial equations over base F using given finite field tables; no decision algorithm for arbitrary F rational points, fixed center/class, or trace-center scheme lengths. Original center marker lifts need not give embedding of F0 into original center. Finite-field extension used solely for uniform packet bound; ordinary elementwise trace ring equals full coefficient packet by Amitsur.
+
+Final proof receipts: Binary independently FULL PASS exact 26,467B note, including arbitrary finite original residue and aggregate degree bounds. Odd independently passed the 23,405B finite original F0 extension. Matroid independently passed the final LaTeX SHA 71b7d652..., including scalar center marker lifts, finite fields and packet algebra equality, exact arithmetic trace residue markers, and uniform bounds. No proof edits required.
+Final PDF compiled twice without warnings; all eight pages rendered and visually inspected.
