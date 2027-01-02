@@ -38,6 +38,8 @@ Selected results; the [extended guide](RESEARCH-GUIDE-2027-01-02.md) retains the
 
 ### Convex and discrete geometry
 
+- **Closed orthogonal projections** (Soltan, Problem 7.1). Convex solids with quadric closed projections in the prescribed dimension obey the full cone-or-quadric classification. The proof develops rank-free conic support rigidity. [Paper](Geometry/Soltan-Problem71-ClosedOrthogonalProjectionQuadrics-FullConvexSolidClassification-RankFreeConicSupportRigidity-20270102/paper.pdf)
+
 - **Planar weighted chord loci** (Soltan, 2019 Problem 8.2). Arbitrary finite convex and concave functions with linear weighted section loci lie on one convex conic; except for affine data the weight is forced to be one-half. [Paper](Geometry/Soltan-Problem82-PlanarWeightedMidsurface-ConvexConcaveGraphConicRigidity-AffineTangentFlows-20270102/paper.pdf) · [Full planar convex-solid theorem (remaining case of Theorem 8.6)](Geometry/Soltan-Theorem86-PlanarWeightedChordMidsurface-FullConvexSolidQuadricRigidity-20270102/paper.pdf)
 
 - **Norm-cone automorphism groups** (Gowda–Trott, 2014). A canonical Euclidean summand determines all continuous projective symmetries; exact Lyapunov rank and the sharp non-Euclidean rank gap. [Paper](Geometry/GowdaTrott-KellyStraus-NormConeAutomorphisms-CanonicalLorentzSummand-ExactLyapunovRankSharpGap-20270102/paper.pdf) · [Smooth cone cross-positive decomposition rigidity](Geometry/SternWolkowicz-GritzmannKleeTam-CrossPositiveDecomposition-SmoothStronglyConvexConeLorentzRigidity-TangentInterpolation-20270102/paper.pdf) · [Stern–Wolkowicz (1994) exact minimum spectral shift](Linear-Algebra/SternWolkowicz-MinimumLorentzConePreservingShift-Remark41-ExactSpectralThreshold-20270102/paper.pdf) · [Unique second-maximal cone for Isaev’s rank bound](Geometry/Isaev-Orlitzky-LyapunovRank-UniqueSecondMaximizingCone-AllDimensions-RotationBoostTrichotomy-20270102/paper.pdf)
@@ -86,6 +88,8 @@ Selected results; the [extended guide](RESEARCH-GUIDE-2027-01-02.md) retains the
 
 ### Probability
 
+- **Independent stationary matchings** (Angel, 2015 Question 4). Two independent translation-invariant perfect matchings of the integers can unite into exactly one spanning double ray almost surely. Finite-cut matchings have a sharp probability bound of one-half. [Paper](Probability/Angel-IndependentStationaryIntegerMatchings-UniqueInfiniteDoubleRay-Question4-TriadicPermutationSplicing-20270102/paper.pdf)
+
 - **Renewal relative age and total life** (Thorisson, 2011). Complete regular-variation criterion for a limiting relative age; independent nonlinear uniform scaling at the uniform endpoint, where no deterministic scalar normalization gives a proper nondegenerate total-life limit. [Paper](Probability/ThorissonAngusDingUchiyama-RenewalRelativeAge-CompleteLimitCriterion-NonRegularTailUniformEndpoint-20270102/paper.pdf)
 
 - **Random-to-below card shuffle** (Grinberg–Lafrenière; He). Exact separation cutoff, Gumbel survival profile and an independent smaller log-Gamma correction, with uniform error. [Paper](Probability/GrinbergLafreniere-He-RandomToBelowShuffle-ExactSeparationCutoff-GumbelLogGammaTwoScaleCoupling-20270102/paper.pdf)
@@ -114,7 +118,7 @@ Selected results; the [extended guide](RESEARCH-GUIDE-2027-01-02.md) retains the
 
 ### Algebra
 
-- **Dunkl matching algebras** (Grinberg–Kirillov–Shapiro). Exact all-degree cycle relations on cactus graphs, block-tree Hilbert recurrence and chordal saturation. [Paper](Algebra/GrinbergKirillovShapiro-DunklMatching-CactusExactAllDegreeRelations-BlockTreeHilbertRecurrence-ChordalSaturation-20270102/paper.pdf)
+- **Dunkl matching algebras** (Grinberg–Kirillov–Shapiro). Exact all-degree cycle relations on cactus graphs, block-tree Hilbert recurrence and chordal saturation. [Paper](Algebra/GrinbergKirillovShapiro-DunklMatching-CactusExactAllDegreeRelations-BlockTreeHilbertRecurrence-ChordalSaturation-20270102/paper.pdf) · [Finite two-row Kronecker balancing and equivariant log-concavity](Algebra/GrinbergKirillovShapiro-Rosas-Li-TwoRowKroneckerExactStrongEquivariantLogConcavity-AllCompleteGraphs-ForestSignedLift-20270102/paper.pdf)
 
 - **Principal minors of matrix powers** (Grinberg–Hamesh). Exact classification for local rings of radical fourth power zero; every finite commutative ring with fewer than 64 elements is affirmative, and 64 is sharp. [Paper](Algebra/GrinbergHamesh-PrincipalMinorsOfMatrixPowers-LocalRingSharpLoewyThreeFour-ExactSixElementObstruction-20270102/paper.pdf)
 
