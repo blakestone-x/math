@@ -41,6 +41,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Convex and discrete geometry
 
+- **Feldman’s projective categoricity problems** (2026). A single betweenness sentence characterizes ellipsoids in every dimension; virtual projective geometry and an ordered-field interpretation establish categoricity of all semialgebraic convex sets, including all polytopes and noncompact domains. [Ellipsoid proof](Geometry/Feldman-ProjectiveBetweenness-EllipsoidCategoricity-Conjecture917-InteriorCrossingPascal-20270102/paper.pdf) · [Semialgebraic categoricity](Geometry/Feldman-ProjectiveCategoricity-AllSemialgebraicConvexBodies-ProblemP7-VirtualDesarguesInterpretation-20270102/paper.pdf)
+
 - **Klartag’s lattice-packing conjecture** (2026). The conjectured quadratic-volume threshold holds for every origin-symmetric body with a rotational block proportional to the ambient dimension, in particular all bodies of revolution. [Paper](Geometry/Klartag-LatticePacking-FullQuadraticVolumeForBlockRotationalConvexBodies-FiberwiseStochasticEllipsoids-20270102/paper.pdf)
 
 - **Santaló’s hyperbolic total mean-curvature problem** (1963; Hong, 2026). Geodesic balls uniquely minimize at sufficiently small fixed area among all compact convex bodies; there is a single transition to strictly decreasing negative deficit. [Small-area theorem](Geometry/HongSantalo-HyperbolicTotalMeanCurvature-SmallAreaFullConvexBodyRigidity-KleinSupportCoercivity-20270102/paper.pdf) · [Global phase](Geometry/HongSantalo-HyperbolicMeanCurvature-UniqueTransitionStrictDeficitProfile-C11UniformConvexRigidity-20270102/paper.pdf)
@@ -114,6 +116,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Beatty quotients** (Kátai–Phong, 2015). Proves two conjectures: Beatty quotients generate all positive rationals, and the matching rigidity statement for additive functions. [Paper](Number-Theory/KataiPhong-BeattyRationalRatio-Complete2015GroupAndAdditiveConjectures-20270101/paper.pdf)
 
 ### Combinatorics and graph theory
+
+- **Minimum cycle factors in quasi-transitive digraphs** (Bang-Jensen–Nielsen, 2008). A polynomial-time constructive algorithm for arbitrary thresholds, using the discrete convexity of the path–cycle tradeoff; also weighted omission penalties and mandatory vertices. [Paper](Graph-Theory/BangJensenNielsen-Gutin-QuasiTransitiveMinimumCycleFactor-FullPolynomialAlgorithm-ConvexPathCycleTradeoff-20270102/paper.pdf)
 
 - **Strong tournament reversal conjecture** (Bang–Jensen, 1994). The worst-case number of reversals needed for vertex k-connectivity has sharp leading coefficient 1/2: at most k(k+1)/2 + O(k log k) uniformly in the order. The exact additive-zero conjecture remains open. [Paper](Graph-Theory/BangJensenJohansenYeo-StrongTournamentReversal-1994Conjecture-AsymptoticallySharpAdditiveKLogK-DistributedScoreRepair-20270102/paper.pdf)
 
