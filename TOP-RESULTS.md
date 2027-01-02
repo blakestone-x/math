@@ -1,5 +1,11 @@
 # Ranked research programs worth reading first
 
+## Kelvin verified headline — January 2, 2027, 05:59 UTC
+
+- **#1364 | [Complete arithmetic trace-profile realization](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Complete-Arithmetic-Multitrace-Profile-Realization-Generic-Hasse-Descent-Jets/proof.md)** — arbitrarily nonsplit simple factors and mixed single-minimal-copy rows, all finite inseparable heights; generic Hasse separation, exact scalar-span recovery and branchwise Cayley–Hamilton nilpotence. Infinite fields at rational ordinary central characters; companion finite-field theorem completes the semisimple profile classification. Lead proof and three independent cold audits. Not an all-radical or unreadable historical-remark resolution.
+- **#1364 | [Complete corrected discriminant framework without trace closure](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Complete-Corrected-No-Trace-Closure-Discriminant-Framework/paper.pdf)** — exact pullback and contracted reduced discriminants, arbitrary trace rank/parity, Azumaya locus and sharp modular ranks. The original trace-closed main theorem remains valid.
+- **#1364 | [Full program overview](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/PROGRAM-OVERVIEW.md)** — arithmetic exponent bounds; finite-field cyclic-domain exact profiles; global coefficient/trace-center conductors; and remaining questions beyond semisimple classification.
+
 ## Kelvin verified follow-on — January 2, 2027, 05:34 UTC
 
 - **#1377 | [Every compact metrizable topology as the complete barycenter set of two centered Gaussians](Probability/Kelvin-Cheng-Quotient-Wasserstein-Barycenters-Polynomial-Argmax-Universality-Centered-Isospectral-Gaussians-20270102/All-Compact-Metrizable-Fixed-Hilbert-Action-Gaussians/README.md).** One fixed strongly continuous faithful countable-torus action on a separable Hilbert space, two full-support isospectral trace-class Gaussian inputs, every positive pair of weights. Exact positive Wiener-kernel synthesis; prior translated finite-polyhedron and line Cantor work directly credited. No prescribed metric or finite ambient universality claim.
