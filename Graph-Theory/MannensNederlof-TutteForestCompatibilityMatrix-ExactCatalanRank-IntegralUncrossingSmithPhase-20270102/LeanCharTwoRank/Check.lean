@@ -1,0 +1,22 @@
+import Star
+#print axioms ForestRank.incidence_le_ker
+#print axioms ForestRank.quotientMap_surj
+#print axioms ForestRank.incidence_eq_ker
+#print axioms ForestRank.incidence_finrank
+#print axioms ForestRank.incidence_mono
+#print axioms ForestRank.incidence_sup
+#print axioms ForestRank.incidence_finrank_count
+#print axioms ForestRank.partitionRank_eq
+#print axioms ForestRank.compatible_iff
+#print axioms ForestRank.cardW
+#print axioms ForestRank.inf_card
+#print axioms ForestRank.forest_factor
+#print axioms ForestRank.forest_rank_upper
+#print axioms ForestRank.star_outside_zero
+#print axioms ForestRank.star_edge_mem
+#print axioms ForestRank.star_inf_bot_iff
+#print axioms ForestRank.bit_inverse
+#print axioms ForestRank.disjMat_mul_inv
+#print axioms ForestRank.star_submatrix
+#print axioms ForestRank.forest_rank_lower
+#print axioms ForestRank.forest_rank_char_two
