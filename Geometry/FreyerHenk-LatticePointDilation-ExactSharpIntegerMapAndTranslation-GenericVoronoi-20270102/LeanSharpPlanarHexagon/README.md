@@ -1,0 +1,6 @@
+# Literal rational hexagon counterexample to the Freyer–Henk dilation conjecture
+This verifies the sharp planar construction in Section 5 of the [parent proof](https://github.com/blakestone-x/math/tree/ffe51a37fa4f2fdc7106af9a93d9dada3aac20c2/Geometry/FreyerHenk-LatticePointDilation-ExactSharpIntegerMapAndTranslation-GenericVoronoi-20270102).
+
+The explicit set is `K = {p : ℝ × ℝ | |2*p.1+p.2| ≤ 3/2 ∧ |p.1+2*p.2| ≤ 3/2 ∧ |p.1-p.2| ≤ 3/2}`. The actual theorem `FreyerHenk.freyer_henk_sharp_planar_counterexample` proves existence of a convex, compact, origin-symmetric set with nonempty interior, precisely one integer point, and precisely thirteen integer points in its literal scalar dilation by two. The body `hexK` is explicit, and the count of thirteen is a kernel-checked finite integer enumeration with a proof that every lattice point belongs to the enumerated box. This is a counterexample to the proposed factor 9; the all-dimensional sharp upper and generic Voronoi attainment are not asserted by this package.
+
+Pinned Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh` for 13 source reports and matching fresh-import reports.
