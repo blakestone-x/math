@@ -1,5 +1,12 @@
 # Ranked research programs worth reading first
 
+## Kelvin verified additions — January 2, 2027, 06:39 UTC
+
+- **#1364 | [Full semisimple-fiber rigidity](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Full-Semisimple-Fiber-Imperfection-Threshold-Cyclic-Smooth-Realization/paper.pdf)** — universal simple-extension obstruction without trace closure, sharp trace-closed imperfection threshold and smooth realizations.
+- **#1364 | [Canonical tangent-cone multiplicity obstruction](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Full-Semisimple-Fiber-Tangent-Cone-Multiplicity-Nonnormal-Imperfection-Threshold/paper.pdf)** — graded structure and Hilbert–Samuel divisibility, sharp degree-drop obstruction below p.
+- **#1364 | [Universal nonsplit scheme transfer](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Universal-Nonsplit-Order-Scheme-Domain-Transfer-Independent-Brauer-Summand-Cyclic-Torsor/paper.pdf)** — preserves thickenings and discriminant ideals with independent generic cyclic Brauer summand.
+- **#1387 | [Fractional Fourier exact positivity thresholds](Mathematical-Physics/Kelvin-Mantovani-Fractional-Fourier-Exact-Markov-Threshold-Constant-Variable-Frames-20270102/paper.pdf)** — sharp tensor criterion, variable-frame Feller/Markov realization; no physical experimental claim.
+
 ## Kelvin verified headline — January 2, 2027, 05:59 UTC
 
 - **#1364 | [Complete arithmetic trace-profile realization](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Complete-Arithmetic-Multitrace-Profile-Realization-Generic-Hasse-Descent-Jets/proof.md)** — arbitrarily nonsplit simple factors and mixed single-minimal-copy rows, all finite inseparable heights; generic Hasse separation, exact scalar-span recovery and branchwise Cayley–Hamilton nilpotence. Infinite fields at rational ordinary central characters; companion finite-field theorem completes the semisimple profile classification. Lead proof and three independent cold audits. Not an all-radical or unreadable historical-remark resolution.
