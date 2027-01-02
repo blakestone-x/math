@@ -123,6 +123,15 @@ The contour factorization, ordinary typical-point IIC and one-root coupling are 
 
 No actuator forcing, general infinite-dimensional target, finite-time controllability, full Navier–Stokes regularity or practical pumping-performance claim.
 
+## Central-fiber trace closure and normalization
+
+**Mechanism:** retain the integral or trace-closed center hypotheses explicitly. The central polynomial can collapse under specialization; branch degrees and local ranks then separate. [Degree-two counterexamples](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/README.md) and [weighted normalization lifts](Algebra/Kelvin-Ait-Mohamed-Arbitrary-Differential-Ore-Extensions-Azumaya-Rank-Nonnormal-Semisimple-Central-Fibers-20270102/Exact-Normalization-Weighted-Branches-Actual-Simple-Module-Lifts/README.md) give concrete correction and replacement structure. Braun's exact original trace condition and existing weighted bounds are credited.
+
+## Continuum multicopy percolation tangents
+
+**Mechanism:** uniform discrete total-variation coupling, distant-leaf cancellation from marked MST bounds, moment tightness, and frozen-exterior circuit reconstruction combine to construct actual continuum laws. [Mass and inversion](Probability/Kelvin-Asselah-Schapira-Triangular-Critical-Site-Percolation-Intersection-Tail-Exponent-5-43-Nineteen-Copies-20270101/Continuum-Product-IIC-Overlap-Mass-Mobius-Inversion-Radial-Mixing-Joint-Palm-Tangents/README.md) passes through finite-mark Möbius covariance, a controlled missing image point, and annealed sampling. This is not geometric-loop inversion.
+
+
 ## Reproducibility
 
 Each contribution links to its mathematical statement, hypotheses, close prior work and proof. Where formal source exists, the links identify the actual theorem or component checked. Keep method-dependent lemmas reusable and extend them across a coherent body of results; preserve failed approaches with precise counterexamples rather than treating them as proofs of the target conjecture.

@@ -1,3 +1,17 @@
+## Owner-priority frontier — Erdős #85 (2027-01-02, open)
+
+[Exact question](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/85.lean): let f(n) be the least minimum degree forcing a (not necessarily induced) four-cycle in each simple graph of order n. Determine whether f(n+1)≥f(n) for all sufficiently large n. The quantifier is essential; finite drops are not a disproof.
+
+Prior gate (October 3–January 2 plus older sources): [aiXiv results ledger](https://aixiv.online/problems/erdos-85), [Walters et al.](https://aixiv.online/abs/2610.02192) finite 48→49 drop and conditional A-REG, [December 1 plateau](https://aixiv.online/abs/2612.00128), [December 2 deletion orders](https://aixiv.online/abs/2612.00918), [Davis leave constraints](https://itsdavis.com/solved-conjectures/results/erdos-85-four-cycle-threshold/leave/) and [near-incidence rigidity](https://itsdavis.com/solved-conjectures/results/erdos-85-four-cycle-threshold/rigidity/). Other adjacent prior includes the [C4-star Ramsey work](https://github.com/zach7036/c4-star-ramsey) and [He–Ma–Yang projective stability](https://doi.org/10.1016/j.jctb.2021.01.007). No full resolution found; no reproduction or claim based solely on a registry. Canonical full relevant graph/combinatorics trees checked, no duplicate exact project located.
+
+Independent routes: (i) all sufficiently large binary-square regular candidates, or an infinite obstructed subfamily, via genuinely global leave graph constraints; (ii) odd-degree near-square witness families whose next odd order is infeasible; (iii) structural classification or counterexamples independent of polarity-local edit assumptions; (iv) exact computational checks only as diagnostics, not asymptotic proof. Preserve failed routes. The known q=4 square regular example and connected nonbipartite leaves rule out simplistic parity / clique-completion arguments. Do not elevate a restriction on Cayley graphs, local edits, or one finite computation to a resolution. Fresh primary and full archive checks before each release.
+
+## Newly open follow-ons and candidate work
+
+- Brannan–Gerolin arXiv:2612.50181v1: possible sharp logarithmic Lp dual-gap stability with integrable-cost arbitrarily slow convergence; candidate only, cold proof and prior verification required.
+- Chen–Hua arXiv:2612.01850v2: existing canonical full dynamics is prior; only genuinely distinct polynomial exchange compression of entire exponent hierarchy is a candidate, not the dynamic theorem.
+- Thermal entropy in a simultaneous vanishing-ratio law: quantitative relative error/conditional noise control; generic additive-function martingale representation prior. No relative LLN published.
+
 ## Frontier update — January 2, 2027, 00:40 UTC
 
 Priority shortlist of genuinely remaining targets, not claims of solutions; retained ranked inventory below. Fresh direct source/canonical/90-day and older gate before any assignment. The prior Nagel candidate is retired after exact Fathom overlap; Park–Xiao critical all-path arithmetic companion is complete and supercritical renewal is prior.

@@ -490,3 +490,11 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 **Verified use:** [arbitrary differential Ore extensions](Algebra/Kelvin-Ait-Mohamed-Arbitrary-Differential-Ore-Extensions-Azumaya-Rank-Nonnormal-Semisimple-Central-Fibers-20270102/README.md). Commuting p-power tangent evaluations give binomial triangular functional independence; a central image in k[z] closed under all translations has monic minimal additive generator, by Hasse derivatives and Lucas digits. Separate generic normality from local image degrees; count distinct roots after Frobenius factoring. Classical differential modules, field centers, translation-polynomial theory and Artin–Procesi credited.
 
 **Failure mode:** do not substitute generic coefficients with poles at singular points; local rank need not equal tangent dimension. Nonnormal degree h need not be identified with r−s; semisimple quotient is not the full radical-bearing fiber.
+
+## BCL-01 — Primary-hypothesis trace-closure check
+
+[Exact correction](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/README.md): follow the citing theorem's proof to the original statement; preserve closure of the center under all trace coefficients, then test nonnormal gluing and specialized central fibers separately. Explicit arbitrary branch count versus bounded generic PI degree gives structural counterexamples. Classical Braun and matrix orders prior; never generalize the correction past the proved part.
+
+## IIC-01 — Uniform bridge comparison to continuum tangent
+
+[Mass-only construction](Probability/Kelvin-Asselah-Schapira-Triangular-Critical-Site-Percolation-Intersection-Tail-Exponent-5-43-Nineteen-Copies-20270101/Continuum-Product-IIC-Overlap-Mass-Mobius-Inversion-Radial-Mixing-Joint-Palm-Tangents/README.md): a bounded-radius discrete TV comparison with a distant mark, uniformly controlled factorial moments, and TV-complete local continuum laws give an actual limiting random measure. Transfer weighted Möbius pushforward off poles and use integrable missing-point tails; freeze exterior and reconstruct actual mass by open circuits. Keep finite-array TV, continuum marginal TV, joint weak convergence and quenched/annealed claims distinct.

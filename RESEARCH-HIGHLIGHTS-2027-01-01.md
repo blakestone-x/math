@@ -2,6 +2,16 @@
 
 Selected substantial results from the latest research batches. Mathematical hypotheses, exact scope and prior work are in the linked proofs.
 
+## Kelvin audited frontier additions — January 2, 2027, 01:35 UTC
+
+- **#1364** [Central-fiber cardinality counterexamples](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/README.md): correction to Brown–Yakimov's 2018 Theorem 3.1(a), with explicit degree-two prime domains over every characteristic and unbounded numbers of central-fiber simple modules. Braun's 1985 trace-ring hypothesis is essential; original sources and corrected scope credited; no rejection of other parts of the 2018 theorem.
+- **#1319 companion** [Continuum product IIC overlap mass](Probability/Kelvin-Asselah-Schapira-Triangular-Critical-Site-Percolation-Intersection-Tail-Exponent-5-43-Nineteen-Copies-20270101/Continuum-Product-IIC-Overlap-Mass-Mobius-Inversion-Radial-Mixing-Joint-Palm-Tangents/README.md): for 2–19 copies, unique continuum measure, locally uniform bridge approximation, exact weighted Möbius realization and inversion of mass only, radial mixing, independent continuum tangents at prescribed and annealed Palm marks. No geometric loop inversion or quenched sampling claim.
+- **#1361 companions** [Stochastic thermal response and entropy](Mathematical-Physics/Kelvin-Qian-Yin-Stationary-Ergodic-Langevin-All-Ratios-Sharp-Contrast-Giant-Intermediate-Diffusion-20270102/README.md): common-temperature friction-clock Stieltjes inverse law and pure-point phase identifiability; stationary work–heat endpoint joining obstruction; sharp entropy contrast, general spectral roughness and reversible three-state overshoot. Prior classical spectral tools are credited; only the mathematical models are addressed, not experimental engineering performance.
+- **#1363 companion** [Normalization and branch-weighted simple-module lifts](Algebra/Kelvin-Ait-Mohamed-Arbitrary-Differential-Ore-Extensions-Azumaya-Rank-Nonnormal-Semisimple-Central-Fibers-20270102/Exact-Normalization-Weighted-Branches-Actual-Simple-Module-Lifts/README.md): exact central map multiplicity composition and actual extension lifts; earlier weighted counting inequalities credited, no radical classification.
+
+All linked proof packages have independent internal mathematical checks and compiled manuscripts. External priority and peer review remain provisional. Erdős #85 is now an active open-problem priority, not a claimed solution.
+
+
 ## Kelvin January 2 UTC frontier
 
 - **#1363** [Arbitrary differential Ore extensions](Algebra/Kelvin-Ait-Mohamed-Arbitrary-Differential-Ore-Extensions-Azumaya-Rank-Nonnormal-Semisimple-Central-Fibers-20270102/README.md): exact simple dimensions and Azumaya rank stratification even at singular/nonnormal points; central images and all semisimple fiber multiplicities. Classical field-center and differential-module ingredients credited; no radical classification.
