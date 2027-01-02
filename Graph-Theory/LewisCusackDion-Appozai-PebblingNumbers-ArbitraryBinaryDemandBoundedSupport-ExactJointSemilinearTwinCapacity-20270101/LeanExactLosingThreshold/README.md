@@ -1,0 +1,12 @@
+# Exact losing-parameter threshold for arbitrary binary demands
+
+Parent: [Arbitrary binary demand magnitudes on bounded-support mixed twin templates](https://github.com/blakestone-x/math/tree/7d840b533efa91f8c1972a29e5c508a3963c6eac/Graph-Theory/LewisCusackDion-Appozai-PebblingNumbers-ArbitraryBinaryDemandBoundedSupport-ExactJointSemilinearTwinCapacity-20270101).
+
+Exact dependencies: [complete bounded-flow theorem](https://github.com/blakestone-x/math/tree/d5537a3ff914ba07e943458b2e7c3820b0704288/Graph-Theory/LewisCusackDion-Appozai-PlanarPebblingFixedDiameter-ExactFPTBoundedFlowCertificates-20270101/LeanBoundedFlowComplete) (85 reports, manifest 9a6fda81c0f4c00fd55ae300682a91bb44fd17e1d258f8860ce25c6e2ee58a6d) and the sibling LeanExactMixedTwinAggregate (76 reports, manifest 38f2c3d81a498958fc52ca66cb64d8c0c2f567565e6ebcfe9e2d7e98dd134e35).
+
+* `Lose.lean`: actual type stock-parameter record, parameter validity, realization by a single global stock configuration, exact linear mass equality, and exact linear aggregate table feasibility equivalence. `lose_exact` states that the quantified stock-parameter predicate in manuscript (10) is literally equivalent to existence of an actual losing initial stock of at least the input mass.
+* `MaxLoss.lean`: the zero stock loses for nonzero demand; every losing configuration is bounded by graph order times (quota−1), by the previous actual high-stock delivery theorem. `lose_threshold_exists_unique` proves existence and uniqueness of the integer transition threshold in manuscript (11). `threshold_actual_maximum` proves exact equivalence to existence of a losing stock of mass one below the threshold together with the universal guarantee at or above the threshold.
+
+Together with the earlier actual refined aggregate theorem, this is the complete finite mathematical reduction to the fixed linear integer formula, including exact optimization semantics. The general effective Presburger quantifier elimination and bit-complexity theorem used by the manuscript remain prose, not a claim of a verified executable FPT algorithm.
+
+Build: Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Set MATHLIB_ROOT and LEAN_BIN; optional PEBBLE_BASE and PEBBLE_MIXED allow overriding exact sibling dependency paths. The build verifies all three source manifests, compiles all dependency and new modules into a fresh temporary directory, and compares all 85+76+20 source and fresh-import axiom reports, allowing only the three standard axioms.
