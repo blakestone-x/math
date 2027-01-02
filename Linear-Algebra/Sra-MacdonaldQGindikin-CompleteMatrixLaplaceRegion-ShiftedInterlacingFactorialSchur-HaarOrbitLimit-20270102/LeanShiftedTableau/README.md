@@ -1,0 +1,9 @@
+# Literal shifted-interlacing tableau positivity and fractional-linear tilt
+
+Source: [immutable manuscript](https://github.com/blakestone-x/math/blob/3894ac2fee2f461827d49c32c8e6c6e6199376f0/Linear-Algebra/Sra-MacdonaldQGindikin-CompleteMatrixLaplaceRegion-ShiftedInterlacingFactorialSchur-HaarOrbitLimit-20270102/proof.md).
+
+The finite shape is an antitone list of row lengths on Fin l; its actual cells are dependent pairs of row and valid column. Tableau entries belong to Fin N, with literal weak row and strict column monotonicity. entry_ge_row proves the required entry bound by induction from those constraints. index_factor_nonneg handles the exact zero-based counterpart of the padded index in manuscript Eq. (10), including the boundary k+d−1<N and the case k≥M. factorial_tableau_nonneg proves nonnegativity of the sum over all semistandard assignments; tilted_tableau_nonneg applies this result to the actual scalar tilt and shifted order. tilted_finite_product verifies Eq. (15) for every real z and finite alphabets by exact rational identities (the stated nonnegative input ensures the original normalization denominators are positive); tilt_summable proves preservation of summability. geometric_shift and geometric_summable give the exact q-geometric input.
+
+Scope: the finite tableau sum and tilt, with actual semistandard constraints. The factorial alternant/tableau equality is classical (Macdonald and Goulden–Greene), the difference-alphabet stable identity is handled separately, and this package does not formalize the infinite Schur Cauchy probability measure, HCIZ integral, weak convergence or full matrix-law theorem.
+
+Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/absolute/mathlib LEAN_BIN=/absolute/lean bash build.sh`. Exact source checks, isolated compilation, 17 source/fresh-import axiom report matches and standard whitelist, no generated binaries.
