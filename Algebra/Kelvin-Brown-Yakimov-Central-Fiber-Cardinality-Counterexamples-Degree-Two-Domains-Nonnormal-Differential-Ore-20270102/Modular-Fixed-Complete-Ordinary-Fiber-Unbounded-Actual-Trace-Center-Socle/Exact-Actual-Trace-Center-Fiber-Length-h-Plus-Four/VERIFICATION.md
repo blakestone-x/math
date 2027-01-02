@@ -1,0 +1,9 @@
+# Verification record
+
+January 2, 2027. Exact 5,921-byte mathematical refinement was independently reconstructed by source-independent and fixed-surface workers, both FULL PASS, with lead conceptual PASS. Checks: B_*+dB_*=R, exact J1 monomial criterion by positive b-exponent, exhaustive generator-product factor options, pure coefficient class independence using missing scalar d, fixed square-zero summand and product, all referencing the exact audited predecessor.
+
+The predecessor is immutably published at 86a65b7e025c2cbb001e3ed6db6022f649f80d15, directory Modular-Fixed-Complete-Ordinary-Fiber-Unbounded-Actual-Trace-Center-Socle. Its theorem, notation, scalar-ring calculations, ordinary complete-fiber algebra, exact coefficient fiber, and socle argument are used unchanged, not reclassified. Domain transfer remains the predecessor's optional enlarged-center corollary over algebraically closed k.
+
+Final TeX is exactly 8,311 bytes, SHA-256 c1af5f053a059d5b089dccb5fe36980b495c2dd8ac6ded623d4f11c82874cafd. Both source-independent and fixed-surface final fidelity readers returned FULL PASS on this exact 8,311-byte TeX, comparing it against the 5,921-byte audited refinement and the immutable predecessor. The exact monomial classification, coefficient embedding, square-zero augmentation action, and trace-ring kernel scope were preserved. No source changes after final fidelity. No new numeric checker: the predecessor's bounded exact monomial enumeration for h=1,2,3,4 found 5,6,7,8 classes through total degree four, supporting but not proving the exact formula. This companion's exact proof exhausts all monomials at all degrees.
+
+Two pdfTeX 1.40.26 passes completed, final pass clean (no warnings, missing references, or overfull boxes). All three pages rendered and visually inspected. No external review, formal Lean or new absolute priority claim.

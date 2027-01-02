@@ -1,0 +1,11 @@
+# Verification
+
+- Frozen 18,430B theorem was reviewed by root (PASS) and one independent cold audit reported PASS at source preparation time. Final remaining cold/source audits pending; update only after completion.
+- Necessity checks: scalar extension of actual projective to chosen product of rational split residue blocks, exact primitive multiplicities under matrix Morita, constant complementary generic reduced rank and index.
+- Sufficiency checks: one-curve local virtual K0 classes, integer augmentation interaction decomposition, external tensor product residue multiplicities without a K0 product isomorphism; arbitrary sparse support tuple family.
+- Exact one-curve predecessor verified at immutable 79ded7f166721b4a9f3826b95440663a4d38bc37, paper blob c3151defc168da7e298da9b15811e69b98499ae2. Geometric theorem pin 409cc9867ea5a8d697367f8eea0d88d2d8bca5af.
+- Python diagnostic executed PASS: 480 signed sparse product systems across two to four axes, 39,208 exact array entries reconstructed, 183,107 marginal entries checked, degree-four and degree-eight crossing index obstructions. These check integer formulas, not replace proof.
+- Classical hereditary lattice patch, semilocal projective comparison, external K0 product, independent cyclic Laurent index and standard rank decompositions credited. Exact theorem concerns rational split local fibers and maximal independent generic index only.
+- PDF compilation pending in root; source agent read-only sandbox. Replace after verified build and fidelity.
+
+Final integrator receipt: dual independent cold proofs (source and MSS) and dual final source fidelity (MSS and coupled) PASS on exact 21,621-byte TeX. Final typesetting adjusted the section-symbol citation to plain text and the bullet glyph to a math glyph for the available font set, no mathematical change. Source SHA256 4f1e6d85329096f2df37bed9c965859af72ae8a0476466d5a2f8467be9c7a091; PDF b1b47032e2f82e819a48f72887695d4733c5fc19a00e05ce6adb8bde4ca1ced0, six pages compiled cleanly; all rendered and visually inspected. Exact root checker replay matched byte-for-byte. Second rolling and old source search found adjacent hereditary-order and curve K-theory work, no matching exact product margin criterion. Canonical main checked, external priority provisional.
