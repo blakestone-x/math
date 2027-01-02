@@ -1,0 +1,16 @@
+import UnconditionalUpper
+#print axioms DivisorWindow.primeLog_weighted_count
+#print axioms DivisorWindow.primeLog_sum
+#print axioms DivisorWindow.weighted_primeLog_bound
+#print axioms DivisorWindow.real_pseries_upper
+#print axioms DivisorWindow.weighted_primeLog_bound_two
+#print axioms DivisorWindow.pseries_product_bound
+#print axioms DivisorWindow.prime_factor_compare
+#print axioms DivisorWindow.prime_product_upper
+#print axioms DivisorWindow.prime_factor_exp
+#print axioms DivisorWindow.factor_card_log
+#print axioms DivisorWindow.large_factors_upper
+#print axioms DivisorWindow.all_totient_ratio_bound
+#print axioms DivisorWindow.elementary_mertens_envelope
+#print axioms DivisorWindow.unconditional_universal_upper
+#print axioms DivisorWindow.unconditional_theorem_A
