@@ -1,5 +1,7 @@
 # Expected faces of random embeddings: logarithmic order for every dense graph and the sharp complete-graph asymptotic
 
+**Priority correction, January 2, 2027.** This manuscript is an independent derivation, not a first resolution. Lluis Eriksson, *Face lengths in random embeddings of dense graphs*, AIRR ARR-2026-3GHCDVE02K8EKRZP, v1 (December 24, 2026) and [v2, December 31, 2026](https://airr.science/papers/ARR-2026-3GHCDVE02K8EKRZP/versions/v2/), DOI [10.5281/zenodo.25838617](https://doi.org/10.5281/zenodo.25838617), predates this work. Theorem 1 gives a sharper complete-graph mean, variance and normal limit; Theorem 2 proves logarithmic order for every simple graph of linear minimum degree. Its quantitative cut-discrepancy Theorem 3, Corollary 4 and Theorem 10 provide factorial moment comparisons, cumulants, Poisson and Brownian process results. Theorem 12 gives Poisson fixed-length counts and ranked lengths under weaker cut discrepancy. See the versioned primary paper. We credit these antecedents and withdraw overlapping novelty claims; the mathematical arguments below are preserved as independent proofs. The earlier manuscript's historical open-question descriptions should be read subject to this correction.
+
 January 2, 2027. Candidate for independent audit.
 
 ## 1. Statements and primary-source scope
