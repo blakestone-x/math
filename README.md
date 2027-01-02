@@ -36,7 +36,7 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Convex and discrete geometry
 
-- **Constant-density intersection Minkowski problems** (Meng–Xi–Yang–Zhang, 2026). In all section dimensions, the ball and a nonball have exactly the same ordinary or cone intersection measure above explicit thresholds. A smooth chord-measure branch bifurcates at the exact degree-two crossing. [Paper](Geometry/MengXiYangZhang-IntersectionMinkowski-ConstantDensitySymmetryBreaking-AllSectionDimensions-ChordBifurcation-20270102/paper.pdf)
+- **Constant-density intersection Minkowski problems** (Meng–Xi–Yang–Zhang, 2026). In all section dimensions, the ball and a nonball have exactly the same ordinary or cone intersection measure above explicit thresholds. A smooth chord-measure branch bifurcates at the exact degree-two crossing. [Paper](Geometry/MengXiYangZhang-IntersectionMinkowski-ConstantDensitySymmetryBreaking-AllSectionDimensions-ChordBifurcation-20270102/paper.pdf) · [Large-index limiting shapes](Geometry/MengXiYangZhang-IntersectionMinkowski-ConstantDensityLargeQ-MaximizersCollapseToFlatSectionBalls-20270102/paper.pdf)
 
 - **Latała–Nayar: Hilbert-space p-summing extremality.** In every real dimension at least two, Hilbert space fails to maximize the absolute p-summing norm for every non-even p > 2. Smooth norms arbitrarily close to Euclidean supply counterexamples through harmonic kernels; the full problem for even p ≥ 6 remains open. [Real proof](Geometry/LatalaNayar-HilbertPSummingExtremality-NegativeEveryNonEvenExponentAllDimensions-HarmonicKernel-20270102/paper.pdf) · [Complex analogue](Geometry/LatalaNayar-ComplexHilbertPSummingExtremality-NonEvenExponents-ProjectiveLaguerreKernel-20270102/paper.pdf)
 
@@ -62,7 +62,7 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Analysis, PDE and mathematical physics
 
-- **Quantum magic typicality and stabilizer geometry** (Liu–Liu, 2026). Closes the logarithmic gaps in the stabilizer polytope volume radius and magic threshold with exact leading constants: for n qubits, d=2ⁿ, the random-environment transition is at d²/(n² ln 2). A truncated exponential tilt supplies the proof. [Paper](Mathematical-Physics/LiuLiu-StabilizerPolytope-SharpGaussianGaugeVolumeRadius-MagicTypicalityExactLeadingThreshold-TruncatedExponentialTilt-20270102/paper.pdf)
+- **Quantum magic typicality and stabilizer geometry** (Liu–Liu, 2026). Closes the logarithmic gaps in the stabilizer polytope volume radius and magic threshold with exact leading constants: for n qubits, d=2ⁿ, the random-environment transition is at d²/(n² ln 2). A truncated exponential tilt supplies the proof. [Paper](Mathematical-Physics/LiuLiu-StabilizerPolytope-SharpGaussianGaugeVolumeRadius-MagicTypicalityExactLeadingThreshold-TruncatedExponentialTilt-20270102/paper.pdf) · [Direct Wishart construction](Mathematical-Physics/LiuLiu-StabilizerMagicTypicality-DirectWishartSharpThreshold-ConstructiveTruncatedStabilizerMixture-20270102/paper.pdf)
 
 - **Quantum zero-error distillation and min-Rains bounds.** For tensor-Pauli Bell supports, all 65,535 nonempty local-dimension-four supports have coincident SDP values. A twenty-state support in local dimension eight has strict regularized gap, with exact rates log₂(11/10) and log₂(8/7); the gap persists in higher powers of two. [Paper](Mathematical-Physics/WangDuan-ZhuWang-QubitPauliLattice-SharpLocalDimensionBoundary-QuquartCompleteClassification-OctitExactRegularizedMinRainsGap-20270102/paper.pdf) · [Exact arithmetic](Mathematical-Physics/WangDuan-ZhuWang-QubitPauliLattice-SharpLocalDimensionBoundary-QuquartCompleteClassification-OctitExactRegularizedMinRainsGap-20270102/exact_replay.py)
 
@@ -82,6 +82,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Number theory
 
+- **Optimal L-divisibility chain growth** (Lichtman, 2023). Resolves the explicit sharpness question after Theorem 1.10, and finds the exact nonlinear guarantee at every upper double-logarithmic density via the Dickman distribution. The linear coefficient is optimal only in the small-density limit. [Paper](Number-Theory/Lichtman-Bovey-Dickman-OptimalLDivisibilityChainGrowth-ExactAllDensityNonlinearCurve-20270102/paper.pdf)
+
 - **Erdős #858 rough-divisibility stability.** Generalizes the previously solved extremal constant to every fixed roughness power γ ≥ 1, with an exact eventual frontier, sharp square-root stability and a limiting size law for all near-optimal antichains. [Paper](Number-Theory/ChojeckiPajo-Erdos858-RoughDivisibilityPowerThresholds-SharpExtremalFrontierAndStability-20270102/paper.pdf)
 
 - **Fractional logarithmic divisor gaps** (Mendes France–Tenenbaum, Ford–Koukoulopoulos). Exact sharp mean orders for every fixed nonzero prime shift, including boundedness at the critical transition. For prime predecessors, finite limiting means follow under the stated Poisson–Dirichlet input. [Paper](Number-Theory/FordKoukoulopoulos-MendesFranceTenenbaum-ShiftedPrimeLogDivisorFractionalGaps-ExactMeanOrders-ConditionalPDLimit-MixedMomentTransfer-20270102/paper.pdf)
@@ -95,6 +97,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Beatty quotients** (Kátai–Phong, 2015). Proves two conjectures: Beatty quotients generate all positive rationals, and the matching rigidity statement for additive functions. [Paper](Number-Theory/KataiPhong-BeattyRationalRatio-Complete2015GroupAndAdditiveConjectures-20270101/paper.pdf)
 
 ### Combinatorics and graph theory
+
+- **Exact counting of acyclic parity orientations.** Counting is #P-complete already on simple planar bipartite subcubic graphs of arbitrarily large girth, whereas degree at most two is tractable. Distinct from the deterministic existence algorithm. [Paper](Graph-Theory/DagumLuby-GravierPetiteauSivignon-AcyclicParityOrientationCounting-SharpSubcubicBipartiteThreshold-20270102/paper.pdf)
 
 - **Odd colouring of line graphs** (Belmonte–Harutyunyan–Köhler–Melissinos, 2023). The chromatic number of the root controls the odd chromatic number logarithmically, disproving the conference-version boundedness prediction. For every eligible triangular graph L(Kₛ), the exact value is 1 + ⌈log₂ s⌉; includes loopless multigraphs. [Paper](Graph-Theory/BelmonteHarutyunyanKohlerMelissinos-LineGraphOddChromaticNumber-ExactLogarithmicChromaticOrder-ParitySignatures-20270102/paper.pdf)
 
