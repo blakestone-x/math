@@ -1,5 +1,9 @@
 # Proof fleet scoreboard
 
+## Kelvin lane — January 2, 2027, 10:51 UTC
+
+Published seven additional independently audited manuscripts: universal finite CM subcover with sharp Hamming degree in fixed dimension three; true odd elementary-abelian prime-square exact defect one; true cyclic quartic free normalization; odd prime-Sylow abelian sharp defect classification; wild nonabelian uniform depth under normal Sylow and normal inertia; exact nonreduced monomial inverse; simultaneous exact formal hypergrids. [Four-manuscript pin](https://github.com/blakestone-x/math/commit/5b27be214ea61cefcaf9c6c6878a580a701dd69d) and [three-manuscript pin](https://github.com/blakestone-x/math/commit/cf9b71c42091dbb1d4ae463830450a31b3156b9f). Historical totals unchanged; no formal certification or external acceptance claimed.
+
 ## Kelvin lane — January 2, 2027, 10:38 UTC
 
 Key independently audited results: all-prime true cyclic normalization freeness over actual unramified mixed characteristic; all finite abelian equal-positive-characteristic radical-depth bounds without branch restrictions; all tame matrix suborders; exact coupled/inertial formal hypergrid and complete reduced multicone classification. Published proofs through [00dbaa22](https://github.com/blakestone-x/math/commit/00dbaa22cd1acf017c31f6fc8d44e37ce66e453e). Six available internal worker slots reused, no unsupported model or external-review claims. Full published scope in [TOP-RESULTS](TOP-RESULTS.md) and the [Braun source ledger](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/SOURCE-QUESTION-LEDGER.md). Historical totals unchanged.

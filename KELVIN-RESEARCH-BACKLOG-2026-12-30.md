@@ -1,3 +1,18 @@
+## 10:51 UTC ranked research frontier (provisional)
+
+Published and independently audited: true cyclic prime and quartic unramified freeness, odd prime-Sylow abelian sharp 0/1 defect, true odd elementary-abelian prime-square exact defect one, sharp Hamming CM-cover degree even in fixed dimension three, nonabelian normal-Sylow/normal-inertia uniform radical depth, exact monomial inverse and sparse multisupport grids. Do not duplicate. Current-main and full archive plus rolling 90-day primary novelty gate mandatory.
+
+1. **92/100** — True cyclic odd prime-square and higher prime powers over unramified mixed-characteristic regular bases: free normalization versus exact counterexample.
+2. **89/100** — General wild nonabelian Galois uniform radical depth when inertia is not normal, or Sylow is not normal; seek bounded radicial orders rather than impose freeness.
+3. **88/100** — Extend sharp finite CM-cover degree and universal subcover beyond constant p-group free-locus torsors; precise fixed-dimension bounds.
+4. **85/100** — Full fixed-center actual nonreduced joint projective-fiber geometry beyond monomial cones and rational support trees.
+5. **84/100** — Arbitrary multi-support hypergraph/fixed Brauer class gluing beyond pairwise linear hypergraphs and common full intersections.
+6. **83/100** — Unramified mixed-characteristic higher wild abelian rank/exponent classification, including C8 and arbitrary exact defect.
+7. **82/100** — Generic-only split orders over regular centers: general radical-depth bound or counterexample.
+8. **79/100** — Higher inseparable residue height in minimal-copy arithmetic profiles and exact scheme-fiber control.
+9. **78/100** — Fresh important nonoverlapping targets, including new primary literature and current Fathom results.
+10. **75/100** — Lean formalization infrastructure and exact independent source audits where actual tools available.
+
 ## 10:38 UTC ranked research frontier (provisional)
 
 The complete unramified prime cyclic theorem and all abelian equal-characteristic depth theorem are published, also coupled/inertial hypergrids, full reduced multicone classification, unramified mixed2 sharp bounds. Do not repeat. Approximate routing scores: significance/20 tractability/20 approach/15 novelty/15 prestige/10 generalization/10 verifiability/5 publication/5. Current primary and full-archive novelty gate required.

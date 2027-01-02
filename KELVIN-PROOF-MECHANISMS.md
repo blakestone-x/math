@@ -561,3 +561,16 @@ Add multihomogeneous dehomogenized relations to a common normalizing error ring;
 
 ## ORB — Joint residue-field orbit dimensions and corner indices
 For coupled cyclic Brauer characters and inertial Azumaya factor, simultaneous embedding orbits replace independent rectangular repetition, and successive residue CSA index forces base width divisibility. Idempotent corner construction gives converse. [Proof](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Coupled-Inertial-Multicyclic-Hypergrid-Exact-Joint-Orbit-Cell-Divisibility-Formal-Classification/paper.pdf).
+
+
+## HCM — Artin–Schreier torsor, Hartogs, Hamming support
+A free constant p-group quotient off codimension at least three yields an étale torsor. For any finite horizontal CM factor Hartogs and H^1 vanishing trivialize AS torsors; successive p-group quotients force a universal subcover. Hamming parity-check columns and triple-independent planes give sharp exponential separable degree even in fixed dimension three. [Proof](Algebra/Kelvin-Maithani-Singh-Sridhar-Question25-Cyclic-Prime-Degree-Normalization-All-Odd-Characteristics-SNC-20270102/Universal-Finite-Cohen-Macaulay-Subcovers-Sharp-Hamming-Degrees-Fixed-Threefold/paper.pdf). Do not extend to arbitrary group or arbitrary CM geometry.
+
+## WNS — Normal Sylow, normal divisorial inertia and affine torsor filtration
+Choose normal inertia subquotients; purity over the regular base and normal quotient match all residue fields. The affine étale p-group torsor's composition factors are trivial, so the underlying module is free over the normal tame intermediate algebra; a bounded generator suborder and relative Frobenius over the original regular base give the uniform depth bound. [Proof](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Wild-Galois-Uniform-Radical-Depth-Normal-Sylow-Normal-Divisorial-Inertia/paper.pdf).
+
+## WML — Weighted moments and three-line Koszul obstruction
+Over actual unramified mixed characteristic, independent horizontal inertia directions in a cyclotomic Kummer eigenclass give a three-line interpolation deficit. Exact high-order moment lattice and Koszul regularity produce projective dimension one, descending by reflexive height-one equality. [Proof](Algebra/Kelvin-Maithani-Singh-Sridhar-Question25-Cyclic-Prime-Degree-Normalization-All-Odd-Characteristics-SNC-20270102/True-Elementary-Abelian-Prime-Square-Unramified-Mixed-Characteristic-Exact-Defect-One/paper.pdf). No claim for all higher p-primary extensions.
+
+## HGL — Simultaneous rectangular arrays on a linear hypergraph
+Full support arrays identify common completed central fibers; independent sparse active sets meeting in at most one axis can glue exactly when single-axis marginals match. Three opposite parity supports show arbitrary pairwise compatibility cannot be extrapolated. [Proof](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Simultaneous-Exact-Formal-Hypergrids-Shared-Intersections-Sparse-Active-Sets/paper.pdf).
