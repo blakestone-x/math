@@ -1,5 +1,12 @@
 # Ranked research programs worth reading first
 
+## Kelvin verified additions — January 2, 2027, 04:37 UTC
+
+- **#1364 | [Arbitrary inseparable residue and sharp geometric multiplicities](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Arbitrary-Inseparable-Trace-Residue-Excess-Sharp-Geometric-Multiplicity-Descent-Jets/README.md).** Exact arbitrary finite purely inseparable extension realization across every reducible split one-row profile, with coefficient field F(E^(p^a)) for a=min positive geometric determinant multiplicity valuation; no fixed-degree bound on residue degree. General necessary exponent bound and sharp split scope, not arbitrary nonsplit or multibranch. Classical norm ingredients credited.
+- **#1364 | [Coefficient-generated trace fields](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Coefficient-Generated-Arithmetic-Trace-Residues-Geometric-Incidence-Tensor-Jet/README.md).** Exact if-and-only-if connected geometric incidence plus Azumaya exception; all coefficient-generated trace residues over infinite base fields. Includes all actual residues when p∤n/char zero; sharp excess companion explicitly separate.
+- **#1374 | [Moving-ray Noetherian enveloping algebra obstruction](Algebra/Kelvin-Summerfield-Topley-Sierra-Walton-Positive-Characteristic-Moving-Ray-PBW-Automatic-Support-20270102/README.md).** Finite total positive central-pivot budget across rays, p-automatic support criterion with valuation-stratified widths over arbitrary fields, adjoint-local-finite span obstruction and primitive-center PBW structure. Classical p-envelope and Kreknin credited; general conjecture still open.
+
+
 ## Kelvin verified additions — January 2, 2027, 04:20 UTC
 
 - **#1364 | [Complete square-zero fiber classification](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/All-Trace-Profiles-Exact-Square-Zero-Central-Fiber-Classification/README.md).** All admissible trace profiles, arbitrary characteristic over algebraically closed fields; necessary and sufficient directed-saturation/component-boundary criterion and all arrays attained by PI domains. Constraints apply to total radical dimensions at arbitrary Loewy length, not arbitrary multiplication types.

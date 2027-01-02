@@ -24,9 +24,12 @@ Braun's separate remark after Theorem 8 on page 439 concerns residue-field arith
 12. [Universal exact-fiber domain transfer](Universal-Split-Order-Domain-Transfer-Exact-Central-Fibers-And-Trace-Profiles/paper.pdf) — All closed fibers and trace profiles, for generically split orders over algebraically closed fields; enlarged center. [Verification](Universal-Split-Order-Domain-Transfer-Exact-Central-Fibers-And-Trace-Profiles/VERIFICATION.md).
 13. [Discriminant scheme-data](Pointed-Pfaffian-Discriminants-Exact-DVR-And-Pinched-Valuation-Gaps/paper.pdf) — Characteristic-two pointed Pfaffian identities, ordinary/modified DVR valuations and integral-closure parity interpolation; sharp split pinch formulas. [Verification](Pointed-Pfaffian-Discriminants-Exact-DVR-And-Pinched-Valuation-Gaps/VERIFICATION.md).
 
+14. [Coefficient-generated arithmetic trace fields](Coefficient-Generated-Arithmetic-Trace-Residues-Geometric-Incidence-Tensor-Jet/paper.pdf) — necessary and sufficient geometric connectedness and full-degree exception, simultaneous domain realization over arbitrary infinite base fields, including all trace residues when characteristic does not divide n. [Verification](Coefficient-Generated-Arithmetic-Trace-Residues-Geometric-Incidence-Tensor-Jet/VERIFICATION.md).
+15. [Exact inseparable trace-residue discrepancy and sharp geometric-multiplicity exponents](Arbitrary-Inseparable-Trace-Residue-Excess-Sharp-Geometric-Multiplicity-Descent-Jets/paper.pdf) — pure residue exponent at most the minimum valuation of all positive geometric determinant powers; every reducible diagonal split one-row profile over finite purely inseparable E/F attains K=F(E^(p^a)), including scalar and degree-two cases, over domains. No degree bound at fixed PI degree. [Verification](Arbitrary-Inseparable-Trace-Residue-Excess-Sharp-Geometric-Multiplicity-Descent-Jets/VERIFICATION.md).
+
 ## What remains open in this series
 
-- Arbitrary nonrational trace-center residue extensions, including the possible discrepancy between the coefficient subfield and the actual trace-center residue field.
+- Arbitrary extra-inseparable trace-center residue extensions at **nonsplit and multibranch** profiles; coefficient-generated fields and reducible diagonal split one-row profiles are now classified.
 - Exact higher-radical multiplication structures and Loewy spectra at larger fixed radical arrays, including higher multiplicities.
 - Smooth-center unbounded depth in the small-characteristic range, numerical Nagata–Higman constants, fixed-center and Brauer-class preservation (not asserted).
 - Full scheme-theoretic trace-ring classification, and external referee review of the entire program.
