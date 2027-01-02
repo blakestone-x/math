@@ -1,0 +1,25 @@
+# Verification record
+
+Date: January 2, 2027. Internal independent mathematical proof review, external priority provisional.
+
+## Exact proof inputs and audits
+
+1. Closed-point inertia proof, exact 9,391 UTF-8 bytes. Independently audited by Jordan-Diagnostic and Entropic-Cold, both FULL PASS. Checks: strict henselization finite normal decomposition, residue purely inseparable part, decomposition stabilizer identifies closed inertia, invariants commute flat equalizers, factor degrees sum to original degree, residual field descent.
+2. Mixed generic factor / regular-cover supplement, exact 24,333 UTF-8 bytes. Its initial 13,338-byte sections 1–5 cover mixed cyclic/tame and SNC normal cyclic Sylow. Reviewers independently reconstructed faithful flat generic embedding, relative Frobenius injectivity via separability, cyclic free orders and common tame Galois closure, one full matrix embedding, Kummer cover regularity, tame DVR lemma and purity, and exact singular intermediate example. The later sections 6–7 (combined exact 24,333 bytes) add the coordinate simple-pole Artin–Schreier cover and arbitrary complete equicharacteristic coordinate-curve Galois composita. Jordan-Diagnostic and Entropic-Cold independently passed both additions, per root's confirmation. Explicit checks included monic free local cover, maximal ideal parameter count, diagonal inertia example, formal substitution injectivity, topological finite generation, regular sequence and free module, full Galois closure contained in chosen fraction field, all-characteristic split-cover conclusion, unit-root simultaneous coordinate rescaling. No auxiliary extension degree enters the rank-preserving matrix bound.
+3. The integrated TeX was authored from these exact audited proof notes, retaining algebraically closed coefficient field in the complete separated-coordinate theorem. The exact 27,053-byte integrated manuscript received final fidelity FULL PASS from two independent reviewers (Jordan and Odd). For the local build, itemized lists changed to enumerated lists and the section symbol was spelled out to avoid unavailable font; no mathematical text changed. The materialized source compiled twice to seven pages, 228,408 bytes; final log had no warnings, and all pages rendered visually clean.
+
+No computational experiment is required for these analytic results; the examples have exact valuation and monic presentation certificates in the proof. The bound W(bn) is the preceding effective absolute matrix-word constant, not a numerical closed formula. The mixed bound is the finite maximum of the previous tame constants, not claimed equal to W(bn).
+
+## Primary source and prior-art gate
+
+- Exact Stacks references cited: strict henselization normality/regularity (0BSK, 06LN, 06DI), finite henselian decomposition (04GE), Kunz flatness (0EC0), DVR Abhyankar lemma (0BRM, 0EXT), branch purity (0BMB), finite complete DVR degree formula (0EXQ, 09E8). SGA1 Exposé XIII §5 credited for classical tame normal-crossing base change.
+- Earlier exact absolute matrix-word pin 526e505b9225b35ea398141589c695ce1d625fac; cyclic contraction and tame invariant-word manuscripts directly pinned at c3f2e12f57627529d390ecda01894fe7ab527ebf. These are reused, not repackaged as new discoveries.
+- Actual canonical main read at c3f2e12f57627529d390ecda01894fe7ab527ebf; refreshed January 2 against the latest main before release (intervening work was independently verified transverse grids/unramified mixed2 and unrelated research). Compared from daf6836e229d28f5a90136993c4e0e85cda068bd through five intervening commits; relevant algebra additions were the cyclic and tame predecessors and transverse hypergrid, with no overlapping mixed factor or coordinate-cover result.
+- Rolling recent search October 4–January 2 and older search on Loewy/radical length, normalization, matrix suborders, Frobenius, Abhyankar and coordinate Galois covers found no matching rank-preserving arbitrary-suborder result. Recent Trung–Truong arXiv:2611.12008 concerns Frobenius-power ideal regularity on a singular hypersurface, not this regular-base bound. Prior classical ingredients are credited; novelty concerns their use for full scalar-fiber depth including the wild noncyclic examples.
+- Earlier exact internal coordinate-inertia/free-overorder criterion uses a basis with inertia subgroups coordinate, or a regular intermediate; our degree-p² example explicitly fails that inertia basis condition, while the larger regular flat cover delivers the original-rank bound.
+
+## Limitations
+
+No blanket general wild noncyclic bound, no assertion every field admits a regular flat splitting cover, no use of nonflat alterations, no inference from generic matrix splitting alone, no claim of a free order downstairs. Positive-characteristic Frobenius is not used for the all-characteristic split-cover part. All bounds concern the actual algebra modulo its maximal central ideal.
+
+Final fidelity receipt: Jordan-Diagnostic read exact integrated 27,053-byte TeX and reports FULL PASS, all sections and audited hypotheses preserved. Parent separately received receipt. No required mathematical edits.
