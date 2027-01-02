@@ -69,6 +69,8 @@ Braun's separate remark after Theorem 8 on page 439 concerns residue-field arith
 47. [Coherent arithmetic poset realization](Constant-Arithmetic-Poset-Diagrams-Coordinate-Order-Forest-Coherence/paper.pdf) — constant arithmetic diagrams on smooth coordinate centers, exact incidence, forest compatibility and cycle obstruction to coherent embedding only.
 48. [Independent multicyclic fixed-class exact composite packing](Fixed-Multicyclic-Brauer-Classes-Composite-Divisorial-Packing-Exact-Spectrum/paper.pdf) — exact bins and failure of all single height-one packing constraints as a complete criterion.
 
+49. [Universal full arbitrary-field central fibers and exact arithmetic trace residue fields](Universal-Arbitrary-Field-Charts-Exact-Arithmetic-Central-And-Trace-Residue-Fields/paper.pdf) — arbitrary finite closed ordinary residue extension, all finite actual trace-center residues and laws, including inseparable excess; exact polynomial feasibility and uniform degree bounds. No arbitrary-field decision, fixed-center or nilpotent scheme claim.
+
 ## What remains open in this series
 
 - Historical closure: both plausible p439 divisibility readings and substantial exact p440 arithmetic coefficient refinements are addressed in items 30–31. The exact historical mathematical typography remains unavailable; the broad p440 direction does not specify a unique coefficient problem. Exact prescribed composite valuation towers and constant arithmetic fans/coherent diagrams are now covered. Arbitrary non-valuative diagrams with changing centers and Brauer classes remain separate. See the [source-question ledger](SOURCE-QUESTION-LEDGER.md).
