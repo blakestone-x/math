@@ -18,6 +18,7 @@ Proofs, counterexamples and Lean formalizations for questions posed in the mathe
 
 Short statements with an explicit example or a one-line inequality.
 
+- **Freyer–Henk lattice-point dilation** (2021). The conjectured factor (2m−1)^n is false; the sharp factor is (2m)^n−2^n+1. A rational hexagon gives 13 rather than the predicted 9 in the plane. [Paper](Geometry/FreyerHenk-LatticePointDilation-ExactSharpIntegerMapAndTranslation-GenericVoronoi-20270102/paper.pdf)
 - **Erdős–Haight multiple packing** (1975). Can a set in (1, ∞) containing at most one integer multiple of each x > 1 have measure above 3/2? Yes. The sharp value is 1141/720, attained by an explicit union of five intervals. [Paper](Number-Theory/ErdosHaight-MultiplePacking-ExactSharpMeasure-UniqueExtremizer-1975-20270101/paper.pdf) · [Lean (uniqueness)](Number-Theory/ErdosHaight-MultiplePacking-ExactSharpMeasure-UniqueExtremizer-1975-20270101/LeanCompleteUniqueness/README.md)
 - **Permanents of PSD contractions** (Ebrahimnejad–Nagda–Oveis Gharan). If 0 ⪯ A ⪯ I, then per(A) ≤ 2^(−tr(I−A)). The constant is optimal and all equality cases are listed. [Paper](Linear-Algebra/EbrahimnejadNagdaOveisGharan-Kripner-PermanentTraceDeficit-ExactLogTwoConstant-EqualityClassification-MI54-20270101/paper.pdf)
 - **Kuramoto synchronization** (Wu–Brandes). Adding a universal vertex can destroy global synchronization. The counterexample is an explicit 49-vertex interval graph. [Paper](Graph-Theory/WuBrandes-Kuramoto-UniversalVertexClosure-Counterexample-IntervalGraphs-20270101/paper.pdf)
