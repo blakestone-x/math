@@ -1,0 +1,11 @@
+# Verification
+
+- Exact source: 27,536 bytes, SHA-256 `625d2e7fdc5e3b237ad48d30306e7be94848737d5d4965f9e1b5ab52d1b09347`.
+- PDF: 248,217 bytes, 7 pages, SHA-256 `c9dc634ce949002531b544b097dc7a862a48465fd90b4855abbc775cdc05fe3b`.
+- Independent cold mathematical checks: two reviewers returned FULL PASS on the exact 12,673-byte proof note, including the normality obstruction, complete-intersection zero-set stratum dimension, codimension-one Jacobian and valuation, projected-rank-one source generator minimality, private-variable inactive extras, projected-zero matching, and split order assembly. The coordinator independently checked the main criterion and construction.
+- Canonical overlap gate: prior full category and archive checks at `f49ed676a30b02e2927d479394ce44503bc77135`; exact diffs through `99802acb937441b626acd06dc9dd777a824f302a` and `db9a767e94bb1936303f80a5097bbef6eb8e72bf`. The previous joint-image-two/conic criterion and two-unused-direction theorem are explicitly distinguished and pinned. No counterpart found.
+- Prior-art gate January 2, 2027: rolling 90-day and older queries on three-generator fiber cones with a double-line relation, normal-center tensor realization, rank-one loci, and normal complete intersections of linear-form equations. Herschend–Iyama–Minamoto–Oppermann (arXiv:1409.0668) pure-power Geigle–Lenzing complete intersections and Chen–Weng November 4, 2026 related GL work are explicitly credited as adjacent, different defining laws. Classical reductions, Krull normality, and rank-one matrix structure are credited. No exact realization criterion located; external priority and peer review remain provisional.
+- Two successful pdfTeX 1.40.26 compilation passes, all seven pages visually inspected in a rendered contact sheet. No formal Lean certification claimed.
+- Rebuild with standard LaTeX: `pdflatex -interaction=nonstopmode -halt-on-error paper.tex` twice.
+
+- Independent final manuscript fidelity FULL PASS on 27,422-byte source (SHA-256 79dedb94cde96c468c4c4a08d206612dc0525b83ab3ef71da4448b01029b7f59). The reviewer requested one explicit assembly wording tightening: choose the common scalar in the maximal ideal times each raw corner ideal. The final source incorporates it, with no change to the tensor criterion or proof calculations. Rebuilt twice and rerendered affected pages.
