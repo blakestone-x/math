@@ -1,0 +1,11 @@
+# Literal bounded-degree good-edge-labeling counterexample family (Question 2)
+
+Immutable parent: https://github.com/blakestone-x/math/blob/60fe06b002fc13891444a2e309762eec992dc3ba/Graph-Theory/AndradeAraujoMorelleSauSilva-GoodEdgeLabelings-Question2Negative-BoundedDegreePlanarChains-StrictBackboneFiniteStateCertificate-20270102/proof.md.
+
+The genuine mathematical conclusion is formalized on a finite simple undirected graph with exactly the paper's overlapping J2 gadget copies. `GelLower.chain_admits_good` proves existence of a symmetric real labeling good for the original weak nondecreasing simple-path definition. A source-token-collision-free absolute chronological event sequence gives strictly ordered event-rank labels (the same rank order as the explicit source event schedule). The general temporal-walk theorem is converted to uniqueness of simple paths, including the proof that adjacent ties are impossible under injective edge labels. The actual finite graph embeds in the chronological event graph via the literal row table, and uniqueness pulls back along that injection.
+
+The actual lower bound `chain_label_count` in the prior packet is against *arbitrary* symmetric real good labels, ties allowed. The combined theorem `chain_good_unbounded` has both existence and the M+2 label lower bound for every M>0. The actual graph's degree is at most seven, attained at backbone vertex c3 for M≥4, and its eight-vertex gadget bags satisfy the three path-decomposition axioms (width seven). The top-level `GelLower.degree_seven_unbounded_labels` is the negative answer to the existence of a maximum-degree bound itself, not merely a finite test: for every K there is a finite simple graph of degree at most seven admitting good labels but requiring more than K distinct values.
+
+Formal scope: all the mathematical ingredients needed for the literal maximum-degree negative answer are included. The paper additionally establishes planarity, connectedness, and exact total edge count, which are not formalized in this package. Vertex count 5M+3 and the literal degree/width bounds are formal.
+
+Run the build against the four exact sibling packages. It recompiles all modules in a fresh temporary directory with pinned toolchain, verifies source hashes and matching fresh-import axiom reports. No native_decide, sorry, or custom axioms.
