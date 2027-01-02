@@ -1,5 +1,11 @@
 # Ranked research programs worth reading first
 
+## Kelvin verified additions — January 2, 2027, 04:46 UTC
+
+- **#1364 | [Exact split multitrace arithmetic residue classification](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Split-Multitrace-Arbitrary-Residue-Excess-Exact-Scalar-Span-Classification/README.md).** Complete supported-split multitrace criterion and domain realization, allowing actual residue E_j larger than coefficient K_j and requiring scalar E_j already in K_j span of original S; exact two-row example with proper excess. Classical norm theory and prior coefficient-generated/single-row constructions credited.
+- **#1364 | [Nonsplit one-row arbitrary-center profile realization](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Nonsplit-One-Row-Arbitrary-Centers-Weighted-Norm-Descent-Jets/README.md).** Exact ordinary and trace semisimple fibers for arbitrary Brauer classes and arbitrary finite centers over E, pure E/F, at least two minimal norm copies. Weighted descent jet and universal norm target, exact unique trace residue and coefficient law. Not arbitrary nonsplit multitrace or one-copy case.
+
+
 ## Kelvin verified additions — January 2, 2027, 04:37 UTC
 
 - **#1364 | [Arbitrary inseparable residue and sharp geometric multiplicities](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Arbitrary-Inseparable-Trace-Residue-Excess-Sharp-Geometric-Multiplicity-Descent-Jets/README.md).** Exact arbitrary finite purely inseparable extension realization across every reducible split one-row profile, with coefficient field F(E^(p^a)) for a=min positive geometric determinant multiplicity valuation; no fixed-degree bound on residue degree. General necessary exponent bound and sharp split scope, not arbitrary nonsplit or multibranch. Classical norm ingredients credited.
