@@ -1,4 +1,8 @@
-## Owner-priority frontier — Erdős #85 (2027-01-02, open)
+## Clarified owner priority — Braun (1985), PI additivity (2027-01-02)
+
+[Original paper](https://doi.org/10.1016/0021-8693(85)90020-1) and [2018 Brown–Yakimov paper](https://doi.org/10.1016/j.aim.2018.08.005): establish the strongest correct replacement for the unconditional central-fiber cardinality bound in Theorem 3.1(a), retaining Braun's trace-ring assumptions where required. Published degree-two counterexamples and initial correction at `300ab588c16a146aad0fbaabec098fc9022756b0`. Candidate exact multiplicity profile and sharp branch-sensitive estimates under final review; no claim until audited. Prior determinant additivity and connectivity mechanisms are credited; Chenevier's 2008 determinant descent theorem is exact established prior, stop reproduction. Erdős #85 below is optional independent frontier, not the intended owner question.
+
+## Optional frontier — Erdős #85 (2027-01-02, open)
 
 [Exact question](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/85.lean): let f(n) be the least minimum degree forcing a (not necessarily induced) four-cycle in each simple graph of order n. Determine whether f(n+1)≥f(n) for all sufficiently large n. The quantifier is essential; finite drops are not a disproof.
 
