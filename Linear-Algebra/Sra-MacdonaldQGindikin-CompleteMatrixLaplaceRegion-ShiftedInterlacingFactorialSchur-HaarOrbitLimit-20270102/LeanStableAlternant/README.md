@@ -1,0 +1,11 @@
+# Exact stable factorial alternant / difference-alphabet identity
+
+Source: [immutable manuscript](https://github.com/blakestone-x/math/blob/3894ac2fee2f461827d49c32c8e6c6e6199376f0/Linear-Algebra/Sra-MacdonaldQGindikin-CompleteMatrixLaplaceRegion-ShiftedInterlacingFactorialSchur-HaarOrbitLimit-20270102/proof.md).
+
+This package proves the novel stable difference-alphabet identity (11) algebraically, including its actual polynomial remainder and negative-Laurent-coefficient mechanism. alphabet_reverse identifies the product of linear factors reversed at its exact degree with the finite difference-alphabet generating factors; hSeries_product constructs the actual quotient in Mathlib's formal power series, and hInt includes negative-index zero. remainder_series_identity is polynomial monic division, reflected at a common bound E and multiplied by the inverse series of the denominator, whose constant coefficient is 1. remainder_coeff_identity gives the exact negative Laurent coefficient. No formal Laurent expansion is assumed.
+
+The actual descending Vandermonde matrix factors the evaluation matrix of the remainder columns. The low-degree monic columns give a lower triangular block of determinant 1; the top coefficient transformation is a lower triangular convolution matrix with diagonal 1, verified by a literal finite sum. stable_partition_identity proves over every field the complete determinant identity det(factorial alternant) = det(descending Vandermonde) * det(Jacobi–Trudi) for positive partition parts, N=l+m, M≤m+1, with arbitrary repetitions and zeros in both alphabets. stable_partition_quotient gives the actual quotient over real distinct b. This multiplied identity is valid even when the Vandermonde is zero. The empty partition is conventionally 1 and not included in the positive-row theorem.
+
+The external classical factorial alternant-to-tableau equality of Macdonald/Goulden–Greene remains separate; the source theorem's analytic infinite Schur probability/HCIZ limit is not formalized here. This is the full stable finite determinant identity rather than an assumed Schur equality.
+
+Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/absolute/mathlib LEAN_BIN=/absolute/lean bash build.sh`. Exact isolated source and fresh-import 26 axiom reports and standard whitelist; no generated binaries.

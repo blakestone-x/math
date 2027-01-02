@@ -1,0 +1,11 @@
+# Full finite shifted Jacobi–Trudi positivity and repeated-alphabet identity
+
+Source: [immutable parent manuscript](https://github.com/blakestone-x/math/blob/3894ac2fee2f461827d49c32c8e6c6e6199376f0/Linear-Algebra/Sra-MacdonaldQGindikin-CompleteMatrixLaplaceRegion-ShiftedInterlacingFactorialSchur-HaarOrbitLimit-20270102/proof.md).
+
+This package combines the earlier literal semistandard-tableau positivity with the independently proved stable determinant identity. ClassicalAlternantTableauFormula is an explicit proposition parameter to the theorems, expressing precisely the classical Macdonald/Goulden–Greene factorial alternant/tableau equality (10) for distinct real b, as cited in Molev–Sagan §2. It is not an axiom or an unproved declaration. Using that stated standard theorem premise, shifted_factorial_identity proves the exact difference-alphabet Jacobi–Trudi and factorial-tableau identity including repeated and zero alphabet entries (under sorted b). shifted_schur_positive proves the entire finite shifted-order Lemma 3 of the manuscript, with genuine shape and tableau constraints, and tilted_JT_positive proves the analogous actual determinant positivity after every nonnegative scalar tilt.
+
+The repeated-alphabet bridge is not assumed: formal power series coefficient continuity of inverse with constant coefficient one is proved by strong induction using Mathlib's coefficient recursion. This yields actual determinant continuity. The perturbation b_i+ε(N−i), ε>0, is injective, preserves descending order and does not decrease any coordinate; taking its limit handles repeated or zero entries. The tableau sum is also proved continuous, so equality, not only positivity, extends.
+
+Scope: full finite stable identity independently proved in LeanStableAlternant, and finite positivity / tableau identity under the explicitly named classical alternant formula, not the full infinite Schur Cauchy measure, Haar/HCIZ identity or weak-limit matrix law.
+
+Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/absolute/mathlib LEAN_BIN=/absolute/lean bash build.sh` with exact sibling LeanShiftedTableau and LeanStableAlternant (or set TABLEAU_DIR/STABLE_DIR). All 17+26 dependency and 14 new source/fresh-import axiom reports independently rebuilt, exact manifests and standard whitelist. No generated binaries.

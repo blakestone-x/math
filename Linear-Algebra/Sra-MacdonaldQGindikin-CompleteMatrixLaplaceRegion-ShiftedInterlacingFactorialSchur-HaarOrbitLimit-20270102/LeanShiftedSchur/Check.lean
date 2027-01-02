@@ -1,0 +1,16 @@
+import ShiftedSchur
+
+#print axioms GindikinContinuity.coeff_mul_cont
+#print axioms GindikinContinuity.coeff_inv_cont
+#print axioms GindikinContinuity.alphabet_factor_coeff_cont
+#print axioms GindikinContinuity.alphabet_product_coeff_cont
+#print axioms GindikinContinuity.hInt_cont
+#print axioms GindikinContinuity.JT_det_cont
+#print axioms GindikinPositivity.distinct_schur_positive
+#print axioms GindikinPositivity.perturbed_injective
+#print axioms GindikinPositivity.perturbed_antitone
+#print axioms GindikinPositivity.perturbed_ge
+#print axioms GindikinPositivity.shifted_schur_positive
+#print axioms GindikinPositivity.factorial_tableau_cont
+#print axioms GindikinPositivity.shifted_factorial_identity
+#print axioms GindikinPositivity.tilted_JT_positive
