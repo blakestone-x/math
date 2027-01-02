@@ -1,0 +1,15 @@
+# Graph adjacency survivor pencils: exact local reindexing and forest block composition
+
+This companion supplies the literal graph-adjacency reindexing component for the [tree universal spectral deletion flags proof](https://github.com/blakestone-x/math/blob/23bafb20961688f39731663e67e01f8f958cfde3/Graph-Theory/SchwenkMatsenEvans-Prouhet-TreeUniversalSpectralDeletionFlags-AllFixedAndGrowingOrders-ExponentialMateFibers-20270102/proof.md), extending the [actual recursive determinant-count theorem](https://github.com/blakestone-x/math/tree/074af5065906236a5498d6841e8024c12191ad9d/Graph-Theory/SchwenkMatsenEvans-Prouhet-TreeUniversalSpectralDeletionFlags-AllFixedAndGrowingOrders-ExponentialMateFibers-20270102/LeanActualDeterminantReadout).
+
+* `pencil_sum`: the actual graph degree-diagonal survivor pencil of a disjoint adjacency union is reindexed exactly to a block diagonal matrix, using the explicit survivor equivalence for partial injective marks and the neighbor-count equivalences.
+* `pencil_root_alive`: with a surviving new root attached to the designated child-root vertices, the actual graph survivor pencil is reindexed exactly to the root block matrix. The surviving-root degree is the actual number of surviving designated vertices; the old survivor degrees are incremented precisely at surviving designated child roots.
+* `pencil_root_dead`: if the new root is deleted, the actual graph survivor pencil is exactly the reindexed parent-absent forest pencil.
+* `forestPencil_step` and `forestRootCount_step`: these are the concrete recursive forest adjacency/pencil and surviving-root-count decompositions for the literal finite family vertex union.
+* `forestMatrix_append_reindex`, `forestRow_append_reindex`, `forestMatrix_append_child`, `forestRow_append_child`: the actual block matrices/rows of the earlier `TreeProfile.ForestIndex` implementation have exact reindexing under append and a single child with arbitrary given index equivalences.
+
+The remaining recursive representation theorem must compose these local isomorphisms with the dependent list of actual marked child matrices to obtain the separately specified global original-tree adjacency survivor indexing for the final two-level vertex unions. This package does not yet assert that final recursive representation theorem, rooted nonisomorphism, or asymptotic mate-fiber counts.
+
+Exact source dependencies: [LeanExactFiniteCore](https://github.com/blakestone-x/math/tree/44a1689f3096faf1d6a0250e65af72222fc43c9e/Graph-Theory/SchwenkMatsenEvans-Prouhet-TreeUniversalSpectralDeletionFlags-AllFixedAndGrowingOrders-ExponentialMateFibers-20270102/LeanExactFiniteCore) and [LeanLabelledAllocation](https://github.com/blakestone-x/math/tree/2713552281a02effa1b2d17411ee4567e0f56917/Graph-Theory/SchwenkMatsenEvans-Prouhet-TreeUniversalSpectralDeletionFlags-AllFixedAndGrowingOrders-ExponentialMateFibers-20270102/LeanLabelledAllocation), both checked against source manifests.
+
+Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh`.

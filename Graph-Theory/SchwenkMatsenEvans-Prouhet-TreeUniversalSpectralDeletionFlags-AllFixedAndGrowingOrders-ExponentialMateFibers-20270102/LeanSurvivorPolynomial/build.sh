@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+: "${MATHLIB_ROOT:?Set pinned Mathlib checkout}"
+: "${LEAN_BIN:?Set pinned Lean binary}"
+cd "$(dirname "$0")"
+MATHLIB_ROOT="$(realpath "$MATHLIB_ROOT")"
+LEAN_BIN="$(realpath "$LEAN_BIN")"
+test "$(git -C "$MATHLIB_ROOT" rev-parse HEAD)" = a090f46da78e9af11fee348cd7ee47bf8dd219d2
+"$LEAN_BIN" --version | tee /dev/stderr | grep -q 'version 4.30.0-rc1'
+sha256sum -c SOURCE-SHA256.txt
+build="$(mktemp -d)"
+trap 'rm -rf "$build"' EXIT
+export LEAN_PATH="$build:$MATHLIB_ROOT/.lake/build/lib/lean:$(find "$MATHLIB_ROOT/.lake/packages" -type d -path '*/.lake/build/lib/lean' | paste -sd:)"
+FINITE_CORE_ROOT="$(realpath "${FINITE_CORE_ROOT:-../LeanExactFiniteCore}")"
+GRADED_ROOT="$(realpath "${GRADED_ROOT:-../LeanGradedCancellation}")"
+ALLOCATION_ROOT="$(realpath "${ALLOCATION_ROOT:-../LeanLabelledAllocation}")"
+TWO_LEVEL_ROOT="$(realpath "${TWO_LEVEL_ROOT:-../LeanTwoLevelComplete}")"
+printf '%s  %s\n' 'd74572d32f813b37be9db4a2fd0829001a71581a11b33a2d1e70075df59b6fa1' "$FINITE_CORE_ROOT/SOURCE-SHA256.txt" '7639fe668e6f1e7b5918af5cabd5b42d6a67b6f56215d4b0ff98a00b6253881c' "$GRADED_ROOT/SOURCE-SHA256.txt" '2b459d820c648f50990ce61a261f65a0f37bd24cbeed6288e3ea1f8e7de8e5d2' "$ALLOCATION_ROOT/SOURCE-SHA256.txt" '3f6ea4a059785cba6464c4ad744c22f05ebfe9d7a12f7e265082bd4b86ec0d71' "$TWO_LEVEL_ROOT/SOURCE-SHA256.txt" | sha256sum -c
+for dep in "$FINITE_CORE_ROOT" "$GRADED_ROOT" "$ALLOCATION_ROOT" "$TWO_LEVEL_ROOT"; do (cd "$dep"; sha256sum -c SOURCE-SHA256.txt); done
+for module in TreeBase BranchProfile Cancellation; do
+  (cd "$FINITE_CORE_ROOT"; "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean") | tee -a "$build/dependency.log"
+done
+(cd "$GRADED_ROOT"; "$LEAN_BIN" -j1 -o "$build/GradedSeries.olean" GradedSeries.lean) | tee -a "$build/dependency.log"
+for module in Allocation ProfileCancellation; do
+  (cd "$ALLOCATION_ROOT"; "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean") | tee -a "$build/dependency.log"
+done
+(cd "$TWO_LEVEL_ROOT"; "$LEAN_BIN" -j1 -o "$build/FirstLevel.olean" FirstLevel.lean) | tee -a "$build/dependency.log"
+ACTUAL_ROOT="$(realpath "${ACTUAL_ROOT:-../LeanActualDeterminantReadout}")"
+printf '%s  %s\n' '3feb7e9eec0205931f221796a642484402e14435d0bedc634d9a5e55e5129c62' "$ACTUAL_ROOT/SOURCE-SHA256.txt" | sha256sum -c
+(cd "$ACTUAL_ROOT"; sha256sum -c SOURCE-SHA256.txt)
+for module in Normalized DeletedBase Regular Assembly Instantiation MarkedAssembly ActualCounts; do
+  (cd "$ACTUAL_ROOT"; "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean") | tee -a "$build/dependency.log"
+done
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/dependency.log")" = 279
+if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/dependency.log"; then exit 1; fi
+for module in $(cat modules.txt); do
+  "$LEAN_BIN" -j1 -o "$build/$module.olean" "$module.lean" | tee -a "$build/source.log"
+done
+"$LEAN_BIN" -j1 Check.lean | tee "$build/check.log"
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/source.log")" = 48
+test "$(grep -c 'depends on axioms\|does not depend on any axioms' "$build/check.log")" = 48
+diff -u "$build/source.log" "$build/check.log"
+if grep -Ei 'warning:|error:|sorryAx|Lean.ofReduceBool|native_decide' "$build/source.log" "$build/check.log"; then exit 1; fi
+python3 - "$build/source.log" <<'PY'
+import sys,re
+allowed={'propext','Classical.choice','Quot.sound'}
+for path, expected in [(sys.argv[1],48)]:
+    log=open(path).read()
+    reports=re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+    none=re.findall(r"'([^']+)' does not depend on any axioms",log)
+    assert len(reports)+len(none)==expected
+    assert len({x for x,_ in reports}.union(none))==expected
+    for decl,names in reports:
+        assert set(x.strip() for x in names.split(',') if x.strip()) <= allowed,(decl,names)
+print('PASS: 48 source/fresh-import matching reports; standard axioms only.')
+PY
