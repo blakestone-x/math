@@ -108,6 +108,8 @@ Selected results; the [extended guide](RESEARCH-GUIDE-2027-01-02.md) retains the
 
 ### Probability
 
+- **Wright–Fisher threshold winners and downcrossings** (Aldous–Shkolnikov, 2013 Problem 1). The exact joint generating law follows from tagged immigration transforms with factorially convergent coefficients; the small-threshold downcrossing variance has a sharp asymptotic. [Paper](Probability/AldousShkolnikov-0WrightFisher-ThresholdWinnersDowncrossings-ExactJointGeneratingLaw-TaggedImmigrationTransform-SharpSmallThresholdVariance-20270102/paper.pdf)
+
 - **Green-metric balls on lamplighters** (Gournay–Mathieu, 2015 Question 6). For every nontrivial finite lamp group on the line, by two standard walks, ball volume is of order r exp(r) and the boundary ratio is of order 1/r. [Paper](Probability/GournayMathieu-BrofferioWoess-LamplighterGreenMetricBalls-SharpFolnerBoundaryVolume-AllFiniteLampGroups-20270102/paper.pdf)
 
 - **Partly observed networks** (Aldous–Li, 2018 §4.1). A giant observed spectral gap certifies a giant true expanding core at constant observation times; the converse has exact leading observation threshold log(1/ε) divided by the true gap. [Paper](Probability/AldousLi-ImperfectlyObservedNetworks-MediumTimeGiantSpectralGap-BidirectionalSharpLogObservation-CutPeeling-20270102/paper.pdf) · [Log-free matching and time-uniform sparse estimation](Probability/AldousLi-ImperfectlyObservedNetworks-SparseObjectiveUniformRMS-LogFreeMaximumMatching-TimeUniformPoisson-20270102/paper.pdf) · [Lean deterministic cut and spectral transfer](Probability/AldousLi-ImperfectlyObservedNetworks-MediumTimeGiantSpectralGap-BidirectionalSharpLogObservation-CutPeeling-20270102/LeanDeterministicSpectralTransfer/README.md)
