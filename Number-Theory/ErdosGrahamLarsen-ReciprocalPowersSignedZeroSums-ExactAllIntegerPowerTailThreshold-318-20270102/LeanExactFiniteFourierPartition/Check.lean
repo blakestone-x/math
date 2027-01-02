@@ -1,0 +1,67 @@
+import FinalBridge
+import HighFrequencyStar
+import Signs
+import Reservoir
+
+#print axioms Erdos318.weightSum
+#print axioms Erdos318.Good
+#print axioms Erdos318.greedySub
+#print axioms Erdos318.greedyStep
+#print axioms Erdos318.greedy_step_good
+#print axioms Erdos318.greedy
+#print axioms Erdos318.greedy_selected_sublist
+#print axioms Erdos318.greedy_state_a
+#print axioms Erdos318.greedy_state_b
+#print axioms Erdos318.greedy_good
+#print axioms Erdos318.weightSum_sdiff
+#print axioms Erdos318.weightSum_pos
+#print axioms Erdos318.equal_weight_differences
+#print axioms Erdos318.weightSum_union
+#print axioms Erdos318.two_reservoir_solutions_partition
+#print axioms Erdos318.SignedPartitionProperty
+#print axioms Erdos318.tailWeight
+#print axioms Erdos318.strict_tail_necessary
+#print axioms Erdos318.reciprocalPower
+#print axioms Erdos318.reciprocalPower_pos
+#print axioms Erdos318.reciprocalPower_strict
+#print axioms Erdos318.reciprocalPower_necessary
+#print axioms Erdos318.reciprocalPower_tail_summable
+#print axioms Erdos318.full_integer_tail_necessary
+#print axioms Erdos318.distinct_multiples_distance
+#print axioms Erdos318.near_multiple_unique
+#print axioms Erdos318.common_near_multiple
+#print axioms Erdos318.forbidden_factor_distance
+#print axioms Erdos318.forbidden_factor_normalized
+#print axioms Erdos318.sum_toFinset_of_nodup
+#print axioms Erdos318.greedy_finite_residual
+#print axioms Erdos318.conditional_finite_partition_construction
+#print axioms Erdos318.productCode
+#print axioms Erdos318.mixedReservoir
+#print axioms Erdos318.reservoir
+#print axioms Erdos318.mixed_mem_iff
+#print axioms Erdos318.productCode_injective
+#print axioms Erdos318.reservoir_lcm
+#print axioms Erdos318.complete
+#print axioms Erdos318.sum_completion_count
+#print axioms Erdos318.many_good_completions
+#print axioms Erdos318.coinWeight
+#print axioms Erdos318.residueSum
+#print axioms Erdos318.centeredCharProduct
+#print axioms Erdos318.char_prod_sum
+#print axioms Erdos318.centeredCharProduct_expand
+#print axioms Erdos318.stdChar_orthog
+#print axioms Erdos318.finite_fourier_inversion
+#print axioms Erdos318.reciprocalDenWeight
+#print axioms Erdos318.reciprocal_sum_numerator
+#print axioms Erdos318.exact_residue_to_reciprocal
+#print axioms Erdos318.coinWeight_re
+#print axioms Erdos318.coinWeight_re_bound
+#print axioms Erdos318.two_residue_solutions
+#print axioms Erdos318.two_reciprocal_solutions_from_fourier
+#print axioms Erdos318.residual_rational_denominator
+#print axioms Erdos318.conditional_signed_partition_fourier
+#print axioms Erdos318.nearGoodProducts
+#print axioms Erdos318.near_good_star
+#print axioms Erdos318.SignedZeroProperty
+#print axioms Erdos318.signed_partition_iff_signed_zero
+#print axioms Erdos318.full_integer_signed_zero_necessary
