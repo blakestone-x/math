@@ -1,0 +1,9 @@
+# Verification and scope
+
+- Exact 8,755-byte affine proof: independent Binary and Jordan FULL PASS, parent reconstruction PASS. Global monic annihilators via free splitting algebra, finite Galois interpolation, determinant trick and invariant norm; 1+I localization and exact lifted relations over arbitrary finitely generated H.
+- Exact 13,017-byte formal proof: independent Binary, Jordan, Matroid FULL PASS, parent reconstruction PASS. Direct primary strong approximation statement (Popescu 2017 Def.6/Theorem 9), compatible kernel surjectivity, H^ell inverse-limit identification, finite chart counts, existential membership equations, nonlocal complete-factor decomposition and quantum-plane obstruction independently checked.
+- Complete unified 29,100-byte TeX: Jordan and Binary FULL fidelity PASS, no mathematical or scope edits. Four editorial references "Section 2" corrected to "Section 3" following Binary review; mathematics unchanged. Local source adds terminal newline.
+- Pinned canonical predecessor ec7215197fdb8def3287975a609f998b666b5b4a exact verified; recent main/commit searches "formal compatible central", "Artin approximation" and "Artinian central thickening" showed no matching prior. Fresh 90-day and older primary-source searches found classical generic division, CH, polynomial-law, representation/deformation machinery and strong approximation itself, not simultaneous exact affine and full formal tower realization. Classical sources credited, novelty and priority remain provisional.
+- No decision oracle for arbitrary F or H, no fixed global center/Brauer class, no primeness of formal H-base change asserted. The stated complete Noetherian J-adic hypothesis and finite H/J over F are essential to this scope; no arbitrary infinite-dimensional quotient claim beyond that compatible formal principle. No Lean formalization claimed.
+
+Eight-page PDF compiled twice cleanly, no warnings. All eight rendered pages visually inspected.
