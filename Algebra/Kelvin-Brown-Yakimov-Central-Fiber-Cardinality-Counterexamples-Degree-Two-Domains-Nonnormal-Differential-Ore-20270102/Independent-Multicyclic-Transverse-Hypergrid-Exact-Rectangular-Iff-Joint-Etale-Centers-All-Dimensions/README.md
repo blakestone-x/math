@@ -1,0 +1,11 @@
+# Exact formal hypergrid classification for independent transverse cyclic Brauer classes
+
+For any number of independent cyclic factors of degrees e_i, prescribe the generic matrix CSA of capacity t on the same smooth polynomial center as the earlier exact multicyclic profile theorem. A split tiled hypergrid (and **every** finite-depth modification at the chosen finite support) transfers with one full formal algebra isomorphism **if and only if** its array is an independent rectangular repetition in every coordinate, with repetition factors e_i, up to cyclic rotations of the coordinate-level lists. The base cell capacities have sum t.
+
+The proof descends the centers of the formal slices of actual saturated divisorial radical quotients as finite etale algebras over the actual common-intersection neighborhoods. Those centers are exactly the independent residue-center field normalizations. Their central maps into the joint intersection quotient combine to the full compositum; all sheet-orbit cell widths are then equal by dimension after scalar extension along each embedding of the compositum. This handles zero cells and arbitrarily many coordinate divisors without an unjustified hereditary assumption on higher-dimensional slices.
+
+The global construction preserves the same underlying central module and one exact compatible formal algebra diagram, hence every central power, reduced characteristic law and actual discriminant ideal image. The global linear map need not preserve 1 or multiplication. The domain target is possible iff the fixed generic matrix capacity is 1.
+
+Two strict examples from the two-divisor case show that exact previously known semisimple packing, individual divisorial block conditions, and even individual row and column repetition are insufficient on their own. The all-dimensional result upgrades the preceding partial two-grid theorem at 2746f6a5c99aad8254ad0ea1b4ae5949b337c3ef.
+
+The proof also extends to arbitrary ground field if the chosen actual closed-point residue splits the joint torsor, as indicated in the corollary. No claim for arbitrary formal templates, arbitrary prescribed Brauer classes or coupled/secondary cyclic ramification. Classical hereditary local form and earlier multicyclic profile/mixed local proofs credited. External priority and peer review provisional.
