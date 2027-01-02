@@ -1,0 +1,9 @@
+# Exact real infinite third-term constant
+
+Source: [Erdős–Selfridge #1063 manuscript](https://github.com/blakestone-x/math/blob/fb13df05fef8f48f79c2be5d0bc9270ed4f34416/Number-Theory/ErdosSelfridgeLEAP-BinomialAllButOneDivisibility-MultibandFoldedPigeonhole-ThirdTerm013-1063-20270102/proof.md). Baseline rational certificate is [LeanExactMultifoldAndCertificate](https://github.com/blakestone-x/math/tree/8bebfd7196070d7988cf5e5c4f462fa69ff9f726/Number-Theory/ErdosSelfridgeLEAP-BinomialAllButOneDivisibility-MultibandFoldedPigeonhole-ThirdTerm013-1063-20270102/LeanExactMultifoldAndCertificate), exact source-manifest SHA256 b9eb6377b4d472295cd94aa07782fbf411f1c6aebcede7d2377d4a0398652bf4.
+
+Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh` with pinned Mathlib cache and dependencies. Set BASE_DIR if the sibling package lies elsewhere. The build checks the full dependency manifest, compiles just FoldCert (five source reports) and this module (23 new reports), and compares all 28 source/fresh-import reports.
+
+The actual unconditional theorem `FoldAnalytic.explicit_constant_bound` proves that the real (C_*) of Section 1 is strictly below 13/100. Its signed change of indices is literal: `gain i` is log((i+2)/(i+1)) times the infinite sum of 1/((j+2)*((i+2)*(j+2)-1)), so i,j≥0 correspond to m≥2,j≥1 in the source. The proof establishes actual summability of the inner and outer series, the odd-power expansion of the logarithm, the geometric upper tail for log 2, conservative floor rounding and exact real/rational comparison; the already kernel-checked exact rational certificate is applied directly.
+
+Scope: this verifies the actual infinite numerical constant, independently of the complete finite minimum construction. The prime number theorem and Brun–Titchmarsh asymptotic estimate are not formalized here.

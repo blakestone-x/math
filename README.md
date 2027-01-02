@@ -32,6 +32,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Convex and discrete geometry
 
+- **Sun–Xiong subspace concentration conjecture** (2024). For every symmetric convex body and every quermassintegral, the conjectured subspace mass coefficient is sharp; positive higher-order equality is impossible. A projection identity converts the problem to ordinary cone-volume concentration. [Paper](Geometry/SunXiong-QuermassintegralSubspaceConcentration-FullConjecture-StrictNonattainment-SharpBoxes-20270102/paper.pdf)
+
 - **Schneider’s mixed Hessian support conjecture** (van Handel–Wang). The exact functional support characterization holds in all dimensions for n−1 real-analytic convex functions and one arbitrary C¹ convex function. [Paper](Geometry/SchneiderVanHandelWang-MixedHessianSupport-AllDimensions-AnalyticPlusOneC1-TightHallFoliation-20270102/paper.pdf)
 
 - **Circular cones** (Kabluchko–Lotz). Optimal Hausdorff stability for the fixed-statistical-dimension and unrestricted Lorentz-cone intrinsic-volume variance maximum, including the critical logarithmic dimension. [Paper](Geometry/KabluchkoLotz-CircularConeVariance-SharpHausdorffStability-CriticalDimension-20270102/paper.pdf)
@@ -64,6 +66,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Number theory
 
+- **Erdős–Selfridge binomial divisibility #1063.** The multiband folding construction improves the third logarithmic coefficient of the known upper bound from log 2 to 0.13. [Paper](Number-Theory/ErdosSelfridgeLEAP-BinomialAllButOneDivisibility-MultibandFoldedPigeonhole-ThirdTerm013-1063-20270102/paper.pdf) · [Lean (finite construction)](Number-Theory/ErdosSelfridgeLEAP-BinomialAllButOneDivisibility-MultibandFoldedPigeonhole-ThirdTerm013-1063-20270102/LeanCompleteFiniteConstruction/README.md) · [Lean (analytic constant)](Number-Theory/ErdosSelfridgeLEAP-BinomialAllButOneDivisibility-MultibandFoldedPigeonhole-ThirdTerm013-1063-20270102/LeanExactAnalyticConstant/README.md)
+
 - **Binomial and multinomial divisibility, Erdős #728 extension** (Sothanaphan–Pomerance). The sharp typical first-failure scale for r independent summands is exp(√(log(r!) log T)); the same constant governs prescribed gaps. [Paper](Number-Theory/ErdosGrahamRuzsaStraus-Li-Pomerance-MultinomialDivisibility-AllFixedArity-SharpLogFactorialThreshold-20270102/paper.pdf)
 - **Cyclic survival of binary gap patterns** (Logvinovich–Perez, v2.3). With at least one odd gap, 21 of 127 seven-gap patterns survive every rotation modulo 3. The limiting fraction is 1/6. [Paper](Number-Theory/Cyclic-Survival-20270101/Cyclic-Survival.pdf) · [Lean (scope and checks)](Number-Theory/Cyclic-Survival-20270101/README.md#lean-verification)
 - **Signed sums of reciprocal powers** (Erdős–Graham). Exact criterion for every integer power r ≥ 2 and every starting point M. Extends Larsen's solution of the square case. [Paper](Number-Theory/ErdosGrahamLarsen-ReciprocalPowersSignedZeroSums-ExactAllIntegerPowerTailThreshold-318-20270102/paper.pdf)
@@ -71,6 +75,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Beatty quotients** (Kátai–Phong, 2015). Proves two conjectures: Beatty quotients generate all positive rationals, and the matching rigidity statement for additive functions. [Paper](Number-Theory/KataiPhong-BeattyRationalRatio-Complete2015GroupAndAdditiveConjectures-20270101/paper.pdf)
 
 ### Combinatorics and graph theory
+
+- **Maximum local dimension of posets.** The sharp leading constant is 1/4: the largest local dimension on n points is (1/4+o(1))n/log₂n, matching the known lower bound. Ordered transitivity and entropy give the upper bound. [Paper](Combinatorics/KimMartinMasarikLewis-Krapivin-PosetLocalDimension-SharpQuarterConstant-OrderedRegularityEntropy-20270102/paper.pdf) · [Density-aware hypergraphs](Combinatorics/KrapivinPrzybockiSanhuezaSubercaseaux-ErdosPyber-HypergraphDensityEntropy-ExactTotalAndPointwiseLocal-20270102/paper.pdf) · [Graphon entropy](Combinatorics/KrapivinPrzybockiSanhuezaSubercaseaux-ErdosPyber-GraphonLocalPartiteEntropy-ExactDensestInducedKernelAndHostExtremal-20270102/paper.pdf)
 
 - **Rank-three set representations** (Poljak–Rödl–Turzík, 1981). Minimal forbidden induced graphs can have arbitrarily large cliques; an explicit infinite family is minimal under every vertex deletion. [Paper](Graph-Theory/PoljakRodlTurzik-RankThreeSetRepresentation-MinimalForbiddenCliqueBound-Negative-CompletedTriangleStrip-20270102/paper.pdf)
 - **Local partite graph covers** (Goetze–Schwebler, Question 47, 2026). For every fixed r ≥ 2 and multiplicity k ≥ 2 the decision problem is NP-complete. Kneser graphs of fixed fractional chromatic number three require logarithmically growing local cover size, answering Q46. [Complexity](Graph-Theory/SchweblerKnauerUeckerdt-LocalPartiteCoverFixedMultiplicity-CompleteNPComplexity-FiniteAnchorHomomorphism-20270102/paper.pdf) · [Kneser obstruction](Graph-Theory/GoetzeSchwebler-KneserLocalPartiteCover-UnboundedFixedFractionalChromatic-ExteriorGaloisBoxComplex-Q46-20270102/paper.pdf) · [Lean (exterior and equivariant upper map)](Graph-Theory/GoetzeSchwebler-KneserLocalPartiteCover-UnboundedFixedFractionalChromatic-ExteriorGaloisBoxComplex-Q46-20270102/LeanExteriorClosureSphere/README.md)
