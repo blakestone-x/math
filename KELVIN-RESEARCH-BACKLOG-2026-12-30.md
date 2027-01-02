@@ -1,3 +1,18 @@
+## 09:28 UTC provisional ranked research frontier
+
+Complete all finite groups equal-char normalization classification, reflexive regular threefold depth, fixed curve, fixed ramified and unramified tiled scopes and complete W3 single-target geometry are published. Do not repeat. Explicit pending work: mixed inertial×cyclic and connected reduced-degree-one theorem. Scores are routing judgments, not proof or probability. Parts significance/20 tractability/20 approach/15 novelty/15 prestige/10 generalization/10 verifiability/5 publication/5, fresh exact primary and canonical novelty check needed.
+
+1. **88/100** (16/18/14/14/8/9/5/4) — Exact connected nondegenerate rank-one locus for all primitive degree-one nil-free (active determination in progress).
+2. **87/100** (20/11/13/14/10/10/4/5) — Mixed-characteristic normalization classification (tame extension and genuinely new wild cyclic p).
+3. **83/100** (19/9/12/15/9/10/4/5) — Arbitrary prescribed fixed Brauer classes and non-tiled full formal diagrams.
+4. **83/100** (19/10/11/14/9/10/5/5) — Fixed-degree radical depth in regular centers dimension≥4 and larger defect, plus nonreflexive threefold.
+5. **81/100** (18/10/12/14/9/9/5/4) — General Hooshmand intermediate multifold factorization dichotomy, code and hyperplane tools.
+6. **81/100** (17/12/12/14/8/9/5/4) — Domain realization keeping arbitrary marked operator identities (specific residual actions).
+7. **81/100** (19/10/10/15/9/10/4/4) — Fresh high-significance source-open targets beyond current exact families.
+8. **76/100** (16/10/11/14/8/9/4/4) — Strong nonvaluative specialization diagrams outside fixed-curve/tiled model.
+9. **74/100** (16/10/10/13/8/9/4/4) — Affine-to-projective coherent diagram transfer, bundles and gluing.
+10. **74/100** (15/12/11/10/8/9/5/4) — Formalize independently audited major proofs or executable symbolic certificates.
+
 ## 08:53 UTC ranked research frontier (provisional)
 
 The complete finite abelian equal-characteristic classification is published at 1ad69e86c5ba2cbb5ef02800b1e1fa0eb12b319c; root-free fixed normal-center all-field transfer at 9bdbc65fcd44ba98382b9fe8e0a45bd413ab9057. Broad solved cases are no longer targets. The nonnormal same-center formal extension is now solved and published at 83a4dfe54a04f7c7454aba01e570b9410ecae974 with dual proof and final fidelity. Do not repeat it. The ten next opportunities below are scored heuristic priorities, **not** proof or novelty claims. Parts in order: significance /20, tractability /20, approach /15, novelty /15, prestige /10, generalization /10, verifiability /5, publication /5. Refresh actual source-open status, 90-day and older primary literature, other lanes before assigning.
