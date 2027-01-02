@@ -117,6 +117,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Combinatorics and graph theory
 
+- **Priority-queue graph layouts** (Di Giacomo–Didimo–Förster–Ueckerdt–Zink, 2025). The density conjecture follows from a universal linear degeneracy bound; the complete-graph lower bounds improve, and fixed-order conflict graphs coincide with grounded L-graphs, yielding exact clique and single-page counting algorithms. [Paper](Graph-Theory/DiGiacomoDidimoForsterUeckerdtZink-PriorityQueueLayouts-DensityConjecture-GroundedLConflictExactAlgorithms-20270102/paper.pdf)
+
 - **Minimum cycle factors in quasi-transitive digraphs** (Bang-Jensen–Nielsen, 2008). A polynomial-time constructive algorithm for arbitrary thresholds, using the discrete convexity of the path–cycle tradeoff; also weighted omission penalties and mandatory vertices. [Paper](Graph-Theory/BangJensenNielsen-Gutin-QuasiTransitiveMinimumCycleFactor-FullPolynomialAlgorithm-ConvexPathCycleTradeoff-20270102/paper.pdf)
 
 - **Strong tournament reversal conjecture** (Bang–Jensen, 1994). The worst-case number of reversals needed for vertex k-connectivity has sharp leading coefficient 1/2: at most k(k+1)/2 + O(k log k) uniformly in the order. The exact additive-zero conjecture remains open. [Paper](Graph-Theory/BangJensenJohansenYeo-StrongTournamentReversal-1994Conjecture-AsymptoticallySharpAdditiveKLogK-DistributedScoreRepair-20270102/paper.pdf)
