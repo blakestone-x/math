@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\clip}{\operatorname{clip}}
+\title{Population-only inference for known stochastic recursions despite empirical transience:\\
+truncation, regenerative efficiency, bootstrap and local impossibility}
+\author{Kelvin Research}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fan and Glynn give a known stochastic recursion whose population chain is positive recurrent, but whose empirically driven chain is transient, so that the direct stationary plug-in estimator fails to exist. We construct a different, growing-horizon empirical estimator that is strongly consistent for bounded Ces\`aro rewards assuming only convergence of the population expectation, and a truncated regenerative ratio that is strongly consistent whenever the population cycle length and total absolute reward are integrable. Population stretched-exponential return tails and polynomial reward growth yield root-$n$ asymptotic linearity, consistent variance estimation and a valid ordinary iid bootstrap of the modified estimator, without requiring any empirical-chain recurrence. For the entire power-law reset-age example of Fan and Glynn, one parameter-independent truncation schedule restores efficient estimation of the stationary mean along the full bounded-score tangent model. Conversely, even within positive recurrent reset-age laws having stretched-exponential cycle tails, the stationary expectation of a bounded reward is discontinuous in total variation and cannot be estimated uniformly consistently in any total-variation neighborhood of the source law. This separates pointwise efficiency from uniform estimability. Classical increasing-order $U$-statistic methods are credited; the contribution is their application to the empirical-transience obstruction, the population-only regenerative conditions, bootstrap of the modified estimator and sharp local nonuniformity.
+\end{abstract}
+
+\section{Setting and relation to the source}
+Let $E$ be a standard Borel state space and $Z$ a standard Borel noise space. Let $r:E\times Z\to E$ be measurable, fix a state $x_0$, and consider
+\[
+ X_0=x_0,\qquad X_{k+1}=r(X_k,Z_{k+1}),
+ \qquad Z_1,Z_2,\ldots\ \text{iid with law }\mu .
+\]
+The map $r$ is known; the law $\mu$ is unknown. We observe $n$ independent noises with empirical distribution $\mu_n$. The population and empirically driven chains use $\mu$ and $\mu_n$, respectively.
+
+Fan--Glynn \cite[Example 1.1 and Section 1]{FG} show that an empirically driven chain may fail to have a stationary distribution even when the population chain is positive recurrent. Their example, revisited in Section~\ref{sec:age}, has reset probability determined by the upper tail of the noise law, while every empirical law has bounded support. Their main theory develops influence functions and sufficient conditions for stationary and nonstationary plug-in estimation, including conditions controlling the population and empirical dynamics simultaneously. We avoid the need for an empirical stationary law by changing the estimator rather than imposing such control.
+
+Increasing-order $U$-statistics and resampling have a long history \cite{Hoeffding,Frees}; Schick--Wefelmeyer \cite{SW} use them to estimate invariant laws of linear processes. Fan--Glynn also employ $U$-statistic tools in their proofs. Thus we do not claim novelty for increasing-order $U$-statistics, their classical orthogonal decomposition, or Gaussian limit methods. Our results use bounded finite-horizon kernels to repair the source's empirical-transience obstruction, extend the repair to general regenerative cycles under population-only assumptions, and identify a matching limitation of uniform inference. We discuss the related working-paper titles for which a complete public text was not available in Section~\ref{sec:prior}.
+
+\section{Finite-horizon empirical resimulation}\label{sec:kernel}
+For a measurable real function $H$ of $m$ noise arguments with $|H|\le B<\infty$, set
+\[
+ \theta_H=\int H\,d\mu^{\otimes m},\qquad
+ V_{n,H}=\int H\,d\mu_n^{\otimes m},\qquad
+ U_{n,H}=\frac{1}{(n)_m}\sum_{\substack{i_1,\ldots,i_m\\
+                                 \text{all distinct}}}
+                         H(Z_{i_1},\ldots,Z_{i_m}),
+\]
+where $1\le m\le n$ and $(n)_m=n(n-1)\cdots(n-m+1)$. Symmetrization of $H$ leaves all three quantities unchanged. The following estimates use no assumptions on the underlying recursion.
+
+\begin{lemma}[Universal finite-kernel estimates]\label{lem:kernel}
+Let $b=\lfloor n/m\rfloor$. Then
+\begin{align}
+ \E U_{n,H}&=\theta_H,\qquad
+ \Pp(|U_{n,H}-\theta_H|\ge t)\le
+              2\exp\left(-\frac{bt^2}{2B^2}\right),\quad t>0,\label{eq:conc}\\
+ |V_{n,H}-U_{n,H}|&\le 2B\left(1-\frac{(n)_m}{n^m}\right)
+                    \le \frac{B m(m-1)}n. \label{eq:collision}
+\end{align}
+For the symmetrized kernel $H^s$, define the centered first projection
+\[
+ a_H(z)=m\left(\int H^s(z,z_2,\ldots,z_m)
+                          \prod_{j=2}^m\mu(dz_j)-\theta_H\right).
+\]
+Then
+\begin{equation}\label{eq:projection}
+ U_{n,H}-\theta_H=\frac1n\sum_{i=1}^n a_H(Z_i)+R_{n,H},
+ \qquad
+ \E R_{n,H}^2\le (m/n)^2\Var(H^s(Z_1,\ldots,Z_m)).
+\end{equation}
+The first bound in \eqref{eq:collision} is sharp as a bound over bounded measurable kernels and nonatomic noise laws.
+\end{lemma}
+\begin{proof}
+The distinct-index average is the average over all permutations of the sample of the mean of the first $b$ disjoint blocks of size $m$. For each fixed permutation the block variables are independent with values in $[-B,B]$, and their mean is centered by subtracting $\theta_H$. Convexity of the exponential, followed by the independent bounded-variable moment generating function bound, proves \eqref{eq:conc}. Unbiasedness follows by independence for each distinct-index tuple.
+
+Conditional on the observed sample, pick $m$ indices independently and uniformly. With probability $(n)_m/n^m$ they are distinct, in which case the conditional mean of $H$ is $U_{n,H}$; on the other event its mean lies in $[-B,B]$. This proves the first bound in \eqref{eq:collision}, and the union bound over pairs of indices proves the second. If $\mu$ is nonatomic, the sample values are distinct almost surely. The symmetric measurable kernel equal to $B$ when any two arguments coincide and $-B$ otherwise attains the first bound almost surely.
+
+For completeness, let $h_j$ be the order-$j$ canonical components of the classical Hoeffding decomposition of $H^s$. They can be constructed by inclusion--exclusion of conditional expectations on coordinate subsets; conditioning on any proper subset of its $j$ arguments gives zero for $h_j$, $j\ge1$. Different index subsets are orthogonal by integrating an argument appearing in only one subset. The decomposition therefore gives
+\[
+ \Var(H^s)=\sum_{j=1}^m\binom mj \E h_j^2,\qquad
+ \E R_{n,H}^2=\sum_{j=2}^m
+                    \frac{\binom mj^2}{\binom nj}\E h_j^2 .
+\]
+The first component contributes $m h_1=a_H$. Since
+$\binom mj/\binom nj\le(m/n)^j$ for $j\ge1$, the second formula is bounded by the right side of \eqref{eq:projection}. This is the classical decomposition, not a new $U$-statistic theorem in isolation.
+\end{proof}
+
+Let henceforth the degrees and bounds $m=m_n$ and $B=B_n$ be subpolynomial in $n$, meaning that they are $O(n^\epsilon)$ for each $\epsilon>0$. Write $H_n$ for the corresponding kernel and $\theta_n=\E H_n$.
+
+\begin{corollary}\label{cor:limit}
+If $\theta_n\to\theta$, then $V_{n,H_n}$ and $U_{n,H_n}$ converge to $\theta$ almost surely. If also $\sqrt n(\theta_n-\theta)\to0$ and $a_{H_n}\to a$ in $L^2(\mu)$, then
+\[
+ \sqrt n(V_{n,H_n}-\theta)=\frac1{\sqrt n}\sum_{i=1}^n a(Z_i)+o_{\Pp}(1),
+\]
+and the same is true for $U_{n,H_n}$. In particular the limit is centered normal of variance $\mu(a^2)$, including the degenerate case.
+\end{corollary}
+\begin{proof}
+For each fixed $t>0$ the probabilities in \eqref{eq:conc} are summable, while \eqref{eq:collision} vanishes. The first assertion follows from Borel--Cantelli. At the central-limit scale the collision term is $O(B_n m_n^2/\sqrt n)=o(1)$, and \eqref{eq:projection} gives a centered remainder with root-mean-square $O(B_n m_n/\sqrt n)=o(1)$. The difference between the two scaled sums with $a_{H_n}$ and with $a$ has variance $\|a_{H_n}-a\|_2^2$, since both functions are centered. Apply the iid central limit theorem to the fixed function $a$.
+\end{proof}
+
+\subsection{Ordinary iid bootstrap and feasible variance}
+For a probability measure $\nu$, define
+\[
+ a_{H}^{\nu}(z)=m\left(\int H^s(z,z_2,\ldots,z_m)
+                    \prod_{j=2}^m\nu(dz_j)-\int H\,d\nu^{\otimes m}\right),
+ \qquad s_{H,\nu}^2=\int (a_H^\nu)^2\,d\nu.
+\]
+For our subpolynomial-size kernels we can estimate this variance without empirical recurrence.
+
+\begin{lemma}[Variance and bootstrap]\label{lem:bootstrap}
+Under the hypotheses of the second assertion of Corollary~\ref{cor:limit},
+\[
+ s_{H_n,\mu_n}^2\longrightarrow \mu(a^2)\qquad\text{almost surely}.
+\]
+Conditionally on the observed sample, draw $n$ independent bootstrap noises with law $\mu_n$, write their empirical measure as $\mu_n^*$, and recompute $V_{n,H_n}^*=\int H_n\,d(\mu_n^*)^{\otimes m_n}$. Its conditional centered law
+\[
+ \mathcal L\big(\sqrt n(V_{n,H_n}^*-V_{n,H_n})\mid Z_1,\ldots,Z_n\big)
+\]
+converges weakly almost surely to the same centered normal law. The assertions extend jointly to a fixed finite number of kernels (padding shorter kernels by unused arguments if necessary), and to a smooth function of their means at a point where it is defined.
+\end{lemma}
+\begin{proof}
+For $K$ of $2m-1$ arguments given by
+\[
+ K(z,z_2,\ldots,z_m,z'_2,\ldots,z'_m)
+   =H^s(z,z_2,\ldots,z_m)H^s(z,z'_2,\ldots,z'_m),
+\]
+there is the exact identity
+\[
+ s_{H,\nu}^2=m^2\left(\int K\,d\nu^{\otimes(2m-1)}
+                   -\left(\int H\,d\nu^{\otimes m}\right)^2\right).
+\]
+Use \eqref{eq:conc} and \eqref{eq:collision} for the two kernels $H_n,K_n$ with bounds $B_n,B_n^2$ and degrees $m_n,2m_n-1$. For all sufficiently large $n$ these degrees do not exceed $n$. Their empirical means differ from their population means by $O(n^{-1/4})$ almost surely: the concentration probabilities at this deviation are summable, and the collision bounds are $o(n^{-1/4})$. After multiplication by $m_n^2$, the errors still tend to zero; for squaring the first mean use $|u^2-v^2|\le2B_n|u-v|$. Thus
+$s_{H_n,\mu_n}^2-s_{H_n,\mu}^2\to0$, and the latter population variance converges to $\mu(a^2)$ by the assumed $L^2$ convergence.
+
+Apply Lemma~\ref{lem:kernel} conditionally, with $\mu_n$ instead of $\mu$. In this experiment the population kernel mean is $V_{n,H_n}$. The collision and projection-remainder estimates are uniform in the original sample. Therefore the conditional expansion consists of the scaled average of $n$ independent centered variables $a_{H_n}^{\mu_n}(Z_i^*)$ plus a remainder tending to zero in conditional probability. Their absolute values are bounded by $2m_nB_n=o(\sqrt n)$, so the conditional triangular-array Lindeberg condition holds. Their variance tends almost surely to $\mu(a^2)$. The conditional central limit theorem follows, with the zero-variance case following by Chebyshev's inequality. For a vector apply the argument to every fixed linear combination (and the covariance identity by polarization). The usual first-order Taylor argument yields the assertion for a smooth function, with a nonzero denominator required for ratios.
+\end{proof}
+
+These results concern the modified finite-horizon estimator, not a direct bootstrap of a nonexistent empirical stationary expectation. One need not enumerate all $n^m$ resimulation paths to approximate $V_{n,H}$: an independently simulated mean of $N_n$ paths conditional on $\mu_n$ has conditional variance at most $B_n^2/N_n$, and hence negligible root-$n$ error if $B_n\sqrt{n/N_n}\to0$. This is only a sufficient simulation-budget statement, not an optimized computational-cost theorem.
+
+\section{Consistency without empirical recurrence}\label{sec:universal}
+\begin{theorem}[Bounded rewards]\label{thm:cesaro}
+Let $f:E\to\mathbb R$ be bounded measurable. Assume only that
+\[
+ \theta=\lim_{m\to\infty}\frac1m\sum_{k=0}^{m-1}\E_\mu f(X_k)
+\]
+exists. For any sequence of integer horizons $m_n\to\infty$ with $m_n=n^{o(1)}$, define $\widehat\theta_n$ to be the finite-horizon Ces\`aro expectation obtained by simulating the specified recursion from $x_0$ using iid noise with law $\mu_n$. Then $\widehat\theta_n\to\theta$ almost surely. If instead $\E_\mu f(X_m)\to\theta$, the same holds for the empirical terminal-time expectation at $m_n$.
+\end{theorem}
+\begin{proof}
+For the Ces\`aro assertion, let $H_m$ be the average of the first $m$ rewards of the deterministic recursion applied to $m$ input noises (the last input may be unused). It is measurable and bounded by $\|f\|_\infty$. Its population mean converges to $\theta$ by assumption, and its empirical mean is precisely $V_{n,H_m}$. Apply Corollary~\ref{cor:limit}. The terminal-time kernel is $f(X_m)$ and has the same uniform bound. Neither conclusion uses existence of an invariant distribution for the empirical chain.
+\end{proof}
+For example, the population Ces\`aro assumption holds for bounded rewards in a positive recurrent irreducible countable-state chain. The theorem also applies whenever convergence is known by some other population argument. It provides pointwise consistency rather than a distribution-free convergence rate to the infinite-horizon target. For bounded kernels, the proof gives distinct-index consistency already if $\lfloor n/m_n\rfloor/\log n\to\infty$, together with mean convergence; the with-replacement version additionally follows from this proof when $m_n^2/n\to0$. The collision estimate is optimal for unrestricted measurable kernels, not necessarily for the particular recursion under study.
+
+\section{Population-only regenerative inference}\label{sec:regen}
+Suppose that the initial state $x_0$ is a known regeneration state and let
+\[
+ \tau=\inf\{k\ge1:X_k=x_0\}
+\]
+with the convention $\inf\varnothing=\infty$. The singleton $\{x_0\}$ is measurable in the standard Borel space, so $\tau$ is a stopping time for the noise filtration. At a finite return the recursion restarts at the deterministic state with a fresh iid sequence, giving genuine regenerative cycles. Assume
+\begin{equation}\label{eq:integrable}
+ a=\E_\mu\tau<\infty,\qquad
+ \E_\mu\sum_{k=0}^{\tau-1}|f(X_k)|<\infty .
+\end{equation}
+Put $Y_A=\tau$, $Y_B=\sum_{k<\tau}f(X_k)$, $b=\E_\mu Y_B$ and $\theta=b/a$. This is the regenerative occupation expectation: the probability measure defined by
+$\pi(D)=a^{-1}\E_\mu\sum_{k<\tau}\mathbf 1_D(X_k)$
+is invariant by the telescoping occupation identity and the return to $x_0$. It is the relevant stationary law for the regenerative class; no uniqueness of invariant laws outside that class is asserted.
+
+For integers $m\ge1$, $L>0$, define
+\[
+ A_m=\min(\tau,m),\qquad
+ B_{m,L}=\clip_{[-L,L]}\left(\sum_{k=0}^{\min(\tau,m)-1}f(X_k)\right).
+\]
+Here $\clip_{[-L,L]}(y)=\min(L,\max(-L,y))$. These measurable kernels require only $m$ noises; they are defined even if the simulated chain never returns. Take the deterministic schedules
+\[
+ m_n=\min\left(n,\max\left(1,\left\lfloor
+                   \exp\sqrt{\log(n+1)}\right\rfloor\right)\right),
+ \qquad L_n=\exp\big((\log(n+1))^{3/4}\big).
+\]
+Both tend to infinity, are subpolynomial and satisfy $L_n/m_n^q\to\infty$ for every fixed $q>0$.
+
+\begin{theorem}[Regenerative ratio]\label{thm:ratio}
+Under \eqref{eq:integrable}, the estimator
+\[
+ \widehat\theta_n=\frac{V_{n,B_{m_n,L_n}}}{V_{n,A_{m_n}}}
+\]
+is defined for every observed sample and converges to $\theta$ almost surely, without any empirical-chain recurrence assumption.
+
+Suppose in addition that for some positive constants $c,C,\gamma$ and $q\ge0$,
+\begin{equation}\label{eq:tail}
+ \Pp_\mu(\tau>t)\le C e^{-ct^\gamma}\quad(t\ge0),
+ \qquad |f(X_k)|\le C(1+k)^q\quad(k<\tau)\ \text{almost surely}.
+\end{equation}
+Then $\widehat\theta_n$ is asymptotically linear with centered influence function
+\begin{equation}\label{eq:if}
+ \psi(z)=\frac{\mathcal A_B(z)-\theta\mathcal A_A(z)}{a},\qquad
+ \mathcal A_J(z)=\sum_{i=1}^\infty
+                 \big(\E_\mu[Y_J\mid Z_i=z]-\E_\mu Y_J\big),
+ \quad J=A,B.
+\end{equation}
+The series converge in $L^2(\mu)$. In particular
+\[
+ \sqrt n(\widehat\theta_n-\theta)\ \Longrightarrow\
+ N(0,\mu(\psi^2)).
+\]
+The corresponding empirical first-projection variance estimator is strongly consistent and the ordinary iid bootstrap of this ratio (using the same schedules) is valid almost surely.
+\end{theorem}
+\begin{proof}
+The denominator is at least one for every sample. The population truncated means converge to $a,b$ by dominated convergence, since $A_m\le\tau$ and $|B_{m,L}|\le\sum_{k<\tau}|f(X_k)|$. The kernels are bounded by $m,L$, respectively. Corollary~\ref{cor:limit} therefore gives almost-sure convergence of both means and their ratio.
+
+Under \eqref{eq:tail}, both $Y_J$ have all finite moments. Indeed the reward sum is bounded in absolute value by a constant times $(1+\tau)^{q+1}$. On population paths the accumulated $m_n$-step reward is at most a constant times $m_n^{q+1}$, so clipping is inactive for all sufficiently large $n$ almost surely. Let $Y_{A,n}=A_{m_n}$ and $Y_{B,n}=B_{m_n,L_n}$. Each differs from its infinite-cycle counterpart only when $\tau>m_n$. For suitable $c',C'>0$, the stretched-exponential tail absorbs every polynomial factor, giving
+\[
+ \|Y_{J,n}-Y_J\|_2\le C'e^{-c'm_n^\gamma}.
+\]
+Since $m_n$ grows faster than every fixed power of $\log n$, the population mean error times $\sqrt n$ tends to zero.
+
+For each $i$, $Y_J\mathbf 1_{\{\tau<i\}}$ is measurable with respect to the noise prefix $Z_1,\ldots,Z_{i-1}$ and hence independent of $Z_i$. Thus the $i$-th centered term in \eqref{eq:if} equals
+\[
+ \E_\mu[Y_J\mathbf 1_{\{\tau\ge i\}}\mid Z_i=z]
+                    -\E_\mu[Y_J\mathbf 1_{\{\tau\ge i\}}].
+\]
+Its $L^2$ norm is at most $2\|Y_J\mathbf 1_{\{\tau\ge i\}}\|_2$, a summable sequence by \eqref{eq:tail}. The first projection of the symmetrized finite kernel is exactly
+$\sum_{i\le m_n}(\E_\mu[Y_{J,n}\mid Z_i=z]-\E_\mu Y_{J,n})$:
+conditioning the distinguished argument of the symmetric kernel is equivalent to inserting that argument in each original slot and averaging. The difference from $\mathcal A_J$ in $L^2$ is at most
+\[
+ 2m_n\|Y_{J,n}-Y_J\|_2+
+             2\sum_{i>m_n}\|Y_J\mathbf 1_{\{\tau\ge i\}}\|_2,
+\]
+which tends to zero. Corollary~\ref{cor:limit} applies jointly to the two means. The first-order expansion of the ratio gives the influence \eqref{eq:if}. Lemma~\ref{lem:bootstrap}, applied jointly and then to the ratio, gives the variance and bootstrap statements. Although the polynomial pathwise bound was assumed only for the population process, the clipping bounds the empirical kernels everywhere, so all empirical and conditional-bootstrap remainder bounds remain valid.
+\end{proof}
+
+For precision, an explicit variance estimator in Theorem~\ref{thm:ratio} is
+\[
+ \widehat a_n^{-2}\int
+       \big(a_{B_{m_n,L_n}}^{\mu_n}(z)
+                    -\widehat\theta_n a_{A_{m_n}}^{\mu_n}(z)\big)^2
+                    \,\mu_n(dz),\qquad
+ \widehat a_n=V_{n,A_{m_n}}.
+\]
+The variance identities of Lemma~\ref{lem:bootstrap} apply by polarization.
+
+\subsection{When the influence is efficient}
+Under just \eqref{eq:tail}, the result is a pointwise asymptotic expansion and bootstrap theorem. For an efficiency claim one must specify a tangent model. Here is a sufficient population-only condition.
+
+\begin{corollary}[Bounded-score tangent model]\label{cor:eff}
+In addition to \eqref{eq:tail}, suppose every bounded measurable centered score $h$ defines a path
+$d\mu_t=(1+th)\,d\mu$
+for all sufficiently small $|t|$, and along each such path the return-tail and pre-return polynomial bounds in \eqref{eq:tail} hold with common constants on some interval about zero. Then the regenerative functional is differentiable along each path, with derivative $\int \psi h\,d\mu$. In the tangent model of such paths, $\psi$ is the canonical influence function and the estimator in Theorem~\ref{thm:ratio} attains the information bound for regular estimators.
+\end{corollary}
+\begin{proof}
+For a finite kernel, differentiation of the product law inserts the score $h_t=h/(1+th)$ into each of its slots. This score is centered under $\mu_t$ and is uniformly bounded on a sufficiently small parameter interval. The contribution from a completed cycle before the relevant slot has zero expectation against that score. The same uniform stretched-exponential tail estimates as in Theorem~\ref{thm:ratio} bound the sum of the corresponding infinite-cycle contributions uniformly; the error from truncation is at most a constant times $m\|Y_m-Y\|_2$ plus the summable tail over $i>m$, uniformly in $t$. In particular, after possibly restricting the interval, the polynomial pre-return bound makes the chosen clipping inactive on these population paths for all sufficiently large $n$. Each finite-kernel mean and its derivative are continuous in $t$ (finite product integrals with bounded scores and bounded kernels). Uniform convergence of the means and derivatives therefore gives differentiability of the untruncated means, and at zero their derivatives are $\int\mathcal A_J h\,d\mu$. Differentiating the ratio gives the stated derivative.
+
+Bounded centered functions are dense in $L^2_0(\mu)$, so the canonical gradient on this tangent space is $\psi$. Along fixed bounded-score local alternatives $\mu_{t/\sqrt n}$, the iid likelihood ratio has the standard local normal expansion. The joint central limit theorem for the scaled sums of the score and of $\psi$, with the expansion in Theorem~\ref{thm:ratio}, gives by the third lemma a normal shift with mean $t\int\psi h\,d\mu$. Subtracting the differentiable target at the local alternative removes precisely that shift. This establishes regularity along these paths, and the canonical gradient gives the usual information-bound variance (the supremum of the scalar score bounds over the dense tangent space). We make no uniform assertion across arbitrary noise perturbations not belonging to these paths.
+\end{proof}
+The differentiability assumption cannot simply be dropped from a general semiparametric claim, because a perturbation of the driving law may alter recurrence. The next section gives a model in which the needed local condition can be verified directly.
+
+\section{Repair of the power-law reset-age counterexample}\label{sec:age}
+Consider the recursion of Fan--Glynn \cite[Example 1.1]{FG}, on nonnegative integers with the same noise space:
+\[
+ r(x,z)=
+ \begin{cases}x+1,&z\le x,\\0,&z>x.\end{cases}
+\]
+Let $q_i=\mu([0,i])$, assume $0<q_0<1$ and unbounded full support for the power-law model, and put
+\[
+ s_0=1,\qquad s_k=\prod_{i=0}^{k-1}q_i\quad(k\ge1).
+\]
+For the first return from zero, $\Pp(\tau>k)=s_k$, which follows by requiring the successive $k$ noise inputs to be at most the current age. Consequently the regenerative stationary distribution and its mean age, when finite, are
+\[
+ A=\sum_{k\ge0}s_k,\qquad B=\sum_{k\ge0}ks_k,\qquad
+ \pi(k)=s_k/A,\quad \theta=B/A.
+\]
+In the source the unknown noise law has masses proportional to $(z+1)^{-\beta}$, $1<\beta<2$. Integral comparison gives
+$1-q_i\ge c(i+1)^{1-\beta}$ for some $c>0$. Using $1-u\le e^{-u}$ in the product,
+\[
+ s_k\le C e^{-c'k^{2-\beta}},
+\]
+for some positive $C,c'$. In particular, the population chain is positive recurrent, has finite mean age and all stationary age moments. Before its first return, $X_k=k$, which provides the deterministic polynomial reward bound for $f(x)=x$.
+
+For any empirical law with mass at zero and finite largest observation $M$, a block of $M+1$ zero noises drives the chain to a state strictly beyond $M$, after which the state increments forever. Such a block appears almost surely, by independent trials on disjoint blocks. Thus the empirical chain started from zero eventually escapes, and no stationary law exists for this empirical chain (from each state it escapes almost surely). The original sample eventually contains a zero almost surely. This is precisely the finite-support obstruction of the source; the direct empirical stationary plug-in functional is not available.
+
+The modified estimator has a simple evaluation formula. Write $\widehat q_i=\mu_n([0,i])$ and $\widehat s_k=\prod_{i<k}\widehat q_i$ with $\widehat s_0=1$. Clipping is inactive at every path for sufficiently large $n$ because the $m_n$-truncated age reward is at most $m_n^2$. Hence
+\begin{equation}\label{eq:age}
+ \widehat\theta_n=
+      \frac{\sum_{k=0}^{m_n-1}k\widehat s_k}
+           {\sum_{k=0}^{m_n-1}\widehat s_k}
+ \qquad\text{for all sufficiently large }n .
+\end{equation}
+This follows by summing the probabilities of the successive surviving ages of the truncated cycle. It can be evaluated by sorting the $n$ observations and then maintaining cumulative counts and one running product for $0\le i<m_n$; this uses $O(n\log n+m_n)$ arithmetic/comparison operations in the usual unit-cost model (no bit-complexity claim).
+
+\begin{theorem}[Efficient pointwise repair]\label{thm:age}
+One deterministic schedule $m_n$ of Theorem~\ref{thm:ratio}, independent of $\beta$, yields a strongly consistent and asymptotically normal estimator \eqref{eq:age} for every source law $1<\beta<2$. More generally the conclusion holds for reset-age laws with $q_0>0$ and survival bounded by a stretched exponential. Its explicit influence function at the source law is
+\begin{align}
+ \mathcal A_g(z)&=\sum_{k=0}^\infty g(k)s_k
+        \sum_{i=0}^{k-1}\left(\frac{\mathbf1_{\{z\le i\}}}{q_i}-1\right),
+                          \qquad g(k)=1\ \text{or}\ k,\label{eq:ageif}\\
+ \psi(z)&=(\mathcal A_k(z)-\theta\mathcal A_1(z))/A .
+\end{align}
+The sums in \eqref{eq:ageif} converge uniformly and absolutely in $z$. For the source power-law laws this is the canonical influence function for the bounded-score tangent model with dense tangent space $L^2_0(\mu)$, and asymptotic variance $\mu(\psi^2)$ is attained. The ordinary iid bootstrap of \eqref{eq:age} is valid and the variance estimator is consistent.
+\end{theorem}
+\begin{proof}
+The population tail and reward bounds above verify the hypotheses of Theorem~\ref{thm:ratio}. The finite sums for cycle length and reward are sums of products of CDF factors. For a product of $k$ such factors, the derivative under a contamination direction at $z$ is exactly
+$s_k\sum_{i<k}(\mathbf1_{\{z\le i\}}/q_i-1)$, obtained by differentiating each factor once. It is also the first projection of its resimulation kernel after symmetrization. Summing these products gives \eqref{eq:ageif}, and the convergence is uniform absolute because $q_i\ge q_0>0$ and $\sum_{k\ge0}k^2s_k<\infty$.
+
+For a bounded centered score $h$, if $|t|\|h\|_\infty<1/2$ then
+\[
+ (1-|t|\|h\|_\infty)\mu(Z>i)
+   \le \mu_t(Z>i)
+   \le (1+|t|\|h\|_\infty)\mu(Z>i).
+\]
+Thus the exponent $2-\beta$ and a positive lower constant in the survival estimate can be taken uniformly in this parameter interval, and the deterministic pre-return reward bound remains valid. The assumptions of Corollary~\ref{cor:eff} follow, giving the efficiency assertion. The same argument also works for any reset-age law with a stretched-exponential product-survival bound if its perturbed tails are verified uniformly; the statement of efficiency here is explicitly established for the source power-law laws. The bootstrap and variance assertions follow from Theorem~\ref{thm:ratio}. No empirical recurrence was used at any point.
+\end{proof}
+
+\section{Local impossibility of uniform inference}\label{sec:imposs}
+The pointwise estimator above cannot be turned into a uniformly consistent estimator over arbitrary nearby driving laws solely by assuming finiteness of their stationary means, or even individually stretched-exponential return tails.
+
+\begin{theorem}[Total variation discontinuity and local minimax obstruction]\label{thm:imposs}
+Fix a source power-law noise $\mu_0$ with $1<\beta<2$, and let $A_0=\sum_{k\ge0}s_k(\mu_0)<\infty$. Within the reset-age laws having positive recurrent chains and individually stretched-exponential return tails, stationary expectation of the bounded reward $f(x)=\mathbf1_{\{x>0\}}$ is discontinuous at $\mu_0$ for the total variation metric. More precisely there exist laws $\nu_n$ in that class with
+\[
+ \TV(\nu_n,\mu_0)\le n^{-2},\qquad
+ \theta(\nu_n)-\theta(\mu_0)\ge \frac{1}{2A_0}.
+\]
+For any estimator $T_n$ from $n$ iid noise observations,
+\[
+ \max_{\nu\in\{\mu_0,\nu_n\}}
+ \Pp_{\nu^{\otimes n}}\left(|T_n-\theta(\nu)|\ge
+                              \frac{1}{4A_0}\right)
+ \ \ge\ \frac{1-\TV(\mu_0^{\otimes n},\nu_n^{\otimes n})}{2}.
+\]
+In particular no estimator is uniformly consistent on any total-variation neighborhood of $\mu_0$ within this class. For the (unbounded) stationary age mean the same perturbations can make the mean arbitrarily large.
+\end{theorem}
+\begin{proof}
+For integer $N\ge1$ and $0<\epsilon<1$, leave the mass of $\mu_0$ below $N$ unchanged, retain the mass at $N$, and move fraction $1-\epsilon$ of each atom above $N$ to $N$. Write $\mu_{N,\epsilon}$ for the resulting noise law. Its total variation distance from $\mu_0$ is at most $\mu_0(Z>N)$, a quantity tending to zero as $N$ increases, uniformly over $\epsilon$. Its CDF has $q_i$ unchanged for $i<N$ and satisfies
+\[
+ 1-q_i(\mu_{N,\epsilon})=\epsilon(1-q_i(\mu_0))
+          \qquad(i\ge N).
+\]
+For every fixed $\epsilon>0$, the tail lower bound is still a positive constant times $(i+1)^{1-\beta}$, so its survival decays at stretched-exponential order and every stationary age moment is finite. The constants of this estimate need not be uniform in $\epsilon$.
+
+For fixed $N$, as $\epsilon\downarrow0$, each fixed $s_k(\mu_{N,\epsilon})$ for $k\ge N$ increases to the positive number $s_N(\mu_0)$. Monotone convergence of the infinite sum yields $A(\mu_{N,\epsilon})\to\infty$. Thus the bounded stationary reward equals $1-1/A(\mu_{N,\epsilon})\to1$, whereas $\theta(\mu_0)=1-1/A_0<1$. Choose $N_n$ with $\mu_0(Z>N_n)\le n^{-2}$ and then take $\epsilon_n>0$ sufficiently small to achieve $A(\mu_{N_n,\epsilon_n})\ge2A_0$. This gives the stated separation and total variation bound for $\nu_n=\mu_{N_n,\epsilon_n}$.
+
+Let $\delta=1/(2A_0)$. The success events
+$|T_n-\theta(\mu_0)|<\delta/2$ and
+$|T_n-\theta(\nu_n)|<\delta/2$ are disjoint. By the definition of total variation their probabilities under the two respective sampling laws sum to at most $1+\TV(\mu_0^{\otimes n},\nu_n^{\otimes n})$. Rearranging gives the inequality. The product distance is at most $n\TV(\mu_0,\nu_n)\le 1/n$, for example by independently coupling the coordinates. All sufficiently large $\nu_n$ are in any fixed total-variation neighborhood of $\mu_0$ and remain in the specified recurrent class, proving the failure of uniform consistency.
+
+Finally for fixed $N$, the stationary mass of any finite initial segment tends to zero as $\epsilon\downarrow0$, since its total unnormalized mass is bounded by its number of states while the normalization diverges. The stationary age mean must therefore tend to infinity. This establishes the final assertion.
+\end{proof}
+
+This is compatible with the efficient pointwise estimator: fixed bounded-score tangent paths preserve relative tail probabilities uniformly in their parameter, whereas the alternatives in Theorem~\ref{thm:imposs} need not. The theorem is a local impossibility of uniform consistency without common tail constraints, not a minimax-rate statement under fixed uniform tail constants.
+
+\section{Prior work and limits of the results}\label{sec:prior}
+Fan--Glynn's source \cite{FG} identifies the finite-support empirical transience phenomenon and explains why empirical-chain stability matters for its direct stationary plug-in method and bootstrap. Its simulation algorithms and appendix use finite-dimensional $U$-statistic approximations and truncation of empirical stationary quantities. Our alternative uses the finite-horizon kernels themselves as the estimator, and a truncated cycle ratio that remains defined on every sample. It targets the same population stationary reward on the source counterexample. It is not an assertion that the original direct plug-in estimator is consistent.
+
+The independent-block concentration argument, collision decomposition and first-projection expansion are classical or elementary probabilistic tools, and increasing-order $U$-statistic estimation of invariant laws for invertible linear innovations appears in \cite{SW}. Earlier queueing and renewal input-estimation work is summarized in the source \cite[Section 1.2]{FG}; regenerative occupation identities are standard. The new mathematical package is the combination of population-only conditions for the modified estimator and its bootstrap, the parameter-independent efficient repair for the specific transient empirical model, and the total-variation local impossibility result. In particular the source authors' publicly listed working titles \emph{Subsample-based Inference for Markov Chains with Known Structure} and \emph{Smoothed Estimation for Markov Chains with Known Structure} \cite{fanpage} are potentially relevant. Complete public primary versions were not located in our bounded literature search; overlap with those unpublished works is unresolved. Priority is therefore provisional. The manuscript has received independent internal mathematical checks, not external peer review.
+
+We do not assume or prove general uniform mixing, general empirical recurrence, pathwise differentiability under arbitrary perturbations, a universal root-$n$ guarantee from integrable cycles alone, or uniform confidence intervals over all nearby laws. No numerical evidence is used as a substitute for the analytic proof.
+
+The same public working-paper list also includes \emph{Semiparametric Inference for Markov Chains with Known Structure}; its full primary text was not located either. The scope comparison with this unpublished work remains unresolved.
+
+\begin{thebibliography}{99}
+\bibitem{FG} L. Fan and P. W. Glynn, \emph{Statistical Inference for Markov Chains with Known Structure}, arXiv:2612.43484v1, December 2026,
+\url{https://arxiv.org/html/2612.43484v1}.
+\bibitem{Hoeffding} W. Hoeffding, A class of statistics with asymptotically normal distribution, \emph{Annals of Mathematical Statistics} 19 (1948), 293--325.
+\bibitem{Frees} E. W. Frees, Infinite order U-statistics, \emph{Scandinavian Journal of Statistics} 16 (1989), 29--45.
+\bibitem{SW} A. Schick and W. Wefelmeyer, Estimating invariant laws of linear processes by U-statistics, \emph{Annals of Statistics} 32 (2004), 603--632, DOI: \href{https://doi.org/10.1214/009053604000000111}{10.1214/009053604000000111}; \url{https://arxiv.org/abs/math/0406431}.
+\bibitem{fanpage} L. Fan, research page, publicly listed working-paper titles,
+\url{https://linfanf.github.io/research/}, accessed January 2, 2027.
+\end{thebibliography}
+\end{document}
+
