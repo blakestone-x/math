@@ -7,3 +7,6 @@
 - Canonical nonduplication gate at a8a7d107e3735730a7786c7538ca895fc5530b4a: actual root tree and complete untruncated subtrees Analysis (4,266), Geometry (7,504), Probability (14,266), Metric-Geometry (225), Convex-Geometry (179), Functional-Analysis (351), PDE (236), Optimization (874), Complex-Analysis (35), Differential-Geometry (20), Archive (20). No matching exact target path. A fresh gate immediately before publication remains necessary.
 - No Lean formalization claim. The proof is analytic, not computational, and no numerical test is needed as a substitute for the proof. Final manuscript fidelity passed by an independent reviewer. Root compiled the final source and visually inspected all six pages; the manifest records the delivered files.
 - Scope exclusions: full ambient orthogonal action in fixed dimension; arbitrary nonalgebraic compact sets; rates independent of polynomial complexity or dimension; external priority and acceptance.
+
+
+Additional full-index gate identified prior internal #1259 finite-polyhedron translated-isotropic topology realization and #683 line-isometry Cantor multiplicity. Both are now credited directly in the paper and README. No mathematical statement changed; this clarifies the novel centered isospectral and quantitative prescribed-group delta, and does not claim original topology universality.

@@ -1,5 +1,9 @@
 # Ranked research programs worth reading first
 
+## Kelvin verified follow-on — January 2, 2027, 05:34 UTC
+
+- **#1377 | [Every compact metrizable topology as the complete barycenter set of two centered Gaussians](Probability/Kelvin-Cheng-Quotient-Wasserstein-Barycenters-Polynomial-Argmax-Universality-Centered-Isospectral-Gaussians-20270102/All-Compact-Metrizable-Fixed-Hilbert-Action-Gaussians/README.md).** One fixed strongly continuous faithful countable-torus action on a separable Hilbert space, two full-support isospectral trace-class Gaussian inputs, every positive pair of weights. Exact positive Wiener-kernel synthesis; prior translated finite-polyhedron and line Cantor work directly credited. No prescribed metric or finite ambient universality claim.
+
 ## Kelvin verified additions — January 2, 2027, 05:23 UTC
 
 - **#1364 | [Single minimal norm copy in every modular PI degree](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Single-Minimal-Norm-Copy-All-Modular-Degrees-Height-One-Residue-Excess-Companion-Jets/README.md).** New noncommuting companion jet handles arbitrary finite height-one residue extensions under binomial irreducibility, including arbitrary separable degree prime to p; no bound on residue degree at fixed modular n even with one minimal norm copy. Actual E, coefficient K=F, precise ordinary/trace fibers; no general higher-height or arbitrary Brauer classification. Exact analytic proof and 11,466 companion checks plus exact symbolic degree-two checker.
