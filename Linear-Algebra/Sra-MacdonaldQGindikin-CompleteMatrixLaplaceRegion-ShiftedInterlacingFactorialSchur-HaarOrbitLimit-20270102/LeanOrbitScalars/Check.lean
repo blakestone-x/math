@@ -1,0 +1,21 @@
+import OrbitScalars
+
+#print axioms GindikinAnalytic.scaled_nonneg
+#print axioms GindikinAnalytic.scaled_tendsto
+#print axioms GindikinAnalytic.dividedFactor_tendsto
+#print axioms GindikinAnalytic.scaled_strictMono
+#print axioms GindikinAnalytic.dividedFactor_pos
+#print axioms GindikinAnalytic.dividedFactor_exact
+#print axioms GindikinAnalytic.orbitFactor_pos
+#print axioms GindikinAnalytic.orbitFactor_tendsto
+#print axioms GindikinAnalytic.finite_laplace_limit
+#print axioms GindikinAnalytic.scaled_reciprocal
+#print axioms GindikinAnalytic.divided_reciprocal
+#print axioms GindikinAnalytic.orbit_reciprocal
+#print axioms GindikinAnalytic.exact_scalar_L_tendsto
+#print axioms GindikinAnalytic.exact_orbit_L_tendsto
+#print axioms GindikinAnalytic.exact_finite_L_laplace_limit
+#print axioms GindikinAnalytic.finiteF_continuousAt
+#print axioms GindikinAnalytic.exact_finite_alphabet_limit
+#print axioms GindikinAnalytic.pair_card
+#print axioms GindikinAnalytic.orbit_exact_delta
