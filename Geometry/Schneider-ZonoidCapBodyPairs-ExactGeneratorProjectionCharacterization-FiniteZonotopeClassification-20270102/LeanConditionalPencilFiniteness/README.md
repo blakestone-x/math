@@ -1,0 +1,7 @@
+# Finite-measure and three-pencil mechanism (conditional geometric inputs)
+
+Source: Schneider cap-body pairs [proof §10](https://github.com/blakestone-x/math/blob/d492ceb845baa3ca06cccd4935a0cfabcdf62529/Geometry/Schneider-ZonoidCapBodyPairs-ExactGeneratorProjectionCharacterization-FiniteZonotopeClassification-20270102/proof.md). Exact dependency `LeanFiniteExactClassification`, manifest 633d1583dd0f596944d7ce74476b7eacb81606ee899c1a015dba9da41bac6a4f.
+
+`uniform_three_pencils_finite_support` proves that a set of unit vectors covered by three pencils of distinct two-dimensional subspaces through three linearly independent axes is finite if each pencil's off-axis portions are measurable and carry a uniform positive lower mass under a single finite measure. Pencil indices may initially be infinite. The proof obtains finiteness via genuine additive finite measure and disjoint off-axis planes, then actual submodule intersection dimension at most one and the two unit points on a real line. The geometric strict atom loss and projective isolation arguments supplying these uniform lower bounds for arbitrary proper cap zonoids remain explicit unformalized premises. No full infinite-support classification claim.
+
+Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=... LEAN_BIN=... BASE_ROOT=... bash build.sh` (default sibling dependency). 6 new declarations and 73 exact dependency declarations audited.

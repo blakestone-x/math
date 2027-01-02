@@ -1,0 +1,31 @@
+import CapClassification
+
+#print axioms ZCap.IsCapBody
+#print axioms ZCap.convex_lt_or_point
+#print axioms ZCap.cap_unique_maximizer
+#print axioms ZCap.zonotope_equator_two_max
+#print axioms ZCap.cap_zonotope_equator_necessary
+#print axioms ZCap.signApex
+#print axioms ZCap.signApex_mem
+#print axioms ZCap.signApex_support
+#print axioms ZCap.signApex_perturb_support
+#print axioms ZCap.hit_first_equator
+#print axioms ZCap.exists_generator_outside_line
+#print axioms ZCap.equator_support_dominates
+#print axioms ZCap.vertexSet
+#print axioms ZCap.vertexSet_finite
+#print axioms ZCap.vertexSet_subset
+#print axioms ZCap.signApex_vertexSet
+#print axioms ZCap.capApexSet
+#print axioms ZCap.capApexSet_finite
+#print axioms ZCap.capApexSet_subset
+#print axioms ZCap.apex_unique_in_gap
+#print axioms ZCap.zonotope_eq_convexHull_vertices
+#print axioms ZCap.equator_zonotope_subset
+#print axioms ZCap.cap_zonotope_equator_sufficient
+#print axioms ZCap.cap_zonotope_equator_iff
+#print axioms ZCap.cap_zonotope_projection_iff
+#print axioms ZCap.cap_zonotope_finite_system
+#print axioms ZCap.four_cap_zonotope_classification
+#print axioms ZCap.odd_cap_zonotope_rigidity
+#print axioms ZCap.noFour_cap_zonotope_rigidity

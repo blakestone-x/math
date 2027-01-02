@@ -1,0 +1,7 @@
+# Literal zonotope and projection classification
+
+Source: [Schneider cap-body pairs proof](https://github.com/blakestone-x/math/blob/d492ceb845baa3ca06cccd4935a0cfabcdf62529/Geometry/Schneider-ZonoidCapBodyPairs-ExactGeneratorProjectionCharacterization-FiniteZonotopeClassification-20270102/proof.md). Depends on exact sibling `LeanFiniteExactClassification`, source manifest SHA256 633d1583dd0f596944d7ce74476b7eacb81606ee899c1a015dba9da41bac6a4f.
+
+Defines literal zonotope sets as linear images of closed finite coefficient boxes. Proves convexity, compactness, exact attained support, image formula and equivalence of all support values with actual set equality by Mathlib separation. For any actual linear map with kernel the generator line, `projection_equality_iff` proves projected set equality iff equator support equality. The final declarations `finite_projection_system`, `odd_zonotope_rigidity`, `noFour_zonotope_rigidity` and `four_zonotope_classification` therefore give literal finite zonotope classifications, not merely support-function proxies. Cap-body equivalence and infinite-support theorem are outside this companion.
+
+Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=... LEAN_BIN=... BASE_ROOT=... bash build.sh` (default sibling dependency). The script clean-builds and audits the 73 base and 15 new declarations, with separate fresh imports.
