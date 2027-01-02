@@ -1,0 +1,11 @@
+# Verification
+
+- Final source: 21,035 bytes, SHA-256 `48bb53a2b47155db4b3e69695dc2715738520969a55d1847b1f2c9d53e685c19`.
+- PDF: 222,286 bytes, 5 pages, SHA-256 `f6d4b2929151d151ba2ccf7a6191b23e8d638e206254cf0bb1cf1c50b8cf5b9f`.
+- Independent cold proof checks: two internal reviewers verified the exact 6,978-byte mathematical note in full. Core checks include the classical rank-one linear-space dichotomy, onto-slice rigidity, divisorial congruences modulo each distinct linear form, degree and divisibility independence of every source generator, and actual finite prime order assembly. The coordinator separately checked the construction.
+- Canonical research nonduplication: full category and archive gate at `f49ed676a30b02e2927d479394ce44503bc77135`; exact diffs refreshed through `99802acb937441b626acd06dc9dd777a824f302a`. Prior normal-center arbitrary two-spare and three-generator rank-two/conic papers are explicitly distinguished and pinned. No exact overlap found.
+- Prior-art screening January 2, 2027: rolling 90-day and older targeted searches on full scalar rank-one matrix spaces and normal-center PI tensor realization. Classical common-factor spaces explicitly credited to bounded-rank matrix theory (Flanders, Atkinson–Lloyd, de Seguins Pazzis); the direct 2026 Huang–Landsberg source at Section 2.2 states the rank-one compression classification as long-known. The new contribution is the normal-center source-count criterion and simultaneous fixed-smooth-surface realization, not a matrix-space classification.
+- Two-pass pdfTeX 1.40.26 compilation succeeded; all 5 pages visually reviewed in rendered form. No Lean formalization or external peer review claimed; external priority remains provisional.
+- Rebuild: `pdflatex -interaction=nonstopmode -halt-on-error paper.tex` twice.
+
+- Independent final fidelity PASS was recorded on the 20,988-byte draft (SHA-256 1e8067296ec944b1e330361f8d8160fe18ec185af7fe67e5b52d6ab3df34a878). The sole final wording edit replaces a basis of the ideal by a minimal generating list lifting its quotient basis, as the reviewer requested; margin and bibliography spacing were adjusted for a five-page layout. No change to proof or statement. Final source rebuilt twice and visually rechecked.
