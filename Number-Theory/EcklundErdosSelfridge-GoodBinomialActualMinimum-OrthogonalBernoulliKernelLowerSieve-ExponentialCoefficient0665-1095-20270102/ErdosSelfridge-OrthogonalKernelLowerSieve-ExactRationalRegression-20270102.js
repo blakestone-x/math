@@ -1,0 +1,10 @@
+// Exact rational checks of product-space kernel, pointwise lower bound and gain.
+const gcd=(a,b)=>b?gcd(b,a%b):a<0n?-a:a;
+function q(n,d=1n){n=BigInt(n);d=BigInt(d);if(d<0){n=-n;d=-d}let g=gcd(n,d);return[n/g,d/g]}
+const add=(a,b)=>q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),mul=(a,b)=>q(a[0]*b[0],a[1]*b[1]),div=(a,b)=>q(a[0]*b[1],a[1]*b[0]),neg=a=>[-a[0],a[1]],sub=(a,b)=>add(a,neg(b)),le=(a,b)=>a[0]*b[1]<=b[0]*a[1],eq=(a,b)=>a[0]*b[1]===b[0]*a[1];
+let kcases=0,pointCases=0,zchecks=0;
+for(let N=1;N<=7;N++){let bs=Array.from({length:N},(_,i)=>q(i%3+1,8)),one=q(1),P=bs.reduce((a,b)=>mul(a,sub(one,b)),one);for(let d=0;d<=N;d++){function K(x){let z=q(0);for(let s=0;s<1<<N;s++){let t=s,c=0;while(t){t&=t-1;c++}if(c>d)continue;let v=one;for(let i=0;i<N;i++)if(s>>i&1)v=mul(v,div(sub(bs[i],q((x>>i)&1)),sub(one,bs[i])));z=add(z,v)}return z}
+let K0=K(0),E=q(0),tau=q(0);for(let x=0;x<1<<N;x++){let prob=one,b=0;for(let i=0;i<N;i++){let a=(x>>i)&1;b+=a;prob=mul(prob,a?bs[i]:sub(one,bs[i]))}let Q=div(K(x),K0),Q2=mul(Q,Q),F=mul(q(1-b),Q2);if(!le(F,q(x===0?1:0)))throw Error('pointwise');pointCases++;E=add(E,mul(prob,Q2));if(b>d)tau=add(tau,prob)}if(!eq(K0,div(sub(one,tau),P))||!eq(E,div(one,K0)))throw Error('kernel mean');kcases++}}
+let lows={2:1644,4:1082,6:1017,8:1004},ups={3:1203,5:1037,7:1009,9:1003};for(let h=2;h<=9;h++){let S=q(0);for(let j=1;j<=100;j++)S=add(S,q(1n,BigInt(j)**BigInt(h)));let lo=add(S,q(1n,BigInt(h-1)*101n**BigInt(h-1))),hi=add(S,q(1n,BigInt(h-1)*100n**BigInt(h-1)));if(lows[h]&&!le(q(lows[h],1000),lo))throw Error('zeta lower');if(ups[h]&&!le(hi,q(ups[h],1000)))throw Error('zeta upper');zchecks++}
+let gain=[[1644,4000],[-1203,12000],[1082,32000],[-1037,80000],[1017,192000],[-1009,448000],[1004,1024000],[-1003,2304000]].map(a=>q(...a)).reduce(add,q(0));if(!eq(gain,q(3378713,10080000))||le(gain,q(335,1000)))throw Error('gain');
+console.log('PASS',{kernelCases:kcases,pointwiseCases:pointCases,zetaBounds:zchecks,gain:gain.map(String)});
