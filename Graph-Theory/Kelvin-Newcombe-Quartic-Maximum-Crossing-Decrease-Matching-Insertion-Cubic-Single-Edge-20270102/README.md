@@ -2,7 +2,7 @@
 
 **Status:** independent internal mathematical audits passed; external review and priority assessment remain provisional.
 
-[Read the seven-page manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Verification record](VERIFICATION.md) · [SHA-256 manifest](SHA256SUMS)
+[Read the nine-page manuscript](paper.pdf) · [LaTeX source](paper.tex) · [Verification record](VERIFICATION.md) · [SHA-256 manifest](SHA256SUMS)
 
 ## Results
 
@@ -19,4 +19,6 @@ The proof uses a new sparse relative-discrepancy transfer: a fixed number of ran
 Alex Newcombe's [December 29, 2026 preprint](https://arxiv.org/abs/2612.41548v2) already disproves ordinary subgraph monotonicity and proves a single-edge loss of Ω(n^(2+1/50)). We credit its weighted obstruction, dense clone drawing, and conditional comparison. The new work improves the single-edge power and shows that inserting just one matching can cause a quartic loss.
 
 The induced-subgraph question remains open here. The cubic single-edge loss is conditionally sharp if induced monotonicity holds; no unconditional cubic upper bound is claimed.
+
+**New structural dichotomy:** if induced monotonicity fails at all, then for every sufficiently large n deleting a single universal vertex can increase maximum crossing number by Ω(n⁴), the largest possible order. Thus it suffices to establish even an o(n⁴) upper bound on the loss from adding a universal vertex. The weighted and unweighted induced conjectures are equivalent. These are conditional statements, not a disproof or proof of induced monotonicity.
 

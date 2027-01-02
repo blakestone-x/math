@@ -14,7 +14,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Newcombe recently disproved monotonicity of the maximum crossing number under edge addition, exhibiting a drop of order at least $n^{2+1/50}$ after adding a single edge. We strengthen this quantitatively and structurally. For every sufficiently large $n$, there are simple $n$-vertex graphs $H\subseteq G$ on the same vertex set such that $E(G)\setminus E(H)$ is a matching and the decrease in maximum crossing number is $\Omega(n^4)$, the largest possible order. Consequently one edge can cause a decrease of order $\Omega(n^3)$. We extract a single zero-weight constraint from Newcombe's weighted example before blowing up any vertex, use homogeneous regularity for pseudosegments to control sparse crossing matrices through rectangle discrepancy, sample a fixed number of random perfect matchings, and replace the sparse adjacency indicator first in a conditional comparison. This extends to any fixed strict weighted one-edge gap. Our result does not settle the induced-subgraph version of the problem.
+Newcombe recently disproved monotonicity of the maximum crossing number under edge addition, exhibiting a drop of order at least $n^{2+1/50}$ after adding a single edge. We strengthen this quantitatively and structurally. For every sufficiently large $n$, there are simple $n$-vertex graphs $H\subseteq G$ on the same vertex set such that $E(G)\setminus E(H)$ is a matching and the decrease in maximum crossing number is $\Omega(n^4)$, the largest possible order. Consequently one edge can cause a decrease of order $\Omega(n^3)$. We extract a single zero-weight constraint from Newcombe's weighted example before blowing up any vertex, use homogeneous regularity for pseudosegments to control sparse crossing matrices through rectangle discrepancy, sample a fixed number of random perfect matchings, and replace the sparse adjacency indicator first in a conditional comparison. This extends to any fixed strict weighted one-edge gap. For the remaining induced-subgraph question we prove a dichotomy: either monotonicity holds, or deleting one universal vertex can produce a quartic gain for every sufficiently large order. We do not decide which case occurs.
 \end{abstract}
 
 \section{Statement and prior ingredients}
@@ -191,6 +191,65 @@ If maximum crossing number is monotone under taking induced subgraphs, the large
 The lower bound is Theorem~\ref{main}. For the conditional upper bound, write $G=H+uv$. Remove $u$ from a maximum-crossing drawing of $H$. At most $\deg_H(u)|E(H)|=O(n^3)$ crossings disappear. But $H-u=G-u$ is an induced subgraph of $G$, so under the stated assumption $\mc(G)\ge\mc(H-u)$. This gives the upper bound.
 \end{proof}
 No claim of induced-subgraph monotonicity, an unconditional cubic upper bound, or an efficient deterministic generator is made. The matching-telescoping step does not turn the insertion into a vertex-deletion example.
+
+\section{A dichotomy for the induced-subgraph question}
+The induced version remains unresolved, but any counterexample would automatically amplify to the largest possible order, even when only one universal vertex is removed. This gives a reduction of the unresolved question, not a counterexample to it.
+
+\begin{theorem}\label{apex}
+The following statements are equivalent.
+\begin{enumerate}
+\item The maximum crossing number is monotone under induced subgraphs.
+\item Adding a universal vertex never decreases maximum crossing number.
+\item The largest possible decrease from adding a universal vertex on $n$ vertices is $o(n^4)$.
+\end{enumerate}
+In fact, if any of these statements is false, there are $c>0$ and, for every sufficiently large $n$, an $n$-vertex graph $G$ with a universal vertex $v$ satisfying
+\[
+ \mc(G-v)-\mc(G)\ge cn^4.
+\]
+\end{theorem}
+\begin{proof}
+The first statement implies the second, and the second implies the third (the maximum decrease is zero, as witnessed by an edgeless old graph). It remains to show that failure of the first gives the indicated quartic loss.
+
+If there is any strict induced-subgraph counterexample, add the missing vertices and their incidences successively, preserving induced containment at each step. At some step there are fixed graphs $H_0\subset G_0$ with $G_0-w=H_0$ for one new vertex $w$, and
+$\Delta_0=\mc(H_0)-\mc(G_0)>0$.
+Let $t=|V(H_0)|$. Form the complete interpart $k$-blow-up $H_k$ of $H_0$: every old vertex is replaced by an independent $k$-set, and every old edge by a complete bipartite bundle. Define $G_k$ by adding one vertex $v$ adjacent to every old clone.
+
+Write $\mathbf1$ for unit weights on all old edges. The dense draw-and-relabel lower bound \eqref{lower}, or directly Newcombe's construction \cite[Section~3.2]{Newcombe}, gives
+\[
+ \mc(H_k)\ge k^4\big(\mc(H_0)+L(H_0,\mathbf1)\big)-O(k^3).
+\]
+There is no sampling here; the error only counts coincident clones.
+
+For the upper bound take any good drawing of $G_k$. Select one clone uniformly and independently per old part, and include $v$. Deleting any surplus edges incident to $v$ gives a good drawing of $G_0$ on the representative vertices. Thus the expected number of old crossings using four distinct parts is at most $\mc(G_0)$. Each such crossing in the full drawing survives with probability $k^{-4}$. The old two- and three-part crossing counts normalized by $k^4$ are at most $L(H_0,\mathbf1)$ by the four-cycle argument of Section~3.2, now with all bundles present. All crossings involving an apex edge number at most $tk$ times $O(k^2)$, or $O(k^3)$. Hence
+\[
+ \mc(G_k)\le k^4\big(\mc(G_0)+L(H_0,\mathbf1)\big)+O(k^3).
+\]
+Subtracting gives
+\[
+ \mc(G_k-v)-\mc(G_k)\ge\Delta_0 k^4-O(k^3)\ge\tfrac12\Delta_0k^4
+\]
+for large $k$. Here $v$ is universal.
+
+To pass to arbitrary sufficiently large $n$, choose $k=\lfloor(n-1)/t\rfloor$ and append the remaining fewer than $t$ vertices as leaves joined only to $v$. The enlarged graph still has a universal vertex; after its deletion those extra vertices are isolated, so they do not change the old maximum. The enlarged graph has at most $O(n^2)$ additional crossings in any drawing, because restricting the drawing removes fewer than $t$ new edges and each crosses at most $O(n^2)$ edges. This preserves the quartic decrease. The third statement is therefore false whenever the first is false.
+\end{proof}
+
+There is also a precise weighted formulation of the remaining question.
+\begin{corollary}\label{weightedapex}
+Unweighted induced-subgraph monotonicity holds for all finite simple graphs if and only if weighted induced-subgraph monotonicity holds for all nonnegative product weights. It is enough in the weighted question to consider adding one universal vertex, assigning zero to all its incident edges.
+\end{corollary}
+\begin{proof}
+A weighted monotonicity theorem immediately gives its unweighted special case. Conversely suppose a strict weighted induced gap exists. Telescoping gives a one-vertex gap for fixed graphs $H_0,G_0$ as above. It persists when weights of the added star are set to zero, because this can only reduce the enlarged weighted maximum. It also persists after including every missing apex adjacency with weight zero, because drawing an enlarged graph imposes extra constraints but adds no score. Scale the weights to $[0,1]$ and perturb old zero weights to sufficiently small fixed positive values; uniform continuity of the finite weighted drawing-score maximum, used in Section~4, preserves the strict gap. Call the resulting weights $p$ and let $\Delta_1=W(H_0,p)-W(G_0,p^0)>0$, where the enlarged template now has the universal apex with zero-weight incident edges.
+
+Use the dense random interpart blow-up of $H_0$ with these fixed positive weights as sampling probabilities. Add a single universal vertex, deterministically adjacent to each clone. The old bundles satisfy the uniform discrepancy property from Lemma~\ref{rect}, with errors $o(k^2)$. The dense lower bound \eqref{lower} gives normalized maximum at least $W(H_0,p)+L(H_0,p)-o(1)$.
+
+For the upper bound choose one representative from each old part and include the universal vertex. Let $Z$ be the product of all old edge-presence indicators and $D=\prod_{e\in E(H_0)}p_e>0$. Conditional replacement over old bundles alone, as in Section~3, gives $\E Z=D+o(1)$ and
+\[
+ D\,\E X_{ab}=p_ap_b\,\E[ZX_{ab}]+o(1)
+\]
+for each unordered independent pair of old template edges. All new star incidences are present deterministically. Consequently, on $Z=1$, the weighted score of old representative crossings is at most $W(G_0,p^0)$, since these vertices and the fixed apex give a good drawing of the entire enlarged template. Sum and divide by the fixed $D$ to bound normalized old four-part crossings by $W(G_0,p^0)+o(1)$. The repeated-part argument of Section~3.2 bounds the other old crossings by $L(H_0,p)+o(1)$ after normalization. The actual apex edges, at most $tk$ in number, contribute $O(k^3)$ crossings, negligible after normalizing. Hence the unweighted induced gap is at least $\tfrac12\Delta_1 k^4$ for all sufficiently large $k$. This contradicts unweighted monotonicity, proving equivalence.
+\end{proof}
+Neither result proves which side of the induced dichotomy holds. In particular, the ordinary weighted one-edge gap of Newcombe is not itself a weighted universal-vertex gap.
+
 
 \section*{Acknowledgment and scope}
 The weighted obstruction, dense drawing construction, and conditional sampling mechanism in Newcombe's December 2026 paper are essential antecedents. The homogeneous rectangle decomposition uses Fox--Pach--Suk regularity directly; the probability estimates use classical Azuma--Hoeffding and Markov inequalities. Our contribution is the single-constraint extraction, relative rectangle control for crossing matrices, bounded-degree matching sampler, and sparse-first comparison, giving the new orders of decrease. The original preprint's first nonmonotonicity result is not claimed here as ours. The proof has undergone independent internal audits; external review and priority assessment remain provisional.

@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Lip}{\mathrm{Lip}}
+\newcommand{\R}{\mathbb R}
+\title{Uniform Lipschitz continuity strictly reduces two-round strongly convex minimax regret}
+\author{Kelvin Research}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Meunier and Hendrickx determine the minimax regret of projected span methods under strong convexity and a bound on observed subgradients, and ask whether their value persists when each loss is uniformly Lipschitz on the entire decision domain. We answer this question negatively: already at horizon two, throughout the large-diameter regime, a slightly shortened first gradient step has strictly smaller worst-case regret than their minimax value. The separation holds uniformly over all finite ambient dimensions. We also improve their all-horizon lower bound for the uniform-Lipschitz game by sharpening the gradient estimate in their box construction. We do not determine the exact uniform-Lipschitz minimax value.
+\end{abstract}
+
+\section{Model and results}
+We use the online game of Meunier and Hendrickx \cite{MH}, Sections 2 and 6.2. The adversary chooses a nonempty compact convex set $K$ of diameter at most $D$ in a finite-dimensional Euclidean space, an initial play $x_1\in K$, and $\mu$-strongly convex losses $f_t$ on $K$. The feedback $g_t$ is a subgradient at $x_t$ with $\|g_t\|\leq L$. In the uniform-Lipschitz game each $f_t$ is also $L$-Lipschitz on $K$. The static regret is
+\[
+ R=\sum_{t=1}^T f_t(x_t)-\min_{u\in K}\sum_{t=1}^T f_t(u).
+\]
+Here $\mu,L,D>0$. Let $B^\star$ denote the source minimax value over projected span methods with only the observed-gradient bound, and $B_{\Lip}$ the value over the same class with the additional uniform-Lipschitz assumption. Theorem 3 of \cite{MH} gives
+\[
+ B^\star=\min_{c\geq0}\left\{\frac{cD^2}{2}
+ +\frac{L^2}{2}\sum_{t=1}^T\frac1{c+\mu t}\right\}.
+\]
+Write $\kappa=\mu D/L$ and $\kappa_T=(\sum_{t=1}^T t^{-2})^{1/2}$. In particular for $T=2$ and $\kappa\geq\sqrt5/2$, the minimizing shift is zero and $B^\star=3L^2/(4\mu)$. The source asks whether $B_{\Lip}=B^\star$ persists for positive curvature.
+
+\begin{theorem}[Strict gap]\label{thm:gap}
+Let $T=2$ and $\kappa\geq\sqrt5/2$. There exists $\delta_0\in(0,1)$ depending only on $\kappa$ such that, for every $0<\delta<\delta_0$, the projected update
+\[
+ x_2=\Pi_K\bigl(x_1-(1-\delta)g_1/\mu\bigr)
+\]
+has worst-case regret in the uniform-Lipschitz game at most
+\[
+ \frac{L^2}{\mu}\left(\frac34-\frac{\delta}{500}\right).
+\]
+Consequently $B_{\Lip}<B^\star$ in this regime.
+\end{theorem}
+
+\begin{theorem}[Improved box lower bound]\label{thm:lower}
+For every horizon $T\geq1$ in the source game,
+\[
+ \frac{B^\star}{1+\min\{\kappa,\kappa_T\}^{\,2}}\leq B_{\Lip}\leq B^\star .
+\]
+\end{theorem}
+
+The second theorem strengthens the lower bound in Proposition 22 of \cite{MH}; its construction is theirs. The first theorem supplies a counterexample to the proposed equality, not an exact minimax formula. No assertion is made about the strict gap for smaller $\kappa$ or longer horizons.
+
+\section{A dimension-independent strict upper bound}
+Rescale distances by $\mu/L$ and losses by $\mu/L^2$. It suffices to prove the theorem with $L=\mu=1$ and finite diameter bound $D=\kappa$. For an admissible two-round instance, choose a minimizing comparator $u$; it exists by compactness and continuity. Write
+\[
+ \eta=1-\delta,\qquad v=x_2-u,\qquad
+ r=x_1-\eta g_1-x_2 .
+\]
+Projection gives $\langle r,v\rangle\geq0$. For $t=1,2$ let
+\[
+ \sigma_t=f_t(u)-f_t(x_t)-\langle g_t,u-x_t\rangle
+            -\tfrac12\|u-x_t\|^2\geq0
+\]
+be the slack in the strong-convex subgradient inequality. Completing squares using $x_1-u=v+\eta g_1+r$ gives the exact identity
+\begin{align}
+ R={}&\tfrac12\|g_1\|^2+\tfrac14\|g_2+\delta g_1\|^2
+ -\tfrac12\|\delta g_1-r\|^2-\langle r,v\rangle \notag\\
+ &-\left\|v-\tfrac12(g_2+\delta g_1)\right\|^2-\sigma_1-\sigma_2 .
+ \label{eq:identity}
+\end{align}
+For instance, the first-round strong-convex upper bound is $\tfrac12\|g_1\|^2-\tfrac12\|v-\delta g_1+r\|^2$, and the second is $\langle g_2,v\rangle-\tfrac12\|v\|^2$. Since all subtracted terms in \eqref{eq:identity} are nonnegative,
+\begin{equation}\label{eq:upper}
+ R\leq\frac34+\frac{\delta}{2}\langle g_1,g_2\rangle+\frac{\delta^2}{4}.
+\end{equation}
+
+\subsection{Compact limits of nearly tight instances}
+Consider any sequence of such instances with $\delta\to0$ and $R\to3/4$. The ambient spaces may vary. Translate $x_2$ to zero and represent the span of
+\[
+ g_1,\ g_2,\ x_1-x_2,\ u-x_2
+\]
+isometrically in $\R^4$, padding with zero directions as necessary. These four vectors are bounded by $\max(1,D)$; the residual $r$ is a linear combination of them. Select a convergent subsequence. The nonnegative slacks in \eqref{eq:identity} force
+\[
+ \|g_1\|,\|g_2\|\to1,\quad r\to0,\quad
+ v-\tfrac12 g_2\to0,\quad \sigma_2\to0 .
+\]
+Indeed, the positive terms converge to at most $3/4$ and attaining that value requires both unit norms and every subtracted term to vanish. Call the limiting unit gradients $a,b$. The limiting first point is $a$ and the limiting comparator is $-b/2$.
+
+We must pass an actual uniformly Lipschitz loss to the limit, not just its values at the three vertices. Pull $f_2-f_2(x_2)$ back to the fixed coefficient simplex
+\[
+ \Delta=\{(\lambda,\nu)\in\R^2:\lambda,\nu\geq0,\ \lambda+\nu\leq1\}
+\]
+via $x_2+\lambda(x_1-x_2)+\nu(u-x_2)$. These pullbacks are bounded by $D$ and have a common continuity modulus $D(|\Delta\lambda|+|\Delta\nu|)$. Arzelà--Ascoli supplies a further uniformly convergent subsequence. The difference of limiting values at any two coefficient points is bounded by their limiting image distance, so the limit factors through the possibly degenerate triangle
+\[
+ C=\operatorname{conv}\{0,a,-b/2\}.
+\]
+The induced function $f$ is $1$-Lipschitz there, with $f(0)=0$. The strong-convex inequality passes to the limit on coefficient segments. The selected-subgradient inequality at zero also passes to the limit, giving
+\[
+ f(z)\geq q(z):=\langle b,z\rangle+\tfrac12\|z\|^2,\qquad z\in C .
+\]
+The vanishing of $\sigma_2$ gives equality at $-b/2$. Thus the residual $h=f-q$ is convex and nonnegative on $C$ and vanishes at $0,-b/2$. In particular it vanishes along the segment joining those points.
+
+\subsection{A forced negative angle}
+Let $\gamma=\langle a,b\rangle$. Convexity of $h$ and the Lipschitz property of $f$ give, for $0\leq t<1$,
+\[
+ h(a)\leq\frac{h(a)-h(ta)}{1-t}
+ \leq1-\gamma-\frac{1+t}{2}.
+\]
+Taking $t\uparrow1$ shows $0\leq h(a)\leq-\gamma$. Put $A=-\gamma\in[0,1]$.
+
+Two additional points of $C$ give a quantitative improvement over this sign constraint:
+\[
+ z=\tfrac34a-\tfrac1{20}b,\qquad z'=\tfrac45 a .
+\]
+The first uses barycentric weights $3/4,1/10,3/20$ at $a,-b/2,0$. Therefore $h(z)\leq3A/4$, while $h(z')\geq0$. Direct calculation gives
+\[
+ q(z')-q(z)=\frac7{80}(1-A),\qquad
+ \|z'-z\|=\frac1{20}\sqrt{2-2A}.
+\]
+The Lipschitz inequality forces
+\begin{equation}\label{eq:angle}
+ \frac7{80}(1-A)-\frac34 A
+ \leq\frac1{20}\sqrt{2-2A}.
+\end{equation}
+If $A\leq1/100$, the left side is at least $633/8000=0.079125$, whereas the right side is at most $\sqrt2/20<0.071$. Hence every such limiting near-tight sequence has $\langle a,b\rangle<-1/100$.
+
+\subsection{Strict improvement}
+Suppose the asserted regret bound failed for arbitrarily small positive $\delta$. Choose a sequence $\delta_j\downarrow0$ and admissible instances whose regrets satisfy
+\[
+ R_j\geq \frac34-\frac{\delta_j}{500}-\delta_j^2 .
+\]
+The quadratic tolerance allows for the possibility that a supremum is not attained. Equation \eqref{eq:upper} implies $R_j\to3/4$; rearranging the same inequality gives
+\[
+ \langle g_{1,j},g_{2,j}\rangle
+ \geq-\frac1{250}-\frac52\delta_j .
+\]
+Every convergent subsequence of the four-vector representation considered above would have limiting gradient inner product at least $-1/250$, contrary to \eqref{eq:angle}. This contradiction proves that some $\delta_0>0$ works uniformly across all finite dimensions. Rescaling completes the proof of Theorem \ref{thm:gap}.
+
+\section{Sharper lower bound at every horizon}
+We use Lemma 6 and Proposition 22 of \cite{MH}. The source constructs a box with side lengths $s_j\leq L/(\mu j)$ and $\|s\|\leq D$. The projected span property forces played coordinate $j$ to vanish whenever $j\geq t$ at round $t$. Following their scaling argument, replace $L,D$ by $\tau L,\tau D$, keeping $\mu$ fixed, where
+\[
+ \tau=\bigl(1+\min\{\kappa,\kappa_T\}^2\bigr)^{-1/2}.
+\]
+The minimizing shift is unchanged, all sides become $\tau s_j$, and the source lower construction forces regret at least $\tau^2 B^\star$. Its round-$t$ quadratic loss, up to an additive constant, has gradient at $y$ equal to
+\[
+ -\tau L e_t+\mu(y-x_t).
+\]
+Since $x_{t,t}=0$ and $0\leq y_t\leq\tau s_t$, its $t$th component lies in $[-\tau L,0]$, using $\mu s_t\leq L/t$. For every other coordinate, $|y_j-x_{t,j}|\leq\tau s_j$ since both points belong to the box. Consequently
+\[
+ \|\nabla f_t(y)\|^2
+ \leq\tau^2 L^2+\mu^2\tau^2\sum_{j\ne t}s_j^2
+ \leq\tau^2L^2(1+\min\{\kappa,\kappa_T\}^2)=L^2 .
+\]
+The quadratics are hence uniformly $L$-Lipschitz on the convex box. The selected gradient still has norm $\tau L\leq L$, and the diameter and curvature requirements hold. This improves the source Proposition 22 scaling from $(1+\min\{\kappa,\kappa_T\})^{-2}$ to $(1+\min\{\kappa,\kappa_T\}^2)^{-1}$. The upper bound $B_{\Lip}\leq B^\star$ follows by inclusion of adversary classes. This proves Theorem \ref{thm:lower}.
+
+\section{Scope and open directions}
+The strict gap relies on actual loss restrictions along a triangle, not merely on observed gradient norms. The argument accommodates nonsmooth losses and degenerate triangles. It uses no numerical estimates of the minimax value. The threshold on $\kappa$ ensures the original minimax value is $3L^2/(4\mu)$; the limiting-angle argument itself supplies a regret improvement under the uniform-Lipschitz assumption at the same normalized step for any finite diameter bound. We have not shown that improvement is below $B^\star$ for every smaller $\kappa$. An explicit optimal step, exact value of $B_{\Lip}$, and its behavior at longer horizons remain open in this treatment.
+
+\begin{thebibliography}{9}
+\bibitem{MH}
+E. Meunier and J. M. Hendrickx,
+\emph{Minimax regret and uniqueness of optimal stepsizes for projected online gradient descent},
+arXiv:2612.44646v1, 28 December 2026.
+\url{https://arxiv.org/abs/2612.44646v1}.
+\end{thebibliography}
+\end{document}
