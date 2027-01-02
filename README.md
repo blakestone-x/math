@@ -38,6 +38,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Convex and discrete geometry
 
+- **Fourier mean-body isoperimetry** (Langharst–Manui–Zvavitch, 2026). The sharp affine inequality holds at p=n/2, answering the p>1 existence question when n≥3; it fails for every n<p<n+1, even arbitrarily close to a ball. [Paper](Geometry/LangharstManuiZvavitch-FourierMeanBodies-ExactMidpointIsoperimetry-SupercriticalCounterexamples-20270102/paper.pdf)
+
 - **Constant-density intersection Minkowski problems** (Meng–Xi–Yang–Zhang, 2026). In all section dimensions, the ball and a nonball have exactly the same ordinary or cone intersection measure above explicit thresholds. A smooth chord-measure branch bifurcates at the exact degree-two crossing. [Paper](Geometry/MengXiYangZhang-IntersectionMinkowski-ConstantDensitySymmetryBreaking-AllSectionDimensions-ChordBifurcation-20270102/paper.pdf) · [Large-index limiting shapes](Geometry/MengXiYangZhang-IntersectionMinkowski-ConstantDensityLargeQ-MaximizersCollapseToFlatSectionBalls-20270102/paper.pdf)
 
 - **Latała–Nayar: Hilbert-space p-summing extremality.** In every real dimension at least two, Hilbert space fails to maximize the absolute p-summing norm for every non-even p > 2. Smooth norms arbitrarily close to Euclidean supply counterexamples through harmonic kernels; the full problem for even p ≥ 6 remains open. [Real proof](Geometry/LatalaNayar-HilbertPSummingExtremality-NegativeEveryNonEvenExponentAllDimensions-HarmonicKernel-20270102/paper.pdf) · [Complex analogue](Geometry/LatalaNayar-ComplexHilbertPSummingExtremality-NonEvenExponents-ProjectiveLaguerreKernel-20270102/paper.pdf)
@@ -63,6 +65,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Stability for Petty's projection-volume inequality** (following Chen et al. and OpenAI, 2026). Sharp rates at which a near-minimizer must approach an ellipsoid. Uses the 2026 equality theorems as input. [Paper](Geometry/PettyOAI088-NonpolarProjectionVolume-SharpAffineIsoperimetricStability-AllDimensions-20270102/paper.pdf)
 
 ### Analysis, PDE and mathematical physics
+
+- **Typical Wigner-negative bound magic.** For odd-prime Haar-induced random states, environment sizes k≫d√ln d below (1−ε)4d ln d give a broad phase of negative states that cannot distill any fixed pure magic target under stabilizer protocols. [Random phase theorem](Mathematical-Physics/DeSilvaZurel-Luo-WhiteWilson-TypicallyWignerNegativeBoundMagic-HaarInducedRandomStates-SubLogarithmicMixingPositivity-20270102/paper.pdf) · [Exact parity certificate](Mathematical-Physics/DeSilvaZurel-Luo-Hexagon-UniversalOddPrimeParityMagic-ExactTwoCopyMixingThreshold-BoundMagicAndParityFidelity-20270102/paper.pdf)
 
 - **Quantum code distance bound with boundaries** (Wang–Liu–Li–Kubica–Gu, 2026). Bounded-weight CSS codes with at most two checks of each type per qubit satisfy a sharp-order square-root distance bound, including mixed boundaries. A local symplectic reduction extends this to certain non-CSS codes, including cubic check incidence. [Paper](Mathematical-Physics/WangLiuLiKubicaGu-Fetaya-BoundedDegreeTwoCSS-MixedBoundarySurfaceRealization-RelativeSystolicDistanceProduct-20270102/paper.pdf)
 

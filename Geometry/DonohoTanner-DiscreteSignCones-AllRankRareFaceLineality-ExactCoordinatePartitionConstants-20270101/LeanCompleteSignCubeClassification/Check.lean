@@ -1,0 +1,27 @@
+import SignCube
+#print axioms SignCube.sg_injective
+#print axioms SignCube.sg_sq
+#print axioms SignCube.signs_injective
+#print axioms SignCube.four_not_all
+#print axioms SignCube.sign_span_top
+#print axioms SignCube.coord_apply
+#print axioms SignCube.coord_span
+#print axioms SignCube.pivot_exists
+#print axioms SignCube.dot_split
+#print axioms SignCube.fibre_pair_injective
+#print axioms SignCube.good_fibre_le_three
+#print axioms SignCube.full_fibre_four
+#print axioms SignCube.all_fibre_count
+#print axioms SignCube.two_nonzero_gap
+#print axioms SignCube.dot_single
+#print axioms SignCube.row_gap
+#print axioms SignCube.pivotSigns_injective
+#print axioms SignCube.cube_count_upper
+#print axioms SignCube.signedPartition_count
+#print axioms SignCube.pivot_expand
+#print axioms SignCube.row_signed_implies_partition
+#print axioms SignCube.subspace_gap
+#print axioms SignCube.cube_count_eq_iff_partition
+#print axioms SignCube.extremal_spans
+#print axioms SignCube.cubePointEquiv
+#print axioms SignCube.literal_cube_flat_classification
