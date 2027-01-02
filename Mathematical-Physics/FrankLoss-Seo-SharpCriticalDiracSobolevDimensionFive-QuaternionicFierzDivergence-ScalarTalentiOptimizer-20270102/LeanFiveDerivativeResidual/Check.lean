@@ -1,0 +1,30 @@
+import FiveComparator
+
+#print axioms DiracBernstein.da5
+#print axioms DiracBernstein.a5_hasDerivAt
+#print axioms DiracBernstein.w5_hasDerivAt
+#print axioms DiracBernstein.wA5
+#print axioms DiracBernstein.da5_w_eq
+#print axioms DiracBernstein.wA5Prime
+#print axioms DiracBernstein.wA5_hasDerivAt
+#print axioms DiracBernstein.da5_w_hasDerivAt
+#print axioms DiracBernstein.concavity5_exact
+#print axioms DiracBernstein.concavity5_strict
+#print axioms DiracBernstein.aX5
+#print axioms DiracBernstein.wX5
+#print axioms DiracBernstein.gX5
+#print axioms DiracBernstein.g5_hasDerivAt
+#print axioms DiracBernstein.m5_hasDerivAt
+#print axioms DiracBernstein.LDen5
+#print axioms DiracBernstein.LNum5
+#print axioms DiracBernstein.L5
+#print axioms DiracBernstein.LDen5_eq
+#print axioms DiracBernstein.LDen5_pos
+#print axioms DiracBernstein.LNumX5
+#print axioms DiracBernstein.LDenX5
+#print axioms DiracBernstein.LNum5_hasDerivAt
+#print axioms DiracBernstein.LDen5_hasDerivAt
+#print axioms DiracBernstein.L5_hasDerivAt
+#print axioms DiracBernstein.residual5
+#print axioms DiracBernstein.residual5_exact
+#print axioms DiracBernstein.residual5_positive
