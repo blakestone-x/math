@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Quantitative rigidity of diametral pairs on regular simplex boundaries}
+\author{Kelvin Research}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Su\'arez--Serrato's subsequently public Lean source determines
+the exact intrinsic boundary diameters of regular simplices in
+all dimensions $d\ge3$. We identify every diametral pair in dimensions
+$d\ge4$ and give quantitative linear stability, with constants
+independent of dimension. In dimension four the pairs are precisely
+a vertex and the barycenter of its opposite facet; near-diametral
+pairs lie within $105$ times the diameter deficit of this finite set,
+in the sum of the intrinsic distances on the two factors.
+For all $d\ge5$ the pairs are precisely distinct vertices;
+the corresponding stability constant is $66$. A sharper
+barycentric deficit estimate holds uniformly in these dimensions.
+The proof uses an elementary boundary-path estimate and a small
+exact rational convex-cell certificate in dimension four.
+The exact diameter values themselves are prior results, not a new claim.
+\end{abstract}
+
+\section{The known diameter and the rigidity question}
+Let $T_d$ be the regular $d$-simplex with unit edges.
+Write $d_\partial$ for the boundary intrinsic metric, defined
+by Euclidean lengths of rectifiable curves constrained to the boundary.
+Su\'arez--Serrato's arXiv manuscript \cite[Theorem 12(3), Remark 6]{SS}
+gave diameter bounds and left the exact values for $d\ge4$ open.
+However, the author's public repository as of December 21, 2026
+\cite{SSLean} already proves the exact formula, in declarations
+\texttt{regularSimplex\_boundaryDiam} and
+\texttt{thm\_regular\_\allowbreak intrinsic\_diameters\_\allowbreak exact\_all\_dim}:
+\begin{equation}\label{eq:known}
+ M_d:=\operatorname{diam}(\partial T_d,d_\partial)
+ =\max\left\{1,\frac{d+1}{\sqrt{2d(d-1)}}\right\}.
+\end{equation}
+In particular $M_4=5/\sqrt{24}$ and $M_d=1$ for $d\ge5$.
+The contribution here is to characterize exactly the pairs attaining
+this known diameter and to quantify distance from that set when
+the diameter deficit is small.
+
+Let $\mathcal D_d$ denote the set of ordered diametral pairs.
+On pairs define the sum metric
+\[d_1((x,y),(u,v))=d_\partial(x,u)+d_\partial(y,v).\]
+The associated distance to the set
+\[
+ \operatorname{dist}_1((x,y),\mathcal D_d)=
+ \inf_{(u,v)\in\mathcal D_d}d_1((x,y),(u,v)).
+\]
+\begin{theorem}[Quantitative diametral rigidity]\label{thm:main}
+Let $d\ge4$ and $\epsilon=M_d-d_\partial(x,y)$.
+Then the following statements hold.
+\begin{enumerate}
+\item If $d=4$, the diametral pairs are exactly $(e_i,b_i)$ and
+$(b_i,e_i)$, where $e_i$ is a vertex and $b_i$ is the barycenter
+of its opposite facet. Moreover
+\[
+ \operatorname{dist}_1((x,y),\mathcal D_4)\le 105\epsilon.
+\]
+\item If $d\ge5$, the diametral pairs are exactly the ordered
+pairs of distinct vertices. For barycentric coordinates
+$x_i,y_i$ (nonnegative and summing to one),
+\begin{equation}\label{eq:deficit}
+ d_\partial(x,y)\le
+ 1-\frac{(1-\max_i x_i)+(1-\max_i y_i)}{32}.
+\end{equation}
+In particular
+\[
+ \operatorname{dist}_1((x,y),\mathcal D_d)\le66\epsilon .
+\]
+\end{enumerate}
+The constants in the stability inequalities are explicit but
+not claimed optimal.
+\end{theorem}
+
+\section{A boundary path valid in every dimension}
+Write $N=d+1$. Realize the unit-edge simplex as the probability
+vectors in $\mathbb R^N$ with the ambient Euclidean metric scaled
+by $1/\sqrt2$:
+\[
+ T_d=\left\{x_i\ge0:\sum_{i=0}^{N-1}x_i=1\right\},
+ \qquad
+ F_i=\{x\in T_d:x_i=0\}.
+\]
+The boundary is the union of its facets. If two boundary points
+$x,y$ share a zero coordinate then the straight segment between
+them lies on a common facet and has length at most one.
+
+Otherwise choose $i_0,j_0$ with $x_{i_0}=y_{j_0}=0$ and
+$i_0\ne j_0$. For an index $k$ put $a=x_k$, $b=y_k$.
+Construct $x'$ by removing the $k$-th mass $a$ and distributing
+it equally among the $N-2$ coordinates other than $k,i_0$.
+If $k=i_0$, then $a=0$ and set $x'=x$. Construct $y'$ in
+the same manner using $j_0$.
+Then $x',y'\in F_k$, while $x,x'\in F_{i_0}$ and
+$y,y'\in F_{j_0}$. Consequently the three straight segments
+\[
+ x\longrightarrow x'\longrightarrow y'\longrightarrow y
+\]
+form a valid boundary path, of length
+\begin{equation}\label{eq:path}
+ L_k(x,y)=c_N(a+b)+\frac{\|x'-y'\|_2}{\sqrt2},
+ \qquad c_N=\sqrt{\frac{N-1}{2(N-2)}}.
+\end{equation}
+In fact the lengths of the first and last segments are $c_Na$
+and $c_Nb$, by direct summation of the squared coordinate changes.
+For fixed $i_0,j_0,k$, the maps $x\mapsto x'$ and $y\mapsto y'$
+are linear on their respective facets. Thus $L_k$ is convex
+jointly in $(x,y)$.
+
+\section{Analytic upper bound when \texorpdfstring{$N\ge6$}{N at least 6}}
+Choose indices $i,j$ of maximum coordinates of $x,y$.
+They need not be distinct. Set
+\[
+ M_x=x_i,\qquad M_y=y_j,\qquad D=2-M_x-M_y.
+\]
+The sum of $x_k+y_k$ over $k\notin\{i,j\}$ is at most
+$D$ and there are at least $N-2$ such indices.
+Therefore some $k$ satisfies
+\[
+ q=x_k+y_k\le \frac{D}{N-2}.
+\]
+The largest coordinates of $x',y'$ in the path construction
+are at most $M_x+a/(N-2)$ and $M_y+b/(N-2)$,
+respectively. For any nonnegative probability vector $w$,
+$\|w\|_2^2\le \max_h w_h$, and
+$\langle x',y'\rangle\ge0$. Thus
+\[
+ \frac{\|x'-y'\|_2^2}{2}
+ \le 1-\frac D2+\frac{q}{2(N-2)}.
+\]
+The right side is nonnegative, and $D-q/(N-2)\ge0$.
+The tangent bound $\sqrt{1-u}\le1-u/2$ for $0\le u\le1$
+yields
+\[
+ L_k(x,y)\le 1-\frac D4+
+ q\left(c_N+\frac1{4(N-2)}\right).
+\]
+When $N\ge6$,
+\[
+ c_N+\frac1{4(N-2)}
+ \le\sqrt{\frac58}+\frac1{16}<1\le\frac{N-2}{4},
+\]
+so $L_k(x,y)\le1$, strictly if $D>0$.
+For points sharing a facet the ordinary Euclidean diameter bound
+is also strict unless they are distinct vertices: if $x,y$
+are not both vertices, the sum of their squared norms is less
+than two. The ambient Euclidean distance between distinct
+vertices is one, and the edge is a boundary path of that length.
+More precisely, since $c_N\le4/5$, one has
+\[
+ c_N+\frac1{4(N-2)}\le\frac45+\frac1{16}
+   =\frac{69}{80},
+ \qquad
+ \frac14-\frac{69}{80(N-2)}\ge\frac{11}{320}>\frac1{32}.
+\]
+Thus the path estimate proves \eqref{eq:deficit}.
+For pairs sharing a facet the Euclidean estimate
+$d_\partial(x,y)\le\sqrt{1-D/2}\le1-D/4$
+gives the same conclusion.
+Equality at diameter one therefore forces $D=0$, so both
+points are vertices; distinct vertices do attain one.
+
+Choose maximizing vertices $e_i,e_j$ of $x,y$. A boundary point
+and its maximizing vertex share a facet, and since their
+coordinate difference is a sum of edge directions,
+\[
+ d_\partial(x,e_i)\le1-x_i,\qquad
+ d_\partial(y,e_j)\le1-y_j.
+\]
+If $i\ne j$, the sum is at most $D\le32\epsilon$.
+If $i=j$, the triangle inequality gives
+$1-\epsilon=d_\partial(x,y)\le D\le32\epsilon$.
+Then $\epsilon\ge1/33$, so the sum of distances to any ordered
+pair of distinct vertices is at most $2\le66\epsilon$, by
+\eqref{eq:known}. This proves all the conclusions in dimension
+$d\ge5$.
+
+\section{Exact upper bound in dimension four}
+Now $N=5$. By relabeling coordinates in the case when there is
+no common zero coordinate, we may assume $i_0=0,j_0=1$.
+Consider the five closed polytopes
+\[
+ P_k=\{(x,y)\in F_0\times F_1:
+          x_k+y_k\le x_j+y_j\ \text{for all }j\ne k\},
+ \qquad 0\le k\le4.
+\]
+They cover the entire product. Convexity of $L_k$ implies
+its maximum over $P_k$ is attained at a vertex. We give an
+exact certificate of
+\begin{equation}\label{eq:claim}
+ L_k(x,y)\le 5/\sqrt{24},\qquad (x,y)\in P_k.
+\end{equation}
+
+There are eight free variables
+\[
+ v=(x_1,x_2,x_3,x_4,y_0,y_2,y_3,y_4).
+\]
+There are two independent affine equality equations, asserting
+the two coordinate sums equal one, and twelve inequality rows:
+the eight coordinate nonnegativity constraints and four
+$q_j-q_k\ge0$ where $q_j=x_j+y_j$.
+At a vertex six linearly independent active inequality rows,
+together with the two equality rows, determine the vector
+uniquely. Indeed otherwise some nonzero direction is in their
+common kernel, and sufficiently small perturbations of both
+signs preserve the active constraints and all strict inactive
+ones, contradicting extremality. Conversely, each feasible
+point with such a nonsingular system is a vertex. For each
+$k$, enumerate the $\binom{12}{6}=924$ active sets, solve
+the resulting $8$ by $8$ linear systems over $\mathbb Q$ when
+nonsingular, check all twelve inequalities, and deduplicate.
+
+Here is the exact inequality used at each retained vertex.
+Write $h>0$ for a least common denominator and denote its
+integer coordinate numerators temporarily by $X_j,Y_j$
+($X_0=Y_1=0$). Put $A=X_k$, $B=Y_k$, $Q=A+B$. The numerators
+of $x'-y'$ at denominator $3h$ are
+\[
+ Z_j=\begin{cases}
+ 0,&j=k,\\
+ 3(X_j-Y_j)+A\,1_{j\ne0}-B\,1_{j\ne1},&j\ne k.
+ \end{cases}
+\]
+Since $5/\sqrt{24}=(5/4)\sqrt{2/3}$,
+\eqref{eq:claim} at that vertex is equivalent to
+\begin{equation}\label{eq:int}
+ 4Q\le5h,\qquad 4\sum_j Z_j^2\le3(5h-4Q)^2.
+\end{equation}
+The sign condition is included to justify squaring.
+
+Table \ref{tab:counts} gives the complete enumeration,
+with the other cases related by coordinate symmetry and
+interchanging the two facets. Table \ref{tab:vertices}
+lists all grouped statistics needed in \eqref{eq:int};
+each row satisfies both integer inequalities.
+For every nonequality vertex, the table in fact gives
+$L_k\le1$. This stronger assertion is checked without square
+root rounding by defining
+\[
+ H=18h^2-12Q^2-\sum_j Z_j^2
+\]
+and verifying
+\begin{equation}\label{eq:gap}
+ H\ge0,\qquad H^2\ge48Q^2\sum_j Z_j^2.
+\end{equation}
+These are equivalent to $L_k\le1$ by squaring its explicit
+expression, with the sign condition retained.
+A companion standard-library Python program performs the exact
+active-set enumeration and checks both sets of inequalities directly.
+An independent integer Cramer/Bareiss calculation verifies
+the same counts. Neither rounding nor numerical optimization
+is used.
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrr}
+\toprule
+$k$ & Choices & Nonsingular & Vertices & Equality vertices\\
+\midrule
+$0,1$ (each)&924&582&28&1\\
+$2,3,4$ (each)&924&643&27&2\\
+\bottomrule
+\end{tabular}
+\caption{Exact active-set enumeration.}
+\label{tab:counts}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+$h$&$Q$&$\sum Z_j^2$&Multiplicity ($k=0$; $k=2$)\\
+\midrule
+1&0&0&3; 2\\
+1&0&18&9; 7\\
+3&1&66&6; 6\\
+3&1&72&3; 4\\
+4&1&192&1; 2\\
+5&2&120&6; 4\\
+5&2&170&0; 2\\
+\bottomrule
+\end{tabular}
+\caption{Complete grouped integer certificate.}
+\label{tab:vertices}
+\end{table}
+
+By convexity, the vertex bounds prove \eqref{eq:claim} on
+every cell, hence give the upper bound for every pair of
+boundary points. Pairs sharing a facet have distance at most
+one, which is strictly less than $5/\sqrt{24}$.
+
+\section{Lower bound and equality in dimension four}
+For completeness we rederive the lower bound of
+\cite[Theorem 12(3)]{SS}. Let $x=e_0$ and
+$y=(0,1/4,1/4,1/4,1/4)$ be the opposite-facet barycenter.
+Any continuous boundary path from $x$ to $y$ first meets
+$F_0$ in a ridge: its first point there cannot be in the
+relative interior, which is open in the boundary and hence
+would contradict first contact. At the meeting point $z$,
+we have $z_0=z_j=0$ for at least one $j\ge1$.
+The remaining three coordinates sum to one, so
+$S=\sum_i z_i^2\ge1/3$.
+Chord bounds on the two pieces of the path imply length at least
+\[
+ \sqrt{\frac{1+S}{2}}+\sqrt{\frac{S-1/4}{2}}
+ \ge \sqrt{\frac23}+\sqrt{\frac1{24}}
+ =\frac5{\sqrt{24}}.
+\]
+This is attained by taking $z$ uniform on the other three
+coordinates, with the two straight segments lying in
+$F_j$ and $F_0$. Thus the upper bound is exact.
+
+The exact equality vertices in $P_0,P_1$ are respectively
+$(e_1,b_1)$ and $(b_0,e_0)$, where $b_i$ is the barycenter of
+$F_i$. For $P_k$ with $k=2,3,4$, they are exactly those two
+vertices. To have equality in the convex bound at a nonvertex,
+that point must be a convex combination of equality vertices
+only. When $k=2$, their respective projected difference vectors
+are
+\[
+ (-1/3,1,0,-1/3,-1/3),\qquad
+ (-1,1/3,0,1/3,1/3).
+\]
+They are not positive scalar multiples. The Euclidean norm
+of their nontrivial convex combination is therefore strictly
+less than the corresponding convex combination of their norms.
+The linear term in \eqref{eq:path} does not change this
+strictness. Permuting coordinates handles $k=3,4$. Hence
+equality is possible only at the indicated vertex/barycenter
+pairs, all of which attain it by symmetry.
+
+We now establish stability in the product intrinsic metric.
+If $x,y$ share a facet, then $d_\partial(x,y)\le1$ and
+$\epsilon\ge g:=M_4-1>1/50$. The sum of distances to any
+diametral pair is at most $2M_4<21/10<105g$ by
+\eqref{eq:known}, as required.
+
+Otherwise work in a cell $P_k$. Express $(x,y)$ as a convex
+combination of its vertices. Let $\beta$ be the total
+coefficient of nonequality vertices. If $\beta<1$, let $E$
+be the normalized mixture of equality vertices, and if
+$\beta>0$ let $W$ be the normalized mixture of nonequality
+vertices, so that
+\[
+ (x,y)=(1-\beta)E+\beta W.
+\]
+By convexity and \eqref{eq:gap},
+\begin{equation}\label{eq:gapmix}
+ \epsilon\ge M_4-L_k(x,y)
+ \ge \beta g+(1-\beta)(M_4-L_k(E)).
+\end{equation}
+The cases $\beta=0$ or $\beta=1$ are interpreted without
+the absent term.
+
+When $E$ is not a single equality vertex, it is a mixture of
+the two equality vertices with weights $\lambda,1-\lambda$.
+By symmetry take $k=2$. The two projected differences displayed
+above, in the metric scaled by $1/\sqrt2$, have squared norms
+$2/3$ and squared difference $8/9$. Therefore the squared
+norm of their mixture is $2/3-(8/9)\lambda(1-\lambda)$.
+Their linear terms in $L_k$ coincide. With $c=\sqrt{2/3}$,
+\[
+ M_4-L_k(E)
+ =c-\sqrt{c^2-\tfrac89\lambda(1-\lambda)}
+ \ge\frac{2}{9c}\min(\lambda,1-\lambda).
+\]
+The product-metric distance between the two equality vertices
+is $\sqrt{3/2}$: each component lies on its fixed facet and
+its Euclidean scaled difference has norm $\sqrt{3/8}$.
+Thus there is an equality vertex $U$ with
+\[
+ d_1(E,U)
+ \le \sqrt{3/2}\min(\lambda,1-\lambda)
+ \le \frac92(M_4-L_k(E)).
+\]
+This inequality is trivial when $E$ is a single equality
+vertex. Both components of all points involved lie on their
+respective fixed facets, so their intrinsic distances there
+equal Euclidean distances. Convexity of the sum metric on
+this product and the facet diameter bound therefore give
+\[
+ d_1((x,y),U)
+ \le 2\beta+\frac92(1-\beta)(M_4-L_k(E)).
+\]
+By \eqref{eq:gapmix}, this is at most
+$(2/g+9/2)\epsilon<105\epsilon$. If $\beta=1$ simply choose
+any equality vertex of the cell: the distance is at most
+two and $\epsilon\ge g$. This proves stability and completes
+Theorem \ref{thm:main}.
+
+\section{Scope and relation to prior work}
+The exact intrinsic diameter values are prior by the author's
+December 2026 Lean source \cite{SSLean}, in addition to the
+arXiv manuscript's prior lower bounds and tetrahedron formula.
+The independent constructive estimates used here strengthen
+those diameter statements to equality cases and explicit
+uniform quantitative rigidity. They are not presented as
+novel diameter computations. A targeted source-text search of the
+immutable repository (71 Lean modules and 24 non-agent
+text/TeX documents) did not identify an earlier complete
+diametral-pair characterization or stability estimate of
+the form proved here. Prior searches in older and recent
+public literature likewise found adjacent results on spherical
+cells and Euclidean simplex diameters, not this intrinsic
+boundary stability theorem. Priority remains provisional,
+and the author's Lean code has not been independently
+compiled for this work. Our own proof for $d\ge5$ is analytic;
+dimension four uses a finite exact exhaustive rational
+certificate. We make no claim about cross-polytopes
+(which also have exact diameter values in \cite{SSLean}),
+arbitrary simplices or the edge graph.
+
+\begin{thebibliography}{9}
+\bibitem{SS}
+P. Su\'arez--Serrato,
+\emph{Canonical midsphere realizations, packing distortion,
+and spectral geometry of polyhedral graphs},
+arXiv:2612.09205v1 (2026), Section 6, Theorem 12(3), Remark 6.
+\href{https://arxiv.org/html/2612.09205v1}{Primary source}.
+\bibitem{SSLean}
+P. Su\'arez--Serrato, \emph{PositiveRoughRicci-Polytopes},
+public Lean repository, immutable revision
+\texttt{fc9f20fb902c98681406a4a56e4e56dc76750c50}
+(December 21, 2026).
+\href{https://github.com/psuarezserrato/PositiveRoughRicci-Polytopes/blob/fc9f20fb902c98681406a4a56e4e56dc76750c50/RoughRicciPolytopes/Families/AnalyticalFamilies.lean\#L3089}{Exact simplex diameter declaration}
+and
+\href{https://github.com/psuarezserrato/PositiveRoughRicci-Polytopes/blob/fc9f20fb902c98681406a4a56e4e56dc76750c50/RoughRicciPolytopes/Families/RegularDiametersAndV7Refinements.lean\#L1714}{all-dimension theorem}.
+\end{thebibliography}
+\end{document}

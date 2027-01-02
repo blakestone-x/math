@@ -1,0 +1,7 @@
+# Verification
+
+2027-01-02 UTC. Independent analytic reviews by two internal research workers reconstructed the boundary-path strategy and the rigidity estimates, including degeneracies, shared facets, equality cases and the non-equality gap in dimension four. The exact finite rational active-set check was independently reproduced; 4,620 ten-row active systems, 137 distinct feasible vertices summed across the five cells. All required integer comparisons passed. No floating-point optimization is used.
+
+Reproduce with Python 3 standard library: `python check.py`; recorded output in checker-output.txt. This verifies the finite certificate component, not the entire analytic proof. The proof itself was independently audited and the final source was checked for the same scope. PDF built twice using pdfTeX; six rendered pages visually inspected. No Lean verification of our theorem is claimed.
+
+Prior-art screen: arXiv:2612.09205v1, §6 Theorem 12(3) and Remark 6; the author's official repository fc9f20fb902c98681406a4a56e4e56dc76750c50 already proves the full exact diameter theorem. Targeted examination of 71 Lean modules and 24 text/TeX documents and recent and older literature did not find the equality/stability result here. This does not establish absolute priority. The existing exact diameter theorem is not a novelty claim. The current math repository's Geometry subtree was screened for overlap.
