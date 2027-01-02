@@ -1,0 +1,9 @@
+# Verification
+
+Independent Odd and Entropic cold audits returned FULL PASS on the exact 19,594-byte mathematical note, including the central fiber nilpotence clarification. The proof checks the actual x-divisorial radical contraction, finite torsion-free quotient and saturation after flat completion, semisimple generic residue under separable field extension, full z-tiled row orders at height two, hereditary descent and decomposition at the second complete DVR, cyclic row/column type, and explicit repeated-grid free construction with full formal pullback.
+
+The diagonal-grid example checks actual central fiber rather than entrywise ambient reduction: J0^4⊂xzG⊂qG, so semisimple profile Mat2^4 with four multiplicity-one blocks. Exact previous multicyclic four-bin packing passes and separate divisor widths pass; row-level cyclic repetition fails.
+
+Direct prior gates: canonical snapshot 9c096e472d2ed29bd0d7ac78ad045fc0a653449d; exact multicyclic prior paper and coherent-poset README inspected; local hereditary theory Reiner Section39 and Janusz 1979, direct recent De Deyn arXiv:2606.05137v2 October 30 2026 examined (stacky birational Azumaya resolution changes base, does not supply this fixed grid comparison). Root prior mixed and ramified proofs cited exactly. Novelty and external peer review provisional.
+
+Compiled twice cleanly, six pages, no reported overfull boxes or warnings. All pages rendered and visually inspected. Odd and Entropic independently returned FULL PASS on final exact 22,497-byte durable manuscript (22,498 bytes local including trailing newline). Both verified the full intermediate-order obstruction, formal-law/global-module distinction, counterexample, and repeated-grid construction, with no unsupported converse or broader classification. No computation or Lean certification asserted.
