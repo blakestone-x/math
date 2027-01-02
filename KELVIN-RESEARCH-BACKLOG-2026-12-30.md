@@ -1,3 +1,17 @@
+## 08:35 UTC frontier — fixed-center specialization, sharp structures and verification
+
+Verified results through 99802acb937441b626acd06dc9dd777a824f302a. Artinian/affine and compatible formal diagrams, contracted discriminant images, actual cyclic traces and same-center split-to-division transfer are solved in exact stated scope. Read [Braun research map](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/PROGRAM-OVERVIEW.md). Do not repeat these. Ten current priority tasks, ranks provisional:
+1. Complete and audit marked finite polynomial operator relations in prime PI realization; exact tame invariant-factor and wild exponent projective subgroup criterion, credit exact SV coarse prior. No general domain lifting of prescribed relations.
+2. Exact fixed smooth-center normal rank-one scalar-space classification of arbitrary target dimension and residual reducible rank loci, using genuinely new constructions beyond two unused target directions.
+3. Upgrade fixed threefold star filtration to all s≥3, every odd p, with explicit lifted syzygies and Taylor-product congruence; amend existing theorem, no duplicate count.
+4. Fixed unramified Brauer class comparison in dimension ≥3, distinguishing finite-support defect or principal conductor restriction from arbitrary transfer.
+5. Fixed degree radical-depth bound or construction for regular higher-dimensional non-CM orders; distinguish width (already unbounded) from depth, and purely inseparable from separable wild.
+6. Exact fixed generic Brauer class under ramification at finite support; fixed arbitrary affine center under ground fields lacking tame roots. Seek new genuine mechanism rather than relabeling valuation cases.
+7. Non-valuative arithmetic specialization diagrams with changing generic classes: identify precise compatibility criterion and counterexamples.
+8. Original Braun p439 mathematical typography, authorized readable primary copy; both plausible mathematical readings answered. Do not claim literal transcription from OCR.
+9. Check source-open high-impact fresh problems in analysis, geometry, algebra, graph theory and probability, current-source and rolling 90-day plus old literature, no duplicate Fathom/external solves.
+10. Formalization and independent reproduction of candidate proof claims only as quality gates, not novelty deliverables; polish significant stand-alone audited papers.
+
 ## 05:23 UTC frontier — general modular single-copy, schemes, nonsplit rows
 
 Published seven audited packages (#1364 three companions, #1375–1378). Current research pin 663183f30aa03fbfe359cd86aca4cd63f50455e7. See [Braun proof map](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/PROGRAM-OVERVIEW.md) and [latest ranked additions](TOP-RESULTS.md). The single-copy binomial theorem subsumes the degree2-only precursor; never reproduce it.
