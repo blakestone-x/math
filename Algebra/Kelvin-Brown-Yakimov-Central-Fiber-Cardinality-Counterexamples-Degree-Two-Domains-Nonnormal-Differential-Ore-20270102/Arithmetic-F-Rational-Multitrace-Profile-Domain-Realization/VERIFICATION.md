@@ -1,0 +1,15 @@
+# Verification report
+
+Initial full proof was independently cold audited by Binary, with root reviewing. A second independent cold referee passed the complete mathematical proof and exact 26,682-byte final TeX. Root reviewed the statement and core argument, made only typographic/wording edits, compiled twice, and inspected all eight pages. No computer proof or external peer review claimed.
+
+Primary source receipts:
+- Braun J Algebra 96 (1985),433–441, DOI10.1016/0021-8693(85)90020-1, full publisher OCR https://www.sciencedirect.com/science/article/pii/0021869385900201 lines58–82. Prop4/Prop5/Thm8 explicitly trace-closed; Thm9 Bergman–Small distinct. Following Thm8 remark OCR corrupted, exact typeset symbols not certified. Public PDF route returned unsupported browser and cloud-browser HTTP403. No further probing.
+- Brown–Yakimov arXiv1702.04305v4 actual Thm3.1(a) and proof line497 explicitly drops trace closure; separate corrected cardinality theorem, properly scoped Main Theorem untouched.
+- Chenevier arXiv:0809.0415v2 actual PDF Lemma2.17 pp31–32 lines1798–1867 determinant classification over finite exponent extension, Example2.9 purely inseparable Frobenius determinant, Lemmas2.8/2.10 radical/characteristic-law descent. Published 2014.
+- Procesi arXiv:2011.04909v1 actual Thms3.19,3.23 lines1047–1057,1109–1118 norm classification; Thm2.22/Cor2.24 free norm algebra all fields, Prop3.9 finite. Procesi arXiv:2008.02222v2 Thm2.1.7 and Def2.1.8 actual pp6, generic matrix domain and trace algebra embedded in generic division.
+- No novelty assertion for arithmetic coefficient divisor or classical generic norm ingredients.
+
+Mathematical checks: necessity simple restrictions only within fixed rational trace point; coverage by flat completed injection and radical idempotent. Distinct rows by norm scalar equality and common simple. Connectedness by reduced rank across generic minimal components and central idempotent contradiction. Common generic matrix norm domain yields exact semisimple quotients by nil kernel CH, and distinct marked points by block identity charpolys. Fiber-product gluing uses inverse image of S in product semisimple quotients, no nonseparable section assumption; surjections each D_j give C0 A=Q via Nakayama, exact IA=IQ. Trace center contracts rational marked points, separates distinct rows by integer root exponents, centralizing cover gives exact simple support.
+
+Repository gate exact main1e6e9a775cc0aa461adbdf901791d39e126e7d8f, direct recursive trees Algebra3,745, Archive20, Operator-Algebras42, Representation-Theory32 all untruncated; path keywords inseparable profile, Braun arithmetic, rational trace, Brauer fiber found unrelated Schroeder rational conjugation Lean files only. Older and rolling searches after Oct3 2026 on PI arithmetic trace multibranch residue fields, norm generic-order realizations and conductor gluing found classical norm/arithmetic prior and BY but no matching connected-domain profile assembly. Bounded search, priority provisional.
+
