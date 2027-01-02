@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\ri}{\operatorname{ri}}
+\title{Polynomial-size exchange compression of the\\entire logarithmic hierarchy for matroid-basis flows}
+\author{Blake Stone}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite exponential-family flow with arbitrary target has a geometric hierarchy of minimum-norm margin vectors that determines all its divergent iterated-logarithmic coefficients. We use that existing dynamical theorem as an input. For states given by any affine image of the bases of a matroid, we show that the entire hierarchy can be computed from the single exchanges of one basis: at most $r(m-r)$ exchange vectors for a rank-$r$ matroid on $m$ elements. The key is exact equality of the distinct projected first-margin active types, not merely equality of the initial optimal value. It makes every subsequent active-set and support-span recursion identical. Rational input, including an arbitrary rational target, permits exact polynomial oracle/bit computation of these coefficients. An explicit projected, simple graphic family has $3^k$ bases and hierarchy depth $k$, but only $k$ distinct exchange deficits in the compressed problem. Applications include edge-wise and frozen-edge Ricci--Foster flows and vertex conformal resistance-curvature flows. This is an algorithmic and structural result for the unbounded coefficients, not a new dynamical convergence theorem or an algorithm for partition functions or limiting offsets.
+\end{abstract}
+
+\section{Setting, prior theorem and notation}
+Let $\mathcal B$ be the nonempty basis family of a finite matroid $M$
+on $[m]=\{1,\ldots,m\}$ of rank $r$. Write $\mathbf 1_B$ for the
+indicator vector of a basis. Fix a linear map $L:\R^m\to\R^d$
+and an affine offset $b\in\R^d$, and let
+\[
+ z_B=b+L\mathbf 1_B,\qquad \omega_B>0 .
+\]
+The weights are arbitrary positive real numbers; points of the affine
+image need not be distinct. The parameter flow for any target $P\in\R^d$
+is
+\begin{equation}\label{eq:flow}
+ \dot x=P-\frac{\sum_{B\in\mathcal B}\omega_B z_B e^{z_B\cdot x}}
+                  {\sum_{B\in\mathcal B}\omega_B e^{z_B\cdot x}} .
+\end{equation}
+An affine shift $b$ cancels from the normalized probabilities and replaces
+$P$ by $P-b$ in the linear-image flow. Define
+\[
+ C=\conv\{z_B:B\in\mathcal B\},\qquad
+ y=\proj_C P,\qquad v=P-y .
+\]
+Let $G=\{z\in C:v\cdot(z-y)=0\}$, and let $F$ be the smallest face
+of $C$ containing $y$. Thus $y\in\ri F$ and $F\subseteq G$.
+Write $E=\Span(F-F)$ and $a_B=y-z_B$. The affine shift has no effect on
+these deficits or on the tangent spaces and translated faces.
+
+The finite-family theorem of Stone \cite{stone}, Theorem~1 and its
+recursive hierarchy section, already establishes for any finite list
+of points, arbitrary targets and positive weights the asymptotic expansion
+\begin{equation}\label{eq:existing}
+ x(t)=tv+\sum_{j=1}^J w_j\log^{(j)}t+c_*+c_\infty+o(1).
+\end{equation}
+Here $\log^{(j)}$ is the $j$-fold iterated logarithm. The constants
+$c_*,c_\infty$ are part of that earlier theorem, which also gives Gibbs
+equivalents and projected velocity limits. Its margin mechanism has
+antecedents in the separable gradient-descent expansion of Soudry
+et al.\ \cite{soudry} and the nonseparable analysis of Ji and Telgarsky
+\cite{ji}. We do not claim new existence or convergence of
+\eqref{eq:existing}. Our goal is to compute \emph{all} its divergent
+logarithmic coefficients without enumerating bases.
+
+For clarity, recall the geometric recursion from \cite{stone}. Set
+$U_0=E$ and let $R_1$ index the bases with images in $G\setminus F$.
+At step $j$, use $b_i=\proj_{U_{j-1}^\perp}a_i$ for $i\in R_j$, and solve
+\begin{equation}\label{eq:margin}
+ \min_{w\in U_{j-1}^\perp}\frac12\|w\|^2
+       \quad\hbox{subject to } b_i\cdot w\geq1 \quad(i\in R_j).
+\end{equation}
+The active set $A_j$ consists of indices attaining equality at $w_j$.
+Let $K_j$ be the union of supports of all nonnegative representations
+$w_j=\sum_{i\in A_j}\lambda_i b_i$. Put
+$S_j=\Span\{b_i:i\in K_j\}$, $U_j=U_{j-1}\oplus S_j$, and continue
+with $R_{j+1}=A_j\setminus K_j$. Stop on an empty $R_j$.
+The earlier theorem proves feasibility, uniqueness, and termination
+with $J\le d-\dim E$. No weights enter \eqref{eq:margin}.
+
+\section{Exact geometric compression}
+
+Choose any basis $A$ with $z_A\in F$. For a single exchange
+$A-i+j=(A\setminus\{i\})\cup\{j\}$ that is a basis, where $i\in A$
+and $j\notin A$, write
+\[
+ d_{ij}=z_A-z_{A-i+j}=L(e_i-e_j).
+\]
+Retain only exchanges whose images lie in $G$. Denote by $D_0$
+the exchange vectors with images in $F$ and by $D_1$ those with
+images in $G\setminus F$. Equal vectors may be merged once their class
+has been determined.
+
+\begin{theorem}[One-basis compression]\label{thm:compression}
+For every such choice of $A$:
+\begin{enumerate}
+\item $E=\Span D_0$.
+\item Replacing the initial list of projected deficits
+\[
+ \{\proj_{E^\perp}(y-z_B):z_B\in G\setminus F\}
+\]
+by the at most $r(m-r)$ exchange-generated list
+\[
+ \{\proj_{E^\perp}d:d\in D_1\}
+\]
+leaves the entire hierarchy of coefficient vectors $w_j$, support
+subspaces $S_j$, and length $J$ identical.
+\item At every step after the first margin minimization, the
+distinct projected active types and their retained/surviving
+classifications coincide with the full recursion. The compressed
+algorithm need not recover individual indices, multiplicities,
+orthogonal components of discarded deficits, or their probabilities.
+\end{enumerate}
+In particular the result holds for repeated affine images, all targets
+and all positive basis weights. The logarithmic hierarchy depends only on
+$L,F,G$ (with their positions in the affine image), not on the location of
+$y$ in the relative interior of a fixed $F$ or on weights.
+\end{theorem}
+
+\begin{lemma}[Preimages of faces are matroid basis families]\label{lem:faces}
+For any face $H$ of $C$, the set of bases
+$\mathcal B_H=\{B\in\mathcal B:z_B\in H\}$ is the basis family of a
+matroid on the same ground set.
+\end{lemma}
+\begin{proof}
+Take a functional exposing $H$; its pullback via $L$ is a weight
+vector on the original ground set. The optimal bases of a matroid
+for any real weight vector form a matroid basis family. Indeed, order
+the distinct weights in decreasing order and write $S_1\subset\cdots
+\subset S_\ell=[m]$ for the resulting prefixes. The telescoping sum of
+weights and the greedy algorithm show that a basis is optimal precisely
+when $|B\cap S_i|=r_M(S_i)$ for every $i$ (terms with distinct consecutive
+weights have strictly positive coefficients). Such bases are exactly
+the unions of bases of the direct-sum minors
+$(M|S_i)/S_{i-1}$ on $S_i\setminus S_{i-1}$, with $S_0=\varnothing$.
+For the converse, independent spanning subsets of each prefix extend
+by a basis of the next minor, because the previous subset spans the
+contracted prefix. This proves the characterization and the claim,
+including loops and coloops. The affine offset is constant across
+bases and does not change optimality.
+\end{proof}
+
+\begin{lemma}[One-sided bijective exchange]\label{lem:matching}
+For two bases $A,B$ of any matroid there is a bijection
+$A\setminus B\to B\setminus A$ such that every paired replacement
+$A-i+j$ is a basis.
+\end{lemma}
+\begin{proof}
+This is the classical exchange criterion of Brualdi \cite{brualdi}.
+For completeness, in the bipartite exchange graph and a subset
+$T\subset B\setminus A$, let $N(T)\subset A\setminus B$ be its
+exchange neighborhood. The fundamental circuit of each $j\in T$
+in $A+j$ has all its other elements in $(A\cap B)\cup N(T)$.
+Thus $T$ is contained in the closure of this union. Independence
+of $(A\cap B)\cup T$ gives
+\[
+ |A\cap B|+|T|\le r_M((A\cap B)\cup N(T))
+                    \le |A\cap B|+|N(T)|.
+\]
+Hall's theorem gives the claimed perfect matching. The argument
+uses only the separate feasibility of each one-sided exchange, not
+simultaneous feasibility of arbitrary subsets of matched swaps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compression}]
+Apply Lemma~\ref{lem:matching} within the face matroid
+$\mathcal B_F$. For each $B\in\mathcal B_F$ it expresses
+$z_A-z_B$ as a sum of vectors of $D_0$. Conversely every $D_0$ vector
+belongs to $F-F$. Because the images of $\mathcal B_F$ convexly
+generate $F$, this proves $E=\Span D_0$.
+
+Next use the matching within $\mathcal B_G$, keeping the same $A$.
+For each $B\in\mathcal B_G\setminus\mathcal B_F$,
+\begin{equation}\label{eq:sum}
+ \proj_{E^\perp}(y-z_B)
+ =\proj_{E^\perp}(z_A-z_B)
+ =\sum_{(i,j)\ {\rm matched}}\proj_{E^\perp}d_{ij}.
+\end{equation}
+The first equality uses $y-z_A\in E$. A swap remaining in $F$
+has zero projection. A swap outside $F$ has nonzero projection:
+an exposing vector $h$ of $F$, perpendicular to $E$, satisfies
+$h\cdot d_{ij}>0$. At least one matched swap must be outside $F$;
+otherwise the same functional would take value zero on $z_A-z_B$.
+
+Every nonzero exchange projection is itself an actual projected basis
+deficit. Therefore the exchange margin inequalities are necessary for
+the full first margin problem. They are sufficient by \eqref{eq:sum},
+because at least one outside swap appears and every such summand
+has margin at least one. This proves equality of the feasible regions
+and of the unique minimizer $w_1$. The single-basis version of this
+first-margin reduction in inverse matroid optimization is explicit in
+Daum\'e III et al.\ \cite[Lemma~5]{daume}; matroid postoptimality
+and local exchange constraints are also earlier \cite{jukna}. The
+point needed for the entire hierarchy is the following additional
+active-type equality.
+
+If a full projected deficit has first margin exactly one, then
+\eqref{eq:sum} contains precisely one outside swap, since each such
+summand has margin at least one. All other summands project to zero.
+Hence the full projected deficit equals that single exchange
+projection. Conversely every active exchange projection is a full
+active projected deficit. Thus the lists of \emph{distinct projected
+active types} at step one agree exactly.
+
+Duplicate vectors do not affect \eqref{eq:margin}, and the support
+union $K_j$ is a union of complete duplicate classes: in any
+nonnegative representation, a positive coefficient on a duplicate
+can be transferred to any other duplicate, and if no representation
+uses that type, none of its copies is retained. In particular the
+span and surviving types are unchanged by merging duplicates.
+After eliminating inactive and retained indices at step one,
+the remaining distinct types are identical, and projection onto
+the next common orthogonal complement preserves this identity.
+Induction gives every later $w_j,S_j$, and final $J$.
+No claim about the number of original basis indices in a type
+is needed or made.
+
+If $F=G$, then $D_1$ is empty, so both hierarchies have $J=0$.
+Zero-rank, zero-dimensional and singleton-image cases are included.
+The formula \eqref{eq:sum} also removes dependence on the chosen
+$y\in\ri F$ from the projected geometric data.
+\end{proof}
+
+\section{Exact polynomial oracle computation}
+
+\begin{theorem}[Rational algorithm]\label{thm:algorithm}
+Suppose the affine data $b,L$ and the target $P$ are rational and
+$M$ is given by its independence oracle. All unbounded coefficients
+$v,w_1,\ldots,w_J$ of \eqref{eq:existing}, together with bases of the
+$S_j$ and the integer $J$, can be computed exactly in polynomial
+oracle/bit time in the dimensions and rational input encoding.
+The same holds under the weaker promise of supplied exact rational
+face data $y,v,h$ with $h$ exposing $F$.
+No strongly polynomial claim is made.
+\end{theorem}
+
+\begin{proof}
+First assume $y,v,h$ supplied. Greedy maximization of $h\cdot L\mathbf
+1_A$ produces a basis in $\mathcal B_F$. Enumerate the at most
+$r(m-r)$ swaps, testing independence of each candidate (its size is
+$r$). Exact tests
+\[
+ v\cdot(z_{A-i+j}-y)=0,\qquad h\cdot(z_{A-i+j}-y)=0
+\]
+classify it into $D_0,D_1$, or discard it. Use rational linear algebra
+to obtain a basis of $E=\Span D_0$.
+
+Maintain each surviving vector by an original exchange representative
+$d$, not by iteratively rescaled projected coordinates.
+The stage constraints may be expressed as $d\cdot w\ge1$ together
+with the linear equalities $w\perp U_{j-1}$. The subspace
+$U_{j-1}$ is the span of $D_0$ and all original exchange vectors
+retained at earlier stages: adding the projected vector to a subspace
+has the same effect on the enlarged span as adding the original
+vector. Thus one can take an independent basis from the original
+rational vectors throughout, avoiding growth from successive
+orthogonal projections. If projected types have merged at some
+stage, any surviving representative of the type is valid.
+
+Each stage is therefore a rational convex quadratic program with
+polynomially many constraints of polynomial encoding length;
+the strictly convex norm-square objective has a unique rational
+minimizer. Its polynomial bit bound follows from the KKT equations
+using a linearly independent collection of active constraint
+normals after eliminating the equalities, with rational determinant
+bounds. Alternatively, choose an independent system defining the
+affine hull of the active constraints and solve its least-norm
+equations. Exact polynomial-time rational convex quadratic
+programming is classical \cite{ktk}.
+Using the exact minimizer, find the active constraints by equality.
+
+For each active type test whether a positive coefficient is possible
+in
+\[
+ w_j=\sum_{d\ {\rm active}}\lambda_d\proj_{U_{j-1}^\perp}d,\qquad
+ \lambda_d\ge0 .
+\]
+This is a rational linear program maximizing its coefficient.
+The feasible coefficient set is nonempty by the earlier hierarchy
+theorem. Dotting with $w_j$ gives the exact bound
+$\sum_d\lambda_d=\|w_j\|^2$, so every maximum is finite and achieved.
+All projected entries have polynomial bit size from rational
+projection on a basis of original vectors. Exact LP distinguishes
+zero from positive, and hence computes $K_j,S_j$.
+The number of nonempty stages is at most $d$; the total number of
+LPs and QPs and the bit sizes of their data are polynomial.
+Theorem~\ref{thm:compression} proves correctness.
+
+We remove the supplied-face promise using standard rational
+optimization-oracle methods \cite{gls}. Let
+$h_C(u)=\max_{z\in C}u\cdot z$. Its value and an optimizing rational
+point are obtained by greedy basis maximization, since the affine
+term is known. Consider the strongly convex function
+\[
+ f(u)=\tfrac12\|u\|^2+h_C(u)-P\cdot u .
+\]
+The projection inequality gives $h_C(v)=v\cdot y$ for $v=P-y$,
+and for every $u$, $h_C(u)\ge u\cdot y$. Consequently $v$ is
+the unique minimizer of $f$ and
+$f(u)-f(v)\ge\frac12\|u-v\|^2$.
+Choose an explicit full-dimensional rational box containing the
+ball of radius $\|P\|+\max_B\|z_B\|$ in its interior (use elementary
+rational coordinate bounds instead of computing the maximum).
+The logarithm of its radius is polynomial in input size.
+The function has a uniform polynomial-bit Lipschitz bound on this
+box, and exact rational values and subgradients at rational queries
+are available via greedy. Standard ellipsoid weak convex
+optimization computes an additive $\varepsilon$-approximation
+in time polynomial in the input size and $\log(1/\varepsilon)$.
+
+To make this exact, observe that $y$ is the orthogonal projection
+of $P$ onto the affine hull of its minimal face, because
+$y\in\ri F$ and $P-y$ is perpendicular to $F-F$.
+Take affinely independent image bases spanning that affine hull.
+Their bit sizes are uniformly polynomial, since each is $b$ plus
+a sum of at most $m$ rational columns of $L$. The projection is a
+rational Gram-system solution (including the zero-dimensional
+case). Clearing denominators, Hadamard's bound and Cramer's rule
+give an explicit denominator bound $D$ with polynomial logarithm,
+uniform over all such affine hulls. Hence the same is true of
+$v=P-y$. Taking $\varepsilon$ small enough that
+$\sqrt{2\varepsilon}<1/(4D^2)$ allows unique coordinatewise rational
+reconstruction with denominator at most $D$: distinct such
+rationals differ by at least $1/D^2$.
+This requires only polynomial requested precision, not enumeration
+of affine hulls. Obtain $y=P-v$ exactly.
+
+Finally let
+\[
+ N=\{h\in\R^d:h\cdot(y-z_B)\ge0\text{ for all }B\in\mathcal B\}.
+\]
+The bounded rational polytope $N\cap[-1,1]^d$ has a strong separation
+oracle: check the box and use one greedy maximization of $h\cdot z_B$,
+returning its violated inequality if necessary. All constraint
+encodings have uniformly polynomial bit length. Strong linear
+optimization from separation for well-described rational polytopes,
+including lower-dimensional ones, is standard \cite{gls}.
+Construct a rational spanning list $h_i$ for $N$ by optimizing and
+minimizing along each member of a rational basis of the
+orthogonal complement of the span already found. If all such
+optima equal zero, that span contains $N$. Otherwise choose a vertex
+optimizer outside the span and adjoin it. Lexicographic tie breaking
+by additional linear optimizations selects a vertex; uniform
+determinant bounds for the original constraint systems control the
+encoding of each vertex and of each subsequent basis used for
+querying. At most $d$ rounds of polynomially many exact LP
+optimizations suffice. Scaling into the box does not change the
+linear span of the cone $N$.
+Set $h=\sum_i h_i$ (zero if appropriate). Since every
+$h_i\cdot(y-z_B)$ is nonnegative, the equality $h\cdot(y-z_B)=0$
+holds exactly when all normal-cone vectors vanish on the deficit.
+This intersection of supporting faces is the minimal face $F$:
+for example, take a description of $C$ by its affine hull and
+relative facet inequalities, and sum the outward normals of the
+relative facets active at $y$. Orthogonal null directions do not
+affect this conclusion. Thus $h$ exposes $F$ and supplies the
+needed rational face data.
+\end{proof}
+
+The algorithm does not evaluate arbitrary $\omega_B$, enumerate
+Gibbs states, compute limiting offsets, or integrate the flow. The
+positive weights may have no finite rational description: the
+coefficients considered here are independent of them.
+
+\section{Exact depth and exponential compression}
+The recursive part of the theorem is genuinely needed for projected
+matroid images. Fix $k\ge1$ and consider a simple connected graph
+formed by $k$ triangles sharing just one common vertex.
+Its graphic matroid is a direct sum of $k$ copies of $U_{2,3}$ and
+has $3^k$ spanning-tree bases. In triangle $i$ choose two edges
+as the fixed base and call the remaining edge the third edge.
+Take $d=k$, $b=P=0$, and define the linear map $L$ by assigning
+zero to the columns of the two fixed edges in each triangle,
+and assigning $-p_i$ to the third edge in triangle $i$, where
+\[
+ p_i=e_1+\cdots+e_i\quad(1\leq i\leq k).
+\]
+All state vectors are negatives of subset sums of the $p_i$, possibly
+with multiplicities. The fixed basis has image zero.
+The positive functional $e_1$ strictly separates zero from every
+other distinct image, since $e_1\cdot p_i=1$. Thus
+$y=v=0$, $G=C$, $F=\{0\}$, and $E=\{0\}$.
+The two exchanges of the third edge against either fixed edge
+within triangle $i$ both give deficit $p_i$; there are no
+cross-triangle swaps. Compression needs only $k$ distinct vectors.
+
+At stage one the vectors $p_i$ require margin at least one.
+The constraint $p_1\cdot w=w_1^{\rm coord}\ge1$ forces norm at
+least one; $e_1$ is feasible and has norm one.
+All $p_i$ are active. A nonnegative representation of $e_1$
+uses only $p_1$, since the second coordinate of every $p_i$ with
+$i>1$ equals one (for $k=1$ there is nothing else).
+After retaining $p_1$, project the remaining vectors onto
+$e_1^\perp$. They are exactly $e_2+\cdots+e_i$ for $i\ge2$.
+The same argument gives recursively
+\[
+ J=k,\qquad w_j=e_j,\qquad S_j=\R e_j\quad(1\le j\le k).
+\]
+This attains the known dimension bound for hierarchy depth and
+illustrates the exact equality at every step with exponentially
+many original bases. It is an example for the unrestricted linear
+image $L$ in the theorem, not a claim that the prescribed curvature
+maps of the next section attain this depth.
+
+\section{Graph-curvature applications and limitations}
+For a finite connected graph, the graphic matroid's bases are
+spanning trees. In Chen--Hua's prescribed edge-wise Ricci--Foster
+flow \cite{chenrf}, the logarithmic conductance variables give
+a spanning-tree log-partition with state $\mathbf 1_T$.
+Their Proposition~2.1 identifies its gradient with the relative
+resistance, and the full and frozen-edge realizability/convergence
+theorems (Theorems~1.2--1.3) treat attainable targets.
+The affine flow \eqref{eq:flow} has $L=I$ in the full case.
+For frozen edges take $L$ to be the coordinate projection onto
+free edges; frozen positive conductances multiply the basis
+weights. Thus for these state families the new theorem computes
+the complete geometric hierarchy for any rational target using
+only polynomially many single-tree exchanges and rational
+optimization, as permitted by the prior arbitrary-target dynamics.
+
+The vertex conformal flow of the same authors \cite{chenconf}
+uses a different curvature map: with unsigned vertex--edge
+incidence matrix $H$, its state is
+$z_T=\mathbf 1-\frac12H\mathbf 1_T$ (Proposition~2.1).
+It is included here by the affine formulation. The earlier
+finite-family theorem \cite{stone}, already applied to precisely
+this vertex conformal source, established the full dynamics
+and asymptotic conductance equivalents; we compute only the
+divergent geometric coefficients in those equivalents.
+The source-specific attainability results, spanning-tree
+representation and first-order projection laws are not new.
+
+\paragraph{Scope.}
+The contribution is the one-basis compression of the complete
+recursive hierarchy and exact computation of its geometric
+coefficients, not the existing flow theorem, the exchange axiom,
+first-margin inverse optimization, or a claim that all asymptotic
+Gibbs prefactors can be efficiently evaluated.
+This is internally independently checked mathematical research;
+no formal verification, external peer review or exclusive priority
+is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{stone} B. Stone, \emph{Exact iterated-logarithmic asymptotics of
+finite exponential family flows with arbitrary targets}, December 29,
+2026. Immutable \href{https://github.com/blakestone-x/math/blob/a056b625f70a3713103a34eaa5da4ebe7ef2accf/Analysis/ChenHua-FiniteExponentialFamilyFlow-AllTargets-ExactIteratedLogHierarchy-20261229/manuscript.tex}{manuscript source}, Theorem 1 and Section 2.
+\bibitem{chenrf} W. Chen and B. Hua, \emph{On the prescribed Ricci-Foster
+curvature flow on graphs}, \href{https://arxiv.org/abs/2612.01850v2}{arXiv:2612.01850v2}, December 3, 2026.
+\bibitem{chenconf} W. Chen and B. Hua, \emph{Prescribed conformal resistance
+curvature flow on graphs}, \href{https://arxiv.org/abs/2612.40625v1}{arXiv:2612.40625v1}, December 24, 2026.
+\bibitem{soudry} D. Soudry, E. Hoffer, M. S. Nacson, S. Gunasekar
+and N. Srebro, The implicit bias of gradient descent on separable data,
+J. Mach. Learn. Res. 19(70), 2018, 1--57.
+\bibitem{ji} Z. Ji and M. Telgarsky, The implicit bias of gradient
+descent on nonseparable data, COLT, PMLR 99, 2019, 1772--1798.
+\bibitem{brualdi} R. A. Brualdi, Comments on bases in dependence
+structures, Bull. Austral. Math. Soc. 1(2), 1969, 161--167,
+\href{https://doi.org/10.1017/S000497270004140X}{DOI}.
+\bibitem{daume} H. Daum\'e III, S. Khuller, M. Purohit and G. Sanders,
+On correcting inputs: inverse optimization for online structured
+prediction, FSTTCS 2015, LIPIcs 45, 38--51, Lemma 5,
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2015.38}{DOI}.
+\bibitem{jukna} S. Jukna and H. Seiwert, Tropical Kirchhoff's formula and
+postoptimality in matroid optimization,
+\href{https://web.vu.lt/mif/s.jukna/ftp/Kirchhoff.pdf}{author preprint}.
+\bibitem{ktk} M. K. Kozlov, S. P. Tarasov and L. G. Khachiyan, The polynomial
+solvability of convex quadratic programming,
+USSR Comput. Math. Math. Phys. 20(5), 1980, 223--228,
+\href{https://doi.org/10.1016/0041-5553(80)90098-1}{DOI}.
+\bibitem{gls} M. Gr\"otschel, L. Lov\'asz and A. Schrijver,
+\emph{Geometric Algorithms and Combinatorial Optimization},
+Springer, 1988.
+\end{thebibliography}
+\end{document}

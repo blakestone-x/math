@@ -1,0 +1,349 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\OT}{\operatorname{OT}}
+\newcommand{\KL}{\operatorname{KL}}
+\title{Sharp logarithmic dual-gap stability for entropic optimal transport\\
+with integrable costs}
+\author{Kelvin Research}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We quantify the strong $L^1$ stability of arbitrary near-maximizing dual potentials in entropy-regularized optimal transport, complementing the qualitative theorem of Brannan and Gerolin for integrable costs. An explicit modulus is governed by the tail of the negative logarithm of the optimal Gibbs density. A finite $L^p$ cost moment, $1<p<\infty$, implies the class-uniform modulus $(\log(1/\delta))^{1-p}$ at dimensionless dual gap $\delta$; an individual fixed cost has the corresponding little-$o$ estimate. Matching two-point examples show that the class-uniform logarithmic power cannot be improved. For merely integrable costs, no class-uniform vanishing modulus exists. For every finite $p\ge1$ and every prescribed vanishing factor, we construct one finite-valued nonnegative $L^p$ cost and a maximizing sequence whose potential convergence is slower than that factor times the logarithmic order (which for $p=1$ is the constant order). The bounded-cost endpoint has the classical sharp square-root order. All statements hold for arbitrary integrable trial potentials of finite dual value, not only for iterates having prescribed marginal constraints. The results concern the relation between objective gap and potential error, rather than an iteration-complexity estimate.
+\end{abstract}
+
+\section{Setting and contributions}
+
+Let $X,Y$ be Polish spaces with Borel probability measures $\mu,\nu$ and write $m=\mu\otimes\nu$. Fix $\varepsilon>0$. We first assume that $c:X\times Y\to[0,\infty]$ is Borel measurable and $c\in L^1(m)$; thus $c$ is finite $m$-almost everywhere. The entropic primal problem is
+\[
+ \inf_{\pi\in\Pi(\mu,\nu)}
+ \left\{\int c\dd\pi+\varepsilon\KL(\pi\Vert m)\right\}.
+\]
+Its dual is the supremum of
+\begin{equation}\label{eq:dual}
+ D_\varepsilon(u,v)=\int u\dd\mu+\int v\dd\nu
+ -\varepsilon\left(\int e^{(u+v-c)/\varepsilon}\dd m-1\right)
+\end{equation}
+over $L^1(\mu)\times L^1(\nu)$. Functions of a single variable in an integrand on $X\times Y$ are understood to have been pulled back by the corresponding projection.
+
+By Brannan--Gerolin's Theorems 1.1--1.2 \cite{BG}, the dual is attained at a pair $(u_*,v_*)$, normalized here by $\int v_*\dd\nu=0$. Their Gibbs representation states that the optimal coupling has density
+\[
+ P=\exp((u_*+v_*-c)/\varepsilon)>0\quad m\text{-a.e.}
+\]
+with prescribed marginals. Theorem 1.3 in that paper proves qualitative $L^1$ convergence of every normalized maximizing sequence under these assumptions; Theorem 1.4 applies the principle to Sinkhorn iteration. Our new conclusions are quantitative, and depend on the cost moment or a fixed optimal log-density tail. The generalized KL gap identity and the conditional-envelope estimates used below are prior ingredients from \cite{BG}; related existence, duality and Gibbs representations appear in Nutz's notes \cite{Nutz}. We do not claim these tools or the qualitative convergence as discoveries.
+
+For a trial pair $(u,v)\in L^1(\mu)\times L^1(\nu)$ with finite dual value, impose the equivalent gauge $\int v\dd\nu=0$. Define the dimensionless gap and normalized error by
+\[
+ \delta=\frac{D_\varepsilon(u_*,v_*)-D_\varepsilon(u,v)}{\varepsilon},
+ \qquad
+ E=\frac{\norm{u-u_*}_{L^1(\mu)}+\norm{v-v_*}_{L^1(\nu)}}{\varepsilon}.
+\]
+This gauge choice does not alter the objective value. Set $h=(-\log P)_+$ and, for $K>0$, let
+\[
+ b_K=m\{h>K\},\qquad J_K=\int_{\{h>K\}}h\dd m,\qquad
+ L(\delta)=\log(1/\delta).
+\]
+
+\begin{theorem}[Fixed-cost tail modulus]\label{thm:tail}
+For $0<\delta<e^{-2}$ there is a universal constant $C$ such that, with $K=L(\delta)/2$,
+\begin{equation}\label{eq:tail}
+ E\le C\left[\delta^{1/4}+J_K+
+               b_K\log(1+2/b_K)\right].
+\end{equation}
+The last term is interpreted as zero when $b_K=0$. If $\delta=0$, then $E=0$.
+\end{theorem}
+
+\begin{theorem}[Sharp moment-class orders]\label{thm:moment}
+Let $H>0$ and $1<p<\infty$. On the entire class of spaces, probability marginals and costs satisfying $\norm{c}_{L^p(m)}/\varepsilon\le H$, there is a constant $C_{p,H}<\infty$ such that
+\begin{equation}\label{eq:log}
+ E\le C_{p,H}L(\delta)^{1-p},
+ \qquad 0<\delta<e^{-2}.
+\end{equation}
+For a single fixed admissible cost and fixed $\varepsilon$, one has
+\[
+ E=o\bigl(L(\delta)^{1-p}\bigr)\qquad(\delta\downarrow0).
+\]
+The class-uniform order in \eqref{eq:log} is sharp for every $p>1$ and every $H>0$: there are two-point examples with gap tending to zero and error bounded below by a positive constant times $L(\delta)^{1-p}$. In fact the lower examples may be chosen at every sufficiently small positive requested value of the gap.
+
+For $p=1$ and every $H>0$, no class-uniform modulus tending to zero is possible. For $p=\infty$, the square-root bound $E\le C_H\sqrt{\delta}$ holds and is sharp, even at zero cost.
+\end{theorem}
+
+\begin{theorem}[Sharp limits of improvement for a fixed cost]\label{thm:slow}
+Given $1\le p<\infty$, a positive moment budget $H$, and any function $\omega:(0,e^{-2})\to(0,\infty)$ with $\omega(\delta)\to0$ as $\delta\downarrow0$, there exist fixed countable discrete probability spaces with equal marginals, a single finite-valued nonnegative cost with $\norm{c}_{L^p(m)}\le H$, and $\varepsilon=1$ such that a normalized sequence of finite-dual-value pairs has $\delta_i\to0$ and
+\[
+ \frac{E_i}{L(\delta_i)^{1-p}\omega(\delta_i)}
+ \longrightarrow\infty.
+\]
+The optimal Gibbs density in this example is strictly positive everywhere. The cost is allowed to depend on the proposed factor. For $p=1$ this means arbitrarily slow $L^1$ potential convergence under one fixed integrable cost. For $p>1$, it shows that the fixed-cost little-$o$ estimate of Theorem \ref{thm:moment} has no further universal vanishing factor. It is consistent with that little-$o$ estimate and with $E_i\to0$.
+\end{theorem}
+
+A signed cost with an integrable separable lower bound can be treated by subtracting known one-variable lower-bound terms, provided the resulting nonnegative cost has the stated moment. Applying the same separable shifts to the optimizer and trial and then restoring the common gauge leaves their differences, the gap, and the optimal Gibbs density unchanged.
+
+\section{Proof of the tail modulus}
+
+Let $Q=\exp((u+v-c)/\varepsilon)$ and $M=\int Q\dd m$. Finiteness of the trial dual value gives $M<\infty$; positivity gives $M>0$. Put
+\[
+ w=(u-u_*+v-v_*)/\varepsilon,\qquad Q=P e^w.
+\]
+The additive function $w$ belongs to both $L^1(m)$ and $L^1(Pm)$, with
+\[
+ \int Pw\dd m=\int w\dd m,
+\]
+because $Pm$ has prescribed marginals. By direct subtraction in \eqref{eq:dual}, equivalently Lemma 2.13 of \cite{BG},
+\begin{equation}\label{eq:gap}
+ \delta=M-1-\int w\dd m
+       =\int P(e^w-1-w)\dd m.
+\end{equation}
+This identity is valid without requiring the trial Gibbs measure to be a probability or coupling. It is the generalized relative entropy of $Pm$ with respect to $Qm$.
+
+If $\delta=0$, the nonnegative integrand vanishes almost everywhere, so $w=0$ almost everywhere. The decomposition into one-variable terms and the chosen gauge then imply $E=0$. Assume $0<\delta<e^{-2}$. Jensen's inequality under $Pm$ gives $\int w\dd m\le\log M$ and hence
+\begin{equation}\label{eq:mass}
+ \delta\ge M-1-\log M.
+\end{equation}
+The function on the right tends to infinity both at zero and at infinity, is strictly positive away from $1$, and is greater than $e^{-2}$ at $M=2$. On the compact interval specified by \eqref{eq:mass}, it controls $(M-1)^2$ up to a universal constant. Consequently $M<2$ and
+\begin{equation}\label{eq:mean}
+ |M-1|\le C\sqrt\delta,\qquad
+ \left|\int w\dd m\right|\le C\sqrt\delta.
+\end{equation}
+
+Since $h\in L^1(m)$ by integrability of $c,u_*,v_*$, its integrable tail can be used to remove the factor $P$. For any $K\ge1$, on $\{h\le K\}$ we have $P\ge e^{-K}$. The inequality $e^w-1-w\ge (w_+)^2/2$ implies
+\begin{equation}\label{eq:good}
+ \int_{\{h\le K\}}w_+\dd m\le(2\delta e^K)^{1/2}.
+\end{equation}
+On the complementary set, $w=\log Q-\log P$ implies
+$w_+\le h+\log(1+Q)$. Conditional Jensen applied to the concave logarithm therefore gives
+\begin{equation}\label{eq:bad}
+ \int_{\{h>K\}}w_+\dd m\le J_K+b_K\log(1+M/b_K)
+ \le J_K+b_K\log(1+2/b_K).
+\end{equation}
+This is understood by continuity for $b_K=0$. Equations \eqref{eq:mean}--\eqref{eq:bad} and
+$\int |w|\dd m=2\int w_+\dd m-\int w\dd m$ yield
+\begin{equation}\label{eq:generalK}
+ \norm{w}_{L^1(m)}
+ \le C\left[\sqrt\delta+\sqrt{\delta e^K}
+                  +J_K+b_K\log(1+2/b_K)\right].
+\end{equation}
+Finally write $a=(u-u_*)/\varepsilon$, $b=(v-v_*)/\varepsilon$.
+From $\int b\dd\nu=0$,
+\[
+ a(x)=\int w(x,y)\dd\nu(y),\qquad
+ b(y)=\int w(x,y)\dd\mu(x)-\int w\dd m.
+\]
+Thus $E\le3\norm{w}_{L^1(m)}$. Taking $K=\frac12\log(1/\delta)\ge1$ in \eqref{eq:generalK} proves Theorem \ref{thm:tail}. Because $J_K\to0$ and $b_K\to0$ as $K\to\infty$, the bound also recovers the fixed-cost qualitative stability already established in \cite{BG}. Its new content is the explicit quantitative tail control.
+
+\section{Cost moment control}
+
+Write the marginal cost averages as
+\[
+ c_\nu(x)=\int c(x,y)\dd\nu(y),\qquad
+ c_\mu(y)=\int c(x,y)\dd\mu(x).
+\]
+The row and column normalizations of $P$ and ordinary Jensen against the product conditionals show
+\[
+ u_*\le c_\nu-\int v_*\dd\nu=c_\nu,\qquad
+ v_*\le c_\mu-\int u_*\dd\mu\le c_\mu.
+\]
+Here $\int u_*\dd\mu\ge0$ follows from nonnegativity of the primal value and equality of the primal and dual optima. These are the optimal-envelope ingredients of Brannan--Gerolin's Propositions 2.3--2.4 and proof of Theorem 1.6, used in the present gauge.
+
+For completeness, conditional entropy gives lower-envelope counterparts useful in the full cost-moment range. The row law $P(x,\cdot)\nu$ is a probability for $\mu$-almost every $x$. From the Gibbs formula and its conditional relative entropy with respect to $\nu$,
+\begin{equation}\label{eq:lower}
+ u_*(x)=
+ \int P(x,y)(c(x,y)-v_*(y))\dd\nu(y)
+ +\varepsilon\int P(x,y)\log P(x,y)\dd\nu(y)
+ \ge -\int P(x,y)c_\mu(y)\dd\nu(y).
+\end{equation}
+The conditional integrals are well-defined almost everywhere: $\int cP\dd m\le \int c\dd m$ by the product competitor and nonnegative entropy, and $\int |v_*|P\dd m=\int |v_*|\dd\nu<\infty$. The Gibbs formula then gives conditional integrability of $\log P$, and conditional relative entropy is nonnegative. The column analogue gives
+$v_*(y)\ge-\int P(x,y)c_\nu(x)\dd\mu(x)$.
+Only the prescribed marginal laws and nonnegativity of $c$ are used here; it is not necessary to assume a finite positive exponential moment.
+
+For every $1\le p\le\infty$, conditional Jensen and the fixed opposite marginal now yield
+\[
+ \norm{u_*^-}_{L^p(\mu)}\le\norm{c_\mu}_{L^p(\nu)}
+ \le\norm{c}_{L^p(m)},\qquad
+ \norm{v_*^-}_{L^p(\nu)}\le\norm{c}_{L^p(m)}.
+\]
+In particular,
+\begin{equation}\label{eq:hbound}
+ \norm{h}_{L^p(m)}\le
+ \frac{\norm{c}_{L^p(m)}+\norm{u_*^-}_{L^p(\mu)}
+       +\norm{v_*^-}_{L^p(\nu)}}{\varepsilon}
+ \le 3\norm{c}_{L^p(m)}/\varepsilon .
+\end{equation}
+These moment envelopes are straightforward consequences of the source estimates, rather than a new Gibbs existence theorem.
+
+Suppose $1<p<\infty$ and $\norm{c}_{L^p(m)}/\varepsilon\le H$. Then
+\[
+ J_K\le K^{1-p}\int_{\{h>K\}}h^p\dd m,\qquad
+ b_K\le (3H)^p K^{-p}.
+\]
+The function $t\mapsto t\log(1+2/t)$ is increasing for $t>0$ and extended by zero at $0$. Thus
+\[
+ b_K\log(1+2/b_K)
+ \le C_{p,H}K^{-p}(1+\log K),\qquad K\ge1.
+\]
+This bound is $o(K^{1-p})$ as $K\to\infty$, with constants independent of the data. Theorem \ref{thm:tail} proves \eqref{eq:log}, and for a fixed cost, integrability of $h^p$ improves $J_K$ to $o(K^{1-p})$. The $\delta^{1/4}$ term is also of smaller order. For $p=\infty$ choose $K\ge\max(1,3H)$ fixed in \eqref{eq:generalK}; the entire bad set vanishes. This gives the square-root estimate. If $H=0$ one can likewise take $K=1$; the nonzero moment budgets in the sharp logarithmic statement exclude this degenerate class.
+
+\section{Matching lower bounds and the bounded endpoint}
+
+Rescale by $\varepsilon$ so it suffices to work with $\varepsilon=1$. Let $p\ge1$ be finite. For $K\to\infty$ take the two-point space $\{0,1\}$ with both marginals assigning probability $a=K^{-p}$ to $1$ and $1-a$ to $0$ (for $K$ sufficiently large that $a<1/2$), and let the cost be zero on the diagonal, $K$ off the diagonal. In particular
+\[
+ \norm{c}_{L^p(m)}^p=2a(1-a)K^p\le2.
+\]
+The unique optimal coupling is symmetric, and has offdiagonal mass $t$ at each offdiagonal point, with diagonal masses $a-t$ and $1-a-t$. The Gibbs representation yields
+\begin{equation}\label{eq:odds}
+ t^2=e^{-2K}(a-t)(1-a-t).
+\end{equation}
+Both factors on the right are positive. In particular $t\le\sqrt a\,e^{-K}$, hence $t/a\to0$ and
+\[
+ t\sim \sqrt a\,e^{-K}.
+\]
+
+Perturb the optimal pair by opposite, centered increments,
+\[
+ u-u_* = A(\one_{\{1\}}-a),\qquad
+ v-v_* = -A(\one_{\{1\}}-a),\qquad A=K/2.
+\]
+The chosen gauge is unchanged. The sum increment is zero on the diagonal and $\pm A$ off it. Direct computation of the two marginal norms and \eqref{eq:gap} gives
+\begin{equation}\label{eq:rare}
+ E=4a(1-a)A\sim 2K^{1-p},\qquad
+ \delta=t(2\cosh A-2)\sim \sqrt a\,e^{-K/2}.
+\end{equation}
+Therefore $L(\delta)\sim K/2$ and
+\[
+ \frac{E}{L(\delta)^{1-p}}\longrightarrow 2^{2-p}.
+\]
+To fit any positive moment budget $H$, take $a=\kappa K^{-p}$ for any fixed $\kappa>0$ with $2\kappa\le H^p$; the same proof gives limiting ratio $\kappa 2^{2-p}$. The positive solution of \eqref{eq:odds} is continuous in $K$ (alternatively use the explicit quadratic or strict monotonicity in $t$ on $(0,a)$). Hence $\delta(K)$ is positive continuous and tends to zero. Its range, on a sufficiently large half-line, contains every sufficiently small positive value by the intermediate value theorem, and a sequence of such gaps tending to zero must have $K\to\infty$. This establishes the stated sharp order over the full small-gap regime. When $p=1$, \eqref{eq:rare} gives an error bounded below by a positive constant throughout such near-optimal sequences with a fixed class moment bound. Thus no uniform vanishing modulus exists.
+
+At the bounded-cost endpoint use $c=0$, both marginals supported on two equally weighted points, and $u_* = v_*=0$. A one-variable perturbation $u=\pm s$, $v=0$ has $E=|s|$ and $\delta=\cosh s-1\sim s^2/2$. Thus no better exponent than square-root can hold, even when the cost vanishes. This agrees with the classical bounded-cost strong-concavity regime; we do not claim first discovery of that endpoint.
+
+\section{The limits of improvement for one fixed cost}
+
+We now prove Theorem \ref{thm:slow}. Let $X=Y=\{0,1,2,\ldots\}$ with the discrete topology. Fix $p$ and a positive $\eta\le\min(1/4,H^p/2^p)$, set $K_0=0$, and $b_i=\eta 2^{-i}$ for $i\ge1$. Choose increasing real numbers $K_i\ge\max(2,i^2)$ to be determined below, and put
+\[
+ p_i=b_i/K_i^p\quad(i\ge1),\qquad
+ p_0=1-\sum_{i\ge1}p_i\ge 3/4.
+\]
+Take the common marginal to be the probability with masses $p_i>0$. Define the finite-valued cost
+\[
+ c(i,j)=\begin{cases}
+ 0,&i=j,\\
+ K_i+K_j,&i\ne j.
+ \end{cases}
+\]
+It is nonnegative, and by convexity of the power,
+\[
+ \int c^p\dd m\le2^{p-1}\sum_{i,j}p_i p_j(K_i^p+K_j^p)
+       =2^p\sum_{i\ge1}b_i\le H^p.
+\]
+Thus the cost is integrable on the product probability and the positive Gibbs representation follows from \cite{BG}. Write $\pi^*_{ij}$ for the optimal mass at $(i,j)$. By uniqueness and symmetry of the cost and marginals, the optimizer is symmetric. Positivity of the Gibbs formula and symmetry show that $u_*(i)-v_*(i)$ is constant in $i$. Setting
+$z_i=\exp((u_*(i)+v_*(i))/2)>0$ gives
+\[
+ \pi^*_{ij}=p_i p_j z_i z_j e^{-c(i,j)}.
+\]
+The diagonal mass is $p_i^2 z_i^2\le p_i$, so $z_i\le p_i^{-1/2}$. The total cross mass from label $i$ satisfies
+\begin{equation}\label{eq:cross}
+ T_i=\sum_{j\ne i}\pi^*_{ij}
+ \le\sqrt{p_i}e^{-K_i}\sum_{j\ge0}\sqrt{p_j}e^{-K_j}
+ \le3\sqrt{p_i}e^{-K_i}.
+\end{equation}
+Indeed $\sqrt{p_0}\le1$, and $\sum_{j\ge1}\sqrt{p_j}e^{-K_j}
+\le\sum_{j\ge1}\sqrt{b_j}<2$. Importantly the constant is uniform over all allowed choices of all $K_j$.
+
+For each $i\ge1$ require, additionally, that $3e^{-K_i}/\sqrt{p_i}\le1/2$; this is possible since $\sqrt{p_i}=\sqrt{b_i}K_i^{-p/2}$ for each fixed $i$, and the exponential dominates the power. Equation \eqref{eq:cross} then gives $T_i\le p_i/2$, and the diagonal mass $\pi^*_{ii}=p_i-T_i\ge p_i/2$ implies $z_i\ge(2p_i)^{-1/2}$. Also, by the prescribed marginals,
+$\pi^*_{00}\ge p_0-(1-p_0)\ge1/2$, so $p_0 z_0\ge1/\sqrt2$. The single cross entry to label zero therefore yields a matching lower bound:
+\begin{equation}\label{eq:crosslower}
+ T_i\ge\pi^*_{i0}=p_i p_0 z_i z_0 e^{-K_i}
+       \ge\tfrac12\sqrt{p_i}e^{-K_i}.
+\end{equation}
+The constants again do not depend on future choices of the $K_j$.
+
+Now use, for each $i\ge1$, the normalized trial increments
+\[
+ u-u_*=A_i(\one_{\{i\}}-p_i),\qquad
+ v-v_*=-A_i(\one_{\{i\}}-p_i),\qquad A_i=K_i/2.
+\]
+Each pair is integrable and has finite dual value because the increments are bounded for fixed $i$. As previously, the exact error and gap are
+\begin{equation}\label{eq:single}
+ E_i=4p_i(1-p_i)A_i=2b_i(1-p_i)K_i^{1-p},
+ \qquad
+ \delta_i=T_i(2\cosh A_i-2)>0.
+\end{equation}
+Symmetry guarantees equal cross mass in both directions; the gap is strictly positive by positivity of every coupling entry. Equations \eqref{eq:cross}--\eqref{eq:single}, with $K_i\ge2$, imply, with absolute positive constants,
+\[
+ c_0\sqrt{p_i}e^{-K_i/2}\le\delta_i
+       \le3\sqrt{p_i}e^{-K_i/2}.
+\]
+In particular,
+\[
+ L(\delta_i)=\frac{K_i}{2}+\frac p2\log K_i
+                 +\frac12\log(1/b_i)+O(1)\sim\frac{K_i}{2},
+\]
+because $K_i\ge i^2$, $\log(1/b_i)=O(i)$, and $p$ is fixed. Since $p_i\to0$, it follows that
+\begin{equation}\label{eq:prefactor}
+ \frac{E_i}{L(\delta_i)^{1-p}}\sim 2^{2-p}b_i.
+\end{equation}
+For the given function $\omega(\delta)\to0$, choose each $K_i$ recursively so large, in addition to the preceding requirements, that $\omega(\delta)\le b_i^2$ throughout
+\[
+ 0<\delta\le3\sqrt{b_i/K_i^p}e^{-K_i/2}<e^{-2}.
+\]
+The limit assumption is sufficient; no monotonicity of $\omega$ is required. Future choices do not affect these uniform bounds. We have $\delta_i\to0$ and $E_i\to0$, and by \eqref{eq:prefactor},
+\[
+ \frac{E_i}{L(\delta_i)^{1-p}\omega(\delta_i)}
+ \ \ge\ \frac{2^{2-p}+o(1)}{b_i}\ \longrightarrow\ \infty .
+\]
+This is one fixed cost and common marginal per given proposed factor, not a sequence of data sets. For $p>1$, the ratio in \eqref{eq:prefactor} tends to zero as required by the proved fixed-cost little-$o$ estimate, yet defeats the proposed improvement factor. At $p=1$ it gives the arbitrarily slow convergence assertion directly.
+
+\section{Interpretation and exact scope}
+
+The dual-gap identity establishes an objective-to-potential stability principle. Under a finite cost moment, the explicit tail estimate turns a small gap into a quantitative gauge-normalized potential error. The two-point examples and the single-cost refinement isolate the obstruction: a large offdiagonal cost creates exponentially little optimal mass, allowing an opposite shift of the potentials at a rare label with a disproportionately small gap. The countable example places infinitely many such scales in one integrable cost.
+
+This conclusion does not specify how many Sinkhorn iterations are required to attain a particular gap. Quantitative iteration work such as Ghosal--Nutz \cite{GN}, Eckstein \cite{Eckstein}, and Chizat--Delalande--Va\v{s}kevi\v{c}ius \cite{CDV} uses additional growth, tail, smoothness or curvature hypotheses or controls different metrics. Nutz--Wiesel \cite{NW} study stability of Schr\"odinger potentials in related perturbation and convergence regimes. Our result is instead sharp uniform conditioning at a fixed positive regularization parameter for arbitrary finite-value dual trial pairs under a finite product cost moment, including the necessity of a cost-dependent modulus at $p=1$ and the impossibility of a universal extra factor in the fixed-cost little-$o$ result for finite $p>1$. No statement is made about unregularized transport, singular-support kernels, or general algorithmic complexity. Classical entropy duality, the Brannan--Gerolin gap identity, their qualitative stability, and the bounded-cost endpoint are explicitly prior.
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+Z. Brannan and A. Gerolin,
+\emph{Entropy optimal transport with integrable costs: duality and convergence of the Sinkhorn algorithm},
+arXiv:2612.50181v1, 31 December 2026.
+\url{https://arxiv.org/abs/2612.50181v1}.
+
+\bibitem{Nutz}
+M. Nutz,
+\emph{Introduction to Entropic Optimal Transport}, lecture notes.
+\url{https://www.math.columbia.edu/~mnutz/docs/EOT_lecture_notes.pdf}.
+
+\bibitem{GN}
+P. Ghosal and M. Nutz,
+\emph{On the convergence rate of Sinkhorn's algorithm},
+arXiv:2212.06000.
+\url{https://arxiv.org/abs/2212.06000}.
+
+\bibitem{Eckstein}
+S. Eckstein,
+\emph{Hilbert's projective metric for functions of bounded growth and exponential convergence of Sinkhorn's algorithm},
+arXiv:2311.04041.
+\url{https://arxiv.org/abs/2311.04041}.
+
+\bibitem{CDV}
+L. Chizat, A. Delalande and T. Va\v{s}kevi\v{c}ius,
+\emph{Sharper exponential convergence rates for Sinkhorn's algorithm in continuous settings},
+Mathematical Programming 215 (2026), 809--858.
+\url{https://doi.org/10.1007/s10107-025-02242-z}.
+
+\bibitem{NW}
+M. Nutz and J. Wiesel,
+\emph{Stability of Schr\"odinger potentials and convergence of Sinkhorn's algorithm},
+Annals of Probability 51 (2023), 699--722.
+\url{https://arxiv.org/abs/2201.10059}.
+\end{thebibliography}
+\end{document}
+
