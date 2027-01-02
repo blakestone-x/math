@@ -1,0 +1,11 @@
+# Exact general integer-map upper bound for compact symmetric convex bodies
+
+Formalizes the full upper-bound part of Theorem (1), Section 2 in the [parent proof](https://github.com/blakestone-x/math/tree/ffe51a37fa4f2fdc7106af9a93d9dada3aac20c2/Geometry/FreyerHenk-LatticePointDilation-ExactSharpIntegerMapAndTranslation-GenericVoronoi-20270102).
+
+For every dimension n, nonsingular integer matrix A, compact convex origin-symmetric K in real coordinate space, and real translation t, the literal lattice counts are bounded by 2^n |det A| times the original count. For each integral translation t, the improved upper constant is 2^n |det A| − 2^n + 1. The actual final declarations are `FreyerHenk.lattice_count_translation` and `FreyerHenk.lattice_count_integral_shift`. The formal objects are integer coordinate vectors, a real linear equivalence obtained from the entrywise cast of the integer matrix, literal additive quotient by the doubled lattice, and actual finite integer-point sets with `Set.ncard`. Compactness supplies finite enumerations; the affine image membership is proved, and integer translations preserve the count by an actual bijection.
+
+The quotient-fiber proof includes the midpoint-difference injection, exactly 2^n exceptional classes via parity vectors, and the aggregate bijection with the original lattice points. The quotient cardinal 2^n |det A| is derived from Mathlib's exact Smith-normal-form based determinant/index theorem, not assumed. The generic Voronoi extremizer for every A and t and the refined difference-set estimate (3) are not asserted by this package. The explicit sharp planar hexagon is independently formalized in a sibling packet.
+
+The three new modules prove 24 declarations. They reuse the exact published scalar-upper module `Upper.lean` (six previously reported declarations), pinned by full source manifest SHA256 `6ff189107ddf43045f0d859510218e65a63a9e99c9bf3e455d266d9453edff8e`. The clean build checks that manifest and recompiles this module before building the new files; 30 source and 30 matching fresh-import reports are required, 24 of them new. Set `FREYER_SCALAR_ROOT` if the scalar sibling is elsewhere. 
+
+Pinned Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh`.
