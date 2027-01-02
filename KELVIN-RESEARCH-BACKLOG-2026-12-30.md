@@ -1,3 +1,18 @@
+## 09:53 UTC ranked research frontier (provisional)
+
+Completed and independently audited: all finite-group universal CM normalization over equal and mixed characteristic bases (allow ramified mixed base), uniform cyclic-suborder depth in positive characteristic, connected and shared-source nil-free criteria, transverse grid obstruction. Do not repeat. Scores are routing estimates: significance/20, tractability/20, approach/15, novelty/15, prestige/10, generalization/10, verifiability/5, publication/5. Refresh full archive and rolling 90-day plus older sources before assignment.
+
+1. **85/100** (19/10/13/14/9/10/5/5) — Noncyclic fixed-degree radical depth in arbitrary-dimensional regular centers, residue-separable contraction beyond cyclic fields.
+2. **83/100** (19/9/12/15/9/10/4/5) — Arbitrary fixed Brauer classes and non-tiled formal diagrams; full compatibility across transverse divisor grids.
+3. **82/100** (18/12/12/14/9/9/4/4) — Fixed mixed-characteristic base restricted to unramified absolute DVR parameters; not the solved arbitrary regular base theorem.
+4. **81/100** (17/12/12/14/8/9/5/4) — Normal/smooth-center full radical structures beyond designated degree-one nil-free case.
+5. **81/100** (18/10/12/14/9/9/5/4) — General Hooshmand intermediate multifold factorization dichotomy.
+6. **81/100** (17/12/12/14/8/9/5/4) — Domain realization retaining arbitrary marked operator identities.
+7. **81/100** (19/10/10/15/9/10/4/4) — Fresh significant source-open targets, avoid Fathom/external overlaps.
+8. **76/100** (16/10/11/14/8/9/4/4) — Strong nonvaluative specialization diagrams outside fixed-curve/tiled model.
+9. **74/100** (16/10/10/13/8/9/4/4) — Affine-to-projective coherent diagram transfer.
+10. **74/100** (15/12/11/10/8/9/5/4) — Formalization and executable certification of strongest verified results.
+
 ## 09:28 UTC provisional ranked research frontier
 
 Complete all finite groups equal-char normalization classification, reflexive regular threefold depth, fixed curve, fixed ramified and unramified tiled scopes and complete W3 single-target geometry are published. Do not repeat. Explicit pending work: mixed inertial×cyclic and connected reduced-degree-one theorem. Scores are routing judgments, not proof or probability. Parts significance/20 tractability/20 approach/15 novelty/15 prestige/10 generalization/10 verifiability/5 publication/5, fresh exact primary and canonical novelty check needed.

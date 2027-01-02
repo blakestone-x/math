@@ -538,3 +538,13 @@ New cards should cite immutable proofs and distinguish proposed transfer hypothe
 ## CODE-FACTOR-01 — Cyclic erasure codes and affine group exact products
 
 [Multifold factorization](Algebra/Kelvin-Hooshmand-Multifold-Factorization-Irreducible-Affine-Prime-Complement-Cyclic-Burst-Erasure-Codes-20270102/README.md). Two complementary affine hyperplanes at each complement coset; choose cyclic increments outside differing hyperplanes with sum zero. Optimal wrap-around burst-erasure codes supply transverse subspaces simultaneously for cyclic shifts. Irreducibility forces distinct hyperplanes, exact products and grouped prime patterns. Classical Hollmann–Tolhuizen theorem and p5 prior credited; arbitrary intermediate factorizable-number question remains open.
+
+
+## RFC — Relative Frobenius contraction preserving radical depth (09:53 UTC)
+For a finite separable normalization S, a free full suborder capturing every height-one maximal separable residue product contains all sufficiently high Frobenius powers of S. Cyclic fields always admit such an order via compatible affine AS-Witt towers, tame eigenspaces and inertia. Kunz base change preserves injectivity; relative Frobenius preserves generic degree and the scalar fiber after faithful field extension. The prior matrix-word bound applies. [Audited proof](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Frobenius-Contraction-All-Cyclic-Normalizations-Suborders-Matrix-Uniform-Radical-Depth/paper.pdf). General noncyclic applicability not established.
+
+## TGRID — Transverse divisorial saturation
+Saturate each height-one hereditary radical before specializing the other divisor; the intermediate-order factors retain cyclic row/column periodicity invisible to final semisimple packing. Product tiled tensors prove independently repeated rectangular sufficiency, not arbitrary-grid converse. [Audited proof](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/Two-Transverse-Cyclic-Divisors-Row-Column-Periodicity-Full-Diagram-Obstruction-Repeated-Grid-Transfer/paper.pdf).
+
+## MCF — Mixed-characteristic cyclotomic filtration and exact defect
+A split cyclotomic ramified regular base, multiblock Pascal/Taylor lattice, subgroup transfer and tame character filtrations provide arbitrary exact defect in every negative finite-group case; tame abelian and pure C2 in characteristic two remain positive. [Audited proof](Algebra/Kelvin-Maithani-Singh-Sridhar-Question25-Cyclic-Prime-Degree-Normalization-All-Odd-Characteristics-SNC-20270102/Complete-Finite-Group-Mixed-Characteristic-CM-Normalization-Classification-Arbitrary-Exact-Defect/paper.pdf).
