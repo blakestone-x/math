@@ -1,0 +1,23 @@
+import EightMatrices
+#print axioms JointEight.near_step
+#print axioms JointEight.reachable_near
+#print axioms JointEight.nonedge_common
+#print axioms JointEight.dist_nonedge
+#print axioms JointEight.dist_affine
+#print axioms JointEight.universal_iff
+#print axioms JointEight.dist_le_two
+#print axioms JointEight.ecc_eq
+#print axioms JointEight.P2_diag
+#print axioms JointEight.ecc_affine
+#print axioms JointEight.conj_I
+#print axioms JointEight.conj_add
+#print axioms JointEight.conj_sub
+#print axioms JointEight.conj_smul
+#print axioms JointEight.conj_mul
+#print axioms JointEight.conj_J
+#print axioms JointEight.conj_diag_function
+#print axioms JointEight.conj_P1
+#print axioms JointEight.T_affine
+#print axioms JointEight.simultaneous_eight
+#print axioms JointEight.conj_charpoly
+#print axioms JointEight.spectral_eight
