@@ -41,6 +41,10 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Convex and discrete geometry
 
+- **Klartag’s lattice-packing conjecture** (2026). The conjectured quadratic-volume threshold holds for every origin-symmetric body with a rotational block proportional to the ambient dimension, in particular all bodies of revolution. [Paper](Geometry/Klartag-LatticePacking-FullQuadraticVolumeForBlockRotationalConvexBodies-FiberwiseStochasticEllipsoids-20270102/paper.pdf)
+
+- **Santaló’s hyperbolic total mean-curvature problem** (1963; Hong, 2026). Geodesic balls uniquely minimize at sufficiently small fixed area among all compact convex bodies; there is a single transition to strictly decreasing negative deficit. [Small-area theorem](Geometry/HongSantalo-HyperbolicTotalMeanCurvature-SmallAreaFullConvexBodyRigidity-KleinSupportCoercivity-20270102/paper.pdf) · [Global phase](Geometry/HongSantalo-HyperbolicMeanCurvature-UniqueTransitionStrictDeficitProfile-C11UniformConvexRigidity-20270102/paper.pdf)
+
 - **Fourier mean-body isoperimetry** (Langharst–Manui–Zvavitch, 2026). The sharp affine inequality holds at p=n/2, answering the p>1 existence question when n≥3; it fails for every n<p<n+1, even arbitrarily close to a ball. [Paper](Geometry/LangharstManuiZvavitch-FourierMeanBodies-ExactMidpointIsoperimetry-SupercriticalCounterexamples-20270102/paper.pdf)
 
 - **Constant-density intersection Minkowski problems** (Meng–Xi–Yang–Zhang, 2026). In all section dimensions, the ball and a nonball have exactly the same ordinary or cone intersection measure above explicit thresholds. A smooth chord-measure branch bifurcates at the exact degree-two crossing. [Paper](Geometry/MengXiYangZhang-IntersectionMinkowski-ConstantDensitySymmetryBreaking-AllSectionDimensions-ChordBifurcation-20270102/paper.pdf) · [Large-index limiting shapes](Geometry/MengXiYangZhang-IntersectionMinkowski-ConstantDensityLargeQ-MaximizersCollapseToFlatSectionBalls-20270102/paper.pdf)
@@ -93,7 +97,7 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Number theory
 
-- **Divisors in arbitrary translated windows** (Ford–Gabdullin–Pratt, 2026; Erdős #450). The sharp high-multiplicity tail order extends from initial intervals to all translates in the full subcritical range, including the critical fractional-moment transition. The earlier single-witness result is credited. [Paper](Number-Theory/FordGabdullinPratt-Davis-Erdos450-ManyDivisors-ArbitraryTranslatedWindows-SharpMultiplicityTail-20270102/paper.pdf)
+- **Divisors in arbitrary translated windows** (Ford–Gabdullin–Pratt, 2026; Erdős #450). The sharp high-multiplicity tail order extends from initial intervals to all translates in the full subcritical range, including the critical fractional-moment transition. The earlier single-witness result is credited. [Paper](Number-Theory/FordGabdullinPratt-Davis-Erdos450-ManyDivisors-ArbitraryTranslatedWindows-SharpMultiplicityTail-20270102/paper.pdf) · [Sharp orders for all moving bandwidths](Number-Theory/Ford-Davis-Erdos450-GeneralDivisorBands-ArbitraryTranslatedWindows-AllWidthPhase-SharpOrder-20270102/paper.pdf) · [Typical-window sharp universal variance](Number-Theory/Erdos450-Ford-Ramanujan-UniversalDivisibilityWindowVariance-SharpOperatorBound-TypicalAllLongerLengths-20270102/paper.pdf)
 
 - **Optimal L-divisibility chain growth** (Lichtman, 2023). Resolves the explicit sharpness question after Theorem 1.10, and finds the exact nonlinear guarantee at every upper double-logarithmic density via the Dickman distribution. The linear coefficient is optimal only in the small-density limit. [Paper](Number-Theory/Lichtman-Bovey-Dickman-OptimalLDivisibilityChainGrowth-ExactAllDensityNonlinearCurve-20270102/paper.pdf)
 

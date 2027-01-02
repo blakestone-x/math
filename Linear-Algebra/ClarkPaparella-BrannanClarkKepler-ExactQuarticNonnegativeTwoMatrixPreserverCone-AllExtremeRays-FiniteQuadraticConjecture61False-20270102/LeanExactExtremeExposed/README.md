@@ -1,0 +1,11 @@
+# Exact extreme and exposed rays of the ordinary 2×2 quartic preserver cone
+
+Formalizes all of Theorem 2 of [the source manuscript](https://github.com/blakestone-x/math/blob/89de70e957023ecab459a0ae9c23306127622b1a/Linear-Algebra/ClarkPaparella-BrannanClarkKepler-ExactQuarticNonnegativeTwoMatrixPreserverCone-AllExtremeRays-FiniteQuadraticConjecture61False-20270102/proof.md).
+
+The exact literal theorems `Quartic.matrix_extreme_iff` and `Quartic.matrix_exposed_iff` characterize every nonzero extreme and exposed ray of the actual entrywise nonnegative ordinary matrix-polynomial cone `MatrixCone`. Coefficients use the signed central convention (negative of coordinate 2). `mono i` is the actual positive monomial x^i in this convention; `Tight p` is precisely the source family (3), with positive r,d, nonnegative c, and both amplitude inequalities at equality.
+
+The classification proves that the complete extreme-ray list consists of all five positive monomial rays and the tight family. Every tight ray and only the first four monomial rays are exposed. The x^4 ray is proved nonexposed using the actual tight family `nearQuartic r`; the proof uses a quantitative small-r contradiction with a supporting linear functional instead of assuming any limiting theorem.
+
+The notions `MatrixExtreme` and `MatrixExposed` quantify over the actual preserver cone and real linear functionals. Supporting linear functionals are explicit; uniqueness of the tight exposed ray follows from the exact equations at a positive even-polynomial zero and a positive derivative zero. All claims transfer to actual ordinary two-by-two matrix evaluation using the fully proved `matrix_scalar_iff`, rather than an external premise.
+
+The exact dependency is sibling `LeanExactNumerical`, source manifest SHA256 `298ac54b5369c167f14d1289fe45dd886b17297a4f69f2828c18e751d76528fe`, pinned Lean 4.30.0-rc1 and Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh` after obtaining the pinned Mathlib build cache (override NUMERICAL_ROOT if not sibling). The script checks exact file hashes and rebuilds 34 dependency and 36 new declarations, comparing separate fresh-import axiom reports with standard axioms only.
