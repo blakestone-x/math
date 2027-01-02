@@ -40,9 +40,11 @@ Braun's separate remark after Theorem 8 on page 439 concerns residue-field arith
 24. [Complete corrected discriminant framework without trace closure](Complete-Corrected-No-Trace-Closure-Discriminant-Framework/paper.pdf) — exact extended ideals, general trace rank/parity, contracted reduced discriminants and Azumaya loci, sharp congruent modular profile ranks, and the exact characteristic threshold for center-valued reduced trace implying trace closure.
 25. [Sharp arithmetic coefficient-field exponent bounds](Arithmetic-Coefficient-Branch-Exponent-Sharp-Convex-Bounds-Arbitrary-Fields/paper.pdf) — exact exponent-weighted convex bounds and sharpness, full simple dimensions unbounded in imperfect fields with unbounded inseparable degree, finite imperfection-rank bounds.
 
+26. [Complete arithmetic multitrace profile realization by generic Hasse descent jets](Complete-Arithmetic-Multitrace-Profile-Realization-Generic-Hasse-Descent-Jets/proof.md) — full arbitrary nonsplit semisimple profile classification, including genuine inseparable residue excess at all single-minimal-copy rows; shared generic Hasse probing, exact scalar-span recovery and branchwise nilpotence, three cold internal checks plus lead verification. Infinite base field and rational central character; finite-field companion completes all base fields. The sole full-degree Azumaya case is separate. Polished standalone manuscript forthcoming.
+
 ## What remains open in this series
 
-- General **nonsplit multitrace with genuine excess at single-minimal-copy rows**, including higher-height excess, non-binomial arbitrary field centers and arbitrary Brauer classes. The two-copy excess-row classification and the explicit modular single-copy height-one constructions cover significant cases but not all mixtures.
+- Semisimple arithmetic profile realization is now complete under the exact stated admissibility conditions (item 26 and finite-field item 23). Remaining questions concern structure beyond that semisimple classification.
 - Exact higher-radical multiplication structures and Loewy spectra at larger fixed radical arrays, including higher multiplicities.
 - Smooth-center unbounded depth in the small-characteristic range, numerical Nagata–Higman constants, fixed-center and Brauer-class preservation (not asserted).
 - Full scheme-theoretic trace-ring classification beyond the split-input transfer, arbitrary nonsplit input, and external referee review of the entire program.
