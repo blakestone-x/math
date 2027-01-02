@@ -36,6 +36,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Convex and discrete geometry
 
+- **Latała–Nayar: Hilbert-space p-summing extremality.** In every real dimension at least two, Hilbert space fails to maximize the absolute p-summing norm for every non-even p > 2. Smooth norms arbitrarily close to Euclidean supply counterexamples through harmonic kernels; the full problem for even p ≥ 6 remains open. [Paper](Geometry/LatalaNayar-HilbertPSummingExtremality-NegativeEveryNonEvenExponentAllDimensions-HarmonicKernel-20270102/paper.pdf)
+
 - **Centro-section Minkowski problem** (Cai–Leng–Wu–Xi). Optimal all-real ellipsoid section moments, for arbitrary semiaxes, all dimensions and logarithmic transitions; these give sharp strict variational mass thresholds and improved existence conditions. [Paper](Geometry/CaiLengWuXi-CentroSectionEllipsoid-OptimalAllRealAnisotropicEstimates-SharpVariationalMassThresholds-20270102/paper.pdf) · [Critical variational boundary](Geometry/CaiLengWuXi-CentroSectionEllipsoid-CriticalVariationalBoundary-ExactSingleSubspacePotentialCriterion-20270102/paper.pdf)
 
 - **Sun–Xiong subspace concentration conjecture** (2024). For every symmetric convex body and every quermassintegral, the conjectured subspace mass coefficient is sharp; positive higher-order equality is impossible. A projection identity converts the problem to ordinary cone-volume concentration. [Paper](Geometry/SunXiong-QuermassintegralSubspaceConcentration-FullConjecture-StrictNonattainment-SharpBoxes-20270102/paper.pdf)
@@ -58,6 +60,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Analysis, PDE and mathematical physics
 
+- **Quantum zero-error distillation and min-Rains bounds.** For tensor-Pauli Bell supports, all 65,535 nonempty local-dimension-four supports have coincident SDP values. A twenty-state support in local dimension eight has strict regularized gap, with exact rates log₂(11/10) and log₂(8/7); the gap persists in higher powers of two. [Paper](Mathematical-Physics/WangDuan-ZhuWang-QubitPauliLattice-SharpLocalDimensionBoundary-QuquartCompleteClassification-OctitExactRegularizedMinRainsGap-20270102/paper.pdf) · [Exact arithmetic](Mathematical-Physics/WangDuan-ZhuWang-QubitPauliLattice-SharpLocalDimensionBoundary-QuquartCompleteClassification-OctitExactRegularizedMinRainsGap-20270102/exact_replay.py)
+
 - **Imaginary-ball Schrödinger spectrum** (Cuenin–Frank; Bögli–Petpradittha). The fixed imaginary ball has exact leading eigenvalue radius 1/4 in the natural scaling, with an explicit Beta-product coefficient for the subcritical weighted eigenvalue asymptotic. [Radius and sharp logarithmic order](Mathematical-Physics/CueninFrank-BogliPetpradittha-ImaginaryBall-ExactAllAngularSpectralRadiusAndSubcriticalLogarithmicAsymptoticOrder-20270102/paper.pdf) · [Exact weighted coefficient](Mathematical-Physics/CueninFrank-BogliPetpradittha-ImaginaryBall-ExactSubcriticalWeightedEigenvalueAsymptotic-BetaConstant-20270102/paper.pdf)
 
 - **Quantum state discrimination.** Arbitrary copywise separable measurements have an exact local symmetric-logarithmic-derivative Chernoff metric, a moving-prior moderate-deviation law, and a universal classical Gaussian upper experiment. [Chernoff and moderate deviations](Mathematical-Physics/CalsamigliaHayashi-ZhangLi-Eriksson-CopywiseSeparableChernoffDiscrimination-ExactLocalSLDMetric-MovingPriorModerateDeviationProfile-20270102/paper.pdf) · [Local Gaussian experiments](Mathematical-Physics/GillMassar-KahnGuta-CalsamigliaHayashi-CopywiseSeparableLocalAsymptoticExperiments-UniformGaussianDominance-ExactAttainableFisherRegion-20270102/paper.pdf)
@@ -74,6 +78,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Number theory
 
+- **Fractional logarithmic divisor gaps** (Mendes France–Tenenbaum, Ford–Koukoulopoulos). Exact sharp mean orders for every fixed nonzero prime shift, including boundedness at the critical transition. For prime predecessors, finite limiting means follow under the stated Poisson–Dirichlet input. [Paper](Number-Theory/FordKoukoulopoulos-MendesFranceTenenbaum-ShiftedPrimeLogDivisorFractionalGaps-ExactMeanOrders-ConditionalPDLimit-MixedMomentTransfer-20270102/paper.pdf)
+
 - **Erdős–Selfridge binomial divisibility #1063.** The multiband folding construction improves the third logarithmic coefficient of the known upper bound from log 2 to 0.13. [Paper](Number-Theory/ErdosSelfridgeLEAP-BinomialAllButOneDivisibility-MultibandFoldedPigeonhole-ThirdTerm013-1063-20270102/paper.pdf) · [Lean (finite construction)](Number-Theory/ErdosSelfridgeLEAP-BinomialAllButOneDivisibility-MultibandFoldedPigeonhole-ThirdTerm013-1063-20270102/LeanCompleteFiniteConstruction/README.md) · [Lean (analytic constant)](Number-Theory/ErdosSelfridgeLEAP-BinomialAllButOneDivisibility-MultibandFoldedPigeonhole-ThirdTerm013-1063-20270102/LeanExactAnalyticConstant/README.md)
 
 - **Binomial and multinomial divisibility, Erdős #728 extension** (Sothanaphan–Pomerance). The sharp typical first-failure scale for r independent summands is exp(√(log(r!) log T)); the same constant governs prescribed gaps. [Paper](Number-Theory/ErdosGrahamRuzsaStraus-Li-Pomerance-MultinomialDivisibility-AllFixedArity-SharpLogFactorialThreshold-20270102/paper.pdf)
@@ -83,6 +89,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Beatty quotients** (Kátai–Phong, 2015). Proves two conjectures: Beatty quotients generate all positive rationals, and the matching rigidity statement for additive functions. [Paper](Number-Theory/KataiPhong-BeattyRationalRatio-Complete2015GroupAndAdditiveConjectures-20270101/paper.pdf)
 
 ### Combinatorics and graph theory
+
+- **Odd colouring of line graphs** (Belmonte–Harutyunyan–Köhler–Melissinos, 2023). The chromatic number of the root controls the odd chromatic number logarithmically, disproving the conference-version boundedness prediction. For every eligible triangular graph L(Kₛ), the exact value is 1 + ⌈log₂ s⌉; includes loopless multigraphs. [Paper](Graph-Theory/BelmonteHarutyunyanKohlerMelissinos-LineGraphOddChromaticNumber-ExactLogarithmicChromaticOrder-ParitySignatures-20270102/paper.pdf)
 
 - **Relative dimension of posets** (Dürrschnabel–Hodor–Micek–Stumme–Trotter, 2026). Relative dimension is unbounded even for upward-planar posets (Q3) and for Boolean dimension exactly four (Q5); the Boolean lattice has a polynomial square-root lower bound (Q2). [Planar diagrams](Combinatorics/DurrschnabelHodorMicekStummeTrotter-BosekGrytczuk-PlanarRelativeDimensionUnbounded-Q3-WeightedRecursiveKellyReversalCapacity-20270102/paper.pdf) · [Boolean dimension four](Combinatorics/DurrschnabelHodorMicekStummeTrotter-RelativeDimensionUnboundedAtBooleanFour-Q5-ProductHilbertFerrersCover-20270102/paper.pdf) · [Boolean lattice](Combinatorics/DurrschnabelHodorMicekStummeTrotter-BooleanLatticeRelativeDimension-PolynomialSquareRootLowerBound-Q2-CentralRankEmbedding-20270102/paper.pdf)
 
@@ -112,6 +120,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Planar edge-reinforced random walk** (Basu–Dhar–Kozma–Velusamy, 2026). Exponential localization at every initial weight. [Paper](Probability/BasuDharKozmaVelusamy-WangZeng-PlanarLERRW-AllWeights-FiniteMeanLocalization-PositiveRecurrence-SharpReturnExponent-20270101/paper.pdf)
 
 ### Linear algebra and numerical analysis
+
+- **Schatten Hlawka constants** (Audenaert–Kittaneh). The optimal dimension-independent constants grow linearly as p → ∞; the earlier matching lower-bound construction is credited. [Paper](Numerical-Analysis/AudenaertKittaneh-EsaLee-SchattenHlawkaConstants-SharpLinearLargeExponentGrowth-BregmanEndpoint-MI25-20270102/paper.pdf)
 
 - **Schatten Schur multipliers** (Arhancet–González-Pérez, MI48). Fixed-size multipliers need arbitrarily late amplification levels to attain prescribed accuracy uniformly; the necessary level grows at least polynomially in inverse tolerance. [Quantitative lower bound](Numerical-Analysis/ArhancetGonzalezPerez-SchattenSchurMultipliers-FixedSizeQuantitativeUniformApproximation-LowerPolynomialTolerance-Q95-20270102/paper.pdf)
 
