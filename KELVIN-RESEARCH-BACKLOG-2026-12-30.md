@@ -6,7 +6,7 @@ Published and audited: [Stable exact arbitrary-support realization for coupled c
 2. **93/100** — Arbitrary coupled original-degree classification. Stable exact theorem and signed sufficiency are now published; signed integrality is not known necessary for actual orders. Seek a genuine invariant or counterexample.
 3. **90/100** — Wild nonabelian depth beyond graded-compatible inertia and recent pure-intermediate/normal-inertia cases. Oriented D8 demonstrates a missing projection invariant.
 4. **88/100** — Complete pure 2-primary abelian universal freeness; explicit rank-two C4×C2/C4×C4 nonfree proofs passed, final manuscript to prepare; integrate with prior primary dichotomy.
-5. **85/100** — Remaining higher-height inseparable residue excess and arbitrary nonreduced exact fixed-center geometry. Need historical source facsimile to disambiguate Braun p439.
+5. **85/100** — Remaining higher-height inseparable residue excess and arbitrary nonreduced exact fixed-center geometry. Original p439 facsimile now obtained and verified; no further typography search needed.
 
 ## 11:47 UTC ranked research frontier (provisional)
 
@@ -114,7 +114,7 @@ Verified results through 99802acb937441b626acd06dc9dd777a824f302a. Artinian/affi
 5. Fixed degree radical-depth bound or construction for regular higher-dimensional non-CM orders; distinguish width (already unbounded) from depth, and purely inseparable from separable wild.
 6. Exact fixed generic Brauer class under ramification at finite support; fixed arbitrary affine center under ground fields lacking tame roots. Seek new genuine mechanism rather than relabeling valuation cases.
 7. Non-valuative arithmetic specialization diagrams with changing generic classes: identify precise compatibility criterion and counterexamples.
-8. Original Braun p439 mathematical typography, authorized readable primary copy; both plausible mathematical readings answered. Do not claim literal transcription from OCR.
+8. **Completed source verification:** original Braun p439 explicitly asks separable-degree divisibility; original facsimile supplied by Blake and two independent readers verified it. No first-solution claim. Advance the remaining genuinely new fixed-center scope instead.
 9. Check source-open high-impact fresh problems in analysis, geometry, algebra, graph theory and probability, current-source and rolling 90-day plus old literature, no duplicate Fathom/external solves.
 10. Formalization and independent reproduction of candidate proof claims only as quality gates, not novelty deliverables; polish significant stand-alone audited papers.
 
