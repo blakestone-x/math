@@ -93,6 +93,8 @@ Short statements with an explicit example or a one-line inequality.
 
 ### Number theory
 
+- **Divisors in arbitrary translated windows** (Ford–Gabdullin–Pratt, 2026; Erdős #450). The sharp high-multiplicity tail order extends from initial intervals to all translates in the full subcritical range, including the critical fractional-moment transition. The earlier single-witness result is credited. [Paper](Number-Theory/FordGabdullinPratt-Davis-Erdos450-ManyDivisors-ArbitraryTranslatedWindows-SharpMultiplicityTail-20270102/paper.pdf)
+
 - **Optimal L-divisibility chain growth** (Lichtman, 2023). Resolves the explicit sharpness question after Theorem 1.10, and finds the exact nonlinear guarantee at every upper double-logarithmic density via the Dickman distribution. The linear coefficient is optimal only in the small-density limit. [Paper](Number-Theory/Lichtman-Bovey-Dickman-OptimalLDivisibilityChainGrowth-ExactAllDensityNonlinearCurve-20270102/paper.pdf)
 
 - **Erdős #858 rough-divisibility stability.** Generalizes the previously solved extremal constant to every fixed roughness power γ ≥ 1, with an exact eventual frontier, sharp square-root stability and a limiting size law for all near-optimal antichains. [Paper](Number-Theory/ChojeckiPajo-Erdos858-RoughDivisibilityPowerThresholds-SharpExtremalFrontierAndStability-20270102/paper.pdf)
@@ -108,6 +110,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Beatty quotients** (Kátai–Phong, 2015). Proves two conjectures: Beatty quotients generate all positive rationals, and the matching rigidity statement for additive functions. [Paper](Number-Theory/KataiPhong-BeattyRationalRatio-Complete2015GroupAndAdditiveConjectures-20270101/paper.pdf)
 
 ### Combinatorics and graph theory
+
+- **Strong tournament reversal conjecture** (Bang–Jensen, 1994). The worst-case number of reversals needed for vertex k-connectivity has sharp leading coefficient 1/2: at most k(k+1)/2 + O(k log k) uniformly in the order. The exact additive-zero conjecture remains open. [Paper](Graph-Theory/BangJensenJohansenYeo-StrongTournamentReversal-1994Conjecture-AsymptoticallySharpAdditiveKLogK-DistributedScoreRepair-20270102/paper.pdf)
 
 - **Directed degree partitions and Eulerian cuts** (Bang-Jensen–Bessy–Havet–Yeo, 2017). Complete complexity answers to Questions 36, 37 and 41, including parsimonious Eulerian counting hardness at the sharp maximum semi-degree two and the sharp planar feasibility region for mixed degree partitions. [Q36–37](Graph-Theory/BangJensenBessyHavetYeo-EulerianCuts-SharpSemidegreeTwoParsimonious-LocalBalancingGroupSynchronizers-20270102/paper.pdf) · [General routing theorem](Graph-Theory/BangJensenBessyHavetYeo-HuntMarathe-EulerianCuts-Questions36and37-CompleteNPCountingHardness-BoundedDegreeSkewKernelRouting-20270102/paper.pdf) · [Q41](Graph-Theory/BangJensenBessyHavetYeo-Lichtenstein-MixedDegreeBipartitePartitions-CompleteQuestion41Dichotomy-PlanarBipartiteDAGs-20270102/paper.pdf)
 
@@ -145,6 +149,8 @@ Short statements with an explicit example or a one-line inequality.
 - **Planar edge-reinforced random walk** (Basu–Dhar–Kozma–Velusamy, 2026). Exponential localization at every initial weight. [Paper](Probability/BasuDharKozmaVelusamy-WangZeng-PlanarLERRW-AllWeights-FiniteMeanLocalization-PositiveRecurrence-SharpReturnExponent-20270101/paper.pdf)
 
 ### Linear algebra and numerical analysis
+
+- **Three matrix-polynomial cone conjectures** (Brannan–Clark–Kepler, 2024). The unnormalized volume monotonicity conjecture is false already for scalar quadratics to cubics; the normalized volume tends to zero at a quantitative rate; the quartic 2×2 preserver cone has an exact extreme-ray classification and admits no finite quadratic boundary description. [Volume counterexample](Linear-Algebra/BrannanClarkKepler-ScalarCoefficientCone-QuadraticToCubicVolumeIncrease-FalseConjecture57-20270102/paper.pdf) · [Persistence theorem](Linear-Algebra/BrannanClarkKepler-PoplavskyiSchehr-NonnegativeMatrixPolynomialConeVolume-Conjecture58-PolynomialPersistenceDecay-20270102/paper.pdf) · [Quartic cone](Linear-Algebra/ClarkPaparella-BrannanClarkKepler-ExactQuarticNonnegativeTwoMatrixPreserverCone-AllExtremeRays-FiniteQuadraticConjecture61False-20270102/paper.pdf)
 
 - **Sparse entrywise matrix positivity** (Guillot–Khare–Rajaratnam, 2016). An arbitrary graph family forces absolute monotonicity exactly when its clique numbers are unbounded; bounded clique number admits entire preservers with negative coefficients. [Dichotomy](Linear-Algebra/GuillotKhareRajaratnam-KhareTao-SparseSchoenbergRudin-ExactAbsoluteMonotonicityForcingDichotomy-AllGraphFamilies-20270102/paper.pdf) · [Clique-number critical exponent](Linear-Algebra/GuillotKhareRajaratnam-Bouthat-GraphCriticalExponent-UniversalPolynomialCliqueNumberBound-TensorSpanSeparation-MF35-20270102/paper.pdf) · [Complex sign-pattern classification](Linear-Algebra/KhareTao-LejeuneJalabertTeissier-ComplexDiskPositivityPreserverSigns-CompleteVandermondeIntegralClosureClassification-AllDimensions-20270102/paper.pdf)
 
