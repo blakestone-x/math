@@ -125,7 +125,7 @@ Selected results; the [extended guide](RESEARCH-GUIDE-2027-01-02.md) retains the
 
 ### Probability
 
-- **Bayesian graph Laplacian** (Aldous; He). With a prior on all possible pairs, sharp uniform observation scales are n for the raw gap and √(n log n) after bias correction, with a log-free variance bound and exact diffuse witness. [Paper](Probability/AldousLi-He-BayesianGraphLaplace-CompletePotentialPairPrior-SharpObservationScales-LogFreeGapVariance-20270102/paper.pdf)
+- **Bayesian graph Laplacian** (Aldous; He). With a prior on all possible pairs, sharp uniform observation scales are n for the raw gap and √(n log n) after bias correction, with a log-free variance bound and exact diffuse witness. [Paper](Probability/AldousLi-He-BayesianGraphLaplace-CompletePotentialPairPrior-SharpObservationScales-LogFreeGapVariance-20270102/paper.pdf) · [Joint two-edge spectral Poisson law for inhomogeneous arrays at critical variance scale](Probability/CampbellLuhORourke-He-InhomogeneousLaplacian-JointTwoEdgePoissonUniversality-UniformFourthIntegrability-CriticalVarianceProfile-20270102/paper.pdf)
 
 - **Poissonian coloring** (Aldous). Quantitative upper box-dimension bound below two for the whole-plane frontier and uniform local Hausdorff and partition-convergence rates, building on the earlier qualitative results. [Paper](Probability/Aldous-PoissonianColoring-WholePlane-QuantitativeUpperMinkowskiFrontier-UniformHausdorffAndLocalPartitionRates-20270102/paper.pdf)
 
