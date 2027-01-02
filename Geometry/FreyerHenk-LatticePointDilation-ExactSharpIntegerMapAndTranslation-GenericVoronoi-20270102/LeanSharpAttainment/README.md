@@ -1,0 +1,16 @@
+# Complete sharp integer-affine lattice-point ratio: attainment and upper bound
+
+This formalizes the exact compact-convex-body attainment of Equation (1) in the [parent manuscript](https://github.com/blakestone-x/math/tree/ffe51a37fa4f2fdc7106af9a93d9dada3aac20c2/Geometry/FreyerHenk-LatticePointDilation-ExactSharpIntegerMapAndTranslation-GenericVoronoi-20270102). The final literal theorem `FreyerHenk.freyer_henk_exact_sharp_factor` pairs:
+
+* the universal upper inequality for every compact convex origin-symmetric K, nonsingular integer matrix A, and real translation t, and
+* an actual compact convex origin-symmetric K with the origin in its interior, exactly one lattice point, and exactly the predicted number of integer points in the translated affine image.
+
+The exact factor `sharpFactor A t` is 2^n |det A| − 2^n + 1 when t is integral and 2^n |det A| otherwise. These are actual finite-set cardinalities (`Set.ncard`) on integer coordinate vectors, using the real linear equivalence from the integer matrix. In particular the suprema in (1) are attained maxima. No abstract uniqueness-of-minimizers or genericity assumption is introduced.
+
+The formal construction uses a finite rank-one quadratic perturbation of the squared Euclidean norm. A separating direction is proved by finite induction, choosing a parameter beyond a finite sum of absolute forbidden ratios; the direction is normalized and the perturbation size is chosen outside a finite set of tie values. The bounded candidate set is proved finite by explicit coordinate floor/ceil bounds, and the global minimum system is constructed on the actual finite lattice quotient. Strict cell geometry, the exclusion of half-lattice points, the existence of a small cube inside the strict cell, compactness and an actual open neighborhood in a finite convex hull, and the distinct representative count are all proved. The source's generic Voronoi argument is thus replaced by a finite construction with the same extremal counting mechanism.
+
+This package asserts existence of compact convex bodies; the source's additional rational-vertex and smooth positive-curvature extremizers are not formalized. The explicit rational sharp planar hexagon is checked in a separate sibling packet. The refined estimate (3) for prescribed original lattice count is not asserted.
+
+The six new modules contain 76 declarations. They import the exact prior scalar Upper module (6 reports, reused) and general integer matrix upper modules (24 reports, reused), with source manifests pinned by SHA256 6ff189107ddf43045f0d859510218e65a63a9e99c9bf3e455d266d9453edff8e and ea933571aee0014a8865953cc6c27b05b293042471f1e6667c2e990931a28a67 respectively. The build validates both source manifests, recompiles all four baseline modules independently, then the six new modules, and requires 106 source and 106 matching fresh-import standard-axiom reports. The included count of new declarations is 76, not 106.
+
+Pinned Lean 4.30.0-rc1, Mathlib a090f46da78e9af11fee348cd7ee47bf8dd219d2. Run `MATHLIB_ROOT=/path/to/mathlib LEAN_BIN=/path/to/lean bash build.sh`. If dependencies are outside their canonical sibling locations, set `FREYER_SCALAR_ROOT` and `FREYER_INTEGER_ROOT`.
