@@ -1,0 +1,25 @@
+import GraphCorrespondence
+#print axioms CGraphActual.countCell_formula
+#print axioms CGraphActual.degree_sum_cells
+#print axioms CGraphActual.pre_fin
+#print axioms CGraphActual.pre_total
+#print axioms CGraphActual.tail_fin
+#print axioms CGraphActual.except_fin
+#print axioms CGraphActual.count_odd_odd
+#print axioms CGraphActual.count_odd_even
+#print axioms CGraphActual.count_even_odd
+#print axioms CGraphActual.count_even_even
+#print axioms CGraphActual.degree_odd
+#print axioms CGraphActual.degree_even
+#print axioms CGraphActual.quotient_cellRow
+#print axioms CGraphActual.adjacency_lift
+#print axioms CGraphActual.ones_lift
+#print axioms CGraphActual.quotient_action
+#print axioms CGraphActual.adjacent_earlier
+#print axioms CGraphActual.adjacent_same
+#print axioms CGraphActual.same_cell_vicinal
+#print axioms CGraphActual.later_small_comparable
+#print axioms CGraphActual.later_large_incomparable
+#print axioms CGraphActual.antichain_upper
+#print axioms CGraphActual.antichain_attained
+#print axioms CGraphActual.width_exact
