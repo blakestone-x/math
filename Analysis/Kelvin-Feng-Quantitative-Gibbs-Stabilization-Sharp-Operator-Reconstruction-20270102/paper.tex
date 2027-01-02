@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{Sharp stability and observability of Gibbs-chain reduction}
+\author{Blake Stone}
+\date{January 2, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Feng's exact reduction theorem for finite two-component Gibbs samplers
+characterizes zero information loss under a state-space partition.
+We quantify this criterion in several inequivalent metrics.
+If $\delta$ is the stationary operator norm of the lost dual kernel, the
+sharp universal one-step error of the canonical lifted primal chain is
+at most $(\delta+\sqrt{4\delta-3\delta^2})/2$, attained in a four-state
+Gibbs model. The worst-case $t$-step error has order
+$\min\{1,\sqrt{\delta}+t\delta\}$ uniformly in time.
+Even strictly positive finite samplers admit no gap-free uniform-in-time
+stability. We also give a sharp mass-sensitive inverse for finite-time
+total variation tests. The mass factor is necessary even if every
+initial law is tested, the chain has three states, and the spectral gap
+is fixed. A further family shows that posterior rowwise total variation
+does not admit a dimension-free inverse from small operator loss or
+small mixing-distance loss. Sharp trace-power estimates distinguish
+these loss metrics.
+\end{abstract}
+
+\section{Framework and relation to prior work}
+Let $(X,Y)$ have joint law $\mu$ on finite sets with strictly positive
+marginals $\pi,\tau$. Define the conditional expectation operator
+$B:L^2(\tau)\to L^2(\pi)$ by
+\[
+ B h(x)=\E[h(Y)\mid X=x].
+\]
+Its stationary adjoint $B^*$ is the reverse conditional expectation.
+Both are Markov contractions in $L^1,L^2,L^\infty$. The primal and dual
+Gibbs kernels are $K=BB^*$ and $Q=B^*B$.
+For a statistic $Z=Z(X)$ defining a partition, let $E$ be stationary
+conditional expectation on $Z$, $D=I-E$, and set
+\[
+ T=EKE,\qquad Q_c=B^*EB,\qquad H=Q-Q_c=B^*DB,\qquad
+ \delta=\norm{H}=\norm{DB}^2=\norm{DKD}.
+\]
+The lift $T$ is precisely the block chain followed by conditional
+stationary resampling. All unmarked operator norms are stationary
+$L^2$ norms. Write
+\[
+ \rho=\norm{K|_{1^\perp}}=\norm{Q|_{1^\perp}},\qquad
+ 0\le\delta\le\rho\le1 .
+\]
+Both $K,T$ and $Q,Q_c$ preserve constants and their centered spaces.
+Norms on zero-dimensional spaces are zero. The case $\rho=0$ is exact
+and all errors below vanish.
+
+Feng \cite{Feng}, Theorem 2.9, identifies exact reduction with equality
+of the dual kernels, the canonical lift, distance-to-stationarity
+tests and spectral tests. In particular his proof already contains the
+factorization $H=(DB)^*(DB)$ and the trace identity for its loss.
+Choi and Wang \cite{ChoiWang}, Theorem 4.1 and Corollary 4.3, establish
+Frobenius comparison at every time and strictness for nonexact
+compression. General transient $L^1$ aggregation-error bounds appear in
+Michel and Siegle \cite{MichelSiegle}, Theorems 4 and 5, and the classical
+near-lumpability setting of Buchholz \cite{Buchholz}.
+We study the quantitative reconstruction and converse problem, not a
+new proof of these exact or monotonicity results. The target is the
+stability of Feng's criterion, not an explicitly posed conjecture of
+that paper.
+
+\section{The exact one-step operator modulus}
+\begin{theorem}\label{thm:one}
+Define $F(s)=(s+\sqrt{4s-3s^2})/2$ for $s\in[0,1]$.
+For any positive self-adjoint contraction $K$ and orthogonal projection
+$E$ on a Hilbert space, with $D=I-E$ and $\delta=\norm{DKD}$,
+\[
+ \delta\le\norm{K-EKE}\le F(\delta).
+\]
+Both bounds are optimal at every $\delta\in[0,1]$ already among finite
+Gibbs pairs. In the Gibbs setting the stronger scaled bound is
+\[
+ \delta\le\norm{K-T}\le\rho F(\delta/\rho)\quad(\rho>0),
+\]
+and the scaled upper bound is optimal at every $0<\rho\le1$,
+$0\le\delta\le\rho$.
+\end{theorem}
+\begin{proof}
+Write $K$ in the decomposition $E\oplus D$ as
+$\begin{pmatrix}A&C^*\\ C&M\end{pmatrix}$.
+The inequality $K^2\le K$ gives $CC^*+M^2\le M$.
+For a unit vector $y$ in the second summand let $q=\ip{y}{My}$.
+Then $0\le q\le\delta$ and
+$\norm{C^*y}^2\le q-\ip{y}{M^2y}\le q-q^2$.
+Consequently for any unit vector $x+y'$ with $x\in\operatorname{ran}E$,
+$y'\in\operatorname{ran}D$, the absolute quadratic form of $K-EKE$
+is bounded by
+\[
+ 2\norm{x}\norm{y'}\sqrt{q(1-q)}+q\norm{y'}^2,
+ \qquad q=\ip{y'/\norm{y'}}{M y'/\norm{y'}}.
+\]
+The case $y'=0$ gives zero. The larger eigenvalue of the corresponding
+scalar $2$ by $2$ matrix is $F(q)$. It is nondecreasing: on $(0,1)$,
+implicit differentiation of $F^2-qF-q(1-q)=0$ gives a nonnegative
+derivative because $F\ge q$ and $F+1-2q\ge1-q$.
+Continuity gives the endpoint values. Thus the upper bound holds.
+The lower bound follows by compression to $\operatorname{ran}D$.
+Scaling on the centered subspace proves the $\rho$ version.
+
+For sharpness, choose balanced signs $Z,W$ of correlation
+$c=\sqrt{1-\delta}$ with joint probabilities $(1+czw)/4$,
+take $X=(Z,W)$, $Y=W$, and let $E$ condition on $Z$.
+For $0<\delta\le1$, in the centered orthonormal pair
+$Z,(W-cZ)/\sqrt{\delta}$ the kernel $K$ has matrix
+\[
+ \begin{pmatrix}1-\delta&\sqrt{\delta(1-\delta)}\\
+ \sqrt{\delta(1-\delta)}&\delta\end{pmatrix}.
+\]
+It is zero on the remaining centered space. Compression removes the
+off-diagonal and lower entries and attains $F(\delta)$. Exact
+compression handles $\delta=0$. For the scaled case, make $Y$ a noisy
+sign of $W$ with conditional mean $\sqrt{\rho}\,W$, and choose
+$c^2=1-\delta/\rho$. The centered kernel becomes $\rho$ times the
+rank-one projection onto $W$. It attains the scaled bound, including
+the trivial exact case. For lower-bound equality, take two uniform
+signs with $B(x,y)=(1+\sqrt{\delta}\,xy)/2$ and the single-block
+partition. Then $K$ is the constant projection plus $\delta$ times
+the sign projection, whereas $T$ is constant.
+\end{proof}
+
+\section{Time horizons and sharp worst-case order}
+\begin{theorem}\label{thm:time}
+For each integer $t\ge1$ and $\rho>0$,
+\begin{equation}\label{eq:time}
+ \norm{K^t-T^t}\le
+ \min\{\rho^t,\ \rho^t F(\delta/\rho)+(t-1)\delta\rho^{t-1}\}.
+\end{equation}
+Uniformly over time and $\delta\in[0,1]$, the worst-case error among
+finite Gibbs kernels of loss $\delta$ has order
+$\min\{1,\sqrt{\delta}+t\delta\}$. For any fixed $\rho<1$ the
+right-hand side is uniformly bounded by
+$F(\delta/\rho)+\delta\rho/(1-\rho)$ if $\rho>0$.
+Without a gap bound there is no uniformly vanishing error over all
+times even for strictly positive four-state Gibbs models.
+\end{theorem}
+\begin{proof}
+On centered spaces $K^t\le\rho^{t-1}K$, so Theorem~\ref{thm:one}
+applied to $K^t/\rho^t$ gives
+$\norm{K^t-EK^tE}\le\rho^t F(\delta/\rho)$.
+Since
+\[
+ K^t=BQ^{t-1}B^*,\qquad T^t=EBQ_c^{t-1}B^*E,
+\]
+telescoping the powers gives
+$\norm{EK^tE-T^t}\le(t-1)\delta\rho^{t-1}$ for $t\ge2$:
+each factor $EB$ or its adjoint has centered norm at most
+$\sqrt{\rho}$, and $Q,Q_c$ have centered norms at most $\rho$.
+For $t=1$ this error is zero. The separate bound $\rho^t$ follows
+because both positive operators vanish in their difference on constants
+and each is at most $\rho^t I$ on the centered space. This proves
+\eqref{eq:time}. Since $F(\delta)\le\sqrt{\delta}+\delta/2$, the
+claimed worst-case upper order follows. For the gap bound use
+$n\rho^n\le\sum_{j=1}^n\rho^j\le\rho/(1-\rho)$.
+
+The projection example in Theorem~\ref{thm:one} has centered
+$K^t=P_W$, $T^t=aP_Z$ where $a=(1-\delta)^t$ and $P_W,P_Z$ are
+rank-one projections. Their difference on the same two-dimensional
+space has trace $1-a$ and determinant $-a\delta$, hence norm
+\[
+ g_t(\delta)=\frac{1-a+\sqrt{(1-a)^2+4a\delta}}2 .
+\]
+This is at least $1-a$ and at least $\sqrt{\delta}$; the latter follows
+by evaluating its characteristic polynomial at $\sqrt{\delta}$.
+Since $1-a\ge (1-e^{-1})\min\{1,t\delta\}$, this gives the lower
+order with universal constant $(1-e^{-1})/2$. No exact universal
+all-time modulus is asserted here.
+
+Finally use the noisy-sign example with
+$\delta_n=1/n$, $\rho_n=1-1/n^3$, $c_n^2=1-\delta_n/\rho_n$,
+and $t_n=n^2$, for $n\ge2$.
+Its joint law is strictly positive; the centered norms are
+$\rho_n^{t_n}\to1$ for $K^{t_n}$ and
+$(\rho_n-\delta_n)^{t_n}\to0$ for $T^{t_n}$. Thus their norm
+difference tends to one while $\delta_n\to0$.
+\end{proof}
+For any initial law $\nu$, its centered density is $h=d\nu/d\pi-1$.
+Reversibility and Cauchy--Schwarz imply
+$\TV(\nu K^t,\nu T^t)\le\frac12\norm{h}_2\norm{K^t-T^t}$.
+This is a comparison of lifted laws, not a claim about runtime or
+faster mixing.
+
+\section{The exact mass-sensitive inverse for total variation}
+For $t\ge1$ write
+\[
+ \epsilon_t=\sup_{Ef=0,\ \norm{f}_\infty\le1}\tfrac12\norm{K^t f}_1,
+ \qquad
+ \kappa=\max_{x\in X}
+ \left(\frac1{\pi(x)}-\frac1{\pi(Z^{-1}(Z(x)))}\right).
+\]
+The test uses bounded-density initial laws $(1+f)\pi$ with the
+stationary block masses, for which the reduced chain is stationary.
+In particular it is a subset of Feng's tests.
+For $E=I$ take $\kappa=0$.
+
+\begin{theorem}\label{thm:tv}
+For every finite Gibbs pair and $t\ge1$,
+\[
+ \delta^t\le2\kappa\epsilon_t,\qquad
+ \epsilon_t\le\tfrac12\rho^{t-1/2}\sqrt{\delta}.
+\]
+The constant, exponent and mass scale in the first inequality are
+sharp. The square-root exponent in the second cannot be improved for
+fixed $t$, even at a fixed spectral gap.
+\end{theorem}
+\begin{proof}
+For $f$ of unit $L^2$ norm in $\operatorname{ran}D$, point evaluation
+equals $\ip{f}{D1_{\{x\}}/\pi(x)}$.
+The squared norm of the latter vector is
+$1/\pi(x)-1/\pi(Z^{-1}(Z(x)))$; hence
+$\norm{f}_\infty^2\le\kappa$. Spectral Jensen gives
+\[
+ \ip{f}{Kf}^t\le\ip{f}{K^t f}
+ \le\norm{f}_\infty\norm{K^t f}_1
+ \le2\epsilon_t\norm{f}_\infty^2 .
+\]
+The supremum of $\ip{f}{Kf}$ over these unit vectors is $\delta$.
+For the upper bound, $K^{2t}\le\rho^{2t-1}K$ on the centered
+space, so
+$\norm{K^t f}_2^2\le\rho^{2t-1}\delta\norm{f}_2^2$ for
+$Ef=0$. Use $\norm{g}_1\le\norm{g}_2$ and
+$\norm{f}_2\le\norm{f}_\infty$.
+For uniform binary signs with $B(x,y)=(1+rxy)/2$ and one block,
+$\kappa=1$, $\delta=r^2$, and $\epsilon_t=r^{2t}/2$.
+This attains the first inequality.
+The rare-block example below attains it at arbitrarily large $\kappa$.
+
+For sharpness of the upper exponent, let $Z,S$ be independent uniform
+signs. Take $X=(Z,S)$ and define $w=\sqrt{1-d}\,Z+\sqrt d\,S$. Let $E$ condition on $Z$,
+and put $B(x,y)=(1+yw(x)/2)/2$ for a uniform sign $Y$.
+The joint law is strictly positive, the centered kernel is
+$(1/4)P_w$ and $\delta=d/4$. Test $f=S$, giving
+$\norm{K^t f}_1=(1/4)^t\sqrt d\,\E|w|$, where
+$\E|w|=\sqrt{1-d}$ for $d\le1/2$. This has order $\sqrt{\delta}$.
+\end{proof}
+
+The full test is
+$\omega_t=\sup_\nu|\TV(\nu K^t,\pi)-\TV(\nu T^t,\pi)|$.
+It satisfies $\omega_t\ge\epsilon_t$ because the restricted starts
+have stationary reduced law. It is exactly the distance comparison
+in Feng's theorem, since the lifted distance equals the block distance.
+Even this stronger test does not remove $\kappa$.
+
+\begin{theorem}\label{thm:rare}
+There is no dimension-free vanishing upper modulus for $\delta$ in
+terms of $\omega_t$, even for strictly positive three-state Gibbs
+pairs with a fixed spectral gap and uniformly over all $t\ge1$.
+\end{theorem}
+\begin{proof}
+Let $X=Y=\{0,1,2\}$, $\pi=(1-m,m/2,m/2)$ for $0<m<1$,
+$E$ the partition $\{0\},\{1,2\}$, and
+$B=rI+(1-r)\Pi$ for fixed $0<r<1$, where $\Pi$ draws from $\pi$.
+The strictly positive joint law is $\pi(x)B(x,y)$.
+Then
+$K=\Pi+r^2(I-\Pi)$ and $T=\Pi+r^2(E-\Pi)$.
+Here $\delta=\rho=r^2$, independent of $m$.
+For every initial law $\nu$ the distance difference is
+\[
+ r^{2t}\{\TV(\nu,\pi)-\TV(\nu E,\pi)\}.
+\]
+The bracket is the smaller of the summed positive and negative
+deviations from $\pi$ on the rare block. If both signs occur, the
+negative deviation occurs at just one of its two states and is at most
+$m/2$; otherwise the bracket is zero. Equality is attained by
+$\nu=(1-m,m,0)$, a bounded-density balanced start. Consequently
+\[
+ \omega_t=\epsilon_t=\tfrac m2 r^{2t}\ \longrightarrow 0,\qquad
+ \kappa=1/m .
+\]
+The spectral gap is $1-r^2$ throughout.
+\end{proof}
+
+\section{Posterior observability and trace tests}
+Define the balanced posterior sensitivity
+$\eta=\sup_{Ef=0,\ \norm{f}_\infty\le1}\norm{B^*f}_{L^1(\tau)}$.
+Then the following sharp-exponent relation is dimension free:
+\begin{equation}\label{eq:cut}
+ 2\epsilon_t\le\eta\le(2\epsilon_t)^{1/(2t)} .
+\end{equation}
+Indeed $K^t=BQ^{t-1}B^*$ and the Markov contraction gives the first
+inequality. For the second, spectral Jensen (adding missing spectral
+mass at zero if $\norm{f}_2<1$) gives
+\[
+ \norm{B^*f}_1\le\norm{B^*f}_2
+ =\ip{f}{Kf}^{1/2}\le\ip{f}{K^tf}^{1/(2t)}
+ \le\norm{K^tf}_1^{1/(2t)}.
+\]
+The uniform binary example in Theorem~\ref{thm:tv} attains the
+right-hand bound.
+
+The rowwise posterior metric is different. Write
+\[
+ J=\sum_x\pi(x)\TV(B(x,\cdot),(EB)(x,\cdot)).
+\]
+The factorization in Feng implies
+\[
+ \Tr H=\sum_{x,y}\frac{\pi(x)}{\tau(y)}
+       (B(x,y)-(EB)(x,y))^2,\qquad J\le\tfrac12\sqrt{\Tr H}.
+\]
+The latter follows by two weighted Cauchy--Schwarz inequalities;
+the binary example attains it.
+
+\begin{theorem}\label{thm:posterior}
+The metric $J$ has no dimension-free vanishing upper modulus in
+terms of $\delta$ or $\omega_t$, even for strictly positive Gibbs
+pairs and uniformly over $t\ge1$.
+\end{theorem}
+\begin{proof}
+Take $X$ uniform on $\{-1,1\}^m$, $Y$ uniform on
+$\{1,\ldots,m\}\times\{-1,1\}$, and use the single-block partition.
+For fixed $0<r<1$ put
+$B(x,(i,s))=(1+r s x_i)/(2m)$.
+All rows and marginal probabilities have the stated normalization.
+Every posterior row has distance $r/2$ from the marginal, so $J=r/2$.
+The centered kernel density is $(r^2/m)\sum_i x_i x'_i$ relative
+to the uniform stationary law. Thus its only nonzero centered
+eigenvalues are $\lambda=r^2/m$, repeated $m$ times, on the
+coordinate signs. Therefore $\delta=\rho=\lambda$ and $\Tr H=r^2$.
+For a point start $x$, Cauchy--Schwarz gives
+$\TV(\delta_x K^t,\pi)\le\tfrac12\lambda^t\sqrt m$,
+and convexity extends this bound to every start. The reduced
+chain is stationary. This tends to zero uniformly in $t\ge1$.
+\end{proof}
+
+\begin{theorem}\label{thm:trace}
+For finite Gibbs pairs define
+\[
+ L_t=\Tr(K^{2t})-\Tr(T^{2t})
+    =\Tr(Q^{2t})-\Tr(Q_c^{2t}) .
+\]
+This is Feng's averaged chi-square mixing deficit. For every
+integer $t\ge1$,
+\[
+  \Tr(H^{2t})\le L_t\le 2t\rho^{2t-1}\Tr H .
+\]
+The lower bound and the upper coefficient are optimal (the latter
+asymptotically for small loss at fixed $\rho>0$).
+\end{theorem}
+\begin{proof}
+The trace identity follows by factoring the Gibbs kernels and using
+their shared nonzero spectra, including for the reduced joint law.
+Choose full orthonormal eigenbases of the compressions $EKE$ on
+$\operatorname{ran}E$ and $DKD$ on $\operatorname{ran}D$. Spectral
+Jensen yields $\ip{u}{K^{2t}u}\ge\ip{u}{Ku}^{2t}$ for every
+unit vector $u$ in those bases. Summing gives the lower bound since
+$DKD=DBB^*D$ and $H=B^*DB$ share their nonzero eigenvalues.
+For the upper bound use $Q_c\le Q$, so the ordered centered eigenvalues
+are individually no larger for $Q_c$ than for $Q$. The scalar mean
+value theorem on $[0,\rho]$ shows that the difference of their
+$2t$-th powers is at most $2t\rho^{2t-1}$ times their difference.
+Summing yields the result, as the constants cancel.
+The one-block binary example gives lower-bound equality.
+For the upper coefficient use the noisy-sign model with centered
+dual eigenvalue $\rho$ and compressed dual eigenvalue $\rho-\delta$.
+Then $L_t=\rho^{2t}-(\rho-\delta)^{2t}$ and $\Tr H=\delta$,
+so the ratio tends to $2t\rho^{2t-1}$ as $\delta\downarrow0$.
+\end{proof}
+
+\section{Scope}
+Theorems~\ref{thm:one}--\ref{thm:trace} concern finite Gibbs pairs without
+an irreducibility assumption, except where strict positivity is
+explicitly exhibited. The Hilbert-space inequality in
+Theorem~\ref{thm:one} applies to arbitrary positive contractions
+and orthogonal projections; the centered norm argument in
+Theorem~\ref{thm:time} likewise applies to conditional expectation
+operators on probability spaces. We make no extension of finite trace
+or point-mass statements to infinite-state spaces. The exact one-step
+modulus calculation is related in form to rank-one disturbance examples
+in the gentle-measurement literature \cite{Wilde}, although here the
+quantity constrained is the norm of a discarded positive corner rather
+than failure probability of a normalized state. We do not assert
+priority for elementary spectral, Jensen or conditional-expectation
+identities, or for the exact-zero statements in the cited literature.
+Our claims concern the stated quantitative bounds, scales and
+counterexamples; independent external review and priority remain
+provisional.
+
+\begin{thebibliography}{9}
+\bibitem{Feng} I. Z. Feng, \emph{Duality and exact reduction for twisted
+Burnside processes}, arXiv:2612.51183v1 (31 December 2026).
+\href{https://arxiv.org/html/2612.51183v1}{Primary source}.
+\bibitem{ChoiWang} M. C. H. Choi and Y. Wang,
+\emph{Bregman projections and partition design for accelerating finite
+Markov chains}, arXiv:2610.39239v1 (29 October 2026).
+\href{https://arxiv.org/html/2610.39239v1}{Primary source}.
+\bibitem{MichelSiegle} F. Michel and M. Siegle,
+\emph{Formal Error Bounds for the State Space Reduction of Markov Chains},
+Performance Evaluation 167 (2025), 102464.
+\href{https://arxiv.org/html/2403.07618v3}{arXiv:2403.07618v3};
+\href{https://doi.org/10.1016/j.peva.2024.102464}{DOI}.
+\bibitem{Buchholz} P. Buchholz, \emph{Exact and ordinary lumpability in
+finite Markov chains}, Journal of Applied Probability 31 (1994), 59--75.
+\href{https://www.cambridge.org/core/journals/journal-of-applied-probability/article/abs/exact-and-ordinary-lumpability-in-finite-markov-chains/2DC748F09D80BEEB03CCF18036E149D7}{Journal source}.
+\bibitem{Wilde} M. M. Wilde, \emph{Quantum Information Theory},
+2nd edition, Cambridge University Press, 2017, gentle operator lemma.
+\end{thebibliography}
+\end{document}
+
