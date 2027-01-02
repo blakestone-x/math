@@ -1,0 +1,27 @@
+import SharpWitness
+#print axioms DivisorWindow.primitive_class_units
+#print axioms DivisorWindow.primitive_class_card
+#print axioms DivisorWindow.primitive_class_energy
+#print axioms DivisorWindow.pureOrbit_ramSum
+#print axioms DivisorWindow.ramSum_real
+#print axioms DivisorWindow.ramSum_norm_le
+#print axioms DivisorWindow.boundedFreq_affine
+#print axioms DivisorWindow.boundedOrbit_affine
+#print axioms DivisorWindow.boundedOrbit_even
+#print axioms DivisorWindow.boundedOrbit_real_range
+#print axioms DivisorWindow.bounded_center
+#print axioms DivisorWindow.bounded_variance
+#print axioms DivisorWindow.bounded_window
+#print axioms DivisorWindow.bounded_orbit_attains
+#print axioms DivisorWindow.chi_norm
+#print axioms DivisorWindow.raw_geom
+#print axioms DivisorWindow.chi_dist_sine
+#print axioms DivisorWindow.raw_lower
+#print axioms DivisorWindow.primitive_lower
+#print axioms DivisorWindow.lower_from_totient_witness
+#print axioms DivisorWindow.log3_gt_one
+#print axioms DivisorWindow.loglogScale_pos
+#print axioms DivisorWindow.loglogScale_mono
+#print axioms DivisorWindow.loglogScale_square
+#print axioms DivisorWindow.loglogScale_tail
+#print axioms DivisorWindow.universal_from_mertens
