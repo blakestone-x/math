@@ -1,0 +1,21 @@
+# Verification record
+
+## Claim
+
+Exact largest Loewy length at every bounded Braun multiplicity profile over normal affine centers, namely Σ N_k(a_i), attained by domains. Bounded range p=0 or p>max_i a_i. Special a_i≤2 and char≠2 gives explicit s+2r with smooth-center domain realization. No numerical NH-index improvement claimed. Prior threshold and complementary unbounded case credited.
+
+## Independent proof checks
+
+- Original arbitrary-profile mathematical note (14,453 bytes, supplemented to 15,484 bytes with direct adjacent prior) was reconstructed by Jordan and Matroid, both full mathematical PASS, plus root conceptual pass. They verified universal norm CH category and augmentation, existence of a finite relatively free nil algebra with nonzero top word, normal eigenvalue cover via monic coefficient basis without Reynolds, generic split and unchanged fiber, tensor injections over independently chosen normal affine coefficient rings, degree-preserving path quotient, stable lattice/deformation, and exact rank specialization.
+- Self-contained generic CSA proof incorporated at their suggestion: words X_1^r X_2^s are generically independent by diagonal-with-distinct-values/cyclic shift specialization, trace Gram determinant provides coefficients over invariant fraction field in every characteristic, and descent of split matrix algebra gives CSA degree a. No characteristic-zero-only generic CSA argument used.
+- Rank≤2 smooth construction frozen 9,492-byte mathematical note, independently reconstructed by root, Global and Entropic, full PASS. Explicit split exterior corner order and matrix-unit bijection for neighboring tensors ensure longest path survives even where ambient matrix reduction vanishes.
+- No numerical computations or formal theorem prover required or claimed. Internal audits do not establish external acceptance. Final exact manuscript 30,299-byte source independently cold fidelity PASS by Jordan and root (SHA-256 9d15ea62cc2828a8ab26d0fe10b8241249f9e31f66b74815b72daf7887af5fa9). Root citation-only updates identify the exact universal transfer title and multiplicity-free predecessor pin 0dd56c3d3e5b34cdf6c2249c23901bcf7795fd34. Final TeX SHA-256 2a07c30bb1dafd40d49961ea7d7336f637e81bf93b2bf275ec30878f6bb5e837, PDF SHA-256 b5911deadc37d11998c7efbd87c0b9df4427a6f4e3217a97e737f30e7e68b2f8. Nine-page document compiled twice without warnings or overfull boxes; every page rendered and visually inspected. Fresh actual canonical Algebra tree 3,724 entries untruncated at 8b91308a5b3274a53ac60e826f0a135d6377cb0b showed no separate sharp-max theorem. Root directly inspected Procesi v1 norm Theorem 2.22 and Corollary 2.24 again. No external peer acceptance claimed.
+
+## Direct primary prior and overlap
+
+- Braun 1985 Prop. 4 Eq. (9), DOI 10.1016/0021-8693(85)90020-1; Brown–Yakimov 2018 Prop. 3.5 Eq. (3.13), DOI 10.1016/j.aim.2018.10.024.
+- Higman 1956 original primary extract gives p>n and 2^n−1 upper bound; DOI 10.1017/S0305004100030899.
+- Procesi arXiv2008.02222v2 §§2.1.7–2.1.9, 5.3.1, generic matrices and classic trace universal theorem. Procesi arXiv2011.04909v1 Thm2.22 and Cor2.24 pp19–20 explicitly characterize equivariant polynomial matrix algebra as free norm CH algebra over any field; Prop3.9 p33 gives CH algebra finite over characteristic-coefficient algebra. Donkin 1992 invariant generators; Zubkov characteristic-free identities as cited there. Norm universal property used directly; no unsupported characteristic-p trace universal property assumed.
+- Chenevier, determinants.pdf Lemma2.7(iii) and Lemma2.10(ii) bound radical of a CH determinant by full-degree NH index, not exact fixed-profile sum and attainability.
+- Prior internal normal-center characteristic-threshold theorem commit 07ad4f8bbca5ad310bb018edf488d227408bdb2c; universal transfer commit 614338ebf4c72dc7dc3d98356f3ad5d5a9c6ffee; all-multiplicity-one spectrum already prior companion. All acknowledged.
+- Old and after Oct3 2026 exact searches for fixed-profile PI center Loewy maximum, multiplicity sums, NH and CH radical, generic order radical paths, and matrix order central-fiber realization found adjacent classical ingredients and broad degree bounds, no exact theorem combining a sharp all-profile sum with domain attainment. Priority provisional.
