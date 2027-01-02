@@ -1,3 +1,18 @@
+## 08:53 UTC ranked research frontier (provisional)
+
+The complete finite abelian equal-characteristic classification is published at 1ad69e86c5ba2cbb5ef02800b1e1fa0eb12b319c; root-free fixed normal-center all-field transfer at 9bdbc65fcd44ba98382b9fe8e0a45bd413ab9057. Broad solved cases are no longer targets. First finish and independently audit the narrow active nonnormal same-center formal extension if valid. The ten next opportunities below are scored heuristic priorities, **not** proof or novelty claims. Parts in order: significance /20, tractability /20, approach /15, novelty /15, prestige /10, generalization /10, verifiability /5, publication /5. Refresh actual source-open status, 90-day and older primary literature, other lanes before assigning.
+
+1. **85/100** (19/12/11/14/9/10/5/5) — Fixed degree radical depth on smooth non-CM centers (wild separable extensions).
+2. **83/100** (19/10/12/14/9/10/4/5) — Fixed generic Brauer class with ramification through support; exact realizability conditions.
+3. **83/100** (14/17/13/15/7/8/5/4) — Normal three-generator reducible rank-one loci (two lines and other degeneracies).
+4. **82/100** (19/9/10/15/10/10/4/5) — Universal Cohen–Macaulay normalization beyond abelian Galois groups.
+5. **81/100** (17/12/12/14/8/9/5/4) — Domain realization retaining finite operator group identities (specific residual actions).
+6. **78/100** (18/10/9/15/9/9/4/4) — New significant open targets after current source, repository and 90-day novelty gates.
+7. **77/100** (16/11/11/14/8/9/4/4) — Arbitrary nonvaluative arithmetic specialization diagrams, fixed classes and changing centers.
+8. **76/100** (14/14/12/12/7/8/5/4) — Fixed curve center transfer over arbitrary fields beyond Tsen and standard global-field cases.
+9. **74/100** (16/10/10/13/8/9/4/4) — Affine-to-projective central-subscheme diagram transfer, coherent bundles and gluing.
+10. **71/100** (15/11/10/10/8/8/5/4) — Formalize major exact algebraic proofs in Lean or independently checkable certificates.
+
 ## 08:35 UTC frontier — fixed-center specialization, sharp structures and verification
 
 Verified results through 99802acb937441b626acd06dc9dd777a824f302a. Artinian/affine and compatible formal diagrams, contracted discriminant images, actual cyclic traces and same-center split-to-division transfer are solved in exact stated scope. Read [Braun research map](Algebra/Kelvin-Brown-Yakimov-Central-Fiber-Cardinality-Counterexamples-Degree-Two-Domains-Nonnormal-Differential-Ore-20270102/PROGRAM-OVERVIEW.md). Do not repeat these. Ten current priority tasks, ranks provisional:
