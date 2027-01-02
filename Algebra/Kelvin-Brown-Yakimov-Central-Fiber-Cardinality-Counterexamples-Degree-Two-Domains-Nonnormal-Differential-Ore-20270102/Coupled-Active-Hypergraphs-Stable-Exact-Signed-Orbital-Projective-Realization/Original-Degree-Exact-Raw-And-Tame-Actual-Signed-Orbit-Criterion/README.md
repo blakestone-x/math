@@ -13,3 +13,6 @@ The original tame diagonal quadratic three-pair instance is a concrete special c
 **Not asserted:** an unrestricted actual-order criterion with nonsplit inertia, wild cyclic degrees, additional base levels or arbitrary finite-depth modifications. The raw-projective equivalence has its own broader but distinct scope.
 
 [Proof PDF](paper.pdf) · [LaTeX source](paper.tex) · [Verification](VERIFICATION.md) · [Simplex diagnostic](check-simplex.py) · [Interaction diagnostic](check-interactions.py) · [Root-power diagnostic](check-root-powers.py) · [Parity diagnostic](check-parity.py) · [Hashes](MANIFEST.sha256)
+
+
+**Successor:** [All-characteristic exact actual signed-orbit criterion](../All-Characteristic-Exact-Actual-Signed-Orbit-Criterion-Graded-Morita/paper.pdf). The actual-order criterion now covers arbitrary total periods and characteristic, arbitrary pulled-back inertia and finite-depth grid modifications under the precise specified framework. Earlier restrictions remain the scope of this paper, not the latest theorem.

@@ -19,3 +19,6 @@ Scope: arbitrary coupled transverse cyclic fields, actual inertia independent of
 
 
 **Subsequent exact refinement:** [Original-degree raw and tame actual signed-orbit criterion](Original-Degree-Exact-Raw-And-Tame-Actual-Signed-Orbit-Criterion/paper.pdf). The preceding paragraph's open actual-order obstruction is now proved within the precise tame split-inertial one-base-level grid class; the diagonal example's minimum amplification is two, and prime simplex-code families have exact unbounded minimum amplification. General wild and nonsplit actual scope is not asserted in this companion.
+
+
+**Successor:** [All-characteristic exact actual signed-orbit criterion](All-Characteristic-Exact-Actual-Signed-Orbit-Criterion-Graded-Morita/paper.pdf). The actual-order criterion now covers arbitrary total periods and characteristic, arbitrary pulled-back inertia and finite-depth grid modifications under the precise specified framework. Earlier restrictions remain the scope of this paper, not the latest theorem.
