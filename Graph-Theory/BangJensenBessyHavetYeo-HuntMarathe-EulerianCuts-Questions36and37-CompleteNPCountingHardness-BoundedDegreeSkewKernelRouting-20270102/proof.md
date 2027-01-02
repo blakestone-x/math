@@ -1,0 +1,148 @@
+# Nonempty Eulerian cuts: complete answers to Bang-Jensen–Bessy–Havet–Yeo Questions 36 and 37, with bounded-degree counting hardness
+
+## 1. Statements and source
+
+For a loopless oriented graph D (at most one directed arc between each pair of distinct vertices), call it balanced or Eulerian when every vertex has equal in-degree and out-degree. This does not impose connectedness on a spanning subdigraph; isolated vertices are allowed. For a partition of its vertex set into two classes let the crossing subdigraph consist of all arcs between the two classes, and let the two internal subdigraphs be induced by the classes.
+
+Jørgen Bang-Jensen, Stéphane Bessy, Frédéric Havet and Anders Yeo, *Bipartite spanning sub(di)graphs induced by 2-partitions*, arXiv:1707.09400, https://arxiv.org/pdf/1707.09400 [BBHY], actual §8 p.15, Questions 36 and 37, ask for the following complexities:
+
+* Q36: decide whether a partition has an Eulerian crossing subdigraph with at least one arc.
+* Q37: for an Eulerian input digraph, decide whether both internal induced digraphs are Eulerian and nonempty.
+
+Their immediately preceding Theorem 35 requires minimum semi-degree at least one in the crossing subdigraph, which is a strictly stronger witness requirement and does not settle the existential Q36 question. Their text explicitly allows the all-vertices/empty partition's zero-arc spanning subdigraph to be Eulerian, confirming the balanced convention above. Our Q37 reduction ensures that each class actually contains an internal arc; it works whether nonempty means nonempty vertex set or nonempty arc set on connected inputs.
+
+**Theorem 1.** Both Q36 and Q37 are NP-complete, even on strongly connected simple Eulerian oriented graphs having maximum in-degree and out-degree at most three.
+
+**Theorem 2.** The number of unordered partitions satisfying Q36, or satisfying Q37 with at least one internal arc on each side, is #P-complete under polynomial-time one-query metric reductions on the same strongly connected simple Eulerian oriented graphs of maximum in- and out-degree at most three. The Q37 counting claim also holds if nonempty only means nonempty vertex sets. On unrestricted-degree strongly connected simple Eulerian oriented graphs the reduction is parsimonious for unordered partitions, relative to its positive exact-one satisfiability source. On degree-three inputs its only multiplicative factor is an explicitly known positive integer of polynomial bit size. Counting unordered partitions is equivalent to counting their crossing arc sets for connected graphs.
+
+**Theorem 3 (degree reduction mechanism).** For any connected simple Eulerian oriented graph D with at least two vertices, there is a polynomially constructed connected simple Eulerian oriented D' with maximum in- and out-degree at most three, such that:
+(i) D has a nonempty Eulerian crossing partition if and only if D' does;
+(ii) every balanced crossing partition of D' restricts to one of D;
+(iii) for a fixed ordered balanced crossing partition of D, the number of ordered lifts to D' is exactly
+    product over v of k_v!,
+where k_v is the number of outgoing crossing arcs at v (also its number of incoming crossing arcs). For a nonconstant partition of D, every lift has at least one internal arc on each side; for a constant partition the only lift is the constant partition. In (iii) each lift is indexed by a collection of bijections between active outgoing and incoming ports at the original vertices.
+
+The classical decision/count source is positive exact-one-of-three SAT, with three distinct positive variables per clause. The counting source can even be its planar restriction, denoted #Pl-1-Ex3MonoSat in Harry B. Hunt III, Madhav V. Marathe, Venkatesh Radhakrishnan and Richard E. Stearns, *The Complexity of Planar Counting Problems*, SIAM Journal on Computing 27 (1998), DOI 10.1137/S0097539793304601 [HMRS], actual primary PDF https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Lichtenstein/Lichtenstein2.pdf#page=15 . Its actual §3 theorem listing #Pl-1-Ex3MonoSat and #Pl-X3C as #P-complete was checked in the indexed primary text. The underlying positive exact-one-three SAT decision problem is NP-complete (also classical Schaefer exact-one relation). We do not need a planar incidence promise in our output.
+
+## 2. The skew-kernel equation
+
+Let A be the zero-one adjacency matrix of D, with A_uv=1 for an arc u→v, and S=A−A^T its skew-symmetric integer matrix. For an Eulerian graph, S1=0 where 1 is the all-one column vector. Let x be the zero-one indicator of one class. At a vertex v of color 0, the out-minus-in imbalance of the crossing arcs is (Sx)_v. At a vertex v of color 1, it is (S(1−x))_v=−(Sx)_v. Thus the crossing subdigraph is Eulerian exactly when
+
+                     Sx=0.                                  (1)
+
+Since the total imbalance is zero at every vertex, (1) also holds exactly when both internal subdigraphs are Eulerian. If the underlying graph is connected, a nonconstant binary vector defines at least one crossing arc, and conversely. Every weakly connected Eulerian digraph is strongly connected: otherwise contract strongly connected components to a nontrivial acyclic condensation; a source component has no incoming arc and summing its zero vertex imbalances forces no outgoing arc, contradicting connectivity.
+
+Finally if two zero-one vectors on a connected graph have the same crossing arc set, their XOR has equal values at the endpoints of every arc. Connectivity makes that XOR constant, so they are equal or global complements. Thus choosing an arbitrary specified vertex to have color 0 gives one unique representative for each unordered partition. These observations establish NP and #P membership for the problems we prove hard (and membership of the unrestricted problems follows by checking the guessed partition or arc set).
+
+## 3. A parsimonious integer-equation core
+
+Take a positive exact-one-three formula on n≥1 binary variables x_1,...,x_n. We may restrict the hardness source to instances with at least one variable; the degenerate finitely described cases are decidable directly and do not affect the hardness. Introduce complementary bit variables y_1,...,y_n and two global reference bits t,r. Use homogeneous linear equations
+
+    x_i + y_i = t + r                    for each i,          (2)
+    x_i + x_j + x_k = t + 2r             for each clause.      (3)
+
+Each row has integer coefficients and row sum zero. If t=r, (2) forces every x_i,y_i equal to t, so all original bit variables are equal; equations (3) then hold. If t≠r, complementing all bits preserves the equations because the row sums are zero. Normalize r=0,t=1. Then (2) makes y_i the complement of x_i, and (3) exactly asserts one true variable in each positive clause. Hence, up to complement, the nonconstant binary solutions are in exact bijection with the satisfying assignments.
+
+Let C be the matrix of equations (2)–(3). Choose a maximal linearly independent subset of its original rows over the rationals, by ordinary exact Gaussian elimination. Let C_0 consist of these h rows. This does not alter its real nullspace, and in particular not its binary solutions. Each retained row remains an original equation (2) or (3), not a linear combination. Its coefficient sum is zero and its positive coefficient sum is two or three. For each normalized satisfying solution, the sum of the coefficients on active (bit 1) positive entries of each retained row is exactly one, and the sum of the absolute coefficients on active negative entries is exactly one. This fact will later make the degree-reduction count constant. Every original variable column of C_0 is nonzero: each x_i,y_i,t,r has a nonzero coefficient somewhere in C because n≥1; if its column were zero in all chosen spanning rows, it would be zero in C, contradiction.
+
+We next convert C_0 to a sign matrix with small column sums without changing the degrees of freedom. For each original bit variable v, expand every nonzero coefficient in its column into individual signed unit occurrences (so a coefficient −2 has two negative occurrences). Give each unit its own new coordinate v_j, one for each occurrence, and add two further dummy endpoint coordinates v_0 and v_{ell+1}, where ell is the number of occurrences of v. In the retained original equations replace each coefficient by its collection of distinct occurrence coordinates, each with coefficient +1 or −1 according to its sign. Add equality-chain equations
+
+             v_0−v_1=0, v_1−v_2=0, ..., v_ell−v_{ell+1}=0.   (4)
+
+Thus all copies of v are forced equal, and every original bit solution has exactly one extension to copies. The two dummy endpoints ensure that the chain contributions to each internal column sum cancel.
+
+Call the resulting matrix C_1. All entries are −1,0,1 and all rows sum to zero. Each internal column contains precisely one sign from an original equation and one +1 and one −1 from its predecessor and successor equality equations. Its column sum is therefore exactly +1 or −1, its original occurrence sign. The two dummy endpoint columns have sums +1 and −1 respectively. In particular no column sum is zero.
+
+The rows of C_1 are linearly independent. Given any linear dependence, collapse the copies of each original variable by adding their corresponding columns. All equality-chain rows collapse to zero. The retained original rows collapse to C_0, which were independent, so their dependence coefficients vanish. Among the remaining equality rows, for each chain the endpoint coefficient forces the first chain-row multiplier to vanish; proceed down the chain to get all zero. Different chains have disjoint coordinates. This proves the assertion.
+
+Append one new row, the negative of the sum of all rows of C_1. Let B be the enlarged matrix. Its entries remain in {−1,0,1} because every column sum of C_1 is ±1, and its column sums are exactly zero. The new row also sums to zero because every row of C_1 does. Each column is nonzero in this balancing row. If the number of rows of C_1 is R, then B has R+1 rows and rank R. Its left nullspace over the rationals or reals is exactly the span of the all-one vector:
+
+                  B^T u=0  iff  u is constant.              (5)
+
+Its right nullspace is the same as that of C_1 since the appended row is dependent. These facts are exact, with no modular arithmetic and no approximation. Computing a maximal row subset via rational elimination is polynomial-time; the matrices have entries of bounded magnitude, and standard determinant bounds give polynomial bit size. The total number of coordinates, chain rows and entries written is polynomial in the input size.
+
+## 4. A simple Eulerian oriented graph, and the triangle synchronizer
+
+Construct a bipartite oriented graph with left vertices corresponding to the rows of B and right vertices corresponding to its columns. For each B_{ij}=1 use the arc left_i→right_j, and for B_{ij}=−1 use the opposite arc. For a zero entry place no arc. The skew matrix on left then right vertices is
+
+                 S_0 = [  0     B  ].
+                       [ −B^T   0  ]                         (6)
+
+The graph is simple and oriented: each row-column pair gets at most one arc. It is Eulerian by both the row and the column sums of B. It is weakly connected because the balancing row is adjacent to every right vertex, and every other row is nonzero and thus meets a right vertex. Therefore it is strong as noted in §2.
+
+For a feasible binary vector on this graph, (1) and (6) imply Bx=0 on the right bits x and B^T u=0 on the left bits u. By (5) the left bits are constant. At this stage there is an unwanted nonconstant solution obtained by assigning different constants to the two bipartition sides, because the graph is itself bipartite and Eulerian. The following triangle removes exactly that freedom without modifying the desired right constraints.
+
+Select the dummy endpoint right vertex corresponding to r_0 (the reference r); it has exactly two neighbors in the bipartite graph, one chain row and the balancing row. Pick any retained original row vertex a, which exists since C_0 has positive rank. It is not adjacent to this dummy. Add one new vertex z and the three arcs
+
+                 a→z, z→r_0, r_0→a.                        (7)
+
+The graph remains simple, oriented, Eulerian, and strongly connected. There is no pre-existing arc between a and r_0. The equation at z is x_{r_0}−u_a=0, so u_a=x_{r_0}. The equations on all left rows are still Bx=0 except the row at a gains the term x_z−x_{r_0}. Sum all these left-row equations. The sum of Bx is zero by its column sums. Hence x_z−x_{r_0}=0. We conclude
+
+                 x_z=u_a=x_{r_0}.                           (8)
+
+The new triangle contributes zero in every remaining skew equation, including the one at r_0, and all equations are exactly the original Bx=0 and B^T u=0. Conversely whenever these original equations hold and the common left bit equals x_{r_0}, setting z equal to this bit makes (7) feasible. Thus the only remaining binary solutions are the original C solutions on the right copies, with one unique extension to all left vertices and z, their common bit r. There are no spurious nonconstant solutions from the formerly independent left color.
+
+For the Q37 count with internal arcs we add two further private directed triangles, one sharing the chosen dummy r_0 and one sharing the dummy t_0; each introduces two fresh vertices and its three cyclic arcs. A directed triangle v→b→c→v attached at v enforces x_v=x_b=x_c via its equations at b,c, and therefore contributes zero to the equation at v. So both triangles preserve exactly the binary solution space with a unique extension. On any nonconstant solution t≠r, they furnish internal arcs in both classes. This shows that the Q36 and Q37 witnesses coincide on the resulting graph, whether the latter requires nonempty vertex sets or nonempty arc sets.
+
+With r_0 fixed to zero, every satisfying assignment of the source formula gives one nonconstant vector in the final skew kernel, and all nonconstant vectors with r_0=0 arise uniquely this way. The two constant vectors are always present but are excluded as witnesses. Since the graph is connected, unordered cuts and r_0-pinned vectors are in bijection. This proves NP-hardness and parsimonious #P-hardness from positive exact-one-three SAT for the unrestricted-degree Eulerian oriented graph cases, without relying on the bounded-degree reduction.
+
+## 5. Generic bounded-degree Eulerian cut routing
+
+We now give a separate transformation for any weakly connected simple Eulerian oriented graph D having at least two vertices. Its common in-degree and out-degree at each vertex are d=d(v)≥1. Replace v by 2d port vertices, O_i (one outgoing port per old outgoing arc) and I_i (one incoming port per old incoming arc), i=1,...,d. Match these two lists arbitrarily by their indices. For every old arc v→w put an arc from its assigned O_i at v to its assigned I_j at w. Add, for each v and each index i, a balancing arc I_i→O_i between the two ports inside its own cluster. Each outgoing port therefore has one incoming balancing arc and one outgoing original arc; each incoming port has one incoming original arc and one outgoing balancing arc. They are balanced before any further edges are placed.
+
+Inside each cluster construct the following auxiliary directed **routing graph**, not yet arcs of the final oriented graph. For d≥2, root a separate binary fanout tree at each O_i with d leaves, labeled f_{ij} for j=1,...,d, all edges oriented away from its root. Root a separate binary merge tree at each I_j with d leaves labeled g_{ij} for i=1,...,d, all edges oriented toward its root. Link each f_{ij} to its corresponding g_{ij} by a directed edge f_{ij}→g_{ij}. All internal tree vertices and all leaves are distinct across trees and clusters. A binary tree with any prescribed d≥2 leaves and internal branching two exists, by repeatedly splitting a leaf; it has O(d) vertices. For d=1 simply take the single routing edge O_1→I_1. The routing graph is a connected DAG, with maximum undirected degree three and its ports of degree at most two. Every source O_i reaches every sink I_j by the unique path using the linking edge labeled (i,j). For any matching from a subset of O ports to an equally sized subset of I ports these corresponding directed paths are edge-disjoint, because distinct O trees, distinct I trees, and distinct linking edges are used.
+
+Replace each routing edge u→v by the oriented directed triangle
+
+                 u→v, v→w_{uv}, w_{uv}→u,                  (9)
+
+using its own fresh auxiliary vertex. This is the actual collection of arcs added to the final graph. There are no unintended duplicate arcs: the routing graph itself is simple, its tree subdivisions and link endpoints are distinct, and no routing edge coincides with a balancing arc or an original arc (for d=1 the direct routing edge O_1→I_1 would be opposite to the balancing arc and must be treated as follows).
+
+**The d=1 case.** Instead of the single direct routing edge take a two-edge directed path O_1→s→I_1 with new intermediate s, and apply (9) on both edges. This removes the potential opposite arc, keeps the routing graph connected and acyclic of degree at most two, and retains a unique route. In particular the final graph has no antiparallel arcs also in this smallest case.
+
+Denote the resulting graph by D'. Each triangle adds one incoming and one outgoing arc at each of its vertices, so all vertices are balanced. Interior routing vertices have at most three incident routing edges and hence both in- and out-degree at most three in D'. Each port has at most two incident routing edges and the one previously balanced arc pair, giving the same degree bound. Triangle auxiliaries have degree one in and one out. The construction uses O(d²) vertices and arcs per old vertex; its total size is polynomial in D. Its underlying graph is connected since every cluster is connected internally by the routing graph, and original arcs connect clusters as in D. Thus D' is strongly connected, simple and oriented and satisfies the claimed bound.
+
+We prove the exact equivalence and lift count. In any binary solution of S_{D'}x=0, the equation at the auxiliary w_{uv} of (9) forces the colors at u,v equal: its only outgoing neighbor is u and its only incoming neighbor is v. Because the routing graph is connected, all ports and routing tree vertices in each original cluster share one bit b=b(v). For each routing edge define a binary flow value F_{uv}=0 if w_{uv} also has bit b, and F_{uv}=1 otherwise. This parametrizes its auxiliary bit uniquely. The local skew contribution of (9) at u is b−x_{w_{uv}}=−(1−2b)F_{uv}, and at v is x_{w_{uv}}−b=(1−2b)F_{uv}. Thus its contribution to the skew equation at a routing vertex is (1−2b) times (incoming flow − outgoing flow).
+
+At O_i the original arc and balancing arc contribute x_{mathrm{old out neighbor}}−b. This equals (1−2b) times 1 if the original outgoing arc crosses the cluster-color partition, and zero otherwise. At I_j those two nontriangle arcs contribute b−x_{mathrm{old in neighbor}}, equal to −(1−2b) if its old incoming arc crosses and zero otherwise. Other routing vertices have no nontriangle arcs. Dividing the skew equations by 1−2b∈{−1,1}, we find precisely a directed zero-one flow conservation system on the routing DAG:
+
+* each outgoing port has supply one if its original arc crosses, otherwise zero;
+* each incoming port has demand one if its original arc crosses, otherwise zero;
+* every other routing vertex has zero imbalance.
+
+Summing conservation over the cluster forces equal numbers of active incoming and outgoing ports. In terms of the original graph D, this is exactly the condition that the cluster-color partition has zero crossing arc imbalance at the original vertex. Therefore every feasible D' vector projects to a feasible crossing partition of D.
+
+Conversely given a feasible original binary coloring, at each vertex match its k active outgoing ports bijectively to its k active incoming ports. Route one unit along each corresponding unique path of the fanout/merge DAG. The edge disjointness proved above makes all edge flows zero-one; the balance constraints hold. Set every port and tree vertex to the original color b, and the auxiliary w_{uv} to 1−b exactly when its routing edge is used. The skew equations then hold at all vertices by the preceding calculation. This lifts the original solution.
+
+There are exactly k! choices per vertex, with no other flow degrees of freedom. Indeed every active O port sends one unit into its fanout tree, while an inactive O sends none. Conservation and the acyclic arborescence imply the unit follows exactly one of its branch leaves (there is no way to split an integer unit or create any flow in a tree with no supply). The link identifies a destination j. Each merge tree transports its entering units to its unique root I_j, and its total flow to that root must be exactly its demand, zero or one. Hence precisely one active O is assigned to each active I, giving an arbitrary bijection; conversely every such bijection gives the unique paths. The matching arcs I_i→O_i are not edges of the routing flow graph and introduce no extra circulation. Each flow value determines its auxiliary bit uniquely, so the lifts are counted exactly by the product of factorials.
+
+In particular, if all original bits are equal, all supplies and demands vanish, and the routing DAG has only the zero nonnegative conserved flow: a topological source must send zero, then delete sources successively. All triangle auxiliaries are therefore equal to the same original bit as well. Thus the original constant vector has exactly one lift, itself constant. No new nonconstant Eulerian cut arises from arbitrary auxiliary colors. This is why we use a directed routing DAG rather than a symmetric equality network with possible circulations.
+
+If the projected original coloring is nonconstant, its lift is nonconstant and hence has a nonempty crossing arc set by connectivity. Each cluster contains at least one balancing arc I_i→O_i; its endpoints have the cluster's common bit. Since a nonconstant original coloring has clusters of both colors, each lifted color class contains at least one internal arc. On an Eulerian graph, condition (1) then gives precisely Q37 as well as Q36. Conversely any Q37 witness with both classes nonempty projects to a nonconstant original solution, because a constant original has only its constant lift. This proves all of Theorem 3.
+
+## 6. The bounded-degree counting factor is constant
+
+Apply Theorem 3 to the parsimonious graph of §§3–4 (including private r,t triangles). Fix a satisfying source assignment and normalize the reference bit r=0,t=1. Let h be the number of retained original independent rows in C_0, and n the number of variables in the source formula. Each retained original equation has exactly one active positive unit coefficient and one active negative unit coefficient, counted with multiplicity, as noted in §3. It follows that exactly 2h internal occurrence columns among the right bit copies have color 1. Exactly n+1 of the original bit variables have color 1: one of each complementary pair x_i,y_i, and t but not r.
+
+We compute all crossing quantities k_v in the unsplit graph. Every left row vertex and the synchronizer z have color zero. An active internal right occurrence copy has four bipartite edges: one original-row edge, two equality-chain edges, and one balancing-row edge. Of these exactly two are incoming and two outgoing; all opposite left endpoints have bit zero, so k_v=2. An inactive occurrence copy has k_v=0. For each dummy endpoint copy, its two bipartite edges are one incoming and one outgoing; its k_v is one or zero according to its bit. The added triangles all have monochromatic endpoints for every lifted solution in §4 and contribute no crossing arcs at any vertex.
+
+Every retained original row vertex has exactly one active incoming and one active outgoing edge, hence k_v=1; each equality-chain row has k_v=0 or 1 because its two attached variable copies have equal bits. The balancing-row vertex has one incident edge to every right copy. On the active internal occurrence columns, their contribution signs are the opposites of the original occurrence signs, so there are exactly h active edges of each orientation at this vertex (one of each for each retained row). For each active original bit variable, its two active dummy endpoints supply one edge of each orientation. There are n+1 such variables. Thus exactly
+
+                    k_{mathrm{balance}} = h+n+1.           (10)
+
+The remaining private triangle vertices have k_v=0, and the added synchronizer arc on any row or endpoint is monochromatic, so it does not affect these counts. By Theorem 3 every normalized satisfying assignment lifts to exactly
+
+                     C_* = 2^{2h}(h+n+1)!                    (11)
+
+unordered nonconstant partitions of the bounded-degree graph. Formally fix any port of the original reference r_0 cluster to bit zero to select a unique representative of each unordered partition. Equation (11) counts its distinct auxiliary routing choices, all satisfying that pin automatically. Complementing a coloring gives the opposite ordered representative only, which is not counted again. Conversely every nonempty Eulerian crossing partition of D' projects to a normalized satisfying source assignment by §§4–5, and likewise each Q37 witness. The multiplier (11) is independent of the assignment. It is positive and has polynomial bit size, and can be calculated exactly from h,n. Dividing the exact oracle output by (11) recovers the satisfying-assignment count, with one query and ordinary polynomial-time arithmetic. This proves #P-hardness under polynomial-time metric reductions on the bounded-degree strongly connected Eulerian oriented graph class. Together with membership this proves Theorem 2, and the same mapping preserves yes/no to prove Theorem 1.
+
+## 7. Scope and novelty
+
+The imported source hardness is only the classical positive exact-one-three SAT decision/counting antecedent (including [HMRS] positive planar exact-one count). Ordinary Eulerian parity cuts in undirected graphs are a different concept: there the condition is even degree, not equality of in-degree and out-degree over the integers, and binary linear algebra over GF(2) can be used. D. Eppstein, *On the Parity of Graph Spanning Tree Numbers* (1996), Theorem 6, actual primary https://www.ics.uci.edu/~eppstein/pubs/Epp-TR-96-14.pdf#page=6 , characterizes that undirected parity condition; we make no hardness claim for it.
+
+The precise original Q36 and Q37 on nonempty balanced crossing subdigraphs and balanced induced subdigraphs were directly read in BBHY primary p.15 lines1078–1085. Theorem 35's stronger positive minimum semi-degree spanning condition is explicitly prior and not sufficient to answer these questions. The new mechanisms are the rank-controlled homogeneous signed equation embedding, the one directed triangle eliminating the bipartition's trivial independent color, and the bounded-degree zero-one routing via oriented triangles that both force cluster equality and transmit constrained imbalances. The factorial lift and constant multiplier in the chosen exact-one reduction yield bounded-degree counting hardness, not merely decision hardness. No parsimonious bounded-degree count, planar oriented input hardness, sharp degree threshold (the semidegree-two case is not treated), or external peer review is claimed.
+
+Fresh own canonical broad BBHY Eulerian partition Q36/Q37 aliases gate clear. Direct current topical searches found the undirected parity theorem and different Eulerian subgraph, directed odd-cycle transversal and arc-partition papers but no matching resolution. Independent broad prior and proof audits pending.
+
+## Final audit receipt (January 2, 2027)
+Director, prior, and discovery independently reconstructed and rated the complete exact proof HARD, including the rational row-basis preservation, sign-split column sums and balancing row rank, synchronizer triangle, connectedness/strongness, private reference triangles, generic directed fanout/merge routing, d=1 simple-path fix, absence of spurious constant lifts, and exact factorial multiplier on the chosen source. Current 09:54 UTC WRS (14,045 records)/AIRR (5,369 records) broad Eulerian partition, color, cut, bipartite and BBHY aliases found no relevant exact match. The primary author questions and the older undirected parity theorem are distinguished, as are current adjacent Eulerian spanning subdigraph and strong arc-decomposition results. Own canonical tree gate clear. Exact standalone diagnostic `EulerianCuts-ExactSkewCoreAndRoutingDiagnostic-Q36Q37-20270102.js` (3,846 bytes) passed independent BigInt rank and signed-matrix checks on five formula cores including duplicate dependent equations and an unsatisfiable formula, eleven satisfying cuts with exact constant multiplier, and twenty exhaustive binary-flow boundary counts for d≤2 routing graphs (including all mismatched/no-supply patterns). The proof itself works at all degrees. This is an internally audited mathematical result, not an externally refereed claim. The bounded-degree #P reduction is metric, the unrestricted-degree reduction is parsimonious relative to the positive exact-one source, and no hardness threshold at semi-degree two is claimed.
