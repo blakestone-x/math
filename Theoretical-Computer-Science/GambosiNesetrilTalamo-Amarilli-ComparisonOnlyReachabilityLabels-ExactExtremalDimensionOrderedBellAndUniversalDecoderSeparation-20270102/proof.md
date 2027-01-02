@@ -1,6 +1,6 @@
 # Comparison-only reachability labels: the sharp graph-specific dimension and a universal-decoder separation
 
-2 January 2027. Candidate for independent mathematical reconstruction.
+2 January 2027. **Scope correction:** the exact graph-specific inverse-ordered-Bell theorem is distinct. The universal coefficient $1/8$ was already established by our January 1 amplitude-marker manuscript [AM] (https://github.com/blakestone-x/math/blob/0ec37aba90740dc4db5b54a00a25cbcb7e0ec1f8/Combinatorics/AmarilliBonamyEsperetGroenlandScott-ComparisonOnlyReachabilityLabels-SharpAsymptoticDimension-PermutationAmplitudeCoding-20270101/proof.md); the elementary universal interval proved here is a contextual weaker bound, not a new open gap.
 
 ## Abstract
 
@@ -8,7 +8,7 @@ Amarilli's live list of open questions asks whether a fixed-dimensional labeling
 \[
  \frac{\log n}{\log\log n-\log\log\log n-1-\log\log 2+o(1)},
 \]
-and is within an absolute additive constant of the inverse ordered Bell numbers. The proof identifies all possible cross-comparison patterns as lonesum binary matrices and gives a matching encoding by surjective ordered partitions. In fact every pair of these encoded labels reveals both underlying symbolic labels from the cross comparisons alone. This also converts arbitrary standard reachability labels into a graph-independent comparison-only decoder. With the asymptotically optimal bit labels of Bonamy–Esperet–Groenland–Scott, the minimum dimension for a single decoder valid on every \(n\)-vertex DAG lies between \((1/8-o(1))n/\log_2 n\) and \((1/4+o(1))n/\log_2 n\). We do not determine the leading constant in this latter universal model. We include an explicit sequence of height-two posets with unbounded graph-specific comparison dimension, independent of the counting proof of the sharp worst-case order.
+and is within an absolute additive constant of the inverse ordered Bell numbers. The proof identifies all possible cross-comparison patterns as lonesum binary matrices and gives a matching encoding by surjective ordered partitions. In fact every pair of these encoded labels reveals both underlying symbolic labels from the cross comparisons alone. This also converts arbitrary standard reachability labels into a graph-independent comparison-only decoder. With the asymptotically optimal bit labels of Bonamy–Esperet–Groenland–Scott, the minimum dimension for a single decoder valid on every \(n\)-vertex DAG lies between \((1/8-o(1))n/\log_2 n\) and \((1/4+o(1))n/\log_2 n\). These elementary bounds are contextual; the earlier [AM] determines the leading coefficient exactly, by a different construction. We include an explicit sequence of height-two posets with unbounded graph-specific comparison dimension, independent of the counting proof of the sharp worst-case order.
 
 ## 1. Exact model and statement
 
@@ -57,7 +57,7 @@ The upper bound construction applies to every binary relation on distinct pairs 
  \left(\frac14+o(1)\right)\frac{n}{\log_2 n}.
 \tag{5}
 \]
-The same bounds hold for reachability of arbitrary directed graphs if the lower bound is interpreted via their DAG subclass and the upper bound via the ordinary general-digraph bit labels. The upper assertion for general directed graphs treats ordered pairs of distinct vertices, including mutually reachable ones, and is not a claim that their strict relation is a poset. We do not determine the exact universal leading coefficient in (5).
+The same bounds hold for reachability of arbitrary directed graphs if the lower bound is interpreted via their DAG subclass and the upper bound via the ordinary general-digraph bit labels. The upper assertion for general directed graphs treats ordered pairs of distinct vertices, including mutually reachable ones, and is not a claim that their strict relation is a poset. The exact leading coefficient is already known from [AM]; (5) records only the bounds obtained by the elementary conversion and counting argument here.
 
 For contrast an explicit height-two family is the incidence poset on atoms \(a_1,\ldots,a_m\) and maxima \(b_S\) for all \(S\subseteq[m]\), with \(a_i<b_S\) exactly when \(i\in S\). Its comparison dimension obeys
 \[
@@ -224,7 +224,7 @@ with any fixed \(\epsilon>0\). From (12) and (16),
 \]
 This exceeds \(L_n+1\) for all sufficiently large \(n\). Hence \(B_d\) is at least the size of the possible ordinary label alphabet; choose a maximizing \(k\) in (9), and apply the universal decoder transfer of §3. This produces one fixed comparison decoder at the given dimension, usable for every \(n\)-element poset or digraph as appropriate. The extra \(\epsilon\) was arbitrary, giving \(U(n)\le(1/4+o(1))n/\log_2 n\). Combining with (21) proves (5).
 
-The large quantitative separation between the two models comes from the free graph-specific decoder: it may contain the entire relation as a truth table indexed by the recovered pair of individual vertex names. With one decoder fixed across all graphs, the labels must themselves communicate every input graph's information. We expressly do not assert that the graph-specific bound (4) solves this more restrictive quantitative problem exactly. Nor do we identify a single decoder simultaneously serving all dimensions; the source's finite universal-\(d\) question is already answered negatively even with one separate decoder per graph.
+The large quantitative separation between the two models comes from the free graph-specific decoder: it may contain the entire relation as a truth table indexed by the recovered pair of individual vertex names. With one decoder fixed across all graphs, the labels must themselves communicate every input graph's information. The graph-specific bound (4) is a distinct result; the exact leading universal coefficient is known from [AM]. Nor do we identify a single decoder simultaneously serving all dimensions; the source's finite universal-\(d\) question is already answered negatively even with one separate decoder per graph.
 
 ## 6. Explicit unbounded posets, and robustness of the negative answer
 
@@ -234,13 +234,15 @@ If one instead permits equality tests and repeated numerical coordinate values a
 
 ## 7. References and scope
 
+[AM] B. Stone, *Comparison-only adjacency and reachability labels: sharp tuple dimension via permutation and amplitude coding*, January 1, 2027, immutable proof https://github.com/blakestone-x/math/blob/0ec37aba90740dc4db5b54a00a25cbcb7e0ec1f8/Combinatorics/AmarilliBonamyEsperetGroenlandScott-ComparisonOnlyReachabilityLabels-SharpAsymptoticDimension-PermutationAmplitudeCoding-20270101/proof.md (blob 0b2b041a52533c3bf69b4c977de8f41b5d939ceb). This earlier paper establishes the exact universal coefficient (including digraph reachability) by the permutation-amplitude marker construction. It does not establish the graph-specific sharp inverse-ordered-Bell theorem proved here. The later independent prefix-XOR alternative is also now available. No first universal coefficient or unresolved gap claim is made in this manuscript.
+
 [GNT] G. Gambosi, J. Nešetřil, M. Talamo, *On locally presented posets*, Theoretical Computer Science 70 (1990), 251–260, DOI https://doi.org/10.1016/0304-3975(90)90125-2 . Historical local-presentation antecedent; actual publisher abstract, bibliographic record and Amarilli's discussion are credited. The exact strict model proved here follows the latter's modern formulation.
 
 [A] A. Amarilli, *List of open questions*, section "Graph reachability labellings with total orders", https://a3nm.net/work/research/questions/#graph-reachability-labellings-with-total-orders . Actual live author page lines 227–242 (January 2, 2027 snapshot) defines the cross comparison model and asks finite universal dimension; it also notes the older convention and lack of explicit unbounded family. The present result addresses the specified general graph question, not all his separate questions about characterizing each fixed decoder or Boolean dimension of planar posets.
 
 [BEGS] M. Bonamy, L. Esperet, C. Groenland, A. Scott, *Optimal labelling schemes for adjacency, comparability, and reachability*, arXiv:2012.01764v4, actual Corollary 1.6 and general digraph reachability corollary, https://arxiv.org/html/2012.01764v4 . The ordinary bit-label theorem is imported as prior for the upper bound of (5), not reproved as new.
 
-The mathematical ingredients of the proof are elementary nested-support matrix counting, classical ordered Bell numbers (whose exact coefficient asymptotic is rederived in (14)–(16)), cardinality of labeled height-two relations, an explicit ordered-surjection encoding with exact pair recovery, and the cited ordinary bit-label theorem. The graph-specific sharp maximum and possible universal-decoder conversion are distinct from all usual same-coordinate Boolean-dimension assertions. We make no assertion here about the exact universal leading constant, fixed planar subclasses, an efficient small graph-specific decoder description, or a full classification by particular finite Boolean functions. Exact own/current source screening and independent cold proof reviews are pending.
+The mathematical ingredients of the proof are elementary nested-support matrix counting, classical ordered Bell numbers (whose exact coefficient asymptotic is rederived in (14)–(16)), cardinality of labeled height-two relations, an explicit ordered-surjection encoding with exact pair recovery, and the cited ordinary bit-label theorem. The graph-specific sharp maximum and possible universal-decoder conversion are distinct from all usual same-coordinate Boolean-dimension assertions. We do not reprove the prior exact universal leading constant, fixed planar subclasses, an efficient small graph-specific decoder description, or a full classification by particular finite Boolean functions. Exact own/current source screening and independent cold proof reviews are pending.
 
 ## 8. Verification and current scope
 
